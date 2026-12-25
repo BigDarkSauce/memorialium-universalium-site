@@ -63,7 +63,8 @@ async function boot() {
   // The film of this lesson's station (the palace's catalog ties each station to its lesson); the palace if none.
   const station = STATIONS.find((st) => new URL(st.lesson.href, location.href).searchParams.get('unit') === unit && course === 'geb');
   const filmLink = el('a', 'l3-btn l3-btn--link', { href: station ? `./cinema.html#${station.episode}` : './cinema.html', title: station ? `Watch ${station.title}` : 'The memory palace', text: station ? 'Watch the film' : 'Films' });
-  const home = el('a', 'l3-btn l3-btn--link', { href: './home.html', text: 'Lessons' });
+  // The way back: the Memorialium (library.html), where the book's memento stands.
+  const home = el('a', 'l3-btn l3-btn--link', { href: './library.html', title: 'Back to the Memorialium', text: '‹ Library' });
   tools.append(mapBtn, freeBtn, filmLink, home); top.append(titleEl, qbar, tools);
 
   const card = el('section', 'l3-card', { 'aria-live': 'polite' });

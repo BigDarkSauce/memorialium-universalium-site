@@ -92,7 +92,9 @@ export function createPalace(host, { n = 12000, watched = () => new Set(), onOpe
   name.append(tabs);
   const tools = el('div', 'cine-palace__tools');
   const indexBtn = el('button', 'cine-btn', { type: 'button', text: 'Index', title: 'Every concept (I)' });
-  tools.append(indexBtn);
+  // The way back to the Memorialium (library.html), where the book's memento stands; also the site's start page.
+  const libraryLink = el('a', 'cine-btn cine-btn--ghost', { href: './library.html', text: '‹ Library', title: 'Back to the Memorialium' });
+  tools.append(libraryLink, indexBtn);
   top.append(name, tools);
   const pins = el('div', 'cine-pins');
   const list = el('ol', 'cine-list', { 'aria-label': 'Stations of this board' });

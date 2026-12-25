@@ -110,11 +110,15 @@ function fluted(THREE, r, h) {
   g.computeVertexNormals(); return g;
 }
 
-export function createArchitecture(THREE, own, add) {
-  // the cheek walls, in dark granite
-  add(merge(THREE, [cheek(THREE, -1), cheek(THREE, 1)]), own('stone', 0, '#4f4a43'));
+const cache = new Map();
+const once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
+
+export function createArchitecture(THREE, own, add, { style, name }) {
+  const S = style.stones;
+  // the cheek walls, in the wing's dark stone (geometry shared by every wing: only the materials differ)
+  add(once('cheeks', () => merge(THREE, [cheek(THREE, -1), cheek(THREE, 1)])), own('stone', 0, S.cheek));
   // each tier's pale trim
-  for (let t = 0; t < TIERS; t += 1) add(tierTrim(THREE, t), own('chalk', t, '#b4a68c'));
+  for (let t = 0; t < TIERS; t += 1) add(once(`trim${t}`, () => tierTrim(THREE, t)), own('chalk', t, S.trim));
 
   // the proscenium: two fluted columns at the stage's far corners, their entablature and its gilt frieze
   const P = PROSCENIUM; const cols = prosceniumColumns(); const shafts = []; const brass = []; const gilt = [];
@@ -130,13 +134,15 @@ export function createArchitecture(THREE, own, add) {
   }
   const span = Math.abs(cols[1][0] - cols[0][0]) + P.r * 3.4; const z = cols[0][2]; const y0 = P.height;
   const beam = box(THREE, span, P.beam, 0.9, [0, y0 + P.beam / 2, z]);
-  add(merge(THREE, [...shafts]), own('chalk', 0, '#d3c6ad'));
-  add(merge(THREE, [beam]), own('stone', 0, '#3f3a34'));
+  add(merge(THREE, [...shafts]), own('chalk', 0, S.column));
+  add(merge(THREE, [beam]), own('stone', 0, S.beam));
   add(merge(THREE, brass), own('brass', 0));
   gilt.push(box(THREE, span + 0.2, 0.1, 1.0, [0, y0 + 0.05, z]), box(THREE, span + 0.36, 0.14, 1.12, [0, y0 + P.beam + 0.07, z]));
   add(merge(THREE, gilt), own('gold', 0));
-  // the frieze: L'Idea del Theatro (Camillo, 1550), gilt on bronze, facing the stage
-  const { texture, aspect } = giltText(THREE, "L'Idea del Theatro", { px: 120, track: 0.22 });
+  // the frieze: the first wing keeps L'Idea del Theatro (Camillo, 1550); every wing shows its numeral and name, gilt in its
+  // metal, facing the rotunda, where it is read while turning and from the plan
+  const words = style.id === 'sol' ? "L'Idea del Theatro" : `${style.numeral} \u00b7 ${name}`;
+  const { texture, aspect } = giltText(THREE, words, { px: 120, track: 0.22, metal: style.metal });
   const fh = P.beam * 0.62; const fw = Math.min(span * 0.8, fh * aspect);
   const frieze = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
   const plane = new THREE.PlaneGeometry(fw, fh); plane.translate(0, y0 + P.beam / 2, z + 0.456);

@@ -5,14 +5,18 @@
  * (js/cinema/surfaces.js); the recesses, the oculus's glow and the shaft are three small shaders of this room.
  * Nothing here keeps time: update(frame) places and fades everything from the frame alone.
  *
- *   createRoom(THREE, scene) -> { update({ time, entry, shaft, glows: Map(key -> { colour, k }) }), nichesHit, dispose() }
+ *   createRoom(THREE, parent, { style, name }) -> { group, update({ time, entry, shaft, glows: Map(key -> { colour, k }) }), dispose() }
+ * Wings (docs/rebuild/library/00-DESIGN.md): the room is one wing, built in its own frame (the stage at the origin) inside
+ * `group`, which the stage places round the rotunda; its stone, metal, lamps, table, inlay and escutcheon follow the
+ * wing's style (js/core/library/wings.js). The floor beyond the stage belongs to the rotunda (rotunda.js).
  */
 import { surface } from '../cinema/surfaces.js';
 import { GEO, TIERS, AISLES, NICHES, TABLE, DOME, OCULUS, radiusOf, ledgeY, angleOf } from '../core/library/theatre.js';
 import { tierGeometry, archGeometry, archPanel, ribs, cofferCentres, merge } from './geom.js';
 import { createArchitecture } from './architecture.js';
 import { createLamps } from './lamps.js';
-import { inlayTexture } from './inlay.js';
+import { inlayTexture, escutcheon } from './inlay.js';
+import { createTable } from './tables.js';
 
 const RECESS_V = `
 attribute vec4 aGlow; varying vec2 vUv; varying vec4 vGlow; varying float vSeed;
@@ -69,10 +73,14 @@ function plain(THREE, v, f, extra = {}) {
   return new THREE.ShaderMaterial({ vertexShader: v, fragmentShader: f, uniforms: { uOpacity: { value: 1 }, uTime: { value: 0 }, ...extra }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
 }
 
-export function createRoom(THREE, scene) {
-  const group = new THREE.Group(); scene.add(group);
+export function createRoom(THREE, parent, { style, name }) {
+  const group = new THREE.Group(); parent.add(group);
   const fades = []; // [{ mat, key: 'floor'|'table'|'dome'|tier index }]
-  const own = (material, key, tint) => {
+  const S = style.stones; const M = style.metal;
+  // brass and gold are the first wing's metals: in another wing they are that wing's own (silver, copper, quicksilver...)
+  const metalOf = (material, tint) => (tint ? [material, tint] : material === 'brass' ? [M.frame, M.frameTint] : material === 'gold' ? [M.gilt, M.giltTint] : [material, null]);
+  const own = (material0, key, tint0) => {
+    const [material, tint] = metalOf(material0, tint0);
     const m = surface(THREE, material).clone();
     if (tint) { const c = new THREE.Color(tint); m.uniforms.uTint.value.set(c.r, c.g, c.b); }
     fades.push({ mat: m, key }); return m;
@@ -86,16 +94,15 @@ export function createRoom(THREE, scene) {
   };
 
   // ---- the floor, the stage and its inlay ------------------------------------------------------------------------
-  const pit = new THREE.CircleGeometry(19, 72); pit.rotateX(-Math.PI / 2); pit.translate(0, -0.3, -3);
-  add(pit, own('stone', 'floor', '#2f2c28'));
   // the stage: a drum of pale worked stone, the dark granite of the pit round it
   const stage = new THREE.CylinderGeometry(GEO.stageR, GEO.stageR + 0.08, 0.3, 96, 1); stage.translate(0, -0.15, 0);
-  add(stage, own('chalk', 'floor', '#a99c86'));
+  add(stage, own('chalk', 'floor', S.stage));
   const rim = new THREE.TorusGeometry(GEO.stageR + 0.02, 0.045, 6, 128); rim.rotateX(Math.PI / 2);
   const rim2 = new THREE.TorusGeometry(GEO.stageR * 0.86, 0.022, 6, 128); rim2.rotateX(Math.PI / 2); rim2.translate(0, 0.004, 0);
   add(merge(THREE, [rim, rim2]), own('brass', 'floor'));
   // the inlay: a seven-pointed star for the seven planets, their names cut round it (js/library/inlay.js)
-  const inlayR = GEO.stageR * 0.84; const { texture: inlayTex } = inlayTexture(THREE, inlayR);
+  const inlayR = GEO.stageR * 0.84;
+  const { texture: inlayTex } = inlayTexture(THREE, inlayR, style.id === 'sol' ? { metal: M } : { metal: M, names: style.aisles, signs: false, centre: style.sign });
   const inlayMat = new THREE.MeshBasicMaterial({ map: inlayTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, color: new THREE.Color(1.15, 1.08, 0.95) });
   const inlayGeo = new THREE.CircleGeometry(inlayR, 96); inlayGeo.rotateX(-Math.PI / 2); inlayGeo.translate(0, 0.003, 0);
   const inlayMesh = add(inlayGeo, inlayMat); inlayMesh.renderOrder = 1;
@@ -110,8 +117,8 @@ export function createRoom(THREE, scene) {
   for (let t = 0; t < TIERS; t += 1) {
     const r = radiusOf(t); const y = ledgeY(t);
     // dark granite risers under ledges of pale worked stone
-    add(tierGeometry(THREE, t, 'dark'), own('stone', t, t % 2 ? '#5a544c' : '#625b52'));
-    add(tierGeometry(THREE, t, 'pale'), own('chalk', t, '#988a72'));
+    add(tierGeometry(THREE, t, 'dark'), own('stone', t, t % 2 ? S.dark2 : S.dark));
+    add(tierGeometry(THREE, t, 'pale'), own('chalk', t, S.pale));
     const row = NICHES.filter((n) => n.tier === t);
     const wallPose = (n, d = 0) => { const rr = r + GEO.back + d; return { pos: [rr * Math.sin(n.angle), y, -rr * Math.cos(n.angle)], yaw: n.yaw }; };
     const recessMat = new THREE.ShaderMaterial({ vertexShader: RECESS_V, fragmentShader: RECESS_F, uniforms: { uOpacity: { value: 0 }, uTime: { value: 0 } }, transparent: true });
@@ -119,23 +126,17 @@ export function createRoom(THREE, scene) {
     const rg = recessGeo.clone(); const glow = new THREE.InstancedBufferAttribute(new Float32Array(AISLES * 4), 4); rg.setAttribute('aGlow', glow);
     const recess = instanced(rg, recessMat, row.map((n) => wallPose(n, -0.025)));
     instanced(frameGeo, own('brass', t), row.map((n) => wallPose(n, -0.05)));
-    instanced(daisGeo, own('chalk', t, '#b9ac95'), row.map((n) => ({ pos: n.pos, yaw: n.yaw })));
+    instanced(daisGeo, own('chalk', t, S.dais), row.map((n) => ({ pos: n.pos, yaw: n.yaw })));
     // pilasters between the niches (and at both ends), gilded capitals on them
     const piers = Array.from({ length: AISLES + 1 }, (_, k) => { const a = (angleOf(0) - (angleOf(1) - angleOf(0)) / 2) + k * (angleOf(1) - angleOf(0)); const rr = r + GEO.back - 0.07; return { pos: [rr * Math.sin(a), y, -rr * Math.cos(a)], yaw: -a }; });
-    instanced(pilGeo, own('chalk', t, '#ab9d84'), piers);
+    instanced(pilGeo, own('chalk', t, S.pilaster), piers);
     instanced(capGeo, own('gold', t), piers);
     tiers.push({ recess, glow });
   }
 
   // ---- Ole Worm's table --------------------------------------------------------------------------------------------
-  const [sx, sy, sz] = TABLE.size; const [tx, ty, tz] = TABLE.pos;
-  const top = new THREE.BoxGeometry(sx, sy, sz); top.translate(tx, ty, tz);
-  const legs = [-1, 1].flatMap((i) => [-1, 1].map((j) => { const g = new THREE.CylinderGeometry(0.07, 0.05, ty - sy / 2, 10); g.translate(tx + i * (sx / 2 - 0.2), (ty - sy / 2) / 2, tz + j * (sz / 2 - 0.15)); return g; }));
-  const stretcher = new THREE.BoxGeometry(sx - 0.4, 0.06, 0.06); stretcher.translate(tx, 0.22, tz);
-  add(merge(THREE, [top, ...legs, stretcher]), own('root', 'table'));
-  // a brass band round the top's edge (a frame, not a plate: the wood shows inside it)
-  const band = (w, d, x, z) => { const b = new THREE.BoxGeometry(w, sy + 0.02, d); b.translate(tx + x, ty, tz + z); return b; };
-  add(merge(THREE, [band(sx + 0.04, 0.03, 0, sz / 2), band(sx + 0.04, 0.03, 0, -sz / 2), band(0.03, sz, sx / 2, 0), band(0.03, sz, -sx / 2, 0)]), own('brass', 'table'));
+  // each wing has its own (js/library/tables.js): Ole Worm's in the first
+  const table = createTable(THREE, style.table, { own, add, style });
 
   // ---- the dome: brass cage, gilt bosses, the oculus, the shaft -----------------------------------------------------
   add(ribs(THREE, DOME, OCULUS.radius), own('brass', 'dome'));
@@ -156,8 +157,16 @@ export function createRoom(THREE, scene) {
   const up = new THREE.Vector3(0, 1, 0); const dir = new THREE.Vector3();
 
   // ---- the ends, the balustrades, the proscenium and the lamps ------------------------------------------------------
-  const { frieze } = createArchitecture(THREE, own, add);
-  const lamps = createLamps(THREE, group, { surface });
+  const { frieze } = createArchitecture(THREE, own, add, { style, name });
+  const lamps = createLamps(THREE, group, { surface, style });
+
+  // ---- the escutcheon: the wing's sign, numeral and name on the parapet over the middle aisle ----------------------
+  const { texture: escTex, aspect: escAspect } = escutcheon(THREE, { hue: style.hue, metal: M, sign: style.sign, numeral: style.numeral, name });
+  const escMat = new THREE.MeshBasicMaterial({ map: escTex, transparent: true, depthWrite: false });
+  const escH = 4.4; const escGeo = new THREE.PlaneGeometry(escH * escAspect, escH);
+  const rTop = radiusOf(TIERS - 1) + GEO.back; const yTop = ledgeY(TIERS - 1) + 1.75;
+  escGeo.translate(0, yTop + escH * 0.5 + 0.55, -(rTop - 0.4));
+  const esc = add(escGeo, escMat); esc.renderOrder = 2;
 
   function update({ time = 0, entry, shaft: sh, glows = new Map() }) {
     const level = (key) => (key === 'floor' ? entry.floor : key === 'table' ? entry.table : key === 'dome' ? entry.dome : entry.tiers[key]);
@@ -177,7 +186,11 @@ export function createRoom(THREE, scene) {
     group.traverse((o) => { if (o.material?.uniforms?.uOpacity && o !== shaft && o !== pool) o.visible = o.material.uniforms.uOpacity.value > 0.005; });
     inlayMat.opacity = entry.floor; inlayMesh.visible = entry.floor > 0.005;
     frieze.material.opacity = entry.tiers[0]; frieze.visible = entry.tiers[0] > 0.005;
+    escMat.opacity = entry.tiers[TIERS - 1]; esc.visible = entry.tiers[TIERS - 1] > 0.005;
+    for (const m of table.basics) m.opacity = entry.table;
+    table.update(time);
     lamps.update({ time, entry });
+    for (const m of table.basics) m.visible = entry.table > 0.005;
     // the shaft: from the oculus down to its wandering foot
     const top = OCULUS.pos; const foot = sh.foot;
     dir.set(top[0] - foot[0], top[1] - foot[1], top[2] - foot[2]); const len = dir.length();
@@ -188,7 +201,7 @@ export function createRoom(THREE, scene) {
   }
 
   return {
-    update,
-    dispose() { group.traverse((o) => { o.geometry?.dispose(); }); scene.remove(group); },
+    group, update,
+    dispose() { group.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose?.(); }); parent.remove(group); },
   };
 }

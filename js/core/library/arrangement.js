@@ -1,71 +1,134 @@
 /**
- * The arrangement of the Memorialium (pure, `mu-library/1`): which memento stands in which niche, what each is called,
- * and what the owner has named the tiers and aisles. Every operation returns a new arrangement and never changes the one
- * it is given; a fault is thrown as a RangeError with a plain message.
+ * The arrangement of the Memorialium (pure, `mu-library/2`): which wings stand round the rotunda, which memento stands in
+ * which niche of which wing, what each is called, and what the owner has named each wing's tiers and aisles. Every
+ * operation returns a new arrangement and never changes the one it is given; a fault is thrown as a RangeError with a
+ * plain message. An arrangement of the first format (`mu-library/1`, one theatre) migrates to a ring of one wing.
  *
- *   FORMAT · KINDS · defaultArrangement() · validate(x) -> [faults] · at(arr, tier, aisle) · byId(arr, id)
- *   place(arr, id, tier, aisle)   move into a niche; if it is taken, the two swap places
- *   rename(arr, id, name) · nameTier(arr, tier, name) · nameAisle(arr, aisle, name)
- *   add(arr, { name, kind, tier?, aisle?, href? }) -> { arrangement, id }   (into the given niche, or the first free one)
- *   remove(arr, id) · search(arr, query) -> [ids] · freeNiches(arr) · exportJSON(arr) · importJSON(text) -> arrangement
+ *   FORMAT · KINDS · defaultArrangement() · validate(x) -> [faults] · migrate(x) (v1 or v2 -> v2) · wingById(arr, id)
+ *   at(arr, wing, tier, aisle) · byId(arr, id) · place(arr, id, tier, aisle, wing?)  (a taken niche swaps, across wings too)
+ *   moveToWing(arr, id, wing) (into that wing's nearest free niche) · rename(arr, id, name)
+ *   nameTier(arr, wing, tier, name) · nameAisle(arr, wing, aisle, name) · renameWing(arr, wing, name)
+ *   addWing(arr, { name? }) -> { arrangement, id } · removeWing(arr, wing) (only an empty wing, never the last)
+ *   add(arr, { name, kind, wing?, tier?, aisle?, href? }) -> { arrangement, id } · remove(arr, id)
+ *   search(arr, query) -> [ids] · hitsByWing(arr, ids) -> { wing: count } · countByWing(arr) · freeNiches(arr, wing)
+ *   exportJSON(arr) · importJSON(text) -> arrangement (either format)
  *
- * A memento: { id, name, kind: 'book'|'article'|'topic', niche: { tier, aisle }, course: string|null, href: string|null,
- *   emblem: { kind: 'braid', ... } | { kind: 'empty' } }  (an empty jar "to be studied" until a course is compiled for it)
+ * A wing: { id, name, style (js/core/library/wings.js), tiers: 7 names, aisles: 7 names }.
+ * A memento: { id, name, kind: 'book'|'article'|'topic', wing, niche: { tier, aisle }, course, href, emblem }.
  */
 import { TIERS, AISLES } from './theatre.js';
+import { MAX_WINGS, GRADES, STYLE_IDS, styleOf, nextStyle } from './wings.js';
 
-export const FORMAT = 'mu-library/1';
+export const FORMAT = 'mu-library/2';
+export const FORMAT_V1 = 'mu-library/1';
 export const KINDS = Object.freeze(['book', 'article', 'topic']);
 export const MAX_NAME = 80;
 const EMBLEM_KINDS = ['braid', 'empty'];
 
-// Giulio Camillo's theatre: seven grades rising (Yates, The Art of Memory, ch. 6), seven planets as its columns.
-export const CAMILLO_TIERS = Object.freeze(['The Planets', 'The Banquet', 'The Cave', 'The Gorgon Sisters', 'Pasiphae and the Bull', 'The Sandals of Mercury', 'Prometheus']);
+export const CAMILLO_TIERS = GRADES;
 export const CAMILLO_AISLES = Object.freeze(['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn']);
 
-/** The emblem of Gödel, Escher, Bach: a gold strange loop braided from three strands, over sand (js/core/library/emblem.js). */
 export const GEB_EMBLEM = Object.freeze({ kind: 'braid', knot: 'trefoil', strands: Object.freeze(['gold', 'brass', 'gold']), ground: 'sand', glow: '#ffd36b', from: Object.freeze(['loops', 'canons']) });
 const EMPTY = Object.freeze({ kind: 'empty' });
+
+const wingOf = (id, style, name) => { const s = styleOf(style); return { id, name: name ?? s.title, style, tiers: [...GRADES], aisles: [...s.aisles] }; };
 
 export function defaultArrangement() {
   return {
     format: FORMAT,
-    tiers: [...CAMILLO_TIERS],
-    aisles: [...CAMILLO_AISLES],
+    wings: [wingOf('w1', 'sol')],
     mementos: [
-      { id: 'geb', name: 'Gödel, Escher, Bach', kind: 'book', niche: { tier: 0, aisle: 3 }, course: 'geb', href: null, emblem: GEB_EMBLEM },
-      { id: 'm2', name: 'A book to be studied', kind: 'book', niche: { tier: 1, aisle: 2 }, course: null, href: null, emblem: EMPTY },
-      { id: 'm3', name: 'An article to be studied', kind: 'article', niche: { tier: 1, aisle: 4 }, course: null, href: null, emblem: EMPTY },
-      { id: 'm4', name: 'A topic to be studied', kind: 'topic', niche: { tier: 2, aisle: 3 }, course: null, href: null, emblem: EMPTY },
+      { id: 'geb', name: 'Gödel, Escher, Bach', kind: 'book', wing: 'w1', niche: { tier: 0, aisle: 3 }, course: 'geb', href: null, emblem: GEB_EMBLEM },
+      { id: 'm2', name: 'A book to be studied', kind: 'book', wing: 'w1', niche: { tier: 1, aisle: 2 }, course: null, href: null, emblem: EMPTY },
+      { id: 'm3', name: 'An article to be studied', kind: 'article', wing: 'w1', niche: { tier: 1, aisle: 4 }, course: null, href: null, emblem: EMPTY },
+      { id: 'm4', name: 'A topic to be studied', kind: 'topic', wing: 'w1', niche: { tier: 2, aisle: 3 }, course: null, href: null, emblem: EMPTY },
     ],
   };
 }
 
 const inRange = (n, max) => Number.isInteger(n) && n >= 0 && n < max;
 const isName = (s) => typeof s === 'string' && s.trim().length > 0 && s.length <= MAX_NAME;
+const names = (x, n) => Array.isArray(x) && x.length === n && x.every(isName);
+
+function mementoFaults(m, f, ids) {
+  const who = typeof m?.id === 'string' ? m.id : '?';
+  if (typeof m?.id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(m.id)) f.push(`${who}: an id of lower-case letters, digits and dashes`);
+  else if (ids.has(m.id)) f.push(`${who}: the id is used twice`);
+  ids.add(m?.id);
+  if (!isName(m?.name)) f.push(`${who}: a name of 1 to ${MAX_NAME} characters`);
+  if (!KINDS.includes(m?.kind)) f.push(`${who}: kind is one of ${KINDS.join(', ')}`);
+  if (!inRange(m?.niche?.tier, TIERS) || !inRange(m?.niche?.aisle, AISLES)) f.push(`${who}: no such niche`);
+  if (m?.course !== null && typeof m?.course !== 'string') f.push(`${who}: course is a name or null`);
+  if (m?.href !== null && !(typeof m?.href === 'string' && /^(\.\/|https:\/\/)[^\s"'<>]*$/.test(m.href))) f.push(`${who}: href is a ./ or https:// address, or null`);
+  if (!EMBLEM_KINDS.includes(m?.emblem?.kind)) f.push(`${who}: emblem kind is one of ${EMBLEM_KINDS.join(', ')}`);
+  return who;
+}
 
 export function validate(x) {
   const f = [];
   if (!x || typeof x !== 'object') return ['not an arrangement'];
   if (x.format !== FORMAT) f.push(`format is not ${FORMAT}`);
-  if (!Array.isArray(x.tiers) || x.tiers.length !== TIERS || !x.tiers.every(isName)) f.push(`tiers: ${TIERS} names`);
-  if (!Array.isArray(x.aisles) || x.aisles.length !== AISLES || !x.aisles.every(isName)) f.push(`aisles: ${AISLES} names`);
+  if (!Array.isArray(x.wings) || x.wings.length < 1 || x.wings.length > MAX_WINGS) return [...f, `wings: 1 to ${MAX_WINGS}`];
+  const wids = new Set(); const styles = new Set();
+  for (const w of x.wings) {
+    const who = typeof w?.id === 'string' ? w.id : '?';
+    if (typeof w?.id !== 'string' || !/^w[0-9]{1,3}$/.test(w.id)) f.push(`${who}: a wing id like w1`);
+    else if (wids.has(w.id)) f.push(`${who}: the wing id is used twice`);
+    wids.add(w?.id);
+    if (!isName(w?.name)) f.push(`${who}: a wing name of 1 to ${MAX_NAME} characters`);
+    if (!STYLE_IDS.includes(w?.style)) f.push(`${who}: style is one of ${STYLE_IDS.join(', ')}`);
+    else if (styles.has(w.style)) f.push(`${who}: two wings in the style ${w.style}`);
+    styles.add(w?.style);
+    if (!names(w?.tiers, TIERS)) f.push(`${who}: tiers: ${TIERS} names`);
+    if (!names(w?.aisles, AISLES)) f.push(`${who}: aisles: ${AISLES} names`);
+  }
   if (!Array.isArray(x.mementos)) return [...f, 'mementos: a list'];
   const ids = new Set(); const places = new Set();
   for (const m of x.mementos) {
-    const who = typeof m?.id === 'string' ? m.id : '?';
-    if (typeof m?.id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(m.id)) f.push(`${who}: an id of lower-case letters, digits and dashes`);
-    else if (ids.has(m.id)) f.push(`${who}: the id is used twice`);
-    ids.add(m?.id);
-    if (!isName(m?.name)) f.push(`${who}: a name of 1 to ${MAX_NAME} characters`);
-    if (!KINDS.includes(m?.kind)) f.push(`${who}: kind is one of ${KINDS.join(', ')}`);
-    if (!inRange(m?.niche?.tier, TIERS) || !inRange(m?.niche?.aisle, AISLES)) f.push(`${who}: no such niche`);
-    else { const k = `${m.niche.tier}:${m.niche.aisle}`; if (places.has(k)) f.push(`${who}: its niche is taken twice`); places.add(k); }
-    if (m?.course !== null && typeof m?.course !== 'string') f.push(`${who}: course is a name or null`);
-    if (m?.href !== null && !(typeof m?.href === 'string' && /^(\.\/|https:\/\/)[^\s"'<>]*$/.test(m.href))) f.push(`${who}: href is a ./ or https:// address, or null`);
-    if (!EMBLEM_KINDS.includes(m?.emblem?.kind)) f.push(`${who}: emblem kind is one of ${EMBLEM_KINDS.join(', ')}`);
+    const who = mementoFaults(m, f, ids);
+    if (!wids.has(m?.wing)) f.push(`${who}: no wing "${m?.wing}"`);
+    else if (inRange(m?.niche?.tier, TIERS) && inRange(m?.niche?.aisle, AISLES)) {
+      const k = `${m.wing}:${m.niche.tier}:${m.niche.aisle}`; if (places.has(k)) f.push(`${who}: its niche is taken twice`); places.add(k);
+    }
   }
   return f;
+}
+
+/** The faults of a first-format arrangement (one theatre, no wings). */
+export function validateV1(x) {
+  const f = [];
+  if (!x || typeof x !== 'object') return ['not an arrangement'];
+  if (x.format !== FORMAT_V1) f.push(`format is not ${FORMAT_V1}`);
+  if (!names(x.tiers, TIERS)) f.push(`tiers: ${TIERS} names`);
+  if (!names(x.aisles, AISLES)) f.push(`aisles: ${AISLES} names`);
+  if (!Array.isArray(x.mementos)) return [...f, 'mementos: a list'];
+  const ids = new Set(); const places = new Set();
+  for (const m of x.mementos) {
+    const who = mementoFaults(m, f, ids);
+    if (inRange(m?.niche?.tier, TIERS) && inRange(m?.niche?.aisle, AISLES)) { const k = `${m.niche.tier}:${m.niche.aisle}`; if (places.has(k)) f.push(`${who}: its niche is taken twice`); places.add(k); }
+  }
+  return f;
+}
+
+const copy = (arr) => ({
+  ...arr,
+  wings: arr.wings.map((w) => ({ ...w, tiers: [...w.tiers], aisles: [...w.aisles] })),
+  mementos: arr.mementos.map((m) => ({ ...m, niche: { ...m.niche } })),
+});
+
+/** Either format in, the second out: a single theatre becomes wing w1 (the Gilded Wing) with all its mementos and names. */
+export function migrate(x) {
+  if (x?.format === FORMAT) {
+    const f = validate(x); if (f.length) throw new RangeError(f.slice(0, 3).join('; '));
+    return copy(x);
+  }
+  const f = validateV1(x);
+  if (f.length) throw new RangeError(f.slice(0, 3).join('; '));
+  return checked({
+    format: FORMAT,
+    wings: [{ id: 'w1', name: styleOf('sol').title, style: 'sol', tiers: [...x.tiers], aisles: [...x.aisles] }],
+    mementos: x.mementos.map((m) => ({ ...m, wing: 'w1', niche: { ...m.niche } })),
+  });
 }
 
 function checked(arr) {
@@ -74,105 +137,137 @@ function checked(arr) {
   return arr;
 }
 
-const copy = (arr) => ({ ...arr, tiers: [...arr.tiers], aisles: [...arr.aisles], mementos: arr.mementos.map((m) => ({ ...m, niche: { ...m.niche } })) });
-
-export const at = (arr, tier, aisle) => arr.mementos.find((m) => m.niche.tier === tier && m.niche.aisle === aisle) ?? null;
+export const wingById = (arr, id) => arr.wings.find((w) => w.id === id) ?? null;
+export const at = (arr, wing, tier, aisle) => arr.mementos.find((m) => m.wing === wing && m.niche.tier === tier && m.niche.aisle === aisle) ?? null;
 export const byId = (arr, id) => arr.mementos.find((m) => m.id === id) ?? null;
 
-function need(arr, id) {
-  const m = byId(arr, id);
-  if (!m) throw new RangeError(`no memento "${id}"`);
-  return m;
-}
+function need(arr, id) { const m = byId(arr, id); if (!m) throw new RangeError(`no memento "${id}"`); return m; }
+function needWing(arr, id) { const w = wingById(arr, id); if (!w) throw new RangeError(`no wing "${id}"`); return w; }
 
-export function place(arr, id, tier, aisle) {
-  const m = need(arr, id);
+export function place(arr, id, tier, aisle, wing) {
+  const m = need(arr, id); const w = wing ?? m.wing; needWing(arr, w);
   if (!inRange(tier, TIERS) || !inRange(aisle, AISLES)) throw new RangeError(`no niche at tier ${tier}, aisle ${aisle}`);
-  const other = at(arr, tier, aisle);
-  const from = { ...m.niche };
-  return checked({
-    ...copy(arr),
-    mementos: arr.mementos.map((x) => {
-      if (x.id === m.id) return { ...x, niche: { tier, aisle } };
-      if (other && x.id === other.id) return { ...x, niche: from };
-      return { ...x, niche: { ...x.niche } };
-    }),
+  const other = at(arr, w, tier, aisle);
+  const from = { wing: m.wing, niche: { ...m.niche } };
+  const out = copy(arr);
+  out.mementos = out.mementos.map((x) => {
+    if (x.id === m.id) return { ...x, wing: w, niche: { tier, aisle } };
+    if (other && x.id === other.id) return { ...x, wing: from.wing, niche: from.niche };
+    return x;
   });
+  return checked(out);
 }
 
-const clean = (name) => String(name ?? '').replace(/\s+/g, ' ').trim();
-
-export function rename(arr, id, name) {
-  need(arr, id); const n = clean(name);
-  if (!isName(n)) throw new RangeError(`a name has 1 to ${MAX_NAME} characters`);
-  return checked({ ...copy(arr), mementos: arr.mementos.map((x) => (x.id === id ? { ...x, niche: { ...x.niche }, name: n } : { ...x, niche: { ...x.niche } })) });
-}
-
-export function nameTier(arr, tier, name) {
-  const n = clean(name);
-  if (!inRange(tier, TIERS)) throw new RangeError(`no tier ${tier}`);
-  if (!isName(n)) throw new RangeError(`a name has 1 to ${MAX_NAME} characters`);
-  const out = copy(arr); out.tiers[tier] = n; return checked(out);
-}
-
-export function nameAisle(arr, aisle, name) {
-  const n = clean(name);
-  if (!inRange(aisle, AISLES)) throw new RangeError(`no aisle ${aisle}`);
-  if (!isName(n)) throw new RangeError(`a name has 1 to ${MAX_NAME} characters`);
-  const out = copy(arr); out.aisles[aisle] = n; return checked(out);
-}
-
-/** Free niches, nearest the stage first (lowest tier, then from the centre aisle outwards). */
-export function freeNiches(arr) {
+/** Free niches of a wing, nearest the stage first (lowest tier, then from the centre aisle outwards). */
+export function freeNiches(arr, wing) {
   const out = [];
-  for (let t = 0; t < TIERS; t += 1) {
-    const order = Array.from({ length: AISLES }, (_, a) => a).sort((a, b) => Math.abs(a - 3) - Math.abs(b - 3) || a - b);
-    for (const a of order) if (!at(arr, t, a)) out.push({ tier: t, aisle: a });
-  }
+  const order = Array.from({ length: AISLES }, (_, a) => a).sort((a, b) => Math.abs(a - 3) - Math.abs(b - 3) || a - b);
+  for (let t = 0; t < TIERS; t += 1) for (const a of order) if (!at(arr, wing, t, a)) out.push({ tier: t, aisle: a });
   return out;
 }
 
-function nextId(arr) {
-  let k = arr.mementos.length + 1;
-  while (byId(arr, `m${k}`)) k += 1;
-  return `m${k}`;
+export function moveToWing(arr, id, wing) {
+  const m = need(arr, id); const w = needWing(arr, wing);
+  if (m.wing === wing) return copy(arr);
+  const spot = freeNiches(arr, wing)[0];
+  if (!spot) throw new RangeError(`every niche of ${w.name} is taken`);
+  return place(arr, id, spot.tier, spot.aisle, wing);
 }
 
-export function add(arr, { name, kind = 'book', tier, aisle, href = null } = {}) {
-  const n = clean(name);
-  if (!isName(n)) throw new RangeError(`a name has 1 to ${MAX_NAME} characters`);
+const clean = (name) => String(name ?? '').replace(/\s+/g, ' ').trim();
+function cleanName(name) { const n = clean(name); if (!isName(n)) throw new RangeError(`a name has 1 to ${MAX_NAME} characters`); return n; }
+
+export function rename(arr, id, name) {
+  need(arr, id); const n = cleanName(name);
+  const out = copy(arr); out.mementos = out.mementos.map((x) => (x.id === id ? { ...x, name: n } : x)); return checked(out);
+}
+
+function withWing(arr, wing, change) {
+  needWing(arr, wing); const out = copy(arr);
+  out.wings = out.wings.map((w) => (w.id === wing ? change(w) : w)); return checked(out);
+}
+
+export function nameTier(arr, wing, tier, name) {
+  if (!inRange(tier, TIERS)) throw new RangeError(`no tier ${tier}`);
+  const n = cleanName(name); return withWing(arr, wing, (w) => { const t = [...w.tiers]; t[tier] = n; return { ...w, tiers: t }; });
+}
+
+export function nameAisle(arr, wing, aisle, name) {
+  if (!inRange(aisle, AISLES)) throw new RangeError(`no aisle ${aisle}`);
+  const n = cleanName(name); return withWing(arr, wing, (w) => { const a = [...w.aisles]; a[aisle] = n; return { ...w, aisles: a }; });
+}
+
+export function renameWing(arr, wing, name) { const n = cleanName(name); return withWing(arr, wing, (w) => ({ ...w, name: n })); }
+
+function nextWingId(arr) { let k = 1; while (wingById(arr, `w${k}`)) k += 1; return `w${k}`; }
+
+/** A new wing takes the next free style (its stone, metal, lamps, table and aisle names); at eight the ring is full. */
+export function addWing(arr, { name } = {}) {
+  if (arr.wings.length >= MAX_WINGS) throw new RangeError(`the ring is full: ${MAX_WINGS} wings stand round the rotunda`);
+  const s = nextStyle(arr.wings.map((w) => w.style));
+  const id = nextWingId(arr);
+  const out = copy(arr); out.wings.push(wingOf(id, s.id, name === undefined ? undefined : cleanName(name)));
+  return { arrangement: checked(out), id };
+}
+
+export function removeWing(arr, wing) {
+  const w = needWing(arr, wing);
+  if (arr.wings.length === 1) throw new RangeError('the last wing cannot be taken down');
+  const n = arr.mementos.filter((m) => m.wing === wing).length;
+  if (n) throw new RangeError(`${w.name} still holds ${n} memento${n === 1 ? '' : 's'}: move them first`);
+  const out = copy(arr); out.wings = out.wings.filter((x) => x.id !== wing); return checked(out);
+}
+
+function nextId(arr) { let k = arr.mementos.length + 1; while (byId(arr, `m${k}`)) k += 1; return `m${k}`; }
+
+export function add(arr, { name, kind = 'book', wing, tier, aisle, href = null } = {}) {
+  const n = cleanName(name);
   if (!KINDS.includes(kind)) throw new RangeError(`kind is one of ${KINDS.join(', ')}`);
-  let spot = tier === undefined ? freeNiches(arr)[0] : { tier, aisle };
-  if (!spot) throw new RangeError('every niche is taken');
-  if (at(arr, spot.tier, spot.aisle)) throw new RangeError('that niche is taken');
+  let w = wing; let spot;
+  if (tier !== undefined && tier !== null) {
+    w = w ?? arr.wings[0].id; needWing(arr, w); spot = { tier, aisle };
+    if (at(arr, w, tier, aisle)) throw new RangeError('that niche is taken');
+  } else {
+    const order = w ? [w, ...arr.wings.map((x) => x.id).filter((x) => x !== w)] : arr.wings.map((x) => x.id);
+    if (w) needWing(arr, w);
+    for (const id of order) { const s = freeNiches(arr, id)[0]; if (s) { w = id; spot = s; break; } }
+    if (!spot) throw new RangeError('every niche of every wing is taken: add a wing');
+  }
   const id = nextId(arr);
-  const m = { id, name: n, kind, niche: { tier: spot.tier, aisle: spot.aisle }, course: null, href: href || null, emblem: EMPTY };
-  return { arrangement: checked({ ...copy(arr), mementos: [...copy(arr).mementos, m] }), id };
+  const out = copy(arr);
+  out.mementos.push({ id, name: n, kind, wing: w, niche: { tier: spot.tier, aisle: spot.aisle }, course: null, href: href || null, emblem: EMPTY });
+  return { arrangement: checked(out), id };
 }
 
 export function remove(arr, id) {
-  need(arr, id);
-  const out = copy(arr); out.mementos = out.mementos.filter((m) => m.id !== id); return checked(out);
+  need(arr, id); const out = copy(arr); out.mementos = out.mementos.filter((m) => m.id !== id); return checked(out);
 }
 
 const fold = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-/** Mementos whose name, kind, tier or aisle holds every word of the query (accents and case ignored). */
+/** Mementos in any wing whose name, kind, wing (name, numeral, planet), tier or aisle holds every word of the query. */
 export function search(arr, query) {
   const words = fold(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   return arr.mementos.filter((m) => {
-    const hay = fold(`${m.name} ${m.kind} ${arr.tiers[m.niche.tier]} ${arr.aisles[m.niche.aisle]}`);
-    return words.every((w) => hay.includes(w));
+    const w = wingById(arr, m.wing); const s = styleOf(w.style);
+    const hay = fold(`${m.name} ${m.kind} ${w.name} ${s.planet} ${w.tiers[m.niche.tier]} ${w.aisles[m.niche.aisle]}`);
+    return words.every((x) => hay.includes(x));
   }).map((m) => m.id);
 }
+
+export function hitsByWing(arr, ids) {
+  const out = Object.fromEntries(arr.wings.map((w) => [w.id, 0]));
+  for (const id of ids) { const m = byId(arr, id); if (m) out[m.wing] += 1; }
+  return out;
+}
+
+export const countByWing = (arr) => hitsByWing(arr, arr.mementos.map((m) => m.id));
 
 export const exportJSON = (arr) => `${JSON.stringify(checked(arr), null, 2)}\n`;
 
 export function importJSON(text) {
   let x;
   try { x = JSON.parse(text); } catch { throw new RangeError('the file is not JSON'); }
-  const f = validate(x);
-  if (f.length) throw new RangeError(`the file is not a ${FORMAT} arrangement: ${f.slice(0, 3).join('; ')}`);
-  return copy(x);
+  try { return migrate(x); } catch (e) { throw new RangeError(`the file is not a ${FORMAT} (or ${FORMAT_V1}) arrangement: ${e.message}`); }
 }

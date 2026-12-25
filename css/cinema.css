@@ -288,3 +288,7 @@
 .cine-notes__p code { font: 400 14px/1 var(--mu-font-mono); color: var(--mu-cine-sand); }
 .cine-notes__mark { display: inline-block; margin: 0 4px; padding: 0 6px; border-radius: 6px; font: 600 10px/1.7 var(--mu-font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu-cine-gold); background: color-mix(in srgb, var(--mu-cine-gold) 14%, transparent); }
 @media (max-width: 700px) { .cine-notes { top: auto; left: 8px; right: 8px; bottom: 120px; width: auto; max-height: 52vh; } }
+
+/* the palace map: the way back to the library sits beside Index */
+.cine-palace__tools { display: flex; gap: 10px; align-items: center; }
+.cine-palace__tools a.cine-btn { text-decoration: none; }

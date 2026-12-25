@@ -6,9 +6,11 @@
  * and halos, one for the pools, two small instanced meshes for the bowls and candles; no shadow maps, no post pass.
  * Every flame gutters by flicker(t, seed) (js/core/library/motion.js), uploaded once a frame.
  *
- *   createLamps(THREE, group, { surface }) -> { update({ time, entry }) }
+ *   createLamps(THREE, group, { surface, style }) -> { update({ time, entry }) }
+ * Wings: every wing's lamps burn with its own salt (style.flame: sodium gold in the first, strontium crimson, boron green,
+ * copper teal, potassium lilac...), the colour of its flames, halos and pools; positions are in the wing's own frame.
  */
-import { lamps as lampList, cheekSteps, GEO, ledgeY, radiusOf, TABLE, TIERS } from '../core/library/theatre.js';
+import { lamps as lampList, cheekSteps, GEO, ledgeY, radiusOf, TABLE, TABLES, TIERS } from '../core/library/theatre.js';
 import { flicker } from '../core/library/motion.js';
 
 const BB_V = `
@@ -16,14 +18,14 @@ attribute vec3 iPos; attribute vec2 iSize; attribute float iKind; attribute floa
 varying vec2 vUv; varying float vKind; varying float vLight;
 void main() {
   vUv = uv; vKind = iKind; vLight = iLight;
-  vec4 mv = viewMatrix * vec4(iPos, 1.0);
+  vec4 mv = viewMatrix * modelMatrix * vec4(iPos, 1.0);
   // a flame stands on its wick: its quad grows upward from the point; a halo is centred on it
   vec2 off = iKind < 0.5 ? vec2(position.x, position.y + 0.32) * iSize : position.xy * iSize;
   mv.xy += off;
   gl_Position = projectionMatrix * mv;
 }`;
 const BB_F = `
-uniform float uTime; varying vec2 vUv; varying float vKind; varying float vLight;
+uniform float uTime; uniform vec3 uEdge, uBody, uHeart, uPool; varying vec2 vUv; varying float vKind; varying float vLight;
 void main() {
   if (vLight < 0.004) discard;
   vec2 c = vUv - vec2(0.5, 0.5);
@@ -34,14 +36,14 @@ void main() {
     float d = length(vec2(q.x * 2.0, q.y < 0.0 ? q.y * 3.2 : q.y * 1.05));
     float body = smoothstep(0.62, 0.18, d);
     float heart = smoothstep(0.32, 0.0, length(vec2(c.x * 3.4, (vUv.y - 0.3) * 2.2)));
-    col = mix(vec3(1.0, 0.42, 0.08), vec3(1.0, 0.86, 0.5), body) + vec3(1.0, 0.97, 0.86) * heart * 1.4;
+    col = mix(uEdge, uBody, body) + uHeart * heart * 1.4;
     col += vec3(0.2, 0.35, 1.0) * smoothstep(0.12, 0.0, abs(vUv.y - 0.14)) * smoothstep(0.2, 0.0, abs(c.x)) * 0.5;
     a = body;
   } else {
     // a halo: the glow round a flame in a dark room, warm and wide, a little brighter at the core
     float r = length(c) * 2.0;
     a = (exp(-r * r * 5.0) * 0.55 + exp(-r * 2.6) * 0.35) * smoothstep(1.0, 0.82, r);
-    col = mix(vec3(1.0, 0.5, 0.2), vec3(1.0, 0.8, 0.5), exp(-r * 4.0));
+    col = mix(uPool, mix(uBody, uHeart, 0.3), exp(-r * 4.0));
   }
   gl_FragColor = vec4(col * a * vLight, 1.0);
 }`;
@@ -49,16 +51,16 @@ void main() {
 const POOL_V = `
 attribute vec3 aCentre; attribute float aReach; attribute float aLamp;
 varying vec3 vW; varying vec3 vC; varying float vReach; varying float vLamp;
-void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vC = aCentre; vReach = aReach; vLamp = aLamp; gl_Position = projectionMatrix * viewMatrix * w; }`;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = position; vC = aCentre; vReach = aReach; vLamp = aLamp; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const POOL_F = `
-uniform float uLight[LAMPS]; varying vec3 vW; varying vec3 vC; varying float vReach; varying float vLamp;
+uniform float uLight[LAMPS]; uniform vec3 uPool; varying vec3 vW; varying vec3 vC; varying float vReach; varying float vLamp;
 void main() {
   float k = 0.0; int id = int(vLamp + 0.5);
   for (int i = 0; i < LAMPS; i++) if (i == id) k = uLight[i];
   float d = length(vW - vC) / vReach;
   float a = k * (1.0 / (1.0 + 9.0 * d * d) - 0.1) / 0.9 * smoothstep(1.0, 0.6, d);
   if (a <= 0.002) discard;
-  gl_FragColor = vec4(vec3(1.0, 0.6, 0.27) * a * 0.42, 1.0);
+  gl_FragColor = vec4(uPool * a * 0.42, 1.0);
 }`;
 
 /** A patch of a surface as a grid: fn(u, v) -> [x, y, z], u and v in 0..1. */
@@ -71,8 +73,11 @@ function patch(fn, nu, nv) {
 }
 const at = (r, a, y) => [r * Math.sin(a), y, -r * Math.cos(a)];
 
-export function createLamps(THREE, group, { surface }) {
-  const list = lampList(); const N = list.length;
+export function createLamps(THREE, group, { surface, style }) {
+  const list = lampList(style.table); const N = list.length;
+  const F = style.flame; const col = (h) => new THREE.Vector3(...[1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255));
+  // the first wing's pool was a warm (1, 0.6, 0.27): every wing's pool is its own salt's colour at that strength
+  const flame = { uEdge: { value: col(F.edge) }, uBody: { value: col(F.body) }, uHeart: { value: col(F.heart) }, uPool: { value: col(F.pool) } };
 
   // ---- flames and halos: one instanced quad, two instances per lamp -----------------------------------------------
   const quad = new THREE.PlaneGeometry(1, 1);
@@ -91,7 +96,7 @@ export function createLamps(THREE, group, { surface }) {
   geo.setAttribute('iKind', new THREE.InstancedBufferAttribute(iKind, 1));
   const light = new THREE.InstancedBufferAttribute(iLight, 1); geo.setAttribute('iLight', light);
   geo.instanceCount = N * 2;
-  const bbMat = new THREE.ShaderMaterial({ vertexShader: BB_V, fragmentShader: BB_F, uniforms: { uTime: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const bbMat = new THREE.ShaderMaterial({ vertexShader: BB_V, fragmentShader: BB_F, uniforms: { uTime: { value: 0 }, ...flame }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const bb = new THREE.Mesh(geo, bbMat); bb.frustumCulled = false; bb.renderOrder = 7; group.add(bb);
 
   // ---- pools on the stone near each flame --------------------------------------------------------------------------
@@ -102,7 +107,9 @@ export function createLamps(THREE, group, { surface }) {
     if (l.kind === 'candle') {
       // the table top round the candle
       const y = TABLE.pos[1] + TABLE.size[1] / 2 + 0.003; const [sx, , sz] = TABLE.size;
-      push(patch((u, v) => [TABLE.pos[0] + (u - 0.5) * sx, y, TABLE.pos[2] + (v - 0.5) * sz], 12, 4), l.pos, 1.6, k);
+      const t = TABLES[style.table] ?? TABLES.worm;
+      if (t.shape === 'round') push(patch((u, v) => [TABLE.pos[0] + Math.sin(u * 2 * Math.PI) * t.r * v, y + 0.002, TABLE.pos[2] - Math.cos(u * 2 * Math.PI) * t.r * v], 32, 3), l.pos, 1.6, k);
+      else push(patch((u, v) => [TABLE.pos[0] + (u - 0.5) * sx, y, TABLE.pos[2] + (v - 0.5) * (style.table === 'map' ? 1.55 : sz)], 12, 4), l.pos, 1.6, k);
       return;
     }
     const t = Number(l.id.slice(2)); const side = l.id[1] === 'L' ? -1 : 1;
@@ -127,12 +134,12 @@ export function createLamps(THREE, group, { surface }) {
   pg.setAttribute('aReach', new THREE.Float32BufferAttribute(reach, 1));
   pg.setAttribute('aLamp', new THREE.Float32BufferAttribute(lampIx, 1));
   const lightArr = new Array(N).fill(0);
-  const poolMat = new THREE.ShaderMaterial({ vertexShader: POOL_V, fragmentShader: POOL_F, defines: { LAMPS: N }, uniforms: { uLight: { value: lightArr } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const poolMat = new THREE.ShaderMaterial({ vertexShader: POOL_V, fragmentShader: POOL_F, defines: { LAMPS: N }, uniforms: { uLight: { value: lightArr }, uPool: flame.uPool }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const pools = new THREE.Mesh(pg, poolMat); pools.frustumCulled = false; pools.renderOrder = 3; group.add(pools);
 
   // ---- the bodies: brass oil lamps on the newels, wax candles in brass sticks on the table --------------------------
   const fades = [];
-  const own = (material, tint) => { const m = surface(THREE, material).clone(); if (tint) { const c = new THREE.Color(tint); m.uniforms.uTint.value.set(c.r, c.g, c.b); } fades.push(m); return m; };
+  const own = (material0, tint0) => { const [material, tint] = material0 === 'brass' && !tint0 ? [style.metal.frame, style.metal.frameTint] : [material0, tint0]; const m = surface(THREE, material).clone(); if (tint) { const c = new THREE.Color(tint); m.uniforms.uTint.value.set(c.r, c.g, c.b); } fades.push(m); return m; };
   const dummy = new THREE.Object3D();
   const oil = list.filter((l) => l.kind === 'oil'); const candles = list.filter((l) => l.kind === 'candle');
   // a shallow bowl with a spout and a ring foot, on a short stem

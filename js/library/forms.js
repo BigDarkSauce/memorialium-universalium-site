@@ -107,9 +107,10 @@ export function star(k, u, R = GEO.stageR * 0.84 * 0.83 - 0.08) {
 export function skyForm(n) {
   const f = blankForm(n); const w = writer(f);
   for (let j = 0; j < n; j += 1) {
-    const z = 0.08 + 0.92 * hash(j, 31); const a = hash(j, 32) * Math.PI * 2; const q = Math.sqrt(1 - z * z); const R = 70;
+    // far enough that a ring of eight wings still stands well inside it (docs/rebuild/library/00-DESIGN.md, Wings)
+    const z = 0.08 + 0.92 * hash(j, 31); const a = hash(j, 32) * Math.PI * 2; const q = Math.sqrt(1 - z * z); const R = 190;
     const bright = hash(j, 33) ** 6;
-    w.put([R * q * Math.sin(a), R * z - 4, -6 - R * q * Math.cos(a)], hash(j, 34) < 0.8 ? 'starlight' : 'light', 0.25 + 1.6 * bright);
+    w.put([R * q * Math.sin(a), R * z - 4, -R * q * Math.cos(a)], hash(j, 34) < 0.8 ? 'starlight' : 'light', 0.25 + 1.6 * bright);
   }
   return f;
 }

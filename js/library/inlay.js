@@ -12,9 +12,11 @@ import { heptagram, PLANETS } from '../core/library/theatre.js';
 const SIGNS = { Moon: '\u263D', Mercury: '\u263F', Venus: '\u2640', Sun: '\u2609', Mars: '\u2642', Jupiter: '\u2643', Saturn: '\u2644' };
 const SERIF = () => getComputedStyle(document.documentElement).getPropertyValue('--mu-font-serif').trim() || 'serif';
 
-function gold(g, x0, y0, x1, y1) {
+const GOLD = Object.freeze({ light: '#fff0b8', mid: '#f0c766', deep: '#a87a26' });
+/** A metal's gilt as a gradient: its light, its body, its shade (a wing's metal: gold, silver, copper...). */
+function gold(g, x0, y0, x1, y1, m = GOLD) {
   const gr = g.createLinearGradient(x0, y0, x1, y1);
-  gr.addColorStop(0, '#fff0b8'); gr.addColorStop(0.35, '#f0c766'); gr.addColorStop(0.6, '#b98a2e'); gr.addColorStop(0.85, '#f7d98a'); gr.addColorStop(1, '#a87a26');
+  gr.addColorStop(0, m.light); gr.addColorStop(0.35, m.mid); gr.addColorStop(0.6, m.deep); gr.addColorStop(0.85, m.mid); gr.addColorStop(1, m.deep);
   return gr;
 }
 
@@ -23,10 +25,10 @@ function texture(THREE, canvas, aniso = 8) {
   t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
 }
 
-export function inlayTexture(THREE, R) {
+export function inlayTexture(THREE, R, { metal = GOLD, names = PLANETS, signs = true, centre = null } = {}) {
   const size = 2048; const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
   const s = size / (2 * R); const X = (x) => size / 2 + x * s; const Z = (z) => size / 2 + z * s;
-  const G = gold(g, 0, 0, size, size);
+  const G = gold(g, 0, 0, size, size, metal);
   const ring = (r, w, style = G) => { g.beginPath(); g.arc(size / 2, size / 2, r * s, 0, Math.PI * 2); g.lineWidth = w * s; g.strokeStyle = style; g.stroke(); };
   // the name ring: two fillets, the names between them
   const rOut = R * 0.985; const rIn = R * 0.83; const rMid = (rOut + rIn) / 2;
@@ -51,20 +53,25 @@ export function inlayTexture(THREE, R) {
     g.fillStyle = 'rgba(214,170,80,0.85)'; g.fill(); g.lineWidth = 0.006 * s; g.strokeStyle = G; g.stroke();
   }
   ring(0.07, 0.02);
+  if (centre) { g.save(); g.translate(size / 2, size / 2); g.font = `${Math.round(0.34 * s)}px "Segoe UI Symbol", "DejaVu Sans", serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(20,14,8,0.85)'; g.beginPath(); g.arc(0, 0, 0.24 * s, 0, Math.PI * 2); g.fill(); g.fillStyle = G; g.fillText(`${centre}\uFE0E`, 0, 0.02 * s); g.restore(); }
   // a roundel at every point, with the planet's sign
   for (let k = 0; k < 7; k += 1) {
     const [x, z] = heptagram(Rs + 0.04, 2).points[k]; const rr = 0.13;
     g.beginPath(); g.arc(X(x), Z(z), rr * s, 0, Math.PI * 2); g.fillStyle = 'rgba(30,24,18,0.95)'; g.fill(); g.lineWidth = 0.022 * s; g.strokeStyle = G; g.stroke();
     g.save(); g.translate(X(x), Z(z)); g.rotate(h.angle(k) + (Math.abs(h.angle(k)) > Math.PI / 2 ? Math.PI : 0));
     g.font = `${Math.round(0.17 * s)}px "Segoe UI Symbol", "DejaVu Sans", serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = G;
-    g.fillText(`${SIGNS[PLANETS[k]]}\uFE0E`, 0, 0.01 * s); g.restore();
+    g.fillText(signs ? `${SIGNS[PLANETS[k]]}\uFE0E` : ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][k], 0, 0.01 * s); g.restore();
   }
   // the names, cut round the ring at their points; on the near half they turn to read from the stage's front
   const px = Math.round((rOut - rIn - 0.09) * s * 0.78);
   g.font = `600 ${px}px ${SERIF()}`; g.textBaseline = 'middle'; g.fillStyle = G;
   for (let k = 0; k < 7; k += 1) {
-    const word = PLANETS[k].toUpperCase(); const a = h.angle(k); const flip = Math.abs(a) > Math.PI / 2;
-    const track = px * 0.32; const widths = [...word].map((ch) => g.measureText(ch).width + track); const total = widths.reduce((x, y) => x + y, 0) - track;
+    const word = String(names[k]).toUpperCase().slice(0, 14); const a = h.angle(k); const flip = Math.abs(a) > Math.PI / 2;
+    // a long name is cut smaller, so that each keeps within its seventh of the ring
+    let wpx = px; g.font = `600 ${wpx}px ${SERIF()}`;
+    const fit = () => [...word].reduce((x, ch) => x + g.measureText(ch).width + wpx * 0.32, 0) - wpx * 0.32;
+    while (fit() > rMid * s * ((2 * Math.PI) / 7) * 0.8 && wpx > px * 0.45) { wpx -= 2; g.font = `600 ${wpx}px ${SERIF()}`; }
+    const track = wpx * 0.32; const widths = [...word].map((ch) => g.measureText(ch).width + track); const total = widths.reduce((x, y) => x + y, 0) - track;
     let along = -total / 2;
     for (let i = 0; i < word.length; i += 1) {
       const j = i; const w = widths[j] - track;
@@ -84,7 +91,7 @@ export function inlayTexture(THREE, R) {
 }
 
 /** Gilt capitals on a dark bronze plate (or on nothing), one line per '\n': crisp at the size they are seen. */
-export function giltText(THREE, text, { px = 96, plate = true, track = 0.12, caps = true } = {}) {
+export function giltText(THREE, text, { px = 96, plate = true, track = 0.12, caps = true, metal = GOLD } = {}) {
   const c = document.createElement('canvas'); const g = c.getContext('2d');
   const lines = (caps ? text.toUpperCase() : text).split('\n'); const font = `600 ${px}px ${SERIF()}`; g.font = font;
   const spacing = px * track; const lead = px * 1.12;
@@ -94,9 +101,9 @@ export function giltText(THREE, text, { px = 96, plate = true, track = 0.12, cap
   if (plate) {
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3a2a14'); gr.addColorStop(0.5, '#22180b'); gr.addColorStop(1, '#3a2a14');
     g.fillStyle = gr; g.fillRect(0, 0, c.width, h);
-    g.strokeStyle = gold(g, 0, 0, c.width, h); g.lineWidth = Math.max(2, px * 0.05); g.strokeRect(px * 0.08, px * 0.08, c.width - px * 0.16, h - px * 0.16);
+    g.strokeStyle = gold(g, 0, 0, c.width, h, metal); g.lineWidth = Math.max(2, px * 0.05); g.strokeRect(px * 0.08, px * 0.08, c.width - px * 0.16, h - px * 0.16);
   }
-  const G = gold(g, 0, 0, 0, h);
+  const G = gold(g, 0, 0, 0, h, metal);
   lines.forEach((line, i) => {
     let x = (c.width - width(line)) / 2; const y = px * 0.275 + lead * (i + 0.5);
     for (const ch of line) {
@@ -106,4 +113,38 @@ export function giltText(THREE, text, { px = 96, plate = true, track = 0.12, cap
     }
   });
   return { texture: texture(THREE, c, 8), aspect: c.width / h };
+}
+
+/**
+ * A wing's escutcheon (docs/rebuild/library/00-DESIGN.md, Wings): a roundel of enamel in the wing's own colour, rimmed in
+ * its metal, the planet's sign large in the middle and the numeral above it, and below a ribbon with the wing's name. It
+ * stands on the parapet over the middle aisle, where the eye goes first, so a glance says which wing this is.
+ *   escutcheon(THREE, { hue, metal, sign, numeral, name }) -> { texture, aspect }
+ */
+export function escutcheon(THREE, { hue, metal = GOLD, sign, numeral, name }) {
+  const W = 1024; const H = 820; const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const cx = W / 2; const cy = 330; const R = 300; const G = gold(g, cx - R, cy - R, cx + R, cy + R, metal);
+  // the field: enamel deepening to its rim, a faint ray of light across it
+  const f = g.createRadialGradient(cx - R * 0.25, cy - R * 0.3, R * 0.1, cx, cy, R);
+  const dim = (k) => `rgb(${[1, 3, 5].map((i) => Math.round(parseInt(hue.slice(i, i + 2), 16) * k)).join(',')})`;
+  f.addColorStop(0, dim(0.95)); f.addColorStop(0.55, dim(0.5)); f.addColorStop(1, dim(0.12));
+  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = f; g.fill();
+  g.lineWidth = 30; g.strokeStyle = G; g.stroke();
+  g.beginPath(); g.arc(cx, cy, R - 34, 0, Math.PI * 2); g.lineWidth = 5; g.stroke();
+  // twelve studs round the rim, like the hours
+  for (let k = 0; k < 12; k += 1) { const a = (k / 12) * Math.PI * 2; g.beginPath(); g.arc(cx + Math.sin(a) * R, cy - Math.cos(a) * R, 11, 0, Math.PI * 2); g.fillStyle = metal.light; g.fill(); }
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `600 78px ${SERIF()}`; g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillText(numeral, cx + 3, cy - 182 + 4); g.fillStyle = G; g.fillText(numeral, cx, cy - 182);
+  g.font = `330px "Segoe UI Symbol", "DejaVu Sans", serif`; g.fillStyle = 'rgba(0,0,0,0.65)'; g.fillText(`${sign}\uFE0E`, cx + 8, cy + 40 + 10);
+  g.fillStyle = G; g.fillText(`${sign}\uFE0E`, cx, cy + 40);
+  // the ribbon, with swallowtails, and the wing's name on it
+  const y0 = 620; const y1 = 760; const x0 = 70; const x1 = W - 70;
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y0); g.lineTo(x1 - 46, (y0 + y1) / 2); g.lineTo(x1, y1); g.lineTo(x0, y1); g.lineTo(x0 + 46, (y0 + y1) / 2); g.closePath();
+  const rb = g.createLinearGradient(0, y0, 0, y1); rb.addColorStop(0, '#2a1d10'); rb.addColorStop(0.5, '#120c06'); rb.addColorStop(1, '#2a1d10');
+  g.fillStyle = rb; g.fill(); g.lineWidth = 7; g.strokeStyle = G; g.stroke();
+  g.beginPath(); g.moveTo(cx - 60, y0); g.lineTo(cx, cy + R - 4); g.lineTo(cx + 60, y0); g.lineWidth = 10; g.stroke();
+  let px = 72; const label = String(name).toUpperCase(); g.font = `600 ${px}px ${SERIF()}`;
+  while (g.measureText(label).width > x1 - x0 - 150 && px > 30) { px -= 3; g.font = `600 ${px}px ${SERIF()}`; }
+  g.fillStyle = 'rgba(0,0,0,0.8)'; g.fillText(label, cx + 3, (y0 + y1) / 2 + 5); g.fillStyle = G; g.fillText(label, cx, (y0 + y1) / 2 + 2);
+  return { texture: texture(THREE, c, 8), aspect: W / H };
 }

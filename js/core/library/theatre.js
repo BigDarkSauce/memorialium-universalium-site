@@ -120,12 +120,30 @@ export function newel(tier, side) {
 }
 export function lamp(tier, side) { const n = newel(tier, side); return [n.pos[0], round(n.pos[1] + CHEEK.lamp), n.pos[2]]; }
 
-/** Every warm light of the room: an oil lamp on each newel (14), and two candles on Ole Worm's table. */
-export function lamps() {
+/**
+ * The tables a wing may have on its stage (docs/rebuild/library/00-DESIGN.md, Wings). Every top stands at Ole Worm's height
+ * with its middle clear, so a memento carried down stands at the same place on any of them; what differs is the shape and
+ * what is laid on or beside it. candles: [x, z] on the top (two per table).
+ */
+const ROUND = Object.freeze({ shape: 'round', r: 1.62, candles: Object.freeze([[-1.18, 0.62], [1.18, 0.62]]) });
+export const TABLES = Object.freeze({
+  worm: Object.freeze({ shape: 'rect', name: "Ole Worm's table", candles: Object.freeze([[-1.58, 0.88], [1.58, 0.88]]) }),
+  lectern: Object.freeze({ ...ROUND, name: 'a reading table with its lectern' }),
+  map: Object.freeze({ shape: 'rect', name: "a cartographer's map table", candles: Object.freeze([[-1.58, 0.7], [1.58, 0.7]]) }),
+  mosaic: Object.freeze({ ...ROUND, name: 'a round table of mosaic' }),
+  astrolabe: Object.freeze({ ...ROUND, name: 'an astrolabe table' }),
+  armillary: Object.freeze({ shape: 'rect', name: 'a table under an armillary sphere', candles: Object.freeze([[-1.58, 0.88], [1.58, 0.88]]) }),
+  hourglass: Object.freeze({ shape: 'rect', name: 'a desk with an hourglass', candles: Object.freeze([[-1.58, 0.88], [1.58, 0.88]]) }),
+  stars: Object.freeze({ ...ROUND, name: 'a round table of the stars' }),
+});
+
+/** Every warm light of the room: an oil lamp on each newel (14), and two candles on the stage's table. */
+export function lamps(table = 'worm') {
   const out = [];
   for (const side of [-1, 1]) for (let t = 0; t < TIERS; t += 1) out.push({ id: `l${side < 0 ? 'L' : 'R'}${t}`, pos: lamp(t, side), kind: 'oil', seed: (t * 7 + (side + 1) * 3) / 49 });
   const top = TABLE.pos[1] + TABLE.size[1] / 2;
-  for (const side of [-1, 1]) out.push({ id: `c${side < 0 ? 'L' : 'R'}`, pos: [round(TABLE.pos[0] + side * (TABLE.size[0] / 2 - 0.22)), round(top + 0.42), round(TABLE.pos[2] - 0.32)], kind: 'candle', seed: side < 0 ? 0.31 : 0.77 });
+  const cs = (TABLES[table] ?? TABLES.worm).candles;
+  cs.forEach(([x, z], k) => out.push({ id: `c${k ? 'R' : 'L'}`, pos: [round(TABLE.pos[0] + x), round(top + 0.42), round(z)], kind: 'candle', seed: k ? 0.77 : 0.31 }));
   return out;
 }
 
