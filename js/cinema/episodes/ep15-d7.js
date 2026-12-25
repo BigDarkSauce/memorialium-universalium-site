@@ -10,6 +10,8 @@ import { parse as pcParse, evaluate as pcEval } from '../../core/geb/logic.js';
 import { flood, fragment, isTrue, compass, nestedRadical, firstDifferentDigit, houses, housesFromFraction, sqrt2Convergents } from '../../core/geb/church-cinema.js';
 import { twoWays } from '../../core/geb/crab-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, beam, part, P, L } from './ep15-kit.js';
+import { withModels } from '../dive-kit.js';
+import { SCENES as MORE, MODELS as MORE_MODELS, PROOFS as MORE_PROOFS } from './ep15-d7-more.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -20,6 +22,8 @@ const FLOOD = flood(5);
 const LISTED = fragment(6).flat().slice(0, 20);
 const isPrime = (n) => { if (n < 2) return false; for (let d = 2; d * d <= n; d += 1) if (n % d === 0) return false; return true; };
 const RANGE = Array.from({ length: 100 }, (_, i) => 100 + i); const COMPASS_RIGHT = RANGE.filter((n) => compass(n) === isPrime(n)).length;
+// Born 22 December 1887, died 26 April 1920 (Wikipedia, "Srinivasa Ramanujan"): his age in whole years, computed.
+const AGE_AT_DEATH = (() => { const [b, d] = [[1887, 12, 22], [1920, 4, 26]]; return d[0] - b[0] - (d[1] < b[1] || (d[1] === b[1] && d[2] < b[2]) ? 1 : 0); })();
 const NEAR = 9801 / (2206 * Math.SQRT2); const NEAR_DIGIT = firstDifferentDigit(NEAR, Math.PI);
 const RADICALS = Array.from({ length: 19 }, (_, i) => i + 1).map((n) => ({ n, v: nestedRadical(n), want: n + 1 }));
 const CU = twoWays(3, 2000); const HOUSES = houses(100000).filter(([x]) => x > 1);
@@ -141,7 +145,7 @@ const dream = {
     return [
       L('chk', `checked: the radical for n = 1 to 19 gives n + 1 (${held} of 19 to nine places)`, [0, 3.0, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 8.2, 8.8, 12.4, 13.0) }),
       L('miss', `9801/(2206·√2) = ${NEAR.toFixed(9)}; π = ${Math.PI.toFixed(9)}: wrong at digit ${NEAR_DIGIT}`, [0, 3.0, 0], { tone: 'ember', size: 'xs', alpha: fade(local, 13.0, 13.6, this.dur - 0.8, this.dur) }),
-      L('year', 'letter: 1913 · to England: 1914 (the book says 1913)', X(DESK, 0.3, -0.5, 1.2), { tone: 'sand', size: 'xs', alpha: fade(local, 1.0, 1.6, 5.4, 6.0) }),
+      L('year', `letter: 1913 · to England: 1914 (the book says 1913)\ndied 1920, aged ${AGE_AT_DEATH} (the book says 33)`, X(DESK, 0.3, -0.5, 1.2), { tone: 'sand', size: 'xs', alpha: fade(local, 1.0, 1.6, 10.4, 11.0) }),
     ];
   },
 };
@@ -230,10 +234,18 @@ const CAST = [
 
 const DIVE = makeDive({
   id: 'ep15d7', title: 'Intuition and the goddess of numbers',
-  scenes: [delta, doors, dream, cubesScene],
+  scenes: [delta, doors, MORE[0], dream, MORE[1], cubesScene, MORE[2], MORE[3]],
   credit: { text: 'Srinivasa Ramanujan; Church\'s theorem; Taxicab number, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Srinivasa_Ramanujan', note: 'A deep dive of episode 15. Captions are original; every count, check, near miss and street is computed (js/core/geb/church-cinema.js).' },
-  cast: CAST, proofs: PROOFS,
+  cast: CAST, proofs: { ...PROOFS, ...MORE_PROOFS },
 });
-export const { PLAY, INDEX, CREDIT, makeEpisode } = DIVE;
+export const { PLAY, INDEX, CREDIT } = DIVE;
+// Our own choices, said in the frame (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  delta: 'our toy deduction from one premise',
+  doors: 'our toy lister and prime test',
+  dream: "our examples of his formulas, not the book's",
+  ...MORE_MODELS,
+});
+export const makeEpisode = (o) => withModels(DIVE.makeEpisode(o), MODELS);
 const { CAST: CAST_OUT, PROOFS: PROOFS_OUT } = DIVE;
 export { CAST_OUT as CAST, PROOFS_OUT as PROOFS };

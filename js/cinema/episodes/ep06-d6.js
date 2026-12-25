@@ -114,8 +114,13 @@ function ladder(l) {
     ...board([0, -2.0, 0], ['G A A T T C', 'C T T A A G'], { h: 0.3, font: 'mono', ink: 'gold', pad: 0.5, from: 1 }),
   ];
 }
+// The partner strand as our copy prints it: eight A and ten T (phase3/dl-crab-canon.md, D.1; book or scan, we cannot tell).
+const PRINTED = `${'A'.repeat(8)}GC${'T'.repeat(10)}`;
+const runOf = (s, b) => [...s].filter((x) => x === b).length;
+const MISMATCH = [...PRINTED].filter((b, i) => b !== complement(STRAND)[i]).length;
 const ladderLabels = (l, end) => [
   lab('pair', 'A pairs with T, C with G', [0, 1.6, 0.3], { tone: 'light', alpha: win(l, 1.0, 9.8) }),
+  lab('print', `printed partner: ${runOf(PRINTED, 'A')} A, G, C, ${runOf(PRINTED, 'T')} T (book or our copy):\noff by one, ${MISMATCH} rungs mismatched\nthe true partner: ${runOf(complement(STRAND), 'A')} A, G, C, ${runOf(complement(STRAND), 'T')} T, as drawn`, [0, 2.35, 0.3], { tone: 'ember', alpha: win(l, 5.8, 10.4) }),
   lab('turn', `turned end over end: ${isRevCompPalindrome(STRAND) ? 'it lands on itself' : 'it does not'}; one strand backwards is the other`, [0, 1.6, 0.3], { tone: 'gold', alpha: win(l, 14.2, 20.6) }),
   lab('count', `all 4096 six-base strings: ${RC6} equal their reverse complement · all 1024 five-base strings: ${RC5}`, [0, 1.6, 0.3], { tone: 'gold', alpha: win(l, 21.6, 25.8) }),
   lab('eco', 'GAATTC, where the enzyme EcoRI cuts: an outside example, ours', [0, -2.75, 0.3], { tone: 'light', alpha: win(l, 22.0, 33.4) }),

@@ -12,6 +12,8 @@ import { tableOf } from '../../core/geb/incompleteness-cinema.js';
 import { churchWorlds, gWithoutRepresentation, rootSearch, tcode, arithmoquine, AQ, UNCLE, tarskiWorlds, fragment, isTrue } from '../../core/geb/church-cinema.js';
 import { PIECES, truthOf } from '../../core/geb/crab-cinema.js';
 import { makeDive, FRONT, fade, ease, vlerp, textProp, part, P, L } from './ep15-kit.js';
+import { withModels } from '../dive-kit.js';
+import { SCENES as MORE, MODELS, PROOFS as MORE_PROOFS, INDEPENDENT } from './ep15-d8-more.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -62,7 +64,7 @@ const versions = {
   labels(local) {
     return [
       L('rs', `n = 1 to 20: halts on ${HALTS} (1, 4, 9, 16); still searching on ${20 - HALTS}`, [-0.0, -2.05, 0.4], { tone: 'gold', size: 'xs', alpha: fade(local, 11.4, 12.0, this.dur - 0.8, this.dur) }),
-      L('ind', 'independent: all four combinations of the two claims are consistent', [0, 2.6, 0], { tone: 'light', size: 'xs', alpha: fade(local, 17.6, 18.2, this.dur - 0.8, this.dur) }),
+      L('ind', INDEPENDENT, [0, 2.6, 0], { tone: 'light', size: 'xs', alpha: fade(local, 17.6, 18.2, this.dur - 0.8, this.dur) }),
       L('down', 'down towards neurons', [3.4, 0.0, 0], { tone: 'dim', size: 'xs', alpha: fade(local, 17.0, 17.6, this.dur - 0.8, this.dur) }),
     ];
   },
@@ -72,23 +74,26 @@ const versions = {
 const LOCK = [-2.4, 0.3, 0];
 const PANES = ['the Crab\'s gift', 'a sure human method', 'a terminating program', 'theoremhood represented'];
 const PANE = (i) => [1.1 + i * 0.95, 0.4, -0.3 - i * 0.35];
-const crackAt = (i) => 25.6 + (3 - i) * 0.9;
+const crackAt = (i) => 30.8 + (3 - i) * 0.9;
+// The book runs the two cases on Gödel's own G, built from TNT-PROOF-PAIR; strictly the sentence must be built anew from the
+// formula that represents theoremhood (phase3/ch17.md, K.2): the caveat beat at 16.0 and its label say so.
 const lock = {
-  id: 'lock', dur: 30, title: 'Church\'s proof',
+  id: 'lock', dur: 35, title: 'Church\'s proof',
   beats: [
     { at: 0.4, say: 'Church\'s proof. Suppose someone could reliably tell theorems from nontheorems.' },
     { at: 5.6, say: 'Standard version: then a terminating FlooP program could, on Gödel numbers.' },
     { at: 11.0, say: 'What a terminating program tests is represented in TNT. So theoremhood would be.' },
-    { at: 16.4, say: 'If G is a theorem, ~G is one too: TNT is inconsistent.' },
-    { at: 21.0, say: 'If G is not, then G is a theorem after all. Contradiction either way.' },
-    { at: 25.6, say: 'Undo the assumption: no program, and by the AI version no mind, decides it.' },
+    { at: 16.0, say: 'Strictly, G must be built anew from that representing formula, not proof-pairs.' },
+    { at: 21.6, say: 'If G is a theorem, ~G is one too: TNT is inconsistent.' },
+    { at: 26.2, say: 'If G is not, then G is a theorem after all. Contradiction either way.' },
+    { at: 30.8, say: 'Undo the assumption: no program, and by the AI version no mind, decides it.' },
   ],
-  camera: [{ at: 3, ...FRONT(10.4, 1.0, 0, 10.2, [0, 0.3, 0]) }, { at: 30, ...FRONT(10.0, 1.4, 0.8, 10.2, [0.3, 0.3, 0]) }],
+  camera: [{ at: 3, ...FRONT(10.4, 1.0, 0, 10.2, [0, 0.3, 0]) }, { at: 35, ...FRONT(10.0, 1.4, 0.8, 10.2, [0.3, 0.3, 0]) }],
   shots: [{ at: 0.4, k: 0, dur: 2.8 }],
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4);
     // the key turns one way (case 1), jams; turns the other way (case 2), jams again
-    const turn = local < 16.4 ? 0 : local < 21 ? settle(0, 0.9, local - 16.6, 3) + 0.05 * Math.sin(local * 30) * fade(local, 18, 18.4, 20, 20.6) : settle(0.9, -0.9, local - 21.2, 3) + 0.05 * Math.sin(local * 30) * fade(local, 23, 23.4, 25, 25.6);
+    const turn = local < 21.6 ? 0 : local < 26.2 ? settle(0, 0.9, local - 21.8, 3) + 0.05 * Math.sin(local * 30) * fade(local, 23.2, 23.6, 25.2, 25.8) : settle(0.9, -0.9, local - 26.4, 3) + 0.05 * Math.sin(local * 30) * fade(local, 28.2, 28.6, 30.2, 30.8);
     const kp = X(LOCK, 0, -0.1, 0.45);
     const bit = [kp[0] + 0.55 * Math.cos(turn), kp[1] + 0.55 * Math.sin(turn), kp[2] + 0.1];
     return [
@@ -97,6 +102,7 @@ const lock = {
       { id: 'keyhole', kind: 'disc', material: 'brass', channel: 2, solid: s, pos: X(LOCK, 0, -0.1, 0.38), radius: 0.3, thick: 0.04, grains: 120 },
       { id: 'key', kind: 'bar', material: 'brass', channel: 2, solid: s * fade(local, 15.8, 16.6), a: kp, b: bit, thick: 0.06, grains: 80 },
       textProp('g', 'G', X(LOCK, 0, -0.85, 0.5), { height: 0.5, font: 'serif', material: 'gold', channel: 3, solid: s * fade(local, 15.8, 16.6) }),
+      textProp('gthm', 'from THM', X(LOCK, 0, -1.25, 0.5), { height: 0.2, font: 'mono', material: 'chalk', channel: 3, solid: s * fade(local, 16.4, 17.2) }),
       { id: 'knot', kind: 'tubes', material: 'thread', channel: 2, solid: s * fade(local, 11.0, 12.0), paths: [Array.from({ length: 61 }, (_, i) => { const u = (i / 60) * Math.PI * 2; const k = 0.22; return X(LOCK, k * (Math.sin(u) + 2 * Math.sin(2 * u)), 1.95 + k * (Math.cos(u) - 2 * Math.cos(2 * u)), 0.45 - k * Math.sin(3 * u)); })], thick: 0.035, grains: 200 },
       ...PANES.map((t, i) => ({ id: `pane${i}`, kind: 'slab', material: 'glass', channel: 1, solid: s * (1 - 0.85 * ease((local - crackAt(i)) / 0.7)), pos: PANE(i), size: [0.9, 2.2, 0.05], tint: local > crackAt(i) ? '#ff8a5a' : undefined, grains: 160 })).map((p) => (p.tint ? p : (({ tint, ...r }) => r)(p))),
       ...PANES.map((t, i) => textProp(`pt${i}`, t, X(PANE(i), 0, 0, 0.08), { height: 0.17, font: 'serif', material: 'chalk', channel: 3, solid: s * fade(local, 2.6 + i * 2.2, 3.2 + i * 2.2) * (1 - ease((local - crackAt(i)) / 0.7)), rot: [0, 0, Math.PI / 2] })),
@@ -105,9 +111,10 @@ const lock = {
   labels(local) {
     const w = churchWorlds();
     return [
-      L('c1', 'G a theorem ⟹ ~G a theorem ⟹ inconsistent', X(LOCK, 0, -1.7, 0.4), { tone: 'ember', size: 'xs', alpha: fade(local, 17.2, 17.8, 20.6, 21.0) }),
-      L('c2', 'G not a theorem ⟹ G a theorem: impossible', X(LOCK, 0, -1.7, 0.4), { tone: 'ember', size: 'xs', alpha: fade(local, 21.8, 22.4, 25.4, 25.8) }),
-      L('w', `worlds that survive: ${w.length} of 4 · without the assumption, G simply undecidable: ${gWithoutRepresentation() ? 'yes' : 'no'}`, [0, 2.95, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 25.8, 26.4, this.dur - 0.8, this.dur) }),
+      L('rep', 'this G is built from THM{a},\nthe formula that represents theoremhood,\nnot from TNT-PROOF-PAIR: the book takes a shortcut', [0, 2.95, 0], { tone: 'ember', size: 'sm', alpha: fade(local, 16.2, 16.8, 21.0, 21.6) }),
+      L('c1', 'G a theorem ⟹ ~G a theorem ⟹ inconsistent (so the theorem assumes TNT consistent)', X(LOCK, 0, -1.7, 0.4), { tone: 'ember', size: 'xs', alpha: fade(local, 22.4, 23.0, 25.8, 26.2) }),
+      L('c2', 'G not a theorem ⟹ G a theorem: impossible', X(LOCK, 0, -1.7, 0.4), { tone: 'ember', size: 'xs', alpha: fade(local, 27.0, 27.6, 30.6, 31.0) }),
+      L('w', `worlds that survive: ${w.length} of 4 · without the assumption, G simply undecidable: ${gWithoutRepresentation() ? 'yes' : 'no'}`, [0, 2.95, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 31.0, 31.6, this.dur - 0.8, this.dur) }),
     ];
   },
 };
@@ -266,10 +273,11 @@ const CAST = [
 
 const DIVE = makeDive({
   id: 'ep15d8', title: 'No key, no mirror: Church and Tarski',
-  scenes: [versions, lock, lister, tarski, melt],
+  scenes: [versions, MORE[0], lock, lister, MORE[1], tarski, melt, MORE[2]],
   credit: { text: 'Church\'s theorem; Tarski\'s undefinability theorem; Halting problem, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Tarski%27s_undefinability_theorem', note: 'A deep dive of episode 15. Captions are original; the toy Gödel coding and every check are computed (js/core/geb/church-cinema.js).' },
-  cast: CAST, proofs: PROOFS,
+  cast: CAST, proofs: { ...PROOFS, ...MORE_PROOFS },
 });
-export const { PLAY, INDEX, CREDIT, makeEpisode } = DIVE;
+export const { PLAY, INDEX, CREDIT } = DIVE;
+export const makeEpisode = (o) => withModels(DIVE.makeEpisode(o), MODELS);
 const { CAST: CAST_OUT, PROOFS: PROOFS_OUT } = DIVE;
-export { CAST_OUT as CAST, PROOFS_OUT as PROOFS };
+export { CAST_OUT as CAST, PROOFS_OUT as PROOFS, MODELS };

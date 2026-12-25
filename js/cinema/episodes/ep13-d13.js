@@ -7,6 +7,7 @@
  * the Fermat line, and a jar of air from which a melody is picked: the Prelude's Diophantine joke. Counts are computed
  * (js/core/geb/incompleteness-cinema.js); MRDP and Wiles are cited, not computed.
  */
+import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { sAdd, sMul, sEq, sSucc, linearSolutions, boxSolutions, cubeSolutions, muDerivations, proofNum } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
@@ -256,4 +257,10 @@ export const CAST = Object.freeze([
     'the air holds no tune of itself; the meaning lives in the decoding, as G\'s does'),
 ]);
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  tools: "our toy supernaturals: polynomials in w",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

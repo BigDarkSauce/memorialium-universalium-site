@@ -12,6 +12,7 @@
  *   looms   the self-replication puzzle: of all 87,380 strands up to eight letters, those that leave two of themselves do so
  *           only trivially; strands make enzymes and enzymes make strands, a two-way street the MIU-system lacks.
  */
+import { withModels } from '../dive-kit.js';
 import { run, translate, fold, offspring, copiesIn, BOOK_CODE, COMMANDS, PAIR } from '../../core/geb/typogenetics-cinema.js';
 import { reversePartner } from '../../core/geb/replication-cinema.js';
 import { STRAND } from './ep14-forms.js';
@@ -375,4 +376,14 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 14. Captions are original; every run is computed by our engine; the duplet table is the game\'s as published on Wikipedia (CC BY-SA); the census uses the episode\'s own code.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  beads: "run by our engine on the published table",
+  zipper: "run by our engine on the published table",
+  switch: "run by our engine on the published table",
+  ruler: "run by our engine on the published table",
+  looms: "run by our engine on the published table",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

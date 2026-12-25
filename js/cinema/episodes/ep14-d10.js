@@ -10,6 +10,7 @@
  *   bottle    a bottle with a disc drifts to a shore: shape, spiral, sound, effect; a 20-minute side at 33⅓ rpm holds about
  *             440 m of groove; repeated motifs show autocorrelation peaks, chance signals none (24 signals).
  */
+import { withModels } from '../dive-kit.js';
 import { playCard, ringBell, autocorr, grooveLength, permutations } from '../../core/geb/replication-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, fadeIn, ease, lerp3 } from './ep14-parts.js';
@@ -235,4 +236,12 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive placed in episode 14 until the station "the location of meaning" has its own episode. Captions are original; the devices, the cipher and its language, the signals and the groove are computed; the ticks are our reading of the chapter.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  doorbell: "our toy devices",
+  key: "our toy cipher and its language",
+  bottle: "our toy signals and groove",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

@@ -26,6 +26,9 @@ export function tablets() {
 }
 const verdictA = (d) => checkDerivation(d).length === 0;
 const verdictB = (d) => checkTNT(d).length === 0;
+let judged = null;
+/** The tablets with both verdicts, computed once: the scene reads them every frame (re-deriving them cost ~10 ms a frame). */
+const JUDGED = () => { judged ??= Object.freeze(tablets().map(({ d, sound }) => Object.freeze({ len: d.length, sound, a: verdictA(d), b: verdictB(d) }))); return judged; };
 
 // ---- four toy systems over two atoms ------------------------------------------------------------------------------------
 const LITS = ['P', '~P', 'Q', '~Q'];
@@ -62,9 +65,12 @@ export const TRUE_HERE = (s) => val(s, VALUATIONS[1]);
 // ---- mending a toy theory ---------------------------------------------------------------------------------------------
 /** Theory k has atoms A1..A(k) as axioms; in the language of A1..A(k+1) the first unsettled atom is A(k+1). */
 export function unsettled(k) {
-  const atoms = upto(k + 1, 1).map((j) => `A${j}`); const axioms = atoms.slice(0, k);
-  const models = []; for (let m = 0; m < 2 ** atoms.length; m += 1) { const v = Object.fromEntries(atoms.map((a, j) => [a, Boolean(m & (1 << j))])); if (axioms.every((a) => v[a])) models.push(v); }
-  return atoms.find((a) => !models.every((v) => v[a]) && !models.every((v) => !v[a])) ?? null;
+  // Every valuation of A1..A(k+1) is a bit mask (bit j is A(j+1)); a model makes all k axioms true. An atom is settled when
+  // it is true in every model or false in every model, so AND and OR of the models decide it: unsettled = AND 0 and OR 1.
+  const n = k + 1; const axioms = (1 << k) - 1; let all = (1 << n) - 1; let any = 0;
+  for (let m = 0; m < 1 << n; m += 1) if ((m & axioms) === axioms) { all &= m; any |= m; }
+  for (let j = 0; j < n; j += 1) if (!(all & (1 << j)) && (any & (1 << j))) return `A${j + 1}`;
+  return null;
 }
 
 let holes = null;
@@ -133,8 +139,8 @@ const stone = {
       { id: 'gAt', kind: 'text', text: 'A', pos: [-4.9, -1.0, 0.3], height: 0.42, material: 'iron', ch: 3 }, { id: 'gBt', kind: 'text', text: 'B', pos: [4.9, -1.0, 0.3], height: 0.42, material: 'iron', ch: 3 }];
     if (key.endsWith(':ink')) return [{ id: 'ink', kind: 'cloud', material: 'ink', pos: [0, 0.9, 0], size: [7.5, 2.6, 0.6], g: 2600 }, ...gauges];
     const out = [...gauges];
-    tablets().forEach(({ d }, k) => {
-      const p = TAB(k); const a = verdictA(d); const b = verdictB(d);
+    JUDGED().forEach(({ a, b }, k) => {
+      const p = TAB(k);
       out.push({ id: `tab${k}`, kind: 'slab', material: 'stone', ch: 1, pos: p, size: [0.9, 0.9, 0.18], g: 110 });
       out.push({ id: `la${k}`, kind: 'spheres', material: a ? 'gold' : 'stone', ch: 2, points: [[p[0] - 0.22, p[1] - 0.25, 0.25]], radius: 0.11, on: 21.2 + k * 0.08, g: 14 });
       out.push({ id: `lb${k}`, kind: 'spheres', material: b ? 'gold' : 'stone', ch: 2, points: [[p[0] + 0.22, p[1] - 0.25, 0.25]], radius: 0.11, on: 21.4 + k * 0.08, g: 14 });
@@ -143,8 +149,8 @@ const stone = {
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
-    tablets().forEach(({ d, sound }, k) => { const p = TAB(k); L(`n${k}`, `${d.length}`, [p[0], p[1] + 0.18, 0.2], { size: 'xs', tone: sound ? 'light' : 'ember', alpha: fade(local, 17.4 + k * 0.05, 17.8 + k * 0.05, end, scene.dur) }); });
-    const ts = tablets(); const agree = ts.filter(({ d }) => verdictA(d) === verdictB(d)).length; const caught = ts.filter(({ d, sound }) => !sound && !verdictA(d) && !verdictB(d)).length;
+    JUDGED().forEach(({ len, sound }, k) => { const p = TAB(k); L(`n${k}`, `${len}`, [p[0], p[1] + 0.18, 0.2], { size: 'xs', tone: sound ? 'light' : 'ember', alpha: fade(local, 17.4 + k * 0.05, 17.8 + k * 0.05, end, scene.dur) }); });
+    const ts = JUDGED(); const agree = ts.filter(({ a, b }) => a === b).length; const caught = ts.filter(({ a, b, sound }) => !sound && !a && !b).length;
     L('agree', `A and B agree on ${agree} of ${ts.length}; planted slips caught: ${caught} of 6`, [0, -1.25, 0.3], { size: 'sm', tone: 'gold', alpha: fade(local, 22.6, 23.2, end, scene.dur) });
     L('ab', 'two checkers, written separately', [0, -0.85, 0.3], { size: 'xs', tone: 'dim', alpha: fade(local, 21.0, 21.6, end, scene.dur) });
     L('ink', 'ink: a proof in words, read two ways', [0, 2.6, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 10.8, 11.4, 14.8, 15.2) });

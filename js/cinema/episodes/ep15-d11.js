@@ -11,6 +11,7 @@ import { machine } from '../../core/geb/index.js';
 import { twoStateMachines, fate } from '../../core/geb/halting-cinema.js';
 import { CARDS, engine, squaresByDifferences, ladder } from '../../core/geb/lovelace-cinema.js';
 import { makeDive, FRONT, fade, vlerp, textProp, part, P, L } from './ep15-kit.js';
+import { withModels } from '../dive-kit.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -218,6 +219,14 @@ const DIVE = makeDive({
   credit: { text: 'Analytical Engine; Ada Lovelace; Difference engine, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Analytical_engine', note: 'A deep dive of episode 15. Captions are original; every square, run, rule change and table is computed (js/core/geb/lovelace-cinema.js, halting-cinema.js).' },
   cast: CAST, proofs: PROOFS,
 });
-export const { PLAY, INDEX, CREDIT, makeEpisode } = DIVE;
+export const { PLAY, INDEX, CREDIT } = DIVE;
+// Our own models, said in the frame (docs/rebuild/geb-study/phase4/audit.md, section 7): the cards are ours, not Babbage's.
+export const MODELS = Object.freeze({
+  engine: "our toy card machine, not Babbage's card set",
+  lovelace: 'our toy cards, run twice',
+  metarules: 'our toy: a letter shift with metarules',
+  limit: 'our toy table: 20 two-state machines',
+});
+export const makeEpisode = (o) => withModels(DIVE.makeEpisode(o), MODELS);
 const { CAST: CAST_OUT, PROOFS: PROOFS_OUT } = DIVE;
 export { CAST_OUT as CAST, PROOFS_OUT as PROOFS };

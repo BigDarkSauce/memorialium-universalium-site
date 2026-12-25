@@ -6,6 +6,7 @@
  * under her grand estate. Every reading, count and share is computed (js/core/geb/strokes-cinema.js,
  * js/core/geb/hillary-cinema.js). The picture is our own, drawn after the idea in the book.
  */
+import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
@@ -219,7 +220,7 @@ export const CREDIT = Object.freeze({
 });
 
 // ---- the film ------------------------------------------------------------------------------------------------------
-export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
+function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
   const K = makeKit({ glyph, n });
   /** Grains along every stroke of a list of placed letters, about `per` grains a unit of stroke. */
   const strokes = (p, polys, per, mat, o, T = (q) => q) => { for (const poly of polys) { const pts = poly.map(T); p.path(Math.max(4, Math.round(strokeLength(poly.map(([x, y]) => [x, y])) * per)), pts, mat, o); } };
@@ -352,3 +353,11 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
 
   return makeFilm({ play: PLAY, forms: F, labelsAt, bodiesAt, credit: CREDIT, index: INDEX });
 }
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  beach: "our picture of MU, HOLISM and REDUCTIONISM",
+  surgery: "our toy: a ring trail of 54 ants",
+  estate: "our toy: forty ants sharing crops",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

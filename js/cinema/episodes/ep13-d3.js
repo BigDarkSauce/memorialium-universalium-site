@@ -8,6 +8,7 @@
  * "G is not a theorem", beside the tenth power of 2. Two cabinets pair the liar with G row by row; one rod glows.
  * Every number on screen is computed (js/core/geb/incompleteness-cinema.js), and the proofs below check it.
  */
+import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { godel } from '../../core/geb/index.js';
 import {
@@ -314,4 +315,13 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 13. Captions are original; the code table is our own, and every number, run of digits and verdict on screen is computed.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, labelsAt, credit: CREDIT, index: INDEX });
+const filmOf = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, labelsAt, credit: CREDIT, index: INDEX });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  serial: "our code table, not Gödel's",
+  diagonal: "our code table, not Gödel's",
+  uncle: "our code table, not Gödel's",
+  reading: "our code table, not Gödel's",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

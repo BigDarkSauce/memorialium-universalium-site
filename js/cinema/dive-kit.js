@@ -12,8 +12,11 @@
  *     alpha  0..1 multiplier on its solidity at this moment · grains: false (a body with no grains of its own)
  *     body: false (grains only; a granular material, or a cloud of points: kind 'cloud', points(j, count) -> [x,y,z])
  *   indexOf(play) -> INDEX (concept beats at film times)
+ *   model: a scene that shows a model of our own (not the book's picture) says so, in its PLAY scene (`model: 'our toy
+ *     language: ...'`) or its set (`sets[id].model`); the kit turns it into a small dim label that stays in a corner of
+ *     the frame for the whole scene (modelBadge), so a viewer never takes our model for the book's.
  */
-import { build, span } from '../core/cinema/timeline.js';
+import { build, span, locate } from '../core/cinema/timeline.js';
 import { solidity } from '../core/cinema/bodies.js';
 import { markBody, MATERIALS } from '../core/cinema/materials.js';
 import { hex } from '../core/cinema/compose.js';
@@ -88,7 +91,8 @@ function sample(p, j, count, at, letter) {
     }
     case 'tubes': {
       const path = p.paths[j % p.paths.length]; const c = polyAt(path, r1); const t = p.thick ?? 0.04;
-      return [c[0] + (r2 - 0.5) * t * 2, c[1] + (r3 - 0.5) * t * 2, c[2] + (r4 - 0.5) * t * 2];
+      // Tubes too are placed at pos and turned by rot in the renderer, so a moving tube need not rewrite its paths.
+      return add(pos, rotate([c[0] + (r2 - 0.5) * t * 2, c[1] + (r3 - 0.5) * t * 2, c[2] + (r4 - 0.5) * t * 2], p.rot));
     }
     case 'band': {
       const c = polyAt(p.path, r1); const c2 = polyAt(p.path, Math.min(1, r1 + 0.01)); const tg = c2.map((x, d) => x - c[d]);
@@ -155,6 +159,24 @@ export function indexOf(play) {
   return Object.freeze(built.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));
 }
 
+/**
+ * The model badge of a scene at a camera: a small pill label (size xs: its own dark ground, so it stays legible over a
+ * bright body) pinned in camera space high in the frame and a little right of centre (the top-left holds the anchor tag,
+ * the foot the caption), near enough to the middle that a phone's narrow frame still holds it whole. It stands far
+ * behind the scene (depth in units of the camera's distance to its look point), so that when a phone pulls the camera
+ * back to fit the picture (camera.js fit) the badge keeps nearly its place in the frame instead of shrinking inward.
+ */
+export const MODEL_BADGE = Object.freeze({ depth: 8, right: 0.1, up: 0.72 });
+export function modelBadge(camera, text, alpha = 1, id = 'model', place = MODEL_BADGE) {
+  const { pos, look } = camera; const fwd = look.map((x, d) => x - pos[d]); const dist = Math.hypot(...fwd) || 1; const f = fwd.map((x) => x / dist);
+  const r0 = [-f[2], 0, f[0]]; const rm = Math.hypot(...r0) || 1; const r = r0.map((x) => x / rm); // forward x world up
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const { depth, right, up } = { ...MODEL_BADGE, ...place };
+  const D = dist * depth; const half = Math.tan(((camera.fov ?? 42) * Math.PI) / 360) * D;
+  const at = pos.map((x, d) => x + f[d] * D + r[d] * half * right + u[d] * half * up);
+  return { id: `badge.${id}`, text, at, tone: 'dim', size: 'xs', alpha };
+}
+
 export function makeDive({ play, sets, credit, index = indexOf(play), glyph = glyphPoints, n = 12000 }) {
   const P = { ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) };
   const forms = createKitForms({ glyph, n, play: P, sets });
@@ -179,7 +201,27 @@ export function makeDive({ play, sets, credit, index = indexOf(play), glyph = gl
     const end = (a) => fade(local, a, a + 0.8, scene.dur - 0.8, scene.dur);
     return L(local, end).filter((l) => l && l.text).map((l) => ({ tone: 'light', size: 'sm', alpha: 1, ...l }));
   }
-  return makeFilm({ play: P, forms, labelsAt, bodiesAt, credit, index });
+  const film = makeFilm({ play: P, forms, labelsAt, bodiesAt, credit, index });
+  return withModels(film, Object.fromEntries(play.scenes.map((s) => [s.id, s.model ?? sets[s.id]?.model]).filter(([, m]) => m)));
+}
+
+/**
+ * Any film (on this kit or its own): models[sceneId] = 'our ...' adds that scene's model badge to every frame of it,
+ * fading in after the scene opens and out before it closes. A film with no models is returned as it is. A scene whose
+ * own words sit where the badge goes may move it: { text, right?, up? } (fractions of the half frame, as MODEL_BADGE).
+ */
+export function withModels(film, models) {
+  const byScene = new Map(Object.entries(models ?? {}).filter(([, m]) => m));
+  if (!byScene.size) return film;
+  for (const id of byScene.keys()) if (!film.ep.scenes.some((s) => s.id === id)) throw new RangeError(`${film.play.id}: a model badge names no scene "${id}"`);
+  function frameAt(t) {
+    const f = film.frameAt(t); const { scene, local } = locate(film.ep, t);
+    const m = byScene.get(scene.id); if (!m) return f;
+    const a = span(local, 0.6, 1.4) * (1 - span(local, scene.dur - 0.8, scene.dur));
+    const { text, ...place } = typeof m === 'string' ? { text: m } : m;
+    return { ...f, labels: [...(f.labels ?? []), modelBadge(f.camera, text, a, scene.id, place)] };
+  }
+  return { ...film, frameAt, models: Object.freeze(Object.fromEntries(byScene)) };
 }
 
 /** Shared cast maker: one mapping per part. */

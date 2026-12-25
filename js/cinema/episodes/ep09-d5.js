@@ -12,6 +12,7 @@
  *            compiled by itself comes out identical.
  * All the machines here are our own small models.
  */
+import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded, lerp3 } from './ep09-parts.js';
 
@@ -320,4 +321,12 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9. Captions are original; the 16-word street, the assembler, the stack language with its compiler, interpreter and bootstrap are our own models, computed.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { street: streetSet, punches: punchSet, tongs: tongsSet }, credit: CREDIT, index: INDEX, glyph, n });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { street: streetSet, punches: punchSet, tongs: tongsSet }, credit: CREDIT, index: INDEX, glyph, n });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  street: "our toy: a street of 16 words",
+  punches: "our toy assembler",
+  tongs: "our toy stack language and compiler",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

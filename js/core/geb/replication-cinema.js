@@ -133,3 +133,104 @@ export const autocorr = (sig, lag) => { let s = 0; const n = sig.length - lag; f
 export const grooveLength = (rpm, minutes, meanRadius) => 2 * Math.PI * meanRadius * rpm * minutes;
 /** All permutations of a list. */
 export function permutations(xs) { if (xs.length <= 1) return [xs.slice()]; return xs.flatMap((x, i) => permutations([...xs.slice(0, i), ...xs.slice(i + 1)]).map((p) => [x, ...p])); }
+
+// ---- the density pass of chapter XVI's dives (ep14d5, d6, d8, d9) ---------------------------------------------------------
+/**
+ * Our toy resolver of a demonstrative sentence (a model of the reader's hidden work, not a parser): scan the words up to
+ * and including the pointer "this sentence", list every sentence on the page as a candidate referent, keep the one that
+ * encloses the pointer, then test the claim. A sentence with no pointer returns null: it reaches itself by description.
+ */
+export function resolveSteps(sentence, page) {
+  const w = sentence.replace(/[.,]/g, '').split(/\s+/).filter(Boolean);
+  const at = w.findIndex((x, i) => /^this$/i.test(x) && /^sentence$/i.test(w[i + 1] ?? ''));
+  if (at < 0) return null;
+  const scanned = at + 2; const candidates = page.length;
+  return { scanned, candidates, steps: scanned + candidates + 2 };
+}
+/** Python's % formatting for the two directives a classic quine uses: %r (a string's repr, here one with no quote or
+ *  backslash inside, so repr is the string in single quotes) and %% (a literal percent sign). */
+export function pyPercent(fmt, arg) {
+  let out = ''; for (let i = 0; i < fmt.length; i += 1) {
+    if (fmt[i] === '%' && fmt[i + 1] === 'r') { out += `'${arg}'`; i += 1; } else if (fmt[i] === '%' && fmt[i + 1] === '%') { out += '%'; i += 1; } else out += fmt[i];
+  }
+  return out;
+}
+/** A real-language quine (Python): s holds the template, print(s%s) the instruction to apply it to itself. */
+export const PY_QUINE = "s='s=%r;print(s%%s)';print(s%s)";
+/** What a program of the shape s='X';print(s%s) (an optional comment after) prints: X formatted with itself. */
+export function runPy(src) {
+  const m = /^s='([^'\\]*)';print\(s%s\)(#.*)?$/.exec(src);
+  return m ? pyPercent(m[1], m[1]) : '';
+}
+
+/** Triads as pitch classes (C = 0), for our own solo line in the manner of an unaccompanied violin. */
+export const TRIADS = Object.freeze({ C: [0, 4, 7], Dm: [2, 5, 9], Em: [4, 7, 11], F: [5, 9, 0], G: [7, 11, 2], Am: [9, 0, 4] });
+/** A twenty-bar progression of our own (the harpsichord part that is never played). */
+export const PROGRESSION = Object.freeze(['C', 'Am', 'F', 'G', 'C', 'Em', 'Am', 'Dm', 'G', 'C', 'F', 'Dm', 'G', 'Em', 'Am', 'F', 'Dm', 'G', 'G', 'C']);
+const SCALE = [0, 2, 4, 5, 7, 9, 11];
+/** The solo line: bar k arpeggiates its chord in four notes from the root (MIDI pitches); every third bar ends on a
+ *  passing note one scale step above its fifth. */
+export function soloLine(prog = PROGRESSION) {
+  return prog.map((ch, k) => {
+    const [r, t, f] = TRIADS[ch]; const root = 60 + r; const up = (pc, from) => { let p = from; while (((p % 12) + 12) % 12 !== pc) p += 1; return p; };
+    const third = up(t, root); const fifth = up(f, third);
+    const last = k % 3 === 2 ? up(SCALE[(SCALE.indexOf(f) + 1) % 7], fifth + 1) : [third + 12 - 12 * (k % 2), fifth][k % 2];
+    return [root, [third, fifth][k % 2], [fifth, third][k % 2], last];
+  });
+}
+/** The harmony a listener hears in a bar: the triad covering the most distinct pitch classes, half a point more when the
+ *  bar's first note is its root (the bass a violinist plays first). */
+export function impliedChord(bar) {
+  const pcs = new Set(bar.map((p) => p % 12)); let best = null; let score = -1;
+  for (const [name, tri] of Object.entries(TRIADS)) {
+    const s = tri.filter((x) => pcs.has(x)).length + (bar[0] % 12 === tri[0] ? 0.5 : 0);
+    if (s > score) { score = s; best = name; }
+  }
+  return best;
+}
+/** How many four-note bars over the chord's tones in two octaves, starting on a root, imply that chord: the line fixes
+ *  the harmony, but the harmony never fixes the line. */
+export function barsImplying(chord) {
+  const [r, t, f] = TRIADS[chord]; const pitches = [r, t, f].flatMap((pc) => [60 + pc, 72 + pc]);
+  let n = 0;
+  for (const a of pitches.filter((p) => p % 12 === r)) for (const b of pitches) for (const c of pitches) for (const d of pitches) if (impliedChord([a, b, c, d]) === chord) n += 1;
+  return n;
+}
+
+/**
+ * Provability in small: Kripke frames of the provability logic GL (finite strict partial orders; a world sees the worlds
+ * beyond it), where "provable X" holds at a world when X holds at every world it sees. Solovay's theorem (1976, outside
+ * the book) ties these frames to what PA proves; here they are our picture.
+ */
+export function glFrames(n) {
+  const pairs = []; for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) if (i !== j) pairs.push([i, j]);
+  const out = [];
+  for (let m = 0; m < 2 ** pairs.length; m += 1) {
+    const R = Array.from({ length: n }, () => new Set()); pairs.forEach(([i, j], b) => { if (m & (1 << b)) R[i].add(j); });
+    let ok = true; for (let i = 0; i < n && ok; i += 1) for (const j of R[i]) for (const k of R[j]) if (!R[i].has(k)) { ok = false; break; }
+    if (ok && R.every((s, i) => !s.has(i))) out.push(R.map((s) => [...s].sort()));
+  }
+  return out;
+}
+/** Worlds (a bitmask) where "provable V" holds: every world seen lies in V. */
+export const boxOf = (frame, V) => frame.reduce((m, succ, w) => (succ.every((u) => V & (1 << u)) ? m | (1 << w) : m), 0);
+/** Every set of worlds V with V = step(V): the possible truth sets of a sentence defined by its own provability. */
+export function fixedPoints(frame, step) { const out = []; for (let V = 0; V < 2 ** frame.length; V += 1) if (step(V) === V) out.push(V); return out; }
+export const henkinStep = (frame) => (V) => boxOf(frame, V);
+export const godelStep = (frame) => (V) => (2 ** frame.length - 1) & ~boxOf(frame, V);
+/** Löb's principle at every world of a frame for a truth set P of p: provable(provable p → p) → provable p. */
+export function lobAt(frame, P) {
+  const all = 2 ** frame.length - 1; const imp = (a, b) => (all & ~a) | b;
+  return imp(boxOf(frame, imp(boxOf(frame, P), P)), boxOf(frame, P)) === all;
+}
+/** The order in which the worlds settle (height above the last worlds): a world's truth is fixed once those it sees are. */
+export function heights(frame) { const h = []; const of = (w) => (h[w] ??= frame[w].length ? 1 + Math.max(...frame[w].map(of)) : 0); frame.forEach((_, w) => of(w)); return h; }
+
+/** A radio turned down when too loud: each step the knob moves by half the excess of loudness over comfort. Only the
+ *  signal's level enters; its words play no part (the signal is mentioned, not used). */
+export function knobTrail(level, steps = 12, comfort = 0.35) {
+  const out = [1]; for (let s = 1; s < steps; s += 1) { const v = out[s - 1]; out.push(Math.max(0, v - 0.5 * Math.max(0, v * level - comfort))); }
+  return out;
+}
+/** A broadcast read as symbols (used): the parts it names, in order, are what the listener builds. */
+export const buildFrom = (message) => message.split(/[,;]\s*/).map((x) => x.trim()).filter(Boolean);

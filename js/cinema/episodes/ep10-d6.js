@@ -6,6 +6,7 @@
  * Aunt Hillary rebuilt from the same ants, and Fourmi's parody of Fermat with its one-line proof. Everything shown is
  * computed (js/core/geb/fermant-cinema.js, the wired symbols of js/core/geb/minds-cinema.js).
  */
+import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { solidity, settle } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
@@ -144,7 +145,7 @@ export const CREDIT = Object.freeze({
 
 // ---- the film ------------------------------------------------------------------------------------------------------
 const LEVEL_ROW = (i) => [0, 2.0 - i * 0.78, 0.1];
-export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
+function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
   const K = makeKit({ glyph, n });
   const hearth = (p, count) => { for (let j = 0; j < count; j += 1) p.points([[(g01(j, 41) - 0.5) * 6.2, -1.85 + g01(j, 42) * 0.5 * (1 - Math.abs(g01(j, 41) - 0.5)), 0.3 + (g01(j, 43) - 0.5) * 0.6]], 'ember', { k: 1.1 }); };
   const F = K.sets((key, p) => {
@@ -251,3 +252,11 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
   }
   return makeFilm({ play: PLAY, forms: F, labelsAt, bodiesAt, credit: CREDIT, index: INDEX });
 }
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  mantel: "our 20-word letter sample",
+  pool: "our toy net of neurons and symbols",
+  thaw: "our toy: 24 beads, two joinings",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

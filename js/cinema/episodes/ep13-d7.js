@@ -8,6 +8,7 @@
  * glowing tablet. Last, one tablet read twice: as arithmetic about a number, and through the code stamp as a fact about a
  * string; without the stamp the second reading is blank. Every verdict is computed below.
  */
+import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { godel } from '../../core/geb/index.js';
 import { makeDive, P, every, at, fade, span, textWidth } from './ep13-kit.js';
@@ -223,5 +224,13 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 13. Captions are original; the loops, the Cretan populations, the presses and their tablets, and the two readings of a number are computed.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, labelsAt, credit: CREDIT, index: INDEX });
+const filmOf = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, labelsAt, credit: CREDIT, index: INDEX });
 void textWidth;
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  liar: "our toy Cretan populations",
+  oyster: "our toy press, built never to seal tablet 30",
+  tablets: "our prime-power code, not the book's codons",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

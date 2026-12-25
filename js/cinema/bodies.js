@@ -128,8 +128,8 @@ export function createBodies(THREE, scene) {
       case 'lens': { const g = new THREE.SphereGeometry(spec.radius, 48, 24); g.scale(1, 1, Math.max(0.05, (spec.thick ?? spec.radius * 0.3) / spec.radius)); return mesh(g); }
       case 'grid': {
         const group = new THREE.Group(); const t = spec.thick ?? 0.03; const g = rod(t);
-        for (const x of spec.xs) { const m = new THREE.Mesh(g, mat); placeRod(m, [x, spec.ys[0], spec.z], [x, spec.ys.at(-1), spec.z]); group.add(m); }
-        for (const y of spec.ys) { const m = new THREE.Mesh(g, mat); placeRod(m, [spec.xs[0], y, spec.z], [spec.xs.at(-1), y, spec.z]); group.add(m); }
+        for (const x of spec.xs) { const m = new THREE.Mesh(g, mat); placeRod(m, [x, spec.ys[0], spec.z ?? 0], [x, spec.ys.at(-1), spec.z ?? 0]); group.add(m); }
+        for (const y of spec.ys) { const m = new THREE.Mesh(g, mat); placeRod(m, [spec.xs[0], y, spec.z ?? 0], [spec.xs.at(-1), y, spec.z ?? 0]); group.add(m); }
         return group;
       }
       default: throw new RangeError(`no body kind ${spec.kind}`);

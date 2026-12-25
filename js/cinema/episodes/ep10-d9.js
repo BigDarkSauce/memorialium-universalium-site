@@ -4,7 +4,8 @@
  * single spots that call up whole scenes; the two reconciling pictures (many copies, or a telephone exchange routing at
  * the moment of the call) and the lesions where they disagree; then the visual pathway, contrast cells that ignore
  * uniform light, a sheet mapped into a block, and cells for bars at an angle anywhere, with the trail lost before a
- * face. All toy models, computed (js/core/geb/memory-cinema.js).
+ * face. The bars scene says the book's 1979 account of simple and hypercomplex cells is dated and gives today's.
+ * All toy models, computed (js/core/geb/memory-cinema.js).
  */
 import { build } from '../../core/cinema/timeline.js';
 import { solidity } from '../../core/cinema/bodies.js';
@@ -72,17 +73,21 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(2, [0, 0.9, 10.0], [0, 0.7, 0], 9.6), cam(30, [0.5, 0.9, 9.6], [0, 0.7, 0], 9.6)],
       shots: [{ at: 0.4, key: 'field:centre', dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 10.6, key: 'field:ring', dur: 1.2, stagger: 0.2, lift: 0.1 }, { at: 13.2, key: 'field:even', dur: 1.2, stagger: 0.2, lift: 0.1 }, { at: 15.8, key: 'field:block', dur: 3.0, stagger: 0.6, lift: 0.5 }] },
-    { id: 'bars', dur: 30, title: 'Bars, then the trail is lost',
+    { id: 'bars', dur: 37, title: 'Bars, then the trail is lost',
+      // The book (1979) has simple cells answering spots, and hypercomplex cells as a third class; both are dated
+      // (phase3/ch11.md, E.3): simple cells are already tuned to tilt, and "hypercomplex" cells are end-stopped
+      // simple or complex cells. The narration says the book's account, then the correction.
       beats: [
-        { at: 0.4, say: 'Further in: simple cells want a spot or edge at one place.' },
-        { at: 5.6, say: 'Complex cells, fed by a hundred or more, want an angled bar, anywhere.' },
-        { at: 11.0, say: 'Hypercomplex cells want more: a short bar, a corner, a moving tongue.' },
-        { at: 16.4, say: `Of ${BARS_N.all} bars here: ${BARS_N.simple} wake the simple, ${BARS_N.complex} the complex, ${BARS_N.hyper} the hypercomplex.` },
-        { at: 21.6, say: 'And for a face? Past here, nobody knows the pathway.' },
-        { at: 26.0, say: 'Odd, after Lashley: vision runs on well-marked paths.' },
+        { at: 0.4, say: 'The book, in 1979: simple cells want a spot at one place.' },
+        { at: 5.2, say: 'That is dated: simple cells already want a tilted edge, at one place.' },
+        { at: 10.6, say: 'Complex cells, fed by a hundred or more, want that tilt anywhere.' },
+        { at: 16.0, say: 'Hypercomplex is no third class: end-stopped cells want a short bar.' },
+        { at: 21.4, say: `Of ${BARS_N.all} bars here: ${BARS_N.simple} wake the simple, ${BARS_N.complex} the complex, ${BARS_N.hyper} the end-stopped.` },
+        { at: 26.8, say: 'And for a face? Past here, nobody knows the pathway.' },
+        { at: 31.8, say: 'Odd, after Lashley: vision runs on well-marked paths.' },
       ],
-      camera: [cam(2, [0, 0.8, 10.0], [0, 0.7, 0], 9.8), cam(30, [0.4, 0.7, 9.6], [0, 0.7, 0], 9.8)],
-      shots: [{ at: 0.4, key: 'bar:0', dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 8.0, key: 'bar:1', dur: 1.2, stagger: 0.2, lift: 0.1 }, { at: 12.0, key: 'bar:2', dur: 1.2, stagger: 0.2, lift: 0.1 }] },
+      camera: [cam(2, [0, 0.8, 10.0], [0, 0.7, 0], 9.8), cam(37, [0.4, 0.7, 9.6], [0, 0.7, 0], 9.8)],
+      shots: [{ at: 0.4, key: 'bar:0', dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 10.6, key: 'bar:1', dur: 1.2, stagger: 0.2, lift: 0.1 }, { at: 16.0, key: 'bar:2', dur: 1.2, stagger: 0.2, lift: 0.1 }] },
   ],
 });
 
@@ -200,8 +205,10 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     if (sid === 'bars') {
       const pos = [3, 8, 13][Math.max(0, scene.shots.filter((x) => x.at <= local).length - 1)];
       const c = cells({ angle: PREFERRED.angle, position: pos, length: 'short' });
-      ['simple', 'complex', 'hyper'].forEach((k, i) => L(out, k, `${k === 'hyper' ? 'hypercomplex' : k}: ${c[k] ? 'fires' : 'quiet'}`, [-3.2 + i * 2.4, 2.75, 0.3], { tone: c[k] ? 'gold' : 'light', size: 'xs', alpha: end(3.8, 4.6) }));
-      L(out, 'face', 'a face? nothing lights', [3.6, -1.7, 0.3], { tone: 'ember', size: 'xs', alpha: end(21.8, 22.6) });
+      ['simple', 'complex', 'hyper'].forEach((k, i) => L(out, k, `${k === 'hyper' ? 'end-stopped' : k}: ${c[k] ? 'fires' : 'quiet'}`, [-3.2 + i * 2.4, 2.75, 0.3], { tone: c[k] ? 'gold' : 'light', size: 'xs', alpha: end(3.8, 4.6) }));
+      L(out, 'dated', 'the book (1979): simple cells see spots. Dated:\nthey already want a tilted edge at one place', [-0.8, 3.5, 0.3], { tone: 'ember', alpha: end(5.4, 6.2) });
+      L(out, 'endstop', '"hypercomplex" = end-stopped simple or complex cells', [-0.8, 0.5, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 16.4, 17.2, 26.4, 27.0) });
+      L(out, 'face', 'a face? nothing lights', [3.6, -1.7, 0.3], { tone: 'ember', size: 'xs', alpha: end(27.0, 27.8) });
     }
     return out;
   }

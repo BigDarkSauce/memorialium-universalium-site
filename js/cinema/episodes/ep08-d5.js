@@ -8,6 +8,7 @@
 import { tnt } from '../../core/geb/index.js';
 import { wellFormed, holds } from '../../core/geb/tnt-cinema.js';
 import { checkDerivation, AXIOMS } from '../../core/geb/tnt-derive.js';
+import { codonsOf, codeOf, isVariableCode, isNumeralCode, austerize, FULL_SYMBOLS, AUSTERE_SYMBOLS } from '../../core/geb/tnt-codes.js';
 import { sceneOf, castOf } from './ep08-play.js';
 import { PROOFS as ALL, ONE_PLUS_ONE } from './ep08-rigor.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
@@ -35,6 +36,16 @@ export const LEFT = '((S0+SS0)+SSS0)'; export const RIGHT = '(S0+(SS0+SSS0))';
 export const austere = (k) => `a${'′'.repeat(k)}`;
 export const TERMS = Object.freeze([['SSS0', true], ['(S0+SS0)', true], ['S0+SS0', false], ['(S0+SS0+SSS0)', false], ['(a·S0)', true], ['S(b+c)', true], ['(a′+a′′)', true], ['Sa=0', false], ['()', false], ['(S0·)', false], ['SS', false], ['b', true]]);
 export const isTerm = (s) => { try { tnt.parseTerm(s); return true; } catch { return false; } };
+
+// ---- austere TNT --------------------------------------------------------------------------------------------------
+/** Twenty formulas written with b to e, renamed into austere TNT (a and ticks only). */
+export const AUS_FORMS = Object.freeze(['∀b:∃c:(b+c)=SS0', '∃b:(b·b)=SSSS0', '∀b:~Sb=0', '∀c:(c+0)=c', '∃d:(d+d)=SSS0', '∀b:∀c:(b+c)=(c+b)', '~∃b:(b·b)=SS0', '∀e:∃b:Se=b',
+  '∃b:∃c:<~b=c∧(b+c)=SS0>', '∀b:<~b=0⊃∃c:b=Sc>', '∀b:(b·S0)=b', '∃c:(SS0·c)=SSSSSS0', '∀d:~(SS0·d)=S0', '∀b:∃c:~(b+c)=b', '∀c:<c=0∨~c=0>', '∃b:∀c:(b·c)=0', '∀b:∀d:<(b+d)=0⊃b=0>', '~∀b:∃c:Sc=b', '∃e:(e+SS0)=SSSSS0', '∀b:∃c:∃d:(b+c)=Sd']);
+export const AUS_EXAMPLE = AUS_FORMS[0];
+const AUS_RENAMED = austerize(AUS_EXAMPLE);
+const VAR_CODES = Object.freeze(['a', 'a′', 'a′′', 'a′′′'].map((v) => ({ v, c: codonsOf(v).join(' '), ok: isVariableCode(codeOf(v)) })));
+const NUM_CODES = Object.freeze(['0', 'S0', 'SS0', 'SSS0'].map((v) => ({ v, c: codonsOf(v).join(' '), ok: isNumeralCode(codeOf(v)) })));
+const B_NOT = !isVariableCode(codeOf('b')) && isVariableCode(codeOf('b'), { austere: false });
 
 // ---- the ledger: well formed, true, theorem --------------------------------------------------------------------------
 const ZERO_EQ = Object.freeze([{ f: AXIOMS[1], by: 'axiom' }, { f: '(0+0)=0', by: 'specification', from: [1], v: 'a', term: '0' }, { f: '0=(0+0)', by: 'symmetry', from: [2] }, { f: '0=0', by: 'transitivity', from: [3, 2] }]);
@@ -83,6 +94,20 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 3, ...FRONT(10.0, 1.0, 0, 0.6, 10.0) }, { at: 20, ...FRONT(9.6, 1.0, 0.2, 0.6, 10.0) }, { at: 36, ...FRONT(9.8, 1.2, 0.6, 0.6, 10.0) }],
       shots: [{ at: 0.4, key: 'dv:d5:sticks', dur: 3.2, stagger: 0.5, lift: 0.8 }, { at: 10.2, key: 'dv:d5:brackets', dur: 1.6, stagger: 0.4, lift: 0.6 }, { at: 20.4, key: 'dv:d5:long', dur: 1.6, stagger: 0.4, lift: 0.6 }],
+    },
+    {
+      id: 'austere', dur: 30, title: 'One letter and a tick',
+      beats: [
+        { at: 0.4, say: 'Five letters run out; a prime mark makes new ones: a′, a″.' },
+        { at: 4.8, say: 'The mark is a tick, not a prime number: a‴ says nothing of 3.' },
+        { at: 9.2, say: 'Austere TNT drops b to e: only a and the tick remain.' },
+        { at: 13.6, say: 'Lost: easy reading. Gained: two variable symbols where six were needed.' },
+        { at: 18.0, say: 'Renaming keeps every truth: twenty formulas checked both ways.' },
+        { at: 22.4, say: 'Gödel numbering gives each symbol a code; fewer codes, simpler tests.' },
+        { at: 26.4, say: '"Is a variable" becomes one shape: the code of a, then ticks.' },
+      ],
+      camera: [{ at: 3, ...FRONT(10.0, 1.0, 0, 0.6, 10.0) }, { at: 30, ...FRONT(9.6, 1.1, 0.3, 0.6, 10.0) }],
+      shots: [{ at: 0.4, key: 'dv:d5:letters', dur: 3.2, stagger: 0.5, lift: 0.8 }, { at: 21.8, key: 'dv:d5:codes', dur: 1.4, stagger: 0.4, lift: 0.6 }],
     },
     {
       id: 'ledger', dur: 36, title: 'Three tests',
@@ -172,6 +197,39 @@ const tally = {
   },
 };
 
+const aStick = (id, k, x, y) => [
+  ...typeRow('a', x - 0.5, y, `${id}a`),
+  { id: `${id}w`, kind: 'bar', material: 'root', ch: 1, a: [x - 0.25, y, 0], b: [x + 0.4 + k * 0.3, y, 0], thick: 0.09, g: 100 },
+  ...(k ? [{ id: `${id}n`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(k - 1).map((j) => [[x + 0.2 + j * 0.3, y - 0.17, 0.06], [x + 0.2 + j * 0.3, y + 0.17, 0.06]]), thick: 0.022, g: 40 * k }] : []),
+];
+const austereScene = {
+  props(local, key) {
+    if (key.endsWith(':letters')) {
+      const out = [];
+      ['a', 'b', 'c', 'd', 'e'].forEach((ch, j) => out.push(...typeRow(ch, -3.4, 2.2 - j * 0.62, `L${j}`).map((p) => (j ? { ...p, off: 12.0 } : p))));
+      upto(3).forEach((k) => out.push(...aStick(`v${k}`, k, 0.6, 2.2 - k * 0.8)));
+      return out;
+    }
+    return [{ id: 'tab', kind: 'slab', material: 'stone', ch: 2, pos: [0, 0.9, -0.35], size: [4.6, 3.6, 0.14], g: 500 },
+      ...aStick('cv', 3, -0.5, 2.1),
+      { id: 'cnw', kind: 'bar', material: 'root', ch: 1, a: [-1.15, 0.6, 0], b: [0.65, 0.6, 0], thick: 0.09, g: 100 },
+      { id: 'cnn', kind: 'tubes', material: 'iron', ch: 1, paths: upto(2).map((j) => [[-0.8 + j * 0.3, 0.43, 0.06], [-0.8 + j * 0.3, 0.77, 0.06]]), thick: 0.022, g: 120 },
+      ...typeRow('0', 1.0, 0.6, 'cz')];
+  },
+  labels(local, L, scene) {
+    const end = scene.dur - 0.8;
+    upto(3).forEach((k) => L(`vn${k}`, VAR_CODES[k].v, [2.9, 2.2 - k * 0.8, 0], { lang: 'zxx', size: 'sm', tone: 'gold', alpha: fade(local, 1.0 + 0.3 * k, 1.6 + 0.3 * k, 21.4, 21.8) }));
+    L('tick', 'a tick, not 3 being prime', [2.9, -0.6, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 5.0, 5.6, 9.0, 9.4) });
+    L('gone', 'b c d e: dropped', [-3.4, -1.0, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 12.2, 12.8, 21.4, 21.8) });
+    L('cnt', `symbols: ${FULL_SYMBOLS.length} with five letters, ${AUSTERE_SYMBOLS.length} austere`, [0, -1.4, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 13.8, 14.4, 21.4, 21.8) });
+    L('ren', `${AUS_EXAMPLE}  →  ${AUS_RENAMED}   (${AUS_EXAMPLE.length} → ${AUS_RENAMED.length} symbols, same truth)`, [0, -1.85, 0], { lang: 'zxx', size: 'xs', tone: 'light', alpha: fade(local, 18.2, 18.8, 21.4, 21.8) });
+    L('cv', `${VAR_CODES[3].v}: ${VAR_CODES[3].c}  variable ${VAR_CODES[3].ok ? '✓' : '✗'}`, [0, 1.5, 0.1], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 22.6, 23.2, end, scene.dur) });
+    L('cn', `${NUM_CODES[3].v}: ${NUM_CODES[3].c}  numeral ${NUM_CODES[3].ok ? '✓' : '✗'}`, [0, 0.0, 0.1], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 23.2, 23.8, end, scene.dur) });
+    L('shape', 'variable: 108, then 109s · numeral: 102s, then 101', [0, -0.55, 0.1], { size: 'xs', tone: 'light', alpha: fade(local, 26.6, 27.2, end, scene.dur) });
+    L('five', B_NOT ? 'five letters: five starting codes (our table)' : '', [0, -0.95, 0.1], { size: 'xs', tone: 'dim', alpha: fade(local, 27.2, 27.8, end, scene.dur) });
+  },
+};
+
 const LROW = (k) => 2.05 - k * 0.66;
 const COLS = Object.freeze([0.5, 1.35, 2.2]);
 const link = (x, y, k) => { const r = 0.09; return upto(14).map((j) => { const a = (j / 14) * 6.2832; return k % 2 ? [x + r * 1.5 * Math.cos(a), y, r * Math.sin(a)] : [x + r * 1.5 * Math.cos(a), y + r * Math.sin(a), 0]; }); };
@@ -208,6 +266,8 @@ export const CAST = Object.freeze([
     'printed words mean something to every reader; a TNT string means nothing until an interpretation is earned'),
   C('numerals and bracketed sums', 'tally stick', 'root', 'tally', 'a numeral has one S per unit; 1+2+3 must be written as one of two bracketed strings', 'one notch per thing counted; sticks bound in pairs, one pair inside another', 'tnt.tally',
     'sticks can be counted at a glance; TNT never shortens a numeral, and SSS0 is still not three'),
+  C('an austere variable', 'tally stick', 'root', 'austere', 'every variable is a followed by ticks, as every numeral is S\'s followed by 0', 'a stick with an a cut at its head and one notch per tick', 'tnt.austere',
+    'notches on a stick count something; the ticks count nothing, they only keep variables apart'),
   C('a theorem', 'chain', 'iron', 'ledger', 'a string is a theorem when a derivation reaches it line by line from the axioms', 'a chain hangs from its anchor link by link; with no chain, nothing holds the string up', 'tnt.chain',
     'a chain shows its links; whether no derivation exists at all is not something a look can settle'),
 ]);
@@ -229,6 +289,12 @@ export const PROOFS = Object.freeze({
     const r2 = every(TERMS, ([s, ok]) => isTerm(s) === ok || `${s}`);
     return r2.ok ? { ok: true, cases: r.cases + 2 + 21 + r2.cases } : r2;
   }),
+  'tnt.austere': P('twenty formulas with b to e, renamed into a and ticks, stay well formed, keep their truth over a stated range and use only austere symbols; a to a‴ pass the austere variable test and SSS0 the numeral test, b does not', () => {
+    const r = every(AUS_FORMS, (f) => { const g = austerize(f); return (wellFormed(g).ok && holds(g, {}, { base: 12 }) === holds(f, {}, { base: 12 }) && !/[b-e]/.test(g)) || `${f} -> ${g}`; });
+    if (!r.ok) return r;
+    const v = every([...VAR_CODES, ...NUM_CODES], (x) => x.ok || x.v); if (!v.ok) return v;
+    return B_NOT ? { ok: true, cases: r.cases + v.cases + 1 } : { ok: false, cases: r.cases, fault: 'b passes the austere test' };
+  }),
   'tnt.chain': P('for the ledger and 20 more atoms, well-formedness is decided by the parser, truth by evaluation, and every chain shown is a derivation the checker accepts, ending in its string', () => {
     const more = upto(19).map((k) => ({ s: `(${tnt.numeral(k % 5)}+${tnt.numeral(k % 3)})=${tnt.numeral((k % 5) + (k % 3) + (k % 2))}` }));
     const r = every(more, (row) => (wellFormed(row.s).ok && holds(row.s) === (more.indexOf(row) % 2 === 0)) || 'atom');
@@ -238,4 +304,4 @@ export const PROOFS = Object.freeze({
   }),
 });
 export const INDEX = indexOf(PLAY);
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { form, tally, ledger } });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { form, tally, austere: austereScene, ledger } });

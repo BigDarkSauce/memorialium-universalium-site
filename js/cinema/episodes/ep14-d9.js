@@ -11,11 +11,17 @@
  *   flatpack  iron tiles that gather into a shell unaided beside a flat-pack built from a sheet of steps: Henkin's uncle is
  *             Gödel's without its tilde (one symbol, computed); an explicit claim of derivation is checked line by line in
  *             a toy system: a false one rejected, true ones accepted.
+ *   tower     Löb's theorem shown, not named: worlds as lanterns, where "provable X" means X in every world a world sees
+ *             (Kripke frames of provability logic); H = "I am provable" lights from the top worlds down, everywhere; G = "I
+ *             am not provable" lights exactly where a world sees further; a world that sees itself gives H two answers and
+ *             G none. Computed on every frame of up to four worlds (242 frames, every truth set of p).
  */
+import { withModels } from '../dive-kit.js';
 import { codeOf, group3 } from '../../core/geb/incompleteness-cinema.js';
 import { checkChain, search } from '../../core/geb/miu.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
-import { plate, fadeIn, ease, lerp3 } from './ep14-parts.js';
+import { plate, fadeIn, ease, lerp3, retimed, retimeShots, between, spaced } from './ep14-parts.js';
+import { glFrames, fixedPoints, henkinStep, godelStep, lobAt, heights } from '../../core/geb/replication-cinema.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Rods, walls and seals',
@@ -24,6 +30,7 @@ export const ANCHORS = Object.freeze({
     Object.freeze({ noun: 'wall', shares: 'keeps a city in until it is split from inside' }),
     Object.freeze({ noun: 'wax seal', shares: 'a mark that lets the right letters through a gate' }),
     Object.freeze({ noun: 'magnet', shares: 'parts that pull themselves into place without a hand' }),
+    Object.freeze({ noun: 'beacon', shares: 'a fire lit once the fires it can see are burning' }),
   ]),
 });
 
@@ -55,6 +62,14 @@ const GOOD = ['MII', 'MIU', 'MIIII', 'MIIU', 'MUI', 'MIIIIIIII', 'MUIIU', 'MIIII
 const BAD = GOOD.map((c) => { const d = [...c]; d[d.length - 1] = `${d.at(-1)}I`; return d; });
 const CANDIDATES = [...GOOD, ...BAD];
 export const explicitHolds = (chain, sentence) => chain[0] === 'MI' && checkChain(chain).ok && target(chain) === sentence;
+/** The tower: six worlds; world w sees the worlds listed (transitive: 0 sees all above it). */
+export const TOWER = Object.freeze([[1, 2, 3, 4, 5], [3, 4], [5], [], [], []]);
+const TH = heights(TOWER); const ALL6 = 2 ** TOWER.length - 1;
+const H_TRUE = fixedPoints(TOWER, henkinStep(TOWER)); const G_TRUE = fixedPoints(TOWER, godelStep(TOWER));
+const LOOP = [[0]];
+const FRAMES = [1, 2, 3, 4].map((n) => glFrames(n));
+/** Every frame of up to four worlds, every truth set of p: 242 frames, 3,670 valuations, plus the looped world. */
+export const LOB_CASES = 3913;
 
 // ---- scene 1: the rod --------------------------------------------------------------------------------------------------------
 const rodSet = {
@@ -167,65 +182,166 @@ const flatSet = {
       { id: 'd', text: `one symbol apart (the tilde, ${diff} digits of code): substitute h, its own number, and it says "I am a theorem"`, at: [0, 2.3, 0.3], tone: 'gold', alpha: end(15.6) },
       { id: 'hc', text: `h begins ${group3(CODE_H.slice(0, 12))}… (${CODE_H.length} digits, our code)`, at: [0, -0.05, 0.3], tone: 'dim', alpha: end(17.0) },
       { id: 'chk', text: `explicit claims checked line by line in MIU: ${CANDIDATES.filter((c) => explicitHolds(c, target(c))).length} of ${CANDIDATES.length} derivations hold`, at: [0, -2.0, 0.3], tone: 'light', alpha: end(21.6) },
-      { id: 'lob', text: 'that every implicit Henkin sentence is a theorem is Löb\'s theorem (1955): not shown here', at: [0, 2.75, 0.3], tone: 'dim', alpha: end(25.6) },
     ];
   },
 };
 
-const SETS = { rod: rodSet, city: citySet, seal: sealSet, flatpack: flatSet };
+// ---- scene 5: the tower of lanterns (Löb shown) ----------------------------------------------------------------------------
+const WX = [0, -1.3, 1.3, -2.0, -0.6, 1.3]; const WY = (w) => -1.0 + 1.25 * (2 - TH[w]);
+const WP = (w) => [WX[w] - 0.6, WY(w), 0];
+const lit = (local, t0, w, on) => (on ? fadeIn(local, t0 + 1.2 * TH[w], t0 + 1.2 * TH[w] + 0.6) : 0);
+const towerSet = {
+  layout: (local) => {
+    const gPhase = local >= 13.6; const t0 = gPhase ? 14.0 : 9.4;
+    const truth = gPhase ? G_TRUE[0] : H_TRUE[0];
+    const flick = 0.5 + 0.5 * Math.sin(local * 2.6);
+    return [
+      { id: 'hill', kind: 'slab', material: 'stone', channel: 1, pos: [-0.6, -1.75, -0.4], size: [5.6, 0.3, 2.0], g: 260, to: 2 },
+      { id: 'sight', kind: 'tubes', material: 'thread', channel: 2, straight: true, g: 200, to: 2, thick: 0.02,
+        paths: TOWER.flatMap((succ, w) => succ.filter((u) => TH[u] === TH[w] - 1).map((u) => [WP(w), WP(u)])) },
+      { id: 'lamps', kind: 'spheres', material: 'glass', channel: 2, radius: 0.32, g: 300, to: 2, points: TOWER.map((_, w) => WP(w)) },
+      ...TOWER.map((_, w) => ({ id: `fire${w}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.22, g: 40, to: 2, grains: false, points: [WP(w)], alpha: lit(local, t0, w, truth & (1 << w)) })),
+      // the looped world: a lantern that sees itself
+      { id: 'loopLamp', kind: 'spheres', material: 'glass', channel: 2, radius: 0.42, g: 200, from: 2, points: [[0, 1.0, 0]] },
+      { id: 'loopFire', kind: 'spheres', material: 'gold', channel: 3, radius: 0.3, g: 40, from: 2, grains: false, points: [[0, 1.0, 0]], alpha: flick },
+      { id: 'loop', kind: 'tubes', material: 'thread', channel: 2, from: 2, thick: 0.025, g: 160, paths: [Array.from({ length: 24 }, (_, j) => { const a = -Math.PI / 2 + (j / 23) * Math.PI * 1.7; return [0.75 * Math.cos(a), 1.75 + 0.75 * Math.sin(a), 0]; })] },
+      ...plate('lob', 'if  provable(provable P → P)\nthen provable P', [0, -0.35, 0], { height: 0.24, pad: 0.16, from: 2 }),
+    ];
+  },
+  labels: (local, end) => [
+    { id: 'rule', text: 'a world sees the worlds above it · "provable X" = X in every world it sees', at: [0, 2.7, 0.3], tone: 'light', alpha: between(local, 8.6, 17.4) },
+    { id: 'h1', text: 'H = "I am provable": a top world sees nothing, so H holds', at: [0, 2.3, 0.3], tone: 'gold', alpha: between(local, 9.4, 13.4) },
+    { id: 'h2', text: 'a world whose whole view is lit lights too: H everywhere', at: [0, 1.95, 0.3], tone: 'gold', alpha: between(local, 11.4, 13.4) },
+    { id: 'g1', text: 'G = "I am not provable": dark at the top, lit below', at: [0, 2.3, 0.3], tone: 'ember', alpha: between(local, 14.2, 19.6) },
+    { id: 'g2', text: 'G holds where a world sees further: "I am consistent"', at: [0, 1.95, 0.3], tone: 'light', alpha: between(local, 16.2, 19.6) },
+    { id: 'all', text: `all ${FRAMES.flat().length} frames of up to 4 worlds: one answer each, always`, at: [0, 2.7, 0.3], tone: 'gold', alpha: between(local, 17.4, 19.6) },
+    { id: 'lp', text: `a world that sees itself: H has ${fixedPoints(LOOP, henkinStep(LOOP)).length} answers, G has ${fixedPoints(LOOP, godelStep(LOOP)).length}`, at: [0, 0.35, 0.3], tone: 'ember', alpha: end(21.0) },
+    { id: 'lb', text: 'Löb (1955), outside the book', at: [0, -1.0, 0.3], tone: 'light', alpha: end(23.6) },
+    { id: 'lc', text: `Löb holds in all ${FRAMES.flat().reduce((a, fr) => a + 2 ** fr.length, 0).toLocaleString('en-US')} valuations; fails at the looped world`, at: [0, 2.75, 0.3], tone: 'gold', alpha: end(24.6) },
+    { id: 'hp', text: 'so "provable H → H" is provable: H is a theorem', at: [0, -1.4, 0.3], tone: 'gold', alpha: end(26.2) },
+    { id: 'sv', text: 'the worlds are our picture; Solovay (1976) links them to PA', at: [0, -1.8, 0.3], tone: 'dim', alpha: end(28.8) },
+  ],
+};
+
+const ROD_K = [[0, 0], [12.6, 12.4], [25, 17], [35, 22.4], [50, 28]];
+const FLAT_K = [[0, 0], [15.4, 13.2], [28.4, 21], [42, 30]];
+const rodExtra = (local) => [
+  { id: 'map1', text: 'labels → methylation · style screening → restriction · self-assembly → this virus', at: [0, 2.6, 0.3], tone: 'light', alpha: between(local, 37.4, 50) },
+  { id: 'map2', text: 'Henkin\'s theorem → the phage that succeeds · the recorder → translation', at: [0, 2.15, 0.3], tone: 'light', alpha: between(local, 39.6, 50) },
+];
+const SETS = { rod: retimed(rodSet, ROD_K, rodExtra), city: citySet, seal: sealSet, flatpack: retimed(flatSet, FLAT_K), tower: towerSet };
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
 export const PLAY = Object.freeze({
   id: 'ep14d9',
   title: 'Trojan horses and sentences that succeed',
   scenes: [
     {
-      id: 'rod', dur: 28, title: 'A rod that builds itself',
-      beats: [
-        { at: 0.4, say: 'The tobacco mosaic virus: a rod, like a small cigar, that makes plants ill.' },
-        { at: 6.0, say: 'Its parts, separated, assemble again by themselves, slotting onto the thread.' },
-        { at: 12.2, say: 'Whatever order they come in, each finds its own place: the same rod.' },
-        { at: 17.4, say: 'A ribosome reads a message one way and writes another: a player.' },
-        { at: 22.6, say: 'Self-assembly is literal, not a joke; but the fit is still a design.' },
-      ],
-      camera: [VIEW(0, [0.6, 1.2, 10.0], [0, 0.0, 0], 9.0), VIEW(28, [-0.6, 1.0, 9.6], [0, 0.2, 0], 9.0)],
-      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }],
+      id: 'rod', dur: 50, title: 'A rod that builds itself',
+      beats: spaced(0.4, 2.45, [
+        'The tobacco mosaic virus: a rod like a tiny cigarette, a visual pun.',
+        'Told of it, one jumps to plants that smoke and get cancer.',
+        'No: the virus invades the plant\'s cells and mottles its leaves; no tumours.',
+        'Chapter XVI makes it the type of a self-assembling virus.',
+        'The hints come from a speaker who knows no biology: image before science.',
+        'Its parts, separated, assemble again by themselves, slotting onto the thread.',
+        'No unit directs them: shapes and charges fit, and the parts stick.',
+        'Whatever order they arrive in, each finds its own place: the same rod.',
+        'So the remark on spontaneous self-assembly was literal, not a joke.',
+        'Would a self-assembling phonograph be indestructible? Its fit is still a fixed design.',
+        'A ribosome turns a message written one way into one written another.',
+        'Like a tiny tape recorder: messenger RNA the tape, the protein the music.',
+        'Only a metaphor: the ribosome does not hold the code it uses.',
+        'The dictionary lives in tRNAs and their loading enzymes, apart from the player.',
+        'Fitting, in a tale of phonograph wars: viral DNA plays itself on the cell.',
+        'The Dialogue maps the chapter ahead: labels are methylation, screening restriction.',
+        'Self-assembly is this virus; Henkin\'s sentences are the phage that succeeds.',
+        'In the molecular game the record-bringer plays the phage, the defender the cell.',
+        'Some motifs, like the paintings, belong to the frame, not to this chapter.',
+        'Image first, mechanism later: the book\'s method with its Dialogues.',
+      ]),
+      camera: [VIEW(0, [0.6, 1.2, 10.0], [0, 0.0, 0], 9.0), VIEW(36, [-0.6, 1.0, 9.6], [0, 0.2, 0], 9.0), VIEW(50, [0, 1.0, 10.4], [0, 0.4, 0], 9.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }], ROD_K),
     },
     {
       id: 'city', dur: 30, title: 'A horse at the gate',
-      beats: [
-        { at: 0.4, say: 'A phage brings its DNA into the cell like a scroll through a gate.' },
-        { at: 5.6, say: 'The cell treats it as its own: transcribes it, and builds what it says.' },
-        { at: 11.4, say: 'Minute by minute the workshops switch over to the invader\'s plans.' },
-        { at: 17.4, say: 'At twenty-five minutes the walls burst: about two hundred new phages.' },
-        { at: 23.4, say: 'A Trojan horse, except the soldiers are built inside the city.' },
-      ],
+      beats: spaced(0.4, 2.8, [
+        'T4: a head full of DNA, a neck, a sheathed tail, six fibre legs.',
+        'Its fibres grip the wall, the sheath contracts, and the DNA goes in.',
+        'Minute one: host DNA broken down; T4 proteins begin, copiers first.',
+        'Copying proteins come first: without them, no DNA for the new bodies.',
+        'Minute five, viral DNA copied; eight, coat parts; thirteen, a whole phage.',
+        'At twenty-five minutes lysozyme breaks the wall: about two hundred copies.',
+        'Three rounds of two hundred: eight million phages, ignoring losses.',
+        'The cell reads the invader\'s DNA as its own: proteins smuggled in code.',
+        'T wants the cell to make more T; C wants the invader destroyed.',
+        'A Trojan horse, except the soldiers are built in the city\'s own workshops.',
+      ]),
       camera: [VIEW(4, [0, 3.2, 9.4], [0, -0.4, 0], 8.6), VIEW(30, [1.0, 3.6, 9.8], [0, -0.4, 0], 9.6)],
       shots: [{ at: 0.4, dur: 2.6, lift: 0.8, stagger: 0.5 }],
     },
     {
       id: 'seal', dur: 28, title: 'Seals and counterfeits',
-      beats: [
-        { at: 0.4, say: 'The cell marks its own DNA, like letters bearing the house seal.' },
-        { at: 5.6, say: 'An enzyme cuts any DNA whose site lacks the mark.' },
-        { at: 10.8, say: 'Recognition again: telling a string\'s kind, as with theorems.' },
-        { at: 16.0, say: 'Phages learn to mark themselves; cells change their marks. It escalates.' },
-        { at: 21.6, say: 'A phage that gets in says, in effect: I can be reproduced here.' },
-      ],
+      beats: spaced(0.4, 2.7, [
+        'The cell marks its own DNA with methyl groups, like a house seal.',
+        'Marked DNA works as before: it is transcribed just as well.',
+        'An enzyme seeks out unmarked sites and chops that DNA to pieces.',
+        'Serifs on letters: the cell reads only its home typeface.',
+        'Recognition is everywhere: enzyme and site, bacterium and DNA, cell and cell.',
+        'Like deciding whether a string is a theorem: is there a decision procedure?',
+        'Church\'s Theorem, in the next chapter, says TNT has none.',
+        'A cell\'s test is fast chemistry and fallible: decoys and disguises fool it.',
+        'Phages learn to mark themselves; cells change marks: escalation without end.',
+        'A phage that gets in reads: I can be reproduced in cells like these.',
+      ]),
       camera: [VIEW(4, [0, 0.6, 10.2], [0, 0.2, 0], 9.6), VIEW(28, [0.4, 0.6, 10.0], [0, 0.2, 0], 9.6)],
       shots: [{ at: 0.4, dur: 2.6, lift: 0.8, stagger: 0.5 }, { at: 15.8, dur: 2.0, lift: 0.5, stagger: 0.4 }],
     },
     {
-      id: 'flatpack', dur: 30, title: 'Sentences that build themselves',
+      id: 'flatpack', dur: 42, title: 'Sentences that build themselves',
       beats: [
-        { at: 0.4, say: 'Some viruses assemble themselves; others carry assembly instructions too.' },
-        { at: 5.6, say: 'Logic has both kinds. Gödel\'s G says: I am not a theorem.' },
-        { at: 11.0, say: 'Drop one tilde from its uncle: a Henkin sentence, I am a theorem.' },
-        { at: 16.4, say: 'It names no derivation, yet it is true: such sentences are theorems.' },
-        { at: 21.6, say: 'An explicit one names its derivation, which anyone can check, line by line.' },
-        { at: 26.4, say: 'A false claim fails the check; a true one passes.' },
+        ...spaced(0.4, 2.55, [
+          'A self-assembling virus\'s genes code only for parts, no assembly enzymes.',
+          'The parts link by chemical affinity in the cell\'s rich broth.',
+          'T-even phages code for assembly enzymes too: their building needs machines.',
+          'One tells the cell nothing about its construction; the other instructs it.',
+          'Information spread among parts: the idea of self-assembling machines.',
+          'Yet a boxed self-assembling phonograph is still well defined, and breakable.',
+        ]),
+        ...spaced(15.6, 2.6, [
+          'In logic: Gödel\'s uncle denies a proof-pair for the arithmoquine.',
+          'Drop its leading tilde: Henkin\'s uncle. Call its Gödel number h.',
+          'Arithmoquine it with h\'s numeral: the sentence says, I am a theorem.',
+          'Against not-G: no double tilde, and the numeral for h, not u.',
+          'It asserts a derivation exists, but gives no recipe for one.',
+        ]),
+        ...spaced(28.6, 2.6, [
+          'An explicit Henkin sentence names its own derivation inside itself.',
+          'Claim a one-line derivation and it is false: one line derives only itself.',
+          'Yet one can write an explicit sentence whose named derivation is real.',
+          'Checking is mechanical: each line an axiom or a rule\'s result.',
+          'A true explicit one is harder to build: it must contain its proof.',
+        ]),
       ],
-      camera: [VIEW(0, [0, 0.6, 10.2], [0, 0.3, 0], 9.6), VIEW(30, [0.4, 0.6, 10.4], [0, 0.3, 0], 9.8)],
-      shots: [{ at: 0.4, dur: 2.6, lift: 0.8, stagger: 0.5 }, { at: 13.2, dur: 2.2, lift: 0.5, stagger: 0.4 }],
+      camera: [VIEW(0, [0, 0.6, 10.2], [0, 0.3, 0], 9.6), VIEW(42, [0.4, 0.6, 10.4], [0, 0.3, 0], 9.8)],
+      shots: retimeShots([{ at: 0.4, dur: 2.6, lift: 0.8, stagger: 0.5 }, { at: 13.2, dur: 2.2, lift: 0.5, stagger: 0.4 }], FLAT_K),
+    },
+    {
+      id: 'tower', dur: 32, title: 'Beacons that light themselves',
+      beats: spaced(0.4, 2.8, [
+        'Does a sentence that claims it is provable really have a proof?',
+        'A politician who calls himself honest may lie, in cast-iron sinks or not.',
+        'The chapter says Henkin sentences are theorems, and leaves the proof out.',
+        'Picture worlds: in each, provable means true in every world it sees.',
+        'Top worlds see nothing, so H holds there; then each world below lights.',
+        'G, by contrast, fails at the top and holds wherever a world sees further.',
+        'So G is true and unprovable; H is true and provable: opposite directions.',
+        'A world that sees itself breaks this: H gets two answers, G none.',
+        'Löb\'s theorem, 1955: if "provable P implies P" is provable, so is P.',
+        'H says it is provable, so "provable H implies H" holds: a theorem.',
+        'The proof needs provability\'s formal rules; likely why the book skips it.',
+      ]),
+      camera: [VIEW(0, [0, 0.6, 10.2], [0, 0.2, 0], 9.6), VIEW(19, [0.4, 0.4, 9.8], [0.2, 0.2, 0], 9.4), VIEW(32, [0, 0.6, 10.2], [0.2, 0.2, 0], 9.6)],
+      shots: [{ at: 0.4, dur: 2.6, lift: 0.8, stagger: 0.5 }, { at: 13.6, dur: 0.6, lift: 0.2, stagger: 0.2 }, { at: 19.8, dur: 2.2, lift: 0.5, stagger: 0.4 }],
     },
   ],
 });
@@ -238,7 +354,9 @@ export const CAST = Object.freeze([
   part('restriction and methylation', 'wax seal', 'wax', 'seal', 'unmarked foreign DNA is cut; marked DNA passes', 'a gate that burns letters without the house seal', 'replication.restriction',
     'the gatekeeper has no mind: recognition is a molecular fit and can be fooled'),
   part('Henkin sentences', 'magnet', 'iron', 'flatpack', 'a sentence asserting its own provability, or naming its own derivation', 'tiles that gather into a shell, and a flat-pack built from a sheet', 'replication.henkin',
-    'that every implicit Henkin sentence is a theorem (Löb) is not shown here'),
+    'the uncles are shown in our code, and the explicit check runs in MIU, not in TNT'),
+  part('Löb\'s theorem', 'beacon', 'gold', 'tower', 'a sentence that says "I am provable" holds in every world, settled from the top down', 'beacons on a hill, each lit once every beacon it can see is burning', 'replication.lob',
+    'the worlds are a picture of provability logic; that they match what PA proves is Solovay\'s theorem, outside the book'),
 ]);
 
 export const PROOFS = Object.freeze({
@@ -260,6 +378,17 @@ export const PROOFS = Object.freeze({
     for (let k = 1; k < e.length; k += 1) if (e[k] === e[k - 1]) return fail(cases, `round ${k + 1}`);
     return { ok: true, cases };
   }),
+  'replication.lob': P('on every frame of one to four worlds (1, 3, 19 and 219 frames) the sentence "I am provable" has exactly one truth set, every world, and "I am not provable" exactly one, the worlds that see another; Löb\'s principle holds at every world for every truth set of p (3,670 valuations); and on a world that sees itself H has two truth sets, G none, and Löb fails', () => {
+    let cases = 0;
+    for (const fs of FRAMES) for (const fr of fs) {
+      const all = 2 ** fr.length - 1; const seers = fr.reduce((m, succ, w) => (succ.length ? m | (1 << w) : m), 0);
+      cases += 1; const h = fixedPoints(fr, henkinStep(fr)); const g = fixedPoints(fr, godelStep(fr));
+      if (h.length !== 1 || h[0] !== all || g.length !== 1 || g[0] !== seers) return fail(cases, JSON.stringify(fr));
+      for (let p = 0; p <= all; p += 1) { cases += 1; if (!lobAt(fr, p)) return fail(cases, `Löb on ${JSON.stringify(fr)}`); }
+    }
+    cases += 1; if (fixedPoints(LOOP, henkinStep(LOOP)).length !== 2 || fixedPoints(LOOP, godelStep(LOOP)).length !== 0 || lobAt(LOOP, 0)) return fail(cases, 'the looped world');
+    return { ok: true, cases };
+  }, { cases: LOB_CASES, domain: 'every strict partial order on one to four worlds with every truth set of p, and the looped world' }),
   'replication.henkin': P('Henkin\'s uncle is Gödel\'s uncle without its first symbol, the tilde; ten derivations from MI check line by line and ten forged ones (last line changed) fail, as does a one-line claim', () => {
     let cases = 0;
     cases += 1; if (UNCLE_G !== `~${UNCLE_H}` || !CODE_G.endsWith(CODE_H)) return fail(cases, 'uncles');
@@ -277,4 +406,10 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 14. Captions are original; the rod, the timeline, the restriction rule (ours), the escalation and the uncles are computed; explicit claims are checked in the MIU system.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  seal: "our toy restriction rule",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

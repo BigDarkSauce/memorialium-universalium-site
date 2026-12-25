@@ -6,6 +6,7 @@
  * stone tower whose floors may only hold what lies below; and the price of that cure, a sentence above the roof with no
  * floor to stand on. Every table, count, sort and level is computed (js/core/geb/paradox-cinema.js).
  */
+import { withModels } from '../dive-kit.js';
 import { tables, russellRow, russellFits, ADJECTIVES, autological, sortAdjectives, heterologicalHorns, chainFits, levelsOf, hasCycle } from '../../core/geb/paradox-cinema.js';
 import { sidesAfterLap } from '../../core/geb/strange-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
@@ -418,4 +419,12 @@ export const CAST = Object.freeze([
     'a bridge can be finished; the ban forbids even harmless loops such as a quine, which needs no forbidding'),
 ]);
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  pantry: "our jars: a picture of sets",
+  trays: "our list of computable adjectives",
+  tower: "our tower: a picture of types",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

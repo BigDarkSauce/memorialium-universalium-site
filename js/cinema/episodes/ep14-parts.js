@@ -84,3 +84,38 @@ export function parted(prefix, strands, { width = 8.2, top = 1.4, gap = 1.05, ra
 }
 
 export { span };
+
+/**
+ * A dive scene lengthened by k for more narration without re-timing every piece: the set reads its clock at local / k (its
+ * fades and motions slow with it), and extra labels (written on the real clock) are added on top. The scene's shots must be
+ * scaled by the same k (slowShots).
+ */
+export function slowed(set, k, extra = null) {
+  return {
+    layout: (local) => set.layout(local / k),
+    labels: (local, end) => [...(set.labels ? set.labels(local / k, (a) => end(a * k)) : []), ...(extra ? extra(local, end) : [])],
+  };
+}
+export const slowShots = (shots, k) => shots.map((s) => ({ ...s, at: Math.round(s.at * k * 100) / 100, dur: Math.round(s.dur * k * 100) / 100 }));
+/** A label shown over [a, b] of the real clock. */
+export const between = (local, a, b) => fadeIn(local, a, a + 0.8) * (1 - fadeIn(local, b - 0.5, b));
+/** Beats spaced from a start at a fixed step: [[say], ...] -> [{ at, say }]. */
+export const spaced = (start, step, says) => says.map((say, i) => ({ at: Math.round((start + i * step) * 100) / 100, say }));
+/** Piecewise-linear clock maps for a retimed scene: knots [[real, set], ...] (increasing), extrapolated beyond the ends. */
+const pw = (knots, x, a, b) => {
+  let i = 1; while (i < knots.length - 1 && x > knots[i][a]) i += 1;
+  const [p, q] = [knots[i - 1], knots[i]]; return p[b] + ((x - p[a]) * (q[b] - p[b])) / (q[a] - p[a]);
+};
+/** A set whose clock is remapped piece by piece (real local -> set local), with extra labels on the real clock. */
+export function retimed(set, knots, extra = null) {
+  const fwd = (x) => pw(knots, x, 0, 1); const back = (y) => pw(knots, y, 1, 0);
+  return {
+    layout: (local) => set.layout(fwd(local)),
+    labels: (local, end) => [...(set.labels ? set.labels(fwd(local), (a) => end(back(a))) : []), ...(extra ? extra(local, end) : [])],
+  };
+}
+/** The set's shots placed on the real clock of a retimed scene. */
+export const retimeShots = (shots, knots) => shots.map((s) => {
+  const at = pw(knots, s.at, 1, 0); const to = pw(knots, s.at + s.dur, 1, 0);
+  return { ...s, at: Math.round(at * 100) / 100, dur: Math.round((to - at) * 100) / 100 };
+});

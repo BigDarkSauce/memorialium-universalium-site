@@ -12,6 +12,7 @@
  *           author's test, "could it be sent over a telephone line?", with the cases that blur it.
  * Every machine, translator and screen here is our own model, computed.
  */
+import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
 
@@ -317,4 +318,12 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9 (planned to branch from deep dive 1). Captions are original; the fault report, emulation, scheduler, translators, two languages and the two writers of one screen are our own models, computed.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { mains: mainsSet, delta: deltaSet, screen: screenSet }, credit: CREDIT, index: INDEX, glyph, n });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { mains: mainsSet, delta: deltaSet, screen: screenSet }, credit: CREDIT, index: INDEX, glyph, n });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  mains: "our toy machine, fault report and emulation",
+  delta: "our toy translators and two languages",
+  screen: "our toy: two writers on one screen",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

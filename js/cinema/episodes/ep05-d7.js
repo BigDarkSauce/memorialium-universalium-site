@@ -6,6 +6,7 @@
  * words falling into a tray as it goes, down into a smaller copy and back. Every key, pending verb, push and walk is
  * computed here; the phrase is our own, not the book's.
  */
+import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { solidity, settle } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
@@ -226,4 +227,11 @@ function bodiesAt(scene, local) {
   return [];
 }
 
-export const makeEpisode = ({ glyph, n } = {}) => makeFilm({ play: PLAY, forms: makeForms({ glyph, n, sets: SETS }), labelsAt, bodiesAt, credit: CREDIT, index: INDEX });
+const filmOf = ({ glyph, n } = {}) => makeFilm({ play: PLAY, forms: makeForms({ glyph, n, sets: SETS }), labelsAt, bodiesAt, credit: CREDIT, index: INDEX });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  hats: "our own sentences",
+  ornate: "our own phrase",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

@@ -7,6 +7,7 @@
  * verses and limericks are our own; Magritte's and the book's are not reproduced. Every tag, scheme and truth value is
  * computed (js/core/geb/smoker-cinema.js).
  */
+import { withModels } from '../dive-kit.js';
 import { crossings, titleShape, scheme, LIMERICKS, CLAY, hiddenAfter, REFERENTS, ceci } from '../../core/geb/smoker-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
 
@@ -255,4 +256,13 @@ export const CAST = Object.freeze([
     'an echo repeats one sound; the sentence changes its truth with what "this" picks out'),
 ]);
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  smoke: "our own painting, not Magritte's",
+  ladder: "our own verses and limericks",
+  mirrors: "our own pictures",
+  ceci: "our own painting, not Magritte's",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

@@ -7,6 +7,7 @@
  * cairn of carved stones built by rule; one stone lies apart and reads twice, as a sum and as a sentence about the cairn;
  * arrows run TNT to numbers to statements about TNT and back; a smaller cairn of addition alone has no such stone.
  */
+import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { godel } from '../../core/geb/index.js';
 import { STRINGS, isNumeralNumber, isNumeralString } from './ep13-d7.js';
@@ -185,4 +186,11 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 13. The dialogue and the koan are told in our own words; the double negation, the cord that makes its twin, the decision table and the addition-only sentences are computed.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, labelsAt, credit: CREDIT, index: INDEX });
+const filmOf = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, labelsAt, credit: CREDIT, index: INDEX });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  knot: "our toy: a cord that makes its twin",
+  dogma: "our toy decision table",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

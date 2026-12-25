@@ -97,14 +97,64 @@ export function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79
 export function randomTree(size, r) { const nodes = [{ kids: [] }]; for (let i = 1; i < size; i += 1) { const c = { kids: [] }; nodes[Math.floor(r() * nodes.length)].kids.push(c); nodes.push(c); } return nodes[0]; }
 
 // ---- the Little Harmonic Labyrinth as a stack (ep05-d4.js) ---------------------------------------------------------------
-/** The levels of the dialogue, from the frame down, and how each is left. Our summary of the book's plot, not its text. */
+/** The levels of the dialogue, from the frame down, and how each is left, as a word of pushes and pops (the climb out of
+ *  the print is counted as a pop here; STORY below keeps it apart). Our summary of the book's plot, not its text; the count
+ *  follows the study (phase3/dl-little-harmonic-labyrinth.md A.2): the groove is level 4. */
 export const LABYRINTH = Object.freeze([
   Object.freeze({ op: 'push', by: 'reading', to: 'a book about themselves' }),
   Object.freeze({ op: 'push', by: 'pushing-potion', to: 'an Escher print' }),
-  Object.freeze({ op: 'push', by: 'reading', to: 'a record\'s groove' }),
+  Object.freeze({ op: 'push', by: 'reading', to: 'a story read inside the print' }),
+  Object.freeze({ op: 'push', by: 'a shrinking drink', to: 'a record\'s groove' }),
   Object.freeze({ op: 'pop', by: 'popcorn' }),
+  Object.freeze({ op: 'pop', by: 'the reading ends' }),
   Object.freeze({ op: 'pop', by: 'climbing out of the plane' }),
 ]);
+/** The same dialogue as a stack of places (ep05-d11.js): a push adds a place, a pop removes the top, the crash swaps the top
+ *  for another place (a sideways move), and the climb out of the print leaves two places for a different one below (it
+ *  goes up a level without the stored return point, so it lands in the wrong house). `reads`: the two characters read a
+ *  book in which they themselves appear. */
+export const FRAME_PLACE = 'the kidnapper\'s study';
+export const STORY = Object.freeze([
+  Object.freeze({ op: 'push', by: 'reading', place: 'Djinn and Tonic: Achilles\' house', reads: true }),
+  Object.freeze({ op: 'push', by: 'pushing-potion', place: 'inside Convex and Concave' }),
+  Object.freeze({ op: 'side', by: 'the crash', place: 'inside Reptiles' }),
+  Object.freeze({ op: 'push', by: 'reading', place: 'a story read in Reptiles', reads: true }),
+  Object.freeze({ op: 'push', by: 'a shrinking drink', place: 'the groove of a record' }),
+  Object.freeze({ op: 'pop', by: 'popcorn' }),
+  Object.freeze({ op: 'pop', by: 'the reading ends' }),
+  Object.freeze({ op: 'climb', by: 'climbing out of the print', place: 'the Tortoise\'s house' }),
+]);
+/** Replays events on a stack of places that starts with the frame: after each, the stack (bottom first), the depth and the
+ *  counts. The frame is never removed: a pop or climb that would remove it is refused and counted in `refused`. */
+export function storyStack(events, base = FRAME_PLACE) {
+  let stack = [base]; let pushes = 0; let pops = 0; let climbs = 0; let sides = 0; let refused = 0;
+  return events.map((e) => {
+    if (e.op === 'push') { stack = [...stack, e.place]; pushes += 1; }
+    else if (e.op === 'side') { if (stack.length > 1) { stack = [...stack.slice(0, -1), e.place]; sides += 1; } else refused += 1; }
+    else if (e.op === 'pop') { if (stack.length > 1) { stack = stack.slice(0, -1); pops += 1; } else refused += 1; }
+    else if (e.op === 'climb') { if (stack.length > 2) { stack = [...stack.slice(0, -2), e.place]; climbs += 1; } else refused += 1; }
+    return Object.freeze({ stack: Object.freeze(stack), depth: stack.length - 1, pushes, pops, climbs, sides, refused });
+  });
+}
+/** Every word of length 1..n over the four story moves (place names made up from the position). */
+export const storyWords = (n) => { const ops = ['push', 'pop', 'side', 'climb']; const out = []; for (let L = 1; L <= n; L += 1) for (let k = 0; k < 4 ** L; k += 1) out.push(Array.from({ length: L }, (_, i) => ({ op: ops[Math.floor(k / 4 ** i) % 4], place: `p${i}` }))); return out; };
+/** The crash restore: what the System held before, what it gave back. Kept, lost and changed are read off the two. */
+export const BEFORE_CRASH = Object.freeze({ picture: 'Convex and Concave', guards: 'lizards', tonic: 'the popping-tonic', lamp: 'the lamp', genie: 'the Genie', espresso: 'the espresso', wishes: 'the wishes left' });
+export const AFTER_CRASH = Object.freeze({ picture: 'Reptiles', guards: 'lizards', tonic: 'the popping-tonic' });
+export function restoreDiff(before = BEFORE_CRASH, after = AFTER_CRASH) {
+  const keys = Object.keys(before);
+  return Object.freeze({ kept: keys.filter((k) => after[k] === before[k]), changed: keys.filter((k) => k in after && after[k] !== before[k]), lost: keys.filter((k) => !(k in after)) });
+}
+/** The typeless wish as a machine trying to settle: from g, the wish's content forces not g. The orbit of a start. */
+export const flips = (g, n) => Array.from({ length: n }, (_, i) => (i % 2 === 0 ? g : !g));
+/** Doubt about doubt: agnostic, meta-agnostic, meta-meta-agnostic, ... */
+export const metaWord = (k, word = 'agnostic') => `${'meta-'.repeat(k)}${word}`;
+/** The gauntlet as our model: stroke n of the tower above a djinn has strength 1/2^n; the first N add up to 1 - 1/2^N. */
+export const gauntlet = (N) => { let s = 0; for (let n = 1; n <= N; n += 1) s += 0.5 ** n; return s; };
+/** B-A-C-H in German note names (B is B flat, H is B natural), as pitch classes. */
+export const BACH = Object.freeze([10, 9, 0, 11]);
+/** The wall of the groove at arc length s: ripples of three sizes added (our model of a recorded wave). */
+export const wallWave = (s) => 0.5 * Math.sin(s * 1.3) + 0.3 * Math.sin(s * 4.1 + 0.7) + 0.2 * Math.sin(s * 11.7 + 1.9);
 /** Replays a word of pushes and pops: after each, the depth, the pushes and pops so far, and whether a pop found nothing
  *  to pop (the Weasel's case: the depth then stays where it was and the move is marked). */
 export function replay(ops) {

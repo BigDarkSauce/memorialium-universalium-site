@@ -6,6 +6,7 @@
  * a sentence and, read from the end, J S BACH; and a gauge of how long a word chance spells down a shuffled margin. Every
  * count is computed (js/core/geb/canons-cinema.js); the rows are our own words.
  */
+import { withModels } from '../dive-kit.js';
 import { BACH_PITCHES, bachOrders, stepsOf, retrogradeOf, inversionOf, ROWS, SENTENCE, rowInitials, chanceWords } from '../../core/geb/canons-cinema.js';
 import { makeDive, part, P, indexOf, every, at, set, lab, win, board, span } from './ep06-dives.js';
 
@@ -232,4 +233,11 @@ export const CREDIT = Object.freeze({
   href: 'https://en.wikipedia.org/wiki/BACH_motif',
   note: 'A deep dive of episode 6 (the dialogue Contracrostipunctus, told in our own words). The cloth\'s 24 rows are our own; every order, turn, initial and chance count is computed (js/core/geb/canons-cinema.js).',
 });
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });
+const filmOf = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  selvage: "our 24 rows of cloth spelling the acrostic",
+  hidden: "our 24 rows of cloth",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

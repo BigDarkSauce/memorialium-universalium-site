@@ -5,11 +5,11 @@
  * ladder climbs into fog where a model with two supernatural elements keeps every axiom and makes 0+α differ from α; and
  * induction proves the pattern once, its step built inside a fantasy, sixteen lines checked by js/core/geb/tnt-derive.js.
  */
-import { tnt } from '../../core/geb/index.js';
-import { checkDerivation, cascade, ZERO_PLUS, induct } from '../../core/geb/tnt-derive.js';
-import { axiomsHold, plus, ALPHA, BETA, DOMAIN } from '../../core/geb/tnt-model.js';
+import { tnt, miu } from '../../core/geb/index.js';
+import { checkDerivation, cascade, ZERO_PLUS, induct, topLevel, PEANO4, NOT_ALL_SUCC } from '../../core/geb/tnt-derive.js';
+import { axiomsHold, plus, times, S as succ, ALPHA, BETA, DOMAIN, trueIn } from '../../core/geb/tnt-model.js';
 import { sceneOf, castOf } from './ep08-play.js';
-import { PROOFS as ALL, ROW, postX, DOMINOES, fallAngle, fallStart, CONTACT } from './ep08-rigor.js';
+import { PROOFS as ALL, ONE_PLUS_ONE, ROW, postX, DOMINOES, fallAngle, fallStart, CONTACT } from './ep08-rigor.js';
 import { FENCE, dominoPose } from './ep08-forms.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
 
@@ -18,6 +18,30 @@ export const STAMPED = (k) => 6.0 + 0.85 * k;
 export const FALL_START = 11.0;
 export const ladderAt = (u) => [-1.7 + 2.1 * u, -1.45 + 5.2 * u, 0];
 export const RUNG_U = (k) => 0.05 + k * 0.088;
+/** The step scene opens with twelve seconds on the two things induction needs (Telephone, MU) before its old beats. */
+export const STEP_OFF = 12;
+
+// ---- soundness: every rule but induction carries truth in the model to truth -------------------------------------------
+/** Derivations without induction (each must be true line by line in the model) and the induction derivation itself. */
+export const SOUND_SETS = Object.freeze([
+  { id: 'cascade', name: 'cascade to 3', lines: cascade(3) }, { id: 'one', name: '1+1=2', lines: ONE_PLUS_ONE },
+  { id: 'peano', name: 'Peano 4', lines: PEANO4 }, { id: 'succ', name: 'not all succ.', lines: NOT_ALL_SUCC }, { id: 'induct', name: 'induction', lines: ZERO_PLUS },
+].map(Object.freeze));
+/** For each line outside a fantasy: is it true in the model (every assignment of its free letters, quantifiers over the domain)? */
+export function inModel(lines, k = 6) {
+  const top = topLevel(lines); const dom = DOMAIN(k);
+  return lines.map((l, j) => (top[j] ? { n: j + 1, by: l.by, f: l.f, ok: trueIn(tnt.parse(l.f), tnt.freeVars(l.f), dom) } : null)).filter(Boolean);
+}
+let soundCache = null;
+export const soundness = () => (soundCache ??= Object.freeze(SOUND_SETS.map((s) => Object.freeze({ ...s, rows: inModel(s.lines) }))));
+/** Where the meanings stay: on numerals S, + and · agree with the numbers; α and β equal no numeral's value. */
+export function meaningKept(k = 12) {
+  let cases = 0;
+  for (let a = 0; a <= k; a += 1) { cases += 1; if (succ(a) !== a + 1) return { ok: false, cases }; for (let b = 0; b <= k; b += 1) { cases += 1; if (plus(a, b) !== a + b || times(a, b) !== a * b) return { ok: false, cases }; } }
+  for (const e of [ALPHA, BETA]) for (let n = 0; n <= k; n += 1) { cases += 1; if (e === n) return { ok: false, cases }; }
+  return { ok: true, cases };
+}
+export const miuKept = () => miu.layers('MI', 9, { maxLength: 9 }).flat();
 
 export const PLAY = Object.freeze({
   id: 'ep08d4',
@@ -58,19 +82,39 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, key: 'dv:d4:fog', dur: 3.4, stagger: 0.6, lift: 0.9 }],
     },
     {
-      id: 'step', dur: 38, title: 'One step for all',
+      id: 'sound', dur: 40, title: 'Why no chain reaches the sign',
+      beats: [
+        { at: 0.4, say: 'Why can no rule reach ∀a:(0+a)=a? The model answers.' },
+        { at: 4.6, say: 'Soundness: if the axioms are true there, each rule keeps truth.' },
+        { at: 8.8, say: 'So every theorem is true in the model, line after line.' },
+        { at: 13.0, say: 'Each chain hangs from the axioms; every link holds there.' },
+        { at: 17.2, say: '∀a:(0+a)=a is false there, so no chain can end in it.' },
+        { at: 21.2, say: 'Only induction breaks it: true base, true step, false conclusion.' },
+        { at: 25.4, say: 'α and β have no numerals, so no pyramidal family names them.' },
+        { at: 29.6, say: 'The Labyrinth\'s GOD, a djinn above all djinns, is that picture.' },
+        { at: 33.6, say: 'On numerals, S, + and · keep their meaning; ∀ reaches further.' },
+        { at: 37.0, say: 'Chapter XIV forks again: G undecided, supernatural numbers reading ~G.' },
+      ],
+      camera: [{ at: 3, ...FRONT(10.6, 1.1, 0, 0.6, 11.0) }, { at: 40, ...FRONT(10.2, 1.3, 0.3, 0.6, 11.0) }],
+      shots: [{ at: 0.4, key: 'dv:d4:chains', dur: 3.2, stagger: 0.5, lift: 0.8 }, { at: 25.0, key: 'dv:d4:meaning', dur: 1.4, stagger: 0.4, lift: 0.6 }],
+    },
+    {
+      id: 'step', dur: 50, title: 'One step for all',
       beats: [
         { at: 0.4, say: 'The cascade has one pattern. Prove the pattern once, as a theorem.' },
-        { at: 5.4, say: 'X{a} stands for (0+a)=a: shorthand about TNT, not a string of it.' },
-        { at: 10.6, say: 'Base, X{0/a}: (0+0)=0, straight from axiom 2. The first domino falls.' },
-        { at: 15.8, say: 'Step: whenever one falls, so does the next. One ruler spans every gap.' },
-        { at: 21.0, say: 'The step is built in a fantasy: suppose (0+b)=b, then add S.' },
-        { at: 26.0, say: 'Carry axiom 3 inside; transitivity gives (0+Sb)=Sb. Close the box.' },
-        { at: 31.2, say: 'Generalize, induct, rename: sixteen checked lines end in ∀a:(0+a)=a.' },
-        { at: 35.0, say: 'Now one sign stands over every post.' },
+        { at: 4.6, say: 'Two things to show: the first case, and that each passes it on.' },
+        { at: 8.8, say: 'Telephone: Genie starts the message; each djinn hands it to its meta.' },
+        { at: 13.0, say: 'Like the MU proof: the axiom has the property, each rule keeps it.' },
+        { at: 17.4, say: 'X{a} stands for (0+a)=a: shorthand about TNT, not a string of it.' },
+        { at: 22.6, say: 'Base, X{0/a}: (0+0)=0, straight from axiom 2. The first domino falls.' },
+        { at: 27.8, say: 'Step: whenever one falls, so does the next. One ruler spans every gap.' },
+        { at: 33.0, say: 'The step is built in a fantasy: suppose (0+b)=b, then add S.' },
+        { at: 38.0, say: 'Carry axiom 3 inside; transitivity gives (0+Sb)=Sb. Close the box.' },
+        { at: 43.2, say: 'Generalize, induct, rename: sixteen checked lines end in ∀a:(0+a)=a.' },
+        { at: 47.0, say: 'Now one sign stands over every post.' },
       ],
-      camera: [{ at: 3, ...FRONT(10.0, 1.4, -0.4, 0.2, 10.8, -0.4) }, { at: 19, ...FRONT(9.8, 1.2, -0.6, 0.5, 10.4, -0.6) }, { at: 38, ...FRONT(9.4, 1.3, -0.3, 0.5, 10.4, -0.4) }],
-      shots: [{ at: 0.4, key: 'dv:d4:dominoes', dur: 3.0, stagger: 0.5, lift: 0.7 }, { at: 20.4, key: 'dv:d4:fantasy', dur: 1.4, stagger: 0.4, lift: 0.6 }],
+      camera: [{ at: 3, ...FRONT(10.0, 1.4, -0.4, 0.2, 10.8, -0.4) }, { at: 31, ...FRONT(9.8, 1.2, -0.6, 0.5, 10.4, -0.6) }, { at: 50, ...FRONT(9.4, 1.3, -0.3, 0.5, 10.4, -0.4) }],
+      shots: [{ at: 0.4, key: 'dv:d4:dominoes', dur: 3.0, stagger: 0.5, lift: 0.7 }, { at: 32.4, key: 'dv:d4:fantasy', dur: 1.4, stagger: 0.4, lift: 0.6 }],
     },
   ],
 });
@@ -132,7 +176,7 @@ const fog = {
 };
 
 const DY = -1.45;
-const step = {
+const stepBase = {
   props(local, key) {
     const ruler = { id: 'ruler', kind: 'bar', material: 'brass', ch: 2, a: [-5.2, DY + 0.08, 0.6], b: [4.4, DY + 0.08, 0.6], thick: 0.07, g: 400 };
     if (key.endsWith('dominoes')) {
@@ -165,6 +209,58 @@ const step = {
   },
 };
 
+const shiftOn = (p) => ({ ...p, ...(p.on !== undefined ? { on: p.on + STEP_OFF } : {}), ...(p.off !== undefined ? { off: p.off + STEP_OFF } : {}) });
+const step = {
+  props: (local, key) => stepBase.props(local - STEP_OFF, key).map(shiftOn),
+  labels(local, L, scene) {
+    stepBase.labels(local - STEP_OFF, L, { ...scene, dur: scene.dur - STEP_OFF });
+    L('two', '1. X{0/a} is a theorem     2. ∀a:<X{a}⊃X{Sa/a}> is a theorem', [-1.4, 0.75, 0.2], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 5.0, 5.6, 16.6, 17.2) });
+    L('tel', 'Genie whispers first; every djinn tells its meta: all of GOD hears', [-1.4, 0.35, 0.2], { size: 'xs', tone: 'light', alpha: fade(local, 9.2, 9.8, 16.6, 17.2) });
+    const th = miuKept(); const bad = th.filter((x) => miu.countI(x) % 3 === 0).length;
+    L('mu', `MU: MI has one I; each rule keeps the count off multiples of 3 (${th.length} theorems, ${bad} exceptions)`, [-1.4, -0.05, 0.2], { size: 'xs', tone: bad ? 'ember' : 'gold', alpha: fade(local, 13.4, 14.0, 16.6, 17.2) });
+  },
+};
+
+const CHAIN_X = (k) => -3.8 + k * 1.9;
+const linkPath = (x, y, k) => { const r = 0.11; return upto(12).map((j) => { const a = (j / 12) * 6.2832; return k % 2 ? [x, y + r * 1.3 * Math.sin(a), r * Math.cos(a)] : [x + r * Math.cos(a), y + r * 1.3 * Math.sin(a), 0]; }); };
+const LINK_DY = 0.27;
+const sound = {
+  props(local, key) {
+    if (key.endsWith('chains')) {
+      const out = [{ id: 'beam', kind: 'bar', material: 'brass', ch: 1, a: [-4.8, 2.7, 0], b: [4.8, 2.7, 0], thick: 0.08, g: 400 }];
+      soundness().forEach((s, k) => {
+        const good = []; const badL = [];
+        s.rows.forEach((r, j) => (r.ok ? good : badL).push(linkPath(CHAIN_X(k), 2.5 - j * LINK_DY, j)));
+        if (good.length) out.push({ id: `cg${k}`, kind: 'tubes', material: 'iron', ch: 2, paths: good, thick: 0.032, g: 30 * good.length });
+        if (badL.length) out.push({ id: `cb${k}`, kind: 'tubes', material: 'chalk', ch: 2, paths: badL, thick: 0.032, g: 30 * badL.length });
+      });
+      return out;
+    }
+    const out = [];
+    upto(4).forEach((n) => { const x = -4.2 + n * 1.0; out.push({ id: `ts${n}`, kind: 'bar', material: 'root', ch: 1, a: [x, -1.3, 0], b: [x, -0.8 + n * 0.25, 0], thick: 0.07, g: 80 }); });
+    out.push({ id: 'sup', kind: 'cloud', material: 'smoke', pos: [2.6, 1.2, -0.3], size: [3.0, 1.6, 1.2], g: 1000 });
+    out.push({ id: 'god', kind: 'text', text: 'α  β', pos: [2.6, 1.2, 0.3], height: 0.6, material: 'gold', ch: 3 });
+    return out;
+  },
+  labels(local, L, scene) {
+    const end = scene.dur - 0.8; const sets = soundness();
+    sets.forEach((s, k) => {
+      const okN = s.rows.filter((r) => r.ok).length; const first = s.rows.find((r) => !r.ok);
+      L(`sn${k}`, s.name, [CHAIN_X(k), 2.98, 0], { size: 'xs', tone: 'light', alpha: fade(local, 1.0 + 0.3 * k, 1.6 + 0.3 * k, 24.4, 24.8) });
+      L(`sv${k}`, first ? `false from line ${first.n}` : `${okN}/${s.rows.length} true`, [CHAIN_X(k), -1.25, 0], { size: 'xs', tone: first ? 'ember' : 'gold', alpha: fade(local, (first ? 21.4 : 13.2) + 0.3 * k, (first ? 22.0 : 13.8) + 0.3 * k, 24.4, 24.8) });
+    });
+    L('ax', `axioms true in the model: ${axiomsHold(DOMAIN(6)).ok ? '✓' : '✗'}`, [0, 3.35, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 4.8, 5.4, 24.4, 24.8) });
+    L('lemma', 'lemma: true in, true out, for every rule but induction', [0, -1.65, 0], { size: 'xs', tone: 'light', alpha: fade(local, 5.4, 6.0, 24.4, 24.8) });
+    L('gl', '∀a:(0+a)=a is false here: no theorem without induction', [0, -2.0, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 17.4, 18.0, 24.4, 24.8) });
+    const mk = meaningKept();
+    upto(4).forEach((n) => L(`tn${n}`, tnt.numeral(n), [-4.2 + n * 1.0, -1.6, 0.2], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 25.6 + 0.2 * n, 26.1 + 0.2 * n, end, scene.dur) }));
+    L('nonum', 'no numeral reaches them', [2.6, 0.3, 0.3], { size: 'xs', tone: 'ember', alpha: fade(local, 26.0, 26.6, end, scene.dur) });
+    L('god', 'GOD: a djinn above every djinn', [2.6, 2.3, 0.3], { size: 'xs', tone: 'light', alpha: fade(local, 30.0, 30.6, end, scene.dur) });
+    L('kept', `S, +, · on numerals as in N: ${mk.ok ? '✓' : '✗'} (${mk.cases} checks)   ∀ now ranges over α, β too`, [-1.6, 1.4, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 34.0, 34.6, end, scene.dur) });
+    L('xiv', 'Chapter XIV: add ~G, read it with supernatural numbers', [0, 3.2, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 37.4, 38.0, end, scene.dur) });
+  },
+};
+
 export const CREDIT = Object.freeze({
   text: 'Typographical Number Theory, Peano axioms and Non-standard model of arithmetic, Wikipedia, CC BY-SA 4.0',
   href: 'https://en.wikipedia.org/wiki/Non-standard_model_of_arithmetic',
@@ -176,6 +272,8 @@ export const CAST = Object.freeze([
     'an inspector could walk a real fence to its end; this fence has no end, and no stamp on the sign'),
   C('a supernatural element', 'ladder', 'iron', 'fog', 'every numeral n obeys 0+n=n, while an element beyond all of them does not', 'every numbered rung is sound; the rungs in the fog above them are not', 'tnt.model',
     'real fog is only far away; these rungs lie above every numbered rung, which no ladder can have'),
+  C('soundness', 'chain', 'iron', 'sound', 'if the axioms are true in a model and each rule but induction keeps truth, every line of such a derivation is true there', 'chains hung from a true beam: every link holds, so nothing hung there can be false', 'tnt.sound',
+    'a chain is checked link by link by looking; the lemma is proved once, rule by rule, and our looking covers only the lines shown'),
   C('induction', 'domino', 'stone', 'step', 'X{0/a} and ∀a:<X{a}⊃X{Sa/a}> give ∀a:X{a}', 'the first domino knocked, and each fall reaching the next', 'tnt.induct',
     'the dominoes take time and stop at the frame; the theorem is about every number at once'),
   C('the step theorem', 'ruler', 'brass', 'step', 'one theorem, ∀b:<(0+b)=b⊃(0+Sb)=Sb>, covers every gap at once', 'one brass ruler laid along the whole row, the same length between every pair', 'tnt.induct',
@@ -194,6 +292,15 @@ export const PROOFS = Object.freeze({
     for (let n = 0; n <= 12; n += 1) if (plus(0, n) !== n) return { ok: false, cases: r.cases, fault: `0+${n}` };
     return plus(0, ALPHA) !== ALPHA ? { ok: true, cases: r.cases + 13 } : { ok: false, cases: r.cases, fault: '0+α is α' };
   }),
+  'tnt.sound': P('in the model (0..6, α, β) every line outside a fantasy of four induction-free derivations is true, while the induction derivation turns false exactly at its induction line; S, + and · agree with N on 0..12', () => {
+    const sets = soundness(); let cases = 0;
+    for (const s of sets) {
+      cases += s.rows.length; const first = s.rows.find((r) => !r.ok);
+      if (s.id !== 'induct' && first) return { ok: false, cases, fault: `${s.id} line ${first.n}` };
+      if (s.id === 'induct' && (!first || first.by !== 'induction')) return { ok: false, cases, fault: 'induction did not break' };
+    }
+    const mk = meaningKept(); return mk.ok ? { ok: true, cases: cases + mk.cases } : mk;
+  }),
   'tnt.induct': P('the sixteen-line derivation of ∀a:(0+a)=a passes the checker; for 20 formulas X the base and step are checked to 30, and only (a·a)=a has a failing step', () => {
     const f = checkDerivation(ZERO_PLUS); if (f.length) return { ok: false, cases: 1, fault: f[0] };
     const r = every(XS, (x) => {
@@ -207,4 +314,4 @@ export const PROOFS = Object.freeze({
   }),
 });
 export const INDEX = indexOf(PLAY);
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { posts, fog, step } });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { posts, fog, sound, step } });

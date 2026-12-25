@@ -7,6 +7,7 @@
  * "uncle", and there is soup. The ordinals are computed in Cantor normal form (js/core/geb/incompleteness-cinema.js); the
  * dialogue's "2ω" is corrected on screen to ω·2 (2·ω is ω).
  */
+import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { nat, wPow, OMEGA, ONE, cmpOrd, ordName, tower, ladderName, patches, tableOf, outside } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
@@ -243,4 +244,10 @@ export const CAST = Object.freeze([
     'a card names a relative; arithmoquining makes G from its uncle by one exact operation'),
 ]);
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  uncle: "our toy tables: twenty patched lists",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

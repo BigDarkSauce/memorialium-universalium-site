@@ -14,6 +14,7 @@
  *            (computed from public-domain notes); ash that a newcomer's breath wakes.
  * Built with the shared kit (js/cinema/dive-kit.js) and episode 9's parts (ep09-parts.js).
  */
+import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, fadeIn, window, VIEW, seeded } from './ep09-parts.js';
 
@@ -370,4 +371,10 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9. Captions are original; the Fermat search, pi\'s continued fraction, the reversible lake (our own model) and the keys are computed; the notes are Bach\'s (public domain).',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { scales: scalesSet, ripples: ripplesSet, ember: emberSet }, credit: CREDIT, index: INDEX, glyph, n });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { scales: scalesSet, ripples: ripplesSet, ember: emberSet }, credit: CREDIT, index: INDEX, glyph, n });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  ripples: "our model: a reversible lake",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

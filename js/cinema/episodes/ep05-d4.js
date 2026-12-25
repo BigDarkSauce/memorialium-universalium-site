@@ -2,11 +2,12 @@
  * Episode 5, deep dive 4: "Down the stairs" (plan s2.dv5; docs/rebuild/geb-study/02-DIVE-BRIEF.md). It branches from the
  * scene "stack" and walks the Little Harmonic Labyrinth as a stack of stories: a stone well with a spiral stair, a lantern
  * lit at each landing as the two friends go down (a book, an Escher print, a record's groove), popped up by popcorn, out
- * sideways into another house, while the top lantern, the kidnapper's frame, keeps burning; then the rules of the
+ * sideways into another house (four levels down at the deepest, as the study counts them), while the top lantern, the kidnapper's frame, keeps burning; then the rules of the
  * pushing-potion and popping-tonic at a table of nested glass prints with a gold bead per level, and the Weasel who popped
  * with nothing pushed; then a desk where drawn creatures climb out of their page, and the counters of pushes and pops end
  * one apart. The plot is summarised in our words; depths and counters are computed (js/core/geb/recursion-cinema.js).
  */
+import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
@@ -14,20 +15,20 @@ import { makeForms, on, fade, cam, grain, indexOf, part, P, every, figure } from
 import { LABYRINTH, replay, words } from '../../core/geb/recursion-cinema.js';
 
 // ---- the well ---------------------------------------------------------------------------------------------------------
-const R = 1.7; const LAND_Y = [2.5, 1.2, -0.1, -1.4];
+const R = 1.7; const LAND_Y = [2.6, 1.5, 0.4, -0.7, -1.8];
 const front = (a, r = R) => [r * Math.cos(a), r * Math.sin(a)];
-const STEPS = Object.freeze([0, 1, 2].flatMap((i) => Array.from({ length: 11 }, (_, k) => {
-  const a = Math.PI / 2 + (2 * Math.PI * (k + 1)) / 12; const [x, z] = front(a); const y = LAND_Y[i] - (1.3 * (k + 1)) / 12;
+const STEPS = Object.freeze([0, 1, 2, 3].flatMap((i) => Array.from({ length: 11 }, (_, k) => {
+  const a = Math.PI / 2 + (2 * Math.PI * (k + 1)) / 12; const [x, z] = front(a); const y = LAND_Y[i] - ((LAND_Y[i] - LAND_Y[i + 1]) * (k + 1)) / 12;
   return Object.freeze({ id: `st${i}-${k}`, kind: 'slab', material: 'stone', channel: 1, pos: [x, y, z - 0.6], size: [0.85, 0.09, 0.5], rot: [0, -a + Math.PI / 2, 0] });
 })));
 const LANDINGS = Object.freeze(LAND_Y.map((y, i) => Object.freeze({ id: `land${i}`, kind: 'slab', material: 'stone', channel: 1, pos: [0, y, R - 0.6], size: [1.3, 0.12, 0.8] })));
-const COLUMN = Object.freeze({ id: 'column', kind: 'bar', material: 'stone', channel: 1, a: [0, -2.2, -0.6], b: [0, 3.2, -0.6], thick: 0.22 });
+const COLUMN = Object.freeze({ id: 'column', kind: 'bar', material: 'stone', channel: 1, a: [0, -2.2, -0.6], b: [0, 3.3, -0.6], thick: 0.22 });
 const LAMPS = Object.freeze(LAND_Y.map((y, i) => Object.freeze({ id: `lamp${i}`, kind: 'spheres', material: 'glass', channel: 2, radius: 0.15, points: [[0.75, y + 0.55, R - 0.3]] })));
 const DOOR = Object.freeze({ id: 'door', kind: 'slab', material: 'wax', channel: 2, pos: [-2.4, LAND_Y[1] + 0.45, 0.3], size: [0.55, 0.9, 0.08] });
 const DOOR_LAMP = [-2.4, LAND_Y[1] + 1.1, 0.35];
 /** Where the friends stand after each event of the dialogue (well:k), and which lanterns burn. */
-const AT = { 0: [0, LAND_Y[0], R - 0.5], 1: [0, LAND_Y[1], R - 0.5], 2: [0, LAND_Y[2], R - 0.5], 3: [0, LAND_Y[3], R - 0.5], pop: [0, LAND_Y[2], R - 0.5], out: [-2.4, LAND_Y[1], 0.5] };
-const LIT = { 0: [0], 1: [0, 1], 2: [0, 1, 2], 3: [0, 1, 2, 3], pop: [0, 1, 2], out: [0] };
+const AT = { 0: [0, LAND_Y[0], R - 0.5], 1: [0, LAND_Y[1], R - 0.5], 2: [0, LAND_Y[2], R - 0.5], 3: [0, LAND_Y[3], R - 0.5], 4: [0, LAND_Y[4], R - 0.5], pop: [0, LAND_Y[3], R - 0.5], end: [0, LAND_Y[2], R - 0.5], out: [-2.4, LAND_Y[1], 0.5] };
+const LIT = { 0: [0], 1: [0, 1], 2: [0, 1, 2], 3: [0, 1, 2, 3], 4: [0, 1, 2, 3, 4], pop: [0, 1, 2, 3], end: [0, 1, 2], out: [0] };
 const TRACE = replay(LABYRINTH);
 const ember = (c, count, salt) => Array.from({ length: count }, (_, j) => { const a = grain(j + salt, 91) * Math.PI * 2; const r = 0.1 * Math.cbrt(grain(j + salt, 92)); const z = grain(j + salt, 93) * 2 - 1; return [c[0] + r * Math.cos(a) * Math.sqrt(1 - z * z), c[1] + r * z, c[2] + r * Math.sin(a) * Math.sqrt(1 - z * z)]; });
 
@@ -81,7 +82,7 @@ const SETS = {
   }])),
   ...Object.fromEntries(Object.keys(FRIENDS).map((k) => [k, (b) => {
     b.prop(DESK, 1000, { k: 0.5 }); b.prop(PAPER, 500, { k: 0.5 }); for (const bk of BOOKS) b.prop(bk, 260, { k: 0.6 }); b.prop(CRYSTAL, 300, { k: 0.6 });
-    for (const bw of BOWLS(3)) b.prop(bw, 150, { k: 0.7 });
+    for (const bw of BOWLS(4)) b.prop(bw, 120, { k: 0.7 });
     b.along(creaturesAt(k), 3400, 'root', { k: 0.8, thick: 0.025 });
     friends(b, FRIENDS[k], 0.75);
     if (k === 'rep:pop') b.grains(Array.from({ length: 700 }, (_, j) => { const a = grain(j, 98) * Math.PI * 2; const r = 0.3 + 0.9 * grain(j, 99); return [-3.35 + r * Math.cos(a), -0.6 + r * Math.sin(a) * 0.8, 0.8]; }), 'ember', { k: 1.5 });
@@ -95,17 +96,17 @@ export const PLAY = Object.freeze({
   title: 'Down the stairs',
   scenes: [
     {
-      id: 'well', dur: 30, title: 'The frame that never closes',
+      id: 'well', dur: 32, title: 'The frame that never closes',
       beats: [
         { at: 0.4, say: 'At a fair, a hook from a helicopter carries both friends off.' },
         { at: 4.8, say: 'In the kidnapper\'s house they read a book about themselves: one down.' },
-        { at: 9.4, say: 'In the book, a potion pushes them into an Escher print: two.', concept: 'push and pop' },
-        { at: 14.0, say: 'In the print they read again, and land in a record\'s groove: three.' },
-        { at: 18.6, say: 'Popcorn pops them up one level; then they climb out, sideways.' },
-        { at: 23.4, say: 'The helicopter\'s lantern still burns: that first push is never popped.' },
+        { at: 9.2, say: 'In the book, a potion pushes them into an Escher print: two.', concept: 'push and pop' },
+        { at: 13.6, say: 'In the print they read again: three. Its walkers shrink into a groove: four.' },
+        { at: 18.6, say: 'Popcorn pops them to three; the reading ends, two; they climb out sideways.' },
+        { at: 24.6, say: 'The helicopter\'s lantern still burns: that first push is never popped.' },
       ],
-      camera: [{ at: 0, ...WELL(2.4, 9.8, 0.6) }, { at: 6, ...WELL(1.5) }, { at: 12, ...WELL(0.3) }, { at: 17, ...WELL(-0.6, 10.2) }, { at: 23, ...WELL(0.6, 11.0) }, { at: 30, ...WELL(1.6, 10.4, -0.2) }],
-      shots: [{ at: 0.4, key: 'well:0', dur: 3.0, stagger: 0.5, lift: 0.6, size: 5 }, { at: 5.0, key: 'well:1', dur: 2.6, stagger: 0.2 }, { at: 9.6, key: 'well:2', dur: 2.6, stagger: 0.2 }, { at: 14.2, key: 'well:3', dur: 2.6, stagger: 0.2 }, { at: 18.8, key: 'well:pop', dur: 1.8, stagger: 0.2 }, { at: 21.0, key: 'well:out', dur: 2.2, stagger: 0.2 }],
+      camera: [{ at: 0, ...WELL(2.4, 9.8, 0.6) }, { at: 6, ...WELL(1.5) }, { at: 11, ...WELL(0.4) }, { at: 16, ...WELL(-1.0, 10.4) }, { at: 20, ...WELL(-0.4, 10.6) }, { at: 25, ...WELL(0.6, 11.2) }, { at: 32, ...WELL(1.4, 10.6, -0.2) }],
+      shots: [{ at: 0.4, key: 'well:0', dur: 3.0, stagger: 0.5, lift: 0.6, size: 5 }, { at: 5.0, key: 'well:1', dur: 2.4, stagger: 0.2 }, { at: 9.4, key: 'well:2', dur: 2.4, stagger: 0.2 }, { at: 13.8, key: 'well:3', dur: 1.8, stagger: 0.2 }, { at: 16.0, key: 'well:4', dur: 1.8, stagger: 0.2 }, { at: 18.8, key: 'well:pop', dur: 1.4, stagger: 0.2 }, { at: 20.6, key: 'well:end', dur: 1.4, stagger: 0.2 }, { at: 22.4, key: 'well:out', dur: 1.8, stagger: 0.2 }],
     },
     {
       id: 'phials', dur: 28, title: 'Potion and tonic',
@@ -128,7 +129,7 @@ export const PLAY = Object.freeze({
         { at: 9.6, say: 'They walk on the books and the crystal, then drop back in.' },
         { at: 14.2, say: 'In the groove the friends eat popcorn, not pushcorn: POP, up one.', concept: 'bottoming out' },
         { at: 18.8, say: 'With no tonic, they climb out of the print as the creatures did.' },
-        { at: 23.4, say: 'Three pushes, two pops: the kidnapper\'s frame stays open.' },
+        { at: 23.4, say: 'Four pushes, three pops: the kidnapper\'s frame stays open.' },
       ],
       camera: [{ at: 4, ...cam(0, 3.6, 8.6, 0.2, -1.0, 8.0) }, { at: 30, ...cam(0.4, 3.8, 8.2, 0.3, -1.0, 8.0) }],
       shots: [{ at: 0.4, key: 'rep:0', dur: 3.0, stagger: 0.5, lift: 0.5 }, { at: 5.4, key: 'rep:climb', dur: 2.6, stagger: 0.2 }, { at: 10.0, key: 'rep:0', dur: 2.2, stagger: 0.2 }, { at: 14.4, key: 'rep:pop', dur: 1.2, stagger: 0.1 }, { at: 19.0, key: 'rep:up', dur: 2.8, stagger: 0.3 }],
@@ -170,7 +171,7 @@ export const CAST = Object.freeze([
 // ---- labels and bodies -----------------------------------------------------------------------------------------------------
 const current = (scene, local) => scene.shots.filter((s) => s.at <= local).at(-1) ?? null;
 const step = (scene, local) => Math.max(0, scene.shots.filter((s) => s.at <= local).length - 1);
-const LEVEL_NAMES = ['0 · the fair and the kidnapper', '1 · a book about themselves', '2 · an Escher print', '3 · a record\'s groove'];
+const LEVEL_NAMES = ['0 · the fair and the kidnapper', '1 · a book about themselves', '2 · an Escher print', '3 · a story read in the print', '4 · a record\'s groove'];
 function labelsAt(scene, local) {
   const out = []; const L = (id, text, at, o = {}) => out.push({ id, text, at, tone: 'light', size: 'xs', alpha: 1, ...o });
   const end = (a, b) => fade(local, a, b, scene.dur - 0.8, scene.dur);
@@ -178,9 +179,9 @@ function labelsAt(scene, local) {
     const k = step(scene, local); const key = current(scene, local)?.key.split(':')[1] ?? '0';
     LEVEL_NAMES.forEach((t, i) => L(`lv${i}`, t, [1.05, LAND_Y[i] + 0.3, R - 0.3], { tone: LIT[key]?.includes(i) ? 'gold' : 'dim', alpha: end(1.5 + i * 0.6, 2.3 + i * 0.6) }));
     const e = TRACE[Math.min(TRACE.length - 1, Math.max(0, k - 1))];
-    L('count', k === 0 ? 'depth 0' : `depth ${e.depth} · pushes ${e.pushes} · pops ${e.pops}`, [-2.0, 3.3, 0], { tone: 'gold', size: 'sm', alpha: end(1.0, 1.8) });
-    L('door', 'up one story: the Tortoise\'s house, not back up the stairs', [-2.4, LAND_Y[1] + 1.45, 0.4], { tone: 'ember', alpha: end(21.6, 22.4) });
-    L('open', 'left open on purpose, like music that stops in a side key', [0, -2.4, 0.6], { tone: 'dim', alpha: end(25.0, 25.8) });
+    L('count', k === 0 ? 'depth 0' : `depth ${e.depth} · pushes ${e.pushes} · pops ${e.pops}`, [-2.3, key === 'out' ? LAND_Y[1] + 2.0 : (AT[key]?.[1] ?? LAND_Y[0]) + 1.0, 0], { tone: 'gold', size: 'sm', alpha: end(1.0, 1.8) });
+    L('door', 'up one story: the Tortoise\'s house', [-2.4, LAND_Y[1] + 1.45, 0.4], { tone: 'ember', alpha: end(23.0, 23.8) });
+    L('open', 'left open on purpose, like music in a side key', [0, -2.4, 0.6], { tone: 'dim', alpha: end(26.0, 26.8) });
   }
   if (scene.id === 'phials') {
     const k = current(scene, local)?.key.split(':')[1] ?? '0'; const d = replay(PHASES[k]).at(-1)?.depth ?? 0;
@@ -191,7 +192,7 @@ function labelsAt(scene, local) {
     L('weasel', 'pop with nothing pushed: no level to return to', [-3.0, 2.45, 0.4], { tone: 'ember', alpha: end(19.6, 20.4) });
   }
   if (scene.id === 'reptiles') {
-    const ops = local < 14.4 ? 0 : local < 19 ? 1 : 2; const e = TRACE[2 + ops];
+    const e = TRACE[local < 14.4 ? 3 : local < 19 ? 4 : 6];
     L('cnt', `pushes ${e.pushes} · pops ${e.pops} · still open ${e.depth}`, [0.6, 1.5, 0], { tone: 'gold', size: 'sm', alpha: end(1.0, 1.8) });
     L('plane', 'a way up that is not a pop', [1.6, 0.9, 0], { alpha: fade(local, 6.4, 7.2, 13.4, 14.0) });
     L('pop', 'POP', [-3.35, 0.6, 0.8], { tone: 'ember', size: 'md', alpha: fade(local, 14.6, 15.0, 18.0, 18.6), lang: 'zxx' });
@@ -210,10 +211,16 @@ function bodiesAt(scene, local) {
     return [on(TABLE, s), ...PRINTS.map((p) => on(p, s)), ...PHIALS.map((p) => on(p, s)), on({ ...BEADS, points: Array.from({ length: Math.max(1, d) }, (_, k) => BEAD(k)) }, d ? s : 0)];
   }
   if (scene.id === 'reptiles') {
-    const s = solidity(local, 2.8, scene.dur + 0.05); const open = local < 14.4 ? 3 : local < 19 ? 2 : 1;
-    return [on(DESK, s), on(PAPER, s), ...BOOKS.map((x) => on(x, s)), on(CRYSTAL, s), ...BOWLS(3).map((x, k) => on(x, k < open ? s : 0))];
+    const s = solidity(local, 2.8, scene.dur + 0.05); const open = TRACE[local < 14.4 ? 3 : local < 19 ? 4 : 6].depth;
+    return [on(DESK, s), on(PAPER, s), ...BOOKS.map((x) => on(x, s)), on(CRYSTAL, s), ...BOWLS(4).map((x, k) => on(x, k < open ? s : 0))];
   }
   return [];
 }
 
-export const makeEpisode = ({ glyph, n } = {}) => makeFilm({ play: PLAY, forms: makeForms({ glyph, n, sets: SETS }), labelsAt, bodiesAt, credit: CREDIT, index: INDEX });
+const filmOf = ({ glyph, n } = {}) => makeFilm({ play: PLAY, forms: makeForms({ glyph, n, sets: SETS }), labelsAt, bodiesAt, credit: CREDIT, index: INDEX });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  reptiles: "our drawing of the creatures, not Escher's",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

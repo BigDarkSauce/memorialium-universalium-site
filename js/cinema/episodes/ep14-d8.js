@@ -8,16 +8,18 @@
  *                proteins destroy it.
  *   sluices      a river of mills: repression, inhibition and induction as an operon model, all 16 states computed; the
  *                same seed stone grows different buildings (differentiation).
- *   radio        feedback that only turns the volume down against a signal read as symbols; the differentiating self-rep
+ *   loudness     two radios: one turned down whenever it is too loud (the knob's trail computed; it is the same for any words
+ *                of that loudness: mention), one whose broadcast names the parts of another radio, built as named (use).
+ *   radio        the differentiating self-rep
  *                whose cells sum 1 − 1/3 + 1/5 − … toward π/4 (500 cells to stay within 0.0005); the roles of DNA,
  *                proteins, ribosomes and tRNA.
  *   firstcandle  a table of candles each lit from another, and one unlit at the head: in the graph of code, tRNA,
  *                synthetase and ribosome every node has a prerequisite, so there is no start node.
  */
 import { genetic } from '../../core/geb/index.js';
-import { godelCode, AUSTERE, operon, leibniz, firstWithin, cycleIn } from '../../core/geb/replication-cinema.js';
+import { godelCode, AUSTERE, operon, leibniz, firstWithin, cycleIn, knobTrail, buildFrom } from '../../core/geb/replication-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
-import { plate, beads, rowX, fadeIn } from './ep14-parts.js';
+import { plate, beads, rowX, fadeIn, retimed, retimeShots, between, spaced } from './ep14-parts.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Lenses, rivers and candles',
@@ -26,6 +28,7 @@ export const ANCHORS = Object.freeze({
     Object.freeze({ noun: 'ladder', shares: 'two rails paired rung by rung' }),
     Object.freeze({ noun: 'gate', shares: 'lowered into its slot it stops the flow downstream' }),
     Object.freeze({ noun: 'candle', shares: 'each one lit from another before it' }),
+    Object.freeze({ noun: 'telephone', shares: 'carries a voice loud or soft, whatever its words' }),
   ]),
 });
 
@@ -56,6 +59,11 @@ export const ORIGIN = Object.freeze({
   rRNA: ['RNA polymerase'],
 });
 const STARTS = Object.keys(ORIGIN).filter((v) => !ORIGIN[v].length);
+/** The two radios: a level and a broadcast. The knob's trail depends on the level alone; what is built, on the words. */
+const LEVEL = 0.8; const TRAIL = knobTrail(LEVEL);
+const BROADCAST = 'coil, crystal, wire, earphone';
+const PARTS = buildFrom(BROADCAST);
+const MESSAGES = Array.from({ length: 20 }, (_, k) => ['coil, crystal, wire, earphone', 'valve, coil, wire', 'crystal, wire', 'coil, valve, horn, wire'][k % 4] + (k >= 4 ? `, dial ${k}` : ''));
 
 // ---- scene 1: lenses ------------------------------------------------------------------------------------------------------
 const SX = rowX(CODING.length, 7.4);
@@ -171,8 +179,6 @@ const radioSet = {
   labels: (local, end) => {
     const live = (a, b) => fadeIn(local, a, a + 0.8) * (1 - fadeIn(local, b - 0.5, b));
     return [
-      { id: 'radio', text: 'feedback is a radio turned down when too loud: the sound means nothing', at: [0, 2.75, 0.3], tone: 'light', alpha: live(0.8, 6.4) },
-      { id: 'plans', text: 'a level loop is a broadcast with plans for a radio: the signal is read', at: [0, 2.35, 0.3], tone: 'gold', alpha: live(2.6, 6.4) },
       { id: 'pi', text: `π/4 = ${(Math.PI / 4).toFixed(6)}`, at: [PX(SUMS.length - 1) + 1.0, PIY(Math.PI / 4), 0.2], tone: 'gold', size: 'md', alpha: live(7.0, 17.6) },
       { id: 'sums', text: `cell n adds (−1)^n/(2n+1): ${SUMS.slice(0, 4).map((s) => s.toFixed(4)).join(', ')} …`, at: [0, 2.6, 0.3], tone: 'light', alpha: live(7.4, 17.6) },
       { id: 'n', text: `within 0.0005 of π/4 for good after ${N500} cells`, at: [0, 2.15, 0.3], tone: 'gold', size: 'md', alpha: live(11.6, 17.6) },
@@ -204,72 +210,175 @@ const candleSet = {
   ],
 };
 
-const SETS = { lenses: lensSet, plate: plateSet, sluices: sluiceSet, radio: radioSet, firstcandle: candleSet };
+// ---- scene 4: two radios ---------------------------------------------------------------------------------------------------
+const STEP = 0.9; const knobAt = (local) => { const u = Math.max(0, (local - 2.6) / STEP); const i = Math.min(TRAIL.length - 1, Math.floor(u)); const j = Math.min(TRAIL.length - 1, i + 1); const w = Math.min(1, u - Math.floor(u)); return TRAIL[i] + (TRAIL[j] - TRAIL[i]) * w; };
+const PART_PIECE = {
+  coil: (x) => ({ id: 'p-coil', kind: 'tubes', material: 'brass', channel: 2, thick: 0.03, g: 120, paths: [Array.from({ length: 40 }, (_, j) => { const a = j * 0.9; return [x - 0.3 + j * 0.015, -1.45 + 0.2 * Math.sin(a), 0.2 * Math.cos(a)]; })] }),
+  crystal: (x) => ({ id: 'p-crystal', kind: 'slab', material: 'glass', channel: 2, pos: [x, -1.45, 0], size: [0.32, 0.42, 0.32], rot: [0.4, 0.6, 0], g: 80 }),
+  wire: (x) => ({ id: 'p-wire', kind: 'tubes', material: 'thread', channel: 2, thick: 0.02, g: 80, paths: [[[x - 0.35, -1.6, 0], [x, -1.25, 0.1], [x + 0.35, -1.6, 0]]] }),
+  earphone: (x) => ({ id: 'p-ear', kind: 'disc', material: 'iron', channel: 2, pos: [x, -1.45, 0], radius: 0.24, thick: 0.1, g: 80 }),
+};
+const loudSet = {
+  layout: (local) => {
+    const v = knobAt(local);
+    return [
+      { id: 'boxA', kind: 'slab', material: 'brass', channel: 2, pos: [-2.6, 0.2, -0.2], size: [2.0, 1.3, 0.7], g: 300 },
+      { id: 'spkA', kind: 'disc', material: 'iron', channel: 3, pos: [-3.05, 0.2, 0.2], radius: 0.42, thick: 0.08, g: 120 },
+      { id: 'knobA', kind: 'gear', material: 'brass', channel: 3, pos: [-2.0, 0.45, 0.22], radius: 0.22, teeth: 10, angle: -3 * v, thick: 0.1, g: 80 },
+      { id: 'meter', kind: 'bar', material: 'gold', channel: 3, a: [-1.3, -0.45, 0.1], b: [-1.3, -0.45 + 1.3 * v * LEVEL, 0.1], thick: 0.07, g: 40, grains: false },
+      { id: 'loopA', kind: 'tubes', material: 'thread', channel: 2, thick: 0.02, g: 160, paths: [Array.from({ length: 20 }, (_, j) => { const a = Math.PI * (j / 19); return [-2.5 - 0.55 * Math.cos(a), 0.95 + 0.8 * Math.sin(a), 0.2]; })] },
+      { id: 'boxB', kind: 'slab', material: 'brass', channel: 2, pos: [2.4, 0.2, -0.2], size: [2.0, 1.3, 0.7], g: 300 },
+      { id: 'spkB', kind: 'disc', material: 'iron', channel: 3, pos: [1.95, 0.2, 0.2], radius: 0.42, thick: 0.08, g: 120 },
+      ...plate('msg', BROADCAST, [2.4, 1.55, 0.1], { height: 0.2, pad: 0.1, slab: 'stone' }),
+      ...PARTS.map((p, k) => ({ ...PART_PIECE[p](1.3 + k * 0.75), from: 1 })),
+    ];
+  },
+  labels: (local, end) => [
+    { id: 'tl', text: `knob: ${TRAIL.slice(0, 3).map((x) => x.toFixed(2)).join(' → ')} … ${TRAIL.at(-1).toFixed(2)}`, at: [-1.7, -1.0, 0.3], tone: 'gold', alpha: between(local, 3.0, 18) },
+    { id: 'same', text: 'the same for any words this loud', at: [-1.7, -1.45, 0.3], tone: 'light', alpha: end(7.6) },
+    { id: 'men', text: 'mentioned: level only', at: [-1.9, 2.1, 0.3], tone: 'dim', alpha: end(8.2) },
+    { id: 'use', text: `used: ${PARTS.length} named parts, built`, at: [1.9, 2.1, 0.3], tone: 'gold', alpha: end(10.6) },
+    { id: 'lvl', text: 'feedback in a cell: a product slowing its own making, a level only', at: [0, -2.35, 0.3], tone: 'light', alpha: between(local, 1.0, 9.8) },
+    { id: 'cross', text: 'a loop that crosses levels: the signal is decoded into structure', at: [0, -2.35, 0.3], tone: 'light', alpha: end(12.6) },
+  ],
+};
+
+const LENS_K = [[0, 0], [7.6, 6], [17.4, 16.4], [27, 21.6], [32.4, 22], [40, 30]];
+const PLATE_K = [[0, 0], [12.4, 12], [24.4, 14], [26.8, 15.8], [40, 30]];
+const SLUICE_K = [[0, 0], [2.8, 6], [10.1, 12], [12.5, 18], [24.6, 23.2], [37.4, 32]];
+const RADIO_K = [[0, 0], [7.6, 7.4], [12.6, 11.6], [14.8, 18.2], [42, 30]];
+const CANDLE_K = [[0, 0], [16, 24]];
+const sluiceExtra = (local) => [
+  { id: 'logic', text: 'as logic: expressed = (no repressor) or inducer (in our model, with its corepressor)', at: [0, -1.6, 0.3], tone: 'gold', alpha: between(local, 22.0, 24.6) },
+];
+const SETS = {
+  lenses: retimed(lensSet, LENS_K), plate: retimed(plateSet, PLATE_K), sluices: retimed(sluiceSet, SLUICE_K, sluiceExtra),
+  loudness: loudSet, radio: retimed(radioSet, RADIO_K), firstcandle: retimed(candleSet, CANDLE_K),
+};
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
+const B = (says) => spaced(0.4, 2.45, says);
 export const PLAY = Object.freeze({
   id: 'ep14d8',
   title: 'Levels, the Dogmap and the first candle',
   scenes: [
     {
-      id: 'lenses', dur: 30, title: 'Levels of meaning',
-      beats: [
-        { at: 0.4, say: 'To the copying enzymes DNA is a meaningless template: they shunt symbols.' },
-        { at: 5.6, say: 'Read with other lenses, the same strand means more: codons, amino acids.' },
-        { at: 10.8, say: 'Then a folded protein, a cluster of proteins, and higher levels unknown.' },
-        { at: 16.0, say: 'In copying, both strands serve as templates, unlike the Quine sentence\'s halves.' },
-        { at: 21.4, say: 'Could traits be read straight off DNA? Only by simulating the whole growth.' },
-        { at: 26.0, say: 'Except the cat: CATCATCAT, a joke.' },
-      ],
-      camera: [VIEW(0, [0, 0.4, 10.6], [-0.4, 0.4, 0], 9.6), VIEW(30, [0.4, 0.8, 10.2], [-0.4, 0.4, 0], 9.6)],
-      shots: [{ at: 0.4, dur: 3.2, lift: 0.8, stagger: 0.5 }],
+      id: 'lenses', dur: 40, title: 'Levels of meaning',
+      beats: B([
+        'To copying enzymes DNA means nothing: they shunt symbols like MIU rules.',
+        'They even copy the genes that coded for them, unconcerned.',
+        'Lowest level: each strand codes an RNA, read by transcription.',
+        'Chunked in threes and read by the genetic decoder: amino acids.',
+        'Then proteins pulled out of genes: gene expression, the highest level understood.',
+        'Above lie unknown levels, up to nose shape or musical talent.',
+        'Each rung has its own decoder and its own unit of sense.',
+        'Like the Quine sentence: one information twice, as instruction and template.',
+        'One strand codes the copying enzymes, acting as program; one is template.',
+        'But in copying both strands serve as templates: the parallel is rough.',
+        'DNA copied is mentioned; DNA dictating enzymes is used.',
+        'Could traits be read straight off DNA? Simulate every cell and protein.',
+        'That pseudo-epigenesis copies growth isomorphically; it is no shortcut.',
+        'A shortcut decoder, skipping the process, is an extremely faint hope.',
+        'Except the cat: CATCATCAT, phenotype read straight off genotype. A pun.',
+        'Which processes can be skimmed is Chapter XVII\'s question.',
+      ]),
+      camera: [VIEW(0, [0, 0.4, 10.6], [-0.4, 0.4, 0], 9.6), VIEW(40, [0.4, 0.8, 10.2], [-0.4, 0.4, 0], 9.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.2, lift: 0.8, stagger: 0.5 }], LENS_K),
     },
     {
-      id: 'plate', dur: 30, title: 'The Central Dogmap',
-      beats: [
-        { at: 0.4, say: 'Two dogmas side by side: DNA and its proteins, TNT and its statements.' },
-        { at: 5.6, say: 'Translation pairs with arithmetization; the Genetic Code with the Gödel Code.' },
-        { at: 11.0, say: 'Gödel\'s theorem maps onto a strand whose proteins destroy its cell.' },
-        { at: 16.0, say: 'Number the codons like the genetic code: each TNT symbol gets codons.' },
-        { at: 21.6, say: 'Twenty symbols for twenty amino acids: that is why austere TNT existed.' },
-      ],
-      camera: [VIEW(0, [0, 0.6, 10.4], [0, 0.6, 0], 9.4), VIEW(30, [0.4, 0.6, 10.2], [0, 0.6, 0], 9.6)],
-      shots: [{ at: 0.4, dur: 3.2, lift: 0.8, stagger: 0.5 }, { at: 15.8, dur: 2.4, lift: 0.5, stagger: 0.4 }],
+      id: 'plate', dur: 40, title: 'The Central Dogmap',
+      beats: B([
+        'Two dogmas side by side: Crick\'s for cells, and logic\'s behind Gödel.',
+        'Strands of DNA match strings of TNT; proteins, statements about strings.',
+        'Translation pairs with arithmetization: A with T, as in DNA.',
+        'Gödel pairs with Crick, G with C: logic gets the purines.',
+        'An analogy of two Tangled Hierarchies: some rungs exact, some poetic.',
+        'At the top, proteins act on proteins; statements speak of statements.',
+        'Loops sealed off from lower levels, like Chapter V\'s heterarchies.',
+        'And Gödel\'s theorem? It maps onto a strand that destroys its own cell.',
+        'Formal systems, cells, record players: the Contracrostipunctus map, now threefold.',
+        'A suicidal virus, Epimenides in molecules, makes no evolutionary sense.',
+        'The map proves no identity, but shows a deep kinship.',
+        'Now the Gödel Code: pair four digits with four bases, codon for codon.',
+        'Each symbol takes every codon of its amino acid: one or several.',
+        'Twenty austere symbols for twenty amino acids: why austere TNT existed.',
+        'The new table contains Chapter IX\'s old numbering inside it.',
+        'With nineteen or twenty-one symbols only the one-to-one match is lost.',
+      ]),
+      camera: [VIEW(0, [0, 0.6, 10.4], [0, 0.6, 0], 9.4), VIEW(40, [0.4, 0.6, 10.2], [0, 0.6, 0], 9.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.2, lift: 0.8, stagger: 0.5 }, { at: 15.8, dur: 2.4, lift: 0.5, stagger: 0.4 }], PLATE_K),
     },
     {
-      id: 'sluices', dur: 32, title: 'Gates on the river',
-      beats: [
-        { at: 0.4, say: 'A gene\'s products are made on an assembly line, like mills on a river.' },
-        { at: 6.0, say: 'Repression: a repressor drops into the operator\'s slot; no message is made.' },
-        { at: 12.0, say: 'Inhibition: a molecule jams the first wheel, and the line stops.' },
-        { at: 18.0, say: 'An inducer lifts the repressor off: a double negation, and the mills run.' },
-        { at: 23.4, say: 'Cells with one genome differ by which genes they repress.' },
-        { at: 28.4, say: 'That is differentiation; the birth of form is a second question.' },
-      ],
-      camera: [VIEW(0, [0, 1.6, 10.2], [0, 0.0, 0], 9.6), VIEW(32, [0.4, 1.2, 10.4], [0, 0.2, 0], 9.6)],
-      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 23.2, dur: 2.2, lift: 0.5, stagger: 0.4 }],
+      id: 'sluices', dur: 37.4, title: 'Gates on the river',
+      beats: B([
+        'Feedback answers the end product\'s amount; feedforward, a precursor\'s.',
+        'Repression: a repressor drops onto the operator, and no message is made.',
+        'An operator governs the genes after it: its operon, often several genes.',
+        'Repress the operon and a whole set of related enzymes is never made.',
+        'Inhibition: a molecule clogs the first enzyme\'s active site; the line halts.',
+        'To switch on: unclog the enzyme, or lift the repression.',
+        'An inducer binds the repressor, which then cannot bind the operator.',
+        'The book lets an end product induce; real inducers are mostly substrates.',
+        'Repression of repression: a double negation, which nature seems to love.',
+        'As logic: expressed exactly when there is no repressor, or an inducer.',
+        'Cells with one genome become kidney, marrow and brain cells.',
+        'Perhaps different cells repress different segments of the genome.',
+        'Morphogenesis is a second problem: local signals building faces and organs.',
+        'Homing and hunting instincts show DNA steering whole behaviour.',
+        'Both seem to rest on finely tuned feedback and feedforward between cells.',
+      ]),
+      camera: [VIEW(0, [0, 1.6, 10.2], [0, 0.0, 0], 9.6), VIEW(37.4, [0.4, 1.2, 10.4], [0, 0.2, 0], 9.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 23.2, dur: 2.2, lift: 0.5, stagger: 0.4 }], SLUICE_K),
     },
     {
-      id: 'radio', dur: 30, title: 'Candles that compute',
-      beats: [
-        { at: 0.4, say: 'A product slowing its own making is like turning a loud radio down.' },
-        { at: 5.6, say: 'A program copies itself into cells, each with a number one higher.' },
-        { at: 10.8, say: 'Switched over, the cells add up a series that creeps toward π/4.' },
-        { at: 16.0, say: 'In a cell, DNA, proteins, ribosomes and tRNAs each play several roles.' },
-        { at: 21.6, say: 'Language, program, data, interpreter, processor: all copied together.' },
-      ],
-      camera: [VIEW(0, [0, 0.4, 10.4], [0, 0.2, 0], 9.6), VIEW(30, [0.4, 0.6, 10.4], [0, 0.4, 0], 9.6)],
-      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 18.4, dur: 2.2, lift: 0.5, stagger: 0.4 }],
+      id: 'loudness', dur: 18, title: 'Too loud, or a set of plans',
+      beats: B([
+        'Ordinary feedback is shallow: a product slowing its own making.',
+        'It tells the enzymes more or less, never how to build itself.',
+        'Like a radio so loud the listener turns it down: mere loudness.',
+        'The words could be noise: the signal is mentioned, not used.',
+        'A broadcast telling you how to build a radio is read: used.',
+        'That loop crosses levels; its symbols matter as symbols.',
+        'Put a code between signal and effect, and loops grow strange: Chapter XX.',
+      ]),
+      camera: [VIEW(0, [0, 0.4, 10.0], [0, 0.0, 0], 9.4), VIEW(18, [0.4, 0.4, 10.0], [0.2, 0.0, 0], 9.4)],
+      shots: [{ at: 0.4, dur: 2.2, lift: 0.8, stagger: 0.5 }, { at: 9.8, dur: 1.6, lift: 0.4, stagger: 0.3 }],
     },
     {
-      id: 'firstcandle', dur: 24, title: 'The first candle',
-      beats: [
-        { at: 0.4, say: 'Each candle was lit from another. Who lit the first?' },
-        { at: 5.6, say: 'The code needs tRNAs and synthetases; they are made by the code.' },
-        { at: 11.6, say: 'Every node needs another: the graph has no starting point.' },
-        { at: 17.0, say: 'The book ends here with wonder, not an answer. It is still open.' },
-      ],
-      camera: [VIEW(0, [0.6, 0.8, 10.0], [-0.4, 0.0, 0], 9.8), VIEW(24, [-0.6, 0.6, 9.6], [-0.6, 0.2, 0], 9.8)],
-      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }],
+      id: 'radio', dur: 42.4, title: 'Candles that compute',
+      beats: B([
+        'A chain letter, each sender adding a touch: letters end very different.',
+        'Up-mode: a program copies itself next door, its N one higher.',
+        'Down-mode: each cell adds (−1)^N over 2N+1 to a running total.',
+        `First sums: ${SUMS.slice(0, 5).map((x) => x.toFixed(3)).join(', ')}, circling π/4.`,
+        'The error shrinks only like one over 4n: convergence is slow.',
+        `Within 0.0005 for good after ${N500} cells; the phenotype is a constant.`,
+        'So too DNA: a program, translated into the machine language of proteins.',
+        'Also data: a passive molecule that enzymes copy and cut.',
+        'And it holds the tRNA templates: the definition of its own language.',
+        'Program and data echo ENIUQ; defining its own language has no ENIUQ match.',
+        'Boundaries between levels can be drawn; the crossings matter as much.',
+        'Proteins run the cell: programs in its machine language, or processors.',
+        'Acted on by other proteins, they are data too.',
+        'If DNA is the program, enzymes carry it out: interpreters.',
+        'Ribosomes interpret, tRNAs define; or ribosomes process and tRNAs interpret.',
+        'A cell copies language, program, data, interpreter and processor at once.',
+        'AI research mixes these levels too: Lisp treats programs as data.',
+      ]),
+      camera: [VIEW(0, [0, 0.4, 10.4], [0, 0.2, 0], 9.6), VIEW(42.4, [0.4, 0.6, 10.4], [0, 0.4, 0], 9.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 18.4, dur: 2.2, lift: 0.5, stagger: 0.4 }], RADIO_K),
+    },
+    {
+      id: 'firstcandle', dur: 16, title: 'The first candle',
+      beats: B([
+        'Each candle was lit from another. Who lit the first?',
+        'A bootstrap from simple molecules to cells is almost beyond imagining.',
+        'Languages bootstrap too, but from a working computer and a programmer.',
+        'The central question: where did ribosomes and tRNAs, the translators, come from?',
+        'They are products of translation: the ribosome-protein circle again.',
+        'The book ends in wonder: an honest marker of a problem still open.',
+      ]),
+      camera: [VIEW(0, [0.6, 0.8, 10.0], [-0.4, 0.0, 0], 9.8), VIEW(16, [-0.6, 0.6, 9.6], [-0.6, 0.2, 0], 9.8)],
+      shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }], CANDLE_K),
     },
   ],
 });
@@ -283,6 +392,8 @@ export const CAST = Object.freeze([
     'a gate measures quantity only; it explains nothing about the shapes of organs'),
   part('the first cell', 'candle', 'wax', 'firstcandle', 'every part of the translation machinery needs another part first', 'candles each lit from another, and one unlit', 'replication.origin',
     'the graph says what needs what today, not how life began'),
+  part('feedback against a level loop', 'telephone', 'brass', 'loudness', 'a product regulating its own rate, against a signal decoded into structure', 'a radio turned down when too loud beside one whose broadcast is a set of plans', 'replication.radio',
+    'a listener is no enzyme: in the cell the turning-down is chemistry, and the line between loudness and symbol is not sharp'),
   part('a differentiating self-rep', 'candle', 'wax', 'radio', 'cells with numbers summing a series toward π/4', 'candles whose heights settle toward a gold line', 'replication.series',
     'real cells do not compute a constant; they differ by which genes are switched on'),
 ]);
@@ -311,6 +422,12 @@ export const PROOFS = Object.freeze({
     for (const v of NODES) { cases += 1; if (!ORIGIN[v].length) return fail(cases, v); }
     return cycleIn(ORIGIN) ? { ok: true, cases } : fail(cases, 'no cycle');
   }, { cases: 7, domain: 'the seven nodes of the graph' }),
+  'replication.radio': P('for twenty broadcasts at the same loudness the knob follows one trail, whatever the words, and settles near comfort over loudness; while what is built follows the words, so the twenty builds are not all the same', () => {
+    let cases = 0; const ref = knobTrail(LEVEL).join();
+    for (const m of MESSAGES) { cases += 1; if (knobTrail(LEVEL).join() !== ref || buildFrom(m).join(', ') !== m.split(/,\s*/).join(', ')) return fail(cases, m); }
+    cases += 1; if (new Set(MESSAGES.map((m) => buildFrom(m).join())).size < 2 || Math.abs(TRAIL.at(-1) - 0.35 / LEVEL) > 0.01) return fail(cases, 'builds or settling');
+    return { ok: true, cases };
+  }),
   'replication.series': P('the partial sums of 1 − 1/3 + 1/5 − … alternate around π/4 with shrinking error for the first 500 cells, and stay within 0.0005 from cell 500 on', () => {
     let cases = 0; let prev = Infinity;
     for (let n = 1; n <= 500; n += 1) { cases += 1; const e = leibniz(n) - Math.PI / 4; if ((n % 2 ? e <= 0 : e >= 0) || Math.abs(e) >= prev) return fail(cases, `n ${n}`); prev = Math.abs(e); }

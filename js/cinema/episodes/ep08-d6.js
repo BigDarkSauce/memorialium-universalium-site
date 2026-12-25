@@ -104,6 +104,12 @@ export const PLAY = Object.freeze({
 const PLATE_Y = 0.75;
 const punchX = (j) => -4.0 + j * 0.8;
 const sentenceOf = (key) => (key.endsWith(':gt') ? 'gt' : Number(key.split(':').at(-1)));
+// The punches' verdicts do not depend on time either: each sentence's truth and the sloppy definition's misses, once.
+let PUNCH_DONE = null;
+const punchDone = () => (PUNCH_DONE ??= Object.freeze({
+  truths: Object.freeze(SIX.map((x) => truth(x.tnt, x.tops))),
+  fails: Object.freeze(upto(20).flatMap((a) => upto(20).map((b) => ({ a, b }))).filter(({ a, b }) => truth(SLOPPY, 40, { a, b }) !== a > b)),
+}));
 const punches = {
   props(local, key) {
     const k = sentenceOf(key);
@@ -126,14 +132,14 @@ const punches = {
   labels(local, L, scene) {
     const kk = local >= 28.4 ? 'gt' : Math.min(5, Math.max(0, [0, 7.6, 11.8, 16.0, 20.2, 24.4, 99].findIndex((t) => t > local) - 1));
     if (kk !== 'gt') {
-      const s = SIX[kk]; const t = truth(s.tnt, s.tops);
+      const s = SIX[kk]; const t = punchDone().truths[kk];
       L('en', s.en, [0, 1.6, 0], { size: 'md', tone: 'light', alpha: fade(local, SENT_AT(kk) + 0.6, SENT_AT(kk) + 1.1, (kk === 5 ? 28.4 : SENT_AT(kk + 1)) - 0.3, kk === 5 ? 28.4 : SENT_AT(kk + 1)) });
       L('tv', `${t ? 'true' : 'false'}, checked ${Array.isArray(s.tops) ? `d ≤ ${s.tops[0]}, c ≤ ${s.tops[1]}` : `to ${s.tops}`}`, [0, -0.05, 0], { size: 'xs', tone: t ? 'gold' : 'ember', alpha: fade(local, SENT_AT(kk) + 1.0, SENT_AT(kk) + 1.5, (kk === 5 ? 28.4 : SENT_AT(kk + 1)) - 0.3, kk === 5 ? 28.4 : SENT_AT(kk + 1)) });
       if (kk === 2) L('abbr', 'S…S0: the numeral 1729, written in full', [0, -0.45, 0], { size: 'xs', tone: 'dim', alpha: fade(local, SENT_AT(2) + 1.2, SENT_AT(2) + 1.8, SENT_AT(3) - 0.3, SENT_AT(3)) });
     } else {
       L('gt', 'a > b', [0, 1.6, 0], { size: 'md', tone: 'light', alpha: fade(local, 29.0, 29.6, scene.dur - 0.8, scene.dur) });
       L('teeth', `b → a: ${RATCHET.c0} teeth, c = ${RATCHET.c0}`, [RATCHET.c[0] - 2.1, RATCHET.c[1], 0], { size: 'xs', tone: 'gold', alpha: fade(local, 31.4, 32.0, 33.4, 33.8) });
-      const fails = upto(20).flatMap((a) => upto(20).map((b) => ({ a, b }))).filter(({ a, b }) => truth(SLOPPY, 40, { a, b }) !== a > b);
+      const { fails } = punchDone();
       L('sloppy', `${SLOPPY}: wrong on ${fails.length} pairs, every one with a = b`, [RATCHET.c[0] - 2.4, RATCHET.c[1] + 0.05, 0], { lang: 'zxx', size: 'xs', tone: 'ember', alpha: fade(local, 34.0, 34.6, scene.dur - 0.8, scene.dur) });
       L('half', 'b is a power of 10: still half struck', [2.6, -0.9, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 38.0, 38.6, scene.dur - 0.8, scene.dur) });
     }
@@ -178,6 +184,13 @@ const B = 0.34;
 const typeRow = (s, y, id) => { const cs = [...s]; return cs.flatMap((c, j) => { const x = (j - (cs.length - 1) / 2) * B - 0.6; return [
   { id: `${id}${j}`, kind: 'slab', material: 'iron', ch: 1, pos: [x, y, 0], size: [B * 0.92, 0.42, 0.22], g: 40 },
   { id: `${id}${j}t`, kind: 'text', text: c, pos: [x, y, 0.23], height: 0.27, material: 'gold', ch: 3, g: 36 }]; }); };
+// The keys' verdicts do not depend on time: computed once, on first use, then read every frame.
+let KEYS_DONE = null;
+const keysDone = () => (KEYS_DONE ??= Object.freeze({
+  even: Object.freeze(EVEN.map((s) => truth(s, 6))),
+  pairs: cubePairs(1729),
+  prime: upto(30).every((d) => truth(LAYERS[3], [60, 60], { d })),
+}));
 const keys = {
   props(local, key) {
     const v = key.split(':').at(-1);
@@ -191,15 +204,16 @@ const keys = {
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
-    EVEN.forEach((s, k) => L(`ev${k}`, truth(s, 6) ? 'true' : 'false', [3.6, 2.0 - k * 0.85, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 4.0 + 0.3 * k, 4.5 + 0.3 * k, 14.2, 14.6) }));
+    const done = keysDone();
+    EVEN.forEach((s, k) => L(`ev${k}`, done.even[k] ? 'true' : 'false', [3.6, 2.0 - k * 0.85, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 4.0 + 0.3 * k, 4.5 + 0.3 * k, 14.2, 14.6) }));
     L('diff', `${new Set(EVEN).size} different strings`, [-0.6, -0.6, 0], { size: 'sm', tone: 'ember', alpha: fade(local, 5.8, 6.4, 14.2, 14.6) });
     L('sq', `also: ${NOSQ[0]}  vs  ${NOSQ[1]}`, [-0.6, -1.05, 0], { lang: 'zxx', size: 'xs', tone: 'dim', alpha: fade(local, 10.8, 11.4, 14.2, 14.6) });
-    const pairs = cubePairs(1729);
+    const { pairs } = done;
     L('p1', `${pairs[1][1]}³ + ${pairs[1][0]}³ = ${pairs[1][1] ** 3 + pairs[1][0] ** 3}`, [-2.65, 0.75, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 16.0, 16.6, 24.2, 24.6) });
     L('p2', `${pairs[0][1]}³ + ${pairs[0][0]}³ = ${pairs[0][1] ** 3 + pairs[0][0] ** 3}`, [2.15, 0.75, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 16.6, 17.2, 24.2, 24.6) });
     L('all', `all pairs to 12 searched: exactly ${pairs.length}`, [0, 1.5, 0], { size: 'xs', tone: 'light', alpha: fade(local, 17.4, 18.0, 24.2, 24.6) });
     L('pos', 'Sb ≥ 1 for every b: positive cubes only', [0, -0.25, 0.6], { size: 'xs', tone: 'dim', alpha: fade(local, 20.4, 21.0, 24.2, 24.6) });
-    const ok = upto(30).every((d) => truth(LAYERS[3], [60, 60], { d }));
+    const ok = done.prime;
     L('chk', ok ? 'a prime above every d from 0 to 30, found' : 'fails', [0, 3.05, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 31.0, 31.6, end, scene.dur) });
   },
 };

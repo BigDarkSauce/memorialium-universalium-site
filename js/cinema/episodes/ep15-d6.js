@@ -9,6 +9,8 @@
 import { solidity } from '../../core/cinema/bodies.js';
 import { PREDICATES, byTrial, byTable, schoolSteps, karatsubaSteps, LADDER, logScore } from '../../core/geb/church-cinema.js';
 import { makeDive, FRONT, fade, textProp, part, P, L } from './ep15-kit.js';
+import { withModels } from '../dive-kit.js';
+import { SCENES as MORE, MODELS, PROOFS as MORE_PROOFS } from './ep15-d6-more.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -217,10 +219,11 @@ const CAST = [
 
 const DIVE = makeDive({
   id: 'ep15d6', title: 'Looms, hourglasses and two instruments',
-  scenes: [looms, ladder, hourglasses, instruments],
+  scenes: [looms, ladder, MORE[0], hourglasses, MORE[1], MORE[2], instruments, MORE[3]],
   credit: { text: 'Church–Turing thesis; Zacharias Dase; Karatsuba algorithm, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis', note: 'A deep dive of episode 15. Captions are original; every cloth, count of steps and line of the score is computed (js/core/geb/church-cinema.js).' },
-  cast: CAST, proofs: PROOFS,
+  cast: CAST, proofs: { ...PROOFS, ...MORE_PROOFS },
 });
-export const { PLAY, INDEX, CREDIT, makeEpisode } = DIVE;
+export const { PLAY, INDEX, CREDIT } = DIVE;
+export const makeEpisode = (o) => withModels(DIVE.makeEpisode(o), MODELS);
 const { CAST: CAST_OUT, PROOFS: PROOFS_OUT } = DIVE;
-export { CAST_OUT as CAST, PROOFS_OUT as PROOFS };
+export { CAST_OUT as CAST, PROOFS_OUT as PROOFS, MODELS };

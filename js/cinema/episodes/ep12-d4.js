@@ -21,7 +21,10 @@ const shownDepth = (local) => Math.max(0, Math.min(6, Math.floor((local - STAR0)
 const DARK = [-1.4, 1.25, -0.6];
 const PQ = pqNumbers(4);
 const pqAt = (d, i) => [3.2 + (i - 1.5) * 0.36, -1.2 + d * 0.42, -0.2];
-const lanternY = (local) => -1.6 + 3.2 * fadeIn(local, 27.6, 32.0);
+const lanternY = (local) => -1.6 + 3.2 * fadeIn(local, 32.6, 37.0);
+// The book lists 3111 among the MIU-numbers (phase3/ch09.md, J.1): it codes MIII, whose three 1s are a multiple of three,
+// so it is never made; 31111 (MIIII, made at step 2) was presumably meant. Said in a beat and a label, both computed.
+const SLIP = Object.freeze({ said: '3111', meant: '31111' });
 
 // ---- MUMON on a sheet ----------------------------------------------------------------------------------------------------
 const FORMULA = `MIU-NUMBER{${numeral(30)}/b}`;
@@ -47,17 +50,19 @@ export const PLAY = Object.freeze({
   title: 'MUMON and the codons',
   scenes: [
     {
-      id: 'stars', dur: 36, title: 'A sky of MIU-numbers',
+      id: 'stars', dur: 41, title: 'A sky of MIU-numbers',
+      model: "our pq digits (- 1, p 2, q 3), not the book's",
       beats: [
         { at: 0.4, say: 'At dusk the MIU-numbers come out, star by star, in order of derivation.' },
         { at: 5.6, say: `New stars at each step: ${NEW.slice(1).join(', ')}, and on.` },
         { at: 10.6, say: 'Producible only relative to these rules, as Fibonacci numbers are to theirs.' },
         { at: 16.0, say: 'One patch stays dark: 30, which would be MU.' },
         { at: 20.6, say: 'Waiting proves nothing; the count of 1s, never a multiple of three, does.' },
-        { at: 26.2, say: 'A smaller sky: pq-numbers, made by the pq rules.' },
-        { at: 30.6, say: 'TNT seems to survey every such sky. One patch of its own stays dark.' },
+        { at: 25.8, say: "So the book's 3111 is a slip: it codes MIII, three 1s, never made." },
+        { at: 31.2, say: 'A smaller sky: pq-numbers, made by the pq rules.' },
+        { at: 35.6, say: 'TNT seems to survey every such sky. One patch of its own stays dark.' },
       ],
-      camera: [{ at: 3, ...VIEW([0.4, 0.6, 9.8], [0.6, 0.3, 0], 9.2) }, { at: 36, ...VIEW([1.0, 1.0, 9.4], [0.6, 0.4, 0], 9.2) }],
+      camera: [{ at: 3, ...VIEW([0.4, 0.6, 9.8], [0.6, 0.3, 0], 9.2) }, { at: 41, ...VIEW([1.0, 1.0, 9.4], [0.6, 0.4, 0], 9.2) }],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
     {
@@ -101,10 +106,10 @@ const SETS = {
       out.push({ id: 'stars', kind: 'spheres', material: 'gold', channel: 3, points: pts, radius: 0.07, g: 300 });
       out.push({ id: 'far', kind: 'cloud', material: 'starlight', body: false, g: 600, points: (j, count) => { const k = 5 + (j % 2); const n = LAYERS[k].size; const i = Math.floor(j / 2) % n; return starAt(k, i, n); } });
       const pq = []; PQ.forEach((row, dd) => row.forEach((_, i) => pq.push(pqAt(dd, i))));
-      out.push({ id: 'pq', kind: 'spheres', material: 'glass', channel: 1, points: pq, radius: 0.09, alpha: fadeIn(local, 26.4, 27.4), g: 160 });
+      out.push({ id: 'pq', kind: 'spheres', material: 'glass', channel: 1, points: pq, radius: 0.09, alpha: fadeIn(local, 31.4, 32.4), g: 160 });
       const ly = lanternY(local);
-      out.push({ id: 'lantern', kind: 'bar', material: 'brass', channel: 1, a: [1.2, ly - 0.5, 0.6], b: [1.2, ly, 0.6], thick: 0.06, alpha: fadeIn(local, 27.6, 28.4), g: 60 });
-      out.push({ id: 'lens', kind: 'lens', material: 'glass', channel: 1, pos: [1.2, ly + 0.15, 0.6], radius: 0.2, thick: 0.2, alpha: fadeIn(local, 27.6, 28.4), g: 60 });
+      out.push({ id: 'lantern', kind: 'bar', material: 'brass', channel: 1, a: [1.2, ly - 0.5, 0.6], b: [1.2, ly, 0.6], thick: 0.06, alpha: fadeIn(local, 32.6, 33.4), g: 60 });
+      out.push({ id: 'lens', kind: 'lens', material: 'glass', channel: 1, pos: [1.2, ly + 0.15, 0.6], radius: 0.2, thick: 0.2, alpha: fadeIn(local, 32.6, 33.4), g: 60 });
       return out;
     },
     labels: (local, end) => {
@@ -112,8 +117,9 @@ const SETS = {
       [...LAYERS[0], ...LAYERS[1]].forEach((n, i) => { const k = i ? 1 : 0; const idx = i ? i - 1 : 0; out.push({ id: `n${n}`, text: n, at: starAt(k, idx, LAYERS[k].size).map((x, dd) => x + (dd === 1 ? 0.25 : 0)), tone: 'gold', size: 'xs', alpha: end(3.0) }); });
       out.push({ id: 'depth', text: `step ${d}: ${[...Array(d + 1).keys()].reduce((s, k) => s + NEW[k], 0)} numbers`, at: [-1.4, 2.2, 0], tone: 'light', size: 'sm', alpha: end(3.0) });
       out.push({ id: 'thirty', text: `30: dark at every step · 1s: 0, a multiple of 3`, at: [DARK[0], DARK[1] + 0.5, DARK[2]], tone: 'ember', size: 'xs', alpha: fadeIn(local, 16.2, 16.8) * end(0) });
-      out.push({ id: 'pqk', text: `pq-numbers: - is 1, p is 2, q is 3 · e.g. ${PQ[0][0]}`, at: [3.2, 0.7, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 26.6, 27.2) * end(0) });
-      out.push({ id: 'tnt', text: 'TNT', at: [1.2, lanternY(local) + 0.55, 0.6], tone: 'gold', size: 'sm', alpha: fadeIn(local, 28.0, 28.6) * end(0) });
+      out.push({ id: 'slip', text: `the book lists ${SLIP.said}: MIII, three 1s\nMIU-number: ${isMiuNumber(SLIP.said) ? 'yes' : 'no'}\n${SLIP.meant} (MIIII) was meant\nMIU-number: ${isMiuNumber(SLIP.meant) ? 'yes' : 'no'}, made at step ${LAYERS.findIndex((s) => s.has(SLIP.meant))}`, at: [-1.4, -2.15, 0.3], tone: 'ember', size: 'sm', alpha: fadeIn(local, 26.0, 26.6) * (1 - fadeIn(local, 30.6, 31.2)) });
+      out.push({ id: 'pqk', text: `pq-numbers: - is 1, p is 2, q is 3 · e.g. ${PQ[0][0]}`, at: [3.2, 0.7, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 31.6, 32.2) * end(0) });
+      out.push({ id: 'tnt', text: 'TNT', at: [1.2, lanternY(local) + 0.55, 0.6], tone: 'gold', size: 'sm', alpha: fadeIn(local, 33.0, 33.6) * end(0) });
       return out;
     },
   },
@@ -186,6 +192,8 @@ export const PROOFS = Object.freeze({
     let cases = 0;
     for (const n of ALL) { cases += 1; if (!isMiuNumber(BigInt(n))) return fail(cases, n); }
     cases += 1; if (ALL.has('30') || isMiuNumber(30)) return fail(cases, '30 lit up');
+    cases += 1; if (ALL.has(SLIP.said) || isMiuNumber(SLIP.said)) return fail(cases, 'the book\'s 3111 lit up');
+    cases += 1; if (!ALL.has(SLIP.meant) || !isMiuNumber(SLIP.meant)) return fail(cases, '31111 stayed dark');
     return { ok: true, cases };
   }),
   'godelnum.mumon': P('for every number from 0 to 400, the MIU-number test (digits 3 then 0s and 1s, 1s no multiple of three) agrees with the numbers the arithmetic rules make; MUMON carries the numeral of thirty', () => {

@@ -68,17 +68,21 @@ const sums = {
 
 // ---- scene 2: near misses ---------------------------------------------------------------------------------------------------
 const nearmiss = {
-  id: 'nearmiss', dur: 22, title: 'Near misses',
+  // 300,000 is the dialogue's figure; Schnirelmann's own constant is usually given as about 800,000 (phase3,
+  // dl-aria-with-diverse-variations B.1, marked uncertain there): said as the book's, with the usual figure beside it.
+  id: 'nearmiss', dur: 31, title: 'Near misses',
   beats: [
-    { at: 0.4, say: 'Schnirelmann: every even number is a sum of at most 300,000 primes.' },
-    { at: 5.6, say: 'Vinogradov: every sufficiently large odd number is a sum of three primes.' },
-    { at: 10.8, say: '1937 = 641 + 643 + 653, all three prime.' },
-    { at: 15.6, say: 'Every large enough even number: a prime plus at most two primes multiplied.' },
+    { at: 0.4, say: 'The book: Schnirelmann proved every number a sum of at most 300,000 primes.' },
+    { at: 5.4, say: "That is the book's figure; his own bound is usually given as about 800,000." },
+    { at: 10.4, say: 'Weak as it is, it puts a fixed ceiling where none was known.' },
+    { at: 15.4, say: 'Vinogradov: every sufficiently large odd number is a sum of three primes.' },
+    { at: 20.6, say: '1937 = 641 + 643 + 653, all three prime.' },
+    { at: 25.4, say: 'Every large enough even number: a prime plus at most two primes multiplied.' },
   ],
-  camera: [{ at: 3, ...FRONT(10.2, 0.8, 0, 9.6, [0, 0.4, 0]) }, { at: 22, ...FRONT(9.8, 1.1, -0.6, 9.6, [0, 0.4, 0]) }],
+  camera: [{ at: 3, ...FRONT(10.2, 0.8, 0, 9.6, [0, 0.4, 0]) }, { at: 31, ...FRONT(9.8, 1.1, -0.6, 9.6, [0, 0.4, 0]) }],
   shots: [{ at: 0.4, k: 0, dur: 2.8 }],
   stage(local) {
-    const s = S(local, 2.6, this.dur + 0.4); const shrink = ease((local - 5.6) / 3.0);
+    const s = S(local, 2.6, this.dur + 0.4); const shrink = ease((local - 15.4) / 3.0);
     const rope = Array.from({ length: 28 }, (_, i) => [lerp(-4.2 + i * 0.31, -1.2 + (i % 3) * 1.2, shrink * (i < 3 ? 1 : 0)), 1.6 + 0.12 * Math.sin(i * 1.3), 0]);
     return [
       { id: 'rope', kind: 'tubes', material: 'thread', channel: 1, solid: s * (1 - shrink), paths: [rope.map((p) => X(p, 0, -0.02, -0.1))], thick: 0.02, grains: 200 },
@@ -87,11 +91,13 @@ const nearmiss = {
     ];
   },
   labels(local) {
-    const a = fade(local, 11.0, 11.6, this.dur - 0.8, this.dur);
+    const a = fade(local, 20.8, 21.4, this.dur - 0.8, this.dur);
     return [
+      L('bound', "at most 300,000 primes: the book's figure;\nSchnirelmann's own is usually\ngiven as about 800,000", [0, 2.55, 0.3], { tone: 'ember', size: 'sm', alpha: fade(local, 5.6, 6.2, 14.8, 15.4) }),
+      L('ceil', 'either way: a fixed ceiling, not a growing one', [0, 0.9, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 10.6, 11.2, 14.8, 15.4) }),
       ...NEAR.map((p, k) => L(`p${k}`, `${p}${isPrime(p) ? ' (prime)' : ''}`, [-1.2 + k * 1.2, 0.05, 0.4], { tone: 'gold', size: 'xs', alpha: a })),
-      L('chk', 'checked: every odd 7 to 10,001 as three primes; every even 4 to 10,000 as a prime plus at most two factors', [0, -1.0, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 15.8, 16.4, this.dur - 0.8, this.dur) }),
-      L('large', '"sufficiently large": no finite check reaches it · since 2013 (Helfgott): every odd number above 5 is three primes', [0, -1.5, 0.3], { tone: 'sand', size: 'xs', alpha: fade(local, 16.8, 17.4, this.dur - 0.8, this.dur) }),
+      L('chk', 'checked: every odd 7 to 10,001 as three primes; every even 4 to 10,000 as a prime plus at most two factors', [0, -1.0, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 25.6, 26.2, this.dur - 0.8, this.dur) }),
+      L('large', '"sufficiently large": no finite check reaches it · since 2013 (Helfgott): every odd number above 5 is three primes', [0, -1.5, 0.3], { tone: 'sand', size: 'xs', alpha: fade(local, 26.6, 27.2, this.dur - 0.8, this.dur) }),
     ];
   },
 };

@@ -14,6 +14,7 @@
  *             small position of a 2 x 5 board.
  */
 
+import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
 
@@ -371,4 +372,13 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9. Captions are original; the coupled oscillators, the eight-level stack, the sandpile, the chaotic grain, the user queue and the Go search are our own models, computed; the correction of the book\'s account of superconductivity follows BCS theory.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { dust: dustSet, terraces: terracesSet, cone: coneSet, standing: standingSet }, credit: CREDIT, index: INDEX, glyph, n });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { dust: dustSet, terraces: terracesSet, cone: coneSet, standing: standingSet }, credit: CREDIT, index: INDEX, glyph, n });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  dust: "our toy: coupled oscillators",
+  terraces: "our toy: an eight-level stack",
+  cone: "our toys: a sandpile, a chaotic grain",
+  standing: "our toys: a user queue, a tiny Go board",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

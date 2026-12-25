@@ -7,6 +7,7 @@
  * the wrong context. Last, a record's spiral groove: a cadence in G sounds final while the home key C still waits.
  * Every time, chance, grant and cadence on screen is computed (js/core/geb/recursion-cinema.js).
  */
+import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
@@ -206,4 +207,10 @@ function bodiesAt(scene, local) {
   return [];
 }
 
-export const makeEpisode = ({ glyph, n } = {}) => makeFilm({ play: PLAY, forms: makeForms({ glyph, n, sets: SETS }), labelsAt, bodiesAt, credit: CREDIT, index: INDEX });
+const filmOf = ({ glyph, n } = {}) => makeFilm({ play: PLAY, forms: makeForms({ glyph, n, sets: SETS }), labelsAt, bodiesAt, credit: CREDIT, index: INDEX });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  jam: { text: 'our toy language of typed wishes', up: 0.86 },
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

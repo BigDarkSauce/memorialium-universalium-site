@@ -2,17 +2,20 @@
  * Episode 14, deep dive 6: "What copies itself, and what is the original" (plan s5.dv8; chapter XVI, sections E to G;
  * docs/rebuild/geb-study/phase3/ch16.md). It branches from the mirror scene:
  *   crucible  a program melts into a number by three-digit codons and casts back into type exactly (20 strings round
- *             trip); G does not hold its number but describes it; a page and a stave joined by a dotted thread, the loose
- *             mapping by which a Dialogue refers to Bach's sonatas.
+ *             trip); G does not hold its number but describes it; an exact mirror of strings in numbers beside a frosted
+ *             one, the brain's quasi-isomorphism.
+ *   sonata    a Dialogue in which one voice speaks alone, mapped onto a solo line whose harmony is never played: our own
+ *             twenty-bar line, and the harmony a listener hears computed bar by bar (20 of 20 recovered); every chord is
+ *             implied by hundreds of different bars, so the mapping runs one way, unlike the exact code.
  *   starter   a family of slowed self-reps, each printing itself with its loop doubled (speed 2^-k, one token changed); the
  *             error-message trick, where input equals output (computed); sameness is a chosen relation: identity, mirror,
  *             translation, parameter.
  *   forge     what is the original? Copy the program, then program and interpreter, then a whole second machine (a toy of
  *             20 instructions, each output diffed against its original); the cell copies all five roles; the smith stays outside.
  */
-import { toCodons, fromCodons, compile, familyMember, diffCount } from '../../core/geb/replication-cinema.js';
+import { toCodons, fromCodons, compile, familyMember, diffCount, TRIADS, PROGRESSION, soloLine, impliedChord, barsImplying } from '../../core/geb/replication-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
-import { plate, fadeIn, ease } from './ep14-parts.js';
+import { plate, fadeIn, ease, retimed, retimeShots, between, spaced } from './ep14-parts.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Furnace and cellar',
@@ -21,6 +24,7 @@ export const ANCHORS = Object.freeze({
     Object.freeze({ noun: 'jar', shares: 'a starter divided from parent jar to daughter jar' }),
     Object.freeze({ noun: 'echo', shares: 'a voice that comes back unchanged from the canyon' }),
     Object.freeze({ noun: 'forge', shares: 'a workshop whose tools can make another workshop' }),
+    Object.freeze({ noun: 'violin', shares: 'a single line that makes you hear the harmony it leaves out' }),
   ]),
 });
 
@@ -58,37 +62,74 @@ const serialize = (parts) => parts.map((p) => `[${p}] ${MACHINE[p]}`).join('\n')
 /** The copy each level prints: every part sent through its number and cast back (the crucible of scene 1). */
 const copyOf = (mach, parts) => parts.map((p) => `[${p}] ${fromCodons(toCodons(mach[p]))}`).join('\n');
 const copyAt = (parts) => copyOf(MACHINE, parts);
+const TNT = 'S0=S0'; const TNT_CODE = toCodons(TNT);
+/** The Sonata mapping, computed on our own solo line: the harmony a listener hears in each bar, against the progression. */
+const LINE = soloLine(); const HEARD = LINE.map(impliedChord);
+const RECOVERED = HEARD.filter((c, i) => c === PROGRESSION[i]).length;
+const PER_CHORD = Object.fromEntries(Object.keys(TRIADS).map((c) => [c, barsImplying(c)]));
+const SHOWN = 8;
 
 // ---- scene 1: the crucible -------------------------------------------------------------------------------------------------
 const CRU = [0, -0.9, 0];
 const crucibleSet = {
   layout: (local) => {
-    const melt = ease((local - 4.0) / 2.5);
+    const melt = ease((local - 5.8) / 3.0);
     return [
-      { id: 'pot', kind: 'bowl', material: 'iron', channel: 2, pos: CRU, radius: 1.3, depth: 0.9, g: 360 },
-      { id: 'stand', kind: 'bar', material: 'iron', channel: 2, a: [-1.1, -2.0, 0], b: [1.1, -2.0, 0], thick: 0.08, g: 80 },
+      { id: 'pot', kind: 'bowl', material: 'iron', channel: 2, pos: CRU, radius: 1.3, depth: 0.9, g: 360, to: 3 },
+      { id: 'stand', kind: 'bar', material: 'iron', channel: 2, a: [-1.1, -2.0, 0], b: [1.1, -2.0, 0], thick: 0.08, g: 80, to: 3 },
       { id: 'type', kind: 'text', text: SRC, pos: [0, 1.6 - 1.8 * melt, 0], height: 0.6, font: 'mono', material: 'brass', channel: 3, to: 1, alpha: 1 - melt },
       { id: 'molten', kind: 'water', material: 'honey', channel: 1, pos: [CRU[0], CRU[1] - 0.15 + 0.2 * melt, 0], radius: 1.15, ripples: 2, g: 260, to: 2 },
       { id: 'ingot', kind: 'slab', material: 'iron', channel: 2, pos: [0, 1.0, 0], size: [8.4, 0.8, 0.4], g: 400, from: 1, to: 2 },
       { id: 'num', kind: 'text', text: DIGITS, pos: [0, 0.9, 0.36], height: 0.36, font: 'mono', material: 'gold', channel: 3, from: 1, to: 2 },
-      { id: 'type2', kind: 'text', text: fromCodons(DIGITS), pos: [0, 1.4, 0], height: 0.6, font: 'mono', material: 'brass', channel: 3, from: 2 },
-      { id: 'page', kind: 'slab', material: 'chalk', channel: 2, pos: [-2.6, -0.4, 0], size: [1.6, 2.0, 0.05], g: 200, from: 2 },
-      { id: 'stave', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: [0, 1, 2, 3, 4].map((k) => [[1.6, -1.0 + k * 0.22, 0], [3.8, -1.0 + k * 0.22, 0]]), thick: 0.012, g: 200, from: 2 },
-      { id: 'dots', kind: 'spheres', material: 'brass', channel: 3, radius: 0.045, g: 80, from: 2, points: Array.from({ length: 9 }, (_, k) => [-1.7 + k * 0.4, -0.55 + 0.05 * Math.sin(k), 0]) },
+      { id: 'type2', kind: 'text', text: fromCodons(DIGITS), pos: [0, 1.4, 0], height: 0.6, font: 'mono', material: 'brass', channel: 3, from: 2, to: 3 },
+      // the exact mirror (strings and their numbers) and the frosted one (a brain's symbols)
+      { id: 'mirA', kind: 'slab', material: 'glass', channel: 1, pos: [-2.3, 0.4, -0.2], size: [3.4, 2.6, 0.08], g: 220, from: 3 },
+      ...plate('tnt', TNT, [-2.3, 1.0, 0], { height: 0.42, pad: 0.16, from: 3 }),
+      ...plate('tntc', TNT_CODE.match(/.{1,9}/g).join('\n'), [-2.3, -0.1, 0], { height: 0.24, pad: 0.14, slab: 'stone', from: 3 }),
+      { id: 'mirB', kind: 'slab', material: 'ice', channel: 1, pos: [2.3, 0.4, -0.2], size: [3.4, 2.6, 0.12], g: 260, from: 3 },
+      ...plate('cat', 'a cat', [2.3, 1.0, 0], { height: 0.42, pad: 0.16, from: 3 }),
+      { id: 'blur', kind: 'cloud', material: 'smoke', body: false, g: 260, from: 3, points: (j) => [2.3 + ((j * 0.618) % 1 - 0.5) * 2.2, -0.1 + ((j * 0.414) % 1 - 0.5) * 0.9, 0.1] },
     ];
   },
-  labels: (local, end) => {
-    const live = (a, b) => fadeIn(local, a, a + 0.8) * (1 - fadeIn(local, b - 0.5, b));
-    return [
-      { id: 'why', text: 'BlooP prints numbers, never strings', at: [0, 2.5, 0.3], tone: 'light', size: 'md', alpha: live(1.2, 6.8) },
-      { id: 'd', text: `${SRC.length} characters → ${DIGITS.length} digits, three a character`, at: [0, 2.2, 0.3], tone: 'gold', size: 'md', alpha: live(7.4, 16.6) },
-      { id: 'g', text: 'G does not contain its number: it describes it (arithmoquine of u)', at: [0, -0.1, 0.4], tone: 'light', size: 'md', alpha: live(12.4, 16.6) },
-      { id: 'rt', text: `cast back: ${diffCount(fromCodons(DIGITS), SRC)} differences · 20 more strings, all exact`, at: [0, 2.4, 0.3], tone: 'gold', size: 'md', alpha: end(17.4) },
-      { id: 'sn', text: 'a Dialogue and a sonata: a mapping left to the reader', at: [0, -1.85, 0.3], tone: 'dim', alpha: end(22.4) },
-      { id: 'pg', text: 'Dialogue', at: [-2.6, 0.85, 0.3], tone: 'light', alpha: end(22.0) },
-      { id: 'sv', text: 'sonata', at: [2.7, -0.25, 0.3], tone: 'light', alpha: end(22.2) },
-    ];
-  },
+  labels: (local, end) => [
+    { id: 'why', text: 'BlooP prints numbers, never strings', at: [0, 2.5, 0.3], tone: 'light', size: 'md', alpha: between(local, 1.2, 8.8) },
+    { id: 'd', text: `${SRC.length} characters → ${DIGITS.length} digits, three a character`, at: [0, 2.2, 0.3], tone: 'gold', size: 'md', alpha: between(local, 9.6, 20.2) },
+    { id: 'big', text: `300 characters → ${toCodons('x'.repeat(300)).length} digits`, at: [0, -2.45, 0.3], tone: 'light', alpha: between(local, 9.8, 20.2) },
+    { id: 'split', text: 'split into threes, look each up: mechanical both ways', at: [0, 0.15, 0.4], tone: 'light', alpha: between(local, 13.4, 20.2) },
+    { id: 'rt', text: `cast back: ${diffCount(fromCodons(DIGITS), SRC)} differences · 20 more strings, all exact`, at: [0, 2.4, 0.3], tone: 'gold', size: 'md', alpha: between(local, 21.4, 33.0) },
+    { id: 'g', text: 'G does not contain its number: it describes it (arithmoquine of u)', at: [0, 0.1, 0.4], tone: 'light', size: 'md', alpha: between(local, 22.6, 33.0) },
+    { id: 'out', text: 'the program outputs its number; G only describes its number', at: [0, -2.45, 0.3], tone: 'light', alpha: between(local, 27.4, 33.0) },
+    { id: 'ex', text: `exact, both ways: ${fromCodons(TNT_CODE) === TNT ? 'decoded back' : 'lost'}`, at: [-2.3, 1.95, 0.3], tone: 'gold', alpha: end(34.6) },
+    { id: 'qu', text: 'quasi: partial, approximate, changing', at: [2.3, 1.95, 0.3], tone: 'dim', alpha: end(35.2) },
+    { id: 'ch', text: 'TNT\'s mirror was built in Chapters IX and XIV (our three-digit code here)', at: [0, -1.65, 0.3], tone: 'light', alpha: end(36.6) },
+    { id: 'xx', text: 'minds may refer to themselves this way too: Chapter XX', at: [0, -2.15, 0.3], tone: 'dim', alpha: end(41.6) },
+  ],
+};
+
+// ---- scene 2: the sonata, one voice and the harmony it implies -------------------------------------------------------------
+const FIG = ['Yes, it is me again.', 'No piano? I hear none.', 'Imagine yours? Fine.', 'Then I am not alone.'];
+const NX = (b, i) => 0.7 + (b * 4 + i) * 0.125; const NY = (p) => -0.9 + (p - 60) * 0.075;
+const sonataSet = {
+  layout: () => [
+    { id: 'page', kind: 'slab', material: 'chalk', channel: 2, pos: [-2.6, 0.25, -0.15], size: [3.6, 3.9, 0.06], g: 260 },
+    ...FIG.flatMap((l, k) => plate(`f${k}`, l, [-2.6, 1.75 - k * 0.95, 0], { height: 0.2, pad: 0.1 })),
+    ...FIG.slice(0, 3).map((_, k) => ({ id: `gap${k}`, kind: 'bar', material: 'stone', channel: 2, a: [-3.6, 1.28 - k * 0.95, 0], b: [-1.6, 1.28 - k * 0.95, 0], thick: 0.03, g: 40 })),
+    { id: 'stave', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: [0, 1, 2, 3, 4].map((k) => [[0.5, -0.75 + k * 0.3, 0], [4.75, -0.75 + k * 0.3, 0]]), thick: 0.012, g: 220 },
+    { id: 'barlines', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: Array.from({ length: SHOWN + 1 }, (_, b) => [[0.6 + b * 0.5, -0.75, 0], [0.6 + b * 0.5, 0.45, 0]]), thick: 0.01, g: 120 },
+    { id: 'notes', kind: 'spheres', material: 'gold', channel: 3, radius: 0.055, g: 180, points: LINE.slice(0, SHOWN).flatMap((bar, b) => bar.map((p, i) => [NX(b, i), NY(p), 0.05])) },
+    { id: 'chords', kind: 'spheres', material: 'glass', channel: 3, radius: 0.075, g: 160, from: 1, points: HEARD.slice(0, SHOWN).flatMap((c, b) => TRIADS[c].map((pc) => [0.6 + b * 0.5 + 0.25, NY(48 + pc), 0.1])) },
+  ],
+  labels: (local, end) => [
+    { id: 'fig', text: 'one voice speaks (our lines)', at: [-2.6, 2.55, 0.3], tone: 'light', alpha: end(1.4) },
+    { id: 'gr', text: 'the other\'s lines: never heard', at: [-2.6, -2.15, 0.3], tone: 'dim', alpha: end(3.6) },
+    { id: 'solo', text: `our solo line, ${SHOWN} of ${LINE.length} bars`, at: [2.4, 1.0, 0.3], tone: 'light', alpha: end(2.0) },
+    { id: 'miss', text: 'below: the unplayed harpsichord', at: [2.4, -2.55, 0.3], tone: 'dim', alpha: end(5.6) },
+    { id: 'heard', text: `heard: ${HEARD.slice(0, SHOWN).join(' ')} …`, at: [2.4, 1.45, 0.3], tone: 'gold', alpha: end(10.6) },
+    { id: 'rec', text: `${RECOVERED} of ${LINE.length} bars give back their chord`, at: [2.4, -2.2, 0.3], tone: 'gold', alpha: end(12.6) },
+    { id: 'many', text: `but every chord is implied by ${PER_CHORD.C} different bars: one way only`, at: [0, 2.6, 0.3], tone: 'ember', size: 'md', alpha: between(local, 13.4, 20.6) },
+    { id: 'map', text: 'the lone voice → the solo violin · the unheard voice → the absent harpsichord', at: [0, -2.65, 0.3], tone: 'light', alpha: end(16.0) },
+    { id: 'more', text: 'Crab Canon → a crab canon · Contracrostipunctus → an acrostic', at: [0, 2.6, 0.3], tone: 'light', alpha: end(21.2) },
+  ],
 };
 
 // ---- scene 2: jars of starter; the echo; classes -------------------------------------------------------------------------
@@ -164,49 +205,121 @@ const forgeSet = {
   },
 };
 
-const SETS = { crucible: crucibleSet, starter: starterSet, forge: forgeSet };
+const STARTER_K = [[0, 0], [16, 11.2], [30, 21.6], [59, 32]];
+const FORGE_K = [[0, 0], [8.6, 9.6], [14.4, 18.4], [46, 32]];
+const starterExtra = (local) => [
+  { id: 'fam', text: 'the family is the text with the number left out', at: [0, -2.35, 0.3], tone: 'light', alpha: between(local, 9.2, 15.6) },
+  { id: 'kin', text: 'children copy the species, not the parent: the class, not the instance', at: [0, -2.35, 0.3], tone: 'light', alpha: between(local, 30.6, 41.6) },
+];
+const forgeExtra = (local) => [
+  { id: 'g3', text: 'G: program = TNT\'s rules · interpreter = Gödel numbering · processor = a reader', at: [0, 1.95, 0.3], tone: 'gold', alpha: between(local, 35.2, 46) },
+];
+const SETS = { crucible: crucibleSet, sonata: sonataSet, starter: retimed(starterSet, STARTER_K, starterExtra), forge: retimed(forgeSet, FORGE_K, forgeExtra) };
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
+const n1 = SRC.length; const n3 = DIGITS.length;
 export const PLAY = Object.freeze({
   id: 'ep14d6',
   title: 'What copies itself, and what is the original',
   scenes: [
     {
-      id: 'crucible', dur: 30, title: 'Melted into a number',
-      beats: [
-        { at: 0.4, say: 'In BlooP a program can only print a number. Melt it down.' },
-        { at: 5.6, say: 'Each character becomes three digits: the program\'s number, close to the surface.' },
-        { at: 11.4, say: 'G is like this: it describes its own number in arithmetic.' },
-        { at: 17.0, say: 'Cast back, the type comes out exact: a copy in another space.' },
-        { at: 22.2, say: 'Some Dialogues refer to themselves by a looser mapping, onto Bach.' },
-      ],
-      camera: [VIEW(0, [0, 1.0, 10.4], [0, 0.2, 0], 9.0), VIEW(30, [0.4, 1.2, 10.2], [0, 0.2, 0], 9.0)],
-      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 7.0, dur: 2.0, lift: 0.5, stagger: 0.4 }, { at: 16.8, dur: 2.2, lift: 0.5, stagger: 0.4 }],
+      id: 'crucible', dur: 45, title: 'Melted into a number',
+      beats: spaced(0.4, 2.6, [
+        'In BlooP a program\'s output is always a number, never a string.',
+        'So a self-rep there must print a translation: its own Gödel number.',
+        `Each character melts into a three-digit codon: ${n1} characters, ${n3} digits.`,
+        'Three hundred characters would make a number of nine hundred digits.',
+        'Numbers to strings and back is mechanical: split into threes, look up.',
+        'So the number carries everything near its surface: no mere trigger like 11-U.',
+        'Triplets here foreshadow the Genetic Code, read three bases at a time.',
+        'G works like this. Literally, G talks about an integer, not itself.',
+        'That integer, the arithmoquinification of u, is G\'s exact image in numbers.',
+        'Strings and numbers match so tightly we treat the two spaces as one.',
+        'The program outputs its number; G only describes its number.',
+        'Hence an outstanding, but hardly straightforward, self-reference by translation.',
+        'A loose or unmechanical code would dissolve it into mere talk of numbers.',
+        'A brain mirrors the world in symbols only quasi-isomorphically: partial, changing.',
+        'TNT\'s mirror is exact, fixed by definition in Chapters IX and XIV.',
+        'English discusses English easily; that TNT manages it at all is nearly magic.',
+        'Perhaps minds, too, refer to themselves through translation: Chapter XX.',
+      ]),
+      camera: [VIEW(0, [0, 1.0, 10.4], [0, 0.2, 0], 9.0), VIEW(32, [0.4, 1.2, 10.2], [0, 0.2, 0], 9.0), VIEW(45, [0, 0.8, 10.4], [0, 0.2, 0], 9.6)],
+      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 9.0, dur: 2.0, lift: 0.5, stagger: 0.4 }, { at: 20.5, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 33.4, dur: 2.2, lift: 0.5, stagger: 0.4 }],
     },
     {
-      id: 'starter', dur: 32, title: 'Families of copies',
-      beats: [
-        { at: 0.4, say: 'A program that prints itself, but slowed: its daughter runs half as fast.' },
-        { at: 5.6, say: 'None prints itself exactly, yet all are one family, like a canon by augmentation.' },
-        { at: 11.6, say: 'Kim\'s trick: type in the compiler\'s own error message.' },
-        { at: 16.8, say: 'It answers with that very message: the input comes back as output.' },
-        { at: 22.2, say: 'Same under which relation? Identity, mirror, translation, a parameter: we choose.' },
-        { at: 27.4, say: 'Children are copies of the species, not of the parent.' },
-      ],
-      camera: [VIEW(2, [0, 0.6, 10.6], [0, 0.0, 0], 9.6), VIEW(14, [0, 0.8, 10.2], [0, 0.6, 0], 9.0), VIEW(32, [0.4, 0.8, 10.6], [0.4, 0.8, 0], 9.6)],
-      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 11.4, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 21.8, dur: 2.2, lift: 0.5, stagger: 0.4 }],
+      id: 'sonata', dur: 27, title: 'One voice, and the harmony it implies',
+      beats: spaced(0.4, 2.9, [
+        'Some Dialogues refer to themselves through a mapping onto music.',
+        'In one, a single speaker talks alone; the other half is never heard.',
+        'So in Bach\'s sonatas for violin alone: no harpsichord plays.',
+        'Yet a lone line implies its harmony. Here it is computed, bar by bar.',
+        'Every bar gives back its chord; but each chord fits hundreds of bars.',
+        'Imagine the unheard lines, and the solo no longer stands alone.',
+        'Unnoticed, the mapping still exists; a reader only makes it visible.',
+        'Others map too: Crab Canon onto a crab canon, Contracrostipunctus onto an acrostic.',
+        'Unlike Gödel\'s code, this mapping is loose: one way, and left to us.',
+      ]),
+      camera: [VIEW(0, [0, 0.6, 10.4], [0, 0.2, 0], 9.6), VIEW(27, [0.4, 0.6, 10.2], [0.4, 0.2, 0], 9.6)],
+      shots: [{ at: 0.4, dur: 2.6, lift: 0.8, stagger: 0.5 }, { at: 9.8, dur: 2.0, lift: 0.5, stagger: 0.4 }],
     },
     {
-      id: 'forge', dur: 32, title: 'Which is the original?',
+      id: 'starter', dur: 59.4, title: 'Families of copies',
       beats: [
-        { at: 0.4, say: 'A program prints itself. Here the self-rep is the program.' },
-        { at: 5.6, say: 'Next, the program prints itself and its interpreter too.' },
-        { at: 10.4, say: 'Then the copy includes the tools: program plus interpreter is copied.' },
-        { at: 18.8, say: 'Last, a second forge is built in the empty bay.' },
-        { at: 24.0, say: 'A cell does this: it copies language, program, interpreter and processor.' },
-        { at: 28.4, say: 'What counts as the original depends on what we call background.' },
+        ...spaced(0.4, 2.6, [
+          'A self-printing program slowed by a dummy loop; its count is a parameter.',
+          'Each printed copy doubles the count: the daughter runs half as fast.',
+          'Parent at speed one, fifth descendant at 1/32: a canon by augmentation.',
+          'No member prints itself exactly, yet all plainly belong to one family.',
+          'The family is the self-rep: the text with its number left out.',
+          'Built on ENIUQ, the template must describe the number, not quote it.',
+        ]),
+        ...spaced(16.4, 2.7, [
+          'Scott Kim\'s trick: type in one of the compiler\'s own error messages.',
+          'Puzzled, the compiler prints an error message: arrange that it is this one.',
+          'Input equals output, through the error level, not by running statements.',
+          'The copying knowledge sits in the compiler: nearer the photocopier than the quine.',
+          'Such parasites of levels have counterparts: viruses use a cell\'s machinery.',
+        ]),
+        ...spaced(30.0, 2.42, [
+          'Children are never identical to a parent; why speak of self-reproduction?',
+          'A coarse-grained isomorphism keeps one fact between them: the species.',
+          'The class is reproduced, not the instance.',
+          'Like Gplot\'s butterflies: all sizes and shapes, one kind.',
+          'Or programs in drifting dialects, each writing itself in a slightly altered one.',
+          'The book marks no line where a copy becomes a new kind.',
+          'The differentiating self-rep at the chapter\'s end uses the same idea.',
+          'Same under which relation? Identity, mirror, translation, parameter, species.',
+          'So self-reproduction is relative to a chosen sameness; the observer chooses.',
+          'As a formal string\'s meaning hangs on the interpretation chosen.',
+          'Two observers may disagree without error: one chose a finer grain.',
+          'And if sameness is chosen, so is the boundary of the original.',
+        ]),
       ],
-      camera: [VIEW(2, [0, 0.6, 10.4], [0, 0.2, 0], 9.6), VIEW(32, [0.6, 1.0, 10.2], [0, 0.2, 0], 9.6)],
-      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 9.6, dur: 1.6, lift: 0.4, stagger: 0.3 }, { at: 18.4, dur: 2.0, lift: 0.5, stagger: 0.4 }],
+      camera: [VIEW(2, [0, 0.6, 10.6], [0, 0.0, 0], 9.6), VIEW(18, [0, 0.8, 10.2], [0, 0.6, 0], 9.0), VIEW(59.4, [0.4, 0.8, 10.6], [0.4, 0.8, 0], 9.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 11.4, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 21.8, dur: 2.2, lift: 0.5, stagger: 0.4 }], STARTER_K),
+    },
+    {
+      id: 'forge', dur: 46.4, title: 'Which is the original?',
+      beats: spaced(0.4, 2.7, [
+        'A program prints itself: here the program is plainly the self-rep.',
+        'Language, interpreter and processor it takes from outside.',
+        'Each next step moves one of these from outside into the copy.',
+        'Now it prints itself and a full copy of its interpreter.',
+        'What gets copied is program plus interpreter: the better candidate.',
+        'Last it directs the building of a second machine, bay and all.',
+        'Program? Program and interpreter? All three? The chapter leaves it open.',
+        'No fact decides it: the line is drawn by what we call background.',
+        'A dividing cell is the third case: it copies even its processor.',
+        'So the chapter turns to systems where all these roles intertwine.',
+        'Copying one\'s own processor lies far beyond the computers of the book.',
+        'Viruses bring only DNA and borrow the machinery: which is the original?',
+        'Beside a cell, the self-printing program looks weak: it copies no tools.',
+        'And G? TNT\'s rules are its program, the Gödel numbering its interpreter.',
+        'A reader who knows the code is its processor; the code stays outside.',
+        'Like a camera filming its own screen and cord: something is left out.',
+        'Neither regress ends by itself; we stop by convention, as with record players.',
+      ]),
+      camera: [VIEW(2, [0, 0.6, 10.4], [0, 0.2, 0], 9.6), VIEW(46.4, [0.6, 1.0, 10.2], [0, 0.2, 0], 9.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 9.6, dur: 1.6, lift: 0.4, stagger: 0.3 }, { at: 18.4, dur: 2.0, lift: 0.5, stagger: 0.4 }], FORGE_K),
     },
   ],
 });
@@ -218,6 +331,8 @@ export const CAST = Object.freeze([
     'a jar drifted far enough turns into another kind: where the family ends is chosen'),
   part('the error-message trick', 'echo', 'stone', 'starter', 'a compiler\'s error message typed in comes back as output', 'a voice thrown into a canyon returning unchanged', 'replication.kim',
     'an echo needs no meaning; the trick uses a level of the system the program never meant to use'),
+  part('self-ref by a mapping', 'violin', 'gold', 'sonata', 'a Dialogue of one voice refers to itself through the solo sonatas', 'a lone melodic line whose unplayed harmony a listener hears, computed bar by bar', 'replication.sonata',
+    'the line fixes the harmony, never the reverse: hundreds of bars imply each chord, and nothing forces anyone to notice'),
   part('the original', 'forge', 'iron', 'forge', 'copying program, then interpreter, then processor', 'a forge copying its drawing, then its tools, then itself', 'replication.original',
     'the smith stays outside the forge; a cell has no outside agent'),
 ]);
@@ -242,6 +357,12 @@ export const PROOFS = Object.freeze({
     let cases = 1; if (compile(MSG) !== MSG) return fail(1, MSG);
     for (const s of STRINGS) { cases += 1; if (compile(s) === s) return fail(cases, s); }
     for (let k = 0; k < 20; k += 1) { cases += 1; const s = `ERROR AT 1: UNKNOWN WORD W${k}`; if (compile(s) === s) return fail(cases, s); }
+    return { ok: true, cases };
+  }),
+  'replication.sonata': P('each of the twenty bars of our solo line gives back, as heard harmony, the chord it was built from; and for each of the six chords, every one of the 432 bars of its notes that starts on its root implies it (so no chord fixes its bar)', () => {
+    let cases = 0;
+    for (let b = 0; b < LINE.length; b += 1) { cases += 1; if (impliedChord(LINE[b]) !== PROGRESSION[b]) return fail(cases, `bar ${b + 1}`); }
+    for (const c of Object.keys(TRIADS)) { cases += 1; if (PER_CHORD[c] !== 432) return fail(cases, c); }
     return { ok: true, cases };
   }),
   'replication.original': P('at each of the three levels the copy equals its original part by part (0 differences), the copy grows with each level, and the toy interpreter defines all 20 instructions; checked for 20 program variants', () => {

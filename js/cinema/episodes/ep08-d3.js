@@ -23,14 +23,18 @@ export function layers(f) {
   return { prefixes: out, core: tnt.show(x) };
 }
 /** Truth of each of the six, with inner quantifiers given room to reach 2b (nested ranges, tnt-cinema.holds). */
-export const verdicts = () => SIX.map((f) => holds(f));
+let VERDICTS = null;
+export const verdicts = () => (VERDICTS ??= Object.freeze(SIX.map((f) => holds(f))));
 
 // ---- the ruler of powers ------------------------------------------------------------------------------------------
 export const RULER = Object.freeze({ x0: -4.4, step: 0.27, y: -0.55 });
 const tickX = (n) => RULER.x0 + (n - 1) * RULER.step;
 const tickX10 = (n) => -4.2 + (n / 10 - 1) * 0.92;
-export const pow2Upto = (m) => upto(m, 1).filter(atB(POW2));
-export const naive10Upto = (m) => upto(m, 1).filter(atB(NAIVE10));
+// The predicates cost about b^2 (power of two) and b^3 (naive ten) steps per number, and the scene asks for the same
+// ranges every frame, so each range is computed once and kept (frozen): a pure function of m, remembered.
+const remember = (fn) => { const memo = new Map(); return (m) => { if (!memo.has(m)) memo.set(m, Object.freeze(fn(m))); return memo.get(m); }; };
+export const pow2Upto = remember((m) => upto(m, 1).filter(atB(POW2)));
+export const naive10Upto = remember((m) => upto(m, 1).filter(atB(NAIVE10)));
 
 // ---- type set by the formation rules ----------------------------------------------------------------------------------
 export const STAGES = Object.freeze([

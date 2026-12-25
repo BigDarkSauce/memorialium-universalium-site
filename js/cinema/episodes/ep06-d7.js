@@ -6,6 +6,7 @@
  * frequency, finding it in some books and missing it in others; a gold box whose lid's diagonal, moved back one letter,
  * spells Cantor. Every count is computed (js/core/geb/canons-cinema.js); the ground bass is Bach's (public domain).
  */
+import { withModels } from '../dive-kit.js';
 import { GROUND, INTERVAL_NAMES, variation, goldbergCanons, record, BOOKS, makeBook, findSeam, seamFound, LID, diagonal, backOne, diagonalWord } from '../../core/geb/canons-cinema.js';
 import { makeDive, part, P, indexOf, every, at, set, lab, win, board, span } from './ep06-dives.js';
 
@@ -211,4 +212,10 @@ export const CREDIT = Object.freeze({
   href: 'https://en.wikipedia.org/wiki/Goldberg_Variations',
   note: 'A deep dive of episode 6 (the dialogue Aria with Diverse Variations, told in our own words). The ground bass is Bach\'s (public domain); the books are our own model of padding; every count, seam and letter is computed (js/core/geb/canons-cinema.js).',
 });
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });
+const filmOf = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  book: "our model of padding",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

@@ -8,6 +8,7 @@
  * that recovers the true heat, and a rod laid along itself that reads only itself. Counts are computed
  * (js/core/geb/incompleteness-cinema.js); the physics of mixing is the plain heat balance.
  */
+import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { nested, SELF_CASES, selfListFits, otherListFits, mixReading, correctReading, tableOf, outside, patch } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
@@ -255,4 +256,12 @@ export const CAST = Object.freeze([
     'physical disturbance has a correction table; the logical limits have none, so the metaphor understates them'),
 ]);
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  camera: { text: "our model: nested copies", up: 0.86 },
+  dark: "our toy racks and diagonal rows",
+  thermometer: "our figures for the cup's heat",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

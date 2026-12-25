@@ -1,7 +1,7 @@
 /**
  * Derivations in TNT, checked line by line (pure; for the deep dives of episode 8). One checker for all the rules the
  * chapter uses: the five axioms, the propositional rules the dives need (fantasy, carry-over, detachment, joining,
- * separation, double tilde), the quantifier rules with their restrictions (specification, generalization, interchange,
+ * separation, double tilde and contrapositive, the last two and interchange anywhere inside a line), the quantifier rules with their restrictions (specification, generalization, interchange,
  * existence), the equality rules (symmetry, transitivity), the successor rules (add S, drop S) and induction.
  * A rule is checked on the shape of the strings only; meaning is never consulted.
  *
@@ -17,6 +17,23 @@ const norm = (x) => show(parse(x));
 const same = (a, b) => { try { return norm(a) === norm(b); } catch { return false; } };
 const quantifiedIn = (node) => { const out = new Set(); const go = (x) => { if (!x || typeof x !== 'object') return; if (x.f === 'all' || x.f === 'some') out.add(x.v); for (const k of ['a', 'b']) if (x[k]) go(x[k]); }; go(node); return out; };
 const varsOfTerm = (t) => { const out = new Set(); const go = (x) => { if (x.t === 'var') out.add(x.name); if (x.a) go(x.a); if (x.b) go(x.b); }; go(parseTerm(t)); return out; };
+/**
+ * Is y the formula x with exactly one subformula rewritten, where ok(part of x, part of y) says the rewrite is allowed?
+ * (The chapter lets interchange and double tilde act anywhere inside a theorem, not only on the whole string.)
+ */
+export function within(x, y, ok) {
+  if (ok(x, y)) return true;
+  if (x.f !== y.f || x.f === 'eq') return false;
+  if (x.f === 'not') return within(x.a, y.a, ok);
+  if (x.f === 'all' || x.f === 'some') return x.v === y.v && within(x.a, y.a, ok);
+  const sa = show(x.a) === show(y.a); const sb = show(x.b) === show(y.b);
+  return (sa && within(x.b, y.b, ok)) || (sb && within(x.a, y.a, ok));
+}
+const swapNot = (a, b) => (a.f === 'all' && a.a.f === 'not' && b.f === 'not' && b.a.f === 'some' && b.a.v === a.v && show(b.a.a) === show(a.a.a))
+  || (b.f === 'all' && b.a.f === 'not' && a.f === 'not' && a.a.f === 'some' && a.a.v === b.v && show(a.a.a) === show(b.a.a));
+const tildes = (a, b) => (b.f === 'not' && b.a.f === 'not' && show(b.a.a) === show(a)) || (a.f === 'not' && a.a.f === 'not' && show(a.a.a) === show(b));
+const contra = (a, b) => a.f === 'imp' && b.f === 'imp' && ((b.a.f === 'not' && b.b.f === 'not' && show(b.a.a) === show(a.b) && show(b.b.a) === show(a.a))
+  || (a.a.f === 'not' && a.b.f === 'not' && show(a.a.a) === show(b.b) && show(a.b.a) === show(b.a)));
 /** X{t/v}: the formula X with the term t put for every free v. */
 export const put = (x, v, t) => show(substitute(x, v, t));
 export function induct(x, v) { return { base: put(x, v, '0'), step: `∀${v}:<${x}⊃${put(x, v, `S${v}`)}>`, out: `∀${v}:${x}` }; }
@@ -47,7 +64,8 @@ export function checkDerivation(lines, { guarded = true, known = [] } = {}) {
         case 'detachment': { const imp = parse(fs[1]); if (imp.f !== 'imp' || !same(show(imp.a), fs[0]) || !same(show(imp.b), l.f)) bad('not x and <x⊃y> giving y'); return; }
         case 'joining': if (!same(l.f, `<${fs[0]}∧${fs[1]}>`)) bad('not <x∧y> from x and y'); return;
         case 'separation': { const c = parse(fs[0]); if (c.f !== 'and' || !(same(show(c.a), l.f) || same(show(c.b), l.f))) bad('not a half of <x∧y>'); return; }
-        case 'double tilde': if (!(same(l.f, `~~${fs[0]}`) || same(`~~${l.f}`, fs[0]))) bad('not ~~ added or removed'); return;
+        case 'double tilde': if (!within(parse(fs[0]), f, tildes)) bad('not ~~ added or removed'); return;
+        case 'contrapositive': if (!within(parse(fs[0]), f, contra)) bad('not <x⊃y> and <~y⊃~x> exchanged'); return;
         case 'specification': {
           const src = parse(fs[0]); if (src.f !== 'all' || src.v !== l.v) { bad('not a ∀ on that variable'); return; }
           if (guarded && [...varsOfTerm(l.term)].some((v) => quantifiedIn(src.a).has(v))) { bad(`the term ${l.term} has a variable quantified inside`); return; }
@@ -59,12 +77,7 @@ export function checkDerivation(lines, { guarded = true, known = [] } = {}) {
           if (guarded) for (const fr of stack) { const p = premise.get(fr); if (p && freeVars(p).includes(f.v)) { bad(`${f.v} is free in a fantasy's premise`); return; } }
           return;
         }
-        case 'interchange': {
-          const a = parse(fs[0]);
-          const ok = (a.f === 'all' && a.a.f === 'not' && f.f === 'not' && f.a.f === 'some' && f.a.v === a.v && same(show(f.a.a), show(a.a.a)))
-            || (f.f === 'all' && f.a.f === 'not' && a.f === 'not' && a.a.f === 'some' && a.a.v === f.v && same(show(a.a.a), show(f.a.a)));
-          if (!ok) bad('not ∀u:~ and ~∃u: exchanged'); return;
-        }
+        case 'interchange': if (!within(parse(fs[0]), f, swapNot)) bad('not ∀u:~ and ~∃u: exchanged'); return;
         case 'existence': { if (f.f !== 'some' || freeVars(fs[0]).includes(f.v)) { bad('not ∃ on a new variable'); return; } if (!same(put(show(f.a), f.v, l.term), fs[0])) bad('not the term made a variable'); return; }
         case 'symmetry': { const s = parse(fs[0]); if (s.f !== 'eq' || !same(`${show(s.b)}=${show(s.a)}`, l.f)) bad('not the sides swapped'); return; }
         case 'transitivity': { const [a, b] = fs.map(parse); if (a.f !== 'eq' || b.f !== 'eq' || show(a.b) !== show(b.a) || !same(`${show(a.a)}=${show(b.b)}`, l.f)) bad('not r=s and s=t giving r=t'); return; }
@@ -183,3 +196,28 @@ export const COMMUTE = Object.freeze([
 ].map(Object.freeze));
 /** The lines where a phrase of the long derivation resolves: the first theorem used, the lemma, the base, the step, the end. */
 export const CADENCES = Object.freeze({ zero: 16, lemma: 42, base: 47, step: 67, end: 68 });
+
+/** The chapter's exercise ~∀b:∃a:Sa=b ("not every number is a successor"), six lines from axiom 1 (ep08d12). */
+export const NOT_ALL_SUCC = Object.freeze([
+  { f: AXIOMS[0], by: 'axiom' },
+  { f: '~∃a:Sa=0', by: 'interchange', from: [1] },
+  { f: '∃b:~∃a:Sa=b', by: 'existence', from: [2], term: '0' },
+  { f: '~~∃b:~∃a:Sa=b', by: 'double tilde', from: [3] },
+  { f: '~∀b:~~∃a:Sa=b', by: 'interchange', from: [4] },
+  { f: '~∀b:∃a:Sa=b', by: 'double tilde', from: [5] },
+].map(Object.freeze));
+/** Peano's fourth postulate, different numbers have different successors, derived with drop S and the contrapositive. */
+export const PEANO4 = Object.freeze([
+  { by: 'push' },
+  { f: 'Sa=Sa′', by: 'premise' },
+  { f: 'a=a′', by: 'drop S', from: [2] },
+  { by: 'pop' },
+  { f: '<Sa=Sa′⊃a=a′>', by: 'fantasy' },
+  { f: '<~a=a′⊃~Sa=Sa′>', by: 'contrapositive', from: [5] },
+  { f: '∀a′:<~a=a′⊃~Sa=Sa′>', by: 'generalization', from: [6] },
+  { f: '∀a:∀a′:<~a=a′⊃~Sa=Sa′>', by: 'generalization', from: [7] },
+].map(Object.freeze));
+/** Which lines stand outside every fantasy (the ones a theorem-by-theorem argument may read as claims). */
+export function topLevel(lines) {
+  let depth = 0; return lines.map((l) => { if (l.by === 'push') { depth += 1; return false; } if (l.by === 'pop') { depth -= 1; return false; } return depth === 0; });
+}

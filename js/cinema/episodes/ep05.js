@@ -17,4 +17,5 @@ export const DEEPER = Object.freeze([
   Object.freeze({ id: 'ep05d8', title: 'Ferns, marriages and chaos', scene: 'diagramG', blurb: 'Diagram G grows leaf by leaf, H nests one deeper, Q looks back by its own values, and snowballs decide a set.', load: () => import('./ep05-d8.js') }),
   Object.freeze({ id: 'ep05d9', title: 'Loops, procedures and looking ahead', scene: 'qseq', blurb: 'Bounded and free loops, a move tree folded by symmetry, a law that applies to itself, and a program that edits a program.', load: () => import('./ep05-d9.js') }),
   Object.freeze({ id: 'ep05d10', title: 'Where knowledge lives', scene: 'network', blurb: 'Chapter XVIII through networks and threads: data read into action, an axiom that spreads like a scent, chutes that make sentences, goals that backtrack.', load: () => import('./ep05-d10.js') }),
+  Object.freeze({ id: 'ep05d11', title: 'Every level, counted', scene: 'stack', blurb: 'The Labyrinth level by level: a promise turned kidnapper, a stack of places that never empties, a wish that flips, and the groove from inside.', load: () => import('./ep05-d11.js') }),
 ]);

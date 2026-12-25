@@ -8,6 +8,7 @@
  * Whiteley's sentence is checked in every world, and Loocus's new word flakes off. Every count is computed
  * (js/core/geb/incompleteness-cinema.js); the dragon is our own drawing, not Escher's print.
  */
+import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { pressRun, ladderName, systemName, ladderSentence, sentenceOf, OMEGA_SYSTEM, isOmegaAxiom, nat, wPow, OMEGA, ONE, cmpOrd, ordName, tower, atTen,
   whiteleyWorlds, godelWorlds, facesSeen, dragonCurve, foldLift, photograph, depthOf } from '../../core/geb/incompleteness-cinema.js';
@@ -44,6 +45,9 @@ const SPIKES = (pts) => { const out = []; for (let i = 3; i < pts.length - 3; i 
 const roundAt = (local) => ROUNDS.findIndex((r, i) => local < (ROUNDS[i + 1]?.cut ?? Infinity));
 const photosAt = (local) => ROUNDS.filter((r) => local >= r.flash).length;
 const liftAt = (local) => { const r = ROUNDS[Math.max(0, roundAt(local))]; return local >= r.flash ? 0 : up(local, ...r.fold); };
+let flat = null;
+/** The depth of the photographed, fully folded dragon: a constant, so it is computed once rather than every frame. */
+const flatDepth = () => { flat ??= depthOf(photograph(foldLift(CURVE, 1))); return flat; };
 const frame = (k) => { const w = 2.55 + 0.16 * k; const h = 1.72 + 0.16 * k; return [[-w, -h + 0.25, 0.05], [w, -h + 0.25, 0.05], [w, h + 0.25, 0.05], [-w, h + 0.25, 0.05], [-w, -h + 0.25, 0.05]]; };
 
 // ---- the stair of names ---------------------------------------------------------------------------------------------
@@ -181,7 +185,7 @@ const SETS = {
     labels: (local, end) => {
       const photos = photosAt(local);
       return [
-        { id: 'depth', text: `depth after photograph ${photos || 1}: ${depthOf(photograph(foldLift(CURVE, 1)))}`, at: [0, -1.85, 0.4], tone: 'gold', size: 'xs', alpha: up(local, 16.2, 16.8) * end(0) },
+        { id: 'depth', text: `depth after photograph ${photos || 1}: ${flatDepth()}`, at: [0, -1.85, 0.4], tone: 'gold', size: 'xs', alpha: up(local, 16.2, 16.8) * end(0) },
         { id: 'sys', text: photos ? `${systemName(photos)}: new sentence ${ladderName(photos)}` : 'TNT', at: [0, 2.35, 0.3], tone: 'light', size: 'xs', alpha: end(1.0) * (1 - up(local, 31.0, 31.6)) },
         { id: 'out', text: 'we see from outside; the dragon cannot', at: [0, 2.35, 0.3], tone: 'dim', size: 'xs', alpha: up(local, 31.8, 32.4) * end(0) },
       ];
@@ -334,4 +338,12 @@ export const CAST = Object.freeze([
     'paint flakes by weather; the renaming fails because it was asserted, not shown'),
 ]);
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  chain: "our toy press: MIU by fair turns",
+  dragon: "our paper dragon, not Escher's",
+  mirrors: { text: "our toy worlds", up: 0.86 },
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

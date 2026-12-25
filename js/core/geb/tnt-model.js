@@ -45,3 +45,35 @@ export function axiomsHold(domain = DOMAIN()) {
   }
   return { ok: true, cases };
 }
+
+/**
+ * Truth of a TNT formula in this model (ep08d4, the soundness scene): terms are worked out with S, plus and times above,
+ * and every quantifier ranges over the given finite domain (DOMAIN(k): 0..k, α, β). An open formula is true when it is
+ * true under every assignment of its free variables in the domain.
+ *   valueIn(term node, env) · trueIn(formula, domain) -> boolean · holdsIn(node, env, domain)
+ */
+export function valueIn(t, env) {
+  switch (t.t) {
+    case 'zero': return 0;
+    case 'S': return S(valueIn(t.a, env));
+    case 'var': if (!(t.name in env)) throw new RangeError(`${t.name} has no value`); return env[t.name];
+    case '+': return plus(valueIn(t.a, env), valueIn(t.b, env));
+    default: return times(valueIn(t.a, env), valueIn(t.b, env));
+  }
+}
+export function holdsIn(x, env, domain) {
+  switch (x.f) {
+    case 'eq': return valueIn(x.a, env) === valueIn(x.b, env);
+    case 'not': return !holdsIn(x.a, env, domain);
+    case 'and': return holdsIn(x.a, env, domain) && holdsIn(x.b, env, domain);
+    case 'or': return holdsIn(x.a, env, domain) || holdsIn(x.b, env, domain);
+    case 'imp': return !holdsIn(x.a, env, domain) || holdsIn(x.b, env, domain);
+    case 'all': return domain.every((d) => holdsIn(x.a, { ...env, [x.v]: d }, domain));
+    default: return domain.some((d) => holdsIn(x.a, { ...env, [x.v]: d }, domain));
+  }
+}
+/** True in the model: under every assignment of the free variables (listed) to elements of the domain. */
+export function trueIn(node, free, domain) {
+  const go = (k, env) => (k === free.length ? holdsIn(node, env, domain) : domain.every((d) => go(k + 1, { ...env, [free[k]]: d })));
+  return go(0, {});
+}

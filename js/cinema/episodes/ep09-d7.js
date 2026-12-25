@@ -12,6 +12,7 @@
  *                that a dream is impossible: zero hits in any number of trials still allows it.
  * The machines, the net and the delta are our own models, computed.
  */
+import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
 
@@ -312,4 +313,12 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9. Captions are original; the two machines, the dump and its upward reading, the ten-symbol net and the delta of resistances are our own models, computed.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { clocks: clocksSet, neuroneater: eaterSet, delta: deltaSet, 'open-sea': seaSet }, credit: CREDIT, index: INDEX, glyph, n });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { clocks: clocksSet, neuroneater: eaterSet, delta: deltaSet, 'open-sea': seaSet }, credit: CREDIT, index: INDEX, glyph, n });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  clocks: "our two toy machines and their dump",
+  neuroneater: "our toy net of ten symbols",
+  delta: "our toy delta of resistances",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

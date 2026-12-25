@@ -62,6 +62,7 @@ function boxes(l) {
 }
 const boxLabels = (l, end) => [
   ...BOXX.map((x, k) => lab(`st${k}`, `steps ${sgn(stretches(3)[k])}`, [x, 0.1, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 10.8 + k * 5.2, 33.4) })),
+  lab('misprint', `the text once calls this third player\nB-1 again: a misprint;\nthe button pressed was ${PLAYERS[2].id}`, [0, 3.1, 0.3], { tone: 'ember', alpha: win(l, 21.6, 26.0) }),
   lab('shape', 'one shape each time: down, up, down; the middle step about three times the others', [0, 3.1, 0.3], { tone: 'gold', alpha: win(l, 26.8, 30.6) }),
   lab('brk', 'is the song in the card or the box? the dialogue leaves it open', [0, -2.3, 0.3], { tone: 'dim', alpha: end(31.2) }),
 ];

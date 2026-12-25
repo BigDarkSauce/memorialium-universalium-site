@@ -7,6 +7,7 @@
  * recognise by rule); its hammer splits its own beam, and a small lump glows past a critical size. All counts are computed
  * (js/core/geb/incompleteness-cinema.js); the Presburger check is the one episode 13's ninth dive uses.
  */
+import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { ladderName, ladderSentence, sentenceOf, OMEGA_SYSTEM, isOmegaAxiom, instanceText, instanceNumber, diagonalDigits, differsFromAll, millTable } from '../../core/geb/incompleteness-cinema.js';
 import { ADDITION, byRule, bySearch } from './ep13-d9.js';
@@ -254,4 +255,11 @@ export const CAST = Object.freeze([
     'a key is cut for one lock; Presburger\'s rule decides every sentence of its smaller language'),
 ]);
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+
+// Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
+export const MODELS = Object.freeze({
+  mould: "our two-symbol code: G = 7, ′ = 1",
+  tray: "our rows after π, e, √2, γ: made up",
+});
+export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

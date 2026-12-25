@@ -12,10 +12,10 @@
  *   keys      the jukebox trigger (3 symbols against a stored song), the mirror key (reversal restores the program, 20
  *             programs), the Channel translation (the described sentence differs from itself letter by letter).
  */
-import { eniuq, runEniuq, runAsterisk, diffCount, godelDigits, numeralSymbols } from '../../core/geb/replication-cinema.js';
+import { eniuq, runEniuq, runAsterisk, diffCount, godelDigits, numeralSymbols, resolveSteps, PY_QUINE, runPy } from '../../core/geb/replication-cinema.js';
 import { quote } from '../../core/geb/quine.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
-import { plate, fadeIn, ease } from './ep14-parts.js';
+import { plate, fadeIn, ease, retimed, retimeShots, between, spaced } from './ep14-parts.js';
 import { sway } from '../../core/cinema/bodies.js';
 
 export const ANCHORS = Object.freeze({
@@ -62,6 +62,9 @@ const E = 'yields a falsehood when preceded by its translation';
 const CHANNEL = `${quote(F)} ${E}`; const DESCRIBED = `${quote(E)} ${F}`;
 const CH_DIFF = diffCount(CHANNEL, DESCRIBED);
 const SONG = 'Put one more coin in, friend, and play 11-U again';
+/** Our toy resolver's steps for each sentence (null: no pointer, reached by description). */
+const RES = SENTENCES.map((x) => resolveSteps(x.text, SENTENCES));
+const PY_VARIANTS = Array.from({ length: 20 }, (_, k) => `s='s=%r;print(s%%s)#${k}';print(s%s)#${k}`);
 
 // ---- scene 1: the iceberg ------------------------------------------------------------------------------------------------
 const icebergSet = {
@@ -197,63 +200,141 @@ const keysSet = {
   },
 };
 
-const SETS = { iceberg: icebergSet, lanterns: lanternSet, scale: scaleSet, keys: keysSet };
+const ICE_K = [[0, 0], [12.4, 12], [27, 17.2], [39.4, 22.8], [41.8, 27.6], [49.6, 33]];
+const LAN_K = [[0, 0], [12, 10.4], [26.4, 14.4], [36.6, 22.6], [51.8, 31]];
+const SCALE_K = [[0, 0], [2.6, 4.6], [12.4, 8.2], [22.4, 11.8], [25, 15.4], [27.6, 19], [44.6, 30]];
+const KEYS_K = [[0, 0], [12.2, 10.8], [27, 21.6], [39, 27.4], [47, 33]];
+const iceExtra = (local) => [
+  { id: 'res', text: `our toy resolver: ${RES[0].steps} steps for the first sentence (${RES.filter(Boolean).length} of 5 resolve; the fifth has no pointer)`, at: [-0.9, 2.85, 0.3], tone: 'light', alpha: between(local, 17.6, 26.6) },
+  { id: 'map', text: 'a same-size map cannot hold itself; a shrunken one can: shrinking is describing', at: [0, 2.6, 0.3], tone: 'light', alpha: between(local, 31.0, 39.0) },
+  { id: 'qs', text: 'the quine: instructions ("precede by its quote") plus a template; the reader still knows quoting', at: [0, 2.6, 0.3], tone: 'gold', alpha: between(local, 43.0, 49.6) },
+];
+const lanExtra = (local) => [
+  { id: 'dbl', text: `ENIUQ on DOUBLE-BUBBLE prints ${eniuq('DOUBLE-BUBBLE')}`, at: [0, -1.6, 0.4], tone: 'gold', size: 'md', alpha: between(local, 4.6, 11.6) },
+  { id: 'cost', text: `full: ${PROGRAM.length} characters, the definition twice · short: ${SHORT.length} + ${DEF.length} held by the language`, at: [0, 2.75, 0.3], tone: 'gold', alpha: between(local, 41.0, 46.4) },
+  { id: 'py', text: `a real Python quine, run by Python's rules: ${diffCount(runPy(PY_QUINE), PY_QUINE)} differences`, at: [0, 2.75, 0.3], tone: 'gold', alpha: between(local, 46.8, 52) },
+];
+const scaleExtra = (local) => [
+  { id: 'kol', text: 'measure: what a minimal processor must already know (an outside idea: conditional Kolmogorov complexity)', at: [0, 2.45, 0.3], tone: 'dim', alpha: between(local, 37.0, 44.6) },
+];
+const keysExtra = (local) => [
+  { id: 'crab', text: `a crab ENIUQ prints its ${PROGRAM.length} characters backwards; reversed again, ${diffCount(reverse(reverse(PROGRAM)), PROGRAM)} differ`, at: [0, 2.75, 0.3], tone: 'gold', alpha: between(local, 24.4, 26.8) },
+];
+const LAN = retimed(lanternSet, LAN_K, lanExtra);
+const lanterns = { layout: (local) => [...LAN.layout(local), ...plate('py', PY_QUINE, [0, -1.95, 0.3], { height: 0.24, pad: 0.14, slab: 'stone', from: 2, grains: false, alpha: between(local, 46.8, 52) })], labels: LAN.labels };
+const SETS = { iceberg: retimed(icebergSet, ICE_K, iceExtra), lanterns, scale: retimed(scaleSet, SCALE_K, scaleExtra), keys: retimed(keysSet, KEYS_K, keysExtra) };
 
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
+const B = (says) => spaced(0.4, 2.45, says);
 export const PLAY = Object.freeze({
   id: 'ep14d5',
   title: 'Sentences, programs and keys that copy',
   scenes: [
     {
-      id: 'iceberg', dur: 33, title: 'An iceberg of reference',
-      beats: [
-        { at: 0.4, say: 'Some sentences point at themselves with two words: this sentence.' },
-        { at: 5.4, say: 'Above the water, the words. Below, a reader\'s skill at resolving pointers.' },
-        { at: 12.2, say: 'Four lean on "this sentence"; the fifth reaches itself by description.' },
-        { at: 17.4, say: 'Quoting a sentence inside itself fails: the quote is always longer.' },
-        { at: 22.6, say: 'Nor can G hold its own numeral: that has astronomically many symbols.' },
-        { at: 27.4, say: 'The quine describes instead of quoting: most of it floats above water.' },
-      ],
-      camera: [VIEW(0, [0.4, 1.6, 10.6], [0, 0.0, 0], 9.6), VIEW(10, [0.6, 0.4, 10.2], [0, -0.4, 0], 9.6), VIEW(12, [0.2, 0.8, 10.6], [0.4, 0.6, 0], 10), VIEW(33, [0, 0.8, 10.4], [0, 0.4, 0], 9.6)],
-      shots: [{ at: 0.4, dur: 3.4, lift: 1.0, stagger: 0.6 }, { at: 12.0, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 17.2, dur: 2.0, lift: 0.5, stagger: 0.4 }],
+      id: 'iceberg', dur: 49.6, title: 'An iceberg of reference',
+      beats: B([
+        'Some sentences point at themselves with two words: this sentence.',
+        'Above water, the words; below, the reader\'s work of seeing the loop.',
+        'The more explicit a self-reference, the more machinery shows above water.',
+        'No sentence wears all its meaning on its surface: here it is implicit.',
+        'Ask a child which sentence is meant: the loop lives in the reader.',
+        'Five samples of our own. Four lean on the pointer this sentence.',
+        'The fifth reaches itself by describing the scene of writing and reading.',
+        'To follow the pointer one must handle language about language.',
+        'And find a demonstrative\'s referent: a skill built slowly in childhood.',
+        'True, false, true, paradox: one mechanism, different predicates.',
+        'A toy parser\'s steps are few, but rest on all of English.',
+        'So no natural self-reference is fully explicit, only more or less exposed.',
+        'Why not quote a sentence inside itself, and avoid the pointer?',
+        'The quoted part is a different, shorter sentence: the frame never closes.',
+        'Containing its own quotation, a sentence would be longer than itself.',
+        'Only an infinite tower of quotations escapes, and no one can write it.',
+        'So G cannot hold its own numeral: astronomically longer than G.',
+        'Describe instead: sub and arithmoquining name the number in few symbols.',
+        'The quine describes too: instructions plus template, a floating cake of soap.',
+        'Less hidden work, not none: the reader must still know quoting.',
+      ]),
+      camera: [VIEW(0, [0.4, 1.6, 10.6], [0, 0.0, 0], 9.6), VIEW(11, [0.6, 0.4, 10.2], [0, -0.4, 0], 9.6), VIEW(13, [0.2, 0.8, 10.6], [0.4, 0.6, 0], 10), VIEW(49.6, [0, 0.8, 10.4], [0, 0.4, 0], 9.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.4, lift: 1.0, stagger: 0.6 }, { at: 12.0, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 17.2, dur: 2.0, lift: 0.5, stagger: 0.4 }], ICE_K),
     },
     {
-      id: 'lanterns', dur: 31, title: 'A program that prints itself',
-      beats: [
-        { at: 0.4, say: 'A program that prints itself: ENIUQ, quining backwards.' },
-        { at: 5.4, say: 'It prints its template bare, then in brackets and quotes, then a period.' },
-        { at: 10.4, say: 'The flame runs the bare lines; the quoted copy behind glass is never run.' },
-        { at: 15.6, say: 'Out comes the program, character for character: zero differences.' },
-        { at: 20.6, say: 'Used where bare, mentioned where quoted: one string, both program and data.' },
-        { at: 25.4, say: 'Build ENIUQ into the language and the program shrinks.' },
-      ],
-      camera: [VIEW(2, [0, 0.6, 10.2], [0, 0.3, 0], 9.0), VIEW(18, [0.6, 0.4, 9.8], [0, 0.2, 0], 9.0), VIEW(31, [0, 0.8, 10.0], [0, 0.4, 0], 8.6)],
-      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 14.4, dur: 1.4, lift: 0.4, stagger: 0.3 }, { at: 22.6, dur: 2.0, lift: 0.5, stagger: 0.4 }],
+      id: 'lanterns', dur: 52, title: 'A program that prints itself',
+      beats: B([
+        'A program that prints itself: ENIUQ, quine spelled backwards.',
+        'ENIUQ prints its template bare, then in brackets and quotes, then a period.',
+        'Given DOUBLE-BUBBLE it prints DOUBLE-BUBBLE, then the same in brackets and quotes.',
+        'Phrase before its quotation: the reverse of quining, hence the backward name.',
+        'Feed it its own definition and the word ENIUQ, in quotes.',
+        'The flame runs the bare lines; the quoted copy behind glass is never run.',
+        'That the template is a program is an accident: any string would do.',
+        'Unquoted, the string is program; quoted, the same string is data.',
+        'Run the quoted copy instead and nothing is printed: mention is essential.',
+        'This double role is the secret of self-reproducing programs, and of molecules.',
+        'Quoted or not is the text; that quoted means data is the reader\'s convention.',
+        'Out comes the program: the bare part gives the definition, brackets the rest.',
+        'Every bracket, quote and period is there: not one character differs.',
+        'It needs PRINT and names for quote and bracket; without them, no copy.',
+        'It parallels Quine\'s liar: a phrase preceded by its own quotation.',
+        'Build ENIUQ into the language and a tiny program prints itself.',
+        'So quining shrinks when the verb to quine is taken as known.',
+        'The definition moved into the language: written twice before, held once now.',
+        'Self-rep and self-ref: words for anything that copies or names itself.',
+        'Every real quine is a template and an instruction: Kleene\'s recursion theorem.',
+        'A program reading its own file is a photocopier, not a self-rep.',
+      ]),
+      camera: [VIEW(2, [0, 0.6, 10.2], [0, 0.3, 0], 9.0), VIEW(30, [0.6, 0.4, 9.8], [0, 0.2, 0], 9.0), VIEW(52, [0, 0.8, 10.0], [0, 0.4, 0], 8.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 14.4, dur: 1.4, lift: 0.4, stagger: 0.3 }, { at: 22.6, dur: 2.0, lift: 0.5, stagger: 0.4 }], LAN_K),
     },
     {
-      id: 'scale', dur: 30, title: 'How much is in the processor',
-      beats: [
-        { at: 0.4, say: 'How much does the copy carry, and how much the copier? Weigh them.' },
-        { at: 5.6, say: 'A photocopied page: the machine does everything; the page steers nothing.' },
-        { at: 10.8, say: 'One asterisk, under a rule that copies starred programs: still all processor.' },
-        { at: 16.0, say: 'Built-in ENIUQ, the Quine sentence, full ENIUQ: ever more is carried.' },
-        { at: 21.2, say: 'The line between is felt, not measured, like the word I.' },
-      ],
-      camera: [VIEW(2, [0, 0.8, 10.4], [0, 0.4, 0], 9.0), VIEW(30, [0.6, 1.0, 10.0], [0, 0.4, 0], 9.0)],
-      shots: [{ at: 0.4, dur: 3.2, lift: 0.8, stagger: 0.5 }],
+      id: 'scale', dur: 44.6, title: 'How much is in the processor',
+      beats: B([
+        'How much does the copy carry, how much the copier? Weigh them.',
+        'A page on a photocopier: a copy results, yet it is no self-rep.',
+        'The paper is never consulted: the machine copies whatever lies there.',
+        'A self-rep should direct its copying, not merely undergo it.',
+        'A page would steer only if the copier read it as instructions.',
+        'A convention: programs starting with an asterisk are copied before running.',
+        'Then one asterisk is a self-rep: degenerate, arbitrary, like this sentence.',
+        'The copying knowledge sits in the interpreter\'s rule, not in the symbol.',
+        'Less arbitrary yet still tiny? Impossible: the knowledge must live somewhere.',
+        'Built-in ENIUQ, the Quine sentence, full ENIUQ: ever more is carried.',
+        'Unlike the page, ENIUQ is copied because it tells the interpreter what.',
+        'Viruses sit between, directing a host\'s machinery to make their parts.',
+        'Explicitness has degrees; the borderline is felt, not fixed by principle.',
+        'Every program needs some processor: the line is a region, not a point.',
+        'The iceberg\'s scale again; it returns with self-assembling viruses.',
+        'The word I hides its mechanism in the listener\'s language faculty.',
+        'The asterisk hides its mechanism in the interpreter.',
+        'G comes closest to hiding nothing, though a reader must know its code.',
+      ]),
+      camera: [VIEW(2, [0, 0.8, 10.4], [0, 0.4, 0], 9.0), VIEW(44.6, [0.6, 1.0, 10.0], [0, 0.4, 0], 9.0)],
+      shots: retimeShots([{ at: 0.4, dur: 3.2, lift: 0.8, stagger: 0.5 }], SCALE_K),
     },
     {
-      id: 'keys', dur: 33, title: 'What counts as a copy',
-      beats: [
-        { at: 0.4, say: 'A song that asks you to press its own button: 11-U.' },
-        { at: 5.4, say: 'Three symbols trigger it; the song itself sits stored in the jukebox.' },
-        { at: 11.0, say: 'A program that prints itself backwards: reverse the output and it is back.' },
-        { at: 16.4, say: 'Any standard reader accepts a mirror; a secret cipher would not count.' },
-        { at: 21.8, say: 'Translated across the Channel, English quotes come before French words.' },
-        { at: 27.0, say: 'So a copy is what a standard reader would accept as the same.' },
-      ],
-      camera: [VIEW(2, [0, 0.6, 10.2], [0, 0.3, 0], 9.0), VIEW(20, [0.4, 0.6, 10.2], [0, 0.4, 0], 9.2), VIEW(33, [0, 0.8, 10.6], [0, 0.4, 0], 9.6)],
-      shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 10.8, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 21.6, dur: 2.2, lift: 0.5, stagger: 0.4 }],
+      id: 'keys', dur: 47, title: 'What counts as a copy',
+      beats: B([
+        'A song that asks you to press its own button, 11-U, again.',
+        'It plays, someone presses 11-U, it plays again: a cycle.',
+        'At the pressing the information is absent: three symbols only.',
+        'It is stored in the jukebox, an arrow of the diagram, not an oval.',
+        'A trigger, not a copy. Lyrics holding the score would do better.',
+        'A program that prints itself backwards: reverse the output and it is back.',
+        'Same inner message, yet a reader might not recognize it.',
+        'If the decoder counts as information, it is no self-rep.',
+        'But any standard intelligence reads a mirror: that outer message may be ignored.',
+        'A secret cipher would cross the line: its key carries real information.',
+        'Write it on ENIUQ: print the template reversed, then reversed in quotes.',
+        'Quine\'s liar across the Channel: a French phrase after its English translation.',
+        'Carry it out: an English quote, then French words. Not the original.',
+        'Yet as a translation it is the same: an isomorphic copy.',
+        'A program printing itself in another language does the same.',
+        'Backwards is a crab canon; translation, a canon in another key.',
+        'Same characters? Too strict. Same information? Too loose: it admits 11-U.',
+        'Recognizable by a standard reader sorts them as intuition does.',
+        'No program could test it: a copy is, in the end, a judgment.',
+      ]),
+      camera: [VIEW(2, [0, 0.6, 10.2], [0, 0.3, 0], 9.0), VIEW(26, [0.4, 0.6, 10.2], [0, 0.4, 0], 9.2), VIEW(47, [0, 0.8, 10.6], [0, 0.4, 0], 9.6)],
+      shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 10.8, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 21.6, dur: 2.2, lift: 0.5, stagger: 0.4 }], KEYS_K),
     },
   ],
 });
@@ -274,12 +355,15 @@ export const PROOFS = Object.freeze({
     let cases = 0;
     for (let n = 1; n <= 40; n += 1) { cases += 1; const s = 'x'.repeat(n); if (!(quote(s).length > n)) return fail(cases, `n ${n}`); }
     for (let k = 1; k <= 20; k += 1) { cases += 1; if (!(numeralSymbols(k) > BigInt(k) && godelDigits(k) === 3 * k)) return fail(cases, `k ${k}`); }
+    for (const [k, r] of RES.entries()) { cases += 1; if ((r === null) !== (k === 4) || (r && r.steps !== r.scanned + 5 + 2)) return fail(cases, `resolver ${k}`); }
     return words(SENTENCES[0].text) === 6 ? { ok: true, cases } : fail(cases, 'six words');
   }),
-  'replication.eniuq': P('the ENIUQ program prints itself with zero differences, as do twenty more of the same shape; a program whose quoted part is not its own definition does not', () => {
+  'replication.eniuq': P('the ENIUQ program prints itself with zero differences, as do twenty more of the same shape; a program whose quoted part is not its own definition does not; and a real Python quine with twenty commented variants prints itself under Python\'s %r and %% rules', () => {
     let cases = 1; if (runEniuq(PROGRAM, DEF) !== PROGRAM) return fail(cases, 'the film\'s program');
     for (const t of TEMPLATES) { cases += 1; const p = eniuq(t); if (runEniuq(p, t) !== p || diffCount(runEniuq(p, t), p) !== 0) return fail(cases, t); }
     for (const t of TEMPLATES) { cases += 1; const p = `${t} ['${t}X'].`; if (runEniuq(p, t) === p) return fail(cases, 'a non-quine copied itself'); }
+    cases += 1; if (runPy(PY_QUINE) !== PY_QUINE) return fail(cases, 'the Python quine');
+    for (const p of PY_VARIANTS) { cases += 1; if (runPy(p) !== p || runPy(p.replace(/#\d+$/, '')) === p.replace(/#\d+$/, '')) return fail(cases, p); }
     return { ok: true, cases };
   }),
   'replication.asterisk': P('under the asterisk convention all twenty starred programs print themselves and twenty unstarred ones print nothing; the balance\'s cases are ordered from all-processor to most-carried', () => {
