@@ -1,0 +1,677 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d23",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "abacfe14e6015827",
+    "unit": "G. B. Gray, A Critical and Exegetical Commentary on the Book of Isaiah, I-XXVII (ICC), vol. 1: the note on Isaiah 7:14 and the history of its interpretation, printed pages 122-136 (PDF pages 242-256), with the preface (PDF pages 22-26)",
+    "url": "https://archive.org/download/criticalexegetic01grayuoft/criticalexegetic01grayuoft.pdf",
+    "licence": "Public domain: possible-copyright-status \"NOT_IN_COPYRIGHT\" (Internet Archive item criticalexegetic01grayuoft); published 1912, the author died in 1922",
+    "publisher": "New York: Charles Scribner's Sons; Edinburgh: T. & T. Clark (1912); scan by the Internet Archive from the University of Toronto Robarts Library",
+    "path": "examples/protos/d23/original.pdf"
+  },
+  "attribution": {
+    "en": "George Buchanan Gray, A Critical and Exegetical Commentary on the Book of Isaiah, I-XXVII, International Critical Commentary, New York and Edinburgh, 1912; scanned by the Internet Archive from the University of Toronto. Public domain. Adapted: passages selected and arranged into a lesson; dates the book does not print are marked as inferred. The verdicts are Gray's, dated as his; the lesson takes no side in a question of faith.",
+    "ru": "George Buchanan Gray, A Critical and Exegetical Commentary on the Book of Isaiah, I-XXVII, International Critical Commentary, Нью-Йорк и Эдинбург, 1912; скан Internet Archive из Университета Торонто. Общественное достояние. Адаптировано: фрагменты отобраны и выстроены в урок; даты, которых нет в книге, помечены как выведенные. Оценки принадлежат Грею и датированы как его; урок не встаёт ни на чью сторону в вопросе веры."
+  },
+  "pattern": {
+    "id": "B1"
+  },
+  "model": {
+    "format": "mu-chron/1",
+    "span": {
+      "from": 1770,
+      "to": 1915
+    },
+    "actors": [
+      {
+        "id": "a.isenbiehl",
+        "name": {
+          "en": "Isenbiehl",
+          "ru": "Изенбиль"
+        },
+        "claim": "c.isenbiehl"
+      },
+      {
+        "id": "a.gray",
+        "name": {
+          "en": "Gray",
+          "ru": "Грей"
+        },
+        "claim": "c.gray-date"
+      }
+    ],
+    "events": [
+      {
+        "id": "e.isenbiehl",
+        "label": {
+          "en": "Isenbiehl",
+          "ru": "Изенбиль"
+        },
+        "when": {
+          "from": "1778",
+          "basis": "stated"
+        },
+        "claim": "c.isenbiehl",
+        "actors": [
+          "a.isenbiehl"
+        ]
+      },
+      {
+        "id": "e.wane",
+        "label": {
+          "en": "the decline",
+          "ru": "спад прочтения"
+        },
+        "when": {
+          "from": "1778",
+          "to": "1910",
+          "basis": "inference"
+        },
+        "claim": "c.wane-span"
+      },
+      {
+        "id": "e.rosen",
+        "label": {
+          "en": "Rosenmüller",
+          "ru": "Розенмюллер"
+        },
+        "when": {
+          "from": "1806",
+          "basis": "stated"
+        },
+        "claim": "c.rosen"
+      },
+      {
+        "id": "e.duhm",
+        "label": {
+          "en": "Duhm",
+          "ru": "Духм"
+        },
+        "when": {
+          "from": "1892",
+          "basis": "stated"
+        },
+        "claim": "c.duhm"
+      },
+      {
+        "id": "e.box",
+        "label": {
+          "en": "Box",
+          "ru": "Бокс"
+        },
+        "when": {
+          "from": "1908",
+          "basis": "stated"
+        },
+        "claim": "c.box"
+      },
+      {
+        "id": "e.gray",
+        "label": {
+          "en": "Gray's notes",
+          "ru": "заметки Грея"
+        },
+        "when": {
+          "from": "1910",
+          "to": "1912",
+          "basis": "inference"
+        },
+        "claim": "c.gray-date",
+        "actors": [
+          "a.gray"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "id": "r.wane",
+        "from": "e.isenbiehl",
+        "to": "e.wane",
+        "type": "before",
+        "claim": "c.wane"
+      },
+      {
+        "id": "r.turn",
+        "from": "e.wane",
+        "to": "e.rosen",
+        "type": "before",
+        "claim": "c.turn"
+      },
+      {
+        "id": "r.revive",
+        "from": "e.rosen",
+        "to": "e.box",
+        "type": "before",
+        "claim": "c.revive"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s.gray",
+        "label": {
+          "en": "Gray, commentary",
+          "ru": "Грей, комментарий"
+        },
+        "kind": "secondary",
+        "made": {
+          "from": "1910",
+          "to": "1912",
+          "basis": "inference"
+        },
+        "about": [
+          "e.isenbiehl"
+        ],
+        "claim": "c.gray-date",
+        "attribution": "Gray GB (1912) A Critical and Exegetical Commentary on the Book of Isaiah, I-XXVII"
+      }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.almah",
+        "type": "claim",
+        "name": "Gray: the Hebrew 'almah means a girl or young woman past childhood",
+        "provenance": "SOURCE",
+        "quote": "means a girl, or young woman, above the age of childhood and",
+        "anchor": {
+          "page": 246
+        }
+      },
+      {
+        "id": "c.neither",
+        "type": "claim",
+        "name": "Gray: the word 'almah asserts neither virginity nor its lack",
+        "provenance": "SOURCE",
+        "quote": "it asserts neither virginity nor the lack of it",
+        "anchor": {
+          "page": 246
+        }
+      },
+      {
+        "id": "c.hebrew-virgin",
+        "type": "claim",
+        "name": "Gray: Hebrew has another word for virgin",
+        "provenance": "SOURCE",
+        "quote": "The Hebrew word for virgin is",
+        "anchor": {
+          "page": 247
+        }
+      },
+      {
+        "id": "c.verdict",
+        "type": "claim",
+        "name": "Gray judges the rendering virgin unjustifiable, and says this is now generally admitted",
+        "provenance": "SOURCE",
+        "quote": "but this rendering is unquestionably, and is now gener- ally admitted to be, unjustifiable.",
+        "anchor": {
+          "page": 246
+        }
+      },
+      {
+        "id": "c.jewish",
+        "type": "claim",
+        "name": "Gray: Jewish interpreters have always read a birth in the normal manner",
+        "provenance": "SOURCE",
+        "quote": "Jewish interpreters have throughout insisted that what Isaiah here predicts is a birth due to ordinary human intercourse, and about to take place in the normal manner.",
+        "anchor": {
+          "page": 242
+        }
+      },
+      {
+        "id": "c.matthew",
+        "type": "claim",
+        "name": "Gray: the first clear Messianic reading of the passage is in Matthew",
+        "provenance": "SOURCE",
+        "quote": "The first clear and unmistakable Messianic interpretation of the passage",
+        "anchor": {
+          "page": 254
+        }
+      },
+      {
+        "id": "c.upbraided",
+        "type": "claim",
+        "name": "Gray: Aquila, Symmachus and Theodotion were upbraided by Christian scholars for their rendering",
+        "provenance": "SOURCE",
+        "quote": "for which these translators were very naturally, though most unjustifiably, upbraided by Christian scholars",
+        "anchor": {
+          "page": 254
+        }
+      },
+      {
+        "id": "c.opposed",
+        "type": "claim",
+        "name": "Gray: for centuries Christians affirmed and Jews denied a virgin birth in the verse",
+        "provenance": "SOURCE",
+        "quote": "Christians affirmed and Jews denied that Isaiah spoke of the birth of the Messiah from a virgin mother",
+        "anchor": {
+          "page": 254
+        }
+      },
+      {
+        "id": "c.isen-arg",
+        "type": "claim",
+        "name": "Isenbiehl argued that the prophecy concerned Isaiah's own time",
+        "provenance": "SOURCE",
+        "quote": "in which he argued at length that the prophecy related to the time of Isaiah",
+        "anchor": {
+          "page": 255
+        }
+      },
+      {
+        "id": "c.isenbiehl",
+        "type": "claim",
+        "name": "the Catholic Isenbiehl published his monograph in 1778",
+        "provenance": "SOURCE",
+        "quote": "The Catholic J. L. Isenbiehl in 1778 published a monograph",
+        "anchor": {
+          "page": 255
+        }
+      },
+      {
+        "id": "c.penalty",
+        "type": "claim",
+        "name": "Isenbiehl was punished for it",
+        "provenance": "SOURCE",
+        "quote": "Isenbiehl suffered heavy pains and penalties for his temerity",
+        "anchor": {
+          "page": 255
+        }
+      },
+      {
+        "id": "c.wane",
+        "type": "claim",
+        "name": "from then on an exclusively Messianic reading became less frequent",
+        "provenance": "SOURCE",
+        "quote": "but from this time onward an exclusive Messianic interpretation became increasingly less frequent",
+        "anchor": {
+          "page": 255
+        }
+      },
+      {
+        "id": "c.turn",
+        "type": "claim",
+        "name": "Christian scholars had begun in numbers to accept the Jewish reading when Rosenmüller gave the Messianic reading a new turn",
+        "provenance": "SOURCE",
+        "quote": "But no sooner had Christian scholars begun in numbers to accept the fundamentally more defensible interpretation of the Jews",
+        "anchor": {
+          "page": 255
+        }
+      },
+      {
+        "id": "c.rosen",
+        "type": "claim",
+        "name": "in 1806 Rosenmüller argued that Isaiah meant the virgin birth of the Messiah",
+        "provenance": "SOURCE",
+        "quote": "Lit. 1806, and in the 2nd edit, of his Scholia, argued that Isaiah did definitely intend to speak of the virgin-birth of the Messiah",
+        "anchor": {
+          "page": 255
+        }
+      },
+      {
+        "id": "c.myths",
+        "type": "claim",
+        "name": "Rosenmüller appealed to ancient myths of men born of virgins",
+        "provenance": "SOURCE",
+        "quote": "appealed to numerous ancient myths which speak of great men born of virgins",
+        "anchor": {
+          "page": 255
+        }
+      },
+      {
+        "id": "c.wane-span",
+        "type": "claim",
+        "name": "the exclusive Messianic reading grew less frequent from Isenbiehl's monograph of 1778 on; Gray names no end, so the decline runs at least to his own writing (from 1910), and Rosenmüller's new turn of 1806 falls within it",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.isenbiehl",
+          "c.wane",
+          "c.turn",
+          "c.rosen",
+          "c.gray-date"
+        ]
+      },
+      {
+        "id": "c.revive",
+        "type": "claim",
+        "name": "Rosenmüller anticipated a theory recently defended by several scholars",
+        "provenance": "SOURCE",
+        "quote": "substantially anticipating an exegetical theory which has recently been expounded and defended by a",
+        "anchor": {
+          "page": 255
+        }
+      },
+      {
+        "id": "c.duhm",
+        "type": "claim",
+        "name": "every student of Isaiah since 1892 owes much to Bernhard Duhm's commentary",
+        "provenance": "SOURCE",
+        "quote": "Like all who have devoted themselves to the study of Isaiah since 1892, I am profoundly indebted to the Commentary of Bernhard Duhm",
+        "anchor": {
+          "page": 22
+        }
+      },
+      {
+        "id": "c.du-list",
+        "type": "claim",
+        "name": "Gray lists Du. among earlier advocates of reading the article as indefinite: a damsel, or damsels",
+        "provenance": "SOURCE",
+        "quote": "among earlier advocates of this view are J. D. Mich., Eich., Kuen., Du., W. R. Smith, Budde,",
+        "anchor": {
+          "page": 245
+        }
+      },
+      {
+        "id": "c.box",
+        "type": "claim",
+        "name": "Box's translation of Isaiah in poetical form appeared in 1908",
+        "provenance": "SOURCE",
+        "quote": "the translations in poetical form by Box (1908)",
+        "anchor": {
+          "page": 23
+        }
+      },
+      {
+        "id": "c.driver1910",
+        "type": "claim",
+        "name": "Gray's preface cites an article of January 1910",
+        "provenance": "SOURCE",
+        "quote": "S. R. Driver, Expositor, Jan. 1910, p. 23.",
+        "anchor": {
+          "page": 26
+        }
+      },
+      {
+        "id": "c.gray-date",
+        "type": "claim",
+        "name": "Gray wrote after the works of 1908 and January 1910 that his preface cites; the scanned volume's record dates it 1912, a year the text read here does not print, so his commentary is dated 1910 to 1912 by inference",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.box",
+          "c.driver1910"
+        ]
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n7"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.neither",
+        "needs": [],
+        "shows": {
+          "events": [
+            "e.gray"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.isen-arg",
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "events": [
+            "e.isenbiehl",
+            "e.gray"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "place",
+          "event": "e.isenbiehl"
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "reveal",
+        "type": "evidence",
+        "claim": "c.isenbiehl",
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "events": [
+            "e.wane"
+          ],
+          "relations": [
+            "r.wane"
+          ]
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.rosen",
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "events": [
+            "e.rosen"
+          ],
+          "relations": [
+            "r.turn"
+          ]
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.duhm",
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "events": [
+            "e.duhm"
+          ]
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.box",
+        "needs": [
+          "n5"
+        ],
+        "shows": {
+          "events": [
+            "e.box"
+          ],
+          "relations": [
+            "r.revive"
+          ]
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "recap",
+        "type": "outcome",
+        "claim": "c.verdict",
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "events": [
+            "e.gray"
+          ]
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "rebuild",
+        "type": "outcome",
+        "claim": "c.wane",
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "events": [
+            "e.gray"
+          ]
+        },
+        "act": {
+          "type": "rebuild",
+          "form": "order",
+          "events": [
+            "e.isenbiehl",
+            "e.rosen",
+            "e.duhm",
+            "e.box",
+            "e.gray"
+          ]
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "transfer",
+        "type": "principle",
+        "claim": "c.gray-date",
+        "needs": [
+          "n8"
+        ],
+        "shows": {
+          "sources": [
+            "s.gray"
+          ],
+          "events": [
+            "e.gray"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "source",
+          "source": "s.gray",
+          "choices": [
+            "o.later",
+            "o.names",
+            "o.expert"
+          ],
+          "options": [
+            {
+              "id": "o.later",
+              "kind": "secondary"
+            },
+            {
+              "id": "o.names",
+              "kind": "primary"
+            },
+            {
+              "id": "o.expert",
+              "kind": "primary"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "strings": {
+    "en": {
+      "title": "Young woman, or virgin?",
+      "q1.label": "Who read 'almah as virgin?",
+      "q1.hook": "Young woman, or virgin?",
+      "q1.hookBody": "Isaiah 7:14 says 'almah; the older Greek version and older English Bibles say virgin, later Greek versions young woman. Who read it which way, and when?",
+      "n1.title": "What 'almah means",
+      "n1.body": "Gray: Hebrew 'almah means a young woman; \"it asserts neither virginity nor the lack of it\". The older Greek says virgin; Aquila, Symmachus, Theodotion say young woman.",
+      "n2.title": "Matthew, then a dissent",
+      "n2.body": "Gray: from Matthew, Christians mostly affirmed, Jews denied, that Isaiah foretold a virgin birth, into the 1700s; Grotius dissented. Catholic Isenbiehl: Isaiah's own time. When?",
+      "n2.ask": "Guess the year, in digits",
+      "n3.title": "Punished; then a decline",
+      "n3.body": "Isenbiehl published in 1778 and \"suffered heavy pains and penalties\". Yet from then on, Gray says, an exclusive Messianic reading grew \"increasingly less frequent\": no end named.",
+      "n4.title": "Rosenmüller's new turn",
+      "n4.body": "As Christian scholars began accepting the Jewish reading, Rosenmüller gave the Messianic one \"a new turn\": in 1806 he argued Isaiah meant the Messiah's virgin birth, citing myths.",
+      "n5.title": "Duhm's commentary",
+      "n5.body": "Gray: everyone studying Isaiah since 1892 owes much to Bernhard Duhm's commentary. He lists \"Du.\" among those taking the article as \"a damsel\", not \"the damsel\".",
+      "n6.title": "The theory returns, modified",
+      "n6.body": "Gray: Rosenmüller anticipated a theory drawn from myth that Gressmann, Box, Burney and others recently revived \"in a modified form\". Box's Isaiah in poetical form appeared in 1908.",
+      "n7.title": "Gray's verdict",
+      "n7.body": "Read as virgin by: the older Greek, Matthew, most Christians into the 1700s, Rosenmüller. Gray: \"unjustifiable\", now generally admitted; one scholar's view, not the lesson's.",
+      "n8.title": "Put them in order",
+      "n8.body": "The timeline is put away. Order these five readings and books from earliest to latest.",
+      "n9.title": "Primary or secondary?",
+      "n9.body": "The lesson's rule: primary means made within two years of events, or by a participant. Gray names Isenbiehl's monograph. Is his commentary primary for Isenbiehl's argument?",
+      "n9.o.later": "No: written long after",
+      "n9.o.names": "Yes: he names the monograph",
+      "n9.o.expert": "Yes: he taught Hebrew",
+      "act.check": "Check",
+      "act.show": "Show me",
+      "act.right": "Right.",
+      "act.wrong": "Not yet: try again or ask to be shown.",
+      "kind.primary": "primary",
+      "kind.secondary": "secondary",
+      "basis.stated": "date stated in the book",
+      "basis.computed": "date computed from the book",
+      "basis.inference": "date inferred"
+    },
+    "ru": {
+      "title": "Девушка или дева?",
+      "q1.label": "Кто прочёл «алма» как «дева»?",
+      "q1.hook": "Девушка или дева?",
+      "q1.hookBody": "У Исаии 7:14 стоит «алма»; древний греческий перевод и старые английские Библии пишут «дева», поздние греческие — «молодая женщина». Кто и когда читал стих так или иначе?",
+      "n1.title": "Что значит «алма»",
+      "n1.body": "Грей: еврейское «алма» — молодая женщина; слово «не утверждает ни девственности, ни её отсутствия». Древний греческий перевод: «дева»; Акила, Симмах, Феодотион: «молодая женщина».",
+      "n2.title": "Матфей, затем несогласие",
+      "n2.body": "Грей: от Матфея до конца 1700-х христиане в основном утверждали, а иудеи отрицали, что Исаия предрёк девственное рождение; Гроций отступил. Католик Изенбиль относил пророчество к эпохе Исаии. Когда?",
+      "n2.ask": "Угадайте год, цифрами",
+      "n3.title": "Наказан; затем спад",
+      "n3.body": "Изенбиль издал книгу в 1778 году и понёс «тяжкие кары». Но с тех пор, пишет Грей, исключительно мессианское прочтение встречалось «всё реже»; конца спада он не называет.",
+      "n4.title": "Новый поворот Розенмюллера",
+      "n4.body": "Едва христианские учёные начали принимать иудейское прочтение, Розенмюллер дал мессианскому «новый поворот»: в 1806 году доказывал, что Исаия предрёк девственное рождение Мессии, ссылаясь на мифы.",
+      "n5.title": "Комментарий Духма",
+      "n5.body": "Грей: все, кто изучает Исаию с 1892 года, многим обязаны комментарию Бернхарда Духма. «Du.» в его списке читающих артикль как неопределённый: «некая», а не «та самая».",
+      "n6.title": "Теория возвращается изменённой",
+      "n6.body": "Грей: Розенмюллер предвосхитил теорию, опирающуюся на мифы, которую Грессман, Бокс, Бёрни и другие недавно возродили «в изменённом виде». Стихотворный перевод Исаии Бокса вышел в 1908 году.",
+      "n7.title": "Вердикт Грея",
+      "n7.body": "Как «дева» читали: древний греческий перевод, Матфей, большинство христиан до конца 1700-х, Розенмюллер. Грей: такой перевод «неоправдан», это общепризнано; прочтение одного учёного, а не урока.",
+      "n8.title": "Расставьте по порядку",
+      "n8.body": "Линия убрана. Расставьте эти пять прочтений и книг по времени, от раннего к позднему.",
+      "n9.title": "Первичный или вторичный?",
+      "n9.body": "Правило урока: первичный — создан в пределах двух лет после событий или их участником. Грей называет монографию Изенбиля. Первичен ли его комментарий для доводов Изенбиля?",
+      "n9.o.later": "Нет: написан намного позже",
+      "n9.o.names": "Да: он называет монографию",
+      "n9.o.expert": "Да: он преподавал иврит",
+      "act.check": "Проверить",
+      "act.show": "Показать",
+      "act.right": "Верно.",
+      "act.wrong": "Пока нет: попробуйте ещё раз или попросите показать.",
+      "kind.primary": "первичный",
+      "kind.secondary": "вторичный",
+      "basis.stated": "дата указана в книге",
+      "basis.computed": "дата вычислена по книге",
+      "basis.inference": "дата выведена"
+    }
+  }
+}

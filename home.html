@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Start page of the current build: the desktop launcher (tools/launch/Memorialium.cmd) opens this page.
+    It lists the 25 domain lessons of Phase 4 and the rebuild slices; the legacy hall stays at index.html.
+    The policy is s3.html's: nothing inline runs, no eval, no style attributes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/start.css">
+</head>
+<body class="start">
+  <header class="start__top">
+    <h1 class="start__title">Memorialium Universalium</h1>
+    <p class="start__note">Current build</p>
+  </header>
+  <main class="start__main">
+    <section class="start__group" aria-labelledby="g-geb">
+      <h2 id="g-geb">Gödel, Escher, Bach</h2>
+      <p class="start__lede">An original course on the book's ideas: each lesson opens with a dialogue between Figure and Ground, and every plate is computed.</p>
+      <ol class="start__list">
+        <li><a class="start__item" href="./cinema.html"><span class="start__name">The cinema: a memory palace and episode 1, the MIU game</span><span class="start__meta">new · visual proof</span></a></li>
+      </ol>
+      <ol class="start__list" data-list="geb"></ol>
+    </section>
+    <section class="start__group" aria-labelledby="g-domains">
+      <h2 id="g-domains">Lessons across 25 domains</h2>
+      <p class="start__lede">One lesson per domain, each compiled from a public document. Newest work.</p>
+      <ol class="start__list" data-list="domains"></ol>
+    </section>
+    <section class="start__group" aria-labelledby="g-slices">
+      <h2 id="g-slices">Rebuild slices</h2>
+      <p class="start__lede">The lesson room, the atlas, the capstone, the study session and the 3D views of proteins and molecules.</p>
+      <ol class="start__list" data-list="slices"></ol>
+    </section>
+    <section class="start__group" aria-labelledby="g-set">
+      <h2 id="g-set">Settings</h2>
+      <p class="start__lede">When the pointer is over a step of a lesson's graph:</p>
+      <div class="start__choice" role="group" aria-labelledby="g-set">
+        <button class="start__opt" type="button" data-pointer="lift" aria-pressed="true">Lift it a little</button>
+        <button class="start__opt" type="button" data-pointer="still" aria-pressed="false">Keep it still</button>
+      </div>
+    </section>
+    <section class="start__group" aria-labelledby="g-old">
+      <h2 id="g-old">Earlier design</h2>
+      <p class="start__lede">The library hall, kept until the rebuild replaces it.</p>
+      <ol class="start__list">
+        <li><a class="start__item" href="./index.html#/hub"><span class="start__name">Library hall</span><span class="start__meta">legacy</span></a></li>
+      </ol>
+    </section>
+  </main>
+  <noscript>The lesson list needs JavaScript.</noscript>
+  <script type="module" src="./js/app/start.js"></script>
+</body>
+</html>

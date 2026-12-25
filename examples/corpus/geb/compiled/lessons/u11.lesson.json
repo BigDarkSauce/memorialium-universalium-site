@@ -1,0 +1,783 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u11",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Parallel postulate; Wikipedia: Non-Euclidean geometry; Wikipedia: Consistency; Wikipedia: Completeness (logic); Wikipedia: Spherical trigonometry",
+  "hash": "17c3abbaa8b63054",
+  "unit": "Gödel, Escher, Bach course, lesson 11: consistency, completeness and geometry. Pages: 1 Parallel postulate (revision 1385473735), 2 Non-Euclidean geometry (revision 1360873892), 3 Consistency (revision 1384358085), 4 Completeness (logic) (revision 1387750735)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Parallel_postulate&oldid=1385473735",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u11.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Parallel postulate\" (revision 1385473735), \"Non-Euclidean geometry\" (revision 1360873892), \"Consistency\" (revision 1384358085) and \"Completeness (logic)\" (revision 1387750735), CC BY-SA 4.0. The dialogues, the triangles, the plates and every computed number are the lesson's own, made by js/core/geb. Girard's theorem is quoted from the English Wikipedia article \"Spherical trigonometry\" (revision 1392510009), CC BY-SA 4.0.",
+  "ru": "Цитаты из статей английской Википедии «Parallel postulate» (правка 1385473735), «Non-Euclidean geometry» (правка 1360873892), «Consistency» (правка 1384358085) и «Completeness (logic)» (правка 1387750735), лицензия CC BY-SA 4.0. Диалоги, треугольники, рисунки и все посчитанные числа сделаны уроком (js/core/geb). Теорема Жирара цитируется по статье английской Википедии «Spherical trigonometry» (правка 1392510009), CC BY-SA 4.0."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I drew a triangle on an orange. Its corners look far too wide.",
+       "ru": "Я нарисовала треугольник на апельсине. Углы у него слишком широкие."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "On a ball the straightest road is a great circle, like the equator.",
+       "ru": "На шаре самый прямой путь — большой круг, как экватор."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "So I walk down from the pole, along the equator, and back up again.",
+       "ru": "Значит, я иду вниз от полюса, вдоль экватора и снова вверх."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "And every corner you turn is square. A sheet of paper would never allow it.",
+       "ru": "И каждый твой поворот — прямой угол. Лист бумаги такого не позволил бы."
+      }
+     }
+    ]
+   },
+   {
+    "id": "ask",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Euclid's fifth rule is so long. Surely the other four already imply it?",
+       "ru": "Пятое правило Евклида такое длинное. Разве оно не следует из остальных четырёх?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "People tried to prove that for centuries. Then someone denied it instead, and nothing broke.",
+       "ru": "Это пытались доказать веками. Потом его просто отвергли — и ничего не сломалось."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "So the rule and its opposite both stand on the same four legs?",
+       "ru": "Значит, правило и его отрицание стоят на тех же четырёх ногах?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Both stand, and neither falls. The four alone cannot choose between them.",
+       "ru": "Оба стоят, и ни одно не падает. Четыре правила сами не могут выбрать между ними."
+      }
+     }
+    ]
+   },
+   {
+    "id": "octant",
+    "kind": "geometry",
+    "label": {
+     "en": "The page and the sphere",
+     "ru": "Плоскость и сфера"
+    },
+    "sphere": {
+     "vertices": [
+      [
+       90,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       90
+      ]
+     ],
+     "view": [
+      25,
+      45
+     ],
+     "R": 10
+    },
+    "flat": [
+     50,
+     60,
+     70
+    ]
+   },
+   {
+    "id": "tilt",
+    "kind": "geometry",
+    "label": {
+     "en": "A smaller triangle on the sphere",
+     "ru": "Треугольник поменьше на сфере"
+    },
+    "sphere": {
+     "vertices": [
+      [
+       50,
+       0
+      ],
+      [
+       0,
+       -40
+      ],
+      [
+       0,
+       40
+      ]
+     ],
+     "view": [
+      22,
+      0
+     ],
+     "R": 10
+    }
+   },
+   {
+    "id": "wedge",
+    "kind": "geometry",
+    "label": {
+     "en": "A wedge from the pole, radius 10",
+     "ru": "Клин от полюса, радиус 10"
+    },
+    "sphere": {
+     "vertices": [
+      [
+       90,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       60
+      ]
+     ],
+     "view": [
+      25,
+      30
+     ],
+     "R": 10
+    }
+   },
+   {
+    "id": "trio",
+    "kind": "geometry",
+    "label": {
+     "en": "Three triangles, three geometries",
+     "ru": "Три треугольника, три геометрии"
+    },
+    "trio": [
+     [
+      50,
+      60,
+      55
+     ],
+     [
+      60,
+      60,
+      60
+     ],
+     [
+      80,
+      70,
+      75
+     ]
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.triangle",
+    "type": "claim",
+    "name": "every triangle's angles add to 180°, an equivalent of the parallel postulate",
+    "provenance": "SOURCE",
+    "quote": "The sum of the angles in every triangle is 180° (triangle postulate).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.equiv",
+    "type": "claim",
+    "name": "many statements are equivalent to the parallel postulate",
+    "provenance": "SOURCE",
+    "quote": "Many other statements equivalent to the parallel postulate have been suggested, some of them appearing at first to be unrelated to parallelism, and some seeming so self-evident that they were unconsciously assumed by people who claimed to have proven the parallel postulate from Euclid's other postulates.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.sphere",
+    "type": "claim",
+    "name": "on the sphere, lines are great circles",
+    "provenance": "SOURCE",
+    "quote": "The simplest model for elliptic geometry is a sphere, where lines are \"great circles\" (such as the equator or the meridians on a globe), and points opposite each other are identified (considered to be the same).",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.sums",
+    "type": "claim",
+    "name": "the angle sum is below, at or above 180° by geometry",
+    "provenance": "SOURCE",
+    "quote": "The sum of the measures of the angles of any triangle is less than 180° if the geometry is hyperbolic, equal to 180° if the geometry is Euclidean, and greater than 180° if the geometry is elliptic.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.defect",
+    "type": "claim",
+    "name": "the defect is 180° less the angle sum",
+    "provenance": "SOURCE",
+    "quote": "The defect of a triangle is the numerical value (180° − the sum of the measures of the angles of the triangle).",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.lambert",
+    "type": "claim",
+    "name": "Lambert: the sum grows as the area shrinks",
+    "provenance": "SOURCE",
+    "quote": "He had proved the non-Euclidean result that the sum of the angles in a triangle increases as the area of the triangle decreases, and this led him to speculate on the possibility of a model of the acute case on a sphere of imaginary radius.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.fifth",
+    "type": "claim",
+    "name": "the fifth postulate was long thought provable from the other four",
+    "provenance": "SOURCE",
+    "quote": "For at least a thousand years, geometers were troubled by the disparate complexity of the fifth postulate, and believed it could be proved as a theorem from the other four.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.negate",
+    "type": "claim",
+    "name": "a non-Euclidean geometry replaces the postulate by its negation",
+    "provenance": "SOURCE",
+    "quote": "To obtain a non-Euclidean geometry, the parallel postulate (or its equivalent) must be replaced by its negation.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.equicon",
+    "type": "claim",
+    "name": "hyperbolic geometry is consistent exactly when Euclidean geometry is",
+    "provenance": "SOURCE",
+    "quote": "Euclidean geometry and hyperbolic geometry were equiconsistent so that hyperbolic geometry was logically consistent if and only if Euclidean geometry was.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.beltrami",
+    "type": "claim",
+    "name": "Beltrami showed the independence in 1868",
+    "provenance": "SOURCE",
+    "quote": "The independence of the parallel postulate from Euclid's other axioms was finally demonstrated by Eugenio Beltrami in 1868.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.consistent",
+    "type": "claim",
+    "name": "a consistent theory leads to no contradiction",
+    "provenance": "SOURCE",
+    "quote": "In deductive logic, a consistent theory is one that does not lead to a logical contradiction.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.independent",
+    "type": "claim",
+    "name": "independent: both A and not-A are consistent with T",
+    "provenance": "SOURCE",
+    "quote": "If both A and ¬A are consistent with T, then A is said to be independent of T.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.complete",
+    "type": "claim",
+    "name": "complete: every formula or its negation follows",
+    "provenance": "SOURCE",
+    "quote": "A theory is complete if, for every formula φ in its language, at least one of φ or ¬φ is a logical consequence of the theory.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.girard",
+    "type": "claim",
+    "name": "Girard: a spherical triangle's area is its excess over π radians",
+    "provenance": "SOURCE",
+    "quote": "where E is the amount by which the sum of the angles exceeds π radians, called the spherical excess of the triangle.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.radius",
+    "type": "claim",
+    "name": "on a sphere of radius R the area is the excess times R²",
+    "provenance": "SOURCE",
+    "quote": "On a sphere of radius R both of the above area expressions are multiplied by R2.",
+    "anchor": {
+     "page": 5
+    }
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n7"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m7"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.sphere",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "evidence",
+    "claim": "c.triangle",
+    "also": [
+     "c.equiv"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "octant",
+     "step": 1
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "part",
+    "type": "concept",
+    "claim": "c.sphere",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "octant",
+     "step": 2
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.sums",
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "octant",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "octant",
+     "ask": {
+      "what": "sum"
+     }
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "vary",
+    "type": "evidence",
+    "claim": "c.sums",
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "tilt",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "tilt",
+     "ask": {
+      "what": "sum"
+     },
+     "digits": 1
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.sums",
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "wedge",
+     "step": 4
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "wedge",
+     "ask": {
+      "what": "chain"
+     },
+     "items": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+     ],
+     "values": {
+      "e1": 240,
+      "e2": 60,
+      "e3": 1.05,
+      "e4": 104.72
+     },
+     "labels": {
+      "e1": {
+       "en": "angle sum: 240°",
+       "ru": "сумма углов: 240°"
+      },
+      "e2": {
+       "en": "excess: 60°",
+       "ru": "избыток: 60°"
+      },
+      "e3": {
+       "en": "excess: 1.05 rad",
+       "ru": "избыток: 1,05 рад"
+      },
+      "e4": {
+       "en": "area: 104.72",
+       "ru": "площадь: 104,72"
+      }
+     }
+    },
+    "also": [
+     "c.girard",
+     "c.radius"
+    ]
+   },
+   {
+    "id": "n7",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.lambert",
+    "needs": [
+     "n6"
+    ],
+    "shows": {
+     "plate": "wedge",
+     "step": 4
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.fifth",
+    "needs": [],
+    "shows": {
+     "plate": "ask"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.negate",
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "trio",
+     "step": 1
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "part",
+    "type": "evidence",
+    "claim": "c.sums",
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "trio",
+     "step": 2
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "transfer",
+    "type": "condition",
+    "claim": "c.sums",
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "trio",
+     "step": 2
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "trio",
+     "ask": {
+      "what": "geometry",
+      "triangle": 1
+     },
+     "options": [
+      "g1",
+      "g2",
+      "g3"
+     ],
+     "choices": [
+      "g1",
+      "g2",
+      "g3"
+     ],
+     "values": {
+      "g1": "elliptic",
+      "g2": "euclidean",
+      "g3": "hyperbolic"
+     },
+     "labels": {
+      "g1": {
+       "en": "elliptic",
+       "ru": "эллиптическая"
+      },
+      "g2": {
+       "en": "Euclidean",
+       "ru": "евклидова"
+      },
+      "g3": {
+       "en": "hyperbolic",
+       "ru": "гиперболическая"
+      }
+     }
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.defect",
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "trio",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "trio",
+     "ask": {
+      "what": "defect",
+      "triangle": 1
+     }
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "contrast",
+    "type": "principle",
+    "claim": "c.consistent",
+    "also": [
+     "c.equicon",
+     "c.independent"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "trio",
+     "step": 3
+    }
+   },
+   {
+    "id": "m7",
+    "question": "q2",
+    "kind": "recap",
+    "type": "principle",
+    "claim": "c.complete",
+    "also": [
+     "c.beltrami"
+    ],
+    "needs": [
+     "m6"
+    ],
+    "shows": {
+     "plate": "trio",
+     "step": 3
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Consistency, completeness and geometry",
+   "q1.label": "Angles on a sphere",
+   "q1.hook": "Can angles add past 180°?",
+   "q1.hookBody": "Draw a triangle with great circles on a ball. Its angles add to more than 180°, and the extra grows with the triangle's area.",
+   "q2.label": "Five postulates, one independent",
+   "q2.hook": "Do four postulates settle all?",
+   "q2.hookBody": "Keep Euclid's first four postulates and deny the fifth. The result is a consistent geometry, so the four alone can never settle the fifth.",
+   "n1.title": "A triangle on a ball",
+   "n1.body": "Figure draws on an orange and Ground calls the straightest road on a ball a line. The triangle that results breaks a rule paper keeps.",
+   "n2.title": "Paper adds to 180°",
+   "n2.body": "On the page the three angles of any triangle add to 180°. The source lists this among the statements equivalent to the parallel postulate.",
+   "n3.title": "Great circles for lines",
+   "n3.body": "On a sphere the lines are great circles. The equator and two meridians a quarter turn apart close a triangle with three right angles.",
+   "n4.title": "Add the three angles",
+   "n4.body": "Add the three right angles of the triangle on the sphere, then compare the total with the 180° of the page.",
+   "n4.ask": "The angle sum on the sphere, in degrees",
+   "n5.title": "A smaller triangle",
+   "n5.body": "Shrink the triangle and its angles shrink too. Add the three angles shown, to one decimal: is the sum still above 180°?",
+   "n5.ask": "The angle sum, in degrees, to one decimal",
+   "n6.title": "From angles to area",
+   "n6.body": "Add the angles, take away 180°, turn the excess into radians, multiply by R². Put the wedge's four results in that order.",
+   "n7.title": "Excess grows with area",
+   "n7.body": "On a sphere the excess grows with the area. Lambert proved the mirror image for the acute case: there the sum falls as the area grows.",
+   "m1.title": "Is the fifth needed?",
+   "m1.body": "For centuries geometers believed the fifth postulate could be proved from the other four. Figure hopes so too; Ground has news.",
+   "m2.title": "Deny the fifth postulate",
+   "m2.body": "Keep the other four postulates and replace the parallel postulate by its negation. It can be denied two ways, giving two new geometries.",
+   "m3.title": "Three sums, three geometries",
+   "m3.body": "A triangle's angles add to less than 180° on the hyperbolic plane, exactly 180° in Euclid's plane and more than 180° on the elliptic one.",
+   "m4.title": "Name the first geometry",
+   "m4.body": "The first triangle's angles add to 165°. In which geometry can such a triangle be drawn?",
+   "m5.title": "Find the defect",
+   "m5.body": "The defect is 180° less the angle sum: above zero on the hyperbolic plane, zero on the page, below zero on the sphere.",
+   "m5.ask": "The defect of the first triangle, in degrees",
+   "m6.title": "Consistent, and independent",
+   "m6.body": "A consistent theory leads to no contradiction. Hyperbolic geometry is consistent exactly when Euclid's is: the postulate and its negation both fit the four.",
+   "m7.title": "Four postulates leave gaps",
+   "m7.body": "Complete means settling every sentence. The first four postulates settle neither the fifth nor its negation, as Beltrami showed in 1868: they are incomplete."
+  },
+  "ru": {
+   "title": "Аксиомы, полнота и геометрия",
+   "q1.label": "Углы на сфере",
+   "q1.hook": "Бывает ли сумма больше 180°?",
+   "q1.hookBody": "Начертите треугольник на шаре дугами больших кругов. Его углы дают больше 180°, и лишнее растёт вместе с площадью треугольника.",
+   "q2.label": "Пять постулатов, один независимый",
+   "q2.hook": "Решают ли всё четыре постулата?",
+   "q2.hookBody": "Оставим первые четыре постулата Евклида и отвергнем пятый. Получится непротиворечивая геометрия, значит, четыре постулата сами пятый не решат.",
+   "n1.title": "Треугольник на шаре",
+   "n1.body": "Фигура рисует на апельсине, а Фон называет прямой самый прямой путь по шару. Получается треугольник, нарушающий правило бумаги.",
+   "n2.title": "На бумаге сумма 180°",
+   "n2.body": "На плоскости три угла любого треугольника дают в сумме 180°. Источник относит это к утверждениям, равносильным постулату о параллельных.",
+   "n3.title": "Большие круги вместо прямых",
+   "n3.body": "На сфере прямые — большие круги. Экватор и два меридиана в четверти оборота друг от друга замыкают треугольник с тремя прямыми углами.",
+   "n4.title": "Сложите три угла",
+   "n4.body": "Сложите три прямых угла треугольника на сфере и сравните итог со 180° на плоскости.",
+   "n4.ask": "Сумма углов на сфере в градусах",
+   "n5.title": "Треугольник поменьше",
+   "n5.body": "Уменьшите треугольник, и его углы тоже уменьшатся. Сложите три показанных угла с точностью до десятых: сумма всё ещё больше 180°?",
+   "n5.ask": "Сумма углов в градусах, до десятых",
+   "n6.title": "От углов к площади",
+   "n6.body": "Сложите углы, вычтите 180°, переведите избыток в радианы, умножьте на R². Расставьте четыре результата для клина в этом порядке.",
+   "n7.title": "Избыток растёт с площадью",
+   "n7.body": "На сфере избыток растёт вместе с площадью. Ламберт доказал зеркальное утверждение для острого случая: там сумма падает, когда площадь растёт.",
+   "m1.title": "Нужен ли пятый?",
+   "m1.body": "Веками геометры верили, что пятый постулат выводится из остальных четырёх. Фигура тоже на это надеется, но у Фона новости.",
+   "m2.title": "Отвергнуть пятый постулат",
+   "m2.body": "Оставьте четыре постулата и замените постулат о параллельных его отрицанием. Отрицать можно двумя способами, и выходят две новые геометрии.",
+   "m3.title": "Три суммы, три геометрии",
+   "m3.body": "Углы треугольника дают меньше 180° на гиперболической плоскости, ровно 180° на евклидовой и больше 180° на эллиптической.",
+   "m4.title": "Назовите первую геометрию",
+   "m4.body": "Углы первого треугольника дают в сумме 165°. В какой геометрии можно начертить такой треугольник?",
+   "m5.title": "Найдите дефект",
+   "m5.body": "Дефект — это 180° минус сумма углов: больше нуля на гиперболической плоскости, ноль на бумаге, меньше нуля на сфере.",
+   "m5.ask": "Дефект первого треугольника в градусах",
+   "m6.title": "Непротиворечиво и независимо",
+   "m6.body": "Непротиворечивая теория не ведёт к противоречию. Гиперболическая геометрия непротиворечива ровно тогда, когда евклидова: постулат и его отрицание оба совместимы с четырьмя.",
+   "m7.title": "Четыре постулата неполны",
+   "m7.body": "Полнота — это ответ на каждое утверждение. Четыре постулата не решают ни пятый, ни его отрицание, как показал Бельтрами в 1868 году: они неполны."
+  }
+ }
+}

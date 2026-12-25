@@ -1,0 +1,200 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d09",
+  "authored": "hand",
+  "languages": ["en", "ru"],
+  "title": { "en": "Two consciousness theories tested", "ru": "Проверка двух теорий сознания" },
+  "lang": "en",
+  "latinNames": ["GNWT"],
+  "source": {
+    "name": "original.pdf",
+    "hash": "f39f249a5b9ac159",
+    "unit": "Adversarial testing of global neuronal workspace and integrated information theories of consciousness (Cogitate Consortium et al., Nature 642, 133-142, 2025): the summary, Main, Preregistered predictions and analyses, Decoding of conscious content, Maintenance of conscious content, Interareal connectivity and the opening of Discussion, pages 1-9",
+    "url": "https://www.nature.com/articles/s41586-025-08888-1.pdf",
+    "licence": "Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made.",
+    "publisher": "Springer Nature (Nature)",
+    "path": "examples/protos/d09/original.pdf",
+    "pages": { "2": 1, "48": 2, "51": 2, "56": 3, "60": 3, "111": 4, "112": 5, "117": 5, "118": 5, "119": 5, "182": 7, "183": 7, "185": 7, "186": 7, "188": 7, "228": 8, "229": 9, "230": 9, "231": 9, "235": 9, "237": 9 }
+  },
+  "attribution": {
+    "en": "Cogitate Consortium, O. Ferrante, U. Gorska-Klimowska, S. Henin et al., Adversarial testing of global neuronal workspace and integrated information theories of consciousness, Nature 642, 133-142 (2025). Open access under a Creative Commons Attribution 4.0 International License. Adapted into a lesson: claims, methods, results and limits are quoted from the article and selected into an evidence map; the map's links marked as inferences and the translations are the lesson's. Contested science: interpretations of these results differ, and no single study confirms or refutes a theory of consciousness.",
+    "ru": "Cogitate Consortium, O. Ferrante, U. Gorska-Klimowska, S. Henin и др., Adversarial testing of global neuronal workspace and integrated information theories of consciousness, Nature 642, 133-142 (2025). Открытый доступ по лицензии Creative Commons Attribution 4.0 International. Адаптировано в урок: утверждения, методы, результаты и ограничения процитированы из статьи и отобраны в карту доказательств; связи, помеченные как вывод, и переводы — урока. Спорная область науки: толкования этих результатов расходятся, и одно исследование не подтверждает и не опровергает теорию сознания."
+  },
+  "pattern": { "id": "B3" },
+  "question": {
+    "en": "A face stays on screen and is seen the whole time. Which preregistered predictions of each theory did the brain data support or challenge, and which failures count?",
+    "ru": "Лицо остаётся на экране и видно всё время. Какие предрегистрированные предсказания каждой теории данные мозга подтвердили или поставили под сомнение и какие неудачи действительно засчитываются?"
+  },
+  "model": {
+    "format": "mu-evid/1",
+    "methods": [
+      {
+        "id": "m.design", "design": "experiment",
+        "text": { "en": "Preregistered adversarial experiment in fMRI, MEG and iEEG", "ru": "Предрегистрированный состязательный эксперимент: фМРТ, МЭГ и иЭЭГ" },
+        "sample": { "en": "256 participants, one task, three brain-imaging modalities", "ru": "256 участников, одна задача, три метода регистрации мозга" },
+        "measure": null,
+        "quote": { "block": 56, "text": "We evaluated the predictions of theories in 256 participants performing the same behavioural task in three neuroimaging modalities" }
+      },
+      {
+        "id": "m.decode", "design": "experiment",
+        "text": { "en": "Cross-task decoding of category and orientation", "ru": "Декодирование категории и ориентации между задачами" },
+        "sample": null,
+        "measure": { "en": "whether a classifier trained in one task reads content in the other", "ru": "читает ли классификатор, обученный в одной задаче, содержание в другой" },
+        "quote": { "block": 60, "text": "For decoding of category, we tested whether information is present in the relevant regions irrespective of the task, using a cross-task generalization approach" }
+      },
+      {
+        "id": "m.duration", "design": "experiment",
+        "text": { "en": "Activation tracked over stimulus duration (mixed models)", "ru": "Активация по ходу длительности стимула (смешанные модели)" },
+        "sample": null, "measure": null,
+        "quote": { "block": 117, "text": "First, we tested the predictions of the theories by investigating iEEG neural activation as a function of stimulus duration using linear mixed models" }
+      },
+      {
+        "id": "m.sync", "design": "experiment",
+        "text": { "en": "Phase synchrony between areas (PPC), preregistered", "ru": "Фазовая синхронность между зонами, предрегистрирована" },
+        "sample": null, "measure": null,
+        "quote": { "block": 182, "text": "These predictions were tested by computing pairwise phase consistency (PPC)" }
+      },
+      {
+        "id": "m.dfc", "design": "experiment",
+        "text": { "en": "Amplitude connectivity (DFC), exploratory", "ru": "Связность по амплитуде, поисковый анализ" },
+        "sample": null, "measure": null,
+        "quote": { "block": 186, "text": "We thus used dynamic functional connectivity (DFC; see Methods), a metric sensitive to co-modulations of signal amplitude, after removing stimulus-evoked responses" }
+      }
+    ],
+    "claims": [
+      {
+        "id": "k.iit.chal", "kind": "finding", "causal": false, "method": "m.sync",
+        "short": { "en": "IIT's main challenge", "ru": "Прямой вызов ТИИ" },
+        "text": { "en": "Synchrony within posterior cortex was not sustained: by the preregistration, the most direct challenge to IIT.", "ru": "Синхронность внутри задней коры не была устойчивой: по предрегистрации это самый прямой вызов для ТИИ." },
+        "quote": { "block": 228, "text": "For IIT, the lack of sustained synchronization within posterior cortex represents the most direct challenge, based on our preregistration." }
+      },
+      {
+        "id": "k.both", "kind": "finding", "causal": false, "method": "m.design",
+        "short": { "en": "Both theories partly challenged", "ru": "Обе теории под сомнением" },
+        "text": { "en": "The data fit some predictions of each theory and substantially challenged key tenets of both; the authors give no definitive verdict.", "ru": "Данные согласуются с частью предсказаний каждой теории и серьёзно ставят под сомнение ключевые положения обеих; окончательного вердикта авторы не выносят." },
+        "quote": { "block": 2, "text": "These results align with some predictions of IIT and GNWT, while substantially challenging key tenets of both theories." },
+        "quotes": [{ "block": 237, "text": "readers might expect a definitive verdict on the two theories under evaluation. Instead, we invite readers to weigh the evidence themselves" }]
+      },
+      {
+        "id": "k.iit.pass", "kind": "finding", "causal": false, "method": "m.duration",
+        "short": { "en": "IIT passed on duration", "ru": "ТИИ прошла тест времени" },
+        "text": { "en": "Posterior activity tracked how long the stimulus lasted, so IIT passed the predefined criteria for the duration prediction.", "ru": "Активность задней коры следовала за длительностью стимула, поэтому ТИИ прошла заранее заданные критерии предсказания о длительности." },
+        "quote": { "block": 229, "text": "although IIT passed the predefined criteria for the duration prediction" }
+      },
+      {
+        "id": "k.decode", "kind": "finding", "causal": false, "method": "m.decode",
+        "short": { "en": "Category in both regions", "ru": "Категория в обеих зонах" },
+        "text": { "en": "Face-versus-object category was decoded from both posterior and prefrontal areas, across modalities, as both theories predicted.", "ru": "Категорию «лицо или предмет» удалось декодировать и в задней, и в префронтальной коре, во всех методах, как предсказывали обе теории." },
+        "quote": { "block": 111, "text": "Hence, across modalities, face–object decoding occurred in both posterior and prefrontal ROIs, consistent with IIT and GNWT predictions." }
+      },
+      {
+        "id": "k.gnwt.chal", "kind": "finding", "causal": false, "method": "m.duration",
+        "short": { "en": "No ignition at offset", "ru": "Нет вспышки при уходе" },
+        "text": { "en": "Prefrontal cortex showed no ignition when the stimulus disappeared: by the preregistered criteria, the most substantial challenge to GNWT.", "ru": "Префронтальная кора не дала вспышки, когда стимул исчез: по предрегистрированным критериям это самый серьёзный вызов для GNWT." },
+        "quote": { "block": 230, "text": "For GNWT, the most substantial challenge based on our preregistered criteria pertains to its account for the maintenance of a conscious percept over time and, in particular, the lack of ignition at stimulus offset." }
+      },
+      {
+        "id": "k.offset.real", "kind": "finding", "causal": false, "method": "m.duration",
+        "short": { "en": "A true null", "ru": "Не артефакт" },
+        "text": { "en": "Offset responses appeared robustly elsewhere, and prefrontal cortex responded strongly at onset to the same stimuli: the null is unlikely to be insensitivity.", "ru": "Ответы на исчезновение надёжно находились в других зонах, а префронтальная кора сильно отвечала на появление тех же стимулов: нулевой результат вряд ли объясняется нечувствительностью." },
+        "quote": { "block": 230, "text": "This result is unlikely to stem from sensitivity limitations, as offset responses were robustly found elsewhere (for example, visual areas); and in PFC, strong onset responses were found to the very same stimuli." }
+      },
+      {
+        "id": "k.lmm.check", "kind": "finding", "causal": false, "method": "m.duration",
+        "short": { "en": "Model finds offsets", "ru": "Анализ это видит" },
+        "text": { "en": "The same mixed model detected the onset-and-offset pattern in striate or extrastriate electrodes, so the analysis could find it.", "ru": "Та же смешанная модель нашла профиль «появление и исчезновение» в электродах стриарной и экстрастриарной коры: анализ способен его увидеть." },
+        "quote": { "block": 119, "text": "This null result was not due to analysis limitations, as the LMM successfully detected the GNWT-predicted pattern" }
+      },
+      {
+        "id": "k.gnwt.content", "kind": "finding", "causal": false, "method": "m.decode",
+        "short": { "en": "PFC: partial", "ru": "Лобная кора: не всё" },
+        "text": { "en": "Prefrontal cortex held category, but no identity, and orientation only in MEG: a key challenge to GNWT's account of conscious content.", "ru": "Префронтальная кора несла категорию, но не идентичность, а ориентацию — только в МЭГ: ключевой вызов для объяснения содержания сознания в GNWT." },
+        "quote": { "block": 231, "text": "although we found representation of category in PFC irrespective of the task, thereby demonstrating the sensitivity of our methods, no representation of identity was found, and representation of orientation was evident only in MEG" },
+        "quotes": [{ "block": 231, "text": "Another key challenge for GNWT pertains to representing the contents of experience" }]
+      },
+      {
+        "id": "k.orient", "kind": "finding", "causal": false, "method": "m.decode",
+        "short": { "en": "Orientation not in PFC", "ru": "Ориентация: не в лобной" },
+        "text": { "en": "Face orientation, never relevant to the task, was decoded in posterior but not prefrontal areas, with both iEEG and fMRI.", "ru": "Ориентацию лица, никогда не нужную для задачи, удалось декодировать в задней, но не в префронтальной коре — и в иЭЭГ, и в фМРТ." },
+        "quote": { "block": 112, "text": "decoding of face orientation (left, right or front views) was achieved in posterior but not in prefrontal ROIs, both with iEEG" },
+        "quotes": [{ "block": 112, "text": "we assessed the decoding of stimulus orientation, which was always task-irrelevant" }]
+      },
+      {
+        "id": "k.aux", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Core untested", "ru": "Ядро не проверено" },
+        "text": { "en": "Each core is difficult to test directly, so the study tested biological implementations; theorists could revise an implementation and keep the mathematical or computational core.", "ru": "Ядро каждой теории трудно проверить напрямую, поэтому исследование проверяло биологические реализации; теоретики могут изменить реализацию и сохранить математическое или вычислительное ядро." },
+        "quote": { "block": 51, "text": "theorists could respond to challenging data by modifying the proposed biological implementation while retaining the mathematical or computational core of a theory" },
+        "quotes": [{ "block": 48, "text": "Although it is difficult to test the mathematical or computational core of either theory directly, their competing biological implementations are empirically testable with current methodologies." }]
+      },
+      {
+        "id": "k.ppc", "kind": "finding", "causal": false, "method": "m.sync",
+        "short": { "en": "PPC: neither", "ru": "Синхрония: ни одна" },
+        "text": { "en": "The preregistered phase-consistency measure, critical for both theories, supported neither of them.", "ru": "Предрегистрированная мера фазовой согласованности, решающая для обеих теорий, не подтвердила ни одну из них." },
+        "quote": { "block": 185, "text": "The results of the preregistered PPC metric for prediction 3, critical for both IIT and the GNWT, supported neither theory." }
+      },
+      {
+        "id": "k.dfc", "kind": "finding", "causal": false, "method": "m.dfc",
+        "short": { "en": "Brief V1/V2 link", "ru": "Короткая связь V1/V2" },
+        "text": { "en": "Exploratory amplitude connectivity fit GNWT but challenged IIT: connectivity with V1/V2 was not sustained.", "ru": "Поисковый анализ связности по амплитуде согласуется с GNWT, но бросает вызов ТИИ: связь с V1/V2 не была устойчивой." },
+        "quote": { "block": 188, "text": "The exploratory DFC results in iEEG were consistent with the predictions of GNWT while challenging the predictions of IIT, as connectivity with V1/V2 was not sustained." }
+      }
+    ],
+    "results": [
+      {
+        "id": "r.sync", "method": "m.sync", "claim": "k.iit.chal",
+        "text": { "en": "Synchrony with V1/V2 was early and brief, and not in the gamma band.", "ru": "Синхронность с V1/V2 была ранней и короткой и не в гамма-диапазоне." },
+        "quote": { "block": 183, "text": "These results fail to align with IIT’s predictions: the activity was neither sustained nor observed in the gamma frequency band." }
+      },
+      {
+        "id": "r.sparse", "method": "m.duration", "claim": "k.iit.pass",
+        "text": { "en": "Only 8 of 53 face-selective electrodes, 15% (rounded to a whole percent), showed the sustained activity IIT predicts: a sparse substrate.", "ru": "Лишь 8 из 53 электродов, избирательных к лицам, то есть 15% (с округлением до целого), показали устойчивую активность по ТИИ: субстрат редкий." },
+        "quote": { "block": 118, "text": "just 15% (8 of 53) of face-selective electrodes showed sustained activity as predicted by IIT, suggesting a sparse neural substrate" }
+      },
+      {
+        "id": "r.offset", "method": "m.duration", "claim": "k.gnwt.chal",
+        "text": { "en": "Under the preregistered mixed model, no prefrontal electrode showed the onset-and-offset profile that GNWT predicted; an exploratory decoding analysis found it, with early transient responses, in a single electrode.", "ru": "По предрегистрированной смешанной модели ни один префронтальный электрод не показал профиль «появление и исчезновение», предсказанный GNWT; поисковый анализ декодирования нашёл его, с ранними короткими ответами, лишь в одном электроде." },
+        "quote": { "block": 119, "text": "However, none of the 655 electrodes measured the temporal profile predicted by GNWT (that is, onset and offset). Bayesian analysis confirmed this result (BF01 > 3 for all electrodes in PFC ROIs), providing stronger evidence for either an intercept-only or a time-varying amplitude model over the GNWT model, with or without category interaction. This null result was not due to analysis limitations, as the LMM successfully detected the GNWT-predicted pattern in 10 electrodes in other ROIs (in the striate or extrastriate cortex; Fig. 3b). An exploratory decoding analysis of stimulus duration with unrestricted temporal profiles identified only one electrode, in the inferior frontal sulcus, showing the GNWT-predicted pattern, although with transient responses occurring earlier than expected" }
+      }
+    ],
+    "limits": [
+      {
+        "id": "l.v1", "of": "k.iit.chal", "effect": "weakens",
+        "text": { "en": "The null could stem from limited sampling of V1/V2, though the authors hold that their study gave the best test of the prediction so far.", "ru": "Нулевой результат может объясняться скудной выборкой электродов в V1/V2, хотя авторы считают своё исследование лучшей пока проверкой предсказания." },
+        "quote": { "block": 228, "text": "Although this null result could stem from methodological limitations (for example, limited iEEG sampling of V1/V2 areas), our multimodal and highly powered study provided the best conditions so far for evaluating the prediction." }
+      },
+      {
+        "id": "l.orient", "of": "k.iit.pass", "effect": "bounds",
+        "text": { "en": "Orientation was not represented in a sustained way.", "ru": "Устойчивого представления ориентации не нашлось." },
+        "quote": { "block": 229, "text": "there was no evidence for a sustained representation of orientation" }
+      },
+      {
+        "id": "l.task", "of": "k.decode", "effect": "weakens",
+        "text": { "en": "Residual task engagement with category cannot be entirely ruled out.", "ru": "Остаточную вовлечённость задачи в категорию нельзя полностью исключить." },
+        "quote": { "block": 235, "text": "we cannot entirely rule out residual task engagement with respect to category" }
+      },
+      {
+        "id": "l.noise", "of": "k.ppc", "effect": "weakens",
+        "text": { "en": "Phase estimated from macroscopic recordings is susceptible to noise.", "ru": "Оценка фазы по макроскопическим записям чувствительна к шуму." },
+        "quote": { "block": 185, "text": "However, phase estimation from macro-scopic recordings is susceptible to noise." }
+      },
+      {
+        "id": "l.sparse", "of": "k.dfc", "effect": "weakens",
+        "text": { "en": "V1/V2 were sparsely sampled: only 12 electrodes, against 472 in prefrontal cortex.", "ru": "V1/V2 были охвачены скудно: лишь 12 электродов против 472 в префронтальной коре." },
+        "quote": { "block": 188, "text": "However, V1/V2 were sparsely sampled in our population, with only 12 electrodes localized to V1/V2 compared with 472 in PFC." }
+      }
+    ],
+    "relations": [
+      { "id": "e.iit", "from": "k.iit.chal", "to": "k.both", "type": "supports", "inference": false, "quote": { "block": 2, "text": "For IIT, a lack of sustained synchronization within the posterior cortex contradicts the claim that network connectivity specifies consciousness." } },
+      { "id": "e.gnwt", "from": "k.gnwt.chal", "to": "k.both", "type": "supports", "inference": false, "quote": { "block": 2, "text": "GNWT is challenged by the general lack of ignition at stimulus offset" } },
+      { "id": "e.content", "from": "k.gnwt.content", "to": "k.both", "type": "supports", "inference": false, "quote": { "block": 2, "text": "limited representation of certain conscious dimensions in the prefrontal cortex" } },
+      { "id": "e.pass", "from": "k.iit.pass", "to": "k.iit.chal", "type": "qualifies", "inference": true, "quote": null },
+      { "id": "e.decode", "from": "k.decode", "to": "k.orient", "type": "supports", "inference": false, "quote": { "block": 231, "text": "we found representation of category in PFC irrespective of the task, thereby demonstrating the sensitivity of our methods" } },
+      { "id": "e.aux", "from": "k.aux", "to": "k.both", "type": "qualifies", "inference": false, "quote": { "block": 51, "text": "theorists could respond to challenging data by modifying the proposed biological implementation while retaining the mathematical or computational core of a theory" } },
+      { "id": "e.real", "from": "k.offset.real", "to": "k.gnwt.chal", "type": "supports", "inference": false, "quote": { "block": 230, "text": "This result is unlikely to stem from sensitivity limitations" } },
+      { "id": "e.lmm", "from": "k.lmm.check", "to": "k.offset.real", "type": "supports", "inference": false, "quote": { "block": 119, "text": "This null result was not due to analysis limitations" } },
+      { "id": "e.orient", "from": "k.orient", "to": "k.gnwt.content", "type": "supports", "inference": true, "quote": null },
+      { "id": "e.ppc", "from": "k.ppc", "to": "k.iit.chal", "type": "supports", "inference": false, "quote": { "block": 183, "text": "These results fail to align with IIT’s predictions: the activity was neither sustained nor observed in the gamma frequency band." } },
+      { "id": "e.dfc", "from": "k.dfc", "to": "k.ppc", "type": "qualifies", "inference": false, "quote": { "block": 188, "text": "The exploratory DFC results in iEEG were consistent with the predictions of GNWT while challenging the predictions of IIT" } }
+    ]
+  }
+}

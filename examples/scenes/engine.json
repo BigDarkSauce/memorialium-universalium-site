@@ -1,0 +1,77 @@
+{
+  "format": "mu-scene/1",
+  "id": "engine",
+  "kind": "scene",
+  "title": "A heat engine: heat in, work out, the rest thrown away",
+  "epistemic": {
+    "represents": "A hundred gas particles in a cylinder under a loaded piston, heated from below by a flame and cooled through its wall by a sink.",
+    "question": "How much of the heat that goes in comes out as work?",
+    "assumptions": ["Particles are hard discs that collide without loss.", "Heat passes only through the wall that is in contact: the base for the flame, the side for the sink."],
+    "simplifications": ["Two dimensions and a hundred particles, so readings jitter by about a tenth.", "The load is changed in one move, not gradually, which wastes work a careful engine would keep."],
+    "behaviour": "stochastic",
+    "establishes": ["Heat in equals work out plus heat thrown away, to the last unit.", "The efficiency stays below 1 - Tc / Th."],
+    "cannot": ["Predict the efficiency of a real engine, which has friction, leaks and a different working gas."],
+    "check": {
+      "kind": "check",
+      "prompt": "The gas takes in heat and lifts the load. Where does the heat that was not turned into work go?",
+      "options": [
+        { "text": "Into the cold sink", "why": "The gas must be cooled before the piston can return; that heat leaves through the sink." },
+        { "text": "It is used up", "why": "Energy is never used up: the ledger of the scene balances at every step." },
+        { "text": "Back into the hot source", "why": "Heat does not flow from the cooler gas into the hotter source by itself." }
+      ],
+      "answer": 0,
+      "confidence": true
+    }
+  },
+  "place": { "env": "lab" },
+  "actors": [
+    { "id": "source", "name": "Hot source", "prop": "flame", "p": { "variant": "burner", "tone": "a", "size": 1.2 }, "at": "centre", "role": "agent" },
+    { "id": "cylinder", "name": "Cylinder", "prop": "piston", "p": { "variant": "cylinder", "size": 1.6 }, "at": "on:source", "role": "store" },
+    { "id": "gas", "name": "Working gas", "prop": "atom", "p": { "variant": "cloud", "count": 100, "size": 0.5, "tone": "d" }, "at": "in:cylinder", "role": "subject" },
+    { "id": "weight", "name": "Load", "prop": "crate", "p": { "variant": "weight", "size": 0.8, "label": "load" }, "at": "on:cylinder", "role": "subject" },
+    { "id": "sink", "name": "Cold sink", "prop": "radiator", "p": { "variant": "sink", "tone": "b", "size": 1.4 }, "at": "right", "role": "store" },
+    { "id": "gauge", "name": "Thermometer", "prop": "thermometer", "p": { "variant": "bulb", "size": 1.3 }, "at": "front", "role": "gauge" },
+    { "id": "tally", "name": "Energy tally", "prop": "axis-frame", "p": { "variant": "bar", "size": 1.2, "label": "IN|WORK|WASTE" }, "at": "left", "role": "gauge" }
+  ],
+  "quantities": [
+    { "id": "T", "label": "Gas temperature", "unit": "kT", "show": { "on": "gauge", "as": "level", "span": [0, 3.5] }, "source": "illustrative" },
+    { "id": "L", "label": "Piston position", "unit": "", "show": { "on": "cylinder", "as": "length", "span": [0, 1.5] }, "source": "illustrative" },
+    { "id": "fire", "label": "Source in contact", "unit": "", "expr": "hot", "show": { "on": "source", "as": "height", "span": [-0.6, 1] }, "source": "illustrative" },
+    { "id": "Qin", "label": "Heat in", "unit": "units", "show": { "on": "tally", "as": "height", "span": [0, 400] }, "source": "illustrative" },
+    { "id": "W", "label": "Work", "unit": "units", "show": { "on": "tally", "as": "length", "span": [0, 400] }, "source": "illustrative" },
+    { "id": "Qout", "label": "Waste", "unit": "units", "show": { "on": "tally", "as": "count", "span": [0, 400] }, "source": "illustrative" },
+    { "id": "eff", "label": "Efficiency", "unit": "%", "expr": "eta * 100", "show": { "on": "weight", "as": "tag" }, "source": "illustrative" },
+    { "id": "limit", "label": "Carnot limit", "unit": "%", "expr": "carnot * 100", "show": { "on": "sink", "as": "tag" }, "source": "illustrative" }
+  ],
+  "rule": {
+    "kernel": "particles",
+    "wire": { "box": "cylinder", "species": "gas", "piston": "weight", "hot": "source", "cold": "sink" },
+    "params": {
+      "width": 1, "height": 1, "Lmin": 1, "Lmax": 1.5, "M": 20, "damp": 2,
+      "gas.n": 100, "gas.T": 1, "Th": 3, "Tc": 1,
+      "load": "115 + (heavy - 115) * on", "hot": "hot", "cold": "cold"
+    },
+    "vars": {
+      "heavy": { "type": "real", "min": 130, "max": 260, "init": 180, "unit": "", "source": "illustrative", "label": "Load to lift" },
+      "on": { "type": "int", "min": 0, "max": 1, "init": 0, "unit": "", "source": "illustrative", "label": "Load on the piston" },
+      "hot": { "type": "int", "min": 0, "max": 1, "init": 0, "unit": "", "source": "illustrative", "label": "Flame under the base" },
+      "cold": { "type": "int", "min": 0, "max": 1, "init": 0, "unit": "", "source": "illustrative", "label": "Sink against the wall" }
+    }
+  },
+  "steps": [
+    { "for": "s1", "do": [{ "verb": "add", "who": ["source", "cylinder", "gas", "weight", "sink", "gauge"], "order": "bottom-up" }, { "verb": "run", "who": "gas" }],
+      "shot": "establish", "run": { "for": 2 }, "callout": { "on": "gas", "text": "A hundred gas particles" } },
+    { "for": "s2", "do": [{ "verb": "add", "who": "tally" }],
+      "shot": "wide", "callout": { "on": "source", "text": "Flame below, sink beside" } },
+    { "for": "s3", "do": [{ "verb": "set", "who": ["weight", "source"], "set": { "on": 1, "hot": 1 } }, { "verb": "emit", "who": "source", "fx": "glow" }, { "verb": "run", "who": "gas" }],
+      "shot": "side", "on": "cylinder", "run": { "until": "extended", "for": 40, "rate": 2 }, "callout": { "on": "weight", "text": "Heat in, the load rises" } },
+    { "for": "s4", "do": [{ "verb": "open", "who": "cylinder" }, { "verb": "run", "who": "gas" }],
+      "shot": "close", "on": "gas", "run": { "for": 4 }, "callout": { "on": "gas", "text": "Each strike pushes the piston" } },
+    { "for": "s5", "do": [{ "verb": "set", "who": ["weight", "sink"], "set": { "on": 0, "hot": 0, "cold": 1 } }, { "verb": "run", "who": "gas" }],
+      "shot": "two", "on": ["cylinder", "sink"], "run": { "until": "returned", "for": 60, "rate": 2 }, "callout": { "on": "sink", "text": "Waste heat leaves" } },
+    { "for": "s6", "do": [{ "verb": "point", "who": "tally" }],
+      "shot": "close", "on": "tally", "callout": { "on": "tally", "text": "Work is part of the heat" } },
+    { "for": "s7", "do": [{ "verb": "point", "who": "weight" }],
+      "shot": "handover", "callout": { "on": "weight", "text": "Try a heavier load" } }
+  ]
+}

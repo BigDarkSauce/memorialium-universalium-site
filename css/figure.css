@@ -1,0 +1,115 @@
+/*
+ * Figures drawn by js/figure/stage.js (plan 3.7). A mark names an ink (data-ink) and this sheet turns the
+ * ink into a design token of css/tokens.css: no colour is written here or in a description.
+ * Strokes take the ink as their line; dots, formula terms and text take it as their fill.
+ */
+
+.mu-fig {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--mu-font-ui);
+  font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mu-fig [data-ink="ink"] { --fig-ink: var(--mu-ink); }
+.mu-fig [data-ink="ink-2"] { --fig-ink: var(--mu-ink-2); }
+.mu-fig [data-ink="ink-3"] { --fig-ink: var(--mu-ink-3); }
+.mu-fig [data-ink="ink-4"] { --fig-ink: var(--mu-ink-4); }
+.mu-fig [data-ink="rule"] { --fig-ink: var(--mu-rule); }
+.mu-fig [data-ink="rule-soft"] { --fig-ink: var(--mu-rule-soft); }
+.mu-fig [data-ink="paper"] { --fig-ink: var(--mu-paper); }
+.mu-fig [data-ink="paper-lit"] { --fig-ink: var(--mu-paper-lit); }
+.mu-fig [data-ink="paper-2"] { --fig-ink: var(--mu-paper-2); }
+.mu-fig [data-ink="accent"] { --fig-ink: var(--mu-accent); }
+.mu-fig [data-ink="accent-ink"] { --fig-ink: var(--mu-accent-ink); }
+.mu-fig [data-ink="accent-wash"] { --fig-ink: var(--mu-accent-wash); }
+.mu-fig [data-ink="a"] { --fig-ink: var(--mu-a); }
+.mu-fig [data-ink="a-ink"] { --fig-ink: var(--mu-a-ink); }
+.mu-fig [data-ink="a-wash"] { --fig-ink: var(--mu-a-wash); }
+.mu-fig [data-ink="b"] { --fig-ink: var(--mu-b); }
+.mu-fig [data-ink="b-ink"] { --fig-ink: var(--mu-b-ink); }
+.mu-fig [data-ink="b-wash"] { --fig-ink: var(--mu-b-wash); }
+.mu-fig [data-ink="c"] { --fig-ink: var(--mu-c); }
+.mu-fig [data-ink="c-ink"] { --fig-ink: var(--mu-c-ink); }
+.mu-fig [data-ink="c-wash"] { --fig-ink: var(--mu-c-wash); }
+.mu-fig [data-ink="d"] { --fig-ink: var(--mu-d); }
+.mu-fig [data-ink="d-ink"] { --fig-ink: var(--mu-d-ink); }
+.mu-fig [data-ink="d-wash"] { --fig-ink: var(--mu-d-wash); }
+.mu-fig [data-ink="e"] { --fig-ink: var(--mu-e); }
+.mu-fig [data-ink="e-ink"] { --fig-ink: var(--mu-e-ink); }
+.mu-fig [data-ink="e-wash"] { --fig-ink: var(--mu-e-wash); }
+
+.mu-fig [data-fill="paper-lit"] { --fig-fill: var(--mu-paper-lit); }
+.mu-fig [data-fill="paper-2"] { --fig-fill: var(--mu-paper-2); }
+.mu-fig [data-fill="accent-wash"] { --fig-fill: var(--mu-accent-wash); }
+.mu-fig [data-fill="a-wash"] { --fig-fill: var(--mu-a-wash); }
+.mu-fig [data-fill="b-wash"] { --fig-fill: var(--mu-b-wash); }
+.mu-fig [data-fill="c-wash"] { --fig-fill: var(--mu-c-wash); }
+.mu-fig [data-fill="d-wash"] { --fig-fill: var(--mu-d-wash); }
+.mu-fig [data-fill="e-wash"] { --fig-fill: var(--mu-e-wash); }
+/* Filled ink marks of the node and connector grammar (taper bodies, heads, tabs, beads; docs/research/41 §6). */
+.mu-fig [data-fill="ink"] { --fig-fill: var(--mu-ink); }
+.mu-fig [data-fill="ink-2"] { --fig-fill: var(--mu-ink-2); }
+.mu-fig [data-fill="ink-3"] { --fig-fill: var(--mu-ink-3); }
+.mu-fig [data-fill="paper"] { --fig-fill: var(--mu-paper); }
+.mu-fig [data-fill="b-ink"] { --fig-fill: var(--mu-b-ink); }
+.mu-fig [data-fill="c-ink"] { --fig-fill: var(--mu-c-ink); }
+.mu-fig [data-fill="a"] { --fig-fill: var(--mu-a); }
+.mu-fig [data-fill="b"] { --fig-fill: var(--mu-b); }
+.mu-fig [data-fill="c"] { --fig-fill: var(--mu-c); }
+.mu-fig [data-fill="d"] { --fig-fill: var(--mu-d); }
+.mu-fig [data-fill="e"] { --fig-fill: var(--mu-e); }
+.mu-fig [data-fill="accent"] { --fig-fill: var(--mu-accent); }
+
+.mu-fig .fig-stroke {
+  fill: none;
+  stroke: var(--fig-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mu-fig .fig-stroke.fig-filled { fill: var(--fig-fill, none); }
+
+.mu-fig .fig-fill {
+  fill: var(--fig-ink);
+  stroke: none;
+}
+
+/* What the learner may drag: a ring of ink that sets it off from the paper (a control must show its edge),
+   a larger target than the mark (js/figure/stage.js REACH), a heavier ring when it has keyboard focus. */
+.mu-fig [data-free] {
+  cursor: grab;
+  stroke: var(--mu-ink);
+  stroke-width: 4px;
+  paint-order: stroke;
+  touch-action: none;
+}
+
+.mu-fig [data-free]:focus { outline: none; }
+
+.mu-fig [data-free]:focus-visible {
+  stroke: var(--mu-ink);
+  stroke-width: 9px;
+}
+
+.mu-fig[data-dragging] [data-free] { cursor: grabbing; }
+
+/* Marks that do not stand for what is pointed at step back. */
+.mu-fig [data-dim] { opacity: 0.3; }
+
+.mu-fig__alt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

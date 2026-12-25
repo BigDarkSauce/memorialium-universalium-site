@@ -1,0 +1,77 @@
+/* GEB look probe: an engraved plate beside a dialogue card. Colours and fonts only from css/tokens.css. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--mu-paper); color: var(--mu-ink); font-family: var(--mu-font-serif); }
+.geb { display: grid; grid-template-columns: 400px 1fr; height: 100vh; }
+.geb-card { padding: var(--mu-space-6) var(--mu-space-5) var(--mu-space-5); background: var(--mu-paper-lit); border-right: 1px solid var(--mu-rule);
+  box-shadow: var(--mu-shadow-sheet); overflow: auto; display: flex; flex-direction: column; gap: var(--mu-space-3); }
+.geb-kicker { margin: 0; font-family: var(--mu-font-sans); font-size: var(--mu-text-xs); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-a-ink); }
+.geb-card h1 { margin: 0; font-size: var(--mu-text-xl); line-height: var(--mu-leading-tight); font-weight: var(--mu-weight-serif-bold); }
+.geb-talk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--mu-space-2); }
+.geb-talk li { font-size: var(--mu-text-md); line-height: var(--mu-leading-snug); padding-left: var(--mu-space-3); border-left: 3px solid var(--mu-rule-soft); }
+.geb-talk li.who-figure { border-left-color: var(--mu-b); }
+.geb-talk li.who-ground { border-left-color: var(--mu-c); margin-left: var(--mu-space-5); }
+.geb-talk b { font-family: var(--mu-font-sans); font-size: var(--mu-text-xs); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; display: block; color: var(--mu-ink-3); }
+.geb-checked-h { margin: var(--mu-space-3) 0 0; font-family: var(--mu-font-sans); font-size: var(--mu-text-xs); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink-3); font-weight: var(--mu-weight-sans-bold); }
+.geb-checked { margin: 0; padding: 0; list-style: none; font-family: var(--mu-font-sans); font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); color: var(--mu-ink-2); }
+.geb-checked li::before { content: "\2713\00a0"; color: var(--mu-e-ink); font-weight: var(--mu-weight-sans-bold); }
+.geb-credit { margin: auto 0 0; font-family: var(--mu-font-sans); font-size: var(--mu-text-xs); color: var(--mu-ink-3); }
+.geb-plates { display: flex; flex-wrap: wrap; gap: var(--mu-space-1); }
+.geb-plates a { font-family: var(--mu-font-sans); font-size: var(--mu-text-xs); color: var(--mu-ink-2); text-decoration: none; padding: 2px 6px; border: 1px solid var(--mu-rule); }
+.geb-plates a[aria-current] { background: var(--mu-ink); color: var(--mu-paper-lit); border-color: var(--mu-ink); }
+.geb-plate { width: 100%; height: 100vh; display: block; background: var(--mu-paper); }
+
+/* plate marks */
+.p-frame { fill: none; stroke: var(--mu-rule); stroke-width: 1; }
+.p-title { font-family: var(--mu-font-sans); font-size: 13px; letter-spacing: 0.09em; fill: var(--mu-ink-3); text-transform: uppercase; }
+.p-label { font-family: var(--mu-font-sans); font-size: 14px; fill: var(--mu-ink-2); }
+.p-small { font-family: var(--mu-font-sans); font-size: 12px; fill: var(--mu-ink-3); }
+.p-big { font-family: var(--mu-font-serif); font-size: 26px; fill: var(--mu-ink); }
+.p-mono { font-family: var(--mu-font-mono); font-size: 15px; fill: var(--mu-ink); }
+.p-mono-sm { font-family: var(--mu-font-mono); font-size: 13px; fill: var(--mu-ink-2); }
+.p-edge { fill: none; stroke: var(--mu-ink-3); stroke-width: 1.25; }
+.p-edge-ghost { fill: none; stroke: var(--mu-ink-4); stroke-width: 1; stroke-dasharray: 3 4; }
+.p-arrow { fill: none; stroke: var(--mu-ink); stroke-width: 1.5; marker-end: url(#tip); }
+.p-tip { fill: var(--mu-ink); }
+.p-chip { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-width: 1.25; }
+.p-chip-new { fill: var(--mu-b-wash); stroke: var(--mu-b-ink); stroke-width: 1.25; }
+.p-chip-no { fill: var(--mu-paper-2); stroke: var(--mu-a); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.p-strike { stroke: var(--mu-a); stroke-width: 2; }
+.p-rule { fill: var(--mu-paper-lit); stroke: var(--mu-ink-3); stroke-width: 1; }
+.p-rule-t { font-family: var(--mu-font-sans); font-size: 12px; fill: var(--mu-ink); font-weight: 700; }
+.p-mod1 { fill: var(--mu-b); } .p-mod2 { fill: var(--mu-d); } .p-mod0 { fill: var(--mu-a); }
+.p-modt { font-family: var(--mu-font-sans); font-size: 12px; fill: var(--mu-paper-lit); font-weight: 700; }
+.p-box { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-width: 1.25; }
+.p-box-c { fill: var(--mu-c-wash); stroke: var(--mu-c-ink); stroke-width: 1.25; }
+.p-box-b { fill: var(--mu-b-wash); stroke: var(--mu-b-ink); stroke-width: 1.25; }
+.p-staff { stroke: var(--mu-ink-3); stroke-width: 1; }
+.p-bar { stroke: var(--mu-ink-3); stroke-width: 1; }
+.p-head { fill: var(--mu-ink); stroke: var(--mu-ink); stroke-width: 1.4; }
+.p-head-open { fill: var(--mu-paper); stroke: var(--mu-ink); stroke-width: 1.6; }
+.p-head-b { fill: var(--mu-b-ink); stroke: var(--mu-b-ink); stroke-width: 1.4; }
+.p-head-b-open { fill: var(--mu-paper); stroke: var(--mu-b-ink); stroke-width: 1.6; }
+.p-stem { stroke: var(--mu-ink); stroke-width: 1.2; fill: none; }
+.p-stem-b { stroke: var(--mu-b-ink); stroke-width: 1.2; fill: none; }
+.p-acc { font-family: var(--mu-font-serif); font-size: 17px; fill: var(--mu-ink); }
+.p-mirror { stroke: var(--mu-accent); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.p-mirror-t { font-family: var(--mu-font-sans); font-size: 12px; fill: var(--mu-accent-ink); }
+.p-iv { font-family: var(--mu-font-mono); font-size: 12.5px; fill: var(--mu-ink-3); }
+.p-fig { fill: var(--mu-b); stroke: var(--mu-b); stroke-width: 0.6; }
+.p-gnd { fill: var(--mu-paper-lit); stroke: var(--mu-paper-lit); stroke-width: 0.6; }
+.p-fig-2 { fill: var(--mu-paper-lit); stroke: var(--mu-paper-lit); stroke-width: 0.6; }
+.p-gnd-2 { fill: var(--mu-c); stroke: var(--mu-c); stroke-width: 0.6; }
+.p-cut { fill: none; stroke: var(--mu-ink); stroke-width: 1.1; }
+.t-x { fill: var(--mu-paper-lit); stroke: var(--mu-paper-lit); stroke-width: 0.7; }
+.t-y { fill: var(--mu-c-wash-2); stroke: var(--mu-c-wash-2); stroke-width: 0.7; }
+.t-z { fill: var(--mu-b); stroke: var(--mu-b); stroke-width: 0.7; }
+.p-node { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-width: 1.25; }
+.p-node-n { font-family: var(--mu-font-serif); font-size: 20px; fill: var(--mu-a-ink); font-weight: 600; }
+.p-loop { fill: none; stroke: var(--mu-ink-3); stroke-width: 1.25; marker-end: url(#tip); }
+.p-loop-back { fill: none; stroke: var(--mu-accent); stroke-width: 2; stroke-dasharray: 7 5; marker-end: url(#tip-a); }
+.p-tip-a { fill: var(--mu-accent); }
+
+@media (max-width: 700px) {
+  html, body { height: auto; }
+  .geb { display: flex; flex-direction: column-reverse; height: auto; }
+  .geb-card { border-right: 0; border-top: 1px solid var(--mu-rule); padding: var(--mu-space-5) var(--mu-space-4); }
+  .geb-plate { height: auto; }
+}

@@ -1,0 +1,79 @@
+{
+ "format": "mu-source/1",
+ "name": "one-page.pdf",
+ "kind": "pdf",
+ "hash": "211b1e4091ccb512",
+ "lang": "en",
+ "unit": "page",
+ "count": 1,
+ "blocks": [
+  {
+   "i": 0,
+   "loc": 1,
+   "text": "Why the Sky Is Blue",
+   "size": 1.82,
+   "bold": true,
+   "level": 0,
+   "y": 0.095,
+   "hidden": false,
+   "gap": 0,
+   "kind": "title"
+  },
+  {
+   "i": 1,
+   "loc": 1,
+   "text": "Sunlight looks white, but it is a mixture of all the colours of the rainbow, each with its own wavelength. Red light has the longest waves that we can see and violet the shortest. On its way to the ground this light has to pass through the atmosphere, a deep layer of nitrogen and oxygen molecules.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.141,
+   "hidden": false,
+   "gap": 0.91,
+   "kind": "para"
+  },
+  {
+   "i": 2,
+   "loc": 1,
+   "text": "The molecules are far smaller than the waves of visible light, and particles that small scatter light in every direction. The scattering is not equally strong for all colours. As Lord Rayleigh showed in 1871, its strength rises with the fourth power of the frequency, so blue light is scattered about five times more strongly than red.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.203,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 3,
+   "loc": 1,
+   "text": "When you look at any part of the sky away from the Sun, you are seeing sunlight that has been scattered toward you by the air. Because blue is scattered most, that light is mostly blue. Violet is scattered even more, but the Sun emits less of it and our eyes respond to it weakly, so the sky does not look violet.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.283,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 4,
+   "loc": 1,
+   "text": "At sunset the same process works in reverse. The light from the low Sun crosses a much longer path of air, and most of its blue has been scattered away to the sides before it reaches you. What remains is the red and orange end of the spectrum, which is why the setting Sun and the clouds around it glow in those colours.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.363,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  }
+ ],
+ "outline": [],
+ "sections": [],
+ "meta": {
+  "title": "Why the Sky Is Blue"
+ },
+ "warnings": [],
+ "heads": [],
+ "contents": []
+}

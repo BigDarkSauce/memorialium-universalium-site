@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Slice S3 of the rebuild (docs/rebuild/01-PLAN.md 3.11): a session. What is due is asked first, then what
+    the lessons have shown and the learner has not practised. One question at a time; every answer is one
+    event in the ledger this device keeps. The policy is s3.html's: nothing inline runs, no eval, no style attributes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Session: Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/figure.css">
+  <link rel="stylesheet" href="./css/session.css">
+</head>
+<body class="shell sitting">
+  <header class="top" data-region="top">
+    <h1 class="top__title" data-word="title">Session</h1>
+    <span class="sitting__clock" data-demo-clock hidden></span>
+    <div class="top__tools">
+      <span class="top__count" data-count></span>
+      <a class="tool" href="./s3.html" data-word="to.atlas" data-keep-lang>Atlas</a>
+    </div>
+  </header>
+
+  <main class="sitting__main" data-region="main" data-scroller data-more="none" tabindex="0" aria-labelledby="sitting-title">
+    <section class="sitting__sheet" data-sheet></section>
+  </main>
+  <button class="sitting__down" type="button" data-down data-word="more.below">More below ↓</button>
+  <p class="sr-only" data-live data-sr aria-live="polite" aria-atomic="true"></p>
+
+  <footer class="strip sitting__strip" data-region="strip">
+    <span class="sitting__where" data-where></span>
+    <div class="actions">
+      <button class="step" type="button" data-act="hint" hidden>Hint</button>
+      <button class="go" type="button" data-primary>Start</button>
+    </div>
+  </footer>
+
+  <noscript>This page needs JavaScript.</noscript>
+  <script type="module" src="./js/session/main.js"></script>
+</body>
+</html>

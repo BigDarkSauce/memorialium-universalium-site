@@ -1,0 +1,421 @@
+{
+ "format": "mu-lesson/2",
+ "id": "b1-c5.u1-9553eaf4",
+ "authored": "compiled",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Connecting learning – 3 opponents of the tsar",
+  "hash": "9553eaf4cfab8a65",
+  "unit": "Connecting learning – 3 opponents of the tsar",
+  "pages": {
+   "30": 6,
+   "31": 6,
+   "32": 6,
+   "33": 6,
+   "34": 6,
+   "35": 6,
+   "36": 6,
+   "37": 7,
+   "38": 7,
+   "39": 7,
+   "40": 8,
+   "41": 8,
+   "42": 8,
+   "43": 9,
+   "44": 9,
+   "45": 9
+  }
+ },
+ "pattern": {
+  "id": "B1"
+ },
+ "model": {
+  "format": "mu-chron/1",
+  "span": {
+   "from": 1844,
+   "to": 1943
+  },
+  "actors": [
+   {
+    "id": "lenin",
+    "name": {
+     "en": "Vladimir Lenin",
+     "ru": "Владимир Ленин"
+    },
+    "born": "1870",
+    "died": "1924",
+    "claim": "c1"
+   },
+   {
+    "id": "milyukov",
+    "name": {
+     "en": "Pavel Milyukov",
+     "ru": "Павел Милюков"
+    },
+    "born": "1859",
+    "died": "1943",
+    "claim": "c2"
+   },
+   {
+    "id": "breshkovsky",
+    "name": {
+     "en": "Catherine Breshkovsky",
+     "ru": "Екатерина Брешковская"
+    },
+    "born": "1844",
+    "died": "1934",
+    "claim": "c3"
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "label": {
+     "en": "Lenin writes What Is To Be Done",
+     "ru": "Ленин пишет «Что делать?». "
+    },
+    "when": {
+     "from": "1902",
+     "basis": "stated"
+    },
+    "claim": "c6",
+    "actors": [
+     "lenin"
+    ]
+   },
+   {
+    "id": "e2",
+    "label": {
+     "en": "Milyukov founds the Kadets",
+     "ru": "Милюков основывает кадетов"
+    },
+    "when": {
+     "from": "1905",
+     "basis": "stated"
+    },
+    "claim": "c7",
+    "actors": [
+     "milyukov"
+    ]
+   },
+   {
+    "id": "e3",
+    "label": {
+     "en": "Breshkovsky letters published",
+     "ru": "Публикация писем Брешковской"
+    },
+    "when": {
+     "from": "1917",
+     "basis": "stated"
+    },
+    "claim": "c8",
+    "actors": [
+     "breshkovsky"
+    ]
+   },
+   {
+    "id": "e4",
+    "label": {
+     "en": "Lenin photograph taken",
+     "ru": "Сделана фотография Ленина"
+    },
+    "when": {
+     "from": "1920",
+     "basis": "stated"
+    },
+    "claim": "c4",
+    "actors": [
+     "lenin"
+    ]
+   },
+   {
+    "id": "e5",
+    "label": {
+     "en": "Breshkovsky image appears",
+     "ru": "Появляется изображение Брешковской"
+    },
+    "when": {
+     "from": "1917",
+     "basis": "stated"
+    },
+    "claim": "c5",
+    "actors": [
+     "breshkovsky"
+    ]
+   }
+  ],
+  "relations": [],
+  "sources": [
+   {
+    "id": "s1",
+    "label": {
+     "en": "Lenin photograph",
+     "ru": "Фотография Ленина"
+    },
+    "kind": "primary",
+    "made": {
+     "from": "1920",
+     "basis": "stated"
+    },
+    "about": [
+     "e4"
+    ],
+    "claim": "c4"
+   },
+   {
+    "id": "s2",
+    "label": {
+     "en": "Breshkovsky image",
+     "ru": "Изображение Брешковской"
+    },
+    "kind": "primary",
+    "made": {
+     "from": "1917",
+     "basis": "stated"
+    },
+    "about": [
+     "e5"
+    ],
+    "claim": "c5"
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c1",
+    "type": "claim",
+    "name": "Lenin lifespan",
+    "provenance": "SOURCE",
+    "quote": "Lenin (1870-1924)",
+    "anchor": {
+     "slide": 1,
+     "page": 9
+    }
+   },
+   {
+    "id": "c2",
+    "type": "claim",
+    "name": "Milyukov lifespan",
+    "provenance": "SOURCE",
+    "quote": "Milyukov (1859-1943)",
+    "anchor": {
+     "slide": 1,
+     "page": 9
+    }
+   },
+   {
+    "id": "c3",
+    "type": "claim",
+    "name": "Breshkovsky lifespan",
+    "provenance": "SOURCE",
+    "quote": "Breshkovsky (1844-1934)",
+    "anchor": {
+     "slide": 1,
+     "page": 9
+    }
+   },
+   {
+    "id": "c4",
+    "type": "claim",
+    "name": "Lenin photograph date",
+    "provenance": "SOURCE",
+    "quote": "April 1920",
+    "anchor": {
+     "slide": 1
+    }
+   },
+   {
+    "id": "c5",
+    "type": "claim",
+    "name": "Breshkovsky image date",
+    "provenance": "SOURCE",
+    "quote": "1917",
+    "anchor": {
+     "slide": 1
+    }
+   },
+   {
+    "id": "c6",
+    "type": "claim",
+    "name": "Lenin writes What Is To Be Done?",
+    "provenance": "SOURCE",
+    "quote": "What Is To Be Done? (1902)",
+    "anchor": {
+     "slide": 1,
+     "page": 9
+    }
+   },
+   {
+    "id": "c7",
+    "type": "claim",
+    "name": "Milyukov founds Kadets",
+    "provenance": "SOURCE",
+    "quote": "founded the Kadets (1905)",
+    "anchor": {
+     "slide": 1,
+     "page": 9
+    }
+   },
+   {
+    "id": "c8",
+    "type": "claim",
+    "name": "Breshkovsky letters published",
+    "provenance": "SOURCE",
+    "quote": "1917",
+    "anchor": {
+     "slide": 1
+    }
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n4"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "whole",
+    "type": "concept",
+    "needs": [],
+    "claim": "c1",
+    "shows": {}
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "part",
+    "type": "evidence",
+    "needs": [
+     "n1"
+    ],
+    "claim": "c6",
+    "shows": {
+     "events": [
+      "e1"
+     ]
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "part",
+    "type": "mechanism",
+    "needs": [
+     "n2"
+    ],
+    "claim": "c7",
+    "shows": {
+     "events": [
+      "e2"
+     ]
+    },
+    "act": {
+     "form": "place",
+     "event": "e1",
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "recap",
+    "type": "outcome",
+    "needs": [
+     "n3"
+    ],
+    "claim": "c8",
+    "shows": {
+     "events": [
+      "e3"
+     ]
+    },
+    "act": {
+     "form": "order",
+     "events": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+     ],
+     "type": "rebuild"
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "n1.title": "Lenin lifespan",
+   "n1.body": "Vladimir Lenin lived from 1870 to 1924, a key Marxist leader.",
+   "n2.title": "Lenin writes 1902",
+   "n2.body": "In 1902 Lenin authored the pamphlet What Is To Be Done?, outlining vanguard party ideas.",
+   "n3.title": "Milyukov founds Kadets",
+   "n3.body": "Pavel Milyukov established the liberal Kadet party in 1905, seeking constitutional reform.",
+   "n4.title": "Breshkovsky letters 1917",
+   "n4.body": "Catherine Breshkovsky’s letters were published in 1917, showing populist opposition.",
+   "n3.ask": "In which year did it happen?",
+   "q1.label": "What led to 1920?",
+   "title": "Connecting learning – 3 opponents of the tsar"
+  },
+  "ru": {
+   "n1.title": "Продолжительность жизни Ленина",
+   "n1.body": "Владимир Ленин жил с 1870 по 1924 года, являясь ключевым марксистом.",
+   "n2.title": "Ленин пишет 1902",
+   "n2.body": "В 1902 году Ленин написал памфлет «Что делать?», формулируя идею авангардной партии.",
+   "n3.title": "Милюков основывает кадетов",
+   "n3.body": "Павел Милюков создал либеральную партию кадетов в 1905 году, стремясь к конституционной реформе.",
+   "n4.title": "Письма Брешковской 1917",
+   "n4.body": "Письма Екатерины Брешковской были опубликованы в 1917 году, показывая популистское сопротивление.",
+   "n3.ask": "В каком году это было?",
+   "q1.label": "Что привело к 1920 году?",
+   "title": "Связывающее обучение — 3 противника царя"
+  }
+ },
+ "lang": "en",
+ "contract": {
+  "generatedActs": {
+   "nodes": [
+    "n4",
+    "n3"
+   ],
+   "note": "These acts were built by the pipeline from the lesson's own dated events; their keys are computed from the model."
+  },
+  "questionYears": {
+   "q1": {
+    "years": [
+     1920
+    ],
+    "derived": true,
+    "kept": false,
+    "note": "The question named no year; the latest year its events state was added so the timeline can stand it as a column."
+   }
+  },
+  "scriptRepairs": [
+   "model.actors[2].name: Russian \"Кatherine Брешковская\" mixed scripts; rebuilt from the English as \"Екатерина Брешковская\""
+  ],
+  "machineTranslated": {
+   "ru": true
+  }
+ },
+ "attribution": {
+  "by": "NSW Department of Education",
+  "licence": "CC BY 4.0",
+  "url": "https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/hsie/hsie-y11-modern-history-decline-of-romanov-dynasty-slide-deck.pptx",
+  "adapted": true,
+  "title": "The decline and fall of the Romanov dynasty",
+  "en": "Adapted from \"The decline and fall of the Romanov dynasty\" by NSW Department of Education, CC BY 4.0.",
+  "ru": "Адаптировано по материалу «The decline and fall of the Romanov dynasty», автор: NSW Department of Education, CC BY 4.0."
+ }
+}

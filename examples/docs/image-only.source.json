@@ -1,0 +1,18 @@
+{
+ "format": "mu-source/1",
+ "name": "image-only.pdf",
+ "kind": "pdf",
+ "hash": "736c5cbecc22e09c",
+ "lang": "en",
+ "unit": "page",
+ "count": 1,
+ "blocks": [],
+ "outline": [],
+ "sections": [],
+ "meta": {
+  "title": "Scanned pages"
+ },
+ "warnings": [
+  "no-text"
+ ]
+}

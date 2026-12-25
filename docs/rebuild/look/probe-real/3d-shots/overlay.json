@@ -1,0 +1,26 @@
+{
+ "psii": {
+  "iou": 0.895,
+  "colour": 24.065,
+  "only2d": 0.02,
+  "only3d": 0.085
+ },
+ "cytb6f": {
+  "iou": 0.864,
+  "colour": 26.651,
+  "only2d": 0.023,
+  "only3d": 0.113
+ },
+ "psi": {
+  "iou": 0.932,
+  "colour": 33.938,
+  "only2d": 0.009,
+  "only3d": 0.06
+ },
+ "atp-synthase": {
+  "iou": 0.919,
+  "colour": 14.858,
+  "only2d": 0.002,
+  "only3d": 0.079
+ }
+}

@@ -1,0 +1,157 @@
+/*
+ * Plates: the 2D instruments (js/plate). An engraved figure on warm paper under one key light.
+ * Colours, fonts, weights and the focus ring come from tokens.css only; this file maps them onto
+ * the parts of a plate. Nothing here animates: all motion is driven by the core timeline.
+ *
+ * Structure (js/plate/plate.js):
+ *   .mu-plate-view
+ *     svg.mu-plate-sheet          paper, grain, frame, title, legend, imprint, stamp   (static, own layer)
+ *     .mu-plate-fig               the window onto the figure
+ *       svg.mu-plate-still        washes, hachure, finished ink                        (static, own layer)
+ *       svg.mu-plate-live         ink in motion, veil, token, marks                    (no filters)
+ *       svg.mu-plate-labels       text, leaders, hit targets
+ *     svg.mu-plate-over           register, note, sliders
+ */
+
+.mu-plate-view { position: relative; width: 100%; aspect-ratio: 1000 / 740; margin-inline: auto; isolation: isolate; -webkit-user-select: none; user-select: none; }
+/* the strip of a scene's objects on a page with no plate (js/plate/cast.js mountCast): as tall as its rows */
+.mu-plate-view--cast { aspect-ratio: auto; }
+.mu-plate-view--cast > .mu-plate-cast { display: block; width: 100%; height: auto; overflow: visible; }
+.mu-plate-sheet, .mu-plate-over { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.mu-plate-fig { position: absolute; overflow: hidden; }
+.mu-plate-fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 0 0; }
+/* A filtered layer costs nothing while it does not repaint: give each its own compositor layer. */
+.mu-plate-sheet, .mu-plate-still { will-change: transform; }
+.mu-plate-live, .mu-plate-over { pointer-events: none; }
+
+/* Hues: one entity keeps one hue, and one hatch angle, wherever it is drawn */
+.mu-plate-view [data-tone="ink"] { --pl-tone: var(--mu-ink); --pl-tone-ink: var(--mu-ink); --pl-wash: var(--mu-paper-3); --pl-wash-2: var(--mu-paper-4); }
+.mu-plate-view [data-tone="paper"] { --pl-tone: var(--mu-paper-lit); --pl-tone-ink: var(--mu-ink); --pl-wash: var(--mu-paper-lit); --pl-wash-2: var(--mu-paper-lit); }
+.mu-plate-view [data-tone="a"] { --pl-tone: var(--mu-a); --pl-tone-ink: var(--mu-a-ink); --pl-wash: var(--mu-a-wash); --pl-wash-2: var(--mu-a-wash-2); }
+.mu-plate-view [data-tone="b"] { --pl-tone: var(--mu-b); --pl-tone-ink: var(--mu-b-ink); --pl-wash: var(--mu-b-wash); --pl-wash-2: var(--mu-b-wash-2); }
+.mu-plate-view [data-tone="c"] { --pl-tone: var(--mu-c); --pl-tone-ink: var(--mu-c-ink); --pl-wash: var(--mu-c-wash); --pl-wash-2: var(--mu-c-wash-2); }
+.mu-plate-view [data-tone="d"] { --pl-tone: var(--mu-d); --pl-tone-ink: var(--mu-d-ink); --pl-wash: var(--mu-d-wash); --pl-wash-2: var(--mu-d-wash-2); }
+.mu-plate-view [data-tone="e"] { --pl-tone: var(--mu-e); --pl-tone-ink: var(--mu-e-ink); --pl-wash: var(--mu-e-wash); --pl-wash-2: var(--mu-e-wash-2); }
+.mu-plate-view [data-tone="accent"] { --pl-tone: var(--mu-accent); --pl-tone-ink: var(--mu-accent-ink); --pl-wash: var(--mu-accent-wash); --pl-wash-2: var(--mu-accent-wash-2); }
+
+/* The sheet */
+.mu-pl-paper { fill: var(--mu-paper); }
+.mu-pl-grain { opacity: var(--mu-grain-opacity); }
+.mu-pl-key { stop-color: var(--mu-paper-lit); }   /* the pool of the key light lifts the sheet to its lit tone */
+.mu-pl-vig { stop-color: var(--mu-vignette); }
+
+/* Ink */
+.mu-pl-ink { fill: none; stroke: var(--pl-tone, var(--mu-ink)); stroke-width: var(--mu-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.mu-pl-ink.hair { stroke-width: var(--mu-stroke-hair); }
+.mu-pl-ink.bold { stroke-width: var(--mu-stroke-bold); }
+.mu-pl-ink.ghost { stroke: var(--mu-ink-4); }
+.mu-pl-ink.faint { stroke: var(--mu-ink-3); }
+.mu-pl-ink.grid { stroke: var(--mu-rule-soft); stroke-width: 0.6px; }
+.mu-pl-ink.curve { stroke-width: 1.7px; }
+.mu-pl-ink.curve.hair { stroke-width: var(--mu-stroke-hair); }
+.mu-pl-ink.thread { stroke: var(--mu-ink-3); stroke-width: 1px; }
+.mu-pl-ink.sign { fill: var(--mu-paper-lit); stroke-width: 1px; }
+.mu-pl-ink.mark { stroke: var(--mu-accent); stroke-width: 1.6px; }
+.mu-pl-ink.mark.bold { stroke-width: 2.4px; }
+.mu-pl-ink.seal { stroke: var(--mu-ink-3); stroke-width: 1px; }
+.mu-pl-ink.seal.bad { stroke: var(--mu-ink); stroke-width: var(--mu-stroke); }
+.mu-pl-ink.stamp-mark { stroke: var(--mu-ink-3); stroke-width: 1.1px; }
+.mu-pl-ink.stamp-mark.violated, .mu-pl-ink.stamp-mark.bounded { stroke: var(--mu-ink); stroke-width: 1.5px; }
+.mu-pl-leader { fill: none; stroke: var(--mu-ink-3); stroke-width: 0.7px; stroke-linecap: round; }
+
+/* Washes, hachure, solid fills */
+.mu-pl-wash { stroke: none; fill: var(--pl-wash); opacity: 0.9; }
+.mu-pl-wash.w1 { fill: var(--pl-wash-2); opacity: 0.55; }
+.mu-pl-hatch { fill: none; stroke: var(--pl-tone); stroke-width: 0.7px; stroke-linecap: round; opacity: 0.42; }
+.mu-pl-regions .mu-pl-hatch { opacity: 0.3; }
+.mu-pl-fill { stroke: none; fill: var(--pl-tone, var(--mu-ink)); }
+
+/* Pictures: a modelled object's own strokes are finer than the burin's outline of its node;
+   a quantity's bar is filled in the hue of its group and stands on a hair rule */
+.mu-pl-ink.pic { stroke-width: 0.95px; }
+.mu-pl-ink.rule { stroke: var(--mu-ink-3); }
+/* a picture whose object has risen off the page into the scene (js/plate/pictures.js) */
+.mu-plate-view [data-of="pic"].away { visibility: hidden; }
+.mu-pl-meter { stroke: none; fill: var(--pl-tone, var(--mu-ink-2)); opacity: 0.85; }
+
+/* Motion layer */
+.mu-pl-veil { fill: var(--mu-paper); }
+.mu-pl-token { fill: var(--mu-accent); stroke: var(--mu-paper-lit); stroke-width: 1.5px; }
+.mu-pl-ring { fill: none; stroke: var(--mu-accent); stroke-width: 1.5px; stroke-linecap: round; }
+.mu-pl-delta { fill: var(--mu-accent); stroke: var(--mu-paper-lit); stroke-width: 0.8px; }
+.mu-pl-count { fill: var(--mu-accent); stroke: var(--mu-paper-lit); stroke-width: 1.2px; }
+.mu-pl-select { fill: none; stroke: var(--mu-focus); stroke-width: 1.5px; stroke-linecap: round; }
+.mu-pl-select.line { stroke-width: 6px; opacity: 0.3; }
+
+/* Type: the serif for titles and prose, the sans for labels, the mono for values.
+   No class on a plate is set in small capitals: a small capital is only as tall as a lower-case x,
+   so a tag "at 11 px" was drawn about 5 px tall. Tags, event names and titles are told apart by
+   weight and hue instead, and their capitals are as tall as those of any other text
+   (tests/plate-legible.test.mjs measures this). */
+.mu-pl-t { font-family: var(--mu-font-sans); font-weight: var(--mu-weight-regular); fill: var(--mu-ink); font-kerning: normal; font-variant-caps: normal; }
+.mu-pl-t.title { font-family: var(--mu-font-serif); letter-spacing: -0.005em; }
+.mu-pl-t.plate-no, .mu-pl-t.scale-note { letter-spacing: 0.03em; fill: var(--mu-ink-3); }
+.mu-pl-t.imprint, .mu-pl-t.stamp-more { font-family: var(--mu-font-serif); font-style: italic; fill: var(--mu-ink-3); }
+.mu-pl-t.caption { font-family: var(--mu-font-serif); font-style: italic; fill: var(--mu-ink-2); }
+.mu-pl-t.caption .fig { font-style: normal; fill: var(--mu-ink); }
+.mu-pl-t.legend { fill: var(--mu-ink-2); }
+.mu-pl-t.stamp-head { font-weight: var(--mu-weight-sans-bold); }
+.mu-pl-t .stamp-sub { font-weight: var(--mu-weight-regular); fill: var(--mu-ink-3); }
+.mu-pl-t.stamp-row { fill: var(--mu-ink-2); }
+.mu-pl-t.stamp-row.flag { fill: var(--mu-ink); font-weight: var(--mu-weight-sans-bold); }
+.mu-pl-t.stamp-row.now { fill: var(--mu-accent-ink); }   /* the finding this step points at */
+.mu-pl-t.stamp-wait { font-family: var(--mu-font-serif); font-style: italic; fill: var(--mu-ink-3); }
+
+.mu-pl-t.node { letter-spacing: 0.01em; }
+.mu-pl-t.node.strong { font-weight: var(--mu-weight-sans-bold); }
+.mu-pl-t.node.italic { font-family: var(--mu-font-serif); font-style: italic; }
+.mu-pl-t.node.ghost { fill: var(--mu-ink-3); }   /* a ghost's outline is faint; its name must still be read */
+.mu-pl-t.group { font-weight: var(--mu-weight-sans-bold); fill: var(--pl-tone-ink, var(--mu-ink-3)); }
+.mu-pl-t.value, .mu-pl-t.tick { font-family: var(--mu-font-mono); fill: var(--mu-ink-2); font-variant-numeric: tabular-nums lining-nums; }
+.mu-pl-t.value.read { fill: var(--pl-tone-ink, var(--mu-ink)); }
+.mu-pl-t.tag, .mu-pl-t.axis, .mu-pl-t.var { font-family: var(--mu-font-serif); font-style: italic; fill: var(--mu-ink-2); }
+.mu-pl-t.badge { font-weight: var(--mu-weight-sans-bold); }
+.mu-pl-t.handle, .mu-pl-t.button { fill: var(--mu-ink-2); }
+.mu-pl-t.curve-end { fill: var(--pl-tone-ink, var(--mu-ink)); }
+
+/* Labels never sit on ink or wash without a halo of paper under them */
+.mu-pl-t.label, .mu-pl-t.mark-note, .mu-pl-t.blocked, .mu-pl-t.mark-tag, .mu-pl-t.group, .mu-pl-t.tag, .mu-pl-t.read, .mu-pl-t.curve-end, .mu-pl-labelg[data-type="edge"] .mu-pl-t, .mu-pl-labelg[data-type="derived"] .mu-pl-t { paint-order: stroke; stroke: var(--mu-paper-lit); stroke-width: 3px; stroke-linejoin: round; }
+.mu-pl-t.label .strong { font-weight: var(--mu-weight-sans-bold); }
+.mu-pl-t.label .mono { font-family: var(--mu-font-mono); fill: var(--mu-ink-2); }
+.mu-pl-t.label .italic, .mu-pl-t.mark-note { font-family: var(--mu-font-serif); font-style: italic; fill: var(--mu-ink-2); }
+.mu-pl-t.mark-tag { font-weight: var(--mu-weight-sans-bold); fill: var(--mu-accent-ink); }
+.mu-pl-t.blocked { font-family: var(--mu-font-serif); font-style: italic; fill: var(--mu-accent-ink); }
+.mu-pl-t.count { font-family: var(--mu-font-mono); font-weight: var(--mu-weight-mono-bold); fill: var(--mu-paper-lit); }
+
+/* Register and note */
+.mu-pl-t .reg-name { fill: var(--mu-ink-3); }
+.mu-pl-t.note-head { font-weight: var(--mu-weight-sans-bold); fill: var(--mu-ink-2); }
+.mu-pl-t .reg-value { fill: var(--mu-ink); font-variant-numeric: tabular-nums lining-nums; }
+.mu-pl-t.note-body { font-family: var(--mu-font-serif); font-style: italic; fill: var(--mu-ink-2); }
+
+/* Hit targets: every node, edge and control is reachable by pointer and by keyboard */
+.mu-pl-hit { fill: var(--mu-ink); fill-opacity: 0; stroke: none; cursor: pointer; outline: none; pointer-events: all; }
+.mu-pl-hit[data-shape="line"] { fill: none; stroke: var(--mu-ink); stroke-opacity: 0; stroke-width: 15px; stroke-linecap: round; pointer-events: stroke; }
+.mu-pl-hit:hover { fill-opacity: 0.045; }
+.mu-pl-hit[data-shape="line"]:hover { stroke-opacity: 0.07; }
+.mu-pl-hit:focus-visible { stroke: var(--mu-focus); stroke-width: var(--mu-focus-width); stroke-opacity: 1; }
+.mu-pl-hit[data-shape="line"]:focus-visible { stroke: var(--mu-focus); stroke-opacity: 0.4; stroke-width: 9px; }
+
+/* Controls on the sheet */
+.mu-pl-slider, .mu-pl-button { pointer-events: auto; outline: none; }
+.mu-pl-slider { cursor: ew-resize; touch-action: none; }
+.mu-pl-button { cursor: pointer; }
+.mu-pl-knob { fill: var(--mu-ink); stroke: var(--mu-paper-lit); stroke-width: 1px; }
+.mu-pl-track { fill: var(--mu-ink); fill-opacity: 0; stroke: none; }
+.mu-pl-pad { fill: var(--mu-ink); fill-opacity: 0; stroke: none; }   /* the larger square a button is taken by */
+.mu-pl-button .mu-pl-track { fill: var(--mu-paper-lit); fill-opacity: 0.9; stroke: var(--mu-rule); stroke-width: var(--mu-stroke-hair); }
+.mu-pl-button[aria-pressed="true"] .mu-pl-track { fill: var(--mu-paper-3); stroke: var(--mu-ink); }
+.mu-pl-slider:hover .mu-pl-knob { fill: var(--mu-ink-2); }
+.mu-pl-slider:focus-visible .mu-pl-track, .mu-pl-button:focus-visible .mu-pl-track { stroke: var(--mu-focus); stroke-width: var(--mu-focus-width); }
+
+@media (forced-colors: active) {
+  .mu-pl-ink, .mu-pl-leader { stroke: CanvasText; }
+  .mu-pl-t { fill: CanvasText; stroke: none; }
+  .mu-pl-wash, .mu-pl-grain, .mu-pl-veil { display: none; }
+  .mu-pl-hit:focus-visible { stroke: Highlight; }
+}

@@ -1,0 +1,96 @@
+/*
+ * The grammar proof page (assets/grammar-proof.html, docs/research/41). Laptop widths only: 1440 and 1024.
+ * Wide: today's frame | the grammar | the reading panel. 1024: today's frame | the grammar, the panel below.
+ * Colours and fonts are tokens. The fill rules at the end are the ones css/figure.css lacks for filled ink
+ * marks (taper bodies, heads, tabs); they are proposed for adoption into css/figure.css (note 41 §6).
+ */
+
+.gp {
+  margin: 0;
+  background: var(--mu-paper);
+  color: var(--mu-ink);
+  font-family: var(--mu-font-ui);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.gp__head {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 14px 24px 10px;
+  border-bottom: 1px solid var(--mu-rule-soft);
+}
+
+.gp__title { margin: 0; font-size: 18px; font-weight: 600; white-space: nowrap; }
+
+.gp__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.gp__tab, .gp__ctl, .gp__say {
+  font: inherit;
+  color: var(--mu-ink);
+  background: var(--mu-paper-lit);
+  border: 1px solid var(--mu-rule);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.gp__tab[aria-selected="true"], .gp__ctl[aria-pressed="true"] {
+  background: var(--mu-ink);
+  color: var(--mu-paper-lit);
+  border-color: var(--mu-ink);
+}
+
+.gp__ctl:disabled { opacity: 0.45; cursor: default; }
+
+.gp__tab:focus-visible, .gp__ctl:focus-visible, .gp__say:focus-visible {
+  outline: var(--mu-focus-width) solid var(--mu-focus);
+  outline-offset: var(--mu-focus-offset);
+}
+
+.gp__main {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 300px;
+  grid-template-areas: "before stage read";
+  gap: 20px;
+  padding: 16px 24px 24px;
+  align-items: start;
+}
+
+.gp__before { grid-area: before; margin: 0; }
+.gp__before img { display: block; width: 100%; height: auto; border: 1px solid var(--mu-rule); border-radius: 8px; }
+.gp__before figcaption { margin-top: 8px; color: var(--mu-ink-2); font-size: 13px; }
+.gp__label { margin: 0 0 6px; color: var(--mu-ink-3); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.gp__stagecol { grid-area: stage; min-width: 0; }
+.gp__ctls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.gp__stage { position: relative; width: 100%; }
+.gp__stage .mu-fig { height: auto; }
+.gp__stage .mu-fig__alt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gp__still { position: absolute; object-fit: cover; border-radius: 2px; pointer-events: none; }
+.gp__still--dim { opacity: 0.3; }
+.gp__caption { margin: 10px 0 0; color: var(--mu-ink); font-size: 14px; }
+.gp__hint { margin: 6px 0 0; color: var(--mu-ink-2); font-size: 14px; }
+.gp__note { margin: 4px 0 0; color: var(--mu-accent-ink); font-size: 14px; min-height: 1.4em; }
+
+.gp__read { grid-area: read; min-width: 0; }
+.gp__read h2 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--mu-ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
+.gp__legend { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.gp__legend svg { width: 44px; height: 14px; vertical-align: middle; margin-right: 8px; overflow: visible; }
+.gp__says { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 4px; max-height: 360px; overflow-y: auto; }
+.gp__say { border-radius: 8px; text-align: left; width: 100%; font-size: 13px; padding: 4px 8px; }
+.gp__say:hover, .gp__say:focus-visible { background: var(--mu-accent-wash); }
+.gp__metrics { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0 0 16px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.gp__metrics dt { color: var(--mu-ink-2); }
+.gp__metrics dd { margin: 0; }
+.gp__gaps { margin: 0; padding-left: 18px; font-size: 13px; color: var(--mu-ink-2); }
+
+@media (max-width: 1279px) {
+  .gp__main { grid-template-columns: 196px minmax(0, 1fr); grid-template-areas: "before stage" "read read"; }
+  .gp__read { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .gp__says { max-height: none; }
+}
+
+/* The filled ink marks moved to css/figure.css (every figure uses them now). */

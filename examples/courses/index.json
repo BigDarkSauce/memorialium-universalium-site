@@ -1,0 +1,30 @@
+{
+ "courses": [
+  {
+   "id": "energy-reader",
+   "title": "Energy: A Short Reader",
+   "file": "energy-reader.course.json",
+   "kind": "pdf",
+   "units": 6,
+   "blurb": "Heat engines, the Carnot limit and entropy, then the same bookkeeping inside the living cell: light captured, sugar built, sugar burned. Six lessons and a chart that follows one joule from sunlight to the air."
+  },
+  {
+   "id": "statistics-beginners",
+   "title": "Statistics for Beginners",
+   "file": "statistics-beginners.course.json",
+   "kind": "pptx",
+   "units": 5,
+   "blurb": "A slide deck on reasoning from data, rebuilt as five lessons: describing, conditional probability, sampling, a debate over what a p-value licenses and a proof about twenty tests. The capstone charts one study from question to report."
+  }
+ ],
+ "samples": [
+  {
+   "id": "opisanie-dannyh",
+   "title": "Описание данных",
+   "file": "opisanie-dannyh.course.json",
+   "kind": "pptx",
+   "units": 1,
+   "blurb": "Короткий русский урок: пять дорог, среднее и медиана, и что происходит, когда один человек уезжает далеко. Сцена с балкой и схема от данных до отчёта."
+  }
+ ]
+}

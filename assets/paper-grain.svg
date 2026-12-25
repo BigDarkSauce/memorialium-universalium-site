@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!--
+    Paper tooth: a seamless 320px tile. It is used only as a CSS background on a fixed layer, so
+    the browser rasterises the filters once and never repaints them.
+    Two layers: fine grain, and sparse longer fibres. Both are ink-coloured with low alpha,
+    so the same tile works on the day sheet and, at lower opacity, on the night one.
+  -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.2  0 0 0 0 0.19  0.9 0.9 0.9 0 -1.16"/>
+  </filter>
+  <filter id="fibre" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011 0.19" numOctaves="2" seed="5" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.2  1.5 1.5 0 0 -1.62"/>
+  </filter>
+  <rect width="320" height="320" filter="url(#grain)"/>
+  <rect width="320" height="320" filter="url(#fibre)" opacity="0.16"/>
+</svg>

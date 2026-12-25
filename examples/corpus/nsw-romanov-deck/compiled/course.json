@@ -1,0 +1,2092 @@
+{
+ "format": "mu-course/2",
+ "source": {
+  "name": "original.pptx",
+  "kind": "pptx",
+  "hash": "9553eaf4cfab8a65",
+  "blocks": 232,
+  "licence": "CC BY 4.0",
+  "url": "https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/hsie/hsie-y11-modern-history-decline-of-romanov-dynasty-slide-deck.pptx",
+  "attribution": {
+   "by": "NSW Department of Education",
+   "licence": "CC BY 4.0",
+   "url": "https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/hsie/hsie-y11-modern-history-decline-of-romanov-dynasty-slide-deck.pptx",
+   "adapted": true,
+   "title": "The decline and fall of the Romanov dynasty",
+   "en": "Adapted from \"The decline and fall of the Romanov dynasty\" by NSW Department of Education, CC BY 4.0.",
+   "ru": "Адаптировано по материалу «The decline and fall of the Romanov dynasty», автор: NSW Department of Education, CC BY 4.0."
+  }
+ },
+ "compiled": {
+  "at": "2026-11-16",
+  "provider": "ovh",
+  "model": "gpt-oss-120b (from the cache only)",
+  "prompts": {
+   "select": 2,
+   "fill-claims": 1,
+   "fill-A7": 1,
+   "translate": 1,
+   "fill-B3": 0,
+   "fill-B1": 0,
+   "fill-B2": 0,
+   "fill-B6": 0,
+   "fill-A11": 0,
+   "fill-B5": 0
+  }
+ },
+ "summary": {
+  "units": 16,
+  "lessons": 1,
+  "matter": 4,
+  "rungs": {
+   "L1": 0,
+   "L2": 0,
+   "L3": 9,
+   "L4": 2
+  },
+  "chosen": {
+   "A1": 0,
+   "A7": 0,
+   "fallback": 8
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "Instructions for teachers",
+   "units": [
+    {
+     "id": "c1.u1",
+     "title": "Instructions for use",
+     "range": {
+      "from": 0,
+      "to": 8
+     },
+     "kind": "matter",
+     "reason": "its title names front or back matter"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Learning sequence 2",
+   "units": [
+    {
+     "id": "c2.u1",
+     "title": "Learning sequence 2",
+     "range": {
+      "from": 8,
+      "to": 21
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "8 verified claims joined by 7 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The unit is titled Learning sequence 2.",
+       "quote": "Learning sequence 2",
+       "block": 8,
+       "loc": 2
+      },
+      {
+       "id": "c2",
+       "text": "It examines the decline and fall of the Romanov dynasty.",
+       "quote": "The nature of the decline and fall of the Romanov dynasty",
+       "block": 9,
+       "loc": 2
+      },
+      {
+       "id": "c3",
+       "text": "It is for Year 11 Modern History students.",
+       "quote": "Subject: Year 11 Modern History",
+       "block": 10,
+       "loc": 2
+      },
+      {
+       "id": "c4",
+       "text": "The deck covers Lessons 4 and 9.",
+       "quote": "This deck covers Lessons 4 and 9 of the sequence",
+       "block": 14,
+       "loc": 2
+      },
+      {
+       "id": "c5",
+       "text": "Lesson 4 analyses opposition to the Romanovs through three lenses.",
+       "quote": "Analysing sources on opposition to the Romanovs - the 3 lenses of perspective, value and limitations",
+       "block": 17,
+       "loc": 3
+      },
+      {
+       "id": "c6",
+       "text": "Lesson 9 studies WWI and the regime's collapse using a source.",
+       "quote": "The First World War and the collapse of the regime - using a source as evidence",
+       "block": 19,
+       "loc": 3
+      },
+      {
+       "id": "c7",
+       "text": "Teachers can click lesson numbers to navigate.",
+       "quote": "Teacher notes: Click lesson numbers to go to specific lessons",
+       "block": 20,
+       "loc": 3
+      },
+      {
+       "id": "c9",
+       "text": "The image is a black-and-white formal portrait of the imperial family.",
+       "quote": "Black-and-white formal portrait of Tsar Nicholas II in military uniform with members of the Russian imperial family.",
+       "block": 12,
+       "loc": 2
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "of sequence",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "of sequence",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "includes lesson",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c6",
+       "type": "enables",
+       "phrase": "includes lesson",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c4",
+       "type": "example-of",
+       "phrase": "of deck",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c4",
+       "type": "example-of",
+       "phrase": "of deck",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c4",
+       "type": "supports",
+       "phrase": "navigation",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c8",
+       "reason": "citation"
+      },
+      {
+       "id": "c9>c8",
+       "reason": "end-dropped"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Lesson 4",
+   "units": [
+    {
+     "id": "c3.u1",
+     "title": "Lesson 4 – Analysing sources on opposition to the Romanovs The 3 lenses: perspective, value and limitations",
+     "range": {
+      "from": 21,
+      "to": 23
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "6 verified claims joined by 4 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The lesson analyses opposition to the Romanovs using three lenses.",
+       "quote": "Lesson 4 - Analysing sources on opposition to the Romanovs The 3 lenses: perspective, value and limitations",
+       "block": 21,
+       "loc": 4
+      },
+      {
+       "id": "c2",
+       "text": "The 3 lenses framework is the foundation for all remaining source work.",
+       "quote": "The 3 lenses framework introduced here is the foundation for all remaining source work in the sequence, including Lesson 9 and the assessment task.",
+       "block": 22,
+       "loc": 4
+      },
+      {
+       "id": "c3",
+       "text": "Lesson 4 lasts about one hour.",
+       "quote": "Duration about one hour.",
+       "block": 22,
+       "loc": 4
+      },
+      {
+       "id": "c4",
+       "text": "Students should have workbook source pages on desks before starting.",
+       "quote": "Have the student workbook source pages on desks before starting",
+       "block": 22,
+       "loc": 4
+      },
+      {
+       "id": "c5",
+       "text": "The lesson uses a gradual release: I do Lenin, we do Milyukov, you do Breshkovsky.",
+       "quote": "the lesson runs a full gradual release (I do: Lenin, we do: Milyukov, you do: Breshkovsky)",
+       "block": 22,
+       "loc": 4
+      },
+      {
+       "id": "c6",
+       "text": "Students annotate directly onto the workbook copies.",
+       "quote": "students annotate directly onto the workbook copies.",
+       "block": 22,
+       "loc": 4
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "foundation for",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "within lesson",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "before starting",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "supports analysis",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Lesson 4 - LISC",
+   "units": [
+    {
+     "id": "c4.u1",
+     "title": "Learning intentions and success criteria",
+     "range": {
+      "from": 23,
+      "to": 30
+     },
+     "kind": "matter",
+     "reason": "its title names front or back matter"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Lesson 4 - Content",
+   "units": [
+    {
+     "id": "c5.u1",
+     "title": "Connecting learning – 3 opponents of the tsar",
+     "range": {
+      "from": 30,
+      "to": 46
+     },
+     "kind": "lesson",
+     "pattern": "B1",
+     "lesson": {
+      "format": "mu-lesson/2",
+      "id": "b1-c5.u1-9553eaf4",
+      "authored": "compiled",
+      "languages": [
+       "en",
+       "ru"
+      ],
+      "source": {
+       "name": "Connecting learning – 3 opponents of the tsar",
+       "hash": "9553eaf4cfab8a65",
+       "unit": "Connecting learning – 3 opponents of the tsar",
+       "pages": {
+        "30": 6,
+        "31": 6,
+        "32": 6,
+        "33": 6,
+        "34": 6,
+        "35": 6,
+        "36": 6,
+        "37": 7,
+        "38": 7,
+        "39": 7,
+        "40": 8,
+        "41": 8,
+        "42": 8,
+        "43": 9,
+        "44": 9,
+        "45": 9
+       }
+      },
+      "pattern": {
+       "id": "B1"
+      },
+      "model": {
+       "format": "mu-chron/1",
+       "span": {
+        "from": 1844,
+        "to": 1943
+       },
+       "actors": [
+        {
+         "id": "lenin",
+         "name": {
+          "en": "Vladimir Lenin",
+          "ru": "Владимир Ленин"
+         },
+         "born": "1870",
+         "died": "1924",
+         "claim": "c1"
+        },
+        {
+         "id": "milyukov",
+         "name": {
+          "en": "Pavel Milyukov",
+          "ru": "Павел Милюков"
+         },
+         "born": "1859",
+         "died": "1943",
+         "claim": "c2"
+        },
+        {
+         "id": "breshkovsky",
+         "name": {
+          "en": "Catherine Breshkovsky",
+          "ru": "Екатерина Брешковская"
+         },
+         "born": "1844",
+         "died": "1934",
+         "claim": "c3"
+        }
+       ],
+       "events": [
+        {
+         "id": "e1",
+         "label": {
+          "en": "Lenin writes What Is To Be Done",
+          "ru": "Ленин пишет «Что делать?». "
+         },
+         "when": {
+          "from": "1902",
+          "basis": "stated"
+         },
+         "claim": "c6",
+         "actors": [
+          "lenin"
+         ]
+        },
+        {
+         "id": "e2",
+         "label": {
+          "en": "Milyukov founds the Kadets",
+          "ru": "Милюков основывает кадетов"
+         },
+         "when": {
+          "from": "1905",
+          "basis": "stated"
+         },
+         "claim": "c7",
+         "actors": [
+          "milyukov"
+         ]
+        },
+        {
+         "id": "e3",
+         "label": {
+          "en": "Breshkovsky letters published",
+          "ru": "Публикация писем Брешковской"
+         },
+         "when": {
+          "from": "1917",
+          "basis": "stated"
+         },
+         "claim": "c8",
+         "actors": [
+          "breshkovsky"
+         ]
+        },
+        {
+         "id": "e4",
+         "label": {
+          "en": "Lenin photograph taken",
+          "ru": "Сделана фотография Ленина"
+         },
+         "when": {
+          "from": "1920",
+          "basis": "stated"
+         },
+         "claim": "c4",
+         "actors": [
+          "lenin"
+         ]
+        },
+        {
+         "id": "e5",
+         "label": {
+          "en": "Breshkovsky image appears",
+          "ru": "Появляется изображение Брешковской"
+         },
+         "when": {
+          "from": "1917",
+          "basis": "stated"
+         },
+         "claim": "c5",
+         "actors": [
+          "breshkovsky"
+         ]
+        }
+       ],
+       "relations": [],
+       "sources": [
+        {
+         "id": "s1",
+         "label": {
+          "en": "Lenin photograph",
+          "ru": "Фотография Ленина"
+         },
+         "kind": "primary",
+         "made": {
+          "from": "1920",
+          "basis": "stated"
+         },
+         "about": [
+          "e4"
+         ],
+         "claim": "c4"
+        },
+        {
+         "id": "s2",
+         "label": {
+          "en": "Breshkovsky image",
+          "ru": "Изображение Брешковской"
+         },
+         "kind": "primary",
+         "made": {
+          "from": "1917",
+          "basis": "stated"
+         },
+         "about": [
+          "e5"
+         ],
+         "claim": "c5"
+        }
+       ]
+      },
+      "know": {
+       "format": "mu-know/1",
+       "nodes": [
+        {
+         "id": "c1",
+         "type": "claim",
+         "name": "Lenin lifespan",
+         "provenance": "SOURCE",
+         "quote": "Lenin (1870-1924)",
+         "anchor": {
+          "slide": 1,
+          "page": 9
+         }
+        },
+        {
+         "id": "c2",
+         "type": "claim",
+         "name": "Milyukov lifespan",
+         "provenance": "SOURCE",
+         "quote": "Milyukov (1859-1943)",
+         "anchor": {
+          "slide": 1,
+          "page": 9
+         }
+        },
+        {
+         "id": "c3",
+         "type": "claim",
+         "name": "Breshkovsky lifespan",
+         "provenance": "SOURCE",
+         "quote": "Breshkovsky (1844-1934)",
+         "anchor": {
+          "slide": 1,
+          "page": 9
+         }
+        },
+        {
+         "id": "c4",
+         "type": "claim",
+         "name": "Lenin photograph date",
+         "provenance": "SOURCE",
+         "quote": "April 1920",
+         "anchor": {
+          "slide": 1
+         }
+        },
+        {
+         "id": "c5",
+         "type": "claim",
+         "name": "Breshkovsky image date",
+         "provenance": "SOURCE",
+         "quote": "1917",
+         "anchor": {
+          "slide": 1
+         }
+        },
+        {
+         "id": "c6",
+         "type": "claim",
+         "name": "Lenin writes What Is To Be Done?",
+         "provenance": "SOURCE",
+         "quote": "What Is To Be Done? (1902)",
+         "anchor": {
+          "slide": 1,
+          "page": 9
+         }
+        },
+        {
+         "id": "c7",
+         "type": "claim",
+         "name": "Milyukov founds Kadets",
+         "provenance": "SOURCE",
+         "quote": "founded the Kadets (1905)",
+         "anchor": {
+          "slide": 1,
+          "page": 9
+         }
+        },
+        {
+         "id": "c8",
+         "type": "claim",
+         "name": "Breshkovsky letters published",
+         "provenance": "SOURCE",
+         "quote": "1917",
+         "anchor": {
+          "slide": 1
+         }
+        }
+       ],
+       "relations": []
+      },
+      "reason": {
+       "format": "mu-reason/1",
+       "questions": [
+        {
+         "id": "q1",
+         "answerNode": "n4"
+        }
+       ],
+       "nodes": [
+        {
+         "id": "n1",
+         "question": "q1",
+         "kind": "whole",
+         "type": "concept",
+         "needs": [],
+         "claim": "c1",
+         "shows": {}
+        },
+        {
+         "id": "n2",
+         "question": "q1",
+         "kind": "part",
+         "type": "evidence",
+         "needs": [
+          "n1"
+         ],
+         "claim": "c6",
+         "shows": {
+          "events": [
+           "e1"
+          ]
+         }
+        },
+        {
+         "id": "n3",
+         "question": "q1",
+         "kind": "part",
+         "type": "mechanism",
+         "needs": [
+          "n2"
+         ],
+         "claim": "c7",
+         "shows": {
+          "events": [
+           "e2"
+          ]
+         },
+         "act": {
+          "form": "place",
+          "event": "e1",
+          "type": "derive"
+         }
+        },
+        {
+         "id": "n4",
+         "question": "q1",
+         "kind": "recap",
+         "type": "outcome",
+         "needs": [
+          "n3"
+         ],
+         "claim": "c8",
+         "shows": {
+          "events": [
+           "e3"
+          ]
+         },
+         "act": {
+          "form": "order",
+          "events": [
+           "e1",
+           "e2",
+           "e3",
+           "e4"
+          ],
+          "type": "rebuild"
+         }
+        }
+       ],
+       "edges": []
+      },
+      "strings": {
+       "en": {
+        "n1.title": "Lenin lifespan",
+        "n1.body": "Vladimir Lenin lived from 1870 to 1924, a key Marxist leader.",
+        "n2.title": "Lenin writes 1902",
+        "n2.body": "In 1902 Lenin authored the pamphlet What Is To Be Done?, outlining vanguard party ideas.",
+        "n3.title": "Milyukov founds Kadets",
+        "n3.body": "Pavel Milyukov established the liberal Kadet party in 1905, seeking constitutional reform.",
+        "n4.title": "Breshkovsky letters 1917",
+        "n4.body": "Catherine Breshkovsky’s letters were published in 1917, showing populist opposition.",
+        "n3.ask": "In which year did it happen?",
+        "q1.label": "What led to 1920?",
+        "title": "Connecting learning – 3 opponents of the tsar"
+       },
+       "ru": {
+        "n1.title": "Продолжительность жизни Ленина",
+        "n1.body": "Владимир Ленин жил с 1870 по 1924 года, являясь ключевым марксистом.",
+        "n2.title": "Ленин пишет 1902",
+        "n2.body": "В 1902 году Ленин написал памфлет «Что делать?», формулируя идею авангардной партии.",
+        "n3.title": "Милюков основывает кадетов",
+        "n3.body": "Павел Милюков создал либеральную партию кадетов в 1905 году, стремясь к конституционной реформе.",
+        "n4.title": "Письма Брешковской 1917",
+        "n4.body": "Письма Екатерины Брешковской были опубликованы в 1917 году, показывая популистское сопротивление.",
+        "n3.ask": "В каком году это было?",
+        "q1.label": "Что привело к 1920 году?",
+        "title": "Связывающее обучение — 3 противника царя"
+       }
+      },
+      "lang": "en",
+      "contract": {
+       "generatedActs": {
+        "nodes": [
+         "n4",
+         "n3"
+        ],
+        "note": "These acts were built by the pipeline from the lesson's own dated events; their keys are computed from the model."
+       },
+       "questionYears": {
+        "q1": {
+         "years": [
+          1920
+         ],
+         "derived": true,
+         "kept": false,
+         "note": "The question named no year; the latest year its events state was added so the timeline can stand it as a column."
+        }
+       },
+       "scriptRepairs": [
+        "model.actors[2].name: Russian \"Кatherine Брешковская\" mixed scripts; rebuilt from the English as \"Екатерина Брешковская\""
+       ],
+       "machineTranslated": {
+        "ru": true
+       }
+      },
+      "attribution": {
+       "by": "NSW Department of Education",
+       "licence": "CC BY 4.0",
+       "url": "https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/hsie/hsie-y11-modern-history-decline-of-romanov-dynasty-slide-deck.pptx",
+       "adapted": true,
+       "title": "The decline and fall of the Romanov dynasty",
+       "en": "Adapted from \"The decline and fall of the Romanov dynasty\" by NSW Department of Education, CC BY 4.0.",
+       "ru": "Адаптировано по материалу «The decline and fall of the Romanov dynasty», автор: NSW Department of Education, CC BY 4.0."
+      }
+     },
+     "choice": {
+      "id": "B1",
+      "by": "model",
+      "reasons": [
+       "6 chronology terms",
+       "11 years named",
+       "the model chose it with 2 verified quotes"
+      ]
+     },
+     "repairs": [
+      {
+       "code": "repair-question",
+       "id": "q1",
+       "message": "every node was put under the one question q1"
+      }
+     ],
+     "russian": "machine-translated"
+    },
+    {
+     "id": "c5.u2",
+     "title": "I do: Source A (Marxist) – Lenin, What Is To Be Done? (1902)",
+     "range": {
+      "from": 46,
+      "to": 63
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "4 verified claims joined by 3 verified relations; B6 was chosen; its lesson failed the checks (proc-dangling, b6-dangling, b6-words)",
+     "choice": {
+      "id": "B6",
+      "by": "model",
+      "reasons": [
+       "4 procedure terms",
+       "the model chose it with 3 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Workers cannot develop Social-Democratic consciousness on their own.",
+       "quote": "could not have been Social-Democratic consciousness among the workers. It would have to be brought to them from without.",
+       "block": 47,
+       "loc": 10
+      },
+      {
+       "id": "c2",
+       "text": "Workers can only develop trade-union consciousness by themselves.",
+       "quote": "the working class, exclusively by its own effort, is able to develop only trade-union consciousness",
+       "block": 47,
+       "loc": 10
+      },
+      {
+       "id": "c3",
+       "text": "Trade-union consciousness means joining unions and seeking labor laws.",
+       "quote": "the conviction that it is necessary to combine in unions, fight the employers, and strive to compel the government to pass necessary labour legislation",
+       "block": 47,
+       "loc": 10
+      },
+      {
+       "id": "c4",
+       "text": "Socialist theory originated from educated members of the propertied classes.",
+       "quote": "The theory of socialism, however, grew out of the philosophic, historical, and economic theories elaborated by educated representatives of the propertied classes, by intellectuals.",
+       "block": 47,
+       "loc": 10
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "contrasts",
+       "phrase": "instead only",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "defines",
+       "phrase": "means",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c1",
+       "type": "enables",
+       "phrase": "outside source",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [],
+     "compileFaults": [
+      {
+       "code": "proc-dangling",
+       "id": "step1",
+       "message": "step \"step1\" leads nowhere"
+      },
+      {
+       "code": "proc-dangling",
+       "id": "step2",
+       "message": "step \"step2\" leads nowhere"
+      },
+      {
+       "code": "proc-dangling",
+       "id": "step3",
+       "message": "step \"step3\" leads nowhere"
+      },
+      {
+       "code": "proc-dangling",
+       "id": "step4",
+       "message": "step \"step4\" leads nowhere"
+      },
+      {
+       "code": "proc-dangling",
+       "id": "step5",
+       "message": "step \"step5\" leads nowhere"
+      },
+      {
+       "code": "b6-dangling",
+       "id": "n1",
+       "message": "node \"n1\" shows no procedure of the model"
+      },
+      {
+       "code": "b6-dangling",
+       "id": "n2",
+       "message": "node \"n2\" shows no procedure of the model"
+      },
+      {
+       "code": "b6-dangling",
+       "id": "n3",
+       "message": "node \"n3\" shows no procedure of the model"
+      },
+      {
+       "code": "b6-dangling",
+       "id": "n4",
+       "message": "node \"n4\" shows no procedure of the model"
+      },
+      {
+       "code": "b6-words",
+       "id": "n1",
+       "message": "en: the title of \"n1\" is missing or over 5 words"
+      },
+      {
+       "code": "b6-words",
+       "id": "n1",
+       "message": "en: the body of \"n1\" is missing or over 28 words"
+      },
+      {
+       "code": "b6-words",
+       "id": "n2",
+       "message": "en: the title of \"n2\" is missing or over 5 words"
+      }
+     ]
+    },
+    {
+     "id": "c5.u3",
+     "title": "We do: Source B (Liberal) – Milyukov, Russia and Its Crisis (1905) (1)",
+     "range": {
+      "from": 63,
+      "to": 82
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "4 verified claims joined by 3 verified relations; B6 was chosen; its lesson failed the checks (proc-dangling, b6-dangling, b6-words)",
+     "choice": {
+      "id": "B6",
+      "by": "ranking",
+      "reasons": [
+       "4 procedure terms",
+       "the model's quotes did not verify"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c2",
+       "text": "One Russia is future/liberty; the other is an anachronism/despotism.",
+       "quote": "One is the Russia of the future, as dreamed of by members of the liberal professions; the other is an anachronism, deeply rooted in the past, and defended in the present by an omnipotent bureaucracy. The one spells liberty; the other, despotism.",
+       "block": 65,
+       "loc": 13
+      },
+      {
+       "id": "c3",
+       "text": "The binary split flattens populists and Marxists into a single \"other Russia\".",
+       "quote": "Limitation: the good-versus-bad split simplifies Russia, flattening the populists and Marxists into one 'other Russia'.",
+       "block": 70,
+       "loc": 14
+      },
+      {
+       "id": "c4",
+       "text": "Milyukov writes from a liberal, educated-professional perspective.",
+       "quote": "Perspective: this phrase shows whose interests Milyukov represents - the educated professional class - and the position he argues from.",
+       "block": 74,
+       "loc": 14
+      },
+      {
+       "id": "c5",
+       "text": "The source clearly states liberal desire for freedom versus tyranny.",
+       "quote": "Value: his way of summing it up: one Russia means freedom, the other means tyranny.",
+       "block": 75,
+       "loc": 14
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "enables",
+       "phrase": "good-versus-bad",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "supports",
+       "phrase": "shows",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "highlights simplification",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c1",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c6",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c1>c2",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c4>c6",
+       "reason": "end-dropped"
+      }
+     ],
+     "compileFaults": [
+      {
+       "code": "proc-dangling",
+       "id": "s3",
+       "message": "step \"s3\" tests neither a known condition nor dirty hands"
+      },
+      {
+       "code": "b6-dangling",
+       "id": "n1",
+       "message": "node \"n1\" shows no procedure of the model"
+      },
+      {
+       "code": "b6-dangling",
+       "id": "n2",
+       "message": "node \"n2\" shows no procedure of the model"
+      },
+      {
+       "code": "b6-words",
+       "id": "n1",
+       "message": "en: the title of \"n1\" is missing or over 5 words"
+      },
+      {
+       "code": "b6-words",
+       "id": "n1",
+       "message": "en: the body of \"n1\" is missing or over 28 words"
+      },
+      {
+       "code": "b6-words",
+       "id": "n2",
+       "message": "en: the title of \"n2\" is missing or over 5 words"
+      },
+      {
+       "code": "b6-words",
+       "id": "n2",
+       "message": "en: the body of \"n2\" is missing or over 28 words"
+      },
+      {
+       "code": "b6-words",
+       "id": "hands-dirty",
+       "message": "en: no words for the issue \"hands-dirty\""
+      },
+      {
+       "code": "b6-words",
+       "id": "wrong-place",
+       "message": "en: no words for the issue \"wrong-place\""
+      },
+      {
+       "code": "b6-words",
+       "id": "unmet",
+       "message": "en: no words for the issue \"unmet\""
+      },
+      {
+       "code": "b6-words",
+       "id": "end-unclean",
+       "message": "en: no words for the issue \"end-unclean\""
+      },
+      {
+       "code": "b6-words",
+       "id": "none",
+       "message": "en: no words for the issue \"none\""
+      }
+     ]
+    },
+    {
+     "id": "c5.u4",
+     "title": "You do: Source C (Populist/SR) – Breshkovsky (1917) (1)",
+     "range": {
+      "from": 82,
+      "to": 98
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L4",
+     "rungReason": "its 5 relations all hang from one claim (a star, not a chain of reasoning), so the part is read with its quotes",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Peasants have improved and become hardly recognizable.",
+       "quote": "The peasants have improved and developed till they are hardly recognizable",
+       "block": 84,
+       "loc": 16
+      },
+      {
+       "id": "c2",
+       "text": "Peasants no longer believe in the Czar and seek freedom.",
+       "quote": "She no longer believes in her Czar; she knows what he is worth; and, conscious of her own strength and her ability to act for her own welfare, she is asking for freedom",
+       "block": 84,
+       "loc": 16
+      },
+      {
+       "id": "c3",
+       "text": "Peasants now read and understand the distributed books and pamphlets.",
+       "quote": "now read and understand perfectly the books and pamphlets that we distribute among them by hundreds of thousands",
+       "block": 84,
+       "loc": 16
+      },
+      {
+       "id": "c4",
+       "text": "Breshkovsky's claim about peasants rejecting the tsar is hope, not fact.",
+       "quote": "Limitation: Breshkovsky's claim that the peasants have turned against the tsar is her hope rather than a proven fact.",
+       "block": 89,
+       "loc": 17
+      },
+      {
+       "id": "c5",
+       "text": "The source uses emotional language to elicit American sympathy.",
+       "quote": "Perspective: strong, emotional language designed to make American readers feel sympathy.",
+       "block": 91,
+       "loc": 17
+      },
+      {
+       "id": "c6",
+       "text": "The source illustrates the populist method of spreading ideas to peasants.",
+       "quote": "Value: shows the populist (SR) method of spreading revolutionary ideas among the peasantry.",
+       "block": 92,
+       "loc": 17
+      },
+      {
+       "id": "c7",
+       "text": "The 1917 publication was edited by an American suffragist, mediating translation.",
+       "quote": "published 1917 and edited by an American suffragist so mediated by translation and selection.",
+       "block": 96,
+       "loc": 18
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "enables",
+       "phrase": "so they",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c2",
+       "type": "supports",
+       "phrase": "to show them",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c6",
+       "type": "contrasts",
+       "phrase": "but also",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c7",
+       "type": "part-of",
+       "phrase": "part of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "supports",
+       "phrase": "shows method",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c5.u5",
+     "title": "Some common traps",
+     "range": {
+      "from": 98,
+      "to": 116
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "8 verified claims joined by 5 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Perspective is evidence, not a flaw.",
+       "quote": "perspective is evidence, not a flaw",
+       "block": 99,
+       "loc": 19
+      },
+      {
+       "id": "c2",
+       "text": "A one-sided source is often the best evidence of what a group believed.",
+       "quote": "A one-sided source is often the best evidence of what a group believed.",
+       "block": 99,
+       "loc": 19
+      },
+      {
+       "id": "c4",
+       "text": "Value and limitation are not opposites; historians consider both together.",
+       "quote": "Value and limitation are not opposites - historians consider both together",
+       "block": 101,
+       "loc": 19
+      },
+      {
+       "id": "c5",
+       "text": "Both value and limitation depend on the purpose of the analysis.",
+       "quote": "both depend on the purpose of the analysis.",
+       "block": 101,
+       "loc": 19
+      },
+      {
+       "id": "c6",
+       "text": "Lenin is highly valuable for Bolshevik theory and strictly limited on actual worker support.",
+       "quote": "Lenin is highly valuable for Bolshevik theory and strictly limited on actual worker support",
+       "block": 101,
+       "loc": 19
+      },
+      {
+       "id": "c7",
+       "text": "The same feature drives both value and limitation.",
+       "quote": "as the same feature drives both.",
+       "block": 101,
+       "loc": 19
+      },
+      {
+       "id": "c8",
+       "text": "Students should link a group's methods and support base to how easily the state can repress it.",
+       "quote": "Steer students toward linking a group's methods and base of support to how easily the state could repress it.",
+       "block": 111,
+       "loc": 20
+      },
+      {
+       "id": "c9",
+       "text": "Lenin's small vanguard versus ideas spread among millions of peasants.",
+       "quote": "Lenin's small vanguard versus ideas spread among millions of peasants.",
+       "block": 111,
+       "loc": 20
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "enables",
+       "phrase": "provides evidence",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "supports",
+       "phrase": "shows",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "enables",
+       "phrase": "applies to",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "supports",
+       "phrase": "shows",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c8",
+       "type": "example-of",
+       "phrase": "example",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c3",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c3>c1",
+       "reason": "end-dropped"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "Lesson 9",
+   "units": [
+    {
+     "id": "c6.u1",
+     "title": "Lesson 9 – The First World War and the collapse of the regime – value, limitations and own knowledge",
+     "range": {
+      "from": 116,
+      "to": 118
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "6 verified claims joined by 5 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Lesson 9 is the second of two WWI lessons and the last source lesson preparing students for the assessment task.",
+       "quote": "This is the second of the two WWI lessons and the last source lesson that will prepare students for the assessment task.",
+       "block": 117,
+       "loc": 22
+      },
+      {
+       "id": "c2",
+       "text": "Lesson 8 applied the perspective lens to the war, building on the source-analysis framework from Lessons 4 and 7.",
+       "quote": "Lesson 8 applied the perspective lens to the war, building on the source-analysis framework practised in Lessons 4 and 7.",
+       "block": 117,
+       "loc": 22
+      },
+      {
+       "id": "c3",
+       "text": "Lesson 9 extends to the full framework.",
+       "quote": "This extends to the full framework.",
+       "block": 117,
+       "loc": 22
+      },
+      {
+       "id": "c4",
+       "text": "Lesson 9 covers value, limitations and own-knowledge and ends in an extended writing task.",
+       "quote": "Value, limitations and the own-knowledge and ends in an extended writing task.",
+       "block": 117,
+       "loc": 22
+      },
+      {
+       "id": "c5",
+       "text": "Student resources Activity 21 and 22 are on desks.",
+       "quote": "Have Student resource - Activity 21 and 22 on desks.",
+       "block": 117,
+       "loc": 22
+      },
+      {
+       "id": "c6",
+       "text": "The lesson duration is about one hour.",
+       "quote": "Duration about one hour.",
+       "block": 117,
+       "loc": 22
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "precedes",
+       "phrase": "before",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c1",
+       "to": "c4",
+       "type": "enables",
+       "phrase": "leads to",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c4",
+       "type": "supports",
+       "phrase": "provides",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "enables",
+       "phrase": "builds on",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "part of",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": "Lesson 9 - LISC",
+   "units": [
+    {
+     "id": "c7.u1",
+     "title": "Learning intentions and success criteria",
+     "range": {
+      "from": 118,
+      "to": 127
+     },
+     "kind": "matter",
+     "reason": "its title names front or back matter"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": "Lesson 9 - content",
+   "units": [
+    {
+     "id": "c8.u1",
+     "title": "Connecting learning – last lesson",
+     "range": {
+      "from": 127,
+      "to": 154
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 6 verified relations; B1 was chosen; its lesson failed the checks (b1-thin)",
+     "choice": {
+      "id": "B1",
+      "by": "ranking",
+      "reasons": [
+       "5 chronology terms",
+       "11 years named"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The regime reasserted autocracy rather than reforming",
+       "quote": "regime reasserted autocracy rather than reforming",
+       "block": 131,
+       "loc": 24
+      },
+      {
+       "id": "c2",
+       "text": "The home front faced hunger and shortages",
+       "quote": "home front faced hunger and shortages",
+       "block": 131,
+       "loc": 24
+      },
+      {
+       "id": "c3",
+       "text": "Soldiers' loyalty eroded by losses and supply failure",
+       "quote": "soldiers' loyalty eroded by losses and supply failure",
+       "block": 131,
+       "loc": 24
+      },
+      {
+       "id": "c4",
+       "text": "Conscription pulled peasants off the land",
+       "quote": "conscription pulling peasants off the land",
+       "block": 141,
+       "loc": 26
+      },
+      {
+       "id": "c5",
+       "text": "Railways were failing",
+       "quote": "railways failing",
+       "block": 142,
+       "loc": 26
+      },
+      {
+       "id": "c6",
+       "text": "Prices rose faster than wages",
+       "quote": "prices rising faster than wages",
+       "block": 143,
+       "loc": 26
+      },
+      {
+       "id": "c7",
+       "text": "The government could not fix the crisis",
+       "quote": "a government unable to fix any of it",
+       "block": 144,
+       "loc": 26
+      },
+      {
+       "id": "c8",
+       "text": "Grain reaching market dropped from 12.4% to 7.4% during WWI",
+       "quote": "Grain reaching the market dropped from 12.4 per cent to 7.4 per cent during WWI.",
+       "block": 150,
+       "loc": 27
+      },
+      {
+       "id": "c9",
+       "text": "Bread prices rose 300-400% while wages rose only 50%",
+       "quote": "bread prices rose by 300 to 400 per cent, but wages rose only 50 per cent.",
+       "block": 153,
+       "loc": 27
+      },
+      {
+       "id": "c10",
+       "text": "Food riots exploded from about 20 in 1915 to 288 in 1916",
+       "quote": "Food riots: about 20 in 1915 to 288 in 1916.",
+       "block": 148,
+       "loc": 27
+      }
+     ],
+     "relations": [
+      {
+       "from": "c4",
+       "to": "c8",
+       "type": "causes",
+       "phrase": "causes",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c8",
+       "type": "causes",
+       "phrase": "causes",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c9",
+       "type": "causes",
+       "phrase": "causes",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c10",
+       "type": "causes",
+       "phrase": "causes",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c9",
+       "type": "enables",
+       "phrase": "leads to",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "enables",
+       "phrase": "leads to",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [],
+     "compileFaults": [
+      {
+       "code": "b1-thin",
+       "id": "",
+       "message": "too thin for a chronology lesson: 3 event(s) of at least 5"
+      }
+     ]
+    },
+    {
+     "id": "c8.u2",
+     "title": "Activity 22 – using a source as evidence",
+     "range": {
+      "from": 154,
+      "to": 168
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "6 verified claims joined by 6 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The photo shows ordinary people, mostly women, queuing in the snow.",
+       "quote": "It shows ordinary people, mostly women, queuing in the snow.",
+       "block": 162,
+       "loc": 29
+      },
+      {
+       "id": "c2",
+       "text": "Perspective is a fact, not a flaw.",
+       "quote": "Perspective is a fact, not a flaw.",
+       "block": 163,
+       "loc": 29
+      },
+      {
+       "id": "c3",
+       "text": "The photograph is strong evidence of how the war affected daily life.",
+       "quote": "For a historian asking how the war affected daily life, that is strong evidence.",
+       "block": 162,
+       "loc": 29
+      },
+      {
+       "id": "c4",
+       "text": "Donald Thompson, an American journalist, took the picture in 1917 for a Western audience.",
+       "quote": "Taken by Donald Thompson, an American journalist, in Petrograd in 1917, and published in his own book for a Western readership.",
+       "block": 160,
+       "loc": 29
+      },
+      {
+       "id": "c5",
+       "text": "A single photograph cannot show how typical the scene was or what people thought.",
+       "quote": "It cannot tell us how typical the scene was, or what the people were thinking.",
+       "block": 166,
+       "loc": 30
+      },
+      {
+       "id": "c6",
+       "text": "Statistics show price rises but cannot display a queue in the snow.",
+       "quote": "The statistics we just looked at tell me bread rose 300 to 400 per cent and grain dried up. But a number can't show me a queue in the snow.",
+       "block": 163,
+       "loc": 29
+      }
+     ],
+     "relations": [
+      {
+       "from": "c4",
+       "to": "c2",
+       "type": "defines",
+       "phrase": "is a fact",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c3",
+       "type": "enables",
+       "phrase": "feeds straight into",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c1",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "shows reality",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c5",
+       "type": "contrasts",
+       "phrase": "but not",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c1",
+       "type": "contrasts",
+       "phrase": "but not",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "precedes",
+       "phrase": "then",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c8.u3",
+     "title": "You do: integrate your own knowledge",
+     "range": {
+      "from": 168,
+      "to": 190
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L4",
+     "rungReason": "its 3 relations all hang from one claim (a star, not a chain of reasoning), so the part is read with its quotes",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The source shows long bread queues in Petrograd in early 1917.",
+       "quote": "The source shows: long bread queues in Petrograd in early 1917.",
+       "block": 176,
+       "loc": 32
+      },
+      {
+       "id": "c2",
+       "text": "The wider context shows railways broke down and the Tsar was at the front.",
+       "quote": "The wider context shows: the railways had broken down and Nicholas II was away at the front, leaving Alexandra and Rasputin in charge of a failing government.",
+       "block": 177,
+       "loc": 32
+      },
+      {
+       "id": "c3",
+       "text": "The queues resulted from a regime that had lost control of the home front.",
+       "quote": "Together, this means: the queues were not simply poor timing - they were the result of a regime that had lost control of the home front.",
+       "block": 178,
+       "loc": 32
+      },
+      {
+       "id": "c4",
+       "text": "Own knowledge isn't decoration; it does the work the source can't.",
+       "quote": "own knowledge isn't decoration; it does the work the source can't.",
+       "block": 173,
+       "loc": 31
+      },
+      {
+       "id": "c5",
+       "text": "Source A is evidence for a historical argument about Russia, not the essay topic.",
+       "quote": "In this task, Source A is evidence to support a historical argument about Russia, not the thing you are writing about.",
+       "block": 181,
+       "loc": 33
+      },
+      {
+       "id": "c7",
+       "text": "Some problems existed before 1914, so the war wasn't the only cause of weakness.",
+       "quote": "However, some of these problems existed before 1914. Therefore, the war ...",
+       "block": 187,
+       "loc": 33
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "together this means",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "together this means",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "does the work",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c6",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c5>c6",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c6>c7",
+       "reason": "end-dropped"
+      }
+     ]
+    },
+    {
+     "id": "c8.u4",
+     "title": "Check your understanding – extended writing",
+     "range": {
+      "from": 190,
+      "to": 202
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 8 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "model",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung",
+       "the model chose it with 2 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "WWI severely weakened the Romanov regime by worsening economic and social problems.",
+       "quote": "By 1917 the First World War had severely undermined the Romanov regime by intensifying Russia's existing economic and social problems.",
+       "block": 192,
+       "loc": 34
+      },
+      {
+       "id": "c2",
+       "text": "War damage caused city food shortages, seen as long bread queues in Petrograd.",
+       "quote": "Source A shows long bread queues in Petrograd in early 1917, with women waiting in the cold for bread that often ran out.",
+       "block": 193,
+       "loc": 34
+      },
+      {
+       "id": "c3",
+       "text": "Conscripting 15.5 million men and rail breakdown caused the shortages.",
+       "quote": "This was caused by the conscription of about 15.5 million men, most of them peasants, and by the breakdown of the overloaded railways.",
+       "block": 193,
+       "loc": 34
+      },
+      {
+       "id": "c4",
+       "text": "Prices rose 300-400% while wages rose only 50%, making food unaffordable.",
+       "quote": "Prices rose 300 to 400% while wages rose only 50%, so even workers in employment could not afford to eat.",
+       "block": 193,
+       "loc": 34
+      },
+      {
+       "id": "c5",
+       "text": "Food riots surged from about 20 in 1915 to 288 in 1916.",
+       "quote": "As a result, food riots rose from about 20 in 1915 to 288 in 1916.",
+       "block": 193,
+       "loc": 34
+      },
+      {
+       "id": "c6",
+       "text": "Nicholas II took command in 1915, linking him to defeats and leaving government to Alexandra and Rasputin.",
+       "quote": "In 1915 Nicholas II left Petrograd to take personal command of the army, which tied him personally to every defeat and left government in the hands of Alexandra and Rasputin.",
+       "block": 194,
+       "loc": 34
+      },
+      {
+       "id": "c7",
+       "text": "Ministers were appointed for loyalty, not ability, and four prime ministers served in 18 months.",
+       "quote": "Ministers were appointed for loyalty rather than ability, and Russia went through 4 prime ministers in 18 months.",
+       "block": 194,
+       "loc": 34
+      },
+      {
+       "id": "c8",
+       "text": "By late 1916 monarchists questioned the regime, calling its actions stupidity or treason.",
+       "quote": "By late 1916 even monarchists had turned, with Milyukov asking of each government failure in the Duma, 'Is this stupidity, or is this treason?'",
+       "block": 194,
+       "loc": 34
+      },
+      {
+       "id": "c9",
+       "text": "Some weaknesses pre-1914 were already exposed by the 1905 Revolution.",
+       "quote": "Some of these weaknesses existed before 1914, as the 1905 Revolution had already exposed.",
+       "block": 198,
+       "loc": 35
+      },
+      {
+       "id": "c10",
+       "text": "The war turned discontent into crisis, removing army loyalty, capital food supply, and tsar credibility.",
+       "quote": "It turned manageable discontent into a crisis the regime could not contain, and it removed every means the regime had used to survive 1905 - the loyalty of the army, the food supply of the capital, and the credibility of the tsar himself.",
+       "block": 199,
+       "loc": 35
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "evidence of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c2",
+       "type": "causes",
+       "phrase": "caused",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "causes",
+       "phrase": "led to",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "shows impact",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c8",
+       "type": "enables",
+       "phrase": "led to",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c10",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "overall undermining",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "adds evidence",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "contrasts",
+       "phrase": "before war",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c8.u5",
+     "title": "Exit ticket",
+     "range": {
+      "from": 202,
+      "to": 232
+     },
+     "kind": "matter",
+     "reason": "its title names front or back matter"
+    }
+   ]
+  }
+ ],
+ "cost": {
+  "units": {
+   "c2.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c3.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c5.u1": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c5.u2": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c5.u3": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c5.u4": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c5.u5": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c6.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c8.u1": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c8.u2": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c8.u3": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c8.u4": {
+    "calls": 0,
+    "cachedCalls": 2,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   }
+  },
+  "total": {
+   "calls": 0,
+   "cachedCalls": 25,
+   "failed": 0,
+   "in": 0,
+   "out": 0,
+   "ms": 0,
+   "cost": 0,
+   "knownCost": 0
+  }
+ }
+}

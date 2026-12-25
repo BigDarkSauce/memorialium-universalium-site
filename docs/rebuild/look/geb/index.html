@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+<title>Gödel, Escher, Bach: look probe</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<main class="geb">
+  <section id="card" class="geb-card" aria-live="polite">
+    <p id="kicker" class="geb-kicker"></p>
+    <h1 id="title"></h1>
+    <ol id="talk" class="geb-talk"></ol>
+    <h2 id="checked-h" class="geb-checked-h"></h2>
+    <ul id="checked" class="geb-checked"></ul>
+    <p id="credit" class="geb-credit"></p>
+    <nav id="plates" class="geb-plates"></nav>
+  </section>
+  <svg id="plate" class="geb-plate" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img"></svg>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

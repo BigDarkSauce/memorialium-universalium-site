@@ -1,0 +1,108 @@
+/*
+ * Cartography: the plate, the question windows, the chart verdicts.
+ * Colours and fonts come from tokens.css only. The three pens are named here:
+ * the pencil draws, the pastel fills, the gel pen says what matters.
+ */
+
+.carto { display: flex; flex-direction: column; min-height: 100vh; background: var(--mu-paper); color: var(--mu-ink); }
+
+/* ---- the top bar ---- */
+.carto .top { display: flex; align-items: center; gap: var(--mu-space-4); padding: var(--mu-space-3) var(--mu-space-5); border-bottom: 1px solid var(--mu-rule); background: var(--mu-paper-lit); }
+.carto .top__title { font-family: var(--mu-font-sans); font-size: var(--mu-text-lg); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; margin: 0; }
+.carto-tabs { display: flex; gap: var(--mu-space-2); }
+.carto .top__tools { margin-inline-start: auto; display: flex; align-items: center; gap: var(--mu-space-3); }
+.carto-zoom { display: flex; align-items: center; gap: var(--mu-space-1); }
+.carto-zoom__label { font-family: var(--mu-font-mono); font-size: var(--mu-text-xs); min-width: 3.4em; text-align: center; color: var(--mu-ink-2); }
+#carto-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- the question windows ---- */
+.carto-strip { display: flex; gap: var(--mu-space-3); padding: var(--mu-space-4) var(--mu-space-5); overflow-x: auto; border-bottom: 1px solid var(--mu-rule); background: var(--mu-paper-2); scrollbar-width: thin; }
+.mu-carto-window { flex: 0 0 auto; width: 15.5rem; text-align: start; padding: var(--mu-space-3) var(--mu-space-4); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper-lit); color: var(--mu-ink); font: inherit; cursor: pointer; position: relative; transition: transform var(--mu-ui-d1) var(--mu-ease), box-shadow var(--mu-ui-d1) var(--mu-ease), background var(--mu-ui-d1) var(--mu-ease); }
+.mu-carto-window:hover { transform: translateY(-2px); box-shadow: var(--mu-shadow-sheet); }
+.mu-carto-window[aria-selected="true"] { background: var(--mu-paper-lit); border-color: var(--mu-accent); box-shadow: var(--mu-shadow-lift); }
+.mu-carto-window__n { position: absolute; inset-block-start: var(--mu-space-2); inset-inline-end: var(--mu-space-3); font-family: var(--mu-font-mono); font-size: var(--mu-text-2xs); color: var(--mu-ink-4); }
+.mu-carto-window__title { display: block; font-family: var(--mu-font-sans); font-weight: var(--mu-weight-sans-bold); font-size: var(--mu-text-sm); padding-inline-end: 1.6em; }
+.mu-carto-window__ask { display: block; margin-block-start: var(--mu-space-1); font-family: var(--mu-font-serif); font-size: var(--mu-text-xs); color: var(--mu-ink-2); line-height: var(--mu-leading-snug); }
+.mu-carto-window[aria-selected="true"] .mu-carto-window__title { color: var(--mu-accent-ink); }
+
+/* ---- the plate ---- */
+.carto-main { flex: 1; min-height: 0; display: flex; }
+.carto-view { flex: 1; min-width: 0; display: flex; }
+.carto-view[hidden] { display: none; }
+.carto-host { flex: 1; min-width: 0; position: relative; overflow: hidden; background: var(--mu-paper); background-image: radial-gradient(circle at 30% 20%, rgb(255 250 235 / 0.55), transparent 60%); }
+.mu-carto-plate { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; overflow: hidden; }
+.mu-carto-plate:active { cursor: grabbing; }
+
+/* the three pens */
+.mu-carto-pencil { fill: none; stroke: var(--mu-ink-2); stroke-width: 1.15px; stroke-linecap: round; stroke-linejoin: round; opacity: 0.82; }
+.mu-carto-pencil.thin { stroke-width: 0.9px; opacity: 0.6; }
+.mu-carto-gel { fill: none; stroke: var(--mu-accent); stroke-width: 2.1px; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.mu-carto-wash { fill: var(--mu-paper-lit); opacity: 0.82; }
+.mu-carto-wash2 { fill: var(--mu-paper-2); opacity: 0.72; }
+.mu-carto-solid { fill: var(--mu-paper-lit); }
+.mu-carto-rule { fill: none; stroke: var(--mu-rule); stroke-width: 1px; }
+.mu-carto-gel-text { font-family: var(--mu-font-sans); font-weight: var(--mu-weight-sans-bold); fill: var(--mu-ink); }
+.mu-carto-note { font-family: var(--mu-font-serif); fill: var(--mu-ink-2); }
+.mu-carto-faint { font-family: var(--mu-font-sans); fill: var(--mu-ink-4); }
+.mu-carto-hint { fill: none; stroke: var(--mu-ink-4); stroke-width: 1.1px; stroke-linecap: round; stroke-linejoin: round; }
+
+.mu-carto-cats [data-tone="a"] { --tone: var(--mu-a); --tone-ink: var(--mu-a-ink); --wash: var(--mu-a-wash); --wash2: var(--mu-a-wash-2); }
+.mu-carto-cats [data-tone="b"] { --tone: var(--mu-b); --tone-ink: var(--mu-b-ink); --wash: var(--mu-b-wash); --wash2: var(--mu-b-wash-2); }
+.mu-carto-cats [data-tone="c"] { --tone: var(--mu-c); --tone-ink: var(--mu-c-ink); --wash: var(--mu-c-wash); --wash2: var(--mu-c-wash-2); }
+.mu-carto-cats [data-tone="d"] { --tone: var(--mu-d); --tone-ink: var(--mu-d-ink); --wash: var(--mu-d-wash); --wash2: var(--mu-d-wash-2); }
+.mu-carto-cats [data-tone="e"] { --tone: var(--mu-e); --tone-ink: var(--mu-e-ink); --wash: var(--mu-e-wash); --wash2: var(--mu-e-wash-2); }
+.mu-carto-cat { cursor: pointer; }
+.mu-carto-plate.is-open .mu-carto-central { opacity: 0.2; }
+.mu-carto-plate.is-open .mu-carto-links { opacity: 0.22; }
+.mu-carto-cat:hover .mu-carto-gel-text { fill: var(--mu-accent-ink); }
+.mu-carto-cat.is-dim { opacity: 0.34; }
+.mu-carto-cat:focus-visible { outline: 2px solid var(--mu-focus); outline-offset: 3px; }
+.mu-carto-ghost { opacity: 0.14; }
+.mu-carto-sub { cursor: default; }
+.mu-carto-links path { opacity: 0.9; }
+
+/* ---- the isometric kit ---- */
+.mu-carto-iso .top { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-width: 1.1px; stroke-linejoin: round; }
+.mu-carto-iso .left { fill: var(--wash, var(--mu-paper-3)); stroke: var(--mu-ink); stroke-width: 1.1px; stroke-linejoin: round; }
+.mu-carto-iso .right { fill: var(--wash2, var(--mu-paper-4)); stroke: var(--mu-ink); stroke-width: 1.1px; stroke-linejoin: round; }
+.mu-carto-iso .ink { fill: none; stroke: var(--mu-ink-2); stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; }
+.mu-carto-iso .dot { fill: var(--tone, var(--mu-ink-3)); opacity: 0.9; }
+.mu-carto-iso .fill-dot { fill: var(--tone, var(--mu-ink-3)); opacity: 0.75; }
+.mu-carto-iso .outline { fill: none; stroke: var(--tone, var(--mu-ink-3)); stroke-width: 1.8px; }
+.mu-carto-iso[data-tone="a"] { --tone: var(--mu-a); --wash: var(--mu-a-wash); --wash2: var(--mu-a-wash-2); }
+.mu-carto-iso[data-tone="b"] { --tone: var(--mu-b); --wash: var(--mu-b-wash); --wash2: var(--mu-b-wash-2); }
+.mu-carto-iso[data-tone="c"] { --tone: var(--mu-c); --wash: var(--mu-c-wash); --wash2: var(--mu-c-wash-2); }
+.mu-carto-iso[data-tone="d"] { --tone: var(--mu-d); --wash: var(--mu-d-wash); --wash2: var(--mu-d-wash-2); }
+.mu-carto-iso[data-tone="e"] { --tone: var(--mu-e); --wash: var(--mu-e-wash); --wash2: var(--mu-e-wash-2); }
+.mu-carto-cat__glyph .mu-carto-iso { width: 74px; height: 74px; }
+.mu-carto-sub__glyph .mu-carto-iso { width: 60px; height: 60px; }
+
+/* ---- the charts view ---- */
+.carto-charts__list { flex: 0 0 18rem; display: flex; flex-direction: column; gap: var(--mu-space-2); padding: var(--mu-space-4); border-inline-end: 1px solid var(--mu-rule); background: var(--mu-paper-2); overflow-y: auto; }
+.carto-charts__plate { flex: 1; min-width: 0; position: relative; overflow: hidden; background: var(--mu-paper); background-image: radial-gradient(circle at 30% 20%, rgb(255 250 235 / 0.55), transparent 60%); }
+.carto-charts__plate .mu-carto-plate { height: 100%; }
+.mu-carto-charttab { display: flex; flex-direction: column; gap: var(--mu-space-1); text-align: start; padding: var(--mu-space-3); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper-lit); font: inherit; cursor: pointer; }
+.mu-carto-charttab[aria-pressed="true"] { border-color: var(--mu-accent); box-shadow: var(--mu-shadow-sheet); }
+.mu-carto-charttab__name { font-family: var(--mu-font-sans); font-weight: var(--mu-weight-sans-bold); font-size: var(--mu-text-sm); }
+.mu-carto-charttab__verdict { font-family: var(--mu-font-mono); font-size: var(--mu-text-2xs); }
+.mu-carto-charttab__verdict.is-ok { color: var(--mu-e-ink); }
+.mu-carto-charttab__verdict.is-bad { color: var(--mu-accent-ink); }
+.carto-report { flex: 0 0 30rem; min-width: 0; padding: var(--mu-space-4) var(--mu-space-5); overflow-y: auto; background: var(--mu-paper); border-inline-start: 1px solid var(--mu-rule); }
+.carto-report h2 { font-family: var(--mu-font-sans); font-size: var(--mu-text-lg); margin: 0 0 var(--mu-space-2); }
+.mu-carto-verdict { font-family: var(--mu-font-serif); font-size: var(--mu-text-sm); border-inline-start: 3px solid var(--mu-rule); padding-inline-start: var(--mu-space-3); }
+.mu-carto-verdict.is-ok { border-inline-start-color: var(--mu-e); }
+.mu-carto-verdict.is-bad { border-inline-start-color: var(--mu-accent); }
+.mu-carto-facts { list-style: none; margin: var(--mu-space-4) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--mu-space-2); }
+.mu-carto-fact { display: flex; flex-direction: column; border-bottom: 1px solid var(--mu-rule-soft); padding-block-end: var(--mu-space-2); }
+.mu-carto-fact__claim { font-family: var(--mu-font-mono); font-size: var(--mu-text-xs); }
+.mu-carto-fact__says { font-family: var(--mu-font-serif); font-size: var(--mu-text-xs); color: var(--mu-ink-2); }
+.mu-carto-fact.is-violated .mu-carto-fact__claim { color: var(--mu-accent-ink); }
+.mu-carto-fact.is-holds .mu-carto-fact__claim { color: var(--mu-e-ink); }
+
+/* ---- the foot ---- */
+.carto-foot { padding: var(--mu-space-2) var(--mu-space-5); border-top: 1px solid var(--mu-rule); background: var(--mu-paper-2); }
+.carto-foot p { margin: 0; font-family: var(--mu-font-sans); font-size: var(--mu-text-xs); color: var(--mu-ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-carto-window { transition: none; }
+}

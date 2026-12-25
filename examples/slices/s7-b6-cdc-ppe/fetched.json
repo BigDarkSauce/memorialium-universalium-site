@@ -1,0 +1,13 @@
+{
+  "id": "s7-b6-cdc-ppe",
+  "kind": "pdf",
+  "url": "https://stacks.cdc.gov/view/cdc/24767/cdc_24767_DS1.pdf",
+  "record": "https://stacks.cdc.gov/view/cdc/24767",
+  "title": "Sequence for Removing Personal Protective Equipment (PPE) = Sequence for Putting On Personal Protective Equipment (PPE), CDC poster CS250672-A (2014)",
+  "publisher": "Centers for Disease Control and Prevention (CDC Stacks)",
+  "licence": "A work of a US federal agency, in the public domain in the US; the poster's own text does not state a licence",
+  "bytes": 900360,
+  "sha256": "3ae802921918f8d58b0a10d92b16b24f4a35f447e16e0f4b8286a88e22f670c8",
+  "fetched": "2026-11-16",
+  "note": "Read only, never executed: parsed by the project's own loader (tools/fixtures/load.mjs) into ../s7-b6-ppe.source.json."
+}

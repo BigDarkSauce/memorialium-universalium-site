@@ -1,0 +1,170 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u3",
+ "authored": "hand",
+ "languages": ["en", "ru"],
+ "source": {
+  "name": "Wikipedia: Figure–ground (perception); Wikipedia: Tessellation; Wikipedia: Formal system; Wikipedia: MU puzzle",
+  "hash": "3ee699ad9c152235",
+  "unit": "Gödel, Escher, Bach course, lesson 3: figure and ground. Pages: 1 Figure–ground (perception) (revision 1385323309), 2 Tessellation (revision 1391969750), 3 Formal system (revision 1391189977), 4 MU puzzle (revision 1375248847)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Figure%E2%80%93ground_(perception)&oldid=1385323309",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u3.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Figure–ground (perception)\" (revision 1385323309), \"Tessellation\" (revision 1391969750), \"Formal system\" (revision 1391189977) and \"MU puzzle\" (revision 1375248847), CC BY-SA 4.0. The dialogues, the tiling, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Figure–ground (perception)» (правка 1385323309), «Tessellation» (правка 1391969750), «Formal system» (правка 1391189977) и «MU puzzle» (правка 1375248847), лицензия CC BY-SA 4.0. Диалоги, мозаика, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": { "id": "C1" },
+ "latinNames": ["MI", "MU", "MIU"],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "I am the dark shape. Obviously.", "ru": "Я тёмная форма. Это же очевидно." } },
+     { "who": "ground", "say": { "en": "Look again. I am exactly your shape, turned upside down.", "ru": "Посмотри ещё раз. Я в точности твоя форма, только перевёрнутая." } },
+     { "who": "figure", "say": { "en": "Then which of us is the picture?", "ru": "Так кто из нас картинка?" } },
+     { "who": "ground", "say": { "en": "Whichever one you happen to be looking at.", "ru": "Та, на которую ты сейчас смотришь." } }
+    ]
+   },
+   { "id": "tile", "kind": "tiling", "label": { "en": "One picture, two readings", "ru": "Одна картинка, два прочтения" }, "cells": 4, "seed": 2, "bump": 0.26 },
+   {
+    "id": "talk2", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "ground", "say": { "en": "You keep the theorems in a list that never ends.", "ru": "Ты держишь теоремы в списке, который никогда не кончается." } },
+     { "who": "figure", "say": { "en": "And you are everything that is not on my list.", "ru": "А ты — всё, чего в моём списке нет." } },
+     { "who": "ground", "say": { "en": "Can you tell me, for any string, which of us it belongs to?", "ru": "Можешь сказать про любую строку, кому из нас она принадлежит?" } },
+     { "who": "figure", "say": { "en": "In this game, yes: I count its I. In a richer game I might wait for ever.", "ru": "В этой игре да: я считаю её I. В игре побогаче я могла бы ждать вечно." } }
+    ]
+   },
+   { "id": "set", "kind": "theorem-set", "label": { "en": "Theorems as figure, the rest as ground", "ru": "Теоремы — фигура, остальное — фон" }, "length": 5 }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   { "id": "c.words", "type": "claim", "name": "black words are the figure, the white sheet the background", "provenance": "SOURCE", "quote": "For example, black words on a printed paper are seen as the \"figure\", and the white sheet as the \"background\".", "anchor": { "page": 1 } },
+   { "id": "c.edge", "type": "claim", "name": "the separating edge belongs to neither side", "provenance": "SOURCE", "quote": "However, it is sometimes difficult to distinguish between the two because the edge that would separate figure from ground is part of neither, equally defining both the figure and the background.", "anchor": { "page": 1 } },
+   { "id": "c.reversal", "type": "claim", "name": "figure–ground reversal swaps the colours", "provenance": "SOURCE", "quote": "Figure–ground reversal may be used as an intentional visual design technique in which an existing image's foreground and background colors are purposely swapped to create new images.", "anchor": { "page": 1 } },
+   { "id": "c.observer", "type": "claim", "name": "figure and ground depend on the observer", "provenance": "SOURCE", "quote": "The concept of figure and ground fully depends on the observer and not on the item itself.", "anchor": { "page": 1 } },
+   { "id": "c.tess", "type": "claim", "name": "a tiling covers a surface with no overlaps and no gaps", "provenance": "SOURCE", "quote": "A tessellation or tiling is the covering of a surface, often a plane, using one or more geometric shapes, called tiles, with no overlaps and no gaps.", "anchor": { "page": 2 } },
+   { "id": "c.congruent", "type": "claim", "name": "in a monohedral tiling all tiles are congruent", "provenance": "SOURCE", "quote": "A monohedral tiling is a tessellation in which all tiles are congruent; it has only one prototile.", "anchor": { "page": 2 } },
+   { "id": "c.theorems", "type": "claim", "name": "a formal system defines its set of theorems", "provenance": "SOURCE", "quote": "Once a formal system is given, one can define the set of theorems which can be proved inside the formal system.", "anchor": { "page": 3 } },
+   { "id": "c.nodecide", "type": "claim", "name": "there may be no procedure deciding whether a formula is a theorem", "provenance": "SOURCE", "quote": "Unlike the grammar for WFFs, there is no guarantee that there will be a decision procedure for deciding whether a given WFF is a theorem or not.", "anchor": { "page": 3 } },
+   { "id": "c.recursive", "type": "claim", "name": "recursive and recursively enumerable formal systems", "provenance": "SOURCE", "quote": "A formal system is said to be recursive (i.e. effective) or recursively enumerable if the set of axioms and the set of inference rules are decidable sets or semidecidable sets, respectively.", "anchor": { "page": 3 } },
+   { "id": "c.criterion", "type": "claim", "name": "a string is derivable exactly when three properties hold", "provenance": "SOURCE", "quote": "More generally, an arbitrarily given string x can be derived from MI by the above four rules if, and only if, x respects the three following properties:", "anchor": { "page": 4 } },
+   { "id": "c.notdiv", "type": "claim", "name": "the count of I is not divisible by 3", "provenance": "SOURCE", "quote": "the number of I in x is not divisible by 3.", "anchor": { "page": 4 } },
+   { "id": "c.search", "type": "claim", "name": "a search inside the system would run forever", "provenance": "SOURCE", "quote": "Working within the system, an algorithm could successively generate every valid string of symbols in an attempt to generate MU, and though it would never succeed, it would search forever, never deducing that the quest was futile.", "anchor": { "page": 4 } }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [{ "id": "q1", "answerNode": "f6" }, { "id": "q2", "answerNode": "g7" }],
+  "nodes": [
+   { "id": "f1", "question": "q1", "kind": "pose", "type": "concept", "claim": "c.words", "needs": [], "shows": { "plate": "talk" } },
+   { "id": "f2", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.tess", "needs": ["f1"], "shows": { "plate": "tile", "step": 0 } },
+   { "id": "f3", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.tess", "needs": ["f2"], "shows": { "plate": "tile", "step": 0 },
+     "act": { "type": "derive", "form": "value", "plate": "tile", "ask": { "what": "share" } } },
+   { "id": "f4", "question": "q1", "kind": "predict", "type": "mechanism", "claim": "c.congruent", "needs": ["f3"], "shows": { "plate": "tile", "step": 0 },
+     "act": { "type": "transfer", "form": "pick", "plate": "tile", "ask": { "what": "motion" }, "options": ["half", "quarter", "mirror", "shift"], "choices": ["half", "quarter", "mirror", "shift"],
+       "values": { "half": "half-turn", "quarter": "quarter-turn", "mirror": "mirror", "shift": "shift" },
+       "labels": { "half": { "en": "a half turn about the centre", "ru": "поворот на пол-оборота вокруг центра" }, "quarter": { "en": "a quarter turn", "ru": "поворот на четверть оборота" }, "mirror": { "en": "a mirror across the middle", "ru": "отражение через середину" }, "shift": { "en": "a shift by half a cell", "ru": "сдвиг на полклетки" } } } },
+   { "id": "f5", "question": "q1", "kind": "transform", "type": "mechanism", "claim": "c.reversal", "needs": ["f4"], "shows": { "plate": "tile", "step": 1 } },
+   { "id": "f6", "question": "q1", "kind": "reveal", "type": "principle", "claim": "c.edge", "also": ["c.observer"], "needs": ["f5"], "shows": { "plate": "tile", "step": 1 } },
+   { "id": "g1", "question": "q2", "kind": "pose", "type": "concept", "claim": "c.theorems", "needs": [], "shows": { "plate": "talk2" } },
+   { "id": "g2", "question": "q2", "kind": "whole", "type": "concept", "claim": "c.theorems", "needs": ["g1"], "shows": { "plate": "set", "step": 1 } },
+   { "id": "g3", "question": "q2", "kind": "derive", "type": "mechanism", "claim": "c.criterion", "also": ["c.notdiv"], "needs": ["g2"], "shows": { "plate": "set", "step": 2 },
+     "act": { "type": "derive", "form": "value", "plate": "set", "ask": { "what": "count", "length": 4 } } },
+   { "id": "g4", "question": "q2", "kind": "predict", "type": "condition", "claim": "c.notdiv", "needs": ["g3"], "shows": { "plate": "set", "step": 2 },
+     "act": { "type": "transfer", "form": "pick", "plate": "set", "ask": { "what": "ground" }, "options": ["w1", "w2", "w3", "w4"], "choices": ["w1", "w2", "w3", "w4"],
+       "values": { "w1": "MIUI", "w2": "MIIIU", "w3": "MUIU", "w4": "MIIUII" },
+       "labels": { "w1": { "en": "M I U I", "ru": "строка M I U I" }, "w2": { "en": "M I³ U", "ru": "строка M I³ U" }, "w3": { "en": "M U I U", "ru": "строка M U I U" }, "w4": { "en": "M I² U I²", "ru": "строка M I² U I²" } } } },
+   { "id": "g5", "question": "q2", "kind": "derive", "type": "mechanism", "claim": "c.criterion", "also": ["c.notdiv"], "needs": ["g4"], "shows": { "plate": "set", "step": 2 },
+     "act": { "type": "derive", "form": "value", "plate": "set", "ask": { "what": "upto", "length": 5 } } },
+   { "id": "g6", "question": "q2", "kind": "reveal", "type": "principle", "claim": "c.recursive", "also": ["c.nodecide"], "needs": ["g5"], "shows": { "plate": "set", "step": 2 } },
+   { "id": "g7", "question": "q2", "kind": "recap", "type": "outcome", "claim": "c.search", "needs": ["g6"], "shows": { "plate": "set", "step": 2 } }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Figure and ground",
+   "q1.label": "Which shape is the picture?",
+   "q1.hook": "Which shape is the picture?",
+   "q1.hookBody": "One curve cuts each square of a tiling in two. Read the dark as the figure, then swap the colours and read again.",
+   "q2.label": "Theorems as a figure",
+   "q2.hook": "Is the ground drawable?",
+   "q2.hookBody": "Set out every short MIU string. The theorems make a figure; the rest is its ground. Can both be drawn by a rule?",
+   "f1.title": "Words on paper",
+   "f1.body": "Black words on a white sheet: we see the words as figure and the sheet as background.",
+   "f2.title": "A tiling, no gaps",
+   "f2.body": "One curve cuts each square in two. Dark and light cover the plane with no overlaps and no gaps.",
+   "f3.title": "Measure the figure",
+   "f3.body": "The dark piece and the light piece share each cell between them. Compare their areas.",
+   "f3.ask": "What percent of a cell is the dark figure?",
+   "f4.title": "Find the motion",
+   "f4.body": "All the tiles here are congruent. Which motion carries the dark piece of a cell exactly onto its light piece?",
+   "f5.title": "Swap the colours",
+   "f5.body": "Keep the lines and swap the colours. Now the old ground stands forward as the figure.",
+   "f6.title": "The edge belongs to neither",
+   "f6.body": "The cutting curve belongs to neither side. Which one is the figure depends on the viewer, not on the picture.",
+   "g1.title": "The set of theorems",
+   "g1.body": "Once a formal system is given, its theorems form a set: everything its rules can prove.",
+   "g2.title": "Theorems make a figure",
+   "g2.body": "Every string of one M and then I and U, up to five letters. The theorems are shaded: the figure.",
+   "g3.title": "Test a row",
+   "g3.body": "The test from outside: the count of I must not be divisible by 3. Apply it to the row of four letters.",
+   "g3.ask": "How many theorems have exactly four letters?",
+   "g4.title": "Find the ground",
+   "g4.body": "Count the I in each string. Which one lies in the ground, where no derivation from MI can reach?",
+   "g5.title": "Count the whole figure",
+   "g5.body": "Now take every row at once, from two letters to five, and count the theorems among them.",
+   "g5.ask": "How many theorems have five letters or fewer?",
+   "g6.title": "Two kinds of set",
+   "g6.body": "For MIU a test decides both sides. In general a system can list its theorems, yet nothing may decide the rest.",
+   "g7.title": "The ground is never listed",
+   "g7.body": "A machine inside the system lists theorems for ever. Only a test from outside draws the line around the ground."
+  },
+  "ru": {
+   "title": "Фигура и фон",
+   "q1.label": "Какая форма — картинка?",
+   "q1.hook": "Какая форма — картинка?",
+   "q1.hookBody": "Одна кривая делит каждую клетку мозаики пополам. Прочитайте тёмное как фигуру, потом поменяйте цвета и прочитайте снова.",
+   "q2.label": "Теоремы как фигура",
+   "q2.hook": "Фон — тоже фигура?",
+   "q2.hookBody": "Выложите все короткие строки игры. Теоремы образуют фигуру, остальное — её фон. Можно ли правилом нарисовать обе?",
+   "f1.title": "Слова на бумаге",
+   "f1.body": "Чёрные слова на белом листе: слова мы видим фигурой, а лист — фоном.",
+   "f2.title": "Мозаика без зазоров",
+   "f2.body": "Одна кривая делит каждый квадрат на два куска. Тёмное и светлое покрывают плоскость без наложений и без зазоров.",
+   "f3.title": "Измерьте фигуру",
+   "f3.body": "Тёмный и светлый кусок делят клетку между собой. Сравните их площади.",
+   "f3.ask": "Сколько процентов клетки занимает тёмная фигура?",
+   "f4.title": "Найдите движение",
+   "f4.body": "Все плитки здесь равны. Какое движение переводит тёмный кусок клетки точно на её светлый кусок?",
+   "f5.title": "Поменяйте цвета",
+   "f5.body": "Линии те же, цвета поменяны. Теперь вперёд выходит прежний фон, и фигура — он.",
+   "f6.title": "Граница ничья",
+   "f6.body": "Разрезающая кривая не принадлежит ни одной стороне. Что считать фигурой, решает зритель, а не картинка.",
+   "g1.title": "Множество теорем",
+   "g1.body": "Как только формальная система задана, её теоремы образуют множество: всё, что доказывают её правила.",
+   "g2.title": "Теоремы образуют фигуру",
+   "g2.body": "Все строки из одной M и дальше I и U, длиной до пяти букв. Теоремы закрашены: это фигура.",
+   "g3.title": "Проверьте ряд",
+   "g3.body": "Проверка снаружи: число I не должно делиться на 3. Примените её к ряду из четырёх букв.",
+   "g3.ask": "Сколько теорем ровно из четырёх букв?",
+   "g4.title": "Найдите фон",
+   "g4.body": "Посчитайте I в каждой строке. Какая лежит в фоне, куда не дойдёт ни один вывод из MI?",
+   "g5.title": "Посчитайте всю фигуру",
+   "g5.body": "Теперь возьмите все ряды сразу, от двух букв до пяти, и посчитайте среди них теоремы.",
+   "g5.ask": "Сколько теорем длиной не больше пяти букв?",
+   "g6.title": "Два рода множеств",
+   "g6.body": "Для MIU проверка решает обе стороны. В общем случае система перечисляет теоремы, но остальное может не решаться ничем.",
+   "g7.title": "Фон не перечисляется",
+   "g7.body": "Машина внутри системы вечно перечисляет теоремы. Только проверка снаружи обводит границу фона."
+  }
+ }
+}

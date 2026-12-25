@@ -1,0 +1,64 @@
+[
+ {
+  "unit": "c1.u1",
+  "stage": "select",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c2.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c3.u1",
+  "stage": "select",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c3.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 643,
+   "out": 2005,
+   "cached": 0
+  },
+  "ms": 30564,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c3.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c4.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c4.u2",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ }
+]

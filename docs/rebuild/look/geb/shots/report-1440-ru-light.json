@@ -1,0 +1,41 @@
+{
+  "failures": [],
+  "shots": [
+    {
+      "plate": "map",
+      "file": "map-1440-ru.png",
+      "errors": [],
+      "faults": []
+    },
+    {
+      "plate": "miu",
+      "file": "miu-1440-ru.png",
+      "errors": [],
+      "faults": []
+    },
+    {
+      "plate": "godel",
+      "file": "godel-1440-ru.png",
+      "errors": [],
+      "faults": []
+    },
+    {
+      "plate": "crab",
+      "file": "crab-1440-ru.png",
+      "errors": [],
+      "faults": []
+    },
+    {
+      "plate": "figure",
+      "file": "figure-1440-ru.png",
+      "errors": [],
+      "faults": []
+    },
+    {
+      "plate": "tribar",
+      "file": "tribar-1440-ru.png",
+      "errors": [],
+      "faults": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "rh-dipamp-mac",
+  "name": "[Rh((R,R)-DIPAMP)(MAC)]BF4: the rhodium substrate complex of asymmetric enamide hydrogenation",
+  "database": "Crystallography Open Database",
+  "entry": "4069008",
+  "url": "https://www.crystallography.net/cod/4069008.cif",
+  "licence": "COD data are public domain (CC0); the CIF names its source as the supporting information of the article",
+  "article": "Asymmetric Hydrogenation. Dimerization of Solvate Complexes: Synthesis and Characterization of Dimeric [Rh(DIPAMP)]22+, a Valuable Catalyst Precursor; Organometallics 28(13):3673, 2009; DOI 10.1021/om801199q",
+  "file": "4069008.cif",
+  "fetched": "2026-12-24, 25,600 bytes",
+  "formula": "C43 H49 B F4 N O6 P2 Rh (the cation, BF4- and one solvent molecule)",
+  "crystal": { "spaceGroup": "P 21 21 21", "temperatureK": 200, "Rgt": 0.0449 },
+  "lesson": "examples/corpus/proto-d06 (Mendelsohn and Chirik 2026, the species 'Rh substrate complex' of the unsaturated pathway)",
+  "note": "Which diastereomer (major or minor) this crystal is has not been checked yet; the lesson says the minor one reacts faster with H2. Ligating atoms: P1, P2, the C=C of the enamide and its amide oxygen (to be measured from the file)."
+}

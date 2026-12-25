@@ -1,0 +1,13 @@
+node_modules/
+.unlazy/
+.unlazy-hook-state.json
+.claude/settings.local.json
+tools/out/
+*.log
+.DS_Store
+Thumbs.db
+
+# Phase 4 prototype source documents (large; the extracted source.json with its hash is committed)
+examples/protos/*/original.*
+# Browser-check output and the headless Edge lock (screenshots; results are recorded in work/proto-shots.json)
+rb/

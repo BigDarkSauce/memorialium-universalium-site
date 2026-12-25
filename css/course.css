@@ -1,0 +1,37 @@
+/* The compiled course page (course.html). Colours and fonts from tokens.css only. Unlike the shell pages
+   (which never scroll), this page is a document and scrolls. */
+html { height: auto; overflow: auto; }
+body.course { margin: 0; }
+.course { background: var(--mu-paper); color: var(--mu-ink); font-family: var(--mu-font-ui); min-height: 100vh; }
+.course__top { padding: 20px 24px 8px; border-bottom: 1px solid var(--mu-rule); }
+.course__title { margin: 0; font-size: 26px; font-family: var(--mu-font-ui-display); }
+.course__source { margin: 6px 0 0; color: var(--mu-ink-3); font-size: 14px; line-height: 1.4; }
+.course__main { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 24px; padding: 16px 24px 40px; }
+.course__chapter-title { font-size: 18px; margin: 12px 0 6px; }
+.course__units { list-style: none; margin: 0; padding: 0; }
+.course__unit { padding: 10px 12px; margin: 0 0 6px; border: 1px solid var(--mu-rule); border-radius: 8px; background: var(--mu-paper-lit); display: grid; gap: 2px; }
+.course__unit--matter { background: var(--mu-paper-2); color: var(--mu-ink-3); }
+.course__unit-link { font-size: 16px; font-weight: 600; color: var(--mu-ink); }
+a.course__unit-link { color: var(--mu-d-ink); min-block-size: 24px; display: flex; align-items: center; } /* a 24 px target at least (WCAG 2.5.8) */
+a.course__unit-link:focus-visible, .course__back:focus-visible { outline: 3px solid var(--mu-accent); outline-offset: 2px; }
+.course__unit-kind { font-size: 13px; color: var(--mu-ink-3); }
+.course__unit--lesson .course__unit-kind { color: var(--mu-b-ink); font-weight: 600; }
+.course__reading { border: 1px solid var(--mu-rule); border-radius: 10px; background: var(--mu-paper-lit); padding: 16px 20px; align-self: start; }
+.course__back { font-size: 14px; color: var(--mu-d-ink); }
+.course__reading-title { font-size: 22px; margin: 8px 0 4px; }
+.course__rung { margin: 0; font-weight: 600; color: var(--mu-a-ink); font-size: 15px; }
+.course__reason { margin: 4px 0 12px; color: var(--mu-ink-2); font-size: 14px; }
+.course__claims { padding-left: 20px; }
+.course__figure { margin: 12px 0 16px; }
+.course__figure-img { display: block; max-width: 100%; max-height: 60vh; height: auto; border: 1px solid var(--mu-rule); background: var(--mu-paper); }
+.course__claim { margin: 0 0 12px; }
+.course__claim-text { margin: 0; font-size: 16px; line-height: 1.45; }
+.course__quote { margin: 4px 0 0; padding-left: 10px; border-left: 3px solid var(--mu-rule); color: var(--mu-ink-2); font-family: var(--mu-font-serif); font-size: 15px; }
+.course__where { margin: 2px 0 0; color: var(--mu-ink-3); font-size: 13px; }
+.course__links { padding-left: 18px; font-size: 14px; color: var(--mu-ink-2); }
+.course__link--inference { color: var(--mu-ink-3); font-style: italic; }
+.course__note { margin: 16px 24px; padding: 10px 12px; background: var(--mu-a-wash); border-radius: 6px; }
+@media (max-width: 760px) {
+  .course__main { grid-template-columns: 1fr; padding: 12px 16px 32px; }
+  .course__top { padding: 16px 16px 8px; }
+}

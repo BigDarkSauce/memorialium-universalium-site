@@ -1,0 +1,1055 @@
+{
+  "format": "mu-lesson/2",
+  "id": "s7-b1-romanov",
+  "authored": "2026-11-16",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "original.pptx",
+    "hash": "9553eaf4cfab8a65",
+    "unit": "Lessons 4 and 9 of the deck: three opponents of the tsar, and how the First World War undermined the regime",
+    "url": "https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/hsie/hsie-y11-modern-history-decline-of-romanov-dynasty-slide-deck.pptx",
+    "licence": "CC BY 4.0 except logos and trademark-protected material (as the deck states)",
+    "publisher": "NSW Department of Education",
+    "path": "examples/corpus/nsw-romanov-deck/original.pptx",
+    "blocks": [
+      44,
+      60,
+      71,
+      84,
+      85,
+      96,
+      133,
+      147,
+      148,
+      160,
+      176,
+      193,
+      194,
+      198,
+      199,
+      200,
+      214
+    ]
+  },
+  "attribution": {
+    "en": "© State of New South Wales (Department of Education), 2026. Licensed under CC BY 4.0. Adapted: passages selected and arranged into a lesson; dates the deck does not state are marked as computed or inferred.",
+    "ru": "© State of New South Wales (Department of Education), 2026. Лицензия CC BY 4.0. Адаптировано: фрагменты отобраны и выстроены в урок; даты, которых нет в презентации, помечены как вычисленные или выведенные."
+  },
+  "pattern": {
+    "id": "B1"
+  },
+  "model": {
+    "format": "mu-chron/1",
+    "span": {
+      "from": 1860,
+      "to": 1918
+    },
+    "actors": [
+      {
+        "id": "a.lenin",
+        "name": {
+          "en": "Lenin",
+          "ru": "Ленин"
+        },
+        "born": 1870,
+        "died": 1924,
+        "claim": "c.lenin-life"
+      },
+      {
+        "id": "a.milyukov",
+        "name": {
+          "en": "Milyukov",
+          "ru": "Милюков"
+        },
+        "born": 1859,
+        "died": 1943,
+        "claim": "c.milyukov-life"
+      },
+      {
+        "id": "a.breshkovsky",
+        "name": {
+          "en": "Breshkovsky",
+          "ru": "Брешковская"
+        },
+        "born": 1844,
+        "died": 1934,
+        "claim": "c.bresh-life"
+      },
+      {
+        "id": "a.nicholas",
+        "name": {
+          "en": "Nicholas II",
+          "ru": "Николай II"
+        },
+        "claim": "c.command"
+      }
+    ],
+    "events": [
+      {
+        "id": "e.emancipation",
+        "label": {
+          "en": "serfs freed",
+          "ru": "отмена крепостного права"
+        },
+        "when": {
+          "from": "1861",
+          "basis": "stated"
+        },
+        "claim": "c.emancipation"
+      },
+      {
+        "id": "e.populists",
+        "label": {
+          "en": "populists among peasants",
+          "ru": "народники в деревне"
+        },
+        "when": {
+          "from": "1870s",
+          "basis": "stated"
+        },
+        "claim": "c.populists",
+        "actors": [
+          "a.breshkovsky"
+        ]
+      },
+      {
+        "id": "e.lenin-book",
+        "label": {
+          "en": "Lenin: What Is To Be Done?",
+          "ru": "Ленин: «Что делать?»"
+        },
+        "when": {
+          "from": "1902",
+          "basis": "stated"
+        },
+        "claim": "c.lenin-book",
+        "actors": [
+          "a.lenin"
+        ]
+      },
+      {
+        "id": "e.bolsheviks",
+        "label": {
+          "en": "Bolsheviks exist",
+          "ru": "появляются большевики"
+        },
+        "when": {
+          "from": "1903",
+          "basis": "computed",
+          "from_year": 1902,
+          "offset": 1
+        },
+        "claim": "c.bolsheviks"
+      },
+      {
+        "id": "e.plehve",
+        "label": {
+          "en": "Plehve killed",
+          "ru": "убит Плеве"
+        },
+        "when": {
+          "from": "1904",
+          "basis": "stated"
+        },
+        "claim": "c.plehve"
+      },
+      {
+        "id": "e.kadets",
+        "label": {
+          "en": "Kadets founded",
+          "ru": "основаны кадеты"
+        },
+        "when": {
+          "from": "1905",
+          "basis": "stated"
+        },
+        "claim": "c.kadets",
+        "actors": [
+          "a.milyukov"
+        ]
+      },
+      {
+        "id": "e.rev1905",
+        "label": {
+          "en": "revolution",
+          "ru": "революция"
+        },
+        "when": {
+          "from": "1905",
+          "basis": "stated"
+        },
+        "claim": "c.rev1905"
+      },
+      {
+        "id": "e.manifesto",
+        "label": {
+          "en": "October Manifesto",
+          "ru": "Октябрьский манифест"
+        },
+        "when": {
+          "from": "1905",
+          "basis": "inference"
+        },
+        "claim": "c.manifesto-date"
+      },
+      {
+        "id": "e.war",
+        "label": {
+          "en": "the war",
+          "ru": "война"
+        },
+        "when": {
+          "from": "1914",
+          "to": "1917",
+          "basis": "inference"
+        },
+        "claim": "c.war-dates"
+      },
+      {
+        "id": "e.prices",
+        "label": {
+          "en": "bread prices +300–400%",
+          "ru": "хлеб дороже на 300–400 %"
+        },
+        "when": {
+          "from": "1914",
+          "to": "1917",
+          "basis": "stated"
+        },
+        "claim": "c.prices"
+      },
+      {
+        "id": "e.command",
+        "label": {
+          "en": "tsar takes command",
+          "ru": "царь во главе армии"
+        },
+        "when": {
+          "from": "1915",
+          "basis": "stated"
+        },
+        "claim": "c.command",
+        "actors": [
+          "a.nicholas"
+        ]
+      },
+      {
+        "id": "e.riots",
+        "label": {
+          "en": "food riots: 20 to 288",
+          "ru": "голодные бунты: с 20 до 288"
+        },
+        "when": {
+          "from": "1915",
+          "to": "1916",
+          "basis": "stated"
+        },
+        "claim": "c.riots"
+      },
+      {
+        "id": "e.treason",
+        "label": {
+          "en": "“stupidity, or treason?”",
+          "ru": "«глупость или измена?»"
+        },
+        "when": {
+          "from": "1916-09",
+          "to": "1916-12",
+          "basis": "stated",
+          "approx": true
+        },
+        "claim": "c.treason",
+        "actors": [
+          "a.milyukov"
+        ]
+      },
+      {
+        "id": "e.queues",
+        "label": {
+          "en": "bread queues, Petrograd",
+          "ru": "очереди за хлебом в Петрограде"
+        },
+        "when": {
+          "from": "1917-01",
+          "to": "1917-03",
+          "basis": "stated",
+          "approx": true
+        },
+        "claim": "c.queues"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r.manifesto",
+        "from": "e.rev1905",
+        "to": "e.manifesto",
+        "type": "leads-to",
+        "claim": "c.manifesto"
+      },
+      {
+        "id": "r.prices-riots",
+        "from": "e.prices",
+        "to": "e.riots",
+        "type": "causes",
+        "claim": "c.afford"
+      },
+      {
+        "id": "r.command-treason",
+        "from": "e.command",
+        "to": "e.treason",
+        "type": "causes",
+        "claim": "c.blame",
+        "mechanism": {
+          "en": "command tied him to every defeat and left the government to Alexandra and Rasputin",
+          "ru": "командование связало его с каждым поражением и оставило правительство Александре и Распутину"
+        }
+      },
+      {
+        "id": "r.war-queues",
+        "from": "e.war",
+        "to": "e.queues",
+        "type": "causes",
+        "claim": "c.conscription"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s.thompson",
+        "label": {
+          "en": "Thompson, photograph",
+          "ru": "Томпсон, фотография"
+        },
+        "kind": "primary",
+        "made": {
+          "from": "1917",
+          "basis": "stated"
+        },
+        "about": [
+          "e.queues"
+        ],
+        "claim": "c.thompson",
+        "attribution": "Thompson DC (1918) From Czar to Kaiser"
+      },
+      {
+        "id": "s.breshkovsky",
+        "label": {
+          "en": "Breshkovsky, memoir",
+          "ru": "Брешковская, воспоминания"
+        },
+        "kind": "primary",
+        "made": {
+          "from": "1917",
+          "basis": "stated"
+        },
+        "about": [
+          "e.populists"
+        ],
+        "claim": "c.bresh-book",
+        "witness": "c.bresh-witness",
+        "attribution": "Breshkovsky C (1917) The Little Grandmother of the Russian Revolution"
+      }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.emancipation",
+        "type": "claim",
+        "name": "in 1861 a reform by Alexander II legally freed Russia's serfs",
+        "provenance": "SOURCE",
+        "quote": "The 1861 reform by Alexander II that legally freed Russia’s serfs from bondage to landowners.",
+        "anchor": {
+          "slide": 16
+        }
+      },
+      {
+        "id": "c.populists",
+        "type": "claim",
+        "name": "from the 1870s populist intellectuals lived and taught among peasants",
+        "provenance": "SOURCE",
+        "quote": "Populist intellectuals who lived and taught among peasants from the 1870s onwards.",
+        "anchor": {
+          "slide": 16
+        }
+      },
+      {
+        "id": "c.lenin-life",
+        "type": "claim",
+        "name": "Lenin lived from 1870 to 1924",
+        "provenance": "SOURCE",
+        "quote": "Source A – Lenin (1870–1924)",
+        "anchor": {
+          "slide": 9
+        }
+      },
+      {
+        "id": "c.milyukov-life",
+        "type": "claim",
+        "name": "Milyukov lived from 1859 to 1943",
+        "provenance": "SOURCE",
+        "quote": "Source B – Milyukov (1859–1943)",
+        "anchor": {
+          "slide": 9
+        }
+      },
+      {
+        "id": "c.bresh-life",
+        "type": "claim",
+        "name": "Breshkovsky lived from 1844 to 1934",
+        "provenance": "SOURCE",
+        "quote": "Source C – Breshkovsky (1844–1934)",
+        "anchor": {
+          "slide": 9
+        }
+      },
+      {
+        "id": "c.lenin-book",
+        "type": "claim",
+        "name": "Lenin wrote What Is To Be Done? in 1902",
+        "provenance": "SOURCE",
+        "quote": "Wrote What Is To Be Done? (1902).",
+        "anchor": {
+          "slide": 9
+        }
+      },
+      {
+        "id": "c.bolsheviks",
+        "type": "claim",
+        "name": "the Bolsheviks existed from a year after 1902",
+        "provenance": "SOURCE",
+        "quote": "Lenin wrote this in 1902 as a leading Russian Marxist, a year before the Bolsheviks existed.",
+        "anchor": {
+          "slide": 12
+        }
+      },
+      {
+        "id": "c.plehve",
+        "type": "claim",
+        "name": "the Interior Minister Plehve was killed by an SR bomb in 1904",
+        "provenance": "SOURCE",
+        "quote": "Plehve was the Interior Minister, killed by an SR bomb in 1904.",
+        "anchor": {
+          "slide": 14
+        }
+      },
+      {
+        "id": "c.kadets",
+        "type": "claim",
+        "name": "Milyukov founded the liberal Kadets in 1905",
+        "provenance": "SOURCE",
+        "quote": "Leading liberal, founded the Kadets (1905).",
+        "anchor": {
+          "slide": 9
+        }
+      },
+      {
+        "id": "c.rev1905",
+        "type": "claim",
+        "name": "the 1905 Revolution exposed the regime's weaknesses before 1914",
+        "provenance": "SOURCE",
+        "quote": "Some of these weaknesses existed before 1914, as the 1905 Revolution had already exposed.",
+        "anchor": {
+          "slide": 35
+        }
+      },
+      {
+        "id": "c.manifesto",
+        "type": "claim",
+        "name": "the regime survived 1905 by conceding the October Manifesto, then taking most of it back",
+        "provenance": "SOURCE",
+        "quote": "The regime survived that crisis by conceding the October Manifesto and then taking most of it back, and by 1914 nothing underneath had been resolved.",
+        "anchor": {
+          "slide": 35
+        }
+      },
+      {
+        "id": "c.manifesto-date",
+        "type": "claim",
+        "name": "the October Manifesto came in 1905, inside the crisis it ended",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.rev1905",
+          "c.manifesto"
+        ]
+      },
+      {
+        "id": "c.scale",
+        "type": "claim",
+        "name": "what the war changed was the scale and the speed",
+        "provenance": "SOURCE",
+        "quote": "What the war changed was the scale and the speed.",
+        "anchor": {
+          "slide": 35
+        }
+      },
+      {
+        "id": "c.prices",
+        "type": "claim",
+        "name": "bread prices rose 300 to 400 per cent from 1914 to 1917",
+        "provenance": "SOURCE",
+        "quote": "Bread prices | Baseline | 300 to 400 per cent increase (1914–1917)",
+        "anchor": {
+          "slide": 27
+        }
+      },
+      {
+        "id": "c.war-dates",
+        "type": "claim",
+        "name": "the deck weighs the war from 1914 to the start of 1917, its question's frame; the war itself went on past the end of this line",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.rev1905",
+          "c.scale",
+          "c.prices"
+        ]
+      },
+      {
+        "id": "c.command",
+        "type": "claim",
+        "name": "in 1915 Nicholas II took personal command of the army, which tied him to every defeat",
+        "provenance": "SOURCE",
+        "quote": "In 1915 Nicholas II left Petrograd to take personal command of the army, which tied him personally to every defeat and left government in the hands of Alexandra and Rasputin.",
+        "anchor": {
+          "slide": 34
+        }
+      },
+      {
+        "id": "c.riots",
+        "type": "claim",
+        "name": "food riots rose from about 20 in 1915 to 288 in 1916",
+        "provenance": "SOURCE",
+        "quote": "Food riots: about 20 in 1915 to 288 in 1916.",
+        "anchor": {
+          "slide": 27
+        }
+      },
+      {
+        "id": "c.afford",
+        "type": "claim",
+        "name": "prices rose faster than wages, so workers could not afford food, and riots rose",
+        "provenance": "SOURCE",
+        "quote": "Prices rose 300 to 400% while wages rose only 50%, so even workers in employment could not afford to eat. As a result, food riots rose from about 20 in 1915 to 288 in 1916.",
+        "anchor": {
+          "slide": 34
+        }
+      },
+      {
+        "id": "c.treason",
+        "type": "claim",
+        "name": "by late 1916 even monarchists had turned against the government",
+        "provenance": "SOURCE",
+        "quote": "By late 1916 even monarchists had turned, with Milyukov asking of each government failure in the Duma, 'Is this stupidity, or is this treason?'",
+        "anchor": {
+          "slide": 34
+        }
+      },
+      {
+        "id": "c.blame",
+        "type": "claim",
+        "name": "command tied the tsar to defeat and left government to Alexandra and Rasputin, so failures turned even his supporters against him",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.command",
+          "c.treason"
+        ]
+      },
+      {
+        "id": "c.queues",
+        "type": "claim",
+        "name": "long bread queues stood in Petrograd in early 1917",
+        "provenance": "SOURCE",
+        "quote": "The source shows: long bread queues in Petrograd in early 1917.",
+        "anchor": {
+          "slide": 32
+        }
+      },
+      {
+        "id": "c.conscription",
+        "type": "claim",
+        "name": "the shortage was caused by conscripting about 15.5 million men and by overloaded railways",
+        "provenance": "SOURCE",
+        "quote": "This was caused by the conscription of about 15.5 million men, most of them peasants, and by the breakdown of the overloaded railways.",
+        "anchor": {
+          "slide": 34
+        }
+      },
+      {
+        "id": "c.thompson",
+        "type": "claim",
+        "name": "the photograph was taken in Petrograd in 1917 by an American journalist",
+        "provenance": "SOURCE",
+        "quote": "Taken by Donald Thompson, an American journalist, in Petrograd in 1917, and published in his own book for a Western readership.",
+        "anchor": {
+          "slide": 29
+        }
+      },
+      {
+        "id": "c.bresh-book",
+        "type": "claim",
+        "name": "Breshkovsky's reminiscences were published in 1917",
+        "provenance": "SOURCE",
+        "quote": "Breshkovsky C (1917) The Little Grandmother of the Russian Revolution: Reminiscences and Letters of Catherine Breshkovsky",
+        "anchor": {
+          "slide": 37
+        }
+      },
+      {
+        "id": "c.bresh-witness",
+        "type": "claim",
+        "name": "Breshkovsky was one of the populists who taught among the people",
+        "provenance": "SOURCE",
+        "quote": "thirty years since we workers among the people first began to teach them",
+        "anchor": {
+          "slide": 16
+        }
+      },
+      {
+        "id": "c.bresh-limits",
+        "type": "claim",
+        "name": "her book was edited for American readers, so it is mediated by translation and selection",
+        "provenance": "SOURCE",
+        "quote": "published 1917 and edited by an American suffragist so mediated by translation and selection",
+        "anchor": {
+          "slide": 18
+        }
+      },
+      {
+        "id": "c.overall",
+        "type": "claim",
+        "name": "by 1917 the war had turned long-standing problems into an open crisis",
+        "provenance": "SOURCE",
+        "quote": "Overall, the war had undermined the regime by 1917, turning long-standing problems into an open crisis.",
+        "anchor": {
+          "slide": 35
+        }
+      },
+      {
+        "id": "c.question",
+        "type": "question",
+        "name": "by the start of 1917, how had the war undermined the Romanov regime?",
+        "provenance": "SOURCE",
+        "quote": "By the start of 1917, how had the war undermined the Romanov regime?",
+        "anchor": {
+          "slide": 25
+        }
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n9"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.emancipation",
+        "needs": [],
+        "shows": {
+          "events": [
+            "e.emancipation"
+          ]
+        }
+      },
+      {
+        "id": "n1b",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.populists",
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "events": [
+            "e.populists"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.bolsheviks",
+        "needs": [
+          "n1b"
+        ],
+        "shows": {
+          "events": [
+            "e.lenin-book",
+            "e.bolsheviks"
+          ]
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.plehve",
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "events": [
+            "e.plehve"
+          ]
+        }
+      },
+      {
+        "id": "n3b",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.kadets",
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "events": [
+            "e.kadets"
+          ]
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.manifesto",
+        "needs": [
+          "n3b"
+        ],
+        "shows": {
+          "events": [
+            "e.rev1905",
+            "e.manifesto"
+          ],
+          "relations": [
+            "r.manifesto"
+          ]
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.command",
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "events": [
+            "e.command"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "place",
+          "event": "e.command"
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.afford",
+        "needs": [
+          "n5"
+        ],
+        "shows": {
+          "events": [
+            "e.war",
+            "e.prices",
+            "e.riots"
+          ],
+          "relations": [
+            "r.prices-riots"
+          ]
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.blame",
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "events": [
+            "e.treason"
+          ],
+          "relations": [
+            "r.command-treason"
+          ]
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "reveal",
+        "type": "evidence",
+        "claim": "c.thompson",
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "events": [
+            "e.queues"
+          ],
+          "sources": [
+            "s.thompson"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "source",
+          "choices": ["o.made", "o.later", "o.outsider"],
+          "source": "s.thompson",
+          "options": [
+            {
+              "id": "o.made",
+              "kind": "primary"
+            },
+            {
+              "id": "o.later",
+              "kind": "secondary"
+            },
+            {
+              "id": "o.outsider",
+              "kind": "secondary"
+            }
+          ]
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "recap",
+        "type": "outcome",
+        "claim": "c.overall",
+        "needs": [
+          "n8"
+        ],
+        "shows": {
+          "relations": [
+            "r.war-queues"
+          ]
+        }
+      },
+      {
+        "id": "n10",
+        "question": "q1",
+        "kind": "rebuild",
+        "type": "outcome",
+        "claim": "c.overall",
+        "needs": [
+          "n9"
+        ],
+        "act": {
+          "type": "rebuild",
+          "form": "order",
+          "events": [
+            "e.emancipation",
+            "e.bolsheviks",
+            "e.rev1905",
+            "e.command",
+            "e.queues"
+          ]
+        }
+      },
+      {
+        "id": "n11",
+        "question": "q1",
+        "kind": "contrast",
+        "type": "evidence",
+        "claim": "c.bresh-limits",
+        "needs": [
+          "n10"
+        ],
+        "shows": {
+          "sources": [
+            "s.breshkovsky"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "source",
+          "choices": ["o.there", "o.late", "o.edited"],
+          "source": "s.breshkovsky",
+          "options": [
+            {
+              "id": "o.there",
+              "kind": "primary"
+            },
+            {
+              "id": "o.late",
+              "kind": "secondary"
+            },
+            {
+              "id": "o.edited",
+              "kind": "secondary"
+            }
+          ]
+        }
+      },
+      {
+        "id": "n12",
+        "question": "q1",
+        "kind": "transfer",
+        "type": "principle",
+        "claim": "c.lenin-life",
+        "needs": [
+          "n11"
+        ],
+        "act": {
+          "type": "transfer",
+          "form": "anachronism",
+          "choices": ["t.duma", "t.book", "t.serfs"],
+          "statements": [
+            {
+              "id": "t.duma",
+              "actor": "a.milyukov",
+              "event": "e.treason"
+            },
+            {
+              "id": "t.book",
+              "actor": "a.lenin",
+              "event": "e.lenin-book"
+            },
+            {
+              "id": "t.serfs",
+              "actor": "a.lenin",
+              "event": "e.emancipation"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "The road to 1917",
+      "q1.label": "Why 1917, not 1905?",
+      "q1.hook": "Why did 1917 succeed?",
+      "q1.hookBody": "By the start of 1917, how had the war undermined the Romanov regime?",
+      "n1.title": "Serfs freed, 1861",
+      "n1.body": "The line runs from 1861 to 1918. In 1861 a reform by Alexander II legally freed Russia's serfs from the landowners.",
+      "n1b.title": "Populists among peasants",
+      "n1b.body": "From the 1870s populist intellectuals went to live and teach among the peasants.",
+      "n2.title": "Marxists organise",
+      "n2.body": "Lenin (1870–1924) wrote What Is To Be Done? in 1902, a year before the Bolsheviks existed. The deck states 1902; 1903 is computed from it.",
+      "n3.title": "SR terror, 1904",
+      "n3.body": "In 1904 an SR bomb killed the Interior Minister Plehve.",
+      "n3b.title": "Liberals organise",
+      "n3b.body": "In 1905 Milyukov, the leading liberal, founded the Kadets.",
+      "n4.title": "Surviving 1905",
+      "n4.body": "The 1905 Revolution exposed the regime's weaknesses. It survived by conceding the October Manifesto, then taking most of it back. The manifesto's year is inferred.",
+      "n5.title": "The tsar's choice",
+      "n5.body": "Nicholas II left Petrograd to command the army himself. Type the year he did it.",
+      "n5.ask": "Year",
+      "n6.title": "Prices outrun wages",
+      "n6.body": "During the war bread prices rose 300 to 400 per cent while wages rose by half. Food riots rose from about 20 in 1915 to 288 in 1916.",
+      "n7.title": "Stupidity, or treason?",
+      "n7.body": "Command tied the tsar to every defeat. By late 1916 even monarchists had turned; the liberal Milyukov asked in the Duma, 'Is this stupidity, or is this treason?'",
+      "n8.title": "A photograph as evidence",
+      "n8.body": "Donald Thompson, an American journalist, photographed bread queues in Petrograd in 1917. His book came out in 1918. Is the photograph a primary source?",
+      "n8.o.made": "Yes: made there, at the time",
+      "n8.o.later": "No: published in 1918",
+      "n8.o.outsider": "No: he was a foreigner",
+      "n9.title": "Problems become crisis",
+      "n9.body": "Conscripting about 15.5 million men and overloaded railways emptied the capital's bread supply. By 1917 the war had turned old problems into an open crisis.",
+      "n10.title": "Put them in order",
+      "n10.body": "The timeline is put away. Order these five events from earliest to latest.",
+      "n11.title": "Thirty years of teaching",
+      "n11.body": "Breshkovsky wrote this thirty years after the populists began teaching; it was published in 1917, edited for American readers. A primary source for the populists?",
+      "n11.o.there": "Yes: she was one of them",
+      "n11.o.late": "No: published in 1917, long after",
+      "n11.o.edited": "No: it was edited",
+      "n12.title": "Spot the impossible",
+      "n12.body": "The lives are put away. One of these cannot be true, by the dates of the people in it. Which?",
+      "t.duma": "Milyukov challenged the government in the Duma in late 1916",
+      "t.book": "Lenin wrote What Is To Be Done? in 1902",
+      "t.serfs": "Lenin took part in freeing the serfs in 1861",
+      "act.check": "Check",
+      "act.show": "Show me",
+      "act.right": "Right.",
+      "act.wrong": "Not yet: try again or ask to be shown.",
+      "kind.primary": "primary",
+      "kind.secondary": "secondary",
+      "basis.stated": "date stated in the deck",
+      "basis.computed": "date computed from the deck",
+      "basis.inference": "date inferred"
+    },
+    "ru": {
+      "title": "Путь к 1917 году",
+      "q1.label": "Почему 1917-й, а не 1905-й?",
+      "q1.hook": "Почему удался 1917-й?",
+      "q1.hookBody": "Как к началу 1917 года война подорвала режим Романовых?",
+      "n1.title": "1861: конец крепостного права",
+      "n1.body": "Линия идёт от 1861 до 1918 года. В 1861 году реформа Александра II юридически освободила крепостных от помещиков.",
+      "n1b.title": "Народники в деревне",
+      "n1b.body": "С 1870-х годов народники-интеллигенты жили среди крестьян и учили их.",
+      "n2.title": "Марксисты организуются",
+      "n2.body": "Ленин (1870–1924) написал «Что делать?» в 1902 году, за год до появления большевиков. Год 1902 указан в источнике, 1903 вычислен из него.",
+      "n3.title": "Террор эсеров, 1904",
+      "n3.body": "В 1904 году бомба эсеров убила министра внутренних дел Плеве.",
+      "n3b.title": "Либералы объединяются",
+      "n3b.body": "В 1905 году Милюков, ведущий либерал, основал партию кадетов.",
+      "n4.title": "Как пережили 1905-й",
+      "n4.body": "Революция 1905 года обнажила слабости режима. Он устоял, издав Октябрьский манифест, а затем отобрав бо́льшую часть уступок. Год манифеста выведен, а не указан.",
+      "n5.title": "Выбор царя",
+      "n5.body": "Николай II уехал из Петрограда, чтобы самому командовать армией. Введите год, когда это случилось.",
+      "n5.ask": "Год",
+      "n6.title": "Цены обгоняют зарплаты",
+      "n6.body": "За войну хлеб подорожал на 300–400 %, а зарплаты выросли лишь на 50 %. Голодных бунтов стало около 20 в 1915 году и 288 в 1916-м.",
+      "n7.title": "Глупость или измена?",
+      "n7.body": "Командование связало царя с каждым поражением. К концу 1916 года отвернулись даже монархисты; либерал Милюков спрашивал в Думе: «Что это — глупость или измена?»",
+      "n8.title": "Фотография как свидетельство",
+      "n8.body": "Американский журналист Дональд Томпсон снял очереди за хлебом в Петрограде в 1917 году. Его книга вышла в 1918-м. Это первичный источник?",
+      "n8.o.made": "Да: снято там же и тогда же",
+      "n8.o.later": "Нет: опубликовано в 1918 году",
+      "n8.o.outsider": "Нет: снимал иностранец",
+      "n9.title": "Проблемы становятся кризисом",
+      "n9.body": "Призыв около 15,5 миллиона человек и перегруженные железные дороги оставили столицу без хлеба. К 1917 году война превратила давние проблемы в открытый кризис.",
+      "n10.title": "Расставьте по порядку",
+      "n10.body": "Лента времени убрана. Расставьте пять событий от самого раннего к самому позднему.",
+      "n11.title": "Тридцать лет среди народа",
+      "n11.body": "Брешковская писала это через тридцать лет после того, как народники начали учить крестьян; книга вышла в 1917 году в редакции для американцев. Первичный ли это источник?",
+      "n11.o.there": "Да: она сама была народницей",
+      "n11.o.late": "Нет: издано в 1917 году, много позже",
+      "n11.o.edited": "Нет: текст редактировали",
+      "n12.title": "Найдите невозможное",
+      "n12.body": "Годы жизни убраны. Одно из этих утверждений не может быть верным по датам жизни упомянутых людей. Какое?",
+      "t.duma": "Милюков выступил против правительства в Думе в конце 1916 года",
+      "t.book": "Ленин написал «Что делать?» в 1902 году",
+      "t.serfs": "Ленин участвовал в отмене крепостного права в 1861 году",
+      "act.check": "Проверить",
+      "act.show": "Показать",
+      "act.right": "Верно.",
+      "act.wrong": "Пока нет: попробуйте ещё раз или попросите показать.",
+      "kind.primary": "первичный",
+      "kind.secondary": "вторичный",
+      "basis.stated": "дата указана в источнике",
+      "basis.computed": "дата вычислена из источника",
+      "basis.inference": "дата выведена"
+    }
+  }
+}

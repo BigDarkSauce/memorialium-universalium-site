@@ -1,0 +1,200 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d24",
+  "authored": "hand",
+  "title": { "en": "Same data, different areas", "ru": "Те же данные, другие границы" },
+  "lang": "en",
+  "languages": ["en", "ru"],
+  "latinNames": ["MAUP"],
+  "source": {
+    "name": "original.pdf",
+    "path": "examples/protos/d24/original.pdf",
+    "hash": "62f07ebfe8192890",
+    "unit": "M.-P. Parenteau and M. C. Sawada, “The modifiable areal unit problem (MAUP) in the relationship between exposure to NO2 and respiratory health”, International Journal of Health Geographics 10:58 (2011): Abstract, Background, Methods, Results (bivariate Moran’s I, bivariate and multivariate regression) and Discussion; PDF pages 1-13",
+    "url": "https://link.springer.com/content/pdf/10.1186/1476-072X-10-58.pdf",
+    "licence": "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (CC BY 2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.",
+    "publisher": "BioMed Central (Springer Nature), International Journal of Health Geographics",
+    "pages": { "5": 1, "6": 1, "14": 2, "17": 3, "30": 3, "33": 4, "37": 4, "48": 5, "50": 5, "51": 5, "85": 7, "87": 7, "89": 7, "131": 9, "204": 11, "206": 11, "210": 11, "211": 11, "214": 12, "216": 12, "218": 13 }
+  },
+  "attribution": {
+    "en": "Marie-Pierre Parenteau and Michael C. Sawada, The modifiable areal unit problem (MAUP) in the relationship between exposure to NO2 and respiratory health, International Journal of Health Geographics, 2011. © 2011 Parenteau and Sawada; licensee BioMed Central Ltd. Open Access under the Creative Commons Attribution License (CC BY 2.0). Adapted: claims, methods, results and limits selected into an evidence map; the links between them are the lesson's reading. The article's maps and tables are not reproduced.",
+    "ru": "Marie-Pierre Parenteau и Michael C. Sawada, The modifiable areal unit problem (MAUP) in the relationship between exposure to NO2 and respiratory health, International Journal of Health Geographics, 2011. © 2011 Parenteau and Sawada; лицензиат BioMed Central Ltd. Открытый доступ по лицензии Creative Commons Attribution (CC BY 2.0). Адаптировано: утверждения, методы, результаты и ограничения отобраны в карту доказательств; связи между ними — прочтение урока. Карты и таблицы статьи не воспроизводятся."
+  },
+  "pattern": { "id": "B3" },
+  "question": {
+    "en": "The same Ottawa data are analysed in three spatial structures. Is NO₂ exposure associated with respiratory illness, and what does the answer depend on?",
+    "ru": "Одни и те же данные по Оттаве разбиты на районы тремя способами. Связано ли воздействие диоксида азота (NO₂) с болезнями органов дыхания и от чего зависит ответ?"
+  },
+  "model": {
+    "format": "mu-evid/1",
+    "methods": [
+      {
+        "id": "m.ols", "design": "correlational",
+        "text": { "en": "Bivariate OLS regression of the illness rate on mean NO₂", "ru": "Парная регрессия МНК частоты болезней на среднюю концентрацию диоксида азота" },
+        "sample": { "en": "Ottawa: one data set in three spatial structures", "ru": "Оттава: одни данные в трёх пространственных структурах" },
+        "measure": { "en": "respiratory morbidity rate, age 15 and over; mean NO₂ from a land-use regression", "ru": "частота болезней органов дыхания в возрасте от 15 лет; средняя концентрация диоксида азота по регрессионной модели землепользования" },
+        "quote": { "block": 50, "text": "an (OLS) bivariate regression model was developed in GeoDa to measure the relationship between the variable Mean NO2 concentration and the Respiratory health outcome rate for each of the three spatial structures" },
+        "measureQuote": { "block": 17, "text": "The respiratory morbidity rate for individuals 15 years of age and over from the Ottawa Public Health Unit is the primary health outcome measure in this research." }
+      },
+      {
+        "id": "m.step", "design": "correlational",
+        "text": { "en": "Stepwise multivariate OLS, NO₂ kept in every model", "ru": "Пошаговая множественная регрессия МНК, диоксид азота оставлен в каждой модели" },
+        "sample": { "en": "Ottawa: one data set in three spatial structures", "ru": "Оттава: одни данные в трёх пространственных структурах" },
+        "measure": null,
+        "quote": { "block": 87, "text": "Explanatory variables were introduced into a stepwise regression for each of the three spatial structures" }
+      },
+      {
+        "id": "m.moran", "design": "correlational",
+        "text": { "en": "Global and bivariate Moran's I", "ru": "Глобальный и двумерный I Морана" },
+        "sample": { "en": "Ottawa: one data set in three spatial structures", "ru": "Оттава: одни данные в трёх пространственных структурах" },
+        "measure": null,
+        "quote": { "block": 37, "text": "Preliminary data analysis was first conducted to determine the role of spatial representation on summary statistics using global spatial autocorrelation and bivariate Moran’s I." }
+      },
+      {
+        "id": "m.zones", "design": "observational",
+        "text": { "en": "One data set in three spatial structures", "ru": "Одни данные в трёх пространственных структурах" },
+        "sample": { "en": "census tracts, natural neighbourhoods, tracts joined at random", "ru": "переписные участки, естественные районы, случайно объединённые участки" },
+        "measure": null,
+        "quote": { "block": 14, "text": "three different spatial structures are incorporated into our framework" }
+      }
+    ],
+    "claims": [
+      {
+        "id": "k.none", "kind": "finding", "causal": true, "method": "m.step",
+        "short": { "en": "No measured NO₂ effect", "ru": "Влияния диоксида азота не измерено" },
+        "text": { "en": "Taken together, the three spatial structures lead the study to conclude: no measured effect of NO₂ exposure on respiratory health in Ottawa.", "ru": "Вместе три пространственные структуры приводят исследование к выводу: влияния NO₂ на здоровье органов дыхания в Оттаве не измерено." },
+        "quote": { "block": 6, "text": "the use of three spatial representations confirms no measured effect of NO2 exposure on respiratory health in Ottawa" },
+        "hedge": { "block": 218, "text": "our results do not preclude the future research with more environmental data through time from coming to different conclusions on the NO2/ Health connection on Ottawa" }
+      },
+      {
+        "id": "k.units", "kind": "proposal", "causal": false, "method": null,
+        "short": { "en": "Draw units at process scale", "ru": "Границы по масштабу процесса" },
+        "text": { "en": "Area units in health studies should be drawn at the scale at which neighbourhood processes are expected to act on health.", "ru": "Территориальные единицы в исследованиях здоровья нужно выделять в том масштабе, в каком районные процессы, по ожиданиям, действуют на здоровье." },
+        "quote": { "block": 6, "text": "Area units used in population health studies should be delineated so as to represent the a priori scale of the expected scale interaction between neighbourhood processes and health." }
+      },
+      {
+        "id": "k.multi", "kind": "finding", "causal": false, "method": "m.step",
+        "short": { "en": "NO₂: no role", "ru": "Диоксид азота нигде не значим" },
+        "text": { "en": "With other variables added, mean NO₂ is not a significant factor in any of the three multivariate models.", "ru": "Когда добавлены другие переменные, средняя концентрация NO₂ не значима ни в одной из трёх многомерных моделей." },
+        "quote": { "block": 214, "text": "The variable Mean NO2 concentration is not a statistically significant factor in any model and so allowed other variables to express their association with respiratory health." }
+      },
+      {
+        "id": "k.nbhd", "kind": "finding", "causal": false, "method": "m.ols",
+        "short": { "en": "Areas: null", "ru": "Районы: значимой связи нет" },
+        "text": { "en": "With the 95 natural neighbourhoods the relationship between NO₂ and illness is not significant, so it cannot be confirmed.", "ru": "На 95 естественных районах связь NO₂ с болезнями не значима, так что подтвердить её нельзя." },
+        "quote": { "block": 211, "text": "The relationship measured between NO2 and Respiratory health outcome rate cannot be confirmed using the neighbourhood structure in this study as it is not statistically significant." },
+        "quotes": [{ "block": 30, "text": "A total of 95 neighbourhood units are within the boundary file." }]
+      },
+      {
+        "id": "k.tracts", "kind": "finding", "causal": false, "method": "m.ols",
+        "short": { "en": "Tracts: weak", "ru": "Участки: слабо, но значимо" },
+        "text": { "en": "With census tracts and the aggregated structure, NO₂ and the respiratory illness rate show a low but significant relationship.", "ru": "На переписных участках и в агрегированной структуре NO₂ и частота болезней дыхания связаны слабо, но значимо." },
+        "quote": { "block": 211, "text": "According to the census tract and aggregated structures, there is a low but statistically significant relationship between Mean NO2 concentration and Respiratory health outcome rate." }
+      },
+      {
+        "id": "k.optimal", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Reuse areas?", "ru": "Районы и для других исследований?" },
+        "text": { "en": "Natural neighbourhoods (the “optimal” zoning), drawn for socioeconomic homogeneity with the city, grassroots leaders and the public, could serve other health research in Ottawa.", "ru": "Естественные районы («оптимальное» зонирование), выделенные по социально-экономической однородности вместе с городом, активистами и жителями, могли бы служить другим исследованиям здоровья в Оттаве." },
+        "quote": { "block": 131, "text": "We also believe that these natural neighbourhoods could be used for research examining other health outcomes" },
+        "quotes": [
+          { "block": 131, "text": "In this study, the natural neighbourhoods delineated through a semi-automated method were used as the “optimal” zoning system." },
+          { "block": 131, "text": "Neighbourhoods were delineated in order to make homogeneous units in terms of SES." },
+          { "block": 30, "text": "This iterative boundary delineation work was achieved through consultations with the City of Ottawa and leaders of local grassroots organizations and public input." }
+        ]
+      },
+      {
+        "id": "k.zoning", "kind": "finding", "causal": false, "method": "m.ols",
+        "short": { "en": "Results change with structure", "ru": "Результат зависит от структуры" },
+        "text": { "en": "OLS results change with the structure: bivariate NO₂ is significant in two, not in the third. The paper tests no difference between the structures.", "ru": "Результаты регрессии меняются со структурой: парная значима в двух, в третьей нет. Различие между структурами статья не проверяет." },
+        "quote": { "block": 50, "text": "it is statistically significant in the aggregated and the census tract models but not in the natural neighbourhood model" }
+      },
+      {
+        "id": "k.design", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Two effects", "ru": "Масштаб и зонирование порознь" },
+        "text": { "en": "Tracts against aggregated units test the scale effect: fewer, larger units. Aggregated units against neighbourhoods, equal in number, test the zoning effect: other boundaries.", "ru": "Участки против агрегированных единиц проверяют эффект масштаба: единиц меньше, они крупнее. Агрегированные против районов, равных числом, — эффект зонирования: другие границы." },
+        "quote": { "block": 33, "text": "The use of these three spatial structures allows for the assessment of the scale effect and the zoning effect in the study of the relationship between exposure to NO2 and health." },
+        "quotes": [{ "block": 131, "text": "natural neighbourhoods, an aggregated structure of the same scale as the former but with a different zoning and census tracts with a different scale from the former structures" }]
+      },
+      {
+        "id": "k.esda", "kind": "finding", "causal": false, "method": "m.moran",
+        "short": { "en": "Moran warns", "ru": "I Морана предупреждает заранее" },
+        "text": { "en": "Bivariate Moran's I of NO₂ with illness already varies: 0.1905 for neighbourhoods and 0.0656 aggregated, both significant; 0.0365 for tracts, not significant.", "ru": "Двумерный I Морана для NO₂ и болезней уже различается: 0,1905 по районам и 0,0656 в агрегированной структуре, оба значимы; 0,0365 по участкам, незначимо." },
+        "quote": { "block": 204, "text": "Exploratory analytical methods, such as univariate Moran’s I and bivariate Moran’s I, can serve as an indication of the potential effect of the MAUP in the study of the relationship between exposure to NO2 and health" },
+        "quotes": [
+          { "block": 48, "text": "For the natural neighbourhoods, bivariate Moran’s I is 0.1905 and is statistically significant." },
+          { "block": 48, "text": "using the aggregated structure is 0.0656 and is statistically significant" },
+          { "block": 48, "text": "using census tracts, bivariate Moran’s I value is lowest (I = 0.0365) and not statistically significant" }
+        ]
+      },
+      {
+        "id": "k.factors", "kind": "finding", "causal": false, "method": "m.step",
+        "short": { "en": "Factors vary", "ru": "Объясняющие факторы тоже меняются" },
+        "text": { "en": "The explanatory factors of respiratory health vary with the spatial structure; besides NO₂, only educational attainment is in all three models.", "ru": "Объясняющие факторы здоровья органов дыхания меняются со структурой; кроме NO₂, во всех трёх моделях есть только уровень образования." },
+        "quote": { "block": 216, "text": "The sensitivity analysis conducted in this research clearly demonstrates that the explanatory factors of respiratory health will vary according to the geographical structure used to conduct the study." },
+        "quotes": [{ "block": 89, "text": "The only common variable to the three models, with the exception of Mean NO2 concentration, is Educational attainment." }]
+      },
+      {
+        "id": "k.split", "kind": "assertion", "causal": true, "method": null,
+        "short": { "en": "Units split findings?", "ru": "Разнобой литературы — от границ?" },
+        "text": { "en": "Because studies use different geographical units, the MAUP may be one cause of their disagreement on NO₂ and health.", "ru": "Исследования берут разные географические единицы, поэтому их разногласия о NO₂ и здоровье отчасти может вызывать MAUP." },
+        "quote": { "block": 216, "text": "Since research relating exposure to NO2 and health uses a variety of geographical units to conduct the analysis, the variability of the results of previous research may be caused by the MAUP." },
+        "hedge": { "block": 211, "text": "suggest that using different spatial representations could contribute to the lack of consensus" }
+      }
+    ],
+    "results": [
+      {
+        "id": "r.tracts", "method": "m.ols", "claim": "k.tracts",
+        "text": { "en": "R² is 0.0492 with census tracts and 0.0494 with the aggregated structure.", "ru": "R² равен 0,0492 на переписных участках и 0,0494 в агрегированной структуре." },
+        "quote": { "block": 50, "text": "The measured R2 is low for each of the spatial structures: 0.0492 for the census tract structure, 0.0494 for the aggregated structure" }
+      },
+      {
+        "id": "r.nbhd", "method": "m.ols", "claim": "k.nbhd",
+        "text": { "en": "The NO₂ coefficient is positive in all three structures; significant for tracts and aggregated units, not for neighbourhoods.", "ru": "Коэффициент диоксида азота положителен во всех трёх структурах; значим для участков и агрегированных единиц, но не для районов." },
+        "quote": { "block": 50, "text": "The value of the Mean NO2 concentration coefficient is positive for all three spatial structures; it is statistically significant in the aggregated and the census tract models but not in the natural neighbourhood model." }
+      },
+      {
+        "id": "r.design", "method": "m.zones", "claim": "k.design",
+        "text": { "en": "Census tracts were joined at random into as many units as there are natural neighbourhoods: 95.", "ru": "Переписные участки случайно объединили в столько же единиц, сколько естественных районов: 95." },
+        "quote": { "block": 33, "text": "We automatically delineated 95 units in total to compare with 95 natural neighbourhoods in order to evaluate the zoning effect." }
+      }
+    ],
+    "limits": [
+      {
+        "id": "l.contra", "of": "k.split", "effect": "weakens",
+        "text": { "en": "Other studies suggest neighbourhood definition does not much alter relationships or their strength.", "ru": "По другим работам, способ выделения районов мало меняет связи и их силу." },
+        "quote": { "block": 218, "text": "On the other hand, some suggest that the method of neighbourhood definition does not significantly alter relationships and their strength" }
+      },
+      {
+        "id": "l.resid", "of": "k.tracts", "effect": "weakens",
+        "text": { "en": "Residuals of the tract and aggregated models are spatially autocorrelated.", "ru": "Остатки моделей по участкам и агрегированной структуре пространственно автокоррелированы." },
+        "quote": { "block": 85, "text": "the census tract and aggregated structures are characterized by statistically significant spatial autocorrelation in the residuals" }
+      },
+      {
+        "id": "l.single", "of": "k.zoning", "effect": "weakens",
+        "text": { "en": "Only one random aggregation was drawn, one of many possible.", "ru": "Построено лишь одно случайное объединение из многих возможных." },
+        "quote": { "block": 218, "text": "our aggregation method produced a single boundary realization that is one of a finite number of possibilities" }
+      },
+      {
+        "id": "l.suit", "of": "k.optimal", "effect": "bounds",
+        "text": { "en": "These units may not be suitable for all studies conducted in Ottawa, but they are assumed to represent many social processes associated with health.", "ru": "Эти единицы могут подходить не для всех исследований, проводимых в Оттаве, но считается, что они отражают многие социальные процессы, связанные со здоровьем." },
+        "quote": { "block": 131, "text": "These units may not be suitable for all studies conducted in Ottawa, but they are assumed to represent many social processes associated with health." }
+      },
+      {
+        "id": "l.time", "of": "k.none", "effect": "weakens",
+        "text": { "en": "A cross-sectional study with only a few weeks of air sampling.", "ru": "Поперечное исследование, лишь несколько недель отбора проб воздуха." },
+        "quote": { "block": 218, "text": "as a cross-sectional type study, we were limited in having only a few weeks of atmospheric sampling" }
+      }
+    ],
+    "relations": [
+      { "id": "e.multi", "from": "k.multi", "to": "k.none", "type": "supports", "inference": false, "quote": { "block": 206, "text": "Results from all three different spatial representations confirm no significant effect of NO2 exposure on respiratory health in Ottawa" } },
+      { "id": "e.nbhd", "from": "k.nbhd", "to": "k.none", "type": "supports", "inference": true, "quote": null },
+      { "id": "e.tracts", "from": "k.tracts", "to": "k.none", "type": "undermines", "inference": true, "quote": null },
+      { "id": "e.optimal", "from": "k.optimal", "to": "k.units", "type": "depends-on", "inference": false, "quote": { "block": 216, "text": "We believe the delineation of a custom geography that coincides with the spatial scale of the phenomenon under investigation can be justified" } },
+      { "id": "e.zoning", "from": "k.zoning", "to": "k.tracts", "type": "qualifies", "inference": false, "quote": { "block": 216, "text": "The MAUP implies that an OLS model developed using a specific spatial structure should not be transferred to another spatial structure with the same expectations." } },
+      { "id": "e.design", "from": "k.design", "to": "k.zoning", "type": "supports", "inference": false, "quote": { "block": 211, "text": "Bivariate regressions between the NO2 concentrations and the dependent variable once again confirmed both the zoning effect and the scale effect of the MAUP." } },
+      { "id": "e.esda", "from": "k.esda", "to": "k.zoning", "type": "supports", "inference": false, "quote": { "block": 210, "text": "The use of an exploratory analytical approach in the context of sensitivity analysis can be seen as a tool to assess the role of the MAUP prior to conducting confirmatory data analysis." } },
+      { "id": "e.factors", "from": "k.factors", "to": "k.zoning", "type": "supports", "inference": true, "quote": null },
+      { "id": "e.split", "from": "k.split", "to": "k.zoning", "type": "depends-on", "inference": false, "quote": { "block": 6, "text": "this could be a contributing factor to the lack of consensus in studies that focus on the relation between NO2 and respiratory health at the area-level" } }
+    ]
+  }
+}

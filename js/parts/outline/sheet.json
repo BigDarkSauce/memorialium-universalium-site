@@ -1,0 +1,9 @@
+{
+  "id": "outline",
+  "fidelity": "F0",
+  "what": "A placeholder for something a lesson names and does not draw. It has no shape of its own.",
+  "source": "none",
+  "ports": ["mid"],
+  "labelsOffReviewed": false,
+  "unverified": ["its size means nothing; it only marks a place on the membrane"]
+}

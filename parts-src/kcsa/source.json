@@ -1,0 +1,14 @@
+{
+  "id": "kcsa",
+  "name": "KcsA potassium channel",
+  "database": "RCSB Protein Data Bank",
+  "entry": "1BL8",
+  "url": "https://files.rcsb.org/download/1BL8.pdb",
+  "licence": "CC0 1.0 (PDB archive data)",
+  "state": "closed (no conduction is possible in this conformation)",
+  "file": "1BL8.pdb",
+  "recipe": "kcsa",
+  "transmembrane": [[27, 51], [86, 112]],
+  "membrane": { "published": { "hydrophobicThickness": 3.48, "error": 0.12, "tilt": 0, "unit": "nm", "source": "OPM database, entry 1bl8 (Lomize et al. 2012, Nucleic Acids Res. 40:D370)", "url": "https://opm.phar.umich.edu/proteins/59", "fetched": "2026-11-15 from the OPM web service; OPM licence not verified, value cited for comparison only" } },
+  "pore": { "declared": "four-fold symmetry axis", "filterResidues": [75, 79] }
+}

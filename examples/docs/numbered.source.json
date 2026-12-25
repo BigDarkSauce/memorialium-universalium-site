@@ -1,0 +1,431 @@
+{
+ "format": "mu-source/1",
+ "name": "numbered.pdf",
+ "kind": "pdf",
+ "hash": "47463810bd33ebb6",
+ "lang": "en",
+ "unit": "page",
+ "count": 4,
+ "blocks": [
+  {
+   "i": 0,
+   "loc": 2,
+   "text": "1 Moving Data",
+   "size": 1.6,
+   "bold": true,
+   "level": 1,
+   "y": 0.093,
+   "hidden": false,
+   "gap": 0,
+   "kind": "heading"
+  },
+  {
+   "i": 1,
+   "loc": 2,
+   "text": "1.1 Packet Switching",
+   "size": 1.25,
+   "bold": true,
+   "level": 2,
+   "y": 0.139,
+   "hidden": false,
+   "gap": 1.54,
+   "kind": "heading"
+  },
+  {
+   "i": 2,
+   "loc": 2,
+   "text": "The telephone network of the twentieth century reserved a complete circuit for every call. The circuit stayed reserved even when nobody spoke, which wasted capacity but guaranteed a steady connection. Computer traffic is different: it comes in short bursts separated by long silences, and reserving a circuit for it is extravagant.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.165,
+   "hidden": false,
+   "gap": 0.36,
+   "kind": "para"
+  },
+  {
+   "i": 3,
+   "loc": 2,
+   "text": "Packet switching cuts each message into small blocks called packets. Every packet carries the address of its destination in a header and travels through the network on its own. Routers along the way read the header and forward the packet one hop closer, sharing each link among many conversations.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.239,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 4,
+   "loc": 2,
+   "text": "Because links are shared, a packet may have to wait in a queue at a router. If the queue is full the router simply discards the packet. Packets of one message may also take different routes and arrive out of order. The network layer makes no promise of delivery; it only makes a best effort.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.312,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 5,
+   "loc": 2,
+   "text": "1.2 Reliable Delivery",
+   "size": 1.25,
+   "bold": true,
+   "level": 2,
+   "y": 0.382,
+   "hidden": false,
+   "gap": 1.39,
+   "kind": "heading"
+  },
+  {
+   "i": 6,
+   "loc": 2,
+   "text": "The Transmission Control Protocol turns the unreliable packet service into a dependable stream of bytes. Before any data moves, the two hosts exchange three short messages, known as the three-way handshake, to agree on starting sequence numbers. From then on every byte sent is numbered.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.408,
+   "hidden": false,
+   "gap": 0.36,
+   "kind": "para"
+  },
+  {
+   "i": 7,
+   "loc": 2,
+   "text": "The receiver answers with acknowledgements that state the number of the next byte it expects. If a segment is lost, the acknowledgement number stops advancing. The sender notices, either because a timer expires or because the same acknowledgement arrives three times, and it retransmits the missing segment.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.481,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 8,
+   "loc": 2,
+   "text": "Sequence numbers also let the receiver put segments back in order and discard duplicates. An application that reads from a TCP connection therefore sees exactly the bytes that were written, in the same order, even though the packets underneath may have been lost, repeated or shuffled.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.555,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 9,
+   "loc": 2,
+   "text": "A second mechanism, flow control, protects a slow receiver. Each acknowledgement advertises how much buffer space the receiver still has, called the receive window. The sender never has more unacknowledged data in flight than that window allows, so a fast server cannot drown a small device.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.612,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 10,
+   "loc": 2,
+   "text": "1.3 Congestion Control",
+   "size": 1.25,
+   "bold": true,
+   "level": 2,
+   "y": 0.682,
+   "hidden": false,
+   "gap": 1.39,
+   "kind": "heading"
+  },
+  {
+   "i": 11,
+   "loc": 2,
+   "text": "In October 1986 the throughput of a link between two Berkeley sites fell by a factor of a thousand. Hosts were retransmitting lost segments into routers that were already overloaded, which caused still more loss. This congestion collapse showed that senders must also limit themselves for the sake of the network.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.708,
+   "hidden": false,
+   "gap": 0.36,
+   "kind": "para"
+  },
+  {
+   "i": 12,
+   "loc": 2,
+   "text": "Van Jacobson answered with a second limit, the congestion window, kept by the sender. A connection begins with slow start: the window starts at a few segments and doubles every round trip. The growth is exponential, so the connection quickly discovers roughly how much the path can carry.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.781,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 13,
+   "loc": 2,
+   "text": "Once the window passes a threshold, the sender switches to congestion avoidance and adds only one segment per round trip. When a loss is detected, the sender treats it as a signal of congestion and cuts the window in half. The result is a sawtooth pattern of additive increase and multiplicative decrease.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.838,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 14,
+   "loc": 3,
+   "text": "This rule has a remarkable property. When several connections share a bottleneck, each halving brings their rates closer together, so they converge toward an equal share without talking to each other. Later algorithms such as CUBIC and BBR change the details, but the idea of probing and backing off remains.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.09,
+   "hidden": false,
+   "gap": 0,
+   "kind": "para"
+  },
+  {
+   "i": 15,
+   "loc": 3,
+   "text": "2 The Restless Earth",
+   "size": 1.6,
+   "bold": true,
+   "level": 1,
+   "y": 0.186,
+   "hidden": false,
+   "gap": 2.17,
+   "kind": "heading"
+  },
+  {
+   "i": 16,
+   "loc": 3,
+   "text": "2.1 Plates in Motion",
+   "size": 1.25,
+   "bold": true,
+   "level": 2,
+   "y": 0.232,
+   "hidden": false,
+   "gap": 1.54,
+   "kind": "heading"
+  },
+  {
+   "i": 17,
+   "loc": 3,
+   "text": "The outer shell of the Earth, the lithosphere, is broken into about a dozen large rigid plates. They ride on a hotter, weaker layer of the mantle and move a few centimetres a year, about as fast as fingernails grow. Almost all geological activity is concentrated along the boundaries between plates.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.258,
+   "hidden": false,
+   "gap": 0.36,
+   "kind": "para"
+  },
+  {
+   "i": 18,
+   "loc": 3,
+   "text": "At mid-ocean ridges two plates move apart. Hot mantle rock rises into the gap, melts, and freezes into new oceanic crust. Stripes of magnetised rock lie symmetrically on either side of each ridge, recording reversals of the magnetic field, and they were the evidence that convinced geologists in the 1960s that the sea floor spreads.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.315,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 19,
+   "loc": 3,
+   "text": "Where plates converge, the denser one sinks back into the mantle in a process called subduction. Deep ocean trenches mark the places where a plate bends downward. When two continents collide neither can sink, and the crust crumples upward instead; the Himalaya are the result of India pressing into Asia.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.388,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 20,
+   "loc": 3,
+   "text": "At the third kind of boundary plates slide past one another horizontally. The San Andreas Fault in California is the best known example. The energy that drives all of this is the slow loss of heat from the interior of the planet, carried upward by convection in the mantle.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.462,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 21,
+   "loc": 3,
+   "text": "2.2 Earthquakes",
+   "size": 1.25,
+   "bold": true,
+   "level": 2,
+   "y": 0.532,
+   "hidden": false,
+   "gap": 1.39,
+   "kind": "heading"
+  },
+  {
+   "i": 22,
+   "loc": 3,
+   "text": "Plates do not slide smoothly. Friction locks the two sides of a fault together while the plates keep moving, so the rock near the fault bends and stores elastic strain. When the stress exceeds the strength of the fault, the rock snaps back in seconds. This elastic rebound is an earthquake.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.557,
+   "hidden": false,
+   "gap": 0.36,
+   "kind": "para"
+  },
+  {
+   "i": 23,
+   "loc": 3,
+   "text": "The rupture starts at a point called the focus and spreads along the fault at several kilometres per second. It sends out seismic waves. The fast compressional waves arrive first, followed by slower shear waves, and finally by surface waves, which cause most of the damage to buildings.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.614,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 24,
+   "loc": 3,
+   "text": "The size of an earthquake is described by its moment magnitude, which is based on the area of the fault that slipped and how far it moved. The scale is logarithmic: each whole step corresponds to about thirty-two times more energy. The 1960 earthquake in Chile, at magnitude 9.5, is the largest ever recorded.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.671,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 25,
+   "loc": 3,
+   "text": "2.3 Volcanoes",
+   "size": 1.25,
+   "bold": true,
+   "level": 2,
+   "y": 0.758,
+   "hidden": false,
+   "gap": 1.39,
+   "kind": "heading"
+  },
+  {
+   "i": 26,
+   "loc": 3,
+   "text": "Most volcanoes stand above subduction zones. The sinking plate carries water down with it, and at about one hundred kilometres depth the water is driven out into the overlying mantle. Water lowers the melting point of the rock, magma forms, and being lighter than its surroundings it rises toward the surface.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.784,
+   "hidden": false,
+   "gap": 0.36,
+   "kind": "para"
+  },
+  {
+   "i": 27,
+   "loc": 3,
+   "text": "How a volcano erupts depends on its magma. Magma rich in silica is sticky and traps gas, so pressure builds until it is released in an explosion of ash and pumice. Magma poor in silica is runny, lets gas escape easily, and pours out as lava flows, as on Hawaii and Iceland.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.857,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  },
+  {
+   "i": 28,
+   "loc": 4,
+   "text": "Hawaii lies far from any plate boundary. It sits over a hotspot, a column of unusually hot rock rising from deep in the mantle. As the Pacific plate drifts across the hotspot, a chain of volcanic islands is produced, each older than the one that follows it.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.09,
+   "hidden": false,
+   "gap": 0,
+   "kind": "para"
+  },
+  {
+   "i": 29,
+   "loc": 4,
+   "text": "Volcanoes give more warning than faults do. Rising magma causes swarms of small tremors, makes the ground swell by measurable amounts, and changes the gases released at the vents. By watching these signs volcanologists have several times ordered evacuations days before a major eruption.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.147,
+   "hidden": false,
+   "gap": 0.43,
+   "kind": "para"
+  }
+ ],
+ "outline": [],
+ "sections": [],
+ "meta": {
+  "title": "Networks and the Earth"
+ },
+ "warnings": [
+  "contents-page:1"
+ ],
+ "heads": [
+  {
+   "loc": 2,
+   "text": "Moving Data"
+  },
+  {
+   "loc": 4,
+   "text": "The Restless Earth"
+  }
+ ],
+ "contents": [
+  {
+   "title": "1 Moving Data",
+   "level": 1,
+   "block": 0
+  },
+  {
+   "title": "1.1 Packet Switching",
+   "level": 2,
+   "block": 1
+  },
+  {
+   "title": "1.2 Reliable Delivery",
+   "level": 2,
+   "block": 5
+  },
+  {
+   "title": "1.3 Congestion Control",
+   "level": 2,
+   "block": 10
+  },
+  {
+   "title": "2 The Restless Earth",
+   "level": 1,
+   "block": 15
+  },
+  {
+   "title": "2.1 Plates in Motion",
+   "level": 2,
+   "block": 16
+  },
+  {
+   "title": "2.2 Earthquakes",
+   "level": 2,
+   "block": 21
+  },
+  {
+   "title": "2.3 Volcanoes",
+   "level": 2,
+   "block": 25
+  }
+ ]
+}

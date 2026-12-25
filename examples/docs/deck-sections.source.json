@@ -1,0 +1,1252 @@
+{
+ "format": "mu-source/1",
+ "name": "deck-sections.pptx",
+ "kind": "pptx",
+ "hash": "0828274c284c5e1a",
+ "lang": "en",
+ "unit": "slide",
+ "count": 22,
+ "blocks": [
+  {
+   "i": 0,
+   "loc": 1,
+   "kind": "title",
+   "text": "Statistics for Beginners",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.311,
+   "hidden": false
+  },
+  {
+   "i": 1,
+   "loc": 1,
+   "kind": "para",
+   "text": "A first course in reasoning from data",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.567,
+   "hidden": false
+  },
+  {
+   "i": 2,
+   "loc": 2,
+   "kind": "title",
+   "text": "Describing Data",
+   "size": 1.25,
+   "bold": true,
+   "level": 0,
+   "y": 0.643,
+   "hidden": false
+  },
+  {
+   "i": 3,
+   "loc": 2,
+   "kind": "para",
+   "text": "Summaries of centre and spread",
+   "size": 0.63,
+   "bold": false,
+   "level": 0,
+   "y": 0.424,
+   "hidden": false
+  },
+  {
+   "i": 4,
+   "loc": 3,
+   "kind": "title",
+   "text": "Mean and median",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 5,
+   "loc": 3,
+   "kind": "list",
+   "text": "The mean is the sum of the values divided by how many there are",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 6,
+   "loc": 3,
+   "kind": "list",
+   "text": "The median is the middle value once the data are sorted",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 7,
+   "loc": 3,
+   "kind": "list",
+   "text": "Half of the values lie below the median",
+   "size": 0.88,
+   "bold": false,
+   "level": 1,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 8,
+   "loc": 3,
+   "kind": "list",
+   "text": "Both describe the centre of a distribution",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 9,
+   "loc": 3,
+   "kind": "note",
+   "text": "Ask the class for their commuting times and compute both on the board.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 1,
+   "hidden": false
+  },
+  {
+   "i": 10,
+   "loc": 4,
+   "kind": "title",
+   "text": "Mean and median (cont.)",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 11,
+   "loc": 4,
+   "kind": "list",
+   "text": "One extreme value drags the mean toward it",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 12,
+   "loc": 4,
+   "kind": "list",
+   "text": "The median barely moves when an outlier is added",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 13,
+   "loc": 4,
+   "kind": "list",
+   "text": "Incomes are skewed, so the median income is reported",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 14,
+   "loc": 4,
+   "kind": "list",
+   "text": "For symmetric data the mean and the median agree",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 15,
+   "loc": 5,
+   "kind": "title",
+   "text": "Measuring spread",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 16,
+   "loc": 5,
+   "kind": "list",
+   "text": "Two classes can share a mean and still differ",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 17,
+   "loc": 5,
+   "kind": "list",
+   "text": "The range is the largest value minus the smallest",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 18,
+   "loc": 5,
+   "kind": "list",
+   "text": "Quartiles cut the sorted data into four equal parts",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 19,
+   "loc": 5,
+   "kind": "list",
+   "text": "The interquartile range covers the middle half",
+   "size": 0.88,
+   "bold": false,
+   "level": 1,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 20,
+   "loc": 6,
+   "kind": "title",
+   "text": "Standard deviation",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 21,
+   "loc": 6,
+   "kind": "list",
+   "text": "A deviation is the distance of a value from the mean",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 22,
+   "loc": 6,
+   "kind": "list",
+   "text": "The variance is the average squared deviation",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 23,
+   "loc": 6,
+   "kind": "list",
+   "text": "The standard deviation is the square root of the variance",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 24,
+   "loc": 6,
+   "kind": "list",
+   "text": "About 68% of a normal distribution lies within one standard deviation",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 25,
+   "loc": 6,
+   "kind": "table",
+   "text": "Class | Mean | Standard deviation\nA | 70 | 4\nB | 70 | 15",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.693,
+   "hidden": false
+  },
+  {
+   "i": 26,
+   "loc": 7,
+   "kind": "title",
+   "text": "Draft: box plots",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": true
+  },
+  {
+   "i": 27,
+   "loc": 7,
+   "kind": "list",
+   "text": "Not presented this term",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": true
+  },
+  {
+   "i": 28,
+   "loc": 8,
+   "kind": "title",
+   "text": "Probability & Chance",
+   "size": 1.25,
+   "bold": true,
+   "level": 0,
+   "y": 0.643,
+   "hidden": false
+  },
+  {
+   "i": 29,
+   "loc": 8,
+   "kind": "para",
+   "text": "How likely is an event?",
+   "size": 0.63,
+   "bold": false,
+   "level": 0,
+   "y": 0.424,
+   "hidden": false
+  },
+  {
+   "i": 30,
+   "loc": 9,
+   "kind": "title",
+   "text": "Events and outcomes",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 31,
+   "loc": 9,
+   "kind": "list",
+   "text": "An outcome is one possible result of an experiment",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 32,
+   "loc": 9,
+   "kind": "list",
+   "text": "An event is a set of outcomes",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 33,
+   "loc": 9,
+   "kind": "list",
+   "text": "The probability of an event is a number between 0 and 1",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 34,
+   "loc": 9,
+   "kind": "list",
+   "text": "For a fair die each outcome has probability one sixth",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 35,
+   "loc": 9,
+   "kind": "caption",
+   "text": "Two dice showing a four and a three",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.693,
+   "hidden": false
+  },
+  {
+   "i": 36,
+   "loc": 10,
+   "kind": "title",
+   "text": "Rules of probability",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 37,
+   "loc": 10,
+   "kind": "list",
+   "text": "The probabilities of all outcomes add up to 1",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 38,
+   "loc": 10,
+   "kind": "list",
+   "text": "The probability that an event does not happen is 1 minus its probability",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 39,
+   "loc": 10,
+   "kind": "list",
+   "text": "For events that cannot happen together, add the probabilities",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 40,
+   "loc": 10,
+   "kind": "list",
+   "text": "For independent events, multiply the probabilities",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 41,
+   "loc": 11,
+   "kind": "title",
+   "text": "Conditional probability",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 42,
+   "loc": 11,
+   "kind": "list",
+   "text": "The probability of A given that B has happened",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 43,
+   "loc": 11,
+   "kind": "list",
+   "text": "Knowing B can raise or lower the chance of A",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 44,
+   "loc": 11,
+   "kind": "list",
+   "text": "A positive medical test does not mean the patient is certainly ill",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 45,
+   "loc": 11,
+   "kind": "list",
+   "text": "The answer depends on how rare the disease is",
+   "size": 0.88,
+   "bold": false,
+   "level": 1,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 46,
+   "loc": 12,
+   "kind": "title",
+   "text": "Bayes’ rule",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 47,
+   "loc": 12,
+   "kind": "list",
+   "text": "Bayes’ rule reverses a conditional probability",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 48,
+   "loc": 12,
+   "kind": "list",
+   "text": "Start from the prior: how common is the disease?",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 49,
+   "loc": 12,
+   "kind": "list",
+   "text": "Update with the evidence: how often is the test positive when ill, and when healthy?",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 50,
+   "loc": 12,
+   "kind": "list",
+   "text": "A rare disease and a 5% false positive rate give mostly false alarms",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 51,
+   "loc": 12,
+   "kind": "note",
+   "text": "Work the screening example with 1000 patients.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 1,
+   "hidden": false
+  },
+  {
+   "i": 52,
+   "loc": 13,
+   "kind": "title",
+   "text": "Sampling",
+   "size": 1.25,
+   "bold": true,
+   "level": 0,
+   "y": 0.643,
+   "hidden": false
+  },
+  {
+   "i": 53,
+   "loc": 13,
+   "kind": "para",
+   "text": "From a few to the many",
+   "size": 0.63,
+   "bold": false,
+   "level": 0,
+   "y": 0.424,
+   "hidden": false
+  },
+  {
+   "i": 54,
+   "loc": 14,
+   "kind": "title",
+   "text": "Populations and samples",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 55,
+   "loc": 14,
+   "kind": "list",
+   "text": "The population is everyone we want to know about",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 56,
+   "loc": 14,
+   "kind": "list",
+   "text": "A sample is the part we actually measure",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 57,
+   "loc": 14,
+   "kind": "list",
+   "text": "A random sample gives every member an equal chance of selection",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 58,
+   "loc": 14,
+   "kind": "list",
+   "text": "A biased sample misleads however large it is",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 59,
+   "loc": 15,
+   "kind": "title",
+   "text": "Populations and samples (2/2)",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 60,
+   "loc": 15,
+   "kind": "list",
+   "text": "In 1936 a magazine polled 2.4 million readers and called the election wrongly",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 61,
+   "loc": 15,
+   "kind": "list",
+   "text": "Its sample came from telephone and car owners",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 62,
+   "loc": 15,
+   "kind": "list",
+   "text": "A random sample of a few thousand voters did better",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 63,
+   "loc": 15,
+   "kind": "list",
+   "text": "How the sample is chosen matters more than its size",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 64,
+   "loc": 16,
+   "kind": "title",
+   "text": "Sampling error",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 65,
+   "loc": 16,
+   "kind": "list",
+   "text": "Two random samples from one population give different means",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 66,
+   "loc": 16,
+   "kind": "list",
+   "text": "The standard error measures how much sample means vary",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 67,
+   "loc": 16,
+   "kind": "list",
+   "text": "It equals the standard deviation divided by the square root of the sample size",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 68,
+   "loc": 16,
+   "kind": "list",
+   "text": "Four times the sample halves the standard error",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 69,
+   "loc": 17,
+   "kind": "title",
+   "text": "Confidence intervals",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 70,
+   "loc": 17,
+   "kind": "list",
+   "text": "A confidence interval is a range of plausible values for the population mean",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 71,
+   "loc": 17,
+   "kind": "list",
+   "text": "A 95% interval is the sample mean plus or minus about two standard errors",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 72,
+   "loc": 17,
+   "kind": "list",
+   "text": "Larger samples give narrower intervals",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 73,
+   "loc": 17,
+   "kind": "list",
+   "text": "The interval describes the method, not one particular sample",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 74,
+   "loc": 18,
+   "kind": "title",
+   "text": "Testing Ideas",
+   "size": 1.25,
+   "bold": true,
+   "level": 0,
+   "y": 0.643,
+   "hidden": false
+  },
+  {
+   "i": 75,
+   "loc": 18,
+   "kind": "para",
+   "text": "Could it be chance alone?",
+   "size": 0.63,
+   "bold": false,
+   "level": 0,
+   "y": 0.424,
+   "hidden": false
+  },
+  {
+   "i": 76,
+   "loc": 19,
+   "kind": "title",
+   "text": "The null hypothesis",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 77,
+   "loc": 19,
+   "kind": "list",
+   "text": "The null hypothesis says that nothing is going on",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 78,
+   "loc": 19,
+   "kind": "list",
+   "text": "A new drug works no better than the old one",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 79,
+   "loc": 19,
+   "kind": "list",
+   "text": "We ask how surprising the data would be if the null hypothesis were true",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 80,
+   "loc": 19,
+   "kind": "list",
+   "text": "Surprising data count as evidence against the null hypothesis",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 81,
+   "loc": 20,
+   "kind": "title",
+   "text": "P-values",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 82,
+   "loc": 20,
+   "kind": "list",
+   "text": "The p-value is the probability of data at least this extreme under the null hypothesis",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 83,
+   "loc": 20,
+   "kind": "list",
+   "text": "A small p-value means the data would be surprising",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 84,
+   "loc": 20,
+   "kind": "list",
+   "text": "By convention a p-value below 0.05 is called significant",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 85,
+   "loc": 20,
+   "kind": "list",
+   "text": "A p-value is not the probability that the null hypothesis is true",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 86,
+   "loc": 21,
+   "kind": "title",
+   "text": "Two kinds of error",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 87,
+   "loc": 21,
+   "kind": "list",
+   "text": "A type I error rejects a true null hypothesis: a false alarm",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 88,
+   "loc": 21,
+   "kind": "list",
+   "text": "A type II error misses a real effect",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 89,
+   "loc": 21,
+   "kind": "list",
+   "text": "Lowering the significance threshold trades one error for the other",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 90,
+   "loc": 21,
+   "kind": "list",
+   "text": "The power of a test is its chance of detecting a real effect",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 91,
+   "loc": 22,
+   "kind": "title",
+   "text": "Two kinds of error (cont.)",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 92,
+   "loc": 22,
+   "kind": "list",
+   "text": "Small studies have low power and often miss real effects",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 93,
+   "loc": 22,
+   "kind": "list",
+   "text": "Running twenty tests will produce about one false alarm at the 0.05 threshold",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 94,
+   "loc": 22,
+   "kind": "list",
+   "text": "Plan the sample size before collecting data",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 95,
+   "loc": 22,
+   "kind": "list",
+   "text": "Report every test that was run, not only the significant ones",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  }
+ ],
+ "outline": [],
+ "sections": [
+  {
+   "title": "Welcome",
+   "fromLoc": 1
+  },
+  {
+   "title": "Describing Data",
+   "fromLoc": 2
+  },
+  {
+   "title": "Probability & Chance",
+   "fromLoc": 8
+  },
+  {
+   "title": "Sampling",
+   "fromLoc": 13
+  },
+  {
+   "title": "Testing Ideas",
+   "fromLoc": 18
+  }
+ ],
+ "meta": {
+  "title": "Statistics for Beginners"
+ },
+ "warnings": [
+  "hidden-slides:1"
+ ],
+ "slides": [
+  {
+   "loc": 1,
+   "layout": "title",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 2,
+   "layout": "secHead",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 3,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 4,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 5,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 6,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 7,
+   "layout": "obj",
+   "hidden": true,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 8,
+   "layout": "secHead",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 9,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 1
+  },
+  {
+   "loc": 10,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 11,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 12,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 13,
+   "layout": "secHead",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 14,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 15,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 16,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 17,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 18,
+   "layout": "secHead",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 19,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 20,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 21,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 22,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  }
+ ]
+}

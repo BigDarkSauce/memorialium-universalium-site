@@ -1,0 +1,183 @@
+/*
+ * The atlas (docs/rebuild/01-PLAN.md 3.4): one map of the course on the shell of css/shell.css.
+ * Colours, sizes and durations come only from css/tokens.css. The five states of a node are told apart
+ * by line and mark, never by colour alone: unknown is a dashed outline with a question mark, sighted a
+ * thin line with an open dot, met a full line with a filled dot, shown a heavy line with one tick,
+ * secure a doubled line with two ticks; a lapse is a hatched band along the foot of the card.
+ */
+
+.atlas .tool--small { padding: 0 var(--mu-ui-s3); }
+.atlas .chip[aria-selected="true"] { border-color: var(--mu-ink); background: var(--mu-paper-2); font-weight: 600; }
+
+.amap-host { background: var(--mu-paper); }
+.amap { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+.amap.is-dragging { cursor: grabbing; }
+.amap:focus-visible { outline-offset: -4px; }
+.amap text { font-family: var(--mu-font-ui); fill: var(--mu-ink); }
+
+.amap__arrow { fill: var(--mu-ink-2); }
+.amap__hatch { stroke: var(--mu-accent-ink); stroke-width: 2.5; }
+
+/* Islands: one for each unit or question */
+.aisle__box { fill: var(--mu-paper-2); stroke: var(--mu-rule); stroke-width: 1; }
+.aisle__title { font-weight: 600; fill: var(--mu-ink-2); }
+
+/* Nodes */
+.anode { cursor: pointer; outline: none; }
+.anode__box { fill: var(--mu-paper-lit); stroke: var(--mu-ink-2); stroke-width: 1.5; }
+.anode__halo { fill: none; stroke: var(--mu-ink); stroke-width: 1.5; }
+.anode__title { font-weight: 500; }
+.anode__plate { fill: var(--mu-paper); stroke: var(--mu-rule); stroke-width: 1; }
+.anode__seal { fill: var(--mu-paper-lit); stroke: var(--mu-ink-2); stroke-width: 1.25; }
+.anode[data-state="unknown"] .anode__seal { stroke-dasharray: 3 3; fill: var(--mu-paper); }
+.anode__dot { fill: var(--mu-ink); }
+.anode__dot--open { fill: none; stroke: var(--mu-ink); stroke-width: 1.75; }
+.anode__tick { fill: none; stroke: var(--mu-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.anode__q { font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--mu-ink-2); }
+.anode__bigq { font-size: 28px; font-weight: 600; text-anchor: middle; fill: var(--mu-ink-3); }
+.anode__lapse { fill: url(#amap-lapse); stroke: none; }
+.anode__sign path { fill: none; stroke: var(--mu-ink-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.anode[data-state="unknown"] .anode__sign path { stroke: var(--mu-ink-3); stroke-dasharray: 3 3; }
+
+.anode[data-state="unknown"] .anode__box { fill: var(--mu-paper); stroke: var(--mu-ink-3); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.anode[data-state="unknown"] .anode__title { fill: var(--mu-ink-2); font-weight: 400; }
+.anode[data-state="sighted"] .anode__box { stroke: var(--mu-ink-3); stroke-width: 1; }
+.anode[data-state="sighted"] .anode__still { opacity: 0.45; }
+.anode[data-state="shown"] .anode__box, .anode[data-state="secure"] .anode__box { stroke: var(--mu-ink); stroke-width: 3; }
+
+/* The focus ring of a node, an edge or a gap is drawn on its own shape; the shell's box outline would frame an edge's whole slanted line. */
+.atlas .anode:focus-visible, .atlas .aedge:focus-visible, .atlas .aslot:focus-visible { outline: none; }
+.anode:focus-visible .anode__box, .aedge:focus-visible .aedge__knob, .aslot:focus-visible .aslot__box { stroke: var(--mu-focus); stroke-width: 4; }
+.aedge:focus-visible .aedge__line { stroke: var(--mu-focus); stroke-width: 3.5; }
+.anode.is-open .anode__box { fill: var(--mu-paper-2); }
+.anode.is-end .anode__box { stroke: var(--mu-accent-ink); stroke-width: 3.5; }
+.anode.is-picked .anode__box { fill: var(--mu-accent-wash); }
+.anode.is-kept .anode__box { fill: var(--mu-paper-2); }
+
+/* Far away no text is drawn small. Each island keeps a few key nodes, drawn large enough to read
+   (js/atlas/overview.js); the others are plain plates; an edge is its line alone. Lines keep their weight
+   on the screen whatever the scale. While a task hides things the cards stay whole and only their words go. */
+.amap[data-lod="far"] .aedge__glyph, .amap[data-lod="far"] .aedge__knob { display: none; }
+.amap[data-lod="far"][data-overview="false"] .anode__title, .amap[data-lod="far"][data-overview="false"] .anode__badge, .amap[data-lod="far"][data-overview="false"] .anode__bigq { display: none; }
+.amap[data-lod="far"] .anode__box, .amap[data-lod="far"] .aedge__line, .amap[data-lod="far"] .aisle__box, .amap[data-lod="far"] .anode__halo { vector-effect: non-scaling-stroke; }
+.amap[data-lod="far"] .aedge__line { stroke-width: 1.25; marker-end: none; marker-start: none; }
+.anode--plate .anode__box { fill: var(--mu-paper-lit); }
+.anode--key .anode__box { fill: var(--mu-paper-lit); }
+.anode--key .anode__title { font-weight: 600; }
+
+/* Edges: a proposition each. Dashed until the learner has produced it. */
+.aedge { cursor: pointer; outline: none; }
+.aedge__hit { stroke: transparent; stroke-width: 16; fill: none; }
+.aedge__line { stroke: var(--mu-ink-2); stroke-width: 1.75; fill: none; }
+.aedge[data-produced="false"] .aedge__line { stroke-dasharray: 7 5; }
+.aedge[data-produced="true"] .aedge__line { stroke: var(--mu-ink); stroke-width: 2.5; }
+.aedge__knob { fill: var(--mu-paper-lit); stroke: var(--mu-ink-2); stroke-width: 1.25; }
+.aedge[data-own="true"] .aedge__knob { stroke-dasharray: 2 2; }
+.aedge__glyph { font-size: 14px; font-weight: 600; text-anchor: middle; }
+.aedge.is-near .aedge__knob { stroke: var(--mu-ink); stroke-width: 2; }
+/* Grammar (note 43 R2): heads say the type; an influence is a taper wide at its cause. Dashed always means "not yet
+   produced": a taper not yet produced is an outline with a dashed edge and a pale body. */
+.amap__head { fill: none; stroke: var(--mu-ink-2); stroke-width: 1.6; stroke-linejoin: round; }
+.amap__head--fill { fill: var(--mu-ink-2); }
+.aedge__taper { fill: var(--mu-ink-2); stroke: none; }
+.aedge[data-produced="true"] .aedge__taper { fill: var(--mu-ink); stroke: none; }
+.aedge[data-produced="false"] .aedge__taper { fill: var(--mu-paper-2); stroke: var(--mu-ink-2); stroke-width: 1.25; stroke-dasharray: 5 4; }
+/* Focus and context: quiet is fainter, never hidden; the note under the open node counts what is quiet. */
+/* Only lines and outlines fade: every word (titles, knob signs) keeps full contrast, so nothing quiet becomes unreadable. */
+.aedge.is-quiet .aedge__line { stroke-opacity: 0.35; fill-opacity: 0.35; }
+.aedge.is-quiet .aedge__knob { stroke-opacity: 0.45; }
+.anode.is-quiet .anode__box { stroke-opacity: 0.4; }
+.anode.is-quiet image, .anode.is-quiet .anode__sign { opacity: 0.55; }
+.acard__quiet { margin: var(--mu-ui-s2) 0 0; font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+.amap[data-lod="far"] .aedge__taper { vector-effect: non-scaling-stroke; }
+.aedge__label { pointer-events: none; }
+.amap[data-lod="far"] .aedge__label { display: none; }
+.aedge__plate { fill: var(--mu-paper-lit); stroke: var(--mu-rule); stroke-width: 1; }
+.aedge__phrase { font-size: 13px; text-anchor: middle; }
+
+/* Task gaps */
+.aslot { cursor: pointer; outline: none; }
+.aslot__box { fill: var(--mu-paper); stroke: var(--mu-accent-ink); stroke-width: 2; stroke-dasharray: 8 5; }
+.aslot.is-chosen .aslot__box { fill: var(--mu-accent-wash); stroke-dasharray: none; stroke-width: 3; }
+.aslot__n { font-size: 24px; font-weight: 600; text-anchor: middle; }
+
+/* The picture of the opened node stands in the card; on a narrow screen it stands just above the sheet. */
+.apeek { display: none; }
+
+/* What stands over the map: on its own opaque surface */
+.atlas .actions { display: flex; align-items: center; gap: var(--mu-ui-s3); }
+.amap__tools { display: flex; gap: var(--mu-ui-s2); }
+.ademo { position: absolute; inset-block-start: var(--mu-ui-s3); inset-inline-end: var(--mu-ui-s3); margin: 0; padding: var(--mu-ui-s1) var(--mu-ui-s3); background: var(--mu-accent-wash); color: var(--mu-ink); border: 1px solid var(--mu-accent-ink); border-radius: var(--mu-ui-radius-sm); font-size: var(--mu-ui-label); font-weight: 600; }
+.alegend { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--mu-ui-s1) var(--mu-ui-s4); min-width: 0; font-size: var(--mu-ui-label); color: var(--mu-ink); }
+.awhere { position: absolute; inset-block-end: var(--mu-ui-s3); inset-inline-start: var(--mu-ui-s3); margin: 0; padding: var(--mu-ui-s1) var(--mu-ui-s3); max-width: calc(100% - 2 * var(--mu-ui-s3)); background: var(--mu-paper-lit); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-sm); font-size: var(--mu-ui-small); color: var(--mu-ink); }
+.alegend li { display: inline-flex; align-items: center; gap: var(--mu-ui-s2); }
+.alegend svg, .aswatch { width: 34px; height: 22px; flex: none; overflow: visible; }
+.card .alegend { display: grid; gap: var(--mu-ui-s2); }
+
+
+/* Card contents */
+.atlas .card { opacity: 1; transform: none; }
+.acard__pic { inline-size: 100%; max-inline-size: 320px; aspect-ratio: 4 / 3; align-self: start; background: var(--mu-paper); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-md); object-fit: contain; }
+.acard__live { position: relative; inline-size: 100%; max-inline-size: 360px; aspect-ratio: 376 / 236; align-self: start; background: var(--mu-paper); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-md); }
+.acard__live .acard__pic { position: absolute; inset: 0; block-size: 100%; max-inline-size: none; border: 0; aspect-ratio: auto; }
+.acard__live[data-live="true"] .acard__pic { visibility: hidden; }
+.alive { position: absolute; inset: 0; }
+.alive .mu-fig { display: block; inline-size: 100%; block-size: 100%; }
+.alive--wordless text { display: none; }
+.acard__claim { color: var(--mu-ink); max-width: 62ch; }
+.acard__state { display: inline-flex; align-items: center; gap: var(--mu-ui-s2); font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+.acard__h { font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink-2); margin: 0; }
+.acard__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--mu-ui-s1); font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+.acard__list button { text-align: start; min-height: var(--mu-ui-tap); inline-size: 100%; padding: var(--mu-ui-s1) var(--mu-ui-s3); border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-sm); background: var(--mu-paper); cursor: pointer; }
+.acard__row { display: flex; flex-wrap: wrap; gap: var(--mu-ui-s2); }
+.acard__link { display: inline-flex; align-items: center; min-height: var(--mu-ui-tap); padding: 0 var(--mu-ui-s4); border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper-lit); color: var(--mu-ink); font-size: var(--mu-ui-small); font-weight: 500; text-decoration: none; }
+.acard__note { font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+.acard__quote { margin: 0; padding-inline-start: var(--mu-ui-s3); border-inline-start: 3px solid var(--mu-rule); color: var(--mu-ink-2); font-style: italic; }
+
+/* Task forms */
+.atask { display: grid; gap: var(--mu-ui-s3); min-width: 0; }
+.atask fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: var(--mu-ui-s2); min-width: 0; }
+.atask legend { padding: 0; font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink-2); }
+.atask label { display: flex; align-items: center; gap: var(--mu-ui-s3); min-height: var(--mu-ui-tap); padding: var(--mu-ui-s1) var(--mu-ui-s3); border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper); cursor: pointer; }
+.atask label:has(input:checked) { border-color: var(--mu-ink); background: var(--mu-paper-2); font-weight: 600; }
+.atask input[type="radio"] { appearance: none; inline-size: 24px; block-size: 24px; margin: 0; flex: none; border: 2px solid var(--mu-ink-2); border-radius: 50%; background-color: var(--mu-paper-lit); cursor: pointer; }
+.atask input[type="radio"]:checked { border-color: var(--mu-ink); background-image: radial-gradient(circle, var(--mu-accent-ink) 0 42%, transparent 47%); }
+@media (pointer: coarse) { .atask input[type="radio"] { inline-size: 44px; block-size: 44px; } }
+.atask select { min-height: var(--mu-ui-tap); max-inline-size: 100%; padding: 0 var(--mu-ui-s3); border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper-lit); color: var(--mu-ink); font: inherit; font-size: var(--mu-ui-small); }
+.atask__pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mu-ui-s1); font-size: var(--mu-ui-small); }
+.atask__verdict { font-weight: 600; color: var(--mu-ink); }
+.atask__prompt { font-family: var(--mu-font-ui-display); font-weight: 600; font-size: 1.25rem; color: var(--mu-ink); }
+.atask__path { margin: 0; padding-inline-start: var(--mu-ui-s5); font-size: var(--mu-ui-small); color: var(--mu-ink); }
+
+/* Drawer: the outline tree and the record */
+.atlas .drawer { overflow: hidden; }
+.atree, .atree ul { margin: 0; padding: 0; list-style: none; }
+.atree ul { padding-inline-start: var(--mu-ui-s5); }
+.atree [role="treeitem"] { outline: none; border-block-start: 1px solid var(--mu-ink-3); }
+.atree__row { display: flex; align-items: center; gap: var(--mu-ui-s2); min-height: var(--mu-ui-tap); padding: var(--mu-ui-s1) var(--mu-ui-s2); border-radius: var(--mu-ui-radius-sm); cursor: pointer; }
+.atree [role="treeitem"]:focus-visible > .atree__row { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: -2px; }
+.atree__twist { inline-size: 16px; flex: none; text-align: center; color: var(--mu-ink-2); }
+.atree__kind { font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+.atree [aria-expanded="false"] > ul { display: none; }
+.atree__edge { font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+.arecord { display: grid; gap: var(--mu-ui-s4); }
+.arecord__states { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--mu-ui-s1); font-size: var(--mu-ui-small); }
+.arecord__msg { font-weight: 600; }
+
+@media (max-width: 899px) {
+  .atlas .card { max-height: max(120px, min(calc(100% - 34svh), 420px)); }
+  .strip .alegend { display: none; }
+  .awhere { display: none; }
+  .acard__pic, .acard__live { display: none; }
+  .apeek:not([hidden]) { display: block; position: absolute; inset-inline-start: var(--mu-ui-s2); inset-block-end: calc(var(--atlas-sheet, 0px) + var(--mu-ui-s2)); inline-size: 128px; block-size: 96px; object-fit: contain; background: var(--mu-paper-lit); border: 1.5px solid var(--mu-ink); border-radius: var(--mu-ui-radius-md); pointer-events: none; }
+  .ademo { inset-block-start: var(--mu-ui-s2); inset-inline-end: var(--mu-ui-s2); }
+  .atlas .strip { min-height: 0; }
+  .atlas .actions { flex-wrap: wrap; gap: var(--mu-ui-s2); }
+  .amap__tools { flex: 1 1 100%; }
+  .amap__tools .tool { flex: 1 1 0; }
+  .atlas .go { flex: 1 1 100%; min-height: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amap * { transition: none; }
+}

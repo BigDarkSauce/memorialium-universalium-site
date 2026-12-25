@@ -1,0 +1,534 @@
+{
+  "format": "mu-chart/2",
+  "id": "light_reactions",
+  "title": "Light reactions across the thylakoid membrane, as states",
+  "lesson": "s1-thylakoid",
+  "boundary": {
+    "inside": [
+      "protons inside",
+      "photosystem II",
+      "carrier chain",
+      "ATP synthase"
+    ],
+    "outside": [
+      "electrons pass along the chain",
+      "the stroma's buffers give up protons",
+      "the stroma's buffers take protons back",
+      "NADP takes the electrons",
+      "a full turn of the ring releases ATP",
+      "the Calvin cycle spends ATP",
+      "the Calvin cycle spends NADPH",
+      "time in seconds: abstracted as \"time passes\""
+    ]
+  },
+  "context": {},
+  "events": {
+    "light_up": {
+      "label": "light raised to 1",
+      "from": {
+        "lesson": "s1-thylakoid",
+        "id": "light_level"
+      }
+    },
+    "light_down": {
+      "label": "light lowered to 0",
+      "from": {
+        "lesson": "s1-thylakoid",
+        "id": "light_level"
+      }
+    },
+    "uncoupler_on": {
+      "label": "the uncoupler opens",
+      "from": {
+        "lesson": "s1-thylakoid",
+        "id": "uncoupler"
+      }
+    },
+    "uncoupler_off": {
+      "label": "the uncoupler closes",
+      "from": {
+        "lesson": "s1-thylakoid",
+        "id": "uncoupler"
+      }
+    },
+    "wait": {
+      "label": "time passes: the store moves one level toward where it settles",
+      "from": {
+        "lesson": "s1-thylakoid",
+        "id": "light_reactions"
+      }
+    }
+  },
+  "machine": {
+    "id": "light_reactions",
+    "type": "parallel",
+    "meta": {
+      "label": "Light reactions across the thylakoid membrane",
+      "from": {
+        "lesson": "s1-thylakoid",
+        "id": "light_reactions"
+      }
+    },
+    "states": {
+      "light": {
+        "initial": "light_high",
+        "meta": {
+          "label": "light",
+          "from": {
+            "lesson": "s1-thylakoid",
+            "id": "light_level"
+          },
+          "claim": "c.split"
+        },
+        "states": {
+          "light_low": {
+            "on": {
+              "light_up": {
+                "target": "light_high",
+                "meta": {
+                  "from": {
+                    "lesson": "s1-thylakoid",
+                    "id": "light_level"
+                  },
+                  "claim": "c.split"
+                }
+              }
+            },
+            "meta": {
+              "label": "light at 0",
+              "from": {
+                "lesson": "s1-thylakoid",
+                "id": "light"
+              },
+              "class": "reversible"
+            }
+          },
+          "light_high": {
+            "on": {
+              "light_down": {
+                "target": "light_low",
+                "meta": {
+                  "from": {
+                    "lesson": "s1-thylakoid",
+                    "id": "light_level"
+                  },
+                  "claim": "c.split"
+                }
+              }
+            },
+            "meta": {
+              "label": "light at 1",
+              "from": {
+                "lesson": "s1-thylakoid",
+                "id": "light"
+              },
+              "class": "reversible"
+            }
+          }
+        }
+      },
+      "uncoupler": {
+        "initial": "uncoupler_absent",
+        "meta": {
+          "label": "uncoupler",
+          "from": {
+            "lesson": "s1-thylakoid",
+            "id": "uncoupler"
+          },
+          "claim": "c.uncoupler"
+        },
+        "states": {
+          "uncoupler_absent": {
+            "on": {
+              "uncoupler_on": {
+                "target": "uncoupler_present",
+                "meta": {
+                  "from": {
+                    "lesson": "s1-thylakoid",
+                    "id": "uncoupler"
+                  },
+                  "claim": "c.uncoupler"
+                }
+              }
+            },
+            "meta": {
+              "label": "uncoupler absent",
+              "from": {
+                "lesson": "s1-thylakoid",
+                "id": "uncoupler"
+              },
+              "class": "reversible"
+            }
+          },
+          "uncoupler_present": {
+            "on": {
+              "uncoupler_off": {
+                "target": "uncoupler_absent",
+                "meta": {
+                  "from": {
+                    "lesson": "s1-thylakoid",
+                    "id": "uncoupler"
+                  },
+                  "claim": "c.uncoupler"
+                }
+              }
+            },
+            "meta": {
+              "label": "uncoupler present",
+              "from": {
+                "lesson": "s1-thylakoid",
+                "id": "uncoupler"
+              },
+              "class": "reversible"
+            }
+          }
+        }
+      },
+      "inside": {
+        "initial": "inside_low",
+        "meta": {
+          "label": "protons inside",
+          "from": {
+            "lesson": "s1-thylakoid",
+            "id": "inside"
+          }
+        },
+        "states": {
+          "inside_low": {
+            "on": {
+              "wait": {
+                "target": "inside_high",
+                "guard": "in_light_high && in_uncoupler_absent",
+                "meta": {
+                  "from": {
+                    "lesson": "s1-thylakoid",
+                    "id": "split"
+                  },
+                  "claim": "c.split",
+                  "claims": [
+                    "c.split",
+                    "c.pump"
+                  ]
+                }
+              }
+            },
+            "meta": {
+              "label": "protons inside: low",
+              "from": {
+                "lesson": "s1-thylakoid",
+                "id": "inside"
+              },
+              "class": "stable",
+              "range": [
+                10,
+                11.437
+              ]
+            }
+          },
+          "inside_high": {
+            "on": {
+              "wait": {
+                "target": "inside_low",
+                "guard": "in_light_low || in_uncoupler_present",
+                "meta": {
+                  "from": {
+                    "lesson": "s1-thylakoid",
+                    "id": "synthesise"
+                  },
+                  "claim": "c.return",
+                  "claims": [
+                    "c.return",
+                    "c.uncoupler"
+                  ]
+                }
+              }
+            },
+            "meta": {
+              "label": "protons inside: high",
+              "from": {
+                "lesson": "s1-thylakoid",
+                "id": "inside"
+              },
+              "class": "stable",
+              "range": [
+                38.12,
+                38.12
+              ]
+            }
+          }
+        }
+      },
+      "synthase": {
+        "initial": "synthase_idle",
+        "meta": {
+          "label": "ATP synthase",
+          "from": {
+            "lesson": "s1-thylakoid",
+            "id": "synthase"
+          }
+        },
+        "states": {
+          "synthase_idle": {
+            "always": {
+              "target": "synthase_running",
+              "guard": "(in_inside_low && (in_light_high && in_uncoupler_present)) || in_inside_high",
+              "meta": {
+                "from": {
+                  "lesson": "s1-thylakoid",
+                  "id": "synthesise"
+                },
+                "claim": "c.return"
+              }
+            },
+            "meta": {
+              "label": "ATP synthase idle",
+              "from": {
+                "lesson": "s1-thylakoid",
+                "id": "synthase"
+              },
+              "class": "stable"
+            }
+          },
+          "synthase_running": {
+            "always": {
+              "target": "synthase_idle",
+              "guard": "!((in_inside_low && (in_light_high && in_uncoupler_present)) || in_inside_high)",
+              "meta": {
+                "from": {
+                  "lesson": "s1-thylakoid",
+                  "id": "synthesise"
+                },
+                "claim": "c.return"
+              }
+            },
+            "meta": {
+              "label": "ATP synthase running",
+              "from": {
+                "lesson": "s1-thylakoid",
+                "id": "synthase"
+              },
+              "class": "stable"
+            }
+          }
+        }
+      }
+    }
+  },
+  "props": [
+    {
+      "id": "starts",
+      "kind": "initially",
+      "expr": "in_inside_low",
+      "expect": "holds",
+      "source": "c.left-inside",
+      "text": "At the start protons inside are low"
+    },
+    {
+      "id": "starts-switches",
+      "kind": "initially",
+      "expr": "in_light_high && in_uncoupler_absent",
+      "expect": "holds",
+      "source": "model",
+      "text": "At the start: light at 1, no uncoupler"
+    },
+    {
+      "id": "settles-light-low-uncoupler-absent",
+      "kind": "response",
+      "from": "in_light_low && in_uncoupler_absent && !in_inside_low",
+      "to": "in_inside_low",
+      "within": 1,
+      "events": [
+        "wait"
+      ],
+      "expect": "holds",
+      "source": "model",
+      "text": "With light at 0, no uncoupler, protons inside settle low"
+    },
+    {
+      "id": "stays-light-low-uncoupler-absent",
+      "kind": "avoid",
+      "from": "in_light_low && in_uncoupler_absent && in_inside_low",
+      "to": "in_light_low && in_uncoupler_absent && !in_inside_low",
+      "via": "!(in_light_low && in_uncoupler_absent)",
+      "expect": "holds",
+      "source": "model",
+      "text": "With light at 0, no uncoupler, once low protons inside stay low until a switch moves"
+    },
+    {
+      "id": "settles-light-low-uncoupler-present",
+      "kind": "response",
+      "from": "in_light_low && in_uncoupler_present && !in_inside_low",
+      "to": "in_inside_low",
+      "within": 1,
+      "events": [
+        "wait"
+      ],
+      "expect": "holds",
+      "source": "model",
+      "text": "With light at 0, the uncoupler open, protons inside settle low"
+    },
+    {
+      "id": "stays-light-low-uncoupler-present",
+      "kind": "avoid",
+      "from": "in_light_low && in_uncoupler_present && in_inside_low",
+      "to": "in_light_low && in_uncoupler_present && !in_inside_low",
+      "via": "!(in_light_low && in_uncoupler_present)",
+      "expect": "holds",
+      "source": "model",
+      "text": "With light at 0, the uncoupler open, once low protons inside stay low until a switch moves"
+    },
+    {
+      "id": "settles-light-high-uncoupler-absent",
+      "kind": "response",
+      "from": "in_light_high && in_uncoupler_absent && !in_inside_high",
+      "to": "in_inside_high",
+      "within": 1,
+      "events": [
+        "wait"
+      ],
+      "expect": "holds",
+      "source": "model",
+      "text": "With light at 1, no uncoupler, protons inside settle high"
+    },
+    {
+      "id": "stays-light-high-uncoupler-absent",
+      "kind": "avoid",
+      "from": "in_light_high && in_uncoupler_absent && in_inside_high",
+      "to": "in_light_high && in_uncoupler_absent && !in_inside_high",
+      "via": "!(in_light_high && in_uncoupler_absent)",
+      "expect": "holds",
+      "source": "model",
+      "text": "With light at 1, no uncoupler, once high protons inside stay high until a switch moves"
+    },
+    {
+      "id": "settles-light-high-uncoupler-present",
+      "kind": "response",
+      "from": "in_light_high && in_uncoupler_present && !in_inside_low",
+      "to": "in_inside_low",
+      "within": 1,
+      "events": [
+        "wait"
+      ],
+      "expect": "holds",
+      "source": "model",
+      "text": "With light at 1, the uncoupler open, protons inside settle low"
+    },
+    {
+      "id": "stays-light-high-uncoupler-present",
+      "kind": "avoid",
+      "from": "in_light_high && in_uncoupler_present && in_inside_low",
+      "to": "in_light_high && in_uncoupler_present && !in_inside_low",
+      "via": "!(in_light_high && in_uncoupler_present)",
+      "expect": "holds",
+      "source": "model",
+      "text": "With light at 1, the uncoupler open, once low protons inside stay low until a switch moves"
+    },
+    {
+      "id": "can-reach-low",
+      "kind": "always-can-reach",
+      "expr": "in_inside_low",
+      "expect": "holds",
+      "source": "model",
+      "text": "protons inside can always return to low"
+    },
+    {
+      "id": "can-reach-high",
+      "kind": "always-can-reach",
+      "expr": "in_inside_high",
+      "expect": "holds",
+      "source": "model",
+      "text": "protons inside can always return to high"
+    },
+    {
+      "id": "synthase-runs-only-when-it-flows",
+      "kind": "invariant",
+      "expr": "!in_synthase_running || ((in_inside_low && (in_light_high && in_uncoupler_present)) || in_inside_high)",
+      "expect": "holds",
+      "source": "c.return",
+      "text": "ATP synthase runs only where the model has it flowing"
+    },
+    {
+      "id": "synthase-can-stop",
+      "kind": "always-can-reach",
+      "expr": "!in_synthase_running",
+      "expect": "holds",
+      "source": "model",
+      "text": "ATP synthase can always come to rest"
+    },
+    {
+      "id": "synthase-can-run",
+      "kind": "always-can-reach",
+      "expr": "in_synthase_running",
+      "expect": "holds",
+      "source": "c.return",
+      "text": "ATP synthase can always be brought to run"
+    },
+    {
+      "id": "path-p-dark",
+      "kind": "path",
+      "start": "in_light_high && in_uncoupler_absent && in_inside_high",
+      "events": [
+        "light_down",
+        "wait"
+      ],
+      "end": "in_inside_low",
+      "expect": "holds",
+      "source": "p.dark",
+      "text": "light lowered to 0: protons inside end low"
+    },
+    {
+      "id": "path-p-leak",
+      "kind": "path",
+      "start": "in_light_high && in_uncoupler_absent && in_inside_high",
+      "events": [
+        "uncoupler_on",
+        "wait"
+      ],
+      "end": "in_inside_low",
+      "expect": "holds",
+      "source": "p.leak",
+      "text": "the uncoupler opens: protons inside end low"
+    }
+  ],
+  "derivation": {
+    "mechanism": "light_reactions",
+    "store": "inside",
+    "fills": [
+      "split",
+      "pump"
+    ],
+    "drains": [
+      "synthesise"
+    ],
+    "gates": [
+      "synthesise"
+    ],
+    "switches": [
+      "light",
+      "uncoupler"
+    ],
+    "levels": [
+      {
+        "id": "inside_low",
+        "name": "low",
+        "lo": 10,
+        "hi": 11.437
+      },
+      {
+        "id": "inside_high",
+        "name": "high",
+        "lo": 38.12,
+        "hi": 38.12
+      }
+    ],
+    "run": {
+      "dt": 0.1,
+      "warm": 300,
+      "window": 300,
+      "seed": 1,
+      "settleTolerance": 0.05,
+      "levelGap": 0.1,
+      "flowShare": 0.05
+    }
+  }
+}

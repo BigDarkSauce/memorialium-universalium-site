@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dYw+VP3Feg+Q6RYZh6kBJ/ZVRstIYpOzxvBwa9N4qB0='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Rhodium substrate complex in 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../../css/tokens.css">
+<link rel="stylesheet" href="../probe-real/3d/3d.css">
+<link rel="stylesheet" href="./rh.css">
+<script type="importmap">{ "imports": { "three": "../../../../vendor/three/three.module.js", "three/addons/": "../../../../vendor/three/addons/" } }</script>
+</head>
+<body>
+<header class="bar">
+  <h1>[Rh((R,R)-DIPAMP)(MAC)]⁺, the substrate complex (COD 4069008)</h1>
+  <div id="view-seg"></div>
+  <span class="grow"></span>
+  <button id="home-btn" type="button" class="btn small">Home</button>
+  <button id="theme-btn" type="button" class="btn small">Theme</button>
+</header>
+<div class="shell">
+  <aside id="panel" class="panel" aria-label="Controls"></aside>
+  <main id="view" class="view">
+    <canvas id="gl" tabindex="0" aria-label="3D view of the rhodium substrate complex. Arrow keys orbit, plus and minus zoom, Home resets."></canvas>
+    <div id="labels" class="labels" aria-hidden="true"></div>
+    <div id="banner" class="banner" role="status"></div>
+    <div id="hover" class="hover" aria-live="polite"></div>
+    <div id="scale" class="scale"><div id="scale-bar" class="scale-bar"></div><span id="scale-label"></span></div>
+    <div id="hidden-count" class="hiddencount"></div>
+    <div id="readout" class="rh-readout" aria-live="polite"></div>
+  </main>
+</div>
+<footer class="notes"><details open><summary>What is real and what is drawn</summary><ul id="notes-list"></ul></details></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

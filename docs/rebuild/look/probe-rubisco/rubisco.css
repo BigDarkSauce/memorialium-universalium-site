@@ -1,0 +1,9 @@
+/* Additions to probe-real/3d/3d.css for the Rubisco probe. Colours and fonts from css/tokens.css only. */
+.tag.site { font-size: var(--mu-text-xs); font-weight: var(--mu-weight-sans-bold); color: var(--mu-ink); padding-left: 4px; }
+.tag.site::before { display: none; }
+.tag.site.note { font-weight: 600; font-style: italic; color: var(--mu-accent-ink); }
+.labels .leaders circle { fill: var(--mu-ink); stroke: var(--mu-paper); stroke-width: 1; }
+.labels .leaders path.note { stroke: var(--mu-accent-ink); }
+.prow { grid-template-columns: 12px 1fr 60px; }
+/* site tags sit on a small paper pill so they read over bodies and atoms */
+.tag.site { background: var(--mu-paper-lit); border: 1px solid var(--mu-rule); border-radius: var(--mu-radius-2); padding: 0 6px; text-shadow: none; }

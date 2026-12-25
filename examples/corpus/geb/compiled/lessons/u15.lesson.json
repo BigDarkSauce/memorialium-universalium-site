@@ -1,0 +1,712 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u15",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Self-replication; Wikipedia: Genetic code; Wikipedia: Central dogma of molecular biology; Wikipedia: Quine (computing)",
+  "hash": "668178aa2548896f",
+  "unit": "Gödel, Escher, Bach course, lesson 15: self-reference and self-replication. Pages: 1 Self-replication (revision 1346493019), 2 Genetic code (revision 1392659651), 3 Central dogma of molecular biology (revision 1368164013), 4 Quine (computing) (revision 1391483081)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Self-replication&oldid=1346493019",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u15.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Self-replication\" (revision 1346493019), \"Genetic code\" (revision 1392659651), \"Central dogma of molecular biology\" (revision 1368164013) and \"Quine (computing)\" (revision 1391483081), CC BY-SA 4.0. The dialogues, the genes, the plates and every computed number are the lesson's own, made by js/core/geb; the codon table is the standard genetic code.",
+  "ru": "Цитаты из статей английской Википедии «Self-replication» (правка 1346493019), «Genetic code» (правка 1392659651), «Central dogma of molecular biology» (правка 1368164013) и «Quine (computing)» (правка 1391483081), лицензия CC BY-SA 4.0. Диалоги, гены, рисунки и все посчитанные числа сделаны уроком (js/core/geb); таблица кодонов — стандартный генетический код."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "My whole body, built from a string written in four letters? I don’t believe it.",
+       "ru": "Всё моё тело построено по строке из четырёх букв? Не верю."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Not built from it: built by reading it, three letters at a time, with a table every living thing shares.",
+       "ru": "Не из неё, а по ней: её читают по три буквы, по таблице, общей для всего живого."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then who does the reading?",
+       "ru": "Кто же читает?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Little machines made of protein. And the recipe for those machines is written in the very same string.",
+       "ru": "Крошечные машины из белка. А рецепт этих машин записан в той же самой строке."
+      }
+     }
+    ]
+   },
+   {
+    "id": "gene",
+    "kind": "genetic",
+    "label": {
+     "en": "A gene, from DNA to protein",
+     "ru": "Ген: от ДНК к белку"
+    },
+    "coding": "GCATGTTTGGCAAAGCTTAAGC"
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Suppose I want a machine that builds a copy of itself. Where do I start?",
+       "ru": "Допустим, я хочу машину, которая строит свою копию. С чего начать?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Give it a description of itself, and machinery that reads the description, builds from it and copies it.",
+       "ru": "Дай ей описание самой себя и механизм, который читает описание, строит по нему и копирует его."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "But the machinery is part of the machine, so the description must describe its own reader…",
+       "ru": "Но механизм — часть машины, значит, описание должно описывать собственного читателя…"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Exactly. A text that is read by what it describes. Every cell you are made of works that way.",
+       "ru": "Именно. Текст, который читает то, что он описывает. Так устроена каждая твоя клетка."
+      }
+     }
+    ]
+   },
+   {
+    "id": "gene2",
+    "kind": "genetic",
+    "label": {
+     "en": "A second gene, with a trap",
+     "ru": "Второй ген, с ловушкой"
+    },
+    "coding": "CTATGGCTGAATGCAAATGAGC"
+   },
+   {
+    "id": "loop",
+    "kind": "genetic",
+    "label": {
+     "en": "Description, machinery, copy",
+     "ru": "Описание, механизм, копия"
+    },
+    "levels": [
+     "description",
+     "machinery",
+     "copy"
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.dogma",
+    "type": "claim",
+    "name": "often stated: DNA makes RNA, and RNA makes protein",
+    "provenance": "SOURCE",
+    "quote": "It is often stated as \"DNA makes RNA, and RNA makes protein\", although this is not its original meaning.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.transcription",
+    "type": "claim",
+    "name": "transcription copies a section of DNA into messenger RNA",
+    "provenance": "SOURCE",
+    "quote": "Transcription is the process by which the information contained in a section of DNA is replicated in the form of a newly assembled piece of messenger RNA (mRNA).",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.complement",
+    "type": "claim",
+    "name": "in transcription the complement is paired to the DNA",
+    "provenance": "SOURCE",
+    "quote": "When DNA is transcribed to RNA, its complement is paired to it.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.code",
+    "type": "claim",
+    "name": "the ribosome reads the mRNA three nucleotides at a time",
+    "provenance": "SOURCE",
+    "quote": "Translation is accomplished by the ribosome, which links proteinogenic amino acids in an order specified by messenger RNA (mRNA), using transfer RNA (tRNA) molecules to carry amino acids and to read the mRNA three nucleotides at a time.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.start",
+    "type": "claim",
+    "name": "the most common start codon is AUG, read as methionine",
+    "provenance": "SOURCE",
+    "quote": "The most common start codon is AUG, which is read as methionine or as formylmethionine (in bacteria, mitochondria, and plastids).",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.table",
+    "type": "claim",
+    "name": "the genetic code fits a table of 64 entries",
+    "provenance": "SOURCE",
+    "quote": "The genetic code is highly similar among all organisms and can be expressed in a simple table with 64 entries.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.stops",
+    "type": "claim",
+    "name": "the three stop codons: UAG, UGA and UAA",
+    "provenance": "SOURCE",
+    "quote": "The three stop codons have names: UAG is amber, UGA is opal (sometimes also called umber), and UAA is ochre.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.end",
+    "type": "claim",
+    "name": "translation ends with a stop codon UAA, UGA or UAG",
+    "provenance": "SOURCE",
+    "quote": "Translation ends with a stop codon which may be a UAA, UGA, or UAG triplet.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.neumann",
+    "type": "claim",
+    "name": "von Neumann: replicators have several parts",
+    "provenance": "SOURCE",
+    "quote": "Early research by John von Neumann established that replicators have several parts:",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.coded",
+    "type": "claim",
+    "name": "a coded representation of the replicator",
+    "provenance": "SOURCE",
+    "quote": "A coded representation of the replicator",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.copy",
+    "type": "claim",
+    "name": "a mechanism to copy the coded representation",
+    "provenance": "SOURCE",
+    "quote": "A mechanism to copy the coded representation",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.construct",
+    "type": "claim",
+    "name": "a mechanism to construct in the host environment",
+    "provenance": "SOURCE",
+    "quote": "A mechanism for effecting construction within the host environment of the replicator",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.threes",
+    "type": "claim",
+    "name": "proteins are encoded in groups of three, codons",
+    "provenance": "SOURCE",
+    "quote": "The encoding of proteins is done in groups of three, known as codons.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.data",
+    "type": "claim",
+    "name": "the program is both executable code and data",
+    "provenance": "SOURCE",
+    "quote": "In this case the program is treated as both executable code, and as data to be manipulated.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.quine",
+    "type": "claim",
+    "name": "a quine has two pieces: code and data representing the code",
+    "provenance": "SOURCE",
+    "quote": "In general, the method used to create a quine in any programming language is to have, within the program, two pieces: code used to do the actual printing and data that represents the textual form of the code.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.life",
+    "type": "claim",
+    "name": "self-replication is a fundamental feature of life",
+    "provenance": "SOURCE",
+    "quote": "Self-replication is a fundamental feature of life.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.self",
+    "type": "claim",
+    "name": "self-replication: construction of a copy of itself",
+    "provenance": "SOURCE",
+    "quote": "Self-replication is any behavior of a dynamical system that yields construction of an identical or similar copy of itself.",
+    "anchor": {
+     "page": 1
+    }
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n7"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m7"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.dogma",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.transcription",
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "gene",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "transform",
+    "type": "mechanism",
+    "claim": "c.complement",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "gene",
+     "step": 1
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "whole",
+    "type": "mechanism",
+    "claim": "c.code",
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "gene",
+     "step": 2
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.start",
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "gene",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "gene",
+     "ask": {
+      "what": "aminos"
+     }
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "transfer",
+    "type": "mechanism",
+    "claim": "c.table",
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "gene",
+     "step": 3
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "gene",
+     "ask": {
+      "what": "stop"
+     },
+     "options": [
+      "aug",
+      "uaa",
+      "ggc",
+      "uuu"
+     ],
+     "choices": [
+      "aug",
+      "uaa",
+      "ggc",
+      "uuu"
+     ],
+     "values": {
+      "aug": "AUG",
+      "uaa": "UAA",
+      "ggc": "GGC",
+      "uuu": "UUU"
+     },
+     "labels": {
+      "aug": {
+       "en": "AUG",
+       "ru": "АУГ"
+      },
+      "uaa": {
+       "en": "UAA",
+       "ru": "УАА"
+      },
+      "ggc": {
+       "en": "GGC",
+       "ru": "ГГЦ"
+      },
+      "uuu": {
+       "en": "UUU",
+       "ru": "УУУ"
+      }
+     }
+    }
+   },
+   {
+    "id": "n7",
+    "question": "q1",
+    "kind": "recap",
+    "type": "principle",
+    "claim": "c.stops",
+    "also": [
+     "c.end"
+    ],
+    "needs": [
+     "n6"
+    ],
+    "shows": {
+     "plate": "gene",
+     "step": 3
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.neumann",
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.coded",
+    "also": [
+     "c.neumann"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "loop",
+     "step": 0
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.copy",
+    "also": [
+     "c.construct"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "loop",
+     "step": 2
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.dogma",
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "gene2",
+     "step": 3
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "gene2",
+     "ask": {
+      "what": "dogma"
+     },
+     "items": [
+      "dna",
+      "mrna",
+      "codons",
+      "protein"
+     ],
+     "values": {
+      "dna": "dna",
+      "mrna": "mrna",
+      "codons": "codons",
+      "protein": "protein"
+     },
+     "labels": {
+      "dna": {
+       "en": "DNA",
+       "ru": "ДНК"
+      },
+      "mrna": {
+       "en": "mRNA",
+       "ru": "мРНК"
+      },
+      "codons": {
+       "en": "codons",
+       "ru": "кодоны"
+      },
+      "protein": {
+       "en": "chain of amino acids",
+       "ru": "цепь аминокислот"
+      }
+     }
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.threes",
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "gene2",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "gene2",
+     "ask": {
+      "what": "codons"
+     }
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "transform",
+    "type": "mechanism",
+    "claim": "c.data",
+    "also": [
+     "c.quine"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "loop",
+     "step": 3
+    }
+   },
+   {
+    "id": "m7",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.life",
+    "also": [
+     "c.self"
+    ],
+    "needs": [
+     "m6"
+    ],
+    "shows": {
+     "plate": "loop",
+     "step": 3
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Self-reference and self-replication",
+   "q1.label": "How a cell reads itself",
+   "q1.hook": "Letters into living matter?",
+   "q1.hookBody": "Follow one gene from DNA to mRNA to a chain of amino acids, read three bases at a time from a start to a stop.",
+   "q2.label": "The loop of self-replication",
+   "q2.hook": "How does something copy itself?",
+   "q2.hookBody": "A replicator carries a description of itself and machinery that reads it. The catch: the description describes its own reader.",
+   "n1.title": "Four letters, one body",
+   "n1.body": "Ground’s answer is the famous slogan of molecular biology: DNA makes RNA, and RNA makes protein. Let us watch it happen, letter by letter.",
+   "n2.title": "Two strands of DNA",
+   "n2.body": "A gene’s coding strand and, under it, the template strand: each base paired with its partner, A with T and C with G.",
+   "n3.title": "Transcribed into mRNA",
+   "n3.body": "The mRNA is assembled along the template, base paired to base, with U where DNA would have T. It spells out the coding strand.",
+   "n4.title": "Read in threes",
+   "n4.body": "The ribosome reads the mRNA three bases at a time, starting at the first AUG. Each triplet is a codon; the bases before it are skipped.",
+   "n5.title": "Translate the gene",
+   "n5.body": "Every codon adds one amino acid to the chain until a stop codon, which adds none and ends it. AUG itself adds methionine, Met.",
+   "n5.ask": "How many amino acids does the chain have?",
+   "n6.title": "Which codon says stop?",
+   "n6.body": "The code has 64 entries. All but three name an amino acid; those three end translation. Which of these codons is one of them?",
+   "n7.title": "Start and stop",
+   "n7.body": "AUG starts the reading; UAA, UAG and UGA stop it. Between them, every codon names one amino acid, in order: a table, read mechanically.",
+   "m1.title": "A machine that copies itself",
+   "m1.body": "Figure wants a self-copying machine. Long before DNA’s code was read, von Neumann worked out the parts any such replicator needs.",
+   "m2.title": "A coded description",
+   "m2.body": "The first part: a coded representation of the replicator itself. In a living cell, that description is its DNA.",
+   "m3.title": "Machinery that reads it",
+   "m3.body": "Next, machinery that copies the description and builds from it. Run both, and the copy holds a new description and new machinery.",
+   "m4.title": "Order the flow",
+   "m4.body": "Inside the cell, information flows one way from the gene to the finished chain. Put the molecules in the order they are made.",
+   "m5.title": "Count the codons",
+   "m5.body": "Find the first AUG and read in threes from there, up to and including the stop. Beware: an AUG out of that frame starts nothing.",
+   "m5.ask": "How many codons does the ribosome read?",
+   "m6.title": "The loop closes",
+   "m6.body": "The machinery is protein, and its recipe lies in the DNA it reads. The same text is both code and data, like a quine’s two pieces.",
+   "m7.title": "Life copies itself",
+   "m7.body": "Self-replication is a fundamental feature of life. Its trick is a strange loop: a description read by the very machinery it describes."
+  },
+  "ru": {
+   "title": "Код, который копирует себя",
+   "q1.label": "Как клетка читает себя",
+   "q1.hook": "Из букв — живая материя?",
+   "q1.hookBody": "Проследите один ген от ДНК к мРНК и к цепи аминокислот: её читают по три основания, от старта до стопа.",
+   "q2.label": "Петля самовоспроизведения",
+   "q2.hook": "Как вещь копирует себя?",
+   "q2.hookBody": "Репликатор несёт описание самого себя и механизм, который его читает. Подвох: описание описывает собственного читателя.",
+   "n1.title": "Четыре буквы, одно тело",
+   "n1.body": "Ответ Фона — знаменитая формула молекулярной биологии: ДНК делает РНК, а РНК делает белок. Посмотрим, как это происходит, буква за буквой.",
+   "n2.title": "Две цепи ДНК",
+   "n2.body": "Кодирующая цепь гена и под ней матричная: каждое основание в паре со своим партнёром, А с Т и Ц с Г.",
+   "n3.title": "Переписано в мРНК",
+   "n3.body": "мРНК собирается вдоль матрицы, основание к основанию, с У там, где в ДНК был бы Т. Она повторяет кодирующую цепь.",
+   "n4.title": "Чтение по три",
+   "n4.body": "Рибосома читает мРНК по три основания, начиная с первого АУГ. Каждая тройка — кодон; основания перед ним пропускаются.",
+   "n5.title": "Переведите ген",
+   "n5.body": "Каждый кодон добавляет к цепи одну аминокислоту, пока не придёт стоп-кодон: он ничего не добавляет и обрывает цепь. Сам АУГ даёт метионин.",
+   "n5.ask": "Сколько аминокислот в цепи?",
+   "n6.title": "Какой кодон говорит «стоп»?",
+   "n6.body": "В коде 64 записи. Все, кроме трёх, называют аминокислоту; эти три завершают трансляцию. Какой из этих кодонов — один из них?",
+   "n7.title": "Старт и стоп",
+   "n7.body": "АУГ начинает чтение; УАА, УАГ и УГА его останавливают. Между ними каждый кодон по порядку называет одну аминокислоту: таблица, прочитанная механически.",
+   "m1.title": "Машина, копирующая себя",
+   "m1.body": "Фигура хочет машину, копирующую себя. Задолго до расшифровки кода ДНК фон Нейман понял, из каких частей состоит любой такой репликатор.",
+   "m2.title": "Закодированное описание",
+   "m2.body": "Первая часть: закодированное представление самого репликатора. В живой клетке это описание — её ДНК.",
+   "m3.title": "Механизм, который его читает",
+   "m3.body": "Далее механизм, который копирует описание и строит по нему. Запустите оба — и в копии окажутся новое описание и новый механизм.",
+   "m4.title": "Расставьте поток",
+   "m4.body": "В клетке информация течёт в одну сторону: от гена к готовой цепи. Расставьте молекулы в том порядке, в каком они возникают.",
+   "m5.title": "Сосчитайте кодоны",
+   "m5.body": "Найдите первый АУГ и читайте тройками от него до стоп-кодона включительно. Осторожно: АУГ вне этой рамки ничего не начинает.",
+   "m5.ask": "Сколько кодонов прочитает рибосома?",
+   "m6.title": "Петля замыкается",
+   "m6.body": "Механизм сделан из белка, а его рецепт лежит в ДНК, которую он читает. Один и тот же текст — и код, и данные, как две части квайна.",
+   "m7.title": "Жизнь копирует себя",
+   "m7.body": "Самовоспроизведение — основное свойство жизни. Его секрет — странная петля: описание, которое читает тот самый механизм, что в нём описан."
+  }
+ }
+}

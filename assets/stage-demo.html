@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>The stage: Memorialium Universalium</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/controls.css">
+  <link rel="stylesheet" href="../css/plate.css">
+  <link rel="stylesheet" href="../css/stage.css">
+  <script type="importmap">
+  { "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <!--
+    The assembly and break bench on its own. The 2D to 3D lift of a lesson is the scene system: see scene-demo.html.
+    Open /assets/stage-demo.html (npm run serve). Wiring: js/stage/demo-page.js; specs: js/stage/demo-specs.js.
+  -->
+  <div class="mu-page">
+    <header class="mu-page__head">
+      <p class="mu-caps">Stage &middot; mu/1</p>
+      <h1 class="mu-title">The assembly bench</h1>
+      <p class="mu-lede">Parts are placed in an order the model checks, then broken on purpose. The lift from a flat plate into a scene is shown on <a href="scene-demo.html">the scene page</a>.</p>
+    </header>
+
+    <div class="mu-demo">
+      <section class="mu-stack" aria-labelledby="bench-h">
+        <h4 id="bench-h">Bench</h4>
+        <div class="mu-demo__bench" id="bench-host"></div>
+        <div class="mu-demo__aside">
+          <div class="mu-stack">
+            <div class="mu-cluster">
+              <button class="mu-btn" type="button" id="bench-run">Watch it being built</button>
+            </div>
+            <p class="mu-caption">Then break it on purpose: select the resistor and choose 47 &Omega;, turn the LED round, or lift the resistor off with the power on.</p>
+            <ol class="mu-demo__log" id="bench-log" aria-label="Events sent to the lesson"></ol>
+          </div>
+          <div class="mu-card" id="bench-ask" hidden></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="../js/stage/demo-page.js"></script>
+</body>
+</html>

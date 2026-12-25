@@ -1,0 +1,157 @@
+{
+  "format": "mu-lesson/2",
+  "id": "s7-a4-co2",
+  "authored": "hand",
+  "languages": ["en", "ru"],
+  "source": {
+    "name": "original.pdf",
+    "hash": "e447e7b3b72c700e",
+    "unit": "Emission Facts: Average Carbon Dioxide Emissions Resulting from Gasoline and Diesel Fuel (US EPA, EPA420-F-05-001, February 2005), pages 1-2",
+    "url": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1001YTF.PDF",
+    "licence": "A fact sheet of the US Environmental Protection Agency, a federal agency: a work of the US government, in the public domain in the US. The sheet's own text carries no copyright notice.",
+    "publisher": "US Environmental Protection Agency, Office of Transportation and Air Quality",
+    "path": "examples/slices/s7-a4-epa-co2/original.pdf"
+  },
+  "attribution": {
+    "en": "US EPA, Emission Facts: Average Carbon Dioxide Emissions Resulting from Gasoline and Diesel Fuel (EPA420-F-05-001, February 2005). A US federal work in the public domain. Adapted into a lesson: the numbers are the sheet's; the oxygen from the air and the worked version with a wrong step are ours, and marked so.",
+    "ru": "Агентство по охране окружающей среды США, «Emission Facts: Average Carbon Dioxide Emissions Resulting from Gasoline and Diesel Fuel» (EPA420-F-05-001, февраль 2005). Федеральная работа США, общественное достояние. Переработано в урок: числа взяты из листка; кислород из воздуха и разбор с ошибочным шагом — наши, и так отмечены."
+  },
+  "pattern": { "id": "A4" },
+  "model": {
+    "format": "mu-conserve/1",
+    "unit": "g",
+    "element": "C",
+    "species": [
+      { "id": "C", "label": { "en": "carbon", "ru": "углерод" }, "atoms": { "C": 1 }, "mw": { "value": 12, "basis": "stated", "claims": ["c.mw"] } },
+      { "id": "O2", "label": { "en": "oxygen", "ru": "кислород" }, "atoms": { "O": 2 }, "mw": { "value": 32, "basis": "computed", "claims": ["c.mw"], "calc": { "op": "sub", "args": [44, 12] } } },
+      { "id": "CO2", "label": { "en": "carbon dioxide", "ru": "углекислый газ" }, "atoms": { "C": 1, "O": 2 }, "mw": { "value": 44, "basis": "stated", "claims": ["c.mw"] } }
+    ],
+    "reactions": [
+      { "id": "r.burn", "reactants": [{ "species": "C", "n": 1 }, { "species": "O2", "n": 1 }], "products": [{ "species": "CO2", "n": 1 }], "claims": ["c.mw", "c.o2"] }
+    ],
+    "inputs": [
+      { "id": "gas", "label": { "en": "gasoline", "ru": "бензин" }, "mass": { "value": 2421, "basis": "stated", "claims": ["c.content"] } },
+      { "id": "diesel", "label": { "en": "diesel", "ru": "дизельное топливо" }, "mass": { "value": 2778, "basis": "stated", "claims": ["c.content"] } }
+    ],
+    "streams": [
+      { "id": "carbon", "species": "C", "label": { "en": "carbon in a gallon of fuel", "ru": "углерод в галлоне топлива" } },
+      { "id": "unox", "species": "C", "label": { "en": "carbon left unburned", "ru": "несгоревший углерод" } },
+      { "id": "ox", "species": "C", "label": { "en": "carbon that burns", "ru": "сгорающий углерод" } },
+      { "id": "co2", "species": "CO2", "label": { "en": "carbon dioxide made", "ru": "образовавшийся углекислый газ" } }
+    ],
+    "steps": [
+      { "id": "s.content", "kind": "source", "to": "carbon", "claims": ["c.content"], "label": { "en": "Carbon content of a gallon", "ru": "Углерод в галлоне" } },
+      { "id": "s.ox", "kind": "split", "from": "carbon", "to": "ox", "rest": "unox", "fraction": { "value": 0.99, "basis": "stated", "claims": ["c.factor"] }, "claims": ["c.oxid", "c.factor"], "label": { "en": "Times the oxidation factor", "ru": "Умножить на коэффициент окисления" } },
+      { "id": "s.burn", "kind": "react", "from": "ox", "to": "co2", "reaction": "r.burn", "claims": ["c.mw"], "label": { "en": "Times 44/12, carbon to carbon dioxide", "ru": "Умножить на 44/12: от углерода к углекислому газу" } }
+    ],
+    "behaviours": [
+      { "id": "b.gas", "input": "gas", "stream": "co2", "value": { "value": 8788, "basis": "stated", "claims": ["c.gas"] }, "tolerance": 0.001, "claims": ["c.gas"] },
+      { "id": "b.diesel", "input": "diesel", "stream": "co2", "value": { "value": 10084, "basis": "stated", "claims": ["c.diesel"] }, "tolerance": 0.001, "claims": ["c.diesel"] }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      { "id": "c.carbon", "type": "claim", "name": "how much carbon dioxide a vehicle makes depends on how much carbon is in its fuel", "provenance": "SOURCE", "quote": "One of the primary determinants of carbon dioxide (CO2) emissions from mobile sources is the amount of carbon in the fuel.", "anchor": { "page": 1 } },
+      { "id": "c.content", "type": "claim", "name": "a gallon of gasoline holds 2,421 grams of carbon; a gallon of diesel, 2,778", "provenance": "SOURCE", "quote": "Gasoline carbon content per gallon: 2,421 grams Diesel carbon content per gallon: 2,778 grams", "anchor": { "page": 1 } },
+      { "id": "c.oxid", "type": "claim", "name": "a small part of the fuel's carbon is not oxidised into carbon dioxide", "provenance": "SOURCE", "quote": "an oxidation factor be applied to the carbon content to account for a small portion of the fuel that is not oxidized into CO2", "anchor": { "page": 2 } },
+      { "id": "c.factor", "type": "claim", "name": "99 percent of the fuel's carbon is oxidised, 1 percent stays unoxidised", "provenance": "SOURCE", "quote": "the oxidation factor used is 0.99 (99 percent of the carbon in the fuel is eventually oxidized, while 1 percent remains un-oxidized.)", "anchor": { "page": 2 } },
+      { "id": "c.mw", "type": "claim", "name": "carbon's weight becomes carbon dioxide's by the ratio of their molecular weights, 44 to 12", "provenance": "SOURCE", "quote": "the carbon emissions are multiplied by the ratio of the molecular weight of CO2 (m.w. 44) to the molecular weight of carbon (m.w.12): 44/12", "anchor": { "page": 2 } },
+      { "id": "c.gas", "type": "claim", "name": "a gallon of gasoline makes 8,788 grams of carbon dioxide", "provenance": "SOURCE", "quote": "CO2 emissions from a gallon of gasoline = 2,421 grams x 0.99 x (44/12) = 8,788 grams", "anchor": { "page": 2 } },
+      { "id": "c.diesel", "type": "claim", "name": "a gallon of diesel makes 10,084 grams of carbon dioxide", "provenance": "SOURCE", "quote": "CO2 emissions from a gallon of diesel = 2,778 grams x 0.99 x (44/12) = 10,084 grams", "anchor": { "page": 2 } },
+      { "id": "c.uncertain", "type": "claim", "name": "the values carry variation and uncertainty", "provenance": "SOURCE", "quote": "These calculations and the supporting data have associated variation and uncertainty.", "anchor": { "page": 2 } },
+      { "id": "c.hedge", "type": "claim", "name": "the sheet notes that EPA was examining whether the oxidised share is higher, closer to 100 percent, for gasoline", "provenance": "SOURCE", "quote": "currently examining whether this fraction is higher (closer to 100 percent) for gasoline.", "anchor": { "page": 2 } },
+      { "id": "c.current", "type": "claim", "name": "EPA's current figure is 8,887 grams of CO₂ per gallon of gasoline, with all the carbon counted as oxidised; this lesson keeps the 2005 sheet's 8,788", "provenance": "EXTERNAL", "record": { "source": "US EPA web page 'Greenhouse Gas Emissions from a Typical Passenger Vehicle'", "id": "epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle", "fetched": "2026-11-17", "note": "Search excerpt only, page not read in full: 'CO2 emissions from a gallon of gasoline: 8,887 grams CO2/ gallon'. That the newer figure counts all the carbon as oxidised is from memory, not fetched." } },
+      { "id": "c.o2", "type": "claim", "name": "each carbon atom joins one molecule of oxygen, two atoms, from the air: C + O₂ makes CO₂ (background chemistry, not stated by the sheet)", "provenance": "EXTERNAL", "record": { "source": "general chemistry, background", "id": "C + O2 -> CO2", "fetched": "not fetched", "note": "The combustion equation of carbon; standard background, written from memory and not fetched. Its balance is checked exactly by the model." } },
+      { "id": "c.air", "type": "claim", "name": "carbon is neither made nor lost: the weight the gas gains over its carbon is oxygen taken from the air", "provenance": "INFERENCE", "premises": ["c.mw", "c.gas", "c.o2"] },
+      { "id": "c.work", "type": "claim", "name": "the worked version with one wrong step is the lesson's example, not the document's", "provenance": "ILLUSTRATION" }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [{ "id": "q1", "answerNode": "n5" }, { "id": "q2", "answerNode": "m4" }],
+    "nodes": [
+      { "id": "n1", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.carbon", "also": ["c.content"], "needs": [], "shows": { "input": "gas", "rows": ["carbon"], "focus": ["carbon"] } },
+      { "id": "n2", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.factor", "also": ["c.oxid", "c.hedge", "c.current"], "needs": ["n1"], "shows": { "rows": ["ox", "unox"], "focus": ["unox"] }, "act": { "type": "derive", "form": "mass", "input": "gas", "stream": "unox", "digits": 1 } },
+      { "id": "n3", "question": "q1", "kind": "part", "type": "mechanism", "claim": "c.mw", "also": ["c.o2"], "needs": ["n2"], "shows": { "rows": ["air", "co2"], "equation": true, "focus": ["co2"] } },
+      { "id": "n4", "question": "q1", "kind": "derive", "type": "outcome", "claim": "c.mw", "also": ["c.content", "c.factor"], "needs": ["n3"], "shows": { "input": "diesel", "focus": ["ox", "co2"] }, "act": { "type": "derive", "form": "mass", "input": "diesel", "stream": "co2", "digits": 0 } },
+      { "id": "n5", "question": "q1", "kind": "rebuild", "type": "principle", "claim": "c.gas", "also": ["c.oxid", "c.mw"], "needs": ["n4"], "shows": { "input": "gas", "focus": ["carbon", "ox", "co2"] }, "act": { "type": "rebuild", "form": "order", "steps": ["s.burn", "s.content", "s.ox"] } },
+      { "id": "m1", "question": "q2", "kind": "whole", "type": "concept", "claim": "c.gas", "needs": [], "shows": { "input": "gas", "rows": ["carbon", "unox", "ox", "air", "co2"], "equation": true, "focus": ["carbon", "co2"] } },
+      { "id": "m2", "question": "q2", "kind": "derive", "type": "mechanism", "claim": "c.air", "also": ["c.gas", "c.mw"], "needs": ["m1"], "shows": { "focus": ["air"] }, "act": { "type": "derive", "form": "air", "input": "gas", "step": "s.burn", "digits": 0 } },
+      { "id": "m3", "question": "q2", "kind": "contrast", "type": "condition", "claim": "c.work", "also": ["c.mw", "c.factor"], "needs": ["m2"], "act": { "type": "transfer", "form": "fault", "working": { "input": "gas", "values": { "carbon": 2421, "ox": 2397, "co2": 654 } }, "options": ["s.content", "s.ox", "s.burn"], "choices": ["s.content", "s.ox", "s.burn"] } },
+      { "id": "m4", "question": "q2", "kind": "recap", "type": "principle", "claim": "c.uncertain", "also": ["c.air"], "needs": ["m3"], "shows": { "focus": ["carbon", "air", "co2"] } }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "Where a gallon's carbon goes",
+      "q1.label": "Where does a gallon's carbon dioxide come from?",
+      "q1.hook": "From fuel to gas",
+      "q1.hookBody": "Burning a gallon of fuel puts kilograms of carbon dioxide into the air. Where does it come from, step by step?",
+      "q2.label": "Where does the extra weight come from?",
+      "q2.hook": "The weight that grows",
+      "q2.hookBody": "The gas a gallon makes weighs far more than the carbon the gallon held. Nothing is created in burning. So where does the extra weight come from?",
+      "n1.title": "Carbon in the fuel",
+      "n1.body": "A vehicle's carbon dioxide starts as carbon in its fuel. A gallon of gasoline holds 2,421 grams of carbon; a gallon of diesel, 2,778.",
+      "n2.title": "Not all of it burns",
+      "n2.body": "The fact sheet takes 99 percent of the carbon as oxidised, 1 percent not, while EPA checked whether it is closer to 100. How much stays unburned?",
+      "n2.ask": "Grams of carbon left unburned:",
+      "n3.title": "Carbon becomes carbon dioxide",
+      "n3.body": "Each carbon atom joins oxygen from the air. By weight, every 12 parts of carbon become 44 parts of carbon dioxide.",
+      "n4.title": "A gallon of diesel",
+      "n4.body": "A gallon of diesel holds 2,778 grams of carbon. Follow it through both steps. How much carbon dioxide does burning it make?",
+      "n4.ask": "Grams of carbon dioxide:",
+      "n5.title": "The working, step by step",
+      "n5.body": "The sheet works out a gallon's carbon dioxide in three steps. Put them in order, from the fuel to the gas.",
+      "m1.title": "More weight out than in",
+      "m1.body": "A gallon of gasoline holds 2,421 grams of carbon, yet burning it makes 8,788 grams of carbon dioxide.",
+      "m2.title": "Oxygen from the air",
+      "m2.body": "Carbon is neither made nor lost, so the extra weight is oxygen the burning takes from the air. How much, for a gallon of gasoline?",
+      "m2.ask": "Grams of oxygen from the air:",
+      "m3.title": "Find the wrong step",
+      "m3.body": "Here is a working we made for this lesson, with one step wrong. Which step loses carbon that cannot vanish?",
+      "m3.ask": "Our working, in grams: 2,421 × 0.99 = 2,397, then 2,397 × 12/44 = 654.",
+      "m4.title": "Carbon plus oxygen",
+      "m4.body": "Carbon in, carbon out: the gas is the fuel's burned carbon plus oxygen from the air. The sheet adds that its values carry variation and uncertainty.",
+      "unit.mass": "g",
+      "row.air": "oxygen from the air",
+      "eq.weights": "12 + 32 = 44 by weight"
+    },
+    "ru": {
+      "title": "Куда девается углерод галлона",
+      "q1.label": "Откуда берётся углекислый газ галлона топлива?",
+      "q1.hook": "От топлива к газу",
+      "q1.hookBody": "Сгорая, галлон топлива выбрасывает в воздух килограммы углекислого газа. Откуда он берётся, шаг за шагом?",
+      "q2.label": "Откуда берётся лишний вес?",
+      "q2.hook": "Вес, который растёт",
+      "q2.hookBody": "Газ от галлона весит гораздо больше, чем углерод в этом галлоне. При горении ничего не создаётся. Откуда же лишний вес?",
+      "n1.title": "Углерод в топливе",
+      "n1.body": "Углекислый газ машины начинается с углерода в её топливе. В галлоне бензина 2421 грамм углерода, в галлоне дизельного топлива — 2778.",
+      "n2.title": "Сгорает не всё",
+      "n2.body": "Информационный лист считает окисленными 99 процентов углерода, 1 процент — нет; EPA проверяло, не ближе ли доля к 100. Сколько остаётся несгоревшим?",
+      "n2.ask": "Граммов несгоревшего углерода:",
+      "n3.title": "Углерод становится газом",
+      "n3.body": "Каждый атом углерода соединяется с кислородом воздуха. По весу каждые 12 частей углерода дают 44 части углекислого газа.",
+      "n4.title": "Галлон дизельного топлива",
+      "n4.body": "В галлоне дизельного топлива 2778 грамм углерода. Проведите его через оба шага. Сколько углекислого газа даёт его сгорание?",
+      "n4.ask": "Граммов углекислого газа:",
+      "n5.title": "Расчёт по шагам",
+      "n5.body": "Листок находит углекислый газ галлона в три шага. Расставьте их по порядку, от топлива к газу.",
+      "m1.title": "На выходе тяжелее",
+      "m1.body": "В галлоне бензина 2421 грамм углерода, а при его сгорании образуется 8788 грамм углекислого газа.",
+      "m2.title": "Кислород из воздуха",
+      "m2.body": "Углерод не возникает и не исчезает, поэтому лишний вес — это кислород, который горение берёт из воздуха. Сколько его на галлон бензина?",
+      "m2.ask": "Граммов кислорода из воздуха:",
+      "m3.title": "Найдите ошибочный шаг",
+      "m3.body": "Вот расчёт, который мы составили для этого урока, с одним ошибочным шагом. На каком шаге теряется углерод, хотя исчезнуть он не может?",
+      "m3.ask": "Наш расчёт, в граммах: 2421 × 0,99 = 2397, затем 2397 × 12/44 = 654.",
+      "m4.title": "Углерод плюс кислород",
+      "m4.body": "Сколько углерода вошло, столько и вышло: газ — это сгоревший углерод топлива плюс кислород воздуха. Листок добавляет, что его значения неточны и разнятся.",
+      "unit.mass": "г",
+      "row.air": "кислород из воздуха",
+      "eq.weights": "12 + 32 = 44 по весу"
+    }
+  }
+}

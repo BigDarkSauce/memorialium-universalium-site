@@ -1,0 +1,200 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d18",
+  "authored": "hand",
+  "languages": ["en", "ru"],
+  "title": { "en": "Seen, told, or inferred?", "ru": "Увидел, услышал или вывел?" },
+  "lang": "en",
+  "source": {
+    "name": "original.pdf",
+    "hash": "17b3fb80d74a4ce1",
+    "unit": "Argonauts of the Western Pacific (Bronislaw Malinowski, first published 1922), Introduction: The Subject, Method and Scope of this Inquiry, Divisions II to IV, VI (its close) and VII to IX, printed pages 2-25 (PDF pages 38-63 of the scanned seventh impression, 1966)",
+    "url": "https://archive.org/download/argonautsofweste00mali/argonautsofweste00mali.pdf",
+    "licence": "Public domain: first published in 1922, so out of copyright in the United States (the Internet Archive item argonautsofweste00mali gives \"Possible copyright status: NOT_IN_COPYRIGHT\", Copyright-region: US); the author died in 1942, so it is also public domain in life+70 countries. The document carries no licence words of its own.",
+    "publisher": "Routledge & Kegan Paul, London; E. P. Dutton & Company, New York (scan of the New York Public Library copy, Internet Archive)",
+    "path": "examples/protos/d18/original.pdf",
+    "pages": {
+      "653": 39, "654": 39, "655": 39, "657": 39, "659": 39,
+      "672": 40, "688": 41, "691": 41, "695": 42, "696": 42, "697": 42, "700": 42, "703": 42, "708": 42,
+      "734": 43, "736": 44, "739": 44, "753": 44,
+      "938": 56, "939": 56, "940": 56, "941": 56,
+      "1042": 61, "1044": 61, "1048": 62, "1063": 63, "873": 51
+    }
+  },
+  "attribution": {
+    "en": "Bronislaw Malinowski, Argonauts of the Western Pacific, first published 1922, Introduction (\"The Subject, Method and Scope of this Inquiry\"). Public domain. Adapted into a lesson: claims, methods, results and limits are quoted from the Introduction and selected into an evidence map; the links marked as inferences, the opening write-up sentence and the translations are the lesson's (the sentence is constructed for teaching and describes no real person or group). The 1922 wording (\"natives\", \"savage\", \"white men\") is quoted as a historical document of colonial-era anthropology, not as the lesson's own words.",
+    "ru": "Бронислав Малиновский, «Аргонавты западной части Тихого океана», первое издание 1922 года, введение («Предмет, метод и рамки исследования»). Общественное достояние. Адаптировано в урок: утверждения, методы, результаты и ограничения процитированы из введения и отобраны в карту доказательств; связи, помеченные как вывод, вступительная фраза из отчёта и переводы — урока (фраза придумана для обучения и не описывает реальных людей или группу). Слова 1922 года («туземцы», «дикари», «белые») приводятся как исторический документ антропологии колониальной эпохи, а не как слова урока."
+  },
+  "pattern": { "id": "B3" },
+  "question": {
+    "en": "Suppose an ethnographer writes: “People here believe a gift must never be refused.” What must she show before you accept it, and what does her position limit?",
+    "ru": "Допустим, этнограф пишет: «Здесь верят, что от подарка нельзя отказываться». Что она должна показать, чтобы вы это приняли, и что ограничивает её положение?"
+  },
+  "model": {
+    "format": "mu-evid/1",
+    "methods": [
+      {
+        "id": "m.review", "design": "review",
+        "text": { "en": "Reading other ethnographic works", "ru": "Чтение других этнографических трудов" },
+        "sample": null, "measure": null,
+        "quote": { "block": 653, "text": "It would be easy to quote works of high repute" }
+      },
+      {
+        "id": "m.south", "design": "example",
+        "text": { "en": "His first fieldwork, on New Guinea's south coast", "ru": "Его первая экспедиция, на южный берег Новой Гвинеи" },
+        "sample": null, "measure": null,
+        "quote": { "block": 672, "text": "This exactly describes my first initiation into field work on the south coast of New Guinea." }
+      },
+      {
+        "id": "m.dwell", "design": "observational",
+        "text": { "en": "Living in the village, following daily life", "ru": "Жизнь в деревне и наблюдение за повседневностью" },
+        "sample": null, "measure": null,
+        "quote": { "block": 941, "text": "Living in the village with no other business but to follow native life, one sees the customs, ceremonies and transactions over and over again" }
+      },
+      {
+        "id": "m.texts", "design": "observational",
+        "text": { "en": "Notes taken word for word in the local language", "ru": "Записи слово в слово на местном языке" },
+        "sample": null, "measure": null,
+        "quote": { "block": 1044, "text": "till at last I found myself writing exclusively in that language, rapidly taking notes," }
+      }
+    ],
+    "claims": [
+      {
+        "id": "k.line", "kind": "proposal", "causal": false, "method": null,
+        "short": { "en": "Observation apart from inference", "ru": "Наблюдение отдельно от вывода" },
+        "text": { "en": "Only sources separating the author's observation and people's statements from his inferences are of unquestionable value; the ethnographer must show what he saw and was told.", "ru": "Бесспорную ценность имеют лишь источники, где наблюдения автора и слова людей отделены от его выводов; этнограф должен показать, что он видел сам, а что ему сообщили." },
+        "quote": { "block": 657, "text": "clearly draw the line between, on the one hand, the results of direct observation and of native statements and interpretations, and on the other, the inferences of the author" },
+        "quotes": [
+          { "block": 873, "text": "must show clearly and concisely, in a tabularised form, which are his own direct observations, and which the indirect information that form the bases of his account." }
+        ]
+      },
+      {
+        "id": "k.conds", "kind": "proposal", "causal": false, "method": null,
+        "short": { "en": "State the conditions of inquiry", "ru": "Назвать условия наблюдения" },
+        "text": { "en": "The reader should be able to tell under what conditions each piece of information was obtained.", "ru": "Читатель должен видеть, при каких условиях получено каждое сведение." },
+        "quote": { "block": 659, "text": "form an idea under what conditions information had been obtained from the natives." }
+      },
+      {
+        "id": "k.hidden", "kind": "finding", "causal": false, "method": "m.review",
+        "short": { "en": "Some famous works hide sources", "ru": "Некоторые труды скрывают источники" },
+        "text": { "en": "Some works of high repute lay down sweeping generalisations without saying by what actual experiences the writers reached them.", "ru": "Некоторые уважаемые труды выдают широкие обобщения, не говоря, на каком реальном опыте авторы к ним пришли." },
+        "quote": { "block": 654, "text": "wholesale generalisations are laid down before us, and we are not informed at all by what actual experiences the writers have reached their conclusion." }
+      },
+      {
+        "id": "k.view", "kind": "proposal", "causal": false, "method": null,
+        "short": { "en": "Goal: the people's own view", "ru": "Цель: взгляд самих людей" },
+        "text": { "en": "The final goal is to grasp the point of view of the people studied: how they see their own world.", "ru": "Конечная цель — понять точку зрения изучаемых людей: как они сами видят свой мир." },
+        "quote": { "block": 1063, "text": "to grasp the native's point of view, his relation to life, to realise" }
+      },
+      {
+        "id": "k.live", "kind": "proposal", "causal": false, "method": null,
+        "short": { "en": "Live among the people", "ru": "Жить среди людей" },
+        "text": { "en": "Good conditions of work mean cutting oneself off from other white men and camping right among the people studied.", "ru": "Хорошие условия работы — отрезать себя от других белых и жить прямо среди изучаемых людей." },
+        "quote": { "block": 703, "text": "cutting oneself off from the company of other white men, and remaining in as close contact with the natives" },
+        "quotes": [
+          { "block": 700, "text": "to live without other white men, right among the natives." }
+        ]
+      },
+      {
+        "id": "k.translate", "kind": "finding", "causal": false, "method": "m.texts",
+        "short": { "en": "Translation rubbed off the points", "ru": "Перевод стёр главное" },
+        "text": { "en": "Writing statements down straight in translation robbed them of their significant features, so he noted key phrases in the speakers' own language.", "ru": "Запись сразу в переводе лишала высказывания их характерных черт, поэтому важные фразы он записывал на языке говорящих." },
+        "quote": { "block": 1042, "text": "The translation often robbed the text of all its significant characteristics—rubbed off all its points" }
+      },
+      {
+        "id": "k.alone", "kind": "finding", "causal": false, "method": "m.south",
+        "short": { "en": "Headway only once alone", "ru": "Сдвиг лишь в одиночку" },
+        "text": { "en": "On his first fieldwork he made no headway until he was alone in the district, without other Europeans.", "ru": "В первой экспедиции дело не шло, пока он не остался в округе один, без других европейцев." },
+        "quote": { "block": 695, "text": "in my first piece of Ethnographic research on the South coast, it was not until I was alone in the district" }
+      },
+      {
+        "id": "k.roles", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Missionary and official see less", "ru": "Миссионер и чиновник видят меньше" },
+        "text": { "en": "Whoever must change, influence or use the people (trader, missionary, official) cannot observe impartially; missionaries and officials, at least, are not met with full sincerity.", "ru": "Торговец, миссионер или чиновник, которому надо менять людей, влиять на них или использовать их, не может наблюдать беспристрастно; миссионерам и чиновникам, по крайней мере, не вполне откровенны." },
+        "quote": { "block": 939, "text": "this makes a real, unbiassed, impartial observation impossible, and precludes all-round sincerity, at least in the case of the missionaries" },
+        "quotes": [
+          { "block": 940, "text": "and officials." }
+        ]
+      },
+      {
+        "id": "k.unseen", "kind": "finding", "causal": false, "method": "m.dwell",
+        "short": { "en": "Seen daily, he stopped disturbing", "ru": "Привыкнув, его перестали замечать" },
+        "text": { "en": "Because people saw him every day, they stopped being alarmed or self-conscious, and he ceased to disturb the life he studied.", "ru": "Видя его каждый день, люди перестали тревожиться и стесняться, и он перестал нарушать жизнь, которую изучал." },
+        "quote": { "block": 734, "text": "as the natives saw me constantly every day, they ceased to be interested or alarmed, or made self-conscious by my" }
+      },
+      {
+        "id": "k.white", "kind": "finding", "causal": false, "method": "m.south",
+        "short": { "en": "Most resident whites' views biased", "ru": "Большинство местных белых пристрастны" },
+        "text": { "en": "Some white residents' information, valuable in itself, discouraged him: men there for years knew the people poorly; informants were mostly biased, most whites amateurish in tone.", "ru": "Сведения от некоторых местных белых, ценные сами по себе, обескураживали его: годами жившие там толком не знали людей; осведомители по большей части пристрастны, у большинства белых тон дилетанта." },
+        "quote": { "block": 688, "text": "Information which I received from some white residents in the district, valuable as it was in itself, was more discouraging than anything else with regard to my own work." },
+        "quotes": [
+          { "block": 691, "text": "full of the biassed and pre-judged opinions inevitable in the average practical man, whether administrator, missionary, or trader" }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "r.unseen", "method": "m.dwell", "claim": "k.unseen",
+        "text": { "en": "In the end they treated him as part of their life, a necessary nuisance eased by gifts of tobacco.", "ru": "В итоге его считали частью своей жизни — неизбежной докукой, смягчённой подарками табака." },
+        "quote": { "block": 739, "text": "they finished by regarding me as part and parcel of their life, a necessary evil or nuisance, mitigated by donations of tobacco." }
+      },
+      {
+        "id": "r.alone", "method": "m.south", "claim": "k.alone",
+        "text": { "en": "Once alone, he began to make some headway.", "ru": "Оставшись один, он начал продвигаться." },
+        "quote": { "block": 696, "text": "began to make some headway" }
+      },
+      {
+        "id": "r.translate", "method": "m.texts", "claim": "k.translate",
+        "text": { "en": "His notes became both language material and a series of ethnographic documents.", "ru": "Записи стали и языковым материалом, и рядом этнографических документов." },
+        "quote": { "block": 1048, "text": "an abundant linguistic material, and a series of ethnographic documents" }
+      }
+    ],
+    "limits": [
+      {
+        "id": "l.newcomer", "of": "k.unseen", "effect": "bounds",
+        "text": { "en": "A newcomer alters the life he studies by his very approach.", "ru": "Новичок меняет изучаемую жизнь самим своим появлением." },
+        "quote": { "block": 736, "text": "ceased to be a disturbing element in the tribal life which I was to study, altering it by my very approach, as" }
+      },
+      {
+        "id": "l.except", "of": "k.white", "effect": "bounds",
+        "text": { "en": "He names a few friends among the white residents as exceptions.", "ru": "Он называет нескольких друзей среди местных белых как исключения." },
+        "quote": { "block": 708, "text": "exceptions to that, to mention only my friends Billy Hancock in the Trobriands" }
+      }
+    ],
+    "relations": [
+      {
+        "id": "e.conds", "from": "k.conds", "to": "k.line", "type": "supports", "inference": false,
+        "quote": { "block": 657, "text": "so that at a glance the reader could estimate with precision the degree of the writer's" }
+      },
+      {
+        "id": "e.hidden", "from": "k.hidden", "to": "k.line", "type": "supports", "inference": false,
+        "quote": { "block": 655, "text": "No special chapter or paragraph is devoted to describing to us the conditions under which observations were made and information collected." }
+      },
+      {
+        "id": "e.view", "from": "k.view", "to": "k.line", "type": "depends-on", "inference": true, "quote": null
+      },
+      {
+        "id": "e.live", "from": "k.live", "to": "k.conds", "type": "supports", "inference": true, "quote": null
+      },
+      {
+        "id": "e.translate", "from": "k.translate", "to": "k.view", "type": "supports", "inference": false,
+        "quote": { "block": 1042, "text": "so that gradually I was led to note down certain important phrases just as they were spoken, in the native" }
+      },
+      {
+        "id": "e.alone", "from": "k.alone", "to": "k.live", "type": "supports", "inference": false,
+        "quote": { "block": 697, "text": "where lay the secret of effective field-work" }
+      },
+      {
+        "id": "e.roles", "from": "k.roles", "to": "k.live", "type": "supports", "inference": false,
+        "quote": { "block": 938, "text": "he is in a far better position to be really in touch with the natives than any other white resident." }
+      },
+      {
+        "id": "e.unseen", "from": "k.unseen", "to": "k.live", "type": "supports", "inference": false,
+        "quote": { "block": 753, "text": "this is certainly the preliminary condition of being able to carry on successful field work." }
+      },
+      {
+        "id": "e.white", "from": "k.white", "to": "k.alone", "type": "supports", "inference": true, "quote": null
+      }
+    ]
+  }
+}

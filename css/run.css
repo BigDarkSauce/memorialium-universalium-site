@@ -1,0 +1,106 @@
+/*
+ * The expedition page (run.html, plan 3.12). The map on the left (above, on a phone), the card beside it.
+ * Colours, sizes and durations only from css/tokens.css. A node's state is drawn by its line and fill, not by
+ * colour alone: done is filled, open is ringed twice, next is a solid outline, ahead is a pencil (dashed) line.
+ */
+.shell.expedition {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "top top" "main side" "mapdown sidedown" "strip strip";
+}
+.expedition__down { margin: 0 var(--mu-ui-s4) var(--mu-ui-s2); }
+.expedition__down--map { grid-area: mapdown; }
+.expedition__down--side { grid-area: sidedown; }
+.expedition .top { grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto); }
+.expedition .top a.tool { display: inline-flex; align-items: center; text-decoration: none; color: var(--mu-ink); }
+.expedition__chapters { display: flex; flex-wrap: wrap; gap: var(--mu-ui-s2); justify-content: center; min-width: 0; }
+.expedition__chapters .tool[aria-pressed="true"] { border-color: var(--mu-ink); background: var(--mu-paper-2); font-weight: 600; }
+
+.expedition__map { grid-area: main; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: auto; padding: var(--mu-ui-s4); display: grid; place-items: start center; }
+.expedition__map[data-more="end"], .expedition__map[data-more="both"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
+.expedition__map[data-more="start"] { mask-image: linear-gradient(to top, #000 calc(100% - 32px), transparent); }
+.expedition__side { grid-area: side; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: auto; padding: var(--mu-ui-s4); border-inline-start: 1px solid var(--mu-rule-soft); background: var(--mu-paper-2); }
+.expedition__side .sitting__sheet { inline-size: 100%; }
+.expedition__side[data-more="end"], .expedition__side[data-more="both"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
+.expedition__side[data-more="start"] { mask-image: linear-gradient(to top, #000 calc(100% - 32px), transparent); }
+
+.run-map__svg { display: block; max-inline-size: none; }
+/* Routes are the grammar's Order family (note 43 R4b): a thin line and a chevron, "comes before". Ahead: pencil
+   dashes; taken: solid and heavier; reachable now (into a next node): solid, lit alike for every next node. */
+.run-map__edge { fill: none; stroke: var(--mu-ink-3); stroke-width: 1.4; stroke-dasharray: 5 5; stroke-linecap: round; stroke-linejoin: round; }
+.run-map__head { stroke-dasharray: none; stroke-width: 1.7; }
+.run-map__edge--taken { stroke: var(--mu-ink); stroke-width: 2.5; stroke-dasharray: none; }
+.run-map__edge--reach { stroke: var(--mu-accent-ink); stroke-width: 2.2; stroke-dasharray: none; }
+.run-node__trim { fill: none; stroke: var(--mu-ink-3); stroke-width: 1; }
+.run-node__trim--bar, .run-node__trim--tab { fill: var(--mu-ink-2); stroke: none; }
+.run-node__trim--rule { stroke: var(--mu-ink); stroke-width: 1.6; }
+.run-node__pip { stroke: none; fill: var(--mu-ink-3); }
+.run-node__pip--ink { fill: var(--mu-ink); }
+.run-node--reach .run-node__disc { stroke-width: 2.8; }
+
+.run-node__disc { fill: var(--mu-paper); stroke: var(--mu-ink-3); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.run-node__sign { font-family: var(--mu-font-ui); font-size: 22px; font-weight: 600; fill: var(--mu-ink-2); }
+/* A label is drawn over a band of paper, so a route line never runs through its letters. */
+.run-node__label { font-family: var(--mu-font-ui); font-size: 13px; font-weight: 600; fill: var(--mu-ink-2); paint-order: stroke; stroke: var(--mu-paper); stroke-width: 5px; stroke-linejoin: round; }
+.run-node__lock { font-family: var(--mu-font-ui); font-size: 18px; font-weight: 600; fill: var(--mu-ink); }
+.run-node__still { opacity: 0.55; }
+.run-node__gate { fill: var(--mu-ink); }
+
+.run-node--next .run-node__disc { stroke: var(--mu-ink); stroke-width: 2.5; stroke-dasharray: none; fill: var(--mu-paper-lit); }
+.run-node--next .run-node__sign, .run-node--next .run-node__label { fill: var(--mu-ink); }
+.run-node--next .run-node__still, .run-node--done .run-node__still, .run-node--open .run-node__still { opacity: 1; }
+.run-node--open .run-node__disc { stroke: var(--mu-accent-ink); stroke-width: 4; stroke-dasharray: none; fill: var(--mu-paper-lit); }
+.run-node--done .run-node__disc { fill: var(--mu-c-wash-2); stroke: var(--mu-ink); stroke-width: 2; stroke-dasharray: none; }
+.run-node--done .run-node__sign, .run-node--done .run-node__label { fill: var(--mu-ink); }
+.run-node--sealed .run-node__disc { fill: var(--mu-paper-3); stroke: var(--mu-ink-3); stroke-dasharray: 2 3; }
+.run-node--unsealed .run-node__disc { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-dasharray: none; }
+.run-node[role="button"] { cursor: pointer; }
+.run-node[role="button"]:focus { outline: none; }
+.run-node[role="button"]:focus-visible .run-node__disc { stroke: var(--mu-focus); stroke-width: 4; }
+.run-node[role="button"]:hover .run-node__disc { fill: var(--mu-paper-2); }
+
+/* The sign on a pictured disc sits in a badge on its rim; the second line under a node says what it asks. */
+.run-node__badge { fill: var(--mu-paper); stroke: var(--mu-ink-2); stroke-width: 1.5; }
+.run-node__sign--badge { font-size: 14px; fill: var(--mu-ink); }
+.run-node__more { font-family: var(--mu-font-ui); font-size: 12px; fill: var(--mu-ink-2); paint-order: stroke; stroke: var(--mu-paper); stroke-width: 5px; stroke-linejoin: round; }
+.run-node__more--locked { font-weight: 600; fill: var(--mu-ink); }
+
+/* The brief's facts: a label column and a value column that wraps (never "RuleClosed"). */
+.expedition .run-brief { grid-template-columns: max-content minmax(0, 1fr); }
+.expedition .run-brief dd { text-align: start; font-weight: 500; }
+.run-compare { display: grid; gap: var(--mu-ui-s2); padding-top: var(--mu-ui-s3); border-top: 1px solid var(--mu-rule-soft); }
+.run-end { display: grid; gap: var(--mu-ui-s2); }
+.run-end s, .run-end .sitting__list s { color: var(--mu-ink-3); }
+
+/* During an encounter the lesson's figure and the item take the whole stage; the map is one press away (Leave for the map). */
+html:not([data-phase="map"]) .shell.expedition { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "side" "sidedown" "strip"; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+html:not([data-phase="map"]) .expedition__map, html:not([data-phase="map"]) .expedition__down--map { display: none; }
+html:not([data-phase="map"]) .expedition__side { border-inline-start: 0; }
+html:not([data-phase="map"]) .expedition__side .sitting__sheet { max-inline-size: 52rem; margin-inline: auto; }
+html:not([data-phase="map"]) .expedition__down--side { justify-self: center; inline-size: min(calc(100% - 2 * var(--mu-ui-s4)), 52rem); }
+
+.run-journal { display: grid; gap: var(--mu-ui-s2); padding-top: var(--mu-ui-s3); border-top: 1px solid var(--mu-rule-soft); }
+.run-journal s { color: var(--mu-ink-3); }
+.expedition .sitting__strip { justify-content: space-between; }
+.expedition .sitting__strip > [data-act="leave"] { justify-self: start; inline-size: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .run-node__disc { transition: fill var(--mu-dur-1) ease, stroke var(--mu-dur-1) ease; }
+}
+
+/* A phone or a tablet: the map above at the full width, the card below as a sheet (beside a card the map would
+   have less room than its routes need). */
+@media (max-width: 1100px) {
+  .shell.expedition { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 0.9fr) auto minmax(0, 1.1fr) auto auto; grid-template-areas: "top" "main" "mapdown" "side" "sidedown" "strip"; }
+  .expedition .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mu-ui-s2); }
+  .expedition .top__title { flex: 0 1 auto; min-width: 0; }
+  .expedition .top__tools { flex: 1 1 auto; justify-content: flex-end; flex-wrap: wrap; min-width: 0; }
+  .expedition__chapters { order: 3; flex: 1 1 100%; flex-wrap: nowrap; justify-content: stretch; }
+  .expedition__chapters .tool { flex: 1 1 0; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .expedition__side { border-inline-start: 0; border-top: 1px solid var(--mu-rule-soft); }
+  .expedition__map { place-items: start; }
+  /* One scroll container at a time: on the map the map scrolls and the card is short; in an encounter the map is put away. */
+  html[data-phase="map"] .shell.expedition { grid-template-rows: auto minmax(0, 1fr) auto auto auto auto; }
+  html[data-phase="map"] .expedition__side { max-block-size: 34vh; }
+  html:not([data-phase="map"]) .shell.expedition { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "side" "sidedown" "strip"; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+}

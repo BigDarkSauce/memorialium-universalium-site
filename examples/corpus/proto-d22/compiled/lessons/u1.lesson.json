@@ -1,0 +1,863 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d22",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "1462bf899431bc43",
+    "unit": "Principles of Accounting, Volume 2: Managerial Accounting (OpenStax, Rice University, 2019), section 9.4 'Describe the Effects of Various Decisions on Performance Evaluation of Responsibility Centers': transfer pricing and the Regal Paper example, PDF pages 446-451",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/principles-managerial-accounting_-_WEB.pdf",
+    "licence": "The book's own text (PDF page 4): '©2019 Rice University. Textbook content produced by OpenStax is licensed under a Creative Commons Attribution Non-Commercial ShareAlike 4.0 International License (CC BY-NC-SA 4.0).'",
+    "publisher": "OpenStax, Rice University",
+    "path": "examples/protos/d22/original.pdf"
+  },
+  "attribution": {
+    "en": "Mitchell Franklin, Patty Graybeal and Dixon Cooper (senior contributing authors), Principles of Accounting, Volume 2: Managerial Accounting, OpenStax, Rice University, 2019, section 9.4. © 2019 Rice University, licensed under CC BY-NC-SA 4.0: used non-commercially, and this adaptation is shared under the same licence. Access for free at OpenStax. Adapted into a lesson: the cells are the book's words and figures; their low, some and high levels are the lesson's reading of them. A teaching example, not tax or legal advice.",
+    "ru": "Mitchell Franklin, Patty Graybeal и Dixon Cooper (ведущие авторы), Principles of Accounting, Volume 2: Managerial Accounting, OpenStax, Rice University, 2019, раздел 9.4. © 2019 Rice University, лицензия CC BY-NC-SA 4.0: используется некоммерчески, адаптация распространяется на тех же условиях. Бесплатный доступ на сайте OpenStax. Адаптировано в урок: клетки — слова и цифры книги; уровни «низко», «отчасти», «высоко» — прочтение их уроком. Учебный пример, а не налоговая или юридическая консультация."
+  },
+  "pattern": {
+    "id": "B4"
+  },
+  "model": {
+    "format": "mu-trade/1",
+    "options": [
+      {
+        "id": "market",
+        "label": {
+          "en": "Market price",
+          "ru": "Рыночная цена"
+        }
+      },
+      {
+        "id": "cost",
+        "label": {
+          "en": "Variable cost",
+          "ru": "Переменные затраты"
+        }
+      },
+      {
+        "id": "neg",
+        "label": {
+          "en": "Negotiated",
+          "ru": "Договорная цена"
+        }
+      }
+    ],
+    "criteria": [
+      {
+        "id": "k.paper",
+        "label": {
+          "en": "Paper Division earns",
+          "ru": "Доход отдела бумаги"
+        }
+      },
+      {
+        "id": "k.box",
+        "label": {
+          "en": "Box Division earns",
+          "ru": "Доход отдела коробок"
+        }
+      },
+      {
+        "id": "k.say",
+        "label": {
+          "en": "Managers have a say",
+          "ru": "Голос менеджеров"
+        }
+      },
+      {
+        "id": "k.full",
+        "label": {
+          "en": "Fits full capacity",
+          "ru": "Годится при полной загрузке"
+        }
+      }
+    ],
+    "stakeholders": [
+      {
+        "id": "s.paper",
+        "label": {
+          "en": "Paper manager",
+          "ru": "Глава отдела бумаги"
+        }
+      },
+      {
+        "id": "s.box",
+        "label": {
+          "en": "Box manager",
+          "ru": "Глава отдела коробок"
+        }
+      }
+    ],
+    "cells": [
+      {
+        "id": "market.k.paper",
+        "option": "market",
+        "criterion": "k.paper",
+        "level": "high",
+        "claim": "c.t.mkt.paper"
+      },
+      {
+        "id": "market.k.box",
+        "option": "market",
+        "criterion": "k.box",
+        "level": "low",
+        "claim": "c.t.mkt.box",
+        "reading": "ours"
+      },
+      {
+        "id": "cost.k.paper",
+        "option": "cost",
+        "criterion": "k.paper",
+        "level": "low",
+        "claim": "c.t.cost.paper",
+        "reading": "ours"
+      },
+      {
+        "id": "cost.k.box",
+        "option": "cost",
+        "criterion": "k.box",
+        "level": "high",
+        "claim": "c.t.cost.box"
+      },
+      {
+        "id": "neg.k.paper",
+        "option": "neg",
+        "criterion": "k.paper",
+        "level": "some",
+        "claim": "c.t.neg.paper",
+        "reading": "ours"
+      },
+      {
+        "id": "neg.k.box",
+        "option": "neg",
+        "criterion": "k.box",
+        "level": "some",
+        "claim": "c.t.neg.box",
+        "reading": "ours"
+      },
+      {
+        "id": "neg.k.say",
+        "option": "neg",
+        "criterion": "k.say",
+        "level": "high",
+        "claim": "c.best",
+        "reading": "ours"
+      },
+      {
+        "id": "market.k.full",
+        "option": "market",
+        "criterion": "k.full",
+        "level": "high",
+        "claim": "c.mktfull",
+        "reading": "ours"
+      },
+      {
+        "id": "cost.k.full",
+        "option": "cost",
+        "criterion": "k.full",
+        "level": "low",
+        "claim": "c.oppcost"
+      }
+    ],
+    "effects": [
+      {
+        "id": "e.paper.market",
+        "stakeholder": "s.paper",
+        "option": "market",
+        "dir": "gain",
+        "claim": "c.mktup"
+      },
+      {
+        "id": "e.box.market",
+        "stakeholder": "s.box",
+        "option": "market",
+        "dir": "lose",
+        "claim": "c.mktdown"
+      },
+      {
+        "id": "e.paper.cost",
+        "stakeholder": "s.paper",
+        "option": "cost",
+        "dir": "lose",
+        "claim": "c.novc"
+      },
+      {
+        "id": "e.box.cost",
+        "stakeholder": "s.box",
+        "option": "cost",
+        "dir": "gain",
+        "claim": "c.t.cost.box"
+      }
+    ],
+    "weightings": [],
+    "conclusions": []
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.regal",
+        "type": "claim",
+        "name": "both divisions are profit centers whose managers are rewarded on division profit",
+        "provenance": "SOURCE",
+        "quote": "Both divisions are profit centers, and each manager is evaluated and rewarded based on his division’s profitability.",
+        "anchor": {
+          "page": 450
+        }
+      },
+      {
+        "id": "c.outside",
+        "type": "claim",
+        "name": "the Box Division buys the coverings outside at $12.50",
+        "provenance": "SOURCE",
+        "quote": "The Box Division has been buying the display coverings from an external seller for $12.50 per unit.",
+        "anchor": {
+          "page": 450
+        }
+      },
+      {
+        "id": "c.excess",
+        "type": "claim",
+        "name": "the Paper Division has excess capacity for the order",
+        "provenance": "SOURCE",
+        "quote": "Currently, the Paper Division has excess capacity and can fill the order for the 500,000 display coverings that the Box Division is requesting.",
+        "anchor": {
+          "page": 450
+        }
+      },
+      {
+        "id": "c.mktprice",
+        "type": "claim",
+        "name": "the market-based transfer price is $12",
+        "provenance": "SOURCE",
+        "quote": "1. Market-based transfer price. This transfer price is the same as the selling price to external customers, which is $12.",
+        "anchor": {
+          "page": 450
+        }
+      },
+      {
+        "id": "c.costprice",
+        "type": "claim",
+        "name": "the cost-based transfer price is the variable cost, $8",
+        "provenance": "SOURCE",
+        "quote": "2. Cost-based transfer price. This transfer price is the same as the variable costs per unit, which is $8.",
+        "anchor": {
+          "page": 450
+        }
+      },
+      {
+        "id": "c.mktup",
+        "type": "claim",
+        "name": "a higher market price makes the selling division happy",
+        "provenance": "SOURCE",
+        "quote": "If current market prices are higher than the market price the company uses, the selling division will be happy because the price earned for intersegment (transfer) sales will increase while inputs (costs) to provide the goods or services remain the same.",
+        "anchor": {
+          "page": 448
+        }
+      },
+      {
+        "id": "c.mktdown",
+        "type": "claim",
+        "name": "the purchasing division's margins decrease",
+        "provenance": "SOURCE",
+        "quote": "Without a corresponding increase in the prices charged to its customers or an offset through cost reductions, the profit margins of the purchasing division will decrease.",
+        "anchor": {
+          "page": 448
+        }
+      },
+      {
+        "id": "c.t.mkt.paper",
+        "type": "claim",
+        "name": "at the market price Paper earns $4 a unit",
+        "provenance": "SOURCE",
+        "quote": "Market $4 per unit increase in income ($12 SP − $8 VC)",
+        "anchor": {
+          "page": 451
+        }
+      },
+      {
+        "id": "c.t.mkt.box",
+        "type": "claim",
+        "name": "at the market price Box earns $0.50 a unit",
+        "provenance": "SOURCE",
+        "quote": "$0.50 per unit increase in income ($12.50 − $12 SP)",
+        "anchor": {
+          "page": 451
+        }
+      },
+      {
+        "id": "c.t.cost.paper",
+        "type": "claim",
+        "name": "at variable cost Paper earns $0 a unit",
+        "provenance": "SOURCE",
+        "quote": "Cost $0 per unit increase in income ($8 SP − $8 VC)",
+        "anchor": {
+          "page": 451
+        }
+      },
+      {
+        "id": "c.t.cost.box",
+        "type": "claim",
+        "name": "at variable cost Box earns $4.50 a unit",
+        "provenance": "SOURCE",
+        "quote": "$4.50 per unit increase in income ($12.50 − $8)",
+        "anchor": {
+          "page": 451
+        }
+      },
+      {
+        "id": "c.novc",
+        "type": "claim",
+        "name": "selling at variable cost does not raise the seller's profitability",
+        "provenance": "SOURCE",
+        "quote": "Does selling goods at variable cost increase the profitability for the selling division? The answer, of course, is no.",
+        "anchor": {
+          "page": 447
+        }
+      },
+      {
+        "id": "c.goal",
+        "type": "claim",
+        "name": "transfer pricing can affect goal congruence",
+        "provenance": "SOURCE",
+        "quote": "Transfer pricing can affect goal congruence—alignment between the goals of the segment or responsibility center, or even an individual manager, with the strategic goals of the organization.",
+        "anchor": {
+          "page": 446
+        }
+      },
+      {
+        "id": "c.netzero",
+        "type": "claim",
+        "name": "the internal sale and purchase net out to zero",
+        "provenance": "SOURCE",
+        "quote": "Notice the “sale” by the blending department (a positive amount) and the “purchase” by the bottling department (a negative amount) net out to zero. This transaction does not impact the overall financial performance of the organization",
+        "anchor": {
+          "page": 447
+        }
+      },
+      {
+        "id": "c.range",
+        "type": "claim",
+        "name": "the negotiated price lies between $8 and $12",
+        "provenance": "SOURCE",
+        "quote": "6. Range of negotiated transfer price. The negotiated transfer price should be between the lowest and highest possible prices: $8–12",
+        "anchor": {
+          "page": 450
+        }
+      },
+      {
+        "id": "c.t.neg.paper",
+        "type": "claim",
+        "name": "a negotiated price gives Paper $0 to $4 a unit",
+        "provenance": "SOURCE",
+        "quote": "Negotiated ($8 − $12) Increase to income between $0 and $4 per unit",
+        "anchor": {
+          "page": 451
+        }
+      },
+      {
+        "id": "c.t.neg.box",
+        "type": "claim",
+        "name": "a negotiated price gives Box $0.50 to $4.50 a unit",
+        "provenance": "SOURCE",
+        "quote": "Increase to income between $0.50 and $4.50",
+        "anchor": {
+          "page": 451
+        }
+      },
+      {
+        "id": "c.best",
+        "type": "claim",
+        "name": "with excess capacity a negotiated price is typically best: input and autonomy",
+        "provenance": "SOURCE",
+        "quote": "If there is excess capacity, then typically a negotiated transfer price is best, as it allows the managers who are evaluated on that decision to have input into the decision and does not take away their autonomy.",
+        "anchor": {
+          "page": 450
+        }
+      },
+      {
+        "id": "c.seeboth",
+        "type": "claim",
+        "name": "the transfer price significantly affects each division's profitability",
+        "provenance": "SOURCE",
+        "quote": "As you can see, the transfer price can significantly affect the profitability of the division.",
+        "anchor": {
+          "page": 451
+        }
+      },
+      {
+        "id": "c.full",
+        "type": "claim",
+        "name": "with no excess capacity the price is cost plus the contribution margin, $12",
+        "provenance": "SOURCE",
+        "quote": "If the Paper Division had no excess capacity, the transfer price would be the cost plus the contribution margin, which is $8 + $4, or $12.",
+        "anchor": {
+          "page": 450
+        }
+      },
+      {
+        "id": "c.oppcost",
+        "type": "claim",
+        "name": "at full capacity the price must consider the opportunity cost",
+        "provenance": "SOURCE",
+        "quote": "In this case, the transfer price must take into consideration the opportunity cost of the contribution margin that would be lost from having to forego external sales in order to meet internal sales.",
+        "anchor": {
+          "page": 449
+        }
+      },
+      {
+        "id": "c.mktfull",
+        "type": "claim",
+        "name": "market-based transfer pricing is common when the seller is at full capacity",
+        "provenance": "SOURCE",
+        "quote": "Market-based transfer pricing is very common in a situation in which the seller is operating at full capacity.",
+        "anchor": {
+          "page": 448
+        }
+      },
+      {
+        "id": "c.overseas",
+        "type": "claim",
+        "name": "an international transfer price must account for currencies, tariffs, duties and taxes",
+        "provenance": "SOURCE",
+        "quote": "The transfer price in an international setting must also account for differences in currencies and fluctuating exchange rate as well as differences in regulations such as tariffs and duties, taxes, and other regulations.",
+        "anchor": {
+          "page": 450
+        }
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n12"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.regal",
+        "also": [
+          "c.outside",
+          "c.excess"
+        ],
+        "needs": [],
+        "shows": {
+          "options": [
+            "market",
+            "cost"
+          ],
+          "stakeholders": [
+            "s.paper",
+            "s.box"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "predict",
+        "type": "assumption",
+        "claim": "c.mktprice",
+        "also": [
+          "c.costprice"
+        ],
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "criteria": [
+            "k.paper"
+          ],
+          "focus": [
+            "market",
+            "k.paper"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "cell",
+          "option": "market",
+          "criterion": "k.paper",
+          "options": [
+            "l.low",
+            "l.high",
+            "l.unknown"
+          ],
+          "choices": [
+            "l.low",
+            "l.high",
+            "l.unknown"
+          ]
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "reveal",
+        "type": "mechanism",
+        "claim": "c.mktup",
+        "also": [
+          "c.mktdown"
+        ],
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "effects": [
+            "e.paper.market",
+            "e.box.market"
+          ],
+          "focus": [
+            "s.paper",
+            "s.box"
+          ]
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.t.mkt.paper",
+        "also": [
+          "c.t.mkt.box"
+        ],
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "criteria": [
+            "k.box"
+          ],
+          "cells": [
+            "market.k.paper",
+            "market.k.box"
+          ]
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.t.cost.paper",
+        "also": [
+          "c.t.cost.box",
+          "c.novc"
+        ],
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "cells": [
+            "cost.k.paper",
+            "cost.k.box"
+          ],
+          "effects": [
+            "e.paper.cost",
+            "e.box.cost"
+          ],
+          "focus": [
+            "cost"
+          ]
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "contrast",
+        "type": "principle",
+        "claim": "c.goal",
+        "needs": [
+          "n5"
+        ],
+        "shows": {
+          "focus": [
+            "k.paper",
+            "k.box"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "dominated",
+          "options": [
+            "market",
+            "cost",
+            "o.none"
+          ],
+          "choices": [
+            "market",
+            "cost",
+            "o.none"
+          ]
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "break",
+        "type": "principle",
+        "claim": "c.netzero",
+        "also": [
+          "c.t.mkt.paper",
+          "c.t.mkt.box",
+          "c.t.cost.paper",
+          "c.t.cost.box"
+        ],
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "focus": [
+            "market",
+            "cost"
+          ]
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "predict",
+        "type": "alternative",
+        "claim": "c.range",
+        "also": [
+          "c.t.neg.paper"
+        ],
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "options": [
+            "neg"
+          ],
+          "criteria": [
+            "k.say"
+          ],
+          "cells": [
+            "neg.k.paper",
+            "neg.k.box"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "cell",
+          "option": "neg",
+          "criterion": "k.say",
+          "options": [
+            "l.low",
+            "l.high",
+            "l.unknown"
+          ],
+          "choices": [
+            "l.low",
+            "l.high",
+            "l.unknown"
+          ]
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "reveal",
+        "type": "evidence",
+        "claim": "c.best",
+        "needs": [
+          "n8"
+        ],
+        "shows": {
+          "cells": [
+            "neg.k.say"
+          ],
+          "focus": [
+            "neg"
+          ]
+        }
+      },
+      {
+        "id": "n10",
+        "question": "q1",
+        "kind": "rebuild",
+        "type": "principle",
+        "claim": "c.seeboth",
+        "needs": [
+          "n9"
+        ],
+        "shows": {
+          "focus": [
+            "k.paper"
+          ]
+        },
+        "act": {
+          "type": "rebuild",
+          "form": "rank",
+          "by": [
+            "k.paper"
+          ],
+          "among": [
+            "market",
+            "neg",
+            "cost"
+          ]
+        }
+      },
+      {
+        "id": "n11",
+        "question": "q1",
+        "kind": "derive",
+        "type": "condition",
+        "claim": "c.full",
+        "also": [
+          "c.oppcost"
+        ],
+        "needs": [
+          "n10"
+        ],
+        "shows": {
+          "criteria": [
+            "k.full"
+          ],
+          "cells": [
+            "market.k.full",
+            "cost.k.full"
+          ],
+          "focus": [
+            "k.full"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "count",
+          "criterion": "k.full",
+          "level": "low",
+          "among": [
+            "market",
+            "cost",
+            "neg"
+          ]
+        }
+      },
+      {
+        "id": "n12",
+        "question": "q1",
+        "kind": "recap",
+        "type": "outcome",
+        "claim": "c.netzero",
+        "also": [
+          "c.range",
+          "c.full",
+          "c.overseas"
+        ],
+        "needs": [
+          "n11"
+        ],
+        "shows": {
+          "focus": [
+            "k.paper",
+            "k.box",
+            "k.say",
+            "k.full"
+          ]
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "Which transfer price?",
+      "q1.label": "Price, profit and capacity",
+      "q1.hook": "Does the price matter?",
+      "q1.hookBody": "One division sells to another in the same company. Move the internal price from $8 to $12: can company profit change? Decide, then look.",
+      "n1.title": "Two divisions, one order",
+      "n1.body": "Regal Paper's Box Division buys coverings outside at $12.50. Its Paper Division has spare capacity. Each manager is rewarded on his division's profit. Not tax advice.",
+      "n2.title": "What does Paper earn?",
+      "n2.body": "The price could be the market price, $12, or Paper's variable cost, $8. Predict: at $12 rather than $8, are Paper's earnings low or high?",
+      "n3.title": "Seller happy, buyer squeezed",
+      "n3.body": "A higher market price makes the selling division happy: its transfer sales earn more. The purchasing division's margins decrease unless its own prices rise.",
+      "n4.title": "What each division earns",
+      "n4.body": "At $12 Paper earns 12 − 8 = 4 dollars a unit. Box saves only $0.50 against its outside price of $12.50.",
+      "n5.title": "At variable cost",
+      "n5.body": "At $8 Paper earns $0 a unit and Box $4.50. Would a manager rewarded on profit sell at variable cost? The book answers no.",
+      "n6.title": "One price for both?",
+      "n6.body": "Goal congruence means each division's goals match the company's. Compare the two columns: does either price beat the other for both divisions?",
+      "n7.title": "The total does not move",
+      "n7.body": "Sale and purchase net out to zero. Either way the divisions share the same $4.50 a unit: 4 + 0.50 = 4.50, and 0 + 4.50 = 4.50.",
+      "n8.title": "A third way: negotiate",
+      "n8.body": "Or the managers negotiate a price between $8 and $12; Paper then earns $0 to $4 a unit. Predict: is the managers' say low or high?",
+      "n9.title": "Input and autonomy",
+      "n9.body": "With excess capacity the book calls a negotiated price typically best: managers evaluated on the decision have input and keep their autonomy.",
+      "n10.title": "Order by Paper's earnings",
+      "n10.body": "Put the three prices in order of what the Paper Division earns a unit, most first.",
+      "n11.title": "When capacity is full",
+      "n11.body": "Each internal unit now costs an outside sale: add the lost margin, 8 + 4 = 12. How many of the three prices always fall below this $12?",
+      "n11.ask": "Prices always below the full-capacity $12",
+      "n12.title": "Split, not size",
+      "n12.body": "Spare capacity: any price from $8 to $12 works, and only the split moves. Full capacity: $12. Abroad, taxes, tariffs and exchange rates also bind.",
+      "opt.none": "Neither: each wins somewhere",
+      "opt.low": "Low",
+      "opt.some": "Some",
+      "opt.high": "High",
+      "opt.unknown": "The book does not say",
+      "level.low": "low",
+      "level.some": "some",
+      "level.high": "high",
+      "level.blank": "not stated",
+      "effect.gain": "gains",
+      "effect.lose": "pays"
+    },
+    "ru": {
+      "title": "Какая трансфертная цена?",
+      "q1.label": "Цена, прибыль и мощности",
+      "q1.hook": "Важна ли цена?",
+      "q1.hookBody": "Один отдел продаёт другому внутри одной компании. Поднимите внутреннюю цену с $8 до $12: может ли измениться прибыль компании? Решите, затем смотрите.",
+      "n1.title": "Два отдела, один заказ",
+      "n1.body": "Отдел коробок «Ригал Пейпер» покупает покрытия на стороне по $12,50. У отдела бумаги есть свободные мощности. Каждого главу отдела награждают за прибыль отдела. Не налоговый совет.",
+      "n2.title": "Сколько получит отдел бумаги?",
+      "n2.body": "Цена может быть рыночной, $12, или равной переменным затратам отдела бумаги, $8. Предскажите: доход отдела бумаги при $12, а не $8, — низко или высоко?",
+      "n3.title": "Продавец рад, покупатель теряет",
+      "n3.body": "Рост рыночной цены радует отдел-продавец: его внутренние продажи приносят больше. У отдела-покупателя маржа падает, если он сам не поднимет цены.",
+      "n4.title": "Сколько получает каждый отдел",
+      "n4.body": "При $12 отдел бумаги получает 12 − 8 = 4 доллара с единицы. Отдел коробок экономит лишь $0,50 против внешней цены $12,50.",
+      "n5.title": "По переменным затратам",
+      "n5.body": "При $8 отдел бумаги получает $0 с единицы, отдел коробок — $4,50. Станет ли менеджер, награждаемый за прибыль, продавать по переменным затратам? Книга отвечает: нет.",
+      "n6.title": "Одна цена для обоих?",
+      "n6.body": "Согласованность целей — когда цели отдела совпадают с целями компании. Сравните два столбца: лучше ли одна цена другой для обоих отделов сразу?",
+      "n7.title": "Итог не меняется",
+      "n7.body": "Продажа и покупка взаимно гасятся. При любой цене отделы делят те же $4,50 с единицы: 4 + 0,50 = 4,50 и 0 + 4,50 = 4,50.",
+      "n8.title": "Третий путь: договориться",
+      "n8.body": "Или менеджеры договариваются о цене от $8 до $12; тогда отдел бумаги получает от $0 до $4 с единицы. Предскажите: голос менеджеров — низко или высоко?",
+      "n9.title": "Участие и самостоятельность",
+      "n9.body": "При свободных мощностях книга считает договорную цену обычно лучшей: менеджеры, которых оценивают по этому решению, участвуют в нём и сохраняют самостоятельность.",
+      "n10.title": "По доходу отдела бумаги",
+      "n10.body": "Расставьте три цены по тому, сколько отдел бумаги получает с единицы, начиная с наибольшего.",
+      "n11.title": "Когда мощности заняты",
+      "n11.body": "Каждая внутренняя единица теперь отнимает внешнюю продажу; добавим упущенную маржу: 8 + 4 = 12. Сколько из трёх цен всегда ниже этих $12?",
+      "n11.ask": "Цен, всегда ниже $12 полной загрузки",
+      "n12.title": "Делёж, а не размер",
+      "n12.body": "Свободные мощности: годится любая цена от $8 до $12, меняется только делёж. Полная загрузка: $12. За рубежом добавляются налоги, пошлины и валютные курсы.",
+      "opt.none": "Ни одна: каждая где-то сильнее",
+      "opt.low": "Низко",
+      "opt.some": "Отчасти",
+      "opt.high": "Высоко",
+      "opt.unknown": "В книге не сказано",
+      "level.low": "низко",
+      "level.some": "отчасти",
+      "level.high": "высоко",
+      "level.blank": "не сказано",
+      "effect.gain": "в плюсе",
+      "effect.lose": "платит"
+    }
+  }
+}

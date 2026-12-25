@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Slice S5 of the rebuild (docs/rebuild/01-PLAN.md 3.14): the hall. A WebGL room in the painted look: the
+    course on its pedestal, a chapter in each bay, Continue first; the atlas, the session, the capstone, the
+    run and a plain list one step away. The policy is s3.html's: nothing inline runs, no eval, no style
+    attributes (labels are placed through element.style).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Hall: Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/hall3.css">
+</head>
+<body class="shell hall3">
+  <header class="top" data-region="top">
+    <h1 class="top__title" data-word="title">Hall</h1>
+    <button class="tool hall-menu" type="button" data-menu aria-expanded="false" aria-controls="hall-doors" data-word="menu">Doors</button>
+    <nav class="hall-doors" id="hall-doors" aria-label="Doors" data-word-label="doors">
+      <a class="tool" href="./s3.html" data-door="atlas" data-word-door="atlas">Atlas</a>
+      <a class="tool" href="./session.html" data-door="session" data-word-door="session">Practise what is due</a>
+      <a class="tool" href="./s4.html" data-door="capstone" data-word-door="capstone">Capstone</a>
+      <a class="tool" href="./run.html" data-door="run" data-word-door="run">The run</a>
+    </nav>
+    <div class="top__tools">
+      <button class="tool" type="button" data-toggle aria-pressed="false">List</button>
+    </div>
+  </header>
+
+  <main class="stage hall-stage" data-region="stage" data-stage tabindex="-1" aria-label="The hall" data-word-label="stage">
+    <canvas class="stage__canvas hall-canvas" data-canvas aria-hidden="true"></canvas>
+    <div class="hall-labels" data-labels></div>
+    <p class="hall-note" data-note hidden></p>
+    <section class="hall-list" data-list hidden tabindex="-1" data-scroller data-more="none" aria-label="List" data-word-label="list"></section>
+  </main>
+
+  <div class="rail" data-region="rail">
+    <section class="card hall-card" data-card aria-labelledby="card-title"></section>
+  </div>
+  <p class="sr-only" data-live data-sr aria-live="polite" aria-atomic="true"></p>
+
+  <footer class="strip" data-region="strip">
+    <div class="actions hall-actions">
+      <a class="go" href="./s1.html" data-continue data-primary data-word="continue">Continue</a>
+      <button class="step" type="button" data-walk="-1" data-word="walkPrev">Walk left</button>
+      <button class="step" type="button" data-overview data-word="overview">Whole room</button>
+      <button class="step" type="button" data-walk="1" data-word="walkNext">Walk right</button>
+    </div>
+  </footer>
+
+  <noscript>The hall needs JavaScript; the atlas is at s3.html.</noscript>
+  <script type="module" src="./js/app/hall3/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "id": "atp-synthase",
+  "name": "Chloroplast ATP synthase (spinach)",
+  "database": "RCSB Protein Data Bank",
+  "entry": "6FKF",
+  "url": "https://files.rcsb.org/download/6FKF.pdb",
+  "licence": "CC0 1.0 (PDB archive data)",
+  "state": "one rotational state of the deposited cryo-EM model",
+  "file": "6FKF.pdb",
+  "recipe": "atp-synthase",
+  "membrane": { "published": { "hydrophobicThickness": 3.10, "error": 0.06, "tilt": 4, "unit": "nm", "source": "OPM database, entry 6fkf (Lomize et al. 2012, Nucleic Acids Res. 40:D370)", "url": "https://opm.phar.umich.edu/proteins/3874", "fetched": "2026-11-15 from the OPM web service; OPM licence not verified, value cited for comparison only" } },
+  "chains": {
+    "c": ["G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T"],
+    "gamma": ["g"], "epsilon": ["e"], "a": ["a"], "b": ["b", "p"], "delta": ["d"],
+    "alpha": ["A", "C", "E"], "beta": ["B", "D", "F"]
+  },
+  "sites": { "protonCarrier": { "res": "GLU", "seq": 61 } }
+}

@@ -1,0 +1,1063 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d16",
+  "authored": "hand",
+  "lang": "en",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": "Verb order and adpositions",
+    "ru": "Порядок глагола и адпозиции"
+  },
+  "question": {
+    "en": "Does verb–object order predict prepositions or postpositions? Count genera over five areas, then see where the languages that have both kinds stand.",
+    "ru": "Предсказывает ли порядок глагола и дополнения предлоги или послелоги? Посчитайте роды по пяти ареалам, затем посмотрите, где стоят языки с обоими типами."
+  },
+  "attribution": {
+    "en": "Matthew S. Dryer, Grammaticalization accounts of word order correlations, chapter 4 of Explanation in typology: Diachronic sources, functional motivations and the nature of the evidence, edited by Karsten Schmidtke-Bode, Natalia Levshina, Susanne Maria Michaelis and Ilja A. Seržant (Language Science Press, Berlin, 2019), used under the Creative Commons Attribution 4.0 International License. Adapted into a lesson: the counts of genera, the languages and the quotes are the chapter's; the strip of genera and the grouping into six rows are the lesson's.",
+    "ru": "Matthew S. Dryer, Grammaticalization accounts of word order correlations, глава 4 сборника Explanation in typology: Diachronic sources, functional motivations and the nature of the evidence под редакцией Karsten Schmidtke-Bode, Natalia Levshina, Susanne Maria Michaelis и Ilja A. Seržant (Language Science Press, Берлин, 2019), по лицензии Creative Commons Attribution 4.0 International. Адаптировано в урок: численности родов, языки и цитаты — из главы; полоса родов и шесть строк — урока."
+  },
+  "pattern": {
+    "id": "B2"
+  },
+  "source": {
+    "name": "original.pdf",
+    "file": "d16.source.json",
+    "path": "examples/protos/d16/original.pdf",
+    "hash": "ba134bf026f07a28",
+    "unit": "Matthew S. Dryer, Grammaticalization accounts of word order correlations, chapter 4 of Explanation in typology (Conceptual Foundations of Language Science 3), section 2 (Tables 1 and 2, the SVO & GenN and OV & NGen languages with both prepositions and postpositions) and section 5, book pages 63-95",
+    "title": "Grammaticalization accounts of word order correlations (Matthew S. Dryer, chapter 4 of Explanation in typology, Language Science Press, 2019)",
+    "url": "https://langsci-press.org/catalog/view/220/1525/1449-1",
+    "licence": "This work is licensed under a Creative Commons Attribution 4.0 International License",
+    "publisher": "Language Science Press, Berlin",
+    "pages": {
+      "16": 3,
+      "19": 3,
+      "20": 3,
+      "21": 3,
+      "24": 4,
+      "26": 4,
+      "96": 7,
+      "112": 9,
+      "144": 10,
+      "166": 11,
+      "201": 16,
+      "213": 16,
+      "217": 17,
+      "237": 19,
+      "246": 20,
+      "347": 29
+    }
+  },
+  "model": {
+    "format": "mu-class/1",
+    "cols": {
+      "attr": "genera",
+      "unit": "",
+      "min": 0,
+      "max": 221,
+      "name": {
+        "en": "Genera in the tables",
+        "ru": "Родов в таблицах"
+      },
+      "bands": [
+        {
+          "id": "count",
+          "name": {
+            "en": "genera counted",
+            "ru": "учтённые роды"
+          },
+          "min": 0,
+          "max": 221,
+          "maxIncl": true,
+          "quote": {
+            "block": 24,
+            "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221 OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+          }
+        }
+      ]
+    },
+    "rows": {
+      "attr": "type",
+      "name": {
+        "en": "Word order and adpositions",
+        "ru": "Порядок слов и адпозиции"
+      },
+      "values": [
+        {
+          "id": "r.vo-pr",
+          "name": {
+            "en": "VO, prepositions",
+            "ru": "VO, предлоги"
+          },
+          "clue": {
+            "en": "verb, then object",
+            "ru": "сначала глагол"
+          },
+          "quote": {
+            "block": 19,
+            "text": "VO & Pr [37] | [25] | [48] | [27] | 15 | 152"
+          }
+        },
+        {
+          "id": "r.vo-po",
+          "name": {
+            "en": "VO, postpositions",
+            "ru": "VO, послелоги"
+          },
+          "clue": {
+            "en": "verb, then object",
+            "ru": "сначала глагол"
+          },
+          "quote": {
+            "block": 19,
+            "text": "VO & Po | 10 | 6 | 3 | 5 | 15 | 39"
+          }
+        },
+        {
+          "id": "r.vo-both",
+          "name": {
+            "en": "SVO+GenN, both",
+            "ru": "SVO, оба типа"
+          },
+          "clue": {
+            "en": "genitive first",
+            "ru": "генитив перед именем"
+          },
+          "quote": {
+            "block": 201,
+            "text": "SVO languages with GenN order and both prepositions and postpositions"
+          }
+        },
+        {
+          "id": "r.ov-po",
+          "name": {
+            "en": "OV, postpositions",
+            "ru": "OV, послелоги"
+          },
+          "clue": {
+            "en": "object, then verb",
+            "ru": "сначала дополнение"
+          },
+          "quote": {
+            "block": 24,
+            "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221"
+          }
+        },
+        {
+          "id": "r.ov-pr",
+          "name": {
+            "en": "OV, prepositions",
+            "ru": "OV, предлоги"
+          },
+          "clue": {
+            "en": "object, then verb",
+            "ru": "сначала дополнение"
+          },
+          "quote": {
+            "block": 24,
+            "text": "OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+          }
+        },
+        {
+          "id": "r.ov-both",
+          "name": {
+            "en": "OV+NGen, both",
+            "ru": "OV, оба типа"
+          },
+          "clue": {
+            "en": "genitive last",
+            "ru": "генитив после имени"
+          },
+          "quote": {
+            "block": 201,
+            "text": "OV languages with NGen order and both prepositions and postpositions"
+          }
+        }
+      ]
+    },
+    "classes": [
+      {
+        "id": "vo-pr",
+        "name": {
+          "en": "VO & Pr",
+          "ru": "VO & Pr"
+        },
+        "col": "count",
+        "row": "r.vo-pr",
+        "quote": {
+          "block": 20,
+          "text": "Overall, VO & Pr outnumbers VO & Po by 152 to 39 genera."
+        }
+      },
+      {
+        "id": "vo-po",
+        "name": {
+          "en": "VO & Po",
+          "ru": "VO & Po"
+        },
+        "col": "count",
+        "row": "r.vo-po",
+        "quote": {
+          "block": 20,
+          "text": "Overall, VO & Pr outnumbers VO & Po by 152 to 39 genera."
+        }
+      },
+      {
+        "id": "vo-both",
+        "name": {
+          "en": "VO & both",
+          "ru": "VO & оба"
+        },
+        "col": "count",
+        "row": "r.vo-both",
+        "quote": {
+          "block": 96,
+          "text": "the language should have both prepositions and postpositions, those arising from verbs being prepositions and those arising from nouns being postpositions"
+        }
+      },
+      {
+        "id": "ov-po",
+        "name": {
+          "en": "OV & Po",
+          "ru": "OV & Po"
+        },
+        "col": "count",
+        "row": "r.ov-po",
+        "quote": {
+          "block": 21,
+          "text": "Table 2 shows a stronger preference for postpositions in OV languages than the preference for prepositions in VO languages shown in Table 1"
+        }
+      },
+      {
+        "id": "ov-pr",
+        "name": {
+          "en": "OV & Pr",
+          "ru": "OV & Pr"
+        },
+        "col": "count",
+        "row": "r.ov-pr",
+        "quote": {
+          "block": 21,
+          "text": "Table 2 shows only 11 genera containing OV & Pr languages"
+        }
+      },
+      {
+        "id": "ov-both",
+        "name": {
+          "en": "OV & both",
+          "ru": "OV & оба"
+        },
+        "col": "count",
+        "row": "r.ov-both",
+        "quote": {
+          "block": 201,
+          "text": "there are also languages of the opposite sort, OV languages with NGen order and both prepositions and postpositions"
+        }
+      }
+    ],
+    "edges": [],
+    "items": [
+      {
+        "id": "vo-pr.af",
+        "basis": "stated",
+        "name": {
+          "en": "Africa: 37 genera",
+          "ru": "Африка: 37 родов"
+        },
+        "values": {
+          "genera": 37,
+          "type": "r.vo-pr"
+        },
+        "class": "vo-pr",
+        "quote": {
+          "block": 19,
+          "text": "VO & Pr [37] | [25] | [48] | [27] | 15 | 152"
+        }
+      },
+      {
+        "id": "vo-pr.eu",
+        "basis": "stated",
+        "name": {
+          "en": "Eurasia: 25 genera",
+          "ru": "Евразия: 25 родов"
+        },
+        "values": {
+          "genera": 25,
+          "type": "r.vo-pr"
+        },
+        "class": "vo-pr",
+        "quote": {
+          "block": 19,
+          "text": "VO & Pr [37] | [25] | [48] | [27] | 15 | 152"
+        }
+      },
+      {
+        "id": "vo-pr.oc",
+        "basis": "stated",
+        "name": {
+          "en": "Oceania: 48 genera",
+          "ru": "Океания: 48 родов"
+        },
+        "values": {
+          "genera": 48,
+          "type": "r.vo-pr"
+        },
+        "class": "vo-pr",
+        "quote": {
+          "block": 19,
+          "text": "VO & Pr [37] | [25] | [48] | [27] | 15 | 152"
+        }
+      },
+      {
+        "id": "vo-pr.na",
+        "basis": "stated",
+        "name": {
+          "en": "North America: 27 genera",
+          "ru": "Северная Америка: 27 родов"
+        },
+        "values": {
+          "genera": 27,
+          "type": "r.vo-pr"
+        },
+        "class": "vo-pr",
+        "quote": {
+          "block": 19,
+          "text": "VO & Pr [37] | [25] | [48] | [27] | 15 | 152"
+        }
+      },
+      {
+        "id": "vo-pr.sa",
+        "basis": "stated",
+        "name": {
+          "en": "South America: 15 genera",
+          "ru": "Южная Америка: 15 родов"
+        },
+        "values": {
+          "genera": 15,
+          "type": "r.vo-pr"
+        },
+        "class": "vo-pr",
+        "quote": {
+          "block": 19,
+          "text": "VO & Pr [37] | [25] | [48] | [27] | 15 | 152"
+        }
+      },
+      {
+        "id": "vo-pr.all",
+        "basis": "stated",
+        "name": {
+          "en": "all five areas: 152 genera",
+          "ru": "все пять ареалов: 152 рода"
+        },
+        "values": {
+          "genera": 152,
+          "type": "r.vo-pr"
+        },
+        "class": "vo-pr",
+        "quote": {
+          "block": 19,
+          "text": "VO & Pr [37] | [25] | [48] | [27] | 15 | 152"
+        }
+      },
+      {
+        "id": "vo-po.af",
+        "basis": "stated",
+        "name": {
+          "en": "Africa: 10 genera",
+          "ru": "Африка: 10 родов"
+        },
+        "values": {
+          "genera": 10,
+          "type": "r.vo-po"
+        },
+        "class": "vo-po",
+        "quote": {
+          "block": 19,
+          "text": "VO & Po | 10 | 6 | 3 | 5 | 15 | 39"
+        }
+      },
+      {
+        "id": "vo-po.eu",
+        "basis": "stated",
+        "name": {
+          "en": "Eurasia: 6 genera",
+          "ru": "Евразия: 6 родов"
+        },
+        "values": {
+          "genera": 6,
+          "type": "r.vo-po"
+        },
+        "class": "vo-po",
+        "quote": {
+          "block": 19,
+          "text": "VO & Po | 10 | 6 | 3 | 5 | 15 | 39"
+        }
+      },
+      {
+        "id": "vo-po.oc",
+        "basis": "stated",
+        "name": {
+          "en": "Oceania: 3 genera",
+          "ru": "Океания: 3 рода"
+        },
+        "values": {
+          "genera": 3,
+          "type": "r.vo-po"
+        },
+        "class": "vo-po",
+        "quote": {
+          "block": 19,
+          "text": "VO & Po | 10 | 6 | 3 | 5 | 15 | 39"
+        }
+      },
+      {
+        "id": "vo-po.na",
+        "basis": "stated",
+        "name": {
+          "en": "North America: 5 genera",
+          "ru": "Северная Америка: 5 родов"
+        },
+        "values": {
+          "genera": 5,
+          "type": "r.vo-po"
+        },
+        "class": "vo-po",
+        "quote": {
+          "block": 19,
+          "text": "VO & Po | 10 | 6 | 3 | 5 | 15 | 39"
+        }
+      },
+      {
+        "id": "vo-po.sa",
+        "basis": "stated",
+        "name": {
+          "en": "South America: 15 genera",
+          "ru": "Южная Америка: 15 родов"
+        },
+        "values": {
+          "genera": 15,
+          "type": "r.vo-po"
+        },
+        "class": "vo-po",
+        "quote": {
+          "block": 19,
+          "text": "VO & Po | 10 | 6 | 3 | 5 | 15 | 39"
+        }
+      },
+      {
+        "id": "vo-po.all",
+        "basis": "stated",
+        "name": {
+          "en": "all five areas: 39 genera",
+          "ru": "все пять ареалов: 39 родов"
+        },
+        "values": {
+          "genera": 39,
+          "type": "r.vo-po"
+        },
+        "class": "vo-po",
+        "quote": {
+          "block": 19,
+          "text": "VO & Po | 10 | 6 | 3 | 5 | 15 | 39"
+        }
+      },
+      {
+        "id": "ov-po.af",
+        "basis": "stated",
+        "name": {
+          "en": "Africa: 25 genera",
+          "ru": "Африка: 25 родов"
+        },
+        "values": {
+          "genera": 25,
+          "type": "r.ov-po"
+        },
+        "class": "ov-po",
+        "quote": {
+          "block": 24,
+          "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221"
+        }
+      },
+      {
+        "id": "ov-po.eu",
+        "basis": "stated",
+        "name": {
+          "en": "Eurasia: 45 genera",
+          "ru": "Евразия: 45 родов"
+        },
+        "values": {
+          "genera": 45,
+          "type": "r.ov-po"
+        },
+        "class": "ov-po",
+        "quote": {
+          "block": 24,
+          "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221"
+        }
+      },
+      {
+        "id": "ov-po.oc",
+        "basis": "stated",
+        "name": {
+          "en": "Oceania: 82 genera",
+          "ru": "Океания: 82 рода"
+        },
+        "values": {
+          "genera": 82,
+          "type": "r.ov-po"
+        },
+        "class": "ov-po",
+        "quote": {
+          "block": 24,
+          "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221"
+        }
+      },
+      {
+        "id": "ov-po.na",
+        "basis": "stated",
+        "name": {
+          "en": "North America: 28 genera",
+          "ru": "Северная Америка: 28 родов"
+        },
+        "values": {
+          "genera": 28,
+          "type": "r.ov-po"
+        },
+        "class": "ov-po",
+        "quote": {
+          "block": 24,
+          "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221"
+        }
+      },
+      {
+        "id": "ov-po.sa",
+        "basis": "stated",
+        "name": {
+          "en": "South America: 41 genera",
+          "ru": "Южная Америка: 41 род"
+        },
+        "values": {
+          "genera": 41,
+          "type": "r.ov-po"
+        },
+        "class": "ov-po",
+        "quote": {
+          "block": 24,
+          "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221"
+        }
+      },
+      {
+        "id": "ov-po.all",
+        "basis": "stated",
+        "name": {
+          "en": "all five areas: 221 genera",
+          "ru": "все пять ареалов: 221 род"
+        },
+        "values": {
+          "genera": 221,
+          "type": "r.ov-po"
+        },
+        "class": "ov-po",
+        "quote": {
+          "block": 24,
+          "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221"
+        }
+      },
+      {
+        "id": "ov-pr.af",
+        "basis": "stated",
+        "name": {
+          "en": "Africa: 3 genera",
+          "ru": "Африка: 3 рода"
+        },
+        "values": {
+          "genera": 3,
+          "type": "r.ov-pr"
+        },
+        "class": "ov-pr",
+        "quote": {
+          "block": 24,
+          "text": "OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+        }
+      },
+      {
+        "id": "ov-pr.eu",
+        "basis": "stated",
+        "name": {
+          "en": "Eurasia: 2 genera",
+          "ru": "Евразия: 2 рода"
+        },
+        "values": {
+          "genera": 2,
+          "type": "r.ov-pr"
+        },
+        "class": "ov-pr",
+        "quote": {
+          "block": 24,
+          "text": "OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+        }
+      },
+      {
+        "id": "ov-pr.oc",
+        "basis": "stated",
+        "name": {
+          "en": "Oceania: 5 genera",
+          "ru": "Океания: 5 родов"
+        },
+        "values": {
+          "genera": 5,
+          "type": "r.ov-pr"
+        },
+        "class": "ov-pr",
+        "quote": {
+          "block": 24,
+          "text": "OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+        }
+      },
+      {
+        "id": "ov-pr.na",
+        "basis": "stated",
+        "name": {
+          "en": "North America: 0 genera",
+          "ru": "Северная Америка: 0 родов"
+        },
+        "values": {
+          "genera": 0,
+          "type": "r.ov-pr"
+        },
+        "class": "ov-pr",
+        "quote": {
+          "block": 24,
+          "text": "OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+        }
+      },
+      {
+        "id": "ov-pr.sa",
+        "basis": "stated",
+        "name": {
+          "en": "South America: 1 genus",
+          "ru": "Южная Америка: 1 род"
+        },
+        "values": {
+          "genera": 1,
+          "type": "r.ov-pr"
+        },
+        "class": "ov-pr",
+        "quote": {
+          "block": 24,
+          "text": "OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+        }
+      },
+      {
+        "id": "ov-pr.all",
+        "basis": "stated",
+        "name": {
+          "en": "all five areas: 11 genera",
+          "ru": "все пять ареалов: 11 родов"
+        },
+        "values": {
+          "genera": 11,
+          "type": "r.ov-pr"
+        },
+        "class": "ov-pr",
+        "quote": {
+          "block": 24,
+          "text": "OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+        }
+      },
+      {
+        "id": "x.english",
+        "basis": "stated",
+        "name": {
+          "en": "English (also ago, notwithstanding)",
+          "ru": "английский (есть и послелоги)"
+        },
+        "values": {
+          "genera": {
+            "band": "count"
+          },
+          "type": "r.vo-pr"
+        },
+        "class": "vo-pr",
+        "quote": {
+          "block": 237,
+          "text": "While English is predominantly a prepositional language, it has at least two postpositions, ago and notwithstanding"
+        }
+      },
+      {
+        "id": "x.nuuki",
+        "basis": "stated",
+        "name": {
+          "en": "Nǀuuki (Tuu, South Africa)",
+          "ru": "нууки (туу, Южная Африка)"
+        },
+        "values": {
+          "genera": {
+            "band": "count"
+          },
+          "type": "r.vo-both"
+        },
+        "class": "vo-both",
+        "quote": {
+          "block": 112,
+          "text": "Nǀuuki has both prepositions and postpositions."
+        }
+      },
+      {
+        "id": "x.logba",
+        "basis": "stated",
+        "name": {
+          "en": "Logba (Kwa, Ghana)",
+          "ru": "логба (ква, Гана)"
+        },
+        "values": {
+          "genera": {
+            "band": "count"
+          },
+          "type": "r.vo-both"
+        },
+        "class": "vo-both",
+        "quote": {
+          "block": 144,
+          "text": "Also like Nǀuuki, Logba has both prepositions and postpositions."
+        }
+      },
+      {
+        "id": "x.kayah",
+        "basis": "stated",
+        "name": {
+          "en": "Eastern Kayah Li (Myanmar, Thailand)",
+          "ru": "восточный кая (Мьянма, Таиланд)"
+        },
+        "values": {
+          "genera": {
+            "band": "count"
+          },
+          "type": "r.vo-both"
+        },
+        "class": "vo-both",
+        "quote": {
+          "block": 166,
+          "text": "The third SVO & GenN language with both prepositions and postpositions is Eastern Kayah Li"
+        }
+      },
+      {
+        "id": "x.iraqw",
+        "basis": "stated",
+        "name": {
+          "en": "Iraqw (meanings reversed)",
+          "ru": "ираку (значения обратные)"
+        },
+        "values": {
+          "genera": {
+            "band": "count"
+          },
+          "type": "r.ov-both"
+        },
+        "class": "ov-both",
+        "quote": {
+          "block": 201,
+          "text": "An example is Iraqw."
+        }
+      },
+      {
+        "id": "x.kanuri",
+        "basis": "stated",
+        "name": {
+          "en": "Kanuri",
+          "ru": "канури"
+        },
+        "values": {
+          "genera": {
+            "band": "count"
+          },
+          "type": "r.ov-both"
+        },
+        "class": "ov-both",
+        "quote": {
+          "block": 217,
+          "text": "A second instance of an OV & NGen language with both prepositions and postpositions is Kanuri."
+        }
+      }
+    ],
+    "boundaries": [],
+    "mistakes": []
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "provenance": "INFERENCE",
+      "show": [],
+      "card": {
+        "title": {
+          "en": "Coincidence, or a pattern?",
+          "ru": "Совпадение или закономерность?"
+        },
+        "body": {
+          "en": "In English the object follows the verb and prepositions such as including precede their noun phrase. Guess: do most languages pair the two orders alike?",
+          "ru": "В английском дополнение идёт после глагола, а предлоги стоят перед именной группой. Угадайте: так ли сочетает эти порядки большинство языков?"
+        }
+      },
+      "quotes": [
+        {
+          "block": 26,
+          "text": "Two examples of this process of grammaticalization in English are the prepositions including and concerning"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "show": [
+        "ov-po",
+        "ov-po.af",
+        "ov-po.eu",
+        "ov-po.oc",
+        "ov-po.na",
+        "ov-po.sa"
+      ],
+      "card": {
+        "title": {
+          "en": "OV languages, area by area",
+          "ru": "Дополнение до глагола"
+        },
+        "body": {
+          "en": "The chapter counts genera, not single languages, in five areas. OV languages with postpositions: 25, 45, 82, 28 and 41 genera. The strip ends at their total.",
+          "ru": "Глава считает роды, а не отдельные языки, в пяти ареалах. Языки OV с послелогами: 25, 45, 82, 28 и 41 род. Полоса кончается на их сумме."
+        }
+      },
+      "quotes": [
+        {
+          "block": 16,
+          "text": "The numbers in Table 1 denote numbers of genera containing languages of the given sort, divided into five large continental areas"
+        },
+        {
+          "block": 24,
+          "text": "OV & Po [25] | [45] | [82] | [28] | [41]"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "show": [
+        "ov-po.all",
+        "ov-pr",
+        "ov-pr.af",
+        "ov-pr.eu",
+        "ov-pr.oc",
+        "ov-pr.na",
+        "ov-pr.sa",
+        "ov-pr.all"
+      ],
+      "card": {
+        "title": {
+          "en": "OV with prepositions: rare",
+          "ru": "С предлогами — редкость"
+        },
+        "body": {
+          "en": "All five areas together give 221 genera with postpositions. Only 11 genera have OV languages with prepositions, and North America has none.",
+          "ru": "Вместе пять ареалов дают 221 род с послелогами. Языки OV с предлогами есть лишь в 11 родах, а в Северной Америке их нет вовсе."
+        }
+      },
+      "quotes": [
+        {
+          "block": 24,
+          "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221 OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+        },
+        {
+          "block": 21,
+          "text": "Table 2 shows only 11 genera containing OV & Pr languages"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "show": [
+        "vo-pr",
+        "vo-pr.af",
+        "vo-pr.eu",
+        "vo-pr.oc",
+        "vo-pr.na",
+        "vo-pr.sa",
+        "vo-pr.all"
+      ],
+      "card": {
+        "title": {
+          "en": "Prepositions with VO order",
+          "ru": "Глагол до дополнения"
+        },
+        "body": {
+          "en": "VO languages lean the other way: prepositions outnumber postpositions by a wide margin in four of the five areas, 152 genera in all.",
+          "ru": "У языков VO всё наоборот: предлоги с большим перевесом опережают послелоги в четырёх ареалах из пяти, всего 152 рода."
+        }
+      },
+      "quotes": [
+        {
+          "block": 20,
+          "text": "Table 1 shows that prepositions outnumber postpositions in VO languages by a wide margin in four of the five areas"
+        },
+        {
+          "block": 20,
+          "text": "Overall, VO & Pr outnumbers VO & Po by 152 to 39 genera."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "show": [
+        "vo-po",
+        "vo-po.af",
+        "vo-po.eu",
+        "vo-po.oc",
+        "vo-po.na",
+        "vo-po.sa",
+        "vo-po.all"
+      ],
+      "card": {
+        "title": {
+          "en": "Weaker than for OV",
+          "ru": "Вторая связь слабее"
+        },
+        "body": {
+          "en": "VO & Po occurs in 39 genera, OV & Pr in only 11: the preference is weaker for VO. In South America VO splits evenly, 15 and 15.",
+          "ru": "VO с послелогами есть в 39 родах, OV с предлогами лишь в 11: у VO предпочтение слабее. В Южной Америке у VO поровну, 15 и 15."
+        }
+      },
+      "quotes": [
+        {
+          "block": 19,
+          "text": "VO & Po | 10 | 6 | 3 | 5 | 15 | 39 VO & Pr [37] | [25] | [48] | [27] | 15 | 152"
+        },
+        {
+          "block": 21,
+          "text": "Table 2 shows a stronger preference for postpositions in OV languages than the preference for prepositions in VO languages shown in Table 1, in that Table 2 shows only 11 genera containing OV & Pr languages while Table 1 shows 39 genera containing VO & Po languages"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "provenance": "INFERENCE",
+      "show": [
+        "x.english"
+      ],
+      "card": {
+        "title": {
+          "en": "English: mostly prepositions",
+          "ru": "Английский: в основном предлоги"
+        },
+        "body": {
+          "en": "English is predominantly prepositional, yet it has postpositions: ago and notwithstanding. A language need not keep to one kind.",
+          "ru": "Английский в основном предложный, но в нём есть и послелоги, например ago («назад»). Язык не обязан держаться одного типа."
+        }
+      },
+      "quotes": [
+        {
+          "block": 237,
+          "text": "While English is predominantly a prepositional language, it has at least two postpositions, ago and notwithstanding"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "show": [
+        "vo-both",
+        "x.nuuki",
+        "x.logba",
+        "x.kayah"
+      ],
+      "card": {
+        "title": {
+          "en": "Both kinds, as predicted",
+          "ru": "Оба типа, как предсказано"
+        },
+        "body": {
+          "en": "If an SVO & GenN language gets adpositions both from verbs and from genitive head nouns, the theory predicts prepositions and postpositions. Nǀuuki and Logba have both.",
+          "ru": "Если язык SVO с генитивом перед именем берёт адпозиции и из глаголов, и из вершинных имён генитива, теория предсказывает оба типа. У нууки и логба есть оба."
+        }
+      },
+      "quotes": [
+        {
+          "block": 96,
+          "text": "the language should have both prepositions and postpositions, those arising from verbs being prepositions and those arising from nouns being postpositions"
+        },
+        {
+          "block": 112,
+          "text": "Nǀuuki has both prepositions and postpositions."
+        },
+        {
+          "block": 144,
+          "text": "Also like Nǀuuki, Logba has both prepositions and postpositions."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "show": [
+        "ov-both",
+        "x.iraqw",
+        "x.kanuri"
+      ],
+      "card": {
+        "title": {
+          "en": "The reverse in Iraqw",
+          "ru": "Обратный случай: ираку"
+        },
+        "body": {
+          "en": "OV & NGen languages can have both kinds too, with the meanings reversed: apart from three, Iraqw's prepositions denote specific locations. Kanuri is a second instance.",
+          "ru": "У языков OV с генитивом после имени тоже бывают оба типа, но со значениями наоборот: в ираку предлоги, кроме трёх, обозначают конкретные места. Канури — второй пример."
+        }
+      },
+      "quotes": [
+        {
+          "block": 201,
+          "text": "there are also languages of the opposite sort, OV languages with NGen order and both prepositions and postpositions"
+        },
+        {
+          "block": 213,
+          "text": "Setting aside momentarily the first three prepositions in Table 17, the semantics associated with the prepositions and postpositions in Iraqw is the reverse of what we found in (10) to (18) for SVO & GenN languages. Namely, in Table 17, it is the prepositions which denote specific locations"
+        },
+        {
+          "block": 217,
+          "text": "A second instance of an OV & NGen language with both prepositions and postpositions is Kanuri."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "provenance": "INFERENCE",
+      "show": [
+        "count"
+      ],
+      "card": {
+        "title": {
+          "en": "Part of the story",
+          "ru": "Лишь часть объяснения"
+        },
+        "body": {
+          "en": "Verb order predicts adposition order: 221 to 11 genera for OV, 152 to 39 for VO. Grammaticalization explains part of it, not every correlation.",
+          "ru": "Порядок глагола предсказывает порядок адпозиций: 221 против 11 родов у OV, 152 против 39 у VO. Грамматикализация объясняет часть, но не каждую корреляцию."
+        }
+      },
+      "quotes": [
+        {
+          "block": 24,
+          "text": "OV & Po [25] | [45] | [82] | [28] | [41] | 221 OV & Pr | 3 | 2 | 5 | 0 | 1 | 11"
+        },
+        {
+          "block": 20,
+          "text": "Overall, VO & Pr outnumbers VO & Po by 152 to 39 genera."
+        },
+        {
+          "block": 246,
+          "text": "grammaticalization explains, at least partly, the correlation between the order of verb and object and order of adposition and noun phrase"
+        },
+        {
+          "block": 347,
+          "text": "while grammaticalization plays a role in explaining some correlations, a pure grammaticalization approach fails as well"
+        }
+      ]
+    }
+  ]
+}

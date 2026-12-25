@@ -1,0 +1,75 @@
+{
+  "format": "mu-scene/1",
+  "id": "leaf-to-sugar",
+  "kind": "scene",
+  "title": "Leaf to sugar: the same atoms, regrouped by light",
+  "epistemic": {
+    "represents": "A chloroplast taking in carbon dioxide and water and, while lit, giving out glucose and oxygen.",
+    "question": "Where do the atoms of a sugar molecule come from?",
+    "assumptions": ["The overall equation 6 CO2 + 6 H2O -> C6H12O6 + 6 O2 stands for the whole process.", "Nothing reacts in the dark."],
+    "simplifications": ["The many steps of the light reactions and the Calvin cycle are shown as one regrouping.", "Eighteen molecules of each reactant stand for an uncountable number.", "Molecules are drawn thousands of times too large inside the chloroplast, and the chloroplast, cut open, too large beside the leaf."],
+    "behaviour": "deterministic",
+    "establishes": ["Every carbon, hydrogen and oxygen atom that goes in comes out again.", "One glucose needs six carbon dioxide and six water."],
+    "cannot": ["Show which oxygen atoms end up in which product, or how fast a real leaf works."],
+    "check": {
+      "kind": "check",
+      "prompt": "Eighteen carbon dioxide molecules go in. How many glucose molecules can form?",
+      "options": [
+        { "text": "3", "why": "Each glucose holds six carbon atoms, and each carbon dioxide brings one.", "value": 3 },
+        { "text": "18", "why": "That would need 108 carbon atoms; only 18 came in.", "value": 18 },
+        { "text": "6", "why": "Six is the number of carbon dioxide molecules per glucose, not the number of glucose.", "value": 6 }
+      ],
+      "answer": 0,
+      "confidence": true,
+      "computed": { "expr": "possible" }
+    }
+  },
+  "place": { "env": "micro" },
+  "actors": [
+    { "id": "chloro", "name": "Chloroplast, cut open", "prop": "organelle", "p": { "variant": "thylakoid", "tone": "e", "size": 1.7 }, "at": "centre", "role": "agent" },
+    { "id": "leaf", "name": "Leaf", "prop": "leaf", "p": { "variant": "broad", "size": 1.1, "tone": "e" }, "at": "left", "role": "store" },
+    { "id": "sun", "name": "Sunlight", "prop": "sun", "p": { "variant": "rays", "tone": "c", "size": 1.1 }, "at": "back", "role": "agent" },
+    { "id": "co2", "name": "Carbon dioxide", "prop": "molecule", "p": { "variant": "co2", "count": 18, "size": 0.6, "tone": "d" }, "at": "in:chloro", "role": "subject" },
+    { "id": "water", "name": "Water", "prop": "molecule", "p": { "variant": "water", "count": 18, "size": 0.6, "tone": "b" }, "at": "in:chloro", "role": "subject" },
+    { "id": "sugar", "name": "Glucose", "prop": "molecule", "p": { "variant": "glucose", "count": 3, "size": 0.6, "tone": "c" }, "at": "in:chloro", "role": "subject" },
+    { "id": "oxygen", "name": "Oxygen", "prop": "molecule", "p": { "variant": "oxygen", "count": 18, "size": 0.6, "tone": "a" }, "at": "in:chloro", "role": "subject" }
+  ],
+  "quantities": [
+    { "id": "co2.n", "label": "Carbon dioxide", "unit": "molecules", "show": { "on": "co2", "as": "count" }, "source": "illustrative" },
+    { "id": "water.n", "label": "Water", "unit": "molecules", "show": { "on": "water", "as": "count" }, "source": "illustrative" },
+    { "id": "sugar.n", "label": "Glucose", "unit": "molecules", "show": { "on": "sugar", "as": "count" }, "source": "illustrative" },
+    { "id": "oxygen.n", "label": "Oxygen", "unit": "molecules", "show": { "on": "oxygen", "as": "count" }, "source": "illustrative" },
+    { "id": "carbon", "label": "Carbon atoms, all told", "unit": "atoms", "expr": "atoms.C", "show": { "on": "chloro", "as": "tag" }, "source": "illustrative" },
+    { "id": "hydrogen", "label": "Hydrogen atoms, all told", "unit": "atoms", "expr": "atoms.H", "show": { "on": "chloro", "as": "tag" }, "source": "illustrative" },
+    { "id": "oxygens", "label": "Oxygen atoms, all told", "unit": "atoms", "expr": "atoms.O", "show": { "on": "chloro", "as": "tag" }, "source": "illustrative" },
+    { "id": "lit", "label": "Light", "unit": "%", "expr": "light * 100", "show": { "on": "sun", "as": "glow", "span": [0, 100] }, "source": "illustrative" }
+  ],
+  "rule": {
+    "kernel": "reaction",
+    "wire": { "reactants": ["co2", "water"], "products": ["sugar", "oxygen"], "catalyst": "chloro" },
+    "net": {
+      "species": { "co2": "CO2", "water": "H2O", "sugar": "C6H12O6", "oxygen": "O2" },
+      "equation": { "in": { "co2": 6, "water": 6 }, "out": { "sugar": 1, "oxygen": 6 } }
+    },
+    "params": { "co2.n": 18, "water.n": 18, "rate": "0.4 * light" },
+    "vars": {
+      "light": { "type": "real", "min": 0, "max": 1, "init": 0, "unit": "", "source": "illustrative", "label": "Light" }
+    }
+  },
+  "steps": [
+    { "for": "s1", "do": [{ "verb": "add", "who": ["chloro", "leaf"], "order": "bottom-up" }],
+      "shot": "establish", "callout": { "on": "chloro", "text": "A chloroplast in a leaf" } },
+    { "for": "s2", "do": [{ "verb": "add", "who": ["co2", "water"], "order": "near-far" }],
+      "shot": "medium", "on": ["co2", "water"], "callout": { "on": "co2", "text": "Carbon dioxide and water arrive" } },
+    { "for": "s3", "do": [{ "verb": "add", "who": "sun" }, { "verb": "set", "who": "sun", "set": { "light": 1 } }, { "verb": "emit", "who": "sun", "fx": "dashes", "to": "chloro" }],
+      "shot": "two", "on": ["sun", "chloro"], "callout": { "on": "sun", "text": "Light switches it on" } },
+    { "for": "s4", "do": [{ "verb": "from", "who": ["sugar", "oxygen"], "from": "chloro" }, { "verb": "run", "who": "chloro" }],
+      "shot": "wide", "run": { "until": "step", "for": 8 }, "callout": { "on": "sugar", "text": "One glucose, six oxygen" } },
+    { "for": "s5", "do": [{ "verb": "open", "who": "chloro" }, { "verb": "run", "who": ["co2", "water"] }],
+      "shot": "cutaway", "on": "chloro", "cut": "chloro", "run": { "until": "done", "for": 14 }, "callout": { "on": "chloro", "text": "Atoms regroup, none lost" } },
+    { "for": "s6", "do": [{ "verb": "point", "who": ["sugar", "oxygen"] }],
+      "shot": "orbit", "on": ["sugar", "oxygen"], "callout": { "on": "sugar", "text": "Same atoms, new molecules" } },
+    { "for": "s7", "do": [{ "verb": "point", "who": "sun" }],
+      "shot": "handover", "callout": { "on": "sun", "text": "Dim the light, start again" } }
+  ]
+}

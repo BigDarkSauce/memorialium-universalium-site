@@ -1,0 +1,30 @@
+[
+ {
+  "unit": "c1.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u2",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u3",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u4",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ }
+]

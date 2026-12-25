@@ -1,0 +1,172 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u10",
+ "authored": "hand",
+ "languages": ["en", "ru"],
+ "source": {
+  "name": "Wikipedia: Emergence; Wikipedia: Level of analysis; Wikipedia: Reductionism; Wikipedia: Holism; Wikipedia: Physical symbol system; Wikipedia: Chinese room",
+  "hash": "2cd267f7e1021fa5",
+  "unit": "Gödel, Escher, Bach course, lesson 10: levels, minds and symbols. Pages: 1 Emergence (revision 1391741742), 2 Level of analysis (revision 1371496155), 3 Reductionism (revision 1388663125), 4 Holism (revision 1371765634), 5 Physical symbol system (revision 1391132936), 6 Chinese room (revision 1392418188)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Emergence&oldid=1391741742",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u10.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Emergence\" (revision 1391741742), \"Level of analysis\" (revision 1371496155), \"Reductionism\" (revision 1388663125), \"Holism\" (revision 1371765634), \"Physical symbol system\" (revision 1391132936) and \"Chinese room\" (revision 1392418188), CC BY-SA 4.0. The dialogues, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Emergence» (правка 1391741742), «Level of analysis» (правка 1371496155), «Reductionism» (правка 1388663125), «Holism» (правка 1371765634), «Physical symbol system» (правка 1391132936) и «Chinese room» (правка 1392418188), лицензия CC BY-SA 4.0. Диалоги, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": { "id": "C1" },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "Each square here looks only at itself and its two neighbours. Not one of them has heard of triangles.", "ru": "Каждая клетка здесь смотрит только на себя и двух соседей. Ни одна не слыхала о треугольниках." } },
+     { "who": "ground", "say": { "en": "Yet step back and there are triangles everywhere, small ones inside big ones, in perfect order.", "ru": "А отойди подальше — всюду треугольники, малые внутри больших, в безупречном порядке." } },
+     { "who": "figure", "say": { "en": "Then where does a triangle live, if no square holds it?", "ru": "Где же живёт треугольник, если ни одна клетка его не хранит?" } },
+     { "who": "ground", "say": { "en": "In the whole. Describe it one level up, and a law appears that no cell ever mentions.", "ru": "В целом. Опиши его уровнем выше — и появится закон, о котором ни одна клетка не знает." } }
+    ]
+   },
+   {
+    "id": "grid", "kind": "automaton", "label": { "en": "One live cell, one rule, sixteen rows", "ru": "Одна живая клетка, одно правило" },
+    "rule": 90, "width": 31, "start": [15], "steps": 15,
+    "ladder": [
+     { "id": "cells", "height": 1, "say": { "en": "cells", "ru": "клетки" } },
+     { "id": "patterns", "height": 4, "say": { "en": "patterns", "ru": "узоры" } },
+     { "id": "symbols", "height": 16, "say": { "en": "symbols", "ru": "символы" } }
+    ]
+   },
+   {
+    "id": "talk2", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "If a pattern of cells can carry a law, can a pattern of symbols carry a thought?", "ru": "Если узор из клеток может нести закон, может ли узор из символов нести мысль?" } },
+     { "who": "ground", "say": { "en": "Some say symbols moved by rules are all a mind needs. Others say the mover understands nothing.", "ru": "Одни говорят: уму нужны лишь символы, движимые правилами. Другие: тот, кто их двигает, ничего не понимает." } },
+     { "who": "figure", "say": { "en": "Like me at the start, with one M, one I and four rules, making strings and never asking what they meant?", "ru": "Как я в самом начале: одно M, одно I и четыре правила — строки шли, а что они значат, я не спрашивала?" } },
+     { "who": "ground", "say": { "en": "Until you stepped outside the game. That step, from rules to meaning, is where we began.", "ru": "Пока ты не вышла из игры. Этот шаг, от правил к смыслу, и был нашим началом." } }
+    ]
+   },
+   {
+    "id": "coda", "kind": "dialogue", "label": { "en": "Figure and Ground, once more", "ru": "Фигура и Фон, ещё раз" },
+    "lines": [
+     { "who": "figure", "say": { "en": "So we end where we started: a game of symbols, and someone looking at it.", "ru": "Значит, мы кончаем там же, где начали: игра символов и тот, кто на неё смотрит." } },
+     { "who": "ground", "say": { "en": "And someone looking at the looking. Go back to MI, and play it again with new eyes.", "ru": "И тот, кто смотрит на смотрящего. Вернись к MI и сыграй снова — новыми глазами." } }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   { "id": "c.emerge", "type": "claim", "name": "emergence: properties the parts do not have on their own", "provenance": "SOURCE", "quote": "In philosophy, systems theory, science, and art, emergence occurs when a complex entity has properties or behaviors that its components do not have on their own, and emerge only when they interact in a wider whole.", "anchor": { "page": 1 } },
+   { "id": "c.prop", "type": "claim", "name": "an emergent property belongs to no component, yet to the whole", "provenance": "SOURCE", "quote": "An emergent property of a system, in this context, is one that is not a property of any component of that system, but is still a feature of the system as a whole.", "anchor": { "page": 1 } },
+   { "id": "c.levels", "type": "claim", "name": "emergence is central to theories of levels", "provenance": "SOURCE", "quote": "Emergence plays a central role in theories of integrative levels and of complex systems.", "anchor": { "page": 1 } },
+   { "id": "c.marr", "type": "claim", "name": "an information processor is understood at several levels, not one", "provenance": "SOURCE", "quote": "According to David Marr, information processing systems must be understood at three distinct yet complementary levels of analysis – an analysis at one level alone is not sufficient.", "anchor": { "page": 2 } },
+   { "id": "c.reduce", "type": "claim", "name": "reductionism: higher levels reducible to lower ones", "provenance": "SOURCE", "quote": "The idea of reductionism can be expressed by \"levels\" of explanation, with higher levels reducible if need be to lower levels.", "anchor": { "page": 3 } },
+   { "id": "c.holism", "type": "claim", "name": "holism: wholes have properties apart from their parts", "provenance": "SOURCE", "quote": "Holism is the interdisciplinary idea that systems possess properties as wholes apart from the properties of their component parts.", "anchor": { "page": 4 } },
+   { "id": "c.formal", "type": "claim", "name": "a physical symbol system is a formal system of patterns and processes", "provenance": "SOURCE", "quote": "A physical symbol system (also called a formal system) takes physical patterns (symbols), combining them into structures (expressions) and manipulating them (using processes) to produce new expressions.", "anchor": { "page": 5 } },
+   { "id": "c.pss", "type": "claim", "name": "the hypothesis: a symbol system is necessary and sufficient for intelligence", "provenance": "SOURCE", "quote": "A physical symbol system has the necessary and sufficient means for general intelligent action.", "anchor": { "page": 5 } },
+   { "id": "c.implies", "type": "claim", "name": "so thinking is symbol manipulation, and machines can be intelligent", "provenance": "SOURCE", "quote": "This claim implies both that human thinking is a kind of symbol manipulation (because a symbol system is necessary for intelligence) and that machines can be intelligent (because a symbol system is sufficient for intelligence).", "anchor": { "page": 5 } },
+   { "id": "c.room", "type": "claim", "name": "the Chinese room: running a program is not having a mind", "provenance": "SOURCE", "quote": "The Chinese room argument holds that a computer executing a program cannot have a mind, understanding, or consciousness, regardless of how intelligently or human-like the program may make the computer behave.", "anchor": { "page": 6 } },
+   { "id": "c.follows", "type": "claim", "name": "following a program step by step only appears to understand", "provenance": "SOURCE", "quote": "Each simply follows a program, step-by-step, producing behavior that makes them appear to understand.", "anchor": { "page": 6 } }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [{ "id": "q1", "answerNode": "n6" }, { "id": "q2", "answerNode": "m6" }],
+  "nodes": [
+   { "id": "n1", "question": "q1", "kind": "pose", "type": "concept", "claim": "c.emerge", "needs": [], "shows": { "plate": "talk" } },
+   { "id": "n2", "question": "q1", "kind": "whole", "type": "mechanism", "claim": "c.prop", "needs": ["n1"], "shows": { "plate": "grid", "step": 3 } },
+   { "id": "n3", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.prop", "needs": ["n2"], "shows": { "plate": "grid", "step": 15 },
+     "act": { "type": "derive", "form": "value", "plate": "grid", "ask": { "what": "live", "row": 11 } } },
+   { "id": "n4", "question": "q1", "kind": "reveal", "type": "outcome", "claim": "c.emerge", "also": ["c.levels"], "needs": ["n3"], "shows": { "plate": "grid", "step": 15, "marks": ["patterns"] } },
+   { "id": "n5", "question": "q1", "kind": "predict", "type": "concept", "claim": "c.levels", "needs": ["n4"], "shows": { "plate": "grid", "step": 15 },
+     "act": { "type": "transfer", "form": "pick", "plate": "grid", "ask": { "what": "level-of", "live": 9 }, "options": ["cells", "patterns", "symbols"], "choices": ["cells", "patterns", "symbols"],
+       "values": { "cells": "cells", "patterns": "patterns", "symbols": "symbols" },
+       "labels": { "cells": { "en": "cells", "ru": "клетки" }, "patterns": { "en": "patterns", "ru": "узоры" }, "symbols": { "en": "symbols", "ru": "символы" } } } },
+   { "id": "n6", "question": "q1", "kind": "recap", "type": "principle", "claim": "c.marr", "needs": ["n5"], "shows": { "plate": "grid", "step": 15, "marks": ["patterns", "symbols"] } },
+   { "id": "m1", "question": "q2", "kind": "pose", "type": "concept", "claim": "c.pss", "needs": [], "shows": { "plate": "talk2" } },
+   { "id": "m2", "question": "q2", "kind": "contrast", "type": "alternative", "claim": "c.holism", "also": ["c.reduce"], "needs": ["m1"], "shows": { "plate": "grid", "step": 15, "marks": ["symbols"] } },
+   { "id": "m3", "question": "q2", "kind": "rebuild", "type": "mechanism", "claim": "c.reduce", "needs": ["m2"], "shows": { "plate": "grid", "step": 15 },
+     "act": { "type": "rebuild", "form": "order", "plate": "grid", "ask": { "what": "levels" }, "items": ["cells", "patterns", "symbols"],
+       "values": { "cells": "cells", "patterns": "patterns", "symbols": "symbols" },
+       "labels": { "cells": { "en": "cells", "ru": "клетки" }, "patterns": { "en": "patterns", "ru": "узоры" }, "symbols": { "en": "symbols", "ru": "символы" } } } },
+   { "id": "m4", "question": "q2", "kind": "name", "type": "assumption", "claim": "c.implies", "also": ["c.pss"], "needs": ["m3"], "shows": { "plate": "grid", "step": 7 } },
+   { "id": "m5", "question": "q2", "kind": "contrast", "type": "alternative", "claim": "c.room", "also": ["c.follows"], "needs": ["m4"], "shows": { "plate": "grid", "step": 15, "marks": ["cells"] } },
+   { "id": "m6", "question": "q2", "kind": "recap", "type": "principle", "claim": "c.formal", "needs": ["m5"], "shows": { "plate": "coda" } }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Levels, minds and symbols",
+   "q1.label": "A law no cell knows",
+   "q1.hook": "Where does the triangle live?",
+   "q1.hookBody": "Each cell obeys one tiny local rule. Step back, and the grid shows a pattern with laws of its own.",
+   "q2.label": "Which level does the thinking?",
+   "q2.hook": "Is moving symbols thinking?",
+   "q2.hookBody": "If patterns of cells carry laws, do patterns of symbols carry thoughts? Two answers, and a road back to the first lesson.",
+   "n1.title": "Squares and triangles",
+   "n1.body": "Figure sees cells that know only their neighbours. Ground sees triangles. Emergence: the whole has properties its parts do not have on their own.",
+   "n2.title": "One rule, three cells",
+   "n2.body": "Rule 90: a cell is alive in the next row when exactly one of its two neighbours is alive now. Row 0 has a single live cell.",
+   "n3.title": "Count a row",
+   "n3.body": "Apply the rule row after row, down to the row the plate has left blank. Count its live cells.",
+   "n3.ask": "Live cells in row 11",
+   "n4.title": "Triangles everywhere",
+   "n4.body": "The first 4 rows make a small triangle of 9 live cells. It turns up whole 9 times in 16 rows, although no cell's rule mentions it.",
+   "n5.title": "Which level is this?",
+   "n5.body": "A shape of 9 live cells that recurs across the grid. On the ladder of levels, which rung describes it?",
+   "n6.title": "Many levels, one grid",
+   "n6.body": "Cells, patterns, the whole figure: one grid, described at three levels. Each level tells something the others cannot tell alone.",
+   "m1.title": "Symbols that think?",
+   "m1.body": "Newell and Simon's hypothesis: a physical symbol system has the necessary and sufficient means for general intelligent action.",
+   "m2.title": "Parts or whole?",
+   "m2.body": "Reductionism explains each level by the one below. Holism answers that a whole has properties apart from those of its parts.",
+   "m3.title": "Climb the ladder",
+   "m3.body": "Put the three levels of the grid in order, from the lowest to the highest, by how many live cells each unit holds.",
+   "m4.title": "Thinking as symbols",
+   "m4.body": "If the hypothesis holds, human thinking is a kind of symbol manipulation, and a machine that moves symbols well can be intelligent.",
+   "m5.title": "The room that only follows",
+   "m5.body": "Searle's Chinese room: a person who follows a program step by step can appear to understand while understanding nothing.",
+   "m6.title": "Back to the beginning",
+   "m6.body": "A symbol system is a formal system: patterns combined and rewritten by rules. That is where this course began, with MI and four rules."
+  },
+  "ru": {
+   "title": "Уровни, разум и символы",
+   "q1.label": "Закон, неизвестный клеткам",
+   "q1.hook": "Где живёт треугольник?",
+   "q1.hookBody": "Каждая клетка подчиняется одному крошечному местному правилу. Отойдите — и сетка покажет узор со своими собственными законами.",
+   "q2.label": "Какой уровень думает?",
+   "q2.hook": "Двигать символы — это думать?",
+   "q2.hookBody": "Если узоры клеток несут законы, несут ли узоры символов мысли? Два ответа — и дорога назад, к первому уроку.",
+   "n1.title": "Клетки и треугольники",
+   "n1.body": "Фигура видит клетки, знающие лишь соседей. Фон видит треугольники. Эмерджентность: у целого есть свойства, которых нет у частей по отдельности.",
+   "n2.title": "Одно правило, три клетки",
+   "n2.body": "Правило 90: клетка жива в следующей строке, если жив ровно один из двух её соседей. В строке 0 одна живая клетка.",
+   "n3.title": "Сосчитайте строку",
+   "n3.body": "Применяйте правило строка за строкой до той, что на листе оставлена пустой. Сосчитайте в ней живые клетки.",
+   "n3.ask": "Живых клеток в строке 11",
+   "n4.title": "Всюду треугольники",
+   "n4.body": "Первые 4 строки образуют малый треугольник из 9 живых клеток. Он целиком встречается 9 раз в 16 строках, хотя правило клетки о нём молчит.",
+   "n5.title": "Какой это уровень?",
+   "n5.body": "Фигура из 9 живых клеток, что повторяется по всей сетке. Какая ступень лестницы уровней её описывает?",
+   "n6.title": "Много уровней, одна сетка",
+   "n6.body": "Клетки, узоры, вся фигура: одна сетка, описанная на трёх уровнях. Каждый уровень говорит то, чего другие в одиночку не скажут.",
+   "m1.title": "Символы, которые думают?",
+   "m1.body": "Гипотеза Ньюэлла и Саймона: физическая символьная система обладает необходимыми и достаточными средствами для общего разумного действия.",
+   "m2.title": "Части или целое?",
+   "m2.body": "Редукционизм объясняет каждый уровень через нижний. Холизм отвечает: у целого есть свойства помимо свойств его частей.",
+   "m3.title": "Поднимитесь по лестнице",
+   "m3.body": "Расставьте три уровня сетки от низшего к высшему — по тому, сколько живых клеток содержит единица каждого.",
+   "m4.title": "Мышление как символы",
+   "m4.body": "Если гипотеза верна, мышление человека — это работа с символами, а машина, умело двигающая символы, может быть разумной.",
+   "m5.title": "Комната, что лишь следует",
+   "m5.body": "Китайская комната Сёрла: человек, шаг за шагом исполняющий программу, может казаться понимающим, ничего не понимая.",
+   "m6.title": "Назад к началу",
+   "m6.body": "Символьная система — это формальная система: узоры, соединяемые и переписываемые по правилам. С этого курс и начался — с MI и четырёх правил."
+  }
+ }
+}

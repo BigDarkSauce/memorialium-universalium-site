@@ -1,0 +1,12 @@
+{
+  "id": "s7-a10-cdc-mosquito",
+  "kind": "pdf",
+  "url": "https://www.cdc.gov/mosquitoes/pdfs/anopheleslifecycle-eng.pdf",
+  "title": "Mosquito Life Cycle: Anopheles species mosquitoes (CDC fact sheet CS 341482, 08/18/23)",
+  "publisher": "Centers for Disease Control and Prevention (CDC)",
+  "licence": "A work of a US federal agency, in the public domain in the US; the fact sheet's own text states no licence or copyright notice",
+  "bytes": 937612,
+  "sha256": "62811c2bf759bb28d480e9100eac2cb2b56e918a459409fd13fc1295ffbf6bfd",
+  "fetched": "2026-11-16",
+  "note": "Read only, never executed: parsed by the project's own loader (tools/source-snapshot.mjs) into examples/slices/s7-a10-mosquito.source.json. Two other CDC copies (stacks.cdc.gov, the Aedes fact sheet) refused the automated download; no attempt was made to get round that."
+}

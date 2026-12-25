@@ -1,0 +1,187 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u9",
+ "authored": "hand",
+ "languages": ["en", "ru"],
+ "source": {
+  "name": "Wikipedia: Halting problem; Wikipedia: Church–Turing thesis",
+  "hash": "bc66cb46f0c9efd6",
+  "unit": "Gödel, Escher, Bach course, lesson 9: Church, Turing and halting. Pages: 1 Halting problem (revision 1389404702), 2 Church–Turing thesis (revision 1388533725)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Halting_problem&oldid=1389404702",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u9.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Halting problem\" (revision 1389404702) and \"Church–Turing thesis\" (revision 1388533725), CC BY-SA 4.0. The dialogues, the machines, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Halting problem» (правка 1389404702) и «Church–Turing thesis» (правка 1388533725), лицензия CC BY-SA 4.0. Диалоги, машины, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": { "id": "C1" },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "Whatever I can work out with pencil and paper, step by step, a machine could work out too. True?", "ru": "Всё, что я могу вычислить карандашом на бумаге шаг за шагом, могла бы вычислить и машина. Верно?" } },
+     { "who": "ground", "say": { "en": "Give it a tape of squares, a head that reads one square, and a short table of rules. Nothing more.", "ru": "Дай ей ленту из клеток, головку, читающую одну клетку, и короткую таблицу правил. Больше ничего." } },
+     { "who": "figure", "say": { "en": "And you claim nothing cleverer is ever needed, for any task done by rule?", "ru": "И ты утверждаешь, что для любой работы по правилам ничего хитрее не нужно?" } },
+     { "who": "ground", "say": { "en": "Claim, yes. It is a thesis, not a theorem: nobody can prove it, and nobody has broken it.", "ru": "Утверждаю. Это тезис, а не теорема: доказать его нельзя, и опровергнуть пока никому не удалось." } }
+    ]
+   },
+   {
+    "id": "two", "kind": "machine", "label": { "en": "A machine with states A and B", "ru": "Машина с состояниями A и B" },
+    "machine": { "start": "A", "halt": "H", "rules": [["A", 0, 1, "R", "B"], ["A", 1, 1, "L", "B"], ["B", 0, 1, "L", "A"], ["B", 1, 1, "R", "H"]] }
+   },
+   {
+    "id": "three", "kind": "machine", "label": { "en": "A machine with states A, B and C", "ru": "Машина с состояниями A, B и C" },
+    "machine": { "start": "A", "halt": "H", "rules": [["A", 0, 1, "R", "B"], ["A", 1, 1, "R", "H"], ["B", 0, 0, "R", "C"], ["B", 1, 1, "R", "B"], ["C", 0, 1, "L", "C"], ["C", 1, 1, "L", "A"]] }
+   },
+   {
+    "id": "talk2", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "Then build me a machine that reads any program and tells me whether it will ever stop.", "ru": "Тогда построй мне машину, которая читает любую программу и говорит, остановится ли та когда-нибудь." } },
+     { "who": "ground", "say": { "en": "Suppose I had one. I would build a contrary machine that asks it about itself, then does the opposite.", "ru": "Допустим, она у меня есть. Я построю машину-упрямицу: спросит о себе и сделает наоборот." } },
+     { "who": "figure", "say": { "en": "If the answer is “it stops”, it runs forever; if “forever”, it stops at once…", "ru": "Скажут ей «остановишься» — будет работать вечно; скажут «вечно» — сразу остановится…" } },
+     { "who": "ground", "say": { "en": "So my decider is wrong about one machine at least. Your rows and diagonals again.", "ru": "Значит, мой решатель ошибается хотя бы об одной машине. Снова твои строки и диагонали." } }
+    ]
+   },
+   {
+    "id": "halt", "kind": "machine", "label": { "en": "What a decider says, and the contrary C", "ru": "Что говорит решатель, и упрямица C" },
+    "halting": [[1, 0, 1, 1, 0], [0, 0, 1, 0, 1], [1, 1, 1, 0, 0], [0, 1, 0, 0, 1], [1, 1, 0, 1, 1]]
+   },
+   {
+    "id": "argue", "kind": "diagonal", "label": { "en": "The argument, step by step", "ru": "Рассуждение по шагам" },
+    "outline": [
+     { "id": "dec", "needs": [], "say": { "en": "Suppose a decider D says, for every program and input, whether the program halts.", "ru": "Пусть решатель D для любой программы и входа говорит, остановится ли программа." } },
+     { "id": "tab", "needs": ["dec"], "say": { "en": "Lay out what D says as a table: program i on input j.", "ru": "Выпишем ответы D таблицей: программа i на входе j." } },
+     { "id": "con", "needs": ["tab"], "say": { "en": "Build C: on input i, C asks D about program i on input i, then does the opposite.", "ru": "Построим C: на входе i она спрашивает D о программе i на входе i и делает обратное." } },
+     { "id": "num", "needs": ["con"], "say": { "en": "C is a program too, so it stands in the list under some number c.", "ru": "C — тоже программа, значит, она стоит в списке под каким-то номером c." } },
+     { "id": "self", "needs": ["num"], "say": { "en": "On input c, C halts exactly when D says it does not: D is wrong about C.", "ru": "На входе c машина C останавливается ровно тогда, когда D говорит обратное: D ошибается." } },
+     { "id": "none", "needs": ["self"], "say": { "en": "So no decider D can be right about every program: halting is undecidable.", "ru": "Значит, ни один решатель не прав обо всех программах: остановка неразрешима." } }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   { "id": "c.thesis", "type": "claim", "name": "the thesis: effectively calculable means computable by a Turing machine", "provenance": "SOURCE", "quote": "It states that a function on the natural numbers can be calculated by an effective method if and only if it is computable by a Turing machine.", "anchor": { "page": 2 } },
+   { "id": "c.tape", "type": "claim", "name": "Turing's machines calculate by manipulating symbols on a tape", "provenance": "SOURCE", "quote": "In 1936, before learning of Church's work, Alan Turing created a theoretical model for machines, now called Turing machines, that could carry out calculations from inputs by manipulating symbols on a tape.", "anchor": { "page": 2 } },
+   { "id": "c.run", "type": "claim", "name": "running a program for some steps can show that it halts", "provenance": "SOURCE", "quote": "Such programs can demonstrate that a program does halt, by running the program for some number of steps.", "anchor": { "page": 1 } },
+   { "id": "c.unproven", "type": "claim", "name": "the thesis cannot be formally proven", "provenance": "SOURCE", "quote": "Although the thesis has near-universal acceptance, it cannot be formally proven, as the concept of effective calculability is only informally defined.", "anchor": { "page": 2 } },
+   { "id": "c.problem", "type": "claim", "name": "the halting problem: will a program on an input ever stop", "provenance": "SOURCE", "quote": "In computability theory, the halting problem is the decision problem of, given an arbitrary computer program and an input, determining whether said program will eventually finish running and halt, or will continue to run forever.", "anchor": { "page": 1 } },
+   { "id": "c.cantor", "type": "claim", "name": "the proof is like Cantor's diagonal argument", "provenance": "SOURCE", "quote": "This proof is analogous to Cantor's diagonal argument.", "anchor": { "page": 1 } },
+   { "id": "c.opposite", "type": "claim", "name": "the pathological program does the opposite of the prediction about itself", "provenance": "SOURCE", "quote": "Specifically, g is the program that, when called with some input, passes its own source and its input to f and does the opposite of what f predicts g will do.", "anchor": { "page": 1 } },
+   { "id": "c.strachey", "type": "claim", "name": "no truth value the decider gives can be consistent", "provenance": "SOURCE", "quote": "Overall, g does the opposite of what halts says g should do, so halts(g) can not return a truth value that is consistent with whether g halts.", "anchor": { "page": 1 } },
+   { "id": "c.halting", "type": "claim", "name": "Turing proved the halting problem undecidable", "provenance": "SOURCE", "quote": "Alan Turing proved in 1937 that the halting problem is undecidable, meaning that no general algorithm exists that can correctly solve the problem for all possible program–input pairs.", "anchor": { "page": 1 } },
+   { "id": "c.limits", "type": "claim", "name": "so the thesis limits what any effective machine can do", "provenance": "SOURCE", "quote": "Since the negative answer to the halting problem shows that there are problems that cannot be solved by a Turing machine, the Church–Turing thesis limits what can be accomplished by any machine that implements effective methods.", "anchor": { "page": 1 } }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [{ "id": "q1", "answerNode": "n6" }, { "id": "q2", "answerNode": "m6" }],
+  "nodes": [
+   { "id": "n1", "question": "q1", "kind": "pose", "type": "concept", "claim": "c.thesis", "needs": [], "shows": { "plate": "talk" } },
+   { "id": "n2", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.tape", "needs": ["n1"], "shows": { "plate": "two", "step": 0 } },
+   { "id": "n3", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.tape", "needs": ["n2"], "shows": { "plate": "two", "step": 4 },
+     "act": { "type": "derive", "form": "value", "plate": "two", "ask": { "what": "ones", "after": 4 } } },
+   { "id": "n4", "question": "q1", "kind": "run", "type": "evidence", "claim": "c.run", "needs": ["n3"], "shows": { "plate": "two", "step": 6 } },
+   { "id": "n5", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.run", "needs": ["n4"], "shows": { "plate": "three" },
+     "act": { "type": "derive", "form": "value", "plate": "three", "ask": { "what": "steps" } } },
+   { "id": "n6", "question": "q1", "kind": "recap", "type": "principle", "claim": "c.unproven", "also": ["c.thesis"], "needs": ["n5"], "shows": { "plate": "three" } },
+   { "id": "m1", "question": "q2", "kind": "pose", "type": "concept", "claim": "c.problem", "needs": [], "shows": { "plate": "talk2" } },
+   { "id": "m2", "question": "q2", "kind": "whole", "type": "concept", "claim": "c.cantor", "needs": ["m1"], "shows": { "plate": "halt", "step": 1 } },
+   { "id": "m3", "question": "q2", "kind": "predict", "type": "mechanism", "claim": "c.opposite", "needs": ["m2"], "shows": { "plate": "halt", "step": 2 },
+     "act": { "type": "transfer", "form": "pick", "plate": "halt", "ask": { "what": "contrary", "at": 3 }, "options": ["h", "r"], "choices": ["h", "r"],
+       "values": { "h": 1, "r": 0 },
+       "labels": { "h": { "en": "it halts", "ru": "остановится" }, "r": { "en": "it runs forever", "ru": "будет работать вечно" } } } },
+   { "id": "m4", "question": "q2", "kind": "transform", "type": "mechanism", "claim": "c.strachey", "needs": ["m3"], "shows": { "plate": "halt", "step": 3 } },
+   { "id": "m5", "question": "q2", "kind": "rebuild", "type": "mechanism", "claim": "c.opposite", "needs": ["m4"], "shows": { "plate": "argue", "step": 6 },
+     "act": { "type": "rebuild", "form": "order", "plate": "argue", "ask": { "what": "outline" }, "items": ["dec", "tab", "con", "num", "self", "none"],
+       "values": { "dec": "dec", "tab": "tab", "con": "con", "num": "num", "self": "self", "none": "none" },
+       "labels": {
+        "dec": { "en": "suppose a decider exists", "ru": "пусть решатель существует" },
+        "tab": { "en": "its answers as a table", "ru": "его ответы — таблица" },
+        "con": { "en": "build the contrary machine", "ru": "построить упрямицу" },
+        "num": { "en": "the contrary machine has a number", "ru": "у упрямицы есть номер" },
+        "self": { "en": "ask it about itself", "ru": "спросить её о ней самой" },
+        "none": { "en": "no decider can exist", "ru": "решателя быть не может" } } } },
+   { "id": "m6", "question": "q2", "kind": "reveal", "type": "outcome", "claim": "c.halting", "also": ["c.limits"], "needs": ["m5"], "shows": { "plate": "argue", "step": 6 } }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Church, Turing and halting",
+   "q1.label": "What a machine can compute",
+   "q1.hook": "Can a machine compute everything?",
+   "q1.hookBody": "A tape, a head and a few rules. Run two tiny machines by hand, then meet the bold thesis that such machines compute all that can be computed.",
+   "q2.label": "The question no machine answers",
+   "q2.hook": "Will this program ever stop?",
+   "q2.hookBody": "A machine that foresees whether any program halts sounds useful. The diagonal trick shows it cannot exist.",
+   "n1.title": "Pencil, paper, machine",
+   "n1.body": "Figure asks whether every step-by-step method could be run by a machine. Ground's answer has a name: the Church–Turing thesis.",
+   "n2.title": "A tape and two states",
+   "n2.body": "Each rule reads: in this state, reading this symbol, write a symbol, move one square left or right, and take the next state.",
+   "n3.title": "Run it by hand",
+   "n3.body": "The tape starts blank and the head starts in state A. Follow the rules step by step, then count the 1 on the tape.",
+   "n3.ask": "How many 1 are on the tape after step 4?",
+   "n4.title": "It halts",
+   "n4.body": "Running a machine for some steps can show that it halts: this one reaches state H after 6 steps, with 4 ones on the tape.",
+   "n5.title": "A third state",
+   "n5.body": "Here is a machine with three working states. Start it on a blank tape and run it until it reaches the halt state H.",
+   "n5.ask": "How many steps until it halts?",
+   "n6.title": "A thesis, not a theorem",
+   "n6.body": "That such machines compute all that any method can is widely accepted, yet it cannot be formally proven: “method” has no formal definition.",
+   "m1.title": "Will it ever stop?",
+   "m1.body": "The halting problem: given any program and any input, decide whether the program eventually halts or runs forever.",
+   "m2.title": "A table of verdicts",
+   "m2.body": "Row P1 holds what a would-be decider says about program 1 on each input: 1 halts, 0 runs forever. The diagonal: each program on its own number.",
+   "m3.title": "The contrary machine",
+   "m3.body": "C asks the decider about program i on input i and does the opposite. The decider says P3 halts on input 3. What does C do on 3?",
+   "m4.title": "C escapes the table",
+   "m4.body": "C differs from every row at its diagonal place. The decider's table has no row for C, yet C is a program.",
+   "m5.title": "Order the argument",
+   "m5.body": "Six steps of the proof, out of place. Order them so that each one comes after the step it rests on.",
+   "m6.title": "Halting is undecidable",
+   "m6.body": "Turing proved in 1937 that no general algorithm decides halting for every program and input. So some problems lie beyond any machine."
+  },
+  "ru": {
+   "title": "Чёрч, Тьюринг и остановка",
+   "q1.label": "Что может вычислить машина",
+   "q1.hook": "Всё ли вычислит машина?",
+   "q1.hookBody": "Лента, головка и несколько правил. Прогоните вручную две крошечные машины, а затем узнайте смелый тезис: такие машины вычисляют всё, что вообще вычислимо.",
+   "q2.label": "Вопрос без машинного ответа",
+   "q2.hook": "Остановится ли эта программа?",
+   "q2.hookBody": "Машина, которая заранее знает, остановится ли любая программа, была бы полезна. Диагональный приём показывает, что её не бывает.",
+   "n1.title": "Карандаш, бумага, машина",
+   "n1.body": "Фигура спрашивает, может ли машина выполнить любой пошаговый способ вычисления. У ответа Фона есть имя: тезис Чёрча — Тьюринга.",
+   "n2.title": "Лента и два состояния",
+   "n2.body": "Правило гласит: в этом состоянии, прочитав этот символ, напиши символ, сдвинься на клетку влево или вправо и перейди в следующее состояние.",
+   "n3.title": "Прогоните вручную",
+   "n3.body": "Лента сначала пуста, головка в состоянии A. Следуйте правилам шаг за шагом, затем сосчитайте единицы на ленте.",
+   "n3.ask": "Сколько единиц на ленте после шага 4?",
+   "n4.title": "Она останавливается",
+   "n4.body": "Прогон машины на несколько шагов может показать, что она останавливается: эта приходит в состояние H после 6 шагов, на ленте 4 единицы.",
+   "n5.title": "Третье состояние",
+   "n5.body": "Вот машина с тремя рабочими состояниями. Запустите её на пустой ленте и ведите, пока она не придёт в состояние остановки H.",
+   "n5.ask": "Сколько шагов до остановки?",
+   "n6.title": "Тезис, а не теорема",
+   "n6.body": "Что такие машины вычисляют всё, что вычислим любой способ, принято почти всеми, но строго не доказано: у «способа» нет формального определения.",
+   "m1.title": "Остановится ли когда-нибудь?",
+   "m1.body": "Проблема остановки: для любой программы и любого входа решить, остановится ли программа или будет работать вечно.",
+   "m2.title": "Таблица приговоров",
+   "m2.body": "Строка P1 — что предполагаемый решатель говорит о программе 1 на каждом входе: 1 — остановится, 0 — вечно. Диагональ — программа на собственном номере.",
+   "m3.title": "Машина-упрямица",
+   "m3.body": "C спрашивает решатель о программе i на входе i и делает обратное. Решатель говорит, что P3 на входе 3 остановится. Что сделает C на входе 3?",
+   "m4.title": "C ускользает из таблицы",
+   "m4.body": "C отличается от каждой строки на её диагональном месте. В таблице решателя нет строки для C, а ведь C — программа.",
+   "m5.title": "Расставьте рассуждение",
+   "m5.body": "Шесть шагов доказательства перепутаны. Расставьте их так, чтобы каждый шёл после шага, на который опирается.",
+   "m6.title": "Остановка неразрешима",
+   "m6.body": "Тьюринг доказал в 1937 году, что нет общего алгоритма, решающего остановку для любой программы и входа. Некоторые задачи не по силам никакой машине."
+  }
+ }
+}

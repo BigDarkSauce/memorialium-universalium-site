@@ -1,0 +1,1062 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d05",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "latinNames": [
+    "CHSH"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "5131384cda2ae08c",
+    "unit": "Cafaro, Corda, Cairns and Bingolbali, Violation of Bell's Inequality in the Clauser-Horne-Shimony-Holt Form with Entangled Quantum States Revisited (arXiv 2302.14046v2), section III (the local derivation, Eqs. (5)-(12)) and section IV.A (Eqs. (25)-(35)), with framing sentences from section II and the definition of C, Fig. 1 and the separable case from section IV.B, and one conclusion from section VI, pages 3-15",
+    "url": "https://arxiv.org/pdf/2302.14046",
+    "licence": "CC BY 4.0: the arXiv record https://arxiv.org/abs/2302.14046 (v2) grants the article under the licence it links, http://creativecommons.org/licenses/by/4.0/ (Creative Commons Attribution 4.0 International). The PDF itself carries no licence words.",
+    "publisher": "arXiv; published as Int. J. Theor. Phys. 63, 112 (2024)",
+    "path": "examples/protos/d05/original.pdf"
+  },
+  "attribution": {
+    "en": "C. Cafaro, C. Corda, P. Cairns and A. Bingolbali, Violation of Bell's Inequality in the Clauser-Horne-Shimony-Holt Form with Entangled Quantum States Revisited, arXiv 2302.14046 v2, sections III and IV.A, with sentences from sections II, IV.B and VI; published in Int. J. Theor. Phys. 63, 112 (2024). Licensed under Creative Commons Attribution 4.0 (CC BY 4.0). Adapted into a lesson: the local derivation is written for one value of the hidden variable, whose bound survives averaging; the quantum lines are written with the paper's C = 2|c1c2|, and the lines marked as ours are the lesson's.",
+    "ru": "C. Cafaro, C. Corda, P. Cairns и A. Bingolbali, Violation of Bell's Inequality in the Clauser-Horne-Shimony-Holt Form with Entangled Quantum States Revisited, arXiv 2302.14046 v2, разделы III и IV.A, с фразами из разделов II, IV.B и VI; опубликовано в Int. J. Theor. Phys. 63, 112 (2024). Лицензия Creative Commons Attribution 4.0 (CC BY 4.0). Адаптировано в урок: локальный вывод записан для одного значения скрытой переменной, и его граница сохраняется при усреднении; квантовые строки записаны через C = 2|c1c2| из статьи, а строки, помеченные как наши, принадлежат уроку."
+  },
+  "pattern": {
+    "id": "A12"
+  },
+  "model": {
+    "format": "mu-deriv/1",
+    "symbols": {
+      "A1": "corr",
+      "A2": "corr",
+      "B1": "corr",
+      "B2": "corr",
+      "S": "real",
+      "D": "real",
+      "P": "real",
+      "c1": "corr",
+      "c2": "corr",
+      "ax": "real",
+      "ay": "real",
+      "az": "real",
+      "bx": "real",
+      "by": "real",
+      "bz": "real",
+      "C": "positive",
+      "z1": "real",
+      "z2": "real",
+      "x1": "real",
+      "x2": "real"
+    },
+    "lines": [
+      {
+        "id": "l1",
+        "kind": "premise",
+        "claim": "c.bounds",
+        "cond": "abs(A1) <= 1 && abs(A2) <= 1 && abs(B1) <= 1 && abs(B2) <= 1",
+        "say": {
+          "en": "|A₁|, |A₂|, |B₁|, |B₂| ≤ 1",
+          "ru": "|A₁|, |A₂|, |B₁|, |B₂| ≤ 1"
+        }
+      },
+      {
+        "id": "l2",
+        "kind": "definition",
+        "claim": "c.sum",
+        "lhs": "S",
+        "rhs": "A1*B1 - A1*B2 + A2*B2 + A2*B1",
+        "say": {
+          "en": "S = A₁B₁ − A₁B₂ + A₂B₂ + A₂B₁",
+          "ru": "S = A₁B₁ − A₁B₂ + A₂B₂ + A₂B₁"
+        }
+      },
+      {
+        "id": "l3",
+        "kind": "definition",
+        "claim": "c.diff",
+        "lhs": "D",
+        "rhs": "A1*B1 - A1*B2",
+        "say": {
+          "en": "D = A₁B₁ − A₁B₂",
+          "ru": "D = A₁B₁ − A₁B₂"
+        }
+      },
+      {
+        "id": "s1",
+        "kind": "step",
+        "rule": "factor",
+        "from": [
+          "l3"
+        ],
+        "claim": "c.addsub",
+        "lhs": "D",
+        "rhs": "A1*B1*(1 + A2*B2) - A1*B2*(1 + A2*B1)",
+        "say": {
+          "en": "D = A₁B₁(1 + A₂B₂) − A₁B₂(1 + A₂B₁)",
+          "ru": "D = A₁B₁(1 + A₂B₂) − A₁B₂(1 + A₂B₁)"
+        }
+      },
+      {
+        "id": "s1b",
+        "kind": "step",
+        "rule": "factor",
+        "from": [
+          "l3"
+        ],
+        "claim": "c.addsub",
+        "lhs": "D",
+        "rhs": "A1*B1*(1 - A2*B2) - A1*B2*(1 - A2*B1)",
+        "say": {
+          "en": "D = A₁B₁(1 − A₂B₂) − A₁B₂(1 − A₂B₁)",
+          "ru": "D = A₁B₁(1 − A₂B₂) − A₁B₂(1 − A₂B₁)"
+        }
+      },
+      {
+        "id": "s2",
+        "kind": "step",
+        "rule": "rearrange",
+        "from": [
+          "l1",
+          "s1",
+          "s1b"
+        ],
+        "claim": "c.triangle",
+        "cond": "abs(A1*B1 - A1*B2) <= 2 + (A2*B2 + A2*B1) && abs(A1*B1 - A1*B2) <= 2 - (A2*B2 + A2*B1)",
+        "say": {
+          "en": "|A₁B₁ − A₁B₂| ≤ 2 ± (A₂B₂ + A₂B₁)",
+          "ru": "|A₁B₁ − A₁B₂| ≤ 2 ± (A₂B₂ + A₂B₁)"
+        }
+      },
+      {
+        "id": "s3",
+        "kind": "step",
+        "rule": "rearrange",
+        "from": [
+          "s2"
+        ],
+        "claim": "c.symm",
+        "cond": "abs(A1*B1 - A1*B2) + abs(A2*B2 + A2*B1) <= 2",
+        "say": {
+          "en": "|A₁B₁ − A₁B₂| + |A₂B₂ + A₂B₁| ≤ 2",
+          "ru": "|A₁B₁ − A₁B₂| + |A₂B₂ + A₂B₁| ≤ 2"
+        }
+      },
+      {
+        "id": "r0",
+        "kind": "premise",
+        "claim": "c.p25",
+        "lhs": "P",
+        "rhs": "2*c1*c2*(ax*bx + ay*by) - az*bz",
+        "say": {
+          "en": "P = 2 c₁c₂(a_x b_x + a_y b_y) − a_z b_z",
+          "ru": "P = 2 c₁c₂(a_x b_x + a_y b_y) − a_z b_z"
+        }
+      },
+      {
+        "id": "r1",
+        "kind": "premise",
+        "claim": "c.sum2",
+        "lhs": "S",
+        "rhs": "z1 - z2 + C*(x1 + x2)",
+        "say": {
+          "en": "S = z₁ − z₂ + C(x₁ + x₂)",
+          "ru": "S = z₁ − z₂ + C(x₁ + x₂)"
+        }
+      },
+      {
+        "id": "r2",
+        "kind": "premise",
+        "claim": "c.eq33",
+        "lhs": "z1",
+        "rhs": "1/sqrt(1 + C^2)",
+        "say": {
+          "en": "z₁ = 1/√(1 + C²)",
+          "ru": "z₁ = 1/√(1 + C²)"
+        }
+      },
+      {
+        "id": "r3",
+        "kind": "premise",
+        "claim": "c.eq33",
+        "lhs": "z2",
+        "rhs": "-1/sqrt(1 + C^2)",
+        "say": {
+          "en": "z₂ = −1/√(1 + C²)",
+          "ru": "z₂ = −1/√(1 + C²)"
+        }
+      },
+      {
+        "id": "r4",
+        "kind": "premise",
+        "claim": "c.eq34",
+        "eqs": [
+          [
+            "x1",
+            "C/sqrt(1 + C^2)"
+          ],
+          [
+            "x2",
+            "C/sqrt(1 + C^2)"
+          ]
+        ],
+        "say": {
+          "en": "x₁ = x₂ = C/√(1 + C²)",
+          "ru": "x₁ = x₂ = C/√(1 + C²)"
+        }
+      },
+      {
+        "id": "r5",
+        "kind": "step",
+        "rule": "substitute",
+        "from": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "claim": "c.eq35",
+        "with": {
+          "z1": "1/sqrt(1 + C^2)",
+          "z2": "-1/sqrt(1 + C^2)",
+          "x1": "C/sqrt(1 + C^2)",
+          "x2": "C/sqrt(1 + C^2)"
+        },
+        "lhs": "S",
+        "rhs": "2/sqrt(1 + C^2) + 2*C^2/sqrt(1 + C^2)",
+        "say": {
+          "en": "S = 2/√(1 + C²) + 2C²/√(1 + C²)",
+          "ru": "S = 2/√(1 + C²) + 2C²/√(1 + C²)"
+        }
+      },
+      {
+        "id": "r6",
+        "kind": "step",
+        "rule": "simplify",
+        "from": [
+          "r5"
+        ],
+        "claim": "c.viol",
+        "lhs": "S",
+        "rhs": "2*sqrt(1 + C^2)",
+        "say": {
+          "en": "S = 2√(1 + C²)",
+          "ru": "S = 2√(1 + C²)"
+        }
+      }
+    ],
+    "results": [
+      "s3",
+      "r6"
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.bounds",
+        "type": "claim",
+        "name": "averaged over the devices' own hidden variables, each outcome is at most 1 in size",
+        "provenance": "SOURCE",
+        "quote": "with ̄A ≤ 1 and ̄B ≤ 1",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.local",
+        "type": "claim",
+        "name": "in a local model A does not depend on Bob's setting nor B on Alice's, and the results are plus or minus 1",
+        "provenance": "SOURCE",
+        "quote": "However, A (B) does not depend on ˆb (ˆa) and, in addition, the measurable results of A (B) are supposed to be ±1.",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.combo",
+        "type": "claim",
+        "name": "the CHSH inequality constrains a linear combination of four correlations",
+        "provenance": "SOURCE",
+        "quote": "constrains the statistics of the measurement outcomes in terms of the value of a linear combination of four correlation functions between the two systems",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.sum",
+        "type": "claim",
+        "name": "for one value of lambda the CHSH combination is the signed sum of four products of answers",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.combo",
+          "c.local"
+        ]
+      },
+      {
+        "id": "c.alt",
+        "type": "claim",
+        "name": "the derivation compares two orientations of each apparatus",
+        "provenance": "SOURCE",
+        "quote": "Let ˆa′ and ˆb′ be alternative orientations of the apparatuses.",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.diff",
+        "type": "claim",
+        "name": "for one value of lambda the difference of the first two correlations is a difference of two products",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.alt",
+          "c.local"
+        ]
+      },
+      {
+        "id": "c.addsub",
+        "type": "claim",
+        "name": "the paper adds and subtracts identical terms",
+        "provenance": "SOURCE",
+        "quote": "that is, adding and subtracting suitably chosen identical terms",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.triangle",
+        "type": "claim",
+        "name": "the triangle inequality and the size of a non-negative number",
+        "provenance": "SOURCE",
+        "quote": "Recalling that |x − y| ≤ |x| + |y| for any x, y ∈ R and, in addition, |x| = x when x ≥ 0",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.eq11",
+        "type": "claim",
+        "name": "the difference of two correlations is at most 2 plus or minus the other two",
+        "provenance": "SOURCE",
+        "quote": "that is, E ˆa, ˆb − E ˆa, ˆb′ ≤ 2 ± h E ˆa′, ˆb′ + E ˆa′, ˆb �i . (11)",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.symm",
+        "type": "claim",
+        "name": "the paper rewrites the inequality in a symmetric form",
+        "provenance": "SOURCE",
+        "quote": "Finally, following Ref. [33], an alternative and more symmetric way to rewrite the inequality in Eq. (11) is",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.chsh",
+        "type": "claim",
+        "name": "the CHSH inequality: the four correlations combine to at most 2",
+        "provenance": "SOURCE",
+        "quote": "E ˆa, ˆb − E ˆa, ˆb′ + E ˆa′, ˆb′ + E ˆa′, ˆb ≤ 2",
+        "anchor": {
+          "page": 7
+        }
+      },
+      {
+        "id": "c.general",
+        "type": "claim",
+        "name": "Bell's result is an upper limit for any theory that keeps local causes",
+        "provenance": "SOURCE",
+        "quote": "Rather, it is a general proof where it is shown the existence of an upper limit to the correlation of distant events in any physical theory that assumes the validity of Einstein’s principle of local causes.",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.notqm",
+        "type": "claim",
+        "name": "Bell's work is not about quantum mechanics",
+        "provenance": "SOURCE",
+        "quote": "We emphasize that Bell’s work in Ref. [24] is not about quantum mechanics.",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.rho",
+        "type": "claim",
+        "name": "the hidden variable is distributed by one probability distribution rho(lambda)",
+        "provenance": "SOURCE",
+        "quote": "expressed by means of a hidden variable λ distributed according to a probability distribution ρ (λ)",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.indep",
+        "type": "claim",
+        "name": "one rho(lambda), not depending on the settings, weights all four correlations (measurement independence)",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.rho",
+          "c.combo"
+        ]
+      },
+      {
+        "id": "c.p25",
+        "type": "claim",
+        "name": "for the state with coefficients c1, c2 the correlation is 2 c1 c2 (ax bx + ay by) minus az bz",
+        "provenance": "SOURCE",
+        "quote": "Thus, the spin correlation coefficient P (a, b) in Eq. (24) reduces to P (a, b) = +2c1c2 (axbx + ay by ) − az bz . (25)",
+        "anchor": {
+          "page": 9
+        }
+      },
+      {
+        "id": "c.shrink",
+        "type": "claim",
+        "name": "the state c1|01> + c2|10> and its degree of entanglement C",
+        "provenance": "SOURCE",
+        "quote": "the parametric region tends to shrink as the degree of entanglement C (ψ) of the two-qubit quantum state |ψ⟩ def = c1 |01⟩+c2 |10⟩ becomes weaker.",
+        "anchor": {
+          "page": 11
+        }
+      },
+      {
+        "id": "c.C",
+        "type": "claim",
+        "name": "the degree of entanglement C is 2|c1 c2|, between 0 and 1",
+        "provenance": "SOURCE",
+        "quote": "C (ψ) def = 2 |c1c2| ∈ [0, 1], and c1c2 > 0",
+        "anchor": {
+          "page": 11
+        }
+      },
+      {
+        "id": "c.eq32",
+        "type": "claim",
+        "name": "with the settings in the xz-plane the CHSH sum depends on the two cosines and sines of Bob's settings",
+        "provenance": "SOURCE",
+        "quote": "can be recast as |P (a, b) − P (a, b′)| + P (a′, b) + P (a′, b′) = |cos (β) − cos (β′)| + 2 |c1c2| · [sin (β) + sin (β′)] . (32)",
+        "anchor": {
+          "page": 9
+        }
+      },
+      {
+        "id": "c.sum2",
+        "type": "claim",
+        "name": "with cos beta above cos beta prime the bars of the sum can be dropped, and 2|c1 c2| is C",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.eq32",
+          "c.eq33",
+          "c.C"
+        ]
+      },
+      {
+        "id": "c.eq33",
+        "type": "claim",
+        "name": "the paper chooses cos beta = -cos beta prime = (1 + 4|c1c2|^2)^(-1/2)",
+        "provenance": "SOURCE",
+        "quote": "Let us also adopt the working condition given by − cos (β′) = cos (β) = 1 + 4 |c1c2| 2 �−1/2 , (33)",
+        "anchor": {
+          "page": 9
+        }
+      },
+      {
+        "id": "c.eq34",
+        "type": "claim",
+        "name": "which gives sin beta = sin beta prime = 2|c1c2| (1 + 4|c1c2|^2)^(-1/2)",
+        "provenance": "SOURCE",
+        "quote": "which, after some algebra, yields sin (β) = sin (β′) = 2 |c1c2| 1 + 4 |c1c2| 2 �−1/2 . (34)",
+        "anchor": {
+          "page": 9
+        }
+      },
+      {
+        "id": "c.subst",
+        "type": "claim",
+        "name": "the paper substitutes its settings into the sum",
+        "provenance": "SOURCE",
+        "quote": "Therefore, substituting Eqs. (33) and (34) into Eq. (32), we finally get",
+        "anchor": {
+          "page": 9
+        }
+      },
+      {
+        "id": "c.eq35",
+        "type": "claim",
+        "name": "the sum is 2 over the root of 1 + 4|c1c2|^2 plus 8|c1c2|^2 over the same root",
+        "provenance": "SOURCE",
+        "quote": "|P (a, b) − P (a, b′)| + P (a′, b) + P (a′, b′) = 2 1 + 4 |c1c2| 2 �−1/2 + 8 |c1c2| 2 1 + 4 |c1c2| 2 �−1/2",
+        "anchor": {
+          "page": 9
+        }
+      },
+      {
+        "id": "c.viol",
+        "type": "claim",
+        "name": "the quantum sum exceeds 2: quantum mechanics violates the CHSH inequality",
+        "provenance": "SOURCE",
+        "quote": "that is, |P (a, b) − P (a, b′)| + P (a′, b) + P (a′, b′) > 2. The derivation of this inequality concludes our formal verification concerning the fact that QM violates the CHSH Bell inequality.",
+        "anchor": {
+          "page": 9
+        }
+      },
+      {
+        "id": "c.separable",
+        "type": "claim",
+        "name": "the region of violation disappears for a separable state",
+        "provenance": "SOURCE",
+        "quote": "Eventually, this region disappears completely when the two-qubit state is separable.",
+        "anchor": {
+          "page": 12
+        }
+      },
+      {
+        "id": "c.belloc",
+        "type": "claim",
+        "name": "Bell locality means that the joint distribution factorises",
+        "provenance": "SOURCE",
+        "quote": "Finally, Bell locality is a property that means the factorization of the joint probability distribution of the properties of the two subsystems that specify a composite physical system.",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.nonlocal",
+        "type": "claim",
+        "name": "the paper concludes that quantum mechanics is a non-local theory and violates Bell's inequality",
+        "provenance": "SOURCE",
+        "quote": "Quantum mechanics is a non-local theory and violates Bell’s inequality",
+        "anchor": {
+          "page": 15
+        }
+      },
+      {
+        "id": "c.realism",
+        "type": "claim",
+        "name": "the paper reads Bell's theorem as excluding pre-existing values that do not depend on the measurement",
+        "provenance": "SOURCE",
+        "quote": "Bell’s theorem leads to the conclusion that quantum mechanics is not compatible with the viewpoint that physical observables have pre-existing values that do not depend on the measurement process.",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.plots",
+        "type": "claim",
+        "name": "the paper's plots take C = 1, 4/5 and 8/11",
+        "provenance": "SOURCE",
+        "quote": "A plot of the two-dimensional region where the Bell inequality expressed in terms of Eq. (45) is violated appears in Fig. 1 where we assume C(ψ) = 1, 4/5, and 8/11 in plots (a), (b), and (c), respectively.",
+        "anchor": {
+          "page": 12
+        }
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n6"
+      },
+      {
+        "id": "q2",
+        "answerNode": "m9"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "assumption",
+        "claim": "c.bounds",
+        "also": [
+          "c.local",
+          "c.combo"
+        ],
+        "needs": [],
+        "shows": {
+          "lines": [
+            "l1",
+            "l2"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "predict",
+        "type": "evidence",
+        "claim": "c.local",
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": []
+        },
+        "act": {
+          "type": "derive",
+          "form": "evaluate",
+          "line": "l2",
+          "side": "rhs",
+          "at": {
+            "A1": 1,
+            "A2": 1,
+            "B1": -1,
+            "B2": 1
+          },
+          "digits": 6
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "transform",
+        "type": "mechanism",
+        "claim": "c.addsub",
+        "also": [
+          "c.alt"
+        ],
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "lines": [
+            "l3",
+            "s1",
+            "s1b"
+          ]
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "derive",
+        "type": "mechanism",
+        "claim": "c.triangle",
+        "also": [
+          "c.bounds",
+          "c.eq11"
+        ],
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "lines": [
+            "s2"
+          ]
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "transform",
+        "type": "principle",
+        "claim": "c.symm",
+        "also": [
+          "c.chsh"
+        ],
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "lines": [
+            "s3"
+          ],
+          "focus": [
+            "s2",
+            "s3"
+          ]
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "recap",
+        "type": "outcome",
+        "claim": "c.general",
+        "also": [
+          "c.notqm",
+          "c.rho",
+          "c.indep"
+        ],
+        "needs": [
+          "n5"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": [
+            "l2",
+            "s3"
+          ]
+        }
+      },
+      {
+        "id": "m1",
+        "question": "q2",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.p25",
+        "also": [
+          "c.shrink"
+        ],
+        "needs": [],
+        "after": [
+          "n6"
+        ],
+        "shows": {
+          "lines": [
+            "r0"
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "question": "q2",
+        "kind": "predict",
+        "type": "evidence",
+        "claim": "c.p25",
+        "needs": [
+          "m1"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": []
+        },
+        "act": {
+          "type": "derive",
+          "form": "evaluate",
+          "line": "r0",
+          "side": "rhs",
+          "at": {
+            "c1": 0.6,
+            "c2": 0.8,
+            "ax": 1,
+            "ay": 0,
+            "az": 0,
+            "bx": 1,
+            "by": 0,
+            "bz": 0
+          },
+          "digits": 2
+        }
+      },
+      {
+        "id": "m3",
+        "question": "q2",
+        "kind": "part",
+        "type": "assumption",
+        "claim": "c.eq32",
+        "also": [
+          "c.C"
+        ],
+        "needs": [
+          "m2"
+        ],
+        "shows": {
+          "lines": [
+            "r1"
+          ]
+        }
+      },
+      {
+        "id": "m4",
+        "question": "q2",
+        "kind": "part",
+        "type": "condition",
+        "claim": "c.eq33",
+        "also": [
+          "c.eq34"
+        ],
+        "needs": [
+          "m3"
+        ],
+        "shows": {
+          "lines": [
+            "r2",
+            "r3",
+            "r4"
+          ]
+        }
+      },
+      {
+        "id": "m5",
+        "question": "q2",
+        "kind": "transform",
+        "type": "mechanism",
+        "claim": "c.eq35",
+        "needs": [
+          "m4"
+        ],
+        "shows": {
+          "lines": [
+            "r5"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "rule",
+          "line": "r5",
+          "options": [
+            "substitute",
+            "factor",
+            "simplify",
+            "rearrange"
+          ],
+          "choices": [
+            "substitute",
+            "factor",
+            "simplify",
+            "rearrange"
+          ]
+        }
+      },
+      {
+        "id": "m6",
+        "question": "q2",
+        "kind": "derive",
+        "type": "outcome",
+        "claim": "c.viol",
+        "also": [
+          "c.C",
+          "c.separable"
+        ],
+        "needs": [
+          "m5"
+        ],
+        "shows": {
+          "lines": [
+            "r6"
+          ],
+          "focus": [
+            "r5",
+            "r6"
+          ]
+        }
+      },
+      {
+        "id": "m7",
+        "question": "q2",
+        "kind": "contrast",
+        "type": "mechanism",
+        "claim": "c.subst",
+        "needs": [
+          "m6"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": [
+            "r1",
+            "r5",
+            "r6"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "fault",
+          "corrupt": {
+            "line": "r5",
+            "rhs": "2/sqrt(1 + C^2) + C^2/sqrt(1 + C^2)",
+            "say": {
+              "en": "S = 2/√(1 + C²) + C²/√(1 + C²)",
+              "ru": "S = 2/√(1 + C²) + C²/√(1 + C²)"
+            }
+          },
+          "options": [
+            "r1",
+            "r5",
+            "r6"
+          ],
+          "choices": [
+            "r1",
+            "r5",
+            "r6"
+          ]
+        }
+      },
+      {
+        "id": "m8",
+        "question": "q2",
+        "kind": "name",
+        "type": "principle",
+        "claim": "c.belloc",
+        "also": [
+          "c.nonlocal",
+          "c.chsh",
+          "c.indep",
+          "c.realism"
+        ],
+        "needs": [
+          "m7"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": [
+            "r0",
+            "r6"
+          ]
+        }
+      },
+      {
+        "id": "m9",
+        "question": "q2",
+        "kind": "transfer",
+        "type": "outcome",
+        "claim": "c.plots",
+        "also": [
+          "c.shrink"
+        ],
+        "needs": [
+          "m8"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": [
+            "r1",
+            "r6"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "evaluate",
+          "line": "r6",
+          "side": "rhs",
+          "at": {
+            "C": 1
+          },
+          "digits": 2
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "Why the CHSH sum passes 2",
+      "q1.label": "Why a local model stops at 2",
+      "q1.hook": "Can cards beat 2?",
+      "q1.hookBody": "Two particles carry answers printed in advance, one per setting, and nothing travels afterwards. Can such cards ever push the CHSH sum past 2?",
+      "q2.label": "What an entangled pair reaches",
+      "q2.hook": "Does a pair beat 2?",
+      "q2.hookBody": "Take the pair c₁|01⟩ + c₂|10⟩ and follow the paper to its CHSH sum. Which assumptions of the local model can the result not all keep?",
+      "n1.title": "Answers fixed in advance",
+      "n1.body": "A hidden λ fixes each answer: Alice's depends on her setting, not Bob's. Averaged answers stay at most 1 in size. S combines four such products.",
+      "n2.title": "Try one card",
+      "n2.body": "Printed answers are ±1. Take A₁ = A₂ = B₂ = 1 and B₁ = −1, all fixed by one λ. Before any algebra: what is S?",
+      "n2.ask": "S for this λ",
+      "n3.title": "Add and subtract",
+      "n3.body": "Take the first two products as D. Add and subtract A₁B₁A₂B₂ and A₁B₂A₂B₁, with either sign: D splits into two parts, each with a factor never negative.",
+      "n4.title": "Bound each part",
+      "n4.body": "For each sign, the triangle inequality bounds |D| by the sizes of its two parts; answers at most 1 in size keep each part within its factor.",
+      "n5.title": "The CHSH bound",
+      "n5.body": "Both signs hold, so the two sizes sum to at most 2: the CHSH form. S is the sum of the two parts, so |S| ≤ 2.",
+      "n6.title": "A bound on models",
+      "n6.body": "Every λ obeys it; so does any average with one ρ(λ) for all setting pairs. The bound is about local models, not particles or quantum mechanics.",
+      "m1.title": "The quantum correlation",
+      "m1.body": "For the pair c₁|01⟩ + c₂|10⟩ the paper computes the correlation P from the settings' Bloch vectors â and b̂. Only the product c₁c₂ enters.",
+      "m2.title": "Try one setting",
+      "m2.body": "Take c₁ = 0.6, c₂ = 0.8 and both settings along x: â = b̂ = (1, 0, 0). Before the derivation: what is P?",
+      "m2.ask": "P for these settings",
+      "m3.title": "Settings in one plane",
+      "m3.body": "In the xz-plane the paper reduces the sum to settings b̂, b̂′. Call their parts z, x, and C = 2|c₁c₂|; for z₁ > z₂ the bars drop.",
+      "m4.title": "Choose the settings",
+      "m4.body": "The paper picks b̂, b̂′ so that z₁ = −z₂ and x₁ = x₂, each scaled by 1/√(1 + C²). Written with C, these are its working conditions.",
+      "m5.title": "Which rule?",
+      "m5.body": "Put the chosen settings into the sum. Both parts now share one denominator. Which rule made this line from the lines it cites?",
+      "m6.title": "Past the bound",
+      "m6.body": "Over a common denominator the sum is 2√(1 + C²). It exceeds 2 for every C above 0; only a separable state, C = 0, stays at 2.",
+      "m7.title": "Find the slip",
+      "m7.body": "Someone copied the derivation with one slip. Which line is the first that no longer follows from the lines above it?",
+      "m8.title": "What the excess excludes",
+      "m8.body": "Factorised models with one ρ(λ) for all settings keep |S| ≤ 2; this pair exceeds it. A premise fails; the paper names pre-existing values and locality; readings differ.",
+      "m9.title": "Strongest entanglement",
+      "m9.body": "Plot (a) of the paper takes the strongest entanglement, C(ψ) = 1. With the settings chosen above, what value does S reach?",
+      "m9.ask": "S at the strongest entanglement, to two decimals",
+      "rule.substitute": "substitute",
+      "rule.estimate": "estimate",
+      "rule.expand": "expand",
+      "rule.factor": "add, subtract, factor",
+      "rule.simplify": "simplify",
+      "rule.sqrt-both": "square root of both sides",
+      "rule.multiply-both": "multiply both sides",
+      "rule.divide-both": "divide both sides",
+      "rule.negate": "negate",
+      "rule.rearrange": "apply the bound",
+      "kind.premise": "given",
+      "kind.definition": "definition",
+      "kind.estimator": "estimate",
+      "ours": "our line",
+      "carried": "from the first derivation",
+      "line": "line",
+      "fault.mark": "does not follow",
+      "example.title": "The paper's example"
+    },
+    "ru": {
+      "title": "Почему сумма CHSH превышает 2",
+      "q1.label": "Почему локальная модель упирается в 2",
+      "q1.hook": "Обыграют ли карточки 2?",
+      "q1.hookBody": "Две частицы несут ответы, напечатанные заранее, по одному на настройку, и потом ничего не передаётся. Могут ли такие карточки поднять сумму CHSH выше 2?",
+      "q2.label": "Чего достигает запутанная пара",
+      "q2.hook": "Превзойдёт ли пара 2?",
+      "q2.hookBody": "Возьмите пару c₁|01⟩ + c₂|10⟩ и пройдите за статьёй до её суммы CHSH. Какие допущения локальной модели результат не позволяет сохранить вместе?",
+      "n1.title": "Ответы заданы заранее",
+      "n1.body": "Скрытая λ задаёт каждый ответ: ответ Алисы зависит от её настройки, не от настройки Боба. Усреднённые ответы по модулю не больше 1. S составлена из четырёх таких произведений.",
+      "n2.title": "Проверим одну карточку",
+      "n2.body": "Напечатанные ответы равны ±1. Возьмите A₁ = A₂ = B₂ = 1 и B₁ = −1, все заданы одной λ. До всякой алгебры: чему равно S?",
+      "n2.ask": "S для этой λ",
+      "n3.title": "Прибавить и вычесть",
+      "n3.body": "Возьмите первые два произведения как D. Прибавьте и вычтите A₁B₁A₂B₂ и A₁B₂A₂B₁ с любым знаком: D распадается на две части, каждая с неотрицательным множителем.",
+      "n4.title": "Оцениваем каждую часть",
+      "n4.body": "Для каждого знака неравенство треугольника оценивает |D| суммой модулей двух частей; ответы по модулю не больше 1, поэтому каждая часть не больше своего множителя.",
+      "n5.title": "Граница для суммы S",
+      "n5.body": "Оба знака верны, поэтому два модуля в сумме не больше 2: это форма CHSH. S — сумма двух частей, значит |S| ≤ 2.",
+      "n6.title": "Граница для моделей",
+      "n6.body": "Каждая λ подчиняется границе; при одной ρ(λ) для всех пар установок — и любое среднее. Граница — про локальные модели, а не про частицы или квантовую механику.",
+      "m1.title": "Квантовая корреляция",
+      "m1.body": "Для пары c₁|01⟩ + c₂|10⟩ статья вычисляет корреляцию P через векторы Блоха настроек â и b̂. Входит лишь произведение c₁c₂.",
+      "m2.title": "Проверим одну настройку",
+      "m2.body": "Возьмите c₁ = 0,6, c₂ = 0,8 и обе настройки вдоль x: â = b̂ = (1, 0, 0). До вывода: чему равно P?",
+      "m2.ask": "P для этих настроек",
+      "m3.title": "Настройки в одной плоскости",
+      "m3.body": "В плоскости xz статья сводит сумму к настройкам b̂, b̂′. Обозначим их части z, x и C = 2|c₁c₂|; при z₁ > z₂ модуль снимается.",
+      "m4.title": "Выбираем настройки",
+      "m4.body": "Статья выбирает b̂, b̂′ так, что z₁ = −z₂ и x₁ = x₂, каждое с множителем 1/√(1 + C²). Записанные через C, это её рабочие условия.",
+      "m5.title": "Какое правило?",
+      "m5.body": "Подставьте выбранные настройки в сумму. Обе части теперь имеют общий знаменатель. Какое правило дало эту строку из строк, на которые она ссылается?",
+      "m6.title": "За границей",
+      "m6.body": "К общему знаменателю: сумма равна 2√(1 + C²). Она больше 2 при любом C больше 0; лишь сепарабельное состояние, C = 0, остаётся на 2.",
+      "m7.title": "Найдите ошибку",
+      "m7.body": "Кто-то переписал вывод с одной ошибкой. Какая строка первой не следует из строк над ней?",
+      "m8.title": "Что исключает превышение",
+      "m8.body": "Факторизуемые модели с одной ρ(λ) для всех установок держат |S| ≤ 2; эта пара её превышает. Какое-то допущение неверно: статья называет заданные заранее значения и локальность; прочтения расходятся.",
+      "m9.title": "Сильнейшая запутанность",
+      "m9.body": "График (a) статьи берёт сильнейшую запутанность, C(ψ) = 1. Какое значение S дают выбранные выше настройки?",
+      "m9.ask": "S при сильнейшей запутанности, с двумя знаками после запятой",
+      "rule.substitute": "подстановка",
+      "rule.estimate": "оценка",
+      "rule.expand": "раскрытие скобок",
+      "rule.factor": "прибавить, вычесть, вынести",
+      "rule.simplify": "упрощение",
+      "rule.sqrt-both": "корень из обеих частей",
+      "rule.multiply-both": "умножение обеих частей",
+      "rule.divide-both": "деление обеих частей",
+      "rule.negate": "отрицание",
+      "rule.rearrange": "применить границу",
+      "kind.premise": "дано",
+      "kind.definition": "определение",
+      "kind.estimator": "оценка",
+      "ours": "наша строка",
+      "carried": "из первого вывода",
+      "line": "строка",
+      "fault.mark": "не следует",
+      "example.title": "Пример из статьи"
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "format": "mu-lesson/2",
+  "id": "s7-b3-tqmp",
+  "title": { "en": "Intervals for repeated measures", "ru": "Интервалы для повторных измерений" },
+  "lang": "en",
+  "source": {
+    "name": "Cousineau (2019), Correlation-adjusted standard errors and confidence intervals for within-subject designs, The Quantitative Methods for Psychology 15(3)",
+    "file": "examples/slices/s7-b3-tqmp.source.json",
+    "hash": "6d470196dd552f7c",
+    "licence": "CC BY, as the article states",
+    "url": "https://www.tqmp.org/RegularArticles/vol15-3/p226/p226.pdf",
+    "pages": { "3": 1, "26": 2, "30": 2, "48": 4, "105": 7, "107": 7, "108": 7, "109": 8, "110": 8, "113": 8, "115": 8, "116": 8, "118": 8, "120": 8 }
+  },
+  "attribution": {
+    "en": "Cousineau, D. (2019). Correlation-adjusted standard errors and confidence intervals for within-subject designs: A simple multiplicative approach. The Quantitative Methods for Psychology, 15(3), 226–241. CC BY. Adapted: claims, methods and limits selected into an evidence map.",
+    "ru": "Cousineau, D. (2019). Correlation-adjusted standard errors and confidence intervals for within-subject designs. The Quantitative Methods for Psychology, 15(3), 226–241. CC BY. Адаптировано: утверждения, методы и ограничения отобраны в карту свидетельств."
+  },
+  "pattern": { "id": "B3" },
+  "question": {
+    "en": "When can a within-subject interval be built from the mean correlation alone?",
+    "ru": "Когда интервал для плана с повторными измерениями можно построить по одной средней корреляции?"
+  },
+  "model": {
+    "format": "mu-evid/1",
+    "methods": [
+      {
+        "id": "m.algebra", "design": "analytic",
+        "text": { "en": "Algebraic demonstration", "ru": "Алгебраическое доказательство" },
+        "sample": null, "measure": null,
+        "quote": { "block": 105, "text": "To demonstrate this equivalence, I first show that the transformation" }
+      },
+      {
+        "id": "m.sim", "design": "simulation",
+        "text": { "en": "Simulation over random covariance matrices", "ru": "Моделирование на случайных ковариационных матрицах" },
+        "sample": { "en": "random covariance matrices of one structure, multinormal data", "ru": "случайные ковариационные матрицы одной структуры, многомерно нормальные данные" },
+        "measure": { "en": "share of intervals that cover the true mean; inadequate when more than twice 0.3% short", "ru": "доля интервалов, накрывающих истинное среднее; негоден, если недобор больше двух раз по 0,3%" },
+        "quote": { "block": 108, "text": "I generated random covariance matrices with the only restriction that they had to satisfy a certain covariance structure." },
+        "measureQuote": { "block": 110, "text": "two times 0.3% will be used as a threshold to identify inadequate methods" }
+      },
+      {
+        "id": "m.example", "design": "example",
+        "text": { "en": "Worked example on one data set", "ru": "Разобранный пример на одном наборе данных" },
+        "sample": { "en": "Table 1 data from Loftus and Masson (1994)", "ru": "данные таблицы 1 из работы Лофтуса и Массона (1994)" },
+        "measure": null,
+        "quote": { "block": 30, "text": "As an example, consider the data in Table 1 taken from Loftus and Masson (1994)" }
+      }
+    ],
+    "claims": [
+      {
+        "id": "k.proposal", "kind": "proposal", "causal": false, "method": null,
+        "short": { "en": "One correlation is enough", "ru": "Хватит одной корреляции" },
+        "text": { "en": "A correlation-adjusted interval needs only the mean correlation between the measures.", "ru": "Интервалу с поправкой на корреляцию нужна лишь средняя корреляция между измерениями." },
+        "quote": { "block": 3, "text": "Herein, I present a correlation-adjusted method which requires the mean correlation across all pairs of measurements." }
+      },
+      {
+        "id": "k.power", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Repeated measures are stronger", "ru": "Повторные измерения сильнее" },
+        "text": { "en": "It is generally accepted that within-subject designs detect differences in means better than between-subject designs.", "ru": "Принято считать, что планы с повторными измерениями лучше межгрупповых выявляют различия средних." },
+        "quote": { "block": 26, "text": "It is generally accepted that within-subject designs are more powerful than between-subject designs to assess differences in means." }
+      },
+      {
+        "id": "k.basic", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "The basic interval misleads", "ru": "Обычный интервал вводит в заблуждение" },
+        "text": { "en": "The basic interval does not separate the two sources of variance, so it is of little use here.", "ru": "Обычный интервал не разделяет два источника разброса, поэтому здесь от него мало толку." },
+        "quote": { "block": 3, "text": "The basic confidence interval about the mean does not separate these two sources and is therefore of little use in within-subject designs." }
+      },
+      {
+        "id": "k.same", "kind": "finding", "causal": false, "method": "m.sim",
+        "short": { "en": "Equal under compound symmetry", "ru": "Равны при составной симметрии" },
+        "text": { "en": "Under compound symmetry the new interval behaves like the two older methods.", "ru": "При составной симметрии новый интервал ведёт себя как два прежних метода." },
+        "quote": { "block": 3, "text": "This solution is shown to be similar to the other two for data satisfying the compound symmetry assumption." }
+      },
+      {
+        "id": "k.lmcm", "kind": "finding", "causal": false, "method": "m.algebra",
+        "short": { "en": "The older two agree", "ru": "Прежние два совпадают" },
+        "text": { "en": "The two older methods, LM and CM, are nearly identical.", "ru": "Два прежних метода, LM и CM, почти одинаковы." },
+        "quote": { "block": 48, "text": "It can be shown that both LM and CM methods are nearly identical except for two variations" }
+      },
+      {
+        "id": "k.sphere", "kind": "finding", "causal": false, "method": "m.sim",
+        "short": { "en": "Sphericity alone is not enough", "ru": "Одной сферичности мало" },
+        "text": { "en": "When only sphericity holds, the new interval covers too rarely.", "ru": "Когда выполнена лишь сферичность, новый интервал накрывает слишком редко." },
+        "quote": { "block": 118, "text": "However, the correlation-adjusted method is not adequate when the data do not meet the compound symmetry assumption." }
+      },
+      {
+        "id": "k.liberal", "kind": "finding", "causal": false, "method": "m.sim",
+        "short": { "en": "Unequal variances: too narrow", "ru": "Неравные дисперсии: слишком узко" },
+        "text": { "en": "With equal correlations but unequal variances, the new interval is too liberal.", "ru": "При равных корреляциях, но неравных дисперсиях новый интервал слишком узок." },
+        "quote": { "block": 3, "text": "It is found to be too liberal for data having homogeneous correlations and heterogeneous variances but a Welch correction for heterogeneous variances can be used." }
+      },
+      {
+        "id": "k.welch", "kind": "finding", "causal": false, "method": "m.sim",
+        "short": { "en": "Welch: right mean, unsafe", "ru": "Уэлч: верно в среднем, ненадёжно" },
+        "text": { "en": "A Welch correction restores the average coverage, but it varies too much to be safe.", "ru": "Поправка Уэлча возвращает среднее покрытие, но разброс слишком велик, чтобы на неё полагаться." },
+        "quote": { "block": 115, "text": "variability in these mean estimates was huge (8.4% and 9.3% respectively, almost 30 times larger than in the baseline simulation) so that this additional correction factor is not a safe approach" }
+      },
+      {
+        "id": "k.none", "kind": "finding", "causal": false, "method": "m.sim",
+        "short": { "en": "Hardest structures: no method", "ru": "Самые трудные структуры: ни один" },
+        "text": { "en": "In the two heterosociostic structures, where correlations differ beyond sphericity, none of the three methods was adequate; coverage fell slightly short.", "ru": "В двух гетеросоциостических структурах, где корреляции различаются сильнее, чем допускает сферичность, ни один из трёх методов не годился: покрытие чуть ниже нужного." },
+        "quote": { "block": 116, "text": "none of the methods were adequate, returning a coverage slightly below the desired threshold." }
+      },
+      {
+        "id": "k.test", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Test the assumption first", "ru": "Сначала проверить допущение" },
+        "text": { "en": "A test of compound symmetry could be run before using the new interval.", "ru": "Перед новым интервалом можно проверить составную симметрию." },
+        "quote": { "block": 120, "text": "Hence, a Winer test of compound symmetry could be performed prior to using this method." }
+      },
+      {
+        "id": "k.rule", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "If rejected, test sphericity", "ru": "Если отвергнута — сферичность" },
+        "text": { "en": "If compound symmetry is rejected, a Mauchly test of sphericity can follow; if sphericity is not rejected, CM or LM can be used.", "ru": "Если составная симметрия отвергнута, можно проверить сферичность тестом Мокли; если она не отвергнута, можно использовать CM или LM." },
+        "quote": { "block": 120, "text": "If compound symmetry is rejected, a Mauchly test of sphericity could be performed and if it does not lead to rejection, CM or LM can be used" }
+      },
+      {
+        "id": "k.example", "kind": "finding", "causal": false, "method": "m.example",
+        "short": { "en": "One worked interval", "ru": "Один разобранный интервал" },
+        "text": { "en": "For measure 1 of Table 1, with mean correlation 0.983, the correlation- and difference-adjusted interval runs from 10.24 to 11.76.", "ru": "Для измерения 1 таблицы 1 при средней корреляции 0,983 интервал с поправками на корреляцию и на разность идёт от 10,24 до 11,76." },
+        "quote": { "block": 30, "text": "= [10.24, 11.76]" },
+        "quotes": [{ "block": 30, "text": "we find that the average correlation, r, is .983" }, { "block": 30, "text": "The correlation and difference adjusted CI for Measure 1 is therefore" }]
+      }
+    ],
+    "results": [
+      {
+        "id": "r.cs", "method": "m.sim", "claim": "k.same",
+        "text": { "en": "Coverage of all three just above 95%; spread 0.3%, which the text gives for interval widths and the table caption for coverage.", "ru": "Покрытие у всех трёх чуть выше 95%; разброс 0,3%: в тексте это разброс ширины интервалов, в подписи к таблице — покрытия." },
+        "quote": { "block": 109, "text": "under compound symmetry, the coverage of all three methods is just a little above 95% on average and the standard deviations in the estimated interval widths are very small (0.3%)" }
+      },
+      {
+        "id": "r.sphere", "method": "m.sim", "claim": "k.sphere",
+        "text": { "en": "Under sphericity the new 95% interval covers about 94%.", "ru": "При сферичности новый 95% интервал накрывает около 94%." },
+        "quote": { "block": 113, "text": "The CA 95% confidence intervals have an average coverage of about 94%, below the threshold set above." }
+      },
+      {
+        "id": "r.liberal", "method": "m.sim", "claim": "k.liberal",
+        "text": { "en": "With unequal variances the 95% interval covers about 90%.", "ru": "При неравных дисперсиях 95% интервал накрывает около 90%." },
+        "quote": { "block": 115, "text": "with a coverage factor of about 90% for 95% confidence intervals" }
+      },
+      {
+        "id": "r.welch", "method": "m.sim", "claim": "k.welch",
+        "text": { "en": "With Welch's correction coverage is 95.0 and 95.7%, for three and five measures.", "ru": "С поправкой Уэлча покрытие 95,0 и 95,7% для трёх и пяти измерений." },
+        "quote": { "block": 115, "text": "coverage returned to 95% (95.0 for three repeated measures and 95.7% for five repeated measures)" }
+      },
+      {
+        "id": "r.example", "method": "m.example", "claim": "k.example",
+        "text": { "en": "Difference-adjusted interval for the first measure: 10.24 to 11.76.", "ru": "Интервал с поправкой на разность для первого измерения: от 10,24 до 11,76." },
+        "quote": { "block": 30, "text": "= [10.24, 11.76]" }
+      }
+    ],
+    "limits": [
+      {
+        "id": "l.scope", "of": "k.same", "effect": "bounds",
+        "text": { "en": "The method is limited to data with compound symmetry.", "ru": "Метод ограничен данными с составной симметрией." },
+        "quote": { "block": 120, "text": "However, the CA method is limited to data whose covariance matrix satisfies the compound symmetry assumption." }
+      },
+      {
+        "id": "l.power", "of": "k.test", "effect": "weakens",
+        "text": { "en": "Such tests may have limited power.", "ru": "У таких проверок может быть мало мощности." },
+        "quote": { "block": 120, "text": "(a) these tests may have limited statistical power" }
+      },
+      {
+        "id": "l.rates", "of": "k.test", "effect": "weakens",
+        "text": { "en": "Some authors warn that checking assumptions alters error rates.", "ru": "Некоторые авторы предупреждают: проверка допущений меняет частоту ошибок." },
+        "quote": { "block": 120, "text": "(b) some authors warn against the use of assumption-checking tests as it alters the error rates of null hypothesis statistical testing" }
+      },
+      {
+        "id": "l.weak", "of": "k.example", "effect": "weakens",
+        "text": { "en": "Compound symmetry was not rejected here, but with little power.", "ru": "Составная симметрия здесь не отвергнута, но при малой мощности." },
+        "quote": { "block": 107, "text": "but keep in mind that power is probably very weak in this situation" }
+      }
+    ],
+    "relations": [
+      { "id": "e.power", "from": "k.power", "to": "k.proposal", "type": "supports", "inference": false, "quote": { "block": 26, "text": "Hence, I introduce a new proposal that I call a correlation-adjusted method" } },
+      { "id": "e.basic", "from": "k.basic", "to": "k.proposal", "type": "supports", "inference": true, "quote": null },
+      { "id": "e.same", "from": "k.same", "to": "k.proposal", "type": "supports", "inference": false, "quote": { "block": 3, "text": "This solution is shown to be similar to the other two for data satisfying the compound symmetry assumption." } },
+      { "id": "e.lmcm", "from": "k.lmcm", "to": "k.same", "type": "supports", "inference": true, "quote": null },
+      { "id": "e.example", "from": "k.example", "to": "k.proposal", "type": "supports", "inference": true, "quote": null },
+      { "id": "e.sphere", "from": "k.sphere", "to": "k.same", "type": "qualifies", "inference": false, "quote": { "block": 118, "text": "However, the correlation-adjusted method is not adequate when the data do not meet the compound symmetry assumption." } },
+      { "id": "e.liberal", "from": "k.liberal", "to": "k.same", "type": "qualifies", "inference": false, "quote": { "block": 3, "text": "It is found to be too liberal for data having homogeneous correlations and heterogeneous variances but a Welch correction for heterogeneous variances can be used." } },
+      { "id": "e.welch", "from": "k.welch", "to": "k.liberal", "type": "qualifies", "inference": false, "quote": { "block": 115, "text": "variability in these mean estimates was huge (8.4% and 9.3% respectively, almost 30 times larger than in the baseline simulation) so that this additional correction factor is not a safe approach" } },
+      { "id": "e.none", "from": "k.none", "to": "k.same", "type": "qualifies", "inference": false, "quote": { "block": 116, "text": "these situations require multivariate techniques which are not embedded in the present methods." } },
+      { "id": "e.test", "from": "k.test", "to": "k.sphere", "type": "depends-on", "inference": false, "quote": { "block": 120, "text": "However, the CA method is limited to data whose covariance matrix satisfies the compound symmetry assumption." } },
+      { "id": "e.rule", "from": "k.rule", "to": "k.sphere", "type": "depends-on", "inference": false, "quote": { "block": 120, "text": "If compound symmetry is rejected, a Mauchly test of sphericity could be performed and if it does not lead to rejection, CM or LM can be used" } }
+    ]
+  }
+}

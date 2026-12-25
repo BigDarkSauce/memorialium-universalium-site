@@ -1,0 +1,179 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u4",
+ "authored": "hand",
+ "languages": ["en", "ru"],
+ "source": {
+  "name": "Wikipedia: Recursion; Wikipedia: Recursive transition network",
+  "hash": "dcb1aaa1733bdcf4",
+  "unit": "Gödel, Escher, Bach course, lesson 4: recursion and nested networks. Pages: 1 Recursion (revision 1378327061), 2 Recursive transition network (revision 1297305477)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Recursive_transition_network&oldid=1297305477",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u4.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Recursion\" (revision 1378327061) and \"Recursive transition network\" (revision 1297305477), CC BY-SA 4.0. The dialogues, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Recursion» (правка 1378327061) и «Recursive transition network» (правка 1297305477), лицензия CC BY-SA 4.0. Диалоги, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": { "id": "C1" },
+ "latinNames": ["RTN"],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "I drew a door that opens onto a smaller copy of the same door.", "ru": "Я нарисовала дверь, которая открывается в уменьшенную копию той же двери." } },
+     { "who": "ground", "say": { "en": "And behind that one? Another, smaller still?", "ru": "А за ней? Ещё одна, ещё меньше?" } },
+     { "who": "figure", "say": { "en": "Until one is so small that it opens onto a plain wall.", "ru": "Пока одна не станет такой маленькой, что откроется просто в стену." } },
+     { "who": "ground", "say": { "en": "Then the wall is what lets you walk back out.", "ru": "Значит, стена и позволяет тебе выйти обратно." } }
+    ]
+   },
+   {
+    "id": "pebbles", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "ground", "say": { "en": "Each time you step through a door, drop a pebble.", "ru": "Каждый раз, проходя в дверь, бросай камешек." } },
+     { "who": "figure", "say": { "en": "And each time I come back out, I pick the last one up.", "ru": "А каждый раз, когда выхожу обратно, поднимаю последний." } },
+     { "who": "ground", "say": { "en": "The pile tells you how deep you are, and which door comes next.", "ru": "Куча скажет, как глубоко ты зашла и какая дверь следующая." } },
+     { "who": "figure", "say": { "en": "A pile where only the top can move… that is a stack!", "ru": "Куча, где двигать можно только верхний… да это же стек!" } }
+    ]
+   },
+   {
+    "id": "net", "kind": "rtn", "label": { "en": "Network B reads nested brackets", "ru": "Сеть B читает вложенные скобки" },
+    "grammar": { "main": "B", "networks": { "B": { "start": 0, "accept": [3], "arcs": [
+     { "from": 0, "to": 1, "label": "(" }, { "from": 1, "to": 2, "label": "B" }, { "from": 2, "to": 3, "label": ")" },
+     { "from": 1, "to": 3, "label": ")" }, { "from": 3, "to": 1, "label": "(" }
+    ] } } },
+    "input": "(()(()))", "base": [3]
+   },
+   {
+    "id": "short", "kind": "rtn", "label": { "en": "The same network, a short string", "ru": "Та же сеть, короткая строка" },
+    "grammar": { "main": "B", "networks": { "B": { "start": 0, "accept": [3], "arcs": [
+     { "from": 0, "to": 1, "label": "(" }, { "from": 1, "to": 2, "label": "B" }, { "from": 2, "to": 3, "label": ")" },
+     { "from": 1, "to": 3, "label": ")" }, { "from": 3, "to": 1, "label": "(" }
+    ] } } },
+    "input": "(())", "base": [3]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   { "id": "c.recursion", "type": "claim", "name": "recursion: a definition that depends on a simpler version of itself", "provenance": "SOURCE", "quote": "Recursion occurs when the definition of a concept or process depends on a simpler or previous version of itself.", "anchor": { "page": 1 } },
+   { "id": "c.rtn", "type": "claim", "name": "an RTN is a graph that represents the rules of a grammar", "provenance": "SOURCE", "quote": "A recursive transition network (\"RTN\") is a graph theoretical schematic used to represent the rules of a context-free grammar.", "anchor": { "page": 2 } },
+   { "id": "c.base", "type": "claim", "name": "the base case ends without recursion", "provenance": "SOURCE", "quote": "A simple base case (or cases) — a terminating scenario that does not use recursion to produce an answer", "anchor": { "page": 1 } },
+   { "id": "c.step", "type": "claim", "name": "the recursive step reduces cases toward the base case", "provenance": "SOURCE", "quote": "A recursive step — a set of rules that reduces all successive cases toward the base case.", "anchor": { "page": 1 } },
+   { "id": "c.nested", "type": "claim", "name": "parts of a well-formed sentence may be well-formed sentences: why RTNs are recursive", "provenance": "SOURCE", "quote": "The structural elements of a well-formed sentence may also be well-formed sentences by themselves, or they may be simpler structures. This is why RTNs are described as recursive.", "anchor": { "page": 2 } },
+   { "id": "c.embed", "type": "claim", "name": "a sentence can embed one category inside another", "provenance": "SOURCE", "quote": "There are many structures apart from sentences that can be defined recursively, and therefore many ways in which a sentence can embed instances of one category inside another.", "anchor": { "page": 1 } },
+   { "id": "c.procedure", "type": "claim", "name": "a recursive procedure invokes itself", "provenance": "SOURCE", "quote": "Recursion is the process a procedure goes through when one of the steps of the procedure involves invoking the procedure itself.", "anchor": { "page": 1 } },
+   { "id": "c.admin", "type": "claim", "name": "recursion needs bookkeeping of the open invocations", "provenance": "SOURCE", "quote": "Even if it is properly defined, a recursive procedure is not easy for humans to perform, as it requires distinguishing the new from the old, partially executed invocation of the procedure; this requires some administration as to how far various simultaneous instances of the procedures have progressed.", "anchor": { "page": 1 } },
+   { "id": "c.loop", "type": "claim", "name": "a recursive definition must skip the self-call in some cases", "provenance": "SOURCE", "quote": "When a procedure is thus defined, this immediately creates the possibility of an endless loop; recursion can only be properly used in a definition if the step in question is skipped in certain cases so that the procedure can complete.", "anchor": { "page": 1 } }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [{ "id": "q1", "answerNode": "n7" }, { "id": "q2", "answerNode": "m5" }],
+  "nodes": [
+   { "id": "n1", "question": "q1", "kind": "pose", "type": "concept", "claim": "c.recursion", "needs": [], "shows": { "plate": "talk" } },
+   { "id": "n2", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.rtn", "needs": ["n1"], "shows": { "plate": "net", "step": 0 } },
+   { "id": "n3", "question": "q1", "kind": "part", "type": "principle", "claim": "c.base", "also": ["c.step"], "needs": ["n2"], "shows": { "plate": "net", "step": 0, "marks": ["base"] } },
+   { "id": "n4", "question": "q1", "kind": "run", "type": "mechanism", "claim": "c.nested", "needs": ["n3"], "shows": { "plate": "net", "step": 7 } },
+   { "id": "n5", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.nested", "needs": ["n4"], "shows": { "plate": "net" },
+     "act": { "type": "derive", "form": "value", "plate": "net", "ask": { "what": "depth" } } },
+   { "id": "n6", "question": "q1", "kind": "transfer", "type": "mechanism", "claim": "c.rtn", "needs": ["n5"], "shows": { "plate": "net", "step": 0 },
+     "act": { "type": "transfer", "form": "pick", "plate": "net", "ask": { "what": "accepts" }, "options": ["o1", "o2", "o3", "o4"], "choices": ["o1", "o2", "o3", "o4"],
+       "values": { "o1": "(()", "o2": "())(", "o3": "(())()", "o4": ")(" },
+       "labels": { "o1": { "en": "string (()", "ru": "строка (()" }, "o2": { "en": "string ())(", "ru": "строка ())(" }, "o3": { "en": "string (())()", "ru": "строка (())()" }, "o4": { "en": "string )(", "ru": "строка )(" } } } },
+   { "id": "n7", "question": "q1", "kind": "reveal", "type": "outcome", "claim": "c.embed", "also": ["c.nested"], "needs": ["n6"], "shows": { "plate": "net", "marks": ["base"] } },
+   { "id": "m1", "question": "q2", "kind": "pose", "type": "concept", "claim": "c.procedure", "needs": [], "shows": { "plate": "pebbles" } },
+   { "id": "m2", "question": "q2", "kind": "whole", "type": "mechanism", "claim": "c.admin", "needs": ["m1"], "shows": { "plate": "short" } },
+   { "id": "m3", "question": "q2", "kind": "rebuild", "type": "mechanism", "claim": "c.admin", "needs": ["m2"], "shows": { "plate": "short" },
+     "act": { "type": "rebuild", "form": "order", "plate": "short", "ask": { "what": "trace" }, "items": ["e1", "e2", "e3", "e4", "e5", "e6"],
+       "values": { "e1": "read ( 1", "e2": "call B 2", "e3": "read ( 2", "e4": "read ) 2", "e5": "return B 2", "e6": "read ) 1" },
+       "labels": {
+        "e1": { "en": "read ( at depth 1", "ru": "прочесть ( на глубине 1" },
+        "e2": { "en": "call B, now at depth 2", "ru": "вызвать B, теперь глубина 2" },
+        "e3": { "en": "read ( at depth 2", "ru": "прочесть ( на глубине 2" },
+        "e4": { "en": "read ) at depth 2", "ru": "прочесть ) на глубине 2" },
+        "e5": { "en": "return from depth 2", "ru": "вернуться с глубины 2" },
+        "e6": { "en": "read ) at depth 1", "ru": "прочесть ) на глубине 1" } } } },
+   { "id": "m4", "question": "q2", "kind": "derive", "type": "mechanism", "claim": "c.procedure", "needs": ["m3"], "shows": { "plate": "net" },
+     "act": { "type": "derive", "form": "value", "plate": "net", "ask": { "what": "calls" } } },
+   { "id": "m5", "question": "q2", "kind": "recap", "type": "principle", "claim": "c.loop", "also": ["c.base"], "needs": ["m4"], "shows": { "plate": "net", "marks": ["base"] } }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Recursion and nested networks",
+   "q1.label": "Phrases inside phrases",
+   "q1.hook": "How deep can phrases nest?",
+   "q1.hookBody": "A network of states and arcs reads a string of brackets. One arc calls the whole network again, so a phrase can hold a phrase.",
+   "q2.label": "Finding the way back",
+   "q2.hook": "Where does each call return?",
+   "q2.hookBody": "Every call must end where it began. A stack of open networks keeps the way back: one entry for each call still running.",
+   "n1.title": "A definition inside itself",
+   "n1.body": "Recursion: a definition that depends on a simpler version of itself. Figure's doors open onto smaller doors, until one opens onto a wall.",
+   "n2.title": "A network of arcs",
+   "n2.body": "A recursive transition network: states joined by arcs. An arc reads a bracket or, with a shaded label, calls the network B, its own network included.",
+   "n3.title": "The base case",
+   "n3.body": "The marked arc closes at once and calls nothing: the base case. The shaded arc is the recursive step: a shorter bracket string inside.",
+   "n4.title": "Calls and returns",
+   "n4.body": "Each column is one move in reading (()(())): a read, a call or a return. Its height is how many networks are open.",
+   "n5.title": "How deep it goes",
+   "n5.body": "Follow the whole reading of (()(())). A call puts one more network on the stack; a return takes one off.",
+   "n5.ask": "The deepest stack, in networks",
+   "n6.title": "Which string is well formed?",
+   "n6.body": "The network reads only one of these strings from start to end. Which one?",
+   "n7.title": "Phrases in phrases",
+   "n7.body": "As in a sentence, a part of a well-formed string can be a well-formed string itself: that is what makes the network recursive.",
+   "m1.title": "A pile of pebbles",
+   "m1.body": "Recursion is a procedure invoking itself. Ground suggests a pebble for every door: the pile shows how deep one is and where to return.",
+   "m2.title": "Keeping count",
+   "m2.body": "Reading (()) move by move: B is called inside B, reads a pair, returns, and the outer call closes its own bracket.",
+   "m3.title": "Put the moves back",
+   "m3.body": "Six moves from reading (()), shuffled. Put them back in the order the network makes them.",
+   "m4.title": "Count the calls",
+   "m4.body": "In reading (()(())), count every call of B, the very first one included.",
+   "m4.ask": "Calls of B in the whole reading",
+   "m5.title": "Why it ends",
+   "m5.body": "A definition that calls itself could run forever. This one ends because the base case skips the call, and every string inside is shorter."
+  },
+  "ru": {
+   "title": "Рекурсия и вложенные сети",
+   "q1.label": "Фразы внутри фраз",
+   "q1.hook": "Насколько глубока вложенность?",
+   "q1.hookBody": "Сеть из состояний и дуг читает строку скобок. Одна дуга снова вызывает всю сеть, поэтому фраза может содержать фразу.",
+   "q2.label": "Дорога обратно",
+   "q2.hook": "Куда возвращается каждый вызов?",
+   "q2.hookBody": "Каждый вызов должен закончиться там, где начался. Стек открытых сетей хранит дорогу обратно: по записи на каждый идущий вызов.",
+   "n1.title": "Определение внутри себя",
+   "n1.body": "Рекурсия — определение, которое опирается на более простую версию себя. Двери Фигуры открываются в двери поменьше, пока одна не откроется в стену.",
+   "n2.title": "Сеть из дуг",
+   "n2.body": "Рекурсивная сеть переходов: состояния, соединённые дугами. Дуга читает скобку или, с затенённой меткой, вызывает сеть B, в том числе свою же.",
+   "n3.title": "Базовый случай",
+   "n3.body": "Выделенная дуга закрывает скобку сразу и ничего не вызывает: это базовый случай. Затенённая дуга — рекурсивный шаг: внутри строка короче.",
+   "n4.title": "Вызовы и возвраты",
+   "n4.body": "Каждый столбик — один ход чтения (()(())): чтение скобки, вызов или возврат. Его высота — сколько сетей открыто.",
+   "n5.title": "Как глубоко",
+   "n5.body": "Пройдите всё чтение (()(())). Вызов кладёт в стек ещё одну сеть, возврат снимает одну.",
+   "n5.ask": "Наибольшая глубина стека, в сетях",
+   "n6.title": "Какая строка правильна?",
+   "n6.body": "Сеть прочтёт от начала до конца только одну из этих строк. Какую?",
+   "n7.title": "Фразы во фразах",
+   "n7.body": "Как в предложении, часть правильной строки сама может быть правильной строкой: поэтому сеть и называют рекурсивной.",
+   "m1.title": "Куча камешков",
+   "m1.body": "Рекурсия — процедура, вызывающая саму себя. Фон предлагает камешек на каждую дверь: куча показывает глубину и куда возвращаться.",
+   "m2.title": "Ведём учёт",
+   "m2.body": "Чтение (()) ход за ходом: B вызывается внутри B, читает пару, возвращается, а внешний вызов закрывает свою скобку.",
+   "m3.title": "Верните ходы",
+   "m3.body": "Шесть ходов из чтения (()), перемешаны. Расставьте их в том порядке, в каком их делает сеть.",
+   "m4.title": "Сосчитайте вызовы",
+   "m4.body": "В чтении (()(())) сосчитайте каждый вызов B, включая самый первый.",
+   "m4.ask": "Вызовов B за всё чтение",
+   "m5.title": "Почему чтение кончается",
+   "m5.body": "Определение, вызывающее себя, могло бы идти вечно. Это кончается: базовый случай обходит вызов, а каждая вложенная строка короче."
+  }
+ }
+}

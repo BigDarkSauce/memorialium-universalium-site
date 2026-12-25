@@ -1,0 +1,62 @@
+{
+  "format": "mu-scene/1",
+  "id": "packet-queue",
+  "kind": "scene",
+  "title": "A line at a router: why delay explodes near full load",
+  "epistemic": {
+    "represents": "Packets arriving at random at a router that forwards them one at a time, with a buffer that holds those waiting.",
+    "question": "What happens to the line when packets arrive nearly as fast as the router can send them on?",
+    "assumptions": ["Packets arrive independently of one another, at a steady average rate.", "The router serves the one at the head of the line; a packet that finds the buffer full is dropped."],
+    "simplifications": ["One link, one buffer, no retransmission: a dropped packet is gone.", "Every packet takes about the same time to send, give or take chance."],
+    "behaviour": "stochastic",
+    "establishes": ["Every packet that arrived is either sent, waiting, being sent or dropped.", "When arrivals outrun service the buffer fills and packets are lost."],
+    "cannot": ["Tell how a real network, whose senders slow down when packets are lost, would behave."],
+    "check": {
+      "kind": "check",
+      "prompt": "Packets now arrive faster than the router can forward them. What happens to the buffer?",
+      "options": [
+        { "text": "It fills, then packets are dropped", "why": "The line grows by the difference between the two rates until there is no room left." },
+        { "text": "It settles at a steady length", "why": "A steady length needs service to keep up with arrivals on average." },
+        { "text": "The router speeds up", "why": "The service rate is a property of the link; it does not rise with the load." }
+      ],
+      "answer": 0,
+      "confidence": true
+    }
+  },
+  "place": { "env": "board" },
+  "actors": [
+    { "id": "sender", "name": "Sender", "prop": "server", "p": { "variant": "tower", "tone": "d" }, "at": "left", "role": "agent" },
+    { "id": "lane", "name": "Buffer", "prop": "queue-lane", "p": { "variant": "buffer", "size": 1.4 }, "at": "centre", "role": "path" },
+    { "id": "packets", "name": "Packets waiting", "prop": "packet", "p": { "variant": "envelope", "count": 12, "tone": "a" }, "at": "in:lane", "role": "subject" },
+    { "id": "router", "name": "Router", "prop": "server", "p": { "variant": "rack", "tone": "b" }, "at": "right", "role": "agent" },
+    { "id": "load", "name": "Load meter", "prop": "meter", "p": { "variant": "voltmeter" }, "at": "on:router", "role": "gauge" }
+  ],
+  "quantities": [
+    { "id": "length", "label": "Waiting", "unit": "packets", "show": { "on": "packets", "as": "count" }, "source": "illustrative" },
+    { "id": "busy", "label": "Router busy", "unit": "%", "expr": "util * 100", "show": { "on": "load", "as": "dial", "span": [0, 100] }, "source": "illustrative" },
+    { "id": "served", "label": "Sent on", "unit": "packets", "show": { "on": "router", "as": "tag" }, "source": "illustrative" },
+    { "id": "lost", "label": "Dropped", "unit": "packets", "show": { "on": "lane", "as": "tag" }, "source": "illustrative" }
+  ],
+  "rule": {
+    "kernel": "queue",
+    "wire": { "lane": "lane", "servers": ["router"], "items": "packets" },
+    "params": { "arrive": "rate", "serve": 1.25, "cap": 12 },
+    "vars": {
+      "rate": { "type": "real", "min": 0.2, "max": 4, "init": 1, "unit": "per s", "source": "illustrative", "label": "Packets arriving" }
+    }
+  },
+  "steps": [
+    { "for": "s1", "do": [{ "verb": "add", "who": ["sender", "lane", "router"], "order": "left-right" }],
+      "shot": "establish", "callout": { "on": "router", "text": "One link, one line" } },
+    { "for": "s2", "do": [{ "verb": "add", "who": ["packets", "load"] }, { "verb": "set", "who": "sender", "set": { "rate": 3 } }, { "verb": "emit", "who": "sender", "fx": "flow", "to": "lane" }, { "verb": "run", "who": "router" }],
+      "shot": "medium", "on": ["lane", "packets"], "run": { "for": 6 }, "callout": { "on": "packets", "text": "Packets wait their turn" } },
+    { "for": "s3", "do": [{ "verb": "set", "who": "sender", "set": { "rate": 0.5 } }, { "verb": "run", "who": "router" }],
+      "shot": "two", "on": ["packets", "router"], "run": { "for": 6 }, "callout": { "on": "router", "text": "Sent on, one by one" } },
+    { "for": "s4", "do": [{ "verb": "set", "who": "sender", "set": { "rate": 2.5 } }, { "verb": "compare", "who": "packets" }, { "verb": "run", "who": "router" }],
+      "shot": "two", "on": ["sender", "packets"], "run": { "until": "overflow", "for": 60, "rate": 2 }, "callout": { "on": "packets", "text": "Arrivals outrun the router" } },
+    { "for": "s5", "do": [{ "verb": "point", "who": ["load", "router"] }],
+      "shot": "close", "on": "load", "callout": { "on": "load", "text": "The router never rests" } },
+    { "for": "s6", "do": [{ "verb": "point", "who": "sender" }],
+      "shot": "handover", "callout": { "on": "sender", "text": "Slow the arrivals yourself" } }
+  ]
+}

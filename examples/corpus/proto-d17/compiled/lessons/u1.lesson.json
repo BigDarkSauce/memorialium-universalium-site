@@ -1,0 +1,804 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d17",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "latinNames": [
+    "ABOx",
+    "SHCal"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "139d57717abb4383",
+    "unit": "Towards an Accurate and Precise Chronology for the Colonization of Australia: The Example of Riwi, Kimberley, Western Australia (PLoS ONE 11(9): e0160123, 2016), sections 1.2, 1.3, 2.2, 4.2 and 4.5, Table 1, author contributions and references, pages 1-24",
+    "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0160123&type=printable",
+    "licence": "Copyright: © 2016 Wood et al. This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.",
+    "publisher": "Public Library of Science (PLOS ONE)",
+    "path": "examples/protos/d17/original.pdf"
+  },
+  "attribution": {
+    "en": "R. Wood, Z. Jacobs, D. Vannieuwenhuyse, J. Balme, S. O'Connor and R. Whitau, Towards an Accurate and Precise Chronology for the Colonization of Australia: The Example of Riwi, Kimberley, Western Australia, PLoS ONE 11(9): e0160123, 2016. © 2016 Wood et al.; open access under the Creative Commons Attribution licence (CC BY 4.0). Adapted into a lesson: passages selected and arranged; the timeline of how the site was dated is the lesson's, built from years the article states. The ages of the deposits are the article's printed ranges, never recomputed.",
+    "ru": "R. Wood, Z. Jacobs, D. Vannieuwenhuyse, J. Balme, S. O'Connor и R. Whitau, Towards an Accurate and Precise Chronology for the Colonization of Australia: The Example of Riwi, Kimberley, Western Australia, PLoS ONE 11(9): e0160123, 2016. © 2016 Wood et al.; открытый доступ по лицензии Creative Commons Attribution (CC BY 4.0). Адаптировано в урок: фрагменты отобраны и выстроены; лента того, как датировали памятник, составлена уроком из лет, названных в статье. Возрасты отложений — интервалы, напечатанные в статье, они не пересчитывались."
+  },
+  "pattern": {
+    "id": "B1"
+  },
+  "model": {
+    "format": "mu-chron/1",
+    "span": {
+      "from": 1999,
+      "to": 2016
+    },
+    "actors": [
+      {
+        "id": "a.abox",
+        "name": {
+          "en": "ABOx-SC",
+          "ru": "ABOx-SC"
+        },
+        "born": 1999,
+        "claim": "c.ref28"
+      },
+      {
+        "id": "a.bayes",
+        "name": {
+          "en": "Bayesian analysis",
+          "ru": "байесовский анализ"
+        },
+        "born": 2009,
+        "claim": "c.ref31"
+      },
+      {
+        "id": "a.shcal",
+        "name": {
+          "en": "SHCal13",
+          "ru": "SHCal13"
+        },
+        "born": 2013,
+        "claim": "c.ref30"
+      }
+    ],
+    "events": [
+      {
+        "id": "e.trench",
+        "label": {
+          "en": "test trench",
+          "ru": "пробная траншея"
+        },
+        "when": {
+          "from": "1999",
+          "basis": "stated"
+        },
+        "claim": "c.trench"
+      },
+      {
+        "id": "e.abox",
+        "label": {
+          "en": "ABOx-SC method",
+          "ru": "метод очистки"
+        },
+        "when": {
+          "from": "1999",
+          "basis": "stated"
+        },
+        "claim": "c.ref28"
+      },
+      {
+        "id": "e.balme",
+        "label": {
+          "en": "Balme's six dates",
+          "ru": "шесть дат Балм"
+        },
+        "when": {
+          "from": "2000",
+          "basis": "stated"
+        },
+        "claim": "c.ref15"
+      },
+      {
+        "id": "e.oxcal",
+        "label": {
+          "en": "Bayesian method",
+          "ru": "байесовский метод"
+        },
+        "when": {
+          "from": "2009",
+          "basis": "stated"
+        },
+        "claim": "c.ref31"
+      },
+      {
+        "id": "e.shcal",
+        "label": {
+          "en": "SHCal13 curve",
+          "ru": "южная кривая"
+        },
+        "when": {
+          "from": "2013",
+          "basis": "stated"
+        },
+        "claim": "c.ref30"
+      },
+      {
+        "id": "e.revisit",
+        "label": {
+          "en": "back to Riwi",
+          "ru": "возвращение в Риви"
+        },
+        "when": {
+          "from": "2013",
+          "basis": "stated"
+        },
+        "claim": "c.revisit"
+      },
+      {
+        "id": "e.paper",
+        "label": {
+          "en": "Riwi chronology",
+          "ru": "хронология Риви"
+        },
+        "when": {
+          "from": "2016-09",
+          "basis": "stated"
+        },
+        "claim": "c.published"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r.trench-balme",
+        "from": "e.trench",
+        "to": "e.balme",
+        "type": "leads-to"
+      },
+      {
+        "id": "r.abox-balme",
+        "from": "e.abox",
+        "to": "e.balme",
+        "type": "before"
+      },
+      {
+        "id": "r.oxcal-paper",
+        "from": "e.oxcal",
+        "to": "e.paper",
+        "type": "before"
+      },
+      {
+        "id": "r.revisit-paper",
+        "from": "e.revisit",
+        "to": "e.paper",
+        "type": "leads-to"
+      },
+      {
+        "id": "r.shcal-paper",
+        "from": "e.shcal",
+        "to": "e.paper",
+        "type": "before"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s.balme",
+        "label": {
+          "en": "Balme, report",
+          "ru": "Балм, отчёт"
+        },
+        "kind": "primary",
+        "made": {
+          "from": "2000",
+          "basis": "stated"
+        },
+        "about": [
+          "e.trench"
+        ],
+        "claim": "c.ref15",
+        "attribution": "Balme J (2000) Excavations revealing 40,000 years of occupation at Mimbi Caves"
+      },
+      {
+        "id": "s.paper",
+        "label": {
+          "en": "Wood et al., article",
+          "ru": "Вуд и др., статья"
+        },
+        "kind": "primary",
+        "made": {
+          "from": "2016-09",
+          "basis": "stated"
+        },
+        "about": [
+          "e.revisit"
+        ],
+        "claim": "c.published",
+        "witness": "c.fieldwork",
+        "attribution": "Wood R et al. (2016) PLoS ONE 11(9): e0160123"
+      }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.trench",
+        "type": "claim",
+        "name": "in 1999 a test trench 1 m wide and 50 cm deep was dug at Riwi",
+        "provenance": "SOURCE",
+        "quote": "In 1999, a 1 m wide and 50 cm deep test trench was excavated",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.balme-six",
+        "type": "claim",
+        "name": "using six radiocarbon ages from the first dig, Balme suggested the upper package was Holocene and the strong brown sequence Pleistocene",
+        "provenance": "SOURCE",
+        "quote": "Using six 14C ages on charcoal from the initial excavation, Balme [15] suggested that the upper package of sediments was Holocene and the deeper strong brown sequence Pleistocene (Table 1).",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.ref15",
+        "type": "claim",
+        "name": "Balme published the excavation in Australian Archaeology in 2000",
+        "provenance": "SOURCE",
+        "quote": "Balme J. Excavations revealing 40,000 years of occupation at Mimbi Caves, south central Kimberley, Western Australia. Australian Archaeology. 2000",
+        "anchor": {
+          "page": 23
+        }
+      },
+      {
+        "id": "c.ref28",
+        "type": "claim",
+        "name": "the wet oxidation, stepped-combustion method for old charcoal was published in 1999",
+        "provenance": "SOURCE",
+        "quote": "Radiocarbon dating of \"old\" charcoal using a wet oxidation, stepped-combustion procedure. Radiocarbon. 1999",
+        "anchor": {
+          "page": 24
+        }
+      },
+      {
+        "id": "c.hearth41",
+        "type": "claim",
+        "name": "a hearth sample cleaned with ABOx-SC gave 41,300 ± 1020 BP, one of Australia's earliest dates on human activity",
+        "provenance": "SOURCE",
+        "quote": "a sample collected from a hearth prepared using acid-base-oxidation with stepped combustion (ABOx-SC) [28] gave an age of 46890–43040 cal BP at 95.4% probability (41,300 ± 1020 BP, ANUA-13005) [15, 29], one of the earliest dates on a sample directly associated with human activity in Australia.",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.calib",
+        "type": "claim",
+        "name": "the radiocarbon dates are calibrated against SHCal13 in OxCal",
+        "provenance": "SOURCE",
+        "quote": "Radiocarbon dates have been calibrated against SHCal13 [30] in OxCal v.4.2 [31]",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.ref30",
+        "type": "claim",
+        "name": "the SHCal13 calibration curve was published in 2013",
+        "provenance": "SOURCE",
+        "quote": "Shcal13 Southern Hemisphere calibration, 0–50,000 years cal BP. Radiocarbon. 2013",
+        "anchor": {
+          "page": 24
+        }
+      },
+      {
+        "id": "c.ref31",
+        "type": "claim",
+        "name": "Bayesian analysis of radiocarbon dates was published in 2009",
+        "provenance": "SOURCE",
+        "quote": "Ramsey CB. Bayesian analysis of radiocarbon dates. Radiocarbon. 2009",
+        "anchor": {
+          "page": 24
+        }
+      },
+      {
+        "id": "c.table1",
+        "type": "claim",
+        "name": "the article's first table gives the dates Balme published",
+        "provenance": "SOURCE",
+        "quote": "Published dates from Riwi [15].",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.revisit",
+        "type": "claim",
+        "name": "the site was revisited in 2013",
+        "provenance": "SOURCE",
+        "quote": "In 2013, the site was revisited with a permit provided by the Department of Aboriginal Affairs",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.squares",
+        "type": "claim",
+        "name": "the first square was taken to bedrock and three more squares were opened",
+        "provenance": "SOURCE",
+        "quote": "The remaining quadrants of the original 1 m2 test pit (Square 1) were excavated to bedrock and the excavations were expanded by an additional three 1 m2 test pits (Squares 3, 4 and 5)",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.omitted",
+        "type": "claim",
+        "name": "one date was not finite and could not enter the model; an obvious outlier from bioturbated SU1 and two samples from the interface of the Holocene units were left out",
+        "provenance": "SOURCE",
+        "quote": "Wk-7607 is not finite and could not be included in the model. We also omitted one very obvious outlier from the relatively bioturbated stratigraphic unit SU1 (SANU-38220, square 4, which decreased the convergence of previous models), and two samples found at the interface between the two Holocene SUs (SANU-38221 from square 4 and SANU-39505, square 3).",
+        "anchor": {
+          "page": 15
+        }
+      },
+      {
+        "id": "c.hearth-safe",
+        "type": "claim",
+        "name": "every outlier was detrital charcoal from outside hearths, no hearth sample was an outlier, and the article thinks this likely shows minor movement of charcoal",
+        "provenance": "SOURCE",
+        "quote": "all were detrital charcoal pieces found outside hearth features. No charcoal sample collected from a hearth feature was identified as an outlier. It is likely that these outliers suggest minor movement of charcoal through the sediment.",
+        "anchor": {
+          "page": 15
+        }
+      },
+      {
+        "id": "c.artefacts",
+        "type": "claim",
+        "name": "artefacts deeper than the first hearth may be slightly earlier or pushed down, which cannot be tested; their maximum possible age is similar to the hearth's",
+        "provenance": "SOURCE",
+        "quote": "Some lithic artefacts were found at a greater depth, but it is not possible to test whether they are slightly earlier than the hearth feature or if they were associated with the hearth, e.g. were lying on an uneven surface or pushed to a greater depth through trampling. However, given the rapid sedimentation at the top of layer 12 as indicated by the OSL dates, the maximum possible age of these is similar to the hearth feature.",
+        "anchor": {
+          "page": 17
+        }
+      },
+      {
+        "id": "c.first-hearth",
+        "type": "claim",
+        "name": "the first hearth started to form at 46.4–44.6 cal kBP, the earliest secure date of human occupation in the cave",
+        "provenance": "SOURCE",
+        "quote": "The model suggests that the hearth started to form at 46.4–44.6 cal kBP (Transition 12 mid/ 12 top, Radiocarbon model), giving the earliest secure date of human occupation in the cave.",
+        "anchor": {
+          "page": 17
+        }
+      },
+      {
+        "id": "c.published",
+        "type": "claim",
+        "name": "the article was published in September 2016",
+        "provenance": "SOURCE",
+        "quote": "Published: September 21, 2016",
+        "anchor": {
+          "page": 1
+        }
+      },
+      {
+        "id": "c.fieldwork",
+        "type": "claim",
+        "name": "the authors obtained gamma measurements at three depths down the sampled column and one in a sample hole",
+        "provenance": "SOURCE",
+        "quote": "we obtained measurements at 3 depths down this column (25, 60 and 90 cm below the surface) and an additional measurement in the sample hole left after collecting sample Riwi-3",
+        "anchor": {
+          "page": 14
+        }
+      },
+      {
+        "id": "c.performed",
+        "type": "claim",
+        "name": "four of the article's six authors performed the experiments",
+        "provenance": "SOURCE",
+        "quote": "Performed the experiments: R Wood ZJ DV R Whitau.",
+        "anchor": {
+          "page": 22
+        }
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n11"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.trench",
+        "needs": [],
+        "shows": {
+          "events": [
+            "e.trench"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.balme-six",
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "events": [
+            "e.balme"
+          ],
+          "relations": [
+            "r.trench-balme"
+          ]
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "predict",
+        "type": "evidence",
+        "claim": "c.ref15",
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "sources": [
+            "s.balme"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "source",
+          "choices": [
+            "o.soon",
+            "o.lab",
+            "o.redone"
+          ],
+          "source": "s.balme",
+          "options": [
+            {
+              "id": "o.soon",
+              "kind": "primary"
+            },
+            {
+              "id": "o.lab",
+              "kind": "secondary"
+            },
+            {
+              "id": "o.redone",
+              "kind": "secondary"
+            }
+          ]
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.hearth41",
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "events": [
+            "e.abox"
+          ],
+          "relations": [
+            "r.abox-balme"
+          ]
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "derive",
+        "type": "condition",
+        "claim": "c.calib",
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "events": [
+            "e.shcal"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "place",
+          "event": "e.shcal"
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "reveal",
+        "type": "evidence",
+        "claim": "c.table1",
+        "needs": [
+          "n5"
+        ],
+        "act": {
+          "type": "transfer",
+          "form": "anachronism",
+          "choices": [
+            "t.cal",
+            "t.abox",
+            "t.bayes"
+          ],
+          "statements": [
+            {
+              "id": "t.cal",
+              "actor": "a.shcal",
+              "event": "e.balme"
+            },
+            {
+              "id": "t.abox",
+              "actor": "a.abox",
+              "event": "e.balme"
+            },
+            {
+              "id": "t.bayes",
+              "actor": "a.bayes",
+              "event": "e.paper"
+            }
+          ]
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.squares",
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "events": [
+            "e.revisit"
+          ]
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.omitted",
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "events": [
+            "e.oxcal"
+          ]
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "reveal",
+        "type": "evidence",
+        "claim": "c.hearth-safe",
+        "needs": [
+          "n8"
+        ],
+        "shows": {
+          "events": [
+            "e.paper"
+          ],
+          "relations": [
+            "r.oxcal-paper"
+          ]
+        }
+      },
+      {
+        "id": "n10",
+        "question": "q1",
+        "kind": "contrast",
+        "type": "alternative",
+        "claim": "c.artefacts",
+        "needs": [
+          "n9"
+        ],
+        "shows": {
+          "relations": [
+            "r.revisit-paper"
+          ]
+        }
+      },
+      {
+        "id": "n11",
+        "question": "q1",
+        "kind": "recap",
+        "type": "outcome",
+        "claim": "c.first-hearth",
+        "needs": [
+          "n10"
+        ],
+        "shows": {
+          "relations": [
+            "r.shcal-paper"
+          ]
+        }
+      },
+      {
+        "id": "n12",
+        "question": "q1",
+        "kind": "rebuild",
+        "type": "outcome",
+        "claim": "c.first-hearth",
+        "needs": [
+          "n11"
+        ],
+        "act": {
+          "type": "rebuild",
+          "form": "order",
+          "events": [
+            "e.trench",
+            "e.balme",
+            "e.oxcal",
+            "e.shcal",
+            "e.paper"
+          ]
+        }
+      },
+      {
+        "id": "n13",
+        "question": "q1",
+        "kind": "transfer",
+        "type": "principle",
+        "claim": "c.fieldwork",
+        "needs": [
+          "n12"
+        ],
+        "shows": {
+          "sources": [
+            "s.paper"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "source",
+          "choices": [
+            "o.firsthand",
+            "o.late",
+            "o.cites"
+          ],
+          "source": "s.paper",
+          "options": [
+            {
+              "id": "o.firsthand",
+              "kind": "primary"
+            },
+            {
+              "id": "o.late",
+              "kind": "secondary"
+            },
+            {
+              "id": "o.cites",
+              "kind": "secondary"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "Dating the first people at Riwi",
+      "q1.label": "First at Riwi: what did 2016 find?",
+      "q1.hook": "Which dates can we trust?",
+      "q1.hookBody": "Stone tools lie deeper than Riwi's first hearth, and some charcoal dates sit out of order. Before reading on: when did people first occupy the cave?",
+      "n1.title": "A test trench, 1999",
+      "n1.body": "Riwi is a deep cave in the Kimberley, Western Australia. In 1999 a test trench 1 m wide and 50 cm deep was dug there.",
+      "n2.title": "Six dates, two packages",
+      "n2.body": "Using six radiocarbon ages on the trench's charcoal, Balme suggested the grey upper deposits were Holocene, the strong brown sequence beneath Pleistocene.",
+      "n3.title": "Primary or not?",
+      "n3.body": "Balme's report on the trench came out in 2000, a year after the digging. Is it a primary source for the trench? Guess before reading on.",
+      "n3.o.soon": "Yes: written by the digger, soon after",
+      "n3.o.lab": "No: it reports laboratory dates",
+      "n3.o.redone": "No: the site was dug again later",
+      "n4.title": "A hearth near the limit",
+      "n4.body": "One hearth sample, cleaned by the ABOx-SC method, gave 41,300 ± 1020 BP: among Australia's earliest dates on a sample directly tied to people.",
+      "n5.title": "The curve's own year",
+      "n5.body": "Riwi's tables print radiocarbon ages as calendar ranges, calibrated against the curve SHCal13. Its name carries its year: type the year it was published.",
+      "n5.ask": "Year",
+      "n6.title": "Who calibrated the table?",
+      "n6.body": "The article's first table gives Balme's six dates, five with calibrated ranges. One statement below cannot be true, by the dates of the tools in it. Which?",
+      "t.cal": "Balme's 2000 report calibrated its dates against SHCal13",
+      "t.abox": "Balme's 2000 report included a date on ABOx-SC charcoal",
+      "t.bayes": "The 2016 article modelled the dates with Bayesian statistics",
+      "n7.title": "Back to bedrock",
+      "n7.body": "In 2013 the team returned, took the first square down to bedrock and opened three more squares beside it.",
+      "n8.title": "Samples left out",
+      "n8.body": "One date was not finite and could not enter the Bayesian model; three more were left out: an obvious outlier from churned SU1, two at the Holocene interface.",
+      "n9.title": "Hearths hold, scatter strays",
+      "n9.body": "The model flagged six more outliers, all scattered charcoal outside hearths; no hearth sample was one. The article thinks this likely shows minor movement of charcoal.",
+      "n10.title": "Deeper is not older",
+      "n10.body": "Some stone artefacts lay deeper than the first hearth: slightly earlier, or trampled down? Untestable, but rapid sedimentation puts their maximum age near the hearth's.",
+      "n11.title": "The first secure date",
+      "n11.body": "The first hearth, at the top of layer 12, began to form 46.4–44.6 cal kBP: the earliest secure date of people in Riwi.",
+      "n12.title": "Put them in order",
+      "n12.body": "Five events leave the line; the axis and the other cards stay. Order them by year, earliest first. Only one of them happened at the cave.",
+      "n13.title": "Late, but first-hand?",
+      "n13.body": "The 2016 article came out three years after the 2013 dig. Its authors write 'we obtained measurements' at three depths in the deposit. Primary for that dig?",
+      "act.check": "Check",
+      "act.show": "Show me",
+      "act.right": "Right.",
+      "act.wrong": "Not yet: try again or ask to be shown.",
+      "kind.primary": "primary",
+      "kind.secondary": "secondary",
+      "basis.stated": "year stated in the article",
+      "basis.computed": "year computed from the article",
+      "basis.inference": "year inferred",
+      "n13.o.firsthand": "Yes: its authors report their own work at the site",
+      "n13.o.late": "No: it came out three years after the dig",
+      "n13.o.cites": "No: it cites Balme's earlier report"
+    },
+    "ru": {
+      "title": "Когда люди пришли в Риви",
+      "q1.label": "Первые в Риви: что нашли к 2016?",
+      "q1.hook": "Каким датам можно верить?",
+      "q1.hookBody": "Каменные орудия лежат глубже первого очага Риви, а некоторые даты по углю нарушают порядок слоёв. Прежде чем читать дальше: когда люди впервые заселили пещеру?",
+      "n1.title": "Пробная траншея, 1999",
+      "n1.body": "Риви — глубокая пещера в Кимберли, Западная Австралия. В 1999 году там вырыли пробную траншею шириной 1 м и глубиной 50 см.",
+      "n2.title": "Шесть дат, две толщи",
+      "n2.body": "По шести радиоуглеродным датам на угле из траншеи Балм предположила, что верхние серые отложения — голоцен, а бурая толща под ними — плейстоцен.",
+      "n3.title": "Первичный или нет?",
+      "n3.body": "Отчёт Балм о траншее вышел в 2000 году, через год после раскопок. Первичный ли это источник о траншее? Предположите, прежде чем читать дальше.",
+      "n3.o.soon": "Да: его вскоре написала сама исследовательница",
+      "n3.o.lab": "Нет: в нём лабораторные даты",
+      "n3.o.redone": "Нет: памятник потом копали снова",
+      "n4.title": "Очаг у предела метода",
+      "n4.body": "Образец из очага, очищенный ступенчатым сжиганием (ABOx-SC), дал 41,300 ± 1020 BP — одну из самых ранних в Австралии дат, прямо связанных с людьми.",
+      "n5.title": "Год самой кривой",
+      "n5.body": "В таблицах Риви радиоуглеродные возрасты переведены в календарные интервалы по южной кривой SHCal13. Её год скрыт в названии: введите год публикации.",
+      "n5.ask": "Год",
+      "n6.title": "Кто калибровал таблицу?",
+      "n6.body": "Первая таблица статьи даёт шесть дат Балм, пять из них с калиброванными интервалами. Одно утверждение ниже невозможно по датам упомянутых методов. Какое?",
+      "t.cal": "В отчёте Балм 2000 года даты откалиброваны по южной кривой",
+      "t.abox": "В отчёт Балм 2000 года вошла дата по углю, очищенному ступенчатым сжиганием",
+      "t.bayes": "В статье 2016 года даты обработаны байесовской моделью",
+      "n7.title": "До коренной породы",
+      "n7.body": "В 2013 году команда вернулась, довела первый квадрат до коренной породы и заложила рядом ещё три.",
+      "n8.title": "Отложенные образцы",
+      "n8.body": "Одна дата не конечна и не вошла в байесовскую модель; ещё три отложили: явный выброс из перемешанного слоя SU1 и две с границы голоценовых слоёв.",
+      "n9.title": "Очаги надёжны, россыпь — нет",
+      "n9.body": "Модель отметила ещё шесть выбросов: всё это рассеянный уголь вне очагов; ни один образец из очага выбросом не оказался. Авторы считают вероятным небольшое смещение угля.",
+      "n10.title": "Глубже — не значит старше",
+      "n10.body": "Часть каменных орудий лежала глубже первого очага: чуть старше или втоптаны? Проверить нельзя, но быстрое осадконакопление делает их предельный возраст близким к возрасту очага.",
+      "n11.title": "Первая надёжная дата",
+      "n11.body": "Первый очаг, в верхней части слоя 12, начал формироваться 46.4–44.6 тыс. кал. л. н. — самая ранняя надёжная дата присутствия людей в Риви.",
+      "n12.title": "Расставьте по порядку",
+      "n12.body": "Пять событий убраны с ленты; ось и остальные карточки остаются. Расставьте их по годам, от раннего к позднему. Лишь одно из них произошло в пещере.",
+      "n13.title": "Поздно, но из первых рук?",
+      "n13.body": "Статья 2016 года вышла через три года после раскопок 2013 года. Авторы пишут: «мы провели измерения» на трёх глубинах в отложениях. Первичный ли это источник о раскопках?",
+      "act.check": "Проверить",
+      "act.show": "Показать",
+      "act.right": "Верно.",
+      "act.wrong": "Пока нет: попробуйте ещё раз или попросите показать.",
+      "kind.primary": "первичный",
+      "kind.secondary": "вторичный",
+      "basis.stated": "год указан в статье",
+      "basis.computed": "год вычислен из статьи",
+      "basis.inference": "год выведен",
+      "n13.o.firsthand": "Да: авторы сообщают о своей работе на памятнике",
+      "n13.o.late": "Нет: она вышла через три года после раскопок",
+      "n13.o.cites": "Нет: в ней есть ссылки на отчёт Балм"
+    }
+  }
+}

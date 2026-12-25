@@ -1,0 +1,124 @@
+/*
+ * The cinematic lesson room (docs/rebuild/lesson3/00-DESIGN.md): the stage of the films beside a card, a journey of
+ * readable step cards at the foot, a map of the reasoning. Colours from the --mu-cine-* tokens only.
+ */
+.l3 { --l3-top: 64px; --l3-card: 420px; --l3-strip: 148px; }
+.l3 .cine-stage { inset: var(--l3-top) var(--l3-card) var(--l3-strip) 0; }
+.l3-ui { position: absolute; inset: 0; pointer-events: none; font-family: var(--mu-font-sans); color: var(--mu-cine-text); }
+.l3-ui > * { pointer-events: auto; }
+.l3-ui.is-free .cine-labels { opacity: 0.6; }
+
+.l3-top { position: absolute; top: 0; left: 0; right: 0; height: var(--l3-top); display: flex; align-items: center; gap: 18px; padding: 0 18px; border-bottom: 1px solid color-mix(in srgb, var(--mu-cine-dim) 22%, transparent); background: color-mix(in srgb, var(--mu-cine-night) 92%, transparent); }
+.l3-title { margin: 0; font: italic 400 24px/1.1 var(--mu-font-serif); white-space: nowrap; }
+.l3-qbar { display: flex; gap: 8px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.l3-q { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--mu-cine-dim) 40%, transparent); background: transparent; color: var(--mu-cine-text); font: 500 15px/1.2 var(--mu-font-sans); cursor: pointer; white-space: nowrap; }
+.l3-q[aria-current="true"] { border-color: var(--mu-cine-gold); background: color-mix(in srgb, var(--mu-cine-gold) 12%, transparent); }
+.l3-q:disabled { opacity: 0.45; cursor: default; }
+.l3-q__n { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--mu-cine-gold) 22%, transparent); color: var(--mu-cine-gold); font-weight: 700; font-size: 13px; }
+.l3-q__ok { color: var(--mu-cine-thread); font-weight: 700; }
+.l3-tools { display: flex; gap: 8px; }
+.l3-btn { padding: 8px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--mu-cine-dim) 45%, transparent); background: transparent; color: var(--mu-cine-text); font: 500 15px/1.1 var(--mu-font-sans); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.l3-btn:hover:not(:disabled) { border-color: var(--mu-cine-gold); }
+.l3-btn:disabled { opacity: 0.45; cursor: default; }
+.l3-btn[aria-pressed="true"], .l3-btn[aria-expanded="true"] { background: var(--mu-cine-gold); color: var(--mu-cine-night); border-color: var(--mu-cine-gold); }
+.l3-btn--go { background: var(--mu-cine-gold); color: var(--mu-cine-night); border-color: var(--mu-cine-gold); font-weight: 700; }
+.l3-btn:focus-visible, .l3-q:focus-visible, .l3-step:focus-visible, .l3-node:focus-visible, .l3-choice:focus-visible { outline: 2px solid var(--mu-cine-light); outline-offset: 2px; }
+
+.l3-card { position: absolute; top: calc(var(--l3-top) + 12px); right: 12px; bottom: 12px; width: calc(var(--l3-card) - 24px); overflow-y: auto; padding: 22px 24px; border-radius: 16px; background: var(--mu-cine-panel); border: 1px solid color-mix(in srgb, var(--mu-cine-dim) 28%, transparent); }
+.l3-card__kicker { margin: 0 0 8px; font: 700 11px/1.3 var(--mu-font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--mu-cine-dim); }
+.l3-card__type { display: inline-block; margin: 0 0 10px; padding: 2px 9px; border-radius: 999px; font: 600 12px/1.4 var(--mu-font-sans); }
+.l3-type--concept { color: var(--mu-cine-light); background: color-mix(in srgb, var(--mu-cine-light) 14%, transparent); }
+.l3-type--mechanism { color: var(--mu-cine-gold); background: color-mix(in srgb, var(--mu-cine-gold) 14%, transparent); }
+.l3-type--outcome { color: var(--mu-cine-thread); background: color-mix(in srgb, var(--mu-cine-thread) 14%, transparent); }
+.l3-type--principle { color: var(--mu-cine-ember); background: color-mix(in srgb, var(--mu-cine-ember) 14%, transparent); }
+.l3-card__title { margin: 0 0 10px; font: italic 400 32px/1.1 var(--mu-font-serif); }
+.l3-card__hook { margin: 0 0 8px; font: italic 400 19px/1.35 var(--mu-font-serif); color: var(--mu-cine-gold); }
+.l3-card__body { margin: 0 0 16px; font: 400 19px/1.5 var(--mu-font-serif); }
+.l3-talk { margin: 0 0 16px; display: grid; gap: 8px; }
+.l3-talk__line { margin: 0; padding: 8px 12px; border-radius: 10px; font: 400 17px/1.45 var(--mu-font-serif); background: color-mix(in srgb, var(--mu-cine-text) 5%, transparent); }
+.l3-talk__line b { font: 700 11px/1 var(--mu-font-sans); letter-spacing: 0.2em; text-transform: uppercase; margin-right: 6px; }
+.l3-talk--figure b { color: var(--mu-cine-gold); } .l3-talk--ground b { color: var(--mu-cine-light); }
+.l3-act { margin: 0 0 16px; padding: 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--mu-cine-gold) 45%, transparent); background: color-mix(in srgb, var(--mu-cine-gold) 6%, transparent); }
+.l3-act__ask { margin: 0 0 10px; font: 600 16px/1.35 var(--mu-font-sans); color: var(--mu-cine-gold); }
+.l3-act__choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.l3-choice { padding: 10px 16px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--mu-cine-text) 35%, transparent); background: transparent; color: var(--mu-cine-text); font: 500 16px/1.1 var(--mu-font-sans); cursor: pointer; }
+.l3-choice:hover:not(:disabled) { border-color: var(--mu-cine-gold); }
+.l3-act__value { display: flex; gap: 8px; }
+.l3-input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--mu-cine-text) 40%, transparent); background: var(--mu-cine-night); color: var(--mu-cine-text); font: 500 17px/1.1 var(--mu-font-mono); }
+.l3-order { margin: 0 0 10px; padding: 0 0 0 22px; display: grid; gap: 6px; }
+.l3-order__item { display: flex; align-items: center; gap: 6px; font: 400 16px/1.3 var(--mu-font-sans); }
+.l3-order__t { flex: 1; }
+.l3-mini { width: 30px; height: 30px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--mu-cine-dim) 45%, transparent); background: transparent; color: var(--mu-cine-text); cursor: pointer; }
+.l3-mini:disabled { opacity: 0.3; }
+.l3-feedback { margin: 10px 0 0; font: 600 15px/1.4 var(--mu-font-sans); }
+.l3-feedback--right { color: var(--mu-cine-thread); } .l3-feedback--wrong { color: var(--mu-cine-ember); }
+.l3-src { margin: 0 0 16px; font-size: 15px; color: var(--mu-cine-dim); }
+.l3-src summary { cursor: pointer; font-weight: 600; }
+.l3-src blockquote { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--mu-cine-gold); font: italic 400 16px/1.45 var(--mu-font-serif); color: var(--mu-cine-text); }
+.l3-src__from { margin: 0; font-size: 13px; }
+.l3-card__nav { display: flex; align-items: center; gap: 10px; position: sticky; bottom: -22px; padding: 12px 0 0; background: var(--mu-cine-panel); }
+.l3-card__count { flex: 1; text-align: center; font: 500 14px/1 var(--mu-font-mono); color: var(--mu-cine-dim); }
+
+/* The journey: one card per step, readable at a glance (number, title, the step's gist, its state), grouped by question. */
+.l3-strip { position: absolute; left: 0; right: var(--l3-card); bottom: 0; height: var(--l3-strip); display: flex; gap: 22px; padding: 10px 16px 12px; overflow-x: auto; border-top: 1px solid color-mix(in srgb, var(--mu-cine-dim) 22%, transparent); background: color-mix(in srgb, var(--mu-cine-night) 94%, transparent); }
+.l3-strip__group { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.l3-strip__q { margin: 0; font: 700 11px/1 var(--mu-font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mu-cine-gold); white-space: nowrap; }
+.l3-strip__steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.l3-step { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; column-gap: 8px; width: 210px; height: 106px; padding: 9px 10px; text-align: left; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--mu-cine-dim) 30%, transparent); background: var(--mu-cine-panel); color: var(--mu-cine-text); cursor: pointer; }
+.l3-step__n { grid-row: 1 / span 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 700 13px/1 var(--mu-font-sans); background: color-mix(in srgb, var(--mu-cine-text) 10%, transparent); }
+.l3-step__t { font: 600 14px/1.2 var(--mu-font-sans); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.l3-step__g { grid-column: 2; font: 400 13px/1.3 var(--mu-font-serif); color: color-mix(in srgb, var(--mu-cine-text) 80%, transparent); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.l3-step__type { grid-column: 1 / span 2; justify-self: start; margin-top: 4px; padding: 1px 7px; border-radius: 999px; font: 600 11px/1.4 var(--mu-font-sans); }
+.l3-step__s { position: absolute; top: 8px; right: 10px; font: 700 11px/1 var(--mu-font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu-cine-thread); }
+.l3-step--here { border-color: var(--mu-cine-gold); box-shadow: 0 0 0 1px var(--mu-cine-gold) inset; }
+.l3-step--here .l3-step__n { background: var(--mu-cine-gold); color: var(--mu-cine-night); }
+.l3-step--here .l3-step__s { color: var(--mu-cine-gold); }
+.l3-step--open .l3-step__s { color: var(--mu-cine-ember); }
+.l3-step--ahead { opacity: 0.4; cursor: default; }
+
+/* The map: the reasoning as a board of step cards in lanes, one lane per question, threads for what each step needs. */
+.l3-map { position: absolute; inset: var(--l3-top) 0 0 0; z-index: 5; overflow: auto; padding: 20px 28px 40px; background: var(--mu-cine-night); }
+.l3-map__head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+.l3-map__h { margin: 0; font: italic 400 30px/1.1 var(--mu-font-serif); }
+.l3-map__note { margin: 0; flex: 1; color: var(--mu-cine-dim); font-size: 15px; }
+.l3-map__board { position: relative; display: grid; gap: 34px; }
+.l3-map__lines { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.l3-map__line { fill: none; stroke: var(--mu-cine-thread); stroke-width: 1.6; opacity: 0.75; }
+.l3-map__line.is-ahead { opacity: 0.2; stroke-dasharray: 4 5; }
+.l3-map__lane { position: relative; }
+.l3-map__q { margin: 0 0 2px; font: 700 12px/1 var(--mu-font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mu-cine-gold); }
+.l3-map__hook { margin: 0 0 12px; font: italic 400 18px/1.3 var(--mu-font-serif); color: var(--mu-cine-dim); }
+.l3-map__row { display: flex; gap: 34px; flex-wrap: wrap; }
+.l3-node { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; width: 230px; padding: 12px 14px; text-align: left; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--mu-cine-dim) 32%, transparent); background: var(--mu-cine-panel); color: var(--mu-cine-text); cursor: pointer; }
+.l3-node .l3-step__type { margin: 0; }
+.l3-node__t { font: 600 16px/1.25 var(--mu-font-sans); }
+.l3-node__g { font: 400 15px/1.35 var(--mu-font-serif); color: color-mix(in srgb, var(--mu-cine-text) 82%, transparent); }
+
+.l3-hint { position: absolute; top: calc(var(--l3-top) + 10px); left: calc((100% - var(--l3-card)) / 2); transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--mu-cine-panel) 90%, transparent); font-size: 14px; pointer-events: none; white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .l3 { --l3-top: 56px; --l3-strip: 118px; }
+  .l3 .cine-stage { inset: var(--l3-top) 0 calc(48vh + var(--l3-strip)) 0; }
+  .l3-title { display: none; }
+  .l3-q__t { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
+  .l3-tools .l3-btn--link { display: none; }
+  .l3-card { top: auto; left: 8px; right: 8px; bottom: calc(var(--l3-strip) + 6px); width: auto; height: calc(48vh - 12px); padding: 16px; }
+  .l3-card__title { font-size: 26px; } .l3-card__body { font-size: 17px; }
+  .l3-strip { right: 0; }
+  .l3-step { width: 176px; height: 86px; } .l3-step__g { -webkit-line-clamp: 1; }
+  .l3-hint { left: 50%; white-space: normal; width: calc(100% - 32px); text-align: center; font-size: 12px; }
+}
+
+/* Words on a set stand on a dark backing, so they read over gold, stone or glass alike. */
+.l3 .cine-label:not([data-size="xs"]) { padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--mu-cine-night) 72%, transparent); text-shadow: none; }
+.l3 .cine-label[data-size="sm"] { font-size: 15px; }
+
+/* The map's pictures: each step's own set, framed on what it adds, with its computed cue. */
+.l3-thumbhost { position: fixed; left: -10000px; top: 0; pointer-events: none; }
+.l3-node { width: 262px; }
+.l3-node__pic { position: relative; display: block; height: 150px; margin: -2px -4px 4px; border-radius: 10px; overflow: hidden; background: var(--mu-cine-night); border: 1px solid color-mix(in srgb, var(--mu-cine-dim) 25%, transparent); }
+.l3-node__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.l3-node__cue { position: absolute; left: 6px; bottom: 6px; max-width: calc(100% - 12px); padding: 2px 7px; border-radius: 6px; font: 600 12px/1.35 var(--mu-font-mono); color: var(--mu-cine-text); background: color-mix(in srgb, var(--mu-cine-night) 82%, transparent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.l3-node__shut { display: grid; place-items: center; height: 100%; font: italic 400 15px/1 var(--mu-font-serif); color: var(--mu-cine-dim); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--mu-cine-dim) 8%, transparent) 0 8px, transparent 8px 16px); }
+.l3-node__done { font: 700 11px/1 var(--mu-font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mu-cine-thread); }
+.l3-node[aria-current="true"] { border-color: var(--mu-cine-gold); box-shadow: 0 0 0 1px var(--mu-cine-gold) inset, 0 0 24px color-mix(in srgb, var(--mu-cine-gold) 25%, transparent); }

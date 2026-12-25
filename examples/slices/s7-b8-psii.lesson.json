@@ -1,0 +1,1729 @@
+{
+  "format": "mu-lesson/2",
+  "id": "s7-b8-psii",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "bookmarked.pdf",
+    "hash": "7376938a851a61f0",
+    "unit": "the light reactions, blocks 18 and 19",
+    "path": "examples/docs/bookmarked.pdf",
+    "licence": "the project's own test document: its prose was written for this project (tools/fixtures/prose-en.mjs), so no outside licence applies"
+  },
+  "attribution": {
+    "en": "Text: the project's own test document (examples/docs/bookmarked.pdf), written for this project. Structure: photosystem II from the cyanobacterium Thermosynechococcus vulcanus, PDB entry 3WU2 (RCSB Protein Data Bank, CC0), compiled by tools/parts; outlines and sizes measured from it for this lesson.",
+    "ru": "Текст: собственный тестовый документ проекта (examples/docs/bookmarked.pdf), написанный для проекта. Структура: фотосистема II цианобактерии Thermosynechococcus vulcanus, запись PDB 3WU2 (RCSB Protein Data Bank, CC0), собрана tools/parts; контуры и размеры измерены по ней для этого урока."
+  },
+  "pattern": {
+    "id": "B8"
+  },
+  "model": {
+    "format": "mu-atlas3/1",
+    "part": "psii",
+    "levels": [
+      {
+        "id": "chloroplast",
+        "inside": null,
+        "view": null,
+        "size": null,
+        "claim": "c.where",
+        "label": {
+          "en": "chloroplast",
+          "ru": "хлоропласт"
+        }
+      },
+      {
+        "id": "membrane",
+        "inside": "chloroplast",
+        "view": "membrane",
+        "size": "thickness",
+        "claim": "c.where",
+        "label": {
+          "en": "thylakoid membrane",
+          "ru": "мембрана тилакоида"
+        }
+      },
+      {
+        "id": "complex",
+        "inside": "membrane",
+        "view": "complex",
+        "size": "height",
+        "claim": "c.psii",
+        "label": {
+          "en": "photosystem II",
+          "ru": "фотосистема II"
+        }
+      },
+      {
+        "id": "centre",
+        "inside": "complex",
+        "view": "centre",
+        "size": "p680Oec",
+        "claim": "c.centre",
+        "label": {
+          "en": "reaction centre",
+          "ru": "реакционный центр"
+        }
+      }
+    ],
+    "parts": [
+      {
+        "id": "d1",
+        "group": "d1",
+        "ink": "a",
+        "claim": "c.shape",
+        "label": {
+          "en": "D1",
+          "ru": "D1"
+        }
+      },
+      {
+        "id": "d2",
+        "group": "d2",
+        "ink": "b",
+        "claim": "c.shape",
+        "label": {
+          "en": "D2",
+          "ru": "D2"
+        }
+      },
+      {
+        "id": "cp47",
+        "group": "cp47",
+        "ink": "c",
+        "claim": "c.shape",
+        "label": {
+          "en": "CP47 antenna",
+          "ru": "антенна CP47"
+        }
+      },
+      {
+        "id": "cp43",
+        "group": "cp43",
+        "ink": "d",
+        "claim": "c.shape",
+        "label": {
+          "en": "CP43 antenna",
+          "ru": "антенна CP43"
+        }
+      },
+      {
+        "id": "cap",
+        "groups": [
+          "psbo",
+          "psbu",
+          "psbv"
+        ],
+        "ink": "e",
+        "claim": "c.shape",
+        "label": {
+          "en": "lumen-side cap",
+          "ru": "белки люменальной стороны"
+        }
+      },
+      {
+        "id": "small",
+        "group": "small",
+        "ink": "ink-4",
+        "claim": "c.shape",
+        "label": {
+          "en": "small subunits",
+          "ru": "малые субъединицы"
+        }
+      }
+    ],
+    "sites": [
+      {
+        "id": "p680",
+        "claim": "c.centre",
+        "label": {
+          "en": "P680 pair",
+          "ru": "пара P680"
+        }
+      },
+      {
+        "id": "oec",
+        "claim": "c.sites",
+        "label": {
+          "en": "water-splitting cluster",
+          "ru": "водоокисляющий кластер"
+        }
+      },
+      {
+        "id": "qb",
+        "claim": "c.sites",
+        "label": {
+          "en": "quinone site QB",
+          "ru": "участок вторичного хинона"
+        }
+      }
+    ],
+    "units": {
+      "en": "nm",
+      "ru": "нм"
+    },
+    "geometry": {
+      "part": "psii",
+      "entry": "3WU2",
+      "unit": "nm",
+      "method": "side view (x along the membrane, y its normal); outlines are convex hulls of each group's compiled surface; sizes are extents of the complex outline; the slab is the part's own estimate from its transmembrane helices",
+      "groups": [
+        {
+          "id": "d1",
+          "hull": [
+            [
+              -3.91,
+              -2.28
+            ],
+            [
+              -3.74,
+              -2.92
+            ],
+            [
+              -3.48,
+              -3.34
+            ],
+            [
+              -3.07,
+              -3.62
+            ],
+            [
+              -2.63,
+              -3.87
+            ],
+            [
+              -2.31,
+              -4.03
+            ],
+            [
+              -1.79,
+              -4.26
+            ],
+            [
+              -1.15,
+              -4.39
+            ],
+            [
+              -0.51,
+              -4.46
+            ],
+            [
+              0.13,
+              -4.34
+            ],
+            [
+              2.69,
+              -3.52
+            ],
+            [
+              3.1,
+              -3.33
+            ],
+            [
+              3.7,
+              -2.66
+            ],
+            [
+              3.89,
+              -2.28
+            ],
+            [
+              3.95,
+              -1.64
+            ],
+            [
+              3.51,
+              2.2
+            ],
+            [
+              2.59,
+              4.07
+            ],
+            [
+              2.34,
+              4.39
+            ],
+            [
+              2.02,
+              4.69
+            ],
+            [
+              1.41,
+              4.95
+            ],
+            [
+              0.13,
+              4.77
+            ],
+            [
+              -0.4,
+              4.62
+            ],
+            [
+              -0.72,
+              4.36
+            ],
+            [
+              -1.04,
+              4.04
+            ],
+            [
+              -1.69,
+              2.8
+            ]
+          ],
+          "extent": {
+            "x": [
+              -3.91,
+              3.95
+            ],
+            "y": [
+              -4.46,
+              4.95
+            ],
+            "w": 7.86,
+            "h": 9.41
+          }
+        },
+        {
+          "id": "d2",
+          "hull": [
+            [
+              -4.62,
+              -2.25
+            ],
+            [
+              -4.41,
+              -2.89
+            ],
+            [
+              -4.14,
+              -3.32
+            ],
+            [
+              -3.71,
+              -3.57
+            ],
+            [
+              -0.51,
+              -4.4
+            ],
+            [
+              0.13,
+              -4.43
+            ],
+            [
+              1.41,
+              -4.38
+            ],
+            [
+              2.03,
+              -4.1
+            ],
+            [
+              2.35,
+              -3.82
+            ],
+            [
+              2.6,
+              -3.5
+            ],
+            [
+              2.85,
+              -2.89
+            ],
+            [
+              2.8,
+              -2.25
+            ],
+            [
+              1.82,
+              3.93
+            ],
+            [
+              1.64,
+              4.25
+            ],
+            [
+              1.32,
+              4.69
+            ],
+            [
+              0.12,
+              5.37
+            ],
+            [
+              -0.51,
+              5.63
+            ],
+            [
+              -1.14,
+              5.37
+            ],
+            [
+              -1.46,
+              5.11
+            ],
+            [
+              -2.16,
+              4.53
+            ],
+            [
+              -3.68,
+              2.85
+            ],
+            [
+              -4,
+              2.23
+            ],
+            [
+              -4.1,
+              2.02
+            ],
+            [
+              -4.62,
+              -1.61
+            ]
+          ],
+          "extent": {
+            "x": [
+              -4.62,
+              2.85
+            ],
+            "y": [
+              -4.43,
+              5.63
+            ],
+            "w": 7.47,
+            "h": 10.06
+          }
+        },
+        {
+          "id": "cp47",
+          "hull": [
+            [
+              -7.48,
+              1.13
+            ],
+            [
+              -7.39,
+              0.44
+            ],
+            [
+              -6.52,
+              -2.86
+            ],
+            [
+              -6.29,
+              -3.32
+            ],
+            [
+              -6.05,
+              -3.65
+            ],
+            [
+              -5.72,
+              -4.05
+            ],
+            [
+              -5.18,
+              -4.35
+            ],
+            [
+              -4.52,
+              -4.42
+            ],
+            [
+              -1.88,
+              -4.49
+            ],
+            [
+              -1.22,
+              -4.49
+            ],
+            [
+              -0.56,
+              -4.2
+            ],
+            [
+              -0.2,
+              -3.89
+            ],
+            [
+              0.07,
+              -3.52
+            ],
+            [
+              0.34,
+              -2.86
+            ],
+            [
+              1.49,
+              4.4
+            ],
+            [
+              1.3,
+              5.1
+            ],
+            [
+              1.15,
+              5.45
+            ],
+            [
+              -0.32,
+              6.67
+            ],
+            [
+              -0.65,
+              6.92
+            ],
+            [
+              -1.22,
+              7.2
+            ],
+            [
+              -1.88,
+              7.24
+            ],
+            [
+              -3.86,
+              6.92
+            ],
+            [
+              -4.33,
+              6.82
+            ],
+            [
+              -4.66,
+              6.66
+            ],
+            [
+              -5.13,
+              6.33
+            ],
+            [
+              -7.02,
+              3.12
+            ],
+            [
+              -7.32,
+              2.42
+            ],
+            [
+              -7.46,
+              1.71
+            ]
+          ],
+          "extent": {
+            "x": [
+              -7.48,
+              1.49
+            ],
+            "y": [
+              -4.49,
+              7.24
+            ],
+            "w": 8.97,
+            "h": 11.73
+          }
+        },
+        {
+          "id": "cp43",
+          "hull": [
+            [
+              -1.18,
+              -2.42
+            ],
+            [
+              -0.85,
+              -3.08
+            ],
+            [
+              -0.49,
+              -3.76
+            ],
+            [
+              -0.16,
+              -4.32
+            ],
+            [
+              0.42,
+              -4.63
+            ],
+            [
+              1.08,
+              -4.67
+            ],
+            [
+              4.38,
+              -3.99
+            ],
+            [
+              5.02,
+              -3.68
+            ],
+            [
+              5.35,
+              -3.39
+            ],
+            [
+              5.65,
+              -3.06
+            ],
+            [
+              5.97,
+              -2.42
+            ],
+            [
+              6.46,
+              -1.1
+            ],
+            [
+              6.63,
+              0.88
+            ],
+            [
+              6.67,
+              1.54
+            ],
+            [
+              6.6,
+              2.2
+            ],
+            [
+              6.29,
+              2.81
+            ],
+            [
+              4.32,
+              5.45
+            ],
+            [
+              3.85,
+              5.78
+            ],
+            [
+              3.53,
+              5.95
+            ],
+            [
+              3.06,
+              6.17
+            ],
+            [
+              2.4,
+              6.38
+            ],
+            [
+              1.74,
+              6.36
+            ],
+            [
+              1.16,
+              6.07
+            ],
+            [
+              0.5,
+              5.41
+            ],
+            [
+              0.17,
+              5.05
+            ],
+            [
+              -0.11,
+              4.72
+            ],
+            [
+              -0.38,
+              4.18
+            ],
+            [
+              -1.12,
+              -1.76
+            ]
+          ],
+          "extent": {
+            "x": [
+              -1.18,
+              6.67
+            ],
+            "y": [
+              -4.67,
+              6.38
+            ],
+            "w": 7.85,
+            "h": 11.05
+          }
+        },
+        {
+          "id": "psbo",
+          "hull": [
+            [
+              -3.06,
+              3.65
+            ],
+            [
+              -2.8,
+              3.09
+            ],
+            [
+              -2.64,
+              2.85
+            ],
+            [
+              -2.4,
+              2.69
+            ],
+            [
+              -1.84,
+              2.41
+            ],
+            [
+              0.24,
+              1.93
+            ],
+            [
+              0.76,
+              1.87
+            ],
+            [
+              3.36,
+              1.86
+            ],
+            [
+              3.88,
+              1.93
+            ],
+            [
+              4.32,
+              2.17
+            ],
+            [
+              4.81,
+              2.72
+            ],
+            [
+              5.05,
+              3.13
+            ],
+            [
+              5.25,
+              4.81
+            ],
+            [
+              5.25,
+              5.07
+            ],
+            [
+              5.01,
+              5.73
+            ],
+            [
+              4.61,
+              6.82
+            ],
+            [
+              4.35,
+              7.23
+            ],
+            [
+              3.88,
+              7.48
+            ],
+            [
+              2.84,
+              7.75
+            ],
+            [
+              2.45,
+              7.66
+            ],
+            [
+              -2.31,
+              4.86
+            ],
+            [
+              -2.77,
+              4.58
+            ],
+            [
+              -2.99,
+              4.17
+            ]
+          ],
+          "extent": {
+            "x": [
+              -3.06,
+              5.25
+            ],
+            "y": [
+              1.86,
+              7.75
+            ],
+            "w": 8.31,
+            "h": 5.89
+          }
+        },
+        {
+          "id": "psbu",
+          "hull": [
+            [
+              -1.79,
+              5.16
+            ],
+            [
+              -1.57,
+              4.58
+            ],
+            [
+              -1.42,
+              4.3
+            ],
+            [
+              0.36,
+              3.38
+            ],
+            [
+              0.62,
+              3.26
+            ],
+            [
+              1,
+              3.26
+            ],
+            [
+              1.3,
+              3.31
+            ],
+            [
+              1.85,
+              3.78
+            ],
+            [
+              2.45,
+              4.75
+            ],
+            [
+              2.7,
+              5.16
+            ],
+            [
+              2.82,
+              5.44
+            ],
+            [
+              3.11,
+              6.2
+            ],
+            [
+              3.24,
+              6.72
+            ],
+            [
+              3.09,
+              7.24
+            ],
+            [
+              2.88,
+              7.56
+            ],
+            [
+              2.56,
+              7.79
+            ],
+            [
+              2.04,
+              7.97
+            ],
+            [
+              1.52,
+              7.98
+            ],
+            [
+              1,
+              7.96
+            ],
+            [
+              0.48,
+              7.79
+            ],
+            [
+              0.15,
+              7.57
+            ],
+            [
+              -0.97,
+              6.61
+            ],
+            [
+              -1.56,
+              5.64
+            ]
+          ],
+          "extent": {
+            "x": [
+              -1.79,
+              3.24
+            ],
+            "y": [
+              3.26,
+              7.98
+            ],
+            "w": 5.03,
+            "h": 4.72
+          }
+        },
+        {
+          "id": "psbv",
+          "hull": [
+            [
+              -0.78,
+              3.68
+            ],
+            [
+              -0.69,
+              3.16
+            ],
+            [
+              -0.45,
+              2.74
+            ],
+            [
+              -0.03,
+              2.5
+            ],
+            [
+              1.53,
+              2.31
+            ],
+            [
+              2.05,
+              2.25
+            ],
+            [
+              3.09,
+              2.44
+            ],
+            [
+              3.61,
+              2.64
+            ],
+            [
+              3.94,
+              2.83
+            ],
+            [
+              4.17,
+              3.16
+            ],
+            [
+              4.36,
+              3.68
+            ],
+            [
+              4.33,
+              4.2
+            ],
+            [
+              4.19,
+              4.72
+            ],
+            [
+              3.98,
+              5.13
+            ],
+            [
+              3.82,
+              5.39
+            ],
+            [
+              3.56,
+              5.7
+            ],
+            [
+              3.3,
+              5.97
+            ],
+            [
+              3.04,
+              6.21
+            ],
+            [
+              2.53,
+              6.48
+            ],
+            [
+              2.33,
+              6.55
+            ],
+            [
+              1.38,
+              6.56
+            ],
+            [
+              1.24,
+              6.56
+            ],
+            [
+              0.62,
+              6.13
+            ],
+            [
+              0.36,
+              5.86
+            ],
+            [
+              0.14,
+              5.6
+            ],
+            [
+              -0.5,
+              4.69
+            ],
+            [
+              -0.74,
+              4.2
+            ]
+          ],
+          "extent": {
+            "x": [
+              -0.78,
+              4.36
+            ],
+            "y": [
+              2.25,
+              6.56
+            ],
+            "w": 5.14,
+            "h": 4.31
+          }
+        },
+        {
+          "id": "small",
+          "hull": [
+            [
+              -7.53,
+              -2.16
+            ],
+            [
+              -7.49,
+              -2.57
+            ],
+            [
+              -7.1,
+              -3.31
+            ],
+            [
+              -6.67,
+              -3.69
+            ],
+            [
+              -6.29,
+              -3.95
+            ],
+            [
+              -5.63,
+              -4.18
+            ],
+            [
+              -2.59,
+              -4.43
+            ],
+            [
+              1.97,
+              -4.36
+            ],
+            [
+              2.73,
+              -4.31
+            ],
+            [
+              4.04,
+              -3.82
+            ],
+            [
+              5.09,
+              -3.3
+            ],
+            [
+              5.47,
+              -3.04
+            ],
+            [
+              5.7,
+              -2.66
+            ],
+            [
+              6.1,
+              -1.83
+            ],
+            [
+              6.54,
+              -0.31
+            ],
+            [
+              6.76,
+              0.45
+            ],
+            [
+              6.82,
+              1.21
+            ],
+            [
+              6.63,
+              1.97
+            ],
+            [
+              6.3,
+              2.5
+            ],
+            [
+              5.77,
+              2.87
+            ],
+            [
+              4.91,
+              3.3
+            ],
+            [
+              0.45,
+              5.12
+            ],
+            [
+              -0.24,
+              5.39
+            ],
+            [
+              -1.03,
+              5.36
+            ],
+            [
+              -1.83,
+              5.18
+            ],
+            [
+              -4.11,
+              4.46
+            ],
+            [
+              -4.8,
+              4.15
+            ],
+            [
+              -5.18,
+              3.82
+            ],
+            [
+              -5.54,
+              3.44
+            ],
+            [
+              -5.87,
+              2.73
+            ],
+            [
+              -7.45,
+              -0.92
+            ]
+          ],
+          "extent": {
+            "x": [
+              -7.53,
+              6.82
+            ],
+            "y": [
+              -4.43,
+              5.39
+            ],
+            "w": 14.35,
+            "h": 9.82
+          }
+        }
+      ],
+      "outline": [
+        [
+          -7.53,
+          -2.16
+        ],
+        [
+          -7.49,
+          -2.57
+        ],
+        [
+          -7.1,
+          -3.31
+        ],
+        [
+          -6.67,
+          -3.69
+        ],
+        [
+          -6.29,
+          -3.95
+        ],
+        [
+          -5.18,
+          -4.35
+        ],
+        [
+          -4.52,
+          -4.42
+        ],
+        [
+          1.08,
+          -4.67
+        ],
+        [
+          4.38,
+          -3.99
+        ],
+        [
+          5.02,
+          -3.68
+        ],
+        [
+          5.35,
+          -3.39
+        ],
+        [
+          5.65,
+          -3.06
+        ],
+        [
+          5.97,
+          -2.42
+        ],
+        [
+          6.46,
+          -1.1
+        ],
+        [
+          6.76,
+          0.45
+        ],
+        [
+          6.82,
+          1.21
+        ],
+        [
+          6.6,
+          2.2
+        ],
+        [
+          4.61,
+          6.82
+        ],
+        [
+          4.35,
+          7.23
+        ],
+        [
+          3.88,
+          7.48
+        ],
+        [
+          2.04,
+          7.97
+        ],
+        [
+          1.52,
+          7.98
+        ],
+        [
+          1,
+          7.96
+        ],
+        [
+          -4.33,
+          6.82
+        ],
+        [
+          -4.66,
+          6.66
+        ],
+        [
+          -5.13,
+          6.33
+        ],
+        [
+          -7.02,
+          3.12
+        ],
+        [
+          -7.32,
+          2.42
+        ],
+        [
+          -7.46,
+          1.71
+        ],
+        [
+          -7.48,
+          1.13
+        ]
+      ],
+      "extent": {
+        "x": [
+          -7.53,
+          6.82
+        ],
+        "y": [
+          -4.67,
+          7.98
+        ],
+        "w": 14.35,
+        "h": 12.65
+      },
+      "slab": {
+        "mid": -0.05,
+        "thickness": 3.64
+      },
+      "sites": {
+        "iron": [
+          -0.35,
+          -1.73,
+          0.19
+        ],
+        "qb": [
+          -1.01,
+          -0.92,
+          -1.67
+        ],
+        "qa": [
+          -0.52,
+          -0.27,
+          1.38
+        ],
+        "p680": [
+          -0.36,
+          0.98,
+          0.09
+        ],
+        "oec": [
+          0.99,
+          2.47,
+          0.73
+        ],
+        "pheo": [
+          0.35,
+          -0.07,
+          1.31
+        ]
+      },
+      "measured": {
+        "width": 14.35,
+        "height": 12.65,
+        "thickness": 3.64,
+        "p680Oec": 2.11
+      }
+    }
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.where",
+        "type": "claim",
+        "name": "photosynthesis begins in the thylakoid membranes of the chloroplast",
+        "provenance": "SOURCE",
+        "quote": "Photosynthesis begins in the thylakoid membranes of the chloroplast, where chlorophyll molecules are packed into antenna complexes.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.reach",
+        "type": "claim",
+        "name": "excitation passes from chlorophyll to chlorophyll until it reaches a reaction centre",
+        "provenance": "SOURCE",
+        "quote": "A chlorophyll molecule that absorbs a photon passes the excitation to its neighbours until it reaches a reaction centre.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.centre",
+        "type": "claim",
+        "name": "at the reaction centre an electron is pulled from a special pair of chlorophylls",
+        "provenance": "SOURCE",
+        "quote": "There the energy is used to pull an electron away from a special pair of chlorophylls.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.psii",
+        "type": "claim",
+        "name": "photosystem II splits water and leaves protons inside the thylakoid",
+        "provenance": "SOURCE",
+        "quote": "Photosystem II strips electrons from water molecules, releasing oxygen as a by-product and leaving protons inside the thylakoid.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.lost",
+        "type": "claim",
+        "name": "the lost electron is replaced by splitting water",
+        "provenance": "SOURCE",
+        "quote": "The lost electron is replaced by splitting water.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.shape",
+        "type": "claim",
+        "name": "the outlines and sizes of photosystem II are measured from its structure, one monomer from a cyanobacterium",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "RCSB Protein Data Bank",
+          "id": "3WU2",
+          "fetched": "2026-11-15",
+          "note": "Photosystem II of the cyanobacterium Thermosynechococcus vulcanus, X-ray, 1.9 angstrom; compiled by tools/parts (assets/parts/psii); outlines are convex hulls of each group's compiled surface seen from the side, measured by tools/b8-geometry.mjs."
+        }
+      },
+      {
+        "id": "c.slab",
+        "type": "claim",
+        "name": "the membrane core is about 3.6 nm thick, estimated from the structure's own transmembrane helices",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "RCSB Protein Data Bank",
+          "id": "3WU2",
+          "fetched": "2026-11-15",
+          "note": "The part records a slab estimate from the mid-heights of its 35 crossing helices; it is not a published membrane frame and is shown as an estimate."
+        }
+      },
+      {
+        "id": "c.sites",
+        "type": "claim",
+        "name": "the P680 pair, the water-splitting cluster and the quinone site have their places in the structure",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "RCSB Protein Data Bank",
+          "id": "3WU2",
+          "fetched": "2026-11-15",
+          "note": "Named sites written by tools/parts from the atoms of the P680 chlorophylls, the Mn4CaO5 cluster and the QB plastoquinone."
+        }
+      },
+      {
+        "id": "c.rc-in",
+        "type": "claim",
+        "name": "the reaction centre sits in the core of photosystem II, in D1 and D2",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "RCSB Protein Data Bank",
+          "id": "3WU2",
+          "fetched": "2026-11-15",
+          "note": "In the compiled part the P680 site lies inside the D1 and D2 outlines."
+        }
+      },
+      {
+        "id": "c.lumen",
+        "type": "claim",
+        "name": "water is split on the side where the protons are left: the inside of the thylakoid",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.psii",
+          "c.sites"
+        ]
+      },
+      {
+        "id": "c.ladder",
+        "type": "claim",
+        "name": "each level holds the next: chloroplast, thylakoid membrane, photosystem II, reaction centre",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.where",
+          "c.reach",
+          "c.centre",
+          "c.rc-in"
+        ]
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n9"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "level": "membrane",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.where",
+        "also": [
+          "c.slab"
+        ],
+        "needs": []
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "level": "complex",
+        "kind": "part",
+        "type": "concept",
+        "claim": "c.psii",
+        "also": [
+          "c.shape"
+        ],
+        "needs": [
+          "n1"
+        ]
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "level": "complex",
+        "kind": "derive",
+        "type": "mechanism",
+        "claim": "c.shape",
+        "also": [
+          "c.slab"
+        ],
+        "needs": [
+          "n2"
+        ],
+        "act": {
+          "type": "derive",
+          "form": "ratio",
+          "num": "height",
+          "den": "thickness",
+          "digits": 1
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "level": "complex",
+        "kind": "predict",
+        "type": "outcome",
+        "claim": "c.psii",
+        "also": [
+          "c.lumen",
+          "c.sites"
+        ],
+        "needs": [
+          "n3"
+        ],
+        "focus": [
+          "oec"
+        ],
+        "act": {
+          "type": "transfer",
+          "form": "side",
+          "site": "oec",
+          "options": [
+            "o.lumen",
+            "o.middle",
+            "o.stroma"
+          ],
+          "choices": [
+            "o.lumen",
+            "o.middle",
+            "o.stroma"
+          ]
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "level": "centre",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.centre",
+        "also": [
+          "c.reach",
+          "c.rc-in"
+        ],
+        "needs": [
+          "n4"
+        ],
+        "focus": [
+          "p680"
+        ]
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "level": "centre",
+        "kind": "name",
+        "type": "concept",
+        "claim": "c.sites",
+        "also": [
+          "c.centre"
+        ],
+        "needs": [
+          "n5"
+        ],
+        "act": {
+          "type": "transfer",
+          "form": "part",
+          "site": "qb",
+          "options": [
+            "p680",
+            "oec",
+            "qb"
+          ],
+          "choices": [
+            "p680",
+            "oec",
+            "qb"
+          ]
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "level": "centre",
+        "kind": "derive",
+        "type": "outcome",
+        "claim": "c.lost",
+        "also": [
+          "c.sites"
+        ],
+        "needs": [
+          "n6"
+        ],
+        "focus": [
+          "p680",
+          "oec"
+        ],
+        "act": {
+          "type": "derive",
+          "form": "distance",
+          "of": "p680Oec",
+          "digits": 1
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "level": "complex",
+        "kind": "rebuild",
+        "type": "principle",
+        "claim": "c.ladder",
+        "also": [
+          "c.where"
+        ],
+        "needs": [
+          "n7"
+        ],
+        "act": {
+          "type": "rebuild",
+          "form": "order",
+          "levels": [
+            "chloroplast",
+            "membrane",
+            "complex",
+            "centre"
+          ]
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "level": "membrane",
+        "kind": "recap",
+        "type": "principle",
+        "claim": "c.ladder",
+        "needs": [
+          "n8"
+        ]
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "From membrane to molecule",
+      "ent.psii": "photosystem II",
+      "ent.membrane": "thylakoid membrane",
+      "q1.label": "How small is the water-splitting machine?",
+      "q1.hook": "How small is it?",
+      "q1.hookBody": "Photosynthesis begins in a membrane. Follow it down: the membrane, the complex standing in it, and the pair of chlorophylls that lose an electron.",
+      "n1.title": "A membrane, edge on",
+      "n1.body": "Photosynthesis begins in the thylakoid membranes of the chloroplast. Here one membrane is seen edge on; its hydrophobic layer is about 3.6 nm thick.",
+      "n2.title": "Photosystem II",
+      "n2.body": "Photosystem II, drawn from its atoms: 14.4 nm across, 12.7 nm tall. The structure is a cyanobacterium's, standing in for the plant complex.",
+      "n3.title": "Taller than the membrane",
+      "n3.body": "The complex is 12.7 nm tall; the hydrophobic layer is about 3.6 nm thick. Much of it stands out of the membrane.",
+      "n3.ask": "How many times the layer's thickness is the complex's height?",
+      "n4.title": "Where water is split",
+      "n4.body": "A cluster of metal atoms in photosystem II splits water. On which side of the membrane does it sit?",
+      "n5.title": "The reaction centre",
+      "n5.body": "Excitation reaches the reaction centre, held by the subunits D1 and D2. There an electron is pulled from a special pair of chlorophylls, P680.",
+      "n6.title": "Name the lit place",
+      "n6.body": "D1 and D2 hold three sites: P680, the water-splitting cluster, and QB, where a quinone takes the electron on. One is lit. Which?",
+      "n7.title": "From water to P680",
+      "n7.body": "The lost electron is replaced by splitting water. The water-splitting cluster and the P680 pair both sit in D1 and D2.",
+      "n7.ask": "How far apart are they, in nm?",
+      "n8.title": "The ladder, from memory",
+      "n8.body": "Each level holds the next. Put them in order, from what holds to what is held.",
+      "n9.title": "One ladder, one membrane",
+      "n9.body": "A chloroplast holds membranes; a membrane holds photosystem II; its D1 and D2 hold the pair that loses the electron. The membrane stays in view at every step.",
+      "o.lumen": "inside, above the membrane",
+      "o.middle": "within the hydrophobic layer",
+      "o.stroma": "outside, below the membrane",
+      "mark.lumen": "inside (lumen)",
+      "mark.stroma": "outside (stroma)",
+      "mark.slab": "hydrophobic layer",
+      "mark.size.thickness": "layer about {v} {u} thick",
+      "mark.size.height": "{w} {u} across, {v} {u} tall",
+      "mark.size.p680Oec": "P680 to the cluster: {v} {u}",
+      "mark.method": "outlines: hulls of each part, seen from the side",
+      "mark.ladder": "levels"
+    },
+    "ru": {
+      "title": "От мембраны к молекуле",
+      "ent.psii": "фотосистема II",
+      "ent.membrane": "мембрана тилакоида",
+      "q1.label": "Насколько мала машина, расщепляющая воду?",
+      "q1.hook": "Насколько она мала?",
+      "q1.hookBody": "Фотосинтез начинается в мембране. Спуститесь вниз: мембрана, комплекс в ней и пара хлорофиллов, теряющая электрон.",
+      "n1.title": "Мембрана с ребра",
+      "n1.body": "Фотосинтез начинается в мембранах тилакоидов хлоропласта. Здесь одна мембрана видна с ребра; её гидрофобный слой толщиной около 3,6 нм.",
+      "n2.title": "Фотосистема II",
+      "n2.body": "Фотосистема II, нарисованная по её атомам: 14,4 нм в ширину, 12,7 нм в высоту. Структура взята у цианобактерии и заменяет здесь растительный комплекс.",
+      "n3.title": "Выше мембраны",
+      "n3.body": "Комплекс высотой 12,7 нм; гидрофобный слой мембраны толщиной около 3,6 нм. Большая его часть выступает из мембраны.",
+      "n3.ask": "Во сколько раз высота комплекса больше толщины слоя?",
+      "n4.title": "Где расщепляется вода",
+      "n4.body": "Кластер атомов металлов в фотосистеме II расщепляет воду. С какой стороны мембраны он находится?",
+      "n5.title": "Реакционный центр",
+      "n5.body": "Возбуждение доходит до реакционного центра, который держат субъединицы D1 и D2. Там у особой пары хлорофиллов, P680, отнимается электрон.",
+      "n6.title": "Назовите подсвеченное место",
+      "n6.body": "В D1 и D2 три участка: P680, водоокисляющий кластер и участок вторичного хинона, куда уходит электрон. Подсвечен один. Какой?",
+      "n7.title": "От воды к P680",
+      "n7.body": "Потерянный электрон возмещается расщеплением воды. Водоокисляющий кластер и пара P680 оба находятся в D1 и D2.",
+      "n7.ask": "Каково расстояние между ними, в нм?",
+      "n8.title": "Лестница по памяти",
+      "n8.body": "Каждый уровень содержит следующий. Расставьте их по порядку: от того, что содержит, к тому, что содержится.",
+      "n9.title": "Одна лестница, одна мембрана",
+      "n9.body": "Хлоропласт содержит мембраны; мембрана — фотосистему II; её D1 и D2 — пару, теряющую электрон. Мембрана остаётся видна на каждом шаге.",
+      "o.lumen": "внутри, над мембраной",
+      "o.middle": "в гидрофобном слое",
+      "o.stroma": "снаружи, под мембраной",
+      "mark.lumen": "внутри (люмен)",
+      "mark.stroma": "снаружи (строма)",
+      "mark.slab": "гидрофобный слой",
+      "mark.size.thickness": "слой толщиной около {v} {u}",
+      "mark.size.height": "{w} {u} в ширину, {v} {u} в высоту",
+      "mark.size.p680Oec": "от P680 до кластера: {v} {u}",
+      "mark.method": "контуры: оболочки частей, вид сбоку",
+      "mark.ladder": "уровни"
+    }
+  }
+}

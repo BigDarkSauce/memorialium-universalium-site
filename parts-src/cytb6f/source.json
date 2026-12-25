@@ -1,0 +1,47 @@
+{
+  "id": "cytb6f",
+  "name": "Cytochrome b6f complex (spinach), dimer",
+  "database": "RCSB Protein Data Bank",
+  "entry": "6RQF",
+  "url": "https://files.rcsb.org/download/6RQF.pdb",
+  "licence": "CC0 1.0 (PDB archive data)",
+  "state": "3.6 angstrom cryo-EM model of the dimer with bound lipids",
+  "file": "6RQF.pdb",
+  "recipe": "membrane-complex",
+  "frame": { "lumenSide": { "het": "FES" }, "xToward": "I", "side": "lumen" },
+  "groups": [
+    { "id": "b6", "role": "core", "chains": ["A", "I"], "style": "fold", "colour": "0x2f7f9d", "surface": { "cell": 0.64, "sigma": 0.44 } },
+    { "id": "sub4", "role": "core", "chains": ["B", "J"], "style": "fold", "colour": "0x3f9ab8", "surface": { "cell": 0.64, "sigma": 0.44 } },
+    { "id": "cytf", "role": "cap", "chains": ["C", "K"], "style": "fold", "colour": "0x8cc4dc", "surface": { "cell": 0.6, "sigma": 0.42 } },
+    { "id": "rieske", "role": "cap", "chains": ["D", "L"], "style": "fold", "colour": "0x2a6688", "surface": { "cell": 0.6, "sigma": 0.42 } },
+    { "id": "small", "role": "small", "chains": ["E", "F", "G", "H", "M", "N", "O", "P"], "style": "fold", "colour": "0x4f8fa8", "surface": { "cell": 0.76, "sigma": 0.52 } }
+  ],
+  "sites": {
+    "fes": { "het": "FES", "nearest": "hemeL" },
+    "hemeL": { "het": "HEM", "chain": "A", "pick": "highest" },
+    "hemeH": { "het": "HEM", "chain": "A", "pick": "lowest" },
+    "hemeN": { "het": "HEC", "chain": "A" },
+    "hemeF": { "het": "HEC", "chains": ["C", "K"], "nearest": "fes" },
+    "qo": { "between": ["hemeL", "fes"] },
+    "qi": { "between": ["hemeN", "hemeH"] }
+  },
+  "markers": [
+    { "site": "qo", "kind": "quinone", "label": "Qo (Qp) site: quinol is oxidised, protons leave to the lumen" },
+    { "site": "qi", "kind": "quinone", "label": "Qi (Qn) site: quinone is reduced, protons are taken from the stroma" },
+    { "site": "fes", "kind": "cluster", "label": "Rieske iron-sulfur cluster" },
+    { "site": "hemeF", "kind": "pigment", "label": "heme f" }
+  ],
+  "paths": {
+    "quinol-in": { "points": ["edge:-x", "qo"], "carries": "plastoquinone", "fidelity": "F1", "note": "plastoquinol reaches Qo from the membrane; the route is schematic" },
+    "release": { "points": ["qo", "lumen"], "carries": "proton", "fidelity": "F1", "note": "two protons per quinol leave to the lumen at Qo; the straight run is schematic" },
+    "uptake": { "points": ["stroma", "qi"], "carries": "proton", "fidelity": "F1", "note": "protons are taken from the stroma as quinone is reduced at Qi; the straight run is schematic" },
+    "qcycle": { "points": ["qi", "qo"], "carries": "plastoquinone", "fidelity": "F1", "note": "quinol made at Qi moves to Qo inside the membrane (Q cycle); the route is schematic" },
+    "pump": { "points": ["stroma", "qi", "qo", "lumen"], "carries": "proton", "fidelity": "F1", "note": "the complex has no proton pore: protons cross the membrane carried on plastoquinol (taken up at Qi, released at Qo). This path strings those three legs together" },
+    "electron-high": { "points": ["qo", "fes", "hemeF"], "carries": "electron", "fidelity": "F2", "note": "cofactor positions from the coordinates; the Rieske head moves between the two in life, which one model does not show" },
+    "electron-low": { "points": ["qo", "hemeL", "hemeH", "qi"], "carries": "electron", "fidelity": "F2", "note": "cofactor positions from the coordinates" }
+  },
+  "unverified": [
+    "Qo and Qi are placed from the cofactors beside them (between heme bL and the Rieske cluster; between heme cn and heme bH), not from the quinone coordinates in the entry",
+    "path notes on the Q cycle are stated from general knowledge, not fetched for this build"
+  ]
+}

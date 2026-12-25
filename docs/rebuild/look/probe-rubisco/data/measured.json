@@ -1,0 +1,386 @@
+{
+ "generated": "build.mjs",
+ "entry": "8RUC",
+ "atoms": 37696,
+ "atomsPerHalf": 18848,
+ "waterLeftOut": 1520,
+ "dimsNm": {
+  "x": 13.14,
+  "y": 10.98,
+  "z": 13.01
+ },
+ "diameterAcrossAxisNm": 13.28,
+ "lengthAlongAxisNm": 10.98,
+ "fourfold": [
+  {
+   "chain": "A",
+   "onto": "C",
+   "rmsNm": 0.017
+  },
+  {
+   "chain": "C",
+   "onto": "E",
+   "rmsNm": 0.015
+  },
+  {
+   "chain": "E",
+   "onto": "G",
+   "rmsNm": 0.02
+  },
+  {
+   "chain": "G",
+   "onto": "A",
+   "rmsNm": 0.016
+  },
+  {
+   "chain": "A′",
+   "onto": "G′",
+   "rmsNm": 0.016
+  },
+  {
+   "chain": "C′",
+   "onto": "A′",
+   "rmsNm": 0.017
+  },
+  {
+   "chain": "E′",
+   "onto": "C′",
+   "rmsNm": 0.015
+  },
+  {
+   "chain": "G′",
+   "onto": "E′",
+   "rmsNm": 0.02
+  }
+ ],
+ "biomtTwofoldAngleToFourfoldDeg": 90,
+ "dimers": [
+  [
+   "A",
+   "E′"
+  ],
+  [
+   "G",
+   "G′"
+  ],
+  [
+   "E",
+   "A′"
+  ],
+  [
+   "C",
+   "C′"
+  ]
+ ],
+ "domainSplit": {
+  "residue": 149,
+  "contactsAcross": 64,
+  "perChain": {
+   "A": 149,
+   "C": 149,
+   "E": 149,
+   "G": 149,
+   "A′": 149,
+   "C′": 149,
+   "E′": 149,
+   "G′": 149
+  },
+  "rule": "fewest C-alpha pairs under 0.8 nm across the cut, residues 120 to 180, never inside a HELIX or SHEET record"
+ },
+ "barrelA": {
+  "strands": [
+   "169-173",
+   "199-201",
+   "237-239",
+   "264-268",
+   "290-294",
+   "325-327",
+   "375-378",
+   "398-401"
+  ],
+  "helices": [
+   "182-195",
+   "214-232",
+   "247-260",
+   "274-287",
+   "311-321",
+   "339-350",
+   "384-394",
+   "413-432"
+  ],
+  "Rs": 0.7,
+  "Rh": 1.7,
+  "radii": {
+   "strands": [
+    0.65,
+    0.66,
+    0.73,
+    0.8,
+    0.62,
+    0.65,
+    0.74,
+    0.72
+   ],
+   "helices": [
+    1.6,
+    1.62,
+    1.82,
+    1.66,
+    1.66,
+    1.78,
+    1.73,
+    1.75
+   ]
+  }
+ },
+ "barrelCounts": {
+  "A": [
+   8,
+   8
+  ],
+  "E′": [
+   8,
+   8
+  ],
+  "G": [
+   8,
+   8
+  ],
+  "G′": [
+   8,
+   8
+  ],
+  "E": [
+   8,
+   8
+  ],
+  "A′": [
+   8,
+   8
+  ],
+  "C": [
+   8,
+   8
+  ],
+  "C′": [
+   8,
+   8
+  ]
+ },
+ "sites": [
+  {
+   "chain": "A",
+   "partner": "E′",
+   "mgToKcxCarbamateC": 0.33,
+   "mgToCapCentroid": 0.413,
+   "kcxToCap": 0.548,
+   "mgRadiusFromAxis": 3.48,
+   "mgHeight": 1.72,
+   "mgAlongBarrelAxis": 1.03
+  },
+  {
+   "chain": "C",
+   "partner": "C′",
+   "mgToKcxCarbamateC": 0.318,
+   "mgToCapCentroid": 0.408,
+   "kcxToCap": 0.546,
+   "mgRadiusFromAxis": 3.48,
+   "mgHeight": 1.72
+  },
+  {
+   "chain": "E",
+   "partner": "A′",
+   "mgToKcxCarbamateC": 0.32,
+   "mgToCapCentroid": 0.413,
+   "kcxToCap": 0.548,
+   "mgRadiusFromAxis": 3.48,
+   "mgHeight": 1.72
+  },
+  {
+   "chain": "G",
+   "partner": "G′",
+   "mgToKcxCarbamateC": 0.324,
+   "mgToCapCentroid": 0.402,
+   "kcxToCap": 0.548,
+   "mgRadiusFromAxis": 3.48,
+   "mgHeight": 1.71
+  },
+  {
+   "chain": "A′",
+   "partner": "E",
+   "mgToKcxCarbamateC": 0.33,
+   "mgToCapCentroid": 0.413,
+   "kcxToCap": 0.548,
+   "mgRadiusFromAxis": 3.48,
+   "mgHeight": -1.72
+  },
+  {
+   "chain": "C′",
+   "partner": "C",
+   "mgToKcxCarbamateC": 0.318,
+   "mgToCapCentroid": 0.408,
+   "kcxToCap": 0.546,
+   "mgRadiusFromAxis": 3.48,
+   "mgHeight": -1.72
+  },
+  {
+   "chain": "E′",
+   "partner": "A",
+   "mgToKcxCarbamateC": 0.32,
+   "mgToCapCentroid": 0.413,
+   "kcxToCap": 0.548,
+   "mgRadiusFromAxis": 3.48,
+   "mgHeight": -1.72
+  },
+  {
+   "chain": "G′",
+   "partner": "G",
+   "mgToKcxCarbamateC": 0.324,
+   "mgToCapCentroid": 0.402,
+   "kcxToCap": 0.548,
+   "mgRadiusFromAxis": 3.48,
+   "mgHeight": -1.71
+  }
+ ],
+ "siteSpacing": {
+  "closestMgMgNm": 3.6
+ },
+ "mgLinksChainA": [
+  "OQ2 KCX A 201 - MG    MG A 476 2.33 A",
+  "OD1 ASP A 203 - MG    MG A 476 2.29 A",
+  "OE1 GLU A 204 - MG    MG A 476 2.29 A",
+  "MG    MG A 476 - O2  CAP A 477 2.39 A",
+  "MG    MG A 476 - O3  CAP A 477 2.40 A",
+  "MG    MG A 476 - O6  CAP A 477 2.32 A"
+ ],
+ "capContactsChainA": {
+  "ownChainWithin04nm": [
+   "THR173",
+   "LYS175",
+   "LYS177",
+   "KCX201",
+   "ASP203",
+   "GLU204",
+   "HIS294",
+   "ARG295",
+   "HIS327",
+   "LYS334",
+   "LEU335",
+   "SER379",
+   "GLY380",
+   "GLY381",
+   "GLY403",
+   "GLY404"
+  ],
+  "partnerWithin045nm": [
+   "GLU60",
+   "THR65",
+   "TRP66",
+   "ASN123"
+  ],
+  "partner": "E′"
+ },
+ "pulled": {
+  "dimerPushNm": 1.4,
+  "smallLiftNm": 3.2,
+  "cellNm": 0.6
+ },
+ "sitsOnAtoms": {
+  "A": {
+   "body": 1,
+   "strands": 1,
+   "helices": 1,
+   "all": 1
+  },
+  "E′": {
+   "body": 1,
+   "strands": 1,
+   "helices": 1,
+   "all": 1
+  },
+  "G": {
+   "body": 1,
+   "strands": 1,
+   "helices": 1,
+   "all": 1
+  },
+  "G′": {
+   "body": 1,
+   "strands": 1,
+   "helices": 1,
+   "all": 1
+  },
+  "E": {
+   "body": 1,
+   "strands": 1,
+   "helices": 1,
+   "all": 1
+  },
+  "A′": {
+   "body": 1,
+   "strands": 1,
+   "helices": 1,
+   "all": 1
+  },
+  "C": {
+   "body": 1,
+   "strands": 1,
+   "helices": 1,
+   "all": 1
+  },
+  "C′": {
+   "body": 1,
+   "strands": 1,
+   "helices": 1,
+   "all": 1
+  },
+  "I": {
+   "body": 0.995,
+   "strands": null,
+   "helices": null,
+   "all": 0.995
+  },
+  "J": {
+   "body": 0.997,
+   "strands": null,
+   "helices": null,
+   "all": 0.997
+  },
+  "K": {
+   "body": 0.997,
+   "strands": null,
+   "helices": null,
+   "all": 0.997
+  },
+  "L": {
+   "body": 0.995,
+   "strands": null,
+   "helices": null,
+   "all": 0.995
+  },
+  "I′": {
+   "body": 0.997,
+   "strands": null,
+   "helices": null,
+   "all": 0.997
+  },
+  "J′": {
+   "body": 0.997,
+   "strands": null,
+   "helices": null,
+   "all": 0.997
+  },
+  "K′": {
+   "body": 0.995,
+   "strands": null,
+   "helices": null,
+   "all": 0.995
+  },
+  "L′": {
+   "body": 0.995,
+   "strands": null,
+   "helices": null,
+   "all": 0.995
+  }
+ }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DBcpJWJHSftGDu2AKsDtZmGe3/BPEr9aiz4C/S8JFA8='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Scenes: Memorialium Universalium</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/scene.css">
+  <script type="importmap">{ "imports": { "three": "../vendor/three/three.module.js" } }</script>
+</head>
+<body class="sd">
+  <!--
+    The first vertical slice of mu-scene/1 (research note 18). Open /assets/scene-demo.html
+    (npm run serve). Loads examples/scenes/*.json; the runtime is js/scene/index.js, this page is
+    js/scene/demo.js. Query: ?scene=divider|engine|leaf-to-sugar  &step=0..6  &autoplay=0  &idle=0
+  -->
+  <header class="sd-head">
+    <p class="sd-caps">Scene &middot; mu-scene/1</p>
+    <h1 class="sd-title" id="title">Scene</h1>
+    <label class="sd-field sd-field--pick"><span class="sd-caps">Scene</span>
+      <select class="sd-select" id="scene"></select>
+    </label>
+    <p class="sd-chip" id="stats" role="status">loading</p>
+    <details class="sd-pop" id="keys">
+      <summary class="sd-btn" title="Keyboard and pointer">Keys</summary>
+      <div class="sd-pop__card">
+        <p class="sd-caps">Keys</p>
+        <dl class="sd-keys">
+          <dt>Space</dt><dd>play or pause</dd>
+          <dt>&larr; &rarr;</dt><dd>previous, next step</dd>
+          <dt>.</dt><dd>step to the next event</dd>
+          <dt>,</dt><dd>one tick</dd>
+          <dt>hover</dt><dd>name the thing under the pointer</dd>
+          <dt>click</dt><dd>select it; click its name to let go</dd>
+          <dt>drag</dt><dd>orbit; shift-drag pans</dd>
+          <dt>wheel</dt><dd>zoom to the cursor</dd>
+          <dt>Q E</dt><dd>quarter turns</dd>
+          <dt>T</dt><dd>top view</dd>
+          <dt>0</dt><dd>back to the step's shot</dd>
+          <dt>P</dt><dd>next point of view</dd>
+          <dt>Esc</dt><dd>leave the point of view</dd>
+          <dt>[ ]</dt><dd>previous, next actor</dd>
+          <dt>F</dt><dd>follow the selection</dd>
+          <dt>V</dt><dd>hold the view</dd>
+        </dl>
+      </div>
+    </details>
+  </header>
+
+  <nav class="sd-steps" aria-label="Steps">
+    <p class="sd-caps sd-rail-title">Steps</p>
+    <ol class="sd-steplist" id="steps"></ol>
+    <p class="sd-question" id="question"></p>
+  </nav>
+
+  <main class="sd-main">
+    <div class="sd-stage" id="stage"></div>
+    <div class="sd-transport" role="toolbar" aria-label="Transport">
+      <button class="sd-btn" type="button" id="prev" title="Previous step (Left arrow)">&#9664; Prev</button>
+      <button class="sd-btn sd-btn--main" type="button" id="play" title="Play or pause (Space)">Play</button>
+      <button class="sd-btn" type="button" id="step" title="Advance to the next event of the rule, then hold (.)">Next event</button>
+      <button class="sd-btn" type="button" id="tick" title="One fixed time step of the rule (,)">Tick</button>
+      <button class="sd-btn" type="button" id="back" title="Back to the hold before (Shift + .)">Undo</button>
+      <button class="sd-btn" type="button" id="next" title="Next step (Right arrow)">Next &#9654;</button>
+      <label class="sd-field"><span class="sd-caps">Speed</span>
+        <select class="sd-select" id="speed">
+          <option value="0.25">0.25 &times;</option><option value="0.5">0.5 &times;</option><option value="1" selected>1 &times;</option><option value="2">2 &times;</option><option value="4">4 &times;</option>
+        </select>
+      </label>
+      <p class="sd-chip sd-chip--clock" id="clock" role="status"></p>
+    </div>
+  </main>
+
+  <aside class="sd-side" aria-label="Controls">
+    <section class="sd-card">
+      <p class="sd-caps">Variables of the rule</p>
+      <div class="sd-vars" id="vars"></div>
+    </section>
+    <section class="sd-card">
+      <p class="sd-caps">Live values</p>
+      <dl class="sd-values" id="values"></dl>
+    </section>
+    <section class="sd-card">
+      <div class="sd-field sd-field--col"><label class="sd-caps" for="lift">2D sketch &harr; 3D model</label>
+        <div class="sd-row">
+          <input class="sd-range" type="range" id="lift" min="0" max="1" step="0.01" value="1">
+          <button class="sd-btn" type="button" id="lift-free" title="Hand the lift back to the steps">Release</button>
+        </div>
+      </div>
+      <label class="sd-field sd-field--col"><span class="sd-caps">Point of view</span>
+        <select class="sd-select" id="pov"></select>
+      </label>
+      <label class="sd-check"><input type="checkbox" id="idle" checked> Idle orbit</label>
+    </section>
+  </aside>
+  <script type="module" src="../js/scene/demo.js"></script>
+</body>
+</html>

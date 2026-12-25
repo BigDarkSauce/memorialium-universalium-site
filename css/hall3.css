@@ -1,0 +1,98 @@
+/*
+ * The hall (hall.html, plan 3.14): a WebGL room under word labels, its plain list twin, and the card.
+ * Colours, sizes and durations come only from css/tokens.css; the shell's rules hold (the page never
+ * scrolls, only [data-scroller] may; no text is clipped; every child may shrink).
+ */
+.hall3 .top a.tool, .hall3 .top button.tool { display: inline-flex; align-items: center; text-decoration: none; color: var(--mu-ink); }
+.hall-doors { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--mu-ui-s2); min-width: 0; }
+.hall3 .top button.hall-menu { display: none; }
+
+.hall-stage { overflow: hidden; background: var(--mu-paper-2); }
+.hall-stage:focus-visible { outline-offset: calc(-1 * var(--mu-focus-width)); }
+.hall-canvas { touch-action: none; cursor: grab; }
+.hall-canvas:active { cursor: grabbing; }
+.hall-stage[data-mode="list"] .hall-canvas, .hall-stage[data-mode="list"] .hall-labels { visibility: hidden; }
+
+/* Labels stand over their anchors: centred above the point, never wider than a bay. */
+.hall-labels { position: absolute; inset: 0; pointer-events: none; }
+.hall-label {
+  position: absolute; transform: translate(-50%, -100%);
+  pointer-events: auto; max-inline-size: 16rem;
+  display: grid; gap: 2px; justify-items: center; text-align: center;
+  padding: var(--mu-ui-s1) var(--mu-ui-s3);
+  background: var(--mu-paper-lit); color: var(--mu-ink);
+  border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md);
+  box-shadow: 0 1px 2px var(--mu-shadow-ink-soft), 0 4px 10px -6px var(--mu-shadow-ink);
+  font-size: var(--mu-ui-small); line-height: 1.3; text-decoration: none;
+}
+.hall-label--bay { cursor: pointer; min-height: var(--mu-ui-tap); }
+.hall-label__title { font-weight: 600; font-size: 1rem; }
+.hall-label__state { color: var(--mu-ink-2); font-size: var(--mu-ui-label); }
+.hall-label--course { font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; font-size: var(--mu-ui-label); color: var(--mu-accent-ink); }
+.hall-label--door { font-weight: 600; min-height: var(--mu-ui-tap); align-content: center; }
+.hall-label[hidden] { display: none; }
+
+.hall-note { position: absolute; left: var(--mu-ui-s3); top: var(--mu-ui-s3); max-inline-size: min(36rem, calc(100% - 2 * var(--mu-ui-s3))); padding: var(--mu-ui-s1) var(--mu-ui-s3); background: var(--mu-paper-lit); border: 1px dashed var(--mu-ink-2); border-radius: var(--mu-ui-radius-sm); font-size: var(--mu-ui-small); color: var(--mu-ink); z-index: 2; }
+
+/* The plain list: the room's twin, and the first view on a phone. */
+.hall-list {
+  position: absolute; inset: 0; z-index: 1;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  display: grid; align-content: start; gap: var(--mu-ui-s4);
+  padding: var(--mu-ui-s6) max(var(--mu-ui-s4), calc((100% - 44rem) / 2));
+  background: var(--mu-paper);
+}
+.hall-list[data-more="end"], .hall-list[data-more="both"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
+.hall-list:focus-visible { outline-offset: calc(-1 * var(--mu-focus-width)); }
+.hall-list :where(h2, h3, h4, p, ul) { margin: 0; padding: 0; }
+.hall-list__title { font-family: var(--mu-font-ui-display); font-weight: 600; font-size: var(--mu-ui-title); line-height: var(--mu-ui-leading-title); }
+.hall-list__go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mu-ui-s3); color: var(--mu-ink-2); }
+.hall-list__continue { text-decoration: none; }
+.hall-list__head { font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink-2); }
+.hall-list__chapters, .hall-list__doors { list-style: none; display: grid; gap: var(--mu-ui-s3); }
+.hall-list__chapter { display: grid; gap: var(--mu-ui-s1); padding: var(--mu-ui-s4); background: var(--mu-paper-lit); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-lg); }
+.hall-list__chapter h4 { font-size: 1.125rem; font-weight: 600; }
+.hall-list__state { color: var(--mu-ink-2); font-size: var(--mu-ui-small); }
+.hall-list__ways { list-style: none; display: flex; flex-wrap: wrap; gap: var(--mu-ui-s2) var(--mu-ui-s4); }
+.hall-list a { min-height: var(--mu-ui-tap); display: inline-flex; align-items: center; text-decoration: none; }
+.hall-list a.tool { color: var(--mu-ink); }
+.hall-list__doors { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.hall-list__doors li { display: grid; }
+.hall-list__doors a.tool { justify-content: center; inline-size: 100%; }
+.hall-list__go { font-size: 1rem; }
+.hall-list__note { color: var(--mu-ink-2); font-size: var(--mu-ui-small); }
+
+.hall-card { display: grid; gap: var(--mu-ui-s3); align-content: start; }
+.hall-card__goes { color: var(--mu-ink); }
+.hall-card__hint { color: var(--mu-ink-2); font-size: var(--mu-ui-small); }
+.hall-card__head { font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink-2); }
+.hall-card__ways { display: flex; flex-wrap: wrap; gap: var(--mu-ui-s2); }
+.hall-card__ways a.tool { display: inline-flex; align-items: center; text-decoration: none; color: var(--mu-ink); }
+
+.hall-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: var(--mu-ui-s2); }
+.hall-actions .go { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* The shell makes the card a sheet below 900px with a handle column; the hall's card has no handle. */
+@media (max-width: 899px) {
+  .hall3 .hall-card { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+  .hall3 .hall-card > * { grid-column: 1 / -1; }
+}
+
+@media (max-width: 767px) {
+  /* The doors fold into one menu so the room keeps the screen; the menu opens them as one row below. */
+  .hall3 .top button.hall-menu { display: inline-flex; }
+  .hall-doors { grid-area: nav; justify-content: start; padding-block: var(--mu-ui-s1); }
+  .hall-doors:not([data-open="yes"]) { display: none; }
+  .hall3 .hall-card__body { display: none; }
+  /* On a phone the bays are walked to by their labels; the strip keeps the whole room and Continue. */
+  .hall-actions { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .hall-actions [data-walk] { display: none; }
+  .hall-actions .step { min-width: 0; padding-inline: var(--mu-ui-s3); }
+  .hall3 .hall-card__hint { display: none; }
+  .hall-list { padding: var(--mu-ui-s4); }
+  .hall-label { max-inline-size: 11rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hall-label { transition: none; }
+}

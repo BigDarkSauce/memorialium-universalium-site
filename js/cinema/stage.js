@@ -1,0 +1,78 @@
+/**
+ * The cinema stage: a WebGL canvas with the particle cloud, a camera, and a layer of DOM labels pinned to 3D points.
+ * It draws one frame description at a time and renders only when asked (weak GPU first: DPR at most 1.5, no post pass).
+ *
+ *   createStage(host, THREE, { n }) -> { draw(frame), resize(), render(), project([x,y,z]) -> [px, py, visible], dispose() }
+ *   frame: { from, to, fromKey?, toKey?, mix, lift, jitter, time, size?, glow?, stagger?,
+ *            camera: { pos: [x,y,z], look: [x,y,z], fov? }, labels?: [{ id, text, at: [x,y,z], tone?, size?, alpha?, lang? }],
+ *            bodies?: [body spec] }  (solid objects, js/cinema/bodies.js; the grains of a body's channel fade as it solidifies)
+ */
+import { createCloud } from './particles.js';
+import { createBodies } from './bodies.js';
+
+const MAX_DPR = 1.5;
+
+export function createStage(host, THREE, { n = 12000, background = '#06070c' } = {}) {
+  const pr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'low-power' });
+  renderer.setPixelRatio(pr);
+  renderer.setClearColor(new THREE.Color(background), 1);
+  renderer.domElement.className = 'cine-canvas';
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+  const cloud = createCloud(THREE, n, { pixelRatio: pr });
+  scene.add(cloud.points); cloud.points.renderOrder = 2;
+  const bodies = createBodies(THREE, scene);
+  const layer = document.createElement('div'); layer.className = 'cine-labels'; host.appendChild(layer);
+  const pool = new Map();
+  const v = new THREE.Vector3();
+
+  function resize() {
+    const w = host.clientWidth || 1; const h = host.clientHeight || 1;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+
+  function project(p) {
+    v.set(p[0], p[1], p[2]).project(camera);
+    const w = host.clientWidth; const h = host.clientHeight;
+    return [(v.x * 0.5 + 0.5) * w, (-v.y * 0.5 + 0.5) * h, v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2];
+  }
+
+  function placeLabels(labels = []) {
+    const seen = new Set();
+    for (const l of labels) {
+      seen.add(l.id);
+      let el = pool.get(l.id);
+      if (!el) { el = document.createElement('span'); el.className = 'cine-label'; layer.appendChild(el); pool.set(l.id, el); }
+      if (el.textContent !== l.text) el.textContent = l.text;
+      el.dataset.tone = l.tone ?? 'sand';
+      el.dataset.size = l.size ?? 'md';
+      if (l.lang) el.lang = l.lang; else el.removeAttribute('lang');
+      const [x, y, ok] = project(l.at);
+      el.hidden = !ok || (l.alpha ?? 1) < 0.02;
+      el.style.opacity = String(Math.max(0, Math.min(1, l.alpha ?? 1)));
+      el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -50%)`;
+    }
+    for (const [id, el] of pool) if (!seen.has(id)) el.hidden = true;
+  }
+
+  function draw(f) {
+    if (f.from && f.to) cloud.setForms(f.from, f.to, f.fromKey ?? null, f.toKey ?? null);
+    const solid = [0, 0, 0];
+    for (const b of f.bodies ?? []) if (b.channel >= 1 && b.channel <= 3) solid[b.channel - 1] = Math.max(solid[b.channel - 1], b.solid ?? 0);
+    cloud.set({ mix: f.mix ?? 1, lift: f.lift ?? 0, jitter: f.jitter ?? 1, time: f.time ?? 0, size: f.size, glow: f.glow, stagger: f.stagger, solid });
+    bodies.update(f.bodies ?? [], f.time ?? 0);
+    const c = f.camera ?? { pos: [0, 0, 12], look: [0, 0, 0] };
+    camera.position.set(c.pos[0], c.pos[1], c.pos[2]);
+    if (c.fov && c.fov !== camera.fov) { camera.fov = c.fov; camera.updateProjectionMatrix(); }
+    camera.lookAt(c.look[0], c.look[1], c.look[2]);
+    camera.updateMatrixWorld();
+    placeLabels(f.labels);
+    renderer.render(scene, camera);
+  }
+
+  resize();
+  return { draw, resize, project, render: () => renderer.render(scene, camera), canvas: renderer.domElement, dispose() { cloud.dispose(); bodies.dispose(); renderer.dispose(); } };
+}

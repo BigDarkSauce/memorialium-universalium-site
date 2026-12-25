@@ -1,0 +1,12 @@
+{
+  "id": "s7-a9-fda-diagnostic",
+  "kind": "pdf",
+  "url": "https://www.fda.gov/media/71147/download",
+  "title": "Guidance for Industry and FDA Staff: Statistical Guidance on Reporting Results from Studies Evaluating Diagnostic Tests (US Food and Drug Administration, issued March 13, 2007)",
+  "publisher": "US Food and Drug Administration, Center for Devices and Radiological Health",
+  "licence": "A work of a US federal agency (FDA): public domain in the US under 17 U.S.C. 105. The guidance's own text carries no copyright notice.",
+  "bytes": 344921,
+  "fetched": "2026-11-17",
+  "used": "Appendix 7.1 (PDF pages 21-23: Tables 1-2, sensitivity and specificity), Table 4 (page 25), section 'Agreement does not mean correct' with Tables 6A and 6C (pages 27-29), and the glossary (page 34).",
+  "note": "Read only, never executed: parsed by the project's own loader (tools/fixtures/load.mjs via tools/source-snapshot.mjs) into ../s7-a9-fda.source.json."
+}

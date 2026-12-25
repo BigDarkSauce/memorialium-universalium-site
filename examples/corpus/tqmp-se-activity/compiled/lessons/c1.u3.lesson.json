@@ -1,0 +1,1034 @@
+{
+ "format": "mu-lesson/2",
+ "id": "c-dd284ae2-c1-u3",
+ "authored": "Compiled from a document by the S6 pipeline (A7 from a filled spec); no hand edits.",
+ "languages": [
+  "en"
+ ],
+ "source": {
+  "name": "original.pdf",
+  "hash": "dd284ae26d8d9d8e",
+  "unit": "Activity",
+  "blocks": [
+   13,
+   19,
+   23,
+   32
+  ]
+ },
+ "pattern": {
+  "id": "a7-sampling",
+  "view": "figure"
+ },
+ "layers": [
+  {
+   "id": "population"
+  },
+  {
+   "id": "sample",
+   "in": "population"
+  },
+  {
+   "id": "mean",
+   "in": "sample"
+  },
+  {
+   "id": "pile",
+   "in": "mean"
+  },
+  {
+   "id": "spread",
+   "in": "pile"
+  },
+  {
+   "id": "rule",
+   "in": "spread"
+  },
+  {
+   "id": "slider",
+   "in": "pile"
+  }
+ ],
+ "model": {
+  "format": "mu-sample/1",
+  "seed": 300929,
+  "population": {
+   "id": "values",
+   "unit": "points",
+   "claim": "c.generated",
+   "generator": {
+    "kind": "normal",
+    "size": 200,
+    "params": {
+     "mean": 100,
+     "sd": 15
+    }
+   }
+  },
+  "statistic": "mean",
+  "sizes": [
+   9,
+   36
+  ],
+  "draws": 120,
+  "withReplacement": true,
+  "rule": {
+   "claim": "c.rule"
+  },
+  "predictions": [
+   {
+    "id": "p.pile",
+    "at": {
+     "n": 9,
+     "count": 120
+    },
+    "choices": [
+     {
+      "id": "narrower",
+      "when": "se_measured < 0.7 * sigma"
+     },
+     {
+      "id": "same",
+      "when": "se_measured >= 0.7 * sigma"
+     }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.population",
+    "type": "claim",
+    "name": "each value is one of the IQ",
+    "provenance": "SOURCE",
+    "quote": "the average IQ is - by the way the questionnaire is built- 100",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.mean",
+    "type": "claim",
+    "name": "the IQ average 100",
+    "provenance": "SOURCE",
+    "quote": "the average IQ is - by the way the questionnaire is built- 100",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.sd",
+    "type": "claim",
+    "name": "the IQ spread by about 15",
+    "provenance": "SOURCE",
+    "quote": "people tend to differ from the mean by about 15 points",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.generated",
+    "type": "claim",
+    "name": "the population shown is 200 values generated for this lesson around the stated mean and spread",
+    "provenance": "ILLUSTRATION",
+    "note": "The text gives no individual values. They come from a seeded generator with a normal shape, an assumption of this lesson, and are labelled as generated on the first card."
+   },
+   {
+    "id": "c.rule",
+    "type": "claim",
+    "name": "Larger samples are more reliable than small samples",
+    "provenance": "SOURCE",
+    "quote": "larger samples are more reliable than small samples, which is exemplified by the standard error.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.pile",
+    "type": "claim",
+    "name": "means of many samples from one population pile up around its mean, closer together than single values",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.population",
+     "c.rule"
+    ]
+   },
+   {
+    "id": "c.size1",
+    "type": "claim",
+    "name": "samples of 9 are taken",
+    "provenance": "SOURCE",
+    "quote": "collect IQs from 9 persons",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.precision",
+    "type": "claim",
+    "name": "Eq.1 predicts imprecision from sample size",
+    "provenance": "SOURCE",
+    "quote": "Eq. 1 is a sort of magical formula, able to anticipate the amplitude of imprecision if multiple samples had been collected",
+    "anchor": {
+     "page": 2
+    }
+   }
+  ],
+  "relations": [
+   {
+    "id": "r.generated",
+    "type": "supports",
+    "from": "c.mean",
+    "to": "c.generated",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.mean",
+     "c.sd"
+    ]
+   },
+   {
+    "id": "r.pile",
+    "type": "implies",
+    "from": "c.rule",
+    "to": "c.pile",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.rule"
+    ]
+   }
+  ],
+  "id": "know"
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n5",
+    "answerTerms": {
+     "en": [
+      "root"
+     ]
+    }
+   },
+   {
+    "id": "q2",
+    "after": [
+     "q1"
+    ],
+    "answerNode": "m3",
+    "answerTerms": {
+     "en": [
+      "halv"
+     ]
+    }
+   }
+  ],
+  "nodes": [
+   {
+    "question": "q1",
+    "needs": [],
+    "id": "n1",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.generated",
+    "introduces": [
+     "population"
+    ],
+    "focus": [
+     "population"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 0,
+     "sample": 1
+    },
+    "numbers": [
+     {
+      "value": 200,
+      "computed": "pop_size"
+     },
+     {
+      "value": 100,
+      "stated": "c.mean"
+     },
+     {
+      "value": 15,
+      "stated": "c.sd"
+     }
+    ]
+   },
+   {
+    "question": "q1",
+    "needs": [
+     "n1"
+    ],
+    "id": "n2",
+    "kind": "part",
+    "type": "concept",
+    "claim": "c.size1",
+    "introduces": [
+     "sample",
+     "mean"
+    ],
+    "focus": [
+     "mean"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 1,
+     "sample": 1
+    },
+    "numbers": [
+     {
+      "value": 9,
+      "computed": "n"
+     },
+     {
+      "value": 95.2,
+      "computed": "sample_mean",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "question": "q1",
+    "needs": [
+     "n2"
+    ],
+    "id": "n2b",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.size1",
+    "focus": [
+     "mean"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 2,
+     "sample": 2
+    },
+    "expect": [
+     {
+      "expr": "abs(sample_mean - base.sample_mean) > 0",
+      "base": {
+       "sample": 1
+      }
+     }
+    ],
+    "numbers": [
+     {
+      "value": 9,
+      "computed": "n"
+     },
+     {
+      "value": 107.3,
+      "computed": "sample_mean",
+      "digits": 1
+     },
+     {
+      "value": 95.2,
+      "computed": "sample_mean",
+      "digits": 1,
+      "at": {
+       "sample": 1
+      }
+     }
+    ]
+   },
+   {
+    "question": "q1",
+    "needs": [
+     "n2b"
+    ],
+    "id": "n2p",
+    "kind": "predict",
+    "type": "outcome",
+    "claim": "c.pile",
+    "focus": [
+     "mean"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 1,
+     "sample": 1
+    },
+    "act": {
+     "type": "predict",
+     "prediction": "p.pile",
+     "choices": [
+      "narrower",
+      "same"
+     ]
+    },
+    "numbers": [
+     {
+      "value": 120,
+      "computed": "count",
+      "at": {
+       "count": 120
+      }
+     },
+     {
+      "value": 9,
+      "computed": "n"
+     }
+    ]
+   },
+   {
+    "question": "q1",
+    "needs": [
+     "n2p"
+    ],
+    "id": "n3",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.pile",
+    "introduces": [
+     "pile"
+    ],
+    "focus": [
+     "pile"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 120,
+     "sample": 1
+    },
+    "readouts": [
+     "count",
+     "mean_of_means"
+    ],
+    "expect": [
+     {
+      "expr": "abs(mean_of_means - mu) < 3 * se_rule / sqrt(count)"
+     },
+     {
+      "expr": "se_measured < 0.7 * sigma"
+     }
+    ],
+    "numbers": [
+     {
+      "value": 120,
+      "computed": "count"
+     },
+     {
+      "value": 9,
+      "computed": "n"
+     },
+     {
+      "value": 100.8,
+      "computed": "mean_of_means",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "question": "q1",
+    "needs": [
+     "n3"
+    ],
+    "id": "n4",
+    "kind": "name",
+    "type": "concept",
+    "claim": "c.precision",
+    "introduces": [
+     "spread"
+    ],
+    "focus": [
+     "spread"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 120,
+     "sample": 1
+    },
+    "readouts": [
+     "se_measured"
+    ],
+    "offers": {
+     "id": "br.look",
+     "options": [
+      {
+       "id": "o.range"
+      },
+      {
+       "id": "o.inside"
+      }
+     ]
+    },
+    "numbers": [
+     {
+      "value": 5.2,
+      "computed": "se_measured",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "question": "q1",
+    "needs": [
+     "n4"
+    ],
+    "id": "n4r",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.pile",
+    "option": "o.range",
+    "focus": [
+     "population",
+     "pile"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 120,
+     "sample": 1
+    },
+    "expect": [
+     {
+      "expr": "means_lo > pop_lo && means_hi < pop_hi"
+     }
+    ],
+    "numbers": [
+     {
+      "value": 55.2,
+      "computed": "pop_lo",
+      "digits": 1
+     },
+     {
+      "value": 145.9,
+      "computed": "pop_hi",
+      "digits": 1
+     },
+     {
+      "value": 120,
+      "computed": "count"
+     },
+     {
+      "value": 90.1,
+      "computed": "means_lo",
+      "digits": 1
+     },
+     {
+      "value": 114.7,
+      "computed": "means_hi",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "question": "q1",
+    "needs": [
+     "n4"
+    ],
+    "id": "n4i",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.pile",
+    "option": "o.inside",
+    "focus": [
+     "sample"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 120,
+     "sample": 1
+    },
+    "expect": [
+     {
+      "expr": "sample_sd > se_measured"
+     }
+    ],
+    "numbers": [
+     {
+      "value": 16.7,
+      "computed": "sample_sd",
+      "digits": 1
+     },
+     {
+      "value": 15.6,
+      "computed": "sigma",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "question": "q1",
+    "needs": [
+     "n4"
+    ],
+    "id": "n5",
+    "kind": "formula",
+    "type": "principle",
+    "claim": "c.rule",
+    "needsAny": [
+     "n4r",
+     "n4i"
+    ],
+    "introduces": [
+     "rule"
+    ],
+    "focus": [
+     "rule"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 120,
+     "sample": 1
+    },
+    "readouts": [
+     "sigma",
+     "n",
+     "se_rule"
+    ],
+    "expect": [
+     {
+      "expr": "abs(se_rule - sigma / sqrt(n)) < 0.000001"
+     }
+    ],
+    "numbers": [
+     {
+      "value": 15.6,
+      "computed": "sigma",
+      "digits": 1
+     },
+     {
+      "value": 9,
+      "computed": "n"
+     },
+     {
+      "value": 5.2,
+      "computed": "se_rule",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "question": "q2",
+    "needs": [],
+    "id": "m1",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.pile",
+    "after": [
+     "n3"
+    ],
+    "introduces": [
+     "population",
+     "sample",
+     "mean",
+     "pile"
+    ],
+    "focus": [
+     "pile"
+    ],
+    "setting": {
+     "n": 9,
+     "count": 120,
+     "sample": 1
+    },
+    "numbers": [
+     {
+      "value": 120,
+      "computed": "count"
+     },
+     {
+      "value": 9,
+      "computed": "n"
+     }
+    ]
+   },
+   {
+    "question": "q2",
+    "needs": [
+     "m1"
+    ],
+    "id": "m2",
+    "kind": "vary",
+    "type": "evidence",
+    "claim": "c.rule",
+    "after": [
+     "n4"
+    ],
+    "introduces": [
+     "spread"
+    ],
+    "focus": [
+     "pile"
+    ],
+    "setting": {
+     "n": 36,
+     "count": 120,
+     "sample": 1
+    },
+    "readouts": [
+     "n",
+     "se_measured"
+    ],
+    "expect": [
+     {
+      "expr": "se_measured < base.se_measured",
+      "base": {
+       "n": 9
+      }
+     }
+    ],
+    "numbers": [
+     {
+      "value": 36,
+      "computed": "n"
+     },
+     {
+      "value": 5.2,
+      "computed": "se_measured",
+      "digits": 1,
+      "at": {
+       "n": 9
+      }
+     },
+     {
+      "value": 2.8,
+      "computed": "se_measured",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "question": "q2",
+    "needs": [
+     "m2"
+    ],
+    "id": "m3",
+    "kind": "formula",
+    "type": "principle",
+    "claim": "c.rule",
+    "after": [
+     "n5"
+    ],
+    "introduces": [
+     "rule"
+    ],
+    "focus": [
+     "rule"
+    ],
+    "setting": {
+     "n": 36,
+     "count": 120,
+     "sample": 1
+    },
+    "readouts": [
+     "n",
+     "se_rule"
+    ],
+    "expect": [
+     {
+      "expr": "abs(se_rule / base.se_rule - 0.5) < 0.000001",
+      "base": {
+       "n": 9
+      }
+     }
+    ],
+    "numbers": [
+     {
+      "value": 5.2,
+      "computed": "se_rule",
+      "digits": 1,
+      "at": {
+       "n": 9
+      }
+     },
+     {
+      "value": 2.6,
+      "computed": "se_rule",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "question": "q2",
+    "needs": [
+     "m3"
+    ],
+    "id": "m4",
+    "kind": "vary",
+    "type": "condition",
+    "claim": "c.rule",
+    "introduces": [
+     "slider"
+    ],
+    "focus": [
+     "slider"
+    ],
+    "setting": {
+     "n": 36,
+     "count": 120,
+     "sample": 1
+    },
+    "free": [
+     "n"
+    ],
+    "readouts": [
+     "n",
+     "se_rule",
+     "se_measured"
+    ],
+    "numbers": [
+     {
+      "value": 36,
+      "computed": "n"
+     },
+     {
+      "value": 2.6,
+      "computed": "se_rule",
+      "digits": 1
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "n1",
+    "to": "n2",
+    "type": "prerequisite"
+   },
+   {
+    "from": "n2",
+    "to": "n2b",
+    "type": "contrast"
+   },
+   {
+    "from": "n2b",
+    "to": "n2p",
+    "type": "prerequisite"
+   },
+   {
+    "from": "n2p",
+    "to": "n3",
+    "type": "prerequisite"
+   },
+   {
+    "from": "n3",
+    "to": "n4",
+    "type": "prerequisite"
+   },
+   {
+    "from": "n4r",
+    "to": "n5",
+    "type": "supports"
+   },
+   {
+    "from": "n4i",
+    "to": "n5",
+    "type": "supports"
+   },
+   {
+    "from": "m1",
+    "to": "m2",
+    "type": "prerequisite"
+   },
+   {
+    "from": "m2",
+    "to": "m3",
+    "type": "math-depends"
+   },
+   {
+    "from": "m3",
+    "to": "m4",
+    "type": "applies-to"
+   }
+  ]
+ },
+ "contract": {
+  "represents": "contract.represents",
+  "behaviour": "contract.behaviour",
+  "validation": "contract.validation",
+  "limits": [
+   "contract.limit.1",
+   "contract.limit.2",
+   "contract.limit.3"
+  ],
+  "omitted": [
+   "contract.omit.1"
+  ],
+  "machineTranslated": {
+   "ru": true
+  }
+ },
+ "gaps": [
+  "The text's individual values are not given, so the population is generated; its shape (normal) is this lesson's assumption."
+ ],
+ "strings": {
+  "en": {
+   "title": "Activity",
+   "name.values": "IQ",
+   "q1.label": "How precise is a mean?",
+   "q1.hook": "Where can a mean land?",
+   "q1.hookBody": "Average one sample, then another: the two averages differ. How far apart can they fall, and what decides it?",
+   "n1.title": "The population",
+   "n1.body": "Each dot is one of 200 values generated for this lesson. The text states an average of 100 and a spread of about 15.",
+   "n2.title": "One sample",
+   "n2.body": "One sample of 9 is drawn at random, each pick put back. Its mean is 95.2 points.",
+   "n3.title": "The means pile up",
+   "n3.body": "120 samples of 9, each mean one dot: they pile up near 100.8, closer together than single values.",
+   "n4.title": "How far a mean misses",
+   "n4.body": "The means spread by 5.2 points, measured. That is how far one sample's mean may miss.",
+   "n5.title": "The rule predicts it",
+   "n5.body": "The standard error: the spread of the values, 15.6, divided by the square root of 9. That gives 5.2 points.",
+   "contract.represents": "Samples drawn from a population generated around the mean and spread the text states, each sample's mean, and the pile those means make.",
+   "contract.behaviour": "Samples are drawn at random with replacement; the spread of their means is measured and set beside the rule.",
+   "contract.validation": "Every number on a card is computed by the model or stated by a quoted claim; the checker walks every path.",
+   "contract.limit.1": "The values are generated: the text gives none, and their normal shape is this lesson's assumption.",
+   "contract.limit.2": "Sampling is with replacement from a generated population.",
+   "contract.omit.1": "No interval, no biased sampling and no derivation of the rule.",
+   "layer.population": "IQ",
+   "layer.sample": "sample",
+   "layer.mean": "sample mean",
+   "layer.pile": "means of the samples",
+   "layer.spread": "spread of the means",
+   "layer.rule": "the rule",
+   "label.generated": "generated for this lesson",
+   "label.putback": "picked, then put back",
+   "label.decimal": ".",
+   "label.bars": "a bar: how many values",
+   "label.sigma_short": "standard deviation",
+   "label.se_measured_short": "spread, measured",
+   "label.se_rule_short": "by the rule",
+   "label.pile_squeezed": "means (tall columns overlap)",
+   "label.bell": "a normal curve of the rule's width, not a measurement",
+   "label.bell_first": "the same curve at sample size",
+   "label.bell_short": "normal curve, rule's width",
+   "label.band_short": "runs:",
+   "obs.n": "sample size",
+   "obs.count": "samples drawn",
+   "obs.pop_size": "population size",
+   "obs.mu": "population mean",
+   "obs.sigma": "standard deviation of the population",
+   "obs.skew_pop": "skewness of the population",
+   "obs.sample_mean": "this sample's mean",
+   "obs.se_rule": "standard error by the rule",
+   "obs.se_measured": "spread of the means, measured",
+   "obs.mean_of_means": "centre of the pile",
+   "obs.band_lo": "band, lower edge",
+   "obs.band_hi": "band, upper edge",
+   "obs.skew_means": "skewness of the means",
+   "obs.pop_lo": "smallest value",
+   "obs.pop_hi": "largest value",
+   "obs.means_lo": "smallest mean",
+   "obs.means_hi": "largest mean",
+   "obs.sample_sd": "this sample's own spread",
+   "unit.points": "points",
+   "unit.1": "",
+   "contract.limit.3": "The model can also draw samples of 36, four times the smallest stated size; the text does not name that size.",
+   "n2b.title": "Another sample, another mean",
+   "n2b.body": "A second sample of 9 has mean 107.3 points, not 95.2. Two random samples from one population give different means.",
+   "n2p.title": "Before you look",
+   "n2p.body": "Suppose 120 samples of 9 are drawn and each mean is dropped as a dot. Will the means spread as widely as single values?",
+   "n2p.choice.narrower": "No: the means spread less",
+   "n2p.choice.same": "Yes: as widely as single values",
+   "o.range.label": "Compare how far they reach",
+   "o.inside.label": "Look inside one sample",
+   "n4r.title": "How far they reach",
+   "n4r.body": "Single values reach from 55.2 to 145.9; the 120 means only from 90.1 to 114.7.",
+   "n4i.title": "Inside one sample",
+   "n4i.body": "One sample's own values spread by 16.7 points, close to the population's 15.6. Only its mean is one dot in the pile.",
+   "q2.label": "A bigger sample",
+   "q2.hook": "What does size buy?",
+   "q2.hookBody": "Samples can be made larger. How much closer together do their means fall as they grow?",
+   "m1.title": "The same pile",
+   "m1.body": "Again 120 samples of 9, each mean one dot, from the same population.",
+   "m2.title": "Four times as many",
+   "m2.body": "With samples of 36, the means spread by 2.8 points, measured, against 5.2 before.",
+   "m3.title": "Why half, not a quarter",
+   "m3.body": "The sample size sits under a square root: four times the sample halves the standard error, 5.2 becomes 2.6.",
+   "m4.title": "Try it yourself",
+   "m4.body": "Drag the sample size. At 36 the rule gives 2.6 points.",
+   "layer.slider": "sample size"
+  },
+  "ru": {
+   "title": "Задание",
+   "name.values": "IQ",
+   "q1.label": "Насколько точна средняя?",
+   "q1.hook": "Где может оказаться среднее?",
+   "q1.hookBody": "Берём одну выборку, затем другую: два средних различаются. Как далеко они могут расходиться и что это определяет?",
+   "n1.title": "Генеральная совокупность",
+   "n1.body": "Каждая точка — одно из 200 значений, сгенерированных для урока. Текст указывает среднее 100 и разброс около 15.",
+   "n2.title": "Одна выборка",
+   "n2.body": "Случайно берётся одна выборка из 9, каждый элемент возвращается. Среднее равно 95,2 балла.",
+   "n3.title": "Средние собираются",
+   "n3.body": "120 выборок по 9, каждое среднее — точка: они собираются около 100,8, ближе друг к другу, чем отдельные значения.",
+   "n4.title": "Насколько отклоняется среднее",
+   "n4.body": "Разброс средних составляет 5,2 балла (измерено). Это максимально возможное отклонение среднего одной выборки.",
+   "n5.title": "Правило предсказывает это",
+   "n5.body": "Стандартная ошибка: разброс значений 15,6, делённый на корень из 9. Получаем 5,2 балла.",
+   "contract.represents": "Выборки берутся из совокупности, сгенерированной около среднего и указанного разброса; каждый средний и их набор.",
+   "contract.behaviour": "Выборки случайно берутся с возвращением; измеряется разброс их средних и сравнивается с правилом.",
+   "contract.validation": "Каждое число на карточке вычислено моделью или указано в цитате; проверяющий проходит каждый путь.",
+   "contract.limit.1": "Значения генерируются: текст не указывает их, форма нормального распределения подразумевается в уроке.",
+   "contract.limit.2": "Выборка производится с возвращением из сгенерированной совокупности.",
+   "contract.omit.1": "Нет интервала, нет смещённой выборки и вывода правила.",
+   "layer.population": "IQ",
+   "layer.sample": "выборка",
+   "layer.mean": "среднее выборки",
+   "layer.pile": "средние выборок",
+   "layer.spread": "разброс средних",
+   "layer.rule": "правило",
+   "label.generated": "сгенерировано для урока",
+   "label.putback": "выбрано, затем возвращено",
+   "label.decimal": ".",
+   "label.bars": "полоска: сколько значений",
+   "label.sigma_short": "стд",
+   "label.se_measured_short": "разброс, измерен.",
+   "label.se_rule_short": "по правилу",
+   "label.pile_squeezed": "средние (столбцы наложены)",
+   "label.bell": "нормальная кривая ширины правила, без измерения",
+   "label.bell_first": "та же кривая при данном размере выборки",
+   "label.bell_short": "нормальная кривая, ширина правила",
+   "label.band_short": "отрезки:",
+   "obs.n": "размер выборки",
+   "obs.count": "выборок проведено",
+   "obs.pop_size": "размер совокупности",
+   "obs.mu": "среднее совокупности",
+   "obs.sigma": "стд совокупности",
+   "obs.skew_pop": "асимметрия совокупности",
+   "obs.sample_mean": "среднее этой выборки",
+   "obs.se_rule": "стандартная ошибка по правилу",
+   "obs.se_measured": "измеренный разброс средних",
+   "obs.mean_of_means": "центр набора",
+   "obs.band_lo": "полоса, нижняя граница",
+   "obs.band_hi": "полоса, верхняя граница",
+   "obs.skew_means": "асимметрия средних",
+   "obs.pop_lo": "наименьшее значение",
+   "obs.pop_hi": "наибольшее значение",
+   "obs.means_lo": "наименьшее среднее",
+   "obs.means_hi": "наибольшее среднее",
+   "obs.sample_sd": "разброс этой выборки",
+   "unit.points": "баллы",
+   "contract.limit.3": "Модель также может брать выборки по 36, в четыре раза больше минимального указанного размера; размер не назван в тексте.",
+   "n2b.title": "Другая выборка, другое среднее",
+   "n2b.body": "Вторая выборка из 9 имеет среднее 107,3 балла, а не 95,2. Две случайные выборки из одной совокупности дают разные средние.",
+   "n2p.title": "Прежде чем смотреть",
+   "n2p.body": "Предположим, 120 выборок по 9, каждое среднее отмечено точкой. Будут ли средние разбросаны так же, как отдельные значения?",
+   "n2p.choice.narrower": "Нет: средние разбросаны меньше",
+   "n2p.choice.same": "Да: так же широко, как отдельные значения",
+   "o.range.label": "Сравните, насколько они распространяются",
+   "o.inside.label": "Посмотрите внутри одной выборки",
+   "n4r.title": "Насколько они достигают",
+   "n4r.body": "Отдельные значения колеблются от 55,2 до 145,9; 120 средних — лишь от 90,1 до 114,7.",
+   "n4i.title": "Внутри одной выборки",
+   "n4i.body": "Значения в одной выборке разбросаны на 16,7 балла, близко к 15,6 у совокупности. Только её среднее — одна точка в наборе.",
+   "q2.label": "Бóльшая выборка",
+   "q2.hook": "Что даёт размер?",
+   "q2.hookBody": "Можно увеличивать размер выборки. Насколько ближе становятся их средние по мере роста?",
+   "m1.title": "Тот же набор",
+   "m1.body": "Снова 120 выборок по 9, каждое среднее — точка, из той же совокупности.",
+   "m2.title": "В четыре раза больше",
+   "m2.body": "При выборках по 36 средние разбросаны на 2,8 балла (измерено), против 5,2 ранее.",
+   "m3.title": "Почему половина, а не четверть",
+   "m4.title": "Попробуйте сами",
+   "m4.body": "Перетащите размер выборки. При 36 правило выдаёт 2,6 балла.",
+   "layer.slider": "размер выборки"
+  }
+ }
+}

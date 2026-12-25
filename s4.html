@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Slice S4 of the rebuild (docs/rebuild/01-PLAN.md 3.13): the capstone. A lesson with persisting states
+    gets its statechart as a textbook plate, simulated by the one engine (js/core/chart); a lesson without
+    them gets an honestly named derivation tree. The policy is s3.html's: nothing inline runs, no eval, no
+    style attributes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Capstone: Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/figure.css">
+  <link rel="stylesheet" href="./css/chart.css">
+</head>
+<body class="shell capstone">
+  <header class="top" data-region="top">
+    <h1 class="top__title" data-word="title">Capstone</h1>
+    <nav class="qbar" aria-label="Lesson" data-word-label="pick">
+      <div class="qbar__track" role="tablist">
+        <button class="chip" type="button" role="tab" data-lesson="chart" aria-selected="true" data-word="chart">Light reactions</button>
+        <button class="chip" type="button" role="tab" data-lesson="tree" aria-selected="false" tabindex="-1" data-word="tree">Sampling error</button>
+      </div>
+    </nav>
+    <div class="top__tools">
+      <a class="tool" href="./s3.html" data-word="atlas">Atlas</a>
+    </div>
+  </header>
+
+  <main class="stage cap-stage" data-region="stage">
+    <div class="cap-parts" role="tablist" data-parts hidden></div>
+    <div class="cap-view" data-view data-scroller data-more="none" aria-label="Figure">
+      <div class="cap-host" data-host></div>
+    </div>
+    <button class="cap-down" type="button" data-down data-stage-down hidden data-word="below">More below ↓</button>
+  </main>
+
+  <section class="rail cap-rail" data-region="rail" aria-label="Panels"></section>
+  <p class="sr-only" data-live data-sr aria-live="polite" aria-atomic="true"></p>
+
+  <footer class="strip" data-region="strip">
+    <p class="cap-now" data-now></p>
+    <div class="actions">
+      <button class="step" type="button" data-act="back" data-word="back">Back</button>
+      <button class="step" type="button" data-act="reset" data-word="reset">Start again</button>
+      <a class="go" href="./session.html" data-primary data-word="practise">Practise what is due</a>
+    </div>
+  </footer>
+
+  <noscript>The capstone needs JavaScript.</noscript>
+  <script type="module" src="./js/chart/main.js"></script>
+</body>
+</html>

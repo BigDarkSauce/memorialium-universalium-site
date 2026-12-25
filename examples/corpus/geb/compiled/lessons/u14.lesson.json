@@ -1,0 +1,696 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u14",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: BlooP and FlooP; Wikipedia: Primitive recursive function; Wikipedia: Ackermann function",
+  "hash": "42b12c320e04736a",
+  "unit": "Gödel, Escher, Bach course, lesson 14: BlooP and FlooP, bounded and unbounded loops. Pages: 1 BlooP and FlooP (revision 1381736146), 2 Primitive recursive function (revision 1385348678), 3 Ackermann function (revision 1381937487)",
+  "url": "https://en.wikipedia.org/w/index.php?title=BlooP_and_FlooP&oldid=1381736146",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u14.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"BlooP and FlooP\" (revision 1381736146), \"Primitive recursive function\" (revision 1385348678) and \"Ackermann function\" (revision 1381937487), CC BY-SA 4.0. The dialogues, the little loop language, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «BlooP and FlooP» (правка 1381736146), «Primitive recursive function» (правка 1385348678) и «Ackermann function» (правка 1381937487), лицензия CC BY-SA 4.0. Диалоги, маленький язык циклов, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [
+  "BlooP",
+  "FlooP"
+ ],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I want a loop that tells me, before it starts, how many times it will go round.",
+       "ru": "Хочу цикл, который ещё до начала скажет, сколько раз он пройдёт по кругу."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Easy: “repeat this n times”. The count is chalked on the door before you step inside.",
+       "ru": "Легко: «повтори это n раз». Число написано мелом на двери, прежде чем войдёшь."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "So it has to stop. Nothing inside can sneak in an extra lap?",
+       "ru": "Значит, он обязан остановиться. Внутри никак не прибавить лишний круг?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Nothing. Nest such loops and you can add, multiply, raise to powers, and you always halt.",
+       "ru": "Никак. Вложи такие циклы друг в друга — и сложишь, умножишь, возведёшь в степень, и всегда остановишься."
+      }
+     }
+    ]
+   },
+   {
+    "id": "mul",
+    "kind": "loops",
+    "label": {
+     "en": "Multiplication by two nested loops",
+     "ru": "Умножение двумя вложенными циклами"
+    },
+    "program": "mul",
+    "inputs": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "ladder",
+    "kind": "loops",
+    "label": {
+     "en": "Each rung repeats the one below",
+     "ru": "Каждая ступень повторяет нижнюю"
+    },
+    "ladder": [
+     "succ",
+     "add",
+     "mul",
+     "pow"
+    ],
+    "inputs": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Now give me a loop with no count on the door: it keeps going until it finds what I want.",
+       "ru": "Теперь дай мне цикл без числа на двери: он идёт, пока не найдёт то, что я ищу."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "A free loop. It can search for anything, so it can compute more than the bounded kind.",
+       "ru": "Свободный цикл. Он может искать что угодно, а значит, вычислит больше ограниченного."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And if what I want is simply not there?",
+       "ru": "А если того, что я ищу, просто нет?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then it never stops. And no one can tell you, in general, which searches will end.",
+       "ru": "Тогда он не остановится никогда. И никто в общем случае не скажет заранее, какие поиски кончатся."
+      }
+     }
+    ]
+   },
+   {
+    "id": "square",
+    "kind": "loops",
+    "label": {
+     "en": "A free loop that finds",
+     "ru": "Свободный цикл, который находит"
+    },
+    "search": "square",
+    "a": 50,
+    "limit": 12
+   },
+   {
+    "id": "never",
+    "kind": "loops",
+    "label": {
+     "en": "A free loop that never finds",
+     "ru": "Свободный цикл, который не найдёт"
+    },
+    "search": "odd-double",
+    "a": 0,
+    "limit": 12
+   },
+   {
+    "id": "growth",
+    "kind": "loops",
+    "label": {
+     "en": "Four ways to grow",
+     "ru": "Четыре способа расти"
+    },
+    "growth": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.bloop",
+    "type": "claim",
+    "name": "BlooP's loops are bounded and recursion is not permitted",
+    "provenance": "SOURCE",
+    "quote": "BlooP is a Turing-incomplete programming language whose main control flow structure is a bounded loop; recursion is not permitted.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.terminate",
+    "type": "claim",
+    "name": "all BlooP programs terminate and express only primitive recursive functions",
+    "provenance": "SOURCE",
+    "quote": "All programs in the language terminate, and this language can only express primitive recursive functions.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.for",
+    "type": "claim",
+    "name": "primitive recursive: computable with loops whose bound is fixed before entry",
+    "provenance": "SOURCE",
+    "quote": "In computability theory, a primitive recursive function is, roughly speaking, a function that can be computed by a computer program whose loops are all \"for\" loops (that is, an upper bound of the number of iterations of every loop is fixed before entering the loop).",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.examples",
+    "type": "claim",
+    "name": "addition, factorial and exponentiation are primitive recursive",
+    "provenance": "SOURCE",
+    "quote": "For example, addition and division, the factorial and exponential function, and the function which returns the nth prime are all primitive recursive.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.subset",
+    "type": "claim",
+    "name": "primitive recursive functions are a strict subset of the total recursive ones",
+    "provenance": "SOURCE",
+    "quote": "Primitive recursive functions form a strict subset of those general recursive functions that are also total functions.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.floop",
+    "type": "claim",
+    "name": "FlooP adds unbounded loops and can express all computable functions",
+    "provenance": "SOURCE",
+    "quote": "FlooP is identical to BlooP except that it supports unbounded loops; it is a Turing-complete language and can express all computable functions.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.mu",
+    "type": "claim",
+    "name": "FlooP's unbounded loops are called MU-loops",
+    "provenance": "SOURCE",
+    "quote": "Borrowing from standard terminology in mathematical logic, Hofstadter calls FlooP's unbounded loops MU-loops.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.halt",
+    "type": "claim",
+    "name": "FlooP programs might not terminate, and which do cannot in general be decided",
+    "provenance": "SOURCE",
+    "quote": "As in every Turing-complete language, FlooP programs might not terminate, and by the halting problem it is not possible, in general, to decide which programs do.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.ack",
+    "type": "claim",
+    "name": "the Ackermann function is total and computable but not primitive recursive",
+    "provenance": "SOURCE",
+    "quote": "In computability theory, the Ackermann function, named after Wilhelm Ackermann, is one of the simplest and earliest-discovered examples of a total computable function that is not primitive recursive.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.grows",
+    "type": "claim",
+    "name": "A(4, 2) has 19,729 decimal digits",
+    "provenance": "SOURCE",
+    "quote": "Its value grows very rapidly; for example, A⁡(4,2) results in 265536−3, an integer with 19,729 decimal digits.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.ackfloop",
+    "type": "claim",
+    "name": "FlooP can express the Ackermann function, which BlooP cannot",
+    "provenance": "SOURCE",
+    "quote": "For example, it can express the Ackermann function, which (not being primitive recursive) cannot be written in BlooP.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.loopprog",
+    "type": "claim",
+    "name": "no LOOP program computes the Ackermann function",
+    "provenance": "SOURCE",
+    "quote": "It is obvious that A⁡(m,n), not being a primitive recursive function —see below—, cannot be computed by a LOOP program.",
+    "anchor": {
+     "page": 3
+    }
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n6"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m7"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.bloop",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.for",
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "mul",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.for",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "mul",
+     "step": 0
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "mul",
+     "ask": {
+      "what": "steps"
+     }
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.terminate",
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "mul",
+     "step": 3
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.examples",
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "ladder",
+     "step": 3
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "ladder",
+     "ask": {
+      "what": "build"
+     },
+     "items": [
+      "succ",
+      "add",
+      "mul",
+      "pow"
+     ],
+     "values": {
+      "succ": "succ",
+      "add": "add",
+      "mul": "mul",
+      "pow": "pow"
+     },
+     "labels": {
+      "succ": {
+       "en": "successor n + 1",
+       "ru": "следующее n + 1"
+      },
+      "add": {
+       "en": "addition m + n",
+       "ru": "сложение m + n"
+      },
+      "mul": {
+       "en": "multiplication m · n",
+       "ru": "умножение m · n"
+      },
+      "pow": {
+       "en": "power mⁿ",
+       "ru": "степень mⁿ"
+      }
+     }
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "recap",
+    "type": "principle",
+    "claim": "c.subset",
+    "also": [
+     "c.examples"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "ladder",
+     "step": 3
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.floop",
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.mu",
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "square",
+     "step": 9
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.halt",
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "never",
+     "step": 13
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.ack",
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "growth",
+     "step": 6
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.ack",
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "growth",
+     "step": 6
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "growth",
+     "ask": {
+      "what": "A",
+      "m": 2,
+      "n": 3
+     }
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "transfer",
+    "type": "mechanism",
+    "claim": "c.grows",
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "growth",
+     "step": 6
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "growth",
+     "ask": {
+      "what": "unbounded"
+     },
+     "options": [
+      "add",
+      "mul",
+      "pow",
+      "ackermann"
+     ],
+     "choices": [
+      "add",
+      "mul",
+      "pow",
+      "ackermann"
+     ],
+     "values": {
+      "add": "add",
+      "mul": "mul",
+      "pow": "pow",
+      "ackermann": "ackermann"
+     },
+     "labels": {
+      "add": {
+       "en": "m + n",
+       "ru": "сумма m + n"
+      },
+      "mul": {
+       "en": "m · n",
+       "ru": "произведение m · n"
+      },
+      "pow": {
+       "en": "mⁿ",
+       "ru": "степень mⁿ"
+      },
+      "ackermann": {
+       "en": "A(m, n)",
+       "ru": "функция A(m, n)"
+      }
+     }
+    }
+   },
+   {
+    "id": "m7",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.ackfloop",
+    "also": [
+     "c.loopprog"
+    ],
+    "needs": [
+     "m6"
+    ],
+    "shows": {
+     "plate": "growth",
+     "step": 6
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "BlooP and FlooP: bounded and unbounded loops",
+   "q1.label": "Loops with a bound",
+   "q1.hook": "Can loops promise to stop?",
+   "q1.hookBody": "Fix every loop’s count before it starts. Such programs always halt, and still they add, multiply and raise to powers.",
+   "q2.label": "Loops without a bound",
+   "q2.hook": "What do free loops buy?",
+   "q2.hookBody": "Let a loop search until it finds. It computes more, Ackermann’s function among it, and loses its promise to halt.",
+   "n1.title": "A count on the door",
+   "n1.body": "Figure wants loops that announce their laps in advance. A language built only of such loops, with no recursion, is Hofstadter’s BlooP.",
+   "n2.title": "Two loops, two bounds",
+   "n2.body": "Here out counts up inside two loops, one repeated m times, one n times. Each bound is read once, before its loop begins.",
+   "n3.title": "Count the steps",
+   "n3.body": "Every plain instruction run is one step; a loop’s head is not. Run the program by hand with m = 3 and n = 4.",
+   "n3.ask": "How many steps does the program take in all?",
+   "n4.title": "It always halts",
+   "n4.body": "Each pass of the outer loop adds 4 to out. The program halts after 13 steps with out = 12, as every bounded program must.",
+   "n5.title": "Climb the ladder",
+   "n5.body": "Each function repeats the one below it inside one more loop. Order the rungs from the shallowest nest of loops to the deepest.",
+   "n6.title": "Bounded means primitive recursive",
+   "n6.body": "Functions built this way, every bound fixed in advance, are the primitive recursive functions. They include addition, powers, factorials and much more.",
+   "m1.title": "No count on the door",
+   "m1.body": "Ground offers a free loop: it runs until it finds. FlooP is BlooP with such loops, and it can compute every computable function.",
+   "m2.title": "Search until found",
+   "m2.body": "This free loop tries n = 0, 1, 2… until n² reaches 50. No one fixed the number of tries in advance; here it comes to 9.",
+   "m3.title": "A search that never ends",
+   "m3.body": "No double is odd, so this loop would run forever. Cut off after 13 tries, it proves nothing: in general, no test says which searches end.",
+   "m4.title": "Ackermann’s function",
+   "m4.body": "Three rules define A(m, n). It is total and computable, yet row by row it leaves m + n, m · n and mⁿ far behind.",
+   "m5.title": "Work out A(2, 3)",
+   "m5.body": "By the third rule, A(2, 3) = A(1, A(2, 2)). Read A(2, 2) off the table, then see how A(1, n) grows from the first row.",
+   "m5.ask": "What is A(2, 3)?",
+   "m6.title": "Which needs a free loop?",
+   "m6.body": "A(4, 2) already has 19,729 digits. Sums, products and powers each sit on the ladder of bounded loops. Which of these has no rung?",
+   "m7.title": "Beyond every bound",
+   "m7.body": "Ackermann’s function outgrows every bounded program, so only a free loop computes it. FlooP gains that power and loses the promise to halt."
+  },
+  "ru": {
+   "title": "BlooP и FlooP: ограниченные и свободные циклы",
+   "q1.label": "Циклы с границей",
+   "q1.hook": "Может ли цикл обещать остановку?",
+   "q1.hookBody": "Задайте число повторов каждого цикла до его начала. Такие программы всегда останавливаются и всё же складывают, умножают и возводят в степень.",
+   "q2.label": "Циклы без границы",
+   "q2.hook": "Что даёт свободный цикл?",
+   "q2.hookBody": "Пусть цикл ищет, пока не найдёт. Он вычислит больше, в том числе функцию Аккермана, но потеряет обещание остановиться.",
+   "n1.title": "Число на двери",
+   "n1.body": "Фигура хочет циклы, которые заранее называют число кругов. Язык только из таких циклов, без рекурсии, — это BlooP Хофштадтера.",
+   "n2.title": "Два цикла, две границы",
+   "n2.body": "Здесь out растёт внутри двух циклов: один повторяется m раз, другой n раз. Каждая граница читается один раз, до начала цикла.",
+   "n3.title": "Сосчитайте шаги",
+   "n3.body": "Каждая выполненная простая команда — один шаг; заголовок цикла шагом не считается. Прогоните программу вручную при m = 3 и n = 4.",
+   "n3.ask": "Сколько всего шагов делает программа?",
+   "n4.title": "Она всегда останавливается",
+   "n4.body": "Каждый проход внешнего цикла прибавляет к out 4. Программа останавливается через 13 шагов с out = 12, как и любая ограниченная программа.",
+   "n5.title": "Поднимитесь по лестнице",
+   "n5.body": "Каждая функция повторяет нижнюю внутри ещё одного цикла. Расставьте ступени от самой мелкой вложенности циклов к самой глубокой.",
+   "n6.title": "Это примитивная рекурсия",
+   "n6.body": "Функции, построенные так, с границами, заданными заранее, — это примитивно рекурсивные функции. Среди них сложение, степени, факториалы и многое другое.",
+   "m1.title": "Без числа на двери",
+   "m1.body": "Фон предлагает свободный цикл: он идёт, пока не найдёт. FlooP — это BlooP с такими циклами, и он вычисляет любую вычислимую функцию.",
+   "m2.title": "Искать, пока не найдёшь",
+   "m2.body": "Этот свободный цикл пробует n = 0, 1, 2…, пока n² не достигнет 50. Число проверок заранее никто не задавал; здесь их 9.",
+   "m3.title": "Поиск без конца",
+   "m3.body": "Удвоенное число не бывает нечётным, так что цикл шёл бы вечно. Обрыв после 13 проверок ничего не доказывает: общего способа узнать, какой поиск кончится, нет.",
+   "m4.title": "Функция Аккермана",
+   "m4.body": "Три правила задают A(m, n). Она всюду определена и вычислима, но от строки к строке далеко обгоняет m + n, m · n и mⁿ.",
+   "m5.title": "Вычислите A(2, 3)",
+   "m5.body": "По третьему правилу A(2, 3) = A(1, A(2, 2)). Возьмите A(2, 2) из таблицы, а как растёт A(1, n), видно по первой строке.",
+   "m5.ask": "Чему равно A(2, 3)?",
+   "m6.title": "Кому нужен свободный цикл?",
+   "m6.body": "У A(4, 2) уже 19 729 цифр. Сумма, произведение и степень стоят на лестнице ограниченных циклов. У какой функции ступени нет?",
+   "m7.title": "За любой границей",
+   "m7.body": "Функция Аккермана обгоняет любую ограниченную программу, поэтому её вычисляет только свободный цикл. FlooP получает эту силу и теряет обещание остановки."
+  }
+ }
+}

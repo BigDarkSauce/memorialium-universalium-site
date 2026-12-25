@@ -1,0 +1,725 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u13",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Typographical Number Theory; Wikipedia: Peano axioms; Wikipedia: Ω-consistent theory",
+  "hash": "ffd49c3a7fe20833",
+  "unit": "Gödel, Escher, Bach course, lesson 13: typographical number theory. Pages: 1 Typographical Number Theory (revision 1344383694), 2 Peano axioms (revision 1393113773), 3 Ω-consistent theory (revision 1382038482)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Typographical_Number_Theory&oldid=1344383694",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u13.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Typographical Number Theory\" (revision 1344383694), \"Peano axioms\" (revision 1393113773) and \"Ω-consistent theory\" (revision 1382038482), CC BY-SA 4.0. The dialogues, the formulas on the plates and every computed value are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Typographical Number Theory» (правка 1344383694), «Peano axioms» (правка 1393113773) и «Ω-consistent theory» (правка 1382038482), лицензия CC BY-SA 4.0. Диалоги, формулы на листах и все посчитанные значения сделаны уроком (js/core/geb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Why write three as SSS0? We have perfectly good digits.",
+       "ru": "Зачем писать три как SSS0? Есть же прекрасные цифры."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Digits need a table to be read. S and 0 need nothing but counting.",
+       "ru": "Цифры читают по таблице. Для S и 0 нужно только считать."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "So adding is just moving strokes from one side to the other?",
+       "ru": "Значит, сложение — просто перенос штрихов с одной стороны на другую?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Just that. A machine can check every step without knowing what a number is.",
+       "ru": "Именно. Машина проверит каждый шаг, не зная, что такое число."
+      }
+     }
+    ]
+   },
+   {
+    "id": "many",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I checked zero, one, two, three. It held every time, so it holds for all?",
+       "ru": "Я проверила ноль, один, два, три. Каждый раз верно — значит, верно для всех?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "You checked instances. \"For every number\" is one more sentence, a claim of its own.",
+       "ru": "Ты проверила частные случаи. «Для каждого числа» — ещё одно предложение, отдельное утверждение."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "But if each number passes, which one could fail?",
+       "ru": "Но если каждое число проходит, какое же провалится?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "None you can name. Still, a theory may prove every case and miss the whole.",
+       "ru": "Ни одно из тех, что можно назвать. И всё же теория может доказать каждый случай и упустить целое."
+      }
+     }
+    ]
+   },
+   {
+    "id": "seven",
+    "kind": "tnt",
+    "label": {
+     "en": "A numeral",
+     "ru": "Числительное"
+    },
+    "term": "SSSSSSS0"
+   },
+   {
+    "id": "thm",
+    "kind": "tnt",
+    "label": {
+     "en": "The source's theorem",
+     "ru": "Теорема из источника"
+    },
+    "formula": "(SSS0 + SSS0) = SSSSSS0"
+   },
+   {
+    "id": "calc",
+    "kind": "tnt",
+    "label": {
+     "en": "A closed term",
+     "ru": "Замкнутый терм"
+    },
+    "term": "(SS0·(SSS0+S0))"
+   },
+   {
+    "id": "steps",
+    "kind": "tnt",
+    "label": {
+     "en": "Rewriting, innermost first",
+     "ru": "Переписывание изнутри наружу"
+    },
+    "term": "((SS0+S0)·(S0+SS0))"
+   },
+   {
+    "id": "double",
+    "kind": "tnt",
+    "label": {
+     "en": "Instances of a universal formula",
+     "ru": "Частные случаи общей формулы"
+    },
+    "universal": "∀b:(SS0·b)=(b+b)",
+    "range": [
+     0,
+     5
+    ]
+   },
+   {
+    "id": "square",
+    "kind": "tnt",
+    "label": {
+     "en": "Another universal formula",
+     "ru": "Другая общая формула"
+    },
+    "universal": "∀b:(b·b)=(b+b)",
+    "range": [
+     0,
+     5
+    ]
+   },
+   {
+    "id": "few",
+    "kind": "tnt",
+    "label": {
+     "en": "Four closed formulas",
+     "ru": "Четыре замкнутые формулы"
+    },
+    "formulas": [
+     "(SS0·SS0)=SSSS0",
+     "∃b:(b+b)=SSS0",
+     "∀a:∀b:(a+b)=(b+a)",
+     "~S0=0"
+    ],
+    "range": [
+     0,
+     5
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.numerals",
+    "type": "claim",
+    "name": "TNT gives each number a compound symbol",
+    "provenance": "SOURCE",
+    "quote": "TNT does not use a distinct symbol for each natural number. Instead it makes use of a simple, uniform way of giving a compound symbol to each natural number:",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.succ",
+    "type": "claim",
+    "name": "S reads \"the successor of\"",
+    "provenance": "SOURCE",
+    "quote": "The symbol S can be interpreted as \"the successor of\", or \"the number after\".",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.unary",
+    "type": "claim",
+    "name": "Peano's unary numbers: 1 is S(0), 2 is S(S(0))",
+    "provenance": "SOURCE",
+    "quote": "Axioms 1, 6, 7, 8 define a unary representation of the intuitive notion of natural numbers: the number 1 can be defined as S(0), 2 as S(S(0)), etc.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.theorem",
+    "type": "claim",
+    "name": "(SSS0 + SSS0) = SSSSSS0 is a theorem: 3 plus 3 equals 6",
+    "provenance": "SOURCE",
+    "quote": "(SSS0 + SSS0) = SSSSSS0 is a theorem statement in TNT, with the interpretation \"3 plus 3 equals 6\".",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.parens",
+    "type": "claim",
+    "name": "parentheses are required, two terms at a time",
+    "provenance": "SOURCE",
+    "quote": "The parentheses are required.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.two",
+    "type": "claim",
+    "name": "only two terms are operated on at once",
+    "provenance": "SOURCE",
+    "quote": "Also only two terms can be operated on at once.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.proven",
+    "type": "claim",
+    "name": "in TNT everything must be proven first",
+    "provenance": "SOURCE",
+    "quote": "TNT is designed such that everything must be proven before it can be said to be true.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.quant",
+    "type": "claim",
+    "name": "TNT has two quantifiers",
+    "provenance": "SOURCE",
+    "quote": "There are two quantifiers used: ∀ and ∃.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.comm",
+    "type": "claim",
+    "name": "∀a:∀b:(a+b)=(b+a) says addition is commutative",
+    "provenance": "SOURCE",
+    "quote": "∀a:∀b:(a+b)=(b+a) (\"For every number a and every number b, a plus b equals b plus a\", or more figuratively, \"Addition is commutative.\")",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.induction",
+    "type": "claim",
+    "name": "reaching every number needs the axiom of induction",
+    "provenance": "SOURCE",
+    "quote": "The intuitive notion that each natural number can be obtained by applying successor sufficiently many times to zero requires an additional axiom, which is sometimes called the axiom of induction.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.omega",
+    "type": "claim",
+    "name": "ω-inconsistent: proves each P(n) and that some P(n) fails",
+    "provenance": "SOURCE",
+    "quote": "A T that interprets arithmetic is ω-inconsistent if, for some property P of natural numbers (defined by a formula in the language of T), T proves P(0), P(1), P(2), and so on (that is, for every standard natural number n, T proves that P(n) holds), but T also proves that there is some natural number n such that P(n) fails.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.nofail",
+    "type": "claim",
+    "name": "no specific failing n need be provable",
+    "provenance": "SOURCE",
+    "quote": "This may not generate a contradiction within T because T may not be able to prove for any specific value of n that P(n) fails, only that there is such an n.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.rule",
+    "type": "claim",
+    "name": "the ω-rule passes from every instance to all at once",
+    "provenance": "SOURCE",
+    "quote": "That is, if the theory asserts (i.e. proves) P(n) separately for each natural number n given by its specified name, then it also asserts P collectively for all natural numbers at once via the evident finite universally quantified counterpart of the infinitely many antecedents of the rule.",
+    "anchor": {
+     "page": 3
+    }
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n7"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m7"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.numerals",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.succ",
+    "also": [
+     "c.unary"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "thm",
+     "step": 1
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.unary",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "seven",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "seven",
+     "ask": {
+      "what": "value"
+     }
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "part",
+    "type": "evidence",
+    "claim": "c.theorem",
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "thm",
+     "step": 2
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.parens",
+    "also": [
+     "c.two"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "calc",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "calc",
+     "ask": {
+      "what": "value"
+     }
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.parens",
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "steps",
+     "step": 4
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "steps",
+     "ask": {
+      "what": "rewrite"
+     },
+     "items": [
+      "w1",
+      "w2",
+      "w3",
+      "w4"
+     ],
+     "values": {
+      "w1": "((SS0+S0)·(S0+SS0))",
+      "w2": "(SSS0·(S0+SS0))",
+      "w3": "(SSS0·SSS0)",
+      "w4": "SSSSSSSSS0"
+     },
+     "labels": {
+      "w1": {
+       "en": "((SS0+S0)·(S0+SS0))",
+       "ru": "строка ((SS0+S0)·(S0+SS0))"
+      },
+      "w2": {
+       "en": "(SSS0·(S0+SS0))",
+       "ru": "строка (SSS0·(S0+SS0))"
+      },
+      "w3": {
+       "en": "(SSS0·SSS0)",
+       "ru": "строка (SSS0·SSS0)"
+      },
+      "w4": {
+       "en": "SSSSSSSSS0",
+       "ru": "строка S⁹0"
+      }
+     }
+    }
+   },
+   {
+    "id": "n7",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.proven",
+    "needs": [
+     "n6"
+    ],
+    "shows": {
+     "plate": "steps",
+     "step": 4
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.quant",
+    "needs": [],
+    "shows": {
+     "plate": "many"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "whole",
+    "type": "evidence",
+    "claim": "c.comm",
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "double",
+     "step": 1
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "part",
+    "type": "evidence",
+    "claim": "c.induction",
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "double",
+     "step": 3
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.quant",
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "square",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "square",
+     "ask": {
+      "what": "holds"
+     }
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "transfer",
+    "type": "condition",
+    "claim": "c.quant",
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "few",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "few",
+     "ask": {
+      "what": "false"
+     },
+     "options": [
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ],
+     "choices": [
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ],
+     "values": {
+      "t1": "(SS0·SS0)=SSSS0",
+      "t2": "∃b:(b+b)=SSS0",
+      "t3": "∀a:∀b:(a+b)=(b+a)",
+      "t4": "~S0=0"
+     },
+     "labels": {
+      "t1": {
+       "en": "(SS0·SS0)=SSSS0",
+       "ru": "формула (SS0·SS0)=S⁴0"
+      },
+      "t2": {
+       "en": "∃b:(b+b)=SSS0",
+       "ru": "формула ∃b:(b+b)=SSS0"
+      },
+      "t3": {
+       "en": "∀a:∀b:(a+b)=(b+a)",
+       "ru": "формула ∀a:∀b:(a+b)=(b+a)"
+      },
+      "t4": {
+       "en": "~S0=0",
+       "ru": "формула ~S0=0"
+      }
+     }
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "contrast",
+    "type": "condition",
+    "claim": "c.omega",
+    "also": [
+     "c.nofail"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "double",
+     "step": 3
+    }
+   },
+   {
+    "id": "m7",
+    "question": "q2",
+    "kind": "recap",
+    "type": "principle",
+    "claim": "c.rule",
+    "needs": [
+     "m6"
+    ],
+    "shows": {
+     "plate": "square",
+     "step": 3
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Typographical number theory",
+   "q1.label": "Arithmetic as strings",
+   "q1.hook": "Can a machine check sums?",
+   "q1.hookBody": "In TNT a number is a string of S before 0, and every formula is a string of symbols. Working with them is pure symbol work.",
+   "q2.label": "Instances and the universal",
+   "q2.hook": "Do all cases make all?",
+   "q2.hookBody": "Each instance of a universal formula can hold, even be provable, while the formula for every number stays a separate claim.",
+   "n1.title": "Numbers without digits",
+   "n1.body": "TNT gives each number a compound symbol instead of a digit of its own. Figure doubts the idea; Ground likes how mechanical it is.",
+   "n2.title": "S means the next number",
+   "n2.body": "S reads \"the successor of\". So S0 is 1, SS0 is 2 and SSS0 is 3: a numeral counts the S in front of 0.",
+   "n3.title": "Read a numeral",
+   "n3.body": "Count the S in front of the 0: that count is the number the numeral names.",
+   "n3.ask": "The number this numeral names",
+   "n4.title": "A theorem as a string",
+   "n4.body": "In TNT, (SSS0 + SSS0) = SSSSSS0 is a theorem, read as 3 plus 3 equals 6. Both sides name the same number.",
+   "n5.title": "The value of a term",
+   "n5.body": "Every operation sits in parentheses and joins two terms. Work from the inside out: which number does this term name?",
+   "n5.ask": "The number the term names",
+   "n6.title": "Rewrite step by step",
+   "n6.body": "Replace one innermost operation at a time by its numeral. Put the four strings in the order the rewriting passes through them.",
+   "n7.title": "Checked by symbols alone",
+   "n7.body": "TNT is built so that everything must be proven before it counts as true. Each rewriting step is a move of symbols a machine can check.",
+   "m1.title": "Every number at once?",
+   "m1.body": "TNT has two quantifiers: ∀ for every number, ∃ for some number. Figure has checked many cases; Ground doubts that settles them all.",
+   "m2.title": "Instances of ∀",
+   "m2.body": "Drop ∀b: and write a numeral for b. Each instance is a closed formula; on this plate b runs from 0 to 5.",
+   "m3.title": "Six cases hold",
+   "m3.body": "All six instances hold. Yet checking cases never reaches every number: that step needs an axiom of its own, induction.",
+   "m4.title": "Count what holds",
+   "m4.body": "Now b times b against b plus b, for b from 0 to 5. Work out both sides of each instance: how many instances hold?",
+   "m4.ask": "Instances that hold, b from 0 to 5",
+   "m5.title": "Find the false one",
+   "m5.body": "Three of these closed formulas are true; their quantifiers are checked for 0 to 5. Which formula is false?",
+   "m6.title": "Each case, yet not all",
+   "m6.body": "A theory can prove P(0), P(1), P(2) and so on, and also prove that some P(n) fails. That is ω-inconsistency, with no single contradiction to point at.",
+   "m7.title": "The step to all",
+   "m7.body": "Passing from every instance to the universal formula is a rule of its own, the ω-rule. Checking a finite range, as these plates do, is only evidence."
+  },
+  "ru": {
+   "title": "Типографская теория чисел",
+   "q1.label": "Арифметика как строки",
+   "q1.hook": "Проверит ли машина сумму?",
+   "q1.hookBody": "В ТТЧ число — это строка из S перед 0, а каждая формула — строка символов. Работа с ними — чистая работа с символами.",
+   "q2.label": "Частные случаи и общее",
+   "q2.hook": "Все случаи — это всё?",
+   "q2.hookBody": "Каждый частный случай общей формулы может быть верен и даже доказуем, а формула для всех чисел остаётся отдельным утверждением.",
+   "n1.title": "Числа без цифр",
+   "n1.body": "ТТЧ даёт каждому числу составной символ вместо собственной цифры. Фигура сомневается, а Фону нравится, как это механично.",
+   "n2.title": "S значит «следующее»",
+   "n2.body": "S читается как «последователь». Значит, S0 — это 1, SS0 — 2, SSS0 — 3: числительное считает буквы S перед 0.",
+   "n3.title": "Прочтите числительное",
+   "n3.body": "Сосчитайте буквы S перед 0: их число и есть число, которое называет числительное.",
+   "n3.ask": "Число, которое называет это числительное",
+   "n4.title": "Теорема как строка",
+   "n4.body": "В ТТЧ строка со сложением двух SSS0 — теорема: 3 плюс 3 равно 6. Обе стороны называют одно и то же число.",
+   "n5.title": "Значение терма",
+   "n5.body": "Каждое действие стоит в скобках и соединяет два терма. Считайте изнутри наружу: какое число называет этот терм?",
+   "n5.ask": "Число, которое называет терм",
+   "n6.title": "Перепишите по шагам",
+   "n6.body": "Заменяйте по одному самому внутреннему действию его числительным. Расставьте четыре строки в том порядке, в каком их проходит переписывание.",
+   "n7.title": "Проверка одними символами",
+   "n7.body": "ТТЧ устроена так, что всё нужно доказать, прежде чем считать истинным. Каждый шаг переписывания — ход символов, который проверит машина.",
+   "m1.title": "Все числа сразу?",
+   "m1.body": "В ТТЧ два квантора: ∀ — для каждого числа, ∃ — для некоторого. Фигура проверила много случаев, а Фон сомневается, что этого хватит.",
+   "m2.title": "Частные случаи ∀",
+   "m2.body": "Уберите ∀b: и подставьте вместо b числительное. Каждый случай — замкнутая формула; на листе b пробегает числа от 0 до 5.",
+   "m3.title": "Шесть случаев верны",
+   "m3.body": "Все шесть случаев верны. Но проверка случаев никогда не дойдёт до каждого числа: для этого нужна отдельная аксиома, индукция.",
+   "m4.title": "Сосчитайте верные",
+   "m4.body": "Теперь b, умноженное на b, против b плюс b, для b от 0 до 5. Вычислите обе стороны каждого случая: сколько случаев верны?",
+   "m4.ask": "Верные случаи, b от 0 до 5",
+   "m5.title": "Найдите ложную",
+   "m5.body": "Три из этих замкнутых формул истинны; кванторы проверены для чисел от 0 до 5. Какая формула ложна?",
+   "m6.title": "Каждый случай, но не все",
+   "m6.body": "Теория может доказать P(0), P(1), P(2) и так далее и при этом доказать, что какое-то P(n) неверно. Это ω-противоречивость без явного противоречия.",
+   "m7.title": "Шаг ко всем",
+   "m7.body": "Переход от каждого случая к общей формуле — отдельное правило, ω-правило. Проверка конечного отрезка, как на этих листах, — лишь свидетельство."
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u2",
+ "authored": "hand",
+ "languages": ["en", "ru"],
+ "source": {
+  "name": "Wikipedia: Isomorphism; Wikipedia: MU puzzle; Wikipedia: Formal system",
+  "hash": "3f1ba63bd194f738",
+  "unit": "Gödel, Escher, Bach course, lesson 2: meaning by isomorphism. Pages: 1 Isomorphism (revision 1391805810), 2 MU puzzle (revision 1375248847), 3 Formal system (revision 1391189977)",
+  "url": "https://en.wikipedia.org/w/index.php?title=MU_puzzle&oldid=1375248847",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u2.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Isomorphism\" (revision 1391805810), \"MU puzzle\" (revision 1375248847) and \"Formal system\" (revision 1391189977), CC BY-SA 4.0. The dialogues, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Isomorphism» (правка 1391805810), «MU puzzle» (правка 1375248847) и «Formal system» (правка 1391189977), лицензия CC BY-SA 4.0. Диалоги, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": { "id": "C1" },
+ "latinNames": ["MI", "MU", "MIU", "MUI", "MIUIU"],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "I wrote MIUIU on a slip, and you answered with a phone number.", "ru": "Я написала MIUIU на бумажке, а ты ответил номером телефона." } },
+     { "who": "ground", "say": { "en": "31010. Three for M, one for I, nought for U.", "ru": "31010. Три за M, один за I, ноль за U." } },
+     { "who": "figure", "say": { "en": "So my string is a number in disguise?", "ru": "Значит, моя строка — переодетое число?" } },
+     { "who": "ground", "say": { "en": "Or your number is a string in disguise. The rules do not mind which way you read.", "ru": "Или твоё число — переодетая строка. Правилам всё равно, как ты читаешь." } }
+    ]
+   },
+   { "id": "map", "kind": "miu-arith", "label": { "en": "Each string beside its number", "ru": "Каждая строка рядом со своим числом" }, "chain": ["MI", 1, "MIU", 2, "MIUIU"] },
+   {
+    "id": "talk2", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "ground", "say": { "en": "Your rule two only copies whatever follows the M.", "ru": "Твоё правило два просто копирует всё, что стоит после M." } },
+     { "who": "figure", "say": { "en": "And on numbers it multiplies and adds. The same move in other clothes.", "ru": "А на числах оно умножает и складывает. Тот же ход в другой одежде." } },
+     { "who": "ground", "say": { "en": "Then every theorem of the game is a number that arithmetic can reach.", "ru": "Тогда каждая теорема игры — число, до которого дотянется арифметика." } },
+     { "who": "figure", "say": { "en": "So the game was about numbers all along, and never said a word.", "ru": "Выходит, игра всё время была про числа и ни слова об этом не сказала." } }
+    ]
+   },
+   { "id": "loop", "kind": "miu-arith", "label": { "en": "A derivation read as arithmetic", "ru": "Вывод, прочитанный как арифметика" }, "chain": ["MI", 2, "MII", 2, "MIIII", 1, "MIIIIU", 3, "MIUU", 4, "MI"] },
+   { "id": "tail", "kind": "miu-arith", "label": { "en": "Four numbers from the middle", "ru": "Четыре числа из середины" }, "chain": ["MII", 2, "MIIII", 1, "MIIIIU", 3, "MIUU"] }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   { "id": "c.iso", "type": "claim", "name": "an isomorphism is a structure-preserving mapping that can be reversed", "provenance": "SOURCE", "quote": "In mathematics, an isomorphism is a structure-preserving mapping or morphism between two structures of the same type that can be reversed by an inverse mapping.", "anchor": { "page": 1 } },
+   { "id": "c.same", "type": "claim", "name": "isomorphic objects have the same properties", "provenance": "SOURCE", "quote": "The interest in isomorphisms lies in the fact that two isomorphic objects have the same properties, from the point of view of the structure considered (excluding further information such as additional structure or names of objects).", "anchor": { "page": 1 } },
+   { "id": "c.letters", "type": "claim", "name": "M, I and U map to 3, 1 and 0", "provenance": "SOURCE", "quote": "First, every MIU-string can be translated to an integer by mapping the letters M, I, and U to the numbers 3, 1, and 0, respectively.", "anchor": { "page": 2 } },
+   { "id": "c.example", "type": "claim", "name": "MIUIU maps to 31010", "provenance": "SOURCE", "quote": "(For example, the string MIUIU would be mapped to 31010.)", "anchor": { "page": 2 } },
+   { "id": "c.axiom", "type": "claim", "name": "the axiom MI becomes 31", "provenance": "SOURCE", "quote": "Second, the single axiom of the MIU system, namely the string MI, becomes the number 31.", "anchor": { "page": 2 } },
+   { "id": "c.rules", "type": "claim", "name": "the four rules become arithmetic rules", "provenance": "SOURCE", "quote": "Third, the four formal rules given above become the following:", "anchor": { "page": 2 } },
+   { "id": "c.meaningless", "type": "claim", "name": "the system is a game of meaningless strings", "provenance": "SOURCE", "quote": "The system does not refer to anything: it is simply a game involving meaningless strings.", "anchor": { "page": 2 } },
+   { "id": "c.semantic", "type": "claim", "name": "the semantic level is a level of meaning the system attains", "provenance": "SOURCE", "quote": "This is the \"semantic\" level of the system — a level of meaning that the system naturally attains.", "anchor": { "page": 2 } },
+   { "id": "c.syntax", "type": "claim", "name": "syntax is what the language looks like", "provenance": "SOURCE", "quote": "the syntax is what the language looks like (more formally: the set of possible expressions that are valid utterances in the language)", "anchor": { "page": 3 } },
+   { "id": "c.semantics", "type": "claim", "name": "semantics is what the utterances mean", "provenance": "SOURCE", "quote": "the semantics are what the utterances of the language mean (which is formalized in various ways, depending on the type of language in question)", "anchor": { "page": 3 } }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [{ "id": "q1", "answerNode": "n6" }, { "id": "q2", "answerNode": "m6" }],
+  "nodes": [
+   { "id": "n1", "question": "q1", "kind": "pose", "type": "concept", "claim": "c.meaningless", "needs": [], "shows": { "plate": "talk" } },
+   { "id": "n2", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.letters", "also": ["c.example"], "needs": ["n1"], "shows": { "plate": "map", "step": 0 } },
+   { "id": "n3", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.letters", "needs": ["n2"], "shows": { "plate": "map", "step": 0 },
+     "act": { "type": "derive", "form": "value", "plate": "map", "ask": { "what": "number", "string": "MUI" } } },
+   { "id": "n4", "question": "q1", "kind": "predict", "type": "mechanism", "claim": "c.rules", "needs": ["n3"], "shows": { "plate": "map", "step": 2 },
+     "act": { "type": "transfer", "form": "pick", "plate": "map", "ask": { "what": "times-ten" }, "options": ["r1", "r2", "r3", "r4"], "choices": ["r1", "r2", "r3", "r4"],
+       "values": { "r1": 1, "r2": 2, "r3": 3, "r4": 4 },
+       "labels": { "r1": { "en": "rule 1: xI → xIU", "ru": "правило 1: к концу на I дописать U" }, "r2": { "en": "rule 2: Mx → Mxx", "ru": "правило 2: удвоить всё после M" }, "r3": { "en": "rule 3: III → U", "ru": "правило 3: три I подряд заменить на U" }, "r4": { "en": "rule 4: UU → nothing", "ru": "правило 4: вычеркнуть две U подряд" } } } },
+   { "id": "n5", "question": "q1", "kind": "transform", "type": "mechanism", "claim": "c.rules", "needs": ["n4"], "shows": { "plate": "map", "step": 2 } },
+   { "id": "n6", "question": "q1", "kind": "reveal", "type": "principle", "claim": "c.same", "also": ["c.iso"], "needs": ["n5"], "shows": { "plate": "map", "step": 2 } },
+   { "id": "m1", "question": "q2", "kind": "pose", "type": "concept", "claim": "c.syntax", "needs": [], "shows": { "plate": "talk2" } },
+   { "id": "m2", "question": "q2", "kind": "whole", "type": "evidence", "claim": "c.axiom", "needs": ["m1"], "shows": { "plate": "loop" } },
+   { "id": "m3", "question": "q2", "kind": "derive", "type": "mechanism", "claim": "c.rules", "needs": ["m2"], "shows": { "plate": "loop" },
+     "act": { "type": "derive", "form": "value", "plate": "loop", "ask": { "what": "step", "index": 3 } } },
+   { "id": "m4", "question": "q2", "kind": "derive", "type": "mechanism", "claim": "c.rules", "needs": ["m3"], "shows": { "plate": "loop" },
+     "act": { "type": "derive", "form": "value", "plate": "loop", "ask": { "what": "step", "index": 4 } } },
+   { "id": "m5", "question": "q2", "kind": "rebuild", "type": "mechanism", "claim": "c.rules", "needs": ["m4"], "shows": { "plate": "tail" },
+     "act": { "type": "rebuild", "form": "order", "plate": "tail", "ask": { "what": "chain" }, "items": ["k1", "k2", "k3", "k4"],
+       "values": { "k1": 311, "k2": 31111, "k3": 311110, "k4": 3100 },
+       "labels": { "k1": { "en": "311", "ru": "число 311" }, "k2": { "en": "31111", "ru": "число 31111" }, "k3": { "en": "311110", "ru": "число 311110" }, "k4": { "en": "3100", "ru": "число 3100" } } } },
+   { "id": "m6", "question": "q2", "kind": "recap", "type": "principle", "claim": "c.semantic", "also": ["c.semantics"], "needs": ["m5"], "shows": { "plate": "loop" } }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Meaning by isomorphism",
+   "q1.label": "Strings as numbers",
+   "q1.hook": "Is a string a number?",
+   "q1.hookBody": "The MIU game knows only letters. Give each letter a digit and every string becomes a number, and every rule a sum.",
+   "q2.label": "Theorems as numbers",
+   "q2.hook": "Do the rules do arithmetic?",
+   "q2.hookBody": "Read a whole derivation in digits. Each step of the game is a step of arithmetic, and the theorems become a set of numbers.",
+   "n1.title": "A game with no meaning",
+   "n1.body": "On its own the MIU game refers to nothing. Its strings are marks that rules shuffle about.",
+   "n2.title": "One digit per letter",
+   "n2.body": "Write 3 for M, 1 for I and 0 for U. Every string becomes a number: MIUIU becomes 31010.",
+   "n3.title": "Translate a string",
+   "n3.body": "Replace each letter by its digit, left to right, and read the digits as one number.",
+   "n3.ask": "What number is MUI?",
+   "n4.title": "Which rule multiplies?",
+   "n4.body": "Watch the numbers beside the strings. One rule always multiplies the number it acts on by 10.",
+   "n5.title": "Rules become sums",
+   "n5.body": "Each rule has an arithmetic twin. Rule one turns 31 into 310; rule two turns 310 into 31010.",
+   "n6.title": "Two systems, one shape",
+   "n6.body": "Strings and numbers match one to one, rule for rule: an isomorphism. What holds on one side holds on the other.",
+   "m1.title": "Looks, not meaning",
+   "m1.body": "The syntax of a system is what its expressions look like. The rules read only shapes.",
+   "m2.title": "A derivation in digits",
+   "m2.body": "The axiom MI becomes 31. Five steps by all four rules lead back to 31, and each step is a sum.",
+   "m3.title": "Run rule one",
+   "m3.body": "Rule one now acts on 31111. Read it as arithmetic, not as letters.",
+   "m3.ask": "What number does rule one make from 31111?",
+   "m4.title": "Run rule three",
+   "m4.body": "Rule three swaps three ones for a zero where they stand: the sum splits the number around them.",
+   "m4.ask": "What number does rule three make from 311110?",
+   "m5.title": "Order the numbers",
+   "m5.body": "Four numbers from the derivation. Put them in the one order where each is made from the last by a rule.",
+   "m6.title": "Meaning from a mapping",
+   "m6.body": "The numbers the rules can reach are exactly the theorems. The game never mentions numbers: its meaning comes from the mapping."
+  },
+  "ru": {
+   "title": "Смысл через изоморфизм",
+   "q1.label": "Строки как числа",
+   "q1.hook": "Может ли строка быть числом?",
+   "q1.hookBody": "Игра MIU знает только буквы. Дайте каждой букве цифру, и любая строка станет числом, а любое правило — вычислением.",
+   "q2.label": "Теоремы как числа",
+   "q2.hook": "Считают ли правила?",
+   "q2.hookBody": "Прочитайте весь вывод цифрами. Каждый шаг игры — шаг арифметики, и теоремы становятся множеством чисел.",
+   "n1.title": "Игра без смысла",
+   "n1.body": "Сама по себе игра MIU ни на что не ссылается. Её строки — значки, которые правила переставляют.",
+   "n2.title": "Цифра за букву",
+   "n2.body": "Пишите 3 вместо M, 1 вместо I и 0 вместо U. Каждая строка станет числом: MIUIU станет 31010.",
+   "n3.title": "Переведите строку",
+   "n3.body": "Замените каждую букву её цифрой слева направо и прочитайте цифры как одно число.",
+   "n3.ask": "Какое число у строки MUI?",
+   "n4.title": "Какое правило умножает?",
+   "n4.body": "Следите за числами рядом со строками. Одно правило всегда умножает своё число на 10.",
+   "n5.title": "Правила становятся суммами",
+   "n5.body": "У каждого правила есть двойник в арифметике. Правило один делает из 31 число 310, правило два из 310 — 31010.",
+   "n6.title": "Две системы, одна форма",
+   "n6.body": "Строки и числа соответствуют друг другу один к одному, правило к правилу: это изоморфизм. Что верно с одной стороны, верно и с другой.",
+   "m1.title": "Вид, а не смысл",
+   "m1.body": "Синтаксис системы — то, как выглядят её выражения. Правила читают только формы.",
+   "m2.title": "Вывод в цифрах",
+   "m2.body": "Аксиома MI становится числом 31. Пять шагов по всем четырём правилам приводят обратно к 31, и каждый шаг — вычисление.",
+   "m3.title": "Примените правило один",
+   "m3.body": "Правило один действует на 31111. Читайте его как арифметику, а не как буквы.",
+   "m3.ask": "Какое число даст правило один из 31111?",
+   "m4.title": "Примените правило три",
+   "m4.body": "Правило три меняет три единицы на ноль там, где они стоят: сумма разрезает число вокруг них.",
+   "m4.ask": "Какое число даст правило три из 311110?",
+   "m5.title": "Расставьте числа",
+   "m5.body": "Четыре числа из вывода. Расставьте их так, чтобы каждое получалось из предыдущего по правилу.",
+   "m6.title": "Смысл из соответствия",
+   "m6.body": "Числа, до которых доходят правила, — это ровно теоремы. Игра не говорит о числах: смысл ей даёт соответствие."
+  }
+ }
+}

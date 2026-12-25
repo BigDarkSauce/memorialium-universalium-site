@@ -1,0 +1,177 @@
+[
+ {
+  "unit": "c1.u1",
+  "stage": "select",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u1",
+  "stage": "patch",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u2",
+  "stage": "select",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u2",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u2",
+  "stage": "patch",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u2",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u3",
+  "stage": "select",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u3",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u3",
+  "stage": "patch",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u3",
+  "stage": "translate",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u4",
+  "stage": "select",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u4",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u4",
+  "stage": "patch",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u4",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u5",
+  "stage": "select",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u5",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u5",
+  "stage": "patch",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u5",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u7",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u8",
+  "stage": "select",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u8",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u8",
+  "stage": "patch",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ },
+ {
+  "unit": "c1.u8",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "cost": 0,
+  "cached": true
+ }
+]

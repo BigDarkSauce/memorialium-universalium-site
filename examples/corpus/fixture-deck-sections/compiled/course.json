@@ -1,0 +1,753 @@
+{
+ "format": "mu-course/2",
+ "source": {
+  "name": "deck-sections.pptx",
+  "kind": "pptx",
+  "hash": "0828274c284c5e1a",
+  "blocks": 96,
+  "licence": "made in this project as a test fixture (tools/make-fixtures.mjs)",
+  "url": null
+ },
+ "compiled": {
+  "at": "2026-11-16",
+  "provider": "ovh",
+  "model": "gpt-oss-120b",
+  "prompts": {
+   "select": 1,
+   "fill-claims": 1,
+   "fill-A7": 1,
+   "fill-A1": 1,
+   "fill-B3": 0,
+   "fill-B1": 0,
+   "fill-B2": 0,
+   "fill-B6": 0
+  }
+ },
+ "summary": {
+  "units": 5,
+  "lessons": 0,
+  "matter": 0,
+  "rungs": {
+   "L1": 0,
+   "L2": 0,
+   "L3": 4,
+   "L4": 1
+  },
+  "chosen": {
+   "A1": 0,
+   "A7": 1,
+   "fallback": 4
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "Describing Data",
+   "units": [
+    {
+     "id": "c1.u1",
+     "title": "Describing Data",
+     "range": {
+      "from": 0,
+      "to": 28
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L4",
+     "rungReason": "its 4 relations all hang from one claim (a star, not a chain of reasoning), so the part is read with its quotes",
+     "choice": {
+      "id": "fallback",
+      "by": "model",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung",
+       "the model chose it with 2 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Mean equals sum of values divided by count",
+       "quote": "The mean is the sum of the values divided by how many there are",
+       "block": 5,
+       "loc": 3
+      },
+      {
+       "id": "c2",
+       "text": "Median is the middle value of sorted data",
+       "quote": "The median is the middle value once the data are sorted",
+       "block": 6,
+       "loc": 3
+      },
+      {
+       "id": "c3",
+       "text": "Half of the values lie below the median",
+       "quote": "Half of the values lie below the median",
+       "block": 7,
+       "loc": 3
+      },
+      {
+       "id": "c4",
+       "text": "Both describe the centre of a distribution",
+       "quote": "Both describe the centre of a distribution",
+       "block": 8,
+       "loc": 3
+      },
+      {
+       "id": "c5",
+       "text": "An extreme value drags the mean toward it",
+       "quote": "One extreme value drags the mean toward it",
+       "block": 11,
+       "loc": 4
+      },
+      {
+       "id": "c6",
+       "text": "Median barely moves when an outlier is added",
+       "quote": "The median barely moves when an outlier is added",
+       "block": 12,
+       "loc": 4
+      },
+      {
+       "id": "c7",
+       "text": "Median income is reported for skewed incomes",
+       "quote": "Incomes are skewed, so the median income is reported",
+       "block": 13,
+       "loc": 4
+      },
+      {
+       "id": "c8",
+       "text": "Mean and median agree for symmetric data",
+       "quote": "For symmetric data the mean and the median agree",
+       "block": 14,
+       "loc": 4
+      },
+      {
+       "id": "c9",
+       "text": "Two classes can share a mean yet differ",
+       "quote": "Two classes can share a mean and still differ",
+       "block": 16,
+       "loc": 5
+      },
+      {
+       "id": "c10",
+       "text": "Range equals largest value minus smallest",
+       "quote": "The range is the largest value minus the smallest",
+       "block": 17,
+       "loc": 5
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c4",
+       "type": "supports",
+       "phrase": "describes centre",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c4",
+       "type": "supports",
+       "phrase": "describes centre",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "contrasts",
+       "phrase": "contrasts with",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c4",
+       "type": "example-of",
+       "phrase": "agree for symmetric",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Probability & Chance",
+   "units": [
+    {
+     "id": "c2.u1",
+     "title": "Probability & Chance",
+     "range": {
+      "from": 28,
+      "to": 52
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "8 verified claims joined by 4 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "An outcome is one possible result of an experiment",
+       "quote": "An outcome is one possible result of an experiment",
+       "block": 31,
+       "loc": 9
+      },
+      {
+       "id": "c2",
+       "text": "An event is a set of outcomes",
+       "quote": "An event is a set of outcomes",
+       "block": 32,
+       "loc": 9
+      },
+      {
+       "id": "c3",
+       "text": "Probability of an event is a number between 0 and 1",
+       "quote": "The probability of an event is a number between 0 and 1",
+       "block": 33,
+       "loc": 9
+      },
+      {
+       "id": "c4",
+       "text": "For a fair die each outcome has probability one sixth",
+       "quote": "For a fair die each outcome has probability one sixth",
+       "block": 34,
+       "loc": 9
+      },
+      {
+       "id": "c5",
+       "text": "All outcome probabilities add up to 1",
+       "quote": "The probabilities of all outcomes add up to 1",
+       "block": 37,
+       "loc": 10
+      },
+      {
+       "id": "c6",
+       "text": "Independent events have probabilities multiplied",
+       "quote": "For independent events, multiply the probabilities",
+       "block": 40,
+       "loc": 10
+      },
+      {
+       "id": "c7",
+       "text": "Conditional probability is the probability of A given B",
+       "quote": "The probability of A given that B has happened",
+       "block": 42,
+       "loc": 11
+      },
+      {
+       "id": "c8",
+       "text": "Bayes' rule reverses a conditional probability",
+       "quote": "Bayes' rule reverses a conditional probability",
+       "block": 47,
+       "loc": 12
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "defines",
+       "phrase": "set of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "probabilities",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "example-of",
+       "phrase": "example of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "enables",
+       "phrase": "reverses",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Sampling",
+   "units": [
+    {
+     "id": "c3.u1",
+     "title": "Sampling",
+     "range": {
+      "from": 52,
+      "to": 74
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "12 verified claims joined by 5 verified relations; A7 was chosen; its lesson failed the checks (a7-needs-number)",
+     "choice": {
+      "id": "A7",
+      "by": "model",
+      "reasons": [
+       "6 sampling terms",
+       "5 numbers",
+       "the model chose it with 3 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Population is everyone we want to know about",
+       "quote": "The population is everyone we want to know about",
+       "block": 55,
+       "loc": 14
+      },
+      {
+       "id": "c2",
+       "text": "Sample is the part we actually measure",
+       "quote": "A sample is the part we actually measure",
+       "block": 56,
+       "loc": 14
+      },
+      {
+       "id": "c3",
+       "text": "Random sample gives every member equal chance of selection",
+       "quote": "A random sample gives every member an equal chance of selection",
+       "block": 57,
+       "loc": 14
+      },
+      {
+       "id": "c4",
+       "text": "Biased sample misleads however large it is",
+       "quote": "A biased sample misleads however large it is",
+       "block": 58,
+       "loc": 14
+      },
+      {
+       "id": "c5",
+       "text": "How the sample is chosen matters more than its size",
+       "quote": "How the sample is chosen matters more than its size",
+       "block": 63,
+       "loc": 15
+      },
+      {
+       "id": "c6",
+       "text": "Two random samples from one population give different means",
+       "quote": "Two random samples from one population give different means",
+       "block": 65,
+       "loc": 16
+      },
+      {
+       "id": "c7",
+       "text": "Standard error measures how much sample means vary",
+       "quote": "The standard error measures how much sample means vary",
+       "block": 66,
+       "loc": 16
+      },
+      {
+       "id": "c8",
+       "text": "Standard error equals SD divided by sqrt of sample size",
+       "quote": "It equals the standard deviation divided by the square root of the sample size",
+       "block": 67,
+       "loc": 16
+      },
+      {
+       "id": "c9",
+       "text": "Four times the sample halves the standard error",
+       "quote": "Four times the sample halves the standard error",
+       "block": 68,
+       "loc": 16
+      },
+      {
+       "id": "c10",
+       "text": "Larger samples give narrower confidence intervals",
+       "quote": "Larger samples give narrower intervals",
+       "block": 72,
+       "loc": 17
+      },
+      {
+       "id": "c11",
+       "text": "Confidence interval is a range of plausible values for the population mean",
+       "quote": "A confidence interval is a range of plausible values for the population mean",
+       "block": 70,
+       "loc": 17
+      },
+      {
+       "id": "c12",
+       "text": "95% interval is mean ± about two standard errors",
+       "quote": "A 95% interval is the sample mean plus or minus about two standard errors",
+       "block": 71,
+       "loc": 17
+      }
+     ],
+     "relations": [
+      {
+       "from": "c9",
+       "to": "c8",
+       "type": "causes",
+       "phrase": "halves the",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c10",
+       "to": "c11",
+       "type": "enables",
+       "phrase": "give narrower",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c12",
+       "to": "c11",
+       "type": "example-of",
+       "phrase": "example of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "supports",
+       "phrase": "shows variation",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c10",
+       "type": "contrasts",
+       "phrase": "matters more than",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [],
+     "compileFaults": [
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no mean for the values"
+      },
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no spread (standard deviation) for the values"
+      },
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no sample size from 2 to 400"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Testing Ideas",
+   "units": [
+    {
+     "id": "c4.u1",
+     "title": "Testing Ideas",
+     "range": {
+      "from": 74,
+      "to": 86
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "8 verified claims joined by 7 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The null hypothesis says nothing is happening.",
+       "quote": "The null hypothesis says that nothing is going on",
+       "block": 77,
+       "loc": 19
+      },
+      {
+       "id": "c2",
+       "text": "A new drug works no better than the old one.",
+       "quote": "A new drug works no better than the old one",
+       "block": 78,
+       "loc": 19
+      },
+      {
+       "id": "c3",
+       "text": "We consider how surprising data would be if the null hypothesis were true.",
+       "quote": "We ask how surprising the data would be if the null hypothesis were true",
+       "block": 79,
+       "loc": 19
+      },
+      {
+       "id": "c4",
+       "text": "Surprising data count as evidence against the null hypothesis.",
+       "quote": "Surprising data count as evidence against the null hypothesis",
+       "block": 80,
+       "loc": 19
+      },
+      {
+       "id": "c5",
+       "text": "The p-value is the probability of data at least this extreme under the null hypothesis.",
+       "quote": "The p-value is the probability of data at least this extreme under the null hypothesis",
+       "block": 82,
+       "loc": 20
+      },
+      {
+       "id": "c6",
+       "text": "A small p-value means the data would be surprising.",
+       "quote": "A small p-value means the data would be surprising",
+       "block": 83,
+       "loc": 20
+      },
+      {
+       "id": "c7",
+       "text": "A p-value below 0.05 is called significant by convention.",
+       "quote": "By convention a p-value below 0.05 is called significant",
+       "block": 84,
+       "loc": 20
+      },
+      {
+       "id": "c8",
+       "text": "A p-value is not the probability that the null hypothesis is true.",
+       "quote": "A p-value is not the probability that the null hypothesis is true",
+       "block": 85,
+       "loc": 20
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c3",
+       "type": "enables",
+       "phrase": "if the null",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c4",
+       "type": "enables",
+       "phrase": "leads to evidence",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "supports",
+       "phrase": "means surprising",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c4",
+       "type": "supports",
+       "phrase": "counts as evidence",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c8",
+       "type": "contrasts",
+       "phrase": "not probability",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "example-of",
+       "phrase": "example of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "enables",
+       "phrase": "below 0.05",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c4.u2",
+     "title": "Two kinds of error",
+     "range": {
+      "from": 86,
+      "to": 96
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "8 verified claims joined by 2 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "A type I error rejects a true null hypothesis.",
+       "quote": "A type I error rejects a true null hypothesis: a false alarm",
+       "block": 87,
+       "loc": 21
+      },
+      {
+       "id": "c2",
+       "text": "A type II error misses a real effect.",
+       "quote": "A type II error misses a real effect",
+       "block": 88,
+       "loc": 21
+      },
+      {
+       "id": "c3",
+       "text": "Lowering the significance threshold trades one error for the other.",
+       "quote": "Lowering the significance threshold trades one error for the other",
+       "block": 89,
+       "loc": 21
+      },
+      {
+       "id": "c4",
+       "text": "Power is the chance of detecting a real effect.",
+       "quote": "The power of a test is its chance of detecting a real effect",
+       "block": 90,
+       "loc": 21
+      },
+      {
+       "id": "c5",
+       "text": "Small studies have low power and often miss real effects.",
+       "quote": "Small studies have low power and often miss real effects",
+       "block": 92,
+       "loc": 22
+      },
+      {
+       "id": "c6",
+       "text": "Running twenty tests yields about one false alarm at 0.05.",
+       "quote": "Running twenty tests will produce about one false alarm at the 0.05 threshold",
+       "block": 93,
+       "loc": 22
+      },
+      {
+       "id": "c7",
+       "text": "Plan the sample size before collecting data.",
+       "quote": "Plan the sample size before collecting data",
+       "block": 94,
+       "loc": 22
+      },
+      {
+       "id": "c8",
+       "text": "Report every test run, not only the significant ones.",
+       "quote": "Report every test that was run, not only the significant ones",
+       "block": 95,
+       "loc": 22
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "enables",
+       "phrase": "trades ... for",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "supports",
+       "phrase": "low power leads",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  }
+ ],
+ "cost": {
+  "units": {
+   "c1.u1": {
+    "calls": 0,
+    "cachedCalls": 2,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c2.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c3.u1": {
+    "calls": 1,
+    "cachedCalls": 2,
+    "failed": 0,
+    "in": 643,
+    "out": 2005,
+    "ms": 30564,
+    "cost": 0
+   },
+   "c4.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c4.u2": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   }
+  },
+  "total": {
+   "calls": 1,
+   "cachedCalls": 7,
+   "failed": 0,
+   "in": 643,
+   "out": 2005,
+   "ms": 30564,
+   "cost": 0,
+   "knownCost": 0
+  }
+ }
+}

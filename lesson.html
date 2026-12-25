@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    The cinematic lesson room (docs/rebuild/lesson3/00-DESIGN.md): a lesson's steps as sets on the cinema stage, its acts
+    in the card, the journey in readable cards, the map of the reasoning, free view. Same policy as cinema.html: nothing
+    inline runs, no eval, no style attributes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Lesson · Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/cinema.css">
+  <link rel="stylesheet" href="./css/lesson3.css">
+</head>
+<body class="cine l3">
+  <main class="cine-main">
+    <div class="cine-stage" data-stage></div>
+    <div class="l3-ui" data-ui></div>
+  </main>
+  <noscript><p class="cine-noscript">The lesson needs JavaScript and WebGL.</p></noscript>
+  <script type="module" src="./js/lesson3/main.js"></script>
+</body>
+</html>

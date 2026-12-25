@@ -1,0 +1,1 @@
+{ "id": "board", "name": "Wooden board", "fidelity": "F1", "source": "parametric; a generic demonstration board, no real object's proportions claimed", "substances": ["wood"], "ports": ["nw", "sw", "ne", "se", "east", "west"], "schematic": "a thin frame: the sheet the circuit is drawn on", "labelsOffReviewed": false }

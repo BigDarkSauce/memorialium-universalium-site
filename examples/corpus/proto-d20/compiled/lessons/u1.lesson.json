@@ -1,0 +1,169 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d20",
+  "authored": "hand",
+  "languages": ["en", "ru"],
+  "source": {
+    "name": "original.pdf",
+    "hash": "4d1084ca2085ebe2",
+    "unit": "The Effect of Wall Mass on the Peak Sensible Heating and Cooling Loads of a Single-Family Residence (NBSIR 86-3458, National Bureau of Standards, 1986), Appendix 'Analysis of Field Measurements for Six Test Buildings', Tables A-1 to A-3, report pages A-1 to A-7 (PDF pages 23-29), and figure 4 (PDF page 14)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3458.pdf",
+    "licence": "A work of employees of the National Bureau of Standards (now NIST), US Department of Commerce, not subject to copyright protection in the United States under 17 U.S.C. 105. NIST: \"Works authored by NIST employees are not subject to Copyright protection within the United States\". No copyright notice in the extracted text (8 image-only pages unchecked); foreign rights are reserved.",
+    "publisher": "National Bureau of Standards (now NIST), U.S. Department of Commerce, Gaithersburg MD",
+    "path": "examples/protos/d20/original.pdf"
+  },
+  "attribution": {
+    "en": "D. M. Burch, G. N. Walton, B. A. Licitra, K. Cavanaugh and M. D. Klein, The Effect of Wall Mass on the Peak Sensible Heating and Cooling Loads of a Single-Family Residence, NBSIR 86-3458, National Bureau of Standards, US Department of Commerce, 1986: the appendix on six test buildings, Tables A-1 to A-3. A work of US federal employees, not subject to copyright in the United States. Adapted into a lesson: the measurements and time constants are the report's; the one-node cooling model, its steady outdoor air and the ratios worked out from the tables are the lesson's. An educational example, not a design calculation.",
+    "ru": "D. M. Burch, G. N. Walton, B. A. Licitra, K. Cavanaugh и M. D. Klein, The Effect of Wall Mass on the Peak Sensible Heating and Cooling Loads of a Single-Family Residence, NBSIR 86-3458, National Bureau of Standards, Министерство торговли США, 1986: приложение о шести опытных зданиях, таблицы A-1–A-3. Работа федеральных служащих США, не охраняется авторским правом в США. Адаптировано в урок: измерения и постоянные времени — из отчёта; однозонная модель остывания, постоянная наружная температура и отношения, вычисленные по таблицам, — урока. Учебный пример, а не проектный расчёт."
+  },
+  "pattern": { "id": "A3" },
+  "model": {
+    "format": "mu-stock/1",
+    "time": { "unit": "d", "step": 0.01, "horizon": 6 },
+    "stocks": [
+      {
+        "id": "air",
+        "label": { "en": "masonry building's indoor air", "ru": "воздух в каменном здании" },
+        "unit": "°C",
+        "init": { "value": 20, "basis": "stated", "claims": ["c.setpt"] }
+      }
+    ],
+    "flows": [
+      {
+        "id": "f.loss", "label": { "en": "heat loss to outdoors", "ru": "потери тепла наружу" }, "from": "air", "law": "difference",
+        "k": { "value": 0.779221, "basis": "computed", "calc": { "op": "div", "args": [24, 30.8] }, "claims": ["c.a3r6", "c.hours"] },
+        "target": { "value": 7.2, "basis": "stated", "claims": ["c.at45"] }
+      }
+    ],
+    "behaviours": [
+      { "id": "b.final", "kind": "settles", "stock": "air", "value": 7.2, "tolerance": 0.01, "claims": ["c.tau", "c.at45", "c.final"] }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      { "id": "c.same", "type": "claim", "name": "the six test buildings were identical except for their walls", "provenance": "SOURCE", "quote": "These buildings had the same floor plan and orientation, and were essentially identical, except for wall constuction.", "anchor": { "page": 23 } },
+      { "id": "c.resist", "type": "claim", "name": "the insulated buildings' walls were designed to the same steady-state resistance", "provenance": "SOURCE", "quote": "The steady-state thermal resistances for the walls of building Nos. 1, 3, 5, and 6, and for building Nos. 2 and 4 were designed to be approximately equivalent.", "anchor": { "page": 23 } },
+      { "id": "c.walls1", "type": "claim", "name": "building No. 1 has insulated wood-frame walls: resistance 2.15 m2K/W, mass 22 kg/m2", "provenance": "SOURCE", "quote": "1 | Insulated wood frame | 12.2 | (2.15) | 4.5 | (22.)", "anchor": { "page": 24 } },
+      { "id": "c.walls6", "type": "claim", "name": "building No. 6 has insulated masonry walls with the mass inside: resistance 2.18 m2K/W, mass 410 kg/m2", "provenance": "SOURCE", "quote": "6 | Insulated masonry (inside mass) | 12.4 | (2.18) | 84.0 | (410.)", "anchor": { "page": 24 } },
+      { "id": "c.setpt", "type": "claim", "name": "the thermostats were set for heating at 20 °C", "provenance": "SOURCE", "quote": "the thermostats of the six test buildings were set for space heating at 68 ± 0.5°F (20 ± 0.3°C)", "anchor": { "page": 23 } },
+      { "id": "c.winter", "type": "claim", "name": "in the winter tests the buildings were heated every hour", "provenance": "SOURCE", "quote": "During the measurements, space heating was typically provided each hour of the day (i.e., the indoor temperature did not rise above the thermostat setpoint temperature).", "anchor": { "page": 24 } },
+      { "id": "c.a2", "type": "claim", "name": "the winter peak loads are compared to steady-state theory in Table A-2", "provenance": "SOURCE", "quote": "The peak sensible heating loads at a minimum outdoor temperature of 35°F (1.7°C) are compared to steady-state theory (eq. 1) in Table A-2 .", "anchor": { "page": 25 } },
+      { "id": "c.a2r6", "type": "claim", "name": "in winter building No. 6 measured 747 W at its peak against 721 W predicted", "provenance": "SOURCE", "quote": "6 | 747 . | 721.", "anchor": { "page": 27 } },
+      { "id": "c.nomass", "type": "claim", "name": "in winter thermal mass had no significant effect on peak heating loads", "provenance": "SOURCE", "quote": "These results indicate that thermal mass does not have a significant effect on peak sensible heating loads during the winter season.", "anchor": { "page": 25 } },
+      { "id": "c.spring", "type": "claim", "name": "in the spring tests heating paused on warm days when gains lifted the rooms above the setpoint", "provenance": "SOURCE", "quote": "During these measurements, space heating was typically not provided during warm day periods when internal heat gains caused the indoor temperature to rise above the thermostat setpoint temperature.", "anchor": { "page": 25 } },
+      { "id": "c.a3r1", "type": "claim", "name": "in spring building No. 1 measured a 451 W peak; its time constant is 8.8 hours", "provenance": "SOURCE", "quote": "Time Constant h Measured (M) | Predicted (P) 1 | 451 | 412. | 1.09 | 8.8", "anchor": { "page": 29 } },
+      { "id": "c.a3r6", "type": "claim", "name": "in spring building No. 6 measured a 209 W peak; its time constant is 30.8 hours", "provenance": "SOURCE", "quote": "6 | 209 . | 440. | 0.47 | 30.8", "anchor": { "page": 29 } },
+      { "id": "c.at45", "type": "claim", "name": "the spring comparison is made at a daily minimum outdoor temperature of 7.2 °C", "provenance": "SOURCE", "quote": "At minimum outdoor temperature of 45°F (7.2°C)", "anchor": { "page": 29 } },
+      { "id": "c.tau", "type": "claim", "name": "the time constant is the time to decay 63.2% of the way after the heating plant is turned off", "provenance": "SOURCE", "quote": "It is defined as the time for the indoor temperature of a building to decay 63.2% from an initial temperature level to a final temperature level after the heating plant is suddenly turned off when the building is exposed to a steady winter outdoor temperature.", "anchor": { "page": 27 } },
+      { "id": "c.rank", "type": "claim", "name": "with insulated and uninsulated buildings taken as separate groups, the spring peak loads ranked in reverse order of the time constants", "provenance": "SOURCE", "quote": "when insulated and uninsulated buildings are considered as separate groups, the peak sensible heating loads for the intermediate heating season were ranked in reverse order of the thermal time constants.", "anchor": { "page": 27 } },
+      { "id": "c.54", "type": "claim", "name": "in spring the masonry building with inside mass had a peak 54% below the wood-frame building's", "provenance": "SOURCE", "quote": "the masonry building with inside wall mass (No. 6) had a peak sensible heating load 54% less than the equivalent building with wood-frame walls (No. 1).", "anchor": { "page": 25 } },
+      { "id": "c.hours", "type": "claim", "name": "the report's time-of-day axis runs the day over 24 hours", "provenance": "SOURCE", "quote": "8 10 12 14 16 18 20 22 24 TIME OF DAY, hours", "anchor": { "page": 14 } },
+      { "id": "c.final", "type": "claim", "name": "in the lesson's model nothing heats building No. 6 once the plant is off and the outdoor air holds steady at the spring comparison's 7.2 °C, so the final level is the outdoor temperature (the report's 290 W internal load is left out)", "provenance": "ASSUMPTION" },
+      { "id": "c.law", "type": "claim", "name": "with the plant off the building loses heat faster the further its air stands above the outdoor air, so it closes the gap by the same share in each stretch of time (the lesson's one-node model: the loss is proportional to the gap and the decay a single exponential, which the report's time-constant definition presumes but does not state)", "provenance": "ASSUMPTION" },
+      { "id": "c.float", "type": "claim", "name": "heated every hour, the rooms were held at the setpoint, so no day-time surplus was stored for the peak and the measured peak stayed near the steady-state value whatever the mass; when gains lift the rooms above the setpoint, the slow heavy building stores the surplus and gives it back at the night-time peak, so its peak falls", "provenance": "INFERENCE", "premises": ["c.winter", "c.nomass", "c.spring", "c.rank", "c.54"] }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [{ "id": "q1", "answerNode": "n7" }],
+    "nodes": [
+      { "id": "n1", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.same", "also": ["c.resist", "c.walls1", "c.walls6"], "needs": [], "shows": { "stock": true, "graph": ["now"] } },
+      { "id": "n2", "question": "q1", "kind": "predict", "type": "outcome", "claim": "c.final", "also": ["c.setpt", "c.at45"], "needs": ["n1"], "shows": { "flows": ["f.loss"], "focus": ["f.loss"] }, "act": { "type": "transfer", "form": "shape", "options": ["o.level", "o.zero", "o.line", "o.same"], "choices": ["o.level", "o.zero", "o.line", "o.same"] } },
+      { "id": "n3", "question": "q1", "kind": "derive", "type": "outcome", "claim": "c.law", "also": ["c.final"], "needs": ["n2"], "act": { "type": "derive", "form": "level", "stock": "air", "digits": 1 } },
+      { "id": "n4", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.tau", "also": ["c.a3r6"], "needs": ["n3"], "shows": { "focus": ["f.loss"] }, "act": { "type": "derive", "form": "time", "stock": "air", "share": 0.632, "digits": 2 } },
+      { "id": "n5", "question": "q1", "kind": "derive", "type": "evidence", "claim": "c.a3r1", "also": ["c.a3r6", "c.rank"], "needs": ["n4"], "shows": { "graph": ["balance"] }, "act": { "type": "derive", "form": "calc", "calc": { "op": "div", "args": [30.8, 8.8] }, "digits": 1 } },
+      { "id": "w1", "question": "q1", "kind": "derive", "type": "evidence", "claim": "c.winter", "also": ["c.a2", "c.a2r6"], "needs": ["n1"], "shows": { "flows": ["f.loss"], "focus": ["f.loss"] }, "act": { "type": "derive", "form": "calc", "calc": { "op": "div", "args": [747, 721] }, "digits": 2 } },
+      { "id": "w2", "question": "q1", "kind": "derive", "type": "evidence", "claim": "c.spring", "also": ["c.a3r1", "c.a3r6"], "needs": ["w1"], "act": { "type": "derive", "form": "calc", "calc": { "op": "div", "args": [209, 451] }, "digits": 2 } },
+      { "id": "n7", "question": "q1", "kind": "recap", "type": "principle", "claim": "c.float", "also": ["c.54", "c.nomass", "c.winter"], "needs": ["n5", "w2"], "shows": { "graph": ["balance"], "focus": ["f.loss"] } }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "Wall mass and heating",
+      "q1.label": "Does wall mass cut the heating peak?",
+      "q1.hook": "Does mass cut heating peaks?",
+      "q1.hookBody": "Two test buildings have walls of equal resistance: one wood frame, one heavy masonry. With heating off, which cools slower? Which has the smaller heating peak, and when?",
+      "n1.title": "Same walls, different mass",
+      "n1.body": "Six test buildings differed only in their walls. Wood-frame No. 1 holds 22 kg/m², masonry No. 6 holds 410; their resistances, 2.15 and 2.18 m²K/W, match.",
+      "n2.title": "Heat off: what happens?",
+      "n2.body": "Outdoors holds steady at 7.2 °C. The masonry building sits at its 20 °C setpoint when its heating plant is turned off. What does its air do?",
+      "n3.title": "Where does it stop?",
+      "n3.body": "The building loses heat faster the further its air stands above the outdoor air, and nothing heats it now. Where does the drift stop?",
+      "n3.ask": "Indoor temperature where it comes to rest, °C, to one decimal:",
+      "n4.title": "How fast it falls",
+      "n4.body": "The report's time constant is the time to fall 63.2% of the way once the plant is off. The masonry building's is 30.8 hours.",
+      "n4.ask": "Days to fall 63.2% of the way, to two decimals:",
+      "n5.title": "Light against heavy",
+      "n5.body": "With walls of equal resistance, the wood-frame building's time constant is 8.8 hours, the masonry building's 30.8. How many times slower does the masonry building drift?",
+      "n5.ask": "Times slower, to one decimal:",
+      "w1.title": "Winter: heated every hour",
+      "w1.body": "In winter the plant heated every hour. At the masonry building's peak, steady-state theory predicted 721 W; it measured 747 W. Divide measured by predicted.",
+      "w1.ask": "Measured ÷ predicted, to two decimals:",
+      "w2.title": "Spring: the rooms float",
+      "w2.body": "In spring, internal gains lifted the rooms above the setpoint by day, so heating paused. Peak loads: masonry 209 W, wood frame 451 W. Divide heavy by light.",
+      "w2.ask": "Heavy ÷ light, to two decimals:",
+      "n7.title": "Mass works when rooms float",
+      "n7.body": "Heated every hour, no surplus is stored: the peak stays near steady state. When rooms float, masonry stores surplus heat; its spring peak was 54% below wood-frame's.",
+      "opt.level": "Falls, then levels off",
+      "opt.zero": "Falls toward zero",
+      "opt.line": "Falls at a steady pace",
+      "opt.same": "Stays at the setpoint",
+      "unit.flow": "°C a day",
+      "unit.time": "days",
+      "unit.level": "°C",
+      "graph.y": "indoor air, °C",
+      "graph.x": "days",
+      "mark.balance": "setpoint before the plant went off",
+      "mark.settles": "comes to rest at {v} °C",
+      "mark.half": "63.2% of the way: {v} days",
+      "mark.now": "setpoint",
+      "mark.cut": "plant off",
+      "note.widths": "Pipe widths: wider means more; not to scale."
+    },
+    "ru": {
+      "title": "Масса стен и отопление",
+      "q1.label": "Снижает ли масса стен пик отопления?",
+      "q1.hook": "Снижает ли масса пик отопления?",
+      "q1.hookBody": "У двух опытных зданий стены с равным сопротивлением: одно каркасное, другое из тяжёлой кладки. Если отключить отопление, какое остывает медленнее? И у какого ниже пик отопления, и когда?",
+      "n1.title": "Стены равные, масса разная",
+      "n1.body": "Шесть опытных зданий различались только стенами. Каркасное № 1 несёт 22 кг стены на квадратный метр, каменное № 6 — 410; сопротивления, 2,15 и 2,18 м²·К/Вт, совпадают.",
+      "n2.title": "Отопление выключили",
+      "n2.body": "Снаружи держится 7,2 °C. Каменное здание стоит на уставке 20 °C, и тут его отопление выключают. Что происходит с воздухом внутри?",
+      "n3.title": "Где остановится?",
+      "n3.body": "Здание теряет тепло тем быстрее, чем теплее его воздух по сравнению с наружным, а греть его больше нечему. Где остановится остывание?",
+      "n3.ask": "Температура, на которой остывание остановится, °C, до десятых:",
+      "n4.title": "Как быстро остывает",
+      "n4.body": "Постоянная времени в отчёте — время, за которое температура проходит 63,2 % пути после выключения отопления. У каменного здания она 30,8 часа.",
+      "n4.ask": "Суток до 63,2 % пути, до сотых:",
+      "n5.title": "Лёгкое против тяжёлого",
+      "n5.body": "При стенах равного сопротивления постоянная времени каркасного здания 8,8 часа, каменного — 30,8. Во сколько раз медленнее остывает каменное здание?",
+      "n5.ask": "Во сколько раз медленнее, до десятых:",
+      "w1.title": "Зима: тепло каждый час",
+      "w1.body": "Зимой отопление работало каждый час. В пик нагрузки каменного здания теория установившегося режима предсказала 721 Вт, а измерено 747 Вт. Разделите измеренное на предсказанное.",
+      "w1.ask": "Измеренное ÷ предсказанное, до сотых:",
+      "w2.title": "Весна: днём без отопления",
+      "w2.body": "Весной внутренние теплопоступления днём поднимали температуру выше уставки, и отопление отключалось. Пиковые нагрузки: каменное 209 Вт, каркасное 451 Вт. Разделите тяжёлое на лёгкое.",
+      "w2.ask": "Тяжёлое ÷ лёгкое, до сотых:",
+      "n7.title": "Масса помогает в свободном режиме",
+      "n7.body": "При отоплении каждый час излишек не запасается: пик близок к стационарному. В свободном режиме каменное здание запасает излишек; его весенний пик на 54 % ниже, чем у каркасного.",
+      "opt.level": "Падает, затем выравнивается",
+      "opt.zero": "Падает почти до нуля",
+      "opt.line": "Падает с постоянной скоростью",
+      "opt.same": "Остаётся на уставке",
+      "unit.flow": "°C в сутки",
+      "unit.time": "сут",
+      "unit.level": "°C",
+      "graph.y": "воздух внутри, °C",
+      "graph.x": "сутки",
+      "mark.balance": "уставка до выключения отопления",
+      "mark.settles": "остановится на {v} °C",
+      "mark.half": "63,2 % пути: {v} сут",
+      "mark.now": "уставка",
+      "mark.cut": "отопление выключено",
+      "note.widths": "Ширина труб: шире — значит больше; не в масштабе."
+    }
+  }
+}

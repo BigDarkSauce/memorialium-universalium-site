@@ -1,0 +1,238 @@
+/*
+ * Memorialium Universalium: the scene runtime (js/scene). The stage, its backdrop per place, and
+ * the four components that may carry text on it: callout, pin, readout, caption (research note 18,
+ * C.3). Each has a paper ground and an ink border; there is no bare text on the stage.
+ * Colours, fonts, sizes and durations come only from css/tokens.css.
+ */
+
+/* the registered lift (js/scene/runtime/register.js): while the drawings lie on the host's own pictures the
+   scene has no ground of its own, so the host's page shows through; --mu-scene-ground runs 0 to 1 as they leave it, and the
+   modelled ground dissolves in with it inside the canvas (js/stage/look.js underlay): no sheet with an edge stands over the page */
+.mu-scene[data-registered="1"] { background: transparent; }
+.mu-scene[data-registered="1"] .mu-scene__backdrop, .mu-scene[data-registered="1"] .mu-scene__labels { opacity: var(--mu-scene-ground, 1); }
+.mu-scene[data-registered="1"][data-ground="off"] .mu-scene__labels { visibility: hidden; }
+
+.mu-scene { position: relative; width: 100%; height: 100%; min-height: 16rem; overflow: hidden; isolation: isolate;
+  font-family: var(--mu-font-sans); font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); color: var(--mu-ink); background: var(--mu-paper-4); outline: none; }
+.mu-scene:focus-visible { box-shadow: inset 0 0 0 var(--mu-focus-width) var(--mu-focus); }
+
+/* the place behind a transparent canvas: a gradient, zero GPU cost (B.5) */
+.mu-scene__backdrop { position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(120% 90% at 30% 18%, var(--mu-key), transparent 60%), radial-gradient(140% 120% at 50% 40%, transparent 55%, var(--mu-vignette)), linear-gradient(var(--mu-paper-3), var(--mu-paper-4)); }
+.mu-scene[data-env="lab"] .mu-scene__backdrop { background: radial-gradient(140% 120% at 50% 40%, transparent 55%, var(--mu-vignette)), linear-gradient(var(--mu-b-wash), var(--mu-paper-3) 46%, var(--mu-paper-4)); }
+.mu-scene[data-env="field"] .mu-scene__backdrop { background: radial-gradient(140% 120% at 50% 40%, transparent 60%, var(--mu-vignette)), linear-gradient(var(--mu-d-wash), var(--mu-paper-lit) 40%, var(--mu-e-wash) 41%, var(--mu-e-wash-2)); }
+.mu-scene[data-env="water"] .mu-scene__backdrop { background: radial-gradient(140% 120% at 50% 40%, transparent 60%, var(--mu-vignette)), linear-gradient(var(--mu-paper-lit), var(--mu-b-wash) 38%, var(--mu-b-wash-2)); }
+.mu-scene[data-env="sky"] .mu-scene__backdrop { background: radial-gradient(90% 60% at 70% 20%, var(--mu-paper-lit), transparent 70%), linear-gradient(var(--mu-d-wash-2), var(--mu-d-wash) 60%, var(--mu-paper-lit)); }
+.mu-scene[data-env="cosmos"] .mu-scene__backdrop { background: radial-gradient(60% 50% at 50% 45%, var(--mu-ink-2), var(--mu-ink)); }
+.mu-scene[data-env="micro"] .mu-scene__backdrop { background: radial-gradient(70% 70% at 50% 50%, var(--mu-e-wash), var(--mu-e-wash-2) 70%, var(--mu-ink-4)); }
+.mu-scene[data-env="board"] .mu-scene__backdrop { background: radial-gradient(140% 120% at 50% 40%, transparent 55%, var(--mu-vignette)), linear-gradient(var(--mu-e-wash-2), var(--mu-e-wash)); }
+.mu-scene[data-env="chart"] .mu-scene__backdrop { background: radial-gradient(140% 120% at 50% 40%, transparent 55%, var(--mu-vignette)), linear-gradient(var(--mu-c-wash), var(--mu-c-wash-2)); }
+.mu-scene[data-env="forum"] .mu-scene__backdrop { background: radial-gradient(140% 120% at 50% 40%, transparent 55%, var(--mu-vignette)), linear-gradient(var(--mu-paper-2), var(--mu-rule-soft)); }
+
+.mu-scene__stage { position: absolute; inset: 0; z-index: 1; touch-action: none; cursor: grab; }
+.mu-scene__stage:active { cursor: grabbing; }
+.mu-scene__stage > canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
+
+/* the dip between two shots: a fade of the whole canvas, no post pass (D.3) */
+.mu-scene__veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: var(--mu-paper-4); }
+
+.mu-scene__labels { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.mu-scene__leaders { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--mu-dur-2) var(--mu-ease); }
+.mu-scene__leaders.is-on { opacity: 1; }
+.mu-callout__leader { stroke: var(--mu-accent-ink); stroke-width: var(--mu-stroke); stroke-linecap: round; }
+.mu-callout__ring { fill: var(--mu-paper-lit); stroke: var(--mu-accent-ink); stroke-width: var(--mu-stroke-bold); }
+/* a readout that stands off its thing (labels/layout.js keeps readouts off every prop's face) is tied to it by a hairline */
+.mu-scene__ties { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mu-readout__tie { stroke: var(--mu-ink-3); stroke-width: var(--mu-stroke-hair); stroke-dasharray: 2 3; }
+
+.mu-callout, .mu-pin, .mu-readout { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+
+/* callout: the one thing the step says, tied to what it says it about */
+.mu-callout { max-width: 16em; white-space: normal; padding: var(--mu-space-1) var(--mu-space-3) calc(var(--mu-space-1) + 1px);
+  font: var(--mu-weight-serif-bold) var(--mu-text-md) / var(--mu-leading-tight) var(--mu-font-serif); color: var(--mu-ink);
+  background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); border-left: 4px solid var(--mu-accent); box-shadow: var(--mu-shadow-sheet);
+  opacity: 0; transition: opacity var(--mu-dur-2) var(--mu-ease); }
+.mu-callout.is-on { opacity: 1; }
+
+/* pin: an actor's name, a button; the eye beside it takes its point of view */
+.mu-pin { display: inline-flex; align-items: stretch; pointer-events: auto; animation: mu-pin-in var(--mu-dur-1) var(--mu-ease); background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); box-shadow: 1px 1px 0 var(--mu-shadow-ink); }
+.mu-pin__name, .mu-pin__eye { margin: 0; border: 0; background: none; color: inherit; cursor: pointer; font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.2 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; }
+.mu-pin__name { padding: 2px 0.55em 3px; }
+.mu-pin__eye { display: none; padding: 2px 0.5em 3px; border-left: var(--mu-stroke-hair) solid var(--mu-ink); color: var(--mu-ink-3); }
+.mu-pin:hover .mu-pin__eye, .mu-pin:focus-within .mu-pin__eye, .mu-pin.is-selected .mu-pin__eye { display: block; }
+.mu-pin__name:hover, .mu-pin__eye:hover { background: var(--mu-paper-3); }
+.mu-pin__name:focus-visible, .mu-pin__eye:focus-visible, .mu-caption__key:focus-visible, .mu-caption__dot:focus-visible { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: var(--mu-focus-offset); }
+.mu-pin.is-selected { color: var(--mu-paper); background: var(--mu-ink); box-shadow: 2px 2px 0 var(--mu-accent); }
+.mu-pin.is-selected .mu-pin__eye { color: var(--mu-paper-3); border-left-color: var(--mu-paper-3); }
+.mu-pin.is-selected .mu-pin__name:hover, .mu-pin.is-selected .mu-pin__eye:hover { background: var(--mu-ink-2); }
+
+/* readout: a live value of the rule, shown on the thing that carries it */
+.mu-readout { display: inline-flex; align-items: baseline; gap: 0.4em; padding: 1px 0.6em 2px; border-radius: 999px;
+  background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); box-shadow: 1px 1px 0 var(--mu-shadow-ink); }
+.mu-readout__label { font: var(--mu-weight-regular) var(--mu-text-2xs) / 1.2 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink-3); }
+.mu-readout__value { font: var(--mu-weight-mono-bold) var(--mu-text-xs) / 1.2 var(--mu-font-mono); font-variant-numeric: tabular-nums; color: var(--mu-ink); }
+.mu-readout__unit { font: var(--mu-weight-regular) var(--mu-text-2xs) / 1.2 var(--mu-font-mono); color: var(--mu-ink-2); }
+.mu-readout.is-selected { border-color: var(--mu-accent); box-shadow: 2px 2px 0 var(--mu-accent); }
+.mu-readout.is-selected .mu-readout__value { color: var(--mu-accent-ink); }
+
+/* caption: the bottom capsule */
+.mu-scene .mu-caption { font-style: normal; color: var(--mu-ink); position: absolute; left: 50%; bottom: var(--mu-space-3); translate: -50% 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--mu-space-1) var(--mu-space-3); width: max-content; max-width: calc(100% - 2 * var(--mu-space-4));
+  padding: var(--mu-space-1) var(--mu-space-3) var(--mu-space-1) var(--mu-space-4); pointer-events: auto; border-radius: 1.2rem;
+  background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: var(--mu-shadow-sheet); }
+.mu-caption__say { margin: 0; min-width: 0; overflow-wrap: anywhere; font: italic var(--mu-weight-regular) var(--mu-text-md) / var(--mu-leading-snug) var(--mu-font-serif); }
+.mu-caption__say:empty { display: none; }
+/* never more than two lines: a long sentence or note is set smaller; one still too long is cut and keeps its whole text in its title */
+.mu-caption__say[data-grade="1"] { font-size: var(--mu-text-sm); }
+.mu-caption__say[data-grade="2"] { font-size: var(--mu-text-xs); }
+.mu-caption__chip[data-grade="1"], .mu-caption__chip[data-grade="2"] { letter-spacing: 0; text-transform: none; font-weight: var(--mu-weight-regular); }
+.mu-caption__say[data-cut], .mu-caption__chip[data-cut] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.mu-caption__event, .mu-caption__chip { flex: none; padding: 0 0.6em 1px; border-radius: 999px; font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.6 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; }
+.mu-caption__event { color: var(--mu-paper-lit); background: var(--mu-accent-ink); }
+.mu-caption__event { white-space: nowrap; }
+.mu-caption__chip { flex: 0 1 auto; min-width: 0; color: var(--mu-ink-2); background: var(--mu-paper-3); border-radius: var(--mu-radius-2); overflow-wrap: anywhere; }
+.mu-caption__dots { display: flex; flex: none; gap: 5px; align-items: center; }
+.mu-caption__dot { width: 0.7rem; height: 0.7rem; padding: 0; overflow: hidden; color: transparent; font-size: 0; cursor: pointer; border-radius: var(--mu-radius-round); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); }
+.mu-caption__dot.is-done { background: var(--mu-ink-3); }
+.mu-caption__dot.is-current { background: var(--mu-accent); border-color: var(--mu-accent-ink); scale: 1.25; }
+.mu-caption__keys { display: flex; flex: none; gap: 0; border: var(--mu-stroke-hair) solid var(--mu-ink); border-radius: 999px; overflow: hidden; }
+.mu-caption__key { margin: 0; padding: 3px 0.8em 4px; cursor: pointer; border: 0; border-left: var(--mu-stroke-hair) solid var(--mu-ink); color: var(--mu-ink); background: var(--mu-paper-lit);
+  font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.3 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; }
+.mu-caption__key:first-child { border-left: 0; }
+.mu-caption__key:hover { background: var(--mu-paper-3); }
+.mu-caption__key[aria-pressed="true"] { color: var(--mu-paper); background: var(--mu-ink); }
+
+/* a finger's target (platform r5, D: dots 11 x 11 and keys about 45 x 21 on the phone and the tablet): where the pointer is coarse
+   each dot is a 24 px button with the dot drawn in its middle, and each key is 24 px tall; with a mouse the capsule is drawn as
+   it was, and each dot still takes a click a little round it */
+.mu-caption__dot { position: relative; overflow: visible; }
+.mu-caption__dot::after { content: ""; position: absolute; inset: -8px -2.5px; }
+@media (pointer: coarse) {
+  .mu-caption__dots { gap: 0; }
+  .mu-caption__dot, .mu-caption__dot.is-current, .mu-caption__dot.is-done { width: 24px; height: 24px; scale: none; border: 0; background: none; }
+  .mu-caption__dot::after { inset: 0; }
+  .mu-caption__dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 0.7rem; height: 0.7rem; translate: -50% -50%; box-sizing: border-box; border-radius: var(--mu-radius-round); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); }
+  .mu-caption__dot.is-done::before { background: var(--mu-ink-3); }
+  .mu-caption__dot.is-current::before { background: var(--mu-accent); border-color: var(--mu-accent-ink); scale: 1.25; }
+  .mu-caption__key { min-height: 24px; padding-block: 5px 6px; }
+}
+
+[hidden].mu-callout, [hidden].mu-pin, [hidden].mu-readout, .mu-scene .mu-caption [hidden] { display: none; }
+
+@keyframes mu-pin-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-scene__leaders, .mu-callout { transition: none; }
+  .mu-pin, .sd-var.is-invited { animation: none; }
+}
+
+/*
+ * assets/scene-demo.html: the page round one scene. Steps down the left, the stage and its
+ * transport bar in the middle, the controls of the rule on the right. Every piece of text sits in
+ * a framed part of this grid; the stage itself only carries the four components above.
+ */
+.sd { margin: 0; height: 100vh; overflow: hidden; display: grid; grid-template: "head head head" auto "steps main side" minmax(0, 1fr) / minmax(15rem, 19rem) minmax(0, 1fr) minmax(14rem, 17rem);
+  font-family: var(--mu-font-sans); font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); color: var(--mu-ink); background: var(--mu-paper-3); }
+.sd * { box-sizing: border-box; }
+.sd-caps { margin: 0; font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.4 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink-3); }
+.sd-head { grid-area: head; display: flex; align-items: center; gap: var(--mu-space-4); min-width: 0; padding: var(--mu-space-2) var(--mu-space-4); background: var(--mu-paper-lit); border-bottom: var(--mu-stroke) solid var(--mu-ink); }
+.sd-title { margin: 0; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font: var(--mu-weight-serif-bold) var(--mu-text-lg) / var(--mu-leading-tight) var(--mu-font-serif); }
+.sd-chip { margin: 0; flex: none; padding: 1px 0.7em 2px; border-radius: 999px; white-space: nowrap; font: var(--mu-weight-regular) var(--mu-text-2xs) / 1.6 var(--mu-font-mono); color: var(--mu-ink-2); background: var(--mu-paper-3); border: var(--mu-stroke-hair) solid var(--mu-rule); }
+.sd-chip.is-fault { color: var(--mu-accent-ink); border-color: var(--mu-accent); white-space: normal; }
+.sd-chip--clock { margin-left: auto; min-width: 0; flex: 0 1 auto; white-space: normal; border-radius: var(--mu-radius-2); }
+.sd-field { display: inline-flex; align-items: center; gap: var(--mu-space-2); flex: none; }
+.sd-field--col { display: flex; flex-direction: column; align-items: stretch; gap: var(--mu-space-1); }
+.sd-select { font: var(--mu-weight-regular) var(--mu-text-sm) / 1.3 var(--mu-font-sans); color: var(--mu-ink); background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); border-radius: var(--mu-radius-2); padding: 3px var(--mu-space-2); max-width: 100%; }
+.sd-range { width: 100%; margin: 0; accent-color: var(--mu-accent); }
+.sd-check { display: flex; align-items: center; gap: var(--mu-space-2); margin-top: var(--mu-space-2); font-size: var(--mu-text-xs); }
+.sd-check input { accent-color: var(--mu-accent); margin: 0; }
+
+.sd-steps { grid-area: steps; min-height: 0; overflow-y: auto; padding: var(--mu-space-3); background: var(--mu-paper-2); border-right: var(--mu-stroke) solid var(--mu-ink); }
+.sd-rail-title { margin-bottom: var(--mu-space-2); }
+.sd-steplist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--mu-space-2); }
+.sd-step__btn { display: grid; grid-template-columns: auto 3.6rem minmax(0, 1fr); align-items: center; gap: var(--mu-space-2); width: 100%; padding: var(--mu-space-1) var(--mu-space-2); text-align: left; cursor: pointer; color: var(--mu-ink);
+  background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-rule); border-radius: var(--mu-radius-2); font: inherit; }
+.sd-step__btn:hover { border-color: var(--mu-ink); }
+.sd-step__btn:focus-visible, .sd-btn:focus-visible, .sd-select:focus-visible, .sd-range:focus-visible { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: var(--mu-focus-offset); }
+.sd-step__num { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: var(--mu-radius-round); border: var(--mu-stroke-hair) solid var(--mu-ink); font: var(--mu-weight-mono-bold) var(--mu-text-2xs) / 1 var(--mu-font-mono); }
+.sd-thumb { width: 3.6rem; height: 3.6rem; display: block; background: var(--mu-paper); border: var(--mu-stroke-hair) solid var(--mu-rule-soft); border-radius: var(--mu-radius-2); }
+.sd-thumb path { fill: none; stroke: var(--mu-ink); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sd-step__text { display: grid; gap: 1px; min-width: 0; }
+.sd-step__say { font: var(--mu-weight-serif-bold) var(--mu-text-sm) / var(--mu-leading-tight) var(--mu-font-serif); overflow-wrap: anywhere; }
+.sd-step__meta { font: var(--mu-weight-regular) var(--mu-text-2xs) / 1.3 var(--mu-font-mono); color: var(--mu-ink-3); overflow-wrap: anywhere; }
+.sd-step.is-done .sd-step__num { background: var(--mu-ink-3); color: var(--mu-paper-lit); }
+.sd-step.is-current .sd-step__btn { border-color: var(--mu-ink); box-shadow: 3px 3px 0 var(--mu-accent); }
+.sd-step.is-current .sd-step__num { background: var(--mu-accent); border-color: var(--mu-accent-ink); color: var(--mu-paper-lit); }
+.sd-step.is-current .sd-thumb path { stroke: var(--mu-accent-ink); }
+.sd-question { margin: var(--mu-space-3) 0 0; padding: var(--mu-space-2) var(--mu-space-3); font: italic var(--mu-weight-regular) var(--mu-text-sm) / var(--mu-leading-snug) var(--mu-font-serif); background: var(--mu-paper-lit); border-left: 3px solid var(--mu-accent); }
+.sd-question:empty { display: none; }
+
+.sd-main { grid-area: main; min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.sd-stage { position: relative; min-width: 0; min-height: 0; }
+.sd-transport { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mu-space-1) var(--mu-space-2); min-width: 0; padding: var(--mu-space-2) var(--mu-space-3); background: var(--mu-paper-lit); border-top: var(--mu-stroke) solid var(--mu-ink); }
+.sd-btn { flex: none; margin: 0; padding: 4px 0.8em 5px; cursor: pointer; white-space: nowrap; color: var(--mu-ink); background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); border-radius: var(--mu-radius-2);
+  font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.3 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; box-shadow: 1px 1px 0 var(--mu-shadow-ink); }
+.sd-btn:hover { background: var(--mu-paper-3); }
+.sd-btn:active { translate: 1px 1px; box-shadow: none; }
+.sd-btn--main { min-width: 5.5em; color: var(--mu-paper-lit); background: var(--mu-ink); }
+.sd-btn--main:hover { background: var(--mu-ink-2); }
+.sd-btn--small { margin-top: var(--mu-space-2); white-space: normal; text-align: left; }
+
+.sd-side { grid-area: side; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: var(--mu-space-3); padding: var(--mu-space-3); background: var(--mu-paper-2); border-left: var(--mu-stroke) solid var(--mu-ink); }
+.sd-card { padding: var(--mu-space-2) var(--mu-space-3) var(--mu-space-3); background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-rule); border-radius: var(--mu-radius-2); }
+.sd-card > .sd-caps { margin-bottom: var(--mu-space-2); }
+.sd-vars { display: grid; gap: var(--mu-space-2); }
+.sd-var { display: grid; gap: 2px; }
+.sd-var__head { display: flex; align-items: baseline; gap: 0.4em; font-size: var(--mu-text-xs); }
+.sd-var__name { flex: 1 1 auto; min-width: 0; }
+.sd-var__out, .sd-values__v { font: var(--mu-weight-mono-bold) var(--mu-text-xs) / 1.3 var(--mu-font-mono); font-variant-numeric: tabular-nums; }
+.sd-var__unit { font: var(--mu-weight-regular) var(--mu-text-2xs) / 1.3 var(--mu-font-mono); color: var(--mu-ink-3); }
+.sd-note { margin: 0; font-size: var(--mu-text-xs); color: var(--mu-ink-3); }
+.sd-values, .sd-keys { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--mu-space-2); font-size: var(--mu-text-xs); }
+.sd-values dt, .sd-keys dd { margin: 0; min-width: 0; color: var(--mu-ink-2); }
+.sd-values dd { margin: 0; text-align: right; white-space: nowrap; }
+.sd-keys { grid-template-columns: auto minmax(0, 1fr); }
+/* the keys: a card that opens from the header and scrolls inside its own frame, never off the page */
+.sd-pop { position: relative; flex: none; }
+.sd-pop > summary { list-style: none; }
+.sd-pop > summary::-webkit-details-marker { display: none; }
+.sd-pop[open] > summary { color: var(--mu-paper-lit); background: var(--mu-ink); }
+.sd-pop__card { position: absolute; z-index: 20; right: 0; top: calc(100% + var(--mu-space-2)); width: min(19rem, calc(100vw - 2 * var(--mu-space-3))); max-height: calc(100vh - 5rem); overflow-y: auto;
+  padding: var(--mu-space-2) var(--mu-space-3) var(--mu-space-3); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); border-radius: var(--mu-radius-2); box-shadow: var(--mu-shadow-sheet); }
+.sd-pop__card > .sd-caps { margin-bottom: var(--mu-space-2); }
+.sd-row { display: flex; align-items: center; gap: var(--mu-space-2); min-width: 0; }
+.sd-row > .sd-range { flex: 1 1 auto; min-width: 0; }
+.sd-row > .sd-btn { margin: 0; }
+.sd-card > .sd-field--col + .sd-field--col { margin-top: var(--mu-space-2); }
+
+/* a handover step hands a control to the learner: the page points at it */
+.sd-var { position: relative; padding: 2px var(--mu-space-1); margin: 0 calc(-1 * var(--mu-space-1)); border-radius: var(--mu-radius-2); outline: var(--mu-stroke-bold) solid transparent; }
+.sd-var__turn { display: none; align-self: start; justify-self: start; padding: 0 0.6em 1px; border-radius: 999px; color: var(--mu-paper-lit); background: var(--mu-accent-ink);
+  font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.6 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; }
+.sd-var.is-invited { background: var(--mu-accent-wash); outline-color: var(--mu-accent); animation: sd-invite 1.1s var(--mu-ease) 4; }
+.sd-var.is-invited .sd-var__turn { display: inline-block; }
+.sd-var.is-invited .sd-var__name { font-weight: var(--mu-weight-sans-bold); }
+@keyframes sd-invite { 0%, 100% { outline-offset: 0; } 50% { outline-offset: 4px; } }
+
+.sd-keys dt { font: var(--mu-weight-mono-bold) var(--mu-text-2xs) / 1.5 var(--mu-font-mono); padding: 0 0.4em; border: var(--mu-stroke-hair) solid var(--mu-rule); border-radius: var(--mu-radius-2); background: var(--mu-paper); white-space: nowrap; justify-self: start; }
+
+/* a short or narrow window (1280 x 720, 1024 x 700): the same page, drawn tighter, so nothing is cut at its edge */
+@media (max-height: 780px), (max-width: 1100px) {
+  .sd { grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr) minmax(13rem, 15rem); }
+  .sd-head { gap: var(--mu-space-3); padding: var(--mu-space-1) var(--mu-space-3); }
+  .sd-head > .sd-caps { display: none; }
+  .sd-title { font-size: var(--mu-text-md); }
+  .sd-steps, .sd-side { padding: var(--mu-space-2); gap: var(--mu-space-2); }
+  .sd-steplist { gap: var(--mu-space-1); }
+  .sd-rail-title { margin-bottom: var(--mu-space-1); }
+  .sd-step__btn { grid-template-columns: auto 2.5rem minmax(0, 1fr); padding: 2px var(--mu-space-2); }
+  .sd-thumb { width: 2.5rem; height: 2.5rem; }
+  .sd-step__who { display: none; }
+  .sd-question { margin-top: var(--mu-space-2); padding: var(--mu-space-1) var(--mu-space-2); font-size: var(--mu-text-xs); }
+  .sd-card { padding: var(--mu-space-1) var(--mu-space-2) var(--mu-space-2); }
+  .sd-card > .sd-caps { margin-bottom: var(--mu-space-1); }
+  .sd-vars { gap: 2px; }
+  .sd-var { gap: 0; }
+  .sd-values, .sd-keys { gap: 0 var(--mu-space-2); }
+  .sd-check { margin-top: var(--mu-space-1); }
+  .sd-transport { padding: var(--mu-space-1) var(--mu-space-2); }
+}

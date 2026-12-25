@@ -1,0 +1,26 @@
+{
+ "note": "orthographic views over the exact layout (cation only); masks = pixels not paper; diagram without letters or tags",
+ "views": {
+  "top": {
+   "diagramPx": 29298,
+   "atomPx": 94102,
+   "diagramOnAtoms": 1,
+   "atomsCoveredByDiagram": 0.311,
+   "iou": 0.311
+  },
+  "side": {
+   "diagramPx": 35602,
+   "atomPx": 98705,
+   "diagramOnAtoms": 1,
+   "atomsCoveredByDiagram": 0.361,
+   "iou": 0.361
+  },
+  "end": {
+   "diagramPx": 42657,
+   "atomPx": 118895,
+   "diagramOnAtoms": 1,
+   "atomsCoveredByDiagram": 0.359,
+   "iou": 0.359
+  }
+ }
+}

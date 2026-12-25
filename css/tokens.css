@@ -1,0 +1,364 @@
+/*
+ * Memorialium Universalium: design tokens (SPEC section 8).
+ * The only place where colours, fonts, sizes and durations are defined.
+ *
+ * House style: an engraved natural-history plate on warm paper, lit like a film still.
+ * Roles never change between themes: paper is the ground, ink draws, hues a..e mark groups,
+ * accent marks only what changes in the current step.
+ *
+ * Themes: day is the default. Night study applies when <html data-theme="night">, or when the
+ * system prefers dark and data-theme is not "day".
+ * Motion: all durations collapse when the system asks for reduced motion or <html data-motion="reduced">.
+ *
+ * Reading tokens from script (plate strokes, three.js materials):
+ *   getComputedStyle(document.documentElement).getPropertyValue('--mu-a').trim()   -> "#b5482f"
+ *   parseFloat(getPropertyValue('--mu-hatch-a'))                                    -> 45 (degrees)
+ *   parseFloat(getPropertyValue('--mu-dur-2'))                                      -> 240 (ms)
+ * Every colour token is a plain hex value so it can be handed to SVG or three.js unchanged.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Ground and ink */
+  --mu-paper: #f1e7d3;        /* the sheet */
+  --mu-paper-lit: #f7f2e7;    /* where the key light falls: raised sheets, fields */
+  --mu-paper-2: #e9dfcc;      /* recessed: rail, wells */
+  --mu-paper-3: #e0d7c5;      /* deeper recess, pressed states */
+  --mu-paper-4: #d3cabb;      /* table under the sheet */
+  --mu-ink: #1d1a26;          /* line work and prose */
+  --mu-ink-2: #474349;        /* secondary prose, 7.9:1 on paper */
+  --mu-ink-3: #5d585a;        /* captions and labels, 5.7:1 on paper */
+  --mu-ink-4: #7c7674;        /* disabled, ghost line work, never body text */
+  --mu-rule: #b1aa9f;         /* hairlines, plate borders at rest */
+  --mu-rule-soft: #c2baad;    /* grid lines, guides */
+
+  /* Role hues: pigment (fills, strokes), -ink (text on paper, >= 4.5:1), -wash (tint), -wash-2 (second layer) */
+  --mu-a: #b5482f;            /* madder */
+  --mu-a-ink: #9a402d;
+  --mu-a-wash: #e7ceb9;
+  --mu-a-wash-2: #dfb7a2;
+  --mu-b: #2f6f73;            /* verdigris */
+  --mu-b-ink: #2d656a;
+  --mu-b-wash: #d2d4c4;
+  --mu-b-wash-2: #b7c3b6;
+  --mu-c: #c99a2e;            /* ochre */
+  --mu-c-ink: #70572a;
+  --mu-c-wash: #ebdbb9;
+  --mu-c-wash-2: #e5d0a2;
+  --mu-d: #4d5a8c;            /* indigo */
+  --mu-d-ink: #45517f;
+  --mu-d-wash: #d7d0c8;
+  --mu-d-wash-2: #c0bdbe;
+  --mu-e: #6b7a3a;            /* sap green */
+  --mu-e-ink: #576135;
+  --mu-e-wash: #dcd6bb;
+  --mu-e-wash-2: #c9c6a5;
+  --mu-accent: #d1432b;       /* only what changes in the step */
+  --mu-accent-ink: #a2382a;
+  --mu-accent-wash: #eccdb8;
+  --mu-accent-wash-2: #e7b6a1;
+
+  /* Hatch: each hue has its own angle, so groups stay distinct in ink alone */
+  --mu-hatch-a: 45deg;
+  --mu-hatch-b: 135deg;
+  --mu-hatch-c: 0deg;
+  --mu-hatch-d: 90deg;
+  --mu-hatch-e: 68deg;
+  --mu-hatch-accent: 22deg;
+  --mu-hatch-ink: 112deg;
+  --mu-hatch-gap: 5px;        /* distance between hatch lines */
+  --mu-hatch-line: 1px;
+
+  /* Line weights of the burin */
+  --mu-stroke-hair: 0.75px;
+  --mu-stroke: 1.25px;
+  --mu-stroke-bold: 2px;
+
+  /* Type: one serif (titles, prose), one humanist sans (labels), one mono (values) */
+  --mu-font-serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mu-font-sans: "Alegreya Sans", "Gill Sans", "Segoe UI", system-ui, sans-serif;
+  --mu-font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* Scale: 1.25 steps from a 18px prose size (EB Garamond has a small x-height) */
+  --mu-text-2xs: 0.6875rem;   /* 11px: plate numbers, tick values */
+  --mu-text-xs: 0.8125rem;    /* 13px: labels, chips */
+  --mu-text-sm: 0.9375rem;    /* 15px: captions, controls */
+  --mu-text-md: 1.125rem;     /* 18px: prose */
+  --mu-text-lg: 1.375rem;     /* 22px: step sentence */
+  --mu-text-xl: 1.75rem;      /* 28px: unit title */
+  --mu-text-2xl: 2.25rem;     /* 36px: course title */
+  --mu-text-3xl: 3.5rem;      /* 56px: title page */
+  --mu-leading-tight: 1.12;
+  --mu-leading-snug: 1.3;
+  --mu-leading-prose: 1.5;
+  --mu-measure: 34em;         /* longest prose line */
+  --mu-tracking-caps: 0.09em; /* small caps and label caps */
+  --mu-weight-regular: 400;
+  --mu-weight-serif-bold: 600;
+  --mu-weight-sans-bold: 700;
+  --mu-weight-mono-bold: 500;
+
+  /* Space: 4px base */
+  --mu-space-1: 0.25rem;
+  --mu-space-2: 0.5rem;
+  --mu-space-3: 0.75rem;
+  --mu-space-4: 1rem;
+  --mu-space-5: 1.5rem;
+  --mu-space-6: 2rem;
+  --mu-space-7: 3rem;
+  --mu-space-8: 4.5rem;
+
+  /* Radii: a plate is cut square. Radius exists only to soften a corner, never to make a pill. */
+  --mu-radius-0: 0;
+  --mu-radius-1: 1px;
+  --mu-radius-2: 3px;
+  --mu-radius-round: 50%;     /* dials, map nodes */
+  --mu-notch: 7px;            /* the clipped corner of a specimen tag */
+
+  /* Motion: 160 to 450 ms, ease-in-out, nothing moves unless change is the idea */
+  --mu-dur-1: 160ms;          /* state feedback */
+  --mu-dur-2: 240ms;          /* reveal of a small part */
+  --mu-dur-3: 320ms;          /* panel, focus shift */
+  --mu-dur-4: 450ms;          /* the step's one dominant action */
+  --mu-ease: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Light: one key from the upper left. Shadows are short, hard-edged and ink-tinted. */
+  --mu-shadow-ink: rgb(29 26 38 / 0.22);
+  --mu-shadow-ink-soft: rgb(29 26 38 / 0.1);
+  --mu-shadow-sheet: 1px 1px 0 var(--mu-shadow-ink), 5px 7px 0 -2px var(--mu-shadow-ink-soft);
+  --mu-shadow-lift: 2px 3px 0 var(--mu-shadow-ink), 10px 14px 0 -4px var(--mu-shadow-ink-soft);
+  --mu-shadow-press: inset 1px 1px 0 var(--mu-shadow-ink);
+  --mu-vignette: rgb(29 26 38 / 0.16);  /* falloff at the far corners of the frame */
+  --mu-key: rgb(255 250 235 / 0.5);     /* the pool of the key light */
+  --mu-grain-opacity: 0.4;
+
+  /* Focus */
+  --mu-focus: var(--mu-d);
+  --mu-focus-width: 2px;
+  --mu-focus-offset: 2px;
+
+  /* Room proportions at 1440 x 900 */
+  --mu-stage-share: 64%;
+  --mu-rail-share: 24%;
+  --mu-margin-share: 12%;
+  --mu-margin-open-ratio: 3;  /* unfolded, the margin is this many times its folded width, laid over the rail */
+  --mu-head-height: 2.75rem;
+  --mu-transport-height: 3.25rem;
+  --mu-transport-plain: var(--mu-transport-height); /* the plate's own row, resolved here: a room that grows its row for the scene's dock keeps it (css/stage.css) */
+
+  /* Layers */
+  --mu-z-stage: 0;
+  --mu-z-rail: 1;
+  --mu-z-margin: 5;
+  --mu-z-transport: 6;
+  --mu-z-dialog: 20;
+  --mu-z-notice: 30;
+}
+
+/* Night study: the same sheet under a lamp. Roles are unchanged; pigments are lifted to stay legible. */
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --mu-paper: #1b1822;
+  --mu-paper-lit: #25222b;
+  --mu-paper-2: #17141d;
+  --mu-paper-3: #131118;
+  --mu-paper-4: #0e0c12;
+  --mu-ink: #ece2cd;
+  --mu-ink-2: #c2baab;
+  --mu-ink-3: #ada59a;
+  --mu-ink-4: #847d78;
+  --mu-rule: #5a5555;
+  --mu-rule-soft: #413c41;
+  --mu-a: #c4614a;
+  --mu-a-ink: #d48d77;
+  --mu-a-wash: #3d2325;
+  --mu-a-wash-2: #592b27;
+  --mu-b: #4b8c8c;
+  --mu-b-ink: #7fa9a3;
+  --mu-b-wash: #1f2b34;
+  --mu-b-wash-2: #233b42;
+  --mu-c: #d0a444;
+  --mu-c-ink: #d6b062;
+  --mu-c-wash: #413525;
+  --mu-c-wash-2: #614c27;
+  --mu-d: #7480b3;
+  --mu-d-ink: #9aa1c4;
+  --mu-d-wash: #262739;
+  --mu-d-wash-2: #2f324c;
+  --mu-e: #8a9852;
+  --mu-e-ink: #a3ab78;
+  --mu-e-wash: #2d2e27;
+  --mu-e-wash-2: #3b3f2c;
+  --mu-accent: #e2573c;
+  --mu-accent-ink: #e88570;
+  --mu-accent-wash: #432124;
+  --mu-accent-wash-2: #642926;
+  --mu-shadow-ink: rgb(0 0 0 / 0.55);
+  --mu-shadow-ink-soft: rgb(0 0 0 / 0.3);
+  --mu-vignette: rgb(0 0 0 / 0.42);
+  --mu-key: rgb(236 196 128 / 0.07);
+  --mu-grain-opacity: 0.28;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) {
+    color-scheme: dark;
+    --mu-paper: #1b1822;
+    --mu-paper-lit: #25222b;
+    --mu-paper-2: #17141d;
+    --mu-paper-3: #131118;
+    --mu-paper-4: #0e0c12;
+    --mu-ink: #ece2cd;
+    --mu-ink-2: #c2baab;
+    --mu-ink-3: #ada59a;
+    --mu-ink-4: #847d78;
+    --mu-rule: #5a5555;
+    --mu-rule-soft: #413c41;
+    --mu-a: #c4614a;
+    --mu-a-ink: #d48d77;
+    --mu-a-wash: #3d2325;
+    --mu-a-wash-2: #592b27;
+    --mu-b: #4b8c8c;
+    --mu-b-ink: #7fa9a3;
+    --mu-b-wash: #1f2b34;
+    --mu-b-wash-2: #233b42;
+    --mu-c: #d0a444;
+    --mu-c-ink: #d6b062;
+    --mu-c-wash: #413525;
+    --mu-c-wash-2: #614c27;
+    --mu-d: #7480b3;
+    --mu-d-ink: #9aa1c4;
+    --mu-d-wash: #262739;
+    --mu-d-wash-2: #2f324c;
+    --mu-e: #8a9852;
+    --mu-e-ink: #a3ab78;
+    --mu-e-wash: #2d2e27;
+    --mu-e-wash-2: #3b3f2c;
+    --mu-accent: #e2573c;
+    --mu-accent-ink: #e88570;
+    --mu-accent-wash: #432124;
+    --mu-accent-wash-2: #642926;
+    --mu-shadow-ink: rgb(0 0 0 / 0.55);
+    --mu-shadow-ink-soft: rgb(0 0 0 / 0.3);
+    --mu-vignette: rgb(0 0 0 / 0.42);
+    --mu-key: rgb(236 196 128 / 0.07);
+    --mu-grain-opacity: 0.28;
+  }
+}
+
+/* Reduced motion: state changes are instant, and anything that reads these tokens gets zero. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) {
+    --mu-dur-1: 0ms;
+    --mu-dur-2: 0ms;
+    --mu-dur-3: 0ms;
+    --mu-dur-4: 0ms;
+  }
+}
+
+:root[data-motion="reduced"] {
+  --mu-dur-1: 0ms;
+  --mu-dur-2: 0ms;
+  --mu-dur-3: 0ms;
+  --mu-dur-4: 0ms;
+}
+
+/*
+ * Lesson shell (docs/rebuild/01-PLAN.md 3.9, docs/research/29): type, spacing and motion only.
+ * Colours stay the ones above. Titles use Plex Sans too: the Condensed cut has no basic Cyrillic, and a
+ * title must be set in the same face in English and in Russian.
+ */
+:root {
+  --mu-font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mu-font-ui-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mu-ui-label: 0.8125rem;                                    /* 13px: chips, eyebrow */
+  --mu-ui-small: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem); /* readouts, strip */
+  --mu-ui-body: clamp(1rem, 0.94rem + 0.28vw, 1.1875rem);      /* card body, 16 to 19px */
+  --mu-ui-title: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);   /* step title, 22 to 30px */
+  --mu-ui-leading-body: 1.45;
+  --mu-ui-leading-title: 1.2;   /* tighter leading lets descenders spill out of the title's box */
+  --mu-ui-tracking-label: 0.04em;
+
+  --mu-ui-s1: 4px;
+  --mu-ui-s2: 8px;
+  --mu-ui-s3: 12px;
+  --mu-ui-s4: 16px;
+  --mu-ui-s5: 20px;
+  --mu-ui-s6: 24px;
+  --mu-ui-s7: 32px;
+  --mu-ui-s8: 48px;
+  --mu-ui-s9: 64px;
+  --mu-ui-tap: 44px;          /* smallest target */
+  --mu-ui-top: 56px;          /* top bar */
+  --mu-ui-strip: 104px;       /* bottom strip */
+  --mu-ui-card: 376px;        /* caption card */
+  --mu-ui-drawer: 420px;
+  --mu-ui-next: 72px;         /* primary action */
+  --mu-ui-radius-sm: 6px;
+  --mu-ui-radius-md: 10px;
+  --mu-ui-radius-lg: 16px;
+
+  --mu-ui-d1: 120ms;          /* state feedback */
+  --mu-ui-d2: 200ms;          /* chip, toggle */
+  --mu-ui-d3: 320ms;          /* card swap, drawer */
+  --mu-ui-d4: 480ms;          /* beat transition on the stage */
+  --mu-ui-rise: 8px;          /* card swap travel; zero under reduced motion */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) { --mu-ui-d1: 0ms; --mu-ui-d2: 0ms; --mu-ui-d3: 120ms; --mu-ui-d4: 0ms; --mu-ui-rise: 0px; }
+}
+:root[data-motion="reduced"] { --mu-ui-d1: 0ms; --mu-ui-d2: 0ms; --mu-ui-d3: 120ms; --mu-ui-d4: 0ms; --mu-ui-rise: 0px; }
+
+/*
+ * Cinema (docs/rebuild/cinema/00-DESIGN.md): the GEB episodes play on a night stage. Elemental roles: sand, ember
+ * (fire), light, thread, shadow. Read from script with getComputedStyle (the particle shader takes these hex values).
+ */
+:root {
+  --mu-cine-night: #06070c;      /* the stage behind everything */
+  --mu-cine-haze: #121525;       /* depth fog, far away */
+  --mu-cine-sand: #e9c58f;       /* grains at rest: the material of strings */
+  --mu-cine-ember: #ff7438;      /* fire: what is counted, what burns */
+  --mu-cine-light: #bfe3ff;      /* light: what is proved, what is reached */
+  --mu-cine-thread: #7fe0cf;     /* threads: moves, derivations, links */
+  --mu-cine-gold: #ffd36b;       /* the axiom, the start of everything */
+  --mu-cine-shadow: #4a3c63;     /* shadow: what is never reached */
+  --mu-cine-text: #f2eee6;       /* captions on the night stage, 17:1 */
+  --mu-cine-dim: #9c98a8;        /* secondary words, 7:1 */
+  --mu-cine-panel: #0e1020;      /* the player's bar and panels */
+}
+
+/*
+ * Cinema materials (js/core/cinema/materials.js mirrors these; tests/cinema-materials.test.mjs keeps them equal): what a
+ * grain is made of. Metaphors are cast in these materials (js/cinema/palettes.js), so the stuff acts the idea out.
+ */
+:root {
+  --mu-cine-mat-sand: #e9c58f;
+  --mu-cine-mat-ash: #9d958c;
+  --mu-cine-mat-salt: #f3efe6;
+  --mu-cine-mat-pollen: #f2d36b;
+  --mu-cine-mat-stone: #a69f95;
+  --mu-cine-mat-iron: #93a0ad;
+  --mu-cine-mat-brass: #d8a95c;
+  --mu-cine-mat-gold: #ffd36b;
+  --mu-cine-mat-rust: #b8592e;
+  --mu-cine-mat-glass: #cdeef6;
+  --mu-cine-mat-ice: #e2f5ff;
+  --mu-cine-mat-chalk: #ece6da;
+  --mu-cine-mat-water: #62bcdc;
+  --mu-cine-mat-ink: #7f8ff0;
+  --mu-cine-mat-mercury: #cbd5de;
+  --mu-cine-mat-honey: #f0a530;
+  --mu-cine-mat-smoke: #80838f;
+  --mu-cine-mat-snow: #f2f6ff;
+  --mu-cine-mat-fire: #ff7438;
+  --mu-cine-mat-ember: #ff9a4a;
+  --mu-cine-mat-light: #bfe3ff;
+  --mu-cine-mat-starlight: #fff1d0;
+  --mu-cine-mat-shadow: #4a3c63;
+  --mu-cine-mat-thread: #7fe0cf;
+  --mu-cine-mat-root: #9a7650;
+  --mu-cine-mat-leaf: #86b86f;
+  --mu-cine-mat-wax: #f0deb5;
+}

@@ -1,0 +1,654 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u12",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Propositional logic; Wikipedia: Modus ponens",
+  "hash": "c93b501646eaecd6",
+  "unit": "Gödel, Escher, Bach course, lesson 12: the propositional calculus. Pages: 1 Propositional logic (revision 1386418672), 2 Modus ponens (revision 1384244741)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Propositional_logic&oldid=1386418672",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u12.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Propositional logic\" (revision 1386418672) and \"Modus ponens\" (revision 1384244741), CC BY-SA 4.0; the proof of A→A is the first article's example. The dialogues, the plates, every truth table and every check are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Propositional logic» (правка 1386418672) и «Modus ponens» (правка 1384244741), лицензия CC BY-SA 4.0; доказательство A→A — пример из первой статьи. Диалоги, рисунки, таблицы истинности и все проверки сделаны уроком (js/core/geb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "\"If it rains, I take my umbrella.\" Is that sentence true?",
+       "ru": "«Если идёт дождь, я беру зонт». Это предложение истинно?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "It depends on the weather and on you. Try every case, one row each.",
+       "ru": "Это зависит от погоды и от тебя. Перебери все случаи, по строке на каждый."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Two parts, each true or false: four rows. And with three parts?",
+       "ru": "Две части, каждая истинна или ложна: четыре строки. А если частей три?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Eight. And some sentences come out true in every row, whatever the weather.",
+       "ru": "Восемь. А некоторые предложения истинны в каждой строке, какая бы ни была погода."
+      }
+     }
+    ]
+   },
+   {
+    "id": "rule",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Must I draw a whole table every time I want to know something?",
+       "ru": "Неужели каждый раз рисовать целую таблицу?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "No. Start from a few sentences that are true in every row, and use one rule.",
+       "ru": "Нет. Начни с нескольких предложений, истинных в каждой строке, и пользуйся одним правилом."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Which rule could be trusted that far?",
+       "ru": "Какому правилу можно так доверять?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "From p and from \"p implies q\", write q. Truth goes in, and only truth comes out.",
+       "ru": "Из p и из «p влечёт q» пиши q. Истина входит, и выходит только истина."
+      }
+     }
+    ]
+   },
+   {
+    "id": "imp",
+    "kind": "truth-table",
+    "label": {
+     "en": "The truth table of p → q",
+     "ru": "Таблица истинности p → q"
+    },
+    "formula": "p → q"
+   },
+   {
+    "id": "three",
+    "kind": "truth-table",
+    "label": {
+     "en": "Smaller parts first",
+     "ru": "Сначала части поменьше"
+    },
+    "formula": "(p → q) ∧ (q ∨ r)"
+   },
+   {
+    "id": "mp",
+    "kind": "truth-table",
+    "label": {
+     "en": "Modus ponens as one formula",
+     "ru": "Правило отделения одной формулой"
+    },
+    "formula": "(p ∧ (p → q)) → q"
+   },
+   {
+    "id": "kinds",
+    "kind": "truth-table",
+    "label": {
+     "en": "Four formulas, their last columns",
+     "ru": "Четыре формулы, их последние столбцы"
+    },
+    "formulas": [
+     "(p → q) → p",
+     "p → (q → p)",
+     "p ∧ ¬p",
+     "(p ∨ q) → p"
+    ]
+   },
+   {
+    "id": "proof",
+    "kind": "truth-table",
+    "label": {
+     "en": "The source's proof of A → A",
+     "ru": "Доказательство A → A из источника"
+    },
+    "derivation": {
+     "axioms": {
+      "A1": "p→(q→p)",
+      "A2": "(p→(q→r))→((p→q)→(p→r))",
+      "A3": "(¬p→¬q)→(q→p)"
+     },
+     "lines": [
+      {
+       "f": "A→((B→A)→A)",
+       "by": "A1"
+      },
+      {
+       "f": "(A→((B→A)→A))→((A→(B→A))→(A→A))",
+       "by": "A2"
+      },
+      {
+       "f": "(A→(B→A))→(A→A)",
+       "by": "mp",
+       "from": [
+        1,
+        2
+       ]
+      },
+      {
+       "f": "A→(B→A)",
+       "by": "A1"
+      },
+      {
+       "f": "A→A",
+       "by": "mp",
+       "from": [
+        4,
+        3
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.compound",
+    "type": "claim",
+    "name": "compound propositions are built with connectives",
+    "provenance": "SOURCE",
+    "quote": "Compound propositions are formed by connecting propositions by logical connectives representing the truth functions of conjunction, disjunction, implication, biconditional, and negation.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.interp",
+    "type": "claim",
+    "name": "interpretations are given by truth tables",
+    "provenance": "SOURCE",
+    "quote": "An interpretation of a formal language for classical logic is often expressed in terms of truth tables.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.table",
+    "type": "claim",
+    "name": "a truth table settles a formula in every scenario",
+    "provenance": "SOURCE",
+    "quote": "A truth table is a semantic proof method used to determine the truth value of a propositional logic expression in every possible scenario.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.exhaust",
+    "type": "claim",
+    "name": "listing the atoms' values shows the kind of a formula",
+    "provenance": "SOURCE",
+    "quote": "By exhaustively listing the truth values of its constituent atoms, a truth table can show whether a proposition is true, false, tautological, or contradictory.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.taut",
+    "type": "claim",
+    "name": "a tautology is true under every interpretation",
+    "provenance": "SOURCE",
+    "quote": "Valid formula (tautology): A sentence φ of ℒ is logically valid (⊨φ), or a tautology, if it is true under every interpretation, or true in every case.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.lines",
+    "type": "claim",
+    "name": "valid exactly when every line comes out true",
+    "provenance": "SOURCE",
+    "quote": "If, and only if, all the lines of a truth table come out true, the formula is semantically valid (true in every interpretation).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.axiomatic",
+    "type": "claim",
+    "name": "proofs from tautologies by modus ponens and substitution",
+    "provenance": "SOURCE",
+    "quote": "It is possible to perform proofs axiomatically, which means that certain tautologies are taken as self-evident and various others are deduced from them using modus ponens as an inference rule, as well as a rule of substitution, which permits replacing any well-formed formula with any substitution-instance of it.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.example",
+    "type": "claim",
+    "name": "the source proves A→A in P2",
+    "provenance": "SOURCE",
+    "quote": "As an example, a proof of A→A in P2 is given below.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.frege",
+    "type": "claim",
+    "name": "axioms with modus ponens give a complete, consistent calculus",
+    "provenance": "SOURCE",
+    "quote": "These were used by Frege together with modus ponens and a rule of substitution (which was used but never precisely stated) to yield a complete and consistent axiomatization of classical truth-functional propositional logic.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.mp",
+    "type": "claim",
+    "name": "if p → q and p are true, q is true",
+    "provenance": "SOURCE",
+    "quote": "By the assumptions of modus ponens, p → q and p are true, and by the definition of implication, it can be deduced that q must also be true.",
+    "anchor": {
+     "page": 2
+    }
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "k7"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m6"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "k1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.compound",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.interp",
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "imp",
+     "step": 2
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q1",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.table",
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "three",
+     "step": 2
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.table",
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "three",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "three",
+     "ask": {
+      "what": "true-rows"
+     }
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q1",
+    "kind": "whole",
+    "type": "evidence",
+    "claim": "c.taut",
+    "also": [
+     "c.lines"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "mp",
+     "step": 4
+    }
+   },
+   {
+    "id": "k6",
+    "question": "q1",
+    "kind": "transfer",
+    "type": "condition",
+    "claim": "c.exhaust",
+    "needs": [
+     "k5"
+    ],
+    "shows": {
+     "plate": "kinds",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "kinds",
+     "ask": {
+      "what": "tautology"
+     },
+     "options": [
+      "f1",
+      "f2",
+      "f3",
+      "f4"
+     ],
+     "choices": [
+      "f1",
+      "f2",
+      "f3",
+      "f4"
+     ],
+     "values": {
+      "f1": "(p → q) → p",
+      "f2": "p → (q → p)",
+      "f3": "p ∧ ¬p",
+      "f4": "(p ∨ q) → p"
+     },
+     "labels": {
+      "f1": {
+       "en": "(p → q) → p",
+       "ru": "формула (p → q) → p"
+      },
+      "f2": {
+       "en": "p → (q → p)",
+       "ru": "формула p → (q → p)"
+      },
+      "f3": {
+       "en": "p ∧ ¬p",
+       "ru": "формула p ∧ ¬p"
+      },
+      "f4": {
+       "en": "(p ∨ q) → p",
+       "ru": "формула (p ∨ q) → p"
+      }
+     }
+    }
+   },
+   {
+    "id": "k7",
+    "question": "q1",
+    "kind": "recap",
+    "type": "principle",
+    "claim": "c.exhaust",
+    "needs": [
+     "k6"
+    ],
+    "shows": {
+     "plate": "kinds",
+     "step": 2
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.mp",
+    "needs": [],
+    "shows": {
+     "plate": "rule"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "whole",
+    "type": "mechanism",
+    "claim": "c.mp",
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "mp",
+     "step": 2
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "part",
+    "type": "concept",
+    "claim": "c.axiomatic",
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "proof",
+     "step": 0
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "whole",
+    "type": "evidence",
+    "claim": "c.example",
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "proof",
+     "step": 5
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.example",
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "proof",
+     "step": 5
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "proof",
+     "ask": {
+      "what": "derivation"
+     },
+     "items": [
+      "l1",
+      "l3",
+      "l5"
+     ],
+     "values": {
+      "l1": "A→((B→A)→A)",
+      "l3": "(A→(B→A))→(A→A)",
+      "l5": "A→A"
+     },
+     "labels": {
+      "l1": {
+       "en": "A→((B→A)→A)",
+       "ru": "строка A→((B→A)→A)"
+      },
+      "l3": {
+       "en": "(A→(B→A))→(A→A)",
+       "ru": "строка (A→(B→A))→(A→A)"
+      },
+      "l5": {
+       "en": "A→A",
+       "ru": "строка A→A"
+      }
+     }
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "recap",
+    "type": "principle",
+    "claim": "c.frege",
+    "also": [
+     "c.lines"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "proof",
+     "step": 6
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "The propositional calculus",
+   "q1.label": "Truth tables",
+   "q1.hook": "Is the sentence always true?",
+   "q1.hookBody": "Join sentences with and, or, not and implies. A truth table computes the result in every case, and shows which formulas can never be false.",
+   "q2.label": "Proof by a rule",
+   "q2.hook": "Can one rule replace tables?",
+   "q2.hookBody": "Take a few tautologies as axioms and derive new lines by modus ponens. Every line derived this way is again true in every row.",
+   "k1.title": "Is the sentence true?",
+   "k1.body": "Sentences join with and, or, not and implies. Whether the joined sentence is true depends on its parts, case by case.",
+   "k2.title": "One row per case",
+   "k2.body": "Two atoms give four cases. The table shows p → q false in a single row: where p is true and q is false.",
+   "k3.title": "Smaller parts first",
+   "k3.body": "Three atoms give eight rows. Work out p → q and q ∨ r in every row first; the whole formula comes last.",
+   "k4.title": "Count the true rows",
+   "k4.body": "The formula is a conjunction: true only where both of its parts are true. In how many of the eight rows is it true?",
+   "k4.ask": "Rows where the whole formula is true",
+   "k5.title": "True in every row",
+   "k5.body": "A tautology is true under every interpretation. Modus ponens written as a single formula is one: all four of its rows come out true.",
+   "k6.title": "Find the tautology",
+   "k6.body": "Each formula's last column is shown, row by row. Which formula is true in every row?",
+   "k7.title": "Three kinds of formula",
+   "k7.body": "Listing every case settles each formula: true in every row, false in every row, or true in some rows only.",
+   "m1.title": "A rule that keeps truth",
+   "m1.body": "Ground offers a shortcut: start from tautologies and apply one rule. If p and p → q are both true, then q is true too.",
+   "m2.title": "Where both premises hold",
+   "m2.body": "Only the first row has p and p → q both true, and there q is true as well. The rule never leads from truth to falsehood.",
+   "m3.title": "Axioms taken as given",
+   "m3.body": "Some tautologies are taken as axioms, written as schemas: any formulas may stand for p, q and r. New lines then come by modus ponens.",
+   "m4.title": "Proving A → A",
+   "m4.body": "Each line is an axiom with formulas put in, or follows from two earlier lines by modus ponens. Five lines prove A → A.",
+   "m5.title": "Order three lines",
+   "m5.body": "Three lines of the proof, shuffled. Each one rests on the one before it: put them in the order the proof can write them.",
+   "m6.title": "Derived means always true",
+   "m6.body": "Every line of the proof is true in every row: the rule only passes tautologies on. Frege's axioms with this rule give a complete, consistent calculus."
+  },
+  "ru": {
+   "title": "Исчисление высказываний",
+   "q1.label": "Таблицы истинности",
+   "q1.hook": "Истинно ли предложение всегда?",
+   "q1.hookBody": "Соединяйте предложения связками «и», «или», «не», «влечёт». Таблица истинности вычисляет результат в каждом случае и показывает формулы, которые никогда не ложны.",
+   "q2.label": "Доказательство по правилу",
+   "q2.hook": "Заменит ли правило таблицу?",
+   "q2.hookBody": "Возьмите несколько тавтологий как аксиомы и выводите новые строки по правилу отделения. Каждая выведенная строка снова истинна во всех строках таблицы.",
+   "k1.title": "Истинно ли предложение?",
+   "k1.body": "Предложения соединяются связками «и», «или», «не», «влечёт». Истинность целого зависит от частей, случай за случаем.",
+   "k2.title": "Строка на каждый случай",
+   "k2.body": "Две буквы дают четыре случая. Таблица показывает, что p → q ложна лишь в одной строке: где p истинна, а q ложна.",
+   "k3.title": "Сначала части поменьше",
+   "k3.body": "Три буквы дают восемь строк. Сначала вычислите p → q и q ∨ r в каждой строке, а всю формулу — в конце.",
+   "k4.title": "Сосчитайте истинные строки",
+   "k4.body": "Формула — конъюнкция: она истинна только там, где истинны обе части. В скольких из восьми строк она истинна?",
+   "k4.ask": "Строки, где истинна вся формула",
+   "k5.title": "Истинна в каждой строке",
+   "k5.body": "Тавтология истинна при любой интерпретации. Правило отделения, записанное одной формулой, — тавтология: все четыре её строки истинны.",
+   "k6.title": "Найдите тавтологию",
+   "k6.body": "Для каждой формулы показан её последний столбец, строка за строкой. Какая формула истинна в каждой строке?",
+   "k7.title": "Три рода формул",
+   "k7.body": "Перебор всех случаев решает судьбу формулы: истинна во всех строках, ложна во всех или истинна лишь в некоторых.",
+   "m1.title": "Правило, хранящее истину",
+   "m1.body": "Фон предлагает короткий путь: начать с тавтологий и применять одно правило. Если p и p → q истинны, то истинна и q.",
+   "m2.title": "Где верны обе посылки",
+   "m2.body": "Лишь в первой строке истинны и p, и p → q, и там истинна и q. Правило никогда не ведёт от истины ко лжи.",
+   "m3.title": "Аксиомы как данность",
+   "m3.body": "Некоторые тавтологии берут за аксиомы и пишут как схемы: вместо p, q и r можно ставить любые формулы. Новые строки дают правило отделения.",
+   "m4.title": "Доказательство A → A",
+   "m4.body": "Каждая строка — аксиома с подставленными формулами или следует из двух прежних строк по правилу отделения. Пять строк доказывают A → A.",
+   "m5.title": "Расставьте три строки",
+   "m5.body": "Три строки доказательства вперемешку. Каждая опирается на предыдущую: расставьте их в том порядке, в каком их может записать доказательство.",
+   "m6.title": "Выведено — значит истинно всегда",
+   "m6.body": "Каждая строка доказательства истинна во всех строках таблицы: правило передаёт только тавтологии. Аксиомы Фреге с этим правилом дают полное и непротиворечивое исчисление."
+  }
+ }
+}

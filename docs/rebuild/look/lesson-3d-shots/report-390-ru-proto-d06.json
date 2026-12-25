@@ -1,0 +1,99 @@
+{
+  "course": "proto-d06",
+  "size": "390",
+  "lang": "ru",
+  "nodes": [
+    "n1",
+    "n6",
+    "n7"
+  ],
+  "views": [
+    {
+      "theme": "day",
+      "node": "n1",
+      "lang": "ru",
+      "error": null,
+      "tags": [
+        "Rh(I)",
+        "P1 DIPAMP",
+        "P2 DIPAMP",
+        "C=C енамида (η²)",
+        "амидный кислород O3"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "coord"
+    },
+    {
+      "theme": "day",
+      "node": "n6",
+      "inPlace": false,
+      "lang": "ru",
+      "error": null,
+      "tags": [
+        "C1 (α): si-грань к Rh",
+        "C2 (β): re-грань к Rh",
+        "H₂ присоединяется от Rh к этой грани: (R) у C1. Основной или минорный диастереомер — в файле не указано",
+        "1",
+        "2",
+        "3"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "face"
+    },
+    {
+      "theme": "day",
+      "node": "n7",
+      "inPlace": true,
+      "lang": "ru",
+      "error": null,
+      "tags": [
+        "(R,R)-DIPAMP",
+        "MAC, енамидный субстрат"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "whole"
+    },
+    {
+      "theme": "night",
+      "node": "n1",
+      "lang": "ru",
+      "error": null,
+      "tags": [
+        "Rh(I)",
+        "P1 DIPAMP",
+        "P2 DIPAMP",
+        "C=C енамида (η²)",
+        "амидный кислород O3"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "coord"
+    }
+  ],
+  "kept": {
+    "node": "n2",
+    "frames": 0,
+    "open": null
+  },
+  "closed": {
+    "frames": 0,
+    "focus": true,
+    "open": null
+  },
+  "failures": [],
+  "frames": [
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-390-ru-day-n1-tool.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-390-ru-day-n1-open.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-390-ru-day-n2-closed.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-390-ru-day-n6-open.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-390-ru-day-n7-moved.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-390-ru-night-n1-open.png"
+  ]
+}

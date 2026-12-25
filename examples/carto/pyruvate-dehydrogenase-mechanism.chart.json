@@ -1,0 +1,70 @@
+{
+  "id": "pyruvate-dehydrogenase-mechanism",
+  "kind": "statechart",
+  "title": "How pyruvate dehydrogenase makes acetyl-CoA",
+  "epistemic": {
+    "represents": "One pyruvate molecule on the pyruvate dehydrogenase complex, from the moment E1 holds it to the moment the complex hands over NADH",
+    "question": "What states does one pyruvate pass through inside the pyruvate dehydrogenase complex, and what does each step hand on?",
+    "assumptions": [
+      "The complex is the 6 MDa assembly of E1, E2 and E3, with thiamine pyrophosphate, lipoamide and FAD as its prosthetic groups",
+      "The swinging lipoamide arm is shared: it carries the two-carbon unit from E1 to E2 and then to E3"
+    ],
+    "simplifications": [
+      "One pyruvate at a time; the complex is not charted as a crowd of substrates",
+      "The structure of the complex is described in the notes, not modelled as states",
+      "The reverse reactions and the side reactions of the complex are left out"
+    ],
+    "behaviour": "deterministic",
+    "establishes": [
+      "The order of the six steps of the complex",
+      "That the carbon dioxide leaves in the first step, on thiamine pyrophosphate",
+      "That the acetyl group is carried on the lipoamide arm between the three enzymes",
+      "That one pyruvate gives one NADH and one carbon dioxide"
+    ],
+    "cannot": [
+      "Say how the complex is regulated; that is a separate chart",
+      "Say what the NADH is used for afterwards",
+      "Say how fast the complex turns over"
+    ],
+    "check": {
+      "kind": "check",
+      "prompt": "The complex has just released acetyl-CoA from E2. What has happened to the two hydrogen atoms of the pyruvate so far?",
+      "options": [
+        { "text": "They are already on NADH", "why": "No: NADH appears at the very last step, after FAD has taken the hydrogen atoms at E3." },
+        { "text": "They are still on the lipoamide arm", "why": "Yes: the arm is still reduced; it is oxidised at E3 and only then does FADH2 reduce NAD+." }
+      ],
+      "answer": 1
+    }
+  },
+  "nodes": [
+    { "id": "pyruvate", "label": "Pyruvate held by E1 with thiamine pyrophosphate", "kind": "initial" },
+    { "id": "hydroxyethyl", "label": "Hydroxyethyl-TPP: the carbon dioxide has gone", "kind": "state" },
+    { "id": "lipoamide", "label": "The lipoamide arm swings into E1", "kind": "state" },
+    { "id": "acetyl_lipoamide", "label": "Acetyl-lipoamide: two carbons on the arm", "kind": "state" },
+    { "id": "acetyl_coa", "label": "Acetyl-CoA made in E2 and released", "kind": "state" },
+    { "id": "fadh2", "label": "FADH2 on E3; the arm retracts", "kind": "state" },
+    { "id": "nadh", "label": "NADH made; FAD restored in E3", "kind": "terminal" }
+  ],
+  "vars": {
+    "co2": { "type": "int", "min": 0, "max": 1, "init": 0, "unit": "CO2", "source": "illustrative" },
+    "fadh2": { "type": "int", "min": 0, "max": 1, "init": 0, "unit": "FADH2", "source": "illustrative" },
+    "nadh": { "type": "int", "min": 0, "max": 1, "init": 0, "unit": "NADH", "source": "illustrative" }
+  },
+  "edges": [
+    { "id": "decarboxylate", "from": "pyruvate", "to": "hydroxyethyl", "label": "pyruvate loses its carbon dioxide in E1", "effect": { "co2": "1" } },
+    { "id": "swing_in", "from": "hydroxyethyl", "to": "lipoamide", "label": "the lipoamide arm swings into E1" },
+    { "id": "acetylate", "from": "lipoamide", "to": "acetyl_lipoamide", "label": "the two-carbon unit moves onto the arm" },
+    { "id": "release", "from": "acetyl_lipoamide", "to": "acetyl_coa", "label": "E2 makes the thioester; acetyl-CoA leaves" },
+    { "id": "oxidise_arm", "from": "acetyl_coa", "to": "fadh2", "label": "E3 passes two hydrogen atoms to FAD", "effect": { "fadh2": "1" } },
+    { "id": "reduce_nad", "from": "fadh2", "to": "nadh", "label": "FADH2 reduces NAD+; FAD is restored", "effect": { "nadh": "1" } }
+  ],
+  "props": [
+    { "id": "one-nadh-per-pyruvate", "kind": "invariant", "expr": "state != 'nadh' || nadh == 1", "expect": "holds", "text": "The complex hands over exactly one NADH for one pyruvate" },
+    { "id": "fadh2-before-nadh", "kind": "never", "expr": "state == 'nadh' && fadh2 == 0", "expect": "holds", "text": "FADH2 is made before NADH is" },
+    { "id": "co2-leaves-first", "kind": "invariant", "expr": "state == 'pyruvate' || co2 == 1", "expect": "holds", "text": "The carbon dioxide leaves with the first step, on thiamine pyrophosphate" },
+    { "id": "acetyl-coa-before-fad", "kind": "invariant", "expr": "state != 'acetyl_coa' || fadh2 == 0", "expect": "holds", "text": "Acetyl-CoA is released before the FAD step" },
+    { "id": "the-last-step", "kind": "reach", "state": "nadh", "expect": "holds", "text": "One pyruvate can be burned all the way to NADH" },
+    { "id": "one-in-one-out", "kind": "reach", "expr": "state == 'nadh' && nadh == 1 && fadh2 == 1 && co2 == 1", "expect": "holds", "text": "One pyruvate in: one NADH, one FADH2 and one carbon dioxide out" },
+    { "id": "carbon-is-lost", "kind": "never", "expr": "co2 == 1", "expect": "violated", "text": "Pyruvate does not keep its whole carbon skeleton: the carboxyl carbon leaves as carbon dioxide in the first step" }
+  ]
+}

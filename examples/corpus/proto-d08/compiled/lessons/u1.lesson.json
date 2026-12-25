@@ -1,0 +1,1220 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d08",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "d2638cb01433f977",
+    "unit": "Foundational Statistical Principles in Medical Research: Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value (Medicina 2021, 57, 503), sections 2, 4 and 5 and Tables 2 and 3, pages 2-6",
+    "url": "https://mdpi-res.com/d_attachment/medicina/medicina-57-00503/article_deploy/medicina-57-00503.pdf",
+    "licence": "Copyright: © 2021 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/).",
+    "publisher": "MDPI, Basel, Switzerland",
+    "path": "examples/protos/d08/original.pdf"
+  },
+  "attribution": {
+    "en": "T. F. Monaghan, S. N. Rahman, C. W. Agudelo, A. J. Wein, J. M. Lazar, K. Everaert and R. R. Dmochowski, Foundational Statistical Principles in Medical Research: Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value, Medicina 2021, 57, 503, Tables 2 and 3 and sections 2, 4 and 5. © 2021 by the authors, licensee MDPI, Basel, Switzerland; open access under the Creative Commons Attribution (CC BY 4.0) licence. Adapted into a lesson: the counts, rates and predictive values are the article's, each recomputed here from its counts; the trees drawn from its tables are the lesson's. An educational example of prevalence, not medical advice.",
+    "ru": "T. F. Monaghan, S. N. Rahman, C. W. Agudelo, A. J. Wein, J. M. Lazar, K. Everaert и R. R. Dmochowski, Foundational Statistical Principles in Medical Research: Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value, Medicina 2021, 57, 503, таблицы 2 и 3 и разделы 2, 4 и 5. © 2021 авторы, лицензиат MDPI, Базель, Швейцария; открытый доступ по лицензии Creative Commons Attribution (CC BY 4.0). Адаптировано в урок: численности, доли и прогностические ценности — из статьи, каждая пересчитана здесь по её численностям; деревья по её таблицам — урока. Учебный пример о распространённости, а не медицинский совет."
+  },
+  "pattern": {
+    "id": "A9"
+  },
+  "model": {
+    "format": "mu-part/1",
+    "criteria": [
+      {
+        "id": "k.bx",
+        "label": {
+          "en": "biopsy",
+          "ru": "биопсия"
+        },
+        "claims": [
+          "c.biopsy"
+        ],
+        "values": [
+          {
+            "id": "pres",
+            "label": {
+              "en": "significant cancer",
+              "ru": "значимый рак"
+            }
+          },
+          {
+            "id": "abs",
+            "label": {
+              "en": "no significant cancer",
+              "ru": "значимого рака нет"
+            }
+          }
+        ]
+      },
+      {
+        "id": "k.psad",
+        "label": {
+          "en": "PSA density",
+          "ru": "плотность ПСА"
+        },
+        "claims": [
+          "c.cutoff"
+        ],
+        "values": [
+          {
+            "id": "pos",
+            "label": {
+              "en": "test +",
+              "ru": "тест +"
+            }
+          },
+          {
+            "id": "neg",
+            "label": {
+              "en": "test −",
+              "ru": "тест −"
+            }
+          }
+        ]
+      }
+    ],
+    "trees": [
+      {
+        "id": "t.23",
+        "label": {
+          "en": "The study: 2162 men",
+          "ru": "Исследование: 2162 мужчины"
+        },
+        "root": "all",
+        "nodes": [
+          {
+            "id": "all",
+            "label": {
+              "en": "all men",
+              "ru": "все мужчины"
+            },
+            "count": {
+              "value": 2162,
+              "basis": "stated",
+              "claims": [
+                "c.cohort"
+              ]
+            },
+            "split": "k.bx"
+          },
+          {
+            "id": "pres",
+            "parent": "all",
+            "value": "pres",
+            "count": {
+              "value": 499,
+              "basis": "stated",
+              "claims": [
+                "c.table2"
+              ]
+            },
+            "split": "k.psad"
+          },
+          {
+            "id": "abs",
+            "parent": "all",
+            "value": "abs",
+            "count": {
+              "value": 1663,
+              "basis": "stated",
+              "claims": [
+                "c.table2"
+              ]
+            },
+            "split": "k.psad"
+          },
+          {
+            "id": "pres.pos",
+            "parent": "pres",
+            "value": "pos",
+            "count": {
+              "value": 489,
+              "basis": "stated",
+              "claims": [
+                "c.table2"
+              ]
+            }
+          },
+          {
+            "id": "pres.neg",
+            "parent": "pres",
+            "value": "neg",
+            "count": {
+              "value": 10,
+              "basis": "stated",
+              "claims": [
+                "c.table2"
+              ]
+            }
+          },
+          {
+            "id": "abs.pos",
+            "parent": "abs",
+            "value": "pos",
+            "count": {
+              "value": 1400,
+              "basis": "stated",
+              "claims": [
+                "c.table2"
+              ]
+            }
+          },
+          {
+            "id": "abs.neg",
+            "parent": "abs",
+            "value": "neg",
+            "count": {
+              "value": 263,
+              "basis": "stated",
+              "claims": [
+                "c.table2"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "t.10",
+        "label": {
+          "en": "If 10% had it: 2162 men",
+          "ru": "Если бы у 10%: 2162 мужчины"
+        },
+        "root": "all",
+        "nodes": [
+          {
+            "id": "all",
+            "label": {
+              "en": "all men",
+              "ru": "все мужчины"
+            },
+            "count": {
+              "value": 2162,
+              "basis": "stated",
+              "claims": [
+                "c.t10a"
+              ]
+            },
+            "split": "k.bx"
+          },
+          {
+            "id": "pres",
+            "parent": "all",
+            "value": "pres",
+            "count": {
+              "value": 216,
+              "basis": "stated",
+              "claims": [
+                "c.t10b"
+              ]
+            },
+            "split": "k.psad"
+          },
+          {
+            "id": "abs",
+            "parent": "all",
+            "value": "abs",
+            "count": {
+              "value": 1946,
+              "basis": "stated",
+              "claims": [
+                "c.t10b"
+              ]
+            },
+            "split": "k.psad"
+          },
+          {
+            "id": "pres.pos",
+            "parent": "pres",
+            "value": "pos",
+            "count": {
+              "value": 212,
+              "basis": "stated",
+              "claims": [
+                "c.t10a"
+              ]
+            }
+          },
+          {
+            "id": "pres.neg",
+            "parent": "pres",
+            "value": "neg",
+            "count": {
+              "value": 4,
+              "basis": "stated",
+              "claims": [
+                "c.t10b"
+              ]
+            }
+          },
+          {
+            "id": "abs.pos",
+            "parent": "abs",
+            "value": "pos",
+            "count": {
+              "value": 1635,
+              "basis": "stated",
+              "claims": [
+                "c.t10a"
+              ]
+            }
+          },
+          {
+            "id": "abs.neg",
+            "parent": "abs",
+            "value": "neg",
+            "count": {
+              "value": 311,
+              "basis": "stated",
+              "claims": [
+                "c.t10b"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "t.50",
+        "label": {
+          "en": "If 50% had it: 2162 men",
+          "ru": "Если бы у 50%: 2162 мужчины"
+        },
+        "root": "all",
+        "nodes": [
+          {
+            "id": "all",
+            "label": {
+              "en": "all men",
+              "ru": "все мужчины"
+            },
+            "count": {
+              "value": 2162,
+              "basis": "stated",
+              "claims": [
+                "c.t50a"
+              ]
+            },
+            "split": "k.bx"
+          },
+          {
+            "id": "pres",
+            "parent": "all",
+            "value": "pres",
+            "count": {
+              "value": 1081,
+              "basis": "stated",
+              "claims": [
+                "c.t50b"
+              ]
+            },
+            "split": "k.psad"
+          },
+          {
+            "id": "abs",
+            "parent": "all",
+            "value": "abs",
+            "count": {
+              "value": 1081,
+              "basis": "stated",
+              "claims": [
+                "c.t50b"
+              ]
+            },
+            "split": "k.psad"
+          },
+          {
+            "id": "pres.pos",
+            "parent": "pres",
+            "value": "pos",
+            "count": {
+              "value": 1059,
+              "basis": "stated",
+              "claims": [
+                "c.t50a"
+              ]
+            }
+          },
+          {
+            "id": "pres.neg",
+            "parent": "pres",
+            "value": "neg",
+            "count": {
+              "value": 22,
+              "basis": "stated",
+              "claims": [
+                "c.t50b"
+              ]
+            }
+          },
+          {
+            "id": "abs.pos",
+            "parent": "abs",
+            "value": "pos",
+            "count": {
+              "value": 908,
+              "basis": "stated",
+              "claims": [
+                "c.t50a"
+              ]
+            }
+          },
+          {
+            "id": "abs.neg",
+            "parent": "abs",
+            "value": "neg",
+            "count": {
+              "value": 173,
+              "basis": "stated",
+              "claims": [
+                "c.t50b"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "rates": [
+      {
+        "id": "r.prev23",
+        "tree": "t.23",
+        "num": [
+          "pres"
+        ],
+        "den": [
+          "all"
+        ],
+        "percent": 23,
+        "digits": 0,
+        "claims": [
+          "c.actual"
+        ],
+        "label": {
+          "en": "prevalence",
+          "ru": "распространённость"
+        }
+      },
+      {
+        "id": "r.sens23",
+        "tree": "t.23",
+        "num": [
+          "pres.pos"
+        ],
+        "den": [
+          "pres"
+        ],
+        "percent": 98,
+        "digits": 0,
+        "claims": [
+          "c.sens"
+        ],
+        "label": {
+          "en": "sensitivity",
+          "ru": "чувствительность"
+        }
+      },
+      {
+        "id": "r.spec23",
+        "tree": "t.23",
+        "num": [
+          "abs.neg"
+        ],
+        "den": [
+          "abs"
+        ],
+        "percent": 16,
+        "digits": 0,
+        "claims": [
+          "c.spec"
+        ],
+        "label": {
+          "en": "specificity",
+          "ru": "специфичность"
+        }
+      },
+      {
+        "id": "r.prev10",
+        "tree": "t.10",
+        "num": [
+          "pres"
+        ],
+        "den": [
+          "all"
+        ],
+        "percent": 10,
+        "digits": 0,
+        "claims": [
+          "c.t10a"
+        ],
+        "label": {
+          "en": "prevalence",
+          "ru": "распространённость"
+        }
+      },
+      {
+        "id": "r.sens10",
+        "tree": "t.10",
+        "num": [
+          "pres.pos"
+        ],
+        "den": [
+          "pres"
+        ],
+        "percent": 98,
+        "digits": 0,
+        "claims": [
+          "c.t10b"
+        ],
+        "label": {
+          "en": "sensitivity",
+          "ru": "чувствительность"
+        }
+      },
+      {
+        "id": "r.spec10",
+        "tree": "t.10",
+        "num": [
+          "abs.neg"
+        ],
+        "den": [
+          "abs"
+        ],
+        "percent": 16,
+        "digits": 0,
+        "claims": [
+          "c.t10b"
+        ],
+        "label": {
+          "en": "specificity",
+          "ru": "специфичность"
+        }
+      },
+      {
+        "id": "r.prev50",
+        "tree": "t.50",
+        "num": [
+          "pres"
+        ],
+        "den": [
+          "all"
+        ],
+        "percent": 50,
+        "digits": 0,
+        "claims": [
+          "c.t50a"
+        ],
+        "label": {
+          "en": "prevalence",
+          "ru": "распространённость"
+        }
+      },
+      {
+        "id": "r.sens50",
+        "tree": "t.50",
+        "num": [
+          "pres.pos"
+        ],
+        "den": [
+          "pres"
+        ],
+        "percent": 98,
+        "digits": 0,
+        "claims": [
+          "c.t50b"
+        ],
+        "label": {
+          "en": "sensitivity",
+          "ru": "чувствительность"
+        }
+      },
+      {
+        "id": "r.spec50",
+        "tree": "t.50",
+        "num": [
+          "abs.neg"
+        ],
+        "den": [
+          "abs"
+        ],
+        "percent": 16,
+        "digits": 0,
+        "claims": [
+          "c.t50b"
+        ],
+        "label": {
+          "en": "specificity",
+          "ru": "специфичность"
+        }
+      }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.cohort",
+        "type": "claim",
+        "name": "2162 men who had a prostate biopsy form the study cohort",
+        "provenance": "SOURCE",
+        "quote": "After excluding subjects with a PSA outside of the prespecified range (<4 or >10 ng/mL), or with missing data, a total of 2162 men were included in the final study cohort.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.biopsy",
+        "type": "claim",
+        "name": "the biopsy is taken as the truth",
+        "provenance": "SOURCE",
+        "quote": "For simplicity, we will assume that prostate biopsy results (‘gold standard’) correctly determined the true disease status (i.e., presence versus absence of clinically significant prostate cancer) in all cases.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.cutoff",
+        "type": "claim",
+        "name": "PSA density at a cutoff of 0.08 sorts the 2162 men into four groups",
+        "provenance": "SOURCE",
+        "quote": "Using a PSA density cutoff of 0.08 ng/mL/cc, Aminsharifi et al. identified 489 true positives, 263 true negatives, 1400 false positives, and 10 false negative subjects (Table 2).",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.table2",
+        "type": "claim",
+        "name": "Table 2: PSA density against biopsy for 2162 men",
+        "provenance": "SOURCE",
+        "quote": "Disease Positive | Disease Negative | Row Total PSAD Positive | 489 | 1400 | 1889 PSAD Negative | 10 | 263 | 273 Column Total | 499 | 1663",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.actual",
+        "type": "claim",
+        "name": "in the actual study, prevalence is 23%",
+        "provenance": "SOURCE",
+        "quote": "Actual Study Population (23% Disease Prevalence, 98% Sensitivity, 16% Specificity) (n = 2162)",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.sensdef",
+        "type": "claim",
+        "name": "sensitivity is the share of those with the disease who are given a positive result",
+        "provenance": "SOURCE",
+        "quote": "sensitivity measures the proportion of subjects with an actual positive outcome (i.e., true positives + false negatives) who are correctly given a positive assignment (i.e., true positives only).",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.sens",
+        "type": "claim",
+        "name": "the sensitivity is 98%",
+        "provenance": "SOURCE",
+        "quote": "corresponding to a sensitivity of 98% (489/(489 + 10))",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.spec",
+        "type": "claim",
+        "name": "the specificity is 16%",
+        "provenance": "SOURCE",
+        "quote": "corresponding to a specificity of 16% (263/(1400 + 263))",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.ppvdef",
+        "type": "claim",
+        "name": "the positive predictive value is the chance that a positive result means the disease",
+        "provenance": "SOURCE",
+        "quote": "positive predictive value answers the question, ‘if I have a positive test, what is the probability that I actually have the disease?’",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.same",
+        "type": "claim",
+        "name": "the same test and cutoff are applied to a different population",
+        "provenance": "SOURCE",
+        "quote": "suppose we apply the same diagnostic test (PSA density), using the same cutoff value (≥0.08 ng/mL/cc) to assess the same outcome (clinically significant prostate cancer), but now in a different population.",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.stable",
+        "type": "claim",
+        "name": "sensitivity and specificity are not expected to change in the new population",
+        "provenance": "SOURCE",
+        "quote": "neither sensitivity nor specificity of PSA density ≥0.08 ng/mL/cc for clinically significant prostate cancer would be expected to change when this new population is assessed.",
+        "anchor": {
+          "page": 5
+        }
+      },
+      {
+        "id": "c.t10a",
+        "type": "claim",
+        "name": "Table 3: at 10% prevalence, 212 men with the cancer and 1635 without it test positive",
+        "provenance": "SOURCE",
+        "quote": "Hypothetical Population (n = 2162) with 10% Disease Prevalence Disease Positive | Disease Negative | Row Total | Predictive Values PSAD Postive | 212 | 1635 | 1847",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.t10b",
+        "type": "claim",
+        "name": "Table 3: at 10% prevalence, the negatives and the column totals",
+        "provenance": "SOURCE",
+        "quote": "PSAD Negative | 4 | 311 | 315 | (↑) NPV = 311/315 (99%) Column Total | 216 | 1946 SN = 212/216 (98%) | SP = 311/1946 (16%)",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.rarer",
+        "type": "claim",
+        "name": "the rarer the disease, the less sure a positive test indicates it",
+        "provenance": "SOURCE",
+        "quote": "the rarer the disease, the more sure we can be that a negative result indicates no disease, and the less sure we can be that a positive test really indicates disease",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.common",
+        "type": "claim",
+        "name": "the more common the disease, the surer a positive test indicates it",
+        "provenance": "SOURCE",
+        "quote": "The more common the disease, the more sure we can be that a positive test really indicates disease",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.t50a",
+        "type": "claim",
+        "name": "Table 3: at 50% prevalence, 1059 men with the cancer and 908 without it test positive",
+        "provenance": "SOURCE",
+        "quote": "Hypothetical Population (n = 2162) with 50% Disease Prevalence Disease Positive | Disease Negative | Row Total | Predictive Values PSAD Positive | 1059 | 908 | 1967",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.t50b",
+        "type": "claim",
+        "name": "Table 3: at 50% prevalence, the negatives and the column totals",
+        "provenance": "SOURCE",
+        "quote": "PSAD Negative | 22 | 173 | 195 | (↓) NPV = 173/195 (89%) Column Total | 1081 | 1081 SN = 1059/1081 (98%) | SP = 173/1081 (16%)",
+        "anchor": {
+          "page": 6
+        }
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n12"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.cohort",
+        "also": [
+          "c.biopsy"
+        ],
+        "needs": [],
+        "shows": {
+          "tree": "t.23",
+          "nodes": [
+            "all"
+          ],
+          "focus": [
+            "all"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.sens",
+        "also": [
+          "c.cutoff",
+          "c.ppvdef"
+        ],
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "focus": []
+        },
+        "act": {
+          "type": "transfer",
+          "form": "compare",
+          "a": {
+            "tree": "t.23",
+            "num": [
+              "pres.pos"
+            ],
+            "den": [
+              "pres"
+            ]
+          },
+          "b": {
+            "tree": "t.23",
+            "num": [
+              "pres.pos"
+            ],
+            "den": [
+              "pres.pos",
+              "abs.pos"
+            ]
+          },
+          "options": [
+            "o.lower",
+            "o.same",
+            "o.higher"
+          ],
+          "choices": [
+            "o.lower",
+            "o.same",
+            "o.higher"
+          ]
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "part",
+        "type": "concept",
+        "claim": "c.table2",
+        "also": [
+          "c.biopsy",
+          "c.actual"
+        ],
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "nodes": [
+            "pres",
+            "abs"
+          ],
+          "focus": [
+            "pres",
+            "abs"
+          ],
+          "rates": [
+            "r.prev23"
+          ]
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "derive",
+        "type": "mechanism",
+        "claim": "c.table2",
+        "also": [
+          "c.cutoff"
+        ],
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "nodes": [
+            "pres.pos",
+            "pres.neg"
+          ],
+          "focus": [
+            "pres.neg"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "branch",
+          "tree": "t.23",
+          "node": "pres.neg"
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.sens",
+        "also": [
+          "c.sensdef",
+          "c.table2"
+        ],
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "focus": [
+            "pres.pos"
+          ],
+          "rates": [
+            "r.sens23"
+          ]
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.spec",
+        "also": [
+          "c.table2"
+        ],
+        "needs": [
+          "n5"
+        ],
+        "shows": {
+          "nodes": [
+            "abs.pos",
+            "abs.neg"
+          ],
+          "focus": [
+            "abs.pos",
+            "abs.neg"
+          ],
+          "rates": [
+            "r.spec23"
+          ]
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "derive",
+        "type": "outcome",
+        "claim": "c.ppvdef",
+        "also": [
+          "c.table2"
+        ],
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "focus": [
+            "pres.pos",
+            "abs.pos"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "share",
+          "tree": "t.23",
+          "num": [
+            "pres.pos"
+          ],
+          "den": [
+            "pres.pos",
+            "abs.pos"
+          ],
+          "digits": 0,
+          "line": "ppv"
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.same",
+        "also": [
+          "c.t10a",
+          "c.t10b"
+        ],
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "tree": "t.10",
+          "nodes": [
+            "all",
+            "pres",
+            "abs"
+          ],
+          "focus": [
+            "pres"
+          ],
+          "rates": [
+            "r.prev10"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "compare",
+          "a": {
+            "tree": "t.23",
+            "num": [
+              "pres.pos"
+            ],
+            "den": [
+              "pres.pos",
+              "abs.pos"
+            ]
+          },
+          "b": {
+            "tree": "t.10",
+            "num": [
+              "pres.pos"
+            ],
+            "den": [
+              "pres.pos",
+              "abs.pos"
+            ]
+          },
+          "options": [
+            "o.lower",
+            "o.same",
+            "o.higher"
+          ],
+          "choices": [
+            "o.lower",
+            "o.same",
+            "o.higher"
+          ]
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "part",
+        "type": "assumption",
+        "claim": "c.stable",
+        "also": [
+          "c.t10a",
+          "c.t10b"
+        ],
+        "needs": [
+          "n8"
+        ],
+        "shows": {
+          "nodes": [
+            "pres.pos",
+            "pres.neg",
+            "abs.pos",
+            "abs.neg"
+          ],
+          "focus": [
+            "pres.pos",
+            "abs.neg"
+          ],
+          "rates": [
+            "r.sens10",
+            "r.spec10"
+          ]
+        }
+      },
+      {
+        "id": "n10",
+        "question": "q1",
+        "kind": "derive",
+        "type": "outcome",
+        "claim": "c.t10a",
+        "also": [
+          "c.ppvdef"
+        ],
+        "needs": [
+          "n9"
+        ],
+        "shows": {
+          "focus": [
+            "pres.pos",
+            "abs.pos"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "share",
+          "tree": "t.10",
+          "num": [
+            "pres.pos"
+          ],
+          "den": [
+            "pres.pos",
+            "abs.pos"
+          ],
+          "digits": 0,
+          "line": "ppv"
+        }
+      },
+      {
+        "id": "n11",
+        "question": "q1",
+        "kind": "recap",
+        "type": "principle",
+        "claim": "c.rarer",
+        "also": [
+          "c.stable"
+        ],
+        "needs": [
+          "n10"
+        ],
+        "shows": {
+          "focus": [
+            "abs.pos"
+          ]
+        }
+      },
+      {
+        "id": "n12",
+        "question": "q1",
+        "kind": "transfer",
+        "type": "principle",
+        "claim": "c.common",
+        "also": [
+          "c.t50a",
+          "c.t50b"
+        ],
+        "needs": [
+          "n11"
+        ],
+        "shows": {
+          "tree": "t.50",
+          "nodes": [
+            "all",
+            "pres",
+            "abs",
+            "pres.pos",
+            "pres.neg",
+            "abs.pos",
+            "abs.neg"
+          ],
+          "focus": [
+            "pres.pos",
+            "abs.pos"
+          ],
+          "rates": [
+            "r.prev50",
+            "r.sens50",
+            "r.spec50"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "share",
+          "tree": "t.50",
+          "num": [
+            "pres.pos"
+          ],
+          "den": [
+            "pres.pos",
+            "abs.pos"
+          ],
+          "digits": 0,
+          "line": "ppv"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "What a positive test means",
+      "q1.label": "What does a positive test mean when the disease is rarer?",
+      "q1.hook": "What does positive mean?",
+      "q1.hookBody": "A test flags 98% of men who have the cancer. What, then, does a positive result tell us about the men who get one?",
+      "n1.title": "Men who had a biopsy",
+      "n1.body": "2162 men had a prostate biopsy, taken here as the truth. Cancer here means clinically significant cancer. A worked example of prevalence, not advice on screening.",
+      "n2.title": "Guess before counting",
+      "n2.body": "PSA density at 0.08 or more flags 98% of men with the cancer. Of the men it flags, is the share with cancer lower, the same or higher?",
+      "n3.title": "Split by the biopsy",
+      "n3.body": "The biopsy splits them: 499 have clinically significant cancer and 1663 do not. So 23% have it: the prevalence.",
+      "n4.title": "The test splits again",
+      "n4.body": "Within each group PSA density gives positive or negative. Start with the men who have the cancer.",
+      "n4.ask": "Of the 499 with the cancer, 489 test positive. How many test negative?",
+      "n5.title": "Sensitivity",
+      "n5.body": "Sensitivity is the share of men with the cancer who test positive: 489 of 499, or 98%.",
+      "n6.title": "Specificity",
+      "n6.body": "Of the 1663 without significant cancer, only 263 test negative; 1400 test positive. A specificity of 16%.",
+      "n7.title": "What a positive means",
+      "n7.body": "A positive asks the other way round: of all who test positive, how many have the cancer? Positives come from both branches.",
+      "n7.ask": "What percentage of the positives has the cancer? Whole number:",
+      "n8.title": "Where the cancer is rarer",
+      "n8.body": "Suppose the same test and cutoff in 2162 other men, only 10% with the cancer. Would the share of positives with cancer be lower, the same or higher?",
+      "n9.title": "Assume the test is unchanged",
+      "n9.body": "Assume, as the article does, that sensitivity and specificity stay the same: then 212 of 216 with the cancer would test positive, and 1635 of 1946 without it.",
+      "n10.title": "Count the positives again",
+      "n10.body": "Positives still come from both branches: 212 from men with the cancer, 1635 from men without it.",
+      "n10.ask": "What percentage of the positives now has the cancer? Whole number:",
+      "n11.title": "Rarer disease, weaker positive",
+      "n11.body": "Same test, but with more men without the cancer its false positives outnumber true ones far more: the rarer the disease, the less sure a positive is.",
+      "n12.title": "When half have it",
+      "n12.body": "Suppose instead 1081 of 2162 men had the cancer: 1059 of them would test positive, and so would 908 without it.",
+      "n12.ask": "What percentage of these positives has the cancer? Whole number:",
+      "opt.lower": "lower",
+      "opt.same": "the same",
+      "opt.higher": "higher",
+      "line.of": "{n} of {d}",
+      "line.ppv": "positives with cancer"
+    },
+    "ru": {
+      "title": "Что значит положительный тест",
+      "q1.label": "Что значит положительный тест, когда болезнь реже?",
+      "q1.hook": "Что значит «положительный»?",
+      "q1.hookBody": "Тест отмечает 98% мужчин с раком. Что же тогда положительный результат говорит о тех, кто его получил?",
+      "n1.title": "Мужчины после биопсии",
+      "n1.body": "2162 мужчинам сделали биопсию простаты; здесь она считается истиной. Рак здесь — клинически значимый рак. Учебный пример о распространённости, не совет о скрининге.",
+      "n2.title": "Угадайте до подсчёта",
+      "n2.body": "Плотность ПСА от 0,08 отмечает 98% мужчин с раком. Доля больных среди отмеченных ниже, такая же или выше?",
+      "n3.title": "Деление по биопсии",
+      "n3.body": "Биопсия делит их: у 499 клинически значимый рак, у 1663 его нет. Значит, он у 23% — это распространённость.",
+      "n4.title": "Тест делит снова",
+      "n4.body": "Внутри каждой группы плотность ПСА даёт плюс или минус. Начнём с мужчин, у которых рак есть.",
+      "n4.ask": "Из 499 с раком у 489 тест положителен. У скольких он отрицателен?",
+      "n5.title": "Чувствительность",
+      "n5.body": "Чувствительность — доля мужчин с раком, у которых тест положителен: 489 из 499, то есть 98%.",
+      "n6.title": "Специфичность",
+      "n6.body": "Из 1663 без значимого рака тест отрицателен лишь у 263, а у 1400 положителен. Специфичность 16%.",
+      "n7.title": "Что значит плюс",
+      "n7.body": "Плюс спрашивает наоборот: у какой доли всех положительных есть рак? Положительные приходят из обеих ветвей.",
+      "n7.ask": "Какой процент положительных имеет рак? Целым числом:",
+      "n8.title": "Группа, где рак реже",
+      "n8.body": "Допустим, тот же тест и порог применили к 2162 другим мужчинам, где рак лишь у 10%. Доля больных среди положительных будет ниже, такой же или выше?",
+      "n9.title": "Допустим, тест тот же",
+      "n9.body": "Допустим, как и статья, что чувствительность и специфичность здесь прежние. Тогда из 216 с раком положительны были бы 212, а из 1946 без рака — 1635.",
+      "n10.title": "Пересчитаем положительных",
+      "n10.body": "Положительные по-прежнему приходят из обеих ветвей: 212 от мужчин с раком, 1635 от мужчин без него.",
+      "n10.ask": "Какой процент положительных теперь имеет рак? Целым числом:",
+      "n11.title": "Реже болезнь — слабее плюс",
+      "n11.body": "Тест тот же, но в большей группе без рака ложные плюсы превосходят истинные гораздо сильнее: чем реже болезнь, тем меньше уверенности в положительном результате.",
+      "n12.title": "Когда рак у половины",
+      "n12.body": "А если бы рак был у 1081 из 2162 мужчин: из них положительны были бы 1059, а среди мужчин без рака — 908.",
+      "n12.ask": "Какой процент этих положительных имеет рак? Целым числом:",
+      "opt.lower": "ниже",
+      "opt.same": "такая же",
+      "opt.higher": "выше",
+      "line.of": "{n} из {d}",
+      "line.ppv": "положительные с раком"
+    }
+  }
+}

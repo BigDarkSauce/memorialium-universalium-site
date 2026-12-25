@@ -1,0 +1,142 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d06",
+  "authored": "hand",
+  "languages": ["en", "ru"],
+  "source": {
+    "name": "original.pdf",
+    "hash": "bbc19cf5b8c03c0a",
+    "unit": "A Tutorial on the Mechanisms of Group 9 Transition-Metal-Catalyzed Asymmetric Olefin Hydrogenation (Organometallics 2026, 45, 913-939), section Rhodium, pages 2-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13126682.1/PMC13126682.1.pdf",
+    "licence": "This article is licensed under CC-BY 4.0",
+    "publisher": "American Chemical Society",
+    "path": "examples/protos/d06/original.pdf"
+  },
+  "attribution": {
+    "en": "L. N. Mendelsohn and P. J. Chirik, A Tutorial on the Mechanisms of Group 9 Transition-Metal-Catalyzed Asymmetric Olefin Hydrogenation, Organometallics 2026, 45, 913-939, section Rhodium. © 2026 The Authors, published by the American Chemical Society under the Creative Commons Attribution (CC BY 4.0) licence. Adapted into a lesson: the steps and findings are the article's; the ring drawn from them, the count of the hydrogen that comes from H₂ and the summaries are the lesson's, and marked so. No energies or rates are given or predicted.",
+    "ru": "L. N. Mendelsohn и P. J. Chirik, A Tutorial on the Mechanisms of Group 9 Transition-Metal-Catalyzed Asymmetric Olefin Hydrogenation, Organometallics 2026, 45, 913-939, раздел Rhodium. © 2026 авторы, опубликовано American Chemical Society по лицензии Creative Commons Attribution (CC BY 4.0). Адаптировано в урок: стадии и выводы — из статьи; кольцо, нарисованное по ним, счёт водорода, пришедшего из H₂, и итоги — урока, и так отмечены. Энергии и скорости не приводятся и не предсказываются."
+  },
+  "latinNames": ["DIPAMP"],
+  "pattern": { "id": "A6" },
+  "model": {
+    "format": "mu-cycle/1",
+    "element": "H",
+    "basis": 1,
+    "carrier": "solv",
+    "species": [
+      { "id": "solv", "label": { "en": "Rh solvento complex", "ru": "сольватокомплекс" }, "short": { "en": "Rh(S)₂⁺", "ru": "Rh(S)₂⁺" }, "atoms": { "Rh": 1, "H": 0 } },
+      { "id": "enamide", "label": { "en": "enamide", "ru": "енамид" }, "atoms": { "H": 0 } },
+      { "id": "subst", "label": { "en": "Rh substrate complex", "ru": "комплекс с субстратом" }, "atoms": { "Rh": 1, "H": 0 } },
+      { "id": "h2", "label": { "en": "dihydrogen", "ru": "водород" }, "short": { "en": "H₂", "ru": "H₂" }, "atoms": { "H": 2 } },
+      { "id": "dihyd", "label": { "en": "Rh dihydride", "ru": "дигидрид" }, "atoms": { "Rh": 1, "H": 2 } },
+      { "id": "alkyl", "label": { "en": "Rh hydride alkyl", "ru": "гидрид-алкил" }, "atoms": { "Rh": 1, "H": 2 } },
+      { "id": "alkane", "label": { "en": "hydrogenated product", "ru": "продукт гидрирования" }, "short": { "en": "product", "ru": "продукт" }, "atoms": { "H": 2 } }
+    ],
+    "currencies": [],
+    "steps": [
+      { "id": "s.bind", "label": { "en": "substrate binding", "ru": "связывание субстрата" }, "in": [{ "species": "solv", "n": 1 }, { "species": "enamide", "n": 1 }], "out": [{ "species": "subst", "n": 1 }], "uses": {}, "claims": ["c.bind"] },
+      { "id": "s.oa", "label": { "en": "oxidative addition", "ru": "окислительное присоединение" }, "in": [{ "species": "subst", "n": 1 }, { "species": "h2", "n": 1 }], "out": [{ "species": "dihyd", "n": 1 }], "uses": {}, "claims": ["c.order", "c.oa", "c.track"] },
+      { "id": "s.ins", "label": { "en": "migratory insertion", "ru": "миграционное внедрение" }, "in": [{ "species": "dihyd", "n": 1 }], "out": [{ "species": "alkyl", "n": 1 }], "uses": {}, "claims": ["c.ins", "c.track"] },
+      { "id": "s.re", "label": { "en": "reductive elimination", "ru": "восстановительное элиминирование" }, "in": [{ "species": "alkyl", "n": 1 }], "out": [{ "species": "solv", "n": 1 }, { "species": "alkane", "n": 1 }], "uses": {}, "claims": ["c.restart", "c.track"] }
+    ],
+    "behaviours": [
+      { "id": "b.turn", "turns": 1, "fed": { "enamide": 1, "h2": 1 }, "made": { "alkane": 1 }, "claims": ["c.restart", "c.oa"] }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      { "id": "c.bind", "type": "claim", "name": "it is proposed that the cycle starts when the enamide coordinates to the rhodium solvento precatalyst, giving the rhodium substrate complexes that are the resting states", "provenance": "SOURCE", "quote": "It is proposed that the initial step of the cycle is coordination of the prochiral enamide to the [bis(phosphine)Rh(S)2]+ precatalyst to form [bis(phosphine)- Rh(substrate)] resting states.", "anchor": { "page": 3 } },
+      { "id": "c.order", "type": "claim", "name": "in the unsaturated pathway the alkene binds before H2 is activated; in the dihydride pathway H2 adds first", "provenance": "SOURCE", "quote": "In the unsaturated pathway, the alkene coordinates before H2 activation while in the dihydride pathway, H2 oxidative addition occurs before alkene coordination.", "anchor": { "page": 2 } },
+      { "id": "c.oa", "type": "claim", "name": "the minor substrate diastereomer reacts much faster with H2 by irreversible oxidative addition, giving the rhodium dihydride substrate intermediate in the rate- and enantio-determining step", "provenance": "SOURCE", "quote": "Instead, a significantly faster rate of reaction for the minor rhodium−substrate diastereomer with H2 through irreversible oxidative addition generates the rhodium dihydride substrate intermediate in the rate- and enantio-determining step.", "anchor": { "page": 7 } },
+      { "id": "c.ins", "type": "claim", "name": "the dihydride undergoes fast, irreversible migratory insertion to a rhodium monohydride alkyl", "provenance": "SOURCE", "quote": "This complex undergoes rapid, irreversible migratory insertion to generate a rhodium monohydride alkyl.", "anchor": { "page": 7 } },
+      { "id": "c.restart", "type": "claim", "name": "reductive elimination, then coordination of solvent or a new substrate molecule, releases the product and restarts the cycle", "provenance": "SOURCE", "quote": "Finally, reductive elimination, followed by coordination of either solvent or a new molecule of substrate releases the hydrogenated product and restarts the catalytic cycle.", "anchor": { "page": 7 } },
+      { "id": "c.major", "type": "claim", "name": "in most examples the major rhodium substrate diastereomer in solution does not give the major product", "provenance": "SOURCE", "quote": "In most reported examples, the major rhodium−substrate diastereomer in solution does not lead to the major product.", "anchor": { "page": 7 } },
+      { "id": "c.ratio", "type": "claim", "name": "the diastereomer ratio is not the origin of the enantioselectivity", "provenance": "SOURCE", "quote": "Hence, the initial ratio of diastereomer formation is not the origin of eventual enantioselectivity.", "anchor": { "page": 10 } },
+      { "id": "c.ligand", "type": "claim", "name": "changing from an electron-poor ligand such as DIPAMP to a more electron-donating one", "provenance": "SOURCE", "quote": "when the bis(phosphine) ligand is changed from an electron-poor ligand, such as DIPAMP, to a more electron-donating variant", "anchor": { "page": 7 } },
+      { "id": "c.faster", "type": "claim", "name": "with such ligands H2 oxidative addition becomes kinetically preferred over substrate coordination", "provenance": "SOURCE", "quote": "The major theme in this work is that the relative rate of H2 oxidative addition is accelerated such that it is kinetically preferred over coordination of the unsaturated substrate.", "anchor": { "page": 7 } },
+      { "id": "c.track", "type": "claim", "name": "the lesson follows only the two hydrogen atoms that come from H2: both go onto rhodium as hydrides at oxidative addition, one moves to carbon at insertion and the other at reductive elimination, so every step keeps them; solvent is left out of the count", "provenance": "INFERENCE", "premises": ["c.oa", "c.ins", "c.restart"] },
+      { "id": "c.ring", "type": "claim", "name": "rhodium comes round again unchanged: each turn takes in one enamide and one H2 and gives out one hydrogenated product", "provenance": "INFERENCE", "premises": ["c.bind", "c.order", "c.restart", "c.track"] }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [{ "id": "q1", "answerNode": "n8" }],
+    "nodes": [
+      { "id": "n1", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.bind", "needs": [], "shows": { "steps": ["s.bind"], "focus": ["s.bind"] }, "structure": { "probe": "rh", "view": "coord" } },
+      { "id": "n2", "question": "q1", "kind": "part", "type": "mechanism", "claim": "c.order", "also": ["c.oa"], "needs": ["n1"], "shows": { "steps": ["s.oa"], "focus": ["s.oa", "dihyd"] } },
+      { "id": "n3", "question": "q1", "kind": "predict", "type": "mechanism", "claim": "c.ins", "also": ["c.track"], "needs": ["n2"], "shows": { "steps": ["s.ins"], "focus": ["s.ins", "alkyl"] }, "act": { "type": "transfer", "form": "carrier", "options": ["dihyd", "solv", "alkyl"], "choices": ["dihyd", "solv", "alkyl"] } },
+      { "id": "n4", "question": "q1", "kind": "reveal", "type": "mechanism", "claim": "c.restart", "needs": ["n3"], "shows": { "steps": ["s.re"], "leave": true, "focus": ["s.re", "leave"] } },
+      { "id": "n5", "question": "q1", "kind": "rebuild", "type": "principle", "claim": "c.restart", "also": ["c.bind", "c.order"], "needs": ["n4"], "shows": { "focus": ["s.bind", "s.oa", "s.ins", "s.re"] }, "act": { "type": "rebuild", "form": "order", "steps": ["s.bind", "s.oa", "s.ins", "s.re"] } },
+      { "id": "n6", "question": "q1", "kind": "contrast", "type": "evidence", "claim": "c.major", "also": ["c.oa", "c.ratio"], "needs": ["n5"], "shows": { "focus": ["subst", "s.oa"] }, "structure": { "probe": "rh", "view": "face" } },
+      { "id": "n7", "question": "q1", "kind": "contrast", "type": "alternative", "claim": "c.ligand", "also": ["c.faster", "c.order"], "needs": ["n6"], "shows": { "focus": ["solv", "s.bind"] }, "structure": { "probe": "rh", "view": "whole" } },
+      { "id": "n8", "question": "q1", "kind": "derive", "type": "outcome", "claim": "c.ring", "also": ["c.restart", "c.track"], "needs": ["n7"], "shows": { "ledger": true, "focus": ["ledger", "alkane"] }, "act": { "type": "derive", "form": "atoms", "step": "s.re", "side": "out", "turns": 3, "digits": 9 } }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "The rhodium hydrogenation ring",
+      "q1.label": "Which loop does rhodium run?",
+      "q1.hook": "Rhodium comes back unchanged",
+      "q1.hookBody": "A rhodium complex hydrogenates an enamide and is recovered unchanged. Through which rhodium species does it pass, and is the most abundant one the one that decides?",
+      "n1.title": "Rhodium takes the enamide",
+      "n1.body": "The proposed first step: the prochiral enamide coordinates to the rhodium solvento precatalyst, giving rhodium substrate complexes, the resting states.",
+      "n2.title": "Hydrogen comes second",
+      "n2.body": "In the unsaturated order the alkene binds before H₂. Irreversible oxidative addition of H₂ then gives a rhodium dihydride substrate intermediate.",
+      "n3.title": "Insertion, then predict",
+      "n3.body": "Migratory insertion moves a hydride onto carbon, giving a rhodium monohydride alkyl. One step is left: predict where it leads.",
+      "n3.ask": "Which rhodium complex does the last step give back?",
+      "n4.title": "Back to the start",
+      "n4.body": "Reductive elimination, then coordination of solvent or a new substrate molecule, releases the hydrogenated product and restarts the cycle. Rhodium is not used up.",
+      "n5.title": "The ring from memory",
+      "n5.body": "Put the four steps in the order one turn of the unsaturated pathway passes through them, starting where the enamide comes in.",
+      "n6.title": "Abundant is not decisive",
+      "n6.body": "The resting state is the substrate complex, yet its major diastereomer usually does not give the major product. The minor one reacts faster with H₂.",
+      "n7.title": "Another ligand, another order",
+      "n7.body": "With a more electron-donating ligand than DIPAMP, oxidative addition of H₂ can outrun substrate binding: hydrogen adds first, the dihydride order.",
+      "n8.title": "Count the hydrogen",
+      "n8.body": "Follow only the hydrogen that comes from H₂. Every step keeps it, rhodium is never spent, and our count leaves the solvent out.",
+      "n8.ask": "Hydrogen atoms from H₂ that leave in the product over 3 turns:",
+      "figure.title": "Rhodium-catalysed enamide hydrogenation",
+      "station.count": "×{n} · {c} H from H₂",
+      "leave.text": "{what} ×{n} leaves",
+      "ledger.title": "Account for {n} turn",
+      "ledger.in": "in:",
+      "ledger.out": "out:",
+      "ledger.spent": "rhodium lost: none"
+    },
+    "ru": {
+      "title": "Родиевое кольцо гидрирования",
+      "q1.label": "Какую петлю проходит родий?",
+      "q1.hook": "Родий возвращается неизменным",
+      "q1.hookBody": "Комплекс родия гидрирует енамид и выделяется обратно неизменным. Через какие комплексы родия он проходит и решает ли исход самый обильный из них?",
+      "n1.title": "Родий принимает енамид",
+      "n1.body": "Предполагаемый первый шаг: прохиральный енамид координируется к сольватному прекатализатору родия, давая комплексы родия с субстратом — состояния покоя.",
+      "n2.title": "Водород приходит вторым",
+      "n2.body": "В ненасыщенном порядке алкен связывается раньше H₂. Затем необратимое окислительное присоединение H₂ даёт дигидридный интермедиат родия с субстратом.",
+      "n3.title": "Внедрение, затем прогноз",
+      "n3.body": "Миграционное внедрение переносит гидрид на углерод и даёт моногидрид-алкил родия. Остался один шаг: предскажите, куда он ведёт.",
+      "n3.ask": "Какой комплекс родия вернёт последний шаг?",
+      "n4.title": "Снова к началу",
+      "n4.body": "Восстановительное элиминирование, а затем координация растворителя или новой молекулы субстрата высвобождает продукт и перезапускает цикл. Родий не расходуется.",
+      "n5.title": "Кольцо по памяти",
+      "n5.body": "Расставьте четыре шага в том порядке, в каком их проходит один оборот ненасыщенного пути, начиная с того, где входит енамид.",
+      "n6.title": "Обильный — не решающий",
+      "n6.body": "Состояние покоя — комплекс с субстратом, но его основной диастереомер обычно не даёт основной продукт. Минорный реагирует с H₂ быстрее.",
+      "n7.title": "Другой лиганд — другой порядок",
+      "n7.body": "С лигандом, более электронодонорным, чем DIPAMP, окислительное присоединение H₂ может опередить связывание субстрата: водород входит первым, дигидридный порядок.",
+      "n8.title": "Посчитайте водород",
+      "n8.body": "Следите только за водородом, пришедшим из H₂. Каждый шаг его сохраняет, родий не тратится, а растворитель наш счёт не учитывает.",
+      "n8.ask": "Атомов водорода из H₂, уходящих с продуктом за 3 оборота:",
+      "figure.title": "Гидрирование енамида на родии",
+      "station.count": "×{n} · {c} H из H₂",
+      "leave.text": "{what} ×{n} уходит",
+      "ledger.title": "Счёт за {n} оборот",
+      "ledger.in": "вход:",
+      "ledger.out": "выход:",
+      "ledger.spent": "потери родия: нет"
+    }
+  }
+}

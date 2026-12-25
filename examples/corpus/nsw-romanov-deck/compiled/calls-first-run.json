@@ -1,0 +1,158 @@
+[
+ {
+  "unit": "c2.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 720,
+   "out": 209,
+   "cached": 0
+  },
+  "ms": 6584,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c3.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 589,
+   "out": 1272,
+   "cached": 0
+  },
+  "ms": 55894,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c5.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 1217,
+   "out": 2408,
+   "cached": 0
+  },
+  "ms": 51130,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c5.u2",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 1754,
+   "out": 2439,
+   "cached": 0
+  },
+  "ms": 43608,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c5.u3",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 1861,
+   "out": 1992,
+   "cached": 0
+  },
+  "ms": 36379,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c5.u4",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 1744,
+   "out": 2102,
+   "cached": 0
+  },
+  "ms": 40505,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c5.u5",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 847,
+   "out": 1875,
+   "cached": 0
+  },
+  "ms": 28695,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c6.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 591,
+   "out": 1605,
+   "cached": 0
+  },
+  "ms": 28274,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c8.u1",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 1337,
+   "out": 3162,
+   "cached": 0
+  },
+  "ms": 62778,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c8.u2",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 1393,
+   "out": 1775,
+   "cached": 0
+  },
+  "ms": 29366,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c8.u3",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 1146,
+   "out": 2855,
+   "cached": 0
+  },
+  "ms": 60642,
+  "cost": 0,
+  "cached": false
+ },
+ {
+  "unit": "c8.u4",
+  "stage": "fill",
+  "model": "gpt-oss-120b",
+  "usage": {
+   "in": 1302,
+   "out": 3127,
+   "cached": 0
+  },
+  "ms": 59625,
+  "cost": 0,
+  "cached": false
+ }
+]

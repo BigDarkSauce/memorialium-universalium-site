@@ -1,0 +1,47 @@
+{
+  "id": "psii",
+  "name": "Photosystem II core, one monomer",
+  "database": "RCSB Protein Data Bank",
+  "entry": "3WU2",
+  "url": "https://files.rcsb.org/download/3WU2.pdb",
+  "licence": "CC0 1.0 (PDB archive data)",
+  "state": "dark-stable state of the oxygen-evolving complex, 1.9 angstrom crystal structure; from the cyanobacterium Thermosynechococcus vulcanus, one monomer of the dimer",
+  "file": "3WU2.pdb",
+  "recipe": "membrane-complex",
+  "frame": { "lumenSide": { "het": "OEX", "chain": "A" }, "xToward": "C", "side": "lumen" },
+  "groups": [
+    { "id": "d1", "role": "core", "chains": ["A"], "style": "fold", "colour": "0x3f8a4a", "surface": { "cell": 0.64, "sigma": 0.44 } },
+    { "id": "d2", "role": "core", "chains": ["D"], "style": "fold", "colour": "0x5aa85a", "surface": { "cell": 0.64, "sigma": 0.44 } },
+    { "id": "cp47", "role": "antenna", "chains": ["B"], "style": "fold", "colour": "0x86b56a", "surface": { "cell": 0.66, "sigma": 0.46 } },
+    { "id": "cp43", "role": "antenna", "chains": ["C"], "style": "fold", "colour": "0x9cc27a", "surface": { "cell": 0.66, "sigma": 0.46 } },
+    { "id": "psbo", "role": "cap", "chains": ["O"], "style": "fold", "colour": "0xd9a441", "surface": { "cell": 0.52, "sigma": 0.36, "iso": 1.6 } },
+    { "id": "psbu", "role": "cap", "chains": ["U"], "style": "fold", "colour": "0xc77b4a", "surface": { "cell": 0.52, "sigma": 0.36, "iso": 1.6 } },
+    { "id": "psbv", "role": "cap", "chains": ["V"], "style": "fold", "colour": "0xa8945a", "surface": { "cell": 0.52, "sigma": 0.36, "iso": 1.6 } },
+    { "id": "small", "role": "small", "chains": ["E", "F", "H", "I", "J", "K", "L", "M", "T", "X", "Y", "Z"], "style": "fold", "colour": "0x6f9a66", "surface": { "cell": 0.76, "sigma": 0.52 } }
+  ],
+  "sites": {
+    "oec": { "het": "OEX", "chain": "A" },
+    "p680": { "het": "CLA", "pair": "MG", "chains": ["A", "D"] },
+    "qa": { "het": "PL9", "chain": "D" },
+    "qb": { "het": "PL9", "chain": "A" },
+    "pheo": { "het": "PHO", "chain": "A", "nearest": "qa" },
+    "iron": { "het": "FE2", "chain": "A" }
+  },
+  "markers": [
+    { "site": "oec", "kind": "cluster", "label": "oxygen-evolving complex (Mn4CaO5)" },
+    { "site": "p680", "kind": "pigment", "label": "P680 chlorophyll pair" },
+    { "site": "qb", "kind": "quinone", "label": "QB plastoquinone site" }
+  ],
+  "paths": {
+    "light": { "points": ["sky", "p680"], "carries": "photon", "fidelity": "F0", "note": "direction is illustrative: light reaches the pigments from any side, mostly through antenna chlorophylls that are not drawn" },
+    "water": { "points": ["lumen", "oec"], "carries": "water", "fidelity": "F1", "note": "water reaches the cluster through channels in the lumenal domain; the straight run is schematic" },
+    "release": { "points": ["oec", "lumen"], "carries": "proton", "fidelity": "F1", "note": "protons from water oxidation leave to the lumen through hydrogen-bond networks; the straight run is schematic" },
+    "electron": { "points": ["oec", "p680", "pheo", "qa", "qb"], "carries": "electron", "fidelity": "F2", "note": "every point is a cofactor position from the coordinates; the tyrosine between the cluster and P680 is omitted" },
+    "uptake": { "points": ["stroma", "qb"], "carries": "proton", "fidelity": "F1", "note": "QB takes two protons from the stroma as it is reduced; the straight run is schematic" },
+    "quinol-out": { "points": ["qb", "edge:+x"], "carries": "plastoquinone", "fidelity": "F1", "note": "plastoquinol leaves into the membrane; the exit route is schematic" }
+  },
+  "unverified": [
+    "this is the cyanobacterial complex: a plant photosystem II has different extrinsic subunits on the lumen side (no PsbU, PsbV) and carries light-harvesting complexes that are not drawn",
+    "path notes on proton and water channels are stated from general knowledge, not fetched for this build"
+  ]
+}

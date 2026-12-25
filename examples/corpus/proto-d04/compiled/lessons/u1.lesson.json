@@ -1,0 +1,1541 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d04",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "f8a750e3b1ac4058",
+    "unit": "Simpson’s paradox in psychological science: a practical guide (Frontiers in Psychology 4:513, 2013): the Introduction with footnotes 1 (its table) and 2, Table 1 and the sections \"What is Simpson’s paradox?\" and \"Conditional independence\", pages 1-3 and 8",
+    "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00513/pdf",
+    "licence": "Copyright © 2013 Kievit, Frankenhuis, Waldorp and Borsboom. This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY).",
+    "publisher": "Frontiers Media (Frontiers in Psychology)",
+    "path": "examples/protos/d04/original.pdf"
+  },
+  "attribution": {
+    "en": "R. A. Kievit, W. E. Frankenhuis, L. J. Waldorp and D. Borsboom, Simpson’s paradox in psychological science: a practical guide, Frontiers in Psychology 4:513, 2013: the introduction’s example of Mr. A and Ms. B with footnotes 1 (its table) and 2, Table 1, and the sections on what the paradox is and on conditional independence (pages 1-3 and 8). © 2013 the authors; open access under the Creative Commons Attribution (CC BY) licence. Adapted into a lesson: the counts and rates are the article’s. Table 1’s counts are fictitious by the article’s own statement, stylized after the Berkeley admissions; the Mr. A and Ms. B counts are its hypothetical example, whose years stand in for journal quality. Neither is real data. The trees drawn from its tables and the shares worked out from them are the lesson’s.",
+    "ru": "R. A. Kievit, W. E. Frankenhuis, L. J. Waldorp и D. Borsboom, Simpson’s paradox in psychological science: a practical guide, Frontiers in Psychology 4:513, 2013: пример Mr. A и Ms. B из введения со сносками 1 (её таблица) и 2, таблица 1 и разделы о том, что такое парадокс, и об условной независимости (страницы 1-3 и 8). © 2013 авторы; открытый доступ по лицензии Creative Commons Attribution (CC BY). Адаптировано в урок: численности и доли — из статьи. Числа таблицы 1 статья сама называет выдуманными: это стилизация по мотивам приёма в Беркли. Числа Mr. A и Ms. B — её гипотетический пример, где годы заменяют качество журнала. Ни те, ни другие не настоящие данные. Деревья по её таблицам и вычисленные по ним доли — урока."
+  },
+  "pattern": {
+    "id": "A9"
+  },
+  "model": {
+    "format": "mu-part/1",
+    "criteria": [
+      {
+        "id": "k.sex",
+        "label": {
+          "en": "sex",
+          "ru": "пол"
+        },
+        "claims": [
+          "c.table1"
+        ],
+        "values": [
+          {
+            "id": "m",
+            "label": {
+              "en": "men",
+              "ru": "мужчины"
+            }
+          },
+          {
+            "id": "f",
+            "label": {
+              "en": "women",
+              "ru": "женщины"
+            }
+          }
+        ]
+      },
+      {
+        "id": "k.fac",
+        "label": {
+          "en": "faculty",
+          "ru": "факультет"
+        },
+        "claims": [
+          "c.table1"
+        ],
+        "values": [
+          {
+            "id": "a",
+            "label": {
+              "en": "faculty A",
+              "ru": "факультет A"
+            }
+          },
+          {
+            "id": "b",
+            "label": {
+              "en": "faculty B",
+              "ru": "факультет B"
+            }
+          }
+        ]
+      },
+      {
+        "id": "k.adm",
+        "label": {
+          "en": "decision",
+          "ru": "решение"
+        },
+        "claims": [
+          "c.tableA"
+        ],
+        "values": [
+          {
+            "id": "acc",
+            "label": {
+              "en": "accepted",
+              "ru": "приняты"
+            }
+          },
+          {
+            "id": "rej",
+            "label": {
+              "en": "rejected",
+              "ru": "отклонены"
+            }
+          }
+        ]
+      },
+      {
+        "id": "k.auth",
+        "label": {
+          "en": "author",
+          "ru": "автор"
+        },
+        "claims": [
+          "c.abtable"
+        ],
+        "values": [
+          {
+            "id": "mra",
+            "label": {
+              "en": "Mr A",
+              "ru": "г-н А"
+            }
+          },
+          {
+            "id": "msb",
+            "label": {
+              "en": "Ms B",
+              "ru": "г-жа Б"
+            }
+          }
+        ]
+      },
+      {
+        "id": "k.year",
+        "label": {
+          "en": "year",
+          "ru": "год"
+        },
+        "claims": [
+          "c.abtable"
+        ],
+        "values": [
+          {
+            "id": "y10",
+            "label": {
+              "en": "2010",
+              "ru": "2010"
+            }
+          },
+          {
+            "id": "y11",
+            "label": {
+              "en": "2011",
+              "ru": "2011"
+            }
+          }
+        ]
+      }
+    ],
+    "trees": [
+      {
+        "id": "t.adm",
+        "label": {
+          "en": "Applicants to two faculties",
+          "ru": "Заявления на два факультета"
+        },
+        "root": "all",
+        "nodes": [
+          {
+            "id": "all",
+            "label": {
+              "en": "all applicants",
+              "ru": "все подавшие"
+            },
+            "count": {
+              "value": 2000,
+              "basis": "computed",
+              "claims": [
+                "c.total"
+              ],
+              "calc": {
+                "op": "sum",
+                "args": [
+                  1000,
+                  1000
+                ]
+              }
+            },
+            "split": "k.sex"
+          },
+          {
+            "id": "m",
+            "parent": "all",
+            "value": "m",
+            "count": {
+              "value": 1000,
+              "basis": "stated",
+              "claims": [
+                "c.total"
+              ]
+            },
+            "split": "k.fac"
+          },
+          {
+            "id": "f",
+            "parent": "all",
+            "value": "f",
+            "count": {
+              "value": 1000,
+              "basis": "stated",
+              "claims": [
+                "c.total"
+              ]
+            },
+            "split": "k.fac"
+          },
+          {
+            "id": "m.a",
+            "parent": "m",
+            "value": "a",
+            "count": {
+              "value": 900,
+              "basis": "computed",
+              "claims": [
+                "c.tableA"
+              ],
+              "calc": {
+                "op": "sum",
+                "args": [
+                  820,
+                  80
+                ]
+              }
+            },
+            "split": "k.adm"
+          },
+          {
+            "id": "m.b",
+            "parent": "m",
+            "value": "b",
+            "count": {
+              "value": 100,
+              "basis": "computed",
+              "claims": [
+                "c.tableB"
+              ],
+              "calc": {
+                "op": "sum",
+                "args": [
+                  20,
+                  80
+                ]
+              }
+            },
+            "split": "k.adm"
+          },
+          {
+            "id": "f.a",
+            "parent": "f",
+            "value": "a",
+            "count": {
+              "value": 700,
+              "basis": "computed",
+              "claims": [
+                "c.tableA"
+              ],
+              "calc": {
+                "op": "sum",
+                "args": [
+                  680,
+                  20
+                ]
+              }
+            },
+            "split": "k.adm"
+          },
+          {
+            "id": "f.b",
+            "parent": "f",
+            "value": "b",
+            "count": {
+              "value": 300,
+              "basis": "computed",
+              "claims": [
+                "c.tableB"
+              ],
+              "calc": {
+                "op": "sum",
+                "args": [
+                  100,
+                  200
+                ]
+              }
+            },
+            "split": "k.adm"
+          },
+          {
+            "id": "m.a.acc",
+            "parent": "m.a",
+            "value": "acc",
+            "count": {
+              "value": 820,
+              "basis": "stated",
+              "claims": [
+                "c.tableA"
+              ]
+            }
+          },
+          {
+            "id": "m.a.rej",
+            "parent": "m.a",
+            "value": "rej",
+            "count": {
+              "value": 80,
+              "basis": "stated",
+              "claims": [
+                "c.tableA"
+              ]
+            }
+          },
+          {
+            "id": "m.b.acc",
+            "parent": "m.b",
+            "value": "acc",
+            "count": {
+              "value": 20,
+              "basis": "stated",
+              "claims": [
+                "c.tableB"
+              ]
+            }
+          },
+          {
+            "id": "m.b.rej",
+            "parent": "m.b",
+            "value": "rej",
+            "count": {
+              "value": 80,
+              "basis": "stated",
+              "claims": [
+                "c.tableB"
+              ]
+            }
+          },
+          {
+            "id": "f.a.acc",
+            "parent": "f.a",
+            "value": "acc",
+            "count": {
+              "value": 680,
+              "basis": "stated",
+              "claims": [
+                "c.tableA"
+              ]
+            }
+          },
+          {
+            "id": "f.a.rej",
+            "parent": "f.a",
+            "value": "rej",
+            "count": {
+              "value": 20,
+              "basis": "stated",
+              "claims": [
+                "c.tableA"
+              ]
+            }
+          },
+          {
+            "id": "f.b.acc",
+            "parent": "f.b",
+            "value": "acc",
+            "count": {
+              "value": 100,
+              "basis": "stated",
+              "claims": [
+                "c.tableB"
+              ]
+            }
+          },
+          {
+            "id": "f.b.rej",
+            "parent": "f.b",
+            "value": "rej",
+            "count": {
+              "value": 200,
+              "basis": "stated",
+              "claims": [
+                "c.tableB"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "t.pap",
+        "label": {
+          "en": "Papers of Mr A and Ms B",
+          "ru": "Статьи г-на А и г-жи Б"
+        },
+        "root": "pall",
+        "nodes": [
+          {
+            "id": "pall",
+            "label": {
+              "en": "all papers",
+              "ru": "все статьи"
+            },
+            "count": {
+              "value": 200,
+              "basis": "computed",
+              "claims": [
+                "c.abtable"
+              ],
+              "calc": {
+                "op": "sum",
+                "args": [
+                  20,
+                  80,
+                  80,
+                  20
+                ]
+              }
+            },
+            "split": "k.auth"
+          },
+          {
+            "id": "mra",
+            "parent": "pall",
+            "value": "mra",
+            "count": {
+              "value": 100,
+              "basis": "computed",
+              "claims": [
+                "c.abtable"
+              ],
+              "calc": {
+                "op": "sum",
+                "args": [
+                  20,
+                  80
+                ]
+              }
+            },
+            "split": "k.year"
+          },
+          {
+            "id": "msb",
+            "parent": "pall",
+            "value": "msb",
+            "count": {
+              "value": 100,
+              "basis": "computed",
+              "claims": [
+                "c.abtable"
+              ],
+              "calc": {
+                "op": "sum",
+                "args": [
+                  80,
+                  20
+                ]
+              }
+            },
+            "split": "k.year"
+          },
+          {
+            "id": "mra.y10",
+            "parent": "mra",
+            "value": "y10",
+            "count": {
+              "value": 20,
+              "basis": "stated",
+              "claims": [
+                "c.abtable"
+              ]
+            },
+            "split": "k.adm"
+          },
+          {
+            "id": "mra.y11",
+            "parent": "mra",
+            "value": "y11",
+            "count": {
+              "value": 80,
+              "basis": "stated",
+              "claims": [
+                "c.abtable"
+              ]
+            },
+            "split": "k.adm"
+          },
+          {
+            "id": "msb.y10",
+            "parent": "msb",
+            "value": "y10",
+            "count": {
+              "value": 80,
+              "basis": "stated",
+              "claims": [
+                "c.abtable"
+              ]
+            },
+            "split": "k.adm"
+          },
+          {
+            "id": "msb.y11",
+            "parent": "msb",
+            "value": "y11",
+            "count": {
+              "value": 20,
+              "basis": "stated",
+              "claims": [
+                "c.abtable"
+              ]
+            },
+            "split": "k.adm"
+          },
+          {
+            "id": "mra.y10.acc",
+            "parent": "mra.y10",
+            "value": "acc",
+            "count": {
+              "value": 0,
+              "basis": "stated",
+              "claims": [
+                "c.abtable"
+              ]
+            }
+          },
+          {
+            "id": "mra.y10.rej",
+            "parent": "mra.y10",
+            "value": "rej",
+            "count": {
+              "value": 20,
+              "basis": "computed",
+              "claims": [
+                "c.abtable"
+              ],
+              "calc": {
+                "op": "difference",
+                "args": [
+                  20,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "id": "mra.y11.acc",
+            "parent": "mra.y11",
+            "value": "acc",
+            "count": {
+              "value": 60,
+              "basis": "stated",
+              "claims": [
+                "c.abtable"
+              ]
+            }
+          },
+          {
+            "id": "mra.y11.rej",
+            "parent": "mra.y11",
+            "value": "rej",
+            "count": {
+              "value": 20,
+              "basis": "computed",
+              "claims": [
+                "c.abtable"
+              ],
+              "calc": {
+                "op": "difference",
+                "args": [
+                  80,
+                  60
+                ]
+              }
+            }
+          },
+          {
+            "id": "msb.y10.acc",
+            "parent": "msb.y10",
+            "value": "acc",
+            "count": {
+              "value": 20,
+              "basis": "stated",
+              "claims": [
+                "c.abtable"
+              ]
+            }
+          },
+          {
+            "id": "msb.y10.rej",
+            "parent": "msb.y10",
+            "value": "rej",
+            "count": {
+              "value": 60,
+              "basis": "computed",
+              "claims": [
+                "c.abtable"
+              ],
+              "calc": {
+                "op": "difference",
+                "args": [
+                  80,
+                  20
+                ]
+              }
+            }
+          },
+          {
+            "id": "msb.y11.acc",
+            "parent": "msb.y11",
+            "value": "acc",
+            "count": {
+              "value": 20,
+              "basis": "stated",
+              "claims": [
+                "c.abtable"
+              ]
+            }
+          },
+          {
+            "id": "msb.y11.rej",
+            "parent": "msb.y11",
+            "value": "rej",
+            "count": {
+              "value": 0,
+              "basis": "computed",
+              "claims": [
+                "c.abtable"
+              ],
+              "calc": {
+                "op": "difference",
+                "args": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "rates": [
+      {
+        "id": "r.mA",
+        "tree": "t.adm",
+        "num": [
+          "m.a.acc"
+        ],
+        "den": [
+          "m.a"
+        ],
+        "percent": 91,
+        "digits": 0,
+        "claims": [
+          "c.within"
+        ],
+        "label": {
+          "en": "men accepted, A",
+          "ru": "приняты мужчины, A"
+        }
+      },
+      {
+        "id": "r.fA",
+        "tree": "t.adm",
+        "num": [
+          "f.a.acc"
+        ],
+        "den": [
+          "f.a"
+        ],
+        "percent": 97,
+        "digits": 0,
+        "claims": [
+          "c.within"
+        ],
+        "label": {
+          "en": "women accepted, A",
+          "ru": "приняты женщины, A"
+        }
+      },
+      {
+        "id": "r.mB",
+        "tree": "t.adm",
+        "num": [
+          "m.b.acc"
+        ],
+        "den": [
+          "m.b"
+        ],
+        "percent": 20,
+        "digits": 0,
+        "claims": [
+          "c.within"
+        ],
+        "label": {
+          "en": "men accepted, B",
+          "ru": "приняты мужчины, B"
+        }
+      },
+      {
+        "id": "r.fB",
+        "tree": "t.adm",
+        "num": [
+          "f.b.acc"
+        ],
+        "den": [
+          "f.b"
+        ],
+        "percent": 33,
+        "digits": 0,
+        "claims": [
+          "c.within"
+        ],
+        "label": {
+          "en": "women accepted, B",
+          "ru": "приняты женщины, B"
+        }
+      },
+      {
+        "id": "r.mAll",
+        "tree": "t.adm",
+        "num": [
+          "m.a.acc",
+          "m.b.acc"
+        ],
+        "den": [
+          "m"
+        ],
+        "percent": 84,
+        "digits": 0,
+        "claims": [
+          "c.overall"
+        ],
+        "label": {
+          "en": "men accepted, pooled",
+          "ru": "приняты мужчины, всего"
+        }
+      },
+      {
+        "id": "r.fAll",
+        "tree": "t.adm",
+        "num": [
+          "f.a.acc",
+          "f.b.acc"
+        ],
+        "den": [
+          "f"
+        ],
+        "percent": 78,
+        "digits": 0,
+        "claims": [
+          "c.overall"
+        ],
+        "label": {
+          "en": "women accepted, pooled",
+          "ru": "приняты женщины, всего"
+        }
+      },
+      {
+        "id": "r.A10",
+        "tree": "t.pap",
+        "num": [
+          "mra.y10.acc"
+        ],
+        "den": [
+          "mra.y10"
+        ],
+        "percent": 0,
+        "digits": 0,
+        "claims": [
+          "c.abyears"
+        ],
+        "label": {
+          "en": "Mr A, 2010",
+          "ru": "г-н А, 2010"
+        }
+      },
+      {
+        "id": "r.B10",
+        "tree": "t.pap",
+        "num": [
+          "msb.y10.acc"
+        ],
+        "den": [
+          "msb.y10"
+        ],
+        "percent": 25,
+        "digits": 0,
+        "claims": [
+          "c.abyears"
+        ],
+        "label": {
+          "en": "Ms B, 2010",
+          "ru": "г-жа Б, 2010"
+        }
+      },
+      {
+        "id": "r.A11",
+        "tree": "t.pap",
+        "num": [
+          "mra.y11.acc"
+        ],
+        "den": [
+          "mra.y11"
+        ],
+        "percent": 75,
+        "digits": 0,
+        "claims": [
+          "c.abyears"
+        ],
+        "label": {
+          "en": "Mr A, 2011",
+          "ru": "г-н А, 2011"
+        }
+      },
+      {
+        "id": "r.B11",
+        "tree": "t.pap",
+        "num": [
+          "msb.y11.acc"
+        ],
+        "den": [
+          "msb.y11"
+        ],
+        "percent": 100,
+        "digits": 0,
+        "claims": [
+          "c.abyears"
+        ],
+        "label": {
+          "en": "Ms B, 2011",
+          "ru": "г-жа Б, 2011"
+        }
+      },
+      {
+        "id": "r.Aall",
+        "tree": "t.pap",
+        "num": [
+          "mra.y10.acc",
+          "mra.y11.acc"
+        ],
+        "den": [
+          "mra"
+        ],
+        "percent": 60,
+        "digits": 0,
+        "claims": [
+          "c.abtable"
+        ],
+        "label": {
+          "en": "Mr A, both years",
+          "ru": "г-н А, оба года"
+        }
+      }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.table1",
+        "type": "claim",
+        "name": "Table 1 gives stylized admission figures for men and women in two faculties",
+        "provenance": "SOURCE",
+        "quote": "Table 1 shows stylized admission statistics for males and females in two faculties (A and B) that together constitute the Berkeley graduate program.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.fict",
+        "type": "claim",
+        "name": "the counts are fictitious",
+        "provenance": "SOURCE",
+        "quote": "The numbers are fictitious, designed to emphasize the key",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.total",
+        "type": "claim",
+        "name": "Table 1: 1000 applicants of each sex",
+        "provenance": "SOURCE",
+        "quote": "Total N | 1000 | 1000",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.tableA",
+        "type": "claim",
+        "name": "Table 1: faculty A accepts and rejects",
+        "provenance": "SOURCE",
+        "quote": "Faculty A | 820 | 80 | 680 | 20",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.tableB",
+        "type": "claim",
+        "name": "Table 1: faculty B accepts and rejects",
+        "provenance": "SOURCE",
+        "quote": "Faculty B | 20 | 80 | 100 | 200",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.combined",
+        "type": "claim",
+        "name": "Table 1: the two faculties combined",
+        "provenance": "SOURCE",
+        "quote": "Combined | 840 | 160 | 780 | 220",
+        "anchor": {
+          "page": 3
+        }
+      },
+      {
+        "id": "c.overall",
+        "type": "claim",
+        "name": "overall, fewer women than men were admitted",
+        "provenance": "SOURCE",
+        "quote": "Overall, proportionally fewer females than males were admitted into graduate school (84% males vs. 78% females).",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.within",
+        "type": "claim",
+        "name": "within each faculty, more women than men were admitted",
+        "provenance": "SOURCE",
+        "quote": "In both school A and B the proportion of females admitted is greater than that of males (97 vs. 91% in school A, and 33 vs. 20% percent in school B).",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.why",
+        "type": "claim",
+        "name": "the sexes apply in different proportions to schools with different thresholds",
+        "provenance": "SOURCE",
+        "quote": "In this example, SP arises because of different proportions of males and females attempt to enter schools that differ in their thresholds for accepting students",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.harder",
+        "type": "claim",
+        "name": "women try the more difficult schools in greater proportions",
+        "provenance": "SOURCE",
+        "quote": "A closer examination of the table shows that females try to get into the more difficult schools in greater proportions, and succeed more often.",
+        "anchor": {
+          "page": 8
+        }
+      },
+      {
+        "id": "c.causal",
+        "type": "claim",
+        "name": "the reversed rates are still compatible with several causal mechanisms",
+        "provenance": "SOURCE",
+        "quote": "these acceptance rates are still compatible, under various assumptions, with various causal mechanisms (including both bias against women or men).",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.mech",
+        "type": "claim",
+        "name": "a causal conclusion needs the underlying mechanisms",
+        "provenance": "SOURCE",
+        "quote": "to be able to draw causal conclusions, we must know what the underlying causal mechanisms of the observed patterns",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.abtable",
+        "type": "claim",
+        "name": "footnote 1: the papers of Mr. A and Ms. B by year",
+        "provenance": "SOURCE",
+        "quote": "2010 | 2011 | overall Mr. A | 0 of 20 | 60 of 80 | 60% Ms. B | 20 of 80 | 20 of 20",
+        "anchor": {
+          "page": 1
+        }
+      },
+      {
+        "id": "c.abyears",
+        "type": "claim",
+        "name": "Ms. B had the higher acceptance rate in both years",
+        "provenance": "SOURCE",
+        "quote": "However, Ms. B notes that her acceptance rates were higher in both 2010 (25 vs. 0%) and 2011 (100 vs. 75%)",
+        "anchor": {
+          "page": 1
+        }
+      },
+      {
+        "id": "c.years",
+        "type": "claim",
+        "name": "the years stand in for journal quality",
+        "provenance": "SOURCE",
+        "quote": "The years in this example are substitutes for the true relevant variable, namely journal quality (together with diverging base rates of submission).",
+        "anchor": {
+          "page": 1
+        }
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n12"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.table1",
+        "also": [
+          "c.fict",
+          "c.total"
+        ],
+        "needs": [],
+        "shows": {
+          "tree": "t.adm",
+          "nodes": [
+            "all",
+            "m",
+            "f"
+          ],
+          "focus": [
+            "all"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.overall",
+        "also": [],
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "focus": [
+            "m",
+            "f"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "compare",
+          "a": {
+            "tree": "t.adm",
+            "num": [
+              "m.a.acc"
+            ],
+            "den": [
+              "m.a"
+            ]
+          },
+          "b": {
+            "tree": "t.adm",
+            "num": [
+              "f.a.acc"
+            ],
+            "den": [
+              "f.a"
+            ]
+          },
+          "options": [
+            "o.lower",
+            "o.same",
+            "o.higher"
+          ],
+          "choices": [
+            "o.lower",
+            "o.same",
+            "o.higher"
+          ]
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "derive",
+        "type": "evidence",
+        "claim": "c.tableA",
+        "also": [],
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "nodes": [
+            "m.a",
+            "f.a",
+            "m.a.acc",
+            "m.a.rej",
+            "f.a.acc",
+            "f.a.rej"
+          ],
+          "focus": [
+            "m.a",
+            "m.a.acc"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "share",
+          "tree": "t.adm",
+          "num": [
+            "m.a.acc"
+          ],
+          "den": [
+            "m.a"
+          ],
+          "digits": 0,
+          "line": "accA"
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "derive",
+        "type": "evidence",
+        "claim": "c.tableB",
+        "also": [],
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "nodes": [
+            "m.b",
+            "f.b",
+            "m.b.acc",
+            "m.b.rej",
+            "f.b.acc",
+            "f.b.rej"
+          ],
+          "focus": [
+            "f.b",
+            "f.b.acc"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "share",
+          "tree": "t.adm",
+          "num": [
+            "f.b.acc"
+          ],
+          "den": [
+            "f.b"
+          ],
+          "digits": 0,
+          "line": "accB"
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "part",
+        "type": "evidence",
+        "claim": "c.within",
+        "also": [
+          "c.tableA",
+          "c.tableB"
+        ],
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "focus": [
+            "m.a.acc",
+            "f.a.acc",
+            "m.b.acc",
+            "f.b.acc"
+          ],
+          "rates": [
+            "r.mA",
+            "r.fA",
+            "r.mB",
+            "r.fB"
+          ]
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "derive",
+        "type": "mechanism",
+        "claim": "c.tableB",
+        "also": [
+          "c.total"
+        ],
+        "needs": [
+          "n5"
+        ],
+        "shows": {
+          "focus": [
+            "f",
+            "f.b"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "share",
+          "tree": "t.adm",
+          "num": [
+            "f.b"
+          ],
+          "den": [
+            "f"
+          ],
+          "digits": 0,
+          "line": "toB"
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.why",
+        "also": [
+          "c.harder"
+        ],
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "focus": [
+            "m.b",
+            "f.b",
+            "m.a",
+            "f.a"
+          ]
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "derive",
+        "type": "outcome",
+        "claim": "c.tableA",
+        "also": [
+          "c.tableB",
+          "c.total"
+        ],
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "focus": [
+            "f.a.acc",
+            "f.b.acc"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "count",
+          "tree": "t.adm",
+          "of": [
+            "f.a.acc",
+            "f.b.acc"
+          ],
+          "line": "accF"
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "part",
+        "type": "outcome",
+        "claim": "c.overall",
+        "also": [
+          "c.combined",
+          "c.total",
+          "c.harder"
+        ],
+        "needs": [
+          "n8"
+        ],
+        "shows": {
+          "focus": [
+            "m.a.acc",
+            "m.b.acc",
+            "m"
+          ],
+          "rates": [
+            "r.mAll",
+            "r.fAll"
+          ]
+        }
+      },
+      {
+        "id": "n10",
+        "question": "q1",
+        "kind": "recap",
+        "type": "principle",
+        "claim": "c.causal",
+        "also": [
+          "c.mech",
+          "c.within"
+        ],
+        "needs": [
+          "n9"
+        ],
+        "shows": {
+          "focus": [
+            "m.a",
+            "f.a",
+            "m.b",
+            "f.b",
+            "all"
+          ]
+        }
+      },
+      {
+        "id": "n11",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.abyears",
+        "also": [
+          "c.abtable"
+        ],
+        "needs": [
+          "n10"
+        ],
+        "shows": {
+          "tree": "t.pap",
+          "nodes": [
+            "pall",
+            "mra",
+            "msb",
+            "mra.y10",
+            "mra.y11",
+            "msb.y10",
+            "msb.y11",
+            "mra.y10.acc",
+            "mra.y10.rej",
+            "mra.y11.acc",
+            "mra.y11.rej",
+            "msb.y10.acc",
+            "msb.y10.rej",
+            "msb.y11.acc",
+            "msb.y11.rej"
+          ],
+          "focus": [
+            "mra",
+            "msb"
+          ],
+          "rates": [
+            "r.A10",
+            "r.B10",
+            "r.A11",
+            "r.B11"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "compare",
+          "a": {
+            "tree": "t.pap",
+            "num": [
+              "mra.y10.acc",
+              "mra.y11.acc"
+            ],
+            "den": [
+              "mra"
+            ]
+          },
+          "b": {
+            "tree": "t.pap",
+            "num": [
+              "msb.y10.acc",
+              "msb.y11.acc"
+            ],
+            "den": [
+              "msb"
+            ]
+          },
+          "options": [
+            "o.lower",
+            "o.same",
+            "o.higher"
+          ],
+          "choices": [
+            "o.lower",
+            "o.same",
+            "o.higher"
+          ]
+        }
+      },
+      {
+        "id": "n12",
+        "question": "q1",
+        "kind": "transfer",
+        "type": "principle",
+        "claim": "c.abtable",
+        "also": [
+          "c.years"
+        ],
+        "needs": [
+          "n11"
+        ],
+        "shows": {
+          "focus": [
+            "msb.y10",
+            "msb.y11",
+            "msb.y10.acc",
+            "msb.y11.acc"
+          ],
+          "rates": [
+            "r.Aall"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "share",
+          "tree": "t.pap",
+          "num": [
+            "msb.y10.acc",
+            "msb.y11.acc"
+          ],
+          "den": [
+            "msb"
+          ],
+          "digits": 0,
+          "line": "papB"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "Pooled and split admissions",
+      "q1.label": "Does the pooled gap between men and women hold within each faculty, and which comparison speaks to bias?",
+      "q1.hook": "Who fares better?",
+      "q1.hookBody": "84% of men but 78% of women are admitted. Does the gap hold inside each faculty, and which comparison speaks to bias?",
+      "n1.title": "Two faculties, two sexes",
+      "n1.body": "1000 men and 1000 women apply to faculties A and B. The counts are invented, stylized after Berkeley; they are not real admissions.",
+      "n2.title": "Guess before splitting",
+      "n2.body": "Overall, 84% of men but only 78% of women are accepted. Inside faculty A, is the women's rate lower, the same or higher than the men's?",
+      "n3.title": "Faculty A",
+      "n3.body": "Faculty A accepted 820 men and rejected 80; it accepted 680 women and rejected 20.",
+      "n3.ask": "What percentage of the men who applied to A were accepted? Whole number:",
+      "n4.title": "Faculty B",
+      "n4.body": "Faculty B accepted 20 men and rejected 80; it accepted 100 women and rejected 200.",
+      "n4.ask": "What percentage of the women who applied to B were accepted? Whole number:",
+      "n5.title": "Within each faculty",
+      "n5.body": "In both faculties women are accepted more often: 97 vs 91% in A, 33 vs 20% in B. Split by faculty, the comparison turns round.",
+      "n6.title": "Where did they apply?",
+      "n6.body": "Faculty B rejects most of those who apply; faculty A rejects few. Now look at where the 1000 women applied.",
+      "n6.ask": "What percentage of the women applied to faculty B? Whole number:",
+      "n7.title": "Different mixes",
+      "n7.body": "Far fewer men applied to B. Men and women went in different proportions to faculties with different thresholds for accepting students.",
+      "n8.title": "Pool the faculties",
+      "n8.body": "The overall figures ignore the faculty: they add up each sex's accepted applicants across A and B.",
+      "n8.ask": "How many of the 1000 women were accepted in all?",
+      "n9.title": "The pooled reversal",
+      "n9.body": "Pooled, 840 of 1000 men but 780 of 1000 women were accepted: 84% against 78%. A larger share of women than of men applied where rejection is common.",
+      "n10.title": "Which comparison speaks?",
+      "n10.body": "To ask if faculties' decisions favour one sex, compare within faculties. Yet those rates fit several causal stories, bias against women or men; a conclusion needs the mechanism.",
+      "n11.title": "Two researchers",
+      "n11.body": "Ms B's rate beat Mr A's in 2010 (25 vs 0%) and 2011 (100 vs 75%). Over all their papers, is hers lower, the same or higher?",
+      "n12.title": "Count her papers",
+      "n12.body": "Ms B had 20 of 80 papers accepted in 2010 and 20 of 20 in 2011. The years stand in for journal quality.",
+      "n12.ask": "What percentage of all Ms B's papers were accepted? Whole number:",
+      "opt.lower": "lower",
+      "opt.same": "the same",
+      "opt.higher": "higher",
+      "line.of": "{n} of {d}",
+      "line.accA": "men accepted, A",
+      "line.accB": "women accepted, B",
+      "line.toB": "women applying to B",
+      "line.accF": "women accepted in all",
+      "line.papB": "Ms B, both years"
+    },
+    "ru": {
+      "title": "Общий и раздельный приём",
+      "q1.label": "Сохраняется ли общий разрыв между мужчинами и женщинами внутри каждого факультета и какое сравнение говорит о предвзятости?",
+      "q1.hook": "Кому везёт больше?",
+      "q1.hookBody": "Принято 84% мужчин, но лишь 78% женщин. Сохраняется ли разрыв внутри каждого факультета и какое сравнение говорит о предвзятости?",
+      "n1.title": "Два факультета, два пола",
+      "n1.body": "1000 мужчин и 1000 женщин подают заявления на факультеты A и B. Числа выдуманы по мотивам Беркли; это не настоящие данные о приёме.",
+      "n2.title": "Угадайте до разбивки",
+      "n2.body": "Всего принято 84% мужчин и лишь 78% женщин. На факультете A доля принятых женщин ниже, такая же или выше, чем у мужчин?",
+      "n3.title": "Факультет A",
+      "n3.body": "Факультет A принял 820 мужчин и отклонил 80; женщин он принял 680 и отклонил 20.",
+      "n3.ask": "Какой процент подавших на A мужчин принят? Целым числом:",
+      "n4.title": "Факультет B",
+      "n4.body": "Факультет B принял 20 мужчин и отклонил 80; женщин он принял 100 и отклонил 200.",
+      "n4.ask": "Какой процент подавших на B женщин принят? Целым числом:",
+      "n5.title": "Внутри каждого факультета",
+      "n5.body": "На обоих факультетах женщин принимают чаще: 97 против 91% на A, 33 против 20% на B. После разбивки сравнение переворачивается.",
+      "n6.title": "Куда подавали заявления?",
+      "n6.body": "Факультет B отклоняет большинство подавших, факультет A — немногих. Посмотрим, куда подали заявления 1000 женщин.",
+      "n6.ask": "Какой процент женщин подал на факультет B? Целым числом:",
+      "n7.title": "Разный состав",
+      "n7.body": "Мужчин на B подало гораздо меньше. Мужчины и женщины шли в разных пропорциях на факультеты с разными порогами приёма.",
+      "n8.title": "Объединим факультеты",
+      "n8.body": "Общие цифры не смотрят на факультет: они складывают принятых каждого пола на A и B.",
+      "n8.ask": "Сколько из 1000 женщин принято всего?",
+      "n9.title": "Переворот при объединении",
+      "n9.body": "Вместе принято 840 из 1000 мужчин, но 780 из 1000 женщин: 84% против 78%. Доля женщин, подававших туда, где чаще отказывают, больше доли мужчин.",
+      "n10.title": "Какое сравнение говорит?",
+      "n10.body": "О решениях факультетов говорит сравнение внутри них. Но и эти доли совместимы с разными причинами, с предвзятостью против женщин или мужчин; для вывода нужен механизм.",
+      "n11.title": "Двое исследователей",
+      "n11.body": "В 2010 и 2011 г-жа Б опережает г-на А: 25 против 0%, 100 против 75% принятых. По всем их статьям её доля ниже, такая же или выше?",
+      "n12.title": "Посчитаем её статьи",
+      "n12.body": "У г-жи Б принято 20 из 80 статей в 2010 и 20 из 20 в 2011. Годы здесь заменяют качество журналов.",
+      "n12.ask": "Какой процент всех статей г-жи Б принят? Целым числом:",
+      "opt.lower": "ниже",
+      "opt.same": "такая же",
+      "opt.higher": "выше",
+      "line.of": "{n} из {d}",
+      "line.accA": "приняты мужчины, A",
+      "line.accB": "приняты женщины, B",
+      "line.toB": "женщины, подавшие на B",
+      "line.accF": "всего принято женщин",
+      "line.papB": "г-жа Б, оба года"
+    }
+  }
+}

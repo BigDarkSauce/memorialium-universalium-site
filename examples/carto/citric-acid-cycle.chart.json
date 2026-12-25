@@ -1,0 +1,86 @@
+{
+  "id": "citric-acid-cycle",
+  "kind": "statechart",
+  "title": "One turn of the citric acid cycle",
+  "epistemic": {
+    "represents": "One acetyl-CoA in a liver cell, burned by the citric acid cycle in the mitochondrial matrix, with the branch that leaves the cycle as itaconate",
+    "question": "What states does the cycle pass through on its way from acetyl-CoA to carbon dioxide, NADH, FADH2 and ATP, and what can branch off it?",
+    "assumptions": [
+      "The cycle runs in the mitochondrial matrix; pyruvate dehydrogenase has already made the acetyl-CoA",
+      "Every turn begins with oxaloacetate waiting to condense with the acetyl-CoA that has just arrived",
+      "The carbon that leaves as itaconate never comes back into the cycle"
+    ],
+    "simplifications": [
+      "Counters run over the two charted turns; the second turn adds the same yield again",
+      "Two turns are charted: enough to show that oxaloacetate is regenerated and can condense again",
+      "Enzyme concentrations, compartment barriers and the electron transport chain itself are not modelled"
+    ],
+    "behaviour": "deterministic",
+    "establishes": [
+      "The order of the eight reactions and the two decarboxylations",
+      "That a full turn hands over three NADH, one FADH2, one ATP and two carbon dioxide",
+      "That oxaloacetate is regenerated, so the cycle can run again",
+      "That the aconitate branch is a one-way exit for the carbon"
+    ],
+    "cannot": [
+      "Say how fast the cycle turns over",
+      "Chart pyruvate dehydrogenase, which is a separate chart",
+      "Say what happens to the itaconate once it has left"
+    ],
+    "check": {
+      "kind": "check",
+      "prompt": "A full turn has just finished and oxaloacetate has been regenerated. How many NADH has the cycle made so far, and can the cycle run again?",
+      "options": [
+        { "text": "One NADH; the cycle is finished", "why": "No: the first turn makes three NADH, and the regenerated oxaloacetate can condense with the next acetyl-CoA." },
+        { "text": "Three NADH; yes, oxaloacetate can condense again", "why": "Yes: the turn made three NADH (one at isocitrate dehydrogenase, one at alpha-ketoglutarate dehydrogenase, one at malate dehydrogenase), and oxaloacetate is back at the start of the cycle." }
+      ],
+      "answer": 1
+    }
+  },
+  "nodes": [
+    { "id": "acetyl", "label": "Acetyl-CoA arrives, oxaloacetate ready", "kind": "initial" },
+    { "id": "citrate", "label": "Citrate", "kind": "state" },
+    { "id": "aconitate", "label": "Aconitate", "kind": "state" },
+    { "id": "itaconate", "label": "Itaconate: the carbon has left the cycle", "kind": "terminal" },
+    { "id": "isocitrate", "label": "Isocitrate", "kind": "state" },
+    { "id": "akg", "label": "Alpha-ketoglutarate", "kind": "state" },
+    { "id": "succinyl", "label": "Succinyl-CoA", "kind": "state" },
+    { "id": "succinate", "label": "Succinate", "kind": "state" },
+    { "id": "fumarate", "label": "Fumarate", "kind": "state" },
+    { "id": "malate", "label": "Malate", "kind": "state" },
+    { "id": "oaa", "label": "Oxaloacetate regenerated", "kind": "state" },
+    { "id": "burned", "label": "The turn's yield handed over: CO2, NADH, FADH2, ATP", "kind": "terminal" }
+  ],
+  "vars": {
+    "nadh": { "type": "int", "min": 0, "max": 6, "init": 0, "unit": "NADH", "source": "illustrative" },
+    "co2": { "type": "int", "min": 0, "max": 4, "init": 0, "unit": "CO2", "source": "illustrative" },
+    "atp": { "type": "int", "min": 0, "max": 2, "init": 0, "unit": "ATP", "source": "illustrative" }
+  },
+  "edges": [
+    { "id": "condense", "from": "acetyl", "to": "citrate", "label": "oxaloacetate condenses with acetyl-CoA (citrate synthase)" },
+    { "id": "dehydrate", "from": "citrate", "to": "aconitate", "label": "aconitase takes the water away (iron-sulfur cluster)" },
+    { "id": "rehydrate", "from": "aconitate", "to": "isocitrate", "label": "aconitase puts the water back" },
+    { "id": "branch", "from": "aconitate", "to": "itaconate", "label": "aconitate decarboxylase cuts the branch", "effect": { "co2": "co2 + 1" } },
+    { "id": "first_decarboxylation", "from": "isocitrate", "to": "akg", "label": "isocitrate dehydrogenase oxidises, releasing CO2", "effect": { "nadh": "nadh + 1", "co2": "co2 + 1" } },
+    { "id": "second_decarboxylation", "from": "akg", "to": "succinyl", "label": "alpha-ketoglutarate dehydrogenase oxidises, releasing CO2", "effect": { "nadh": "nadh + 1", "co2": "co2 + 1" } },
+    { "id": "substrate_level", "from": "succinyl", "to": "succinate", "label": "succinyl-CoA synthetase makes ATP on the spot", "effect": { "atp": "atp + 1" } },
+    { "id": "to_fumarate", "from": "succinate", "to": "fumarate", "label": "succinate dehydrogenase hands two H atoms to FAD" },
+    { "id": "hydrate", "from": "fumarate", "to": "malate", "label": "fumarase adds water" },
+    { "id": "oxidise_malate", "from": "malate", "to": "oaa", "label": "malate dehydrogenase oxidises, giving NADH", "effect": { "nadh": "nadh + 1" } },
+    { "id": "next_turn", "from": "oaa", "to": "citrate", "label": "the next acetyl-CoA condenses with oxaloacetate again", "guard": "nadh < 6" },
+    { "id": "deliver", "from": "oaa", "to": "burned", "label": "carbon and electrons go to the transport chain", "guard": "nadh >= 6" }
+  ],
+  "props": [
+    { "id": "turn-makes-three", "kind": "invariant", "expr": "state != 'oaa' || nadh >= 3", "expect": "holds", "text": "No turn ever ends with fewer than three NADH" },
+    { "id": "yield-is-three-nadh", "kind": "invariant", "expr": "state != 'burned' || nadh == 6", "expect": "holds", "text": "Two turns hand over six NADH" },
+    { "id": "yield-is-four-co2", "kind": "invariant", "expr": "state != 'burned' || co2 == 4", "expect": "holds", "text": "Two turns release four carbon dioxide" },
+    { "id": "yield-is-two-atp", "kind": "invariant", "expr": "state != 'burned' || atp == 2", "expect": "holds", "text": "Two turns make two ATP by substrate-level phosphorylation" },
+    { "id": "branch-loses-one-carbon", "kind": "invariant", "expr": "state != 'itaconate' || co2 % 2 == 1", "expect": "holds", "text": "The itaconate branch always takes exactly one carbon with it" },
+    { "id": "first-turn-ends", "kind": "reach", "expr": "state == 'oaa' && nadh == 3", "expect": "holds", "text": "The first turn ends in regenerated oxaloacetate with its three NADH" },
+    { "id": "second-turn-ends", "kind": "reach", "expr": "state == 'oaa' && nadh == 6", "expect": "holds", "text": "The second turn ends in regenerated oxaloacetate with six NADH" },
+    { "id": "atp-each-turn", "kind": "reach", "expr": "state == 'succinate' && atp == 2", "expect": "holds", "text": "Each turn makes its own ATP on the way to succinate" },
+    { "id": "yield-hands-over", "kind": "reach", "state": "burned", "expect": "holds", "text": "The cycle can finish and hand its yield to the chain" },
+    { "id": "branch-is-reachable", "kind": "reach", "state": "itaconate", "expect": "holds", "text": "The cycle can leave through the itaconate branch" },
+    { "id": "carbon-leaves-for-good", "kind": "never", "expr": "state == 'itaconate'", "expect": "violated", "text": "Itaconate is a one-way exit: carbon that leaves this way never returns to the cycle" }
+  ]
+}

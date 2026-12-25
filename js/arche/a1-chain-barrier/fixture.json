@@ -1,0 +1,12 @@
+{
+  "what": "The one complete lesson of this pattern, used by its tests and by the demo page. It is kept once, as the lesson file, so the fixture cannot drift from it.",
+  "lesson": "../../../examples/slices/s1-thylakoid.lesson.json",
+  "demo": "/assets/s1-pattern-demo.html?q=q1&reveal=n1,n2,n3,n4&run=8",
+  "tests": ["tests/arche-a1.test.mjs", "tests/arche-a1-focus.test.mjs", "tests/figure-models.test.mjs"],
+  "walks": {
+    "q1": ["n1", "n2", "n3", "n4", "n5", "n7", "n8", "n9"],
+    "q1.branch.o.count": ["n1", "n2", "n3", "n4", "n5", "n6b"],
+    "q1.branch.o.electron": ["n1", "n2", "n3", "n4", "n5", "n6a"],
+    "q2": ["m1", "m2", "m3", "m4", "m5", "m6", "m7"]
+  }
+}

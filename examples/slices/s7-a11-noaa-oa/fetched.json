@@ -1,0 +1,12 @@
+{
+  "id": "s7-a11-noaa-oa",
+  "kind": "pdf",
+  "url": "https://sciencecouncil.noaa.gov/wp-content/uploads/2022/07/A3.pdf",
+  "title": "State of the Science Fact Sheet: Ocean Acidification (NOAA, December 2018)",
+  "publisher": "National Oceanic and Atmospheric Administration (NOAA Science Council)",
+  "licence": "A work of a US federal agency, in the public domain in the US; the fact sheet's own text does not state a licence",
+  "bytes": 242135,
+  "sha256": "c7bf47e0c67e1d615193f0ba4fd3479b725f6b7b8781567d93017d8e504e70aa",
+  "fetched": "2026-11-16",
+  "note": "Read only, never executed: parsed by the project's own loader (tools/fixtures/load.mjs) into ../s7-a11-ocean.source.json."
+}

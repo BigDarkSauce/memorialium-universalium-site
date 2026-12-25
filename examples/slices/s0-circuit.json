@@ -1,0 +1,469 @@
+{
+  "schema": "mu-s0-lesson/1",
+  "id": "s0-circuit",
+  "title": "A simple circuit",
+  "provenance": "ILLUSTRATION",
+  "note": "Hand-written for slice S0. It is not compiled from a document; S1 replaces it with a lesson built from the knowledge graph.",
+  "question": {
+    "id": "q1",
+    "label": "The dark lamp",
+    "card": {
+      "eyebrow": "Question",
+      "title": "Why does it go dark?",
+      "body": "A lamp glows. Someone opens a switch far from it, and the lamp goes dark at once. Build the circuit to find out why.",
+      "ru": {
+        "eyebrow": "Вопрос",
+        "title": "Почему лампа гаснет?",
+        "body": "Лампа горит. Кто-то размыкает выключатель вдали от неё, и лампа сразу гаснет. Соберите цепь, чтобы понять почему."
+      }
+    },
+    "ru": {
+      "label": "Тёмная лампа"
+    }
+  },
+  "names": {
+    "board": [
+      "board"
+    ],
+    "battery": [
+      "battery"
+    ],
+    "switch": [
+      "switch",
+      "blade"
+    ],
+    "lamp": [
+      "lamp"
+    ],
+    "resistor": [
+      "resistor"
+    ],
+    "w1": [
+      "wire"
+    ],
+    "w2": [
+      "wire"
+    ],
+    "w3": [
+      "wire"
+    ],
+    "w4": [
+      "wire"
+    ],
+    "current": [
+      "current"
+    ]
+  },
+  "spec": {
+    "parts": [
+      {
+        "id": "board",
+        "part": "board"
+      },
+      {
+        "id": "battery",
+        "part": "battery",
+        "params": {
+          "volts": 1.5
+        }
+      },
+      {
+        "id": "switch",
+        "part": "switch-knife",
+        "params": {
+          "closed": false
+        }
+      },
+      {
+        "id": "lamp",
+        "part": "lamp",
+        "params": {
+          "glow": 0
+        }
+      },
+      {
+        "id": "resistor",
+        "part": "resistor",
+        "params": {
+          "ohms": 10
+        }
+      },
+      {
+        "id": "w1",
+        "part": "wire",
+        "params": {
+          "tone": "red"
+        }
+      },
+      {
+        "id": "w2",
+        "part": "wire",
+        "params": {
+          "tone": "red"
+        }
+      },
+      {
+        "id": "w3",
+        "part": "wire",
+        "params": {
+          "tone": "black"
+        }
+      },
+      {
+        "id": "w4",
+        "part": "wire",
+        "params": {
+          "tone": "black"
+        }
+      }
+    ],
+    "joins": [
+      {
+        "a": "battery.base",
+        "b": "board.nw"
+      },
+      {
+        "a": "switch.base",
+        "b": "board.sw"
+      },
+      {
+        "a": "lamp.base",
+        "b": "board.se"
+      },
+      {
+        "a": "resistor.base",
+        "b": "board.ne"
+      },
+      {
+        "a": "w1.a",
+        "b": "battery.plus"
+      },
+      {
+        "a": "w1.b",
+        "b": "switch.a"
+      },
+      {
+        "a": "w2.a",
+        "b": "switch.b"
+      },
+      {
+        "a": "w2.b",
+        "b": "lamp.a"
+      },
+      {
+        "a": "w3.a",
+        "b": "lamp.b"
+      },
+      {
+        "a": "w3.b",
+        "b": "resistor.a"
+      },
+      {
+        "a": "w4.a",
+        "b": "resistor.b"
+      },
+      {
+        "a": "w4.b",
+        "b": "battery.minus"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "current",
+        "kind": "bead",
+        "along": [
+          "w1",
+          "w2",
+          "w3",
+          "w4"
+        ]
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "kind": "whole",
+      "adds": [
+        "board"
+      ],
+      "pose": "diagram",
+      "card": {
+        "eyebrow": "Build",
+        "title": "Start with a board",
+        "body": "Every part will be fastened to this board, so you can see what touches what.",
+        "ru": {
+          "eyebrow": "Сборка",
+          "title": "Сначала доска",
+          "body": "Каждая деталь будет закреплена на этой доске, чтобы было видно, что с чем соприкасается."
+        }
+      }
+    },
+    {
+      "id": "b2",
+      "kind": "part",
+      "adds": [
+        "battery"
+      ],
+      "pose": "diagram",
+      "card": {
+        "eyebrow": "Build",
+        "title": "Add the battery",
+        "body": "The battery has two ends, plus and minus. It can push charge out of one end only if charge returns to the other.",
+        "ru": {
+          "eyebrow": "Сборка",
+          "title": "Добавьте батарейку",
+          "body": "У батарейки два конца, плюс и минус. Она выталкивает заряд из одного конца, только если заряд возвращается к другому."
+        }
+      }
+    },
+    {
+      "id": "b3",
+      "kind": "part",
+      "adds": [
+        "switch",
+        "w1"
+      ],
+      "pose": "diagram",
+      "card": {
+        "eyebrow": "Build",
+        "title": "A wire to the switch",
+        "body": "A wire joins the battery's plus end to the switch. The switch is open: its blade touches only one side.",
+        "ru": {
+          "eyebrow": "Сборка",
+          "title": "Провод к выключателю",
+          "body": "Провод соединяет плюс батарейки с выключателем. Выключатель разомкнут: его нож касается только одной стороны."
+        }
+      }
+    },
+    {
+      "id": "b4",
+      "kind": "part",
+      "adds": [
+        "lamp",
+        "w2"
+      ],
+      "pose": "diagram",
+      "card": {
+        "eyebrow": "Build",
+        "title": "Then the lamp",
+        "body": "A second wire runs from the switch to the lamp. The lamp is dark: nothing flows yet.",
+        "ru": {
+          "eyebrow": "Сборка",
+          "title": "Затем лампа",
+          "body": "Второй провод идёт от выключателя к лампе. Лампа тёмная: пока ничего не течёт."
+        }
+      }
+    },
+    {
+      "id": "b5",
+      "kind": "part",
+      "adds": [
+        "resistor",
+        "w3"
+      ],
+      "pose": "diagram",
+      "card": {
+        "eyebrow": "Build",
+        "title": "A resistor in line",
+        "body": "The resistor follows the lamp. It limits how much can flow, which protects the lamp.",
+        "ru": {
+          "eyebrow": "Сборка",
+          "title": "Резистор в цепи",
+          "body": "Резистор стоит после лампы. Он ограничивает то, сколько может течь, и этим защищает лампу."
+        }
+      }
+    },
+    {
+      "id": "b6",
+      "kind": "part",
+      "adds": [
+        "w4"
+      ],
+      "pose": "object",
+      "lift": true,
+      "card": {
+        "eyebrow": "See it whole",
+        "title": "One ring, one gap",
+        "body": "The last wire returns to the battery's minus end. The parts now form one unbroken ring, except for the gap at the switch.",
+        "ru": {
+          "eyebrow": "Целиком",
+          "title": "Одно кольцо, один разрыв",
+          "body": "Последний провод возвращается к минусу батарейки. Детали образуют одно сплошное кольцо, кроме разрыва у выключателя."
+        }
+      }
+    },
+    {
+      "id": "b7",
+      "kind": "run",
+      "adds": [
+        "current"
+      ],
+      "pose": "object",
+      "sets": {
+        "switch": {
+          "closed": true
+        },
+        "lamp": {
+          "glow": 1
+        },
+        "current": {
+          "running": true
+        }
+      },
+      "card": {
+        "eyebrow": "Run",
+        "title": "Close the switch",
+        "body": "The blade closes the gap. Current runs around the whole ring at once, and the lamp glows.",
+        "ru": {
+          "eyebrow": "Пуск",
+          "title": "Замкните выключатель",
+          "body": "Нож закрывает разрыв. Ток сразу идёт по всему кольцу, и лампа загорается."
+        }
+      }
+    },
+    {
+      "id": "b8",
+      "kind": "predict",
+      "adds": [],
+      "pose": "object",
+      "card": {
+        "eyebrow": "Predict",
+        "title": "Now open it again",
+        "body": "Before the switch opens, decide: what will the lamp and the current do?",
+        "ru": {
+          "eyebrow": "Прогноз",
+          "title": "Теперь разомкните снова",
+          "body": "Прежде чем выключатель разомкнётся, решите: что будет с лампой и током?"
+        }
+      },
+      "predict": {
+        "choices": [
+          {
+            "id": "a",
+            "label": "The lamp dims slowly as the current drains away.",
+            "ru": {
+              "label": "Лампа медленно тускнеет, пока ток утекает."
+            }
+          },
+          {
+            "id": "b",
+            "label": "The lamp goes dark at once; the current stops everywhere.",
+            "ru": {
+              "label": "Лампа гаснет сразу; ток прекращается везде."
+            }
+          },
+          {
+            "id": "c",
+            "label": "The lamp stays lit; the current finds another way.",
+            "ru": {
+              "label": "Лампа горит; ток находит другой путь."
+            }
+          }
+        ],
+        "correct": "b",
+        "after": {
+          "sets": {
+            "switch": {
+              "closed": false
+            },
+            "lamp": {
+              "glow": 0
+            },
+            "current": {
+              "running": false
+            }
+          },
+          "card": {
+            "eyebrow": "What happened",
+            "title": "Dark at once",
+            "body": "Current needs an unbroken ring. One gap anywhere stops it everywhere, so the lamp goes dark immediately.",
+            "ru": {
+              "eyebrow": "Что произошло",
+              "title": "Сразу темно",
+              "body": "Току нужно сплошное кольцо. Один разрыв где угодно останавливает его везде, поэтому лампа гаснет мгновенно."
+            }
+          },
+          "right": "You predicted it.",
+          "wrong": "Not what you predicted. Watch the ring: the gap is the whole story.",
+          "ru": {
+            "right": "Вы это предсказали.",
+            "wrong": "Не так, как вы предсказали. Смотрите на кольцо: всё дело в разрыве."
+          }
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Synthesis",
+      "provenance": "ILLUSTRATION",
+      "text": "This lesson was written by hand for the S0 slice. Its claims are standard circuit theory and are not yet tied to a document quote.",
+      "ru": {
+        "label": "Синтез",
+        "text": "Этот урок написан вручную для среза S0. Его утверждения взяты из стандартной теории цепей и пока не привязаны к цитате из документа."
+      }
+    }
+  ],
+  "contract": {
+    "represents": "A battery, a knife switch, a lamp and a resistor joined in one series loop.",
+    "assumes": [
+      "Ideal wires with no resistance.",
+      "The lamp lights the instant current flows."
+    ],
+    "omits": [
+      "How fast the change travels along the wire.",
+      "Heating of the filament over time."
+    ],
+    "cannot": "It cannot tell you the brightness for other voltages or resistances; no values are computed in S0.",
+    "ru": {
+      "represents": "Батарейка, рубильник, лампа и резистор, соединённые в одну последовательную цепь.",
+      "assumes": [
+        "Идеальные провода без сопротивления.",
+        "Лампа загорается в тот же миг, когда идёт ток."
+      ],
+      "omits": [
+        "Как быстро изменение идёт по проводу.",
+        "Нагрев нити со временем."
+      ],
+      "cannot": "Модель не скажет яркость при других напряжениях и сопротивлениях: в S0 значения не вычисляются."
+    }
+  },
+  "ru": {
+    "title": "Простая цепь"
+  },
+  "stems": {
+    "board": [
+      "доск"
+    ],
+    "battery": [
+      "батарейк"
+    ],
+    "switch": [
+      "выключател",
+      "нож"
+    ],
+    "lamp": [
+      "ламп"
+    ],
+    "resistor": [
+      "резистор"
+    ],
+    "w1": [
+      "провод"
+    ],
+    "w2": [
+      "провод"
+    ],
+    "w3": [
+      "провод"
+    ],
+    "w4": [
+      "провод"
+    ],
+    "current": [
+      "ток"
+    ]
+  }
+}

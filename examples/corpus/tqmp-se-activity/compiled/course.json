@@ -1,0 +1,1868 @@
+{
+ "format": "mu-course/2",
+ "source": {
+  "name": "original.pdf",
+  "kind": "pdf",
+  "hash": "dd284ae26d8d9d8e",
+  "blocks": 66,
+  "licence": "CC BY, as the article states",
+  "url": "https://www.tqmp.org/Vignettes/vol16-2/v004/v004.pdf"
+ },
+ "compiled": {
+  "at": "2026-11-16",
+  "provider": "ovh",
+  "model": "gpt-oss-120b",
+  "prompts": {
+   "select": 2,
+   "fill-claims": 1,
+   "fill-A7": 1,
+   "translate": 1,
+   "fill-B3": 0,
+   "fill-B1": 0,
+   "fill-B2": 0,
+   "fill-B6": 0
+  }
+ },
+ "summary": {
+  "units": 8,
+  "lessons": 1,
+  "matter": 1,
+  "rungs": {
+   "L1": 0,
+   "L2": 1,
+   "L3": 4,
+   "L4": 1
+  },
+  "chosen": {
+   "A1": 0,
+   "A7": 4,
+   "fallback": 3
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "In-class activity comparing standard errors as a function of sample size using SPSS",
+   "units": [
+    {
+     "id": "c1.u1",
+     "title": "In-class activity comparing standard errors as a function of sample size using SPSS",
+     "range": {
+      "from": 0,
+      "to": 12
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "7 verified claims joined by 5 verified relations; A7 was chosen; its lesson failed the checks (a7-needs-number)",
+     "choice": {
+      "id": "A7",
+      "by": "model",
+      "reasons": [
+       "6 sampling terms",
+       "the model chose it with 3 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The vignette presents an in-class demonstration to introduce standard error.",
+       "quote": "This vignette presents an in-class demonstration to introduce the notion of standard error.",
+       "block": 4,
+       "loc": 1
+      },
+      {
+       "id": "c2",
+       "text": "Students must be able to compute means using SPSS.",
+       "quote": "The students must be able to compute means using SPSS.",
+       "block": 4,
+       "loc": 1
+      },
+      {
+       "id": "c3",
+       "text": "Students must also be able to eye-ball standard deviation from a list.",
+       "quote": "They must also be able to eye-ball standard deviation from a list of numbers.",
+       "block": 4,
+       "loc": 1
+      },
+      {
+       "id": "c4",
+       "text": "The activity exposes students to sampling.",
+       "quote": "In doing the activity, they will be exposed to sampling.",
+       "block": 4,
+       "loc": 1
+      },
+      {
+       "id": "c5",
+       "text": "A random number generator gives each student a different IQ dataset.",
+       "quote": "The demonstration uses a random number generator so that each student faces a different dataset simulating IQs from a single group of participants.",
+       "block": 4,
+       "loc": 1
+      },
+      {
+       "id": "c6",
+       "text": "Factors affecting standard errors (sample size, variance) are explored.",
+       "quote": "Factors affecting standard errors (sample size and population variance) are explored.",
+       "block": 4,
+       "loc": 1
+      },
+      {
+       "id": "c7",
+       "text": "The formula for standard error is compared to estimated sample-mean deviation.",
+       "quote": "Finally, the actual formula for standard error is then compared to the roughly estimated standard deviation of the sample means.",
+       "block": 4,
+       "loc": 1
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "must be able",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "must also be",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c4",
+       "type": "enables",
+       "phrase": "so that each",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "enables",
+       "phrase": "different dataset",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "precedes",
+       "phrase": "finally",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [],
+     "compileFaults": [
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no mean for the values"
+      },
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no spread (standard deviation) for the values"
+      },
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no sample size from 2 to 400"
+      }
+     ]
+    },
+    {
+     "id": "c1.u2",
+     "title": "Concept to be presented",
+     "range": {
+      "from": 12,
+      "to": 17
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "8 verified claims joined by 7 verified relations; A7 was chosen; its lesson failed the checks (a7-needs-number, a7-needs-rule)",
+     "choice": {
+      "id": "A7",
+      "by": "model",
+      "reasons": [
+       "5 sampling terms",
+       "the model chose it with 3 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Introduce classroom activity under instructor supervision",
+       "quote": "The purpose of this vignette is to introduce an activity that can be performed in class under the supervision of the instructor.",
+       "block": 13,
+       "loc": 1
+      },
+      {
+       "id": "c2",
+       "text": "Larger samples are more reliable than small samples",
+       "quote": "The purpose is to make student realize that larger samples are more reliable than small samples, which is exemplified by the standard error.",
+       "block": 13,
+       "loc": 1
+      },
+      {
+       "id": "c3",
+       "text": "Standard error of the mean is calculated by SE = SD √ n",
+       "quote": "The standard error of the mean in a single-group design is quantified using a well-known formula SEmean = SD √ n (1) in which SD is the sample's standard deviation and n is the sample size.",
+       "block": 13,
+       "loc": 1
+      },
+      {
+       "id": "c4",
+       "text": "Estimation error shrinks with larger samples, and grows with smaller ones",
+       "quote": "It is rather one in which the students realizes that estimation error is smaller when samples are large, and vice versa.",
+       "block": 13,
+       "loc": 1
+      },
+      {
+       "id": "c5",
+       "text": "Use sampling from a simulated population",
+       "quote": "we propose to use sampling from a simulated population.",
+       "block": 14,
+       "loc": 1
+      },
+      {
+       "id": "c6",
+       "text": "Students generate simulated samples on a computer and compute means",
+       "quote": "Using a computer, we ask students to generate (simulated) samples and ask them to compute the means.",
+       "block": 14,
+       "loc": 1
+      },
+      {
+       "id": "c7",
+       "text": "Means are reported to the instructor and written on the board",
+       "quote": "Then the means are reported to the instructor and written down on the board.",
+       "block": 15,
+       "loc": 1
+      },
+      {
+       "id": "c8",
+       "text": "Comparing large-n and small-n simulations shows precision differences",
+       "quote": "By comparing means from two sets of simulation (large n simulations and small n simulations), the students are invited to realize how precise the former estimates are relative to the second.",
+       "block": 15,
+       "loc": 1
+      }
+     ],
+     "relations": [
+      {
+       "from": "c3",
+       "to": "c2",
+       "type": "supports",
+       "phrase": "exemplified by",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c3",
+       "type": "contrasts",
+       "phrase": "not so much",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "to use",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c5",
+       "type": "part-of",
+       "phrase": "ask students to generate",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c6",
+       "type": "part-of",
+       "phrase": "means are reported",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c2",
+       "type": "enables",
+       "phrase": "helps realize",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c8",
+       "type": "precedes",
+       "phrase": "then compare",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [],
+     "compileFaults": [
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no mean for the values"
+      },
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no spread (standard deviation) for the values"
+      },
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no sample size from 2 to 400"
+      },
+      {
+       "code": "a7-needs-rule",
+       "id": "",
+       "message": "no quoted claim names the standard error, so the rule would be the lesson's, not the text's"
+      }
+     ]
+    },
+    {
+     "id": "c1.u3",
+     "title": "Activity",
+     "range": {
+      "from": 17,
+      "to": 36
+     },
+     "kind": "lesson",
+     "pattern": "A7",
+     "lesson": {
+      "format": "mu-lesson/2",
+      "id": "c-dd284ae2-c1-u3",
+      "authored": "Compiled from a document by the S6 pipeline (A7 from a filled spec); no hand edits.",
+      "languages": [
+       "en"
+      ],
+      "source": {
+       "name": "original.pdf",
+       "hash": "dd284ae26d8d9d8e",
+       "unit": "Activity",
+       "blocks": [
+        13,
+        19,
+        23,
+        32
+       ]
+      },
+      "pattern": {
+       "id": "a7-sampling",
+       "view": "figure"
+      },
+      "layers": [
+       {
+        "id": "population"
+       },
+       {
+        "id": "sample",
+        "in": "population"
+       },
+       {
+        "id": "mean",
+        "in": "sample"
+       },
+       {
+        "id": "pile",
+        "in": "mean"
+       },
+       {
+        "id": "spread",
+        "in": "pile"
+       },
+       {
+        "id": "rule",
+        "in": "spread"
+       },
+       {
+        "id": "slider",
+        "in": "pile"
+       }
+      ],
+      "model": {
+       "format": "mu-sample/1",
+       "seed": 300929,
+       "population": {
+        "id": "values",
+        "unit": "points",
+        "claim": "c.generated",
+        "generator": {
+         "kind": "normal",
+         "size": 200,
+         "params": {
+          "mean": 100,
+          "sd": 15
+         }
+        }
+       },
+       "statistic": "mean",
+       "sizes": [
+        9,
+        36
+       ],
+       "draws": 120,
+       "withReplacement": true,
+       "rule": {
+        "claim": "c.rule"
+       },
+       "predictions": [
+        {
+         "id": "p.pile",
+         "at": {
+          "n": 9,
+          "count": 120
+         },
+         "choices": [
+          {
+           "id": "narrower",
+           "when": "se_measured < 0.7 * sigma"
+          },
+          {
+           "id": "same",
+           "when": "se_measured >= 0.7 * sigma"
+          }
+         ]
+        }
+       ]
+      },
+      "know": {
+       "format": "mu-know/1",
+       "nodes": [
+        {
+         "id": "c.population",
+         "type": "claim",
+         "name": "each value is one of the IQ",
+         "provenance": "SOURCE",
+         "quote": "the average IQ is - by the way the questionnaire is built- 100",
+         "anchor": {
+          "page": 1
+         }
+        },
+        {
+         "id": "c.mean",
+         "type": "claim",
+         "name": "the IQ average 100",
+         "provenance": "SOURCE",
+         "quote": "the average IQ is - by the way the questionnaire is built- 100",
+         "anchor": {
+          "page": 1
+         }
+        },
+        {
+         "id": "c.sd",
+         "type": "claim",
+         "name": "the IQ spread by about 15",
+         "provenance": "SOURCE",
+         "quote": "people tend to differ from the mean by about 15 points",
+         "anchor": {
+          "page": 1
+         }
+        },
+        {
+         "id": "c.generated",
+         "type": "claim",
+         "name": "the population shown is 200 values generated for this lesson around the stated mean and spread",
+         "provenance": "ILLUSTRATION",
+         "note": "The text gives no individual values. They come from a seeded generator with a normal shape, an assumption of this lesson, and are labelled as generated on the first card."
+        },
+        {
+         "id": "c.rule",
+         "type": "claim",
+         "name": "Larger samples are more reliable than small samples",
+         "provenance": "SOURCE",
+         "quote": "larger samples are more reliable than small samples, which is exemplified by the standard error.",
+         "anchor": {
+          "page": 1
+         }
+        },
+        {
+         "id": "c.pile",
+         "type": "claim",
+         "name": "means of many samples from one population pile up around its mean, closer together than single values",
+         "provenance": "INFERENCE",
+         "premises": [
+          "c.population",
+          "c.rule"
+         ]
+        },
+        {
+         "id": "c.size1",
+         "type": "claim",
+         "name": "samples of 9 are taken",
+         "provenance": "SOURCE",
+         "quote": "collect IQs from 9 persons",
+         "anchor": {
+          "page": 2
+         }
+        },
+        {
+         "id": "c.precision",
+         "type": "claim",
+         "name": "Eq.1 predicts imprecision from sample size",
+         "provenance": "SOURCE",
+         "quote": "Eq. 1 is a sort of magical formula, able to anticipate the amplitude of imprecision if multiple samples had been collected",
+         "anchor": {
+          "page": 2
+         }
+        }
+       ],
+       "relations": [
+        {
+         "id": "r.generated",
+         "type": "supports",
+         "from": "c.mean",
+         "to": "c.generated",
+         "provenance": "INFERENCE",
+         "premises": [
+          "c.mean",
+          "c.sd"
+         ]
+        },
+        {
+         "id": "r.pile",
+         "type": "implies",
+         "from": "c.rule",
+         "to": "c.pile",
+         "provenance": "INFERENCE",
+         "premises": [
+          "c.rule"
+         ]
+        }
+       ],
+       "id": "know"
+      },
+      "reason": {
+       "format": "mu-reason/1",
+       "questions": [
+        {
+         "id": "q1",
+         "answerNode": "n5",
+         "answerTerms": {
+          "en": [
+           "root"
+          ]
+         }
+        },
+        {
+         "id": "q2",
+         "after": [
+          "q1"
+         ],
+         "answerNode": "m3",
+         "answerTerms": {
+          "en": [
+           "halv"
+          ]
+         }
+        }
+       ],
+       "nodes": [
+        {
+         "question": "q1",
+         "needs": [],
+         "id": "n1",
+         "kind": "whole",
+         "type": "concept",
+         "claim": "c.generated",
+         "introduces": [
+          "population"
+         ],
+         "focus": [
+          "population"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 0,
+          "sample": 1
+         },
+         "numbers": [
+          {
+           "value": 200,
+           "computed": "pop_size"
+          },
+          {
+           "value": 100,
+           "stated": "c.mean"
+          },
+          {
+           "value": 15,
+           "stated": "c.sd"
+          }
+         ]
+        },
+        {
+         "question": "q1",
+         "needs": [
+          "n1"
+         ],
+         "id": "n2",
+         "kind": "part",
+         "type": "concept",
+         "claim": "c.size1",
+         "introduces": [
+          "sample",
+          "mean"
+         ],
+         "focus": [
+          "mean"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 1,
+          "sample": 1
+         },
+         "numbers": [
+          {
+           "value": 9,
+           "computed": "n"
+          },
+          {
+           "value": 95.2,
+           "computed": "sample_mean",
+           "digits": 1
+          }
+         ]
+        },
+        {
+         "question": "q1",
+         "needs": [
+          "n2"
+         ],
+         "id": "n2b",
+         "kind": "contrast",
+         "type": "evidence",
+         "claim": "c.size1",
+         "focus": [
+          "mean"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 2,
+          "sample": 2
+         },
+         "expect": [
+          {
+           "expr": "abs(sample_mean - base.sample_mean) > 0",
+           "base": {
+            "sample": 1
+           }
+          }
+         ],
+         "numbers": [
+          {
+           "value": 9,
+           "computed": "n"
+          },
+          {
+           "value": 107.3,
+           "computed": "sample_mean",
+           "digits": 1
+          },
+          {
+           "value": 95.2,
+           "computed": "sample_mean",
+           "digits": 1,
+           "at": {
+            "sample": 1
+           }
+          }
+         ]
+        },
+        {
+         "question": "q1",
+         "needs": [
+          "n2b"
+         ],
+         "id": "n2p",
+         "kind": "predict",
+         "type": "outcome",
+         "claim": "c.pile",
+         "focus": [
+          "mean"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 1,
+          "sample": 1
+         },
+         "act": {
+          "type": "predict",
+          "prediction": "p.pile",
+          "choices": [
+           "narrower",
+           "same"
+          ]
+         },
+         "numbers": [
+          {
+           "value": 120,
+           "computed": "count",
+           "at": {
+            "count": 120
+           }
+          },
+          {
+           "value": 9,
+           "computed": "n"
+          }
+         ]
+        },
+        {
+         "question": "q1",
+         "needs": [
+          "n2p"
+         ],
+         "id": "n3",
+         "kind": "run",
+         "type": "evidence",
+         "claim": "c.pile",
+         "introduces": [
+          "pile"
+         ],
+         "focus": [
+          "pile"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 120,
+          "sample": 1
+         },
+         "readouts": [
+          "count",
+          "mean_of_means"
+         ],
+         "expect": [
+          {
+           "expr": "abs(mean_of_means - mu) < 3 * se_rule / sqrt(count)"
+          },
+          {
+           "expr": "se_measured < 0.7 * sigma"
+          }
+         ],
+         "numbers": [
+          {
+           "value": 120,
+           "computed": "count"
+          },
+          {
+           "value": 9,
+           "computed": "n"
+          },
+          {
+           "value": 100.8,
+           "computed": "mean_of_means",
+           "digits": 1
+          }
+         ]
+        },
+        {
+         "question": "q1",
+         "needs": [
+          "n3"
+         ],
+         "id": "n4",
+         "kind": "name",
+         "type": "concept",
+         "claim": "c.precision",
+         "introduces": [
+          "spread"
+         ],
+         "focus": [
+          "spread"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 120,
+          "sample": 1
+         },
+         "readouts": [
+          "se_measured"
+         ],
+         "offers": {
+          "id": "br.look",
+          "options": [
+           {
+            "id": "o.range"
+           },
+           {
+            "id": "o.inside"
+           }
+          ]
+         },
+         "numbers": [
+          {
+           "value": 5.2,
+           "computed": "se_measured",
+           "digits": 1
+          }
+         ]
+        },
+        {
+         "question": "q1",
+         "needs": [
+          "n4"
+         ],
+         "id": "n4r",
+         "kind": "contrast",
+         "type": "evidence",
+         "claim": "c.pile",
+         "option": "o.range",
+         "focus": [
+          "population",
+          "pile"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 120,
+          "sample": 1
+         },
+         "expect": [
+          {
+           "expr": "means_lo > pop_lo && means_hi < pop_hi"
+          }
+         ],
+         "numbers": [
+          {
+           "value": 55.2,
+           "computed": "pop_lo",
+           "digits": 1
+          },
+          {
+           "value": 145.9,
+           "computed": "pop_hi",
+           "digits": 1
+          },
+          {
+           "value": 120,
+           "computed": "count"
+          },
+          {
+           "value": 90.1,
+           "computed": "means_lo",
+           "digits": 1
+          },
+          {
+           "value": 114.7,
+           "computed": "means_hi",
+           "digits": 1
+          }
+         ]
+        },
+        {
+         "question": "q1",
+         "needs": [
+          "n4"
+         ],
+         "id": "n4i",
+         "kind": "contrast",
+         "type": "evidence",
+         "claim": "c.pile",
+         "option": "o.inside",
+         "focus": [
+          "sample"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 120,
+          "sample": 1
+         },
+         "expect": [
+          {
+           "expr": "sample_sd > se_measured"
+          }
+         ],
+         "numbers": [
+          {
+           "value": 16.7,
+           "computed": "sample_sd",
+           "digits": 1
+          },
+          {
+           "value": 15.6,
+           "computed": "sigma",
+           "digits": 1
+          }
+         ]
+        },
+        {
+         "question": "q1",
+         "needs": [
+          "n4"
+         ],
+         "id": "n5",
+         "kind": "formula",
+         "type": "principle",
+         "claim": "c.rule",
+         "needsAny": [
+          "n4r",
+          "n4i"
+         ],
+         "introduces": [
+          "rule"
+         ],
+         "focus": [
+          "rule"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 120,
+          "sample": 1
+         },
+         "readouts": [
+          "sigma",
+          "n",
+          "se_rule"
+         ],
+         "expect": [
+          {
+           "expr": "abs(se_rule - sigma / sqrt(n)) < 0.000001"
+          }
+         ],
+         "numbers": [
+          {
+           "value": 15.6,
+           "computed": "sigma",
+           "digits": 1
+          },
+          {
+           "value": 9,
+           "computed": "n"
+          },
+          {
+           "value": 5.2,
+           "computed": "se_rule",
+           "digits": 1
+          }
+         ]
+        },
+        {
+         "question": "q2",
+         "needs": [],
+         "id": "m1",
+         "kind": "whole",
+         "type": "concept",
+         "claim": "c.pile",
+         "after": [
+          "n3"
+         ],
+         "introduces": [
+          "population",
+          "sample",
+          "mean",
+          "pile"
+         ],
+         "focus": [
+          "pile"
+         ],
+         "setting": {
+          "n": 9,
+          "count": 120,
+          "sample": 1
+         },
+         "numbers": [
+          {
+           "value": 120,
+           "computed": "count"
+          },
+          {
+           "value": 9,
+           "computed": "n"
+          }
+         ]
+        },
+        {
+         "question": "q2",
+         "needs": [
+          "m1"
+         ],
+         "id": "m2",
+         "kind": "vary",
+         "type": "evidence",
+         "claim": "c.rule",
+         "after": [
+          "n4"
+         ],
+         "introduces": [
+          "spread"
+         ],
+         "focus": [
+          "pile"
+         ],
+         "setting": {
+          "n": 36,
+          "count": 120,
+          "sample": 1
+         },
+         "readouts": [
+          "n",
+          "se_measured"
+         ],
+         "expect": [
+          {
+           "expr": "se_measured < base.se_measured",
+           "base": {
+            "n": 9
+           }
+          }
+         ],
+         "numbers": [
+          {
+           "value": 36,
+           "computed": "n"
+          },
+          {
+           "value": 5.2,
+           "computed": "se_measured",
+           "digits": 1,
+           "at": {
+            "n": 9
+           }
+          },
+          {
+           "value": 2.8,
+           "computed": "se_measured",
+           "digits": 1
+          }
+         ]
+        },
+        {
+         "question": "q2",
+         "needs": [
+          "m2"
+         ],
+         "id": "m3",
+         "kind": "formula",
+         "type": "principle",
+         "claim": "c.rule",
+         "after": [
+          "n5"
+         ],
+         "introduces": [
+          "rule"
+         ],
+         "focus": [
+          "rule"
+         ],
+         "setting": {
+          "n": 36,
+          "count": 120,
+          "sample": 1
+         },
+         "readouts": [
+          "n",
+          "se_rule"
+         ],
+         "expect": [
+          {
+           "expr": "abs(se_rule / base.se_rule - 0.5) < 0.000001",
+           "base": {
+            "n": 9
+           }
+          }
+         ],
+         "numbers": [
+          {
+           "value": 5.2,
+           "computed": "se_rule",
+           "digits": 1,
+           "at": {
+            "n": 9
+           }
+          },
+          {
+           "value": 2.6,
+           "computed": "se_rule",
+           "digits": 1
+          }
+         ]
+        },
+        {
+         "question": "q2",
+         "needs": [
+          "m3"
+         ],
+         "id": "m4",
+         "kind": "vary",
+         "type": "condition",
+         "claim": "c.rule",
+         "introduces": [
+          "slider"
+         ],
+         "focus": [
+          "slider"
+         ],
+         "setting": {
+          "n": 36,
+          "count": 120,
+          "sample": 1
+         },
+         "free": [
+          "n"
+         ],
+         "readouts": [
+          "n",
+          "se_rule",
+          "se_measured"
+         ],
+         "numbers": [
+          {
+           "value": 36,
+           "computed": "n"
+          },
+          {
+           "value": 2.6,
+           "computed": "se_rule",
+           "digits": 1
+          }
+         ]
+        }
+       ],
+       "edges": [
+        {
+         "from": "n1",
+         "to": "n2",
+         "type": "prerequisite"
+        },
+        {
+         "from": "n2",
+         "to": "n2b",
+         "type": "contrast"
+        },
+        {
+         "from": "n2b",
+         "to": "n2p",
+         "type": "prerequisite"
+        },
+        {
+         "from": "n2p",
+         "to": "n3",
+         "type": "prerequisite"
+        },
+        {
+         "from": "n3",
+         "to": "n4",
+         "type": "prerequisite"
+        },
+        {
+         "from": "n4r",
+         "to": "n5",
+         "type": "supports"
+        },
+        {
+         "from": "n4i",
+         "to": "n5",
+         "type": "supports"
+        },
+        {
+         "from": "m1",
+         "to": "m2",
+         "type": "prerequisite"
+        },
+        {
+         "from": "m2",
+         "to": "m3",
+         "type": "math-depends"
+        },
+        {
+         "from": "m3",
+         "to": "m4",
+         "type": "applies-to"
+        }
+       ]
+      },
+      "contract": {
+       "represents": "contract.represents",
+       "behaviour": "contract.behaviour",
+       "validation": "contract.validation",
+       "limits": [
+        "contract.limit.1",
+        "contract.limit.2",
+        "contract.limit.3"
+       ],
+       "omitted": [
+        "contract.omit.1"
+       ],
+       "machineTranslated": {
+        "ru": true
+       }
+      },
+      "gaps": [
+       "The text's individual values are not given, so the population is generated; its shape (normal) is this lesson's assumption."
+      ],
+      "strings": {
+       "en": {
+        "title": "Activity",
+        "name.values": "IQ",
+        "q1.label": "How precise is a mean?",
+        "q1.hook": "Where can a mean land?",
+        "q1.hookBody": "Average one sample, then another: the two averages differ. How far apart can they fall, and what decides it?",
+        "n1.title": "The population",
+        "n1.body": "Each dot is one of 200 values generated for this lesson. The text states an average of 100 and a spread of about 15.",
+        "n2.title": "One sample",
+        "n2.body": "One sample of 9 is drawn at random, each pick put back. Its mean is 95.2 points.",
+        "n3.title": "The means pile up",
+        "n3.body": "120 samples of 9, each mean one dot: they pile up near 100.8, closer together than single values.",
+        "n4.title": "How far a mean misses",
+        "n4.body": "The means spread by 5.2 points, measured. That is how far one sample's mean may miss.",
+        "n5.title": "The rule predicts it",
+        "n5.body": "The standard error: the spread of the values, 15.6, divided by the square root of 9. That gives 5.2 points.",
+        "contract.represents": "Samples drawn from a population generated around the mean and spread the text states, each sample's mean, and the pile those means make.",
+        "contract.behaviour": "Samples are drawn at random with replacement; the spread of their means is measured and set beside the rule.",
+        "contract.validation": "Every number on a card is computed by the model or stated by a quoted claim; the checker walks every path.",
+        "contract.limit.1": "The values are generated: the text gives none, and their normal shape is this lesson's assumption.",
+        "contract.limit.2": "Sampling is with replacement from a generated population.",
+        "contract.omit.1": "No interval, no biased sampling and no derivation of the rule.",
+        "layer.population": "IQ",
+        "layer.sample": "sample",
+        "layer.mean": "sample mean",
+        "layer.pile": "means of the samples",
+        "layer.spread": "spread of the means",
+        "layer.rule": "the rule",
+        "label.generated": "generated for this lesson",
+        "label.putback": "picked, then put back",
+        "label.decimal": ".",
+        "label.bars": "a bar: how many values",
+        "label.sigma_short": "standard deviation",
+        "label.se_measured_short": "spread, measured",
+        "label.se_rule_short": "by the rule",
+        "label.pile_squeezed": "means (tall columns overlap)",
+        "label.bell": "a normal curve of the rule's width, not a measurement",
+        "label.bell_first": "the same curve at sample size",
+        "label.bell_short": "normal curve, rule's width",
+        "label.band_short": "runs:",
+        "obs.n": "sample size",
+        "obs.count": "samples drawn",
+        "obs.pop_size": "population size",
+        "obs.mu": "population mean",
+        "obs.sigma": "standard deviation of the population",
+        "obs.skew_pop": "skewness of the population",
+        "obs.sample_mean": "this sample's mean",
+        "obs.se_rule": "standard error by the rule",
+        "obs.se_measured": "spread of the means, measured",
+        "obs.mean_of_means": "centre of the pile",
+        "obs.band_lo": "band, lower edge",
+        "obs.band_hi": "band, upper edge",
+        "obs.skew_means": "skewness of the means",
+        "obs.pop_lo": "smallest value",
+        "obs.pop_hi": "largest value",
+        "obs.means_lo": "smallest mean",
+        "obs.means_hi": "largest mean",
+        "obs.sample_sd": "this sample's own spread",
+        "unit.points": "points",
+        "unit.1": "",
+        "contract.limit.3": "The model can also draw samples of 36, four times the smallest stated size; the text does not name that size.",
+        "n2b.title": "Another sample, another mean",
+        "n2b.body": "A second sample of 9 has mean 107.3 points, not 95.2. Two random samples from one population give different means.",
+        "n2p.title": "Before you look",
+        "n2p.body": "Suppose 120 samples of 9 are drawn and each mean is dropped as a dot. Will the means spread as widely as single values?",
+        "n2p.choice.narrower": "No: the means spread less",
+        "n2p.choice.same": "Yes: as widely as single values",
+        "o.range.label": "Compare how far they reach",
+        "o.inside.label": "Look inside one sample",
+        "n4r.title": "How far they reach",
+        "n4r.body": "Single values reach from 55.2 to 145.9; the 120 means only from 90.1 to 114.7.",
+        "n4i.title": "Inside one sample",
+        "n4i.body": "One sample's own values spread by 16.7 points, close to the population's 15.6. Only its mean is one dot in the pile.",
+        "q2.label": "A bigger sample",
+        "q2.hook": "What does size buy?",
+        "q2.hookBody": "Samples can be made larger. How much closer together do their means fall as they grow?",
+        "m1.title": "The same pile",
+        "m1.body": "Again 120 samples of 9, each mean one dot, from the same population.",
+        "m2.title": "Four times as many",
+        "m2.body": "With samples of 36, the means spread by 2.8 points, measured, against 5.2 before.",
+        "m3.title": "Why half, not a quarter",
+        "m3.body": "The sample size sits under a square root: four times the sample halves the standard error, 5.2 becomes 2.6.",
+        "m4.title": "Try it yourself",
+        "m4.body": "Drag the sample size. At 36 the rule gives 2.6 points.",
+        "layer.slider": "sample size"
+       },
+       "ru": {
+        "title": "Задание",
+        "name.values": "IQ",
+        "q1.label": "Насколько точна средняя?",
+        "q1.hook": "Где может оказаться среднее?",
+        "q1.hookBody": "Берём одну выборку, затем другую: два средних различаются. Как далеко они могут расходиться и что это определяет?",
+        "n1.title": "Генеральная совокупность",
+        "n1.body": "Каждая точка — одно из 200 значений, сгенерированных для урока. Текст указывает среднее 100 и разброс около 15.",
+        "n2.title": "Одна выборка",
+        "n2.body": "Случайно берётся одна выборка из 9, каждый элемент возвращается. Среднее равно 95,2 балла.",
+        "n3.title": "Средние собираются",
+        "n3.body": "120 выборок по 9, каждое среднее — точка: они собираются около 100,8, ближе друг к другу, чем отдельные значения.",
+        "n4.title": "Насколько отклоняется среднее",
+        "n4.body": "Разброс средних составляет 5,2 балла (измерено). Это максимально возможное отклонение среднего одной выборки.",
+        "n5.title": "Правило предсказывает это",
+        "n5.body": "Стандартная ошибка: разброс значений 15,6, делённый на корень из 9. Получаем 5,2 балла.",
+        "contract.represents": "Выборки берутся из совокупности, сгенерированной около среднего и указанного разброса; каждый средний и их набор.",
+        "contract.behaviour": "Выборки случайно берутся с возвращением; измеряется разброс их средних и сравнивается с правилом.",
+        "contract.validation": "Каждое число на карточке вычислено моделью или указано в цитате; проверяющий проходит каждый путь.",
+        "contract.limit.1": "Значения генерируются: текст не указывает их, форма нормального распределения подразумевается в уроке.",
+        "contract.limit.2": "Выборка производится с возвращением из сгенерированной совокупности.",
+        "contract.omit.1": "Нет интервала, нет смещённой выборки и вывода правила.",
+        "layer.population": "IQ",
+        "layer.sample": "выборка",
+        "layer.mean": "среднее выборки",
+        "layer.pile": "средние выборок",
+        "layer.spread": "разброс средних",
+        "layer.rule": "правило",
+        "label.generated": "сгенерировано для урока",
+        "label.putback": "выбрано, затем возвращено",
+        "label.decimal": ".",
+        "label.bars": "полоска: сколько значений",
+        "label.sigma_short": "стд",
+        "label.se_measured_short": "разброс, измерен.",
+        "label.se_rule_short": "по правилу",
+        "label.pile_squeezed": "средние (столбцы наложены)",
+        "label.bell": "нормальная кривая ширины правила, без измерения",
+        "label.bell_first": "та же кривая при данном размере выборки",
+        "label.bell_short": "нормальная кривая, ширина правила",
+        "label.band_short": "отрезки:",
+        "obs.n": "размер выборки",
+        "obs.count": "выборок проведено",
+        "obs.pop_size": "размер совокупности",
+        "obs.mu": "среднее совокупности",
+        "obs.sigma": "стд совокупности",
+        "obs.skew_pop": "асимметрия совокупности",
+        "obs.sample_mean": "среднее этой выборки",
+        "obs.se_rule": "стандартная ошибка по правилу",
+        "obs.se_measured": "измеренный разброс средних",
+        "obs.mean_of_means": "центр набора",
+        "obs.band_lo": "полоса, нижняя граница",
+        "obs.band_hi": "полоса, верхняя граница",
+        "obs.skew_means": "асимметрия средних",
+        "obs.pop_lo": "наименьшее значение",
+        "obs.pop_hi": "наибольшее значение",
+        "obs.means_lo": "наименьшее среднее",
+        "obs.means_hi": "наибольшее среднее",
+        "obs.sample_sd": "разброс этой выборки",
+        "unit.points": "баллы",
+        "contract.limit.3": "Модель также может брать выборки по 36, в четыре раза больше минимального указанного размера; размер не назван в тексте.",
+        "n2b.title": "Другая выборка, другое среднее",
+        "n2b.body": "Вторая выборка из 9 имеет среднее 107,3 балла, а не 95,2. Две случайные выборки из одной совокупности дают разные средние.",
+        "n2p.title": "Прежде чем смотреть",
+        "n2p.body": "Предположим, 120 выборок по 9, каждое среднее отмечено точкой. Будут ли средние разбросаны так же, как отдельные значения?",
+        "n2p.choice.narrower": "Нет: средние разбросаны меньше",
+        "n2p.choice.same": "Да: так же широко, как отдельные значения",
+        "o.range.label": "Сравните, насколько они распространяются",
+        "o.inside.label": "Посмотрите внутри одной выборки",
+        "n4r.title": "Насколько они достигают",
+        "n4r.body": "Отдельные значения колеблются от 55,2 до 145,9; 120 средних — лишь от 90,1 до 114,7.",
+        "n4i.title": "Внутри одной выборки",
+        "n4i.body": "Значения в одной выборке разбросаны на 16,7 балла, близко к 15,6 у совокупности. Только её среднее — одна точка в наборе.",
+        "q2.label": "Бóльшая выборка",
+        "q2.hook": "Что даёт размер?",
+        "q2.hookBody": "Можно увеличивать размер выборки. Насколько ближе становятся их средние по мере роста?",
+        "m1.title": "Тот же набор",
+        "m1.body": "Снова 120 выборок по 9, каждое среднее — точка, из той же совокупности.",
+        "m2.title": "В четыре раза больше",
+        "m2.body": "При выборках по 36 средние разбросаны на 2,8 балла (измерено), против 5,2 ранее.",
+        "m3.title": "Почему половина, а не четверть",
+        "m4.title": "Попробуйте сами",
+        "m4.body": "Перетащите размер выборки. При 36 правило выдаёт 2,6 балла.",
+        "layer.slider": "размер выборки"
+       }
+      }
+     },
+     "choice": {
+      "id": "A7",
+      "by": "ranking",
+      "reasons": [
+       "5 sampling terms",
+       "65 numbers",
+       "the model's quotes did not verify"
+      ]
+     },
+     "russian": "machine-translated; 1 string(s) kept in English (the translation changes a number)"
+    },
+    {
+     "id": "c1.u4",
+     "title": "GRD / Key concepts to remember",
+     "range": {
+      "from": 36,
+      "to": 42
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L2",
+     "rungReason": "the document has its own figure in this part",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung",
+       "A7: a near-identical unit already became this lesson"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Standard error measures precision.",
+       "quote": "Standard error is a measure of precision.",
+       "block": 40,
+       "loc": 3
+      },
+      {
+       "id": "c2",
+       "text": "Large standard error represents potentially imprecise samples.",
+       "quote": "with large standard error representing potentially imprecise samples.",
+       "block": 40,
+       "loc": 3
+      },
+      {
+       "id": "c3",
+       "text": "A large standard error likely indicates imprecision.",
+       "quote": "a large standard error indicates that it is likely not precise.",
+       "block": 40,
+       "loc": 3
+      },
+      {
+       "id": "c4",
+       "text": "Standard error can be obtained from a single sample.",
+       "quote": "Standard error can be obtained from a single sample but measures how much a large number of samples would fluctuate.",
+       "block": 40,
+       "loc": 3
+      },
+      {
+       "id": "c5",
+       "text": "Standard error measures how many samples would fluctuate.",
+       "quote": "measures how much a large number of samples would fluctuate.",
+       "block": 40,
+       "loc": 3
+      },
+      {
+       "id": "c6",
+       "text": "Therefore, standard error is a shortcut.",
+       "quote": "It is therefore a shortcut.",
+       "block": 40,
+       "loc": 3
+      },
+      {
+       "id": "c7",
+       "text": "Formula applies when sampling is fully random and population is large or infinite.",
+       "quote": "This formula applies in cases where sampling is fully random (i. e., anyone in the population has an equal chance of being selected) and also when the population is large of infinite.",
+       "block": 41,
+       "loc": 3
+      },
+      {
+       "id": "c8",
+       "text": "If prerequisites are not met, adjustments to the base equation are possible.",
+       "quote": "When these prerequisite are not met, adjustments to this base equation are possible (Cousineau, 2017).",
+       "block": 41,
+       "loc": 3
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "indicates",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "measures",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c6",
+       "type": "supports",
+       "phrase": "shortcut",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "contrasts",
+       "phrase": "not met",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "defines",
+       "phrase": "more precisely",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [],
+     "figure": {
+      "file": "p3-0.png",
+      "loc": 3,
+      "caption": "Figure 1 A graphical user interface for SPSS to generate 9 random scores simulating IQs. It is available only with version 2 of GRD extension to SPSS (Harding & Cousineau, 2016).",
+      "w": 213,
+      "h": 207
+     }
+    },
+    {
+     "id": "c1.u5",
+     "title": "Follow-up suggestions / Authors’ note",
+     "range": {
+      "from": 42,
+      "to": 46
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "5 verified claims joined by 3 verified relations; A7 was chosen; its lesson failed the checks (a7-needs-population, a7-needs-number, a7-needs-rule)",
+     "choice": {
+      "id": "A7",
+      "by": "model",
+      "reasons": [
+       "4 sampling terms",
+       "the model chose it with 2 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Fix the sample size to 25 as a follow-up.",
+       "quote": "A possible follow-up to this exercise would be to fix the sample size (to say 25) and invite the student to find an alternative way to improve precision of the mean estimate.",
+       "block": 43,
+       "loc": 3
+      },
+      {
+       "id": "c2",
+       "text": "Invite the student to improve precision of the mean estimate.",
+       "quote": "and invite the student to find an alternative way to improve precision of the mean estimate.",
+       "block": 43,
+       "loc": 3
+      },
+      {
+       "id": "c3",
+       "text": "Provide a formal demonstration of the standard error formula if students are comfortable.",
+       "quote": "If the students are comfortable, a formal mathematical demonstration of the formula for the standard error of the mean can be provided.",
+       "block": 43,
+       "loc": 3
+      },
+      {
+       "id": "c4",
+       "text": "The demonstration is college-level and found in many textbooks.",
+       "quote": "Such a demonstration is collegelevel and found in many textbooks (e. g., Cousineau, 2010; Hays, 1973).",
+       "block": 43,
+       "loc": 3
+      },
+      {
+       "id": "c5",
+       "text": "The author thanks several individuals for useful discussions.",
+       "quote": "The author whishes to thank S ́ebastien B ́eland, Michael Cantinotti, Marc-Andr ́e Goulet, Bradley Harding, Yves Lacouture and Samuelle Rochette for useful discussions.",
+       "block": 45,
+       "loc": 3
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "enables",
+       "phrase": "and invite",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "enables",
+       "phrase": "if comfortable",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c4",
+       "type": "supports",
+       "phrase": "such a demonstration",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [],
+     "compileFaults": [
+      {
+       "code": "a7-needs-population",
+       "id": "",
+       "message": "the text does not say, in a quote, what the values are"
+      },
+      {
+       "code": "a7-needs-number",
+       "id": "",
+       "message": "the text states no spread (standard deviation) for the values"
+      },
+      {
+       "code": "a7-needs-rule",
+       "id": "",
+       "message": "no quoted claim names the standard error, so the rule would be the lesson's, not the text's"
+      }
+     ]
+    },
+    {
+     "id": "c1.u6",
+     "title": "References",
+     "range": {
+      "from": 46,
+      "to": 50
+     },
+     "kind": "matter",
+     "reason": "its title names front or back matter"
+    },
+    {
+     "id": "c1.u7",
+     "title": "GRD",
+     "range": {
+      "from": 50,
+      "to": 60
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L4",
+     "rungReason": "only 0 verified claims: too little for a map, so the part is read with its quotes",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [],
+     "relations": [],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c1.u8",
+     "title": "Citation / Extended activity metadata",
+     "range": {
+      "from": 60,
+      "to": 66
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 7 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung",
+       "A7: a near-identical unit already became this lesson"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The article is open-access under CC BY license.",
+       "quote": "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY).",
+       "block": 62,
+       "loc": 4
+      },
+      {
+       "id": "c2",
+       "text": "Use, distribution, reproduction are permitted if credit and citation are given.",
+       "quote": "The use, distribution or reproduction in other forums is permitted, provided the original author(s) or licensor are credited and that the original publication in this journal is cited",
+       "block": 62,
+       "loc": 4
+      },
+      {
+       "id": "c3",
+       "text": "Use is not permitted when the terms are not followed.",
+       "quote": "No use, distribution or reproduction is permitted which does not comply with these terms.",
+       "block": 62,
+       "loc": 4
+      },
+      {
+       "id": "c4",
+       "text": "The manuscript was received on 26/03/2019.",
+       "quote": "Received: 26/03/2019",
+       "block": 63,
+       "loc": 4
+      },
+      {
+       "id": "c5",
+       "text": "The manuscript was accepted on 09/02/2020.",
+       "quote": "Accepted: 09/02/2020",
+       "block": 63,
+       "loc": 4
+      },
+      {
+       "id": "c6",
+       "text": "The activity illustrates the standard error of the mean.",
+       "quote": "Concept illustrated Standard error of the mean",
+       "block": 65,
+       "loc": 4
+      },
+      {
+       "id": "c7",
+       "text": "The activity is an in-class session with an instructor.",
+       "quote": "Type of activity In-class with instructor",
+       "block": 65,
+       "loc": 4
+      },
+      {
+       "id": "c8",
+       "text": "Prerequisites include sampling, data types, and computer-generated material.",
+       "quote": "Prerequisite | Sampling | Types of data | Computer-generated",
+       "block": 65,
+       "loc": 4
+      },
+      {
+       "id": "c9",
+       "text": "Co-requisites include sample mean, variability, and SPSS computation.",
+       "quote": "Co-requisite | Sample mean, variability | Computation by SPSS",
+       "block": 65,
+       "loc": 4
+      },
+      {
+       "id": "c10",
+       "text": "Suitable class size is medium (25-55) and duration is 20 minutes.",
+       "quote": "Suitable class size Medium (25-55) | Duration | 20 minutes",
+       "block": 65,
+       "loc": 4
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "enables",
+       "phrase": "grants permission",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "contrasts",
+       "phrase": "if not",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "precedes",
+       "phrase": "then",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "part-of",
+       "phrase": "in activity",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c7",
+       "type": "enables",
+       "phrase": "requires",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c7",
+       "type": "enables",
+       "phrase": "supports",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c10",
+       "to": "c7",
+       "type": "part-of",
+       "phrase": "for activity",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  }
+ ],
+ "cost": {
+  "units": {
+   "c1.u1": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u2": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u3": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u4": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u5": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u7": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u8": {
+    "calls": 0,
+    "cachedCalls": 4,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   }
+  },
+  "total": {
+   "calls": 0,
+   "cachedCalls": 25,
+   "failed": 0,
+   "in": 0,
+   "out": 0,
+   "ms": 0,
+   "cost": 0,
+   "knownCost": 0
+  }
+ }
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>Diagram to real: four membrane complexes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Diagram to real</h1>
+  <label class="all">All <input id="all" type="range" min="0" max="1" step="0.01" value="0" aria-label="All complexes, diagram to real"><output id="all-out">0.00</output></label>
+  <span class="sliders" id="sliders"></span>
+</header>
+<main><svg id="stage" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Four thylakoid membrane complexes, side view, from diagram to real structure"></svg></main>
+<footer class="foot" id="foot"></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

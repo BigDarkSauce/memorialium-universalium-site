@@ -1,0 +1,69 @@
+/*
+ * The hall's furnishing (js/app/hall/dress.js, the furniture of hall/world.js): the books, boxes and
+ * instruments that stand in a bookcase where no scroll lies, the way to add a document on the table
+ * case, the desks, cabinets and lamps against the walls, and the scroll's menu button. Colours and
+ * fonts come from tokens.css only.
+ *
+ *   dress     .mu-dress, __art, __spine, __cover, __gilt, __sand, __ring; .mu-case__addhere
+ *   walls     .mu-hwall__desk, __desktop, __deskfront, __lamp, __pool, __cabinet, __frame
+ *   menu      .mu-hall__menubtn
+ */
+
+.mu-dress { position: absolute; z-index: 0; display: block; pointer-events: none; }
+.mu-dress__art { display: block; width: 100%; height: 100%; overflow: visible; }
+.mu-dress__spine { --mu-spine: var(--mu-a); }
+.mu-dress__spine[data-tone="b"] { --mu-spine: var(--mu-b); }
+.mu-dress__spine[data-tone="c"] { --mu-spine: var(--mu-c); }
+.mu-dress__spine[data-tone="d"] { --mu-spine: var(--mu-d); }
+.mu-dress__spine[data-tone="e"] { --mu-spine: var(--mu-e); }
+.mu-dress__cover { fill: color-mix(in srgb, var(--mu-spine) 72%, var(--mu-paper-2)); stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+.mu-dress__gilt { fill: none; stroke: var(--mu-c-wash-2); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+.mu-dress__sand { fill: var(--mu-c); stroke: none; }
+.mu-dress__ring { fill: none; stroke: var(--mu-c-ink); stroke-width: var(--mu-stroke-bold); vector-effect: non-scaling-stroke; }
+.mu-hall[data-arrange="1"] .mu-dress { display: none; }
+
+/* a book press beside a scroll case (hall/dress.js pressEl): the case's frame, its own cornice and plinth, full of books; it takes no click */
+.mu-press { pointer-events: none; }
+.mu-hall[data-arrange="1"] .mu-press .mu-dress { display: block; }
+.mu-press__cornice { position: absolute; left: -7px; right: -7px; top: -1px; background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); border-bottom-width: var(--mu-stroke-bold); box-shadow: inset 0 -5px 0 var(--mu-paper-3); }
+.mu-press__plinth { position: absolute; left: -4px; right: -4px; bottom: -1px; border: var(--mu-stroke) solid var(--mu-ink); background: var(--mu-paper-3); }
+
+/* the first free place of the table case: where a new document lands */
+.mu-case__addhere { position: absolute; z-index: 1; display: grid; grid-auto-flow: column; place-content: center; gap: 0.3em; margin: 6px 4px 8px; padding: 0 var(--mu-space-2);
+  font: var(--mu-weight-sans-bold) var(--mu-text-sm) / 1.2 var(--mu-font-sans); color: var(--mu-ink-2); background: color-mix(in srgb, var(--mu-paper-lit) 70%, transparent);
+  border: 2px dashed var(--mu-ink-3); cursor: pointer; box-sizing: border-box; width: calc(100% - 8px); }
+.mu-case__addhere span { font-size: var(--mu-text-lg); color: var(--mu-accent-ink); }
+.mu-case__addhere:hover, .mu-case__addhere:focus-visible { background: var(--mu-c-wash); color: var(--mu-ink); }
+.mu-hall[data-arrange="1"] .mu-case__addhere { display: none; }
+
+/* against the walls: a writing desk with a lamp and an open scroll, a cabinet with an instrument, a framed chart */
+.mu-hwall__desk, .mu-hwall__cabinet { position: absolute; transform-style: preserve-3d; pointer-events: none; }
+.mu-hwall__desktop { position: absolute; left: 0; right: 0; top: 0; transform-origin: 50% 0; transform: rotateX(90deg); background: linear-gradient(var(--mu-c-wash), var(--mu-c-wash-2)); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: inset 0 0 0 5px var(--mu-c-wash), inset 0 0 0 6px var(--mu-ink-3); }
+.mu-hwall__deskfront { position: absolute; inset: 0; border: var(--mu-stroke) solid var(--mu-ink); background:
+  linear-gradient(var(--mu-paper-lit) 0 12%, var(--mu-ink) 12% calc(12% + 1px), transparent calc(12% + 1px)),
+  linear-gradient(90deg, transparent calc(50% - 1px), var(--mu-ink-3) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 0 0 / 100% 34% no-repeat,
+  linear-gradient(90deg, var(--mu-paper-3) 0 9%, var(--mu-paper-4) 9% 91%, var(--mu-paper-3) 91%); }
+.mu-hwall__side { position: absolute; transform-origin: 0 0; transform: rotateY(-90deg); background: var(--mu-paper-3); border: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-hwall__deskart, .mu-hwall__cabart, .mu-hwall__lampbox, .mu-hwall__frame { position: absolute; display: block; overflow: visible; pointer-events: none; }
+.mu-hwall__lampbox > svg, .mu-hwall__cabart > svg { position: static; width: 100%; height: 100%; }
+.mu-hwall__pool { position: absolute; pointer-events: none; transform-origin: 50% 0; transform: translateY(-1.5px) rotateX(90deg); background: radial-gradient(ellipse at 50% 0, var(--mu-key), transparent 72%); }
+.mu-hwall__cabinetfront { position: absolute; inset: 0; border: var(--mu-stroke) solid var(--mu-ink); background:
+  linear-gradient(90deg, transparent calc(50% - 1px), var(--mu-ink) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+  linear-gradient(var(--mu-paper-lit) 0 10%, var(--mu-ink) 10% calc(10% + 1px), transparent calc(10% + 1px)),
+  var(--mu-paper-3); box-shadow: inset 0 0 0 8px var(--mu-paper-3), inset 0 0 0 9px var(--mu-ink-3); }
+.mu-hwall__cabinettop { position: absolute; left: -4px; right: -4px; top: 0; transform-origin: 50% 0; transform: rotateX(90deg); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); }
+.mu-hall__map { fill: var(--mu-c-wash); stroke: var(--mu-ink); stroke-width: var(--mu-stroke); vector-effect: non-scaling-stroke; }
+.mu-hall__land { fill: var(--mu-e-wash-2); stroke: var(--mu-e-ink); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+.mu-hall__sea { fill: none; stroke: var(--mu-b); stroke-width: var(--mu-stroke-hair); stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.mu-hall__lampshade { fill: var(--mu-b); stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+.mu-hall__pagelines { fill: none; stroke: var(--mu-rule); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+
+/* the scroll's menu: a visible button beside the caption of the scroll the eye is on */
+.mu-hall__menubtn { position: absolute; left: 50%; bottom: 1.6rem; z-index: 8; transform: translateX(-50%); padding: 2px var(--mu-space-3); font: var(--mu-weight-sans-bold) var(--mu-text-xs) / 1.5 var(--mu-font-sans); color: var(--mu-ink); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); cursor: pointer; transition: opacity var(--mu-dur-4) var(--mu-ease); }
+.mu-hall__menubtn:hover, .mu-hall__menubtn:focus-visible { background: var(--mu-c-wash); }
+.mu-hall__menubtn[hidden] { display: none; }
+.mu-hall[data-cine] .mu-hall__menubtn { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-hall__menubtn, .mu-case__addhere { transition: none; }
+}

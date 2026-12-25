@@ -1,0 +1,177 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u8",
+ "authored": "hand",
+ "languages": ["en", "ru"],
+ "source": {
+  "name": "Wikipedia: Gödel's incompleteness theorems; Wikipedia: Diagonal lemma; Wikipedia: Cantor's diagonal argument",
+  "hash": "9e11dfc938c1c8c7",
+  "unit": "Gödel, Escher, Bach course, lesson 8: the incompleteness theorem. Pages: 1 Gödel's incompleteness theorems (revision 1392036663), 2 Diagonal lemma (revision 1384489272), 3 Cantor's diagonal argument (revision 1385312972)",
+  "url": "https://en.wikipedia.org/w/index.php?title=G%C3%B6del%27s_incompleteness_theorems&oldid=1392036663",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u8.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Gödel's incompleteness theorems\" (revision 1392036663), \"Diagonal lemma\" (revision 1384489272) and \"Cantor's diagonal argument\" (revision 1385312972), CC BY-SA 4.0. The dialogues, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Gödel's incompleteness theorems» (правка 1392036663), «Diagonal lemma» (правка 1384489272) и «Cantor's diagonal argument» (правка 1385312972), лицензия CC BY-SA 4.0. Диалоги, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": { "id": "C1" },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "I have written down every endless row of 0 and 1. My list is complete.", "ru": "Я выписала все бесконечные строки из 0 и 1. Мой список полон." } },
+     { "who": "ground", "say": { "en": "Then I make a row of my own: the first digit of your first row, the second of your second, each one flipped.", "ru": "Тогда я сделаю свою строку: первая цифра твоей первой строки, вторая — второй, и каждую переверну." } },
+     { "who": "figure", "say": { "en": "So yours differs from my first row in the first place, from my second in the second…", "ru": "Значит, твоя отличается от моей первой строки в первом месте, от второй — во втором…" } },
+     { "who": "ground", "say": { "en": "And from every row somewhere. Your complete list has missed me.", "ru": "И от каждой строки где-нибудь. Твой полный список меня пропустил." } }
+    ]
+   },
+   {
+    "id": "table", "kind": "diagonal", "label": { "en": "Rows, their diagonal, the new row", "ru": "Строки, диагональ и новая строка" },
+    "rows": [[1, 0, 1, 1, 0, 0], [0, 1, 0, 0, 1, 1], [1, 1, 0, 1, 0, 1], [0, 0, 1, 1, 1, 0], [1, 0, 0, 1, 1, 0], [0, 1, 1, 0, 1, 0]]
+   },
+   {
+    "id": "talk2", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "Could your flip work on sentences instead of rows?", "ru": "А твой переворот сработает с предложениями вместо строк?" } },
+     { "who": "ground", "say": { "en": "Number every sentence. Then “is provable” turns into a question about numbers.", "ru": "Пронумеруй все предложения. Тогда «доказуемо» станет вопросом о числах." } },
+     { "who": "figure", "say": { "en": "And somewhere there is a sentence whose number makes it say: I cannot be proved.", "ru": "И где-то есть предложение, чей номер заставляет его сказать: меня не доказать." } },
+     { "who": "ground", "say": { "en": "If the system is honest, it never proves that one. So the sentence tells the truth.", "ru": "Если система честна, она его никогда не докажет. Значит, предложение говорит правду." } }
+    ]
+   },
+   {
+    "id": "proof", "kind": "diagonal", "label": { "en": "The proof, step by step", "ru": "Доказательство по шагам" },
+    "outline": [
+     { "id": "code", "needs": [], "say": { "en": "Give every sentence of the system a number, its Gödel number.", "ru": "Дать каждому предложению системы номер — его гёделев номер." } },
+     { "id": "prov", "needs": ["code"], "say": { "en": "Then “p is provable” becomes a property of the number of p.", "ru": "Тогда «p доказуемо» становится свойством номера p." } },
+     { "id": "diag", "needs": ["prov"], "say": { "en": "The diagonal lemma yields a sentence p that says: p is not provable.", "ru": "Лемма о диагонали даёт предложение p, которое говорит: p недоказуемо." } },
+     { "id": "cons", "needs": [], "say": { "en": "Assume the system is consistent: it never proves a sentence and its negation.", "ru": "Пусть система непротиворечива: она не доказывает предложение вместе с его отрицанием." } },
+     { "id": "unpr", "needs": ["diag", "cons"], "say": { "en": "A proof of p would also prove that p is provable, which p denies. So p is not provable.", "ru": "Доказав p, система доказала бы и то, что p доказуемо, а p это отрицает. Значит, p недоказуемо." } },
+     { "id": "true", "needs": ["unpr"], "say": { "en": "So what p says is so: p is true, yet the system cannot prove it.", "ru": "Значит, p говорит правду: p истинно, но система его не докажет." } }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   { "id": "c.technique", "type": "claim", "name": "the diagonal argument is a general technique, used again by Gödel and Turing", "provenance": "SOURCE", "quote": "However, it demonstrates a general technique that has since been used in a wide range of proofs, including the first of Gödel's incompleteness theorems and Turing's answer to the Entscheidungsproblem.", "anchor": { "page": 3 } },
+   { "id": "c.differs", "type": "claim", "name": "the new row differs from each row at that row's own place", "provenance": "SOURCE", "quote": "By construction, s is a member of T that differs from each sn, since their n-th digits differ (highlighted in the example).", "anchor": { "page": 3 } },
+   { "id": "c.escape", "type": "claim", "name": "so the new row is not in the list", "provenance": "SOURCE", "quote": "Hence, s cannot occur in the enumeration.", "anchor": { "page": 3 } },
+   { "id": "c.diag", "type": "claim", "name": "Gödel's self-reference is made by diagonalization", "provenance": "SOURCE", "quote": "This is done using a technique called \"diagonalization\" (so-called because of its origins as Cantor's diagonal argument).", "anchor": { "page": 1 } },
+   { "id": "c.arith", "type": "claim", "name": "proving a statement is replaced by testing a property of a number", "provenance": "SOURCE", "quote": "Gödel's technique is to show that statements can be matched with numbers (often called the arithmetization of syntax) in such a way that \"proving a statement\" can be replaced with \"testing whether a number has a given property\".", "anchor": { "page": 1 } },
+   { "id": "c.lemma", "type": "claim", "name": "the diagonal lemma gives a sentence that says something of itself", "provenance": "SOURCE", "quote": "Intuitively, φ is a self-referential sentence that \"says of itself that it has the property ψ.\"", "anchor": { "page": 2 } },
+   { "id": "c.named", "type": "claim", "name": "the lemma is named after Cantor's argument", "provenance": "SOURCE", "quote": "The diagonal lemma is named in reference to Cantor's diagonal argument in set theory and number theory.", "anchor": { "page": 2 } },
+   { "id": "c.says", "type": "claim", "name": "a Gödel sentence says that it is not provable", "provenance": "SOURCE", "quote": "A Gödel sentence G for a system F makes a similar assertion to the liar sentence, but with truth replaced by provability: G says \"G is not provable in the system F.\"", "anchor": { "page": 1 } },
+   { "id": "c.notprov", "type": "claim", "name": "the contradiction shows the sentence cannot be provable", "provenance": "SOURCE", "quote": "This contradiction shows that p cannot be provable.", "anchor": { "page": 1 } },
+   { "id": "c.truebut", "type": "claim", "name": "the Gödel sentence is called true but unprovable", "provenance": "SOURCE", "quote": "For this reason, the sentence GF is often said to be \"true but unprovable.\"", "anchor": { "page": 1 } },
+   { "id": "c.first", "type": "claim", "name": "every consistent system of this kind has true statements it cannot prove", "provenance": "SOURCE", "quote": "For any such consistent formal system, there will always be statements about natural numbers that are true, but that are unprovable within the system.", "anchor": { "page": 1 } },
+   { "id": "c.own", "type": "claim", "name": "each such system has its own Gödel sentence", "provenance": "SOURCE", "quote": "Each effectively generated system has its own Gödel sentence.", "anchor": { "page": 1 } }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [{ "id": "q1", "answerNode": "n6" }, { "id": "q2", "answerNode": "m6" }],
+  "nodes": [
+   { "id": "n1", "question": "q1", "kind": "pose", "type": "concept", "claim": "c.technique", "needs": [], "shows": { "plate": "talk" } },
+   { "id": "n2", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.differs", "needs": ["n1"], "shows": { "plate": "table", "step": 1 } },
+   { "id": "n3", "question": "q1", "kind": "predict", "type": "mechanism", "claim": "c.differs", "needs": ["n2"], "shows": { "plate": "table", "step": 2 },
+     "act": { "type": "transfer", "form": "pick", "plate": "table", "ask": { "what": "flip", "row": 3 }, "options": ["d0", "d1"], "choices": ["d0", "d1"],
+       "values": { "d0": 0, "d1": 1 },
+       "labels": { "d0": { "en": "digit 0", "ru": "цифра 0" }, "d1": { "en": "digit 1", "ru": "цифра 1" } } } },
+   { "id": "n4", "question": "q1", "kind": "transform", "type": "mechanism", "claim": "c.differs", "needs": ["n3"], "shows": { "plate": "table", "step": 2 } },
+   { "id": "n5", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.differs", "needs": ["n4"], "shows": { "plate": "table", "step": 3 },
+     "act": { "type": "derive", "form": "value", "plate": "table", "ask": { "what": "column", "row": 6 } } },
+   { "id": "n6", "question": "q1", "kind": "reveal", "type": "outcome", "claim": "c.escape", "also": ["c.technique"], "needs": ["n5"], "shows": { "plate": "table", "step": 3 } },
+   { "id": "m1", "question": "q2", "kind": "pose", "type": "concept", "claim": "c.diag", "needs": [], "shows": { "plate": "talk2" } },
+   { "id": "m2", "question": "q2", "kind": "whole", "type": "mechanism", "claim": "c.arith", "needs": ["m1"], "shows": { "plate": "proof", "step": 2 } },
+   { "id": "m3", "question": "q2", "kind": "name", "type": "principle", "claim": "c.lemma", "also": ["c.named", "c.says"], "needs": ["m2"], "shows": { "plate": "proof", "step": 3 } },
+   { "id": "m4", "question": "q2", "kind": "rebuild", "type": "mechanism", "claim": "c.notprov", "needs": ["m3"], "shows": { "plate": "proof", "step": 6 },
+     "act": { "type": "rebuild", "form": "order", "plate": "proof", "ask": { "what": "outline" }, "items": ["code", "prov", "diag", "unpr", "true"],
+       "values": { "code": "code", "prov": "prov", "diag": "diag", "unpr": "unpr", "true": "true" },
+       "labels": {
+        "code": { "en": "number every sentence", "ru": "пронумеровать предложения" },
+        "prov": { "en": "provability as a property of numbers", "ru": "доказуемость как свойство чисел" },
+        "diag": { "en": "a sentence that denies its own proof", "ru": "предложение, отрицающее свою доказуемость" },
+        "unpr": { "en": "it cannot be proved", "ru": "его нельзя доказать" },
+        "true": { "en": "it is true, yet unproved", "ru": "оно истинно, но не доказано" } } } },
+   { "id": "m5", "question": "q2", "kind": "reveal", "type": "outcome", "claim": "c.truebut", "also": ["c.notprov"], "needs": ["m4"], "shows": { "plate": "proof", "step": 6 } },
+   { "id": "m6", "question": "q2", "kind": "recap", "type": "principle", "claim": "c.first", "also": ["c.own"], "needs": ["m5"], "shows": { "plate": "table", "step": 3 } }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "The incompleteness theorem",
+   "q1.label": "The row no list holds",
+   "q1.hook": "Can a list hold everything?",
+   "q1.hookBody": "Write down endless rows of 0 and 1, as many as you like. One simple trick always builds a row your list has missed.",
+   "q2.label": "A sentence about itself",
+   "q2.hook": "Can a sentence deny proof?",
+   "q2.hookBody": "Turn the same trick on sentences about numbers, and a system strong enough for arithmetic meets a true sentence it cannot prove.",
+   "n1.title": "A complete list?",
+   "n1.body": "Figure claims her list of rows is complete. Ground answers with a trick that reaches well beyond rows of digits.",
+   "n2.title": "Read the diagonal",
+   "n2.body": "Take the first digit of row s1, the second of s2, and so on down. These digits stand on the diagonal of the table.",
+   "n3.title": "Flip one digit",
+   "n3.body": "The new row takes each diagonal digit and swaps 0 for 1 and 1 for 0. What does it put in place of row s3's digit?",
+   "n4.title": "The new row",
+   "n4.body": "Every diagonal digit, flipped, gives the new row. By construction it differs from row s1 in place one, from s2 in place two, and so on.",
+   "n5.title": "Where it differs first",
+   "n5.body": "The new row must differ from s6 at place six. It may differ earlier too. Compare them digit by digit from the left.",
+   "n5.ask": "First column where the new row differs from s6",
+   "n6.title": "The list has missed it",
+   "n6.body": "Each ring marks the first place the new row parts from a row. It differs from every row, so it cannot occur in the list.",
+   "m1.title": "Flip sentences, not rows",
+   "m1.body": "Gödel made a sentence speak about itself by the same diagonal trick, carried from rows of digits to sentences.",
+   "m2.title": "Sentences become numbers",
+   "m2.body": "Every sentence gets a number. Proving a sentence can then be replaced by testing whether its number has a property.",
+   "m3.title": "A sentence about itself",
+   "m3.body": "The diagonal lemma gives a sentence p that says of itself: p is not provable in this system.",
+   "m4.title": "Put the proof together",
+   "m4.body": "Five steps of the proof, out of place. Order them so that each step comes after every step it rests on.",
+   "m5.title": "True, yet unproved",
+   "m5.body": "If the system proved p, it would prove what p denies. A consistent system never does, so p is true but unprovable.",
+   "m6.title": "Every system has one",
+   "m6.body": "Any consistent system that lists its theorems by rule and holds arithmetic has true statements it cannot prove. Adding them builds a new system with its own."
+  },
+  "ru": {
+   "title": "Теорема о неполноте",
+   "q1.label": "Строка, которой нет в списке",
+   "q1.hook": "Вместит ли список всё?",
+   "q1.hookBody": "Выпишите сколько угодно бесконечных строк из 0 и 1. Один простой приём всегда построит строку, которой в списке нет.",
+   "q2.label": "Предложение о самом себе",
+   "q2.hook": "Можно ли сказать «я недоказуемо»?",
+   "q2.hookBody": "Примените тот же приём к предложениям о числах — и система, способная на арифметику, встретит истинное предложение, которое не докажет.",
+   "n1.title": "Полный список?",
+   "n1.body": "Фигура уверена, что её список строк полон. Фон отвечает приёмом, который работает далеко не только со строками цифр.",
+   "n2.title": "Прочтите диагональ",
+   "n2.body": "Возьмите первую цифру строки s1, вторую — строки s2 и так далее вниз. Эти цифры стоят на диагонали таблицы.",
+   "n3.title": "Переверните цифру",
+   "n3.body": "Новая строка берёт каждую цифру диагонали и меняет 0 на 1, а 1 на 0. Что она поставит вместо цифры строки s3?",
+   "n4.title": "Новая строка",
+   "n4.body": "Все цифры диагонали, перевёрнутые, дают новую строку. Она отличается от s1 в первом месте, от s2 — во втором и так далее.",
+   "n5.title": "Где первое отличие",
+   "n5.body": "Новая строка обязана отличаться от s6 на шестом месте. Но может отличаться и раньше. Сравните строки слева.",
+   "n5.ask": "Первый столбец, где новая строка отличается от s6",
+   "n6.title": "Список её пропустил",
+   "n6.body": "Кольцо отмечает первое место, где новая строка расходится со строкой. Она отличается от каждой, поэтому её нет в списке.",
+   "m1.title": "Переворот для предложений",
+   "m1.body": "Гёдель заставил предложение говорить о себе тем же диагональным приёмом, перенесённым со строк цифр на предложения.",
+   "m2.title": "Предложения становятся числами",
+   "m2.body": "Каждое предложение получает номер. Тогда доказательство можно заменить проверкой: есть ли у номера нужное свойство.",
+   "m3.title": "Предложение о себе",
+   "m3.body": "Лемма о диагонали даёт предложение p, которое говорит о себе: p недоказуемо в этой системе.",
+   "m4.title": "Соберите доказательство",
+   "m4.body": "Пять шагов доказательства перепутаны. Расставьте их так, чтобы каждый шёл после всех шагов, на которые опирается.",
+   "m5.title": "Истинно, но не доказано",
+   "m5.body": "Докажи система p, она доказала бы то, что p отрицает. Непротиворечивая система так не делает: p истинно, но недоказуемо.",
+   "m6.title": "Такое есть у каждой",
+   "m6.body": "В любой непротиворечивой системе, что перечисляет теоремы по правилам и вмещает арифметику, есть истинные недоказуемые утверждения. Добавьте их — у новой системы будут свои."
+  }
+ }
+}

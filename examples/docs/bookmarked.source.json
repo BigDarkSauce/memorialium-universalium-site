@@ -1,0 +1,440 @@
+{
+ "format": "mu-source/1",
+ "name": "bookmarked.pdf",
+ "kind": "pdf",
+ "hash": "7376938a851a61f0",
+ "lang": "en",
+ "unit": "page",
+ "count": 3,
+ "blocks": [
+  {
+   "i": 0,
+   "loc": 1,
+   "text": "Energy: A Short Reader",
+   "size": 1.82,
+   "bold": true,
+   "level": 0,
+   "y": 0.095,
+   "hidden": false,
+   "gap": 0,
+   "kind": "title"
+  },
+  {
+   "i": 1,
+   "loc": 1,
+   "text": "Heat and Work",
+   "size": 1.45,
+   "bold": true,
+   "level": 1,
+   "y": 0.162,
+   "hidden": false,
+   "gap": 2.4,
+   "kind": "heading"
+  },
+  {
+   "i": 2,
+   "loc": 1,
+   "text": "Heat Engines",
+   "size": 1.14,
+   "bold": true,
+   "level": 2,
+   "y": 0.208,
+   "hidden": false,
+   "gap": 1.31,
+   "kind": "heading"
+  },
+  {
+   "i": 3,
+   "loc": 1,
+   "text": "A heat engine is any device that takes in heat from a hot source, turns part of it into work, and rejects the rest to a colder sink. The steam engine, the petrol engine and the gas turbine all fit this description. What differs between them is the working fluid and the way the heat is supplied, not the underlying bookkeeping of energy.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.234,
+   "hidden": false,
+   "gap": 0.32,
+   "kind": "para"
+  },
+  {
+   "i": 4,
+   "loc": 1,
+   "text": "The first law of thermodynamics sets the budget. Over one complete cycle the working fluid returns to its starting condition, so the work delivered by the engine must equal the heat taken in minus the heat rejected. An engine cannot deliver more work than the heat it absorbs, and in practice it always delivers less.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.315,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 5,
+   "loc": 1,
+   "text": "Efficiency is the fraction of the absorbed heat that leaves the engine as work. A locomotive of the nineteenth century converted perhaps six percent of the heat of its coal into motion. A modern combined-cycle power station reaches about sixty percent. The remainder leaves through the exhaust and the cooling water as rejected heat.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.395,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 6,
+   "loc": 1,
+   "text": "Engineers long believed that a better working fluid or a cleverer mechanism could push efficiency toward one hundred percent. That belief was wrong. The rejected heat is not a flaw of engineering but a requirement, and understanding why it must be rejected was the beginning of thermodynamics as a science.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.475,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 7,
+   "loc": 1,
+   "text": "The Carnot Cycle",
+   "size": 1.14,
+   "bold": true,
+   "level": 2,
+   "y": 0.568,
+   "hidden": false,
+   "gap": 1.18,
+   "kind": "heading"
+  },
+  {
+   "i": 8,
+   "loc": 1,
+   "text": "In 1824 Sadi Carnot asked what the best possible heat engine would look like. His answer was an idealised cycle of four reversible steps. The gas expands at the temperature of the hot reservoir, expands further without exchanging heat, is compressed at the temperature of the cold reservoir, and is finally compressed without heat exchange back to its starting point.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.594,
+   "hidden": false,
+   "gap": 0.32,
+   "kind": "para"
+  },
+  {
+   "i": 9,
+   "loc": 1,
+   "text": "Every step of the Carnot cycle is reversible, which means it can be run backwards with no net change in the surroundings. During the two isothermal steps the gas and the reservoir differ in temperature by an infinitesimal amount, so heat flows without being degraded. During the two adiabatic steps no heat flows at all.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.674,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 10,
+   "loc": 1,
+   "text": "The efficiency of the Carnot cycle depends only on the two reservoir temperatures, measured on the absolute scale. It equals one minus the ratio of the cold temperature to the hot temperature. A Carnot engine working between 600 kelvin and 300 kelvin converts exactly half of the absorbed heat into work, whatever gas it uses.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.755,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 11,
+   "loc": 2,
+   "text": "Entropy",
+   "size": 1.14,
+   "bold": true,
+   "level": 2,
+   "y": 0.091,
+   "hidden": false,
+   "gap": 0,
+   "kind": "heading"
+  },
+  {
+   "i": 12,
+   "loc": 2,
+   "text": "Rudolf Clausius noticed that in a reversible cycle the heat exchanged divided by the absolute temperature adds up to zero. A quantity whose changes sum to zero around any cycle must be a property of the state itself. In 1865 he named that property entropy and defined its change as reversible heat divided by temperature.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.117,
+   "hidden": false,
+   "gap": 0.32,
+   "kind": "para"
+  },
+  {
+   "i": 13,
+   "loc": 2,
+   "text": "For an isolated system the entropy never decreases. It stays constant in a reversible process and rises in an irreversible one. When a hot block touches a cold block, heat flows until the temperatures are equal, and the entropy gained by the cold block exceeds the entropy lost by the hot block.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.198,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 14,
+   "loc": 2,
+   "text": "This statement is the second law of thermodynamics, and it gives time a direction. A film of two blocks reaching a common temperature looks ordinary, while the same film played backwards looks absurd. Energy is conserved in both directions; only the entropy tells the two apart.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.26,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 15,
+   "loc": 2,
+   "text": "Ludwig Boltzmann later gave entropy a microscopic meaning. It is proportional to the logarithm of the number of microscopic arrangements that are consistent with what we observe on the large scale. A gas spreads through a room because there are overwhelmingly more spread-out arrangements than crowded ones, so entropy rises as the gas explores them.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.322,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 16,
+   "loc": 2,
+   "text": "Energy in the Living Cell",
+   "size": 1.45,
+   "bold": true,
+   "level": 1,
+   "y": 0.423,
+   "hidden": false,
+   "gap": 1.88,
+   "kind": "heading"
+  },
+  {
+   "i": 17,
+   "loc": 2,
+   "text": "Capturing Light",
+   "size": 1.14,
+   "bold": true,
+   "level": 2,
+   "y": 0.47,
+   "hidden": false,
+   "gap": 1.31,
+   "kind": "heading"
+  },
+  {
+   "i": 18,
+   "loc": 2,
+   "text": "Photosynthesis begins in the thylakoid membranes of the chloroplast, where chlorophyll molecules are packed into antenna complexes. A chlorophyll molecule that absorbs a photon passes the excitation to its neighbours until it reaches a reaction centre. There the energy is used to pull an electron away from a special pair of chlorophylls.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.496,
+   "hidden": false,
+   "gap": 0.32,
+   "kind": "para"
+  },
+  {
+   "i": 19,
+   "loc": 2,
+   "text": "The lost electron is replaced by splitting water. Photosystem II strips electrons from water molecules, releasing oxygen as a by-product and leaving protons inside the thylakoid. Nearly all the oxygen in the atmosphere has passed through this reaction, which first appeared in cyanobacteria more than two billion years ago.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.576,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 20,
+   "loc": 2,
+   "text": "The energised electron travels along a chain of carriers in the membrane to photosystem I. As it moves, the carriers pump more protons into the thylakoid interior. A second photon absorbed by photosystem I lifts the electron again, and it is finally handed to the carrier molecule NADP, which becomes NADPH.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.656,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 21,
+   "loc": 2,
+   "text": "Building Sugar",
+   "size": 1.14,
+   "bold": true,
+   "level": 2,
+   "y": 0.749,
+   "hidden": false,
+   "gap": 1.18,
+   "kind": "heading"
+  },
+  {
+   "i": 22,
+   "loc": 2,
+   "text": "The Calvin cycle takes place in the stroma, the fluid that surrounds the thylakoids. It uses the ATP and NADPH from the light reactions to turn carbon dioxide into sugar. No light is absorbed in the cycle itself, yet it stops within minutes in darkness because its supplies run out.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.775,
+   "hidden": false,
+   "gap": 0.32,
+   "kind": "para"
+  },
+  {
+   "i": 23,
+   "loc": 2,
+   "text": "The first step is carbon fixation. The enzyme rubisco attaches a molecule of carbon dioxide to a five-carbon sugar called ribulose bisphosphate. The six-carbon product is unstable and splits at once into two three-carbon molecules. Rubisco is slow, so leaves contain enormous amounts of it; it may be the most abundant enzyme on Earth.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.837,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 24,
+   "loc": 3,
+   "text": "In the second stage the three-carbon molecules are reduced using ATP and NADPH, producing a sugar phosphate with three carbons. One of every six of these leaves the cycle and is the real output of photosynthesis. The plant later combines such molecules into glucose, sucrose, starch and cellulose.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.091,
+   "hidden": false,
+   "gap": 0,
+   "kind": "para"
+  },
+  {
+   "i": 25,
+   "loc": 3,
+   "text": "The remaining five molecules are rearranged, at the cost of more ATP, to regenerate ribulose bisphosphate so that the cycle can turn again. Three turns of the Calvin cycle fix three molecules of carbon dioxide and yield one spare three-carbon sugar, consuming nine ATP and six NADPH along the way.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.153,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 26,
+   "loc": 3,
+   "text": "Burning Sugar",
+   "size": 1.14,
+   "bold": true,
+   "level": 2,
+   "y": 0.246,
+   "hidden": false,
+   "gap": 1.18,
+   "kind": "heading"
+  },
+  {
+   "i": 27,
+   "loc": 3,
+   "text": "Cellular respiration runs the bargain of photosynthesis in the opposite direction. Glucose is taken apart, its electrons are passed to oxygen, and the energy released is stored in ATP. The first stage, glycolysis, happens in the cytoplasm and splits glucose into two molecules of pyruvate with a small gain of two ATP.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.272,
+   "hidden": false,
+   "gap": 0.32,
+   "kind": "para"
+  },
+  {
+   "i": 28,
+   "loc": 3,
+   "text": "Pyruvate then enters the mitochondrion, where it is converted to acetyl groups and fed into the citric acid cycle. Each turn of the cycle releases two molecules of carbon dioxide and loads electrons onto the carriers NADH and FADH2. The carbon of the original glucose is now fully oxidised.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.352,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 29,
+   "loc": 3,
+   "text": "The carriers deliver their electrons to a chain of protein complexes in the inner mitochondrial membrane. As electrons step down the chain toward oxygen, protons are pumped out of the matrix. Oxygen is the final acceptor and is reduced to water, which is why animals must breathe.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.414,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  },
+  {
+   "i": 30,
+   "loc": 3,
+   "text": "The protons return through ATP synthase, the same rotary enzyme found in chloroplasts, and most of the ATP of respiration is made here. One glucose molecule yields about thirty ATP in all. Mitochondria and chloroplasts thus use the same trick, a proton gradient across a membrane, to opposite ends.",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.476,
+   "hidden": false,
+   "gap": 0.39,
+   "kind": "para"
+  }
+ ],
+ "outline": [
+  {
+   "title": "Heat and Work",
+   "level": 1,
+   "block": 1,
+   "exact": true
+  },
+  {
+   "title": "Heat Engines",
+   "level": 2,
+   "block": 2,
+   "exact": true
+  },
+  {
+   "title": "The Carnot Cycle",
+   "level": 2,
+   "block": 7,
+   "exact": true
+  },
+  {
+   "title": "Entropy",
+   "level": 2,
+   "block": 11,
+   "exact": true
+  },
+  {
+   "title": "Energy in the Living Cell",
+   "level": 1,
+   "block": 16,
+   "exact": true
+  },
+  {
+   "title": "Capturing Light",
+   "level": 2,
+   "block": 17,
+   "exact": true
+  },
+  {
+   "title": "Building Sugar",
+   "level": 2,
+   "block": 21,
+   "exact": true
+  },
+  {
+   "title": "Burning Sugar",
+   "level": 2,
+   "block": 26,
+   "exact": true
+  }
+ ],
+ "sections": [],
+ "meta": {
+  "title": "Energy: A Short Reader"
+ },
+ "warnings": [],
+ "heads": [],
+ "contents": []
+}

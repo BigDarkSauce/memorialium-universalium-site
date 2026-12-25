@@ -1,0 +1,669 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u6",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Gödel numbering; Wikipedia: Peano axioms",
+  "hash": "6fb63f107e91a218",
+  "unit": "Gödel, Escher, Bach course, lesson 6: numbers that name sentences. Pages: 1 Gödel numbering (revision 1386041279), 2 Peano axioms (revision 1393113773)",
+  "url": "https://en.wikipedia.org/w/index.php?title=G%C3%B6del_numbering&oldid=1386041279",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u6.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Gödel numbering\" (revision 1386041279) and \"Peano axioms\" (revision 1393113773), CC BY-SA 4.0. The dialogues, the code table, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Gödel numbering» (правка 1386041279) и «Peano axioms» (правка 1393113773), лицензия CC BY-SA 4.0. Диалоги, таблица кодов, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [
+  "foxy",
+  "ASCII"
+ ],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Write a sentence as a number? Words are not numbers.",
+       "ru": "Записать фразу числом? Слова — не числа."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Give each symbol a code, and let the primes carry the codes in order.",
+       "ru": "Дай каждому символу код, а простые числа пусть несут коды по порядку."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Two carries the first code, three the second, five the third…",
+       "ru": "Двойка несёт первый код, тройка второй, пятёрка третий…"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Multiply them all. The sentence is one number now, and nothing is lost.",
+       "ru": "Перемножь их. Теперь фраза — одно число, и ничего не потеряно."
+      }
+     }
+    ]
+   },
+   {
+    "id": "hole",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Here is a number. How do I find the sentence it hides?",
+       "ru": "Вот число. Как найти фразу, которую оно прячет?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Divide by two while you can, then by three, then by five.",
+       "ru": "Дели на два, пока делится, потом на три, потом на пять."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And if three does not divide it at all?",
+       "ru": "А если на три оно не делится вовсе?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then it hides no sentence: a gap in the primes is a hole in the line.",
+       "ru": "Тогда оно не прячет никакой фразы: пропуск в простых — дыра в строке."
+      }
+     }
+    ]
+   },
+   {
+    "id": "src",
+    "kind": "godel-code",
+    "label": {
+     "en": "The source's example: 0 = 0",
+     "ru": "Пример из источника: 0 = 0"
+    },
+    "symbols": [
+     "0",
+     "=",
+     "0"
+    ],
+    "codes": {
+     "0": 6,
+     "=": 5
+    }
+   },
+   {
+    "id": "src2",
+    "kind": "godel-code",
+    "label": {
+     "en": "The same formula, another table",
+     "ru": "Та же формула, другая таблица"
+    },
+    "symbols": [
+     "0",
+     "=",
+     "0"
+    ],
+    "codes": {
+     "0": 1,
+     "=": 5
+    }
+   },
+   {
+    "id": "ours",
+    "kind": "godel-code",
+    "label": {
+     "en": "Our own table: S0 = S0",
+     "ru": "Наша таблица: S0 = S0"
+    },
+    "symbols": [
+     "S",
+     "0",
+     "=",
+     "S",
+     "0"
+    ],
+    "codes": "tnt"
+   },
+   {
+    "id": "back",
+    "kind": "godel-code",
+    "label": {
+     "en": "A number, factored back",
+     "ru": "Число, разложенное обратно"
+    },
+    "number": "200758057500",
+    "codes": "tnt"
+   },
+   {
+    "id": "word",
+    "kind": "godel-code",
+    "label": {
+     "en": "Three digits a letter",
+     "ru": "Три цифры на букву"
+    },
+    "text": "foxy"
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.single",
+    "type": "claim",
+    "name": "a sequence of codes is coded as one natural number",
+    "provenance": "SOURCE",
+    "quote": "Such a sequence can in turn be coded as a single natural number, which allows formulas, and properties of formulas, to be handled within formal theories of arithmetic.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.example",
+    "type": "claim",
+    "name": "0 = 0 is 243,000,000 in Nagel and Newman's numbering",
+    "provenance": "SOURCE",
+    "quote": "The Gödel number of the formula \"0 = 0\" is therefore 26 × 35 × 56 = 243,000,000.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.factor",
+    "type": "claim",
+    "name": "factoring 243,000,000 gives back 0 = 0",
+    "provenance": "SOURCE",
+    "quote": "Conversely, factoring 243,000,000 gives the exponents 6, 5 and 6, which spell out \"0 = 0\".",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.other",
+    "type": "claim",
+    "name": "under another numbering the same formula is 2,430",
+    "provenance": "SOURCE",
+    "quote": "Under a different numbering, in which \"0\" has number 1 and \"=\" has number 5, the same formula receives the Gödel number 21 × 35 × 51 = 2,430.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.peano",
+    "type": "claim",
+    "name": "Peano's symbols: the constant 0 and the successor S",
+    "provenance": "SOURCE",
+    "quote": "The non-logical symbols for the axioms consist of a constant symbol 0 and a unary function symbol S.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.ascii",
+    "type": "claim",
+    "name": "foxy in three-digit ASCII codes",
+    "provenance": "SOURCE",
+    "quote": "The word foxy is represented by 102111120121.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.pad",
+    "type": "claim",
+    "name": "ASCII codes padded to three digits and joined",
+    "provenance": "SOURCE",
+    "quote": "Since ASCII codes are in the range 0 to 127, it is sufficient to pad them to 3 decimal digits and then to concatenate them; the text is recovered by splitting the digits into groups of three, starting from the right:",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.questions",
+    "type": "claim",
+    "name": "questions about the system become questions about numbers",
+    "provenance": "SOURCE",
+    "quote": "The significance of this was that syntactic properties of a statement—such as being a well-formed formula, being an axiom, or being provable—correspond to arithmetical properties of its Gödel number, so that questions about the system become questions about numbers.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.both",
+    "type": "claim",
+    "name": "formulas and numbers convert mechanically both ways",
+    "provenance": "SOURCE",
+    "quote": "In simple terms, Gödel devised a method by which every formula or statement that can be formulated in the system gets a unique number, in such a way that formulas and Gödel numbers can be mechanically converted back and forth.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.fta",
+    "type": "claim",
+    "name": "unique factoring recovers the sequence",
+    "provenance": "SOURCE",
+    "quote": "By the fundamental theorem of arithmetic, every natural number greater than 1 factors uniquely into prime factors, so the original sequence can be recovered from its Gödel number.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.first",
+    "type": "claim",
+    "name": "positive exponents: exactly the first primes, so the length comes back",
+    "provenance": "SOURCE",
+    "quote": "Because every exponent xi is positive, the primes occurring in the factorization are exactly the first n primes, so the length n of the sequence is recovered as well.",
+    "anchor": {
+     "page": 1
+    }
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n7"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m6"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.single",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "evidence",
+    "claim": "c.example",
+    "also": [
+     "c.factor"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "src",
+     "step": 4
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.other",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "src2",
+     "step": 3
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "part",
+    "type": "concept",
+    "claim": "c.peano",
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "ours",
+     "step": 2
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.single",
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "ours"
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "ours",
+     "ask": {
+      "what": "number"
+     }
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "vary",
+    "type": "evidence",
+    "claim": "c.ascii",
+    "also": [
+     "c.pad"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "word",
+     "step": 2
+    }
+   },
+   {
+    "id": "n7",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.questions",
+    "needs": [
+     "n6"
+    ],
+    "shows": {
+     "plate": "ours"
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.both",
+    "needs": [],
+    "shows": {
+     "plate": "hole"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "whole",
+    "type": "mechanism",
+    "claim": "c.fta",
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "back"
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.fta",
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "back"
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "back",
+     "ask": {
+      "what": "exponent",
+      "prime": 5
+     }
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.fta",
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "back"
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "back",
+     "ask": {
+      "what": "decode"
+     },
+     "items": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "values": {
+      "e1": 26767741,
+      "e2": 3823963,
+      "e3": 2873,
+      "e4": 17,
+      "e5": 1
+     },
+     "labels": {
+      "e1": {
+       "en": "left: 26,767,741",
+       "ru": "осталось 26767741"
+      },
+      "e2": {
+       "en": "left: 3,823,963",
+       "ru": "осталось 3823963"
+      },
+      "e3": {
+       "en": "left: 2,873",
+       "ru": "осталось 2873"
+      },
+      "e4": {
+       "en": "left: 17",
+       "ru": "осталось 17"
+      },
+      "e5": {
+       "en": "left: 1",
+       "ru": "осталась 1"
+      }
+     }
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "transfer",
+    "type": "condition",
+    "claim": "c.first",
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "back"
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "back",
+     "ask": {
+      "what": "no-sequence"
+     },
+     "options": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+     ],
+     "choices": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+     ],
+     "values": {
+      "p1": 12,
+      "p2": 90,
+      "p3": 50,
+      "p4": 270
+     },
+     "labels": {
+      "p1": {
+       "en": "number 12",
+       "ru": "число 12"
+      },
+      "p2": {
+       "en": "number 90",
+       "ru": "число 90"
+      },
+      "p3": {
+       "en": "number 50",
+       "ru": "число 50"
+      },
+      "p4": {
+       "en": "number 270",
+       "ru": "число 270"
+      }
+     }
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "recap",
+    "type": "principle",
+    "claim": "c.first",
+    "also": [
+     "c.fta"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "back"
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Numbers that name sentences",
+   "q1.label": "A sentence becomes a number",
+   "q1.hook": "Is a sentence a number?",
+   "q1.hookBody": "Give every symbol a code. Raise the primes, in order, to those codes and multiply: one natural number now stands for the whole formula.",
+   "q2.label": "Factoring gives it back",
+   "q2.hook": "Which sentence does it hide?",
+   "q2.hookBody": "A number made this way can be factored, and its exponents are the codes again. So the formula comes back exactly, symbol by symbol.",
+   "n1.title": "One number per sentence",
+   "n1.body": "A sequence of symbol codes can be coded as a single natural number, so formulas can be handled inside arithmetic itself.",
+   "n2.title": "The source's example",
+   "n2.body": "With 0 coded 6 and = coded 5, the formula 0 = 0 becomes 2⁶ · 3⁵ · 5⁶, that is 243,000,000; factoring returns 6, 5 and 6.",
+   "n3.title": "Another table, another number",
+   "n3.body": "Code 0 as 1 instead, and the same formula becomes 2,430. Any table works, as long as each symbol keeps one code of its own.",
+   "n4.title": "Our own table",
+   "n4.body": "Peano's symbols: the constant 0 and the successor S. Our table codes 0 as 1, S as 2, = as 3; S0 = S0 says one is one.",
+   "n5.title": "Multiply the powers",
+   "n5.body": "Multiply the five prime powers on the plate: 2², 3¹, 5³, 7² and 11¹. Their product is the number of S0 = S0.",
+   "n5.ask": "The number of S0 = S0",
+   "n6.title": "Letters are numbers too",
+   "n6.body": "The source's simpler code: each letter's ASCII code padded to three digits, then all joined. The word foxy becomes 102111120121.",
+   "n7.title": "Questions about numbers",
+   "n7.body": "Being a formula, an axiom or provable becomes a property of a number. Questions about the system become questions about numbers.",
+   "m1.title": "Which sentence is hidden?",
+   "m1.body": "Formulas and their numbers convert mechanically, both ways. Ground decodes by dividing out the primes, one after another.",
+   "m2.title": "Divide out each prime",
+   "m2.body": "Divide out 2, then 3, then 5 and so on, each as often as it goes. The exponents are the codes; the codes spell the formula.",
+   "m3.title": "Find one exponent",
+   "m3.body": "How many times does 5 divide the number on the plate? That exponent is the code of the third symbol.",
+   "m3.ask": "The exponent of 5",
+   "m4.title": "Order what is left",
+   "m4.body": "What is left after each prime is divided out, shuffled. Put these five in the order the decoding meets them.",
+   "m5.title": "A number with a hole",
+   "m5.body": "A number codes a sequence only if its primes come without a gap. Which of these numbers skips a prime?",
+   "m6.title": "Nothing is lost",
+   "m6.body": "Factoring is unique, and every exponent is at least 1, so the primes are exactly the first ones: the formula and its length both come back."
+  },
+  "ru": {
+   "title": "Числа, которые называют фразы",
+   "q1.label": "Фраза становится числом",
+   "q1.hook": "Может ли фраза быть числом?",
+   "q1.hookBody": "Дайте каждому символу код. Возведите простые числа по порядку в эти степени и перемножьте: одно натуральное число заменит всю формулу.",
+   "q2.label": "Разложение возвращает фразу",
+   "q2.hook": "Какую фразу прячет число?",
+   "q2.hookBody": "Такое число можно разложить на множители, и показатели снова дадут коды. Формула вернётся точно, символ за символом.",
+   "n1.title": "Одно число на фразу",
+   "n1.body": "Последовательность кодов символов можно закодировать одним натуральным числом, и тогда с формулами можно работать внутри самой арифметики.",
+   "n2.title": "Пример из источника",
+   "n2.body": "У 0 код 6, у = код 5, и формула 0 = 0 становится числом 243 миллиона; разложение возвращает 6, 5 и 6.",
+   "n3.title": "Другая таблица — другое число",
+   "n3.body": "Дайте 0 код 1, и та же формула станет числом 2430. Годится любая таблица, лишь бы у каждого символа был свой код.",
+   "n4.title": "Наша таблица",
+   "n4.body": "Символы Пеано: константа 0 и последователь S. Наша таблица даёт 0 код 1, S код 2, = код 3; S0 = S0 значит «один равен одному».",
+   "n5.title": "Перемножьте степени",
+   "n5.body": "Перемножьте пять степеней простых на листе: 2², 3¹, 5³, 7² и 11¹. Их произведение — номер формулы S0 = S0.",
+   "n5.ask": "Номер формулы S0 = S0",
+   "n6.title": "И буквы — числа",
+   "n6.body": "Код попроще из источника: код ASCII каждой буквы, дополненный до трёх цифр, и всё подряд. Слово foxy становится числом 102111120121.",
+   "n7.title": "Вопросы о числах",
+   "n7.body": "Быть формулой, аксиомой или доказуемой становится свойством числа. Вопросы о системе превращаются в вопросы о числах.",
+   "m1.title": "Какая фраза спрятана?",
+   "m1.body": "Формулы и их номера переводятся друг в друга механически, в обе стороны. Фон расшифровывает, деля на простые одно за другим.",
+   "m2.title": "Делите на каждое простое",
+   "m2.body": "Делите на 2, потом на 3, потом на 5 и дальше, каждый раз сколько делится. Показатели — это коды, а коды дают формулу.",
+   "m3.title": "Найдите один показатель",
+   "m3.body": "Сколько раз 5 делит число на листе? Этот показатель — код третьего символа.",
+   "m3.ask": "Показатель при 5",
+   "m4.title": "Расставьте, что остаётся",
+   "m4.body": "Что остаётся после деления на каждое простое, вперемешку. Расставьте эти пять чисел в том порядке, в каком их встречает расшифровка.",
+   "m5.title": "Число с дырой",
+   "m5.body": "Число кодирует последовательность, только если его простые идут без пропуска. Какое из этих чисел пропускает простое?",
+   "m6.title": "Ничего не теряется",
+   "m6.body": "Разложение единственно, и каждый показатель не меньше 1, поэтому простые — ровно первые подряд: возвращаются и формула, и её длина."
+  }
+ }
+}

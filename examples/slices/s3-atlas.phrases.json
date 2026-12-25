@@ -1,0 +1,23 @@
+{
+ "s1-thylakoid/r.split-fills": { "ru": "наполняет" },
+ "s1-thylakoid/r.pump-fills": { "ru": "наполняет" },
+ "s1-thylakoid/r.travel-pump": { "ru": "приводит в действие" },
+ "s1-thylakoid/r.pull-replace": { "ru": "предшествует" },
+ "s1-thylakoid/r.acid-return": { "ru": "приводит в действие" },
+ "s1-thylakoid/r.calvin-return": { "ru": "согласуется с" },
+ "s1-thylakoid/r.leak-return": { "ru": "ослабит" },
+ "s1-thylakoid/r.general": { "ru": "включает как случай" },
+ "s2-sampling/r.differ-se": { "en": "is measured by", "ru": "измеряется через" },
+ "s2-sampling/r.se-rule": { "ru": "задаётся формулой" },
+ "@short": {
+  "s1-thylakoid/c.calvin": { "en": "What the Calvin cycle needs", "ru": "Что нужно циклу Кальвина" },
+  "s2-sampling/c.sd": { "en": "The standard deviation, defined", "ru": "Определение стандартного отклонения" },
+  "s2-sampling/mis.one-sample": { "en": "Myth: every sample agrees", "ru": "Миф: все выборки совпадают" },
+  "s2-sampling/mis.same-shape": { "en": "Myth: means spread like data", "ru": "Миф: средние разбросаны как данные" },
+  "s2-sampling/mis.se-is-sd": { "en": "Myth: error equals deviation", "ru": "Миф: ошибка равна отклонению" },
+  "s2-sampling/mis.linear": { "en": "Myth: fourfold sample, quarter error", "ru": "Миф: вчетверо больше, ошибка вчетверо" },
+  "s2-sampling/mis.big-fixes": { "en": "Myth: size cures bias", "ru": "Миф: объём исправляет смещение" },
+  "s2-sampling/c.narrower": { "en": "larger samples give narrower intervals", "ru": "Большие выборки — уже интервалы" },
+  "s2-sampling/band":{ "en": "Where runs land", "ru": "Куда попадают серии" }
+ }
+}

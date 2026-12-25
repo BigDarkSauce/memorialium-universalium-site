@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Slice S6 (docs/rebuild/01-PLAN.md 3.15): a course compiled from a document, listed by chapter and unit.
+    course.html?course=<corpus id>. Pattern lessons open in the room (course-lesson.html); a reading is shown
+    here with its rung named. Same policy as the other rebuild pages: no inline script, no style attributes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Course: Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/course.css">
+</head>
+<body class="course">
+  <header class="course__top">
+    <h1 class="course__title" data-title>Compiled course</h1>
+    <p class="course__source" data-source></p>
+  </header>
+  <main class="course__main" data-main>
+    <nav class="course__toc" data-toc aria-label="Chapters"></nav>
+    <section class="course__reading" data-reading aria-live="polite" hidden></section>
+  </main>
+  <p class="course__note" data-note hidden></p>
+  <script type="module" src="./js/course/main.js"></script>
+</body>
+</html>

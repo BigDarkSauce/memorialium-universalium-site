@@ -1,0 +1,12 @@
+{
+  "id": "s7-a8-doe-heat",
+  "kind": "pdf",
+  "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf",
+  "title": "DOE Fundamentals Handbook: Thermodynamics, Heat Transfer, and Fluid Flow, Volume 2 of 3 (DOE-HDBK-1012/2-92), Module 2 Heat Transfer",
+  "publisher": "US Department of Energy",
+  "licence": "A work of a US federal agency (DOE): public domain in the US under 17 U.S.C. 105. The handbook's own text states: 'Distribution Statement A. Approved for public release; distribution is unlimited.'",
+  "bytes": 829758,
+  "fetched": "2026-11-17",
+  "used": "'Conduction Heat Transfer', PDF pages 25-33: the definitions of heat flux and thermal conductivity, Fourier's law, the concrete-floor example and the composite-wall (equivalent resistance) example with their solutions.",
+  "note": "Read only, never executed: parsed by the project's own loader (tools/fixtures/load.mjs via tools/source-snapshot.mjs) into ../s7-a8-heat.source.json."
+}

@@ -1,0 +1,1 @@
+{ "id": "lamp", "name": "Incandescent lamp in a socket", "fidelity": "F1", "source": "parametric; screw-base lamp with coiled filament, proportions by eye", "substances": ["porcelain", "brass", "glass", "filament", "tin", "woodDark"], "ports": ["base", "a", "b"], "params": { "glow": "0..1" }, "schematic": "circle with a cross (IEC 60617 signal lamp)", "labelsOffReviewed": false }

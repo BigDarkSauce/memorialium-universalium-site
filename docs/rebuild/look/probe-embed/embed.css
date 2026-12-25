@@ -1,0 +1,30 @@
+/* Embed mode of the 3D probes (probe-embed/embed.js): loaded only with ?embed=1. Colours and fonts from css/tokens.css only. */
+body.embed { grid-template-rows: auto 1fr; position: relative; }
+body.embed > header.bar, body.embed .panel, body.embed .hover, body.embed .hiddencount { display: none; }
+body.embed .shell { grid-template-columns: 1fr; }
+.ebar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--mu-space-1) var(--mu-space-3); padding: var(--mu-space-1) var(--mu-space-2); border-bottom: 1px solid var(--mu-rule); background: var(--mu-paper-lit); font-size: var(--mu-text-xs); }
+.ebar__real { display: inline-flex; align-items: center; gap: var(--mu-space-2); color: var(--mu-ink-2); }
+.ebar__real input { width: 110px; accent-color: var(--mu-b); }
+.ebar__views { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--mu-rule); border-radius: var(--mu-radius-2); overflow: hidden; }
+.ebar__view, .ebar__notes { font: inherit; min-height: 28px; padding: 2px 9px; border: 0; background: var(--mu-paper-lit); color: var(--mu-ink-2); cursor: pointer; }
+.ebar__view + .ebar__view { border-left: 1px solid var(--mu-rule); }
+.ebar__view.on { background: var(--mu-b); color: var(--mu-paper-lit); }
+.ebar__notes { margin-left: auto; border: 1px solid var(--mu-rule); border-radius: var(--mu-radius-2); }
+.ebar__notes[aria-expanded="true"] { border-color: var(--mu-b); color: var(--mu-b-ink); }
+.ebar button:focus-visible, .ebar input:focus-visible { outline: 2px solid var(--mu-accent); outline-offset: 1px; }
+/* the notes stand over the foot of the picture, only when asked for */
+body.embed footer.notes { display: none; position: absolute; left: 0; right: 0; bottom: 0; max-height: 55%; z-index: 3; }
+body.embed.notes-on footer.notes { display: block; }
+body.embed footer.notes summary { display: none; }
+body.embed footer.notes ul { margin-top: var(--mu-space-1); }
+/* a narrow frame: smaller name tags so they stay on the picture */
+@media (max-width: 520px) {
+  .ebar__real input { width: 80px; }
+  body.embed .tag.site { font-size: var(--mu-text-2xs); }
+  body.embed .tag.site.note { white-space: normal; max-width: 190px; line-height: 14px; }
+  /* the bar in two rows: realism and Notes, then the views */
+  .ebar__views { order: 3; }
+  /* the measured readout stands at the foot, clear of the close-up and its tags (the scale bar moves above it) */
+  body.embed .rh-readout { min-width: 0; top: auto; bottom: var(--mu-space-2); font-size: var(--mu-text-2xs); }
+  body.embed .scale:has(~ .rh-readout.on) { bottom: auto; top: var(--mu-space-2); }
+}

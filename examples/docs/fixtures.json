@@ -1,0 +1,252 @@
+{
+ "format": "mu-fixtures/1",
+ "fixtures": [
+  {
+   "name": "bookmarked",
+   "file": "bookmarked.pdf",
+   "source": "bookmarked.source.json",
+   "kind": "pdf",
+   "bytes": 24207,
+   "count": 3,
+   "blocks": 31,
+   "warnings": [],
+   "gold": {
+    "units": [
+     0,
+     7,
+     11,
+     16,
+     21,
+     26
+    ],
+    "chapters": [
+     0,
+     16
+    ]
+   }
+  },
+  {
+   "name": "numbered",
+   "file": "numbered.pdf",
+   "source": "numbered.source.json",
+   "kind": "pdf",
+   "bytes": 24455,
+   "count": 4,
+   "blocks": 30,
+   "warnings": [
+    "contents-page:1"
+   ],
+   "gold": {
+    "units": [
+     0,
+     5,
+     10,
+     15,
+     21,
+     25
+    ],
+    "chapters": [
+     0,
+     15
+    ]
+   }
+  },
+  {
+   "name": "unlabelled-en",
+   "file": "unlabelled-en.pdf",
+   "source": "unlabelled-en.source.json",
+   "kind": "pdf",
+   "bytes": 21553,
+   "count": 3,
+   "blocks": 22,
+   "warnings": [],
+   "gold": {
+    "units": [
+     0,
+     5,
+     8,
+     13,
+     17
+    ],
+    "chapters": [
+     0
+    ]
+   }
+  },
+  {
+   "name": "two-column",
+   "file": "two-column.pdf",
+   "source": "two-column.source.json",
+   "kind": "pdf",
+   "bytes": 31674,
+   "count": 2,
+   "blocks": 30,
+   "warnings": [],
+   "gold": {
+    "units": [
+     0,
+     7,
+     12,
+     16,
+     22,
+     25
+    ],
+    "chapters": [
+     0,
+     16
+    ]
+   }
+  },
+  {
+   "name": "unlabelled-ru",
+   "file": "unlabelled-ru.pdf",
+   "source": "unlabelled-ru.source.json",
+   "kind": "pdf",
+   "bytes": 73286,
+   "count": 2,
+   "blocks": 17,
+   "warnings": [],
+   "gold": {
+    "units": [
+     0,
+     5,
+     8,
+     13
+    ],
+    "chapters": [
+     0
+    ]
+   }
+  },
+  {
+   "name": "one-page",
+   "file": "one-page.pdf",
+   "source": "one-page.source.json",
+   "kind": "pdf",
+   "bytes": 4719,
+   "count": 1,
+   "blocks": 5,
+   "warnings": [],
+   "gold": {
+    "units": [
+     0
+    ],
+    "chapters": [
+     0
+    ]
+   }
+  },
+  {
+   "name": "single-topic",
+   "file": "single-topic.pdf",
+   "source": "single-topic.source.json",
+   "kind": "pdf",
+   "bytes": 25984,
+   "count": 4,
+   "blocks": 23,
+   "warnings": [],
+   "gold": {
+    "units": [
+     0
+    ],
+    "chapters": [
+     0
+    ]
+   }
+  },
+  {
+   "name": "image-only",
+   "file": "image-only.pdf",
+   "source": "image-only.source.json",
+   "kind": "pdf",
+   "bytes": 43907,
+   "count": 1,
+   "blocks": 0,
+   "warnings": [
+    "no-text"
+   ],
+   "gold": null
+  },
+  {
+   "name": "deck-sections",
+   "file": "deck-sections.pptx",
+   "source": "deck-sections.source.json",
+   "kind": "pptx",
+   "bytes": 55055,
+   "count": 22,
+   "blocks": 96,
+   "warnings": [
+    "hidden-slides:1"
+   ],
+   "gold": {
+    "units": [
+     0,
+     15,
+     28,
+     41,
+     52,
+     64,
+     74,
+     86
+    ],
+    "chapters": [
+     0,
+     28,
+     52,
+     74
+    ]
+   }
+  },
+  {
+   "name": "deck-flat",
+   "file": "deck-flat.pptx",
+   "source": "deck-flat.source.json",
+   "kind": "pptx",
+   "bytes": 45450,
+   "count": 19,
+   "blocks": 74,
+   "warnings": [],
+   "gold": {
+    "units": [
+     0,
+     19,
+     37,
+     52
+    ],
+    "chapters": [
+     0
+    ]
+   }
+  },
+  {
+   "name": "slides-export",
+   "file": "slides-export.pdf",
+   "source": "slides-export.source.json",
+   "kind": "pdf",
+   "bytes": 32667,
+   "count": 21,
+   "blocks": 91,
+   "warnings": [
+    "outline-per-page"
+   ],
+   "gold": {
+    "units": [
+     0,
+     14,
+     25,
+     37,
+     47,
+     59,
+     69,
+     81
+    ],
+    "chapters": [
+     0,
+     25,
+     47,
+     69
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,340 @@
+/* The lesson room (slice S1), on top of css/shell.css: the reasoning-graph strip and its full view,
+   the tools that sit over the stage, what the card gains, and the tabbed drawer. Colours and fonts
+   come from css/tokens.css only. Rules: the page never scrolls; only [data-scroller] boxes scroll;
+   no text is cut; every target is at least --mu-ui-tap. */
+
+/* ---- tools over the stage --------------------------------------------------------------------- */
+.room .stage__tools { flex-direction: column; align-items: stretch; gap: var(--mu-ui-s1); max-width: calc(100% - 2 * var(--mu-ui-s4)); }
+.liftrow { display: flex; align-items: center; justify-content: space-between; gap: var(--mu-ui-s3); }
+.liftrow .lift { min-height: var(--mu-ui-tap); }
+.stage__run {
+  position: absolute; top: var(--mu-ui-s4); right: var(--mu-ui-s4);
+  display: flex; align-items: center; gap: var(--mu-ui-s2);
+  padding: var(--mu-ui-s1) var(--mu-ui-s2);
+  background: var(--mu-paper-lit);
+  border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-md);
+}
+.stage__run[hidden], .stage__tools[hidden], .stage__orient[hidden], .gfull[hidden] { display: none; }
+.stage__time { min-width: 4ch; font-size: var(--mu-ui-small); font-variant-numeric: tabular-nums; color: var(--mu-ink-2); text-align: end; }
+/* The orientation cue is also the control that turns the view: arrow keys while it has focus. It sits
+   under the run controls at every size, so the figures' dock has the foot of the stage to itself. */
+.stage__orient {
+  position: absolute; right: var(--mu-ui-s4); top: calc(var(--mu-ui-s4) + var(--mu-ui-tap) + var(--mu-ui-s4)); margin: 0;
+  min-height: var(--mu-ui-tap); padding: var(--mu-ui-s1) var(--mu-ui-s3);
+  background: var(--mu-paper-lit); border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-sm);
+  font: inherit; font-size: var(--mu-ui-label); color: var(--mu-ink-2); cursor: pointer;
+}
+/* A figure-first lesson (slice S2): the figure stands where the stage's canvas would, in the box the room
+   measures for it (js/room/figure-view.js sets left, top, width and height). */
+.stage__figure { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.stage__paper { position: relative; width: 100%; height: 100%; }
+.stage__figure[hidden], .stage__figure[hidden] + .stage__down { display: none; }
+.stage__figure[data-scroller] { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.stage__figure[data-more="end"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+.stage__figure[data-more="start"] { mask-image: linear-gradient(to top, #000 calc(100% - 28px), transparent); }
+.stage__figure[data-more="both"] { mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.stage__down { position: absolute; display: none; background: var(--mu-paper-lit); }
+.room[data-graph="open"] .stage__down { display: none; }
+.room[data-view="figure"] .stage__canvas { display: none; }
+/* Beside a rail the figure has the whole stage, so its text keeps its size; the run controls stand in the
+   stage's foot corner, which a figure's sheet leaves free (tools/shots-s2.mjs checks that nothing is covered). */
+@media (min-width: 900px) {
+  .room[data-view="figure"] .stage__run { top: auto; bottom: var(--mu-ui-s4); }
+}
+/* While an order is rebuilt from memory under a bottom sheet the figure is put away (js/room/figure-view.js). */
+/* Beside a rail on a low screen, the rows of the learner's own work are as low as on a sheet, and the kind
+   of step and the provenance row give way, so every row and both of its arrows are in sight at once. */
+@media (min-width: 900px) and (max-height: 780px) {
+  .room[data-ownwork="owed"] .rebuild { gap: var(--mu-ui-s1); }
+  .room[data-ownwork="owed"] .rebuild__row { padding-block: 0; }
+  .room[data-ownwork="owed"] .card__eyebrow, .room[data-ownwork="owed"] .card__meta { display: none; }
+}
+/* While an order is rebuilt from memory the figure is put away at every width, so beside a rail the stage is
+   empty: the card reaches out over it (the stage's own box does not move), the rows of the order stand on
+   fewer lines, and the card's task is read from its first line with nothing scrolled under a fade
+   (tools/shots-s2.mjs M4, M5). */
+@media (min-width: 900px) {
+  .room[data-view="figure"][data-recall="on"] .rail { position: relative; z-index: 2; overflow: visible; }
+  .room[data-view="figure"][data-recall="on"] .rail > .card { margin-inline-start: calc(-1 * min(220px, 22vw)); }
+}
+.room[data-graph="open"] .stage__figure { visibility: hidden; }
+/* A number the pointed-at mark stands for. */
+.card__readouts [data-lit] { color: var(--mu-accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+/* The linked figures stand in a dock at the foot of the stage, both whole; the stage frames its subject above them. */
+.stage__figs {
+  position: absolute; left: var(--mu-ui-s4); bottom: var(--mu-ui-s4);
+  display: flex; gap: var(--mu-ui-s3); max-width: calc(100% - 2 * var(--mu-ui-s4));
+  padding: var(--mu-ui-s3);
+  background: var(--mu-paper-lit); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-lg);
+}
+.stage__figs[hidden] { display: none; }
+.figs__item { flex: 0 1 300px; width: 300px; min-width: 0; aspect-ratio: 320 / 200; }
+/* In a sheet a figure is a page of its own: everything but the row that turns the pages gives way, and the
+   figure is sized to stand whole in what is left. */
+.card__more > .figs__item { flex: none; justify-self: center; }   /* js/room/figures.js sizes it to the sheet */
+.card__more[data-page="figure"] > :not(.card__meta):not(.figs__item) { display: none; }
+.card__more[data-page="figure"] { overflow-y: hidden; }
+/* A figure's page does not scroll (the figure is sized to stand whole in it), so it has nothing "below". */
+.card__more[data-page="figure"] + [data-down] { display: none; }
+/* On the figure's page the title gives its place to the figure; js/room/room.js keeps it for a screen reader (.sr-only). */
+/* A label the room writes at a body's anchor point (js/room/room.js sets left and top). */
+.stage__tag {
+  position: absolute; margin: 0; transform: translate(-50%, -50%);
+  max-width: 12rem; padding: var(--mu-ui-s1) var(--mu-ui-s2);
+  background: var(--mu-paper-lit); border: 1px dashed var(--mu-ink-3); border-radius: var(--mu-ui-radius-sm);
+  font-size: var(--mu-ui-label); color: var(--mu-ink-2); text-align: center; pointer-events: none;
+}
+/* A label stands outside what is drawn (js/room/tags.js gives its corner) and a leader runs to its body. */
+.stage__tag--placed, .stage__tag--placed.stage__tag--note { transform: none; }
+.stage__leader { position: absolute; height: 0; border-top: 1px solid var(--mu-ink-3); transform-origin: 0 0; pointer-events: none; }
+.room[data-graph="open"] .stage__leader { display: none; }
+.tool--small { padding: 0 var(--mu-ui-s3); }
+.tool--danger { border-color: var(--mu-accent-ink); color: var(--mu-accent-ink); font-weight: 600; }
+.tool[aria-pressed="true"], .tool[aria-expanded="true"] { background: var(--mu-paper-3); border-color: var(--mu-ink); }
+
+/* With several questions the bar can overflow; a drawn scrollbar would change the top bar's height and move the stage. */
+.room .qbar__track { scrollbar-width: none; }
+
+/* ---- the graph strip -------------------------------------------------------------------------- */
+.gstrip { display: flex; align-items: center; gap: var(--mu-ui-s3); min-width: 0; }
+/* No scrollbar is drawn (it would change the strip's height, and with it the stage's box): the fade says there is more. */
+.gstrip__scroll { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scrollbar-width: none; padding: var(--mu-ui-s1); }
+.gstrip__scroll[data-more="end"], .gstrip__scroll[data-more="both"] { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+.gstrip__scroll[data-more="start"] { mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
+.gstrip__svg, .gfull__svg { display: block; }
+.gstrip > .tool { flex: none; }
+
+.gnode { cursor: pointer; outline: none; }
+.gnode__hit { fill: transparent; stroke: transparent; stroke-width: 3; }
+.gnode__shape { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-width: 1.5; }
+.gnode--hidden { cursor: default; }
+.gnode--hidden .gnode__shape { fill: none; stroke: var(--mu-ink-3); }
+/* The node shown now: a filled shape with a paper dot in the strip, a heavy outline in the full view. */
+.gnode[aria-current="step"] .gnode__shape { stroke-width: 3.5; }
+.gstrip .gnode[aria-current="step"] .gnode__shape { fill: var(--mu-ink); stroke-width: 2; }
+.gnode__dot { fill: var(--mu-paper-lit); }
+.gnode__label { font-size: 11px; font-weight: 500; fill: var(--mu-ink-2); }
+.gnode[aria-current="step"] .gnode__label { font-weight: 700; fill: var(--mu-ink); }
+.gnode__frame { fill: var(--mu-paper); }
+.gnode__badge { fill: var(--mu-paper-lit); }
+/* The strip keeps one height whatever the question: three rows, or one where the room is narrow. */
+.gstrip__scroll[data-rows="3"] { height: calc(3 * 80px + 2 * var(--mu-ui-s1)); }
+.gstrip__scroll[data-rows="1"] { height: calc(80px + 2 * var(--mu-ui-s1)); }
+/* A narrow room keeps the compact 56 px row (js/room/graph-pane.js): its card needs the height. */
+@media (max-width: 899px) { .gstrip__scroll[data-rows="1"] { height: calc(56px + 2 * var(--mu-ui-s1)); } }
+/* While an order is rebuilt from memory the revealed steps are put away. */
+.room[data-recall="on"] .gstrip__svg { visibility: hidden; }
+/* A question that waits for another says so in its own chip. */
+.chip__why { font-size: var(--mu-ui-label); color: var(--mu-ink-2); font-weight: 400; }
+.chip[data-state="locked"] { cursor: default; border-style: dashed; }
+/* Under the pointer a node draws no box round itself (the box lay over the links and their words). In the full view
+   it lifts a little, unless the learner chose "still" (js/shell/pointer-pref.js sets <html data-pointer>). Keyboard
+   focus marks the node's own outline. */
+.gnode__body { transition: transform 140ms ease-out, filter 140ms ease-out; }
+html:not([data-pointer="still"]) .gfull .gnode:not(.gnode--hidden):hover .gnode__body,
+html:not([data-pointer="still"]) .gfull .gnode:focus-visible .gnode__body { transform: translateY(-6px); filter: drop-shadow(0 7px 5px var(--mu-shadow-ink)); }
+.gnode:focus-visible .gnode__shape { stroke: var(--mu-focus); }
+@media (prefers-reduced-motion: reduce) { .gnode__body { transition: none; } }
+/* A link's knob (js/room/graph-view.js knobOf): its sign in a ring; what it means in a tip on hover or focus. */
+.gknob { cursor: help; outline: none; }
+.gknob__ring { fill: var(--mu-paper-lit); stroke: var(--mu-ink-2); stroke-width: 1.5; }
+.gknob:hover .gknob__ring, .gknob:focus-visible .gknob__ring { stroke: var(--mu-ink); stroke-width: 2; }
+.gknob:focus-visible .gknob__ring { stroke: var(--mu-focus); }
+.gknob__glyph { font-family: var(--mu-font-sans); font-size: 13px; font-weight: 600; fill: var(--mu-ink); pointer-events: none; }
+.gknob__tip { visibility: hidden; pointer-events: none; }
+.gknob:hover .gknob__tip, .gknob:focus-visible .gknob__tip { visibility: visible; }
+.gknob__plate { fill: var(--mu-paper-2); stroke: var(--mu-rule); }
+.gknob__phrase { font-size: 12px; fill: var(--mu-ink); }
+.gnode__title { font-size: 13px; font-weight: 600; fill: var(--mu-ink); }
+.gnode__thumb { pointer-events: none; }
+/* Links are drawn in the connector grammar (graph-edges.js); their inks come from css/figure.css (.mu-fig). */
+.gedges { pointer-events: none; }
+.gfull__legend .gswatch { flex: none; inline-size: 56px; block-size: 32px; }   /* not .mu-fig's 100% */
+
+/* ---- the full graph view, over the stage ------------------------------------------------------ */
+.gfull {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: var(--mu-ui-s2);
+  padding: var(--mu-ui-s4);
+  background: var(--mu-paper);
+  min-width: 0; min-height: 0;
+}
+.gfull__bar { display: flex; align-items: center; justify-content: end; gap: var(--mu-ui-s2); flex-wrap: wrap; }
+.gfull__svg { width: 100%; height: 100%; min-height: 0; border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper-lit); touch-action: none; cursor: grab; }
+.gfull__svg:focus-visible { outline: 3px solid var(--mu-accent-ink); outline-offset: 2px; }
+.gfull__legend { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--mu-ui-s2) var(--mu-ui-s5); font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+.gfull__legend li { display: flex; align-items: center; gap: var(--mu-ui-s2); }
+.gfull__help { margin: 0; font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+
+/* ---- what the card gains ---------------------------------------------------------------------- */
+.card__hint { margin: 0; font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink-2); }
+.choice[aria-pressed="true"] { border-color: var(--mu-ink); background: var(--mu-paper-2); }
+.card__meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--mu-ui-s2); }
+.card__quote { display: grid; gap: var(--mu-ui-s1); }
+.panel__quote { margin: 0; padding-inline-start: var(--mu-ui-s3); border-inline-start: 3px solid var(--mu-ink-3); font-size: var(--mu-ui-small); color: var(--mu-ink); }
+.panel__anchor, .panel__note, .panel__none { margin: 0; font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+.panel__credit { margin: 0 0 0.5rem; font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+.card__note, .panel__name {
+  width: 100%; min-height: var(--mu-ui-tap);
+  padding: var(--mu-ui-s2) var(--mu-ui-s3);
+  border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md);
+  background: var(--mu-paper-lit); color: var(--mu-ink);
+  font: inherit; font-size: var(--mu-ui-small);
+}
+.card__note { resize: none; }
+.card__readouts, .panel__progress { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--mu-ui-s1) var(--mu-ui-s4); font-size: var(--mu-ui-small); }
+.card__readouts dt, .panel__progress dt { color: var(--mu-ink-2); }
+.card__readouts dd, .panel__progress dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--mu-ink); text-align: end; }
+.card__disputed { margin: 0; padding-inline-start: var(--mu-ui-s4); display: grid; gap: var(--mu-ui-s1); font-size: var(--mu-ui-small); color: var(--mu-ink); }
+.card__meta .drawer__tag + .drawer__tag::before { content: "· "; }
+/* Provenance before the sentence it licenses: a label in small capitals, not a button (no border, no fill). */
+.card__prov { font-size: var(--mu-ui-label); font-weight: 700; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink-2); margin-inline-end: 0.35em; }
+.card__prov + .card__prov::before { content: "· "; }
+.card__meta .card__prov { align-self: center; }
+/* The working behind a shown or found value, in one line under it. */
+.derive__working { font-size: var(--mu-ui-label); color: var(--mu-ink-2); font-variant-numeric: tabular-nums; }
+/* Acts that are not a prediction: an order to rebuild, a reason to give, a derivation step to supply. */
+.act { display: grid; gap: var(--mu-ui-s2); min-width: 0; }
+.rebuild, .derive { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--mu-ui-s2); }
+.rebuild__row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--mu-ui-s2);
+  min-height: var(--mu-ui-tap); padding: var(--mu-ui-s1) var(--mu-ui-s2);
+  border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper);
+  font-size: var(--mu-ui-small);
+}
+.rebuild__row[data-dragging="true"] { border-color: var(--mu-ink); background: var(--mu-paper-2); }
+.rebuild__row[data-right] { grid-template-columns: auto minmax(0, 1fr) auto; }
+.rebuild__label { min-width: 0; overflow-wrap: anywhere; }
+.panel__formula { font-family: var(--mu-ui-mono, ui-monospace, monospace); font-size: var(--mu-ui-label); overflow-wrap: anywhere; }
+.rebuild__row[data-right="false"] { border-style: dashed; }
+.rebuild__pos { min-width: 2ch; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--mu-ink-2); text-align: center; }
+/* The place number is the drag handle: wide enough for a finger where the pointer is one. */
+.rebuild__grip { min-width: 28px; min-height: var(--mu-ui-tap); display: grid; place-items: center; cursor: grab; touch-action: none; border-inline-end: 1px dashed var(--mu-rule); padding-inline-end: var(--mu-ui-s2); }
+@media (pointer: coarse) { .rebuild__grip { min-width: var(--mu-ui-tap); } }
+/* On a sheet the five rows must all be in sight at once: they are as low as a finger allows. */
+@media (max-width: 899px) { .rebuild { gap: var(--mu-ui-s1); } .rebuild__row { padding-block: 0; } }
+.rebuild__move { min-width: var(--mu-ui-tap); }
+.derive__step { display: grid; gap: var(--mu-ui-s1); font-size: var(--mu-ui-small); color: var(--mu-ink); padding-block-end: var(--mu-ui-s1); border-block-end: 1px solid var(--mu-rule); }
+.derive__value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.act__hint, .act__shown, .card__start { margin: 0; font-size: var(--mu-ui-small); color: var(--mu-ink); padding: var(--mu-ui-s2); border-inline-start: 3px solid var(--mu-ink-3); background: var(--mu-paper-2); border-radius: var(--mu-ui-radius-md); }
+.act__show { justify-self: start; }
+/* A shown answer is the answer: its value reads plainly, only its tag says it was shown. */
+.derive__step[data-right="false"] .choice__tag { border-style: dashed; justify-self: start; }
+.derive__input { max-width: 12rem; }
+/* On a sheet a derivation shows one step; the pager turns to the others. */
+.derive__pager { display: flex; align-items: center; justify-content: space-between; gap: var(--mu-ui-s2); margin-block-end: var(--mu-ui-s2); }
+.derive__turn { min-width: 44px; min-height: 44px; }
+.derive__turn:disabled { visibility: hidden; }   /* no step that way: the arrow is not there, its place is kept */
+.derive__where { font-size: var(--mu-ui-label); color: var(--mu-ink-2); font-variant-numeric: tabular-nums; }
+.derive__unit { font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+.stage__tag--name { border: 1px solid var(--mu-ink-4); color: var(--mu-ink); font-weight: 600; white-space: pre-line; line-height: 1.25; }
+.stage__tag--name::first-line { letter-spacing: 0.01em; }
+.stage__tag--note { border-style: solid; transform: translate(-50%, -100%); }
+.room[data-graph="open"] .stage__tools, .room[data-graph="open"] .stage__run, .room[data-graph="open"] .stage__orient, .room[data-graph="open"] .stage__tag, .room[data-graph="open"] .stage__note, .room[data-graph="open"] .stage__figs { display: none; }
+
+/* ---- the tabbed drawer ------------------------------------------------------------------------ */
+.drawer--panel { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.panel__tabs { display: flex; gap: var(--mu-ui-s2); padding: var(--mu-ui-s3) var(--mu-ui-s6); border-bottom: 1px solid var(--mu-rule); }
+.panel__tab {
+  flex: 1 1 0; min-width: 0; min-height: var(--mu-ui-tap);
+  border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md);
+  background: var(--mu-paper-lit);
+  font-size: var(--mu-ui-small); font-weight: 500;
+  cursor: pointer;
+}
+.panel__tab[aria-selected="true"] { background: var(--mu-ink); border-color: var(--mu-ink); color: var(--mu-paper-lit); font-weight: 600; }
+.panel__claim { padding-bottom: var(--mu-ui-s3); border-bottom: 1px solid var(--mu-rule); }
+.panel__text { margin: 0; color: var(--mu-ink); }
+.panel__param { display: grid; gap: var(--mu-ui-s1); justify-items: start; }
+.panel__range { width: 100%; min-height: var(--mu-ui-tap); margin: 0; accent-color: var(--mu-accent-ink); }
+.panel__save, .panel__branch, .panel__sure { display: flex; align-items: center; flex-wrap: wrap; gap: var(--mu-ui-s2); }
+.panel__save .panel__name { flex: 1 1 10rem; width: auto; }
+.panel__branch { justify-content: space-between; font-size: var(--mu-ui-small); color: var(--mu-ink); }
+
+/* ---- small desktop and below ------------------------------------------------------------------ */
+
+/* Sheet layouts: while the full graph is open the card steps aside, so the graph has the stage. */
+@media (max-width: 899px) {
+  .room[data-graph="open"] .card { display: none; }
+  /* The learner's own work (an order to rebuild, a case to carry over, a derivation) needs its rows and
+     choices in sight more than it needs the picture: while it is owed the sheet may rise over the stage,
+     leaving a band of it. Every other card keeps to the sheet's usual reach. */
+  /* A sheet keeps half the screen's height for the figure (css/shell.css), except while it holds what the
+     learner must answer or a figure of its own turned to by the learner: then it keeps the older reach,
+     leaving 38svh. js/shell/layout.js SHEET_KEPT and js/room/figures.js state the same. */
+  .room[data-owes="yes"] .card, .room .card:has(> .card__more[data-page="figure"]) { max-height: max(96px, min(calc(100% - 38svh), 352px)); }
+  .room[data-ownwork="owed"] .card { max-height: calc(100% - 96px); }
+  .room[data-ownwork="owed"] .stage__tools { display: none; }   /* the lifts are for looking; this card is for doing */
+  /* While a choice or an answer is owed, the sheet holds only what is needed to give it: the task and its
+     options. The kind of step, the provenance row and the readouts come back once it is given. */
+  .room[data-owes="yes"] .card__eyebrow, .room[data-owes="yes"] .card__meta, .room[data-owes="yes"] .card__readouts { display: none; }
+  .room[data-owes="yes"] .card__choices { gap: var(--mu-ui-s1); }
+  /* In a sheet the body gives way before the things the learner must press: smaller rows, no slack. */
+  .room .card__branch .choice, .room .card__choices .choice { min-height: var(--mu-ui-tap); }
+}
+
+/* Phone: three rows at the head of the stage, each with its own job: run controls, the orientation cue, the lifts. */
+@media (max-width: 767px) {
+  .room .strip { grid-template-rows: auto auto; row-gap: var(--mu-ui-s1); }
+  .stage__run { top: var(--mu-ui-s2); right: var(--mu-ui-s2); }
+  .stage__orient { right: auto; left: var(--mu-ui-s2); top: calc(var(--mu-ui-s2) + var(--mu-ui-tap) + var(--mu-ui-s2)); }
+  .room .stage__tools { max-width: calc(100% - 2 * var(--mu-ui-s2)); top: calc(var(--mu-ui-s2) + 2 * (var(--mu-ui-tap) + var(--mu-ui-s2))); }
+  /* Where the model does not run, its row is free: the cue and the lift move up, and the picture gets the room. */
+  [data-region="stage"]:has(.stage__run[hidden]) .stage__orient { top: var(--mu-ui-s2); }
+  .room [data-region="stage"]:has(.stage__run[hidden]) .stage__tools { top: calc(var(--mu-ui-s2) + var(--mu-ui-tap) + var(--mu-ui-s2)); }
+  .rebuild__row { font-size: var(--mu-ui-label); }
+  .gfull { padding: var(--mu-ui-s2); }
+  .panel__tabs { padding: var(--mu-ui-s2) var(--mu-ui-s4); }
+}
+
+/* ---- the Look control over the stage (js/room/look-panel.js, docs/research/44) ---------------------
+   A button that states the look, the sliders that open from it, and two lines that stay in sight: what
+   the picture is ("Schematic: not to scale") and where a real shape comes from. Opaque surfaces only. */
+.stage__look {
+  position: absolute; right: var(--mu-ui-s4); bottom: var(--mu-ui-s4);
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--mu-ui-s1);
+  max-width: min(22rem, calc(100% - 2 * var(--mu-ui-s4)));
+}
+.stage__look[hidden], .look__pop[hidden], .look__marker[hidden], .look__source[hidden] { display: none; }
+.look__toggle { min-height: var(--mu-ui-tap); }
+.look__marker, .look__source {
+  margin: 0; padding: var(--mu-ui-s1) var(--mu-ui-s2);
+  background: var(--mu-paper-lit); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-sm);
+  font-size: var(--mu-ui-label); color: var(--mu-ink-2); text-align: start;
+}
+.look__id { font: inherit; font-weight: 600; color: var(--mu-ink); }
+.look__pop {
+  position: absolute; right: 0; bottom: calc(100% + var(--mu-ui-s1)); width: min(22rem, calc(100vw - 2 * var(--mu-ui-s4)));
+  display: flex; flex-direction: column; gap: var(--mu-ui-s2); padding: var(--mu-ui-s3) var(--mu-ui-s4);
+  background: var(--mu-paper-lit); border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md);
+  box-shadow: var(--mu-shadow-lift); font-size: var(--mu-ui-label); color: var(--mu-ink-2);
+}
+.look__ends, .look__note { margin: 0; font-size: var(--mu-ui-label); color: var(--mu-ink-3); }
+.look__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5rem, 8rem) 5.5rem; align-items: center; gap: var(--mu-ui-s2); }
+.look__name { overflow-wrap: anywhere; }
+.look__slider { width: 100%; min-height: var(--mu-ui-tap); margin: 0; accent-color: var(--mu-accent-ink); cursor: ew-resize; }
+.look__out { font-variant-numeric: tabular-nums; color: var(--mu-ink); }
+.room[data-graph="open"] .stage__look, .room[data-view="figure"] .stage__look { display: none; }
+/* The Look's diagram mode: Textbook or Fold (parts drawn by js/parts/compiled/fold-part.js). */
+.look__modes { display: flex; align-items: center; gap: var(--mu-ui-s2); flex-wrap: wrap; }
+.look__modes .look__name { flex: 1 1 auto; }
+/* The pointer toggle says when lifting is on. */
+.tool[data-pointer-toggle][aria-pressed="true"]::before { content: "✓ "; }
+
+/* ---- the 3D panel of a step about a physical structure (js/room/structure-panel.js) ----------------- */
+.s3d {
+  position: absolute; inset: 0; z-index: 3;
+  display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--mu-ui-s1);
+  padding: var(--mu-ui-s2);
+  background: var(--mu-paper);
+  min-width: 0; min-height: 0;
+}
+.s3d[hidden] { display: none; }
+.s3d__bar { display: flex; align-items: center; gap: var(--mu-ui-s2); min-width: 0; }
+.s3d__whose { flex: 1; margin: 0; min-width: 0; font-size: var(--mu-ui-label); color: var(--mu-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s3d__frame { display: block; width: 100%; height: 100%; min-height: 0; border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper); }
+/* On a phone the card is a sheet over the foot of the stage: the open panel takes the whole stage, sheet included, so the 3D
+   has the room it needs; its bar names the step, Close and Escape bring the card back, and the way on (the strip) stays free. */
+@media (max-width: 899px) {
+  .s3d { padding: var(--mu-ui-s1); }
+}

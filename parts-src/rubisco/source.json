@@ -1,0 +1,25 @@
+{
+  "id": "rubisco",
+  "name": "Rubisco, activated, with 2-carboxyarabinitol 1,5-bisphosphate (spinach)",
+  "database": "RCSB Protein Data Bank",
+  "entry": "8RUC",
+  "url": "https://files.rcsb.org/download/8RUC.pdb",
+  "licence": "CC0 1.0 (PDB archive data)",
+  "file": "8RUC.pdb",
+  "bytes": 1739961,
+  "fetched": "2026-12-24 from files.rcsb.org (data only, never executed)",
+  "reference": "Andersson I. (1996) Large structures at high resolution: the 1.6 A crystal structure of spinach ribulose-1,5-bisphosphate carboxylase/oxygenase complexed with 2-carboxyarabinitol bisphosphate. J. Mol. Biol. 259:160-174 (JRNL record of the file, PMID 8648644)",
+  "method": "X-ray diffraction, 1.6 A",
+  "state": "activated (Lys201 carbamylated, Mg2+ bound) with the transition-state analogue 2-CABP in every active site",
+  "organism": "spinach (Spinacia oleracea); the lesson's paper (South et al. 2019, Science 363:eaat9077) uses tobacco",
+  "assembly": "The file holds half of the L8S8 hexadecamer (chains A, C, E, G large; I, J, K, L small). REMARK 350 BIOMT operator 2 (a twofold: x -> -x, z -> -z + 100.65 A) applied to all eight chains builds the other half; the probe names those copies A', C', E', G', I', J', K', L'.",
+  "chains": {
+    "large": ["A", "C", "E", "G"],
+    "small": ["I", "J", "K", "L"]
+  },
+  "sites": {
+    "metal": { "res": "MG", "seq": 476, "name": "Mg2+" },
+    "carbamate": { "res": "KCX", "seq": 201, "name": "Lys201, carbamylated (HETNAM: lysine NZ-carboxylic acid)" },
+    "analogue": { "res": "CAP", "seq": 477, "name": "2-CABP (HETNAM: 2-carboxyarabinitol-1,5-diphosphate), an analogue of the six-carbon carboxylation intermediate, bound where RuBP binds" }
+  }
+}

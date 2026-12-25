@@ -1,0 +1,815 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d11",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "b456ca3fc8b456e7",
+    "unit": "Global Carbon Budget 2024 (Friedlingstein and co-authors, Earth System Science Data 17, 965-1039, 2025): the Abstract, Sect. 1 and 2 (the budget equation and the ppm conversion), Sect. 2.4.2 on the 2024 growth projection, Sect. 2.7 on inversions, Sect. 3.5 on the airborne fraction, 3.6.2 on the ocean's net flux, 3.7.3 on the 2023 land sink, 3.9.1 and 3.9.2 on closing the budget and its imbalance; PDF pages 4, 6, 14, 19, 31, 32, 38, 45 and 46 (journal pages 968, 970, 978, 983, 995, 996, 1002, 1009 and 1010)",
+    "url": "https://essd.copernicus.org/articles/17/965/2025/essd-17-965-2025.pdf",
+    "licence": "© Author(s) 2025. This work is distributed under the Creative Commons Attribution 4.0 License.",
+    "publisher": "Copernicus Publications (Earth System Science Data), for the Global Carbon Project",
+    "path": "examples/protos/d11/original.pdf"
+  },
+  "attribution": {
+    "en": "P. Friedlingstein, M. O'Sullivan, M. W. Jones and co-authors, Global Carbon Budget 2024, Earth System Science Data 17, 965-1039, 2025: the Abstract and Sections 1 to 3. © Author(s) 2025, distributed under the Creative Commons Attribution 4.0 License. Adapted into a lesson: the budget's numbers and methods are the article's; the one-stock picture, its fixed flows and the what-if run are the lesson's, an illustration and not a projection.",
+    "ru": "P. Friedlingstein, M. O'Sullivan, M. W. Jones и соавторы, Global Carbon Budget 2024, Earth System Science Data 17, 965-1039, 2025: аннотация и разделы 1-3. © Авторы 2025, распространяется по лицензии Creative Commons Attribution 4.0. Адаптировано в урок: числа и методы баланса — из статьи; картина с одним запасом, её постоянные потоки и мысленный прогон — урока, это иллюстрация, а не прогноз."
+  },
+  "pattern": {
+    "id": "A3"
+  },
+  "model": {
+    "format": "mu-stock/1",
+    "time": {
+      "unit": "yr",
+      "step": 1,
+      "horizon": 10
+    },
+    "stocks": [
+      {
+        "id": "atm",
+        "label": {
+          "en": "Carbon in the air",
+          "ru": "Углерод в воздухе"
+        },
+        "unit": "GtC",
+        "init": {
+          "value": 890.61444,
+          "basis": "computed",
+          "calc": {
+            "op": "mul",
+            "args": [
+              419.31,
+              2.124
+            ]
+          },
+          "claims": [
+            "c.conc",
+            "c.ppm"
+          ]
+        }
+      }
+    ],
+    "flows": [
+      {
+        "id": "f.fos",
+        "label": {
+          "en": "fossil CO2",
+          "ru": "ископаемый CO2"
+        },
+        "to": "atm",
+        "law": "constant",
+        "rate": {
+          "value": 10.1,
+          "basis": "stated",
+          "claims": [
+            "c.emit"
+          ]
+        }
+      },
+      {
+        "id": "f.luc",
+        "label": {
+          "en": "land-use change",
+          "ru": "землепользование"
+        },
+        "to": "atm",
+        "law": "constant",
+        "rate": {
+          "value": 1,
+          "basis": "stated",
+          "claims": [
+            "c.emit"
+          ]
+        }
+      },
+      {
+        "id": "f.ocn",
+        "label": {
+          "en": "ocean sink",
+          "ru": "сток в океан"
+        },
+        "from": "atm",
+        "law": "constant",
+        "rate": {
+          "value": 2.9,
+          "basis": "stated",
+          "claims": [
+            "c.sinks23"
+          ]
+        },
+        "held": "c.hold"
+      },
+      {
+        "id": "f.lnd",
+        "label": {
+          "en": "land sink",
+          "ru": "сток на суше"
+        },
+        "from": "atm",
+        "law": "constant",
+        "rate": {
+          "value": 2.3,
+          "basis": "stated",
+          "claims": [
+            "c.sinks23"
+          ]
+        },
+        "held": "c.hold"
+      }
+    ],
+    "behaviours": [
+      {
+        "id": "b.fos",
+        "kind": "flow-at-start",
+        "flow": "f.fos",
+        "value": 10.1,
+        "tolerance": 0.01,
+        "claims": [
+          "c.emit"
+        ]
+      },
+      {
+        "id": "b.luc",
+        "kind": "flow-at-start",
+        "flow": "f.luc",
+        "value": 1,
+        "tolerance": 0.01,
+        "claims": [
+          "c.emit"
+        ]
+      },
+      {
+        "id": "b.ocn",
+        "kind": "flow-at-start",
+        "flow": "f.ocn",
+        "value": 2.9,
+        "tolerance": 0.01,
+        "claims": [
+          "c.sinks23"
+        ]
+      },
+      {
+        "id": "b.lnd",
+        "kind": "flow-at-start",
+        "flow": "f.lnd",
+        "value": 2.3,
+        "tolerance": 0.01,
+        "claims": [
+          "c.sinks23"
+        ]
+      }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.conc",
+        "type": "claim",
+        "name": "the air's CO2 averaged 419.31 ppm over 2023",
+        "provenance": "SOURCE",
+        "quote": "The global atmospheric CO2 concentration averaged over 2023 reached 419.31 ± 0.1 ppm.",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.ppm",
+        "type": "claim",
+        "name": "one ppm of CO2 is counted as 2.124 GtC",
+        "provenance": "SOURCE",
+        "quote": "GATM is usually reported in ppm yr−1, which we convert to units of carbon mass per year, GtC yr−1, using 1 ppm = 2.124 GtC (Ballantyne et al., 2012; Table 1).",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.efos",
+        "type": "claim",
+        "name": "fossil emissions come from energy statistics, land-use emissions from bookkeeping models",
+        "provenance": "SOURCE",
+        "quote": "Fossil CO2 emissions (EFOS) are based on energy statistics and cement production data, while emissions from land-use change (ELUC) are based on land-use and land-use change data and bookkeeping models.",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.emit",
+        "type": "claim",
+        "name": "in 2023 fossil CO2 emissions were 10.1 GtC and land-use change 1.0 GtC, 11.1 in all",
+        "provenance": "SOURCE",
+        "quote": "For the year 2023, EFOS increased by 1.3 % relative to 2022, with fossil emissions at 10.1 ± 0.5 GtC yr−1 (10.3 ± 0.5 GtC yr−1 when the cement carbonation sink is not included), and ELUC was 1.0 ± 0.7 GtC yr−1, for a total anthropogenic CO2 emission (including the cement carbonation sink) of 11.1 ± 0.9 GtC yr−1 (40.6 ± 3.2 GtCO2 yr−1).",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.socean",
+        "type": "claim",
+        "name": "the ocean sink is estimated with ocean models and fCO2 products",
+        "provenance": "SOURCE",
+        "quote": "The global net uptake of CO2 by the ocean (SOCEAN, called the ocean sink) is estimated with global ocean biogeochemistry models and observation-based f CO2 products (f CO2 is the fugacity of CO2).",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.sland",
+        "type": "claim",
+        "name": "the land sink is estimated with dynamic global vegetation models",
+        "provenance": "SOURCE",
+        "quote": "The global net uptake of CO2 by the land (SLAND, called the land sink) is estimated with dynamic global vegetation models.",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.net",
+        "type": "claim",
+        "name": "the ocean sink is the net of large fluxes into and out of the ocean",
+        "provenance": "SOURCE",
+        "quote": "The global net air–sea CO2 flux is a residual of large natural and anthropogenic CO2 fluxes into and out of the ocean",
+        "anchor": {
+          "page": 32
+        }
+      },
+      {
+        "id": "c.sinks23",
+        "type": "claim",
+        "name": "in 2023 the ocean took up 2.9 GtC and the land 2.3 GtC",
+        "provenance": "SOURCE",
+        "quote": "SOCEAN was 2.9 ± 0.4 GtC yr−1, and SLAND was 2.3 ± 1.0 GtC yr−1",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.hold",
+        "type": "claim",
+        "name": "in the what-if every flow keeps its 2023 size; the real sinks change with CO2 and climate, which this one-stock picture does not simulate",
+        "provenance": "ASSUMPTION"
+      },
+      {
+        "id": "c.gatm",
+        "type": "claim",
+        "name": "the air's CO2 is measured directly, and its growth is the annual change in concentration",
+        "provenance": "SOURCE",
+        "quote": "Atmospheric CO2 concentration is measured directly, and its growth rate (GATM) is computed from the annual changes in concentration.",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.gppm",
+        "type": "claim",
+        "name": "the air's CO2 grew 2.79 ppm in 2023",
+        "provenance": "SOURCE",
+        "quote": "(2.79 ± 0.1 ppm yr−1; ppm denotes parts per million)",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.gatm23",
+        "type": "claim",
+        "name": "the air's carbon grew 5.9 GtC in 2023",
+        "provenance": "SOURCE",
+        "quote": "Also, for 2023, GATM was 5.9 ± 0.2 GtC yr−1",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.af",
+        "type": "claim",
+        "name": "the airborne fraction is atmospheric growth over total emissions",
+        "provenance": "SOURCE",
+        "quote": "The airborne fraction (AF) is defined as the ratio of the atmospheric CO2 growth rate to total anthropogenic emissions:",
+        "anchor": {
+          "page": 31
+        }
+      },
+      {
+        "id": "c.afeq",
+        "type": "claim",
+        "name": "AF = GATM / (EFOS + ELUC)",
+        "provenance": "SOURCE",
+        "quote": "AF = GATM / (EFOS + ELUC)",
+        "anchor": {
+          "page": 31
+        }
+      },
+      {
+        "id": "c.bim",
+        "type": "claim",
+        "name": "all sources and sinks together give the budget imbalance, a measure of imperfect data and incomplete understanding",
+        "provenance": "SOURCE",
+        "quote": "The sum of all sources and sinks results in the carbon budget imbalance (BIM), a measure of imperfect data and incomplete understanding of the contemporary carbon cycle.",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.eq",
+        "type": "claim",
+        "name": "the budget imbalance equation",
+        "provenance": "SOURCE",
+        "quote": "BIM = EFOS + ELUC − (GATM + SOCEAN + SLAND)",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.close",
+        "type": "claim",
+        "name": "for 2023 sources and sinks of 11.1 GtC leave an imbalance of -0.02 GtC",
+        "provenance": "SOURCE",
+        "quote": "For 2023, the combination of our estimated sources (11.1 ± 0.9 GtC yr−1) and sinks (11.1 ± 0.9 GtC yr−1) leads to a BIM of −0.02 GtC, suggesting a near-perfect closure of the global carbon budget.",
+        "anchor": {
+          "page": 45
+        }
+      },
+      {
+        "id": "c.mismatch",
+        "type": "claim",
+        "name": "the independent estimates need not add up",
+        "provenance": "SOURCE",
+        "quote": "Due to the combination of imperfect spatial and/or temporal data coverage, errors in each estimate, and smaller terms not included in our budget estimate (discussed in Sect. 2.10), the independent estimates (1) to (5) above do not necessarily add up to zero.",
+        "anchor": {
+          "page": 6
+        }
+      },
+      {
+        "id": "c.inv",
+        "type": "claim",
+        "name": "atmospheric inversions close the balance by design",
+        "provenance": "SOURCE",
+        "quote": "By design, such systems thus close the carbon balance (BIM = 0) and provide an additional perspective on the independent estimates of the ocean and land fluxes.",
+        "anchor": {
+          "page": 19
+        }
+      },
+      {
+        "id": "c.resid",
+        "type": "claim",
+        "name": "the land sink worked out as a residual, 2.2 GtC, is near the models' 2.3 GtC",
+        "provenance": "SOURCE",
+        "quote": "We note that the SLAND DGVM estimate for 2023 of 2.3 ± 1.0 GtC is very similar to the 2.2 ± 1.0 GtC yr−1 estimate from the residual sink from the global budget (EFOS + ELUC − GATM − SOCEAN, Table 5).",
+        "anchor": {
+          "page": 38
+        }
+      },
+      {
+        "id": "c.comp",
+        "type": "claim",
+        "name": "a near-zero imbalance could come from errors that compensate each other",
+        "provenance": "SOURCE",
+        "quote": "Although the budget imbalance is near zero for recent decades, this could be due to a compensation of errors.",
+        "anchor": {
+          "page": 46
+        }
+      },
+      {
+        "id": "c.weak",
+        "type": "claim",
+        "name": "a budget that closes does not show that each term is right: errors can cancel, a method can close it by design, and a term worked out as a residual takes up the others' errors",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.mismatch",
+          "c.comp",
+          "c.inv",
+          "c.resid"
+        ]
+      },
+      {
+        "id": "c.pre",
+        "type": "claim",
+        "name": "preliminary 2024 data suggest a rise of 2.87 ppm",
+        "provenance": "SOURCE",
+        "quote": "Preliminary data for 2024 suggest an increase in EFOS relative to 2023 of +0.8 % (−0.2 % to 1.7 %) globally and an atmospheric CO2 concentration increase by 2.87 ppm, reaching 422.45 ppm, 52 % above the pre-industrial level (around 278 ppm in 1750).",
+        "anchor": {
+          "page": 4
+        }
+      },
+      {
+        "id": "c.proj",
+        "type": "claim",
+        "name": "the 2024 atmospheric growth is the average of a regression method and Earth system model estimates",
+        "provenance": "SOURCE",
+        "quote": "We then take the average of the GCB regression and ESM GATM estimates, with their respective uncertainty combined quadratically.",
+        "anchor": {
+          "page": 14
+        }
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n12"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.conc",
+        "also": [
+          "c.ppm"
+        ],
+        "needs": [],
+        "shows": {
+          "stock": true,
+          "graph": [
+            "now"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.emit",
+        "also": [
+          "c.efos"
+        ],
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "flows": [
+            "f.fos",
+            "f.luc"
+          ],
+          "focus": [
+            "f.fos",
+            "f.luc"
+          ]
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.sinks23",
+        "also": [
+          "c.socean",
+          "c.sland",
+          "c.net"
+        ],
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "flows": [
+            "f.ocn",
+            "f.lnd"
+          ],
+          "focus": [
+            "f.ocn",
+            "f.lnd"
+          ]
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "rebuild",
+        "type": "mechanism",
+        "claim": "c.sinks23",
+        "also": [
+          "c.emit"
+        ],
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "focus": [
+            "f.fos",
+            "f.luc",
+            "f.ocn",
+            "f.lnd"
+          ]
+        },
+        "act": {
+          "type": "rebuild",
+          "form": "order",
+          "flows": [
+            "f.luc",
+            "f.lnd",
+            "f.fos",
+            "f.ocn"
+          ]
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "predict",
+        "type": "outcome",
+        "claim": "c.hold",
+        "also": [
+          "c.emit",
+          "c.sinks23"
+        ],
+        "needs": [
+          "n4"
+        ],
+        "act": {
+          "type": "transfer",
+          "form": "shape",
+          "options": [
+            "o.line",
+            "o.level",
+            "o.same"
+          ],
+          "choices": [
+            "o.line",
+            "o.level",
+            "o.same"
+          ]
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "derive",
+        "type": "evidence",
+        "claim": "c.gatm",
+        "also": [
+          "c.gppm",
+          "c.conc",
+          "c.ppm"
+        ],
+        "needs": [
+          "n5"
+        ],
+        "shows": {
+          "focus": [
+            "f.fos",
+            "f.luc",
+            "f.ocn",
+            "f.lnd"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "calc",
+          "calc": {
+            "op": "mul",
+            "args": [
+              2.79,
+              2.124
+            ]
+          },
+          "digits": 1
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "reveal",
+        "type": "principle",
+        "claim": "c.gatm23",
+        "also": [
+          "c.emit",
+          "c.sinks23"
+        ],
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "focus": [
+            "f.ocn",
+            "f.lnd"
+          ]
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "derive",
+        "type": "outcome",
+        "claim": "c.af",
+        "also": [
+          "c.afeq",
+          "c.gatm23",
+          "c.emit"
+        ],
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "focus": [
+            "f.fos",
+            "f.luc"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "calc",
+          "calc": {
+            "op": "div",
+            "args": [
+              5.9,
+              11.1
+            ]
+          },
+          "digits": 2
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "reveal",
+        "type": "evidence",
+        "claim": "c.bim",
+        "also": [
+          "c.eq",
+          "c.close"
+        ],
+        "needs": [
+          "n8"
+        ],
+        "shows": {
+          "graph": [
+            "balance"
+          ],
+          "focus": [
+            "f.fos",
+            "f.luc",
+            "f.ocn",
+            "f.lnd"
+          ]
+        }
+      },
+      {
+        "id": "n10",
+        "question": "q1",
+        "kind": "contrast",
+        "type": "evidence",
+        "claim": "c.weak",
+        "also": [
+          "c.comp",
+          "c.inv",
+          "c.resid"
+        ],
+        "needs": [
+          "n9"
+        ],
+        "shows": {
+          "focus": [
+            "f.lnd"
+          ]
+        }
+      },
+      {
+        "id": "n11",
+        "question": "q1",
+        "kind": "recap",
+        "type": "principle",
+        "claim": "c.gatm23",
+        "also": [
+          "c.emit",
+          "c.sinks23"
+        ],
+        "needs": [
+          "n10"
+        ],
+        "shows": {
+          "graph": [
+            "base"
+          ],
+          "focus": [
+            "f.ocn"
+          ]
+        }
+      },
+      {
+        "id": "n12",
+        "question": "q1",
+        "kind": "transfer",
+        "type": "outcome",
+        "claim": "c.pre",
+        "also": [
+          "c.ppm",
+          "c.proj"
+        ],
+        "needs": [
+          "n11"
+        ],
+        "act": {
+          "type": "derive",
+          "form": "calc",
+          "calc": {
+            "op": "mul",
+            "args": [
+              2.87,
+              2.124
+            ]
+          },
+          "digits": 1
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "Where 2023's carbon went",
+      "q1.label": "Where did the carbon emitted in 2023 go?",
+      "q1.hook": "Where did it go?",
+      "q1.hookBody": "In 2023 people emitted 11.1 billion tonnes of carbon. How much stayed in the air, where did the rest go, and how do we know each part?",
+      "n1.title": "The air as one stock",
+      "n1.body": "Treat the atmosphere's carbon as one stock. Its CO2 averaged 419.31 ppm over 2023, and the study counts 1 ppm as 2.124 GtC.",
+      "n2.title": "Two flows in",
+      "n2.body": "In 2023 fossil CO2 added 10.1 ± 0.5 GtC, counted from energy statistics; land-use change added 1.0 ± 0.7, from bookkeeping models: 11.1 in all.",
+      "n3.title": "Two sinks out",
+      "n3.body": "Net uptakes: the ocean took 2.9 ± 0.4 GtC (ocean models, fCO2 products), the land 2.3 ± 1.0 (vegetation models). The ocean's nets large flows in and out.",
+      "n4.title": "Largest flow first",
+      "n4.body": "Four flows now join the air's stock. Put them in order of size by their central values, largest first.",
+      "n5.title": "If the flows held",
+      "n5.body": "Suppose every flow kept its 2023 size, our assumption: 11.1 in, 2.9 and 2.3 out. What would the air's carbon do, year after year?",
+      "n6.title": "What stayed in the air",
+      "n6.body": "The air's CO2 is measured directly; its growth is the change in concentration. In 2023 it grew 2.79 ± 0.1 ppm. How much carbon is that?",
+      "n6.ask": "Growth of the air's carbon, in GtC a year, to one decimal:",
+      "n7.title": "In minus out",
+      "n7.body": "The study's figure is 5.9 ± 0.2 GtC, and the flows agree: 11.1 − 2.9 − 2.3 = 5.9. The rest went into ocean and land.",
+      "n8.title": "The airborne fraction",
+      "n8.body": "The study defines the airborne fraction as atmospheric growth divided by total emissions. Of the 11.1 emitted, 5.9 stayed: what fraction is that?",
+      "n8.ask": "Airborne fraction, as a decimal to two places:",
+      "n9.title": "What is left over",
+      "n9.body": "Emissions minus air growth, ocean sink and land sink is the budget imbalance: −0.02 GtC in 2023, a sign of imperfect data and incomplete understanding. No pipe.",
+      "n10.title": "Closing is not proof",
+      "n10.body": "Errors can cancel, so a closed budget is not proof. Inversions close it by design; the residual land sink, 2.2 ± 1.0, carries every other term's error.",
+      "n11.title": "Where the carbon went",
+      "n11.body": "Of 11.1 GtC emitted in 2023, 5.9 stayed in the air, 2.9 went to the ocean, 2.3 to land. Each number rests on its own method.",
+      "n12.title": "Projected rise for 2024",
+      "n12.body": "The study projects that CO2 rose 2.87 ppm in 2024, averaging a regression method and Earth-system models: a projection, not yet an observation. Convert that rise to GtC.",
+      "n12.ask": "Growth of the air's carbon in 2024, in GtC, to one decimal:",
+      "opt.line": "Rises by the same amount each year",
+      "opt.level": "Rises, then levels off",
+      "opt.same": "Stays where it is",
+      "unit.level": "GtC",
+      "graph.y": "carbon in the air, GtC",
+      "graph.x": "years ahead, if 2023's flows held",
+      "mark.now": "2023",
+      "mark.balance": "level in 2023",
+      "note.widths": "Flows in GtC a year, rounded to whole numbers on the pipes; wider means more, not to scale."
+    },
+    "ru": {
+      "title": "Куда ушёл углерод 2023 года",
+      "q1.label": "Куда делся углерод, выброшенный в 2023 году?",
+      "q1.hook": "Куда он делся?",
+      "q1.hookBody": "В 2023 году люди выбросили 11,1 млрд тонн углерода. Сколько осталось в воздухе, куда ушла остальная часть и откуда мы знаем каждую цифру?",
+      "n1.title": "Воздух как один запас",
+      "n1.body": "Будем считать углерод атмосферы одним запасом. За 2023 год CO2 в среднем составил 419,31 ppm, а исследование принимает 1 ppm за 2,124 ГтС.",
+      "n2.title": "Два потока внутрь",
+      "n2.body": "В 2023 году ископаемое топливо дало 10,1 ± 0,5 ГтС, по энергетической статистике; изменение землепользования — 1,0 ± 0,7, по учётным моделям. Всего 11,1.",
+      "n3.title": "Два стока наружу",
+      "n3.body": "Чистое поглощение: океан взял 2,9 ± 0,4 ГтС (океанские модели, продукты fCO2), суша 2,3 ± 1,0 (модели растительности). Океанское — разность больших встречных потоков.",
+      "n4.title": "Сначала самый большой",
+      "n4.body": "Теперь к запасу воздуха подключены четыре потока. Расставьте их по центральным оценкам, от самого большого к самому малому.",
+      "n5.title": "Если потоки сохранятся",
+      "n5.body": "Допустим, каждый поток сохранил размер 2023 года — это наше допущение: внутрь 11,1, наружу 2,9 и 2,3. Что будет с углеродом воздуха год за годом?",
+      "n6.title": "Что осталось в воздухе",
+      "n6.body": "CO2 в воздухе измеряют напрямую; его прирост — это изменение концентрации. В 2023 году она выросла на 2,79 ± 0,1 ppm. Сколько это углерода?",
+      "n6.ask": "Прирост углерода в воздухе, ГтС в год, с одним знаком после запятой:",
+      "n7.title": "Приход минус расход",
+      "n7.body": "Цифра исследования — 5,9 ± 0,2 ГтС, и потоки согласны: 11,1 − 2,9 − 2,3 = 5,9. Остальное ушло в океан и на сушу.",
+      "n8.title": "Доля, оставшаяся в воздухе",
+      "n8.body": "Исследование определяет долю, остающуюся в атмосфере, как прирост, делённый на все выбросы. Из выброшенных 11,1 в воздухе осталось 5,9: какова эта доля?",
+      "n8.ask": "Доля в атмосфере, десятичной дробью с двумя знаками:",
+      "n9.title": "Невязка баланса",
+      "n9.body": "Выбросы минус рост в воздухе, сток в океан и сток на суше: невязка баланса, −0,02 ГтС за 2023 год, мера несовершенства данных и неполноты понимания. Трубы нет.",
+      "n10.title": "Сходимость — не доказательство",
+      "n10.body": "Ошибки могут взаимно гаситься, так что сошедшийся баланс не доказательство. Инверсии сводят его по построению; остаточный сток на суше, 2,2 ± 1,0, несёт ошибки всех других членов.",
+      "n11.title": "Куда ушёл углерод",
+      "n11.body": "Из 11,1 ГтС, выброшенных в 2023 году, 5,9 остались в воздухе, 2,9 ушли в океан, 2,3 — на сушу. У каждой цифры свой метод.",
+      "n12.title": "Прогноз роста на 2024",
+      "n12.body": "Исследование прогнозирует рост CO2 на 2,87 ppm за 2024 год, усредняя регрессию и модели земной системы: это прогноз, а не наблюдение. Переведите прирост в ГтС.",
+      "n12.ask": "Прирост углерода в воздухе за 2024 год, ГтС, с одним знаком после запятой:",
+      "opt.line": "Растёт на одну и ту же величину каждый год",
+      "opt.level": "Растёт, затем выравнивается",
+      "opt.same": "Остаётся прежним",
+      "unit.level": "ГтС",
+      "graph.y": "углерод в воздухе, ГтС",
+      "graph.x": "лет вперёд, если потоки 2023 года сохранятся",
+      "mark.now": "2023",
+      "mark.balance": "уровень 2023 года",
+      "note.widths": "Потоки в ГтС в год, на трубах округлены до целых; шире — значит больше, не в масштабе."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "psi",
+  "name": "Plant photosystem I with its light-harvesting belt (PSI-LHCI)",
+  "database": "RCSB Protein Data Bank",
+  "entry": "5L8R",
+  "url": "https://files.rcsb.org/download/5L8R.pdb",
+  "licence": "CC0 1.0 (PDB archive data)",
+  "state": "plant photosystem I supercomplex from pea (Pisum sativum), 2.6 angstrom crystal structure; core subunits PsaA to PsaL with the four Lhca antenna proteins",
+  "file": "5L8R.pdb",
+  "recipe": "membrane-complex",
+  "frame": { "lumenSide": { "het": "CL0", "chain": "A" }, "xToward": "A", "side": "lumen" },
+  "groups": [
+    { "id": "psaA", "role": "core", "chains": ["A"], "style": "fold", "colour": "0x8a8f3a", "surface": { "cell": 0.66, "sigma": 0.46 } },
+    { "id": "psaB", "role": "core", "chains": ["B"], "style": "fold", "colour": "0xa3a84a", "surface": { "cell": 0.66, "sigma": 0.46 } },
+    { "id": "ridge", "role": "cap", "chains": ["C", "D", "E"], "style": "fold", "colour": "0xcdb878", "surface": { "cell": 0.6, "sigma": 0.42 } },
+    { "id": "small", "role": "small", "chains": ["F", "G", "H", "I", "J", "K", "L"], "style": "fold", "colour": "0x7c8440", "surface": { "cell": 0.76, "sigma": 0.52 } },
+    { "id": "lhca", "role": "antenna", "chains": ["1", "2", "3", "4"], "style": "fold", "colour": "0xb9bd72", "surface": { "cell": 0.78, "sigma": 0.54 } }
+  ],
+  "sites": {
+    "p700": { "het": "CL0", "chain": "A" },
+    "fx": { "het": "SF4", "chain": "A" },
+    "fb": { "het": "SF4", "chain": "C", "pick": "lowest" }
+  },
+  "markers": [
+    { "site": "p700", "kind": "pigment", "label": "P700 chlorophyll pair" },
+    { "site": "fb", "kind": "cluster", "label": "terminal iron-sulfur cluster" }
+  ],
+  "paths": {
+    "light": { "points": ["sky", "p700"], "carries": "photon", "fidelity": "F0", "note": "direction is illustrative: light reaches P700 through the antenna chlorophylls of the core and of the Lhca belt, which are not drawn as pigments" },
+    "electron-in": { "points": ["lumen", "p700"], "carries": "electron", "fidelity": "F1", "note": "the electron arrives on plastocyanin at the lumen side; the straight run is schematic" },
+    "electron": { "points": ["p700", "fx", "fb"], "carries": "electron", "fidelity": "F2", "note": "every point is a cofactor position from the coordinates; the chlorophyll and phylloquinone steps between P700 and FX are omitted" },
+    "electron-out": { "points": ["fb", "stroma"], "carries": "electron", "fidelity": "F1", "note": "the electron leaves to ferredoxin on the stroma side; the straight run is schematic" }
+  },
+  "unverified": [
+    "which of the two iron-sulfur clusters of PsaC is FA and which is FB is not resolved here: the marked one is the cluster farthest from the membrane",
+    "path notes on plastocyanin and ferredoxin docking are stated from general knowledge, not fetched for this build"
+  ]
+}

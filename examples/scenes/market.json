@@ -1,0 +1,63 @@
+{
+  "format": "mu-scene/1",
+  "id": "market",
+  "kind": "scene",
+  "title": "A market finds its price, and what a ceiling does to it",
+  "epistemic": {
+    "represents": "Buyers who want less of a good as its price rises, sellers who offer more, and a price that moves towards whichever side is short.",
+    "question": "Where does the price settle, and what happens when it is not allowed to go there?",
+    "assumptions": ["Demand and supply are straight lines in the price.", "The price rises while more is wanted than offered, and falls the other way round."],
+    "simplifications": ["One good and one price for everyone; nobody stores the good or expects the price to change.", "What is traded is the smaller of what is wanted and what is offered."],
+    "behaviour": "deterministic",
+    "establishes": ["Left alone the price settles where the amount wanted equals the amount offered.", "A ceiling below that price leaves more wanted than offered: a shortage."],
+    "cannot": ["Say how a real market with several goods, stocks and expectations moves from day to day."],
+    "check": {
+      "kind": "check",
+      "prompt": "A ceiling holds the price below where the market would settle. Compared with before, how much is traded?",
+      "options": [
+        { "text": "Less: sellers offer less at the lower price", "why": "Trade is the smaller of wanted and offered, and offers fall with the price." },
+        { "text": "More: buyers want more at the lower price", "why": "They want more, but only what is offered can be bought." },
+        { "text": "The same", "why": "The amount offered depends on the price, and the price has changed." }
+      ],
+      "answer": 0,
+      "confidence": true
+    }
+  },
+  "place": { "env": "forum" },
+  "actors": [
+    { "id": "goods", "name": "The good", "prop": "crate", "p": { "variant": "box" }, "at": "centre", "role": "subject" },
+    { "id": "buyers", "name": "Buyers", "prop": "person", "p": { "variant": "standing", "tone": "d" }, "at": "left", "role": "agent" },
+    { "id": "sellers", "name": "Sellers", "prop": "person", "p": { "variant": "worker", "tone": "e" }, "at": "right", "role": "agent" },
+    { "id": "tag", "name": "Price", "prop": "coin-stack", "p": { "variant": "gold", "size": 1.4 }, "at": "front", "role": "gauge" },
+    { "id": "chart", "name": "Wanted and offered", "prop": "axis-frame", "p": { "variant": "bar", "size": 1.3, "label": "WANTED|OFFER|TRADED" }, "at": "back", "role": "gauge" }
+  ],
+  "quantities": [
+    { "id": "price", "label": "Price", "unit": "coins", "show": { "on": "tag", "as": "height", "span": [0, 50] }, "source": "illustrative" },
+    { "id": "demand", "label": "Wanted", "unit": "units", "show": { "on": "chart", "as": "height", "span": [0, 100] }, "source": "illustrative" },
+    { "id": "supply", "label": "Offered", "unit": "units", "show": { "on": "chart", "as": "length", "span": [0, 100] }, "source": "illustrative" },
+    { "id": "traded", "label": "Traded", "unit": "units", "show": { "on": "chart", "as": "count", "span": [0, 100] }, "source": "illustrative" },
+    { "id": "excess", "label": "Wanted but not offered", "unit": "units", "show": { "on": "goods", "as": "tag" }, "source": "illustrative" }
+  ],
+  "rule": {
+    "kernel": "market",
+    "wire": { "buyers": "buyers", "sellers": "sellers", "price": "tag", "goods": "goods" },
+    "params": { "a": 100, "b": 2, "c": 10, "d": 1, "p0": 10, "adjust": 0.4, "ceiling": "cap" },
+    "vars": {
+      "cap": { "type": "real", "min": 5, "max": 50, "init": 50, "unit": "coins", "source": "illustrative", "label": "Price ceiling" }
+    }
+  },
+  "steps": [
+    { "for": "s1", "do": [{ "verb": "add", "who": ["buyers", "goods", "sellers"], "order": "left-right" }],
+      "shot": "establish", "callout": { "on": "goods", "text": "Buyers, sellers, one good" } },
+    { "for": "s2", "do": [{ "verb": "add", "who": ["tag", "chart"] }, { "verb": "emit", "who": "buyers", "fx": "flow", "to": "goods" }],
+      "shot": "medium", "on": ["tag", "chart"], "callout": { "on": "chart", "text": "Cheap: wanted far exceeds offered" } },
+    { "for": "s3", "do": [{ "verb": "run", "who": "tag" }, { "verb": "emit", "who": "sellers", "fx": "flow", "to": "goods" }],
+      "shot": "close", "on": "tag", "run": { "until": "clears", "for": 40, "rate": 2 }, "callout": { "on": "tag", "text": "Shortage pushes the price up" } },
+    { "for": "s4", "do": [{ "verb": "point", "who": "chart" }],
+      "shot": "push", "on": "chart", "callout": { "on": "chart", "text": "Wanted meets offered" } },
+    { "for": "s5", "do": [{ "verb": "set", "who": "tag", "set": { "cap": 20 } }, { "verb": "compare", "who": ["tag", "chart"] }, { "verb": "run", "who": "tag" }],
+      "shot": "two", "on": ["tag", "chart"], "run": { "for": 4 }, "callout": { "on": "goods", "text": "A ceiling leaves buyers short" } },
+    { "for": "s6", "do": [{ "verb": "point", "who": "tag" }],
+      "shot": "handover", "callout": { "on": "tag", "text": "Move the ceiling yourself" } }
+  ]
+}

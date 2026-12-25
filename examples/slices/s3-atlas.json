@@ -1,0 +1,7855 @@
+{
+ "format": "mu-atlas/1",
+ "lessons": [
+  {
+   "id": "s1-thylakoid",
+   "title": {
+    "en": "Light reactions",
+    "ru": "Световые реакции"
+   },
+   "source": {
+    "name": "bookmarked.pdf",
+    "hash": "7376938a851a61f0"
+   },
+   "details": [
+    {
+     "ref": "c.three-sites",
+     "kind": "claim",
+     "title": {
+      "en": "the head of the enzyme has three beta subunits",
+      "ru": "в головке фермента три бета-субъединицы"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.three-sites"
+     }
+    },
+    {
+     "ref": "c.b6f",
+     "kind": "claim",
+     "title": {
+      "en": "the carrier chain is drawn as one member, the cytochrome b6f complex",
+      "ru": "цепь переносчиков нарисована одним участником, цитохромным комплексом b6f"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.b6f"
+     }
+    },
+    {
+     "ref": "c.rates",
+     "kind": "claim",
+     "title": {
+      "en": "all rates and starting counts are chosen so that changes show within seconds",
+      "ru": "все скорости и начальные числа подобраны так, чтобы изменения были видны за секунды"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.rates"
+     }
+    },
+    {
+     "ref": "c.sink",
+     "kind": "claim",
+     "title": {
+      "en": "the Calvin cycle is reduced to a sink that spends ATP and NADPH",
+      "ru": "цикл Кальвина сведён к стоку, расходующему АТФ и НАДФН"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.sink"
+     }
+    },
+    {
+     "ref": "c.nadp-proton",
+     "kind": "claim",
+     "title": {
+      "en": "NADP takes one proton from the stroma with its two electrons; hydrogen leaves in sugar",
+      "ru": "НАДФ берёт из стромы один протон вместе с двумя электронами; водород уходит в сахар"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.nadp-proton"
+     }
+    },
+    {
+     "ref": "c.buffer",
+     "kind": "claim",
+     "title": {
+      "en": "the stroma is large and buffered, so its proton count is pulled back towards a set level",
+      "ru": "строма велика и забуферена, поэтому число протонов в ней возвращается к заданному уровню"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.buffer"
+     }
+    },
+    {
+     "ref": "mis.self",
+     "kind": "misconception",
+     "title": {
+      "en": "the crowd of protons keeps growing, or stays, without light",
+      "ru": "the crowd of protons keeps growing, or stays, without light"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "mis.self"
+     }
+    },
+    {
+     "ref": "mis.direct",
+     "kind": "misconception",
+     "title": {
+      "en": "light makes ATP directly, whatever the membrane does",
+      "ru": "light makes ATP directly, whatever the membrane does"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "mis.direct"
+     }
+    }
+   ],
+   "apart": []
+  },
+  {
+   "id": "s2-sampling",
+   "title": {
+    "en": "Sampling error",
+    "ru": "Стандартная ошибка среднего"
+   },
+   "source": {
+    "name": "deck-sections.pptx",
+    "hash": "0828274c284c5e1a"
+   },
+   "details": [
+    {
+     "ref": "c.random",
+     "kind": "claim",
+     "title": {
+      "en": "a random sample gives every member an equal chance of selection",
+      "ru": "случайная выборка даёт каждому элементу равный шанс быть отобранным"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.random"
+     }
+    },
+    {
+     "ref": "c.poll",
+     "kind": "evidence",
+     "title": {
+      "en": "in 1936 a magazine polled 2.4 million readers and called the election wrongly",
+      "ru": "в 1936 году журнал опросил 2,4 миллиона читателей и неверно предсказал исход выборов"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.poll"
+     }
+    },
+    {
+     "ref": "c.chosen",
+     "kind": "claim",
+     "title": {
+      "en": "how the sample is chosen matters more than its size",
+      "ru": "способ отбора выборки важнее её объёма"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.chosen"
+     }
+    },
+    {
+     "ref": "c.commute",
+     "kind": "claim",
+     "title": {
+      "en": "the deck's own example of data is the class's commuting times",
+      "ru": "пример данных в самой презентации — время в пути учеников класса"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.commute"
+     }
+    },
+    {
+     "ref": "c.ci",
+     "kind": "claim",
+     "title": {
+      "en": "a confidence interval is a range of plausible values for the population mean",
+      "ru": "доверительный интервал — диапазон правдоподобных значений среднего совокупности"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.ci"
+     }
+    },
+    {
+     "ref": "c.generated",
+     "kind": "claim",
+     "title": {
+      "en": "the population shown is 200 commuting times generated for this lesson, skewed to the right, from 5 to 90 minutes",
+      "ru": "показанная совокупность — 200 значений времени в пути, сгенерированных для этого урока, скошенных вправо, от 5 до 90 минут"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.generated"
+     }
+    },
+    {
+     "ref": "c.sigma-known",
+     "kind": "claim",
+     "title": {
+      "en": "the rule is applied with the population's own standard deviation, which is known here because the population is generated",
+      "ru": "правило применяется со стандартным отклонением самой совокупности, которое здесь известно, потому что совокупность сгенерирована"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.sigma-known"
+     }
+    },
+    {
+     "ref": "c.bias-stays",
+     "kind": "claim",
+     "title": {
+      "en": "growing a biased sample narrows the pile of means around a wrong value",
+      "ru": "рост смещённой выборки сужает холм средних вокруг неверного значения"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.bias-stays"
+     }
+    },
+    {
+     "ref": "c.two-is-196",
+     "kind": "claim",
+     "title": {
+      "en": "the deck's \"about two\" standard errors is 1.96 when the pile of means is normal",
+      "ru": "«примерно две» стандартные ошибки из презентации — это 1,96, когда холм средних нормален"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.two-is-196"
+     }
+    }
+   ],
+   "apart": [
+    {
+     "ref": "r.poll-chosen",
+     "from": "c.poll",
+     "to": "c.chosen",
+     "type": "supports",
+     "phrase": {
+      "en": "supports",
+      "ru": "подтверждает"
+     },
+     "phraseFrom": "type"
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "s1-thylakoid/c.membrane",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "A thin membrane",
+    "ru": "Тонкая мембрана"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.membrane",
+   "target": {
+    "kind": "claim",
+    "id": "c.membrane"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n1.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n1"
+   },
+   "claim": {
+    "en": "photosynthesis begins in the thylakoid membrane",
+    "ru": "фотосинтез начинается в мембране тилакоида"
+   },
+   "details": [
+    {
+     "ref": "e.membrane",
+     "kind": "entity",
+     "title": {
+      "en": "thylakoid membrane",
+      "ru": "мембрана тилакоида"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "e.membrane"
+     }
+    }
+   ],
+   "x": 336,
+   "y": 404
+  },
+  {
+   "id": "s1-thylakoid/c.pull",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Photosystem II",
+    "ru": "Фотосистема II"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.pull",
+   "target": {
+    "kind": "claim",
+    "id": "c.pull"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n3.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n3"
+   },
+   "claim": {
+    "en": "light energy pulls an electron away from chlorophyll",
+    "ru": "энергия света отрывает электрон от хлорофилла"
+   },
+   "details": [
+    {
+     "ref": "e.psii",
+     "kind": "entity",
+     "title": {
+      "en": "photosystem II",
+      "ru": "фотосистема II"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "e.psii"
+     }
+    }
+   ],
+   "x": 0,
+   "y": 570
+  },
+  {
+   "id": "s1-thylakoid/c.replace",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "The gap is refilled",
+    "ru": "Потерю возмещает вода"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.replace",
+   "target": {
+    "kind": "claim",
+    "id": "c.replace"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n4.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n4"
+   },
+   "claim": {
+    "en": "the lost electron is replaced by splitting water",
+    "ru": "потерянный электрон возмещается расщеплением воды"
+   },
+   "details": [],
+   "x": 336,
+   "y": 570
+  },
+  {
+   "id": "s1-thylakoid/c.split",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Protons stay inside",
+    "ru": "Протоны остаются внутри"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.split",
+   "target": {
+    "kind": "claim",
+    "id": "c.split"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n4b.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n4b"
+   },
+   "claim": {
+    "en": "photosystem II splits water, releases oxygen and leaves protons inside",
+    "ru": "фотосистема II расщепляет воду, выделяет кислород и оставляет протоны внутри"
+   },
+   "details": [],
+   "x": 672,
+   "y": 528
+  },
+  {
+   "id": "s1-thylakoid/c.travel",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "A chain of carriers",
+    "ru": "Цепь переносчиков"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.travel",
+   "target": {
+    "kind": "claim",
+    "id": "c.travel"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n5.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n5"
+   },
+   "claim": {
+    "en": "the electron travels along a chain of carriers to photosystem I",
+    "ru": "электрон идёт по цепи переносчиков к фотосистеме I"
+   },
+   "details": [
+    {
+     "ref": "e.chain",
+     "kind": "entity",
+     "title": {
+      "en": "carrier chain",
+      "ru": "цепь переносчиков"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "e.chain"
+     }
+    },
+    {
+     "ref": "e.psi",
+     "kind": "entity",
+     "title": {
+      "en": "photosystem I",
+      "ru": "фотосистема I"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "e.psi"
+     }
+    }
+   ],
+   "x": 336,
+   "y": 818
+  },
+  {
+   "id": "s1-thylakoid/c.pump",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "The chain pumps",
+    "ru": "Цепь качает"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.pump",
+   "target": {
+    "kind": "claim",
+    "id": "c.pump"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n7.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n7"
+   },
+   "claim": {
+    "en": "the carriers pump protons into the interior as the electron moves",
+    "ru": "пока электрон движется, переносчики перекачивают протоны внутрь"
+   },
+   "details": [],
+   "x": 672,
+   "y": 818
+  },
+  {
+   "id": "s1-thylakoid/c.psi",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "One electron's road",
+    "ru": "Путь одного электрона"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.psi",
+   "target": {
+    "kind": "claim",
+    "id": "c.psi"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n6a.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n6a"
+   },
+   "claim": {
+    "en": "photosystem I lifts the electron again and NADP becomes NADPH",
+    "ru": "фотосистема I снова поднимает электрон, и НАДФ становится НАДФН"
+   },
+   "details": [],
+   "x": 336,
+   "y": 942
+  },
+  {
+   "id": "s1-thylakoid/c.calvin",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "the Calvin cycle uses the ATP and NADPH of the light reactions",
+    "ru": "цикл Кальвина использует АТФ и НАДФН световых реакций"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.calvin",
+   "target": {
+    "kind": "claim",
+    "id": "c.calvin"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m4"
+   },
+   "claim": {
+    "en": "the Calvin cycle uses the ATP and NADPH of the light reactions",
+    "ru": "цикл Кальвина использует АТФ и НАДФН световых реакций"
+   },
+   "details": [],
+   "short": {
+    "en": "What the Calvin cycle needs",
+    "ru": "Что нужно циклу Кальвина"
+   },
+   "x": 1008,
+   "y": 264
+  },
+  {
+   "id": "s1-thylakoid/c.gradient",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "The same trick",
+    "ru": "Тот же приём"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.gradient",
+   "target": {
+    "kind": "claim",
+    "id": "c.gradient"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m7"
+   },
+   "claim": {
+    "en": "chloroplasts and mitochondria use a proton gradient across a membrane",
+    "ru": "хлоропласты и митохондрии используют градиент протонов на мембране"
+   },
+   "details": [],
+   "x": 1008,
+   "y": 16
+  },
+  {
+   "id": "s1-thylakoid/c.sealed",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "It closes on itself",
+    "ru": "Она замкнута"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.sealed",
+   "target": {
+    "kind": "claim",
+    "id": "c.sealed"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n2.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n2"
+   },
+   "claim": {
+    "en": "the thylakoid is closed, so what is left inside the thylakoid stays inside",
+    "ru": "тилакоид замкнут, поэтому оставшееся внутри остаётся внутри"
+   },
+   "details": [],
+   "x": 672,
+   "y": 404
+  },
+  {
+   "id": "s1-thylakoid/c.acid",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "A crowd inside",
+    "ru": "Толпа внутри"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.acid",
+   "target": {
+    "kind": "claim",
+    "id": "c.acid"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n8.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n8"
+   },
+   "claim": {
+    "en": "in light the interior fills with protons from two sources",
+    "ru": "на свету полость заполняется протонами из двух источников"
+   },
+   "details": [
+    {
+     "ref": "m.fill",
+     "kind": "mechanism",
+     "title": {
+      "en": "water splitting and pumping fill the interior",
+      "ru": "water splitting and pumping fill the interior"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "m.fill"
+     }
+    }
+   ],
+   "x": 1008,
+   "y": 668
+  },
+  {
+   "id": "s1-thylakoid/c.light-needed",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Now switch off",
+    "ru": "Теперь выключим"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.light-needed",
+   "target": {
+    "kind": "claim",
+    "id": "c.light-needed"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n9.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n9"
+   },
+   "claim": {
+    "en": "without light neither source runs, so the count stops rising",
+    "ru": "без света не работает ни один источник, и число перестаёт расти"
+   },
+   "details": [],
+   "x": 1344,
+   "y": 684
+  },
+  {
+   "id": "s1-thylakoid/c.held",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "A crowd, held back",
+    "ru": "Толпу удерживают"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.held",
+   "target": {
+    "kind": "claim",
+    "id": "c.held"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/m3.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m3"
+   },
+   "claim": {
+    "en": "the membrane holds the protons back, or no gradient could stand",
+    "ru": "мембрана удерживает протоны, иначе градиент не устоял бы"
+   },
+   "details": [],
+   "x": 1008,
+   "y": 388
+  },
+  {
+   "id": "s1-thylakoid/c.synthase-here",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "A rotor in the membrane",
+    "ru": "Ротор в мембране"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.synthase-here",
+   "target": {
+    "kind": "claim",
+    "id": "c.synthase-here"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/m1.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m1"
+   },
+   "claim": {
+    "en": "ATP synthase sits in the thylakoid membrane",
+    "ru": "АТФ-синтаза сидит в мембране тилакоида"
+   },
+   "details": [
+    {
+     "ref": "e.synthase",
+     "kind": "entity",
+     "title": {
+      "en": "ATP synthase",
+      "ru": "АТФ-синтаза"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "e.synthase"
+     }
+    }
+   ],
+   "x": 1008,
+   "y": 140
+  },
+  {
+   "id": "s1-thylakoid/c.return",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "The crowd turns it",
+    "ru": "Толпа его вращает"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.return",
+   "target": {
+    "kind": "claim",
+    "id": "c.return"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/m4.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m4"
+   },
+   "claim": {
+    "en": "in the chloroplast too, protons return through ATP synthase and ATP is made",
+    "ru": "и в хлоропласте протоны возвращаются через АТФ-синтазу, и образуется АТФ"
+   },
+   "details": [
+    {
+     "ref": "c.same-enzyme",
+     "kind": "claim",
+     "title": {
+      "en": "ATP synthase is a rotary enzyme found in chloroplasts too",
+      "ru": "АТФ-синтаза: вращающийся фермент, который есть и в хлоропластах"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.same-enzyme"
+     }
+    },
+    {
+     "ref": "m.return",
+     "kind": "mechanism",
+     "title": {
+      "en": "the crowd of protons returning through the enzyme turns it",
+      "ru": "the crowd of protons returning through the enzyme turns it"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "m.return"
+     }
+    }
+   ],
+   "x": 1344,
+   "y": 381
+  },
+  {
+   "id": "s1-thylakoid/c.counts",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Count both sides",
+    "ru": "Сосчитайте обе стороны"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.counts",
+   "target": {
+    "kind": "claim",
+    "id": "c.counts"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/n6b.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n6b"
+   },
+   "claim": {
+    "en": "while electrons pass, the count inside rises and the count in the stroma falls",
+    "ru": "пока идут электроны, число внутри растёт, а строма отдаёт протоны"
+   },
+   "details": [],
+   "x": 336,
+   "y": 694
+  },
+  {
+   "id": "s1-thylakoid/c.store-drains",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Lights out",
+    "ru": "Свет гаснет"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.store-drains",
+   "target": {
+    "kind": "claim",
+    "id": "c.store-drains"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m8"
+   },
+   "claim": {
+    "en": "once the light is out the enzyme keeps letting protons through, so the count inside falls back",
+    "ru": "когда свет погас, фермент продолжает пропускать протоны, и число внутри падает"
+   },
+   "details": [],
+   "x": 1680,
+   "y": 38
+  },
+  {
+   "id": "s1-thylakoid/c.ring14",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Cut it open",
+    "ru": "Разрежем его"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.ring14",
+   "target": {
+    "kind": "claim",
+    "id": "c.ring14"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/m2.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m2"
+   },
+   "claim": {
+    "en": "the membrane ring of the chloroplast enzyme has 14 subunits, with subunit a pressed against its side",
+    "ru": "мембранное кольцо фермента хлоропласта состоит из четырнадцати субъединиц, сбоку к нему прижата субъединица a"
+   },
+   "details": [],
+   "x": 672,
+   "y": 280
+  },
+  {
+   "id": "s1-thylakoid/c.ratio",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Fourteen for three",
+    "ru": "Четырнадцать на три"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.ratio",
+   "target": {
+    "kind": "claim",
+    "id": "c.ratio"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/m5.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m5"
+   },
+   "claim": {
+    "en": "one turn of the ring passes 14 protons and makes 3 ATP",
+    "ru": "один оборот кольца пропускает четырнадцать протонов и даёт три АТФ"
+   },
+   "details": [],
+   "x": 1680,
+   "y": 162
+  },
+  {
+   "id": "s1-thylakoid/c.uncoupler",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Open a leak",
+    "ru": "Откроем течь"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.uncoupler",
+   "target": {
+    "kind": "claim",
+    "id": "c.uncoupler"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/m6.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m6"
+   },
+   "claim": {
+    "en": "a leak that lets protons cross anywhere",
+    "ru": "течь, пропускающая протоны повсюду"
+   },
+   "details": [],
+   "x": 1008,
+   "y": 792
+  },
+  {
+   "id": "s1-thylakoid/c.backpressure",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "And the oxygen?",
+    "ru": "А кислород?"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.backpressure",
+   "target": {
+    "kind": "claim",
+    "id": "c.backpressure"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m6o"
+   },
+   "claim": {
+    "en": "electron flow slows when the interior is crowded or the freed electrons pile up",
+    "ru": "поток электронов замедляется, когда в полости тесно или освобождённые электроны копятся"
+   },
+   "details": [],
+   "x": 1344,
+   "y": 808
+  },
+  {
+   "id": "s1-thylakoid/c.mirror",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Now a mitochondrion",
+    "ru": "Теперь митохондрия"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.mirror",
+   "target": {
+    "kind": "claim",
+    "id": "c.mirror"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m10"
+   },
+   "claim": {
+    "en": "the mitochondrion runs the same mechanism with the spaces named the other way round",
+    "ru": "митохондрия работает по тому же механизму, только пространства названы наоборот"
+   },
+   "details": [
+    {
+     "ref": "c.mito-pump",
+     "kind": "claim",
+     "title": {
+      "en": "in mitochondria protons are pumped out of the matrix",
+      "ru": "в митохондриях протоны выкачиваются из матрикса"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.mito-pump"
+     }
+    }
+   ],
+   "x": 1344,
+   "y": 0
+  },
+  {
+   "id": "s1-thylakoid/c.shortfall",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Is it enough?",
+    "ru": "Хватит ли этого?"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.shortfall",
+   "target": {
+    "kind": "claim",
+    "id": "c.shortfall"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/m11.svg",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m11"
+   },
+   "claim": {
+    "en": "straight-line electron flow supplies less ATP for each NADPH than the Calvin cycle consumes",
+    "ru": "прямой поток электронов даёт на один НАДФН меньше АТФ, чем расходует цикл Кальвина"
+   },
+   "details": [
+    {
+     "ref": "c.budget",
+     "kind": "claim",
+     "title": {
+      "en": "three turns of the Calvin cycle consume nine ATP and six NADPH",
+      "ru": "три оборота цикла Кальвина расходуют девять АТФ и шесть НАДФН"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.budget"
+     }
+    }
+   ],
+   "x": 2016,
+   "y": 162
+  },
+  {
+   "id": "s1-thylakoid/c.chain-order",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Rebuild the chain",
+    "ru": "Соберите цепь"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.chain-order",
+   "target": {
+    "kind": "claim",
+    "id": "c.chain-order"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m9"
+   },
+   "claim": {
+    "en": "each stage of the chain runs on what the stage before it supplies",
+    "ru": "каждая стадия цепи работает на том, что даёт предыдущая"
+   },
+   "details": [],
+   "x": 1680,
+   "y": 410
+  },
+  {
+   "id": "s1-thylakoid/c.sides",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Which side faces where",
+    "ru": "Что куда обращено"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "c.sides",
+   "target": {
+    "kind": "claim",
+    "id": "c.sides"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s1-thylakoid/ms.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "ms"
+   },
+   "claim": {
+    "en": "water is split on the interior face; ATP is released on the stroma face, where the Calvin cycle uses it",
+    "ru": "вода расщепляется на внутренней стороне; АТФ выходит со стороны стромы, где его расходует цикл Кальвина"
+   },
+   "details": [
+    {
+     "ref": "c.left-inside",
+     "kind": "claim",
+     "title": {
+      "en": "protons are left inside the thylakoid",
+      "ru": "протоны остаются внутри тилакоида"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.left-inside"
+     }
+    },
+    {
+     "ref": "c.stroma",
+     "kind": "claim",
+     "title": {
+      "en": "the stroma is the fluid around the thylakoids",
+      "ru": "строма: жидкость вокруг тилакоидов"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.stroma"
+     }
+    }
+   ],
+   "x": 1680,
+   "y": 286
+  },
+  {
+   "id": "s2-sampling/c.population",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Everyone's journey",
+    "ru": "Поездка каждого"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.population",
+   "target": {
+    "kind": "claim",
+    "id": "c.population"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n1.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n1"
+   },
+   "claim": {
+    "en": "the population is everyone we want to know about",
+    "ru": "генеральная совокупность — все, о ком мы хотим знать"
+   },
+   "details": [],
+   "x": 2776,
+   "y": 140
+  },
+  {
+   "id": "s2-sampling/c.sample",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "A sample of five",
+    "ru": "Выборка из пяти"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.sample",
+   "target": {
+    "kind": "claim",
+    "id": "c.sample"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n2.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n2"
+   },
+   "claim": {
+    "en": "a sample is the part we actually measure",
+    "ru": "выборка — та часть, которую мы действительно измеряем"
+   },
+   "details": [],
+   "x": 2440,
+   "y": 248
+  },
+  {
+   "id": "s2-sampling/c.biased",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Narrow, and wrong",
+    "ru": "Узко, но неверно"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.biased",
+   "target": {
+    "kind": "claim",
+    "id": "c.biased"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/m9.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m9"
+   },
+   "claim": {
+    "en": "a biased sample misleads however large it is",
+    "ru": "смещённая выборка вводит в заблуждение при любом объёме"
+   },
+   "details": [],
+   "x": 4792,
+   "y": 636
+  },
+  {
+   "id": "s2-sampling/c.mean",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "One number for five",
+    "ru": "Одно число на пятерых"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.mean",
+   "target": {
+    "kind": "claim",
+    "id": "c.mean"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n3.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n3"
+   },
+   "claim": {
+    "en": "the mean is the sum of the values divided by how many there are",
+    "ru": "среднее — сумма значений, делённая на их число"
+   },
+   "details": [],
+   "x": 2776,
+   "y": 264
+  },
+  {
+   "id": "s2-sampling/c.sd",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "the standard deviation is the square root of the variance",
+    "ru": "стандартное отклонение — квадратный корень из дисперсии"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.sd",
+   "target": {
+    "kind": "claim",
+    "id": "c.sd"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n7"
+   },
+   "claim": {
+    "en": "the standard deviation is the square root of the variance",
+    "ru": "стандартное отклонение — квадратный корень из дисперсии"
+   },
+   "details": [],
+   "short": {
+    "en": "The standard deviation, defined",
+    "ru": "Определение стандартного отклонения"
+   },
+   "x": 3112,
+   "y": 649
+  },
+  {
+   "id": "s2-sampling/c.differ",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Guess the next mean",
+    "ru": "Угадайте следующее среднее"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.differ",
+   "target": {
+    "kind": "claim",
+    "id": "c.differ"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n3p.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n3p"
+   },
+   "claim": {
+    "en": "two random samples from one population give different means",
+    "ru": "две случайные выборки из одной совокупности дают разные средние"
+   },
+   "details": [],
+   "x": 3112,
+   "y": 264
+  },
+  {
+   "id": "s2-sampling/c.se",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "The width has a name",
+    "ru": "У ширины есть имя"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.se",
+   "target": {
+    "kind": "claim",
+    "id": "c.se"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n7.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n7"
+   },
+   "claim": {
+    "en": "the standard error measures how much sample means vary",
+    "ru": "стандартная ошибка показывает, насколько различаются выборочные средние"
+   },
+   "details": [],
+   "x": 3448,
+   "y": 620
+  },
+  {
+   "id": "s2-sampling/c.rule",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "The rule",
+    "ru": "Правило"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.rule",
+   "target": {
+    "kind": "claim",
+    "id": "c.rule"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n9.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n9"
+   },
+   "claim": {
+    "en": "the standard error equals the standard deviation divided by the square root of the sample size",
+    "ru": "стандартная ошибка равна стандартному отклонению, делённому на квадратный корень из объёма выборки"
+   },
+   "details": [
+    {
+     "ref": "c.classA",
+     "kind": "claim",
+     "title": {
+      "en": "class A has a mean of 70 and a standard deviation of 4",
+      "ru": "у класса A среднее 70 и стандартное отклонение 4"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.classA"
+     }
+    },
+    {
+     "ref": "c.classB",
+     "kind": "claim",
+     "title": {
+      "en": "class B has a mean of 70 and a standard deviation of 15",
+      "ru": "у класса B среднее 70 и стандартное отклонение 15"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.classB"
+     }
+    },
+    {
+     "ref": "c.case16",
+     "kind": "claim",
+     "title": {
+      "en": "an exercise case: samples of 16 pupils from a large year group whose marks spread like class A's",
+      "ru": "учебный случай: выборки по 16 учеников из большой параллели, где баллы разбросаны как в классе A"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.case16"
+     }
+    },
+    {
+     "ref": "c.case-target",
+     "kind": "claim",
+     "title": {
+      "en": "an exercise case: a standard error of 0.5 marks is wanted for the mean of a sample from that year group",
+      "ru": "учебный случай: для среднего выборки из этой параллели нужна стандартная ошибка 0,5 балла"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.case-target"
+     }
+    },
+    {
+     "ref": "c.case25",
+     "kind": "claim",
+     "title": {
+      "en": "an exercise case: samples of 25 pupils, and then of 100, from a large year group whose marks spread like class B's",
+      "ru": "учебный случай: выборки по 25 учеников, а затем по 100, из большой параллели, где баллы разбросаны как в классе B"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.case25"
+     }
+    }
+   ],
+   "x": 3784,
+   "y": 496
+  },
+  {
+   "id": "s2-sampling/c.four",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Four times as many",
+    "ru": "Вчетверо больше"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.four",
+   "target": {
+    "kind": "claim",
+    "id": "c.four"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/m2.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m2"
+   },
+   "claim": {
+    "en": "four times the sample halves the standard error",
+    "ru": "вчетверо большая выборка уменьшает стандартную ошибку вдвое"
+   },
+   "details": [],
+   "x": 4120,
+   "y": 512
+  },
+  {
+   "id": "s2-sampling/c.interval",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "A range from one sample",
+    "ru": "Диапазон по одной выборке"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.interval",
+   "target": {
+    "kind": "claim",
+    "id": "c.interval"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/m7a.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m7a"
+   },
+   "claim": {
+    "en": "a 95% interval is the sample mean plus or minus about two standard errors",
+    "ru": "95%-ный интервал — выборочное среднее плюс-минус примерно две стандартные ошибки"
+   },
+   "details": [
+    {
+     "ref": "c.case-mean",
+     "kind": "claim",
+     "title": {
+      "en": "an exercise case: one such sample of 25 pupils has a mean of 67",
+      "ru": "учебный случай: у одной такой выборки из 25 учеников среднее 67"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.case-mean"
+     }
+    }
+   ],
+   "x": 3112,
+   "y": 525
+  },
+  {
+   "id": "s2-sampling/c.narrower",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "larger samples give narrower intervals",
+    "ru": "большие выборки дают более узкие интервалы"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.narrower",
+   "target": {
+    "kind": "claim",
+    "id": "c.narrower"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m2"
+   },
+   "claim": {
+    "en": "larger samples give narrower intervals",
+    "ru": "большие выборки дают более узкие интервалы"
+   },
+   "details": [],
+   "short": {
+    "en": "larger samples give narrower intervals",
+    "ru": "Большие выборки — уже интервалы"
+   },
+   "x": 4456,
+   "y": 388
+  },
+  {
+   "id": "s2-sampling/c.method",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "120 intervals, not one",
+    "ru": "120 интервалов, а не один"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.method",
+   "target": {
+    "kind": "claim",
+    "id": "c.method"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/m7c.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m7c"
+   },
+   "claim": {
+    "en": "the interval describes the method, not one particular sample",
+    "ru": "интервал описывает метод, а не одну конкретную выборку"
+   },
+   "details": [],
+   "x": 2776,
+   "y": 401
+  },
+  {
+   "id": "s2-sampling/c.pile-shape",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Before you look",
+    "ru": "Прежде чем смотреть"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.pile-shape",
+   "target": {
+    "kind": "claim",
+    "id": "c.pile-shape"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n5.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n5"
+   },
+   "claim": {
+    "en": "the means of many random samples heap into a mound centred on the population mean, narrower and less skewed than the population",
+    "ru": "средние многих случайных выборок собираются в холм вокруг среднего совокупности, более узкий и менее скошенный, чем совокупность"
+   },
+   "details": [],
+   "x": 3112,
+   "y": 140
+  },
+  {
+   "id": "s2-sampling/c.averaging",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Why means vary less",
+    "ru": "Почему средние разбросаны меньше"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.averaging",
+   "target": {
+    "kind": "claim",
+    "id": "c.averaging"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n8.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n8"
+   },
+   "claim": {
+    "en": "in a mean, values above and below the centre partly cancel, so sample means scatter less than single values",
+    "ru": "при усреднении значения выше и ниже центра частично гасят друг друга, поэтому выборочные средние разбросаны меньше отдельных значений"
+   },
+   "details": [
+    {
+     "ref": "c.keeps",
+     "kind": "claim",
+     "title": {
+      "en": "every value in a sample is one of the population's own values",
+      "ru": "каждое значение в выборке — одно из значений самой совокупности"
+     },
+     "target": {
+      "kind": "claim",
+      "id": "c.keeps"
+     }
+    }
+   ],
+   "x": 3784,
+   "y": 636
+  },
+  {
+   "id": "s2-sampling/c.se-not-sd",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Two different spreads",
+    "ru": "Два разных разброса"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.se-not-sd",
+   "target": {
+    "kind": "claim",
+    "id": "c.se-not-sd"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n8b.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n8b"
+   },
+   "claim": {
+    "en": "the standard deviation describes how single values scatter; the standard error describes how sample means scatter",
+    "ru": "стандартное отклонение описывает разброс отдельных значений; стандартная ошибка — разброс выборочных средних"
+   },
+   "details": [],
+   "x": 3448,
+   "y": 372
+  },
+  {
+   "id": "s2-sampling/c.sample-sd",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "One sample's own spread",
+    "ru": "Разброс внутри выборки"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.sample-sd",
+   "target": {
+    "kind": "claim",
+    "id": "c.sample-sd"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n8d.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n8d"
+   },
+   "claim": {
+    "en": "the values inside one sample scatter as single values do: a sample's own spread is a guess at the standard deviation, not at the standard error",
+    "ru": "значения внутри одной выборки разбросаны как отдельные значения: разброс самой выборки — оценка стандартного отклонения, а не стандартной ошибки"
+   },
+   "details": [],
+   "x": 3784,
+   "y": 124
+  },
+  {
+   "id": "s2-sampling/c.range",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "How far each reaches",
+    "ru": "Насколько далеко заходят"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.range",
+   "target": {
+    "kind": "claim",
+    "id": "c.range"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n8c.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n8c"
+   },
+   "claim": {
+    "en": "the means of samples reach less far than the single values they are made of",
+    "ru": "средние выборок заходят не так далеко, как отдельные значения, из которых они составлены"
+   },
+   "details": [],
+   "x": 3448,
+   "y": 496
+  },
+  {
+   "id": "s2-sampling/c.noise",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Measured against the rule",
+    "ru": "Измеренное против правила"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.noise",
+   "target": {
+    "kind": "claim",
+    "id": "c.noise"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n10.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n10"
+   },
+   "claim": {
+    "en": "the spread measured from a finite number of sample means lands near the rule, not on it",
+    "ru": "разброс, измеренный по конечному числу выборочных средних, ложится рядом с правилом, а не точно на него"
+   },
+   "details": [],
+   "x": 4120,
+   "y": 388
+  },
+  {
+   "id": "s2-sampling/c.replacement",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Each pick is put back",
+    "ru": "Отобранное возвращают"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.replacement",
+   "target": {
+    "kind": "claim",
+    "id": "c.replacement"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/n2r.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n2r"
+   },
+   "claim": {
+    "en": "each draw is independent and made with replacement",
+    "ru": "каждый отбор независим и выполняется с возвращением"
+   },
+   "details": [],
+   "x": 2440,
+   "y": 773
+  },
+  {
+   "id": "s2-sampling/c.same-samples",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "The same pile again",
+    "ru": "Тот же холм снова"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.same-samples",
+   "target": {
+    "kind": "claim",
+    "id": "c.same-samples"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/m1.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m1"
+   },
+   "claim": {
+    "en": "a larger sample here is the same sample with more members drawn after the first ones",
+    "ru": "большая выборка здесь — та же выборка, к которой после первых значений отобраны новые"
+   },
+   "details": [],
+   "x": 2440,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/c.bias-model",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "A crooked sample",
+    "ru": "Смещённый отбор"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.bias-model",
+   "target": {
+    "kind": "claim",
+    "id": "c.bias-model"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/m8.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m8"
+   },
+   "claim": {
+    "en": "the biased draw here takes most of its members only from the longer half of the journeys",
+    "ru": "смещённый отбор здесь берёт большую часть значений только из долгой половины поездок"
+   },
+   "details": [],
+   "x": 4456,
+   "y": 636
+  },
+  {
+   "id": "s2-sampling/c.order",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "Rebuild the chain",
+    "ru": "Соберите цепочку"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.order",
+   "target": {
+    "kind": "claim",
+    "id": "c.order"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/m10.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m10"
+   },
+   "claim": {
+    "en": "the reasoning runs population, sample, mean, pile of means, its spread, the rule",
+    "ru": "рассуждение идёт так: совокупность, выборка, среднее, холм средних, его разброс, правило"
+   },
+   "details": [],
+   "x": 2732,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/c.limits",
+   "zoom": "course",
+   "kind": "claim",
+   "title": {
+    "en": "What the model assumes",
+    "ru": "Что предполагает модель"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "c.limits",
+   "target": {
+    "kind": "claim",
+    "id": "c.limits"
+   },
+   "w": 264,
+   "h": 96,
+   "still": "s2-sampling/m11.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m11"
+   },
+   "claim": {
+    "en": "the rule as shown needs independent draws and a population with a finite spread",
+    "ru": "правилу в показанном виде нужны независимый отбор и совокупность с конечным разбросом"
+   },
+   "details": [],
+   "x": 3024,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/mis.one-sample",
+   "zoom": "course",
+   "kind": "misconception",
+   "title": {
+    "en": "any random sample gives the same mean",
+    "ru": "любая случайная выборка даёт одно и то же среднее"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "mis.one-sample",
+   "target": {
+    "kind": "claim",
+    "id": "mis.one-sample"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n3p"
+   },
+   "claim": {
+    "en": "any random sample gives the same mean",
+    "ru": "любая случайная выборка даёт одно и то же среднее"
+   },
+   "details": [],
+   "short": {
+    "en": "Myth: every sample agrees",
+    "ru": "Миф: все выборки совпадают"
+   },
+   "x": 3448,
+   "y": 248
+  },
+  {
+   "id": "s2-sampling/mis.same-shape",
+   "zoom": "course",
+   "kind": "misconception",
+   "title": {
+    "en": "sample means are spread like the population itself",
+    "ru": "выборочные средние разбросаны так же, как сама совокупность"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "mis.same-shape",
+   "target": {
+    "kind": "claim",
+    "id": "mis.same-shape"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n5"
+   },
+   "claim": {
+    "en": "sample means are spread like the population itself",
+    "ru": "выборочные средние разбросаны так же, как сама совокупность"
+   },
+   "details": [],
+   "short": {
+    "en": "Myth: means spread like data",
+    "ru": "Миф: средние разбросаны как данные"
+   },
+   "x": 3448,
+   "y": 124
+  },
+  {
+   "id": "s2-sampling/mis.se-is-sd",
+   "zoom": "course",
+   "kind": "misconception",
+   "title": {
+    "en": "the standard error and the standard deviation are the same thing",
+    "ru": "стандартная ошибка и стандартное отклонение — одно и то же"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "mis.se-is-sd",
+   "target": {
+    "kind": "claim",
+    "id": "mis.se-is-sd"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n8b"
+   },
+   "claim": {
+    "en": "the standard error and the standard deviation are the same thing",
+    "ru": "стандартная ошибка и стандартное отклонение — одно и то же"
+   },
+   "details": [],
+   "short": {
+    "en": "Myth: error equals deviation",
+    "ru": "Миф: ошибка равна отклонению"
+   },
+   "x": 3784,
+   "y": 356
+  },
+  {
+   "id": "s2-sampling/mis.linear",
+   "zoom": "course",
+   "kind": "misconception",
+   "title": {
+    "en": "four times the sample cuts the error to a quarter",
+    "ru": "вчетверо большая выборка уменьшает ошибку вчетверо"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "mis.linear",
+   "target": {
+    "kind": "claim",
+    "id": "mis.linear"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m2"
+   },
+   "claim": {
+    "en": "four times the sample cuts the error to a quarter",
+    "ru": "вчетверо большая выборка уменьшает ошибку вчетверо"
+   },
+   "details": [],
+   "short": {
+    "en": "Myth: fourfold sample, quarter error",
+    "ru": "Миф: вчетверо больше, ошибка вчетверо"
+   },
+   "x": 4456,
+   "y": 512
+  },
+  {
+   "id": "s2-sampling/mis.big-fixes",
+   "zoom": "course",
+   "kind": "misconception",
+   "title": {
+    "en": "a large enough sample cures a biased one",
+    "ru": "достаточно большая выборка исправляет смещённую"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "mis.big-fixes",
+   "target": {
+    "kind": "claim",
+    "id": "mis.big-fixes"
+   },
+   "w": 264,
+   "h": 96,
+   "still": null,
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m9"
+   },
+   "claim": {
+    "en": "a large enough sample cures a biased one",
+    "ru": "достаточно большая выборка исправляет смещённую"
+   },
+   "details": [],
+   "short": {
+    "en": "Myth: size cures bias",
+    "ru": "Миф: объём исправляет смещение"
+   },
+   "x": 5128,
+   "y": 636
+  },
+  {
+   "id": "s1-thylakoid",
+   "zoom": "chapter",
+   "kind": "unit",
+   "title": {
+    "en": "Light reactions",
+    "ru": "Световые реакции"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": null,
+   "ref": "s1-thylakoid",
+   "target": null,
+   "w": 220,
+   "h": 84,
+   "still": "s1-thylakoid/n1.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": null
+   },
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "s1-thylakoid/q1",
+   "zoom": "chapter",
+   "kind": "question",
+   "title": {
+    "en": "What piles up",
+    "ru": "Что копится"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "q1",
+   "target": null,
+   "w": 220,
+   "h": 84,
+   "still": "s1-thylakoid/n8.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": null
+   },
+   "x": 292,
+   "y": 0
+  },
+  {
+   "id": "s1-thylakoid/q2",
+   "zoom": "chapter",
+   "kind": "question",
+   "title": {
+    "en": "The turning enzyme",
+    "ru": "Вращающийся фермент"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "q2",
+   "target": null,
+   "w": 220,
+   "h": 84,
+   "still": "s1-thylakoid/m4.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": null
+   },
+   "x": 584,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling",
+   "zoom": "chapter",
+   "kind": "unit",
+   "title": {
+    "en": "Sampling error",
+    "ru": "Стандартная ошибка среднего"
+   },
+   "lesson": "s2-sampling",
+   "parent": null,
+   "ref": "s2-sampling",
+   "target": null,
+   "w": 220,
+   "h": 84,
+   "still": "s2-sampling/n1.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": null
+   },
+   "x": 0,
+   "y": 140
+  },
+  {
+   "id": "s2-sampling/q1",
+   "zoom": "chapter",
+   "kind": "question",
+   "title": {
+    "en": "Two samples disagree",
+    "ru": "Две выборки расходятся"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "q1",
+   "target": null,
+   "w": 220,
+   "h": 84,
+   "still": "s2-sampling/n9.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": null
+   },
+   "x": 292,
+   "y": 140
+  },
+  {
+   "id": "s2-sampling/q2",
+   "zoom": "chapter",
+   "kind": "question",
+   "title": {
+    "en": "A bigger sample",
+    "ru": "Выборка побольше"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "q2",
+   "target": null,
+   "w": 220,
+   "h": 84,
+   "still": "s2-sampling/m9.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": null
+   },
+   "x": 584,
+   "y": 140
+  },
+  {
+   "id": "s1-thylakoid/n1",
+   "zoom": "lesson",
+   "kind": "whole",
+   "title": {
+    "en": "A thin membrane",
+    "ru": "Тонкая мембрана"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n1",
+   "target": {
+    "kind": "node",
+    "id": "n1"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n1.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n1"
+   },
+   "claim": {
+    "en": "photosynthesis begins in the thylakoid membrane",
+    "ru": "фотосинтез начинается в мембране тилакоида"
+   },
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "s1-thylakoid/n2",
+   "zoom": "lesson",
+   "kind": "pose",
+   "title": {
+    "en": "It closes on itself",
+    "ru": "Она замкнута"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n2",
+   "target": {
+    "kind": "node",
+    "id": "n2"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n2.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n2"
+   },
+   "claim": {
+    "en": "the thylakoid is closed, so what is left inside the thylakoid stays inside",
+    "ru": "тилакоид замкнут, поэтому оставшееся внутри остаётся внутри"
+   },
+   "x": 248,
+   "y": 0
+  },
+  {
+   "id": "s1-thylakoid/n3",
+   "zoom": "lesson",
+   "kind": "part",
+   "title": {
+    "en": "Photosystem II",
+    "ru": "Фотосистема II"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n3",
+   "target": {
+    "kind": "node",
+    "id": "n3"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n3.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n3"
+   },
+   "claim": {
+    "en": "light energy pulls an electron away from chlorophyll",
+    "ru": "энергия света отрывает электрон от хлорофилла"
+   },
+   "x": 0,
+   "y": 400
+  },
+  {
+   "id": "s1-thylakoid/n4",
+   "zoom": "lesson",
+   "kind": "run",
+   "title": {
+    "en": "The gap is refilled",
+    "ru": "Потерю возмещает вода"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n4",
+   "target": {
+    "kind": "node",
+    "id": "n4"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n4.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n4"
+   },
+   "claim": {
+    "en": "the lost electron is replaced by splitting water",
+    "ru": "потерянный электрон возмещается расщеплением воды"
+   },
+   "x": 248,
+   "y": 400
+  },
+  {
+   "id": "s1-thylakoid/n4b",
+   "zoom": "lesson",
+   "kind": "run",
+   "title": {
+    "en": "Protons stay inside",
+    "ru": "Протоны остаются внутри"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n4b",
+   "target": {
+    "kind": "node",
+    "id": "n4b"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n4b.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n4b"
+   },
+   "claim": {
+    "en": "photosystem II splits water, releases oxygen and leaves protons inside",
+    "ru": "фотосистема II расщепляет воду, выделяет кислород и оставляет протоны внутри"
+   },
+   "x": 496,
+   "y": 412
+  },
+  {
+   "id": "s1-thylakoid/n5",
+   "zoom": "lesson",
+   "kind": "part",
+   "title": {
+    "en": "A chain of carriers",
+    "ru": "Цепь переносчиков"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n5",
+   "target": {
+    "kind": "node",
+    "id": "n5"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n5.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n5"
+   },
+   "claim": {
+    "en": "the electron travels along a chain of carriers to photosystem I",
+    "ru": "электрон идёт по цепи переносчиков к фотосистеме I"
+   },
+   "x": 0,
+   "y": 200
+  },
+  {
+   "id": "s1-thylakoid/n6a",
+   "zoom": "lesson",
+   "kind": "run",
+   "title": {
+    "en": "One electron's road",
+    "ru": "Путь одного электрона"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n6a",
+   "target": {
+    "kind": "node",
+    "id": "n6a"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n6a.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n6a"
+   },
+   "claim": {
+    "en": "photosystem I lifts the electron again and NADP becomes NADPH",
+    "ru": "фотосистема I снова поднимает электрон, и НАДФ становится НАДФН"
+   },
+   "x": 0,
+   "y": 300
+  },
+  {
+   "id": "s1-thylakoid/n6b",
+   "zoom": "lesson",
+   "kind": "derive",
+   "title": {
+    "en": "Count both sides",
+    "ru": "Сосчитайте обе стороны"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n6b",
+   "target": {
+    "kind": "node",
+    "id": "n6b"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n6b.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n6b"
+   },
+   "claim": {
+    "en": "while electrons pass, the count inside rises and the count in the stroma falls",
+    "ru": "пока идут электроны, число внутри растёт, а строма отдаёт протоны"
+   },
+   "x": 0,
+   "y": 100
+  },
+  {
+   "id": "s1-thylakoid/n7",
+   "zoom": "lesson",
+   "kind": "run",
+   "title": {
+    "en": "The chain pumps",
+    "ru": "Цепь качает"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n7",
+   "target": {
+    "kind": "node",
+    "id": "n7"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n7.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n7"
+   },
+   "claim": {
+    "en": "the carriers pump protons into the interior as the electron moves",
+    "ru": "пока электрон движется, переносчики перекачивают протоны внутрь"
+   },
+   "x": 248,
+   "y": 200
+  },
+  {
+   "id": "s1-thylakoid/n8",
+   "zoom": "lesson",
+   "kind": "reveal",
+   "title": {
+    "en": "A crowd inside",
+    "ru": "Толпа внутри"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n8",
+   "target": {
+    "kind": "node",
+    "id": "n8"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n8.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n8"
+   },
+   "claim": {
+    "en": "in light the interior fills with protons from two sources",
+    "ru": "на свету полость заполняется протонами из двух источников"
+   },
+   "x": 496,
+   "y": 200
+  },
+  {
+   "id": "s1-thylakoid/n9",
+   "zoom": "lesson",
+   "kind": "predict",
+   "title": {
+    "en": "Now switch off",
+    "ru": "Теперь выключим"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q1",
+   "ref": "n9",
+   "target": {
+    "kind": "node",
+    "id": "n9"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/n9.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n9"
+   },
+   "claim": {
+    "en": "without light neither source runs, so the count stops rising",
+    "ru": "без света не работает ни один источник, и число перестаёт расти"
+   },
+   "x": 744,
+   "y": 200
+  },
+  {
+   "id": "s1-thylakoid/m1",
+   "zoom": "lesson",
+   "kind": "whole",
+   "title": {
+    "en": "A rotor in the membrane",
+    "ru": "Ротор в мембране"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m1",
+   "target": {
+    "kind": "node",
+    "id": "m1"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/m1.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m1"
+   },
+   "claim": {
+    "en": "ATP synthase sits in the thylakoid membrane",
+    "ru": "АТФ-синтаза сидит в мембране тилакоида"
+   },
+   "x": 1328,
+   "y": 114
+  },
+  {
+   "id": "s1-thylakoid/m2",
+   "zoom": "lesson",
+   "kind": "zoom",
+   "title": {
+    "en": "Cut it open",
+    "ru": "Разрежем его"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m2",
+   "target": {
+    "kind": "node",
+    "id": "m2"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/m2.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m2"
+   },
+   "claim": {
+    "en": "the membrane ring of the chloroplast enzyme has 14 subunits, with subunit a pressed against its side",
+    "ru": "мембранное кольцо фермента хлоропласта состоит из четырнадцати субъединиц, сбоку к нему прижата субъединица a"
+   },
+   "x": 1080,
+   "y": 14
+  },
+  {
+   "id": "s1-thylakoid/m3",
+   "zoom": "lesson",
+   "kind": "reveal",
+   "title": {
+    "en": "A crowd, held back",
+    "ru": "Толпу удерживают"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m3",
+   "target": {
+    "kind": "node",
+    "id": "m3"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/m3.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m3"
+   },
+   "claim": {
+    "en": "the membrane holds the protons back, or no gradient could stand",
+    "ru": "мембрана удерживает протоны, иначе градиент не устоял бы"
+   },
+   "x": 1328,
+   "y": 14
+  },
+  {
+   "id": "s1-thylakoid/m4",
+   "zoom": "lesson",
+   "kind": "run",
+   "title": {
+    "en": "The crowd turns it",
+    "ru": "Толпа его вращает"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m4",
+   "target": {
+    "kind": "node",
+    "id": "m4"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/m4.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m4"
+   },
+   "claim": {
+    "en": "in the chloroplast too, protons return through ATP synthase and ATP is made",
+    "ru": "и в хлоропласте протоны возвращаются через АТФ-синтазу, и образуется АТФ"
+   },
+   "x": 1576,
+   "y": 26
+  },
+  {
+   "id": "s1-thylakoid/m5",
+   "zoom": "lesson",
+   "kind": "derive",
+   "title": {
+    "en": "Fourteen for three",
+    "ru": "Четырнадцать на три"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m5",
+   "target": {
+    "kind": "node",
+    "id": "m5"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/m5.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m5"
+   },
+   "claim": {
+    "en": "one turn of the ring passes 14 protons and makes 3 ATP",
+    "ru": "один оборот кольца пропускает четырнадцать протонов и даёт три АТФ"
+   },
+   "x": 1824,
+   "y": 200
+  },
+  {
+   "id": "s1-thylakoid/m6",
+   "zoom": "lesson",
+   "kind": "break",
+   "title": {
+    "en": "Open a leak",
+    "ru": "Откроем течь"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m6",
+   "target": {
+    "kind": "node",
+    "id": "m6"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/m6.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m6"
+   },
+   "claim": {
+    "en": "a leak that lets protons cross anywhere",
+    "ru": "течь, пропускающая протоны повсюду"
+   },
+   "x": 1824,
+   "y": 500
+  },
+  {
+   "id": "s1-thylakoid/m7",
+   "zoom": "lesson",
+   "kind": "recap",
+   "title": {
+    "en": "The same trick",
+    "ru": "Тот же приём"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m7",
+   "target": {
+    "kind": "node",
+    "id": "m7"
+   },
+   "w": 176,
+   "h": 72,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m7"
+   },
+   "claim": {
+    "en": "chloroplasts and mitochondria use a proton gradient across a membrane",
+    "ru": "хлоропласты и митохондрии используют градиент протонов на мембране"
+   },
+   "x": 1824,
+   "y": 100
+  },
+  {
+   "id": "s1-thylakoid/m8",
+   "zoom": "lesson",
+   "kind": "predict",
+   "title": {
+    "en": "Lights out",
+    "ru": "Свет гаснет"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m8",
+   "target": {
+    "kind": "node",
+    "id": "m8"
+   },
+   "w": 176,
+   "h": 72,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m8"
+   },
+   "claim": {
+    "en": "once the light is out the enzyme keeps letting protons through, so the count inside falls back",
+    "ru": "когда свет погас, фермент продолжает пропускать протоны, и число внутри падает"
+   },
+   "x": 1824,
+   "y": 0
+  },
+  {
+   "id": "s1-thylakoid/ms",
+   "zoom": "lesson",
+   "kind": "pose",
+   "title": {
+    "en": "Which side faces where",
+    "ru": "Что куда обращено"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "ms",
+   "target": {
+    "kind": "node",
+    "id": "ms"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/ms.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "ms"
+   },
+   "claim": {
+    "en": "water is split on the interior face; ATP is released on the stroma face, where the Calvin cycle uses it",
+    "ru": "вода расщепляется на внутренней стороне; АТФ выходит со стороны стромы, где его расходует цикл Кальвина"
+   },
+   "x": 1824,
+   "y": 400
+  },
+  {
+   "id": "s1-thylakoid/m6o",
+   "zoom": "lesson",
+   "kind": "predict",
+   "title": {
+    "en": "And the oxygen?",
+    "ru": "А кислород?"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m6o",
+   "target": {
+    "kind": "node",
+    "id": "m6o"
+   },
+   "w": 176,
+   "h": 72,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m6o"
+   },
+   "claim": {
+    "en": "electron flow slows when the interior is crowded or the freed electrons pile up",
+    "ru": "поток электронов замедляется, когда в полости тесно или освобождённые электроны копятся"
+   },
+   "x": 2072,
+   "y": 500
+  },
+  {
+   "id": "s1-thylakoid/m9",
+   "zoom": "lesson",
+   "kind": "rebuild",
+   "title": {
+    "en": "Rebuild the chain",
+    "ru": "Соберите цепь"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m9",
+   "target": {
+    "kind": "node",
+    "id": "m9"
+   },
+   "w": 176,
+   "h": 72,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m9"
+   },
+   "claim": {
+    "en": "each stage of the chain runs on what the stage before it supplies",
+    "ru": "каждая стадия цепи работает на том, что даёт предыдущая"
+   },
+   "x": 1824,
+   "y": 300
+  },
+  {
+   "id": "s1-thylakoid/m10",
+   "zoom": "lesson",
+   "kind": "transfer",
+   "title": {
+    "en": "Now a mitochondrion",
+    "ru": "Теперь митохондрия"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m10",
+   "target": {
+    "kind": "node",
+    "id": "m10"
+   },
+   "w": 176,
+   "h": 72,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m10"
+   },
+   "claim": {
+    "en": "the mitochondrion runs the same mechanism with the spaces named the other way round",
+    "ru": "митохондрия работает по тому же механизму, только пространства названы наоборот"
+   },
+   "x": 2072,
+   "y": 100
+  },
+  {
+   "id": "s1-thylakoid/m11",
+   "zoom": "lesson",
+   "kind": "derive",
+   "title": {
+    "en": "Is it enough?",
+    "ru": "Хватит ли этого?"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid/q2",
+   "ref": "m11",
+   "target": {
+    "kind": "node",
+    "id": "m11"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s1-thylakoid/m11.svg",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m11"
+   },
+   "claim": {
+    "en": "straight-line electron flow supplies less ATP for each NADPH than the Calvin cycle consumes",
+    "ru": "прямой поток электронов даёт на один НАДФН меньше АТФ, чем расходует цикл Кальвина"
+   },
+   "x": 2072,
+   "y": 200
+  },
+  {
+   "id": "s2-sampling/n1",
+   "zoom": "lesson",
+   "kind": "whole",
+   "title": {
+    "en": "Everyone's journey",
+    "ru": "Поездка каждого"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n1",
+   "target": {
+    "kind": "node",
+    "id": "n1"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n1.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n1"
+   },
+   "claim": {
+    "en": "the population is everyone we want to know about",
+    "ru": "генеральная совокупность — все, о ком мы хотим знать"
+   },
+   "x": 2408,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/n2",
+   "zoom": "lesson",
+   "kind": "part",
+   "title": {
+    "en": "A sample of five",
+    "ru": "Выборка из пяти"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n2",
+   "target": {
+    "kind": "node",
+    "id": "n2"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n2.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n2"
+   },
+   "claim": {
+    "en": "a sample is the part we actually measure",
+    "ru": "выборка — та часть, которую мы действительно измеряем"
+   },
+   "x": 2408,
+   "y": 100
+  },
+  {
+   "id": "s2-sampling/n2r",
+   "zoom": "lesson",
+   "kind": "part",
+   "title": {
+    "en": "Each pick is put back",
+    "ru": "Отобранное возвращают"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n2r",
+   "target": {
+    "kind": "node",
+    "id": "n2r"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n2r.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n2r"
+   },
+   "claim": {
+    "en": "each draw is independent and made with replacement",
+    "ru": "каждый отбор независим и выполняется с возвращением"
+   },
+   "x": 2408,
+   "y": 500
+  },
+  {
+   "id": "s2-sampling/n3",
+   "zoom": "lesson",
+   "kind": "transform",
+   "title": {
+    "en": "One number for five",
+    "ru": "Одно число на пятерых"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n3",
+   "target": {
+    "kind": "node",
+    "id": "n3"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n3.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n3"
+   },
+   "claim": {
+    "en": "the mean is the sum of the values divided by how many there are",
+    "ru": "среднее — сумма значений, делённая на их число"
+   },
+   "x": 2656,
+   "y": 100
+  },
+  {
+   "id": "s2-sampling/n3p",
+   "zoom": "lesson",
+   "kind": "predict",
+   "title": {
+    "en": "Guess the next mean",
+    "ru": "Угадайте следующее среднее"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n3p",
+   "target": {
+    "kind": "node",
+    "id": "n3p"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n3p.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n3p"
+   },
+   "claim": {
+    "en": "two random samples from one population give different means",
+    "ru": "две случайные выборки из одной совокупности дают разные средние"
+   },
+   "x": 2612,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/n4",
+   "zoom": "lesson",
+   "kind": "repeat",
+   "title": {
+    "en": "Five more, another answer",
+    "ru": "Ещё пять — другой ответ"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n4",
+   "target": {
+    "kind": "node",
+    "id": "n4"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n4.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n4"
+   },
+   "claim": {
+    "en": "two random samples from one population give different means",
+    "ru": "две случайные выборки из одной совокупности дают разные средние"
+   },
+   "x": 2904,
+   "y": 100
+  },
+  {
+   "id": "s2-sampling/n5",
+   "zoom": "lesson",
+   "kind": "predict",
+   "title": {
+    "en": "Before you look",
+    "ru": "Прежде чем смотреть"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n5",
+   "target": {
+    "kind": "node",
+    "id": "n5"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n5.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n5"
+   },
+   "claim": {
+    "en": "the means of many random samples heap into a mound centred on the population mean, narrower and less skewed than the population",
+    "ru": "средние многих случайных выборок собираются в холм вокруг среднего совокупности, более узкий и менее скошенный, чем совокупность"
+   },
+   "x": 2816,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/n6",
+   "zoom": "lesson",
+   "kind": "run",
+   "title": {
+    "en": "The means pile up",
+    "ru": "Средние ложатся холмом"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n6",
+   "target": {
+    "kind": "node",
+    "id": "n6"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n6.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n6"
+   },
+   "claim": {
+    "en": "the means of many random samples heap into a mound centred on the population mean, narrower and less skewed than the population",
+    "ru": "средние многих случайных выборок собираются в холм вокруг среднего совокупности, более узкий и менее скошенный, чем совокупность"
+   },
+   "x": 2408,
+   "y": 200
+  },
+  {
+   "id": "s2-sampling/n7",
+   "zoom": "lesson",
+   "kind": "name",
+   "title": {
+    "en": "The width has a name",
+    "ru": "У ширины есть имя"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n7",
+   "target": {
+    "kind": "node",
+    "id": "n7"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n7.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n7"
+   },
+   "claim": {
+    "en": "the standard error measures how much sample means vary",
+    "ru": "стандартная ошибка показывает, насколько различаются выборочные средние"
+   },
+   "x": 2656,
+   "y": 200
+  },
+  {
+   "id": "s2-sampling/n8",
+   "zoom": "lesson",
+   "kind": "zoom",
+   "title": {
+    "en": "Why means vary less",
+    "ru": "Почему средние разбросаны меньше"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n8",
+   "target": {
+    "kind": "node",
+    "id": "n8"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n8.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n8"
+   },
+   "claim": {
+    "en": "in a mean, values above and below the centre partly cancel, so sample means scatter less than single values",
+    "ru": "при усреднении значения выше и ниже центра частично гасят друг друга, поэтому выборочные средние разбросаны меньше отдельных значений"
+   },
+   "x": 2904,
+   "y": 200
+  },
+  {
+   "id": "s2-sampling/n8d",
+   "zoom": "lesson",
+   "kind": "contrast",
+   "title": {
+    "en": "One sample's own spread",
+    "ru": "Разброс внутри выборки"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n8d",
+   "target": {
+    "kind": "node",
+    "id": "n8d"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n8d.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n8d"
+   },
+   "claim": {
+    "en": "the values inside one sample scatter as single values do: a sample's own spread is a guess at the standard deviation, not at the standard error",
+    "ru": "значения внутри одной выборки разбросаны как отдельные значения: разброс самой выборки — оценка стандартного отклонения, а не стандартной ошибки"
+   },
+   "x": 2656,
+   "y": 400
+  },
+  {
+   "id": "s2-sampling/n8b",
+   "zoom": "lesson",
+   "kind": "contrast",
+   "title": {
+    "en": "Two different spreads",
+    "ru": "Два разных разброса"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n8b",
+   "target": {
+    "kind": "node",
+    "id": "n8b"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n8b.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n8b"
+   },
+   "claim": {
+    "en": "the standard deviation describes how single values scatter; the standard error describes how sample means scatter",
+    "ru": "стандартное отклонение описывает разброс отдельных значений; стандартная ошибка — разброс выборочных средних"
+   },
+   "x": 2408,
+   "y": 400
+  },
+  {
+   "id": "s2-sampling/n8c",
+   "zoom": "lesson",
+   "kind": "contrast",
+   "title": {
+    "en": "How far each reaches",
+    "ru": "Насколько далеко заходят"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n8c",
+   "target": {
+    "kind": "node",
+    "id": "n8c"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n8c.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n8c"
+   },
+   "claim": {
+    "en": "the means of samples reach less far than the single values they are made of",
+    "ru": "средние выборок заходят не так далеко, как отдельные значения, из которых они составлены"
+   },
+   "x": 2408,
+   "y": 300
+  },
+  {
+   "id": "s2-sampling/n9",
+   "zoom": "lesson",
+   "kind": "formula",
+   "title": {
+    "en": "The rule",
+    "ru": "Правило"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n9",
+   "target": {
+    "kind": "node",
+    "id": "n9"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n9.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n9"
+   },
+   "claim": {
+    "en": "the standard error equals the standard deviation divided by the square root of the sample size",
+    "ru": "стандартная ошибка равна стандартному отклонению, делённому на квадратный корень из объёма выборки"
+   },
+   "x": 2656,
+   "y": 312
+  },
+  {
+   "id": "s2-sampling/n10",
+   "zoom": "lesson",
+   "kind": "reveal",
+   "title": {
+    "en": "Measured against the rule",
+    "ru": "Измеренное против правила"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n10",
+   "target": {
+    "kind": "node",
+    "id": "n10"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n10.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n10"
+   },
+   "claim": {
+    "en": "the spread measured from a finite number of sample means lands near the rule, not on it",
+    "ru": "разброс, измеренный по конечному числу выборочных средних, ложится рядом с правилом, а не точно на него"
+   },
+   "x": 2904,
+   "y": 300
+  },
+  {
+   "id": "s2-sampling/n11",
+   "zoom": "lesson",
+   "kind": "derive",
+   "title": {
+    "en": "Your turn: class A",
+    "ru": "Ваша очередь: класс A"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n11",
+   "target": {
+    "kind": "node",
+    "id": "n11"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n11.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n11"
+   },
+   "claim": {
+    "en": "the standard error equals the standard deviation divided by the square root of the sample size",
+    "ru": "стандартная ошибка равна стандартному отклонению, делённому на квадратный корень из объёма выборки"
+   },
+   "x": 2904,
+   "y": 400
+  },
+  {
+   "id": "s2-sampling/n12",
+   "zoom": "lesson",
+   "kind": "derive",
+   "title": {
+    "en": "Working backwards",
+    "ru": "В обратную сторону"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q1",
+   "ref": "n12",
+   "target": {
+    "kind": "node",
+    "id": "n12"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/n12.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n12"
+   },
+   "claim": {
+    "en": "the standard error equals the standard deviation divided by the square root of the sample size",
+    "ru": "стандартная ошибка равна стандартному отклонению, делённому на квадратный корень из объёма выборки"
+   },
+   "x": 3152,
+   "y": 400
+  },
+  {
+   "id": "s2-sampling/m1",
+   "zoom": "lesson",
+   "kind": "whole",
+   "title": {
+    "en": "The same pile again",
+    "ru": "Тот же холм снова"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m1",
+   "target": {
+    "kind": "node",
+    "id": "m1"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m1.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m1"
+   },
+   "claim": {
+    "en": "a larger sample here is the same sample with more members drawn after the first ones",
+    "ru": "большая выборка здесь — та же выборка, к которой после первых значений отобраны новые"
+   },
+   "x": 3488,
+   "y": 328
+  },
+  {
+   "id": "s2-sampling/m2",
+   "zoom": "lesson",
+   "kind": "predict",
+   "title": {
+    "en": "Four times as many",
+    "ru": "Вчетверо больше"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m2",
+   "target": {
+    "kind": "node",
+    "id": "m2"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m2.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m2"
+   },
+   "claim": {
+    "en": "four times the sample halves the standard error",
+    "ru": "вчетверо большая выборка уменьшает стандартную ошибку вдвое"
+   },
+   "x": 3700,
+   "y": 328
+  },
+  {
+   "id": "s2-sampling/m3",
+   "zoom": "lesson",
+   "kind": "vary",
+   "title": {
+    "en": "Every dot moves inward",
+    "ru": "Все точки сдвигаются внутрь"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m3",
+   "target": {
+    "kind": "node",
+    "id": "m3"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m3.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m3"
+   },
+   "claim": {
+    "en": "four times the sample halves the standard error",
+    "ru": "вчетверо большая выборка уменьшает стандартную ошибку вдвое"
+   },
+   "x": 3488,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/m4",
+   "zoom": "lesson",
+   "kind": "formula",
+   "title": {
+    "en": "Why half, not a quarter",
+    "ru": "Почему вдвое, а не вчетверо"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m4",
+   "target": {
+    "kind": "node",
+    "id": "m4"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m4.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m4"
+   },
+   "claim": {
+    "en": "four times the sample halves the standard error",
+    "ru": "вчетверо большая выборка уменьшает стандартную ошибку вдвое"
+   },
+   "x": 3736,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/m5",
+   "zoom": "lesson",
+   "kind": "vary",
+   "title": {
+    "en": "Try it yourself",
+    "ru": "Попробуйте сами"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m5",
+   "target": {
+    "kind": "node",
+    "id": "m5"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m5.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m5"
+   },
+   "claim": {
+    "en": "four times the sample halves the standard error",
+    "ru": "вчетверо большая выборка уменьшает стандартную ошибку вдвое"
+   },
+   "x": 3912,
+   "y": 328
+  },
+  {
+   "id": "s2-sampling/m5p",
+   "zoom": "lesson",
+   "kind": "predict",
+   "title": {
+    "en": "Inside one big sample",
+    "ru": "Внутри одной большой выборки"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m5p",
+   "target": {
+    "kind": "node",
+    "id": "m5p"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m5p.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m5p"
+   },
+   "claim": {
+    "en": "the standard deviation describes how single values scatter; the standard error describes how sample means scatter",
+    "ru": "стандартное отклонение описывает разброс отдельных значений; стандартная ошибка — разброс выборочных средних"
+   },
+   "x": 3488,
+   "y": 528
+  },
+  {
+   "id": "s2-sampling/m5r",
+   "zoom": "lesson",
+   "kind": "reveal",
+   "title": {
+    "en": "Journeys stay spread out",
+    "ru": "Поездки разбросаны по-прежнему"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m5r",
+   "target": {
+    "kind": "node",
+    "id": "m5r"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m5r.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m5r"
+   },
+   "claim": {
+    "en": "the values inside one sample scatter as single values do: a sample's own spread is a guess at the standard deviation, not at the standard error",
+    "ru": "значения внутри одной выборки разбросаны как отдельные значения: разброс самой выборки — оценка стандартного отклонения, а не стандартной ошибки"
+   },
+   "x": 3736,
+   "y": 528
+  },
+  {
+   "id": "s2-sampling/m6",
+   "zoom": "lesson",
+   "kind": "derive",
+   "title": {
+    "en": "Class B, by hand",
+    "ru": "Класс B, вручную"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m6",
+   "target": {
+    "kind": "node",
+    "id": "m6"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m6.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m6"
+   },
+   "claim": {
+    "en": "the standard error equals the standard deviation divided by the square root of the sample size",
+    "ru": "стандартная ошибка равна стандартному отклонению, делённому на квадратный корень из объёма выборки"
+   },
+   "x": 3984,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/m6b",
+   "zoom": "lesson",
+   "kind": "derive",
+   "title": {
+    "en": "Four times the pupils",
+    "ru": "Учеников вчетверо больше"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m6b",
+   "target": {
+    "kind": "node",
+    "id": "m6b"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m6b.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m6b"
+   },
+   "claim": {
+    "en": "four times the sample halves the standard error",
+    "ru": "вчетверо большая выборка уменьшает стандартную ошибку вдвое"
+   },
+   "x": 4232,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/m7a",
+   "zoom": "lesson",
+   "kind": "reveal",
+   "title": {
+    "en": "A range from one sample",
+    "ru": "Диапазон по одной выборке"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m7a",
+   "target": {
+    "kind": "node",
+    "id": "m7a"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m7a.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m7a"
+   },
+   "claim": {
+    "en": "a 95% interval is the sample mean plus or minus about two standard errors",
+    "ru": "95%-ный интервал — выборочное среднее плюс-минус примерно две стандартные ошибки"
+   },
+   "x": 3488,
+   "y": 100
+  },
+  {
+   "id": "s2-sampling/m7c",
+   "zoom": "lesson",
+   "kind": "repeat",
+   "title": {
+    "en": "120 intervals, not one",
+    "ru": "120 интервалов, а не один"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m7c",
+   "target": {
+    "kind": "node",
+    "id": "m7c"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m7c.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m7c"
+   },
+   "claim": {
+    "en": "the interval describes the method, not one particular sample",
+    "ru": "интервал описывает метод, а не одну конкретную выборку"
+   },
+   "x": 3612,
+   "y": 200
+  },
+  {
+   "id": "s2-sampling/m7",
+   "zoom": "lesson",
+   "kind": "transfer",
+   "title": {
+    "en": "Class B: the lower end",
+    "ru": "Класс B: нижняя граница"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m7",
+   "target": {
+    "kind": "node",
+    "id": "m7"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m7.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m7"
+   },
+   "claim": {
+    "en": "a 95% interval is the sample mean plus or minus about two standard errors",
+    "ru": "95%-ный интервал — выборочное среднее плюс-минус примерно две стандартные ошибки"
+   },
+   "x": 3736,
+   "y": 100
+  },
+  {
+   "id": "s2-sampling/m7b",
+   "zoom": "lesson",
+   "kind": "derive",
+   "title": {
+    "en": "And the upper end",
+    "ru": "И верхняя граница"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m7b",
+   "target": {
+    "kind": "node",
+    "id": "m7b"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m7b.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m7b"
+   },
+   "claim": {
+    "en": "a 95% interval is the sample mean plus or minus about two standard errors",
+    "ru": "95%-ный интервал — выборочное среднее плюс-минус примерно две стандартные ошибки"
+   },
+   "x": 3984,
+   "y": 200
+  },
+  {
+   "id": "s2-sampling/m8",
+   "zoom": "lesson",
+   "kind": "break",
+   "title": {
+    "en": "A crooked sample",
+    "ru": "Смещённый отбор"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m8",
+   "target": {
+    "kind": "node",
+    "id": "m8"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m8.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m8"
+   },
+   "claim": {
+    "en": "the biased draw here takes most of its members only from the longer half of the journeys",
+    "ru": "смещённый отбор здесь берёт большую часть значений только из долгой половины поездок"
+   },
+   "x": 3984,
+   "y": 100
+  },
+  {
+   "id": "s2-sampling/m9",
+   "zoom": "lesson",
+   "kind": "reveal",
+   "title": {
+    "en": "Narrow, and wrong",
+    "ru": "Узко, но неверно"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m9",
+   "target": {
+    "kind": "node",
+    "id": "m9"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m9.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m9"
+   },
+   "claim": {
+    "en": "a biased sample misleads however large it is",
+    "ru": "смещённая выборка вводит в заблуждение при любом объёме"
+   },
+   "x": 4232,
+   "y": 100
+  },
+  {
+   "id": "s2-sampling/m10",
+   "zoom": "lesson",
+   "kind": "rebuild",
+   "title": {
+    "en": "Rebuild the chain",
+    "ru": "Соберите цепочку"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m10",
+   "target": {
+    "kind": "node",
+    "id": "m10"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m10.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m10"
+   },
+   "claim": {
+    "en": "the reasoning runs population, sample, mean, pile of means, its spread, the rule",
+    "ru": "рассуждение идёт так: совокупность, выборка, среднее, холм средних, его разброс, правило"
+   },
+   "x": 3488,
+   "y": 428
+  },
+  {
+   "id": "s2-sampling/m11",
+   "zoom": "lesson",
+   "kind": "recap",
+   "title": {
+    "en": "What the model assumes",
+    "ru": "Что предполагает модель"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling/q2",
+   "ref": "m11",
+   "target": {
+    "kind": "node",
+    "id": "m11"
+   },
+   "w": 176,
+   "h": 72,
+   "still": "s2-sampling/m11.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m11"
+   },
+   "claim": {
+    "en": "the rule as shown needs independent draws and a population with a finite spread",
+    "ru": "правилу в показанном виде нужны независимый отбор и совокупность с конечным разбросом"
+   },
+   "x": 3700,
+   "y": 428
+  },
+  {
+   "id": "s1-thylakoid/stroma",
+   "zoom": "part",
+   "kind": "compartment",
+   "title": {
+    "en": "stroma",
+    "ru": "строма"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "stroma",
+   "target": null,
+   "w": 156,
+   "h": 60,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": null
+   },
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "s1-thylakoid/interior",
+   "zoom": "part",
+   "kind": "compartment",
+   "title": {
+    "en": "interior",
+    "ru": "полость"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "interior",
+   "target": null,
+   "w": 156,
+   "h": 60,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": null
+   },
+   "x": 184,
+   "y": 0
+  },
+  {
+   "id": "s1-thylakoid/outside",
+   "zoom": "part",
+   "kind": "compartment",
+   "title": {
+    "en": "light and supplies",
+    "ru": "свет и сырьё"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "outside",
+   "target": null,
+   "w": 156,
+   "h": 60,
+   "still": null,
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": null
+   },
+   "x": 368,
+   "y": 0
+  },
+  {
+   "id": "s1-thylakoid/membrane",
+   "zoom": "part",
+   "kind": "barrier",
+   "title": {
+    "en": "thylakoid membrane",
+    "ru": "мембрана тилакоида"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "membrane",
+   "target": {
+    "kind": "node",
+    "id": "n1"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s1-thylakoid/n1.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n1"
+   },
+   "x": 456,
+   "y": 134
+  },
+  {
+   "id": "s1-thylakoid/psii",
+   "zoom": "part",
+   "kind": "entity",
+   "title": {
+    "en": "photosystem II",
+    "ru": "фотосистема II"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "psii",
+   "target": {
+    "kind": "node",
+    "id": "n3"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s1-thylakoid/n3.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n3"
+   },
+   "x": 0,
+   "y": 138
+  },
+  {
+   "id": "s1-thylakoid/chain",
+   "zoom": "part",
+   "kind": "entity",
+   "title": {
+    "en": "carrier chain",
+    "ru": "цепь переносчиков"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "chain",
+   "target": {
+    "kind": "node",
+    "id": "n5"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s1-thylakoid/n5.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n5"
+   },
+   "x": 228,
+   "y": 169
+  },
+  {
+   "id": "s1-thylakoid/psi",
+   "zoom": "part",
+   "kind": "entity",
+   "title": {
+    "en": "photosystem I",
+    "ru": "фотосистема I"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "psi",
+   "target": {
+    "kind": "node",
+    "id": "n5"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s1-thylakoid/part.psi.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q1",
+    "node": "n5"
+   },
+   "x": 228,
+   "y": 257
+  },
+  {
+   "id": "s1-thylakoid/synthase",
+   "zoom": "part",
+   "kind": "entity",
+   "title": {
+    "en": "ATP synthase",
+    "ru": "АТФ-синтаза"
+   },
+   "lesson": "s1-thylakoid",
+   "parent": "s1-thylakoid",
+   "ref": "synthase",
+   "target": {
+    "kind": "node",
+    "id": "m1"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s1-thylakoid/m1.png",
+   "opens": {
+    "lesson": "s1-thylakoid",
+    "question": "q2",
+    "node": "m1"
+   },
+   "x": 228,
+   "y": 88
+  },
+  {
+   "id": "s2-sampling/population",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "population",
+    "ru": "генеральная совокупность"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "population",
+   "target": {
+    "kind": "node",
+    "id": "n1"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/n1.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n1"
+   },
+   "x": 772,
+   "y": 161
+  },
+  {
+   "id": "s2-sampling/sample",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "sample",
+    "ru": "выборка"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "sample",
+   "target": {
+    "kind": "node",
+    "id": "n2"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/n2.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n2"
+   },
+   "x": 1000,
+   "y": 161
+  },
+  {
+   "id": "s2-sampling/mean",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "sample mean",
+    "ru": "выборочное среднее"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "mean",
+   "target": {
+    "kind": "node",
+    "id": "n3"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/n3.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n3"
+   },
+   "x": 1228,
+   "y": 161
+  },
+  {
+   "id": "s2-sampling/sample2",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "second sample",
+    "ru": "вторая выборка"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "sample2",
+   "target": {
+    "kind": "node",
+    "id": "n4"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/n4.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n4"
+   },
+   "x": 1456,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/pile",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "means of the samples",
+    "ru": "средние выборок"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "pile",
+   "target": {
+    "kind": "node",
+    "id": "n6"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/n6.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n6"
+   },
+   "x": 1456,
+   "y": 176
+  },
+  {
+   "id": "s2-sampling/spread",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "spread of the means",
+    "ru": "разброс средних"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "spread",
+   "target": {
+    "kind": "node",
+    "id": "n7"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/n7.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n7"
+   },
+   "x": 1684,
+   "y": 103
+  },
+  {
+   "id": "s2-sampling/rule",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "the rule",
+    "ru": "правило"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "rule",
+   "target": {
+    "kind": "node",
+    "id": "n9"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/n9.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n9"
+   },
+   "x": 1912,
+   "y": 103
+  },
+  {
+   "id": "s2-sampling/band",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "where a run of this many samples lands",
+    "ru": "куда попадает серия из стольких выборок"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "band",
+   "target": {
+    "kind": "node",
+    "id": "n10"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/n10.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q1",
+    "node": "n10"
+   },
+   "short": {
+    "en": "Where runs land",
+    "ru": "Куда попадают серии"
+   },
+   "x": 2140,
+   "y": 103
+  },
+  {
+   "id": "s2-sampling/slider",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "sample size",
+    "ru": "объём выборки"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "slider",
+   "target": {
+    "kind": "node",
+    "id": "m5"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/m5.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m5"
+   },
+   "x": 1684,
+   "y": 15
+  },
+  {
+   "id": "s2-sampling/interval",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "interval",
+    "ru": "доверительный интервал"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "interval",
+   "target": {
+    "kind": "node",
+    "id": "m7a"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/m7a.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m7a"
+   },
+   "x": 1456,
+   "y": 88
+  },
+  {
+   "id": "s2-sampling/coverage",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "intervals of all the samples",
+    "ru": "интервалы всех выборок"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "coverage",
+   "target": {
+    "kind": "node",
+    "id": "m7c"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/m7c.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m7c"
+   },
+   "x": 1228,
+   "y": 0
+  },
+  {
+   "id": "s2-sampling/bias",
+   "zoom": "part",
+   "kind": "layer",
+   "title": {
+    "en": "biased sampling",
+    "ru": "смещённый отбор"
+   },
+   "lesson": "s2-sampling",
+   "parent": "s2-sampling",
+   "ref": "bias",
+   "target": {
+    "kind": "node",
+    "id": "m8"
+   },
+   "w": 156,
+   "h": 60,
+   "still": "s2-sampling/m8.svg",
+   "opens": {
+    "lesson": "s2-sampling",
+    "question": "q2",
+    "node": "m8"
+   },
+   "x": 1684,
+   "y": 191
+  }
+ ],
+ "edges": [
+  {
+   "id": "s1-thylakoid/r.split-fills",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.split",
+   "to": "s1-thylakoid/c.acid",
+   "type": "causes",
+   "phrase": {
+    "en": "fills",
+    "ru": "наполняет"
+   },
+   "phraseFrom": "lesson",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s1-thylakoid",
+   "ref": "r.split-fills",
+   "target": {
+    "kind": "relation",
+    "id": "r.split-fills"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n8"
+   }
+  },
+  {
+   "id": "s1-thylakoid/r.pump-fills",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.pump",
+   "to": "s1-thylakoid/c.acid",
+   "type": "causes",
+   "phrase": {
+    "en": "fills",
+    "ru": "наполняет"
+   },
+   "phraseFrom": "lesson",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s1-thylakoid",
+   "ref": "r.pump-fills",
+   "target": {
+    "kind": "relation",
+    "id": "r.pump-fills"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n8"
+   }
+  },
+  {
+   "id": "s1-thylakoid/r.travel-pump",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.travel",
+   "to": "s1-thylakoid/c.pump",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "drives",
+    "ru": "приводит в действие"
+   },
+   "phraseFrom": "lesson",
+   "quote": "As it moves, the carriers pump more protons into the thylakoid interior.",
+   "anchor": {
+    "page": 2
+   },
+   "provenance": "SOURCE",
+   "lesson": "s1-thylakoid",
+   "ref": "r.travel-pump",
+   "target": {
+    "kind": "relation",
+    "id": "r.travel-pump"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n7"
+   }
+  },
+  {
+   "id": "s1-thylakoid/r.pull-replace",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.pull",
+   "to": "s1-thylakoid/c.replace",
+   "type": "before",
+   "phrase": {
+    "en": "is followed by",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "lesson",
+   "quote": "The lost electron is replaced by splitting water.",
+   "anchor": {
+    "page": 2
+   },
+   "provenance": "SOURCE",
+   "lesson": "s1-thylakoid",
+   "ref": "r.pull-replace",
+   "target": {
+    "kind": "relation",
+    "id": "r.pull-replace"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n4"
+   }
+  },
+  {
+   "id": "s1-thylakoid/r.acid-return",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.acid",
+   "to": "s1-thylakoid/c.return",
+   "type": "causes",
+   "phrase": {
+    "en": "drives",
+    "ru": "приводит в действие"
+   },
+   "phraseFrom": "lesson",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s1-thylakoid",
+   "ref": "r.acid-return",
+   "target": {
+    "kind": "relation",
+    "id": "r.acid-return"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m4"
+   }
+  },
+  {
+   "id": "s1-thylakoid/r.sealed-held",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.sealed",
+   "to": "s1-thylakoid/c.held",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "comes before",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "lesson",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s1-thylakoid",
+   "ref": "r.sealed-held",
+   "target": {
+    "kind": "relation",
+    "id": "r.sealed-held"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m3"
+   }
+  },
+  {
+   "id": "s1-thylakoid/r.calvin-return",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.calvin",
+   "to": "s1-thylakoid/c.return",
+   "type": "supports",
+   "phrase": {
+    "en": "is consistent with",
+    "ru": "согласуется с"
+   },
+   "phraseFrom": "lesson",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s1-thylakoid",
+   "ref": "r.calvin-return",
+   "target": {
+    "kind": "relation",
+    "id": "r.calvin-return"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m4"
+   }
+  },
+  {
+   "id": "s1-thylakoid/r.leak-return",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.uncoupler",
+   "to": "s1-thylakoid/c.return",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would weaken",
+    "ru": "ослабит"
+   },
+   "phraseFrom": "lesson",
+   "quote": null,
+   "anchor": null,
+   "provenance": "HYPOTHETICAL",
+   "lesson": "s1-thylakoid",
+   "ref": "r.leak-return",
+   "target": {
+    "kind": "relation",
+    "id": "r.leak-return"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m4"
+   }
+  },
+  {
+   "id": "s1-thylakoid/r.general",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.gradient",
+   "to": "s1-thylakoid/c.return",
+   "type": "generalises",
+   "phrase": {
+    "en": "has as one instance",
+    "ru": "включает как случай"
+   },
+   "phraseFrom": "lesson",
+   "quote": "Mitochondria and chloroplasts thus use the same trick, a proton gradient across a membrane, to opposite ends.",
+   "anchor": {
+    "page": 3
+   },
+   "provenance": "SOURCE",
+   "lesson": "s1-thylakoid",
+   "ref": "r.general",
+   "target": {
+    "kind": "relation",
+    "id": "r.general"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m4"
+   }
+  },
+  {
+   "id": "s1-thylakoid/via.m4.m8",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.return",
+   "to": "s1-thylakoid/c.store-drains",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would change",
+    "ru": "изменит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m4.m8",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m8"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m8"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.n4.n4b",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.replace",
+   "to": "s1-thylakoid/c.split",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.n4.n4b",
+   "target": {
+    "kind": "relation",
+    "id": "e.n4.n4b"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n4b"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.n6a.n7",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.psi",
+   "to": "s1-thylakoid/c.pump",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.n6a.n7",
+   "target": {
+    "kind": "relation",
+    "id": "e.n6a.n7"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n7"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.n6b.n7",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.counts",
+   "to": "s1-thylakoid/c.pump",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.n6b.n7",
+   "target": {
+    "kind": "relation",
+    "id": "e.n6b.n7"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n7"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.m4.ms",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.return",
+   "to": "s1-thylakoid/c.sides",
+   "type": "located-in",
+   "phrase": {
+    "en": "is in",
+    "ru": "находится в"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m4.ms",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.ms"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "ms"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.m6.m6o",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.uncoupler",
+   "to": "s1-thylakoid/c.backpressure",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would change",
+    "ru": "изменит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m6.m6o",
+   "target": {
+    "kind": "relation",
+    "id": "e.m6.m6o"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m6o"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.m4.m9",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.return",
+   "to": "s1-thylakoid/c.chain-order",
+   "type": "implies",
+   "phrase": {
+    "en": "implies",
+    "ru": "влечёт за собой"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m4.m9",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m9"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m9"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.m7.m10",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.gradient",
+   "to": "s1-thylakoid/c.mirror",
+   "type": "generalises",
+   "phrase": {
+    "en": "generalises to",
+    "ru": "обобщается на"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m7.m10",
+   "target": {
+    "kind": "relation",
+    "id": "e.m7.m10"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m10"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.m5.m11",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.ratio",
+   "to": "s1-thylakoid/c.shortfall",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m5.m11",
+   "target": {
+    "kind": "relation",
+    "id": "e.m5.m11"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m11"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.n1.n2",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.membrane",
+   "to": "s1-thylakoid/c.sealed",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.n1.n2",
+   "target": {
+    "kind": "relation",
+    "id": "e.n1.n2"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n2"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.n4.n8",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.replace",
+   "to": "s1-thylakoid/c.acid",
+   "type": "causes",
+   "phrase": {
+    "en": "causes",
+    "ru": "вызывает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.n4.n8",
+   "target": {
+    "kind": "relation",
+    "id": "e.n4.n8"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n8"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.n6b.n8",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.counts",
+   "to": "s1-thylakoid/c.acid",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.n6b.n8",
+   "target": {
+    "kind": "relation",
+    "id": "e.n6b.n8"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n8"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.n8.n9",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.acid",
+   "to": "s1-thylakoid/c.light-needed",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would change",
+    "ru": "изменит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.n8.n9",
+   "target": {
+    "kind": "relation",
+    "id": "e.n8.n9"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n9"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.m1.m4",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.synthase-here",
+   "to": "s1-thylakoid/c.return",
+   "type": "causes",
+   "phrase": {
+    "en": "causes",
+    "ru": "вызывает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m1.m4",
+   "target": {
+    "kind": "relation",
+    "id": "e.m1.m4"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m4"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.m2.m3",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.ring14",
+   "to": "s1-thylakoid/c.held",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m2.m3",
+   "target": {
+    "kind": "relation",
+    "id": "e.m2.m3"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m3"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.m3.m4",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.held",
+   "to": "s1-thylakoid/c.return",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m3.m4",
+   "target": {
+    "kind": "relation",
+    "id": "e.m3.m4"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m4"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/via.m4.m5",
+   "zoom": "course",
+   "from": "s1-thylakoid/c.return",
+   "to": "s1-thylakoid/c.ratio",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "via.m4.m5",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m5"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m5"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s1-thylakoid/e.m4.m8",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m4",
+   "to": "s1-thylakoid/m8",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would change",
+    "ru": "изменит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m4.m8",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m8"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m8"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n4.n4b",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n4",
+   "to": "s1-thylakoid/n4b",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n4.n4b",
+   "target": {
+    "kind": "relation",
+    "id": "e.n4.n4b"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n4b"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n6a.n7",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n6a",
+   "to": "s1-thylakoid/n7",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n6a.n7",
+   "target": {
+    "kind": "relation",
+    "id": "e.n6a.n7"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n7"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n6b.n7",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n6b",
+   "to": "s1-thylakoid/n7",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n6b.n7",
+   "target": {
+    "kind": "relation",
+    "id": "e.n6b.n7"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n7"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m4.ms",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m4",
+   "to": "s1-thylakoid/ms",
+   "type": "located-in",
+   "phrase": {
+    "en": "is in",
+    "ru": "находится в"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m4.ms",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.ms"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "ms"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m6.m6o",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m6",
+   "to": "s1-thylakoid/m6o",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would change",
+    "ru": "изменит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m6.m6o",
+   "target": {
+    "kind": "relation",
+    "id": "e.m6.m6o"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m6o"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m4.m9",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m4",
+   "to": "s1-thylakoid/m9",
+   "type": "implies",
+   "phrase": {
+    "en": "implies",
+    "ru": "влечёт за собой"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m4.m9",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m9"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m9"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m7.m10",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m7",
+   "to": "s1-thylakoid/m10",
+   "type": "generalises",
+   "phrase": {
+    "en": "generalises to",
+    "ru": "обобщается на"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m7.m10",
+   "target": {
+    "kind": "relation",
+    "id": "e.m7.m10"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m10"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m5.m11",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m5",
+   "to": "s1-thylakoid/m11",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m5.m11",
+   "target": {
+    "kind": "relation",
+    "id": "e.m5.m11"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m11"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n1.n2",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n1",
+   "to": "s1-thylakoid/n2",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n1.n2",
+   "target": {
+    "kind": "relation",
+    "id": "e.n1.n2"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n2"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n3.n4",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n3",
+   "to": "s1-thylakoid/n4",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n3.n4",
+   "target": {
+    "kind": "relation",
+    "id": "e.n3.n4"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n4"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n4.n8",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n4",
+   "to": "s1-thylakoid/n8",
+   "type": "causes",
+   "phrase": {
+    "en": "causes",
+    "ru": "вызывает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n4.n8",
+   "target": {
+    "kind": "relation",
+    "id": "e.n4.n8"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n8"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n5.n7",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n5",
+   "to": "s1-thylakoid/n7",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n5.n7",
+   "target": {
+    "kind": "relation",
+    "id": "e.n5.n7"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n7"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n7.n8",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n7",
+   "to": "s1-thylakoid/n8",
+   "type": "causes",
+   "phrase": {
+    "en": "causes",
+    "ru": "вызывает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n7.n8",
+   "target": {
+    "kind": "relation",
+    "id": "e.n7.n8"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n8"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n6b.n8",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n6b",
+   "to": "s1-thylakoid/n8",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n6b.n8",
+   "target": {
+    "kind": "relation",
+    "id": "e.n6b.n8"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n8"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.n8.n9",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/n8",
+   "to": "s1-thylakoid/n9",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would change",
+    "ru": "изменит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.n8.n9",
+   "target": {
+    "kind": "relation",
+    "id": "e.n8.n9"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n9"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m1.m4",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m1",
+   "to": "s1-thylakoid/m4",
+   "type": "causes",
+   "phrase": {
+    "en": "causes",
+    "ru": "вызывает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m1.m4",
+   "target": {
+    "kind": "relation",
+    "id": "e.m1.m4"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m4"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m2.m3",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m2",
+   "to": "s1-thylakoid/m3",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m2.m3",
+   "target": {
+    "kind": "relation",
+    "id": "e.m2.m3"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m3"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m3.m4",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m3",
+   "to": "s1-thylakoid/m4",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m3.m4",
+   "target": {
+    "kind": "relation",
+    "id": "e.m3.m4"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m4"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m4.m5",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m4",
+   "to": "s1-thylakoid/m5",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m4.m5",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m5"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m5"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m4.m6",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m4",
+   "to": "s1-thylakoid/m6",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would change",
+    "ru": "изменит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m4.m6",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m6"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m6"
+   }
+  },
+  {
+   "id": "s1-thylakoid/e.m4.m7",
+   "zoom": "lesson",
+   "from": "s1-thylakoid/m4",
+   "to": "s1-thylakoid/m7",
+   "type": "generalises",
+   "phrase": {
+    "en": "generalises to",
+    "ru": "обобщается на"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "e.m4.m7",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m7"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "m7"
+   }
+  },
+  {
+   "id": "s1-thylakoid/after.q1.q2",
+   "zoom": "chapter",
+   "from": "s1-thylakoid/q1",
+   "to": "s1-thylakoid/q2",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "after.q1.q2",
+   "target": {
+    "kind": "relation",
+    "id": "after.q1.q2"
+   },
+   "establishedBy": null
+  },
+  {
+   "id": "s1-thylakoid/at.psii",
+   "zoom": "part",
+   "from": "s1-thylakoid/psii",
+   "to": "s1-thylakoid/membrane",
+   "type": "located-in",
+   "phrase": {
+    "en": "is in",
+    "ru": "находится в"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "at.psii",
+   "target": {
+    "kind": "relation",
+    "id": "at.psii"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n1"
+   }
+  },
+  {
+   "id": "s1-thylakoid/at.chain",
+   "zoom": "part",
+   "from": "s1-thylakoid/chain",
+   "to": "s1-thylakoid/membrane",
+   "type": "located-in",
+   "phrase": {
+    "en": "is in",
+    "ru": "находится в"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "at.chain",
+   "target": {
+    "kind": "relation",
+    "id": "at.chain"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n1"
+   }
+  },
+  {
+   "id": "s1-thylakoid/at.psi",
+   "zoom": "part",
+   "from": "s1-thylakoid/psi",
+   "to": "s1-thylakoid/membrane",
+   "type": "located-in",
+   "phrase": {
+    "en": "is in",
+    "ru": "находится в"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "at.psi",
+   "target": {
+    "kind": "relation",
+    "id": "at.psi"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n1"
+   }
+  },
+  {
+   "id": "s1-thylakoid/at.synthase",
+   "zoom": "part",
+   "from": "s1-thylakoid/synthase",
+   "to": "s1-thylakoid/membrane",
+   "type": "located-in",
+   "phrase": {
+    "en": "is in",
+    "ru": "находится в"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "at.synthase",
+   "target": {
+    "kind": "relation",
+    "id": "at.synthase"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n1"
+   }
+  },
+  {
+   "id": "s1-thylakoid/link.carriers",
+   "zoom": "part",
+   "from": "s1-thylakoid/psii",
+   "to": "s1-thylakoid/psi",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s1-thylakoid",
+   "ref": "link.carriers",
+   "target": {
+    "kind": "relation",
+    "id": "link.carriers"
+   },
+   "establishedBy": {
+    "lesson": "s1-thylakoid",
+    "node": "n5"
+   }
+  },
+  {
+   "id": "s2-sampling/r.sample-of",
+   "zoom": "course",
+   "from": "s2-sampling/c.sample",
+   "to": "s2-sampling/c.population",
+   "type": "part-of",
+   "phrase": {
+    "en": "is part of",
+    "ru": "входит в"
+   },
+   "phraseFrom": "type",
+   "quote": "A sample is the part we actually measure",
+   "anchor": {
+    "slide": 14
+   },
+   "provenance": "SOURCE",
+   "lesson": "s2-sampling",
+   "ref": "r.sample-of",
+   "target": {
+    "kind": "relation",
+    "id": "r.sample-of"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n1"
+   }
+  },
+  {
+   "id": "s2-sampling/r.differ-se",
+   "zoom": "course",
+   "from": "s2-sampling/c.differ",
+   "to": "s2-sampling/c.se",
+   "type": "implies",
+   "phrase": {
+    "en": "is measured by",
+    "ru": "измеряется через"
+   },
+   "phraseFrom": "sheet",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s2-sampling",
+   "ref": "r.differ-se",
+   "target": {
+    "kind": "relation",
+    "id": "r.differ-se"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n7"
+   }
+  },
+  {
+   "id": "s2-sampling/r.se-rule",
+   "zoom": "course",
+   "from": "s2-sampling/c.se",
+   "to": "s2-sampling/c.rule",
+   "type": "math-depends",
+   "phrase": {
+    "en": "is given by",
+    "ru": "задаётся формулой"
+   },
+   "phraseFrom": "lesson",
+   "quote": "It equals the standard deviation divided by the square root of the sample size",
+   "anchor": {
+    "slide": 16
+   },
+   "provenance": "SOURCE",
+   "lesson": "s2-sampling",
+   "ref": "r.se-rule",
+   "target": {
+    "kind": "relation",
+    "id": "r.se-rule"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n9"
+   }
+  },
+  {
+   "id": "s2-sampling/r.rule-four",
+   "zoom": "course",
+   "from": "s2-sampling/c.rule",
+   "to": "s2-sampling/c.four",
+   "type": "implies",
+   "phrase": {
+    "en": "implies",
+    "ru": "влечёт за собой"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s2-sampling",
+   "ref": "r.rule-four",
+   "target": {
+    "kind": "relation",
+    "id": "r.rule-four"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m2"
+   }
+  },
+  {
+   "id": "s2-sampling/r.interval-se",
+   "zoom": "course",
+   "from": "s2-sampling/c.interval",
+   "to": "s2-sampling/c.se",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": "A 95% interval is the sample mean plus or minus about two standard errors",
+   "anchor": {
+    "slide": 17
+   },
+   "provenance": "SOURCE",
+   "lesson": "s2-sampling",
+   "ref": "r.interval-se",
+   "target": {
+    "kind": "relation",
+    "id": "r.interval-se"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n7"
+   }
+  },
+  {
+   "id": "s2-sampling/r.four-narrower",
+   "zoom": "course",
+   "from": "s2-sampling/c.four",
+   "to": "s2-sampling/c.narrower",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s2-sampling",
+   "ref": "r.four-narrower",
+   "target": {
+    "kind": "relation",
+    "id": "r.four-narrower"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m2"
+   }
+  },
+  {
+   "id": "s2-sampling/r.sd-se",
+   "zoom": "course",
+   "from": "s2-sampling/c.sd",
+   "to": "s2-sampling/c.se",
+   "type": "contrast",
+   "phrase": {
+    "en": "differs from",
+    "ru": "отличается от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s2-sampling",
+   "ref": "r.sd-se",
+   "target": {
+    "kind": "relation",
+    "id": "r.sd-se"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n7"
+   }
+  },
+  {
+   "id": "s2-sampling/r.biased-fixes",
+   "zoom": "course",
+   "from": "s2-sampling/c.biased",
+   "to": "s2-sampling/mis.big-fixes",
+   "type": "contradicts",
+   "phrase": {
+    "en": "contradicts",
+    "ru": "противоречит"
+   },
+   "phraseFrom": "type",
+   "quote": "A biased sample misleads however large it is",
+   "anchor": {
+    "slide": 14
+   },
+   "provenance": "SOURCE",
+   "lesson": "s2-sampling",
+   "ref": "r.biased-fixes",
+   "target": {
+    "kind": "relation",
+    "id": "r.biased-fixes"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m9"
+   }
+  },
+  {
+   "id": "s2-sampling/r.shape-same",
+   "zoom": "course",
+   "from": "s2-sampling/c.pile-shape",
+   "to": "s2-sampling/mis.same-shape",
+   "type": "contradicts",
+   "phrase": {
+    "en": "contradicts",
+    "ru": "противоречит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s2-sampling",
+   "ref": "r.shape-same",
+   "target": {
+    "kind": "relation",
+    "id": "r.shape-same"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n5"
+   }
+  },
+  {
+   "id": "s2-sampling/r.four-linear",
+   "zoom": "course",
+   "from": "s2-sampling/c.four",
+   "to": "s2-sampling/mis.linear",
+   "type": "contradicts",
+   "phrase": {
+    "en": "contradicts",
+    "ru": "противоречит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s2-sampling",
+   "ref": "r.four-linear",
+   "target": {
+    "kind": "relation",
+    "id": "r.four-linear"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m2"
+   }
+  },
+  {
+   "id": "s2-sampling/r.sense-sd",
+   "zoom": "course",
+   "from": "s2-sampling/c.se-not-sd",
+   "to": "s2-sampling/mis.se-is-sd",
+   "type": "contradicts",
+   "phrase": {
+    "en": "contradicts",
+    "ru": "противоречит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s2-sampling",
+   "ref": "r.sense-sd",
+   "target": {
+    "kind": "relation",
+    "id": "r.sense-sd"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n8b"
+   }
+  },
+  {
+   "id": "s2-sampling/r.differ-one",
+   "zoom": "course",
+   "from": "s2-sampling/c.differ",
+   "to": "s2-sampling/mis.one-sample",
+   "type": "contradicts",
+   "phrase": {
+    "en": "contradicts",
+    "ru": "противоречит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "INFERENCE",
+   "lesson": "s2-sampling",
+   "ref": "r.differ-one",
+   "target": {
+    "kind": "relation",
+    "id": "r.differ-one"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n3p"
+   }
+  },
+  {
+   "id": "s2-sampling/via.n2.n3",
+   "zoom": "course",
+   "from": "s2-sampling/c.sample",
+   "to": "s2-sampling/c.mean",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.n2.n3",
+   "target": {
+    "kind": "relation",
+    "id": "e.n2.n3"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n3"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.n3.n4",
+   "zoom": "course",
+   "from": "s2-sampling/c.mean",
+   "to": "s2-sampling/c.differ",
+   "type": "contrast",
+   "phrase": {
+    "en": "differs from",
+    "ru": "отличается от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.n3.n4",
+   "target": {
+    "kind": "relation",
+    "id": "e.n3.n4"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n4"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.n6.n7",
+   "zoom": "course",
+   "from": "s2-sampling/c.pile-shape",
+   "to": "s2-sampling/c.se",
+   "type": "implies",
+   "phrase": {
+    "en": "implies",
+    "ru": "влечёт за собой"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.n6.n7",
+   "target": {
+    "kind": "relation",
+    "id": "e.n6.n7"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n7"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.n7.n8",
+   "zoom": "course",
+   "from": "s2-sampling/c.se",
+   "to": "s2-sampling/c.averaging",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.n7.n8",
+   "target": {
+    "kind": "relation",
+    "id": "e.n7.n8"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n8"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.n8c.n8b",
+   "zoom": "course",
+   "from": "s2-sampling/c.range",
+   "to": "s2-sampling/c.se-not-sd",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.n8c.n8b",
+   "target": {
+    "kind": "relation",
+    "id": "e.n8c.n8b"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n8b"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.n8d.n8b",
+   "zoom": "course",
+   "from": "s2-sampling/c.sample-sd",
+   "to": "s2-sampling/c.se-not-sd",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.n8d.n8b",
+   "target": {
+    "kind": "relation",
+    "id": "e.n8d.n8b"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n8b"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.n8b.n9",
+   "zoom": "course",
+   "from": "s2-sampling/c.se-not-sd",
+   "to": "s2-sampling/c.rule",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.n8b.n9",
+   "target": {
+    "kind": "relation",
+    "id": "e.n8b.n9"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n9"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.n9.n10",
+   "zoom": "course",
+   "from": "s2-sampling/c.rule",
+   "to": "s2-sampling/c.noise",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.n9.n10",
+   "target": {
+    "kind": "relation",
+    "id": "e.n9.n10"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n10"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.m7a.m7c",
+   "zoom": "course",
+   "from": "s2-sampling/c.interval",
+   "to": "s2-sampling/c.method",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.m7a.m7c",
+   "target": {
+    "kind": "relation",
+    "id": "e.m7a.m7c"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m7c"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.m4.m8",
+   "zoom": "course",
+   "from": "s2-sampling/c.four",
+   "to": "s2-sampling/c.bias-model",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would change",
+    "ru": "изменит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.m4.m8",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m8"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m8"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/via.m8.m9",
+   "zoom": "course",
+   "from": "s2-sampling/c.bias-model",
+   "to": "s2-sampling/c.biased",
+   "type": "implies",
+   "phrase": {
+    "en": "implies",
+    "ru": "влечёт за собой"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "via.m8.m9",
+   "target": {
+    "kind": "relation",
+    "id": "e.m8.m9"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m9"
+   },
+   "derivedFrom": "reason"
+  },
+  {
+   "id": "s2-sampling/e.n2.n3",
+   "zoom": "lesson",
+   "from": "s2-sampling/n2",
+   "to": "s2-sampling/n3",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n2.n3",
+   "target": {
+    "kind": "relation",
+    "id": "e.n2.n3"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n3"
+   }
+  },
+  {
+   "id": "s2-sampling/e.n3.n4",
+   "zoom": "lesson",
+   "from": "s2-sampling/n3",
+   "to": "s2-sampling/n4",
+   "type": "contrast",
+   "phrase": {
+    "en": "differs from",
+    "ru": "отличается от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n3.n4",
+   "target": {
+    "kind": "relation",
+    "id": "e.n3.n4"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n4"
+   }
+  },
+  {
+   "id": "s2-sampling/e.n6.n7",
+   "zoom": "lesson",
+   "from": "s2-sampling/n6",
+   "to": "s2-sampling/n7",
+   "type": "implies",
+   "phrase": {
+    "en": "implies",
+    "ru": "влечёт за собой"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n6.n7",
+   "target": {
+    "kind": "relation",
+    "id": "e.n6.n7"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n7"
+   }
+  },
+  {
+   "id": "s2-sampling/e.n7.n8",
+   "zoom": "lesson",
+   "from": "s2-sampling/n7",
+   "to": "s2-sampling/n8",
+   "type": "mechanism-step",
+   "phrase": {
+    "en": "leads to",
+    "ru": "ведёт к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n7.n8",
+   "target": {
+    "kind": "relation",
+    "id": "e.n7.n8"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n8"
+   }
+  },
+  {
+   "id": "s2-sampling/e.n8c.n8b",
+   "zoom": "lesson",
+   "from": "s2-sampling/n8c",
+   "to": "s2-sampling/n8b",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n8c.n8b",
+   "target": {
+    "kind": "relation",
+    "id": "e.n8c.n8b"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n8b"
+   }
+  },
+  {
+   "id": "s2-sampling/e.n8d.n8b",
+   "zoom": "lesson",
+   "from": "s2-sampling/n8d",
+   "to": "s2-sampling/n8b",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n8d.n8b",
+   "target": {
+    "kind": "relation",
+    "id": "e.n8d.n8b"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n8b"
+   }
+  },
+  {
+   "id": "s2-sampling/e.n8b.n9",
+   "zoom": "lesson",
+   "from": "s2-sampling/n8b",
+   "to": "s2-sampling/n9",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n8b.n9",
+   "target": {
+    "kind": "relation",
+    "id": "e.n8b.n9"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n9"
+   }
+  },
+  {
+   "id": "s2-sampling/e.n9.n10",
+   "zoom": "lesson",
+   "from": "s2-sampling/n9",
+   "to": "s2-sampling/n10",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n9.n10",
+   "target": {
+    "kind": "relation",
+    "id": "e.n9.n10"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n10"
+   }
+  },
+  {
+   "id": "s2-sampling/e.n9.n11",
+   "zoom": "lesson",
+   "from": "s2-sampling/n9",
+   "to": "s2-sampling/n11",
+   "type": "applies-to",
+   "phrase": {
+    "en": "applies to",
+    "ru": "применяется к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n9.n11",
+   "target": {
+    "kind": "relation",
+    "id": "e.n9.n11"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n11"
+   }
+  },
+  {
+   "id": "s2-sampling/e.n11.n12",
+   "zoom": "lesson",
+   "from": "s2-sampling/n11",
+   "to": "s2-sampling/n12",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.n11.n12",
+   "target": {
+    "kind": "relation",
+    "id": "e.n11.n12"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n12"
+   }
+  },
+  {
+   "id": "s2-sampling/e.m3.m4",
+   "zoom": "lesson",
+   "from": "s2-sampling/m3",
+   "to": "s2-sampling/m4",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.m3.m4",
+   "target": {
+    "kind": "relation",
+    "id": "e.m3.m4"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m4"
+   }
+  },
+  {
+   "id": "s2-sampling/e.m4.m6",
+   "zoom": "lesson",
+   "from": "s2-sampling/m4",
+   "to": "s2-sampling/m6",
+   "type": "applies-to",
+   "phrase": {
+    "en": "applies to",
+    "ru": "применяется к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.m4.m6",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m6"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m6"
+   }
+  },
+  {
+   "id": "s2-sampling/e.m6.m6b",
+   "zoom": "lesson",
+   "from": "s2-sampling/m6",
+   "to": "s2-sampling/m6b",
+   "type": "applies-to",
+   "phrase": {
+    "en": "applies to",
+    "ru": "применяется к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.m6.m6b",
+   "target": {
+    "kind": "relation",
+    "id": "e.m6.m6b"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m6b"
+   }
+  },
+  {
+   "id": "s2-sampling/e.m5p.m5r",
+   "zoom": "lesson",
+   "from": "s2-sampling/m5p",
+   "to": "s2-sampling/m5r",
+   "type": "contrast",
+   "phrase": {
+    "en": "differs from",
+    "ru": "отличается от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.m5p.m5r",
+   "target": {
+    "kind": "relation",
+    "id": "e.m5p.m5r"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m5r"
+   }
+  },
+  {
+   "id": "s2-sampling/e.m7a.m7c",
+   "zoom": "lesson",
+   "from": "s2-sampling/m7a",
+   "to": "s2-sampling/m7c",
+   "type": "supports",
+   "phrase": {
+    "en": "supports",
+    "ru": "подтверждает"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.m7a.m7c",
+   "target": {
+    "kind": "relation",
+    "id": "e.m7a.m7c"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m7c"
+   }
+  },
+  {
+   "id": "s2-sampling/e.m7c.m7",
+   "zoom": "lesson",
+   "from": "s2-sampling/m7c",
+   "to": "s2-sampling/m7",
+   "type": "applies-to",
+   "phrase": {
+    "en": "applies to",
+    "ru": "применяется к"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.m7c.m7",
+   "target": {
+    "kind": "relation",
+    "id": "e.m7c.m7"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m7"
+   }
+  },
+  {
+   "id": "s2-sampling/e.m7.m7b",
+   "zoom": "lesson",
+   "from": "s2-sampling/m7",
+   "to": "s2-sampling/m7b",
+   "type": "math-depends",
+   "phrase": {
+    "en": "depends on",
+    "ru": "зависит от"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.m7.m7b",
+   "target": {
+    "kind": "relation",
+    "id": "e.m7.m7b"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m7b"
+   }
+  },
+  {
+   "id": "s2-sampling/e.m4.m8",
+   "zoom": "lesson",
+   "from": "s2-sampling/m4",
+   "to": "s2-sampling/m8",
+   "type": "counterfactual",
+   "phrase": {
+    "en": "would change",
+    "ru": "изменит"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.m4.m8",
+   "target": {
+    "kind": "relation",
+    "id": "e.m4.m8"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m8"
+   }
+  },
+  {
+   "id": "s2-sampling/e.m8.m9",
+   "zoom": "lesson",
+   "from": "s2-sampling/m8",
+   "to": "s2-sampling/m9",
+   "type": "implies",
+   "phrase": {
+    "en": "implies",
+    "ru": "влечёт за собой"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "e.m8.m9",
+   "target": {
+    "kind": "relation",
+    "id": "e.m8.m9"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m9"
+   }
+  },
+  {
+   "id": "s2-sampling/after.q1.q2",
+   "zoom": "chapter",
+   "from": "s2-sampling/q1",
+   "to": "s2-sampling/q2",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "after.q1.q2",
+   "target": {
+    "kind": "relation",
+    "id": "after.q1.q2"
+   },
+   "establishedBy": null
+  },
+  {
+   "id": "s2-sampling/in.sample",
+   "zoom": "part",
+   "from": "s2-sampling/population",
+   "to": "s2-sampling/sample",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.sample",
+   "target": {
+    "kind": "relation",
+    "id": "in.sample"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n2"
+   }
+  },
+  {
+   "id": "s2-sampling/in.mean",
+   "zoom": "part",
+   "from": "s2-sampling/sample",
+   "to": "s2-sampling/mean",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.mean",
+   "target": {
+    "kind": "relation",
+    "id": "in.mean"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n3"
+   }
+  },
+  {
+   "id": "s2-sampling/in.sample2",
+   "zoom": "part",
+   "from": "s2-sampling/mean",
+   "to": "s2-sampling/sample2",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.sample2",
+   "target": {
+    "kind": "relation",
+    "id": "in.sample2"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n4"
+   }
+  },
+  {
+   "id": "s2-sampling/in.pile",
+   "zoom": "part",
+   "from": "s2-sampling/mean",
+   "to": "s2-sampling/pile",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.pile",
+   "target": {
+    "kind": "relation",
+    "id": "in.pile"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n6"
+   }
+  },
+  {
+   "id": "s2-sampling/in.spread",
+   "zoom": "part",
+   "from": "s2-sampling/pile",
+   "to": "s2-sampling/spread",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.spread",
+   "target": {
+    "kind": "relation",
+    "id": "in.spread"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n7"
+   }
+  },
+  {
+   "id": "s2-sampling/in.rule",
+   "zoom": "part",
+   "from": "s2-sampling/spread",
+   "to": "s2-sampling/rule",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.rule",
+   "target": {
+    "kind": "relation",
+    "id": "in.rule"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n9"
+   }
+  },
+  {
+   "id": "s2-sampling/in.band",
+   "zoom": "part",
+   "from": "s2-sampling/rule",
+   "to": "s2-sampling/band",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.band",
+   "target": {
+    "kind": "relation",
+    "id": "in.band"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "n10"
+   }
+  },
+  {
+   "id": "s2-sampling/in.slider",
+   "zoom": "part",
+   "from": "s2-sampling/pile",
+   "to": "s2-sampling/slider",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.slider",
+   "target": {
+    "kind": "relation",
+    "id": "in.slider"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m5"
+   }
+  },
+  {
+   "id": "s2-sampling/in.interval",
+   "zoom": "part",
+   "from": "s2-sampling/mean",
+   "to": "s2-sampling/interval",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.interval",
+   "target": {
+    "kind": "relation",
+    "id": "in.interval"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m7a"
+   }
+  },
+  {
+   "id": "s2-sampling/in.coverage",
+   "zoom": "part",
+   "from": "s2-sampling/interval",
+   "to": "s2-sampling/coverage",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.coverage",
+   "target": {
+    "kind": "relation",
+    "id": "in.coverage"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m7c"
+   }
+  },
+  {
+   "id": "s2-sampling/in.bias",
+   "zoom": "part",
+   "from": "s2-sampling/pile",
+   "to": "s2-sampling/bias",
+   "type": "prerequisite",
+   "phrase": {
+    "en": "is needed for",
+    "ru": "предшествует"
+   },
+   "phraseFrom": "type",
+   "quote": null,
+   "anchor": null,
+   "provenance": "SYNTHESIS",
+   "lesson": "s2-sampling",
+   "ref": "in.bias",
+   "target": {
+    "kind": "relation",
+    "id": "in.bias"
+   },
+   "establishedBy": {
+    "lesson": "s2-sampling",
+    "node": "m8"
+   }
+  }
+ ],
+ "grid": {
+  "course": {
+   "s1-thylakoid/c.membrane": [
+    3,
+    1
+   ],
+   "s1-thylakoid/c.pull": [
+    4,
+    0
+   ],
+   "s1-thylakoid/c.replace": [
+    4,
+    1
+   ],
+   "s1-thylakoid/c.split": [
+    4,
+    2
+   ],
+   "s1-thylakoid/c.travel": [
+    6,
+    1
+   ],
+   "s1-thylakoid/c.pump": [
+    6,
+    2
+   ],
+   "s1-thylakoid/c.psi": [
+    7,
+    1
+   ],
+   "s1-thylakoid/c.calvin": [
+    2,
+    3
+   ],
+   "s1-thylakoid/c.gradient": [
+    0,
+    3
+   ],
+   "s1-thylakoid/c.sealed": [
+    3,
+    2
+   ],
+   "s1-thylakoid/c.acid": [
+    5,
+    3
+   ],
+   "s1-thylakoid/c.light-needed": [
+    5,
+    4
+   ],
+   "s1-thylakoid/c.held": [
+    3,
+    3
+   ],
+   "s1-thylakoid/c.synthase-here": [
+    1,
+    3
+   ],
+   "s1-thylakoid/c.return": [
+    3,
+    4
+   ],
+   "s1-thylakoid/c.counts": [
+    5,
+    1
+   ],
+   "s1-thylakoid/c.store-drains": [
+    0,
+    5
+   ],
+   "s1-thylakoid/c.ring14": [
+    2,
+    2
+   ],
+   "s1-thylakoid/c.ratio": [
+    1,
+    5
+   ],
+   "s1-thylakoid/c.uncoupler": [
+    6,
+    3
+   ],
+   "s1-thylakoid/c.backpressure": [
+    6,
+    4
+   ],
+   "s1-thylakoid/c.mirror": [
+    0,
+    4
+   ],
+   "s1-thylakoid/c.shortfall": [
+    1,
+    6
+   ],
+   "s1-thylakoid/c.chain-order": [
+    3,
+    5
+   ],
+   "s1-thylakoid/c.sides": [
+    2,
+    5
+   ],
+   "s2-sampling/c.population": [
+    1,
+    8
+   ],
+   "s2-sampling/c.sample": [
+    2,
+    7
+   ],
+   "s2-sampling/c.biased": [
+    5,
+    14
+   ],
+   "s2-sampling/c.mean": [
+    2,
+    8
+   ],
+   "s2-sampling/c.sd": [
+    5,
+    9
+   ],
+   "s2-sampling/c.differ": [
+    2,
+    9
+   ],
+   "s2-sampling/c.se": [
+    5,
+    10
+   ],
+   "s2-sampling/c.rule": [
+    4,
+    11
+   ],
+   "s2-sampling/c.four": [
+    4,
+    12
+   ],
+   "s2-sampling/c.interval": [
+    4,
+    9
+   ],
+   "s2-sampling/c.narrower": [
+    3,
+    13
+   ],
+   "s2-sampling/c.method": [
+    3,
+    8
+   ],
+   "s2-sampling/c.pile-shape": [
+    1,
+    9
+   ],
+   "s2-sampling/c.averaging": [
+    5,
+    11
+   ],
+   "s2-sampling/c.se-not-sd": [
+    3,
+    10
+   ],
+   "s2-sampling/c.sample-sd": [
+    1,
+    11
+   ],
+   "s2-sampling/c.range": [
+    4,
+    10
+   ],
+   "s2-sampling/c.noise": [
+    3,
+    12
+   ],
+   "s2-sampling/c.replacement": [
+    6,
+    7
+   ],
+   "s2-sampling/c.same-samples": [
+    0,
+    7
+   ],
+   "s2-sampling/c.bias-model": [
+    5,
+    13
+   ],
+   "s2-sampling/c.order": [
+    0,
+    8
+   ],
+   "s2-sampling/c.limits": [
+    0,
+    9
+   ],
+   "s2-sampling/mis.one-sample": [
+    2,
+    10
+   ],
+   "s2-sampling/mis.same-shape": [
+    1,
+    10
+   ],
+   "s2-sampling/mis.se-is-sd": [
+    3,
+    11
+   ],
+   "s2-sampling/mis.linear": [
+    4,
+    13
+   ],
+   "s2-sampling/mis.big-fixes": [
+    5,
+    15
+   ]
+  },
+  "chapter": {
+   "s1-thylakoid": [
+    0,
+    0
+   ],
+   "s1-thylakoid/q1": [
+    0,
+    1
+   ],
+   "s1-thylakoid/q2": [
+    0,
+    2
+   ],
+   "s2-sampling": [
+    1,
+    0
+   ],
+   "s2-sampling/q1": [
+    1,
+    1
+   ],
+   "s2-sampling/q2": [
+    1,
+    2
+   ]
+  },
+  "lesson": {
+   "s1-thylakoid/n1": [
+    0,
+    0
+   ],
+   "s1-thylakoid/n2": [
+    0,
+    1
+   ],
+   "s1-thylakoid/n3": [
+    4,
+    0
+   ],
+   "s1-thylakoid/n4": [
+    4,
+    1
+   ],
+   "s1-thylakoid/n4b": [
+    4,
+    2
+   ],
+   "s1-thylakoid/n5": [
+    2,
+    0
+   ],
+   "s1-thylakoid/n6a": [
+    3,
+    0
+   ],
+   "s1-thylakoid/n6b": [
+    1,
+    0
+   ],
+   "s1-thylakoid/n7": [
+    2,
+    1
+   ],
+   "s1-thylakoid/n8": [
+    2,
+    2
+   ],
+   "s1-thylakoid/n9": [
+    2,
+    3
+   ],
+   "s1-thylakoid/m1": [
+    1,
+    5
+   ],
+   "s1-thylakoid/m2": [
+    0,
+    4
+   ],
+   "s1-thylakoid/m3": [
+    0,
+    5
+   ],
+   "s1-thylakoid/m4": [
+    0,
+    6
+   ],
+   "s1-thylakoid/m5": [
+    2,
+    7
+   ],
+   "s1-thylakoid/m6": [
+    5,
+    7
+   ],
+   "s1-thylakoid/m7": [
+    1,
+    7
+   ],
+   "s1-thylakoid/m8": [
+    0,
+    7
+   ],
+   "s1-thylakoid/ms": [
+    4,
+    7
+   ],
+   "s1-thylakoid/m6o": [
+    5,
+    8
+   ],
+   "s1-thylakoid/m9": [
+    3,
+    7
+   ],
+   "s1-thylakoid/m10": [
+    1,
+    8
+   ],
+   "s1-thylakoid/m11": [
+    2,
+    8
+   ],
+   "s2-sampling/n1": [
+    0,
+    9
+   ],
+   "s2-sampling/n2": [
+    1,
+    9
+   ],
+   "s2-sampling/n2r": [
+    5,
+    9
+   ],
+   "s2-sampling/n3": [
+    1,
+    10
+   ],
+   "s2-sampling/n3p": [
+    0,
+    10
+   ],
+   "s2-sampling/n4": [
+    1,
+    11
+   ],
+   "s2-sampling/n5": [
+    0,
+    11
+   ],
+   "s2-sampling/n6": [
+    2,
+    9
+   ],
+   "s2-sampling/n7": [
+    2,
+    10
+   ],
+   "s2-sampling/n8": [
+    2,
+    11
+   ],
+   "s2-sampling/n8d": [
+    4,
+    10
+   ],
+   "s2-sampling/n8b": [
+    4,
+    9
+   ],
+   "s2-sampling/n8c": [
+    3,
+    9
+   ],
+   "s2-sampling/n9": [
+    3,
+    10
+   ],
+   "s2-sampling/n10": [
+    3,
+    11
+   ],
+   "s2-sampling/n11": [
+    4,
+    11
+   ],
+   "s2-sampling/n12": [
+    4,
+    12
+   ],
+   "s2-sampling/m1": [
+    3,
+    13
+   ],
+   "s2-sampling/m2": [
+    3,
+    14
+   ],
+   "s2-sampling/m3": [
+    0,
+    13
+   ],
+   "s2-sampling/m4": [
+    0,
+    14
+   ],
+   "s2-sampling/m5": [
+    3,
+    15
+   ],
+   "s2-sampling/m5p": [
+    5,
+    13
+   ],
+   "s2-sampling/m5r": [
+    5,
+    14
+   ],
+   "s2-sampling/m6": [
+    0,
+    15
+   ],
+   "s2-sampling/m6b": [
+    0,
+    16
+   ],
+   "s2-sampling/m7a": [
+    1,
+    13
+   ],
+   "s2-sampling/m7c": [
+    2,
+    14
+   ],
+   "s2-sampling/m7": [
+    1,
+    14
+   ],
+   "s2-sampling/m7b": [
+    2,
+    15
+   ],
+   "s2-sampling/m8": [
+    1,
+    15
+   ],
+   "s2-sampling/m9": [
+    1,
+    16
+   ],
+   "s2-sampling/m10": [
+    4,
+    13
+   ],
+   "s2-sampling/m11": [
+    4,
+    14
+   ]
+  },
+  "part": {
+   "s1-thylakoid/stroma": [
+    0,
+    0
+   ],
+   "s1-thylakoid/interior": [
+    0,
+    1
+   ],
+   "s1-thylakoid/outside": [
+    0,
+    2
+   ],
+   "s1-thylakoid/membrane": [
+    2,
+    3
+   ],
+   "s1-thylakoid/psii": [
+    2,
+    0
+   ],
+   "s1-thylakoid/chain": [
+    2,
+    1
+   ],
+   "s1-thylakoid/psi": [
+    3,
+    1
+   ],
+   "s1-thylakoid/synthase": [
+    1,
+    1
+   ],
+   "s2-sampling/population": [
+    2,
+    4
+   ],
+   "s2-sampling/sample": [
+    2,
+    5
+   ],
+   "s2-sampling/mean": [
+    2,
+    6
+   ],
+   "s2-sampling/sample2": [
+    0,
+    7
+   ],
+   "s2-sampling/pile": [
+    2,
+    7
+   ],
+   "s2-sampling/spread": [
+    1,
+    8
+   ],
+   "s2-sampling/rule": [
+    1,
+    9
+   ],
+   "s2-sampling/band": [
+    1,
+    10
+   ],
+   "s2-sampling/slider": [
+    0,
+    8
+   ],
+   "s2-sampling/interval": [
+    1,
+    7
+   ],
+   "s2-sampling/coverage": [
+    0,
+    6
+   ],
+   "s2-sampling/bias": [
+    2,
+    8
+   ]
+  }
+ }
+}

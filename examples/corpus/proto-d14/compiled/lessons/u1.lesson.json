@@ -1,0 +1,1079 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d14",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "906b657b211e0b4e",
+    "unit": "The Crown Court Compendium Part I: Jury and Trial Management and Summing Up, November 2026 (Amended 24 November 2026): chapter 5 paras 1 and 5 (page 93), 6 and 10 with Example 1 (pages 94-95); 8-1 paras 8 and 14 (pages 151); 8-2 para 4 and Example 1 (pages 154-155); 8-7 para 2 (page 173) and para 5; 18-8 para 23 and Example 2 (pages 436, 440-441)",
+    "url": "https://www.judiciary.uk/wp-content/uploads/2022/07/Crown-Court-Compendium-Part-I-Nov-2026-Amended-24.11.26-minor-amend-17.12.26.pdf",
+    "licence": "© Crown copyright 2026. This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated.",
+    "publisher": "Judicial College (Courts and Tribunals Judiciary)",
+    "path": "examples/protos/d14/original.pdf"
+  },
+  "attribution": {
+    "en": "Judicial College, The Crown Court Compendium Part I: Jury and Trial Management and Summing Up, November 2026 (Amended 24 November 2026). © Crown copyright 2026, licensed under the Open Government Licence v3.0. Adapted into a lesson: the directions quoted are the Compendium's; the route drawn from them, the slips and the fence and shelving facts are the lesson's, constructed and not reported cases. England and Wales, as this edition states the law; cases appear only as the Compendium states them. An educational example, not legal advice.",
+    "ru": "Judicial College, The Crown Court Compendium Part I: Jury and Trial Management and Summing Up, ноябрь 2026 (с изменениями от 24 ноября 2026). © Crown copyright 2026, лицензия Open Government Licence v3.0. Адаптировано в урок: цитируемые напутствия — из Компендиума; путь, построенный по ним, ошибки и факты о заборе и полках — урока, они условны и не взяты из реальных дел. Англия и Уэльс, право в изложении этого издания; дела приводятся только так, как их излагает Компендиум. Учебный пример, а не юридическая консультация."
+  },
+  "pattern": {
+    "id": "B6"
+  },
+  "model": {
+    "format": "mu-proc/1",
+    "items": [
+      {
+        "id": "e.damage",
+        "label": {
+          "en": "damage to the property",
+          "ru": "повреждение имущества"
+        },
+        "claim": "c.example1"
+      },
+      {
+        "id": "e.fault",
+        "label": {
+          "en": "intent or recklessness",
+          "ru": "умысел или опрометчивость"
+        },
+        "claim": "c.fault"
+      },
+      {
+        "id": "e.excuse",
+        "label": {
+          "en": "no lawful excuse",
+          "ru": "нет законного основания"
+        },
+        "claim": "c.s5"
+      },
+      {
+        "id": "e.sure",
+        "label": {
+          "en": "sure of guilt",
+          "ru": "уверенность в виновности"
+        },
+        "claim": "c.sure"
+      }
+    ],
+    "surfaces": [
+      {
+        "id": "s.reverse",
+        "label": {
+          "en": "a burden on D to prove innocence",
+          "ru": "бремя доказать невиновность на D"
+        },
+        "claim": "c.noprove"
+      },
+      {
+        "id": "s.should",
+        "label": {
+          "en": "what D should have realised",
+          "ru": "то, что D должен был осознать"
+        },
+        "claim": "c.realise"
+      },
+      {
+        "id": "s.cause",
+        "label": {
+          "en": "the merits of a protest cause",
+          "ru": "достоинства дела протестующих"
+        },
+        "claim": "c.merits"
+      },
+      {
+        "id": "s.presume",
+        "label": {
+          "en": "an inference of intent treated as binding in law",
+          "ru": "вывод об умысле как обязательный по закону"
+        },
+        "claim": "c.s8"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "damaged",
+        "label": {
+          "en": "the jury are sure D damaged the property",
+          "ru": "присяжные уверены, что D повредил имущество"
+        },
+        "claim": "c.example1",
+        "default": true
+      },
+      {
+        "id": "own",
+        "label": {
+          "en": "D may have thought the property D's own",
+          "ru": "D мог считать имущество своим"
+        },
+        "claim": "c.own",
+        "default": false
+      },
+      {
+        "id": "fault",
+        "label": {
+          "en": "the jury are sure D intended or was reckless",
+          "ru": "присяжные уверены в умысле или опрометчивости D"
+        },
+        "claim": "c.fault",
+        "default": true
+      },
+      {
+        "id": "consent",
+        "label": {
+          "en": "D's belief in the owner's consent may be honest",
+          "ru": "вера D в согласие владельца может быть искренней"
+        },
+        "claim": "c.crown5",
+        "default": false
+      }
+    ],
+    "procedures": [
+      {
+        "id": "route",
+        "label": {
+          "en": "Route to verdict: criminal damage",
+          "ru": "Путь к вердикту: повреждение имущества"
+        },
+        "start": "r.burden",
+        "wearing": [],
+        "place": "court",
+        "claim": "c.route"
+      }
+    ],
+    "steps": [
+      {
+        "id": "r.burden",
+        "procedure": "route",
+        "kind": "do",
+        "label": {
+          "en": "Crown must prove",
+          "ru": "Бремя на обвинении"
+        },
+        "claim": "c.sure",
+        "next": "r.q1"
+      },
+      {
+        "id": "r.q1",
+        "procedure": "route",
+        "kind": "decide",
+        "label": {
+          "en": "Damaged it?",
+          "ru": "Повредил?"
+        },
+        "claim": "c.example1",
+        "test": {
+          "condition": "damaged"
+        },
+        "yes": "r.damage",
+        "no": "r.ng1"
+      },
+      {
+        "id": "r.ng1",
+        "procedure": "route",
+        "kind": "end",
+        "label": {
+          "en": "Not guilty: damage",
+          "ru": "Не виновен (ущерб)"
+        },
+        "claim": "c.ngsure"
+      },
+      {
+        "id": "r.damage",
+        "procedure": "route",
+        "kind": "do",
+        "label": {
+          "en": "Damage proved",
+          "ru": "Ущерб доказан"
+        },
+        "claim": "c.example1",
+        "wears": "e.damage",
+        "next": "r.q2"
+      },
+      {
+        "id": "r.q2",
+        "procedure": "route",
+        "kind": "decide",
+        "label": {
+          "en": "Thought own?",
+          "ru": "Счёл своим?"
+        },
+        "claim": "c.own",
+        "test": {
+          "condition": "own"
+        },
+        "yes": "r.ng2",
+        "no": "r.q3"
+      },
+      {
+        "id": "r.ng2",
+        "procedure": "route",
+        "kind": "end",
+        "label": {
+          "en": "Not guilty: own",
+          "ru": "Не виновен (своё)"
+        },
+        "claim": "c.own"
+      },
+      {
+        "id": "r.q3",
+        "procedure": "route",
+        "kind": "decide",
+        "label": {
+          "en": "Fault sure?",
+          "ru": "Есть вина?"
+        },
+        "claim": "c.fault",
+        "test": {
+          "condition": "fault"
+        },
+        "yes": "r.fault",
+        "no": "r.ng3"
+      },
+      {
+        "id": "r.ng3",
+        "procedure": "route",
+        "kind": "end",
+        "label": {
+          "en": "Not guilty: fault",
+          "ru": "Не виновен (вина)"
+        },
+        "claim": "c.ngsure"
+      },
+      {
+        "id": "r.fault",
+        "procedure": "route",
+        "kind": "do",
+        "label": {
+          "en": "Fault proved",
+          "ru": "Вина доказана"
+        },
+        "claim": "c.fault",
+        "wears": "e.fault",
+        "next": "r.q4"
+      },
+      {
+        "id": "r.q4",
+        "procedure": "route",
+        "kind": "decide",
+        "label": {
+          "en": "Belief honest?",
+          "ru": "Вера искренна?"
+        },
+        "claim": "c.honest",
+        "test": {
+          "condition": "consent"
+        },
+        "yes": "r.ng4",
+        "no": "r.excuse"
+      },
+      {
+        "id": "r.ng4",
+        "procedure": "route",
+        "kind": "end",
+        "label": {
+          "en": "Not guilty: s. 5",
+          "ru": "Не виновен (ст. 5)"
+        },
+        "claim": "c.s5"
+      },
+      {
+        "id": "r.excuse",
+        "procedure": "route",
+        "kind": "do",
+        "label": {
+          "en": "No lawful excuse",
+          "ru": "Основания нет"
+        },
+        "claim": "c.s5",
+        "wears": "e.excuse",
+        "next": "r.allsure"
+      },
+      {
+        "id": "r.allsure",
+        "procedure": "route",
+        "kind": "do",
+        "label": {
+          "en": "Sure of all three",
+          "ru": "Уверены во всех трёх"
+        },
+        "claim": "c.iff",
+        "wears": "e.sure",
+        "next": "r.guilty"
+      },
+      {
+        "id": "r.guilty",
+        "procedure": "route",
+        "kind": "do",
+        "label": {
+          "en": "Verdict: guilty",
+          "ru": "Вердикт: виновен"
+        },
+        "claim": "c.iff",
+        "requires": [
+          "e.damage",
+          "e.fault",
+          "e.excuse",
+          "e.sure"
+        ],
+        "next": "r.end"
+      },
+      {
+        "id": "r.end",
+        "procedure": "route",
+        "kind": "end",
+        "label": {
+          "en": "Route ends",
+          "ru": "Конец пути"
+        },
+        "claim": "c.route"
+      }
+    ],
+    "faults": [
+      {
+        "id": "f.reverse",
+        "label": {
+          "en": "tell the jury D must prove innocence",
+          "ru": "сказать присяжным, что D должен доказать невиновность"
+        },
+        "claim": "c.noprove",
+        "step": "r.burden",
+        "change": {
+          "touch": "s.reverse"
+        },
+        "consequence": {
+          "kind": "hands-dirty",
+          "at": "r.burden"
+        }
+      },
+      {
+        "id": "f.should",
+        "label": {
+          "en": "call D reckless if D should have seen the risk",
+          "ru": "назвать D опрометчивым, раз он должен был видеть риск"
+        },
+        "claim": "c.realise",
+        "step": "r.fault",
+        "change": {
+          "touch": "s.should"
+        },
+        "consequence": {
+          "kind": "hands-dirty",
+          "at": "r.fault"
+        }
+      },
+      {
+        "id": "f.cause",
+        "label": {
+          "en": "let a protest cause count as lawful excuse",
+          "ru": "засчитать дело протеста как законное основание"
+        },
+        "claim": "c.merits",
+        "step": "r.excuse",
+        "change": {
+          "touch": "s.cause"
+        },
+        "consequence": {
+          "kind": "hands-dirty",
+          "at": "r.excuse"
+        }
+      },
+      {
+        "id": "f.presume",
+        "label": {
+          "en": "tell the jury they must infer intent from the natural result",
+          "ru": "сказать присяжным, что умысел обязательно следует из естественного результата"
+        },
+        "claim": "c.s8",
+        "step": "r.fault",
+        "change": {
+          "touch": "s.presume"
+        },
+        "consequence": {
+          "kind": "hands-dirty",
+          "at": "r.fault"
+        }
+      },
+      {
+        "id": "f.nosure",
+        "label": {
+          "en": "never tell the jury they must be sure before convicting",
+          "ru": "не сказать присяжным, что для осуждения нужна уверенность"
+        },
+        "claim": "c.sure",
+        "step": "r.allsure",
+        "change": {
+          "skip": true
+        },
+        "consequence": {
+          "kind": "unmet",
+          "at": "r.guilty"
+        }
+      }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.route",
+        "type": "claim",
+        "name": "where D denies acting to bring the result about, a written route to verdict assists the jury",
+        "provenance": "SOURCE",
+        "quote": "The jury would be assisted by a written “route to verdict” (see Route to verdict below).",
+        "anchor": {
+          "page": 151
+        }
+      },
+      {
+        "id": "c.sure",
+        "type": "claim",
+        "name": "the prosecution must prove guilt and make the jury sure of it",
+        "provenance": "SOURCE",
+        "quote": "(1) It is for the prosecution to prove that D is guilty. (2) To do this, the prosecution must make the jury sure that D is guilty. Nothing less will do.",
+        "anchor": {
+          "page": 95
+        }
+      },
+      {
+        "id": "c.noprove",
+        "type": "claim",
+        "name": "the defence does not have to prove that D is not guilty",
+        "provenance": "SOURCE",
+        "quote": "(3) It follows that the defence does not have to prove that D is not guilty.",
+        "anchor": {
+          "page": 95
+        }
+      },
+      {
+        "id": "c.ngsure",
+        "type": "claim",
+        "name": "a jury not sure of guilt must acquit",
+        "provenance": "SOURCE",
+        "quote": "If you are not sure that D is guilty, your verdict must be not guilty.",
+        "anchor": {
+          "page": 95
+        }
+      },
+      {
+        "id": "c.depends",
+        "type": "claim",
+        "name": "whether a defence puts an evidential or a legal burden on D depends on the defence",
+        "provenance": "SOURCE",
+        "quote": "6. The distinction depends on the particular defence.",
+        "anchor": {
+          "page": 94
+        }
+      },
+      {
+        "id": "c.example1",
+        "type": "claim",
+        "name": "in criminal damage the prosecution must first prove that D destroyed or damaged the property",
+        "provenance": "SOURCE",
+        "quote": "The prosecution must prove that D: 1. destroyed/damaged {specify} by fire; and when D did so",
+        "anchor": {
+          "page": 155
+        }
+      },
+      {
+        "id": "c.fault",
+        "type": "claim",
+        "name": "and that D intended the damage, or was aware of the risk and unreasonably took it",
+        "provenance": "SOURCE",
+        "quote": "2. D either intended to do so or was aware of the risk that {specify} would be destroyed/damaged and took that risk when it was unreasonable to do so in the circumstances that were known to them.",
+        "anchor": {
+          "page": 155
+        }
+      },
+      {
+        "id": "c.subjective",
+        "type": "claim",
+        "name": "recklessness is subjective: it turns on D's own perception of the risk",
+        "provenance": "SOURCE",
+        "quote": "It is a subjective form of mens rea, focused on the defendant’s own perceptions of the existence of the risk.",
+        "anchor": {
+          "page": 154
+        }
+      },
+      {
+        "id": "c.realise",
+        "type": "claim",
+        "name": "proving that D should have realised the risk is not enough: D must have realised it",
+        "provenance": "SOURCE",
+        "quote": "It is not enough for the prosecution, in order to establish recklessness, to prove that a D should have realised there was a risk of the painting being damaged. They must prove that the D did realise that.",
+        "anchor": {
+          "page": 441
+        }
+      },
+      {
+        "id": "c.s8",
+        "type": "claim",
+        "name": "a jury is not bound to infer intent or foresight just because a result was natural and probable",
+        "provenance": "SOURCE",
+        "quote": "(1) shall not be bound in law to infer that he intended or foresaw a result of his actions by reason only of its being a natural and probable consequence of those actions; but",
+        "anchor": {
+          "page": 151
+        }
+      },
+      {
+        "id": "c.own",
+        "type": "claim",
+        "name": "a D who may have thought the property was their own is not guilty: no intent or recklessness as to another's property",
+        "provenance": "SOURCE",
+        "quote": "If D has made, or may have made, a mistake in thinking the property is their own, D is not guilty of that offence because D has not intended or been reckless as to damaging property belonging to another.",
+        "anchor": {
+          "page": 173
+        }
+      },
+      {
+        "id": "c.civil",
+        "type": "claim",
+        "name": "such a mistake of civil law excuses whether or not it was reasonable",
+        "provenance": "SOURCE",
+        "quote": "D’s mistake of civil law will excuse them whether or not D’s mistake was a reasonable one.",
+        "anchor": {
+          "page": 173
+        }
+      },
+      {
+        "id": "c.s5",
+        "type": "claim",
+        "name": "D may rely on s.5(2)(a): a belief that those entitled to consent would have consented",
+        "provenance": "SOURCE",
+        "quote": "it is not unusual for those on trial to seek to rely upon s.5(2)(a) Criminal Damage Act 1971 on the grounds of D’s belief that person(s) entitled to consent to the damage would have done so if they knew the reason for it being caused.",
+        "anchor": {
+          "page": 436
+        }
+      },
+      {
+        "id": "c.honest",
+        "type": "claim",
+        "name": "the question under s.5(2)(a) is whether the belief in the owner's consent was honest",
+        "provenance": "SOURCE",
+        "quote": "The issue is whether C honestly believed that the owner would have consented had they known of the damage and its circumstances.",
+        "anchor": {
+          "page": 436
+        }
+      },
+      {
+        "id": "c.general",
+        "type": "claim",
+        "name": "save insanity and statutory exceptions, the prosecution bears the burden of proving guilt",
+        "provenance": "SOURCE",
+        "quote": "Otherwise than in cases of insanity and exceptions created expressly or impliedly by statute, the prosecution bears the burden of proving that the defendant is guilty",
+        "anchor": {
+          "page": 93
+        }
+      },
+      {
+        "id": "c.evid",
+        "type": "claim",
+        "name": "where D bears only an evidential burden to raise a defence, the Crown must disprove it to the criminal standard",
+        "provenance": "SOURCE",
+        "quote": "Where the defence bears an evidential burden to raise a defence, the burden of disproving it to the criminal standard is on the Crown",
+        "anchor": {
+          "page": 93
+        }
+      },
+      {
+        "id": "c.same",
+        "type": "claim",
+        "name": "the same applies to a defence that calls for a genuine, not necessarily reasonable, belief",
+        "provenance": "SOURCE",
+        "quote": "The same approach applies where D makes a mistake about an element of a defence that calls for D to have a genuine (though not necessarily reasonable) belief in certain facts.",
+        "anchor": {
+          "page": 173
+        }
+      },
+      {
+        "id": "c.crown5",
+        "type": "claim",
+        "name": "by the edition's general rules (not applied by it to s.5 itself, and ch. 5 para 1 excepts statutory exceptions), an honest s.5(2)(a) belief, once raised, is for the Crown to disprove",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.general",
+          "c.evid",
+          "c.same",
+          "c.honest"
+        ]
+      },
+      {
+        "id": "c.link",
+        "type": "claim",
+        "name": "s.5(2)(a) requires a direct link between the damage and its circumstances",
+        "provenance": "SOURCE",
+        "quote": "The limits on the scope of the defence are defined by the words of section 5(2)(a). Parliament required a direct link between the damage and its circumstances.",
+        "anchor": {
+          "page": 436
+        }
+      },
+      {
+        "id": "c.merits",
+        "type": "claim",
+        "name": "s.5(2)(a) gives no defence based on the merits of a protest cause",
+        "provenance": "SOURCE",
+        "quote": "Section 5(2)(a) was not intended to afford a defence to protestors based on the merits, urgency or importance of their cause (nor the perceived need to draw attention to a cause or situation).",
+        "anchor": {
+          "page": 436
+        }
+      },
+      {
+        "id": "c.iff",
+        "type": "claim",
+        "name": "guilty if and only if the jury are sure",
+        "provenance": "SOURCE",
+        "quote": "You will find the D whose case you are considering guilty if and only if you are sure that either:",
+        "anchor": {
+          "page": 440
+        }
+      },
+      {
+        "id": "c.gate",
+        "type": "claim",
+        "name": "a belief that the property was D's own denies the fault element before any defence is reached; a belief in the owner's consent enters later, at the lawful-excuse gate",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.own",
+          "c.civil",
+          "c.s5",
+          "c.honest"
+        ]
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n11"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.honest",
+        "needs": [],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.q2",
+            "r.q3",
+            "r.fault",
+            "r.q4"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "next",
+          "procedure": "route",
+          "after": "r.fault",
+          "conditions": {
+            "consent": true
+          },
+          "options": [
+            "r.excuse",
+            "r.ng4",
+            "r.guilty"
+          ],
+          "choices": [
+            "r.excuse",
+            "r.ng4",
+            "r.guilty"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "whole",
+        "type": "principle",
+        "claim": "c.ngsure",
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.q1",
+            "r.ng1"
+          ]
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.sure",
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.burden",
+            "r.allsure",
+            "r.guilty"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "predict",
+          "fault": "f.nosure",
+          "options": [
+            {
+              "id": "o.mis",
+              "kind": "hands-dirty"
+            },
+            {
+              "id": "o.unmet",
+              "kind": "unmet"
+            },
+            {
+              "id": "o.none",
+              "kind": "none"
+            }
+          ],
+          "choices": [
+            "o.mis",
+            "o.unmet",
+            "o.none"
+          ]
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.fault",
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.damage",
+            "r.q3",
+            "r.ng3",
+            "r.fault"
+          ]
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "part",
+        "type": "condition",
+        "claim": "c.own",
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.q2",
+            "r.ng2"
+          ],
+          "run": {
+            "conditions": {
+              "own": true
+            }
+          }
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "contrast",
+        "type": "evidence",
+        "claim": "c.subjective",
+        "needs": [
+          "n5"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.q3",
+            "r.fault"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "diagnose",
+          "observed": {
+            "kind": "hands-dirty",
+            "at": "r.fault"
+          },
+          "options": [
+            "f.reverse",
+            "f.should",
+            "f.cause"
+          ],
+          "choices": [
+            "f.reverse",
+            "f.should",
+            "f.cause"
+          ]
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.s8",
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.fault"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "predict",
+          "fault": "f.presume",
+          "options": [
+            {
+              "id": "o.unmet",
+              "kind": "unmet"
+            },
+            {
+              "id": "o.mis",
+              "kind": "hands-dirty"
+            },
+            {
+              "id": "o.none",
+              "kind": "none"
+            }
+          ],
+          "choices": [
+            "o.unmet",
+            "o.mis",
+            "o.none"
+          ]
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "part",
+        "type": "condition",
+        "claim": "c.s5",
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.q4",
+            "r.ng4"
+          ],
+          "run": {
+            "conditions": {
+              "consent": true
+            }
+          }
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.link",
+        "needs": [
+          "n8"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.excuse"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "predict",
+          "fault": "f.cause",
+          "options": [
+            {
+              "id": "o.none",
+              "kind": "none"
+            },
+            {
+              "id": "o.mis",
+              "kind": "hands-dirty"
+            },
+            {
+              "id": "o.unmet",
+              "kind": "unmet"
+            }
+          ],
+          "choices": [
+            "o.none",
+            "o.mis",
+            "o.unmet"
+          ]
+        }
+      },
+      {
+        "id": "n10",
+        "question": "q1",
+        "kind": "rebuild",
+        "type": "mechanism",
+        "claim": "c.iff",
+        "needs": [
+          "n9"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.damage",
+            "r.fault",
+            "r.excuse",
+            "r.allsure",
+            "r.guilty",
+            "r.end"
+          ]
+        },
+        "act": {
+          "type": "rebuild",
+          "form": "order",
+          "procedure": "route",
+          "items": [
+            "e.damage",
+            "e.fault",
+            "e.excuse"
+          ]
+        }
+      },
+      {
+        "id": "n11",
+        "question": "q1",
+        "kind": "transfer",
+        "type": "outcome",
+        "claim": "c.gate",
+        "needs": [
+          "n10"
+        ],
+        "shows": {
+          "procedure": "route",
+          "steps": [
+            "r.damage",
+            "r.q2"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "next",
+          "procedure": "route",
+          "after": "r.damage",
+          "conditions": {
+            "own": true
+          },
+          "options": [
+            "r.fault",
+            "r.ng2",
+            "r.ng4"
+          ],
+          "choices": [
+            "r.fault",
+            "r.ng2",
+            "r.ng4"
+          ]
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "Route to verdict: criminal damage",
+      "q1.label": "What must the jury be sure of, and where does D's belief enter?",
+      "q1.hook": "Does D's belief matter?",
+      "q1.hookBody": "Constructed facts, not legal advice; England and Wales. D breaks a neighbour's fence panel: 'I thought they'd be fine with it.' Does that belief matter to guilt?",
+      "n1.title": "Does the belief matter?",
+      "n1.body": "Not legal advice. Damage and D's fault are proved. D says: 'I thought my neighbour would be fine with it.' If the jury find it honest, where next?",
+      "n2.title": "Sure, or not guilty",
+      "n2.body": "The jury convict only if sure of guilt. If they are not sure, the verdict must be not guilty.",
+      "n3.title": "The standard of proof",
+      "n3.body": "Suppose the judge never tells the jury they must be sure of guilt before convicting. What does the run find?",
+      "n4.title": "Two things to prove",
+      "n4.body": "The prosecution must prove D damaged the property and, when D did so, intended it or saw the risk and unreasonably took it.",
+      "n5.title": "A belief that denies fault",
+      "n5.body": "If D may have thought the property D's own, D did not intend or risk damaging another's: not guilty. Not a defence.",
+      "n6.title": "Which slip was it?",
+      "n6.body": "A run found a misdirection at the fault step. Which slip produced it?",
+      "n7.title": "Intent taken for granted",
+      "n7.body": "Suppose the judge tells the jury: damage was the natural result of what D did, so they must find D intended it. What does the run find?",
+      "n8.title": "Belief the owner would consent",
+      "n8.body": "Lawful excuse, s.5(2)(a): D believed the owner would have consented, had they known the circumstances.",
+      "n9.title": "A cause as excuse?",
+      "n9.body": "Protesters say their cause justified the damage, and the judge lets the jury weigh the cause as a lawful excuse. What does the run find?",
+      "n10.title": "Guilty only through every gate",
+      "n10.body": "Guilty only if the jury are sure of each finding. Put the three findings in the order this route asks them.",
+      "n11.title": "The tenant's shelving",
+      "n11.body": "Constructed: D, a tenant, rips out shelving D fitted, sure it is D's own; it is the landlord's. After the damage step, where does the route go?",
+      "word.yes": "yes",
+      "word.no": "no",
+      "issue.hands-dirty": "a wrong direction given",
+      "issue.wrong-place": "wrong stage",
+      "issue.unmet": "a step left out",
+      "issue.end-unclean": "route left open",
+      "issue.none": "nothing goes wrong",
+      "act.check": "Check",
+      "act.show": "Show me",
+      "act.right": "Right: that is what the run computes.",
+      "act.wrong": "Not that one. Follow the route on the flow again."
+    },
+    "ru": {
+      "title": "Путь к вердикту: повреждение имущества",
+      "q1.label": "В чём присяжные должны быть уверены и где вступает убеждение D?",
+      "q1.hook": "Важно ли убеждение D?",
+      "q1.hookBody": "Факты условные, это не юридическая консультация; Англия и Уэльс. D ломает секцию соседского забора: «Я думал, сосед не будет против». Важно ли это убеждение для виновности?",
+      "n1.title": "Важно ли убеждение?",
+      "n1.body": "Не юридическая консультация. Повреждение и вина D доказаны. D говорит: «Я думал, сосед не будет против». Если присяжные сочтут это искренним, куда дальше?",
+      "n2.title": "Уверены — или не виновен",
+      "n2.body": "Присяжные осуждают, только если уверены в вине. Если не уверены, вердикт — «не виновен».",
+      "n3.title": "Стандарт доказывания",
+      "n3.body": "Допустим, судья не говорит присяжным, что для обвинительного вердикта они должны быть уверены в виновности. Что покажет проверка?",
+      "n4.title": "Что нужно доказать",
+      "n4.body": "Обвинение должно доказать, что D повредил имущество и в тот момент либо хотел этого, либо сознавал риск и неразумно пошёл на него.",
+      "n5.title": "Убеждение, исключающее вину",
+      "n5.body": "Если D мог считать вещь своей, он не хотел повредить чужое и не был в этом опрометчив: не виновен. Это не защита.",
+      "n6.title": "Какая это ошибка?",
+      "n6.body": "Проверка нашла ошибку в напутствии на шаге о вине. Какая ошибка к этому привела?",
+      "n7.title": "Умысел принят на веру",
+      "n7.body": "Допустим, судья говорит присяжным: раз повреждение было естественным следствием действий D, они обязаны признать умысел. Что покажет проверка?",
+      "n8.title": "Вера в согласие владельца",
+      "n8.body": "Законное основание, ст. 5(2)(a): D верил, что владелец согласился бы, знай он обстоятельства.",
+      "n9.title": "Дело как оправдание?",
+      "n9.body": "Протестующие говорят, что их дело оправдывало ущерб, и судья позволяет присяжным учесть это дело как законное основание. Что покажет проверка?",
+      "n10.title": "Вердикт только через все вопросы",
+      "n10.body": "«Виновен» — только если присяжные уверены в каждом выводе. Расставьте три вывода в том порядке, в каком их задаёт этот путь.",
+      "n11.title": "Полки арендатора",
+      "n11.body": "Условно: D, арендатор, выламывает полки, которые сам поставил, уверенный, что они его; но они принадлежат хозяину. Куда пойдёт путь после шага о повреждении?",
+      "word.yes": "да",
+      "word.no": "нет",
+      "issue.hands-dirty": "дано неверное напутствие",
+      "issue.wrong-place": "не та стадия",
+      "issue.unmet": "пропущен шаг",
+      "issue.end-unclean": "путь не завершён",
+      "issue.none": "ничего не случится",
+      "act.check": "Проверить",
+      "act.show": "Показать",
+      "act.right": "Верно: так показывает проверка.",
+      "act.wrong": "Не то. Пройдите путь по схеме ещё раз."
+    }
+  }
+}

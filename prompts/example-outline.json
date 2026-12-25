@@ -1,0 +1,23 @@
+{
+  "format": "mu-outline/1",
+  "chapters": [
+    {
+      "id": "c1", "title": "Heat and Work", "titleFrom": "outline", "from": 0, "to": 16, "locs": [1, 2], "confidence": 1,
+      "units": [
+        { "id": "c1.u1", "title": "Heat Engines", "titleFrom": "outline", "from": 0, "to": 7, "locs": [1, 1], "words": 231, "keyphrases": ["heat engine", "rejected heat", "work", "working fluid", "percent"], "confidence": 0.99 },
+        { "id": "c1.u2", "title": "The Carnot Cycle", "titleFrom": "outline", "from": 7, "to": 11, "locs": [1, 1], "words": 173, "keyphrases": ["carnot", "temperature", "reservoir", "heat", "steps the gas"], "confidence": 0.99 },
+        { "id": "c1.u3", "title": "Entropy", "titleFrom": "outline", "from": 11, "to": 16, "locs": [2, 2], "words": 209, "keyphrases": ["entropy", "block", "temperature", "reversible", "divided"], "confidence": 0.99 }
+      ]
+    },
+    {
+      "id": "c2", "title": "Energy in the Living Cell", "titleFrom": "outline", "from": 16, "to": 31, "locs": [2, 3], "confidence": 1,
+      "units": [
+        { "id": "c2.u1", "title": "Capturing Light", "titleFrom": "outline", "from": 16, "to": 21, "locs": [2, 2], "words": 159, "keyphrases": ["electron", "chlorophyll molecule", "photosystem", "thylakoid", "carriers"], "confidence": 0.99 },
+        { "id": "c2.u2", "title": "Building Sugar", "titleFrom": "outline", "from": 21, "to": 26, "locs": [2, 3], "words": 204, "keyphrases": ["carbon dioxide", "molecule of carbon", "three-carbon molecules", "sugar", "atp and nadph"], "confidence": 0.99 },
+        { "id": "c2.u3", "title": "Burning Sugar", "titleFrom": "outline", "from": 26, "to": 31, "locs": [3, 3], "words": 199, "keyphrases": ["atp", "glucose", "electrons", "mitochondria", "oxygen"], "confidence": 0.99 }
+      ]
+    }
+  ],
+  "stats": { "atoms": 22, "medianUnitWords": 201.5 },
+  "signals": ["outline", "typography", "lexical"]
+}

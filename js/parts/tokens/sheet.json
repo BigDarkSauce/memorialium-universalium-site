@@ -1,0 +1,12 @@
+{
+  "id": "tokens",
+  "fidelity": "F0",
+  "note": "Every token is a glyph. None is drawn at its true size or shape; the true size is given so the mark on screen can say so.",
+  "kinds": {
+    "proton": { "drawn": "ball, 0.30 nm across", "trueSize": "about 1.7e-6 nm across (charge radius 0.84 fm); in water it travels as hydronium, about 0.3 nm", "enlarged": "about 180,000 times as a bare proton", "source": "from memory, not fetched: CODATA proton charge radius 0.84 fm", "verified": false },
+    "electron": { "drawn": "ball, 0.22 nm across", "trueSize": "no known size; inside a protein it is a charge on a cofactor, not a ball", "enlarged": "not to any scale", "source": null, "verified": false },
+    "photon": { "drawn": "wave packet, 1.8 nm long", "trueSize": "red light absorbed by photosystem II has a wavelength of about 680 nm", "enlarged": "drawn about 380 times shorter than its wavelength", "source": "from memory, not fetched: P680 absorbs near 680 nm", "verified": false },
+    "atp": { "drawn": "one large and three small balls, about 1 nm long", "trueSize": "about 1.4 nm long", "enlarged": "roughly true length, shape schematic", "source": "from memory, not fetched", "verified": false },
+    "plastoquinone": { "drawn": "ball with a short tail, about 1 nm long", "trueSize": "ring about 0.6 nm with a tail of nine isoprene units, about 4 to 5 nm long", "enlarged": "tail drawn about five times too short", "source": "from memory, not fetched", "verified": false }
+  }
+}

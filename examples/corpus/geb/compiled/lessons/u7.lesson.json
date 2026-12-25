@@ -1,0 +1,211 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u7",
+ "authored": "hand",
+ "languages": ["en", "ru"],
+ "source": {
+  "name": "Wikipedia: Self-reference; Wikipedia: Strange loop; Wikipedia: Quine (computing); Wikipedia: Liar paradox; Wikipedia: Epimenides paradox; Wikipedia: Penrose triangle; Wikipedia: Impossible object",
+  "hash": "0c687dc91d3a1a7e",
+  "unit": "Gödel, Escher, Bach course, lesson 7: self-reference and strange loops. Pages: 1 Self-reference (revision 1389350534), 2 Strange loop (revision 1392635687), 3 Quine (computing) (revision 1391483081), 4 Liar paradox (revision 1384217234), 5 Epimenides paradox (revision 1389936993), 6 Penrose triangle (revision 1359934919), 7 Impossible object (revision 1378915512)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Strange_loop&oldid=1392635687",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u7.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Self-reference\", \"Strange loop\", \"Quine (computing)\", \"Liar paradox\", \"Epimenides paradox\", \"Penrose triangle\" and \"Impossible object\" (revisions named in the source), CC BY-SA 4.0. The dialogues, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Self-reference», «Strange loop», «Quine (computing)», «Liar paradox», «Epimenides paradox», «Penrose triangle» и «Impossible object» (правки названы в источнике), лицензия CC BY-SA 4.0. Диалоги, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": { "id": "C1" },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "I want a sentence that talks about itself without ever saying “this sentence”.", "ru": "Хочу фразу, которая говорит о себе, ни разу не сказав «эта фраза»." } },
+     { "who": "ground", "say": { "en": "Then give it a description, and let the description point back.", "ru": "Тогда дай ей описание, и пусть описание укажет назад." } },
+     { "who": "figure", "say": { "en": "A phrase that waits for its own quotation to stand in front of it?", "ru": "Фраза, которая ждёт, что перед ней встанет её же цитата?" } },
+     { "who": "ground", "say": { "en": "Give it one, and see whom it ends up talking about.", "ru": "Дай ей цитату и посмотри, о ком она в итоге заговорит." } }
+    ]
+   },
+   {
+    "id": "cardtalk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "ground", "say": { "en": "I am holding a card. On it: the sentence on this card is false.", "ru": "У меня карточка. На ней: фраза на этой карточке ложна." } },
+     { "who": "figure", "say": { "en": "If it is true, it is false. If it is false, it is true…", "ru": "Если она истинна, она ложна. Если ложна — истинна…" } },
+     { "who": "ground", "say": { "en": "Try both labels, then, and write down which one sticks.", "ru": "Тогда примерь обе метки и запиши, какая держится." } },
+     { "who": "figure", "say": { "en": "Neither sticks. The card refuses every label I own.", "ru": "Ни одна не держится. Карточка отвергает все мои метки." } }
+    ]
+   },
+   {
+    "id": "walk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "I walked along three bars, turning a right angle each time, and came back to the start.", "ru": "Я прошла по трём брусьям, каждый раз поворачивая под прямым углом, и вернулась к началу." } },
+     { "who": "ground", "say": { "en": "Yet every step took you further from where you began.", "ru": "Но каждый шаг уводил тебя всё дальше от начала." } },
+     { "who": "figure", "say": { "en": "And yet here I am. On paper, at least.", "ru": "И всё же я здесь. По крайней мере на бумаге." } },
+     { "who": "ground", "say": { "en": "Turn the page a little and look for the seam.", "ru": "Поверни лист чуть-чуть и поищи шов." } }
+    ]
+   },
+   { "id": "build", "kind": "quine", "label": { "en": "A sentence built to describe itself", "ru": "Фраза, построенная, чтобы описать себя" }, "said": { "en": "yields falsehood", "ru": "даёт ложь" } },
+   { "id": "liar", "kind": "quine", "label": { "en": "The liar, every assignment", "ru": "Лжец, все варианты" },
+     "sentences": [{ "id": "A", "of": "A", "value": false, "say": { "en": "Sentence A is false.", "ru": "Фраза А ложна." } }] },
+   { "id": "cards", "kind": "quine", "label": { "en": "Two cards that speak of each other", "ru": "Две карточки говорят друг о друге" },
+     "sentences": [
+      { "id": "A", "of": "B", "value": true, "say": { "en": "Sentence B is true.", "ru": "Фраза Б истинна." } },
+      { "id": "B", "of": "A", "value": false, "say": { "en": "Sentence A is false.", "ru": "Фраза А ложна." } }] },
+   { "id": "tri", "kind": "tribar", "label": { "en": "Closed on paper, open in space", "ru": "Замкнут на бумаге, разомкнут в пространстве" }, "n": 6 }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   { "id": "c.self", "type": "claim", "name": "self-reference: a sentence or formula refers to itself", "provenance": "SOURCE", "quote": "In natural or formal languages, self-reference occurs when a sentence, idea, or formula refers to itself.", "anchor": { "page": 1 } },
+   { "id": "c.indirect", "type": "claim", "name": "indirect self-reference", "provenance": "SOURCE", "quote": "Indirect self-reference describes an object referring to itself indirectly.", "anchor": { "page": 1 } },
+   { "id": "c.quine", "type": "claim", "name": "Quine's paradox-producing expression", "provenance": "SOURCE", "quote": "\"Yields falsehood when preceded by its quotation\" yields falsehood when preceded by its quotation.", "anchor": { "page": 3 } },
+   { "id": "c.liar", "type": "claim", "name": "some sentences cannot consistently be given a truth value", "provenance": "SOURCE", "quote": "Sentences can be constructed that cannot consistently be assigned a truth value even though they are completely in accord with grammar and semantic rules.", "anchor": { "page": 4 } },
+   { "id": "c.postcard", "type": "claim", "name": "the postcard paradox: two sentences that refer to each other", "provenance": "SOURCE", "quote": "An example of this is the postcard paradox, in which a sentence refers to another sentence which in turn references the original one.", "anchor": { "page": 1 } },
+   { "id": "c.loop", "type": "claim", "name": "a strange loop returns to its start through levels", "provenance": "SOURCE", "quote": "A strange loop is a cyclic structure that goes through several levels in a hierarchical system. It arises when, by moving only upwards or downwards through the system, one finds oneself back where one started.", "anchor": { "page": 2 } },
+   { "id": "c.beams", "type": "claim", "name": "the tribar: three straight beams meeting at right angles", "provenance": "SOURCE", "quote": "The tribar/triangle appears to be a solid object, made of three straight beams of square cross-section that meet pairwise at right angles at the vertices of the triangle they form.", "anchor": { "page": 6 } },
+   { "id": "c.cannot", "type": "claim", "name": "no three-dimensional object has these properties", "provenance": "SOURCE", "quote": "This combination of properties cannot be realized by any three-dimensional object in ordinary Euclidean space.", "anchor": { "page": 6 } },
+   { "id": "c.impossible", "type": "claim", "name": "an impossible object is read as 3D but cannot exist as a solid", "provenance": "SOURCE", "quote": "An impossible object (also known as an impossible figure or an undecidable figure) is a type of optical illusion that consists of a two-dimensional figure which is instantly and naturally understood as representing a projection of a three-dimensional object but cannot exist as a solid object.", "anchor": { "page": 7 } }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [{ "id": "q1", "answerNode": "n6" }, { "id": "q2", "answerNode": "m4" }, { "id": "q3", "answerNode": "t5" }],
+  "nodes": [
+   { "id": "n1", "question": "q1", "kind": "pose", "type": "concept", "claim": "c.self", "needs": [], "shows": { "plate": "talk" } },
+   { "id": "n2", "question": "q1", "kind": "transform", "type": "mechanism", "claim": "c.indirect", "needs": ["n1"], "shows": { "plate": "build", "step": 1 } },
+   { "id": "n3", "question": "q1", "kind": "run", "type": "mechanism", "claim": "c.quine", "needs": ["n2"], "shows": { "plate": "build", "step": 4 } },
+   { "id": "n4", "question": "q1", "kind": "rebuild", "type": "mechanism", "claim": "c.quine", "needs": ["n3"], "shows": { "plate": "build" },
+     "act": { "type": "rebuild", "form": "order", "plate": "build", "ask": { "what": "build" }, "items": ["s1", "s2", "s3", "s4"],
+       "values": {
+        "s1": "yields falsehood",
+        "s2": "yields falsehood when preceded by its quotation",
+        "s3": "\"yields falsehood when preceded by its quotation\"",
+        "s4": "\"yields falsehood when preceded by its quotation\" yields falsehood when preceded by its quotation" },
+       "labels": {
+        "s1": { "en": "yields falsehood", "ru": "даёт ложь" },
+        "s2": { "en": "yields falsehood when preceded by its quotation", "ru": "даёт ложь, если перед ним поставить его же в кавычках" },
+        "s3": { "en": "\"yields falsehood when preceded by its quotation\"", "ru": "«даёт ложь, если перед ним поставить его же в кавычках»" },
+        "s4": { "en": "\"yields falsehood when preceded by its quotation\" yields falsehood when preceded by its quotation", "ru": "«даёт ложь, если перед ним поставить его же в кавычках» даёт ложь, если перед ним поставить его же в кавычках" } } } },
+   { "id": "n5", "question": "q1", "kind": "transfer", "type": "condition", "claim": "c.indirect", "needs": ["n4"], "shows": { "plate": "build" },
+     "act": { "type": "transfer", "form": "pick", "plate": "build", "ask": { "what": "self" }, "options": ["o1", "o2", "o3", "o4"], "choices": ["o1", "o2", "o3", "o4"],
+       "values": {
+        "o1": "\"is a sentence\" is a sentence",
+        "o2": "\"yields truth when preceded by its quotation\" yields falsehood when preceded by its quotation",
+        "o3": "\"has five words when preceded by its quotation\" has five words when preceded by its quotation",
+        "o4": "\"yields falsehood\" yields falsehood when preceded by its quotation" },
+       "labels": {
+        "o1": { "en": "\"is a sentence\" is a sentence", "ru": "«есть фраза» есть фраза" },
+        "o2": { "en": "\"yields truth when preceded by its quotation\" yields falsehood when preceded by its quotation", "ru": "«даёт истину, если перед ним поставить его же в кавычках» даёт ложь, если перед ним поставить его же в кавычках" },
+        "o3": { "en": "\"has five words when preceded by its quotation\" has five words when preceded by its quotation", "ru": "«пять слов, если перед ним поставить его же в кавычках» пять слов, если перед ним поставить его же в кавычках" },
+        "o4": { "en": "\"yields falsehood\" yields falsehood when preceded by its quotation", "ru": "«даёт ложь» даёт ложь, если перед ним поставить его же в кавычках" } } } },
+   { "id": "n6", "question": "q1", "kind": "reveal", "type": "outcome", "claim": "c.self", "also": ["c.indirect"], "needs": ["n5"], "shows": { "plate": "build", "step": 4 } },
+   { "id": "m1", "question": "q2", "kind": "pose", "type": "concept", "claim": "c.liar", "needs": [], "shows": { "plate": "cardtalk" } },
+   { "id": "m2", "question": "q2", "kind": "whole", "type": "mechanism", "claim": "c.liar", "needs": ["m1"], "shows": { "plate": "liar" } },
+   { "id": "m3", "question": "q2", "kind": "derive", "type": "mechanism", "claim": "c.postcard", "needs": ["m2"], "shows": { "plate": "cards" },
+     "act": { "type": "derive", "form": "value", "plate": "cards", "ask": { "what": "consistent" } } },
+   { "id": "m4", "question": "q2", "kind": "reveal", "type": "outcome", "claim": "c.postcard", "also": ["c.liar"], "needs": ["m3"], "shows": { "plate": "cards" } },
+   { "id": "t1", "question": "q3", "kind": "pose", "type": "concept", "claim": "c.loop", "needs": [], "shows": { "plate": "walk" } },
+   { "id": "t2", "question": "q3", "kind": "whole", "type": "evidence", "claim": "c.beams", "needs": ["t1"], "shows": { "plate": "tri", "step": 0 } },
+   { "id": "t3", "question": "q3", "kind": "transform", "type": "condition", "claim": "c.cannot", "also": ["c.impossible"], "needs": ["t2"], "shows": { "plate": "tri", "step": 1 } },
+   { "id": "t4", "question": "q3", "kind": "derive", "type": "mechanism", "claim": "c.cannot", "needs": ["t3"], "shows": { "plate": "tri" },
+     "act": { "type": "derive", "form": "value", "plate": "tri", "ask": { "what": "gap" }, "digits": 2 } },
+   { "id": "t5", "question": "q3", "kind": "recap", "type": "principle", "claim": "c.loop", "also": ["c.impossible"], "needs": ["t4"], "shows": { "plate": "tri" } }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Self-reference and strange loops",
+   "q1.label": "A sentence about itself",
+   "q1.hook": "Can a sentence describe itself?",
+   "q1.hookBody": "Not by saying “this sentence”, but indirectly: a phrase that speaks of whatever follows its own quotation, and then is given that quotation.",
+   "q2.label": "Neither true nor false",
+   "q2.hook": "True, or false?",
+   "q2.hookBody": "A sentence that calls itself false refuses both truth values. Try every assignment of true and false and see which ones hold.",
+   "q3.label": "A loop of levels",
+   "q3.hook": "Where does the loop close?",
+   "q3.hookBody": "Climb level after level and find yourself back where you began. The impossible tribar is a picture of that: it closes only on paper.",
+   "n1.title": "Sentences about themselves",
+   "n1.body": "Self-reference: a sentence, idea or formula that refers to itself. Figure wants one that does it without pointing at itself directly.",
+   "n2.title": "Turned onto its quotation",
+   "n2.body": "Start from what is said, then add: when preceded by its quotation. The phrase now speaks of whatever has its quotation in front.",
+   "n3.title": "Quine's sentence",
+   "n3.body": "Quote the phrase and put the quotation first. The sentence speaks of the phrase preceded by its quotation, and that is the sentence itself.",
+   "n4.title": "Build it again",
+   "n4.body": "Four stages of the construction, shuffled. Put them back in the order in which each is made from the one before.",
+   "n5.title": "Which one speaks of itself?",
+   "n5.body": "A sentence describes itself when the words after the quotation repeat the quoted phrase, and speak of being preceded by its quotation.",
+   "n6.title": "Indirect self-reference",
+   "n6.body": "No sentence pointed at itself, yet one ends up describing itself exactly: self-reference through a description, not a pointer.",
+   "m1.title": "A card that lies",
+   "m1.body": "Some sentences cannot consistently be given a truth value, though their grammar is perfectly fine. Ground's card is one of them.",
+   "m2.title": "Try both labels",
+   "m2.body": "Sentence A says that A is false. Assume it true: then it says false. Assume it false: then it says true. Neither row holds.",
+   "m3.title": "Two cards, four rows",
+   "m3.body": "A says B is true; B says A is false. Check all four rows: in how many does every sentence say what it is?",
+   "m3.ask": "Rows that hold",
+   "m4.title": "A loop through two sentences",
+   "m4.body": "In the postcard paradox each sentence speaks of the other, and the loop of reference still leaves no consistent truth value.",
+   "t1.title": "Back where you began",
+   "t1.body": "A strange loop climbs through the levels of a hierarchy, only ever upwards, and still finds itself back where it started.",
+   "t2.title": "Three straight bars",
+   "t2.body": "Three straight bars of square section meeting at right angles, 16 cubes in all, drawn in isometric view: the end lands on the start.",
+   "t3.title": "Turn it a little",
+   "t3.body": "The same cubes, seen from another angle. On paper the ends met; in space they never did. No solid object has all these properties.",
+   "t4.title": "Measure the gap",
+   "t4.body": "In space the far end sits 5 edges from the start along each of the three axes. How far apart are the ends in a straight line?",
+   "t4.ask": "The gap, in cube edges",
+   "t5.title": "A strange loop",
+   "t5.body": "Every step leads away from the start, yet the path comes back: a loop that closes on one level and stays open on another."
+  },
+  "ru": {
+   "title": "Самоссылка и странные петли",
+   "q1.label": "Фраза о себе",
+   "q1.hook": "Может ли фраза описать себя?",
+   "q1.hookBody": "Не словами «эта фраза», а косвенно: фраза говорит о том, что стоит после её цитаты, а потом получает эту цитату.",
+   "q2.label": "Ни истина, ни ложь",
+   "q2.hook": "Истинна или ложна?",
+   "q2.hookBody": "Фраза, которая называет себя ложной, отвергает оба значения. Перепробуйте все наборы истины и лжи и посмотрите, какие держатся.",
+   "q3.label": "Петля уровней",
+   "q3.hook": "Где замыкается петля?",
+   "q3.hookBody": "Поднимайтесь с уровня на уровень и окажитесь там, откуда начали. Невозможный трибар — картина этого: он замкнут только на бумаге.",
+   "n1.title": "Фразы, говорящие о себе",
+   "n1.body": "Самоссылка — когда фраза, идея или формула ссылается на себя. Фигура хочет фразу, которая делает это, не указывая на себя прямо.",
+   "n2.title": "Обращено на свою цитату",
+   "n2.body": "Начните с того, что сказано, и добавьте: если перед ним поставить его же в кавычках. Теперь фраза говорит о том, перед чем стоит её цитата.",
+   "n3.title": "Фраза Куайна",
+   "n3.body": "Возьмите фразу в кавычки и поставьте цитату первой. Предложение говорит о фразе, перед которой стоит её цитата, а это и есть оно само.",
+   "n4.title": "Соберите заново",
+   "n4.body": "Четыре этапа построения, вперемешку. Расставьте их так, чтобы каждый получался из предыдущего.",
+   "n5.title": "Какая говорит о себе?",
+   "n5.body": "Фраза описывает себя, когда слова после цитаты повторяют процитированное и говорят о том, что перед ними стоит их цитата.",
+   "n6.title": "Косвенная самоссылка",
+   "n6.body": "Ни одна фраза не указывала на себя, а одна в итоге точно описывает себя: самоссылка через описание, а не через указку.",
+   "m1.title": "Карточка, которая лжёт",
+   "m1.body": "Некоторым фразам нельзя непротиворечиво приписать истинность, хотя грамматика у них в порядке. Карточка Фона — одна из них.",
+   "m2.title": "Примерьте обе метки",
+   "m2.body": "Фраза А говорит, что А ложна. Пусть истинна: тогда она утверждает ложь. Пусть ложна: тогда утверждает истину. Ни одна строка не держится.",
+   "m3.title": "Две карточки, четыре строки",
+   "m3.body": "А говорит, что Б истинна; Б говорит, что А ложна. Проверьте все четыре строки: в скольких каждая фраза утверждает то, что она есть?",
+   "m3.ask": "Строк, которые держатся",
+   "m4.title": "Петля через две фразы",
+   "m4.body": "В парадоксе открытки каждая фраза говорит о другой, и петля ссылок снова не оставляет непротиворечивой истинности.",
+   "t1.title": "Там же, где начали",
+   "t1.body": "Странная петля проходит уровни иерархии, двигаясь только вверх, и всё же возвращается туда, откуда начала.",
+   "t2.title": "Три прямых бруса",
+   "t2.body": "Три прямых бруса квадратного сечения под прямыми углами, всего 16 кубов, в изометрии: конец ложится на начало.",
+   "t3.title": "Поверните чуть-чуть",
+   "t3.body": "Те же кубы под другим углом. На бумаге концы сходились, в пространстве — никогда. Ни одно твёрдое тело не обладает всеми этими свойствами.",
+   "t4.title": "Измерьте разрыв",
+   "t4.body": "В пространстве дальний конец отстоит от начала на 5 рёбер вдоль каждой из трёх осей. Как далеко концы друг от друга по прямой?",
+   "t4.ask": "Разрыв, в рёбрах куба",
+   "t5.title": "Странная петля",
+   "t5.body": "Каждый шаг уводит от начала, а путь возвращается: петля замкнута на одном уровне и разомкнута на другом."
+  }
+ }
+}

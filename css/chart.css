@@ -1,0 +1,121 @@
+/*
+ * The capstone page (s4.html, plan 3.13). The plate takes the whole width of the stage, because a
+ * statechart reads across its regions; the panels sit in a band under it. Colours, sizes and durations
+ * come only from css/tokens.css. Shell rules hold: the page never scrolls, only [data-scroller] may.
+ */
+
+.capstone { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "top" "stage" "rail" "strip"; }
+
+.cap-stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: var(--mu-ui-s2) var(--mu-ui-s4) 0; }
+/* The figure's box: it fills the stage, or, when the figure is fitted by width and is taller, it scrolls. */
+.cap-view { min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.cap-host { position: relative; min-width: 0; height: 100%; }
+.cap-stage > .cap-down { margin-block: var(--mu-ui-s1); }
+/* Rows by name, so a hidden row of part tabs does not move the figure into the row sized to content. */
+.cap-parts { grid-row: 1; }
+.cap-view { grid-row: 2; }
+.cap-stage > .cap-down { grid-row: 3; }
+.mu-fig__alt { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.cap-parts { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--mu-ui-s2); padding-block-end: var(--mu-ui-s2); }
+.cap-part { font-size: var(--mu-ui-small); font-weight: 600; text-align: center; min-width: 0; }
+.cap-parts .tool:disabled { color: var(--mu-ink-3); border-style: dashed; cursor: default; }
+
+/* The plate's marks are pressable: a state or a step says what it is. */
+.cap-host .mu-fig [data-fig-id^="state-"], .cap-host .mu-fig [data-fig-id^="step-"] { cursor: pointer; }
+
+.cap-rail {
+  grid-area: rail;
+  width: auto; padding: var(--mu-ui-s3) var(--mu-ui-s4);
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--mu-ui-s4);
+  height: clamp(190px, 31vh, 300px);
+  border-inline-start: 0; border-top: 1px solid var(--mu-rule);
+}
+.cap-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--mu-ui-s2); min-width: 0; min-height: 0; }
+/* The same "More below" control as every page (css/shell.css [data-down]): full width, a finger's height. */
+.cap-down { justify-self: stretch; }
+/* Rows by name: a heading hidden on a narrow page must not move the box into the row sized to content. */
+.cap-panel > h2 { grid-row: 1; }
+.cap-panel > .cap-scroll { grid-row: 2; }
+.cap-panel > .cap-down { grid-row: 3; }
+.capstone a.go, .capstone a.tool { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+.capstone a.go { color: var(--mu-paper-lit); }
+.cap-panel h2 { font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink-2); }
+.cap-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; min-height: 0; display: grid; gap: var(--mu-ui-s2); align-content: start; padding: var(--mu-ui-s1); }
+
+.cap-events { display: flex; flex-wrap: wrap; gap: var(--mu-ui-s2); }
+/* The one pop-out of the plate: the lesson's own stage, where the store inside is seen filling. */
+.capstone a.cap-pop { justify-self: start; gap: var(--mu-ui-s2); padding-block: var(--mu-ui-s1); min-height: var(--mu-ui-tap); }
+.cap-pop img { inline-size: 72px; block-size: 54px; object-fit: cover; border-radius: var(--mu-ui-radius-sm); border: 1px solid var(--mu-rule); background: var(--mu-paper-lit); }
+.cap-trace { margin: 0; padding-inline-start: var(--mu-ui-s5); display: grid; gap: var(--mu-ui-s1); font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+.cap-trace li[aria-current="step"] { color: var(--mu-ink); font-weight: 600; }
+.cap-empty { font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+
+.cap-props { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--mu-ui-s1); font-size: var(--mu-ui-small); }
+.cap-prop { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--mu-ui-s2); align-items: baseline; color: var(--mu-ink-2); }
+.cap-prop__verdict { font-weight: 600; color: var(--mu-ink); border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-sm); padding: 0 var(--mu-ui-s1); font-size: var(--mu-ui-label); }
+.cap-prop[data-ok="false"] .cap-prop__verdict { color: var(--mu-accent-ink); border-color: var(--mu-accent-ink); border-width: 2px; }
+.cap-prop__path { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--mu-ui-s1); color: var(--mu-ink); }
+.cap-summary { font-size: var(--mu-ui-small); font-weight: 600; }
+.cap-raw summary { cursor: pointer; font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+.cap-raw pre { margin: var(--mu-ui-s2) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+
+.cap-notes { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--mu-ui-s3); font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+.cap-note { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--mu-ui-s2); }
+.cap-note__n { inline-size: 22px; block-size: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: var(--mu-ui-label); color: var(--mu-accent-ink); background: var(--mu-paper-lit); border: 1px solid var(--mu-accent-ink); }
+.cap-note p { grid-column: 2; }
+.cap-note b { color: var(--mu-ink); font-weight: 600; }
+.cap-note q { font-style: italic; }
+
+.cap-now { font-size: var(--mu-ui-small); color: var(--mu-ink-2); min-width: 0; }
+
+.cap-sizes { display: flex; gap: var(--mu-ui-s2); flex-wrap: wrap; }
+.cap-work { font-size: var(--mu-ui-body); color: var(--mu-ink); font-variant-numeric: tabular-nums; }
+.cap-why { font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+
+/* The derivation tree reads downwards, so on a wide page its panels stand beside it, not under it: the tree
+   gets the stage's whole height and is shown whole (js/chart/tree-fit.js). */
+.capstone[data-mode="tree"] .cap-host { margin-inline: auto; }
+@media (min-width: 1101px) {
+  .capstone[data-mode="tree"] { grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 440px); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top top" "stage rail" "strip strip"; }
+  .capstone[data-mode="tree"] .cap-rail { height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.1fr); border-top: 0; border-inline-start: 1px solid var(--mu-rule); }
+}
+
+/* Small desktop and tablet, the statechart: the panels stand beside the plate so a part of it gets the
+   stage's whole height and shows whole at 12 px (viewsFor in js/figure/chart/model.js). */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .capstone[data-mode="chart"] { grid-template-columns: minmax(0, 1fr) clamp(280px, 34vw, 340px); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top top" "stage rail" "strip strip"; }
+  .capstone[data-mode="chart"] .cap-rail { height: auto; min-height: 0; border-top: 0; border-inline-start: 1px solid var(--mu-rule); }
+}
+
+/* Tabs over the panels: only where the band shows one panel at a time (below 1100px). */
+.cap-tabs { display: none; gap: var(--mu-ui-s2); flex-wrap: wrap; }
+
+/* Small desktop and tablet: one panel at a time, picked by a tab; the panel's box scrolls. */
+@media (max-width: 1100px) {
+  .cap-rail { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: clamp(170px, 30vh, 240px); padding: var(--mu-ui-s2) var(--mu-ui-s3); gap: var(--mu-ui-s2); }
+  .cap-tabs { display: flex; }
+  .cap-panel:not([data-on]) { display: none; }
+  .cap-rail > .cap-panel { grid-row: 2; }
+  .cap-panel > h2 { display: none; }
+  .cap-down, .capstone .tool--small { min-height: var(--mu-ui-tap); }
+}
+
+/* While a checked path replays, every other control waits (js/chart/plate-view.js hold). */
+.capstone [data-held] { opacity: 0.55; pointer-events: none; }
+.cap-conds { margin: var(--mu-ui-s2) 0 0; padding-inline-start: var(--mu-ui-s4); display: grid; gap: var(--mu-ui-s1); font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+.cap-exports { display: flex; flex-wrap: wrap; gap: var(--mu-ui-s2); }
+
+/* Phone (fix round 2): the stage takes most of the screen. The regions are stacked and scroll as one; the
+   panels are one row of tabs over a low box that scrolls; the foot is one row. tools/shots-s4.mjs asserts the stage is at least 55% of the screen's height. */
+@media (max-width: 767px) {
+  .cap-stage { padding: var(--mu-ui-s1) var(--mu-ui-s2) 0; }
+  /* The configuration in words is said by the live region and lit on the plate. */
+  .cap-now { display: none; }
+  .capstone[data-mode="chart"] .cap-rail { height: clamp(170px, 22vh, 196px); padding: var(--mu-ui-s1) var(--mu-ui-s2); gap: var(--mu-ui-s1); }
+  .capstone[data-mode="chart"] .cap-panel { gap: var(--mu-ui-s1); }
+  .capstone .strip { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: var(--mu-ui-s1); }
+  .capstone .actions { display: flex; flex-wrap: nowrap; gap: var(--mu-ui-s1); }
+  .capstone .step { min-height: var(--mu-ui-tap); min-width: var(--mu-ui-tap); padding: 0 var(--mu-ui-s2); }
+  .capstone .go { min-width: 0; flex: 1 1 auto; font-size: 1rem; padding-inline: var(--mu-ui-s2); }
+}

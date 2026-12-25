@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style sheet: Memorialium Universalium</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/controls.css">
+</head>
+<body>
+  <!--
+    A living reference for builders: every class of base.css and controls.css in use.
+    Open /assets/styleguide.html (add #room for the room grid, #night for the night study).
+  -->
+  <div class="mu-page" id="sheet">
+    <header class="mu-page__head">
+      <p class="mu-caps">Style sheet &middot; mu/1</p>
+      <h1 class="mu-title">Memorialium Universalium</h1>
+      <p class="mu-lede">An engraved plate on warm paper, lit from the upper left. Период колебаний не зависит от массы груза.</p>
+      <div class="mu-cluster">
+        <button class="mu-btn" type="button" id="toggle-theme"><svg class="mu-icon" aria-hidden="true"><use href="./icons.svg#night"/></svg>Night study</button>
+        <a class="mu-btn mu-btn--quiet" href="#room" id="to-room">See the room grid</a>
+      </div>
+    </header>
+
+    <div class="mu-stack" style="--mu-gap: var(--mu-space-7)">
+      <section class="mu-stack">
+        <h4>Type</h4>
+        <h2>Why does a heavier bob not swing faster?</h2>
+        <h3>The restoring force grows with the mass it has to move</h3>
+        <p class="mu-say">Pull the bob aside and let go. Gravity pulls harder on a heavier bob, and the heavier bob resists exactly as much more.</p>
+        <p>Prose is set in EB Garamond at 18 px with old-style figures (1673, 9.81). Labels use <span class="mu-label">Alegreya Sans for labels</span>, values use <span class="mu-value">T = 2.006<span class="mu-unit">s</span></span>, and what changed in this step is <span class="mu-changed">named in the accent</span>. A quotation from the document: <span class="mu-quote">the period is independent of the mass</span>.</p>
+        <p class="mu-caption">Fig. 3. Captions are italic and sit below the plate.</p>
+      </section>
+
+      <section class="mu-stack">
+        <h4>Buttons, chips, provenance</h4>
+        <div class="mu-cluster" style="--mu-gap: var(--mu-space-3)">
+          <button class="mu-btn mu-btn--ink" type="button">Commit prediction</button>
+          <button class="mu-btn" type="button">Reveal</button>
+          <button class="mu-btn" type="button" aria-pressed="true">Compare</button>
+          <button class="mu-btn" type="button" disabled>Next step</button>
+          <button class="mu-btn mu-btn--icon" type="button" aria-label="Pop out"><svg class="mu-icon" aria-hidden="true"><use href="./icons.svg#pop"/></svg></button>
+          <button class="mu-btn mu-btn--quiet" type="button">Skip this question</button>
+        </div>
+        <div class="mu-cluster">
+          <span class="mu-chip" data-tone="a">madder</span>
+          <span class="mu-chip" data-tone="b">verdigris</span>
+          <span class="mu-chip" data-tone="c">ochre</span>
+          <span class="mu-chip" data-tone="d">indigo</span>
+          <span class="mu-chip" data-tone="e">sap green</span>
+          <span class="mu-chip" data-tone="accent">changed</span>
+          <span class="mu-chip">ink</span>
+          <button class="mu-chip" data-tone="b" type="button" aria-pressed="true">selected</button>
+        </div>
+        <div class="mu-cluster" style="--mu-gap: var(--mu-space-4)">
+          <span class="mu-prov" data-basis="document">From the document, p. 12</span>
+          <span class="mu-prov" data-basis="outside">Outside source</span>
+          <span class="mu-prov" data-basis="author">Our synthesis</span>
+        </div>
+        <div class="mu-cluster" style="--mu-gap: var(--mu-space-4)">
+          <span class="mu-label"><span class="mu-state-mark" data-state="untouched"></span> untouched</span>
+          <span class="mu-label"><span class="mu-state-mark" data-state="predicted"></span> predicted</span>
+          <span class="mu-label"><span class="mu-state-mark" data-state="revealed"></span> revealed</span>
+          <span class="mu-label"><span class="mu-state-mark" data-state="boundary-seen"></span> boundary seen</span>
+          <span class="mu-label"><span class="mu-state-mark" data-state="transfer-passed"></span> transfer passed</span>
+        </div>
+        <div class="mu-cluster" id="icons" style="--mu-gap: var(--mu-space-3)"></div>
+      </section>
+
+      <section class="mu-stack">
+        <h4>Ask</h4>
+        <fieldset class="mu-stack" style="--mu-gap: var(--mu-space-3); max-width: 34rem">
+          <legend class="mu-say">The bob is replaced by one four times heavier. The period&hellip;</legend>
+          <div class="mu-options">
+            <label class="mu-option" data-result="wrong"><input type="radio" name="q" disabled><span class="mu-option__text">halves</span><span class="mu-option__why">Force grows, but so does inertia.</span></label>
+            <label class="mu-option" data-result="correct"><input type="radio" name="q" checked disabled><span class="mu-option__text">stays the same</span><span class="mu-option__why">Mass cancels from the equation of motion.</span></label>
+            <label class="mu-option"><input type="radio" name="q2"><span class="mu-option__text">doubles</span></label>
+          </div>
+          <div class="mu-split">
+            <div class="mu-confidence" role="radiogroup" aria-label="How sure are you?">
+              <label><input type="radio" name="c">Guess</label>
+              <label><input type="radio" name="c" checked>Fairly sure</label>
+              <label><input type="radio" name="c">Certain</label>
+            </div>
+            <button class="mu-btn mu-btn--ink" type="button">Commit</button>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="mu-stack">
+        <h4>Fields, table, notices</h4>
+        <div class="mu-cluster" style="--mu-gap: var(--mu-space-5); align-items: start">
+          <div class="mu-field mu-grow"><label for="f1">Name this branch</label><input class="mu-input" id="f1" placeholder="long string, small swing"><span class="mu-field__hint">Saved to the ledger with the variable values.</span></div>
+          <div class="mu-field"><label for="f2">Length</label><input class="mu-input" id="f2" type="number" value="2.5"></div>
+          <div class="mu-field"><label for="f3">Provider</label><select class="mu-select" id="f3"><option>Paste</option><option>Bridge</option></select></div>
+          <label class="mu-check"><input type="checkbox" checked>Reduced motion</label>
+        </div>
+        <table class="mu-table">
+          <thead><tr><th>Volume</th><th>State</th><th class="mu-num">Units</th><th class="mu-num">Revealed</th><th class="mu-num">Transfer</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#">Horologium Oscillatorium</a><br><span class="mu-caption">pdf &middot; 212 pages</span></td><td><span class="mu-state-mark" data-state="revealed"></span> <span class="mu-label">in progress</span></td><td class="mu-num">24</td><td class="mu-num">9</td><td class="mu-num">0.67</td></tr>
+            <tr><td><a href="#">Лекции по механике</a><br><span class="mu-caption">pptx &middot; 48 slides</span></td><td><span class="mu-state-mark" data-state="untouched"></span> <span class="mu-label">not started</span></td><td class="mu-num">11</td><td class="mu-num">0</td><td class="mu-num">&ndash;</td></tr>
+          </tbody>
+        </table>
+        <div class="mu-meter" style="--mu-progress: 0.375" role="progressbar" aria-valuenow="37" aria-valuemin="0" aria-valuemax="100"></div>
+        <div class="mu-notice" data-kind="fault"><p>The document has no text layer.</p><p>Nothing can be compiled from scanned pages. Run OCR and import it again.</p></div>
+        <div class="mu-notice"><p>Storage is unavailable in this window, so this session will not be kept.</p></div>
+        <div class="mu-drop"><svg class="mu-icon" aria-hidden="true"><use href="./icons.svg#import"/></svg><p>Drop a PDF or PPTX here</p><button class="mu-btn" type="button">Choose a file</button></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="mu-room" id="room" data-margin="folded" hidden>
+    <header class="mu-room__head">
+      <a class="mu-room__back" href="#sheet">&larr; Style sheet</a>
+      <span class="mu-room__where"><b>Horologium Oscillatorium</b>The period and the mass</span>
+      <ol class="mu-pips" aria-label="Steps"><li data-done></li><li data-done></li><li aria-current="step"></li><li></li><li></li><li></li></ol>
+      <span class="mu-room__count">3 / 6</span>
+    </header>
+    <main class="mu-room__stage">
+      <figure class="mu-plate">
+        <span class="mu-plate__no">Tab. III</span>
+        <div class="mu-plate__body">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A pendulum drawn as a plate">
+            <defs>
+              <pattern id="h-b" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" style="stroke: var(--mu-b); stroke-width: 1"/></pattern>
+              <pattern id="h-ink" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(112)"><line x1="0" y1="0" x2="0" y2="4" style="stroke: var(--mu-ink); stroke-width: 0.7"/></pattern>
+            </defs>
+            <g style="fill: none; stroke: var(--mu-ink); stroke-width: 1.25; stroke-linecap: round">
+              <path d="M200 60h240" style="stroke-width: 2"/>
+              <path d="M210 60l-10-12M240 60l-10-12M270 60l-10-12M300 60l-10-12M330 60l-10-12M360 60l-10-12M390 60l-10-12M420 60l-10-12" style="stroke-width: 0.75"/>
+              <path d="M320 60v250" style="stroke: var(--mu-ink-4); stroke-dasharray: 3 5"/>
+              <path d="M320 60L432 282"/>
+              <path d="M320 150a90 90 0 0 0 40.500-9.600" style="stroke-width: 0.75"/>
+              <ellipse cx="452" cy="330" rx="44" ry="7" style="fill: url(#h-ink); stroke: none; opacity: 0.55"/>
+              <circle cx="432" cy="282" r="34" style="fill: var(--mu-b-wash)"/>
+              <path d="M447 254a34 34 0 0 1-3 59a40 40 0 0 0 3-59z" style="fill: url(#h-b); stroke: none"/>
+              <path d="M432 282L364 316" style="stroke: var(--mu-accent); stroke-width: 2"/>
+              <path d="M364 316l12.500-1.500M364 316l7-10" style="stroke: var(--mu-accent); stroke-width: 2"/>
+            </g>
+            <g style="font-family: var(--mu-font-sans); font-size: 13px; fill: var(--mu-ink-2)">
+              <text x="338" y="170" style="font-family: var(--mu-font-serif); font-style: italic; font-size: 17px">&#952;</text>
+              <text x="388" y="160">string, length l</text>
+              <text x="474" y="286">bob, mass m</text>
+              <text x="318" y="340" style="fill: var(--mu-accent-ink)">restoring force</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="mu-plate__caption"><b>The simple pendulum</b>the restoring force is the part of gravity along the arc</figcaption>
+      </figure>
+    </main>
+    <div class="mu-room__transport">
+      <div class="mu-transport" role="group" aria-label="Playback">
+        <button class="mu-transport__btn" type="button" aria-label="Reset"><svg class="mu-icon" aria-hidden="true"><use href="./icons.svg#reset"/></svg></button>
+        <button class="mu-transport__btn" type="button" aria-label="Step back"><svg class="mu-icon" aria-hidden="true"><use href="./icons.svg#step-back"/></svg></button>
+        <button class="mu-transport__btn mu-transport__btn--main" type="button" aria-label="Play"><svg class="mu-icon" aria-hidden="true"><use href="./icons.svg#play"/></svg></button>
+        <button class="mu-transport__btn" type="button" aria-label="Step forward"><svg class="mu-icon" aria-hidden="true"><use href="./icons.svg#step-forward"/></svg></button>
+        <div class="mu-transport__scrub" style="--mu-progress: 0.375">
+          <input class="mu-scrub" type="range" min="0" max="1" step="0.001" value="0.375" aria-label="Scrub">
+          <i class="mu-transport__cue" style="--at: 0.25"></i><i class="mu-transport__cue" style="--at: 0.6"></i><i class="mu-transport__cue" style="--at: 0.85"></i>
+        </div>
+        <span class="mu-transport__time">1.50 / 4.00 s</span>
+        <span class="mu-transport__sep"></span>
+        <button class="mu-transport__btn" type="button" aria-label="Compare" aria-pressed="true"><svg class="mu-icon" aria-hidden="true"><use href="./icons.svg#compare"/></svg></button>
+        <button class="mu-transport__btn" type="button" aria-label="Pop out"><svg class="mu-icon" aria-hidden="true"><use href="./icons.svg#pop"/></svg></button>
+      </div>
+    </div>
+    <aside class="mu-room__rail">
+      <p class="mu-room__phase">Prediction</p>
+      <h2>What happens with a heavier bob?</h2>
+      <p class="mu-say">The bob is swapped for one four times heavier. Before you watch: will the swing get quicker, slower, or keep its time?</p>
+      <div class="mu-options">
+        <label class="mu-option"><input type="radio" name="r"><span class="mu-option__text">It swings quicker</span></label>
+        <label class="mu-option"><input type="radio" name="r" checked><span class="mu-option__text">It keeps its time</span></label>
+        <label class="mu-option"><input type="radio" name="r"><span class="mu-option__text">It swings slower</span></label>
+      </div>
+      <div class="mu-split">
+        <div class="mu-confidence"><label><input type="radio" name="rc">Guess</label><label><input type="radio" name="rc">Fairly sure</label><label><input type="radio" name="rc" checked>Certain</label></div>
+        <button class="mu-btn mu-btn--ink" type="button">Commit</button>
+      </div>
+      <button class="mu-btn mu-btn--quiet" type="button" style="align-self: start">Skip, and note it in the ledger</button>
+      <p class="mu-room__fold">More in the document: <a href="#">Part II, proposition 25</a></p>
+    </aside>
+    <aside class="mu-room__margin">
+      <button class="mu-margin-note" type="button" aria-expanded="false" data-note><span class="mu-margin-note__name">Sources</span><span class="mu-margin-note__gist">p. 12: the period is independent of the mass</span></button>
+      <button class="mu-margin-note" type="button" aria-expanded="false" data-note><span class="mu-margin-note__name">What this shows</span><span class="mu-margin-note__gist">Small swings only; no air, no friction</span></button>
+      <button class="mu-margin-note" type="button" aria-expanded="false" data-note><span class="mu-margin-note__name">Ledger</span><span class="mu-margin-note__gist">2 predictions, 1 certain and wrong</span></button>
+      <section class="mu-panel">
+        <h4>What this shows</h4>
+        <dl><dt>Represents</dt><dd>An ideal pendulum at small angles</dd><dt>Behaviour</dt><dd>Deterministic</dd><dt>Cannot show</dt><dd>Large swings, where the period grows</dd></dl>
+        <span class="mu-prov" data-basis="document">From the document, p. 12</span>
+      </section>
+    </aside>
+  </div>
+
+  <script>
+    // Demo wiring only: theme toggle, hash switch between sheet and room, margin fold, icon sheet.
+    (function () {
+      var root = document.documentElement;
+      var names = ['play', 'pause', 'step-back', 'step-forward', 'reset', 'replay', 'compare', 'pop', 'flat', 'back', 'next', 'fold', 'unfold', 'close', 'check', 'skip', 'source', 'epistemic', 'ledger', 'map', 'hub', 'branch', 'link', 'import', 'export', 'settings', 'night', 'day', 'trash', 'question'];
+      var svgNs = 'http://www.w3.org/2000/svg';
+      var host = document.getElementById('icons');
+      names.forEach(function (name) {
+        var svg = document.createElementNS(svgNs, 'svg');
+        svg.setAttribute('class', 'mu-icon');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', name);
+        var use = document.createElementNS(svgNs, 'use');
+        use.setAttribute('href', './icons.svg#' + name);
+        svg.appendChild(use);
+        host.appendChild(svg);
+      });
+      function show() {
+        var room = location.hash.indexOf('room') !== -1;
+        if (location.hash.indexOf('night') !== -1) root.dataset.theme = 'night';
+        document.getElementById('room').hidden = !room;
+        document.getElementById('sheet').hidden = room;
+      }
+      window.addEventListener('hashchange', show);
+      show();
+      document.getElementById('toggle-theme').addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
+      });
+      var roomEl = document.getElementById('room');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-note]'), function (note) {
+        note.addEventListener('click', function () {
+          var open = roomEl.dataset.margin !== 'open';
+          roomEl.dataset.margin = open ? 'open' : 'folded';
+          note.setAttribute('aria-expanded', String(open));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

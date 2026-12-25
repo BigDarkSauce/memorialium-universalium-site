@@ -1,0 +1,1068 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d01",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "b708eef9942877e8",
+    "unit": "Sheldon Axler, Measure, Integration & Real Analysis (Graduate Texts in Mathematics 282), section 3B, results 3.25 to 3.31 and Exercise 1 of Exercises 3B, PDF pages 103-114",
+    "url": "https://measure.axler.net/MIRA.pdf",
+    "licence": "This book is licensed under the terms of the Creative Commons Attribution-NonCommercial 4.0 International License (https://creativecommons.org/licenses/by-nc/4.0), which permits any noncommercial use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author and the source, provide a link to the Creative Commons license, and indicate if changes were made.",
+    "publisher": "Springer (Graduate Texts in Mathematics 282, 2020); open-access PDF hosted by the author",
+    "path": "examples/protos/d01/original.pdf"
+  },
+  "attribution": {
+    "en": "Sheldon Axler, Measure, Integration & Real Analysis, Graduate Texts in Mathematics 282, Springer, 2020; open-access PDF version of 14 December 2026, https://measure.axler.net/MIRA.pdf; section 3B (the Dominated Convergence Theorem 3.31 and its proof, results 3.25, 3.28 and 3.29, Exercise 1 of Exercises 3B). © Sheldon Axler 2020; open access under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0), https://creativecommons.org/licenses/by-nc/4.0. Adapted: the proof's ε budget is set out one equation per step, its inequalities written as equalities between bounds (our lines); the spike example, its pieces and the lines marked as ours are the lesson's.",
+    "ru": "Sheldon Axler, Measure, Integration & Real Analysis, Graduate Texts in Mathematics 282, Springer, 2020; PDF открытого доступа, версия от 14 декабря 2026, https://measure.axler.net/MIRA.pdf; раздел 3B (теорема о мажорированной сходимости 3.31 и её доказательство, утверждения 3.25, 3.28 и 3.29, упражнение 1 из Exercises 3B). © Sheldon Axler 2020; открытый доступ по лицензии Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), https://creativecommons.org/licenses/by-nc/4.0. Адаптировано: бюджет ε из доказательства разложен по уравнению на шаг, неравенства записаны равенствами между границами (наши строки); пример с пиками, его куски и строки, помеченные как наши, — урока."
+  },
+  "pattern": {
+    "id": "A12"
+  },
+  "model": {
+    "format": "mu-deriv/1",
+    "symbols": {
+      "I": "positive",
+      "c": "positive",
+      "m": "positive",
+      "k": "count",
+      "P": "positive",
+      "w": "positive",
+      "B": "positive",
+      "T": "positive",
+      "R": "positive",
+      "ε": "positive"
+    },
+    "lines": [
+      {
+        "id": "a1",
+        "kind": "premise",
+        "claim": "c.simple",
+        "lhs": "I",
+        "rhs": "c*m",
+        "say": {
+          "en": "I = cm",
+          "ru": "I = cm"
+        }
+      },
+      {
+        "id": "a2",
+        "kind": "definition",
+        "claim": "c.spike",
+        "lhs": "c",
+        "rhs": "k",
+        "say": {
+          "en": "c = k",
+          "ru": "c = k"
+        }
+      },
+      {
+        "id": "a3",
+        "kind": "definition",
+        "claim": "c.spike",
+        "lhs": "m",
+        "rhs": "1/k",
+        "say": {
+          "en": "m = 1/k",
+          "ru": "m = 1/k"
+        }
+      },
+      {
+        "id": "a4",
+        "kind": "step",
+        "claim": "c.sub1",
+        "lhs": "I",
+        "rhs": "k*(1/k)",
+        "say": {
+          "en": "I = k(1/k)",
+          "ru": "I = k(1/k)"
+        },
+        "rule": "substitute",
+        "from": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "with": {
+          "c": "k",
+          "m": "1/k"
+        }
+      },
+      {
+        "id": "a5",
+        "kind": "step",
+        "claim": "c.area",
+        "lhs": "I",
+        "rhs": "1",
+        "say": {
+          "en": "I = 1",
+          "ru": "I = 1"
+        },
+        "rule": "simplify",
+        "from": [
+          "a4"
+        ]
+      },
+      {
+        "id": "a6",
+        "kind": "premise",
+        "claim": "c.piece",
+        "lhs": "P",
+        "rhs": "k*w",
+        "say": {
+          "en": "P = kw",
+          "ru": "P = kw"
+        }
+      },
+      {
+        "id": "a7",
+        "kind": "definition",
+        "claim": "c.width",
+        "lhs": "w",
+        "rhs": "1/k - 1/(k+1)",
+        "say": {
+          "en": "w = 1/k − 1/(k + 1)",
+          "ru": "w = 1/k − 1/(k + 1)"
+        }
+      },
+      {
+        "id": "a8",
+        "kind": "step",
+        "claim": "c.piecesub",
+        "lhs": "P",
+        "rhs": "k*(1/k - 1/(k+1))",
+        "say": {
+          "en": "P = k(1/k − 1/(k + 1))",
+          "ru": "P = k(1/k − 1/(k + 1))"
+        },
+        "rule": "substitute",
+        "from": [
+          "a6",
+          "a7"
+        ],
+        "with": {
+          "w": "1/k - 1/(k+1)"
+        }
+      },
+      {
+        "id": "a9",
+        "kind": "step",
+        "claim": "c.piece2",
+        "lhs": "P",
+        "rhs": "1/(k+1)",
+        "say": {
+          "en": "P = 1/(k + 1)",
+          "ru": "P = 1/(k + 1)"
+        },
+        "rule": "simplify",
+        "from": [
+          "a8"
+        ]
+      },
+      {
+        "id": "b1",
+        "kind": "premise",
+        "claim": "c.aB",
+        "lhs": "B",
+        "rhs": "2*T + R",
+        "say": {
+          "en": "B = 2T + R",
+          "ru": "B = 2T + R"
+        }
+      },
+      {
+        "id": "b2",
+        "kind": "premise",
+        "claim": "c.aT",
+        "lhs": "T",
+        "rhs": "ε/4",
+        "say": {
+          "en": "T = ε/4",
+          "ru": "T = ε/4"
+        }
+      },
+      {
+        "id": "b3",
+        "kind": "step",
+        "claim": "c.sub2",
+        "lhs": "B",
+        "rhs": "2*(ε/4) + R",
+        "say": {
+          "en": "B = 2(ε/4) + R",
+          "ru": "B = 2(ε/4) + R"
+        },
+        "rule": "substitute",
+        "from": [
+          "b1",
+          "b2"
+        ],
+        "with": {
+          "T": "ε/4"
+        }
+      },
+      {
+        "id": "b4",
+        "kind": "step",
+        "claim": "c.aHalf",
+        "lhs": "B",
+        "rhs": "ε/2 + R",
+        "say": {
+          "en": "B = ε/2 + R",
+          "ru": "B = ε/2 + R"
+        },
+        "rule": "simplify",
+        "from": [
+          "b3"
+        ]
+      },
+      {
+        "id": "b5",
+        "kind": "premise",
+        "claim": "c.aR",
+        "lhs": "R",
+        "rhs": "ε/2",
+        "say": {
+          "en": "R = ε/2",
+          "ru": "R = ε/2"
+        }
+      },
+      {
+        "id": "b6",
+        "kind": "step",
+        "claim": "c.sub3",
+        "lhs": "B",
+        "rhs": "ε/2 + ε/2",
+        "say": {
+          "en": "B = ε/2 + ε/2",
+          "ru": "B = ε/2 + ε/2"
+        },
+        "rule": "substitute",
+        "from": [
+          "b4",
+          "b5"
+        ],
+        "with": {
+          "R": "ε/2"
+        }
+      },
+      {
+        "id": "b7",
+        "kind": "step",
+        "claim": "c.aDone",
+        "lhs": "B",
+        "rhs": "ε",
+        "say": {
+          "en": "B = ε",
+          "ru": "B = ε"
+        },
+        "rule": "simplify",
+        "from": [
+          "b6"
+        ]
+      }
+    ],
+    "results": [
+      "a5",
+      "a9",
+      "b7"
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.simple",
+        "type": "claim",
+        "name": "the integral of a constant c on a set E is c times the measure of E",
+        "provenance": "SOURCE",
+        "quote": "∫︂ cχE dμ = cμ(E),",
+        "anchor": {
+          "page": 103
+        }
+      },
+      {
+        "id": "c.ex1",
+        "type": "claim",
+        "name": "the exercise asks for functions that tend to 0 at every point while their integrals tend to 1",
+        "provenance": "SOURCE",
+        "quote": "1 Give an example of a sequence f1, f2, . . . of functions from Z+ to [0, ∞) such that lim k→∞ fk(m) = 0 for every m ∈ Z+ but lim k→∞ ∫︂ fk dμ = 1, where μ is counting measure on Z+.",
+        "anchor": {
+          "page": 114
+        }
+      },
+      {
+        "id": "c.general",
+        "type": "claim",
+        "name": "in general the limit of the integrals is not the integral of the limit",
+        "provenance": "SOURCE",
+        "quote": "In general, it is not true that limk→∞ ∫︁ fk dμ = ∫︁ f dμ (see Exercises 1 and 2).",
+        "anchor": {
+          "page": 107
+        }
+      },
+      {
+        "id": "c.dom",
+        "type": "claim",
+        "name": "dominated convergence asks for one measurable g with a finite integral above every |f_k|",
+        "provenance": "SOURCE",
+        "quote": "If there exists an S-measurable function g : X → [0, ∞] such that ∫︂ g dμ < ∞ and | fk(x)| ≤ g(x) for every k ∈ Z+ and almost every x ∈ X, then",
+        "anchor": {
+          "page": 107
+        }
+      },
+      {
+        "id": "c.grand",
+        "type": "claim",
+        "name": "every other hypothesis is replaced by a pointwise bound with a finite integral",
+        "provenance": "SOURCE",
+        "quote": "All these hypotheses are replaced only by a requirement that the sequence of functions is pointwise bounded by a function with a finite integral.",
+        "anchor": {
+          "page": 107
+        }
+      },
+      {
+        "id": "c.b332",
+        "type": "claim",
+        "name": "the difference of the integrals is at most twice the tail integral of g plus the difference on E",
+        "provenance": "SOURCE",
+        "quote": "≤ 2 ∫︂ X\\E g dμ + ⃓⃓⃓ ∫︂ E fk dμ − ∫︂ E f dμ ⃓⃓⃓ . 3.32",
+        "anchor": {
+          "page": 107
+        }
+      },
+      {
+        "id": "c.tail",
+        "type": "claim",
+        "name": "for an integrable g there is a set E of finite measure whose tail integral of g is below a quarter of epsilon",
+        "provenance": "SOURCE",
+        "quote": "Case 2: Suppose μ(X) = ∞. Let ε > 0. By 3.29, there exists E ∈ S such that μ(E) < ∞ and ∫︂ X\\E g dμ < ε 4 .",
+        "anchor": {
+          "page": 108
+        }
+      },
+      {
+        "id": "c.t329",
+        "type": "claim",
+        "name": "result 3.29 needs g to have a finite integral",
+        "provenance": "SOURCE",
+        "quote": "Suppose (X, S, μ) is a measure space, g : X → [0, ∞] is S-measurable, and ∫︁ g dμ < ∞. Then for every ε > 0, there exists E ∈ S such that μ(E) < ∞ and",
+        "anchor": {
+          "page": 106
+        }
+      },
+      {
+        "id": "c.half",
+        "type": "claim",
+        "name": "the tail then costs at most half of epsilon",
+        "provenance": "SOURCE",
+        "quote": "The inequality above and 3.32 imply that ⃓⃓⃓ ∫︂ fk dμ − ∫︂ f dμ ⃓⃓⃓ < ε 2 + ⃓⃓⃓ ∫︂ E fk dμ − ∫︂ E f dμ ⃓⃓⃓ .",
+        "anchor": {
+          "page": 108
+        }
+      },
+      {
+        "id": "c.last",
+        "type": "claim",
+        "name": "on E the last term is below half of epsilon for large k",
+        "provenance": "SOURCE",
+        "quote": "By case 1 as applied to the sequence f1|E, f2|E, . . ., the last term on the right is less than ε2 for all sufficiently large k.",
+        "anchor": {
+          "page": 108
+        }
+      },
+      {
+        "id": "c.t328",
+        "type": "claim",
+        "name": "result 3.28 (integrals on small sets are small) needs g to have a finite integral",
+        "provenance": "SOURCE",
+        "quote": "Suppose (X, S, μ) is a measure space, g : X → [0, ∞] is S-measurable, and ∫︁ g dμ < ∞. Then for every ε > 0, there exists δ > 0 such that",
+        "anchor": {
+          "page": 105
+        }
+      },
+      {
+        "id": "c.case1",
+        "type": "claim",
+        "name": "case 1 of the proof starts from 3.28, a bound on the integral of g over small sets",
+        "provenance": "SOURCE",
+        "quote": "Case 1: Suppose μ(X) < ∞. Let ε > 0. By 3.28, there exists δ > 0 such that",
+        "anchor": {
+          "page": 107
+        }
+      },
+      {
+        "id": "c.done",
+        "type": "claim",
+        "name": "so the limit of the integrals is the integral of the limit",
+        "provenance": "SOURCE",
+        "quote": "Thus limk→∞ ∫︁ fk dμ = ∫︁ f dμ, completing the proof of case 2.",
+        "anchor": {
+          "page": 108
+        }
+      },
+      {
+        "id": "c.spike",
+        "type": "claim",
+        "name": "our example: f_k is k on the interval from 0 to 1/k and 0 elsewhere, so its height is k and its base 1/k; at each x > 0, f_k(x) = 0 once k > 1/x, so f_k tends to 0 at every point",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.ex1",
+          "c.simple"
+        ]
+      },
+      {
+        "id": "c.sub1",
+        "type": "claim",
+        "name": "putting the height and base of the spike into the block rule",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.simple",
+          "c.spike"
+        ]
+      },
+      {
+        "id": "c.area",
+        "type": "claim",
+        "name": "every spike has area one, while its pointwise limit is 0",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.sub1",
+          "c.general"
+        ]
+      },
+      {
+        "id": "c.piece",
+        "type": "claim",
+        "name": "on the piece between 1/(k+1) and 1/k a dominating g is at least k, so its integral there is at least k times the width",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.dom",
+          "c.simple",
+          "c.spike"
+        ]
+      },
+      {
+        "id": "c.width",
+        "type": "claim",
+        "name": "the width of that piece is 1/k minus 1/(k+1)",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.spike"
+        ]
+      },
+      {
+        "id": "c.piecesub",
+        "type": "claim",
+        "name": "putting the width into the piece",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.piece",
+          "c.width"
+        ]
+      },
+      {
+        "id": "c.piece2",
+        "type": "claim",
+        "name": "each piece costs g at least 1/(k+1), and these pieces add up without bound",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.piecesub"
+        ]
+      },
+      {
+        "id": "c.sub2",
+        "type": "claim",
+        "name": "putting the tail allowance into the bound",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.b332",
+          "c.tail"
+        ]
+      },
+      {
+        "id": "c.sub3",
+        "type": "claim",
+        "name": "putting the allowance on E into the bound",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.half",
+          "c.last"
+        ]
+      },
+      {
+        "id": "c.aB",
+        "type": "claim",
+        "name": "our reading of 3.32 as bounds: B bounds the difference of the integrals, T the tail integral of g off E, R the difference on E",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.b332"
+        ]
+      },
+      {
+        "id": "c.aT",
+        "type": "claim",
+        "name": "our allowance for the tail: T stands for the bound epsilon/4 that 3.29 gives",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.tail",
+          "c.t329"
+        ]
+      },
+      {
+        "id": "c.aHalf",
+        "type": "claim",
+        "name": "our simplification of the bound: twice epsilon/4 is epsilon/2",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.half",
+          "c.sub2"
+        ]
+      },
+      {
+        "id": "c.aR",
+        "type": "claim",
+        "name": "our allowance on E: R stands for the bound epsilon/2 that case 1 gives for large k, through 3.28 (which needs a finite integral of g) and Egorov",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.last",
+          "c.case1",
+          "c.t328"
+        ]
+      },
+      {
+        "id": "c.aDone",
+        "type": "claim",
+        "name": "our closing of the budget: the bounds add up to epsilon",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.done",
+          "c.sub3"
+        ]
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n8"
+      },
+      {
+        "id": "q2",
+        "answerNode": "m8"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.simple",
+        "needs": [],
+        "shows": {
+          "lines": [
+            "a1"
+          ]
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "part",
+        "type": "assumption",
+        "claim": "c.spike",
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "lines": [
+            "a2",
+            "a3"
+          ]
+        },
+        "also": [
+          "c.ex1"
+        ]
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "derive",
+        "type": "mechanism",
+        "claim": "c.sub1",
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "lines": [
+            "a4"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "evaluate",
+          "line": "a4",
+          "side": "rhs",
+          "at": {
+            "k": 8
+          },
+          "digits": 2
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "transform",
+        "type": "outcome",
+        "claim": "c.area",
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "lines": [
+            "a5"
+          ]
+        },
+        "also": [
+          "c.ex1",
+          "c.general"
+        ]
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "part",
+        "type": "condition",
+        "claim": "c.dom",
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "lines": [
+            "a6",
+            "a7"
+          ]
+        },
+        "also": [
+          "c.ex1"
+        ]
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "derive",
+        "type": "mechanism",
+        "claim": "c.piecesub",
+        "needs": [
+          "n5"
+        ],
+        "shows": {
+          "lines": [
+            "a8"
+          ]
+        },
+        "act": {
+          "type": "derive",
+          "form": "evaluate",
+          "line": "a8",
+          "side": "rhs",
+          "at": {
+            "k": 4
+          },
+          "digits": 2
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "transform",
+        "type": "mechanism",
+        "claim": "c.piece2",
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "lines": [
+            "a9"
+          ],
+          "focus": [
+            "a8",
+            "a9"
+          ]
+        },
+        "also": [
+          "c.ex1"
+        ]
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "recap",
+        "type": "outcome",
+        "claim": "c.dom",
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": [
+            "a5",
+            "a9"
+          ]
+        }
+      },
+      {
+        "id": "m1",
+        "question": "q2",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.b332",
+        "needs": [],
+        "shows": {
+          "lines": [
+            "b1"
+          ]
+        },
+        "after": [
+          "n8"
+        ]
+      },
+      {
+        "id": "m2",
+        "question": "q2",
+        "kind": "part",
+        "type": "condition",
+        "claim": "c.tail",
+        "needs": [
+          "m1"
+        ],
+        "shows": {
+          "lines": [
+            "b2"
+          ]
+        },
+        "also": [
+          "c.t329"
+        ]
+      },
+      {
+        "id": "m3",
+        "question": "q2",
+        "kind": "transform",
+        "type": "mechanism",
+        "claim": "c.sub2",
+        "needs": [
+          "m2"
+        ],
+        "shows": {
+          "lines": [
+            "b3"
+          ]
+        },
+        "act": {
+          "type": "transfer",
+          "form": "rule",
+          "line": "b3",
+          "options": [
+            "substitute",
+            "simplify",
+            "factor",
+            "negate"
+          ],
+          "choices": [
+            "substitute",
+            "simplify",
+            "factor",
+            "negate"
+          ]
+        }
+      },
+      {
+        "id": "m4",
+        "question": "q2",
+        "kind": "transform",
+        "type": "mechanism",
+        "claim": "c.half",
+        "needs": [
+          "m3"
+        ],
+        "shows": {
+          "lines": [
+            "b4"
+          ]
+        },
+        "also": [
+          "c.tail"
+        ]
+      },
+      {
+        "id": "m5",
+        "question": "q2",
+        "kind": "part",
+        "type": "assumption",
+        "claim": "c.last",
+        "needs": [
+          "m4"
+        ],
+        "shows": {
+          "lines": [
+            "b5"
+          ]
+        },
+        "also": [
+          "c.half",
+          "c.case1",
+          "c.t328"
+        ]
+      },
+      {
+        "id": "m6",
+        "question": "q2",
+        "kind": "transform",
+        "type": "outcome",
+        "claim": "c.done",
+        "needs": [
+          "m5"
+        ],
+        "shows": {
+          "lines": [
+            "b6",
+            "b7"
+          ]
+        }
+      },
+      {
+        "id": "m7",
+        "question": "q2",
+        "kind": "rebuild",
+        "type": "mechanism",
+        "claim": "c.done",
+        "needs": [
+          "m6"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": [
+            "b1",
+            "b3",
+            "b4",
+            "b6",
+            "b7"
+          ]
+        },
+        "act": {
+          "type": "rebuild",
+          "form": "order",
+          "lines": [
+            "b1",
+            "b3",
+            "b4",
+            "b6",
+            "b7"
+          ]
+        }
+      },
+      {
+        "id": "m8",
+        "question": "q2",
+        "kind": "recap",
+        "type": "principle",
+        "claim": "c.grand",
+        "needs": [
+          "m7"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": [
+            "b2",
+            "b5",
+            "b7"
+          ]
+        },
+        "also": [
+          "c.dom",
+          "c.tail",
+          "c.case1"
+        ]
+      },
+      {
+        "id": "m9",
+        "question": "q2",
+        "kind": "contrast",
+        "type": "condition",
+        "claim": "c.t329",
+        "needs": [
+          "m8"
+        ],
+        "shows": {
+          "lines": [],
+          "focus": [
+            "b2"
+          ]
+        },
+        "also": [
+          "c.tail"
+        ],
+        "act": {
+          "type": "transfer",
+          "form": "fault",
+          "corrupt": {
+            "line": "b2",
+            "rhs": "ε",
+            "say": {
+              "en": "T = ε",
+              "ru": "T = ε"
+            }
+          },
+          "options": [
+            "b3",
+            "b4",
+            "b6",
+            "b7"
+          ],
+          "choices": [
+            "b3",
+            "b4",
+            "b6",
+            "b7"
+          ]
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "When a limit enters the integral",
+      "q1.label": "Spikes that keep their area",
+      "q1.hook": "Does the area vanish?",
+      "q1.hookBody": "The spike f_k stands k tall over the interval (0, 1/k) and tends to 0 at every point. Does its area tend to 0?",
+      "q2.label": "Why an integrable bound is enough",
+      "q2.hook": "Why does domination work?",
+      "q2.hookBody": "Axler's proof of dominated convergence spends a budget of ε. Follow where the integrable g pays for it.",
+      "n1.title": "Area of a block",
+      "n1.body": "The integral of a constant c over a set E is c times the measure of E: height times base.",
+      "n2.title": "Our spike",
+      "n2.body": "Our spike: f_k is k on (0, 1/k), else 0. At each x > 0, f_k(x) = 0 once k > 1/x, so f_k → 0 pointwise.",
+      "n3.title": "Compute one area",
+      "n3.body": "At k = 8 the spike is 8 tall over a base 8 times shorter than the unit interval. What is its area? Type a number.",
+      "n3.ask": "Area of the spike at k = 8",
+      "n4.title": "The area never shrinks",
+      "n4.body": "Every spike has area 1, yet f_k tends to 0 at every point. The limit of the areas is 1; the area of the limit is 0.",
+      "n5.title": "What must g cover?",
+      "n5.body": "Dominated convergence asks for one g above every |f_k|. Between 1/(k + 1) and 1/k the spike f_k equals k, so g is at least k there.",
+      "n6.title": "Price one piece",
+      "n6.body": "Take k = 4. At least how much area must g have on that piece? Give two decimals.",
+      "n6.ask": "Least area of g on the piece at k = 4",
+      "n7.title": "Pieces without end",
+      "n7.body": "Each piece costs g at least 1/(k + 1). Added over every k, these pieces never stop growing: the integral of g is infinite.",
+      "n8.title": "The broken hypothesis",
+      "n8.body": "No g with ∫g < ∞ lies above every spike: that hypothesis breaks. A missing g proves nothing alone; the unchanging areas show the limit cannot move inside.",
+      "m1.title": "Split at a set E",
+      "m1.body": "Axler splits the difference at E. Our lines set bounds, not values: B on the difference, T on g's integral off E (twice), R on the rest.",
+      "m2.title": "The tail off E",
+      "m2.body": "Because ∫g < ∞, result 3.29 gives a set E of finite measure whose tail integral of g is under ε/4. Take T = ε/4.",
+      "m3.title": "Which rule?",
+      "m3.body": "The tail's allowance goes into the bound. Which rule made the new line?",
+      "m4.title": "Half the budget",
+      "m4.body": "Twice ε/4 is ε/2: the tail spends half the budget, as Axler writes after 3.32.",
+      "m5.title": "The part on E",
+      "m5.body": "On E, case 1 puts the last term under ε/2 for large k, via 3.28 (needs ∫g < ∞) and Egorov's theorem. Take R = ε/2.",
+      "m6.title": "The budget closes",
+      "m6.body": "Two halves make ε: for large k the difference stays under ε. Since ε was any positive number, the integrals of f_k tend to the integral of f.",
+      "m7.title": "Rebuild the chain",
+      "m7.body": "Put the proof's lines back in order, each after every line it rests on.",
+      "m8.title": "One integrable g",
+      "m8.body": "One g with finite integral above every |f_k| is enough. It pays twice: line 2 (tail, 3.29) and R on E (case 1, 3.28). Spikes have none.",
+      "m9.title": "Trace a changed premise",
+      "m9.body": "Without ∫g < ∞, 3.29 gives no E: line 2 loses its warrant. Drill: change line 2 to T = ε. Which line first stops following?",
+      "rule.substitute": "substitute",
+      "rule.estimate": "estimate",
+      "rule.expand": "expand",
+      "rule.factor": "factor",
+      "rule.simplify": "simplify",
+      "rule.sqrt-both": "square root of both sides",
+      "rule.multiply-both": "multiply both sides",
+      "rule.divide-both": "divide both sides",
+      "rule.negate": "negate",
+      "rule.rearrange": "rearrange",
+      "kind.premise": "given",
+      "kind.definition": "definition",
+      "kind.estimator": "estimate",
+      "ours": "our line",
+      "carried": "from the first derivation",
+      "line": "line",
+      "fault.mark": "does not follow",
+      "example.title": "Worked example"
+    },
+    "ru": {
+      "title": "Когда предел входит под интеграл",
+      "q1.label": "Пики, сохраняющие площадь",
+      "q1.hook": "Исчезает ли площадь?",
+      "q1.hookBody": "Пик f_k высотой k стоит над интервалом (0, 1/k) и в каждой точке стремится к 0. Стремится ли к 0 его площадь?",
+      "q2.label": "Почему хватает интегрируемой границы",
+      "q2.hook": "Почему работает мажоранта?",
+      "q2.hookBody": "Доказательство Акслера теоремы о мажорированной сходимости тратит бюджет ε. Проследите, где за него платит интегрируемая g.",
+      "n1.title": "Площадь бруска",
+      "n1.body": "Интеграл постоянной c по множеству E равен c, умноженному на меру E: высота на основание.",
+      "n2.title": "Наш пик",
+      "n2.body": "Наш пик: f_k = k на (0, 1/k), иначе 0. При x > 0 f_k(x) = 0, как только k > 1/x: f_k → 0 поточечно.",
+      "n3.title": "Вычислите одну площадь",
+      "n3.body": "При k = 8 пик высотой 8 стоит над основанием в 8 раз короче единичного отрезка. Какова его площадь? Введите число.",
+      "n3.ask": "Площадь пика при k = 8",
+      "n4.title": "Площадь не убывает",
+      "n4.body": "Площадь каждого пика 1, хотя f_k стремится к 0 в каждой точке. Предел площадей равен 1, а площадь предела 0.",
+      "n5.title": "Что должна накрыть g?",
+      "n5.body": "Мажорированная сходимость требует одну g над всеми |f_k|. Между 1/(k + 1) и 1/k пик f_k равен k, значит, там g не меньше k.",
+      "n6.title": "Оцените один кусок",
+      "n6.body": "Возьмите k = 4. Какую площадь g должна иметь на этом куске как минимум? Дайте два знака после запятой.",
+      "n6.ask": "Наименьшая площадь g на куске при k = 4",
+      "n7.title": "Куски без конца",
+      "n7.body": "Каждый кусок стоит g не меньше 1/(k + 1). Сложенные по всем k, эти куски растут без конца: интеграл g бесконечен.",
+      "n8.title": "Нарушенное условие",
+      "n8.body": "Ни одна g с ∫g < ∞ не лежит над всеми пиками: условие нарушено. Само это ничего не доказывает; предел не входит под интеграл из-за неубывающих площадей.",
+      "m1.title": "Разрежем по множеству E",
+      "m1.body": "Акслер разрезает разность по E. Наши строки задают границы, а не значения: B для разности, T для интеграла g вне E (дважды), R для остального.",
+      "m2.title": "Хвост вне E",
+      "m2.body": "Раз ∫g < ∞, утверждение 3.29 даёт множество E конечной меры, где интеграл g по хвосту меньше ε/4. Берём T = ε/4.",
+      "m3.title": "Какое правило?",
+      "m3.body": "Допуск для хвоста входит в границу. Какое правило дало новую строку?",
+      "m4.title": "Половина бюджета",
+      "m4.body": "Дважды ε/4 — это ε/2: хвост тратит половину бюджета, как пишет Акслер после 3.32.",
+      "m5.title": "Часть на E",
+      "m5.body": "На E случай 1 делает последнее слагаемое меньше ε/2 при больших k, через 3.28 (нужно ∫g < ∞) и теорему Егорова. Берём R = ε/2.",
+      "m6.title": "Бюджет сходится",
+      "m6.body": "Две половины дают ε: при больших k разность меньше ε. Раз ε было любым положительным числом, интегралы f_k стремятся к интегралу f.",
+      "m7.title": "Соберите цепочку",
+      "m7.body": "Расставьте строки доказательства по порядку: каждую после всех строк, на которые она опирается.",
+      "m8.title": "Одна интегрируемая g",
+      "m8.body": "Достаточно одной g с конечным интегралом над всеми |f_k|. Она платит дважды: строка 2 (хвост, 3.29) и R на E (случай 1, 3.28). У пиков такой нет.",
+      "m9.title": "Проследите изменённую посылку",
+      "m9.body": "Без ∫g < ∞ утверждение 3.29 не даёт E: строка 2 теряет основание. Упражнение: замените строку 2 на T = ε. Какая строка первой перестаёт следовать?",
+      "rule.substitute": "подстановка",
+      "rule.estimate": "оценка",
+      "rule.expand": "раскрытие скобок",
+      "rule.factor": "вынесение за скобки",
+      "rule.simplify": "упрощение",
+      "rule.sqrt-both": "корень из обеих частей",
+      "rule.multiply-both": "умножение обеих частей",
+      "rule.divide-both": "деление обеих частей",
+      "rule.negate": "отрицание",
+      "rule.rearrange": "перестановка",
+      "kind.premise": "дано",
+      "kind.definition": "определение",
+      "kind.estimator": "оценка",
+      "ours": "наша строка",
+      "carried": "из первого вывода",
+      "line": "строка",
+      "fault.mark": "не следует",
+      "example.title": "Разобранный пример"
+    }
+  }
+}

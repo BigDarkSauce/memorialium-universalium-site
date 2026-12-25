@@ -1,0 +1,1020 @@
+{
+ "format": "mu-course/2",
+ "source": {
+  "name": "numbered.pdf",
+  "kind": "pdf",
+  "hash": "47463810bd33ebb6",
+  "blocks": 30,
+  "licence": "made in this project as a test fixture (tools/make-fixtures.mjs)",
+  "url": null
+ },
+ "compiled": {
+  "at": "2026-11-16",
+  "provider": "ovh",
+  "model": "gpt-oss-120b",
+  "prompts": {
+   "select": 1,
+   "fill-claims": 1,
+   "fill-A7": 1,
+   "fill-A1": 1,
+   "fill-B3": 0,
+   "fill-B1": 0,
+   "fill-B2": 0,
+   "fill-B6": 0
+  }
+ },
+ "summary": {
+  "units": 6,
+  "lessons": 0,
+  "matter": 0,
+  "rungs": {
+   "L1": 0,
+   "L2": 0,
+   "L3": 6,
+   "L4": 0
+  },
+  "chosen": {
+   "A1": 0,
+   "A7": 0,
+   "fallback": 6
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "Moving Data",
+   "units": [
+    {
+     "id": "c1.u1",
+     "title": "Packet Switching",
+     "range": {
+      "from": 0,
+      "to": 5
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 8 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Telephone network reserved a full circuit for each call.",
+       "quote": "The telephone network of the twentieth century reserved a complete circuit for every call.",
+       "block": 2,
+       "loc": 2
+      },
+      {
+       "id": "c2",
+       "text": "Reserved circuit stayed idle when no one spoke, wasting capacity but ensuring steadiness.",
+       "quote": "The circuit stayed reserved even when nobody spoke, which wasted capacity but guaranteed a steady connection.",
+       "block": 2,
+       "loc": 2
+      },
+      {
+       "id": "c3",
+       "text": "Computer traffic consists of short bursts, making circuit reservation wasteful.",
+       "quote": "Computer traffic is different: it comes in short bursts separated by long silences, and reserving a circuit for it is extravagant.",
+       "block": 2,
+       "loc": 2
+      },
+      {
+       "id": "c4",
+       "text": "Packet switching divides messages into packets.",
+       "quote": "Packet switching cuts each message into small blocks called packets.",
+       "block": 3,
+       "loc": 2
+      },
+      {
+       "id": "c5",
+       "text": "Each packet carries its destination address in a header.",
+       "quote": "Every packet carries the address of its destination in a header and travels through the network on its own.",
+       "block": 3,
+       "loc": 2
+      },
+      {
+       "id": "c6",
+       "text": "Routers read packet headers and forward them hop-by-hop, sharing links.",
+       "quote": "Routers along the way read the header and forward the packet one hop closer, sharing each link among many conversations.",
+       "block": 3,
+       "loc": 2
+      },
+      {
+       "id": "c7",
+       "text": "Shared links can cause packets to wait in router queues.",
+       "quote": "Because links are shared, a packet may have to wait in a queue at a router.",
+       "block": 4,
+       "loc": 2
+      },
+      {
+       "id": "c8",
+       "text": "If a router's queue is full, it discards the packet.",
+       "quote": "If the queue is full the router simply discards the packet.",
+       "block": 4,
+       "loc": 2
+      },
+      {
+       "id": "c9",
+       "text": "Packets of the same message may travel different routes and arrive out of order.",
+       "quote": "Packets of one message may also take different routes and arrive out of order.",
+       "block": 4,
+       "loc": 2
+      },
+      {
+       "id": "c10",
+       "text": "The network layer gives only best-effort delivery, no guarantee.",
+       "quote": "The network layer makes no promise of delivery; it only makes a best effort.",
+       "block": 4,
+       "loc": 2
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "causes",
+       "phrase": "which wasted",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c1",
+       "type": "contrasts",
+       "phrase": "different from",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "which carries",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "enables",
+       "phrase": "routers read",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "causes",
+       "phrase": "may have to",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "causes",
+       "phrase": "if the queue",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c9",
+       "type": "enables",
+       "phrase": "may also take",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "supports",
+       "phrase": "makes no",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c1.u2",
+     "title": "Reliable Delivery",
+     "range": {
+      "from": 5,
+      "to": 10
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "9 verified claims joined by 8 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "TCP makes an unreliable packet service dependable for byte streams.",
+       "quote": "The Transmission Control Protocol turns the unreliable packet service into a dependable stream of bytes.",
+       "block": 6,
+       "loc": 2
+      },
+      {
+       "id": "c2",
+       "text": "Hosts exchange a three-way handshake before any data moves.",
+       "quote": "Before any data moves, the two hosts exchange three short messages, known as the three-way handshake, to agree on starting sequence numbers.",
+       "block": 6,
+       "loc": 2
+      },
+      {
+       "id": "c3",
+       "text": "Every byte sent after the handshake is numbered.",
+       "quote": "From then on every byte sent is numbered.",
+       "block": 6,
+       "loc": 2
+      },
+      {
+       "id": "c4",
+       "text": "Receiver acknowledges the next expected byte number.",
+       "quote": "The receiver answers with acknowledgements that state the number of the next byte it expects.",
+       "block": 7,
+       "loc": 2
+      },
+      {
+       "id": "c5",
+       "text": "Sender detects loss via timer expiry or three duplicate ACKs and retransmits.",
+       "quote": "The sender notices, either because a timer expires or because the same acknowledgement arrives three times, and it retransmits the missing segment.",
+       "block": 7,
+       "loc": 2
+      },
+      {
+       "id": "c6",
+       "text": "Sequence numbers let the receiver reorder segments and discard duplicates.",
+       "quote": "Sequence numbers also let the receiver put segments back in order and discard duplicates.",
+       "block": 8,
+       "loc": 2
+      },
+      {
+       "id": "c7",
+       "text": "An application sees exactly the written bytes in the same order.",
+       "quote": "An application that reads from a TCP connection therefore sees exactly the bytes that were written, in the same order, even though the packets underneath may have been lost, repeated or shuffled.",
+       "block": 8,
+       "loc": 2
+      },
+      {
+       "id": "c8",
+       "text": "Each ACK advertises the receiver's remaining buffer as a receive window.",
+       "quote": "Each acknowledgement advertises how much buffer space the receiver still has, called the receive window.",
+       "block": 9,
+       "loc": 2
+      },
+      {
+       "id": "c9",
+       "text": "Sender never sends more unacknowledged data than the receive window permits.",
+       "quote": "The sender never has more unacknowledged data in flight than that window allows, so a fast server cannot drown a small device.",
+       "block": 9,
+       "loc": 2
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "handshake part",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c1",
+       "type": "enables",
+       "phrase": "enables reliability",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "ack uses numbers",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "enables detection",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "enables",
+       "phrase": "ensures order",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "flow control part",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c9",
+       "type": "enables",
+       "phrase": "window limits",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c7",
+       "type": "supports",
+       "phrase": "prevents overflow",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c1.u3",
+     "title": "Congestion Control",
+     "range": {
+      "from": 10,
+      "to": 15
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 7 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Throughput fell by a thousand times.",
+       "quote": "the throughput of a link between two Berkeley sites fell by a factor of a thousand.",
+       "block": 11,
+       "loc": 2
+      },
+      {
+       "id": "c2",
+       "text": "Hosts retransmitted lost segments into overloaded routers, causing more loss.",
+       "quote": "Hosts were retransmitting lost segments into routers that were already overloaded, which caused still more loss.",
+       "block": 11,
+       "loc": 2
+      },
+      {
+       "id": "c3",
+       "text": "Senders must limit themselves for network health.",
+       "quote": "This congestion collapse showed that senders must also limit themselves for the sake of the network.",
+       "block": 11,
+       "loc": 2
+      },
+      {
+       "id": "c4",
+       "text": "Jacobson introduced a congestion window kept by the sender.",
+       "quote": "Van Jacobson answered with a second limit, the congestion window, kept by the sender.",
+       "block": 12,
+       "loc": 2
+      },
+      {
+       "id": "c5",
+       "text": "The window starts small and doubles each round-trip.",
+       "quote": "the window starts at a few segments and doubles every round trip.",
+       "block": 12,
+       "loc": 2
+      },
+      {
+       "id": "c6",
+       "text": "Exponential growth quickly reveals path capacity.",
+       "quote": "The growth is exponential, so the connection quickly discovers roughly how much the path can carry.",
+       "block": 12,
+       "loc": 2
+      },
+      {
+       "id": "c7",
+       "text": "After a threshold, the sender adds one segment per round-trip.",
+       "quote": "the sender switches to congestion avoidance and adds only one segment per round trip.",
+       "block": 13,
+       "loc": 2
+      },
+      {
+       "id": "c8",
+       "text": "A loss signal makes the sender cut the window in half.",
+       "quote": "the sender treats it as a signal of congestion and cuts the window in half.",
+       "block": 13,
+       "loc": 2
+      },
+      {
+       "id": "c9",
+       "text": "The pattern becomes a sawtooth of increase then decrease.",
+       "quote": "The result is a sawtooth pattern of additive increase and multiplicative decrease.",
+       "block": 13,
+       "loc": 2
+      },
+      {
+       "id": "c10",
+       "text": "Halving brings multiple flows toward equal share.",
+       "quote": "each halving brings their rates closer together, so they converge toward an equal share without talking to each other.",
+       "block": 14,
+       "loc": 3
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "showed that",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "causes",
+       "phrase": "caused still more loss",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "kept by the sender",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "enables",
+       "phrase": "so the connection",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c7",
+       "type": "precedes",
+       "phrase": "once the window passes",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c9",
+       "type": "supports",
+       "phrase": "The result is",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "enables",
+       "phrase": "each halving",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c7>c8",
+       "reason": "phrase"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "The Restless Earth",
+   "units": [
+    {
+     "id": "c2.u1",
+     "title": "Plates in Motion",
+     "range": {
+      "from": 15,
+      "to": 21
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 9 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The lithosphere is broken into about a dozen large rigid plates.",
+       "quote": "The outer shell of the Earth, the lithosphere, is broken into about a dozen large rigid plates.",
+       "block": 17,
+       "loc": 3
+      },
+      {
+       "id": "c2",
+       "text": "Plates ride on a hotter, weaker mantle layer and move a few centimetres per year.",
+       "quote": "They ride on a hotter, weaker layer of the mantle and move a few centimetres a year, about as fast as fingernails grow.",
+       "block": 17,
+       "loc": 3
+      },
+      {
+       "id": "c3",
+       "text": "Almost all geological activity occurs along plate boundaries.",
+       "quote": "Almost all geological activity is concentrated along the boundaries between plates.",
+       "block": 17,
+       "loc": 3
+      },
+      {
+       "id": "c4",
+       "text": "At mid-ocean ridges plates diverge, hot mantle rises, melts, and forms new crust.",
+       "quote": "At mid-ocean ridges two plates move apart. Hot mantle rock rises into the gap, melts, and freezes into new oceanic crust.",
+       "block": 18,
+       "loc": 3
+      },
+      {
+       "id": "c5",
+       "text": "Magnetic stripes on each side of ridges record reversals and proved sea-floor spreading.",
+       "quote": "Stripes of magnetised rock lie symmetrically on either side of each ridge, recording reversals of the magnetic field, and they were the evidence that convinced geologists in the 1960s that the sea floor spreads.",
+       "block": 18,
+       "loc": 3
+      },
+      {
+       "id": "c6",
+       "text": "At convergent boundaries the denser plate sinks into the mantle (subduction).",
+       "quote": "Where plates converge, the denser one sinks back into the mantle in a process called subduction.",
+       "block": 19,
+       "loc": 3
+      },
+      {
+       "id": "c7",
+       "text": "Deep ocean trenches mark where a plate bends downward.",
+       "quote": "Deep ocean trenches mark the places where a plate bends downward.",
+       "block": 19,
+       "loc": 3
+      },
+      {
+       "id": "c8",
+       "text": "Continental collisions crumple crust upward, forming mountains like the Himalaya.",
+       "quote": "When two continents collide neither can sink, and the crust crumples upward instead; the Himalaya are the result of India pressing into Asia.",
+       "block": 19,
+       "loc": 3
+      },
+      {
+       "id": "c9",
+       "text": "At transform boundaries plates slide past each other horizontally; e.g., San Andreas Fault.",
+       "quote": "At the third kind of boundary plates slide past one another horizontally. The San Andreas Fault in California is the best known example.",
+       "block": 20,
+       "loc": 3
+      },
+      {
+       "id": "c10",
+       "text": "Heat loss from Earth's interior, carried by mantle convection, powers plate motions.",
+       "quote": "The energy that drives all of this is the slow loss of heat from the interior of the planet, carried upward by convection in the mantle.",
+       "block": 20,
+       "loc": 3
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c3",
+       "type": "enables",
+       "phrase": "enables",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "enables",
+       "phrase": "enables",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "supports",
+       "phrase": "evidence for",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "enables",
+       "phrase": "marks places",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c8",
+       "type": "contrasts",
+       "phrase": "instead",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c3",
+       "type": "part-of",
+       "phrase": "boundary type",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c10",
+       "to": "c4",
+       "type": "enables",
+       "phrase": "drives",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c10",
+       "to": "c6",
+       "type": "enables",
+       "phrase": "drives",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c10",
+       "to": "c9",
+       "type": "enables",
+       "phrase": "drives",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c2.u2",
+     "title": "Earthquakes",
+     "range": {
+      "from": 21,
+      "to": 25
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 6 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Plates do not slide smoothly.",
+       "quote": "Plates do not slide smoothly.",
+       "block": 22,
+       "loc": 3
+      },
+      {
+       "id": "c3",
+       "text": "Rock near the fault bends and stores elastic strain.",
+       "quote": "the rock near the fault bends and stores elastic strain.",
+       "block": 22,
+       "loc": 3
+      },
+      {
+       "id": "c4",
+       "text": "When stress exceeds fault strength, rock snaps back in seconds.",
+       "quote": "When the stress exceeds the strength of the fault, the rock snaps back in seconds.",
+       "block": 22,
+       "loc": 3
+      },
+      {
+       "id": "c5",
+       "text": "This elastic rebound is an earthquake.",
+       "quote": "This elastic rebound is an earthquake.",
+       "block": 22,
+       "loc": 3
+      },
+      {
+       "id": "c6",
+       "text": "Rupture starts at the focus and spreads several kilometres per second.",
+       "quote": "The rupture starts at a point called the focus and spreads along the fault at several kilometres per second.",
+       "block": 23,
+       "loc": 3
+      },
+      {
+       "id": "c7",
+       "text": "It sends out seismic waves.",
+       "quote": "It sends out seismic waves.",
+       "block": 23,
+       "loc": 3
+      },
+      {
+       "id": "c8",
+       "text": "Fast compressional, then shear, then surface waves cause most building damage.",
+       "quote": "The fast compressional waves arrive first, followed by slower shear waves, and finally by surface waves, which cause most of the damage to buildings.",
+       "block": 23,
+       "loc": 3
+      },
+      {
+       "id": "c9",
+       "text": "Earthquake size is described by moment magnitude based on slipped area and displacement.",
+       "quote": "The size of an earthquake is described by its moment magnitude, which is based on the area of the fault that slipped and how far it moved.",
+       "block": 24,
+       "loc": 3
+      },
+      {
+       "id": "c10",
+       "text": "The magnitude scale is logarithmic; each step is about thirty-two times more energy.",
+       "quote": "The scale is logarithmic: each whole step corresponds to about thirty-two times more energy.",
+       "block": 24,
+       "loc": 3
+      },
+      {
+       "id": "c11",
+       "text": "The 1960 Chile earthquake (M 9.5) is the largest ever recorded.",
+       "quote": "The 1960 earthquake in Chile, at magnitude 9.5, is the largest ever recorded.",
+       "block": 24,
+       "loc": 3
+      }
+     ],
+     "relations": [
+      {
+       "from": "c3",
+       "to": "c4",
+       "type": "causes",
+       "phrase": "when stress exceeds",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "causes",
+       "phrase": "leads to",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "causes",
+       "phrase": "it sends",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "part-of",
+       "phrase": "of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "supports",
+       "phrase": "supports",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c11",
+       "to": "c10",
+       "type": "example-of",
+       "phrase": "example of",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c2.u3",
+     "title": "Volcanoes",
+     "range": {
+      "from": 25,
+      "to": 30
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 8 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Most volcanoes are above subduction zones.",
+       "quote": "Most volcanoes stand above subduction zones.",
+       "block": 26,
+       "loc": 3
+      },
+      {
+       "id": "c2",
+       "text": "The sinking plate carries water down and releases it around 100 km depth.",
+       "quote": "The sinking plate carries water down with it, and at about one hundred kilometres depth the water is driven out into the overlying mantle.",
+       "block": 26,
+       "loc": 3
+      },
+      {
+       "id": "c3",
+       "text": "Water lowers rock melting point, forming magma that rises.",
+       "quote": "Water lowers the melting point of the rock, magma forms, and being lighter than its surroundings it rises toward the surface.",
+       "block": 26,
+       "loc": 3
+      },
+      {
+       "id": "c4",
+       "text": "Eruption style depends on magma composition.",
+       "quote": "How a volcano erupts depends on its magma.",
+       "block": 27,
+       "loc": 3
+      },
+      {
+       "id": "c5",
+       "text": "Silica-rich magma is sticky, traps gas, causing explosive ash and pumice eruptions.",
+       "quote": "Magma rich in silica is sticky and traps gas, so pressure builds until it is released in an explosion of ash and pumice.",
+       "block": 27,
+       "loc": 3
+      },
+      {
+       "id": "c6",
+       "text": "Silica-poor magma is runny, lets gas escape, and produces lava flows.",
+       "quote": "Magma poor in silica is runny, lets gas escape easily, and pours out as lava flows, as on Hawaii and Iceland.",
+       "block": 27,
+       "loc": 3
+      },
+      {
+       "id": "c7",
+       "text": "Hawaii is far from plate boundaries and sits over a hotspot.",
+       "quote": "Hawaii lies far from any plate boundary. It sits over a hotspot, a column of unusually hot rock rising from deep in the mantle.",
+       "block": 28,
+       "loc": 4
+      },
+      {
+       "id": "c8",
+       "text": "Plate movement over the hotspot creates an island chain, each older than the next.",
+       "quote": "As the Pacific plate drifts across the hotspot, a chain of volcanic islands is produced, each older than the one that follows it.",
+       "block": 28,
+       "loc": 4
+      },
+      {
+       "id": "c9",
+       "text": "Rising magma causes tremors, ground swelling, and gas-release changes.",
+       "quote": "Rising magma causes swarms of small tremors, makes the ground swell by measurable amounts, and changes the gases released at the vents.",
+       "block": 29,
+       "loc": 4
+      },
+      {
+       "id": "c10",
+       "text": "Monitoring these signs lets volcanologists order evacuations before eruptions.",
+       "quote": "By watching these signs volcanologists have several times ordered evacuations days before a major eruption.",
+       "block": 29,
+       "loc": 4
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "enables",
+       "phrase": "carries water",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "causes",
+       "phrase": "lowers melting point",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c4",
+       "type": "supports",
+       "phrase": "determines eruption",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "example-of",
+       "phrase": "silica-rich example",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c6",
+       "type": "example-of",
+       "phrase": "silica-poor example",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "contrasts",
+       "phrase": "contrast silica",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "enables",
+       "phrase": "drifts across hotspot",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "enables",
+       "phrase": "allows evacuations",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  }
+ ],
+ "cost": {
+  "units": {
+   "c1.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u2": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u3": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c2.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c2.u2": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c2.u3": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   }
+  },
+  "total": {
+   "calls": 0,
+   "cachedCalls": 6,
+   "failed": 0,
+   "in": 0,
+   "out": 0,
+   "ms": 0,
+   "cost": 0,
+   "knownCost": 0
+  }
+ }
+}

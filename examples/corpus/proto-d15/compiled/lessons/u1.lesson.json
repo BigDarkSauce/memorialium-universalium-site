@@ -1,0 +1,177 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d15",
+  "authored": "hand",
+  "title": { "en": "Is justified true belief enough?", "ru": "Хватит ли трёх условий знания?" },
+  "lang": "en",
+  "languages": ["en", "ru"],
+  "source": {
+    "name": "original.pdf",
+    "path": "examples/protos/d15/original.pdf",
+    "hash": "8ccbfc5ccedff2a7",
+    "unit": "Introduction to Philosophy: Epistemology (ed. Brian C. Barnett, 2021), Chapter 1 “The Analysis of Knowledge” by Brian C. Barnett: The Traditional Analysis, Counterexamples to the Traditional Analysis, Box 2 “The Lottery Problem”, Revised Analyses and note 19; PDF pages 28-38",
+    "url": "https://press.rebus.community/intro-to-phil-epistemology/open/download?type=pdf",
+    "licence": "Introduction to Philosophy: Epistemology ... is licensed under a Creative Commons Attribution 4.0 International License, except where otherwise noted.",
+    "publisher": "The Rebus Community (Rebus Press)",
+    "pages": { "211": 28, "252": 33, "272": 34, "273": 34, "275": 34, "278": 35, "281": 35, "283": 36, "284": 36, "286": 36, "290": 36, "306": 38 }
+  },
+  "attribution": {
+    "en": "Brian C. Barnett, The Analysis of Knowledge, Chapter 1 of Introduction to Philosophy: Epistemology, ed. Brian C. Barnett, series ed. Christina Hendricks, The Rebus Community, 2021. Licensed under a Creative Commons Attribution 4.0 International License. Adapted: claims, cases and limits selected into an evidence map; the links between them are the lesson's reading. The book's images are not used.",
+    "ru": "Brian C. Barnett, The Analysis of Knowledge, глава 1 книги Introduction to Philosophy: Epistemology, ред. Brian C. Barnett, ред. серии Christina Hendricks, The Rebus Community, 2021. Лицензия Creative Commons Attribution 4.0 International. Адаптировано: утверждения, случаи и ограничения отобраны в карту доказательств; связи между ними — прочтение урока. Иллюстрации книги не используются."
+  },
+  "pattern": { "id": "B3" },
+  "question": {
+    "en": "Do the sheep and lottery cases show that knowledge is not justified true belief? What could a defender of that analysis give up to resist each?",
+    "ru": "Показывают ли случаи с овцой и с лотереей, что знание не есть обоснованное истинное убеждение? От чего может отказаться защитник этого анализа, чтобы устоять перед каждым?"
+  },
+  "model": {
+    "format": "mu-evid/1",
+    "methods": [
+      {
+        "id": "m.sheep", "design": "example",
+        "text": { "en": "The sheep-in-the-field case", "ru": "Случай с овцой в поле" },
+        "sample": null, "measure": null,
+        "quote": { "block": 273, "text": "You’re driving through sheep country. Passing a field, you seemingly see a sheep and think, “There’s a sheep in the field.”" }
+      },
+      {
+        "id": "m.pump", "design": "example",
+        "text": { "en": "Intuition pump: the real sheep removed", "ru": "Насос интуиции: настоящую овцу убрали" },
+        "sample": null, "measure": null,
+        "quote": { "block": 275, "text": "Consider a revised scenario: the real sheep has been removed." }
+      },
+      {
+        "id": "m.mirage", "design": "example",
+        "text": { "en": "Dharmottara’s mirage case", "ru": "Случай Дхармоттары с миражом" },
+        "sample": null, "measure": null,
+        "quote": { "block": 281, "text": "the Buddhist philosopher Dharmottara devised a case" }
+      },
+      {
+        "id": "m.lottery", "design": "example",
+        "text": { "en": "The lottery case", "ru": "Случай с лотереей" },
+        "sample": null, "measure": null,
+        "quote": { "block": 283, "text": "Suppose you have a ticket in the state lottery." }
+      }
+    ],
+    "claims": [
+      {
+        "id": "k.jtb", "kind": "proposal", "causal": false, "method": null,
+        "short": { "en": "Knowledge is justified true belief", "ru": "Традиционный анализ знания" },
+        "text": { "en": "The traditional analysis: knowledge is justified true belief; belief, truth and justification are each needed, and together they are enough.", "ru": "Традиционный анализ: знание есть обоснованное истинное убеждение; убеждение, истина и обоснование каждое необходимо, а вместе они достаточны." },
+        "quote": { "block": 211, "text": "This translation yields the traditional analysis of knowledge, or “JTB” analysis: knowledge is “justified true belief.”" },
+        "quotes": [{ "block": 271, "text": "its addition completes the analysis" }]
+      },
+      {
+        "id": "k.notsuff", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Some justified true beliefs fail", "ru": "Обоснованно, истинно, но не знание" },
+        "text": { "en": "Gettier argued by counterexamples: cases of justified true belief that are not knowledge. So the three conditions together are not enough.", "ru": "Геттиер возражал контрпримерами: это случаи обоснованного истинного убеждения, которые не являются знанием. Значит, трёх условий вместе недостаточно." },
+        "quote": { "block": 272, "text": "His counterexamples are cases of JTB that aren’t knowledge." }
+      },
+      {
+        "id": "k.case", "kind": "finding", "causal": false, "method": "m.sheep",
+        "short": { "en": "The sheep case: no knowledge", "ru": "Случай с овцой: не знание" },
+        "text": { "en": "You see a sheep-shaped rock and believe there is a sheep; a real one stands out of sight. Your belief is justified and true, yet you don’t know.", "ru": "Вы видите камень в форме овцы и верите, что в поле овца; настоящая стоит вне поля зрения. Убеждение обосновано и истинно, но вы не знаете." },
+        "quote": { "block": 273, "text": "The kicker: you’re looking at a sheep-shaped rock, or a wolf in sheep’s clothing!" },
+        "quotes": [{ "block": 273, "text": "Unbeknownst to you, there happens to be one out of sight, in some far-off corner of the field." }]
+      },
+      {
+        "id": "k.lottery", "kind": "finding", "causal": false, "method": "m.lottery",
+        "short": { "en": "Lottery: belief, but no knowledge", "ru": "Лотерея: убеждение есть, знания нет" },
+        "text": { "en": "You reason that your unchecked ticket lost, being one of many millions, and you are right: a justified true belief, yet “you never know”.", "ru": "Вы рассуждаете, что непроверенный билет проиграл, ведь он один из многих миллионов, и вы правы: обоснованное истинное убеждение, но «никогда не знаешь»." },
+        "quote": { "block": 283, "text": "But you reason that it’s a losing ticket, given that it’s only one of many millions." },
+        "quotes": [{ "block": 283, "text": "And you’re right: you lost." }]
+      },
+      {
+        "id": "k.plus", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Search for a fourth condition", "ru": "Поиск четвёртого условия" },
+        "text": { "en": "JTB+ accounts, the search Gettier prompted: knowledge is justified true belief plus a fourth condition that rules out the problem cases.", "ru": "Подходы JTB+, к поиску которых Геттиер побудил других: знание есть обоснованное истинное убеждение плюс четвёртое условие, исключающее проблемные случаи." },
+        "quote": { "block": 290, "text": "The idea is that knowledge is JTB plus some extra condition that rules out the problematic cases—JTB+ accounts." }
+      },
+      {
+        "id": "k.pump", "kind": "finding", "causal": false, "method": "m.pump",
+        "short": { "en": "Pump: you never knew", "ru": "Насос интуиции: знания не было" },
+        "text": { "en": "Remove the unseen sheep: nothing changes for you, and now you clearly don’t know. So you didn’t know in the first place.", "ru": "Уберите невидимую овцу: для вас ничего не меняется, и теперь вы явно не знаете. Значит, вы не знали и с самого начала." },
+        "quote": { "block": 278, "text": "Since your state of knowledge is untouched by the revision, you didn’t know in the first place." }
+      },
+      {
+        "id": "k.attested", "kind": "finding", "causal": false, "method": "m.mirage",
+        "short": { "en": "Known widely", "ru": "Известно в разных эпохах, культурах" },
+        "text": { "en": "Long before Gettier, Dharmottara described a desert traveller who sees a mirage where real water lies under a rock: justified true belief without knowledge.", "ru": "Задолго до Геттиера Дхармоттара описал путника в пустыне: он видит мираж там, где под камнем есть настоящая вода. Обоснованное истинное убеждение без знания." },
+        "quote": { "block": 281, "text": "Spanning time and culture, such intuitions are widely and independently attested." }
+      },
+      {
+        "id": "k.bite", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Intuitions may be wrong", "ru": "Или: интуиции ошибаются" },
+        "text": { "en": "Some bite the bullet and keep the traditional analysis: intuitions favour the counterexamples, but intuitions are sometimes wrong.", "ru": "Некоторые стоят на своём и сохраняют традиционный анализ: интуиции на стороне контрпримеров, но интуиции иногда ошибаются." },
+        "quote": { "block": 306, "text": "Yes, intuitions favor them. But sometimes intuitions are wrong." },
+        "quotes": [{ "block": 306, "text": "Others prefer to bite the bullet, dig in their heels, and revert to pre-Gettier tradition." }]
+      },
+      {
+        "id": "k.escape", "kind": "assertion", "causal": false, "method": null,
+        "short": { "en": "Or: deny the justification", "ru": "Или: отрицать обоснованность" },
+        "text": { "en": "To keep the analysis, one might deny that the belief that you lost is justified: perhaps only “you probably lost” is.", "ru": "Чтобы сохранить анализ, можно отрицать, что убеждение «вы проиграли» обосновано: возможно, обосновано лишь «вы, вероятно, проиграли»." },
+        "quote": { "block": 284, "text": "one might explain lack of knowledge via the JTB analysis by denying justification for the belief that you lost" },
+        "quotes": [{ "block": 284, "text": "Perhaps what’s justified is merely the belief that you probably lost." }]
+      }
+    ],
+    "results": [
+      {
+        "id": "r.sheep", "method": "m.sheep", "claim": "k.case",
+        "text": { "en": "Intuitively, you don’t know there’s a sheep.", "ru": "Интуитивно вы не знаете, что там овца." },
+        "quote": { "block": 273, "text": "Intuitively, you don’t know there’s a sheep." }
+      },
+      {
+        "id": "r.pump", "method": "m.pump", "claim": "k.pump",
+        "text": { "en": "In the revised scenario it is clear you don’t know.", "ru": "В изменённом сценарии ясно, что вы не знаете." },
+        "quote": { "block": 278, "text": "But in the revised scenario, it’s clear you don’t know: a sheep you don’t know about can’t help you know there’s a sheep." }
+      },
+      {
+        "id": "r.mirage", "method": "m.mirage", "claim": "k.attested",
+        "text": { "en": "The traveller has a justified true belief without knowledge.", "ru": "У путника обоснованное истинное убеждение без знания." },
+        "quote": { "block": 281, "text": "a desert traveler seeing a water mirage where there is real water underneath a rock has a justified true belief without knowledge" }
+      },
+      {
+        "id": "r.lottery", "method": "m.lottery", "claim": "k.lottery",
+        "text": { "en": "A justified true belief, but “you never know”.", "ru": "Обоснованное истинное убеждение, но «никогда не знаешь»." },
+        "quote": { "block": 283, "text": "You have a justified true belief, but as the New York State lottery motto says, “Hey, you never know.”" }
+      }
+    ],
+    "limits": [
+      {
+        "id": "l.heavy", "of": "k.jtb", "effect": "bounds",
+        "text": { "en": "Perhaps infants and animals know without justification; if so, the analysis is meant only for heavyweight knowledge, not their lightweight knowledge.", "ru": "Возможно, младенцы и животные знают без обоснования; если так, анализ рассчитан лишь на «весомое» знание, а не на их «лёгкое» знание." },
+        "quote": { "block": 252, "text": "The traditional analysis is meant to capture this heavyweight variety." }
+      },
+      {
+        "id": "l.share", "of": "k.case", "effect": "weakens",
+        "text": { "en": "You may not share this intuition at first; the author did not.", "ru": "Эту интуицию можно поначалу не разделять; автор тоже не разделял." },
+        "quote": { "block": 275, "text": "You may not initially share this intuition (I didn’t at first)." }
+      },
+      {
+        "id": "l.both", "of": "k.lottery", "effect": "weakens",
+        "text": { "en": "Intuition can cut both ways: some say they know they would lose.", "ru": "Интуиция работает в обе стороны: кто-то говорит, что знает, что проиграет." },
+        "quote": { "block": 286, "text": "So, it appears, intuition can cut both ways." }
+      },
+      {
+        "id": "l.elusive", "of": "k.plus", "effect": "weakens",
+        "text": { "en": "The extra condition remains elusive.", "ru": "Дополнительное условие по-прежнему ускользает." },
+        "quote": { "block": 290, "text": "Suffice it to say that the extra condition remains elusive." }
+      },
+      {
+        "id": "l.shift", "of": "k.escape", "effect": "weakens",
+        "text": { "en": "The move does not clearly solve the problem; it shifts it to a problem for justification.", "ru": "Этот ход не столько решает задачу, сколько переносит её на обоснование." },
+        "quote": { "block": 284, "text": "this subtle move doesn’t clearly solve the problem so much as shift it to a separate problem for justification" }
+      }
+    ],
+    "relations": [
+      { "id": "e.notsuff", "from": "k.notsuff", "to": "k.jtb", "type": "undermines", "inference": false, "quote": { "block": 272, "text": "Gettier argued against the traditional analysis by counterexamples (examples that refute)." } },
+      { "id": "e.case", "from": "k.case", "to": "k.notsuff", "type": "supports", "inference": false, "quote": { "block": 272, "text": "Such examples are called Gettier cases." } },
+      { "id": "e.refute", "from": "k.case", "to": "k.jtb", "type": "undermines", "inference": false, "quote": { "block": 273, "text": "Normally, this suffices for knowledge: you have a belief, a visual perception supports it, and there’s a sheep in the field." } },
+      { "id": "e.lottery", "from": "k.lottery", "to": "k.notsuff", "type": "supports", "inference": false, "quote": { "block": 283, "text": "Lottery cases present a further challenge to the JTB analysis." } },
+      { "id": "e.plus", "from": "k.plus", "to": "k.notsuff", "type": "depends-on", "inference": false, "quote": { "block": 290, "text": "Gettier never published a solution to his own problem, but he did prompt others to search for a fourth condition on knowledge." } },
+      { "id": "e.pump", "from": "k.pump", "to": "k.case", "type": "supports", "inference": false, "quote": { "block": 275, "text": "Sometimes intuitions need to be massaged or pumped before they surface." } },
+      { "id": "e.attested", "from": "k.attested", "to": "k.case", "type": "supports", "inference": false, "quote": { "block": 281, "text": "Thinkers had discovered this Gettier problem long before Gettier rediscovered it and made it famous" } },
+      { "id": "e.bite", "from": "k.bite", "to": "k.case", "type": "undermines", "inference": false, "quote": { "block": 306, "text": "dismisses intuitive counterexamples as weird conceptual hiccups" } },
+      { "id": "e.escape", "from": "k.escape", "to": "k.lottery", "type": "undermines", "inference": false, "quote": { "block": 284, "text": "one might explain lack of knowledge via the JTB analysis by denying justification for the belief that you lost" } }
+    ]
+  }
+}

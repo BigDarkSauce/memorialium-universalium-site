@@ -1,0 +1,39 @@
+{
+  "format": "mu-corpus/1",
+  "note": "Public test documents for the S6 pipeline. Each is fetched by tools/corpus-fetch.mjs into its own directory, read only, never executed. Licences as stated by the publisher; checked against the fetched text where it says so.",
+  "documents": [
+    {
+      "id": "tqmp-adjusted-se",
+      "kind": "pdf",
+      "fresh": true,
+      "url": "https://www.tqmp.org/RegularArticles/vol15-3/p226/p226.pdf",
+      "title": "Correlation-adjusted standard errors and confidence intervals for within-subject designs (Cousineau, The Quantitative Methods for Psychology 15(3), 2019)",
+      "publisher": "The Quantitative Methods for Psychology",
+      "licence": "CC BY, as the article states (checked in the extracted text)",
+      "attribution": { "by": "Denis Cousineau", "licence": "CC BY", "adapted": true, "en": "Adapted from \"Correlation-adjusted standard errors and confidence intervals for within-subject designs\" by Denis Cousineau, CC BY.", "ru": "Адаптировано по материалу «Correlation-adjusted standard errors and confidence intervals for within-subject designs», автор: Denis Cousineau, CC BY." },
+      "shape": "scientific paper with equations, multi-column layout"
+    },
+    {
+      "id": "tqmp-se-activity",
+      "kind": "pdf",
+      "fresh": true,
+      "url": "https://www.tqmp.org/Vignettes/vol16-2/v004/v004.pdf",
+      "title": "In-class activity comparing standard errors as a function of sample size (Cousineau, The Quantitative Methods for Psychology 16(2), 2020)",
+      "publisher": "The Quantitative Methods for Psychology",
+      "licence": "CC BY: the extracted text states \"Creative Commons Attribution License (CC BY)\"",
+      "attribution": { "by": "Denis Cousineau", "licence": "CC BY", "adapted": true, "en": "Adapted from \"In-class activity comparing standard errors as a function of sample size\" by Denis Cousineau, CC BY.", "ru": "Адаптировано по материалу «In-class activity comparing standard errors as a function of sample size», автор: Denis Cousineau, CC BY." },
+      "shape": "short teaching vignette on sampling distributions, two-column layout"
+    },
+    {
+      "id": "nsw-romanov-deck",
+      "kind": "pptx",
+      "fresh": true,
+      "url": "https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/hsie/hsie-y11-modern-history-decline-of-romanov-dynasty-slide-deck.pptx",
+      "title": "The decline and fall of the Romanov dynasty, slide deck (Modern History, Year 11)",
+      "publisher": "NSW Department of Education",
+      "licence": "CC BY 4.0 except logos and trademark-protected material, as the deck states (checked in the extracted text)",
+      "attribution": { "by": "NSW Department of Education", "licence": "CC BY 4.0", "adapted": true, "en": "Adapted from \"The decline and fall of the Romanov dynasty\" by NSW Department of Education, CC BY 4.0.", "ru": "Адаптировано по материалу «The decline and fall of the Romanov dynasty», автор: NSW Department of Education, CC BY 4.0." },
+      "shape": "sparse presentation slides, a non-science discipline"
+    }
+  ]
+}

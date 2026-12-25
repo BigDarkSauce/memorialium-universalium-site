@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    The policy the whole app runs under. Nothing inline runs except the import map below (named by
+    its hash); eval and new Function are refused; requests go only to this origin, the model
+    providers and catalogues listed in js/app/model/prefs.js, and this computer (a local bridge).
+    tests/app-csp.test.mjs fails when this list and that one differ, or when the import map changes
+    without its hash. Styles come only from this origin's style sheets: no style attribute is
+    allowed either (there is no style-src-attr, so style-src 'self' covers attributes too), and
+    scripts set styles through the CSSOM, which the policy does not restrict.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1Wj7qp8Degxgzyge4fqmj7eFfDFpTVmAVHVkL0BGWnU='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com https://api.openai.com https://openrouter.ai https://api.groq.com https://api.deepseek.com https://oai.endpoints.kepler.ai.cloud.ovh.net https://api.crossref.org https://api.openalex.org https://www.ebi.ac.uk https://api.datacite.org https://*.wikipedia.org https://archive.org https://hn.algolia.com https://api.stackexchange.com https://api.github.com https://api.bsky.app https://www.youtube.com http://127.0.0.1:* http://localhost:*; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1e7d3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1822" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Compiles a PDF or PowerPoint into interactive, model-backed lessons.">
+  <title>Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="./vendor/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./vendor/fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/controls.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="mu-skip" href="#app">Skip to the lesson</a>
+
+  <noscript>
+    <div class="mu-boot">
+      <h1>Memorialium Universalium</h1>
+      <p>This page builds its lessons in the browser, so it needs JavaScript. Turn it on for this page and reload.</p>
+    </div>
+  </noscript>
+
+  <!-- Shown by the script below when WebGL is missing. Plates are drawn in SVG and work without it. -->
+  <p class="mu-toast" id="mu-no-webgl" role="status" hidden>
+    This browser has no WebGL, so 3D pop-outs are switched off. Every plate still works in 2D.
+    <button class="mu-btn--quiet" type="button" data-dismiss>Dismiss</button>
+  </p>
+
+  <main id="app" tabindex="-1">
+    <div class="mu-boot" id="mu-boot" role="status">
+      <p class="mu-caps">Memorialium Universalium</p>
+      <p class="mu-caption" id="mu-boot-text">Lighting the lamps&hellip;</p>
+    </div>
+  </main>
+
+  <script type="module" src="./js/app/main.js" id="mu-main"></script>
+  <!-- A classic script, so it runs before the deferred module above: the WebGL probe, and what to say
+       if the module cannot be fetched. It is a file because the policy allows no inline script. -->
+  <script src="./js/app/preboot.js"></script>
+</body>
+</html>

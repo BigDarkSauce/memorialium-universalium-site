@@ -1,0 +1,170 @@
+{
+  "format": "mu-lesson/1",
+  "id": "l-c2.u2",
+  "unit": "c2.u2",
+  "title": "Building Sugar",
+  "grammar": "inquiry",
+  "question": "Why does a cycle that absorbs no light stop in the dark?",
+  "hook": {
+    "kind": "paradox",
+    "text": "The Calvin cycle absorbs no light at all. Yet switch the light off and a leaf stops making sugar within minutes.",
+    "resolvedIn": "s4"
+  },
+  "instruments": [
+    {
+      "id": "cycle",
+      "kind": "process",
+      "title": "One turn of the Calvin cycle",
+      "epistemic": {
+        "represents": "The three stages one molecule of carbon dioxide passes through in the stroma",
+        "question": "In what order does the cycle work, and where does it spend energy?",
+        "assumptions": ["The stages follow one another without overlap"],
+        "simplifications": ["Intermediate molecules inside each stage are left out"],
+        "behaviour": "deterministic",
+        "establishes": ["The order of the stages and that the last one feeds the first"],
+        "cannot": ["Show rates or quantities: nothing here says how fast or how much"],
+        "check": {
+          "kind": "check",
+          "prompt": "Which stage makes the next turn possible?",
+          "options": [
+            { "text": "Fixation", "why": "No: fixation uses up the five-carbon sugar; it does not restore it." },
+            { "text": "Reduction", "why": "No: reduction makes the three-carbon sugar, part of which leaves." },
+            { "text": "Regeneration", "why": "Yes: it rebuilds ribulose bisphosphate, the molecule fixation starts from." }
+          ],
+          "answer": 2
+        }
+      },
+      "nodes": [
+        { "id": "fix", "label": "Fixation", "claims": ["k2"] },
+        { "id": "red", "label": "Reduction", "claims": ["k3"] },
+        { "id": "regen", "label": "Regeneration", "claims": ["k4"] }
+      ],
+      "edges": [
+        { "id": "e1", "from": "fix", "to": "red", "label": "three-carbon molecules" },
+        { "id": "e2", "from": "red", "to": "regen", "label": "five of every six" },
+        { "id": "e3", "from": "regen", "to": "fix", "label": "ribulose bisphosphate" }
+      ],
+      "layout": "ring"
+    },
+    {
+      "id": "supply",
+      "kind": "statechart",
+      "title": "The cycle and its supplies",
+      "epistemic": {
+        "represents": "Whether the cycle can turn, given light and a stock of ATP and NADPH",
+        "question": "What happens to the cycle when the light goes off?",
+        "assumptions": ["In the light the light reactions replace ATP and NADPH as fast as the cycle spends them"],
+        "simplifications": ["The stock is counted in whole turns", "A stock of two turns is illustrative; the document says only that supplies run out within minutes"],
+        "behaviour": "deterministic",
+        "establishes": ["That the cycle keeps turning in the dark only while stored supplies last", "That it never stalls while the light is on"],
+        "cannot": ["Say how many minutes the stock lasts"],
+        "check": {
+          "kind": "check",
+          "prompt": "The light goes off with the stock full. How many turns complete before the stall?",
+          "options": [
+            { "text": "0 turns", "why": "No: supplies already made are still there to spend.", "value": 0 },
+            { "text": "2 turns", "why": "Yes: each dark turn spends one of the two in stock.", "value": 2 }
+          ],
+          "answer": 1,
+          "computed": { "expr": "2 - stock", "path": ["dusk", "dark", "dark"] }
+        }
+      },
+      "nodes": [
+        { "id": "running", "label": "Turning", "kind": "initial" },
+        { "id": "stalled", "label": "Stalled", "kind": "state" }
+      ],
+      "vars": {
+        "stock": { "label": "Turns the stored supplies allow", "type": "int", "min": 0, "max": 2, "init": 2, "unit": "turns", "source": "illustrative", "claim": "k5" },
+        "light": { "label": "Light", "type": "enum", "values": ["on", "off"], "init": "on", "source": "document", "claim": "k1" }
+      },
+      "edges": [
+        { "id": "lit", "from": "running", "to": "running", "label": "turn", "guard": "light == 'on'" },
+        { "id": "dusk", "from": "running", "to": "running", "label": "light off", "guard": "light == 'on'", "effect": { "light": "'off'" } },
+        { "id": "dark", "from": "running", "to": "running", "label": "turn", "guard": "light == 'off' && stock > 0", "effect": { "stock": "stock - 1" } },
+        { "id": "stall", "from": "running", "to": "stalled", "label": "turn", "guard": "light == 'off' && stock == 0" },
+        { "id": "dawn", "from": "stalled", "to": "running", "label": "light on", "effect": { "light": "'on'", "stock": "2" } }
+      ],
+      "props": [
+        { "id": "never-lit-stall", "kind": "never", "expr": "state == 'stalled' && light == 'on'", "expect": "holds", "text": "The cycle never stalls while the light is on" },
+        { "id": "stall-means-empty", "kind": "invariant", "expr": "state != 'stalled' || stock == 0", "expect": "holds", "text": "A stalled cycle has no supplies left" },
+        { "id": "dark-stalls", "kind": "reach", "state": "stalled", "expect": "holds", "text": "Darkness can stall the cycle" },
+        { "id": "light-restarts", "kind": "always-can-reach", "expr": "state == 'running' && stock == 2", "expect": "holds", "text": "Light always brings the cycle back with full supplies" }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1", "phase": "curiosity", "title": "A cycle that needs no light",
+      "say": "The Calvin cycle runs in the stroma and absorbs no light itself. Still, in darkness it stops within minutes.",
+      "show": { "ref": "cycle", "view": { "reveal": [], "frame": "overview" } },
+      "claims": ["k1"]
+    },
+    {
+      "id": "s2", "phase": "orientation", "title": "Three stages, one loop",
+      "say": "Fixation attaches carbon dioxide to a five-carbon sugar. Reduction turns the pieces into a three-carbon sugar. Regeneration rebuilds the five-carbon sugar, so the cycle can turn again.",
+      "show": { "ref": "cycle", "view": { "reveal": "all", "frame": "overview", "play": { "path": ["e1", "e2", "e3"] }, "mark": [{ "id": "red", "as": "ATP + NADPH" }, { "id": "regen", "as": "ATP" }] } },
+      "claims": ["k2", "k3", "k4"]
+    },
+    {
+      "id": "s3", "phase": "prediction", "title": "Lights off",
+      "say": "The cycle is turning in full light with its supplies stocked. Now the light goes off.",
+      "show": { "ref": "supply", "view": { "reveal": ["running"], "focus": ["running"], "set": { "light": "off", "stock": 2 }, "frame": "overview" } },
+      "ask": {
+        "kind": "predict",
+        "prompt": "The cycle absorbs no light. What happens to it in the dark?",
+        "options": [
+          { "text": "It keeps turning: light was never an input", "why": "This forgets that the light reactions make its ATP and NADPH." },
+          { "text": "It stops the instant the light goes", "why": "Not at once: supplies already made are still there to spend." },
+          { "text": "It turns a little longer, then stalls", "why": "Yes: it spends what is stored, and nothing replaces it." }
+        ],
+        "answer": 2,
+        "confidence": true
+      },
+      "claims": ["k5"]
+    },
+    {
+      "id": "s4", "phase": "explanation", "title": "Running on what is stored",
+      "say": "Each dark turn spends stored ATP and NADPH, and nothing replaces them. When the stock is gone the next turn stalls. The cycle depends on light at one remove.",
+      "show": { "ref": "supply", "view": { "reveal": "all", "play": { "path": ["dusk", "dark", "dark", "stall"] }, "frame": "mechanism" } },
+      "reveal": "rule",
+      "claims": ["k1", "k5", "k6"]
+    },
+    {
+      "id": "s5", "phase": "consequence", "title": "What leaves the loop",
+      "say": "Only one of every six three-carbon sugars leaves; five go back into regeneration. Three turns fix three molecules of carbon dioxide and yield one spare sugar.",
+      "show": { "ref": "cycle", "view": { "reveal": "all", "focus": ["e2"], "frame": "component" } },
+      "claims": ["k7", "k8"]
+    },
+    {
+      "id": "s6", "phase": "transfer", "title": "The same shape elsewhere",
+      "say": "A process can depend on something it never touches, through the supplies that thing provides. Look for the stock that runs out.",
+      "show": { "ref": "supply", "view": { "reveal": "all", "frame": "overview" } },
+      "reveal": "transfer",
+      "ask": {
+        "kind": "transfer",
+        "prompt": "An unplugged phone works for hours, then shuts down. While it still works, which state of the chart is it in?",
+        "options": [
+          { "text": "Stalled", "why": "No: it is still working, so the stock is not yet empty." },
+          { "text": "Turning, light off, stock left", "why": "Yes: it runs on what is stored, and nothing replaces it." }
+        ],
+        "answer": 1
+      },
+      "claims": ["k9"]
+    }
+  ],
+  "claims": [
+    { "id": "k1", "text": "The cycle absorbs no light, yet stops within minutes in darkness.", "basis": "document", "anchor": { "block": 22, "loc": 2, "quote": "No light is absorbed in the cycle itself, yet it stops within minutes in darkness because its supplies run out." } },
+    { "id": "k2", "text": "The cycle begins with carbon fixation.", "basis": "document", "anchor": { "block": 23, "loc": 2, "quote": "The first step is carbon fixation." } },
+    { "id": "k3", "text": "Reduction spends ATP and NADPH.", "basis": "document", "anchor": { "block": 24, "loc": 3, "quote": "the three-carbon molecules are reduced using ATP and NADPH" } },
+    { "id": "k4", "text": "Regeneration rebuilds the starting sugar at the cost of more ATP.", "basis": "document", "anchor": { "block": 25, "loc": 3, "quote": "at the cost of more ATP, to regenerate ribulose bisphosphate so that the cycle can turn again" } },
+    { "id": "k5", "text": "A stock that lasts two turns is an illustration of supplies that run out.", "basis": "author" },
+    { "id": "k6", "text": "ATP and NADPH come from the light reactions.", "basis": "document", "anchor": { "block": 22, "loc": 2, "quote": "It uses the ATP and NADPH from the light reactions to turn carbon dioxide into sugar." } },
+    { "id": "k7", "text": "One of every six three-carbon sugars leaves the cycle.", "basis": "document", "anchor": { "block": 24, "loc": 3, "quote": "One of every six of these leaves the cycle and is the real output of photosynthesis." } },
+    { "id": "k8", "text": "Three turns yield one spare three-carbon sugar.", "basis": "document", "anchor": { "block": 25, "loc": 3, "quote": "Three turns of the Calvin cycle fix three molecules of carbon dioxide and yield one spare three-carbon sugar" } },
+    { "id": "k9", "text": "Dependence through a stored supply appears in other systems too.", "basis": "author" }
+  ],
+  "intents": [
+    { "kind": "encyclopedia", "query": "Calvin cycle" },
+    { "kind": "journal", "query": "Calvin cycle regulation light dark" }
+  ]
+}

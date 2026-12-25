@@ -1,0 +1,159 @@
+{
+  "format": "mu-lesson/2",
+  "id": "s7-a6-calvin",
+  "authored": "hand",
+  "languages": ["en", "ru"],
+  "source": {
+    "name": "bookmarked.pdf",
+    "hash": "7376938a851a61f0",
+    "unit": "Bookmarked test document, section 'Building Sugar' (pages 2-3)",
+    "licence": "The project's own test document: its prose was written for this project (tools/fixtures/prose-en.mjs) and rendered to PDF by tools/fixtures/render_pdf.py.",
+    "path": "examples/docs/bookmarked.pdf"
+  },
+  "attribution": {
+    "en": "Memorialium Universalium test document 'bookmarked', section 'Building Sugar', written for this project. Adapted into a lesson: the counts are the document's; how the ATP is shared between two steps, the closing summary and the worked ring with one wrong count are ours, and marked so.",
+    "ru": "Тестовый документ Memorialium Universalium «bookmarked», раздел «Building Sugar», написан для этого проекта. Переработано в урок: числа взяты из документа; как АТФ делится между двумя шагами, итоговый вывод и разобранное кольцо с одним неверным числом — наши, и так отмечены."
+  },
+  "pattern": { "id": "A6" },
+  "model": {
+    "format": "mu-cycle/1",
+    "element": "C",
+    "basis": 3,
+    "carrier": "rubp",
+    "species": [
+      { "id": "co2", "label": { "en": "carbon dioxide", "ru": "углекислый газ" }, "short": { "en": "CO₂", "ru": "CO₂" }, "atoms": { "C": 1 } },
+      { "id": "rubp", "label": { "en": "RuBP, five-carbon sugar", "ru": "РуБФ, пятиуглеродный сахар" }, "short": { "en": "RuBP", "ru": "РуБФ" }, "atoms": { "C": 5 } },
+      { "id": "pga", "label": { "en": "three-carbon molecule", "ru": "трёхуглеродная молекула" }, "atoms": { "C": 3 } },
+      { "id": "g3p", "label": { "en": "three-carbon sugar", "ru": "трёхуглеродный сахар" }, "short": { "en": "sugar", "ru": "сахар" }, "atoms": { "C": 3 } }
+    ],
+    "currencies": [
+      { "id": "atp", "label": { "en": "ATP", "ru": "АТФ" } },
+      { "id": "nadph", "label": { "en": "NADPH", "ru": "НАДФН" } }
+    ],
+    "steps": [
+      { "id": "s.fix", "label": { "en": "carbon fixation", "ru": "фиксация углерода" }, "in": [{ "species": "co2", "n": 3 }, { "species": "rubp", "n": 3 }], "out": [{ "species": "pga", "n": 6 }], "uses": {}, "claims": ["c.fix", "c.totals"] },
+      { "id": "s.reduce", "label": { "en": "reduction", "ru": "восстановление" }, "in": [{ "species": "pga", "n": 6 }], "out": [{ "species": "g3p", "n": 6 }], "uses": { "atp": 6, "nadph": 6 }, "inferred": ["atp"], "claims": ["c.reduce", "c.totals", "c.split"] },
+      { "id": "s.regen", "label": { "en": "regeneration", "ru": "регенерация" }, "in": [{ "species": "g3p", "n": 5 }], "out": [{ "species": "rubp", "n": 3 }], "uses": { "atp": 3 }, "inferred": ["atp"], "claims": ["c.regen", "c.leave", "c.split"] }
+    ],
+    "behaviours": [
+      { "id": "b.three", "turns": 3, "fed": { "co2": 3 }, "made": { "g3p": 1 }, "uses": { "atp": 9, "nadph": 6 }, "claims": ["c.totals"] },
+      { "id": "b.sixth", "share": { "species": "g3p", "leaves": 1, "of": 6 }, "claims": ["c.leave"] }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      { "id": "c.where", "type": "claim", "name": "the Calvin cycle takes place in the stroma, around the thylakoids", "provenance": "SOURCE", "quote": "The Calvin cycle takes place in the stroma, the fluid that surrounds the thylakoids.", "anchor": { "page": 2 } },
+      { "id": "c.uses", "type": "claim", "name": "the cycle uses ATP and NADPH from the light reactions to turn carbon dioxide into sugar", "provenance": "SOURCE", "quote": "It uses the ATP and NADPH from the light reactions to turn carbon dioxide into sugar.", "anchor": { "page": 2 } },
+      { "id": "c.fix", "type": "claim", "name": "rubisco joins one carbon dioxide to a five-carbon sugar; the product splits into two three-carbon molecules", "provenance": "SOURCE", "quote": "The enzyme rubisco attaches a molecule of carbon dioxide to a five-carbon sugar called ribulose bisphosphate. The six-carbon product is unstable and splits at once into two three-carbon molecules.", "anchor": { "page": 2 } },
+      { "id": "c.reduce", "type": "claim", "name": "the three-carbon molecules are reduced with ATP and NADPH to a three-carbon sugar phosphate", "provenance": "SOURCE", "quote": "In the second stage the three-carbon molecules are reduced using ATP and NADPH, producing a sugar phosphate with three carbons.", "anchor": { "page": 3 } },
+      { "id": "c.leave", "type": "claim", "name": "one of every six three-carbon sugars leaves the cycle as its output", "provenance": "SOURCE", "quote": "One of every six of these leaves the cycle and is the real output of photosynthesis.", "anchor": { "page": 3 } },
+      { "id": "c.regen", "type": "claim", "name": "the other five are rearranged, spending more ATP, to make ribulose bisphosphate again", "provenance": "SOURCE", "quote": "The remaining five molecules are rearranged, at the cost of more ATP, to regenerate ribulose bisphosphate so that the cycle can turn again.", "anchor": { "page": 3 } },
+      { "id": "c.totals", "type": "claim", "name": "three turns fix three carbon dioxide and yield one spare three-carbon sugar, spending nine ATP and six NADPH", "provenance": "SOURCE", "quote": "Three turns of the Calvin cycle fix three molecules of carbon dioxide and yield one spare three-carbon sugar, consuming nine ATP and six NADPH along the way.", "anchor": { "page": 3 } },
+      { "id": "c.split", "type": "claim", "name": "of the nine ATP of three turns, six go to reduction (one for each three-carbon molecule reduced) and three to regeneration", "provenance": "INFERENCE", "premises": ["c.totals", "c.enzymes"] },
+      { "id": "c.enzymes", "type": "claim", "name": "one ATP is spent per three-carbon molecule reduced, and one per five-carbon acceptor regenerated (outside knowledge, not in the document)", "provenance": "EXTERNAL", "record": { "source": "biochemistry background (phosphoglycerate kinase in reduction, phosphoribulokinase in regeneration)", "id": "Calvin cycle ATP split 6 + 3", "fetched": "not fetched", "note": "The document gives only the total of nine ATP for three turns; the six-and-three split rests on this outside knowledge, written from memory and not fetched." } },
+      { "id": "c.ring", "type": "claim", "name": "carbon in equals carbon out at every step, and the carrier is made again exactly: only the spare sugar leaves", "provenance": "INFERENCE", "premises": ["c.fix", "c.reduce", "c.regen", "c.totals"] },
+      { "id": "c.work", "type": "claim", "name": "the worked ring with one wrong count is the lesson's example, not the document's", "provenance": "ILLUSTRATION" }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [{ "id": "q1", "answerNode": "n5" }, { "id": "q2", "answerNode": "m5" }],
+    "nodes": [
+      { "id": "n1", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.where", "also": ["c.uses"], "needs": [], "shows": { "steps": ["s.fix"], "focus": [] } },
+      { "id": "n2", "question": "q1", "kind": "part", "type": "mechanism", "claim": "c.fix", "needs": ["n1"], "shows": { "focus": ["s.fix", "pga"] } },
+      { "id": "n3", "question": "q1", "kind": "part", "type": "mechanism", "claim": "c.reduce", "also": ["c.split"], "needs": ["n2"], "shows": { "steps": ["s.reduce"], "focus": ["s.reduce"] } },
+      { "id": "n4", "question": "q1", "kind": "name", "type": "mechanism", "claim": "c.regen", "needs": ["n3"], "shows": { "steps": ["s.regen"], "focus": ["s.regen"] }, "act": { "type": "transfer", "form": "carrier", "options": ["g3p", "rubp", "co2"], "choices": ["g3p", "rubp", "co2"] } },
+      { "id": "n5", "question": "q1", "kind": "rebuild", "type": "principle", "claim": "c.regen", "also": ["c.fix", "c.reduce"], "needs": ["n4"], "shows": { "focus": ["s.fix", "s.reduce", "s.regen"] }, "act": { "type": "rebuild", "form": "order", "steps": ["s.fix", "s.reduce", "s.regen"] } },
+      { "id": "m1", "question": "q2", "kind": "whole", "type": "outcome", "claim": "c.totals", "needs": [], "shows": { "steps": ["s.fix", "s.reduce", "s.regen"], "ledger": true, "leave": true, "focus": ["ledger"] } },
+      { "id": "m2", "question": "q2", "kind": "derive", "type": "mechanism", "claim": "c.totals", "needs": ["m1"], "shows": { "focus": ["ledger", "s.reduce", "s.regen"] }, "act": { "type": "derive", "form": "count", "kind": "uses", "of": "atp", "turns": 12, "digits": 0 } },
+      { "id": "m3", "question": "q2", "kind": "derive", "type": "condition", "claim": "c.leave", "also": ["c.regen"], "needs": ["m2"], "shows": { "focus": ["leave", "g3p", "s.regen"] }, "act": { "type": "derive", "form": "atoms", "step": "s.regen", "side": "in", "turns": 3, "digits": 0 } },
+      { "id": "m4", "question": "q2", "kind": "contrast", "type": "condition", "claim": "c.work", "also": ["c.regen"], "needs": ["m3"], "shows": { "focus": ["rubp"] }, "act": { "type": "transfer", "form": "fault", "working": { "s.regen": { "out": [{ "species": "rubp", "n": 2 }] } }, "options": ["s.fix", "s.reduce", "s.regen"], "choices": ["s.fix", "s.reduce", "s.regen"] } },
+      { "id": "m5", "question": "q2", "kind": "recap", "type": "principle", "claim": "c.ring", "needs": ["m4"], "shows": { "focus": ["s.fix", "s.reduce", "s.regen", "ledger"] } }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "The Calvin cycle as a ring",
+      "q1.label": "How does the Calvin cycle turn?",
+      "q1.hook": "One turn of the ring",
+      "q1.hookBody": "The cycle turns carbon dioxide into sugar, yet ends where it began. Which molecule comes round again, and through which steps?",
+      "q2.label": "What do three turns cost?",
+      "q2.hook": "The ring's account",
+      "q2.hookBody": "Every turn fixes carbon and spends energy carriers. How do the counts add up, and does any carbon go missing?",
+      "n1.title": "Sugar from the air",
+      "n1.body": "In the stroma, around the thylakoids, the Calvin cycle uses ATP and NADPH from the light reactions to turn carbon dioxide into sugar.",
+      "n2.title": "Rubisco fixes carbon",
+      "n2.body": "Rubisco attaches one carbon dioxide to the five-carbon sugar ribulose bisphosphate. The six-carbon product splits at once into two three-carbon molecules.",
+      "n3.title": "Reduced to sugar",
+      "n3.body": "The three-carbon molecules are reduced with ATP and NADPH into a three-carbon sugar phosphate. How the ATP is shared between steps is our inference.",
+      "n4.title": "Back to the start",
+      "n4.body": "The remaining three-carbon sugars are rearranged, spending more ATP, so that the cycle can turn again.",
+      "n4.ask": "Which molecule does the ring make again?",
+      "n5.title": "The ring from memory",
+      "n5.body": "Put the three steps in the order one turn passes through them, starting where carbon dioxide comes in.",
+      "m1.title": "Three turns, one sugar",
+      "m1.body": "Three turns fix three carbon dioxide and yield one spare three-carbon sugar, spending nine ATP and six NADPH.",
+      "m2.title": "Twelve turns",
+      "m2.body": "The counts grow with the turns: the ring itself is never used up, only what it takes in and spends.",
+      "m2.ask": "ATP spent by 12 turns of the cycle:",
+      "m3.title": "One in six leaves",
+      "m3.body": "Of every six three-carbon sugars, one leaves as the real output; the other five go round to make the starting sugar again.",
+      "m3.ask": "Carbon atoms in the five sugars that stay, over three turns:",
+      "m4.title": "Find the lost carbon",
+      "m4.body": "Here is our worked version of the ring with one count changed. One step no longer gives out all the carbon it takes in.",
+      "m4.ask": "Which step loses carbon?",
+      "m5.title": "Nothing lost, ring kept",
+      "m5.body": "Carbon in equals carbon out at every step, and the starting sugar is made again exactly: only the spare sugar leaves. This summary is our inference.",
+      "figure.title": "The Calvin cycle in the stroma",
+      "station.count": "×{n} · {c} C each",
+      "leave.text": "{what} ×{n} leaves",
+      "ledger.title": "Every {n} turns",
+      "ledger.in": "in:",
+      "ledger.out": "out:",
+      "ledger.spent": "spent:"
+    },
+    "ru": {
+      "title": "Цикл Кальвина как кольцо",
+      "q1.label": "Как поворачивается цикл Кальвина?",
+      "q1.hook": "Один оборот кольца",
+      "q1.hookBody": "Цикл превращает углекислый газ в сахар, но заканчивается там же, где начался. Какая молекула возвращается и через какие шаги?",
+      "q2.label": "Чего стоят три оборота?",
+      "q2.hook": "Счёт кольца",
+      "q2.hookBody": "Каждый оборот фиксирует углерод и тратит переносчики энергии. Как сходится счёт и не теряется ли углерод?",
+      "n1.title": "Сахар из воздуха",
+      "n1.body": "В строме, вокруг тилакоидов, цикл Кальвина тратит АТФ и НАДФН из световых реакций, чтобы превратить углекислый газ в сахар.",
+      "n2.title": "Рубиско фиксирует углерод",
+      "n2.body": "Рубиско присоединяет молекулу углекислого газа к пятиуглеродному сахару рибулозобисфосфату. Шестиуглеродный продукт сразу распадается на две трёхуглеродные молекулы.",
+      "n3.title": "Восстановление до сахара",
+      "n3.body": "Трёхуглеродные молекулы восстанавливаются с помощью АТФ и НАДФН в трёхуглеродный сахарофосфат. Как АТФ делится между шагами — наш вывод.",
+      "n4.title": "Снова к началу",
+      "n4.body": "Оставшиеся трёхуглеродные сахара перестраиваются, тратя ещё АТФ, чтобы цикл мог повернуться снова.",
+      "n4.ask": "Какую молекулу кольцо создаёт заново?",
+      "n5.title": "Кольцо по памяти",
+      "n5.body": "Расставьте три шага в том порядке, в каком их проходит один оборот, начиная с того, где входит углекислый газ.",
+      "m1.title": "Три оборота — один сахар",
+      "m1.body": "Три оборота фиксируют три молекулы углекислого газа и дают один лишний трёхуглеродный сахар, тратя девять АТФ и шесть НАДФН.",
+      "m2.title": "Двенадцать оборотов",
+      "m2.body": "Счёт растёт вместе с числом оборотов: само кольцо не расходуется, расходуется только то, что оно берёт и тратит.",
+      "m2.ask": "АТФ, потраченные за 12 оборотов цикла:",
+      "m3.title": "Уходит один из шести",
+      "m3.body": "Из каждых шести трёхуглеродных сахаров один уходит как настоящий продукт; остальные пять идут по кругу, чтобы снова создать исходный сахар.",
+      "m3.ask": "Атомов углерода в пяти остающихся сахарах за три оборота:",
+      "m4.title": "Найдите потерянный углерод",
+      "m4.body": "Вот наш разобранный вариант кольца с одним изменённым числом. Один шаг больше не отдаёт весь углерод, который получает.",
+      "m4.ask": "Какой шаг теряет углерод?",
+      "m5.title": "Ничего не потеряно",
+      "m5.body": "На каждом шаге углерода выходит столько же, сколько входит, а исходный сахар создаётся заново точно: уходит только лишний сахар. Этот итог — наш вывод.",
+      "figure.title": "Цикл Кальвина в строме",
+      "station.count": "×{n} · по {c} C",
+      "leave.text": "{what} ×{n} уходит",
+      "ledger.title": "За {n} оборота",
+      "ledger.in": "вход:",
+      "ledger.out": "выход:",
+      "ledger.spent": "затраты:"
+    }
+  }
+}

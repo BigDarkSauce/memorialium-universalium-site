@@ -1,0 +1,11 @@
+{
+  "what": "The one complete lesson of this pattern, used by its tests. It is kept once, as the lesson file, so the fixture cannot drift from it.",
+  "lesson": "../../../examples/slices/s2-sampling.lesson.json",
+  "source": "../../../examples/docs/deck-sections.source.json",
+  "tests": ["tests/arche-a7.test.mjs", "tests/lesson2-sample.test.mjs", "tests/sample-kernel.test.mjs", "tests/sample-check.test.mjs"],
+  "walks": {
+    "q1": ["n1", "n2", "n2r", "n3", "n3p", "n4", "n5", "n6", "n7", "n8", "n8d", "n8b", "n9", "n10", "n11", "n12"],
+    "q1.branch.o.range": ["n1", "n2", "n2r", "n3", "n3p", "n4", "n5", "n6", "n7", "n8", "n8c", "n8b", "n9"],
+    "q2": ["m1", "m2", "m3", "m4", "m5", "m5p", "m5r", "m6", "m6b", "m7a", "m7c", "m7", "m7b", "m8", "m9", "m10", "m11"]
+  }
+}

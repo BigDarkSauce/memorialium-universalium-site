@@ -1,0 +1,378 @@
+{
+  "format": "mu-scene/1",
+  "id": "weighed-argument",
+  "kind": "scene",
+  "title": "An argument on the scales: what an answered reason is worth",
+  "epistemic": {
+    "represents": "A proposal with two reasons for it and one against, each given a weight, and a reply that answers one of the reasons for.",
+    "question": "How can one reply turn a verdict that two reasons seemed to settle?",
+    "assumptions": [
+      "Reasons can be given weights and the weights can be added.",
+      "A reason that has been answered counts for nothing."
+    ],
+    "simplifications": [
+      "Weights are the author's judgement, not measurements.",
+      "Reasons are independent: none supports or undermines another, except through the reply."
+    ],
+    "behaviour": "deterministic",
+    "establishes": [
+      "The verdict follows the sum of the weights still standing on each side.",
+      "Removing a reason for a proposal can leave it lighter than the case against it."
+    ],
+    "cannot": [
+      "Say what the weights ought to be, or settle a dispute in which the two sides weigh the reasons differently."
+    ],
+    "check": {
+      "kind": "check",
+      "prompt": "The claim that the plan is fast has been answered. Which way do the scales lean now?",
+      "options": [
+        {
+          "text": "Against the plan",
+          "why": "Only the cost reason still stands for it, and the risk outweighs it."
+        },
+        {
+          "text": "Still for the plan",
+          "why": "It was the two reasons together that outweighed the risk; one alone does not."
+        },
+        {
+          "text": "Level",
+          "why": "The remaining reason for and the reason against are not of equal weight."
+        }
+      ],
+      "answer": 0,
+      "confidence": true
+    }
+  },
+  "place": {
+    "env": "desk"
+  },
+  "actors": [
+    {
+      "id": "scales",
+      "name": "The scales",
+      "prop": "balance",
+      "p": {
+        "variant": "scales",
+        "size": 1.5
+      },
+      "at": "centre",
+      "role": "gauge"
+    },
+    {
+      "id": "cheap",
+      "name": "For: it is cheap",
+      "prop": "document",
+      "p": {
+        "variant": "letter",
+        "tone": "e"
+      },
+      "at": "right",
+      "role": "subject"
+    },
+    {
+      "id": "fast",
+      "name": "For: it is fast",
+      "prop": "document",
+      "p": {
+        "variant": "letter",
+        "tone": "e"
+      },
+      "at": "right",
+      "role": "subject"
+    },
+    {
+      "id": "risky",
+      "name": "Against: it is risky",
+      "prop": "document",
+      "p": {
+        "variant": "law",
+        "tone": "a"
+      },
+      "at": "left",
+      "role": "subject"
+    },
+    {
+      "id": "reply",
+      "name": "Reply: not fast after all",
+      "prop": "document",
+      "p": {
+        "variant": "paper",
+        "tone": "d"
+      },
+      "at": "front",
+      "role": "subject"
+    }
+  ],
+  "quantities": [
+    {
+      "id": "tilt",
+      "label": "Lean of the beam",
+      "unit": "rad",
+      "show": {
+        "on": "scales",
+        "as": "angle",
+        "span": [
+          -0.45,
+          0.45
+        ]
+      },
+      "source": "illustrative"
+    },
+    {
+      "id": "pro",
+      "label": "Weight for",
+      "unit": "",
+      "show": {
+        "on": "cheap",
+        "as": "tag"
+      },
+      "source": "illustrative"
+    },
+    {
+      "id": "con",
+      "label": "Weight against",
+      "unit": "",
+      "show": {
+        "on": "risky",
+        "as": "tag"
+      },
+      "source": "illustrative"
+    },
+    {
+      "id": "net",
+      "label": "For minus against",
+      "unit": "",
+      "show": {
+        "on": "scales",
+        "as": "tag"
+      },
+      "source": "illustrative"
+    }
+  ],
+  "rule": {
+    "kernel": "weigh",
+    "wire": {
+      "scale": "scales",
+      "pro": [
+        "cheap",
+        "fast"
+      ],
+      "con": [
+        "risky"
+      ]
+    },
+    "params": {
+      "margin": 0.5,
+      "full": 4,
+      "stop": 0.45,
+      "cheap.w": 3,
+      "fast.w": 3,
+      "risky.w": 4,
+      "cheap.on": "placed",
+      "fast.on": "placed * (1 - answered)",
+      "risky.on": "opposed"
+    },
+    "vars": {
+      "placed": {
+        "type": "int",
+        "min": 0,
+        "max": 1,
+        "init": 0,
+        "unit": "",
+        "source": "illustrative",
+        "label": "Reasons for, on the pan"
+      },
+      "opposed": {
+        "type": "int",
+        "min": 0,
+        "max": 1,
+        "init": 0,
+        "unit": "",
+        "source": "illustrative",
+        "label": "Reason against, on the pan"
+      },
+      "answered": {
+        "type": "int",
+        "min": 0,
+        "max": 1,
+        "init": 0,
+        "unit": "",
+        "source": "illustrative",
+        "label": "\"It is fast\" has been answered"
+      }
+    }
+  },
+  "steps": [
+    {
+      "for": "s1",
+      "do": [
+        {
+          "verb": "add",
+          "who": [
+            "scales",
+            "cheap",
+            "fast",
+            "risky"
+          ],
+          "order": "left-right"
+        }
+      ],
+      "shot": "establish",
+      "callout": {
+        "on": "scales",
+        "text": "Scales, and three reasons"
+      }
+    },
+    {
+      "for": "s2",
+      "do": [
+        {
+          "verb": "set",
+          "who": [
+            "cheap",
+            "fast"
+          ],
+          "set": {
+            "placed": 1
+          }
+        },
+        {
+          "verb": "emit",
+          "who": [
+            "cheap",
+            "fast"
+          ],
+          "fx": "flow",
+          "to": "scales"
+        }
+      ],
+      "shot": "medium",
+      "on": [
+        "cheap",
+        "fast",
+        "scales"
+      ],
+      "run": {
+        "for": 3
+      },
+      "callout": {
+        "on": "cheap",
+        "text": "Cheap and fast: for"
+      }
+    },
+    {
+      "for": "s3",
+      "do": [
+        {
+          "verb": "set",
+          "who": "risky",
+          "set": {
+            "opposed": 1
+          }
+        },
+        {
+          "verb": "emit",
+          "who": "risky",
+          "fx": "flow",
+          "to": "scales"
+        },
+        {
+          "verb": "compare",
+          "who": [
+            "cheap",
+            "risky"
+          ]
+        }
+      ],
+      "shot": "two",
+      "on": [
+        "risky",
+        "scales"
+      ],
+      "run": {
+        "for": 3
+      },
+      "callout": {
+        "on": "risky",
+        "text": "Risky: against, yet lighter"
+      }
+    },
+    {
+      "for": "s4",
+      "do": [
+        {
+          "verb": "add",
+          "who": "reply"
+        },
+        {
+          "verb": "set",
+          "who": "fast",
+          "set": {
+            "answered": 1
+          }
+        },
+        {
+          "verb": "emit",
+          "who": "reply",
+          "fx": "stream",
+          "to": "fast"
+        },
+        {
+          "verb": "compare",
+          "who": [
+            "cheap",
+            "risky"
+          ]
+        }
+      ],
+      "shot": "medium",
+      "on": [
+        "reply",
+        "fast"
+      ],
+      "run": {
+        "for": 3
+      },
+      "callout": {
+        "on": "reply",
+        "text": "An answered reason comes off"
+      }
+    },
+    {
+      "for": "s5",
+      "do": [
+        {
+          "verb": "point",
+          "who": "scales"
+        },
+        {
+          "verb": "run",
+          "who": "scales"
+        }
+      ],
+      "shot": "side",
+      "on": "scales",
+      "run": {
+        "for": 2
+      },
+      "callout": {
+        "on": "scales",
+        "text": "The verdict turns"
+      }
+    },
+    {
+      "for": "s6",
+      "do": [
+        {
+          "verb": "point",
+          "who": "reply"
+        }
+      ],
+      "shot": "handover",
+      "callout": {
+        "on": "reply",
+        "text": "Take the reply away again"
+      }
+    }
+  ]
+}

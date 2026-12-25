@@ -1,0 +1,54 @@
+/* The camera demo page (assets/camera-demo.html). Colours and fonts from css/tokens.css only. */
+
+.cam { margin: 0; height: 100vh; overflow: hidden; background: var(--mu-paper-3); }
+
+.cam-stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab; outline: none;
+  background: linear-gradient(var(--mu-paper-2), var(--mu-paper-3) 46%, var(--mu-paper-4)); }
+.cam-stage:active { cursor: grabbing; }
+.cam-stage canvas { position: absolute; left: 0; top: 0; display: block; }
+
+.cam-rail { position: fixed; left: 0; top: 0; bottom: 0; width: 318px; box-sizing: border-box; padding: var(--mu-space-4);
+  display: flex; flex-direction: column; gap: var(--mu-space-4); overflow-y: auto;
+  background: var(--mu-paper); border-right: var(--mu-stroke) solid var(--mu-ink); box-shadow: var(--mu-shadow-sheet); }
+.cam-title { margin: 0; font-family: var(--mu-font-serif); font-size: var(--mu-text-lg); line-height: var(--mu-leading-tight); font-weight: var(--mu-weight-serif-bold); }
+.cam-rail h2 { margin: 0; }
+.cam-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mu-space-2); }
+.cam-row .mu-input { flex: 1 1 0; min-width: 0; }
+.cam-row .mu-scrub { flex: 1 1 auto; }
+.cam-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--mu-space-1); }
+.cam-shots .mu-btn { padding-inline: var(--mu-space-1); justify-content: center; font-size: var(--mu-text-xs); }
+.cam-shots .mu-btn[aria-pressed="true"] { background: var(--mu-ink); color: var(--mu-paper-lit); }
+
+.cam-margin { position: fixed; right: 0; top: 0; bottom: 0; width: 300px; box-sizing: border-box; padding: var(--mu-space-4);
+  background: var(--mu-paper); border-left: var(--mu-stroke) solid var(--mu-ink); }
+
+.cam-caption { position: fixed; bottom: var(--mu-space-4); box-sizing: border-box; height: 44px; padding: 0 var(--mu-space-5);
+  display: flex; align-items: center; gap: var(--mu-space-3); white-space: nowrap;
+  font-family: var(--mu-font-sans); font-size: var(--mu-text-sm); color: var(--mu-ink);
+  background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); border-radius: 22px; box-shadow: var(--mu-shadow-sheet); }
+.cam-caption b { font-weight: var(--mu-weight-sans-bold); }
+
+.cam-free { position: absolute; box-sizing: border-box; border: var(--mu-stroke-hair) dashed var(--mu-ink-4); pointer-events: none; }
+.cam-bounds { position: absolute; box-sizing: border-box; border: var(--mu-stroke-hair) solid var(--mu-accent); pointer-events: none; }
+
+.cam-pin { position: absolute; margin: 0; padding: 2px var(--mu-space-2); transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
+  font-family: var(--mu-font-sans); font-size: var(--mu-text-xs); color: var(--mu-ink);
+  background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); border-radius: 11px; }
+.cam-pin--pov { transform: translate(-50%, 0); padding: var(--mu-space-1) var(--mu-space-3); font-size: var(--mu-text-sm);
+  background: var(--mu-ink); color: var(--mu-paper-lit); border-radius: 14px; }
+
+.cam-chip { position: absolute; margin: 0; padding: 2px var(--mu-space-2); pointer-events: none; white-space: nowrap;
+  font-family: var(--mu-font-mono); font-size: var(--mu-text-2xs); color: var(--mu-ink-2);
+  background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-rule); border-radius: var(--mu-radius-2); }
+
+.cam-inset { position: absolute; margin: 0; padding: var(--mu-space-1); pointer-events: none;
+  background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: var(--mu-shadow-sheet); }
+.cam-inset svg { display: block; }
+.cam-inset figcaption { padding-top: 2px; text-align: center; }
+.cam-inset .foot { fill: var(--mu-paper-3); stroke: var(--mu-ink-3); stroke-width: 1; }
+.cam-inset .foot--self { fill: var(--mu-accent-wash-2); stroke: var(--mu-accent); }
+.cam-inset .page { fill: var(--mu-paper); stroke: var(--mu-rule); stroke-width: 1; }
+.cam-inset .wedge { fill: var(--mu-accent-wash); stroke: var(--mu-accent); stroke-width: 1; fill-opacity: 0.6; }
+.cam-inset .eye { fill: var(--mu-accent); stroke: var(--mu-paper-lit); stroke-width: 1.5; }
+
+@media (prefers-reduced-motion: no-preference) { .cam-pin--name { transition: opacity var(--mu-dur-1) var(--mu-ease); } }

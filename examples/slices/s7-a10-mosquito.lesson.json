@@ -1,0 +1,1796 @@
+{
+  "format": "mu-lesson/2",
+  "id": "s7-a10-mosquito",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "ff6b4d0f6492c4ca",
+    "unit": "Mosquito Life Cycle: Anopheles species mosquitoes (CDC fact sheet CS 341482, 08/18/23), pages 1-2",
+    "url": "https://www.cdc.gov/mosquitoes/pdfs/anopheleslifecycle-eng.pdf",
+    "licence": "A work of the Centers for Disease Control and Prevention, a US federal agency: public domain in the US. The fact sheet's own text carries no copyright notice.",
+    "publisher": "Centers for Disease Control and Prevention (CDC)",
+    "path": "examples/slices/s7-a10-cdc-mosquito/original.pdf"
+  },
+  "attribution": {
+    "en": "Centers for Disease Control and Prevention (CDC), 'Mosquito Life Cycle: Anopheles species mosquitoes' (fact sheet CS 341482, 08/18/23). A US federal work in the public domain. Adapted into a lesson: the stages and quotes are the fact sheet's; the chart, its events and the property checks are the lesson's.",
+    "ru": "Centers for Disease Control and Prevention (CDC), «Mosquito Life Cycle: Anopheles species mosquitoes» (информационный листок CS 341482, 18.08.2023). Работа федерального агентства США, общественное достояние. Адаптировано в урок: стадии и цитаты — из листка; схема, её события и проверки свойств — урока."
+  },
+  "pattern": {
+    "id": "A10"
+  },
+  "model": {
+    "format": "mu-life/1",
+    "chart": {
+      "format": "mu-chart/2",
+      "id": "anopheles",
+      "title": "Life cycle of an Anopheles mosquito, as stages",
+      "lesson": "s7-a10-mosquito",
+      "context": {},
+      "events": {
+        "hatch": {
+          "label": "the egg hatches",
+          "claim": "c.hatch",
+          "from": {
+            "lesson": "s7-a10-mosquito",
+            "id": "c.hatch"
+          }
+        },
+        "dry": {
+          "label": "the water dries up",
+          "claim": "c.dry",
+          "from": {
+            "lesson": "s7-a10-mosquito",
+            "id": "c.dry"
+          }
+        },
+        "grow": {
+          "label": "the larva molts four times",
+          "claim": "c.molt",
+          "from": {
+            "lesson": "s7-a10-mosquito",
+            "id": "c.molt"
+          }
+        },
+        "emerge": {
+          "label": "the adult emerges",
+          "claim": "c.emerge",
+          "from": {
+            "lesson": "s7-a10-mosquito",
+            "id": "c.emerge"
+          }
+        },
+        "feed": {
+          "label": "she takes a blood meal",
+          "claim": "c.blood",
+          "from": {
+            "lesson": "s7-a10-mosquito",
+            "id": "c.blood"
+          }
+        },
+        "lay": {
+          "label": "she lays eggs on water",
+          "claim": "c.rest",
+          "from": {
+            "lesson": "s7-a10-mosquito",
+            "id": "c.rest"
+          }
+        }
+      },
+      "machine": {
+        "id": "anopheles",
+        "initial": "egg",
+        "meta": {
+          "label": "Life cycle of an Anopheles mosquito",
+          "claim": "c.cycle",
+          "from": {
+            "lesson": "s7-a10-mosquito",
+            "id": "c.cycle"
+          }
+        },
+        "states": {
+          "egg": {
+            "meta": {
+              "label": "egg on water",
+              "claim": "c.lay",
+              "from": {
+                "lesson": "s7-a10-mosquito",
+                "id": "c.lay"
+              }
+            },
+            "on": {
+              "hatch": {
+                "target": "larva",
+                "meta": {
+                  "claim": "c.hatch",
+                  "from": {
+                    "lesson": "s7-a10-mosquito",
+                    "id": "c.hatch"
+                  }
+                }
+              },
+              "dry": {
+                "target": "lost",
+                "meta": {
+                  "claim": "c.dry",
+                  "from": {
+                    "lesson": "s7-a10-mosquito",
+                    "id": "c.dry"
+                  }
+                }
+              }
+            }
+          },
+          "larva": {
+            "meta": {
+              "label": "larva in water",
+              "claim": "c.larva",
+              "from": {
+                "lesson": "s7-a10-mosquito",
+                "id": "c.larva"
+              }
+            },
+            "on": {
+              "grow": {
+                "target": "pupa",
+                "meta": {
+                  "claim": "c.molt",
+                  "from": {
+                    "lesson": "s7-a10-mosquito",
+                    "id": "c.molt"
+                  }
+                }
+              }
+            }
+          },
+          "pupa": {
+            "meta": {
+              "label": "pupa in water, not eating",
+              "claim": "c.pupa",
+              "from": {
+                "lesson": "s7-a10-mosquito",
+                "id": "c.pupa"
+              }
+            },
+            "on": {
+              "emerge": {
+                "target": "adult",
+                "meta": {
+                  "claim": "c.emerge",
+                  "from": {
+                    "lesson": "s7-a10-mosquito",
+                    "id": "c.emerge"
+                  }
+                }
+              }
+            }
+          },
+          "adult": {
+            "meta": {
+              "label": "adult female, unfed",
+              "claim": "c.blood",
+              "from": {
+                "lesson": "s7-a10-mosquito",
+                "id": "c.blood"
+              }
+            },
+            "on": {
+              "feed": {
+                "target": "resting",
+                "meta": {
+                  "claim": "c.blood",
+                  "from": {
+                    "lesson": "s7-a10-mosquito",
+                    "id": "c.blood"
+                  }
+                }
+              }
+            }
+          },
+          "resting": {
+            "meta": {
+              "label": "fed female, eggs developing",
+              "claim": "c.rest",
+              "from": {
+                "lesson": "s7-a10-mosquito",
+                "id": "c.rest"
+              }
+            },
+            "on": {
+              "lay": {
+                "target": "egg",
+                "meta": {
+                  "claim": "c.rest",
+                  "from": {
+                    "lesson": "s7-a10-mosquito",
+                    "id": "c.rest"
+                  }
+                }
+              }
+            }
+          },
+          "lost": {
+            "type": "final",
+            "meta": {
+              "label": "egg dried out",
+              "claim": "c.lost",
+              "from": {
+                "lesson": "s7-a10-mosquito",
+                "id": "c.lost"
+              }
+            }
+          }
+        }
+      },
+      "props": [
+        {
+          "id": "p_pupa",
+          "kind": "avoid",
+          "from": "in_egg",
+          "to": "in_adult",
+          "via": "in_pupa",
+          "text": "every egg that becomes an adult has been a pupa",
+          "source": "c.emerge"
+        },
+        {
+          "id": "p_blood",
+          "kind": "avoid",
+          "from": "in_adult",
+          "to": "in_egg",
+          "via": "in_resting",
+          "text": "a female lays eggs only after a blood meal",
+          "source": "c.blood"
+        },
+        {
+          "id": "p_dry",
+          "kind": "reach",
+          "expr": "in_lost",
+          "text": "an egg can be lost to drying",
+          "source": "c.dry"
+        },
+        {
+          "id": "p_path",
+          "kind": "path",
+          "start": "initial",
+          "events": [
+            "hatch",
+            "grow",
+            "emerge"
+          ],
+          "end": "in_adult",
+          "text": "hatching, molting and emerging make an adult",
+          "source": "c.larva"
+        }
+      ]
+    },
+    "words": {
+      "ru": {
+        "title": "Жизненный цикл малярийного комара",
+        "states": {
+          "egg": "яйцо на воде",
+          "larva": "личинка в воде",
+          "pupa": "куколка в воде, не ест",
+          "adult": "взрослая самка, голодная",
+          "resting": "сытая самка, яйца зреют",
+          "lost": "яйцо высохло"
+        },
+        "events": {
+          "hatch": "из яйца выходит личинка",
+          "dry": "вода пересыхает",
+          "grow": "личинка четыре раза линяет",
+          "emerge": "выходит взрослый комар",
+          "feed": "самка пьёт кровь",
+          "lay": "самка откладывает яйца на воду"
+        }
+      }
+    },
+    "glyphs": { "egg": "egg-raft", "larva": "larva", "pupa": "pupa", "adult": "adult", "resting": "adult" },
+    "layouts": {
+      "en": {
+        "wide": {
+          "format": "mu-chart-layout/1",
+          "chart": "anopheles",
+          "lang": "en",
+          "compact": false,
+          "engine": "ring",
+          "hash": "b6679693",
+          "size": {
+            "w": 967.4,
+            "h": 530
+          },
+          "root": {
+            "x": 14,
+            "y": 14,
+            "w": 939.4,
+            "h": 502,
+            "lines": [
+              "Life cycle of an Anopheles mosquito"
+            ]
+          },
+          "regions": [
+            {
+              "id": "anopheles",
+              "x": 14,
+              "y": 54,
+              "w": 939.4,
+              "h": 462,
+              "inner": 432,
+              "lines": [
+                "Life cycle of an Anopheles mosquito"
+              ]
+            }
+          ],
+          "dividers": [],
+          "states": {
+            "egg": {
+              "x": 200,
+              "y": 281.3,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "egg on water"
+              ],
+              "caption": null
+            },
+            "larva": {
+              "x": 407.3,
+              "y": 100.6,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "larva in water"
+              ],
+              "caption": null
+            },
+            "pupa": {
+              "x": 730.8,
+              "y": 161.6,
+              "w": 151.8,
+              "h": 52,
+              "lines": [
+                "pupa in water, not",
+                "eating"
+              ],
+              "caption": null
+            },
+            "adult": {
+              "x": 742.7,
+              "y": 385,
+              "w": 128,
+              "h": 52,
+              "lines": [
+                "adult female,",
+                "unfed"
+              ],
+              "caption": null
+            },
+            "resting": {
+              "x": 402.5,
+              "y": 454,
+              "w": 137.6,
+              "h": 52,
+              "lines": [
+                "fed female, eggs",
+                "developing"
+              ],
+              "caption": null
+            },
+            "lost": {
+              "x": 24,
+              "y": 281.3,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "egg dried out"
+              ],
+              "caption": null
+            }
+          },
+          "initials": {
+            "anopheles": {
+              "x": 264,
+              "y": 235.3,
+              "r": 6,
+              "to": "egg",
+              "points": [
+                [
+                  264,
+                  241.3
+                ],
+                [
+                  264,
+                  281.3
+                ]
+              ]
+            }
+          },
+          "edges": {
+            "egg.hatch.0": {
+              "points": [
+                [
+                  284.6,
+                  281.3
+                ],
+                [
+                  450.6,
+                  136.6
+                ]
+              ],
+              "label": {
+                "x": 275.4,
+                "y": 158.9,
+                "w": 114.5,
+                "h": 20,
+                "lines": [
+                  "the egg hatches"
+                ]
+              }
+            },
+            "egg.dry.0": {
+              "points": [
+                [
+                  200,
+                  299.3
+                ],
+                [
+                  152,
+                  299.3
+                ]
+              ],
+              "label": {
+                "x": 108.1,
+                "y": 255.3,
+                "w": 135.8,
+                "h": 20,
+                "lines": [
+                  "the water dries up"
+                ]
+              }
+            },
+            "larva.grow.0": {
+              "points": [
+                [
+                  535.3,
+                  131.8
+                ],
+                [
+                  730.8,
+                  172
+                ]
+              ],
+              "label": {
+                "x": 566.3,
+                "y": 94,
+                "w": 150,
+                "h": 36,
+                "lines": [
+                  "the larva molts four",
+                  "times"
+                ]
+              }
+            },
+            "pupa.emerge.0": {
+              "points": [
+                [
+                  806.7,
+                  213.6
+                ],
+                [
+                  806.7,
+                  385
+                ]
+              ],
+              "label": {
+                "x": 814.7,
+                "y": 289.3,
+                "w": 128.7,
+                "h": 20,
+                "lines": [
+                  "the adult emerges"
+                ]
+              }
+            },
+            "adult.feed.0": {
+              "points": [
+                [
+                  742.7,
+                  424.1
+                ],
+                [
+                  540.1,
+                  465.8
+                ]
+              ],
+              "label": {
+                "x": 566.2,
+                "y": 468.6,
+                "w": 164.2,
+                "h": 20,
+                "lines": [
+                  "she takes a blood meal"
+                ]
+              }
+            },
+            "resting.lay.0": {
+              "points": [
+                [
+                  441.5,
+                  454
+                ],
+                [
+                  284.6,
+                  317.3
+                ]
+              ],
+              "label": {
+                "x": 235.3,
+                "y": 428,
+                "w": 164.2,
+                "h": 20,
+                "lines": [
+                  "she lays eggs on water"
+                ]
+              }
+            }
+          }
+        },
+        "compact": {
+          "format": "mu-chart-layout/1",
+          "chart": "anopheles",
+          "lang": "en",
+          "compact": true,
+          "engine": "column",
+          "hash": "b6679693",
+          "size": {
+            "w": 357.7,
+            "h": 766
+          },
+          "root": {
+            "x": 14,
+            "y": 14,
+            "w": 329.7,
+            "h": 738,
+            "lines": [
+              "Life cycle of an Anopheles",
+              "mosquito"
+            ]
+          },
+          "regions": [
+            {
+              "id": "anopheles",
+              "x": 14,
+              "y": 54,
+              "w": 329.7,
+              "h": 698,
+              "inner": 668,
+              "lines": [
+                "Life cycle of an Anopheles mosquito"
+              ]
+            }
+          ],
+          "dividers": [],
+          "states": {
+            "egg": {
+              "x": 61.1,
+              "y": 140,
+              "w": 109.2,
+              "h": 36,
+              "lines": [
+                "egg on water"
+              ],
+              "caption": null
+            },
+            "larva": {
+              "x": 54,
+              "y": 250,
+              "w": 123.4,
+              "h": 36,
+              "lines": [
+                "larva in water"
+              ],
+              "caption": null
+            },
+            "pupa": {
+              "x": 54,
+              "y": 360,
+              "w": 123.4,
+              "h": 52,
+              "lines": [
+                "pupa in water,",
+                "not eating"
+              ],
+              "caption": null
+            },
+            "adult": {
+              "x": 57.6,
+              "y": 486,
+              "w": 116.3,
+              "h": 52,
+              "lines": [
+                "adult female,",
+                "unfed"
+              ],
+              "caption": null
+            },
+            "resting": {
+              "x": 63.7,
+              "y": 612,
+              "w": 104,
+              "h": 68,
+              "lines": [
+                "fed female,",
+                "eggs",
+                "developing"
+              ],
+              "caption": null
+            },
+            "lost": {
+              "x": 217.4,
+              "y": 140,
+              "w": 116.3,
+              "h": 36,
+              "lines": [
+                "egg dried out"
+              ],
+              "caption": null
+            }
+          },
+          "initials": {
+            "anopheles": {
+              "x": 115.7,
+              "y": 100,
+              "r": 6,
+              "to": "egg",
+              "points": [
+                [
+                  115.7,
+                  106
+                ],
+                [
+                  115.7,
+                  140
+                ]
+              ]
+            }
+          },
+          "edges": {
+            "egg.hatch.0": {
+              "points": [
+                [
+                  115.7,
+                  176
+                ],
+                [
+                  115.7,
+                  250
+                ]
+              ],
+              "label": {
+                "x": 123.7,
+                "y": 203,
+                "w": 114.5,
+                "h": 20,
+                "lines": [
+                  "the egg hatches"
+                ]
+              }
+            },
+            "egg.dry.0": {
+              "points": [
+                [
+                  170.3,
+                  158
+                ],
+                [
+                  217.4,
+                  158
+                ]
+              ],
+              "label": {
+                "x": 174.3,
+                "y": 100,
+                "w": 114.5,
+                "h": 36,
+                "lines": [
+                  "the water dries",
+                  "up"
+                ]
+              }
+            },
+            "larva.grow.0": {
+              "points": [
+                [
+                  115.7,
+                  286
+                ],
+                [
+                  115.7,
+                  360
+                ]
+              ],
+              "label": {
+                "x": 123.7,
+                "y": 305,
+                "w": 114.5,
+                "h": 36,
+                "lines": [
+                  "the larva molts",
+                  "four times"
+                ]
+              }
+            },
+            "pupa.emerge.0": {
+              "points": [
+                [
+                  115.7,
+                  412
+                ],
+                [
+                  115.7,
+                  486
+                ]
+              ],
+              "label": {
+                "x": 123.7,
+                "y": 431,
+                "w": 71.9,
+                "h": 36,
+                "lines": [
+                  "the adult",
+                  "emerges"
+                ]
+              }
+            },
+            "adult.feed.0": {
+              "points": [
+                [
+                  115.7,
+                  538
+                ],
+                [
+                  115.7,
+                  612
+                ]
+              ],
+              "label": {
+                "x": 123.7,
+                "y": 557,
+                "w": 86.1,
+                "h": 36,
+                "lines": [
+                  "she takes a",
+                  "blood meal"
+                ]
+              }
+            },
+            "resting.lay.0": {
+              "points": [
+                [
+                  115.7,
+                  680
+                ],
+                [
+                  115.7,
+                  702
+                ],
+                [
+                  24,
+                  702
+                ],
+                [
+                  24,
+                  158
+                ],
+                [
+                  61.1,
+                  158
+                ]
+              ],
+              "label": {
+                "x": 32,
+                "y": 706,
+                "w": 100.3,
+                "h": 36,
+                "lines": [
+                  "she lays eggs",
+                  "on water"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ru": {
+        "wide": {
+          "format": "mu-chart-layout/1",
+          "chart": "anopheles",
+          "lang": "ru",
+          "compact": false,
+          "engine": "ring",
+          "hash": "9347b632",
+          "size": {
+            "w": 1018.3,
+            "h": 531
+          },
+          "root": {
+            "x": 14,
+            "y": 14,
+            "w": 990.3,
+            "h": 503,
+            "lines": [
+              "Жизненный цикл малярийного комара"
+            ]
+          },
+          "regions": [
+            {
+              "id": "anopheles",
+              "x": 14,
+              "y": 54,
+              "w": 990.3,
+              "h": 463,
+              "inner": 433,
+              "lines": [
+                "Жизненный цикл малярийного комара"
+              ]
+            }
+          ],
+          "dividers": [],
+          "states": {
+            "egg": {
+              "x": 200,
+              "y": 282.3,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "яйцо на воде"
+              ],
+              "caption": null
+            },
+            "larva": {
+              "x": 404.7,
+              "y": 101.6,
+              "w": 133.2,
+              "h": 36,
+              "lines": [
+                "личинка в воде"
+              ],
+              "caption": null
+            },
+            "pupa": {
+              "x": 724.5,
+              "y": 162.6,
+              "w": 164.4,
+              "h": 52,
+              "lines": [
+                "куколка в воде, не",
+                "ест"
+              ],
+              "caption": null
+            },
+            "adult": {
+              "x": 736.2,
+              "y": 386,
+              "w": 141,
+              "h": 52,
+              "lines": [
+                "взрослая самка,",
+                "голодная"
+              ],
+              "caption": null
+            },
+            "resting": {
+              "x": 393,
+              "y": 455,
+              "w": 156.6,
+              "h": 52,
+              "lines": [
+                "сытая самка, яйца",
+                "зреют"
+              ],
+              "caption": null
+            },
+            "lost": {
+              "x": 24,
+              "y": 282.3,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "яйцо высохло"
+              ],
+              "caption": null
+            }
+          },
+          "initials": {
+            "anopheles": {
+              "x": 264,
+              "y": 236.3,
+              "r": 6,
+              "to": "egg",
+              "points": [
+                [
+                  264,
+                  242.3
+                ],
+                [
+                  264,
+                  282.3
+                ]
+              ]
+            }
+          },
+          "edges": {
+            "egg.hatch.0": {
+              "points": [
+                [
+                  284.6,
+                  282.3
+                ],
+                [
+                  450.6,
+                  137.6
+                ]
+              ],
+              "label": {
+                "x": 263.9,
+                "y": 144.7,
+                "w": 125,
+                "h": 36,
+                "lines": [
+                  "из яйца выходит",
+                  "личинка"
+                ]
+              }
+            },
+            "egg.dry.0": {
+              "points": [
+                [
+                  200,
+                  300.3
+                ],
+                [
+                  152,
+                  300.3
+                ]
+              ],
+              "label": {
+                "x": 113.5,
+                "y": 256.3,
+                "w": 125,
+                "h": 20,
+                "lines": [
+                  "вода пересыхает"
+                ]
+              }
+            },
+            "larva.grow.0": {
+              "points": [
+                [
+                  537.9,
+                  133.3
+                ],
+                [
+                  724.5,
+                  171.7
+                ]
+              ],
+              "label": {
+                "x": 561.4,
+                "y": 94,
+                "w": 156.2,
+                "h": 36,
+                "lines": [
+                  "личинка четыре раза",
+                  "линяет"
+                ]
+              }
+            },
+            "pupa.emerge.0": {
+              "points": [
+                [
+                  806.7,
+                  214.6
+                ],
+                [
+                  806.7,
+                  386
+                ]
+              ],
+              "label": {
+                "x": 814.7,
+                "y": 290.3,
+                "w": 179.6,
+                "h": 20,
+                "lines": [
+                  "выходит взрослый комар"
+                ]
+              }
+            },
+            "adult.feed.0": {
+              "points": [
+                [
+                  736.2,
+                  426.5
+                ],
+                [
+                  549.6,
+                  464.9
+                ]
+              ],
+              "label": {
+                "x": 582.8,
+                "y": 466.2,
+                "w": 132.8,
+                "h": 20,
+                "lines": [
+                  "самка пьёт кровь"
+                ]
+              }
+            },
+            "resting.lay.0": {
+              "points": [
+                [
+                  441.5,
+                  455
+                ],
+                [
+                  284.6,
+                  318.3
+                ]
+              ],
+              "label": {
+                "x": 212.4,
+                "y": 438.4,
+                "w": 179.6,
+                "h": 36,
+                "lines": [
+                  "самка откладывает яйца",
+                  "на воду"
+                ]
+              }
+            }
+          }
+        },
+        "compact": {
+          "format": "mu-chart-layout/1",
+          "chart": "anopheles",
+          "lang": "ru",
+          "compact": true,
+          "engine": "column",
+          "hash": "9347b632",
+          "size": {
+            "w": 368.8,
+            "h": 782
+          },
+          "root": {
+            "x": 14,
+            "y": 14,
+            "w": 340.8,
+            "h": 754,
+            "lines": [
+              "Жизненный цикл малярийного",
+              "комара"
+            ]
+          },
+          "regions": [
+            {
+              "id": "anopheles",
+              "x": 14,
+              "y": 54,
+              "w": 340.8,
+              "h": 714,
+              "inner": 684,
+              "lines": [
+                "Жизненный цикл малярийного комара"
+              ]
+            }
+          ],
+          "dividers": [],
+          "states": {
+            "egg": {
+              "x": 61.8,
+              "y": 140,
+              "w": 117.6,
+              "h": 36,
+              "lines": [
+                "яйцо на воде"
+              ],
+              "caption": null
+            },
+            "larva": {
+              "x": 54,
+              "y": 250,
+              "w": 133.2,
+              "h": 36,
+              "lines": [
+                "личинка в воде"
+              ],
+              "caption": null
+            },
+            "pupa": {
+              "x": 61.8,
+              "y": 360,
+              "w": 117.6,
+              "h": 52,
+              "lines": [
+                "куколка в",
+                "воде, не ест"
+              ],
+              "caption": null
+            },
+            "adult": {
+              "x": 68.6,
+              "y": 486,
+              "w": 104,
+              "h": 68,
+              "lines": [
+                "взрослая",
+                "самка,",
+                "голодная"
+              ],
+              "caption": null
+            },
+            "resting": {
+              "x": 61.8,
+              "y": 628,
+              "w": 117.6,
+              "h": 52,
+              "lines": [
+                "сытая самка,",
+                "яйца зреют"
+              ],
+              "caption": null
+            },
+            "lost": {
+              "x": 227.2,
+              "y": 140,
+              "w": 117.6,
+              "h": 36,
+              "lines": [
+                "яйцо высохло"
+              ],
+              "caption": null
+            }
+          },
+          "initials": {
+            "anopheles": {
+              "x": 120.6,
+              "y": 100,
+              "r": 6,
+              "to": "egg",
+              "points": [
+                [
+                  120.6,
+                  106
+                ],
+                [
+                  120.6,
+                  140
+                ]
+              ]
+            }
+          },
+          "edges": {
+            "egg.hatch.0": {
+              "points": [
+                [
+                  120.6,
+                  176
+                ],
+                [
+                  120.6,
+                  250
+                ]
+              ],
+              "label": {
+                "x": 128.6,
+                "y": 195,
+                "w": 125,
+                "h": 36,
+                "lines": [
+                  "из яйца выходит",
+                  "личинка"
+                ]
+              }
+            },
+            "egg.dry.0": {
+              "points": [
+                [
+                  179.4,
+                  158
+                ],
+                [
+                  227.2,
+                  158
+                ]
+              ],
+              "label": {
+                "x": 183.4,
+                "y": 116,
+                "w": 125,
+                "h": 20,
+                "lines": [
+                  "вода пересыхает"
+                ]
+              }
+            },
+            "larva.grow.0": {
+              "points": [
+                [
+                  120.6,
+                  286
+                ],
+                [
+                  120.6,
+                  360
+                ]
+              ],
+              "label": {
+                "x": 128.6,
+                "y": 305,
+                "w": 117.2,
+                "h": 36,
+                "lines": [
+                  "личинка четыре",
+                  "раза линяет"
+                ]
+              }
+            },
+            "pupa.emerge.0": {
+              "points": [
+                [
+                  120.6,
+                  412
+                ],
+                [
+                  120.6,
+                  486
+                ]
+              ],
+              "label": {
+                "x": 128.6,
+                "y": 431,
+                "w": 117.2,
+                "h": 36,
+                "lines": [
+                  "выходит",
+                  "взрослый комар"
+                ]
+              }
+            },
+            "adult.feed.0": {
+              "points": [
+                [
+                  120.6,
+                  554
+                ],
+                [
+                  120.6,
+                  628
+                ]
+              ],
+              "label": {
+                "x": 128.6,
+                "y": 573,
+                "w": 86,
+                "h": 36,
+                "lines": [
+                  "самка пьёт",
+                  "кровь"
+                ]
+              }
+            },
+            "resting.lay.0": {
+              "points": [
+                [
+                  120.6,
+                  680
+                ],
+                [
+                  120.6,
+                  702
+                ],
+                [
+                  24,
+                  702
+                ],
+                [
+                  24,
+                  158
+                ],
+                [
+                  61.8,
+                  158
+                ]
+              ],
+              "label": {
+                "x": 32,
+                "y": 706,
+                "w": 101.6,
+                "h": 52,
+                "lines": [
+                  "самка",
+                  "откладывает",
+                  "яйца на воду"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.cycle",
+        "type": "claim",
+        "name": "an egg becomes an adult in about 10 to 14 days",
+        "provenance": "SOURCE",
+        "quote": "It usually takes 10-14 days for an egg to develop into an adult mosquito.",
+        "anchor": {
+          "page": 1
+        }
+      },
+      {
+        "id": "c.lay",
+        "type": "claim",
+        "name": "a female lays her eggs one at a time on water, where they float",
+        "provenance": "SOURCE",
+        "quote": "Adult, female mosquitoes lay eggs one at a time directly on water. The eggs float on the surface of the water.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.hatch",
+        "type": "claim",
+        "name": "eggs hatch in water, after days or months",
+        "provenance": "SOURCE",
+        "quote": "Eggs hatch within a few days to months when covered with water.",
+        "anchor": {
+          "page": 1
+        }
+      },
+      {
+        "id": "c.dry",
+        "type": "claim",
+        "name": "eggs do not survive drying out",
+        "provenance": "SOURCE",
+        "quote": "Eggs do not tolerate drying out.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.lost",
+        "type": "claim",
+        "name": "an egg that dries out is lost: it never hatches",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.dry"
+        ]
+      },
+      {
+        "id": "c.larva",
+        "type": "claim",
+        "name": "larvae hatch from the eggs and live in the water",
+        "provenance": "SOURCE",
+        "quote": "Larvae live in the water. They hatch from mosquito eggs.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.molt",
+        "type": "claim",
+        "name": "a larva molts four times before it becomes a pupa",
+        "provenance": "SOURCE",
+        "quote": "Larvae shed their skin (molt) four times during this stage before becoming pupae.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.pupa",
+        "type": "claim",
+        "name": "pupae live in water and do not eat",
+        "provenance": "SOURCE",
+        "quote": "Pupae live in water. Pupae do not have external mouthparts, so they do not eat during this stage.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.emerge",
+        "type": "claim",
+        "name": "the adult emerges from the pupa and flies away",
+        "provenance": "SOURCE",
+        "quote": "An adult mosquito emerges from a pupa and flies away.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.blood",
+        "type": "claim",
+        "name": "a female needs blood to produce eggs",
+        "provenance": "SOURCE",
+        "quote": "Female mosquitoes need blood to produce eggs.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.rest",
+        "type": "claim",
+        "name": "after feeding the female rests while the eggs develop, then lays them in water",
+        "provenance": "SOURCE",
+        "quote": "After blood feeding, a female mosquito rests for a few days while the blood digests and the eggs develop. After the eggs develop, the female lays them in water sources.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "c.events",
+        "type": "claim",
+        "name": "the plate follows one female's life: time appears only as named events (hatching, molting, emerging, feeding, laying)",
+        "provenance": "ASSUMPTION"
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n6"
+      },
+      {
+        "id": "q2",
+        "answerNode": "m5"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.cycle",
+        "also": [
+          "c.events"
+        ],
+        "needs": [],
+        "shows": {
+          "states": [
+            "egg"
+          ],
+          "active": "egg"
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.lay",
+        "also": [
+          "c.hatch"
+        ],
+        "needs": [
+          "n1"
+        ],
+        "shows": {
+          "states": [
+            "larva"
+          ],
+          "edges": [
+            "egg.hatch.0"
+          ],
+          "active": "larva"
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.molt",
+        "also": [
+          "c.larva"
+        ],
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "states": [
+            "pupa"
+          ],
+          "edges": [
+            "larva.grow.0"
+          ],
+          "active": "pupa"
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.emerge",
+        "also": [
+          "c.pupa"
+        ],
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "states": [
+            "adult"
+          ],
+          "edges": [
+            "pupa.emerge.0"
+          ],
+          "active": "adult"
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "rebuild",
+        "type": "mechanism",
+        "claim": "c.cycle",
+        "also": [
+          "c.emerge"
+        ],
+        "needs": [
+          "n4"
+        ],
+        "act": {
+          "type": "rebuild",
+          "form": "order",
+          "states": [
+            "egg",
+            "larva",
+            "pupa",
+            "adult"
+          ]
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "recap",
+        "type": "principle",
+        "claim": "c.emerge",
+        "also": [
+          "c.pupa"
+        ],
+        "needs": [
+          "n5"
+        ]
+      },
+      {
+        "id": "m1",
+        "question": "q2",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.blood",
+        "also": [
+          "c.rest"
+        ],
+        "needs": [],
+        "shows": {
+          "states": [
+            "egg",
+            "larva",
+            "pupa",
+            "adult",
+            "resting"
+          ],
+          "edges": [
+            "egg.hatch.0",
+            "larva.grow.0",
+            "pupa.emerge.0",
+            "adult.feed.0",
+            "resting.lay.0"
+          ],
+          "active": "resting"
+        }
+      },
+      {
+        "id": "m2",
+        "question": "q2",
+        "kind": "rebuild",
+        "type": "mechanism",
+        "claim": "c.rest",
+        "also": [
+          "c.blood"
+        ],
+        "needs": [
+          "m1"
+        ],
+        "act": {
+          "type": "rebuild",
+          "form": "fire",
+          "events": [
+            "hatch",
+            "grow",
+            "emerge",
+            "feed"
+          ],
+          "to": "resting"
+        }
+      },
+      {
+        "id": "m3",
+        "question": "q2",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.dry",
+        "also": [
+          "c.lost"
+        ],
+        "needs": [
+          "m2"
+        ],
+        "act": {
+          "type": "transfer",
+          "form": "next",
+          "from": "egg",
+          "event": "dry",
+          "options": [
+            {
+              "id": "o.larva",
+              "state": "larva"
+            },
+            {
+              "id": "o.lost",
+              "state": "lost"
+            },
+            {
+              "id": "o.adult",
+              "state": "adult"
+            }
+          ],
+          "choices": [
+            "o.larva",
+            "o.lost",
+            "o.adult"
+          ]
+        }
+      },
+      {
+        "id": "m4",
+        "question": "q2",
+        "kind": "contrast",
+        "type": "principle",
+        "claim": "c.emerge",
+        "also": [
+          "c.pupa"
+        ],
+        "needs": [
+          "m3"
+        ],
+        "act": {
+          "type": "transfer",
+          "form": "break",
+          "prop": "p_pupa",
+          "options": [
+            {
+              "id": "o.skip",
+              "op": "swap-target",
+              "at": "larva.grow.0"
+            },
+            {
+              "id": "o.dryhatch",
+              "op": "swap-target",
+              "at": "egg.dry.0"
+            },
+            {
+              "id": "o.nofeed",
+              "op": "drop-transition",
+              "at": "adult.feed.0"
+            }
+          ],
+          "choices": [
+            "o.skip",
+            "o.dryhatch",
+            "o.nofeed"
+          ]
+        }
+      },
+      {
+        "id": "m5",
+        "question": "q2",
+        "kind": "recap",
+        "type": "principle",
+        "claim": "c.blood",
+        "also": [
+          "c.dry"
+        ],
+        "needs": [
+          "m4"
+        ]
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "A mosquito's life, stage by stage",
+      "plate.check": "Checked by the engine: {n} configurations; {k} of {m} properties hold as stated",
+      "q1.label": "From egg to flying adult",
+      "q1.hook": "Egg to adult",
+      "q1.hookBody": "How does a mosquito egg become a flying adult, and what happens at each stage?",
+      "q2.label": "Blood, water and the next generation",
+      "q2.hook": "Blood and water",
+      "q2.hookBody": "Why must a female feed before she lays, and what can end a life while it is still an egg?",
+      "n1.title": "One mosquito's life",
+      "n1.body": "Every stage of an Anopheles life is on the plate; pencil marks what this life has not reached. An egg becomes an adult in about 10-14 days.",
+      "n2.title": "Eggs on water",
+      "n2.body": "A female lays her eggs one at a time directly on water, where they float. In water they hatch, after days or months.",
+      "n3.title": "Larvae molt to pupae",
+      "n3.body": "The larva lives in the water and sheds its skin four times; then it becomes a pupa.",
+      "n4.title": "The adult emerges",
+      "n4.body": "The pupa lives in water but does not eat. From it the adult mosquito emerges and flies away.",
+      "n5.title": "Stages from memory",
+      "n5.body": "Put the stages in the order one life passes them, from the egg to the flying adult.",
+      "n6.title": "Every adult was a pupa",
+      "n6.body": "The engine followed every way this life can go: no egg becomes an adult without passing through the pupa.",
+      "m1.title": "Blood before eggs",
+      "m1.body": "A female needs blood to make eggs. Fed, she rests a few days while the eggs develop, then lays them in water.",
+      "m2.title": "From egg to laying",
+      "m2.body": "Put the events in the order that brings an egg to a fed female whose eggs are developing.",
+      "m3.title": "If the water dries",
+      "m3.body": "The water dries up under an egg before it hatches. Which stage comes next?",
+      "m4.title": "What would break it",
+      "m4.body": "Each change below edits one move of the plate. Which one would let an egg become an adult without being a pupa?",
+      "m4.opt.o.skip": "the larva becomes an adult at once",
+      "m4.opt.o.dryhatch": "drying no longer harms an egg",
+      "m4.opt.o.nofeed": "the female never takes a blood meal",
+      "m5.title": "What the plate guarantees",
+      "m5.body": "Checked over every way a life can go: eggs come only after a blood meal, and an egg can be lost to drying."
+    },
+    "ru": {
+      "title": "Жизнь комара, стадия за стадией",
+      "plate.check": "Проверено движком: {n} состояний; выполняются {k} из {m} свойств",
+      "q1.label": "От яйца до летающего комара",
+      "q1.hook": "От яйца к комару",
+      "q1.hookBody": "Как яйцо комара становится летающим взрослым и что происходит на каждой стадии?",
+      "q2.label": "Кровь, вода и следующее поколение",
+      "q2.hook": "Кровь и вода",
+      "q2.hookBody": "Почему самка должна напиться крови, прежде чем отложить яйца, и что может оборвать жизнь ещё в яйце?",
+      "n1.title": "Жизнь одного комара",
+      "n1.body": "Все стадии жизни малярийного комара — на схеме; карандашом показано, до чего эта жизнь ещё не дошла. Из яйца взрослый комар выходит примерно за 10-14 дней.",
+      "n2.title": "Яйца на воде",
+      "n2.body": "Самка откладывает яйца по одному прямо на воду, где они плавают. В воде из них выходят личинки — через дни или месяцы.",
+      "n3.title": "Личинка становится куколкой",
+      "n3.body": "Личинка живёт в воде и четыре раза сбрасывает кожу (линяет), а затем становится куколкой.",
+      "n4.title": "Выходит взрослый комар",
+      "n4.body": "Куколка живёт в воде, но не питается. Из неё выходит взрослый комар и улетает.",
+      "n5.title": "Стадии по памяти",
+      "n5.body": "Расставьте стадии в том порядке, в каком их проходит одна жизнь: от яйца до летающего комара.",
+      "n6.title": "Каждый взрослый был куколкой",
+      "n6.body": "Движок прошёл все пути этой жизни: ни одно яйцо не становится взрослым комаром, минуя куколку.",
+      "m1.title": "Сначала кровь, потом яйца",
+      "m1.body": "Самке нужна кровь, чтобы сделать яйца. Насытившись, она несколько дней отдыхает, пока яйца зреют, а потом откладывает их в воду.",
+      "m2.title": "От яйца до кладки",
+      "m2.body": "Расставьте события в том порядке, который приводит яйцо к сытой самке с зреющими яйцами.",
+      "m3.title": "Если вода пересохнет",
+      "m3.body": "Вода под яйцом пересыхает до вылупления. Какая стадия наступает дальше?",
+      "m4.title": "Что бы это нарушило",
+      "m4.body": "Каждое изменение ниже правит один переход схемы. Какое позволило бы яйцу стать взрослым комаром, не побывав куколкой?",
+      "m4.opt.o.skip": "личинка сразу становится взрослым комаром",
+      "m4.opt.o.dryhatch": "высыхание больше не губит яйцо",
+      "m4.opt.o.nofeed": "самка никогда не пьёт кровь",
+      "m5.title": "Что гарантирует схема",
+      "m5.body": "Проверено на всех путях жизни: яйца появляются только после крови, а яйцо может погибнуть от высыхания."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+/*
+ * The exam page (exam.html, plan 3.11): the session page's shell (css/session.css) with the paper's own
+ * controls. Colours, sizes and durations come only from css/tokens.css; no text is clipped or cut.
+ */
+/* The tools keep the right edge whether or not the demo clock's mark is shown. */
+.exam .top__tools { grid-column: 3; justify-self: end; }
+
+.exam__body { margin: 0; line-height: var(--mu-ui-leading-body); overflow-wrap: anywhere; }
+.exam__note { margin: 0; font-size: var(--mu-ui-label); color: var(--mu-ink-2); overflow-wrap: anywhere; }
+.exam__h { margin: var(--mu-ui-s2) 0 0; font-size: var(--mu-ui-body); font-weight: 600; }
+.exam__stem { margin: 0; font-family: var(--mu-font-ui-display); font-weight: 600; font-size: var(--mu-ui-body); line-height: var(--mu-ui-leading-body); overflow-wrap: anywhere; }
+
+.exam__group { margin: 0; padding: var(--mu-ui-s3); min-width: 0; display: grid; gap: var(--mu-ui-s2); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-md); }
+.exam__legend { padding: 0 var(--mu-ui-s1); font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink-2); }
+.exam__option { display: flex; align-items: center; gap: var(--mu-ui-s3); min-height: var(--mu-ui-tap); padding: 0 var(--mu-ui-s3); border: 1px solid var(--mu-ink-2); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper); cursor: pointer; overflow-wrap: anywhere; }
+/* Drawn by the page, so the control is 24 px and its edge stands out from the paper in both themes. */
+.exam__option input { appearance: none; margin: 0; inline-size: 24px; block-size: 24px; flex: none; border: 2px solid var(--mu-ink); border-radius: 50%; background: var(--mu-paper); cursor: pointer; }
+.exam__option input[type="checkbox"] { border-radius: var(--mu-ui-radius-sm); }
+.exam__option input:checked { background: var(--mu-ink); box-shadow: inset 0 0 0 4px var(--mu-paper); }
+@media (pointer: coarse) { .exam__option input { inline-size: 44px; block-size: 44px; } .exam__option input:checked { box-shadow: inset 0 0 0 9px var(--mu-paper); } }
+.exam__option:has(input:checked) { border-color: var(--mu-ink); background: var(--mu-paper-2); font-weight: 600; }
+.exam__option:has(input:focus-visible) { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: 2px; }
+
+.exam__typed, .exam__order, .exam__edge { display: grid; gap: var(--mu-ui-s3); min-width: 0; }
+.exam__label { margin: 0; font-weight: 600; }
+.exam__field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mu-ui-s2); }
+.exam__input { inline-size: min(100%, 16rem); min-height: var(--mu-ui-tap); padding: 0 var(--mu-ui-s3); border: 1px solid var(--mu-ink-2); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper); color: var(--mu-ink); font: inherit; font-variant-numeric: tabular-nums; }
+.exam__unit { color: var(--mu-ink-2); }
+.exam__givens, .exam__list { margin: 0; padding-inline-start: var(--mu-ui-s5); display: grid; gap: var(--mu-ui-s1); }
+.exam__ends { margin: 0; overflow-wrap: anywhere; }
+
+.exam__steps { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--mu-ui-s2); counter-reset: step; }
+.exam__step { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--mu-ui-s2); padding: var(--mu-ui-s1) var(--mu-ui-s1) var(--mu-ui-s1) var(--mu-ui-s3); border: 1px solid var(--mu-ink-2); border-radius: var(--mu-ui-radius-md); background: var(--mu-paper); counter-increment: step; }
+.exam__step-text { overflow-wrap: anywhere; }
+.exam__step-text::before { content: counter(step) ". "; color: var(--mu-ink-2); font-variant-numeric: tabular-nums; }
+.exam__move { min-inline-size: var(--mu-ui-tap); min-block-size: var(--mu-ui-tap); justify-content: center; }
+
+.exam__row { display: flex; flex-wrap: wrap; gap: var(--mu-ui-s2); }
+.exam__cover { inline-size: 100%; border-collapse: collapse; font-size: var(--mu-ui-label); font-variant-numeric: tabular-nums; }
+.exam__cover th, .exam__cover td { padding: var(--mu-ui-s1) var(--mu-ui-s2); border-bottom: 1px solid var(--mu-rule); text-align: start; overflow-wrap: anywhere; }
+.exam__cover td { text-align: end; }
+.exam__caption { caption-side: top; text-align: start; padding-block-end: var(--mu-ui-s2); color: var(--mu-ink-2); }
+
+.exam__results { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--mu-ui-s3); }
+.exam__result { display: grid; gap: var(--mu-ui-s1); padding: var(--mu-ui-s3); border: 1px solid var(--mu-rule); border-inline-start-width: 4px; border-radius: var(--mu-ui-radius-md); background: var(--mu-paper); }
+.exam__result[data-outcome="right"] { border-inline-start-color: var(--mu-ink-2); }
+.exam__result[data-outcome="wrong"], .exam__result[data-outcome="partial"] { border-inline-start-style: dashed; border-inline-start-color: var(--mu-accent); }
+.exam__result p { margin: 0; overflow-wrap: anywhere; }
+.exam__result .tool { justify-self: start; text-decoration: none; color: var(--mu-ink); }
+
+@media (max-width: 40rem) {
+  .exam__cover { font-size: var(--mu-ui-label); }
+  .exam__cover th:first-child { min-inline-size: 7rem; }
+}

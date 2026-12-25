@@ -1,0 +1,85 @@
+{
+  "format": "mu-scene/1",
+  "id": "divider",
+  "kind": "scene",
+  "title": "One loop, one fork: how current divides",
+  "epistemic": {
+    "represents": "A cell driving a lamp and three resistors: one in series, then two side by side.",
+    "question": "When a path forks, how much current takes each branch?",
+    "assumptions": ["The cell holds 4.5 V whatever current is drawn.", "Wires and the meter have no resistance."],
+    "simplifications": ["The lamp is treated as a fixed 30 ohm resistor; a real filament's resistance rises as it heats.", "The beads on the wires stand for charge on the move; real carriers are far more and far slower."],
+    "behaviour": "deterministic",
+    "establishes": ["Currents in the two branches add up to the current in the loop.", "The branch with less resistance carries more current."],
+    "cannot": ["Say anything about alternating current or about how fast the lamp warms up."],
+    "check": {
+      "kind": "check",
+      "prompt": "R2 and R3 are made equal. How does the loop current divide between them?",
+      "options": [
+        { "text": "Half each", "why": "Equal resistances under the same voltage carry equal currents." },
+        { "text": "All of it through R2", "why": "Both branches see the same voltage, so both carry current." },
+        { "text": "Two thirds through R3", "why": "That would need R3 to be half of R2." }
+      ],
+      "answer": 0,
+      "confidence": true
+    }
+  },
+  "place": { "env": "board" },
+  "actors": [
+    { "id": "leads", "name": "Wires", "prop": "wire", "p": { "variant": "loop" }, "at": "centre", "role": "path" },
+    { "id": "cell", "name": "Cell, 4.5 V", "prop": "cell", "p": { "variant": "battery", "tone": "c", "label": "4.5V" }, "at": "grid:1/9", "role": "agent" },
+    { "id": "sw", "name": "Switch", "prop": "switch", "p": { "variant": "knife" }, "at": "grid:2/9", "role": "setting" },
+    { "id": "lamp", "name": "Lamp", "prop": "bulb", "p": { "variant": "filament", "tone": "c" }, "at": "grid:3/9", "role": "subject" },
+    { "id": "meter", "name": "Ammeter", "prop": "meter", "p": { "variant": "ammeter" }, "at": "grid:4/9", "role": "gauge" },
+    { "id": "r2", "name": "R2, branch", "prop": "resistor", "p": { "variant": "variable", "label": "220", "tone": "b" }, "at": "grid:5/9", "role": "subject" },
+    { "id": "r1", "name": "R1, in series", "prop": "resistor", "p": { "variant": "axial", "label": "100", "tone": "a" }, "at": "grid:9/9", "role": "subject" },
+    { "id": "r3", "name": "R3, branch", "prop": "resistor", "p": { "variant": "axial", "label": "470", "tone": "d" }, "at": "grid:8/9", "role": "subject" }
+  ],
+  "quantities": [
+    { "id": "Iloop", "label": "Current in the loop", "unit": "mA", "expr": "I * 1000", "show": { "on": "meter", "as": "dial", "span": [0, 30] }, "source": "illustrative" },
+    { "id": "I1", "label": "Through R1", "unit": "mA", "expr": "-r1.I * 1000", "show": { "on": "r1", "as": "tag" }, "source": "illustrative" },
+    { "id": "I2", "label": "Through R2", "unit": "mA", "expr": "-r2.I * 1000", "show": { "on": "r2", "as": "tag" }, "source": "illustrative" },
+    { "id": "I3", "label": "Through R3", "unit": "mA", "expr": "-r3.I * 1000", "show": { "on": "r3", "as": "tag" }, "source": "illustrative" },
+    { "id": "P1", "label": "Heat in R1", "unit": "mW", "expr": "r1.P * 1000", "show": { "on": "r1", "as": "heat", "span": [0, 60] }, "source": "illustrative" },
+    { "id": "bright", "label": "Lamp brightness", "unit": "", "expr": "lamp.glow", "show": { "on": "lamp", "as": "glow" }, "source": "illustrative" }
+  ],
+  "rule": {
+    "kernel": "circuit",
+    "wire": { "cells": "cell", "loads": ["sw", "lamp", "r1", "r2", "r3", "meter"], "wires": "leads" },
+    "net": {
+      "ground": "g",
+      "parts": [
+        { "id": "cell", "kind": "cell", "a": "p", "b": "g" },
+        { "id": "sw", "kind": "switch", "a": "p", "b": "s" },
+        { "id": "lamp", "kind": "bulb", "a": "s", "b": "t" },
+        { "id": "r1", "kind": "resistor", "a": "m", "b": "t" },
+        { "id": "r2", "kind": "resistor", "a": "n", "b": "m" },
+        { "id": "r3", "kind": "resistor", "a": "n", "b": "m" },
+        { "id": "meter", "kind": "meter", "a": "n", "b": "g" }
+      ]
+    },
+    "params": {
+      "cell.V": 4.5, "sw.closed": "closed", "lamp.R": 30, "lamp.Pmin": 0.002, "lamp.Pnom": 0.012,
+      "r1.R": 100, "r2.R": "R2", "r3.R": 470
+    },
+    "vars": {
+      "closed": { "type": "int", "min": 0, "max": 1, "init": 0, "unit": "", "source": "illustrative", "label": "Switch" },
+      "R2": { "type": "real", "min": 47, "max": 1000, "init": 220, "unit": "ohm", "source": "illustrative", "label": "R2" }
+    }
+  },
+  "steps": [
+    { "for": "s1", "do": [{ "verb": "add", "who": ["cell", "sw", "lamp", "meter", "leads"], "order": "left-right" }],
+      "shot": "establish", "callout": { "on": "cell", "text": "One cell, one loop" } },
+    { "for": "s2", "do": [{ "verb": "add", "who": ["r1", "r2", "r3"], "order": "from:lamp" }],
+      "shot": "medium", "on": ["r1", "r2", "r3"], "callout": { "on": "r1", "text": "One in series, two parallel" } },
+    { "for": "s3", "do": [{ "verb": "set", "who": "sw", "set": { "closed": 1 } }, { "verb": "emit", "who": "lamp", "fx": "glow" }],
+      "shot": "close", "on": "lamp", "run": { "until": "lit", "for": 2 }, "callout": { "on": "lamp", "text": "The loop closes" } },
+    { "for": "s4", "do": [{ "verb": "point", "who": ["r1", "leads"] }, { "verb": "run", "who": "leads" }],
+      "shot": "follow", "on": "r1", "run": { "for": 3 }, "callout": { "on": "r1", "text": "Every charge passes R1" } },
+    { "for": "s5", "do": [{ "verb": "point", "who": ["r2", "r3", "leads"] }, { "verb": "run", "who": "leads" }],
+      "shot": "top", "on": ["r2", "r3"], "run": { "for": 3 }, "callout": { "on": "r2", "text": "Easier path, more current" } },
+    { "for": "s6", "do": [{ "verb": "set", "who": "r2", "set": { "R2": 470 } }, { "verb": "compare", "who": ["r2", "r3"] }, { "verb": "run", "who": "leads" }],
+      "shot": "pov", "on": "meter", "look": "r2", "run": { "for": 3 }, "callout": { "on": "r2", "text": "Equal resistors, equal shares" } },
+    { "for": "s7", "do": [{ "verb": "point", "who": ["r2", "leads"] }],
+      "shot": "handover", "callout": { "on": "r2", "text": "Now change R2 yourself" } }
+  ]
+}

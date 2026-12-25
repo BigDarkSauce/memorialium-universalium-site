@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DBcpJWJHSftGDu2AKsDtZmGe3/BPEr9aiz4C/S8JFA8='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>The camera: Memorialium Universalium</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/controls.css">
+  <link rel="stylesheet" href="../js/scene/camera/demo.css">
+  <script type="importmap">{ "imports": { "three": "../vendor/three/three.module.js" } }</script>
+</head>
+<body class="cam">
+  <!--
+    The scene camera on its own (research note 18, section D). Twelve plain solids stand in for actors.
+    Open /assets/camera-demo.html (npm run serve). Director: js/scene/camera/index.js; mathematics:
+    js/scene/camera/solve.js; this page: js/scene/camera/demo.js.
+  -->
+  <main class="cam-stage" id="stage" tabindex="0" aria-label="Scene. Drag to orbit, wheel to zoom, shift-drag to pan.">
+    <div class="cam-free" id="free" hidden></div>
+    <div class="cam-bounds" id="bounds" hidden></div>
+    <p class="cam-pin cam-pin--name" id="name-pin" hidden></p>
+    <p class="cam-pin cam-pin--pov" id="pov-pin" hidden></p>
+    <p class="cam-chip" id="chip" role="status"></p>
+    <figure class="cam-inset" id="inset" hidden>
+      <svg id="inset-svg" viewBox="0 0 220 140" width="220" height="140" role="img" aria-label="Where the eye is in the scene"></svg>
+      <figcaption class="mu-caps">You are here</figcaption>
+    </figure>
+  </main>
+
+  <aside class="cam-rail" id="rail" aria-label="Camera controls">
+    <header class="mu-stack">
+      <p class="mu-caps">Scene camera &middot; mu-scene/1</p>
+      <h1 class="cam-title">Fifteen shots, one director</h1>
+    </header>
+
+    <section class="mu-stack" aria-labelledby="subj-h">
+      <h2 class="mu-label" id="subj-h">Subject</h2>
+      <div class="cam-row">
+        <label class="mu-visually-hidden" for="subject">Subject</label>
+        <select class="mu-input" id="subject"></select>
+        <label class="mu-visually-hidden" for="other">Second subject, or what a point of view looks at</label>
+        <select class="mu-input" id="other"></select>
+      </div>
+    </section>
+
+    <section class="mu-stack" aria-labelledby="shots-h">
+      <h2 class="mu-label" id="shots-h">Shot</h2>
+      <div class="cam-shots" id="shots"></div>
+    </section>
+
+    <section class="mu-stack" aria-labelledby="pov-h">
+      <h2 class="mu-label" id="pov-h">Point of view and follow</h2>
+      <div class="cam-row">
+        <button class="mu-btn" type="button" id="pov-in">See from subject</button>
+        <button class="mu-btn" type="button" id="pov-next">Next (P)</button>
+        <button class="mu-btn" type="button" id="pov-out">Leave (Esc)</button>
+      </div>
+      <div class="cam-row">
+        <button class="mu-btn" type="button" id="follow">Follow subject (F)</button>
+        <button class="mu-btn" type="button" id="reset">Reset (0)</button>
+      </div>
+    </section>
+
+    <section class="mu-stack" aria-labelledby="lift-h">
+      <h2 class="mu-label" id="lift-h">Dolly zoom from the flat plate</h2>
+      <div class="cam-row">
+        <input class="mu-scrub" id="lift" type="range" min="0" max="1" step="0.005" value="1" aria-label="Lift: 0 is the flat page, 1 is the shot">
+        <span class="mu-value" id="lift-value">1.00</span>
+      </div>
+      <div class="cam-row">
+        <button class="mu-btn" type="button" id="lift-play">Play the lift</button>
+        <span class="mu-caption" id="lens"></span>
+      </div>
+    </section>
+
+    <section class="mu-stack" aria-labelledby="opt-h">
+      <h2 class="mu-label" id="opt-h">Conditions</h2>
+      <label class="mu-check"><input type="checkbox" id="run"> <span>Run the motion</span></label>
+      <label class="mu-check"><input type="checkbox" id="idle" checked> <span>Idle orbit after 4 s</span></label>
+      <label class="mu-check"><input type="checkbox" id="calm"> <span>Reduced motion</span></label>
+      <label class="mu-check"><input type="checkbox" id="show-free" checked> <span>Show the free rectangle</span></label>
+      <label class="mu-check"><input type="checkbox" id="margin"> <span>Open a margin on the right</span></label>
+    </section>
+
+    <p class="mu-caption">Drag: orbit. Shift-drag: pan. Wheel: zoom to the cursor. Double click: close on that solid.
+      Arrows or WASD pan, Q and E turn, + and &minus; zoom, T top view, [ and ] choose, V hold the view.</p>
+  </aside>
+
+  <aside class="cam-margin" id="margin-panel" hidden aria-label="Margin">
+    <p class="mu-caps">Margin</p>
+    <p class="mu-caption">A panel that covers the stage. The shot is solved again so nothing it frames lies under here.</p>
+  </aside>
+
+  <div class="cam-caption" id="caption" role="status"></div>
+  <script type="module" src="../js/scene/camera/demo.js"></script>
+</body>
+</html>

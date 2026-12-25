@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Cartography: a document read into questions, and each question drawn as a plate.
+    Opening a category makes the broad node transparent and draws its meaning inside it.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Cartography: Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/controls.css">
+  <link rel="stylesheet" href="./css/carto.css">
+</head>
+<body class="carto">
+  <header class="top" data-region="top">
+    <h1 class="top__title">Cartography</h1>
+    <nav class="carto-tabs" id="carto-tabs" aria-label="View">
+      <button class="chip" type="button" data-view="map" aria-selected="true">Map</button>
+      <button class="chip" type="button" data-view="charts" aria-selected="false">Statecharts</button>
+    </nav>
+    <div class="top__tools">
+      <label class="tool" for="carto-file">Open a PDF or a PPTX</label>
+      <input id="carto-file" type="file" accept=".pdf,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+      <div class="carto-zoom" role="group" aria-label="Zoom">
+        <button class="tool tool--small" type="button" id="carto-zoom-out" aria-label="Zoom out">−</button>
+        <span class="carto-zoom__label" id="carto-zoom-label">100%</span>
+        <button class="tool tool--small" type="button" id="carto-zoom-in" aria-label="Zoom in">+</button>
+        <button class="tool tool--small" type="button" id="carto-zoom-fit">Fit</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="carto-strip" id="carto-strip" role="tablist" aria-label="Questions"></div>
+
+  <main class="carto-main">
+    <section class="carto-view" id="carto-map" aria-label="Concept map">
+      <div class="carto-host" id="carto-host"></div>
+    </section>
+    <section class="carto-view" id="carto-charts" hidden aria-label="Statecharts">
+      <div class="carto-charts__list" id="carto-chart-list"></div>
+      <div class="carto-charts__plate" id="carto-chart-host"></div>
+      <div class="carto-report" id="carto-report"></div>
+    </section>
+  </main>
+
+  <footer class="carto-foot">
+    <p id="carto-status">Reading…</p>
+  </footer>
+
+  <noscript>Cartography needs JavaScript.</noscript>
+  <script type="module" src="./js/carto/main.js"></script>
+</body>
+</html>

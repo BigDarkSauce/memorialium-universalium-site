@@ -1,0 +1,167 @@
+{
+ "generated": "build.mjs",
+ "entry": "4069008",
+ "cif": {
+  "rows": 107,
+  "formula": "C43 H49 B F4 N O6 P2 Rh",
+  "spaceGroup": "P 21 21 21",
+  "T": 200,
+  "R": 0.0449,
+  "flack": "-0.07(4)",
+  "hydrogens": "geom",
+  "title": "Asymmetric Hydrogenation. Dimerization of Solvate Complexes: Synthesis and Characterization of Dimeric [Rh(DIPAMP)]22+, a Valuable Catalyst Precursor",
+  "doi": "10.1021/om801199q"
+ },
+ "molecules": [
+  "C40 H41 N O5 P2 Rh",
+  "B F4",
+  "C3 H8 O"
+ ],
+ "cationHeavy": "C40 N O5 P2 Rh",
+ "parts": [
+  {
+   "part": "Rh",
+   "formula": "Rh",
+   "atoms": 1,
+   "packing": null
+  },
+  {
+   "part": "DIPAMP",
+   "formula": "C28 H28 O2 P2",
+   "atoms": 60,
+   "packing": null
+  },
+  {
+   "part": "MAC",
+   "formula": "C12 H13 N O3",
+   "atoms": 29,
+   "packing": null
+  },
+  {
+   "part": "BF4",
+   "formula": "B F4",
+   "atoms": 5,
+   "packing": {
+    "op": "x, y, z",
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "closestToCationNm": 0.245
+   }
+  },
+  {
+   "part": "iPrOH",
+   "formula": "C3 H8 O",
+   "atoms": 12,
+   "packing": {
+    "op": "x, y, z",
+    "translation": [
+     1,
+     -1,
+     0
+    ],
+    "closestToCationNm": 0.253
+   }
+  }
+ ],
+ "bonds": {
+  "assigned": 112,
+  "rule": "d < r1 + r2 + 0.4 A, Cordero 2008 covalent radii",
+  "radii": {
+   "H": 0.31,
+   "B": 0.84,
+   "C": 0.76,
+   "N": 0.71,
+   "O": 0.66,
+   "F": 0.57,
+   "P": 1.07,
+   "Rh": 1.42
+  },
+  "equalsFileBondList": true
+ },
+ "distancesA": {
+  "Rh-P1": 2.23,
+  "Rh-P2": 2.3,
+  "Rh-O3": 2.092,
+  "Rh-C1": 2.164,
+  "Rh-C2": 2.163,
+  "Rh-(C1=C2 midpoint)": 2.045,
+  "C1=C2": 1.409
+ },
+ "anglesDeg": {
+  "P1-Rh-P2 (bite)": 82.74,
+  "between the P1-Rh-P2 plane and the (C=C midpoint)-Rh-O3 plane": 21.44,
+  "P1-Rh-O3 (trans)": 171.18,
+  "P2-Rh-(C=C midpoint) (trans)": 160.05
+ },
+ "planeDeviationNm": {
+  "P1": 0.011,
+  "P2": -0.035,
+  "O": 0.013,
+  "CCmid": -0.039
+ },
+ "faces": [
+  {
+   "atom": "C1",
+   "priorities": [
+    "N1",
+    "C11",
+    "C2"
+   ],
+   "decidedAtSphere": 1,
+   "faceTowardRh": "si"
+  },
+  {
+   "atom": "C2",
+   "priorities": [
+    "C1",
+    "C3",
+    "H2A"
+   ],
+   "decidedAtSphere": 1,
+   "faceTowardRh": "re"
+  }
+ ],
+ "pConfiguration": [
+  {
+   "atom": "P1",
+   "priorities": [
+    "C15",
+    "C22",
+    "C13"
+   ],
+   "decidedAtSphere": 2,
+   "freeLigand": "R",
+   "inComplex": "S"
+  },
+  {
+   "atom": "P2",
+   "priorities": [
+    "C28",
+    "C35",
+    "C14"
+   ],
+   "decidedAtSphere": 2,
+   "freeLigand": "R",
+   "inComplex": "S"
+  }
+ ],
+ "productIfCisFromRhFace": "R",
+ "majorOrMinor": "not stated in the file",
+ "pulled": {
+  "pushNm": 0.2,
+  "gapNm": 0.35
+ },
+ "radiiNm": {
+  "C": 0.177,
+  "N": 0.166,
+  "O": 0.15,
+  "H": 0.12,
+  "P": 0.19,
+  "Rh": 0.244,
+  "B": 0.191,
+  "F": 0.146
+ }
+}

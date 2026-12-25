@@ -1,0 +1,185 @@
+/**
+ * The solid bodies layer of the stage (docs/rebuild/cinema/02-MATTER.md): a frame lists bodies (pure specs, kinds in
+ * js/core/cinema/bodies.js); each is drawn as a real object with its material's surface (js/cinema/surfaces.js), placed and
+ * faded from the spec alone, so the layer holds no state of its own beyond cached geometry.
+ *
+ *   createBodies(THREE, scene) -> { update(specs, time), dispose() }
+ * Kinds: gear { pos, radius, teeth, angle, thick } · bar { a, b, thick } · bowl { pos, radius, depth } ·
+ *   spheres { points: [[x,y,z]...], radius } · slab { pos, size: [w,h,d] } · disc { pos, radius, thick } ·
+ *   water { pos, radius, ripple?: [x, z, t0, strength] } · tubes { paths: [[[x,y,z]...]...], thick, straight? } · grid { xs, ys, z, thick } ·
+ *   band { path: [[x,y,z]...], width, twist (half turns along it), closed? } · lens { pos, radius, thick, rot? }
+ *   text { text, pos, height, font?: 'mono'|'serif', align?: 'center'|'left'|'right', rot? }: crisp letters of the material,
+ *   drawn from the page's own fonts onto a texture, lit a little so they read as cut or cast, not as a label.
+ *   Any body may carry tint: '#rrggbb' over its material's colour (the surface stays the material's).
+ */
+import { surface } from './surfaces.js';
+import { MATERIALS } from '../core/cinema/materials.js';
+
+export function createBodies(THREE, scene) {
+  const live = new Map(); // id -> { key, obj, mats }
+  const up = new THREE.Vector3(0, 1, 0); const tmp = new THREE.Vector3(); const q = new THREE.Quaternion(); const m4 = new THREE.Matrix4();
+
+  function gearGeometry(radius, teeth, thick) {
+    const s = new THREE.Shape(); const steps = teeth * 8;
+    for (let i = 0; i <= steps; i += 1) {
+      const a = (i / steps) * Math.PI * 2; const ph = ((i % 8) + 0.5) / 8;
+      // Teeth in proportion to the wheel (0.3 on a wheel of 1.5): a small gear is not a spiky sun.
+      const tooth = Math.min(0.3, radius * 0.2);
+      const r = radius - tooth * 0.4 + (ph > 0.2 && ph < 0.7 ? tooth : 0);
+      const x = r * Math.cos(a); const y = r * Math.sin(a);
+      if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+    }
+    const hole = new THREE.Path(); hole.absarc(0, 0, radius * 0.18, 0, Math.PI * 2, true); s.holes.push(hole);
+    for (let k = 0; k < 4; k += 1) {
+      const w = new THREE.Path(); const a0 = (k * Math.PI) / 2 + 0.25; const a1 = a0 + Math.PI / 2 - 0.5; const r0 = radius * 0.32; const r1 = radius * 0.72;
+      w.absarc(0, 0, r1, a0, a1, false); w.lineTo(r0 * Math.cos(a1), r0 * Math.sin(a1)); w.absarc(0, 0, r0, a1, a0, true); w.closePath(); s.holes.push(w);
+    }
+    const g = new THREE.ExtrudeGeometry(s, { depth: thick, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 1, curveSegments: 6 });
+    g.translate(0, 0, -thick / 2);
+    return g;
+  }
+  function slabGeometry([w, h, d]) {
+    const s = new THREE.Shape(); const r = Math.min(w, h) * 0.06;
+    s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); s.lineTo(w / 2, h / 2 - r);
+    s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+    const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2 });
+    g.translate(0, 0, -d / 2);
+    return g;
+  }
+  const rod = (thick) => new THREE.CylinderGeometry(thick, thick, 1, 10, 1);
+  function placeRod(mesh, a, b) {
+    tmp.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const len = tmp.length() || 1e-6;
+    mesh.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+    mesh.quaternion.setFromUnitVectors(up, tmp.normalize()); mesh.scale.set(1, len, 1);
+  }
+
+  function textMesh(spec) {
+    const fam = getComputedStyle(document.documentElement).getPropertyValue(spec.font === 'serif' ? '--mu-font-serif' : '--mu-font-mono').trim() || 'monospace';
+    const px = 128; const c = document.createElement('canvas'); const g = c.getContext('2d');
+    const font = `${spec.font === 'serif' ? '500' : '600'} ${px}px ${fam}`; g.font = font;
+    const w = Math.max(8, Math.ceil(g.measureText(spec.text).width) + px * 0.4); c.width = w; c.height = Math.ceil(px * 1.35);
+    g.font = font; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillStyle = '#fff';
+    g.fillText(spec.text, w / 2, c.height / 2);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const tint = new THREE.Color(MATERIALS[spec.material].color);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uMap: { value: tex }, uOpacity: { value: 1 }, uTint: { value: new THREE.Vector3(tint.r, tint.g, tint.b) }, uTime: { value: 0 }, uRipple: { value: new THREE.Vector4() } },
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform sampler2D uMap; uniform float uOpacity; uniform vec3 uTint; varying vec2 vUv; void main() { float a = texture2D(uMap, vUv).a; if (a < 0.02) discard; vec3 col = uTint * 1.25 + vec3(0.08) + uTint * 0.35 * (1.0 - vUv.y); gl_FragColor = vec4(col, a * uOpacity); }',
+      transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    });
+    mat.userData.family = 'glass';
+    const h = spec.height ?? 0.6; const geo = new THREE.PlaneGeometry(h * (c.width / c.height) * 1.35, h * 1.35);
+    const shift = spec.align === 'left' ? 0.5 : spec.align === 'right' ? -0.5 : 0; geo.translate(shift * h * (c.width / c.height) * 1.35, 0, 0);
+    const m = new THREE.Mesh(geo, mat); m.userData.ownMaterial = mat; return m;
+  }
+
+  function build(spec, mat) {
+    if (spec.kind === 'text') return textMesh(spec);
+    const mesh = (g) => new THREE.Mesh(g, mat);
+    switch (spec.kind) {
+      case 'gear': return mesh(gearGeometry(spec.radius, spec.teeth, spec.thick ?? 0.28));
+      case 'bar': return mesh(rod(spec.thick ?? 0.05));
+      case 'bowl': {
+        const pts = []; for (let i = 0; i <= 12; i += 1) { const u = i / 12; pts.push(new THREE.Vector2(spec.radius * Math.sin(u * Math.PI / 2) + 0.001, -spec.depth * Math.cos(u * Math.PI / 2))); }
+        return mesh(new THREE.LatheGeometry(pts, 32));
+      }
+      case 'spheres': {
+        // A large sphere (a globe, a doll) needs a smooth silhouette; small beads stay cheap.
+        const [ws, hs] = spec.radius > 0.6 ? [56, 36] : spec.radius > 0.3 ? [32, 20] : [18, 12];
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(spec.radius, ws, hs), mat, spec.points.length); im.frustumCulled = false; return im;
+      }
+      case 'slab': return mesh(slabGeometry(spec.size));
+      case 'disc': { const g = new THREE.CylinderGeometry(spec.radius, spec.radius * 1.03, spec.thick ?? 0.25, 64, 1); g.rotateX(Math.PI / 2); return mesh(g); }
+      case 'water': { const g = new THREE.CircleGeometry(spec.radius, 96); g.rotateX(-Math.PI / 2); return mesh(g); }
+      case 'tubes': {
+        const group = new THREE.Group();
+        for (const path of spec.paths) {
+          const pts = path.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+          let curve;
+          if (spec.straight) { curve = new THREE.CurvePath(); for (let i = 1; i < pts.length; i += 1) curve.add(new THREE.LineCurve3(pts[i - 1], pts[i])); }
+          else curve = new THREE.CatmullRomCurve3(pts);
+          group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(6, path.length * (spec.straight ? 2 : 4)), spec.thick ?? 0.04, 6, false), mat));
+        }
+        return group;
+      }
+      case 'band': {
+        // A flat strip: the path's frame is carried along it (parallel transport) and turned by twist half turns, so a
+        // closed band with one half turn is a Moebius strip with one side.
+        const pts = spec.path.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+        const curve = new THREE.CatmullRomCurve3(pts, Boolean(spec.closed));
+        const n = Math.max(24, pts.length * 14); const pos = []; const idx = [];
+        let prevT = curve.getTangentAt(0).normalize();
+        let nrm = new THREE.Vector3(0, 1, 0); if (Math.abs(nrm.dot(prevT)) > 0.9) nrm.set(1, 0, 0);
+        nrm.sub(prevT.clone().multiplyScalar(nrm.dot(prevT))).normalize();
+        for (let i = 0; i <= n; i += 1) {
+          const u = i / n; const p = curve.getPointAt(u % 1 === 0 && spec.closed && i === n ? 0 : u); const T = curve.getTangentAt(u === 1 && spec.closed ? 0 : u).normalize();
+          const axis = new THREE.Vector3().crossVectors(prevT, T); const s = axis.length();
+          if (s > 1e-6) nrm.applyAxisAngle(axis.normalize(), Math.asin(Math.min(1, s)));
+          prevT = T;
+          const side = nrm.clone().applyAxisAngle(T, (spec.twist ?? 0) * Math.PI * u).multiplyScalar((spec.width ?? 0.3) / 2);
+          pos.push(p.x - side.x, p.y - side.y, p.z - side.z, p.x + side.x, p.y + side.y, p.z + side.z);
+          if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+        }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+        g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.computeVertexNormals();
+        const m = new THREE.Mesh(g, mat); mat.side = THREE.DoubleSide; return m;
+      }
+      case 'lens': { const g = new THREE.SphereGeometry(spec.radius, 48, 24); g.scale(1, 1, Math.max(0.05, (spec.thick ?? spec.radius * 0.3) / spec.radius)); return mesh(g); }
+      case 'grid': {
+        const group = new THREE.Group(); const t = spec.thick ?? 0.03; const g = rod(t);
+        for (const x of spec.xs) { const m = new THREE.Mesh(g, mat); placeRod(m, [x, spec.ys[0], spec.z], [x, spec.ys.at(-1), spec.z]); group.add(m); }
+        for (const y of spec.ys) { const m = new THREE.Mesh(g, mat); placeRod(m, [spec.xs[0], y, spec.z], [spec.xs.at(-1), y, spec.z]); group.add(m); }
+        return group;
+      }
+      default: throw new RangeError(`no body kind ${spec.kind}`);
+    }
+  }
+
+  // What, if changed, needs new geometry; everything else is a transform or a uniform.
+  const keyOf = (s) => JSON.stringify([s.kind, s.material, s.text, s.height, s.font, s.align, s.radius, s.teeth, s.thick, s.depth, s.size, s.kind === 'spheres' ? s.points.length : 0, s.kind === 'tubes' ? [s.paths, s.straight] : 0, s.kind === 'band' ? [s.path, s.width, s.twist, s.closed] : 0, s.xs, s.ys, s.z]);
+
+  function place(obj, s) {
+    if (s.kind === 'bar') { placeRod(obj, s.a, s.b); return; }
+    if (s.kind === 'spheres') {
+      s.points.forEach((p, i) => { m4.makeTranslation(p[0], p[1], p[2]); obj.setMatrixAt(i, m4); });
+      obj.instanceMatrix.needsUpdate = true; return;
+    }
+    const p = s.pos ?? [0, 0, 0]; obj.position.set(p[0], p[1], p[2]);
+    if (s.kind === 'gear') obj.rotation.set(0, 0, s.angle ?? 0);
+    else if (s.rot) obj.rotation.set(s.rot[0], s.rot[1], s.rot[2]);
+  }
+
+  function update(specs = [], time = 0) {
+    const seen = new Set();
+    for (const s of specs) {
+      if (!(s.solid > 0.005)) continue;
+      seen.add(s.id);
+      let e = live.get(s.id);
+      const key = keyOf(s);
+      if (!e || e.key !== key) {
+        if (e) { scene.remove(e.obj); disposeObj(e.obj); }
+        let mat = s.kind === 'text' ? null : surface(THREE, s.material).clone();
+        const obj = build(s, mat); if (!mat) mat = obj.userData.ownMaterial; obj.renderOrder = mat.depthWrite ? 0 : 1;
+        obj.traverse?.((o) => { o.renderOrder = obj.renderOrder; });
+        scene.add(obj); e = { key, obj, mat }; live.set(s.id, e);
+      }
+      e.obj.visible = true;
+      place(e.obj, s);
+      e.mat.uniforms.uTime.value = time; e.mat.uniforms.uOpacity.value = s.solid;
+      // tint: an optional colour over the material's own (a glass bead that carries a base's colour); a hex string.
+      if (s.tint) { if (e.tint !== s.tint) { const c = new THREE.Color(s.tint); e.mat.uniforms.uTint.value.set(c.r, c.g, c.b); e.tint = s.tint; } }
+      else if (e.tint) { e.mat.uniforms.uTint.value.copy(surface(THREE, s.material).uniforms.uTint.value); e.tint = null; }
+      if (s.ripple) e.mat.uniforms.uRipple.value.set(s.ripple[0], s.ripple[1], s.ripple[2], s.ripple[3]); else e.mat.uniforms.uRipple.value.set(0, 0, 0, 0);
+      if (e.mat.userData.family !== 'glass' && e.mat.userData.family !== 'water') e.mat.depthWrite = s.solid > 0.6;
+    }
+    for (const [id, e] of live) if (!seen.has(id)) e.obj.visible = false;
+  }
+
+  function disposeObj(o) { o.traverse((x) => { if (x.geometry) x.geometry.dispose(); }); }
+
+  return {
+    update,
+    dispose() { for (const e of live.values()) { scene.remove(e.obj); disposeObj(e.obj); e.mat.dispose(); } live.clear(); },
+  };
+}

@@ -1,0 +1,483 @@
+/*
+ * The app's own pages and fixtures: title, library, importer, course map, the lesson room's rail,
+ * stage and margin, settings. Loaded by js/app/main.js. Colours, fonts, sizes and durations come
+ * from tokens.css only; components from controls.css are used as they are.
+ *
+ *   ink        .mu-ink-* classes ink the shell's own engravings (js/app/art.js)
+ *   title      .mu-front, .mu-toc, .mu-how
+ *   library    .mu-hub, .mu-shelf, .mu-volume, .mu-emblem
+ *   importer   .mu-import, .mu-outline, .mu-conf, .mu-split-list
+ *   map        .mu-map, .mu-chart
+ *   room       .mu-rstage, .mu-phases, .mu-wall, .mu-ask, .mu-verdict, .mu-gate, .mu-contrast, .mu-way,
+ *              .mu-vars, .mu-branches, .mu-inspect, .mu-lane, .mu-facts
+ *   settings   .mu-settings, .mu-choices
+ *   fallback   .mu-fb (the plain schematic shown when a plate cannot be drawn)
+ */
+
+/* Ink: every stroke keeps its width whatever the figure's scale */
+.mu-art, .mu-emblem, .mu-chart, .mu-fb { overflow: visible; }
+[class^="mu-ink-"], [class*=" mu-ink-"] { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.mu-ink-line { fill: none; stroke: var(--mu-ink); stroke-width: var(--mu-stroke); }
+.mu-ink-line--bold, .mu-ink-bold { fill: none; stroke: var(--mu-ink); stroke-width: var(--mu-stroke-bold); }
+.mu-ink-hair { fill: none; stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); }
+.mu-ink-far { fill: none; stroke: var(--mu-ink-4); stroke-width: var(--mu-stroke-hair); stroke-dasharray: 3 4; }
+.mu-ink-guide { fill: none; stroke: var(--mu-rule); stroke-width: var(--mu-stroke-hair); stroke-dasharray: 1 6; }
+.mu-ink-dot { fill: none; stroke: var(--mu-ink-3); }
+.mu-ink-plate { fill: var(--mu-paper-2); stroke: none; }
+.mu-ink-hole { fill: var(--mu-paper-lit); stroke: none; }
+.mu-ink-body { fill: var(--mu-paper-2); stroke: var(--mu-ink); stroke-width: var(--mu-stroke); }
+.mu-ink-shade { fill: var(--mu-paper-3); stroke: none; }
+.mu-ink-shadow { fill: var(--mu-shadow-ink-soft); stroke: none; }
+.mu-ink-wash, .mu-ink-fillonly { stroke: none; }
+.mu-ink-wash--b { fill: var(--mu-b-wash-2); }
+.mu-ink-wash--c { fill: var(--mu-c-wash-2); }
+.mu-ink-wash--tone { fill: var(--mu-tone-wash-2); }
+.mu-ink-faint { opacity: 0.6; }
+.mu-ink-hatch { stroke-width: 0.75px; }
+.mu-ink-hatch--ink { stroke: var(--mu-ink); }
+.mu-ink-hatch--b { stroke: var(--mu-b); }
+.mu-ink-hatch--c { stroke: var(--mu-c); }
+.mu-ink-hatch--tone { stroke: var(--mu-tone); }
+.mu-ink-solid { fill: var(--mu-ink); stroke: none; }
+.mu-ink-paper { fill: var(--mu-paper-lit); stroke: none; }
+.mu-ink-paperline { fill: none; stroke: var(--mu-paper-lit); stroke-width: var(--mu-stroke); }
+.mu-ink-paperfill { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); }
+
+/* Title page */
+.mu-front { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; justify-items: stretch; column-gap: var(--mu-space-8); padding-block: var(--mu-space-6); }
+.mu-front__text { display: grid; gap: var(--mu-space-5); max-width: 36rem; }
+.mu-front__title { font-size: calc(var(--mu-text-3xl) * 1.32); letter-spacing: -0.02em; }
+.mu-front__title span { display: block; }
+.mu-front__title2 { font-style: italic; padding-left: 1.1em; }
+.mu-front__plate { justify-self: center; width: min(100%, 31rem); height: min(84dvh, 38rem); }
+.mu-front__plate .mu-plate__body > svg { inset: var(--mu-space-4); width: calc(100% - 2 * var(--mu-space-4)); height: calc(100% - 2 * var(--mu-space-4)); }
+.mu-front__colophon { color: var(--mu-ink-3); }
+.mu-toc { display: grid; }
+.mu-toc__row { display: grid; grid-template-columns: 2.2em max-content minmax(1.5rem, 1fr) auto; align-items: baseline; column-gap: var(--mu-space-2); width: 100%; padding: var(--mu-space-2) var(--mu-space-2) var(--mu-space-2) 0; text-align: left; text-decoration: none; border-bottom: var(--mu-stroke-hair) solid var(--mu-rule); transition: background-color var(--mu-dur-1) var(--mu-ease); }
+a.mu-toc__row:hover, button.mu-toc__row:hover { background: var(--mu-paper-lit); }
+a.mu-toc__row:hover .mu-toc__label, button.mu-toc__row:hover .mu-toc__label { text-decoration: underline; text-decoration-thickness: var(--mu-stroke-hair); text-underline-offset: 0.18em; }
+.mu-toc__n { font-style: italic; color: var(--mu-ink-3); text-align: right; padding-right: 0.5em; }
+.mu-toc__label { font-size: var(--mu-text-lg); }
+.mu-toc__lead { align-self: end; height: 0.5em; border-bottom: var(--mu-stroke) dotted var(--mu-ink-4); transform: translateY(-0.28em); }
+.mu-toc__detail { font-size: var(--mu-text-sm); font-style: italic; color: var(--mu-ink-2); max-width: 17rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mu-toc__row[aria-disabled="true"] { color: var(--mu-ink-4); }
+.mu-toc__row[aria-disabled="true"] .mu-toc__detail { color: var(--mu-ink-4); }
+.mu-how { display: grid; gap: var(--mu-space-4); counter-reset: none; }
+.mu-how li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: var(--mu-space-3); }
+.mu-how__n { font-size: var(--mu-text-xl); font-style: italic; line-height: 1; color: var(--mu-ink-3); text-align: right; }
+.mu-how h3 { font-size: var(--mu-text-md); font-style: normal; font-weight: var(--mu-weight-serif-bold); }
+.mu-how p { font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); color: var(--mu-ink-2); }
+.mu-dialog h2 { font-size: var(--mu-text-xl); }
+
+/* Library */
+.mu-page__head a { text-decoration: none; }
+.mu-page__head a:hover { text-decoration: underline; }
+.mu-library { --mu-gap: var(--mu-space-7); margin-top: var(--mu-space-6); }
+.mu-shelf { display: grid; gap: var(--mu-space-4); }
+.mu-shelf__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--mu-space-2) var(--mu-space-4); }
+.mu-shelf__name { font-size: var(--mu-text-lg); font-variant-caps: all-small-caps; letter-spacing: 0.08em; margin-right: auto; }
+.mu-shelf__name .mu-input { font-variant-caps: normal; letter-spacing: 0; min-width: 16rem; }
+.mu-shelf__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); gap: var(--mu-space-5); align-items: stretch; padding-inline: var(--mu-space-3); }
+.mu-shelf__board { height: 11px; border-top: var(--mu-stroke-bold) solid var(--mu-ink); border-bottom: var(--mu-stroke-hair) solid var(--mu-ink); background: repeating-linear-gradient(var(--mu-hatch-ink), var(--mu-ink-4) 0 var(--mu-hatch-line), transparent var(--mu-hatch-line) 4px); opacity: 0.85; }
+.mu-shelf__empty { padding-inline: var(--mu-space-3); }
+.mu-volume { display: grid; grid-template-rows: auto auto auto auto auto 1fr; gap: var(--mu-space-3); padding: var(--mu-space-4) var(--mu-space-4) var(--mu-space-3); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); border-top-width: var(--mu-stroke-bold); box-shadow: var(--mu-shadow-sheet); }
+.mu-volume__cover { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); column-gap: var(--mu-space-3); align-items: center; text-decoration: none; }
+.mu-volume__cover .mu-emblem { grid-row: span 2; width: 4.75rem; height: 4.75rem; transition: transform var(--mu-dur-2) var(--mu-ease); }
+.mu-volume__cover:hover .mu-volume__title { text-decoration: underline; text-decoration-thickness: var(--mu-stroke-hair); text-underline-offset: 0.16em; }
+.mu-volume__title { font-size: var(--mu-text-lg); font-style: normal; align-self: end; line-height: 1.12; }
+.mu-volume__cover .mu-caption { align-self: start; }
+.mu-volume__blurb { font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); color: var(--mu-ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.mu-volume__facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--mu-stroke-hair) solid var(--mu-ink); border-bottom: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-volume__fact { padding: var(--mu-space-2) 0; }
+.mu-volume__fact + .mu-volume__fact { padding-left: var(--mu-space-3); border-left: var(--mu-stroke-hair) solid var(--mu-rule); }
+.mu-volume__fact dt { font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / var(--mu-leading-snug) var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink-3); }
+.mu-volume__fact dd { font-size: var(--mu-text-md); }
+.mu-volume__acts { display: flex; align-items: center; gap: var(--mu-space-2); align-self: end; }
+.mu-volume__acts .mu-btn--ink { margin-right: auto; }
+.mu-volume__shelf { width: auto; max-width: 8.5rem; min-height: 2.25rem; font-family: var(--mu-font-sans); font-size: var(--mu-text-xs); }
+.mu-newshelf { display: flex; align-items: end; gap: var(--mu-space-3); max-width: 32rem; padding-top: var(--mu-space-4); border-top: var(--mu-stroke-hair) solid var(--mu-rule); }
+
+/* Importer */
+.mu-import { padding: var(--mu-space-5); margin-top: var(--mu-space-5); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); border-top-width: var(--mu-stroke-bold); box-shadow: var(--mu-shadow-sheet); }
+.mu-import .mu-drop { background: var(--mu-paper); margin-top: var(--mu-space-3); }
+.mu-import .mu-drop .mu-icon { width: 2rem; height: 2rem; }
+.mu-import__stage > .mu-notice { margin-bottom: var(--mu-space-3); }
+.mu-import__foot { --mu-gap: var(--mu-space-4); padding-top: var(--mu-space-4); border-top: 4px double var(--mu-ink); }
+.mu-outline { display: grid; gap: var(--mu-space-5); }
+.mu-outline__chapter { border-top: var(--mu-stroke-bold) solid var(--mu-ink); }
+.mu-outline__head, .mu-outline__unit { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) max-content; column-gap: var(--mu-space-3); align-items: start; padding: var(--mu-space-3) 0; }
+.mu-outline__unit { border-top: var(--mu-stroke-hair) solid var(--mu-rule); }
+.mu-outline__numeral { font-size: var(--mu-text-lg); font-variant-caps: all-small-caps; letter-spacing: 0.06em; text-align: right; padding-top: 0.15em; }
+.mu-outline__n { font: var(--mu-weight-regular) var(--mu-text-sm) / 2.25rem var(--mu-font-mono); color: var(--mu-ink-3); text-align: right; }
+.mu-outline__main { display: grid; gap: var(--mu-space-2); min-width: 0; }
+.mu-outline__title { background: transparent; box-shadow: none; border-bottom-color: transparent; padding-left: 0; }
+.mu-outline__title:hover, .mu-outline__title:focus { border-bottom-color: var(--mu-ink); background: var(--mu-paper); }
+.mu-outline__head .mu-outline__title { font-size: var(--mu-text-lg); }
+.mu-outline__facts { --mu-gap: var(--mu-space-3); }
+.mu-outline__acts { display: grid; justify-items: end; gap: var(--mu-space-1); font-size: var(--mu-text-sm); padding-top: 0.4rem; }
+.mu-outline__head > .mu-btn--quiet { font-size: var(--mu-text-sm); padding-top: 0.6rem; }
+.mu-conf { display: inline-flex; align-items: center; gap: 0.4em; }
+.mu-conf__bar { width: 3.25rem; }
+.mu-split-list { padding: var(--mu-space-3); background: var(--mu-paper); border-left: 4px double var(--mu-ink); }
+.mu-split-list__items { display: grid; max-height: 16rem; overflow: auto; margin-top: var(--mu-space-2); list-style: none; }
+.mu-split-list__item { display: grid; gap: 2px; width: 100%; padding: var(--mu-space-2); text-align: left; font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); border-top: var(--mu-stroke-hair) solid var(--mu-rule); }
+.mu-split-list__item:hover { background: var(--mu-paper-lit); box-shadow: inset 3px 0 0 var(--mu-accent); }
+
+/* Course map */
+.mu-map__plate { margin-top: var(--mu-space-2); }
+.mu-map__plate .mu-plate__body { overflow: hidden; }
+.mu-map__legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--mu-space-2) var(--mu-space-5); font-style: normal; }
+.mu-map__routekey { display: inline-block; width: 1.6em; border-top: var(--mu-stroke-bold) solid var(--mu-ink); vertical-align: middle; }
+.mu-map__contents th:first-child, .mu-map__contents td:first-child { width: 3.2rem; padding-left: 0; padding-right: var(--mu-space-4); }
+.mu-map__chapter th { padding-top: var(--mu-space-4); font-family: var(--mu-font-serif); font-size: var(--mu-text-sm); font-weight: var(--mu-weight-regular); font-variant-caps: all-small-caps; letter-spacing: 0.08em; text-transform: none; color: var(--mu-ink); }
+.mu-chart text { font-family: var(--mu-font-sans); }
+.mu-chart__grid { fill: none; stroke: var(--mu-rule-soft); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; opacity: 0.55; }
+.mu-chart__ticks, .mu-chart__frame { fill: none; stroke: var(--mu-ink-3); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+/* A region is one thick stroke along its stations, laid down several times at different widths:
+   a shoal line, the coast, the land (paper until something in it is revealed, then the chapter's
+   wash), coast hachures (a dashed stroke whose middle is covered again), and a deeper wash when
+   every unit of the chapter is revealed. Widths follow REGION_HALF in js/app/model/chart.js (68). */
+.mu-chart__region { --mu-land: var(--mu-paper-lit); }
+.mu-chart__region[data-progress="some"], .mu-chart__region[data-progress="all"] { --mu-land: var(--mu-tone-wash); }
+.mu-chart__region path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mu-chart__shoal { stroke: var(--mu-ink-4); stroke-width: 154px; }
+.mu-chart__erase { stroke: var(--mu-paper-lit); stroke-width: 152.2px; }
+.mu-chart__coast { stroke: var(--mu-ink); stroke-width: 139px; }
+.mu-chart__land { stroke: var(--mu-land); stroke-width: 136px; }
+.mu-chart__region .mu-chart__hachure { stroke: var(--mu-ink-3); stroke-width: 133px; stroke-dasharray: 1 4.6; stroke-linecap: butt; }
+/* 123: the land inside the hachures is clear to 61.5 of the spine, and a station's name keeps within 60 (LAND_CLEAR in model/chart.js) */
+.mu-chart__cover { stroke: var(--mu-land); stroke-width: 123px; }
+.mu-chart__land2 { stroke: transparent; stroke-width: 84px; }
+.mu-chart__region[data-progress="all"] .mu-chart__land2 { stroke: var(--mu-tone-wash-2); }
+.mu-chart__casing { fill: none; stroke: var(--mu-paper-lit); stroke-width: 8px; opacity: 0.9; }
+.mu-chart__leg { fill: none; stroke: var(--mu-ink-2); stroke-width: 1.5px; stroke-dasharray: 1 6; stroke-linecap: round; }
+.mu-chart__leg[data-travelled="1"] { stroke: var(--mu-ink); stroke-width: 2.6px; stroke-dasharray: none; }
+.mu-chart__chapter { font-family: var(--mu-font-serif) !important; font-size: 21px; font-variant-caps: all-small-caps; letter-spacing: 0.09em; fill: var(--mu-tone-ink); paint-order: stroke; stroke: var(--mu-paper-lit); stroke-width: 6px; stroke-linejoin: round; }
+.mu-chart__numeral { font-style: italic; letter-spacing: 0; }
+.mu-chart__station { text-decoration: none; cursor: pointer; }
+.mu-chart__disc { fill: var(--mu-state-fill); stroke: var(--mu-state-stroke); stroke-width: 1.6px; transition: fill var(--mu-dur-2) var(--mu-ease); }
+.mu-chart__station[data-state="untouched"] .mu-chart__disc { stroke-dasharray: 2.5 3; }
+.mu-chart__ring { fill: none; stroke: var(--mu-ink); stroke-width: 0.9px; }
+.mu-chart__hatch { stroke: none; opacity: 0.55; pointer-events: none; }
+.mu-chart__no { font: var(--mu-weight-mono-bold) 13px var(--mu-font-mono) !important; fill: var(--mu-state-ink); pointer-events: none; }
+.mu-chart__station[data-authored="0"] .mu-chart__no { font-style: italic; }
+.mu-chart__star { fill: var(--mu-state-fill); stroke: var(--mu-ink); stroke-width: 1.2px; stroke-linejoin: round; }
+.mu-chart__station[data-kind="capstone"] .mu-chart__disc { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-dasharray: none; stroke-width: 2px; }
+.mu-chart__label { font-size: 15.5px; fill: var(--mu-ink); paint-order: stroke; stroke: var(--mu-paper-lit); stroke-width: 4.5px; stroke-linejoin: round; }
+.mu-chart__station[data-state="untouched"] .mu-chart__label { fill: var(--mu-ink-2); }
+.mu-chart__station:hover .mu-chart__disc, .mu-chart__station:focus-visible .mu-chart__disc { stroke: var(--mu-ink); stroke-width: 2.6px; stroke-dasharray: none; }
+.mu-chart__station:hover .mu-chart__label, .mu-chart__station:focus-visible .mu-chart__label { text-decoration: underline; }
+.mu-chart__station:focus-visible { outline: none; }
+/* the keyboard's place on the chart: a ring in the focus colour round the station and its name inked in it (an <a> in SVG draws no outline of its own) */
+.mu-chart__station:focus-visible .mu-chart__disc { stroke: var(--mu-focus); stroke-width: 4px; stroke-dasharray: none; }
+.mu-chart__station:focus-visible .mu-chart__label { fill: var(--mu-focus); text-decoration: underline; text-decoration-thickness: 2px; }
+.mu-chart__focus { fill: none; stroke: var(--mu-focus); stroke-width: 2px; stroke-dasharray: 3 3; opacity: 0; pointer-events: none; }
+.mu-chart__station:focus-visible .mu-chart__focus { opacity: 1; }
+.mu-chart__n { font: italic 13px var(--mu-font-serif) !important; fill: var(--mu-ink-2); }
+
+/* Room: head, stage */
+.mu-room__kind { flex: none; }
+.mu-room .mu-pips { flex: none; }
+/* the tabs above the plate and the notes under it take room only when they are there (a grid gap would be
+   paid on every step, and the plate is as tall as the stage is) */
+.mu-room__stage { --mu-stage-pad: var(--mu-space-4); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; }
+.mu-room__stage > .mu-rstage { grid-row: 2; }
+.mu-rstage__modes:not([hidden]) { margin-bottom: var(--mu-space-1); }
+.mu-rstage__notes { margin-top: var(--mu-space-2); }
+.mu-rstage { grid-template-rows: minmax(0, 1fr) auto; transition: background-color var(--mu-dur-4) var(--mu-ease); }
+.mu-rstage__modes { grid-row: 1; }
+/* the choice of a contrast's state is the step's main control: larger than a panel's tabs, the chosen one inked in, the key beside it */
+.mu-rstage__modes { align-items: center; gap: var(--mu-space-2); border-bottom: 0; }
+.mu-rstage__modes [role="tab"] { padding: var(--mu-space-2) var(--mu-space-4); margin-bottom: 0; font-size: var(--mu-text-xs); color: var(--mu-ink); border: var(--mu-stroke-hair) solid var(--mu-ink); background: var(--mu-paper-lit); }
+.mu-rstage__modes [role="tab"][aria-selected="true"] { color: var(--mu-paper); background: var(--mu-ink); }
+.mu-rstage__modes [role="tab"][data-mode="misconception"]:not([aria-selected="true"]) { text-decoration: line-through; text-decoration-thickness: var(--mu-stroke-hair); }
+.mu-rstage__key { margin-left: var(--mu-space-2); font: italic var(--mu-weight-regular) var(--mu-text-xs) / 1 var(--mu-font-serif); color: var(--mu-ink-2); }
+/* a plate from js/plate is a whole sheet with its own border, title, number and imprint: the room adds no second frame */
+.mu-rstage[data-renderer="plate"] { padding: 0; border: 0; background: none; box-shadow: none; }
+.mu-rstage[data-renderer="plate"] > .mu-plate__no, .mu-rstage[data-renderer="plate"] > .mu-plate__caption, .mu-rstage[data-renderer="bench"] > .mu-plate__no { display: none; }
+.mu-rstage[data-renderer="plate"] .mu-plate__body { overflow: visible; display: grid; align-content: center; }
+.mu-rstage[data-pop="1"], .mu-rstage[data-pop="1"] .mu-rstage__bodies, .mu-rstage[data-pop="1"] .mu-rstage__cell { overflow: visible; }
+.mu-rstage__bodies { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--mu-space-3); min-width: 0; min-height: 0; }
+/* a contrast: two plates at once only when both stay legible (row or column); otherwise each at the size
+   it has alone, stacked, and the stage scrolls between them. The cell width comes from js/app/model/pair.js. */
+.mu-rstage__bodies[data-count="2"] { justify-content: center; justify-items: center; align-content: start; }
+.mu-rstage__bodies[data-count="2"][data-flow="row"] { grid-auto-columns: var(--mu-pair-width, 1fr); align-content: center; }
+.mu-rstage__bodies[data-flow="column"], .mu-rstage__bodies[data-flow="scroll"] { grid-auto-flow: row; grid-auto-rows: max-content; grid-template-columns: minmax(0, 1fr); }
+.mu-rstage__bodies[data-flow="scroll"] { margin-right: calc(-1 * var(--mu-stage-pad, 0px)); /* the scrollbar stands in the stage's padding, not on the plates */ overflow: hidden auto; overscroll-behavior: contain; scroll-snap-type: y proximity; scrollbar-width: thin; scrollbar-color: var(--mu-rule) transparent; scrollbar-gutter: stable; }
+.mu-rstage__bodies[data-flow="scroll"]:focus-visible { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: 2px; }
+.mu-rstage__bodies[data-count="2"] .mu-rstage__cell { width: var(--mu-pair-width, 100%); max-width: 100%; scroll-snap-align: start; }
+.mu-rstage__bodies[data-count="2"] .mu-rstage__cell > .mu-plate__body { aspect-ratio: 1000 / 740; }
+/* a bench has no sheet to keep the shape of: stacked, each of its two states is exactly one screen of the stage (--mu-pair-height,
+   set by js/app/room-stage.js), so its tray, board and gauges are whole and the scroll snaps from one state to the other */
+.mu-rstage[data-renderer="bench"] .mu-rstage__bodies[data-count="2"][data-flow="scroll"] { scroll-snap-type: y mandatory; }
+.mu-rstage[data-renderer="bench"] .mu-rstage__bodies[data-count="2"][data-flow="scroll"] .mu-rstage__cell { width: 100%; height: var(--mu-pair-height, auto); }
+.mu-rstage[data-renderer="bench"] .mu-rstage__bodies[data-count="2"][data-flow="scroll"] .mu-rstage__cell > .mu-plate__body { aspect-ratio: auto; }
+.mu-rstage[data-renderer="bench"] .mu-rstage__bodies[data-count="2"][data-flow="scroll"] .mu-bench { min-height: 0; }
+/* the note's words come from the room's table of strings (js/app/room-stage.js sets data-note), so they follow the document's language */
+.mu-rstage__bodies[data-flow="scroll"] .mu-rstage__cell:first-child .mu-rstage__side::after { content: attr(data-note); display: inline-block; margin-left: var(--mu-space-4); color: var(--mu-ink); font-weight: var(--mu-weight-regular); }
+.mu-rstage__bodies[data-flow="scroll"] .mu-rstage__cell:last-child .mu-rstage__side::after { content: attr(data-note); display: inline-block; margin-left: var(--mu-space-4); font-weight: var(--mu-weight-regular); }
+.mu-rstage__cell { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; }
+.mu-rstage__cell > .mu-plate__body { grid-row: 2; }
+.mu-rstage__side { grid-row: 1; padding: 0 0 var(--mu-space-1); font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / var(--mu-leading-snug) var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink-3); }
+.mu-rstage__side[data-side="misconception"] { text-decoration: line-through; text-decoration-thickness: var(--mu-stroke-hair); }
+.mu-rstage__side[data-side="corrected"] { color: var(--mu-ink); }
+.mu-rstage:not([data-renderer="plate"]) .mu-rstage__side { padding: var(--mu-space-2) var(--mu-space-3) 0; }
+.mu-rstage:not([data-renderer="plate"]) .mu-rstage__cell + .mu-rstage__cell { border-left: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-rstage__notes { grid-row: 3; display: grid; gap: var(--mu-space-2); }
+.mu-rstage__notes:empty { display: none; }
+.mu-transport__cues { position: absolute; inset: 0; pointer-events: none; }
+.mu-transport__pop { display: flex; align-items: center; gap: var(--mu-space-2); flex: 0 1 11rem; min-width: 7rem; height: 2rem; }
+.mu-transport__popscrub { flex: 1 1 auto; }
+.mu-transport[data-motion="none"] .mu-transport__time { color: var(--mu-ink-4); }
+
+/* Room: rail */
+.mu-rail__step { display: flex; flex-direction: column; gap: var(--mu-space-4); }
+.mu-rail__step > * { margin: 0; }
+.mu-rail__fixtures { display: grid; gap: var(--mu-space-4); margin-top: auto; padding-top: var(--mu-space-4); border-top: 4px double var(--mu-ink); }
+.mu-rail__fixtures:empty { display: none; }
+.mu-phases { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--mu-space-2); font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.5 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink-4); padding-bottom: var(--mu-space-2); border-bottom: var(--mu-stroke-hair) solid var(--mu-rule); }
+.mu-phases__item button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--mu-ink-3); }
+.mu-phases__item button:hover { color: var(--mu-ink); text-decoration: underline; }
+.mu-phases__item.is-done button { color: var(--mu-ink-2); }
+.mu-phases__item.is-current { color: var(--mu-ink); box-shadow: 0 2px 0 var(--mu-tone); }
+.mu-phases__item.is-absent { color: var(--mu-rule); font-weight: var(--mu-weight-regular); }   /* the grammar's pattern, where this lesson has no step */
+/* a finger's target (WCAG 2.5.8): the phase chips were 17 px tall on phone and tablet (platform r5, D) */
+@media (pointer: coarse) { .mu-phases__item button { min-height: 24px; padding-block: 3px; } }
+.mu-room__phase { color: var(--mu-tone-ink); }
+.mu-room__reveal { color: var(--mu-ink-3); font-weight: var(--mu-weight-regular); }
+.mu-room__title:focus { outline: none; }
+.mu-wall { display: grid; gap: var(--mu-space-2); padding-left: var(--mu-space-4); border-left: 4px double var(--mu-tone); }
+.mu-wall__question { font-size: var(--mu-text-lg); }
+.mu-wall__hook { font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); color: var(--mu-ink-2); }
+.mu-wall--paid { font-size: var(--mu-text-sm); font-style: italic; color: var(--mu-ink-2); }
+.mu-ask { display: grid; gap: var(--mu-space-3); }
+.mu-ask__prompt { font-size: var(--mu-text-md); line-height: var(--mu-leading-snug); padding-bottom: var(--mu-space-2); }
+.mu-ask__fixture { display: block; color: var(--mu-tone-ink); margin-bottom: var(--mu-space-1); }
+.mu-ask .mu-confidence label { padding-inline: var(--mu-space-2); }
+.mu-ask .mu-split { align-items: center; }
+.mu-ask .mu-btn--quiet { justify-self: start; font-size: var(--mu-text-sm); }
+.mu-verdict, .mu-gate { display: grid; gap: var(--mu-space-2); padding: var(--mu-space-3) 0; border-top: var(--mu-stroke-bold) solid var(--mu-ink); border-bottom: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-verdict[data-outcome="miss"] > p:nth-child(2) { color: var(--mu-accent-ink); }
+.mu-gate .mu-caps { color: var(--mu-tone-ink); }
+.mu-contrast { display: grid; gap: var(--mu-space-3); }
+.mu-contrast__side { display: grid; gap: var(--mu-space-1); padding-left: var(--mu-space-3); font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); border-left: var(--mu-stroke-bold) solid var(--mu-rule); }
+.mu-contrast__side[data-side="misconception"] { color: var(--mu-ink-2); border-left-style: dotted; }
+.mu-contrast__side[data-side="corrected"] { border-left-color: var(--mu-ink); }
+/*
+ * The step's way on (Back, Next, Replay) is pinned where the hand is, whatever the length of the step's text (platform r5 A:
+ * with the scene raised Next's top stood at y 1076 and 1196 at 1440 x 900, 1143 to 1547 on an upright tablet, 1141 to 1401 on a
+ * phone). In the rail it is a ledge at the foot of the rail's scroll and the rail scrolls its text under it; on a phone it is a
+ * bar at the foot of the screen (below). Its paper carries the page's grain, so the ledge is the page, not a pasted strip.
+ */
+/* the ledge is held at the rail's very foot (a sticky box keeps clear of its scroller's padding, --mu-rail-end), so no line of text shows under it */
+.mu-way { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mu-space-3); position: sticky; bottom: calc(-1 * var(--mu-rail-end, 0px)); z-index: 1; isolation: isolate;
+  padding-block: var(--mu-space-2) var(--mu-space-3); background: var(--mu-paper); border-top: var(--mu-stroke-hair) solid var(--mu-rule); }
+.mu-way::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("../assets/paper-grain.svg") 0 0 / 320px 320px fixed; opacity: var(--mu-grain-opacity); }
+.mu-way:empty { display: none; }
+.mu-way [data-act="next"], .mu-way [data-act="onward"] { order: 2; }
+.mu-way [data-act="finish"] { order: 3; }
+.mu-way [data-act="onward"] { white-space: normal; text-align: left; line-height: var(--mu-leading-snug); padding-block: var(--mu-space-2); }
+.mu-way [data-act="replay"] { order: 3; font-size: var(--mu-text-sm); }
+.mu-way .mu-caption { order: 4; flex-basis: 100%; }
+.mu-room__fold { margin-top: 0; }
+.mu-room__fold summary { cursor: pointer; font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / var(--mu-leading-snug) var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink-3); }
+.mu-room__fold > p { margin-top: var(--mu-space-2); line-height: var(--mu-leading-snug); }
+.mu-fold__claim .mu-btn--quiet { text-align: left; white-space: normal; font: inherit; }
+.mu-cost { font-size: var(--mu-text-sm); font-style: italic; color: var(--mu-ink-2); padding-left: var(--mu-space-3); border-left: var(--mu-stroke-bold) solid var(--mu-rule); }
+.mu-vars, .mu-branches, .mu-inspect { display: grid; gap: var(--mu-space-2); }
+/* a variable: its name and value on one line, what it is (when the author said) under them, and the
+   control on a line of its own at the full width of the rail, so it can always be read and dragged */
+.mu-var { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px var(--mu-space-3); padding-block: var(--mu-space-1); }
+.mu-var__name { overflow-wrap: anywhere; }   /* the variable's label in words, never its identifier */
+.mu-var output { text-align: right; white-space: nowrap; }
+.mu-var__what { grid-column: 1 / -1; font-style: normal; }
+.mu-var > .mu-select, .mu-var > .mu-var__range { grid-column: 1 / -1; width: 100%; min-width: 0; }
+.mu-var__range { height: 1.75rem; }
+.mu-var .mu-select { min-height: 1.9rem; font-size: var(--mu-text-sm); }
+.mu-vars .mu-btn--quiet, .mu-branches .mu-btn--quiet, .mu-inspect .mu-btn--quiet { font-size: var(--mu-text-sm); }
+.mu-branches__list { display: flex; flex-wrap: wrap; gap: var(--mu-space-2) var(--mu-space-4); }
+.mu-branches__list li { display: inline-flex; align-items: baseline; gap: var(--mu-space-2); }
+.mu-branches .mu-input, .mu-inspect .mu-select { font-size: var(--mu-text-sm); min-height: 2rem; }
+.mu-inspect { padding-top: var(--mu-space-3); border-top: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-inspect__label { font-size: var(--mu-text-md); font-style: italic; }
+.mu-inspect__facts, .mu-inspect__claims { display: grid; gap: var(--mu-space-2); list-style: none; font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); }
+.mu-inspect__facts li { white-space: normal; }
+.mu-linked__quote { display: block; color: var(--mu-ink-2); }
+.mu-inspect__note { min-height: 3.2rem; font-size: var(--mu-text-sm); }
+.mu-inspect__mine { font-size: var(--mu-text-sm); padding-left: var(--mu-space-3); border-left: var(--mu-stroke-bold) solid var(--mu-c); }
+
+/* Room: margin */
+.mu-margin__notes { display: grid; gap: var(--mu-space-4); }
+.mu-room[data-margin="open"] .mu-margin__notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mu-space-4); align-items: start; }
+.mu-room[data-margin="open"] .mu-margin-note__gist { display: none; }
+.mu-room[data-margin="open"] .mu-margin-note { padding-bottom: var(--mu-space-1); }
+.mu-room[data-margin="open"] .mu-margin-note[aria-expanded="true"] { border-top-width: var(--mu-stroke-bold); box-shadow: inset 0 3px 0 var(--mu-accent); }
+.mu-room[data-margin="open"] .mu-margin-note:not([aria-expanded="true"]) { color: var(--mu-ink-3); }
+.mu-panel h3 { font-size: var(--mu-text-lg); }
+.mu-panel__table th, .mu-panel__table td { padding: var(--mu-space-1) var(--mu-space-2) var(--mu-space-1) 0; }
+.mu-panel__table td { font-size: var(--mu-text-sm); }
+.mu-panel__list { display: grid; gap: var(--mu-space-1); list-style: none; }
+.mu-card--lane { padding: var(--mu-space-3) 0; gap: var(--mu-space-2); }
+.mu-card--lane[data-lane="engine"], .mu-card--lane[data-lane="checker"] { padding-left: var(--mu-space-3); border-left: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-facts { display: grid; gap: var(--mu-space-2); list-style: none; }
+.mu-facts__verdict { font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; padding: 1px 0.4em; border: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-facts [data-verdict="violated"] .mu-facts__verdict { background: var(--mu-ink); color: var(--mu-paper); }
+.mu-facts [data-verdict="bounded"] .mu-facts__verdict, .mu-facts [data-verdict="vacuous"] .mu-facts__verdict { border-style: dashed; }
+.mu-facts__trace { display: block; white-space: normal; color: var(--mu-ink-2); }
+.mu-facts__formal { display: block; white-space: normal; overflow-wrap: anywhere; font-size: var(--mu-text-xs); color: var(--mu-ink-3); }
+.mu-facts__more summary { cursor: pointer; font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / var(--mu-leading-snug) var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink-3); }
+.mu-facts__more > * + * { margin-top: var(--mu-space-2); }
+.mu-lane { display: grid; gap: var(--mu-space-2); padding: var(--mu-space-3) 0; border-top: var(--mu-stroke-bold) solid var(--mu-ink); }
+.mu-lane__list { display: grid; gap: var(--mu-space-3); list-style: none; }
+.mu-lane__list li { display: grid; gap: var(--mu-space-1); }
+.mu-lane blockquote { font-size: var(--mu-text-sm); }
+.mu-lane--outside { padding: var(--mu-space-3); border: var(--mu-stroke) dashed var(--mu-d); border-top: var(--mu-stroke-bold) solid var(--mu-d); background: var(--mu-d-wash); }
+.mu-lane--author { position: relative; padding-left: var(--mu-space-4); }
+.mu-lane--author::before { content: ""; position: absolute; left: 0; top: var(--mu-space-3); bottom: var(--mu-space-3); width: 6px; background: repeating-linear-gradient(var(--mu-hatch-a), var(--mu-ink) 0 1px, transparent 1px 4px); }
+.mu-lookup { padding-top: var(--mu-space-3); border-top: var(--mu-stroke-hair) solid var(--mu-d); }
+.mu-records { display: grid; gap: var(--mu-space-2); list-style: none; padding-left: var(--mu-space-3); }
+.mu-record__date { white-space: nowrap; }
+.mu-record[data-verified="0"] { padding: var(--mu-space-2); border: var(--mu-stroke-hair) dashed var(--mu-accent); }
+.mu-record__warn { font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); color: var(--mu-accent-ink); }
+.mu-chart__strike { fill: none; stroke: var(--mu-ink); stroke-width: 2px; stroke-linecap: round; pointer-events: none; }
+.mu-chart__station[data-teachable="0"] .mu-chart__disc { fill: var(--mu-paper-2); stroke: var(--mu-ink-3); stroke-dasharray: 1 3; }
+.mu-chart__station[data-teachable="0"] .mu-chart__label { fill: var(--mu-ink-3); font-style: italic; }
+.mu-chart__station[data-teachable="0"] .mu-chart__no { fill: var(--mu-ink-3); }
+.mu-map__contents tr[data-teachable="0"] { color: var(--mu-ink-3); }
+.mu-room [data-act="fold-margin"] { align-self: flex-end; font-size: var(--mu-text-sm); margin-top: calc(-1 * var(--mu-space-2)); }
+
+/* Settings, authoring, refused lessons */
+.mu-settings__section { --mu-gap: var(--mu-space-4); }
+.mu-settings__detail { --mu-gap: var(--mu-space-4); padding: var(--mu-space-4) 0 var(--mu-space-2) var(--mu-space-5); border-left: 4px double var(--mu-ink); }
+.mu-settings__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--mu-space-5); align-items: start; }
+.mu-choices { display: grid; border-bottom: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-choice { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--mu-space-3); align-items: baseline; padding: var(--mu-space-2) var(--mu-space-2) var(--mu-space-2) var(--mu-space-2); border-top: var(--mu-stroke-hair) solid var(--mu-ink); cursor: pointer; transition: background-color var(--mu-dur-1) var(--mu-ease); }
+.mu-choice:hover { background: var(--mu-paper-lit); }
+.mu-choice:has(input:checked) { background: var(--mu-paper-lit); box-shadow: inset 3px 0 0 var(--mu-ink); }
+.mu-choice:has(input:focus-visible) { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: -2px; }
+.mu-choice input { appearance: none; -webkit-appearance: none; width: 0.9em; height: 0.9em; margin: 0; border: var(--mu-stroke) solid var(--mu-ink); border-radius: var(--mu-radius-round); background: var(--mu-paper-lit); translate: 0 0.08em; }
+.mu-choice input:checked { background: var(--mu-ink); box-shadow: inset 0 0 0 2px var(--mu-paper-lit); }
+.mu-choice__gist { grid-column: 2; font-size: var(--mu-text-sm); font-style: italic; line-height: var(--mu-leading-snug); color: var(--mu-ink-2); }
+.mu-faults { display: grid; gap: var(--mu-space-2); margin-top: var(--mu-space-4); list-style: none; font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); }
+.mu-faults .mu-value { white-space: normal; color: var(--mu-ink-3); }
+.mu-authoring .mu-say { min-height: 1.4em; }
+.mu-paste__prompt { font-family: var(--mu-font-mono); font-size: var(--mu-text-xs); max-height: 12rem; }
+
+/* The plain schematic */
+.mu-fb text { font-family: var(--mu-font-sans); fill: var(--mu-ink); }
+.mu-fb__box { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-width: 1.5; }
+.mu-fb__line, .mu-fb__curve, .mu-fb__arrow { fill: none; stroke: var(--mu-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.mu-fb__hit { fill: none; stroke: transparent; stroke-width: 16; }
+.mu-fb__label { font-size: 15px; }
+.mu-fb__elabel { font-size: 13px; fill: var(--mu-ink-2); paint-order: stroke; stroke: var(--mu-paper-lit); stroke-width: 4px; }
+.mu-fb__mark { font-size: 12px; font-weight: var(--mu-weight-sans-bold); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; fill: var(--mu-accent-ink); }
+.mu-fb__node, .mu-fb__edge { cursor: pointer; transition: opacity var(--mu-dur-2) var(--mu-ease); }
+.mu-fb .is-hidden { opacity: 0.1; pointer-events: none; }
+.mu-fb .is-focus .mu-fb__box, .mu-fb .is-focus .mu-fb__line { stroke-width: 2.6; }
+.mu-fb .is-played .mu-fb__line { stroke: var(--mu-accent); stroke-width: 2.6; }
+.mu-fb .mu-fb__op.is-played text { fill: var(--mu-accent-ink); }
+.mu-fb .is-selected .mu-fb__box { fill: var(--mu-c-wash); stroke-width: 2.6; }
+.mu-fb .is-selected .mu-fb__line { stroke-width: 3; }
+.mu-fb [data-kind="initial"] .mu-fb__box { stroke-width: 2.6; }
+.mu-fb g:focus-visible { outline: none; }
+.mu-fb g:focus-visible .mu-fb__box, .mu-fb g:focus-visible .mu-fb__line { stroke: var(--mu-focus); stroke-width: 3; }
+
+/*
+ * A laptop window (up to about 1366 px wide, or under about 800 px tall): a plate is a 1000 x 740 sheet whose
+ * type is 11 px when the sheet is drawn about 880 px wide, and at 1280 x 720 the three-column room with a head
+ * across the top left it 783 x 579. Here the stage takes the full height of the window (the head moves over the
+ * rail), the margin folds to the names of its notes, the rail is narrower, and the chrome around the plate thins.
+ * Measured at 1280 x 720: plate 888 x 657, smallest type 11.1 px; on a contrast step, under its tabs, 883 x 653 and 11.04 px.
+ * tests/app-round2.test.mjs and tests/app-round4.test.mjs hold the arithmetic.
+ */
+@media (min-width: 761px) and (max-width: 1366px), (min-width: 761px) and (max-height: 800px) {
+  .mu-room { --mu-transport-height: 2.25rem; grid-template-columns: minmax(0, 1fr) clamp(16.5rem, 22.5vw, 19rem) 5.5rem; grid-template-rows: auto minmax(0, 1fr) var(--mu-transport-height); grid-template-areas: "stage head head" "stage rail margin" "transport rail margin"; }
+  .mu-room__head { flex-wrap: wrap; gap: var(--mu-space-1) var(--mu-space-3); padding: var(--mu-space-2) var(--mu-space-3); border-left: var(--mu-stroke-hair) solid var(--mu-rule); }
+  /* the head stands over the narrow rail here: the course and the lesson are named whole, on up to three lines, before anything is cut */
+  .mu-room__where { flex: 1 1 calc(100% - 5rem); font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+  .mu-room__kind { display: none; }
+  .mu-room .mu-pips { margin-right: auto; }
+  .mu-room__stage { --mu-stage-pad: var(--mu-space-2); padding: var(--mu-space-1) var(--mu-space-2); }
+  /* a contrast's tabs are one thin row here: at 1280 x 720 the plate under them keeps 654 px of height, so 883 px of width and 11.04 px type
+     (720 - 36 transport - 8 padding - 22 tabs; tests/app-round4.test.mjs holds the arithmetic) */
+  .mu-rstage__modes { --mu-modes-height: 1.375rem; height: var(--mu-modes-height); }
+  .mu-rstage__modes:not([hidden]) { margin-bottom: 0; }
+  .mu-rstage__modes [role="tab"] { display: inline-flex; align-items: center; align-self: stretch; padding-block: 0; padding-inline: var(--mu-space-3); }
+  .mu-room__transport { padding-inline: var(--mu-space-2); }
+  .mu-room__rail { --mu-rail-end: var(--mu-space-5); padding: var(--mu-space-4) var(--mu-space-4) var(--mu-rail-end); }
+  .mu-room__margin { padding-inline: var(--mu-space-2); }
+  .mu-room:not([data-margin="open"]) .mu-margin-note__gist { display: none; }
+  .mu-room[data-margin="open"] .mu-room__margin { width: min(24rem, 80vw); }
+}
+@media (max-width: 900px) {
+  .mu-front { grid-template-columns: minmax(0, 1fr); row-gap: var(--mu-space-6); }
+  .mu-front__plate { height: 26rem; }
+  .mu-outline__head, .mu-outline__unit { grid-template-columns: 2rem minmax(0, 1fr); }
+  .mu-outline__acts, .mu-outline__head > .mu-btn--quiet { grid-column: 2; justify-items: start; }
+  .mu-room__kind { display: none; }
+}
+
+/* A short window (a laptop at 1280 x 720, a 1024 x 700 pane): the frontispiece is set tighter so its six entries and its colophon stay on the page */
+@media (min-width: 901px) and (max-height: 800px) {
+  .mu-front { padding-block: var(--mu-space-4); }
+  .mu-front__text { gap: var(--mu-space-3); }
+  .mu-front__title { font-size: var(--mu-text-3xl); }
+  .mu-toc__row { padding-block: var(--mu-space-1); }
+  .mu-front__plate { height: min(86dvh, 38rem); }
+}
+
+/*
+ * The title page on a phone (390 x 844 measured): the two words of the title are set to the width of the
+ * screen, and the table of contents gives up its leaders before its labels, so nothing is wider than the page.
+ */
+@media (max-width: 600px) {
+  .mu-front { padding-inline: var(--mu-space-4); }
+  .mu-front__text { min-width: 0; max-width: 100%; }
+  .mu-front__text > * { min-width: 0; max-width: 100%; }
+  .mu-front__title { font-size: clamp(2.25rem, 12.5vw, calc(var(--mu-text-3xl) * 1.32)); overflow-wrap: anywhere; }
+  .mu-front__title2 { padding-left: 0.6em; }
+  .mu-lede { overflow-wrap: break-word; }
+  .mu-toc__row { grid-template-columns: 1.8em max-content minmax(0.5rem, 1fr) minmax(0, max-content); }
+  .mu-toc__detail { min-width: 0; max-width: 100%; }
+  .mu-front__plate { width: 100%; height: 22rem; }
+}
+
+/*
+ * The room on a phone: the stage is one screen less the head and whatever the transport row holds (the 2D/3D
+ * slider and, with a scene up, its dock). main.js measures that row into --mu-transport-px, so a raised scene,
+ * its caption, the slider and the dock are all on the first screen; the rail and the margin follow below.
+ * A bench taller than its stage scrolls inside the stage. css/stage.css (the room agent's) sizes the dock itself.
+ */
+@media (max-width: 760px) {
+  .mu-room { --mu-phone-stage: max(18rem, calc(100dvh - var(--mu-head-height) - var(--mu-transport-px, var(--mu-transport-height)) - var(--mu-way-px, 0px))); grid-template-rows: var(--mu-head-height) var(--mu-phone-stage) auto auto auto;
+    padding-bottom: var(--mu-way-px, 0px); }
+  .mu-room__stage { height: var(--mu-phone-stage); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  /* the plate's frame is the stage's middle row and no taller: a raised scene (inset in it) is the stage, its caption above the transport */
+  .mu-room__stage > .mu-rstage { min-height: 0; }
+  /* the way on is a bar at the foot of the screen, under the dock: the scene, its dock and Next are one screen (main.js measures
+     the bar into --mu-way-px, which the stage gives up and the page keeps clear at its end). The rail makes no layer of its own
+     here, so the bar stands over the margin too when the page is scrolled. */
+  .mu-room__rail { z-index: auto; }
+  .mu-way { position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--mu-z-transport) + 1); flex-wrap: nowrap; gap: var(--mu-space-2);
+    padding: var(--mu-space-2) var(--mu-space-4) calc(var(--mu-space-2) + env(safe-area-inset-bottom, 0px)); border-top: var(--mu-stroke) solid var(--mu-ink); }
+  .mu-way .mu-caption { display: none; }
+  /* the last step: the next lesson and the map share the row, each wrapping its words, so neither is a column of single words */
+  .mu-way [data-act="onward"], .mu-way [data-act="finish"] { flex: 1 1 0; min-width: 0; white-space: normal; text-align: left; line-height: var(--mu-leading-snug); padding-block: var(--mu-space-1); }
+  :root:has(.mu-room) { scroll-padding-bottom: var(--mu-way-px, 0px); }
+}
+
+/*
+ * A tablet held upright (820 x 1180 measured): three columns left the stage 468 px wide and a third of it empty,
+ * and the margin 88 px wide with its notes' names and no words. Here the stage takes the full width over half
+ * the height, the transport runs under it, and the rail and the margin share the rest side by side, the margin
+ * wide enough to show what each note says.
+ */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .mu-room { --mu-transport-height: auto; height: 100dvh; grid-template-columns: minmax(0, 1fr) minmax(13rem, 32%); grid-template-rows: auto minmax(20rem, 54dvh) auto minmax(0, 1fr);
+    grid-template-areas: "head head" "stage stage" "transport transport" "rail margin"; }
+  .mu-room__head { border-left: 0; }
+  .mu-room__rail { border-left: 0; border-top: var(--mu-stroke-hair) solid var(--mu-rule); }
+  .mu-room__margin { padding-inline: var(--mu-space-4); border-top: var(--mu-stroke-hair) solid var(--mu-rule); }
+  .mu-room:not([data-margin="open"]) .mu-margin-note__gist { display: -webkit-box; }
+  .mu-room[data-margin="open"] .mu-room__margin { width: min(26rem, 64vw); }
+}

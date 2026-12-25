@@ -1,0 +1,1163 @@
+{
+ "format": "mu-course/2",
+ "source": {
+  "name": "original.pdf",
+  "kind": "pdf",
+  "hash": "6d470196dd552f7c",
+  "blocks": 269,
+  "licence": "CC BY (as the article states)",
+  "url": "https://www.tqmp.org/RegularArticles/vol15-3/p226/p226.pdf"
+ },
+ "compiled": {
+  "at": "2026-11-16",
+  "provider": "ovh",
+  "model": "gpt-oss-120b",
+  "prompts": {
+   "select": 1,
+   "fill-claims": 1,
+   "fill-A7": 1,
+   "fill-A1": 1
+  }
+ },
+ "summary": {
+  "units": 9,
+  "lessons": 0,
+  "matter": 1,
+  "rungs": {
+   "L1": 0,
+   "L2": 0,
+   "L3": 8,
+   "L4": 0
+  },
+  "chosen": {
+   "A1": 0,
+   "A7": 5,
+   "fallback": 3
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "Correlation-adjusted standard errors and confidence intervals for within-subject designs: A simple multiplicative approach",
+   "units": [
+    {
+     "id": "c1.u1",
+     "title": "Correlation-adjusted standard errors and confidence intervals for within-subject designs: A simple multiplicative approach",
+     "range": {
+      "from": 0,
+      "to": 28
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 9 verified relations; A7 was chosen; a compiler from its spec is not built yet, so the unit falls to the ladder",
+     "choice": {
+      "id": "A7",
+      "by": "ranking",
+      "reasons": [
+       "6 sampling terms",
+       "77 numbers",
+       "the model's quotes did not verify"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Scores of a participant are correlated in within-subject designs.",
+       "quote": "In within-subject designs, the multiple scores of a given participant are correlated.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c2",
+       "text": "The correlation lets variance be split into between-subject and between-measure parts.",
+       "quote": "This correlation implies that the observed variance can be partitioned into between-subject variance and between-measure variance.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c3",
+       "text": "Standard confidence intervals ignore those two variance sources and are thus of little use.",
+       "quote": "The basic confidence interval about the mean does not separate these two sources and is therefore of little use in within-subject designs.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c4",
+       "text": "Two existing solutions are Loftus-Masson and Cousineau-Morey methods.",
+       "quote": "Two solutions have been proposed, one (Loftus and Masson) requires the computation of the interaction terms including the subject and all within-subject factors, the other (Cousineau and Morey) requires a two-step transformation of the data.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c5",
+       "text": "These two methods are nearly equivalent.",
+       "quote": "As shown, these two methods are nearly equivalent.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c6",
+       "text": "The new correlation-adjusted method only needs the mean correlation across measurement pairs.",
+       "quote": "Herein, I present a correlation-adjusted method which requires the mean correlation across all pairs of measurements.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c7",
+       "text": "The correlation-adjusted method matches the other two when compound symmetry holds.",
+       "quote": "This solution is shown to be similar to the other two for data satisfying the compound symmetry assumption.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c8",
+       "text": "It is too liberal for homogeneous correlations with heterogeneous variances, but a Welch correction can be used.",
+       "quote": "It is found to be too liberal for data having homogeneous correlations and heterogeneous variances but a Welch correction for heterogeneous variances can be used.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c9",
+       "text": "It fails when compound symmetry is violated but sphericity holds.",
+       "quote": "Finally, it is inadequate for data that do not satisfy the compound symmetry assumption but satisfy the sphericity assumption.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c10",
+       "text": "A statistical test of compound symmetry is discussed.",
+       "quote": "A statistical test of compound symmetry is discussed.",
+       "block": 3,
+       "loc": 1
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "causes",
+       "phrase": "implies"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "therefore of little use"
+      },
+      {
+       "from": "c3",
+       "to": "c4",
+       "type": "precedes",
+       "phrase": "therefore proposed"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "supports",
+       "phrase": "nearly equivalent"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "precedes",
+       "phrase": "herein I present"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "supports",
+       "phrase": "similar to other two"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "contrasts",
+       "phrase": "but too liberal"
+      },
+      {
+       "from": "c8",
+       "to": "c9",
+       "type": "contrasts",
+       "phrase": "but inadequate"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "enables",
+       "phrase": "test discussed"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c1.u2",
+     "title": "The correlation-adjusted method",
+     "range": {
+      "from": 28,
+      "to": 36
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "6 verified claims joined by 5 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "CA confidence interval formula combines mean, variance, correlation, and t factor.",
+       "quote": "The correlation-adjusted (CA) confidence interval is given by √ Si √ × 1 - r × tNi-1 (CA;1) Mi ± Ni",
+       "block": 29,
+       "loc": 2
+      },
+      {
+       "id": "c3",
+       "text": "Difference-adjusted CI is produced by multiplying CI width by 2 (≈41% increase).",
+       "quote": "For a difference√ adjusted CI, multiply the CI width by 2 (i.e., increase its length by 41%).",
+       "block": 29,
+       "loc": 2
+      },
+      {
+       "id": "c4",
+       "text": "Within-subject CIs should be difference-adjusted to avoid using unrelated measurements.",
+       "quote": "All within-subject CI should also be difference-adjusted CI because it is contradictory to use information from the other measurements if the purpose is not to compare them.",
+       "block": 29,
+       "loc": 2
+      },
+      {
+       "id": "c5",
+       "text": "Average correlation r is computed in R using cor() and taking the upper-triangular mean.",
+       "quote": "r <- cor(X) rbar <- mean(r[upper.tri(r)])",
+       "block": 34,
+       "loc": 3
+      },
+      {
+       "id": "c6",
+       "text": "Figure 1 displays error bars for CA, CM, and LM methods.",
+       "quote": "In red (left-most error bars): the Correlation-adjusted method (CA); in blue (central error bars): the Cousineau-Morey method (CM); in green (leftmost error bars): the Loftus and Masson method (LM).",
+       "block": 31,
+       "loc": 2
+      },
+      {
+       "id": "c7",
+       "text": "Basic error bars are about ten times longer than the adjusted ones.",
+       "quote": "The basic error bars are not shown; they are roughly ten times longer.",
+       "block": 31,
+       "loc": 2
+      }
+     ],
+     "relations": [
+      {
+       "from": "c3",
+       "to": "c1",
+       "type": "enables",
+       "phrase": "multiply width"
+      },
+      {
+       "from": "c4",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "should be"
+      },
+      {
+       "from": "c5",
+       "to": "c1",
+       "type": "enables",
+       "phrase": "provides r"
+      },
+      {
+       "from": "c6",
+       "to": "c1",
+       "type": "example-of",
+       "phrase": "shows method"
+      },
+      {
+       "from": "c7",
+       "to": "c1",
+       "type": "contrasts",
+       "phrase": "longer than"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c2",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c8",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c2>c1",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c8>c1",
+       "reason": "end-dropped"
+      }
+     ]
+    },
+    {
+     "id": "c1.u3",
+     "title": "Comparison to previous methods",
+     "range": {
+      "from": 36,
+      "to": 76
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "6 verified claims joined by 2 verified relations; A7 was chosen; a compiler from its spec is not built yet, so the unit falls to the ladder",
+     "choice": {
+      "id": "A7",
+      "by": "model",
+      "reasons": [
+       "7 sampling terms",
+       "141 numbers",
+       "the model chose it with 3 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c2",
+       "text": "LM method returns a unique width for all conditions",
+       "quote": "The method LM returns a unique width for all conditions because it is based on a pooled standard error.",
+       "block": 40,
+       "loc": 3
+      },
+      {
+       "id": "c3",
+       "text": "CM uses a two-step subject-centering and rescaling transformation",
+       "quote": "It is a two-step approach involving, first, a subject-centering transformation and second, a rescaling:",
+       "block": 43,
+       "loc": 4
+      },
+      {
+       "id": "c5",
+       "text": "LM confidence intervals are about 7% shorter than CM for small samples",
+       "quote": "Thus, LM CI is roughly 7% shorter than CM CI for such a small sample size.",
+       "block": 48,
+       "loc": 4
+      },
+      {
+       "id": "c6",
+       "text": "For larger samples, LM and CM widths show no sizeable difference",
+       "quote": "For larger sample sizes, there is no sizeable difference.",
+       "block": 48,
+       "loc": 4
+      },
+      {
+       "id": "c8",
+       "text": "LM uses pooled SD; CM uses distinct SDs per condition",
+       "quote": "(i) LM uses a pooled standard deviation whereas CM uses distinct standard deviations for each condition",
+       "block": 48,
+       "loc": 4
+      },
+      {
+       "id": "c10",
+       "text": "Differences in degrees of freedom have negligible effect on CI comparisons",
+       "quote": "When comparing the methods, I do not consider the differences in degrees of freedom (e. g., Eq. 6) as they introduce fairly negligible differences only.",
+       "block": 50,
+       "loc": 4
+      }
+     ],
+     "relations": [
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "contrasts",
+       "phrase": "sample size"
+      },
+      {
+       "from": "c2",
+       "to": "c8",
+       "type": "defines",
+       "phrase": "pooled vs distinct"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c1",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c4",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c7",
+       "reason": "citation"
+      },
+      {
+       "id": "c9",
+       "reason": "citation"
+      },
+      {
+       "id": "c1>c3",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c3>c9",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c4>c8",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c4>c5",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c7>c1",
+       "reason": "end-dropped"
+      }
+     ]
+    },
+    {
+     "id": "c1.u4",
+     "title": "Correlation-adjusted method in the paired-sample design",
+     "range": {
+      "from": 76,
+      "to": 98
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 7 verified relations; A7 was chosen; a compiler from its spec is not built yet, so the unit falls to the ladder",
+     "choice": {
+      "id": "A7",
+      "by": "ranking",
+      "reasons": [
+       "4 sampling terms",
+       "115 numbers",
+       "the model's quotes did not verify"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Paired-sample design has only two repeated measures.",
+       "quote": "In the paired-sample design, there are only two repeated measures.",
+       "block": 77,
+       "loc": 5
+      },
+      {
+       "id": "c2",
+       "text": "CI interval is taken directly from the paired-sample t-test.",
+       "quote": "The CI interval is then taken directly from the paired-sample t-test.",
+       "block": 77,
+       "loc": 5
+      },
+      {
+       "id": "c3",
+       "text": "Paired-sample t-test equals two-independent test except for √(1-r) correction.",
+       "quote": "the paired-sample t-test is identical to the twoindependent sample t-test except for a correction factor √ 1 - r",
+       "block": 79,
+       "loc": 5
+      },
+      {
+       "id": "c4",
+       "text": "Equivalence of the two test versions requires homogeneity of variances.",
+       "quote": "Demonstrating the equivalence between the two versions of the test (Eqs. 8a and 8b) requires the homogeneity of variances assumption.",
+       "block": 80,
+       "loc": 5
+      },
+      {
+       "id": "c5",
+       "text": "When variances are heterogeneous, Welch proposed a degrees-of-freedom correction.",
+       "quote": "When variances are heterogeneous, a correction to the degrees of freedom has been proposed for the two independent-sample design by Welch",
+       "block": 91,
+       "loc": 6
+      },
+      {
+       "id": "c6",
+       "text": "The Welch factor ranges from 0 (very different) to 1 (identical).",
+       "quote": "This factor ranges from 0 (very different variances) to 1 (identical variances).",
+       "block": 95,
+       "loc": 6
+      },
+      {
+       "id": "c7",
+       "text": "Welch correction preserves type-I error but reduces test power.",
+       "quote": "The Welch correction preserves the type-I error rate but is known to result in a less powerful test of means.",
+       "block": 96,
+       "loc": 6
+      },
+      {
+       "id": "c8",
+       "text": "If one mean lies in the other's CI, the means are comparable.",
+       "quote": "\"If one mean is included within the confidence interval of the other mean, the two can be considered comparable\"",
+       "block": 90,
+       "loc": 6
+      },
+      {
+       "id": "c9",
+       "text": "Welch factor applies to more than two samples when sizes are equal.",
+       "quote": "it is applicable to more than two samples when sample sizes are all equal",
+       "block": 95,
+       "loc": 6
+      },
+      {
+       "id": "c10",
+       "text": "Replace coverage factor tN-1 by t(N-1)×Wf when variances are unequal.",
+       "quote": "an alternate proposal could be to replace the coverage factor tN -1 by t(N -1)×Wf when variances are unequal",
+       "block": 97,
+       "loc": 6
+      }
+     ],
+     "relations": [
+      {
+       "from": "c4",
+       "to": "c3",
+       "type": "enables",
+       "phrase": "requires"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "contrasts",
+       "phrase": "vs hetero"
+      },
+      {
+       "from": "c6",
+       "to": "c5",
+       "type": "defines",
+       "phrase": "range"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "causes",
+       "phrase": "less power"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "enables",
+       "phrase": "applies to"
+      },
+      {
+       "from": "c5",
+       "to": "c10",
+       "type": "enables",
+       "phrase": "alternate proposal"
+      },
+      {
+       "from": "c8",
+       "to": "c2",
+       "type": "supports",
+       "phrase": "golden rule"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c1.u5",
+     "title": "Comparing the methods / Comparing the methods under compound-symmetric covariances",
+     "range": {
+      "from": 98,
+      "to": 111
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "5 verified claims joined by 3 verified relations; A7 was chosen; a compiler from its spec is not built yet, so the unit falls to the ladder",
+     "choice": {
+      "id": "A7",
+      "by": "ranking",
+      "reasons": [
+       "4 sampling terms",
+       "43 numbers",
+       "the model's quotes did not verify"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Compound symmetry means homogeneous variances and correlations.",
+       "quote": "variances are homoscedastic (they are homogeneous for all the variables measured) and correlations are homosociostic",
+       "block": 99,
+       "loc": 6
+      },
+      {
+       "id": "c4",
+       "text": "Under compound symmetry the matrix has one variance and one covariance.",
+       "quote": "Under compound symmetry, the variance-covariance matrix contains a common variance along the main diagonal (say σ2), and a common covariance outside of the main diagonal, obtained from a common correlation (say, ρ",
+       "block": 102,
+       "loc": 6
+      },
+      {
+       "id": "c5",
+       "text": "CA method is valid because it assumes compound symmetry.",
+       "quote": "Because the CA method is constructed from the compound symmetry assumption, it is valid in this scenario.",
+       "block": 105,
+       "loc": 7
+      },
+      {
+       "id": "c6",
+       "text": "CM and CA methods are equivalent in distribution under compound symmetry.",
+       "quote": "under compound symmetry, both CM and CA methods are equivalent in distribution.",
+       "block": 105,
+       "loc": 7
+      },
+      {
+       "id": "c8",
+       "text": "Simulations show coverage just above 95% with tiny interval-width variability.",
+       "quote": "under compound symmetry, the coverage of all three methods is just a little above 95% on average and the standard deviations in the estimated interval widths are very small (0.3%)",
+       "block": 109,
+       "loc": 8
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c4",
+       "type": "defines",
+       "phrase": "matrix contains"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "constructed from"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "supports",
+       "phrase": "equivalent"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c2",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c3",
+       "reason": "citation"
+      },
+      {
+       "id": "c7",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c1>c2",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c2>c3",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c6>c7",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c7>c8",
+       "reason": "end-dropped"
+      }
+     ]
+    },
+    {
+     "id": "c1.u6",
+     "title": "Spherical covariance structure / Other covariance structures",
+     "range": {
+      "from": 111,
+      "to": 117
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "8 verified claims joined by 7 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The covariance matrices meet the sphericity assumption.",
+       "quote": "the covariance matrices meet the sphericity assumption.",
+       "block": 112,
+       "loc": 8
+      },
+      {
+       "id": "c2",
+       "text": "CM and LM methods should be adequate here.",
+       "quote": "Both CM and LM methods are based on difference scores and therefore, they should be adequate methods here.",
+       "block": 112,
+       "loc": 8
+      },
+      {
+       "id": "c3",
+       "text": "CA method should not be proper in this scenario.",
+       "quote": "CA method is based on more stringent assumptions and therefore should not be a proper method in this scenario.",
+       "block": 112,
+       "loc": 8
+      },
+      {
+       "id": "c4",
+       "text": "CA 95% confidence intervals average coverage about 94%, below the threshold.",
+       "quote": "The CA 95% confidence intervals have an average coverage of about 94%, below the threshold set above.",
+       "block": 113,
+       "loc": 8
+      },
+      {
+       "id": "c5",
+       "text": "Variability for CA coverage is about ten times larger.",
+       "quote": "variability for this coverage is about 10 times larger.",
+       "block": 113,
+       "loc": 8
+      },
+      {
+       "id": "c6",
+       "text": "Other factors not captured by CA should affect its CI width.",
+       "quote": "This large variability suggests that other factors not captured by the CA methods should influence its confidence interval width.",
+       "block": 113,
+       "loc": 8
+      },
+      {
+       "id": "c7",
+       "text": "CA performs worst under heterogeneous variances, coverage about 90%.",
+       "quote": "Because CA assumes homogeneous variances, results should be poor and indeed, they turned out to be the worst, with a coverage factor of about 90% for 95% confidence intervals.",
+       "block": 115,
+       "loc": 8
+      },
+      {
+       "id": "c10",
+       "text": "None of the methods are adequate in the last two covariance structures.",
+       "quote": "none of the methods were adequate, returning a coverage slightly below the desired threshold.",
+       "block": 116,
+       "loc": 8
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "enables",
+       "phrase": "therefore"
+      },
+      {
+       "from": "c1",
+       "to": "c3",
+       "type": "contrasts",
+       "phrase": "therefore not"
+      },
+      {
+       "from": "c3",
+       "to": "c4",
+       "type": "supports",
+       "phrase": "below threshold"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "supports",
+       "phrase": "10 times larger"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "causes",
+       "phrase": "suggests that"
+      },
+      {
+       "from": "c7",
+       "to": "c3",
+       "type": "supports",
+       "phrase": "poor results"
+      },
+      {
+       "from": "c10",
+       "to": "c2",
+       "type": "contrasts",
+       "phrase": "none adequate"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c8",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c9",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c8>c7",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c9>c2",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c10>c9",
+       "reason": "end-dropped"
+      }
+     ]
+    },
+    {
+     "id": "c1.u7",
+     "title": "Discussion / Authors’ note",
+     "range": {
+      "from": 117,
+      "to": 140
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "7 verified claims joined by 2 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "model",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung",
+       "the model chose it with 2 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "CA method equals Cousineau-Morey and Loftus-Masson under compound symmetry",
+       "quote": "I showed that -under compound symmetry- this method is equivalent in distribution to two former methods, the Cousineau-Morey and Loftus and Masson's methods.",
+       "block": 118,
+       "loc": 8
+      },
+      {
+       "id": "c2",
+       "text": "CA method is not adequate without compound symmetry",
+       "quote": "the correlation-adjusted method is not adequate when the data do not meet the compound symmetry assumption.",
+       "block": 118,
+       "loc": 8
+      },
+      {
+       "id": "c3",
+       "text": "A Winer test can be run before using CA",
+       "quote": "Hence, a Winer test of compound symmetry could be performed prior to using this method.",
+       "block": 120,
+       "loc": 8
+      },
+      {
+       "id": "c6",
+       "text": "Known correlation lets you halve the confidence interval",
+       "quote": "For example, if the correlation is known to be approximately 0.75, then the √ 1 - 0.75 = 0.5. basic CI should be reduced by half",
+       "block": 119,
+       "loc": 8
+      },
+      {
+       "id": "c7",
+       "text": "CA method requires a covariance matrix that meets compound symmetry",
+       "quote": "However, the CA method is limited to data whose covariance matrix satisfies the compound symmetry assumption.",
+       "block": 120,
+       "loc": 8
+      },
+      {
+       "id": "c8",
+       "text": "Safer to use CM or LM intervals and ignore CA intervals",
+       "quote": "A safe approach would be to uniquely use CM (or LM) intervals and ignore CA intervals altogether.",
+       "block": 136,
+       "loc": 9
+      },
+      {
+       "id": "c9",
+       "text": "Sphericity holds more often than compound symmetry in random matrices",
+       "quote": "those that are meeting the sphericity assumption are more numerous than those satisfying the more restrictive compound symmetry assumption.",
+       "block": 136,
+       "loc": 9
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "contrasts",
+       "phrase": "when assumption not met"
+      },
+      {
+       "from": "c9",
+       "to": "c8",
+       "type": "supports",
+       "phrase": "more numerous"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c4",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c5",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c10",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c3>c4",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c4>c8",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c5>c6",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c7>c5",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c10>c8",
+       "reason": "end-dropped"
+      }
+     ]
+    },
+    {
+     "id": "c1.u8",
+     "title": "References",
+     "range": {
+      "from": 140,
+      "to": 179
+     },
+     "kind": "matter",
+     "reason": "its title names front or back matter"
+    },
+    {
+     "id": "c1.u9",
+     "title": "Appendix A: Equivalence between Loftus and Masson’s method and Cousineau and Morey’s method / Appendix: B statistical assessment of compound symmetry / Finally, heterosociostic and heteroscedastic covariance matrices are obtained with / …",
+     "range": {
+      "from": 179,
+      "to": 269
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "7 verified claims joined by 3 verified relations; A7 was chosen; a compiler from its spec is not built yet, so the unit falls to the ladder",
+     "choice": {
+      "id": "A7",
+      "by": "model",
+      "reasons": [
+       "7 sampling terms",
+       "243 numbers",
+       "the model chose it with 3 verified quotes"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The two methods are equivalent in root mean squared sense.",
+       "quote": "To demonstrate the equivalence in the root mean squared sense between the two methods, note that",
+       "block": 180,
+       "loc": 10
+      },
+      {
+       "id": "c2",
+       "text": "Means within conditions stay the same after transformation.",
+       "quote": "because Yi· = Xi·, i.e., the means within conditions are unaltered by the transformation.",
+       "block": 186,
+       "loc": 11
+      },
+      {
+       "id": "c4",
+       "text": "Averaging CM error variances gives the LM squared SE.",
+       "quote": "Another way to observe this equality is to average the error variances (the squared SE) of the CM method. We get exactly the squared SE of the LM method.",
+       "block": 205,
+       "loc": 11
+      },
+      {
+       "id": "c5",
+       "text": "CM standard errors produce LM SE of 0.248 in Table 2.",
+       "quote": "In Table 2 for example, the CM standard errors are 0.191, 0.284 and 0.260, so that √ (0.1912 + 0.2842 + 0.2602)/3 = √ 0.0616 = 0.248 is the SE of the LM method.",
+       "block": 205,
+       "loc": 11
+      },
+      {
+       "id": "c7",
+       "text": "The correction factor lacks mathematical justification.",
+       "quote": "Sadly, this test (actually, the correction factor; see below) is given without mathematical justification.",
+       "block": 207,
+       "loc": 11
+      },
+      {
+       "id": "c8",
+       "text": "(1-C)M follows a chi-square distribution with ν df.",
+       "quote": "The quantity (1 - C)M ∼ χ2(ν) follow a chi-square distribution with degree of freedom given by q(q + 1)/2 - 2.",
+       "block": 220,
+       "loc": 12
+      },
+      {
+       "id": "c9",
+       "text": "Simulations show type-I error rate about 5%.",
+       "quote": "On average across all the simulations explored, the type-I error rate was 4.91%, very close to 5%.",
+       "block": 224,
+       "loc": 13
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "enables equivalence"
+      },
+      {
+       "from": "c4",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "another way"
+      },
+      {
+       "from": "c5",
+       "to": "c4",
+       "type": "example-of",
+       "phrase": "for example"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c3",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c6",
+       "reason": "citation"
+      },
+      {
+       "id": "c10",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c1>c3",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c6>c7",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c8>c6",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c9>c6",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c10>c9",
+       "reason": "end-dropped"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "cost": {
+  "units": {
+   "c1.u1": {
+    "calls": 2,
+    "cachedCalls": 0,
+    "in": 3343,
+    "out": 2955,
+    "ms": 82966,
+    "cost": 0
+   },
+   "c1.u2": {
+    "calls": 1,
+    "cachedCalls": 0,
+    "in": 1388,
+    "out": 2406,
+    "ms": 48990,
+    "cost": 0
+   },
+   "c1.u3": {
+    "calls": 2,
+    "cachedCalls": 0,
+    "in": 4737,
+    "out": 2625,
+    "ms": 73562,
+    "cost": 0
+   },
+   "c1.u4": {
+    "calls": 2,
+    "cachedCalls": 0,
+    "in": 3015,
+    "out": 3063,
+    "ms": 78562,
+    "cost": 0
+   },
+   "c1.u5": {
+    "calls": 2,
+    "cachedCalls": 0,
+    "in": 3027,
+    "out": 2620,
+    "ms": 78501,
+    "cost": 0
+   },
+   "c1.u6": {
+    "calls": 1,
+    "cachedCalls": 0,
+    "in": 950,
+    "out": 2285,
+    "ms": 50905,
+    "cost": 0
+   },
+   "c1.u7": {
+    "calls": 2,
+    "cachedCalls": 0,
+    "in": 2695,
+    "out": 2162,
+    "ms": 74039,
+    "cost": 0
+   },
+   "c1.u9": {
+    "calls": 2,
+    "cachedCalls": 0,
+    "in": 8283,
+    "out": 3032,
+    "ms": 80053,
+    "cost": 0
+   }
+  },
+  "total": {
+   "calls": 14,
+   "cachedCalls": 0,
+   "in": 27438,
+   "out": 21148,
+   "ms": 567578,
+   "cost": 0,
+   "knownCost": 0
+  }
+ }
+}

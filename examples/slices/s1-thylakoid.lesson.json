@@ -1,0 +1,2937 @@
+{
+  "format": "mu-lesson/2",
+  "id": "s1-thylakoid",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "parts": {
+    "membrane": "bilayer",
+    "psii": "psii",
+    "chain": "cytb6f",
+    "psi": "psi",
+    "synthase": "atp-synthase",
+    "proton": "proton",
+    "electron": "electron",
+    "photon": "photon",
+    "atp": "atp"
+  },
+  "source": {
+    "name": "bookmarked.pdf",
+    "hash": "7376938a851a61f0",
+    "course": "examples/courses/energy-reader.course.json",
+    "unit": "c2.u1",
+    "blocks": [
+      18,
+      19,
+      20,
+      22,
+      25,
+      29,
+      30
+    ]
+  },
+  "variants": [
+    {
+      "id": "mito",
+      "claim": "c.mito-pump",
+      "pumpedFrom": "matrix",
+      "pumpedInto": "ims",
+      "note": "The mitochondrion, as the source describes it: the carrier is pumped out of the matrix. The second space is named only as the space outside the matrix; the source gives it no name."
+    }
+  ],
+  "pattern": {
+    "id": "chain-across-barrier",
+    "pose": "diagram",
+    "lifts": [
+      "close",
+      "slice"
+    ],
+    "figure": {
+      "bars": {
+        "interior": "density_in",
+        "stroma": "density_out"
+      },
+      "unit": "count per stroma volume",
+      "volumeRatio": "vol_ratio"
+    }
+  },
+  "bodies": [
+    {
+      "id": "membrane",
+      "part": "bilayer",
+      "kind": "body",
+      "mech": "membrane",
+      "fidelity": "F1",
+      "names": {
+        "en": [
+          "membrane",
+          "sac"
+        ],
+        "ru": [
+          "мембран",
+          "мешок",
+          "мешк"
+        ]
+      }
+    },
+    {
+      "id": "psii",
+      "part": "psii",
+      "kind": "body",
+      "mech": "psii",
+      "in": "membrane",
+      "fidelity": "F3",
+      "source": {
+        "database": "RCSB Protein Data Bank",
+        "entry": "3WU2",
+        "organism": "Thermostichus vulcanus, formerly Thermosynechococcus vulcanus (a cyanobacterium)"
+      },
+      "note": "body.psii.note",
+      "names": {
+        "en": [
+          "photosystem"
+        ],
+        "ru": [
+          "фотосистем"
+        ]
+      }
+    },
+    {
+      "id": "chain",
+      "part": "cytb6f",
+      "kind": "body",
+      "mech": "chain",
+      "in": "membrane",
+      "fidelity": "F3",
+      "source": {
+        "database": "RCSB Protein Data Bank",
+        "entry": "6RQF"
+      },
+      "illustrates": "c.b6f",
+      "names": {
+        "en": [
+          "chain",
+          "carrier"
+        ],
+        "ru": [
+          "цеп",
+          "переносчик"
+        ]
+      }
+    },
+    {
+      "id": "psi",
+      "part": "psi",
+      "kind": "body",
+      "mech": "psi",
+      "in": "membrane",
+      "fidelity": "F3",
+      "source": {
+        "database": "RCSB Protein Data Bank",
+        "entry": "5L8R",
+        "organism": "Lathyrus oleraceus, formerly Pisum sativum (pea)"
+      },
+      "note": "body.psi.note",
+      "names": {
+        "en": [],
+        "ru": []
+      }
+    },
+    {
+      "id": "synthase",
+      "part": "atp-synthase",
+      "kind": "body",
+      "mech": "synthase",
+      "in": "membrane",
+      "fidelity": "F3",
+      "source": {
+        "database": "RCSB Protein Data Bank",
+        "entry": "6FKF"
+      },
+      "names": {
+        "en": [
+          "synthase",
+          "enzyme",
+          "ring"
+        ],
+        "ru": [
+          "синтаз",
+          "фермент",
+          "кольц"
+        ]
+      }
+    },
+    {
+      "id": "proton",
+      "part": "proton",
+      "kind": "token",
+      "mech": "proton",
+      "along": [
+        "membrane"
+      ],
+      "fidelity": "F0",
+      "names": {
+        "en": [
+          "proton"
+        ],
+        "ru": [
+          "протон"
+        ]
+      }
+    },
+    {
+      "id": "electron",
+      "part": "electron",
+      "kind": "token",
+      "mech": "electron",
+      "along": [
+        "psii"
+      ],
+      "fidelity": "F0",
+      "names": {
+        "en": [
+          "electron"
+        ],
+        "ru": [
+          "электрон"
+        ]
+      }
+    },
+    {
+      "id": "photon",
+      "part": "photon",
+      "kind": "token",
+      "mech": "photon",
+      "along": [
+        "psii"
+      ],
+      "fidelity": "F0",
+      "names": {
+        "en": [
+          "photon"
+        ],
+        "ru": [
+          "фотон"
+        ]
+      }
+    },
+    {
+      "id": "atp",
+      "part": "atp",
+      "kind": "token",
+      "mech": "atp",
+      "along": [
+        "synthase"
+      ],
+      "fidelity": "F0",
+      "names": {
+        "en": [
+          "atp"
+        ],
+        "ru": [
+          "атф"
+        ]
+      }
+    }
+  ],
+  "know": {
+    "format": "mu-know/1",
+    "id": "k.light-reactions",
+    "nodes": [
+      {
+        "id": "e.membrane",
+        "type": "entity",
+        "name": "thylakoid membrane",
+        "provenance": "SOURCE",
+        "quote": "Photosynthesis begins in the thylakoid membranes of the chloroplast, where chlorophyll molecules are packed into antenna complexes.",
+        "anchor": {
+          "page": 2
+        },
+        "mech": "membrane"
+      },
+      {
+        "id": "e.psii",
+        "type": "entity",
+        "name": "photosystem II",
+        "provenance": "SOURCE",
+        "quote": "Photosystem II strips electrons from water molecules, releasing oxygen as a by-product and leaving protons inside the thylakoid.",
+        "anchor": {
+          "page": 2
+        },
+        "mech": "psii",
+        "acts": true
+      },
+      {
+        "id": "e.chain",
+        "type": "entity",
+        "name": "carrier chain",
+        "provenance": "SOURCE",
+        "quote": "As it moves, the carriers pump more protons into the thylakoid interior.",
+        "anchor": {
+          "page": 2
+        },
+        "mech": "chain",
+        "acts": true
+      },
+      {
+        "id": "e.psi",
+        "type": "entity",
+        "name": "photosystem I",
+        "provenance": "SOURCE",
+        "quote": "A second photon absorbed by photosystem I lifts the electron again, and it is finally handed to the carrier molecule NADP, which becomes NADPH.",
+        "anchor": {
+          "page": 2
+        },
+        "mech": "psi",
+        "acts": true
+      },
+      {
+        "id": "e.synthase",
+        "type": "entity",
+        "name": "ATP synthase",
+        "provenance": "SOURCE",
+        "quote": "The protons return through ATP synthase, the same rotary enzyme found in chloroplasts, and most of the ATP of respiration is made here.",
+        "anchor": {
+          "page": 3
+        },
+        "mech": "synthase",
+        "acts": true
+      },
+      {
+        "id": "c.membrane",
+        "type": "claim",
+        "name": "photosynthesis begins in the thylakoid membrane",
+        "provenance": "SOURCE",
+        "quote": "Photosynthesis begins in the thylakoid membranes of the chloroplast, where chlorophyll molecules are packed into antenna complexes.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "existence"
+        ]
+      },
+      {
+        "id": "c.pull",
+        "type": "claim",
+        "name": "light energy pulls an electron away from chlorophyll",
+        "provenance": "SOURCE",
+        "quote": "There the energy is used to pull an electron away from a special pair of chlorophylls.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "role"
+        ]
+      },
+      {
+        "id": "c.replace",
+        "type": "claim",
+        "name": "the lost electron is replaced by splitting water",
+        "provenance": "SOURCE",
+        "quote": "The lost electron is replaced by splitting water.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "role"
+        ]
+      },
+      {
+        "id": "c.split",
+        "type": "claim",
+        "name": "photosystem II splits water, releases oxygen and leaves protons inside",
+        "provenance": "SOURCE",
+        "quote": "Photosystem II strips electrons from water molecules, releasing oxygen as a by-product and leaving protons inside the thylakoid.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "flow"
+        ]
+      },
+      {
+        "id": "c.left-inside",
+        "type": "claim",
+        "name": "protons are left inside the thylakoid",
+        "provenance": "SOURCE",
+        "quote": "Photosystem II strips electrons from water molecules, releasing oxygen as a by-product and leaving protons inside the thylakoid.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "existence"
+        ]
+      },
+      {
+        "id": "c.travel",
+        "type": "claim",
+        "name": "the electron travels along a chain of carriers to photosystem I",
+        "provenance": "SOURCE",
+        "quote": "The energised electron travels along a chain of carriers in the membrane to photosystem I.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "order",
+          "flow"
+        ]
+      },
+      {
+        "id": "c.pump",
+        "type": "claim",
+        "name": "the carriers pump protons into the interior as the electron moves",
+        "provenance": "SOURCE",
+        "quote": "As it moves, the carriers pump more protons into the thylakoid interior.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "flow"
+        ]
+      },
+      {
+        "id": "c.psi",
+        "type": "claim",
+        "name": "photosystem I lifts the electron again and NADP becomes NADPH",
+        "provenance": "SOURCE",
+        "quote": "A second photon absorbed by photosystem I lifts the electron again, and it is finally handed to the carrier molecule NADP, which becomes NADPH.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "role"
+        ]
+      },
+      {
+        "id": "c.stroma",
+        "type": "claim",
+        "name": "the stroma is the fluid around the thylakoids",
+        "provenance": "SOURCE",
+        "quote": "The Calvin cycle takes place in the stroma, the fluid that surrounds the thylakoids.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "existence"
+        ]
+      },
+      {
+        "id": "c.calvin",
+        "type": "claim",
+        "name": "the Calvin cycle uses the ATP and NADPH of the light reactions",
+        "provenance": "SOURCE",
+        "quote": "It uses the ATP and NADPH from the light reactions to turn carbon dioxide into sugar.",
+        "anchor": {
+          "page": 2
+        },
+        "aspects": [
+          "flow"
+        ]
+      },
+      {
+        "id": "c.same-enzyme",
+        "type": "claim",
+        "name": "ATP synthase is a rotary enzyme found in chloroplasts too",
+        "provenance": "SOURCE",
+        "quote": "The protons return through ATP synthase, the same rotary enzyme found in chloroplasts, and most of the ATP of respiration is made here.",
+        "anchor": {
+          "page": 3
+        },
+        "aspects": [
+          "existence"
+        ]
+      },
+      {
+        "id": "c.gradient",
+        "type": "claim",
+        "name": "chloroplasts and mitochondria use a proton gradient across a membrane",
+        "provenance": "SOURCE",
+        "quote": "Mitochondria and chloroplasts thus use the same trick, a proton gradient across a membrane, to opposite ends.",
+        "anchor": {
+          "page": 3
+        },
+        "aspects": [
+          "role"
+        ]
+      },
+      {
+        "id": "c.sealed",
+        "type": "claim",
+        "name": "the thylakoid is closed, so what is left inside the thylakoid stays inside",
+        "note": "The source implies closure (what is left inside stays inside) and does not state it. The record below was fetched as a bibliographic record only (title, journal, year); the paper itself was not read for this lesson.",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "Crossref",
+          "id": "10.1105/tpc.105.035030",
+          "fetched": "2026-11-15",
+          "note": "Shimoni and others, The Plant Cell, 2005: \"Three-Dimensional Organization of Higher-Plant Chloroplast Thylakoid Membranes Revealed by Electron Tomography\". Title and year fetched from Crossref; content not read here."
+        },
+        "aspects": [
+          "connection"
+        ],
+        "spatial": "closure"
+      },
+      {
+        "id": "c.acid",
+        "type": "claim",
+        "name": "in light the interior fills with protons from two sources",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.split",
+          "c.pump"
+        ],
+        "aspects": [
+          "count"
+        ]
+      },
+      {
+        "id": "c.light-needed",
+        "type": "claim",
+        "name": "without light neither source runs, so the count stops rising",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.pull",
+          "c.replace",
+          "c.pump"
+        ],
+        "aspects": [
+          "flow"
+        ]
+      },
+      {
+        "id": "c.held",
+        "type": "claim",
+        "name": "the membrane holds the protons back, or no gradient could stand",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.gradient"
+        ],
+        "aspects": [
+          "connection"
+        ]
+      },
+      {
+        "id": "c.synthase-here",
+        "type": "claim",
+        "name": "ATP synthase sits in the thylakoid membrane",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "RCSB Protein Data Bank",
+          "id": "6FKF",
+          "fetched": "2026-11-15",
+          "note": "entry title \"Chloroplast F1Fo conformation 1\", organism Spinacia oleracea (spinach), read from the entry file held in parts-src/atp-synthase. The source text itself never places the enzyme in the thylakoid."
+        },
+        "aspects": [
+          "existence"
+        ]
+      },
+      {
+        "id": "c.return",
+        "type": "claim",
+        "name": "in the chloroplast too, protons return through ATP synthase and ATP is made",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.same-enzyme",
+          "c.gradient",
+          "c.synthase-here",
+          "c.calvin"
+        ],
+        "aspects": [
+          "flow"
+        ]
+      },
+      {
+        "id": "c.counts",
+        "type": "claim",
+        "name": "while electrons pass, the count inside rises and the count in the stroma falls",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.pump"
+        ],
+        "note": "What the model's two counts show when the chain runs; it is the evidence route to the pumping claim, not a second statement of it.",
+        "aspects": [
+          "count"
+        ]
+      },
+      {
+        "id": "c.store-drains",
+        "type": "claim",
+        "name": "once the light is out the enzyme keeps letting protons through, so the count inside falls back",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.return",
+          "c.light-needed"
+        ],
+        "aspects": [
+          "flow"
+        ]
+      },
+      {
+        "id": "c.ring14",
+        "type": "claim",
+        "name": "the membrane ring of the chloroplast enzyme has 14 subunits, with subunit a pressed against its side",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "RCSB Protein Data Bank",
+          "id": "6FKF",
+          "fetched": "2026-11-15",
+          "note": "spinach chloroplast ATP synthase; chains G to T form the ring; counted in our compiled part, assets/parts/atp-synthase.json"
+        },
+        "aspects": [
+          "opening",
+          "count"
+        ],
+        "spatial": "opening"
+      },
+      {
+        "id": "c.three-sites",
+        "type": "claim",
+        "name": "the head of the enzyme has three beta subunits",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "RCSB Protein Data Bank",
+          "id": "6FKF",
+          "fetched": "2026-11-15",
+          "note": "chains B, D and F are the beta subunits"
+        },
+        "aspects": [
+          "count"
+        ]
+      },
+      {
+        "id": "c.ratio",
+        "type": "claim",
+        "name": "one turn of the ring passes 14 protons and makes 3 ATP",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "RCSB Protein Data Bank",
+          "id": "6FKF",
+          "fetched": "2026-11-15",
+          "note": "the structure gives the two counts (14 ring subunits, 3 beta subunits); that one turn passes 14 protons and makes 3 ATP is the structural reading of them. The source gives no ratio."
+        },
+        "disputed": {
+          "note": "Structure and measurement disagree on protons per ATP. The model uses the structural figure and marks it assumed.",
+          "figures": [
+            {
+              "value": 4.67,
+              "basis": "structure: 14 ring subunits for 3 catalytic sites",
+              "record": "RCSB Protein Data Bank 6FKF"
+            },
+            {
+              "value": 4,
+              "basis": "thermodynamic measurements reported in the literature",
+              "record": "Crossref 10.1093/emboj/cdg073 and 10.1073/pnas.1202799109",
+              "note": "Turina and others, EMBO Journal, 2003; Petersen and others, PNAS, 2012. Their titles and years were fetched from Crossref on 2026-11-15; the papers were not read here, so the figure of about 4 stands as the content reviewer recalled it."
+            }
+          ]
+        },
+        "aspects": [
+          "count"
+        ]
+      },
+      {
+        "id": "c.uncoupler",
+        "type": "claim",
+        "name": "a leak that lets protons cross anywhere",
+        "provenance": "HYPOTHETICAL",
+        "note": "Substances that let protons cross a membrane (uncouplers) are real chemistry; no record was fetched and the source does not describe them. What is hypothetical here is this leak and its size.",
+        "aspects": [
+          "flow"
+        ]
+      },
+      {
+        "id": "c.b6f",
+        "type": "claim",
+        "name": "the carrier chain is drawn as one member, the cytochrome b6f complex",
+        "provenance": "EXTERNAL",
+        "record": {
+          "source": "RCSB Protein Data Bank",
+          "id": "6RQF",
+          "fetched": "2026-11-15",
+          "note": "entry title \"3.6 Angstrom cryo-EM structure of the dimeric cytochrome b6f complex from Spinacia oleracea with natively bound thylakoid lipids and plastoquinone molecules\", read from the entry file held in parts-src/cytb6f. It records that the complex is a member of the chain in the thylakoid. How it moves protons (quinol oxidation on the interior side, the Q cycle) was not fetched; \"pump\" is the source's word."
+        },
+        "aspects": [
+          "existence"
+        ]
+      },
+      {
+        "id": "c.rates",
+        "type": "claim",
+        "name": "all rates and starting counts are chosen so that changes show within seconds",
+        "provenance": "ILLUSTRATION",
+        "aspects": [
+          "count"
+        ]
+      },
+      {
+        "id": "c.sink",
+        "type": "claim",
+        "name": "the Calvin cycle is reduced to a sink that spends ATP and NADPH",
+        "provenance": "SIMPLIFICATION",
+        "aspects": [
+          "role"
+        ]
+      },
+      {
+        "id": "c.nadp-proton",
+        "type": "claim",
+        "name": "NADP takes one proton from the stroma with its two electrons; hydrogen leaves in sugar",
+        "provenance": "SIMPLIFICATION",
+        "note": "That NADP takes up a proton from the stroma as it is reduced is real chemistry, not invented bookkeeping; no record of it was fetched for this lesson, and the source says only that NADP becomes NADPH. What is simplified here is the count: one proton per NADPH and nothing else.",
+        "aspects": [
+          "count"
+        ]
+      },
+      {
+        "id": "c.buffer",
+        "type": "claim",
+        "name": "the stroma is large and buffered, so its proton count is pulled back towards a set level",
+        "provenance": "SIMPLIFICATION",
+        "note": "Buffering is real chemistry; here it is one pool of held protons with one rate, so that the gradient can reach a steady state. No measured value was fetched.",
+        "aspects": ["count"]
+      },
+      {
+        "id": "c.backpressure",
+        "type": "claim",
+        "name": "electron flow slows when the interior is crowded or the freed electrons pile up",
+        "provenance": "ASSUMPTION",
+        "note": "Named by the content reviewer as photosynthetic control and acceptor limitation; no record was fetched for this lesson, so the two brakes and their sizes are assumed.",
+        "aspects": ["flow"]
+      },
+      {
+        "id": "c.mito-pump",
+        "type": "claim",
+        "name": "in mitochondria protons are pumped out of the matrix",
+        "provenance": "SOURCE",
+        "quote": "As electrons step down the chain toward oxygen, protons are pumped out of the matrix.",
+        "anchor": { "page": 3 },
+        "aspects": ["flow"]
+      },
+      {
+        "id": "c.budget",
+        "type": "claim",
+        "name": "three turns of the Calvin cycle consume nine ATP and six NADPH",
+        "provenance": "SOURCE",
+        "quote": "Three turns of the Calvin cycle fix three molecules of carbon dioxide and yield one spare three-carbon sugar, consuming nine ATP and six NADPH along the way.",
+        "anchor": { "page": 3 },
+        "aspects": ["count"]
+      },
+      {
+        "id": "c.mirror",
+        "type": "claim",
+        "name": "the mitochondrion runs the same mechanism with the spaces named the other way round",
+        "provenance": "INFERENCE",
+        "premises": ["c.mito-pump", "c.same-enzyme", "c.gradient"],
+        "note": "The source states the pumping direction and the shared enzyme; which space fills and which way the enzyme's head faces is read off this lesson's mechanism, not stated by the source.",
+        "aspects": ["flow"]
+      },
+      {
+        "id": "c.shortfall",
+        "type": "claim",
+        "name": "straight-line electron flow supplies less ATP for each NADPH than the Calvin cycle consumes",
+        "provenance": "INFERENCE",
+        "premises": ["c.budget", "c.ratio", "c.psi", "c.split", "c.pump"],
+        "note": "Computed from this model's own ratios, of which the pumping ratio and the protons per ATP are assumed or disputed. Cyclic electron flow, the usual answer to the shortfall, is not in the source and not in this model.",
+        "aspects": ["count"]
+      },
+      {
+        "id": "c.chain-order",
+        "type": "claim",
+        "name": "each stage of the chain runs on what the stage before it supplies",
+        "provenance": "INFERENCE",
+        "premises": ["c.pull", "c.replace", "c.travel", "c.pump"],
+        "aspects": ["order"]
+      },
+      {
+        "id": "c.sides",
+        "type": "claim",
+        "name": "water is split on the interior face; ATP is released on the stroma face, where the Calvin cycle uses it",
+        "provenance": "INFERENCE",
+        "premises": ["c.left-inside", "c.stroma", "c.calvin"],
+        "note": "The source puts the left-over protons inside and the Calvin cycle in the stroma. That the enzyme's head hangs into the stroma is read off the structure we hold (PDB 6FKF, as seated in our part), not stated by the source.",
+        "aspects": ["connection"],
+        "spatial": "sidedness"
+      },
+      {
+        "id": "m.fill",
+        "type": "mechanism",
+        "name": "water splitting and pumping fill the interior",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.split",
+          "c.pump"
+        ]
+      },
+      {
+        "id": "m.return",
+        "type": "mechanism",
+        "name": "the crowd of protons returning through the enzyme turns it",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.same-enzyme",
+          "c.gradient"
+        ]
+      },
+      {
+        "id": "mis.self",
+        "type": "misconception",
+        "name": "the crowd of protons keeps growing, or stays, without light",
+        "note": "The authors' conjecture: no evidence was gathered that learners hold it.",
+        "provenance": "ILLUSTRATION",
+        "mech": "gradient-self-sustaining"
+      },
+      {
+        "id": "mis.direct",
+        "type": "misconception",
+        "name": "light makes ATP directly, whatever the membrane does",
+        "note": "The authors' conjecture: no evidence was gathered that learners hold it.",
+        "provenance": "ILLUSTRATION",
+        "mech": "light-makes-atp-directly"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r.split-fills",
+        "type": "causes",
+        "from": "c.split",
+        "to": "c.acid",
+        "phrase": "fills",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.split"
+        ],
+        "via": [
+          "m.fill"
+        ]
+      },
+      {
+        "id": "r.pump-fills",
+        "type": "causes",
+        "from": "c.pump",
+        "to": "c.acid",
+        "phrase": "fills",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.pump"
+        ],
+        "via": [
+          "m.fill"
+        ]
+      },
+      {
+        "id": "r.travel-pump",
+        "type": "mechanism-step",
+        "from": "c.travel",
+        "to": "c.pump",
+        "phrase": "drives",
+        "provenance": "SOURCE",
+        "quote": "As it moves, the carriers pump more protons into the thylakoid interior.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "r.pull-replace",
+        "type": "before",
+        "from": "c.pull",
+        "to": "c.replace",
+        "phrase": "is followed by",
+        "provenance": "SOURCE",
+        "quote": "The lost electron is replaced by splitting water.",
+        "anchor": {
+          "page": 2
+        }
+      },
+      {
+        "id": "r.acid-return",
+        "type": "causes",
+        "from": "c.acid",
+        "to": "c.return",
+        "phrase": "drives",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.gradient",
+          "c.same-enzyme"
+        ],
+        "via": [
+          "m.return"
+        ]
+      },
+      {
+        "id": "r.sealed-held",
+        "type": "prerequisite",
+        "from": "c.sealed",
+        "to": "c.held",
+        "phrase": "comes before",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.gradient"
+        ]
+      },
+      {
+        "id": "r.calvin-return",
+        "type": "supports",
+        "from": "c.calvin",
+        "to": "c.return",
+        "phrase": "is consistent with",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.calvin",
+          "c.same-enzyme"
+        ],
+        "note": "The source says the Calvin cycle uses ATP from the light reactions; it does not say that returning protons make that ATP."
+      },
+      {
+        "id": "r.leak-return",
+        "type": "counterfactual",
+        "from": "c.uncoupler",
+        "to": "c.return",
+        "phrase": "would weaken",
+        "provenance": "HYPOTHETICAL"
+      },
+      {
+        "id": "r.general",
+        "type": "generalises",
+        "from": "c.gradient",
+        "to": "c.return",
+        "phrase": "has as one instance",
+        "provenance": "SOURCE",
+        "quote": "Mitochondria and chloroplasts thus use the same trick, a proton gradient across a membrane, to opposite ends.",
+        "anchor": {
+          "page": 3
+        }
+      }
+    ]
+  },
+  "mech": {
+    "format": "mu-mech/1",
+    "id": "light_reactions",
+    "archetype": "chain-across-barrier",
+    "title": "Light reactions across the thylakoid membrane",
+    "kind": "sequential",
+    "scale": {
+      "level": "molecular"
+    },
+    "compartments": [
+      {
+        "id": "stroma",
+        "name": "stroma",
+        "role": "side.low",
+        "claim": "c.stroma"
+      },
+      {
+        "id": "interior",
+        "name": "thylakoid interior",
+        "role": "side.high",
+        "claim": "c.left-inside"
+      },
+      {
+        "id": "outside",
+        "name": "light and supplies",
+        "role": "source",
+        "boundary": true
+      }
+    ],
+    "barriers": [
+      {
+        "id": "membrane",
+        "name": "thylakoid membrane",
+        "role": "barrier",
+        "between": [
+          "stroma",
+          "interior"
+        ],
+        "claim": "c.membrane"
+      }
+    ],
+    "entities": [
+      {
+        "id": "psii",
+        "name": "photosystem II",
+        "role": "machine",
+        "type": "machine",
+        "at": "membrane",
+        "order": 1,
+        "claim": "c.split"
+      },
+      {
+        "id": "chain",
+        "name": "carrier chain",
+        "role": "machine",
+        "type": "machine",
+        "at": "membrane",
+        "order": 2,
+        "claim": "c.pump"
+      },
+      {
+        "id": "psi",
+        "name": "photosystem I",
+        "role": "machine",
+        "type": "box",
+        "at": "membrane",
+        "order": 3,
+        "hides": "photosystem I stands in the membrane as a structure; its second photon and the hand-over to NADP are named by the source and not played out in this lesson",
+        "claim": "c.psi"
+      },
+      {
+        "id": "synthase",
+        "name": "ATP synthase",
+        "role": "return",
+        "type": "machine",
+        "at": "membrane",
+        "order": 4,
+        "claim": "c.synthase-here"
+      }
+    ],
+    "quantities": [
+      {
+        "id": "hydrogen",
+        "name": "hydrogen nuclei",
+        "unit": "count",
+        "conserved": true
+      },
+      {
+        "id": "oxygen_atoms",
+        "name": "oxygen atoms",
+        "unit": "count",
+        "conserved": true
+      },
+      {
+        "id": "charge",
+        "name": "charge",
+        "unit": "e",
+        "conserved": true
+      },
+      {
+        "id": "adenosine",
+        "name": "adenosine carriers",
+        "unit": "count",
+        "conserved": true
+      },
+      {
+        "id": "nicotinamide",
+        "name": "NADP carriers",
+        "unit": "count",
+        "conserved": true
+      },
+      {
+        "id": "light_energy",
+        "name": "light energy",
+        "unit": "photon",
+        "conserved": false
+      }
+    ],
+    "tokens": [
+      {
+        "id": "photon",
+        "name": "photon",
+        "role": "drive",
+        "carries": {
+          "light_energy": 1
+        },
+        "init": {},
+        "granularity": "discrete"
+      },
+      {
+        "id": "water",
+        "name": "water",
+        "carries": {
+          "hydrogen": 2,
+          "oxygen_atoms": 1
+        },
+        "init": {},
+        "granularity": "discrete"
+      },
+      {
+        "id": "o2",
+        "name": "oxygen",
+        "carries": {
+          "oxygen_atoms": 2
+        },
+        "init": {},
+        "granularity": "discrete"
+      },
+      {
+        "id": "proton",
+        "name": "proton",
+        "role": "carrier",
+        "carries": {
+          "hydrogen": 1,
+          "charge": 1
+        },
+        "init": {
+          "stroma": 80,
+          "interior": 10
+        },
+        "granularity": "discrete"
+      },
+      {
+        "id": "ring_step",
+        "name": "step of the ring",
+        "carries": {},
+        "init": {},
+        "granularity": "discrete"
+      },
+      {
+        "id": "electron",
+        "name": "electron",
+        "role": "relay",
+        "carries": {
+          "charge": -1
+        },
+        "init": {},
+        "granularity": "discrete"
+      },
+      {
+        "id": "adp",
+        "name": "ADP",
+        "carries": {
+          "adenosine": 1
+        },
+        "init": {
+          "stroma": 12
+        },
+        "granularity": "discrete"
+      },
+      {
+        "id": "atp",
+        "name": "ATP",
+        "role": "product",
+        "carries": {
+          "adenosine": 1
+        },
+        "init": {},
+        "granularity": "discrete"
+      },
+      {
+        "id": "nadp",
+        "name": "NADP",
+        "carries": {
+          "nicotinamide": 1,
+          "charge": 1
+        },
+        "init": {
+          "stroma": 10
+        },
+        "granularity": "discrete"
+      },
+      {
+        "id": "nadph",
+        "name": "NADPH",
+        "carries": {
+          "nicotinamide": 1,
+          "hydrogen": 1
+        },
+        "init": {},
+        "granularity": "discrete"
+      },
+      {
+        "id": "sugar_h",
+        "name": "hydrogen built into sugar",
+        "carries": {
+          "hydrogen": 1
+        },
+        "init": {},
+        "granularity": "discrete"
+      },
+      {
+        "id": "bound",
+        "name": "proton held by the stroma's buffers",
+        "carries": { "hydrogen": 1, "charge": 1 },
+        "init": { "stroma": 400 },
+        "granularity": "discrete"
+      }
+    ],
+    "connections": [
+      {
+        "id": "carriers",
+        "from": "psii",
+        "to": "psi",
+        "medium": "membrane",
+        "carries": [
+          "electron"
+        ]
+      }
+    ],
+    "params": {
+      "vol_ratio": {
+        "value": 8,
+        "unit": "1",
+        "provenance": "ASSUMPTION",
+        "note": "how many times larger the stroma is than the thylakoid interior; the source gives no volumes and the real ratio was not fetched. Counts stand in for concentration: crowding is count divided by volume"
+      },
+      "light": {
+        "value": 1,
+        "unit": "1",
+        "range": [
+          0,
+          1
+        ],
+        "provenance": "HYPOTHETICAL",
+        "note": "1 is full light, 0 is darkness"
+      },
+      "k_split": {
+        "value": 0.4,
+        "unit": "1/s",
+        "provenance": "ILLUSTRATION",
+        "note": "chosen so the build-up is visible in seconds"
+      },
+      "k_chain": {
+        "value": 1,
+        "unit": "1/s",
+        "provenance": "ILLUSTRATION"
+      },
+      "pump_ratio": {
+        "value": 1,
+        "unit": "1",
+        "provenance": "ASSUMPTION",
+        "note": "protons pumped per electron passed; the source gives no number"
+      },
+      "k_synth": {
+        "value": 0.006,
+        "unit": "1/s",
+        "provenance": "ILLUSTRATION",
+        "note": "protons through the synthase per second for each unit of excess crowding inside"
+      },
+      "e_cap": {
+        "value": 8,
+        "unit": "count",
+        "provenance": "ASSUMPTION",
+        "note": "how many freed electrons photosystem II can hold waiting for the chain; splitting slows as they pile up (acceptor back-pressure). The source gives no number"
+      },
+      "crowd_cap": {
+        "value": 360,
+        "unit": "count per stroma volume",
+        "provenance": "ASSUMPTION",
+        "note": "the crowding inside at which the chain stalls: carrying and pumping slow as the interior fills. The source gives no number; the real control was not fetched"
+      },
+      "k_buf": {
+        "value": 0.1,
+        "unit": "1/s",
+        "provenance": "ILLUSTRATION",
+        "note": "how fast the stroma's buffers give up or take back protons"
+      },
+      "stroma_set": {
+        "value": 80,
+        "unit": "count",
+        "provenance": "ILLUSTRATION",
+        "note": "the proton count the buffered stroma returns to"
+      },
+      "k_release": {
+        "value": 1,
+        "unit": "1/s",
+        "provenance": "ILLUSTRATION",
+        "note": "how soon a completed turn of the ring shows as ATP"
+      },
+      "k_use": {
+        "value": 0.2,
+        "unit": "1/s",
+        "provenance": "ILLUSTRATION",
+        "note": "how fast the Calvin cycle spends ATP and NADPH; the source gives no rate"
+      }
+    },
+    "processes": [
+      {
+        "id": "split",
+        "name": "water is split",
+        "type": "transform",
+        "kind": "sequential",
+        "at": "psii",
+        "consumes": [
+          {
+            "token": "water",
+            "n": 2,
+            "from": "outside"
+          },
+          {
+            "token": "photon",
+            "n": 4,
+            "from": "outside"
+          }
+        ],
+        "produces": [
+          {
+            "token": "o2",
+            "n": 1,
+            "to": "outside"
+          },
+          {
+            "token": "proton",
+            "n": 4,
+            "to": "interior"
+          },
+          {
+            "token": "electron",
+            "n": 4,
+            "to": "psii"
+          }
+        ],
+        "rate": {
+          "expr": "light * k_split * max(0, 1 - electron.psii / e_cap)"
+        },
+        "claim": "c.split"
+      },
+      {
+        "id": "carry",
+        "name": "electrons pass along the chain",
+        "type": "transfer",
+        "kind": "sequential",
+        "at": "chain",
+        "via": "carriers",
+        "consumes": [
+          {
+            "token": "electron",
+            "n": 1,
+            "from": "psii"
+          }
+        ],
+        "produces": [
+          {
+            "token": "electron",
+            "n": 1,
+            "to": "psi"
+          }
+        ],
+        "rate": {
+          "expr": "k_chain * electron.psii * max(0, 1 - proton.interior * vol_ratio / crowd_cap)"
+        },
+        "claim": "c.travel"
+      },
+      {
+        "id": "pump",
+        "name": "protons are pumped inward",
+        "type": "transport",
+        "kind": "sequential",
+        "at": "chain",
+        "across": "membrane",
+        "consumes": [
+          {
+            "token": "proton",
+            "n": 1,
+            "from": "stroma"
+          }
+        ],
+        "produces": [
+          {
+            "token": "proton",
+            "n": 1,
+            "to": "interior"
+          }
+        ],
+        "requires": [
+          {
+            "token": "electron",
+            "n": 1,
+            "at": "psii"
+          }
+        ],
+        "rate": {
+          "expr": "pump_ratio * k_chain * electron.psii * max(0, 1 - proton.interior * vol_ratio / crowd_cap)"
+        },
+        "claim": "c.pump"
+      },
+      {
+        "id": "unbind",
+        "name": "the stroma's buffers give up protons",
+        "type": "transform",
+        "kind": "emergent",
+        "at": "stroma",
+        "consumes": [{ "token": "bound", "n": 1, "from": "stroma" }],
+        "produces": [{ "token": "proton", "n": 1, "to": "stroma" }],
+        "rate": { "expr": "k_buf * max(0, stroma_set - proton.stroma)" },
+        "claim": "c.buffer"
+      },
+      {
+        "id": "bind",
+        "name": "the stroma's buffers take protons back",
+        "type": "transform",
+        "kind": "emergent",
+        "at": "stroma",
+        "consumes": [{ "token": "proton", "n": 1, "from": "stroma" }],
+        "produces": [{ "token": "bound", "n": 1, "to": "stroma" }],
+        "rate": { "expr": "k_buf * max(0, proton.stroma - stroma_set)" },
+        "claim": "c.buffer"
+      },
+      {
+        "id": "reduce",
+        "name": "NADP takes the electrons",
+        "type": "transform",
+        "kind": "sequential",
+        "at": "psi",
+        "consumes": [
+          {
+            "token": "electron",
+            "n": 2,
+            "from": "psi"
+          },
+          {
+            "token": "proton",
+            "n": 1,
+            "from": "stroma"
+          },
+          {
+            "token": "nadp",
+            "n": 1,
+            "from": "stroma"
+          }
+        ],
+        "produces": [
+          {
+            "token": "nadph",
+            "n": 1,
+            "to": "stroma"
+          }
+        ],
+        "rate": {
+          "expr": "k_chain * electron.psi"
+        },
+        "claim": "c.psi"
+      },
+      {
+        "id": "synthesise",
+        "name": "protons return through the synthase",
+        "type": "transport",
+        "kind": "sequential",
+        "at": "synthase",
+        "across": "membrane",
+        "consumes": [
+          {
+            "token": "proton",
+            "n": 1,
+            "from": "interior"
+          }
+        ],
+        "produces": [
+          {
+            "token": "proton",
+            "n": 1,
+            "to": "stroma"
+          },
+          {
+            "token": "ring_step",
+            "n": 1,
+            "to": "synthase"
+          }
+        ],
+        "rate": {
+          "expr": "k_synth * max(0, proton.interior * vol_ratio - proton.stroma)"
+        },
+        "claim": "c.return"
+      },
+      {
+        "id": "release",
+        "name": "a full turn of the ring releases ATP",
+        "type": "transform",
+        "kind": "sequential",
+        "at": "synthase",
+        "consumes": [
+          {
+            "token": "ring_step",
+            "n": 14,
+            "from": "synthase"
+          },
+          {
+            "token": "adp",
+            "n": 3,
+            "from": "stroma"
+          }
+        ],
+        "produces": [
+          {
+            "token": "atp",
+            "n": 3,
+            "to": "stroma"
+          }
+        ],
+        "rate": {
+          "expr": "k_release * ring_step.synthase"
+        },
+        "claim": "c.ratio"
+      },
+      {
+        "id": "use_atp",
+        "name": "the Calvin cycle spends ATP",
+        "type": "transform",
+        "kind": "sequential",
+        "at": "stroma",
+        "consumes": [
+          {
+            "token": "atp",
+            "n": 1,
+            "from": "stroma"
+          }
+        ],
+        "produces": [
+          {
+            "token": "adp",
+            "n": 1,
+            "to": "stroma"
+          }
+        ],
+        "rate": {
+          "expr": "k_use * atp.stroma"
+        },
+        "claim": "c.calvin"
+      },
+      {
+        "id": "use_nadph",
+        "name": "the Calvin cycle spends NADPH",
+        "type": "transform",
+        "kind": "sequential",
+        "at": "stroma",
+        "consumes": [
+          {
+            "token": "nadph",
+            "n": 1,
+            "from": "stroma"
+          },
+          {
+            "token": "proton",
+            "n": 1,
+            "from": "stroma"
+          }
+        ],
+        "produces": [
+          {
+            "token": "nadp",
+            "n": 1,
+            "to": "stroma"
+          },
+          {
+            "token": "sugar_h",
+            "n": 2,
+            "to": "outside"
+          }
+        ],
+        "rate": {
+          "expr": "k_use * nadph.stroma"
+        },
+        "claim": "c.calvin"
+      }
+    ],
+    "observables": [
+      {
+        "id": "inside",
+        "label": "protons inside",
+        "unit": "count",
+        "expr": "proton.interior"
+      },
+      {
+        "id": "stroma_side",
+        "label": "protons in the stroma",
+        "unit": "count",
+        "expr": "proton.stroma"
+      },
+      {
+        "id": "gradient",
+        "label": "excess crowding inside",
+        "unit": "count per stroma volume",
+        "expr": "proton.interior * vol_ratio - proton.stroma"
+      },
+      {
+        "id": "density_in",
+        "label": "crowding inside",
+        "unit": "count per stroma volume",
+        "expr": "proton.interior * vol_ratio"
+      },
+      {
+        "id": "density_out",
+        "label": "crowding in the stroma",
+        "unit": "count per stroma volume",
+        "expr": "proton.stroma"
+      },
+      {
+        "id": "crowding",
+        "label": "times more crowded inside",
+        "unit": "1",
+        "expr": "proton.interior * vol_ratio / max(1, proton.stroma)"
+      },
+      {
+        "id": "atp_made",
+        "label": "ATP made",
+        "unit": "count",
+        "expr": "3 * fired.release"
+      },
+      {
+        "id": "oxygen_out",
+        "label": "oxygen released",
+        "unit": "count",
+        "expr": "o2.outside"
+      },
+      {
+        "id": "atp_now",
+        "label": "ATP waiting in the stroma",
+        "unit": "count",
+        "expr": "atp.stroma"
+      }
+    ],
+    "interventions": [
+      {
+        "id": "light_level",
+        "label": "light",
+        "sets": "light",
+        "range": [
+          0,
+          1
+        ],
+        "step": 0.1
+      }
+    ],
+    "predictions": [
+      {
+        "id": "p.dark",
+        "ask": "The light goes out. What happens to the count of protons inside?",
+        "scenario": {
+          "sets": {
+            "light": 0
+          }
+        },
+        "blocks": [
+          "synthesise",
+          "release"
+        ],
+        "observe": "inside",
+        "measure": "change",
+        "warm": 12,
+        "window": 12,
+        "choices": [
+          {
+            "id": "keeps",
+            "label": "It keeps rising",
+            "when": "after > 0.5 * before && before > 0"
+          },
+          {
+            "id": "stops",
+            "label": "It stops rising within seconds",
+            "when": "after <= 0.5 * before"
+          }
+        ],
+        "misconception": "keeps",
+        "misconceptionId": "gradient-self-sustaining"
+      },
+      {
+        "id": "p.store",
+        "ask": "The light goes out while the enzyme is running. What happens to the count of protons inside?",
+        "scenario": {
+          "sets": {
+            "light": 0
+          }
+        },
+        "observe": "inside",
+        "measure": "level",
+        "warm": 30,
+        "window": 20,
+        "choices": [
+          {
+            "id": "keeps",
+            "label": "It keeps rising",
+            "when": "after > 1.1 * before"
+          },
+          {
+            "id": "stays",
+            "label": "It stays high",
+            "when": "after <= 1.1 * before && after >= 0.9 * before"
+          },
+          {
+            "id": "falls",
+            "label": "It falls back",
+            "when": "after < 0.9 * before"
+          }
+        ],
+        "misconception": "stays",
+        "misconceptionId": "gradient-self-sustaining"
+      },
+      {
+        "id": "p.leak",
+        "ask": "A leak opens in the membrane. What happens to ATP production?",
+        "scenario": {
+          "fault": {
+            "kind": "leak",
+            "id": "uncoupler",
+            "barrier": "membrane",
+            "token": "proton",
+            "from": "interior",
+            "to": "stroma",
+            "fromScale": "vol_ratio",
+            "k": 0.2
+          }
+        },
+        "observe": "atp_made",
+        "measure": "change",
+        "warm": 60,
+        "window": 60,
+        "choices": [
+          {
+            "id": "same",
+            "label": "It carries on as before",
+            "when": "after >= 0.6 * before"
+          },
+          {
+            "id": "falls",
+            "label": "It falls, though light still shines",
+            "when": "after < 0.6 * before"
+          }
+        ],
+        "misconception": "same",
+        "misconceptionId": "light-makes-atp-directly"
+      },
+      {
+        "id": "p.oxygen",
+        "ask": "The leak is open and light still shines. What happens to the rate of oxygen release?",
+        "scenario": {
+          "fault": {
+            "kind": "leak",
+            "id": "uncoupler",
+            "barrier": "membrane",
+            "token": "proton",
+            "from": "interior",
+            "to": "stroma",
+            "fromScale": "vol_ratio",
+            "k": 0.2
+          }
+        },
+        "observe": "oxygen_out",
+        "measure": "change",
+        "warm": 80,
+        "window": 40,
+        "choices": [
+          { "id": "falls", "label": "It falls", "when": "after < 0.8 * before" },
+          { "id": "same", "label": "It stays the same", "when": "after >= 0.8 * before && after <= 1.2 * before" },
+          { "id": "rises", "label": "It rises", "when": "after > 1.2 * before" }
+        ],
+        "misconception": "falls",
+        "misconceptionId": "light-makes-atp-directly"
+      }
+    ],
+    "story": [
+      {
+        "id": "s0",
+        "introduces": [
+          "membrane",
+          "stroma",
+          "interior"
+        ],
+        "fires": [],
+        "says": "A membrane parts the interior from the stroma."
+      },
+      {
+        "id": "s1",
+        "introduces": [
+          "psii"
+        ],
+        "fires": [
+          "split"
+        ],
+        "times": 3,
+        "says": "Photosystem II splits water and leaves protons inside."
+      },
+      {
+        "id": "s2",
+        "introduces": [
+          "chain",
+          "psi"
+        ],
+        "fires": [
+          "carry",
+          "pump"
+        ],
+        "says": "Electrons pass along the chain, which pumps protons inward."
+      },
+      {
+        "id": "s3",
+        "introduces": [
+          "synthase"
+        ],
+        "fires": [
+          "synthesise"
+        ],
+        "numbers": [
+          {
+            "value": 14,
+            "stated": "c.ratio"
+          },
+          {
+            "value": 3,
+            "stated": "c.ratio"
+          }
+        ],
+        "says": "Protons return through the synthase: 14 pass for every 3 ATP."
+      }
+    ]
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n8",
+        "answerTerms": {
+          "en": [
+            "proton"
+          ],
+          "ru": [
+            "протон"
+          ]
+        }
+      },
+      {
+        "id": "q2",
+        "after": ["q1"],
+        "initial": {
+          "fires": [
+            "split",
+            "carry",
+            "pump"
+          ],
+          "seconds": 12,
+          "note": "q2.initial"
+        },
+        "answerNode": "m4",
+        "answerTerms": {
+          "en": [
+            "proton",
+            "gradient",
+            "crowd"
+          ],
+          "ru": [
+            "протон",
+            "градиент",
+            "толп"
+          ]
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.membrane",
+        "needs": [],
+        "introduces": [
+          "membrane"
+        ],
+        "focus": [
+          "membrane"
+        ],
+        "pose": "diagram"
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "pose",
+        "type": "condition",
+        "claim": "c.sealed",
+        "needs": [
+          "n1"
+        ],
+        "focus": [
+          "membrane"
+        ],
+        "lift": {
+          "kind": "close"
+        },
+        "pose": "object"
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.pull",
+        "needs": [
+          "n2"
+        ],
+        "introduces": [
+          "psii",
+          "electron"
+        ],
+        "focus": [
+          "psii"
+        ],
+        "pose": "diagram"
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "run",
+        "type": "mechanism",
+        "claim": "c.replace",
+        "needs": [
+          "n3"
+        ],
+        "introduces": [
+          "photon"
+        ],
+        "fires": [
+          "split"
+        ],
+        "warm": 3,
+        "expect": [
+          {
+            "expr": "fired.split > 0"
+          }
+        ],
+        "focus": [
+          "psii"
+        ],
+        "tokens": {
+          "photon": {
+            "running": true
+          },
+          "electron": {
+            "running": true
+          }
+        }
+      },
+      {
+        "id": "n4b",
+        "question": "q1",
+        "kind": "run",
+        "type": "mechanism",
+        "claim": "c.split",
+        "needs": [
+          "n4"
+        ],
+        "introduces": [
+          "proton"
+        ],
+        "fires": [
+          "split"
+        ],
+        "warm": 1,
+        "expect": [
+          {
+            "expr": "d.inside > 0 && d.oxygen_out > 0",
+            "after": 8
+          }
+        ],
+        "focus": [
+          "psii"
+        ],
+        "tokens": {
+          "proton": {
+            "running": true
+          }
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.travel",
+        "needs": [
+          "n4b"
+        ],
+        "introduces": [
+          "chain",
+          "psi"
+        ],
+        "focus": [
+          "chain"
+        ],
+        "offers": {
+          "id": "br.chain",
+          "options": [
+            {
+              "id": "o.electron"
+            },
+            {
+              "id": "o.count"
+            }
+          ]
+        }
+      },
+      {
+        "id": "n6a",
+        "question": "q1",
+        "kind": "run",
+        "type": "mechanism",
+        "claim": "c.psi",
+        "needs": [
+          "n5"
+        ],
+        "option": "o.electron",
+        "fires": [
+          "split",
+          "carry"
+        ],
+        "warm": 3,
+        "expect": [
+          {
+            "expr": "fired.carry > 0"
+          }
+        ],
+        "focus": [
+          "chain"
+        ],
+        "sets": {
+          "electron": {
+            "follow": true
+          }
+        }
+      },
+      {
+        "id": "n6b",
+        "question": "q1",
+        "kind": "derive",
+        "type": "evidence",
+        "claim": "c.counts",
+        "needs": [
+          "n5"
+        ],
+        "option": "o.count",
+        "fires": [
+          "split",
+          "carry",
+          "pump"
+        ],
+        "warm": 2,
+        "expect": [
+          {
+            "expr": "fired.pump > 0 && rate.pump >= 0"
+          }
+        ],
+        "focus": [
+          "chain"
+        ],
+        "sets": {
+          "proton": {
+            "counted": true
+          }
+        },
+        "readouts": [
+          "inside",
+          "stroma_side"
+        ]
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "run",
+        "type": "mechanism",
+        "claim": "c.pump",
+        "needs": [
+          "n5"
+        ],
+        "needsAny": [
+          "n6a",
+          "n6b"
+        ],
+        "fires": [
+          "split",
+          "carry",
+          "pump"
+        ],
+        "warm": 2,
+        "expect": [
+          {
+            "expr": "fired.pump > 0"
+          },
+          {
+            "expr": "d.inside > 0 && d.stroma_side < 0",
+            "after": 3
+          }
+        ],
+        "focus": [
+          "chain"
+        ]
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "reveal",
+        "type": "outcome",
+        "claim": "c.acid",
+        "needs": [
+          "n7"
+        ],
+        "fires": [
+          "split",
+          "carry",
+          "pump"
+        ],
+        "warm": 6,
+        "expect": [
+          {
+            "expr": "crowding > 3"
+          },
+          {
+            "expr": "fired.split > 0 && fired.pump > 0"
+          }
+        ],
+        "focus": [
+          "membrane"
+        ],
+        "readouts": [
+          "inside",
+          "stroma_side"
+        ]
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.light-needed",
+        "needs": [
+          "n8"
+        ],
+        "focus": [
+          "psii"
+        ],
+        "readouts": [
+          "inside"
+        ],
+        "expect": [
+          {
+            "expr": "rate.split == 0",
+            "committed": true
+          },
+          {
+            "expr": "d.inside == 0",
+            "settle": "rate.carry == 0 && rate.pump == 0",
+            "after": 10,
+            "committed": true,
+            "note": "Splitting stops at once. Electrons already freed are still on their way down the chain when the light goes out, and each still brings protons in; once the chain carries nothing (settle), nothing more enters."
+          }
+        ],
+        "act": {
+          "type": "predict",
+          "prediction": "p.dark",
+          "choices": [
+            "keeps",
+            "stops"
+          ]
+        }
+      },
+      {
+        "id": "m1",
+        "question": "q2",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.synthase-here",
+        "needs": [],
+        "introduces": [
+          "membrane",
+          "synthase"
+        ],
+        "fires": [
+          "synthesise",
+          "release"
+        ],
+        "expect": [
+          {
+            "expr": "rate.synthesise > 0"
+          }
+        ],
+        "focus": [
+          "synthase"
+        ],
+        "pose": "diagram"
+      },
+      {
+        "id": "m2",
+        "question": "q2",
+        "kind": "zoom",
+        "type": "evidence",
+        "claim": "c.ring14",
+        "needs": [
+          "m1"
+        ],
+        "focus": [
+          "synthase"
+        ],
+        "lift": {
+          "kind": "slice"
+        },
+        "pose": "object",
+        "visibleCount": {
+          "of": "c-subunit",
+          "n": 14
+        },
+        "numbers": [
+          {
+            "value": 14,
+            "stated": "c.ring14"
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "question": "q2",
+        "kind": "reveal",
+        "type": "condition",
+        "claim": "c.held",
+        "needs": [
+          "m2"
+        ],
+        "after": [
+          "n8"
+        ],
+        "introduces": [
+          "psii",
+          "chain",
+          "psi",
+          "proton",
+          "photon",
+          "electron"
+        ],
+        "fires": [
+          "split",
+          "carry",
+          "pump",
+          "synthesise",
+          "release"
+        ],
+        "warm": 8,
+        "expect": [
+          {
+            "expr": "crowding > 3"
+          }
+        ],
+        "focus": [
+          "membrane"
+        ],
+        "pose": "diagram",
+        "readouts": [
+          "crowding"
+        ]
+      },
+      {
+        "id": "m4",
+        "question": "q2",
+        "kind": "run",
+        "type": "mechanism",
+        "claim": "c.return",
+        "needs": [
+          "m3"
+        ],
+        "introduces": [
+          "atp"
+        ],
+        "fires": [
+          "split",
+          "carry",
+          "pump",
+          "synthesise",
+          "release"
+        ],
+        "warm": 4,
+        "expect": [
+          {
+            "expr": "gradient > 0 && rate.synthesise > 0"
+          },
+          {
+            "expr": "d.atp_made >= 6",
+            "after": 40
+          },
+          {
+            "expr": "d.inside <= 5 && d.inside >= -5 && crowding > 2",
+            "wait": 60,
+            "after": 20
+          }
+        ],
+        "focus": [
+          "synthase"
+        ],
+        "pose": "diagram",
+        "tokens": {
+          "proton": {
+            "running": true
+          },
+          "atp": {
+            "running": true
+          }
+        },
+        "readouts": [
+          "gradient",
+          "atp_made"
+        ]
+      },
+      {
+        "id": "m5",
+        "question": "q2",
+        "kind": "derive",
+        "type": "assumption",
+        "claim": "c.ratio",
+        "pose": "diagram",
+        "needs": [
+          "m4"
+        ],
+        "focus": [
+          "synthase"
+        ],
+        "numbers": [
+          {
+            "value": 14,
+            "stated": "c.ratio"
+          },
+          {
+            "value": 3,
+            "stated": "c.ratio"
+          }
+        ]
+      },
+      {
+        "id": "m6",
+        "question": "q2",
+        "kind": "break",
+        "type": "alternative",
+        "claim": "c.uncoupler",
+        "pose": "diagram",
+        "needs": [
+          "m4"
+        ],
+        "focus": [
+          "membrane"
+        ],
+        "readouts": [
+          "atp_made",
+          "gradient",
+          "oxygen_out"
+        ],
+        "expect": [
+          {
+            "expr": "rate.split > 0",
+            "committed": true
+          },
+          {
+            "expr": "d.atp_made <= 3",
+            "wait": 10,
+            "after": 40,
+            "committed": true
+          }
+        ],
+        "act": {
+          "type": "predict",
+          "prediction": "p.leak",
+          "choices": [
+            "same",
+            "falls"
+          ]
+        }
+      },
+      {
+        "id": "m7",
+        "question": "q2",
+        "kind": "recap",
+        "type": "principle",
+        "claim": "c.gradient",
+        "pose": "diagram",
+        "needs": [
+          "m4"
+        ],
+        "focus": [
+          "membrane",
+          "synthase"
+        ]
+      },
+      {
+        "id": "m8",
+        "question": "q2",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.store-drains",
+        "pose": "diagram",
+        "needs": [
+          "m4"
+        ],
+        "focus": [
+          "membrane"
+        ],
+        "readouts": [
+          "inside",
+          "crowding"
+        ],
+        "expect": [
+          {
+            "expr": "rate.split == 0",
+            "committed": true
+          },
+          {
+            "expr": "d.inside < 0",
+            "after": 15,
+            "committed": true
+          }
+        ],
+        "act": {
+          "type": "predict",
+          "prediction": "p.store",
+          "choices": [
+            "keeps",
+            "stays",
+            "falls"
+          ]
+        }
+      },
+      {
+        "id": "ms",
+        "question": "q2",
+        "kind": "pose",
+        "type": "condition",
+        "claim": "c.sides",
+        "needs": ["m4"],
+        "focus": ["membrane"],
+        "lift": { "kind": "close" },
+        "pose": "object"
+      },
+      {
+        "id": "m6o",
+        "question": "q2",
+        "kind": "predict",
+        "type": "alternative",
+        "claim": "c.backpressure",
+        "pose": "diagram",
+        "needs": ["m6"],
+        "focus": ["membrane"],
+        "readouts": ["oxygen_out", "atp_made"],
+        "expect": [
+          { "expr": "d.oxygen_out > 0", "after": 20, "committed": true },
+          { "expr": "crowding < 2", "wait": 20, "committed": true }
+        ],
+        "act": { "type": "predict", "prediction": "p.oxygen", "choices": ["falls", "same", "rises"] }
+      },
+      {
+        "id": "m9",
+        "question": "q2",
+        "kind": "rebuild",
+        "type": "principle",
+        "claim": "c.chain-order",
+        "pose": "diagram",
+        "needs": ["m4"],
+        "focus": ["membrane"],
+        "act": {
+          "type": "rebuild",
+          "items": ["split", "carry", "pump", "synthesise", "release"],
+          "shown": ["release", "pump", "split", "synthesise", "carry"]
+        }
+      },
+      {
+        "id": "m10",
+        "question": "q2",
+        "kind": "transfer",
+        "type": "principle",
+        "claim": "c.mirror",
+        "pose": "diagram",
+        "needs": ["m7"],
+        "focus": ["membrane", "synthase"],
+        "act": { "type": "transfer", "variant": "mito", "choices": ["matrix.matrix", "matrix.ims", "ims.ims", "ims.matrix"] }
+      },
+      {
+        "id": "m11",
+        "question": "q2",
+        "kind": "derive",
+        "type": "evidence",
+        "claim": "c.shortfall",
+        "pose": "diagram",
+        "needs": ["m5"],
+        "focus": ["synthase"],
+        "act": {
+          "type": "derive",
+          "given": {
+            "atp_need": { "value": 9, "claim": "c.budget" },
+            "nadph_need": { "value": 6, "claim": "c.budget" },
+            "measured": { "disputed": "c.ratio", "figure": 1 }
+          },
+          "steps": [
+            { "id": "need", "expr": "atp_need / nadph_need", "unit": "ATP per NADPH" },
+            { "id": "e_per_nadph", "expr": "n.reduce.in.electron", "unit": "electrons per NADPH" },
+            { "id": "h_per_e", "expr": "n.split.out.proton / n.split.out.electron + pump_ratio", "unit": "protons per electron" },
+            { "id": "h_per_nadph", "expr": "e_per_nadph * h_per_e", "unit": "protons per NADPH" },
+            { "id": "supply", "expr": "h_per_nadph * n.release.out.atp / n.release.in.ring_step", "unit": "ATP per NADPH", "ask": { "tolerance": 0.05 } },
+            { "id": "supply_measured", "expr": "h_per_nadph / measured", "unit": "ATP per NADPH" },
+            { "id": "short", "expr": "need - supply", "unit": "ATP per NADPH" }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "m4",
+        "to": "m8",
+        "type": "counterfactual"
+      },
+      { "from": "n4", "to": "n4b", "type": "mechanism-step" },
+      { "from": "n6a", "to": "n7", "type": "mechanism-step" },
+      { "from": "n6b", "to": "n7", "type": "supports" },
+      { "from": "m4", "to": "ms", "type": "located-in" },
+      { "from": "m6", "to": "m6o", "type": "counterfactual" },
+      { "from": "m4", "to": "m9", "type": "implies" },
+      { "from": "m7", "to": "m10", "type": "generalises" },
+      { "from": "m5", "to": "m11", "type": "math-depends" },
+      {
+        "from": "n1",
+        "to": "n2",
+        "type": "prerequisite"
+      },
+      {
+        "from": "n3",
+        "to": "n4",
+        "type": "mechanism-step"
+      },
+      {
+        "from": "n4",
+        "to": "n8",
+        "type": "causes"
+      },
+      {
+        "from": "n5",
+        "to": "n7",
+        "type": "prerequisite"
+      },
+      {
+        "from": "n7",
+        "to": "n8",
+        "type": "causes"
+      },
+      {
+        "from": "n6b",
+        "to": "n8",
+        "type": "supports"
+      },
+      {
+        "from": "n8",
+        "to": "n9",
+        "type": "counterfactual"
+      },
+      {
+        "from": "m1",
+        "to": "m4",
+        "type": "causes"
+      },
+      {
+        "from": "m2",
+        "to": "m3",
+        "type": "prerequisite"
+      },
+      {
+        "from": "m3",
+        "to": "m4",
+        "type": "mechanism-step"
+      },
+      {
+        "from": "m4",
+        "to": "m5",
+        "type": "math-depends"
+      },
+      {
+        "from": "m4",
+        "to": "m6",
+        "type": "counterfactual"
+      },
+      {
+        "from": "m4",
+        "to": "m7",
+        "type": "generalises"
+      }
+    ]
+  },
+  "contract": {
+    "represents": "contract.represents",
+    "behaviour": "contract.behaviour",
+    "validation": "contract.validation",
+    "limits": [
+      "contract.limit.1",
+      "contract.limit.2",
+      "contract.limit.3",
+      "contract.limit.4",
+      "contract.limit.5"
+    ],
+    "initial": [
+      "q2.initial"
+    ],
+    "deterministic": true
+  },
+  "items": [],
+  "records": [
+    { "id": "pdb.3WU2", "url": "https://www.rcsb.org/structure/3WU2", "title": "Crystal structure analysis of Photosystem II complex", "year": 2011, "organism": "Thermostichus vulcanus (formerly Thermosynechococcus vulcanus), a cyanobacterium", "method": "X-ray diffraction, 1.9 angstrom", "doi": "10.1038/nature09913", "supports": "the shape of the photosystem II body (body psii)", "fetched": "2026-11-15" },
+    { "id": "pdb.6RQF", "url": "https://www.rcsb.org/structure/6RQF", "title": "3.6 Angstrom cryo-EM structure of the dimeric cytochrome b6f complex from Spinacia oleracea with natively bound thylakoid lipids and plastoquinone molecules", "year": 2019, "organism": "Spinacia oleracea (spinach)", "method": "electron microscopy, 3.58 angstrom", "doi": "10.1038/s41586-019-1746-6", "supports": "claim c.b6f and the shape of the chain body", "fetched": "2026-11-15" },
+    { "id": "pdb.5L8R", "url": "https://www.rcsb.org/structure/5L8R", "title": "The structure of plant photosystem I super-complex at 2.6 angstrom resolution.", "year": 2017, "organism": "Lathyrus oleraceus (pea; formerly Pisum sativum)", "method": "X-ray diffraction, 2.6 angstrom", "doi": "10.1038/nplants.2017.14", "supports": "the shape of the photosystem I body (body psi)", "fetched": "2026-11-15" },
+    { "id": "pdb.6FKF", "url": "https://www.rcsb.org/structure/6FKF", "title": "Chloroplast F1Fo conformation 1", "year": 2018, "organism": "Spinacia oleracea (spinach)", "method": "electron microscopy, 3.15 angstrom", "doi": "10.1126/science.aat4318", "supports": "claims c.synthase-here, c.ring14, c.three-sites and the shape of the synthase body", "fetched": "2026-11-15" },
+    { "id": "doi.10.1105/tpc.105.035030", "url": "https://doi.org/10.1105/tpc.105.035030", "title": "Three-Dimensional Organization of Higher-Plant Chloroplast Thylakoid Membranes Revealed by Electron Tomography", "year": 2005, "supports": "claim c.sealed; bibliographic record only, the paper was not read", "fetched": "2026-11-15" },
+    { "id": "doi.10.1093/emboj/cdg073", "url": "https://doi.org/10.1093/emboj/cdg073", "title": "H+/ATP ratio of proton transport-coupled ATP synthesis and hydrolysis catalysed by CF0F1-liposomes", "year": 2003, "supports": "the measured figure in claim c.ratio; bibliographic record only, the paper was not read", "fetched": "2026-11-15" },
+    { "id": "doi.10.1073/pnas.1202799109", "url": "https://doi.org/10.1073/pnas.1202799109", "title": "Comparison of the H+/ATP ratios of the H+-ATP synthases from yeast and from chloroplast", "year": 2012, "supports": "the measured figure in claim c.ratio; bibliographic record only, the paper was not read", "fetched": "2026-11-15" },
+    { "id": "doi.10.1073/pnas.97.26.14283", "url": "https://doi.org/10.1073/pnas.97.26.14283", "title": "The proton to electron stoichiometry of steady-state photosynthesis in living plants: A proton-pumping Q cycle is continuously engaged", "year": 2000, "supports": "the pump's share of two protons per electron (parameter pump_ratio); bibliographic record only, the paper was not read", "fetched": "2026-11-15" },
+    { "id": "doi.10.1038/35013148", "url": "https://doi.org/10.1038/35013148", "title": "Proton-powered turbine of a plant motor", "year": 2000, "supports": "the ring of fourteen in claim c.ring14; bibliographic record only, the paper was not read", "fetched": "2026-11-15" },
+    { "id": "doi.10.3389/fpls.2019.01778", "url": "https://doi.org/10.3389/fpls.2019.01778", "title": "(not fetched)", "year": 2020, "supports": "the dispute over protons per ATP in claim c.ratio, as named by the content reviewer", "fetched": false }
+  ],
+  "strings": {
+    "en": {
+      "title": "Light reactions",
+      "q1.label": "What piles up",
+      "q1.hook": "What piles up inside?",
+      "q1.hookBody": "Light falls on a leaf. Inside each thylakoid something collects within seconds. Decide what you think it is, and what put it there.",
+      "q2.label": "The turning enzyme",
+      "q2.hook": "What turns the enzyme?",
+      "q2.hookBody": "One enzyme in this membrane turns like a rotor, and nothing visibly pushes it. Decide what you think drives it.",
+      "n1.title": "A thin membrane",
+      "n1.body": "Photosynthesis begins in the thylakoid membrane. It parts an interior from the stroma, the fluid around it.",
+      "n2.title": "It closes on itself",
+      "n2.body": "Seen whole, the membrane is a closed sac. Whatever is left inside stays inside unless something lets it through.",
+      "n3.title": "Photosystem II",
+      "n3.body": "Photosystem II sits in the membrane. Light energy handed on to its centre pulls an electron away from a pair of chlorophylls.",
+      "n4.title": "The gap is refilled",
+      "n4.body": "A photon arrives and the electron leaves. Photosystem II replaces it by splitting water.",
+      "n4b.title": "Protons stay inside",
+      "n4b.body": "Splitting water frees oxygen, which escapes, and protons, which are left on the inner side of the membrane.",
+      "ms.title": "Which side faces where",
+      "ms.body": "Close the sac again. Water is split on its inner face. The enzyme's head hangs outside, in the stroma, where its ATP is used.",
+      "m6o.title": "And the oxygen?",
+      "m6o.body": "Open the leak once more, light still on. Decide first: what happens to the rate at which oxygen is released?",
+      "m6o.choice.falls": "It falls with the ATP.",
+      "m6o.choice.same": "It stays the same.",
+      "m6o.choice.rises": "It rises.",
+      "m9.title": "Rebuild the chain",
+      "m9.body": "Cards away. Put the stages in an order that works: nothing may run before what it needs is there.",
+      "m9.hint": "Start from the light. For each stage ask: what does it take in, and which stage supplies that?",
+      "proc.split": "water is split",
+      "proc.carry": "electrons pass along the chain",
+      "proc.pump": "protons are pumped inward",
+      "proc.synthesise": "protons cross the enzyme",
+      "proc.release": "ATP is released",
+      "m10.title": "Now a mitochondrion",
+      "m10.body": "The source says that there protons are pumped out of the matrix. Which space fills, and which way does the enzyme's head face?",
+      "m10.hint": "Find the pump in this lesson: which side does it take protons from? Give that side the name matrix, then follow the protons.",
+      "m10.choice.matrix.matrix": "Matrix fills; head faces the matrix.",
+      "m10.choice.matrix.ims": "Matrix fills; head faces away from it.",
+      "m10.choice.ims.ims": "Outside space fills; head faces it.",
+      "m10.choice.ims.matrix": "Outside space fills; head faces the matrix.",
+      "m11.title": "Is it enough?",
+      "m11.body": "The Calvin cycle consumes nine ATP for every six NADPH. Work out what this chain supplies for each NADPH.",
+      "m11.hint": "Multiply the protons moved for one NADPH by the ATP made per proton: three ATP for a full turn of the ring.",
+      "m11.step.need": "ATP the Calvin cycle needs for each NADPH (source: nine for six)",
+      "m11.step.e_per_nadph": "electrons one NADPH takes (model)",
+      "m11.step.h_per_e": "protons moved inside for each electron: one from water, plus the pump's share (assumed)",
+      "m11.step.h_per_nadph": "protons moved inside for each NADPH",
+      "m11.step.supply": "ATP made from those protons, on the ring's count (three per full turn)",
+      "m11.step.supply_measured": "the same on the measured protons-per-ATP figure (disputed; papers named, not read)",
+      "m11.step.short": "ATP missing for each NADPH, on the ring's count",
+      "n5.title": "A chain of carriers",
+      "n5.body": "The freed electron does not stay. It moves into a chain of carriers in the same membrane, on its way to photosystem I.",
+      "o.electron.label": "Follow one electron",
+      "o.count.label": "Count the protons",
+      "n6a.title": "One electron's road",
+      "n6a.body": "The electron steps from carrier to carrier towards photosystem I. There a second photon lifts it again, and NADP takes it.",
+      "n6b.title": "Count both sides",
+      "n6b.body": "Watch the two counts while electrons pass. Each proton that arrives inside has left the stroma, which its buffers top up again. The chain is moving them.",
+      "n7.title": "The chain pumps",
+      "n7.body": "As the electron moves along, the carriers pump more protons from the stroma into the interior.",
+      "n8.title": "A crowd inside",
+      "n8.body": "Two sources now fill the interior with protons: split water and the pumping chain. Light keeps both running.",
+      "n9.title": "Now switch off",
+      "n9.body": "The light is about to go out. Decide first: what will the count of protons inside do?",
+      "n9.choice.keeps": "It keeps rising",
+      "n9.choice.stops": "It stops rising within seconds",
+      "m1.title": "A rotor in the membrane",
+      "m1.body": "Among the proteins of this membrane sits an enzyme, the synthase, and part of it turns. The source calls it the same rotary enzyme that mitochondria use.",
+      "m1.caption": "Related enzymes, not identical: the ring's size differs between organisms.",
+      "m2.title": "Cut it open",
+      "m2.body": "Sliced across, the enzyme shows a ring of 14 units in the membrane, and one more subunit pressed against its side.",
+      "m3.title": "A crowd, held back",
+      "m3.body": "Light has packed protons inside. The membrane holds them there: a gradient could not stand if they crossed freely.",
+      "m8.title": "Lights out",
+      "m8.body": "The enzyme is running and the light is about to go out. Decide first: what will the count of protons inside do?",
+      "m8.choice.keeps": "It keeps rising",
+      "m8.choice.stays": "It stays high",
+      "m8.choice.falls": "It falls back",
+      "body.psii.note": "Structure from a cyanobacterium (PDB 3WU2), standing in for the plant complex.",
+      "body.psi.note": "Structure from pea (PDB 5L8R). Its second photon and the hand-over to NADP are not played out here.",
+      "m4.title": "The crowd turns it",
+      "m4.body": "Protons flow back through the enzyme, away from the crowded side. Their passage turns the ring, and ATP is made.",
+      "m5.title": "Fourteen for three",
+      "m5.body": "The ring has 14 places and the head has 3 sites. On that count, one full turn makes 3 ATP.",
+      "m6.title": "Open a leak",
+      "m6.body": "Suppose the membrane let protons leak across everywhere. Light still shines. Decide: what happens to ATP production?",
+      "m6.choice.same": "It carries on as before",
+      "m6.choice.falls": "It falls, though light still shines",
+      "m7.title": "The same trick",
+      "m7.body": "Chloroplasts and mitochondria both store energy as a proton gradient across a membrane, then spend it through one enzyme.",
+      "q2.initial": "This question starts in the light, after photosystem II and the carrier chain have run for 12 seconds: the interior is already crowded.",
+      "name.stroma": "stroma",
+      "name.interior": "interior",
+      "name.membrane": "thylakoid membrane",
+      "name.psii": "photosystem II",
+      "name.chain": "carrier chain",
+      "name.psi": "photosystem I",
+      "name.synthase": "ATP synthase",
+      "name.proton": "protons",
+      "name.electron": "electrons",
+      "name.photon": "photons",
+      "name.atp": "ATP",
+      "obs.inside": "protons inside",
+      "obs.stroma_side": "protons in the stroma",
+      "obs.gradient": "crowding, inside minus stroma",
+      "obs.atp_made": "ATP made",
+      "obs.oxygen_out": "oxygen released",
+      "obs.atp_now": "ATP waiting in the stroma",
+      "obs.density_in": "crowding inside",
+      "obs.density_out": "crowding in the stroma",
+      "obs.crowding": "times more crowded inside",
+      "unit.count": "count",
+      "unit.count per stroma volume": "count per stroma volume",
+      "unit.1": "",
+      "unit.1/s": "per second",
+      "unit.e": "elementary charges",
+      "unit.photon": "photons",
+      "unit.ATP per NADPH": "ATP per NADPH",
+      "unit.electrons per NADPH": "electrons per NADPH",
+      "unit.protons per electron": "protons per electron",
+      "unit.protons per NADPH": "protons per NADPH",
+      "proc.unbind": "the stroma's buffers give up protons",
+      "proc.bind": "the stroma's buffers take protons back",
+      "proc.reduce": "NADP takes the electrons",
+      "proc.use_atp": "the Calvin cycle spends ATP",
+      "proc.use_nadph": "the Calvin cycle spends NADPH",
+      "name.outside": "light and supplies",
+      "name.water": "water",
+      "name.o2": "oxygen",
+      "name.ring_step": "step of the ring",
+      "name.adp": "ADP",
+      "name.nadp": "NADP",
+      "name.nadph": "NADPH",
+      "name.sugar_h": "hydrogen built into sugar",
+      "name.bound": "proton held by the stroma's buffers",
+      "param.vol_ratio": "volume ratio, stroma to interior",
+      "param.light": "light",
+      "param.k_split": "water-splitting rate",
+      "param.k_chain": "carrier rate",
+      "param.pump_ratio": "protons pumped per electron",
+      "param.k_synth": "synthase rate",
+      "param.e_cap": "electrons photosystem II can hold",
+      "param.crowd_cap": "crowding at which the chain stalls",
+      "param.k_buf": "buffer rate",
+      "param.stroma_set": "stroma set level",
+      "param.k_release": "ATP release rate",
+      "param.k_use": "Calvin cycle spending rate",
+      "contract.represents": "The light reactions on a patch of thylakoid membrane: where protons come from, where they collect, and how they leave.",
+      "contract.behaviour": "Counted tokens that fire in whole numbers. The same seed gives the same run. It is illustrative, not fitted to measurements.",
+      "contract.validation": "None. The model has not been compared with measured rates or concentrations.",
+      "contract.limit.1": "It cannot tell how fast anything really happens: every rate is chosen for visibility.",
+      "contract.limit.2": "It shows no pH, voltage or energy; the gradient is only a difference in counts.",
+      "contract.limit.3": "A simulated result is not evidence that the account is true.",
+      "contract.limit.4": "Counts stand in for concentration: the interior is taken as 8 times smaller than the stroma, an assumed ratio.",
+      "contract.limit.5": "Back-pressure is two assumed brakes with assumed sizes, not measured control. Cyclic electron flow is absent. The stroma's buffering is one pool with one rate."
+    },
+    "ru": {
+      "title": "Световые реакции",
+      "q1.label": "Что копится",
+      "q1.hook": "Что копится внутри?",
+      "q1.hookBody": "Свет падает на лист. Внутри каждого тилакоида за секунды что-то накапливается. Решите, что это и откуда оно берётся.",
+      "q2.label": "Вращающийся фермент",
+      "q2.hook": "Что вращает фермент?",
+      "q2.hookBody": "Один фермент в этой мембране вращается, как ротор, и ничто его явно не толкает. Решите, что им движет.",
+      "n1.title": "Тонкая мембрана",
+      "n1.body": "Фотосинтез начинается в мембране тилакоида. Она отделяет внутреннюю полость от стромы, жидкости вокруг.",
+      "n2.title": "Она замкнута",
+      "n2.body": "Если увидеть её целиком, мембрана образует закрытый мешок. Что осталось внутри, там и остаётся, пока что-то не пропустит.",
+      "n3.title": "Фотосистема II",
+      "n3.body": "Фотосистема II встроена в мембрану. Энергия света, переданная в её центр, отрывает электрон от пары хлорофиллов.",
+      "n4.title": "Потерю возмещает вода",
+      "n4.body": "Приходит фотон, и электрон уходит. Фотосистема II возмещает его, расщепляя воду.",
+      "n4b.title": "Протоны остаются внутри",
+      "n4b.body": "При расщеплении воды кислород уходит, а протоны остаются с внутренней стороны мембраны.",
+      "ms.title": "Что куда обращено",
+      "ms.body": "Замкните мешок снова. Вода расщепляется на его внутренней стороне. Головка фермента висит снаружи, в строме, где расходуется его АТФ.",
+      "m6o.title": "А кислород?",
+      "m6o.body": "Откройте течь ещё раз, свет горит. Сначала решите: что станет со скоростью выделения кислорода?",
+      "m6o.choice.falls": "Упадёт вместе с АТФ.",
+      "m6o.choice.same": "Не изменится.",
+      "m6o.choice.rises": "Вырастет.",
+      "m9.title": "Соберите цепь",
+      "m9.body": "Карточки убраны. Расставьте стадии в работающем порядке: ничто не идёт раньше того, что ему нужно.",
+      "m9.hint": "Начните со света. Для каждой стадии спросите: что она потребляет и какая стадия это даёт?",
+      "proc.split": "вода расщепляется",
+      "proc.carry": "электроны идут по цепи",
+      "proc.pump": "протоны перекачиваются внутрь",
+      "proc.synthesise": "протоны идут через фермент",
+      "proc.release": "выделяется АТФ",
+      "m10.title": "Теперь митохондрия",
+      "m10.body": "Источник говорит, что там протоны выкачиваются из матрикса. Какое пространство заполняется и куда обращена головка фермента?",
+      "m10.hint": "Найдите насос в этом уроке: с какой стороны он берёт протоны? Назовите её матриксом и проследите за протонами.",
+      "m10.choice.matrix.matrix": "Заполняется матрикс; головка в матрикс.",
+      "m10.choice.matrix.ims": "Заполняется матрикс; головка от него.",
+      "m10.choice.ims.ims": "Заполняется пространство снаружи; головка обращена туда же.",
+      "m10.choice.ims.matrix": "Заполняется пространство снаружи; головка в матрикс.",
+      "m11.title": "Хватит ли этого?",
+      "m11.body": "Цикл Кальвина расходует девять АТФ на каждые шесть НАДФН. Посчитайте, сколько даёт эта цепь на один НАДФН.",
+      "m11.hint": "Умножьте число протонов на один НАДФН на выход АТФ на протон: три АТФ за полный оборот кольца.",
+      "m11.step.need": "АТФ, нужных циклу Кальвина на один НАДФН (источник: девять на шесть)",
+      "m11.step.e_per_nadph": "электронов забирает один НАДФН (модель)",
+      "m11.step.h_per_e": "протонов внутрь на один электрон: один из воды и доля насоса (допущение)",
+      "m11.step.h_per_nadph": "протонов внутрь на один НАДФН",
+      "m11.step.supply": "АТФ из этих протонов по счёту кольца (три за полный оборот)",
+      "m11.step.supply_measured": "то же по измеренному числу протонов на АТФ (спорно; статьи названы, не прочитаны)",
+      "m11.step.short": "АТФ не хватает на один НАДФН, по счёту кольца",
+      "n5.title": "Цепь переносчиков",
+      "n5.body": "Освобождённый электрон не остаётся на месте. Он уходит в цепь переносчиков в той же мембране, по пути к фотосистеме I.",
+      "o.electron.label": "Проследить один электрон",
+      "o.count.label": "Сосчитать протоны",
+      "n6a.title": "Путь одного электрона",
+      "n6a.body": "Электрон шагает от переносчика к переносчику к фотосистеме I. Там второй фотон поднимает его снова, и его забирает НАДФ.",
+      "n6b.title": "Сосчитайте обе стороны",
+      "n6b.body": "Следите за двумя счётчиками, пока идут электроны. Каждый протон, пришедший внутрь, ушёл из стромы, а её буферы пополняют запас. Их переносит цепь.",
+      "n7.title": "Цепь качает",
+      "n7.body": "Пока электрон движется, переносчики перекачивают новые протоны из стромы во внутреннюю полость.",
+      "n8.title": "Толпа внутри",
+      "n8.body": "Теперь полость наполняют протонами два источника: расщеплённая вода и качающая цепь. Оба работают, пока есть свет.",
+      "n9.title": "Теперь выключим",
+      "n9.body": "Свет сейчас погаснет. Сначала решите: что станет с числом протонов внутри?",
+      "n9.choice.keeps": "Продолжит расти",
+      "n9.choice.stops": "Через секунды перестанет расти",
+      "m1.title": "Ротор в мембране",
+      "m1.body": "Среди белков этой мембраны сидит фермент, синтаза, и часть её вращается. Источник называет её тем же вращающимся ферментом, что работает в митохондриях.",
+      "m1.caption": "Ферменты родственны, но не одинаковы: размер кольца у разных организмов разный.",
+      "m2.title": "Разрежем его",
+      "m2.body": "На поперечном разрезе у фермента видно кольцо из 14 единиц в мембране и ещё одну субъединицу, прижатую к нему сбоку.",
+      "m3.title": "Толпу удерживают",
+      "m3.body": "Свет наполнил полость протонами. Мембрана удерживает их там: градиент не устоял бы, если бы они проходили свободно.",
+      "m8.title": "Свет гаснет",
+      "m8.body": "Фермент работает, а свет сейчас погаснет. Сначала решите: что станет с числом протонов внутри?",
+      "m8.choice.keeps": "Продолжит расти",
+      "m8.choice.stays": "Останется высоким",
+      "m8.choice.falls": "Упадёт обратно",
+      "body.psii.note": "Структура взята у цианобактерии (PDB 3WU2) и заменяет растительный комплекс.",
+      "body.psi.note": "Структура из гороха (PDB 5L8R). Её второй фотон и передача электрона на НАДФ здесь не разыгрываются.",
+      "m4.title": "Толпа его вращает",
+      "m4.body": "Протоны текут обратно через фермент, с тесной стороны на свободную. Их проход поворачивает кольцо, и образуется АТФ.",
+      "m5.title": "Четырнадцать на три",
+      "m5.body": "В кольце 14 мест, а в головке 3 каталитических центра. При таком счёте один полный оборот даёт 3 АТФ.",
+      "m6.title": "Откроем течь",
+      "m6.body": "Пусть мембрана пропускает протоны повсюду. Свет по-прежнему есть. Решите: что станет с выработкой АТФ?",
+      "m6.choice.same": "Останется прежней",
+      "m6.choice.falls": "Упадёт, хотя свет есть",
+      "m7.title": "Тот же приём",
+      "m7.body": "Хлоропласты и митохондрии запасают энергию как протонный градиент на мембране, а потом тратят её через один фермент.",
+      "q2.initial": "Этот вопрос начинается на свету, после 12 секунд работы фотосистемы II и цепи переносчиков: внутри уже тесно.",
+      "name.stroma": "строма",
+      "name.interior": "полость",
+      "name.membrane": "мембрана тилакоида",
+      "name.psii": "фотосистема II",
+      "name.chain": "цепь переносчиков",
+      "name.psi": "фотосистема I",
+      "name.synthase": "АТФ-синтаза",
+      "name.proton": "протоны",
+      "name.electron": "электроны",
+      "name.photon": "фотоны",
+      "name.atp": "АТФ",
+      "obs.inside": "протонов внутри",
+      "obs.stroma_side": "протонов в строме",
+      "obs.gradient": "теснота: внутри минус строма",
+      "obs.atp_made": "образовано АТФ",
+      "obs.oxygen_out": "выделено кислорода",
+      "obs.atp_now": "АТФ в строме",
+      "obs.density_in": "теснота внутри",
+      "obs.density_out": "теснота в строме",
+      "obs.crowding": "во сколько раз теснее внутри",
+      "unit.count": "штук",
+      "unit.count per stroma volume": "штук на объём стромы",
+      "unit.1": "",
+      "unit.1/s": "в секунду",
+      "unit.e": "элементарных зарядов",
+      "unit.photon": "фотонов",
+      "unit.ATP per NADPH": "АТФ на один НАДФН",
+      "unit.electrons per NADPH": "электронов на один НАДФН",
+      "unit.protons per electron": "протонов на электрон",
+      "unit.protons per NADPH": "протонов на один НАДФН",
+      "proc.unbind": "буферы стромы отдают протоны",
+      "proc.bind": "буферы стромы забирают протоны",
+      "proc.reduce": "НАДФ принимает электроны",
+      "proc.use_atp": "цикл Кальвина расходует АТФ",
+      "proc.use_nadph": "цикл Кальвина расходует НАДФН",
+      "name.outside": "свет и сырьё",
+      "name.water": "вода",
+      "name.o2": "кислород",
+      "name.ring_step": "шаг кольца",
+      "name.adp": "АДФ",
+      "name.nadp": "НАДФ",
+      "name.nadph": "НАДФН",
+      "name.sugar_h": "водород в составе сахара",
+      "name.bound": "протон, удержанный буферами стромы",
+      "param.vol_ratio": "отношение объёмов, строма к полости",
+      "param.light": "свет",
+      "param.k_split": "скорость расщепления воды",
+      "param.k_chain": "скорость переносчиков",
+      "param.pump_ratio": "протонов перекачано на электрон",
+      "param.k_synth": "скорость синтазы",
+      "param.e_cap": "сколько электронов удерживает фотосистема II",
+      "param.crowd_cap": "теснота, при которой цепь встаёт",
+      "param.k_buf": "скорость буфера",
+      "param.stroma_set": "заданный уровень стромы",
+      "param.k_release": "скорость выхода АТФ",
+      "param.k_use": "скорость расхода в цикле Кальвина",
+      "param.vol_ratio.note": "во сколько раз строма больше полости тилакоида; источник объёмов не даёт, настоящее отношение не проверялось. Число частиц заменяет концентрацию: теснота равна числу, делённому на объём",
+      "param.light.note": "один: полный свет, ноль: темнота",
+      "param.k_split.note": "подобрано так, чтобы накопление было видно за секунды",
+      "param.pump_ratio.note": "протонов перекачано на один прошедший электрон; источник числа не даёт",
+      "param.k_synth.note": "протонов через синтазу в секунду на единицу избыточной тесноты внутри",
+      "param.e_cap.note": "сколько освобождённых электронов фотосистема II удерживает в ожидании цепи; расщепление замедляется, когда они копятся. Источник числа не даёт",
+      "param.crowd_cap.note": "теснота внутри, при которой цепь встаёт: перенос и перекачка замедляются по мере заполнения полости. Источник числа не даёт; настоящая регуляция не проверялась",
+      "param.k_buf.note": "как быстро буферы стромы отдают или забирают протоны",
+      "param.stroma_set.note": "число протонов, к которому возвращается забуференная строма",
+      "param.k_release.note": "как скоро полный оборот кольца проявляется как АТФ",
+      "param.k_use.note": "как быстро цикл Кальвина расходует АТФ и НАДФН; источник скорости не даёт",
+      "ent.psi.hides": "фотосистема I стоит в мембране как структура; её второй фотон и передача электрона на НАДФ названы в источнике и в этом уроке не разыгрываются",
+      "claim.c.membrane": "фотосинтез начинается в мембране тилакоида",
+      "claim.c.pull": "энергия света отрывает электрон от хлорофилла",
+      "claim.c.replace": "потерянный электрон возмещается расщеплением воды",
+      "claim.c.split": "фотосистема II расщепляет воду, выделяет кислород и оставляет протоны внутри",
+      "claim.c.left-inside": "протоны остаются внутри тилакоида",
+      "claim.c.travel": "электрон идёт по цепи переносчиков к фотосистеме I",
+      "claim.c.pump": "пока электрон движется, переносчики перекачивают протоны внутрь",
+      "claim.c.psi": "фотосистема I снова поднимает электрон, и НАДФ становится НАДФН",
+      "claim.c.stroma": "строма: жидкость вокруг тилакоидов",
+      "claim.c.calvin": "цикл Кальвина использует АТФ и НАДФН световых реакций",
+      "claim.c.same-enzyme": "АТФ-синтаза: вращающийся фермент, который есть и в хлоропластах",
+      "claim.c.gradient": "хлоропласты и митохондрии используют градиент протонов на мембране",
+      "claim.c.sealed": "тилакоид замкнут, поэтому оставшееся внутри остаётся внутри",
+      "claim.c.sealed.note": "Источник подразумевает замкнутость (оставшееся внутри остаётся внутри), но прямо о ней не говорит. Запись ниже получена только как библиографическая (название, журнал, год); сама статья для урока не читалась.",
+      "claim.c.acid": "на свету полость заполняется протонами из двух источников",
+      "claim.c.light-needed": "без света не работает ни один источник, и число перестаёт расти",
+      "claim.c.held": "мембрана удерживает протоны, иначе градиент не устоял бы",
+      "claim.c.synthase-here": "АТФ-синтаза сидит в мембране тилакоида",
+      "claim.c.return": "и в хлоропласте протоны возвращаются через АТФ-синтазу, и образуется АТФ",
+      "claim.c.counts": "пока идут электроны, число внутри растёт, а строма отдаёт протоны",
+      "claim.c.counts.note": "То, что показывают два счётчика модели при работе цепи; это путь к утверждению о перекачке через наблюдение, а не его повтор.",
+      "claim.c.store-drains": "когда свет погас, фермент продолжает пропускать протоны, и число внутри падает",
+      "claim.c.ring14": "мембранное кольцо фермента хлоропласта состоит из четырнадцати субъединиц, сбоку к нему прижата субъединица a",
+      "claim.c.three-sites": "в головке фермента три бета-субъединицы",
+      "claim.c.b6f": "цепь переносчиков нарисована одним участником, цитохромным комплексом b6f",
+      "claim.c.mito-pump": "в митохондриях протоны выкачиваются из матрикса",
+      "claim.c.budget": "три оборота цикла Кальвина расходуют девять АТФ и шесть НАДФН",
+      "claim.c.mirror": "митохондрия работает по тому же механизму, только пространства названы наоборот",
+      "claim.c.mirror.note": "Источник называет направление перекачки и общий фермент; какое пространство заполняется и куда обращена головка, выведено из механизма этого урока.",
+      "claim.c.shortfall": "прямой поток электронов даёт на один НАДФН меньше АТФ, чем расходует цикл Кальвина",
+      "claim.c.shortfall.note": "Посчитано по соотношениям самой модели, из которых доля насоса и число протонов на АТФ допущены или спорны. Циклического потока электронов нет ни в источнике, ни в модели.",
+      "claim.c.chain-order": "каждая стадия цепи работает на том, что даёт предыдущая",
+      "claim.c.sides": "вода расщепляется на внутренней стороне; АТФ выходит со стороны стромы, где его расходует цикл Кальвина",
+      "claim.c.sides.note": "Источник помещает оставшиеся протоны внутрь, а цикл Кальвина в строму. То, что головка фермента висит в строме, взято из имеющейся у нас структуры, а не из источника.",
+      "claim.c.buffer": "строма велика и забуферена, поэтому число протонов в ней возвращается к заданному уровню",
+      "claim.c.buffer.note": "Буферы существуют на деле; здесь это один запас удержанных протонов с одной скоростью, чтобы градиент мог прийти к равновесию. Измеренных значений не бралось.",
+      "claim.c.backpressure": "поток электронов замедляется, когда в полости тесно или освобождённые электроны копятся",
+      "claim.c.backpressure.note": "Рецензент назвал это фотосинтетическим контролем и нехваткой акцепторов; источников для урока не бралось, поэтому оба тормоза и их сила допущены.",
+      "claim.c.uncoupler": "течь, пропускающая протоны повсюду",
+      "claim.c.uncoupler.note": "Вещества, пропускающие протоны через мембрану (разобщители), существуют; источников не бралось, и в тексте их нет. Допущена здесь сама течь и её величина.",
+      "claim.c.rates": "все скорости и начальные числа подобраны так, чтобы изменения были видны за секунды",
+      "claim.c.sink": "цикл Кальвина сведён к стоку, расходующему АТФ и НАДФН",
+      "claim.c.nadp-proton": "НАДФ берёт из стромы один протон вместе с двумя электронами; водород уходит в сахар",
+      "claim.c.nadp-proton.note": "То, что НАДФ при восстановлении берёт протон из стромы, настоящая химия, а не придуманный учёт; запись об этом для урока не получена, а источник говорит лишь, что НАДФ становится НАДФН. Упрощён здесь счёт: один протон на НАДФН и ничего больше.",
+      "claim.c.ratio": "один оборот кольца пропускает четырнадцать протонов и даёт три АТФ",
+      "claim.c.ratio.disputed": "Структура и измерения расходятся в числе протонов на АТФ. Модель берёт структурное число и помечает его как допущение.",
+      "claim.c.ratio.basis.0": "структура: четырнадцать субъединиц кольца на три каталитических центра",
+      "claim.c.ratio.basis.1": "термодинамические измерения, о которых сообщает литература",
+      "claim.c.ratio.basis.1.note": "Турина и др., EMBO Journal, 2003; Петерсен и др., PNAS, 2012. Названия и годы получены из Crossref 15.11.2026; сами статьи здесь не читались, поэтому число около 4 приведено так, как его назвал рецензент.",
+      "contract.represents": "Световые реакции на участке мембраны тилакоида: откуда берутся протоны, где они копятся и как уходят.",
+      "contract.behaviour": "Частицы считаются поштучно, события происходят целыми числами. Одно и то же начальное число даёт один и тот же прогон. Модель наглядная, не подогнана к измерениям.",
+      "contract.validation": "Нет. Модель не сверялась с измеренными скоростями или концентрациями.",
+      "contract.limit.1": "Она не говорит, как быстро всё идёт на самом деле: все скорости выбраны для наглядности.",
+      "contract.limit.2": "В ней нет pH, напряжения и энергии; градиент здесь только разность чисел.",
+      "contract.limit.3": "Результат симуляции не доказывает, что объяснение верно.",
+      "contract.limit.4": "Числа заменяют концентрацию: полость принята в 8 раз меньше стромы, это допущение.",
+      "contract.limit.5": "Обратное давление задано двумя допущенными тормозами с допущенной силой, а не измеренной регуляцией. Циклического потока электронов нет. Буфер стромы задан одним запасом с одной скоростью."
+    }
+  }
+}

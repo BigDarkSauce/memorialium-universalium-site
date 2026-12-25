@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Slice S5 of the rebuild (docs/rebuild/01-PLAN.md 3.12): the expedition. A map over the stages of a
+    chapter's argument, each node a different approach to its stage; a gate where a question rests on the one
+    before; a camp; a closed-book test at the end. Same policy as session.html: nothing inline runs, no eval,
+    no style attributes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Expedition: Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/figure.css">
+  <link rel="stylesheet" href="./css/session.css">
+  <link rel="stylesheet" href="./css/run.css">
+</head>
+<body class="shell sitting expedition">
+  <header class="top" data-region="top">
+    <h1 class="top__title" data-word="title">Expedition</h1>
+    <nav class="expedition__chapters" data-chapters aria-label="Chapter"></nav>
+    <div class="top__tools">
+      <span class="sitting__clock" data-demo-clock hidden></span>
+      <a class="tool" href="./session.html" data-word="to.session" data-keep-lang>Practise what is due</a>
+      <a class="tool" href="./s3.html" data-word="to.atlas" data-keep-lang>Atlas</a>
+    </div>
+  </header>
+
+  <main class="expedition__map" data-region="main" data-map data-scroller data-more="none" tabindex="0" aria-label="Map"></main>
+  <button class="expedition__down expedition__down--map" type="button" data-down="map" data-word="more.map">More of the map ↓</button>
+  <section class="expedition__side" data-side data-scroller data-more="none" tabindex="0" aria-label="Card">
+    <section class="sitting__sheet" data-sheet></section>
+  </section>
+  <button class="expedition__down expedition__down--side" type="button" data-down="side" data-word="more.below">More below ↓</button>
+  <p class="sr-only" data-live data-sr aria-live="polite" aria-atomic="true"></p>
+
+  <footer class="strip sitting__strip" data-region="strip">
+    <button class="step" type="button" data-act="leave" data-word="leave" hidden>Leave for the map</button>
+    <div class="actions">
+      <button class="step" type="button" data-act="hint" hidden>Hint</button>
+      <button class="go" type="button" data-primary hidden>Enter</button>
+    </div>
+  </footer>
+
+  <noscript>This page needs JavaScript.</noscript>
+  <script type="module" src="./js/app/run/main.js"></script>
+</body>
+</html>

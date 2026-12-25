@@ -1,0 +1,11 @@
+{
+ "format": "geb-score/1",
+ "title": "J. S. Bach, Musical Offering, BWV 1079: Canon a 2 cancrizans, the first voice (the second is the same line backwards)",
+ "work": "public domain (Bach, 1747)",
+ "file": "bwv1079-canon-cancrizans.mid",
+ "fileSource": "IMSLP file 221462 (IMSLP221462-WIMA.a31f-BWV_1079_3a-part.mid), from the Werner Icking Music Archive, MIDI by Reccmo, 2012",
+ "fileLicence": "not confirmed: the IMSLP file page was behind a bot check on 2026-12-24; only the notes of the public-domain work are used",
+ "checks": "tests/geb-crab-midi.test.mjs: the second voice is the first backwards; the opening matches the king's theme of Wikipedia's score",
+ "start": 48,
+ "line": "c'2 ees | g aes | b, r4 g'2 fis f e ees d4 des c | b g c f | ees2 d | c ees | g8 f g c g ees d ees | f g a b c ees, f g | aes d, ees f g f ees d | ees f g aes bes aes g f | g aes bes c des bes aes g | a b c d ees c b a | b c d ees f d g, d' | c d ees f ees d c b | c4 g ees c"
+}

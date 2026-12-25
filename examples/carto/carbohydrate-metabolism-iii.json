@@ -1,0 +1,684 @@
+{
+  "format": "mu-carto/1",
+  "id": "carbohydrate-metabolism-iii",
+  "title": "Carbohydrate Metabolism III",
+  "source": {
+    "name": "Carbohydrate Metabolism III.pdf",
+    "kind": "pdf",
+    "count": 54,
+    "unit": "slide",
+    "author": "Mohammed Hankir, Assistant Professor in Biochemistry, Trinity College Dublin",
+    "coreText": "Biochemistry, 10th edition (2023), Berg, Tymoczko, Gatto Jr and Stryer, Freeman/McMillan Press",
+    "note": "Read from the deck slide by slide. Where a line is the author's reading rather than the deck's own words, the sub-node says so."
+  },
+  "questions": [
+    {
+      "id": "q-cycle",
+      "title": "The citric acid cycle",
+      "question": "How does the citric acid cycle turn acetyl-CoA into CO2, NADH and ATP?",
+      "glyph": "cycle",
+      "tone": "c",
+      "locs": "slides 12–40",
+      "categories": [
+        {
+          "id": "where",
+          "title": "Where it happens",
+          "glyph": "mitochondrion",
+          "tone": "b",
+          "summary": "The cycle is the oxidation of the pyruvate that glycolysis made, and it runs in the mitochondrial matrix.",
+          "subnodes": [
+            { "id": "where-1", "title": "The entry", "kind": "function", "note": "Oxidation of pyruvate generated from glycolysis." },
+            { "id": "where-2", "title": "The matrix", "kind": "structure", "note": "The cycle runs in the mitochondrial matrix; the inner membrane holds the respiratory complexes." },
+            { "id": "where-3", "title": "The way in", "kind": "mechanism", "note": "Pyruvate crosses the outer membrane through VDAC and enters the matrix through the pyruvate carrier (MPC)." },
+            { "id": "where-4", "title": "Multilayered control", "kind": "effect", "note": "Three layers of control: the transport in, the irreversible steps, and the products that feed back." },
+            { "id": "where-5", "title": "Why the matrix?", "kind": "question", "note": "Ask what would change if the cycle ran in the cytosol." }
+          ],
+          "links": [
+            { "from": "where-3", "to": "where-2", "label": "arrives in", "kind": "mechanism" },
+            { "from": "where-2", "to": "where-1", "label": "so that", "kind": "function" },
+            { "from": "where-1", "to": "where-4", "label": "and", "kind": "effect" },
+            { "from": "where-2", "to": "where-5", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "eight",
+          "title": "The eight reactions",
+          "glyph": "pathway",
+          "tone": "c",
+          "summary": "Eight reactions by eight different enzymes: two decarboxylations, four oxidations and one ATP made on the spot.",
+          "subnodes": [
+            { "id": "eight-1", "title": "1 Citrate synthase", "kind": "mechanism", "note": "Oxaloacetate and acetyl-CoA condense to citrate." },
+            { "id": "eight-2", "title": "2 Aconitase", "kind": "mechanism", "note": "Citrate is dehydrated to aconitate and rehydrated to isocitrate." },
+            { "id": "eight-3", "title": "3 Isocitrate dehydrogenase", "kind": "mechanism", "note": "Isocitrate is oxidised and decarboxylated to α-ketoglutarate; NADH and CO2." },
+            { "id": "eight-4", "title": "4 α-Ketoglutarate dehydrogenase", "kind": "mechanism", "note": "α-Ketoglutarate becomes succinyl-CoA; a second NADH and a second CO2." },
+            { "id": "eight-5", "title": "5 Succinyl-CoA synthetase", "kind": "mechanism", "note": "Succinyl-CoA becomes succinate and ATP or GTP is made." },
+            { "id": "eight-6", "title": "6 Succinate dehydrogenase", "kind": "mechanism", "note": "Succinate becomes fumarate; the two hydrogen atoms go to FAD." },
+            { "id": "eight-7", "title": "7 Fumarase", "kind": "mechanism", "note": "Water is added across the double bond: fumarate becomes malate." },
+            { "id": "eight-8", "title": "8 Malate dehydrogenase", "kind": "mechanism", "note": "Malate is oxidised to oxaloacetate and NADH is made." },
+            { "id": "eight-9", "title": "What one turn yields", "kind": "function", "note": "3 NADH, 1 FADH2, 1 ATP/GTP and 2 CO2 from one acetyl-CoA." },
+            { "id": "eight-10", "title": "Which steps are irreversible?", "kind": "question", "note": "The three decarboxylating steps cannot be run backwards." }
+          ],
+          "links": [
+            { "from": "eight-1", "to": "eight-2", "label": "then", "kind": "mechanism" },
+            { "from": "eight-2", "to": "eight-3", "label": "then", "kind": "mechanism" },
+            { "from": "eight-3", "to": "eight-4", "label": "then", "kind": "mechanism" },
+            { "from": "eight-4", "to": "eight-5", "label": "then", "kind": "mechanism" },
+            { "from": "eight-5", "to": "eight-6", "label": "then", "kind": "mechanism" },
+            { "from": "eight-6", "to": "eight-7", "label": "then", "kind": "mechanism" },
+            { "from": "eight-7", "to": "eight-8", "label": "then", "kind": "mechanism" },
+            { "from": "eight-8", "to": "eight-9", "label": "yields", "kind": "function" },
+            { "from": "eight-9", "to": "eight-10", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "branch",
+          "title": "The branch to itaconate",
+          "glyph": "molecule",
+          "tone": "d",
+          "summary": "Aconitate can be cut to itaconate: the carbon that leaves this way does not come back.",
+          "subnodes": [
+            { "id": "branch-1", "title": "Aconitate decarboxylase", "kind": "mechanism", "note": "Aconitate is decarboxylated: itaconate and carbon dioxide leave." },
+            { "id": "branch-2", "title": "A one-way exit", "kind": "effect", "note": "Carbon that leaves as itaconate never returns to the cycle." },
+            { "id": "branch-3", "title": "A signal, not just a leak", "kind": "function", "note": "The author's reading: a branch that leaves the cycle can also tell the cell something." },
+            { "id": "branch-4", "title": "What is itaconate for?", "kind": "question", "note": "Follow it outwards: exogenous itaconate fuels brown fat thermogenesis in mice." }
+          ],
+          "links": [
+            { "from": "branch-1", "to": "branch-2", "label": "and", "kind": "effect" },
+            { "from": "branch-2", "to": "branch-3", "label": "so", "kind": "function" },
+            { "from": "branch-3", "to": "branch-4", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "purpose",
+          "title": "What the cycle is for",
+          "glyph": "energy",
+          "tone": "a",
+          "summary": "It is the last common road of glucose, fat and amino acids, and it hands electrons to the respiratory chain.",
+          "subnodes": [
+            { "id": "purpose-1", "title": "Electrons for the chain", "kind": "function", "note": "The NADH and the FADH2 carry electrons to the electron transport chain." },
+            { "id": "purpose-2", "title": "ATP on the spot", "kind": "effect", "note": "One ATP or GTP per turn is made by substrate-level phosphorylation." },
+            { "id": "purpose-3", "title": "A hub, not a sink", "kind": "function", "note": "The cycle interacts with glucose, amino acid and fatty acid metabolism." },
+            { "id": "purpose-4", "title": "Why not stop at glycolysis?", "kind": "question", "note": "Ask what glycolysis alone can and cannot do." }
+          ],
+          "links": [
+            { "from": "purpose-1", "to": "purpose-3", "label": "and", "kind": "function" },
+            { "from": "purpose-3", "to": "purpose-2", "label": "plus", "kind": "effect" },
+            { "from": "purpose-3", "to": "purpose-4", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "control",
+          "title": "Points of control",
+          "glyph": "switch",
+          "tone": "e",
+          "summary": "Three of the eight steps are highly regulated: the pyruvate dehydrogenase complex, isocitrate dehydrogenase and α-ketoglutarate dehydrogenase.",
+          "subnodes": [
+            { "id": "control-1", "title": "The three regulated steps", "kind": "mechanism", "note": "Pyruvate dehydrogenase complex; isocitrate dehydrogenase; α-ketoglutarate dehydrogenase." },
+            { "id": "control-2", "title": "Why these three", "kind": "function", "note": "They are the irreversible steps, so they are where the cell can slow the whole cycle." },
+            { "id": "control-3", "title": "What backs them up", "kind": "effect", "note": "Acetyl-CoA and NADH pile up when the cycle is already running fast." },
+            { "id": "control-4", "title": "What happens when NAD+ runs out?", "kind": "question", "note": "The steps that need NAD+ slow down, and the cycle backs up at succinyl-CoA." }
+          ],
+          "links": [
+            { "from": "control-1", "to": "control-2", "label": "because", "kind": "function" },
+            { "from": "control-2", "to": "control-3", "label": "so", "kind": "effect" },
+            { "from": "control-3", "to": "control-4", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-pdh",
+      "title": "Pyruvate dehydrogenase",
+      "question": "How does the pyruvate dehydrogenase complex turn pyruvate into acetyl-CoA?",
+      "glyph": "enzyme",
+      "tone": "e",
+      "locs": "slides 5–10",
+      "categories": [
+        {
+          "id": "three-enzymes",
+          "title": "The three enzymes",
+          "glyph": "structure",
+          "tone": "b",
+          "summary": "A 6 MDa assembly of three enzymes, with a swinging lipoamide arm as the bus between them.",
+          "subnodes": [
+            { "id": "three-1", "title": "E1 pyruvate dehydrogenase", "kind": "structure", "note": "A heterotetramer of two α and two β chains, 45 copies in the complex." },
+            { "id": "three-2", "title": "E2 dihydrolipoyl transacetylase", "kind": "structure", "note": "A heterotrimer whose three domains each hold a copy, 20 copies in the complex." },
+            { "id": "three-3", "title": "E3 dihydrolipoyl dehydrogenase", "kind": "structure", "note": "A homodimer, 10 copies, kept together by the E3 binding protein (E3BP)." },
+            { "id": "three-4", "title": "A giant enzyme", "kind": "effect", "note": "Most enzymes are small; this one is a machine with a moving arm." },
+            { "id": "three-5", "title": "Why so large?", "kind": "question", "note": "Ask what each part would have to do on its own." }
+          ],
+          "links": [
+            { "from": "three-1", "to": "three-2", "label": "then", "kind": "mechanism" },
+            { "from": "three-2", "to": "three-3", "label": "then", "kind": "mechanism" },
+            { "from": "three-3", "to": "three-4", "label": "so that", "kind": "effect" },
+            { "from": "three-3", "to": "three-5", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "prosthetic",
+          "title": "The prosthetic groups",
+          "glyph": "molecule",
+          "tone": "c",
+          "summary": "Three groups do the chemistry: thiamine pyrophosphate, lipoamide and FAD.",
+          "subnodes": [
+            { "id": "pros-1", "title": "E1: thiamine pyrophosphate", "kind": "structure", "note": "TPP, also known as vitamin B1, carries the two-carbon unit." },
+            { "id": "pros-2", "title": "E2: lipoamide", "kind": "structure", "note": "The swinging arm: it takes the acetyl group from E1 and hands it to CoA." },
+            { "id": "pros-3", "title": "E3: FAD", "kind": "structure", "note": "FAD takes the two hydrogen atoms; NAD+ takes them from FADH2." },
+            { "id": "pros-4", "title": "The three jobs", "kind": "mechanism", "note": "Decarboxylation of pyruvate; transfer of the acetyl group to CoA; regeneration of oxidised lipoamide." },
+            { "id": "pros-5", "title": "What happens without the vitamins?", "kind": "question", "note": "Ask what a missing vitamin B1 does to this step." }
+          ],
+          "links": [
+            { "from": "pros-1", "to": "pros-4", "label": "does", "kind": "mechanism" },
+            { "from": "pros-2", "to": "pros-4", "label": "does", "kind": "mechanism" },
+            { "from": "pros-3", "to": "pros-4", "label": "does", "kind": "mechanism" },
+            { "from": "pros-4", "to": "pros-5", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "six-steps",
+          "title": "The six steps",
+          "glyph": "pathway",
+          "tone": "c",
+          "summary": "The deck's own six pictures: decarboxylation, the arm swings in, the acetyl unit moves on, and the electrons come back as NADH.",
+          "subnodes": [
+            { "id": "six-1", "title": "1 Decarboxylation", "kind": "mechanism", "note": "Pyruvate loses its carbon dioxide and hydroxyethyl-TPP is formed." },
+            { "id": "six-2", "title": "2 The arm swings in", "kind": "mechanism", "note": "The lipoamide arm swings into E1 to pick up the two-carbon unit." },
+            { "id": "six-3", "title": "3 Acetyl-lipoamide", "kind": "mechanism", "note": "The acetyl-lipoamide complex is formed and swings over to E2." },
+            { "id": "six-4", "title": "4 Acetyl-CoA released", "kind": "mechanism", "note": "Acetyl-CoA is formed in E2 and released; the arm swings over to E3." },
+            { "id": "six-5", "title": "5 FADH2 made", "kind": "mechanism", "note": "FADH2 is generated and the oxidised lipoamide arm retracts from E3." },
+            { "id": "six-6", "title": "6 NADH made", "kind": "mechanism", "note": "NAD+ is reduced by FADH2, producing free NADH and restoring FAD in E3." },
+            { "id": "six-7", "title": "One in, one out", "kind": "function", "note": "One pyruvate gives one acetyl-CoA, one NADH and one CO2." },
+            { "id": "six-8", "title": "Where does the arm go next?", "kind": "question", "note": "It retracts to E1, ready for the next pyruvate." }
+          ],
+          "links": [
+            { "from": "six-1", "to": "six-2", "label": "then", "kind": "mechanism" },
+            { "from": "six-2", "to": "six-3", "label": "then", "kind": "mechanism" },
+            { "from": "six-3", "to": "six-4", "label": "then", "kind": "mechanism" },
+            { "from": "six-4", "to": "six-5", "label": "then", "kind": "mechanism" },
+            { "from": "six-5", "to": "six-6", "label": "then", "kind": "mechanism" },
+            { "from": "six-6", "to": "six-7", "label": "yields", "kind": "function" },
+            { "from": "six-7", "to": "six-8", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "net",
+          "title": "The net result",
+          "glyph": "energy",
+          "tone": "a",
+          "summary": "Eight electrons leave the pyruvate: two go out as carbon dioxide, six go to NAD+.",
+          "subnodes": [
+            { "id": "net-1", "title": "Two carbons out", "kind": "effect", "note": "Carbon dioxide plus two electrons, and one more CO2 at the acetyl-CoA step." },
+            { "id": "net-2", "title": "Three NADH", "kind": "function", "note": "The reduced cofactors carry the electrons into the matrix for the chain." },
+            { "id": "net-3", "title": "A thioester, not an ester", "kind": "structure", "note": "The author's reading: the high transfer potential of the CoA thioester is what makes the later oxidation pay." },
+            { "id": "net-4", "title": "Why TPP at all?", "kind": "question", "note": "Ask what plain chemistry would do with pyruvate." }
+          ],
+          "links": [
+            { "from": "net-1", "to": "net-2", "label": "and", "kind": "function" },
+            { "from": "net-2", "to": "net-3", "label": "held by", "kind": "structure" },
+            { "from": "net-3", "to": "net-4", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-regulation",
+      "title": "How PDH is regulated",
+      "question": "What switches pyruvate dehydrogenase on and off?",
+      "glyph": "switch",
+      "tone": "d",
+      "locs": "slides 11–14",
+      "categories": [
+        {
+          "id": "phosphate",
+          "title": "The phosphate switch",
+          "glyph": "switch",
+          "tone": "d",
+          "summary": "A kinase puts a phosphate on the enzyme and switches it off; a phosphatase takes it off and switches it on.",
+          "subnodes": [
+            { "id": "phos-1", "title": "PDH kinase", "kind": "mechanism", "note": "Adds the phosphate; the enzyme becomes INACTIVE." },
+            { "id": "phos-2", "title": "PDH phosphatase", "kind": "mechanism", "note": "Removes the phosphate; the enzyme becomes ACTIVE." },
+            { "id": "phos-3", "title": "Two enzymes, one throttle", "kind": "function", "note": "The phosphate is the switch the cell can pull on the gateway to the cycle." },
+            { "id": "phos-4", "title": "What is the point of two?", "kind": "question", "note": "Ask which one the cell moves first." }
+          ],
+          "links": [
+            { "from": "phos-1", "to": "phos-3", "label": "and", "kind": "function" },
+            { "from": "phos-2", "to": "phos-3", "label": "and", "kind": "function" },
+            { "from": "phos-3", "to": "phos-4", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "charge",
+          "title": "The energy charge",
+          "glyph": "energy",
+          "tone": "a",
+          "summary": "A cell full of energy switches the cycle off; a cell short of energy switches it on.",
+          "subnodes": [
+            { "id": "charge-1", "title": "High energy charge", "kind": "effect", "note": "Acetyl-CoA, NADH and ATP activate PDH kinase, so PDH goes inactive." },
+            { "id": "charge-2", "title": "Low energy charge", "kind": "effect", "note": "ADP, pyruvate and Ca2+ activate PDH phosphatase, so PDH goes active." },
+            { "id": "charge-3", "title": "The logic", "kind": "function", "note": "The cell stops making acetyl-CoA when it is already full of energy." },
+            { "id": "charge-4", "title": "Why Ca2+ in muscle?", "kind": "question", "note": "Ask what a contracting muscle is short of." }
+          ],
+          "links": [
+            { "from": "charge-1", "to": "charge-3", "label": "so", "kind": "function" },
+            { "from": "charge-2", "to": "charge-3", "label": "so", "kind": "function" },
+            { "from": "charge-3", "to": "charge-4", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "fed",
+          "title": "The fed state and insulin",
+          "glyph": "signal",
+          "tone": "e",
+          "summary": "In the fed state insulin acts through Akt, keeps PDH active, and the carbon is stored as fat.",
+          "subnodes": [
+            { "id": "fed-1", "title": "Insulin and Akt", "kind": "mechanism", "note": "The fed state is the third panel: Akt and insulin sit on the phosphatase side." },
+            { "id": "fed-2", "title": "PDH stays on", "kind": "effect", "note": "By activating PDH, insulin promotes storage of energy in the form of triglycerides." },
+            { "id": "fed-3", "title": "Body weight", "kind": "effect", "note": "Insulin increases body weight due to its lipogenic effects via activating PDH (Henry et al., 1993, Diabetes)." },
+            { "id": "fed-4", "title": "How can both be true?", "kind": "question", "note": "A high energy charge switches PDH off, yet insulin keeps it on in the fed state: ask which wins and why." }
+          ],
+          "links": [
+            { "from": "fed-1", "to": "fed-2", "label": "so", "kind": "effect" },
+            { "from": "fed-2", "to": "fed-3", "label": "and", "kind": "effect" },
+            { "from": "fed-3", "to": "fed-4", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-citrate-synthase",
+      "title": "Citrate synthase",
+      "question": "Why does citrate synthase close itself around its substrates?",
+      "glyph": "enzyme",
+      "tone": "e",
+      "locs": "slides 24–25",
+      "categories": [
+        {
+          "id": "induced-fit",
+          "title": "Induced fit",
+          "glyph": "structure",
+          "tone": "b",
+          "summary": "The active site closes step by step, and that order is what protects the acetyl-CoA.",
+          "subnodes": [
+            { "id": "fit-1", "title": "His 320 first", "kind": "mechanism", "note": "Oxaloacetate bonds with His 320, promoting a more closed form of the enzyme." },
+            { "id": "fit-2", "title": "Then acetyl-CoA", "kind": "mechanism", "note": "That enables acetyl-CoA to bond with His 274 and Asp 375 in the active site." },
+            { "id": "fit-3", "title": "Then closure", "kind": "mechanism", "note": "When citryl-CoA is formed, the active site fully closes." },
+            { "id": "fit-4", "title": "Then hydrolysis", "kind": "mechanism", "note": "Citryl-CoA is cleaved by hydrolysis, releasing CoA and citrate." },
+            { "id": "fit-5", "title": "What the order buys", "kind": "effect", "note": "This ordered sequence prevents hydrolysis of acetyl-CoA by the enzyme." },
+            { "id": "fit-6", "title": "What if it were reversed?", "kind": "question", "note": "Ask what the enzyme would do if it hydrolysed acetyl-CoA first." }
+          ],
+          "links": [
+            { "from": "fit-1", "to": "fit-2", "label": "then", "kind": "mechanism" },
+            { "from": "fit-2", "to": "fit-3", "label": "then", "kind": "mechanism" },
+            { "from": "fit-3", "to": "fit-4", "label": "then", "kind": "mechanism" },
+            { "from": "fit-4", "to": "fit-5", "label": "and", "kind": "effect" },
+            { "from": "fit-5", "to": "fit-6", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "first-step",
+          "title": "The first step of the cycle",
+          "glyph": "pathway",
+          "tone": "c",
+          "summary": "One molecule of acetyl-CoA and one of oxaloacetate make one of citrate.",
+          "subnodes": [
+            { "id": "first-1", "title": "The condensation", "kind": "mechanism", "note": "Oxaloacetate + acetyl-CoA + H2O → citrate + CoA." },
+            { "id": "first-2", "title": "A six-carbon citrate", "kind": "structure", "note": "Citrate is symmetric and cannot cross the inner membrane: it is a crossroads, not a motorway." },
+            { "id": "first-3", "title": "The reaction runs one way", "kind": "effect", "note": "The condensation is exergonic and irreversible; the cycle cannot run backwards from here." },
+            { "id": "first-4", "title": "Where does citrate go?", "kind": "question", "note": "Ask what the cell does with citrate besides the cycle." }
+          ],
+          "links": [
+            { "from": "first-1", "to": "first-2", "label": "makes", "kind": "structure" },
+            { "from": "first-2", "to": "first-3", "label": "so", "kind": "effect" },
+            { "from": "first-3", "to": "first-4", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-aconitase",
+      "title": "Aconitase and the iron–sulfur cluster",
+      "question": "How does aconitase move an -OH group, and what is the iron–sulfur cluster for?",
+      "glyph": "structure",
+      "tone": "b",
+      "locs": "slides 26–27",
+      "categories": [
+        {
+          "id": "fes",
+          "title": "The Fe-S cluster",
+          "glyph": "structure",
+          "tone": "b",
+          "summary": "An iron–sulfur protein that catalyses the dehydration and rehydration of the substrate.",
+          "subnodes": [
+            { "id": "fes-1", "title": "An iron–sulfur protein", "kind": "structure", "note": "Aconitase carries an Fe-S cluster in its active site." },
+            { "id": "fes-2", "title": "Dehydration and rehydration", "kind": "mechanism", "note": "The cluster catalyses the taking away and putting back of water." },
+            { "id": "fes-3", "title": "Why rearrange at all?", "kind": "function", "note": "The rearrangement of the OH group is required for the subsequent oxidative carboxylation steps of the cycle." },
+            { "id": "fes-4", "title": "Why iron?", "kind": "question", "note": "Ask what the cluster can do that a plain active site cannot." }
+          ],
+          "links": [
+            { "from": "fes-1", "to": "fes-2", "label": "so that", "kind": "mechanism" },
+            { "from": "fes-2", "to": "fes-3", "label": "which", "kind": "function" },
+            { "from": "fes-3", "to": "fes-4", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "aconitate",
+          "title": "Aconitate and itaconate",
+          "glyph": "molecule",
+          "tone": "d",
+          "summary": "Citrate to aconitate to isocitrate; or citrate to aconitate to itaconate, and out.",
+          "subnodes": [
+            { "id": "acon-1", "title": "Citrate to aconitate", "kind": "mechanism", "note": "Aconitase takes the water away: the dehydrate step." },
+            { "id": "acon-2", "title": "Aconitate to isocitrate", "kind": "mechanism", "note": "The water goes back, and the OH group has moved." },
+            { "id": "acon-3", "title": "Aconitate to itaconate", "kind": "effect", "note": "Aconitate decarboxylase cuts the branch; carbon dioxide leaves." },
+            { "id": "acon-4", "title": "Two fates, one intermediate", "kind": "function", "note": "The author's reading: the cycle holds an intermediate that can go two ways." },
+            { "id": "acon-5", "title": "What is itaconate used for?", "kind": "question", "note": "Look outwards: exogenous itaconate fuels brown fat thermogenesis in mice." }
+          ],
+          "links": [
+            { "from": "acon-1", "to": "acon-2", "label": "then", "kind": "mechanism" },
+            { "from": "acon-1", "to": "acon-3", "label": "or", "kind": "effect" },
+            { "from": "acon-3", "to": "acon-4", "label": "so", "kind": "function" },
+            { "from": "acon-4", "to": "acon-5", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-iso",
+      "title": "The two decarboxylating enzymes",
+      "question": "How are isocitrate dehydrogenase and α-ketoglutarate dehydrogenase controlled?",
+      "glyph": "switch",
+      "tone": "d",
+      "locs": "slides 28–35",
+      "categories": [
+        {
+          "id": "idh",
+          "title": "Isocitrate dehydrogenase",
+          "glyph": "enzyme",
+          "tone": "e",
+          "summary": "The first of the four oxidation–reduction reactions of the cycle, in three isoforms.",
+          "subnodes": [
+            { "id": "idh-1", "title": "The first oxidation", "kind": "mechanism", "note": "The first of four oxidation–reduction reactions in the citric acid cycle." },
+            { "id": "idh-2", "title": "IDH1 and IDH2", "kind": "structure", "note": "IDH1 is cytosolic and IDH2 is mitochondrial; both are 80 kDa homodimers and are NADP+ dependent." },
+            { "id": "idh-3", "title": "IDH3", "kind": "structure", "note": "A 160 kDa heterodimeric tetramer or a 320 kDa octamer of α, β and λ subunits, and NAD+ dependent." },
+            { "id": "idh-4", "title": "Three versions", "kind": "effect", "note": "The author's reading: the cell keeps a cytosolic copy, a matrix copy and a third form for the complex." },
+            { "id": "idh-5", "title": "Why three isoforms?", "kind": "question", "note": "Ask which one the cycle in the matrix uses." }
+          ],
+          "links": [
+            { "from": "idh-1", "to": "idh-2", "label": "done by", "kind": "structure" },
+            { "from": "idh-2", "to": "idh-3", "label": "and", "kind": "structure" },
+            { "from": "idh-3", "to": "idh-4", "label": "so", "kind": "effect" },
+            { "from": "idh-3", "to": "idh-5", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "akgdh",
+          "title": "α-Ketoglutarate dehydrogenase",
+          "glyph": "structure",
+          "tone": "b",
+          "summary": "A 1.3 MDa complex with the same E3 as the pyruvate dehydrogenase complex.",
+          "subnodes": [
+            { "id": "akg-1", "title": "The reaction", "kind": "mechanism", "note": "α-ketoglutarate + CoA + NAD+ → succinyl-CoA + CO2 + NADH." },
+            { "id": "akg-2", "title": "E1 with TPP", "kind": "structure", "note": "A heterotetramer of two α and two β chains; the cofactor thiamine pyrophosphate (vitamin B1) binds." },
+            { "id": "akg-3", "title": "E2 makes succinyl-CoA", "kind": "structure", "note": "Dihydrolipoyl succinyltransferase: the place where succinyl-CoA is synthesised." },
+            { "id": "akg-4", "title": "E3, the same as before", "kind": "structure", "note": "Dihydrolipoyl dehydrogenase, a homodimer where FAD+ and NAD+ bind, identical to E3 of pyruvate dehydrogenase." },
+            { "id": "akg-5", "title": "What do the two complexes share?", "kind": "question", "note": "Both decarboxylate an α-ketoacid and then make a high-transfer-potential thioester with CoA." }
+          ],
+          "links": [
+            { "from": "akg-1", "to": "akg-2", "label": "done by", "kind": "structure" },
+            { "from": "akg-2", "to": "akg-3", "label": "then", "kind": "mechanism" },
+            { "from": "akg-3", "to": "akg-4", "label": "then", "kind": "mechanism" },
+            { "from": "akg-4", "to": "akg-5", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-succinyl",
+      "title": "Succinyl-CoA synthetase",
+      "question": "How does the cycle make its ATP without oxygen?",
+      "glyph": "energy",
+      "tone": "a",
+      "locs": "slides 36–41",
+      "categories": [
+        {
+          "id": "substrate-level",
+          "title": "Substrate-level phosphorylation",
+          "glyph": "energy",
+          "tone": "a",
+          "summary": "The only enzyme in the cycle that makes ATP or GTP, and it does it in four moves.",
+          "subnodes": [
+            { "id": "sub-1", "title": "1 Succinyl phosphate", "kind": "mechanism", "note": "Orthophosphate displaces coenzyme A in the active site, generating succinyl phosphate: the first substrate is phosphorylated." },
+            { "id": "sub-2", "title": "2 Phosphohistidine", "kind": "mechanism", "note": "A histidine residue in the active site removes the phosphoryl group, making succinate and phosphohistidine: the enzyme is phosphorylated." },
+            { "id": "sub-3", "title": "3 The swing", "kind": "mechanism", "note": "The phosphohistidine residue in the active site then swings over to a bound ADP." },
+            { "id": "sub-4", "title": "4 ATP", "kind": "mechanism", "note": "The phosphoryl group is transferred to form ATP: the second substrate is phosphorylated." },
+            { "id": "sub-5", "title": "An energy transformation", "kind": "function", "note": "An example of energy transformation from succinyl-CoA to ATP." },
+            { "id": "sub-6", "title": "Why is this step enough?", "kind": "question", "note": "Ask what the high transfer potential of the thioester buys." }
+          ],
+          "links": [
+            { "from": "sub-1", "to": "sub-2", "label": "then", "kind": "mechanism" },
+            { "from": "sub-2", "to": "sub-3", "label": "then", "kind": "mechanism" },
+            { "from": "sub-3", "to": "sub-4", "label": "then", "kind": "mechanism" },
+            { "from": "sub-4", "to": "sub-5", "label": "an example of", "kind": "function" },
+            { "from": "sub-5", "to": "sub-6", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "gtp-or-atp",
+          "title": "GTP or ATP",
+          "glyph": "switch",
+          "tone": "d",
+          "summary": "The same enzyme makes GTP in muscle and heart and ATP in the liver.",
+          "subnodes": [
+            { "id": "gtp-1", "title": "Skeletal muscle and heart", "kind": "structure", "note": "Here the enzyme is the GTP-making form." },
+            { "id": "gtp-2", "title": "Liver", "kind": "structure", "note": "Here the enzyme is the ATP-making form." },
+            { "id": "gtp-3", "title": "The exchange", "kind": "mechanism", "note": "Nucleoside diphosphokinase catalyses the ATP + GDP ⇌ ADP + GTP exchange according to the cell's needs." },
+            { "id": "gtp-4", "title": "Why the difference?", "kind": "question", "note": "Ask what each tissue does with the GTP it makes." }
+          ],
+          "links": [
+            { "from": "gtp-1", "to": "gtp-3", "label": "and", "kind": "mechanism" },
+            { "from": "gtp-2", "to": "gtp-3", "label": "and", "kind": "mechanism" },
+            { "from": "gtp-3", "to": "gtp-4", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-last",
+      "title": "The last three steps",
+      "question": "How do succinate, fumarate and malate finish the turn?",
+      "glyph": "pathway",
+      "tone": "c",
+      "locs": "slides 42–43",
+      "categories": [
+        {
+          "id": "motif",
+          "title": "A common motif",
+          "glyph": "pathway",
+          "tone": "c",
+          "summary": "The final steps of the cycle are the same three moves as the amino acid and fatty acid pathways.",
+          "subnodes": [
+            { "id": "motif-1", "title": "1 Oxidation", "kind": "mechanism", "note": "Succinate is oxidised to fumarate by succinate dehydrogenase." },
+            { "id": "motif-2", "title": "2 Hydration", "kind": "mechanism", "note": "Fumarase adds water: fumarate becomes malate." },
+            { "id": "motif-3", "title": "3 Oxidation", "kind": "mechanism", "note": "Malate is oxidised to oxaloacetate and NADH is made." },
+            { "id": "motif-4", "title": "A shared tail", "kind": "function", "note": "The final steps follow a common metabolic motif for amino acid and fatty acid metabolism." },
+            { "id": "motif-5", "title": "Which other pathways share it?", "kind": "question", "note": "Ask what a β-oxidation spiral has in common with the last three steps." }
+          ],
+          "links": [
+            { "from": "motif-1", "to": "motif-2", "label": "then", "kind": "mechanism" },
+            { "from": "motif-2", "to": "motif-3", "label": "then", "kind": "mechanism" },
+            { "from": "motif-3", "to": "motif-4", "label": "a", "kind": "function" },
+            { "from": "motif-4", "to": "motif-5", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "sdh",
+          "title": "Succinate dehydrogenase",
+          "glyph": "structure",
+          "tone": "b",
+          "summary": "Another iron–sulfur protein, this time built into the inner membrane as complex II.",
+          "subnodes": [
+            { "id": "sdh-1", "title": "Complex II", "kind": "structure", "note": "Succinate dehydrogenase is another Fe-S protein found in the inner mitochondrial membrane and connects the cycle with the electron transport chain." },
+            { "id": "sdh-2", "title": "FAD, not NAD+", "kind": "mechanism", "note": "FAD is usually the acceptor of two hydrogen atoms from the substrate." },
+            { "id": "sdh-3", "title": "Why not NAD+?", "kind": "effect", "note": "The free-energy change in the reaction is not sufficient to reduce NAD+." },
+            { "id": "sdh-4", "title": "The bridge", "kind": "function", "note": "The author's reading: this enzyme is the join between the cycle and the chain." },
+            { "id": "sdh-5", "title": "What is special about complex II?", "kind": "question", "note": "Ask how complex II differs from complexes I, III and IV." }
+          ],
+          "links": [
+            { "from": "sdh-1", "to": "sdh-2", "label": "which", "kind": "mechanism" },
+            { "from": "sdh-2", "to": "sdh-3", "label": "because", "kind": "effect" },
+            { "from": "sdh-3", "to": "sdh-4", "label": "so", "kind": "function" },
+            { "from": "sdh-4", "to": "sdh-5", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "fumarase-mdh",
+          "title": "Fumarase and malate dehydrogenase",
+          "glyph": "enzyme",
+          "tone": "e",
+          "summary": "The last two steps put the oxaloacetate back, ready for the next acetyl-CoA.",
+          "subnodes": [
+            { "id": "fm-1", "title": "Fumarase adds water", "kind": "mechanism", "note": "The double bond of fumarate is hydrated to make malate." },
+            { "id": "fm-2", "title": "Malate dehydrogenase oxidises", "kind": "mechanism", "note": "The secondary alcohol of malate is oxidised; NAD+ is reduced to NADH." },
+            { "id": "fm-3", "title": "Oxaloacetate returns", "kind": "function", "note": "The acceptor molecule of the first step is regenerated, so the cycle can turn again." },
+            { "id": "fm-4", "title": "Why must it be regenerated?", "kind": "question", "note": "Ask what happens to the cycle if oxaloacetate is drawn off." }
+          ],
+          "links": [
+            { "from": "fm-1", "to": "fm-2", "label": "then", "kind": "mechanism" },
+            { "from": "fm-2", "to": "fm-3", "label": "so that", "kind": "function" },
+            { "from": "fm-3", "to": "fm-4", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-brown-fat",
+      "title": "Succinate, itaconate and brown fat",
+      "question": "How do two cycle metabolites warm the body?",
+      "glyph": "heat",
+      "tone": "a",
+      "locs": "slides 20–21",
+      "categories": [
+        {
+          "id": "succinate-heat",
+          "title": "Succinate from muscle",
+          "glyph": "heat",
+          "tone": "a",
+          "summary": "Cold makes muscle shiver; the succinate it releases travels to the fat and turns up the heat.",
+          "subnodes": [
+            { "id": "sh-1", "title": "Cold exposure", "kind": "effect", "note": "Cold tolerance is the whole-organism answer to the cold." },
+            { "id": "sh-2", "title": "Shivering and release", "kind": "mechanism", "note": "Skeletal muscle shivering and succinate release." },
+            { "id": "sh-3", "title": "In the blood", "kind": "effect", "note": "Circulating succinate carries the signal between tissues." },
+            { "id": "sh-4", "title": "Into the fat", "kind": "mechanism", "note": "Succinate uptake and brown fat thermogenesis." },
+            { "id": "sh-5", "title": "How can a metabolite be a signal?", "kind": "question", "note": "Ask what makes succinate a signal rather than only a fuel." }
+          ],
+          "links": [
+            { "from": "sh-1", "to": "sh-2", "label": "then", "kind": "mechanism" },
+            { "from": "sh-2", "to": "sh-3", "label": "then", "kind": "effect" },
+            { "from": "sh-3", "to": "sh-4", "label": "then", "kind": "mechanism" },
+            { "from": "sh-4", "to": "sh-5", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "itaconate-heat",
+          "title": "Itaconate from the cycle",
+          "glyph": "heat",
+          "tone": "d",
+          "summary": "The branch of the cycle that leaves can also be a fuel for heat.",
+          "subnodes": [
+            { "id": "ih-1", "title": "Exogenous itaconate", "kind": "effect", "note": "Exogenous itaconate fuels brown fat thermogenesis in mice (Mills et al., 2018, Nature)." },
+            { "id": "ih-2", "title": "The same road", "kind": "function", "note": "The author's reading: succinate and itaconate reach brown fat by the same route, so the cycle is part of the heat story." },
+            { "id": "ih-3", "title": "Body weight", "kind": "effect", "note": "Both routes end in the same place: the fat cell." },
+            { "id": "ih-4", "title": "More than an energy factory", "kind": "question", "note": "Ask what else a cycle metabolite can be." }
+          ],
+          "links": [
+            { "from": "ih-1", "to": "ih-2", "label": "so", "kind": "function" },
+            { "from": "ih-2", "to": "ih-3", "label": "and", "kind": "effect" },
+            { "from": "ih-3", "to": "ih-4", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-amino",
+      "title": "Amino acids and the cycle",
+      "question": "How do amino acids join the citric acid cycle?",
+      "glyph": "chain",
+          "tone": "e",
+      "locs": "slide 44",
+      "categories": [
+        {
+          "id": "entry",
+          "title": "Entry points",
+          "glyph": "chain",
+          "tone": "e",
+          "summary": "Every amino acid enters the cycle at one of a handful of junctions.",
+          "subnodes": [
+            { "id": "entry-1", "title": "Glutamine to α-ketoglutarate", "kind": "mechanism", "note": "Glutaminase releases the ammonia; glutamate then becomes α-ketoglutarate." },
+            { "id": "entry-2", "title": "Aspartate to oxaloacetate", "kind": "mechanism", "note": "Asparagine becomes aspartate and ammonia; aspartate becomes oxaloacetate." },
+            { "id": "entry-3", "title": "Succinyl-CoA, fumarate, α-ketoglutarate", "kind": "mechanism", "note": "Histidine, proline and arginine enter through glutamate or α-ketoglutarate; valine, isoleucine and methionine through succinyl-CoA; phenylalanine and tyrosine through fumarate." },
+            { "id": "entry-4", "title": "The cycle as a furnace", "kind": "function", "note": "The carbon skeleton of an amino acid is burned in the cycle like any other fuel." },
+            { "id": "entry-5", "title": "What happens to the ammonia?", "kind": "question", "note": "Ask what the liver does with it." }
+          ],
+          "links": [
+            { "from": "entry-1", "to": "entry-4", "label": "and", "kind": "function" },
+            { "from": "entry-2", "to": "entry-4", "label": "and", "kind": "function" },
+            { "from": "entry-3", "to": "entry-4", "label": "and", "kind": "function" },
+            { "from": "entry-4", "to": "entry-5", "label": "ask", "kind": "question" }
+          ]
+        },
+        {
+          "id": "network",
+          "title": "The cycle in the cell's networks",
+          "glyph": "society",
+          "tone": "c",
+          "summary": "Glucose, fat and protein all arrive at the same junction.",
+          "subnodes": [
+            { "id": "net-1", "title": "Glucose in", "kind": "mechanism", "note": "Glycolysis makes pyruvate; pyruvate dehydrogenase makes acetyl-CoA; pyruvate carboxylase makes oxaloacetate." },
+            { "id": "net-2", "title": "Fat in", "kind": "mechanism", "note": "Fatty acids are degraded to acetyl-CoA and enter at the first step." },
+            { "id": "net-3", "title": "Protein in", "kind": "mechanism", "note": "Amino acids enter at the junctions above." },
+            { "id": "net-4", "title": "One last road", "kind": "function", "note": "The cycle interacts with glucose, amino acid and fatty acid metabolism." },
+            { "id": "net-5", "title": "Burning or building?", "kind": "question", "note": "Ask which of the two the cell mostly uses the cycle for." }
+          ],
+          "links": [
+            { "from": "net-1", "to": "net-4", "label": "and", "kind": "function" },
+            { "from": "net-2", "to": "net-4", "label": "and", "kind": "function" },
+            { "from": "net-3", "to": "net-4", "label": "and", "kind": "function" },
+            { "from": "net-4", "to": "net-5", "label": "ask", "kind": "question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-summary",
+      "title": "What the cycle does",
+      "question": "What should you be able to say about the cycle afterwards?",
+      "glyph": "book",
+      "tone": "c",
+      "locs": "slides 45–46",
+      "categories": [
+        {
+          "id": "summary",
+          "title": "Four sentences",
+          "glyph": "book",
+          "tone": "c",
+          "summary": "The deck's own summary, and the core text behind it.",
+          "subnodes": [
+            { "id": "sum-1", "title": "Where and what for", "kind": "function", "note": "The citric acid cycle takes place in the mitochondria and serves to generate 3 × NADH, 1 × FADH2 and 1 × ATP/GTP from acetyl-CoA." },
+            { "id": "sum-2", "title": "Eight reactions, three regulated", "kind": "structure", "note": "The cycle is a series of eight reactions by eight different enzymes, three of which are highly regulated." },
+            { "id": "sum-3", "title": "It is a crossroads", "kind": "function", "note": "The citric acid cycle interacts with glucose, amino acid and fatty acid metabolism." },
+            { "id": "sum-4", "title": "It warms as well as burns", "kind": "effect", "note": "Citric acid cycle metabolites are used to fuel adipose tissue thermogenesis." },
+            { "id": "sum-5", "title": "Which sentence would you defend?", "kind": "question", "note": "Take one of the four and make it hold up." },
+            { "id": "sum-6", "title": "Core text", "kind": "structure", "note": "Biochemistry, 10th edition (2023), Berg, Tymoczko, Gatto Jr and Stryer, Freeman/McMillan Press." }
+          ],
+          "links": [
+            { "from": "sum-1", "to": "sum-2", "label": "and", "kind": "structure" },
+            { "from": "sum-2", "to": "sum-3", "label": "and", "kind": "function" },
+            { "from": "sum-3", "to": "sum-4", "label": "and", "kind": "effect" },
+            { "from": "sum-4", "to": "sum-5", "label": "ask", "kind": "question" },
+            { "from": "sum-5", "to": "sum-6", "label": "read on in", "kind": "structure" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Slice S3 of the rebuild (docs/rebuild/01-PLAN.md 3.4): the atlas, one map of the course at four levels.
+    The policy is s0.html's without the import map: nothing inline runs, no eval, no style attributes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Atlas: Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/figure.css">
+  <link rel="stylesheet" href="./css/atlas.css">
+</head>
+<body class="shell atlas">
+  <header class="top" data-region="top">
+    <h1 class="top__title" data-word="title">Atlas</h1>
+    <nav class="qbar" aria-label="Level of the map" data-word-label="zoom.label">
+      <div class="qbar__track azoom" role="tablist" data-scroller data-more="none">
+        <button class="chip" type="button" role="tab" data-zoom="course" aria-selected="true">Concepts</button>
+        <button class="chip" type="button" role="tab" data-zoom="chapter" aria-selected="false" tabindex="-1">Route</button>
+        <button class="chip" type="button" role="tab" data-zoom="lesson" aria-selected="false" tabindex="-1">Reasoning</button>
+        <button class="chip" type="button" role="tab" data-zoom="part" aria-selected="false" tabindex="-1">Parts</button>
+      </div>
+    </nav>
+    <div class="top__tools">
+      <button class="tool" type="button" data-open="outline" aria-expanded="false">Outline</button>
+      <button class="tool" type="button" data-open="record" aria-expanded="false">Record</button>
+    </div>
+  </header>
+
+  <main class="stage amap-host" data-region="stage">
+    <svg class="amap" role="group" tabindex="0" aria-label="The map" data-scroller data-more="none"></svg>
+    <p class="ademo" data-demo hidden>Demonstration data: not your record</p>
+    <p class="awhere" data-where></p>
+    <img class="apeek" data-peek alt="" hidden>
+  </main>
+
+  <div class="rail" data-region="rail">
+    <section class="card" aria-labelledby="card-title"></section>
+  </div>
+  <p class="sr-only" data-live data-sr aria-live="polite" aria-atomic="true"></p>
+
+  <footer class="strip" data-region="strip">
+    <ul class="alegend" aria-label="Legend"></ul>
+    <div class="actions">
+      <div class="amap__tools" role="group" aria-label="View">
+        <button class="tool tool--small" type="button" data-view="out" aria-label="Zoom out">−</button>
+        <button class="tool tool--small" type="button" data-view="in" aria-label="Zoom in">+</button>
+        <button class="tool tool--small" type="button" data-view="fit">Fit</button>
+        <button class="tool tool--small" type="button" data-view="whole">All</button>
+      </div>
+      <button class="go" type="button" data-open="tasks" data-primary>Practise</button>
+    </div>
+  </footer>
+
+  <div class="drawer" hidden></div>
+
+  <noscript>The atlas needs JavaScript.</noscript>
+  <script type="module" src="./js/atlas/main.js"></script>
+</body>
+</html>

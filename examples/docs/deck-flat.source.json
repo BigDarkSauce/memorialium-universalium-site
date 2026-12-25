@@ -1,0 +1,966 @@
+{
+ "format": "mu-source/1",
+ "name": "deck-flat.pptx",
+ "kind": "pptx",
+ "hash": "1589142edf099e89",
+ "lang": "en",
+ "unit": "slide",
+ "count": 19,
+ "blocks": [
+  {
+   "i": 0,
+   "loc": 1,
+   "kind": "title",
+   "text": "Introduction to Databases",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.311,
+   "hidden": false
+  },
+  {
+   "i": 1,
+   "loc": 1,
+   "kind": "para",
+   "text": "Lecture 1",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.567,
+   "hidden": false
+  },
+  {
+   "i": 2,
+   "loc": 2,
+   "kind": "title",
+   "text": "Agenda",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 3,
+   "loc": 2,
+   "kind": "list",
+   "text": "The relational model",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 4,
+   "loc": 2,
+   "kind": "list",
+   "text": "SQL queries",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 5,
+   "loc": 2,
+   "kind": "list",
+   "text": "Indexes",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 6,
+   "loc": 2,
+   "kind": "list",
+   "text": "Transactions",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 7,
+   "loc": 3,
+   "kind": "title",
+   "text": "The relational model",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 8,
+   "loc": 3,
+   "kind": "list",
+   "text": "A relational database stores data in tables",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 9,
+   "loc": 3,
+   "kind": "list",
+   "text": "Each table has named columns and any number of rows",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 10,
+   "loc": 3,
+   "kind": "list",
+   "text": "A row describes one thing, such as one student",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 11,
+   "loc": 3,
+   "kind": "list",
+   "text": "Every table has a primary key that identifies each row",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 12,
+   "loc": 4,
+   "kind": "title",
+   "text": "The relational model (cont.)",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 13,
+   "loc": 4,
+   "kind": "list",
+   "text": "A foreign key is a column that refers to the primary key of another table",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 14,
+   "loc": 4,
+   "kind": "list",
+   "text": "An enrolment row holds a student key and a course key",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 15,
+   "loc": 4,
+   "kind": "list",
+   "text": "Splitting data into related tables avoids repeating it",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 16,
+   "loc": 4,
+   "kind": "list",
+   "text": "This design process is called normalisation",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 17,
+   "loc": 5,
+   "kind": "table",
+   "text": "student_id | name | year\n1 | Ada | 2\n2 | Grace | 1\n3 | Edgar | 3",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.16,
+   "hidden": false
+  },
+  {
+   "i": 18,
+   "loc": 5,
+   "kind": "para",
+   "text": "The students table: one row per student, student_id is the primary key",
+   "size": 0.63,
+   "bold": false,
+   "level": 0,
+   "y": 0.56,
+   "hidden": false
+  },
+  {
+   "i": 19,
+   "loc": 6,
+   "kind": "title",
+   "text": "SQL queries",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 20,
+   "loc": 7,
+   "kind": "title",
+   "text": "SELECT basics 1/2",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 21,
+   "loc": 7,
+   "kind": "list",
+   "text": "SQL is the language for asking questions of a relational database",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 22,
+   "loc": 7,
+   "kind": "list",
+   "text": "SELECT lists the columns to return",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 23,
+   "loc": 7,
+   "kind": "list",
+   "text": "FROM names the table to read",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 24,
+   "loc": 7,
+   "kind": "list",
+   "text": "SELECT name FROM students returns every student name",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 25,
+   "loc": 8,
+   "kind": "title",
+   "text": "SELECT basics 2/2",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 26,
+   "loc": 8,
+   "kind": "list",
+   "text": "WHERE keeps only the rows that satisfy a condition",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 27,
+   "loc": 8,
+   "kind": "list",
+   "text": "ORDER BY sorts the result",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 28,
+   "loc": 8,
+   "kind": "list",
+   "text": "A query describes the result, not the steps to compute it",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 29,
+   "loc": 8,
+   "kind": "list",
+   "text": "The database chooses how to execute the query",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 30,
+   "loc": 9,
+   "kind": "title",
+   "text": "Joins",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 31,
+   "loc": 9,
+   "kind": "list",
+   "text": "A join combines rows from two tables",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 32,
+   "loc": 9,
+   "kind": "list",
+   "text": "Rows are matched where the foreign key equals the primary key",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 33,
+   "loc": 9,
+   "kind": "list",
+   "text": "Joining students to enrolments lists each student with their courses",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 34,
+   "loc": 9,
+   "kind": "list",
+   "text": "Queries can join many tables at once",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 35,
+   "loc": 10,
+   "kind": "para",
+   "text": "SELECT s.name, c.title FROM students s JOIN enrolments e ON e.student_id = s.student_id JOIN courses c ON c.course_id = e.course_id",
+   "size": 0.63,
+   "bold": false,
+   "level": 0,
+   "y": 0.56,
+   "hidden": false
+  },
+  {
+   "i": 36,
+   "loc": 10,
+   "kind": "para",
+   "text": "A query that joins three tables to list students with course titles",
+   "size": 0.63,
+   "bold": false,
+   "level": 0,
+   "y": 0.693,
+   "hidden": false
+  },
+  {
+   "i": 37,
+   "loc": 11,
+   "kind": "title",
+   "text": "Indexes",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 38,
+   "loc": 11,
+   "kind": "list",
+   "text": "Without help, the database scans every row to find a match",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 39,
+   "loc": 11,
+   "kind": "list",
+   "text": "A scan of a million rows is slow",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 40,
+   "loc": 11,
+   "kind": "list",
+   "text": "An index is a sorted structure that points to rows",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 41,
+   "loc": 11,
+   "kind": "list",
+   "text": "It works like the index at the back of a book",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 42,
+   "loc": 12,
+   "kind": "title",
+   "text": "B-trees",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 43,
+   "loc": 12,
+   "kind": "list",
+   "text": "Most indexes are B-trees",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 44,
+   "loc": 12,
+   "kind": "list",
+   "text": "A B-tree keeps keys sorted in a shallow, wide tree",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 45,
+   "loc": 12,
+   "kind": "list",
+   "text": "Each node holds many keys and fits in one disk page",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 46,
+   "loc": 12,
+   "kind": "list",
+   "text": "Finding a key among a million takes three or four page reads",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 47,
+   "loc": 13,
+   "kind": "title",
+   "text": "B-trees (cont.)",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 48,
+   "loc": 13,
+   "kind": "list",
+   "text": "A B-tree index also answers range searches",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 49,
+   "loc": 13,
+   "kind": "list",
+   "text": "Every index must be updated when a row changes",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 50,
+   "loc": 13,
+   "kind": "list",
+   "text": "Indexes speed up reading and slow down writing",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 51,
+   "loc": 13,
+   "kind": "list",
+   "text": "Index the columns that queries search on, not every column",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 52,
+   "loc": 14,
+   "kind": "title",
+   "text": "Transactions",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 53,
+   "loc": 15,
+   "kind": "title",
+   "text": "ACID 1/2",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 54,
+   "loc": 15,
+   "kind": "list",
+   "text": "A transaction groups several changes into one unit",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 55,
+   "loc": 15,
+   "kind": "list",
+   "text": "Moving money debits one account and credits another",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 56,
+   "loc": 15,
+   "kind": "list",
+   "text": "Atomicity: either all the changes of a transaction happen or none do",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 57,
+   "loc": 15,
+   "kind": "list",
+   "text": "Consistency: a transaction never leaves the rules of the data broken",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 58,
+   "loc": 16,
+   "kind": "title",
+   "text": "ACID 2/2",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 59,
+   "loc": 16,
+   "kind": "list",
+   "text": "Isolation: concurrent transactions do not see each other’s unfinished work",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 60,
+   "loc": 16,
+   "kind": "list",
+   "text": "Durability: once a transaction commits, its changes survive a crash",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 61,
+   "loc": 16,
+   "kind": "list",
+   "text": "The database writes a log before it changes the data",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 62,
+   "loc": 16,
+   "kind": "list",
+   "text": "After a crash the log is replayed to recover committed transactions",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 63,
+   "loc": 17,
+   "kind": "title",
+   "text": "Isolation levels",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 64,
+   "loc": 17,
+   "kind": "list",
+   "text": "Full isolation makes concurrent transactions behave as if run one after another",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 65,
+   "loc": 17,
+   "kind": "list",
+   "text": "It is implemented with locks or with snapshots of the data",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 66,
+   "loc": 17,
+   "kind": "list",
+   "text": "Weaker isolation levels allow more concurrency",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 67,
+   "loc": 17,
+   "kind": "list",
+   "text": "They also allow anomalies such as reading a value that changes mid-transaction",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 68,
+   "loc": 18,
+   "kind": "title",
+   "text": "Summary",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  },
+  {
+   "i": 69,
+   "loc": 18,
+   "kind": "list",
+   "text": "Tables, keys and normalisation",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 70,
+   "loc": 18,
+   "kind": "list",
+   "text": "SQL queries describe the result",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 71,
+   "loc": 18,
+   "kind": "list",
+   "text": "Indexes trade write speed for read speed",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 72,
+   "loc": 18,
+   "kind": "list",
+   "text": "Transactions keep data correct under failure and concurrency",
+   "size": 1,
+   "bold": false,
+   "level": 0,
+   "y": 0.233,
+   "hidden": false
+  },
+  {
+   "i": 73,
+   "loc": 19,
+   "kind": "title",
+   "text": "Questions?",
+   "size": 1.38,
+   "bold": false,
+   "level": 0,
+   "y": 0.04,
+   "hidden": false
+  }
+ ],
+ "outline": [],
+ "sections": [],
+ "meta": {
+  "title": "Introduction to Databases"
+ },
+ "warnings": [],
+ "slides": [
+  {
+   "loc": 1,
+   "layout": "title",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 2,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 3,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 4,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 5,
+   "layout": "blank",
+   "hidden": false,
+   "titleFrom": "none",
+   "pictures": 0
+  },
+  {
+   "loc": 6,
+   "layout": "titleOnly",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 7,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 8,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 9,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 10,
+   "layout": "blank",
+   "hidden": false,
+   "titleFrom": "none",
+   "pictures": 0
+  },
+  {
+   "loc": 11,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 12,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 13,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 14,
+   "layout": "titleOnly",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 15,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 16,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 17,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 18,
+   "layout": "obj",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  },
+  {
+   "loc": 19,
+   "layout": "titleOnly",
+   "hidden": false,
+   "titleFrom": "placeholder",
+   "pictures": 0
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+/* Start page (home.html): the list of the current build's lessons. Colours and fonts from tokens.css only. */
+.start {
+  margin: 0;
+  background: var(--mu-paper);
+  color: var(--mu-ink);
+  font-family: var(--mu-font-sans);
+  font-size: var(--mu-text-md);
+}
+.start__top, .start__main { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
+.start__top { border-bottom: 1px solid var(--mu-rule); }
+.start__title { font-family: var(--mu-font-serif); font-size: var(--mu-text-xl); font-weight: 600; margin: 0; }
+.start__note { margin: 0.25rem 0 0; color: var(--mu-ink-3); font-size: var(--mu-text-sm); }
+.start__group { margin-bottom: 2rem; }
+.start__group h2 { font-family: var(--mu-font-serif); font-size: var(--mu-text-lg); margin: 0 0 0.25rem; }
+.start__lede { margin: 0 0 0.75rem; color: var(--mu-ink-2); font-size: var(--mu-text-sm); }
+.start__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+.start__item {
+  display: flex; flex-direction: column; gap: 0.2rem; height: 100%; box-sizing: border-box;
+  padding: 0.7rem 0.85rem; border: 1px solid var(--mu-rule); background: var(--mu-paper-lit);
+  color: var(--mu-ink); text-decoration: none; box-shadow: var(--mu-shadow-sheet);
+}
+.start__item:hover { border-color: var(--mu-accent-ink); }
+.start__item:focus-visible { outline: 2px solid var(--mu-accent); outline-offset: 2px; }
+.start__name { font-weight: 600; }
+.start__meta { color: var(--mu-ink-3); font-size: var(--mu-text-xs); }
+.start__choice { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.start__opt {
+  min-height: 44px; padding: 0 1rem; border: 1px solid var(--mu-rule); background: var(--mu-paper-lit);
+  color: var(--mu-ink); font: inherit; font-size: var(--mu-text-sm); cursor: pointer;
+}
+.start__opt[aria-pressed="true"] { border-color: var(--mu-ink); background: var(--mu-ink); color: var(--mu-paper-lit); }
+.start__opt:focus-visible { outline: 2px solid var(--mu-accent); outline-offset: 2px; }

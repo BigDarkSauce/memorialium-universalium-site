@@ -1,0 +1,1016 @@
+{
+ "format": "mu-lesson/2",
+ "id": "proto-d19",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "original.pdf",
+  "hash": "07cfcf170d58ef5d",
+  "unit": "Ambrose Bierce, “An Occurrence at Owl Creek Bridge”, sections I to III, in Tales of Soldiers and Civilians (1891), printed pages 21 to 39 (PDF pages 27 to 45)",
+  "url": "https://archive.org/download/ofsoldiersctales00bierrich/ofsoldiersctales00bierrich.pdf",
+  "licence": "Possible copyright status: NOT_IN_COPYRIGHT (the Internet Archive's record for this scan; copyright region US; stated date 1891). A United States work published in 1891 is in the public domain.",
+  "publisher": "Lovell, Coryell & Company, New York, 1891; scan contributed by the University of California Libraries to the Internet Archive",
+  "path": "examples/protos/d19/original.pdf"
+ },
+ "attribution": {
+  "en": "Ambrose Bierce, “An Occurrence at Owl Creek Bridge”, in Tales of Soldiers and Civilians (New York: Lovell, Coryell & Company, 1891), printed pages 21 to 39; scan contributed by the University of California Libraries to the Internet Archive. Public domain: a United States work published in 1891. Adapted into a lesson: the story’s words are Bierce’s; the terms (analepsis, summary, focalization), their definitions, the classing of spans and both readings of section III are the lesson’s own synthesis, not quotations. Content note: an execution by hanging.",
+  "ru": "Амброз Бирс, «Случай на мосту через Совиный ручей» (An Occurrence at Owl Creek Bridge), в сборнике Tales of Soldiers and Civilians (Нью-Йорк: Lovell, Coryell & Company, 1891), печатные страницы 21–39; скан передан Библиотеками Калифорнийского университета в Internet Archive. Общественное достояние: произведение, изданное в США в 1891 году. Адаптировано в урок: слова рассказа — Бирса; термины (аналепсис, резюме, фокализация), их определения, разметка отрывков и оба прочтения раздела III — собственный синтез урока, а не цитаты. Предупреждение: в рассказе казнь через повешение."
+ },
+ "pattern": {
+  "id": "B5"
+ },
+ "model": {
+  "format": "mu-read/1",
+  "passage": {
+   "claim": "c.onlooker",
+   "title": {
+    "en": "An Occurrence at Owl Creek Bridge",
+    "ru": "An Occurrence at Owl Creek Bridge"
+   },
+   "author": "Ambrose Bierce",
+   "lang": "en",
+   "stanzas": [
+    [
+     "The man who was engaged in being hanged",
+     "was apparently about",
+     "thirty-five years of age. He was a civilian,",
+     "if one might judge from his dress,"
+    ],
+    [
+     "As these thoughts, which",
+     "have here to be set down in words,",
+     "were flashed into the doomed man’s brain",
+     "rather than evolved from it, the captain nodded",
+     "to the sergeant.",
+     "The sergeant stepped aside."
+    ],
+    [
+     "One evening while Farquhar and his",
+     "wife were sitting on a rustic bench near the",
+     "entrance to his grounds, a gray-clad soldier",
+     "rode up to the gate"
+    ],
+    [
+     "An hour later, after nightfall,",
+     "he repassed the plantation,",
+     "going northward in the",
+     "direction from which he had come."
+    ],
+    [
+     "From this state he was",
+     "awakened—ages later, it seemed to him—",
+     "by the pain of a sharp pressure upon his throat,"
+    ],
+    [
+     "All that day he traveled,",
+     "laying his course by the rounding sun."
+    ],
+    [
+     "He must have traveled the entire night."
+    ],
+    [
+     "As he is about to clasp her, he feels",
+     "a stunning blow upon the back",
+     "of the neck;"
+    ],
+    [
+     "Peyton Farquhar was dead; his body,",
+     "with a broken neck, swung gently from side to side",
+     "beneath the timbers of the Owl Creek bridge."
+    ]
+   ]
+  },
+  "devices": [
+   {
+    "id": "analepsis",
+    "label": {
+     "en": "analepsis",
+     "ru": "аналепсис"
+    }
+   },
+   {
+    "id": "prolepsis",
+    "label": {
+     "en": "prolepsis",
+     "ru": "пролепсис"
+    }
+   },
+   {
+    "id": "summary",
+    "label": {
+     "en": "summary",
+     "ru": "резюме"
+    }
+   },
+   {
+    "id": "hedge",
+    "label": {
+     "en": "hedge",
+     "ru": "оговорка"
+    }
+   },
+   {
+    "id": "ext-focal",
+    "label": {
+     "en": "external focalization",
+     "ru": "внешняя фокализация"
+    }
+   },
+   {
+    "id": "int-focal",
+    "label": {
+     "en": "internal focalization",
+     "ru": "внутренняя фокализация"
+    }
+   },
+   {
+    "id": "voice",
+    "label": {
+     "en": "narrator’s voice",
+     "ru": "голос рассказчика"
+    }
+   },
+   {
+    "id": "m.bridge",
+    "label": {
+     "en": "the man on the bridge",
+     "ru": "человек на мосту"
+    }
+   },
+   {
+    "id": "m.visit",
+    "label": {
+     "en": "the evening visit",
+     "ru": "вечерний визит"
+    }
+   },
+   {
+    "id": "m.walk",
+    "label": {
+     "en": "the day’s walk",
+     "ru": "дневной путь"
+    }
+   },
+   {
+    "id": "m.body",
+    "label": {
+     "en": "the body under the bridge",
+     "ru": "тело под мостом"
+    }
+   }
+  ],
+  "frames": [
+   {
+    "id": "order",
+    "label": {
+     "en": "order",
+     "ru": "порядок"
+    }
+   },
+   {
+    "id": "duration",
+    "label": {
+     "en": "duration",
+     "ru": "длительность"
+    }
+   },
+   {
+    "id": "focal",
+    "label": {
+     "en": "who sees, who speaks",
+     "ru": "кто видит, кто говорит"
+    }
+   }
+  ],
+  "annotations": [
+   {
+    "id": "a.apparently",
+    "line": 2,
+    "text": "apparently",
+    "device": "ext-focal",
+    "claim": "c.external"
+   },
+   {
+    "id": "a.judge",
+    "line": 4,
+    "text": "if one might judge",
+    "device": "hedge",
+    "claim": "c.external"
+   },
+   {
+    "id": "a.words",
+    "line": 6,
+    "text": "have here to be set down in words",
+    "device": "voice",
+    "claim": "c.voice"
+   },
+   {
+    "id": "a.aside",
+    "line": 10,
+    "text": "The sergeant stepped aside.",
+    "device": null,
+    "note": {
+     "en": "the drop: I stops",
+     "ru": "падение: I обрывается"
+    },
+    "claim": "c.drop"
+   },
+   {
+    "id": "a.evening",
+    "line": 11,
+    "text": "One evening",
+    "device": "analepsis",
+    "claim": "c.analepsis"
+   },
+   {
+    "id": "a.nightfall",
+    "line": 15,
+    "text": "after nightfall",
+    "device": null,
+    "note": {
+     "en": "II ends before I begins",
+     "ru": "II кончается раньше I"
+    },
+    "claim": "c.nightfall"
+   },
+   {
+    "id": "a.north",
+    "line": 17,
+    "text": "going northward",
+    "device": null,
+    "note": {
+     "en": "back to Federal lines",
+     "ru": "назад к федералам"
+    },
+    "claim": "c.scout"
+   },
+   {
+    "id": "a.ages",
+    "line": 20,
+    "text": "ages later",
+    "device": null,
+    "note": {
+     "en": "time as he felt it",
+     "ru": "время, как он его ощутил"
+    },
+    "claim": "c.awake"
+   },
+   {
+    "id": "a.seemed",
+    "line": 20,
+    "text": "it seemed to him",
+    "device": "int-focal",
+    "claim": "c.internal"
+   },
+   {
+    "id": "a.day",
+    "line": 22,
+    "text": "All that day he traveled",
+    "device": "summary",
+    "claim": "c.summary"
+   },
+   {
+    "id": "a.must",
+    "line": 24,
+    "text": "must have traveled",
+    "device": "hedge",
+    "claim": "c.night-hedge"
+   },
+   {
+    "id": "a.blow",
+    "line": 26,
+    "text": "a stunning blow",
+    "device": null,
+    "note": {
+     "en": "the rope’s jerk?",
+     "ru": "рывок верёвки?"
+    },
+    "claim": "c.end"
+   },
+   {
+    "id": "a.dead",
+    "line": 28,
+    "text": "Peyton Farquhar was dead",
+    "device": null,
+    "note": {
+     "en": "recasts III afterwards?",
+     "ru": "меняет смысл III?"
+    },
+    "claim": "c.dead"
+   }
+  ],
+  "readings": [
+   {
+    "id": "r.order",
+    "claim": "c.analepsis",
+    "frame": "order",
+    "by": "ours",
+    "spans": [
+     "a.evening",
+     "a.nightfall"
+    ],
+    "evaluative": false
+   },
+   {
+    "id": "r.external",
+    "claim": "c.external",
+    "frame": "focal",
+    "by": "ours",
+    "spans": [
+     "a.apparently",
+     "a.judge"
+    ],
+    "evaluative": false
+   },
+   {
+    "id": "r.who",
+    "claim": "c.who",
+    "frame": "focal",
+    "by": "ours",
+    "spans": [
+     "a.words",
+     "a.seemed"
+    ],
+    "evaluative": false
+   },
+   {
+    "id": "r.felt",
+    "claim": "c.awake",
+    "frame": "duration",
+    "by": "document",
+    "spans": [
+     "a.ages"
+    ],
+    "evaluative": false
+   },
+   {
+    "id": "r.summary",
+    "claim": "c.summary",
+    "frame": "duration",
+    "by": "ours",
+    "spans": [
+     "a.day"
+    ],
+    "evaluative": false
+   },
+   {
+    "id": "r.long",
+    "claim": "c.read-long",
+    "frame": "duration",
+    "by": "ours",
+    "spans": [
+     "a.day",
+     "a.must"
+    ],
+    "evaluative": true
+   },
+   {
+    "id": "r.short",
+    "claim": "c.read-short",
+    "frame": "duration",
+    "by": "ours",
+    "spans": [
+     "a.blow",
+     "a.dead"
+    ],
+    "evaluative": true
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.story",
+    "type": "claim",
+    "name": "the story's title as the 1891 book prints it",
+    "provenance": "SOURCE",
+    "quote": "AN OCCURRENCE AT OWL CREEK BRIDGE.",
+    "anchor": {
+     "page": 27,
+     "block": 186
+    }
+   },
+   {
+    "id": "c.onlooker",
+    "type": "claim",
+    "name": "section I describes the condemned man with guesses",
+    "provenance": "SOURCE",
+    "quote": "The man who was engaged in being hanged was apparently about thirty-five years of age. He was a civilian, if one might judge from his dress, which was that of a planter.",
+    "anchor": {
+     "page": 29,
+     "block": 218
+    }
+   },
+   {
+    "id": "c.morning",
+    "type": "claim",
+    "name": "section I takes place in the early morning",
+    "provenance": "SOURCE",
+    "quote": "touched to gold by the early sun",
+    "anchor": {
+     "page": 31,
+     "block": 238
+    }
+   },
+   {
+    "id": "c.drop",
+    "type": "claim",
+    "name": "section I ends as the sergeant steps aside",
+    "provenance": "SOURCE",
+    "quote": "As these thoughts, which have here to be set down in words, were flashed into the doomed man’s brain rather than evolved from it, the captain nodded to the sergeant. The sergeant stepped aside.",
+    "anchor": {
+     "page": 32,
+     "block": 253
+    }
+   },
+   {
+    "id": "c.context",
+    "type": "claim",
+    "name": "Farquhar is a slave owner and a secessionist",
+    "provenance": "SOURCE",
+    "quote": "Being a slave owner, and, like other slave owners, a politician, he was naturally an original secessionist and ardently devoted to the Southern cause.",
+    "anchor": {
+     "page": 32,
+     "block": 257
+    }
+   },
+   {
+    "id": "c.evening",
+    "type": "claim",
+    "name": "after a paragraph on Farquhar's life, section II turns to an evening at his gate",
+    "provenance": "SOURCE",
+    "quote": "One evening while Farquhar and his wife were sitting on a rustic bench near the entrance to his grounds, a gray-clad soldier rode up to the gate",
+    "anchor": {
+     "page": 33,
+     "block": 265
+    }
+   },
+   {
+    "id": "c.nightfall",
+    "type": "claim",
+    "name": "section II's evening ends after nightfall, the soldier riding north",
+    "provenance": "SOURCE",
+    "quote": "An hour later, after nightfall, he repassed the plantation, going northward in the direction from which he had come.",
+    "anchor": {
+     "page": 34,
+     "block": 286
+    }
+   },
+   {
+    "id": "c.fell",
+    "type": "claim",
+    "name": "section III opens with the fall through the bridge",
+    "provenance": "SOURCE",
+    "quote": "As Peyton Farquhar fell straight downward through the bridge, he lost consciousness",
+    "anchor": {
+     "page": 34,
+     "block": 290
+    }
+   },
+   {
+    "id": "c.awake",
+    "type": "claim",
+    "name": "he wakes, ages later as it seemed to him",
+    "provenance": "SOURCE",
+    "quote": "From this state he was awakened—ages later, it seemed to him— by the pain of a sharp pressure upon his throat, followed by a sense of suffocation.",
+    "anchor": {
+     "page": 35,
+     "block": 292
+    }
+   },
+   {
+    "id": "c.day",
+    "type": "claim",
+    "name": "a whole day of travel in one short paragraph",
+    "provenance": "SOURCE",
+    "quote": "All that day he traveled, laying his course by the rounding sun.",
+    "anchor": {
+     "page": 43,
+     "block": 408
+    }
+   },
+   {
+    "id": "c.night",
+    "type": "claim",
+    "name": "he must have traveled the entire night",
+    "provenance": "SOURCE",
+    "quote": "He must have traveled the entire night.",
+    "anchor": {
+     "page": 44,
+     "block": 427
+    }
+   },
+   {
+    "id": "c.break",
+    "type": "claim",
+    "name": "the night's telling breaks off: doubtless he fell asleep, or perhaps he has recovered from a delirium",
+    "provenance": "SOURCE",
+    "quote": "Doubtless, despite his suffering, he fell asleep while walking, for now he sees another scene—perhaps he has merely recovered froma delirium.",
+    "anchor": {
+     "page": 44,
+     "block": 425
+    }
+   },
+   {
+    "id": "c.end",
+    "type": "claim",
+    "name": "at his gate he feels a stunning blow on the neck",
+    "provenance": "SOURCE",
+    "quote": "As he is about to clasp her, he feels a stunning blow upon the back of the neck; a blinding white light blazes all about him, with a sound like the shock of a cannon —then all is darkness and silence!",
+    "anchor": {
+     "page": 45,
+     "block": 431
+    }
+   },
+   {
+    "id": "c.dead",
+    "type": "claim",
+    "name": "the last sentence: Farquhar is dead under the bridge",
+    "provenance": "SOURCE",
+    "quote": "Peyton Farquhar was dead; his body, with a broken neck, swung gently from side to side beneath the timbers of the Owl Creek bridge.",
+    "anchor": {
+     "page": 45,
+     "block": 434
+    }
+   },
+   {
+    "id": "c.story-order",
+    "type": "claim",
+    "name": "in story order the evening visit of section II comes before the morning on the bridge of section I; the text tells them as I, II, III",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.evening",
+     "c.nightfall",
+     "c.morning",
+     "c.drop"
+    ]
+   },
+   {
+    "id": "c.analepsis",
+    "type": "claim",
+    "name": "section II is an analepsis: the text jumps back from section I's morning to an earlier evening (the term and its definition are our synthesis)",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.evening",
+     "c.nightfall",
+     "c.morning"
+    ]
+   },
+   {
+    "id": "c.scout",
+    "type": "claim",
+    "name": "riding back north after nightfall, the gray-clad soldier returns toward the Federal lines; section II's last sentence calls him a Federal scout",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.nightfall"
+    ]
+   },
+   {
+    "id": "c.external",
+    "type": "claim",
+    "name": "section I first sees the man from outside, through hedges such as apparently and if one might judge: external focalization (our term)",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.onlooker"
+    ]
+   },
+   {
+    "id": "c.internal",
+    "type": "claim",
+    "name": "it seemed to him keeps the telling to what Farquhar perceives: internal focalization (our term)",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.awake"
+    ]
+   },
+   {
+    "id": "c.voice",
+    "type": "claim",
+    "name": "the narrator's voice: Farquhar's thoughts have here to be set down in words by a narrator outside the story",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.drop"
+    ]
+   },
+   {
+    "id": "c.who",
+    "type": "claim",
+    "name": "who sees is not who speaks: Farquhar perceives, a narrator outside the story speaks",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.drop",
+     "c.awake"
+    ]
+   },
+   {
+    "id": "c.summary",
+    "type": "claim",
+    "name": "All that day he traveled opens one short paragraph for a whole day: summary (our term)",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.day"
+    ]
+   },
+   {
+    "id": "c.night-hedge",
+    "type": "claim",
+    "name": "He must have traveled is a hedge: the night walk is told until a break the text itself hedges (doubtless sleep, perhaps delirium), and must have infers that the walk lasted the whole night (whose inference, the narrator's or Farquhar's, is left open)",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.night",
+     "c.break"
+    ]
+   },
+   {
+    "id": "c.read-long",
+    "type": "claim",
+    "name": "reading one: taken as told, section III is an escape lasting a day and a night",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.day",
+     "c.night"
+    ]
+   },
+   {
+    "id": "c.read-short",
+    "type": "claim",
+    "name": "reading two: taken from the ending, section III lasts only the moments of the fall, the stunning blow being the rope",
+    "provenance": "INFERENCE",
+    "premises": [
+     "c.fell",
+     "c.end",
+     "c.dead"
+    ]
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n13"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.story",
+    "also": [
+     "c.context"
+    ],
+    "needs": [],
+    "shows": {
+     "stanza": null,
+     "glosses": []
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "rebuild",
+    "type": "concept",
+    "claim": "c.onlooker",
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "stanza": 3,
+     "glosses": []
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "argument",
+     "items": [
+      "m.bridge",
+      "m.visit",
+      "m.walk",
+      "m.body"
+     ],
+     "claims": {
+      "m.bridge": "c.onlooker",
+      "m.visit": "c.evening",
+      "m.walk": "c.day",
+      "m.body": "c.dead"
+     }
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "predict",
+    "type": "condition",
+    "claim": "c.evening",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "stanza": 3,
+     "glosses": [
+      "a.evening"
+     ]
+    },
+    "act": {
+     "type": "transfer",
+     "form": "device",
+     "annotation": "a.evening",
+     "options": [
+      "analepsis",
+      "prolepsis",
+      "summary"
+     ],
+     "choices": [
+      "analepsis",
+      "prolepsis",
+      "summary"
+     ]
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "evidence",
+    "claim": "c.nightfall",
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "stanza": 4,
+     "glosses": [
+      "a.nightfall"
+     ]
+    },
+    "act": {
+     "type": "derive",
+     "form": "line",
+     "annotation": "a.nightfall"
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "name",
+    "type": "concept",
+    "claim": "c.analepsis",
+    "also": [
+     "c.morning",
+     "c.scout"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "stanza": 4,
+     "glosses": [
+      "a.evening",
+      "a.north"
+     ]
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "contrast",
+    "type": "principle",
+    "claim": "c.story-order",
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "stanza": 2,
+     "glosses": [
+      "a.aside"
+     ]
+    }
+   },
+   {
+    "id": "n7",
+    "question": "q1",
+    "kind": "part",
+    "type": "concept",
+    "claim": "c.external",
+    "needs": [
+     "n6"
+    ],
+    "shows": {
+     "stanza": 1,
+     "glosses": [
+      "a.apparently",
+      "a.judge"
+     ]
+    }
+   },
+   {
+    "id": "n8",
+    "question": "q1",
+    "kind": "predict",
+    "type": "condition",
+    "claim": "c.internal",
+    "needs": [
+     "n7"
+    ],
+    "shows": {
+     "stanza": 5,
+     "glosses": [
+      "a.seemed"
+     ]
+    },
+    "act": {
+     "type": "transfer",
+     "form": "device",
+     "annotation": "a.seemed",
+     "options": [
+      "int-focal",
+      "ext-focal",
+      "voice"
+     ],
+     "choices": [
+      "int-focal",
+      "ext-focal",
+      "voice"
+     ]
+    }
+   },
+   {
+    "id": "n9",
+    "question": "q1",
+    "kind": "contrast",
+    "type": "principle",
+    "claim": "c.who",
+    "also": [
+     "c.voice"
+    ],
+    "needs": [
+     "n8"
+    ],
+    "shows": {
+     "stanza": 2,
+     "glosses": [
+      "a.words"
+     ]
+    }
+   },
+   {
+    "id": "n10",
+    "question": "q1",
+    "kind": "part",
+    "type": "concept",
+    "claim": "c.summary",
+    "also": [
+     "c.awake"
+    ],
+    "needs": [
+     "n9"
+    ],
+    "shows": {
+     "stanza": 6,
+     "glosses": [
+      "a.day",
+      "a.ages"
+     ]
+    }
+   },
+   {
+    "id": "n11",
+    "question": "q1",
+    "kind": "contrast",
+    "type": "alternative",
+    "claim": "c.read-long",
+    "also": [
+     "c.night-hedge"
+    ],
+    "needs": [
+     "n10"
+    ],
+    "shows": {
+     "stanza": 7,
+     "glosses": [
+      "a.must"
+     ]
+    }
+   },
+   {
+    "id": "n12",
+    "question": "q1",
+    "kind": "contrast",
+    "type": "alternative",
+    "claim": "c.read-short",
+    "also": [
+     "c.end"
+    ],
+    "needs": [
+     "n11"
+    ],
+    "shows": {
+     "stanza": 8,
+     "glosses": [
+      "a.blow"
+     ]
+    }
+   },
+   {
+    "id": "n13",
+    "question": "q1",
+    "kind": "transfer",
+    "type": "outcome",
+    "claim": "c.dead",
+    "needs": [
+     "n12"
+    ],
+    "shows": {
+     "stanza": 9,
+     "glosses": [
+      "a.dead"
+     ]
+    },
+    "act": {
+     "type": "derive",
+     "form": "line",
+     "annotation": "a.dead"
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Owl Creek Bridge: whose time?",
+   "q1.label": "How long section III lasts",
+   "q1.hook": "How long is section III?",
+   "q1.hookBody": "Section III fills most of Bierce’s story. How long does it last in the story-world, and which sentences decide it? Guess before you read on.",
+   "n1.title": "One story, three sections",
+   "n1.body": "Bierce’s story of a hanging in the Civil War, told in three numbered sections. These lines are its hinges. Read the whole story before you start.",
+   "n2.title": "The order of telling",
+   "n2.body": "Four moments, as you met them reading. Put them back in the order the text tells them, from its first page to its last.",
+   "n3.title": "Which way does it jump?",
+   "n3.body": "Section I ends at the drop. Section II opens on Farquhar’s life, then turns to ‘One evening’ at his gate. At that evening: jump back, forward, or summary?",
+   "n4.title": "When does the evening end?",
+   "n4.body": "Section II tells one evening at Farquhar’s gate. A sentence near its end says when the soldier rode back past the plantation.",
+   "n4.ask": "Type the number of the line that says when section II’s evening ends.",
+   "n5.title": "A jump back: analepsis",
+   "n5.body": "Section II ends ‘after nightfall’, before section I’s sunlit morning. Telling earlier story later is an analepsis. Riding north, the soldier was a Federal scout.",
+   "n6.title": "Story order, telling order",
+   "n6.body": "So the story runs otherwise than the telling: the evening visit first, then the morning on the bridge, then the drop as the sergeant steps aside.",
+   "n7.title": "Seen from outside",
+   "n7.body": "Section I first guesses at the man: ‘apparently’, ‘if one might judge’. The telling knows no more than an onlooker would. Call it external focalization.",
+   "n8.title": "Whose limit holds now?",
+   "n8.body": "Section III: he wakes ‘ages later, it seemed to him’. The telling now keeps to what Farquhar feels. Which name fits that limit?",
+   "n9.title": "Who sees, who speaks",
+   "n9.body": "Internal focalization: Farquhar perceives. Yet his thoughts ‘have here to be set down in words’: a narrator outside the story speaks. Seeing and speaking come apart.",
+   "n10.title": "Text time, story time",
+   "n10.body": "Duration sets text against story time. ‘All that day he traveled’ opens one short paragraph for a whole day: summary. ‘Ages later, it seemed’ is time as felt.",
+   "n11.title": "Reading one: an escape",
+   "n11.body": "Taken as told, III spans a day and a night. The night is told until a break, ‘Doubtless’ sleep or ‘perhaps’ delirium; ‘must have traveled’ infers its length.",
+   "n12.title": "Reading two: a fall",
+   "n12.body": "Taken from the end, section III spans only the fall: ‘a stunning blow upon the back of the neck’ is the rope. The text keeps both readings open.",
+   "n13.title": "Where the death is stated",
+   "n13.body": "One sentence, read last, fixes the death and sends you back to reread section III. Find where the passage states it.",
+   "n13.ask": "Type the number of the line where Farquhar’s death is stated.",
+   "word.line": "line"
+  },
+  "ru": {
+   "title": "Совиный ручей: чьё время?",
+   "q1.label": "Сколько длится раздел III",
+   "q1.hook": "Сколько длится раздел III?",
+   "q1.hookBody": "Раздел III занимает большую часть рассказа Бирса. Сколько он длится в мире истории и какие фразы это решают? Сначала попробуйте угадать.",
+   "n1.title": "Один рассказ, три раздела",
+   "n1.body": "Рассказ Бирса о казни через повешение во время Гражданской войны, в трёх пронумерованных разделах. Эти строки — его опоры. Сначала прочтите весь рассказ.",
+   "n2.title": "Порядок рассказа",
+   "n2.body": "Четыре момента, как они встретились вам при чтении. Расставьте их в том порядке, в каком их рассказывает текст, от первой страницы до последней.",
+   "n3.title": "Куда прыгает текст?",
+   "n3.body": "Раздел I кончается падением. Раздел II начинается с жизни Фаркуара, затем переходит к «однажды вечером» у ворот. Этот вечер: прыжок назад, вперёд или резюме?",
+   "n4.title": "Когда кончается вечер?",
+   "n4.body": "Раздел II рассказывает об одном вечере у ворот Фаркуара. Фраза ближе к концу говорит, когда солдат проехал обратно мимо плантации.",
+   "n4.ask": "Введите номер строки, где сказано, когда кончается вечер раздела II.",
+   "n5.title": "Прыжок назад: аналепсис",
+   "n5.body": "Раздел II кончается «после наступления темноты», раньше солнечного утра раздела I. Рассказ о более раннем позже — это аналепсис. Уехавший на север солдат был федеральным разведчиком.",
+   "n6.title": "Порядок истории и рассказа",
+   "n6.body": "Значит, история идёт иначе, чем рассказ: сначала вечерний визит, потом утро на мосту, потом падение, когда сержант отходит в сторону в строке 10.",
+   "n7.title": "Взгляд снаружи",
+   "n7.body": "Раздел I сначала лишь гадает о человеке: «по-видимому», «если судить по» в строках 2 и 4. Рассказ знает не больше наблюдателя. Это внешняя фокализация.",
+   "n8.title": "Чья граница теперь?",
+   "n8.body": "Раздел III: он приходит в себя «спустя века, как ему показалось», строка 20. Рассказ держится того, что чувствует Фаркуар. Какое название подходит?",
+   "n9.title": "Кто видит, кто говорит",
+   "n9.body": "Внутренняя фокализация: воспринимает Фаркуар. Но его мысли, как сказано в строке 6, приходится излагать словами: говорит рассказчик вне истории. Видеть и говорить — разное.",
+   "n10.title": "Время текста, время истории",
+   "n10.body": "Длительность сопоставляет объём текста со временем истории. Строка 22 открывает один короткий абзац на целый день: это резюме. «Спустя века» в строке 20 — время ощущаемое.",
+   "n11.title": "Прочтение первое: побег",
+   "n11.body": "Если верить рассказу, III длится день и ночь. Ночь рассказана до обрыва: «несомненно» сон или «возможно» бред; «должно быть, он шёл» в строке 24 выводит её длину.",
+   "n12.title": "Прочтение второе: падение",
+   "n12.body": "Если читать от конца, раздел III длится лишь падение: оглушающий удар по затылку в строке 26 — это верёвка. Текст оставляет открытыми оба прочтения.",
+   "n13.title": "Где названа смерть",
+   "n13.body": "Одна фраза, прочитанная последней, утверждает смерть и возвращает вас к разделу III. Найдите, где отрывок её сообщает.",
+   "n13.ask": "Введите номер строки, где сказано о смерти Фаркуара.",
+   "word.line": "строка"
+  }
+ }
+}

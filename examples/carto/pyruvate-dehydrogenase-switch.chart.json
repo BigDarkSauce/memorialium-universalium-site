@@ -1,0 +1,62 @@
+{
+  "id": "pyruvate-dehydrogenase-switch",
+  "kind": "statechart",
+  "title": "The pyruvate dehydrogenase switch",
+  "epistemic": {
+    "represents": "The pyruvate dehydrogenase complex in one liver cell, switched on and off by phosphorylation, by the cell's energy charge and by insulin",
+    "question": "When is pyruvate dehydrogenase working, and what turns it off and on again?",
+    "assumptions": [
+      "The enzyme is active when it is dephosphorylated and inactive when the kinase has put a phosphate on it",
+      "Acetyl-CoA, NADH and ATP turn on the kinase; ADP, pyruvate and Ca2+ turn on the phosphatase",
+      "In the fed state insulin (through Akt) drives pyruvate dehydrogenase on, so fat can be stored"
+    ],
+    "simplifications": [
+      "Only two states of the enzyme are modelled: working and switched off",
+      "Insulin is remembered as a flag; how much of it there is is not modelled",
+      "The other feeding hormones are left out"
+    ],
+    "behaviour": "deterministic",
+    "establishes": [
+      "That the enzyme works only when it is dephosphorylated",
+      "That a high energy charge switches the enzyme off and a low one switches it on",
+      "That insulin is the way the fed state keeps the enzyme on"
+    ],
+    "cannot": [
+      "Say how fast the kinase and phosphatase work",
+      "Say what the acetyl-CoA does once it has been made",
+      "Say how much insulin the fed state means"
+    ],
+    "check": {
+      "kind": "check",
+      "prompt": "The cell has just taken in a meal: insulin is high and the energy charge is high. What is pyruvate dehydrogenase doing?",
+      "options": [
+        { "text": "Off, because a high energy charge switches it off", "why": "Not always: in the fed state insulin drives the enzyme on, so fat can be stored." },
+        { "text": "On, because insulin drives the fed state", "why": "Yes: insulin switches the phosphatase on, the phosphate comes off, and the enzyme can work again." }
+      ],
+      "answer": 1
+    }
+  },
+  "nodes": [
+    { "id": "active", "label": "Working: dephosphorylated, ready to make acetyl-CoA", "kind": "initial" },
+    { "id": "inactive", "label": "Switched off: phosphorylated by the kinase", "kind": "state" }
+  ],
+  "vars": {
+    "phosphate": { "type": "int", "min": 0, "max": 1, "init": 0, "unit": "phosphate", "source": "illustrative" },
+    "energy": { "type": "enum", "values": ["low", "high"], "init": "low", "source": "illustrative" },
+    "fed": { "type": "int", "min": 0, "max": 1, "init": 0, "unit": "meal", "source": "illustrative" }
+  },
+  "edges": [
+    { "id": "energy_rises", "from": "active", "to": "inactive", "label": "the energy charge rises: the kinase is switched on", "guard": "energy == 'low'", "effect": { "phosphate": "1", "energy": "'high'" } },
+    { "id": "energy_falls", "from": "inactive", "to": "active", "label": "the energy charge falls: the phosphatase is switched on", "guard": "energy == 'high'", "effect": { "phosphate": "0", "energy": "'low'" } },
+    { "id": "a_meal_arrives", "from": "active", "to": "active", "label": "a meal arrives and insulin is released", "effect": { "fed": "1" } },
+    { "id": "insulin_switches_on", "from": "inactive", "to": "active", "label": "insulin (Akt) drives the fed state", "guard": "fed == 1", "effect": { "phosphate": "0" } }
+  ],
+  "props": [
+    { "id": "works-only-unphosphorylated", "kind": "invariant", "expr": "state != 'active' || phosphate == 0", "expect": "holds", "text": "The enzyme works only when it is dephosphorylated" },
+    { "id": "off-means-phosphate", "kind": "never", "expr": "state == 'inactive' && phosphate == 0", "expect": "holds", "text": "An enzyme that is switched off always carries the phosphate" },
+    { "id": "high-energy-needs-insulin", "kind": "invariant", "expr": "energy != 'high' || state == 'inactive' || fed == 1", "expect": "holds", "text": "In a high-energy cell the enzyme is off, unless insulin says otherwise" },
+    { "id": "insulin-keeps-it-on", "kind": "reach", "expr": "state == 'active' && energy == 'high'", "expect": "holds", "text": "Insulin is the only way to leave the enzyme on in a high-energy cell" },
+    { "id": "without-insulin-never-on", "kind": "never", "expr": "state == 'active' && fed == 0 && energy == 'high'", "expect": "holds", "text": "Without insulin the enzyme is never left on in a high-energy cell" },
+    { "id": "fed-does-not-keep-it-on", "kind": "never", "expr": "state == 'inactive' && fed == 1", "expect": "violated", "text": "Insulin alone does not hold the enzyme on: a rising energy charge can still switch it off" }
+  ]
+}

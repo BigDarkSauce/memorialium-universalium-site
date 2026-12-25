@@ -1,0 +1,1004 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u5",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Canon (music); Wikipedia: Crab canon; Wikipedia: The Musical Offering; Wikipedia: Fugue",
+  "hash": "1f69f942e2f8c3a8",
+  "unit": "Gödel, Escher, Bach course, lesson 5: canons and fugues. Pages: 1 Canon (music) (revision 1387675968), 2 Crab canon (revision 1306371710), 3 The Musical Offering (revision 1376334483), 4 Fugue (revision 1392645416)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Canon_(music)&oldid=1387675968",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u5.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Canon (music)\" (revision 1387675968), \"Crab canon\" (revision 1306371710), \"The Musical Offering\" (revision 1376334483) and \"Fugue\" (revision 1392645416), CC BY-SA 4.0. The king's theme is Bach's (1747, public domain), read from the score block of \"The Musical Offering\". Bach's crab canon (Canon a 2 cancrizans, public domain) is read from a MIDI file of the Werner Icking Music Archive on IMSLP (file 221462, by Reccmo, 2012; its licence could not be confirmed: only the notes of the public-domain work are used), checked by tests/geb-crab-midi.test.mjs. The dialogues, the staves and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «Canon (music)» (правка 1387675968), «Crab canon» (правка 1306371710), «The Musical Offering» (правка 1376334483) и «Fugue» (правка 1392645416), лицензия CC BY-SA 4.0. Тема короля — Бах (1747, общественное достояние), прочитана из нотного блока статьи «The Musical Offering». Диалоги, нотоносцы и все посчитанные числа сделаны уроком (js/core/geb). Ракоход Баха (Canon a 2 cancrizans, общественное достояние) прочитан из MIDI-файла архива Werner Icking на IMSLP (файл 221462, Reccmo, 2012; лицензию подтвердить не удалось, используются только ноты самого произведения)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I will play the king’s theme from its first note.",
+       "ru": "Я сыграю тему короля с первой ноты."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "And I, at the same moment, from its last.",
+       "ru": "А я в то же время с последней."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then halfway through we pass each other…",
+       "ru": "Тогда на середине мы разминёмся…"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "…and after that the piece walks home backwards, like a crab.",
+       "ru": "…и дальше пьеса пойдёт домой задом наперёд, как рак."
+      }
+     }
+    ]
+   },
+   {
+    "id": "crab",
+    "kind": "canon",
+    "label": {
+     "en": "The king's theme against itself backwards",
+     "ru": "Тема короля и она же задом наперёд"
+    },
+    "line": "c'2 ees | g aes | b, r4 g' | fis2 f | e ees~ | ees4 d des c | b a8 g c4 f | ees2 d | c4",
+    "start": 60,
+    "leadLabel": {
+     "en": "forwards →",
+     "ru": "вперёд →"
+    },
+    "voices": [
+     {
+      "id": "crab",
+      "retro": true,
+      "label": {
+       "en": "← the same tune from its end",
+       "ru": "← та же мелодия с конца"
+      }
+     }
+    ]
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "ground",
+      "say": {
+       "en": "Sing anything you like. I will follow one bar behind.",
+       "ru": "Пой что хочешь. Я пойду следом, на такт позже."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And if I go down, you go down?",
+       "ru": "А если я пойду вниз, ты тоже пойдёшь вниз?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Unless the rule says turn it upside down. Then I climb while you fall.",
+       "ru": "Если правило не велит перевернуть. Тогда я поднимаюсь, пока ты падаешь."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "So you are my echo, my mirror or my shadow, as the rule decides.",
+       "ru": "Выходит, ты моё эхо, моё зеркало или моя тень — как решит правило."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lead",
+    "kind": "canon",
+    "label": {
+     "en": "A leader and its follower",
+     "ru": "Ведущий голос и ведомый"
+    },
+    "line": "c'2 ees | g aes | b, r4 g' | fis2 f",
+    "start": 60,
+    "voices": [
+     {
+      "id": "low",
+      "delay": 4,
+      "transpose": -12,
+      "label": {
+       "en": "follower, an octave lower",
+       "ru": "ведомый, октавой ниже"
+      }
+     }
+    ]
+   },
+   {
+    "id": "mirror",
+    "kind": "canon",
+    "label": {
+     "en": "A follower by another rule",
+     "ru": "Ведомый по другому правилу"
+    },
+    "line": "c'2 ees | g aes | b, r4 g' | fis2 f",
+    "start": 60,
+    "voices": [
+     {
+      "id": "inv",
+      "delay": 4,
+      "about": 72,
+      "label": {
+       "en": "follower, upside down",
+       "ru": "ведомый, вверх ногами"
+      }
+     }
+    ]
+   },
+   {
+    "id": "slow",
+    "kind": "canon",
+    "label": {
+     "en": "A follower at half speed",
+     "ru": "Ведомый вдвое медленнее"
+    },
+    "line": "c'2 ees | g aes | b, r4 g' | fis2 f",
+    "start": 60,
+    "voices": [
+     {
+      "id": "aug",
+      "factor": 2,
+      "transpose": -12,
+      "label": {
+       "en": "follower, twice as slow",
+       "ru": "ведомый, вдвое медленнее"
+      }
+     }
+    ]
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "So far we only turned the king’s theme around. Did Bach write a whole piece that way?",
+       "ru": "Пока мы только разворачивали тему короля. Бах написал так целую пьесу?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Two violins and one page. The second violin starts reading where the first one stops.",
+       "ru": "Две скрипки и одна страница. Вторая скрипка читает её с того места, где кончает первая."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then my last bar is your first, and we meet in the middle.",
+       "ru": "Тогда мой последний такт — твой первый, и мы встречаемся посередине."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Where each of us hears the other become itself.",
+       "ru": "Там, где каждая из нас слышит, как другая становится ею самой."
+      }
+     }
+    ]
+   },
+   {
+    "id": "bach1",
+    "kind": "canon",
+    "label": {
+     "en": "Bach’s crab canon, first half",
+     "ru": "Ракоход Баха, первая половина"
+    },
+    "line": "c'2 ees | g aes | b, r4 g'2 fis f e ees d4 des c | b g c f | ees2 d | c ees | g8 f g c g ees d ees | f g a b c ees, f g | aes d, ees f g f ees d | ees f g aes bes aes g f | g aes bes c des bes aes g | a b c d ees c b a | b c d ees f d g, d' | c d ees f ees d c b | c4 g ees c",
+    "start": 48,
+    "window": [
+     0,
+     36
+    ],
+    "leadLabel": {
+     "en": "violin 1 →",
+     "ru": "первая скрипка →"
+    },
+    "voices": [
+     {
+      "id": "back",
+      "retro": true,
+      "label": {
+       "en": "← violin 2: the same line from its end",
+       "ru": "← вторая скрипка: та же строка с конца"
+      }
+     }
+    ]
+   },
+   {
+    "id": "bach2",
+    "kind": "canon",
+    "label": {
+     "en": "Bach’s crab canon, second half",
+     "ru": "Ракоход Баха, вторая половина"
+    },
+    "line": "c'2 ees | g aes | b, r4 g'2 fis f e ees d4 des c | b g c f | ees2 d | c ees | g8 f g c g ees d ees | f g a b c ees, f g | aes d, ees f g f ees d | ees f g aes bes aes g f | g aes bes c des bes aes g | a b c d ees c b a | b c d ees f d g, d' | c d ees f ees d c b | c4 g ees c",
+    "start": 48,
+    "window": [
+     36,
+     72
+    ],
+    "leadLabel": {
+     "en": "violin 1 →",
+     "ru": "первая скрипка →"
+    },
+    "voices": [
+     {
+      "id": "back",
+      "retro": true,
+      "label": {
+       "en": "← violin 2: the same line from its end",
+       "ru": "← вторая скрипка: та же строка с конца"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.canon",
+    "type": "claim",
+    "name": "a canon imitates a melody after a given duration",
+    "provenance": "SOURCE",
+    "quote": "In music, a canon is a contrapuntal (counterpoint-based) compositional technique that employs a melody with one or more imitations of the melody played after a given duration (e.g., quarter rest, one measure, etc.).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.leader",
+    "type": "claim",
+    "name": "the leader and the follower",
+    "provenance": "SOURCE",
+    "quote": "The initial melody is called the leader (or dux), while the imitative melody, which is played in a different voice, is called the follower (or comes).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.imitate",
+    "type": "claim",
+    "name": "the follower imitates the leader exactly or transformed",
+    "provenance": "SOURCE",
+    "quote": "The follower must imitate the leader, either as an exact replication of its rhythms and intervals or some transformation thereof.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.simple",
+    "type": "claim",
+    "name": "a simple canon imitates at the octave or unison",
+    "provenance": "SOURCE",
+    "quote": "A simple canon (also known as a round) imitates the leader perfectly at the octave or unison.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.inversion",
+    "type": "claim",
+    "name": "in an inversion the follower goes up where the leader goes down",
+    "provenance": "SOURCE",
+    "quote": "Where the leader would go down by a particular interval, the follower goes up by that same interval.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.retro",
+    "type": "claim",
+    "name": "in a retrograde canon the follower goes backward",
+    "provenance": "SOURCE",
+    "quote": "In a retrograde canon, also known as a canon cancrizans (Latin for crab canon, derived from the Latin cancer = crab), the follower accompanies the leader backward (in retrograde).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.augment",
+    "type": "claim",
+    "name": "augmentation doubles the rhythmic values",
+    "provenance": "SOURCE",
+    "quote": "The follower may double the rhythmic values of the leader (augmentation or sloth canon) or it may cut the rhythmic proportions in half (diminution canon).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.palin",
+    "type": "claim",
+    "name": "side by side, the two lines form a palindrome",
+    "provenance": "SOURCE",
+    "quote": "If the two lines were placed next to each other (as opposed to stacked), the lines would form something conceptually similar to a palindrome.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.fabaceae",
+    "type": "claim",
+    "name": "one line played backward against itself",
+    "provenance": "SOURCE",
+    "quote": "It originally referred to a kind of canon in which one line is played backward (e.g. FABACEAE played simultaneously with EAECABAF).",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.theme",
+    "type": "claim",
+    "name": "Bach wrote out the theme of the king",
+    "provenance": "SOURCE",
+    "quote": "He later returned to Leipzig to write out the Thema Regium (\"theme of the king\"):",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.two",
+    "type": "claim",
+    "name": "the Musical Offering holds a crab canon",
+    "provenance": "SOURCE",
+    "quote": "2 Canons a 2 (the first representing a notable example of a crab canon or canon cancrizans)",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.subject",
+    "type": "claim",
+    "name": "a fugue's subject sounds in each voice in turn",
+    "provenance": "SOURCE",
+    "quote": "Most fugues open with a short main theme, called the subject, which then sounds successively in each voice.",
+    "anchor": {
+     "page": 4
+    }
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "a7"
+   },
+   {
+    "id": "q2",
+    "answerNode": "b6"
+   },
+   {
+    "id": "q3",
+    "answerNode": "c6"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.theme",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "a2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "evidence",
+    "claim": "c.theme",
+    "needs": [
+     "a1"
+    ],
+    "shows": {
+     "plate": "crab",
+     "step": 0
+    }
+   },
+   {
+    "id": "a3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.theme",
+    "needs": [
+     "a2"
+    ],
+    "shows": {
+     "plate": "crab",
+     "step": 0
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "crab",
+     "ask": {
+      "what": "beats"
+     }
+    }
+   },
+   {
+    "id": "a4",
+    "question": "q1",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.retro",
+    "needs": [
+     "a3"
+    ],
+    "shows": {
+     "plate": "crab",
+     "step": 1
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "crab",
+     "ask": {
+      "what": "retro",
+      "voice": "crab",
+      "from": 3,
+      "count": 4
+     },
+     "items": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+     ],
+     "values": {
+      "p1": 77,
+      "p2": 72,
+      "p3": 67,
+      "p4": 69
+     },
+     "labels": {
+      "p1": {
+       "en": "F",
+       "ru": "фа"
+      },
+      "p2": {
+       "en": "C",
+       "ru": "до"
+      },
+      "p3": {
+       "en": "G",
+       "ru": "соль"
+      },
+      "p4": {
+       "en": "A",
+       "ru": "ля"
+      }
+     }
+    }
+   },
+   {
+    "id": "a5",
+    "question": "q1",
+    "kind": "transform",
+    "type": "principle",
+    "claim": "c.palin",
+    "needs": [
+     "a4"
+    ],
+    "shows": {
+     "plate": "crab",
+     "step": 1,
+     "marks": [
+      "mirror"
+     ]
+    }
+   },
+   {
+    "id": "a6",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.palin",
+    "needs": [
+     "a5"
+    ],
+    "shows": {
+     "plate": "crab",
+     "step": 2,
+     "marks": [
+      "mirror"
+     ]
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "crab",
+     "ask": {
+      "what": "interval",
+      "at": 26
+     }
+    }
+   },
+   {
+    "id": "a7",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.two",
+    "also": [
+     "c.fabaceae"
+    ],
+    "needs": [
+     "a6"
+    ],
+    "shows": {
+     "plate": "crab",
+     "step": 2,
+     "marks": [
+      "mirror"
+     ]
+    }
+   },
+   {
+    "id": "b1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.canon",
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "b2",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.leader",
+    "also": [
+     "c.simple"
+    ],
+    "needs": [
+     "b1"
+    ],
+    "shows": {
+     "plate": "lead",
+     "step": 1
+    }
+   },
+   {
+    "id": "b3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.canon",
+    "needs": [
+     "b2"
+    ],
+    "shows": {
+     "plate": "lead",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "lead",
+     "ask": {
+      "what": "length"
+     }
+    }
+   },
+   {
+    "id": "b4",
+    "question": "q2",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.inversion",
+    "needs": [
+     "b3"
+    ],
+    "shows": {
+     "plate": "mirror",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "mirror",
+     "ask": {
+      "what": "transform",
+      "voice": "inv"
+     },
+     "options": [
+      "tr",
+      "inv",
+      "ret",
+      "aug"
+     ],
+     "choices": [
+      "tr",
+      "inv",
+      "ret",
+      "aug"
+     ],
+     "values": {
+      "tr": "transposition",
+      "inv": "inversion",
+      "ret": "retrograde",
+      "aug": "augmentation"
+     },
+     "labels": {
+      "tr": {
+       "en": "transposition",
+       "ru": "перенос"
+      },
+      "inv": {
+       "en": "inversion",
+       "ru": "обращение"
+      },
+      "ret": {
+       "en": "retrograde",
+       "ru": "ракоход"
+      },
+      "aug": {
+       "en": "augmentation",
+       "ru": "увеличение"
+      }
+     }
+    }
+   },
+   {
+    "id": "b5",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.augment",
+    "needs": [
+     "b4"
+    ],
+    "shows": {
+     "plate": "slow",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "slow",
+     "ask": {
+      "what": "length"
+     }
+    }
+   },
+   {
+    "id": "b6",
+    "question": "q2",
+    "kind": "recap",
+    "type": "principle",
+    "claim": "c.subject",
+    "also": [
+     "c.imitate"
+    ],
+    "needs": [
+     "b5"
+    ],
+    "shows": {
+     "plate": "lead",
+     "step": 2
+    }
+   },
+   {
+    "id": "c1",
+    "question": "q3",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.two",
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "c2",
+    "question": "q3",
+    "kind": "whole",
+    "type": "evidence",
+    "claim": "c.two",
+    "needs": [
+     "c1"
+    ],
+    "shows": {
+     "plate": "bach1",
+     "step": 0
+    }
+   },
+   {
+    "id": "c3",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.two",
+    "needs": [
+     "c2"
+    ],
+    "shows": {
+     "plate": "bach2",
+     "step": 0
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "bach1",
+     "ask": {
+      "what": "beats"
+     }
+    }
+   },
+   {
+    "id": "c4",
+    "question": "q3",
+    "kind": "transform",
+    "type": "mechanism",
+    "claim": "c.retro",
+    "needs": [
+     "c3"
+    ],
+    "shows": {
+     "plate": "bach1",
+     "step": 1,
+     "marks": [
+      "mirror"
+     ]
+    }
+   },
+   {
+    "id": "c5",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.fabaceae",
+    "needs": [
+     "c4"
+    ],
+    "shows": {
+     "plate": "bach2",
+     "step": 1,
+     "marks": [
+      "mirror"
+     ]
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "bach2",
+     "ask": {
+      "what": "transform",
+      "voice": "back"
+     },
+     "options": [
+      "tr",
+      "inv",
+      "ret",
+      "aug"
+     ],
+     "choices": [
+      "tr",
+      "inv",
+      "ret",
+      "aug"
+     ],
+     "values": {
+      "tr": "transposition",
+      "inv": "inversion",
+      "ret": "retrograde",
+      "aug": "augmentation"
+     },
+     "labels": {
+      "tr": {
+       "en": "transposition",
+       "ru": "перенос"
+      },
+      "inv": {
+       "en": "inversion",
+       "ru": "обращение"
+      },
+      "ret": {
+       "en": "retrograde",
+       "ru": "ракоход"
+      },
+      "aug": {
+       "en": "augmentation",
+       "ru": "увеличение"
+      }
+     }
+    }
+   },
+   {
+    "id": "c6",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.palin",
+    "also": [
+     "c.two"
+    ],
+    "needs": [
+     "c5"
+    ],
+    "shows": {
+     "plate": "bach2",
+     "step": 1,
+     "marks": [
+      "mirror"
+     ]
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Canons and fugues",
+   "q1.label": "A tune against itself",
+   "q1.hook": "Can a tune meet itself?",
+   "q1.hookBody": "One voice plays the king's theme forwards while another plays it from the end. Halfway, they cross.",
+   "q2.label": "A follower and its rule",
+   "q2.hook": "How does a follower follow?",
+   "q2.hookBody": "A canon is one line and a rule: wait, move it, turn it over, slow it down. The follower is the rule applied.",
+   "a1.title": "The king's theme",
+   "a1.body": "A king handed Bach a theme, and Bach wrote it out. Everything in this lesson grows from it.",
+   "a2.title": "The theme alone",
+   "a2.body": "Here it is on one staff: 22 notes and a rest, in bars of two half notes.",
+   "a3.title": "Count the beats",
+   "a3.body": "A half note lasts two quarter beats, a quarter one, an eighth half a beat. Add up the whole theme.",
+   "a3.ask": "How many quarter beats does the theme last?",
+   "a4.title": "Read it backwards",
+   "a4.body": "The lower voice plays the theme from its last note back. Put its fourth to seventh notes in order.",
+   "a5.title": "A palindrome in time",
+   "a5.body": "Side by side, the two lines form a palindrome. At the middle the voices trade places.",
+   "a6.title": "Read an interval",
+   "a6.body": "Between the staves stands the interval wherever either voice changes, in semitones modulo 12. One is hidden.",
+   "a6.ask": "After 26 beats, how many semitones apart are the voices, modulo 12?",
+   "a7.title": "A crab canon",
+   "a7.body": "Bach's offering to the king holds such a crab canon. Played backwards, the piece is itself with the voices exchanged.",
+   "b1.title": "One line, imitated",
+   "b1.body": "A canon plays a melody against its own imitation, which starts after a given time.",
+   "b2.title": "Leader and follower",
+   "b2.body": "The leader starts; the follower copies it an octave lower, entering one bar later.",
+   "b3.title": "How long together?",
+   "b3.body": "The leader lasts 16 beats. The follower waits 4 beats, then plays all of it.",
+   "b3.ask": "How many beats until the follower falls silent?",
+   "b4.title": "Name the rule",
+   "b4.body": "This follower answers each step of the leader with a step of the same size. Which rule makes it?",
+   "b5.title": "Twice as slow",
+   "b5.body": "Here the follower doubles every length of the leader and starts with it, an octave lower.",
+   "b5.ask": "How many beats does the slow follower last?",
+   "b6.title": "From canon to fugue",
+   "b6.body": "A fugue grows from the same seed: a short subject sounding in each voice in turn, each entry the subject moved by a rule.",
+   "q3.label": "Bach’s own crab canon",
+   "q3.hook": "Bach’s own crab canon",
+   "q3.hookBody": "The Musical Offering opens its canons with a crab canon: one line for two violins, the second playing it from the end.",
+   "c1.title": "A whole canon backwards",
+   "c1.body": "The first of the canons on the king’s theme is a crab canon. Here is all of it, as two violins play it.",
+   "c2.title": "The theme, then a run",
+   "c2.body": "The first violin starts with the king’s theme in long notes, then runs on in quick ones until the end.",
+   "c3.title": "How long is it?",
+   "c3.body": "Count the whole line, both halves: half notes are two beats, quarters one, eighths half a beat.",
+   "c3.ask": "Quarter beats in the first violin’s line",
+   "c4.title": "The second violin enters",
+   "c4.body": "The second violin plays the same page from its last note to its first, at the same time. The dashed line marks the middle.",
+   "c5.title": "Name the rule",
+   "c5.body": "The second half: which rule makes the second violin from the first? The program tries each rule against every note.",
+   "c6.title": "A palindrome in time",
+   "c6.body": "Played backwards, the whole canon is itself with the violins swapped: side by side the two lines read like a palindrome."
+  },
+  "ru": {
+   "title": "Каноны и фуги",
+   "q1.label": "Мелодия против себя",
+   "q1.hook": "Встретит ли мелодия себя?",
+   "q1.hookBody": "Один голос играет тему короля с начала, другой — с конца. На середине они встречаются.",
+   "q2.label": "Ведомый и его правило",
+   "q2.hook": "Как ведомый идёт следом?",
+   "q2.hookBody": "Канон — это одна линия и правило: подождать, сдвинуть, перевернуть, замедлить. Ведомый голос — применённое правило.",
+   "a1.title": "Тема короля",
+   "a1.body": "Король дал Баху тему, и Бах её записал. Всё в этом уроке вырастает из неё.",
+   "a2.title": "Тема одна",
+   "a2.body": "Вот она на одном нотоносце: 22 ноты и пауза, в тактах по две половинные.",
+   "a3.title": "Сосчитайте доли",
+   "a3.body": "Половинная длится две четверти, четвертная — одну, восьмая — полдоли. Сложите всю тему.",
+   "a3.ask": "Сколько четвертей длится тема?",
+   "a4.title": "Прочитайте с конца",
+   "a4.body": "Нижний голос играет тему от последней ноты назад. Расставьте по порядку его ноты с четвёртой по седьмую.",
+   "a5.title": "Палиндром во времени",
+   "a5.body": "Если положить линии рядом, выйдет палиндром. На середине голоса меняются местами.",
+   "a6.title": "Прочитайте интервал",
+   "a6.body": "Между нотоносцами стоит интервал там, где меняется хоть один голос, в полутонах по модулю 12. Один скрыт.",
+   "a6.ask": "Сколько полутонов между голосами после 26 долей, по модулю 12?",
+   "a7.title": "Ракоходный канон",
+   "a7.body": "В приношении Баха королю есть такой ракоходный канон. Сыгранная задом наперёд, пьеса — она же, только голоса поменялись.",
+   "b1.title": "Одна линия и подражание",
+   "b1.body": "Канон играет мелодию вместе с её подражанием, которое вступает через заданное время.",
+   "b2.title": "Ведущий и ведомый",
+   "b2.body": "Ведущий голос начинает, ведомый повторяет его октавой ниже, вступая на такт позже.",
+   "b3.title": "Сколько звучат вместе?",
+   "b3.body": "Ведущий длится 16 долей. Ведомый ждёт 4 доли, а потом играет его целиком.",
+   "b3.ask": "Через сколько долей смолкнет ведомый?",
+   "b4.title": "Назовите правило",
+   "b4.body": "Этот ведомый отвечает на каждый шаг ведущего шагом той же величины. Какое правило его делает?",
+   "b5.title": "Вдвое медленнее",
+   "b5.body": "Здесь ведомый удваивает каждую длительность ведущего и начинает вместе с ним, октавой ниже.",
+   "b5.ask": "Сколько долей длится медленный ведомый?",
+   "b6.title": "От канона к фуге",
+   "b6.body": "Фуга растёт из того же зерна: короткая тема звучит по очереди в каждом голосе, и каждое вступление — тема, сдвинутая правилом.",
+   "q3.label": "Ракоход самого Баха",
+   "q3.hook": "Ракоход самого Баха",
+   "q3.hookBody": "Каноны «Музыкального приношения» открывает ракоход: одна строка для двух скрипок, вторая играет её с конца.",
+   "c1.title": "Целый канон задом наперёд",
+   "c1.body": "Первый из канонов на тему короля — ракоход. Вот он целиком, как его играют две скрипки.",
+   "c2.title": "Тема, потом бег",
+   "c2.body": "Первая скрипка начинает темой короля в долгих нотах, а дальше бежит быстрыми до конца.",
+   "c3.title": "Какой он длины?",
+   "c3.body": "Сосчитайте всю строку, обе половины: половинная — две доли, четверть — одна, восьмая — половина доли.",
+   "c3.ask": "Четвертей в строке первой скрипки",
+   "c4.title": "Вступает вторая скрипка",
+   "c4.body": "Вторая скрипка играет ту же страницу с последней ноты до первой, одновременно с первой. Пунктир отмечает середину.",
+   "c5.title": "Назовите правило",
+   "c5.body": "Вторая половина: какое правило делает вторую скрипку из первой? Программа проверяет каждое правило по всем нотам.",
+   "c6.title": "Палиндром во времени",
+   "c6.body": "Сыгранный назад, весь канон совпадает с собой, только скрипки меняются местами: рядом две строки читаются как палиндром."
+  }
+ }
+}

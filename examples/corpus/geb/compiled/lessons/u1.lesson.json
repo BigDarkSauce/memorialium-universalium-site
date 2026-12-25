@@ -1,0 +1,147 @@
+{
+ "format": "mu-lesson/2",
+ "id": "geb-u1",
+ "authored": "hand",
+ "languages": ["en", "ru"],
+ "source": {
+  "name": "Wikipedia: MU puzzle; Wikipedia: Formal system",
+  "hash": "ef592bd92fa16b65",
+  "unit": "Gödel, Escher, Bach course, lesson 1: the MIU game. Pages: 1 MU puzzle (revision 1375248847), 2 Formal system (revision 1391189977)",
+  "url": "https://en.wikipedia.org/w/index.php?title=MU_puzzle&oldid=1375248847",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/geb/units/u1.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"MU puzzle\" (revision 1375248847) and \"Formal system\" (revision 1391189977), CC BY-SA 4.0. The dialogue, the plates and every computed number are the lesson's own, made by js/core/geb.",
+  "ru": "Цитаты из статей английской Википедии «MU puzzle» (правка 1375248847) и «Formal system» (правка 1391189977), лицензия CC BY-SA 4.0. Диалог, рисунки и все посчитанные числа сделаны уроком (js/core/geb)."
+ },
+ "pattern": { "id": "C1" },
+ "latinNames": ["MI", "MU", "MIU", "MIIIIIIII", "MIIUII"],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk", "kind": "dialogue", "label": { "en": "Figure and Ground", "ru": "Фигура и Фон" },
+    "lines": [
+     { "who": "figure", "say": { "en": "I have one M, one I and four small rules. MU must be in here somewhere.", "ru": "У меня одно M, одно I и четыре маленьких правила. MU где-то здесь." } },
+     { "who": "ground", "say": { "en": "Count the I in everything you make. Tell me when you reach zero.", "ru": "Считай I во всём, что получаешь. Скажи, когда дойдёшь до нуля." } },
+     { "who": "figure", "say": { "en": "Two, four, one, two… never zero. Is a rule hiding it, or is it my counting?", "ru": "Два, четыре, один, два… нуля нет. Это правило его прячет или мой счёт?" } },
+     { "who": "ground", "say": { "en": "Neither. You just stepped outside the game to look at it.", "ru": "Ни то ни другое. Ты просто вышла из игры, чтобы взглянуть на неё." } }
+    ]
+   },
+   { "id": "tree", "kind": "miu-tree", "label": { "en": "Everything MI yields, step by step", "ru": "Всё, что выводится из MI, шаг за шагом" }, "start": "MI", "depth": 4, "goal": "MU" },
+   {
+    "id": "chain", "kind": "miu-chain", "label": { "en": "A stated derivation, every step checked", "ru": "Заявленный вывод, каждый шаг проверен" },
+    "chain": ["MI", 2, "MII", 2, "MIIII", 2, "MIIIIIIII", 2, "MIIIIIIIIIIIIIIII", 3, "MIIIIIIIUIIIIII", 3, "MIIIIIIIUUIII", 1, "MIIIIIIIUUIIIU", 3, "MIIIIIIIUUUU", 4, "MIIIIIIIUU", 4, "MIIIIIII", 3, "MIIUII"]
+   },
+   {
+    "id": "tail", "kind": "miu-chain", "label": { "en": "Five strings from the middle of it", "ru": "Пять строк из его середины" },
+    "chain": ["MIIIIIIIUUIII", 1, "MIIIIIIIUUIIIU", 3, "MIIIIIIIUUUU", 4, "MIIIIIIIUU", 4, "MIIIIIII"]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   { "id": "c.puzzle", "type": "claim", "name": "the puzzle: start from MI and reach MU with the rules", "provenance": "SOURCE", "quote": "The MU puzzle asks one to start with the \"axiomatic\" string MI and transform it into the string MU using in each step one of the following transformation rules:", "anchor": { "page": 1 } },
+   { "id": "c.formal", "type": "claim", "name": "a formal system deduces theorems from axioms by rules of inference", "provenance": "SOURCE", "quote": "A formal system (also called a deductive system, logical calculus, or formalism) is an abstract structure and formalization of an axiomatic system used for deducing, using rules of inference, theorems from axioms.", "anchor": { "page": 2 } },
+   { "id": "c.invariant", "type": "claim", "name": "only rules two and three change the count of I: one doubles it, the other takes away three", "provenance": "SOURCE", "quote": "In this case, one can look at the total number of I in a string. Only the second and third rules change this number. In particular, rule two will double it while rule three will reduce it by 3.", "anchor": { "page": 1 } },
+   { "id": "c.notdiv", "type": "claim", "name": "in every string made from MI the count of I is not divisible by three", "provenance": "SOURCE", "quote": "Now, the invariant property is that, in any string produced when starting with MI, the number of I is not divisible by 3:", "anchor": { "page": 1 } },
+   { "id": "c.solved", "type": "claim", "name": "MU is not a theorem of MIU", "provenance": "SOURCE", "quote": "The puzzle cannot be solved: it is impossible to change the string MI into MU by repeatedly applying the given rules. In other words, MU is not a theorem of the MIU formal system.", "anchor": { "page": 1 } },
+   { "id": "c.outside", "type": "claim", "name": "the proof steps outside the system", "provenance": "SOURCE", "quote": "To prove this, one must step \"outside\" the formal system itself.", "anchor": { "page": 1 } },
+   { "id": "c.chain", "type": "claim", "name": "a worked derivation from MI to MIIUII", "provenance": "SOURCE", "quote": "MI 2→ MII 2→ MIIII 2→ MIIIIIIII 2→ MIIIIIIIIIIIIIIII 3→ MIIIIIIIUIIIIII 3→ MIIIIIIIUUIII 1→ MIIIIIIIUUIIIU 3→ MIIIIIIIUUUU 4→ MIIIIIIIUU 4→ MIIIIIII 3→ MIIUII.", "anchor": { "page": 1 } },
+   { "id": "c.criterion", "type": "claim", "name": "a string is derivable exactly when three properties hold", "provenance": "SOURCE", "quote": "More generally, an arbitrarily given string x can be derived from MI by the above four rules if, and only if, x respects the three following properties:", "anchor": { "page": 1 } },
+   { "id": "c.search", "type": "claim", "name": "a search inside the system would run forever without learning it is futile", "provenance": "SOURCE", "quote": "Working within the system, an algorithm could successively generate every valid string of symbols in an attempt to generate MU, and though it would never succeed, it would search forever, never deducing that the quest was futile.", "anchor": { "page": 1 } }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [{ "id": "q1", "answerNode": "n6" }, { "id": "q2", "answerNode": "m4" }],
+  "nodes": [
+   { "id": "n1", "question": "q1", "kind": "pose", "type": "concept", "claim": "c.puzzle", "needs": [], "shows": { "plate": "talk" } },
+   { "id": "n2", "question": "q1", "kind": "whole", "type": "concept", "claim": "c.formal", "needs": ["n1"], "shows": { "plate": "tree", "step": 3 } },
+   { "id": "n3", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.formal", "needs": ["n2"], "shows": { "plate": "tree", "step": 4 },
+     "act": { "type": "derive", "form": "value", "plate": "tree", "ask": { "what": "layer", "layer": 3 } } },
+   { "id": "n4", "question": "q1", "kind": "transform", "type": "principle", "claim": "c.invariant", "needs": ["n3"], "shows": { "plate": "tree", "step": 4, "marks": ["mod"] } },
+   { "id": "n5", "question": "q1", "kind": "derive", "type": "mechanism", "claim": "c.invariant", "needs": ["n4"], "shows": { "plate": "tree", "step": 4, "marks": ["mod"] },
+     "act": { "type": "derive", "form": "value", "plate": "tree", "ask": { "what": "count-i", "string": "MIIIIIIIIIIIIIIII" } } },
+   { "id": "n6", "question": "q1", "kind": "reveal", "type": "outcome", "claim": "c.solved", "also": ["c.notdiv", "c.outside"], "needs": ["n5"], "shows": { "plate": "tree", "step": 4, "marks": ["mod", "goal"] } },
+   { "id": "m1", "question": "q2", "kind": "whole", "type": "evidence", "claim": "c.chain", "needs": [], "shows": { "plate": "chain" } },
+   { "id": "m2", "question": "q2", "kind": "predict", "type": "mechanism", "claim": "c.chain", "needs": ["m1"], "shows": { "plate": "chain" },
+     "act": { "type": "transfer", "form": "pick", "plate": "chain", "ask": { "what": "rule", "index": 9 }, "options": ["r1", "r2", "r3", "r4"], "choices": ["r1", "r2", "r3", "r4"],
+       "values": { "r1": 1, "r2": 2, "r3": 3, "r4": 4 },
+       "labels": { "r1": { "en": "rule 1: xI → xIU", "ru": "правило 1: к концу на I дописать U" }, "r2": { "en": "rule 2: Mx → Mxx", "ru": "правило 2: удвоить всё после M" }, "r3": { "en": "rule 3: III → U", "ru": "правило 3: три I подряд заменить на U" }, "r4": { "en": "rule 4: UU → nothing", "ru": "правило 4: вычеркнуть две U подряд" } } } },
+   { "id": "m3", "question": "q2", "kind": "rebuild", "type": "mechanism", "claim": "c.chain", "needs": ["m2"], "shows": { "plate": "tail" },
+     "act": { "type": "rebuild", "form": "order", "plate": "tail", "ask": { "what": "chain" }, "items": ["s1", "s2", "s3", "s4", "s5"],
+       "values": { "s1": "MIIIIIIIUUIII", "s2": "MIIIIIIIUUIIIU", "s3": "MIIIIIIIUUUU", "s4": "MIIIIIIIUU", "s5": "MIIIIIII" },
+       "labels": { "s1": { "en": "M I⁷ U² I³", "ru": "строка M I⁷ U² I³" }, "s2": { "en": "M I⁷ U² I³ U", "ru": "строка M I⁷ U² I³ U" }, "s3": { "en": "M I⁷ U⁴", "ru": "строка M I⁷ U⁴" }, "s4": { "en": "M I⁷ U²", "ru": "строка M I⁷ U²" }, "s5": { "en": "M I⁷", "ru": "строка M I⁷" } } } },
+   { "id": "m4", "question": "q2", "kind": "recap", "type": "principle", "claim": "c.criterion", "also": ["c.search"], "needs": ["m3"], "shows": { "plate": "tree", "step": 4, "marks": ["mod", "goal"] } }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "The MIU game",
+   "q1.label": "Can MI become MU?",
+   "q1.hook": "Can MI become MU?",
+   "q1.hookBody": "Three letters, one starting string and four rules. Play the game, then step outside it and ask what it can never make.",
+   "q2.label": "Checking a long derivation",
+   "q2.hook": "Is every step allowed?",
+   "q2.hookBody": "A derivation is a chain of strings, each made from the one before by a rule. A machine can check every link.",
+   "n1.title": "A game of strings",
+   "n1.body": "The puzzle: start from MI, apply one rule at a time, and try to reach MU.",
+   "n2.title": "Rules make theorems",
+   "n2.body": "Like any formal system, MIU deduces theorems from an axiom by rules. Each new string hangs under the one it came from, with its rule's number.",
+   "n3.title": "Grow the tree",
+   "n3.body": "Apply every rule to every string of step two. Count only strings that have not appeared before.",
+   "n3.ask": "New strings at step three",
+   "n4.title": "Count the I",
+   "n4.body": "Only rules two and three change the number of I: rule two doubles it, rule three takes three away. Each disc shows that number modulo 3.",
+   "n5.title": "Doubling never helps",
+   "n5.body": "Rule two applied to MIIIIIIII doubles its I. A doubled count that was not divisible by 3 still is not.",
+   "n5.ask": "How many I does rule two give from MIIIIIIII?",
+   "n6.title": "MU is not a theorem",
+   "n6.body": "Every string made from MI has a count of I not divisible by 3. MU has none, and zero is divisible by 3: the puzzle cannot be solved.",
+   "m1.title": "A derivation, checked",
+   "m1.body": "The source gives a derivation from MI to MIIUII. Every step on the plate was checked: each string follows from the one above by its rule.",
+   "m2.title": "Name the rule",
+   "m2.body": "One rule is hidden. Which rule turns MIIIIIIIUUUU into MIIIIIIIUU?",
+   "m3.title": "Put the links back",
+   "m3.body": "Five strings from the middle; runs are written as powers: I⁷ is seven I. Put them in the one order where each follows from the last.",
+   "m4.title": "A test from outside",
+   "m4.body": "Outside the system a test decides: one M first, then only I and U, and a count of I not divisible by 3. Inside, a search never ends."
+  },
+  "ru": {
+   "title": "Игра MIU",
+   "q1.label": "Достижима ли цель игры?",
+   "q1.hook": "Достижима ли цель игры?",
+   "q1.hookBody": "Три буквы, одна начальная строка и четыре правила. Сыграйте, а потом выйдите из игры и спросите, чего она никогда не даст.",
+   "q2.label": "Проверка длинного вывода",
+   "q2.hook": "Разрешён ли каждый шаг?",
+   "q2.hookBody": "Вывод — это цепочка строк, каждая получена из предыдущей по правилу. Машина может проверить каждое звено.",
+   "n1.title": "Игра со строками",
+   "n1.body": "Головоломка: начните с MI, применяйте по одному правилу и попробуйте получить MU.",
+   "n2.title": "Правила дают теоремы",
+   "n2.body": "Как любая формальная система, MIU выводит теоремы из аксиомы по правилам. Новая строка висит под той, из которой получена, с номером правила.",
+   "n3.title": "Вырастите дерево",
+   "n3.body": "Примените каждое правило к каждой строке второго шага. Считайте только строки, которых раньше не было.",
+   "n3.ask": "Новых строк на третьем шаге",
+   "n4.title": "Посчитайте I",
+   "n4.body": "Число I меняют только правила два и три: второе его удваивает, третье отнимает три. Каждый кружок показывает это число по модулю 3.",
+   "n5.title": "Удвоение не поможет",
+   "n5.body": "Правило два, применённое к MIIIIIIII, удваивает число I. Удвоенное число, не делившееся на 3, по-прежнему не делится.",
+   "n5.ask": "Сколько I даст правило два из MIIIIIIII?",
+   "n6.title": "Цель — не теорема",
+   "n6.body": "У каждой строки из MI число I не делится на 3. В MU их нет, а ноль на 3 делится: головоломка не решается.",
+   "m1.title": "Вывод, проверенный",
+   "m1.body": "Источник даёт вывод из MI в MIIUII. Каждый шаг на листе проверен: строка следует из верхней по своему правилу.",
+   "m2.title": "Назовите правило",
+   "m2.body": "Одно правило скрыто. Какое правило превращает девятую строку в десятую?",
+   "m3.title": "Верните звенья",
+   "m3.body": "Пять строк из середины вывода; повторы записаны степенью: I⁷ — это семь I. Расставьте их так, чтобы каждая следовала из предыдущей.",
+   "m4.title": "Проверка снаружи",
+   "m4.body": "Снаружи решает простая проверка: сначала одно M, потом I и U, и число I не делится на 3. Внутри поиск никогда не остановится."
+  }
+ }
+}

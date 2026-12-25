@@ -1,0 +1,116 @@
+{
+  "format": "mu-lesson/2",
+  "id": "s7-b2-igneous",
+  "lang": "en",
+  "title": { "en": "Naming an igneous rock", "ru": "Как назвать магматическую породу" },
+  "question": { "en": "Which two facts decide a rock's name?", "ru": "Какие два признака определяют название породы?" },
+  "attribution": {
+    "en": "Physical Geology – 2nd Edition by Steven Earle (BCcampus, 2019), used under CC BY 4.0. Adapted: passages selected into a lesson; the six specimens are examples made for it.",
+    "ru": "Physical Geology – 2nd Edition, Steven Earle (BCcampus, 2019), по лицензии CC BY 4.0. Адаптировано: фрагменты отобраны в урок; шесть образцов придуманы для него."
+  },
+  "pattern": { "id": "B2" },
+  "source": {
+    "file": "s7-b2-igneous.source.json",
+    "hash": "8d568beb07dec675",
+    "pages": { "12": 2, "119": 20, "130": 22, "143": 23, "149": 24, "154": 25, "187": 32 },
+    "title": "Physical Geology, 2nd edition, Chapter 3 Intrusive Igneous Rocks (Steven Earle, BCcampus, 2019)",
+    "url": "https://opentextbc.ca/physicalgeology2ed/wp-content/uploads/sites/298/2019/08/Physical-Geology-2nd-Edition-Chapter-3-Intrusive-Igneous-Rocks.pdf",
+    "licence": "CC BY 4.0, as the book's page states (checked 2026-11-16); figures in the extracted text say CC BY",
+    "attribution": "Physical Geology – 2nd Edition by Steven Earle is used under a Creative Commons Attribution 4.0 International Licence"
+  },
+  "model": {
+    "format": "mu-class/1",
+    "cols": {
+      "attr": "ferro", "unit": "%", "min": 1, "max": 100,
+      "name": { "en": "Dark (ferromagnesian) minerals", "ru": "Темноцветные (железисто-магнезиальные) минералы" },
+      "bands": [
+        { "id": "felsic", "name": { "en": "felsic", "ru": "кислые" }, "min": 1, "max": 20,
+          "quote": { "block": 130, "text": "felsic rocks can have between 1% and 20% ferromagnesian silicates" } },
+        { "id": "intermediate", "name": { "en": "intermediate", "ru": "средние" }, "min": 20, "max": 50, "maxIncl": true,
+          "quote": { "block": 130, "text": "Intermediate rocks have between 20% and 50% ferromagnesian silicates" } },
+        { "id": "mafic", "name": { "en": "mafic", "ru": "основные" }, "min": 50, "minExcl": true, "max": 100, "maxIncl": true,
+          "quote": { "block": 130, "text": "mafic rocks have 50% to 100% ferromagnesian silicates" } }
+      ]
+    },
+    "rows": {
+      "attr": "texture",
+      "name": { "en": "Grain size (texture)", "ru": "Размер зёрен (структура)" },
+      "values": [
+        { "id": "phaneritic", "name": { "en": "phaneritic", "ru": "фанеритовая" }, "clue": { "en": "crystals you can see", "ru": "кристаллы видны" },
+          "quote": { "block": 149, "text": "we use the term phaneritic (from the Greek word phaneros meaning visible) to describe that" } },
+        { "id": "aphanitic", "name": { "en": "aphanitic", "ru": "афанитовая" }, "clue": { "en": "crystals too small to see", "ru": "кристаллы не видны" },
+          "quote": { "block": 149, "text": "If the crystals are too small to distinguish, which is typical of most volcanic rocks, we use the term aphanitic" } }
+      ],
+      "hedge": { "block": 187, "text": "Most intrusive igneous rocks are phaneritic (crystals are visible to the naked eye)." }
+    },
+    "classes": [
+      { "id": "granite", "name": { "en": "Granite", "ru": "Гранит" }, "col": "felsic", "row": "phaneritic", "quote": { "block": 154, "text": "Intrusive | Granite | Diorite | Gabbro | Peridotite" } },
+      { "id": "rhyolite", "name": { "en": "Rhyolite", "ru": "Риолит" }, "col": "felsic", "row": "aphanitic", "quote": { "block": 154, "text": "Extrusive | Rhyolite | Andesite | Basalt | Komatiite" } },
+      { "id": "diorite", "name": { "en": "Diorite", "ru": "Диорит" }, "col": "intermediate", "row": "phaneritic", "quote": { "block": 154, "text": "Intrusive | Granite | Diorite | Gabbro | Peridotite" } },
+      { "id": "andesite", "name": { "en": "Andesite", "ru": "Андезит" }, "col": "intermediate", "row": "aphanitic", "quote": { "block": 154, "text": "Extrusive | Rhyolite | Andesite | Basalt | Komatiite" } },
+      { "id": "gabbro", "name": { "en": "Gabbro", "ru": "Габбро" }, "col": "mafic", "row": "phaneritic", "quote": { "block": 154, "text": "Intrusive | Granite | Diorite | Gabbro | Peridotite" } },
+      { "id": "basalt", "name": { "en": "Basalt", "ru": "Базальт" }, "col": "mafic", "row": "aphanitic", "quote": { "block": 154, "text": "Extrusive | Rhyolite | Andesite | Basalt | Komatiite" } }
+    ],
+    "edges": [
+      { "id": "e20", "at": 20, "owner": "intermediate", "resolved": true,
+        "text": { "en": "At exactly 20% we count the rock as intermediate (our reading): the summary says felsic rocks have less than 20%, though the earlier text gives 20% to both.", "ru": "Ровно 20% мы считаем средней породой (наше прочтение): в итогах у кислых меньше 20%, хотя выше 20% отнесены к обоим классам." },
+        "quote": { "block": 187, "text": "Felsic igneous rocks have less than 20% ferromagnesian silicates" } },
+      { "id": "e50", "at": 50, "owner": "intermediate", "resolved": true,
+        "text": { "en": "At exactly 50% we count the rock as intermediate (our reading): the summary says mafic rocks have more than 50%, though the earlier text gives 50% to both.", "ru": "Ровно 50% мы считаем средней породой (наше прочтение): в итогах у основных больше 50%, хотя выше 50% отнесены к обоим классам." },
+        "quote": { "block": 187, "text": "Mafic igneous rocks have more than 50% ferromagnesian silicates" } }
+    ],
+    "items": [
+      { "id": "x-granite", "basis": "illustration", "name": { "en": "pale rock, 10% dark, coarse", "ru": "светлая, 10% тёмных, крупная" }, "values": { "ferro": 10, "texture": "phaneritic" }, "class": "granite" },
+      { "id": "x-rhyolite", "basis": "illustration", "name": { "en": "pale lava rock, 15% dark", "ru": "светлая лава, 15% тёмных" }, "values": { "ferro": 15, "texture": "aphanitic" }, "class": "rhyolite" },
+      { "id": "x-diorite", "basis": "illustration", "name": { "en": "grey rock, 35% dark, coarse", "ru": "серая, 35% тёмных, крупная" }, "values": { "ferro": 35, "texture": "phaneritic" }, "class": "diorite" },
+      { "id": "x-andesite", "basis": "illustration", "name": { "en": "grey lava rock, 30% dark", "ru": "серая лава, 30% тёмных" }, "values": { "ferro": 30, "texture": "aphanitic" }, "class": "andesite" },
+      { "id": "x-gabbro", "basis": "illustration", "name": { "en": "dark rock, 65% dark, coarse", "ru": "тёмная, 65% тёмных, крупная" }, "values": { "ferro": 65, "texture": "phaneritic" }, "class": "gabbro" },
+      { "id": "x-basalt", "basis": "illustration", "name": { "en": "dark lava rock, 70% dark", "ru": "тёмная лава, 70% тёмных" }, "values": { "ferro": 70, "texture": "aphanitic" }, "class": "basalt" },
+      { "id": "x-porphyry", "basis": "illustration", "name": { "en": "grey rock, 40% dark, two crystal sizes", "ru": "серая, 40% тёмных, два размера кристаллов" }, "values": { "ferro": 40, "texture": "phaneritic" }, "clue": "mixed" },
+      { "id": "s-dyke", "basis": "stated", "name": { "en": "the fine-grained mafic dyke", "ru": "мелкозернистая основная дайка" }, "values": { "ferro": { "band": "mafic" }, "texture": "aphanitic" }, "clue": "intruded",
+        "quote": { "block": 12, "text": "A fine-grained mafic dyke (dark green) intruded into a felsic dyke (pink) and into coarse diorite (grey)" } }
+    ],
+    "boundaries": [
+      { "id": "b-porphyry", "item": "x-porphyry", "decides": null, "resolved": false,
+        "text": { "en": "Large crystals in a finer matrix mean two stages of cooling. The chapter shows such rocks both intruded and volcanic and does not say which grain names them.", "ru": "Крупные кристаллы в мелкой массе — два этапа остывания. Глава показывает такие породы и интрузивными, и вулканическими и не говорит, по какому зерну их называть." },
+        "quote": { "block": 119, "text": "left: 1.3 cm long amphibole crystals in an intrusive igneous rock in which most of the crystals are less than 1 mm, right: 1 to 2 mm long feldspar crystals and 1 mm long amphibole crystals in a volcanic rock where most of the crystals are less than 0.1 mm" } },
+      { "id": "b-dyke", "item": "s-dyke", "decides": null, "resolved": false,
+        "text": { "en": "Intruded, yet fine-grained: by its grain the grid says basalt, by where it cooled a gabbro. The chapter names neither.", "ru": "Внедрилась, но мелкозернистая: по зерну сетка даёт базальт, по месту остывания — габбро. Глава не называет ни то, ни другое." } }
+    ],
+    "mistakes": [
+      { "id": "m-overcount", "item": "x-diorite", "wrong": "gabbro",
+        "text": { "en": "Counting too many dark grains turns a diorite into a gabbro.", "ru": "Если завысить долю тёмных зёрен, диорит превращается в габбро." },
+        "quote": { "block": 143, "text": "Geology students almost universally over-estimate the proportion of dark minerals." } }
+    ]
+  },
+  "steps": [
+    { "id": "s1", "show": ["felsic"],
+      "card": { "title": { "en": "First, count dark minerals", "ru": "Сначала — темноцветные минералы" },
+        "body": { "en": "Dark minerals are rich in iron and magnesium. A felsic rock has 1% to 20% of them.", "ru": "Темноцветные минералы богаты железом и магнием. В кислой породе их от 1% до 20%." } },
+      "quotes": [{ "block": 130, "text": "felsic rocks can have between 1% and 20% ferromagnesian silicates" }] },
+    { "id": "s2", "provenance": "INFERENCE", "show": ["intermediate", "mafic", "e20", "e50"],
+      "card": { "title": { "en": "Three columns", "ru": "Три столбца" },
+        "body": { "en": "Intermediate rocks have 20% to 50%, mafic more than 50%. The chapter gives 20% and 50% to two classes each; we count them as intermediate.", "ru": "В средних 20–50%, в основных больше 50%. Глава относит 20% и 50% сразу к двум классам; мы считаем их средними." } },
+      "quotes": [{ "block": 130, "text": "Intermediate rocks have between 20% and 50% ferromagnesian silicates" }, { "block": 187, "text": "Mafic igneous rocks have more than 50% ferromagnesian silicates" }] },
+    { "id": "s3", "show": ["granite", "rhyolite"],
+      "card": { "title": { "en": "Then, the grain size", "ru": "Затем — размер зёрен" },
+        "body": { "en": "Crystals you can see make a rock phaneritic; too small to see, aphanitic. Most intrusive rocks are phaneritic, most volcanic rocks aphanitic.", "ru": "Видимые кристаллы — фанеритовая порода, невидимые — афанитовая. Большинство интрузивных пород фанеритовые, большинство вулканических — афанитовые." } },
+      "quotes": [{ "block": 187, "text": "Igneous rocks are classified based on their mineral composition and texture." }, { "block": 149, "text": "If the crystals are too small to distinguish, which is typical of most volcanic rocks, we use the term aphanitic" }] },
+    { "id": "s4", "show": ["diorite", "andesite", "gabbro", "basalt", "x-granite", "x-rhyolite", "x-diorite", "x-andesite", "x-gabbro", "x-basalt"],
+      "card": { "title": { "en": "Six names, one grid", "ru": "Шесть названий, одна сетка" },
+        "body": { "en": "Each column has two names, one for each grain size; the chapter's table calls the rows intrusive and extrusive. Ultramafic rocks are left out here.", "ru": "В каждом столбце два названия, по размеру зёрен; в таблице главы строки названы интрузивными и эффузивными. Ультраосновные породы здесь не показаны." } },
+      "quotes": [{ "block": 154, "text": "Intrusive | Granite | Diorite | Gabbro | Peridotite" }] },
+    { "id": "s5", "provenance": "INFERENCE", "show": ["x-porphyry", "b-porphyry"],
+      "card": { "title": { "en": "Two sizes of crystal", "ru": "Кристаллы двух размеров" },
+        "body": { "en": "Large crystals in a finer matrix mean cooling in two stages. The chapter shows such rocks intruded and volcanic, and does not say which grain names them.", "ru": "Крупные кристаллы в мелкой массе — остывание в два этапа. Глава показывает такие породы и интрузивными, и вулканическими, но не говорит, по какому зерну их называть." } },
+      "quotes": [{ "block": 187, "text": "If there were two stages of cooling (slow then fast), the texture may be porphyritic (large crystals in a matrix of smaller crystals)." }] },
+    { "id": "s6", "provenance": "INFERENCE", "show": ["s-dyke", "b-dyke"],
+      "card": { "title": { "en": "Intruded, yet fine-grained", "ru": "Внедрилась, но мелкозернистая" },
+        "body": { "en": "This dyke cooled underground but its grains are too small to see. By grain the grid says basalt; the chapter does not name it.", "ru": "Дайка остыла под землёй, но её зёрна не видны. По зерну сетка даёт базальт; глава её не называет." } },
+      "quotes": [{ "block": 12, "text": "A fine-grained mafic dyke (dark green) intruded into a felsic dyke (pink) and into coarse diorite (grey)" }] },
+    { "id": "s7", "show": ["m-overcount"],
+      "card": { "title": { "en": "Do not over-count", "ru": "Не завышайте" },
+        "body": { "en": "Students almost always over-estimate dark minerals. Counted too high, a diorite looks like a gabbro.", "ru": "Студенты почти всегда завышают долю темноцветных минералов. С завышенной оценкой диорит выглядит как габбро." } },
+      "quotes": [{ "block": 143, "text": "Geology students almost universally over-estimate the proportion of dark minerals." }] }
+  ]
+}

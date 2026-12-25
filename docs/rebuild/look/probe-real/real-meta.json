@@ -1,0 +1,42 @@
+{
+ "psii": {
+  "file": "real-psii.png",
+  "pxPerNm": 60,
+  "widthPx": 870,
+  "heightPx": 775,
+  "x0": -7.8648950676193055,
+  "yTop": 8.274153603273152,
+  "atoms": 25514,
+  "entry": "3WU2"
+ },
+ "cytb6f": {
+  "file": "real-cytb6f.png",
+  "pxPerNm": 60,
+  "widthPx": 860,
+  "heightPx": 766,
+  "x0": -7.18063934622324,
+  "yTop": 7.790376356303167,
+  "atoms": 16359,
+  "entry": "6RQF"
+ },
+ "psi": {
+  "file": "real-psi.png",
+  "pxPerNm": 60,
+  "widthPx": 1108,
+  "heightPx": 747,
+  "x0": -9.592023959835341,
+  "yTop": 5.443106547561855,
+  "atoms": 37374,
+  "entry": "5L8R"
+ },
+ "atp-synthase": {
+  "file": "real-atp-synthase.png",
+  "pxPerNm": 60,
+  "widthPx": 894,
+  "heightPx": 1428,
+  "x0": -6.351275575610516,
+  "yTop": 4.123127437420453,
+  "atoms": 39204,
+  "entry": "6FKF"
+ }
+}

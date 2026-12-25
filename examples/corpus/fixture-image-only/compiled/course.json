@@ -1,0 +1,56 @@
+{
+ "format": "mu-course/2",
+ "source": {
+  "name": "image-only.pdf",
+  "kind": "pdf",
+  "hash": "736c5cbecc22e09c",
+  "blocks": 0,
+  "licence": "made in this project as a test fixture (tools/make-fixtures.mjs)",
+  "url": null
+ },
+ "compiled": {
+  "at": "2026-11-16",
+  "provider": "ovh",
+  "model": "gpt-oss-120b",
+  "prompts": {
+   "select": 1,
+   "fill-claims": 1,
+   "fill-A7": 1,
+   "fill-A1": 1,
+   "fill-B3": 0,
+   "fill-B1": 0,
+   "fill-B2": 0,
+   "fill-B6": 0
+  }
+ },
+ "summary": {
+  "units": 0,
+  "lessons": 0,
+  "matter": 0,
+  "rungs": {
+   "L1": 0,
+   "L2": 0,
+   "L3": 0,
+   "L4": 0
+  },
+  "chosen": {
+   "A1": 0,
+   "A7": 0,
+   "fallback": 0
+  }
+ },
+ "chapters": [],
+ "cost": {
+  "units": {},
+  "total": {
+   "calls": 0,
+   "cachedCalls": 0,
+   "failed": 0,
+   "in": 0,
+   "out": 0,
+   "ms": 0,
+   "cost": 0,
+   "knownCost": 0
+  }
+ }
+}

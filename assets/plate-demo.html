@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plates: Memorialium Universalium</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/controls.css">
+  <link rel="stylesheet" href="../css/plate.css">
+  <script type="importmap">{ "imports": { "three": "../vendor/three/three.module.js" } }</script>
+  <style>
+    /* Demo page scaffolding only; plates themselves are styled by css/plate.css. */
+    .demo { max-width: 1120px; margin-inline: auto; padding: var(--mu-space-6) var(--mu-space-5) var(--mu-space-8); }
+    .demo__plate { margin-top: var(--mu-space-7); }
+    .demo__host { box-shadow: var(--mu-shadow-lift); }
+    .demo__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mu-space-2); margin-top: var(--mu-space-4); }
+    .demo__scrub { display: grid; grid-template-columns: auto auto auto auto minmax(0, 1fr) 7.5em; align-items: center; gap: var(--mu-space-3); margin-top: var(--mu-space-3); }
+    .demo__meta { margin-top: var(--mu-space-2); min-height: 1.4em; }
+    .demo__nav { display: flex; flex-wrap: wrap; gap: var(--mu-space-2); margin-top: var(--mu-space-4); }
+  </style>
+</head>
+<body>
+  <!--
+    One sample of every instrument kind a plate draws, each with the views a lesson would step
+    through, a transport and a scrub slider. For builders and reviewers.
+      ?only=cellCycle   show one plate          ?reduced   mount with reduced motion
+      ?night            the night study         window.__plates.<name> is the mounted interface
+      ?findings         print every finding of the checker on the stamp at once (by default a
+                        finding appears when the view reaches its subject, as in a lesson)
+  -->
+  <main class="demo">
+    <header class="mu-page__head">
+      <p class="mu-caps">Plates &middot; mu/1</p>
+      <h1 class="mu-title">Hand-drawn instruments</h1>
+      <p class="mu-lede">Every stroke is seeded from the element it draws, so a plate is the same on every machine. Press a view, then scrub: what is on the sheet is a function of time.</p>
+      <nav class="demo__nav" id="nav" aria-label="Plates on this page"></nav>
+    </header>
+    <div id="plates"></div>
+  </main>
+
+  <script type="module">
+    import { mount } from '../js/plate/index.js';
+    import { check } from '../js/core/check/index.js';
+    import { sampleChart, sampleLesson } from '../tests/ir-sample.test.mjs';
+    import { PLATE_SAMPLES } from '../tests/plate-samples.test.mjs';
+
+    const query = new URLSearchParams(location.search);
+    if (query.has('night')) document.documentElement.dataset.theme = 'night';
+    const reduced = query.has('reduced');
+
+    const ids = (list) => list.map((x) => x.id);
+    /** The views a lesson might step through, per sample. */
+    const VIEWS = {
+      turnstile: () => sampleLesson().steps.map((s) => [s.title, s.show.view]),
+      cellCycle: (i) => [
+        ['States', { reveal: ids(i.nodes) }],
+        ['Interphase', { reveal: [...ids(i.nodes), 'grow1', 'pass1', 'copy', 'grow2', 'hit1', 'hit2'], focus: ['inter'], frame: 'component' }],
+        ['Whole chart', { reveal: 'all' }],
+        ['A clean cycle', { reveal: 'all', play: { path: ['grow1', 'pass1', 'copy', 'grow2', 'pass2', 'split', 'divide'] } }],
+        ['Damage, then the gate', { reveal: 'all', play: { path: ['hit1', 'grow1', 'pass1'] }, frame: 'mechanism' }],
+        ['Counterexample', { reveal: 'all', mark: [{ id: 'forever', as: 'counterexample' }] }],
+        ['Run', { reveal: 'all', play: 'run' }],
+      ],
+      flawedChart: () => [['What the checker found', { reveal: 'all' }]],
+      waterCircuit: (i) => [
+        ['The source', { reveal: [...ids(i.nodes.filter((n) => n.side === 'A')), 'r1', 'r2', 'r3', 'r4'] }],
+        ['Mapped', { reveal: 'all' }],
+        ['Where it breaks', { reveal: 'all', focus: ['r4', 's4', 'gap', 'cut', 'flow', 'current', 'resistor'], mark: [{ id: 'r4', as: 'break' }, { id: 's4', as: 'break' }] }],
+        ['Marks', { reveal: 'all', mark: [{ id: 'r1', as: 'parallel' }, { id: 'gap', as: 'misconception' }, { id: 'battery', as: 'corrected' }, { id: 'lamp', as: 'now' }] }],
+      ],
+      mothDispute: () => [
+        ['Positions', { reveal: ['q', 'selection', 'induced', 'p1', 'p2'] }],
+        ['The whole dispute', { reveal: 'all' }],
+        ['The crux', { reveal: 'all', focus: ['repeat', 'staged', 'e2'], frame: 'component' }],
+        ['Read it through', { reveal: 'all', play: 'run' }],
+      ],
+      thermostat: () => [
+        ['At rest', { reveal: 'all' }],
+        ['The sun comes out', { reveal: 'all', set: { sun: '+' } }],
+        ['The loop', { reveal: 'all', set: { sun: '+' }, focus: ['temp', 'excess', 'cooling', 'k3', 'k4', 'k5'], play: { path: ['k3', 'k4', 'k5'] } }],
+      ],
+      wetRoad: () => [['Baseline', { reveal: 'all' }], ['Heavy rain', { reveal: 'all', set: { rain: 0.8 } }]],
+      evenSum: () => [
+        ['What is given', { reveal: ['def', 'ga', 'gb'] }],
+        ['Unfold the definitions', { reveal: ['def', 'ga', 'gb', 'sa', 'sb', 'u1', 'u2', 'u3', 'u4'] }],
+        ['The whole proof', { reveal: 'all' }],
+        ['In order', { reveal: 'all', play: 'run' }],
+      ],
+      germTheory: () => [
+        ['Before the experiments', { reveal: ['wards', 'pump'] }],
+        ['All six', { reveal: 'all' }],
+        ['The experiments', { reveal: 'all', focus: ['tested'] }],
+      ],
+      waterCycle: () => [['The ring', { reveal: 'all' }], ['Once around', { reveal: 'all', play: 'run' }]],
+      digestion: () => [['The path of a meal', { reveal: 'all' }], ['Absorbed', { reveal: 'all', play: { path: ['d1', 'd2', 'd3'] } }]],
+      discharge: () => [
+        ['The law', { reveal: ['q'] }],
+        ['And the guess', { reveal: 'all' }],
+        ['A quicker circuit', { reveal: 'all', set: { tau: 0.8 } }],
+        ['Read at two seconds', { reveal: 'all', set: { t: 2 } }],
+        ['The misconception', { reveal: 'all', mark: [{ id: 'guess', as: 'misconception' }] }],
+      ],
+    };
+    const samples = { turnstile: sampleChart, ...PLATE_SAMPLES };
+    const only = query.get('only');
+    const names = Object.keys(samples).filter((n) => !only || only.split(',').includes(n));
+
+    const el = (tag, attrs = {}, text = '') => {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (text) node.textContent = text;
+      return node;
+    };
+
+    window.__plates = {};
+    names.forEach((name, n) => {
+      const inst = samples[name]();
+      const section = el('section', { class: 'demo__plate', id: name });
+      const host = el('div', { class: 'demo__host' });
+      const bar = el('div', { class: 'demo__bar', role: 'group', 'aria-label': 'Views' });
+      const scrub = el('div', { class: 'demo__scrub', role: 'group', 'aria-label': 'Transport' });
+      const meta = el('p', { class: 'mu-label demo__meta', 'aria-live': 'polite' });
+      section.append(host, bar, scrub, meta);
+      document.getElementById('plates').append(section);
+      document.getElementById('nav').append(el('a', { class: 'mu-chip', href: `#${name}` }, `${inst.kind}: ${name}`));
+
+      const say = (text) => { meta.textContent = `${host.querySelectorAll('svg, svg *').length} SVG nodes of 400. ${text}`; };
+      const api = mount(host, inst, {
+        report: check(inst), seed: `demo/${inst.id}`, reducedMotion: reduced, plate: { number: n + 1 }, findings: query.has('findings') ? 'all' : undefined,
+        claims: name === 'turnstile' ? sampleLesson().claims : undefined,
+        onSelect: (id) => say(id ? `Selected "${id}".` : 'Selection cleared.'),
+        onEvent: (ev) => say(`Event ${ev.type}: ${ev.id} ${JSON.stringify(ev.value)}.`),
+      });
+      window.__plates[name] = api;
+
+      for (const [title, view] of VIEWS[name](inst)) {
+        const b = el('button', { class: 'mu-btn mu-btn--quiet', type: 'button' }, title);
+        b.addEventListener('click', () => api.setView(view));
+        bar.append(b);
+      }
+      const tl = api.timeline;
+      const button = (label, fn) => { const b = el('button', { class: 'mu-btn', type: 'button' }, label); b.addEventListener('click', fn); scrub.append(b); return b; };
+      button('Back', () => tl.step(-1));
+      const play = button('Play', () => (tl.playing ? tl.pause() : tl.play()));
+      button('Step', () => tl.step(1));
+      button('Replay', () => { tl.seek(0); tl.play(); });
+      const range = el('input', { class: 'mu-scrub', type: 'range', min: '0', max: '1000', step: '1', value: '0', 'aria-label': `Scrub the motion of ${inst.title}` });
+      const clock = el('span', { class: 'mu-value' });
+      scrub.append(range, clock);
+      range.addEventListener('input', () => { tl.pause(); tl.seek((Number(range.value) / 1000) * tl.duration); });
+      const sync = () => {
+        range.value = String(tl.duration > 0 ? Math.round((tl.t / tl.duration) * 1000) : 0);
+        clock.textContent = `${tl.t.toFixed(2)} / ${tl.duration.toFixed(2)} s`;
+        play.textContent = tl.playing ? 'Pause' : 'Play';
+      };
+      for (const evt of ['update', 'play', 'pause']) tl.on(evt, sync);
+      sync();
+      say('');
+    });
+
+    // ?cast: the strip a page with no plate (the bench) shows, so that every object of its scene has
+    // a picture to rise from; window.__cast is what nodePictures reads from it
+    if (query.has('cast')) {
+      const { mountCast } = await import('../js/plate/cast.js');
+      const { nodePictures } = await import('../js/plate/index.js');
+      const course = await fetch('../examples/courses/energy-reader.course.json').then((r) => r.json());
+      const lesson = course.lessons['c1.u1'];
+      const section = el('section', { class: 'demo__plate', id: 'cast' });
+      section.append(el('h2', { class: 'mu-title' }, 'The bench’s cast'));
+      const host = el('div', { class: 'demo__host mu-plate-casthost' });
+      section.append(host);
+      document.getElementById('plates').append(section);
+      await mountCast(host, lesson.scene, { seed: `${lesson.id}/cast` });
+      window.__cast = nodePictures(host, { points: false }).map((p) => ({ nodeId: p.nodeId, actorId: p.actorId, name: p.name, box: p.box }));
+    }
+  </script>
+</body>
+</html>

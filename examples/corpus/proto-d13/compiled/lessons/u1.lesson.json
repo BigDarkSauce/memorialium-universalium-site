@@ -1,0 +1,170 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d13",
+  "authored": "hand",
+  "languages": ["en", "ru"],
+  "title": { "en": "What the commons comparison shows", "ru": "Что показывает сравнение общин" },
+  "lang": "en",
+  "source": {
+    "name": "original.pdf",
+    "hash": "dd27d193a56e6db3",
+    "unit": "Explaining success and failure in the commons: the configural nature of Ostrom's institutional design principles (Baggio et al., International Journal of the Commons 10(2):417-439, 2016), abstract, sections 1 to 5, pages 1-19",
+    "url": "https://thecommonsjournal.org/articles/634/files/submission/proof/634-1-5553-5-10-20161018.pdf",
+    "licence": "Copyright: content is licensed under a Creative Commons Attribution 3.0 License",
+    "publisher": "Uopen Journals (International Journal of the Commons)",
+    "path": "examples/protos/d13/original.pdf",
+    "pages": { "26": 2, "33": 3, "34": 4, "44": 5, "45": 5, "48": 6, "49": 7, "52": 7, "69": 8, "87": 12, "88": 12, "97": 14, "101": 15, "105": 16, "114": 17, "116": 18, "117": 18, "119": 19, "121": 19 }
+  },
+  "attribution": {
+    "en": "J. A. Baggio, A. J. Barnett, I. Perez-Ibarra, U. Brady, E. Ratajczyk, N. Rollins, C. Rubiños, H. C. Shin, D. J. Yu, R. Aggarwal, J. M. Anderies and M. A. Janssen, Explaining success and failure in the commons: the configural nature of Ostrom's institutional design principles, International Journal of the Commons 10(2):417-439, 2016, DOI 10.18352/ijc.634. Licensed under the Creative Commons Attribution 3.0 License, as the article states. Adapted: claims, methods, results and limits selected into an evidence map; the links marked as inferences are the lesson's. A map of what one coded comparison shows, not a policy prescription.",
+    "ru": "J. A. Baggio, A. J. Barnett, I. Perez-Ibarra, U. Brady, E. Ratajczyk, N. Rollins, C. Rubiños, H. C. Shin, D. J. Yu, R. Aggarwal, J. M. Anderies и M. A. Janssen, Explaining success and failure in the commons: the configural nature of Ostrom's institutional design principles, International Journal of the Commons 10(2):417-439, 2016, DOI 10.18352/ijc.634. Лицензия Creative Commons Attribution 3.0, как указано в статье. Адаптировано: утверждения, методы, результаты и ограничения отобраны в карту доказательств; связи, помеченные как выводы, принадлежат уроку. Это карта того, что показывает одно закодированное сравнение, а не рекомендация для политики."
+  },
+  "pattern": { "id": "B3" },
+  "question": {
+    "en": "Do Ostrom's design principles explain why some commons endure? What can a coded comparison of 69 irrigation, fishery and forestry cases actually show?",
+    "ru": "Объясняют ли принципы Остром, почему одни общие ресурсы сохраняются? Что на деле может показать закодированное сравнение 69 случаев орошения, рыболовства и лесопользования?"
+  },
+  "model": {
+    "format": "mu-evid/1",
+    "methods": [
+      {
+        "id": "m.code", "design": "correlational",
+        "text": { "en": "Coding 69 cases against success", "ru": "Кодирование 69 случаев по успеху" },
+        "sample": { "en": "69 irrigation, fishery and forestry cases recoded from Cox et al.", "ru": "69 случаев орошения, рыболовства и лесопользования, перекодированных из работы Cox et al." },
+        "measure": { "en": "success: no ecological deterioration, no conflict or trust issues", "ru": "успех: нет деградации ресурса, конфликтов и проблем доверия" },
+        "quote": { "block": 45, "text": "We recoded 69 of the original Cox et al. (2010) cases (limiting the cases to those referring to irrigation, fishery or forestry)" },
+        "measureQuote": { "block": 44, "text": "successful cases are those that have not displayed ecological deterioration (i.e. resource sustainability), nor conflict and trust issues according to the secondary data sources at our disposal" }
+      },
+      {
+        "id": "m.qca", "design": "correlational",
+        "text": { "en": "Qualitative comparative analysis (QCA)", "ru": "Качественный сравнительный анализ (QCA)" },
+        "sample": { "en": "27 complete cases, every principle coded", "ru": "27 полных случаев, все принципы закодированы" },
+        "measure": { "en": "sets of principles necessary or sufficient for success", "ru": "наборы принципов, необходимые или достаточные для успеха" },
+        "quote": { "block": 49, "text": "we performed QCA on the 27 complete cases" },
+        "measureQuote": { "block": 48, "text": "QCA establishes conditions of necessity and sufficiency." }
+      },
+      {
+        "id": "m.cooc", "design": "observational",
+        "text": { "en": "Co-occurrence plots by activity", "ru": "Графики совместной встречаемости по видам деятельности" },
+        "sample": null, "measure": null,
+        "quote": { "block": 48, "text": "This type of analysis represents a purely visual and qualitative exploratory first step." }
+      }
+    ],
+    "claims": [
+      {
+        "id": "k.thesis", "kind": "proposal", "causal": false, "method": null,
+        "short": { "en": "Principles as necessary conditions", "ru": "Принципы как необходимые условия" },
+        "text": { "en": "The design principles may be necessary conditions for success, depending on the wider infrastructure the commons sits in.", "ru": "Принципы устройства, возможно, необходимые условия успеха, но в зависимости от более широкой инфраструктуры, в которую встроен общий ресурс." },
+        "quote": { "block": 33, "text": "we suggest that the DPs may be viewed as necessary conditions for successful CPR systems, contingent on the general CIS characteristics." }
+      },
+      {
+        "id": "k.combo", "kind": "finding", "causal": false, "method": "m.qca",
+        "short": { "en": "No panacea: combinations count", "ru": "Панацеи нет: важны сочетания" },
+        "text": { "en": "There is no panacea: combinations of principles are necessary but insufficient indicators of successful governance.", "ru": "Панацеи нет: сочетания принципов — необходимые, но недостаточные признаки успешного управления." },
+        "quote": { "block": 117, "text": "there is no panacea, and combinations of DPs are necessary, but insufficient indicators for successful CPR governance." }
+      },
+      {
+        "id": "k.infra", "kind": "finding", "causal": false, "method": "m.cooc",
+        "short": { "en": "Infrastructure ranks principles", "ru": "Инфраструктура ранжирует принципы" },
+        "text": { "en": "Which principles matter depends on the natural infrastructure and on the hard human-made one, such as canals or vessels.", "ru": "Какие принципы важны, зависит от природной инфраструктуры и от жёсткой рукотворной: каналов, судов, снаряжения." },
+        "quote": { "block": 26, "text": "We find that the importance of the design principles is dependent upon the natural and hard human made infrastructure (i.e. canals, equipment, vessels etc.)." }
+      },
+      {
+        "id": "k.count", "kind": "finding", "causal": false, "method": "m.code",
+        "short": { "en": "More principles, more success", "ru": "Больше принципов — чаще успех" },
+        "text": { "en": "Cases with more principles present were generally more likely to succeed.", "ru": "Случаи, где присутствует больше принципов, в целом чаще оказывались успешными." },
+        "quote": { "block": 69, "text": "increasing the number of DPs present in a case study generally relates to a higher likelihood of success in a CPR" }
+      },
+      {
+        "id": "k.alone", "kind": "finding", "causal": false, "method": "m.qca",
+        "short": { "en": "No principle works alone", "ru": "Один принцип не решает" },
+        "text": { "en": "No single principle leads to success on its own: none is both sufficient and necessary.", "ru": "Ни один принцип сам по себе не ведёт к успеху: ни один не является одновременно достаточным и необходимым." },
+        "quote": { "block": 97, "text": "No DP, alone, leads to successful outcomes (i.e. no single DP is sufficient and necessary for success)" }
+      },
+      {
+        "id": "k.mobile", "kind": "finding", "causal": false, "method": "m.cooc",
+        "short": { "en": "Mobile tuna, static forests", "ru": "Подвижный тунец, неподвижный лес" },
+        "text": { "en": "Clear social boundaries matter when the resource is highly mobile, like tuna; monitoring matters more when it is static, like forests.", "ru": "Чёткие социальные границы важны, когда ресурс очень подвижен, как тунец; мониторинг важнее, когда ресурс неподвижен, как лес." },
+        "quote": { "block": 26, "text": "clearly defined social boundaries are important when the natural infrastructure is highly mobile (i.e. tuna fish), while monitoring is more important when the natural infrastructure is more static (i.e. forests or water contained within an irrigation system)" }
+      },
+      {
+        "id": "k.congr", "kind": "finding", "causal": true, "method": "m.qca",
+        "short": { "en": "Congruence matters everywhere", "ru": "Соответствие важно везде" },
+        "text": { "en": "Rules that fit local conditions, and investment proportional to extraction, seem key to success whatever the infrastructure.", "ru": "Правила, соответствующие местным условиям, и вложения, соразмерные изъятию, по-видимому, ключ к успеху при любой инфраструктуре." },
+        "quote": { "block": 26, "text": "congruence between local conditions and rules and proportionality between investment and extraction are key for CPR success independent from the natural and human hard made infrastructure" },
+        "hedge": { "block": 101, "text": "seems to be the linchpin for success" }
+      },
+      {
+        "id": "k.clear", "kind": "finding", "causal": false, "method": "m.qca",
+        "short": { "en": "Complete cases split cleanly", "ru": "Полные случаи делятся чётко" },
+        "text": { "en": "Among complete cases, every successful case has many principles: a clear division from the failures.", "ru": "Среди полных случаев у каждого успешного много принципов: чёткая граница с неуспешными." },
+        "quote": { "block": 87, "text": "Figure 4 depicts a clear division between successful and non-successful cases. All successful cases have a high number of DPs" }
+      },
+      {
+        "id": "k.ten", "kind": "finding", "causal": false, "method": "m.code",
+        "short": { "en": "Ten or more: always successful", "ru": "От десяти — всегда успех" },
+        "text": { "en": "Cases with 10 or 11 principles present were always successful.", "ru": "Случаи с 10 или 11 принципами всегда были успешными." },
+        "quote": { "block": 69, "text": "Further, cases with 10 or 11 DPs present were always successful." }
+      },
+      {
+        "id": "k.blur", "kind": "finding", "causal": false, "method": "m.code",
+        "short": { "en": "All cases: a blurrier line", "ru": "Все случаи: граница размыта" },
+        "text": { "en": "Taking all cases into account, not only complete ones, the division between success and failure is much blurrier.", "ru": "Если учесть все случаи, а не только полные, граница между успехом и неуспехом гораздо размытее." },
+        "quote": { "block": 87, "text": "if we take all cases into account (see Figure 1) the division between successful and not successful cases is much blurrier" }
+      },
+      {
+        "id": "k.sample", "kind": "finding", "causal": false, "method": "m.code",
+        "short": { "en": "A balanced sample of cases", "ru": "Сбалансированная выборка случаев" },
+        "text": { "en": "The 69 recoded cases span irrigation, fishery and forestry, and are fairly balanced across activities and outcomes.", "ru": "69 перекодированных случаев охватывают орошение, рыболовство и лесопользование и довольно сбалансированы по видам деятельности и исходам." },
+        "quote": { "block": 52, "text": "The whole dataset is fairly balanced and not heavily skewed towards one type of outcome or activity." },
+        "quotes": [{ "block": 45, "text": "We recoded 69 of the original Cox et al. (2010) cases" }]
+      }
+    ],
+    "results": [
+      {
+        "id": "r.count", "method": "m.code", "claim": "k.count",
+        "text": { "en": "Successful cases averaged 8.7 principles; unsuccessful cases averaged 4.3.", "ru": "Успешные случаи в среднем имели 8,7 принципа, неуспешные — 4,3." },
+        "quote": { "block": 69, "text": "Successful cases had a significantly higher average of 8.7±2.6 (max=11) DPs, while unsuccessful cases had an average of 4.3±2.7." }
+      },
+      {
+        "id": "r.clear", "method": "m.qca", "claim": "k.clear",
+        "text": { "en": "On complete cases alone, QCA found four sets of principles leading to success.", "ru": "Только на полных случаях QCA нашёл четыре набора принципов, ведущих к успеху." },
+        "quote": { "block": 88, "text": "Using QCA only on complete cases, we found four sets of DPs leading to success" }
+      },
+      {
+        "id": "r.sample", "method": "m.code", "claim": "k.sample",
+        "text": { "en": "Of the 69 cases, 25 were forestry, 24 irrigation and 20 fisheries.", "ru": "Из 69 случаев 25 относились к лесопользованию, 24 к орошению и 20 к рыболовству." },
+        "quote": { "block": 52, "text": "Of the 69 cases analyzed, 25 were forestry cases, 24 were irrigation systems, and 20 were fisheries." }
+      }
+    ],
+    "limits": [
+      {
+        "id": "l.cases", "of": "k.count", "effect": "weakens",
+        "text": { "en": "The study may be limited by the cases available, its definitions of success and missing contextual variables.", "ru": "Исследование может быть ограничено доступными случаями, определениями успеха и упущенными переменными контекста." },
+        "quote": { "block": 121, "text": "our study may be limited due to the available cases drawn upon, our definitions of success (and importance of partial success), and the lack of possible important contextual variables" }
+      },
+      {
+        "id": "l.small", "of": "k.clear", "effect": "weakens",
+        "text": { "en": "There are few complete cases, so any QCA conclusion needs caution, especially for fisheries.", "ru": "Полных случаев мало, поэтому любые выводы QCA требуют осторожности, особенно для рыболовства." },
+        "quote": { "block": 97, "text": "Given the small number of complete cases (see Table A4, A5, A6 and A7 under complete cases), any conclusion drawn from QCA analysis needs to be interpreted with caution (especially for fisheries)." }
+      },
+      {
+        "id": "l.subset", "of": "k.mobile", "effect": "bounds",
+        "text": { "en": "This picture is only a starting point: it applies only to the subset of cases examined.", "ru": "Эта картина лишь отправная точка: она относится только к изученному подмножеству случаев." },
+        "quote": { "block": 116, "text": "Figure 6 is only a starting point as it applies only to the subset of cases that we have examined here." }
+      }
+    ],
+    "relations": [
+      { "id": "e.combo", "from": "k.combo", "to": "k.thesis", "type": "supports", "inference": false, "quote": { "block": 33, "text": "Our aim in this paper is to clarify how clusters of DPs constitute necessary conditions for success and how these conditions depend on the CIS." } },
+      { "id": "e.infra", "from": "k.infra", "to": "k.thesis", "type": "supports", "inference": false, "quote": { "block": 105, "text": "The DPs that are necessary for success depend on the type of such infrastructural characteristics." } },
+      { "id": "e.count", "from": "k.count", "to": "k.combo", "type": "supports", "inference": false, "quote": { "block": 119, "text": "More DPs present in a specific system increase the likelihood that the system is successful." } },
+      { "id": "e.alone", "from": "k.alone", "to": "k.combo", "type": "supports", "inference": false, "quote": { "block": 34, "text": "our analysis shows that success requires clusters of DPs and the presence or absence of individual DP" } },
+      { "id": "e.mobile", "from": "k.mobile", "to": "k.infra", "type": "supports", "inference": false, "quote": { "block": 114, "text": "Clearly defined social boundaries (1A), on the other hand, acquires importance with increased natural infrastructure mobility." } },
+      { "id": "e.congr", "from": "k.congr", "to": "k.infra", "type": "qualifies", "inference": false, "quote": { "block": 114, "text": "While congruence (2A and 2B) is ubiquitous, mobility and intensity determine the importance of different DPs." } },
+      { "id": "e.clear", "from": "k.clear", "to": "k.count", "type": "supports", "inference": false, "quote": { "block": 117, "text": "Both analyses performed (QCA and network visualization) show that cases where all DPs are present have a much higher likelihood to be determined as successful CPRs." } },
+      { "id": "e.ten", "from": "k.ten", "to": "k.count", "type": "supports", "inference": true, "quote": null },
+      { "id": "e.blur", "from": "k.blur", "to": "k.clear", "type": "qualifies", "inference": false, "quote": { "block": 117, "text": "the successful combinations are based only on cases with complete information and cannot fully explain the results from the complete dataset" } },
+      { "id": "e.sample", "from": "k.sample", "to": "k.blur", "type": "supports", "inference": true, "quote": null }
+    ]
+  }
+}

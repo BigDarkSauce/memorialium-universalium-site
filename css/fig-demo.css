@@ -1,0 +1,119 @@
+/*
+ * The proof page of the figure engine (assets/fig-demo.html). Layout only; colours and fonts are tokens.
+ * Wide: the figure fills the left, one card on the right. Narrow: the figure above, the card below.
+ */
+
+.figdemo {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  background: var(--mu-paper);
+  color: var(--mu-ink);
+  font-family: var(--mu-font-ui);
+}
+
+.figdemo__stage {
+  position: relative;
+  min-width: 0;
+  height: 100svh;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.figdemo__card {
+  align-self: start;
+  margin: 24px 24px 24px 0;
+  padding: 24px;
+  border: 1px solid var(--mu-rule);
+  border-radius: 16px;
+  background: var(--mu-paper-lit);
+}
+
+.figdemo__count {
+  margin: 0 0 8px;
+  color: var(--mu-ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.figdemo__title {
+  margin: 0 0 12px;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.figdemo__body {
+  margin: 0 0 20px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--mu-ink-2);
+}
+
+.figdemo__error {
+  margin: 0 0 16px;
+  color: var(--mu-accent-ink);
+  white-space: pre-wrap;
+}
+
+.figdemo__actions {
+  display: flex;
+  gap: 12px;
+}
+
+.figdemo__back,
+.figdemo__next {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 1px solid var(--mu-ink-3);
+  background: var(--mu-paper-lit);
+  color: var(--mu-ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.figdemo__next {
+  flex: 1;
+  border-color: var(--mu-accent-ink);
+  background: var(--mu-accent-ink);
+  color: var(--mu-paper-lit);
+}
+
+.figdemo__back:disabled,
+.figdemo__next:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.figdemo__back:focus-visible,
+.figdemo__next:focus-visible {
+  outline: 3px solid var(--mu-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  /* The card is never pushed off the screen: the figure takes what the card leaves. */
+  .figdemo {
+    height: 100svh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .figdemo__stage {
+    height: auto;
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .figdemo__card {
+    margin: 0 8px 8px;
+    padding: 16px;
+  }
+
+  .figdemo__title { font-size: 22px; }
+  .figdemo__body { font-size: 16px; margin-bottom: 12px; }
+}

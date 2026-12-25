@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-lesson="s2-sampling">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Slice S2 of the rebuild (docs/rebuild/01-PLAN.md): the lesson room for a figure-first mu-lesson/2 lesson.
+    The policy is s0.html's: nothing inline runs except the import map (named by its hash, the same
+    text as in index.html), no eval, no style attributes.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1Wj7qp8Degxgzyge4fqmj7eFfDFpTVmAVHVkL0BGWnU='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'self'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Lesson: Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/room.css">
+  <link rel="stylesheet" href="./css/figure.css">
+  <link rel="stylesheet" href="./css/session.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body class="shell room">
+  <header class="top" data-region="top">
+    <h1 class="top__title">Lesson</h1>
+    <nav class="qbar" data-nav="questions" aria-label="Questions">
+      <div class="qbar__track" data-scroller data-more="none"></div>
+    </nav>
+    <div class="top__tools">
+      <span class="top__count" data-count aria-label="Step shown, of all steps">0 / 0</span>
+      <button class="tool" type="button" data-open="info" aria-label="Info: sources, model and progress">Info</button>
+      <a class="tool tool--link" href="./home.html" data-act="home" aria-label="Leave the lesson: back to the list of lessons">Lessons</a>
+    </div>
+  </header>
+
+  <main class="stage" data-region="stage">
+    <canvas class="stage__canvas" role="img" aria-label="The model of this lesson. The card beside it says what the current step shows." aria-describedby="stage-desc"></canvas>
+    <p class="sr-only" id="stage-desc" data-sr></p>
+    <div class="stage__tools" hidden></div>
+    <div class="stage__run" role="group" aria-label="Run the model" hidden>
+      <button class="tool tool--small" type="button" data-run="play" aria-pressed="false">Run</button>
+      <button class="tool tool--small" type="button" data-run="step">Step</button>
+      <button class="tool tool--small" type="button" data-run="reset">Reset</button>
+      <span class="stage__time" data-run="time">0 s</span>
+    </div>
+    <button class="stage__orient" type="button" data-turn hidden></button>
+    <section class="stage__figs" data-figs hidden></section>
+    <p class="stage__note" hidden>Placeholder figure: the real stage is not loaded.</p>
+    <section class="gfull" hidden>
+      <div class="gfull__bar">
+        <button class="tool" type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button class="tool" type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        <button class="tool" type="button" data-zoom="fit">Fit</button>
+        <button class="tool" type="button" data-pointer-toggle aria-pressed="true">Lift on hover</button>
+        <button class="tool" type="button" data-close="graph">Close graph</button>
+      </div>
+      <!-- The view pans and zooms: what lies outside it is reached that way, as in any scroller. -->
+      <svg class="gfull__svg" role="group" tabindex="0" aria-label="Reasoning so far" data-scroller data-more="none"></svg>
+      <ul class="gfull__legend" aria-label="Legend"></ul>
+      <p class="gfull__help">Arrow keys move the view, plus and minus zoom, zero fits.</p>
+    </section>
+  </main>
+
+  <div class="rail" data-region="rail">
+    <section class="card" aria-labelledby="card-title"></section>
+  </div>
+  <p class="sr-only" data-live data-sr aria-live="polite" aria-atomic="true"></p>
+
+  <footer class="strip" data-region="strip">
+    <nav class="gstrip" data-nav="graph" aria-label="Reasoning so far">
+      <div class="gstrip__scroll" role="group" data-scroller data-more="none">
+        <svg class="gstrip__svg" role="group"></svg>
+      </div>
+      <ol class="gstrip__outline sr-only" data-sr aria-label="Reasoning revealed in this question"></ol>
+      <button class="tool" type="button" data-open="graph" aria-label="Open the reasoning graph">Graph</button>
+    </nav>
+    <div class="actions">
+      <button class="step" type="button" data-act="back" aria-label="Back one step (Ctrl+Z)">Back</button>
+      <button class="step" type="button" data-act="forward" aria-label="Forward one step (Ctrl+Y)">Forward</button>
+      <span class="actions__count" data-count aria-hidden="true">0 / 0</span>
+      <button class="go" type="button" data-primary aria-keyshortcuts="Space">Next</button>
+    </div>
+  </footer>
+
+  <div class="drawer" hidden></div>
+
+  <noscript>This lesson needs JavaScript.</noscript>
+  <script type="module" src="./js/room/main.js"></script>
+</body>
+</html>

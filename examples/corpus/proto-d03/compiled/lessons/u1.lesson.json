@@ -1,0 +1,1716 @@
+{
+  "format": "mu-lesson/2",
+  "id": "proto-d03",
+  "authored": "hand",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "latinNames": [
+    "Raft"
+  ],
+  "source": {
+    "name": "original.pdf",
+    "hash": "b245e75a3ef374db",
+    "unit": "Consensus: Bridging Theory and Practice (Diego Ongaro, PhD dissertation, Stanford University, 2014), sections 2.1, 3.2 to 3.4 and 3.9, pages 23 and 31-34 and 44",
+    "url": "https://github.com/ongardie/dissertation/raw/master/online.pdf",
+    "licence": "This work is licensed under the Creative Commons Attribution 4.0 International License. (The repository also offers it under CC BY 3.0 US; the content from the paper with John Ousterhout is reproduced and licensed under the Creative Commons Attribution license with his permission.)",
+    "publisher": "Diego Ongaro / Stanford University",
+    "path": "examples/protos/d03/original.pdf"
+  },
+  "attribution": {
+    "en": "Diego Ongaro, Consensus: Bridging Theory and Practice, PhD dissertation, Stanford University, 2014, sections 2.1, 3.2 (Figure 3.2), 3.3, 3.4 and 3.9. © 2014 Diego Ongaro; licensed under the Creative Commons Attribution 4.0 International License. Adapted into a lesson: the states, rules and quotes are the dissertation's; the one-server chart, its events and the property checks are the lesson's.",
+    "ru": "Diego Ongaro, Consensus: Bridging Theory and Practice, диссертация PhD, Стэнфордский университет, 2014, разделы 2.1, 3.2 (рисунок 3.2), 3.3, 3.4 и 3.9. © 2014 Diego Ongaro; лицензия Creative Commons Attribution 4.0 International. Адаптировано в урок: состояния, правила и цитаты — из диссертации; схема одного сервера, её события и проверки свойств — урока."
+  },
+  "pattern": {
+    "id": "A10"
+  },
+  "model": {
+    "format": "mu-life/1",
+    "chart": {
+      "format": "mu-chart/2",
+      "id": "raft_server",
+      "title": "States of one Raft server",
+      "lesson": "proto-d03",
+      "context": {},
+      "events": {
+        "timeout": {
+          "label": "the election timeout passes",
+          "claim": "c.timeout",
+          "from": {
+            "lesson": "proto-d03",
+            "id": "c.timeout"
+          }
+        },
+        "win": {
+          "label": "votes from a majority arrive",
+          "claim": "c.win",
+          "from": {
+            "lesson": "proto-d03",
+            "id": "c.win"
+          }
+        },
+        "stepdown": {
+          "label": "it finds a newer term",
+          "claim": "c.stale",
+          "from": {
+            "lesson": "proto-d03",
+            "id": "c.stale"
+          }
+        }
+      },
+      "machine": {
+        "id": "raft_server",
+        "initial": "follower",
+        "meta": {
+          "label": "States of one Raft server",
+          "claim": "c.three",
+          "from": {
+            "lesson": "proto-d03",
+            "id": "c.three"
+          }
+        },
+        "states": {
+          "follower": {
+            "meta": {
+              "label": "follower",
+              "claim": "c.follow",
+              "from": {
+                "lesson": "proto-d03",
+                "id": "c.follow"
+              }
+            },
+            "on": {
+              "timeout": {
+                "target": "candidate",
+                "meta": {
+                  "claim": "c.begin",
+                  "from": {
+                    "lesson": "proto-d03",
+                    "id": "c.begin"
+                  }
+                }
+              }
+            }
+          },
+          "candidate": {
+            "meta": {
+              "label": "candidate",
+              "claim": "c.begin",
+              "from": {
+                "lesson": "proto-d03",
+                "id": "c.begin"
+              }
+            },
+            "on": {
+              "win": {
+                "target": "leader",
+                "meta": {
+                  "claim": "c.win",
+                  "from": {
+                    "lesson": "proto-d03",
+                    "id": "c.win"
+                  }
+                }
+              },
+              "timeout": {
+                "target": "candidate",
+                "meta": {
+                  "claim": "c.split",
+                  "from": {
+                    "lesson": "proto-d03",
+                    "id": "c.split"
+                  }
+                }
+              },
+              "stepdown": {
+                "target": "follower",
+                "meta": {
+                  "claim": "c.stale",
+                  "from": {
+                    "lesson": "proto-d03",
+                    "id": "c.stale"
+                  }
+                }
+              }
+            }
+          },
+          "leader": {
+            "meta": {
+              "label": "leader",
+              "claim": "c.lead",
+              "from": {
+                "lesson": "proto-d03",
+                "id": "c.lead"
+              }
+            },
+            "on": {
+              "stepdown": {
+                "target": "follower",
+                "meta": {
+                  "claim": "c.stale",
+                  "from": {
+                    "lesson": "proto-d03",
+                    "id": "c.stale"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "props": [
+        {
+          "id": "p_cand",
+          "kind": "avoid",
+          "from": "in_follower",
+          "to": "in_leader",
+          "via": "in_candidate",
+          "text": "no server becomes leader without first being a candidate",
+          "source": "c.begin"
+        },
+        {
+          "id": "p_win",
+          "kind": "response",
+          "from": "in_candidate",
+          "to": "in_leader",
+          "within": 1,
+          "events": [
+            "win"
+          ],
+          "text": "a candidate whose majority of votes arrives first becomes leader",
+          "source": "c.win"
+        },
+        {
+          "id": "p_split",
+          "kind": "response",
+          "from": "in_candidate",
+          "to": "in_leader",
+          "within": 3,
+          "events": [
+            "timeout"
+          ],
+          "expect": "violated",
+          "text": "a candidate whose elections only time out becomes leader within three elections",
+          "source": "c.repeat"
+        },
+        {
+          "id": "p_back",
+          "kind": "path",
+          "start": "initial",
+          "events": [
+            "timeout",
+            "win",
+            "stepdown"
+          ],
+          "end": "in_follower",
+          "text": "a leader that finds its term out of date becomes a follower",
+          "source": "c.stale"
+        }
+      ]
+    },
+    "words": {
+      "ru": {
+        "title": "Состояния одного сервера Raft",
+        "states": {
+          "follower": "ведомый",
+          "candidate": "кандидат",
+          "leader": "лидер"
+        },
+        "events": {
+          "timeout": "истекает тайм-аут выборов",
+          "win": "приходят голоса большинства",
+          "stepdown": "он узнаёт о более новом сроке"
+        }
+      }
+    },
+    "layouts": {
+      "en": {
+        "wide": {
+          "format": "mu-chart-layout/1",
+          "chart": "raft_server",
+          "lang": "en",
+          "compact": false,
+          "engine": "ring",
+          "hash": "b316a264",
+          "size": {
+            "w": 692,
+            "h": 393
+          },
+          "root": {
+            "x": 14,
+            "y": 14,
+            "w": 664,
+            "h": 365,
+            "lines": [
+              "States of one Raft server"
+            ]
+          },
+          "regions": [
+            {
+              "id": "raft_server",
+              "x": 14,
+              "y": 54,
+              "w": 664,
+              "h": 325,
+              "inner": 295,
+              "lines": [
+                "States of one Raft server"
+              ]
+            }
+          ],
+          "dividers": [],
+          "states": {
+            "follower": {
+              "x": 24,
+              "y": 213.5,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "follower"
+              ],
+              "caption": null
+            },
+            "candidate": {
+              "x": 354,
+              "y": 94,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "candidate"
+              ],
+              "caption": null
+            },
+            "leader": {
+              "x": 354,
+              "y": 333,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "leader"
+              ],
+              "caption": null
+            }
+          },
+          "initials": {
+            "raft_server": {
+              "x": 88,
+              "y": 167.5,
+              "r": 6,
+              "to": "follower",
+              "points": [
+                [
+                  88,
+                  173.5
+                ],
+                [
+                  88,
+                  213.5
+                ]
+              ]
+            }
+          },
+          "edges": {
+            "follower.timeout.0": {
+              "points": [
+                [
+                  152,
+                  215.8
+                ],
+                [
+                  388.9,
+                  130
+                ]
+              ],
+              "label": {
+                "x": 212.6,
+                "y": 202.3,
+                "w": 150,
+                "h": 36,
+                "lines": [
+                  "the election timeout",
+                  "passes"
+                ]
+              }
+            },
+            "candidate.win.0": {
+              "points": [
+                [
+                  418,
+                  130
+                ],
+                [
+                  418,
+                  333
+                ]
+              ],
+              "label": {
+                "x": 426,
+                "y": 213.5,
+                "w": 157.1,
+                "h": 36,
+                "lines": [
+                  "votes from a majority",
+                  "arrive"
+                ]
+              }
+            },
+            "candidate.timeout.0": {
+              "points": [
+                [
+                  482,
+                  98
+                ],
+                [
+                  493.5,
+                  99.1
+                ],
+                [
+                  503.2,
+                  102.1
+                ],
+                [
+                  509.7,
+                  106.6
+                ],
+                [
+                  512,
+                  112
+                ],
+                [
+                  509.7,
+                  117.3
+                ],
+                [
+                  503.2,
+                  121.9
+                ],
+                [
+                  493.5,
+                  124.9
+                ],
+                [
+                  482,
+                  126
+                ]
+              ],
+              "label": {
+                "x": 518,
+                "y": 94,
+                "w": 150,
+                "h": 36,
+                "lines": [
+                  "the election timeout",
+                  "passes"
+                ]
+              }
+            },
+            "candidate.stepdown.0": {
+              "points": [
+                [
+                  354,
+                  127.7
+                ],
+                [
+                  117.1,
+                  213.5
+                ]
+              ],
+              "label": {
+                "x": 142,
+                "y": 119.1,
+                "w": 157.1,
+                "h": 20,
+                "lines": [
+                  "it finds a newer term"
+                ]
+              }
+            },
+            "leader.stepdown.0": {
+              "points": [
+                [
+                  368.3,
+                  333
+                ],
+                [
+                  137.7,
+                  249.5
+                ]
+              ],
+              "label": {
+                "x": 159.4,
+                "y": 322.8,
+                "w": 157.1,
+                "h": 20,
+                "lines": [
+                  "it finds a newer term"
+                ]
+              }
+            }
+          }
+        },
+        "compact": {
+          "format": "mu-chart-layout/1",
+          "chart": "raft_server",
+          "lang": "en",
+          "compact": true,
+          "engine": "column",
+          "hash": "b316a264",
+          "size": {
+            "w": 348.4,
+            "h": 482
+          },
+          "root": {
+            "x": 14,
+            "y": 14,
+            "w": 320.4,
+            "h": 454,
+            "lines": [
+              "States of one Raft server"
+            ]
+          },
+          "regions": [
+            {
+              "id": "raft_server",
+              "x": 14,
+              "y": 54,
+              "w": 320.4,
+              "h": 414,
+              "inner": 384,
+              "lines": [
+                "States of one Raft server"
+              ]
+            }
+          ],
+          "dividers": [],
+          "states": {
+            "follower": {
+              "x": 77,
+              "y": 140,
+              "w": 104,
+              "h": 36,
+              "lines": [
+                "follower"
+              ],
+              "caption": null
+            },
+            "candidate": {
+              "x": 77,
+              "y": 250,
+              "w": 104,
+              "h": 36,
+              "lines": [
+                "candidate"
+              ],
+              "caption": null
+            },
+            "leader": {
+              "x": 77,
+              "y": 360,
+              "w": 104,
+              "h": 36,
+              "lines": [
+                "leader"
+              ],
+              "caption": null
+            }
+          },
+          "initials": {
+            "raft_server": {
+              "x": 129,
+              "y": 100,
+              "r": 6,
+              "to": "follower",
+              "points": [
+                [
+                  129,
+                  106
+                ],
+                [
+                  129,
+                  140
+                ]
+              ]
+            }
+          },
+          "edges": {
+            "follower.timeout.0": {
+              "points": [
+                [
+                  129,
+                  176
+                ],
+                [
+                  129,
+                  250
+                ]
+              ],
+              "label": {
+                "x": 137,
+                "y": 195,
+                "w": 107.4,
+                "h": 36,
+                "lines": [
+                  "the election",
+                  "timeout passes"
+                ]
+              }
+            },
+            "candidate.win.0": {
+              "points": [
+                [
+                  129,
+                  286
+                ],
+                [
+                  129,
+                  360
+                ]
+              ],
+              "label": {
+                "x": 137,
+                "y": 305,
+                "w": 114.5,
+                "h": 36,
+                "lines": [
+                  "votes from a",
+                  "majority arrive"
+                ]
+              }
+            },
+            "candidate.timeout.0": {
+              "points": [
+                [
+                  181,
+                  254
+                ],
+                [
+                  192.5,
+                  255.1
+                ],
+                [
+                  202.2,
+                  258.1
+                ],
+                [
+                  208.7,
+                  262.6
+                ],
+                [
+                  211,
+                  268
+                ],
+                [
+                  208.7,
+                  273.4
+                ],
+                [
+                  202.2,
+                  277.9
+                ],
+                [
+                  192.5,
+                  280.9
+                ],
+                [
+                  181,
+                  282
+                ]
+              ],
+              "label": {
+                "x": 217,
+                "y": 250,
+                "w": 107.4,
+                "h": 36,
+                "lines": [
+                  "the election",
+                  "timeout passes"
+                ]
+              }
+            },
+            "candidate.stepdown.0": {
+              "points": [
+                [
+                  93,
+                  286
+                ],
+                [
+                  93,
+                  308
+                ],
+                [
+                  36,
+                  308
+                ],
+                [
+                  36,
+                  153
+                ],
+                [
+                  77,
+                  153
+                ]
+              ],
+              "label": {
+                "x": 44,
+                "y": 312,
+                "w": 79,
+                "h": 36,
+                "lines": [
+                  "it finds a",
+                  "newer term"
+                ]
+              }
+            },
+            "leader.stepdown.0": {
+              "points": [
+                [
+                  129,
+                  396
+                ],
+                [
+                  129,
+                  418
+                ],
+                [
+                  24,
+                  418
+                ],
+                [
+                  24,
+                  163
+                ],
+                [
+                  77,
+                  163
+                ]
+              ],
+              "label": {
+                "x": 32,
+                "y": 422,
+                "w": 79,
+                "h": 36,
+                "lines": [
+                  "it finds a",
+                  "newer term"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ru": {
+        "wide": {
+          "format": "mu-chart-layout/1",
+          "chart": "raft_server",
+          "lang": "ru",
+          "compact": false,
+          "engine": "ring",
+          "hash": "29e13b7f",
+          "size": {
+            "w": 682.6,
+            "h": 393
+          },
+          "root": {
+            "x": 14,
+            "y": 14,
+            "w": 654.6,
+            "h": 365,
+            "lines": [
+              "Состояния одного сервера Raft"
+            ]
+          },
+          "regions": [
+            {
+              "id": "raft_server",
+              "x": 14,
+              "y": 54,
+              "w": 654.6,
+              "h": 325,
+              "inner": 295,
+              "lines": [
+                "Состояния одного сервера Raft"
+              ]
+            }
+          ],
+          "dividers": [],
+          "states": {
+            "follower": {
+              "x": 24,
+              "y": 213.5,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "ведомый"
+              ],
+              "caption": null
+            },
+            "candidate": {
+              "x": 354,
+              "y": 94,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "кандидат"
+              ],
+              "caption": null
+            },
+            "leader": {
+              "x": 354,
+              "y": 333,
+              "w": 128,
+              "h": 36,
+              "lines": [
+                "лидер"
+              ],
+              "caption": null
+            }
+          },
+          "initials": {
+            "raft_server": {
+              "x": 88,
+              "y": 167.5,
+              "r": 6,
+              "to": "follower",
+              "points": [
+                [
+                  88,
+                  173.5
+                ],
+                [
+                  88,
+                  213.5
+                ]
+              ]
+            }
+          },
+          "edges": {
+            "follower.timeout.0": {
+              "points": [
+                [
+                  152,
+                  215.8
+                ],
+                [
+                  388.9,
+                  130
+                ]
+              ],
+              "label": {
+                "x": 216.8,
+                "y": 200.8,
+                "w": 140.6,
+                "h": 36,
+                "lines": [
+                  "истекает тайм-аут",
+                  "выборов"
+                ]
+              }
+            },
+            "candidate.win.0": {
+              "points": [
+                [
+                  418,
+                  130
+                ],
+                [
+                  418,
+                  333
+                ]
+              ],
+              "label": {
+                "x": 426,
+                "y": 213.5,
+                "w": 125,
+                "h": 36,
+                "lines": [
+                  "приходят голоса",
+                  "большинства"
+                ]
+              }
+            },
+            "candidate.timeout.0": {
+              "points": [
+                [
+                  482,
+                  98
+                ],
+                [
+                  493.5,
+                  99.1
+                ],
+                [
+                  503.2,
+                  102.1
+                ],
+                [
+                  509.7,
+                  106.6
+                ],
+                [
+                  512,
+                  112
+                ],
+                [
+                  509.7,
+                  117.3
+                ],
+                [
+                  503.2,
+                  121.9
+                ],
+                [
+                  493.5,
+                  124.9
+                ],
+                [
+                  482,
+                  126
+                ]
+              ],
+              "label": {
+                "x": 518,
+                "y": 94,
+                "w": 140.6,
+                "h": 36,
+                "lines": [
+                  "истекает тайм-аут",
+                  "выборов"
+                ]
+              }
+            },
+            "candidate.stepdown.0": {
+              "points": [
+                [
+                  354,
+                  127.7
+                ],
+                [
+                  117.1,
+                  213.5
+                ]
+              ],
+              "label": {
+                "x": 148.6,
+                "y": 106.7,
+                "w": 140.6,
+                "h": 36,
+                "lines": [
+                  "он узнаёт о более",
+                  "новом сроке"
+                ]
+              }
+            },
+            "leader.stepdown.0": {
+              "points": [
+                [
+                  368.3,
+                  333
+                ],
+                [
+                  137.7,
+                  249.5
+                ]
+              ],
+              "label": {
+                "x": 166.1,
+                "y": 319.2,
+                "w": 140.6,
+                "h": 36,
+                "lines": [
+                  "он узнаёт о более",
+                  "новом сроке"
+                ]
+              }
+            }
+          }
+        },
+        "compact": {
+          "format": "mu-chart-layout/1",
+          "chart": "raft_server",
+          "lang": "ru",
+          "compact": true,
+          "engine": "column",
+          "hash": "29e13b7f",
+          "size": {
+            "w": 326.2,
+            "h": 514
+          },
+          "root": {
+            "x": 14,
+            "y": 14,
+            "w": 298.2,
+            "h": 486,
+            "lines": [
+              "Состояния одного сервера Raft"
+            ]
+          },
+          "regions": [
+            {
+              "id": "raft_server",
+              "x": 14,
+              "y": 54,
+              "w": 298.2,
+              "h": 446,
+              "inner": 416,
+              "lines": [
+                "Состояния одного сервера Raft"
+              ]
+            }
+          ],
+          "dividers": [],
+          "states": {
+            "follower": {
+              "x": 91.8,
+              "y": 140,
+              "w": 104,
+              "h": 36,
+              "lines": [
+                "ведомый"
+              ],
+              "caption": null
+            },
+            "candidate": {
+              "x": 91.8,
+              "y": 250,
+              "w": 104,
+              "h": 36,
+              "lines": [
+                "кандидат"
+              ],
+              "caption": null
+            },
+            "leader": {
+              "x": 91.8,
+              "y": 376,
+              "w": 104,
+              "h": 36,
+              "lines": [
+                "лидер"
+              ],
+              "caption": null
+            }
+          },
+          "initials": {
+            "raft_server": {
+              "x": 143.8,
+              "y": 100,
+              "r": 6,
+              "to": "follower",
+              "points": [
+                [
+                  143.8,
+                  106
+                ],
+                [
+                  143.8,
+                  140
+                ]
+              ]
+            }
+          },
+          "edges": {
+            "follower.timeout.0": {
+              "points": [
+                [
+                  143.8,
+                  176
+                ],
+                [
+                  143.8,
+                  250
+                ]
+              ],
+              "label": {
+                "x": 151.8,
+                "y": 187,
+                "w": 70.4,
+                "h": 52,
+                "lines": [
+                  "истекает",
+                  "тайм-аут",
+                  "выборов"
+                ]
+              }
+            },
+            "candidate.win.0": {
+              "points": [
+                [
+                  143.8,
+                  286
+                ],
+                [
+                  143.8,
+                  376
+                ]
+              ],
+              "label": {
+                "x": 151.8,
+                "y": 313,
+                "w": 125,
+                "h": 36,
+                "lines": [
+                  "приходят голоса",
+                  "большинства"
+                ]
+              }
+            },
+            "candidate.timeout.0": {
+              "points": [
+                [
+                  195.8,
+                  254
+                ],
+                [
+                  207.3,
+                  255.1
+                ],
+                [
+                  217,
+                  258.1
+                ],
+                [
+                  223.5,
+                  262.6
+                ],
+                [
+                  225.8,
+                  268
+                ],
+                [
+                  223.5,
+                  273.4
+                ],
+                [
+                  217,
+                  277.9
+                ],
+                [
+                  207.3,
+                  280.9
+                ],
+                [
+                  195.8,
+                  282
+                ]
+              ],
+              "label": {
+                "x": 231.8,
+                "y": 242,
+                "w": 70.4,
+                "h": 52,
+                "lines": [
+                  "истекает",
+                  "тайм-аут",
+                  "выборов"
+                ]
+              }
+            },
+            "candidate.stepdown.0": {
+              "points": [
+                [
+                  107.8,
+                  286
+                ],
+                [
+                  107.8,
+                  308
+                ],
+                [
+                  36,
+                  308
+                ],
+                [
+                  36,
+                  153
+                ],
+                [
+                  91.8,
+                  153
+                ]
+              ],
+              "label": {
+                "x": 44,
+                "y": 312,
+                "w": 93.8,
+                "h": 52,
+                "lines": [
+                  "он узнаёт о",
+                  "более новом",
+                  "сроке"
+                ]
+              }
+            },
+            "leader.stepdown.0": {
+              "points": [
+                [
+                  143.8,
+                  412
+                ],
+                [
+                  143.8,
+                  434
+                ],
+                [
+                  24,
+                  434
+                ],
+                [
+                  24,
+                  163
+                ],
+                [
+                  91.8,
+                  163
+                ]
+              ],
+              "label": {
+                "x": 32,
+                "y": 438,
+                "w": 93.8,
+                "h": 52,
+                "lines": [
+                  "он узнаёт о",
+                  "более новом",
+                  "сроке"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      {
+        "id": "c.three",
+        "type": "claim",
+        "name": "at any time each server is a leader, a follower or a candidate",
+        "provenance": "SOURCE",
+        "quote": "At any given time each server is in one of three states: leader, follower, or candidate.",
+        "anchor": {
+          "page": 31
+        }
+      },
+      {
+        "id": "c.follow",
+        "type": "claim",
+        "name": "servers start as followers and stay followers while a leader or candidate keeps in touch",
+        "provenance": "SOURCE",
+        "quote": "When servers start up, they begin as followers. A server remains in follower state as long as it receives valid RPCs from a leader or candidate.",
+        "anchor": {
+          "page": 33
+        }
+      },
+      {
+        "id": "c.timeout",
+        "type": "claim",
+        "name": "a follower that hears nothing for an election timeout begins an election",
+        "provenance": "SOURCE",
+        "quote": "If a follower receives no communication over a period of time called the election timeout, then it assumes there is no viable leader and begins an election to choose a new leader.",
+        "anchor": {
+          "page": 33
+        }
+      },
+      {
+        "id": "c.begin",
+        "type": "claim",
+        "name": "to begin an election a follower starts a new term as candidate, votes for itself and asks the others for votes",
+        "provenance": "SOURCE",
+        "quote": "To begin an election, a follower increments its current term and transitions to candidate state. It then votes for itself and issues RequestVote RPCs in parallel to each of the other servers in the cluster.",
+        "anchor": {
+          "page": 33
+        }
+      },
+      {
+        "id": "c.win",
+        "type": "claim",
+        "name": "a candidate wins with votes from a majority of the full cluster in the same term",
+        "provenance": "SOURCE",
+        "quote": "A candidate wins an election if it receives votes from a majority of the servers in the full cluster for the same term.",
+        "anchor": {
+          "page": 33
+        }
+      },
+      {
+        "id": "c.vote",
+        "type": "claim",
+        "name": "each server votes for at most one candidate per term, first come first served",
+        "provenance": "SOURCE",
+        "quote": "Each server will vote for at most one candidate in a given term, on a first-come-first-served basis (note: Section 3.6 adds an additional restriction on votes)",
+        "anchor": {
+          "page": 33
+        }
+      },
+      {
+        "id": "c.majority",
+        "type": "claim",
+        "name": "the majority rule lets at most one candidate win a term",
+        "provenance": "SOURCE",
+        "quote": "The majority rule ensures that at most one candidate can win the election for a particular term (the Election Safety Property in Figure 3.2).",
+        "anchor": {
+          "page": 33
+        }
+      },
+      {
+        "id": "c.lead",
+        "type": "claim",
+        "name": "the winner becomes leader and sends heartbeats to prevent new elections",
+        "provenance": "SOURCE",
+        "quote": "Once a candidate wins an election, it becomes leader. It then sends heartbeat messages to all of the other servers to establish its authority and prevent new elections.",
+        "anchor": {
+          "page": 33
+        }
+      },
+      {
+        "id": "c.safety",
+        "type": "claim",
+        "name": "Election Safety: at most one leader per term",
+        "provenance": "SOURCE",
+        "quote": "At most one leader can be elected in a given term.",
+        "anchor": {
+          "page": 31
+        }
+      },
+      {
+        "id": "c.stale",
+        "type": "claim",
+        "name": "a candidate or leader with an out-of-date term reverts to follower",
+        "provenance": "SOURCE",
+        "quote": "If a candidate or leader discovers that its term is out of date, it immediately reverts to follower state.",
+        "anchor": {
+          "page": 32
+        }
+      },
+      {
+        "id": "c.legit",
+        "type": "claim",
+        "name": "a candidate that hears from a leader whose term is at least its own returns to follower",
+        "provenance": "SOURCE",
+        "quote": "If the leader’s term (included in its RPC) is at least as large as the candidate’s current term, then the candidate recognizes the leader as legitimate and returns to follower state.",
+        "anchor": {
+          "page": 34
+        }
+      },
+      {
+        "id": "c.splitvote",
+        "type": "claim",
+        "name": "when many followers stand at once the votes can split and nobody gets a majority",
+        "provenance": "SOURCE",
+        "quote": "if many followers become candidates at the same time, votes could be split so that no candidate obtains a majority.",
+        "anchor": {
+          "page": 34
+        }
+      },
+      {
+        "id": "c.split",
+        "type": "claim",
+        "name": "after a split vote each candidate times out and starts a new election in a new term",
+        "provenance": "SOURCE",
+        "quote": "When this happens, each candidate will time out and start a new election by incrementing its term and initiating another round of RequestVote RPCs.",
+        "anchor": {
+          "page": 34
+        }
+      },
+      {
+        "id": "c.repeat",
+        "type": "claim",
+        "name": "without extra measures split votes could repeat forever",
+        "provenance": "SOURCE",
+        "quote": "However, without extra measures split votes could repeat indefinitely.",
+        "anchor": {
+          "page": 34
+        }
+      },
+      {
+        "id": "c.random",
+        "type": "claim",
+        "name": "random timeouts spread the servers out so that usually one times out first and wins",
+        "provenance": "SOURCE",
+        "quote": "This spreads out the servers so that in most cases only a single server will time out; it wins the election and sends heartbeats before any other servers time out.",
+        "anchor": {
+          "page": 34
+        }
+      },
+      {
+        "id": "c.timing",
+        "type": "claim",
+        "name": "safety must not depend on timing",
+        "provenance": "SOURCE",
+        "quote": "One of our requirements for Raft is that safety must not depend on timing: the system must not produce incorrect results just because some event happens more quickly or slowly than expected.",
+        "anchor": {
+          "page": 44
+        }
+      },
+      {
+        "id": "c.avail",
+        "type": "claim",
+        "name": "availability must depend on timing",
+        "provenance": "SOURCE",
+        "quote": "However, availability (the ability of the system to respond to clients in a timely manner) must inevitably depend on timing.",
+        "anchor": {
+          "page": 44
+        }
+      },
+      {
+        "id": "c.scope",
+        "type": "claim",
+        "name": "consensus algorithms for practical systems typically ensure safety under all non-Byzantine conditions, delays included",
+        "provenance": "SOURCE",
+        "quote": "They ensure safety (never returning an incorrect result) under all non-Byzantine conditions, including network delays, partitions, and packet loss, duplication, and reordering.",
+        "anchor": {
+          "page": 23
+        }
+      },
+      {
+        "id": "c.overlap",
+        "type": "claim",
+        "name": "two majorities of one cluster always share a server, and that server votes for one candidate per term, so two candidates cannot both win one term",
+        "provenance": "INFERENCE",
+        "premises": [
+          "c.win",
+          "c.vote"
+        ]
+      },
+      {
+        "id": "c.events",
+        "type": "claim",
+        "name": "the plate follows one server: time appears only as named events (a timeout, a majority's votes, a newer term); the other servers and their votes are not drawn, so the plate does not check Election Safety itself",
+        "provenance": "ASSUMPTION"
+      }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [
+      {
+        "id": "q1",
+        "answerNode": "n10"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "question": "q1",
+        "kind": "whole",
+        "type": "concept",
+        "claim": "c.three",
+        "also": [
+          "c.follow",
+          "c.events"
+        ],
+        "needs": [],
+        "shows": {
+          "states": [
+            "follower"
+          ],
+          "active": "follower"
+        }
+      },
+      {
+        "id": "n2",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.timeout",
+        "needs": [
+          "n1"
+        ],
+        "act": {
+          "type": "transfer",
+          "form": "next",
+          "from": "follower",
+          "event": "timeout",
+          "options": [
+            {
+              "id": "o.leader",
+              "state": "leader"
+            },
+            {
+              "id": "o.cand",
+              "state": "candidate"
+            },
+            {
+              "id": "o.follow",
+              "state": "follower"
+            }
+          ],
+          "choices": [
+            "o.leader",
+            "o.cand",
+            "o.follow"
+          ]
+        }
+      },
+      {
+        "id": "n3",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.begin",
+        "also": [
+          "c.win",
+          "c.lead"
+        ],
+        "needs": [
+          "n2"
+        ],
+        "shows": {
+          "states": [
+            "leader"
+          ],
+          "edges": [
+            "candidate.win.0"
+          ],
+          "active": "leader"
+        }
+      },
+      {
+        "id": "n4",
+        "question": "q1",
+        "kind": "part",
+        "type": "principle",
+        "claim": "c.vote",
+        "also": [
+          "c.majority",
+          "c.overlap"
+        ],
+        "needs": [
+          "n3"
+        ],
+        "shows": {
+          "active": "candidate"
+        }
+      },
+      {
+        "id": "n5",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.stale",
+        "also": [
+          "c.safety",
+          "c.legit"
+        ],
+        "needs": [
+          "n4"
+        ],
+        "shows": {
+          "edges": [
+            "candidate.stepdown.0",
+            "leader.stepdown.0"
+          ],
+          "active": "follower"
+        }
+      },
+      {
+        "id": "n6",
+        "question": "q1",
+        "kind": "rebuild",
+        "type": "mechanism",
+        "claim": "c.three",
+        "also": [
+          "c.events"
+        ],
+        "needs": [
+          "n5"
+        ],
+        "act": {
+          "type": "rebuild",
+          "form": "order",
+          "states": [
+            "follower",
+            "candidate",
+            "leader"
+          ]
+        }
+      },
+      {
+        "id": "n7",
+        "question": "q1",
+        "kind": "predict",
+        "type": "condition",
+        "claim": "c.splitvote",
+        "needs": [
+          "n6"
+        ],
+        "shows": {
+          "active": "candidate"
+        },
+        "act": {
+          "type": "transfer",
+          "form": "next",
+          "from": "candidate",
+          "event": "timeout",
+          "options": [
+            {
+              "id": "o.leader",
+              "state": "leader"
+            },
+            {
+              "id": "o.cand",
+              "state": "candidate"
+            },
+            {
+              "id": "o.follow",
+              "state": "follower"
+            }
+          ],
+          "choices": [
+            "o.leader",
+            "o.cand",
+            "o.follow"
+          ]
+        }
+      },
+      {
+        "id": "n8",
+        "question": "q1",
+        "kind": "part",
+        "type": "mechanism",
+        "claim": "c.split",
+        "also": [
+          "c.repeat",
+          "c.random"
+        ],
+        "needs": [
+          "n7"
+        ],
+        "shows": {
+          "edges": [
+            "candidate.timeout.0",
+            "candidate.win.0"
+          ],
+          "active": "leader"
+        }
+      },
+      {
+        "id": "n9",
+        "question": "q1",
+        "kind": "recap",
+        "type": "principle",
+        "claim": "c.timing",
+        "also": [
+          "c.avail",
+          "c.scope",
+          "c.repeat"
+        ],
+        "needs": [
+          "n8"
+        ],
+        "shows": {
+          "active": "follower"
+        }
+      },
+      {
+        "id": "n10",
+        "question": "q1",
+        "kind": "transfer",
+        "type": "principle",
+        "claim": "c.win",
+        "also": [
+          "c.majority"
+        ],
+        "needs": [
+          "n9"
+        ],
+        "shows": {
+          "active": "leader"
+        },
+        "act": {
+          "type": "transfer",
+          "form": "break",
+          "prop": "p_cand",
+          "options": [
+            {
+              "id": "o.skip",
+              "op": "swap-target",
+              "at": "follower.timeout.0"
+            },
+            {
+              "id": "o.nosplit",
+              "op": "drop-transition",
+              "at": "candidate.timeout.0"
+            },
+            {
+              "id": "o.nostep",
+              "op": "drop-transition",
+              "at": "leader.stepdown.0"
+            }
+          ],
+          "choices": [
+            "o.skip",
+            "o.nosplit",
+            "o.nostep"
+          ]
+        }
+      }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "One leader per term, if any",
+      "plate.check": "Checked by the engine: {n} configurations; {k} of {m} properties as stated",
+      "q1.label": "Election safety and timing in Raft",
+      "q1.hook": "Two leaders, or none?",
+      "q1.hookBody": "Why can a Raft cluster never elect two leaders in one term, whatever the message delays, and yet fail to elect any leader unless its timing is good?",
+      "n1.title": "Three states, one server",
+      "n1.body": "Each Raft server is a leader, a follower or a candidate. Servers start as followers and stay followers while a leader or candidate keeps in touch.",
+      "n2.title": "When every server goes quiet",
+      "n2.body": "A follower hears nothing from any server, leader or candidate, for a whole election timeout. Predict: which state does it take next?",
+      "n3.title": "Asking for a majority",
+      "n3.body": "As candidate it starts a new term, votes for itself and asks the others. Votes from a majority of the full cluster in that term make it leader.",
+      "n4.title": "Never two winners per term",
+      "n4.body": "A server votes at most once per term, first come first served (§3.6 adds a limit). Inferred here: two majorities share a server; no term has two winners.",
+      "n5.title": "Out of date, step down",
+      "n5.body": "A candidate or leader with an out-of-date term, or a candidate hearing a current leader, goes back to follower. Raft allows at most one leader per term.",
+      "n6.title": "The road to leading",
+      "n6.body": "Put the states in the order one server passes them, from start-up to leading its term.",
+      "n7.title": "A split vote",
+      "n7.body": "Several servers stand and the votes split: no majority. This candidate hears of no leader or newer term before its own election timeout passes. Predict its next state.",
+      "n8.title": "Splits can repeat",
+      "n8.body": "Each candidate times out and starts a new election. Without more, split votes could repeat indefinitely; random timeouts usually let one server time out first and win.",
+      "n9.title": "Safety without timing",
+      "n9.body": "Safety must not depend on timing; availability must. On this one-server chart the engine finds timeouts repeating, no leader; the vote rule, not the chart, forbids two.",
+      "n10.title": "What would break it",
+      "n10.body": "Each change below edits one move of the plate. Which one would let a server lead without ever winning a majority of votes?",
+      "n10.opt.o.skip": "the election timeout makes a follower leader at once",
+      "n10.opt.o.nosplit": "a candidate never times out",
+      "n10.opt.o.nostep": "a leader never steps down"
+    },
+    "ru": {
+      "title": "Один лидер на срок — или ни одного",
+      "plate.check": "Проверено движком: {n} состояний; как заявлено — {k} из {m} свойств",
+      "q1.label": "Выборы лидера: безопасность и время",
+      "q1.hook": "Два лидера или ни одного?",
+      "q1.hookBody": "Почему кластер Raft никогда не выберет двух лидеров за один срок, как бы ни задерживались сообщения, но может не выбрать ни одного, если со временем не повезло?",
+      "n1.title": "Три состояния сервера",
+      "n1.body": "Каждый сервер Raft — лидер, ведомый или кандидат. Серверы стартуют ведомыми и остаются ими, пока с ними на связи лидер или кандидат.",
+      "n2.title": "Все замолчали",
+      "n2.body": "Ведомый весь тайм-аут выборов ничего не слышит ни от одного сервера — ни от лидера, ни от кандидата. Предскажите: в какое состояние он перейдёт?",
+      "n3.title": "Нужно большинство",
+      "n3.body": "Кандидатом он открывает новый срок, голосует за себя и просит голоса у остальных. Голоса большинства всего кластера в этом сроке делают его лидером.",
+      "n4.title": "Двух победителей не бывает",
+      "n4.body": "Сервер голосует не более одного раза за срок, кто первым попросил (§3.6 добавляет ограничение). Вывод урока: два большинства имеют общий сервер; у срока нет двух победителей.",
+      "n5.title": "Устарел — уступи",
+      "n5.body": "Кандидат или лидер с устаревшим сроком, как и кандидат, услышавший действующего лидера, возвращается в ведомые. Raft допускает не больше одного лидера за срок.",
+      "n6.title": "Путь к лидерству",
+      "n6.body": "Расставьте состояния в том порядке, в каком их проходит один сервер: от запуска до лидерства в своём сроке.",
+      "n7.title": "Голоса разделились",
+      "n7.body": "Голоса нескольких кандидатов разделились: большинства нет. Этот кандидат не слышит ни о лидере, ни о новом сроке, и истекает его собственный тайм-аут. Предскажите его следующее состояние.",
+      "n8.title": "Расколы могут повторяться",
+      "n8.body": "Каждый кандидат выжидает тайм-аут и начинает новые выборы. Без особых мер расколы могут повторяться бесконечно; случайные тайм-ауты обычно дают одному серверу проснуться первым и победить.",
+      "n9.title": "Безопасность без расчёта времени",
+      "n9.body": "Безопасность не должна зависеть от времени, доступность зависит. На схеме одного сервера движок находит тайм-ауты без лидера; двух лидеров запрещает правило голосов, а не схема.",
+      "n10.title": "Что бы это нарушило",
+      "n10.body": "Каждое изменение ниже правит один переход схемы. Какое позволило бы серверу стать лидером, ни разу не получив голоса большинства?",
+      "n10.opt.o.skip": "по тайм-ауту ведомый сразу становится лидером",
+      "n10.opt.o.nosplit": "у кандидата никогда не истекает тайм-аут",
+      "n10.opt.o.nostep": "лидер никогда не уступает"
+    }
+  }
+}

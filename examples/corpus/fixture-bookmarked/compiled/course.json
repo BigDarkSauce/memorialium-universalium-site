@@ -1,0 +1,990 @@
+{
+ "format": "mu-course/2",
+ "source": {
+  "name": "bookmarked.pdf",
+  "kind": "pdf",
+  "hash": "7376938a851a61f0",
+  "blocks": 31,
+  "licence": "made in this project as a test fixture (tools/make-fixtures.mjs)",
+  "url": null
+ },
+ "compiled": {
+  "at": "2026-11-16",
+  "provider": "ovh",
+  "model": "gpt-oss-120b",
+  "prompts": {
+   "select": 1,
+   "fill-claims": 1,
+   "fill-A7": 1,
+   "fill-A1": 1,
+   "fill-B3": 0,
+   "fill-B1": 0,
+   "fill-B2": 0,
+   "fill-B6": 0
+  }
+ },
+ "summary": {
+  "units": 6,
+  "lessons": 0,
+  "matter": 0,
+  "rungs": {
+   "L1": 0,
+   "L2": 0,
+   "L3": 6,
+   "L4": 0
+  },
+  "chosen": {
+   "A1": 0,
+   "A7": 0,
+   "fallback": 6
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "Heat and Work",
+   "units": [
+    {
+     "id": "c1.u1",
+     "title": "Heat Engines",
+     "range": {
+      "from": 0,
+      "to": 7
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "9 verified claims joined by 6 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "A heat engine takes in heat, converts part to work, and rejects the rest.",
+       "quote": "A heat engine is any device that takes in heat from a hot source, turns part of it into work, and rejects the rest to a colder sink.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c2",
+       "text": "Steam, petrol, and gas turbine engines are examples of heat engines.",
+       "quote": "The steam engine, the petrol engine and the gas turbine all fit this description.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c3",
+       "text": "Differences lie in working fluid and heat supply, not energy bookkeeping.",
+       "quote": "What differs between them is the working fluid and the way the heat is supplied, not the underlying bookkeeping of energy.",
+       "block": 3,
+       "loc": 1
+      },
+      {
+       "id": "c4",
+       "text": "Over a complete cycle, work equals heat in minus heat out.",
+       "quote": "Over one complete cycle the working fluid returns to its starting condition, so the work delivered by the engine must equal the heat taken in minus the heat rejected.",
+       "block": 4,
+       "loc": 1
+      },
+      {
+       "id": "c5",
+       "text": "An engine cannot deliver more work than the heat it absorbs, and usually delivers less.",
+       "quote": "An engine cannot deliver more work than the heat it absorbs, and in practice it always delivers less.",
+       "block": 4,
+       "loc": 1
+      },
+      {
+       "id": "c6",
+       "text": "Efficiency is the fraction of absorbed heat that leaves as work.",
+       "quote": "Efficiency is the fraction of the absorbed heat that leaves the engine as work.",
+       "block": 5,
+       "loc": 1
+      },
+      {
+       "id": "c7",
+       "text": "A 19th-century locomotive turned about 6% of coal heat into motion.",
+       "quote": "A locomotive of the nineteenth century converted perhaps six percent of the heat of its coal into motion.",
+       "block": 5,
+       "loc": 1
+      },
+      {
+       "id": "c8",
+       "text": "Modern combined-cycle stations reach about 60% efficiency.",
+       "quote": "A modern combined-cycle power station reaches about sixty percent.",
+       "block": 5,
+       "loc": 1
+      },
+      {
+       "id": "c10",
+       "text": "Understanding heat rejection began thermodynamics as a science.",
+       "quote": "understanding why it must be rejected was the beginning of thermodynamics as a science.",
+       "block": 6,
+       "loc": 1
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "example-of",
+       "phrase": "fit this description",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c1",
+       "type": "contrasts",
+       "phrase": "what differs",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c1",
+       "type": "supports",
+       "phrase": "over one complete cycle",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c4",
+       "type": "supports",
+       "phrase": "cannot deliver more work",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c6",
+       "type": "example-of",
+       "phrase": "six percent",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c6",
+       "type": "example-of",
+       "phrase": "sixty percent",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": [
+      {
+       "id": "c9",
+       "reason": "quote-not-found"
+      },
+      {
+       "id": "c6>c1",
+       "reason": "phrase"
+      },
+      {
+       "id": "c9>c5",
+       "reason": "end-dropped"
+      },
+      {
+       "id": "c10>c9",
+       "reason": "end-dropped"
+      }
+     ]
+    },
+    {
+     "id": "c1.u2",
+     "title": "The Carnot Cycle",
+     "range": {
+      "from": 7,
+      "to": 11
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "8 verified claims joined by 7 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Carnot proposed an ideal cycle of four reversible steps.",
+       "quote": "His answer was an idealised cycle of four reversible steps.",
+       "block": 8,
+       "loc": 1
+      },
+      {
+       "id": "c2",
+       "text": "The gas expands at hot temperature, expands without heat, compresses at cold temperature, then compresses without heat.",
+       "quote": "The gas expands at the temperature of the hot reservoir, expands further without exchanging heat, is compressed at the temperature of the cold reservoir, and is finally compressed without heat exchange back to its starting point.",
+       "block": 8,
+       "loc": 1
+      },
+      {
+       "id": "c3",
+       "text": "During isothermal steps heat flows with infinitesimal temperature difference.",
+       "quote": "During the two isothermal steps the gas and the reservoir differ in temperature by an infinitesimal amount, so heat flows without being degraded.",
+       "block": 9,
+       "loc": 1
+      },
+      {
+       "id": "c4",
+       "text": "During adiabatic steps no heat flows.",
+       "quote": "During the two adiabatic steps no heat flows at all.",
+       "block": 9,
+       "loc": 1
+      },
+      {
+       "id": "c5",
+       "text": "Every step of the Carnot cycle is reversible and can run backwards with no net change.",
+       "quote": "Every step of the Carnot cycle is reversible, which means it can be run backwards with no net change in the surroundings.",
+       "block": 9,
+       "loc": 1
+      },
+      {
+       "id": "c6",
+       "text": "Carnot efficiency depends only on the two reservoir temperatures (absolute scale).",
+       "quote": "The efficiency of the Carnot cycle depends only on the two reservoir temperatures, measured on the absolute scale.",
+       "block": 10,
+       "loc": 1
+      },
+      {
+       "id": "c7",
+       "text": "Efficiency equals 1 minus the cold-to-hot temperature ratio.",
+       "quote": "It equals one minus the ratio of the cold temperature to the hot temperature.",
+       "block": 10,
+       "loc": 1
+      },
+      {
+       "id": "c8",
+       "text": "Between 600 K and 300 K the engine converts exactly half of absorbed heat into work, regardless of gas.",
+       "quote": "A Carnot engine working between 600 kelvin and 300 kelvin converts exactly half of the absorbed heat into work, whatever gas it uses.",
+       "block": 10,
+       "loc": 1
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "defines",
+       "phrase": "four steps",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c2",
+       "type": "supports",
+       "phrase": "each step reversible",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c2",
+       "type": "part-of",
+       "phrase": "two isothermal",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c2",
+       "type": "part-of",
+       "phrase": "two adiabatic",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c4",
+       "type": "contrasts",
+       "phrase": "heat vs none",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "enables",
+       "phrase": "gives formula",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "example-of",
+       "phrase": "600 K case",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c1.u3",
+     "title": "Entropy",
+     "range": {
+      "from": 11,
+      "to": 16
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 7 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "In a reversible cycle, heat divided by temperature sums to zero.",
+       "quote": "Rudolf Clausius noticed that in a reversible cycle the heat exchanged divided by the absolute temperature adds up to zero.",
+       "block": 12,
+       "loc": 2
+      },
+      {
+       "id": "c2",
+       "text": "A quantity with zero net change around any cycle is a state property.",
+       "quote": "A quantity whose changes sum to zero around any cycle must be a property of the state itself.",
+       "block": 12,
+       "loc": 2
+      },
+      {
+       "id": "c3",
+       "text": "Clausius named this property entropy and defined its change as reversible heat divided by temperature.",
+       "quote": "In 1865 he named that property entropy and defined its change as reversible heat divided by temperature.",
+       "block": 12,
+       "loc": 2
+      },
+      {
+       "id": "c4",
+       "text": "Entropy of an isolated system never decreases.",
+       "quote": "For an isolated system the entropy never decreases.",
+       "block": 13,
+       "loc": 2
+      },
+      {
+       "id": "c5",
+       "text": "Entropy stays constant in reversible processes and increases in irreversible ones.",
+       "quote": "It stays constant in a reversible process and rises in an irreversible one.",
+       "block": 13,
+       "loc": 2
+      },
+      {
+       "id": "c6",
+       "text": "When a hot block contacts a cold block, the cold gains more entropy than the hot loses.",
+       "quote": "When a hot block touches a cold block, heat flows until the temperatures are equal, and the entropy gained by the cold block exceeds the entropy lost by the hot block.",
+       "block": 13,
+       "loc": 2
+      },
+      {
+       "id": "c7",
+       "text": "This statement is the second law of thermodynamics and gives time a direction.",
+       "quote": "This statement is the second law of thermodynamics, and it gives time a direction.",
+       "block": 14,
+       "loc": 2
+      },
+      {
+       "id": "c8",
+       "text": "A film of two blocks reaching a common temperature looks ordinary, but reversed it looks absurd.",
+       "quote": "A film of two blocks reaching a common temperature looks ordinary, while the same film played backwards looks absurd.",
+       "block": 14,
+       "loc": 2
+      },
+      {
+       "id": "c9",
+       "text": "Boltzmann gave entropy a microscopic meaning, proportional to the log of consistent microscopic arrangements.",
+       "quote": "Ludwig Boltzmann later gave entropy a microscopic meaning. It is proportional to the logarithm of the number of microscopic arrangements that are consistent with what we observe on the large scale.",
+       "block": 15,
+       "loc": 2
+      },
+      {
+       "id": "c10",
+       "text": "A gas spreads because there are many more spread-out arrangements, so entropy rises as it explores them.",
+       "quote": "A gas spreads through a room because there are overwhelmingly more spread-out arrangements than crowded ones, so entropy rises as the gas explores them.",
+       "block": 15,
+       "loc": 2
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "defines",
+       "phrase": "must be",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "enables",
+       "phrase": "named that",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "part-of",
+       "phrase": "in reversible",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c4",
+       "type": "example-of",
+       "phrase": "entropy gained",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "supports",
+       "phrase": "this statement",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "enables",
+       "phrase": "gives time",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "supports",
+       "phrase": "so entropy",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Energy in the Living Cell",
+   "units": [
+    {
+     "id": "c2.u1",
+     "title": "Capturing Light",
+     "range": {
+      "from": 16,
+      "to": 21
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "9 verified claims joined by 8 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Photosynthesis starts in thylakoid membranes where chlorophyll forms antenna complexes.",
+       "quote": "Photosynthesis begins in the thylakoid membranes of the chloroplast, where chlorophyll molecules are packed into antenna complexes.",
+       "block": 18,
+       "loc": 2
+      },
+      {
+       "id": "c2",
+       "text": "Absorbed photon excitation is transferred between chlorophyll molecules to a reaction centre.",
+       "quote": "A chlorophyll molecule that absorbs a photon passes the excitation to its neighbours until it reaches a reaction centre.",
+       "block": 18,
+       "loc": 2
+      },
+      {
+       "id": "c3",
+       "text": "Energy at the reaction centre pulls an electron from a special pair of chlorophylls.",
+       "quote": "There the energy is used to pull an electron away from a special pair of chlorophylls.",
+       "block": 18,
+       "loc": 2
+      },
+      {
+       "id": "c4",
+       "text": "The lost electron is replaced by splitting water.",
+       "quote": "The lost electron is replaced by splitting water.",
+       "block": 19,
+       "loc": 2
+      },
+      {
+       "id": "c5",
+       "text": "Photosystem II extracts electrons from water, releases oxygen, and leaves protons inside the thylakoid.",
+       "quote": "Photosystem II strips electrons from water molecules, releasing oxygen as a by-product and leaving protons inside the thylakoid.",
+       "block": 19,
+       "loc": 2
+      },
+      {
+       "id": "c6",
+       "text": "Most atmospheric oxygen has passed through this reaction, which began in cyanobacteria over two billion years ago.",
+       "quote": "Nearly all the oxygen in the atmosphere has passed through this reaction, which first appeared in cyanobacteria more than two billion years ago.",
+       "block": 19,
+       "loc": 2
+      },
+      {
+       "id": "c7",
+       "text": "The energized electron travels through a chain of carriers to photosystem I.",
+       "quote": "The energised electron travels along a chain of carriers in the membrane to photosystem I.",
+       "block": 20,
+       "loc": 2
+      },
+      {
+       "id": "c8",
+       "text": "As the electron moves, carriers pump additional protons into the thylakoid interior.",
+       "quote": "As it moves, the carriers pump more protons into the thylakoid interior.",
+       "block": 20,
+       "loc": 2
+      },
+      {
+       "id": "c9",
+       "text": "A second photon re-excites the electron, which is handed to NADP, forming NADPH.",
+       "quote": "A second photon absorbed by photosystem I lifts the electron again, and it is finally handed to the carrier molecule NADP, which becomes NADPH.",
+       "block": 20,
+       "loc": 2
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "enables",
+       "phrase": "enables",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "causes",
+       "phrase": "causes",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c4",
+       "type": "enables",
+       "phrase": "enables",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "part-of",
+       "phrase": "part of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "supports",
+       "phrase": "supports",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c7",
+       "type": "enables",
+       "phrase": "enables",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "causes",
+       "phrase": "causes",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c9",
+       "type": "enables",
+       "phrase": "enables",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c2.u2",
+     "title": "Building Sugar",
+     "range": {
+      "from": 21,
+      "to": 26
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 7 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Calvin cycle occurs in the stroma surrounding thylakoids.",
+       "quote": "The Calvin cycle takes place in the stroma, the fluid that surrounds the thylakoids.",
+       "block": 22,
+       "loc": 2
+      },
+      {
+       "id": "c2",
+       "text": "It uses ATP and NADPH from light reactions to make sugar.",
+       "quote": "It uses the ATP and NADPH from the light reactions to turn carbon dioxide into sugar.",
+       "block": 22,
+       "loc": 2
+      },
+      {
+       "id": "c3",
+       "text": "The cycle stops in darkness because its supplies run out.",
+       "quote": "No light is absorbed in the cycle itself, yet it stops within minutes in darkness because its supplies run out.",
+       "block": 22,
+       "loc": 2
+      },
+      {
+       "id": "c4",
+       "text": "Rubisco attaches CO2 to ribulose bisphosphate in carbon fixation.",
+       "quote": "The enzyme rubisco attaches a molecule of carbon dioxide to a five-carbon sugar called ribulose bisphosphate.",
+       "block": 23,
+       "loc": 2
+      },
+      {
+       "id": "c5",
+       "text": "The six-carbon product instantly splits into two three-carbon molecules.",
+       "quote": "The six-carbon product is unstable and splits at once into two three-carbon molecules.",
+       "block": 23,
+       "loc": 2
+      },
+      {
+       "id": "c6",
+       "text": "Rubisco is slow, so leaves contain huge amounts of it.",
+       "quote": "Rubisco is slow, so leaves contain enormous amounts of it; it may be the most abundant enzyme on Earth.",
+       "block": 23,
+       "loc": 2
+      },
+      {
+       "id": "c7",
+       "text": "Three-carbon molecules are reduced with ATP and NADPH to a sugar phosphate.",
+       "quote": "In the second stage the three-carbon molecules are reduced using ATP and NADPH, producing a sugar phosphate with three carbons.",
+       "block": 24,
+       "loc": 3
+      },
+      {
+       "id": "c8",
+       "text": "One of six sugar phosphates leaves the cycle as the photosynthetic output.",
+       "quote": "One of every six of these leaves the cycle and is the real output of photosynthesis. The plant later combines such molecules into glucose, sucrose, starch and cellulose.",
+       "block": 24,
+       "loc": 3
+      },
+      {
+       "id": "c9",
+       "text": "Five remaining molecules are rearranged, using ATP, to regenerate ribulose bisphosphate.",
+       "quote": "The remaining five molecules are rearranged, at the cost of more ATP, to regenerate ribulose bisphosphate so that the cycle can turn again.",
+       "block": 25,
+       "loc": 3
+      },
+      {
+       "id": "c10",
+       "text": "Three turns fix three CO2 and yield one spare three-carbon sugar, using nine ATP and six NADPH.",
+       "quote": "Three turns of the Calvin cycle fix three molecules of carbon dioxide and yield one spare three-carbon sugar, consuming nine ATP and six NADPH along the way.",
+       "block": 25,
+       "loc": 3
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "causes",
+       "phrase": "supplies run out",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "splits at once",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c7",
+       "type": "enables",
+       "phrase": "are reduced",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "enables",
+       "phrase": "leaves the cycle",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c1",
+       "type": "enables",
+       "phrase": "so cycle can",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c1",
+       "to": "c10",
+       "type": "part-of",
+       "phrase": "three turns",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c6",
+       "type": "causes",
+       "phrase": "so leaves contain",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c2.u3",
+     "title": "Burning Sugar",
+     "range": {
+      "from": 26,
+      "to": 31
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 8 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "Cellular respiration runs opposite to photosynthesis",
+       "quote": "Cellular respiration runs the bargain of photosynthesis in the opposite direction.",
+       "block": 27,
+       "loc": 3
+      },
+      {
+       "id": "c2",
+       "text": "Glucose is broken down, electrons go to oxygen, energy stored as ATP",
+       "quote": "Glucose is taken apart, its electrons are passed to oxygen, and the energy released is stored in ATP.",
+       "block": 27,
+       "loc": 3
+      },
+      {
+       "id": "c3",
+       "text": "Glycolysis in cytoplasm splits glucose into two pyruvate and makes 2 ATP",
+       "quote": "The first stage, glycolysis, happens in the cytoplasm and splits glucose into two molecules of pyruvate with a small gain of two ATP.",
+       "block": 27,
+       "loc": 3
+      },
+      {
+       "id": "c4",
+       "text": "Pyruvate enters mitochondrion, becomes acetyl groups, enters citric acid cycle",
+       "quote": "Pyruvate then enters the mitochondrion, where it is converted to acetyl groups and fed into the citric acid cycle.",
+       "block": 28,
+       "loc": 3
+      },
+      {
+       "id": "c5",
+       "text": "Each citric-acid-cycle turn releases 2 CO2 and loads electrons onto NADH and FADH2",
+       "quote": "Each turn of the cycle releases two molecules of carbon dioxide and loads electrons onto the carriers NADH and FADH2.",
+       "block": 28,
+       "loc": 3
+      },
+      {
+       "id": "c6",
+       "text": "Electron carriers give electrons to inner-membrane complexes, pumping protons out",
+       "quote": "The carriers deliver their electrons to a chain of protein complexes in the inner mitochondrial membrane. As electrons step down the chain toward oxygen, protons are pumped out of the matrix.",
+       "block": 29,
+       "loc": 3
+      },
+      {
+       "id": "c7",
+       "text": "Oxygen is the final electron acceptor, reduced to water; animals must breathe",
+       "quote": "Oxygen is the final acceptor and is reduced to water, which is why animals must breathe.",
+       "block": 29,
+       "loc": 3
+      },
+      {
+       "id": "c8",
+       "text": "Protons flow back through ATP synthase, making most of the respiration ATP",
+       "quote": "The protons return through ATP synthase, the same rotary enzyme found in chloroplasts, and most of the ATP of respiration is made here.",
+       "block": 30,
+       "loc": 3
+      },
+      {
+       "id": "c9",
+       "text": "One glucose molecule yields about thirty ATP total",
+       "quote": "One glucose molecule yields about thirty ATP in all.",
+       "block": 30,
+       "loc": 3
+      },
+      {
+       "id": "c10",
+       "text": "Mitochondria and chloroplasts use the same proton-gradient trick in opposite directions",
+       "quote": "Mitochondria and chloroplasts thus use the same trick, a proton gradient across a membrane, to opposite ends.",
+       "block": 30,
+       "loc": 3
+      }
+     ],
+     "relations": [
+      {
+       "from": "c3",
+       "to": "c2",
+       "type": "part-of",
+       "phrase": "first stage",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c4",
+       "type": "precedes",
+       "phrase": "then enters",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c4",
+       "type": "part-of",
+       "phrase": "turn of the cycle",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "enables",
+       "phrase": "load electrons",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c7",
+       "type": "enables",
+       "phrase": "final acceptor",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c8",
+       "type": "enables",
+       "phrase": "protons return",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c9",
+       "type": "supports",
+       "phrase": "most of the ATP",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c10",
+       "type": "supports",
+       "phrase": "same trick",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  }
+ ],
+ "cost": {
+  "units": {
+   "c1.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u2": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u3": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c2.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c2.u2": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c2.u3": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   }
+  },
+  "total": {
+   "calls": 0,
+   "cachedCalls": 6,
+   "failed": 0,
+   "in": 0,
+   "out": 0,
+   "ms": 0,
+   "cost": 0,
+   "knownCost": 0
+  }
+ }
+}

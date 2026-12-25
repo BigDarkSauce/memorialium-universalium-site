@@ -1,0 +1,329 @@
+/*
+ * The lesson shell (docs/rebuild/01-PLAN.md 3.9, docs/research/29): a full-bleed stage, one caption
+ * card, one primary action, a strip of beats, and a drawer. Colours, sizes and durations come only
+ * from css/tokens.css. Rules of the layout, each checked by tools/shots-s0.mjs:
+ *   - the page never scrolls; only [data-scroller] may;
+ *   - no ancestor clips text: there is no overflow: hidden here outside the root (and the screen-reader-only
+ *     live region, which is drawn for no one), no ellipsis, no clamp;
+ *   - every grid and flex child may shrink (min-width: 0, min-height: 0).
+ */
+
+/* IBM Plex Sans, SIL OFL 1.1 (vendor/fonts/ibm-plex-sans-OFL.txt). Titles use the same family as text: the
+   Condensed cut ships no basic Cyrillic, and a title must look the same in English and in Russian. */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../vendor/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../vendor/fonts/ibm-plex-sans-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../vendor/fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../vendor/fonts/ibm-plex-sans-cyrillic-400-italic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../vendor/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../vendor/fonts/ibm-plex-sans-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../vendor/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../vendor/fonts/ibm-plex-sans-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { height: 100%; overflow: hidden; }
+
+.shell {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--mu-paper);
+  color: var(--mu-ink);
+  font-family: var(--mu-font-ui);
+  font-size: var(--mu-ui-body);
+  line-height: var(--mu-ui-leading-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+.shell :where(h1, h2, p, ol) { margin: 0; padding: 0; }
+.shell :where(ol) { list-style: none; }
+.shell :where(button, input) { font: inherit; color: inherit; }
+.shell [hidden] { display: none; }
+
+.shell :focus-visible { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: var(--mu-focus-offset); }
+
+/* Top bar: title, question navigator, tools */
+.top {
+  grid-area: top;
+  min-height: var(--mu-ui-top);
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: var(--mu-ui-s4);
+  padding: 0 var(--mu-ui-s4);
+  background: var(--mu-paper);
+  border-bottom: 1px solid var(--mu-rule);
+  min-width: 0;
+}
+.top__title { font-family: var(--mu-font-ui-display); font-weight: 600; font-size: 1.25rem; line-height: var(--mu-ui-leading-title); min-width: 0; }
+.top__tools { display: flex; align-items: center; gap: var(--mu-ui-s3); min-width: 0; }
+.top__count { font-size: var(--mu-ui-small); color: var(--mu-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.qbar { min-width: 0; display: flex; justify-content: center; }
+.qbar__track { display: flex; gap: var(--mu-ui-s2); min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: var(--mu-ui-s1); }
+.qbar__track[data-more="end"], .qbar__track[data-more="both"] { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+.qbar__track[data-more="start"] { mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
+
+.chip {
+  flex: none;
+  min-height: var(--mu-ui-tap);
+  min-width: var(--mu-ui-tap);
+  display: inline-flex; align-items: center; gap: var(--mu-ui-s2);
+  padding: 0 var(--mu-ui-s4);
+  border: 1px solid var(--mu-ink-3);
+  border-radius: 999px;
+  background: var(--mu-paper-lit);
+  font-size: var(--mu-ui-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--mu-ui-d2) var(--mu-ease);
+}
+.chip[aria-current="true"] { border-color: var(--mu-ink); background: var(--mu-paper-2); }
+.chip__state { font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+
+.tool {
+  min-height: var(--mu-ui-tap); min-width: var(--mu-ui-tap);
+  padding: 0 var(--mu-ui-s4);
+  border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md);
+  background: var(--mu-paper-lit);
+  font-size: var(--mu-ui-small); font-weight: 500;
+  cursor: pointer;
+}
+/* A tool that leaves the page is a link drawn as a tool. */
+.tool--link { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; color: inherit; text-decoration: none; }
+
+/* Stage: the whole middle. The canvas is the figure; tools sit on their own opaque surface. */
+.stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; }
+.stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage__tools {
+  position: absolute; top: var(--mu-ui-s4); left: var(--mu-ui-s4);
+  display: flex; align-items: center; gap: var(--mu-ui-s3);
+  padding: var(--mu-ui-s2) var(--mu-ui-s4);
+  background: var(--mu-paper-lit);
+  border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-md);
+  font-size: var(--mu-ui-label); color: var(--mu-ink-2);
+  letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase;
+}
+.lift { width: 160px; min-height: 32px; margin: 0; accent-color: var(--mu-accent-ink); cursor: ew-resize; }
+.stage__note { position: absolute; left: var(--mu-ui-s4); bottom: var(--mu-ui-s4); padding: var(--mu-ui-s1) var(--mu-ui-s3); background: var(--mu-paper-lit); border: 1px solid var(--mu-rule); border-radius: var(--mu-ui-radius-sm); font-size: var(--mu-ui-label); color: var(--mu-ink-2); }
+
+/* Rail and card. Wide: a rail beside the stage holds the card, so the stage is exactly the free area
+   and the figure is centred in it. Narrow (below 900px): the card is a sheet over the foot of the stage. */
+.shell { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "top top" "stage rail" "strip strip"; }
+.rail {
+  grid-area: rail;
+  width: calc(var(--mu-ui-card) + 2 * var(--mu-ui-s6));
+  padding: var(--mu-ui-s6);
+  display: flex; flex-direction: column;
+  background: var(--mu-paper-2);
+  border-inline-start: 1px solid var(--mu-rule);
+  min-width: 0; min-height: 0;
+}
+.card {
+  flex: 0 1 auto;
+  padding: var(--mu-ui-s6);
+  display: flex; flex-direction: column; gap: var(--mu-ui-s3);
+  background: var(--mu-paper-lit);
+  border: 1px solid var(--mu-rule);
+  border-radius: var(--mu-ui-radius-lg);
+  box-shadow: 0 1px 2px var(--mu-shadow-ink-soft), 0 6px 16px -8px var(--mu-shadow-ink);
+  min-width: 0; min-height: 0;
+  opacity: 0;
+  transform: translateY(var(--mu-ui-rise));
+}
+.card.is-in { opacity: 1; transform: none; transition: opacity var(--mu-ui-d3) var(--mu-ease), transform var(--mu-ui-d3) var(--mu-ease); }
+.card__handle { display: none; }
+.card__eyebrow { font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-accent-ink); }
+.card__title { font-family: var(--mu-font-ui-display); font-weight: 600; font-size: var(--mu-ui-title); line-height: var(--mu-ui-leading-title); padding-block: 0.08em; overflow-wrap: anywhere; }
+.card__more { flex: 0 1 auto; display: grid; gap: var(--mu-ui-s3); align-content: start; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.card__more:empty { display: none; }
+/* A mask clips an outline drawn outside the box, so a scroller's focus ring is drawn inside it. */
+.card__more:focus-visible, .drawer__body:focus-visible { outline-offset: calc(-1 * var(--mu-focus-width)); }
+/* One overflow model on every page: a vertical scroller fades 32px at the side where more lies, and the
+   one "More below" control under it says so (horizontal strips and the question bar fade sideways in
+   room.css). */
+.card__more[data-more="end"], .card__more[data-more="both"],
+.sitting__main[data-more="end"], .sitting__main[data-more="both"],
+.expedition__side[data-more="end"], .expedition__side[data-more="both"],
+.cap-view[data-more="end"], .cap-view[data-more="both"],
+.cap-scroll[data-more="end"], .cap-scroll[data-more="both"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
+.card__more[data-more="start"], .sitting__main[data-more="start"], .expedition__side[data-more="start"],
+.cap-view[data-more="start"], .cap-scroll[data-more="start"] { mask-image: linear-gradient(to top, #000 calc(100% - 32px), transparent); }
+/* More lies below: said by a control under the text, not by the fade alone (a fade reads as a cut). */
+[data-down] {
+  display: none; flex: none; align-self: stretch; align-items: center; justify-content: center;
+  min-height: var(--mu-ui-tap); padding: 0 var(--mu-ui-s3);
+  border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md);
+  background: var(--mu-paper); color: var(--mu-ink);
+  font: inherit; font-size: var(--mu-ui-label); font-weight: 600; cursor: pointer;
+}
+[data-more="end"] + [data-down], [data-more="both"] + [data-down] { display: inline-flex; }
+.card[data-sheet="closed"] .card__down { display: none; }
+.drawer__down { margin: 0 var(--mu-ui-s6) var(--mu-ui-s4); }
+.card__body { color: var(--mu-ink-2); max-width: 62ch; }
+.card__verdict { font-weight: 600; color: var(--mu-ink); }
+.card__choices { display: grid; gap: var(--mu-ui-s2); }
+
+.choice {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--mu-ui-s3);
+  min-height: var(--mu-ui-tap);
+  padding: var(--mu-ui-s2) var(--mu-ui-s3);
+  border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md);
+  background: var(--mu-paper);
+  text-align: left; font-size: var(--mu-ui-small); line-height: 1.35;
+  cursor: pointer;
+  transition: background-color var(--mu-ui-d1) var(--mu-ease), border-color var(--mu-ui-d1) var(--mu-ease);
+}
+.choice__mark { inline-size: 28px; block-size: 28px; display: grid; place-items: center; border: 1px solid var(--mu-ink-3); border-radius: 50%; font-weight: 600; font-size: var(--mu-ui-label); }
+.choice[aria-checked="true"] { border-color: var(--mu-ink); border-width: 2px; background: var(--mu-paper-2); }
+.choice[aria-checked="true"] .choice__mark { background: var(--mu-ink); color: var(--mu-paper-lit); border-color: var(--mu-ink); }
+.choice--record { cursor: default; }
+.choice--record[data-mine] { border-color: var(--mu-ink); border-width: 2px; background: var(--mu-paper-2); }
+.choice--record[data-mine] .choice__mark { background: var(--mu-ink); color: var(--mu-paper-lit); border-color: var(--mu-ink); }
+.choice__tag { font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink); border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-sm); padding: 0 var(--mu-ui-s2); }
+
+.sr-only { /* said to a screen reader, drawn for no one: the one box, besides the root, that clips its own text */ position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; pointer-events: none; }
+/* Strip: beat markers and the way on */
+.strip {
+  grid-area: strip;
+  min-height: var(--mu-ui-strip);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--mu-ui-s4);
+  padding: var(--mu-ui-s4);
+  padding-bottom: calc(var(--mu-ui-s4) + env(safe-area-inset-bottom, 0px));
+  background: var(--mu-paper);
+  border-top: 1px solid var(--mu-rule);
+  min-width: 0;
+}
+/* One row that scrolls sideways when the markers do not fit: the strip keeps its height, so the stage keeps its box. */
+.beats { display: flex; align-items: center; gap: var(--mu-ui-s2); min-width: 0; overflow-x: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: var(--mu-ui-s1); }
+.beats > li { flex: none; }
+.beats[data-more="end"], .beats[data-more="both"] { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+.beats[data-more="start"] { mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
+.beat {
+  inline-size: 36px; block-size: 36px;
+  display: grid; place-items: center;
+  border: 1px solid var(--mu-ink-3); border-radius: 50%;
+  background: var(--mu-paper-lit);
+  font-size: var(--mu-ui-label); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--mu-ink-2);
+  cursor: pointer;
+}
+.beat:disabled { background: transparent; border-style: dashed; color: var(--mu-ink-3); cursor: default; }
+.beat[aria-current="step"] { background: var(--mu-ink); border-color: var(--mu-ink); color: var(--mu-paper-lit); }
+.beats__label { font-size: var(--mu-ui-small); color: var(--mu-ink-2); margin-inline-end: var(--mu-ui-s2); }
+
+.actions { display: flex; align-items: center; gap: var(--mu-ui-s3); min-width: 0; }
+.step {
+  min-width: 56px; min-height: var(--mu-ui-next);
+  padding: 0 var(--mu-ui-s3);
+  border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md);
+  background: var(--mu-paper-lit);
+  font-size: var(--mu-ui-small); font-weight: 500;
+  cursor: pointer;
+}
+.step:disabled { color: var(--mu-ink-3); border-style: dashed; background: transparent; cursor: default; }
+.go {
+  min-width: 132px; min-height: var(--mu-ui-next);
+  padding: 0 var(--mu-ui-s6);
+  border: 1px solid var(--mu-accent-ink); border-radius: var(--mu-ui-radius-md);
+  background: var(--mu-accent-ink); color: var(--mu-paper-lit);
+  font-family: var(--mu-font-ui-display); font-size: 1.375rem; font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--mu-ui-d1) var(--mu-ease);
+}
+.go:disabled, .go[aria-disabled="true"] { background: var(--mu-paper-3); border-color: var(--mu-ink-3); color: var(--mu-ink-2); cursor: default; }
+.actions__count { display: none; font-size: var(--mu-ui-small); color: var(--mu-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Drawer: sources and the model contract */
+.drawer {
+  position: fixed; inset-block: 0; inset-inline-end: 0; z-index: 3;
+  width: min(var(--mu-ui-drawer), 100%);
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--mu-paper-lit);
+  border-inline-start: 1px solid var(--mu-rule);
+  box-shadow: -12px 0 32px -16px var(--mu-shadow-ink);
+}
+.drawer__head { display: flex; align-items: center; justify-content: space-between; gap: var(--mu-ui-s4); padding: var(--mu-ui-s4) var(--mu-ui-s6); border-bottom: 1px solid var(--mu-rule); }
+.drawer__title { font-family: var(--mu-font-ui-display); font-weight: 600; font-size: 1.375rem; }
+.drawer__body { overflow-y: auto; overscroll-behavior: contain; padding: var(--mu-ui-s6); display: grid; gap: var(--mu-ui-s5); align-content: start; }
+.drawer__body[data-more="end"], .drawer__body[data-more="both"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
+.drawer__body[data-more="start"] { mask-image: linear-gradient(to top, #000 calc(100% - 32px), transparent); }
+.drawer h3 { margin: 0; font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); text-transform: uppercase; color: var(--mu-ink-2); }
+.drawer section { display: grid; gap: var(--mu-ui-s2); }
+.drawer p, .drawer li { font-size: var(--mu-ui-small); color: var(--mu-ink-2); }
+.drawer ul { margin: 0; padding-inline-start: var(--mu-ui-s5); display: grid; gap: var(--mu-ui-s1); }
+.drawer__tag { justify-self: start; font-size: var(--mu-ui-label); font-weight: 600; letter-spacing: var(--mu-ui-tracking-label); border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-sm); padding: 0 var(--mu-ui-s2); color: var(--mu-ink); }
+
+/* Small desktop: a narrower rail */
+@media (max-width: 1100px) {
+  .rail { width: calc(320px + 2 * var(--mu-ui-s4)); padding: var(--mu-ui-s4); }
+  .card { padding: var(--mu-ui-s5); }
+  .beats__label { display: none; }
+}
+
+/* Below 900px the rail dissolves and the card is a sheet over the foot of the stage. Open, it never
+   covers the top 50svh of the stage and is at most 352px tall; closed, it shows the title and its handle. The figure is framed
+   above the sheet's tallest reach (js/shell/index.js), so it stays still as the text changes. */
+@media (max-width: 899px) {
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage" "strip"; }
+  .rail { display: contents; }
+  .card {
+    grid-area: stage; justify-self: stretch; align-self: end;
+    z-index: 1;
+    max-height: max(96px, min(calc(100% - 50svh), 352px));   /* js/shell/layout.js sheetReach states the same rule */
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: var(--mu-ui-s3); row-gap: var(--mu-ui-s2);
+    margin: 0; padding: var(--mu-ui-s3) var(--mu-ui-s4) var(--mu-ui-s4);
+    border-radius: var(--mu-ui-radius-lg) var(--mu-ui-radius-lg) 0 0; border-inline: 0; border-bottom: 0;
+    box-shadow: 0 -8px 24px -16px var(--mu-shadow-ink);
+  }
+  .card__handle {
+    display: inline-flex; align-items: center; justify-content: center;
+    grid-column: 2; grid-row: 1 / span 2; align-self: start;
+    min-height: var(--mu-ui-tap); min-width: var(--mu-ui-tap);
+    padding: 0 var(--mu-ui-s3);
+    border: 1px solid var(--mu-ink-3); border-radius: var(--mu-ui-radius-md);
+    background: var(--mu-paper);
+    font-size: var(--mu-ui-label); font-weight: 600;
+    cursor: pointer;
+  }
+  .card__eyebrow { grid-column: 1; align-self: end; }
+  .card__title { grid-column: 1; font-size: 1.375rem; }
+  .card__more { grid-column: 1 / -1; }
+  .card__down { grid-column: 1 / -1; }
+  .card[data-sheet="closed"] .card__more { display: none; }
+  /* Raised by the learner ("More below" on a sheet): it may cover the figure but for a band at the top. */
+  .card[data-sheet="tall"] { max-height: calc(100% - 96px); }
+  /* A card whose text would be squeezed takes the older reach (js/shell/card.js roomyIfSqueezed). */
+  .card[data-sheet="roomy"] { max-height: max(96px, min(calc(100% - 38svh), 352px)); }
+  .choice { padding: var(--mu-ui-s1) var(--mu-ui-s3); }
+}
+
+/* Phone: a two-row top bar and an action bar */
+@media (max-width: 767px) {
+  .top { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title tools" "nav nav"; row-gap: 0; padding-top: var(--mu-ui-s1); }
+  .top__title { grid-area: title; font-size: 1.125rem; }
+  .top__tools { grid-area: tools; }
+  .top__count { display: none; }
+  .qbar { grid-area: nav; justify-content: start; }
+  .strip { min-height: 72px; grid-template-columns: minmax(0, 1fr); padding: var(--mu-ui-s2) var(--mu-ui-s4); padding-bottom: calc(var(--mu-ui-s2) + env(safe-area-inset-bottom, 0px)); }
+  .beats { display: none; }
+  .actions { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); }
+  .actions__count { display: block; }
+  .step { min-width: 56px; min-height: 56px; }
+  /* The way on keeps its word whole in either language: a narrower inset, not a smaller target. */
+  .go { min-width: 0; min-height: 56px; padding: 0 var(--mu-ui-s3); font-size: 1.25rem; }
+  .stage__tools { top: var(--mu-ui-s2); left: var(--mu-ui-s2); }
+  .lift { min-height: var(--mu-ui-tap); }
+}
+
+@media (pointer: coarse) {
+  .beat { inline-size: var(--mu-ui-tap); block-size: var(--mu-ui-tap); }
+  .lift { min-height: var(--mu-ui-tap); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transform: none; }
+  .card.is-in { transition: opacity var(--mu-ui-d3) linear; }
+}

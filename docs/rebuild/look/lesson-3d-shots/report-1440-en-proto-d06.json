@@ -1,0 +1,99 @@
+{
+  "course": "proto-d06",
+  "size": "1440",
+  "lang": "en",
+  "nodes": [
+    "n1",
+    "n6",
+    "n7"
+  ],
+  "views": [
+    {
+      "theme": "day",
+      "node": "n1",
+      "lang": "en",
+      "error": null,
+      "tags": [
+        "Rh(I)",
+        "P1 of DIPAMP",
+        "P2 of DIPAMP",
+        "C=C of the enamide (η²)",
+        "amide oxygen O3"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "coord"
+    },
+    {
+      "theme": "day",
+      "node": "n6",
+      "inPlace": false,
+      "lang": "en",
+      "error": null,
+      "tags": [
+        "C1 (α): si face toward Rh",
+        "C2 (β): re face toward Rh",
+        "H₂ adds from Rh to this face: (R) at C1. Major or minor diastereomer: not stated in the file",
+        "1",
+        "2",
+        "3"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "face"
+    },
+    {
+      "theme": "day",
+      "node": "n7",
+      "inPlace": true,
+      "lang": "en",
+      "error": null,
+      "tags": [
+        "(R,R)-DIPAMP",
+        "MAC, the enamide substrate"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "whole"
+    },
+    {
+      "theme": "night",
+      "node": "n1",
+      "lang": "en",
+      "error": null,
+      "tags": [
+        "Rh(I)",
+        "P1 of DIPAMP",
+        "P2 of DIPAMP",
+        "C=C of the enamide (η²)",
+        "amide oxygen O3"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "coord"
+    }
+  ],
+  "kept": {
+    "node": "n2",
+    "frames": 0,
+    "open": null
+  },
+  "closed": {
+    "frames": 0,
+    "focus": true,
+    "open": null
+  },
+  "failures": [],
+  "frames": [
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-1440-en-day-n1-tool.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-1440-en-day-n1-open.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-1440-en-day-n2-closed.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-1440-en-day-n6-open.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-1440-en-day-n7-moved.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d06-1440-en-night-n1-open.png"
+  ]
+}

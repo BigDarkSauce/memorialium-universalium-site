@@ -1,0 +1,283 @@
+/*
+ * The hall (js/app/hall), its dialogs, and the veil that joins places (js/app/place.js).
+ * Colours, fonts and sizes come from tokens.css. Everything that moves here moves by transform or
+ * opacity: the strip of walls is one transformed layer, and the veil's parts are animated by
+ * js/app/place.js with the Web Animations API.
+ *
+ *   hall      .mu-hall, __stagewrap, __stage, __floor, __pilaster, __window, __prop, __door, __wallname
+ *   cases     .mu-case, __cornice, __plate, __rows, __tier, __plinth, __floor
+ *   scrolls   .mu-scroll, __roll, __tag, __chains, __meter, .mu-ghost
+ *   fixtures  .mu-hall__bar, __corner, __mini, __nav, __hint, __caption, __tools, __desk, .mu-menu, .mu-move
+ *   opening   .mu-opening (hall/open.js)
+ *   dialogs   .mu-hall-dialog, .mu-hallmap, .mu-plan, .mu-symbols, .mu-saves, .mu-port
+ *   veil      .mu-veil
+ */
+
+.mu-hall { position: relative; height: 100dvh; overflow: hidden; outline: none; user-select: none; -webkit-user-select: none; --mu-hall-pad: var(--mu-space-4); --mu-hall-glass: color-mix(in srgb, var(--mu-paper-lit) 94%, transparent); --mu-hall-s: 200px; }
+
+/* The room: every part is a plane of one 3D rendering context; hall/camera.js moves the whole by one transform */
+.mu-hall__stagewrap { position: absolute; inset: 0; overflow: hidden; background: var(--mu-paper-3); }
+.mu-hall__stage { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; cursor: grab; touch-action: none; }
+.mu-hall[data-dragging] .mu-hall__stage { cursor: grabbing; }
+.mu-hall__floor, .mu-hall__ceiling, .mu-hwall { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.mu-hall__floor { transform: rotateX(90deg); border: var(--mu-stroke-bold) solid var(--mu-ink);
+  background: repeating-conic-gradient(var(--mu-paper-2) 0 25%, var(--mu-paper-4) 0 50%) 0 0 / calc(1.6 * var(--mu-hall-s)) calc(1.6 * var(--mu-hall-s)); }
+.mu-hall__carpet { position: absolute; background: color-mix(in srgb, var(--mu-a) 58%, var(--mu-paper-2)); border: var(--mu-stroke-bold) solid var(--mu-ink);
+  box-shadow: inset 0 0 0 10px var(--mu-d), inset 0 0 0 12px var(--mu-ink), inset 0 0 0 22px var(--mu-c-wash-2), inset 0 0 0 24px var(--mu-ink); }
+.mu-hall__carpetfield { position: absolute; inset: 44px; border: 3px solid var(--mu-c-wash-2);
+  background: repeating-linear-gradient(45deg, transparent 0 64px, var(--mu-c-wash-2) 64px 69px), repeating-linear-gradient(-45deg, transparent 0 64px, var(--mu-d) 64px 69px); }
+.mu-hall__ceiling { border: var(--mu-stroke-bold) solid var(--mu-ink);
+  background:
+    repeating-linear-gradient(0deg, var(--mu-ink-4) 0 2px, var(--mu-paper-3) 2px calc(0.14 * var(--mu-hall-s)), var(--mu-ink-4) calc(0.14 * var(--mu-hall-s)) calc(0.14 * var(--mu-hall-s) + 2px), transparent calc(0.14 * var(--mu-hall-s) + 2px) calc(2 * var(--mu-hall-s))),
+    repeating-linear-gradient(90deg, var(--mu-ink-4) 0 2px, var(--mu-paper-3) 2px calc(0.14 * var(--mu-hall-s)), var(--mu-ink-4) calc(0.14 * var(--mu-hall-s)) calc(0.14 * var(--mu-hall-s) + 2px), transparent calc(0.14 * var(--mu-hall-s) + 2px) calc(2 * var(--mu-hall-s))),
+    var(--mu-paper-lit); }
+.mu-hwall { --mu-hwall-joint: color-mix(in srgb, var(--mu-rule) 60%, transparent); transform-style: preserve-3d; border-inline: var(--mu-stroke) solid var(--mu-ink);
+  background:
+    linear-gradient(var(--mu-hwall-shade, transparent), var(--mu-hwall-shade, transparent)),
+    linear-gradient(var(--mu-ink), var(--mu-ink)) 0 calc(100% - 0.95 * var(--mu-hall-s)) / 100% var(--mu-stroke) no-repeat,
+    linear-gradient(var(--mu-rule), var(--mu-rule)) 0 calc(100% - 0.95 * var(--mu-hall-s) + 6px) / 100% var(--mu-stroke) no-repeat,
+    linear-gradient(var(--mu-ink), var(--mu-ink)) 0 calc(100% - 0.16 * var(--mu-hall-s)) / 100% var(--mu-stroke) no-repeat,
+    repeating-linear-gradient(90deg, var(--mu-ink-3) 0 calc(0.06 * var(--mu-hall-s)), transparent calc(0.06 * var(--mu-hall-s)) calc(0.14 * var(--mu-hall-s))) 0 calc(0.4 * var(--mu-hall-s)) / 100% calc(0.07 * var(--mu-hall-s)) no-repeat,
+    linear-gradient(var(--mu-ink), var(--mu-ink)) 0 calc(0.38 * var(--mu-hall-s)) / 100% var(--mu-stroke-bold) no-repeat,
+    linear-gradient(var(--mu-ink), var(--mu-ink)) 0 calc(0.5 * var(--mu-hall-s)) / 100% var(--mu-stroke) no-repeat,
+    /* the dado: panels between stiles, a moulding inside each */
+    repeating-linear-gradient(90deg, var(--mu-rule) 0 2px, transparent 2px calc(0.12 * var(--mu-hall-s)), var(--mu-hwall-joint) calc(0.12 * var(--mu-hall-s)) calc(0.12 * var(--mu-hall-s) + 1px), transparent calc(0.12 * var(--mu-hall-s) + 1px) calc(0.98 * var(--mu-hall-s)), var(--mu-hwall-joint) calc(0.98 * var(--mu-hall-s)) calc(0.98 * var(--mu-hall-s) + 1px), transparent calc(0.98 * var(--mu-hall-s) + 1px) calc(1.1 * var(--mu-hall-s))) 0 calc(100% - 0.16 * var(--mu-hall-s)) / 100% calc(0.79 * var(--mu-hall-s)) no-repeat,
+    linear-gradient(var(--mu-hwall-joint), var(--mu-hwall-joint)) 0 calc(100% - 0.28 * var(--mu-hall-s)) / 100% 1px no-repeat,
+    linear-gradient(var(--mu-hwall-joint), var(--mu-hwall-joint)) 0 calc(100% - 0.83 * var(--mu-hall-s)) / 100% 1px no-repeat,
+    /* the wall above it: courses of dressed stone, drawn faintly */
+    repeating-linear-gradient(0deg, var(--mu-hwall-joint) 0 1px, transparent 1px calc(0.45 * var(--mu-hall-s))) 0 calc(0.5 * var(--mu-hall-s)) / 100% calc(100% - 1.45 * var(--mu-hall-s)) no-repeat,
+    repeating-linear-gradient(90deg, var(--mu-hwall-joint) 0 1px, transparent 1px calc(0.9 * var(--mu-hall-s))) 0 calc(0.5 * var(--mu-hall-s)) / 100% calc(100% - 1.45 * var(--mu-hall-s)) no-repeat,
+    linear-gradient(to bottom, var(--mu-paper-lit) 0, var(--mu-paper-lit) calc(0.38 * var(--mu-hall-s)), var(--mu-paper-2) calc(0.38 * var(--mu-hall-s)), var(--mu-paper) calc(100% - 0.95 * var(--mu-hall-s)), var(--mu-paper-3) calc(100% - 0.95 * var(--mu-hall-s)), var(--mu-paper-3) calc(100% - 0.16 * var(--mu-hall-s)), var(--mu-paper-4) calc(100% - 0.16 * var(--mu-hall-s))); }
+/* the light comes from the north: the side walls stand a little in shade, the door wall more */
+.mu-hwall:is([data-wall="east"], [data-wall="west"]) { --mu-hwall-shade: color-mix(in srgb, var(--mu-ink) 7%, transparent); }
+.mu-hwall[data-wall="south"] { --mu-hwall-shade: color-mix(in srgb, var(--mu-ink) 12%, transparent); }
+.mu-hall__pilaster { position: absolute; border-inline: var(--mu-stroke) solid var(--mu-ink); border-top: 9px double var(--mu-ink); border-bottom: 12px solid var(--mu-paper-lit); box-shadow: 0 var(--mu-stroke) 0 var(--mu-ink); background: repeating-linear-gradient(90deg, var(--mu-paper-lit) 0 7px, var(--mu-rule) 7px 9px); pointer-events: none; }
+.mu-hall__window, .mu-hall__sconce { position: absolute; overflow: visible; pointer-events: none; }
+.mu-hall__sky { fill: var(--mu-b-wash); stroke: none; }
+.mu-hall__hills { fill: var(--mu-b-wash-2); stroke: var(--mu-b); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+.mu-hall__halo { fill: var(--mu-key); stroke: none; }
+.mu-hall__flame, .mu-hall__brass { fill: var(--mu-c); stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+.mu-hwall__shaft { position: absolute; transform-origin: 50% 0; transform: translateY(-1.5px) rotateX(90deg); background: linear-gradient(to bottom, var(--mu-key), transparent); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); pointer-events: none; }
+.mu-hwall__bench { position: absolute; transform-style: preserve-3d; pointer-events: none; }
+.mu-hwall__seat { position: absolute; left: 0; right: 0; top: 0; transform-origin: 50% 0; transform: rotateX(90deg); background: color-mix(in srgb, var(--mu-a) 50%, var(--mu-paper-2)); border: var(--mu-stroke) solid var(--mu-ink); }
+.mu-hwall__benchfront { position: absolute; inset: 0; border: var(--mu-stroke) solid var(--mu-ink); background: linear-gradient(var(--mu-paper-lit) 0 22%, transparent 22%), repeating-linear-gradient(90deg, var(--mu-paper-3) 0 calc(50% - 1px), var(--mu-ink) calc(50% - 1px) 50%); }
+.mu-hall__wallname { position: absolute; margin: 0; font: var(--mu-weight-serif-bold) var(--mu-text-sm) / 1.6 var(--mu-font-serif); letter-spacing: 0.5em; text-transform: uppercase; text-align: center; color: var(--mu-ink-3); white-space: nowrap; pointer-events: none; }
+.mu-hall__door { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; }
+.mu-hall__door svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mu-hall__doorplate { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); max-width: 70%; padding: 2px var(--mu-space-2); font: var(--mu-weight-sans-bold) var(--mu-text-xs) / 1.25 var(--mu-font-sans); letter-spacing: 0.04em; text-align: center; color: var(--mu-ink); background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); box-shadow: 0 0 0 3px var(--mu-c-wash-2), 0 0 0 4px var(--mu-ink); }
+.mu-hall__door:hover .mu-hall__doorplate, .mu-hall__door:focus-visible .mu-hall__doorplate { background: var(--mu-c-wash); }
+.mu-hall__doorstep { position: absolute; left: -4%; right: -4%; top: 100%; transform-origin: 50% 0; transform: translateY(-2px) rotateX(90deg); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: inset 0 -6px 0 var(--mu-paper-3); pointer-events: none; }
+
+/* Furniture: groups of planes standing on the floor */
+.mu-fur { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; pointer-events: none; }
+.mu-fur__panel { position: absolute; transform-origin: 50% 100%; }
+.mu-fur__slab { position: absolute; transform-origin: 50% 50%; }
+.mu-fur__art { display: block; width: 100%; height: 100%; overflow: visible; }
+.mu-fur__top { background: linear-gradient(var(--mu-c-wash), var(--mu-c-wash-2)); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: inset 0 0 0 7px var(--mu-c-wash), inset 0 0 0 8px var(--mu-ink-3); }
+.mu-fur__edge { background: var(--mu-c-wash-2); border: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-fur__apron, .mu-fur__end { background: var(--mu-paper-3); border: var(--mu-stroke) solid var(--mu-ink); }
+.mu-fur[data-kind="bench"] .mu-fur__apron { background: linear-gradient(var(--mu-paper-3) 0 30%, transparent 30%); border-bottom: 0; border-inline: 0; }
+.mu-fur__seat { background: color-mix(in srgb, var(--mu-a) 50%, var(--mu-paper-2)); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: inset 0 0 0 5px var(--mu-a-wash-2); }
+.mu-fur__book { background: linear-gradient(90deg, transparent calc(50% - 1px), var(--mu-ink) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), repeating-linear-gradient(var(--mu-paper-lit) 0 6px, var(--mu-rule) 6px 7px); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: 0 0 0 4px var(--mu-d); }
+.mu-fur__sheet { background: repeating-linear-gradient(var(--mu-paper-lit) 0 7px, var(--mu-rule-soft) 7px 8px); border: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-fur__shadow { background: radial-gradient(closest-side, var(--mu-shadow-ink), transparent); opacity: 0.55; }
+.mu-fur__glow { background: radial-gradient(closest-side, var(--mu-key), transparent); }
+
+/* Bookcases: a box whose front is the element; back, cheeks and boards are planes behind it */
+.mu-case { position: absolute; transform-style: preserve-3d; border: var(--mu-stroke) solid var(--mu-ink); }
+.mu-case.is-picked { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: 3px; }
+.mu-case__back { position: absolute; pointer-events: none; background: linear-gradient(to bottom, var(--mu-shadow-ink), transparent 30%) 0 0 / 100% calc(100% / var(--mu-tiers)), var(--mu-tone-wash-2); }
+.mu-case__board { position: absolute; transform-origin: 50% 0; transform: rotateX(-90deg); pointer-events: none; background: linear-gradient(to bottom, var(--mu-paper-lit) 55%, var(--mu-paper-3)); border: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-case__cheek { position: absolute; transform-origin: 0 50%; transform: rotateY(90deg); pointer-events: none; background: var(--mu-paper-3); border: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-case__cheek[data-side="in"] { background: linear-gradient(90deg, var(--mu-tone-wash), var(--mu-tone-wash-2)); }
+.mu-case__stile { position: absolute; background: var(--mu-paper-lit); border-inline: var(--mu-stroke-hair) solid var(--mu-ink); pointer-events: none; }
+.mu-case__cornice { position: absolute; left: -9px; right: -9px; top: -1px; display: grid; place-items: center; background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); border-bottom-width: var(--mu-stroke-bold); box-shadow: inset 0 -6px 0 var(--mu-tone-wash-2), inset 0 -7px 0 var(--mu-ink-3), inset 0 5px 0 var(--mu-paper-2), inset 0 6px 0 var(--mu-rule); }
+/* a warm pool of light on the floor before every bookcase that holds scrolls */
+.mu-case[data-lit]::after { content: ""; position: absolute; left: -8%; right: -8%; top: 100%; height: calc(1.5 * var(--mu-hall-s)); transform-origin: 50% 0; transform: translateY(-1.5px) rotateX(90deg); background: radial-gradient(ellipse at 50% 0, var(--mu-key), transparent 70%); pointer-events: none; }
+.mu-case__plate { display: inline-flex; align-items: baseline; gap: 0.45em; max-width: 94%; padding: 2px var(--mu-space-3); font: var(--mu-weight-serif-bold) var(--mu-text-lg) / 1.15 var(--mu-font-serif); font-variant-caps: all-small-caps; letter-spacing: 0.08em; white-space: nowrap; color: var(--mu-ink); background: var(--mu-paper); border: var(--mu-stroke-hair) solid var(--mu-ink); cursor: pointer; }
+.mu-case__plate:hover { background: var(--mu-c-wash); }
+.mu-hall[data-arrange="1"] .mu-case__plate { cursor: ew-resize; border-style: dashed; }
+.mu-hall[data-arrange="1"] .mu-case__plinth { cursor: ew-resize; outline: 1px dashed var(--mu-ink); outline-offset: 2px; }
+.mu-case__icon { font-variant-caps: normal; letter-spacing: 0; color: var(--mu-tone-ink); }
+.mu-case__rows { position: absolute; display: grid; grid-template-rows: repeat(var(--mu-tiers), 1fr); }
+.mu-case__tier { border-bottom: 5px double var(--mu-ink); background: linear-gradient(90deg, transparent 32%, var(--mu-ink-3) 32% 68%, transparent 68%) left bottom / calc(100% / var(--mu-slots)) 4px repeat-x; }
+.mu-case__plinth { position: absolute; left: -5px; right: -5px; bottom: -1px; border: var(--mu-stroke) solid var(--mu-ink); background: repeating-linear-gradient(var(--mu-hatch-ink), var(--mu-ink-4) 0 var(--mu-hatch-line), var(--mu-paper-2) var(--mu-hatch-line) var(--mu-hatch-gap)); }
+.mu-case__floor { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); padding: 1px var(--mu-space-2); font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.3 var(--mu-font-sans); white-space: nowrap; color: var(--mu-ink); background: var(--mu-accent-wash); border: var(--mu-stroke-hair) solid var(--mu-ink); cursor: pointer; z-index: 2; }
+
+/* the subject's sign on the wall above its bookcase: readable from across the hall */
+.mu-case__medallion { position: absolute; left: 50%; bottom: calc(100% + 0.14 * var(--mu-hall-s)); width: calc(0.62 * var(--mu-hall-s)); height: calc(0.62 * var(--mu-hall-s)); display: grid; place-items: center; border-radius: var(--mu-radius-round); background: var(--mu-tone-wash); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: 0 0 0 4px var(--mu-paper-lit), 0 0 0 5px var(--mu-ink-3); pointer-events: none; }
+.mu-case__medallion span { font: var(--mu-weight-serif-bold) calc(0.3 * var(--mu-hall-s)) / 1 var(--mu-font-serif); color: var(--mu-tone-ink); }
+
+/* Scrolls */
+.mu-scroll { position: absolute; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; padding: 0 3px 5px; color: var(--mu-ink); text-decoration: none; cursor: pointer; -webkit-user-drag: none; }
+.mu-scroll__roll { flex: none; width: 100%; height: min(42%, 3.2rem); overflow: visible; transition: transform var(--mu-dur-2) var(--mu-ease); }
+.mu-scroll[data-lie="end"] .mu-scroll__roll { width: auto; height: 58%; aspect-ratio: 1; }
+.mu-scroll__band { fill: var(--mu-tone); stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+.mu-scroll__seal { fill: var(--mu-accent); stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+.mu-scroll__shade { fill: none; stroke: var(--mu-ink-4); stroke-width: var(--mu-stroke-hair); vector-effect: non-scaling-stroke; }
+.mu-scroll__light { fill: none; stroke: var(--mu-paper-lit); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.mu-scroll__ring { fill: none; stroke: var(--mu-tone); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.mu-scroll__tag { position: relative; display: block; max-width: 100%; padding: 2px 5px 3px; font: var(--mu-weight-regular) var(--mu-text-sm) / 1.14 var(--mu-font-sans); text-align: center; color: var(--mu-ink); background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); transition: background-color var(--mu-dur-2) var(--mu-ease); }
+.mu-scroll[data-tag="mono"] .mu-scroll__tag { padding: 1px 3px 2px; font-size: var(--mu-text-xs); font-weight: var(--mu-weight-sans-bold); letter-spacing: 0.02em; white-space: nowrap; }
+.mu-scroll[data-tag="mono"] .mu-scroll__star { margin-right: 0; }
+.mu-scroll__name { display: inline; overflow-wrap: anywhere; }
+.mu-scroll__star { color: var(--mu-c-ink); margin-right: 0.2em; }
+.mu-scroll__meter { display: block; height: 3px; margin-top: 2px; background: var(--mu-rule-soft); }
+.mu-scroll__meter::after { content: ""; display: block; height: 100%; background: var(--mu-tone); transform: scaleX(var(--mu-progress, 0)); transform-origin: left; }
+.mu-scroll[data-hang] { z-index: 3; justify-content: flex-end; padding-bottom: 0; }
+.mu-scroll[data-hang] .mu-scroll__tag { order: 2; }
+.mu-scroll__chains { position: absolute; inset: 0 24% 0.9rem; border-inline: 2px dashed var(--mu-metal, var(--mu-c)); pointer-events: none; }
+.mu-scroll[data-hang="brass"], .mu-menu__swatch[data-metal="brass"] { --mu-metal: var(--mu-c); }
+.mu-scroll[data-hang="iron"], .mu-menu__swatch[data-metal="iron"] { --mu-metal: var(--mu-ink-3); }
+.mu-scroll[data-hang="silver"], .mu-menu__swatch[data-metal="silver"] { --mu-metal: var(--mu-rule); }
+.mu-scroll[data-hang="copper"], .mu-menu__swatch[data-metal="copper"] { --mu-metal: var(--mu-a); }
+.mu-scroll:hover .mu-scroll__roll, .mu-scroll.is-noticed .mu-scroll__roll, .mu-scroll:focus-visible .mu-scroll__roll { transform: translateY(-4px); }
+.mu-scroll:hover .mu-scroll__tag, .mu-scroll.is-noticed .mu-scroll__tag { background: var(--mu-c-wash); box-shadow: 0 0 0 3px var(--mu-c-wash-2); }
+.mu-scroll.is-selected .mu-scroll__tag { box-shadow: 0 0 0 var(--mu-focus-width) var(--mu-focus); }
+.mu-scroll.is-dragged { z-index: 7; opacity: 0.85; pointer-events: none; }
+.mu-scroll[data-out] .mu-scroll__roll { opacity: 0; }
+.mu-hall[data-search="1"] .mu-scroll:not(.is-found) { opacity: 0.25; }
+.mu-hall[data-search="1"] .mu-scroll.is-found .mu-scroll__tag { background: var(--mu-accent-wash); }
+.mu-hall[data-arrange="1"] .mu-scroll { cursor: grab; }
+.mu-hall[data-tip="open"] .mu-scroll.is-noticed::before { content: "Open a scroll"; position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px); padding: 2px var(--mu-space-2); font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.3 var(--mu-font-sans); white-space: nowrap; color: var(--mu-paper-lit); background: var(--mu-ink); }
+.mu-ghost { position: absolute; z-index: 4; border: 2px dashed var(--mu-accent); background: color-mix(in srgb, var(--mu-accent-wash) 60%, transparent); pointer-events: none; }
+
+/* Fixtures over the hall */
+.mu-hall__bar, .mu-hall__corner, .mu-hall__mini, .mu-hall__nav, .mu-hall__hint, .mu-hall__caption, .mu-hall__tools { transition: opacity var(--mu-dur-4) var(--mu-ease); }
+.mu-hall__bar { position: absolute; top: 0; left: 0; right: 0; z-index: 9; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--mu-space-2) var(--mu-space-4); padding: var(--mu-space-3) var(--mu-hall-pad); background: var(--mu-hall-glass); border-bottom: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-hall__brand { display: grid; gap: 1px; min-width: 0; }
+.mu-hall__title { display: block; font: var(--mu-weight-serif-bold) var(--mu-text-lg) / 1.3 var(--mu-font-serif); font-variant-caps: small-caps; letter-spacing: 0.05em; text-decoration: none; white-space: nowrap; }
+.mu-hall__title:hover { text-decoration: underline; text-decoration-thickness: var(--mu-stroke-hair); }
+.mu-hall__acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--mu-space-2); }
+.mu-hall__search { width: 12.5rem; min-height: 2.25rem; }
+.mu-hall__found:empty { display: none; }
+/* under the bar, however many rows the bar wraps to (hall/index.js measures it into --mu-hall-bar; on an upright tablet it is two rows) */
+.mu-hall__corner { position: absolute; right: var(--mu-hall-pad); top: calc(var(--mu-hall-bar, 4.375rem) + var(--mu-space-3)); z-index: 8; display: grid; gap: var(--mu-space-2); justify-items: end; }
+.mu-hall__corner .mu-btn { background: var(--mu-paper-lit); min-width: 2.5rem; font-size: var(--mu-text-md); }
+.mu-hall__sound { display: flex; align-items: center; gap: var(--mu-space-2); }
+.mu-hall__sound input { width: 5.5rem; }
+.mu-hall__mini { position: absolute; right: var(--mu-hall-pad); bottom: 6.4rem; z-index: 8; width: 10.5rem; padding: var(--mu-space-1); background: var(--mu-hall-glass); border: var(--mu-stroke) solid var(--mu-ink); cursor: pointer; }
+.mu-hall__nav { position: absolute; right: var(--mu-hall-pad); bottom: var(--mu-hall-pad); z-index: 8; display: grid; gap: var(--mu-space-2); padding: var(--mu-space-2) var(--mu-space-3); background: var(--mu-hall-glass); border: var(--mu-stroke) solid var(--mu-ink); }
+.mu-hall__modes { display: flex; gap: var(--mu-space-1); }
+.mu-hall__mode { padding: 2px var(--mu-space-3); font: var(--mu-weight-regular) var(--mu-text-xs) / 1.5 var(--mu-font-sans); border: var(--mu-stroke-hair) solid var(--mu-ink); background: var(--mu-paper-lit); color: var(--mu-ink); cursor: pointer; }
+.mu-hall__mode[aria-pressed="true"] { background: var(--mu-ink); color: var(--mu-paper-lit); }
+.mu-hall__speed, .mu-hall__size { display: flex; align-items: center; gap: var(--mu-space-2); }
+.mu-hall__speed input { width: 6.5rem; }
+.mu-hall__hint { position: absolute; left: var(--mu-hall-pad); bottom: var(--mu-hall-pad); z-index: 8; max-width: min(34rem, 100% - 16rem); padding: var(--mu-space-2) var(--mu-space-3); font: var(--mu-weight-regular) var(--mu-text-xs) / var(--mu-leading-snug) var(--mu-font-sans); color: var(--mu-ink); background: var(--mu-hall-glass); border: var(--mu-stroke) solid var(--mu-ink); }
+.mu-hall__hint::before { content: "✦ "; color: var(--mu-c-ink); }
+.mu-hall__caption { position: absolute; left: 50%; bottom: 4.4rem; z-index: 8; transform: translateX(-50%); max-width: min(34rem, 100% - 26rem); padding: var(--mu-space-1) var(--mu-space-4); font: italic var(--mu-weight-regular) var(--mu-text-md) / var(--mu-leading-snug) var(--mu-font-serif); text-align: center; color: var(--mu-ink); background: var(--mu-hall-glass); border-block: 3px double var(--mu-ink); pointer-events: none; }
+.mu-hall__caption:empty { display: none; }
+.mu-hall__tools { position: absolute; left: 50%; top: 4.6rem; z-index: 9; transform: translateX(-50%); width: min(60rem, 100% - 9rem); display: grid; gap: var(--mu-space-2); padding: var(--mu-space-3) var(--mu-space-4); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: var(--mu-shadow-sheet); }
+.mu-hall__tools .mu-input { width: 15rem; min-height: 2.25rem; }
+.mu-hall__sizes { gap: var(--mu-space-2) var(--mu-space-5); }
+.mu-hall__size input { width: 8rem; }
+.mu-hall__desk { position: absolute; inset: 4.4rem 9% var(--mu-hall-pad); z-index: 10; overflow: auto; padding: var(--mu-space-4) var(--mu-space-5) var(--mu-space-5); background: var(--mu-paper); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: var(--mu-shadow-lift); user-select: text; -webkit-user-select: text; }
+.mu-hall__deskhead { margin-bottom: var(--mu-space-3); }
+.mu-hall__flash { position: absolute; left: 50%; top: 4.6rem; z-index: 9; transform: translateX(-50%); max-width: min(40rem, 100% - 12rem); }
+.mu-hall__note { padding: var(--mu-space-2) var(--mu-space-3); font-size: var(--mu-text-sm); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); border-left-width: 4px; }
+.mu-hall[data-idle] .mu-hall__hint, .mu-hall[data-idle] .mu-hall__nav, .mu-hall[data-idle] .mu-hall__mini, .mu-hall[data-idle] .mu-hall__corner { opacity: 0.3; }
+.mu-hall[data-cine] :is(.mu-hall__bar, .mu-hall__corner, .mu-hall__mini, .mu-hall__nav, .mu-hall__hint, .mu-hall__caption, .mu-hall__tools, .mu-hall__flash) { opacity: 0; pointer-events: none; }
+.mu-hall[data-arrange="1"] .mu-hall__flash { display: none; }
+[hidden].mu-hall__tools, [hidden].mu-hall__desk { display: none; }
+
+/* Menu and Move to */
+.mu-menu { position: absolute; z-index: 12; min-width: 15rem; max-width: 19rem; padding: var(--mu-space-3) var(--mu-space-2) var(--mu-space-2); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: var(--mu-shadow-lift); }
+.mu-menu__title { padding-inline: var(--mu-space-2); font: var(--mu-weight-serif-bold) var(--mu-text-md) / 1.2 var(--mu-font-serif); overflow-wrap: anywhere; }
+.mu-menu__sub { padding: 0 var(--mu-space-2) var(--mu-space-2); margin-bottom: var(--mu-space-1); border-bottom: var(--mu-stroke-hair) solid var(--mu-rule); }
+.mu-menu__item { display: block; width: 100%; padding: var(--mu-space-1) var(--mu-space-2); font: var(--mu-weight-regular) var(--mu-text-sm) / 1.5 var(--mu-font-serif); text-align: left; color: var(--mu-ink); background: none; border: 0; cursor: pointer; }
+.mu-menu__item:hover, .mu-menu__item:focus-visible { background: var(--mu-c-wash); }
+.mu-menu__item[data-danger] { margin-top: var(--mu-space-1); border-top: var(--mu-stroke-hair) solid var(--mu-rule); color: var(--mu-accent-ink); }
+.mu-menu__group { display: grid; gap: var(--mu-space-1); padding: var(--mu-space-1) var(--mu-space-2) var(--mu-space-2); }
+.mu-menu__swatches { display: flex; gap: var(--mu-space-2); }
+.mu-menu__swatch { width: 1.5rem; height: 1.5rem; border: var(--mu-stroke) solid var(--mu-ink); border-radius: var(--mu-radius-round); background: var(--mu-metal); cursor: pointer; }
+.mu-menu__swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--mu-paper-lit), 0 0 0 4px var(--mu-ink); }
+.mu-menu__drop { display: flex; align-items: center; gap: var(--mu-space-2); }
+.mu-menu__range { flex: 1; min-width: 0; }
+.mu-move { position: absolute; right: var(--mu-hall-pad); top: 4.6rem; bottom: var(--mu-hall-pad); z-index: 11; width: 19rem; overflow: auto; display: grid; align-content: start; gap: var(--mu-space-3); padding: var(--mu-space-4); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: var(--mu-shadow-lift); }
+.mu-move__title { font-size: var(--mu-text-lg); overflow-wrap: anywhere; }
+.mu-move__case { display: grid; gap: var(--mu-space-1); }
+.mu-move__grid { display: grid; grid-template-columns: repeat(var(--mu-cols), 1fr); gap: 3px; padding: 4px; background: var(--mu-tone-wash); border: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-move__cell { height: 1.5rem; padding: 0; background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); cursor: pointer; }
+.mu-move__cell:hover:not(:disabled), .mu-move__cell:focus-visible { background: var(--mu-accent-wash-2); }
+.mu-move__cell:disabled { cursor: default; background: repeating-linear-gradient(var(--mu-hatch-a), var(--mu-ink-4) 0 var(--mu-hatch-line), transparent var(--mu-hatch-line) var(--mu-hatch-gap)); }
+.mu-move__cell[aria-pressed="true"] { background: var(--mu-ink); }
+
+/* The opening of a scroll (hall/open.js): the roll, its sheet with the chart of the course, the rod */
+.mu-opening { position: absolute; inset: 0; z-index: 14; pointer-events: none; }
+.mu-opening__flyer { position: absolute; z-index: 2; transform-origin: 50% 50%; }
+.mu-opening__flyer .mu-scroll__roll { width: 100%; height: 100%; opacity: 1; transform: none; }
+.mu-opening__clip { position: absolute; overflow: hidden; transform-origin: 50% 40%; }
+.mu-opening__sheet { display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: var(--mu-space-2); padding: var(--mu-space-5) var(--mu-space-5) var(--mu-space-4); text-align: center; background: var(--mu-paper); border-inline: var(--mu-stroke) solid var(--mu-ink); box-shadow: inset 0 14px 12px -10px var(--mu-shadow-ink); }
+.mu-opening__words { display: grid; gap: 2px; justify-items: center; min-width: 0; }
+.mu-opening__title { font-size: var(--mu-text-xl); line-height: var(--mu-leading-tight); max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mu-opening__art { align-self: center; display: grid; place-items: center; }
+.mu-opening__art > svg { display: block; width: 100%; height: 100%; }
+.mu-opening__art > .mu-emblem { width: 9rem; height: 9rem; }
+.mu-opening__esc { position: absolute; left: 50%; bottom: var(--mu-space-4); transform: translateX(-50%); padding: 2px var(--mu-space-3); background: var(--mu-hall-glass); border: var(--mu-stroke-hair) solid var(--mu-ink); white-space: nowrap; }
+.mu-opening__rod { position: absolute; left: 0; right: 0; top: 0; height: 14px; border-radius: 7px; background: linear-gradient(var(--mu-ink-3), var(--mu-ink) 60%); border: var(--mu-stroke-hair) solid var(--mu-ink); box-shadow: 0 3px 0 var(--mu-shadow-ink-soft); }
+
+/* Dialogs */
+.mu-hall-dialog[data-wide] { width: min(100% - 2 * var(--mu-space-5), 64rem); }
+.mu-hallmap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--mu-space-5); align-items: start; }
+.mu-hallmap__plan { margin: 0; }
+.mu-hallmap__plan .mu-plan { max-height: 56dvh; }
+.mu-hallmap__legend { display: grid; gap: var(--mu-space-1); list-style: none; padding: 0; }
+.mu-hallmap__legend li { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: var(--mu-space-2); align-items: center; }
+.mu-hallmap__sym { width: 2.1rem; height: 2.1rem; font: var(--mu-weight-regular) var(--mu-text-md) / 1 var(--mu-font-serif); color: var(--mu-tone-ink); background: var(--mu-tone-wash); border: var(--mu-stroke-hair) solid var(--mu-ink); cursor: pointer; }
+.mu-hallmap__row { padding: var(--mu-space-1) var(--mu-space-2); font: var(--mu-weight-regular) var(--mu-text-sm) / var(--mu-leading-snug) var(--mu-font-serif); text-align: left; color: var(--mu-ink-2); background: none; border: 0; cursor: pointer; overflow-wrap: anywhere; }
+.mu-hallmap__row b { color: var(--mu-ink); }
+.mu-hallmap__row:hover, .mu-hallmap__legend li.is-linked .mu-hallmap__row { background: var(--mu-c-wash); }
+.mu-plan { display: block; width: 100%; height: auto; overflow: visible; }
+.mu-plan :is(rect, path, circle) { vector-effect: non-scaling-stroke; }
+.mu-plan__room { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-width: var(--mu-stroke); }
+.mu-plan__door { fill: none; stroke: var(--mu-c); stroke-width: 4px; }
+.mu-plan__piece { fill: var(--mu-paper-3); stroke: var(--mu-ink-4); stroke-width: var(--mu-stroke-hair); }
+.mu-plan__block { fill: var(--mu-tone-wash-2); stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); }
+.mu-plan__case { cursor: pointer; outline: none; }
+.mu-plan__case.is-linked .mu-plan__block, .mu-plan__case:hover .mu-plan__block, .mu-plan__case:focus-visible .mu-plan__piece { fill: var(--mu-paper-3); stroke: var(--mu-ink-4); stroke-width: var(--mu-stroke-hair); }
+.mu-plan__block { fill: var(--mu-tone); }
+.mu-plan__badge { fill: var(--mu-paper-lit); stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); }
+.mu-plan__glyph { font: var(--mu-weight-regular) 0.8px var(--mu-font-serif); fill: var(--mu-ink); }
+.mu-plan__label { font: var(--mu-weight-sans-bold) 0.84px var(--mu-font-sans); fill: var(--mu-ink); }
+.mu-plan__count { font: var(--mu-weight-regular) 0.7px var(--mu-font-sans); fill: var(--mu-ink-3); }
+.mu-plan__wedge { fill: var(--mu-c-wash-2); stroke: var(--mu-c-ink); stroke-width: var(--mu-stroke-hair); opacity: 0.8; }
+.mu-plan__arrow { fill: var(--mu-accent); stroke: var(--mu-ink); stroke-width: var(--mu-stroke-hair); }
+.mu-symbols { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr)); gap: var(--mu-space-1); }
+.mu-symbols__one { height: 2.5rem; font: var(--mu-weight-regular) var(--mu-text-lg) / 1 var(--mu-font-serif); color: var(--mu-ink); background: var(--mu-paper); border: var(--mu-stroke-hair) solid var(--mu-ink); cursor: pointer; }
+.mu-symbols__one:hover { background: var(--mu-c-wash); }
+.mu-symbols__one[aria-pressed="true"] { background: var(--mu-ink); color: var(--mu-paper-lit); }
+.mu-saves { display: grid; gap: var(--mu-space-2); list-style: none; padding: 0; }
+.mu-saves__row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: var(--mu-space-2); align-items: center; }
+.mu-saves__row[data-current] .mu-input { border-left-width: 4px; }
+.mu-hall-ledger { overflow-x: auto; }
+.mu-port section + section { padding-top: var(--mu-space-4); border-top: var(--mu-stroke-hair) solid var(--mu-rule); }
+
+/* The veil between places (place.js): paper, the door's two leaves, the gallery, and the tray that carries a chart across */
+.mu-veil { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.mu-veil__paper { position: absolute; inset: 0; background: var(--mu-paper); opacity: 0; }
+.mu-veil__doors, .mu-veil__gallery { position: absolute; inset: 0; opacity: 0; }
+.mu-veil__tray { position: absolute; inset: 0; }
+.mu-veil__carried { position: absolute; display: block; transform-origin: 0 0; }
+.mu-veil__leaf { position: absolute; top: 0; bottom: 0; width: 50%; display: grid; grid-template-rows: 1fr 2.1fr 1.25fr; gap: 3.2vmin; padding: 6vmin 5.5vmin; border: var(--mu-stroke-bold) solid var(--mu-ink); backface-visibility: hidden;
+  background: linear-gradient(90deg, var(--mu-shadow-ink-soft), transparent 9%, transparent 91%, var(--mu-shadow-ink-soft)), repeating-linear-gradient(90deg, var(--mu-paper-3) 0 5.6vmin, var(--mu-paper-4) 5.6vmin calc(5.6vmin + 1px)); box-shadow: inset 0 0 0 1.4vmin var(--mu-paper-2), inset 0 0 0 calc(1.4vmin + 1px) var(--mu-ink); }
+.mu-veil__leaf--l { left: 0; transform-origin: 0 50%; }
+.mu-veil__leaf--r { right: 0; transform-origin: 100% 50%; }
+/* a raised panel: a field inside a moulding of three lines, lit from the top left */
+.mu-veil__panel { display: block; border: var(--mu-stroke) solid var(--mu-ink); background: var(--mu-paper-2); box-shadow: inset 0 0 0 1.5vmin var(--mu-paper-3), inset 0 0 0 calc(1.5vmin + 1px) var(--mu-ink-3), inset 0 0 0 2.3vmin var(--mu-paper-lit), inset 0 0 0 calc(2.3vmin + 1px) var(--mu-ink), inset 3.4vmin 3.4vmin 0 0 var(--mu-paper-lit); }
+.mu-veil__panel--tall { background: radial-gradient(closest-side, var(--mu-c-wash) 0 16%, var(--mu-ink) 16% 17%, transparent 17%), var(--mu-paper-2); }
+.mu-veil__hinge { position: absolute; top: 14%; width: 7vmin; height: 2.2vmin; background: var(--mu-ink-2); border: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-veil__hinge + .mu-veil__hinge { top: auto; bottom: 14%; }
+.mu-veil__leaf--l .mu-veil__hinge { left: 0; }
+.mu-veil__leaf--r .mu-veil__hinge { right: 0; }
+.mu-veil__handle { position: absolute; top: 50%; width: 5vmin; height: 5vmin; margin-top: -2.5vmin; border-radius: var(--mu-radius-round); background: var(--mu-c); border: var(--mu-stroke-bold) solid var(--mu-ink); box-shadow: inset 0 0 0 1vmin var(--mu-c-wash), inset 0 0 0 calc(1vmin + 1px) var(--mu-ink), 0.5vmin 0.7vmin 0 var(--mu-shadow-ink); }
+.mu-veil__leaf--l .mu-veil__handle { right: 1.6vmin; }
+.mu-veil__leaf--r .mu-veil__handle { left: 1.6vmin; }
+.mu-veil__bay { position: absolute; left: 50%; top: 50%; width: 56vmin; height: 78vmin; margin: -44vmin 0 0 -28vmin; border: 2.2vmin solid var(--mu-ink-3); border-bottom: 0; border-radius: 28vmin 28vmin 0 0; box-shadow: 0 0 0 0.5vmin var(--mu-paper-lit), 0 0 0 0.8vmin var(--mu-ink-4); opacity: 0; }
+.mu-veil__note { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); color: var(--mu-ink-2); }
+.mu-veil__note:empty { display: none; }
+
+@media (max-width: 1100px) {
+  .mu-hall__search { width: 9.5rem; }
+  .mu-hall__title { font-size: var(--mu-text-md); }
+  .mu-hallmap { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,659 @@
+{
+ "format": "mu-course/2",
+ "source": {
+  "name": "deck-flat.pptx",
+  "kind": "pptx",
+  "hash": "1589142edf099e89",
+  "blocks": 74,
+  "licence": "made in this project as a test fixture (tools/make-fixtures.mjs)",
+  "url": null
+ },
+ "compiled": {
+  "at": "2026-11-16",
+  "provider": "ovh",
+  "model": "gpt-oss-120b",
+  "prompts": {
+   "select": 1,
+   "fill-claims": 1,
+   "fill-A7": 1,
+   "fill-A1": 1,
+   "fill-B3": 0,
+   "fill-B1": 0,
+   "fill-B2": 0,
+   "fill-B6": 0
+  }
+ },
+ "summary": {
+  "units": 4,
+  "lessons": 0,
+  "matter": 0,
+  "rungs": {
+   "L1": 0,
+   "L2": 0,
+   "L3": 4,
+   "L4": 0
+  },
+  "chosen": {
+   "A1": 0,
+   "A7": 0,
+   "fallback": 4
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "Introduction to Databases",
+   "units": [
+    {
+     "id": "c1.u1",
+     "title": "The relational model",
+     "range": {
+      "from": 0,
+      "to": 19
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "8 verified claims joined by 5 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "A relational database stores data in tables",
+       "quote": "A relational database stores data in tables",
+       "block": 8,
+       "loc": 3
+      },
+      {
+       "id": "c2",
+       "text": "Each table has named columns and any number of rows",
+       "quote": "Each table has named columns and any number of rows",
+       "block": 9,
+       "loc": 3
+      },
+      {
+       "id": "c3",
+       "text": "A row describes one thing, such as one student",
+       "quote": "A row describes one thing, such as one student",
+       "block": 10,
+       "loc": 3
+      },
+      {
+       "id": "c4",
+       "text": "Every table has a primary key that identifies each row",
+       "quote": "Every table has a primary key that identifies each row",
+       "block": 11,
+       "loc": 3
+      },
+      {
+       "id": "c5",
+       "text": "A foreign key is a column that refers to the primary key of another table",
+       "quote": "A foreign key is a column that refers to the primary key of another table",
+       "block": 13,
+       "loc": 4
+      },
+      {
+       "id": "c6",
+       "text": "An enrolment row holds a student key and a course key",
+       "quote": "An enrolment row holds a student key and a course key",
+       "block": 14,
+       "loc": 4
+      },
+      {
+       "id": "c7",
+       "text": "Splitting data into related tables avoids repeating it",
+       "quote": "Splitting data into related tables avoids repeating it",
+       "block": 15,
+       "loc": 4
+      },
+      {
+       "id": "c8",
+       "text": "This design process is called normalisation",
+       "quote": "This design process is called normalisation",
+       "block": 16,
+       "loc": 4
+      }
+     ],
+     "relations": [
+      {
+       "from": "c4",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "refers to",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "example-of",
+       "phrase": "holds a",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c7",
+       "type": "defines",
+       "phrase": "called",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "in table",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "of tables",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c1.u2",
+     "title": "SQL queries",
+     "range": {
+      "from": 19,
+      "to": 37
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 5 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "SQL is the language for asking questions of a relational database",
+       "quote": "SQL is the language for asking questions of a relational database",
+       "block": 21,
+       "loc": 7
+      },
+      {
+       "id": "c2",
+       "text": "SELECT lists the columns to return",
+       "quote": "SELECT lists the columns to return",
+       "block": 22,
+       "loc": 7
+      },
+      {
+       "id": "c3",
+       "text": "SELECT name FROM students returns every student name",
+       "quote": "SELECT name FROM students returns every student name",
+       "block": 24,
+       "loc": 7
+      },
+      {
+       "id": "c4",
+       "text": "WHERE keeps only the rows that satisfy a condition",
+       "quote": "WHERE keeps only the rows that satisfy a condition",
+       "block": 26,
+       "loc": 8
+      },
+      {
+       "id": "c5",
+       "text": "A query describes the result, not the steps to compute it",
+       "quote": "A query describes the result, not the steps to compute it",
+       "block": 28,
+       "loc": 8
+      },
+      {
+       "id": "c6",
+       "text": "The database chooses how to execute the query",
+       "quote": "The database chooses how to execute the query",
+       "block": 29,
+       "loc": 8
+      },
+      {
+       "id": "c7",
+       "text": "A join combines rows from two tables",
+       "quote": "A join combines rows from two tables",
+       "block": 31,
+       "loc": 9
+      },
+      {
+       "id": "c8",
+       "text": "Rows are matched where the foreign key equals the primary key",
+       "quote": "Rows are matched where the foreign key equals the primary key",
+       "block": 32,
+       "loc": 9
+      },
+      {
+       "id": "c9",
+       "text": "Joining students to enrolments lists each student with their courses",
+       "quote": "Joining students to enrolments lists each student with their courses",
+       "block": 33,
+       "loc": 9
+      },
+      {
+       "id": "c10",
+       "text": "A query that joins three tables to list students with course titles",
+       "quote": "A query that joins three tables to list students with course titles",
+       "block": 36,
+       "loc": 10
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c3",
+       "type": "example-of",
+       "phrase": "returns",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c6",
+       "type": "contrasts",
+       "phrase": "not the steps",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c8",
+       "type": "supports",
+       "phrase": "where the foreign",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c9",
+       "type": "example-of",
+       "phrase": "lists each student",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c10",
+       "type": "example-of",
+       "phrase": "joins three tables",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c1.u3",
+     "title": "Indexes",
+     "range": {
+      "from": 37,
+      "to": 52
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 8 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "The database scans every row to find a match without help.",
+       "quote": "Without help, the database scans every row to find a match",
+       "block": 38,
+       "loc": 11
+      },
+      {
+       "id": "c2",
+       "text": "Scanning a million rows is slow.",
+       "quote": "A scan of a million rows is slow",
+       "block": 39,
+       "loc": 11
+      },
+      {
+       "id": "c3",
+       "text": "An index is a sorted structure that points to rows.",
+       "quote": "An index is a sorted structure that points to rows",
+       "block": 40,
+       "loc": 11
+      },
+      {
+       "id": "c4",
+       "text": "Most indexes are B-trees.",
+       "quote": "Most indexes are B-trees",
+       "block": 43,
+       "loc": 12
+      },
+      {
+       "id": "c5",
+       "text": "A B-tree keeps keys sorted in a shallow, wide tree.",
+       "quote": "A B-tree keeps keys sorted in a shallow, wide tree",
+       "block": 44,
+       "loc": 12
+      },
+      {
+       "id": "c6",
+       "text": "Each node holds many keys and fits in one disk page.",
+       "quote": "Each node holds many keys and fits in one disk page",
+       "block": 45,
+       "loc": 12
+      },
+      {
+       "id": "c7",
+       "text": "Finding a key among a million takes three or four page reads.",
+       "quote": "Finding a key among a million takes three or four page reads",
+       "block": 46,
+       "loc": 12
+      },
+      {
+       "id": "c8",
+       "text": "A B-tree index also answers range searches.",
+       "quote": "A B-tree index also answers range searches",
+       "block": 48,
+       "loc": 13
+      },
+      {
+       "id": "c9",
+       "text": "Every index must be updated when a row changes.",
+       "quote": "Every index must be updated when a row changes",
+       "block": 49,
+       "loc": 13
+      },
+      {
+       "id": "c10",
+       "text": "Indexes speed up reading and slow down writing.",
+       "quote": "Indexes speed up reading and slow down writing",
+       "block": 50,
+       "loc": 13
+      }
+     ],
+     "relations": [
+      {
+       "from": "c1",
+       "to": "c2",
+       "type": "causes",
+       "phrase": "is slow",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c3",
+       "type": "example-of",
+       "phrase": "are",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c4",
+       "type": "part-of",
+       "phrase": "of B-tree",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c5",
+       "type": "part-of",
+       "phrase": "each node",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c5",
+       "type": "supports",
+       "phrase": "takes few",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c5",
+       "type": "supports",
+       "phrase": "also answers",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c10",
+       "type": "enables",
+       "phrase": "must be updated",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c10",
+       "type": "supports",
+       "phrase": "speed up reading",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    },
+    {
+     "id": "c1.u4",
+     "title": "Transactions",
+     "range": {
+      "from": 52,
+      "to": 74
+     },
+     "kind": "reading",
+     "format": "mu-reading/1",
+     "rung": "L3",
+     "rungReason": "10 verified claims joined by 9 verified relations",
+     "choice": {
+      "id": "fallback",
+      "by": "ranking",
+      "reasons": [
+       "no pattern needs to fit: the ladder always has a rung"
+      ]
+     },
+     "claims": [
+      {
+       "id": "c1",
+       "text": "A transaction groups several changes into one unit",
+       "quote": "A transaction groups several changes into one unit",
+       "block": 54,
+       "loc": 15
+      },
+      {
+       "id": "c2",
+       "text": "Atomicity means all changes happen or none do",
+       "quote": "Atomicity: either all the changes of a transaction happen or none do",
+       "block": 56,
+       "loc": 15
+      },
+      {
+       "id": "c3",
+       "text": "Consistency means a transaction never breaks data rules",
+       "quote": "Consistency: a transaction never leaves the rules of the data broken",
+       "block": 57,
+       "loc": 15
+      },
+      {
+       "id": "c4",
+       "text": "Isolation prevents seeing others' unfinished work",
+       "quote": "Isolation: concurrent transactions do not see each other's unfinished work",
+       "block": 59,
+       "loc": 16
+      },
+      {
+       "id": "c5",
+       "text": "Durability ensures committed changes survive a crash",
+       "quote": "Durability: once a transaction commits, its changes survive a crash",
+       "block": 60,
+       "loc": 16
+      },
+      {
+       "id": "c6",
+       "text": "The database writes a log before changing data",
+       "quote": "The database writes a log before it changes the data",
+       "block": 61,
+       "loc": 16
+      },
+      {
+       "id": "c7",
+       "text": "After a crash the log is replayed to recover commits",
+       "quote": "After a crash the log is replayed to recover committed transactions",
+       "block": 62,
+       "loc": 16
+      },
+      {
+       "id": "c8",
+       "text": "Full isolation makes transactions behave sequentially",
+       "quote": "Full isolation makes concurrent transactions behave as if run one after another",
+       "block": 64,
+       "loc": 17
+      },
+      {
+       "id": "c9",
+       "text": "Weaker isolation levels allow more concurrency",
+       "quote": "Weaker isolation levels allow more concurrency",
+       "block": 66,
+       "loc": 17
+      },
+      {
+       "id": "c10",
+       "text": "They also allow anomalies like mid-transaction value changes",
+       "quote": "They also allow anomalies such as reading a value that changes mid-transaction",
+       "block": 67,
+       "loc": 17
+      }
+     ],
+     "relations": [
+      {
+       "from": "c2",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "part of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c3",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "part of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c4",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "part of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c5",
+       "to": "c1",
+       "type": "part-of",
+       "phrase": "part of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c6",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "enables",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c7",
+       "to": "c5",
+       "type": "enables",
+       "phrase": "enables",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c8",
+       "to": "c4",
+       "type": "example-of",
+       "phrase": "example of",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c9",
+       "to": "c8",
+       "type": "contrasts",
+       "phrase": "contrasts",
+       "provenance": "INFERENCE"
+      },
+      {
+       "from": "c10",
+       "to": "c9",
+       "type": "supports",
+       "phrase": "allows",
+       "provenance": "INFERENCE"
+      }
+     ],
+     "states": [],
+     "transitions": [],
+     "dropped": []
+    }
+   ]
+  }
+ ],
+ "cost": {
+  "units": {
+   "c1.u1": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u2": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u3": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   },
+   "c1.u4": {
+    "calls": 0,
+    "cachedCalls": 1,
+    "failed": 0,
+    "in": 0,
+    "out": 0,
+    "ms": 0,
+    "cost": 0
+   }
+  },
+  "total": {
+   "calls": 0,
+   "cachedCalls": 4,
+   "failed": 0,
+   "in": 0,
+   "out": 0,
+   "ms": 0,
+   "cost": 0,
+   "knownCost": 0
+  }
+ }
+}

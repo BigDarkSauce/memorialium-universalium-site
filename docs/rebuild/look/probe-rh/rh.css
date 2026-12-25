@@ -1,0 +1,16 @@
+/* Additions to probe-real/3d/3d.css for the rhodium probe. Colours and fonts from css/tokens.css only. */
+.tag.site { font-size: var(--mu-text-xs); font-weight: var(--mu-weight-sans-bold); color: var(--mu-ink); background: var(--mu-paper-lit); border: 1px solid var(--mu-rule); border-radius: var(--mu-radius-2); padding: 0 6px; text-shadow: none; }
+.tag.site::before { display: none; }
+.tag.site.note { font-weight: 600; font-style: italic; color: var(--mu-accent-ink); white-space: normal; max-width: 300px; line-height: 16px; }
+.tag.cipnum { padding: 0; width: 18px; height: 18px; line-height: 18px; margin-top: -9px; font-weight: var(--mu-weight-sans-bold); text-align: center; font-size: var(--mu-text-xs); color: var(--mu-paper-lit); background: var(--mu-accent-ink); box-shadow: 0 0 0 1.5px var(--mu-paper-lit); border-radius: 50%; text-shadow: none; }
+.tag.cipnum::before { display: none; }
+.labels .leaders circle { fill: var(--mu-ink); stroke: var(--mu-paper); stroke-width: 1; }
+.labels .leaders path.note { stroke: var(--mu-accent-ink); }
+.labels .leaders path.cip { stroke: var(--mu-accent-ink); stroke-width: 2.6; stroke-dasharray: none; }
+.labels .leaders path.cip.head { fill: var(--mu-accent-ink); }
+.prow { grid-template-columns: 12px 1fr 60px; }
+.rh-readout { position: absolute; left: var(--mu-space-2); top: var(--mu-space-2); display: none; padding: 4px 8px; background: var(--mu-paper-lit); border: 1px solid var(--mu-rule); border-radius: var(--mu-radius-2); font-size: var(--mu-text-2xs); color: var(--mu-ink-2); pointer-events: none; min-width: 230px; }
+.rh-readout.on { display: block; }
+.rh-ro-h { font-weight: var(--mu-weight-sans-bold); color: var(--mu-ink); margin-bottom: 2px; }
+.rh-ro-row { display: flex; justify-content: space-between; gap: 12px; }
+.rh-ro-row span:last-child { font-family: var(--mu-font-mono); color: var(--mu-ink); }

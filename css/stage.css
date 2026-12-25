@@ -1,0 +1,238 @@
+/*
+ * Memorialium Universalium: the stage (js/stage). The lesson's scene over its plate, and the assembly bench.
+ * Colours, fonts, sizes and durations come only from css/tokens.css.
+ */
+
+.mu-stage__canvas { display: block; pointer-events: none; }
+
+/* ---------------------------------------------------------------- the scene over the plate (js/stage/popout.js) */
+
+/* the lesson's scene covers the figure it rises from; hidden, it takes no room and no pointer */
+/* it has no ground of its own: flat, the scene's drawings lie on the plate's own pictures and the plate shows
+   through; the scene brings its ground as they leave the page (css/scene.css, --mu-scene-ground) */
+.mu-popout { position: absolute; inset: 0; z-index: 3; overflow: hidden; border: var(--mu-stroke-hair) solid var(--mu-ink); border-radius: var(--mu-radius-1); }
+.mu-popout[hidden] { display: none; }
+.mu-popout[data-pop="scrub"] { pointer-events: none; }
+.mu-popout__scene { position: absolute; inset: 0; }
+.mu-popout[data-fresh="1"] .mu-popout__scene { visibility: hidden; }
+.mu-popout__scene > .mu-scene { min-height: 0; }
+/* the learner's card: the sliders of the rule and the point of view; every word on the layer has a frame */
+.mu-popout__card { position: absolute; z-index: 4; top: var(--mu-space-2); right: var(--mu-space-2); width: min(15rem, 46%); max-height: calc(100% - 5.5rem); overflow: auto; background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); border-radius: var(--mu-radius-1); box-shadow: var(--mu-shadow-lift); font: var(--mu-text-sm)/1.3 var(--mu-font-sans); color: var(--mu-ink); }
+.mu-popout__card:not([open]) { width: auto; }
+.mu-popout__cardhead { padding: var(--mu-space-1) var(--mu-space-2); cursor: pointer; font-weight: 600; letter-spacing: 0.04em; }
+.mu-popout__cardbody { display: grid; gap: var(--mu-space-2); padding: 0 var(--mu-space-2) var(--mu-space-2); }
+.mu-popout__var { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px var(--mu-space-2); padding: var(--mu-space-1); border: var(--mu-stroke-hair) solid transparent; border-radius: var(--mu-radius-1); }
+.mu-popout__varname { overflow-wrap: anywhere; }
+.mu-popout__varvalue { text-align: right; white-space: nowrap; }
+.mu-popout__range, .mu-popout__pov { grid-column: 1 / -1; width: 100%; min-width: 0; }
+.mu-popout__turn { grid-column: 1 / -1; grid-row: 1; justify-self: start; padding: 0 0.5em; color: var(--mu-paper); background: var(--mu-accent-ink); border-radius: var(--mu-radius-1); font-size: var(--mu-text-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+.mu-popout__var[data-invited="1"] { border-color: var(--mu-accent); background: var(--mu-accent-wash); }
+.mu-popout__var[data-invited="1"] .mu-popout__varname { font-weight: 600; }
+/* docked under the stage (the room's transport row): the same controls in rows that wrap, so nothing stands on the
+   picture, no control is outside the row and no name is cut (a long one takes a second line) */
+.mu-popout__dock { flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; align-items: center; padding-block: 3px; overflow: visible; font: var(--mu-text-xs)/1.15 var(--mu-font-sans); color: var(--mu-ink); }
+.mu-popout__dock[hidden] { display: none; }
+.mu-popout__dock .mu-popout__cardbody { display: grid; width: 100%; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); align-items: start; gap: 3px var(--mu-space-2); padding: 0; }
+/* one control: the slider with its value beside it, over its name, which has the whole width (the slider's pointer hangs
+   under its track, so it is the upper line and nothing is cut by the foot of the row) */
+/* the value stands beside the track, never under the thumb (critic r5, 10: "12 molecules" lay under its slider's thumb): the
+   track is as wide as its column and no wider */
+.mu-popout__dock .mu-popout__var { min-width: 0; grid-template-columns: minmax(3rem, 1fr) auto; align-content: start; align-items: center; padding: 0 var(--mu-space-1); gap: 0 var(--mu-space-2); }
+.mu-popout__dock .mu-popout__range { grid-column: 1; grid-row: 1; width: 100%; min-width: 0; height: 24px; margin: 0; }
+/* a hit area 24 px tall (platform r4, 11); the pointer stays shorter than the row so it does not hang over the name */
+.mu-popout__dock .mu-popout__range::-webkit-slider-thumb { width: 11px; height: 16px; margin-top: 2px; }
+.mu-popout__dock .mu-popout__range::-moz-range-thumb { width: 11px; height: 16px; }
+.mu-popout__range:focus-visible, .mu-popout__pov:focus-visible { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: 1px; }
+.mu-popout__dock .mu-popout__varname { grid-column: 1 / -1; grid-row: 2; white-space: normal; overflow-wrap: break-word; }
+.mu-popout__dock .mu-popout__varvalue { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; }
+.mu-popout__dock .mu-popout__var[data-wide="1"] { grid-column: span 2; }
+/* in the row the invited control is marked by its frame and wash (and named in the caption): a tag would hide its name */
+.mu-popout__dock .mu-popout__turn { display: none; }
+/* the point of view comes first, so it is always to hand */
+.mu-popout__dock .mu-popout__var--pov { order: -1; grid-column: span 2; grid-template-columns: minmax(0, 1fr); }
+.mu-popout__dock .mu-popout__var--pov .mu-popout__varname { grid-column: 1; grid-row: 2; }
+.mu-popout__dock .mu-popout__pov { grid-column: 1; grid-row: 1; min-height: 24px; height: 24px; padding-block: 0; font-size: var(--mu-text-xs); }
+/* the scene over the plate (from the first notch of the 2D to 3D slider, js/app/room-transport.js): the plate's own transport
+   steps aside and the scene's dock takes its cell, once, so the row changes once and then keeps its height through the lift (critic
+   r5, 10: in round 5 it changed again half way up, by about 30 px). The slider itself keeps its place: it stands in a column of its
+   own at the right, and its foot is as far above the row's foot as when it was centred in the plate's row (--mu-transport-plain,
+   the plate's row height: tokens.css, and app.css's laptop window). The scene down, the plate has its own, shorter row (the 1280 x
+   720 plate keeps its 880 px). */
+.mu-transport__plate { display: contents; }
+@media (min-width: 761px) and (max-width: 1366px), (min-width: 761px) and (max-height: 800px) { .mu-room { --mu-transport-plain: 2.25rem; } }
+.mu-room:has(.mu-transport__pop:not([hidden]) ~ .mu-transport__dock > .mu-popout__dock:not([hidden])) { --mu-transport-height: auto; }
+.mu-transport:has(> .mu-transport__pop:not([hidden]) ~ .mu-transport__dock > .mu-popout__dock:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main pop"; align-items: center; column-gap: var(--mu-space-3); min-height: 2.25rem; height: auto; padding-block: 2px; }
+.mu-transport:has(> .mu-transport__pop:not([hidden]) ~ .mu-transport__dock > .mu-popout__dock:not([hidden])) > .mu-transport__plate { display: none; }
+.mu-transport:has(> .mu-transport__pop:not([hidden]) ~ .mu-transport__dock > .mu-popout__dock:not([hidden])) > .mu-transport__dock { grid-area: main; align-self: stretch; }
+.mu-transport:has(> .mu-transport__pop:not([hidden]) ~ .mu-transport__dock > .mu-popout__dock:not([hidden])) > .mu-transport__pop { grid-area: pop; width: 11rem; align-self: end; margin-bottom: max(0px, calc((var(--mu-transport-plain) - 2rem) / 2 - 2px)); }
+/* the room's step ticks: each a 24 px target (platform r4, 10), the tick itself still a thin bar; the ring shows on the key */
+.mu-room .mu-pips { gap: 0; height: 24px; align-items: stretch; }
+.mu-room .mu-pips li { position: relative; width: 24px; height: 100%; background: none; }
+.mu-room .mu-pips li::before { content: ""; position: absolute; left: 50%; bottom: 4px; width: 5px; height: 40%; translate: -50% 0; background: var(--mu-rule); pointer-events: none; }
+.mu-room .mu-pips li[data-done]::before { height: 60%; background: var(--mu-ink); }
+.mu-room .mu-pips li[aria-current]::before { height: 80%; background: var(--mu-accent); }
+.mu-room .mu-pips a { position: absolute; inset: 0; width: auto; height: 100%; z-index: 1; }
+.mu-room .mu-pips a:focus-visible { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: -2px; }
+
+/* a phone: the raised scene is no taller than the screen less the head and the dock, so the caption, the slider, the point of
+   view and the dock are on the first screen (platform r4, 3); the plate under it is cut, since the scene covers it */
+@media (max-width: 760px) {
+  /* the height is the stage's, which app.css caps by the measured transport row (--mu-transport-px); no guess at the dock here */
+  .mu-room .mu-rstage[data-pop="1"] { overflow: hidden; }
+  .mu-room .mu-rstage[data-pop="1"] .mu-rstage__bodies { overflow: hidden; }
+  .mu-room .mu-transport { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .mu-room .mu-transport > * { min-width: 0; }
+  /* the slider on a line of its own over the cell the dock and the plate's transport share */
+  /* the slider on a line of its own under the dock, at the foot of the row, where it was in the plate's row: it does not move as the
+     dock comes in above it and the stage gives way */
+  .mu-room .mu-transport:has(> .mu-transport__pop:not([hidden]) ~ .mu-transport__dock > .mu-popout__dock:not([hidden])) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "pop"; row-gap: 2px; }
+  .mu-room .mu-transport:has(> .mu-transport__pop:not([hidden]) ~ .mu-transport__dock > .mu-popout__dock:not([hidden])) > .mu-transport__pop { width: auto; margin-bottom: 0; }
+}
+
+.mu-popout__fault { position: absolute; z-index: 4; left: var(--mu-space-3); top: var(--mu-space-3); max-width: 60%; margin: 0; padding: var(--mu-space-2) var(--mu-space-3); background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); }
+
+/* ---------------------------------------------------------------- bench */
+
+.mu-bench { position: relative; display: grid; width: 100%; height: 100%; min-width: 0; min-height: 24rem;
+  grid-template: "tray stage side" minmax(0, 1fr) "tray pill side" auto "tray gauges side" auto "tray cast side" auto / 11rem minmax(0, 1fr) 15.5rem;
+  font-family: var(--mu-font-sans); font-size: var(--mu-text-sm); line-height: var(--mu-leading-snug); color: var(--mu-ink); background: var(--mu-paper-lit); }
+.mu-bench h4 { margin: 0 0 var(--mu-space-2); }
+/* the scene's objects no part stands for: the pictures a raised scene rises from (js/plate/cast.js) */
+.mu-bench__cast { grid-area: cast; min-width: 0; border-top: var(--mu-stroke-hair) solid var(--mu-rule); background: var(--mu-paper-lit); }
+.mu-bench__cast:empty { border-top: 0; } /* laid out while empty: the strip reads its width from it */
+.mu-bench__cast .mu-plate-cast { display: block; width: 100%; height: auto; }
+.mu-bench__cast h4 { margin: 0; padding: var(--mu-space-2) var(--mu-space-3) 0; }
+
+/* Tray: the parts laid out like specimens, each tagged with its role colour */
+.mu-bench__tray { grid-area: tray; min-height: 0; overflow: auto; scrollbar-width: thin; padding: var(--mu-space-3); border-right: var(--mu-stroke-hair) solid var(--mu-ink); background: var(--mu-paper-2); }
+.mu-bench__parts { display: grid; gap: var(--mu-space-2); margin: 0; padding: 0; list-style: none; }
+.mu-bench__part { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: var(--mu-space-2); align-items: center; width: 100%; padding: var(--mu-space-1) var(--mu-space-2) var(--mu-space-1) var(--mu-space-1);
+  text-align: left; touch-action: none; cursor: grab; background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); border-left: 4px solid var(--mu-tone, var(--mu-ink)); box-shadow: 2px 2px 0 var(--mu-shadow-ink);
+  transition: transform var(--mu-dur-1) var(--mu-ease), box-shadow var(--mu-dur-1) var(--mu-ease), opacity var(--mu-dur-1) var(--mu-ease); }
+.mu-bench__part:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--mu-shadow-ink); }
+.mu-bench__part[aria-pressed="true"] { transform: translate(1px, 1px); box-shadow: inset 0 0 0 var(--mu-stroke-bold) var(--mu-accent), 1px 1px 0 var(--mu-shadow-ink); }
+.mu-bench__part[data-state="placed"] { cursor: pointer; opacity: 0.55; box-shadow: none; background: transparent; border-style: dashed; border-left-style: solid; }
+.mu-bench__icon { grid-row: span 2; width: 2.5rem; height: 2.5rem; stroke: var(--mu-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: var(--mu-paper-lit); overflow: visible; }
+.mu-bench__part-name { font-weight: var(--mu-weight-sans-bold); font-size: var(--mu-text-xs); line-height: 1.15; }
+.mu-bench__part-role { font-size: var(--mu-text-2xs); white-space: nowrap; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mu-tone-ink, var(--mu-ink-3)); }
+.mu-bench__drag { position: fixed; left: 0; top: 0; z-index: var(--mu-z-notice); display: flex; align-items: center; gap: var(--mu-space-2); margin: -1.4rem 0 0 -1.4rem; padding: var(--mu-space-1) var(--mu-space-3) var(--mu-space-1) var(--mu-space-1);
+  pointer-events: none; font: var(--mu-weight-sans-bold) var(--mu-text-xs) / 1 var(--mu-font-sans); color: var(--mu-ink); background: var(--mu-paper-lit); border: var(--mu-stroke) solid var(--mu-ink); box-shadow: var(--mu-shadow-lift); rotate: -3deg; }
+.mu-bench__drag[data-over="true"] { border-color: var(--mu-accent); rotate: 0deg; }
+
+/* Stage: the board under one key light from the upper left, paper grain laid over the canvas */
+.mu-bench__stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; overflow: hidden; background:
+  radial-gradient(64% 58% at 30% 22%, var(--mu-key), transparent 74%),
+  radial-gradient(118% 110% at 34% 28%, transparent 48%, var(--mu-vignette) 100%), var(--mu-paper-4); }
+.mu-bench__stage > canvas { position: absolute; inset: 0; }
+.mu-bench__stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url("../assets/paper-grain.svg") 0 0 / 320px 320px; opacity: var(--mu-grain-opacity); mix-blend-mode: multiply; }
+.mu-bench__overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.mu-bench__spot { position: absolute; left: 0; top: 0; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; pointer-events: auto; border-radius: var(--mu-radius-round); border: var(--mu-stroke) dashed transparent; }
+.mu-bench__spot[data-state="empty"] { border-color: var(--mu-ink-4); }
+.mu-bench__spot[data-state="empty"]:hover, .mu-bench__spot[data-over="true"] { border: var(--mu-stroke-bold) solid var(--mu-accent); box-shadow: 0 0 0 3px var(--mu-paper-lit), 0 0 0 4px var(--mu-accent); }
+.mu-bench__spot[data-state="placed"] { cursor: pointer; }
+.mu-bench__spot:focus-visible { outline: var(--mu-focus-width) solid var(--mu-focus); outline-offset: var(--mu-focus-offset); }
+.mu-bench__tag { position: absolute; left: 50%; top: 50%; padding: 1px 0.5em 2px; white-space: nowrap; pointer-events: none;
+  font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.2 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink);
+  background: var(--mu-paper-lit); border: var(--mu-stroke-hair) solid var(--mu-ink); box-shadow: 1px 1px 0 var(--mu-shadow-ink); }
+.mu-bench__tag::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: var(--mu-stem, 10px); border-left: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-bench__spot .mu-bench__tag { opacity: 0; transition: opacity var(--mu-dur-1) var(--mu-ease); }
+.mu-bench__spot[data-state="placed"]:hover .mu-bench__tag, .mu-bench__spot[data-state="placed"]:focus-visible .mu-bench__tag, .mu-bench__spot[data-named="true"] .mu-bench__tag { opacity: 1; }
+.mu-bench__spot[data-selected="true"] .mu-bench__tag { color: var(--mu-paper); background: var(--mu-ink); }
+.mu-bench[data-breaking="true"] .mu-bench__tag { visibility: hidden; }
+
+.mu-bench__say { position: absolute; z-index: 2; left: var(--mu-space-4); right: 9.5rem; top: var(--mu-space-3); margin: 0; font: italic var(--mu-weight-regular) var(--mu-text-md) / var(--mu-leading-snug) var(--mu-font-serif); color: var(--mu-ink); text-wrap: balance; }
+.mu-bench__notice { position: absolute; z-index: 2; left: var(--mu-space-4); right: var(--mu-space-4); bottom: var(--mu-space-3); margin: 0; padding-left: var(--mu-space-3); border-left: 4px double var(--mu-a-ink); color: var(--mu-a-ink); font-size: var(--mu-text-sm); }
+.mu-bench__notice:empty { display: none; }
+.mu-bench__tools { position: absolute; z-index: 2; right: var(--mu-space-3); top: var(--mu-space-3); display: flex; gap: var(--mu-space-1); }
+.mu-bench__tools .mu-btn { min-height: 2rem; width: 2rem; }
+.mu-bench__done { position: absolute; z-index: 2; right: var(--mu-space-4); bottom: var(--mu-space-3); margin: 0; padding: 0.2em 0.7em; rotate: -3deg;
+  font: var(--mu-weight-sans-bold) var(--mu-text-sm) / 1.2 var(--mu-font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mu-e-ink); border: 3px double var(--mu-e-ink); }
+
+/* Verdict: a stamp, then the cause and the way out */
+.mu-bench__pill { grid-area: pill; min-width: 0; display: grid; gap: var(--mu-space-2); padding: var(--mu-space-2) var(--mu-space-4); background: var(--mu-paper-lit); border-top: var(--mu-stroke-bold) solid var(--mu-accent); }
+.mu-bench__pill[hidden] { display: none; }
+.mu-bench__verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--mu-space-1) var(--mu-space-3); align-items: center; }
+.mu-bench__verdict strong { padding: 0.15em 0.6em; rotate: -2.5deg; font: var(--mu-weight-sans-bold) var(--mu-text-sm) / 1.2 var(--mu-font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mu-accent-ink); border: 3px double var(--mu-accent-ink); }
+.mu-bench__verdict-part { font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-ink-3); }
+.mu-bench__verdict p { grid-column: 1 / -1; margin: 0; font: var(--mu-weight-regular) var(--mu-text-sm) / var(--mu-leading-snug) var(--mu-font-serif); }
+.mu-bench__verdict .mu-bench__fix { font-style: italic; color: var(--mu-ink-2); }
+
+/* Gauges: a ruled scale, the working value marked in ink, the reading in the accent */
+/* Each gauge is a column: its title on a line of its own, the figure under it, then the scale. A gauge never
+   shrinks below the width its title and figure need; when the row is too short for all of them they wrap. */
+.mu-bench__gauges { grid-area: gauges; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--mu-space-5) var(--mu-space-4); padding: var(--mu-space-2) var(--mu-space-4) var(--mu-space-5); border-top: var(--mu-stroke-hair) solid var(--mu-ink); background: var(--mu-paper-lit); }
+.mu-bench__gauges:empty { display: none; }
+.mu-bench__gauge { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 2px; transition: opacity var(--mu-dur-1) var(--mu-ease); }
+.mu-bench__gauge > p { margin: 0; }
+.mu-bench__gauge-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-bench__figure { font-size: var(--mu-text-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-bench__figure .mu-unit { margin-left: 0.3em; }
+/* what the step marks on a reading: the one thing that changed, so it takes the accent */
+.mu-bench__note { margin-left: 0.6em; padding: 0 0.4em; font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1.5 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; color: var(--mu-accent-ink); border: var(--mu-stroke-hair) solid var(--mu-accent-ink); }
+.mu-bench__scale { position: relative; height: 12px; border-bottom: var(--mu-stroke) solid var(--mu-ink); background: repeating-linear-gradient(90deg, var(--mu-ink-3) 0 1px, transparent 1px 5%) 0 100% / 100% 5px no-repeat, repeating-linear-gradient(90deg, var(--mu-ink) 0 1px, transparent 1px 25%) 0 100% / 100% 9px no-repeat; }
+.mu-bench__needle { position: absolute; bottom: 0; width: 9px; height: 12px; margin-left: -4.5px; background: var(--mu-accent); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: left var(--mu-dur-2) var(--mu-ease); }
+.mu-bench__mark { position: absolute; bottom: -5px; width: 0; height: 17px; border-left: var(--mu-stroke-bold) solid var(--mu-ink); transition: left var(--mu-dur-2) var(--mu-ease); }
+.mu-bench__mark > span { position: absolute; left: 0; top: 100%; translate: -50% 1px; font: italic var(--mu-weight-regular) var(--mu-text-2xs) / 1 var(--mu-font-serif); color: var(--mu-ink-3); white-space: nowrap; }
+.mu-bench__gauge[data-state="idle"] { opacity: 0.5; }
+.mu-bench__gauge[data-state="hidden"] { opacity: 0; }
+.mu-bench__gauge[data-state="over"] .mu-value { color: var(--mu-accent-ink); }
+
+/* Side: the assembly sheet and the part in hand */
+.mu-bench__side { grid-area: side; min-height: 0; overflow: auto; scrollbar-width: thin; display: flex; flex-direction: column; padding: var(--mu-space-3); border-left: var(--mu-stroke-hair) solid var(--mu-ink); background: var(--mu-paper-lit); }
+.mu-bench__sheet { margin: 0 0 var(--mu-space-3); padding: 0; list-style: none; counter-reset: mu-op; border-bottom: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-bench__op { counter-increment: mu-op; border-top: var(--mu-stroke-hair) solid var(--mu-rule); }
+.mu-bench__op-btn { display: grid; grid-template-columns: 2.1em 5em minmax(0, 1fr); align-items: baseline; width: 100%; padding: 3px 0; text-align: left; font-size: var(--mu-text-xs); }
+.mu-bench__op-btn::before { content: counter(mu-op) "."; font: var(--mu-weight-regular) var(--mu-text-2xs) / 1 var(--mu-font-mono); color: var(--mu-ink-3); }
+.mu-bench__op-btn:hover { background: var(--mu-paper); }
+.mu-bench__verb { font: var(--mu-weight-sans-bold) var(--mu-text-2xs) / 1 var(--mu-font-sans); letter-spacing: var(--mu-tracking-caps); text-transform: uppercase; }
+.mu-bench__op[data-done="true"] .mu-bench__op-btn { color: var(--mu-ink-4); }
+.mu-bench__op[data-done="true"] .mu-bench__op-btn::before { content: "\2713"; color: var(--mu-ink); }
+.mu-bench__op[data-done="true"] .mu-bench__op-part { text-decoration: line-through; text-decoration-thickness: var(--mu-stroke-hair); }
+.mu-bench__op[data-next="true"] { box-shadow: inset 3px 0 0 var(--mu-accent); }
+.mu-bench__op[data-next="true"] .mu-bench__op-btn { padding-left: var(--mu-space-2); }
+
+.mu-bench__card { display: grid; gap: var(--mu-space-2); align-content: start; }
+.mu-bench__card > * { margin: 0; }
+.mu-bench__viewport { position: relative; height: 9.5rem; cursor: grab; touch-action: none; border: var(--mu-stroke-hair) solid var(--mu-ink); background: radial-gradient(70% 60% at 30% 22%, var(--mu-key), transparent 72%), var(--mu-paper); }
+.mu-bench__viewport > canvas { position: absolute; inset: 0; }
+.mu-bench__viewport:active { cursor: grabbing; }
+.mu-bench__card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--mu-space-2); font: var(--mu-weight-regular) var(--mu-text-md) / 1.2 var(--mu-font-serif); }
+.mu-bench__what { font: var(--mu-weight-regular) var(--mu-text-sm) / var(--mu-leading-snug) var(--mu-font-serif); }
+.mu-bench__why { font: italic var(--mu-weight-regular) var(--mu-text-sm) / var(--mu-leading-snug) var(--mu-font-serif); color: var(--mu-ink-2); }
+.mu-bench__range { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--mu-space-2); }
+.mu-bench__range > .mu-scrub { grid-column: 1 / -1; width: 100%; min-width: 0; height: 1.75rem; }
+.mu-bench__empty { margin: 0; }
+.mu-bench__choice { display: grid; gap: var(--mu-space-1); }
+.mu-bench__choice .mu-confidence label { min-height: 1.6rem; padding: 0 var(--mu-space-2); }
+.mu-bench__acts { --mu-gap: var(--mu-space-2); }
+.mu-bench__acts .mu-btn { min-height: 1.75rem; padding: 0 var(--mu-space-3); text-transform: capitalize; }
+.mu-bench__acts .mu-btn--quiet { padding: 0; text-transform: none; }
+
+/* A host too slim for three columns (set by the bench from its own width): the tray lies along the
+   bottom as one strip, so the board has the width and its parts are large enough to tell apart */
+.mu-bench[data-tray="strip"] { grid-template: "stage side" minmax(0, 1fr) "pill side" auto "gauges side" auto "tray side" auto "cast side" auto / minmax(0, 1fr) 15.5rem; }
+/* The strip never runs past its own edge: parts that do not fit one row take a second, and a tray of
+   very many parts scrolls up and down inside three rows, where the cut row and the bar say there is more */
+.mu-bench[data-tray="strip"] .mu-bench__tray { display: flex; align-items: flex-start; gap: var(--mu-space-3); max-height: 11.5rem; overflow: hidden auto; padding: var(--mu-space-2) var(--mu-space-3); border-right: 0; border-top: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-bench[data-tray="strip"] .mu-bench__tray h4 { margin: 0; padding-top: var(--mu-space-3); }
+.mu-bench[data-tray="strip"] .mu-bench__parts { display: flex; flex-wrap: wrap; flex: 1 1 0; min-width: 0; }
+.mu-bench[data-tray="strip"] .mu-bench__parts > li { flex: 1 1 8.5rem; min-width: 0; max-width: 13rem; }
+/* A narrow host: one column, the board first, and the bench scrolls inside its own frame rather than being cut by it */
+.mu-bench[data-narrow="true"] { overflow: hidden auto; scrollbar-width: thin; grid-template: "stage" minmax(19rem, 1fr) "pill" auto "gauges" auto "cast" auto "tray" auto "side" auto / minmax(0, 1fr); }
+.mu-bench[data-narrow="true"] .mu-bench__side { overflow: visible; border: 0; border-top: var(--mu-stroke-hair) solid var(--mu-ink); }
+.mu-bench__stage { cursor: grab; touch-action: pan-y; }
+.mu-bench__stage:active { cursor: grabbing; }
+
+/* ---------------------------------------------------------------- the stage demo page (assets/stage-demo.html) */
+
+.mu-demo { display: grid; gap: var(--mu-space-7); }
+.mu-demo__bench { height: 40rem; border: var(--mu-stroke) solid var(--mu-ink); box-shadow: var(--mu-shadow-sheet); }
+.mu-demo__aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--mu-space-5); align-items: start; }
+.mu-demo__log { margin: 0; padding: 0; list-style: none; font: var(--mu-weight-regular) var(--mu-text-xs) / 1.5 var(--mu-font-mono); color: var(--mu-ink-2); }
+
+/* the room's transport row gives the scene's controls a place of their own (js/app/room-transport.js); with no 2D to 3D
+   slider on this step there is no scene to dock */
+.mu-transport__dock { flex: 1 1 26rem; min-width: 0; align-self: stretch; display: flex; }
+.mu-transport__pop[hidden] ~ .mu-transport__dock { display: none; }
+.mu-transport__dock:has(> .mu-popout__dock[hidden]) { display: none; }
+.mu-transport__dock:empty { display: none; }

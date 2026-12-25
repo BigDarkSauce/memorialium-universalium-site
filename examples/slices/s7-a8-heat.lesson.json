@@ -1,0 +1,205 @@
+{
+  "format": "mu-lesson/2",
+  "id": "s7-a8-heat",
+  "authored": "hand",
+  "languages": ["en", "ru"],
+  "source": {
+    "name": "original.pdf",
+    "hash": "705b32f5b4be664a",
+    "unit": "DOE Fundamentals Handbook: Thermodynamics, Heat Transfer, and Fluid Flow, Volume 2 of 3, Module 2 Heat Transfer (DOE-HDBK-1012/2-92), 'Conduction Heat Transfer', pages 25-33",
+    "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf",
+    "licence": "A work of the US Department of Energy, a federal agency: public domain in the US. The handbook states: 'Distribution Statement A. Approved for public release; distribution is unlimited.'",
+    "publisher": "US Department of Energy",
+    "path": "examples/slices/s7-a8-doe-heat/original.pdf"
+  },
+  "attribution": {
+    "en": "US Department of Energy, DOE Fundamentals Handbook: Thermodynamics, Heat Transfer, and Fluid Flow, Volume 2 of 3, Module 2 Heat Transfer (DOE-HDBK-1012/2-92). Approved for public release; distribution is unlimited. Adapted into a lesson: the examples' numbers are the handbook's; the 8-inch floor, the drag and the model are the lesson's.",
+    "ru": "Министерство энергетики США, DOE Fundamentals Handbook: Thermodynamics, Heat Transfer, and Fluid Flow, том 2 из 3, модуль 2 «Теплопередача» (DOE-HDBK-1012/2-92). Разрешено к открытому распространению без ограничений. Адаптировано в урок: числа примеров — из справочника; пол толщиной 8 дюймов, ползунок и модель — урока."
+  },
+  "pattern": { "id": "A8" },
+  "model": {
+    "format": "mu-gradient/1",
+    "law": "fourier",
+    "units": { "drive": "°F", "thickness": "in", "perLength": 12, "coef": "Btu/hr-ft-°F", "flux": "Btu/hr-ft2", "rate": "Btu/hr", "area": "ft2" },
+    "cases": [
+      {
+        "id": "floor",
+        "sides": [
+          { "id": "top", "label": { "en": "surface", "ru": "поверхность" }, "value": { "value": 70, "basis": "stated", "claims": ["c.floor"] }, "held": true },
+          { "id": "under", "label": { "en": "beneath", "ru": "под полом" }, "value": { "value": 60, "basis": "stated", "claims": ["c.floor"] }, "held": true }
+        ],
+        "area": { "value": 1200, "basis": "computed", "calc": { "op": "mul", "args": [30, 40] }, "claims": ["c.floor"] },
+        "layers": [
+          { "id": "slab", "label": { "en": "concrete", "ru": "бетон" }, "thickness": { "value": 4, "basis": "stated", "claims": ["c.floor"] }, "coef": { "value": 0.8, "basis": "stated", "claims": ["c.floor"] } }
+        ],
+        "behaviours": [
+          { "id": "b.flux", "kind": "flux", "value": 24, "tolerance": 0.005, "claims": ["c.flux"] },
+          { "id": "b.rate", "kind": "rate", "value": 28800, "tolerance": 0.005, "claims": ["c.rate"] }
+        ]
+      },
+      {
+        "id": "wall",
+        "drive": { "value": 500, "basis": "stated", "claims": ["c.wall"] },
+        "sides": [
+          { "id": "in", "label": { "en": "warmer face", "ru": "тёплая сторона" }, "held": true },
+          { "id": "out", "label": { "en": "cooler face", "ru": "холодная сторона" }, "held": true }
+        ],
+        "layers": [
+          { "id": "cu", "label": { "en": "copper", "ru": "медь" }, "thickness": { "value": 1, "basis": "stated", "claims": ["c.wall"] }, "coef": { "value": 240, "basis": "stated", "claims": ["c.wall"] } },
+          { "id": "asb", "label": { "en": "asbestos", "ru": "асбест" }, "thickness": { "value": 0.125, "basis": "computed", "calc": { "op": "div", "args": [1, 8] }, "claims": ["c.wall"] }, "coef": { "value": 0.048, "basis": "stated", "claims": ["c.wall"] } },
+          { "id": "fib", "label": { "en": "fiberglass", "ru": "стекловолокно" }, "thickness": { "value": 2, "basis": "stated", "claims": ["c.wall"] }, "coef": { "value": 0.022, "basis": "stated", "claims": ["c.wall"] } }
+        ],
+        "behaviours": [
+          { "id": "b.rcu", "kind": "resistance", "layer": "cu", "value": 0.000347, "tolerance": 0.005, "claims": ["c.rcu"] },
+          { "id": "b.rasb", "kind": "resistance", "layer": "asb", "value": 0.217, "tolerance": 0.005, "claims": ["c.rasb"] },
+          { "id": "b.rfib", "kind": "resistance", "layer": "fib", "value": 7.5758, "tolerance": 0.005, "claims": ["c.rfib"] },
+          { "id": "b.q2", "kind": "flux", "value": 64.2, "tolerance": 0.005, "claims": ["c.q2"] }
+        ]
+      }
+    ]
+  },
+  "know": {
+    "format": "mu-know/1",
+    "nodes": [
+      { "id": "c.conduct", "type": "claim", "name": "conduction depends on the temperature difference and the resistance", "provenance": "SOURCE", "quote": "Heat transfer by conduction is dependent upon the driving \"force\" of temperature difference and the resistance to heat transfer.", "anchor": { "page": 28 } },
+      { "id": "c.k", "type": "claim", "name": "thermal conductivity measures how well a solid conducts heat", "provenance": "SOURCE", "quote": "It is a measure of a substance’s ability to transfer heat through a solid by conduction.", "anchor": { "page": 25 } },
+      { "id": "c.fourier", "type": "claim", "name": "conduction is correlated by Fourier's law", "provenance": "SOURCE", "quote": "In conduction heat transfer, the most common means of correlation is through Fourier’s Law of Conduction.", "anchor": { "page": 28 } },
+      { "id": "c.floor", "type": "claim", "name": "the concrete floor of the handbook's example", "provenance": "SOURCE", "quote": "A concrete floor with a conductivity of 0.8 Btu/hr-ft-°F measures 30 ft by 40 ft with a thickness of 4 inches. The floor has a surface temperature of 70°F and the temperature beneath it is 60°F.", "anchor": { "page": 30 } },
+      { "id": "c.flux", "type": "claim", "name": "the floor passes 24 Btu/hr for each square foot", "provenance": "SOURCE", "quote": "0.8 Btu hr ft ° F 10° F 0.333 ft 24 Btu hr ft 2", "anchor": { "page": 30 } },
+      { "id": "c.rate", "type": "claim", "name": "over 1200 square feet the floor passes 28,800 Btu/hr", "provenance": "SOURCE", "quote": "24 Btu hr ft 2 (1200 ft 2) 28,800 Btu hr", "anchor": { "page": 31 } },
+      { "id": "c.down", "type": "claim", "name": "heat runs from the 70°F surface down to the 60°F beneath", "provenance": "INFERENCE", "premises": ["c.conduct", "c.floor"] },
+      { "id": "c.thick8", "type": "claim", "name": "a floor 8 inches thick, same temperatures, is the lesson's example, not the handbook's", "provenance": "ILLUSTRATION" },
+      { "id": "c.less", "type": "claim", "name": "heat crosses in step with the difference and against the thickness", "provenance": "INFERENCE", "premises": ["c.fourier", "c.floor"] },
+      { "id": "c.ohm", "type": "claim", "name": "the temperature difference drives heat as a voltage drives current", "provenance": "SOURCE", "quote": "The temperature difference is the potential or driving function for the heat flow, resulting in the Fourier equation being written in a form similar to Ohm’s Law of Electrical Circuit Theory.", "anchor": { "page": 31 } },
+      { "id": "c.rterm", "type": "claim", "name": "a layer's thermal resistance is its thickness over its conductivity", "provenance": "SOURCE", "quote": "Rth = Thermal Resistance (∆x/k) (hr-ft2-oF/Btu)", "anchor": { "page": 31 } },
+      { "id": "c.series", "type": "claim", "name": "thermal resistances combine in series as in a circuit", "provenance": "SOURCE", "quote": "The electrical analogy may be used to solve complex problems involving both series and parallel thermal resistances.", "anchor": { "page": 31 } },
+      { "id": "c.wall", "type": "claim", "name": "the composite wall of the handbook's example", "provenance": "SOURCE", "quote": "A composite protective wall is formed of a 1 in. copper plate, a 1/8 in. layer of asbestos, and a 2 in. layer of fiberglass. The thermal conductivities of the materials in units of Btu/hr-ft-oF are as follows: kCu = 240, kasb = 0.048, and kfib = 0.022. The overall temperature difference across the wall is 500°F.", "anchor": { "page": 32 } },
+      { "id": "c.rcu", "type": "claim", "name": "the copper plate resists 0.000347", "provenance": "SOURCE", "quote": "1 in 1 ft 12 in 240 Btu hr ft °F 0.000347 hr ft 2 °F", "anchor": { "page": 32 } },
+      { "id": "c.rasb", "type": "claim", "name": "the asbestos layer resists 0.2170", "provenance": "SOURCE", "quote": "0.125 in 1 ft 12 in 0.048 Btu hr ft °F 0.2170 hr ft 2 °F", "anchor": { "page": 32 } },
+      { "id": "c.rfib", "type": "claim", "name": "the fiberglass layer resists 7.5758", "provenance": "SOURCE", "quote": "2 in 1 ft 12 in 0.022 Btu hr ft °F 7.5758 hr ft 2 °F", "anchor": { "page": 32 } },
+      { "id": "c.q2", "type": "claim", "name": "500°F over the summed resistances gives 64.2 Btu/hr for each square foot", "provenance": "SOURCE", "quote": "500°F (0.000347 0.2170 7.5758) hr ft 2 °F Btu 64.2 Btu hr ft 2", "anchor": { "page": 33 } },
+      { "id": "c.most", "type": "claim", "name": "almost the whole difference falls across the layer that resists most", "provenance": "INFERENCE", "premises": ["c.q2", "c.rfib", "c.wall"] }
+    ],
+    "relations": []
+  },
+  "reason": {
+    "format": "mu-reason/1",
+    "questions": [{ "id": "q1", "answerNode": "n6" }, { "id": "q2", "answerNode": "m6" }],
+    "nodes": [
+      { "id": "n1", "question": "q1", "case": "floor", "kind": "whole", "type": "concept", "claim": "c.conduct", "also": ["c.k"], "needs": [], "shows": { "layers": ["slab"] } },
+      { "id": "n2", "question": "q1", "case": "floor", "kind": "predict", "type": "outcome", "claim": "c.floor", "also": ["c.down"], "needs": ["n1"], "shows": { "focus": ["slab"] },
+        "act": { "type": "transfer", "form": "way", "options": ["o.down", "o.up"], "choices": ["o.down", "o.up"] } },
+      { "id": "n3", "question": "q1", "case": "floor", "kind": "derive", "type": "mechanism", "claim": "c.fourier", "also": ["c.floor", "c.k"], "needs": ["n2"], "shows": { "focus": ["slab"] },
+        "act": { "type": "derive", "form": "flux", "digits": 0 } },
+      { "id": "n4", "question": "q1", "case": "floor", "kind": "derive", "type": "outcome", "claim": "c.flux", "also": ["c.floor"], "needs": ["n3"],
+        "act": { "type": "derive", "form": "rate", "digits": 0 } },
+      { "id": "n5", "question": "q1", "case": "floor", "kind": "derive", "type": "condition", "claim": "c.thick8", "also": ["c.fourier", "c.floor"], "needs": ["n4"], "free": ["slab"], "shows": { "focus": ["slab"] },
+        "act": { "type": "derive", "form": "flux", "set": { "slab": 8 }, "digits": 0 } },
+      { "id": "n6", "question": "q1", "case": "floor", "kind": "recap", "type": "principle", "claim": "c.less", "needs": ["n5"], "shows": { "focus": ["slab"] } },
+      { "id": "m1", "question": "q2", "case": "wall", "kind": "whole", "type": "concept", "claim": "c.wall", "needs": [], "shows": { "layers": ["cu", "asb", "fib"] } },
+      { "id": "m2", "question": "q2", "case": "wall", "kind": "part", "type": "principle", "claim": "c.ohm", "also": ["c.rterm"], "needs": ["m1"], "shows": { "focus": ["cu", "asb", "fib"] } },
+      { "id": "m3", "question": "q2", "case": "wall", "kind": "rebuild", "type": "mechanism", "claim": "c.rterm", "also": ["c.wall"], "needs": ["m2"], "shows": { "focus": ["fib"] },
+        "act": { "type": "rebuild", "form": "order", "layers": ["cu", "asb", "fib"] } },
+      { "id": "m4", "question": "q2", "case": "wall", "kind": "derive", "type": "mechanism", "claim": "c.series", "also": ["c.wall", "c.rcu", "c.rasb", "c.rfib"], "needs": ["m3"],
+        "act": { "type": "derive", "form": "flux", "digits": 1 } },
+      { "id": "m5", "question": "q2", "case": "wall", "kind": "derive", "type": "outcome", "claim": "c.q2", "also": ["c.rfib"], "needs": ["m4"], "shows": { "focus": ["fib"] },
+        "act": { "type": "derive", "form": "drop", "layer": "fib", "digits": 0 } },
+      { "id": "m6", "question": "q2", "case": "wall", "kind": "recap", "type": "principle", "claim": "c.most", "also": ["c.wall"], "needs": ["m5"], "shows": { "focus": ["cu", "asb", "fib"] } }
+    ],
+    "edges": []
+  },
+  "strings": {
+    "en": {
+      "title": "Heat through a wall",
+      "q1.label": "How much heat crosses a floor?",
+      "q1.hook": "What drives heat through?",
+      "q1.hookBody": "A concrete floor is warmer above than below. How much heat crosses it each hour, and what decides how much?",
+      "q2.label": "Which layer holds the heat back?",
+      "q2.hook": "Which layer does the work?",
+      "q2.hookBody": "A wall stacks copper, asbestos and fiberglass with a fixed difference across it. Which layer sets how much heat gets through?",
+      "n1.title": "Heat crosses a solid",
+      "n1.body": "Conduction carries heat through a solid. How much crosses depends on the temperature difference across it and on its resistance to heat transfer.",
+      "n2.title": "Which way does it go?",
+      "n2.body": "A concrete floor measures 30 ft by 40 ft and is 4 inches thick. Its surface is at 70°F; beneath it, 60°F.",
+      "n3.title": "Fourier's law",
+      "n3.body": "Flux is conductivity times the temperature difference over the thickness. Here the conductivity is 0.8, the faces 70°F and 60°F, the thickness 4 inches.",
+      "n3.ask": "Heat flux, Btu/hr per square foot:",
+      "n4.title": "The whole floor",
+      "n4.body": "Each square foot passes 24 Btu/hr. The floor measures 30 ft by 40 ft.",
+      "n4.ask": "Btu/hr through the whole floor:",
+      "n5.title": "A thicker floor",
+      "n5.body": "Our example, not the handbook's: the same floor and temperatures, only thicker. Drag the thickness and watch the flux change.",
+      "n5.ask": "Heat flux if the floor were 8 inches thick:",
+      "n6.title": "Difference over thickness",
+      "n6.body": "Heat crosses in step with the difference and the conductivity, and against the thickness: twice as thick, half the heat.",
+      "m1.title": "A wall of three layers",
+      "m1.body": "A protective wall stacks a 1 in. copper plate, 1/8 in. of asbestos and 2 in. of fiberglass, with 500°F across it.",
+      "m2.title": "Heat like current",
+      "m2.body": "The handbook treats heat like current: the temperature difference drives it, and each layer resists by its thickness over its conductivity.",
+      "m3.title": "Which layer resists most?",
+      "m3.body": "Put the three layers in order of resistance, largest first.",
+      "m4.title": "Through all three",
+      "m4.body": "In series the resistances add: 0.000347, 0.2170 and 7.5758 together carry the 500°F.",
+      "m4.ask": "Heat flux, Btu/hr per square foot:",
+      "m5.title": "Where the heat falls",
+      "m5.body": "The same flux, 64.2, crosses every layer. Across the fiberglass it meets a resistance of 7.5758.",
+      "m5.ask": "Degrees that fall across the fiberglass:",
+      "m6.title": "The insulator does the work",
+      "m6.body": "Almost all of the 500°F falls across the fiberglass; the copper, which resists least, barely changes the flux.",
+      "unit.thickness": "in",
+      "unit.flux": "Btu/hr per ft²",
+      "unit.rate": "Btu/hr",
+      "mark.flux": "heat flux {v} {u}",
+      "mark.rate": "through {a} ft²: {v} {u}",
+      "mark.drive": "difference {v} {u}",
+      "mark.drop": "drop {v} {u}",
+      "free.thick": "thickness, in"
+    },
+    "ru": {
+      "title": "Тепло сквозь стену",
+      "q1.label": "Сколько тепла проходит сквозь пол?",
+      "q1.hook": "Что гонит тепло?",
+      "q1.hookBody": "Бетонный пол сверху теплее, чем снизу. Сколько тепла проходит сквозь него за час и от чего это зависит?",
+      "q2.label": "Какой слой сдерживает тепло?",
+      "q2.hook": "Какой слой работает?",
+      "q2.hookBody": "Стена сложена из меди, асбеста и стекловолокна, и разность температур на ней постоянна. Какой слой решает, сколько тепла пройдёт?",
+      "n1.title": "Тепло проходит сквозь тело",
+      "n1.body": "Теплопроводность переносит тепло сквозь твёрдое тело. Сколько его пройдёт, зависит от разности температур и от сопротивления теплопередаче.",
+      "n2.title": "Куда идёт тепло?",
+      "n2.body": "Бетонный пол размером 30 на 40 футов толщиной 4 дюйма. Его поверхность при 70 °F, под ним — 60 °F.",
+      "n3.title": "Закон Фурье",
+      "n3.body": "Поток равен теплопроводности, умноженной на разность температур и делённой на толщину. Здесь теплопроводность 0,8, грани 70 °F и 60 °F, толщина 4 дюйма.",
+      "n3.ask": "Тепловой поток, БТЕ/ч на квадратный фут:",
+      "n4.title": "Весь пол",
+      "n4.body": "Каждый квадратный фут пропускает 24 БТЕ/ч. Пол размером 30 на 40 футов.",
+      "n4.ask": "БТЕ/ч сквозь весь пол:",
+      "n5.title": "Пол потолще",
+      "n5.body": "Наш пример, а не справочника: тот же пол и те же температуры, только толще. Двигайте толщину и смотрите, как меняется поток.",
+      "n5.ask": "Тепловой поток при толщине 8 дюймов:",
+      "n6.title": "Разность на толщину",
+      "n6.body": "Тепло идёт пропорционально разности температур и теплопроводности и обратно пропорционально толщине: вдвое толще — вдвое меньше тепла.",
+      "m1.title": "Стена из трёх слоёв",
+      "m1.body": "Защитная стена: медная пластина в 1 дюйм, 1/8 дюйма асбеста и 2 дюйма стекловолокна; разность на ней 500 °F.",
+      "m2.title": "Тепло как ток",
+      "m2.body": "Справочник уподобляет тепло току: разность температур его гонит, а каждый слой сопротивляется — толщина, делённая на теплопроводность.",
+      "m3.title": "Какой слой сопротивляется сильнее?",
+      "m3.body": "Расставьте три слоя по сопротивлению, начиная с наибольшего.",
+      "m4.title": "Сквозь все три",
+      "m4.body": "При последовательном соединении сопротивления складываются: 0,000347, 0,2170 и 7,5758 вместе держат 500 °F.",
+      "m4.ask": "Тепловой поток, БТЕ/ч на квадратный фут:",
+      "m5.title": "Где падает температура",
+      "m5.body": "Один и тот же поток, 64,2, проходит каждый слой. В стекловолокне он встречает сопротивление 7,5758.",
+      "m5.ask": "Сколько градусов падает на стекловолокне:",
+      "m6.title": "Работает утеплитель",
+      "m6.body": "Почти все 500 °F падают на стекловолокне; медь, сопротивляясь меньше всех, почти не меняет поток.",
+      "unit.thickness": "дюйм.",
+      "unit.flux": "БТЕ/ч на фут²",
+      "unit.rate": "БТЕ/ч",
+      "mark.flux": "тепловой поток {v} {u}",
+      "mark.rate": "сквозь {a} фут²: {v} {u}",
+      "mark.drive": "разность {v} {u}",
+      "mark.drop": "падение {v} {u}",
+      "free.thick": "толщина, дюйм."
+    }
+  }
+}

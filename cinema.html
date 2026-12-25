@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    The GEB cinema (docs/rebuild/cinema/00-DESIGN.md, 01-BRIEF.md): the memory palace and the episodes, each a pure
+    function of time drawn in sand, light, fire, threads and shadow. The policy is s3.html's: nothing inline runs, no
+    eval, no style attributes (styles are set from script through element.style).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Gödel, Escher, Bach · Cinema · Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/cinema.css">
+</head>
+<body class="cine">
+  <main class="cine-main">
+    <div class="cine-stage" data-stage></div>
+    <div class="cine-veil" aria-hidden="true"></div>
+    <div class="cine-ui" data-ui></div>
+  </main>
+  <noscript><p class="cine-noscript">The cinema needs JavaScript and WebGL.</p></noscript>
+  <script type="module" src="./js/cinema/main.js"></script>
+</body>
+</html>

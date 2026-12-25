@@ -1,0 +1,59 @@
+{
+  "course": "proto-d25",
+  "size": "1440",
+  "lang": "en",
+  "nodes": [
+    "n2"
+  ],
+  "views": [
+    {
+      "theme": "day",
+      "node": "n2",
+      "lang": "en",
+      "error": null,
+      "tags": [
+        "Mg²⁺",
+        "Lys201 (carbamylated)",
+        "2-CABP (bound analogue)",
+        "RuBP binds here; CO₂ or O₂ adds to it at this site"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "site"
+    },
+    {
+      "theme": "night",
+      "node": "n2",
+      "lang": "en",
+      "error": null,
+      "tags": [
+        "Mg²⁺",
+        "Lys201 (carbamylated)",
+        "2-CABP (bound analogue)",
+        "RuBP binds here; CO₂ or O₂ adds to it at this site"
+      ],
+      "off": [],
+      "over": [],
+      "underRo": [],
+      "view": "site"
+    }
+  ],
+  "kept": {
+    "node": "n3",
+    "frames": 0,
+    "open": null
+  },
+  "closed": {
+    "frames": 0,
+    "focus": true,
+    "open": null
+  },
+  "failures": [],
+  "frames": [
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d25-1440-en-day-n2-tool.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d25-1440-en-day-n2-open.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d25-1440-en-day-n3-closed.png",
+    "C:\\Users\\anton\\OneDrive\\Рабочий стол\\Memorialium Universalium\\docs\\rebuild\\look\\lesson-3d-shots\\proto-d25-1440-en-night-n2-open.png"
+  ]
+}

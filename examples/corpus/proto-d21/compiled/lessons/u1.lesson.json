@@ -1,0 +1,563 @@
+{
+ "format": "mu-lesson/2",
+ "id": "proto-d21",
+ "authored": "hand",
+ "title": {
+  "en": "Course content, months later",
+  "ru": "Помнить материал курса месяцами"
+ },
+ "lang": "en",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "original.pdf",
+  "path": "examples/protos/d21/original.pdf",
+  "hash": "933d6947393ee277",
+  "unit": "Organizing Instruction and Study to Improve Student Learning (NCER 2007-2004): Overview, Table 2, Recommendation 1 (Space learning over time), Recommendation 5b (Use quizzes to re-expose students) and Recommendation 6a (delayed judgments of learning); PDF pages 12-35",
+  "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+  "licence": "This report is in the public domain. While permission to reprint this publication is not necessary, the citation should be: Pashler, H., Bain, P., Bottge, B., Graesser, A., Koedinger, K., McDaniel, M., and Metcalfe, J. (2007) Organizing Instruction and Study to Improve Student Learning (NCER 2007-2004).",
+  "publisher": "National Center for Education Research, Institute of Education Sciences, U.S. Department of Education",
+  "pages": {
+   "111": 12,
+   "119": 13,
+   "166": 15,
+   "177": 16,
+   "179": 16,
+   "181": 16,
+   "182": 16,
+   "188": 17,
+   "189": 17,
+   "344": 32,
+   "346": 32,
+   "348": 32,
+   "352": 32,
+   "357": 33,
+   "358": 33,
+   "360": 33,
+   "369": 34,
+   "373": 34,
+   "375": 34,
+   "377": 34,
+   "380": 35
+  }
+ },
+ "attribution": {
+  "en": "H. Pashler, P. Bain, B. Bottge, A. Graesser, K. Koedinger, M. McDaniel and J. Metcalfe, Organizing Instruction and Study to Improve Student Learning (NCER 2007-2004), National Center for Education Research, Institute of Education Sciences, U.S. Department of Education, September 2007. This report is in the public domain. Adapted: recommendations, studies, results and limits selected into an evidence map; the links between them are the lesson's reading.",
+  "ru": "H. Pashler, P. Bain, B. Bottge, A. Graesser, K. Koedinger, M. McDaniel и J. Metcalfe, Organizing Instruction and Study to Improve Student Learning (NCER 2007-2004), National Center for Education Research, Institute of Education Sciences, U.S. Department of Education, сентябрь 2007. Отчёт находится в общественном достоянии. Адаптировано: рекомендации, исследования, результаты и ограничения отобраны в карту доказательств; связи между ними — прочтение урока."
+ },
+ "pattern": {
+  "id": "B3"
+ },
+ "question": {
+  "en": "Which study practices help students remember course content months later, how strong is the evidence, and why can a learner's own judgment right after studying not settle it?",
+  "ru": "Какие приёмы учёбы помогают помнить материал курса месяцы спустя, насколько сильны доказательства и почему собственная оценка учащегося сразу после занятий этого не решает?"
+ },
+ "model": {
+  "format": "mu-evid/1",
+  "methods": [
+   {
+    "id": "m.lab",
+    "design": "experiment",
+    "text": {
+     "en": "Hundreds of laboratory experiments: massed versus spaced study",
+     "ru": "Сотни лабораторных экспериментов: подряд или с перерывом"
+    },
+    "sample": null,
+    "measure": null,
+    "quote": {
+     "block": 181,
+     "text": "Hundreds of laboratory experiments have been carried out which present materials to learners on two separate occasions."
+    }
+   },
+   {
+    "id": "m.history",
+    "design": "experiment",
+    "text": {
+     "en": "A U.S. history class, eighth grade: review after 1 week or after 16 weeks",
+     "ru": "Урок истории США, восьмой класс: повтор через 1 неделю или через 16 недель"
+    },
+    "sample": null,
+    "measure": null,
+    "quote": {
+     "block": 188,
+     "text": "The study compared the effect of a review given 1 week after initial presentation, versus 16 weeks after."
+    }
+   },
+   {
+    "id": "m.testlab",
+    "design": "experiment",
+    "text": {
+     "en": "Laboratory experiments on the testing effect",
+     "ru": "Лабораторные эксперименты об эффекте тестирования"
+    },
+    "sample": null,
+    "measure": null,
+    "quote": {
+     "block": 348,
+     "text": "Laboratory experiments have repeatedly demonstrated that taking a test on studied material promotes remembering that material on a final test, a phenomenon called the “testing effect.”"
+    }
+   },
+   {
+    "id": "m.web",
+    "design": "experiment",
+    "text": {
+     "en": "A web-based college course: quiz, reread, or no revisit",
+     "ru": "Веб-курс колледжа: опрос, перечитывание или ничего"
+    },
+    "sample": null,
+    "measure": null,
+    "quote": {
+     "block": 352,
+     "text": "After completing the week’s reading, students either (a) took multiple-choice or short-answer quizzes, (b) re-read the key facts, or (c) did not revisit the key facts presented during that week’s reading."
+    }
+   },
+   {
+    "id": "m.meta",
+    "design": "review",
+    "text": {
+     "en": "Research on metacognition: how learners judge what they know",
+     "ru": "Исследования метапознания: как учащиеся оценивают своё знание"
+    },
+    "sample": null,
+    "measure": null,
+    "quote": {
+     "block": 375,
+     "text": "Much research has been conducted on the ability to judge how well one has learned new knowledge or skills—what psychologists call “metacognition.”"
+    }
+   }
+  ],
+  "claims": [
+   {
+    "id": "k.mitigate",
+    "kind": "proposal",
+    "causal": true,
+    "method": null,
+    "short": {
+     "en": "Spacing, quizzing slow forgetting",
+     "ru": "Интервалы и опросы тормозят забывание"
+    },
+    "text": {
+     "en": "Students often seem to master material in winter and have forgotten it by June. The panel holds that spaced review and quizzing can partly offset forgetting.",
+     "ru": "Ученики часто будто бы усваивают материал зимой, а к июню его забывают. Авторы считают, что повторение с перерывами и опросы отчасти сдерживают забывание."
+    },
+    "quote": {
+     "block": 111,
+     "text": "Although forgetting is a reality of life, its effects can be somewhat mitigated through appropriate use of what we call “spaced” learning and through strategic use of quizzing."
+    },
+    "quotes": [
+     {
+      "block": 111,
+      "text": "teachers are often reminded of how often students appear to have mastered information and concepts in December or February, only to have forgotten them by June"
+     }
+    ]
+   },
+   {
+    "id": "k.space",
+    "kind": "proposal",
+    "causal": true,
+    "method": null,
+    "short": {
+     "en": "Review after weeks, not days",
+     "ru": "Повторять спустя недели, не дни"
+    },
+    "text": {
+     "en": "Recommendation: review key course content several weeks to several months after it was first taught. The panel rates the evidence moderate.",
+     "ru": "Рекомендация: возвращаться к ключевому материалу курса через несколько недель или месяцев после первого изучения. Авторы оценивают доказательства как умеренные."
+    },
+    "quote": {
+     "block": 119,
+     "text": "Arrange to review key elements of course content after a delay of several weeks to several months after initial presentation."
+    },
+    "quotes": [
+     {
+      "block": 179,
+      "text": "The panel judges the level of evidence supporting this recommendation to be moderate"
+     }
+    ]
+   },
+   {
+    "id": "k.quiz",
+    "kind": "proposal",
+    "causal": true,
+    "method": null,
+    "short": {
+     "en": "Re-expose students through quizzes",
+     "ru": "Возвращать к материалу через опросы"
+    },
+    "text": {
+     "en": "Recommendation: use closed-book quizzes that make students recall key content, and give correct-answer feedback. The panel rates the evidence strong.",
+     "ru": "Рекомендация: давать опросы с закрытыми книгами, где нужно вспомнить ключевой материал, и сообщать правильные ответы. Авторы оценивают доказательства как сильные."
+    },
+    "quote": {
+     "block": 344,
+     "text": "We recommend that teachers use “closed-book” quizzes or tests as one method for re-exposing students to key course content."
+    },
+    "quotes": [
+     {
+      "block": 344,
+      "text": "correct-answer feedback should be provided"
+     },
+     {
+      "block": 346,
+      "text": "The panel judges the level of evidence supporting this recommendation to be strong"
+     }
+    ]
+   },
+   {
+    "id": "k.delay",
+    "kind": "proposal",
+    "causal": false,
+    "method": null,
+    "short": {
+     "en": "Judge learning after a delay",
+     "ru": "Судить об усвоении после паузы"
+    },
+    "text": {
+     "en": "Recommendation: students should judge whether they have learned something not right after studying, but after a delay. The panel rates the evidence low.",
+     "ru": "Рекомендация: судить, усвоено ли что-то, не сразу после занятий, а спустя время. Авторы оценивают доказательства как слабые."
+    },
+    "quote": {
+     "block": 166,
+     "text": "Teach students that the best time to figure out if they have learned something is not immediately after they have finished studying, but rather after a delay."
+    },
+    "quotes": [
+     {
+      "block": 373,
+      "text": "The panel judges the level of evidence supporting this recommendation to be low"
+     }
+    ]
+   },
+   {
+    "id": "k.cueonly",
+    "kind": "finding",
+    "causal": false,
+    "method": "m.meta",
+    "short": {
+     "en": "Late checks are accurate",
+     "ru": "Поздние оценки точны"
+    },
+    "text": {
+     "en": "When learners judge after a delay, seeing only the question and not the answer, they are highly accurate about what they know.",
+     "ru": "Когда учащиеся судят спустя время и видят только вопрос, без ответа, они очень точно определяют, что знают."
+    },
+    "quote": {
+     "block": 380,
+     "text": "they are highly accurate in their ability to judge whether or not they know the correct answer."
+    }
+   },
+   {
+    "id": "k.illusion",
+    "kind": "finding",
+    "causal": false,
+    "method": "m.meta",
+    "short": {
+     "en": "Early checks overestimate",
+     "ru": "Сразу оценка завышена"
+    },
+    "text": {
+     "en": "Without training, most learners cannot judge what they know, and they overestimate their mastery just after studying: the illusion of knowing.",
+     "ru": "Без обучения большинство учащихся не могут оценить, что знают, и сразу после занятий переоценивают своё владение материалом: иллюзия знания."
+    },
+    "quote": {
+     "block": 375,
+     "text": "This research finds that, without training, most learners cannot accurately judge what they do and don’t know, and typically overestimate how well they have mastered material when they are finished studying."
+    }
+   },
+   {
+    "id": "k.potent",
+    "kind": "finding",
+    "causal": true,
+    "method": "m.testlab",
+    "short": {
+     "en": "Testing wins",
+     "ru": "Тест сильнее"
+    },
+    "text": {
+     "en": "Taking a test is almost always a more potent way to learn than spending more time studying, especially when the test demands active recall.",
+     "ru": "Пройти тест почти всегда полезнее для запоминания, чем потратить больше времени на повторение, особенно если тест требует активно вспоминать."
+    },
+    "quote": {
+     "block": 352,
+     "text": "researchers have found that having students take a test is almost always a more potent learning device than having students spend additional time studying the target material."
+    },
+    "quotes": [
+     {
+      "block": 352,
+      "text": "This is especially true when the test requires students to actively recall information"
+     }
+    ]
+   },
+   {
+    "id": "k.lab",
+    "kind": "finding",
+    "causal": true,
+    "method": "m.lab",
+    "short": {
+     "en": "Two spaced sessions win",
+     "ru": "Два занятия лучше одного"
+    },
+    "text": {
+     "en": "With study time held equal, learners remember much more after two exposures than after one, provided the gap between them is not too short.",
+     "ru": "При равном времени учёбы учащиеся помнят гораздо больше после двух встреч с материалом, чем после одной, если перерыв между ними не слишком короткий."
+    },
+    "quote": {
+     "block": 182,
+     "text": "Students typically remember much more when they have been exposed to information on two occasions, rather than one"
+    },
+    "quotes": [
+     {
+      "block": 182,
+      "text": "researchers have kept constant the amount of time that students have to learn the information"
+     }
+    ]
+   },
+   {
+    "id": "k.course",
+    "kind": "finding",
+    "causal": true,
+    "method": "m.web",
+    "short": {
+     "en": "Quizzed facts outlast reread ones",
+     "ru": "Проверенное помнят лучше перечитанного"
+    },
+    "text": {
+     "en": "In a web-based college course, facts students were quizzed on were remembered better on unit tests than facts they had simply reread.",
+     "ru": "В веб-курсе колледжа факты, по которым был опрос, на тестах по разделам помнили лучше, чем факты, которые просто перечитали."
+    },
+    "quote": {
+     "block": 357,
+     "text": "Facts that students had been re-exposed to through the quizzes were more likely to be remembered correctly on the unit tests as compared to facts that students had simply reread (or restudied)."
+    }
+   },
+   {
+    "id": "k.history",
+    "kind": "finding",
+    "causal": true,
+    "method": "m.history",
+    "short": {
+     "en": "In class, later review won",
+     "ru": "В классе поздний повтор выиграл"
+    },
+    "text": {
+     "en": "Eighth-graders in a U.S. history class reviewed facts 1 week or 16 weeks after first learning them; a final test came 9 months after the review.",
+     "ru": "Восьмиклассники на уроках истории США повторяли факты через 1 или через 16 недель после изучения; итоговый тест был через 9 месяцев после повтора."
+    },
+    "quote": {
+     "block": 188,
+     "text": "One recent study examined memory for historical facts by eighth-graders enrolled in a U.S. history class."
+    }
+   }
+  ],
+  "results": [
+   {
+    "id": "r.potent",
+    "method": "m.testlab",
+    "claim": "k.potent",
+    "text": {
+     "en": "The testing effect holds across word lists, pictures and prose.",
+     "ru": "Эффект тестирования держится на списках слов, картинках и связном тексте."
+    },
+    "quote": {
+     "block": 348,
+     "text": "The testing effect generalizes across a wide range of materials, including word lists, pictorial information, and prose material."
+    }
+   },
+   {
+    "id": "r.lab",
+    "method": "m.lab",
+    "claim": "k.lab",
+    "text": {
+     "en": "Learners remember much more when the gap between the two sessions is not less than about 5 percent of the time the material must be retained.",
+     "ru": "Учащиеся помнят гораздо больше, когда перерыв между двумя занятиями не меньше примерно 5 процентов срока, на который материал нужно запомнить."
+    },
+    "quote": {
+     "block": 182,
+     "text": "when the interval between these two occasions is not less than about 5 percent of the interval during which the information has to be retained"
+    }
+   },
+   {
+    "id": "r.course",
+    "method": "m.web",
+    "claim": "k.course",
+    "text": {
+     "en": "The benefit of short-answer quizzes carried over to the cumulative final test.",
+     "ru": "Польза опросов с кратким ответом перешла и на итоговый экзамен по всему курсу."
+    },
+    "quote": {
+     "block": 357,
+     "text": "In addition, the benefit of completing short-answer questions on the weekly quizzes extended to performance on the final test."
+    }
+   },
+   {
+    "id": "r.cueonly",
+    "method": "m.meta",
+    "claim": "k.cueonly",
+    "text": {
+     "en": "At all ages, people judged accurately what they knew and did not know.",
+     "ru": "В любом возрасте люди точно определяли, что знают и чего не знают."
+    },
+    "quote": {
+     "block": 380,
+     "text": "People, then, at all age levels, can determine accurately what they know and what they don’t know when they make the judgments in this way."
+    }
+   },
+   {
+    "id": "r.history",
+    "method": "m.history",
+    "claim": "k.history",
+    "text": {
+     "en": "Compared with the 1-week group, the 16-week group scored almost 100 percent higher on the final test.",
+     "ru": "По сравнению с группой 1 недели группа 16 недель показала на итоговом тесте результат почти на 100 процентов выше."
+    },
+    "quote": {
+     "block": 188,
+     "text": "On a final test given 9 months after the review session, the 16-week delay group showed significantly greater performance (almost 100 percent increase) as compared to the 1-week delayed group."
+    }
+   }
+  ],
+  "limits": [
+   {
+    "id": "l.structured",
+    "of": "k.space",
+    "effect": "weakens",
+    "text": {
+     "en": "Few studies cover complex, structured knowledge (most test isolated facts and word definitions), though no evidence suggests the benefit is confined to isolated facts.",
+     "ru": "Сложное связное знание изучено мало (в основном проверяли отдельные факты и определения слов), хотя нет данных, что польза ограничена отдельными фактами."
+    },
+    "quote": {
+     "block": 189,
+     "text": "One limitation of the literature is that few studies have examined acquisition of complex bodies of structured information.15 For measurement reasons, researchers have mostly focused on acquisition of isolated bits of information (e.g., facts or definitions of vocabulary words). The acquisition of facts and definitions of terms is certainly an essential component of mastering any complex content domain, and may have broad cultural utility,16 but the panel recognizes that acquiring facts and key definitions is merely one goal of schooling.17 There does not appear to be any evidence to suggest that spacing benefits are confined to isolated elements of course content."
+    }
+   },
+   {
+    "id": "l.feedback",
+    "of": "k.potent",
+    "effect": "bounds",
+    "text": {
+     "en": "Without corrective feedback, errors made on one test remain and reappear on later tests.",
+     "ru": "Без исправляющей обратной связи ошибки одного теста остаются и повторяются в следующих."
+    },
+    "quote": {
+     "block": 360,
+     "text": "Not surprisingly, in the absence of corrective feedback, any errors produced on one test will remain present, and will reappear on subsequent tests."
+    }
+   },
+   {
+    "id": "l.labonly",
+    "of": "k.delay",
+    "effect": "weakens",
+    "text": {
+     "en": "The evidence is mostly laboratory research with academic content, not classroom experiments.",
+     "ru": "Доказательства в основном лабораторные, на учебном материале, а не эксперименты в классах."
+    },
+    "quote": {
+     "block": 373,
+     "text": "the body of evidence supporting this recommendation is primarily experimental research completed in the laboratory using academic content rather than in classroom experiments"
+    }
+   }
+  ],
+  "relations": [
+   {
+    "id": "e.space",
+    "from": "k.space",
+    "to": "k.mitigate",
+    "type": "supports",
+    "inference": false,
+    "quote": {
+     "block": 177,
+     "text": "Research has shown that delayed re-exposure to course material often markedly increases the amount of information that students remember."
+    }
+   },
+   {
+    "id": "e.quiz",
+    "from": "k.quiz",
+    "to": "k.mitigate",
+    "type": "supports",
+    "inference": false,
+    "quote": {
+     "block": 358,
+     "text": "Moreover, several recent studies have shown that testing not only enhances learning—it also reduces the rate at which information is forgotten."
+    }
+   },
+   {
+    "id": "e.delay",
+    "from": "k.delay",
+    "to": "k.mitigate",
+    "type": "qualifies",
+    "inference": false,
+    "quote": {
+     "block": 166,
+     "text": "Only after some time away from the material will they be able to determine if the key concepts are well learned or require further study."
+    }
+   },
+   {
+    "id": "e.cueonly",
+    "from": "k.cueonly",
+    "to": "k.delay",
+    "type": "supports",
+    "inference": false,
+    "quote": {
+     "block": 377,
+     "text": "A key technique for breaking the illusion of knowing and being able to more accurately assess whether or not one knows the information is known in psychological literature as the cue-only delayed judgment of learning procedure."
+    }
+   },
+   {
+    "id": "e.illusion",
+    "from": "k.illusion",
+    "to": "k.delay",
+    "type": "supports",
+    "inference": false,
+    "quote": {
+     "block": 369,
+     "text": "Teachers can help students break the “illusion of knowing” that often impedes accurate assessment of knowledge in two ways."
+    }
+   },
+   {
+    "id": "e.potent",
+    "from": "k.potent",
+    "to": "k.quiz",
+    "type": "supports",
+    "inference": false,
+    "quote": {
+     "block": 344,
+     "text": "quizzes or tests that require students to actively recall specific information (e.g., questions that use fill-in-the-blank or short-answer formats, as opposed to multiple-choice items) directly promote learning and help students remember information longer."
+    }
+   },
+   {
+    "id": "e.lab",
+    "from": "k.lab",
+    "to": "k.space",
+    "type": "supports",
+    "inference": false,
+    "quote": {
+     "block": 179,
+     "text": "the hundreds of laboratory experiments which have been completed examining the effects of massed versus distributed practice on memory."
+    }
+   },
+   {
+    "id": "e.course",
+    "from": "k.course",
+    "to": "k.potent",
+    "type": "supports",
+    "inference": false,
+    "quote": {
+     "block": 352,
+     "text": "For example, a recent study examined the effect of quizzing on the performance of college students enrolled in a web-based Brain and Behavior course."
+    }
+   },
+   {
+    "id": "e.history",
+    "from": "k.history",
+    "to": "k.lab",
+    "type": "supports",
+    "inference": false,
+    "quote": {
+     "block": 188,
+     "text": "Although the research literature primarily involves well-controlled laboratory studies, there are a number of classroom-based studies that have shown similar results."
+    }
+   }
+  ]
+ }
+}
