@@ -10,12 +10,13 @@ import { createFreeCam } from '../cinema/freecam.js';
 import { fit } from '../cinema/camera.js';
 import { glyphPoints } from '../cinema/glyphs.js';
 import { smooth } from '../core/cinema/ease.js';
+import { STATIONS } from '../cinema/catalog.js';
 import { createSets } from './sets.js';
 import { readLesson, start, next, back, go, answer, reveal, stateOf } from './lesson.js';
 
 const N = 12000;
 const page = document.documentElement;
-const TYPE_WORD = { concept: 'concept', mechanism: 'mechanism', outcome: 'outcome', principle: 'principle' };
+const TYPE_WORD = { concept: 'concept', mechanism: 'mechanism', outcome: 'outcome', principle: 'principle', condition: 'condition', transfer: 'practice' };
 
 function el(tag, cls, attrs = {}) {
   const e = document.createElement(tag); if (cls) e.className = cls;
@@ -59,7 +60,9 @@ async function boot() {
   const tools = el('div', 'l3-tools');
   const mapBtn = el('button', 'l3-btn', { type: 'button', 'aria-expanded': 'false', title: 'The whole reasoning (M)', text: 'Map' });
   const freeBtn = el('button', 'l3-btn', { type: 'button', 'aria-pressed': 'false', title: 'Turn around the set (F)', text: 'Free view' });
-  const filmLink = el('a', 'l3-btn l3-btn--link', { href: './cinema.html', text: 'Films' });
+  // The film of this lesson's station (the palace's catalog ties each station to its lesson); the palace if none.
+  const station = STATIONS.find((st) => new URL(st.lesson.href, location.href).searchParams.get('unit') === unit && course === 'geb');
+  const filmLink = el('a', 'l3-btn l3-btn--link', { href: station ? `./cinema.html#${station.episode}` : './cinema.html', title: station ? `Watch ${station.title}` : 'The memory palace', text: station ? 'Watch the film' : 'Films' });
   const home = el('a', 'l3-btn l3-btn--link', { href: './home.html', text: 'Lessons' });
   tools.append(mapBtn, freeBtn, filmLink, home); top.append(titleEl, qbar, tools);
 
@@ -163,7 +166,7 @@ async function boot() {
         const st = stateOf(walk, read, s.index);
         const b = el('button', `l3-step l3-step--${st}`, { type: 'button', 'aria-current': String(st === 'here'), title: s.gist });
         b.append(el('span', 'l3-step__n', { text: String(s.index + 1) }), el('span', 'l3-step__t', { text: s.title }), el('span', 'l3-step__g', { text: st === 'ahead' ? '' : s.gist }),
-          el('span', 'l3-step__s', { text: st === 'done' ? '✓' : st === 'open' ? 'answer' : st === 'here' ? 'here' : '' }), el('span', `l3-step__type l3-type--${s.type}`, { text: s.act ? `${TYPE_WORD[s.type]} · try it` : TYPE_WORD[s.type] }));
+          el('span', 'l3-step__s', { text: st === 'done' ? '✓' : st === 'open' ? 'answer' : st === 'here' ? 'here' : '' }), el('span', `l3-step__type l3-type--${s.type}`, { text: s.act ? `${TYPE_WORD[s.type] ?? s.type ?? 'step'} · try it` : TYPE_WORD[s.type] ?? s.type ?? 'step' }));
         b.disabled = st === 'ahead';
         b.addEventListener('click', () => move(go(walk, read, s.index)));
         const li = el('li'); li.append(b); ol.append(li);
@@ -177,18 +180,18 @@ async function boot() {
   let thumbStage = null; const thumbs = new Map();
   function thumbOf(s) {
     const plate = plates.get(s.plate); if (!plate) return null;
-    const hide = hideOf(s); const key = `${s.id}|${sets.keyOf(plate, s.at, hide)}`;
+    const hide = hideOf(s); const key = `${s.id}|${sets.keyOf(plate, s.at, hide, s.marks)}`;
     if (thumbs.has(key)) return thumbs.get(key);
     if (!thumbStage) {
       const host = el('div', 'l3-thumbhost'); host.style.width = '360px'; host.style.height = '210px'; document.body.append(host);
       thumbStage = createStage(host, THREE, { n: N }); thumbStage.resize();
     }
     const ask = rawNode.get(s.id)?.act?.ask ?? null;
-    const cam = sets.focusOf(plate, s.at, hide, ask);
-    const f = sets.frame(plate, s.at, 30, { hide, lang: 'en', camera: cam });
+    const cam = sets.focusOf(plate, s.at, hide, ask, s.marks);
+    const f = sets.frame(plate, s.at, 30, { hide, lang: 'en', camera: cam, marks: s.marks });
     thumbStage.draw({ ...f, camera: fit(cam, 360 / 210) });
     const url = thumbStage.canvas.toDataURL('image/png');
-    const out = { url, cue: sets.cueOf(plate, s.at, hide, ask) }; thumbs.set(key, out); return out;
+    const out = { url, cue: sets.cueOf(plate, s.at, hide, ask, s.marks) }; thumbs.set(key, out); return out;
   }
 
   // ---- the map: every step as a card, what each needs drawn as a thread ------------------------------------------
@@ -253,11 +256,14 @@ async function boot() {
   function hideOf(s) {
     const ask = rawNode.get(s.id)?.act?.ask ?? null;
     if (!(s.act && !walk.solved[s.id] && ask)) return null;
-    return ask.what === 'outline' ? { ...ask, order: orderState.get(s.id) ?? s.act.items.map((i) => i.id), labels: Object.fromEntries(s.act.items.map((i) => [i.id, i.label])) } : ask;
+    return s.act.type === 'order' ? { ...ask, order: orderState.get(s.id) ?? s.act.items.map((i) => i.id), labels: Object.fromEntries(s.act.items.map((i) => [i.id, i.label])) } : ask;
   }
   function frameNow(now) {
     const s = read.steps[walk.at]; const plate = plates.get(s.plate) ?? { id: 'none', kind: 'none' };
-    return sets.frame(plate, s.at, now - enteredAt, { from, fromKey, hide: hideOf(s), lang: 'en' });
+    // On a phone the stage is too small for a whole plate: it frames what the step adds, as the map's pictures do.
+    const narrow = stageHost.clientWidth < 600; const hide = hideOf(s);
+    const camera = narrow ? sets.focusOf(plate, s.at, hide, rawNode.get(s.id)?.act?.ask ?? null, s.marks) : null;
+    return sets.frame(plate, s.at, now - enteredAt, { from, fromKey, hide, lang: 'en', marks: s.marks, camera });
   }
 
   document.addEventListener('keydown', (e) => {

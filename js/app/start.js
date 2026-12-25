@@ -63,7 +63,8 @@ async function geb(list) {
   const titles = await Promise.all(units.map((u) => titleOf(`./examples/corpus/geb/compiled/lessons/${u}.lesson.json`)));
   units.forEach((u, i) => {
     if (!titles[i]) return;
-    list.append(item({ href: `./course-lesson.html?course=geb&unit=${u}`, name: titles[i], meta: `Lesson ${i + 1} · Gödel, Escher, Bach` }));
+    // Each lesson opens in the cinematic lesson room (js/lesson3), on the same stage as the films.
+    list.append(item({ href: `./lesson.html?course=geb&unit=${u}`, name: titles[i], meta: `Lesson ${i + 1} · Gödel, Escher, Bach` }));
   });
 }
 

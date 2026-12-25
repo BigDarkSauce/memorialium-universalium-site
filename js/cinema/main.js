@@ -15,6 +15,8 @@ import { stationById } from './catalog.js';
 import { castOf } from './casts.js';
 import { fit, bezier3 } from './camera.js';
 import { createFreeCam } from './freecam.js';
+import { createNotes } from './notes.js';
+import { locate } from '../core/cinema/timeline.js';
 import { smooth } from '../core/cinema/ease.js';
 
 const N = 12000;
@@ -74,10 +76,15 @@ async function boot() {
   const aboutBtn = el('button', 'cine-btn cine-btn--ghost', { type: 'button', 'aria-expanded': 'false', text: 'About' });
   const freeBtn = el('button', 'cine-btn cine-btn--ghost cine-free', { type: 'button', 'aria-pressed': 'false', title: 'Turn around the scene and move in or out (F)', text: 'Free view' });
   const freeHint = el('p', 'cine-free-hint', { hidden: '', text: 'Drag to turn · Shift-drag to slide · wheel or pinch to move in and out · F or Film view to return' });
-  topTools.append(freeBtn, indexBtn, aboutBtn); top.append(back, backDeep, heading, topTools);
+  const notesBtn = el('button', 'cine-btn cine-btn--ghost', { type: 'button', 'aria-pressed': 'false', title: 'The questions this scene answers, with their answers (N)', text: 'Notes' });
+  topTools.append(freeBtn, notesBtn, indexBtn, aboutBtn); top.append(back, backDeep, heading, topTools);
   const about = el('section', 'cine-panel cine-about', { hidden: '', 'aria-labelledby': 'cine-about-h' });
   const playerHost = el('div', 'cine-players');
   filmEl.append(top, playerHost, about, freeHint);
+  // Study notes: the deep study's questions this scene answers, beside the film (js/cinema/notes.js).
+  const notes = createNotes(filmEl);
+  const syncNotes = () => { notesBtn.setAttribute('aria-pressed', String(notes.isOpen())); if (!notes.isOpen() || !film) return; const { scene } = locate(film.episode.ep, film.player.state().t); notes.show(film.id, scene.id, scene.title); };
+  const toggleNotes = () => { notes.toggle(); syncNotes(); };
   ui.append(filmEl);
 
   function renderAbout(f) {
@@ -225,6 +232,7 @@ async function boot() {
   }
   const toggleFree = () => { if (mode !== 'episode' || !current) return; free.toggle(fit(current.camera, aspect()), seconds()); };
   freeBtn.addEventListener('click', toggleFree);
+  notesBtn.addEventListener('click', toggleNotes);
   back.addEventListener('click', backToBoard);
   indexBtn.addEventListener('click', () => { film?.player.pause(); palace.openIndex(); });
 
@@ -233,6 +241,7 @@ async function boot() {
     if (e.key === 'Escape') { if (palace.indexOpen()) palace.closePanels(); else if (!about.hidden) toggleAbout(false); else if (mode === 'board') palace.select(null); return; }
     if ((e.key === 'b' || e.key === 'B') && mode === 'episode') { e.preventDefault(); backToBoard(); }
     if ((e.key === 'f' || e.key === 'F') && mode === 'episode') { e.preventDefault(); toggleFree(); }
+    if ((e.key === 'n' || e.key === 'N') && mode === 'episode') { e.preventDefault(); toggleNotes(); }
     if (e.key === 'i' || e.key === 'I') { e.preventDefault(); if (palace.indexOpen()) palace.closePanels(); else { if (mode === 'episode') film.player.pause(); palace.openIndex(); } }
   });
 
@@ -259,6 +268,7 @@ async function boot() {
       if (now - lastBoardDraw > 1 / 30 || dirty || palace.busy()) { draw(palace.frame(now, aspect())); palace.place(stage.project); lastBoardDraw = now; dirty = false; }
     } else if (mode === 'episode' && film) {
       const moved = film.player.tick(dt);
+      if (notes.isOpen()) syncNotes();
       const c = film.player.state();
       if (c.held && hold) { draw(holdFrameNow()); }
       else if (moved || dirty || bridge || free.gliding) {
@@ -300,7 +310,7 @@ async function boot() {
   };
 
   // ---- start where the address says ----------------------------------------------------------------------------
-  const m = /^#(ep\d\d(?:d\d)?)(?:@(\d+(?:\.\d+)?))?$/.exec(location.hash);
+  const m = /^#(ep\d\d(?:d\d+)?)(?:@(\d+(?:\.\d+)?))?$/.exec(location.hash);
   const b = /^#(part[12])$/.exec(location.hash);
   if (b) palace.setBoard(b[1]);
   if (m && EPISODES[m[1].slice(0, 4)]) {

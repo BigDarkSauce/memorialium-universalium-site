@@ -11,6 +11,7 @@
  *   gistOf(text) -> the first sentence, cut to about 90 characters
  */
 import { actData, checkC1Act, answerOf } from '../arche/c1-plates/acts.js';
+import { plateOf, kindOf } from '../arche/c1-plates/model.js';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -18,6 +19,13 @@ export function gistOf(text) {
   const t = String(text ?? '').replace(/\s+/g, ' ').trim();
   const first = (/^.*?[.!?](\s|$)/.exec(t)?.[0] ?? t).trim();
   return first.length <= 92 ? first : `${first.slice(0, 88).replace(/\s+\S*$/, '')}…`;
+}
+
+// A node that names no step shows its plate whole, as the C1 room does (js/arche/c1-plates/state.js).
+function stepOf(lesson, n) {
+  if (Number.isInteger(n.shows?.step)) return n.shows.step;
+  const plate = n.shows?.plate ? plateOf(lesson.model, n.shows.plate) : null; const kind = plate ? kindOf(plate) : null;
+  return kind ? kind.steps(plate) : 0;
 }
 
 export function readLesson(lesson, lang = 'en') {
@@ -32,7 +40,7 @@ export function readLesson(lesson, lang = 'en') {
       const step = Object.freeze({
         id: n.id, index: steps.length, question: q.id, qIndex, kind: n.kind, type: n.type,
         title: say(`${n.id}.title`), body, gist: gistOf(body), ask: say(`${n.id}.ask`),
-        plate: n.shows?.plate ?? null, at: n.shows?.step ?? 0, claim: n.claim ?? null,
+        plate: n.shows?.plate ?? null, at: stepOf(lesson, n), marks: Object.freeze([...list(n.shows?.marks)]), claim: n.claim ?? null,
         act: n.act ? actData(lesson, n.id, lang) : null, needs: Object.freeze([...list(n.needs)]),
       });
       steps.push(step);

@@ -32,7 +32,7 @@ export const BOARDS = Object.freeze([
   Object.freeze({ id: 'part2', title: 'Part II · The eternal braid', short: 'Part II', tone: 'light' }),
 ]);
 
-const lesson = (u, title) => Object.freeze({ href: `./course-lesson.html?course=geb&unit=${u}`, title });
+const lesson = (u, title) => Object.freeze({ href: `./lesson.html?course=geb&unit=${u}`, title });
 const S = (id, board, title, blurb, u, lessonTitle, concepts) => Object.freeze({ id, board, title, blurb, lesson: lesson(u, lessonTitle), concepts: Object.freeze(concepts), episode: EPISODE_OF[id] });
 
 export const STATIONS = Object.freeze([
