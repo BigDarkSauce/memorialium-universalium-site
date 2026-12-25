@@ -53,6 +53,7 @@ export const FREE = Object.freeze([
   G('Nested and repeating things', 'nesting dolls, onion, shell spiral, nautilus, fern frond, snowflake, coastline, cauliflower, tree of rivers, delta, echo chamber, mirror tunnel'),
   G('Earth in motion', 'volcano, lava, geyser, quicksand, sand dune, landslide, earthquake, fault line, stalactite, cave, canyon, tide pool, waterfall, iceberg, meteor, comet, orbit, planet, moon'),
   G('Workshop and home', 'printing press, quipu, movable type, rubber stamp, carbon paper, wax seal, jigsaw puzzle, puzzle piece, card deck, hourglass, candle clock, sundial, water clock, spinning top, yo-yo, dominoes, marbles, chess pieces, origami, paper chain, bellows, kettle, thermometer, barometer, weathervane, lighthouse, tollgate, turnstile, conveyor belt, assembly line, water wheel, windmill, mill wheel, millstone, telescope, microscope, film strip, record groove, gramophone, organ pipe, harpsichord, violin string, drum skin'),
+  G('Instruments, keepsakes and paths', 'violin, phonograph, record player, gramophone record, goblet, wine glass, music box, organ pipe, harpsichord, abacus, slide rule, typewriter, telephone, television, cairn, staircase, stair, ladder, milestone, signpost, knotted cord, oyster, pearl, die, dice, bell jar, lantern, mirror'),
   G('Living crowds', 'ant colony, beehive, flock of starlings, school of fish, termite mound, coral reef, slime mould, ant trail'),
 ]);
 

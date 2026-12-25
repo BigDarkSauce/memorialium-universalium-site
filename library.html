@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    The Memorialium (docs/rebuild/library/00-DESIGN.md): Camillo's theatre of memory turned to face the visitor, at night.
+    Seven tiers of niches in a half circle, a dome of brass round an oculus of yellow glass, Ole Worm's table on the stage;
+    each memento is a bell jar with its emblem inside. The policy is s3.html's: nothing inline runs, no eval, no style
+    attributes (styles are set from script through element.style).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>The Memorialium · Memorialium Universalium</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/library.css">
+</head>
+<body class="lib">
+  <main class="lib-main">
+    <div class="lib-stage" data-stage></div>
+    <div class="lib-veil" aria-hidden="true"></div>
+    <div class="lib-ui" data-ui></div>
+  </main>
+  <noscript><p class="lib-noscript">The Memorialium needs JavaScript and WebGL.</p></noscript>
+  <script type="module" src="./js/library/main.js"></script>
+</body>
+</html>

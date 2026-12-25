@@ -320,6 +320,9 @@ async function boot() {
     const t = m[2] ? Number(m[2]) : 0;
     f.player.seek(t); if (!m[2]) f.player.play(1);
   }
+  // Deep links from the library: #index opens the concept index; ?notes opens a film with its study notes beside it.
+  if (location.hash === '#index') palace.openIndex();
+  if (mode === 'episode' && new URLSearchParams(location.search).has('notes')) { notes.toggle(true); syncNotes(); }
   stage.resize();
   requestAnimationFrame(loop);
   page.dataset.ready = 'true';

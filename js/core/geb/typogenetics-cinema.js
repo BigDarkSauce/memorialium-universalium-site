@@ -13,6 +13,8 @@
  *   fold(enzyme) -> { turns, letter } · run(enzyme, strand) -> { strands, trace: [{ row, at, rows }] }
  *   offspring(strand) -> the strands its enzymes make (or the strand itself when none binds)
  *   PURINES 'AG' · PYRIMIDINES 'CT'
+ * The game's own table as published openly (Wikipedia, "Typogenetics", CC BY-SA 4.0) is BOOK_CODE; translate and fold take
+ * a code as their second argument (default: ours), and run takes { at } to bind at a chosen unit instead of the first.
  */
 export const PAIR = Object.freeze({ A: 'T', T: 'A', C: 'G', G: 'C' });
 export const PURINES = 'AG'; export const PYRIMIDINES = 'CT';
@@ -23,34 +25,41 @@ export const CODE = Object.freeze({
   AC: ['cop', 's'], AG: ['mvr', 's'], AT: ['mvl', 'l'], CA: ['cut', 'r'], CC: ['del', 's'], CG: ['swi', 'r'], CT: ['off', 'l'],
   GA: ['ina', 's'], GC: ['inc', 'r'], GG: ['ing', 'r'], GT: ['int', 'l'], TA: ['rpy', 'r'], TC: ['rpu', 'l'], TG: ['lpy', 'l'], TT: ['lpu', 's'],
 });
-const KINK = Object.freeze(Object.fromEntries(Object.values(CODE).map(([c, k]) => [c, k])));
+/** The game's table, as reproduced openly (Wikipedia, "Typogenetics", CC BY-SA 4.0): command and kink for each duplet. */
+export const BOOK_CODE = Object.freeze({
+  AC: ['cut', 's'], AG: ['del', 's'], AT: ['swi', 'r'], CA: ['mvr', 's'], CC: ['mvl', 's'], CG: ['cop', 'r'], CT: ['off', 'l'],
+  GA: ['ina', 's'], GC: ['inc', 'r'], GG: ['ing', 'r'], GT: ['int', 'l'], TA: ['rpy', 'r'], TC: ['rpu', 'l'], TG: ['lpy', 'l'], TT: ['lpu', 'l'],
+});
+const kinksOf = (code) => Object.freeze(Object.fromEntries(Object.values(code).map(([c, k]) => [c, k])));
+const KINK = kinksOf(CODE); const BOOK_KINK = kinksOf(BOOK_CODE);
 /** Which letter an enzyme binds to: the last segment's direction relative to the first (quarter turns to the left). */
 export const BIND = Object.freeze({ 0: 'A', 1: 'C', 2: 'T', 3: 'G' });
 
-export function translate(strand) {
+export function translate(strand, code = CODE) {
   const genes = []; let cur = [];
   for (let i = 0; i + 1 < strand.length; i += 2) {
     const d = strand.slice(i, i + 2);
     if (d === 'AA') { if (cur.length) genes.push(cur); cur = []; continue; }
-    cur.push(CODE[d][0]);
+    cur.push(code[d][0]);
   }
   if (cur.length) genes.push(cur);
   return genes;
 }
 
-export function fold(enzyme) {
+export function fold(enzyme, code = CODE) {
+  const kinks = code === CODE ? KINK : code === BOOK_CODE ? BOOK_KINK : kinksOf(code);
   const step = [[1, 0], [0, 1], [-1, 0], [0, -1]]; let dir = 0; const path = [[0, 0]];
   for (let i = 1; i < enzyme.length; i += 1) {
     const [x, y] = path.at(-1); const [dx, dy] = step[((dir % 4) + 4) % 4]; path.push([x + dx, y + dy]);
-    if (i < enzyme.length - 1) { const k = KINK[enzyme[i]]; dir += k === 'l' ? 1 : k === 'r' ? -1 : 0; }
+    if (i < enzyme.length - 1) { const k = kinks[enzyme[i]]; dir += k === 'l' ? 1 : k === 'r' ? -1 : 0; }
   }
   const rel = ((dir % 4) + 4) % 4;
   return { turns: dir, letter: BIND[rel], path };
 }
 
 /** Run an enzyme on a strand; returns the strands left when the two parted, and the trace of every step. */
-export function run(enzyme, strand) {
-  const letter = fold(enzyme).letter; const start = strand.indexOf(letter);
+export function run(enzyme, strand, { at = null } = {}) {
+  const letter = fold(enzyme).letter; const start = at ?? strand.indexOf(letter);
   if (start < 0) return { bound: false, strands: [strand], trace: [] };
   const R = [[...strand], Array(strand.length).fill(null)]; let r = 0; let p = start; let copy = false; const cuts = new Set(); let done = false;
   const trace = [];

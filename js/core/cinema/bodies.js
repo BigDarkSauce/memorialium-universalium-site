@@ -16,7 +16,7 @@ export const KINDS = Object.freeze({
   bar: Object.freeze({ materials: [...METAL, 'stone', 'root', 'wax', 'glass', 'chalk'], params: ['a', 'b', 'thick'], says: 'a straight beam, post or rod from a to b' }),
   bowl: Object.freeze({ materials: METAL, params: ['radius', 'depth'], says: 'a shallow pan' }),
   spheres: Object.freeze({ materials: ['glass', 'mercury', 'ice', 'water', 'stone', 'gold', 'brass'], params: ['points', 'radius'], says: 'beads, drops or pebbles' }),
-  slab: Object.freeze({ materials: ['stone', 'wax', 'ice', 'gold', 'glass', 'chalk'], params: ['size'], says: 'a tablet or block' }),
+  slab: Object.freeze({ materials: ['stone', 'wax', 'ice', 'gold', 'glass', 'chalk', 'brass', 'iron'], params: ['size'], says: 'a tablet or block' }),
   disc: Object.freeze({ materials: ['wax', ...METAL, 'stone'], params: ['radius', 'thick'], says: 'a seal or coin facing the viewer' }),
   water: Object.freeze({ materials: ['water', 'mercury', 'honey', 'ink'], params: ['radius', 'ripples'], says: 'a liquid surface with waves, ripples and reflections' }),
   tubes: Object.freeze({ materials: ['root', 'thread', 'iron', 'brass', 'chalk', 'leaf'], params: ['paths', 'thick'], says: 'roots, cords or wires along paths' }),

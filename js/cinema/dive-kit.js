@@ -1,0 +1,188 @@
+/**
+ * The shared kit for deep dives (docs/rebuild/geb-study/02-DIVE-BRIEF.md; first written for episodes 12 and 16): a scene is described once,
+ * as a list of pieces at a moment, and the kit derives both its grains (the formations its shots gather into) and its
+ * solid bodies (the same pieces, solidifying after each shot settles and dissolving before the next one moves them), so a
+ * body always stands where its grains stood. Pure given a glyph sampler; formations are built once, cached by key.
+ *
+ *   makeDive({ play, sets, credit, glyph?, n? }) -> film (js/cinema/film.js)
+ *   play: PLAY data; a scene's shots are { at, dur, lift?, stagger? }; the kit names their keys `${scene}#${k}`.
+ *   sets[sceneId] = { layout(local) -> [piece], labels?(local, end) -> [label] }
+ *   piece: a body spec (js/core/cinema/bodies.js) plus
+ *     g      grains for it (default by kind) · k brightness · from/to: the shots it lives in (index, to exclusive)
+ *     alpha  0..1 multiplier on its solidity at this moment · grains: false (a body with no grains of its own)
+ *     body: false (grains only; a granular material, or a cloud of points: kind 'cloud', points(j, count) -> [x,y,z])
+ *   indexOf(play) -> INDEX (concept beats at film times)
+ */
+import { build, span } from '../core/cinema/timeline.js';
+import { solidity } from '../core/cinema/bodies.js';
+import { markBody, MATERIALS } from '../core/cinema/materials.js';
+import { hex } from '../core/cinema/compose.js';
+import { grain } from './episodes/ep01-forms.js';
+import { put, letterSampler, floorForm, copyForm } from './episodes/ep15-forms.js';
+import { glyphPoints } from './glyphs.js';
+import { makeFilm } from './film.js';
+
+export const FLOOR = -1.9;
+const TONES = new Map();
+const toneOf = (m) => { if (!TONES.has(m)) TONES.set(m, hex(MATERIALS[m].color)); return TONES.get(m); };
+const DEFAULT_G = { slab: 260, bar: 90, spheres: 50, disc: 160, lens: 180, gear: 260, tubes: 160, band: 360, grid: 260, text: 70, water: 420, bowl: 200, cloud: 400 };
+const KIT_KEYS = new Set(['g', 'k', 'from', 'to', 'alpha', 'grains', 'body', 'tone', 'delay']);
+
+/** Euler XYZ as three.js applies it: v' = Rx Ry Rz v. */
+export function rotate(v, rot) {
+  if (!rot) return v;
+  let [x, y, z] = v; const [a, b, c] = rot;
+  [x, y] = [x * Math.cos(c) - y * Math.sin(c), x * Math.sin(c) + y * Math.cos(c)];
+  [x, z] = [x * Math.cos(b) + z * Math.sin(b), -x * Math.sin(b) + z * Math.cos(b)];
+  [y, z] = [y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)];
+  return [x, y, z];
+}
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const lerp = (a, b, u) => a.map((x, d) => x + (b[d] - x) * u);
+/** Width of a string as a text body draws it (an em of 0.6 height for mono, 0.5 for serif). */
+export const textWidth = (s, height, font = 'mono') => s.length * height * (font === 'serif' ? 0.5 : 0.6);
+
+function polyAt(pts, s) { // s in 0..1 by arc length
+  const len = [0]; for (let i = 1; i < pts.length; i += 1) len.push(len[i - 1] + Math.hypot(...pts[i].map((x, d) => x - pts[i - 1][d])));
+  const want = s * len.at(-1); let i = 1; while (i < len.length - 1 && len[i] < want) i += 1;
+  const u = (want - len[i - 1]) / Math.max(1e-9, len[i] - len[i - 1]); return lerp(pts[i - 1], pts[i], Math.min(1, Math.max(0, u)));
+}
+
+/** Point j of count on a piece's shape (where its grain gathers). */
+function sample(p, j, count, at, letter) {
+  const r1 = grain(at + j, 301); const r2 = grain(at + j, 302); const r3 = grain(at + j, 303); const r4 = grain(at + j, 304);
+  const pos = p.pos ?? [0, 0, 0];
+  switch (p.kind) {
+    case 'slab': {
+      const [w, h, d] = p.size; const areas = [w * d, w * d, w * h, w * h, h * d, h * d]; const tot = areas.reduce((a, b) => a + b, 0);
+      let f = r1 * tot; let face = 0; while (f > areas[face] && face < 5) { f -= areas[face]; face += 1; }
+      const u = r2 - 0.5; const v = r3 - 0.5; const s = [[u * w, h / 2, v * d], [u * w, -h / 2, v * d], [u * w, v * h, d / 2], [u * w, v * h, -d / 2], [w / 2, u * h, v * d], [-w / 2, u * h, v * d]][face];
+      return add(pos, rotate(s, p.rot));
+    }
+    case 'bar': {
+      const a = p.a; const b = p.b; const t = p.thick ?? 0.05; const c = lerp(a, b, r1); const ang = r2 * Math.PI * 2;
+      const dir = b.map((x, d) => x - a[d]); const L = Math.hypot(...dir) || 1; const n = dir.map((x) => x / L);
+      const ref = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+      const e1 = [n[1] * ref[2] - n[2] * ref[1], n[2] * ref[0] - n[0] * ref[2], n[0] * ref[1] - n[1] * ref[0]]; const m1 = Math.hypot(...e1); const u1 = e1.map((x) => x / m1);
+      const u2 = [n[1] * u1[2] - n[2] * u1[1], n[2] * u1[0] - n[0] * u1[2], n[0] * u1[1] - n[1] * u1[0]];
+      return c.map((x, d) => x + t * (Math.cos(ang) * u1[d] + Math.sin(ang) * u2[d]));
+    }
+    case 'spheres': {
+      const c = p.points[j % p.points.length]; const z = r1 * 2 - 1; const a = r2 * Math.PI * 2; const q = Math.sqrt(1 - z * z); const r = p.radius * (0.92 + 0.08 * r3);
+      return [c[0] + r * q * Math.cos(a), c[1] + r * z, c[2] + r * q * Math.sin(a)];
+    }
+    case 'disc': {
+      const r = p.radius; const t = p.thick ?? 0.25; const a = r2 * Math.PI * 2;
+      const s = r1 < 0.7 ? [r * Math.sqrt(r3) * Math.cos(a), r * Math.sqrt(r3) * Math.sin(a), (r4 < 0.5 ? 0.5 : -0.5) * t] : [r * Math.cos(a), r * Math.sin(a), (r3 - 0.5) * t];
+      return add(pos, rotate(s, p.rot));
+    }
+    case 'lens': {
+      const z = r1 * 2 - 1; const a = r2 * Math.PI * 2; const q = Math.sqrt(1 - z * z); const k = (p.thick ?? p.radius * 0.3) / p.radius;
+      return add(pos, rotate([p.radius * q * Math.cos(a), p.radius * q * Math.sin(a), p.radius * k * z], p.rot));
+    }
+    case 'gear': {
+      const a = r1 * Math.PI * 2; const teeth = p.teeth ?? 8; const tooth = Math.min(0.3, p.radius * 0.2); const ph = ((a / (Math.PI * 2)) * teeth) % 1;
+      const rr = r3 < 0.75 ? p.radius - tooth * 0.4 + (ph > 0.2 && ph < 0.7 ? tooth : 0) : p.radius * (0.2 + 0.5 * r4);
+      const b = a + (p.angle ?? 0);
+      return add(pos, rotate([rr * Math.cos(b), rr * Math.sin(b), (r2 - 0.5) * (p.thick ?? 0.28)], p.rot));
+    }
+    case 'tubes': {
+      const path = p.paths[j % p.paths.length]; const c = polyAt(path, r1); const t = p.thick ?? 0.04;
+      return [c[0] + (r2 - 0.5) * t * 2, c[1] + (r3 - 0.5) * t * 2, c[2] + (r4 - 0.5) * t * 2];
+    }
+    case 'band': {
+      const c = polyAt(p.path, r1); const c2 = polyAt(p.path, Math.min(1, r1 + 0.01)); const tg = c2.map((x, d) => x - c[d]);
+      let side = [tg[1] * 0 - tg[2] * 1, tg[2] * 0 - tg[0] * 0, tg[0] * 1 - tg[1] * 0]; // tangent x up
+      const m = Math.hypot(...side) || 1; side = side.map((x) => x / m);
+      return c.map((x, d) => x + side[d] * (r2 - 0.5) * (p.width ?? 0.3));
+    }
+    case 'grid': {
+      const nx = p.xs.length; const ny = p.ys.length; const k = Math.floor(r1 * (nx + ny)); const t = r2;
+      // The renderer places a grid at its pos and turns it by its rot (js/cinema/bodies.js), so its grains do the same.
+      if (k < nx) return add(pos, rotate([p.xs[k], p.ys[0] + (p.ys.at(-1) - p.ys[0]) * t, p.z ?? 0], p.rot));
+      return add(pos, rotate([p.xs[0] + (p.xs.at(-1) - p.xs[0]) * t, p.ys[k - nx], p.z ?? 0], p.rot));
+    }
+    case 'water': {
+      const r = p.radius * Math.sqrt(r1); const a = r2 * Math.PI * 2; return [pos[0] + r * Math.cos(a), pos[1] + 0.02, pos[2] + r * Math.sin(a)];
+    }
+    case 'bowl': {
+      const u = Math.sqrt(r1); const a = r2 * Math.PI * 2; const rr = p.radius * Math.sin((u * Math.PI) / 2);
+      return add(pos, rotate([rr * Math.cos(a), -p.depth * Math.cos((u * Math.PI) / 2), rr * Math.sin(a)], p.rot));
+    }
+    case 'text': {
+      const chars = [...p.text]; const live = chars.map((ch, i) => (ch.trim() ? i : -1)).filter((i) => i >= 0);
+      if (!live.length) return pos;
+      const per = Math.max(1, Math.floor(count / live.length)); const ci = live[Math.min(live.length - 1, Math.floor(j / per))]; const jj = j % per;
+      const h = p.height ?? 0.6; const em = h * (p.font === 'serif' ? 0.5 : 0.6); const w = chars.length * em;
+      const x0 = p.align === 'left' ? 0 : p.align === 'right' ? -w : -w / 2;
+      const pts = letter(chars[ci], per, h * 0.72, 7 + ci);
+      const s = [x0 + (ci + 0.5) * em + pts[jj * 3], pts[jj * 3 + 1], pts[jj * 3 + 2] * 0.2];
+      return add(pos, rotate(s, p.rot));
+    }
+    case 'cloud': return p.points(j, count);
+    default: throw new RangeError(`the kit cannot sample a ${p.kind}`);
+  }
+}
+
+/** Formations for every shot of a dive. */
+function createKitForms({ glyph, n, play, sets }) {
+  const letter = letterSampler(glyph); const floor = floorForm(n, FLOOR); const cache = new Map(); const budget = n - 700;
+  const where = new Map();
+  for (const s of play.scenes) s.shots.forEach((sh, k) => where.set(`${s.id}#${k}`, { s, k }));
+  function make(key) {
+    const w = where.get(key); if (!w) throw new RangeError(`no formation "${key}"`);
+    const { s, k } = w; const next = s.shots[k + 1]?.at ?? s.dur;
+    const rest = Math.min(next - 0.05, s.shots[k].at + (s.shots[k].dur ?? 0) + 0.6);
+    const pieces = sets[s.id].layout(rest).filter((p) => (p.from ?? 0) <= k && k < (p.to ?? Infinity) && p.grains !== false);
+    const want = pieces.map((p) => p.g ?? DEFAULT_G[p.kind] * (p.kind === 'text' ? [...p.text].filter((c) => c.trim()).length : p.kind === 'spheres' ? Math.min(8, p.points.length) : 1));
+    const tot = want.reduce((a, b) => a + b, 0); const scale = tot > budget ? budget / tot : 1;
+    const f = copyForm(floor); let at = 0;
+    pieces.forEach((p, pi) => {
+      const count = Math.max(8, Math.floor(want[pi] * scale)); const tone = toneOf(p.tone ?? p.material); const kb = p.k ?? (p.kind === 'text' ? 1.3 : 0.9);
+      for (let j = 0; j < count; j += 1) put(f, at + j, sample(p, j, count, at, letter), tone, kb, p.material);
+      if (p.body !== false && p.channel) markBody(f, at, count, p.channel);
+      at += count;
+    });
+    return f;
+  }
+  return { get(key) { if (!cache.has(key)) cache.set(key, Object.freeze(make(key))); return cache.get(key); } };
+}
+
+export const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
+
+export function indexOf(play) {
+  const built = build(play);
+  return Object.freeze(built.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));
+}
+
+export function makeDive({ play, sets, credit, index = indexOf(play), glyph = glyphPoints, n = 12000 }) {
+  const P = { ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) };
+  const forms = createKitForms({ glyph, n, play: P, sets });
+  const byId = new Map(P.scenes.map((s) => [s.id, s]));
+  function bodiesAt(scene, local) {
+    const s = byId.get(scene.id); const out = [];
+    // A piece without an id gets one from its scene and place in the layout: the renderer keys bodies by id.
+    for (const [i, p] of sets[scene.id].layout(local).entries()) {
+      if (p.body === false || !p.channel) continue;
+      const from = p.from ?? 0; const to = p.to ?? Infinity; const sh = s.shots[from];
+      const appear = sh.at + (sh.dur ?? 0) + (p.delay ?? 0.3); const gone = to < s.shots.length ? s.shots[to].at + 0.3 : s.dur + 0.35;
+      const solid = solidity(local, appear, gone) * (p.alpha ?? 1);
+      if (!(solid > 0)) continue;
+      const b = { solid, id: `${scene.id}.${i}` };
+      for (const [key, v] of Object.entries(p)) if (!KIT_KEYS.has(key)) b[key] = v;
+      out.push(b);
+    }
+    return out;
+  }
+  function labelsAt(scene, local) {
+    const L = sets[scene.id].labels; if (!L) return [];
+    const end = (a) => fade(local, a, a + 0.8, scene.dur - 0.8, scene.dur);
+    return L(local, end).filter((l) => l && l.text).map((l) => ({ tone: 'light', size: 'sm', alpha: 1, ...l }));
+  }
+  return makeFilm({ play: P, forms, labelsAt, bodiesAt, credit, index });
+}
+
+/** Shared cast maker: one mapping per part. */
+export const part = (stands, anchor, material, scene, idea, thing, proof, breaks) => Object.freeze({ stands, anchor, material, scene, maps: Object.freeze([Object.freeze({ idea, thing })]), proof, breaks });
+export const P = (says, run, exhaustive) => Object.freeze(exhaustive ? { says, run, exhaustive: Object.freeze(exhaustive) } : { says, run });
+export const fail = (cases, fault) => ({ ok: false, cases, fault });

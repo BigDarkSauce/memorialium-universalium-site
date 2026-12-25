@@ -36,8 +36,11 @@ function textSolid(scene, local) {
 }
 const keyNow = (scene, local) => scene.shots.filter((s) => s.at <= local).at(-1)?.key ?? null;
 
-/** A dive (ep0Nd*.js) passes its own play, index and credit; its scenes reuse this film's scenes by id. */
-export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index = INDEX, credit = CREDIT } = {}) {
+/**
+ * The episode's parts without the film: its forms, and its labels and bodies by scene id. The newer deep dives
+ * (ep08-dive.js) build their own scenes and hand the episode's scenes back to these.
+ */
+export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
   const F = createForms({ glyph, n });
 
   const shotsUpTo = (scene, local) => scene.shots.filter((s) => s.at <= local);
@@ -190,6 +193,12 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     return out;
   }
 
+  return { F, labelsAt, bodiesAt, textBodies };
+}
+
+/** A dive (ep0Nd*.js) passes its own play, index and credit; its scenes reuse this film's scenes by id. */
+export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index = INDEX, credit = CREDIT } = {}) {
+  const { F, labelsAt, bodiesAt } = filmParts({ glyph, n });
   const film = makeFilm({ play, forms: F, labelsAt, bodiesAt, credit, index });
   /** A frame of the hold: the learner's term in grains of light, flowing from the one before (time is real time). */
   function holdFrame(s, prev, mix, time) {
