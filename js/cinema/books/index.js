@@ -38,7 +38,7 @@ registerBook({
 });
 registerBook({
   id: 'cmrb', title: 'Conscious Mind, Resonant Brain', subtitle: 'How each brain makes a mind', author: 'Stephen Grossberg', prefix: 'c',
-  study: 'docs/rebuild/cmrb-study', notes: 'js/cinema/books/cmrb/notes', lessons: 'examples/corpus/cmrb/compiled/lessons', status: 'building',
+  study: 'docs/rebuild/cmrb-study', notes: 'js/cinema/books/cmrb/notes', lessons: 'examples/corpus/cmrb/compiled/lessons', status: 'made',
   load: () => import('./cmrb.js'),
 });
 
