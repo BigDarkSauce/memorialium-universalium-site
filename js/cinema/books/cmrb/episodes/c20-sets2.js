@@ -27,12 +27,12 @@ const tideGate = set('tg', (l) => {
     { id: 'tg-wl', kind: 'slab', material: 'stone', channel: 1, tint: '#6f675c', pos: [-2.4, FLOOR_Y + 0.7, -0.9], size: [4.4, 1.4, 0.25], g: 120, k: 0.45 },
     { id: 'tg-wf', kind: 'slab', material: 'stone', channel: 1, tint: '#6f675c', pos: [-2.4, FLOOR_Y + 0.11, 0.95], size: [4.4, 0.22, 0.2], g: 60, k: 0.45 },
     { id: 'tg-sea', kind: 'water', material: 'water', channel: 2, pos: [-2.6, y, 0.0], radius: 1.6, ripples: 2, g: 300, k: 0.9 },
-    { id: 'tg-gt', kind: 'slab', material: 'iron', channel: 1, pos: [-0.05, FLOOR_Y + 0.75, 0.0 - 0.7 * open], rot: [0, 1.2 * open, 0], size: [0.12, 1.5, 1.6], g: 60 },
+    { id: 'tg-gt-p', kind: 'slab', material: 'iron', channel: 1, pos: [-0.05, FLOOR_Y + 0.75, 0.0 - 0.2 * open], rot: [0, 1.2 * open, 0], size: [0.12, 1.5, 1.6], g: 60 },
   ];
   // boats moored on the basin, tugging at their ropes as the tide rises
   [-3.6, -2.6, -1.6].forEach((x, k) => {
-    out.push({ id: `tg-b${k}`, kind: 'slab', material: 'brass', channel: 1, pos: [x, y + 0.08, 0.2], size: [0.55, 0.12, 0.25], g: 20 });
-    out.push({ id: `tg-r${k}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[x, y + 0.12, 0.3], [x, FLOOR_Y + 0.55, 0.9]]], thick: 0.012, g: 20, straight: true });
+    out.push({ id: `tg-b${k}-h`, kind: 'slab', material: 'brass', channel: 1, pos: [x, y + 0.08, 0.2], size: [0.55, 0.12, 0.25], g: 20, float: 'a boat afloat on the basin' });
+    out.push({ id: `tg-b${k}-rope`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[x, y + 0.12, 0.3], [x, FLOOR_Y + 0.25, 0.9]]], thick: 0.012, g: 20, straight: true });
   });
   // the horn (CS) flashes at each cycle's start
   const horn = win(l, c.l0 - 0.4, c.l0, c.l0 + 0.6, c.l0 + 1.2);
@@ -73,6 +73,8 @@ const tideGate = set('tg', (l) => {
 
 // =============================================== archer ====================================================================
 const BOW = [-3.2, 0.2, 0]; const TGT = [3.4, 0.2, -0.3]; const REL = 15.2;
+// the target is turned to face the bow (and partly the viewer): its face's normal n; the arrow stops in its face
+const TA = -0.9; const TN = [Math.sin(TA), 0, Math.cos(TA)]; const TAT = (d) => TGT.map((x, i) => x + d * TN[i]);
 const archer = set('ar', (l) => {
   const draw = ease((l - 9.2) / 1.2) * (l < REL ? 1 : 0); const fly = clamp01((l - REL) / 1.0);
   const [bx, by, bz] = BOW; const pull = 0.35 * draw;
@@ -80,21 +82,26 @@ const archer = set('ar', (l) => {
   const out = [floor('ar-floor'),
     { id: 'ar-bow', kind: 'band', material: 'wood', channel: 1, path: limb, width: 0.07, g: 70 },
     { id: 'ar-str', kind: 'tubes', material: 'thread', channel: 2, paths: [[limb[0], [bx - 0.35 - pull, by, bz], limb[12]]], thick: 0.012, g: 80, straight: true },
-    { id: 'ar-st', kind: 'bar', material: 'wood', channel: 1, a: [bx - 0.2, FLOOR_Y, bz], b: [bx - 0.2, by - 0.9, bz], thick: 0.08, g: 30 },
-    { id: 'ar-tg', kind: 'disc', material: 'stone', channel: 1, pos: TGT, radius: 0.55, thick: 0.1, g: 80, k: 0.5 },
-    { id: 'ar-tc', kind: 'disc', material: 'gold', channel: 3, pos: [TGT[0], TGT[1], TGT[2] + 0.06], radius: 0.16, thick: 0.04, g: 20 },
+    // the bow rests in a rack: a post up to its grip, on a foot; the target stands on its own post
+    { id: 'ar-st', kind: 'bar', material: 'wood', channel: 1, a: [bx, FLOOR_Y + 0.03, bz - 0.06], b: [bx, by - 0.02, bz - 0.06], thick: 0.06, g: 30 },
+    { id: 'ar-sf', kind: 'slab', material: 'wood', channel: 1, pos: [bx, FLOOR_Y + 0.055, bz - 0.06], size: [0.5, 0.05, 0.4], g: 12 },
+    { id: 'ar-tp', kind: 'bar', material: 'wood', channel: 1, a: [TAT(-0.1)[0], FLOOR_Y + 0.03, TAT(-0.1)[2]], b: [TAT(-0.1)[0], TGT[1] + 0.2, TAT(-0.1)[2]], thick: 0.07, g: 24 },
+    { id: 'ar-tf', kind: 'slab', material: 'wood', channel: 1, pos: [TAT(-0.1)[0], FLOOR_Y + 0.055, TAT(-0.1)[2]], size: [0.6, 0.05, 0.5], g: 12 },
+    { id: 'ar-tg', kind: 'disc', material: 'stone', channel: 1, pos: TGT, rot: [0, TA, 0], radius: 0.55, thick: 0.1, g: 80, k: 0.5 },
+    { id: 'ar-tc', kind: 'disc', material: 'gold', channel: 3, pos: TAT(0.06), rot: [0, TA, 0], radius: 0.16, thick: 0.04, g: 20 },
   ];
   // the arrow: drawn back, then in flight to the target
-  const ax0 = bx - 0.35 - pull; const head = l < REL ? [ax0 + 1.1, by, bz] : [ax0 + 1.1 + (TGT[0] - ax0 - 1.1) * fly, by + 0.25 * Math.sin(Math.PI * fly), bz + (TGT[2] - bz) * fly];
-  out.push({ id: 'ar-ar', kind: 'bar', material: 'wood', channel: 1, a: [head[0] - 1.1, head[1], head[2]], b: head, thick: 0.025, g: 24 });
-  if (l > REL + 0.9) out.push({ id: 'ar-pth', kind: 'tubes', material: 'brass', channel: 2, paths: [Array.from({ length: 12 }, (_, k) => { const s = k / 11; return [ax0 + 1.1 + (TGT[0] - ax0 - 1.1) * s, by + 0.25 * Math.sin(Math.PI * s), bz + (TGT[2] - bz) * s]; })], thick: 0.012, g: 40 });
+  const ax0 = bx - 0.35 - pull; const TE = TAT(0.02); const head = l < REL ? [ax0 + 1.1, by, bz] : [ax0 + 1.1 + (TE[0] - ax0 - 1.1) * fly, by + 0.25 * Math.sin(Math.PI * fly), bz + (TE[2] - bz) * fly];
+  out.push({ id: 'ar-ar-s', kind: 'bar', material: 'wood', channel: 1, a: [head[0] - 1.1, head[1], head[2]], b: head, thick: 0.025, g: 24, ...(l > REL && fly < 1 ? { float: 'an arrow in flight' } : {}) });
   // the eye-lens that snaps to the target, the ratchet that holds the draw, the metronome that releases
   const snap = ease((l - 4.8) / 0.4);
-  out.push({ id: 'ar-ln', kind: 'lens', material: 'glass', channel: 2, pos: [bx - 0.9, by + 0.35, bz + 0.3], radius: 0.18, thick: 0.05, rot: [0, -0.9 + 0.9 * snap, 0], g: 30, from: 1 });
-  out.push({ id: 'ar-rt', kind: 'gear', material: 'iron', channel: 2, pos: [bx - 0.9, by - 0.35, bz + 0.3], radius: 0.2, teeth: 12, angle: 1.5 * draw, thick: 0.08, g: 40, from: 2 });
+  out.push({ id: 'ar-eye-lens', kind: 'lens', material: 'glass', channel: 2, pos: [bx - 0.9, by + 0.35, bz + 0.3], radius: 0.18, thick: 0.05, rot: [0, -0.9 + 0.9 * snap, 0], g: 30, from: 1 });
+  out.push({ id: 'ar-eye-post', kind: 'bar', material: 'wood', channel: 1, a: [bx - 0.9, FLOOR_Y + 0.03, bz + 0.23], b: [bx - 0.9, by + 0.35, bz + 0.23], thick: 0.035, g: 20, from: 1 });
+  out.push({ id: 'ar-eye-foot', kind: 'slab', material: 'wood', channel: 1, pos: [bx - 0.9, FLOOR_Y + 0.055, bz + 0.2], size: [0.3, 0.05, 0.3], g: 10, from: 1 });
+  out.push({ id: 'ar-eye-ratchet', kind: 'gear', material: 'iron', channel: 2, pos: [bx - 0.9, by - 0.35, bz + 0.3], radius: 0.2, teeth: 12, angle: 1.5 * draw, thick: 0.08, g: 40, from: 2 });
   const swing = l > 9.2 && l < REL ? 0.5 * Math.sin((Math.PI * (l - 9.2)) / 1.5) : 0;
-  out.push({ id: 'ar-mb', kind: 'slab', material: 'brass', channel: 1, pos: [0.4, FLOOR_Y + 0.3, -0.8], size: [0.5, 0.6, 0.35], g: 30, from: 3 });
-  out.push({ id: 'ar-mp', kind: 'bar', material: 'brass', channel: 1, a: [0.4, FLOOR_Y + 0.55, -0.6], b: [0.4 + 0.9 * Math.sin(swing), FLOOR_Y + 0.55 + 0.9 * Math.cos(swing), -0.6], thick: 0.03, g: 20, from: 3 });
+  out.push({ id: 'ar-mt-box', kind: 'slab', material: 'brass', channel: 1, pos: [0.4, FLOOR_Y + 0.3, -0.8], size: [0.5, 0.6, 0.35], g: 30, from: 3 });
+  out.push({ id: 'ar-mt-rod', kind: 'bar', material: 'brass', channel: 1, a: [0.4, FLOOR_Y + 0.55, -0.6], b: [0.4 + 0.9 * Math.sin(swing), FLOOR_Y + 0.55 + 0.9 * Math.cos(swing), -0.6], thick: 0.03, g: 20, from: 3 });
   // a distractor: a leaf fluttering past while the draw is held
   if (l > 11 && l < 15) out.push({ id: 'ar-lf', ...cloud('leaf', [-1.6 + 1.2 * (l - 11), 1.4 - 0.25 * (l - 11), 0.6], [0.12, 0.08, 0.12], { g: 40 }) });
   out.push(...board('ar-th', [1.0, 2.0, -1.4], [
@@ -131,7 +138,7 @@ const sluice = set('sb', (l) => {
   G1.forEach(({ s, gmax }, k) => {
     const sw = l > 5.0 && l < 13.2 ? V.valueAt(s, 'g', tm) / gmax : 0;
     const wear = trained ? V.CB_Z[k] / V.CB_ZMAX : 0;
-    out.push({ ...block(`sb-k${k}`, BX(k), CREST, sw, wear), ...(cut ? { alpha: 0.35 } : {}) });
+    out.push({ ...block(`sb-k${k}-b`, BX(k), CREST, sw, wear), ...(cut ? { alpha: 0.35 } : {}) });
   });
   // the cue flag
   out.push({ id: 'sb-fl', kind: 'bar', material: 'brass', channel: 1, a: [-4.9, FLOOR_Y, 0.4], b: [-4.9, FLOOR_Y + 0.4 + 1.2 * ease((l - 4.6) / 0.6), 0.4], thick: 0.04, g: 20, from: 1 });
@@ -155,7 +162,7 @@ const sluice = set('sb', (l) => {
   ], { h: 0.13, from: 3, to: 5 }));
   out.push(...board('sb-mg', [2.6, -1.35, -0.4], [
     'mGluR1 → IP3 → delayed Ca²⁺ from stores',
-    'a calcium gradient gives the rates r_i',
+    'a calcium gradient gives the rates rᵢ',
     'turtle cones: brighter flash, later peak',
   ], { h: 0.13, from: 5, to: 6 }));
   out.push(...board('sb-da', [2.6, -1.35, -0.4], [
@@ -172,7 +179,7 @@ const sluice = set('sb', (l) => {
 
 // =============================================== your-wheels =================================================================
 const yourWheels = set('yw', (l) => wheelsFor('yw', START, (0.6 * l) % 3.4), (l) => [
-  lab('pan', 'gold in each pan: what that wheel learned', [0.8, -0.95, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 10.0, 10.6) }),
+  lab('pan', 'gold in each pan: what that wheel learned', [1.6, -1.55, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 10.0, 10.6) }),
 ]);
 
 export const SETS2 = Object.freeze({ 'tide-gate': tideGate, archer, 'sluice-blocks': sluice, 'your-wheels': yourWheels });

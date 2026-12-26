@@ -17,7 +17,19 @@ import * as V from './c09-values.js';
 
 const { f2, f3, sg, vec } = V;
 const at = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
+const lerp3 = (a, b, s) => a.map((x, i) => x + (b[i] - x) * s);
+/**
+ * Camera keys with a phone framing: frames [[t, { look, span } | null], ...] sorted by t. A key is added at each frame time
+ * (on the line between the film's keys), and every key carries the framing of the last frame at or before it (desktop ignores it).
+ */
+const phoned = (keys, frames) => [...new Set([...keys.map((k) => k.at), ...frames.map(([t]) => t)])].sort((a, b) => a - b).map((t) => {
+  let k = keys.find((x) => x.at === t);
+  if (!k) { const i = keys.findIndex((x) => x.at > t); const a = keys[i - 1]; const b = keys[i]; const u = (t - a.at) / (b.at - a.at); k = { at: t, pos: lerp3(a.pos, b.pos, u), look: lerp3(a.look, b.look, u), span: a.span + (b.span - a.span) * u }; }
+  const fr = frames.filter(([ft]) => ft <= t).pop(); return fr?.[1] ? { ...k, phone: fr[1] } : k;
+});
 const T1 = V.TUNE.map((s) => s.T);
+const BALANCE = { look: [-0.4, 0.6, 0], span: 5.0 }; const GONG = { look: [1.2, 0.3, 0], span: 6.0 }; const LETTERS = { look: [-1.0, 0.5, 0], span: 6.4 }; const TOWER = { look: [2.8, -0.1, 0], span: 3.6 };
+const VANE1 = { look: [-3.1, 0, 0], span: 3.9 }; const VANES = { look: [0.4, 0.1, 0], span: 7.4 };
 
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
 
@@ -53,7 +65,9 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.0, say: 'Before learning, weights are small and random: early winners are chance.' },
         { at: 29.4, say: 'Competitive learning alone can drift: new inputs may recode old ones.', concept: 'competitive learning and its instability' },
       ],
-      camera: [at(0, [0.0, 1.6, 10.0], [0.0, 0.2, 0], 9.5), at(16, [1.2, 2.2, 9.0], [0.2, 0.2, 0], 9.5), at(32, [0.0, 1.6, 10.0], [0.0, 0.2, 0], 9.5)],
+      // phone: the wind and vane 1 while the caption is about them; all three vanes when it compares them
+      camera: phoned([at(0, [0.0, 1.6, 10.0], [0.0, 0.2, 0], 9.5), at(16, [1.2, 2.2, 9.0], [0.2, 0.2, 0], 9.5), at(32, [0.0, 1.6, 10.0], [0.0, 0.2, 0], 9.5)],
+        [[0, VANE1], [8.4, VANE1], [9.2, VANES], [12.6, VANES], [13.4, VANE1], [25.6, VANE1], [26.4, VANES]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 17.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our vectors and rate 0.5, three dimensions for many', up: 0.86 },
     },
@@ -116,7 +130,8 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'A processing negativity marks a match; the N200 marks mismatch arousal.' },
         { at: 26.0, say: 'In oddball tasks: P120 for mismatch, N200 arousal, P300 reset.' },
       ],
-      camera: [at(0, [0.0, 1.2, 10.0], [0.0, 0.1, 0], 10), at(15, [0.6, 1.4, 9.6], [0.2, 0.0, 0], 10), at(30, [0.0, 1.2, 10.0], [0.0, 0.1, 0], 10)],
+      // phone: the watchman's tower while the caption is about the orienting system
+      camera: phoned([at(0, [0.0, 1.2, 10.0], [0.0, 0.1, 0], 10), at(15, [0.6, 1.4, 9.6], [0.2, 0.0, 0], 10), at(30, [0.0, 1.2, 10.0], [0.0, 0.1, 0], 10)], [[0, null], [4.4, null], [5.0, TOWER], [13.2, TOWER], [13.8, null]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.4, dur: 1.4, stagger: 0.3 }, { at: 22.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our dipole: I = 1, J = 1, arousal +2, A = B = 1', up: 0.86 },
     },
@@ -132,7 +147,8 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.2, say: 'ART 1 learns letters; ARTMAP lifts ρ just past a wrong match.', concept: 'ART 1 and ARTMAP' },
         { at: 30.4, say: 'Your turn: slide the fulcrum and feed our letters.' },
       ],
-      camera: [at(0, [0.0, 1.2, 10.4], [0.0, 0.2, 0], 10), at(17, [0.6, 1.4, 9.8], [0.2, 0.1, 0], 10), at(35, [0.0, 1.2, 10.4], [0.0, 0.2, 0], 10)],
+      // phone: the alarm balance (the slate's formula is read from the captions)
+      camera: phoned([at(0, [0.0, 1.2, 10.4], [0.0, 0.2, 0], 10), at(17, [0.6, 1.4, 9.8], [0.2, 0.1, 0], 10), at(35, [0.0, 1.2, 10.4], [0.0, 0.2, 0], 10)], [[0, BALANCE], [17.2, BALANCE], [17.8, GONG], [21.6, GONG], [22.2, LETTERS], [26.0, LETTERS], [26.6, BALANCE]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.0, stagger: 0.2 }, { at: 22.0, dur: 1.2, stagger: 0.3 }, { at: 30.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our counts 10 and 7; our E and F on 5 × 3', up: 0.86 },
       hold: { at: 34.0, id: 'alarm-balance' },

@@ -96,7 +96,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(0, [0.0, 1.0, 9.6], [0.0, 0.3, 0], 9), cam(24, [-0.4, 1.2, 9.4], [0.0, 0.3, 0], 9)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }],
-      model: { text: 'our inputs T_A = 2, T_B = 1', up: 0.86 },
+      model: { text: 'our inputs T(A) = 2, T(B) = 1', up: 0.86 },
     },
     {
       id: 'algebraic-exemplar-3', dur: 26, title: 'Nine cards',
@@ -350,7 +350,7 @@ const g1Set = set('g1', (l) => { const c = cAt(l); const pA = V.A.gcm(V.TEST_ITE
   floor('g1-floor', { size: [12, 0.06, 5] }), ...bellsAt('g1', pA),
   ...EXA.map((p, k) => crystal(`g1-a${k}`, p, 60)), ...EXB.map((p, k) => crystal(`g1-b${k}`, p, 60)), crystal('g1-test', [0, FY + 0.05, 1.0], 80),
   { id: 'g1-th', kind: 'tubes', material: 'thread', channel: 2, paths: [...EXA.map((p) => [[p[0], p[1] + 0.2, p[2]], [BA[0], BA[1] - (pA - 0.5) * 1.2 - 0.28, 0]]), ...EXB.map((p) => [[p[0], p[1] + 0.2, p[2]], [BB[0], BB[1] + (pA - 0.5) * 1.2 - 0.28, 0]])], thick: 0.008, g: 60 },
-  ...slate('g1-slate', [2.9, 2.55, -0.6], [{ text: 'P(A) = Σ_A S / (Σ_A S + Σ_B S)' }, { text: 'S = e^(−c d)', from: 0 }], { h: 0.16 }),
+  ...slate('g1-slate', [2.9, 2.55, -0.6], [{ text: 'P(A) = Σ(A) S / (Σ(A) S + Σ(B) S)' }, { text: 'S = e⁻ᶜᵈ', from: 0 }], { h: 0.16 }),
 ]; }, (l, end) => { const c = cAt(l); const pA = V.A.gcm(V.TEST_ITEM, FF.A, FF.B, c); return [
   lab('p', `c = ${f2(c)}: P(A) = ${f3(pA)}`, [0, 0.35, 0.6], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
   lab('A', 'A: 1110 1010 1011 1101 0111', [-2.6, FY - 0.25, 0.7], { tone: 'light', size: 'xs', alpha: end(1.4) }),
@@ -364,9 +364,9 @@ const g2Set = set('g2', (l) => { const a = aAt(l); const r = V.A.shuntingShare(2
   floor('g2-floor', { size: [12, 0.06, 5] }), ...bellsAt('g2', r.share),
   gauge('g2-xa', [2.6, FY, 0.4], r.xA, { scale: 2.4, from: 1 }), gauge('g2-xb', [3.1, FY, 0.4], r.xB, { scale: 2.4, from: 1 }),
   gauge('g2-sh', [3.6, FY, 0.4], r.share, { scale: 2.4, mat: 'gold', from: 1 }),
-  ...slate('g2-slate', [-2.6, 2.4, -0.5], [{ text: 'bottom-up: items → A;  top-down: A → items' }, { text: 'x_A = T_A / (a + T_A + T_B)', from: 1 }, { text: 'x_A / (x_A + x_B) = T_A / (T_A + T_B)', from: 1 }], { h: 0.16 }),
+  ...slate('g2-slate', [-2.6, 2.4, -0.5], [{ text: 'bottom-up: items → A;  top-down: A → items' }, { text: 'x(A) = T(A) / (a + T(A) + T(B))', from: 1 }, { text: 'x(A) / (x(A) + x(B)) = T(A) / (T(A) + T(B))', from: 1 }], { h: 0.16 }),
 ]; }, (l, end) => { const a = aAt(l); const r = V.A.shuntingShare(2, 1, a); return [
-  lab('v', `a = ${f3(a)}: x_A ${f3(r.xA)} · x_B ${f3(r.xB)} · share ${f3(r.share)}`, [3.1, FY + 1.95, 0.4], { tone: 'gold', size: 'xs', alpha: end(9.2) }),
+  lab('v', `a = ${f3(a)}: x(A) ${f3(r.xA)} · x(B) ${f3(r.xB)} · share ${f3(r.share)}`, [3.1, FY + 1.95, 0.4], { tone: 'gold', size: 'xs', alpha: end(9.2) }),
   lab('brk', 'a rope keeps its length exactly; shunting only bounds the total', [0, 3.15, 0], { tone: 'dim', size: 'xs', alpha: end(21.4) }),
 ]; });
 

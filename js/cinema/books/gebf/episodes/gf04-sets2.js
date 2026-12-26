@@ -31,7 +31,7 @@ const funnelScene = set('fu', (l) => [
 ], (l, end) => [
   lab('b0', 'axiom: a tautology', [-2.4, -2.05, 0.6], { tone: 'gold', size: 'xs', alpha: end(8.8) }),
   lab('b1', 'hypothesis: true by choice of v', [0, -2.35, 0.6], { tone: 'gold', size: 'xs', alpha: end(9.6) }),
-  lab('b2', 'pressed: B true when C, C → B are', [2.6, -2.05, 0.6], { tone: 'gold', size: 'xs', alpha: end(13.0) }),
+  lab('b2', 'pressed: B true when C, C → B are', [2.6, -1.65, 0.6], { tone: 'gold', size: 'xs', alpha: end(13.0) }),
   lab('inv', 'the invariant method of gf01: "true under v"', [3.4, 1.6, 0.3], { tone: 'dim', size: 'xs', alpha: end(4.8) }),
   lab('brk', 'one glass of water cannot show every valuation at once', [0, 3.1, 0.3], { tone: 'ember', size: 'xs', alpha: end(16.8) }),
 ]);

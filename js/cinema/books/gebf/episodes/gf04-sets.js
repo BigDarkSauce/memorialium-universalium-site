@@ -21,7 +21,7 @@ const system = set('sy', (l) => {
       ...strip('sy-no', [-0.6, -1.3, 0], V.K_NO.f, { from: 2, ink: 'rust' }),
       strike('sy-nox', [-0.6, -1.3, 0.12], V.K_NO.f, 0.2, { from: 2 }),
     ]),
-    ...press('sy-pr', [4.4, FLOOR_Y + 0.03, -0.2], pressDown, { from: 3, w: 1.8, hh: 2.0 }),
+    ...press('sy-press-pr', [4.4, FLOOR_Y + 0.03, -0.2], pressDown, { from: 3, w: 1.8, hh: 2.0 }),
     ...afloat([...strip('sy-c', [3.6, -0.75, 0.3], 'C', { from: 3 }), ...strip('sy-cb', [5.2, -0.75, 0.3], 'C → B', { from: 3 }), ...strip('sy-b', [4.4, -1.5, 0.35], 'B', { from: 3, alpha: win(l, 19.0, 19.6) })]),
   ];
 }, (l, end) => [
@@ -41,9 +41,9 @@ const identity = set('id', (l) => {
     floor('id-floor'),
     ...afloat([...plate('id-S', [-2.6, 2.3, -0.5], 'S', V.SCHEMAS.S, { h: 0.15, lit: cur === 0 }), ...plate('id-K', [3.3, 2.3, -0.5], 'K', V.SCHEMAS.K, { h: 0.15, lit: cur === 1 || cur === 3 })]),
     ...afloat(tablet('id-t', [0.2, 0.1, 0], V.ID, { h: 0.18, froms: (i) => i + 1, checked: (i) => l > ID_T[i] + 1.4, lit: (i) => i === cur })),
-    post('id-handp', [-4.6 + sway, 1.25, 0.6], { material: 'brass', thick: 0.03, over: 0.02, from: 6 }),
-    { id: 'id-hand', kind: 'bar', material: 'brass', channel: 2, a: [-4.6 + sway, 1.25, 0.6], b: [-3.6 + sway, 0.75, 0.4], thick: 0.04, g: 40, from: 6 },
-    { id: 'id-tip', kind: 'spheres', material: 'brass', channel: 2, points: [[-3.6 + sway, 0.75, 0.4]], radius: 0.07, g: 20, from: 6 },
+    post('id-hand-post', [-4.6 + sway, 1.25, 0.6], { material: 'brass', thick: 0.03, over: 0.02, from: 6 }),
+    { id: 'id-hand-arm', kind: 'bar', material: 'brass', channel: 2, a: [-4.6 + sway, 1.25, 0.6], b: [-3.6 + sway, 0.75, 0.4], thick: 0.04, g: 40, from: 6 },
+    { id: 'id-hand-tip', kind: 'spheres', material: 'brass', channel: 2, points: [[-3.6 + sway, 0.75, 0.4]], radius: 0.07, g: 20, from: 6 },
   ];
 }, (l, end) => [
   lab('sub1', `S: A = ${V.ID_SUB.S.A}, B = ${V.ID_SUB.S.B}, C = ${V.ID_SUB.S.C}`, [-2.6, 1.65, 0.3], { tone: 'gold', size: 'xs', alpha: end(4.8) * win(l, 4.8, 5.4, 8.2, 8.6) }),
@@ -67,14 +67,17 @@ const checker = set('ck', (l) => [
 
 // ================================================ bell ===================================================================
 const POOL = [-2.6, -1.2, 0];
-const bellY = (l) => 0.9 - 2.6 * ease((l - 4.6) / 3.6);
+// the rim stops on the water, clear of the stone basin under it (its top at y = -1.21)
+const BELL_LOW = -1.17;
+const HOOK = 2.53; // the chain hangs from the underside of the beam (its centre at 2.6)
+const bellY = (l) => 0.9 - (0.9 - BELL_LOW) * ease((l - 4.6) / 3.6);
 const CASES = ['C an axiom or in Γ:   C,  C → (A → C),  A → C', 'C is A itself:        the five lines of A → A', 'C from D and D → C:   S,  then press,  press'];
 const bellScene = set('be', (l) => [
   floor('be-floor'),
   ...pool('be-pool', POOL, 2.0),
   { id: 'be-post', kind: 'bar', material: 'wood', channel: 1, a: [-5.0, FLOOR_Y, -0.5], b: [-5.0, 2.7, -0.5], thick: 0.09, g: 60 },
   { id: 'be-beam', kind: 'bar', material: 'wood', channel: 1, a: [-5.1, 2.6, -0.5], b: [-2.4, 2.6, -0.2], thick: 0.08, g: 60 },
-  ...bell('be-b', -2.6, bellY(l), 2.6, { z: -0.2 }),
+  ...bell('be-bell-b', -2.6, bellY(l), HOOK, { z: -0.2 }),
   txt('A', [-2.6, bellY(l) + 0.42, 0.25], { h: 0.36, ink: 'wax' }),
   ...words([2.6, 1.3, -0.3], CASES, { h: 0.17, ink: 'chalk', align: 'left', inks: CASES.map((_, i) => (litAt(l, [8.8, 13.0, 17.2]) === i ? 'gold' : 'chalk')), w: 5.4 }),
   txt('Γ, A ⊢ B   ⟹   Γ ⊢ A → B', [2.6, -0.2, 0.2], { h: 0.24, ink: 'gold' }),
@@ -86,7 +89,7 @@ const bellScene = set('be', (l) => [
 // ================================================ transform ==============================================================
 const GROUPS = [[0, 5, 4.6], [5, 8, 8.8], [8, 11, 13.0]];
 const groupOf = (i) => GROUPS.findIndex(([a, b]) => i >= a && i < b);
-const riseY = (l) => -1.7 + 2.6 * ease((l - 0.6) / 3.4);
+const riseY = (l) => BELL_LOW + (0.9 - BELL_LOW) * ease((l - 0.6) / 3.4);
 const transform = set('tr', (l) => {
   const by = riseY(l); const bareY = by + 0.3 + 0.55 * Math.min(1, Math.max(0, (l - 21.0) / 0.8)) - 0.12 * Math.max(0, Math.sin(Math.max(0, l - 21.8) * 3.0)) * Math.exp(-Math.max(0, l - 21.8));
   return [
@@ -94,7 +97,7 @@ const transform = set('tr', (l) => {
     ...pool('tr-pool', [-4.0, -1.2, 0], 1.4),
     { id: 'tr-post', kind: 'bar', material: 'wood', channel: 1, a: [-5.6, FLOOR_Y, -0.5], b: [-5.6, 2.7, -0.5], thick: 0.09, g: 60 },
     { id: 'tr-beam', kind: 'bar', material: 'wood', channel: 1, a: [-5.7, 2.6, -0.5], b: [-3.8, 2.6, -0.2], thick: 0.08, g: 60 },
-    ...bell('tr-b', -4.0, by, 2.6, { z: -0.2, r: 0.7 }),
+    ...bell('tr-bell-b', -4.0, by, HOOK, { z: -0.2, r: 0.7 }),
     txt('A = p', [-4.0, by + 0.32, 0.25], { h: 0.2, ink: 'wax', alpha: 1 - win(l, 20.6, 21.0) }),
     txt('p', [-4.0, bareY, 0.25], { h: 0.3, ink: 'rust', from: 4 }),
     ...afloat(tablet('tr-t', [1.6, 0.35, 0], V.DED_ROWS, { h: 0.17, gap: 1.55, froms: (i) => groupOf(i) + 1, checked: (i) => l > 17.2, lit: (i) => litAt(l, GROUPS.map((g) => g[2])) === groupOf(i) && l < 17.2 })),

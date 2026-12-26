@@ -3,7 +3,7 @@
  * spline whose tangents come from the neighbouring keys, so the camera never stops dead between keys and never jumps),
  * with a slow hand-held drift that is itself a function of time. Used by the episodes (frameAt) and the palace.
  *
- *   path(keys)            keys: [{ t, pos, look, fov?, span? }] sorted by t -> (t) => { pos, look, fov, span }
+ *   path(keys)            keys: [{ t, pos, look, fov?, span?, phone?: { look, span } }] sorted by t -> (t) => { pos, look, fov, span }
  *   drift(cam, t, amount) the camera breathing a little (deterministic in t)
  *   fit(cam, aspect)      pulls the camera back until `span` world units fit across a narrow screen
  *   bezier3(a, b, c, u)   a point on a quadratic curve (flights from the palace into a station)
@@ -25,19 +25,26 @@ function hermite(p0, m0, p1, m1, h, u) {
   return p0.map((_, d) => h00 * p0[d] + h10 * h * m0[d] + h01 * p1[d] + h11 * h * m1[d]);
 }
 
+/** Two keys' phone framings at eased progress s: { look, span, weight }, weight 0 where neither key has one. */
+function phoneAt(a, b, s) {
+  const p = a.phone ?? b.phone; if (!p) return {};
+  const q = b.phone ?? a.phone;
+  return { phone: { look: vlerp(p.look, q.look, s), span: lerp(p.span, q.span, s), weight: lerp(a.phone ? 1 : 0, b.phone ? 1 : 0, s) } };
+}
+
 export function path(keys) {
   if (!keys.length) throw new RangeError('a camera path needs at least one key');
   const ks = keys.map((k) => ({ fov: 42, span: 0, ...k }));
   const mp = tangents(ks, 'pos'); const ml = tangents(ks, 'look');
   return (t) => {
-    if (t <= ks[0].t) return { pos: [...ks[0].pos], look: [...ks[0].look], fov: ks[0].fov, span: ks[0].span };
+    if (t <= ks[0].t) return { pos: [...ks[0].pos], look: [...ks[0].look], fov: ks[0].fov, span: ks[0].span, ...phoneAt(ks[0], ks[0], 0) };
     const last = ks.length - 1;
-    if (t >= ks[last].t) return { pos: [...ks[last].pos], look: [...ks[last].look], fov: ks[last].fov, span: ks[last].span };
+    if (t >= ks[last].t) return { pos: [...ks[last].pos], look: [...ks[last].look], fov: ks[last].fov, span: ks[last].span, ...phoneAt(ks[last], ks[last], 0) };
     let i = 0;
     while (ks[i + 1].t <= t) i += 1;
     const a = ks[i]; const b = ks[i + 1]; const h = b.t - a.t; const u = (t - a.t) / h;
     const s = u * u * (3 - 2 * u);
-    return { pos: hermite(a.pos, mp[i], b.pos, mp[i + 1], h, u), look: hermite(a.look, ml[i], b.look, ml[i + 1], h, u), fov: lerp(a.fov, b.fov, s), span: lerp(a.span, b.span, s) };
+    return { pos: hermite(a.pos, mp[i], b.pos, mp[i + 1], h, u), look: hermite(a.look, ml[i], b.look, ml[i + 1], h, u), fov: lerp(a.fov, b.fov, s), span: lerp(a.span, b.span, s), ...phoneAt(a, b, s) };
   };
 }
 

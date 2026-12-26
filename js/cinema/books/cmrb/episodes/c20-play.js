@@ -15,6 +15,7 @@
 import { indexOf, part } from '../../../dive-kit.js';
 import { cam } from './c20-kit.js';
 import * as V from './c20-values.js';
+import { phonedAt } from './c04-parts.js';
 
 const { f2, f3, list } = V;
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
@@ -36,7 +37,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'Time cells in lateral entorhinal cortex, grid cells in medial: one design.' },
         { at: 21.4, say: 'It recurs in cerebellum, in basal ganglia gating, even in calcium.', concept: 'basal ganglia gating' },
       ],
-      camera: [cam(0, [0.0, 0.6, 9.4], [0, -0.4, 0], 9.5), cam(13, [0.0, 2.4, 8.8], [0, -0.4, 0], 10), cam(26, [0.2, 2.8, 8.6], [0.2, -0.3, 0], 10.5)],
+      camera: phonedAt([cam(0, [0.0, 0.6, 9.4], [0, -0.4, 0], 9.5), cam(13, [0.0, 2.4, 8.8], [0, -0.4, 0], 10), cam(26, [0.2, 2.8, 8.6], [0.2, -0.3, 0], 10.5)], [[0, [-2.15, 0.2, 0], 5.9], [13.6, [3.0, 0.2, 0], 4.6], [21.6, [-2.15, 0.2, 0], 5.9]]),
       shots: shots(6),
       model: { text: `${V.MODEL}; the float reads the gated signals f(x)·y`, up: 0.86 },
     },
@@ -50,7 +51,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'nSTART: a timed hippocampal loop need only bridge the gap.' },
         { at: 21.4, say: 'After training, hippocampal bursts consolidate the bridge into cortex.', concept: 'consolidation' },
       ],
-      camera: [cam(1.6, [0.0, 1.4, 9.8], [0, -0.4, 0], 10), cam(13, [0.6, 1.8, 9.2], [0.4, -0.4, 0], 10), cam(26, [0.0, 1.6, 9.8], [0, -0.4, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.8], [0, -0.4, 0], 10), cam(13, [0.6, 1.8, 9.2], [0.4, -0.4, 0], 10), cam(26, [0.0, 1.6, 9.8], [0, -0.4, 0], 10.5)], [[0, [-0.93, 0.2, 0], 8.2]]),
       shots: shots(6),
     },
     {
@@ -80,9 +81,9 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: `Nothing at ${V.PROBES[2].t} s: unexpected. Reset, frustration, exploration.` },
         { at: 25.6, say: 'The caption of Fig 15.14 says expected twice; the second is unexpected.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(15, [0.4, 1.2, 9.2], [0.3, 0.0, 0], 10), cam(30, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(15, [0.4, 1.2, 9.2], [0.3, 0.0, 0], 10), cam(30, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.9, 0.2, 0], 4.6], [17.6, [2.6, 0.2, 0], 5.6], [21.6, [-2.9, 0.2, 0], 4.6], [25.4, [2.6, 0.2, 0], 5.6]]),
       shots: shots(7),
-      model: { text: 'our toy of START\'s balance: reset iff mismatch 1 − 10·R(t)/R_peak > vigilance 0.5', up: 0.86 },
+      model: { text: 'our toy of START\'s balance: reset iff mismatch 1 − 10·R(t)/Rₚₑₐₖ > vigilance 0.5', up: 0.86 },
     },
     {
       id: 'tide-gate', dur: 30, title: 'A tide that floods the gate at high water',
@@ -109,7 +110,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'Three competences: fast attention, timed responding, timed persistence and orienting inhibition.' },
         { at: 21.4, say: 'Each needs the others: untimed, the first distraction resets the plan.' },
       ],
-      camera: [cam(1.6, [-1.0, 1.0, 9.0], [-0.4, 0.0, 0], 10), cam(13, [0.6, 1.4, 9.4], [0.2, 0.0, 0], 10), cam(26, [0.0, 1.2, 9.8], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [-1.0, 1.0, 9.0], [-0.4, 0.0, 0], 10), cam(13, [0.6, 1.4, 9.4], [0.2, 0.0, 0], 10), cam(26, [0.0, 1.2, 9.8], [0, 0.0, 0], 10.5)], [[0, [-3.25, 0.2, 0], 3.9], [13.4, [0.3, 0.2, 0], 4.8], [17.4, [1.4, 0.2, 0], 5.4]]),
       shots: shots(6),
     },
     {
@@ -123,9 +124,9 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'The rates: mGluR calcium release, predicted in 1996, found from 1998.' },
         { at: 25.6, say: 'The same spectrum cancels expected dopamine bursts, and leaves dips.', concept: 'dopamine bursts and dips' },
       ],
-      camera: [cam(1.6, [0.0, 0.6, 9.8], [0, 0.0, 0], 10), cam(15, [0.4, 0.4, 9.2], [0.2, 0.0, 0], 10), cam(30, [0.0, 0.7, 10.0], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.0, 0], 10), cam(15, [0.4, 0.4, 9.2], [0.2, 0.0, 0], 10), cam(30, [0.0, 0.7, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.5, 0.2, 0], 5.4], [13.4, [2.75, 0.2, 0], 5.0], [17.4, [-2.5, 0.2, 0], 5.4], [21.6, [2.75, 0.2, 0], 5.0]]),
       shots: shots(7),
-      model: { text: 'our toy: Purkinje P = 1 − R(t)/R_peak, nuclei 0.05·dn/dt = −n + (1 − P)', up: 0.86 },
+      model: { text: 'our toy: Purkinje P = 1 − R(t)/Rₚₑₐₖ, nuclei 0.05·dn/dt = −n + (1 − P)', up: 0.86 },
     },
     {
       id: 'your-wheels', dur: 22, title: 'Set the delay yourself',
@@ -136,7 +137,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 13.4, say: 'Figure: so the brain keeps time without any clock at all?' },
         { at: 16.8, say: 'Ground: a choir of rates, and learning picks the voices. Next: c21.' },
       ],
-      camera: [cam(1.6, [-0.6, 0.8, 9.8], [-0.6, 0.1, 0], 10), cam(22, [-0.6, 0.8, 9.9], [-0.6, 0.1, 0], 10)],
+      camera: phonedAt([cam(1.6, [-0.6, 0.8, 9.8], [-0.6, 0.1, 0], 10), cam(22, [-0.6, 0.8, 9.9], [-0.6, 0.1, 0], 10)], [[0, [-1.6, 0.2, 0], 7.2], [4.6, [3.15, 0.2, 0], 5.0], [10.4, [-2.3, 0.2, 0], 6.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.6, dur: 1.0, stagger: 0.2 }, { at: 13.6, dur: 1.0, stagger: 0.2 }],
       model: { text: V.MODEL, up: 0.86 },
       hold: { at: 11.2, id: 'wheels' },

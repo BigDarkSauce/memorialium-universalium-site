@@ -16,8 +16,8 @@ export { win, lab, set, clamp01, ease, floor, strike, FLOOR_Y, textWidth, column
 const TOP = FLOOR_Y + 0.03; // the floor's top face
 const sh = (o = {}) => ({ ...(o.from !== undefined ? { from: o.from } : {}), ...(o.to !== undefined ? { to: o.to } : {}), ...(o.alpha !== undefined ? { alpha: o.alpha } : {}) });
 export const lerp = (a, b, u) => a + (b - a) * u;
-/** The width a text body really takes: the canvas measures symbols outside ASCII (↦, ℕ, ∎) in a wider fallback font. */
-export const wide = (t, h) => h * ([...t].reduce((s, c) => s + (c.charCodeAt(0) < 128 ? 0.6 : 1.0), 0) + 0.4);
+/** The width a line of letters takes: the shared cells of 0.6 em (js/core/cinema/type.js textWidth) plus 0.4 em of padding. */
+const lineWidth = (t, h) => textWidth(t, h) + 0.4 * h;
 export const litAt = (l, times) => times.reduce((k, t, i) => (l >= t ? i : k), -1);
 
 /** A string a viewer must read: a text body (letters stand in front of the face they belong to). */
@@ -52,7 +52,7 @@ export const guests = (id, xs, o = {}) => (xs.length ? { id, kind: 'spheres', ma
  * Its feet stand on the floor; the letters stand 0.17 in front of the slate (clear of the wooden frame).
  */
 export function proof(id, pos, lines, o = {}) {
-  const h = o.h ?? 0.17; const gap = o.gap ?? 1.6; const w = o.w ?? Math.max(1.6, ...lines.map((t) => wide(t, h))) + 0.6;
+  const h = o.h ?? 0.17; const gap = o.gap ?? 1.6; const w = o.w ?? Math.max(1.6, ...lines.map((t) => lineWidth(t, h))) + 0.6;
   const H = lines.length * h * gap + 0.3; const b = easel(id, { pos, size: [w, H], floorY: FLOOR_Y, ...sh(o) });
   const top = pos[1] + ((lines.length - 1) / 2) * h * gap;
   return [
@@ -133,7 +133,7 @@ export function tag(id, pos, words, o = {}) {
 }
 /** A stone plate standing on the floor with words on its face. */
 export function plate(id, x, words, o = {}) {
-  const h = o.h ?? 0.18; const w = Math.max(...words.map((s) => wide(s, h))) + 0.2; const H = words.length * h * 1.5 + 0.2; const z = o.z ?? 0.5;
+  const h = o.h ?? 0.18; const w = Math.max(...words.map((s) => lineWidth(s, h))) + 0.2; const H = words.length * h * 1.5 + 0.2; const z = o.z ?? 0.5;
   return [
     { id: `${id}-plate`, kind: 'slab', material: 'stone', channel: 1, tint: '#34312e', pos: [x, TOP + H / 2, z], size: [w, H, 0.06], g: 30, ...sh(o) },
     ...words.map((s, i) => txt(`${id}-w${i}`, s, [x, TOP + H / 2 + ((words.length - 1) / 2 - i) * h * 1.5, z + 0.03 + 0.13], { h, ink: (o.inks ?? [])[i] ?? o.ink ?? 'chalk', ...sh(o) })),

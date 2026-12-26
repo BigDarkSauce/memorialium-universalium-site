@@ -7,8 +7,13 @@
 import { floor, FLOOR_Y, strike } from './c04-parts.js';
 import { slate, txt, curve as tube } from './c03-kit.js';
 import { win, lab, set, clamp01, ease, cloud, trail, flame } from '../../../episodes/ep01-parts.js';
+import { easel } from './c09-kit.js';
+import { hourglass as glassProp, chain } from '../../../../core/cinema/props.js';
 
-export { slate, txt, tube, win, lab, set, clamp01, ease, cloud, trail, flame, floor, FLOOR_Y, strike };
+export { slate, txt, tube, win, lab, set, clamp01, ease, cloud, trail, flame, floor, FLOOR_Y, strike, easel, chain };
+
+/** The floor slab's upper face: where every foot stands. */
+export const FT = FLOOR_Y + 0.03;
 
 export const sh = (from, to, alpha) => ({ ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}), ...(alpha !== undefined ? { alpha } : {}) });
 export const cam = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
@@ -16,39 +21,65 @@ export const ids = (prefix, pieces) => pieces.map((p, i) => ({ ...p, id: `${pref
 export const FLAT = Object.freeze([Math.PI / 2, 0, 0]);
 const TAU = Math.PI * 2;
 
-/** A label slab of text the viewer must read, 0.13 in front of a stone face (c03-kit slate) under an id prefix. */
-export const board = (prefix, pos, lines, o) => ids(prefix, slate(pos, lines, o));
+/** A slate of text the viewer must read (c03-kit slate) under an id prefix; it hangs by the slates' convention (js/core/cinema/contact.js). */
+export const board = (prefix, pos, lines, o) => slate(pos, lines, o).map((p, i) => ({ ...p, id: i ? `${prefix}-slate-l${i}` : `${prefix}-slate` }));
+
+/** The width of the cast hourglass of size s (its turned base, js/core/cinema/props.js hourglass). */
+export const glassWidth = (s) => 2 * 1.2 * s * 0.24 * 1.36;
+/** Centres of a row of hourglasses of sizes ss standing side by side from x0, `gap` between their bases. */
+export function glassRow(ss, x0, gap = 0.07) {
+  let x = x0; return ss.map((s) => { const w = glassWidth(s); const c = x + w / 2; x += w + gap; return c; });
+}
 
 /**
- * A glass hourglass at x of size s (1 = 1.2 tall): brass caps, two glass bulbs; the top heap of sand shrinks and the bottom
- * one grows as u runs 0..1; while 0 < u < 1 a thin trickle falls. `blur` widens the bottom heap (the spread of its end).
+ * A cast hourglass (js/core/cinema/props.js hourglass: turned base and cap, three spindles, one glass wall) at x of size s
+ * (1 = 1.2 tall), u 0..1 of its sand run. Sand grains ride in the bulbs and the neck; `blur` widens the lower heap's grains
+ * (the spread of its end).
  */
-export function hourglass(p, x, s, u, { y0 = FLOOR_Y, z = 0, blur = 0, from, to, alpha, seed = 0 } = {}) {
-  const q = sh(from, to, alpha); const H = 1.2 * s; const r = 0.26 * s; const mid = y0 + 0.05 + H / 2; const k = clamp01(u);
-  const out = [
-    { id: `${p}-cb`, kind: 'disc', material: 'brass', channel: 1, pos: [x, y0 + 0.04, z], rot: FLAT, radius: r * 1.15, thick: 0.05, g: 24, ...q },
-    { id: `${p}-ct`, kind: 'disc', material: 'brass', channel: 1, pos: [x, y0 + 0.06 + H, z], rot: FLAT, radius: r * 1.15, thick: 0.05, g: 24, ...q },
-    { id: `${p}-gl`, kind: 'spheres', material: 'glass', channel: 1, radius: r, points: [[x, mid + r * 0.95, z], [x, mid - r * 0.95, z]], g: 50, k: 0.5, ...q },
-  ];
-  if (k < 0.98) out.push({ id: `${p}-st`, ...cloud('sand', [x, mid + r * (0.4 + 0.45 * (1 - k)) , z], [r * 0.6, r * 0.5 * (1 - k) + 0.01, r * 0.6], { g: Math.round(20 + 80 * s * (1 - k)), seed: seed + 1, from, to }) });
-  if (k > 0.02) out.push({ id: `${p}-sb`, ...cloud('sand', [x, mid - r * 1.5 + r * 0.25 * k, z], [r * (0.5 + 0.5 * blur), r * 0.4 * k + 0.01, r * (0.5 + 0.5 * blur)], { g: Math.round(20 + 80 * s * k), seed: seed + 2, from, to }) });
-  if (k > 0.01 && k < 0.99) out.push({ id: `${p}-tr`, ...trail('sand', [[x, mid, z], [x, mid - r * 1.2, z]], { g: 24, from, to, jitter: 0.01 }) });
-  return out;
-}
-
-/** A brass water wheel at c, radius r, turned to angle (radians); paddles are its teeth. */
-export const waterWheel = (p, c, angle, { r = 0.42, from, to, alpha } = {}) => ({ id: p, kind: 'gear', material: 'brass', channel: 2, pos: c, radius: r, teeth: 10, angle, thick: 0.16, g: 120, ...sh(from, to, alpha) });
-
-/** An iron bucket (a shallow pan) at c that pours a stream of water of strength s (0..1) down to y1. */
-export function bucket(p, c, s, { y1, from, to, alpha, r = 0.2 } = {}) {
-  const q = sh(from, to, alpha);
-  const out = [{ id: `${p}-b`, kind: 'bowl', material: 'iron', channel: 1, pos: c, radius: r, depth: 0.18, g: 40, ...q }];
-  if (s > 0.03) out.push({ id: `${p}-w`, ...trail('water', [[c[0] + r * 0.6, c[1] - 0.05, c[2]], [c[0] + r * 0.8, y1, c[2]]], { g: Math.round(10 + 50 * s), from, to, jitter: 0.015 + 0.02 * s }) });
+export function hourglass(p, x, s, u, { y0 = FT, z = 0, blur = 0, from, to, alpha, seed = 0 } = {}) {
+  const q = sh(from, to, alpha); const H = 1.2 * s; const r = H * 0.24; const k = clamp01(u);
+  const yb = y0 + H * 0.07; const mid = y0 + H * 0.5; const bulb = H * 0.43;
+  const out = glassProp(p, { foot: [x, y0, z], height: H, done: k, ...q }).pieces;
+  if (k < 0.98) out.push({ id: `${p}-st`, ...cloud('sand', [x, mid + bulb * 0.32 * (1 - k), z], [r * 0.9 * (1 - k) + 0.02, bulb * 0.5 * (1 - k) + 0.01, r * 0.9 * (1 - k) + 0.02], { g: Math.round(20 + 80 * s * (1 - k)), seed: seed + 1, from, to }) });
+  if (k > 0.02) out.push({ id: `${p}-sb`, ...cloud('sand', [x, yb + bulb * 0.22 * k, z], [r * (0.7 + 0.5 * blur), bulb * 0.4 * k + 0.01, r * (0.7 + 0.5 * blur)], { g: Math.round(20 + 80 * s * k), seed: seed + 2, from, to }) });
+  if (k > 0.01 && k < 0.99) out.push({ id: `${p}-tr`, ...trail('sand', [[x, mid, z], [x, yb + bulb * 0.4 * k, z]], { g: 24, from, to, jitter: 0.008 }) });
   return out;
 }
 
 /**
- * A chart board: a dark stone slab with chalk axes, standing at c (centre), w by h. Returns the board pieces and map(t, v) ->
+ * A brass water wheel at c, radius r, turned to angle (radians), its paddles the teeth; it turns on an iron axle held by a
+ * wooden post standing behind it on the floor (its foot runs back, or forward with `front` when a wall stands behind). `post`
+ * reaches higher when a bucket hangs from or rests on the same post.
+ */
+export const waterWheel = (p, c, angle, { r = 0.42, thick = 0.16, post = 0, front = false, from, to, alpha } = {}) => {
+  const q = sh(from, to, alpha); const zb = c[2] - thick / 2 - 0.06;
+  return [
+    { id: `${p}-wheel`, kind: 'gear', material: 'brass', channel: 2, pos: c, radius: r, teeth: 10, angle, thick, g: 120, ...q },
+    { id: `${p}-ax`, kind: 'bar', material: 'iron', channel: 1, a: [c[0], c[1], zb], b: [c[0], c[1], c[2] + thick / 2 + 0.03], thick: Math.max(0.02, r * 0.09), g: 8, ...q },
+    { id: `${p}-post`, kind: 'bar', material: 'wood', channel: 1, a: [c[0], FT, zb], b: [c[0], c[1] + Math.max(0.04, post), zb], thick: 0.045, g: 20, ...q },
+    { id: `${p}-foot`, kind: 'slab', material: 'wood', channel: 1, pos: [c[0], FT + 0.025, zb + (front ? 0.1 : -0.1)], size: [0.12, 0.05, 0.3], g: 10, ...q },
+  ];
+};
+
+/** A turned iron pail standing with its foot at c (a wall, a rolled lip), pouring a stream of strength s (0..1) down to y1 from its lip. */
+export function bucket(p, c, s, { y1, from, to, alpha, r = 0.2 } = {}) {
+  const q = sh(from, to, alpha); const h = r * 1.1;
+  const out = [{ id: `${p}-b`, kind: 'lathe', material: 'iron', channel: 1, pos: c, profile: [[0, 0], [r * 0.78, 0], [r, h], [r * 1.05, h * 1.02], [r * 0.95, h], [r * 0.74, h * 0.08], [0, h * 0.08]], g: 40, ...q }];
+  if (s > 0.03) out.push({ id: `${p}-w`, ...trail('water', [[c[0] + r, c[1] + h, c[2]], [c[0] + r * 1.2, y1, c[2]]], { g: Math.round(10 + 50 * s), from, to, jitter: 0.015 + 0.02 * s }) });
+  return out;
+}
+
+/** A brass dish standing on the floor at foot holding a heap of gold whose radius is 0.06 + 0.16·√fill (what its wheel learned). */
+export function goldPan(p, foot, fill, { from, to, alpha } = {}) {
+  const q = sh(from, to, alpha); const R = 0.06 + 0.16 * Math.sqrt(clamp01(fill)); const D = 0.25;
+  return [
+    { id: `${p}-dish`, kind: 'lathe', material: 'brass', channel: 1, pos: foot, profile: [[0, 0], [D * 0.6, 0], [D * 0.62, 0.012], [D, 0.05], [D * 1.04, 0.06], [D * 0.97, 0.058], [D * 0.6, 0.022], [0, 0.022]], g: 40, ...q },
+    { id: `${p}-gold`, kind: 'lathe', material: 'gold', channel: 3, pos: [foot[0], foot[1] + 0.02, foot[2]], profile: [[0, 0], [R, 0], [R * 0.55, R * 0.3], [0, R * 0.4]], g: 30, ...q },
+  ];
+}
+
+/**
+ * A chart board: a dark stone slab with chalk axes on an easel, centred at c, w by h. Returns the board pieces and map(t, v) ->
  * [x, y, z] for curves drawn 0.1 in front, with t in [0, T] and v in [0, vmax].
  */
 export function chart(p, c, w, h, { T, vmax, from, to, alpha, tint = '#3a3631' } = {}) {
@@ -57,6 +88,8 @@ export function chart(p, c, w, h, { T, vmax, from, to, alpha, tint = '#3a3631' }
   const pieces = [
     { id: `${p}-s`, kind: 'slab', material: 'stone', channel: 1, tint, pos: c, size: [w, h, 0.1], g: 160, k: 0.4, ...q },
     { id: `${p}-ax`, kind: 'tubes', material: 'chalk', channel: 2, paths: [[[x0, y0 + Hh, cz + 0.08], [x0, y0, cz + 0.08], [x0 + W, y0, cz + 0.08]]], thick: 0.015, g: 40, straight: true, ...q },
+    // the board stands on a wooden easel: a ledge under its lower edge and two posts behind it to the floor
+    ...easel(`${p}-ez`, { x: [cx - w / 2, cx + w / 2], y: [cy - h / 2, cy + h / 2], z: cz, d: 0.1, floorY: FT, from, to }),
   ];
   return { pieces, map, x0, y0, W, H: Hh };
 }

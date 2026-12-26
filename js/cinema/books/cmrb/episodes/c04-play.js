@@ -15,6 +15,7 @@
  *   coda           Figure and Ground; next station
  */
 import { indexOf } from '../../../dive-kit.js';
+import { phonedAt } from './c04-parts.js';
 import { part } from '../../../dive-kit.js';
 import { f3, GATE_STEP, DIP_STEADY, NOVEL_BIG, NOVEL_SMALL, SLIP_TRUE, SLIP_PRINTED, CHANNELS, HETER, DESSERT, DESSERT_HETER, IU, IU_LEVELS } from './c04-values.js';
 
@@ -39,7 +40,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 18.6, say: 'The wallpaper is there between meals too: it predicts nothing, so stays unlearned.' },
         { at: 23.4, say: 'CogEM\'s resonance binds knowing, feeling, wanting and doing to the bell.' },
       ],
-      camera: [at(0, [0.2, 1.2, 10.4], [0, 0.2, 0], 9.5), at(14, [0.6, 0.8, 9.6], [0.2, 0.1, 0], 9), at(28, [0.0, 1.0, 9.8], [0.1, 0.4, 0], 9)],
+      camera: phonedAt([at(0, [0.2, 1.2, 10.4], [0, 0.2, 0], 9.5), at(14, [0.6, 0.8, 9.6], [0.2, 0.1, 0], 9), at(28, [0.0, 1.0, 9.8], [0.1, 0.4, 0], 9)], [[0, [0.1, 0.6, 0], 7.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 14.2, dur: 1.6, stagger: 0.3 }, { at: 23.6, dur: 2.0, stagger: 0.4, lift: 0.5 }],
       model: { text: 'our model of learning: weights move only by surprise', up: 0.86 },
     },
@@ -54,7 +55,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.6, say: 'At the mismatch nobody knows which cue failed: arousal reaches them all.' },
         { at: 26.6, say: 'The gust only resets and searches; matching the new outcome picks the cue.' },
       ],
-      camera: [at(2, [0.4, 1.0, 10.2], [0.3, 0.2, 0], 9.5), at(16, [0.2, 0.8, 9.8], [0.3, 0.2, 0], 9.5), at(30, [0.0, 0.9, 10.0], [0.2, 0.2, 0], 9.5)],
+      camera: phonedAt([at(2, [-1.8, 1.4, 10.4], [-1.9, 0.8, 0], 9.6), at(16, [-2.0, 1.2, 10.0], [-1.9, 0.8, 0], 9.6), at(30, [-2.1, 1.3, 10.2], [-2.0, 0.8, 0], 9.6)], [[0, [-1.7, 0.8, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.0, dur: 1.6, stagger: 0.3 }, { at: 13.8, dur: 1.4, stagger: 0.3 }, { at: 16.4, dur: 1.4, stagger: 0.3 }, { at: 22.8, dur: 1.6, stagger: 0.4, lift: 0.4 }],
       model: { text: 'our model: learning only from surprise', up: 0.86 },
     },
@@ -68,7 +69,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 18.0, say: 'Repeated relief cancels learned fear: extinction. Then exploring is free again.' },
         { at: 22.0, say: 'Preferences shift too: the peak shift dive goes deeper.', concept: 'peak shift' },
       ],
-      camera: [at(2, [0.2, 0.9, 9.6], [0.2, 0.3, 0], 8.5), at(26, [0.6, 1.1, 9.4], [0.3, 0.3, 0], 8.5)],
+      camera: phonedAt([at(2, [0.2, 1.3, 9.8], [0.2, 0.7, 0], 9), at(26, [0.6, 1.5, 9.6], [0.3, 0.7, 0], 9)], [[0, [0, 0.8, 0], 5.6], [18.0, [0, 0.8, 0], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 18.2, dur: 1.6, stagger: 0.3 }],
     },
     {
@@ -82,7 +83,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 20.2, say: `Step S from 1 to 3: T leaps to ${f3(GATE_STEP.overshoot)}, then sinks to ${f3(GATE_STEP.habituated)}.` },
         { at: 24.6, say: `Back to 1: T dips to ${f3(GATE_STEP.undershoot)}, then recovers. Overshoot, habituation, undershoot.` },
       ],
-      camera: [at(2, [0.4, 1.6, 10.0], [0.4, 0.2, 0], 9.5), at(18, [0.4, 1.4, 9.6], [0.4, 0.2, 0], 9.5), at(30, [-0.2, 1.6, 9.4], [0.0, 0.0, 0], 9)],
+      camera: phonedAt([at(2, [0.4, 1.6, 10.0], [0.4, 0.2, 0], 9.5), at(18, [0.4, 1.4, 9.6], [0.4, 0.2, 0], 9.5), at(30, [0.1, 1.6, 9.4], [0.3, 0.0, 0], 9)], [[0, [-2.15, 0.3, 0], 4.3], [5.0, [2.45, 1.0, 0], 4.7], [16.4, [-2.15, 0.5, 0], 4.3], [20.2, [2.45, 0.0, 0], 4.7]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.2 }, { at: 12.8, dur: 1.2, stagger: 0.2 }, { at: 16.6, dur: 1.2, stagger: 0.2 }],
     },
     {
@@ -98,7 +99,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 29.8, say: 'As the ON cistern refills, relief fades by e^−1.5 per unit time.' },
         { at: 34.0, say: 'Water is kept; transmitter is made and destroyed. No wheel has a flywheel.' },
       ],
-      camera: [at(2, [0.0, 1.2, 10.6], [0.0, 0.3, 0], 10), at(20, [0.0, 1.0, 10.2], [0.0, 0.3, 0], 10), at(38, [0.3, 1.2, 10.4], [0.0, 0.3, 0], 10)],
+      camera: phonedAt([at(2, [0.0, 1.2, 10.6], [0.0, 0.3, 0], 10), at(20, [0.0, 1.0, 10.2], [0.0, 0.3, 0], 10), at(38, [0.3, 1.2, 10.4], [0.0, 0.3, 0], 10)], [[0, [-0.28, 0.2, 0], 8.5]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.2, stagger: 0.2 }, { at: 25.8, dur: 1.2, stagger: 0.2 }],
       hold: { at: 36.0, id: 'dipole' },
     },
@@ -112,7 +113,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 18.4, say: `Its numerator gives ${f3(SLIP_PRINTED)} where the true rebound is ${f3(SLIP_TRUE)}.` },
         { at: 22.4, say: 'Checked case: A=2, B=1, I=1, J=2, ΔI=3.' },
       ],
-      camera: [at(2, [0.2, 1.1, 10.4], [0.2, 0.3, 0], 10), at(26, [0.6, 1.0, 10.0], [0.6, 0.4, 0], 9.5)],
+      camera: phonedAt([at(2, [0.2, 1.1, 10.4], [0.2, 0.3, 0], 10), at(26, [0.6, 1.0, 10.0], [0.6, 0.4, 0], 9.5)], [[0, [-0.28, 0.2, 0], 8.5], [14.0, [-0.05, 0.6, 0], 9.6]]),
       shots: [{ at: 0.4, dur: 2.4, stagger: 0.5, lift: 0.6 }, { at: 14.2, dur: 1.4, stagger: 0.3 }, { at: 18.6, dur: 1.2, stagger: 0.2 }],
     },
     {
@@ -139,7 +140,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'The Golden Mean: an Inverted U, depressed at both ends in different ways.', concept: 'Golden Mean and Inverted U' },
         { at: 26.8, say: 'Underarousal is proposed for ADHD, overarousal for schizophrenia; stimulants raise arousal toward the mean.' },
       ],
-      camera: [at(2, [0.2, 1.0, 10.4], [0.2, 0.3, 0], 10), at(16, [0.4, 0.9, 10.0], [0.4, 0.3, 0], 10), at(32, [0.6, 1.0, 10.0], [0.6, 0.3, 0], 10)],
+      camera: phonedAt([at(2, [0.2, 1.0, 10.4], [0.2, 0.3, 0], 10), at(16, [0.4, 0.9, 10.0], [0.4, 0.3, 0], 10), at(32, [0.6, 1.0, 10.0], [0.6, 0.3, 0], 10)], [[0, [-3.0, -0.2, 0], 4.0], [4.6, [1.78, 0.7, 0], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.4, stagger: 0.3 }, { at: 17.6, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our parameters: A = B = 1, Γ = 0.5', up: 0.86 },
     },
@@ -151,7 +152,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 10.0, say: 'Figure: and too little or too much arousal both dull it.' },
         { at: 13.6, say: 'Next: c05, constructing reality: boundaries, surfaces and painters.' },
       ],
-      camera: [at(2, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 9), at(18, [0.0, 1.4, 11.0], [0.0, 0.2, 0], 9.5)],
+      camera: phonedAt([at(2, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 9), at(18, [0.0, 1.4, 11.0], [0.0, 0.2, 0], 9.5)], [[0, [-0.28, 0.0, 0], 8.5]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],

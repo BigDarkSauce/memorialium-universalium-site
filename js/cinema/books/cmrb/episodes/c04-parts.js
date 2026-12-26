@@ -6,6 +6,8 @@
  */
 import { textWidth } from '../../../dive-kit.js';
 import { sampleAt } from '../../../../core/cmrb/gate.js';
+import { jar } from '../../../../core/cinema/props.js';
+import { path } from '../../../camera.js';
 
 export const FLOOR_Y = -1.92;
 export const floor = (id, o = {}) => ({ id, kind: 'slab', material: 'stone', channel: 1, tint: '#2e2b28', pos: [0, FLOOR_Y, 0], size: [12, 0.06, 4], g: 180, k: 0.35, ...o });
@@ -23,6 +25,16 @@ export function cistern(id, c, level, { w = 1.3, h = 1.4, d = 1.0, from, to, alp
     { id: `${id}-water`, kind: 'water', material: 'water', channel: 2, pos: [x, yl, z], radius: Math.min(w, d) / 2 - 0.06, ripples: 2, g: 160, k: 0.9, ...sh },
     { id: `${id}-line`, kind: 'bar', material: 'brass', channel: 1, a: [x - w / 2, yl, z + d / 2 + 0.04], b: [x + w / 2, yl, z + d / 2 + 0.04], thick: 0.025, g: 30, ...sh },
   ];
+}
+
+/**
+ * A cistern as a real glass jar (js/core/cinema/props.js jar) standing on the floor at foot: the liquid fills level 0..1 of
+ * it (the same computed level the stone cistern took), with a water surface on top. Returns { pieces, at } (at: surface, rim).
+ */
+export function cask(id, foot, level, { radius = 0.6, height = 1.4, from, to, alpha } = {}) {
+  const sh = { ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}), ...(alpha !== undefined ? { alpha } : {}) };
+  const j = jar(`${id}-jar`, { foot, height, radius, level, liquid: 'water', ...sh });
+  return { at: j.at, pieces: [...j.pieces, { id: `${id}-jar-water`, kind: 'water', material: 'water', channel: 2, pos: j.at.surface, radius: radius * 0.86, ripples: 2, g: 140, k: 0.9, ...sh }] };
 }
 
 /** An iron water wheel. */
@@ -64,4 +76,24 @@ export function trace(id, fn, { x0, x1, xNow = x1, n = 48, map, material = 'gold
 export function curve(id, fn, { x0, x1, n = 40, map, material = 'chalk', thick = 0.03, channel = 2, from, to, alpha, tint }) {
   const path = Array.from({ length: n }, (_, i) => { const x = x0 + ((x1 - x0) * i) / (n - 1); return map(x, fn(x)); });
   return { id, kind: 'tubes', material, channel, paths: [path], thick, g: 160, ...(tint ? { tint } : {}), ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}), ...(alpha !== undefined ? { alpha } : {}) };
+}
+
+/**
+ * Camera keys (each { at, pos, look, span }) with what a phone shows (docs/MAKING-OBJECTS.md "On a phone"): frames are
+ * [t, look, span], each held from its t until the next begins. New keys sit on the desktop flight at those moments (one 0.8 s
+ * before a change, so a framing holds until its caption moves on, and one at the change); every key carries the phone frame
+ * active at its time. Desktop ignores `phone`.
+ */
+export function phonedAt(keys, frames) {
+  const fly = path(keys.map((k) => ({ t: k.at, pos: k.pos, look: k.look })));
+  const spanAt = (t) => { const i = keys.findIndex((k) => k.at > t); if (i <= 0) return (i === 0 ? keys[0] : keys.at(-1)).span; const a = keys[i - 1]; const b = keys[i]; return a.span + ((b.span - a.span) * (t - a.at)) / (b.at - a.at); };
+  const times = new Set(keys.map((k) => k.at));
+  frames.forEach(([t], i) => { if (i === 0) return; times.add(t); if (t - 0.8 > frames[i - 1][0]) times.add(Math.round((t - 0.8) * 100) / 100); });
+  const active = (t) => frames.filter(([s]) => s <= t + 1e-9).at(-1) ?? frames[0];
+  const r3 = (v) => v.map((x) => Math.round(x * 1000) / 1000);
+  return [...times].sort((a, b) => a - b).map((t) => {
+    const own = keys.find((k) => k.at === t); const c = fly(t);
+    const [, look, span] = active(t);
+    return { ...(own ?? { at: t, pos: r3(c.pos), look: r3(c.look), span: Math.round(spanAt(t) * 100) / 100 }), phone: { look, span } };
+  });
 }

@@ -76,26 +76,26 @@ const sealsSet = set('se', (l) => {
     ]),
     { id: 'se-ofan', kind: 'tubes', material: 'thread', channel: 1, paths: OX.map((x) => [[SAMPLER[0], SAMPLER[1] - 0.12, SAMPLER[2] + 0.26], [x, FY + 0.05, ZROW - 0.3]]), thick: 0.012, straight: true, g: 60, from: 3 },
     ...slate('se-slate', [0.3, 1.95, -0.9], [
-      { text: 'z_ij: trace from feature i to category j', from: 0 },
-      { text: 'instar: dz/dt = f_j(x_j) [h_i(x_i) − z_ij]', from: 1 },
-      { text: 'z(t) = h + (z0 − h) e^(−f t)', from: 1 },
-      { text: 'f_j = 0  ⇒  dz/dt = 0;  decay: dz/dt = −Mz + f h', from: 2 },
-      { text: 'outstar: dz/dt = M f_i(x_i) [h_j(x_j) − z_ij]', from: 3 },
+      { text: 'zᵢⱼ: trace from feature i to category j', from: 0 },
+      { text: 'instar: dz/dt = fⱼ(xⱼ) [hᵢ(xᵢ) − zᵢⱼ]', from: 1 },
+      { text: 'z(t) = h + (z₀ − h) e⁻ᶠᵗ', from: 1 },
+      { text: 'fⱼ = 0  ⇒  dz/dt = 0;  decay: dz/dt = −Mz + f h', from: 2 },
+      { text: 'outstar: dz/dt = M fᵢ(xᵢ) [hⱼ(xⱼ) − zᵢⱼ]', from: 3 },
     ], { h: 0.16 }),
   ];
 }, (l, end) => {
   const tm = tmSeal(l); const z = V.instarAt(tm); const zd = V.decayAt(tm);
   return [
-    lab('cand', 'category j: its candle is the gate f_j', [CAND[0], CAND[1] + 1.05, CAND[2]], { tone: 'ember', size: 'xs', alpha: win(l, 1.0, 1.6, 8.6, 9.0) }),
-    lab('fan', 'fan-in: many features, one category', [CAND[0], CAND[1] + 1.05, CAND[2]], { tone: 'thread', size: 'xs', alpha: win(l, 4.8, 5.4, 8.6, 9.0) }),
+    lab('cand', 'category j: its candle is the gate fⱼ', [CAND[0], CAND[1] + 1.05, CAND[2]], { tone: 'ember', size: 'xs', alpha: win(l, 1.0, 1.6, 8.6, 9.0) }),
+    lab('fan', 'fan-in: many features, one category', [CAND[0], CAND[1] + 0.65, CAND[2]], { tone: 'thread', size: 'xs', alpha: win(l, 4.8, 5.4, 8.6, 9.0) }),
     lab('z', `wax z = ${vec(z)}  (model t = ${f2(tm)})`, [-2.5, FY + 2.85, ZROW], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
     lab('h', `sand h = ${vec(l < 17.8 ? V.H : SHIFTED, 1)}`, [-2.5, FY + 2.5, ZROW], { tone: 'light', size: 'xs', alpha: end(9.6) }),
     lab('dec', `passive decay: ${vec(zd)}`, [0.7, FY + 0.45, ZROW + 0.8], { tone: 'dim', size: 'xs', alpha: win(l, 19.0, 19.6, 25.6, 26.0) }),
-    lab('date', 'laws of 1967-68 (PNAS); later in Kohonen\'s maps and counterpropagation', [0.9, 1.0, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 13.4, 14.0, 17.2, 17.6) }),
+    lab('date', '1967-68 laws (PNAS), later Kohonen\'s maps', [0.9, 0.25, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 13.4, 14.0, 17.2, 17.6) }),
     lab('alt', `two patterns alternating: the wax settles at their average ${vec(V.ALTERNATE, 3)}`, [0.9, 1.0, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 22.2, 22.8, 25.6, 26.0) }),
     lab('out', 'outstar: the sampler\'s fan learns the row\'s pattern', [2.3, FY + 2.4, ZROW], { tone: 'gold', size: 'xs', alpha: end(27.0) }),
     lab('hebb', `growth only, dz/dt = h for 10 units: ${vec(V.HEBB, 1)}, unbounded`, [0.9, 1.0, 0.4], { tone: 'ember', size: 'xs', alpha: end(30.6) }),
-    lab('brk', 'heat does not move weights: correlated activity does', [0.9, 1.0, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 17.8, 18.4, 21.4, 21.8) }),
+    lab('brk', 'heat does not move weights: correlated activity does', [0.9, 0.25, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 17.8, 18.4, 21.4, 21.8) }),
   ];
 });
 
@@ -119,8 +119,8 @@ const dotSet = set('dp', (l) => {
     { id: 'dp-wind', kind: 'tubes', material: 'brass', channel: 3, paths: [[[POLE_X, VB + 2.4, 0.8], [POLE_X + 0.8 * 1.3, VB + 2.4 + 0.6 * 1.3, 0.8]]], thick: 0.04, straight: true, g: 40 },
     { id: 'dp-smoke', kind: 'cloud', material: 'smoke', body: false, g: 700, k: 0.8, points: (j) => { const s = ((j * 0.618034) % 1) * 7; const lane = (j % 7) - 3; return [-4.6 + 0.8 * s + lane * 0.12, VB + 0.4 + 0.6 * s - lane * 0.16 + Math.sin(j) * 0.04, -0.6 + ((j * 0.37) % 1) * 1.2]; } },
     ...slate('dp-slate', [2.9, 2.35, -1.6], [
-      { text: 'T_j = Σ S_k z_kj = S · z_j', from: 0 },
-      { text: '    = |S| |z_j| cos θ_j', from: 0 },
+      { text: 'Tⱼ = Σ Sₖ zₖⱼ = S · zⱼ', from: 0 },
+      { text: '    = |S| |zⱼ| cos θⱼ', from: 0 },
       { text: `T = (${V.CHOICE.T.map(f2).join(', ')})`, from: 1 },
       { text: 'z₁ ← z₁ + 0.5 (S − z₁)', from: 2 },
     ], { h: 0.2 }),
@@ -129,7 +129,7 @@ const dotSet = set('dp', (l) => {
   const z1 = zOne(l); const T1 = V.A.choice(V.S, [z1]).T[0]; const cos = V.A.cosine(V.S, z1);
   return [
     lab('S', `wind S = ${vec(V.S, 1)}`, [POLE_X + 1.25, VB + 2.55, 0.8], { tone: 'light', size: 'sm', alpha: end(1.0) }),
-    ...V.ZV.map((z, j) => lab(`z${j}`, `z${j + 1} = ${vec(j === 0 ? z1 : z, 3)}`, [VX[j] - 0.8, VB + 0.95, 0.3], { tone: 'gold', size: 'xs', alpha: end(1.4 + 0.3 * j) })),
+    ...V.ZV.map((z, j) => lab(`z${j}`, `z${j + 1} = ${vec(j === 0 ? z1 : z, 3)}`, [VX[j] - 0.8, VB + 0.95 + (j === 1 ? 0.5 : 0), 0.3], { tone: 'gold', size: 'xs', alpha: end(1.4 + 0.3 * j) })),
     lab('T1', `T₁ = ${f3(T1)} · cos θ₁ = ${f3(cos)}`, [VX[0] - 0.8, VB + 0.6, 0.3], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
     lab('T', `T₂ = ${f2(V.CHOICE.T[1])} · T₃ = ${f2(V.CHOICE.T[2])}`, [VX[2] - 0.8, VB + 0.6, 0.3], { tone: 'light', size: 'xs', alpha: end(13.6) }),
     lab('rand', 'untuned weights: tiny inputs, chance winners', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: win(l, 26.2, 26.8, 29.0, 29.4) }),
@@ -152,9 +152,9 @@ const cupsSet = set('mc', (l) => {
     // feedback: four groups run side by side from the same start
     ...V.PUMPS.flatMap((p, k) => { const x = V.runAt(k, tm); return x.flatMap((v, i) => cup(`mc-r${k}${i}`, [GX[k] + (i - 1.5) * CUP_DX, FY, 0], v, { h: CUP_H, w: 0.36, from: 2 })); }),
     ...slate('mc-slate', [0, 1.6, -0.6], [
-      { text: 'dx_i/dt = −A x_i + (B − x_i) I_i − x_i Σ_{k≠i} I_k', from: 0, to: 2 },
-      { text: 'x_i = B I_i / (A + I) = B (I_i/I) · I/(A + I)', from: 1, to: 2 },
-      { text: 'dx_i/dt = −A x_i + (B − x_i) f(x_i) − x_i Σ_{k≠i} f(x_k)', from: 2 },
+      { text: 'dxᵢ/dt = −A xᵢ + (B − xᵢ) Iᵢ − xᵢ Σ(k≠i) Iₖ', from: 0, to: 2 },
+      { text: 'xᵢ = B Iᵢ / (A + I) = B (Iᵢ/I) · I/(A + I)', from: 1, to: 2 },
+      { text: 'dxᵢ/dt = −A xᵢ + (B − xᵢ) f(xᵢ) − xᵢ Σ(k≠i) f(xₖ)', from: 2 },
     ], { h: 0.17 }),
   ];
 }, (l, end) => {
@@ -163,7 +163,7 @@ const cupsSet = set('mc', (l) => {
   return [
     lab('ff', `x = ${vec(ff, 3)} · total ${f3(tot)} < B = 1`, [-0.4, FY + CUP_H + 0.35, 0.3], { tone: 'gold', size: 'sm', alpha: win(l, 9.2, 9.8, 17.6, 18.0) }),
     lab('in', `inputs ${up < 0.5 ? '1, 2, 3, 4' : '10, 20, 30, 40'} (iron, log scale)`, [-0.4, FY - 0.25, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 17.6, 18.0) }),
-    ...V.PUMPS.map((p, k) => lab(`g${k}`, `${p.name}: ${V.runAt(k, tm).map(f2).join(' ')}`, [GX[k], FY + CUP_H + 0.3, 0.3], { tone: k === 3 ? 'gold' : 'light', size: 'xs', alpha: end(19.0 + 0.3 * k) })),
+    ...V.PUMPS.map((p, k) => lab(`g${k}`, `${p.name}: ${V.runAt(k, tm).map(f2).join(' ')}`, [GX[k], FY + CUP_H + 0.3 + [0, 0.55, 1.1, 0][k], 0.3], { tone: k === 3 ? 'gold' : 'light', size: 'xs', alpha: end(19.0 + 0.3 * k) })),
     lab('start', `all start at ${V.X0.map(f2).join(', ')}`, [0, FY - 0.25, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 18.6, 19.2, 22.0, 22.4) }),
     lab('noise', 'linear amplifies noise too; faster suppresses all but the largest', [0, FY - 0.25, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 26.2, 26.6) }),
     lab('brk', 'cells conserve no fluid: saturation and the off-surround bound the total', [0, FY - 0.25, 0.6], { tone: 'dim', size: 'xs', alpha: end(27.0) }),
@@ -201,16 +201,16 @@ const resealSet = set('rs', (l) => {
     beads('rs-newOff', notIn(ALL, H_), [PX[2], NEW_Y, 0.02], { cell: NEW_CELL, mat: 'stone', tint: '#c9c3b6', from: 3, alpha: 1 - trim }),
     ...slate('rs-slate', [-0.2, 2.15, -0.5], [
       { text: 'X* = I ∧ V   ·   match = |X*| / |I|', from: 1 },
-      { text: 'resonance:  w ← I ∧ w;  share moved 1 − e^(−t/τ)', from: 2 },
+      { text: 'resonance:  w ← I ∧ w;  share moved 1 − exp(−t/τ)', from: 2 },
       { text: 'new category: w = 1 1 … 1, then w ← I ∧ w', from: 3 },
     ], { h: 0.18, from: 1 }),
   ];
 }, (l, end) => [
   lab('I', 'input C in the wax', [PX[0], PY - 0.95, 0.3], { tone: 'light', size: 'sm', alpha: end(1.0) }),
-  lab('V', l < 19.4 ? 'prototype V = A ∧ B' : 'prototype now X*', [PX[1], PY - 0.95, 0.3], { tone: 'gold', size: 'sm', alpha: end(1.4) }),
+  lab('V', l < 19.4 ? 'prototype V = A ∧ B' : 'prototype now X*', [PX[1], PY - 1.4, 0.3], { tone: 'gold', size: 'sm', alpha: end(1.4) }),
   lab('X', `X*: ${V.A.size(V.C_STAR)} kept, ${V.A.size(V.letter('C')) - V.A.size(V.C_STAR)} suppressed`, [PX[2], PY - 0.95, 0.3], { tone: 'gold', size: 'sm', alpha: win(l, 9.6, 10.2, 26.0, 26.4) }),
-  lab('sum', 'several active categories would add their expectations', [0, -1.25, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
-  lab('pn', 'a resonant match: the processing negativity (PN)', [0, -1.25, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 18.6, 19.2, 21.4, 21.8) }),
+  lab('sum', 'several active categories would add their expectations', [0, -1.75, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
+  lab('pn', 'a resonant match: the processing negativity (PN)', [0, -1.75, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 18.6, 19.2, 21.4, 21.8) }),
   lab('t', `20 ms: ${V.pc(V.RESET_SHARE)}% · 300 ms: ${V.pc(V.RESON_SHARE)}%`, [-1.0, FY + 0.1, 1.5], { tone: 'gold', size: 'xs', alpha: win(l, 22.0, 22.6, 26.0, 26.4) }),
   lab('new', 'blank ring: all on, then trimmed to H', [PX[2], NEW_Y - 0.6, 0.3], { tone: 'light', size: 'xs', alpha: end(26.8) }),
   lab('osc', 'order-preserving limit cycles keep relative sizes in every phase', [-1.5, -1.25, 0.6], { tone: 'dim', size: 'xs', alpha: end(30.2) }),

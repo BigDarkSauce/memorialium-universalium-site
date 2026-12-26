@@ -22,6 +22,18 @@ import { indexOf, part } from '../../../dive-kit.js';
 import * as V from './gf06-values.js';
 
 const at = (t, pos, look, span = 10) => ({ at: t, pos, look, span });
+const lerp3 = (a, b, s) => a.map((x, i) => x + (b[i] - x) * s);
+/**
+ * Camera keys with a phone framing: frames [[t, { look, span } | null], ...] sorted by t. A key is added at each frame time
+ * (on the line between the film's keys), and every key carries the framing of the last frame at or before it (desktop ignores it).
+ */
+const phoned = (keys, frames) => [...new Set([...keys.map((k) => k.at), ...frames.map(([t]) => t)])].sort((a, b) => a - b).map((t) => {
+  let k = keys.find((x) => x.at === t);
+  if (!k) { const i = keys.findIndex((x) => x.at > t); const a = keys[i - 1]; const b = keys[i]; const u = (t - a.at) / (b.at - a.at); k = { at: t, pos: lerp3(a.pos, b.pos, u), look: lerp3(a.look, b.look, u), span: a.span + (b.span - a.span) * u }; }
+  const fr = frames.filter(([ft]) => ft <= t).pop(); return fr?.[1] ? { ...k, phone: fr[1] } : k;
+});
+// phone framings of the hotel: the first seats while seat 0 comes free, the whole row and its clock for the odd and even
+const SEATS_FEW = { look: [-4.2, -0.3, 0], span: 3.8 }; const SEATS_ALL = { look: [-1.6, -0.3, 0], span: 8.4 };
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, camera: s.camera.map((c) => (c.at >= s.dur - 0.01 ? { ...c, at: s.dur - 1.6 } : c)), shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
 const first = { dur: 3.0, stagger: 0.6, lift: 0.8 };
 const step = (t) => ({ at: t, dur: 1.0, stagger: 0.2 });
@@ -74,7 +86,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 12.8, say: 'An endless coach: n ↦ 2n. Every odd seat comes free.' },
         { at: 17.0, say: 'A whole the size of its part: impossible when finite.' },
       ],
-      camera: [at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(21, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)],
+      camera: phoned([at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(21, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)], [[0, null], [4.0, null], [4.6, SEATS_FEW], [12.4, SEATS_FEW], [13.0, SEATS_ALL]]),
       shots: [{ at: 0.4, ...first }, step(4.4), step(12.8)],
     },
     {

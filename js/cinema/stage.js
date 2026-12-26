@@ -52,13 +52,16 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c' } =
       seen.add(l.id);
       let el = pool.get(l.id);
       if (!el) { el = document.createElement('span'); el.className = 'cine-label'; layer.appendChild(el); pool.set(l.id, el); }
-      if (el.textContent !== l.text) el.textContent = l.text;
+      if (el.textContent !== l.text) { el.textContent = l.text; el.muWidth = 0; }
       el.dataset.tone = l.tone ?? 'sand';
       el.dataset.size = l.size ?? 'md';
       el.toggleAttribute('data-badge', String(l.id).startsWith('badge.')); // a model badge: the phone keeps it clear of the top bar (css/cinema.css)
       if (l.lang) el.lang = l.lang; else el.removeAttribute('lang');
-      const [x, y, ok] = project(l.at);
+      const [px, y, ok] = project(l.at);
       el.hidden = !ok || (l.alpha ?? 1) < 0.02;
+      // A label stays whole on the screen: near an edge it moves in by what would be cut (its width is measured once per text).
+      if (!el.hidden && (!el.muWidth || el.muHost !== host.clientWidth)) { el.muWidth = el.offsetWidth; el.muHost = host.clientWidth; }
+      const room = Math.min(host.clientWidth, (el.muWidth ?? 0) + 12) / 2; const x = Math.max(room, Math.min(host.clientWidth - room, px));
       el.style.opacity = String(Math.max(0, Math.min(1, l.alpha ?? 1)));
       el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -50%)`;
     }

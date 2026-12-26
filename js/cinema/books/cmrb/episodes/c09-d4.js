@@ -173,7 +173,7 @@ const htSet = set('ht', (l) => [
   ...PORTS.slice(1).map((c, j) => ({ id: `ht-box${j}`, kind: 'slab', material: 'glass', channel: 3, pos: [c[0], -1.1, c[2]], size: [1.5, 0.9, 1.2], g: 60, from: 2 })),
   ...slate('ht-slate', [0, 1.0, -1.6], [
     { text: `p = T/ΣT = ${vec(V.SHARES, 3)}`, from: 0 },
-    { text: `reject 1:  p_k / (1 − p_1) = ${vec(V.COND, 3)}`, from: 1 },
+    { text: `reject 1:  pₖ / (1 − p₁) = ${vec(V.COND, 3)}`, from: 1 },
     { text: 'IF features in box THEN port', from: 2 },
   ], { h: 0.2 }),
 ], (l, end) => [

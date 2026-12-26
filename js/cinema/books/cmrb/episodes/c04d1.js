@@ -17,20 +17,26 @@ import { set, lab, win, at as cam, every } from '../../../episodes/ep01-parts.js
 import { peakShift, gaussian } from '../../../../core/cmrb/gauss.js';
 import * as dipole from '../../../../core/cmrb/dipole.js';
 import { shuttle } from '../../../../core/cmrb/c04-learning.js';
-import { floor, cistern, wheel, curve, FLOOR_Y } from './c04-parts.js';
+import { floor, cask, wheel, curve, FLOOR_Y, phonedAt } from './c04-parts.js';
+import { column } from '../../../../core/cinema/props.js';
 import { f1, f2, f3, SHIFT, gPlus, gMinus, gNet, PARTIAL, SHUTTLE } from './c04-values.js';
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+/** Phone framing on every camera key (docs/MAKING-OBJECTS.md "On a phone"); desktop ignores it. */
+const phoned = (keys, phone) => keys.map((k) => ({ ...k, phone }));
+/** Where a thing's foot stands: the floor's upper face. */
+const STAND = FLOOR_Y + 0.03;
 
 // ---- the tray: wavelength 482..636 nm along x, response along y ---------------------------------------------------------
 const TRAY_Y = -1.25; const HY = 2.1;
-const X = (w) => (w - 556) * 0.056;
+const X = (w) => (w - 556) * 0.042;
 const map = (w, g) => [X(w), TRAY_Y + 0.06 + g * HY, 0];
 const W0 = 482; const W1 = 636;
 /** Grains of sand under a profile g (deterministic low-discrepancy points). */
 const heap = (g) => (j) => { const w = W0 + ((j * 0.618034) % 1) * (W1 - W0); const v = (j * 0.7548777) % 1; return [X(w), TRAY_Y + 0.08 + v * g(w) * HY, (((j * 0.5698403) % 1) - 0.5) * 0.5]; };
 const renorm = (w) => gNet(w) * SHIFT.areaRatio;
 const TICKS = [500, 520, 540, 550, 570, 600, 620];
+const TRAY_C = (X(W0) + X(W1)) / 2; const TRAY_W = X(W1) - X(W0) + 0.6;
 
 export const PLAY = Object.freeze({
   id: 'c04d1',
@@ -47,7 +53,7 @@ export const PLAY = Object.freeze({
         { at: 25.0, say: 'Gradients that overlap and slide need orderly maps of colour.' },
         { at: 30.4, say: 'Subtraction explains the shift, but not pecking more than ever.' },
       ],
-      camera: [cam(0, [0.2, 0.7, 9.6], [0.2, 0.0, 0], 9.5), cam(20, [-0.2, 0.5, 8.8], [-0.2, -0.1, 0], 9), cam(36, [0.0, 0.6, 9.2], [0.0, 0.0, 0], 9)],
+      camera: phoned([cam(0, [0.2, 0.7, 9.6], [0.2, 0.0, 0], 9.5), cam(20, [-0.2, 0.5, 8.8], [-0.2, -0.1, 0], 9), cam(36, [0.0, 0.6, 9.2], [0.0, 0.0, 0], 9)], { look: [0.1, 0.1, 0], span: 7.4 }),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.4, dur: 1.6, stagger: 0.3 }, { at: 10.2, dur: 2.4, stagger: 0.5, lift: 0.4 }],
       model: { text: 'illustrative gradients: σ = 20 nm, punished height 0.8', up: 0.86 },
     },
@@ -62,7 +68,7 @@ export const PLAY = Object.freeze({
         { at: 25.0, say: 'The same normalisation shapes brightness and the bowed serial curve.' },
         { at: 29.6, say: 'A few grains spill: the network conserves only approximately.' },
       ],
-      camera: [cam(2, [0.0, 0.9, 9.4], [0.0, 0.2, 0], 9.5), cam(34, [0.3, 0.8, 9.0], [0.0, 0.3, 0], 9)],
+      camera: phoned([cam(2, [0.0, 0.9, 9.4], [0.0, 0.2, 0], 9.5), cam(34, [0.3, 0.8, 9.0], [0.0, 0.3, 0], 9)], { look: [0.1, 0.5, 0], span: 7.4 }),
       shots: [{ at: 0.4, dur: 1.6, stagger: 0.3 }, { at: 9.8, dur: 3.0, stagger: 0.6, lift: 0.6 }],
       model: { text: 'illustrative gradients: σ = 20 nm, punished height 0.8', up: 0.86 },
     },
@@ -77,7 +83,7 @@ export const PLAY = Object.freeze({
         { at: 25.4, say: `Both settle to ${f3(PARTIAL.steady)}: the boost is brief, tied to the moment.` },
         { at: 30.6, say: 'Gambling and a rare phone call follow this logic; persistence can also help.' },
       ],
-      camera: [cam(2, [0.0, 1.2, 10.2], [0.0, 0.0, 0], 10), cam(36, [0.4, 1.0, 9.8], [0.2, 0.0, 0], 10)],
+      camera: phoned([cam(2, [0.0, 1.2, 10.2], [0.0, 0.0, 0], 10), cam(36, [0.4, 1.0, 9.8], [0.2, 0.0, 0], 10)], { look: [0.0, 0.2, 0], span: 8.4 }),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 10.2, dur: 1.4, stagger: 0.3 }, { at: 15.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our numbers: A = B = 1, I = 0.5, J = 1, expected non-reward 1', up: 0.86 },
     },
@@ -92,7 +98,7 @@ export const PLAY = Object.freeze({
         { at: 25.0, say: 'Conditioned reinforcers carry feeling: the sight of food, then chains of cues.', concept: 'conditioned reinforcers' },
         { at: 30.4, say: 'Advertising pairs a product with an arousing image to borrow its pull.' },
       ],
-      camera: [cam(2, [0.0, 1.6, 10.0], [0.0, -0.2, 0], 10), cam(24, [0.2, 1.2, 9.6], [0.4, 0.0, 0], 9.5), cam(36, [0.6, 1.0, 9.4], [0.8, 0.2, 0], 9.5)],
+      camera: phonedAt([cam(2, [0.0, 1.6, 10.0], [0.0, -0.2, 0], 10), cam(24, [0.2, 1.2, 9.6], [0.4, 0.0, 0], 9.5), cam(36, [0.6, 1.0, 9.4], [0.8, 0.2, 0], 9.5)], [[0, [0.0, 0.2, 0], 6.6], [25.0, [4.85, 1.3, 0], 3.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 25.2, dur: 1.6, stagger: 0.4 }],
       model: { text: 'our toy: fear of the refuge grows 30% of the way per shock', up: 0.86 },
     },
@@ -100,11 +106,13 @@ export const PLAY = Object.freeze({
 });
 
 // ---- sets ---------------------------------------------------------------------------------------------------------------------
+/** The tray on two stone trestles, a brass ruler along its front edge. */
 const tray = (id) => [
-  { id: `${id}-tray`, kind: 'slab', material: 'stone', channel: 1, tint: '#6b5540', pos: [0, TRAY_Y - 0.06, 0], size: [9.2, 0.12, 1.0], g: 200, k: 0.5 },
-  { id: `${id}-ruler`, kind: 'bar', material: 'brass', channel: 1, a: [X(W0), TRAY_Y + 0.01, 0.52], b: [X(W1), TRAY_Y + 0.01, 0.52], thick: 0.02, g: 40 },
+  { id: `${id}-tray-top`, kind: 'slab', material: 'wood', channel: 1, pos: [TRAY_C, TRAY_Y - 0.06, 0], size: [TRAY_W, 0.12, 1.0], g: 200, k: 0.5 },
+  ...[TRAY_C - TRAY_W / 2 + 0.5, TRAY_C + TRAY_W / 2 - 0.5].map((x, i) => ({ id: `${id}-tray-trestle${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: [x, (STAND + TRAY_Y - 0.12) / 2, 0], size: [0.34, TRAY_Y - 0.12 - STAND, 0.8], g: 40, k: 0.5 })),
+  { id: `${id}-tray-ruler`, kind: 'bar', material: 'brass', channel: 1, a: [X(W0), TRAY_Y + 0.01, 0.52], b: [X(W1), TRAY_Y + 0.01, 0.52], thick: 0.02, g: 40 },
 ];
-const tickLabels = (end, from = 1.2) => TICKS.map((w, i) => lab(`w${w}`, String(w), [X(w), TRAY_Y - 0.32, 0.55], { tone: w === 550 ? 'gold' : w === 570 ? 'ember' : 'dim', size: 'xs', alpha: end(from + 0.1 * i) }));
+const tickLabels = (end, from = 1.2) => TICKS.map((w, i) => lab(`w${w}`, String(w), [X(w), TRAY_Y - (i % 2 ? 0.72 : 0.32), 0.55], { tone: w === 550 ? 'gold' : w === 570 ? 'ember' : 'dim', size: 'xs', alpha: end(from + 0.1 * i) }));
 const chalkLine = (id, o = {}) => curve(id, gPlus, { x0: W0, x1: W1, n: 50, map, material: 'chalk', thick: 0.018, ...o });
 
 const subtract = set('ps', () => [
@@ -118,9 +126,9 @@ const subtract = set('ps', () => [
   ...tickLabels(end),
   lab('gp', 'G+: rewarded, around 550', [X(550), TRAY_Y + HY + 0.35, 0], { tone: 'gold', size: 'sm', alpha: win(l, 1.4, 2.0, 9.8, 10.2) }),
   lab('gm', 'G−: punished, around 570', [X(605), TRAY_Y + 0.8 * HY + 0.1, 0], { tone: 'ember', size: 'sm', alpha: end(6.0) }),
-  lab('pk', `net peak ${f3(SHIFT.netPeak)} at ${f1(SHIFT.peak)} nm`, [X(SHIFT.peak) - 1.8, TRAY_Y + SHIFT.netPeak * HY + 0.45, 0], { tone: 'gold', size: 'sm', alpha: end(11.0) }),
-  lab('ch', 'chalk: the old gradient, peak 1', [X(510) - 0.8, TRAY_Y + 0.95 * HY, 0], { tone: 'light', size: 'xs', alpha: end(15.6) }),
-  lab('wd', `half-height widths: ${f1(SHIFT.widthNet)} nm against ${f1(SHIFT.widthPlus)} nm`, [0, TRAY_Y - 0.75, 0.6], { tone: 'light', size: 'xs', alpha: end(20.4) }),
+  lab('pk', `net peak ${f3(SHIFT.netPeak)} at ${f1(SHIFT.peak)} nm`, [X(SHIFT.peak) - 1.8, TRAY_Y + SHIFT.netPeak * HY + 0.25, 0], { tone: 'gold', size: 'sm', alpha: end(11.0) }),
+  lab('ch', 'chalk: the old gradient, peak 1', [X(510) - 0.8, TRAY_Y + HY + 0.2, 0], { tone: 'light', size: 'xs', alpha: end(15.6) }),
+  lab('wd', `half-height widths: ${f1(SHIFT.widthNet)} nm against ${f1(SHIFT.widthPlus)} nm`, [0, 2.3, 0], { tone: 'light', size: 'xs', alpha: end(20.4) }),
   lab('eq', 'N(w) = max(G+(w) − G−(w), 0)', [0, 2.7, 0], { tone: 'gold', size: 'sm', alpha: end(10.6) }),
 ]);
 
@@ -133,20 +141,23 @@ const renormalise = set('rn', (l) => {
     { id: 'rn-spill', kind: 'cloud', material: 'sand', body: false, g: 120, k: 0.8, from: 1, points: (j) => [X(W1) + 0.2 + ((j * 0.618) % 1) * 0.6, FLOOR_Y + 0.05 + ((j * 0.7548) % 1) * 0.1, (((j * 0.5698) % 1) - 0.5) * 0.6] },
     chalkLine('rn-chalk'),
     curve('rn-outline', renorm, { x0: W0, x1: W1, n: 60, map, material: 'brass', thick: 0.03, from: 1 }),
-    { id: 'rn-gate', kind: 'slab', material: 'brass', channel: 1, pos: [-2.4, 2.35 + 0.4 * pour, 0], size: [0.5, 0.22, 0.4], g: 60 },
-    { id: 'rn-chute', kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: [[[-2.4, 2.24, 0], [-2.4, 1.95, 0], [X(SHIFT.peak) - 0.25, TRAY_Y + SHIFT.renormPeak * HY + 0.3, 0]]], thick: 0.05, g: 60 },
+    // the hopper: a wooden post behind the tray, an arm holding the brass chute, and the gate that slides up the post to pour
+    { id: 'rn-hopper-post', kind: 'bar', material: 'wood', channel: 1, a: [-2.4, STAND, -0.7], b: [-2.4, 2.9, -0.7], thick: 0.05, g: 30 },
+    { id: 'rn-hopper-arm', kind: 'bar', material: 'wood', channel: 1, a: [-2.4, 2.08, -0.7], b: [-2.4, 2.08, 0.03], thick: 0.035, g: 14 },
+    { id: 'rn-hopper-gate', kind: 'slab', material: 'brass', channel: 1, pos: [-2.4, 2.35 + 0.4 * pour, -0.235], size: [0.5, 0.22, 0.87], g: 60 },
+    { id: 'rn-hopper-chute', kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: [[[-2.4, 2.21, 0], [-2.4, 1.95, 0], [X(SHIFT.peak) - 0.25, TRAY_Y + SHIFT.renormPeak * HY + 0.3, 0]]], thick: 0.05, g: 60 },
   ];
 }, (l, end) => [
   ...tickLabels(end, 0.8),
   lab('one', 'chalk: trained peak 1 at 550', [X(505), TRAY_Y + HY + 0.15, 0], { tone: 'light', size: 'xs', alpha: end(1.6) }),
-  lab('ratio', `area of G+ ÷ area of N = ${f2(SHIFT.areaRatio)}`, [0, 2.75, 0], { tone: 'gold', size: 'sm', alpha: end(10.4) }),
+  lab('ratio', `area of G+ ÷ area of N = ${f2(SHIFT.areaRatio)}`, [0, 2.85, 0], { tone: 'gold', size: 'sm', alpha: end(10.4) }),
   lab('top', `${f3(SHIFT.renormPeak)} at ${f1(SHIFT.peak)} nm`, [X(SHIFT.peak) + 1.7, TRAY_Y + SHIFT.renormPeak * HY + 0.1, 0], { tone: 'gold', size: 'md', alpha: end(11.0) }),
   lab('need', `contrast needs a factor over 1/${f3(SHIFT.netPeak)} = ${f2(SHIFT.contrastNeeds)}`, [0, 2.4, 0], { tone: 'light', size: 'xs', alpha: end(20.4) }),
-  lab('spill', 'only approximately conserved', [X(W1) - 0.5, FLOOR_Y + 0.45, 0.6], { tone: 'dim', size: 'xs', alpha: end(30.0) }),
+  lab('spill', 'only approximately conserved', [X(W1) - 0.3, TRAY_Y + 0.45, 0.3], { tone: 'dim', size: 'xs', alpha: end(30.0) }),
 ]);
 
 // partial reward: a reward cistern and a frustration cistern feed a wheel through two sluices
-const RC = [-3.4, FLOOR_Y + 0.02, 0]; const FC = [3.4, FLOOR_Y + 0.02, 0]; const WH = [0, -0.2, 0];
+const RC = [-3.4, FLOOR_Y + 0.03, 0]; const FC = [3.4, FLOOR_Y + 0.03, 0]; const WH = [0, -0.2, 0];
 const A1 = 1; const B1 = 1; const I1 = 0.5; const JN = 1;
 const yRest = dipole.steady({ I: I1, J: 0, A: A1, B: B1 }).y2; const yDrained = dipole.steady({ I: I1 + JN, J: 0, A: A1, B: B1 }).y2;
 const partialSet = set('pr', (l) => {
@@ -156,31 +167,32 @@ const partialSet = set('pr', (l) => {
   const both = l >= 15.2 ? 1 : 0;
   return [
     floor('pr-floor'),
-    ...cistern('pr-r', RC, yRest),
-    ...cistern('pr-f', FC, yF),
-    wheel('pr-wheel', WH, -1.4 * speed * l, { radius: 0.9 }),
-    { id: 'pr-axle', kind: 'bar', material: 'iron', channel: 1, a: WH, b: [0, FLOOR_Y, -0.3], thick: 0.07, g: 20 },
-    { id: 'pr-sluiceA', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-2.75, -1.2, 0.2], [-2.0, 1.4, 0.2], [-0.6, 1.2, 0.2]]], thick: 0.06, g: 70 },
-    { id: 'pr-sluiceB', kind: 'tubes', material: 'iron', channel: 1, paths: [[[2.75, -1.2, 0.2], [2.0, 1.4, 0.2], [0.6, 1.2, 0.2]]], thick: 0.06, g: 70, alpha: 0.35 + 0.65 * both },
+    ...cask('pr-r', RC, yRest).pieces,
+    ...cask('pr-f', FC, yF).pieces,
+    wheel('pr-wheel-gear', WH, -1.4 * speed * l, { radius: 0.9 }),
+    { id: 'pr-wheel-axle', kind: 'bar', material: 'iron', channel: 1, a: WH, b: [0, FLOOR_Y, -0.3], thick: 0.07, g: 20 },
+    // each sluice leaves its jar through the wall low down and pours over the top of the wheel
+    { id: 'pr-sluiceA-pipe', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-2.81, -1.2, 0.2], [-2.0, 1.4, 0.2], [-0.6, 1.2, 0.2]]], thick: 0.06, g: 70 },
+    { id: 'pr-sluiceB-pipe', kind: 'tubes', material: 'iron', channel: 1, paths: [[[2.81, -1.2, 0.2], [2.0, 1.4, 0.2], [0.6, 1.2, 0.2]]], thick: 0.06, g: 70, alpha: 0.35 + 0.65 * both },
     { id: 'pr-pourA', kind: 'cloud', material: 'water', body: false, g: 140, k: 1.1, points: (j, n) => [-0.55 + 0.03 * Math.sin(j), 1.15 - ((j + 0.5) / n) * 0.5, 0.25] },
     { id: 'pr-pourB', kind: 'cloud', material: 'water', body: false, g: 140, k: 1.1, from: 2, points: (j, n) => [0.55 + 0.03 * Math.sin(j), 1.15 - ((j + 0.5) / n) * 0.5, 0.25] },
   ];
 }, (l, end) => [
-  lab('r', 'reward channel', [RC[0], 0.0, 0.6], { tone: 'gold', size: 'xs', alpha: end(1.6) }),
-  lab('f', 'frustration channel', [FC[0], 0.0, 0.6], { tone: 'ember', size: 'xs', alpha: end(1.8) }),
-  lab('yr', `gate ${f3(yRest)}`, [RC[0], -0.35, 0.6], { tone: 'light', size: 'sm', alpha: end(2.4) }),
-  lab('yf', `gate ${f3(l < 10.4 ? yRest : yDrained)}`, [FC[0], -0.35, 0.6], { tone: 'light', size: 'sm', alpha: end(2.6) }),
+  lab('r', 'reward channel', [RC[0], 0.45, 0.6], { tone: 'gold', size: 'xs', alpha: end(1.6) }),
+  lab('f', 'frustration channel', [FC[0], 0.45, 0.6], { tone: 'ember', size: 'xs', alpha: end(1.8) }),
+  lab('yr', `gate ${f3(yRest)}`, [RC[0], 0.0, 0.6], { tone: 'light', size: 'sm', alpha: end(2.4) }),
+  lab('yf', `gate ${f3(l < 10.4 ? yRest : yDrained)}`, [FC[0], 0.0, 0.6], { tone: 'light', size: 'sm', alpha: end(2.6) }),
   lab('cont', `continuous: (I+J)·${f3(yRest)} − I·${f3(yRest)} = ${f3(PARTIAL.continuousOnset)}`, [0, 2.4, 0], { tone: 'light', size: 'sm', alpha: win(l, 3.0, 3.6, 19.6, 20.0) }),
   lab('part', `partial: (I+J)·${f3(yRest)} − I·${f3(yDrained)} = ${f3(PARTIAL.partialOnset)}`, [0, 2.0, 0], { tone: 'gold', size: 'sm', alpha: end(16.0) }),
-  lab('ex', `excess ${f3(PARTIAL.excess)} = I·(${f3(yRest)} − ${f3(yDrained)}), the rebound`, [0, 2.4, 0], { tone: 'gold', size: 'xs', alpha: end(20.4) }),
+  lab('ex', `excess ${f3(PARTIAL.excess)} = I·(${f3(yRest)} − ${f3(yDrained)}), the rebound`, [0, 2.5, 0], { tone: 'gold', size: 'xs', alpha: end(20.4) }),
   lab('st', `steady, both schedules: ${f3(PARTIAL.steady)}`, [0, -1.2, 1.2], { tone: 'light', size: 'xs', alpha: end(25.8) }),
-  lab('brk', 'not momentum: the wheel is braked between runs; persistence is learned', [0, -1.55, 1.2], { tone: 'dim', size: 'xs', alpha: end(31.0) }),
+  lab('brk', 'not momentum: the wheel is braked between runs; persistence is learned', [0, -1.7, 1.2], { tone: 'dim', size: 'xs', alpha: end(31.0) }),
 ]);
 
 // the shuttle box: two ponds, a stone seesaw of net motivation, then a chain of iron nails
 const PONDS = [[-2.0, FLOOR_Y + 0.05, 0.4], [2.0, FLOOR_Y + 0.05, 0.4]];
 const crossing = (l) => clamp(Math.floor((l - 6) / 2.2), 0, SHUTTLE.net.length - 1);
-const SEE = [0, -0.6, -0.6];
+const SEE = [0, -0.6, -0.6]; const BOTTLE_Y = -0.45; const GAL_X = 3.4; const HANG_X = 4.0;
 const shuttleSet = set('sb', (l) => {
   const k = crossing(l); const net = l < 6 ? SHUTTLE.relief : SHUTTLE.net[k];
   const tilt = clamp(-2.2 * net, -0.5, 0.5); const L = 2.2;
@@ -191,11 +203,15 @@ const shuttleSet = set('sb', (l) => {
     ...PONDS.map((p, i) => ({ id: `sb-pond${i}`, kind: 'water', material: 'water', channel: 2, tint: '#c4f0ff', pos: [p[0], p[1] + 0.06, p[2]], radius: 0.62, ripples: 3, g: 120 })),
     { id: 'sb-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [0, FLOOR_Y + 0.3, 0.4], size: [0.12, 0.6, 1.4], g: 40 },
     { id: 'sb-animal', kind: 'spheres', material: 'gold', channel: 3, radius: 0.16, points: [[PONDS[side][0], PONDS[side][1] + 0.2, PONDS[side][2]]], g: 90, to: 1 },
-    { id: 'sb-pivot', kind: 'bar', material: 'stone', channel: 1, a: [SEE[0], FLOOR_Y, SEE[2]], b: SEE, thick: 0.1, g: 30 },
-    { id: 'sb-seesaw', kind: 'bar', material: 'wood', channel: 1, a: [SEE[0] - L * Math.cos(tilt), SEE[1] - L * Math.sin(tilt), SEE[2]], b: [SEE[0] + L * Math.cos(tilt), SEE[1] + L * Math.sin(tilt), SEE[2]], thick: 0.09, g: 60 },
-    { id: 'sb-magnet', kind: 'slab', material: 'iron', channel: 1, pos: [3.6, 2.3, -0.4], size: [0.7, 0.3, 0.3], g: 40, from: 1 },
-    { id: 'sb-chain', kind: 'spheres', material: 'stone', channel: 3, tint: '#93a0ad', radius: 0.07, points: Array.from({ length: 7 }, (_, i) => [3.6 + 0.05 * Math.sin(i), 2.0 - i * 0.28, -0.4]), g: 50, from: 1, alpha: win(l, 26.4, 28.0) },
-    { id: 'sb-bottle', kind: 'spheres', material: 'glass', channel: 3, tint: '#ffd36b', radius: 0.2, points: [[3.6, 0.0, -0.4]], g: 30, from: 1, alpha: win(l, 28.0, 29.0) },
+    { id: 'sb-fulcrum-post', kind: 'bar', material: 'stone', channel: 1, a: [SEE[0], FLOOR_Y, SEE[2]], b: [SEE[0], SEE[1] - 0.1, SEE[2]], thick: 0.06, g: 30 },
+    { id: 'sb-seesaw-plank', kind: 'slab', material: 'wood', channel: 1, pos: SEE, rot: [0, 0, tilt], size: [2 * L, 0.1, 0.36], g: 60 },
+    // a gallows post holds the magnet; the nails hang from it link by link; the product stands below on a plinth
+    { id: 'sb-gallows-post', kind: 'bar', material: 'wood', channel: 1, a: [GAL_X, STAND, -0.4], b: [GAL_X, 2.54, -0.4], thick: 0.05, g: 30, from: 1 },
+    { id: 'sb-gallows-arm', kind: 'bar', material: 'wood', channel: 1, a: [GAL_X, 2.5, -0.4], b: [GAL_X + 1.0, 2.5, -0.4], thick: 0.04, g: 20, from: 1 },
+    { id: 'sb-magnet-block', kind: 'slab', material: 'iron', channel: 1, pos: [HANG_X, 2.3, -0.4], size: [0.7, 0.3, 0.3], g: 40, from: 1 },
+    { id: 'sb-chain-nails', kind: 'spheres', material: 'stone', channel: 3, tint: '#93a0ad', radius: 0.07, points: Array.from({ length: 7 }, (_, i) => [HANG_X + 0.05 * Math.sin(i), 2.0 - i * 0.28, -0.4]), g: 50, from: 1, alpha: win(l, 26.4, 28.0) },
+    ...column('sb-plinth', { foot: [HANG_X, STAND, -0.4], height: BOTTLE_Y - STAND, radius: 0.14, from: 1 }).pieces,
+    { id: 'sb-bottle-glass', kind: 'lathe', material: 'glass', channel: 3, tint: '#ffd36b', pos: [HANG_X, BOTTLE_Y, -0.4], profile: [[0, 0], [0.15, 0], [0.16, 0.03], [0.16, 0.28], [0.1, 0.36], [0.05, 0.4], [0.05, 0.48], [0.065, 0.5], [0, 0.5]], g: 60, from: 1, alpha: win(l, 28.0, 29.0) },
   ];
 }, (l, end) => {
   const k = crossing(l); const net = l < 6 ? SHUTTLE.relief : SHUTTLE.net[k];
@@ -204,8 +220,8 @@ const shuttleSet = set('sb', (l) => {
     lab('fr', 'fear of the refuge', [2.2, 0.3, -0.6], { tone: 'ember', size: 'xs', alpha: end(5.8) }),
     lab('net', l < 6 ? `relief ${f3(SHUTTLE.relief)}` : `crossing ${k + 1}: relief ${f3(SHUTTLE.relief)} − fear ${f3(SHUTTLE.fear[k])} = ${f3(net)}`, [0, 2.4, 0], { tone: net > 0 ? 'light' : 'ember', size: 'sm', alpha: win(l, 3.0, 3.6, 24.6, 25.0) }),
     lab('stop', 'no net motivation: helplessness', [0, 2.0, 0], { tone: 'ember', size: 'xs', alpha: win(l, 16.0, 16.6, 24.6, 25.0) }),
-    lab('chain', 'secondary conditioning: cue after cue, link by link', [2.2, 2.75, -0.4], { tone: 'gold', size: 'xs', alpha: end(26.6) }),
-    lab('bottle', 'the product, glowing with borrowed affect', [2.6, -0.45, -0.4], { tone: 'light', size: 'xs', alpha: end(30.8) }),
+    lab('chain', 'secondary conditioning: cue after cue, link by link', [4.85, 3.0, -0.4], { tone: 'gold', size: 'xs', alpha: end(26.6) }),
+    lab('bottle', 'the product, glowing with borrowed affect', [5.3, -0.2, -0.4], { tone: 'light', size: 'xs', alpha: end(30.8) }),
   ];
 });
 

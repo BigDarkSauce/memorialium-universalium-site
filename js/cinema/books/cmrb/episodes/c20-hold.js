@@ -8,7 +8,7 @@
  * Pure: every piece is a function of the state and the time passed in.
  */
 import { train, valueAt, PARAMS, site } from '../../../../core/cmrb/timing.js';
-import { floor, FLOOR_Y, board, waterWheel, bucket, chart, plot, marker, ticks, word } from './c20-kit.js';
+import { floor, FLOOR_Y, FT, board, waterWheel, bucket, goldPan, chart, plot, marker, ticks, word } from './c20-kit.js';
 import { f2, f3, PICK } from './c20-values.js';
 
 export const START = Object.freeze({ isi: 0.8, n: 1 });
@@ -23,7 +23,7 @@ export const verdict = (s) => {
   return isi >= 1.2 ? 'on time over a long delay' : 'on time; now try a longer delay';
 };
 
-const WX = (i) => -5.0 + i * 0.6; const WY = -0.45; const TCH = 3.4;
+const WX = (i) => -5.0 + i * 0.6; const WY = -1.0; const TCH = 3.4;
 /** The wheels, pans and the chart for state s; model time tm (s) runs the recall trial (wheels turn with z_i·f(x_i)·y_i). */
 export function wheelsFor(prefix, s, tm) {
   const run = runOf(s); const isi = isiOf(s); const zmax = Math.max(...run.z) || 1; const out = [floor(`${prefix}-floor`)];
@@ -33,17 +33,20 @@ export function wheelsFor(prefix, s, tm) {
     const r = run.rates[i]; let area = 0; const steps = 40;
     for (let j = 0; j < steps; j++) area += trainSite(r, opts, ((j + 0.5) * tm) / steps) * (tm / steps);
     const spin = 30 * area; const fill = run.z[i] / zmax;
-    out.push(waterWheel(`${prefix}-w${k}`, [WX(k), WY, 0], spin, { r: 0.26 }));
-    out.push(...bucket(`${prefix}-b${k}`, [WX(k) - 0.18, WY + 0.55, 0.05], Math.min(1, 6 * trainSite(r, opts, tm)), { y1: WY + 0.25, r: 0.13 }));
-    out.push({ id: `${prefix}-p${k}`, kind: 'bowl', material: 'gold', channel: 3, pos: [WX(k), WY - 0.45, 0.1], radius: 0.06 + 0.16 * Math.sqrt(fill), depth: 0.1, g: 30 });
+    // each wheel turns on its own post; the post's arm holds the leaking bucket over it; the gold it learned lies in a dish below
+    out.push(...waterWheel(`${prefix}-w${k}`, [WX(k), WY, 0], spin, { r: 0.21, post: 0.5 }));
+    const bk = [WX(k) - 0.18, WY + 0.42, 0.05];
+    out.push(...bucket(`${prefix}-b${k}`, bk, Math.min(1, 6 * trainSite(r, opts, tm)), { y1: WY + 0.25, r: 0.13 }));
+    out.push({ id: `${prefix}-w${k}-arm`, kind: 'bar', material: 'iron', channel: 1, a: [WX(k), WY + 0.5, -0.14], b: [bk[0], bk[1] + 0.1, bk[2] - 0.13], thick: 0.022, g: 10 });
+    out.push(...goldPan(`${prefix}-p${k}`, [WX(k), FT, 0.26], fill));
   });
-  out.push(word(`${prefix}-sl`, 'slow  ←  rates of the ten drawn sites  →  fast', [WX(4.5), WY - 0.85, 0.2], { h: 0.13, ink: 'chalk' }));
+  out.push(word(`${prefix}-sl`, 'slow  ←  rates of the ten drawn sites  →  fast', [WX(4.5), 0.05, 0.2], { h: 0.13, ink: 'chalk' }));
   const ch = chart(`${prefix}-ch`, [-2.3, 1.55, -0.7], 5.0, 1.75, { T: TCH, vmax: run.amp });
   const pts = Array.from({ length: 69 }, (_, k) => { const t = (TCH * k) / 68; return [t, valueAt(run, 'R', t)]; });
   out.push(...ch.pieces, plot(`${prefix}-R`, ch.map, pts, { mat: 'brass' }), marker(`${prefix}-isi`, ch.map, isi, run.amp * 1.05));
   out.push(marker(`${prefix}-now`, ch.map, Math.min(TCH, tm), run.amp * 0.5, { mat: 'brass' }));
   out.push(...ticks(`${prefix}-tk`, ch.map, [0, 1, 2, 3], { fmt: (t) => `${t} s` }));
-  out.push(...board(`${prefix}-bd`, [-2.3, -1.66, 0.45], [
+  out.push(...board(`${prefix}-bd`, [3.0, 0.45, -0.4], [
     `ISI ${f2(isi)} s · lip n = ${nOf(s)}`,
     `peak ${f3(run.peak)} s · width ${f3(run.fwhm)} s · ratio ${f2(run.ratio)}`,
     verdict(s),
@@ -87,7 +90,7 @@ export const HOLD = Object.freeze({
   layout: (s, prev, mix, time = 0) => wheelsFor('hd', s, (0.6 * time) % TCH),
   labels: (s) => [
     { id: 'hd-a', text: verdict(s), at: [-2.3, 2.75, 0.2], tone: 'gold', size: 'xs' },
-    { id: 'hd-b', text: 'gold in each pan: what that wheel learned', at: [0.8, -0.95, 0.6], tone: 'light', size: 'xs' },
+    { id: 'hd-b', text: 'gold in each pan: what that wheel learned', at: [1.6, -1.55, 0.6], tone: 'light', size: 'xs' },
   ],
   camera: Object.freeze({ pos: [-0.6, 0.8, 9.8], look: [-0.6, 0.1, 0], span: 10 }),
 });

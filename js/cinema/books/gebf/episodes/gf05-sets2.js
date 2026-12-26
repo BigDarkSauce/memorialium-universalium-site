@@ -20,8 +20,10 @@ const ALL = []; for (let x = 1; x <= 5; x += 1) for (let y = 1; y <= 5; y += 1) 
 const ringPt = (k) => { const col = Math.floor(k / 5); const row = k % 5; return [-5.0 + col * 0.155, 1.0 + row * 0.16, 0]; };
 const IS_T = ALL.map((s) => V.PQ.theorems.includes(s));
 const SEAL_PROOF = ['theorem  ⟺  its sum is true', '1  axiom x p - q x-:  x + 1 = x + 1', '2  rule adds 1 to y and to z', '3  y = 1:  a + 1 = c is an axiom', '4  a + (b+1) = c  ⇐  a + b = c − 1'];
+// the stroke stops when the bezel (0.08 thick) meets the top of the wax seal (centre -1.0, radius 0.8)
+const SEAL_TOUCH = -1.0 + 0.8 + 0.04;
 const sealScene = set('se', (l) => {
-  const down = stroke(l, [1.6, 9.6, 22.2]); const ry = 0.25 - 0.62 * down;
+  const down = stroke(l, [1.6, 9.6, 22.2]); const ry = 0.25 - (0.25 - SEAL_TOUCH) * down;
   const lit = l > 8.8;
   return [
     floor('se-floor'),
@@ -30,8 +32,8 @@ const sealScene = set('se', (l) => {
     { id: 'se-dull', kind: 'spheres', material: 'gold', channel: 2, points: ALL.map((_, k) => ringPt(k)).filter((_, k) => !IS_T[k]), radius: 0.055, g: 230, tint: DULL },
     { id: 'se-lit', kind: 'spheres', material: 'gold', channel: 2, points: ALL.map((_, k) => ringPt(k)).filter((_, k) => IS_T[k]), radius: lit ? 0.075 : 0.055, g: 40, tint: lit ? GOLD : DULL },
     ...plaque('se-pl', [0.0, 2.05, -0.1], V.DEMO, { h: 0.2 }),
-    ...ring('se-r', [0.0, ry, 0.1], { r: 0.34 }),
-    rod('se-rd', [0.0, ry, 0.1], 0.34, 1.7),
+    ...ring('se-ring-r', [0.0, ry, 0.1], { r: 0.34 }),
+    rod('se-ring-rd', [0.0, ry, 0.1], 0.34, 1.7 - 0.045), // hung from the underside of the rail
     ...rail('se-rl', -0.9, 0.9, 1.7, { z: 0.1 }),
     ...seal('se-w', [0.0, -1.0, 0.1], V.sum(V.DEMO), { r: 0.8, h: 0.24, printAlpha: win(l, 2.3, 2.9) }),
     { ...txt(`${V.PQ.strings} rings,  ${V.PQ.theorems.length} theorems`, [-3.0, 0.45, 0.3], { h: 0.16, ink: 'gold', alpha: win(l, 4.8, 5.4) }), id: 'se-c1' },

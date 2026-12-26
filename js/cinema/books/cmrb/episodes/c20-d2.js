@@ -10,6 +10,7 @@ import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
 import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, chart, plot, marker, ticks, flame, FLAT } from './c20-kit.js';
 import * as V from './c20-values.js';
+import { phonedAt } from './c04-parts.js';
 import { consolidation } from '../../../../core/cmrb/timing.js';
 import { PROOFS as ALL } from './c20-rigor.js';
 import { shots } from './c20-play.js';
@@ -35,7 +36,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `The same sixty rates, ${f2(V.RATES[0])} to ${f2(V.RATES[59])} per s, mark hours or links.` },
         { at: 21.4, say: 'How where and when bind into an episode is left open.' },
       ],
-      camera: [cam(0, [0.0, 1.6, 9.4], [0, -0.3, 0], 10), cam(13, [0.6, 1.8, 8.8], [0.4, -0.3, 0], 10), cam(26, [0.0, 1.7, 9.6], [0, -0.3, 0], 10.5)],
+      camera: phonedAt([cam(0, [0.0, 1.6, 9.4], [0, -0.3, 0], 10), cam(13, [0.6, 1.8, 8.8], [0.4, -0.3, 0], 10), cam(26, [0.0, 1.7, 9.6], [0, -0.3, 0], 10.5)], [[0, [-2.2, 0.2, 0], 3.6], [13.2, [0.4, 0.2, 0], 8.4]]),
       shots: shots(6),
     },
     {
@@ -50,7 +51,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(13, [0.5, 1.4, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.3, 9.8], [0, 0.0, 0], 10.5)],
       shots: shots(6),
-      model: { text: 'our toy: h(t) = (t/24) e^(1 − t/24), dw/dt = 0.02·b·h·(1 − w), w0 = 0.2, threshold 0.6', up: 0.86 },
+      model: { text: 'our toy: h(t) = (t/24)·exp(1 − t/24), dw/dt = 0.02·b·h·(1 − w), w₀ = 0.2, threshold 0.6', up: 0.86 },
     },
     {
       id: 'bdnf-endogenous', dur: 26, title: 'A bellows that feeds its own forge',
@@ -62,7 +63,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Our toy: BDNF 0.5 never consolidates (w ${f3(LOW.wFinal)}); level 2 by ${f1(HIGH.critical)} h.` },
         { at: 21.4, say: 'Two consolidations: timed support across gaps, and ART search for categories.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 9.4], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.1, 9.6], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.4], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.1, 9.6], [0, 0.0, 0], 10.5)], [[0, [-2.3, 0.2, 0], 4.4], [9.0, [2.6, 0.2, 0], 4.8], [13.2, [-2.3, 0.2, 0], 4.4], [21.6, [2.6, 0.2, 0], 4.8]]),
       shots: shots(6),
       model: { text: 'our toy: BDNF level b scales consolidation; 1 is our baseline', up: 0.86 },
     },
@@ -102,10 +103,11 @@ const episodic = set('em', (l) => {
   ];
   // hour marks at the ten drawn sites' peak times (log spaced, slow at the far end)
   const pk = V.TEN.map((s) => s.peak); const lo = Math.log(pk[9]); const hi = Math.log(pk[0]);
-  pk.forEach((p, k) => { const a = -Math.PI * (0.1 + (0.8 * (Math.log(p) - lo)) / (hi - lo)); out.push({ id: `em-m${k}`, kind: 'bar', material: 'gold', channel: 3, a: [SD[0] + 0.75 * Math.cos(a), SD[1] + 0.05, SD[2] + 0.75 * Math.sin(a)], b: [SD[0] + 0.95 * Math.cos(a), SD[1] + 0.05, SD[2] + 0.95 * Math.sin(a)], thick: 0.02, g: 10, from: 1 }); });
+  pk.forEach((p, k) => { const a = -Math.PI * (0.1 + (0.8 * (Math.log(p) - lo)) / (hi - lo)); out.push({ id: `em-m${k}`, kind: 'bar', material: 'gold', channel: 3, a: [SD[0] + 0.75 * Math.cos(a), SD[1] + 0.035, SD[2] + 0.75 * Math.sin(a)], b: [SD[0] + 0.95 * Math.cos(a), SD[1] + 0.035, SD[2] + 0.95 * Math.sin(a)], thick: 0.02, g: 10, from: 1 }); });
   // the shadow sweeping the marks
   const sa = -Math.PI * (0.1 + 0.8 * clamp01((l - 2) / 20));
-  out.push({ id: 'em-sh', kind: 'bar', material: 'iron', channel: 2, a: [SD[0], SD[1] + 0.04, SD[2]], b: [SD[0] + 0.9 * Math.cos(sa), SD[1] + 0.04, SD[2] + 0.9 * Math.sin(sa)], thick: 0.03, g: 20 });
+  // the shadow lies flat on the dial over the engraved marks, from the gnomon's foot outward
+  out.push({ id: 'em-sh-b', kind: 'band', material: 'iron', channel: 2, path: [0.1, 0.5, 0.9].map((u) => [SD[0] + u * Math.cos(sa), SD[1] + 0.05, SD[2] + u * Math.sin(sa)]), width: 0.05, g: 20 });
   // the measuring chain: links whose lengths follow the same gradient (scaled)
   let x = 0.2; const links = [];
   pk.slice().reverse().forEach((p, k) => { const len = 0.12 + 0.5 * (Math.log(p) - lo) / (hi - lo); links.push([[x, FLOOR_Y + 0.08, 0.6], [x + len, FLOOR_Y + 0.08, 0.6]]); x += len + 0.06; void k; });
@@ -140,9 +142,9 @@ const nstart = set('ns', (l) => {
   const pulled = take === 0 ? l > 9.2 : l > 19.2; const fall = take === 0 && pulled ? ease((l - 9.4) / 1.2) : 0;
   const w = consolidation({ t: Math.min(hours, tl) }).w;
   const out = [floor('ns-floor')];
-  out.push({ id: 'ns-st', kind: 'spheres', material: 'stone', channel: 1, radius: 0.2, points: ARC.map(([x, y, z], k) => [x + 0.3 * fall * (k - 4) / 4, y - (y - FLOOR_Y - 0.2) * fall, z + 0.2 * fall * ((k % 3) - 1)]), g: 80 });
+  out.push({ id: 'ns-st-s', kind: 'spheres', material: 'stone', channel: 1, radius: 0.2, points: ARC.map(([x, y, z], k) => [x + 0.3 * fall * (k - 4) / 4, y - (y - FLOOR_Y - 0.2) * fall, z + 0.2 * fall * ((k % 3) - 1)]), g: 80 });
   out.push({ id: 'ns-mo', kind: 'tubes', material: 'chalk', channel: 2, paths: [ARC.map(([x, y, z]) => [x, y, z + 0.21])], thick: 0.01 + 0.03 * w, g: 40, alpha: 1 - fall });
-  if (!pulled || (take === 1 && l < 20.4)) out.push({ id: 'ns-sc', kind: 'tubes', material: 'wood', channel: 1, paths: [[[AC[0] - 1.1, FLOOR_Y, 0.25], [AC[0] - 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] + 1.1, FLOOR_Y, 0.25], [AC[0] + 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] - 1.1, FLOOR_Y + 1.3, 0.25], [AC[0] + 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] - 1.1, FLOOR_Y + 0.6, 0.25], [AC[0] + 1.1, FLOOR_Y + 0.6, 0.25]]], thick: 0.06, g: 100, straight: true, alpha: pulled ? clamp01((20.4 - l) / 1.0) : 1 });
+  if (!pulled || (take === 1 && l < 20.4)) out.push({ id: 'ns-sc-f', kind: 'tubes', material: 'wood', channel: 1, paths: [[[AC[0] - 1.1, FLOOR_Y, 0.25], [AC[0] - 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] + 1.1, FLOOR_Y, 0.25], [AC[0] + 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] - 1.1, FLOOR_Y + 1.3, 0.25], [AC[0] + 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] - 1.1, FLOOR_Y + 0.6, 0.25], [AC[0] + 1.1, FLOOR_Y + 0.6, 0.25]]], thick: 0.06, g: 100, straight: true, alpha: pulled ? clamp01((20.4 - l) / 1.0) : 1 });
   out.push(word('ns-cl', `${take === 0 ? 'lesion at 12 h' : 'lesion at 14 days'}: w = ${f3(take === 0 ? EARLY.w : LATE.w)}`, [AC[0], FLOOR_Y + 1.75, 0.3], { h: 0.16, ink: (take === 0 ? EARLY : LATE).survivesLesion ? 'gold' : 'rust' }));
   const ch = chart('ns-ch', [2.6, 0.75, -0.6], 4.0, 2.2, { T: 336, vmax: 1.0, from: 2 });
   out.push(...ch.pieces, plot('ns-h', ch.map, HT, { mat: 'chalk', from: 2 }), plot('ns-w', ch.map, WT, { mat: 'gold', from: 3 }));
@@ -168,7 +170,7 @@ const bdnf = set('bd', (l) => {
   const puff = 0.5 + 0.5 * Math.sin(l * 2.4); const grow = clamp01((l - 4.6) / 8);
   const out = [floor('bd-floor'),
     { id: 'bd-hr', kind: 'slab', material: 'stone', channel: 1, tint: '#5f574d', pos: [-1.8, FLOOR_Y + 0.35, 0], size: [1.4, 0.7, 1.0], g: 80, k: 0.45 },
-    { id: 'bd-bl', kind: 'slab', material: 'brass', channel: 1, pos: [-3.5, FLOOR_Y + 0.5, 0], rot: [0, 0, 0.15 * puff], size: [0.9, 0.18 + 0.16 * puff, 0.6], g: 60 },
+    { id: 'bd-bl-b', kind: 'slab', material: 'brass', channel: 1, pos: [-3.5, FLOOR_Y + 0.5, 0], rot: [0, 0, 0.15 * puff], size: [0.9, 0.18 + 0.16 * puff, 0.6], g: 60 },
     { id: 'bd-pp', kind: 'tubes', material: 'iron', channel: 2, paths: [[[-3.0, FLOOR_Y + 0.5, 0], [-2.5, FLOOR_Y + 0.5, 0]], [[-1.8, FLOOR_Y + 0.8, -0.3], [-1.8, FLOOR_Y + 1.6, -0.3], [-3.5, FLOOR_Y + 1.6, -0.3], [-3.5, FLOOR_Y + 0.7, -0.3]]], thick: 0.04, g: 60, straight: true, from: 1 },
     { id: 'bd-fe', ...flame([-1.8, FLOOR_Y + 0.85, 0], { g: Math.round(160 + 140 * puff * (0.6 + 0.4 * grow)), h: 0.3 + 0.3 * puff, w: 0.3 }) },
     { id: 'bd-ir', kind: 'bar', material: 'iron', channel: 2, a: [-2.6, FLOOR_Y + 0.78, 0.25], b: [-0.6, FLOOR_Y + 0.78, 0.25], thick: 0.06, g: 30 },

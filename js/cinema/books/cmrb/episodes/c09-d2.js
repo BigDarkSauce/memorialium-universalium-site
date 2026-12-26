@@ -188,7 +188,7 @@ const compSet = set('cl', (l) => [
   { id: 'cl-marks', kind: 'spheres', material: 'stone', channel: 2, tint: '#8a8070', radius: 0.09, points: [0, 20, 40, 60, 80, 100].map((d) => onArc(d, R - 0.35, 0.05)), g: 60 },
   ...Array.from({ length: ST.length + 2 }, (_, k) => [duneCloud(`cl-d1${k}`, dunes(k)[0], k, k + 1), duneCloud(`cl-d2${k}`, dunes(k)[1], k, k + 1)]).flat(),
   ...slate('cl-slate', [2.9, 1.5, -0.5], [
-    { text: 'T_j = cos(θ − z_j)', from: 0 },
+    { text: 'Tⱼ = cos(θ − zⱼ)', from: 0 },
     { text: 'the winner copies θ:  z ← θ', from: 1 },
     { text: `θ(1) = 0°:  cos 100° = ${V.sg(DR.recall.T[0])} < cos 60° = ${f2(DR.recall.T[1])}`, from: ST.length + 1 },
   ], { h: 0.18 }),
@@ -216,7 +216,7 @@ function stencils(id, run, { x0 = 0 } = {}) {
 /** The wall shelf both rows stand on: letters on the upper ledge, stencils on the lower. */
 const rowsShelf = (id) => shelf(id, { x: [-4.5, 4.5], ys: [LY - 0.435, CY - 0.5], z: -0.06, top: LY + 0.4 });
 const art11 = set('a1', (l) => { const n = fed(l, 6.0); return [floor('a1-floor', { size: [12, 0.06, 5] }), ...rowsShelf('a1-sh'), ...lettersRow('a1-L', n), ...stencils('a1-st', V.artRun(0.5, n)),
-  ...slate('a1-slate', [0, 2.75, -0.6], [{ text: 'T_j = |I ∧ w_j|/(α + |w_j|) · match = |I ∧ w_j|/|I| · w ← I ∧ w', from: 0 }], { h: 0.16 })]; },
+  ...slate('a1-slate', [0, 2.75, -0.6], [{ text: 'Tⱼ = |I ∧ wⱼ|/(α + |wⱼ|) · match = |I ∧ wⱼ|/|I| · w ← I ∧ w', from: 0 }], { h: 0.16 })]; },
 (l, end) => { const n = fed(l, 6.0); const s = V.RUN05.trace[n - 1]; return [
   lab('now', `${s.id}: ${s.resets.length ? `reset at ${s.resets.map((r) => f3(r.match)).join(', ')}, ` : ''}${s.isNew ? 'new stencil' : `joins at ${f3(s.match)}`}`, [0, 0.55, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 6.4, 7.0, 29.8, 30.2) }),
   lab('book', 'book: 20 letters, ρ 0.5 → 4 categories; ρ 0.8 → 9', [0, -2.15, 0.6], { tone: 'light', size: 'xs', alpha: end(26.4) }),

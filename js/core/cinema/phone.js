@@ -15,6 +15,9 @@
  *   phoneView(camera, bodies, { aspect, width, pxPerEm?, maxZoom?, margin?, rise?, force? }) -> camera (span 0 once reframed)
  *     (force: reframe even when aspect >= 1, for the band above a hold sheet, which may be wider than tall; whole: never
  *     closer than the whole drawing, so a hold keeps the bodies its dials move in view)
+ * A film may say what a phone shows: a camera key with phone: { look: [x,y,z], span } frames `span` world units round `look`
+ * from that key on (js/cinema/camera.js eases between keys; a key without phone hands the view back to the rule above). Use
+ * it when a scene is too wide for a phone: frame the part the caption names.
  *   bodyPoints(body) -> [[x,y,z]]   corners of a body's bounds in world space (what the view frames)
  *   textEm(body) -> world height of one em of a text body
  */
@@ -57,7 +60,10 @@ export function bodyPoints(b) {
     case 'slab': { const [w, h, d] = b.size; return placed(box([-w / 2, -h / 2, -d / 2], [w / 2, h / 2, d / 2]), b); }
     case 'spheres': return b.points.flatMap((p) => around(p, b.radius));
     case 'disc': case 'lens': case 'gear': case 'bowl': case 'water': { const r = b.radius; const t = (b.thick ?? b.depth ?? 0.25) / 2; return placed(box([-r, -r, -t], [r, r, t]), b); }
-    case 'bar': return [b.a, b.b];
+    case 'bar': case 'chain': return [b.a, b.b];
+    case 'lathe': return placed(b.profile.flatMap(([r, y]) => box([-r, y, -r], [r, y, r])), b);
+    case 'extrude': { const z = (b.depth ?? 0.1) / 2; return placed(b.outline.flatMap(([x, y]) => [[x, y, -z], [x, y, z]]), b); }
+    case 'ring': { const t = b.thick ?? b.radius * 0.2; const R = b.radius + t; return placed(box([-R, -R, -t], [R, R, t]), b); }
     case 'tubes': return placed(b.paths.flat(), b);
     case 'band': return b.path.flatMap((p) => around(p, (b.width ?? 0.3) / 2));
     case 'grid': return placed(box([b.xs[0], b.ys[0], b.z ?? 0], [b.xs.at(-1), b.ys.at(-1), b.z ?? 0]), b);
@@ -74,7 +80,24 @@ function soft(items, beta) {
   return { lo, hi, W };
 }
 
-export function phoneView(camera, bodies = [], { aspect, width, ...o } = {}) {
+/** The film's own phone framing (a camera key's phone: { look, span }): its direction, `span` units across, look in the middle
+ *  of the free part of the tall screen. */
+function framed(camera, { look, span }, { aspect, rise }) {
+  const f = norm(sub(camera.look, camera.pos)); const r = norm(cross(f, [0, 1, 0])); const u = cross(r, f);
+  const half = span / 2 / aspect; const dist = half / Math.tan(((camera.fov ?? 42) * Math.PI) / 360);
+  const at = look.map((x, d) => x - u[d] * rise * half);
+  return { ...camera, look: at, pos: at.map((x, d) => x - f[d] * dist), span: 0 };
+}
+
+export function phoneView(camera, bodies = [], opts = {}) {
+  const auto = autoView(camera, bodies, opts); const p = camera.phone;
+  if (!p || !(opts.aspect < 1) || opts.whole || !(p.weight > 0)) return auto;
+  const own = framed(camera, p, { aspect: opts.aspect, rise: opts.rise ?? PHONE.rise });
+  const mix = (a, b) => a.map((x, d) => x + (b[d] - x) * p.weight);
+  return { ...own, look: mix(auto.look, own.look), pos: mix(auto.pos, own.pos) };
+}
+
+function autoView(camera, bodies, { aspect, width, ...o }) {
   const P = { ...PHONE, ...o };
   const c0 = fit(camera, aspect);
   const live = (bodies ?? []).filter((b) => weight(b.solid ?? 0) > 0);

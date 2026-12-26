@@ -13,6 +13,7 @@ import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
 import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, chart, plot, marker, ticks, trail, cloud, flame, FLAT } from './c20-kit.js';
 import * as V from './c20-values.js';
+import { phonedAt } from './c04-parts.js';
 import { sncFilter } from '../../../../core/cmrb/timing.js';
 import { calciumWave, staircase } from '../../../../core/cmrb/c20-gates.js';
 import { PROOFS as ALL } from './c20-rigor.js';
@@ -44,9 +45,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `First pairing, our toy: burst ${f3(TRAIN[0].burst)}, net excitation ${f4(TRAIN[0].net)}.` },
         { at: 21.4, say: 'Z grows when its gated signal meets a burst, and shrinks at a dip.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.6, 9.0], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.5, 9.8], [0, -0.2, 0], 10.5)],
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.6, 9.0], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.5, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.27, 0.2, 0], 5.6], [13.2, [2.77, 0.2, 0], 4.4]]),
       shots: shots(6),
-      model: { text: 'our toy (the book prints no equations): d = US − Σ g_j Z_j, dZ_j/dt = 60·g_j·d, reward 0.05 s at 0.5 s', up: 0.86 },
+      model: { text: 'our toy (the book prints no equations): d = US − Σ gⱼ Zⱼ, dZⱼ/dt = 60·gⱼ·d, reward 0.05 s at 0.5 s', up: 0.86 },
     },
     {
       id: 'snc-reward-2', dur: 26, title: 'Bursts teach, dips unteach',
@@ -58,7 +59,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Lower it to 0.5: a net dip, ${f4(DOWN[0].net)}, learned back to ${f4(DOWN[39].net)}.` },
         { at: 21.4, say: 'Negative feedback in timing and size: the Now Print ends itself.' },
       ],
-      camera: [cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.33, 0.2, 0], 5.6], [13.2, [2.77, 0.2, 0], 4.4]]),
       shots: shots(6),
       model: { text: 'our toy SNc filter on the 60-site spectrum; net = ∫ d over the reward window', up: 0.86 },
     },
@@ -72,7 +73,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'An early reward: a burst and no dip; the cue leaves working memory.' },
         { at: 21.4, say: 'Random timing spreads the inhibition: a Mexican hat around the spike.' },
       ],
-      camera: [cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.27, 0.2, 0], 5.6], [13.2, [2.77, 0.2, 0], 4.4]]),
       shots: shots(6),
       model: { text: 'our toy SNc filter after 40 pairings; probes do not learn', up: 0.86 },
     },
@@ -86,9 +87,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Puffs in frog oocytes, sparks in heart muscle: local quantal release.' },
         { at: 21.4, say: 'None of them learns. How evolution added weights is still open.' },
       ],
-      camera: [cam(1.6, [-0.4, 0.8, 9.0], [-0.4, -0.3, 0], 10), cam(13, [0.6, 1.0, 9.2], [0.4, -0.2, 0], 10), cam(26, [0.0, 1.0, 9.8], [0, -0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [-0.4, 0.8, 9.0], [-0.4, -0.3, 0], 10), cam(13, [0.6, 1.0, 9.2], [0.4, -0.2, 0], 10), cam(26, [0.0, 1.0, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.6, 0.2, 0], 5.0], [9.0, [2.6, 0.2, 0], 4.8], [13.2, [-2.6, 0.2, 0], 5.0], [17.4, [2.6, 0.2, 0], 4.8]]),
       shots: shots(6),
-      model: { text: 'our toy: unit pulse (t/τ)e^(1 − t/τ), τ = 0.15 s, units 0.1 s apart', up: 0.86 },
+      model: { text: 'our toy: unit pulse (t/τ)·exp(1 − t/τ), τ = 0.15 s, units 0.1 s apart', up: 0.86 },
     },
     {
       id: 'basal-ganglia', dur: 26, title: 'A sluice over a tipping bucket',
@@ -135,12 +136,15 @@ function canal(prefix, { boat = 0, spout = 0, weir = 0 }) {
   const out = [floor(`${prefix}-floor`),
     { id: `${prefix}-wl`, kind: 'slab', material: 'stone', channel: 1, tint: '#6f675c', pos: [-2.2, FLOOR_Y + 0.4, -0.75], size: [5.0, 0.8, 0.2], g: 80, k: 0.45 },
     { id: `${prefix}-wa`, kind: 'water', material: 'water', channel: 2, pos: [-2.2, lev, 0.0], radius: 1.5, ripples: 2, g: 300, k: 0.9 },
-    { id: `${prefix}-wr`, kind: 'slab', material: 'iron', channel: 1, pos: [-0.6, FLOOR_Y + 0.3 + 0.5 * clamp01(weir), 0], size: [0.12, 0.6, 1.2], g: 40 },
-    { id: `${prefix}-ck`, kind: 'gear', material: 'iron', channel: 2, pos: [-0.6, FLOOR_Y + 1.1, -0.65], radius: 0.18, teeth: 10, angle: 4 * weir, thick: 0.06, g: 30 },
+    { id: `${prefix}-wr-p`, kind: 'slab', material: 'iron', channel: 1, pos: [-0.6, FLOOR_Y + 0.3 + 0.5 * clamp01(weir), 0], size: [0.12, 0.6, 1.2], g: 40 },
+    // the winch that lifts the weir sits on the wall: a bracket and an axle hold its wheel
+    { id: `${prefix}-ck`, kind: 'gear', material: 'iron', channel: 2, pos: [-0.6, FLOOR_Y + 0.99, -0.75], radius: 0.18, teeth: 10, angle: 4 * weir, thick: 0.06, g: 30 },
+    { id: `${prefix}-ck-br`, kind: 'bar', material: 'iron', channel: 1, a: [-0.6, FLOOR_Y + 0.8, -0.81], b: [-0.6, FLOOR_Y + 0.99, -0.81], thick: 0.04, g: 8 },
+    { id: `${prefix}-ck-ax`, kind: 'bar', material: 'iron', channel: 1, a: [-0.6, FLOOR_Y + 0.99, -0.83], b: [-0.6, FLOOR_Y + 0.99, -0.69], thick: 0.025, g: 6 },
     { id: `${prefix}-sp`, kind: 'bar', material: 'brass', channel: 1, a: [0.1, FLOOR_Y, 0.4], b: [0.1, FLOOR_Y + 0.9, 0.4], thick: 0.06, g: 20 },
   ];
   if (spout > 0.03) out.push({ id: `${prefix}-sw`, ...trail('water', [[0.1, FLOOR_Y + 0.9, 0.4], [0.1, FLOOR_Y + 0.9 + 1.2 * Math.min(1, spout), 0.4]], { g: Math.round(30 + 120 * Math.min(1, spout)), jitter: 0.05 }) });
-  if (boat > 0.02) out.push({ id: `${prefix}-bt`, kind: 'slab', material: 'brass', channel: 1, pos: [-4.4 + 2.0 * boat, lev + 0.1, 0.2], size: [0.5, 0.12, 0.25], g: 20 });
+  if (boat > 0.02) out.push({ id: `${prefix}-bt-h`, kind: 'slab', material: 'brass', channel: 1, pos: [-4.4 + 2.0 * boat, lev + 0.1, 0.2], size: [0.5, 0.12, 0.25], g: 20, float: 'a boat afloat on the canal' });
   out.push(word(`${prefix}-ls`, 'SNc', [0.1, FLOOR_Y + 1.15, 0.5], { h: 0.15, ink: 'gold' }));
   out.push(word(`${prefix}-lw`, 'striosomes', [-0.6, FLOOR_Y + 1.45, -0.55], { h: 0.13, ink: 'chalk' }));
   return out;
@@ -150,9 +154,9 @@ const snc1 = set('s1', (l) => {
   const cyc = (l % 6) / 6; const reward = win(cyc, 0.55, 0.6, 0.7, 0.75);
   const out = canal('s1', { boat: l > 8.8 ? cyc : 0, spout: reward * TRAIN[0].burst, weir: 0 });
   out.push(...board('s1-pw', [2.6, 0.9, -0.5], [
-    'US → I_R (LH) → PPTN (W_RP) → SNc (W_PD)',
-    'US teaches S (W_RS); CS_i → I_i W_iS → S',
-    'CS_i → spectrum x_ij → G_ij Y_ij Z_ij ⊣ SNc',
+    'US → I(R) (LH) → PPTN (W(RP)) → SNc (W(PD))',
+    'US teaches S (W(RS)); CSᵢ → Iᵢ Wᵢₛ → S',
+    'CSᵢ → spectrum xᵢⱼ → Gᵢⱼ Yᵢⱼ Zᵢⱼ ⊣ SNc',
     `trial 1: burst ${f3(TRAIN[0].burst)}, net ${f4(TRAIN[0].net)}`,
   ], { h: 0.13, froms: [1, 2, 3, 4], from: 1 }));
   return out;
@@ -244,8 +248,11 @@ const basal = set('bg', (l) => {
   const L = T < last ? 0 : (2 / 2) * (1 - Math.exp(-2 * (T - last))); const tip = on.length && T - on.at(-1) < 0.05 ? 1 : 0;
   const out = [floor('bg-floor'),
     { id: 'bg-fr', kind: 'tubes', material: 'wood', channel: 1, paths: [[[-3.6, FLOOR_Y, 0], [-3.6, FLOOR_Y + 1.8, 0]], [[-1.6, FLOOR_Y, 0], [-1.6, FLOOR_Y + 1.8, 0]], [[-3.6, FLOOR_Y + 1.8, 0], [-1.6, FLOOR_Y + 1.8, 0]]], thick: 0.06, g: 80, straight: true },
-    { id: 'bg-sl', kind: 'slab', material: 'iron', channel: 1, pos: [-2.6, FLOOR_Y + 2.05 + (l > 3 ? 0.25 : 0), 0], size: [0.6, 0.35, 0.3], g: 40 },
-    { id: 'bg-bk', kind: 'bowl', material: 'iron', channel: 1, pos: [-2.6, FLOOR_Y + 0.9, 0], rot: [0, 0, tip ? 1.8 : 0.3 * L], radius: 0.35, depth: 0.3, g: 60 },
+    { id: 'bg-sl-p', kind: 'slab', material: 'iron', channel: 1, pos: [-2.6, FLOOR_Y + 2.0 + (l > 3 ? 0.25 : 0), 0], size: [0.6, 0.35, 0.3], g: 40 },
+    // the sluice slides between two iron guides on the frame; the bucket tips on an axle across it
+    { id: 'bg-gd', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-2.93, FLOOR_Y + 1.8, 0], [-2.93, FLOOR_Y + 2.6, 0]], [[-2.27, FLOOR_Y + 1.8, 0], [-2.27, FLOOR_Y + 2.6, 0]]], thick: 0.04, g: 30, straight: true },
+    { id: 'bg-ax', kind: 'bar', material: 'iron', channel: 1, a: [-3.6, FLOOR_Y + 0.9, 0], b: [-1.6, FLOOR_Y + 0.9, 0], thick: 0.03, g: 20 },
+    { id: 'bg-bk-b', kind: 'bowl', material: 'iron', channel: 1, pos: [-2.6, FLOOR_Y + 0.9, 0], rot: [0, 0, tip ? 1.8 : 0.3 * L], radius: 0.35, depth: 0.3, g: 60 },
   ];
   if (l > 3) out.push({ id: 'bg-in', ...trail('water', [[-2.6, FLOOR_Y + 1.85, 0], [-2.6, FLOOR_Y + 1.05, 0]], { g: 50, jitter: 0.02 }) });
   if (L > 0.05 && !tip) out.push({ id: 'bg-lv', kind: 'water', material: 'water', channel: 2, pos: [-2.6, FLOOR_Y + 0.75 + 0.25 * L, 0], radius: 0.12 + 0.2 * L, ripples: 1, g: 40 });

@@ -10,6 +10,7 @@ import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
 import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, chart, plot, marker, ticks, trail, cloud, waterWheel } from './c20-kit.js';
 import * as V from './c20-values.js';
+import { phonedAt } from './c04-parts.js';
 import { pacemaker } from '../../../../core/cmrb/timing.js';
 import { pathways, crib } from '../../../../core/cmrb/c20-gates.js';
 import { PROOFS as ALL } from './c20-rigor.js';
@@ -38,7 +39,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Fragile X: one silenced gene, FMR1; its protein follows mGluR activation.' },
         { at: 21.4, say: 'Autism in Fragile X: early estimates 5 to 60 percent, recent 18 to 33.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(13, [0.5, 1.4, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.3, 9.8], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(0, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(13, [0.5, 1.4, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.3, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.6, 0.2, 0], 4.6], [4.8, [2.6, 0.2, 0], 4.9], [13.2, [-2.6, 0.2, 0], 4.6], [17.4, [2.6, 0.2, 0], 4.9]]),
       shots: shots(6),
       model: { text: 'our toy cerebellar gate, trained at 0.5 s; a model of mechanisms, not a portrait of persons', up: 0.86 },
     },
@@ -52,7 +53,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Direct pathway: GO. Indirect: STOP. D1 favours GO; D2 damps STOP.', concept: 'basal ganglia gating' },
         { at: 21.4, say: 'An enlarged accumbens may hold the gate open: repetition (Qiu 2010).' },
       ],
-      camera: [cam(1.6, [0.0, 1.4, 9.6], [0, -0.1, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.1, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.1, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, -0.1, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.1, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.1, 0], 10.5)], [[0, [-2.25, 0.2, 0], 5.0], [13.2, [2.5, 0.2, 0], 5.1]]),
       shots: shots(6),
       model: { text: 'our toys: a gated pacemaker (the book prints no equations) and a pathways gate', up: 0.86 },
     },
@@ -66,7 +67,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'A head turn sends attention flowing from face to hand, like a G-wave.' },
         { at: 21.4, say: `Our toy, learning rate 0.3: the student looks ahead after ${CR.trials} trials.` },
       ],
-      camera: [cam(1.6, [0.0, 1.4, 9.8], [0, 0.0, 0], 10.5), cam(13, [-0.6, 1.6, 9.2], [-0.3, 0.0, 0], 10.5), cam(26, [0.0, 1.5, 10.0], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.8], [0, 0.0, 0], 10.5), cam(13, [-0.6, 1.6, 9.2], [-0.3, 0.0, 0], 10.5), cam(26, [0.0, 1.5, 10.0], [0, 0.0, 0], 10.5)], [[0, [-0.5, 0.2, 0], 8.0], [13.2, [1.0, 0.2, 0], 6.6]]),
       shots: shots(6),
       model: { text: 'our toy: z ← z + 0.3·(1 − z) per glint; look ahead once z > 0.8', up: 0.86 },
     },
@@ -101,11 +102,11 @@ const autism = set('au', (l) => {
   const k = Math.floor(Math.max(0, l - 8.8) / 2.4); const loop = clamp01((l - 13.0) / 2);
   const out = [floor('au-floor'),
     { id: 'au-ml', kind: 'slab', material: 'stone', channel: 1, tint: '#76705f', pos: [-2.6, FLOOR_Y + 0.8, -0.5], size: [3.4, 1.6, 0.4], g: 160, k: 0.45 },
-    waterWheel('au-wh', [-2.6, FLOOR_Y + 0.75, 0.0], l * (0.9 - 0.15 * Math.min(4, k)), { r: 0.6 }),
+    ...waterWheel('au-wh', [-2.6, FLOOR_Y + 0.75, 0.0], l * (0.9 - 0.15 * Math.min(4, k)), { r: 0.6, front: true }),
   ];
   SLU.forEach((s, j) => {
     const x = -4.0 + j * 0.95; const bad = l > 8.8 && j <= k;
-    out.push({ id: `au-s${j}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_Y + 1.7, 0.2], b: [x, FLOOR_Y + 1.7 + (bad ? 0.15 + 0.12 * j : 0.45), 0.2], thick: 0.14, g: 30 });
+    out.push({ id: `au-s${j}-b`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_Y + 1.6, -0.5], b: [x, FLOOR_Y + 1.6 + (bad ? 0.15 + 0.12 * j : 0.45), -0.5], thick: 0.14, g: 30 });
   });
   out.push({ id: 'au-gr', ...cloud('sand', [-1.0, FLOOR_Y + 0.1, 0.6], [0.35 - 0.05 * Math.min(4, k), 0.08, 0.25], { g: 120, seed: 4 }) });
   if (loop > 0.05) out.push({ id: 'au-lp', kind: 'band', material: 'gold', channel: 3, path: Array.from({ length: 33 }, (_, j) => [-2.6 + 1.25 * Math.cos((2 * Math.PI * j) / 32), FLOOR_Y + 0.8 + 0.7 * Math.sin((2 * Math.PI * j) / 32), -0.25]), width: 0.04, closed: true, g: 60, alpha: loop });
@@ -133,9 +134,9 @@ const tonic = set('tm', (l) => {
   const out = [floor('tm-floor'),
     { id: 'tm-sea', kind: 'water', material: 'water', channel: 2, pos: [-3.2, FLOOR_Y + 0.2 + 0.6 * tide, 0.0], radius: 1.3, ripples: 2, g: 260, k: 0.9 },
     { id: 'tm-yd', kind: 'slab', material: 'stone', channel: 1, tint: '#6f675c', pos: [-1.0, FLOOR_Y + 0.5, -0.6], size: [2.0, 1.0, 0.2], g: 80, k: 0.45 },
-    waterWheel('tm-wh', [-1.0, FLOOR_Y + 0.6, 0.0], 1.2 * l, { r: 0.45 }),
-    { id: 'tm-b1', kind: 'bar', material: 'iron', channel: 1, a: [0.4, FLOOR_Y + 0.5 + (g.open ? 0.6 : 0), 0.4], b: [1.4, FLOOR_Y + 0.5 + (g.open ? 0.6 : 0), 0.4], thick: 0.06, g: 30, from: 4 },
-    { id: 'tm-b2', kind: 'bar', material: 'iron', channel: 1, a: [0.4, FLOOR_Y + 0.25 + (g.GPi > 0.5 ? 0 : 0.85), 0.4], b: [1.4, FLOOR_Y + 0.25 + (g.GPi > 0.5 ? 0 : 0.85), 0.4], thick: 0.06, g: 30, from: 4 },
+    ...waterWheel('tm-wh', [-1.0, FLOOR_Y + 0.6, 0.0], 1.2 * l, { r: 0.45 }),
+    { id: 'tm-b1-b', kind: 'bar', material: 'iron', channel: 1, a: [0.4, FLOOR_Y + 0.5 + (g.open ? 0.6 : 0), 0.4], b: [1.4, FLOOR_Y + 0.5 + (g.open ? 0.6 : 0), 0.4], thick: 0.06, g: 30, from: 4 },
+    { id: 'tm-b2-b', kind: 'bar', material: 'iron', channel: 1, a: [0.4, FLOOR_Y + 0.25 + (g.GPi > 0.5 ? 0 : 0.85), 0.4], b: [1.4, FLOOR_Y + 0.25 + (g.GPi > 0.5 ? 0 : 0.85), 0.4], thick: 0.06, g: 30, from: 4 },
   ];
   out.push({ id: 'tm-p1', kind: 'slab', material: 'stone', channel: 1, tint: '#7d746a', pos: [0.3, FLOOR_Y + 0.75, 0.4], size: [0.16, 1.5, 0.16], g: 30, k: 0.45, from: 4 }, { id: 'tm-p2', kind: 'slab', material: 'stone', channel: 1, tint: '#7d746a', pos: [1.5, FLOOR_Y + 0.75, 0.4], size: [0.16, 1.5, 0.16], g: 30, k: 0.45, from: 4 });
   out.push(word('tm-g', g.open ? 'gate open' : 'gate shut', [0.9, FLOOR_Y + 2.05, 0.5], { h: 0.15, ink: g.open ? 'gold' : 'rust', from: 4 }));
@@ -169,8 +170,10 @@ const imitation = set('im', (l) => {
   const out = [floor('im-floor'),
     { id: 'im-h1', kind: 'slab', material: 'stone', channel: 1, tint: '#6f675c', pos: [TH[0], FLOOR_Y + 0.5, TH[2]], size: [1.4, 1.0, 1.2], g: 120, k: 0.45 },
     { id: 'im-h2', kind: 'slab', material: 'stone', channel: 1, tint: '#6f675c', pos: [LH[0], FLOOR_Y + 0.5, LH[2]], size: [1.4, 1.0, 1.2], g: 120, k: 0.45 },
-    { id: 'im-mr', kind: 'lens', material: 'glass', channel: 2, pos: [TH[0] + 0.3, FLOOR_Y + 1.4, TH[2]], radius: 0.25, thick: 0.05, rot: [0, -0.6 + 0.4 * Math.sin(cyc * 2 * Math.PI), 0], g: 40 },
-    { id: 'im-ts', kind: 'bar', material: 'brass', channel: 1, a: [LH[0] - 0.1, FLOOR_Y + 1.3, LH[2]], b: [LH[0] - 0.1 - 0.85 * aim - 0.2, FLOOR_Y + 1.3 + 0.25 - 0.35 * aim, LH[2] + 0.3 * aim], thick: 0.06, g: 30 },
+    { id: 'im-m-lens', kind: 'lens', material: 'glass', channel: 2, pos: [TH[0] + 0.3, FLOOR_Y + 1.4, TH[2]], radius: 0.25, thick: 0.05, rot: [0, -0.6 + 0.4 * Math.sin(cyc * 2 * Math.PI), 0], g: 40 },
+    { id: 'im-m-post', kind: 'bar', material: 'brass', channel: 1, a: [TH[0] + 0.3, FLOOR_Y + 1.0, TH[2] - 0.08], b: [TH[0] + 0.3, FLOOR_Y + 1.4, TH[2] - 0.08], thick: 0.035, g: 12 },
+    { id: 'im-t-post', kind: 'bar', material: 'brass', channel: 1, a: [LH[0] - 0.1, FLOOR_Y + 1.0, LH[2]], b: [LH[0] - 0.1, FLOOR_Y + 1.3, LH[2]], thick: 0.05, g: 12 },
+    { id: 'im-t-arm', kind: 'bar', material: 'brass', channel: 1, a: [LH[0] - 0.1, FLOOR_Y + 1.3, LH[2]], b: [LH[0] - 0.1 - 0.85 * aim - 0.2, FLOOR_Y + 1.3 + 0.25 - 0.35 * aim, LH[2] + 0.3 * aim], thick: 0.06, g: 30 },
     { id: 'im-an', ...cloud('sand', ANT, [0.25, 0.08, 0.25], { g: 80, seed: 2 }) },
     { id: 'im-st', kind: 'bar', material: 'wood', channel: 1, a: [ANT[0] - 0.6, FLOOR_Y + 0.05, ANT[2] - 0.2], b: [ANT[0] + 0.1, FLOOR_Y + 0.25, ANT[2]], thick: 0.03, g: 16 },
   ];

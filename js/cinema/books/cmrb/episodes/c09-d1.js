@@ -225,7 +225,7 @@ const te1 = set('t1', (l) => [
   txt('t1-Y', 'Y', [1.6, 0.47, 0.25], { h: 0.32, ink: 'chalk' }),
   { id: 't1-th', kind: 'tubes', material: 'thread', channel: 2, paths: [[[-2.4, 0.85, 0], [1.6, 0.98, 0.1]], [[-0.6, 0.85, 0], [1.6, 0.98, 0.1]]], thick: 0.014, g: 60, from: 1 },
   ...slate('t1-slate', [1.9, 2.05, -0.5], [
-    { text: 'X(t) = (x_1(t), …, x_n(t)) at F1 → Y at F2', from: 0 },
+    { text: 'X(t) = (x₁(t), …, xₙ(t)) at F1 → Y at F2', from: 0 },
     { text: `X(1) = F → Y: T = ${nF}/(0.5 + ${nF}) = ${f3(V.T_F)}`, from: 1 },
     { text: `X(2) = E → Y: T = ${nEF}/(0.5 + ${nF}) = ${f3(V.T_E)}`, from: 1 },
   ], { h: 0.18 }),
@@ -303,7 +303,7 @@ const te4 = set('t4', (l) => {
       { text: 'ON cells: recurrent on-centre off-surround', from: 1 },
       { text: 'each ON cell gated to its OFF partner', from: 1 },
       { text: `OFF rebound: active ${f3(V.REBOUND_ACTIVE)}, idle ${f3(V.REBOUND_IDLE)}`, from: 1 },
-      { text: 'x_j = B T_j / (A + Σ T)', from: 1 },
+      { text: 'xⱼ = B Tⱼ / (A + Σ T)', from: 1 },
     ], { h: 0.18 }),
   ];
 }, (l, end) => [
@@ -329,7 +329,7 @@ const mt = set('mt', (l) => {
     ...V.PASSES.map((p, k) => gauge(`mt-p${k}`, [2.4 + k * 0.45, FY, 0.2], p.searched, { scale: 0.35, mat: 'rust', from: 2 })),
     ...slate('mt-slate', [0.4, 2.15, -0.5], [
       { text: 'dy/dt = A(B − y) − S y   ⇒   y = AB/(A + S)', from: 0 },
-      { text: 'x_j = B T_j / (A + Σ T)', from: 1 },
+      { text: 'xⱼ = B Tⱼ / (A + Σ T)', from: 1 },
       { text: 'searched per pass: ' + V.PASSES.map((p) => p.searched).join(' · '), from: 2 },
     ], { h: 0.18 }),
   ];

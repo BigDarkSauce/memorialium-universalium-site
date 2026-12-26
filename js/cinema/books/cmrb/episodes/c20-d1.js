@@ -10,8 +10,9 @@
  * Every number is computed by js/core/cmrb/timing.js with our parameters (the book prints none), labelled on screen.
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
-import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, chart, plot, marker, ticks, hourglass, waterWheel, bucket, cloud } from './c20-kit.js';
+import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, chart, plot, marker, ticks, hourglass, glassRow, waterWheel, bucket, goldPan, FT, cloud } from './c20-kit.js';
 import * as V from './c20-values.js';
+import { phonedAt } from './c04-parts.js';
 import { heldStep, sigmoid, gateSteady, zAfterPulse, peakCondition, train } from '../../../../core/cmrb/timing.js';
 import { fmt } from '../../../../core/cmrb/round.js';
 import { PROOFS as ALL } from './c20-rigor.js';
@@ -44,13 +45,13 @@ export const PLAY = Object.freeze({
       id: 'derivation-step-1', dur: 26, title: 'Channels filling toward one level',
       beats: [
         { at: 0.4, say: 'The cue is a step: switched on, held, stored at once as I.' },
-        { at: 4.6, say: 'Every site obeys one law; only its rate r_i differs.' },
+        { at: 4.6, say: 'Every site obeys one law; only its rate rᵢ differs.' },
         { at: 8.8, say: 'Decay pulls down; shunting excitation pushes up, never past its ceiling.' },
         { at: 13.0, say: 'The bracket vanishes at one height: every site ends at I/(A + BI).' },
         { at: 17.2, say: `Rate 1: x reaches ${f3(X25)} at 0.25 s and ${f3(X50)} at 0.5 s.` },
         { at: 21.4, say: 'Same height, different speeds: that alone orders the spectrum.' },
       ],
-      camera: [cam(0, [0.0, 0.8, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.0, 9.2], [0.2, 0.0, 0], 10), cam(26, [0.0, 0.9, 9.8], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(0, [0.0, 0.8, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.0, 9.2], [0.2, 0.0, 0], 10), cam(26, [0.0, 0.9, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.42, 0.2, 0], 5.4], [4.8, [2.75, 0.2, 0], 5.0], [9.0, [-2.42, 0.2, 0], 5.4], [17.4, [2.75, 0.2, 0], 5.0]]),
       shots: shots(6),
       model: { text: 'the book\'s law (Fig 15.7); our A = B = I = 1, rates 0.08 to 6 per s', up: 0.86 },
     },
@@ -64,7 +65,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Rate 1: the gated signal peaks at ${f3(S1.amp)} at ${f3(S1.peak)} s, then sinks.` },
         { at: 21.4, say: 'Overshoot, then habituation: a big signal through a still-full gate.' },
       ],
-      camera: [cam(1.6, [0.0, 0.8, 9.6], [0, 0.0, 0], 10), cam(13, [0.4, 1.0, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 0.9, 9.8], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.6], [0, 0.0, 0], 10), cam(13, [0.4, 1.0, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 0.9, 9.8], [0, 0.0, 0], 10.5)], [[0, [-3.4, 0.2, 0], 3.8], [5.2, [1.4, 0.2, 0], 5.6], [21.6, [-3.4, 0.2, 0], 3.8]]),
       shots: shots(6),
       model: { text: 'the book\'s laws (Figs 15.9, 15.11); our n = 8, K = 0.3, C = 0.01, D = 40', up: 0.86 },
     },
@@ -78,7 +79,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Exact Weber needs D/r fixed; it grows for slow sites, so only roughly.' },
         { at: 21.4, say: `Peaks ${f3(FAST.peak)} to ${f3(SLOW.peak)} s; ratios ${f2(FAST.ratio)} down to ${f2(SLOW.ratio)}.` },
       ],
-      camera: [cam(1.6, [0.0, 0.9, 10.0], [0, 0.1, 0], 10.5), cam(13, [0.4, 1.0, 9.6], [0.3, 0.1, 0], 10.5), cam(26, [0.0, 1.0, 10.2], [0, 0.1, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.9, 10.0], [0, 0.1, 0], 10.5), cam(13, [0.4, 1.0, 9.6], [0.3, 0.1, 0], 10.5), cam(26, [0.0, 1.0, 10.2], [0, 0.1, 0], 10.5)], [[0, [2.8, 0.2, 0], 4.7], [13.2, [-2.47, 0.2, 0], 5.9], [17.4, [2.8, 0.2, 0], 4.7]]),
       shots: shots(6),
       model: { text: V.MODEL, up: 0.86 },
     },
@@ -87,12 +88,12 @@ export const PLAY = Object.freeze({
       beats: [
         { at: 0.4, say: 'No special timing law: learning is gated steepest descent.' },
         { at: 4.6, say: 'A pan fills only while its wheel spins: the sampling gate.' },
-        { at: 8.8, say: 'In the shower z climbs toward I_US; after it, sampling pulls it down.' },
+        { at: 8.8, say: 'In the shower z climbs toward I(US); after it, sampling pulls it down.' },
         { at: 13.0, say: `One pulse, signal 0.2 for 0.05 s, E = 30: z reaches ${f3(Z1)}.` },
         { at: 17.2, say: 'Wheels spinning hardest at the shower collect the most gold.' },
         { at: 21.4, say: `Remove habituation and sampling never stops: the trace is erased, R = ${f4(D0)}.` },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.4, 9.0], [0.2, -0.1, 0], 10), cam(26, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.4, 9.0], [0.2, -0.1, 0], 10), cam(26, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.45, 0.2, 0], 5.9], [13.2, [3.15, 0.2, 0], 5.8], [17.4, [-2.45, 0.2, 0], 5.9], [21.6, [3.15, 0.2, 0], 5.8]]),
       shots: shots(6),
       model: { text: `${V.MODEL}; ISI 0.4 s`, up: 0.86 },
     },
@@ -106,7 +107,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'A later ISI selects slower, broader sites: the sum widens in proportion.' },
         { at: 21.4, say: `Two ISIs train two peaks: ${f3(V.TWO_PEAKS[0][0])} s and ${f3(V.TWO_PEAKS[1][0])} s.` },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.2, 0.2, 0], 5.2], [4.8, [2.75, 0.2, 0], 4.2], [9.0, [-2.2, 0.2, 0], 5.2], [21.6, [2.75, 0.2, 0], 4.2]]),
       shots: shots(6),
       model: { text: V.MODEL, up: 0.86 },
     },
@@ -120,7 +121,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `n = 2 follows 0.8 s partway (peak ${f3(N2A.peak)}) but not 1.6 s (${f3(N2B.peak)}).` },
         { at: 21.4, say: `Weak habituation: peak ${f3(WEAK.peak)} s, width ${f2(WEAK.fwhm / WEAK.peak)} times it; two ISIs merge.` },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.2, 0.2, 0], 5.2], [21.6, [2.75, 0.2, 0], 4.6]]),
       shots: shots(6),
       model: { text: 'our runs; the book\'s Fig 15.3d falls far more gently at long ISIs', up: 0.86 },
     },
@@ -156,16 +157,16 @@ const step1 = set('d1', (l) => {
     const r = V.RATES[i]; const x = heldStep(tm, r).x; const lev = x / 0.5;
     out.push({ id: `d1-g${k}`, kind: 'slab', material: 'glass', channel: 1, pos: [CX(k), CH_Y + CH_H / 2, 0], size: [0.34, CH_H, 0.34], g: 40, k: 0.45 });
     out.push({ id: `d1-w${k}`, kind: 'water', material: 'water', channel: 2, pos: [CX(k), CH_Y + 0.05 + (CH_H - 0.12) * 0.5 * clamp01(lev), 0], radius: 0.14, ripples: 1, g: 40, k: 0.9 });
-    out.push(waterWheel(`d1-wh${k}`, [CX(k), FLOOR_Y + 0.25, 0.45], 6 * x * l, { r: 0.18 }));
+    out.push(...waterWheel(`d1-wh${k}`, [CX(k), FLOOR_Y + 0.25, 0.45], 6 * x * l, { r: 0.18 }));
   });
   out.push({ id: 'd1-lv', kind: 'bar', material: 'gold', channel: 3, a: [CX(0) - 0.25, CH_Y + 0.05 + (CH_H - 0.12) * 0.5, 0.2], b: [CX(9) + 0.25, CH_Y + 0.05 + (CH_H - 0.12) * 0.5, 0.2], thick: 0.015, g: 30, from: 3 });
   out.push(word('d1-lw', 'x∞ = I/(A + BI) = 1/2', [CX(4.5), CH_Y + CH_H + 0.3, 0.25], { h: 0.15, ink: 'gold', from: 3 }));
   out.push(word('d1-rl', `rates ${f2(V.RATES[0])} (left) … ${f2(V.RATES[54])} per s (right)`, [CX(4.5), FLOOR_Y + 0.02, 0.8], { h: 0.13, ink: 'chalk', from: 1 }));
   out.push(...board('d1-dv', [2.75, 0.6, -0.4], [
-    'dx_i/dt = r_i [ −A x_i + (1 − B x_i) I ]',
-    '        = r_i [ I − (A + B I) x_i ]',
+    'dxᵢ/dt = rᵢ [ −A xᵢ + (1 − B xᵢ) I ]',
+    '       = rᵢ [ I − (A + B I) xᵢ ]',
     'bracket = 0  at  x∞ = I / (A + B I)',
-    'x_i(t) = x∞ (1 − e^(−r_i (A + B I) t))',
+    'xᵢ(t) = x∞ (1 − exp(−rᵢ (A + B I) t))',
     `r = 1: x(0.25) = ${f3(X25)},  x(0.5) = ${f3(X50)}`,
     'B: the ceiling. The sigmoid\'s "B" is another: K',
   ], { h: 0.15, froms: [0, 1, 3, 3, 4, 5], inks: ['gold', 'gold', 'gold', 'gold', 'gold', 'rust'], from: 0 }));
@@ -187,13 +188,13 @@ const step2 = set('d2', (l) => {
   out.push(word('d2-K', 'lip at K = 0.3', [-4.2, FLOOR_Y + 0.15 + 2.0 * 0.3 + 0.2, 0.35], { h: 0.13, ink: 'chalk' }));
   out.push(...bucket('d2-bk', [-2.9, 0.3, 0.1], f * y * 6, { y1: -0.6, r: 0.3 }));
   out.push({ id: 'd2-lv', kind: 'water', material: 'water', channel: 2, pos: [-2.9, 0.3 + 0.03 + 0.12 * y, 0.1], radius: 0.06 + 0.22 * y, ripples: 1, g: 40, from: 1 });
-  out.push(waterWheel('d2-wh', [-2.7, -1.05, 0.2], 40 * V.valueAt(S1, 'g', tm) + 2 * tm, { r: 0.5 }));
+  out.push(...waterWheel('d2-wh', [-2.7, -1.05, 0.2], 40 * V.valueAt(S1, 'g', tm) + 2 * tm, { r: 0.5, post: 1.35 })); // the bucket rests on the wheel's post
   const ch = chart('d2-cc', [1.0, 1.3, -0.7], 3.6, 1.9, { T: T2, vmax: 1 });
   out.push(...ch.pieces, plot('d2-f', ch.map, CF.filter(([t]) => t <= Math.max(0.02, tm)), { mat: 'chalk' }), plot('d2-y', ch.map, CY.filter(([t]) => t <= Math.max(0.02, tm)), { mat: 'brass', from: 1 }), plot('d2-g', ch.map, CG.filter(([t]) => t <= Math.max(0.02, tm)), { mat: 'gold', from: 4 }));
   out.push(...ticks('d2-tk', ch.map, [0, 0.25, 0.5, 0.75, 1], { fmt: (t) => `${t}` }));
   out.push(word('d2-cn', 'rate 1: f (chalk), y (brass), f·y scaled to its peak (gold)', [1.0, 2.38, -0.58], { h: 0.12, ink: 'chalk' }));
   out.push(...board('d2-dv', [1.4, -1.0, -0.3], [
-    'f(x) = x^n / (K^n + x^n)     n = 8, K = 0.3',
+    'f(x) = xⁿ / (Kⁿ + xⁿ)     n = 8, K = 0.3',
     'dy/dt = C (1 − y) − D f y     refill · use',
     'steady:  y* = C / (C + D f)',
     `t = 0.25: f ${f3(F25)}, y ${f3(Y25)};  t = 0.5: f ${f3(F50)}, y ${f3(Y50)}`,
@@ -207,12 +208,12 @@ const step2 = set('d2', (l) => {
 ]);
 
 // ---- derivation-step-3: the peak condition -----------------------------------------------------------------------------------
-const HX = (i) => -4.75 + i * 0.56;
+const HS3 = (s) => 0.8 * (0.5 + 0.55 * (s.peak / V.TEN[0].peak) ** 0.45); const HXS = glassRow(V.TEN.map(HS3), -5.2); const HX = (i) => HXS[i];
 const step3 = set('d3', (l) => {
   const out = [floor('d3-floor')];
   V.TEN.forEach((s, i) => {
     const u = (l - 1.0) / (2.6 * s.peak);
-    out.push(...hourglass(`d3-h${i}`, HX(i), 0.5 + 0.55 * (s.peak / V.TEN[0].peak) ** 0.45, u, { blur: Math.min(1, s.fwhm / 1.2), seed: 3 * i }));
+    out.push(...hourglass(`d3-h${i}`, HX(i), HS3(s), u, { blur: Math.min(1, s.fwhm / 1.2), seed: 3 * i }));
   });
   out.push(...board('d3-dv', [2.75, 0.75, -0.4], [
     'd(fy)/dt = f′y + f [C(1 − y) − D f y] = 0',
@@ -233,30 +234,30 @@ const step3 = set('d3', (l) => {
 ]);
 
 // ---- derivation-gated-1: gold shower over the wheels ----------------------------------------------------------------------------
-const ISI1 = 0.4; const RUN1 = V.RUN04; const WX = (k) => -5.0 + k * 0.58; const WY = -0.2;
+const ISI1 = 0.4; const RUN1 = V.RUN04; const WX = (k) => -5.0 + k * 0.58; const WY = -0.9;
 const TRAIN = V.PICK.map((i) => V.site(V.RATES[i]));
 const gated1 = set('g1', (l) => {
   const tm = clamp((l - 1.0) / 6, 0, 1.2); const zmax = Math.max(...RUN1.z);
   const learnt = l > 13.0 ? 1 : clamp01((tm - ISI1) / 0.05); const out = [floor('g1-floor')];
   V.PICK.forEach((i, k) => {
     const g = V.valueAt(TRAIN[k], 'g', tm);
-    out.push(waterWheel(`g1-w${k}`, [WX(k), WY, 0], 30 * g * l, { r: 0.26 }));
-    out.push({ id: `g1-p${k}`, kind: 'bowl', material: 'gold', channel: 3, pos: [WX(k), WY - 0.5, 0.1], radius: 0.07 + 0.2 * Math.sqrt(learnt * RUN1.z[i] / zmax), depth: 0.16, g: 40 });
+    out.push(...waterWheel(`g1-w${k}`, [WX(k), WY, 0], 30 * g * l, { r: 0.22 }));
+    out.push(...goldPan(`g1-p${k}`, [WX(k), FT, 0.3], learnt * RUN1.z[i] / zmax));
   });
   const shower = win(tm, ISI1 - 0.02, ISI1, ISI1 + 0.05, ISI1 + 0.08);
   if (shower > 0.05 && l < 13) out.push({ id: 'g1-sh', ...cloud('gold', [WX(4.5), 1.0, 0.1], [2.9, 0.5, 0.2], { g: 160, seed: 9 }) });
   out.push(word('g1-is', `shower at the ISI, ${ISI1} s`, [WX(4.5), 1.75, 0.2], { h: 0.14, ink: 'gold' }));
   out.push(...board('g1-dv', [2.9, 1.1, -0.6], [
-    'dz_i/dt = E f(x_i) y_i ( −z_i + I_US )',
+    'dzᵢ/dt = E f(xᵢ) yᵢ ( −zᵢ + I(US) )',
     'gate: learn only while sampling',
-    'descent: toward I_US in the shower, toward 0 after',
-    `one pulse: z = 1 − e^(−E g dur) = ${f3(Z1)}  (g 0.2, 0.05 s)`,
+    'descent: toward I(US) in the shower, toward 0 after',
+    `one pulse: z = 1 − exp(−E g dur) = ${f3(Z1)}  (g 0.2, 0.05 s)`,
     `D = 0 (no habituation): R peak ${f4(D0)}`,
   ], { h: 0.14, froms: [0, 1, 2, 3, 5], inks: ['gold', 'gold', 'gold', 'gold', 'rust'], from: 0 }));
   return out;
 }, (l, end) => [
   lab('pan', 'pans fill only under wheels spinning at the shower', [-2.0, 1.35, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 17.4, 18.0, 20.8, 21.4) }),
-  lab('brk', 'gold is not conserved: z approaches I_US and decays if sampling outlasts the shower', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('brk', 'gold is not conserved: z approaches I(US) and decays if sampling outlasts the shower', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 // ---- derivation-gated-2: the sum on one tray ------------------------------------------------------------------------------------
@@ -275,7 +276,7 @@ const gated2 = set('g2', (l) => {
   out.push(...c2.pieces, ...NORM.map((pts, k) => plot(`g2-n${k}`, c2.map, pts, { mat: k % 2 ? 'chalk' : 'brass', from: 3 })), ...V.ISIS.map((isi, k) => marker(`g2-i${k}`, c2.map, isi, 1.08, { from: 3 })));
   out.push(word('g2-dn', 'R after training at 0.25, 0.4, 0.8, 1.6, 3 s, each scaled', [-2.2, 2.0, -0.38], { h: 0.12, ink: 'chalk', from: 3 }));
   out.push(...board('g2-dv', [2.75, 0.6, -0.4], [
-    'R = Σ_i f(x_i) y_i z_i',
+    'R = Σᵢ f(xᵢ) yᵢ zᵢ',
     'ISI    peak    width   ratio',
     ...V.WEBER.map((r) => `${String(r.isi).padEnd(6)} ${f3(r.peak).padEnd(7)} ${f3(r.fwhm).padEnd(7)} ${f2(r.ratio)}`),
     `ISIs 0.4 + 1.2: peaks ${f3(V.TWO_PEAKS[0][0])}, ${f3(V.TWO_PEAKS[1][0])} s`,

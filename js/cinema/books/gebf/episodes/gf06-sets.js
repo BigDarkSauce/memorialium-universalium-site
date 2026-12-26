@@ -58,7 +58,7 @@ const squares = set('sq', (l) => [
   ...V.SQUARES.map((s, i) => heap(`sq-h${i}`, HX[i], s.density * SCALE, { r: 0.55 + 0.1 * (2 - i), z: -0.7 })),
   ...V.SQUARES.flatMap((s, i) => plate(`sq-p${i}`, HX[i], [`1 to ${s.N}`, `${s.squares} squares`], { z: 1.0, h: 0.15, inks: ['chalk', 'gold'] })),
 ], (l, end) => [
-  lab('pair', 'the pairing n ↔ n² stays perfect at every size', [-0.2, 1.1, 0.3], { tone: 'gold', size: 'xs', alpha: end(5.0) }),
+  lab('pair', 'the pairing n ↔ n² stays perfect at every size', [-0.2, 0.7, 0.3], { tone: 'gold', size: 'xs', alpha: end(5.0) }),
   lab('share', 'share of squares, measured against the ruler', [-3.4, 1.35, 0.3], { tone: 'light', size: 'xs', alpha: end(1.2) }),
 ]);
 

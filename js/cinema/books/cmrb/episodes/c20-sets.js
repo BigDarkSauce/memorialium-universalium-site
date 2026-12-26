@@ -3,12 +3,14 @@
  * kit derives grains and solid bodies). Ripples, sand, leashes and curves move by js/core/cmrb/timing.js; every printed number
  * comes from ./c20-values.js. Model time runs slower than film time (a stated factor) so that sub-second events can be seen.
  */
-import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, hourglass, chart, plot, marker, pond, dog, strike, ticks, FLAT } from './c20-kit.js';
+import { column } from '../../../../core/cinema/props.js';
+import { set, lab, win, ease, clamp01, floor, FLOOR_Y, FT, board, word, hourglass, glassRow, chart, plot, marker, pond, dog, strike, ticks, FLAT } from './c20-kit.js';
 import * as V from './c20-values.js';
 
 const { f2, f3, list } = V;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const upto = (pts, t) => pts.filter(([s]) => s <= t);
+const V3 = (p, dz) => [p[0], p[1], p[2] + dz];
 
 // =============================================== ripples ==================================================================
 // Ten stones (the ten drawn sites, slow = large) around a float; each ring reaches the float at its site's peak time.
@@ -26,14 +28,14 @@ const ripples = set('rp', (l) => {
   }))];
   // stones: held above the pond, then dropped
   const fall = ease((l - DROP + 0.5) / 0.5);
-  STONES.forEach((st, k) => out.push({ id: `rp-st${k}`, kind: 'spheres', material: 'stone', channel: 1, radius: st.size, points: [[st.x, PC[1] + 1.4 * (1 - fall) + st.size * 0.5, st.z]], g: Math.round(10 + 60 * st.size) }));
+  STONES.forEach((st, k) => out.push({ id: `rp-st${k}-s`, kind: 'spheres', material: 'stone', channel: 1, radius: st.size, points: [[st.x, PC[1] + 1.4 * (1 - fall) + st.size * 0.5, st.z]], g: Math.round(10 + 60 * st.size) }));
   // the float at the centre bobbing with the summed gated signals
   const tm = Math.max(0, (l - DROP) / SLOW); const bob = SUMG(Math.min(tm, RIP_T)) / RIP_MAX;
-  out.push({ id: 'rp-fl', kind: 'spheres', material: 'gold', channel: 3, radius: 0.14, points: [[PC[0], PC[1] + 0.1 + 0.3 * bob, PC[2]]], g: 40 });
+  out.push({ id: 'rp-fl-b', kind: 'spheres', material: 'gold', channel: 3, radius: 0.14, points: [[PC[0], PC[1] + 0.1 + 0.3 * bob, PC[2]]], g: 40 });
   const ch = chart('rp-ch', [2.85, 0.55, -0.5], 3.9, 2.3, { T: RIP_T, vmax: RIP_MAX, from: 1 });
   out.push(...ch.pieces, plot('rp-sum', ch.map, upto(RIP_PTS, Math.min(tm, RIP_T)).length > 1 ? upto(RIP_PTS, Math.min(tm, RIP_T)) : RIP_PTS.slice(0, 2), { mat: 'wax', from: 1 }));
   out.push(...ticks('rp-tk', ch.map, [0, 1, 2, 3], { from: 1, fmt: (t) => `${t} s` }));
-  out.push(word('rp-ct', 'the float: Σ f(x_i)·y_i of ten sites', [2.85, 1.95, -0.38], { h: 0.15, ink: 'chalk', from: 1 }));
+  out.push(word('rp-ct', 'the float: Σ f(xᵢ)·yᵢ of ten sites', [2.85, 1.95, -0.38], { h: 0.15, ink: 'chalk', from: 1 }));
   out.push(...board('rp-tb', [2.85, -1.25, -0.3], [
     `ten rates ${f2(V.TEN[0].r)} … ${f2(V.TEN[9].r)} per s`,
     `peaks ${f3(V.TEN[9].peak)} … ${f3(V.TEN[0].peak)} s`,
@@ -59,12 +61,15 @@ const planks = (prefix, z, gap) => {
   const xs = Array.from({ length: 14 }, (_, k) => -3.9 + k * 0.45).filter((x) => !gap || x < gap[0] || x > gap[1]);
   return xs.map((x, k) => ({ id: `${prefix}${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#8a7f70', pos: [x, PY, z], size: [0.4, 0.07, 0.7], g: 14, k: 0.45 }));
 };
-const walker = (id, x, z) => ({ id, kind: 'spheres', material: 'gold', channel: 3, radius: 0.12, points: [[x, PY + 0.16, z]], g: 20 });
+const pier = (id, x, z) => column(id, { foot: [x, FT, z], height: PY - 0.035 - FT, radius: 0.1 }).pieces;
+const walker = (id, x, z) => ({ id: `${id}-b`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.12, points: [[x, PY + 0.16, z]], g: 20 });
 const missingPlank = set('mp', (l) => {
   const out = [floor('mp-floor'), ...planks('mp-a', ZD), ...planks('mp-b', ZT, GAP),
     { id: 'mp-bk', kind: 'slab', material: 'stone', channel: 1, tint: '#6d6457', pos: [2.55, PY - 0.25, 0.1], size: [0.9, 0.55, 2.6], g: 60, k: 0.45 },
     { id: 'mp-cs', kind: 'slab', material: 'gold', channel: 3, pos: [-3.9, PY + 0.06, ZD], size: [0.4, 0.04, 0.7], g: 14 },
     { id: 'mp-cs2', kind: 'slab', material: 'gold', channel: 3, pos: [-3.9, PY + 0.06, ZT], size: [0.4, 0.04, 0.7], g: 14 },
+    // stone piers under each bridge's first plank, and under the last plank before the trace bridge's gap
+    ...pier('mp-pa', -3.9, ZD), ...pier('mp-pb', -3.9, ZT), ...pier('mp-pg', GAP[0] - 0.25, ZT),
   ];
   const rope = l > 17.4 ? 1 : 0;
   // walkers cross in loops of 4 s; on the trace bridge they stop at the gap until the rope is there
@@ -102,7 +107,8 @@ const missingPlank = set('mp', (l) => {
 ]);
 
 // =============================================== graded-hourglasses ========================================================
-const HX = (i) => -4.75 + i * 0.56; const HS = (s) => 0.5 + 0.55 * (s.peak / V.TEN[0].peak) ** 0.45;
+// slow (large) to fast (small), standing side by side on the floor
+const HS = (s) => 0.8 * (0.5 + 0.55 * (s.peak / V.TEN[0].peak) ** 0.45); const HXS = glassRow(V.TEN.map(HS), -5.2); const HX = (i) => HXS[i];
 const FLIP = 1.2; const HSLOW = 2.6;
 const NORM = V.RUNS.map((run) => V.curveOf(run, 'R', 3.6, 90).map(([t, v]) => [t, v / run.amp]));
 const TWO_PTS = V.curveOf(V.TWO, 'R', 1.8, 90);
@@ -113,9 +119,9 @@ const hourglasses = set('hg', (l) => {
   V.TEN.forEach((s, i) => {
     const u = (l - FLIP) / (HSLOW * s.peak);
     out.push(...hourglass(`hg-h${i}`, HX(i), HS(s), u, { blur: clamp(s.fwhm / 1.2, 0, 1), seed: i * 7, to: 4 }));
-    out.push(word(`hg-p${i}`, f2(s.peak), [HX(i), FLOOR_Y + 0.2, 0.42], { h: 0.13, ink: 'gold', from: 1, to: 4 }));
+    out.push(word(`hg-p${i}`, f2(s.peak), [HX(i), FLOOR_Y + 0.1, 0.62], { h: 0.13, ink: 'gold', from: 1, to: 4 }));
   });
-  out.push(word('hg-ax', 'peak time of each site (s), slow to fast', [-2.2, FLOOR_Y + 0.02, 0.62], { h: 0.13, ink: 'chalk', from: 1, to: 4 }));
+  out.push(word('hg-ax', 'peak time of each site (s), slow to fast', [-2.45, FLOOR_Y + 0.1, 1.5], { h: 0.13, ink: 'chalk', from: 1, to: 4 }));
   out.push(...board('hg-s1', [2.7, 0.7, -0.4], [
     'rate   peak    width   ratio  height',
     ...V.FIVE.map((s) => `${f2(s.r).padEnd(6)} ${f3(s.peak).padEnd(7)} ${f3(s.fwhm).padEnd(7)} ${f2(s.ratio).padEnd(6)} ${f3(s.amp)}`),
@@ -145,8 +151,6 @@ const hourglasses = set('hg', (l) => {
     'two separately scaled peaks',
     '(Millenson, Kehoe, Gormezano 1977)',
   ], { h: 0.15, from: 6 }));
-  // the brass rule of the ratio, under the hourglasses
-  out.push({ id: 'hg-rule', kind: 'bar', material: 'brass', channel: 2, a: [HX(0) - 0.2, FLOOR_Y + 0.42, 0.62], b: [HX(9) + 0.2, FLOOR_Y + 0.42, 0.62], thick: 0.03, g: 80, from: 2, to: 4 });
   return out;
 }, (l, end) => [
   lab('soft', 'large glasses end late, with a soft, spread end', [-3.6, 1.0, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
@@ -169,21 +173,24 @@ const watchdog = set('wd', (l) => {
   out.push({ id: 'wd-g1', kind: 'slab', material: 'stone', channel: 1, tint: '#7d746a', pos: [-3.2, FLOOR_Y + 0.6, -0.4], size: [0.25, 1.2, 0.25], g: 40, k: 0.45 });
   out.push({ id: 'wd-g2', kind: 'slab', material: 'stone', channel: 1, tint: '#7d746a', pos: [-1.6, FLOOR_Y + 0.6, -0.4], size: [0.25, 1.2, 0.25], g: 40, k: 0.45 });
   // leash over a pulley to a counterweight that descends with the timed signal (tightening it)
-  const wy = 0.6 - 1.6 * rr;
-  out.push({ id: 'wd-pu', kind: 'gear', material: 'iron', channel: 2, pos: PUL, radius: 0.18, teeth: 8, angle: 3 * rr, thick: 0.08, g: 40 });
-  out.push({ id: 'wd-ls', kind: 'tubes', material: 'iron', channel: 2, paths: [[[DOGC[0] + 0.3, DOGC[1] + 0.55, DOGC[2]], [PUL[0] - 0.18, PUL[1], PUL[2]], [PUL[0] + 0.18, PUL[1], PUL[2]], [PUL[0] + 0.18, wy + 0.2, PUL[2]]]], thick: 0.02, g: 60, straight: true });
-  out.push({ id: 'wd-cw', kind: 'slab', material: 'iron', channel: 2, pos: [PUL[0] + 0.18, wy, PUL[2]], size: [0.3, 0.36, 0.3], g: 40 });
+  const wy = 0.45 - 1.6 * rr; // the weight hangs clear of the pulley
+  out.push({ id: 'wd-pl-pp', kind: 'bar', material: 'wood', channel: 1, a: [PUL[0], FT, -0.2], b: [PUL[0], PUL[1] + 0.05, -0.2], thick: 0.05, g: 20 });
+  out.push({ id: 'wd-pl-pf', kind: 'slab', material: 'wood', channel: 1, pos: [PUL[0], FT + 0.025, -0.35], size: [0.14, 0.05, 0.4], g: 10 });
+  out.push({ id: 'wd-pl-ax', kind: 'bar', material: 'iron', channel: 1, a: [PUL[0], PUL[1], -0.2], b: [PUL[0], PUL[1], 0.06], thick: 0.025, g: 6 });
+  out.push({ id: 'wd-pu-g', kind: 'gear', material: 'iron', channel: 2, pos: PUL, radius: 0.18, teeth: 8, angle: 3 * rr, thick: 0.08, g: 40 });
+  out.push({ id: 'wd-ls', kind: 'tubes', material: 'iron', channel: 2, paths: [[[DOGC[0] + 0.3, DOGC[1] + 0.55, DOGC[2]], [PUL[0] - 0.19, PUL[1], PUL[2]], [PUL[0] - 0.135, PUL[1] + 0.135, PUL[2]], [PUL[0], PUL[1] + 0.19, PUL[2]], [PUL[0] + 0.135, PUL[1] + 0.135, PUL[2]], [PUL[0] + 0.19, PUL[1], PUL[2]], [PUL[0] + 0.19, wy + 0.18, PUL[2]]]], thick: 0.02, g: 60, straight: true });
+  out.push({ id: 'wd-cw-w', kind: 'slab', material: 'iron', channel: 2, pos: [PUL[0] + 0.18, wy, PUL[2]], size: [0.3, 0.36, 0.3], g: 40 });
   // an early parcel arriving at tau = 0.5
-  if (tau > parcelAt - 0.15 && tau < parcelAt + 0.4) out.push({ id: 'wd-pc', kind: 'slab', material: 'brass', channel: 1, pos: [-2.4 - 0.6 * clamp01((parcelAt + 0.4 - tau) / 0.55), FLOOR_Y + 0.15, 0.6], size: [0.3, 0.3, 0.3], g: 20, from: 3 });
+  if (tau > parcelAt - 0.15 && tau < parcelAt + 0.4) out.push({ id: 'wd-pc-b', kind: 'slab', material: 'brass', channel: 1, pos: [-2.4 - 0.6 * clamp01((parcelAt + 0.4 - tau) / 0.55), FLOOR_Y + 0.15, 0.6], size: [0.3, 0.3, 0.3], g: 20, from: 3 });
   // the chart: the orienting system's net drive against vigilance, the protected window in gold
   const ch = chart('wd-ch', [2.6, 0.75, -0.5], 4.2, 2.2, { T: 2, vmax: 1.05, from: 3 });
   const curve = EXC.map(([t, v]) => [t, Math.max(0, v)]);
   out.push(...ch.pieces, plot('wd-ex', ch.map, upto(curve, Math.max(0.05, tau)), { mat: 'chalk', from: 3 }));
   out.push({ id: 'wd-vg', kind: 'bar', material: 'rust', channel: 2, a: ch.map(0, 0.5), b: ch.map(2, 0.5), thick: 0.014, g: 30, from: 3 });
-  out.push({ id: 'wd-pw', kind: 'bar', material: 'gold', channel: 3, a: ch.map(V.WIN.start, 0.02), b: ch.map(V.WIN.end, 0.02), thick: 0.05, g: 40, from: 4 });
+  out.push({ id: 'wd-pw', kind: 'bar', material: 'gold', channel: 3, a: V3(ch.map(V.WIN.start, 0.02), 0.05), b: V3(ch.map(V.WIN.end, 0.02), 0.05), thick: 0.05, g: 40, from: 4 });
   out.push(marker('wd-now', ch.map, tau, 1.05, { mat: 'brass', from: 3 }));
   out.push(...ticks('wd-tk', ch.map, [0, 0.5, 1, 1.5, 2], { from: 3, fmt: (t) => `${t}` }));
-  out.push(word('wd-cn', 'orienting drive 1 − 10·R/R_peak (chalk), vigilance 0.5 (rust)', [2.6, 1.98, -0.38], { h: 0.12, ink: 'chalk', from: 3 }));
+  out.push(word('wd-cn', 'orienting drive 1 − 10·R/Rₚₑₐₖ (chalk), vigilance 0.5 (rust)', [2.6, 1.98, -0.38], { h: 0.12, ink: 'chalk', from: 3 }));
   out.push(...board('wd-pr', [2.6, -1.0, -0.3], V.PROBES.map((p) => `t = ${p.t} s: drive ${f3(Math.max(0, p.excess))}  ${p.what}`), { h: 0.13, from: 4, to: 6 }));
   const sl = 'printed: expected vs expected';
   out.push(...board('wd-sl', [2.6, -1.0, -0.3], [sl, 'read: expected vs unexpected non-occurrences'], { h: 0.14, inks: ['rust', 'gold'], from: 6 }));
