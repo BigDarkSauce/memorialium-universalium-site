@@ -9,7 +9,7 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { set, lab, win, ease, txt, slate, floor, FLOOR_Y, cam, S3, shot, cloud, plotFn } from './c15-kit.js';
-import { grid, near } from './c15-rigor.js';
+import { grid, near, control, summitsByScan } from './c15-rigor.js';
 import { scaleDepthMap, voteDepth, ellipseDepth, sizeDisparity } from '../../../../core/cmrb/stereo.js';
 import { sumAt } from '../../../../core/cmrb/gauss.js';
 import * as V from './c15-values.js';
@@ -186,24 +186,30 @@ export const PROOFS = Object.freeze({
       if (r === 1 && !near(d, (n + 3) / 4, 1e-12)) return `rim ${d}`;
       return true;
     })),
-  'c15d3.scale-depth': P('Sieves to shelves: for 2 to 21 scales the map has n(n + 1)/2 links, counted cell by cell; scale s reaches exactly the s farthest depths; and a scale alone votes its mean depth (s + 1)/2.',
-    () => every(Array.from({ length: 20 }, (_, i) => i + 2), (n) => {
-      const m = scaleDepthMap(n); const count = m.matrix.flat().reduce((a, b) => a + b, 0);
-      if (count !== (n * (n + 1)) / 2 || m.links !== count) return `links ${count}`;
-      if (!m.matrix.every((row, s) => row.every((v, k) => v === (k <= s ? 1 : 0)))) return 'shape';
-      return m.matrix.every((_, s) => near(voteDepth(Array.from({ length: n }, (_, k) => (k === s ? 1 : 0))).depth, (s + 2) / 2, 1e-12)) ? true : 'single votes';
-    })),
+  'c15d3.scale-depth': P('Sieves to shelves: for 2 to 21 scales (20 cases), each row of stereo.js scaleDepthMap links scale s to exactly the depths that voteDepth\'s own spreading loop sends a single active scale s to, the s farthest; the links counted cell by cell equal those supports summed and n(n + 1)/2; and a scale alone votes its mean depth (s + 1)/2. Negative control: a map whose scale s reaches the s nearest depths disagrees with the votes at five scales, which the check catches.',
+    () => {
+      const support = (n, s) => voteDepth(Array.from({ length: n }, (_, k) => (k === s ? 1 : 0))).votes.map((v) => (v > 0 ? 1 : 0));
+      const rowsAgree = (n, matrix) => matrix.every((row, s) => row.every((v, k) => v === support(n, s)[k]));
+      return control(every(Array.from({ length: 20 }, (_, i) => i + 2), (n) => {
+        const m = scaleDepthMap(n); const count = m.matrix.flat().reduce((a, b) => a + b, 0);
+        if (!rowsAgree(n, m.matrix)) return 'the map and the votes disagree';
+        const sup = m.matrix.reduce((a, _, s) => a + support(n, s).reduce((x, y) => x + y, 0), 0);
+        if (count !== sup || count !== (n * (n + 1)) / 2 || m.links !== count) return `links ${count}, supports ${sup}`;
+        return m.matrix.every((_, s) => near(voteDepth(Array.from({ length: n }, (_, k) => (k === s ? 1 : 0))).depth, (s + 2) / 2, 1e-12)) ? true : 'single votes';
+      }), () => !rowsAgree(5, Array.from({ length: 5 }, (_, s) => Array.from({ length: 5 }, (_, k) => (k >= 4 - s ? 1 : 0)))), 'a near-reaching map');
+    }),
   'c15d3.rope': P('Pulls on the ropes: for every one of the 31 non-empty sets of five scales, each with its own response 1 to 5, the voted depth equals the response-weighted mean of the scales\' mean depths, Σ r_s (s + 1)/2 / Σ r_s, computed independently.',
     () => every(Array.from({ length: 31 }, (_, i) => i + 1), (mask) => {
       const r = Array.from({ length: 5 }, (_, s) => ((mask >> s) & 1 ? s + 1 : 0)); const want = r.reduce((a, v, s) => a + v * ((s + 2) / 2), 0) / r.reduce((a, v) => a + v, 0);
       return near(voteDepth(r).depth, want, 1e-12) ? true : `${r}: ${voteDepth(r).depth} vs ${want}`;
     }), { cases: 31, domain: 'all 31 non-empty subsets of 5 scales, response s + 1 for scale s' }),
-  'c15d3.kulikowski-kaufman': P('Warp and weft: for disparities 0.25 to 5 (steps of 0.25) a coarse scale σ = 2 and a fine scale σ = 0.5 both fuse below 1, fusion and rivalry hold at once exactly for 1 < D ≤ 4, and both rival beyond 4.',
-    () => every(Array.from({ length: 20 }, (_, i) => 0.25 * (i + 1)), (D) => {
+  'c15d3.kulikowski-kaufman': P('Warp and weft: for disparities 0.25 to 5 (steps of 0.25, 20 cases), the summits of the summed heaps counted by scanning agree with stereo.js for a coarse scale σ = 2 and a fine scale σ = 0.5: both fuse (one summit) up to 1, fusion and rivalry hold at once exactly for 1 < D ≤ 4, and both rival beyond 4. Negative control: the fine scale claimed fused at D = 2 shows two summits in the scan, which the check catches.',
+    () => control(every(Array.from({ length: 20 }, (_, i) => 0.25 * (i + 1)), (D) => {
       const c = sizeDisparity({ D, sigma: 2 }).fuses; const f = sizeDisparity({ D, sigma: 0.5 }).fuses;
+      const sc = summitsByScan(D, 2) === 1; const sf = summitsByScan(D, 0.5) === 1;
       const want = D <= 1 ? [true, true] : D <= 4 ? [true, false] : [false, false];
-      return c === want[0] && f === want[1] ? true : `D ${D}: coarse ${c}, fine ${f}`;
-    })),
+      return c === sc && f === sf && c === want[0] && f === want[1] ? true : `D ${D}: coarse ${c} (scan ${sc}), fine ${f} (scan ${sf})`;
+    }), () => summitsByScan(2, 0.5) !== 1, 'the fine scale fused at D = 2')),
 });
 
 export function makeEpisode({ glyph, n } = {}) {

@@ -10,7 +10,7 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { set, lab, win, ease, clamp01, txt, slate, floor, FLOOR_Y, cloud, gauge, well, pebbles, plotFn, cam, S3, shot } from './c19-kit.js';
-import { grid, near } from './c19-rigor.js';
+import { grid, near, control } from './c19-rigor.js';
 import { identifyBest, winStay, searchSlope, cueing } from '../../../../core/cmrb/c19-pfc.js';
 import * as V from './c19-values.js';
 
@@ -229,22 +229,40 @@ export const PROOFS = Object.freeze({
       if (!(w.reward >= w.random - 1e-12 && w.reward <= w.best + 1e-12)) return `reward ${w.reward}`;
       return a < 0.9 || w.reward / w.best > 0.75 ? true : `near-certain only ${w.reward / w.best}`;
     })),
-  'c19d2.meadow': P('Graded search: over target-distractor similarity 0 to 1 and distractor-distractor similarity 0 to 1 in quarters, our slope is flat for a target unlike all distractors, never exceeds 40 ms per item, rises as the target resembles the distractors and falls as the distractors resemble one another.',
-    () => every(grid([0, 0.25, 0.5, 0.75, 1], [0, 0.25, 0.5, 0.75, 1]), ([td, dd]) => {
-      const s = searchSlope({ td, dd });
-      if (td === 0) return s === 0 ? true : 'not flat';
-      if (s > 40 || s < 0) return `slope ${s}`;
-      if (!(s > searchSlope({ td: td - 0.25, dd }))) return 'did not rise with TD';
-      return dd === 0 || s < searchSlope({ td, dd: dd - 0.25 }) ? true : 'did not fall with DD';
-    })),
-  'c19d2.egg': P('Eggs by the third stone: for epochs 1 to 20, Old layouts need fewer fixations than New, both curves fall every epoch, the gap never closes, and with the target\'s self-association removed the New curve stays flat at (1 + n)/2.',
-    () => every(Array.from({ length: 20 }, (_, i) => i + 1), (e) => {
-      const c = cueing(e); const p = cueing(e - 1);
-      if (!(c.old < c.fresh)) return 'Old not below New';
-      if (!(c.old < p.old && c.fresh < p.fresh)) return 'a curve rose';
-      if (!(c.gap > 0)) return 'gap';
-      return near(cueing(e, { a: 0 }).fresh, 6.5, 1e-12) ? true : 'New fell without self-association';
-    })),
+  'c19d2.meadow': P('Graded search: over target-distractor similarity 0 to 1 and distractor-distractor similarity 0 to 1 in quarters (25 cases), our slope is flat for a target unlike all distractors, never exceeds 40 ms per item or goes below 0, rises as the target resembles the distractors and falls as the distractors resemble one another; and along the scene\'s own morph from pop-out (TD 0.1, DD 1) to hard search (TD 0.9, DD 0), at eleven steps, the gauge rises at every step (11 cases). This is a property scan of our toy formula (the book prints none). Negative control: an additive rule k(TD − DD/2) goes negative, which the bounds check catches.',
+    () => {
+      const sound = (slope) => ([td, dd]) => {
+        const s = slope({ td, dd });
+        if (td === 0) return s === 0 ? true : 'not flat';
+        if (s > 40 || s < 0) return `slope ${s}`;
+        if (!(s > slope({ td: td - 0.25, dd }))) return 'did not rise with TD';
+        return dd === 0 || s < slope({ td, dd: dd - 0.25 }) ? true : 'did not fall with DD';
+      };
+      const path = (k) => ({ td: 0.1 + 0.8 * (k / 10), dd: 1 - k / 10 });
+      const r = every([...grid([0, 0.25, 0.5, 0.75, 1], [0, 0.25, 0.5, 0.75, 1]), ...Array.from({ length: 11 }, (_, k) => ['path', k])], (c) => {
+        if (c[0] !== 'path') return sound(searchSlope)(c);
+        const k = c[1]; return k === 0 || searchSlope(path(k)) > searchSlope(path(k - 1)) ? true : `the gauge fell at step ${k}`;
+      });
+      const additive = ({ td, dd }) => 40 * (td - dd / 2);
+      return control(r, () => grid([0, 0.25, 0.5, 0.75, 1], [0, 0.25, 0.5, 0.75, 1]).some((c) => sound(additive)(c) !== true), 'an additive slope passed');
+    }),
+  'c19d2.egg': P('Eggs by the third stone: for epochs 1 to 20, the fixation counts of c19-pfc.js cueing equal a separate computation (the self- and context associations learned trial by trial, s ← s + a(1 − s), w ← w + b(1 − w), and the expected fixations of a random search found by the recursion E(k) = 1 + (k − 1)/k·E(k − 1) over the twelve items) to 10⁻¹²; Old layouts need fewer fixations than New, both curves fall every epoch, the gap never closes, and with the target\'s self-association removed the New curve stays flat at (1 + n)/2. Negative control: with context learning removed (b = 0) the gap closes, which the gap check catches.',
+    () => {
+      const n = 12; const a = 0.15; const b = 0.25; const kappa = 0.5;
+      let E = 1; for (let k = 2; k <= n; k += 1) E = 1 + ((k - 1) / k) * E;
+      let s = 0; let w = 0;
+      const r = every(Array.from({ length: 20 }, (_, i) => i + 1), (e) => {
+        s += a * (1 - s); w += b * (1 - w);
+        const qNew = kappa * s; const qOld = 1 - (1 - kappa * s) * (1 - w); const fix = (q) => q + (1 - q) * E;
+        const c = cueing(e); const p = cueing(e - 1);
+        if (!near(c.fresh, fix(qNew), 1e-12) || !near(c.old, fix(qOld), 1e-12)) return `cueing ${c.old}, ${c.fresh} vs ${fix(qOld)}, ${fix(qNew)}`;
+        if (!(c.old < c.fresh)) return 'Old not below New';
+        if (!(c.old < p.old && c.fresh < p.fresh)) return 'a curve rose';
+        if (!(c.gap > 0)) return 'gap';
+        return near(cueing(e, { a: 0 }).fresh, E, 1e-12) ? true : 'New fell without self-association';
+      });
+      return control(r, () => !(cueing(10, { b: 0 }).gap > 0), 'no context learning kept a gap');
+    }),
 });
 
 export function makeEpisode({ glyph, n } = {}) {

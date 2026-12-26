@@ -9,6 +9,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
+import { RIG } from './c09-rigor.js';
 import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, key, gauge, txt, flame } from './c09-kit.js';
 
 const { f2 } = V;
@@ -99,37 +100,61 @@ export const CAST = Object.freeze([
 
 const orders = [0, 1, 2, 3];
 const listOf = (o) => (o === 0 ? V.LETTERS : o === 1 ? [...V.LETTERS].reverse() : [...V.LETTERS.slice(o * 2), ...V.LETTERS.slice(0, o * 2)]);
+const { near, inside, control, rowsRK4, replay, sameSearch } = RIG;
+/** Searches (presentations with at least one reset) in one ART 1 run of our letters in order o at vigilance rho. */
+const searches = (o, rho) => V.A.art1(listOf(o), { rho }).trace.filter((t) => t.resets.length).length;
 export const PROOFS = Object.freeze({
-  'c09d5.key': P('Jammed both ways: with vigilance at 0.15 or less (no effective orienting system) no letter of ours ever searches in any order; with ρ = 1 every letter accepted by an existing key lies inside it.',
-    () => every(grid([0, 0.05, 0.1, 0.15, 1], orders), ([rho, o]) => {
-      const list = listOf(o); const W = [];
-      for (const s of V.A.art1(list, { rho }).trace) {
-        if (rho <= 0.15 && s.resets.length) return `${s.id} searched at ρ ${rho}`;
-        if (rho === 1 && !s.isNew && list.find((x) => x.id === s.id).v.some((x, i) => x && !W[s.chosen][i])) return 'a letter outside its key';
-        W[s.chosen] = s.w;
-      }
-      return true;
-    })),
-  'c09d5.valve': P('A drying valve lowers vigilance: ρ0 × s never rises as the surviving drive s falls, and once it is 0.15 or less (in four orders) none of our letters searches any more.',
-    () => every(grid([0.5, 0.8, 0.95], [1, 0.5, 0.25, 0.15, 0.1, 0.05, 0]), ([r0, s]) => {
-      const rho = r0 * s; if (rho > r0 + 1e-12 || r0 * Math.max(0, s - 0.05) > rho + 1e-12) return 'more damage raised vigilance';
-      if (rho <= 0.15 && orders.some((o) => V.A.art1(listOf(o), { rho }).trace.some((t) => t.resets.length))) return 'searched with the valve dry';
-      return true;
-    })),
-  'c09d5.torch': P('One torch stays dark, two light the path: n inducers against a self-normalising pool of total B give n − B, so with B = 1 one inducer nets 0 and two net 1.',
-    () => every(grid([1, 2, 3, 4, 5], [0.5, 1, 1.5, 2]), ([n, B]) => {
-      const r = V.C.inducers(n, { B });
-      if (Math.abs(r.inhibition - B) > 1e-12 || Math.abs(r.net - (n - B)) > 1e-12) return 'not n − B';
-      if (B === 1 && n === 1 && r.net !== 0) return 'one against one lit';
-      return true;
-    })),
-  'c09d5.gate': P('The watch never grows: a recurrent pool without decay totals exactly B for any number of sources; with decay A > 0 it stays below B and grows with the sources.',
-    () => every(grid([1, 2, 3, 5], [0, 0.1, 1], [0.5, 1, 2]), ([n, Ar, B]) => {
-      const t = V.Sh.equilibrium(Array(n).fill(1), { A: Ar, B }).total; const t2 = V.Sh.equilibrium(Array(n + 1).fill(1), { A: Ar, B }).total;
-      if (Ar === 0 && Math.abs(t - B) > 1e-12) return 'the pool did not normalise';
-      if (Ar > 0 && !(t < B && t2 > t)) return 'a decaying pool did not stay below B or grow';
-      return true;
-    })),
+  'c09d5.key': P('Jammed both ways: in 24 ART 1 runs of our letters (vigilance 0.05 to 0.15, or 1, in four orders) art1\'s trace agrees with the search replayed here; with vigilance at 0.15 or less no letter searches, and at ρ = 1 every letter accepted by an existing key lies inside the replayed key. Negative control: at ρ = 0.8 some letter does search, which the no-search check rejects.',
+    () => {
+      const quiet = (o, rho) => searches(o, rho) === 0;
+      const r = every(grid([0.05, 0.08, 0.1, 0.12, 0.15, 1], orders), ([rho, o]) => {
+        const list = listOf(o); const { trace } = V.A.art1(list, { rho }); const mine = replay(list, rho);
+        if (!sameSearch(trace, mine)) return 'art1 and the replayed search disagree';
+        if (rho <= 0.15 && !quiet(o, rho)) return `a letter searched at ρ ${rho}`;
+        const W = [];
+        for (let k = 0; k < trace.length; k++) {
+          const s = trace[k];
+          if (rho === 1 && !s.isNew && !inside(list[k].v, W[s.chosen])) return 'a letter outside its key';
+          W[s.chosen] = mine[k].w;
+        }
+        return true;
+      });
+      return control(r, () => !orders.every((o) => quiet(o, 0.8)), 'no letter searched at ρ 0.8');
+    }),
+  'c09d5.valve': P('A drying valve lowers vigilance: for three tonic vigilances and eight surviving drives s from 1 down to 0.05 (24 cases), ART 1 at ρ0 × s searches, summed over four orders, never more often than at the drive before (it can rise in a single order), and not at all once ρ0 × s is 0.15 or less; each run agrees with the search replayed here. Negative control: the undamaged valve (s = 1) does search, which the no-search check rejects.',
+    () => {
+      const S = [1, 0.75, 0.5, 0.35, 0.25, 0.15, 0.1, 0.05];
+      const total = (rho) => orders.reduce((t, o) => t + searches(o, rho), 0);
+      const r = every(grid([0.5, 0.8, 0.95], S), ([r0, s]) => {
+        const rho = r0 * s;
+        if (orders.some((o) => !sameSearch(V.A.art1(listOf(o), { rho }).trace, replay(listOf(o), rho)))) return 'art1 and the replayed search disagree';
+        const k = S.indexOf(s); if (k > 0 && total(rho) > total(r0 * S[k - 1])) return 'more damage brought more searches';
+        return rho <= 0.15 && total(rho) > 0 ? 'searched with the valve dry' : true;
+      });
+      return control(r, () => total(0.8) > 0, 'the undamaged valve never searched');
+    }),
+  'c09d5.torch': P('One torch stays dark, two light the path: for 1 to 5 inducers and four pool sizes B (20 cases), a shunting pool without decay integrated by RK4 totals B, agreeing with c09-art.inducers\' inhibition, so n inducers net n − B: with B = 1 one inducer nets 0 and two net 1. Negative control: a pool with decay (A = 1) leaves one inducer against one alight, which the check rejects.',
+    () => {
+      const pool = (n, B, a) => rowsRK4(Array(n).fill(1), { A: a, B }).reduce((p, q) => p + q, 0);
+      const r = every(grid([1, 2, 3, 4, 5], [0.5, 1, 1.5, 2]), ([n, B]) => {
+        const tot = pool(n, B, 0); const ref = V.C.inducers(n, { B });
+        if (!near(tot, B, 1e-6) || !near(ref.inhibition, tot, 1e-6) || !near(ref.net, n - tot, 1e-6)) return `pool ${tot} against ${ref.inhibition}`;
+        if (B === 1 && n <= 2 && !near(n - tot, n - 1, 1e-6)) return 'one against one lit, or two against one dark';
+        return true;
+      });
+      return control(r, () => !near(1 - pool(1, 1, 1), 0, 1e-6), 'a decaying pool kept one torch dark');
+    }),
+  'c09d5.gate': P('The watch never grows: for 1 to 5 sources, three decays and three pool sizes (36 cases), the shunting pool integrated by RK4 agrees with shunting.equilibrium, totals exactly B without decay whatever the number of sources, and with decay A > 0 stays below B and grows with one more source. Negative control: sources without the shared pool (shunting.uncoupled) total more than B, which the check rejects.',
+    () => {
+      const tot = (n, a, B) => rowsRK4(Array(n).fill(1), { A: a, B }).reduce((p, q) => p + q, 0);
+      const r = every(grid([1, 2, 3, 5], [0, 0.1, 1], [0.5, 1, 2]), ([n, Ar, B]) => {
+        const t = tot(n, Ar, B); const t2 = tot(n + 1, Ar, B);
+        if (!near(t, V.Sh.equilibrium(Array(n).fill(1), { A: Ar, B }).total, 1e-6)) return 'RK4 and equilibrium disagree';
+        if (Ar === 0) return near(t, B, 1e-6) ? true : 'the pool did not normalise';
+        return t < B && t2 > t ? true : 'a decaying pool did not stay below B or grow';
+      });
+      return control(r, () => V.Sh.uncoupled(Array(5).fill(1), { A: 0.1, B: 1 }).reduce((p, q) => p + q, 0) > 1, 'sources without a pool stayed within B');
+    }),
 });
 
 // =============================================== vigilance diseases =======================================================

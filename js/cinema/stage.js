@@ -9,12 +9,13 @@
  */
 import { createCloud } from './particles.js';
 import { createBodies } from './bodies.js';
+import { createShadow } from './shadow.js';
 
 const MAX_DPR = 1.5;
 
 export function createStage(host, THREE, { n = 12000, background = '#06070c' } = {}) {
   const pr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'low-power' });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
   renderer.setPixelRatio(pr);
   renderer.setClearColor(new THREE.Color(background), 1);
   renderer.domElement.className = 'cine-canvas';
@@ -24,14 +25,19 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c' } =
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
   const cloud = createCloud(THREE, n, { pixelRatio: pr });
   scene.add(cloud.points); cloud.points.renderOrder = 2;
-  const bodies = createBodies(THREE, scene);
+  const bodies = createBodies(THREE, scene); const shadow = createShadow(THREE, renderer);
+  // The dark behind the stage is not flat: a faint cool glow low in the middle, so a dark object still has an outline.
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { uA: { value: 1 } },
+    vertexShader: 'varying vec2 vP; void main() { vP = position.xy; gl_Position = vec4(position.xy, 1.0, 1.0); }',
+    fragmentShader: 'uniform float uA; varying vec2 vP; void main() { vec2 p = vec2(vP.x * min(uA, 1.6) / 1.6, vP.y * 0.9 + 0.12); float g = exp(-dot(p, p) * 1.7); float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); gl_FragColor = vec4(mix(vec3(0.020, 0.022, 0.034), vec3(0.066, 0.076, 0.112), g) + (n - 0.5) / 255.0, 1.0); }' }));
+  back.frustumCulled = false; back.renderOrder = -10; scene.add(back);
   const layer = document.createElement('div'); layer.className = 'cine-labels'; host.appendChild(layer);
   const pool = new Map();
   const v = new THREE.Vector3();
 
   function resize() {
     const w = host.clientWidth || 1; const h = host.clientHeight || 1;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false); camera.aspect = w / h; back.material.uniforms.uA.value = w / h; camera.updateProjectionMatrix();
   }
 
   function project(p) {
@@ -70,10 +76,11 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c' } =
     if (c.fov && c.fov !== camera.fov) { camera.fov = c.fov; camera.updateProjectionMatrix(); }
     camera.lookAt(c.look[0], c.look[1], c.look[2]);
     camera.updateMatrixWorld();
+    shadow.draw(scene, bodies.casters(), camera, c.look); bodies.shade(shadow.texture, shadow.matrix, shadow.params);
     placeLabels(f.labels);
     renderer.render(scene, camera);
   }
 
   resize();
-  return { draw, resize, project, render: () => renderer.render(scene, camera), canvas: renderer.domElement, dispose() { cloud.dispose(); bodies.dispose(); renderer.dispose(); } };
+  return { draw, resize, project, render: () => renderer.render(scene, camera), canvas: renderer.domElement, dispose() { cloud.dispose(); back.geometry.dispose(); back.material.dispose(); bodies.dispose(); shadow.dispose(); renderer.dispose(); } };
 }

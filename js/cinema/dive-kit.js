@@ -10,6 +10,7 @@
  *   piece: a body spec (js/core/cinema/bodies.js) plus
  *     g      grains for it (default by kind) · k brightness · from/to: the shots it lives in (index, to exclusive)
  *     alpha  0..1 multiplier on its solidity at this moment · grains: false (a body with no grains of its own)
+ *     float: 'why' (it hangs in the air on purpose: a board of words, a dream; tools/scene-check.mjs then lets it be)
  *     body: false (grains only; a granular material, or a cloud of points: kind 'cloud', points(j, count) -> [x,y,z])
  *   indexOf(play) -> INDEX (concept beats at film times)
  *   model: a scene that shows a model of our own (not the book's picture) says so, in its PLAY scene (`model: 'our toy
@@ -42,8 +43,8 @@ import { createDialHold } from './dial-hold.js';
 export const FLOOR = -1.9;
 const TONES = new Map();
 const toneOf = (m) => { if (!TONES.has(m)) TONES.set(m, hex(MATERIALS[m].color)); return TONES.get(m); };
-const DEFAULT_G = { slab: 260, bar: 90, spheres: 50, disc: 160, lens: 180, gear: 260, tubes: 160, band: 360, grid: 260, text: 70, water: 420, bowl: 200, cloud: 400 };
-const KIT_KEYS = new Set(['g', 'k', 'from', 'to', 'alpha', 'grains', 'body', 'tone', 'delay']);
+const DEFAULT_G = { slab: 260, bar: 90, spheres: 50, disc: 160, lens: 180, gear: 260, tubes: 160, band: 360, grid: 260, text: 70, water: 420, bowl: 200, lathe: 160, extrude: 120, ring: 30, chain: 16, cloud: 400 };
+const KIT_KEYS = new Set(['g', 'k', 'from', 'to', 'alpha', 'grains', 'body', 'tone', 'delay', 'float']);
 
 /** Euler XYZ as three.js applies it: v' = Rx Ry Rz v. */
 export function rotate(v, rot) {
@@ -66,7 +67,7 @@ function polyAt(pts, s) { // s in 0..1 by arc length
 }
 
 /** Point j of count on a piece's shape (where its grain gathers). */
-function sample(p, j, count, at, letter) {
+export function sample(p, j, count, at, letter) {
   const r1 = grain(at + j, 301); const r2 = grain(at + j, 302); const r3 = grain(at + j, 303); const r4 = grain(at + j, 304);
   const pos = p.pos ?? [0, 0, 0];
   switch (p.kind) {
@@ -93,6 +94,14 @@ function sample(p, j, count, at, letter) {
       const s = r1 < 0.7 ? [r * Math.sqrt(r3) * Math.cos(a), r * Math.sqrt(r3) * Math.sin(a), (r4 < 0.5 ? 0.5 : -0.5) * t] : [r * Math.cos(a), r * Math.sin(a), (r3 - 0.5) * t];
       return add(pos, rotate(s, p.rot));
     }
+    case 'lathe': { const c = polyAt(p.profile, r1); const a = r2 * Math.PI * 2; return add(pos, rotate([c[0] * Math.cos(a), c[1], c[0] * Math.sin(a)], p.rot)); }
+    case 'extrude': {
+      // Along the outline mostly, so the shape reads as its edge; the rest on the two faces between edge and middle.
+      const o = polyAt([...p.outline, p.outline[0]], r1); const n = p.outline.length; const mid = [p.outline.reduce((s, q) => s + q[0], 0) / n, p.outline.reduce((s, q) => s + q[1], 0) / n];
+      const k = r4 < 0.7 ? 1 : 0.4 + 0.6 * r2; return add(pos, rotate([o[0] * k + mid[0] * (1 - k), o[1] * k + mid[1] * (1 - k), (r3 < 0.5 ? -0.5 : 0.5) * p.depth], p.rot));
+    }
+    case 'ring': { const a = r1 * Math.PI * 2; const b = r2 * Math.PI * 2; const t = p.thick ?? p.radius * 0.2; const R = p.radius + t * Math.cos(b); return add(pos, rotate([R * Math.cos(a), R * Math.sin(a), t * Math.sin(b)], p.rot)); }
+    case 'chain': { const c = lerp(p.a, p.b, r1); return c.map((x, d) => x + ([r2, r3, r4][d] - 0.5) * 0.02); }
     case 'lens': {
       const z = r1 * 2 - 1; const a = r2 * Math.PI * 2; const q = Math.sqrt(1 - z * z); const k = (p.thick ?? p.radius * 0.3) / p.radius;
       return add(pos, rotate([p.radius * q * Math.cos(a), p.radius * q * Math.sin(a), p.radius * k * z], p.rot));

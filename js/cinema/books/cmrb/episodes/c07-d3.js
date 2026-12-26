@@ -104,23 +104,55 @@ export const CAST = Object.freeze([
     'c07d3.surface-contours', 'No heat flows in the brain; melting is final, pruning is dynamic and lifts when the square goes.'),
 ]);
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** The smallest x in [lo, hi] where the monotone predicate turns true, by bisection (a search, not the closed form). */
+const bisect = (pred, lo, hi, iters = 80) => { for (let i = 0; i < iters; i++) { const m = (lo + hi) / 2; if (pred(m)) hi = m; else lo = m; } return hi; };
+/** The T-junction's checks for a bar of input `bar`, a stem of `stem` and share k, with poles capped at `bound`. */
+function tCheck(bar, stem, k, bound = 1) {
+  const and = (L, R) => K.bipoleAnd(L, R, { bound });
+  if (!and(bar, bar).fires) return 'the top of the T did not group';
+  if (and(stem, 0).fires || and(100, 0).fires) return 'a one-pole bipole fired';
+  const h = Math.min(bar, 1);
+  const g = K.typeTwoGap({ Jred: stem, Jblack: h, k });
+  if (!(g.black > 0)) return 'the bar\'s boundary fell';
+  const found = bisect((b) => K.typeTwoGap({ Jred: stem, Jblack: b, k }).red === 0, 0, 10 * stem / k);
+  if (Math.abs(found - stem / k) > 1e-9) return `stem breaks from ${found}, not stem/k`;
+  if (Math.abs(h - found) > 1e-9 && g.gap !== (h > found)) return 'the break disagrees with the bisected strength';
+  return true;
+}
+/** The lantern seesaw's checks at tonic T and red inhibition i, for a seesaw rule `see({ tonic, inhibition })`. */
+function tissueCheck(see, T, i) {
+  const e = see({ tonic: T, inhibition: i });
+  if (i === 0 && (e.yh !== 0 || e.yv !== 0)) return 'glow at rest';
+  if (e.yh > 0 && e.yv > 0) return 'both lanterns lit';
+  if (see({ tonic: T, inhibition: i + 0.1 }).yh < e.yh - 1e-12) return 'more red inhibition dimmed green';
+  if (e.yh > T + 1e-12) return 'green above its tonic level';
+  const line = K.endCutLine({ n: 12, from: 0, to: 5, tonic: T, k: i });
+  if (i > 0 && Math.abs(line.yh[6] - e.yh) > 1e-12) return 'the seesaw and the line\'s first empty place disagree';
+  return true;
+}
+/** Where pruning S·e^(−d/λ) − θ crosses zero, by bisection on d (0 when it never exceeds θ). */
+const pruneRoot = (S, theta, lambda) => (S <= theta ? 0 : bisect((d) => S * Math.exp(-d / lambda) <= theta, 0, 100 * lambda));
+
 export const PROOFS = Object.freeze({
-  'c07d3.t-junction': P('At a T the top bar feeds both poles of the horizontal bipole (it fires once both exceed 0.75), the stem only one pole of the vertical (never fires); the winner breaks the weaker stem boundary exactly when its strength reaches stem/k.',
-    () => every(grid([0.8, 1, 2, 3], [0.3, 0.4, 0.6], [0.4, 0.5, 0.8]), ([bar, stem, k]) => {
-      if (!K.bipoleAnd(bar, bar).fires) return 'the top of the T did not group';
-      if (K.bipoleAnd(stem, 0).fires || K.bipoleAnd(bar, 0).fires) return 'one pole fired';
-      const g = K.typeTwoGap({ Jred: stem, Jblack: K.bipoleAnd(bar, bar).sum / 2, k });
-      if (g.gap !== (K.bipoleAnd(bar, bar).sum / 2 >= stem / k - 1e-12)) return 'gap rule';
-      return true;
-    })),
-  'c07d3.tissue': P('The lantern seesaw: with no red inhibition both outputs are zero; red inhibited by i drops to [T − i]⁺ and the green partner rises to min(i, T), never both at once.',
-    () => every(grid([0.5, 1, 1.5], [0, 0.2, 0.5, 0.8, 1, 2], [0, 1]), ([T, i]) => {
-      const e = K.endCut({ tonic: T, inhibition: i });
-      if (i === 0 && (e.yh || e.yv)) return 'glow at rest';
-      if (Math.abs(e.yh - Math.min(i, T)) > 1e-12 || e.yv !== 0) return 'green partner';
-      if (e.yh > 0 && e.yv > 0) return 'both lit';
-      return true;
-    })),
+  'c07d3.t-junction': P('At a T the top bar feeds both poles of the horizontal bipole and the stem one pole of the vertical: for four bar strengths, three stem strengths and three shares (36 cases) the horizontal bipole fires, a one-pole bipole never does (not even at 100), the bar\'s boundary survives the competition, and bisecting on the competitor\'s strength with only the computed w_stem finds the stem breaking at stem/k, so it breaks exactly when the bar\'s capped strength passes that (the film\'s 1.6 fires, 0.8 stays silent, the 0.4 stem breaks under a bar of 1 at k 0.5). Negative control: with uncapped poles a stem of 3 fires the vertical bipole alone, which the check catches.',
+    () => {
+      const r = every(grid([0.8, 1, 2, 3], [0.3, 0.4, 0.6], [0.4, 0.5, 0.8]), ([bar, stem, k]) => tCheck(bar, stem, k));
+      if (r.ok && !(TJ.horizontal.fires && Math.abs(TJ.horizontal.sum - 1.6) < 1e-12 && !TJ.vertical.fires && TJ.gap.gap)) return { ok: false, cases: r.cases, fault: 'the film\'s T' };
+      return control(r, () => tCheck(3, 3, 0.5, Infinity) !== true, 'uncapped poles fired the stem\'s bipole');
+    }),
+  'c07d3.tissue': P('The lantern seesaw under tissue: for four tonic levels and six red inhibitions (24 cases) the seesaw is dark at rest, never lights both lanterns, brightens the green partner as red is pressed harder up to its tonic level and no further, and gives the same green as the two-stage line (endCutLine) at the first empty place past a line end under the same inhibition (the film\'s 0.8). Negative control: a seesaw without the second, perpendicular stage glows green at rest, which the check catches.',
+    () => {
+      const r = every(grid([0.5, 1, 1.5, 2], [0, 0.2, 0.5, 0.8, 1, 2]), ([T, i]) => tissueCheck(K.endCut, T, i));
+      if (r.ok && Math.abs(TISSUE.yh - 0.8) > 1e-12) return { ok: false, cases: r.cases, fault: 'the film\'s green' };
+      const oneStage = ({ tonic, inhibition }) => ({ yv: Math.max(tonic - inhibition, 0), yh: tonic });
+      return control(r, () => tissueCheck(oneStage, 1, 0) !== true, 'a one-stage seesaw stayed dark at rest');
+    }),
   'c07d3.closed-open': P('A pane holds red only if its outline closes: on rings of 12 to 32 cells, a walled region keeps the full border contrast 1 while one gap drops it below 0.15 (colour flows round and the two sides nearly equalize).',
     () => every(grid([12, 16, 20, 24, 32], [3, 5, 8, 10], [0.0005]), ([n, m, D]) => {
       if (m >= n) return true;
@@ -129,15 +161,22 @@ export const PROOFS = Object.freeze({
       if (!(o.contrast < 0.15 && o.contrast > 0)) return `open ${o.contrast}`;
       return true;
     })),
-  'c07d3.surface-contours': P('The rim melts copies exactly where S e^(−d/λ) > θ, i.e. for d < λ ln(S/θ); squaring S doubles the range when θ = 1, and a dimmer rim (S ≤ θ) prunes nothing.',
-    () => every(grid([0.5, 1, 2, 3, 4], [0.5, 1, 2], [0.5, 1]), ([S, lambda, theta]) => {
-      const r = K.pruneRange({ S, theta, lambda });
-      for (const d of [0.1, 0.5, 1, 2, 3]) if ((S * Math.exp(-d / lambda) > theta) !== (d < r - 1e-12) && Math.abs(d - r) > 1e-9) return `d ${d}, range ${r}`;
-      if (S <= theta && r !== 0) return 'a dim rim pruned';
-      if (theta === 1 && S > 1 && Math.abs(K.pruneRange({ S: S * S, theta, lambda }) - 2 * r) > 1e-9) return 'not doubled';
-      return true;
-    })),
+  'c07d3.surface-contours': P('The rim melts copies out to where S e^(−d/λ) falls to θ: for five strengths, three λ and two θ (30 cases) the zero of S e^(−d/λ) − θ found by bisection on d equals pruneRange\'s λ ln(S/θ), a copy at 0.9 of that depth is pruned and one at 1.1 is not, squaring S doubles the depth when θ = 1, and a dimmer rim (S ≤ θ) prunes nothing; the film\'s S = 2 and S = 4 prune to 0.693 and 1.386, twice as deep. Negative control: a range written with log base 10 misses the bisected zero, which the check catches.',
+    () => {
+      const check = (range, S, lambda, theta) => {
+        const r = range({ S, theta, lambda }); const z = pruneRoot(S, theta, lambda);
+        if (Math.abs(r - z) > 1e-9 * (1 + z)) return `range ${r}, zero of the pruning at ${z}`;
+        if (S <= theta) return r === 0 ? true : 'a dim rim pruned';
+        if (!(S * Math.exp(-(0.9 * r) / lambda) > theta) || S * Math.exp(-(1.1 * r) / lambda) > theta) return 'pruning on the wrong side of the range';
+        if (theta === 1 && Math.abs(range({ S: S * S, theta, lambda }) - 2 * r) > 1e-9) return 'not doubled';
+        return true;
+      };
+      const r = every(grid([0.5, 1, 2, 3, 4], [0.5, 1, 2], [0.5, 1]), ([S, lambda, theta]) => check(K.pruneRange, S, lambda, theta));
+      if (r.ok && !(Math.abs(PRUNE.dim - pruneRoot(2, 1, 1)) < 1e-9 && Math.abs(PRUNE.bright - 2 * PRUNE.dim) < 1e-12)) return { ok: false, cases: r.cases, fault: 'the film\'s ranges' };
+      return control(r, () => check(({ S, theta, lambda }) => Math.max(0, lambda * Math.log10(S / theta)), 3, 1, 1) !== true, 'a base-10 range');
+    }),
 });
+
 
 // =============================================== 2d-3d =====================================================================
 const TX = -2.2; const TY = 1.2;

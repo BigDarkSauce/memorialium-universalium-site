@@ -98,6 +98,18 @@ export const CAST = Object.freeze([
 ]);
 
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** The lantern's cell dx/dt = -A x + (B - x) E - (C + x) N integrated by RK4 from x0 until it has settled (40 time constants). */
+function lanternCell({ A, B, C, E, N }, x0) {
+  const d = (x) => -A * x + (B - x) * E - (C + x) * N; const rate = A + E + N; const dt = 0.05 / rate; let x = x0;
+  for (let s = 0; s < 800; s += 1) { const k1 = d(x); const k2 = d(x + 0.5 * dt * k1); const k3 = d(x + 0.5 * dt * k2); const k4 = d(x + dt * k3); x += (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4); }
+  return x;
+}
 export const PROOFS = Object.freeze({
   'c10d4.target-swapping': P('For one to three glimpses of the first object and one to three of the swapped one, with or without a saccade marked at the swap: when the swap comes with no attention shift, all glimpses join one category and nothing resets; when attention shifts to the second object first, the two get separate categories and exactly one reset.',
     () => every(grid([1, 2, 3], [1, 2, 3], [true, false], ['swap', 'shift']), ([k, m, sacc, mode]) => {
@@ -126,12 +138,17 @@ export const PROOFS = Object.freeze({
       if (r.winner !== j) return `winner ${r.winner} of ${inputs}`;
       return shroud({ f: SHROUD_SIGNALS.square, inputs: Array(k).fill(base), dt: 0.02 }).winner === null ? true : 'equal inputs chose';
     })),
-  'c10d4.lantern': P('For every A and B = C tried, a top-down prime alone leaves its cell exactly at rest, while the prime with matching bottom-up input fires, as does input alone.',
-    () => every(grid([0.1, 0.25, 0.5, 1, 2, 4, 8], [0.5, 1, 3]), ([A, B]) => {
+  'c10d4.lantern': P('A prime alone leaves its cell at rest; with matching input it fires: for A from 0.1 to 8 and B = C from 0.5 to 3, the cell dx/dt = −A x + (B − x)E − (C + x)N integrated by RK4 from rest and from a leftover activity of 0.4 settles at matchCases\' value in every case (to 1e-9), at 0 for the prime alone (E = N = 1), above 0 for the prime with bottom-up input (E = 2, N = 1) and for input alone (E = 1, N = 0). Negative control: with the off-surround\'s reversal halved (C = B/2) the prime alone settles above 0, which the rest check rejects.',
+    () => control(every(grid([0.1, 0.25, 0.5, 1, 2, 4, 8], [0.5, 1, 3]), ([A, B]) => {
       const c = matchCases({ A, B, C: B });
-      if (c.prime.x !== 0 && Math.abs(c.prime.x) > 1e-12) return `prime ${c.prime.x}`;
-      return c.match.x > 0 && c.bottomUp.x > 0 ? true : 'match silent';
-    })),
+      for (const [k, E, N] of [['prime', 1, 1], ['match', 2, 1], ['bottomUp', 1, 0]]) {
+        for (const x0 of [0, 0.4]) { const x = lanternCell({ A, B, C: B, E, N }, x0); if (Math.abs(x - c[k].x) > 1e-9) return `${k} from ${x0}: ${x} against ${c[k].x}`; }
+      }
+      const prime = lanternCell({ A, B, C: B, E: 1, N: 1 }, 0.4);
+      if (Math.abs(prime) > 1e-9) return `prime ${prime}`;
+      return lanternCell({ A, B, C: B, E: 2, N: 1 }, 0) > 0 && lanternCell({ A, B, C: B, E: 1, N: 0 }, 0) > 0 ? true : 'match silent';
+    }), () => Math.abs(lanternCell({ A: 1, B: 1, C: 0.5, E: 1, N: 1 }, 0)) > 1e-9, 'an unbalanced prime stayed at rest'),
+  ),
 });
 
 // ---- sets ------------------------------------------------------------------------------------------------------------------

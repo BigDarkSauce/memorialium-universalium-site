@@ -9,9 +9,9 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { set, lab, win, ease, txt, slate, floor, FLOOR_Y, cam, S3, shot, threads, lantern } from './c15-kit.js';
-import { grid } from './c15-rigor.js';
-import { matchLattice, survivors, obligate, venetianBlind } from '../../../../core/cmrb/stereo.js';
-import { rds, matchRow } from '../../../../core/cmrb/c15-depth.js';
+import { grid, control } from './c15-rigor.js';
+import { matchLattice, survivors, obligate, venetianBlind, filterNetwork } from '../../../../core/cmrb/stereo.js';
+import { rds, matchRow, depthStage } from '../../../../core/cmrb/c15-depth.js';
 import * as V from './c15-values.js';
 
 const { f1, f2 } = V;
@@ -213,17 +213,32 @@ export const CAST = Object.freeze([
     'c15d2.3d-craik', 'Removing the glass leaves the grains where they were: the surface exists only in the pairing of two images.'),
 ]);
 
+/** RK4 of the obligate cell's interneurons dn_L/dt = −n_L + [L − 0.9 n_R]⁺, dn_R/dt = −n_R + [R − 0.9 n_L]⁺ to t = 60, then x. */
+function obligateRK4(L, R, { w = 0.9, g = 1.2, theta = 0.3 } = {}) {
+  const pos = (v) => (v > 0 ? v : 0); let a = 0; let b = 0; const dt = 0.01;
+  const f = (p, q) => [-p + pos(L - w * q), -q + pos(R - w * p)];
+  for (let t = 0; t < 60; t += dt) {
+    const k1 = f(a, b); const k2 = f(a + (dt / 2) * k1[0], b + (dt / 2) * k1[1]); const k3 = f(a + (dt / 2) * k2[0], b + (dt / 2) * k2[1]); const k4 = f(a + dt * k3[0], b + dt * k3[1]);
+    a += (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); b += (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+  }
+  return pos(L + R - g * (a + b) - theta);
+}
+
 export const PROOFS = Object.freeze({
-  'c15d2.panum-masking': P('The pan: one left bar at 0 to 3 and two right bars k = 0.5 to 2.5 either side give two matches on one left line of sight; with equal strengths both survive, with one 0.5 heavier the lighter is removed; and a high-contrast left edge with a right edge five times weaker never fuses, while their copies coincide on the near plane alone and win (2 against 1).',
-    () => every(grid([0, 1, 2, 3], [0.5, 1, 1.5, 2, 2.5]), ([x, k]) => {
+  'c15d2.panum-masking': P('The pan: one left bar at 0 to 3 and two right bars k = 0.5 to 2.5 either side give two matches on one left line of sight (20 cases); in the RK4 recurrent filter (stereo.js filterNetwork, inputs 0.1(1 + k)) equal pairings settle at equal activity, and with one input half again heavier the heavier settles above that shared level and the lighter below it, the side the discrete filter keeps; a left edge of contrast 1 + k with a right edge five times weaker never fuses, both in the closed-form obligate cell and in an RK4 run of its interneurons; and the copies-only boundary pass of c15-depth.js keeps the same single boundary our masking toy keeps, on the near plane with strength 2. Negative control: equal contrasts in both eyes fuse in the RK4 run, which the never-fuses check catches.',
+    () => control(every(grid([0, 1, 2, 3], [0.5, 1, 1.5, 2, 2.5]), ([x, k]) => {
       const ms = matchLattice([x], [x - k, x + k]);
       if (ms.length !== 2 || ms[0].xL !== ms[1].xL) return 'two matches on one thread';
-      if (!survivors(ms, [1, 1]).every(Boolean)) return 'equals should stay';
-      const s = survivors(ms, [1.5, 1]); if (!(s[0] && !s[1])) return 'the lighter should go';
-      const m = masking(x, { L: 1 + k, R: 0.2 * (1 + k) }); if (m.fused) return 'fused against the contrast constraint';
-      const win2 = m.boundaries.filter((b) => b.kept);
-      return win2.length === 1 && win2[0].d === 1 && win2[0].strength === 2 ? true : `kept ${JSON.stringify(win2)}`;
-    })),
+      const g = 0.1 * (1 + k); const eqv = filterNetwork(ms, [g, g], { dt: 0.01, T: 60 }); const hv = filterNetwork(ms, [1.5 * g, g], { dt: 0.01, T: 60 });
+      if (Math.abs(eqv[0] - eqv[1]) > 1e-12) return `equals settle apart ${eqv}`;
+      if (!(hv[0] > eqv[0] && hv[1] < eqv[1])) return `heavier ${hv[0]}, lighter ${hv[1]} against ${eqv[0]}`;
+      const s = survivors(ms, [1.5, 1]); if (!(s[0] && !s[1])) return 'the discrete filter kept the lighter';
+      const L = 1 + k; const R = 0.2 * L;
+      if (obligate(L, R).x > 0 || obligateRK4(L, R) > 1e-9) return 'fused against the contrast constraint';
+      const m = masking(x, { L, R }); const st = depthStage({ left: { edges: [{ x, pol: -1 }], spans: [] }, right: { edges: [{ x: x - 1, pol: 1 }], spans: [] } });
+      const mine = m.boundaries.filter((b) => b.kept).map((b) => [b.d, b.x, b.strength]); const theirs = st.boundaries.filter((b) => b.kept).map((b) => [b.d, b.x, b.strength]);
+      return JSON.stringify(mine) === JSON.stringify(theirs) && JSON.stringify(mine) === JSON.stringify([[1, x - 0.5, 2]]) ? true : `kept ${JSON.stringify(mine)} vs ${JSON.stringify(theirs)}`;
+    }), () => obligateRK4(2, 2) > 0, 'equal contrasts failed to fuse')),
   'c15d2.venetian-blind': P('Stepped slats: blinds of periods 3 and 2 with 2 to 8 left bars, placed at 0, 6 or 12, coincide exactly at multiples of 6 (2·3 = 3·2), and every right bar\'s nearest left bar repeats the ramp 0, +1, −1.',
     () => every(grid([2, 3, 4, 5, 6, 7, 8], [0, 6, 12]), ([nL, s]) => {
       const left = Array.from({ length: nL }, (_, i) => s + 3 * i); const right = Array.from({ length: Math.floor((3 * (nL - 1)) / 2) + 1 }, (_, i) => s + 2 * i);
@@ -233,24 +248,40 @@ export const PROOFS = Object.freeze({
       if (!fix.every((x) => x % 6 === 0) || fix.length !== Math.floor((3 * (nL - 1)) / 6) + 1) return `fixation at ${fix}`;
       return r.nearest.every((m, i) => m.d === [0, 1, -1][i % 3]) ? true : `ramp ${r.nearest.map((m) => m.d)}`;
     })),
-  'c15d2.thread': P('Threads cut at a gold end: over the same blinds, a pairing is removed exactly when it shares a left or right bar with a fixation pairing, and the removed and kept pairings together are all pairings within |d| ≤ 2.',
-    () => every(grid([2, 3, 4, 5, 6, 7, 8], [0, 6, 12]), ([nL, s]) => {
-      const left = Array.from({ length: nL }, (_, i) => s + 3 * i); const right = Array.from({ length: Math.floor((3 * (nL - 1)) / 2) + 1 }, (_, i) => s + 2 * i);
-      const r = venetianBlind({ left, right }); const all = matchLattice(left, right, { dmax: 2 }); const fix = all.filter((m) => m.d === 0);
-      const shares = (m) => m.d !== 0 && fix.some((f) => f.xL === m.xL || f.xR === m.xR);
-      if (r.removed.length + r.kept.length !== all.length) return 'not a partition';
-      return r.removed.every(shares) && r.kept.every((m) => !shares(m)) ? true : 'cut rule';
-    })),
-  'c15d2.3d-craik': P('Pollen in depth: for ten seeds and squares slid 1 or 2 dots, Julesz\'s recipe moves, copies and refills every dot exactly once (the refilled strip is the slide times the square\'s height), and line-of-sight matching recovers the slide on at least 70% of the square\'s dots and the background on at least 90%.',
-    () => every(grid([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 2]), ([seed, shift]) => {
-      const r = rds({ seed, shift }); if (r.moved + r.refilled + r.copied !== r.w * r.h || r.refilled !== shift * 8 || r.moved !== 12 * 8) return 'recipe counts';
-      let ri = 0; let rt = 0; let bi = 0; let bt = 0;
-      for (let y = 0; y < r.h; y += 1) {
-        const m = matchRow(r.left.slice(y * r.w, (y + 1) * r.w), r.right.slice(y * r.w, (y + 1) * r.w), { dmax: 3, win: 3 });
-        for (let x = 3; x < r.w - 3; x += 1) { const t = r.truth[y * r.w + x]; if (t) { rt += 1; if (m[x] === t) ri += 1; } else { bt += 1; if (m[x] === t) bi += 1; } }
-      }
-      return ri / rt >= 0.7 && bi / bt >= 0.9 ? true : `square ${ri}/${rt}, background ${bi}/${bt}`;
-    })),
+  'c15d2.thread': P('Threads cut at a gold end: over the same blinds (21 cases), the pairings stereo.js venetianBlind keeps and removes are exactly those the general line-of-sight filter (survivors) keeps and removes when fixation pairings weigh 2 and the rest 1, and kept and removed together are all pairings within |d| ≤ 2. Negative control: without the fixation weight the filter removes nothing, which the agreement check catches on four left bars.',
+    () => {
+      const blind = (nL, s) => ({ left: Array.from({ length: nL }, (_, i) => s + 3 * i), right: Array.from({ length: Math.floor((3 * (nL - 1)) / 2) + 1 }, (_, i) => s + 2 * i) });
+      const key = (m) => `${m.xL}|${m.xR}`;
+      const agrees = ({ left, right }, weight) => {
+        const r = venetianBlind({ left, right }); const all = matchLattice(left, right, { dmax: 2 }); const keep = survivors(all, all.map((m) => (m.d === 0 ? weight : 1)));
+        const k1 = new Set(r.kept.map(key)); const r1 = new Set(r.removed.map(key));
+        return r.kept.length + r.removed.length === all.length && all.every((m, i) => (keep[i] ? k1.has(key(m)) : r1.has(key(m))));
+      };
+      return control(every(grid([2, 3, 4, 5, 6, 7, 8], [0, 6, 12]), ([nL, s]) => (agrees(blind(nL, s), 2) ? true : 'the blind and the filter disagree')),
+        () => !agrees(blind(4, 0), 1), 'an unweighted filter passed as the blind');
+    }),
+  'c15d2.3d-craik': P('Pollen in depth: for ten seeds and squares slid 1 or 2 dots (20 cases), the right sheet checked dot by dot against the left shows Julesz\'s recipe: each of the square\'s 12 × 8 dots is the left dot slid by the shift, every dot outside the square and its uncovered strip is the left dot unchanged, and the strip is the slide times the square\'s height; and line-of-sight matching recovers the slide on at least 70% of the square\'s dots and the background on at least 90%. Negative control: matching that searches only zero disparity recovers none of the square, which the 70% check catches.',
+    () => {
+      const score = (r, dmax) => {
+        let ri = 0; let rt = 0; let bi = 0; let bt = 0;
+        for (let y = 0; y < r.h; y += 1) {
+          const m = matchRow(r.left.slice(y * r.w, (y + 1) * r.w), r.right.slice(y * r.w, (y + 1) * r.w), { dmax, win: 3 });
+          for (let x = 3; x < r.w - 3; x += 1) { const t = r.truth[y * r.w + x]; if (t) { rt += 1; if (m[x] === t) ri += 1; } else { bt += 1; if (m[x] === t) bi += 1; } }
+        }
+        return { sq: ri / rt, bg: bi / bt };
+      };
+      return control(every(grid([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 2]), ([seed, shift]) => {
+        const r = rds({ seed, shift }); let slid = 0; let strip = 0;
+        for (let y = 0; y < r.h; y += 1) for (let x = 0; x < r.w; x += 1) {
+          const i = y * r.w + x; const inRows = y >= 4 && y < 12;
+          if (inRows && x >= 10 + shift && x < 22 + shift) { if (r.right[i] !== r.left[i - shift] || r.truth[i] !== -shift) return `dot (${x}, ${y}) not slid`; slid += 1; }
+          else if (inRows && x >= 10 && x < 10 + shift) strip += 1;
+          else if (r.right[i] !== r.left[i] || r.truth[i] !== 0) return `dot (${x}, ${y}) changed`;
+        }
+        if (slid !== 12 * 8 || strip !== shift * 8 || r.moved !== slid || r.refilled !== strip) return `slid ${slid}, strip ${strip}`;
+        const sc = score(r, 3); return sc.sq >= 0.7 && sc.bg >= 0.9 ? true : `square ${sc.sq}, background ${sc.bg}`;
+      }), () => score(rds({ seed: 1, shift: 2 }), 0).sq < 0.7, 'zero-disparity matching recovered the square');
+    }),
 });
 
 export function makeEpisode({ glyph, n } = {}) {

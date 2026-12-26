@@ -8,6 +8,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
+import { RIG } from './c09-rigor.js';
 import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, bell, gauge, alarm, stones, txt, hash } from './c09-kit.js';
 
 const { f2, f3, sg, vec } = V;
@@ -100,37 +101,62 @@ export const CAST = Object.freeze([
 ]);
 
 const TS = [[0.96, 0.36, 0.64], [0.5, 0.3, 0.2], [0.2, 0.2, 0.6], [1, 1, 1], [0.7, 0.1, 0.2], [0.05, 0.9, 0.05], [0.4, 0.35, 0.25]];
+const { near, count, meet, control, rowsRK4, ALPHA } = RIG;
+/** The period of sin(2π f t), measured here from successive upward zero crossings of the sampled wave (ms). */
+const measuredPeriod = (f) => {
+  const dt = 0.005; const ups = []; let prev = Math.sin(2 * Math.PI * f * (-dt / 1000) + 0.3);
+  for (let t = 0; ups.length < 2; t += dt) { const v = Math.sin(2 * Math.PI * f * (t / 1000) + 0.3); if (prev < 0 && v >= 0) ups.push(t - dt * (v / (v - prev))); prev = v; }
+  return ups[1] - ups[0];
+};
+const FIRST = grid(V.LETTERS, V.LETTERS).filter(([a, b]) => a !== b && count(meet(a.v, b.v)) / (ALPHA + count(a.v)) > count(b.v) / (ALPHA + b.v.length));
+const resets = (a, b, rho) => V.A.art1([a, b], { rho }).trace[1].resets.some((x) => x.j === 0);
+const LF = { id: 'F', v: V.EF.F }; const LE = { id: 'E', v: V.EF.E };
 export const PROOFS = Object.freeze({
-  'c09d4.sand': P('Rejected sand flows in proportion: the conditional shares p_k/(1 − p_j) sum to 1 and equal the shunting field\'s normalised activities with the rejected category held off (decay 0).',
-    () => every(grid(TS, [0, 1, 2]), ([T, j]) => {
-      const tot = T.reduce((a, b) => a + b, 0); const p = T.map((t) => t / tot); const c = V.C.conditional(p, j);
-      if (Math.abs(c.reduce((a, b) => a + b, 0) - 1) > 1e-12) return 'shares do not sum to 1';
-      const x = V.Sh.equilibrium(T.map((t, k) => (k === j ? 0 : t)), { A: 0, B: 1 }).x;
-      if (c.some((v, k) => Math.abs(v - x[k]) > 1e-12)) return 'not the field with the node held off';
-      return true;
-    })),
-  'c09d4.bell': P('Fast peals fit the window, slow tolls do not: a rhythm\'s period is 1000/f ms, so every gamma rhythm of 50 Hz or more completes a cycle within 20 ms while every beta rhythm of 10 Hz or less takes 100 ms or more.',
-    () => every(grid([4, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 50, 60, 70, 80, 100, 120, 150, 20.5, 45]), ([f]) => {
-      const T = V.C.periodMs(f);
-      if (Math.abs(T * f - 1000) > 1e-9) return 'period';
-      if (f >= 50 && T > 20) return 'a fast rhythm outlasted the window';
-      if (f <= 10 && T < 100) return 'a slow rhythm fit the window';
-      return true;
-    })),
-  'c09d4.valve': P('The valve only adds: effective vigilance min(1, ρ0 + burst) never falls as the burst grows, never exceeds 1, and equals ρ0 with no burst.',
-    () => every(grid([0, 0.3, 0.5, 0.8, 0.95], [0, 0.01, 0.03, 0.1, 0.5]), ([r0, b]) => {
-      const r = V.C.achVigilance(r0, b);
-      if (r > 1 || r < r0 - 1e-12) return 'out of range';
-      if (b === 0 && r !== r0) return 'changed without a burst';
-      if (V.C.achVigilance(r0, b + 0.01) < r - 1e-12) return 'a larger burst lowered vigilance';
-      return true;
-    })),
-  'c09d4.spring': P('The oiled spring snaps exactly past the match: E against F (9 of 11) resonates while ρ0 + burst ≤ 9/11 and resets as soon as it passes.',
-    () => every(grid([0.7, 0.75, 0.8, 0.81], [0, 0.005, 0.01, 0.02, 0.03, 0.1]), ([r0, b]) => {
-      const r = V.C.achVigilance(r0, b); const v = V.A.vigilance(r, V.EF.E, V.A.and(V.EF.E, V.EF.F));
-      if (v.resonance !== (r <= nEF / nE + 1e-12)) return `ρ ${r}: resonance ${v.resonance}`;
-      return true;
-    })),
+  'c09d4.sand': P('Rejected sand flows in proportion: for seven choice patterns, each with one of three categories rejected (21 cases), the shunting field without decay integrated by RK4 with the rejected node held off settles at c09-art.conditional\'s shares p_k/(1 − p_j), which sum to 1. Negative control: holding off a different node does not give those shares, which the check rejects.',
+    () => {
+      const flows = (T, j, held) => { const p = T.map((t) => t / T.reduce((a, b) => a + b, 0)); const c = V.C.conditional(p, j); const x = rowsRK4(T.map((t, k) => (k === held ? 0 : t)), { A: 0, B: 1 }); return near(c.reduce((a, b) => a + b, 0), 1, 1e-12) && c.every((v, k) => near(v, x[k], 1e-6)); };
+      const r = every(grid(TS, [0, 1, 2]), ([T, j]) => (flows(T, j, j) ? true : 'not the field with the node held off'));
+      return control(r, () => !flows(TS[0], 0, 1), 'the wrong node held off gave the conditional shares');
+    }),
+  'c09d4.bell': P('Fast peals fit the window, slow tolls do not: for 20 rhythms from 4 to 150 Hz, the period measured here from successive upward zero crossings of the sampled wave agrees with c09-art.periodMs = 1000/f (to 0.001 ms), every rhythm of 50 Hz or more completes a cycle within 20 ms and every one of 10 Hz or less takes 100 ms or more. Negative control: a 45 Hz rhythm does not complete a cycle within 20 ms, which the window check rejects.',
+    () => {
+      const fits = (f) => measuredPeriod(f) <= 20;
+      const r = every(grid([4, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 50, 60, 70, 80, 100, 120, 150, 20.5, 45]), ([f]) => {
+        const T = measuredPeriod(f);
+        if (!near(T, V.C.periodMs(f), 1e-3)) return `measured ${T} against ${V.C.periodMs(f)}`;
+        if (f >= 50 && !fits(f)) return 'a fast rhythm outlasted the window';
+        if (f <= 10 && T < 100) return 'a slow rhythm fit the window';
+        return true;
+      });
+      return control(r, () => !fits(45), 'a 45 Hz rhythm fit the 20 ms window');
+    }),
+  'c09d4.valve': P('The valve only adds: for every ordered letter pair whose prototype is tried first and three tonic vigilances (162 cases), ART 1 run at the effective vigilance c09-art.achVigilance(ρ0, burst) for bursts 0, 0.01, 0.03, 0.1 and 0.5 turns a pass into a reset at most once and never back, and resets exactly when the effective vigilance exceeds the match counted here. Negative control: a valve that subtracts the burst turns resets back into passes, which the check rejects.',
+    () => {
+      const BURSTS = [0, 0.01, 0.03, 0.1, 0.5];
+      const check = (a, b, r0, rhoOf) => {
+        const m = count(meet(a.v, b.v)) / count(b.v); let was = false;
+        for (const burst of BURSTS) {
+          const rho = rhoOf(r0, burst); const now = resets(a, b, rho);
+          if (was && !now) return 'a larger burst turned a reset back into a pass';
+          if (now !== (rho > m + 1e-12)) return `ρ ${rho}: reset ${now} against the match ${m}`;
+          was = now;
+        }
+        return true;
+      };
+      const r = every(grid(FIRST, [0.5, 0.7, 0.8]), ([[a, b], r0]) => check(a, b, r0, V.C.achVigilance));
+      return control(r, () => FIRST.some(([a, b]) => check(a, b, 0.8, (r0, burst) => Math.max(0, r0 - burst)) !== true), 'a subtracting valve only added');
+    }),
+  'c09d4.spring': P('The oiled spring snaps exactly past the match: ART 1 presenting E after F at the effective vigilance achVigilance(ρ0, burst) (24 cases, the film\'s 0.8 + 0.03 among them) takes E into F\'s category exactly while it is at most |E ∧ F|/|E| = 9/11 (counted here) and resets it as soon as it passes. Negative control: a snap point of 0.8 instead of 9/11 disagrees with ART 1, which the check rejects.',
+    () => {
+      const snaps = (point) => grid([0.7, 0.75, 0.8, 0.81], [0, 0.005, 0.01, 0.02, 0.03, 0.1]).every(([r0, b]) => resets(LF, LE, V.C.achVigilance(r0, b)) === (V.C.achVigilance(r0, b) > point + 1e-12));
+      const m = count(meet(V.EF.E, V.EF.F)) / count(V.EF.E);
+      const r = every(grid([0.7, 0.75, 0.8, 0.81], [0, 0.005, 0.01, 0.02, 0.03, 0.1]), ([r0, b]) => {
+        const rho = V.C.achVigilance(r0, b); const s = V.A.art1([LF, LE], { rho }).trace[1];
+        return (s.chosen === 0 && !s.resets.length) === (rho <= m + 1e-12) ? true : `ρ ${rho}: E joined ${s.chosen === 0}`;
+      });
+      if (r.ok && !(near(m, 9 / 11, 1e-12) && near(V.RHO_ACH, 0.83, 1e-12))) return { ok: false, cases: r.cases, fault: 'the film\'s numbers' };
+      return control(r, () => !snaps(0.8), 'a snap point of 0.8 agreed with ART 1');
+    }),
 });
 
 // =============================================== hypothesis testing =======================================================

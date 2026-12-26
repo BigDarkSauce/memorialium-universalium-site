@@ -225,41 +225,79 @@ export const CAST = Object.freeze([
     'c13d1.sand-pans', 'Sand is conserved and weighed; motion energy is a rate that grows with speed and saturates.'),
 ]);
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/**
+ * Tuning pooled numerically [ours]: Gaussian cells of width sigma whose preferred directions spread as a Gaussian of width s
+ * (601 preferences over ±6s), summed on a line of directions (step sigma/40 over ±8 widths); the width is read as the
+ * square root of the curve's second moment. No use of √(σ² + s²).
+ */
+function pooledNumeric(sigma, s) {
+  const W = Math.hypot(sigma, s) * 8; const dphi = sigma / 40; const g = (x, w) => Math.exp(-0.5 * (x / w) ** 2);
+  const mus = s === 0 ? [[0, 1]] : Array.from({ length: 601 }, (_, j) => { const mu = -6 * s + (12 * s * j) / 600; return [mu, g(mu, s)]; });
+  let m0 = 0; let m2 = 0;
+  for (let phi = -W; phi <= W; phi += dphi) { let r = 0; for (const [mu, w] of mus) r += w * g(phi - mu, sigma); m0 += r; m2 += r * phi * phi; }
+  return Math.sqrt(m2 / m0);
+}
+/** Motion energy, for a cell preferring `pref`, of a patch of dots moving at m.speed along m.dir (null: a still patch). */
+const patchEnergy = (m, pref) => (m ? m.speed * H.mtTuning(m.dir, pref) : 0);
+/** The four energies a rightward-preferring cell reads from a centre patch and a surround patch. */
+const sceneEnergies = (c, s) => ({ Cpref: patchEnergy(c, 0), Canti: patchEnergy(c, 180), Spref: patchEnergy(s, 0), Santi: patchEnergy(s, 180) });
+const RIGHT = { dir: 0, speed: 1 }; const LEFT = { dir: 180, speed: 1 }; const STILL = null;
+/** The film's balance: left pan C(pref) + S(anti), right pan C(anti) + S(pref); the tilt. */
+const panTilt = (e) => (e.Cpref + e.Santi) - (e.Canti + e.Spref);
 export const PROOFS = Object.freeze({
-  'c13d1.space-variance': P('Pooling only widens: the toy width √(σ² + s²) is at least σ (equal only without spread), grows with the spread, is inverted exactly by spreadFor, and turns 38° into 61° at s = 47.7°; at 160° it runs far past the book\'s saturating 77°.',
-    () => every(grid([5, 10, 20, 38, 60, 100, 160], [0, 10, 30, V.SPREAD]), ([sigma, s]) => {
-      const w = H.pooledWidth(sigma, s);
-      if (w < sigma - 1e-12 || (s === 0) !== near(w, sigma, 1e-12)) return 'pooling narrowed or failed to widen';
-      if (!(H.pooledWidth(sigma, s + 5) > w)) return 'not increasing in spread';
-      if (!near(H.spreadFor(sigma, w), s, 1e-9)) return 'spreadFor does not invert';
-      if (!near(H.pooledWidth(38, V.SPREAD), 61, 1e-9)) return 'the crossing';
-      if (!(H.pooledWidth(160, V.SPREAD) > 77 + 50)) return 'the toy saturates after all';
+  'c13d1.space-variance': P('Pooling only widens: summing Gaussian cells of width σ (5° to 160°) whose preferences spread with width s (0°, 10°, 30° or the film\'s 47.7°) numerically on a line and reading the pooled curve\'s width from its second moment gives pooledWidth\'s √(σ² + s²) (to 1e-6 relative), never less than σ, equal only without spread; spreadFor recovers s from the numerically pooled width (to 1e-4°); the numerical pooling turns 38° into 61° at the film\'s spread, and at 160° runs far past the book\'s saturating 77°. Negative control: the plain sum σ + s as the pooled width disagrees with the numerical pooling, which the same comparison rejects.',
+    () => control(every(grid([5, 10, 20, 38, 60, 100, 160], [0, 10, 30, V.SPREAD]), ([sigma, s]) => {
+      const w = pooledNumeric(sigma, s);
+      if (Math.abs(w - H.pooledWidth(sigma, s)) > 1e-6 * w) return `pooled ${w} against ${H.pooledWidth(sigma, s)}`;
+      if (w < sigma - 1e-9 || (s === 0) !== (Math.abs(w - sigma) < 1e-6 * sigma)) return 'pooling narrowed or failed to widen';
+      if (Math.abs(H.spreadFor(sigma, Math.max(sigma, w)) - s) > 1e-4) return `spreadFor gives ${H.spreadFor(sigma, Math.max(sigma, w))}`;
+      if (sigma === 38 && s === V.SPREAD && Math.abs(w - 61) > 1e-4) return 'the crossing';
+      if (sigma === 160 && s === V.SPREAD && !(w > 77 + 50 && Math.abs(w - V.TOY160) < 1e-4)) return 'the toy saturates after all';
       return true;
-    })),
-  'c13d1.heading-stars': P('Steering needs the tracking stream: an obstacle moving with the background has R = 0, so its inverted Gaussian has amplitude 0 and the walker steers exactly as if it were absent, even straight at it; once segmented (R = 1, amplitude 0.6) an obstacle within 4° of that course pushes the course at least 5° away from it.',
-    () => every(grid([16, 20, 24], [-4, -2, 0, 2, 4], [0, 1]), ([goal, off, seg]) => {
-      const obstacle = goal / 2 + off + (off === 0 ? 0.5 : 0); const R = H.tracking({ Cpref: 1, Canti: 0, Spref: seg ? 0 : 1, Santi: 0 }).R;
-      const free = H.steer({ heading: 0, goal }).direction; const st = H.steer({ heading: 0, goal, obstacle, obstacleAmp: 0.6 * R });
-      if (!seg) return near(st.direction, free, 1e-9) ? true : 'an unsegmented obstacle moved the course';
+    }), () => Math.abs(38 + V.SPREAD - pooledNumeric(38, V.SPREAD)) > 1e-6 * 61, 'the plain sum σ + s'),
+  ),
+  'c13d1.heading-stars': P('Steering needs the tracking stream: with the cell\'s energies read by MT tuning from the scene, an obstacle moving with the background (centre and surround both rightward) gives R = 0, so its inverted Gaussian has amplitude 0 and the walker heads exactly as if it were absent, straight at it (within 4.5°; the film\'s unsegmented course re-derived for goal 20°); once segmented (the obstacle moves on still ground, R within 1e-4 of 1, amplitude 0.6R) an obstacle within 4° of that course pushes the course at least 5° away from it. Negative control: the additive navigation cell, whose answer for the unsegmented obstacle is not zero, would bend the course, which the as-if-absent check rejects.',
+    () => control(every(grid([16, 20, 24], [-4, -2, 0, 2, 4], [0, 1]), ([goal, off, seg]) => {
+      const obstacle = goal / 2 + off + (off === 0 ? 0.5 : 0); const t = H.tracking(seg ? sceneEnergies(RIGHT, STILL) : sceneEnergies(RIGHT, RIGHT));
+      const free = H.steer({ heading: 0, goal }).direction; const st = H.steer({ heading: 0, goal, obstacle, obstacleAmp: 0.6 * t.R });
+      if (!seg) {
+        if (t.R !== 0) return `the unsegmented obstacle gave R = ${t.R}`;
+        if (goal === 20 && !near(free, UNSEG.direction, 1e-12)) return 'the printed course';
+        return near(st.direction, free, 1e-9) && Math.abs(free - obstacle) <= 4.5 ? true : 'an unsegmented obstacle moved the course';
+      }
+      if (Math.abs(t.R - 1) > 1e-4) return `segmented R ${t.R}`;
       return Math.abs(st.direction - obstacle) >= 5 ? true : `the course stayed ${Math.abs(st.direction - obstacle)}° from the obstacle`;
-    })),
-  'c13d1.double-opponent': P('The balance tips only when centre and surround disagree: over every on/off pattern of the four motion energies, R is zero whenever centre and surround carry the same motion, the output is the linear value clamped at zero, the single-opponent form ignores the anti channels, and the double form exceeds it by exactly S(anti) − C(anti).',
-    () => every(grid([0, 1], [0, 1], [0, 1], [0, 1]), ([Cp, Ca, Sp, Sa]) => {
-      const r = H.tracking({ Cpref: Cp, Canti: Ca, Spref: Sp, Santi: Sa });
-      if (Cp === Sp && Ca === Sa && r.linear !== 0) return 'agreement fired the cell';
-      if (r.R !== Math.max(0, r.linear)) return 'not rectified';
-      if (r.single !== Cp - Sp) return 'single opponency saw the anti channels';
-      if (r.linear - r.single !== Sa - Ca) return 'double minus single';
+    }), () => { const n = H.tracking(sceneEnergies(RIGHT, RIGHT)).navigation; const st = H.steer({ heading: 0, goal: 20, obstacle: 10.5, obstacleAmp: 0.6 * n }); return !near(st.direction, H.steer({ heading: 0, goal: 20 }).direction, 1e-9); }, 'the additive cell steering'),
+  ),
+  'c13d1.double-opponent': P('The balance tips only when centre and surround disagree: for a centre moving right (speed 1 or 0.5), left (1 or 0.5), up, or still, against a surround moving right, left, up or still, with the four energies read by MT tuning from the scene, the cell\'s linear value equals the film\'s balance (left pan C(pref) + S(anti) minus right pan C(anti) + S(pref)) and R is its value clamped at zero; R = 0 whenever centre and surround carry the same motion; for the same centre, switching the surround from still to leftward leaves the single-opponent output C(pref) − S(pref) unchanged (within 1e-4) but raises R by the surround\'s full energy (at least 0.99); and the printed cases (uniform drift 0, object on still ground 1, against a leftward ground 2, single 1, leftward object −1 clamped to 0) are re-derived from their scenes (to 1e-4). Negative control: the single-opponent cell, used as the tracker, cannot tell the leftward ground from the still one, which the same check rejects.',
+    () => control(every(grid([RIGHT, { dir: 0, speed: 0.5 }, LEFT, { dir: 180, speed: 0.5 }, { dir: 90, speed: 1 }, STILL], [RIGHT, LEFT, { dir: 90, speed: 1 }, STILL]), ([c, s]) => {
+      const r = H.tracking(sceneEnergies(c, s));
+      if (!near(r.linear, panTilt(sceneEnergies(c, s)), 1e-12) || r.R !== Math.max(0, r.linear)) return 'the balance and the cell disagree';
+      if (JSON.stringify(c) === JSON.stringify(s) && r.R !== 0) return 'agreement fired the cell';
+      const still = H.tracking(sceneEnergies(c, STILL)); const left = H.tracking(sceneEnergies(c, LEFT));
+      if (Math.abs(still.single - left.single) > 1e-4) return 'single opponency saw the ground';
+      if (!(left.linear - still.linear >= 0.99)) return 'the counter ground did not raise R';
+      const printed = [[RIGHT, RIGHT, V.CASES3[0].r], [RIGHT, STILL, V.CASES3[1].r], [RIGHT, LEFT, V.CASES3[2].r], [LEFT, STILL, V.R_LEFT]].find(([a, b]) => a === c && b === s);
+      if (printed && ['linear', 'R', 'single', 'navigation'].some((k) => Math.abs(r[k] - printed[2][k]) > 1e-4)) return `printed ${JSON.stringify(printed[2])} against ${JSON.stringify(r)}`;
       return true;
-    }), { cases: 16, domain: 'C(pref), C(anti), S(pref), S(anti) each 0 or 1' }),
-  'c13d1.sand-pans': P('The two streams answer oppositely with the same pans: for motion in the preferred direction only, the additive cell gives C + S and the subtractive one [C − S]+, so the additive answer is never smaller, they differ by twice the surround (or more when clamped), and a full uniform field gives 2 against 0.',
-    () => every(grid([0, 0.25, 0.5, 0.75, 1], [0, 0.25, 0.5, 0.75, 1]), ([C, S]) => {
-      const r = H.tracking({ Cpref: C, Canti: 0, Spref: S, Santi: 0 });
+    }), () => !(H.tracking(sceneEnergies(RIGHT, LEFT)).single - H.tracking(sceneEnergies(RIGHT, STILL)).single >= 0.99), 'the single-opponent cell as a tracker'),
+  ),
+  'c13d1.sand-pans': P('The two streams answer oppositely with the same pans: for a centre and a surround moving in the preferred direction at speeds 0 to 1 (energies read by MT tuning from the scene), the additive cell C + S is never below the subtractive [C − S]+, they differ by twice the surround\'s energy when the centre is at least as fast (within 1e-4), and the full uniform field gives 2 against 0, the printed additive answers (2 for uniform drift, 1 for the object on still ground) re-derived from their scenes. Negative control: the subtractive cell, used as the additive one, gives 0 for the uniform field, which the same check rejects.',
+    () => control(every(grid([0, 0.25, 0.5, 0.75, 1], [0, 0.25, 0.5, 0.75, 1]), ([C, S]) => {
+      const e = sceneEnergies(C ? { dir: 0, speed: C } : STILL, S ? { dir: 0, speed: S } : STILL); const r = H.tracking(e);
       if (r.navigation < r.R - 1e-12) return 'the additive answer was smaller';
-      if (C >= S && !near(r.navigation - r.R, 2 * S, 1e-12)) return 'difference';
-      if (C === 1 && S === 1 && !(r.navigation === 2 && r.R === 0)) return 'uniform field';
+      if (C >= S && Math.abs(r.navigation - r.R - 2 * S) > 1e-4) return `difference ${r.navigation - r.R}`;
+      if (C === 1 && S === 1 && !(Math.abs(r.navigation - V.CASES3[0].r.navigation) < 1e-4 && r.R === 0)) return 'uniform field';
+      if (C === 1 && S === 0 && Math.abs(r.navigation - V.CASES3[1].r.navigation) > 1e-4) return 'object on still ground';
       return true;
-    })),
+    }), () => !(Math.abs(H.tracking(sceneEnergies(RIGHT, RIGHT)).R - 2) < 1e-4), 'the subtractive cell as the additive one'),
+  ),
 });
 
 const SETS = Object.freeze({ 'space-variance': svSet, 'heading-stars': hsSet, 'double-opponent': doSet });

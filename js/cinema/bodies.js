@@ -7,6 +7,7 @@
  * Kinds: gear { pos, radius, teeth, angle, thick } · bar { a, b, thick } · bowl { pos, radius, depth } ·
  *   spheres { points: [[x,y,z]...], radius } · slab { pos, size: [w,h,d] } · disc { pos, radius, thick } ·
  *   water { pos, radius, ripple?: [x, z, t0, strength] } · tubes { paths: [[[x,y,z]...]...], thick, straight? (rods corner to corner, sharp corners) } · grid { xs, ys, z, thick } ·
+ *   lathe { pos, profile: [[radius, height]...] foot up, rot? } · extrude { pos, outline: [[x,y]...], holes?, depth, bevel?, rot? } · ring { pos, radius, thick, rot? } · chain { a, b, links, thick } ·
  *   band { path: [[x,y,z]...], width, twist (half turns along it), closed? } · lens { pos, radius, thick, rot? }
  *   text { text, pos, height, font?: 'mono'|'serif', align?: 'center'|'left'|'right', rot? }: crisp letters of the material,
  *   drawn from the page's own fonts onto a texture, lit a little so they read as cut or cast, not as a label.
@@ -65,7 +66,7 @@ export function createBodies(THREE, scene) {
     const mat = new THREE.ShaderMaterial({
       uniforms: { uMap: { value: tex }, uOpacity: { value: 1 }, uTint: { value: new THREE.Vector3(tint.r, tint.g, tint.b) }, uTime: { value: 0 }, uRipple: { value: new THREE.Vector4() } },
       vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'uniform sampler2D uMap; uniform float uOpacity; uniform vec3 uTint; varying vec2 vUv; void main() { float a = texture2D(uMap, vUv).a; if (a < 0.02) discard; vec3 col = uTint * 1.25 + vec3(0.08) + uTint * 0.35 * (1.0 - vUv.y); gl_FragColor = vec4(col, a * uOpacity); }',
+      fragmentShader: 'uniform sampler2D uMap; uniform float uOpacity; uniform vec3 uTint; varying vec2 vUv; void main() { float a = texture2D(uMap, vUv).a; if (a < 0.02) discard; vec3 col = uTint * 0.92 + vec3(0.05) + uTint * 0.16 * (1.0 - vUv.y); gl_FragColor = vec4(1.055 * pow(clamp(col, 0.0031308, 1.0), vec3(1.0 / 2.4)) - 0.055, a * uOpacity); }',
       transparent: true, depthWrite: false, side: THREE.DoubleSide,
     });
     mat.userData.family = 'glass';
@@ -133,6 +134,26 @@ export function createBodies(THREE, scene) {
         g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.computeVertexNormals();
         const m = new THREE.Mesh(g, mat); mat.side = THREE.DoubleSide; return m;
       }
+      case 'lathe': {
+        // Corners stay sharp where the profile turns hard and round where it bends gently: each point is doubled at a hard turn.
+        const p = spec.profile; const pts = [];
+        p.forEach(([r, y], i) => {
+          pts.push(new THREE.Vector2(Math.max(r, 0.0005), y));
+          const a = p[i - 1]; const b = p[i + 1]; if (!a || !b) return;
+          const u = [r - a[0], y - a[1]]; const v = [b[0] - r, b[1] - y]; const c = (u[0] * v[0] + u[1] * v[1]) / ((Math.hypot(...u) * Math.hypot(...v)) || 1);
+          if (c < 0.72) { const L = Math.hypot(...v) || 1; const e = Math.min(0.012, L * 0.2); pts.push(new THREE.Vector2(Math.max(r + (v[0] / L) * e, 0.0005), y + (v[1] / L) * e)); }
+        });
+        const wide = Math.max(...p.map(([r]) => r)); const g = new THREE.LatheGeometry(pts, wide > 0.5 ? 64 : wide > 0.15 ? 44 : 24);
+        // LatheGeometry faces outward when the profile climbs; a profile drawn foot to top does.
+        return mesh(g);
+      }
+      case 'extrude': {
+        const s = new THREE.Shape(spec.outline.map(([x, y]) => new THREE.Vector2(x, y))); for (const h of spec.holes ?? []) s.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y))));
+        const bv = spec.bevel ?? 0.01; const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(0.001, spec.depth - 2 * bv), bevelEnabled: bv > 0, bevelThickness: bv, bevelSize: bv, bevelOffset: -bv, bevelSegments: 2 });
+        g.translate(0, 0, -(spec.depth - 2 * bv) / 2); return mesh(g);
+      }
+      case 'ring': return mesh(new THREE.TorusGeometry(spec.radius, spec.thick ?? spec.radius * 0.2, 10, 32));
+      case 'chain': { const im = new THREE.InstancedMesh(new THREE.TorusGeometry(1, 0.2, 6, 14), mat, spec.links); im.frustumCulled = false; return im; }
       case 'lens': { const g = new THREE.SphereGeometry(spec.radius, 48, 24); g.scale(1, 1, Math.max(0.05, (spec.thick ?? spec.radius * 0.3) / spec.radius)); return mesh(g); }
       case 'grid': {
         const group = new THREE.Group(); const t = spec.thick ?? 0.03; const g = rod(t);
@@ -145,12 +166,19 @@ export function createBodies(THREE, scene) {
   }
 
   // What, if changed, needs new geometry; everything else is a transform or a uniform.
-  const keyOf = (s) => JSON.stringify([s.kind, s.material, s.text, s.height, s.font, s.align, s.radius, s.teeth, s.thick, s.depth, s.size, s.kind === 'spheres' ? s.points.length : 0, s.kind === 'tubes' ? [s.paths, s.straight] : 0, s.kind === 'band' ? [s.path, s.width, s.twist, s.closed] : 0, s.xs, s.ys, s.z]);
+  const keyOf = (s) => JSON.stringify([s.kind, s.material, s.text, s.height, s.font, s.align, s.radius, s.teeth, s.thick, s.depth, s.size, s.kind === 'spheres' ? s.points.length : 0, s.kind === 'tubes' ? [s.paths, s.straight] : 0, s.profile, s.outline, s.holes, s.bevel, s.kind === 'chain' ? s.links : 0, s.kind === 'band' ? [s.path, s.width, s.twist, s.closed] : 0, s.xs, s.ys, s.z]);
 
   function place(obj, s) {
     if (s.kind === 'bar') { placeRod(obj, s.a, s.b); return; }
     if (s.kind === 'spheres') {
       s.points.forEach((p, i) => { m4.makeTranslation(p[0], p[1], p[2]); obj.setMatrixAt(i, m4); });
+      obj.instanceMatrix.needsUpdate = true; return;
+    }
+    if (s.kind === 'chain') {
+      // Links lie along the line and turn a quarter each: an oval ring, longer than wide.
+      const d = tmp.set(s.b[0] - s.a[0], s.b[1] - s.a[1], s.b[2] - s.a[2]); const len = d.length() || 1e-6; const half = (len / s.links) * 0.5 * 1.3; q.setFromUnitVectors(up, d.normalize());
+      const turn = new THREE.Quaternion(); const at = new THREE.Vector3(); const size = new THREE.Vector3(half * 0.6, half, half * 0.6);
+      for (let i = 0; i < s.links; i += 1) { const u = (i + 0.5) / s.links; at.set(s.a[0] + (s.b[0] - s.a[0]) * u, s.a[1] + (s.b[1] - s.a[1]) * u, s.a[2] + (s.b[2] - s.a[2]) * u); turn.setFromAxisAngle(up, i % 2 ? Math.PI / 2 : 0).premultiply(q); m4.compose(at, turn, size); obj.setMatrixAt(i, m4); }
       obj.instanceMatrix.needsUpdate = true; return;
     }
     const p = s.pos ?? [0, 0, 0]; obj.position.set(p[0], p[1], p[2]);
@@ -164,6 +192,7 @@ export function createBodies(THREE, scene) {
     switch (s.kind) {
       case 'slab': { const [w, h, d] = s.size; return w >= h && w >= d ? [1, 0, 0] : h >= d ? [0, 1, 0] : [0, 0, 1]; }
       case 'disc': return [1, 0, 0];
+      case 'extrude': { const xs = s.outline.map((p) => p[0]); const ys = s.outline.map((p) => p[1]); return Math.max(...xs) - Math.min(...xs) >= Math.max(...ys) - Math.min(...ys) ? [1, 0, 0] : [0, 1, 0]; }
       case 'tubes': return s.straight ? [0, 1, 0] : dir(s.paths[0]);
       case 'band': return dir(s.path);
       default: return [0, 1, 0];
@@ -185,7 +214,7 @@ export function createBodies(THREE, scene) {
         scene.add(obj); e = { key, obj, mat }; live.set(s.id, e);
         if (mat.uniforms.uAxis) { const ax = axisOf(s); mat.uniforms.uAxis.value.set(ax[0], ax[1], ax[2]); }
       }
-      e.obj.visible = true;
+      e.obj.visible = true; e.spec = s;
       place(e.obj, s);
       e.mat.uniforms.uTime.value = time; e.mat.uniforms.uOpacity.value = s.solid;
       // tint: an optional colour over the material's own (a glass bead that carries a base's colour); a hex string.
@@ -199,7 +228,19 @@ export function createBodies(THREE, scene) {
 
   function disposeObj(o) { o.traverse((x) => { if (x.geometry) x.geometry.dispose(); }); }
 
+  /** The bodies that throw a shadow now: { obj, solid } (letters and water throw none; glass a faint one). */
+  function casters() {
+    const out = [];
+    for (const e of live.values()) { if (!e.obj.visible || e.spec.kind === 'text') continue; const f = e.mat.userData.family; if (f === 'water') continue; out.push({ obj: e.obj, solid: e.spec.solid * (f === 'glass' ? 0.35 : 1) }); }
+    return out;
+  }
+  /** Give every surface the light's depth picture for this frame (js/cinema/shadow.js). */
+  function shade(tex, matrix, params) {
+    for (const e of live.values()) { const u = e.mat.uniforms; if (!u.uShadow) continue; u.uShadow.value = tex; u.uShadowM.value.copy(matrix); u.uShadowP.value.copy(params); }
+  }
+
   return {
+    casters, shade,
     update,
     dispose() { for (const e of live.values()) { scene.remove(e.obj); disposeObj(e.obj); e.mat.dispose(); } live.clear(); },
   };

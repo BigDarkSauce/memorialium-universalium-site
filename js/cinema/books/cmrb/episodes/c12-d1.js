@@ -164,6 +164,30 @@ export const CAST = Object.freeze([
 ]);
 
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** Brute-force summit of a field over w = -3 to 3 in steps of 0.01. */
+const fieldSummit = (field) => { let bw = NaN; let by = -Infinity; for (let i = -300; i <= 300; i += 1) { const w = i * 0.01; const y = field(w); if (y > by) { by = y; bw = w; } } return bw; };
+/**
+ * One dune over time: the flash cell integrated by RK4 (gwave.integrateFlashes; a second flash `second` away, at ISI 0.002, or
+ * none, pushed past the run), sampled at five moments; '' when the summit stays at w = 0 and the profile keeps its shape.
+ */
+function duneFault(A, K, T, second = 0) {
+  const run = W.integrateFlashes({ A, J: 1, T, ISI: second ? 0.002 : 10, dt: 0.0005, tEnd: 0.3 }); let ref = null;
+  for (const t of [0.01, 0.03, 0.08, 0.15, 0.25]) {
+    const k = Math.round(t / 0.0005); const x = run.x0[k]; const y = second ? run.xL[k] : 0;
+    const field = (w) => V.C.oneFlashField(w, x, K) + V.C.oneFlashField(w - second, y, K);
+    const w0 = fieldSummit(field); if (Math.abs(w0) > 1e-12) return `summit at ${w0} at t = ${t}`;
+    const shape = [0.3, 0.7, 1.4].map((w) => field(w) / field(0));
+    if (ref && shape.some((v, i) => Math.abs(v - ref[i]) > 1e-12)) return `the profile changed shape at t = ${t}`;
+    ref = shape;
+  }
+  return '';
+}
 export const PROOFS = Object.freeze({
   'c12d1.cell': P('The wax column follows the cell exactly: the closed form (I/A)(1 − e^(−At)) while on and x(T)e^(−A(t−T)) after agrees with an RK4 run, never exceeds I/A, rises while the flash lasts and falls after it.',
     () => every(grid([5, 10, 20], [0.03, 0.05, 0.1], [0.02, 0.06, 0.12, 0.25]), ([A, T, t]) => {
@@ -176,14 +200,10 @@ export const PROOFS = Object.freeze({
       if (t > T && !(later < x)) return 'not falling after';
       return true;
     })),
-  'c12d1.one-dune': P('One dune\'s summit never moves: for every height x > 0 and width K the maximum of x g(w) over a grid of positions is at w = 0, and the bell at any height is the same shape scaled.',
-    () => every(grid([0.01, 0.05, 0.1, 0.5, 1], [0.5, 1, 1.5, 2]), ([x, K]) => {
-      let best = -1; let bw = NaN;
-      for (let i = -300; i <= 300; i += 1) { const w = i * 0.01; const y = V.C.oneFlashField(w, x, K); if (y > best) { best = y; bw = w; } }
-      if (Math.abs(bw) > 1e-12) return `summit at ${bw}`;
-      if (!near(V.C.oneFlashField(0.7, x, K) / x, kernel(0.7, K))) return 'not the same shape';
-      return true;
-    })),
+  'c12d1.one-dune': P('One dune\'s summit never moves: for flash cells with A 5 to 20 and flashes of 0.05 or 0.1 s integrated by RK4, at five moments from 0.01 to 0.25 s (rising, then falling) a brute-force search over 601 positions finds the maximum of x(t) g(w) at w = 0 for every width K from 0.5 to 2, and the bell keeps one shape (its values at 0.3, 0.7 and 1.4 over its peak never change). Negative control: a second flash one unit away (ISI 0.002) moves the summit off w = 0, which the same check rejects.',
+    () => control(every(grid([5, 10, 20], [0.5, 1, 1.5, 2], [0.05, 0.1]), ([A, K, T]) => duneFault(A, K, T) || true),
+      () => duneFault(10, 1, 0.05, 1) !== '', 'two flashes'),
+  ),
   'c12d1.glide': P('The needle glides from flash to flash: for L < 2K the global summit is an increasing function of xL/x0, starting within 0.05 L of 0 and ending within 0.05 L of L, and it never moves faster than the slope bound 1/(4/L − L/K²) per unit of ln(xL/x0).',
     () => every(grid([0.5, 0.8, 1, 1.2, 1.5, 1.8], [1, 1.25, 1.5, 2]), ([L, K]) => {
       const qs = Array.from({ length: 121 }, (_, i) => Math.exp(-12 + i * 0.2)); const ws = W.track(L, K, qs);

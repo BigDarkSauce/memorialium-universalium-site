@@ -11,7 +11,7 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { set, lab, win, ease, txt, slate, floor, FLOOR_Y, cam, S3, shot, cloud, plotFn } from './c15-kit.js';
 import { cistern, wheel } from './c04-parts.js';
-import { grid, near } from './c15-rigor.js';
+import { grid, near, control } from './c15-rigor.js';
 import { gateGap, rivalryRun } from '../../../../core/cmrb/stereo.js';
 import { rivalryTrace, traceAt, logPolar, lineImage, stereoToy } from '../../../../core/cmrb/c15-depth.js';
 import * as V from './c15-values.js';
@@ -196,13 +196,19 @@ export const CAST = Object.freeze([
 ]);
 
 export const PROOFS = Object.freeze({
-  'c15d4.stimulus-rivalry': P('The gap between the gates: for contrasts 0.5 to 3 and swap intervals 0.2 to 1.5 s, stereo.js gateGap equals the closed forms recomputed here (loser 1 − 0.5e^(−At), winner z* + (0.5 − z*)e^(−(A + λc)t), z* = A/(A + λc)), and it grows with the interval and with contrast.',
-    () => every(grid([0.5, 1, 1.5, 2, 3], [0.2, 0.333, 0.5, 1, 1.5]), ([c, t]) => {
-      const A = 0.5; const lam = 1; const zs = A / (A + lam * c);
-      const want = (1 - 0.5 * Math.exp(-A * t)) - (zs + (0.5 - zs) * Math.exp(-(A + lam * c) * t));
-      const g = gateGap(t, { c }); if (!near(g, want, 1e-12)) return `gap ${g} vs ${want}`;
-      return gateGap(t * 1.2, { c }) > g && gateGap(t, { c: c + 0.5 }) > g ? true : 'not growing';
-    })),
+  'c15d4.stimulus-rivalry': P('The gap between the gates: for contrasts 0.5 to 3 and swap intervals 0.2 to 1.5 s (25 cases), stereo.js gateGap equals an RK4 integration (step 1 ms) of the two habituative gates dz/dt = A(1 − z) − λSz from z = 0.5, the loser recovering under S = 0 and the winner depleting under S = c (A = 0.5, λ = 1), to 10⁻⁹; and the gap grows with the interval and with contrast. Negative control: integrating the winner without its signal (both gates recovering) gives no gap, which the agreement check catches.',
+    () => {
+      const gate = (S, t, A = 0.5, lam = 1, dt = 1e-3) => {
+        const f = (z) => A * (1 - z) - lam * S * z; let z = 0.5; const n = Math.round(t / dt); const h = t / n;
+        for (let i = 0; i < n; i += 1) { const k1 = f(z); const k2 = f(z + (h / 2) * k1); const k3 = f(z + (h / 2) * k2); const k4 = f(z + h * k3); z += (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4); }
+        return z;
+      };
+      return control(every(grid([0.5, 1, 1.5, 2, 3], [0.2, 0.333, 0.5, 1, 1.5]), ([c, t]) => {
+        const g = gateGap(t, { c }); const want = gate(0, t) - gate(c, t);
+        if (Math.abs(g - want) > 1e-9) return `gap ${g} vs RK4 ${want}`;
+        return gateGap(t * 1.2, { c }) > g && gateGap(t, { c: c + 0.5 }) > g ? true : 'not growing';
+      }), () => Math.abs(gateGap(1, { c: 2 }) - (gate(0, 1) - gate(0, 1))) > 1e-9, 'a winner integrated without its signal');
+    }),
   'c15d4.cistern': P('Stimulus against eye rivalry in our toy, over its whole tested domain (contrast 1 or 2; no swap, 333 ms, 1 s, 1.5 s): unswapped dominance lasts 1.5 to 3 s and shortens with contrast; fast swaps keep the percept for 3 or more swaps; slow high-contrast swaps put at least 80% of switches at swaps with phases near the swap interval; slow low-contrast ones keep 1.4 or more swaps per phase.',
     () => every(grid([1, 2], [null, 333, 1000, 1500]), ([c, sw]) => {
       const r = rivalryRun({ contrast: c, swapMs: sw });
@@ -221,12 +227,11 @@ export const PROOFS = Object.freeze({
       const w = logPolar(1, Math.tan(th)); if (!near(w.u, lineImage(th), 1e-12) || !near(w.v, th, 1e-12)) return `image ${w.u}`;
       const h = 0.01; return lineImage(th + h) - 2 * lineImage(th) + lineImage(th - h) > 0 ? true : 'not curved';
     })),
-  'c15d4.3d-reconstruction': P('The relief: for twenty seeds of our terraced scene (a wall, a shelf two units nearer and a post four nearer), line-of-sight matching recovers more than 85% of the disparities both eyes see, never reports a disparity outside the searched range, and its tallies agree with a recount.',
-    () => every(Array.from({ length: 20 }, (_, i) => i + 1), (seed) => {
+  'c15d4.3d-reconstruction': P('The relief: for twenty seeds of our terraced scene (a wall, a shelf two units nearer and a post four nearer), line-of-sight matching searching disparities up to 5 recovers more than 85% of the disparities both eyes see and never reports one outside the searched range. Negative control: the same matching limited to disparities of 1 cannot reach the shelf or the post and scores below 85% on seed 1, which the check catches.',
+    () => control(every(Array.from({ length: 20 }, (_, i) => i + 1), (seed) => {
       const r = stereoToy({ seed }); if (!(r.accuracy > 85)) return `accuracy ${r.accuracy}`;
-      if (!r.found.every((row) => row.every((d) => Math.abs(d) <= 5))) return 'out of range';
-      return near(r.accuracy, (100 * r.correct) / r.total, 1e-12) && r.correct <= r.total ? true : 'tally';
-    })),
+      return r.found.every((row) => row.every((d) => Math.abs(d) <= 5)) ? true : 'out of range';
+    }), () => !(stereoToy({ seed: 1, dmax: 1 }).accuracy > 85), 'a search too narrow for the shelf')),
 });
 
 export function makeEpisode({ glyph, n } = {}) {

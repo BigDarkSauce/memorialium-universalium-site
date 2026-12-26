@@ -232,37 +232,81 @@ export const CAST = Object.freeze([
 const PERMS = (() => { const out = []; const rec = (a, rest) => { if (!rest.length) out.push(a); rest.forEach((x, i) => rec([...a, x], [...rest.slice(0, i), ...rest.slice(i + 1)])); }; rec([], [0, 1, 2, 3]); return out; })();
 const claimed = (f, p, claim = 0.02) => Math.abs(Math.log2(f / (Math.max(1, Math.round(f / p)) * p))) < claim;
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/**
+ * Our two-tube vocal tract (closed at the glottis, open at the lips; back tube l1 cm of area A1, front tube l2 of area A2, sound
+ * 35000 cm/s): its resonances are the zeros of A1 sin(kl1) sin(kl2) − A2 cos(kl1) cos(kl2), found by a 5 Hz scan and bisection.
+ * A uniform tube gives c/4L, 3c/4L. Returns the first two (F1, F2).
+ */
+function tubeFormants([l1, A1, l2, A2], c = 35000) {
+  const g = (f) => { const k = (2 * Math.PI * f) / c; return A1 * Math.sin(k * l1) * Math.sin(k * l2) - A2 * Math.cos(k * l1) * Math.cos(k * l2); };
+  const out = []; let ga = g(50);
+  for (let f = 55; f <= 9000 && out.length < 2; f += 5) {
+    const gf = g(f);
+    if (ga * gf <= 0) { let lo = f - 5; let hi = f; for (let i = 0; i < 100; i += 1) { const m = (lo + hi) / 2; if (g(lo) * g(m) <= 0) hi = m; else lo = m; } out.push((lo + hi) / 2); }
+    ga = gf;
+  }
+  return out;
+}
+
 export const PROOFS = Object.freeze({
-  'c16d3.strip-maps': P('The strips part two voices exactly unless one voice\'s tone lies inside the other\'s claim band: over twenty mixtures of a four-harmonic and a three-harmonic voice, strip 1 takes the four and strip 2 the three whenever no tone of either sits within 0.02 octave of the other\'s harmonics, and every mixture that fails to part has such a tone (incomplete allocation).',
+  'c16d3.strip-maps': P('The strips part two voices exactly unless one voice\'s tone lies inside the other\'s claim band: over twenty mixtures of a four-harmonic and a three-harmonic voice, ARTSTREAM (audio.js streams) accounts for all seven tones once each, each strip\'s pitch lies within 1 Hz of one voice\'s true fundamental, each strip holds exactly the remaining tones within 0.02 octave of that true fundamental\'s harmonics (recomputed here, not from the strip\'s own pitch), and wherever no tone sits in the other voice\'s band the strips are the two voices exactly. Negative control: a single strip leaves tones unallocated, which the accounting check catches.',
     () => {
       const f0s = [150, 210, 260, 330, 370]; const pairs = grid(f0s, f0s).filter(([a, b]) => a !== b);
-      return every(pairs, ([fa, fb]) => {
-        const a = [1, 2, 3, 4].map((n) => n * fa); const b = [1, 2, 3].map((n) => n * fb);
-        const s = Au.streams([...a, ...b].sort((x, y) => x - y));
-        const clean = s.length === 2 && JSON.stringify(s[0].members) === JSON.stringify(a) && JSON.stringify(s[1].members) === JSON.stringify(b);
+      const accounts = (s, all) => JSON.stringify(s.flatMap((x) => x.members).sort((x, y) => x - y)) === JSON.stringify(all);
+      return control(every(pairs, ([fa, fb]) => {
+        const a = [1, 2, 3, 4].map((n) => n * fa); const b = [1, 2, 3].map((n) => n * fb); const all = [...a, ...b].sort((x, y) => x - y);
+        const s = Au.streams(all);
+        if (!accounts(s, all)) return 'a tone was lost or doubled';
+        let rest = [...all];
+        for (const st of s) {
+          const f0 = [fa, fb].find((f) => Math.abs(st.pitch - f) < 1); if (!f0) return `strip ${st.strip} at ${st.pitch}`;
+          const want = rest.filter((f) => claimed(f, f0)); if (JSON.stringify(st.members) !== JSON.stringify(want)) return `strip ${st.strip}: ${st.members} against ${want}`;
+          rest = rest.filter((f) => !claimed(f, f0));
+        }
         const overlap = b.some((f) => claimed(f, fa)) || a.some((f) => claimed(f, fb));
-        return clean || overlap ? true : 'two clean voices failed to part';
-      });
+        const clean = s.length === 2 && JSON.stringify(s[0].members) === JSON.stringify(a) && JSON.stringify(s[1].members) === JSON.stringify(b);
+        return overlap || clean ? true : 'two clean voices failed to part';
+      }), () => { const all = [150, 300, 450, 600, 210, 420, 630].sort((x, y) => x - y); return !accounts(Au.streams(all, { strips: 1 }), all); }, 'one strip took every tone');
     }),
-  'c16d3.pitch-categories': P('Item codes forget order, list codes keep it: over all 24 orders of four sounds the item code is the same, and the list code (weights 0.4, 0.3, 0.2, 0.1) differs from that of every other order.',
-    () => every(PERMS, (p) => {
-      const c = T.orderCodes(p, 4, V.ORDER_W);
-      if (!c.item.every((x) => x === 1)) return 'item code changed';
-      for (const q of PERMS) { if (q === p) continue; const d = T.orderCodes(q, 4, V.ORDER_W).list; if (d.every((x, i) => near(x, c.list[i], 1e-12))) return `${p} and ${q} share a list code`; }
-      return true;
-    }), { cases: 24, domain: 'the 24 orders of four sounds' }),
-  'c16d3.speaker-normalization': P('A scaled voice is a shifted voice: for three vowels and seven vocal-tract scales, every raw log frequency moves by exactly log2 s while the positions counted from F1 do not move at all.',
-    () => every(grid([[730, 1090], [270, 2290], [300, 870]], [0.8, 0.9, 1.1, 1.2, 1.3, 1.45, 1.6]), ([[F1, F2], s]) => {
-      const raw = Math.log2(F2 * s) - Math.log2(F2); if (!near(raw, Math.log2(s), 1e-12)) return 'raw shift';
-      const a = Au.normalizeToAnchor([F2], [F1])[0]; const b = Au.normalizeToAnchor([F2 * s], [F1 * s])[0];
-      return near(a, b, 1e-12) ? true : 'the anchored position moved';
-    })),
-  'c16d3.normnet-artspeech': P('The anchor\'s plate leaves at most half a plate: for twenty anchors from 200 to 1600 Hz the chosen plate\'s shift is within 1/24 octave of log2(anchor/500), and two voices one scale apart land within one plate of each other after their plates.',
-    () => every(Array.from({ length: 20 }, (_, i) => 200 * 2 ** (i * 3 / 19)), (anchor) => {
-      const p = T.plateFor(anchor); if (!(Math.abs(p.residual) <= 1 / 24 + 1e-12)) return `residual ${p.residual}`;
-      const s = 1.17; const a = T.plateNormalize([anchor * 1.5], anchor)[0]; const b = T.plateNormalize([anchor * 1.5 * s], anchor * s)[0];
-      return Math.abs(a - b) <= 1 / 12 + 1e-12 ? true : `voices ${Math.abs(a - b)} apart`;
-    })),
+  'c16d3.pitch-categories': P('Item codes forget order, list codes keep it: over all 24 orders of four sounds the item code (c16-toys orderCodes) is the same, while the list code (weights 0.4, 0.3, 0.2, 0.1) read out largest first recovers the order exactly, so no two orders share a list code. Negative control: with a flat gradient (0.25 each) the read-out cannot recover the order, which the check catches.',
+    () => {
+      const readOut = (list) => list.map((v, i) => [v, i]).sort((x, y) => y[0] - x[0] || x[1] - y[1]).map(([, i]) => i);
+      const item0 = T.orderCodes(PERMS[0], 4, V.ORDER_W).item;
+      return control(every(PERMS, (p) => {
+        const c = T.orderCodes(p, 4, V.ORDER_W);
+        if (JSON.stringify(c.item) !== JSON.stringify(item0)) return 'item code changed';
+        return readOut(c.list).join() === p.join() ? true : `read ${readOut(c.list)} for ${p}`;
+      }), () => PERMS.some((p) => readOut(T.orderCodes(p, 4, [0.25, 0.25, 0.25, 0.25]).list).join() !== p.join()), 'a flat gradient kept the order');
+    }, { cases: 25, domain: 'the 24 orders of four sounds, plus one negative control' }),
+  'c16d3.speaker-normalization': P('A scaled voice is a shifted voice: for three vowels of our two-tube vocal tract and seven scales (the tract shortened by s), the formants found by root-finding on the shortened tract move by exactly log2 s on a log axis (to 10⁻⁹), while the positions counted from F1 (audio.js normalizeToAnchor) do not move at all. Negative control: shortening only the back tube (a tract that is not a scaled copy) moves the anchored position, which the check rejects.',
+    () => {
+      const vowels = [[9, 1, 8, 7], [9, 8, 6, 1], [8.5, 3, 8.5, 3]];
+      const anchored = (v) => { const [F1, F2] = tubeFormants(v); return Au.normalizeToAnchor([F2], [F1])[0]; };
+      return control(every(grid(vowels, [0.8, 0.9, 1.1, 1.2, 1.3, 1.45, 1.6]), ([v, s]) => {
+        const [F1, F2] = tubeFormants(v); const [G1, G2] = tubeFormants([v[0] / s, v[1], v[2] / s, v[3]]);
+        if (!near(Math.log2(G1) - Math.log2(F1), Math.log2(s), 1e-9) || !near(Math.log2(G2) - Math.log2(F2), Math.log2(s), 1e-9)) return `raw shift ${Math.log2(G2 / F2)}`;
+        return near(Au.normalizeToAnchor([F2], [F1])[0], Au.normalizeToAnchor([G2], [G1])[0], 1e-9) ? true : 'the anchored position moved';
+      }), () => !near(anchored([9, 1, 8, 7]), anchored([9 / 1.3, 1, 8, 7]), 1e-9), 'a non-scaled tract kept the anchored position');
+    }),
+  'c16d3.normnet-artspeech': P('The anchor\'s plate leaves at most half a plate: for twenty anchors from 200 to 1600 Hz, the plate c16-toys picks is the one an exhaustive search over all plates ±48 finds nearest to log2(anchor/500), its leftover is within 1/24 octave, and two voices one scale (1.17) apart land, after their own plates, as far apart as the difference of their leftovers, never more than one plate. Negative control: six plates an octave leave more than 1/24 octave for some anchor, which the bound rejects.',
+    () => {
+      const anchors = Array.from({ length: 20 }, (_, i) => 200 * 2 ** ((i * 3) / 19));
+      const search = (anchor, per = 12) => { const want = Math.log2(anchor / 500); let bk = 0; for (let k = -48; k <= 48; k += 1) if (Math.abs(want - k / per) < Math.abs(want - bk / per)) bk = k; return { k: bk, residual: want - bk / per }; };
+      return control(every(anchors, (anchor) => {
+        const p = T.plateFor(anchor); const b = search(anchor);
+        if (p.k !== b.k || !near(p.residual, b.residual, 1e-12)) return `plate ${p.k} against ${b.k}`;
+        if (!(Math.abs(b.residual) <= 1 / 24 + 1e-12)) return `residual ${b.residual}`;
+        const s = 1.17; const a = T.plateNormalize([anchor * 1.5], anchor)[0]; const c = T.plateNormalize([anchor * 1.5 * s], anchor * s)[0];
+        if (!near(c - a, search(anchor * s).residual - b.residual, 1e-12)) return `voices ${c - a} apart`;
+        return Math.abs(c - a) <= 1 / 12 + 1e-12 ? true : `voices ${Math.abs(c - a)} apart`;
+      }), () => anchors.some((a) => Math.abs(T.plateFor(a, { perOctave: 6 }).residual) > 1 / 24 + 1e-12), 'coarse plates stayed within half of a fine plate');
+    }),
 });
 
 const SETS = Object.freeze({ 'strip-maps': stripSet, 'pitch-categories': pearlSet, 'speaker-normalization': speakSet, 'normnet-artspeech': normSet });

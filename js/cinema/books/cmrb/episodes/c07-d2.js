@@ -117,6 +117,57 @@ export const CAST = Object.freeze([
     'c07d2.flame', 'Flames steal oxygen; line ends lose activity to inhibition that recovers at once when neighbours go.'),
 ]);
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** The test plus flank profile written out, e^(−x²/2) + amp·e^(−(x − at)²/2), independent of gauss.js. */
+const profile = (x, amp, at) => Math.exp(-(x * x) / 2) + amp * Math.exp(-((x - at) ** 2) / 2);
+/** The highest point of the profile on a 0.0005 grid over [−3, 3] (a brute scan, not the slope-root search of gauss.js). */
+function scanPeak(amp, at) {
+  let best = -Infinity; let bx = 0;
+  for (let k = 0; k <= 12000; k++) { const x = -3 + k * 0.0005; const y = profile(x, amp, at); if (y > best) { best = y; bx = x; } }
+  return { peak: bx, height: best };
+}
+/** The pile's centre (centroid of the positive profile on the same grid): what a reading of the whole pile would report. */
+function pileCentre(amp, at) {
+  let m = 0; let mx = 0;
+  for (let k = 0; k <= 12000; k++) { const x = -3 + k * 0.0005; const y = Math.max(0, profile(x, amp, at)); m += y; mx += x * y; }
+  return mx / m;
+}
+/** The sieve's checks for one flank: the drawn sum is the written-out profile, the reported crest is the scanned maximum. */
+function sieveCheck(peakOf, amp, at) {
+  const comps = [{ mu: 0, sigma: 1 }, { mu: at, sigma: 1, amp }];
+  for (let k = 0; k <= 40; k++) { const x = -3 + k * 0.15; if (Math.abs(sumAt(comps, x) - profile(x, amp, at)) > 1e-12) return 'the drawn profile is not the sum'; }
+  const s = scanPeak(amp, at); const p = peakOf(amp, at);
+  if (Math.abs(p - s.peak) > 1e-3) return `crest ${p} against the scanned maximum ${s.peak}`;
+  if (Math.abs(profile(p, amp, at) - s.height) > 1e-6) return 'crest height';
+  return true;
+}
+/** The continuous maximiser of n·[1 − 2·inh·e^(−(side/n)²/(2w²))]⁺ by golden-section search on [2, 60] (a real-valued n, not the curve). */
+function goldenPeak(side, inh, width) {
+  const f = (n) => n * Math.max(0, 1 - 2 * inh * Math.exp(-((side / n) ** 2) / (2 * width * width)));
+  let a = 2; let b = 60; const g = (Math.sqrt(5) - 1) / 2;
+  for (let i = 0; i < 200; i++) { const c = b - g * (b - a); const d = a + g * (b - a); if (f(c) >= f(d)) b = d; else a = c; }
+  return (a + b) / 2;
+}
+/** The first n at which a line's net signal is gone: spacing side/n at most w·√(2 ln(2·inh)) (none when inh ≤ 0.5). */
+const onset = (side, inh, width) => (inh > 0.5 ? Math.ceil(side / (width * Math.sqrt(2 * Math.log(2 * inh))) - 1e-9) : Infinity);
+/** The Inverted U's checks on one parameter set for a curve maker `curveOf(n)` -> totals. */
+function invertedCheck(totals, side, inh, width) {
+  const c = totals; const top = c.indexOf(Math.max(...c));
+  if (top === 0 || top === c.length - 1) return 'no interior peak';
+  for (let i = 1; i <= top; i++) if (c[i] < c[i - 1] - 1e-12) return 'falls before the peak';
+  for (let i = top + 1; i < c.length; i++) if (c[i] > c[i - 1] + 1e-12) return 'rises after the peak';
+  const nStar = goldenPeak(side, inh, width); const nTop = top + 2;
+  if (nTop !== Math.floor(nStar) && nTop !== Math.ceil(nStar)) return `peak at ${nTop}, continuous maximum at ${nStar}`;
+  const z = onset(side, inh, width); const firstZero = c.findIndex((v) => v === 0);
+  if (z <= 40 ? firstZero + 2 !== z : firstZero !== -1) return `gone at ${firstZero + 2}, expected ${z}`;
+  return true;
+}
+
 export const PROOFS = Object.freeze({
   'c07d2.near': P('Inside one cell the flank\'s sign decides: a positive flank term at distance 0.4..1.2 moves the peak toward it (peak > 0), a negative one away (peak < 0), and the shift grows with the amplitude.',
     () => every(grid([0.1, 0.2, 0.3, 0.4], [0.4, 0.8, 1.2], [1, -1]), ([a, at, sgn]) => {
@@ -125,31 +176,35 @@ export const PROOFS = Object.freeze({
       if (!(Math.abs(q) >= Math.abs(p) - 1e-9)) return 'shift does not grow';
       return true;
     })),
-  'c07d2.sieve': P('The sieve pools: the drawn profile is the sum of the test and the flank (gauss.js sumAt), and the computed peak is a maximum of that sum (its neighbours on a 0.01 grid are not higher).',
-    () => every(grid([-0.4, -0.3, -0.2, 0.2, 0.3], [0.8, 1.2, 2, 2.5], [1]), ([amp, at]) => {
-      const comps = [{ mu: 0, sigma: 1 }, { mu: at, sigma: 1, amp }]; const { peak, height } = K.hyperacuity({ amp, at });
-      if (Math.abs(sumAt(comps, peak) - height) > 1e-9) return 'height';
-      if (sumAt(comps, peak + 0.01) > height + 1e-12 || sumAt(comps, peak - 0.01) > height + 1e-12) return 'not a peak';
-      return true;
-    })),
-  'c07d2.inverted-u': P('Candles along the edge give an Inverted U: for each parameter set the total n·net rises to one peak and falls (never rising again after it), and with enough lines it reaches 0.',
-    () => every(grid([8, 10, 12], [0.5, 0.6, 0.7], [0.8, 1, 1.2]), ([side, inh, width]) => {
-      const c = K.invertedU.curve(2, 40, { side, inh, width }).map((x) => x.total);
-      const top = c.indexOf(Math.max(...c));
-      for (let i = 1; i <= top; i++) if (c[i] < c[i - 1] - 1e-12) return 'falls before the peak';
-      for (let i = top + 1; i < c.length; i++) if (c[i] > c[i - 1] + 1e-12) return 'rises after the peak';
-      if (top === 0 || top === c.length - 1) return 'no interior peak';
-      return c.at(-1) < c[top] ? true : 'no fall';
-    })),
-  'c07d2.flame': P('Each flame burns lower as candles crowd: a line\'s net signal never rises as n grows and is exactly max(0, 1 − 2·inh·e^(−s²/(2w²))) with s = side/n.',
-    () => every(grid([8, 10], [0.5, 0.6, 0.7], [0.8, 1, 1.2], [3, 6]), ([side, inh, width, n]) => {
-      const a = K.invertedU(n, { side, inh, width }); const b = K.invertedU(n + 1, { side, inh, width });
-      const s = side / n; const want = Math.max(0, 1 - 2 * inh * Math.exp(-(s * s) / (2 * width * width)));
-      if (Math.abs(a.perLine - want) > 1e-12) return 'per line';
-      if (b.perLine > a.perLine + 1e-12) return 'a flame grew when crowded';
-      return true;
-    })),
+  'c07d2.sieve': P('The sieve pools, and the crest is the peak, not the pile: for five flank amplitudes and four distances (20 cases) the drawn profile (gauss.js sumAt) equals the written-out sum e^(−x²/2) + a·e^(−(x − d)²/2) at 41 points, and the crest hyperacuity reports (a slope-root search) lies within 0.001 of the highest point found by scanning that sum every 0.0005 over [−3, 3], at its height; the film\'s three crests (0.159, −0.185, −0.073) are among them. Negative control: the centre of the whole pile, reported as the crest, misses the scanned maximum, which the check catches.',
+    () => {
+      const peakOf = (amp, at) => K.hyperacuity({ amp, at }).peak;
+      const r = every(grid([-0.4, -0.3, -0.2, 0.2, 0.3], [0.8, 1.2, 2, 2.5]), ([amp, at]) => sieveCheck(peakOf, amp, at));
+      if (r.ok && !(Math.abs(HYPER.same.peak - scanPeak(0.3, 0.8).peak) < 1e-3 && Math.abs(HYPER.opposite.peak - scanPeak(-0.3, 0.8).peak) < 1e-3 && Math.abs(HYPER.far.peak - scanPeak(-0.3, 2).peak) < 1e-3)) return { ok: false, cases: r.cases, fault: 'the film\'s crests' };
+      return control(r, () => sieveCheck(pileCentre, 0.3, 0.8) !== true, 'the pile\'s centre passed for the crest');
+    }),
+  'c07d2.inverted-u': P('Candles along the edge give an Inverted U: for 27 parameter sets (side 8 to 12, inhibition 0.5 to 0.7, width 0.8 to 1.2), the total n·net for n = 2..40 rises to one interior peak and never rises after it; the peak sits at the floor or ceiling of the continuous maximiser found by golden-section search over real n; and the total is gone exactly from the first n whose spacing is at most w·√(2 ln(2·inh)) (never, for inhibition 0.5); the film\'s curve peaks at 6 lines. Negative control: bipoles summing without competition (total = n) have no interior peak, which the check catches.',
+    () => {
+      const r = every(grid([8, 10, 12], [0.5, 0.6, 0.7], [0.8, 1, 1.2]), ([side, inh, width]) => invertedCheck(K.invertedU.curve(2, 40, { side, inh, width }).map((x) => x.total), side, inh, width));
+      const ns = goldenPeak(10, 0.6, 1);
+      if (r.ok && !(IU_PEAK.n === 6 && (IU_PEAK.n === Math.floor(ns) || IU_PEAK.n === Math.ceil(ns)))) return { ok: false, cases: r.cases, fault: 'the film\'s peak' };
+      return control(r, () => invertedCheck(Array.from({ length: 39 }, (_, i) => i + 2), 10, 0.6, 1) !== true, 'a sum without competition passed as an Inverted U');
+    }),
+  'c07d2.flame': P('Each flame burns lower as candles crowd: for 18 parameter sets and every n from 2 to 39 (684 cases), a line\'s net signal never rises when one more candle is added, falls strictly while it is still lit, and is out exactly from the first n whose spacing side/n is at most w·√(2 ln(2·inh)) (never, for inhibition 0.5). Negative control: an inhibition that weakens as neighbours close in makes a flame grow, which the check catches.',
+    () => {
+      const check = (net, side, inh, width, n) => {
+        const a = net(n); const b = net(n + 1);
+        if (b > a + 1e-12) return 'a flame grew when crowded';
+        if (a > 0 && !(b < a)) return 'a lit flame did not fall';
+        if ((a === 0) !== (n >= onset(side, inh, width))) return `flame at n ${n}: ${a}, onset ${onset(side, inh, width)}`;
+        return true;
+      };
+      const r = every(grid([8, 10], [0.5, 0.6, 0.7], [0.8, 1, 1.2], Array.from({ length: 38 }, (_, i) => i + 2)), ([side, inh, width, n]) => check((m) => K.invertedU(m, { side, inh, width }).perLine, side, inh, width, n));
+      const wrong = (m) => Math.max(0, 1 - 1.2 * Math.exp(-((m / 10) ** 2) / 2));
+      return control(r, () => check(wrong, 10, 0.6, 1, 5) !== true, 'a flame that grows with crowding');
+    }),
 });
+
 
 // =============================================== near / far: the trough ====================================================
 const TR_Y = -1.2; const HY = 1.5; const XS = 1.1; // x of the model to world: x * XS

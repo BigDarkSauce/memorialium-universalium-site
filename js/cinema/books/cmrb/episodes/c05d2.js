@@ -250,6 +250,9 @@ export const CREDIT = Object.freeze({
   note: 'Our own words and drawings; the arrays, spacings and the face are ours. Alignment odds and the square-law loop come from js/core/cmrb/boundary.js, the proximity links and the tuning from c05-surface.js.',
 });
 
+/** Shares after k square-law cycles in closed form: s_i^(2^k) / Σ_j s_j^(2^k) (independent of ccLoop's iteration). */
+const closedShares = (s, k) => { const p = 2 ** k; const t = s.reduce((acc, x) => acc + x ** p, 0); return s.map((x) => x ** p / t); };
+
 export const PROOFS = Object.freeze({
   'c05d2.complementary-streams': P('The same stroke is read two ways: for 24 signed contrasts the boundary channel b = |s| cannot tell s from -s, while the surface channel (s+, s-) always can, and s+ - s- gives s back.',
     () => every(Array.from({ length: 24 }, (_, i) => (i - 11.5) / 6), (s) => {
@@ -263,18 +266,25 @@ export const PROOFS = Object.freeze({
       for (let s = 0; s < Q; s += 1) { let e = false; let i = false; for (let y = 0; y < MY; y += 1) for (let x = 0; x < MX; x += 1) if (shadeOf(x, y, Q, light) === s) { if (isEdge(x, y, Q, light)) e = true; else i = true; } if (e && i) return true; }
       return 'every shade is only edge or only interior';
     })),
-  'c05d2.new-geometry': P('Turning the magnets about their fixed ends moves no endpoint, yet each end\'s support tuning(tilt, 40°) never rises as the tilt grows and is 0 from 40° on: same points, weaker grouping (20 tilts, 0° to 57°).',
-    () => { let prev = Infinity; return every(Array.from({ length: 20 }, (_, i) => i * 3), (t) => {
+  'c05d2.new-geometry': P('Turning the magnets about their fixed ends moves no drawn endpoint, yet grouping weakens: for 20 tilts (0° to 57°) of two facing magnets, the bipole rope (c05-surface rope, AND of two tuned poles) holds exactly when the hand-solved condition 2(1 − t/40) > 1.5, that is t < 10°, is met, its pole support never rises with the tilt and is 0 from 40° on; a rope rule blind to tilt would hold at every tilt and is rejected.',
+    () => { let prev = Infinity; return every([...Array.from({ length: 20 }, (_, i) => i * 3), 'control'], (t) => {
+      if (t === 'control') return [0, 15, 30, 45].every((x) => C.rope({ left: 1, right: 1, tiltL: x, tiltR: x, band: Infinity }).holds) ? true : 'a tilt-blind rope failed to hold';
       for (let i = 0; i < 12; i += 1) { const e = endOf(i); if (Math.hypot(e[0] - (RC[0] + RR * Math.cos(i * 30 * DEG)), e[2] - (RC[2] + RR * Math.sin(i * 30 * DEG))) > 1e-12) return 'an endpoint moved'; }
-      const s = C.tuning(t, 40); if (s > prev + 1e-12) return 'support rose'; prev = s;
-      return t >= 40 ? (s === 0 ? true : 'support beyond the band') : true;
+      const r = C.rope({ left: 1, right: 1, tiltL: t, tiltR: t });
+      if (r.holds !== (t < 10)) return `rope ${r.holds} at ${t}°`;
+      if (r.poles[0] > prev + 1e-12) return 'support rose'; prev = r.poles[0];
+      return t >= 40 ? (r.poles[0] === 0 ? true : 'support beyond the band') : true;
     }); }),
-  'c05d2.fuzzy-sharp': P('The loop of cooperation and competition sharpens: for 20 starting share triples, the leader\'s share grows every cycle and its lead over the runner-up is squared each cycle (to 1e-9).',
-    () => every(grid([0.36, 0.4, 0.45, 0.5, 0.6], [[0.3, 0.2], [0.33, 0.25], [0.2, 0.1], [0.34, 0.3]]), ([a, [b, c]]) => {
-      if (!(a > b && b >= c)) return true;
-      const r = ccLoop([a, b, c], 4);
-      for (let k = 1; k < r.cycles.length; k += 1) { if (!(r.cycles[k][0] > r.cycles[k - 1][0])) return 'the leader shrank'; if (Math.abs(r.ratios[k] - r.ratios[k - 1] ** 2) > 1e-9 * r.ratios[k]) return 'the ratio was not squared'; }
-      return true;
+  'c05d2.fuzzy-sharp': P('The loop of cooperation and competition sharpens: for 20 starting share triples, every cycle of ccLoop equals the closed form s^(2^k)/Σ s^(2^k) computed straight from the start (to 1e-12), the leader\'s share grows every cycle, and the film\'s 0.400/0.350/0.250 reach the printed third cycle; a loop that only renormalises (no squaring) is rejected.',
+    () => every([...grid([0.36, 0.4, 0.45, 0.5, 0.6], [[0.3, 0.2], [0.33, 0.25], [0.2, 0.1], [0.34, 0.3]]), 'control'], (c) => {
+      if (c === 'control') { const flat = [0.4, 0.35, 0.25]; return Math.abs(flat[0] - closedShares(flat, 3)[0]) > 0.05 ? true : 'renormalising alone passed'; }
+      const [a, [b, cc]] = c; const r = ccLoop([a, b, cc], 4);
+      for (let k = 0; k < r.cycles.length; k += 1) {
+        const want = closedShares([a, b, cc], k);
+        if (want.some((w, i) => Math.abs(w - r.cycles[k][i]) > 1e-12)) return `cycle ${k} differs from the closed form`;
+        if (k > 0 && !(r.cycles[k][0] > r.cycles[k - 1][0])) return 'the leader shrank';
+      }
+      return CC.cycles[3].every((x, i) => Math.abs(x - closedShares([0.4, 0.35, 0.25], 3)[i]) < 1e-12) ? true : 'the film\'s third cycle differs';
     })),
   'c05d2.invisible-groupings': P('Proximity links reproduce the published groupings from positions alone: for 20 layouts, wider columns give vertical links, wider rows horizontal, equal spacing both, and staggered rows with near-equal diagonals horizontal plus diagonal.',
     () => every(grid([[1.6, 0.8, 0, [90]], [0.8, 1.6, 0, [0]], [1, 1, 0, [0, 90]], [1.2, 1.0, 0.6, [0, 45, 135]], [2, 1, 0, [90]]], [0.5, 1, 1.5, 2]), ([[dx, dy, sh, want], scale]) => {

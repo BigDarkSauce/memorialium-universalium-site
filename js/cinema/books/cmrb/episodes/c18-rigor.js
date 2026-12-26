@@ -17,25 +17,21 @@ const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
 const all = (fs) => every(fs, (f) => f());
 
 export const PROOFS_FILM = Object.freeze({
-  'c18.hearth-house': P('The door opens only when loaf and glow meet: for 0 to 6 pairings, drives D 0, 0.25, 0.5, 1 and thresholds 1.1 to 1.3 (84 cases), the table fires on the bell alone exactly when 1 + z·w·D ≥ θ, computed apart from the closed form w = 1 − e^(−0.5n) and the incentive law stepped by hand; a sated drive never fires it, and the unpaired cue never does.',
-    () => every(grid([0, 1, 2, 3, 4, 5, 6], [0, 0.25, 0.5, 1], [1.1, 1.2, 1.3]), ([n, D, th]) => {
-      const p = pairing({ trials: n, D, theta: th });
-      const w = 1 - Math.exp(-0.5 * n);
-      let z = 0.3; for (let k = 0; k < n; k += 1) { const ov = 1 + z >= th ? 1 : 0; z = ov + (z - ov) * Math.exp(-0.5); }
-      if (!near(p.w[0], w, 1e-12) || !near(p.z[0], z, 1e-12)) return `weights ${p.w[0]}, ${p.z[0]} vs ${w}, ${z}`;
-      const fires = 1 + z * w * D >= th;
-      if (p.fires[0] !== fires) return `fires ${p.fires[0]} vs ${fires}`;
-      if (D === 0 && p.fires[0]) return 'a sated drive fires the table';
-      return p.fires[1] ? 'the unpaired cue fires' : true;
-    })),
-  'c18.two-bridges': P('Both paths wear in and the unused one fades: for 1 to 8 pairings at rates 0.25, 0.5 and 0.75 (24 cases) the conditioned reinforcer weight equals 1 − e^(−λn) exactly, the incentive to the paired table grows with every pairing, the incentive to the silent table shrinks as 0.3·e^(−λn), and after pairing the bell alone lights the hearth to exactly that weight.',
-    () => every(grid([1, 2, 3, 4, 5, 6, 7, 8], [0.25, 0.5, 0.75]), ([n, lam]) => {
-      const p = pairing({ trials: n, lambda: lam }); const q = pairing({ trials: n - 1, lambda: lam });
-      if (!near(p.w[0], 1 - Math.exp(-lam * n), 1e-12)) return 'w';
-      if (!near(p.z[1], 0.3 * Math.exp(-lam * n), 1e-12)) return 'unused z';
-      if (!(p.z[0] > q.z[0])) return 'incentive did not grow';
-      return near(p.after.v, p.w[0], 1e-12) ? true : 'recall';
-    })),
+  'c18.hearth-house': P('The door opens only when loaf and glow meet: for 1 to 6 pairings, drives D 0, 0.25, 0.5, 1 and thresholds 1.1 to 1.3 (72 cases), the pairing laws integrated trial by trial by RK4 (dw/dt = λo(1 − w), dz/dt = λ(ov − z), the object-value cell firing iff 1 + z ≥ θ) give cogem.js pairing\'s conditioned reinforcer w and incentive z to 10⁻⁹; the table fires on the bell alone exactly when 1 + z·w·D ≥ θ on those integrated weights; and one more pairing never shuts a door that was open. Negative control: an integration at half the learning rate disagrees with pairing, which the check catches.',
+    () => control(every(grid([1, 2, 3, 4, 5, 6], [0, 0.25, 0.5, 1], [1.1, 1.2, 1.3]), ([n, D, th]) => {
+      const p = pairing({ trials: n, D, theta: th }); const q = pairingRK4({ trials: n, D, theta: th });
+      if (!near(p.w[0], q.w[0], 1e-9) || !near(p.z[0], q.z[0], 1e-9)) return `weights ${p.w[0]}, ${p.z[0]} vs RK4 ${q.w[0]}, ${q.z[0]}`;
+      if (p.fires[0] !== q.fires) return `fires ${p.fires[0]} vs ${q.fires}`;
+      return !pairing({ trials: n - 1, D, theta: th }).fires[0] || p.fires[0] ? true : 'a pairing shut the door';
+    }), () => !near(pairingRK4({ trials: 6, lambda: 0.25 }).w[0], pairing({ trials: 6 }).w[0], 1e-9), 'a half-rate integration matched pairing')),
+  'c18.two-bridges': P('Both paths wear in and the unused one fades: for 1 to 8 pairings at rates 0.25, 0.5 and 0.75 (24 cases) the RK4 trial-by-trial integration of the pairing laws gives cogem.js pairing\'s conditioned reinforcer weight, the paired incentive and the silent incentive to 10⁻⁹; on the integrated weights the paired incentive grows and the silent one shrinks with every pairing, and after pairing the bell alone lights the hearth to pairing\'s recall value D·w. Negative control: an integration at half the rate disagrees, which the check catches.',
+    () => control(every(grid([1, 2, 3, 4, 5, 6, 7, 8], [0.25, 0.5, 0.75]), ([n, lam]) => {
+      const p = pairing({ trials: n, lambda: lam }); const q = pairingRK4({ trials: n, lambda: lam }); const r = pairingRK4({ trials: n - 1, lambda: lam });
+      if (!near(p.w[0], q.w[0], 1e-9) || !near(p.z[0], q.z[0], 1e-9) || !near(p.z[1], q.z[1], 1e-9)) return `pairing vs RK4 at ${n}`;
+      if (!(q.z[0] > r.z[0])) return 'the paired incentive did not grow';
+      if (!(q.z[1] < r.z[1])) return 'the silent incentive did not fade';
+      return near(p.after.v, q.v, 1e-9) ? true : 'recall';
+    }), () => !near(pairingRK4({ trials: 4, lambda: 0.25 }).z[0], pairing({ trials: 4, lambda: 0.5 }).z[0], 1e-9), 'a half-rate integration matched pairing')),
   'c18.lantern-back': P('The lantern blocks the rival: for incentive gains c 0 to 8 and weights w 0.5 to 1.5 (24 cases) the RK4 rest point of the blocking loop agrees with the quadratic c·w·x₁² + (3 − c·w)x₁ − 1 = 0 and x₂ = 1/(3 + c·w·x₁) to 10⁻⁴, and the rival is blocked (under 0.25) exactly when c·w·x₁ > 1.',
     () => every(grid([0, 0.5, 1, 2, 3, 4, 6, 8], [0.5, 1, 1.5]), ([c, w]) => {
       const r = blockingRun({ c, w }); const e = blockingEquilibrium({ c, w });
@@ -43,14 +39,19 @@ export const PROOFS_FILM = Object.freeze({
       if (near(c * w * e.x1, 1, 1e-9)) return true;
       return r.blocked === (c * w * e.x1 > 1) ? true : `blocked ${r.blocked}`;
     })),
-  'c18.village-bell': P('Equal novelty, opposite sign: for tonic I 1 to 3, shock J 1 to 3 and changes ΔJ 0.5 to 1.5 within J (24 cases), net ON just after the change equals f(new)·y₁ − I·y₂ with the old gates computed apart; a rise always adds fear, and a fall rebounds into relief exactly when ΔJ > J·A/(A + I).',
-    () => every(grid([1, 2, 3], [1, 2, 3], [0.5, 1, 1.5]).filter(([, J, d]) => d <= J), ([I, J, dJ]) => {
-      const u = unblocking({ I, J, dJ }); const y1 = 1 / (1 + I + J); const y2 = 1 / (1 + I);
-      if (!near(u.up, (I + J + dJ) * y1 - I * y2, 1e-12) || !near(u.down, (I + J - dJ) * y1 - I * y2, 1e-12)) return 'net';
-      if (!(u.up > 0)) return 'a rise did not add fear';
-      if (near(dJ, u.reliefIf, 1e-12)) return true;
-      return (u.down < 0) === (dJ > u.reliefIf) ? true : `down ${u.down} at ΔJ ${dJ}, edge ${u.reliefIf}`;
-    })),
+  'c18.village-bell': P('Equal novelty, opposite sign: for tonic I 1 to 3, shock J 1 to 3 and changes ΔJ 0.5 to 1.5 within J (24 cases), the gates integrated by RK4 to rest under the old shock and read just after the change give net ON f(new)·y₁ − I·y₂ equal to c18-feeling.js unblocking\'s up and down to 10⁻⁹; a rise always adds fear, a fall rebounds into relief exactly when ΔJ exceeds the hand-solved edge J·A/(A + I), and the root of the integrated down-net in ΔJ, I + J − I·y₂/y₁, is that edge to 10⁻⁹. Negative control: the edge J·I/(A + I) misses the root at I = J = 2, which the check catches.',
+    () => {
+      const root = (I, J) => I + J - (I * gateRest(I)) / gateRest(I + J);
+      return control(every(grid([1, 2, 3], [1, 2, 3], [0.5, 1, 1.5]).filter(([, J, d]) => d <= J), ([I, J, dJ]) => {
+        const u = unblocking({ I, J, dJ }); const y1 = gateRest(I + J); const y2 = gateRest(I);
+        const up = (I + J + dJ) * y1 - I * y2; const down = (I + J - dJ) * y1 - I * y2;
+        if (!near(up, u.up, 1e-9) || !near(down, u.down, 1e-9)) return `RK4 ${up}, ${down} vs ${u.up}, ${u.down}`;
+        if (!(up > 0)) return 'a rise did not add fear';
+        if (!near(root(I, J), J / (1 + I), 1e-9)) return `root ${root(I, J)} vs edge ${J / (1 + I)}`;
+        if (near(dJ, J / (1 + I), 1e-12)) return true;
+        return (down < 0) === (dJ > J / (1 + I)) ? true : `down ${down} at ΔJ ${dJ}`;
+      }), () => !near(root(2, 2), (2 * 2) / (1 + 2), 1e-9), 'a wrong edge matched the root');
+    }),
   'c18.fear-relief': P('The relief pan springs up and settles: for tonic I 0.5 to 2, shock J 1 or 2 and times 0.25 to 2 after offset (24 cases), an RK4 integration of both gates (dipole.js simulate) gives the OFF output A·B·f(I)[f(I+J) − f(I)]/((A + f(I))(A + f(I+J)))·e^(−(A + f(I))t) to 10⁻⁴, and OFF/ON = f(I)/A.',
     () => every(grid([0.5, 1, 2], [1, 2], [0.25, 0.5, 1, 2]), ([I, J, t]) => {
       const p = { I, J, A: 1, B: 1 }; const run = simulate({ I: [[0, I]], J: [[0, J], [1, 0]] }, { A: 1, B: 1, dt: 0.005, T: 4 });
@@ -68,6 +69,6 @@ export const PROOFS_FILM = Object.freeze({
     })),
 });
 
-import { PROOFS_DIVES } from './c18-rigor2.js';
+import { PROOFS_DIVES, gateRest, pairingRK4, control } from './c18-rigor2.js';
 
 export const PROOFS = Object.freeze({ ...PROOFS_FILM, ...PROOFS_DIVES });

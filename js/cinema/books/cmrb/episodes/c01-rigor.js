@@ -6,14 +6,14 @@
 import { P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { equilibrium, singleCell } from '../../../../core/cmrb/shunting.js';
-import { steady as dipoleSteady, offsetRebound, invertedU } from '../../../../core/cmrb/dipole.js';
-import { gsd, forgetting } from '../../../../core/cmrb/learn.js';
-import { matchCell } from '../../../../core/cmrb/art.js';
+import { steady as dipoleSteady, invertedU, simulate } from '../../../../core/cmrb/dipole.js';
+import { gsd, forgetting, rk4 } from '../../../../core/cmrb/learn.js';
+import { matchCell, art1 } from '../../../../core/cmrb/art.js';
 import { bipoleAnd, bipole } from '../../../../core/cmrb/boundary.js';
-import { row } from '../../../../core/cmrb/c08-matching.js';
+import { row, ROW, placed } from '../../../../core/cmrb/c08-matching.js';
 import { difference } from '../../../../core/cmrb/motor.js';
 import { recurrent, power } from '../../../../core/cmrb/signal.js';
-import { switches, lightRead, beadThread, edgeReadings, recoverEdge, clayRun, junction, leak } from '../../../../core/cmrb/c01-overture.js';
+import { switches, lightRead, beadThread, edgeReadings, recoverEdge, clayRun, junction, leak, LETTER_INPUTS } from '../../../../core/cmrb/c01-overture.js';
 import { glowOf } from './c01-sets.js';
 
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
@@ -21,6 +21,45 @@ const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
 const P0 = { A: 0.5, B: 1, C: 1 };
 const bits = (k, n) => Array.from({ length: n }, (_, i) => (k >> i) & 1);
 const ORDERS = ['ABCDEFGH', 'HGFEDCBA', 'BADCFEHG', 'CDEFGHAB'];
+const size = (v) => v.reduce((a, b) => a + b, 0);
+
+/** One shunting cell dx/dt = −A x + (B − x)E − (C + x)N integrated by RK4 from x0: an independent route to its resting value. */
+const cellRK4 = ({ A, B, C, E, N }, x0 = 0, T = 40, dt = 0.01) => rk4((t, [x]) => [-A * x + (B - x) * E - (C + x) * N], [x0], 0, T, dt)[0];
+/** The feedforward shunting rows dx_i/dt = −A x_i + (B − x_i) I_i − x_i Σ_{k≠i} I_k, integrated by RK4 from rest to their rest. */
+const rowsRK4 = (I, { A, B }) => {
+  const tot = I.reduce((a, b) => a + b, 0); const dt = 0.5 / (A + tot);
+  return rk4((t, x) => x.map((v, i) => -A * v + (B - v) * I[i] - v * (tot - I[i])), I.map(() => 0), 0, 200 * dt, dt);
+};
+/**
+ * The dipole run by RK4 (dipole.simulate): J switched on at t = 1 after rest at tonic I, held until `off`, then removed.
+ * Returns the net output just before and just after offset, and `tau` after it.
+ */
+const dipoleRun = (I, J, off, tau, A = 1, B = 1) => {
+  const dt = 0.002; const run = simulate({ I: [[0, I]], J: [[0, 0], [1, J], [off, 0]] }, { A, B, dt, T: off + tau + 0.01 });
+  const k = Math.round(off / dt);
+  const m = Math.round(tau / dt);
+  return { before: run.net[k - 1], after: run.net[k], later: run.net[k + m], tau: m * dt, offBefore: run.off[k - 1] };
+};
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** Re-presents each letter to the prototypes ART 1 ended with: does it resonate, unchanged, with the category it last chose? */
+function recall(order, rho, rule) {
+  const by = new Map(LETTER_INPUTS.map((x) => [x.id, x])); const one = [...order].map((id) => by.get(id));
+  const { categories, trace } = art1([...one, ...one, ...one, ...one], { rho, rule });
+  const W = categories.map((c) => c.w); const home = new Map(trace.map((s) => [s.id, s.chosen]));
+  let kept = 0;
+  for (const { id, v } of one) {
+    const j = home.get(id); const w = W[j]; const and = (u) => u.map((x, k) => x & v[k]);
+    const ranked = W.map((u, i) => [size(and(u)) / (0.5 + size(u)), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+    const first = ranked.find(([, i]) => size(and(W[i])) / size(v) >= rho - 1e-12);
+    if (w.every((x, k) => !x || v[k]) && first && first[1] === j) kept += 1;
+  }
+  return kept;
+}
 
 export const PROOFS = Object.freeze({
   // ------------------------------------------------------------- film c01 -------------------------------------------------
@@ -52,47 +91,64 @@ export const PROOFS = Object.freeze({
       if (!r.gained || r.firstKept) return `${o} ρ ${rho}: replacing did not overwrite`;
       return true;
     })),
-  'c01.lanterns': P('A lantern lights exactly where both flames meet: over every beam position (4), with expectation on or off and input on or off, at all eight cells (128 cases), the cell\'s x equals (B E − C N)/(A + E + N) computed afresh, the lantern is lit iff the cell has both input and expectation, and a prime alone never fires.',
-    () => every(grid([0, 1, 2, 3], [0, 1], [0, 1], [0, 1, 2, 3, 4, 5, 6, 7]), ([shift, ex, inp, i]) => {
+  'c01.lanterns': P('A lantern lights exactly where both flames meet: over every beam position (4), expectation on or off and input on or off, at all eight cells (128 cases), the cell\'s rest found by integrating dx/dt = −A x + (B − x)E − (C + x)N with RK4 from rest (inputs read from the row and prototype, not from the drawn cell) agrees with the drawn value; while the expectation is on, the cell is active only where input and expectation meet (with it off, input alone suffices); the lantern is lit exactly where the cell is active under its expectation, and a prime alone settles at zero. Negative control: with the off-surround halved a prime alone fires, which the check catches.',
+    () => control(every(grid([0, 1, 2, 3], [0, 1], [0, 1], [0, 1, 2, 3, 4, 5, 6, 7]), ([shift, ex, inp, i]) => {
       const c = row({ shift, expect: !!ex, input: !!inp }).cells[i];
-      const x = (P0.B * c.E - P0.C * c.N) / (P0.A + c.E + c.N);
-      if (!near(c.x, x)) return `x ${c.x} vs ${x}`;
-      if ((glowOf(c) === 'lit') !== (c.b === 1 && c.t === 1)) return `shift ${shift} cell ${i}: lit ${glowOf(c)} with b ${c.b} t ${c.t}`;
-      if (c.kind === 'prime' && c.fires) return 'a prime fired';
+      const b = inp ? ROW.I[i] : 0; const t = ex ? placed(ROW.V, shift, 8)[i] : 0;
+      const x = cellRK4({ ...P0, E: b + t, N: ex ? 1 : 0 }); const active = x > 1e-6;
+      if (!near(c.x, x, 1e-6)) return `drawn x ${c.x}, integrated ${x}`;
+      if (active !== (b === 1 && (t === 1 || !ex))) return `shift ${shift} cell ${i}: active ${active} with b ${b} t ${t}`;
+      if ((glowOf(c) === 'lit') !== (active && t === 1)) return `lantern ${glowOf(c)}, cell active ${active}, t ${t}`;
+      if (t === 1 && b === 0 && Math.abs(x) > 1e-6) return `a prime alone settled at ${x}`;
       return true;
-    }), { cases: 128, domain: 'beam positions 0-3 × expectation on/off × input on/off × eight cells' }),
-  'c01.surveyors': P('Neither surveyor alone, both together: for twelve signed contrasts and two thresholds (24 edges), the boundary reading is the same for an edge and its reverse, its two polarity cells are never both on, and the edge is rebuilt exactly from the boundary\'s strength and the surface\'s lighter side, while the boundary with the wrong side gives the reverse edge.',
-    () => every(grid([0.15, 0.3, 0.45, 0.6, 0.75, 0.9, -0.15, -0.3, -0.45, -0.6, -0.75, -0.9], [0.05, 0.1]), ([s, G]) => {
-      const a = edgeReadings(s, G); const b = edgeReadings(-s, G);
-      if (!near(a.boundary, b.boundary)) return `boundary ${a.boundary} vs ${b.boundary}`;
-      if (a.on > 0 && a.off > 0) return 'both polarities on';
-      if (!near(recoverEdge(a.boundary, a.lighter, G), s)) return `rebuilt ${recoverEdge(a.boundary, a.lighter, G)} not ${s}`;
-      if (!near(recoverEdge(a.boundary, -a.lighter, G), -s)) return 'the wrong side did not reverse';
-      return true;
-    })),
-  'c01.bells': P('Match by excitation can resonate, match by subtraction cannot: for six decay rates and four target vectors (24 cases), a matched feature cell under the counting rule stays active (x > 0) and a mismatched one is silenced (x ≤ 0), while the motor map\'s difference vector T − P is exactly zero at the match and nonzero off it.',
+    }), () => { const c = row({ shift: 0, expect: true, input: false, s: 0.5 }).cells[0]; return c.kind === 'prime' && cellRK4({ ...P0, E: 1, N: 0.5 }) > 1e-3 && c.fires; },
+    'a prime under a halved off-surround stayed dark'), { cases: 129, domain: 'beam positions 0-3 × expectation on/off × input on/off × eight cells (128), plus one negative control' }),
+  'c01.surveyors': P('Neither surveyor alone, both together: for twelve signed contrasts and two thresholds (24 edges), the boundary reading equals |s| − Γ computed independently and is identical for an edge and its reverse (the boundary alone cannot tell them apart), its two polarity cells are never both on, no other edge of the set gives the same pair of readings (boundary, lighter side), and the edge is rebuilt exactly from that pair. Negative control: a boundary cell that saturates at 0.3 makes two edges share both readings, which the uniqueness check catches.',
+    () => {
+      const S = [0.15, 0.3, 0.45, 0.6, 0.75, 0.9, -0.15, -0.3, -0.45, -0.6, -0.75, -0.9];
+      const collides = (read, G) => S.some((s) => S.some((u) => u !== s && near(read(s, G).boundary, read(u, G).boundary, 1e-12) && read(s, G).lighter === read(u, G).lighter));
+      return control(every(grid(S, [0.05, 0.1]), ([s, G]) => {
+        const a = edgeReadings(s, G); const b = edgeReadings(-s, G);
+        if (!near(a.boundary, Math.max(Math.abs(s) - G, 0), 1e-12)) return `boundary ${a.boundary}, not |s| − Γ`;
+        if (!near(a.boundary, b.boundary, 1e-12)) return `boundary ${a.boundary} vs ${b.boundary}: it knows the side`;
+        if (a.on > 0 && a.off > 0) return 'both polarities on';
+        const twin = S.find((u) => u !== s && near(edgeReadings(u, G).boundary, a.boundary, 1e-12) && edgeReadings(u, G).lighter === a.lighter);
+        if (twin !== undefined) return `edge ${twin} gives the same readings as ${s}`;
+        return near(recoverEdge(a.boundary, a.lighter, G), s, 1e-12) || `rebuilt ${recoverEdge(a.boundary, a.lighter, G)} not ${s}`;
+      }), () => collides((s, G) => ({ boundary: Math.min(Math.max(Math.abs(s) - G, 0), 0.3), lighter: Math.sign(s) }), 0.05), 'a saturating boundary kept every edge distinct');
+    }),
+  'c01.bells': P('Match by excitation can resonate, match by subtraction cannot: for six decay rates and four target vectors (24 cases), the counting-rule cell integrated by RK4 settles at the closed form, active (x > 0) for a match and at zero for a mismatch; a present position driven by the motor map\'s difference vector (dP/dt = A·(T − P)) follows the exact T(1 − e^{−At}) and, at the match, the difference it was driven by has fallen to zero, so nothing is left to resonate.',
     () => {
       const Ts = [[0.4, 0.7], [1, 0], [0.2, 0.2], [0.9, 0.3]];
       return every(grid([0.1, 0.25, 0.5, 1, 2, 4], [0, 1, 2, 3]), ([A, k]) => {
-        const T = Ts[k]; const m = matchCell({ A, B: 1, C: 1, E: 2, N: 1 }); const mm = matchCell({ A, B: 1, C: 1, E: 1, N: 1 });
-        if (!(m > 0) || mm > 0) return `A ${A}: match ${m}, mismatch ${mm}`;
-        if (!difference(T, T).every((v) => v === 0)) return 'T − P not zero at the match';
-        if (difference(T, T.map((v) => v + 0.1)).every((v) => v === 0)) return 'T − P zero off the match';
-        return true;
+        const T = Ts[k]; const p = { A, B: 1, C: 1 }; const T0 = 40 / (A + 1); const dt = T0 / 4000;
+        const m = cellRK4({ ...p, E: 2, N: 1 }, 0, T0, dt); const mm = cellRK4({ ...p, E: 1, N: 1 }, 0.3, T0, dt);
+        if (!near(m, matchCell({ ...p, E: 2, N: 1 }), 1e-6) || !(m > 0)) return `match ${m}`;
+        if (Math.abs(mm) > 1e-6 || !near(mm, matchCell({ ...p, E: 1, N: 1 }), 1e-6)) return `mismatch ${mm}`;
+        const drive = (t, P) => difference(T, P).map((v) => A * v);
+        const mid = rk4(drive, [0, 0], 0, 1 / A, 0.01 / A); const end = rk4(drive, [0, 0], 0, 30 / A, 0.01 / A);
+        if (!mid.every((v, i) => near(v, T[i] * (1 - Math.exp(-1)), 1e-8))) return `position ${mid} off the exact course`;
+        return difference(T, end).every((v) => Math.abs(v) < 1e-9) || `difference ${difference(T, end)} not silent at the match`;
       });
     }),
-  'c01.laws': P('Three laws as the motifs show them: for six input patterns at four scales (24 cases), STM keeps the ratios with a total below B and growing with the input; for the same 24 tonic and phasic pairs the MTM dipole\'s rebound equals its ON output times f(I)/A and decays at A + f(I); and an LTM trace moves toward its target only while its gate is open.',
+  'c01.laws': P('Three laws as the motifs show them: for six input patterns at four scales (24 cases), STM rows integrated by RK4 settle at B·I_i/(A + I), keep the input ratios, and hold a total below B that grows with the input; the MTM dipole run by RK4 (J on, then off) shows ON = A²B·J/((A + I)(A + I + J)) before offset, a rebound AB·I·J/((A + I)(A + I + J)) just after, decayed by e^{−(A + I)t} about 1/(A + I) later; and an LTM trace integrated by RK4 moves toward its target as gsd says while its gate is open and holds while it is shut.',
     () => {
       const pats = [[2, 4, 8], [1, 1, 2], [3, 5, 7], [0.5, 1, 4], [6, 6, 6], [1, 2, 9]];
       return every(grid([0, 1, 2, 3, 4, 5], [0.5, 1, 10, 100]), ([i, s]) => {
-        const I = pats[i].map((v) => v * s); const e = equilibrium(I, { A: 1, B: 1 }); const e0 = equilibrium(pats[i], { A: 1, B: 1 });
-        if (!I.every((v, k) => near(e.x[k] / e.x[2], v / I[2]))) return 'STM ratios';
-        if (!(e.total < 1) || (s > 1 && !(e.total > e0.total))) return `STM total ${e.total}`;
-        const Iton = 0.25 + 0.25 * i; const J = s / 10; const d = dipoleSteady({ I: Iton, J, A: 1, B: 1 });
-        if (!near(d.rebound, (d.on * Iton) / 1)) return `rebound ${d.rebound} vs ${d.on * Iton}`;
-        if (!near(offsetRebound(1, { I: Iton, J, A: 1, B: 1 }), d.rebound * Math.exp(-(1 + Iton)))) return 'rebound decay';
-        if (gsd(0.2, 1, 1, 0, s) !== 0.2 || !(gsd(0.2, 1, 1, 1, s) > 0.2)) return 'LTM gate';
-        return true;
+        const I = pats[i].map((v) => v * s); const x = rowsRK4(I, { A: 1, B: 1 }); const x0 = rowsRK4(pats[i], { A: 1, B: 1 });
+        const tot = size(I); const X = size(x);
+        if (!x.every((v, k) => near(v, I[k] / (1 + tot), 1e-9))) return 'STM rest is not B·I_i/(A + I)';
+        if (!I.every((v, k) => near(x[k] / x[2], v / I[2], 1e-9))) return 'STM ratios';
+        if (!(X < 1) || (s > 1 && !(X > size(x0)))) return `STM total ${X}`;
+        const Iton = 0.25 + 0.25 * i; const J = s / 10; const tau = 1 / (1 + Iton); const r = dipoleRun(Iton, J, 30, tau);
+        const den = (1 + Iton) * (1 + Iton + J);
+        if (!near(r.before, J / den, 1e-6)) return `ON ${r.before} vs ${J / den}`;
+        if (!near(-r.after, (Iton * J) / den, 1e-6)) return `rebound ${-r.after} vs ${(Iton * J) / den}`;
+        if (!near(-r.later, ((Iton * J) / den) * Math.exp(-(1 + Iton) * r.tau), 1e-6)) return 'rebound decay';
+        const zOpen = rk4((t, [z]) => [1 * (1 - z)], [0.2], 0, s / 20, s / 20000)[0];
+        const zShut = rk4((t, [z]) => [0 * (1 - z)], [zOpen], 0, 5, 0.01)[0];
+        if (!near(zOpen, gsd(0.2, 1, 1, 1, s / 20), 1e-9) || !(zOpen > 0.2)) return `LTM open ${zOpen}`;
+        return zShut === zOpen || 'LTM moved with its gate shut';
       });
     }),
 
@@ -119,44 +175,51 @@ export const PROOFS = Object.freeze({
         return true;
       });
     }),
-  'c01d1.mosaic': P('The sculpture slumps, the mosaic grows: in our two-task run back propagation\'s accuracy on task A falls below half after task B while the ART-like categoriser keeps 100 % on both; and on 20 letter runs ART 1 under the matching rule never overwrites a prototype with new features.',
+  'c01d1.mosaic': P('The sculpture slumps, the mosaic grows: in our two-task run back propagation\'s accuracy on task A falls below half after task B while the ART-like categoriser keeps 100 % on both; and on 20 letter runs (four orders × five vigilances, four epochs) every letter re-presented to the prototypes ART 1 ended with resonates, unchanged, with the category it last chose under the matching rule, while with prototypes replaced by the input (no matching) at most one of the eight letters still does.',
     () => {
       const f = forgetting();
       if (!(f.backprop.afterA.A === 100 && f.backprop.afterB.A < 50)) return { ok: false, cases: 1, fault: `back propagation ${f.backprop.afterB.A}` };
       if (!(f.art.afterB.A === 100 && f.art.afterB.B === 100)) return { ok: false, cases: 1, fault: 'ART forgot' };
-      const r = every(grid(ORDERS, [0.5, 0.6, 0.7, 0.8, 0.9]), ([o, rho]) => !clayRun(o, rho, 'match').gained || `${o} ${rho}`);
+      const r = every(grid(ORDERS, [0.5, 0.6, 0.7, 0.8, 0.9]), ([o, rho]) => {
+        const m = recall(o, rho, 'match'); const x = recall(o, rho, 'replace');
+        if (m !== 8) return `${o} ρ ${rho}: only ${m} letters recalled under the matching rule`;
+        return x <= 1 || `${o} ρ ${rho}: replacing kept ${x} letters`;
+      });
       return r.ok ? { ok: true, cases: r.cases + 1 } : r;
     }),
-  'c01d1.river': P('The surface hides its currents until a stone falls: for 24 tonic and phasic pairs, at steady state with the input on the dipole shows ON only (its OFF output is beaten), and when the input stops the hidden OFF channel appears as a rebound f(I)(y2 − y1) that then decays at A + f(I).',
+  'c01d1.river': P('The surface hides its currents until a stone falls: for 24 tonic and phasic pairs, the dipole run by RK4 (J on for 29 time units, then off) shows ON only while the input is on (OFF output zero, net equal to the closed form A²B·J/((A + I)(A + I + J))), and when the input stops the hidden OFF channel appears as the rebound AB·I·J/((A + I)(A + I + J)), decayed by e^{−(A + I)t} half a time unit later.',
     () => every(grid([0.25, 0.5, 0.75, 1, 1.5, 2], [0.25, 0.5, 1, 2]), ([I, J]) => {
-      const d = dipoleSteady({ I, J, A: 1, B: 1 });
-      if (!(d.T1 > d.T2) || !(d.on > 0)) return `I ${I} J ${J}: no ON at steady state`;
-      const reb = I * (d.y2 - d.y1);
-      if (!near(d.rebound, reb) || !(reb > 0)) return `rebound ${d.rebound} vs ${reb}`;
-      if (!near(offsetRebound(0.5, { I, J, A: 1, B: 1 }), reb * Math.exp(-0.5 * (1 + I)))) return 'decay';
-      return true;
+      const r = dipoleRun(I, J, 30, 0.5); const den = (1 + I) * (1 + I + J);
+      if (!(r.before > 0) || r.offBefore !== 0 || !near(r.before, J / den, 1e-6)) return `I ${I} J ${J}: ON ${r.before}, OFF ${r.offBefore}`;
+      const reb = (I * J) / den;
+      if (!(-r.after > 0) || !near(-r.after, reb, 1e-6)) return `rebound ${-r.after} vs ${reb}`;
+      return near(-r.later, reb * Math.exp(-r.tau * (1 + I)), 1e-6) || `decay ${-r.later}`;
     })),
 
   // ------------------------------------------------------------- dive c01d2 -----------------------------------------------
-  'c01d2.occluded': P('The bar behind is completed only from both ends: over every pair of flank strengths 0, 0.1, ..., 1 (121 cases), the bipole (w = v = 1, a = 0.1, threshold 0.3) never fires on one flank, and fires on two exactly when u = (L + R) − (L + R)/(0.1 + L + R) exceeds 0.3.',
+  'c01d2.occluded': P('The bar behind is completed only from both ends: over every pair of flank strengths 0, 0.1, ..., 1 (121 cases), the bipole with a shared normalised pool (w = v = 1, a = 0.1, threshold 0.3) never fires on one flank, even at full strength; firing is symmetric in its flanks and monotone (a firing pair still fires with either flank strengthened), so two weak flanks stay silent and two strong ones complete the bar; and the same flanks with separate pools (shared = false) never fire at all.',
     () => {
-      const vals = Array.from({ length: 11 }, (_, k) => k / 10);
+      const vals = Array.from({ length: 11 }, (_, k) => k / 10); const p = { w: 1, v: 1, a: 0.1, theta: 0.3 };
+      const fires = (L, R) => bipole(L, R, p).fires;
+      if (fires(0.1, 0.1) || !fires(1, 1)) return { ok: false, cases: 1, fault: 'no transition from weak to strong flanks' };
       return every(grid(vals, vals), ([L, R]) => {
-        const b = bipole(L, R, { w: 1, v: 1, a: 0.1, theta: 0.3 });
-        if ((L === 0 || R === 0) && b.fires) return `one flank fired: ${L}, ${R}`;
-        const S = L + R; const u = S - (S > 0 ? S / (0.1 + S) : 0);
-        if (L > 0 && R > 0 && b.fires !== (u > 0.3)) return `two flanks ${L}, ${R}: ${b.fires} vs u ${u}`;
-        return true;
+        const f = fires(L, R);
+        if ((L === 0 || R === 0) && f) return `one flank fired: ${L}, ${R}`;
+        if (f !== fires(R, L)) return 'not symmetric';
+        if (f && ((L < 1 && !fires(Math.min(1, L + 0.1), R)) || (R < 1 && !fires(L, Math.min(1, R + 0.1))))) return `stronger flanks stopped firing at ${L}, ${R}`;
+        return !bipole(L, R, { ...p, shared: false }).fires || `separate pools fired at ${L}, ${R}`;
       });
     }, { cases: 121, domain: 'flank strengths 0 to 1 in steps of 0.1, both flanks' }),
-  'c01d2.transparency': P('Same geometry, three readings, decided by the greys alone: over every assignment of five grey levels to background, P, Q and their overlap (625), swapping the two squares keeps a bistable or opaque reading and moves the front layer from one square to the other.',
+  'c01d2.transparency': P('Three readings, decided by the greys alone: over every assignment of five grey levels to background, P, Q and their overlap (625), the junction rule\'s reading agrees with an independent test by Metelli\'s overlay ratios: bistable exactly when both squares could be a transparent overlay (α = (p − pq)/(bg − q) > 0 for P, (q − pq)/(bg − p) > 0 for Q, a zero denominator ruling the overlay out), one layer in front when exactly one could (and the rule names that one), opaque when neither; and swapping the squares keeps the reading\'s kind.',
     () => {
       const g = [0.1, 0.3, 0.5, 0.7, 0.9];
       return every(grid(g, g, g, g), ([bg, p, q, pq]) => {
         const a = junction({ bg, p, q, pq }); const b = junction({ bg, p: q, q: p, pq });
-        if (a.kind !== b.kind) return `swap changed ${a.kind} to ${b.kind}`;
-        if (a.kind === 'front' && a.front === b.front) return 'the front did not move with its square';
-        return true;
+        const overlay = (num, den) => den !== 0 && num / den > 0; const oP = overlay(p - pq, bg - q); const oQ = overlay(q - pq, bg - p);
+        const want = oP && oQ ? 'bistable' : oP || oQ ? 'front' : 'opaque';
+        if (a.kind !== want) return `rule reads ${a.kind}, overlay ratios say ${want}`;
+        if (want === 'front' && a.front !== (oP ? 'P' : 'Q')) return `rule puts ${a.front} in front; only ${oP ? 'P' : 'Q'} works as a filter`;
+        return a.kind === b.kind || `swap changed ${a.kind} to ${b.kind}`;
       });
     }, { cases: 625, domain: 'five greys for each of background, P, Q and overlap' }),
   'c01d2.ink': P('Outlines decide where colour goes: for twenty sources inside a walled region (four widths × five decay rates), filled-in colour stays exactly zero outside closed walls and spreads out through a gap, while the region inside is brighter with the walls closed.',
@@ -168,13 +231,14 @@ export const PROOFS = Object.freeze({
       if (!(shut[src[0]] > open[src[0]])) return 'closed walls did not hold more';
       return true;
     })),
-  'c01d2.cake': P('Layer 4 is primed, not fired, from above: for 24 balanced top-down pairs (six on-centre strengths × four off-surround balances with B·E_t = C·J_t), a layer 4 cell with no bottom-up input stays at 0, and the same cell with bottom-up input fires.',
-    () => every(grid([0.25, 0.5, 1, 2, 3, 4], [0.5, 1, 1.5, 2]), ([Et, C]) => {
-      const B = C; const Jt = (B * Et) / C;
-      const alone = singleCell({ A: 1, B, C, E: Et, J: Jt }); const driven = singleCell({ A: 1, B, C, E: Et + 1, J: Jt });
-      if (!near(alone, 0)) return `primed cell fired: ${alone}`;
-      return driven > 0 || 'a driven cell did not fire';
-    })),
+  'c01d2.cake': P('Layer 4 is primed, not fired, from above: for 24 balanced top-down pairs (six on-centre strengths × four off-surround balances with B·E_t = C·J_t), the cell integrated by RK4 from a leftover activity of 0.4 decays to 0 with no bottom-up input, and with one unit of bottom-up input settles at the closed form B/(A + E_t + 1 + J_t) > 0. Negative control: with the off-surround halved the top-down input alone fires the cell, which the check catches.',
+    () => control(every(grid([0.25, 0.5, 1, 2, 3, 4], [0.5, 1, 1.5, 2]), ([Et, C]) => {
+      const B = 1; const Jt = (B * Et) / C;
+      const alone = cellRK4({ A: 1, B, C, E: Et, N: Jt }, 0.4, 40, 0.005); const driven = cellRK4({ A: 1, B, C, E: Et + 1, N: Jt }, 0, 40, 0.005);
+      if (Math.abs(alone) > 1e-6) return `primed cell settled at ${alone}`;
+      const want = B / (1 + Et + 1 + Jt);
+      return (driven > 0 && near(driven, want, 1e-6) && near(driven, singleCell({ A: 1, B, C, E: Et + 1, J: Jt }), 1e-6)) || `driven ${driven} vs ${want}`;
+    }), () => cellRK4({ A: 1, B: 1, C: 1, E: 1, N: 0.5 }, 0, 40, 0.005) > 1e-3, 'an unbalanced prime stayed silent')),
 
   // ------------------------------------------------------------- dive c01d3 -----------------------------------------------
   'c01d3.lens': P('Ground stage by stage until clear: for 24 rough patterns of five cells, a recurrent shunting network with a faster-than-linear signal (f = w²) sharpens each one, the share of its largest cell rising from the start to the end of the run, while a linear signal keeps the start\'s proportions.',

@@ -10,6 +10,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
+import { RIG } from './c09-rigor.js';
 import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, bell, gauge, txt } from './c09-kit.js';
 import { cistern, wheel } from './c04-parts.js';
 
@@ -132,43 +133,77 @@ export const CAST = Object.freeze([
 ]);
 
 const letters2 = grid(V.LETTERS, V.LETTERS);
+const { near, count, meet, inside, control, rowsRK4, crierRun, ALPHA } = RIG;
+/** Ordered pairs of our letters whose second, presented after the first at ρ = 0, joins the first's category (one stamp). */
+const STAMPED = letters2.filter(([a, b]) => a !== b && V.A.art1([a, b], { rho: 0 }).trace[1].chosen === 0);
+/** The choice values art1 reports for category 0 when x and then y are pressed on the stamp learned from a then b. */
+const stampT = (a, b, x, y) => { const t = V.A.art1([a, b, x, y], { rho: 0 }).trace; return [t[2].T[0], t[3].T[0]]; };
 export const PROOFS = Object.freeze({
-  'c09d1.stamp': P('The stamp cannot tell its letters apart: for a prototype w = J ∧ K and any input I containing w, the ART 1 choice |I ∧ w|/(α + |w|) equals |w|/(α + |w|), the same for every such input.',
-    () => every(letters2, ([a, b]) => {
-      const w = V.A.and(a.v, b.v); const nw = V.A.size(w); if (!nw) return true;
-      const T = (I) => V.A.size(V.A.and(I, w)) / (0.5 + nw);
-      if (Math.abs(T(a.v) - nw / (0.5 + nw)) > 1e-12 || Math.abs(T(b.v) - T(a.v)) > 1e-12) return 'two supersets gave different choices';
-      return true;
-    })),
-  'c09d1.signet-ring': P('Reading the prototype back separates them: for I containing w the match |I ∧ w|/|I| = |w|/|I| is 1 exactly when I = w and below 1 otherwise, so a vigilance between them tells the letters apart.',
-    () => every(letters2, ([a, b]) => {
-      const w = V.A.and(a.v, b.v); const m = V.A.size(V.A.and(a.v, w)) / V.A.size(a.v); const same = a.v.every((x, i) => x === w[i]);
-      if (same !== (Math.abs(m - 1) < 1e-12)) return 'match 1 without equality';
-      return true;
-    })),
-  'c09d1.rope': P('Only the mail pulls the rope: exogenous arousal ρ|I| − |X*| is zero with no input and never positive when F1 holds its whole input (ρ ≤ 1), while an endogenous source e > 0 fires whenever F1 is silent.',
-    () => every(grid([0.3, 0.5, 0.8, 1], [0, 5, 11, 14], [0.5, 1, 2]), ([rho, I, e]) => {
-      const none = V.C.arousalNet({ mode: 'exogenous', rho, I: 0, X: 0 }); const full = V.C.arousalNet({ mode: 'exogenous', rho, I, X: I });
-      if (none.fires || full.fires) return 'exogenous arousal fired without a mismatch';
-      if (!V.C.arousalNet({ mode: 'endogenous', I: 0, X: 0, e }).fires) return 'an endogenous source stayed quiet on silence';
-      return true;
-    })),
-  'c09d1.seesaw': P('Shaking the ground flips only pressed seesaws, and the freed share goes to the rest: an arousal step gives OFF > 0 at active dipoles (J > 0, ΔI > A) and 0 at idle ones; holding the leader off raises every other normalised activity.',
-    () => every(grid([0.5, 1, 2], [0, 1, 2], [2, 3], [[0.96, 0.36, 0.64], [0.5, 0.4, 0.1], [0.3, 0.3, 0.3]]), ([I, J, dI, T]) => {
-      const off = V.D.arousalStep({ I, J, dI, A: 1, B: 1 });
-      if (J === 0 ? Math.abs(off) > 1e-12 : !(off > 0)) return 'rebound not selective';
-      const lead = T.indexOf(Math.max(...T)); const r = V.C.reallocate(T, [lead]);
-      for (let j = 0; j < T.length; j++) if (j !== lead && T[j] > 0 && !(r.after[j] > r.before[j])) return 'a remaining category did not gain';
-      return true;
-    })),
-  'c09d1.millrace': P('The busier race drains its reservoir: y = AB/(A + S) falls as S rises while the gated flow S·y still rises; when the input stops both races carry the tonic flow and the OFF race wins by y_OFF − y_ON > 0.',
-    () => every(grid([0.5, 1, 2], [0.5, 1, 2], [0.5, 1, 2]), ([Ar, I, J]) => {
-      const on = V.G.steady(I + J, { A: Ar, B: 1 }); const off = V.G.steady(I, { A: Ar, B: 1 });
-      if (!(on.y < off.y)) return 'the busier reservoir is fuller';
-      if (!(on.T > off.T)) return 'more signal gave less flow';
-      if (!(I * (off.y - on.y) > 0)) return 'no rebound';
-      return true;
-    })),
+  'c09d1.stamp': P('The stamp cannot tell its letters apart: for every ordered pair of our letters that ART 1 (ρ = 0) seals with one stamp (54 pairs), the stamp it learns is J ∧ K (counted here), and pressing J and then K on it, art1 reports the same choice value for both, |w|/(α + |w|) with |w| counted here; the film\'s F and E (F inside E) give the same value too. Negative control: a letter that does not contain the stamp gets a different value, which the same check rejects.',
+    () => {
+      const same = (Ts, nw) => Ts.every((t) => near(t, nw / (ALPHA + nw), 1e-12));
+      const r = every(STAMPED, ([a, b]) => {
+        const w = V.A.art1([a, b], { rho: 0 }).trace[1].w; const want = meet(a.v, b.v);
+        if (w.some((x, i) => x !== want[i])) return 'the stamp is not J ∧ K';
+        if (!same(stampT(a, b, a, b), count(w))) return 'two letters containing the stamp got different choices';
+        return near(V.T_F, V.T_E, 1e-12) && inside(V.EF.F, V.EF.E) ? true : 'F and E got different choices';
+      });
+      return control(r, () => {
+        const [a, b] = STAMPED[0]; const w = meet(a.v, b.v); const c = V.LETTERS.find((x) => !inside(w, x.v));
+        return !same(stampT(a, b, a, c), count(w));
+      }, 'a letter outside the stamp matched its choice');
+    }),
+  'c09d1.signet-ring': P('Reading the prototype back separates them: for 53 ordered letter pairs, with the stamp w = J ∧ K learned first and the letter J pressed next, ART 1 refuses J into the stamp\'s category at a vigilance halfway between |w|/|J| (counted here, below 1) and 1, yet takes the stamp itself back at match 1 at that same vigilance. Negative control: with vigilance 0 (no reading back) J joins the stamp\'s category, which the separation check rejects.',
+    () => {
+      const pairs = letters2.filter(([a, b]) => a !== b && count(meet(a.v, b.v)) > 0 && count(meet(a.v, b.v)) < count(a.v));
+      const separates = (a, w, rho) => {
+        const stamp = { id: 'w', v: w }; const j = V.A.art1([stamp, a], { rho }).trace[1]; const again = V.A.art1([stamp, stamp], { rho }).trace[1];
+        return j.chosen !== 0 && again.chosen === 0 && near(again.match, 1, 1e-12);
+      };
+      const r = every(pairs, ([a, b]) => { const w = meet(a.v, b.v); const m = count(w) / count(a.v); return separates(a, w, (m + 1) / 2) ? true : `${a.id}: the ring did not separate`; });
+      return control(r, () => { const [a, b] = pairs[0]; return !separates(a, meet(a.v, b.v), 0); }, 'vigilance 0 still separated');
+    }),
+  'c09d1.rope': P('Only the mail pulls the rope: for every ordered letter pair whose prototype is tried first and three vigilances (162 cases), exogenous arousal ρ|I| − |X*| (c09-art.arousalNet, with |I| and |X*| counted here) fires exactly when ART 1 resets that category; with no mail it is quiet while an endogenous source floods. Negative control: an endogenous source e = 1, quiet whenever F1 is active, disagrees with ART 1\'s resets, which the check rejects.',
+    () => {
+      const pairs = letters2.filter(([a, b]) => a !== b && count(meet(a.v, b.v)) / (ALPHA + count(a.v)) > count(b.v) / (ALPHA + b.v.length));
+      const agree = (net) => pairs.every(([a, b]) => [0.5, 0.8, 0.9].every((rho) => {
+        const reset = V.A.art1([a, b], { rho }).trace[1].resets.some((x) => x.j === 0);
+        return net(rho, count(b.v), count(meet(a.v, b.v))).fires === reset;
+      }));
+      if (V.C.arousalNet({ mode: 'exogenous', rho: 0.8, I: 0, X: 0 }).fires || !V.C.arousalNet({ mode: 'endogenous', I: 0, X: 0, e: 1 }).fires) return { ok: false, cases: 0, fault: 'silence' };
+      const r = every(RIG.grid(pairs, [0.5, 0.8, 0.9]), ([[a, b], rho]) => {
+        const reset = V.A.art1([a, b], { rho }).trace[1].resets.some((x) => x.j === 0);
+        return V.C.arousalNet({ mode: 'exogenous', rho, I: count(b.v), X: count(meet(a.v, b.v)) }).fires === reset ? true : `${a.id} then ${b.id} at ρ ${rho}`;
+      });
+      return control(r, () => !agree((rho, I, X) => V.C.arousalNet({ mode: 'endogenous', I, X, e: 1 })), 'endogenous arousal agreed with every reset');
+    }),
+  'c09d1.seesaw': P('Shaking the ground flips only pressed seesaws, and the freed share goes to the rest: for 18 dipoles run by RK4 from rested gates, an arousal step ΔI > A gives OFF > 0 at active dipoles (J > 0) and 0 at idle ones; for six choice patterns, the shunting field (A = 0.4) integrated by RK4 with the leader held off agrees with c09-art.reallocate and every other active category gains. Negative control: a field with no off-surround (shunting.uncoupled) gives the others nothing, which the gain check rejects.',
+    () => {
+      const gains = (before, after, T, lead) => T.every((t, j) => j === lead || t === 0 || after[j] > before[j] + 1e-9);
+      const TSETS = [[0.96, 0.36, 0.64], [0.5, 0.4, 0.1], [0.3, 0.3, 0.3], [0.9, 0.05, 0.3, 0.2], [0.2, 1, 0.6], [0.7, 0.7, 0.1, 0.4]];
+      const cases = [...RIG.grid([0.5, 1, 2], [0, 1, 2], [2, 3]).map((c) => ['dipole', ...c]), ...TSETS.map((T) => ['field', T])];
+      const r = every(cases, ([kind, ...c]) => {
+        if (kind === 'dipole') { const [I, J, dI] = c; const { off } = crierRun(I, J, dI, 1); return (J === 0 ? Math.abs(off) <= 1e-9 : off > 0) ? true : 'rebound not selective'; }
+        const [T] = c; const lead = T.indexOf(Math.max(...T)); const ref = V.C.reallocate(T, [lead]);
+        const before = rowsRK4(T, { A: 0.4, B: 1 }); const after = rowsRK4(T.map((t, j) => (j === lead ? 0 : t)), { A: 0.4, B: 1 });
+        if (after.some((x, j) => !near(x, ref.after[j], 1e-6)) || before.some((x, j) => !near(x, ref.before[j], 1e-6))) return 'RK4 and reallocate disagree';
+        return gains(before, after, T, lead) ? true : 'a remaining category did not gain';
+      });
+      return control(r, () => { const T = TSETS[0]; return !gains(V.Sh.uncoupled(T, { A: 0.4, B: 1 }), V.Sh.uncoupled(T.map((t, j) => (j === 0 ? 0 : t)), { A: 0.4, B: 1 }), T, 0); }, 'a field without off-surround reallocated');
+    }),
+  'c09d1.millrace': P('The busier race drains its reservoir: for 27 dipoles (A, tonic I, phasic J) run by RK4 (dipole.simulate) from rested gates, the integrated reservoirs settle at gate.steady\'s y = AB/(A + S), the busier one lower while its gated flow S·y is higher; when the input stops both races carry the tonic flow and the OFF race wins by I(y_OFF − y_ON) > 0, read from the run. Negative control: races without reservoirs (y fixed) tie at offset, which the OFF-wins check rejects.',
+    () => {
+      const offWins = (net, want) => net < -1e-9 && near(-net, want, 1e-6);
+      const r = every(RIG.grid([0.5, 1, 2], [0.5, 1, 2], [0.5, 1, 2]), ([Ar, I, J]) => {
+        const dt = 0.01; const t1 = 30; const run = V.D.simulate({ I: [[0, I]], J: [[0, 0], [0.5, J], [t1, 0]] }, { A: Ar, B: 1, dt, T: t1 + 0.1 });
+        const k = Math.round(t1 / dt); const y1 = run.y1[k - 1]; const y2 = run.y2[k - 1];
+        const on = V.G.steady(I + J, { A: Ar, B: 1 }); const off = V.G.steady(I, { A: Ar, B: 1 });
+        if (!near(y1, on.y, 1e-6) || !near(y2, off.y, 1e-6)) return 'the reservoirs did not settle at AB/(A + S)';
+        if (!(y1 < y2) || !((I + J) * y1 > I * y2)) return 'the busier race is fuller or carries less';
+        return offWins(run.net[k], I * (y2 - y1)) ? true : `offset net ${run.net[k]}`;
+      });
+      return control(r, () => !offWins(1 * 1 - 1 * 1, 0.1), 'races without reservoirs gave an OFF win');
+    }),
 });
 
 // =============================================== shared: the post office table ============================================

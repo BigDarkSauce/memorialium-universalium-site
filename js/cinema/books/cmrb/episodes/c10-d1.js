@@ -97,36 +97,76 @@ export const CAST = Object.freeze([
     'c10d1.imagery', 'A projector drives its picture by itself; the brain\'s top-down signal only primes until volition opens the gate, and caveats remain.'),
 ]);
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** Fixed-step RK4 of dx/dt = deriv(x) from x0 for T time units [ours]. */
+const rk4run = (deriv, x0, dt, T) => {
+  let x = Float64Array.from(x0); const n = x.length; const add = (a, b, h) => a.map((v, i) => v + h * b[i]);
+  for (let s = 0; s < Math.round(T / dt); s += 1) {
+    const k1 = deriv(x); const k2 = deriv(add(x, k1, dt / 2)); const k3 = deriv(add(x, k2, dt / 2)); const k4 = deriv(add(x, k3, dt));
+    x = x.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+  }
+  return n === 1 ? x[0] : Array.from(x);
+};
+/** The feedforward shunting network dx_i/dt = -x_i + (1 - x_i) I_i - x_i sum_{k != i} I_k, integrated from rest (A = B = 1). */
+const shareRun = (I) => rk4run((x) => { const tot = I.reduce((a, b) => a + b, 0); return x.map((v, i) => -v + (1 - v) * I[i] - v * (tot - I[i])); }, I.map(() => 0), 0.01, 30);
+/** Our own stage painted back to front, bar (far) then occluder (near): each place keeps the nearest paint ('.', 'b', 'o'). */
+const paintStage = (n, occ, bar) => Array.from({ length: n }, (_, i) => (i >= occ[0] && i < occ[1] ? 'o' : i >= bar[0] && i < bar[1] ? 'b' : '.'));
+/** Amodal completion read from the painted picture alone: visible bar runs whose gaps are covered wholly by the occluder join. */
+function completeBar(img) {
+  const runs = []; img.forEach((c, i) => { if (c !== 'b') return; const r = runs.at(-1); if (r && r[1] === i) r[1] = i + 1; else runs.push([i, i + 1]); });
+  const out = [runs[0]]; for (const r of runs.slice(1)) { const last = out.at(-1); if (img.slice(last[1], r[0]).every((c) => c === 'o')) last[1] = r[1]; else out.push(r); }
+  return img.map((_, i) => (out.some(([a, b]) => i >= a && i < b) ? 1 : 0));
+}
+/** The occlusion model's three layers against the ones read from the painted stage: '' when they agree. */
+function stageFault(n, occ, bar, v2Of = (r) => r.v2) {
+  const r = occlusion({ n, occluder: occ, bar }); const img = paintStage(n, occ, bar); const v2 = completeBar(img);
+  if (JSON.stringify(v2Of(r, img)) !== JSON.stringify(v2)) return `V2 ${v2Of(r, img).join('')} against completed ${v2.join('')}`;
+  if (JSON.stringify(r.v4) !== JSON.stringify(img.map((c) => (c === '.' ? 0 : 1)))) return 'V4 is not the painted picture';
+  const two = img.map((c, i) => (c === 'o' && v2[i] ? i : -1)).filter((i) => i >= 0);
+  return JSON.stringify(two) === JSON.stringify(r.doubled) ? '' : `doubled ${r.doubled} against ${two}`;
+}
+/** A shunting cell excited by E and inhibited by s·E (B = 1, reversal C), integrated by RK4 from rest [ours]. */
+const imageryCell = (E, s, C = 1) => rk4run((x) => [-x[0] + (1 - x[0]) * E - (C + x[0]) * s * E], [0], 0.01, 25);
 export const PROOFS = Object.freeze({
-  'c10d1.v4-seeing': P('For bars and occluders placed anywhere on a line of 12 places: V4 never holds more than one surface at a place, V2 represents the bar over its whole span (hidden part included), and two surfaces would stand exactly where occluder and bar overlap, no more and no fewer.',
-    () => every(grid([[2, 5], [3, 7], [4, 6], [5, 9], [0, 3]], [[1, 11], [3, 9], [5, 8], [0, 6]]), ([occ, bar]) => {
-      const r = occlusion({ n: 12, occluder: occ, bar });
-      if (r.v4.some((x) => x > 1)) return 'two seen at one place';
-      const span = r.v2.map((x, i) => (x ? i : -1)).filter((i) => i >= 0);
-      if (span.length !== bar[1] - bar[0] || span[0] !== bar[0]) return 'bar not completed';
-      const want = []; for (let i = Math.max(occ[0], bar[0]); i < Math.min(occ[1], bar[1]); i += 1) want.push(i);
-      return JSON.stringify(want) === JSON.stringify(r.doubled) ? true : `doubled ${r.doubled}`;
-    })),
-  'c10d1.visual-neglect': P('A weakened left input (0.2 to 0.9 of normal) facing an intact right input (1 to 1.5): its normalized share alone exceeds its share against the rival, it loses that comparison, and in the choice network (f = 4x², 20 units on, 40 off) the intact side alone keeps the shroud.',
-    () => every(grid([0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], [1, 1.2, 1.5]), ([l, r]) => {
-      const e = extinction({ lesion: l }); const two = [l, r]; const sum = l + r;
-      const left = l / (1 + sum); const right = r / (1 + sum);
-      if (!(e.alone > left) || !(left < right)) return 'normalized shares';
-      const c = shroud({ f: SHROUD_SIGNALS.square, inputs: two, dt: 0.02 });
+  'c10d1.v4-seeing': P('V2 completes, V4 shows the picture, two surfaces only under the occluder: for four occluders and five bars that pass under them on a line of 12 places, plus the film\'s own stage (10 places, pillar 3 to 6, bar 1 to 9, whose printed layers are checked too), the occlusion model\'s V2 equals the bar completed amodally from our own painted picture (visible runs whose gaps the occluder covers join), its V4 equals the painted picture (one paint per place), and its doubled places are exactly the painted occluder over the completed bar. Negative control: a V2 holding only the visible bar is rejected by the same comparison.',
+    () => control(every([...grid([[2, 5], [3, 7], [4, 6], [5, 9]], [[0, 10], [1, 11], [0, 12], [1, 10], [0, 11]]).map(([o, b]) => [12, o, b]), [10, [3, 6], [1, 9]]], ([n, occ, bar]) => {
+      const f = stageFault(n, occ, bar); if (f) return f;
+      if (n === 10 && JSON.stringify(occlusion({ n, occluder: occ, bar })) !== JSON.stringify({ v2: V.OCC.v2, v4: V.OCC.v4, doubled: V.OCC.doubled })) return 'the printed layers differ';
+      return true;
+    }), () => stageFault(10, [3, 6], [1, 9], (r, img) => img.map((c) => (c === 'b' ? 1 : 0))) !== '', 'a V2 without the hidden part'),
+  ),
+  'c10d1.visual-neglect': P('A weakened left input (0.2 to 0.9 of normal) facing an intact right input (1 to 1.5): the extinction model\'s shares equal those of the feedforward shunting network integrated by RK4 to rest (to 1e-6), alone the left share exceeds its share against the rival and there it loses; and in the choice network (f = 4x², 20 units on, 40 off) the intact side alone keeps the shroud. Negative control: two intact inputs (1 and 1) leave no single winner, which the same winner check rejects.',
+    () => control(every(grid([0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], [1, 1.2, 1.5]), ([l, r]) => {
+      const alone = shareRun([l]); const [left, right] = shareRun([l, r]);
+      if (Math.abs(extinction({ lesion: l }).alone - alone) > 1e-6) return `alone ${alone}`;
+      if (r === 1) { const w = extinction({ lesion: l }).withRival; if (Math.abs(w.left - left) > 1e-6 || Math.abs(w.right - right) > 1e-6) return 'against the rival'; }
+      if (!(alone > left) || !(left < right)) return 'normalized shares';
+      const c = shroud({ f: SHROUD_SIGNALS.square, inputs: [l, r], dt: 0.02 });
       return c.winner === 1 ? true : `choice ${c.final}`;
-    })),
-  'c10d1.retinotopic-qualia': P('For head-centred points from −8° to +10° and eye positions from −8° to +8°: the seen (retinal) place is head minus eye, a saccade of Δ moves it by exactly −Δ, and the gain-field population decodes the head-centred place back within 0.1°.',
-    () => every(grid([-8, -2, 4, 10], [-8, -4, 0, 4, 8]), ([h, e]) => {
-      const r = h - e; if (headCentred(r, e) !== h) return 'sum';
-      const r2 = h - (e + 4); if (r2 - r !== -4) return 'shift';
-      return Math.abs(gainField(r, e).head - h) < 0.1 ? true : `decoded ${gainField(r, e).head}`;
-    })),
-  'c10d1.imagery': P('An expectation with excitation E and equal inhibition: at scale 1 the net input is exactly 0 (a prime), and it fires exactly when volition scales the inhibition below 1 − θ/E.',
-    () => every(grid([0.5, 1, 2], [0, 0.25, 0.5, 0.75, 1, 1.25], [0.1, 0.3]), ([E, s, th]) => {
-      const v = volition({ E, inh: E, scale: s, theta: th });
-      if (s === 1 && v.net !== 0) return 'prime not zero';
-      return v.fires === (s < 1 - th / E) ? true : `E ${E} s ${s}`;
-    })),
+    }), () => shroud({ f: SHROUD_SIGNALS.square, inputs: [1, 1], dt: 0.02 }).winner !== 1, 'two intact inputs crowned the right'),
+  ),
+  'c10d1.retinotopic-qualia': P('For head-centred places from −8° to +10° and eye positions from −8° to +8°: the gain-field population (Gaussian retinal × eye tuning) fed the retinal place h − e and the eye position decodes h within 0.1°, and after a 4° saccade toward the straight-ahead (retinal place moved by −Δ, eye by +Δ) it decodes the same h again. Negative control: feeding the moved retinal place with the old eye position misses h by more than 3.9°, which the check rejects.',
+    () => control(every(grid([-8, -2, 4, 10], [-8, -4, 0, 4, 8]), ([h, e]) => {
+      const r = h - e; const d = e > 0 ? -4 : 4;
+      if (Math.abs(gainField(r, e).head - h) >= 0.1) return `decoded ${gainField(r, e).head}`;
+      if (headCentred(r, e) !== h) return 'head-centred sum';
+      return Math.abs(gainField(r - d, e + d).head - h) < 0.1 ? true : `after the saccade ${gainField(r - d, e + d).head}`;
+    }), () => Math.abs(gainField(4 - 0 - 4, 0).head - 4) > 3.9, 'a stale eye position decoded the place'),
+  ),
+  'c10d1.imagery': P('A prime is silent, the lever lets it fire: for excitation E 0.25 to 2 and volitional scales s 0 to 1.25 of an equal inhibition, a shunting cell excited by E and inhibited by s·E (ours, integrated by RK4 from rest) agrees in sign with volition\'s net input E − s·E at every setting: both exactly 0 at s = 1 (to 1e-9), both positive exactly when s < 1, and the cell is weaker at s + 0.1; the lever fires (net > θ = 0.2) only where the cell is active. Negative control: with the inhibition\'s reversal halved (C = 0.5) a prime alone excites the cell, which the zero check rejects.',
+    () => control(every(grid([0.25, 0.5, 1, 2], [0, 0.25, 0.5, 0.75, 0.9, 1, 1.25]), ([E, s]) => {
+      const v = volition({ E, inh: E, scale: s, theta: V.THETA }); const x = imageryCell(E, s);
+      if (s === 1) return v.net === 0 && Math.abs(x) < 1e-9 ? true : `prime: net ${v.net}, cell ${x}`;
+      if ((x > 1e-9) !== (v.net > 0) || (x > 1e-9) !== (s < 1)) return `sign: net ${v.net}, cell ${x}`;
+      if (!(imageryCell(E, s + 0.1) < x)) return 'the cell did not weaken as s rose';
+      return !v.fires || x > 0 ? true : 'fired while the cell was silent';
+    }), () => Math.abs(imageryCell(1, 1, 0.5)) > 1e-9, 'an unbalanced prime stayed silent'),
+  ),
 });
 
 // ---- sets ------------------------------------------------------------------------------------------------------------------

@@ -138,6 +138,28 @@ export const CAST = Object.freeze([
 ]);
 
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** Velocity by a central difference of a position function. */
+const velOf = (pos, t, h = 1e-6) => { const a = pos(t - h); const b = pos(t + h); return [(b[0] - a[0]) / (2 * h), (b[1] - a[1]) / (2 * h)]; };
+/** A population of 4000 counted by state and by evidence [ours]: posterior = the share of the evidence-bearing that are in each state. */
+function countedPosterior(pr, lk) {
+  const N = 4000; const inState = pr.map((p) => p * N); const withEvidence = inState.map((n, i) => n * lk[i]);
+  if ([...inState, ...withEvidence].some((n) => Math.abs(n - Math.round(n)) > 1e-6)) return null;
+  const counts = withEvidence.map(Math.round); const tot = counts.reduce((a, b) => a + b, 0);
+  return { posterior: counts.map((c) => c / tot), evidence: tot / N };
+}
+/** Bayes' posterior against the counted one: '' when they agree. */
+function bayesFault(pr, lk, rule = (p, l) => M.bayes(p, l)) {
+  const r = rule(pr, lk); const c = countedPosterior(pr, lk); if (!c) return 'counts are not whole';
+  if (!near(r.posterior[0] + r.posterior[1], 1)) return 'posteriors do not sum to 1';
+  if (r.posterior.some((p, i) => !near(p, c.posterior[i], 1e-12))) return `posterior ${r.posterior} against the count ${c.posterior}`;
+  return near(r.evidence, c.evidence, 1e-12) ? '' : 'evidence';
+}
 export const PROOFS = Object.freeze({
   'c12d5.shift': P('Scooping at the frame pushes the tallest bin away from it, part way: with the part at 180° and the frame at 225°, the peak stays at 180° with no inhibition, moves strictly below 180° for every B > 0, never passes the vector answer 135°, and moves further as B grows.',
     () => every(grid([20, 30, 45, 60], [20, 30, 45], [0, 0.3, 0.6, 1]), ([sE, sI, Bi]) => {
@@ -148,18 +170,20 @@ export const PROOFS = Object.freeze({
       if (Bi > 0) { const more = M.directionalPeakShift({ thetaP: 180, thetaC: 225, A: 1, sigmaE: sE, B: Bi + 0.2, sigmaI: sI }); if (more.peak > r.peak + 1e-6) return 'a deeper scoop shifted less'; }
       return true;
     })),
-  'c12d5.johansson': P('Common plus relative is the whole: for every dot velocity the common part lies on the 45° diagonal, the relative part is perpendicular to it, and they add back to the velocity; Duncker\'s rim relative to the hub stays on the unit circle, turning clockwise.',
-    () => every(grid([[-1, 0], [0, 1], [1, 0], [0, -1], [0.6, -0.2], [-0.3, 0.9], [2, 1]], [0, 0.7, 1.9]), ([v, t]) => {
-      const s = M.johansson(t, { a: 1, omega: 1 }).splitVelocity(v);
-      if (!near(s.common[0], s.common[1])) return 'common not on the diagonal';
-      if (!near(s.relative[0] + s.relative[1], 0)) return 'relative not across';
-      if (!near(s.common[0] + s.relative[0], v[0]) || !near(s.common[1] + s.relative[1], v[1])) return 'does not add back';
-      const d = M.duncker(t); const r = Math.hypot(...d.relative);
-      if (!near(r, 1)) return 'rim left the circle';
-      const cross = d.relative[0] * d.relVel[1] - d.relative[1] * d.relVel[0];
-      if (!(cross < 0)) return 'not clockwise';
-      return true;
-    })),
+  'c12d5.johansson': P('Common plus relative is the whole: the two dots\' velocities, measured by central differences of their computed paths at three moments, have their mean on the 45° diagonal, and splitting either dot\'s velocity gives exactly that mean as the common part, a relative part perpendicular to the diagonal, and the two relative parts cancel; for seven other velocities the split equals the projection onto the unit diagonal plus the rest; and Duncker\'s rim measured from the hub (rim − hub positions) stays on the unit circle, matching the printed relative path, and turns clockwise by the differenced velocity. Negative control: the rim measured from a fixed point (the hub\'s start) leaves the unit circle, which the same check rejects.',
+    () => control(every(grid([[-1, 0], [0, 1], [1, 0], [0, -1], [0.6, -0.2], [-0.3, 0.9], [2, 1]], [0, 0.7, 1.9]), ([v, t]) => {
+      const J = (u) => M.johansson(u, { a: 1, omega: 1 }); const d1 = velOf((u) => J(u).dots[0], t); const d2 = velOf((u) => J(u).dots[1], t);
+      const mean = [(d1[0] + d2[0]) / 2, (d1[1] + d2[1]) / 2]; if (!near(mean[0], mean[1], 1e-8)) return 'the common motion is off the diagonal';
+      const s1 = J(t).splitVelocity(d1); const s2 = J(t).splitVelocity(d2);
+      if (!near(s1.common[0], mean[0], 1e-8) || !near(s2.common[1], mean[1], 1e-8)) return 'the common part is not the shared motion';
+      if (!near(s1.relative[0] + s2.relative[0], 0, 1e-8) || !near(s1.relative[1] + s1.relative[0], 0, 1e-8)) return 'relative parts do not cancel across the diagonal';
+      const s = J(t).splitVelocity(v); const u = Math.SQRT1_2; const proj = (v[0] * u + v[1] * u) * u;
+      if (!near(s.common[0], proj) || !near(s.common[1], proj) || !near(s.relative[0], v[0] - proj) || !near(s.relative[1], v[1] - proj)) return 'not the projection plus the rest';
+      const dk = (w) => { const q = M.duncker(w); return [q.rim[0] - q.hub[0], q.rim[1] - q.hub[1]]; }; const rel = dk(t); const rv = velOf(dk, t);
+      if (!near(Math.hypot(...rel), 1, 1e-12) || !near(rel[0], M.duncker(t).relative[0], 1e-12) || !near(rel[1], M.duncker(t).relative[1], 1e-12)) return 'rim left the circle';
+      return rel[0] * rv[1] - rel[1] * rv[0] < 0 ? true : 'not clockwise';
+    }), () => { const q = M.duncker(1.9); return !near(Math.hypot(q.rim[0] - 0, q.rim[1] - 1), 1, 1e-12); }, 'the rim from a fixed point'),
+  ),
   'c12d5.mode': P('The wells share and store: in our LIP field every activity stays within [0, B] throughout the run; for every positive coherence the coherent direction wins and is still the winner after the input stops; at zero coherence all wells stay equal.',
     () => every(grid([0, 0.016, 0.032, 0.064, 0.128, 0.256, 0.512], [0.1, 0.2], [0.3, 0.2], [2]), ([c, A, K, until]) => {
       const I = Array.from({ length: 8 }, (_, i) => 0.05 + (i === 0 ? c : 0));
@@ -180,14 +204,10 @@ export const PROOFS = Object.freeze({
       }
       return true;
     })),
-  'c12d5.bayes': P('The balance is arithmetic: for every prior and likelihood pair the posteriors sum to 1, each equals joint over evidence, and the product rule holds both ways, p(S | I) p(I) = p(I | S) p(S).',
-    () => every(grid([[0.7, 0.3], [0.5, 0.5], [0.9, 0.1], [0.2, 0.8], [0.35, 0.65]], [[0.4, 0.6], [0.1, 0.9], [0.5, 0.5], [0.8, 0.3]]), ([pr, lk]) => {
-      const r = M.bayes(pr, lk);
-      if (!near(r.posterior[0] + r.posterior[1], 1)) return 'posteriors do not sum to 1';
-      for (let i = 0; i < 2; i += 1) if (!near(r.posterior[i] * r.evidence, lk[i] * pr[i])) return 'product rule';
-      if (!near(r.evidence, pr[0] * lk[0] + pr[1] * lk[1])) return 'evidence';
-      return true;
-    })),
+  'c12d5.bayes': P('The balance is arithmetic, and counting agrees: for every prior and likelihood pair, a population of 4000 sorted by state (prior × 4000) and then by evidence (likelihood × each state\'s count, all whole numbers) gives, as the share of the evidence-bearing in each state, exactly bayes\' posteriors (to 1e-12), which sum to 1, and its evidence share is bayes\' evidence. Negative control: likelihoods normalized without the prior disagree with the count when the prior is uneven, which the same check rejects.',
+    () => control(every(grid([[0.7, 0.3], [0.5, 0.5], [0.9, 0.1], [0.2, 0.8], [0.35, 0.65]], [[0.4, 0.6], [0.1, 0.9], [0.5, 0.5], [0.8, 0.3]]), ([pr, lk]) => bayesFault(pr, lk) || true),
+      () => bayesFault([0.7, 0.3], [0.4, 0.6], (p, l) => { const s = l[0] + l[1]; return { posterior: [l[0] / s, l[1] / s], evidence: s / 2 }; }) !== '', 'a posterior without the prior'),
+  ),
 });
 
 // =============================================== object reference ========================================================

@@ -17,17 +17,43 @@ const HYST = resetTime(0, { strength: 1 });
 const DURS = [10, 25, 50, 100, 200]; const LUMS = [0.5, 1, 2, 4];
 const GRID = Array.from({ length: 39 }, (_, i) => 10 + 5 * i);
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/**
+ * The boundary after offset integrated by RK4 (step 0.05 ms) instead of read from its closed form: db/dt = -λ b - κ φ R(s),
+ * with R(s) the rectified rebound the gates themselves give s ms after offset (gatesAt), from b(0) = the contour's strength;
+ * returns the time b first falls to θ (linear interpolation inside the step). `rebound` scales R (0 freezes it).
+ */
+function boundaryCrossing(c, { rebound = 1 } = {}) {
+  const { lam, kap, theta } = RESET; const h = 0.05;
+  const db = (s, b) => -lam * b - kap * c.sites * rebound * gatesAt(c, c.duration + Math.max(s, 1e-9)).rebound; // just past offset, gatesAt's offset phase
+  let s = 0; let b = c.strength;
+  while (s < 5000) {
+    const k1 = db(s, b); const k2 = db(s + h / 2, b + (h / 2) * k1); const k3 = db(s + h / 2, b + (h / 2) * k2); const k4 = db(s + h, b + h * k3);
+    const nb = b + (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+    if (nb <= theta) return s + (h * (b - theta)) / (b - nb);
+    s += h; b = nb;
+  }
+  return Infinity;
+}
 export const PROOFS = Object.freeze({
   // ------------------------------------------------------------- film c11 -------------------------------------------------
-  'c11.comet-tail': P('The tail is cut only behind the mover: for every flash (10 to 200 ms, J 0.5 to 4) no rebound arises while the input is still on, a rebound arises once it is off, the boundary then falls sooner than the hysteresis time ln(s/θ)/λ it would keep without reset, and with the gates frozen the rebound is 0 and the tail lasts exactly that hysteresis time.',
-    () => every(grid(DURS, LUMS), ([D, J]) => {
-      const c = contour({ duration: D, J });
-      if (gatesAt(c, 0.5 * D).rebound !== 0) return 'a rebound while the input is on';
+  'c11.comet-tail': P('The tail is cut only behind the mover: for every flash (10 to 200 ms, J 0.5 to 4), halfway through it the ON channel\'s gated output (I + J)·y_ON exceeds the OFF channel\'s I·y_OFF, so the opponent stays silent; once the input is off the OFF channel wins (a rebound); the boundary integrated by RK4 under that decaying rebound falls to θ at the persistence the film prints (to 0.01 ms), sooner than the hysteresis time ln(s/θ)/λ; and with the gates frozen (rate 0) the rebound is 0, the RK4 boundary reaches θ only at that hysteresis time, and the bisection agrees. Negative control: a boundary that ignores the rebound crosses at the hysteresis time, which the persistence check rejects.',
+    () => control(every(grid(DURS, LUMS), ([D, J]) => {
+      const c = contour({ duration: D, J }); const g = gatesAt(c, 0.5 * D);
+      if (!((STUDY.I + J) * g.yOn > STUDY.I * g.yOff)) return 'the opponent won while the input was on';
       if (!(gatesAt(c, D + 1).rebound > 0)) return 'no rebound after offset';
+      if (Math.abs(boundaryCrossing(c) - c.T) > 0.01) return `RK4 crossing ${boundaryCrossing(c)} against ${c.T}`;
       if (!(c.T < HYST)) return `not shorter than the hysteresis time: ${c.T}`;
-      const frozen = flashRebound({ ...STUDY, rate: 0, J, duration: D }).rebound;
-      return frozen === 0 && near(resetTime(frozen, { strength: 1 }), HYST, 1e-6) ? true : 'frozen gates still reset';
-    })),
+      const frozen = flashRebound({ ...STUDY, rate: 0, J, duration: D }).rebound; const lnHyst = Math.log(1 / RESET.theta) / RESET.lam;
+      if (frozen !== 0 || Math.abs(boundaryCrossing(c, { rebound: 0 }) - lnHyst) > 0.01 || !near(resetTime(frozen, { strength: 1 }), lnHyst, 1e-6)) return 'frozen gates still reset';
+      return true;
+    }), () => { const c = contour({ duration: 50, J: 1 }); return Math.abs(boundaryCrossing(c, { rebound: 0 }) - c.T) > 0.01; }, 'a boundary with no rebound'),
+  ),
   'c11.crosswise': P('The millraces are a gated dipole: simulated (dipole.simulate, A = B = 1) for tonic I from 0.25 to 2 and input J from 0.5 to 8, the net output at rest is 0, just before J stops it equals the closed-form ON response A²B·J/((A+I)(A+I+J)), just after it is minus the closed-form rebound AB·I·J/((A+I)(A+I+J)), and the rebound over the ON response is I/A.',
     () => every(grid([0.25, 0.5, 1, 2], [0.5, 1, 2, 4, 8]), ([I, J]) => {
       const run = dipole.simulate({ I: [[0, I]], J: [[0, 0], [1, J], [13, 0]] }, { A: 1, B: 1, dt: 0.005, T: 13.5 });
@@ -38,15 +64,20 @@ export const PROOFS = Object.freeze({
       if (!near(run.net[k(13)], -reb, 2e-3 * Math.max(1, reb)) || !near(d.rebound, reb, 1e-12)) return `rebound ${-run.net[k(13)]} vs ${reb}`;
       return near(d.rebound / d.on, I, 1e-12) ? true : 'ratio';
     })),
-  'c11.reset-blade': P('Every key is needed and the rebound cuts: for flashes of 0.25 to 4 gate units at J 0.5 to 4 (COVERAGE), the intact dipole rebounds, frozen gates or no arousal give exactly 0, and without rectification the vertical channel would carry minus the ON response during the input; in our millisecond model (STUDY, same J, flash 10 to 200 ms by the same index) the cut boundary reaches the threshold θ exactly at its persistence, before the hysteresis time.',
-    () => every(grid([0.25, 0.5, 1, 2, 4], LUMS), ([D, J]) => {
+  'c11.reset-blade': P('Every key is needed and the rebound cuts: for flashes of 0.25 to 4 gate units at J 0.5 to 4 (COVERAGE: A = B = I = 1, gate rate 1), the gated dipole integrated by RK4 (dipole.simulate) reaches offset with the gate levels persistence.js computes in closed form (to 1e-9), the rebound it then shows equals ablation\'s intact rebound (to 1e-9) and is positive, while ablation gives exactly 0 with frozen gates or no arousal; during the input the unrectified OFF − ON output of the simulated gates is negative (rectification keeps the vertical channel silent); and in our millisecond model (STUDY, same J, flash 10 to 200 ms by the same index) the boundary integrated by RK4 under the rebound reaches θ at the printed persistence (to 0.01 ms), before the hysteresis time. Negative control: after a one-unit flash at J = 1 the simulated rebound is compared with the equilibrium value (ON gate fully depleted to 1/3), which the same comparison rejects.',
+    () => control(every(grid([0.25, 0.5, 1, 2, 4], LUMS), ([D, J]) => {
       const a = ablation({ ...COVERAGE, J, duration: D });
-      if (!(a.intact > 0) || a.noGates !== 0 || a.noArousal !== 0 || a.noOpponent !== 0) return `ablation ${JSON.stringify(a)}`;
-      const d = dipole.steady({ I: COVERAGE.I, J, A: 1, B: 1 }); const signedOff = d.T2 - d.T1;
-      if (!near(signedOff, -d.on, 1e-12) || !(signedOff < 0)) return 'unrectified OFF';
+      if (!(a.intact > 0) || a.noGates !== 0 || a.noArousal !== 0) return `ablation ${JSON.stringify(a)}`;
+      const run = dipole.simulate({ I: [[0, COVERAGE.I]], J: [[0, 0], [1, J], [1 + D, 0]] }, { A: 1, B: 1, dt: 0.001, T: 1 + D + 0.01 });
+      const k = Math.round((1 + D) / run.dt); const fr = flashRebound({ ...COVERAGE, J, duration: D });
+      if (!near(run.y1[k], fr.yOn, 1e-9) || !near(run.y2[k], fr.yOff, 1e-9)) return `gates at offset ${run.y1[k]}, ${run.y2[k]} against ${fr.yOn}, ${fr.yOff}`;
+      if (!near(-run.net[k], a.intact, 1e-9)) return `simulated rebound ${-run.net[k]} against ${a.intact}`;
+      const m = Math.round((1 + D / 2) / run.dt);
+      if (!(run.T2[m] - run.T1[m] < 0)) return 'unrectified OFF not negative during the input';
       const c = contour({ duration: DURS[[0.25, 0.5, 1, 2, 4].indexOf(D)], J });
-      return near(boundaryAt(c, c.T), RESET.theta, 1e-6) && c.T < HYST ? true : `boundary at T ${boundaryAt(c, c.T)}`;
-    })),
+      return Math.abs(boundaryCrossing(c) - c.T) <= 0.01 && c.T < HYST ? true : `RK4 crossing ${boundaryCrossing(c)} against ${c.T}`;
+    }), () => { const run = dipole.simulate({ I: [[0, 1]], J: [[0, 0], [1, 1], [2, 0]] }, { A: 1, B: 1, dt: 0.001, T: 2.01 }); const rest = 0.5; return !near(-run.net[2000], 1 * (rest - 1 / 3), 1e-9); }, 'the equilibrium rebound after a brief flash'),
+  ),
   'c11.eight-hourglasses': P('The eight properties point the data\'s way in our model, each checked at several settings: (1) persistence falls with duration at J 0.5, 1, 2, 4; (2) falls with J at 25, 50, 100, 200 ms; (3, 4) same adapter < none < perpendicular at 25, 50, 100 ms and J 1, 2; (5) rises with flank distance and (6) never falls with the mask interval, at 25, 50, 100 ms; (7) illusory > real at 25 to 200 ms; (8) illusory rises then falls over 10 to 200 ms at J 0.5, 1, 2; and the passive-decay account rises with duration and with J, the wrong way.',
     () => {
       const cases = [

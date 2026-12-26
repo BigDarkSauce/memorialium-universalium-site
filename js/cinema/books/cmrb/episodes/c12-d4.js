@@ -108,25 +108,65 @@ export const CAST = Object.freeze([
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
 const wrap = (a) => ((a % 360) + 360) % 360;
 const angDist = (a, b) => { const d = Math.abs(wrap(a) - wrap(b)); return Math.min(d, 360 - d); };
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/**
+ * The barberpole corner by geometry [ours]: a line at phi from horizontal moves along its normal n = (sin φ, −cos φ) at unit
+ * speed; terminators on an aperture edge e (horizontal (1, 0) or vertical (0, 1)) move along e at e/(e·n), so they stay on
+ * both. Each edge: the direction of its terminators, its contact weight |e·n| and its angle to the line (acos |e·l|).
+ */
+function terminators(phi) {
+  const r = (phi * Math.PI) / 180; const n = [Math.sin(r), -Math.cos(r)]; const l = [Math.cos(r), Math.sin(r)];
+  return [[1, 0], [0, 1]].map((e) => {
+    const en = e[0] * n[0] + e[1] * n[1]; const v = [e[0] / en, e[1] / en];
+    return { dir: wrap((Math.atan2(v[1], v[0]) * 180) / Math.PI), weight: Math.abs(en), angle: (Math.acos(Math.min(1, Math.abs(e[0] * l[0] + e[1] * l[1]))) * 180) / Math.PI };
+  });
+}
+/** Cancellation read from the geometry: the edge closer to perpendicular to the line wins; within the band the normal is left. */
+function geoCancel(phi, band, pick = (a, b) => (a.angle > b.angle ? a : b)) {
+  const [h, v] = terminators(phi); const r = (phi * Math.PI) / 180;
+  if (Math.abs(h.angle - v.angle) <= 2 * band + 1e-9) return wrap((Math.atan2(-Math.cos(r), Math.sin(r)) * 180) / Math.PI);
+  return pick(h, v).dir;
+}
+/** Averaging read from the geometry: the contact-weighted sum of the terminators' unit directions. */
+const geoAverage = (phi) => { const t = terminators(phi); const x = t.reduce((s, q) => s + q.weight * Math.cos((q.dir * Math.PI) / 180), 0); const y = t.reduce((s, q) => s + q.weight * Math.sin((q.dir * Math.PI) / 180), 0); return wrap((Math.atan2(y, x) * 180) / Math.PI); };
+/** The chopsticks' checks at one setting under `rule` (the model by default): '' when they hold. */
+function chopFault(tw, b, rule = (p) => V.C.chopsticks(p)) {
+  const r = rule({ termWeight: tw, bias: b }); const m = rule({ termWeight: tw, bias: -b });
+  if (r.state !== m.state || r.depths !== m.depths || (r.near && r.near === m.near)) return 'the mirror case is not mirrored';
+  if (tw + Math.abs(b) < 1 - 1e-9) return r.state === 'together' && r.depths === 1 ? '' : `weak ends gave ${r.state}`;
+  if (b === 0) return r.state === 'unstable' ? '' : `no bias gave ${r.state}`;
+  if (r.state !== 'apart' || r.depths !== 2) return `strong ends gave ${r.state}`;
+  if (r.near !== (b > 0 ? 'A' : 'B')) return 'the wrong bar came near';
+  let lo = 0; let hi = 2; for (let k = 0; k < 60; k += 1) { const mid = 0.5 * (lo + hi); if (rule({ termWeight: mid, bias: b }).state === 'apart') hi = mid; else lo = mid; }
+  return Math.abs(hi - (1 - Math.abs(b))) < 1e-8 ? '' : `the bars part at termWeight ${hi}, not 1 − |bias|`;
+}
 export const PROOFS = Object.freeze({
-  'c12d4.balance': P('The pointer rests at the normal and snaps: inside the tie band the cancellation reading is exactly φ − 90°; outside it, it is 0° for φ > 45° and 270° for φ < 45°, a jump of at least 45° across the band, while averaging changes by under 2° per degree of tilt.',
-    () => every(grid([20, 25, 30, 35, 40, 42, 43, 44, 45, 46, 47, 48, 50, 55, 60, 65, 70], [2, 3]), ([phi, band]) => {
-      const c = M.cornerDirection(phi, band); const a = V.C.averagingCorner(phi);
-      if (Math.abs(phi - 45) <= band && !near(c, wrap(phi - 90))) return 'not the normal inside the band';
-      if (Math.abs(phi - 45) > band && c !== (phi > 45 ? 0 : 270)) return 'not the winning edge outside the band';
-      if (angDist(V.C.averagingCorner(phi + 1), a) > 2) return 'averaging jumped';
-      if (angDist(M.cornerDirection(45 + band + 0.5, band), M.cornerDirection(45 - band - 0.5, band)) < 45) return 'no snap';
-      return true;
-    })),
-  'c12d4.salt': P('The pans weigh sin φ and cos φ: averaging their unit votes gives a direction between 270° and 360° that equals the normal at 45°, and outside the tie band the cancellation winner is always the heavier pan.',
-    () => every(grid([10, 20, 30, 38, 45, 52, 60, 70, 80, 85], [0, 3]), ([phi, band]) => {
-      const a = V.C.averagingCorner(phi); const s = Math.sin((phi * Math.PI) / 180); const c = Math.cos((phi * Math.PI) / 180);
+  'c12d4.balance': P('The pointer rests at the normal and snaps: for line tilts φ from 20° to 70° and tie bands of 2° and 3°, cornerDirection equals the reading computed from the aperture\'s geometry (terminators on each edge move along it at e/(e·n); the edge closer to perpendicular to the line wins; within the band, where the two edges\' angles to the line differ by at most twice it, the line\'s normal φ − 90° is left), so it is 0° for φ > 45° and 270° for φ < 45° outside the band; averagingCorner equals the contact-weighted sum of the terminator directions and changes by under 2° per degree of tilt, while the cancellation reading jumps by at least 45° across the band. Negative control: a reading that follows the edge more parallel to the line disagrees with cornerDirection, which the same check rejects.',
+    () => control(every(grid([20, 25, 30, 35, 40, 42, 43, 44, 45, 46, 47, 48, 50, 55, 60, 65, 70], [2, 3]), ([phi, band]) => {
+      if (angDist(M.cornerDirection(phi, band), geoCancel(phi, band)) > 1e-9) return `cancellation ${M.cornerDirection(phi, band)} against the geometry ${geoCancel(phi, band)}`;
+      if (Math.abs(phi - 45) > band && M.cornerDirection(phi, band) !== (phi > 45 ? 0 : 270)) return 'not the winning edge outside the band';
+      if (angDist(V.C.averagingCorner(phi), geoAverage(phi)) > 1e-9) return `averaging ${V.C.averagingCorner(phi)} against the geometry ${geoAverage(phi)}`;
+      if (angDist(geoAverage(phi + 1), geoAverage(phi)) > 2) return 'averaging jumped';
+      return angDist(geoCancel(45 + band + 0.5, band), geoCancel(45 - band - 0.5, band)) >= 45 ? true : 'no snap';
+    }), () => angDist(M.cornerDirection(30, 2), geoCancel(30, 2, (a, b) => (a.angle < b.angle ? a : b))) > 1e-9, 'the more parallel edge'),
+  ),
+  'c12d4.salt': P('The pans weigh sin φ and cos φ: from the aperture\'s geometry each edge\'s contact weight |e·n| is sin φ (horizontal) and cos φ (vertical); the contact-weighted average of the terminator directions equals averagingCorner, lies between 270° and 360° and is the normal 315° at 45°; and outside the tie band the cancellation winner cornerDirection names is the heavier pan\'s direction. Negative control: the lighter pan\'s direction disagrees with cornerDirection, which the same check rejects.',
+    () => control(every(grid([10, 20, 30, 38, 45, 52, 60, 70, 80, 85], [0, 3]), ([phi, band]) => {
+      const [h, v] = terminators(phi); const s = Math.sin((phi * Math.PI) / 180); const c = Math.cos((phi * Math.PI) / 180);
+      if (!near(h.weight, s, 1e-12) || !near(v.weight, c, 1e-12)) return 'contact weights';
+      const a = geoAverage(phi);
+      if (angDist(a, V.C.averagingCorner(phi)) > 1e-9) return `averaging ${V.C.averagingCorner(phi)} against ${a}`;
       if (!(a >= 270 - 1e-9 && a <= 360 + 1e-9)) return 'outside the corner';
       if (phi === 45 && !near(a, 315, 1e-9)) return 'not the normal at 45°';
-      const win = M.cornerDirection(phi, band);
-      if (Math.abs(phi - 45) > band && win !== (s > c ? 0 : 270)) return 'the lighter pan won';
+      if (Math.abs(phi - 45) > band && M.cornerDirection(phi, band) !== (h.weight > v.weight ? h : v).dir) return 'the lighter pan won';
       return true;
-    })),
+    }), () => { const [h, v] = terminators(30); return M.cornerDirection(30, 0) !== (h.weight > v.weight ? v : h).dir; }, 'the lighter pan'),
+  ),
   'c12d4.ice': P('The panes split by depth: the gated dipole drives the input channel while it lasts and rebounds its opponent at offset, and with near-to-far inhibition any positive nudge to near-right gives near right over near left and far left over far right, with all four layer equations satisfied.',
     () => every(grid([0.5, 0.8, 0.9], [0.3, 0.5, 0.8], [0.02, 0.05, 0.2]), ([w, v, boost]) => {
       const r = M.transparencyScales({ w, v, boost });
@@ -137,14 +177,10 @@ export const PROOFS = Object.freeze({
       if (!(d.net > 0 && d.rebound > 0)) return 'dipole';
       return true;
     })),
-  'c12d4.glass': P('The rods rise together or slide apart: with weak (extrinsic) ends both bars move up as one at one depth for every bias up to 0.1; with strong ends the biased bar is seen near and the outcome flips with the bias\'s sign; with no bias it is unstable.',
-    () => every(grid([0.1, 0.2, 0.3, 0.5, 1, 1.2], [-0.1, -0.05, 0, 0.05, 0.1]), ([tw, b]) => {
-      const r = V.C.chopsticks({ termWeight: tw, bias: b });
-      if (tw <= 0.5) return r.state === 'together' && r.depths === 1 ? true : `weak ends gave ${r.state}`;
-      if (b === 0) return r.state === 'unstable' ? true : `no bias gave ${r.state}`;
-      if (r.state !== 'apart' || r.depths !== 2) return `strong ends gave ${r.state}`;
-      return r.near === (b > 0 ? 'A' : 'B') ? true : 'the wrong bar came near';
-    })),
+  'c12d4.glass': P('The rods rise together or slide apart: for terminator weights 0.1 to 1.2 and biases −0.1 to 0.1, while every bar\'s own vote stays below the crossing\'s (weight + |bias| < 1) both bars move up as one at one depth; with strong ends the biased bar is seen near and the mirror bias swaps the bars; with no bias it is unstable; and a bisection on the weight finds the bars part exactly at 1 − |bias| (to 1e-8). Negative control: a rule blind to the bias never brings either bar near, which the same check rejects.',
+    () => control(every(grid([0.1, 0.2, 0.3, 0.5, 1, 1.2], [-0.1, -0.05, 0, 0.05, 0.1]), ([tw, b]) => chopFault(tw, b) || true),
+      () => chopFault(1, 0.05, ({ termWeight }) => V.C.chopsticks({ termWeight, bias: 0 })) !== '', 'a rule blind to the bias'),
+  ),
 });
 
 // =============================================== barberpole motion =======================================================

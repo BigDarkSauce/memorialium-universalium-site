@@ -101,6 +101,46 @@ export const CAST = Object.freeze([
 const KS = Object.keys(LETTERS);
 const SETS4 = []; for (let a = 0; a < 8; a += 1) for (let b = a + 1; b < 8; b += 1) for (let c = b + 1; c < 8; c += 1) for (let d = c + 1; d < 8; d += 1) SETS4.push([KS[a], KS[b], KS[c], KS[d]]);
 const sameW = (x, y) => x.length === y.length && x.every((w, j) => JSON.stringify(w) === JSON.stringify(y[j]));
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/**
+ * A reach driven by its difference vector [ours, VITE-like]: dP/dt = D(T, P) from the origin, RK4 with step 0.01 for 20 units;
+ * `dv` computes D (differenceVector, or a deliberately wrong one). Returns the samples { P, D } every step.
+ */
+const REACHES = new Map();
+function reachRun(T, dv) {
+  if (!dv && REACHES.has(String(T))) return REACHES.get(String(T));
+  const own = !dv; dv = dv ?? ((t, p) => differenceVector(t, p).D);
+  const dt = 0.01; let p = [0, 0]; const out = [{ P: p, D: dv(T, p) }];
+  const add = (a, b, h) => [a[0] + h * b[0], a[1] + h * b[1]];
+  for (let s = 0; s < 2000; s += 1) {
+    const k1 = dv(T, p); const k2 = dv(T, add(p, k1, dt / 2)); const k3 = dv(T, add(p, k2, dt / 2)); const k4 = dv(T, add(p, k3, dt));
+    p = [p[0] + (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), p[1] + (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])]; out.push({ P: p, D: dv(T, p) });
+  }
+  if (own) REACHES.set(String(T), out);
+  return out;
+}
+/** Is a sampled reach straight toward T with |T - P| = |T|(1 - u), u = |P|/|T|, at the sample nearest each fraction? '' when so. */
+function reachFault(T, run, fractions) {
+  const L = Math.hypot(...T);
+  for (const f of fractions) {
+    const k = run.reduce((b, s, i) => (Math.abs(Math.hypot(...s.P) / L - f) < Math.abs(Math.hypot(...run[b].P) / L - f) ? i : b), 0);
+    const { P: p } = run[k]; const u = Math.hypot(...p) / L; const len = Math.hypot(T[0] - p[0], T[1] - p[1]);
+    if (Math.abs(T[0] * p[1] - T[1] * p[0]) > 1e-9 * L * L || Math.abs(len - L * (1 - u)) > 1e-9 * L) return `off the straight path at ${f}: P ${p}`;
+  }
+  return '';
+}
+/** The visual wiring as a graph [ours]: each half-field projects to the opposite hemisphere (its own with `uncrossed`); the callosum joins the two when intact. */
+function wiredReach(field, callosum, { uncrossed = false } = {}) {
+  const edges = { 'field:left': [uncrossed ? 'hemi:left' : 'hemi:right'], 'field:right': [uncrossed ? 'hemi:right' : 'hemi:left'], 'hemi:left': callosum ? ['hemi:right'] : [], 'hemi:right': callosum ? ['hemi:left'] : [] };
+  const first = edges[`field:${field}`][0]; const seen = new Set([first]); const queue = [first];
+  while (queue.length) for (const n of edges[queue.shift()]) if (!seen.has(n)) { seen.add(n); queue.push(n); }
+  return { reaches: first.slice(5), named: seen.has('hemi:left') };
+}
 export const PROOFS = Object.freeze({
   'c10d5.library': P('For twenty-four sets of four of our letters shown three times, then a fifth letter once (ART 1, vigilance 0.9): the new letter is learned in that one trial (its category\'s prototype becomes its overlap), and whenever it founds a new category every older prototype stays exactly as it was.',
     () => every(SETS4.filter((_, i) => i % 3 === 0).slice(0, 24), (S) => {
@@ -116,18 +156,24 @@ export const PROOFS = Object.freeze({
       for (let y = 0; y < Ls.length; y += 1) { const want = Ls[y] - (Ls[y] - w) * (1 - r) ** n; if (Math.abs(c.w[y] - want) > 1e-12) return `year ${y}`; w = want; }
       return Math.abs((Ls.at(-1) - c.w[0]) - (Ls.at(-1) - Ls[0])) < 1e-12 ? true : 'stale';
     })),
-  'c10d5.reach': P('Along a straight reach from the origin to targets in four directions, the difference vector T − P has length |T|(1 − u) at each fraction u of the way, and is zero exactly at arrival.',
-    () => every(grid([[3, 4], [-6, 8], [5, -12], [1, 1]], [0, 0.25, 0.5, 0.75, 1]), ([T, u]) => {
-      const Pp = T.map((x) => x * u); const d = differenceVector(T, Pp); const L = Math.hypot(...T) * (1 - u);
-      if (Math.abs(d.length - L) > 1e-12) return `length ${d.length}`;
-      return (d.length === 0) === (u === 1) ? true : 'zero away from arrival';
-    })),
-  'c10d5.hemispheres': P('Every flash and callosum: a flash reaches the hemisphere opposite its half-field, and it is named exactly when it reaches the left (speech) hemisphere or the callosum can carry it there.',
-    () => every(grid(['left', 'right'], [true, false]), ([field, callosum]) => {
-      const s = splitBrain({ field, callosum });
-      if (s.reaches === field) return 'not crossed';
-      return s.named === (field === 'right' || callosum) ? true : `${field}, callosum ${callosum}`;
-    }), { cases: 4, domain: 'half-field left or right × callosum intact or cut' }),
+  'c10d5.reach': P('The ruler shortens to zero exactly at arrival: a reach driven by its own difference vector (dP/dt = T − P from differenceVector, our VITE-like toy, RK4) toward targets in four directions stays on the straight path, so at a quarter, half and three quarters of the way the vector\'s length is |T|(1 − u) (u = |P|/|T|, to 1e-9), it shrinks every step and is never 0 before arrival, falls below 1e-6·|T| by t = 20, and is exactly 0 at the target; the film\'s printed lengths (5, 2.5, 0 at P = 0, halfway, T for T = (3, 4)) are re-derived. Negative control: a vector with its components swapped drives a reach off the straight path, which the same check rejects.',
+    () => control(every(grid([[3, 4], [-6, 8], [5, -12], [1, 1]], [0.25, 0.5, 0.75, 'shrink', 'arrival']), ([T, what]) => {
+      const run = reachRun(T); const L = Math.hypot(...T);
+      if (typeof what === 'number') { const f = reachFault(T, run, [what]); return f || true; }
+      if (what === 'shrink') return run.every((s, i) => i === 0 || Math.hypot(...s.D) < Math.hypot(...run[i - 1].D)) ? true : 'the vector grew';
+      if (run.some((s) => Math.hypot(...s.D) === 0)) return 'zero before arrival';
+      if (!(Math.hypot(...run.at(-1).D) < 1e-6 * L)) return 'did not arrive';
+      if (differenceVector(T, T).length !== 0) return 'not zero at the target';
+      return [[0, 0], [1.5, 2], [3, 4]].every((p, i) => Math.abs(differenceVector([3, 4], p).length - V.REACH[i].length) < 1e-12 && Math.abs(V.REACH[i].length - 5 * (1 - i / 2)) < 1e-12) ? true : 'printed lengths';
+    }), () => reachFault([3, 4], reachRun([3, 4], (t, p) => { const d = differenceVector(t, p).D; return [d[1], d[0]]; }), [0.25, 0.5, 0.75]) !== '', 'a swapped vector'),
+  ),
+  'c10d5.hemispheres': P('Every flash and callosum: splitBrain agrees with a search over our own wiring graph (each half-field projects to the opposite hemisphere, the callosum joins the two when intact, speech sits in the left): the flash reaches the hemisphere opposite its half-field and is named exactly when the search can get it to the left hemisphere; the film\'s printed cut cases are the graph\'s. Negative control: an uncrossed wiring (each field to its own side) gives a different answer, which the same comparison rejects.',
+    () => control(every(grid(['left', 'right'], [true, false]), ([field, callosum]) => {
+      const s = splitBrain({ field, callosum }); const g = wiredReach(field, callosum);
+      if (s.reaches !== g.reaches || s.named !== g.named) return `${field}, callosum ${callosum}: model ${JSON.stringify(s)}, graph ${JSON.stringify(g)}`;
+      if (!callosum && JSON.stringify(field === 'left' ? V.SPLIT.cutLeft : V.SPLIT.cutRight) !== JSON.stringify(g)) return 'printed cut case';
+      return true;
+    }), () => { const s = splitBrain({ field: 'left', callosum: false }); const g = wiredReach('left', false, { uncrossed: true }); return s.reaches !== g.reaches || s.named !== g.named; }, 'an uncrossed wiring'), { cases: 5, domain: 'half-field left or right × callosum intact or cut (4), plus one negative control' }),
 });
 
 // ---- sets ------------------------------------------------------------------------------------------------------------------

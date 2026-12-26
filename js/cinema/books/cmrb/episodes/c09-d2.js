@@ -9,6 +9,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
+import { RIG } from './c09-rigor.js';
 import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, txt } from './c09-kit.js';
 
 const { f2, f3 } = V;
@@ -116,35 +117,50 @@ export const CAST = Object.freeze([
     'c09d2.carousel', 'A carousel turns on purpose; recoding is a failure of the learning law, and our chain is one of infinitely many.'),
 ]);
 
+const { control, listOf } = RIG;
+/** Angular distance in degrees on the circle (an independent measure of nearness to the cosine the drift compares). */
+const apart = (a, b) => { const d = Math.abs((((a - b) % 360) + 540) % 360 - 180); return d; };
+/**
+ * The dune walk replayed here by angular distance: the nearer category wins (ties to the first) and moves `copy` of the way
+ * onto the input (1: it copies it); then the first input returns to whichever category is now nearer.
+ */
+const walk = (start, rival, inputs, copy = 1) => {
+  let z = [start, rival]; const winners = [];
+  for (const x of inputs) { const w = apart(x, z[1]) < apart(x, z[0]) ? 1 : 0; winners.push(w); z = z.map((v, j) => (j === w ? v + copy * (x - v) : v)); }
+  return { winners, z, recall: apart(start, z[1]) < apart(start, z[0]) ? 1 : 0 };
+};
 export const PROOFS = Object.freeze({
-  'c09d2.sand': P('The dune walks because the winner copies: at every step the winner is the category with the larger cosine and it moves exactly onto the input; the first input returns to whichever category is now nearer, which after a walk of 100° is the rival.',
-    () => every(grid([0, 10], [-60, -90, -120], [10, 20, 25], [4, 5]), ([start, rival, step, n]) => {
-      const inputs = Array.from({ length: n }, (_, k) => start + step * (k + 1)); const r = V.C.drift({ start, rival, inputs });
-      let z = [start, rival];
-      for (const s of r.steps) {
-        const T = [Math.cos(((s.input - z[0]) * Math.PI) / 180), Math.cos(((s.input - z[1]) * Math.PI) / 180)];
-        if (s.winner !== (T[1] > T[0] ? 1 : 0)) return 'not the larger cosine';
-        if (s.z[s.winner] !== s.input) return 'the winner did not copy the input';
-        z = s.z;
-      }
-      const near0 = Math.cos(((start - z[0]) * Math.PI) / 180) >= Math.cos(((start - z[1]) * Math.PI) / 180) ? 0 : 1;
-      if (r.recall.winner !== near0) return 'recall';
-      if (step * n >= 100 && rival === -60 && r.recall.winner !== 1) return 'a 100° walk kept its first input';
-      return true;
-    })),
-  'c09d2.stencil': P('A stencil only loses holes: in every presentation of our letters at every vigilance and order, a refined prototype is a subset of the one before and equals I ∧ w; a new category starts exactly at the input.',
-    () => every(grid([0.3, 0.5, 0.65, 0.8, 0.95], [0, 1, 2, 3]), ([rho, o]) => {
-      const list = o === 0 ? V.LETTERS : o === 1 ? [...V.LETTERS].reverse() : [...V.LETTERS.slice(o * 2), ...V.LETTERS.slice(0, o * 2)];
-      const W = [];
-      for (const s of V.A.art1(list, { rho }).trace) {
-        const I = list.find((x) => x.id === s.id).v;
-        if (s.isNew) { if (s.w.some((x, i) => x !== I[i])) return 'a new stencil is not the letter'; W[s.chosen] = s.w; continue; }
-        const before = W[s.chosen]; if (s.w.some((x, i) => x && !before[i])) return 'a stencil gained a hole';
-        if (s.w.some((x, i) => x !== (I[i] && before[i] ? 1 : 0))) return 'not I ∧ w';
-        W[s.chosen] = s.w;
-      }
-      return true;
-    })),
+  'c09d2.sand': P('The dune walks because the winner copies: for 36 walks (two starts, three rivals, three step sizes, four or five steps) c09-art.drift agrees, step by step, with a walk replayed here by angular distance on the circle (the nearer category wins and lands exactly on the input), and the first input returns to whichever category the replay finds nearer; on the film\'s walk (20° steps to 100°, rival at −60°) that is the rival. Negative control: on the film\'s inputs a winner that moves only a quarter of the way keeps the first input, which the rival-takes-it check rejects.',
+    () => {
+      const r = every(grid([0, 10], [-60, -90, -120], [10, 20, 25], [4, 5]), ([start, rival, step, n]) => {
+        const inputs = Array.from({ length: n }, (_, k) => start + step * (k + 1)); const d = V.C.drift({ start, rival, inputs }); const mine = walk(start, rival, inputs);
+        for (let k = 0; k < n; k++) {
+          if (d.steps[k].winner !== mine.winners[k]) return `step ${k}: not the nearer category`;
+          if (d.steps[k].z[mine.winners[k]] !== inputs[k]) return 'the winner did not copy the input';
+        }
+        if (d.steps[n - 1].z.some((v, j) => Math.abs(v - mine.z[j]) > 1e-12)) return 'the walks ended apart';
+        return d.recall.winner === mine.recall ? true : 'recall is not the nearer category';
+      });
+      const film = V.C.drift();
+      if (r.ok && film.recall.winner !== 1) return { ok: false, cases: r.cases, fault: 'the film\'s walk kept its first input' };
+      return control(r, () => walk(0, -60, [20, 40, 60, 80, 100], 0.25).recall !== 1, 'a winner that moves a quarter of the way still lost its first input');
+    }),
+  'c09d2.stencil': P('A stencil only loses holes: in 20 ART 1 runs of our letters (five vigilances, four orders), replaying each category\'s prototype here, a refined prototype is a subset of the one before and equals I ∧ w, and a new category starts exactly at the input. Negative control: learning without matching (rule replace) gains holes, which the same check rejects.',
+    () => {
+      const check = (list, rho, rule) => {
+        const W = [];
+        for (const s of V.A.art1(list, { rho, rule }).trace) {
+          const I = list.find((x) => x.id === s.id).v;
+          if (s.isNew) { if (s.w.some((x, i) => x !== I[i])) return 'a new stencil is not the letter'; W[s.chosen] = s.w; continue; }
+          const before = W[s.chosen]; if (s.w.some((x, i) => x && !before[i])) return 'a stencil gained a hole';
+          if (s.w.some((x, i) => x !== (I[i] && before[i] ? 1 : 0))) return 'not I ∧ w';
+          W[s.chosen] = s.w;
+        }
+        return true;
+      };
+      const r = every(grid([0.3, 0.5, 0.65, 0.8, 0.95], [0, 1, 2, 3]), ([rho, o]) => check(listOf(o), rho));
+      return control(r, () => check(V.LETTERS, 0, 'replace') !== true, 'replacing prototypes never gained a hole');
+    }),
   'c09d2.chalk': P('Every hole falls on chalk: at every vigilance and order, each letter whose last presentation resonated with a category contains that category\'s final prototype.',
     () => every(grid([0.3, 0.4, 0.5, 0.55, 0.6, 0.7, 0.8, 0.9, 1], [0, 1, 2, 3]), ([rho, o]) => {
       const list = o === 0 ? V.LETTERS : o === 1 ? [...V.LETTERS].reverse() : [...V.LETTERS.slice(o * 2), ...V.LETTERS.slice(0, o * 2)];

@@ -219,6 +219,19 @@ export const CREDIT = Object.freeze({
 });
 
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
+/**
+ * Two transmitter gates dy/dt = A(B − y) − S·y integrated by RK4 [an independent route to partialReward]: equilibrated to
+ * signals `before` (ON, OFF) for 40/A, then switched to `after`; returns the net output S1·y1 − S2·y2 at the switch and
+ * long after it.
+ */
+function gatesRun(before, after, { A, B }, dt = 0.002) {
+  const step = (y, S) => { const d = (v) => A * (B - v) - S * v; const k1 = d(y); const k2 = d(y + 0.5 * dt * k1); const k3 = d(y + 0.5 * dt * k2); const k4 = d(y + dt * k3); return y + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4); };
+  let y1 = 0; let y2 = 0; const n = Math.round(40 / A / dt);
+  for (let q = 0; q < n; q += 1) { y1 = step(y1, before[0]); y2 = step(y2, before[1]); }
+  const onset = after[0] * y1 - after[1] * y2;
+  for (let q = 0; q < n; q += 1) { y1 = step(y1, after[0]); y2 = step(y2, after[1]); }
+  return { onset, settled: after[0] * y1 - after[1] * y2 };
+}
 const simpson = (f, a, b, n = 4000) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i += 1) s += (i % 2 ? 4 : 2) * f(a + i * h); return (s * h) / 3; };
 
 export const PROOFS = Object.freeze({
@@ -240,23 +253,32 @@ export const PROOFS = Object.freeze({
       if ((r.renormPeak > 1) !== (r.areaRatio > r.contrastNeeds)) return 'contrast condition fails';
       return true;
     })),
-  'c04d1.partial-reward': P('The second sluice is the rebound: when an expected non-reward Jn has drained the frustration gate, reward onset gives (I+J)·y − I·y_drained, above the continuous (I+J)·y − I·y by exactly I·(y − y_drained), while both settle to the same steady ON.',
+  'c04d1.partial-reward': P('The second sluice is the rebound: for 24 arousals, rewards and expected non-rewards, two transmitter gates integrated by RK4 (OFF gate first drained by I + Jn, or only by I on continuous reward, then reward I + J on ON and I on OFF) give onsets equal to dipole.partialReward\'s, the partial onset above the continuous one by I·(y − y_drained) with y = AB/(A + I), y_drained = AB/(A + I + Jn), and both settling to the same steady ON A²B·J/((A + I)(A + I + J)).',
     () => every(grid([0.25, 0.5, 1, 2], [0.5, 1, 2], [0.5, 1]), ([I, J, Jn]) => {
       const A = 1; const B = 1; const r = dipole.partialReward({ I, J, Jn, A, B });
+      const part = gatesRun([I, I + Jn], [I + J, I], { A, B }); const cont = gatesRun([I, I], [I + J, I], { A, B });
+      if (Math.abs(part.onset - r.partialOnset) > 1e-9 || Math.abs(cont.onset - r.continuousOnset) > 1e-9) return `onsets ${part.onset}, ${cont.onset}`;
       const y = (A * B) / (A + I); const yd = (A * B) / (A + I + Jn);
-      if (!(r.partialOnset > r.continuousOnset)) return 'no boost';
-      if (Math.abs(r.excess - I * (y - yd)) > 1e-12) return `excess ${r.excess}`;
-      if (Math.abs(r.steady - dipole.steady({ I, J, A, B }).on) > 1e-12) return 'steady differs';
-      return true;
+      if (!(part.onset > cont.onset) || Math.abs(part.onset - cont.onset - I * (y - yd)) > 1e-9) return `excess ${part.onset - cont.onset}`;
+      const on = (A * A * B * J) / ((A + I) * (A + I + J));
+      return (Math.abs(part.settled - on) < 1e-9 && Math.abs(cont.settled - on) < 1e-9 && Math.abs(r.steady - on) < 1e-12) || 'steady differs';
     })),
-  'c04d1.shuttle-box': P('The seesaw is relief minus learned fear of the refuge: while arousal is below the gate rate (I < A) the dipole\'s relief is smaller than the shock\'s fear, so as fear of the refuge grows the net motivation falls every crossing and reaches zero within sixty.',
-    () => every(grid([0.1, 0.25, 0.5, 0.8], [0.1, 0.3, 0.5, 0.7, 0.9], [1, 2]), ([I, rate, J]) => {
-      const s = shuttle(60, { I, J, A: 1, B: 1, rate });
-      if (!(s.relief < s.fearMax)) return 'relief not below fear';
-      for (let k = 1; k < s.net.length; k += 1) if (!(s.net[k] <= s.net[k - 1])) return `net rose at ${k}`;
-      if (s.stopsAt < 0) return 'motivation never ran out';
-      return true;
-    })),
+  'c04d1.shuttle-box': P('The seesaw is relief minus learned fear of the refuge: for 40 arousals below the gate rate (I < A), rates and shocks, the relief and the shock\'s fear the toy uses equal the rebound and ON of the dipole run by RK4 (dipole.simulate), relief is below fear, the net motivation falls at every crossing until it runs out (and never rises after), and it first reaches zero at the crossing the closed form k* = ⌈ln(1 − relief/fear)/ln(1 − rate)⌉ predicts (either side of an exact tie), within sixty. Negative control: with arousal above the gate rate (I = 1.5 A) relief exceeds fear and motivation never runs out, which the same test reports.',
+    () => {
+      const runDipole = (I, J) => { const dt = 0.002; const run = dipole.simulate({ I: [[0, I]], J: [[0, 0], [1, J], [31, 0]] }, { A: 1, B: 1, dt, T: 31.01 }); const k = Math.round(31 / dt); return { on: run.net[k - 1], rebound: -run.net[k] }; };
+      const r = every(grid([0.1, 0.25, 0.5, 0.8], [0.1, 0.3, 0.5, 0.7, 0.9], [1, 2]), ([I, rate, J]) => {
+        const s = shuttle(60, { I, J, A: 1, B: 1, rate }); const d = runDipole(I, J);
+        if (Math.abs(s.relief - d.rebound) > 1e-6 || Math.abs(s.fearMax - d.on) > 1e-6) return `toy ${s.relief}/${s.fearMax} vs RK4 ${d.rebound}/${d.on}`;
+        if (!(s.relief < s.fearMax)) return 'relief not below fear';
+        for (let k = 1; k < s.net.length; k += 1) if (!(s.net[k] <= s.net[k - 1]) || (k <= s.stopsAt && !(s.net[k] < s.net[k - 1]))) return `net did not fall at ${k}`;
+        const x = Math.log(1 - s.relief / s.fearMax) / Math.log(1 - rate); const kStar = Math.ceil(x) - 1;
+        const tie = Math.abs(x - Math.round(x)) < 1e-9; // fear equals relief exactly at a crossing: rounding decides which side
+        return (s.stopsAt >= 0 && (s.stopsAt === kStar || (tie && s.stopsAt === Math.round(x)))) || `stops at ${s.stopsAt}, closed form ${kStar}`;
+      });
+      if (!r.ok) return r;
+      const neg = shuttle(60, { I: 1.5, J: 1, A: 1, B: 1, rate: 0.5 });
+      return neg.relief > neg.fearMax && neg.stopsAt === -1 ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: 'negative control: motivation ran out above the gate rate' };
+    }),
 });
 
 export const CAST = Object.freeze([

@@ -126,6 +126,12 @@ function pScan(f, k, p) {
 const homes = (run, views) => new Set(views.map((v) => run.categories.findIndex((c) => c.includes(v)))).size;
 const POLYS = grid([3, 4, 5, 6, 7], [[1, 1], [1, 0.6], [1.3, 0.8], [0.7, 1.2]]).map(([n, [a, b]]) => Array.from({ length: n }, (_, i) => { const t = (2 * Math.PI * i) / n; const r = i % 2 ? a : b; return [r * Math.cos(t), r * Math.sin(t)]; }));
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
 export const PROOFS = Object.freeze({
   'c10d3.surface-contours': P('For surfaces of several widths and places on a line of cells: filled in within a closed boundary, the contour at both rims is at least 0.45 (of the filled level) and zero inside; within an open boundary it never exceeds 0.05 anywhere.',
     () => every(grid([24, 30], [[4, 10], [6, 14], [7, 17], [9, 15], [5, 20]], [true, false]), ([n, [a, b], closed]) => {
@@ -143,13 +149,16 @@ export const PROOFS = Object.freeze({
       if (!seq.slice(0, poly.length).every((i) => i % 2 === 0)) return 'a midpoint before a corner';
       return seq.every((i, k) => k === 0 || s[seq[k - 1]] >= s[i]) ? true : 'not by salience';
     })),
-  'c10d3.predictive-remapping': P('For surfaces at retinal −10° to +10°, eyes at −4° to +4° and saccades of −6° or +5°: with the outflow command the head-centred place during the saccade equals the place before it; without it, it is off by exactly the saccade; and the gain-field population decodes the place after the saccade within 0.1°.',
-    () => every(grid([-10, -4, 4, 10], [-4, 0, 4], [-6, 5]), ([r, e, s]) => {
+  'c10d3.predictive-remapping': P('For surfaces at retinal −10° to +10°, eyes at −4° to +4° and saccades of −6° or +5°, the head-centred places remap prints are read back by the gain-field population (LIP units with Gaussian retinal × eye tuning): it decodes remap\'s place before the saccade from (retinal, eye); during the saccade with the outflow command (eye and retinal place both updated) it decodes the same place, which is remap\'s predictive reading; without it (eye updated, image not yet moved) it decodes a place off by the saccade, remap\'s late reading; each within 0.1°. Negative control: a reading that moves the image but not the eye is off by the saccade too, which the check that the shroud holds rejects.',
+    () => control(every(grid([-10, -4, 4, 10], [-4, 0, 4], [-6, 5]), ([r, e, s]) => {
       const a = remap({ retinal: r, eye: e, saccade: s, predictive: true }); const b = remap({ retinal: r, eye: e, saccade: s, predictive: false });
-      if (a.during !== a.before || !a.shroudHolds) return 'predictive slipped';
-      if (b.during - b.before !== s || b.shroudHolds) return 'late not off by the saccade';
-      return Math.abs(gainField(r - s, e + s).head - a.before) < 0.1 ? true : 'decode';
-    })),
+      const before = gainField(r, e).head; const pred = gainField(r - s, e + s).head; const late = gainField(r, e + s).head;
+      if (Math.abs(before - a.before) >= 0.1) return `decoded ${before} before, remap ${a.before}`;
+      if (Math.abs(pred - a.during) >= 0.1 || Math.abs(pred - before) >= 0.1 || !a.shroudHolds) return `predictive: decoded ${pred}, remap ${a.during}`;
+      if (Math.abs(late - b.during) >= 0.1 || Math.abs(late - before - s) >= 0.1 || b.shroudHolds) return `late: decoded ${late}, remap ${b.during}`;
+      return true;
+    }), () => Math.abs(gainField(4 - 5, 0).head - gainField(4, 0).head) >= 0.1, 'an image moved without the eye still held the place'),
+  ),
   'c10d3.partscan-view': P('For an object P seen first at the fovea (one to three views), then other objects (one to three), then in the periphery (one to three views), then foveated again: without integrators P\'s views end in two categories; with integrators, in one.',
     () => every(grid([1, 2, 3], [1, 2, 3], [1, 2, 3]), ([f, k, p]) => {
       const { ev, mine } = pScan(f, k, p);

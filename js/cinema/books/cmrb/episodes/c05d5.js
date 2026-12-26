@@ -201,11 +201,14 @@ export const PROOFS = Object.freeze({
       if (theta >= d.start) return d.dwell === 0 ? true : 'held above the start';
       return Math.abs(d.dwell - C.shroudDwellRun({ S, theta })) <= 0.002 ? true : `closed ${d.dwell} against the run`;
     })),
-  'c05d5.perspective-t': P('At a T-junction the stem is broken, not the top: for 24 stem and top strengths and k, the stem loses at least as much as the top, and the end gap opens exactly when stem <= k · top.',
-    () => every(grid([0.2, 0.4, 0.6], [1, 0.8], [0.3, 0.5, 0.7, 0.9]), ([stem, top, k]) => {
-      const r = boundaryContrast({ strong: top, weak: stem, k });
+  'c05d5.perspective-t': P('At a T-junction the stem is broken, not the top: for 24 stem and top strengths and k, the stem loses at least as much as the top, and the least k that opens the end gap, found by bisection on boundaryContrast, equals the hand-solved stem/top (to 1e-12), the gap open exactly for k at or above it; a rule that breaks the top instead is rejected.',
+    () => every([...grid([0.2, 0.4, 0.6], [1, 0.8], [0.3, 0.5, 0.7, 0.9]), 'control'], (c) => {
+      if (c === 'control') return boundaryContrast({ strong: 0.4, weak: 1, k: 0.5 }).weak > 0 ? true : 'the top broke';
+      const [stem, top, k] = c; const r = boundaryContrast({ strong: top, weak: stem, k });
       if (!(stem - r.weak >= top - r.strong - 1e-12)) return 'the top lost more';
-      return (r.weak === 0) === (stem <= k * top + 1e-12) ? true : 'gap rule broken';
+      let lo = 0; let hi = 1; for (let i = 0; i < 60; i += 1) { const m = (lo + hi) / 2; if (boundaryContrast({ strong: top, weak: stem, k: m }).weak === 0) hi = m; else lo = m; }
+      if (Math.abs(hi - stem / top) > 1e-12) return `gap opens at ${hi}, not ${stem / top}`;
+      return (r.weak === 0) === (k >= hi - 1e-12) ? true : 'gap rule broken';
     })),
   'c05d5.monet-gist': P('The coarse throws carry the gist: for 20 lightings of our facade (sunset to noon), the picture averaged in 2 × 2 throws correlates with the full one above 0.85, and averaging in 3 × 3 and 4 × 4 throws never matches better (detail is lost as throws widen).',
     () => every(Array.from({ length: 20 }, (_, i) => i / 19), (sun) => {

@@ -33,15 +33,18 @@ export const PROOFS = Object.freeze({
       if (!near(st.rebound / st.on, I / A, 1e-12)) return 'ratio is not I/A';
       return true;
     })),
-  'c04.relief': P('The balance tips by the dipole\'s net output: fear while the shock lasts, past level to relief just after (only if the tonic arousal I > 0), and the relief dies away at rate A + I, under 1% of itself after 5/(A + I).',
+  'c04.relief': P('The balance tips by the dipole\'s net output: run by RK4 (shock J switched on after rest, held, then off), the net output is positive while the shock lasts and equals the closed form ON; just after offset it swings past level to the relief AB·I·J/((A + I)(A + I + J)) only if the tonic arousal I > 0 (with I = 0 it stays exactly level); the relief follows e^{−(A + I)t} at t = 1/(A + I) and is under 1% of itself, still positive, after 5/(A + I).',
     () => every(grid([0, 0.25, 0.5, 1, 2], [0.5, 1, 2], [[1, 1], [2, 0.5]]), ([I, J, [A, B]]) => {
-      const st = dipole.steady({ I, J, A, B });
-      if (!(st.on > 0)) return 'no fear while the shock lasts';
-      if (I === 0) return st.rebound === 0 ? true : 'a rebound without arousal';
-      if (!(st.rebound > 0)) return 'no relief at offset';
-      const later = dipole.offsetRebound(5 / (A + I), { I, J, A, B });
-      if (!(later < 0.01 * st.rebound && later > 0)) return `relief does not fade: ${later}`;
-      return true;
+      const dt = 0.002; const off = Math.ceil(30 / A) + 1; const t1 = Math.round(1 / (A + I) / dt); const t5 = Math.round(5 / (A + I) / dt);
+      const run = dipole.simulate({ I: [[0, I]], J: [[0, 0], [1, J], [off, 0]] }, { A, B, dt, T: off + (t5 + 2) * dt });
+      const k = Math.round(off / dt); const den = (A + I) * (A + I + J);
+      if (!(run.net[k - 1] > 0) || !near(run.net[k - 1], (A * A * B * J) / den, 1e-6)) return `fear ${run.net[k - 1]} while the shock lasts`;
+      const relief = -run.net[k];
+      if (I === 0) return Math.abs(relief) < 1e-12 && Math.abs(run.net[k + t5]) < 1e-12 ? true : `a rebound without arousal: ${relief}`;
+      if (!(relief > 0) || !near(relief, (A * B * I * J) / den, 1e-6)) return `relief ${relief}`;
+      if (!near(-run.net[k + t1], relief * Math.exp(-(A + I) * t1 * dt), 1e-6)) return 'relief does not decay at A + I';
+      const later = -run.net[k + t5];
+      return (later < 0.01 * relief && later > 0) || `relief does not fade: ${later}`;
     })),
   'c04.blocking': P('Lantern brightness is the learned weight of our surprise rule: after a buzzer has learned a shock, a light added before the same shock stays dark (|w| < 0.01); a larger shock lights it (fear, w > 0), a smaller one gives it a relief weight (w < 0).',
     () => every(grid([1, 2], [0.2, 0.5, 1, 1.5, 2, 3], [0.3, 0.5]), ([first, ratio, rate]) => {

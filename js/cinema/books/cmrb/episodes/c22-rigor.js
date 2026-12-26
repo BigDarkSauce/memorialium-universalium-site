@@ -49,14 +49,14 @@ export const PROOFS = Object.freeze({
         prevRatio = ratio; return true;
       });
     }),
-  'c22.hillside-fire': P('Fire needs smoke that spreads farther: for A_x 0.5, 1, 2, A_y 1.5 to 4 (A_y > A_x) and D_y 5 to 40 with D_x = 1 (60 cases), the corrected flat state is stable without diffusion (trace A_x − A_y < 0) while the printed −A_y x has trace +A_x > 0; and a mode grows (the largest eigenvalue of J − diag(D_x q, D_y q) is positive somewhere on a scan of q, computed apart from morph.js) exactly when gmBand finds a band and exactly when D_y > D_x A_y (3 + 2√2)/A_x.',
+  'c22.hillside-fire': P('Fire needs smoke that spreads farther: for A_x 0.5, 1, 2, A_y 1.5 to 4 (A_y > A_x) and D_y 5 to 40 with D_x = 1 (50 cases, both sides of the threshold present), the corrected flat state is stable without diffusion (trace A_x − A_y < 0) while the printed −A_y x has trace +A_x > 0; and a mode grows (the largest eigenvalue of J − diag(D_x q, D_y q) is positive somewhere on a scan of q, computed apart from morph.js) exactly when gmBand finds a band and exactly when D_y > D_x A_y (3 + 2√2)/A_x; a case within 0.05 of the threshold would fail as undecidable rather than pass.',
     () => every(gridOf([0.5, 1, 2], [1.5, 2, 3, 4], [5, 10, 20, 30, 40]).filter(([ax, ay]) => ay > ax), ([Ax, Ay, Dy]) => {
       const p = { Ax, Ay, Dx: 1, Dy }; const J = gmJacobian(p).J; const Jp = gmJacobian(p, { printed: true });
       if (!near(J[0][0] + J[1][1], Ax - Ay, 1e-12) || !(Ax - Ay < 0)) return 'corrected trace';
       if (!(Jp.trace > 0)) return 'printed trace';
       let grows = false; for (let q = 0.0005; q < 6; q += 0.0005) if (lead(J[0][0] - q, J[0][1], J[1][0], J[1][1] - Dy * q) > 1e-12) { grows = true; break; }
       const crit = Dy > gmCriticalDy(p); const band = gmBand(p) !== null;
-      if (Math.abs(Dy - gmCriticalDy(p)) < 0.05) return true;
+      if (Math.abs(Dy - gmCriticalDy(p)) < 0.05) return `D_y ${Dy} too near the threshold to decide`;
       return grows === band && band === crit ? true : `grows ${grows}, band ${band}, above ${crit}`;
     })),
   'c22.balance': P('Three memories keep three clocks: for STM inputs 4, 9, 19, MTM signals 0.2, 0.4, 0.9 and LTM rates 0.01, 0.02, 0.05 (27 cases), RK4 runs of the shunting cell, the habituative gate and the instar trace each cover 90% of their change in ln 10 / rate within 0.1%, and the clocks come out ordered STM < MTM < LTM.',
@@ -65,12 +65,19 @@ export const PROOFS = Object.freeze({
       for (const m of [c.stm, c.mtm, c.ltm]) if (!near(m.t, Math.LN10 / m.rate, 1e-3 * m.t)) return `${m.t} vs ${Math.LN10 / m.rate}`;
       return c.stm.t < c.mtm.t && c.mtm.t < c.ltm.t ? true : 'order';
     })),
-  'c22d2.french-flag': P('The flag keeps its proportions: for 12, 24 and 48 cells at input strengths 0.5 to 50 (24 cases), every band the shunting reading colours lies within one cell of n/3 (a cell at a band edge may flip), every share x_i/Σx equals I_i/I within 10⁻¹², the total stays under B = 1, and the thresholds fixed for 12 cells miss n/3 by more than one cell at 24 cells and beyond.',
+  'c22d2.french-flag': P('The flag keeps its proportions: for 12, 24 and 48 cells at input strengths 0.5 to 50 (24 cases), the tissue integrated by RK4 (dx_i/dt = −x_i + (1 − x_i) I_i − x_i Σ_{k≠i} I_k from rest, to 40 time constants) settles on the shunting equilibrium morph.flag reads (to 1e-9), each share x_i/Σx equals I_i/I (to 1e-9), the bands it colours by x_i/max x lie within one cell of n/3 and differ from morph.flag\'s bands by at most that one edge cell (a cell sitting exactly on a threshold, as cell 5 of 12 does, may flip on a rounding difference), the total stays under B = 1, and (a negative control) the absolute thresholds fixed for 12 cells miss n/3 by more than one cell at 24 cells and beyond.',
     () => every(gridOf([12, 24, 48], [0.5, 1, 2, 3, 5, 10, 20, 50]), ([n, k]) => {
-      const f = flag(n, k); if (!f.bands.every((b) => Math.abs(b - n / 3) <= 1)) return `bands ${f.bands}`;
-      const I = flagInput(n, k); const tot = I.reduce((a, b) => a + b, 0); const sx = f.x.reduce((a, b) => a + b, 0);
-      if (!f.x.every((v, i) => near(v / sx, I[i] / tot, 1e-12))) return 'share';
+      const I = flagInput(n, k); const tot = I.reduce((a, b) => a + b, 0); const dt = 0.2 / (1 + tot);
+      const x = Array.from(rk4((s, o) => { for (let i = 0; i < n; i += 1) o[i] = -s[i] + (1 - s[i]) * I[i] - s[i] * (tot - I[i]); }, I.map(() => 0), dt, 200));
+      const f = flag(n, k);
+      if (!x.every((v, i) => near(v, f.x[i], 1e-9))) return 'RK4 tissue against the equilibrium';
+      const sx = x.reduce((a, b) => a + b, 0);
+      if (!x.every((v, i) => near(v / sx, I[i] / tot, 1e-9))) return 'share';
       if (!(sx < 1)) return 'total';
+      const mx = Math.max(...x); const col = x.map((v) => (v / mx > Math.exp(-2 / 3) ? 'B' : v / mx > Math.exp(-4 / 3) ? 'W' : 'R'));
+      const bands = ['B', 'W', 'R'].map((c) => col.filter((v) => v === c).length);
+      if (!bands.every((b) => Math.abs(b - n / 3) <= 1)) return `bands ${bands}`;
+      if (bands.some((b, i) => Math.abs(b - f.bands[i]) > 1)) return `RK4 bands ${bands} against flag ${f.bands}`;
       if (n >= 24 && absoluteFlag(n, k).bands.every((b) => Math.abs(b - n / 3) <= 1)) return `absolute kept the flag: ${absoluteFlag(n, k).bands}`;
       return true;
     })),
@@ -113,13 +120,18 @@ export const PROOFS = Object.freeze({
       if (!(Math.abs(two.net[n][0]) < one.net[n][0] && Math.abs(two.net[n][1]) < Math.abs(one.net[n][1]))) return 'two-way not smaller';
       return Math.abs(two.net[n][0]) <= Math.abs(two.net[Math.max(1, n - 2)][0]) + 1e-15 ? true : 'not shrinking';
     })),
-  'c22d1.runway': P('Shock on the runway enlarges the relief at the hut: for tonic arousal I 0.5, 1, 1.5, 2, 3 and runway shocks J rising 0.5 → 1 → 2 → 3 → 4 (20 steps), the gated dipole\'s relief rebound equals A B f(I)(f(I + J) − f(I))/((A + f(I))(A + f(I + J))) computed by hand and grows at every step.',
-    () => every(gridOf([0.5, 1, 1.5, 2, 3], [[0.5, 1], [1, 2], [2, 3], [3, 4]]), ([I, [J1, J2]]) => {
-      const hand = (J) => (I * J) / ((1 + I) * (1 + I + J));
-      const r1 = steady({ I, J: J1, A: 1, B: 1 }).rebound; const r2 = steady({ I, J: J2, A: 1, B: 1 }).rebound;
-      if (!near(r1, hand(J1), 1e-12) || !near(r2, hand(J2), 1e-12)) return 'closed form';
-      return r2 > r1 ? true : `rebound ${r2} not above ${r1}`;
-    })),
+  'c22d1.runway': P('Shock on the runway enlarges the relief at the hut: for tonic arousal I 0.5, 1, 1.5, 2, 3 and runway shocks J rising 0.5 → 1 → 2 → 3 → 4 (20 steps), the relief rebound found by integrating the two habituative gates with RK4 (dy/dt = A(B − y) − S·y with S = I + J in the fear channel and S = I in the relief channel, A = B = 1, to t = 40) and then switching J off, f(I)(y₂ − y₁), equals the gated dipole\'s closed form (dipole.steady) and A B f(I)(f(I + J) − f(I))/((A + f(I))(A + f(I + J))) worked by hand to 1e-9, and grows at every step; a negative control: an ungated dipole (transmitter never used up) gives no rebound, so the growth check rejects it.',
+    () => {
+      const gated = (I, J, use = true) => { const y = rk4((s, o) => { o[0] = use ? 1 - s[0] - (I + J) * s[0] : 0; o[1] = use ? 1 - s[1] - I * s[1] : 0; }, [1, 1], 0.01, 4000); return I * (y[1] - y[0]); };
+      const hand = (I, J) => (I * J) / ((1 + I) * (1 + I + J));
+      const cases = gridOf([0.5, 1, 1.5, 2, 3], [[0.5, 1], [1, 2], [2, 3], [3, 4]]).map(([I, [J1, J2]]) => () => {
+        const r1 = gated(I, J1); const r2 = gated(I, J2);
+        for (const [J, r] of [[J1, r1], [J2, r2]]) if (!near(r, steady({ I, J, A: 1, B: 1 }).rebound, 1e-9) || !near(r, hand(I, J), 1e-9)) return `I ${I}, J ${J}: RK4 ${r} against closed form ${steady({ I, J, A: 1, B: 1 }).rebound}`;
+        return r2 > r1 || `I ${I}: rebound ${r2} not above ${r1}`;
+      });
+      cases.push(() => !(gated(1, 2, false) > gated(1, 1, false)) || 'an ungated dipole passed the growth check');
+      return every(cases, (f) => f());
+    }),
   'c22d1.adaptive-resonance': P('Wide nets first, finer nets on demand: for vigilance 0.05 to 1.00 in steps of 0.05 (20 cases), ART 1 with fast learning on eight letters gives every category the exact AND of the letters it holds, never fewer categories at a higher vigilance than at a lower one, and more nets at 1 than at the lowest.',
     () => {
       const list = ['A', 'C', 'E', 'F', 'H', 'B', 'D', 'G'].map(L); let prev = 0;
@@ -138,12 +150,21 @@ export const PROOFS = Object.freeze({
       for (let i = 0; i + 2 < n; i += 1) if (!(z[items[i] + items[i + 2]] > z[items[i + 2] + items[i]])) return `${items[i]}${items[i + 2]}`;
       return true;
     })),
-  'c22d3.dimensions-space': P('A synergy sweeps one dimension: for twenty targets around the start, a VITE reach (α = 30, GO g = 1) moves both coordinates on one GO signal, so the hand stays on the straight line to the target within 10⁻⁹ of its length and arrives within 2% of it in both coordinates at once.',
-    () => every(Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2; const r = 0.5 + (i % 4) * 0.25; return [r * Math.cos(a), r * Math.sin(a)]; }), ([tx, ty]) => {
-      const run = viteRun({ alpha: 30, g: 1, T: [tx, ty], P0: [0, 0], dt: 0.005, tEnd: 6, opponent: true }); const Lt = Math.hypot(tx, ty);
-      for (let i = 0; i < run.P[0].length; i += 1) if (Math.abs(run.P[0][i] * ty - run.P[1][i] * tx) / Lt > 1e-9 * Lt) return 'bowed';
-      return Math.hypot(run.final[0] - tx, run.final[1] - ty) < 0.02 * Lt ? true : `ended ${run.final}`;
-    })),
+  'c22d3.dimensions-space': P('A synergy sweeps one dimension: for twenty targets around the start, a VITE reach (α = 30, GO g = 1) moves both coordinates on one GO signal, so the hand stays on the straight line to the target within 10⁻⁹ of its length and arrives within 2% of it in both coordinates at once; a negative control: the two coordinates driven by separate GO signals (g = 1 and 3, two one-dimensional VITE runs) bow off the line by more than 1% of its length, so the straightness check rejects them.',
+    () => {
+      const cases = Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2; const r = 0.5 + (i % 4) * 0.25; return [r * Math.cos(a), r * Math.sin(a)]; }).map(([tx, ty]) => () => {
+        const run = viteRun({ alpha: 30, g: 1, T: [tx, ty], P0: [0, 0], dt: 0.005, tEnd: 6, opponent: true }); const Lt = Math.hypot(tx, ty);
+        for (let i = 0; i < run.P[0].length; i += 1) if (Math.abs(run.P[0][i] * ty - run.P[1][i] * tx) / Lt > 1e-9 * Lt) return 'bowed';
+        return Math.hypot(run.final[0] - tx, run.final[1] - ty) < 0.02 * Lt ? true : `ended ${run.final}`;
+      });
+      cases.push(() => {
+        const T = [0.6, 0.3]; const Lt = Math.hypot(...T);
+        const a = viteRun({ alpha: 30, g: 1, T: [T[0]], P0: [0], dt: 0.005, tEnd: 6, opponent: true }); const b = viteRun({ alpha: 30, g: 3, T: [T[1]], P0: [0], dt: 0.005, tEnd: 6, opponent: true });
+        let bow = 0; for (let i = 0; i < a.P[0].length; i += 1) bow = Math.max(bow, Math.abs(a.P[0][i] * T[1] - b.P[0][i] * T[0]) / Lt);
+        return bow > 0.01 * Lt || `separate GO signals bowed only ${bow}`;
+      });
+      return every(cases, (f) => f());
+    }),
   'c22d3.wave-choice': P('A wave of signals collapses to one choice: for twenty starting patterns of four cells (all distinct), the recurrent network with f(w) = w² keeps exactly one cell, the one that started largest, and quenches the rest.',
     () => every(Array.from({ length: 20 }, (_, i) => [0, 1, 2, 3].map((c) => 0.2 + 0.01 * ((i * 7 + c * 3 + c * c * 5) % 13) + 0.0007 * c)), (x0) => {
       const r = primedChoice(x0, null); const top = x0.indexOf(Math.max(...x0));

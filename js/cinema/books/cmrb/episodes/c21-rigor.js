@@ -12,7 +12,7 @@ import {
   randomWalk, ringPhase, gridMap, gridScore, inactivation, spectralStep, ltmEquilibrium, cellWindow, precessionTime, goApproach,
   routeMoves, pathIntegrate, reactiveDV,
 } from '../../../../core/cmrb/grid.js';
-import { tripleCount, firstJoint, vote } from '../../../../core/cmrb/c21-space.js';
+import { tripleCount, pairCount, firstJoint, vote, homeVector } from '../../../../core/cmrb/c21-space.js';
 import { art1, and, size } from '../../../../core/cmrb/art.js';
 import { gsd } from '../../../../core/cmrb/learn.js';
 import { populationVector, cosineRates } from '../../../../core/cmrb/motor.js';
@@ -25,6 +25,22 @@ const frac = (x) => x - Math.floor(x);
 const circ = (a, b) => { const d = Math.abs(frac(a) - frac(b)); return Math.min(d, 1 - d); };
 function lcg(seed) { let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
 const route = (seed, n) => { const u = lcg(seed); return Array.from({ length: n }, () => [Math.round(200 * u() - 100), Math.round(200 * u() - 100)]); };
+/**
+ * A route's cord checked two ways: grid.routeMoves then grid.pathIntegrate must give back every point, and the independent
+ * dead-reckoner c21-space.homeVector, fed the same (turn, run) pairs, must be as far from the start as each point after each run
+ * and point home along the true bearing at the end. Returns true or a failure message.
+ */
+function cordChecks(pts) {
+  const mv = routeMoves(pts); const back = pathIntegrate(pts[0], 0, mv);
+  for (let i = 0; i < pts.length; i += 1) if (Math.hypot(back[i][0] - pts[i][0], back[i][1] - pts[i][1]) > 1e-9) return `point ${i} not retraced`;
+  const hv = homeVector(mv.map((m) => [m.a, m.d]));
+  for (let i = 0; i < mv.length; i += 1) {
+    const want = Math.hypot(pts[i + 1][0] - pts[0][0], pts[i + 1][1] - pts[0][1]);
+    if (!near(hv.away[i], want, 1e-9)) return `run ${i}: the dead-reckoner is ${hv.away[i]} from the start, the route ${want}`;
+  }
+  const last = pts.at(-1); const bearing = Math.atan2(pts[0][1] - last[1], pts[0][0] - last[0]) / RAD;
+  return circ(hv.bearing / 360, bearing / 360) * 360 <= 1e-9 || `home bearing ${hv.bearing} against ${bearing}`;
+}
 
 export const PROOFS = Object.freeze({
   // ------------------------------------------------------------- film c21 -------------------------------------------------
@@ -51,13 +67,15 @@ export const PROOFS = Object.freeze({
       const along = { v: new Float64Array(n).fill(20), h: new Float64Array(n).fill(th), dt: 0.05 };
       return near(ringPhase(along, { thetaDeg: th, l }).unwrapped, (20 * n * 0.05) / l, 1e-9) || 'a walk along the ring did not lap distance/l';
     })),
-  'c21.crossed-fences': P('Fences meet where cos θ = n/m, every m-th picket: for all 21 reduced fractions n/m with m ≤ 8, the angle grid.coincidence gives has cos θ = n/m, and walking along fence A, picket k (k = 1..3m) lies on a line of fence B exactly when k is a multiple of m (tested with the line equation itself, grid.onStripe); a negative control at 50° (irrational cosine) finds no exact meeting in 200 pickets.',
+  'c21.crossed-fences': P('Fences meet where cos θ = n/m, every m-th picket: for all 21 reduced fractions n/m with m ≤ 8, walking along fence A at the angle grid.coincidence gives, picket k (k = 1..3m) lies on a line of fence B (the line equation itself, grid.onStripe) exactly when k is a multiple of the period grid.coincidence reports, the first meeting is that period, and the same walk at the angle turned by 0.5° (a negative control) meets nothing in 3m pickets; a further control at 50° (irrational cosine) finds no exact meeting in 200 pickets.',
     () => {
       const pairs = []; for (let m = 2; m <= 8; m += 1) for (let n = 1; n < m; n += 1) if (gcd(n, m) === 1) pairs.push([n, m]);
       const cases = pairs.map(([n, m]) => () => {
-        const c = coincidence(n, m); if (!near(Math.cos(c.thetaDeg * RAD), n / m, 1e-12)) return `cos of ${c.thetaDeg} is not ${n}/${m}`;
-        for (let k = 1; k <= 3 * m; k += 1) if (onStripe(k, 0, c.thetaDeg, 1, 1e-9) !== (k % m === 0)) return `picket ${k} at n/m = ${n}/${m}`;
-        return true;
+        const c = coincidence(n, m); const hits = []; const off = [];
+        for (let k = 1; k <= 3 * m; k += 1) { if (onStripe(k, 0, c.thetaDeg, 1, 1e-9)) hits.push(k); if (onStripe(k, 0, c.thetaDeg + 0.5, 1, 1e-9)) off.push(k); }
+        if (hits[0] !== c.every) return `n/m = ${n}/${m}: first meeting ${hits[0]} against period ${c.every}`;
+        for (let k = 1; k <= 3 * m; k += 1) if (hits.includes(k) !== (k % c.every === 0)) return `picket ${k} at n/m = ${n}/${m}`;
+        return off.length === 0 || `n/m = ${n}/${m}: the turned angle met at ${off}`;
       });
       cases.push(() => { for (let k = 1; k <= 200; k += 1) if (onStripe(k, 0, 50, 1, 1e-9)) return `picket ${k} met at 50°`; return true; });
       return every(cases, (f) => f());
@@ -69,23 +87,26 @@ export const PROOFS = Object.freeze({
       const co = sc.every((a, i) => sc.every((b, j) => i >= j || gcd(a, b) === 1));
       return (placePeriod(sc).coprime === co) || `${sc}: coprime flag wrong`;
     })),
-  'c21.surveyor': P('The surveyor\'s check is the ART vigilance test: for 24 runs (seeded lists of four stake patterns of 12 stakes; vigilance 0.5, 0.7, 0.9) every visit that joins an existing plan matches it at |I ∧ w|/|I| ≥ ρ, every plan it rejected on the way matched below ρ, a plan after resonance is exactly I ∧ w (a stray stake never enters, a plan only loses stakes), and our worked visits resonate (A2, A3) or open a new plan (B1).',
+  'c21.surveyor': P('The surveyor\'s check is the ART vigilance test: for 24 runs (seeded lists of four stake patterns of 12 stakes; vigilance 0.5, 0.7, 0.9; every run holds at least one join or rejection, checked) our own copy of the plans, rebuilt from the inputs, shows every visit that joins a plan matching it at |I ∧ w|/|I| ≥ ρ, every plan it rejected on the way matching below ρ (recomputed from our copy, not read from the trace), a plan after resonance exactly I ∧ w (a stray stake never enters, a plan only loses stakes), and our worked visits resonate (A2, A3) or open a new plan (B1).',
     () => {
       const runs = grid([1, 2, 3, 4, 5, 6, 7, 8], [0.5, 0.7, 0.9]).map(([seed, rho]) => () => {
         const u = lcg(seed * 31 + 7);
         const list = Array.from({ length: 4 }, (_, j) => ({ id: `v${j}`, v: Array.from({ length: 12 }, (_, i) => (u() < 0.45 || i === j ? 1 : 0)) }));
-        const run = art1(list, { rho }); const W = [];
+        const run = art1(list, { rho }); const W = []; let tested = 0;
         for (const [j, st] of run.trace.entries()) {
           const I = list[j].v;
-          for (const rs of st.resets) if (!(rs.match < rho)) return `seed ${seed}: a plan was rejected at match ${rs.match} ≥ ${rho}`;
+          for (const rs of st.resets) {
+            const m = size(and(I, W[rs.j])) / size(I); tested += 1;
+            if (!(m < rho)) return `seed ${seed}: plan ${rs.j} was rejected at match ${m} ≥ ${rho}`;
+          }
           if (st.isNew) { W.push(I.slice()); continue; }
-          const prev = W[st.chosen]; const X = and(I, prev);
+          const prev = W[st.chosen]; const X = and(I, prev); tested += 1;
           if (!(size(X) / size(I) >= rho - 1e-12)) return `seed ${seed}: joined at match below ρ`;
           if (X.some((v, i) => v !== st.w[i])) return `seed ${seed}: plan is not I ∧ w`;
           if (st.w.some((v, i) => v > prev[i])) return `seed ${seed}: the plan gained a stake`;
           W[st.chosen] = st.w.slice();
         }
-        return true;
+        return tested > 0 || `seed ${seed}, ρ ${rho}: nothing joined or was rejected (a vacuous run)`;
       });
       runs.push(() => {
         const S = { A1: [1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0], A2: [1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0], A3: [1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0], B1: [0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1] };
@@ -96,12 +117,15 @@ export const PROOFS = Object.freeze({
     }),
 
   // ------------------------------------------------------------- dive c21d1 -----------------------------------------------
-  'c21d1.visual-path': P('A knotted cord of turns and runs carries the whole route: for 24 seeded routes of 3 to 8 points, the turns and runs SOVEREIGN would store (grid.routeMoves) integrate back (grid.pathIntegrate) to every point of the route within 1e-9 cm, and each run equals the straight distance between its points.',
-    () => every(grid([1, 2, 3, 4, 5, 6], [3, 4, 6, 8]), ([seed, n]) => {
-      const pts = route(seed * 13 + n, n).filter((p, i, a) => i === 0 || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1]);
-      const mv = routeMoves(pts); const back = pathIntegrate(pts[0], 0, mv);
-      for (let i = 0; i < pts.length; i += 1) if (Math.hypot(back[i][0] - pts[i][0], back[i][1] - pts[i][1]) > 1e-9) return `seed ${seed}: point ${i} off`;
-      return mv.every((m, i) => near(m.d, Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]), 1e-9)) || 'a run is not the distance';
+  'c21d1.visual-path': P('A knotted cord of turns and runs carries the whole route: for 24 seeded routes of 3 to 8 points, the turns and runs SOVEREIGN would store (grid.routeMoves) integrate back (grid.pathIntegrate) to every point of the route within 1e-9 cm, and an independent dead-reckoner (c21-space.homeVector) fed the same cord is, after each run, exactly as far from the start as the route\'s point (1e-9 cm) and at the end points home along the true bearing (1e-9°); a negative control: reading the turns as absolute headings misses our maze\'s last corner by more than 1 cm.',
+    () => every([...grid([1, 2, 3, 4, 5, 6], [3, 4, 6, 8]).map(([seed, n]) => route(seed * 13 + n, n)), null], (raw) => {
+      if (raw === null) {
+        const maze = [[0, 0], [100, 0], [100, 100], [0, 100]]; const pts = [[0, 0]];
+        for (const { a, d } of routeMoves(maze)) { const [x, y] = pts.at(-1); pts.push([x + d * Math.cos(a * RAD), y + d * Math.sin(a * RAD)]); }
+        return Math.hypot(pts[3][0], pts[3][1] - 100) > 1 || 'absolute headings still reached the corner (the check cannot tell)';
+      }
+      const pts = raw.filter((p, i, a) => i === 0 || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1]);
+      return cordChecks(pts);
     })),
   'c21d1.looking-reaching': P('The reel stops at the target, faster with a stronger throttle: for 24 cases (targets 4 to 12 from 0; GO = g·t^p with g 1 or 2, p 0 or 1) the closed form P(t) = T − (T − P0)·e^(−∫G) (grid.goApproach) matches an RK4 run of dP/dt = G(t)·(T − P) at t = 1, 2, 3 (to 1e-6), approaches T monotonically without passing it, and a larger g is nearer the target at every t.',
     () => every(grid([4, 7, 10, 12], [1, 2], [0, 1]).concat(grid([5, 9], [1, 2], [0, 1])), ([T, g, p]) => {
@@ -138,13 +162,15 @@ export const PROOFS = Object.freeze({
       const q = gridScore(gridMap({ n: 30, L: 100, s, dirs: [0, 45, 90], phase }), ring).score;
       return (h > 1 && q < 0) || `s ${s}, phase ${phase}: hex ${h}, 45° ${q}`;
     })),
-  'c21d2.most-frequent': P('Three-spout cisterns collect more than two-spout ones: for 24 boxes (stripe spacing 10, 15, 20, 25 cm; side 3 to 8 spacings) the lattice counts of grid.coactivationEnergy equal a brute-force count of crossings of the 0° and 90° families and of 0°/60°/120° triple meetings, and three inputs per triple beat two per pair in every box.',
+  'c21d2.most-frequent': P('Three-spout cisterns collect more than two-spout ones: for 24 boxes (stripe spacing 10, 15, 20, 25 cm; side 3 to 8 spacings) the lattice counts of grid.coactivationEnergy equal independent counts by line intersection (c21-space: crossings of the 0° family with the 90° family, and 0°/60° crossings that also lie on a 120° line), the energies equal 2 per counted pair and 3 per counted triple, three inputs per triple beat two per pair in every box, and the film\'s box (s = 20, L = 100) gives 50 < 69.',
     () => every(grid([10, 15, 20, 25], [3, 4, 5, 6, 7, 8]), ([s, k]) => {
       const L = s * k; const e = coactivationEnergy(s, L);
-      let sq = 0; for (let i = 0; i * s < L - 1e-9; i += 1) for (let j = 0; j * s < L - 1e-9; j += 1) if (onStripe(i * s, j * s, 0, s, 1e-9) && onStripe(i * s, j * s, 90, s, 1e-9)) sq += 1;
-      if (sq !== e.square) return `square ${e.square} against count ${sq}`;
-      if (tripleCount(60, s, L).count !== e.hex) return `hex ${e.hex} against search`;
-      return e.energyHex > e.energySquare || `box ${L}: hex ${e.energyHex} ≤ square ${e.energySquare}`;
+      const sq = pairCount(90, s, L); const hx = tripleCount(60, s, L).count;
+      if (sq !== e.square) return `square ${e.square} against intersection count ${sq}`;
+      if (hx !== e.hex) return `hex ${e.hex} against intersection search ${hx}`;
+      if (e.energySquare !== 2 * sq || e.energyHex !== 3 * hx) return `energies ${e.energySquare}, ${e.energyHex} against ${2 * sq}, ${3 * hx}`;
+      if (s === 20 && k === 5 && !(2 * sq === 50 && 3 * hx === 69)) return `film box ${2 * sq} < ${3 * hx}`;
+      return 3 * hx > 2 * sq || `box ${L}: hex ${3 * hx} ≤ square ${2 * sq}`;
     })),
   'c21d2.straight-run': P('On a straight run a 0/90° pair meets every s and a 0/60/120° triplet every 2s: for 24 runs (spacing 10, 20, 25, 40 cm; length 4 to 9 spacings) the meetings grid.runCoincidences finds are exactly the multiples of s for the pair and of 2s for the triplet.',
     () => every(grid([10, 20, 25, 40], [4, 5, 6, 7, 8, 9]), ([s, k]) => {
@@ -167,7 +193,7 @@ export const PROOFS = Object.freeze({
       if (mu < 1) { const prev = cellWindow({ mu: Math.round((mu + 0.1) * 10) / 10, k, dt: 0.001 }); if (!(w.peak < prev.peak && w.window > prev.window)) return `μ ${mu}, k ${k}: peak ${w.peak} window ${w.window}`; }
       return (k === 0 || w.window >= cellWindow({ mu, k: 0, dt: 0.001 }).window) || `μ ${mu}: gated window shorter`;
     })),
-  'c21d3.spectral-laws': P('Each map cell\'s film settles on the pattern it saw, and μ only rescales time: for 20 input patterns the printed LTM law of Fig. 16.25 with its gate open, run by RK4 (grid.spectralStep), settles at w_i = x_i/Σx (grid.ltmEquilibrium) to 1e-6, and for 4 of them a cell at rate μ = 0.5 at time 2t sits where a cell at μ = 1 sits at time t (to 1e-9).',
+  'c21d3.spectral-laws': P('Each map cell\'s film settles on the pattern it saw, and μ only rescales time: for 20 input patterns the printed LTM law of Fig. 16.25 with its gate open, run by RK4 (grid.spectralStep), settles at the closed form w_i = x_i/Σx (grid.ltmEquilibrium) to 1e-6; and for 4 of them a cell at rate μ = 0.5 integrated with a five times finer step to time 1 sits where a rate-1 cell integrated to time 0.5 sits (two different discretisations, to 1e-7), while the μ = 0.5 cell read at time 0.5 (a negative control) is more than 1e-3 away.',
     () => {
       const u = lcg(99);
       const pats = Array.from({ length: 20 }, () => Array.from({ length: 4 }, () => Math.round(u() * 30) / 10 + (u() < 0.2 ? 0 : 0.1)));
@@ -179,26 +205,33 @@ export const PROOFS = Object.freeze({
         if (!s.w[0].every((v, j) => near(v, eq[j], 1e-6))) return `pattern ${i}: ${s.w[0]} against ${eq}`;
         if (i >= 4) return true;
         const base = { A: 1, B: 1, C: 1, eta: 0, gamma: 0, lambda: 0, f: (v) => v * v, g: (v) => Math.max(v, 0) };
-        let a = { V: [0, 0.1], z: [1, 1], w: [x.slice(0, 2), x.slice(2, 4)] }; let b = a;
-        for (let k = 0; k < 100; k += 1) a = spectralStep(a, x.slice(0, 2), { ...base, mu: 1 }, 0.005);
-        for (let k = 0; k < 100; k += 1) b = spectralStep(b, x.slice(0, 2), { ...base, mu: 0.5 }, 0.01);
-        return a.V.every((v, j) => near(v, b.V[j], 1e-9)) || `pattern ${i}: μ did not only rescale time`;
+        const x2 = x.slice(0, 2); const s0 = { V: [0, 0.1], z: [1, 1], w: [x.slice(0, 2), x.slice(2, 4)] };
+        const runTo = (mu, dt, n) => { let st = s0; for (let k = 0; k < n; k += 1) st = spectralStep(st, x2, { ...base, mu }, dt); return st.V; };
+        const a = runTo(1, 0.005, 100); const b = runTo(0.5, 0.001, 1000); const c = runTo(0.5, 0.001, 500);
+        if (!a.every((v, j) => near(v, b[j], 1e-7))) return `pattern ${i}: μ = 0.5 at time 1 ${b} against μ = 1 at 0.5 ${a}`;
+        return a.some((v, j) => Math.abs(v - c[j]) > 1e-3) || `pattern ${i}: the unscaled reading also agreed (the check cannot tell)`;
       });
       return every(cases, (f) => f());
     }),
-  'c21d3.grid-modules': P('A walking carousel turns by the share of motion along its direction, and a head-direction ring reads the heading back: for 24 cases (four seeded walks; ring directions 0°, 45°, 90°, 160°, 230°, 300°) the rings at θ and θ + 180° stay at opposite phases (sum ≡ 0 mod 1, to 1e-9) all along the walk; and for 24 headings eight cosine-tuned head-direction cells (motor.cosineRates) give a population vector pointing at the heading (to 1e-9 degrees).',
+  'c21d3.grid-modules': P('A walking carousel turns by the share of motion along its direction, and a head-direction ring reads the heading back: for 24 cases (four seeded walks; ring directions 0°, 45°, 90°, 160°, 230°, 300°; period 25 cm) the ring phase integrated from speed and heading (grid.ringPhase) equals, at every step, the walk\'s own position (integrated separately by grid.randomWalk) projected on the ring\'s direction over l, modulo 1 (to 1e-9), and a pair of rings at θ and θ + 90° recovers the position modulo l; for 24 headings eight evenly spaced cosine-tuned riders (motor.cosineRates) give a population vector pointing at the heading (to 1e-9°); and (a negative control) eight riders crowded on one side miss some heading by more than 1°.',
     () => {
       const rings = grid([1, 2, 3, 4], [0, 45, 90, 160, 230, 300]).map(([seed, th]) => () => {
-        const w = randomWalk({ steps: 300, dt: 0.05, seed: seed + 40 });
-        const a = ringPhase(w, { thetaDeg: th, l: 25 }); const b = ringPhase(w, { thetaDeg: th + 180, l: 25 });
-        for (let k = 0; k <= 300; k += 1) if (circ(a.series[k] + b.series[k], 0) > 1e-9) return `seed ${seed}, θ ${th}, step ${k}`;
+        const w = randomWalk({ steps: 300, dt: 0.05, seed: seed + 40 }); const l = 25;
+        const a = ringPhase(w, { thetaDeg: th, l }); const b = ringPhase(w, { thetaDeg: th + 90, l });
+        const c = Math.cos(th * RAD); const sn = Math.sin(th * RAD);
+        for (let k = 0; k <= 300; k += 1) {
+          const pa = (w.x[k] * c + w.y[k] * sn) / l; const pb = (-w.x[k] * sn + w.y[k] * c) / l;
+          if (circ(a.series[k], pa) > 1e-9 || circ(b.series[k], pb) > 1e-9) return `seed ${seed}, θ ${th}, step ${k}: rings against the walked position`;
+        }
         return true;
       });
       const prefs = [0, 45, 90, 135, 180, 225, 270, 315];
+      const off = (h, pr) => { const v = populationVector(cosineRates(h, pr), pr); return Math.abs(((v.angleDeg - h + 540) % 360) - 180); };
       const heads = Array.from({ length: 24 }, (_, i) => () => {
-        const h = -170 + i * 15; const v = populationVector(cosineRates(h, prefs), prefs);
-        return near(((v.angleDeg - h + 540) % 360) - 180, 0, 1e-9) || `heading ${h}: vector at ${v.angleDeg}`;
+        const h = -170 + i * 15; return off(h, prefs) <= 1e-9 || `heading ${h}: vector off by ${off(h, prefs)}°`;
       });
+      const crowd = [0, 15, 30, 45, 60, 75, 90, 180];
+      heads.push(() => Array.from({ length: 24 }, (_, i) => -170 + i * 15).some((h) => off(h, crowd) > 1) || 'crowded riders read every heading (the check cannot tell)');
       return every([...rings, ...heads], (f) => f());
     }),
 
@@ -233,41 +266,69 @@ export const PROOFS = Object.freeze({
     })),
 
   // ------------------------------------------------------------- dive c21d5 -----------------------------------------------
-  'c21d5.sovereign-moves': P('The cord of turns and runs is the route: for 24 seeded routes of 4 to 9 points, the (a, d) moves (grid.routeMoves) integrate back to every point (grid.pathIntegrate, to 1e-9 cm), the turns sum to the final heading (mod 360), and reversing the route gives the same runs in reverse order.',
-    () => every(grid([11, 12, 13, 14, 15, 16], [4, 5, 7, 9]), ([seed, n]) => {
-      const pts = route(seed * 7 + n, n).filter((p, i, a) => i === 0 || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1]);
-      const mv = routeMoves(pts); const back = pathIntegrate(pts[0], 0, mv);
-      for (let i = 0; i < pts.length; i += 1) if (Math.hypot(back[i][0] - pts[i][0], back[i][1] - pts[i][1]) > 1e-9) return `seed ${seed}: point ${i}`;
-      const last = pts.at(-1); const pen = pts.at(-2); const head = Math.atan2(last[1] - pen[1], last[0] - pen[0]) / RAD;
-      const sum = mv.reduce((s, m) => s + m.a, 0);
-      if (circ(sum / 360, head / 360) > 1e-9) return `seed ${seed}: turns sum ${sum} against heading ${head}`;
-      const rev = routeMoves([...pts].reverse()).map((m) => m.d).reverse();
-      return rev.every((d, i) => near(d, mv[i].d, 1e-9)) || 'reversed runs differ';
-    })),
-  'c21d5.sovereign-vote': P('The larger pile of weighed pebbles chooses the branch the reliable scout predicts: for 24 forks (two or three branches; the reliable scout on any branch; weights from 0.2 to 1 for each scout) where one scout is certain and the other spreads its pebbles evenly, the vote (c21-space.vote) picks the reliable scout\'s branch, and its piles equal the weighted sums worked by hand; a negative control: a heavier scout that is wrong wins instead.',
-    () => every(grid([2, 3], [0, 1], [[0.2, 1], [0.6, 0.6], [1, 0.2], [0.8, 0.5], [0.3, 0.9], [1, 1]]).map(([nb, rb, w]) => [nb, Math.min(rb, nb - 1), w]), ([nb, rb, w]) => {
-      const sure = Array.from({ length: nb }, (_, b) => (b === rb ? 1 : 0)); const flat = Array(nb).fill(1 / nb);
-      const r = vote([sure, flat], w);
-      if (r.choice !== rb) return `${nb} branches, right ${rb}, weights ${w}: chose ${r.choice}`;
-      if (!r.piles.every((v, b) => near(v, w[0] * sure[b] + w[1] / nb, 1e-12))) return 'piles are not the weighted sums';
-      const wrong = Array.from({ length: nb }, (_, b) => (b === (rb + 1) % nb ? 1 : 0));
-      return vote([sure, wrong], [w[0], w[0] + 0.5]).choice === (rb + 1) % nb || 'a heavier wrong scout did not win';
-    })),
-  'c21d5.difference-vector': P('The reactive difference vector points from where you are to where you look, and GO only sets the pace: for 24 cases (targets and present positions on a grid; GO g = 1 or 3) TPV − NET (grid.reactiveDV) equals the remaining line T − P, and moving by VITE (grid.goApproach) keeps the line parallel to it while it shrinks by e^(−∫G), faster for the larger GO.',
-    () => every(grid([[3, 4], [-2, 5], [6, -1]], [[1, 1], [0, 0], [-2, 3], [4, 4]], [1, 3]), ([T, P0, g]) => {
-      const D = reactiveDV(T, P0); if (!(near(D[0], T[0] - P0[0]) && near(D[1], T[1] - P0[1]))) return 'DV is not T − P';
-      const P1 = goApproach(T, P0, { g, p: 0 }, 0.5); const R = [T[0] - P1[0], T[1] - P1[1]]; const k = Math.exp(-g * 0.5);
-      if (!(near(R[0], D[0] * k, 1e-9) && near(R[1], D[1] * k, 1e-9))) return `T ${T}, P ${P0}: remaining line not e^(−∫G)·D`;
-      if (g === 1) { const P3 = goApproach(T, P0, { g: 3, p: 0 }, 0.5); if (!(Math.hypot(T[0] - P3[0], T[1] - P3[1]) < Math.hypot(R[0], R[1]) || (D[0] === 0 && D[1] === 0))) return 'larger GO not faster'; }
-      return true;
-    })),
-  'c21d5.toward-synthesis': P('Space and time share one rate law: for 20 rates μ from 0.1 to 1, a shunting cell run at rate μ (grid.spectralStep, gate and learning frozen) reaches at time t/μ exactly the activity a rate-1 cell reaches at t (to 1e-9), so a spectrum of rates gives a spectrum of windows in time and, at running speed, in space.',
-    () => every(Array.from({ length: 20 }, (_, i) => Math.round((0.1 + 0.05 * i) * 100) / 100), (mu) => {
+  'c21d5.sovereign-moves': P('The cord of turns and runs is the route: for 24 seeded routes of 4 to 9 points and our maze (0,0) → (100,0) → (100,100) → (0,100), the (a, d) moves (grid.routeMoves) integrate back to every point (grid.pathIntegrate, to 1e-9 cm), an independent dead-reckoner fed the same cord (c21-space.homeVector) is after each run exactly as far from the start as the route\'s point and at the end points home along the true bearing, and the maze\'s cord is (100, 0°), (100, 90°), (100, 90°); a negative control: reading the turns as absolute headings misses the maze\'s last corner by more than 1 cm.',
+    () => {
+      const maze = [[0, 0], [100, 0], [100, 100], [0, 100]];
+      const cases = grid([11, 12, 13, 14, 15, 16], [4, 5, 7, 9]).map(([seed, n]) => () => cordChecks(route(seed * 7 + n, n).filter((p, i, a) => i === 0 || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1])));
+      cases.push(() => {
+        const mv = routeMoves(maze);
+        if (!mv.every((m, i) => near(m.d, 100, 1e-9) && near(m.a, [0, 90, 90][i], 1e-9))) return `maze cord ${JSON.stringify(mv)}`;
+        return cordChecks(maze);
+      });
+      cases.push(() => {
+        const pts = [[0, 0]];
+        for (const { a, d } of routeMoves(maze)) { const [x, y] = pts.at(-1); pts.push([x + d * Math.cos(a * RAD), y + d * Math.sin(a * RAD)]); }
+        return Math.hypot(pts[3][0], pts[3][1] - 100) > 1 || 'absolute headings still reached the corner (the check cannot tell)';
+      });
+      return every(cases, (f) => f());
+    }),
+  'c21d5.sovereign-vote': P('The larger pile of weighed pebbles chooses the branch: for 18 forks (two or three branches; scout 1 backs the left branch with confidence c, scout 2 the right with confidence d, the rest of each spread evenly; weights 0.8/0.6, 0.4/0.9, 0.9/0.3) the vote (c21-space.vote) picks the left branch exactly when the margin w₁(c − (1 − c)/(k − 1)) − w₂(d − (1 − d)/(k − 1)) is positive, a crossover derived by hand that falls on both sides across the grid (12 left, 6 right, no ties), and for our two mazes (weights 0.8 and 0.6; one scout certain, the other spreading ½, ½) the piles are 1.1, 0.3 (left wins) and 0.4, 1 (right wins).',
+    () => {
+      const pred = (k, a, c) => Array.from({ length: k }, (_, b) => (b === a ? c : (1 - c) / (k - 1)));
+      const cases = grid([2, 3], [[1, 0.6], [0.9, 0.9], [0.7, 1]], [[0.8, 0.6], [0.4, 0.9], [0.9, 0.3]]).map(([k, [c, d], [w1, w2]]) => () => {
+        const m = w1 * (c - (1 - c) / (k - 1)) - w2 * (d - (1 - d) / (k - 1));
+        if (Math.abs(m) < 1e-9) return 'a tie: the case cannot discriminate';
+        const r = vote([pred(k, 0, c), pred(k, 1, d)], [w1, w2]);
+        return (r.choice === (m > 0 ? 0 : 1)) || `${k} branches, c ${c}, d ${d}, weights ${w1}/${w2}: chose ${r.choice}, margin ${m}`;
+      });
+      for (const [preds, piles, choice] of [[[[1, 0], [0.5, 0.5]], [1.1, 0.3], 0], [[[0.5, 0.5], [0, 1]], [0.4, 1], 1]]) {
+        cases.push(() => { const r = vote(preds, [0.8, 0.6]); return (r.choice === choice && r.piles.every((v, b) => near(v, piles[b], 1e-12))) || `maze piles ${r.piles}`; });
+      }
+      return every(cases, (f) => f());
+    }),
+  'c21d5.difference-vector': P('The reactive difference vector points from where you are to where you look, and GO only sets the pace: for 24 cases (targets and present positions on a grid; GO g = 1 or 3) an RK4 run of dP/dt = g·(T − P) in the plane to t = 0.5 lands where the closed form grid.goApproach puts it (to 1e-9), the remaining line T − P of the run stays parallel to TPV − NET (grid.reactiveDV, cross product below 1e-9) and has shrunk by e^(−g·0.5), and the larger GO is nearer the target; a negative control: a law that moves each coordinate at a fixed speed toward its target (no shared difference vector) leaves a remaining line off parallel by more than 0.1.',
+    () => {
+      const run = (T, P0, law) => rk4((p, o) => { o[0] = law(T[0] - p[0]); o[1] = law(T[1] - p[1]); }, P0, 0.001, 500);
+      const cases = grid([[3, 4], [-2, 5], [6, -1]], [[1, 1], [0, 0], [-2, 3], [4, 4]], [1, 3]).map(([T, P0, g]) => () => {
+        const D = reactiveDV(T, P0); if (!(near(D[0], T[0] - P0[0]) && near(D[1], T[1] - P0[1]))) return 'DV is not T − P';
+        const P1 = run(T, P0, (e) => g * e); const cf = goApproach(T, P0, { g, p: 0 }, 0.5);
+        if (!(near(P1[0], cf[0], 1e-9) && near(P1[1], cf[1], 1e-9))) return `T ${T}, P ${P0}, g ${g}: RK4 ${P1} against closed form ${cf}`;
+        const R = [T[0] - P1[0], T[1] - P1[1]];
+        if (Math.abs(R[0] * D[1] - R[1] * D[0]) > 1e-9) return `T ${T}, P ${P0}: remaining line not parallel to the DV`;
+        if (!near(Math.hypot(...R), Math.hypot(...D) * Math.exp(-g * 0.5), 1e-9)) return `T ${T}, P ${P0}: shrank to ${Math.hypot(...R)}`;
+        const other = run(T, P0, (e) => (g === 1 ? 3 : 1) * e); const dOther = Math.hypot(T[0] - other[0], T[1] - other[1]);
+        return (g === 1 ? dOther < Math.hypot(...R) : dOther > Math.hypot(...R)) || 'the larger GO was not nearer';
+      });
+      cases.push(() => {
+        const T = [3, 4]; const P0 = [1, 1]; const D = reactiveDV(T, P0); const C = run(T, P0, (e) => Math.sign(e));
+        const R = [T[0] - C[0], T[1] - C[1]];
+        return Math.abs(R[0] * D[1] - R[1] * D[0]) > 0.1 || 'the per-coordinate law stayed parallel (the check cannot tell)';
+      });
+      return every(cases, (f) => f());
+    }),
+  'c21d5.toward-synthesis': P('Space and time share one rate law: for 20 rates μ from 0.1 to 1, a shunting cell run at rate μ (grid.spectralStep, gate and learning frozen) with its own step of 0.0005 to time 0.3/μ reaches the activity a rate-1 cell reaches at 0.3 integrated with a step of 0.0001 (two different discretisations, to 1e-9), the activity is still changing at 0.3 (more than 1e-3 between 0.3 and 0.6, so the match is not a settled state), and (a negative control) the μ = 0.5 cell read at 0.3 instead of 0.6 is more than 1e-3 away; so a spectrum of rates gives a spectrum of windows in time and, at running speed, in space.',
+    () => {
       const base = { A: 1, B: 1, C: 1, eta: 0, gamma: 0, lambda: 0, f: (v) => v * v, g: (v) => Math.max(v, 0) };
-      const x = [1, 0.5]; const dt = 0.002; const n = 50;
-      let a = { V: [0, 0.1], z: [1, 1], w: [[0.5, 0.2], [0.1, 0.4]] }; let b = a;
-      for (let k = 0; k < n; k += 1) a = spectralStep(a, x, { ...base, mu: 1 }, dt);
-      for (let k = 0; k < n; k += 1) b = spectralStep(b, x, { ...base, mu }, dt / mu);
-      return a.V.every((v, j) => near(v, b.V[j], 1e-9)) || `μ ${mu}: ${a.V} against ${b.V}`;
-    })),
+      const x = [1, 0.5]; const s0 = { V: [0, 0.1], z: [1, 1], w: [[0.5, 0.2], [0.1, 0.4]] };
+      const runTo = (mu, dt, n) => { let s = s0; for (let k = 0; k < n; k += 1) s = spectralStep(s, x, { ...base, mu }, dt); return s.V; };
+      const ref = runTo(1, 0.0001, 3000);
+      const mus = [1, 0.96, 0.8, 0.75, 0.6, 0.5, 0.48, 0.4, 0.375, 0.32, 0.3125, 0.3, 0.25, 0.24, 0.2, 0.16, 0.15, 0.125, 0.12, 0.1];
+      const cases = mus.map((mu) => () => {
+        const v = runTo(mu, 0.0005, Math.round(600 / mu));
+        return v.every((q, j) => near(q, ref[j], 1e-9)) || `μ ${mu}: ${v} against ${ref}`;
+      });
+      cases.push(() => runTo(1, 0.0001, 6000).some((q, j) => Math.abs(q - ref[j]) > 1e-3) || 'the cell had settled by 0.3 (the match proves nothing)');
+      cases.push(() => runTo(0.5, 0.0005, 600).some((q, j) => Math.abs(q - ref[j]) > 1e-3) || 'the unscaled reading also agreed (the check cannot tell)');
+      return every(cases, (f) => f());
+    }),
 });

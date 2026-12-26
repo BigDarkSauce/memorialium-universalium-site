@@ -9,6 +9,7 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c13-values.js';
 import * as H from '../../../../core/cmrb/heading.js';
+import { and as bitAnd } from '../../../../core/cmrb/art.js';
 import { A, G } from '../palettes/kit.js';
 import { floor, slate, FY, set, lab, win, at as cam, every, clamp, clamp01, mix, hash, ease, txt } from './c13-kit.js';
 
@@ -206,6 +207,31 @@ export const CAST = Object.freeze([
     'c13d2.filings', 'Filings are moved by a field; a transient cell responds because its transmitter is used up, a chemical store.'),
 ]);
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** Velocity by a central difference of a position function of time. */
+const rate = (pos, t = 1, h = 1e-6) => (pos(t + h) - pos(t - h)) / (2 * h);
+/**
+ * Pursuit from positions [ours]: target at target·t, eye at eye·t, background still; the retinal slips are the rates of the
+ * target's and the background's places relative to the fovea; a percept adds back `gain` times the eye's own velocity.
+ */
+function pursuitScene(target, eye, gain = 0) {
+  const tSlip = rate((t) => target * t - eye * t); const bSlip = rate((t) => 0 - eye * t);
+  return { targetSlip: tSlip, backgroundSlip: -bSlip, perceivedTarget: tSlip + gain * eye, perceivedBackground: bSlip + gain * eye };
+}
+/** The transient gate dz/dt = ε(1 − z) − λ I z from z = 1, output I·z, by RK4 (step 0.001): the output at each asked time. */
+function gateRunAt(times, { I, eps, lambda }) {
+  const dt = 0.001; let z = 1; let t = 0; const out = []; const d = (y) => eps * (1 - y) - lambda * I * y;
+  for (const T of times) {
+    while (t < T - 1e-12) { const k1 = d(z); const k2 = d(z + 0.5 * dt * k1); const k3 = d(z + 0.5 * dt * k2); const k4 = d(z + dt * k3); z += (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4); t += dt; }
+    out.push(I * z);
+  }
+  return out;
+}
 export const PROOFS = Object.freeze({
   'c13d2.smooth-pursuit': P('The leaky slip loop never holds the target: from any start below the target the eye speed rises monotonically to e* = gT/(g + l), the RK4 run agrees with the exact solution, and the steady slip lT/(g + l) is positive for every leak and zero only without one.',
     () => every(grid([5, 10, 20], [5, 10, 30], [0, 0.5, 1, 2]), ([g, T, l]) => {
@@ -217,42 +243,43 @@ export const PROOFS = Object.freeze({
       if ((late.slip > 1e-12) !== (l > 0)) return 'slip and leak';
       return true;
     })),
-  'c13d2.spark': P('A target caught with no leak stays caught: starting at e = T the slip is zero for every later time, while with a leak the eye sinks from T toward e* < T and the slip grows from zero.',
-    () => every(grid([5, 10, 20], [5, 10, 30], [0, 1], [0.1, 1]), ([g, T, l, t]) => {
-      const r = H.pursuit(t, { g, T, l, e0: T });
-      if (l === 0) return near(r.slip, 0, 1e-12) ? true : 'the slip reopened without a leak';
-      if (!(r.slip > 0 && r.e < T && r.e > (g * T) / (g + l) - 1e-12)) return 'the leaky eye did not sink toward e*';
-      return true;
-    })),
-  'c13d2.predictive-pursuit': P('The pace-keeper adds to a constant: for every target and eye speed, target slip plus background slip equals the target speed; target slip falls and background slip rises as the eye speeds up; and the extraretinal reading splits the speed into the perceived target gT and the Filehne drift (1 − g)T.',
-    () => every(grid([5, 10, 20], [0, 2.5, 5, 7.5, 10], [0.8, 0.9]), ([target, eye, gain]) => {
-      const d = H.predictiveDrive({ target, eye }); const d2 = H.predictiveDrive({ target, eye: eye + 1 });
-      if (!near(d.drive, target, 1e-12)) return 'the sum is not the target speed';
-      if (!(d2.targetSlip < d.targetSlip && d2.backgroundSlip > d.backgroundSlip)) return 'slips moved the wrong way';
-      const x = H.extraretinal({ gain, speed: target });
-      if (!near(x.perceivedTarget + x.backgroundDrift, target, 1e-12) || !near(x.perceivedTarget, gain * target, 1e-12)) return 'extraretinal split';
-      return true;
-    })),
-  'c13d2.headings-aperture': P('The stencil passes only what fits: for every on/off input on four cells and two templates, cells the template supports keep their input (1 when on), unsupported cells are suppressed to zero, the template with no input fires nothing, and without the off-surround (c = 0) unsupported inputs survive.',
-    () => every(grid([0, 1], [0, 1], [0, 1], [0, 1], [0, 1]), ([a, b, c, d, w]) => {
+  'c13d2.spark': P('A target caught with no leak stays caught: the pursuit loop de/dt = g(T − e) − l e integrated by RK4 from e = T (pursuitRun) agrees with the exact solution at t = 0.1 and 1 (to 1e-8); without a leak its slip stays 0 at every step, while with a leak the eye sinks every step from T toward e* = gT/(g + l), never below it, and the slip grows from zero. Negative control: a leaky run read as if it held the target (slip 0) is rejected by the same check.',
+    () => control(every(grid([5, 10, 20], [5, 10, 30], [0, 1], [0.1, 1]), ([g, T, l, t]) => {
+      const run = H.pursuitRun({ g, T, l, e0: T, dt: 0.001, Tend: t }); const r = H.pursuit(t, { g, T, l, e0: T });
+      if (!near(run.e[run.e.length - 1], r.e, 1e-8)) return `RK4 ${run.e[run.e.length - 1]} against ${r.e}`;
+      if (l === 0) return Array.from(run.e).every((e) => Math.abs(T - e) < 1e-12) ? true : 'the slip reopened without a leak';
+      const star = (g * T) / (g + l);
+      return Array.from(run.e).every((e, k) => k === 0 || (e < run.e[k - 1] && e > star - 1e-12)) && T - run.e[run.e.length - 1] > 0 ? true : 'the leaky eye did not sink toward e*';
+    }), () => { const run = H.pursuitRun({ g: 10, T: 10, l: 1, e0: 10, dt: 0.001, Tend: 1 }); return !Array.from(run.e).every((e) => Math.abs(10 - e) < 1e-12); }, 'a leaky eye said to hold'),
+  ),
+  'c13d2.predictive-pursuit': P('The pace-keeper adds to a constant: with target, eye and background moved as positions in time and the slips measured as rates of their retinal places, predictiveDrive\'s target and background slips are the measured ones (to 1e-6) and add to the target speed for every target and eye speed; target slip falls and background slip rises as the eye speeds up; and in steady pursuit (eye at the target speed) a percept that adds back the efference copy gain·eye sees the target move at gT and the still background drift backward by (1 − g)T, extraretinal\'s split. Negative control: a percept with no efference copy sees the pursued target stand still, which the extraretinal comparison rejects.',
+    () => control(every(grid([5, 10, 20], [0, 2.5, 5, 7.5, 10], [0.8, 0.9]), ([target, eye, gain]) => {
+      const d = H.predictiveDrive({ target, eye }); const s = pursuitScene(target, eye);
+      if (!near(d.targetSlip, s.targetSlip, 1e-6) || !near(d.backgroundSlip, s.backgroundSlip, 1e-6)) return `slips ${d.targetSlip}, ${d.backgroundSlip} against measured ${s.targetSlip}, ${s.backgroundSlip}`;
+      if (!near(s.targetSlip + s.backgroundSlip, target, 1e-6) || !near(d.drive, target, 1e-12)) return 'the sum is not the target speed';
+      const s2 = pursuitScene(target, eye + 1); if (!(s2.targetSlip < s.targetSlip && s2.backgroundSlip > s.backgroundSlip)) return 'slips moved the wrong way';
+      const x = H.extraretinal({ gain, speed: target }); const p = pursuitScene(target, target, gain);
+      return near(x.perceivedTarget, p.perceivedTarget, 1e-6) && near(x.backgroundDrift, -p.perceivedBackground, 1e-6) ? true : 'extraretinal split';
+    }), () => !near(H.extraretinal({ gain: 0.9, speed: 10 }).perceivedTarget, pursuitScene(10, 10, 0).perceivedTarget, 1e-6), 'no efference copy'),
+  ),
+  'c13d2.headings-aperture': P('The stencil passes only what fits: for every on/off input on four cells and two templates, artTemplate\'s output equals the ART 1 two-thirds rule computed independently as a bitwise AND of input and template (art.js and): supported cells keep their input, unsupported cells are zero, the template with no input fires nothing; and without the off-surround (c = 0) unsupported inputs survive unchanged, so it no longer matches the AND. Negative control: the c = 0 output on an all-on input, compared with the AND, is rejected.',
+    () => control(every(grid([0, 1], [0, 1], [0, 1], [0, 1], [0, 1]), ([a, b, c, d, w]) => {
       const inp = [a, b, c, d]; const t = w ? [1, 1, 0, 0] : [0, 1, 1, 0]; const x = H.artTemplate(inp, t);
-      for (let i = 0; i < 4; i += 1) {
-        if (t[i] && x[i] !== inp[i]) return 'a supported cell changed';
-        if (!t[i] && x[i] !== 0) return 'an unsupported cell fired';
-      }
+      if (JSON.stringify(x) !== JSON.stringify(bitAnd(inp, t))) return `output ${x} against the AND ${bitAnd(inp, t)}`;
       if (H.artTemplate([0, 0, 0, 0], t).some((v) => v !== 0)) return 'the template alone fired';
       const ex = H.artTemplate(inp, t, { c: 0 }); if (ex.some((v, i) => !t[i] && v !== inp[i])) return 'without the off-surround the input did not survive';
       return true;
-    }), { cases: 32, domain: 'four binary inputs and two templates' }),
-  'c13d2.filings': P('A transient cell answers change, not constancy: after a step of input I from rest its output starts at I, falls monotonically, and settles at εI/(ε + λI), which grows less than in proportion to I.',
-    () => every(grid([0.5, 1, 2, 4], [0.05, 0.1], [0.5, 1, 2]), ([I, eps, lambda]) => {
-      const p = { I, eps, lambda }; const o0 = H.transientGate(0, p);
-      if (!near(o0, I, 1e-9)) return 'the step did not pass through';
-      let prev = o0; for (const t of [0.2, 0.5, 1, 3, 10]) { const o = H.transientGate(t, p); if (o > prev + 1e-12) return 'output rose'; prev = o; }
-      const steady = H.transientGate(1e4, p); if (!near(steady, (eps * I) / (eps + lambda * I), 1e-6)) return 'steady state';
-      if (!(H.transientGate(1e4, { ...p, I: 2 * I }) < 2 * steady)) return 'grew in proportion';
-      return true;
-    })),
+    }), () => JSON.stringify(H.artTemplate([1, 1, 1, 1], [1, 1, 0, 0], { c: 0 })) !== JSON.stringify(bitAnd([1, 1, 1, 1], [1, 1, 0, 0])), 'the stencil without its off-surround'), { cases: 33, domain: 'four binary inputs and two templates (32), plus one negative control' }),
+  'c13d2.filings': P('A transient cell answers change, not constancy: the gate dz/dt = ε(1 − z) − λ I z integrated by RK4 from rest (output I·z) agrees with transientGate at 0.2 to 10 time units (to 1e-9); after the step the simulated output starts at I and falls at every sample; transientGate settles at εI/(ε + λI), where the run is heading; and that steady output grows less than in proportion to I. Negative control: an ungated output (z = 1) never falls from I, which the falling check rejects.',
+    () => control(every(grid([0.5, 1, 2, 4], [0.05, 0.1], [0.5, 1, 2]), ([I, eps, lambda]) => {
+      const p = { I, eps, lambda }; const ts = [0, 0.2, 0.5, 1, 3, 10]; const run = gateRunAt(ts, p);
+      if (ts.some((t, k) => !near(run[k], H.transientGate(t, p), 1e-9))) return `RK4 ${run} against transientGate`;
+      if (!near(run[0], I, 1e-12)) return 'the step did not pass through';
+      if (run.some((o, k) => k > 0 && !(o < run[k - 1]))) return 'output did not fall';
+      const steady = H.transientGate(1e4, p); if (!near(steady, (eps * I) / (eps + lambda * I), 1e-6) || !(run[5] > steady)) return 'steady state';
+      return H.transientGate(1e4, { ...p, I: 2 * I }) < 2 * steady ? true : 'grew in proportion';
+    }), () => { const ungated = [0, 0.2, 0.5, 1, 3, 10].map(() => 1); return ungated.some((o, k) => k > 0 && !(o < ungated[k - 1])); }, 'an ungated output'),
+  ),
 });
 
 const SETS = Object.freeze({ 'smooth-pursuit': spSet, 'predictive-pursuit': ppSet, 'headings-aperture': haSet });

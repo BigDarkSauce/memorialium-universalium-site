@@ -173,6 +173,23 @@ export const CREDIT = Object.freeze({
   note: 'Our own words and drawings. The edge pieces, the swapped parts and the Kanizsa brightnesses are computed by js/core/cmrb/c05-surface.js; vein positions, bowl seams and the grid are our models.',
 });
 
+/**
+ * The hold's paper with no illusory wall [ours, independent of inducers()]: pac-men of radius 4 at the corners of a square of half
+ * side s on a 33-grid, mouths cut out, walls only where luminance differs; the mean filled-in level of the paper inside the square.
+ */
+function wallFree(s, n = 33, r = 4, D = 0.02) {
+  const c = (n - 1) / 2; const lum = new Float64Array(n * n).fill(1);
+  for (let y = 0; y < n; y += 1) for (let x = 0; x < n; x += 1) for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+    const ox = x - (c + sx * s); const oy = y - (c + sy * s);
+    if (ox * ox + oy * oy <= r * r && !(-sx * ox > 0 && -sy * oy > 0)) lum[y * n + x] = 0;
+  }
+  const X = C.featureContours2d(lum, n); const h = new Float64Array(n * n); const v = new Float64Array(n * n);
+  for (let k = 0; k < n * n; k += 1) { if (k % n < n - 1) h[k] = lum[k] === lum[k + 1] ? 1 : 0; if (k < n * (n - 1)) v[k] = lum[k] === lum[k + n] ? 1 : 0; }
+  const S = C.solveGrid({ n, X, h, v, D }); let t = 0; let m = 0;
+  for (let k = 0; k < n * n; k += 1) if (lum[k] === 1 && Math.abs((k % n) - c) < s && Math.abs(Math.floor(k / n) - c) < s) { t += S[k]; m += 1; }
+  return t / m;
+}
+
 export const PROOFS = Object.freeze({
   'c05d1.noisy-retina': P('The pane\'s fixed marks leave an edge in pieces: for 24 sets of occluders the pieces never overlap an occluder, pieces and occluders together cover the whole edge, and the pieces are ordered and disjoint.',
     () => every(grid([[-3, 3], [-2, 2.5]], [0, 0.3, 0.9], [[[-2.3, -2.0], [-0.4, 0.4]], [[1.5, 1.75]], [[-5, -2.9], [2.6, 2.8], [2.7, 3.1]], [[-1, 1]]]), ([edge, shift, occ0]) => {
@@ -199,13 +216,14 @@ export const PROOFS = Object.freeze({
       if (Math.abs(rv.contrast) > 1e-9) return `reverse ${rv.contrast}`;
       return p.lumInside === p.lumOutside && rv.lumInside === rv.lumOutside ? true : 'the paper differs';
     })),
-  'c05d1.inducers': P('The pac-men are the inducers: on our grid the square\'s brightness comes only from contours at their edges; remove the pac-men (no contrast anywhere) and every cell rests at 0 for 20 grid sizes.',
-    () => every(Array.from({ length: 20 }, (_, i) => 9 + i), (n) => {
-      const lum = new Float64Array(n * n).fill(1); const X = C.featureContours2d(lum, n);
-      if (X.some((v) => v !== 0)) return 'contours without contrast';
-      const h = new Float64Array(n * n).fill(1); const v = new Float64Array(n * n).fill(1);
-      const S = C.solveGrid({ n, X, h, v, D: 0.02 });
-      return S.every((x) => x === 0) ? true : 'filled without sources';
+  'c05d1.inducers': P('The pac-men act only through the bipoles they feed: on the hold\'s grid (half sides 6 to 9, turns 0° to 55°), the jump of filled-in level across the square\'s sides shrinks with every turn while support lasts, and from the 40° band on the square equals an independent solve with no illusory wall at all (inside mean to 1e-6); just inside the band (39°) it still differs from that solve, and opening the top side lowers the jump.',
+    () => every([...grid([6, 7, 8, 9], [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]).map((c) => ['turn', ...c]), ...[6, 7, 8, 9].map((s) => ['control', s, 39]), ...[6, 7, 8, 9].map((s) => ['open', s, 0])], ([kind, s, turn]) => {
+      const r = C.inducers({ s, turn }); const free = wallFree(s);
+      if (kind === 'control') return Math.abs(r.insideMean - free) > 1e-4 ? true : 'a supported wall left no trace';
+      if (kind === 'open') return Math.abs(C.inducers({ s, turn, open: true }).step) < Math.abs(r.step) ? true : 'an open side did not lower the jump';
+      if (turn > 0 && !(Math.abs(r.step) < Math.abs(C.inducers({ s, turn: turn - 5 }).step) + 1e-12)) return `the jump grew at ${turn}°`;
+      if (turn >= 40) return Math.abs(r.insideMean - free) < 1e-6 ? true : `inside ${r.insideMean} against the wall-free ${free}`;
+      return true;
     })),
 });
 

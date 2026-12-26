@@ -108,33 +108,60 @@ export const CAST = Object.freeze([
 ]);
 
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** Chord through the centre of an s × d field along a direction alphaDeg from its long side, found by bisection on "inside". */
+function chord(s, d, alphaDeg) {
+  const c = Math.cos((alphaDeg * Math.PI) / 180); const n = Math.sin((alphaDeg * Math.PI) / 180);
+  const inside = (r) => Math.abs(r * c) <= s / 2 + 1e-15 && Math.abs(r * n) <= d / 2 + 1e-15;
+  let lo = 0; let hi = s + d; for (let k = 0; k < 80; k += 1) { const m = 0.5 * (lo + hi); if (inside(m)) lo = m; else hi = m; }
+  return 2 * lo;
+}
+/** The cell dx/dt = -A x + I while the contour is in the field, integrated by RK4 (gwave.integrateFlashes): its peak. */
+const dwellPeak = (A, dwell) => { const run = V.W.integrateFlashes({ A, J: 1, T: dwell, ISI: 10, dt: 1e-4, tEnd: dwell + 2e-4 }); return run.x0[Math.round(dwell / 1e-4)]; };
+/** Aligned against crossing for a field s long, d wide: '' when the RK4 peaks match the closed forms and aligned wins. */
+function fieldFault(A, s, d, v) {
+  const da = V.C.dwell({ s, d, v, alphaDeg: 0 }); const dc = V.C.dwell({ s, d, v, alphaDeg: 90 });
+  if (Math.abs(da - chord(s, d, 0) / v) > 1e-12 || Math.abs(dc - chord(s, d, 90) / v) > 1e-12) return `dwell ${da}, ${dc} against the chords`;
+  const al = dwellPeak(A, da); const cr = dwellPeak(A, dc);
+  if (!near(al, V.C.accumulationPeak({ A, I: 1, dwell: da }), 1e-9) || !near(cr, V.C.accumulationPeak({ A, I: 1, dwell: dc }), 1e-9)) return `RK4 peaks ${al}, ${cr} against the closed form`;
+  if (al > 1 / A + 1e-12) return 'above I/A';
+  return al > cr ? '' : 'crossing beat aligned';
+}
+/** Luminance of a soft edge of polarity p (+1 dark-left/light-right) moving at velocity v through x = 0 at t = 0. */
+const edgeLum = (x, t, p, v) => 1 / (1 + Math.exp((-p * (x - v * t)) / 0.1));
+/** Sustained (local contrast |dL/dx|) and transient (dL/dt, signed) at a point, by central differences of the moving edge. */
+const edgeSignals = (x, p, v) => { const h = 1e-5; return { S: Math.abs(edgeLum(x + h, 0, p, v) - edgeLum(x - h, 0, p, v)) / (2 * h), T: (edgeLum(x, h, p, v) - edgeLum(x, -h, p, v)) / (2 * h) }; };
+/** The Level 4 cell a moving edge drives: '' when edgeDirection's transient is the simulated one and its code is the true direction. */
+function level4Fault(p, v, table = (q) => M.edgeDirection(q)) {
+  const { T } = edgeSignals(0, p, v); const e = table({ polarity: p, velocity: Math.sign(v) });
+  if (e.transient !== (T > 0 ? 'ON' : 'OFF')) return `transient ${e.transient}, simulated dL/dt ${T}`;
+  return e.direction === Math.sign(v) ? '' : 'Level 4 coded the wrong direction';
+}
 export const PROOFS = Object.freeze({
-  'c12d2.accumulate': P('The outline\'s sparks grow brighter along the field than across it: the peak (I/A)(1 − e^(−A·dwell)) matches the cell\'s closed form, never exceeds I/A, and a contour moving along the field (dwell s/v) always outscores one crossing it (dwell d/v) when the field is longer than wide.',
-    () => every(grid([5, 10, 20], [1, 0.6], [0.2, 0.1], [2, 5, 10]), ([A, s, d, v]) => {
-      const al = V.C.accumulationPeak({ A, I: 1, dwell: V.C.dwell({ s, d, v, alphaDeg: 0 }) });
-      const cr = V.C.accumulationPeak({ A, I: 1, dwell: V.C.dwell({ s, d, v, alphaDeg: 90 }) });
-      if (!near(al, V.C.flashCell(s / v, { A, J: 1, T: s / v }), 1e-12)) return 'not the cell';
-      if (al > 1 / A + 1e-12) return 'above I/A';
-      if (!(al > cr)) return 'crossing beat aligned';
-      return true;
-    })),
-  'c12d2.and': P('The gear turns only when both push: the product S × T is zero when either signal is zero (a sum is not), and for every polarity and direction of an edge the Level 4 cell that fires (polarity, ON or OFF) codes the true direction of motion.',
-    () => every(grid([1, -1], [1, -1], [0, 0.5, 1], [0, 0.5, 1]), ([pol, vel, S, T]) => {
-      const e = M.edgeDirection({ polarity: pol, velocity: vel });
-      if (e.direction !== vel) return 'Level 4 coded the wrong direction';
-      const prod = M.combine(S, T, 'product'); const sum = M.combine(S, T, 'sum');
-      if ((S === 0 || T === 0) && prod !== 0) return 'the AND fired on one input';
-      if (S > 0 && T > 0 && !(prod > 0)) return 'the AND did not fire on both';
-      if ((S > 0 || T > 0) && !(sum > 0)) return 'the sum did not fire';
-      return true;
-    })),
-  'c12d2.pool': P('The funnel gathers 4n channels and loses no direction: enumerating 2 polarities × n orientations × 2 eyes gives exactly level5Channels(n) distinct channels, and both contrast polarities of a moving edge feed the same Level 5 direction.',
-    () => every(grid([1, 2, 3, 4, 5, 6, 8, 10, 12, 16], [1, -1]), ([n, vel]) => {
+  'c12d2.accumulate': P('The outline\'s sparks grow brighter along the field than across it: for fields 1 or 0.6 long and 0.2 or 0.1 wide, speeds 2 to 10 and A 5 to 20, the dwell equals the field\'s chord through its centre found by bisection, divided by the speed (along: the length; across: the width); the cell dx/dt = −A x + I integrated by RK4 over that dwell peaks at accumulationPeak\'s (I/A)(1 − e^(−A·dwell)) (to 1e-9), never above I/A, and the contour moving along the field always outscores the one crossing it. Negative control: a field wider than long (length and width swapped) lets the crossing contour win, which the same check rejects.',
+    () => control(every(grid([5, 10, 20], [1, 0.6], [0.2, 0.1], [2, 5, 10]), ([A, s, d, v]) => fieldFault(A, s, d, v) || true),
+      () => fieldFault(10, 0.2, 1, 5) !== '', 'a field wider than long'),
+  ),
+  'c12d2.and': P('The gear turns only when both push: for soft edges of either polarity moving at ±1 or ±0.5 or standing still, sampled at the edge and 0.05 beside it, the sustained signal (local contrast) and the transient (dL/dt) are measured by finite differences of the moving luminance; their product is positive exactly when the edge moves, a sum fires for the still edge too, and for every moving edge edgeDirection\'s transient (ON or OFF) is the measured one and the Level 4 cell it names codes the true direction. Negative control: the sum, used as the gear, turns for a still edge, which the same check rejects.',
+    () => control(every(grid([1, -1], [1, -1, 0.5, -0.5, 0], [0, 0.05]), ([p, v, x]) => {
+      const { S, T } = edgeSignals(x, p, v); const prod = M.combine(S, Math.abs(T), 'product'); const sum = M.combine(S, Math.abs(T), 'sum');
+      if ((prod > 1e-9) !== (v !== 0)) return `product ${prod} for velocity ${v}`;
+      if (!(sum > 1e-9)) return 'the sum did not fire';
+      return v === 0 ? true : level4Fault(p, v) || true;
+    }), () => { const { S, T } = edgeSignals(0, 1, 0); return M.combine(S, Math.abs(T), 'sum') > 1e-9; }, 'a sum turning for a still edge'),
+  ),
+  'c12d2.pool': P('The funnel gathers 4n channels and loses no direction: enumerating 2 polarities × n orientations × 2 eyes gives exactly level5Channels(n) distinct channels, and for an edge moving either way the Level 4 cells driven by the measured transients of both contrast polarities (finite differences of the moving luminance) code the same true direction, so Level 5 pools them. Negative control: a Level 4 table that ignores polarity codes the wrong direction for one polarity, which the same check rejects.',
+    () => control(every(grid([1, 2, 3, 4, 5, 6, 8, 10, 12, 16], [1, -1]), ([n, vel]) => {
       const set = new Set(); for (const p of [1, -1]) for (let o = 0; o < n; o += 1) for (const eye of ['L', 'R']) set.add(`${p}|${o}|${eye}`);
       if (set.size !== M.level5Channels(n)) return `${set.size} channels against ${M.level5Channels(n)}`;
-      if (M.edgeDirection({ polarity: 1, velocity: vel }).direction !== M.edgeDirection({ polarity: -1, velocity: vel }).direction) return 'polarities disagree';
-      return true;
-    })),
+      return level4Fault(1, vel) || level4Fault(-1, vel) || true;
+    }), () => [1, -1].some((p) => level4Fault(p, 1, ({ polarity, velocity }) => { const e = M.edgeDirection({ polarity, velocity }); return { ...e, direction: e.transient === 'ON' ? -1 : 1 }; }) !== ''), 'a polarity-blind table'),
+  ),
   'c12d2.ternus': P('The lanterns hand over by transients: for every ISI, the shared positions dim by 1 − e^(−A·ISI); below the threshold only the ends signal (element motion from 0 to 3), above it all three on each side do (group motion from 1 to 2), and with reversed contrast every ISI gives group motion; each wave is continuous at K = 1.6.',
     () => every(grid([0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.1, 0.15, 0.2, 0.5], [false, true]), ([ISI, reverse]) => {
       const r = M.ternus({ ISI, reverse });

@@ -103,19 +103,32 @@ export const CAST = Object.freeze([
     'c07d4.attention', 'A knot holds after the pull; attention\'s boost lasts only while attention does.'),
 ]);
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** The smallest x in [lo, hi] where the monotone predicate turns true, by bisection (a search, not the closed form). */
+const bisect = (pred, lo, hi, iters = 80) => { for (let i = 0; i < iters; i++) { const m = (lo + hi) / 2; if (pred(m)) hi = m; else lo = m; } return hi; };
+/** The painter's algorithm, a second route to what the window shows: paint crates far to near (or `order` reversed) onto the samples. */
+function painter(crates, xs, nearLast = true) {
+  const order = crates.map((c, i) => i).sort((a, b) => (nearLast ? crates[b].depth - crates[a].depth : crates[a].depth - crates[b].depth));
+  return xs.map((x) => {
+    let seen = -1; const under = [];
+    for (const i of order) if (x >= crates[i].x0 && x < crates[i].x1) { if (seen !== -1) under.push(seen); seen = i; }
+    return { seen, hidden: under };
+  });
+}
+const sameView = (a, b) => a.length === b.length && a.every((s, k) => s.seen === b[k].seen && JSON.stringify([...s.hidden].sort()) === JSON.stringify([...b[k].hidden].sort()));
+
 export const PROOFS = Object.freeze({
-  'c07d4.window': P('The window shows only the nearest surface along each line of sight: for crates at several offsets and depths, every sample is seen on at most one crate, the nearer crate always wins, and the hidden list holds exactly the farther covering crates.',
-    () => every(grid([-0.6, -0.3, 0, 0.3], [[0, 1], [1, 0], [0.5, 2]], [0, 0.5]), ([dx, [d0, d1], gap]) => {
-      const cr = [{ x0: -3.6, x1: -2.4, depth: d0 }, { x0: -3.1 + dx + gap, x1: -1.6 + dx + gap, depth: d1 }];
-      for (const s of C.visibleSurfaces(cr, XS)) {
-        const cover = cr.map((c, i) => [c, i]).filter(([c]) => s.x >= c.x0 && s.x < c.x1);
-        if (!cover.length) { if (s.seen !== -1 || s.hidden.length) return 'seen where nothing is'; continue; }
-        const near = cover.reduce((a, b) => (b[0].depth < a[0].depth ? b : a))[1];
-        if (s.seen !== near) return 'a farther crate was seen';
-        if (s.hidden.length !== cover.length - 1 || s.hidden.includes(near)) return 'hidden list';
-      }
-      return true;
-    })),
+  'c07d4.window': P('The window shows only the nearest surface along each line of sight, by two algorithms: for crates at four offsets, three depth orders and two gaps (24 cases), visibleSurfaces (nearest covering crate per sample) gives at every one of the 41 samples the same seen crate and the same hidden crates as painting the crates far to near onto the samples. Negative control: painting near to far (the far crate painted over the near one, every occluder transparent) differs where the crates overlap, which the comparison catches.',
+    () => {
+      const crates = (dx, [d0, d1], gap) => [{ x0: -3.6, x1: -2.4, depth: d0 }, { x0: -3.1 + dx + gap, x1: -1.6 + dx + gap, depth: d1 }];
+      const r = every(grid([-0.6, -0.3, 0, 0.3], [[0, 1], [1, 0], [0.5, 2]], [0, 0.5]), ([dx, ds, gap]) => (sameView(C.visibleSurfaces(crates(dx, ds, gap), XS), painter(crates(dx, ds, gap), XS)) ? true : 'the window and the painter disagree'));
+      return control(r, () => !sameView(C.visibleSurfaces(crates(0, [0, 1], 0), XS), painter(crates(0, [0, 1], 0), XS, false)), 'a near-to-far painting matched the window');
+    }),
   'c07d4.enrich': P('The stone at C stops the white: with the near boundary enriched, nothing reaches behind CD and BC is filled; without it, white leaks behind CD, for walls of several lengths and strips.',
     () => every(grid([16, 20, 24, 30], [4, 6], [2, 4], [0.01, 0.02]), ([n, a, bc, D]) => {
       const c = a + bc; if (c >= n) return true;
@@ -124,23 +137,36 @@ export const PROOFS = Object.freeze({
       if (!(e.bc > 0 && p.cd > 0)) return 'no fill or no leak';
       return true;
     })),
-  'c07d4.transparency': P('At the X: a flipped edge with a kept one always breaks the kept one (it is in front); two kept or two flipped edges are equal and neither breaks, for each competition share and gap constant.',
-    () => every(grid([0.3, 0.4, 0.5], [0.6, 0.7, 0.8], [[true, false], [false, true], [true, true], [false, false]]), ([like, k, [vP, hP]]) => {
-      const r = C.xJunction({ vPreserves: vP, hPreserves: hP, like, k });
-      if (vP !== hP) { const kept = vP ? 'v' : 'h'; if (r.gapIn !== kept) return `kept edge ${kept} not broken`; }
-      else if (r.gapIn !== null || r.v !== r.h) return 'an equal crossing tipped';
-      return true;
-    })),
-  'c07d4.attention': P('Attention tips a balanced kept-kept crossing (both 0.5) toward the edge it strengthens exactly when 0.5 + a reaches 0.5/k, and never tips a flipped-flipped one (both 1) while 1 + a < 1/k.',
-    () => every(grid([0.15, 0.2, 0.25, 0.3, 0.35], [['v', 'h'], ['h', 'v']], [0.6, 0.7]), ([a, [att, other], k]) => {
-      const kk = C.xJunction({ vPreserves: true, hPreserves: true, attend: att, a, like: 0.5, k });
-      const ff = C.xJunction({ vPreserves: false, hPreserves: false, attend: att, a, k });
-      const tips = 0.5 + a >= 0.5 / k - 1e-12;
-      if (tips !== (kk.gapIn === other) || (tips && kk.front !== att)) return `attention ${a} on ${att}, k ${k}`;
-      if (1 + a < 1 / k && ff.gapIn !== null) return 'tipped two strong edges';
-      return true;
-    })),
+  'c07d4.transparency': P('At the X a flipped edge breaks a kept one only while like-polarity competition weakens the kept one enough: for four competition shares (0.3 to 0.9), three gap constants k and the four kinds of crossing (48 cases), a flipped-and-kept crossing breaks the kept edge and puts the flipped square in front exactly when the share is at most k, the largest share that still breaks it (bisected on xJunction alone) is k, and two kept or two flipped edges are equal and neither breaks; the film\'s unique crossing reads 1 and 0.5, the kept one broken. Negative control: the reading "the kept edge is in front" is refuted by the computed crossing.',
+    () => {
+      const r = every(grid([0.3, 0.5, 0.7, 0.9], [0.6, 0.7, 0.8], [[true, false], [false, true], [true, true], [false, false]]), ([like, k, [vP, hP]]) => {
+        const x = C.xJunction({ vPreserves: vP, hPreserves: hP, like, k });
+        if (vP === hP) return x.gapIn === null && x.v === x.h ? true : 'an equal crossing tipped';
+        const kept = vP ? 'v' : 'h'; const flipped = vP ? 'h' : 'v';
+        const breaks = like <= k;
+        if ((x.gapIn === kept) !== breaks || (breaks && x.front !== flipped) || (!breaks && x.gapIn !== null)) return `share ${like}, k ${k}: gap in ${x.gapIn}`;
+        const top = bisect((s) => C.xJunction({ vPreserves: vP, hPreserves: hP, like: s, k }).gapIn === null, 0, 0.999);
+        return Math.abs(top - k) < 1e-9 ? true : `breaks up to ${top}, not k`;
+      });
+      if (r.ok && !(XJ.unique.h === 1 && XJ.unique.v === 0.5 && XJ.unique.gapIn === 'v' && XJ.unique.front === 'h')) return { ok: false, cases: r.cases, fault: 'the film\'s crossing' };
+      return control(r, () => C.xJunction({ vPreserves: true, hPreserves: false }).front !== 'v', 'the kept edge in front');
+    }),
+  'c07d4.attention': P('Attention tips a balanced crossing only when strong enough: for eight attention strengths (0.1 to 0.8), either edge attended and k 0.6 and 0.7 (32 cases), the least attention that tips a kept-kept crossing (both 0.5), bisected on xJunction alone, is 0.5/k − 0.5, and it tips (attended edge in front, the other broken) exactly from there; for a flipped-flipped crossing (both 1) the least is 1/k − 1, so the film\'s attention 0.25 at k 0.7 tips the kept pair (0.75 ≥ 0.714) and not the flipped one (1.25 < 1.43). Negative control: the rule "tips once a ≥ 0.5(1 − k)" is refuted by an untipped crossing at a = 0.18, k = 0.7.',
+    () => {
+      const r = every(grid([0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.5, 0.8], [['v', 'h'], ['h', 'v']], [0.6, 0.7]), ([a, [att, other], k]) => {
+        const kk = (x) => C.xJunction({ vPreserves: true, hPreserves: true, attend: att, a: x, like: 0.5, k });
+        const ff = (x) => C.xJunction({ vPreserves: false, hPreserves: false, attend: att, a: x, k });
+        const aK = bisect((x) => kk(x).gapIn !== null, 0, 2); const aF = bisect((x) => ff(x).gapIn !== null, 0, 2);
+        if (Math.abs(aK - (0.5 / k - 0.5)) > 1e-9 || Math.abs(aF - (1 / k - 1)) > 1e-9) return `least attention ${aK}, ${aF}`;
+        const t = kk(a); if ((t.gapIn === other && t.front === att) !== (a >= aK)) return `kept pair at ${a}`;
+        if ((ff(a).gapIn !== null) !== (a >= aF)) return `flipped pair at ${a}`;
+        return true;
+      });
+      if (r.ok && !(XJ.attendV.front === 'v' && XJ.attendH.front === 'h' && XJ.opaqueAttend.gapIn === null && XJ.opaqueAttend.v === 1.25)) return { ok: false, cases: r.cases, fault: 'the film\'s crossings' };
+      return control(r, () => 0.18 >= 0.5 * (1 - 0.7) && C.xJunction({ vPreserves: true, hPreserves: true, attend: 'v', a: 0.18, k: 0.7 }).gapIn === null, 'tipping from 0.5(1 − k)');
+    }),
 });
+
 
 // =============================================== v2-v4 =====================================================================
 const seenRuns = (idx) => { const runs = []; let start = null; SEEN.forEach((s, i) => { const on = s.seen === idx; if (on && start === null) start = s.x; if (!on && start !== null) { runs.push([start, SEEN[i - 1].x + 0.06]); start = null; } }); if (start !== null) runs.push([start, SEEN.at(-1).x + 0.06]); return runs; };

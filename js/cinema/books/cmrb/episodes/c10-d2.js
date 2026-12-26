@@ -98,6 +98,23 @@ export const CAST = Object.freeze([
     'c10d2.focus', 'Normalization is a tendency of competition, not a conservation law, and a focus grows into a shroud only through the recurrent loop.'),
 ]);
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/**
+ * Regions lit by inputs I compete in a feedforward network integrated by RK4 from rest for 30 units [ours]: shunting
+ * dx_i/dt = -x_i + (1 - x_i) I_i - x_i sum_{k != i} I_k (A = B = 1), or, with `additive`, dx_i/dt = -x_i + I_i - sum_{k != i} I_k.
+ */
+function litRun(I, { additive = false } = {}) {
+  const tot = I.reduce((a, b) => a + b, 0); const dt = 0.01;
+  const d = (x) => x.map((v, i) => (additive ? -v + I[i] - (tot - I[i]) : -v + (1 - v) * I[i] - v * (tot - I[i])));
+  let x = I.map(() => 0); const add = (a, b, h) => a.map((v, i) => v + h * b[i]);
+  for (let s = 0; s < 3000; s += 1) { const k1 = d(x); const k2 = d(add(x, k1, dt / 2)); const k3 = d(add(x, k2, dt / 2)); const k4 = d(add(x, k3, dt)); x = x.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); }
+  return x;
+}
 export const PROOFS = Object.freeze({
   'c10d2.magnification': P('For eccentricities from 0.25 to 40 degrees: M(E) falls as E grows, u(E) rises, and u is the integral of M (its slope over a small step matches M at the midpoint to 1e-5), so equal steps outward take ever less cortex.',
     () => every([0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 20, 24, 28, 32, 36, 40], (e) => {
@@ -114,18 +131,22 @@ export const PROOFS = Object.freeze({
       const r = sx / e; const r2 = criticalSpacingLogPolar(e * 2) / (e * 2);
       return r2 < r && r2 > Math.exp(0.5) - 1 && criticalSpacing(e * 2) / (e * 2) > 0.5 ? true : 'ratios';
     })),
-  'c10d2.change-blindness': P('When n regions (1 to 24) are lit by a flicker, each gets exactly 1/(1 + n); a share reaches a resonance level of 0.3 only for one or two regions.',
-    () => every(Array.from({ length: 24 }, (_, i) => i + 1), (n) => {
-      const c = changeBlindness(n);
-      if (Math.abs(c.share - 1 / (1 + n)) > 1e-12) return `share ${c.share}`;
+  'c10d2.change-blindness': P('When n regions (1 to 24) are lit equally by a flicker, the share changeBlindness gives each equals the activity the shunting competition reaches when integrated by RK4 from rest (to 1e-6), every lit region ends equal, and a share reaches the resonance level 0.3 exactly when the simulated activity does, which happens only for one or two regions. Negative control: an additive (unshunted) competition gives a different share, which the same comparison rejects.',
+    () => control(every(Array.from({ length: 24 }, (_, i) => i + 1), (n) => {
+      const c = changeBlindness(n); const x = litRun(Array(n).fill(1));
+      if (Math.abs(c.share - x[0]) > 1e-6) return `share ${c.share} against the run ${x[0]}`;
+      if (Math.max(...x) - Math.min(...x) > 1e-9) return 'lit regions ended unequal';
+      if (c.resonates !== (x[0] >= 0.3)) return 'resonance disagrees with the run';
       return c.resonates === (n <= 2) ? true : `n ${n}`;
-    }), { cases: 24, domain: 'n = 1 to 24 flicker-lit regions, resonance level 0.3' }),
-  'c10d2.focus': P('A focus multiplying one region\'s input by b (1.5 to 5) against 1 to 15 unit regions gets exactly b times each other\'s share, and its share falls as the rivals multiply.',
-    () => every(grid([1.5, 2, 3, 5], [1, 3, 5, 9, 15]), ([b, k]) => {
-      const a = focusAdvantage({ boost: b, others: k }); const m = focusAdvantage({ boost: b, others: k + 1 });
-      if (Math.abs(a.ratio - b) > 1e-9) return `ratio ${a.ratio}`;
-      return m.focus < a.focus ? true : 'not falling';
-    })),
+    }), () => Math.abs(changeBlindness(3).share - litRun([1, 1, 1], { additive: true })[0]) > 1e-6, 'the additive share'), { cases: 25, domain: 'n = 1 to 24 flicker-lit regions, resonance level 0.3, plus one negative control' }),
+  'c10d2.focus': P('A focus multiplying one region\'s input by b (1.5 to 5) against 1 to 15 unit regions: focusAdvantage\'s shares equal the shunting competition integrated by RK4 from rest (to 1e-6), the simulated focus ends exactly b times each rival (to 1e-6), and its simulated share falls as one more rival is lit. Negative control: an additive (unshunted) competition gives a different focus share, which the same comparison rejects.',
+    () => control(every(grid([1.5, 2, 3, 5], [1, 3, 5, 9, 15]), ([b, k]) => {
+      const a = focusAdvantage({ boost: b, others: k }); const x = litRun([b, ...Array(k).fill(1)]);
+      if (Math.abs(a.focus - x[0]) > 1e-6 || Math.abs(a.other - x[1]) > 1e-6) return `shares ${a.focus}, ${a.other} against the run ${x[0]}, ${x[1]}`;
+      if (Math.abs(x[0] / x[1] - b) > 1e-6) return `simulated ratio ${x[0] / x[1]}`;
+      return litRun([b, ...Array(k + 1).fill(1)])[0] < x[0] ? true : 'not falling';
+    }), () => Math.abs(focusAdvantage({ boost: 3, others: 3 }).focus - litRun([3, 1, 1, 1], { additive: true })[0]) > 1e-6, 'the additive share'),
+  ),
 });
 
 // ---- sets ------------------------------------------------------------------------------------------------------------------

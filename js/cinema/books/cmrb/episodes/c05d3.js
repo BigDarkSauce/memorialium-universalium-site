@@ -13,6 +13,7 @@ import { floor, slate, set, lab, win, cam, every, hash, FLOOR_Y } from './c05-pa
 import { A, G } from '../palettes/kit.js';
 import { equilibrium } from '../../../../core/cmrb/shunting.js';
 import { boundaryContrast } from '../../../../core/cmrb/boundary.js';
+import { steady } from '../../../../core/cmrb/filling.js';
 import * as C from '../../../../core/cmrb/c05-surface.js';
 import { f2, f3, SHUNT_A, SHUNT_B, RADAR, RADAR_MAX, RADAR_NORM, RADAR_SEEN, ASSIM, WATER } from './c05-values.js';
 
@@ -154,13 +155,39 @@ export const CREDIT = Object.freeze({
   note: 'Our own words and drawings. Matisse\'s works are named, never reproduced: the cut-outs are our study shapes. The radar line, the patch toy and the dikes\' numbers are computed by js/core/cmrb (shunting, boundary, filling, c05-surface).',
 });
 
+/**
+ * The shunting network dx_i/dt = -A x_i + (B - x_i) I_i - x_i Σ_{k≠i} I_k (A = B = 1) run by RK4 from rest to t = 12/(A + ΣI); with
+ * coupled = false the off-surround is removed. Independent of shunting.js equilibrium.
+ */
+function shuntRun(I, coupled) {
+  const tot = I.reduce((a, b) => a + b, 0); const rate = 1 + (coupled ? tot : Math.min(...I)); const T = 40 / rate; const steps = 4000; const dt = T / steps;
+  const f = (x) => x.map((xi, i) => -xi + (1 - xi) * I[i] - (coupled ? xi * (tot - I[i]) : 0));
+  let x = I.map(() => 0);
+  for (let s = 0; s < steps; s += 1) {
+    const k1 = f(x); const k2 = f(x.map((v, i) => v + dt / 2 * k1[i])); const k3 = f(x.map((v, i) => v + dt / 2 * k2[i])); const k4 = f(x.map((v, i) => v + dt * k3[i]));
+    x = x.map((v, i) => v + dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+  }
+  return x;
+}
+/** Filled-in mean of a walled patch of N cells by the exact tridiagonal steady state (filling.js steady with walls at both ends). */
+function patchMean(X, D) { const Pm = new Float64Array(X.length - 1).fill(1); const S = steady(X, Pm, D); return S.reduce((a, b) => a + b, 0) / S.length; }
+/** Least k in (0, 1) at which the weaker boundary vanishes, found by bisection on boundaryContrast (Infinity if it never does). */
+function breakK(strong, weak) {
+  if (boundaryContrast({ strong, weak, k: 1 }).weak > 0) return Infinity;
+  let lo = 0; let hi = 1;
+  for (let i = 0; i < 60; i += 1) { const m = (lo + hi) / 2; if (boundaryContrast({ strong, weak, k: m }).weak === 0) hi = m; else lo = m; }
+  return hi;
+}
+
 export const PROOFS = Object.freeze({
-  'c05d3.seurat-synthetic': P('Shunting keeps ratios without saturating: for 24 input patterns scaled from 1 to 10^5, xᵢ/xⱼ = Iᵢ/Iⱼ (to 1e-9), the total stays below B, and stronger light raises the total toward B without passing it.',
-    () => every(grid([[1, 2, 1], [5, 1, 3, 1], [1, 1, 1, 1, 100], [0.2, 0.4]], [1, 10, 100, 1e3, 1e4, 1e5]), ([I, s]) => {
-      const p = equilibrium(I.map((v) => v * s), { A: 1, B: 1 }); const q = equilibrium(I.map((v) => v * s * 10), { A: 1, B: 1 });
-      for (let i = 1; i < I.length; i += 1) if (Math.abs(p.x[i] / p.x[0] - I[i] / I[0]) > 1e-9) return 'ratio changed';
-      if (!(p.total < 1 && q.total < 1 && q.total > p.total)) return 'saturated or fell';
-      return true;
+  'c05d3.seurat-synthetic': P('Shunting keeps ratios without saturating: for 24 input patterns scaled from 1 to 10^5, the shunting on-centre off-surround network integrated by RK4 from rest settles on the closed-form equilibrium (to 1e-7 relative), its ratios xᵢ/xⱼ equal Iᵢ/Iⱼ, its total stays below B and rises with the light; uncoupled cells (no off-surround) lose the ratios and are rejected.',
+    () => every([...grid([[1, 2, 1], [5, 1, 3, 1], [1, 1, 1, 1, 100], [0.2, 0.4]], [1, 10, 100, 1e3, 1e4, 1e5]), 'control'], (c) => {
+      if (c === 'control') { const x = shuntRun([1, 2, 1].map((v) => v * 100), false); return Math.abs(x[1] / x[0] - 2) > 0.1 ? true : 'uncoupled cells kept the ratios'; }
+      const [I, s] = c; const In = I.map((v) => v * s); const x = shuntRun(In, true); const p = equilibrium(In, { A: 1, B: 1 }); const q = equilibrium(In.map((v) => v * 10), { A: 1, B: 1 });
+      for (let i = 0; i < I.length; i += 1) if (Math.abs(x[i] - p.x[i]) > 1e-7 * Math.max(p.x[i], 1e-9)) return `RK4 ${x[i]} against ${p.x[i]}`;
+      for (let i = 1; i < I.length; i += 1) if (Math.abs(x[i] / x[0] - I[i] / I[0]) > 1e-6 * I[i] / I[0]) return 'ratio changed';
+      const tot = x.reduce((a, b) => a + b, 0);
+      return tot < 1 && q.total > tot ? true : 'saturated or fell';
     })),
   'c05d3.smoked-glass': P('Glass that darkens by local light: on 20 return lines whose peak spans two to five decades, every normalised value lies in [0, B), and more returns reach 0.15 after normalising than reach 1% of the peak in a linear print.',
     () => every(grid([1e2, 1e3, 1e4, 1e5], [0, 1, 2, 3, 4]), ([peak, shift]) => {
@@ -170,16 +197,22 @@ export const PROOFS = Object.freeze({
       const order = [...I].sort((a, b) => b - a);
       return x.filter((v) => v >= 0.15).length > I.filter((v) => v / order[0] >= 0.01).length ? true : 'normalising revealed nothing';
     })),
-  'c05d3.matisse-drawing': P('A dark outline darkens a walled patch: for 24 patches the filled-in mean is ΣX/(D·N) (filling.compartmentMean), so adding a dark contour d > 0 at each edge lowers it by exactly 2d/(D·N), and d = 0 changes nothing.',
-    () => every(grid([4, 10, 20], [0.5, 1], [0, 0.3, 0.6, 1], [0.01]), ([N, c, d, D]) => {
-      const a = C.assimilation({ N, c, d, D });
-      return Math.abs(a.bare - a.outlined - (2 * d) / (D * N)) < 1e-9 * Math.max(1, a.bare) ? true : `${a.bare} vs ${a.outlined}`;
+  'c05d3.matisse-drawing': P('A dark outline darkens a walled patch: for 24 patches the exact tridiagonal steady state of the filling-in law (walls at both ends) has the mean that assimilation reports, bare and outlined (to 1e-9), so a dark contour d > 0 at each edge lowers it by 2d/(D·N) and d = 0 changes nothing; a patch left open to its surround (no walls) does not keep that mean and is rejected.',
+    () => every([...grid([4, 10, 20], [0.5, 1], [0, 0.3, 0.6, 1], [0.01]), 'control'], (c) => {
+      if (c === 'control') { const X = [1, 0, 0, 1]; const open = [0, 0, ...X, 0, 0]; const S = steady(open, new Float64Array(open.length - 1).fill(1), 0.01); const m = S.slice(2, 6).reduce((a, b) => a + b, 0) / 4; return Math.abs(m - patchMean(X, 0.01)) > 1 ? true : 'an open patch kept its mean'; }
+      const [N, cc, d, D] = c; const a = C.assimilation({ N, c: cc, d, D });
+      const X = new Array(N).fill(0); X[0] = cc; X[N - 1] = cc; const Y = X.map((v, i) => (i === 0 || i === N - 1 ? v - d : v));
+      const bare = patchMean(X, D); const lined = patchMean(Y, D); const tol = 1e-9 * Math.max(1, Math.abs(bare));
+      if (Math.abs(bare - a.bare) > tol || Math.abs(lined - a.outlined) > tol) return `solve ${bare}/${lined} against ${a.bare}/${a.outlined}`;
+      return Math.abs(bare - lined - (2 * d) / (D * N)) < tol ? true : 'the drop is not 2d/(D·N)';
     })),
-  'c05d3.boundary-contrast': P('The higher dike saps the lower: for 24 pairs of strengths (strong above weak) and k in (0, 1), the weak boundary loses at least as much as the strong one, and it vanishes exactly when weak <= k · strong.',
-    () => every(grid([[1, 0.4], [1, 0.6], [0.8, 0.3], [1, 0.9]], [0.2, 0.4, 0.5, 0.6, 0.8, 0.95]), ([[s, w], k]) => {
-      const r = boundaryContrast({ strong: s, weak: w, k });
+  'c05d3.boundary-contrast': P('The higher dike saps the lower: for 24 pairs of strengths (strong above weak) and k in (0, 1), the weak boundary loses at least as much as the strong one; the k at which it vanishes, found by bisection on boundaryContrast, equals the hand-solved weak/strong (to 1e-12), and it is gone exactly for k at or above that; a rule that saps the strong by the weak would break at another k and is rejected.',
+    () => every([...grid([[1, 0.4], [1, 0.6], [0.8, 0.3], [1, 0.9]], [0.2, 0.4, 0.5, 0.6, 0.8, 0.95]), 'control'], (c) => {
+      if (c === 'control') return Math.abs(breakK(0.4, 1) - 0.4) > 0.1 ? true : 'a reversed rule broke at weak/strong';
+      const [[s, w], k] = c; const r = boundaryContrast({ strong: s, weak: w, k });
       if (!(w - r.weak >= s - r.strong - 1e-12)) return 'the weak lost less';
-      return (r.weak === 0) === (w <= k * s + 1e-12) ? true : 'vanishing does not follow weak <= k strong';
+      const kb = breakK(s, w); if (Math.abs(kb - w / s) > 1e-12) return `breaks at ${kb}, not ${w / s}`;
+      return (r.weak === 0) === (k >= kb - 1e-12) ? true : 'vanishing does not follow the break point';
     })),
 });
 

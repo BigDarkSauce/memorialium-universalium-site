@@ -126,6 +126,31 @@ export const CAST = Object.freeze([
 ]);
 
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/** The line-motion cell dx/dt = -x + v from rest, RK4 (step 0.001, up to 30): the time it first reaches θ, or Infinity. */
+function meltTime(v, theta = 0.8) {
+  const dt = 0.001; let x = 0; const d = (y) => -y + v;
+  for (let s = 0; s < 30000; s += 1) {
+    const k1 = d(x); const k2 = d(x + 0.5 * dt * k1); const k3 = d(x + 0.5 * dt * k2); const k4 = d(x + dt * k3); const nx = x + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+    if (nx >= theta) return s * dt + (dt * (theta - x)) / (nx - x);
+    x = nx;
+  }
+  return Infinity;
+}
+/**
+ * Capture on a line of L units simulated by the MT- to MSTv loop (motion.capture on L + 2 positions, its two ends seeded with
+ * the true direction): the uncaptured length after each cycle, the cycle count, against captureFront with r = 1 per cycle.
+ */
+function frontFault(L, { gain = 1.5, theta = 45, tau = 0.02, front = (t) => M.captureFront({ L, r: 1, tau, t }) } = {}) {
+  const run = M.capture({ n: L + 2, thetaDeg: theta, gain });
+  for (let k = 0; k < run.captured.length; k += 1) { const f = front(k * tau); if (!near(f.uncaptured, L + 2 - run.captured[k], 1e-9)) return `cycle ${k}: closed form ${f.uncaptured}, loop ${L + 2 - run.captured[k]}`; }
+  return near(front(0).done, run.cycles * tau, 1e-12) ? '' : `done at ${front(0).done}, loop after ${run.cycles} cycles`;
+}
 export const PROOFS = Object.freeze({
   'c12d3.scales': P('The caps make each gauge prefer its own squall: unweighted, the widest scale is never below a narrower one at any speed; weighted 1/n, every competitive output except the widest rises up to v = n/p and falls after it (a single peak at its preferred speed), and the winner widens as the speed grows.',
     () => every(grid([0.25, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12], [1, 2]), ([v, p]) => {
@@ -140,31 +165,32 @@ export const PROOFS = Object.freeze({
       if (faster.winner < r.winner) return 'the winner narrowed at a higher speed';
       return true;
     })),
-  'c12d3.line': P('The melt stalls where the candle\'s warmth runs out: a cell at x reaches threshold exactly when L + a(x) > θ, i.e. for |x| below the reach width √(2 ln(amp/(θ − L))); its time −ln(1 − θ/(L + a(x))) grows with distance; and attention multiplies, so it never lights empty space.',
-    () => every(grid([0, 0.3, 0.6, 1, 1.2, 1.35, 1.36, 1.5, 2, 3], [0.6], [0, 0.4]), ([x, L, d]) => {
-      const lm = M.lineMotion({ L }); const t = lm.time(x); const a = 0.5 * Math.exp(-(x * x) / 2);
-      if ((Number.isFinite(t)) !== (L + a > 0.8)) return 'fires where it should not';
-      if ((x < lm.reach) !== Number.isFinite(t)) return 'reach and firing disagree';
-      if (Number.isFinite(t) && x + 0.1 < lm.reach && !(lm.time(x + 0.1) > t)) return 'time did not grow with distance';
-      if (M.modulate(1.5, d) !== 1.5 * d || (d === 0 && M.modulate(1.5, d) !== 0)) return 'attention painted';
-      return true;
-    })),
-  'c12d3.front': P('Sand marks the cycles: the captured length per end is min(L/2, r t/τ), the uncaptured middle L − 2 × that never grows with time, reaches zero exactly at T = τL/(2r), and is positive before it.',
-    () => every(grid([8, 14, 20], [0.5, 1], [0.02, 0.03], [0.05, 0.1, 0.167, 0.3]), ([L, r, tau, t]) => {
-      const f = M.captureFront({ L, r, tau, t }); const g = M.captureFront({ L, r, tau, t: t + 0.01 });
-      if (!near(f.perEnd, Math.min(L / 2, (r * t) / tau))) return 'per end';
-      if (g.uncaptured > f.uncaptured + 1e-12) return 'the middle grew';
-      if ((f.uncaptured > 1e-12) !== (t < f.done - 1e-12)) return 'done time disagrees';
-      return true;
-    })),
-  'c12d3.ribbon': P('Capture time is linear in length and inverse in the per-cycle reach: T(L) = τL/(2r) doubles when L doubles, halves when r doubles, and scales with τ.',
-    () => every(grid([4, 8, 10, 20, 40], [0.5, 1, 2], [0.01, 0.02]), ([L, r, tau]) => {
-      const T = M.captureFront({ L, r, tau, t: 0 }).done;
-      if (!near(M.captureFront({ L: 2 * L, r, tau, t: 0 }).done, 2 * T)) return 'not linear in length';
-      if (!near(M.captureFront({ L, r: 2 * r, tau, t: 0 }).done, T / 2)) return 'not inverse in r';
-      if (!near(M.captureFront({ L, r, tau: 2 * tau, t: 0 }).done, 2 * T)) return 'not linear in τ';
-      return true;
-    })),
+  'c12d3.line': P('The melt stalls where the candle\'s warmth runs out: for twenty places from 0 to 4 cm (either side) the cell dx/dt = −x + L + a(x) (L = 0.6, a the cue\'s Gaussian warmth) integrated by RK4 from rest reaches θ = 0.8 exactly where lineMotion says it fires, at its time −ln(1 − θ/(L + a(x))) (to 1e-6), and only inside the printed reach √(2 ln(amp/(θ − L))); the simulated time grows with distance; and a cell driven through attention\'s gain settles at modulate\'s value, 0 when there is nothing to amplify. Negative control: an additive attention signal (0 + 0.4) lights empty space, which the zero check rejects.',
+    () => control(every([0, 0.2, 0.4, 0.6, 0.8, 1, 1.1, 1.2, 1.3, 1.35, 1.36, 1.4, 1.5, 1.7, 2, 2.5, 3, 4, -0.5, -1.36], (x) => {
+      const lm = M.lineMotion({ L: 0.6 }); const a = 0.5 * Math.exp(-(x * x) / 2); const t = meltTime(0.6 + a);
+      if (Number.isFinite(t) !== Number.isFinite(lm.time(x))) return `simulated ${t}, lineMotion ${lm.time(x)}`;
+      if (Number.isFinite(t) && Math.abs(t - lm.time(x)) > 1e-6) return `time ${t} against ${lm.time(x)}`;
+      if ((Math.abs(x) < lm.reach) !== Number.isFinite(t)) return 'reach and firing disagree';
+      if (Number.isFinite(t) && Math.abs(x) + 0.05 < lm.reach && !(meltTime(0.6 + 0.5 * Math.exp(-((Math.abs(x) + 0.05) ** 2) / 2)) > t)) return 'time did not grow with distance';
+      const d = Math.abs(x) < 1 ? 0 : 0.4; let cell = 0; for (let s = 0; s < 30000; s += 1) cell += 0.001 * (-cell + M.modulate(1.5, d));
+      return Math.abs(cell - 1.5 * d) < 1e-9 && (d > 0 || cell === 0) ? true : `attention cell ${cell}`;
+    }), () => { let y = 0; for (let s = 0; s < 30000; s += 1) y += 0.001 * (-y + 0 + 0.4); return Math.abs(y) > 1e-9; }, 'additive attention'),
+  ),
+  'c12d3.front': P('Sand marks the cycles: on lines of 6 to 20 units the MT- to MSTv loop (motion.capture on L + 2 positions, our toy) leaves, after each cycle k, exactly the uncaptured middle captureFront gives for r = 1 unit per cycle at t = kτ (L − 2 min(L/2, k)), finishing after exactly L/2 cycles = τL/(2r); and the film\'s printed middle at 167 ms (τ = 20 ms) lies between the loop\'s after 8 and after 9 cycles. Negative control: a front advancing from one end only (L − min(L, k)) disagrees with the loop, which the same check rejects.',
+    () => control(every(grid([6, 8, 10, 14, 16, 20], [1.5, 2], [30, 45]), ([L, gain, theta]) => {
+      const f = frontFault(L, { gain, theta }); if (f) return f;
+      const printed = V.FRONTS.find((r) => r.L === L); if (!printed) return true;
+      const run = M.capture({ n: L + 2, thetaDeg: theta, gain }); const after = (k) => L + 2 - run.captured[Math.min(k, run.captured.length - 1)];
+      return printed.uncaptured <= after(8) + 1e-12 && printed.uncaptured >= after(9) - 1e-12 ? true : `printed ${printed.uncaptured} outside the loop's ${after(8)} to ${after(9)}`;
+    }), () => frontFault(14, { front: (t) => { const k = t / 0.02; return { uncaptured: Math.max(0, 14 - k), done: 14 * 0.02 }; } }) !== '', 'a one-ended front'),
+  ),
+  'c12d3.ribbon': P('Capture time is linear in length and in τ: on lines of 4 to 20 units the MT- to MSTv loop (motion.capture, our toy, which advances r = 1 unit per cycle from each end) finishes after exactly L/2 cycles, so with cycles of τ = 10 or 20 ms its capture time equals T(L) = τL/(2r) and a line twice as long takes exactly twice the cycles. The inverse dependence on r is the closed form\'s alone: our loop does not vary r. Negative control: the one-ended time τL/r disagrees with the loop, which the same check rejects.',
+    () => control(every(grid([4, 6, 8, 10, 14, 20], [0.01, 0.02], [1.5, 2]), ([L, tau, gain]) => {
+      const one = M.capture({ n: L + 2, gain }); const two = M.capture({ n: 2 * L + 2, gain });
+      if (!near(M.captureFront({ L, r: 1, tau, t: 0 }).done, one.cycles * tau, 1e-12)) return `T ${M.captureFront({ L, r: 1, tau, t: 0 }).done} against the loop's ${one.cycles * tau}`;
+      return two.cycles === 2 * one.cycles ? true : `${two.cycles} cycles for 2L against ${one.cycles}`;
+    }), () => !near((0.02 * 14) / 1, M.capture({ n: 16 }).cycles * 0.02, 1e-12), 'the one-ended time'),
+  ),
 });
 
 // =============================================== multiple scales =========================================================

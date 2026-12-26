@@ -29,6 +29,11 @@ Books so far:
 
 The facts come from open sources. No book text, dialogue or copyrighted figure is copied.
 
+## Make your own with any Claude, free accounts included
+[`kit/`](kit/) needs no install and no repository: give Claude [`kit/README.md`](kit/README.md), [`kit/starter.html`](kit/starter.html) and a text, and it builds a film
+that explains one idea, step by step, with a check after each step.
+[See the starter film](https://bigdarksauce.github.io/memorialium-universalium-site/kit/starter.html).
+
 ## Run it
 ```bash
 npm install

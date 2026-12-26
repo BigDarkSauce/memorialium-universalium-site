@@ -329,13 +329,35 @@ export const CAST = Object.freeze([
     'c16d1.platonic-plans', 'The puppet never learns; the real arm\'s corrections are tuned by the cerebellum over trials.'),
 ]);
 
+/** Appends one negative control to a run: `rejects()` is true when the same check refuses a deliberately wrong case. */
+const control = (r, rejects, what) => {
+  if (!r.ok) return r;
+  let ok = false; try { ok = rejects() === true; } catch { ok = false; }
+  return ok ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `negative control accepted: ${what}` };
+};
+/**
+ * One-coordinate VITE written here (independent of motor.js): dV/dt = α(−V + T − P), dP/dt = G(t)·sat([V]+), G = g t, from rest at
+ * P = 0, RK4 with step dt to time t; returns the speed G(t)·sat([V]+). sat is the identity for the printed model; a saturating
+ * sat is the negative control.
+ */
+function viteSpeed(Tg, g, t, { alpha = 30, dt = 5e-4, sat = (v) => v } = {}) {
+  const f = (u, [V, Pp]) => [alpha * (-V + Tg - Pp), g * u * sat(Math.max(V, 0))];
+  let y = [0, 0]; const n = Math.round(t / dt); const h = t / n;
+  for (let k = 0; k < n; k += 1) {
+    const u = k * h; const k1 = f(u, y); const k2 = f(u + h / 2, y.map((v, i) => v + (h / 2) * k1[i]));
+    const k3 = f(u + h / 2, y.map((v, i) => v + (h / 2) * k2[i])); const k4 = f(u + h, y.map((v, i) => v + h * k3[i]));
+    y = y.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+  }
+  return g * t * sat(Math.max(y[0], 0));
+}
+
 export const PROOFS = Object.freeze({
-  'c16d1.velocity-profiles-1': P('A longer reach is the same curve, taller: for every scale k, gain g and moment t, the full VITE (α = 30) run for distance k has speed exactly k times that for distance 1.',
-    () => every(grid([0.5, 2, 3], [5, 20, 80], [0.1, 0.25, 0.5]), ([k, g, t]) => {
+  'c16d1.velocity-profiles-1': P('A longer reach is the same curve, taller: for scales k = 0.5, 2, 3, gains g = 5, 20, 80 and moments 0.1, 0.25, 0.5, the speed of a VITE run (α = 30, G = g t) for distance k, integrated here by RK4 at half motor.js\'s step, equals k times motor.js\'s speed for distance 1 to 10⁻⁶ of its size. Negative control: with a saturating outflow G·V/(1 + V) the same check finds the taller reach is not the same curve.',
+    () => control(every(grid([0.5, 2, 3], [5, 20, 80], [0.1, 0.25, 0.5]), ([k, g, t]) => {
       const a = M.viteAt(M.viteRun({ alpha: 30, g, T: [1], P0: [0], dt: 1e-3, tEnd: 1 }), t).speed;
-      const b = M.viteAt(M.viteRun({ alpha: 30, g, T: [k], P0: [0], dt: 1e-3, tEnd: 1 }), t).speed;
-      return near(b, k * a, 1e-9 * Math.max(1, b)) ? true : `speed ${b} vs ${k * a}`;
-    })),
+      const b = viteSpeed(k, g, t);
+      return near(b, k * a, 1e-6 * Math.max(1, b)) ? true : `speed ${b} vs ${k * a}`;
+    }), () => { const sat = (v) => v / (1 + v); const a = viteSpeed(1, 20, 0.25, { sat }); const b = viteSpeed(3, 20, 0.25, { sat }); return !near(b, 3 * a, 1e-6 * Math.max(1, b)); }, 'a saturating outflow kept the shape')),
   'c16d1.velocity-profiles-2': P('The toy\'s closed form is exact but its symmetry never moves: for fourteen gains a numerical integration of dx/dt = −g t x agrees with motor.js\'s peak, half time and SR = 0.421; in the full model SR rises at every doubling of g from 5 to 320.',
     () => {
       const gains = [1, 2, 3, 4, 6, 9, 12, 16, 25, 40, 64, 100, 200, 400];
@@ -356,19 +378,27 @@ export const PROOFS = Object.freeze({
       const a = gain(onset); const b = gain(onset - 0.05);
       return a > 1 && a > b ? true : `gain ${a} after ${b}`;
     })),
-  'c16d1.vam-calibrating': P('The file stops when the beam is level: over 27 starting weights, gains and steps, z falls on every trial with D > 0 and rises with D < 0, converges to the P-gain k, and D vanishes.',
-    () => every(grid([0.5, 1.3, 2], [0.6, 0.8, 1.2], [0.3, 0.5, 0.9]), ([z0, k, eps]) => {
-      const r = M.vamTrials({ z0, k, eps, postures: [0.2, 0.5, 0.9, 0.4, 0.7], trials: 600 });
-      for (let i = 0; i < 40; i += 1) { const dz = r.z[i + 1] - r.z[i]; if (r.D[i] > 1e-12 && !(dz < 0)) return 'z did not fall'; if (r.D[i] < -1e-12 && !(dz > 0)) return 'z did not rise'; }
-      return near(r.z.at(-1), k, 1e-6) && Math.abs(r.D.at(-1)) < 1e-6 ? true : `z ended at ${r.z.at(-1)}`;
-    })),
-  'c16d1.platonic-plans': P('Length and tension are set apart: for every rest point and stiffness the two spring settings give back that rest point and stiffness, the rest point found by force balance agrees, and a load L moves it by exactly L/K.',
-    () => every(grid([-0.6, -0.2, 0.3, 0.7], [1, 3, 8], [0.5, 1.5]), ([x, K, L]) => {
-      const { a, b } = T.fleteCommands(x, K); const back = T.flete(a, b);
-      if (!near(back.x, x, 1e-12) || !near(back.K, K, 1e-12)) return 'round trip';
-      if (!near(T.fleteUnderLoad(a, b, 0), x, 1e-9)) return 'balance';
-      return near(T.fleteUnderLoad(a, b, L) - x, L / K, 1e-9) ? true : 'sag';
-    })),
+  'c16d1.vam-calibrating': P('The file stops when the beam is level: over 27 starting weights, gains and steps, motor.js\'s trial-by-trial z equals the product form z_n − k = (z₀ − k)·Π(1 − ε T_j²), computed apart, at every one of 600 trials (to 10⁻¹²); z falls on every trial with D > 0 and rises with D < 0; it ends at the P-gain k with D gone. Negative control: a step ε = 10 (which multiplies the error by about 15 every five postures) never settles, which the convergence check catches.',
+    () => {
+      const postures = [0.2, 0.5, 0.9, 0.4, 0.7]; const settles = (r, k) => near(r.z.at(-1), k, 1e-6) && Math.abs(r.D.at(-1)) < 1e-6;
+      return control(every(grid([0.5, 1.3, 2], [0.6, 0.8, 1.2], [0.3, 0.5, 0.9]), ([z0, k, eps]) => {
+        const r = M.vamTrials({ z0, k, eps, postures, trials: 600 });
+        let e = z0 - k;
+        for (let i = 0; i < 600; i += 1) { const Tp = postures[i % postures.length]; e *= 1 - eps * Tp * Tp; if (!near(r.z[i + 1] - k, e, 1e-12)) return `trial ${i + 1}: ${r.z[i + 1] - k} vs ${e}`; }
+        for (let i = 0; i < 40; i += 1) { const dz = r.z[i + 1] - r.z[i]; if (r.D[i] > 1e-12 && !(dz < 0)) return 'z did not fall'; if (r.D[i] < -1e-12 && !(dz > 0)) return 'z did not rise'; }
+        return settles(r, k) ? true : `z ended at ${r.z.at(-1)}`;
+      }), () => { const r = M.vamTrials({ z0: 1.3, k: 0.8, eps: 10, postures, trials: 600 }); return !(Number.isFinite(r.z.at(-1)) && settles(r, 0.8)); }, 'an unstable step settled');
+    }),
+  'c16d1.platonic-plans': P('Length and tension are set apart: for four rest points, three stiffnesses and two loads, the spring commands of c16-toys put the force balance a(1 − x) − b(1 + x) + L = 0, solved by bisection, at the commanded rest x and at flete\'s closed form; the stiffness measured from the sag under a small load (10⁻⁴) is K; a load L sags the rest by L/K; and co-contraction (both springs doubled) keeps the rest and halves the sag. Negative control: the two commands swapped put the rest at −x, which the rest check rejects.',
+    () => control(every(grid([-0.6, -0.2, 0.3, 0.7], [1, 3, 8], [0.5, 1.5]), ([x, K, L]) => {
+      const { a, b } = T.fleteCommands(x, K); const rest = T.fleteUnderLoad(a, b, 0); const fl = T.flete(a, b);
+      if (!near(rest, x, 1e-9) || !near(rest, fl.x, 1e-9)) return `rest ${rest}`;
+      const dL = 1e-4; const Kmeas = dL / (T.fleteUnderLoad(a, b, dL) - rest);
+      if (!near(Kmeas, K, 1e-6 * K) || !near(Kmeas, fl.K, 1e-6 * K)) return `measured stiffness ${Kmeas}`;
+      const sag = T.fleteUnderLoad(a, b, L) - rest; if (!near(sag, L / K, 1e-9)) return `sag ${sag}`;
+      const sag2 = T.fleteUnderLoad(2 * a, 2 * b, L) - T.fleteUnderLoad(2 * a, 2 * b, 0);
+      return near(T.fleteUnderLoad(2 * a, 2 * b, 0), x, 1e-9) && near(sag2, sag / 2, 1e-9) ? true : 'co-contraction moved the rest';
+    }), () => { const { a, b } = T.fleteCommands(0.3, 3); return !near(T.fleteUnderLoad(b, a, 0), 0.3, 1e-9); }, 'swapped commands kept the rest')),
 });
 
 const SETS = Object.freeze({ 'velocity-profiles-1': vp1Set, 'velocity-profiles-2': vp2Set, 'velocity-profiles-3': vp3Set, 'vam-calibrating': vamSet, 'platonic-plans': platSet });

@@ -12,7 +12,8 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { floor, set, lab, win, cam, every, hash, FLOOR_Y } from './c05-parts.js';
 import { A, G } from '../palettes/kit.js';
-import { anchor } from '../../../../core/cmrb/filling.js';
+import { anchor, steady, diffuse, line20, compartmentMean } from '../../../../core/cmrb/filling.js';
+import { fmt } from '../../../../core/cmrb/round.js';
 import { f2, f3, RED, GREEN, LUM, dimmer, BALANCE, ANCHOR, GLARE } from './c05-values.js';
 
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
@@ -165,6 +166,24 @@ export const CREDIT = Object.freeze({
   note: 'Our own words and drawings; the meadow is our rendering of Monet\'s principle, not the painting. Luminances by BT.709 weights (c05-surface.js); BHLAW by js/core/cmrb/filling.js anchor; the tiles\' ramps are ours.',
 });
 
+const RELAX_STEPS = 8000;
+/** RK4 time course of the filling-in law from rest (dt 0.5, filling.js diffuse), independent of the tridiagonal solve. */
+const relaxed = (X, Pm, D, steps) => diffuse(new Float64Array(X.length), Pm, X, D, { dt: 0.5, steps });
+const gap = (a, b) => { let e = 0; for (let i = 0; i < a.length; i += 1) e = Math.max(e, Math.abs(a[i] - b[i])); return e; };
+/**
+ * A line through glare tile k [ours]: 8 cells of dark ash 0.15, the film's four rings (ramp(k, r)), the tile (4 cells of 0.85),
+ * mirrored. Feature contours X = L minus the mean of its neighbours; link permeability 1/(1 + eps |L_i - L_i+1|), so a graded
+ * ramp is a web of weak boundaries and an abrupt edge one strong boundary.
+ */
+function tileLine(k, eps) {
+  const rings = [3, 2, 1, 0].map((r) => ramp(k, r));
+  const L = [...new Array(8).fill(0.15), ...rings, ...new Array(4).fill(TILE), ...rings.slice().reverse(), ...new Array(8).fill(0.15)];
+  const n = L.length;
+  const X = L.map((v, i) => v - (i === 0 ? L[1] : i === n - 1 ? L[n - 2] : (L[i - 1] + L[i + 1]) / 2));
+  const Pm = new Float64Array(n - 1); for (let i = 0; i < n - 1; i += 1) Pm[i] = 1 / (1 + eps * Math.abs(L[i] - L[i + 1]));
+  return { L, X, P: Pm, tile: [12, 13, 14, 15], ash: [7, 8, 9, 10, 11] };
+}
+
 export const PROOFS = Object.freeze({
   'c05d4.plein-air': P('The dimmer: for 20 strengths g of the green lamp, the luminance contrast of red against green·g falls as g grows, crosses zero exactly at g* = Y_red / Y_green, and stays within ±0.05 of zero for g within 10% of g*, while the colours still differ.',
     () => { let prev = Infinity; return every(Array.from({ length: 20 }, (_, i) => 0.3 + i * 0.15), (g) => {
@@ -173,13 +192,33 @@ export const PROOFS = Object.freeze({
       if (Math.abs(g / BALANCE - 1) <= 0.1 && Math.abs(c) > 0.05) return `contrast ${c} near the balance`;
       return Math.abs(RED[0] - GREEN[0] * g) + Math.abs(RED[1] - GREEN[1] * g) > 0.1 ? true : 'colours merged';
     }); }),
-  'c05d4.boundary-webs': P('The glare tiles differ only in their surrounds: for 20 surrounds (4 steepnesses, 5 rings) the tile\'s own shade is the same, and the ash steps toward it rise more steeply with each tile.',
-    () => every(grid([0, 1, 2, 3], [0, 1, 2, 3, 4]), ([k, r]) => {
-      if (TILE !== 0.85) return 'tiles differ';
-      if (k > 0 && r < 3 && ramp(k, r) < ramp(k, r + 1)) return 'ash darkens toward the tile';
-      if (k > 1 && ramp(k, 1) < ramp(k - 1, 1) - 1e-12) return 'steeper ramp is darker near the tile';
-      return true;
-    })),
+  'c05d4.boundary-webs': P('Ash graded in steps makes a web of weak boundaries that lets filled-in lightness flow, where an abrupt edge holds a wall: on a line through each glare tile (equal tile shade 0.85, the four ash surrounds of the film, boundary strength ε·|ΔL| for ε 10, 30, 100 and D 0.01, 0.05), an RK4 time course from rest reaches the exact tridiagonal steady state (to 1e-9), and the largest jump of the filled-in level across the ash shrinks with every steeper ramp; the same two solvers give the walled, open and leaky levels the film prints (20.000, 9.544, 17.25, the walled one also ΣX/(D·N)); and an RK4 run stopped early is rejected by the same tolerance.',
+    () => {
+      const webs = grid([10, 30, 100], [0.01, 0.05], [0, 1, 2, 3]).map((c) => ['web', ...c]);
+      const lines = [['line', 'walled', '20.000'], ['line', 'open', '9.544'], ['line', 'leaky', '17.25']];
+      let prev = Infinity;
+      return every([...webs, ...lines, ['control']], (c) => {
+        if (c[0] === 'web') {
+          const [, eps, D, k] = c; const t = tileLine(k, eps); const S = steady(t.X, t.P, D); const R = relaxed(t.X, t.P, D, RELAX_STEPS);
+          if (gap(R, S) > 1e-9) return `RK4 and the exact steady state differ by ${gap(R, S)}`;
+          if (t.L[t.tile[0]] !== TILE || t.L[t.tile[t.tile.length - 1]] !== TILE) return 'the tile shade differs';
+          let jump = 0; for (const i of t.ash) jump = Math.max(jump, Math.abs(S[i + 1] - S[i]));
+          if (k === 0) prev = Infinity;
+          if (!(jump < prev)) return `ramp ${k}: the largest jump ${jump} did not shrink`; prev = jump;
+          return true;
+        }
+        if (c[0] === 'line') {
+          const r = line20(c[1]); const R = relaxed(r.X, r.P, 0.01, RELAX_STEPS); const S = steady(r.X, r.P, 0.01);
+          if (gap(R, S) > 1e-9) return `RK4 and the exact steady state differ by ${gap(R, S)}`;
+          const m = R.subarray(0, 10).reduce((a, b) => a + b, 0) / 10;
+          if (c[1] === 'walled' && Math.abs(m - compartmentMean(r.X.slice(0, 10), 0.01)) > 1e-9) return 'walled mean is not ΣX/(D·N)';
+          const shown = fmt(m, c[2].split('.')[1].length);
+          return shown === c[2] ? true : `RK4 gives ${shown}, the film prints ${c[2]}`;
+        }
+        const r = line20('open'); const early = relaxed(r.X, r.P, 0.01, 200);
+        return gap(early, steady(r.X, r.P, 0.01)) > 1e-9 ? true : 'an unconverged run passed the tolerance';
+      });
+    }),
   'c05d4.lightness-anchoring': P('BHLAW against HLAW (filling.js anchor, box of width 4): for 20 patches (widths 1 to 5, luminances 2 to 20 on 1), a patch narrower than the kernel gets lightness above 1 and glows, one at least as wide is exactly 1, and HLAW calls every patch exactly 1.',
     () => every(grid([1, 2, 3, 4, 5], [2, 5, 10, 20]), ([w, v]) => {
       const L = new Array(16).fill(1); for (let i = 6; i < 6 + w; i += 1) L[i] = v; const a = anchor(L, { width: 4 });

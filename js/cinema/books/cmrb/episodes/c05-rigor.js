@@ -17,6 +17,37 @@ function walledLine(n, w, X, D, epsilon, z) {
   return steady(X, P, D);
 }
 
+/**
+ * The offset grating on a grid [ours]: B = 5 chalk lines (luminance 0) on each side of a seam on slate (luminance 1, or `right`
+ * on the right side), spacing sp rows, the right grating offset by `off` rows. Lines stop one cell short of the outer edges, so
+ * each side's slate is one connected compartment once the seam is a wall.
+ */
+function offsetGrating(sp, off, right) {
+  const B = 5; const n = 2 * (3 + B * sp + sp); const seam = n / 2; const y0 = 3;
+  const rowsL = Array.from({ length: B }, (_, j) => y0 + j * sp); const rowsR = rowsL.map((y) => y + off);
+  const lum = new Float64Array(n * n);
+  for (let y = 0; y < n; y += 1) for (let x = 0; x < n; x += 1) lum[y * n + x] = x < seam ? 1 : right;
+  for (const y of rowsL) for (let x = 1; x < seam; x += 1) lum[y * n + x] = 0;
+  for (const y of rowsR) for (let x = seam; x < n - 1; x += 1) lum[y * n + x] = 0;
+  const lastDark = (y, from, to, step) => { let e = -1; for (let x = from; x !== to; x += step) if (lum[y * n + x] === 0) e = x; return e; };
+  return { n, seam, lum, rowsL, rowsR, endsL: rowsL.map((y) => lastDark(y, 0, seam, 1)), endsR: rowsR.map((y) => lastDark(y, n - 1, seam - 1, -1)) };
+}
+
+/** Grid filling-in of an offset grating with the seam as a wall: the mean level of each side's slate, solved (CG) and in closed form. */
+function seamLevels({ n, seam, lum }, D) {
+  const X = C.featureContours2d(lum, n); const h = new Float64Array(n * n); const v = new Float64Array(n * n);
+  for (let y = 0; y < n; y += 1) for (let x = 0; x < n; x += 1) {
+    const k = y * n + x;
+    if (x < n - 1) h[k] = lum[k] !== lum[k + 1] || x === seam - 1 ? 0 : 1;
+    if (y < n - 1) v[k] = lum[k] !== lum[k + n] ? 0 : 1;
+  }
+  const S = C.solveGrid({ n, X, h, v, D });
+  const side = (left) => { const ks = []; for (let k = 0; k < n * n; k += 1) if (lum[k] !== 0 && ((k % n) < seam) === left) ks.push(k); return ks; };
+  const mean = (ks, f) => ks.reduce((s, k) => s + f(k), 0) / ks.length;
+  const L = side(true); const R = side(false);
+  return { left: mean(L, (k) => S[k]), right: mean(R, (k) => S[k]), closedLeft: mean(L, (k) => X[k]) / D, closedRight: mean(R, (k) => X[k]) / D, residual: C.gridResidual({ n, X, h, v, D }, S) };
+}
+
 export const PROOFS = Object.freeze({
   'c05.completion': P('The rope is the bipole AND rule on polarity-blind, tuned poles: flipping either inducer\'s contrast sign never changes it; one post alone never holds; a post tilted past the 40° band never holds; two aligned posts of contrast at least 0.8 always hold.',
     () => every(grid([-1, -0.8, 0.5, 0.8, 1], [-1, 0, 0.8, 1], [0, 20, 45]), ([L, R, tilt]) => {
@@ -48,13 +79,16 @@ export const PROOFS = Object.freeze({
       }
       return true;
     })),
-  'c05.amodal': P('The seam of the offset grating has no brightness of its own: for every offset of the upper row (1 to 20 cells of a 40-cell row of dashed bars), the paper on the two sides of the seam reads the same luminance, while the row ends line up on one column.',
-    () => every(Array.from({ length: 20 }, (_, i) => i + 1), (off) => {
-      const W = 40; const seam = 20; const bar = (x) => (Math.floor(x / 2) % 2 === 0 ? 0 : 1);
-      const upper = Array.from({ length: W }, (_, x) => (x < seam ? bar(x + off) : 1)); const lower = Array.from({ length: W }, (_, x) => (x >= seam ? bar(x) : 1));
-      const endU = upper.lastIndexOf(0); const startL = lower.indexOf(0);
-      if (!(endU < seam && startL >= seam)) return 'rows overlap the seam';
-      return upper[seam] === lower[seam - 1] ? true : 'the two sides differ';
+  'c05.amodal': P('The seam of the offset grating has no brightness of its own: for 28 gratings (spacings 3 to 6, every offset, D 0.02 and 0.05) with the seam completed as a boundary from the aligned row ends, the grid filling-in fills the slate on each side to the same level, which is the closed form ΣX/(D·N) of its compartment; the row ends lie on the two seam columns at disjoint rows (the seam is made of ends, not drawn); and the same check reports a step of more than 5% when one side\'s slate is 0.9 instead of 1 (a modal edge would be caught).',
+    () => every(grid([3, 4, 5, 6], [1, 2, 3, 4, 5], [0.02, 0.05]).filter(([sp, off]) => off < sp), ([sp, off, D]) => {
+      const g = offsetGrating(sp, off, 1); const a = seamLevels(g, D);
+      if (g.endsL.some((x) => x !== g.seam - 1) || g.endsR.some((x) => x !== g.seam)) return 'row ends are not on the seam columns';
+      if (g.rowsL.some((y) => g.rowsR.includes(y))) return 'a line runs straight across the seam';
+      if (a.residual > 1e-8) return `solver residual ${a.residual}`;
+      if (!near(a.left, a.closedLeft, 1e-7 * a.closedLeft) || !near(a.right, a.closedRight, 1e-7 * a.closedRight)) return 'the solved level is not the compartment mean';
+      if (!near(a.left, a.right, 1e-7 * a.left)) return `the seam shows: ${a.left} against ${a.right}`;
+      const c = seamLevels(offsetGrating(sp, off, 0.9), D);
+      return Math.abs(c.left - c.right) > 0.05 * c.left ? true : 'a real change of slate went unnoticed';
     })),
   'c05.invisible': P('Pooling the two polarities closes the ring: for 4 to 16 arcs of alternating sign and any contrast magnitude, each polarity cell alone fires on half the arcs (arcs/2 separate pieces), the pooled signal |s| on all of them (one closed ring), equal on light and dark arcs.',
     () => every(grid([4, 6, 8, 12, 16], [0.1, 0.25, 0.5, 1]), ([arcs, m]) => {

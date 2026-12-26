@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The lever</title>
+<style>
+html,body{margin:0;height:100%;background:#07080d;color:#f3ead6;font:18px/1.4 Georgia,serif;overflow:hidden}
+canvas{position:fixed;inset:0}
+#cap{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:min(760px,90vw);text-align:center;font-size:clamp(18px,2.6vw,26px);text-shadow:0 1px 6px #000}
+#eq{position:fixed;top:6vh;left:50%;transform:translateX(-50%);font:600 clamp(15px,2.2vw,22px)/1.5 ui-monospace,Consolas,monospace;color:#ffd98a;text-align:center;white-space:pre;text-shadow:0 1px 6px #000}
+.lab{position:fixed;left:0;top:0;font:600 clamp(14px,2vw,20px) ui-monospace,Consolas,monospace;color:#cfe6ff;text-shadow:0 1px 5px #000;white-space:nowrap}
+#bar{position:fixed;left:16px;right:16px;bottom:18px;display:flex;gap:12px;align-items:center}
+#bar input{flex:1;accent-color:#ffcf6b}button{font:inherit;font-size:16px;padding:8px 16px;border-radius:20px;border:1px solid #ffcf6b;background:#141622;color:#ffe9bd;cursor:pointer}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head><body><div id="eq"></div><div id="cap"></div>
+<div id="bar"><button id="play">Pause</button><input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Time"></div>
+<script type="module">
+import * as THREE from 'three';
+/* ============================================================================================================
+   PART 1. THE TRUTH. Plain functions, no drawing. Every number on screen comes from here, never typed by hand.
+   Units: x in litres, I (tap) in litres a minute, A (drain) as a share of the contents a minute, time in minutes.
+   ============================================================================================================ */
+const law = {
+  settle: (I, A) => I / A,                                                        // the level it stops at, x* (litres)
+  rate: (I, A, x) => I - A * x,                                                   // dx/dt: what comes in, minus what leaves
+  level: (x0, I, A, t) => law.settle(I, A) + (x0 - law.settle(I, A)) * Math.exp(-A * t), // exact solution, from level x0
+  fraction: (A, t) => 1 - Math.exp(-A * t),                                       // share of the way to x* covered after time t
+};
+/** Step by step with no formula for the answer (fourth-order Runge-Kutta on dx/dt). Used only to check `law`. */
+function simulate(x0, I, A, T, steps = 2000) {
+  const h = T / steps; let x = x0;
+  for (let k = 0; k < steps; k += 1) {
+    const k1 = law.rate(I, A, x), k2 = law.rate(I, A, x + h * k1 / 2), k3 = law.rate(I, A, x + h * k2 / 2), k4 = law.rate(I, A, x + h * k3);
+    x += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6;
+  }
+  return x;
+}
+/** Cases that could fail: each formula is compared with the step-by-step run, not with itself. Returns how many are wrong. */
+function checkLaw() {
+  let wrong = 0, cases = 0; const check = (ok) => { cases += 1; if (!ok) wrong += 1; };
+  for (const I of [0.5, 1, 2, 3]) for (const A of [0.1, 0.25, 0.5, 1, 2]) for (const x0 of [0, 3]) {
+    check(Math.abs(law.level(x0, I, A, 5) - simulate(x0, I, A, 5)) < 1e-6);                  // the level at a time, from any start
+  }
+  for (const I of [0.5, 1, 2, 3]) for (const A of [0.1, 0.25, 0.5, 1, 2]) {
+    check(Math.abs(simulate(0, 2 * I, A, 40 / A) - 2 * law.settle(I, A)) < 1e-3);            // twice the tap, twice the final level
+    check(Math.abs(simulate(0, 2 * I, A, 1 / A) / (2 * I / A) - law.fraction(A, 1 / A)) < 1e-6); // same share at time 1/A, any tap
+  }
+  return { cases, wrong };
+}
+const at1 = (x) => Math.round((x + 1e-9) * 10) / 10;                              // a length as the screen shows it: written sums use THIS
+const show = (x, places = 0) => (Math.round((x + 1e-9) * 10 ** places) / 10 ** places).toFixed(places); // round half up
+
+/* ============================================================================================================
+   PART 2. THE SCREENPLAY. One caption (at most 14 words) and one change per beat. Time: 1 film second = 1 minute of model time.
+   `s` is what the cistern is like at that moment; `eq` writes the sums from `s`, rounded as the screen shows them.
+   ============================================================================================================ */
+const rateLine = (s) => { const xr = at1(s.x); return `dx/dt = ${show(s.I, 2)} − ${show(s.A, 2)} × ${show(xr, 1)} = ${show(s.I - s.A * xr, 3)} L/min`; };
+const settleLine = (s) => `x* = I / A = ${show(s.I, 2)} / ${show(s.A, 2)} = ${show(s.xs, 1)} L`;
+const BEATS = [
+  { dur: 4, cap: 'Film second = one minute. A tap in, a drain out, no water yet.', I: 0, A: 0.25, eq: () => 'no water yet: x = 0.0 L' },
+  { dur: 6, cap: 'Open the tap. Our example: 1 litre in, a quarter out each minute.', I: 1, A: 0.25, eq: () => 'dx/dt = I − A × x' },
+  { dur: 7, cap: 'Empty: nothing leaves yet, so the level rises fastest.', I: 1, A: 0.25, eq: rateLine },
+  { dur: 8, cap: 'Fuller: more leaves each minute, so the rise slows.', I: 1, A: 0.25, eq: rateLine },
+  { dur: 6, cap: 'It stops where what leaves equals what comes in.', I: 1, A: 0.25, eq: settleLine },
+  { dur: 4, cap: 'Double the tap. Watch one time constant: 1 / A minutes.', I: 2, A: 0.25, eq: () => '1 / A = 1 / 0.25 = 4.0 min:  1 − e⁻¹ = 1 − 0.37 = 0.63 of the way' },
+  { dur: 7, cap: 'It settles at 8.0 litres: twice as high, same time constant.', I: 2, A: 0.25, eq: settleLine },
+  { dur: 7, cap: 'A leakier drain: it ends lower, at 4.0 litres.', I: 2, A: 0.5, eq: settleLine },
+  { dur: 6, cap: 'It settles sooner: 1 / A is 2 minutes now.', I: 2, A: 0.5, eq: () => '1 / A = 1 / 0.50 = 2.0 min' },
+  { dur: 6, cap: 'Our model has no rim. A real cistern overflows; its drain can clog.', I: 2, A: 0.5, eq: () => '' },
+];
+const TOTAL = BEATS.reduce((a, b) => a + b.dur, 0);
+const ease = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+/** The level at the start of each beat, computed from the beat before in closed form: no state is stored. */
+const START = []; { let x = 0; BEATS.forEach((b) => { START.push(x); x = law.level(x, b.I, b.A, b.dur); }); }
+/** The whole film is a function of time: the same t always gives the same picture, so it can pause, scrub and rewind. */
+function frameAt(t) {
+  let i = 0, t0 = 0; while (i < BEATS.length - 1 && t >= t0 + BEATS[i].dur) { t0 += BEATS[i].dur; i += 1; }
+  const local = t - t0, b = BEATS[i], was = BEATS[i - 1] ?? b;
+  const x = law.level(START[i], b.I, b.A, local), u = ease(local / 1.2); // the handles turn over 1.2 minutes after a change
+  const s = { x, I: b.I, A: b.A, xs: law.settle(b.I, b.A), t: local, tapI: was.I + (b.I - was.I) * u, drainA: was.A + (b.A - was.A) * u };
+  return { i, s, cap: b.cap, eq: b.eq(s), turn: t / TOTAL };
+}
+
+/* ============================================================================================================
+   PART 3. THE WORKSHOP. Four ways to make almost any built thing. Prefer these to boxes and balls.
+   ============================================================================================================ */
+const MAT = {
+  brass: new THREE.MeshStandardMaterial({ color: '#d9a84e', metalness: 1, roughness: 0.3 }),
+  iron: new THREE.MeshStandardMaterial({ color: '#aab4c2', metalness: 1, roughness: 0.42 }),
+  wood: new THREE.MeshStandardMaterial({ color: '#4a2f1d', roughness: 0.6 }),
+  slate: new THREE.MeshStandardMaterial({ color: '#2b2f38', roughness: 0.95 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: '#dff1f5', roughness: 0.05, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }), // when the idea is INSIDE, the wall is glass
+  water: new THREE.MeshPhysicalMaterial({ color: '#2f86b8', roughness: 0.08, transparent: true, opacity: 0.82 }),
+  sand: new THREE.MeshStandardMaterial({ color: '#d9b06c', roughness: 1 }),
+};
+const V2 = (list) => list.map(([x, y]) => new THREE.Vector2(x, y));
+/** Turned on a lathe: profile is [[radius, height], ...] from the foot up. Pillars, bowls, bells, jars, knobs, cones. */
+const turned = (profile, mat) => new THREE.Mesh(new THREE.LatheGeometry(V2(profile.map(([r, y]) => [Math.max(r, 0.0005), y])), 48), mat);
+/** Cut from plate: an outline [[x, y], ...], a thickness, a small bevel so its edges catch light. Beams, brackets, keys. */
+function cut(outline, depth, mat, bevel = 0.012) { const g = new THREE.ExtrudeGeometry(new THREE.Shape(V2(outline)), { depth: depth - 2 * bevel, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 2 }); g.translate(0, 0, -(depth - 2 * bevel) / 2); return new THREE.Mesh(g, mat); }
+/** A round rod from point a to point b. */
+function rod(a, b, r, mat) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 14), mat); m.position.copy(A).add(B).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; }
+/** A chain of real links from a to b, each turned a quarter from the last. */
+function chain(a, b, mat, link = 0.075) { const g = new THREE.Group(), A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), n = Math.max(2, Math.round(d.length() / (link * 0.75))), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); const geo = new THREE.TorusGeometry(link * 0.5, link * 0.1, 6, 14); geo.scale(0.62, 1, 0.62); for (let i = 0; i < n; i += 1) { const m = new THREE.Mesh(geo, mat); m.position.copy(A).addScaledVector(d, (i + 0.5) / n); m.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (i % 2) * Math.PI / 2)); g.add(m); } return g; }
+const name = (o, n) => { o.name = n; return o; };
+
+/* ============================================================================================================
+   PART 4. THE THING. Its parts list was written first (name · how made · size · what it touches):
+     basin          turned, hollow, GLASS   0.9 radius, 1.8 tall   stands on the table; the water shows through it
+     water          turned, height = PER_LITRE × x                 sits on the basin floor (the A part)
+     supply         rod, 2.1 tall           stands on the table    carries the tap's water up to the spout
+     tap            cut lever               0.55 long              pivots on the top of the supply; turns with I
+     spout          rod                     0.6 long               joins the top of the supply to the basin rim
+     drain          rod                     0.45 long              leaves the basin wall, low down
+     valve          cut lever               0.4 long               on the drain's end; turns with A
+     gauge          cut plate, ticks each litre, 1.9 tall         stands on the table, beside the basin
+   ============================================================================================================ */
+const TABLE = 0, BASE = 0.2, RIM = 1.8, PER_LITRE = 0.2;
+const SUPPLY = [-1.3, 0, 0], SUPPLY_TOP = [-1.3, 2.1, 0], SPOUT_END = [-0.85, RIM, 0];
+const DRAIN_START = [0.9, 0.25, 0], DRAIN_END = [1.35, 0.25, 0], GAUGE_X = -1.75;
+const BASIN = [[0, 0], [0.55, 0], [0.55, 0.06], [0.48, 0.1], [0.9, 0.1], [0.9, RIM], [0.8, RIM], [0.8, BASE], [0, BASE]];
+const WATER = [[0, 0], [0.76, 0], [0.76, 1], [0, 1]]; // unit height; scaled to the level
+function makeThing() {
+  const root = new THREE.Group();
+  const water = name(turned(WATER, MAT.water), 'water'); water.position.y = BASE; root.add(water);
+  root.add(name(turned(BASIN, MAT.glass), 'basin'));
+  root.add(name(rod(SUPPLY, SUPPLY_TOP, 0.05, MAT.brass), 'supply'));
+  root.add(name(rod(SUPPLY_TOP, SPOUT_END, 0.04, MAT.brass), 'spout'));
+  const tap = new THREE.Group(); tap.position.set(...SUPPLY_TOP); root.add(name(tap, 'tap'));
+  tap.add(name(cut([[0, -0.03], [0.5, -0.03], [0.56, 0], [0.5, 0.03], [0, 0.03]], 0.05, MAT.brass, 0.008), 'tap lever'));
+  root.add(name(rod(DRAIN_START, DRAIN_END, 0.04, MAT.brass), 'drain'));
+  const valve = new THREE.Group(); valve.position.set(...DRAIN_END); root.add(name(valve, 'valve'));
+  valve.add(name(cut([[-0.03, -0.2], [0.03, -0.2], [0.03, 0.2], [-0.03, 0.2]], 0.04, MAT.brass, 0.006), 'valve lever'));
+  const gauge = new THREE.Group(); gauge.position.set(GAUGE_X, 0, 0); root.add(name(gauge, 'gauge'));
+  gauge.add(name(cut([[-0.04, 0], [0.04, 0], [0.04, 1.9], [-0.04, 1.9]], 0.05, MAT.iron, 0.006), 'gauge plate'));
+  for (let k = 0; k <= 8; k += 1) {
+    const y = BASE + k * PER_LITRE;
+    gauge.add(name(cut([[-0.14, y - 0.012], [-0.04, y - 0.012], [-0.04, y + 0.012], [-0.14, y + 0.012]], 0.03, MAT.iron, 0.002), `tick ${k}`));
+  }
+  /** Pose it from a frame of the film: the water rises with x, the tap turns with I, the valve turns with A. */
+  root.pose = (f) => { water.scale.set(1, Math.max(PER_LITRE * f.s.x, 0.002), 1); tap.rotation.z = 0.25 * f.s.tapI; valve.rotation.x = 2 * f.s.drainA; };
+  return root;
+}
+/** Short words pinned to places on the thing (at most three): [{ text, at: [x, y, z] }]. Numbers come from the frame. */
+const labels = (f) => {
+  const { x, xs } = f.s, y = (v) => BASE + PER_LITRE * v, at = (v) => [GAUGE_X - 0.25, y(v), 0];
+  if (Math.abs(x - xs) < 0.35) return [{ text: `${show(x, 1)} L, x* ${show(xs, 1)}`, at: at(x) }];
+  return [{ text: `${show(x, 1)} L`, at: at(x) }, { text: `x* ${show(xs, 1)} L`, at: at(xs) }];
+};
+
+/* ==================== KEEP EVERYTHING BELOW. It only uses: frameAt, TOTAL, makeThing, labels, checkLaw, MAT, turned ====================
+   PART 5. THE STAGE. Light does half the work: one warm key light WITH A SHADOW, something for metal to reflect, a
+   ground to stand on, a backdrop that is not flat black.
+   ============================================================================================================ */
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); document.body.prepend(renderer.domElement);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+function gradient(stops, w = 4, h = 256) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), l = g.createLinearGradient(0, 0, 0, h); stops.forEach(([p, col]) => l.addColorStop(p, col)); g.fillStyle = l; g.fillRect(0, 0, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+scene.background = gradient([[0, '#06070c'], [0.55, '#161b2a'], [1, '#08090e']]);
+{ // what metal reflects: a dark room with one warm band of lantern light and a cool window
+  const room = new THREE.Scene(); const g = gradient([[0, '#0c1220'], [0.3, '#28344c'], [0.4, '#ffe2ad'], [0.47, '#7a5c38'], [0.55, '#15161c'], [1, '#08080a']]);
+  room.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 24), new THREE.MeshBasicMaterial({ map: g, side: THREE.BackSide })));
+  const p = new THREE.PMREMGenerator(renderer); scene.environment = p.fromScene(room, 0.03).texture; scene.environmentIntensity = 1.9; p.dispose();
+}
+const key = new THREE.DirectionalLight('#ffe4bd', 3); key.position.set(-3.5, 6, 3.5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.normalBias = 0.02;
+Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 16 }); scene.add(key, new THREE.HemisphereLight('#7f93bd', '#1a1410', 0.5));
+const table = turned([[0, -0.2], [3, -0.2], [3.1, -0.14], [3.1, -0.05], [3.04, 0], [0, 0]], MAT.wood); table.name = 'table'; scene.add(table);
+const thing = makeThing(); scene.add(thing);
+scene.traverse((o) => { if (o.isMesh) { o.castShadow = !o.material.transparent; o.receiveShadow = true; } });
+
+/* ============================================================================================================
+   PART 6. DOES IT STAND? Run before you look: every part must touch something that reaches the table.
+   ============================================================================================================ */
+function floatingParts(root, groundY, touch = 0.05) {
+  root.updateMatrixWorld(true); const parts = []; root.traverse((o) => { if (!o.isMesh) return; let n = o; while (n && !n.name) n = n.parent; const p = o.geometry.attributes.position, pts = [], step = Math.max(1, Math.floor(p.count / 500)); for (let i = 0; i < p.count; i += step) pts.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld)); parts.push({ name: n?.name ?? '?', pts, box: new THREE.Box3().setFromObject(o).expandByScalar(touch) }); });
+  const held = new Set(parts.filter((p) => p.box.min.y <= groundY + 2 * touch)), queue = [...held];
+  while (queue.length) { const a = queue.pop(); for (const b of parts) if (!held.has(b) && a.box.intersectsBox(b.box) && (b.pts.some((v) => a.box.containsPoint(v)) || a.pts.some((v) => b.box.containsPoint(v)))) { held.add(b); queue.push(b); } }
+  return [...new Set(parts.filter((p) => !held.has(p)).map((p) => p.name))];
+}
+// Pose it first: a part that has not been put in its place yet proves nothing. Checked at three moments.
+const poseAt = (x) => thing.pose(frameAt(x));
+const loose = [...new Set([0.1, 0.5, 0.95].flatMap((u) => { poseAt(u * TOTAL); return floatingParts(thing, 0); }))]; if (loose.length) console.error('FLOATING PARTS:', loose.join(', ')); else console.log('everything stands');
+const lawIs = checkLaw(); console[lawIs.wrong ? 'error' : 'log'](lawIs.wrong ? `LAW BROKEN in ${lawIs.wrong} of ${lawIs.cases} cases` : `law holds in ${lawIs.cases} cases`);
+
+/* ============================================================================================================ */
+let t = 0, playing = true, last = performance.now(); const $ = (id) => document.getElementById(id);
+const tags = Array.from({ length: 6 }, () => { const e = document.createElement('div'); e.className = 'lab'; document.body.append(e); return e; }), spot = new THREE.Vector3();
+function pin(f) { const l = labels(f); tags.forEach((e, i) => { e.hidden = !l[i]; if (!l[i]) return; spot.set(...l[i].at).project(camera); e.textContent = l[i].text; e.style.transform = `translate(${(spot.x * 0.5 + 0.5) * innerWidth}px,${(-spot.y * 0.5 + 0.5) * innerHeight}px) translate(-50%,-50%)`; }); }
+function draw() { const f = frameAt(t); poseAt(t); const a = -0.35 + f.turn * 0.7, w = innerWidth, h = innerHeight, far = w < h ? 6.6 * Math.min(2.4, 1.25 * h / w) : 6.6; camera.aspect = w / h; camera.position.set(Math.sin(a) * far, 2.3, Math.cos(a) * far); camera.lookAt(0, 1.15, 0); camera.updateProjectionMatrix(); renderer.setSize(w, h); $('cap').textContent = f.cap; $('eq').textContent = f.eq; $('seek').value = t / TOTAL; camera.updateMatrixWorld(); pin(f); renderer.render(scene, camera); }
+$('play').onclick = () => { playing = !playing; if (playing && t >= TOTAL) t = 0; $('play').textContent = playing ? 'Pause' : 'Play'; };
+$('seek').oninput = (e) => { t = e.target.value * TOTAL; playing = false; $('play').textContent = 'Play'; draw(); };
+window.film = { seek(x) { t = x; playing = false; draw(); }, total: TOTAL, frameAt, loose };
+(function loop(now) { if (playing) { t = Math.min(TOTAL, t + Math.min(0.1, (now - last) / 1000)); if (t >= TOTAL) { playing = false; $('play').textContent = 'Replay'; } } last = now; draw(); requestAnimationFrame(loop); })(last);
+addEventListener('resize', draw);
+</script></body></html>

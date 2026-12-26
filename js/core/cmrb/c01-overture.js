@@ -126,7 +126,9 @@ export function clayRun(order, rho, rule, epochs = 3) {
  * background: g = { bg, p, q, pq } are the greys of the background, P alone, Q alone and the overlap. Along P's border the
  * contrast pair (bg -> p, q -> pq) keeps or reverses its sign; likewise along Q's (bg -> q, p -> pq). No reversal on either:
  * bistable transparency; a reversal on one only: one layer seen in front (the one whose border keeps its sign); reversals on
- * both, or a zero contrast: no transparency (a flat, opaque reading).
+ * both, or a zero contrast: no transparency (a flat, opaque reading). The layer seen in front is the one whose border may
+ * reverse: a filter in front scales the contrast across the other layer's border by its transmittance, so that border
+ * always keeps its sign (corrected 2026-12-26: the rule had named the layer behind).
  * @param {{ bg: number, p: number, q: number, pq: number }} g
  * @returns {{ kind: 'bistable' | 'front' | 'opaque', front: 'P' | 'Q' | null }}
  */
@@ -134,8 +136,8 @@ export function junction({ bg, p, q, pq }) {
   const keeps = (a, b, c, d) => { const s1 = Math.sign(b - a); const s2 = Math.sign(d - c); return s1 !== 0 && s1 === s2; };
   const kP = keeps(bg, p, q, pq); const kQ = keeps(bg, q, p, pq);
   if (kP && kQ) return { kind: 'bistable', front: null };
-  if (kP) return { kind: 'front', front: 'P' };
-  if (kQ) return { kind: 'front', front: 'Q' };
+  if (kP) return { kind: 'front', front: 'Q' };
+  if (kQ) return { kind: 'front', front: 'P' };
   return { kind: 'opaque', front: null };
 }
 

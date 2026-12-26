@@ -1,0 +1,49 @@
+/**
+ * Does it stand? (pure): the two faults the eye forgives least in a built scene, found by arithmetic instead of by looking.
+ *   floating(pieces, { sample, floorY }) -> [id]          pieces with no chain of touching parts down to the floor
+ *   clashes(pieces, { sample, groupOf }) -> [{ a, b }]    two different objects whose parts run into each other
+ * Surfaces are compared as points taken from each piece's own shape (the kit's `sample`, js/cinema/dive-kit.js). Words,
+ * liquids and grain clouds are left out; a piece that hangs in the air on purpose says why with `float: '...'`.
+ */
+const SKIP = new Set(['text', 'water', 'cloud']);
+const HUNG = /slate|board-words/; // derivation slates hang before the scene by convention
+const N = 220; const TOUCH = 0.09;
+const cell = (p, h) => `${Math.floor(p[0] / h)},${Math.floor(p[1] / h)},${Math.floor(p[2] / h)}`;
+
+function clouds(pieces, sample) {
+  return pieces.filter((p) => p && p.body !== false && p.channel && !SKIP.has(p.kind) && (p.alpha ?? 1) > 0.02).map((p, i) => {
+    const pts = Array.from({ length: p.kind === 'slab' || p.kind === 'tubes' || p.kind === 'grid' ? N * 3 : p.kind === 'spheres' ? Math.max(N, p.points.length * 12) : N }, (_, j) => sample(p, j, N, i * 7919));
+    const lo = [0, 1, 2].map((d) => Math.min(...pts.map((q) => q[d]))); const hi = [0, 1, 2].map((d) => Math.max(...pts.map((q) => q[d])));
+    // a big flat piece is sampled thinly: its touching distance grows with the gap between its points
+    const size = hi.map((x, d) => x - lo[d]).sort((a, b) => b - a); const gap = Math.max(TOUCH, Math.sqrt((size[0] * size[1]) / pts.length) * 1.1);
+    return { p, id: p.id ?? `#${i}`, pts, lo, hi, gap };
+  });
+}
+const boxesNear = (a, b, g) => [0, 1, 2].every((d) => a.lo[d] - g <= b.hi[d] && b.lo[d] - g <= a.hi[d]);
+/** Inside a box-like or round piece: exact for the kinds that hold other things' ends (a slab's body, a ball, a bar). */
+function near(a, b) {
+  const g = Math.min(0.35, Math.max(a.gap, b.gap)); if (!boxesNear(a, b, g)) return false;
+  const grid = new Set(); for (const q of a.pts) for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) for (const dz of [-1, 0, 1]) grid.add(cell([q[0] + dx * g, q[1] + dy * g, q[2] + dz * g], g));
+  for (const q of b.pts) if (grid.has(cell(q, g)) && a.pts.some((r) => Math.hypot(r[0] - q[0], r[1] - q[1], r[2] - q[2]) <= g)) return true;
+  return false;
+}
+
+export function floating(pieces, { sample, floorY = -1.9 }) {
+  const c = clouds(pieces, sample); const up = new Set(); const queue = [];
+  c.forEach((k, i) => { if (k.lo[1] <= floorY + 0.12 || k.p.float || HUNG.test(k.id)) { up.add(i); if (k.lo[1] <= floorY + 0.12) queue.push(i); } });
+  while (queue.length) { const i = queue.pop(); c.forEach((k, j) => { if (!up.has(j) && near(c[i], k)) { up.add(j); queue.push(j); } }); }
+  return c.filter((_, i) => !up.has(i)).map((k) => k.id);
+}
+
+/** Built objects are named `${object}-${part}`; two objects clash when points of one lie inside a solid part of the other. */
+export function clashes(pieces, { sample, groupOf = (id) => id.replace(/-[^-]*$/, ''), ignore = /floor|slate/ }) {
+  const c = clouds(pieces, sample).filter((k) => !ignore.test(k.id) && k.p.kind !== 'spheres'); const out = new Map();
+  for (const a of c) for (const b of c) {
+    if (groupOf(a.id) === groupOf(b.id) || !boxesNear(a, b, 0)) continue;
+    const mid = b.lo.map((x, d) => (x + b.hi[d]) / 2); const half = b.lo.map((x, d) => (b.hi[d] - x) / 2 - 0.015);
+    if (b.p.rot?.some((r) => Math.abs(r) > 0.05) || !['slab', 'lathe', 'bar', 'disc'].includes(b.p.kind)) continue;
+    const round = b.p.kind === 'lathe'; const inside = a.pts.filter((q) => (round ? Math.hypot(q[0] - mid[0], q[2] - mid[2]) < half[0] * 0.6 && Math.abs(q[1] - mid[1]) < half[1] : [0, 1, 2].every((d) => Math.abs(q[d] - mid[d]) < half[d]))).length;
+    if (inside > 2) out.set([groupOf(a.id), groupOf(b.id)].sort().join(' × '), { a: a.id, b: b.id });
+  }
+  return [...out.values()];
+}

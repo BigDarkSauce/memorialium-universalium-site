@@ -11,7 +11,8 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { set, lab, win, ease, clamp01, txt, slate, floor, FLOOR_Y, strike, cloud, trail, lantern, gauge, tree, bell, cam, S3, shot } from './c19-kit.js';
-import { grid, near } from './c19-rigor.js';
+import { grid, near, rk4Scalar, control } from './c19-rigor.js';
+import { sncFilter } from '../../../../core/cmrb/timing.js';
 import { satiation, rewardFilter, tasteValue, MEALS } from '../../../../core/cmrb/cogem.js';
 import { instar } from '../../../../core/cmrb/learn.js';
 import { satiationAt } from '../../../../core/cmrb/c19-pfc.js';
@@ -229,48 +230,68 @@ export const CAST = Object.freeze([
 ]);
 
 export const PROOFS = Object.freeze({
-  'c19d1.desirability-selective': P('Two orchards: at fullness 0 to 1 in steps of 0.1, intact or with an OFC or amygdala lesion, satiationAt equals the drive-interpolated taste-drive values recomputed by hand, the intact score never falls as fullness rises and equals cogem.js satiation() when full, and a lesion leaves choice at 50% with a score of 0.',
-    () => every(grid([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], ['none', 'ofc', 'amygdala']), ([fed, lesion]) => {
-      const r = satiationAt({ fed, lesion });
-      const d = [1, 1 - 0.7 * fed, 1 - 0.7 * fed, 1 - 0.7 * fed]; const hab = 1 - 0.6 * fed;
-      const vm = hab * (0.1 * d[0] + 0.8 * d[1] + 0.9 * d[2] + 0.6 * d[3]); const vd = d[0] + 0.3 * d[3];
-      if (!near(r.values[0], vm, 1e-12) || !near(r.values[1], vd, 1e-12)) return `values ${r.values}`;
-      if (lesion !== 'none') return r.after === 0.5 && r.score === 0 ? true : `lesion score ${r.score}`;
-      if (!near(r.after, vm / (vm + vd), 1e-12)) return `choice ${r.after}`;
-      if (fed > 0 && !(r.score > satiationAt({ fed: fed - 0.1 }).score)) return 'the score fell';
-      return fed === 1 && !near(r.score, satiation().score, 1e-12) ? 'not cogem at full' : true;
-    })),
-  'c19d1.motivator-amygdala': P('A bell for surprises: for learned cue weights 0.4 to 1, timed inhibition 0.4 to 1 and PPTN thresholds 0.1 and 0.2, our reward filter bursts for unpredicted and early reward by W_RP − Γ_P, at a trained cue by the rectified W_SP·W_iS − Γ_P, is zero when the learned inhibition matches the reward\'s drive, and always dips by exactly the inhibition when reward is omitted.',
-    () => every(grid([0.4, 0.6, 0.8, 1], [0.4, 0.8, 1.0], [0.1, 0.2]), ([WiS, inh, GP]) => {
-      const r = rewardFilter({ WiS, inhibition: inh, GP });
-      if (!near(r.untrained, 1 - GP) || !near(r.early, 1 - GP)) return `burst ${r.untrained}`;
-      if (!near(r.cue, Math.max(WiS - GP, 0))) return `cue ${r.cue}`;
-      if (!near(r.predicted, 1 - GP - inh)) return `predicted ${r.predicted}`;
-      if (!near(r.omitted, -inh) || !(r.omitted < 0)) return `omitted ${r.omitted}`;
-      return near(rewardFilter({ WiS, inhibition: 1 - GP, GP }).predicted, 0, 1e-12) ? true : 'a matched inhibition should silence the bell';
-    })),
-  'c19d1.learning-value': P('Lamps of hunger: for salty, umami and fat drives 0.1 to 1 and a cue pathway fresh or habituated to 0.4, the main dish\'s value is the pathway gain × (0.1 + 2.3·drive) and the dessert\'s 1 + 0.3·drive, both recomputed by tasteValue; the dessert wins exactly when the habituated main dish falls below it; and the toy\'s 2.40, 0.79, 0.32 and 1.09 come out.',
+  'c19d1.desirability-selective': P('Two orchards: at fullness 0 to 1 in steps of 0.05 (21 cases), the intact choice from satiationAt turns to the dessert (below 50%) exactly past the fullness u* = 0.459 solved by hand as the root of the quadratic V_main(u) = V_dessert(u) built from the meal constants, and the difference score rises with every step of fullness; at full it equals cogem.js satiation() (score and values, 42.39 points), and an OFC or amygdala lesion leaves choice at 50% with a score of 0 in both modules. Negative control: a crossover claimed at u* + 0.1 mispredicts fullness 0.5, which the check catches.',
+    () => {
+      const m = MEALS.main; const ds = MEALS.dessert; const a = 1 - MEALS.habituated; const c = 1 - MEALS.fed[1];
+      const P0 = m[0] + m[1] + m[2] + m[3]; const Q = (m[1] + m[2] + m[3]) * c; const dD = (ds[1] + ds[2] + ds[3]) * c;
+      const qa = a * Q; const qb = -(Q + a * P0 - dD); const qc = P0 - (ds[0] + ds[1] + ds[2] + ds[3]);
+      const uStar = (-qb - Math.sqrt(qb * qb - 4 * qa * qc)) / (2 * qa);
+      const fulls = Array.from({ length: 21 }, (_, k) => k / 20);
+      const crosses = (u0) => fulls.every((fed) => (satiationAt({ fed }).after < 0.5) === (fed > u0));
+      const r = every(fulls, (fed) => {
+        const s = satiationAt({ fed });
+        if ((s.after < 0.5) !== (fed > uStar)) return `choice ${s.after} at fullness ${fed}, crossover ${uStar}`;
+        return fed === 0 || s.score > satiationAt({ fed: fed - 0.05 }).score ? true : 'the score fell';
+      });
+      if (!r.ok) return r;
+      const full = satiationAt({ fed: 1 }); const cg = satiation();
+      const lesions = ['ofc', 'amygdala'].every((l) => satiationAt({ fed: 1, lesion: l }).after === 0.5 && satiationAt({ fed: 1, lesion: l }).score === 0 && satiation({ lesion: l }).score === 0);
+      const agree = near(full.score, cg.score, 1e-12) && near(full.values[0], cg.values.after[0], 1e-12) && near(full.values[1], cg.values.after[1], 1e-12) && lesions;
+      const r2 = agree ? { ok: true, cases: r.cases + 1 } : { ok: false, cases: r.cases + 1, fault: `full ${full.score} vs cogem ${cg.score}` };
+      return control(r2, () => !crosses(uStar + 0.1), 'a shifted crossover passed');
+    }),
+  'c19d1.motivator-amygdala': P('A bell for surprises, borne out by the timed filter: interleaving 20 rewarded trials with omitted-reward probes in the SNc toy (timing.js sncFilter, 20 cases), the net burst at the reward shrinks with every pairing yet stays positive (the reward grows predicted, the bell falls silent), while the probe with the reward omitted dips below zero, deeper with every pairing, never by more than the reward itself; and our static sketch (cogem.js rewardFilter) shows the same signs, 0.8, 0.6, 0, −0.8 and 0.8. Negative control: a probe before any pairing does not dip, which the dip check catches.',
+    () => {
+      const blocks = [{ trials: 1, mag: 0, learn: false }];
+      for (let n = 0; n < 20; n += 1) blocks.push({ trials: 1, mag: 1 }, { trials: 1, mag: 0, learn: false });
+      const res = sncFilter(blocks).map((b) => b[0]);
+      const st = rewardFilter();
+      const shown = [st.untrained, st.cue, st.predicted, st.omitted, st.early].map((v) => Math.round(v * 10) / 10);
+      if (JSON.stringify(shown) !== JSON.stringify([0.8, 0.6, 0, -0.8, 0.8])) return { ok: false, cases: 1, fault: `static sketch ${shown}` };
+      const dips = (pr) => pr.dip < 0 && pr.net < 0 && pr.dip > -1;
+      const r = every(Array.from({ length: 20 }, (_, n) => n), (n) => {
+        const tr = res[1 + 2 * n]; const pr = res[2 + 2 * n];
+        if (!(tr.net > 0)) return `pairing ${n + 1}: net ${tr.net}`;
+        if (n > 0 && !(tr.net < res[2 * n - 1].net)) return `pairing ${n + 1}: the burst did not shrink`;
+        if (!dips(pr)) return `probe ${n + 1}: dip ${pr.dip}`;
+        return n === 0 || pr.dip < res[2 * n].dip ? true : `probe ${n + 1}: the dip did not deepen`;
+      });
+      return control(r, () => !dips(res[0]), 'a probe before pairing dipped');
+    }),
+  'c19d1.learning-value': P('Lamps of hunger: for salty, umami and fat drives 0.05 to 1 and a cue pathway fresh or habituated to 0.4 (40 cases), the dessert beats the main dish under cogem.js tasteValue exactly when the drive lies below the crossover solved by hand from the meal constants, d* = (h·m_sweet − d_sweet)/(d_rest − h·m_rest) (0.45 fresh; 1.55, beyond full hunger, habituated, so a habituated main dish always loses); and the toy\'s 2.40, 0.79, 0.32 and 1.09 come out. Negative control: a crossover claimed at 0.6 mispredicts drives 0.5 and 0.55, which the check catches.',
     () => {
       const shown = [tasteValue(MEALS.main, MEALS.hungry), tasteValue(MEALS.main, MEALS.fed), tasteValue(MEALS.main, MEALS.fed, 0.4), tasteValue(MEALS.dessert, MEALS.fed)].map((v) => V.f2(v));
       if (JSON.stringify(shown) !== JSON.stringify(['2.40', '0.79', '0.32', '1.09'])) return { ok: false, cases: 1, fault: `shown ${shown}` };
-      const r = every(grid([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], [0.4, 1]), ([d, hab]) => {
-        const drives = [1, d, d, d]; const vm = tasteValue(MEALS.main, drives, hab); const vd = tasteValue(MEALS.dessert, drives);
-        if (!near(vm, hab * (0.1 + 2.3 * d), 1e-12) || !near(vd, 1 + 0.3 * d, 1e-12)) return `values ${vm}, ${vd}`;
-        return (vd > vm) === (hab * (0.1 + 2.3 * d) < 1 + 0.3 * d) ? true : 'winner';
-      });
-      return { ...r, cases: r.cases + 1 };
+      const m = MEALS.main; const ds = MEALS.dessert; const mr = m[1] + m[2] + m[3]; const dr = ds[1] + ds[2] + ds[3];
+      const dStar = (h) => (h * m[0] - ds[0]) / (dr - h * mr);
+      const cases = grid(Array.from({ length: 20 }, (_, k) => 0.05 * (k + 1)), [1, 0.4]);
+      const agrees = (cut) => ([d, h]) => {
+        const drives = [1, d, d, d]; const vm = tasteValue(MEALS.main, drives, h); const vd = tasteValue(MEALS.dessert, drives);
+        if (near(vm, vd, 1e-12)) return true;
+        return (vd > vm) === (d < cut(h)) ? true : `drive ${d}, pathway ${h}: ${vm} vs ${vd}, crossover ${cut(h)}`;
+      };
+      return control(every(cases, agrees(dStar)), () => cases.some((c) => agrees((h) => (h === 1 ? 0.6 : dStar(h)))(c) !== true), 'a wrong crossover passed');
     }),
-  'c19d1.mould': P('A mould that fills: for sampling signals 0.25 to 2 and learning times 0.5 to 4, the instar law (learn.js) moves a value category\'s weights from a fresh mould to the winning taste-drive pattern exactly as z = h + (z0 − h)e^(−ft), every step closer than the last, its match (dot product with the pattern) rising, and with no signal the weights stay put.',
+  'c19d1.mould': P('A mould that fills: for sampling signals 0.25 to 2 and learning times 0.5 to 4 (20 cases), the instar law dz/dt = f(h − z) integrated by RK4 weight by weight from a fresh mould toward the winning taste-drive pattern agrees with learn.js instar to 10⁻⁹, and on the integrated weights the mould is closer to the pattern and matches it better (dot product) than at half the time. Negative control: an integration stopped at half the time disagrees with instar, which the check catches.',
     () => {
       const h = MEALS.main.map((t, i) => t * MEALS.hungry[i]); const z0 = [0.25, 0.25, 0.25, 0.25];
+      const rk = (f, t) => z0.map((z, i) => rk4Scalar((v) => f * (h[i] - v), z, t, 2000));
       const dist = (z) => Math.hypot(...z.map((v, i) => v - h[i])); const dot = (z) => z.reduce((a, v, i) => a + v * h[i], 0);
-      if (JSON.stringify(instar(z0, h, 0, 3)) !== JSON.stringify(z0)) return { ok: false, cases: 1, fault: 'no signal moved the weights' };
-      const r = every(grid([0.25, 0.5, 1, 2], [0.5, 1, 2, 3, 4]), ([f, t]) => {
-        const z = instar(z0, h, f, t); const zb = instar(z0, h, f, t / 2);
-        if (!z.every((v, i) => near(v, h[i] + (z0[i] - h[i]) * Math.exp(-f * t), 1e-12))) return 'closed form';
+      return control(every(grid([0.25, 0.5, 1, 2], [0.5, 1, 2, 3, 4]), ([f, t]) => {
+        const z = rk(f, t); const zb = rk(f, t / 2); const w = instar(z0, h, f, t);
+        if (!z.every((v, i) => near(v, w[i], 1e-9))) return `RK4 ${z} vs instar ${w}`;
         return dist(z) < dist(zb) && dot(z) > dot(zb) ? true : 'not closer';
-      });
-      return { ...r, cases: r.cases + 1 };
+      }), () => !rk(1, 1).every((v, i) => near(v, instar(z0, h, 1, 2)[i], 1e-9)), 'a half-time run matched instar');
     }),
 });
 

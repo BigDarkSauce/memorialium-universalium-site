@@ -5,8 +5,10 @@
  */
 import * as V from './c09-values.js';
 import { floor, slate, FLOOR_Y, set, lab, win, clamp, clamp01, mix, beads, board, key, alarm, stones, bell, gauge, candle, txt, cloud } from './c09-kit.js';
+import { balance, bell as castBell } from '../../../../core/cinema/props.js';
 
 const { f2, f3, sg } = V;
+const FLOOR_TOP = FLOOR_Y + 0.03 + 0.05; // the slab's upper face (half its height and its bevel)
 const FY = FLOOR_Y + 0.04;
 
 // =============================================== cycle =====================================================================
@@ -118,22 +120,14 @@ export const LEVER = Object.freeze({ pivot: [-0.2, 0.75, 0], L: 1.6 });
  */
 export function lever(id, rho, nI, nX, { from, to } = {}) {
   const { pivot: p, L } = LEVER; const net = V.A.vigilance(rho, nI, nX).net;
-  const al = alarm(id, p, 0, { L, post: 1.6, from, to });
   const d = Math.abs(net) < 1e-9 ? 0 : clamp(Math.sign(net) * 0.06 + net * 0.08, -0.28, 0.28);
-  const at = (s) => [p[0] + s * L * Math.cos(d), p[1] + s * L * Math.sin(d), p[2]];
-  const le = at(-1); const re = at(1); const sl = at(-rho);
   const sh = { ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) };
+  // a steelyard: the graduated arm is ρ from 0 to 1, and the rider that carries the sand's pan stands at ρ
+  const b = balance(id, { pivot: p, arm: L, tilt: d, slider: rho, ticks: 10, floorY: FLOOR_TOP, ...sh });
   return [
-    ...al.pieces.filter((x) => /-(post|wedge)$/.test(x.id)),
-    { id: `${id}-beam2`, kind: 'bar', material: 'brass', channel: 1, a: le, b: re, thick: 0.035, g: 36, ...sh },
-    ...Array.from({ length: 11 }, (_, i) => at(-i / 10)).map((q, i) => ({ id: `${id}-tick${i}`, kind: 'bar', material: 'iron', channel: 1, a: [q[0], q[1] - 0.05, 0.04], b: [q[0], q[1] + (i % 5 ? 0.04 : 0.09), 0.04], thick: 0.008, g: 4, ...sh })),
-    { id: `${id}-hookL`, kind: 'bar', material: 'iron', channel: 1, a: sl, b: [sl[0], sl[1] - 0.35, 0], thick: 0.012, g: 8, ...sh },
-    { id: `${id}-panL`, kind: 'bowl', material: 'brass', channel: 2, pos: [sl[0], sl[1] - 0.38, 0], radius: 0.28, depth: 0.1, g: 40, ...sh },
-    { id: `${id}-hookR`, kind: 'bar', material: 'iron', channel: 1, a: re, b: [re[0], re[1] - 0.35, 0], thick: 0.012, g: 8, ...sh },
-    { id: `${id}-panR`, kind: 'bowl', material: 'brass', channel: 2, pos: [re[0], re[1] - 0.38, 0], radius: 0.28, depth: 0.1, g: 40, ...sh },
-    stones(`${id}-sand`, [sl[0], sl[1] - 0.38, 0], nI, { tint: '#e9c58f', ...sh }),
-    stones(`${id}-st`, [re[0], re[1] - 0.38, 0], nX, sh),
-    { id: `${id}-slider`, kind: 'slab', material: 'brass', channel: 1, pos: [sl[0], sl[1] + 0.06, 0.02], size: [0.12, 0.16, 0.12], g: 12, ...sh },
+    ...b.pieces,
+    stones(`${id}-sand`, b.at.left, nI, { tint: '#f3d9a4', r: 0.06, ...sh }),
+    stones(`${id}-st`, b.at.right, nX, { tint: '#b9b4aa', r: 0.06, ...sh }),
   ];
 }
 const rhoAt = (l) => (l < 13.2 ? 0.65 : l < 17.4 ? mix(0.65, 0.7, (l - 13.2) / 1.2) : l < 22.0 ? mix(0.7, 0.75, (l - 17.4) / 1.0) : l < 24.6 ? 0.8 : mix(0.8, 0.85, (l - 24.6) / 1.0));
@@ -148,7 +142,7 @@ const vigSet = set('vg', (l) => {
   return [
     floor('vg-floor', { size: [12, 0.06, 5] }),
     ...lever('vg-lv', rho, nI, nX),
-    bell('vg-gong', [LEVER.pivot[0], LEVER.pivot[1] + 1.5, -0.3], V.A.vigilance(rho, nI, nX).net > 1e-9 ? 0.3 * Math.sin(l * 7) : 0, { radius: 0.3, depth: 0.3 }),
+    ...castBell('vg-gong', { top: [3.35, -0.35, 0.2], height: 0.7, floorY: FLOOR_TOP, swing: V.A.vigilance(rho, nI, nX).net > 1e-9 ? 0.3 * Math.sin(l * 7) : 0 }).pieces,
     // E and F on 5 × 3 grids
     board('vg-Eb', [-3.5, 1.1, 0], { cols: 3, rows: 5, cell: 0.16, from: 4, to: 5 }), beads('vg-E', V.EF.E, [-3.5, 1.1, 0.02], { cols: 3, cell: 0.16, from: 4, to: 5 }),
     board('vg-Fb', [-2.7, 1.1, 0], { cols: 3, rows: 5, cell: 0.16, from: 4, to: 5 }), beads('vg-F', V.EF.F, [-2.7, 1.1, 0.02], { cols: 3, cell: 0.16, mat: 'brass', from: 4, to: 5 }),
@@ -164,7 +158,7 @@ const vigSet = set('vg', (l) => {
   const rho = rhoAt(l); const [nI, nX] = counts(l); const v = V.A.vigilance(rho, nI, nX);
   return [
     lab('n', `ρ = ${f2(rho)} · |I| = ${nI} · |X*| = ${nX} · net ${sg(v.net)}`, [LEVER.pivot[0], LEVER.pivot[1] + 2.15, 0.2], { tone: v.resonance ? 'gold' : 'ember', size: 'sm', alpha: win(l, 1.0, 1.6, 30.2, 30.6) }),
-    lab('verdict', v.resonance ? 'resonance' : 'reset and search', [LEVER.pivot[0], LEVER.pivot[1] - 1.6, 0.4], { tone: v.resonance ? 'gold' : 'ember', size: 'sm', alpha: win(l, 13.4, 14.0, 30.2, 30.6) }),
+    lab('verdict', v.resonance ? 'resonance' : 'reset and search', [LEVER.pivot[0], LEVER.pivot[1] + 0.75, 0.2], { tone: v.resonance ? 'gold' : 'ember', size: 'sm', alpha: win(l, 13.4, 14.0, 30.2, 30.6) }),
     lab('ef', `E ∧ F = F: ${nX} of ${V.A.size(V.EF.E)} cells`, [-3.1, 0.35, 0.3], { tone: 'light', size: 'xs', alpha: end(22.4) }),
     lab('lever', 'sand hangs at lever arm ρ; stones at arm 1', [-2.0, -0.35, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 12.6, 13.0) }),
     lab('row', 'our 8 letters at ρ 0.65: the hold starts here', [0, -1.7, 0.8], { tone: 'light', size: 'xs', alpha: end(31.0) }),

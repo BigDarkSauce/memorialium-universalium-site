@@ -12,7 +12,7 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { set, lab, win, ease, clamp01, txt, slate, floor, FLOOR_Y, cloud, trail, gauge, pane, sieve, comb, cam, S3, shot } from './c19-kit.js';
 import { funnel } from './c15-kit.js';
-import { grid, near } from './c19-rigor.js';
+import { grid, near, shuntRest, control } from './c19-rigor.js';
 import { vpa, FIELD } from '../../../../core/cmrb/c19-pfc.js';
 import { primeChain, onCenter } from '../../../../core/cmrb/laminar.js';
 import { maskingInputs, maskingField } from '../../../../core/cmrb/wm.js';
@@ -196,38 +196,48 @@ export const CAST = Object.freeze([
 ]);
 
 export const PROOFS = Object.freeze({
-  'c19d3.search-vps': P('A primed window brightens: for weak extrafoveal inputs 0.01 to 0.1 (below the on-centre\'s 0.125 crossover) with the target in each of the eight windows, every VPA value equals the shunting cell recomputed, the matched window is enhanced above its unprimed level, every mismatched window is silenced, and FEF picks the target.',
-    () => every(grid([0.01, 0.03, 0.05, 0.08, 0.1], [0, 1, 2, 3, 4, 5, 6, 7]), ([Eb, t]) => {
-      const r = vpa(Array.from({ length: 8 }, (_, k) => ({ Eb, match: k === t })));
-      const m = (Eb + 1 - 0.8) / (1 + Eb + 1 + 0.8);
-      if (!near(r.primed[t], m, 1e-12) || !near(r.plain[t], Eb / (1 + Eb), 1e-12)) return `matched ${r.primed[t]}`;
-      if (!(r.primed[t] > r.plain[t])) return 'not enhanced';
-      if (!r.primed.every((v, k) => k === t || v === 0)) return 'a mismatched window stayed lit';
-      return r.fef === t ? true : `FEF chose ${r.fef}`;
-    })),
-  'c19d3.telescope': P('A flare steals the telescope: for a mismatched onset of strength 0.5 to 8 in one window and the target in four other windows, the onset\'s VPA value is the rectified (E − J_s)/(A + E + J_s), it draws FEF exactly when that exceeds the primed target\'s, and an onset no stronger than the surround (E ≤ 1) can never steal it.',
-    () => every(grid([0.5, 1, 1.25, 2, 4, 8], [0, 2, 3, 7]), ([E, t]) => {
-      const flare = t === 5 ? 4 : 5;
-      const items = Array.from({ length: 8 }, (_, k) => ({ Eb: k === flare ? E : 0.05, match: k === t }));
-      const r = vpa(items); const fv = Math.max(0, (E - 1) / (1 + E + 1));
-      if (!near(r.primed[flare], fv, 1e-12)) return `flare ${r.primed[flare]}`;
-      const steals = fv > r.primed[t];
-      if ((r.fef === flare) !== steals) return `FEF ${r.fef}`;
-      return E > 1 || !steals ? true : 'a weak onset stole FEF';
-    })),
-  'c19d3.sieve': P('Primed, not driven: for top-down inhibition J_t of 0.8 to 1 (balanced or nearly, E_t = 1) and matched input at each of four stages, every primed stage stays below threshold 0.1 alone, only the stage with input E_b = 0.5 fires, every value equals the shunting cell recomputed, and the same prime with no balancing inhibition fires 0.5 on its own.',
+  'c19d3.search-vps': P('A primed window brightens only when weak: for extrafoveal inputs E_b 0.01 to 0.3 with the target in four of the eight windows (32 cases), every VPA value (primed and unprimed) equals the shunting cell dx/dt = −x + (1 − x)E − (1 + x)J integrated by RK4 to rest (and rectified), the matched window is enhanced above its unprimed level exactly when E_b lies below the crossover 1/8 solved by hand from (E_b + E_t − J_t)(A + E_b) = E_b(A + E_b + E_t + J_t), i.e. E_b = A(E_t − J_t)/(2J_t), every mismatched window is silenced, and FEF picks the target. Negative control: a crossover claimed at 0.2 mispredicts E_b = 0.15, which the check catches.',
     () => {
-      if (!near(onCenter({ A: 1, B: 1, C: 1, Eb: 0, Et: 1, Jt: 0 }), 0.5, 1e-12)) return { ok: false, cases: 1, fault: 'driving prime' };
-      const r = every(grid([0.8, 0.85, 0.9, 0.95, 1.0], [0, 1, 2, 3]), ([Jt, at]) => {
+      const edge = (1 * (1 - 0.8)) / (2 * 0.8); // A(E_t − J_t)/(2 J_t), the root of the crossover equation: 0.125
+      const enhances = (cut) => ([Eb, t]) => {
+        const r = vpa(Array.from({ length: 8 }, (_, k) => ({ Eb, match: k === t })));
+        const m = Math.max(0, shuntRest({ E: Eb + 1, J: 0.8 })); const plain = shuntRest({ E: Eb, J: 0 }); const mis = Math.max(0, shuntRest({ E: Eb, J: 1 }));
+        if (!near(r.primed[t], m, 1e-9) || !near(r.plain[t], plain, 1e-9)) return `matched ${r.primed[t]} vs RK4 ${m}`;
+        if (!r.primed.every((v, k) => k === t || near(v, mis, 1e-9))) return 'a mismatched window differs from its integration';
+        if ((m > plain) !== (Eb < cut)) return `enhanced ${m > plain} at E_b ${Eb}`;
+        if (!r.primed.every((v, k) => k === t || v === 0)) return 'a mismatched window stayed lit';
+        return r.fef === t ? true : `FEF chose ${r.fef}`;
+      };
+      const cases = grid([0.01, 0.03, 0.05, 0.08, 0.1, 0.15, 0.2, 0.3], [0, 3, 5, 7]);
+      return control(every(cases, enhances(edge)), () => cases.some((c) => enhances(0.2)(c) !== true), 'a wrong crossover passed');
+    }),
+  'c19d3.telescope': P('A flare steals the telescope: for a mismatched onset of strength 0.5 to 8 in one window and the target in four other windows (28 cases), the onset\'s and the primed target\'s VPA values equal the shunting cell integrated by RK4 to rest (rectified), the onset draws FEF exactly when it is stronger than the hand-solved edge E* = (1 + 2m)/(1 − m) = 1.288, where m is the primed target\'s value (the surround J_s = 1 alone is not enough), and FEF goes to whichever integrated value is larger. Negative control: an edge claimed at the surround strength 1 mispredicts E = 1.25, which the check catches.',
+    () => {
+      const m = (0.05 + 1 - 0.8) / (1 + 0.05 + 1 + 0.8); const eStar = (1 + 2 * m) / (1 - m);
+      const steals = (cut) => ([E, t]) => {
+        const flare = t === 5 ? 4 : 5;
+        const r = vpa(Array.from({ length: 8 }, (_, k) => ({ Eb: k === flare ? E : 0.05, match: k === t })));
+        const fv = Math.max(0, shuntRest({ E, J: 1 })); const tv = Math.max(0, shuntRest({ E: 1.05, J: 0.8 }));
+        if (!near(r.primed[flare], fv, 1e-9) || !near(r.primed[t], tv, 1e-9)) return `flare ${r.primed[flare]} vs RK4 ${fv}`;
+        if ((r.fef === flare) !== (fv > tv)) return `FEF ${r.fef}`;
+        return (r.fef === flare) === (E > cut) ? true : `E ${E}: steals ${r.fef === flare}, edge ${cut}`;
+      };
+      const cases = grid([0.5, 1, 1.25, 1.5, 2, 4, 8], [0, 2, 3, 7]);
+      return control(every(cases, steals(eStar)), () => cases.some((c) => steals(1)(c) !== true), 'the surround as edge passed');
+    }),
+  'c19d3.sieve': P('Primed, not driven: for top-down inhibition J_t of 0.8 to 1 (balanced or nearly, E_t = 1) and matched input at each of four stages (20 cases), every stage\'s layer 4 equals the shunting cell integrated by RK4 to rest, every primed stage stays below threshold 0.1 alone and only the stage with input E_b = 0.5 fires. Negative control: an unbalanced prime (J_t = 0.6) fires a stage with no input, which the check catches; with no balancing inhibition at all the prime alone integrates to 0.5.',
+    () => {
+      const chain = ([Jt, at]) => {
         const c = primeChain({ levels: 4, Et: 1, Jt, theta: 0.1, input: { level: at, Eb: 0.5 } }).levels;
         for (const s of c) {
-          const Eb = s.level === at ? 0.5 : 0; const want = (Eb + 1 - Jt) / (1 + Eb + 1 + Jt);
-          if (!near(s.layer4, want, 1e-12)) return `stage ${s.level}: ${s.layer4}`;
+          const want = shuntRest({ E: (s.level === at ? 0.5 : 0) + 1, J: Jt });
+          if (!near(s.layer4, want, 1e-9)) return `stage ${s.level}: ${s.layer4} vs RK4 ${want}`;
           if (s.fires !== (s.level === at)) return `stage ${s.level} fires ${s.fires}`;
         }
         return true;
-      });
-      return { ...r, cases: r.cases + 1 };
+      };
+      return control(every(grid([0.8, 0.85, 0.9, 0.95, 1.0], [0, 1, 2, 3]), chain),
+        () => chain([0.6, 0]) !== true && near(shuntRest({ E: 1, J: 0 }), 0.5, 1e-9) && near(onCenter({ A: 1, B: 1, C: 1, Eb: 0, Et: 1, Jt: 0 }), 0.5, 1e-12), 'an unbalanced prime stayed silent');
     }),
   'c19d3.bead': P('A list masks its word: for every sequence of DOG and EATS of one to four words that contains DOG, the Masking Field (wm.js) chooses the chunk DOG EATS DOG exactly when its three words have all been heard, and DOG otherwise.',
     () => {

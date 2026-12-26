@@ -13,7 +13,7 @@ import { span } from './timeline.js';
 const METAL = ['brass', 'iron', 'gold', 'rust'];
 export const KINDS = Object.freeze({
   gear: Object.freeze({ materials: METAL, params: ['radius', 'teeth', 'angle'], says: 'a toothed wheel that turns' }),
-  bar: Object.freeze({ materials: [...METAL, 'stone', 'root', 'wood', 'wax', 'glass', 'chalk'], params: ['a', 'b', 'thick'], says: 'a straight beam, post or rod from a to b' }),
+  bar: Object.freeze({ materials: [...METAL, 'stone', 'root', 'wood', 'wax', 'glass', 'chalk', 'earth'], params: ['a', 'b', 'thick'], says: 'a straight beam, post or rod from a to b' }),
   bowl: Object.freeze({ materials: METAL, params: ['radius', 'depth'], says: 'a shallow pan' }),
   spheres: Object.freeze({ materials: ['glass', 'mercury', 'ice', 'water', 'stone', 'gold', 'brass', 'earth'], params: ['points', 'radius'], says: 'beads, drops or pebbles' }),
   slab: Object.freeze({ materials: ['stone', 'wax', 'ice', 'gold', 'glass', 'chalk', 'brass', 'iron', 'wood', 'earth'], params: ['size'], says: 'a tablet or block' }),
@@ -23,6 +23,11 @@ export const KINDS = Object.freeze({
   grid: Object.freeze({ materials: ['iron', 'brass', 'root', 'wood'], params: ['xs', 'ys', 'z', 'thick'], says: 'a mesh, a sieve, a lattice' }),
   band: Object.freeze({ materials: ['thread', 'brass', 'gold', 'iron', 'root', 'wood', 'leaf', 'chalk', 'wax', 'glass'], params: ['path', 'width', 'twist', 'closed'], says: 'a flat ribbon, tape or strip along a path, twisted by half turns' }),
   lens: Object.freeze({ materials: ['glass', 'ice'], params: ['pos', 'radius', 'thick', 'rot'], says: 'a lens, a pane of curved glass, a drop seen side on' }),
+  // Shapes for built things (js/core/cinema/props.js): most made objects are turned, cut from plate, or linked.
+  lathe: Object.freeze({ materials: [...METAL, 'stone', 'wood', 'glass', 'ice', 'wax', 'chalk', 'earth'], params: ['pos', 'profile', 'rot'], says: 'a turned part: a bell, a pillar, a pan, a jar, a cone, a cylinder; profile [[radius, height]...] from the foot up' }),
+  extrude: Object.freeze({ materials: [...METAL, 'stone', 'wood', 'wax', 'chalk', 'glass', 'ice', 'leaf'], params: ['pos', 'outline', 'holes', 'depth', 'bevel', 'rot'], says: 'a part cut from plate along an outline: a beam, a bracket, a key, a blade' }),
+  ring: Object.freeze({ materials: [...METAL, 'stone', 'wood', 'glass', 'ice', 'thread', 'wax'], params: ['pos', 'radius', 'thick', 'rot'], says: 'a ring, a hoop, a hook eye' }),
+  chain: Object.freeze({ materials: METAL, params: ['a', 'b', 'links', 'thick'], says: 'a chain of links hanging from a to b' }),
   // A string the viewer must read: its grains gather, then it solidifies into crisp letters of its material (owner,
   // 2026-12-26: grain text must be readable). font: 'mono' for formal strings, 'serif' for words.
   text: Object.freeze({ materials: ['chalk', 'gold', 'brass', 'iron', 'stone', 'wax', 'glass', 'ice', 'root', 'wood', 'thread', 'leaf', 'rust'], params: ['text', 'pos', 'height', 'font', 'align', 'rot'], says: 'letters cut, cast or written in a material' }),

@@ -22,16 +22,17 @@ async function titleOf(url) {
   } catch { return null; }
 }
 
-/** The Gödel, Escher, Bach course (examples/corpus/geb, pattern C1): every lesson file present, in order. */
-async function geb(list) {
-  const units = Array.from({ length: 15 }, (_, i) => `u${i + 1}`);
-  const titles = await Promise.all(units.map((u) => titleOf(`./examples/corpus/geb/compiled/lessons/${u}.lesson.json`)));
+/** A book's lessons (examples/corpus/<course>/compiled/lessons), in order; only those whose file is present. */
+async function lessons(list, course, count, book) {
+  const units = Array.from({ length: count }, (_, i) => `u${i + 1}`);
+  const titles = await Promise.all(units.map((u) => titleOf(`./examples/corpus/${course}/compiled/lessons/${u}.lesson.json`)));
   units.forEach((u, i) => {
     if (!titles[i]) return;
     // Each lesson opens in the cinematic lesson room (js/lesson3), on the same stage as the films.
-    list.append(item({ href: `./lesson.html?course=geb&unit=${u}`, name: titles[i], meta: `Lesson ${i + 1} · Gödel, Escher, Bach` }));
+    list.append(item({ href: `./lesson.html?course=${course}&unit=${u}`, name: titles[i], meta: `Lesson ${i + 1} · ${book}` }));
   });
 }
 
-const gebList = document.querySelector('[data-list="geb"]');
-if (gebList) geb(gebList);
+for (const [course, count, book] of [['geb', 15, 'Gödel, Escher, Bach'], ['cmrb', 22, 'Conscious Mind, Resonant Brain']]) {
+  const list = document.querySelector(`[data-list="${course}"]`); if (list) lessons(list, course, count, book);
+}

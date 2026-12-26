@@ -13,6 +13,8 @@ import { slideOf, J1 } from './c03-sets2.js';
 
 const close = (a, b, eps = 1e-9) => Math.abs(a - b) <= eps * Math.max(1, Math.abs(a), Math.abs(b));
 const range = (n, fn) => Array.from({ length: n }, (_, k) => fn(k));
+/** Feedforward shunting rows dx_i/dt = −A x_i + (B − x_i) I_i − x_i Σ_{k≠i} I_k integrated by RK4 from rest (an independent route to their rest). */
+const rowsRK4 = (In, { A, B }) => { const tot = In.reduce((a, b) => a + b, 0); const dt = 0.5 / (A + tot); return rk4((x, o) => { for (let i = 0; i < In.length; i += 1) o[i] = -A * x[i] + (B - x[i]) * In[i] - x[i] * (tot - In[i]); }, In.map(() => 0), dt, 200); };
 /** A deterministic pattern generator (golden-ratio steps), so proofs need no randomness. */
 const pattern = (n, seed) => { const raw = range(n, (i) => 0.05 + (((seed + 1) * 0.618034 + i * 0.7548777) % 1)); const s = raw.reduce((a, b) => a + b, 0); return raw.map((v) => v / s); };
 
@@ -25,15 +27,18 @@ export const PROOFS = Object.freeze({
     for (const l of [1, 9, 13, 20, 27]) { const lv = tubesLevels(l); const x = uncoupled(PATTERN.map((t) => t * tubesInput(l)), { A: 1, B: 1 }); if (lv.some((v, i) => Math.abs(v - Math.min(1, Math.max(0, x[i]))) > 0.035 + 1e-12)) return `tubes drawn off the law at ${l}`; }
     return true;
   })),
-  'c03.pie': proof('Shares do not change when every input is scaled (constancy), sum to one, and grow for the disk when its ring darkens or when the disk alone is lit; with reflectances 0.5 and 0.4 or 0.2, θ_d = 0.556 and 0.714, and lighting the disk twice gives 0.714.', () => {
+  'c03.pie': proof('The pie is the shunting network\'s shares: for 24 disk and ring reflectances under lights from 0.001 to 1000, the disk\'s share of the activity of the two rows integrated by RK4 equals the closed form θ_d = R_d/(R_d + R_a) (reflectanceShare) whatever the light (constancy), the two shares sum to one, and the share grows when the ring darkens or the disk alone is lit twice; with reflectances 0.5 and 0.4 or 0.2, θ_d = 0.556 and 0.714 (against hand arithmetic 5/9 and 5/7), and lighting the disk twice gives 0.714.', () => {
     const cases = range(24, (k) => ({ Rd: 0.1 + 0.035 * k, Ra: 0.9 - 0.03 * k, L: 10 ** ((k % 7) - 3) }));
+    const share = (Rd, Ra, Ld = 1, La = 1, L = 1) => { const x = rowsRK4([Rd * Ld * L, Ra * La * L], { A: 1, B: 1 }); return [x[0] / (x[0] + x[1]), x[1] / (x[0] + x[1])]; };
     const r = every(cases, ({ Rd, Ra, L }) => {
-      const base = reflectanceShare({ Rd, Ra }); const lit = reflectanceShare({ Rd, Ra, Ld: L, La: L });
-      if (!close(base, lit)) return 'constancy fails';
-      if (!close(base + reflectanceShare({ Rd: Ra, Ra: Rd }), 1)) return 'shares do not sum to one';
-      if (!(reflectanceShare({ Rd, Ra: Ra / 2 }) > base) || !(reflectanceShare({ Rd, Ra, Ld: 2 }) > base)) return 'contrast fails';
+      const base = reflectanceShare({ Rd, Ra }); const [d, a] = share(Rd, Ra, 1, 1, L);
+      if (!close(d, base, 1e-9)) return `network share ${d} under light ${L}, closed form ${base}`;
+      if (!close(d + a, 1, 1e-12) || !close(a, reflectanceShare({ Rd: Ra, Ra: Rd }), 1e-9)) return 'shares do not sum to one';
+      const darker = share(Rd, Ra / 2)[0]; const lit = share(Rd, Ra, 2, 1)[0];
+      if (!(darker > base) || !(lit > base) || !close(darker, reflectanceShare({ Rd, Ra: Ra / 2 }), 1e-9)) return 'contrast fails';
       return true;
     });
+    if (r.ok && (Math.abs(reflectanceShare({ Rd: 0.5, Ra: 0.4 }) - 5 / 9) > 1e-12 || Math.abs(reflectanceShare({ Rd: 0.5, Ra: 0.2 }) - 5 / 7) > 1e-12)) return { ok: false, cases: r.cases, fault: 'hand arithmetic disagrees' };
     if (!r.ok) return r;
     const nums = [reflectanceShare({ Rd: 0.5, Ra: 0.4 }), reflectanceShare({ Rd: 0.5, Ra: 0.2 }), reflectanceShare({ Rd: 0.5, Ra: 0.4, Ld: 2 })].map((v) => halfUp(v, 3));
     if (nums.join() !== '0.556,0.714,0.714') return { ok: false, cases: r.cases, fault: nums.join() };
@@ -48,11 +53,12 @@ export const PROOFS = Object.freeze({
     for (let i = 0; i < 3; i += 1) { if (!close(lone[i], u[i], 1e-6)) return `lone row ${i}: ${lone[i]} vs ${u[i]}`; if (!close(coupled[i], e[i], 1e-6)) return `coupled row ${i}`; }
     return true;
   })),
-  'c03.derive-1-total': proof('The total of the shunting rows is B·I/(A + I): the columns add up to it, it rises with the input, and it stays below the ceiling B for every input up to a million.', () => every(range(30, (k) => ({ th: pattern(2 + (k % 6), k), I: 10 ** ((k % 10) - 3), A: 0.2 + (k % 4) * 0.4, B: 0.5 + (k % 3) })), ({ th, I, A, B }) => {
-    const e = equilibrium(th.map((t) => t * I), { A, B }); const e2 = equilibrium(th.map((t) => t * I * 3), { A, B });
-    if (!close(e.x.reduce((a, b) => a + b, 0), e.total)) return 'columns do not add to the total';
-    if (!close(e.total, (B * I) / (A + I))) return 'total is not BI/(A + I)';
-    if (!(e.total < B && e2.total > e.total && e2.total < B)) return 'total not bounded or not rising';
+  'c03.derive-1-total': proof('The total of the shunting rows is B·I/(A + I): for 30 patterns and inputs from 0.001 to 1e6, the rows integrated by RK4 add up to the total the film prints (equilibrium) and to the closed form B·I/(A + I), the total tripled input gives is larger, and both stay below the ceiling B.', () => every(range(30, (k) => ({ th: pattern(2 + (k % 6), k), I: 10 ** ((k % 10) - 3), A: 0.2 + (k % 4) * 0.4, B: 0.5 + (k % 3) })), ({ th, I, A, B }) => {
+    const sum = (v) => v.reduce((a, b) => a + b, 0);
+    const X = sum(rowsRK4(th.map((t) => t * I), { A, B })); const X3 = sum(rowsRK4(th.map((t) => t * I * 3), { A, B }));
+    if (!close(X, equilibrium(th.map((t) => t * I), { A, B }).total, 1e-9)) return 'integrated columns do not add to the printed total';
+    if (!close(X, (B * I) / (A + I), 1e-9)) return `total ${X} is not BI/(A + I)`;
+    if (!(X < B && X3 > X && X3 < B)) return 'total not bounded or not rising';
     return true;
   })),
   'c03.window': proof('Sliding the response curve by S = ln((A + J2)/(A + J1)) lays it exactly on the curve for the larger surround, at every point, with the same maximum; half maximum falls at e^K = A + J; the film slides its one brass curve by that S.', () => every(range(24, (k) => ({ A: 0.5 + (k % 4) * 0.5, B: 1 + (k % 3), J1: 0.5 * (1 + (k % 5)), J2: 2 + 3 * (k % 7) })), ({ A, B, J1: a, J2: b }) => {

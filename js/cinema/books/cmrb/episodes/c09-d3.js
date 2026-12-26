@@ -12,6 +12,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
+import { RIG } from './c09-rigor.js';
 import { floor, slate, strike, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, bell, gauge, alarm, stones, txt, hash } from './c09-kit.js';
 
 const { f2, f3, sg } = V;
@@ -162,52 +163,95 @@ export const CAST = Object.freeze([
 ]);
 
 const letterPairs = grid(V.LETTERS.slice(0, 4), V.LETTERS.slice(4));
+const { near, count, meet, inside, control, replay, sameSearch, listOf, ALPHA } = RIG;
+/** One shunting cell dx/dt = −A x + (B − x) E − (C + x) N integrated by RK4 from rest (an independent route to matchCell). */
+const cellRK4 = ({ A: a, B, C, E, N }) => V.L.rk4((_, [x]) => [-a * x + (B - x) * E - (C + x) * N], [0], 0, 40 / (a + E + N), 0.01 / (a + E + N))[0];
+/** A shunting pair dx_k/dt = −a x_k + (1 − x_k) T_k − x_k T_other integrated by RK4 from rest: [x_A, x_B]. */
+const pairRK4 = (TA, TB, a) => { const r = a + TA + TB; return V.L.rk4((_, [x, y]) => [-a * x + (1 - x) * TA - x * TB, -a * y + (1 - y) * TB - y * TA], [0, 0], 0, 40 / r, 0.05 / r); };
+const share = ([x, y]) => x / (x + y);
+/** Summed similarity e^(−c d) of an item to a set, with d the city-block distance, counted here. */
+const simTo = (item, set, c) => set.reduce((s, e) => s + Math.exp(-c * e.reduce((d, v, i) => d + Math.abs(v - item[i]), 0)), 0);
 export const PROOFS = Object.freeze({
-  'c09d3.mosaic': P('Tiles and name light only together: under the matching rule (B ≤ C < 2B) a top-down prime alone never fires a feature, bottom-up alone fires, and both together fire.',
-    () => every(grid([0.5, 1, 2], [0.5, 1, 2], [1, 1.5, 1.9]), ([Ar, B, k]) => {
-      const c = V.A.matchCases({ A: Ar, B, C: B * k });
-      if (c.prime.fires) return 'a category alone lit a feature';
-      if (!c.bottomUp.fires || !c.match.fires) return 'features did not fire';
-      return true;
-    })),
-  'c09d3.die': P('A die accepts a coin only if it fits: in every ART 1 run of our letters at high vigilance and in four orders, each accepted letter matched at least ρ, and at ρ = 1 every accepted letter lay inside the die it joined.',
-    () => every(grid([1, 0.95, 0.9, 0.85, 0.8], [0, 1, 2, 3]), ([rho, o]) => {
-      const list = o === 0 ? V.LETTERS : o === 1 ? [...V.LETTERS].reverse() : [...V.LETTERS.slice(o * 2), ...V.LETTERS.slice(0, o * 2)];
-      const W = [];
-      for (const s of V.A.art1(list, { rho }).trace) {
-        const I = list.find((x) => x.id === s.id).v;
-        if (!s.isNew) { if (s.match < rho - 1e-12) return 'accepted below ρ'; if (rho === 1 && I.some((x, i) => x && !W[s.chosen][i])) return 'a coin outside its die'; }
-        W[s.chosen] = s.w;
-      }
-      return true;
-    })),
-  'c09d3.fulcrum': P('The nudge is just enough: when a category resonates with the wrong label, ρ rises to its match plus ε (so that category now fails), a correctly labelled resonance raises nothing, and ρ returns to baseline after every presentation.',
-    () => every(grid(letterPairs, [0.3, 0.5]), ([[p, q], rho0]) => {
-      for (const target of ['p', 'q']) {
-        const r = V.A.matchTracking({ prototypes: [[...p.v]], labels: ['p'], input: [...q.v], target, rho0 });
+  'c09d3.mosaic': P('Tiles and name light only together: for 27 cells (A, B, and C = kB with 1 ≤ k < 2, the matching rule) integrated by RK4 from rest under each input, a top-down prime alone (E = N = 1) never fires, bottom-up alone (E = 1) fires and both together (E = 2, N = 1) fire, and each rest agrees with art.matchCases. Negative control: a cell with C = 2.2B (outside the rule) does not fire when tiles and name meet, which the check rejects.',
+    () => {
+      const rule = (Ar, B, C) => {
+        const c = V.A.matchCases({ A: Ar, B, C }); const x = { prime: cellRK4({ A: Ar, B, C, E: 1, N: 1 }), bottomUp: cellRK4({ A: Ar, B, C, E: 1, N: 0 }), match: cellRK4({ A: Ar, B, C, E: 2, N: 1 }) };
+        for (const k of ['prime', 'bottomUp', 'match']) if (!near(x[k], c[k].x, 1e-8)) return `${k}: RK4 ${x[k]} against ${c[k].x}`;
+        if (x.prime > 1e-9) return 'a category alone lit a feature';
+        return x.bottomUp > 1e-9 && x.match > 1e-9 ? true : 'features did not fire';
+      };
+      const r = every(grid([0.5, 1, 2], [0.5, 1, 2], [1, 1.5, 1.9]), ([Ar, B, k]) => rule(Ar, B, B * k));
+      return control(r, () => rule(1, 1, 2.2) !== true, 'C = 2.2B still matched');
+    }),
+  'c09d3.die': P('A die accepts a coin only if it fits: in 20 ART 1 runs of our letters (vigilance 0.8 to 1, four orders), art1\'s trace agrees with the search replayed here, each accepted letter matches its die by at least ρ (counted here on the replayed die), and at ρ = 1 every accepted letter lies inside the die it joined. Negative control: art1 without the vigilance test (rule replace) accepts a coin that matches below ρ, which the check rejects.',
+    () => {
+      const check = (list, rho, rule) => {
+        const { trace } = V.A.art1(list, { rho, rule }); const W = [];
+        for (let k = 0; k < trace.length; k++) {
+          const s = trace[k]; const I = list[k].v;
+          if (!s.isNew) {
+            if (count(meet(I, W[s.chosen])) / count(I) < rho - 1e-12) return 'accepted below ρ';
+            if (rho === 1 && !inside(I, W[s.chosen])) return 'a coin outside its die';
+            W[s.chosen] = meet(I, W[s.chosen]);
+          } else W[s.chosen] = I.slice();
+        }
+        return true;
+      };
+      const r = every(grid([1, 0.95, 0.9, 0.85, 0.8], [0, 1, 2, 3]), ([rho, o]) => {
+        const list = listOf(o);
+        if (!sameSearch(V.A.art1(list, { rho }).trace, replay(list, rho))) return 'art1 and the replayed search disagree';
+        return check(list, rho);
+      });
+      return control(r, () => check(V.LETTERS, 0.9, 'replace') !== true, 'a die without a vigilance test refused nothing');
+    }),
+  'c09d3.fulcrum': P('The nudge is just enough: for 32 cases (16 letter pairs, two baselines, each label), when a category resonates with the wrong label matchTracking raises ρ to the match |I ∧ w|/|I| counted here plus ε = 0.001, and ART 1 at that raised ρ no longer takes the letter into that category, while at the match itself (where the category is tried first) it still would; a correctly labelled resonance raises nothing and ρ returns to baseline after every presentation. Negative control: a nudge of ε = 0 leaves the category accepting, which the check rejects.',
+    () => {
+      const pairs = letterPairs;
+      const firstTried = (p, q) => count(meet(q.v, p.v)) / (ALPHA + count(p.v)) > count(q.v) / (ALPHA + q.v.length);
+      const joins = (p, q, rho) => V.A.art1([p, q], { rho }).trace[1].chosen === 0;
+      const check = (p, q, rho0, target, eps) => {
+        const r = V.A.matchTracking({ prototypes: [[...p.v]], labels: ['p'], input: [...q.v], target, rho0, eps });
         if (r.rhoAfter !== rho0) return 'vigilance stayed raised';
+        const m = count(meet(q.v, p.v)) / count(q.v);
         for (const s of r.steps) {
-          if (s.outcome === 'tracked' && !(Math.abs(s.rhoAfter - (s.match + 0.001)) < 1e-12 && V.A.vigilance(s.rhoAfter, q.v, V.A.and(q.v, p.v)).net > 0)) return 'the nudge is not the match plus ε';
+          if (s.outcome === 'tracked') {
+            if (target === 'p') return 'a correct label was tracked';
+            if (!near(s.rhoAfter, m + eps, 1e-12)) return 'the nudge is not the match plus ε';
+            if (joins(p, q, s.rhoAfter)) return 'the nudged vigilance still accepts';
+            if (firstTried(p, q) && !joins(p, q, m)) return 'the match itself already refused';
+          }
           if (s.outcome === 'resonance' && s.predicted !== target) return 'resonated with the wrong name';
         }
-      }
-      return true;
-    })),
-  'c09d3.salt': P('The bells share the pull exactly: for every 5-4 item, P(A) lies in [0, 1], and at c = 0 it is the base rate 5/9 whatever the item.',
-    () => every(grid(Object.values(FF.items), [0, 0.5, 1, 3]), ([item, c]) => {
-      const p = V.A.gcm(item, FF.A, FF.B, c);
-      if (!(p >= 0 && p <= 1)) return 'not a probability';
-      if (c === 0 && Math.abs(p - 5 / 9) > 1e-12) return 'not the base rate at c = 0';
-      return true;
-    })),
-  'c09d3.rope': P('One rope divides the pull: the shunting pair gives x_A/(x_A + x_B) = T_A/(T_A + T_B) for every decay a, x_A stays below that share, and it approaches the share as a shrinks.',
-    () => every(grid([0.5, 1, 2, 4], [0.5, 1, 3], [1, 0.1, 0.01]), ([TA, TB, a]) => {
-      const r = V.A.shuntingShare(TA, TB, a); const want = TA / (TA + TB);
-      if (Math.abs(r.share - want) > 1e-12) return 'the share depends on a';
-      if (!(r.xA < want)) return 'x_A passed the share';
-      if (!(V.A.shuntingShare(TA, TB, a / 10).xA > r.xA)) return 'a smaller decay did not bring x_A closer';
-      return true;
-    })),
+        return true;
+      };
+      const r = every(grid(pairs, [0.3, 0.5]), ([[p, q], rho0]) => { for (const t of ['p', 'q']) { const c = check(p, q, rho0, t, 0.001); if (c !== true) return c; } return true; });
+      return control(r, () => pairs.some(([p, q]) => firstTried(p, q) && check(p, q, 0.3, 'q', 0) !== true), 'a zero nudge refused the category');
+    }),
+  'c09d3.salt': P('The bells share the pull exactly: for all 16 items of the 5-4 structure at four sensitivities c (64 cases), the GCM probability art.gcm agrees with the share x_A/(x_A + x_B) of a shunting pair integrated by RK4, driven by the summed similarities e^(−c d) to the A and B exemplars (city-block d, counted here); it lies strictly between 0 and 1, is the base rate 5/9 at c = 0, and leaves every old item short of its own answer. Negative control: a pair without the off-surround (shunting.uncoupled) does not give the GCM ratio, which the check rejects.',
+    () => {
+      const FFS = V.A.FIVE_FOUR; const OLD = ['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4'];
+      const r = every(grid(Object.keys(FFS.items), [0, 0.5, 1, 3]), ([k, c]) => {
+        const item = FFS.items[k]; const p = V.A.gcm(item, FFS.A, FFS.B, c); const sA = simTo(item, FFS.A, c); const sB = simTo(item, FFS.B, c);
+        const sh = share(pairRK4(sA, sB, 1));
+        if (!near(p, sh, 1e-6)) return `GCM ${p} against the shunting share ${sh}`;
+        if (!(sh > 0 && sh < 1)) return 'not a probability';
+        if (c === 0 && !near(sh, 5 / 9, 1e-6)) return 'not the base rate at c = 0';
+        if (OLD.includes(k)) { const own = k[0] === 'A' ? sh : 1 - sh; if (!(own < 1 - 1e-9)) return 'an old item is perfect'; }
+        return true;
+      });
+      return control(r, () => { const item = FFS.items.A1; const sA = simTo(item, FFS.A, 1); const sB = simTo(item, FFS.B, 1); return !near(share(V.Sh.uncoupled([sA, sB], { A: 1, B: 1 })), V.A.gcm(item, FFS.A, FFS.B, 1), 1e-6); }, 'an uncoupled pair gave the GCM ratio');
+    }),
+  'c09d3.rope': P('One rope divides the pull: for 36 shunting pairs (T_A, T_B, decay a) integrated by RK4, the rest agrees with art.shuntingShare, the share x_A/(x_A + x_B) is T_A/(T_A + T_B) whatever a, x_A stays below that share and comes closer to it when a is ten times smaller. Negative control: a pair without the off-surround (shunting.uncoupled) does not divide the pull in proportion, which the check rejects.',
+    () => {
+      const r = every(grid([0.5, 1, 2, 4], [0.5, 1, 3], [1, 0.1, 0.01]), ([TA, TB, a]) => {
+        const x = pairRK4(TA, TB, a); const want = TA / (TA + TB); const ref = V.A.shuntingShare(TA, TB, a);
+        if (!near(x[0], ref.xA, 1e-6) || !near(x[1], ref.xB, 1e-6)) return 'RK4 and shuntingShare disagree';
+        if (!near(share(x), want, 1e-6)) return 'the share depends on a';
+        if (!(x[0] < want)) return 'x_A passed the share';
+        return pairRK4(TA, TB, a / 10)[0] > x[0] ? true : 'a smaller decay did not bring x_A closer';
+      });
+      return control(r, () => !near(share(V.Sh.uncoupled([2, 1], { A: 1, B: 1 })), 2 / 3, 1e-6), 'an uncoupled pair divided in proportion');
+    }),
 });
 
 // =============================================== symbol grounding =========================================================
