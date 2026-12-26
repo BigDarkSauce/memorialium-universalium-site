@@ -1,0 +1,310 @@
+{
+ "format": "cmrb-sources/1",
+ "note": "Open sources the cmrb lessons may quote, word for word. The book itself is private and never quoted.",
+ "total": {
+  "files": 30,
+  "bytes": 562720
+ },
+ "sources": [
+  {
+   "file": "adaptive-resonance-theory.json",
+   "title": "Adaptive resonance theory",
+   "url": "https://en.wikipedia.org/w/index.php?title=Adaptive_resonance_theory&oldid=1359592477",
+   "revid": 1359592477,
+   "revised": "2026-06-16T03:32:04Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 8671,
+   "bytes": 8673
+  },
+  {
+   "file": "blocking-effect.json",
+   "title": "Blocking effect",
+   "url": "https://en.wikipedia.org/w/index.php?title=Blocking_effect&oldid=1363085081",
+   "revid": 1363085081,
+   "revised": "2026-07-07T23:18:57Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 3222,
+   "bytes": 3230
+  },
+  {
+   "file": "chunking-psychology.json",
+   "title": "Chunking (psychology)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Chunking_(psychology)&oldid=1372257119",
+   "revid": 1372257119,
+   "revised": "2026-08-31T01:32:56Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 28668,
+   "bytes": 28683
+  },
+  {
+   "file": "classical-conditioning.json",
+   "title": "Classical conditioning",
+   "url": "https://en.wikipedia.org/w/index.php?title=Classical_conditioning&oldid=1383889252",
+   "revid": 1383889252,
+   "revised": "2026-11-05T10:46:05Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 46532,
+   "bytes": 46599
+  },
+  {
+   "file": "color-constancy.json",
+   "title": "Color constancy",
+   "url": "https://en.wikipedia.org/w/index.php?title=Color_constancy&oldid=1387391722",
+   "revid": 1387391722,
+   "revised": "2026-11-23T19:28:12Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 13334,
+   "bytes": 13376
+  },
+  {
+   "file": "differential-equation.json",
+   "title": "Differential equation",
+   "url": "https://en.wikipedia.org/w/index.php?title=Differential_equation&oldid=1392862986",
+   "revid": 1392862986,
+   "revised": "2026-12-22T17:15:41Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 20566,
+   "bytes": 20636
+  },
+  {
+   "file": "drive-theory.json",
+   "title": "Drive theory",
+   "url": "https://en.wikipedia.org/w/index.php?title=Drive_theory&oldid=1381303840",
+   "revid": 1381303840,
+   "revised": "2026-10-21T13:23:27Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 7113,
+   "bytes": 7113
+  },
+  {
+   "file": "ernst-mach.json",
+   "title": "Ernst Mach",
+   "url": "https://en.wikipedia.org/w/index.php?title=Ernst_Mach&oldid=1392705097",
+   "revid": 1392705097,
+   "revised": "2026-12-21T16:35:52Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 17717,
+   "bytes": 17740
+  },
+  {
+   "file": "habituation.json",
+   "title": "Habituation",
+   "url": "https://en.wikipedia.org/w/index.php?title=Habituation&oldid=1387765136",
+   "revid": 1387765136,
+   "revised": "2026-11-25T09:49:43Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 27360,
+   "bytes": 27364
+  },
+  {
+   "file": "hebbian-theory.json",
+   "title": "Hebbian theory",
+   "url": "https://en.wikipedia.org/w/index.php?title=Hebbian_theory&oldid=1391420914",
+   "revid": 1391420914,
+   "revised": "2026-12-14T05:05:54Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 20777,
+   "bytes": 20923
+  },
+  {
+   "file": "henry-molaison.json",
+   "title": "Henry Molaison",
+   "url": "https://en.wikipedia.org/w/index.php?title=Henry_Molaison&oldid=1392940431",
+   "revid": 1392940431,
+   "revised": "2026-12-23T03:38:21Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 20459,
+   "bytes": 20484
+  },
+  {
+   "file": "hermann-von-helmholtz.json",
+   "title": "Hermann von Helmholtz",
+   "url": "https://en.wikipedia.org/w/index.php?title=Hermann_von_Helmholtz&oldid=1392538005",
+   "revid": 1392538005,
+   "revised": "2026-12-20T16:16:06Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 19030,
+   "bytes": 19087
+  },
+  {
+   "file": "lateral-inhibition.json",
+   "title": "Lateral inhibition",
+   "url": "https://en.wikipedia.org/w/index.php?title=Lateral_inhibition&oldid=1383342128",
+   "revid": 1383342128,
+   "revised": "2026-11-02T05:37:13Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 10380,
+   "bytes": 10384
+  },
+  {
+   "file": "long-term-memory.json",
+   "title": "Long-term memory",
+   "url": "https://en.wikipedia.org/w/index.php?title=Long-term_memory&oldid=1391614124",
+   "revid": 1391614124,
+   "revised": "2026-12-15T06:29:38Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 31118,
+   "bytes": 31141
+  },
+  {
+   "file": "mach-bands.json",
+   "title": "Mach bands",
+   "url": "https://en.wikipedia.org/w/index.php?title=Mach_bands&oldid=1318727679",
+   "revid": 1318727679,
+   "revised": "2025-10-25T16:55:29Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 3121,
+   "bytes": 3127
+  },
+  {
+   "file": "membrane-potential.json",
+   "title": "Membrane potential",
+   "url": "https://en.wikipedia.org/w/index.php?title=Membrane_potential&oldid=1385731775",
+   "revid": 1385731775,
+   "revised": "2026-11-15T00:00:54Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 47298,
+   "bytes": 47447
+  },
+  {
+   "file": "neural-adaptation.json",
+   "title": "Neural adaptation",
+   "url": "https://en.wikipedia.org/w/index.php?title=Neural_adaptation&oldid=1351325233",
+   "revid": 1351325233,
+   "revised": "2026-04-27T07:50:15Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 17330,
+   "bytes": 17344
+  },
+  {
+   "file": "opponent-process-theory.json",
+   "title": "Opponent-process theory",
+   "url": "https://en.wikipedia.org/w/index.php?title=Opponent-process_theory&oldid=1372993716",
+   "revid": 1372993716,
+   "revised": "2026-09-03T11:26:04Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 9899,
+   "bytes": 9905
+  },
+  {
+   "file": "recurrent-neural-network.json",
+   "title": "Recurrent neural network",
+   "url": "https://en.wikipedia.org/w/index.php?title=Recurrent_neural_network&oldid=1383645247",
+   "revid": 1383645247,
+   "revised": "2026-11-03T22:34:57Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 34011,
+   "bytes": 34143
+  },
+  {
+   "file": "rescorla-wagner-model.json",
+   "title": "Rescorla–Wagner model",
+   "url": "https://en.wikipedia.org/w/index.php?title=Rescorla%E2%80%93Wagner_model&oldid=1357870836",
+   "revid": 1357870836,
+   "revised": "2026-06-05T04:41:41Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 10146,
+   "bytes": 10197
+  },
+  {
+   "file": "serial-memory-processing.json",
+   "title": "Serial memory processing",
+   "url": "https://en.wikipedia.org/w/index.php?title=Serial_memory_processing&oldid=1375541387",
+   "revid": 1375541387,
+   "revised": "2026-09-18T12:35:35Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 12285,
+   "bytes": 12285
+  },
+  {
+   "file": "serial-position-effect.json",
+   "title": "Serial-position effect",
+   "url": "https://en.wikipedia.org/w/index.php?title=Serial-position_effect&oldid=1373724506",
+   "revid": 1373724506,
+   "revised": "2026-09-07T15:59:06Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 14173,
+   "bytes": 14187
+  },
+  {
+   "file": "short-term-memory.json",
+   "title": "Short-term memory",
+   "url": "https://en.wikipedia.org/w/index.php?title=Short-term_memory&oldid=1388599434",
+   "revid": 1388599434,
+   "revised": "2026-11-29T00:03:48Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 21943,
+   "bytes": 21948
+  },
+  {
+   "file": "shunting-inhibition.json",
+   "title": "Shunting inhibition",
+   "url": "https://en.wikipedia.org/w/index.php?title=Shunting_inhibition&oldid=1342693702",
+   "revid": 1342693702,
+   "revised": "2026-03-10T06:45:18Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 12380,
+   "bytes": 12415
+  },
+  {
+   "file": "sigmoid-function.json",
+   "title": "Sigmoid function",
+   "url": "https://en.wikipedia.org/w/index.php?title=Sigmoid_function&oldid=1393287025",
+   "revid": 1393287025,
+   "revised": "2026-12-25T18:12:37Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 7178,
+   "bytes": 7316
+  },
+  {
+   "file": "stephen-grossberg.json",
+   "title": "Stephen Grossberg",
+   "url": "https://en.wikipedia.org/w/index.php?title=Stephen_Grossberg&oldid=1392249035",
+   "revid": 1392249035,
+   "revised": "2026-12-18T16:20:02Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 18743,
+   "bytes": 18747
+  },
+  {
+   "file": "weber-fechner-law.json",
+   "title": "Weber–Fechner law",
+   "url": "https://en.wikipedia.org/w/index.php?title=Weber%E2%80%93Fechner_law&oldid=1383347697",
+   "revid": 1383347697,
+   "revised": "2026-11-02T06:24:44Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 15984,
+   "bytes": 16057
+  },
+  {
+   "file": "winner-take-all-computing.json",
+   "title": "Winner-take-all (computing)",
+   "url": "https://en.wikipedia.org/w/index.php?title=Winner-take-all_(computing)&oldid=1360746903",
+   "revid": 1360746903,
+   "revised": "2026-06-23T09:44:58Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 5063,
+   "bytes": 5076
+  },
+  {
+   "file": "working-memory.json",
+   "title": "Working memory",
+   "url": "https://en.wikipedia.org/w/index.php?title=Working_memory&oldid=1391260838",
+   "revid": 1391260838,
+   "revised": "2026-12-13T08:04:59Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 52854,
+   "bytes": 52877
+  },
+  {
+   "file": "yerkes-dodson-law.json",
+   "title": "Yerkes–Dodson law",
+   "url": "https://en.wikipedia.org/w/index.php?title=Yerkes%E2%80%93Dodson_law&oldid=1373761390",
+   "revid": 1373761390,
+   "revised": "2026-09-07T19:51:59Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 4198,
+   "bytes": 4216
+  }
+ ]
+}

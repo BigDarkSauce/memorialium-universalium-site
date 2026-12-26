@@ -22,5 +22,14 @@ import tiling from './tiling.js';
 import tnt from './tnt.js';
 import tribar from './tribar.js';
 import truthTable from './truth-table.js';
+// Conscious Mind, Resonant Brain (book cmrb): one shared set for every computed view (cmrb-view.js).
+import shunting from './shunting.js';
+import gate from './gate.js';
+import serial from './serial.js';
+import signalStore from './signal-store.js';
+import wmGradient from './wm-gradient.js';
+import dipole from './dipole.js';
+import conditioning from './conditioning.js';
+import derivation from './derivation.js';
 
-export const KINDS = Object.freeze({ placeholder, 'diagonal': diagonal, 'dialogue': dialogue, 'automaton': automaton, 'canon': canon, 'genetic': genetic, 'geometry': geometry, 'godel-code': godelCode, 'loops': loops, 'machine': machine, 'miu-arith': miuArith, 'miu-chain': miuChain, 'miu-tree': miuTree, 'quine': quine, 'rtn': rtn, 'theorem-set': theoremSet, 'tiling': tiling, 'tnt': tnt, 'tribar': tribar, 'truth-table': truthTable, });
+export const KINDS = Object.freeze({ placeholder, 'diagonal': diagonal, 'dialogue': dialogue, 'automaton': automaton, 'canon': canon, 'genetic': genetic, 'geometry': geometry, 'godel-code': godelCode, 'loops': loops, 'machine': machine, 'miu-arith': miuArith, 'miu-chain': miuChain, 'miu-tree': miuTree, 'quine': quine, 'rtn': rtn, 'theorem-set': theoremSet, 'tiling': tiling, 'tnt': tnt, 'tribar': tribar, 'truth-table': truthTable, shunting, gate, serial, 'signal-store': signalStore, 'wm-gradient': wmGradient, dipole, conditioning, derivation });

@@ -1,0 +1,994 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u2",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Stephen Grossberg; Wikipedia: Hermann von Helmholtz; Wikipedia: Ernst Mach; Wikipedia: Mach bands; Wikipedia: Serial-position effect; Wikipedia: Chunking (psychology); Wikipedia: Short-term memory; Wikipedia: Long-term memory; Wikipedia: Henry Molaison; Wikipedia: Hebbian theory; Wikipedia: Habituation; Wikipedia: Differential equation",
+  "hash": "a7b69974608abaf3",
+  "unit": "Conscious Mind, Resonant Brain lessons, u2: The equations of memory. Film: c02. Pages: 1 Stephen Grossberg (revision 1392249035), 2 Hermann von Helmholtz (revision 1392538005), 3 Ernst Mach (revision 1392705097), 4 Mach bands (revision 1318727679), 5 Serial-position effect (revision 1373724506), 6 Chunking (psychology) (revision 1372257119), 7 Short-term memory (revision 1388599434), 8 Long-term memory (revision 1391614124), 9 Henry Molaison (revision 1392940431), 10 Hebbian theory (revision 1391420914), 11 Habituation (revision 1387765136), 12 Differential equation (revision 1392862986)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Stephen_Grossberg&oldid=1392249035",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u2.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Stephen Grossberg\" (revision 1392249035), \"Hermann von Helmholtz\" (revision 1392538005), \"Ernst Mach\" (revision 1392705097), \"Mach bands\" (revision 1318727679), \"Serial-position effect\" (revision 1373724506), \"Chunking (psychology)\" (revision 1372257119), \"Short-term memory\" (revision 1388599434), \"Long-term memory\" (revision 1391614124), \"Henry Molaison\" (revision 1392940431), \"Hebbian theory\" (revision 1391420914), \"Habituation\" (revision 1387765136), \"Differential equation\" (revision 1392862986), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Stephen Grossberg» (правка 1392249035), «Hermann von Helmholtz» (правка 1392538005), «Ernst Mach» (правка 1392705097), «Mach bands» (правка 1318727679), «Serial-position effect» (правка 1373724506), «Chunking (psychology)» (правка 1372257119), «Short-term memory» (правка 1388599434), «Long-term memory» (правка 1391614124), «Henry Molaison» (правка 1392940431), «Hebbian theory» (правка 1391420914), «Habituation» (правка 1387765136), «Differential equation» (правка 1392862986), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Helmholtz measured how fast a nerve carries a signal, then wrote on light, sound and seeing. Was he a physicist or a psychologist?",
+       "ru": "Гельмгольц измерил скорость сигнала в нерве, а потом писал о свете, звуке и зрении. Кто он: физик или психолог?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Both, and so was Mach, who saw bright and dark bands at an edge that the light itself does not have.",
+       "ru": "И то и другое. Как и Мах, увидевший у края светлые и тёмные полосы, которых в самом свете нет."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then why did the two sciences part?",
+       "ru": "Тогда почему эти науки разошлись?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Because the mind is nonlinear, nonlocal and nonstationary, and the mathematics of their day was not.",
+       "ru": "Потому что разум нелинеен, нелокален и нестационарен, а математика их времени — нет."
+      }
+     }
+    ]
+   },
+   {
+    "id": "cell",
+    "kind": "shunting",
+    "label": {
+     "en": "One cell, two laws",
+     "ru": "Одна клетка, два закона"
+    },
+    "model": "compare",
+    "I": [
+     1,
+     3,
+     9
+    ],
+    "A": 1,
+    "B": 1
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I learned A, B, C in that order. Surely I only learned to go forward.",
+       "ru": "Я выучила А, Б, В по порядку. Наверняка я выучила только путь вперёд."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "You also learned B back to A, a little more weakly. Yet the list still points one way.",
+       "ru": "Ты выучила и путь от Б назад к А, только слабее. А список всё равно смотрит в одну сторону."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And the middle of a long list is the hardest part?",
+       "ru": "И середина длинного списка даётся труднее всего?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Yes, and the rest after the list, which is nothing at all, changes how hard.",
+       "ru": "Да, и пауза после списка, то есть ничто, меняет, насколько трудно."
+      }
+     }
+    ]
+   },
+   {
+    "id": "abc",
+    "kind": "serial",
+    "label": {
+     "en": "Traces between three items",
+     "ru": "Следы между тремя пунктами"
+    },
+    "model": "traces",
+    "w": 1
+   },
+   {
+    "id": "bow",
+    "kind": "serial",
+    "label": {
+     "en": "Errors at each place in a list",
+     "ru": "Ошибки на каждом месте списка"
+    },
+    "model": "bow",
+    "schedules": [
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      126
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "chunks",
+    "kind": "serial",
+    "label": {
+     "en": "Chains against chunks",
+     "ru": "Цепочки против блоков"
+    },
+    "model": "chunks",
+    "n": 6,
+    "k": 3
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A thought lasts a moment, a habit a lifetime. Can one law cover both?",
+       "ru": "Мысль длится миг, привычка — всю жизнь. Может ли один закон описать и то и другое?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Three laws: activities that flicker, transmitters that tire, and weights that learn only while a gate stands open.",
+       "ru": "Три закона: активности, которые мерцают, медиаторы, которые устают, и веса, которые учатся, пока открыты ворота."
+      }
+     }
+    ]
+   },
+   {
+    "id": "sieve",
+    "kind": "gate",
+    "label": {
+     "en": "Learning through an open gate",
+     "ru": "Обучение через открытые ворота"
+    },
+    "law": "ltm",
+    "h": 1,
+    "z0": 0,
+    "M": 1,
+    "t": 3,
+    "gates": [
+     0,
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "cistern",
+    "kind": "gate",
+    "label": {
+     "en": "A transmitter that tires",
+     "ru": "Медиатор, который устаёт"
+    },
+    "law": "mtm",
+    "A": 1,
+    "B": 1,
+    "S": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "derive",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: the learning law",
+     "ru": "Выведите сами: закон обучения"
+    },
+    "calc": "gsd",
+    "args": {
+     "z0": 0,
+     "h": 1,
+     "M": 1,
+     "f": 1,
+     "t": 1
+    },
+    "steps": [
+     {
+      "id": "law",
+      "eq": "dz/dt = M f (h − z)",
+      "say": {
+       "en": "While the gate f is open, the trace z moves toward the sampled value h.",
+       "ru": "Пока ворота f открыты, след z движется к образцу h."
+      }
+     },
+     {
+      "id": "gap",
+      "eq": "u = z − h  ⇒  du/dt = − M f u",
+      "value": "gap",
+      "say": {
+       "en": "Name the gap between trace and target; it shrinks at the rate M f.",
+       "ru": "Назовём зазор между следом и целью; он сокращается с темпом M f."
+      }
+     },
+     {
+      "id": "decay",
+      "eq": "u(t) = u(0) e^(−M f t)",
+      "value": "factor",
+      "say": {
+       "en": "A gap that shrinks in proportion to itself decays exponentially.",
+       "ru": "Зазор, который сокращается пропорционально себе, убывает по экспоненте."
+      }
+     },
+     {
+      "id": "sol",
+      "eq": "z(t) = h + (z₀ − h) e^(−M f t)",
+      "value": "z",
+      "say": {
+       "en": "Add the target back: the trace has covered that much of the way.",
+       "ru": "Вернём цель: столько пути след уже прошёл."
+      }
+     },
+     {
+      "id": "shut",
+      "eq": "f = 0  ⇒  dz/dt = 0",
+      "say": {
+       "en": "Shut the gate and nothing changes: the memory is kept.",
+       "ru": "Закройте ворота, и ничего не меняется: память хранится."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.helmholtz",
+    "type": "claim",
+    "name": "Helmholtz worked from physiology into perception",
+    "provenance": "SOURCE",
+    "quote": "As a philosopher, he is known for his philosophy of science, ideas on the relation between the laws of perception and the laws of nature, the science of aesthetics, and ideas on the civilizing power of science.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.mach",
+    "type": "claim",
+    "name": "Mach is remembered in perception for Mach bands",
+    "provenance": "SOURCE",
+    "quote": "In the area of sensory perception, psychologists remember Mach for the optical illusion called Mach bands.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.bands",
+    "type": "claim",
+    "name": "Mach traced the bands to lateral inhibition in the retina",
+    "provenance": "SOURCE",
+    "quote": "Mach reported the effect in 1865, conjecturing that filtering is performed in the retina itself, by lateral inhibition among its neurons.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.nonlinear",
+    "type": "claim",
+    "name": "brain mechanisms modelled by nonlinear differential equations",
+    "provenance": "SOURCE",
+    "quote": "At that time, Grossberg introduced the paradigm of using nonlinear systems of differential equations to show how brain mechanisms can give rise to behavioral functions.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.rates",
+    "type": "claim",
+    "name": "a differential equation relates quantities and their rates of change",
+    "provenance": "SOURCE",
+    "quote": "In applications, the functions generally represent physical quantities, the derivatives represent their rates of change, and the differential equation defines a relationship between the two.",
+    "anchor": {
+     "page": 12
+    }
+   },
+   {
+    "id": "c.cellmodel",
+    "type": "claim",
+    "name": "our comparison: an additive cell grows without bound, a shunting cell stays below its ceiling (computed)",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.serial",
+    "type": "claim",
+    "name": "the serial-position effect: the middle of a list is recalled worst",
+    "provenance": "SOURCE",
+    "quote": "Serial-position effect is the tendency of a person to recall the first and last items in a series best, and the middle items worst.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.middle",
+    "type": "claim",
+    "name": "middle items are recalled most poorly",
+    "provenance": "SOURCE",
+    "quote": "Items that benefit from neither (the middle items) are recalled most poorly.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.traces",
+    "type": "claim",
+    "name": "our toy list-learning network: forward and backward traces between items, computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.bowtoy",
+    "type": "claim",
+    "name": "our toy of the bowed curve: errors per position summed over trials, computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.chunk",
+    "type": "claim",
+    "name": "chunking binds pieces into a meaningful whole",
+    "provenance": "SOURCE",
+    "quote": "In cognitive psychology, chunking is a process by which small individual pieces of a set of information are bound together to create a meaningful whole later on in memory.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.chunkunit",
+    "type": "claim",
+    "name": "a chunk is a collection of strongly associated units",
+    "provenance": "SOURCE",
+    "quote": "A chunk is a collection of basic units that are strongly associated with one another, and have been grouped together and stored in a person's memory.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.chaincount",
+    "type": "claim",
+    "name": "counted over every list: which code predicts the next item",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.stm",
+    "type": "claim",
+    "name": "short-term memory lasts seconds",
+    "provenance": "SOURCE",
+    "quote": "The duration of short-term memory (absent rehearsal or active maintenance) is estimated to be on the order of seconds.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.ltm",
+    "type": "claim",
+    "name": "long-term memory can last a lifetime",
+    "provenance": "SOURCE",
+    "quote": "The final storage is long-term memory, which has a very large capacity and is capable of holding information possibly for a lifetime.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.hebb",
+    "type": "claim",
+    "name": "simultaneous activity strengthens a synapse",
+    "provenance": "SOURCE",
+    "quote": "Hebbian theory explains associative or Hebbian learning, in which simultaneous activation of cells leads to pronounced increases in synaptic strength between them.",
+    "anchor": {
+     "page": 10
+    }
+   },
+   {
+    "id": "c.hm",
+    "type": "claim",
+    "name": "HM could no longer form new memories",
+    "provenance": "SOURCE",
+    "quote": "Although the surgery was partially successful in controlling his epilepsy, a severe side effect was that he became unable to form new memories.",
+    "anchor": {
+     "page": 9
+    }
+   },
+   {
+    "id": "c.hmold",
+    "type": "claim",
+    "name": "HM kept old long-term memories but could not make new ones",
+    "provenance": "SOURCE",
+    "quote": "Similarly, his ability to recall long-term memories that existed well before his surgery, but inability to create new long-term memories, suggests that encoding and retrieval of long-term memory information may also be mediated by distinct systems.",
+    "anchor": {
+     "page": 9
+    }
+   },
+   {
+    "id": "c.habit",
+    "type": "claim",
+    "name": "habituation: a response decreases with repeated presentation",
+    "provenance": "SOURCE",
+    "quote": "Repeated presentation of a stimulus will cause a decrease in reaction to the stimulus.",
+    "anchor": {
+     "page": 11
+    }
+   },
+   {
+    "id": "c.gsd",
+    "type": "claim",
+    "name": "the learning law and its solution, derived step by step (our derivation)",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n5"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m6"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k6"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.helmholtz",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "evidence",
+    "claim": "c.mach",
+    "also": [
+     "c.bands"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "cell",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "contrast",
+    "type": "mechanism",
+    "claim": "c.cellmodel",
+    "also": [
+     "c.rates"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "cell",
+     "step": 1
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.nonlinear",
+    "also": [
+     "c.cellmodel"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "cell",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cell",
+     "ask": {
+      "what": "shunt",
+      "i": 3
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.nonlinear",
+    "also": [
+     "c.rates"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "cell",
+     "step": 2
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.serial",
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.traces",
+    "also": [
+     "c.hebb"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "abc",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "abc",
+     "ask": {
+      "what": "stronger",
+      "from": "B"
+     },
+     "options": [
+      "a",
+      "c"
+     ],
+     "choices": [
+      "a",
+      "c"
+     ],
+     "values": {
+      "a": "A",
+      "c": "C"
+     },
+     "labels": {
+      "a": {
+       "en": "back to A",
+       "ru": "назад к А"
+      },
+      "c": {
+       "en": "on to C",
+       "ru": "вперёд к В"
+      }
+     }
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "name",
+    "type": "principle",
+    "claim": "c.traces",
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "abc",
+     "step": 1
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.middle",
+    "also": [
+     "c.bowtoy"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "bow",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "bow",
+     "ask": {
+      "what": "peak",
+      "k": 1
+     }
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "vary",
+    "type": "evidence",
+    "claim": "c.bowtoy",
+    "also": [
+     "c.serial"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "bow",
+     "step": 2
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "derive",
+    "type": "principle",
+    "claim": "c.chunk",
+    "also": [
+     "c.chunkunit",
+     "c.chaincount"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "chunks",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "chunks",
+     "ask": {
+      "what": "chain"
+     }
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.stm",
+    "also": [
+     "c.ltm"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.hebb",
+    "also": [
+     "c.gsd"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "sieve",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "sieve",
+     "ask": {
+      "what": "z",
+      "i": 2
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "break",
+    "type": "evidence",
+    "claim": "c.hm",
+    "also": [
+     "c.hmold"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "sieve",
+     "step": 1
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.habit",
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "cistern",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cistern",
+     "ask": {
+      "what": "y",
+      "i": 2
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.gsd",
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "derive",
+     "step": 5
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "derive",
+     "ask": {
+      "what": "steps"
+     },
+     "items": [
+      "law",
+      "gap",
+      "decay",
+      "sol",
+      "shut"
+     ],
+     "values": {
+      "law": "law",
+      "gap": "gap",
+      "decay": "decay",
+      "sol": "sol",
+      "shut": "shut"
+     },
+     "labels": {
+      "law": {
+       "en": "the law of the open gate",
+       "ru": "закон открытых ворот"
+      },
+      "gap": {
+       "en": "the gap and its rate",
+       "ru": "зазор и его темп"
+      },
+      "decay": {
+       "en": "the gap decays",
+       "ru": "зазор убывает"
+      },
+      "sol": {
+       "en": "the trace at any time",
+       "ru": "след в любой момент"
+      },
+      "shut": {
+       "en": "a shut gate keeps",
+       "ru": "закрытые ворота хранят"
+      }
+     }
+    }
+   },
+   {
+    "id": "k6",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.gsd",
+    "also": [
+     "c.ltm"
+    ],
+    "needs": [
+     "k5"
+    ],
+    "shows": {
+     "plate": "derive",
+     "step": 5
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "derive",
+     "ask": {
+      "what": "value",
+      "key": "z"
+     },
+     "digits": 2
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "The equations of memory",
+   "q1.label": "When physics met the mind",
+   "q1.hook": "Why did the sciences part?",
+   "q1.hookBody": "Physicists once studied seeing and hearing too. The mind turned out to need mathematics of a kind they did not have: nonlinear.",
+   "q2.label": "A list has an arrow",
+   "q2.hook": "What does a list teach?",
+   "q2.hookBody": "Learning A, B, C teaches more than the forward links, yet order wins. The middle stays hardest, and even silence changes the errors.",
+   "q3.label": "Three memories, three laws",
+   "q3.hook": "How fast does memory change?",
+   "q3.hookBody": "Activities flicker in seconds, transmitters tire and recover, and learned weights change only while a gate is open. Each is one equation.",
+   "n1.title": "Physicist or psychologist?",
+   "n1.body": "Figure asks what Helmholtz was. Ground answers that the great physicists also studied the senses, until the two sciences parted.",
+   "n2.title": "Bands that light lacks",
+   "n2.body": "At an edge we see a brighter and a darker stripe the light does not contain. Mach guessed that neighbouring cells inhibit each other.",
+   "n3.title": "The additive cell",
+   "n3.body": "A cell that just adds its input and decays settles at I/A. Nine times the input, nine times the activity: no ceiling at all.",
+   "n4.title": "The shunting cell",
+   "n4.body": "Now input opens only the sites still free: dx/dt = −Ax + (B − x)I. The activity settles at BI/(A + I). Compute it for the largest input.",
+   "n4.ask": "Activity of the shunting cell at the largest input",
+   "n5.title": "Nonlinear, and bounded",
+   "n5.body": "The product (B − x)I makes the law nonlinear, and the activity never passes B. That is the mathematics the old physics lacked.",
+   "m1.title": "Only forward?",
+   "m1.body": "Figure thinks she learned only the forward links of a list. Ground says she learned some backward ones too, and the middle is hardest.",
+   "m2.title": "Which trace from B wins?",
+   "m2.body": "Items A, B, C arrive one second apart; a trace grows while both its cells are active. From B, which trace ends stronger?",
+   "m3.title": "An arrow of time",
+   "m3.body": "B to C ends at 0.102, B back to A at 0.080. The law weighs recent samples more, so the newer link wins.",
+   "m4.title": "Where errors pile up",
+   "m4.body": "Eight items, twelve trials, items two seconds apart, six seconds of rest. At which place in the list are errors highest?",
+   "m4.ask": "Position with the most errors",
+   "m5.title": "Silence changes the bow",
+   "m5.body": "Lengthen the rest from 6 to 126 seconds and the total falls from 58.80 to 56.49 errors: what does not happen still acts.",
+   "m6.title": "Items or chunks?",
+   "m6.body": "Take all 729 lists of six items from three letters. A chain predicts each item from the last one. How many lists defeat the chain?",
+   "m6.ask": "Lists the chain cannot predict",
+   "k1.title": "A moment and a lifetime",
+   "k1.body": "Short-term memory lasts seconds, long-term memory possibly a lifetime. Ground names three laws for three speeds.",
+   "k2.title": "A trace behind a gate",
+   "k2.body": "Each trace starts at 0 and chases h = 1 at rate M f for three time units. Read the trace whose gate is half open.",
+   "k2.ask": "Trace with the gate half open",
+   "k3.title": "When the gate breaks",
+   "k3.body": "HM kept his old memories and his short-term memory, but could form no new long-term ones: the shut gate keeps, and cannot learn.",
+   "k4.title": "A store that tires",
+   "k4.body": "The transmitter refills toward B and is used by the signal it gates: y* = AB/(A + S). Find the store under the stronger signal.",
+   "k4.ask": "Resting store under the stronger signal",
+   "k5.title": "Derive the learning law",
+   "k5.body": "Five lines of the derivation lie out of place. Put them in order, each line resting on the one before.",
+   "k6.title": "The trace after one unit",
+   "k6.body": "With z₀ = 0, h = 1, M = 1 and an open gate f = 1, how far has the trace come after one unit of time?",
+   "k6.ask": "Trace z at t = 1"
+  },
+  "ru": {
+   "title": "Уравнения памяти",
+   "q1.label": "Когда физика встретила разум",
+   "q1.hook": "Почему науки разошлись?",
+   "q1.hookBody": "Когда-то физики изучали и зрение, и слух. Оказалось, разуму нужна математика, которой у них не было: нелинейная.",
+   "q2.label": "У списка есть стрела",
+   "q2.hook": "Чему учит список?",
+   "q2.hookBody": "Учась А, Б, В, мы учим не только связи вперёд, но порядок побеждает. Середина труднее всего, и даже тишина меняет ошибки.",
+   "q3.label": "Три памяти, три закона",
+   "q3.hook": "Как быстро меняется память?",
+   "q3.hookBody": "Активности мерцают секундами, медиаторы устают и восстанавливаются, а веса меняются, лишь пока открыты ворота. У каждой своё уравнение.",
+   "n1.title": "Физик или психолог?",
+   "n1.body": "Фигура спрашивает, кем был Гельмгольц. Фон отвечает, что великие физики изучали и чувства, пока науки не разошлись.",
+   "n2.title": "Полосы, которых нет в свете",
+   "n2.body": "У края мы видим светлую и тёмную полоски, которых в свете нет. Мах предположил, что соседние клетки тормозят друг друга.",
+   "n3.title": "Аддитивная клетка",
+   "n3.body": "Клетка, которая просто складывает вход и затухает, приходит к I/A. Вход вдевятеро больше — активность тоже: потолка нет.",
+   "n4.title": "Шунтирующая клетка",
+   "n4.body": "Теперь вход открывает только свободные места: dx/dt = −Ax + (B − x)I. Активность приходит к BI/(A + I). Посчитайте её для самого большого входа.",
+   "n4.ask": "Активность шунтирующей клетки при самом большом входе",
+   "n5.title": "Нелинейно и ограниченно",
+   "n5.body": "Произведение (B − x)I делает закон нелинейным, и активность никогда не превысит B. Такой математики у старой физики не было.",
+   "m1.title": "Только вперёд?",
+   "m1.body": "Фигура думает, что выучила только связи вперёд. Фон говорит, что и назад тоже, а середина даётся труднее всего.",
+   "m2.title": "Какой след от Б сильнее?",
+   "m2.body": "Пункты А, Б, В приходят через секунду; след растёт, пока активны обе его клетки. Какой след от Б в итоге сильнее?",
+   "m3.title": "Стрела времени",
+   "m3.body": "След Б→В доходит до 0.102, а Б→А до 0.080. Закон сильнее взвешивает недавнее, поэтому новая связь побеждает.",
+   "m4.title": "Где копятся ошибки",
+   "m4.body": "Восемь пунктов, двенадцать проходов, пункты через две секунды, отдых шесть секунд. На каком месте списка ошибок больше всего?",
+   "m4.ask": "Место с наибольшим числом ошибок",
+   "m5.title": "Тишина меняет дугу",
+   "m5.body": "Удлините отдых с 6 до 126 секунд, и сумма ошибок падает с 58.80 до 56.49: то, чего не происходит, тоже действует.",
+   "m6.title": "Пункты или блоки?",
+   "m6.body": "Возьмите все 729 списков из шести пунктов на трёх буквах. Цепочка предсказывает пункт по предыдущему. Сколько списков её обманут?",
+   "m6.ask": "Списков, которые цепочка не предскажет",
+   "k1.title": "Миг и целая жизнь",
+   "k1.body": "Кратковременная память длится секунды, долговременная — возможно, всю жизнь. Фон называет три закона для трёх скоростей.",
+   "k2.title": "След за воротами",
+   "k2.body": "Каждый след начинает с 0 и три единицы времени догоняет h = 1 с темпом M f. Найдите след при наполовину открытых воротах.",
+   "k2.ask": "След при наполовину открытых воротах",
+   "k3.title": "Когда ворота сломаны",
+   "k3.body": "Пациент Г. М. сохранил старую и кратковременную память, но не создавал новой долговременной: закрытые ворота хранят и не учатся.",
+   "k4.title": "Запас, который устаёт",
+   "k4.body": "Медиатор пополняется до B и тратится сигналом, который пропускает: y* = AB/(A + S). Найдите запас при сильном сигнале.",
+   "k4.ask": "Запас покоя при сильном сигнале",
+   "k5.title": "Выведите закон обучения",
+   "k5.body": "Пять строк вывода перепутаны. Расставьте их так, чтобы каждая опиралась на предыдущую.",
+   "k6.title": "След через единицу времени",
+   "k6.body": "При z₀ = 0, h = 1, M = 1 и открытых воротах f = 1: сколько пути прошёл след за единицу времени?",
+   "k6.ask": "След z при t = 1"
+  }
+ }
+}

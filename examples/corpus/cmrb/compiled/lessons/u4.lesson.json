@@ -1,0 +1,894 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u4",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Classical conditioning; Wikipedia: Blocking effect; Wikipedia: Rescorla–Wagner model; Wikipedia: Opponent-process theory; Wikipedia: Yerkes–Dodson law; Wikipedia: Drive theory; Wikipedia: Habituation; Wikipedia: Neural adaptation",
+  "hash": "6daf265c8febe982",
+  "unit": "Conscious Mind, Resonant Brain lessons, u4: Feeling’s first circuits. Film: c04. Pages: 1 Classical conditioning (revision 1383889252), 2 Blocking effect (revision 1363085081), 3 Rescorla–Wagner model (revision 1357870836), 4 Opponent-process theory (revision 1372993716), 5 Yerkes–Dodson law (revision 1373761390), 6 Drive theory (revision 1381303840), 7 Habituation (revision 1387765136), 8 Neural adaptation (revision 1351325233)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Classical_conditioning&oldid=1383889252",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u4.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Classical conditioning\" (revision 1383889252), \"Blocking effect\" (revision 1363085081), \"Rescorla–Wagner model\" (revision 1357870836), \"Opponent-process theory\" (revision 1372993716), \"Yerkes–Dodson law\" (revision 1373761390), \"Drive theory\" (revision 1381303840), \"Habituation\" (revision 1387765136), \"Neural adaptation\" (revision 1351325233), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Classical conditioning» (правка 1383889252), «Blocking effect» (правка 1363085081), «Rescorla–Wagner model» (правка 1357870836), «Opponent-process theory» (правка 1372993716), «Yerkes–Dodson law» (правка 1373761390), «Drive theory» (правка 1381303840), «Habituation» (правка 1387765136), «Neural adaptation» (правка 1351325233), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "The bell rings before every meal, and the room has the same wallpaper every day. Why do I come to love the bell and not the wallpaper?",
+       "ru": "Колокол звенит перед каждой едой, и обои в комнате всегда одни и те же. Почему я полюбила колокол, а не обои?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Because the wallpaper is there when nothing comes, too. Only what predicts the meal earns its feeling.",
+       "ru": "Потому что обои на месте и тогда, когда ничего не приносят. Чувство достаётся только тому, что предсказывает еду."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And if the bell already tells me everything?",
+       "ru": "А если колокол уже говорит мне всё?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then a new cue beside it learns nothing, unless the outcome surprises you.",
+       "ru": "Тогда новый знак рядом с ним ничему не научится, если исход тебя не удивит."
+      }
+     }
+    ]
+   },
+   {
+    "id": "meals",
+    "kind": "conditioning",
+    "label": {
+     "en": "Bell, wallpaper and meals",
+     "ru": "Колокол, обои и еда"
+    },
+    "model": "dining",
+    "meals": 16,
+    "empties": 1,
+    "rate": 0.4
+   },
+   {
+    "id": "block",
+    "kind": "conditioning",
+    "label": {
+     "en": "Blocking and unblocking",
+     "ru": "Блокирование и разблокирование"
+    },
+    "model": "blocking",
+    "first": 1,
+    "seconds": [
+     1,
+     2,
+     0.3
+    ],
+    "rate": 0.4,
+    "n1": 14,
+    "n2": 14
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "The shock stopped and I felt relief. Where does a feeling come from when something ends?",
+       "ru": "Удар прекратился, и я почувствовала облегчение. Откуда чувство, когда что-то кончается?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "From two opposed channels whose transmitters tire with use. When the push stops, the rested side wins for a moment.",
+       "ru": "Из двух противоположных каналов, чьи медиаторы устают от работы. Когда толчок прекращается, отдохнувшая сторона ненадолго побеждает."
+      }
+     }
+    ]
+   },
+   {
+    "id": "twin",
+    "kind": "dipole",
+    "label": {
+     "en": "Twin cisterns: the gated dipole",
+     "ru": "Две цистерны: управляемый диполь"
+    },
+    "model": "steady",
+    "I": 0.5,
+    "J": 1,
+    "A": 1,
+    "B": 1
+   },
+   {
+    "id": "drives",
+    "kind": "conditioning",
+    "label": {
+     "en": "Drives, cues and what is released",
+     "ru": "Влечения, знаки и что разрешено"
+    },
+    "model": "drives",
+    "channels": [
+     {
+      "name": {
+       "en": "eating",
+       "ru": "еда"
+      },
+      "drive": 0.4,
+      "cue": 0.5
+     },
+     {
+      "name": {
+       "en": "mating",
+       "ru": "пара"
+      },
+      "drive": 0.7,
+      "cue": 0
+     }
+    ]
+   },
+   {
+    "id": "arousal",
+    "kind": "dipole",
+    "label": {
+     "en": "The Inverted U of arousal",
+     "ru": "Перевёрнутая буква U"
+    },
+    "model": "inverted-u",
+    "A": 1,
+    "B": 1,
+    "G": 0.5,
+    "J": 0.5,
+    "levels": [
+     0.25,
+     0.5,
+     1
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.cs",
+    "type": "claim",
+    "name": "classical conditioning pairs a conditioned with an unconditioned stimulus",
+    "provenance": "SOURCE",
+    "quote": "Classical conditioning is a type of learning which occurs when a conditioned stimulus (CS) is paired with an unconditioned stimulus (US).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.predict",
+    "type": "claim",
+    "name": "the conditioned stimulus comes to predict the unconditioned one",
+    "provenance": "SOURCE",
+    "quote": "For this and other reasons, most learning theorists suggest that the conditioned stimulus comes to signal or predict the unconditioned stimulus, and go on to analyse the consequences of this signal.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.surprise",
+    "type": "claim",
+    "name": "learning depends on how surprised the learner is",
+    "provenance": "SOURCE",
+    "quote": "The change in the association between a CS and a US that occurs when the two are paired depends on how strongly the US is predicted on that trial - that is, informally, how \"surprised\" the organism is by the US.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.sum",
+    "type": "claim",
+    "name": "the prediction is the summed strength of the cues present",
+    "provenance": "SOURCE",
+    "quote": "The strength of prediction of the US on a trial can be represented as the summed associative strengths of all CSs present during the trial.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.learner",
+    "type": "claim",
+    "name": "our toy learner: each present cue moves by rate times surprise; every weight computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.blocked",
+    "type": "claim",
+    "name": "an association is blocked when another already predicts the outcome",
+    "provenance": "SOURCE",
+    "quote": "In other words, an association between the tone CS2 and the US has been \"blocked\" because the CS1–US association already exists.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.difference",
+    "type": "claim",
+    "name": "blocking follows from learning on the difference between prediction and outcome",
+    "provenance": "SOURCE",
+    "quote": "Blocking is an outcome of other models that also base learning on the difference between what is predicted and what actually happens.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.afterimage",
+    "type": "claim",
+    "name": "opponent processes explain negative afterimages",
+    "provenance": "SOURCE",
+    "quote": "This theory also explains negative afterimages; once a stimulus of a certain color is presented, the opponent color is perceived after the stimulus is removed because the anabolic and catabolic processes are reversed.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.adapt",
+    "type": "claim",
+    "name": "neural adaptation: responsiveness falls under a constant stimulus",
+    "provenance": "SOURCE",
+    "quote": "Neural adaptation or sensory adaptation is a gradual decrease over time in the responsiveness of the sensory system to a constant stimulus.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.habit",
+    "type": "claim",
+    "name": "habituation: repeated presentation decreases the reaction",
+    "provenance": "SOURCE",
+    "quote": "Repeated presentation of a stimulus will cause a decrease in reaction to the stimulus.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.dipole",
+    "type": "claim",
+    "name": "our toy dipole: I = 0.5, J = 1, A = B = 1; every level computed from its equations",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.drive",
+    "type": "claim",
+    "name": "a drive is an instinctual need that influences behaviour",
+    "provenance": "SOURCE",
+    "quote": "A drive is an instinctual need that has the power of influencing the behavior of an individual; an \"excitatory state produced by a homeostatic disturbance\".",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.reduced",
+    "type": "claim",
+    "name": "a satisfied need reduces the drive",
+    "provenance": "SOURCE",
+    "quote": "When a need is satisfied, drive is reduced and the organism returns to a state of homeostasis and relaxation.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.heter",
+    "type": "claim",
+    "name": "our toy channels: drive and cue combined before they compete; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.yd",
+    "type": "claim",
+    "name": "performance rises with arousal only up to a point",
+    "provenance": "SOURCE",
+    "quote": "The law dictates that performance increases with physiological or mental arousal, but only up to a point.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.toohigh",
+    "type": "claim",
+    "name": "too much arousal lowers performance",
+    "provenance": "SOURCE",
+    "quote": "When levels of arousal become too high, performance decreases.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.iu",
+    "type": "claim",
+    "name": "our toy Inverted U: a threshold inside each channel, before its gate; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n6"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.cs",
+    "also": [
+     "c.predict"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.surprise",
+    "also": [
+     "c.sum",
+     "c.learner"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "meals",
+     "step": 1
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.learner",
+    "also": [
+     "c.predict"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "meals",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "meals",
+     "ask": {
+      "what": "weight",
+      "cue": "bell"
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.blocked",
+    "also": [
+     "c.learner"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "block",
+     "step": 0
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.difference",
+    "also": [
+     "c.learner"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "block",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "block",
+     "ask": {
+      "what": "relief"
+     },
+     "options": [
+      "same",
+      "more",
+      "less"
+     ],
+     "choices": [
+      "same",
+      "more",
+      "less"
+     ],
+     "values": {
+      "same": 1,
+      "more": 2,
+      "less": 3
+     },
+     "labels": {
+      "same": {
+       "en": "the same shock",
+       "ru": "тот же удар"
+      },
+      "more": {
+       "en": "a stronger shock",
+       "ru": "удар сильнее"
+      },
+      "less": {
+       "en": "a weaker shock",
+       "ru": "удар слабее"
+      }
+     }
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.blocked",
+    "also": [
+     "c.difference",
+     "c.learner"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "block",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "block",
+     "ask": {
+      "what": "light",
+      "i": 2
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.afterimage",
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.adapt",
+    "also": [
+     "c.habit",
+     "c.dipole"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "twin",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "twin",
+     "ask": {
+      "what": "y",
+      "i": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.dipole",
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "twin",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "twin",
+     "ask": {
+      "what": "on"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "run",
+    "type": "outcome",
+    "claim": "c.dipole",
+    "also": [
+     "c.afterimage"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "twin",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "twin",
+     "ask": {
+      "what": "rebound"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.adapt",
+    "also": [
+     "c.dipole"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "twin",
+     "step": 4
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.drive",
+    "also": [
+     "c.reduced"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "drives",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.heter",
+    "also": [
+     "c.drive"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "drives",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "drives",
+     "ask": {
+      "what": "released",
+      "order": "heterarchy"
+     },
+     "options": [
+      "none",
+      "eat",
+      "mate"
+     ],
+     "choices": [
+      "none",
+      "eat",
+      "mate"
+     ],
+     "values": {
+      "none": 0,
+      "eat": 1,
+      "mate": 2
+     },
+     "labels": {
+      "none": {
+       "en": "nothing",
+       "ru": "ничего"
+      },
+      "eat": {
+       "en": "eating",
+       "ru": "еда"
+      },
+      "mate": {
+       "en": "mating",
+       "ru": "пара"
+      }
+     }
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.heter",
+    "also": [
+     "c.reduced"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "drives",
+     "step": 2
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.yd",
+    "also": [
+     "c.iu"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "arousal",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "arousal",
+     "ask": {
+      "what": "best"
+     },
+     "options": [
+      "low",
+      "mid",
+      "high"
+     ],
+     "choices": [
+      "low",
+      "mid",
+      "high"
+     ],
+     "values": {
+      "low": 0.25,
+      "mid": 0.5,
+      "high": 1
+     },
+     "labels": {
+      "low": {
+       "en": "low arousal",
+       "ru": "низкое возбуждение"
+      },
+      "mid": {
+       "en": "arousal at the threshold",
+       "ru": "возбуждение на пороге"
+      },
+      "high": {
+       "en": "high arousal",
+       "ru": "высокое возбуждение"
+      }
+     }
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "derive",
+    "type": "principle",
+    "claim": "c.toohigh",
+    "also": [
+     "c.yd",
+     "c.iu"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "arousal",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "arousal",
+     "ask": {
+      "what": "on",
+      "i": 1
+     },
+     "digits": 3
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Feeling’s first circuits",
+   "q1.label": "What earns a feeling",
+   "q1.hook": "Which cue gets learned?",
+   "q1.hookBody": "A bell before a meal is learned; the wallpaper is not. A cue beside a perfect predictor is blocked, until a surprise unblocks it.",
+   "q2.label": "Twin cisterns",
+   "q2.hook": "Where does relief come from?",
+   "q2.hookBody": "Two opposed channels share a steady arousal. Their transmitters tire with use, so when the input stops, the rested channel rebounds.",
+   "q3.label": "Drives and the golden mean",
+   "q3.hook": "Too little or too much?",
+   "q3.hookBody": "A cue acts only with a drive behind it, and arousal helps only up to a point: the same dipole, seen at different arousal levels.",
+   "n1.title": "The bell, not the wallpaper",
+   "n1.body": "Figure asks why the bell becomes loved and the wallpaper does not. Ground: only a cue that predicts the meal earns its feeling.",
+   "n2.title": "Learning from surprise",
+   "n2.body": "Each cue present moves by rate × (meal − prediction). After the first meal and one empty visit, bell 0.400, wallpaper 0.240.",
+   "n3.title": "After all 16 meals",
+   "n3.body": "The wallpaper is also there in the empty room, so it keeps being wrong. What weight does the bell reach after every meal?",
+   "n3.ask": "Weight of the bell",
+   "n4.title": "A perfect predictor first",
+   "n4.body": "In phase one a buzzer announces a shock until its weight is 0.999. In phase two a light is added beside it.",
+   "n5.title": "When does light mean relief?",
+   "n5.body": "Phase two gives the same, a stronger or a weaker shock. After which does the light come to predict relief, a weight below zero?",
+   "n6.title": "Unblocked by surprise",
+   "n6.body": "With the same shock the light learns nothing: it is blocked. A stronger shock surprises. What weight does the light gain then?",
+   "n6.ask": "Weight of the light after the stronger shock",
+   "m1.title": "A feeling from an ending",
+   "m1.body": "Relief follows when a shock stops. Ground points to two opposed channels whose transmitters tire with use.",
+   "m2.title": "The busier store drains",
+   "m2.body": "The ON channel gets I + J, the OFF channel only I. Each store rests at y = AB/(A + S). Compute the ON store.",
+   "m2.ask": "Store of the ON channel",
+   "m3.title": "The net ON response",
+   "m3.body": "The gated signals are 0.600 and 0.333; the channels compete and the difference is the output. Compute ON.",
+   "m3.ask": "Net ON response",
+   "m4.title": "Switch the input off",
+   "m4.body": "J stops. Both channels now get I, but the OFF store is fuller, so OFF briefly wins: I times the difference of the stores.",
+   "m4.ask": "The OFF rebound",
+   "m5.title": "A transient rebound",
+   "m5.body": "The rebound is half the ON response here and fades as the stores even out: 0.030 one time unit later. Relief is a rebound.",
+   "k1.title": "Drives inside, cues outside",
+   "k1.body": "Hunger is a drive of 0.4 with food in sight, cue 0.5; the mating drive is 0.7 with no partner, cue 0.",
+   "k2.title": "What is released?",
+   "k2.body": "If the strongest drive won first, nothing would happen: no partner. Let drive and cue add before they compete. What is released?",
+   "k3.title": "A heterarchy eats",
+   "k3.body": "Eating scores 0.4 + 0.5 = 0.9 against 0.7 for mating, so the animal eats; when it is sated, the drive falls.",
+   "k4.title": "Which arousal answers best?",
+   "k4.body": "Each channel has a threshold before its gate. The same input J arrives at three arousal levels. Where is the response largest?",
+   "k5.title": "Too little arousal",
+   "k5.body": "At the threshold the response is 0.333 and at high arousal 0.167. Compute it at low arousal: a raised threshold, a weaker reply.",
+   "k5.ask": "Response at low arousal"
+  },
+  "ru": {
+   "title": "Первые контуры чувства",
+   "q1.label": "Что заслуживает чувства",
+   "q1.hook": "Какой знак выучивается?",
+   "q1.hookBody": "Колокол перед едой выучивается, обои — нет. Знак рядом с точным предсказателем блокируется, пока удивление его не освободит.",
+   "q2.label": "Две цистерны",
+   "q2.hook": "Откуда берётся облегчение?",
+   "q2.hookBody": "Два противоположных канала делят ровное возбуждение. Медиаторы устают, и когда вход прекращается, отдохнувший канал даёт отдачу.",
+   "q3.label": "Влечения и золотая середина",
+   "q3.hook": "Мало или слишком много?",
+   "q3.hookBody": "Знак действует лишь вместе с влечением, а возбуждение помогает только до поры: тот же диполь при разном возбуждении.",
+   "n1.title": "Колокол, а не обои",
+   "n1.body": "Фигура спрашивает, почему любим колокол, а не обои. Фон: чувство заслуживает только знак, предсказывающий еду.",
+   "n2.title": "Учиться на удивлении",
+   "n2.body": "Каждый присутствующий знак сдвигается на темп × (еда − прогноз). После первой еды и пустого визита: колокол 0.400, обои 0.240.",
+   "n3.title": "После всех 16 обедов",
+   "n3.body": "Обои есть и в пустой комнате, поэтому они всё время ошибаются. Какого веса достигает колокол после всех обедов?",
+   "n3.ask": "Вес колокола",
+   "n4.title": "Сначала точный предсказатель",
+   "n4.body": "В первой фазе зуммер предвещает удар, пока его вес не станет 0.999. Во второй рядом добавляют свет.",
+   "n5.title": "Когда свет значит облегчение?",
+   "n5.body": "Во второй фазе удар тот же, сильнее или слабее. После какого свет начнёт предсказывать облегчение, вес ниже нуля?",
+   "n6.title": "Освобождён удивлением",
+   "n6.body": "При том же ударе свет ничему не учится: он заблокирован. Удар сильнее удивляет. Какой вес тогда получает свет?",
+   "n6.ask": "Вес света после сильного удара",
+   "m1.title": "Чувство от окончания",
+   "m1.body": "Облегчение приходит, когда удар прекращается. Фон указывает на два противоположных канала с устающими медиаторами.",
+   "m2.title": "Занятый запас пустеет",
+   "m2.body": "Канал ВКЛ получает I + J, канал ВЫКЛ только I. Каждый запас приходит к y = AB/(A + S). Посчитайте запас канала ВКЛ.",
+   "m2.ask": "Запас канала ВКЛ",
+   "m3.title": "Итоговый отклик ВКЛ",
+   "m3.body": "Пропущенные сигналы 0.600 и 0.333; каналы соревнуются, выход — разность. Посчитайте ВКЛ.",
+   "m3.ask": "Итоговый отклик ВКЛ",
+   "m4.title": "Выключите вход",
+   "m4.body": "J прекращается. Оба канала получают I, но запас ВЫКЛ полнее, и ВЫКЛ ненадолго побеждает: I, умноженное на разность запасов.",
+   "m4.ask": "Отдача ВЫКЛ",
+   "m5.title": "Кратковременная отдача",
+   "m5.body": "Здесь отдача равна половине отклика ВКЛ и гаснет, пока запасы выравниваются: 0.030 через единицу времени. Облегчение — это отдача.",
+   "k1.title": "Влечения внутри, знаки снаружи",
+   "k1.body": "Голод — влечение 0.4, еда видна, знак 0.5; влечение к паре 0.7, партнёра нет, знак 0.",
+   "k2.title": "Что будет разрешено?",
+   "k2.body": "Если бы сначала побеждало сильнейшее влечение, ничего бы не случилось: пары нет. Пусть влечение и знак сложатся до соревнования. Что разрешено?",
+   "k3.title": "Гетерархия ест",
+   "k3.body": "Еда набирает 0.4 + 0.5 = 0.9 против 0.7 у пары, и животное ест; когда оно сыто, влечение падает.",
+   "k4.title": "При каком возбуждении лучше?",
+   "k4.body": "У каждого канала порог перед воротами. Тот же вход J приходит при трёх уровнях возбуждения. Где отклик наибольший?",
+   "k5.title": "Слишком мало возбуждения",
+   "k5.body": "На пороге отклик 0.333, при высоком возбуждении 0.167. Посчитайте его при низком: порог выше, ответ слабее.",
+   "k5.ask": "Отклик при низком возбуждении"
+  }
+ }
+}

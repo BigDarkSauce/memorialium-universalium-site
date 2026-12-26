@@ -1,0 +1,1077 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u3",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Lateral inhibition; Wikipedia: Mach bands; Wikipedia: Shunting inhibition; Wikipedia: Weber–Fechner law; Wikipedia: Color constancy; Wikipedia: Winner-take-all (computing); Wikipedia: Sigmoid function; Wikipedia: Working memory; Wikipedia: Serial-position effect; Wikipedia: Membrane potential",
+  "hash": "557c35016fbff09e",
+  "unit": "Conscious Mind, Resonant Brain lessons, u3: The shunting network. Film: c03. Pages: 1 Lateral inhibition (revision 1383342128), 2 Mach bands (revision 1318727679), 3 Shunting inhibition (revision 1342693702), 4 Weber–Fechner law (revision 1383347697), 5 Color constancy (revision 1387391722), 6 Winner-take-all (computing) (revision 1360746903), 7 Sigmoid function (revision 1393287025), 8 Working memory (revision 1391260838), 9 Serial-position effect (revision 1373724506), 10 Membrane potential (revision 1385731775)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Lateral_inhibition&oldid=1383342128",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u3.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Lateral inhibition\" (revision 1383342128), \"Mach bands\" (revision 1318727679), \"Shunting inhibition\" (revision 1342693702), \"Weber–Fechner law\" (revision 1383347697), \"Color constancy\" (revision 1387391722), \"Winner-take-all (computing)\" (revision 1360746903), \"Sigmoid function\" (revision 1393287025), \"Working memory\" (revision 1391260838), \"Serial-position effect\" (revision 1373724506), \"Membrane potential\" (revision 1385731775), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Lateral inhibition» (правка 1383342128), «Mach bands» (правка 1318727679), «Shunting inhibition» (правка 1342693702), «Weber–Fechner law» (правка 1383347697), «Color constancy» (правка 1387391722), «Winner-take-all (computing)» (правка 1360746903), «Sigmoid function» (правка 1393287025), «Working memory» (правка 1391260838), «Serial-position effect» (правка 1373724506), «Membrane potential» (правка 1385731775), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A cell can only fire so fast. How can it tell a dim pattern from a glaring one?",
+       "ru": "Клетка не может возбуждаться без предела. Как ей отличить тусклый узор от слепящего?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Alone it cannot: small inputs drown in noise, large ones fill every site it has.",
+       "ru": "В одиночку никак: слабые входы тонут в шуме, сильные занимают все её места."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then let each input excite its own cell and inhibit all the others.",
+       "ru": "Тогда пусть каждый вход возбуждает свою клетку и тормозит все остальные."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "And let the inhibition shunt, so the cells keep the ratios and never the glare.",
+       "ru": "И пусть торможение шунтирует: клетки сохранят доли, а не блеск."
+      }
+     }
+    ]
+   },
+   {
+    "id": "net",
+    "kind": "shunting",
+    "label": {
+     "en": "Three cells, one pattern",
+     "ru": "Три клетки, один узор"
+    },
+    "model": "network",
+    "I": [
+     1,
+     2,
+     1
+    ],
+    "A": 1,
+    "B": 1,
+    "k": 10
+   },
+   {
+    "id": "disk",
+    "kind": "shunting",
+    "label": {
+     "en": "A grey disk in a ring",
+     "ru": "Серый диск в кольце"
+    },
+    "model": "reflect",
+    "Rd": 0.5,
+    "Ra": [
+     0.4,
+     0.2
+    ]
+   },
+   {
+    "id": "seats",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: the shunting network",
+     "ru": "Выведите сами: шунтирующую сеть"
+    },
+    "calc": "shunt",
+    "args": {
+     "I": [
+      1,
+      2,
+      1
+     ],
+     "A": 1,
+     "B": 1
+    },
+    "steps": [
+     {
+      "id": "alone",
+      "eq": "dx_i/dt = −A x_i + (B − x_i) I_i",
+      "say": {
+       "en": "A cell alone: its free sites B − x are opened by its own input.",
+       "ru": "Клетка одна: её свободные места B − x открывает собственный вход."
+      }
+     },
+     {
+      "id": "share",
+      "eq": "θ_i = I_i / I,   I = Σ I_k",
+      "value": "I",
+      "say": {
+       "en": "A pattern is its ratios: each input over the total.",
+       "ru": "Узор — это его доли: каждый вход, делённый на сумму."
+      }
+     },
+     {
+      "id": "surround",
+      "eq": "dx_i/dt = −A x_i + (B − x_i) I_i − x_i Σ_{k≠i} I_k",
+      "say": {
+       "en": "Each other input shunts the cell: the off-surround.",
+       "ru": "Каждый чужой вход шунтирует клетку: тормозящее окружение."
+      }
+     },
+     {
+      "id": "gather",
+      "eq": "dx_i/dt = −(A + I) x_i + B I_i",
+      "say": {
+       "en": "Gather the terms in x_i: the total input joins the decay.",
+       "ru": "Соберём члены с x_i: сумма входов присоединяется к затуханию."
+      }
+     },
+     {
+      "id": "rest",
+      "eq": "x_i = B I_i / (A + I) = θ_i · B I / (A + I)",
+      "value": "x2",
+      "say": {
+       "en": "Set the rate to zero: each cell holds its share, scaled.",
+       "ru": "Приравняем скорость к нулю: каждая клетка держит свою долю, в масштабе."
+      }
+     },
+     {
+      "id": "bound",
+      "eq": "Σ x_i = B I / (A + I) < B",
+      "value": "total",
+      "say": {
+       "en": "Add them up: the total never reaches B, however bright.",
+       "ru": "Сложим: сумма никогда не достигнет B, как ни ярко."
+      }
+     }
+    ]
+   },
+   {
+    "id": "window",
+    "kind": "shunting",
+    "label": {
+     "en": "The curve slides with the surround",
+     "ru": "Кривая сдвигается с окружением"
+    },
+    "model": "weber",
+    "A": 1,
+    "J1": 1,
+    "J2": 9
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "When the inputs go, what does the network keep?",
+       "ru": "Когда входы исчезают, что сеть удерживает?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "That depends on how each cell signals to itself and to the rest: a straight line, a curve that bends down, or one that bends up.",
+       "ru": "Это зависит от того, как клетка сигналит себе и другим: прямая, кривая, гнущаяся вниз, или вверх."
+      }
+     }
+    ]
+   },
+   {
+    "id": "store",
+    "kind": "signal-store",
+    "label": {
+     "en": "What the network stores",
+     "ru": "Что сеть сохраняет"
+    },
+    "x0": [
+     0.3,
+     0.25,
+     0.2,
+     0.05,
+     0.02
+    ],
+    "A": 0.1,
+    "B": 1,
+    "T": 400,
+    "signals": [
+     "linear",
+     "slower",
+     "faster",
+     "sigmoid"
+    ],
+    "K": 0.2
+   },
+   {
+    "id": "list",
+    "kind": "wm-gradient",
+    "label": {
+     "en": "A stored list and its recall",
+     "ru": "Список в памяти и его вызов"
+    },
+    "x": [
+     0.5,
+     0.35,
+     0.4,
+     0.2
+    ],
+    "threshold": 0.6,
+    "rate": 1
+   },
+   {
+    "id": "below",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: below rest",
+     "ru": "Выведите сами: ниже покоя"
+    },
+    "calc": "hyper",
+    "args": {
+     "I": [
+      3,
+      2,
+      1,
+      1,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "A": 1,
+     "B": 9,
+     "C": 1
+    },
+    "steps": [
+     {
+      "id": "floor",
+      "eq": "dx_i/dt = −A x_i + (B − x_i) I_i − (x_i + C) Σ_{k≠i} I_k",
+      "say": {
+       "en": "Let inhibition drive the cell below rest, down to −C.",
+       "ru": "Пусть торможение опускает клетку ниже покоя, до −C."
+      }
+     },
+     {
+      "id": "level",
+      "eq": "x_i = ((B + C) I / (A + I)) (θ_i − C/(B + C))",
+      "value": "level",
+      "say": {
+       "en": "At rest each cell compares its share with one level.",
+       "ru": "В покое каждая клетка сравнивает свою долю с одним уровнем."
+      }
+     },
+     {
+      "id": "top",
+      "eq": "x_i > 0  ⇔  θ_i > C/(B + C)",
+      "value": "x1",
+      "say": {
+       "en": "Only shares above the level stay active; the rest fall below zero.",
+       "ru": "Активны лишь доли выше уровня; остальные уходят ниже нуля."
+      }
+     },
+     {
+      "id": "quiet",
+      "eq": "θ_i = 1/n for all i  ⇒  x_i = 0  ⇔  B/C = n − 1",
+      "value": "silence",
+      "say": {
+       "en": "Choose B/C so that a uniform input, pure noise, is silenced.",
+       "ru": "Подберём B/C так, чтобы ровный вход, чистый шум, замолк."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.lateral",
+    "type": "claim",
+    "name": "lateral inhibition: an excited neuron reduces its neighbours",
+    "provenance": "SOURCE",
+    "quote": "In neurobiology, lateral inhibition is the capacity of an excited neuron to reduce the activity of its neighbors.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.contrast",
+    "type": "claim",
+    "name": "lateral inhibition increases contrast",
+    "provenance": "SOURCE",
+    "quote": "Lateral inhibition increases the contrast and sharpness in visual response.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.wta",
+    "type": "claim",
+    "name": "winner-take-all: neurons compete for activation",
+    "provenance": "SOURCE",
+    "quote": "Winner-take-all is a computational principle applied in computational models of neural networks by which neurons compete with each other for activation.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.shunt",
+    "type": "claim",
+    "name": "shunting: conductance increases reduce the response to excitation",
+    "provenance": "SOURCE",
+    "quote": "Shunting can occur even when GABA is depolarizing (relative to resting) because conductance increases reduce the voltage response to excitatory input.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.gain",
+    "type": "claim",
+    "name": "shunting acts on gain",
+    "provenance": "SOURCE",
+    "quote": "Shunting inhibition is often discussed in terms of changes in neuronal gain and the arithmetic of dendritic integration.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.netmodel",
+    "type": "claim",
+    "name": "our toy network: three inputs, A = B = 1, scaled ten times; every activity computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.constancy",
+    "type": "claim",
+    "name": "colour constancy under changing illumination",
+    "provenance": "SOURCE",
+    "quote": "Color constancy is a feature of the human color perception system which ensures that the perceived color of objects remains relatively constant under varying illumination conditions.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.apple",
+    "type": "claim",
+    "name": "a green apple looks green at midday and at sunset",
+    "provenance": "SOURCE",
+    "quote": "A green apple for instance looks green at midday, when the main illumination is white sunlight, and also at sunset, when the main illumination is red.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.derive",
+    "type": "claim",
+    "name": "the shunting network derived step by step (our derivation; numbers computed)",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.weber",
+    "type": "claim",
+    "name": "Weber: relative change is detected",
+    "provenance": "SOURCE",
+    "quote": "The senses detect the change; in Weber's law, specifically, it is relative change, not absolute change, which is detected.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.jnd",
+    "type": "claim",
+    "name": "the just noticeable difference is proportional to the stimulus",
+    "provenance": "SOURCE",
+    "quote": "Weber's law states that just noticeable difference is proportional to the magnitude of the initial stimulus.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.pick",
+    "type": "claim",
+    "name": "a winner-take-all network picks the largest input",
+    "provenance": "SOURCE",
+    "quote": "Thus the network uses nonlinear inhibition to pick out the largest of a set of inputs.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.sigmoid",
+    "type": "claim",
+    "name": "a sigmoid is S-shaped",
+    "provenance": "SOURCE",
+    "quote": "A sigmoid function is any mathematical function whose graph has a characteristic S-shaped or sigmoid curve.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.storetoy",
+    "type": "claim",
+    "name": "our toy recurrent network: five cells, A = 0.1, B = 1; each stored pattern integrated",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.wm",
+    "type": "claim",
+    "name": "working memory holds information temporarily",
+    "provenance": "SOURCE",
+    "quote": "Working memory is a cognitive system with a limited capacity that can hold information temporarily.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.primacy",
+    "type": "claim",
+    "name": "the primacy effect",
+    "provenance": "SOURCE",
+    "quote": "Among earlier list items, the first few items are recalled more frequently than the middle items (the primacy effect).",
+    "anchor": {
+     "page": 9
+    }
+   },
+   {
+    "id": "c.wave",
+    "type": "claim",
+    "name": "our toy gradient: a rehearsal wave performs the largest item first; times computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.reversal",
+    "type": "claim",
+    "name": "the reversal potential balances the forces on an ion",
+    "provenance": "SOURCE",
+    "quote": "The reversal potential (or equilibrium potential) of an ion is the value of transmembrane voltage at which diffusive and electrical forces counterbalance, so that there is no net ion flow across the membrane.",
+    "anchor": {
+     "page": 10
+    }
+   },
+   {
+    "id": "c.hyper",
+    "type": "claim",
+    "name": "the adaptation level and noise suppression, derived step by step (our derivation)",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n6"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k6"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.lateral",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "condition",
+    "claim": "c.netmodel",
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "net",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "net",
+     "ask": {
+      "what": "unc",
+      "i": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "name",
+    "type": "concept",
+    "claim": "c.contrast",
+    "also": [
+     "c.netmodel"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "net",
+     "step": 2
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.shunt",
+    "also": [
+     "c.gain",
+     "c.netmodel"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "net",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "net",
+     "ask": {
+      "what": "x",
+      "i": 2,
+      "scaled": true
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.constancy",
+    "also": [
+     "c.apple"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "disk",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "disk",
+     "ask": {
+      "what": "disk",
+      "i": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.lateral",
+    "also": [
+     "c.contrast",
+     "c.constancy"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "net",
+     "step": 4
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "formula",
+    "type": "mechanism",
+    "claim": "c.derive",
+    "needs": [],
+    "shows": {
+     "plate": "seats",
+     "step": 2
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.derive",
+    "also": [
+     "c.shunt"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "seats",
+     "step": 6
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "seats",
+     "ask": {
+      "what": "steps"
+     },
+     "items": [
+      "alone",
+      "share",
+      "surround",
+      "gather",
+      "rest",
+      "bound"
+     ],
+     "values": {
+      "alone": "alone",
+      "share": "share",
+      "surround": "surround",
+      "gather": "gather",
+      "rest": "rest",
+      "bound": "bound"
+     },
+     "labels": {
+      "alone": {
+       "en": "one cell and its free sites",
+       "ru": "одна клетка и её места"
+      },
+      "share": {
+       "en": "the pattern as shares",
+       "ru": "узор как доли"
+      },
+      "surround": {
+       "en": "add the off-surround",
+       "ru": "добавить окружение"
+      },
+      "gather": {
+       "en": "gather the terms",
+       "ru": "собрать члены"
+      },
+      "rest": {
+       "en": "set the rate to zero",
+       "ru": "скорость равна нулю"
+      },
+      "bound": {
+       "en": "the total stays below the ceiling",
+       "ru": "сумма ниже потолка"
+      }
+     }
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.derive",
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "seats",
+     "step": 6
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "seats",
+     "ask": {
+      "what": "value",
+      "key": "total"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "transform",
+    "type": "mechanism",
+    "claim": "c.weber",
+    "also": [
+     "c.jnd"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "window",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "window",
+     "ask": {
+      "what": "shift"
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.jnd",
+    "also": [
+     "c.weber"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "window",
+     "step": 2
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.wta",
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.pick",
+    "also": [
+     "c.storetoy"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "store",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "store",
+     "ask": {
+      "what": "single"
+     },
+     "options": [
+      "lin",
+      "slow",
+      "fast"
+     ],
+     "choices": [
+      "lin",
+      "slow",
+      "fast"
+     ],
+     "values": {
+      "lin": "linear",
+      "slow": "slower",
+      "fast": "faster"
+     },
+     "labels": {
+      "lin": {
+       "en": "linear signal",
+       "ru": "линейный сигнал"
+      },
+      "slow": {
+       "en": "slower than linear",
+       "ru": "медленнее линейного"
+      },
+      "fast": {
+       "en": "faster than linear",
+       "ru": "быстрее линейного"
+      }
+     }
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "vary",
+    "type": "outcome",
+    "claim": "c.storetoy",
+    "also": [
+     "c.pick"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "store",
+     "step": 3
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.sigmoid",
+    "also": [
+     "c.storetoy"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "store",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "store",
+     "ask": {
+      "what": "survivors",
+      "k": 4
+     }
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.primacy",
+    "also": [
+     "c.wm",
+     "c.wave"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "list",
+     "step": 1
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "list",
+     "ask": {
+      "what": "recall"
+     },
+     "items": [
+      "i1",
+      "i3",
+      "i2",
+      "i4"
+     ],
+     "values": {
+      "i1": 1,
+      "i3": 3,
+      "i2": 2,
+      "i4": 4
+     },
+     "labels": {
+      "i1": {
+       "en": "item 1",
+       "ru": "пункт 1"
+      },
+      "i3": {
+       "en": "item 3",
+       "ru": "пункт 3"
+      },
+      "i2": {
+       "en": "item 2",
+       "ru": "пункт 2"
+      },
+      "i4": {
+       "en": "item 4",
+       "ru": "пункт 4"
+      }
+     }
+    }
+   },
+   {
+    "id": "k6",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.hyper",
+    "also": [
+     "c.reversal"
+    ],
+    "needs": [
+     "k5"
+    ],
+    "shows": {
+     "plate": "below",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "below",
+     "ask": {
+      "what": "value",
+      "key": "level"
+     },
+     "digits": 2
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "The shunting network",
+   "q1.label": "Too dim or too bright",
+   "q1.hook": "How do cells see ratios?",
+   "q1.hookBody": "A cell has finitely many sites. Inhibition from every other input lets a network keep a pattern’s ratios at any brightness.",
+   "q2.label": "Deriving the network",
+   "q2.hook": "Where is the law from?",
+   "q2.hookBody": "Start from one saturating cell, add an off-surround, set the rate to zero: ratios, normalisation and the Weber law fall out.",
+   "q3.label": "What a network keeps",
+   "q3.hook": "Which signal stores what?",
+   "q3.hookBody": "With feedback and no input, the signal function decides: keep the pattern, flatten it, or crown one winner. A stored list is read out largest first.",
+   "n1.title": "Noise or saturation?",
+   "n1.body": "A cell alone loses small inputs in noise and is filled by large ones. Ground proposes inhibition that shunts.",
+   "n2.title": "Cells alone saturate",
+   "n2.body": "Make the pattern ten times brighter. A cell without neighbours settles at B·kI/(A + kI). Find the middle cell.",
+   "n2.ask": "Middle uncoupled cell at ten times the input",
+   "n3.title": "A pattern is its shares",
+   "n3.body": "All three nearly touch B: the pattern is lost. What must survive are the shares 0.250, 0.500 and 0.250.",
+   "n4.title": "Shunting keeps the shares",
+   "n4.body": "Now every input inhibits the other cells. At ten times the input, what does the middle cell hold?",
+   "n4.ask": "Middle shunting cell at ten times the input",
+   "n5.title": "Constancy and contrast",
+   "n5.body": "A disk of reflectance 0.5 in a ring of equal area. Light scales both alike, so only the share counts. Darken the ring and compute.",
+   "n5.ask": "Disk’s share inside the darker ring",
+   "n6.title": "Ratios at any brightness",
+   "n6.body": "The shares stay put while the total creeps toward B and never reaches it: this is the noise-saturation dilemma solved.",
+   "m1.title": "From one cell to shares",
+   "m1.body": "Each input opens free sites in its own cell. A pattern is the list of ratios of the inputs to their total.",
+   "m2.title": "Put the derivation together",
+   "m2.body": "Six lines of the derivation lie out of place. Order them so that each line follows from the one before.",
+   "m3.title": "The bounded total",
+   "m3.body": "With inputs 1, 2 and 1 and A = B = 1, the total is B·I/(A + I). Compute it.",
+   "m3.ask": "Total activity of the network",
+   "m4.title": "The curve slides",
+   "m4.body": "Plot a cell against the log of its input. Raising the surround from 1 to 9 slides the curve without changing its shape. By how much?",
+   "m4.ask": "Shift of the curve along the log axis",
+   "m5.title": "A Weber law",
+   "m5.body": "A fivefold brighter surround needs a fivefold brighter centre for the same response: relative change, not absolute change, is what the cell reports.",
+   "k1.title": "When the inputs stop",
+   "k1.body": "With feedback, the network keeps going after its inputs end. Ground says the shape of the signal decides what remains.",
+   "k2.title": "Which signal crowns one?",
+   "k2.body": "Five cells hold a pattern when the inputs stop. Which signal leaves exactly one cell active?",
+   "k3.title": "Keep, flatten or choose",
+   "k3.body": "A linear signal keeps every ratio, a slower one flattens the pattern, a faster one leaves only the largest cell.",
+   "k4.title": "The sigmoid’s threshold",
+   "k4.body": "A sigmoid bends up at small activities and down at large ones. It quenches cells below a threshold. How many stay active?",
+   "k4.ask": "Cells active under the sigmoid",
+   "k5.title": "Read the list out",
+   "k5.body": "A rising wave reaches the most active item first, which then inhibits itself. Order the items as they will be performed.",
+   "k6.title": "Work it: below rest",
+   "k6.body": "Ten cells, B = 9, C = 1: inhibition can push a cell below rest. Compute the level every share is compared with.",
+   "k6.ask": "The adaptation level C/(B + C)"
+  },
+  "ru": {
+   "title": "Шунтирующая сеть",
+   "q1.label": "Слишком тускло или слишком ярко",
+   "q1.hook": "Как клетки видят доли?",
+   "q1.hookBody": "У клетки конечное число мест. Торможение от всех чужих входов позволяет сети хранить доли узора при любой яркости.",
+   "q2.label": "Вывод сети",
+   "q2.hook": "Откуда берётся закон?",
+   "q2.hookBody": "Начните с одной насыщаемой клетки, добавьте окружение, приравняйте скорость нулю: доли, нормировка и закон Вебера получатся сами.",
+   "q3.label": "Что сеть удерживает",
+   "q3.hook": "Какой сигнал что хранит?",
+   "q3.hookBody": "С обратной связью и без входа решает сигнал: сохранить узор, сгладить или выбрать одного победителя. Список читается с самого большого.",
+   "n1.title": "Шум или насыщение?",
+   "n1.body": "Одинокая клетка теряет слабые входы в шуме и переполняется сильными. Фон предлагает торможение, которое шунтирует.",
+   "n2.title": "Одинокие клетки насыщаются",
+   "n2.body": "Сделайте узор вдесятеро ярче. Клетка без соседей приходит к B·kI/(A + kI). Найдите среднюю клетку.",
+   "n2.ask": "Средняя одинокая клетка при вдесятеро большем входе",
+   "n3.title": "Узор — это доли",
+   "n3.body": "Все три почти касаются B: узор потерян. Сохраниться должны доли 0.250, 0.500 и 0.250.",
+   "n4.title": "Шунтирование хранит доли",
+   "n4.body": "Теперь каждый вход тормозит чужие клетки. Что держит средняя клетка при вдесятеро большем входе?",
+   "n4.ask": "Средняя шунтирующая клетка при вдесятеро большем входе",
+   "n5.title": "Постоянство и контраст",
+   "n5.body": "Диск с отражением 0.5 в кольце равной площади. Свет меняет оба одинаково, важна лишь доля. Затемните кольцо и посчитайте.",
+   "n5.ask": "Доля диска в тёмном кольце",
+   "n6.title": "Доли при любой яркости",
+   "n6.body": "Доли стоят на месте, а сумма ползёт к B и не достигает её: так решается дилемма шума и насыщения.",
+   "m1.title": "От одной клетки к долям",
+   "m1.body": "Каждый вход открывает свободные места в своей клетке. Узор — это доли входов от их суммы.",
+   "m2.title": "Соберите вывод",
+   "m2.body": "Шесть строк вывода перепутаны. Расставьте их так, чтобы каждая следовала из предыдущей.",
+   "m3.title": "Ограниченная сумма",
+   "m3.body": "При входах 1, 2 и 1 и A = B = 1 сумма равна B·I/(A + I). Посчитайте её.",
+   "m3.ask": "Суммарная активность сети",
+   "m4.title": "Кривая сдвигается",
+   "m4.body": "Постройте отклик клетки от логарифма входа. Окружение растёт с 1 до 9 — кривая сдвигается, не меняя формы. На сколько?",
+   "m4.ask": "Сдвиг кривой по оси логарифма",
+   "m5.title": "Закон Вебера",
+   "m5.body": "Окружение впятеро ярче требует впятеро более яркого центра для того же отклика: клетка сообщает об относительном изменении.",
+   "k1.title": "Когда входы стихают",
+   "k1.body": "С обратной связью сеть продолжает работать и без входов. Фон говорит: что останется, решает форма сигнала.",
+   "k2.title": "Какой сигнал выбирает одного?",
+   "k2.body": "Пять клеток держат узор, когда входы стихли. Какой сигнал оставит активной ровно одну клетку?",
+   "k3.title": "Сохранить, сгладить, выбрать",
+   "k3.body": "Линейный сигнал хранит все доли, медленный сглаживает узор, быстрый оставляет только самую большую клетку.",
+   "k4.title": "Порог сигмоиды",
+   "k4.body": "Сигмоида гнётся вверх при малых активностях и вниз при больших. Она гасит клетки ниже порога. Сколько остаются активными?",
+   "k4.ask": "Активных клеток при сигмоиде",
+   "k5.title": "Прочтите список",
+   "k5.body": "Растущая волна сначала достигает самого активного пункта, и он сам себя тормозит. Расставьте пункты в порядке исполнения.",
+   "k6.title": "Посчитайте: ниже покоя",
+   "k6.body": "Десять клеток, B = 9, C = 1: торможение опускает клетку ниже покоя. Посчитайте уровень, с которым сравнивается каждая доля.",
+   "k6.ask": "Уровень адаптации C/(B + C)"
+  }
+ }
+}
