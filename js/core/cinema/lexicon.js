@@ -60,6 +60,9 @@ export const FREE = Object.freeze([
   G('Waterworks, play and craft', 'water, cistern, tank, trough, dam, dike, aqueduct, canal, seesaw, carousel, yoke, bow, lid, table, cake, spice rack, meadow, orchard, footprints, stepping stones, rope bridge, theatre seats, mosaic, rubber sheet, railway, bonfire, campfire, measuring chain, surveyor\'s stake, trellis'),
   // Added for the GEB foundations programme (docs/rebuild/gebf-study/01-PALACE-PLAN.md section 6), each a thing you can touch.
   G('Workshop, office and play', 'type case, composing stick, printing forme, switchboard, switch, lamp, dial, socket, diving bell, key ring, ledger, logbook, wax tablet, comb, peg, name tag, rack, drawer, desk, turntable, film reel, light table, easel, camera, corridor, terrace, tower, stilts, courthouse, running track, tile, necklace, zipper, marble run, garden bed, jukebox, plate'),
+  // Added for the CMRB foundations programme (docs/rebuild/cmrbf-study/01-PALACE-PLAN.md section 6), each a thing you can touch.
+  // The plan's capacitor and spark gap are left out as too technical: the cistern carries the membrane and a flint strikes the spark.
+  G('Laboratory, field and house', 'basin, battery, blotting paper, buoy, chalk board, chute, collar, compass needle, cork, drain, firefly, float, footpath, fountain, fuse cord, gauge, harp, ledge, light switch, market stall, mousetrap, pail, pegboard, picket fence, plank, pointer, pole, post, protractor, rain gauge, reservoir, ridge, rod, sand ripples, scoop, screen, seed pod, sheet, shelf, slit, snowball, sombrero, sprinkler, stained glass window, stylus, sun, tipping bucket, tray, wagon wheel, zebra'),
 ]);
 
 const ALL = new Map();

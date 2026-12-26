@@ -47,6 +47,12 @@ registerBook({
   study: 'docs/rebuild/gebf-study', notes: 'js/cinema/books/gebf/notes', lessons: 'examples/corpus/gebf/compiled/lessons', status: 'building',
   load: () => import('./gebf.js'),
 });
+registerBook({
+  id: 'cmrbf', title: 'Foundations of Conscious Mind, Resonant Brain', subtitle: 'Change, dynamics, chance, neurons and senses from the ground up',
+  author: 'Our own course', prefix: 'rf',
+  study: 'docs/rebuild/cmrbf-study', notes: 'js/cinema/books/cmrbf/notes', lessons: 'examples/corpus/cmrbf/compiled/lessons', status: 'building',
+  load: () => import('./cmrbf.js'),
+});
 
 export const books = () => [...REG.values()];
 export const bookById = (id) => REG.get(id) ?? null;
