@@ -1,0 +1,723 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u7",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Simple cell; Wikipedia: Complex cell; Wikipedia: Hypercomplex cell; Wikipedia: Illusory contour; Wikipedia: Neon color spreading; Wikipedia: Winner-take-all (computing)",
+  "hash": "15a6491cf9618a62",
+  "unit": "Conscious Mind, Resonant Brain lessons, u7: How boundaries form and choose. Film: c07. Pages: 1 Simple cell (revision 1385325714), 2 Complex cell (revision 1326182261), 3 Hypercomplex cell (revision 1347443014), 4 Illusory contour (revision 1374718702), 5 Neon color spreading (revision 1324007933), 6 Winner-take-all (computing) (revision 1360746903)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Simple_cell&oldid=1385325714",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u7.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Simple cell\" (revision 1385325714), \"Complex cell\" (revision 1326182261), \"Hypercomplex cell\" (revision 1347443014), \"Illusory contour\" (revision 1374718702), \"Neon color spreading\" (revision 1324007933), \"Winner-take-all (computing)\" (revision 1360746903), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Simple cell» (правка 1385325714), «Complex cell» (правка 1326182261), «Hypercomplex cell» (правка 1347443014), «Illusory contour» (правка 1374718702), «Neon color spreading» (правка 1324007933), «Winner-take-all (computing)» (правка 1360746903), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A dark line on light paper, and a light line on dark paper. Does the brain draw the same edge for both?",
+       "ru": "Тёмная линия на светлой бумаге и светлая на тёмной. Рисует ли мозг для них один и тот же край?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "The first cells it uses care about the sign. Each is a one-way valve that lets only one kind of contrast through.",
+       "ru": "Первые клетки, которыми он пользуется, чувствуют знак. Каждая — клапан в одну сторону, пропускающий только один вид контраста."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And the boundary itself?",
+       "ru": "А сама граница?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "It pools both valves. The sign is lost, and only the edge and its orientation remain.",
+       "ru": "Она складывает оба клапана. Знак теряется, остаются только край и его ориентация."
+      }
+     }
+    ]
+   },
+   {
+    "id": "cells",
+    "kind": "bipole",
+    "label": {
+     "en": "One-way valves: the double filter",
+     "ru": "Клапаны в одну сторону: двойной фильтр"
+    },
+    "model": "cells",
+    "edges": [
+     0.5,
+     -0.3
+    ],
+    "Gamma": 0.1
+   },
+   {
+    "id": "cut",
+    "kind": "bipole",
+    "label": {
+     "en": "Timbers that cannot close an end",
+     "ru": "Брусья, не закрывающие конец"
+    },
+    "model": "endcut",
+    "n": 9,
+    "from": 0,
+    "to": 5
+   },
+   {
+    "id": "pole",
+    "kind": "bipole",
+    "label": {
+     "en": "A rope bridge: the bipole cell",
+     "ru": "Верёвочный мост: биполярная клетка"
+    },
+    "model": "pole",
+    "w": 1,
+    "v": 1,
+    "a": 0.1,
+    "theta": 0.3,
+    "cases": [
+     {
+      "name": {
+       "en": "one flank",
+       "ru": "один фланг"
+      },
+      "L": 1,
+      "R": 0
+     },
+     {
+      "name": {
+       "en": "two, shared pool",
+       "ru": "два, общий пул"
+      },
+      "L": 1,
+      "R": 1
+     },
+     {
+      "name": {
+       "en": "two, own pools",
+       "ru": "два, свои пулы"
+      },
+      "L": 1,
+      "R": 1,
+      "shared": false
+     }
+    ]
+   },
+   {
+    "id": "loop",
+    "kind": "bipole",
+    "label": {
+     "en": "A path worn across a meadow: the CC loop",
+     "ru": "Тропа через луг: кооперативно-конкурентный цикл"
+    },
+    "model": "cc",
+    "shares": [
+     0.4,
+     0.35,
+     0.25
+    ],
+    "cycles": 3
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.simple",
+    "type": "claim",
+    "name": "simple cells respond to oriented edges and bars",
+    "provenance": "SOURCE",
+    "quote": "A simple cell in the primary visual cortex is a cell that responds primarily to oriented edges and gratings (bars of particular orientations).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.complex",
+    "type": "claim",
+    "name": "complex cells pool many simple cells",
+    "provenance": "SOURCE",
+    "quote": "Complex cells receive inputs from a number of simple cells.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.cx2",
+    "type": "claim",
+    "name": "a complex cell responds to oriented edges with some spatial invariance",
+    "provenance": "SOURCE",
+    "quote": "Like a simple cell, a complex cell will respond primarily to oriented edges and gratings, however it has a degree of spatial invariance.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.cells",
+    "type": "claim",
+    "name": "our front end: two edges, half-wave rectified simple cells and a complex cell; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.end",
+    "type": "claim",
+    "name": "hypercomplex cells are end-stopped",
+    "provenance": "SOURCE",
+    "quote": "Initially discovered by David Hubel and Torsten Wiesel in 1965, hypercomplex cells are defined by the property of end-stopping, which is a decrease in firing strength with increasingly larger stimuli.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.ends",
+    "type": "claim",
+    "name": "end-stopped cells find the ends of a stimulus",
+    "provenance": "SOURCE",
+    "quote": "Ultimately, hypercomplex cells can provide a means for the brain to visually perceive corners and curves in the environment by identifying the ends of a given stimulus .",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.cut",
+    "type": "claim",
+    "name": "our line: two short-range competitive stages along its axis; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.illusory",
+    "type": "claim",
+    "name": "an illusory contour is an edge seen with no change of light across it",
+    "provenance": "SOURCE",
+    "quote": "An illusory contour or subjective contour is a visual illusion that evokes the perception of an edge without a luminance or color change across that edge.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.abut",
+    "type": "claim",
+    "name": "illusory contours form between misaligned gratings",
+    "provenance": "SOURCE",
+    "quote": "In abutting line gratings, illusory contours are created at the boundary between two misaligned gratings.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.pole",
+    "type": "claim",
+    "name": "our bipole: excitation from both flanks against one saturating pool of inhibition; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.wta",
+    "type": "claim",
+    "name": "winner-take-all: neurons compete for activation",
+    "provenance": "SOURCE",
+    "quote": "Winner-take-all is a computational principle applied in computational models of neural networks by which neurons compete with each other for activation.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.soft",
+    "type": "claim",
+    "name": "a soft winner-take-all applies a power function",
+    "provenance": "SOURCE",
+    "quote": "In the classical form, only the neuron with the highest activation stays active while all other neurons shut down; however, other variations allow more than one neuron to be active, for example the soft winner take-all, by which a power function is applied to the neurons.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.loop",
+    "type": "claim",
+    "name": "our CC loop: shares squared and renormalized each cycle; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n5"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k6"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.simple",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.cells",
+    "also": [
+     "c.simple"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "cells",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.cells",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "cells",
+     "step": 1
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.complex",
+    "also": [
+     "c.cells"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "cells",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cells",
+     "ask": {
+      "what": "complex",
+      "i": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.cx2",
+    "also": [
+     "c.complex",
+     "c.cells"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "cells",
+     "step": 2
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.ends",
+    "also": [
+     "c.cut"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "cut",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.end",
+    "also": [
+     "c.cut"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "cut",
+     "step": 1
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.cut",
+    "also": [
+     "c.ends"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "cut",
+     "step": 2
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.cut",
+    "also": [
+     "c.end"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "cut",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cut",
+     "ask": {
+      "what": "yh",
+      "i": 7
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.end",
+    "also": [
+     "c.cut"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "cut",
+     "step": 3
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.illusory",
+    "also": [
+     "c.pole"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "pole",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.pole",
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "pole",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "pole",
+     "ask": {
+      "what": "u",
+      "i": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.pole",
+    "also": [
+     "c.illusory"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "pole",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "pole",
+     "ask": {
+      "what": "fires"
+     },
+     "options": [
+      "one",
+      "shared",
+      "own"
+     ],
+     "choices": [
+      "one",
+      "shared",
+      "own"
+     ],
+     "values": {
+      "one": 1,
+      "shared": 2,
+      "own": 3
+     },
+     "labels": {
+      "one": {
+       "en": "one flank",
+       "ru": "один фланг"
+      },
+      "shared": {
+       "en": "two flanks, shared pool",
+       "ru": "два фланга, общий пул"
+      },
+      "own": {
+       "en": "two flanks, own pools",
+       "ru": "два фланга, свои пулы"
+      }
+     }
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "run",
+    "type": "outcome",
+    "claim": "c.abut",
+    "also": [
+     "c.pole"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "pole",
+     "step": 2
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.loop",
+    "also": [
+     "c.wta"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "loop",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "loop",
+     "ask": {
+      "what": "share",
+      "cycle": 2,
+      "i": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k6",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.soft",
+    "also": [
+     "c.wta",
+     "c.loop"
+    ],
+    "needs": [
+     "k5"
+    ],
+    "shows": {
+     "plate": "loop",
+     "step": 3
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "How boundaries form and choose",
+   "q1.label": "The double filter",
+   "q1.hook": "Where does the sign go?",
+   "q1.hookBody": "Simple cells are one-way valves for one contrast sign; a complex cell pools a pair and keeps only edge and orientation.",
+   "q2.label": "End gaps and end cuts",
+   "q2.hook": "How is an end closed?",
+   "q2.hookBody": "Oriented cells are sure of orientation but vague about position, so a line end leaks. Two competitive stages cap it with an end cut.",
+   "q3.label": "Bipoles choose a grouping",
+   "q3.hook": "Which grouping wins?",
+   "q3.hookBody": "A bipole cell fires only with support from both sides; a cooperative-competitive loop then sharpens many fuzzy groupings into one.",
+   "n1.title": "One edge, two signs",
+   "n1.body": "Figure asks whether a dark line and a light line make the same edge. Ground: the first cells are one-way valves; the boundary pools them.",
+   "n2.title": "Net input at two edges",
+   "n2.body": "An odd simple cell gets 0.500 at a dark-on-light edge, and a fainter contrast of the opposite sign at a reversed edge.",
+   "n3.title": "Half-wave rectification",
+   "n3.body": "ON = max(s − Γ, 0), OFF = max(−s − Γ, 0), Γ = 0.1: the dark edge drives ON to 0.400. Each valve passes one sign.",
+   "n4.title": "Pool the pair",
+   "n4.body": "A complex cell adds its ON and OFF valves: c = max(|s| − Γ, 0). What does it give at the reversed edge?",
+   "n4.ask": "Complex cell at the reversed edge",
+   "n5.title": "Sign lost, edge kept",
+   "n5.body": "Both edges now drive the same kind of cell: the boundary knows where an edge is and how it is oriented, not which side is lighter.",
+   "m1.title": "A line that ends",
+   "m1.body": "A vertical line fills cells 0 to 5 and stops; cells 6 to 8 are bare paper. Where does its boundary stop?",
+   "m2.title": "First competition",
+   "m2.body": "Like cells along the line inhibit each other: mid-line falls to 1.667, while cells just past the end drop to 0.200.",
+   "m3.title": "A gap at the end",
+   "m3.body": "Vertical survivors stop at the line end: past it they are 0.000, and nothing closes the end. Colour could leak out through the gap.",
+   "m4.title": "Make the end cut",
+   "m4.body": "Second stage: where the vertical cell was pushed below T, the horizontal one wins, y_h = max(T − w_v, 0). What end cut does cell 7 get?",
+   "m4.ask": "End cut at cell 7",
+   "m5.title": "A cap at the end",
+   "m5.body": "The end cut is strongest just past the end, 0.800 at cell 6, and falls to 0.267 at cell 8: a sharp cap that seals the line.",
+   "k1.title": "A cell with two flanks",
+   "k1.body": "A bipole cell sums excitation w(L + R) from two flanks: one flank alone, two flanks sharing one pool of inhibition, two with their own pools.",
+   "k2.title": "One flank alone",
+   "k2.body": "The shared pool saturates, v S/(a + S): one flank brings excitation 1.000 and inhibition 0.909. Compute its net input u.",
+   "k2.ask": "Net input with one flank",
+   "k3.title": "Which bipole fires?",
+   "k3.body": "A bipole fires when u exceeds θ = 0.3. Which of the three cells fires?",
+   "k4.title": "Only between two",
+   "k4.body": "Two flanks on one pool reach 1.048; with their own pools only 0.182. A boundary forms between inducers, never out past one.",
+   "k5.title": "The loop squares",
+   "k5.body": "Three fuzzy groupings start at 0.400, 0.350 and 0.250. Each cycle squares and renormalizes. What share does the first hold after two cycles?",
+   "k5.ask": "Share of grouping 1 after two cycles",
+   "k6.title": "One sharp grouping",
+   "k6.body": "After three cycles 0.732 against 0.251 and 0.017: feedback through a power function chooses one grouping from many fuzzy ones."
+  },
+  "ru": {
+   "title": "Как границы рождаются и выбирают",
+   "q1.label": "Двойной фильтр",
+   "q1.hook": "Куда девается знак?",
+   "q1.hookBody": "Простые клетки — клапаны для одного знака контраста; сложная клетка складывает пару и оставляет лишь край и ориентацию.",
+   "q2.label": "Концевые разрывы и срезы",
+   "q2.hook": "Как закрыть конец линии?",
+   "q2.hookBody": "Ориентированные клетки уверены в ориентации, но не в положении, и конец линии протекает. Две ступени конкуренции закрывают его срезом.",
+   "q3.label": "Биполи выбирают группировку",
+   "q3.hook": "Какая группировка побеждает?",
+   "q3.hookBody": "Биполярная клетка срабатывает лишь при поддержке с обеих сторон; затем цикл кооперации и конкуренции сужает много размытых группировок до одной.",
+   "n1.title": "Один край, два знака",
+   "n1.body": "Фигура спрашивает, одинаков ли край у тёмной и светлой линии. Фон: первые клетки — клапаны в одну сторону; граница их складывает.",
+   "n2.title": "Вход у двух краёв",
+   "n2.body": "Нечётная простая клетка получает 0.500 у тёмного края на светлом и более слабый контраст обратного знака у обращённого края.",
+   "n3.title": "Однополупериодное выпрямление",
+   "n3.body": "ВКЛ = max(s − Γ, 0) и ВЫКЛ = max(−s − Γ, 0) при Γ = 0.1: тёмный край даёт ВКЛ 0.400; каждый клапан пропускает свой знак.",
+   "n4.title": "Сложите пару",
+   "n4.body": "Сложная клетка складывает свои клапаны ВКЛ и ВЫКЛ: c = max(|s| − Γ, 0). Что она даёт у обращённого края?",
+   "n4.ask": "Сложная клетка у обращённого края",
+   "n5.title": "Знак потерян, край сохранён",
+   "n5.body": "Оба края теперь возбуждают клетку одного вида: граница знает, где край и как он ориентирован, но не где светлее.",
+   "m1.title": "Линия, которая кончается",
+   "m1.body": "Вертикальная линия занимает клетки с 0 по 5 и обрывается; клетки с 6 по 8 — чистая бумага. Где кончается её граница?",
+   "m2.title": "Первая конкуренция",
+   "m2.body": "Одинаковые клетки вдоль линии тормозят друг друга: середина падает до 1.667, а клетки сразу за концом — до 0.200.",
+   "m3.title": "Разрыв на конце",
+   "m3.body": "Вертикальные выжившие обрываются на конце линии: за ним 0.000, и конец ничем не закрыт. Цвет мог бы вытечь через разрыв.",
+   "m4.title": "Сделайте срез",
+   "m4.body": "Вторая ступень: где вертикальная клетка ниже T, побеждает горизонтальная, y_h = max(T − w_v, 0). Какой срез получает клетка 7?",
+   "m4.ask": "Срез в клетке 7",
+   "m5.title": "Колпачок на конце",
+   "m5.body": "Срез сильнее всего сразу за концом, 0.800 в клетке 6, и падает до 0.267 в клетке 8: чёткий колпачок запечатывает линию.",
+   "k1.title": "Клетка с двумя флангами",
+   "k1.body": "Биполярная клетка суммирует возбуждение w(L + R) двух флангов: один фланг, два фланга с общим пулом торможения, два со своими пулами.",
+   "k2.title": "Один фланг",
+   "k2.body": "Общий пул насыщается, v S/(a + S): один фланг даёт возбуждение 1.000 и торможение 0.909. Посчитайте суммарный вход u.",
+   "k2.ask": "Суммарный вход с одним флангом",
+   "k3.title": "Какая клетка сработает?",
+   "k3.body": "Биполь срабатывает, когда u больше θ = 0.3. Какая из трёх клеток сработает?",
+   "k4.title": "Только между двумя",
+   "k4.body": "Два фланга на общем пуле дают 1.048; со своими пулами только 0.182. Граница рождается между индукторами, но не за одним из них.",
+   "k5.title": "Цикл возводит в квадрат",
+   "k5.body": "Три размытые группировки начинают с 0.400, 0.350 и 0.250. Каждый проход возводит в квадрат и нормирует. Какая доля у первой после двух проходов?",
+   "k5.ask": "Доля группы 1 после двух проходов",
+   "k6.title": "Одна чёткая группировка",
+   "k6.body": "После трёх проходов 0.732 против 0.251 и 0.017: обратная связь через степенную функцию выбирает одну группировку из многих размытых."
+  }
+ }
+}

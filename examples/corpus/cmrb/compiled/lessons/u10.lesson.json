@@ -1,0 +1,741 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u10",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Attention; Wikipedia: Change blindness; Wikipedia: Visual crowding; Wikipedia: Hemispatial neglect; Wikipedia: Saccade; Wikipedia: Two-streams hypothesis",
+  "hash": "5da05d4c754f2899",
+  "unit": "Conscious Mind, Resonant Brain lessons, u10: Conscious seeing and invariant recognition. Film: c10. Pages: 1 Attention (revision 1393127348), 2 Change blindness (revision 1388213332), 3 Visual crowding (revision 1375825038), 4 Hemispatial neglect (revision 1390559920), 5 Saccade (revision 1374500057), 6 Two-streams hypothesis (revision 1386974771)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Attention&oldid=1393127348",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u10.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Attention\" (revision 1393127348), \"Change blindness\" (revision 1388213332), \"Visual crowding\" (revision 1375825038), \"Hemispatial neglect\" (revision 1390559920), \"Saccade\" (revision 1374500057), \"Two-streams hypothesis\" (revision 1386974771), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Attention» (правка 1393127348), «Change blindness» (правка 1388213332), «Visual crowding» (правка 1375825038), «Hemispatial neglect» (правка 1390559920), «Saccade» (правка 1374500057), «Two-streams hypothesis» (правка 1386974771), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "When I look over a cup, my eyes jump four times. Why do I see one cup, not four pictures of one?",
+       "ru": "Когда я рассматриваю чашку, глаза прыгают четыре раза. Почему я вижу одну чашку, а не четыре её картинки?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Attention settles over the cup’s surface like a glowing cloth, and it stays put while the eyes move beneath it.",
+       "ru": "Внимание ложится на поверхность чашки, как светящаяся ткань, и остаётся на месте, пока под ней движутся глаза."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "What keeps the cloth on one surface?",
+       "ru": "Что держит ткань на одной поверхности?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Surfaces compete for it, and the winner keeps itself lit even after the light goes. When the cloth lifts, the views are cleared.",
+       "ru": "Поверхности соревнуются за неё, и победитель держит себя зажжённым даже после того, как свет погас. Когда ткань поднимают, виды стираются."
+      }
+     }
+    ]
+   },
+   {
+    "id": "race",
+    "kind": "shroud",
+    "label": {
+     "en": "Two surfaces race for one shroud",
+     "ru": "Две поверхности спорят за один покров"
+    },
+    "model": "shroud",
+    "signals": [
+     "square",
+     "sigmoid",
+     "linear"
+    ],
+    "inputs": [
+     1,
+     0.9
+    ],
+    "on": 20,
+    "off": 40,
+    "dt": 0.01
+   },
+   {
+    "id": "scan",
+    "kind": "shroud",
+    "label": {
+     "en": "Beads on one thread: views of one object",
+     "ru": "Бусины на одной нити: виды одного предмета"
+    },
+    "model": "artscan",
+    "objects": [
+     "cup",
+     "key"
+    ]
+   },
+   {
+    "id": "eye",
+    "kind": "shroud",
+    "label": {
+     "en": "Cortex per degree, and crowding",
+     "ru": "Кора на градус и скученность"
+    },
+    "model": "crowd",
+    "E": [
+     1,
+     5,
+     10,
+     20
+    ]
+   },
+   {
+    "id": "flicker",
+    "kind": "shroud",
+    "label": {
+     "en": "A flicker lights many regions",
+     "ru": "Мерцание зажигает много областей"
+    },
+    "model": "blindness",
+    "n": [
+     1,
+     2,
+     4,
+     10
+    ],
+    "resonance": 0.3
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.att",
+    "type": "claim",
+    "name": "attention allocates limited resources to a subset of information",
+    "provenance": "SOURCE",
+    "quote": "In cognitive psychology, attention is often described as the allocation of limited cognitive processing resources to a subset of information, thoughts, or tasks.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.shroud",
+    "type": "claim",
+    "name": "our shroud race: two lit surfaces compete through three feedback signals; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.neglect",
+    "type": "claim",
+    "name": "hemispatial neglect: a deficit of attention to one side after damage",
+    "provenance": "SOURCE",
+    "quote": "Hemispatial neglect is a neuropsychological condition in which, after damage to one hemisphere of the brain (e.g. after a stroke), a deficit in attention and awareness towards the side of space opposite brain damage (contralesional space) is observed.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.sacc",
+    "type": "claim",
+    "name": "saccades let the brain assemble parts of a scene into one representation",
+    "provenance": "SOURCE",
+    "quote": "Saccades allow the eyes to sense small parts of a scene with greater resolution and thereby allow the brain to assemble these parts into a coherent, continuous mental representation.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.ventral",
+    "type": "claim",
+    "name": "the ventral stream serves object identification and recognition",
+    "provenance": "SOURCE",
+    "quote": "The ventral stream (also known as the \"what pathway\") leads to the temporal lobe, which is involved with object and visual identification and recognition.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.scan",
+    "type": "claim",
+    "name": "our event model of view and invariant categories, with and without shrouds; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.crowd",
+    "type": "claim",
+    "name": "crowding: a target cannot be seen distinctly in clutter",
+    "provenance": "SOURCE",
+    "quote": "Visual crowding is the inability to view a target stimulus distinctly when presented in a clutter.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.ecc",
+    "type": "claim",
+    "name": "eccentricity and flanker distance influence crowding",
+    "provenance": "SOURCE",
+    "quote": "The eccentricity of the target and the distance between the target and flankers influence crowding.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.mag",
+    "type": "claim",
+    "name": "a common fit of cortical magnification, illustrative, and our merging width; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.cb",
+    "type": "claim",
+    "name": "change blindness: a change introduced and not noticed",
+    "provenance": "SOURCE",
+    "quote": "Change blindness is a perceptual phenomenon that occurs when a change in a visual stimulus is introduced and the observer does not notice it.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.flick",
+    "type": "claim",
+    "name": "observers miss changes while an image flickers",
+    "provenance": "SOURCE",
+    "quote": "For example, observers often fail to notice major differences introduced into an image while it flickers off and on again.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.limit",
+    "type": "claim",
+    "name": "change blindness reflects limits of attention",
+    "provenance": "SOURCE",
+    "quote": "People's poor ability to detect changes has been argued to reflect fundamental limitations of human attention.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.share",
+    "type": "claim",
+    "name": "our shares: each of the regions lit at once gets an equal normalized part; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n5"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m4"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.att",
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.shroud",
+    "also": [
+     "c.att"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "race",
+     "step": 1
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.shroud",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "race",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "race",
+     "ask": {
+      "what": "nochoice"
+     },
+     "options": [
+      "square",
+      "sigmoid",
+      "linear"
+     ],
+     "choices": [
+      "square",
+      "sigmoid",
+      "linear"
+     ],
+     "values": {
+      "square": "square",
+      "sigmoid": "sigmoid",
+      "linear": "linear"
+     },
+     "labels": {
+      "square": {
+       "en": "4 × x², faster than linear",
+       "ru": "4 × x², быстрее линейной"
+      },
+      "sigmoid": {
+       "en": "the sigmoid",
+       "ru": "сигмоида"
+      },
+      "linear": {
+       "en": "2 × x, linear",
+       "ru": "2 × x, линейная"
+      }
+     }
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.shroud",
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "race",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "race",
+     "ask": {
+      "what": "final",
+      "sig": "square",
+      "i": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.neglect",
+    "also": [
+     "c.shroud"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "race",
+     "step": 2
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.sacc",
+    "also": [
+     "c.scan"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "scan",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.scan",
+    "also": [
+     "c.sacc"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "scan",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "scan",
+     "ask": {
+      "what": "merged"
+     },
+     "options": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "choices": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "values": {
+      "a": "a",
+      "b": "b",
+      "c": "c",
+      "d": "d"
+     },
+     "labels": {
+      "a": {
+       "en": "two objects, shroud moves",
+       "ru": "два предмета, покров движется"
+      },
+      "b": {
+       "en": "two objects, shroud stays",
+       "ru": "два предмета, покров стоит"
+      },
+      "c": {
+       "en": "one object, intact",
+       "ru": "один предмет, без повреждения"
+      },
+      "d": {
+       "en": "one object, lesioned",
+       "ru": "один предмет, с повреждением"
+      }
+     }
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.scan",
+    "also": [
+     "c.ventral"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "scan",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "scan",
+     "ask": {
+      "what": "resets",
+      "run": "d"
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.ventral",
+    "also": [
+     "c.scan",
+     "c.sacc"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "scan",
+     "step": 1
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.ecc",
+    "also": [
+     "c.mag"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "eye",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.mag",
+    "also": [
+     "c.crowd"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "eye",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "eye",
+     "ask": {
+      "what": "spacing",
+      "i": 3
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.crowd",
+    "also": [
+     "c.mag"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "eye",
+     "step": 1
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.share",
+    "also": [
+     "c.cb"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "flicker",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "flicker",
+     "ask": {
+      "what": "first"
+     },
+     "options": [
+      "one",
+      "two",
+      "four",
+      "ten"
+     ],
+     "choices": [
+      "one",
+      "two",
+      "four",
+      "ten"
+     ],
+     "values": {
+      "one": 1,
+      "two": 2,
+      "four": 4,
+      "ten": 10
+     },
+     "labels": {
+      "one": {
+       "en": "one region",
+       "ru": "одна область"
+      },
+      "two": {
+       "en": "two regions",
+       "ru": "две области"
+      },
+      "four": {
+       "en": "four regions",
+       "ru": "четыре области"
+      },
+      "ten": {
+       "en": "ten regions",
+       "ru": "десять областей"
+      }
+     }
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.flick",
+    "also": [
+     "c.limit",
+     "c.share"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "flicker",
+     "step": 1
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Conscious seeing and invariant recognition",
+   "q1.label": "A shroud on one surface",
+   "q1.hook": "What holds attention there?",
+   "q1.hookBody": "Surfaces compete for attention in a recurrent network. Only feedback faster than linear lets one surface win and keep its shroud after the light goes.",
+   "q2.label": "Many views, one object",
+   "q2.hook": "Which views belong together?",
+   "q2.hookBody": "While a shroud holds, every view the eyes collect binds to one invariant category; when it collapses, a reset clears them.",
+   "q3.label": "Crowding and change blindness",
+   "q3.hook": "When does seeing fail?",
+   "q3.hookBody": "Far from the fovea a degree gets little cortex, so neighbours merge. A flicker that lights many regions leaves none enough for a shroud.",
+   "n1.title": "One cup, four glances",
+   "n1.body": "Figure sees one cup over four eye jumps. Ground: a shroud of attention stays on the surface; the winner keeps itself lit.",
+   "n2.title": "Lights off",
+   "n2.body": "Two surfaces lit at 1.000 and 0.900 compete under three feedback signals. When the inputs go off, the race goes on with no light.",
+   "n3.title": "Which signal cannot choose?",
+   "n3.body": "Long after the light has gone, one signal still stores both surfaces, choosing neither. Which one?",
+   "n4.title": "The winner stays lit",
+   "n4.body": "Under 4 × x² the weaker surface dies out. What level does the winning surface keep in the dark?",
+   "n4.ask": "Level kept by the winner under 4 × x²",
+   "n5.title": "Choice needs fast feedback",
+   "n5.body": "Under 2 × x both stay, 0.257 and 0.243: no shroud forms. A weakened side loses every such race: neglect of half the world.",
+   "m1.title": "Glances to beads",
+   "m1.body": "A cup and a key, two views each: once with the shroud moving to each object, once with it never moving. Then one object in four views.",
+   "m2.title": "Which run makes an error?",
+   "m2.body": "One run binds the cup’s views and the key’s views to a single category. Which?",
+   "m3.title": "No shroud, no binding",
+   "m3.body": "Without shrouds every change of view resets the invariant category. How many resets do four views of one object cause?",
+   "m3.ask": "Resets without shrouds",
+   "m4.title": "A shroud says when",
+   "m4.body": "Intact, four views make 1 category and 0 resets. The shroud tells the what stream when views belong together and when the object changed.",
+   "k1.title": "Less cortex far out",
+   "k1.body": "M(E) = M0/(1 + E/E2): a degree near the fovea gets 3.429 mm of cortex, at 10° only 0.558 mm.",
+   "k2.title": "Where flankers merge",
+   "k2.body": "Flankers merge within w = 3 mm of cortex: s_c = w(1 + E/E2)/M0. What spacing, in degrees, crowds a letter at 10°?",
+   "k2.ask": "Critical spacing at 10°",
+   "k3.title": "Clutter in the periphery",
+   "k3.body": "At 20° flankers must keep 10.375° away, at 1° only 0.875°. Inside that spacing a letter cannot be seen distinctly.",
+   "k4.title": "How many is too many?",
+   "k4.body": "Each region a flicker lights gets 1/(1 + n). A shroud needs 0.3. From how many regions on does none win one?",
+   "k5.title": "Blind to the change",
+   "k5.body": "Four regions get 0.200 each, under 0.3: no shroud, no conscious change. Attention’s limits make change blindness."
+  },
+  "ru": {
+   "title": "Сознательное зрение и инвариантное узнавание",
+   "q1.label": "Покров на одной поверхности",
+   "q1.hook": "Что удерживает внимание?",
+   "q1.hookBody": "Поверхности соревнуются за внимание в рекуррентной сети. Лишь обратная связь быстрее линейной даёт одной победить и сохранить покров без света.",
+   "q2.label": "Много видов, один предмет",
+   "q2.hook": "Какие виды вместе?",
+   "q2.hookBody": "Пока покров держится, каждый вид, собранный глазами, связывается с одной инвариантной категорией; когда он падает, сброс их стирает.",
+   "q3.label": "Скученность и слепота к изменениям",
+   "q3.hook": "Когда зрение подводит?",
+   "q3.hookBody": "Вдали от центра градусу достаётся мало коры, и соседи сливаются. Мерцание, зажигающее много областей, никому не оставляет на покров.",
+   "n1.title": "Одна чашка, четыре взгляда",
+   "n1.body": "Фигура видит одну чашку за четыре прыжка глаз. Фон: покров внимания остаётся на поверхности; победитель держит себя зажжённым.",
+   "n2.title": "Свет погас",
+   "n2.body": "Две поверхности со входами 1.000 и 0.900 соревнуются при трёх сигналах обратной связи. Когда входы гаснут, гонка идёт без света.",
+   "n3.title": "Какой сигнал не выбирает?",
+   "n3.body": "Спустя долгое время без света один сигнал всё ещё хранит обе поверхности, не выбрав ни одной. Какой?",
+   "n4.title": "Победитель горит",
+   "n4.body": "При 4 × x² слабая поверхность гаснет. Какой уровень сохраняет в темноте победившая поверхность?",
+   "n4.ask": "Уровень победителя при 4 × x²",
+   "n5.title": "Выбору нужна быстрая связь",
+   "n5.body": "При 2 × x остаются обе, 0.257 и 0.243: покров не возникает. Ослабленная сторона проигрывает каждую такую гонку: игнорирование половины мира.",
+   "m1.title": "Взгляды в бусины",
+   "m1.body": "Чашка и ключ, по два вида: раз покров переходит к каждому предмету, раз не движется. Затем один предмет в четырёх видах.",
+   "m2.title": "В каком прогоне ошибка?",
+   "m2.body": "В одном прогоне виды чашки и виды ключа связаны в одну категорию. В каком?",
+   "m3.title": "Без покрова нет связи",
+   "m3.body": "Без покровов каждая смена вида сбрасывает инвариантную категорию. Сколько сбросов дают четыре вида одного предмета?",
+   "m3.ask": "Сбросов без покровов",
+   "m4.title": "Покров говорит когда",
+   "m4.body": "Без повреждения четыре вида дают 1 категорию и 0 сбросов. Покров сообщает потоку «что», когда виды вместе и когда предмет сменился.",
+   "k1.title": "Меньше коры вдали",
+   "k1.body": "M(E) = M0/(1 + E/E2): градусу у центра достаётся 3.429 мм коры, а на 10° всего 0.558 мм.",
+   "k2.title": "Где соседи сливаются",
+   "k2.body": "Соседи сливаются в пределах w = 3 мм коры: s_c = w(1 + E/E2)/M0. Какой интервал в градусах теснит букву на 10°?",
+   "k2.ask": "Критический интервал на 10°",
+   "k3.title": "Теснота на периферии",
+   "k3.body": "На 20° соседи должны быть дальше 10.375°, на 1° всего 0.875°. Ближе этого букву не разглядеть отчётливо.",
+   "k4.title": "Сколько — это слишком?",
+   "k4.body": "Каждая область, зажжённая мерцанием, получает 1/(1 + n). Покрову нужно 0.3. Начиная со скольких областей ни одна его не получит?",
+   "k5.title": "Слепота к изменению",
+   "k5.body": "Четыре области получают по 0.200, меньше 0.3: нет покрова, нет осознанного изменения. Пределы внимания рождают слепоту к изменениям."
+  }
+ }
+}

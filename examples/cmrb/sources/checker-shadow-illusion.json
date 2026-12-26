@@ -1,0 +1,12 @@
+{
+ "format": "cmrb-source/1",
+ "title": "Checker shadow illusion",
+ "url": "https://en.wikipedia.org/w/index.php?title=Checker_shadow_illusion&oldid=1370949114",
+ "revid": 1370949114,
+ "revised": "2026-08-23T21:59:43Z",
+ "licence": "CC BY-SA 4.0",
+ "attribution": "From the Wikipedia article \"Checker shadow illusion\", CC BY-SA 4.0",
+ "chars": 1894,
+ "bytes": 1900,
+ "text": "The checker shadow illusion is an optical illusion published by Edward H. Adelson, professor of vision science at MIT, in 1995. It demonstrates the context-dependent nature of human color perception.\n\n\n== Description ==\n\nThe image depicts a checkerboard with light and dark squares, partly shadowed by another object. The optical illusion is that the area labeled A appears to be a darker color than the area labeled B. However, within the context of the two-dimensional image, they are of identical brightness, i.e., they would be printed with identical mixtures of ink, or displayed on a screen with pixels of identical color.\n\n\n== Related illusions ==\nWhile Adelson's checker shadow illusion is one of the best-known contrast illusions, there are similar effects which cause two regions of identical color to appear differently depending on context:\n\nThe Cornsweet illusion creates a boundary between two identically-shaded regions with a discontinuous gradient, resulting in the opposing sides appearing to be different.\nThe Chubb illusion evokes this effect by surrounding zones with others of different, distinct shades, with the relative brightness or darkness of the surrounded area appearing different.\nAn illusion closely related to the checker shadow illusion, which also relies on using implied visual shadows to seemingly darken a brighter region to the same color as a well-lit dark region, involves two squares placed at an angle, with the darker square being lit and the lighter square at an angle which receives poor light.\n\n\n== See also ==\nColor constancy\nPsychophysics\nThe dress\n\n\n== References ==\n\n\n== External links ==\nA high-resolution remake of the illusion\nReal-life simulation\nExplanation of the effect\nIllusion of colors – search for ‘simultaneous brightness contrast’\nAn interactive presentation of the effect\nAn interactive click-and-drag demonstration of the effect"
+}

@@ -1,0 +1,893 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u17",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Working memory; Wikipedia: Serial-position effect; Wikipedia: Chunking (psychology); Wikipedia: The Magical Number Seven, Plus or Minus Two; Wikipedia: Von Restorff effect; Wikipedia: Phonemic restoration effect; Wikipedia: Memory span",
+  "hash": "84fdaee7ea4bbed5",
+  "unit": "Conscious Mind, Resonant Brain lessons, u17: Working memory, numbers and chunks. Film: c17. Pages: 1 Working memory (revision 1391260838), 2 Serial-position effect (revision 1373724506), 3 Chunking (psychology) (revision 1372257119), 4 The Magical Number Seven, Plus or Minus Two (revision 1392374871), 5 Von Restorff effect (revision 1391707199), 6 Phonemic restoration effect (revision 1370508637), 7 Memory span (revision 1388477023)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Working_memory&oldid=1391260838",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u17.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Working memory\" (revision 1391260838), \"Serial-position effect\" (revision 1373724506), \"Chunking (psychology)\" (revision 1372257119), \"The Magical Number Seven, Plus or Minus Two\" (revision 1392374871), \"Von Restorff effect\" (revision 1391707199), \"Phonemic restoration effect\" (revision 1370508637), \"Memory span\" (revision 1388477023), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Working memory» (правка 1391260838), «Serial-position effect» (правка 1373724506), «Chunking (psychology)» (правка 1372257119), «The Magical Number Seven, Plus or Minus Two» (правка 1392374871), «Von Restorff effect» (правка 1391707199), «Phonemic restoration effect» (правка 1370508637), «Memory span» (правка 1388477023), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I heard a phone number once and I can still say it back. Where is the order kept? There is no list in my head.",
+       "ru": "Я один раз услышала номер телефона и всё ещё могу его повторить. Где хранится порядок? Списка у меня в голове нет."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "In how strongly each digit is still active. The order is a slope of activity, and you speak the strongest first.",
+       "ru": "В том, насколько сильно каждая цифра ещё активна. Порядок — это склон активности, и ты произносишь сильнейшую первой."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then why do I lose the middle of a long list?",
+       "ru": "Тогда почему я теряю середину длинного списка?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Because every new item takes a slice of the same store. Watch the slices shrink, and the middle sags.",
+       "ru": "Потому что каждый новый пункт отрезает долю того же запаса. Смотри, как доли сжимаются, и середина проседает."
+      }
+     }
+    ]
+   },
+   {
+    "id": "cake",
+    "kind": "wm-gradient",
+    "label": {
+     "en": "A cake re-sliced as each guest arrives",
+     "ru": "Пирог, перерезанный с каждым гостем"
+    },
+    "model": "slice",
+    "w": 0.6,
+    "n": 5
+   },
+   {
+    "id": "jars",
+    "kind": "wm-gradient",
+    "label": {
+     "en": "Connected jars: LTM invariance",
+     "ru": "Сообщающиеся банки: инвариантность"
+    },
+    "model": "invariance",
+    "items": [
+     "M",
+     "Y"
+    ],
+    "x": [
+     0.6,
+     0.4
+    ],
+    "w": 0.5,
+    "more": [
+     "S",
+     "E",
+     "L",
+     "F"
+    ]
+   },
+   {
+    "id": "bowls",
+    "kind": "masking-field",
+    "label": {
+     "en": "Nesting bowls: a Masking Field",
+     "ru": "Вложенные чаши: маскирующее поле"
+    },
+    "model": "bowls",
+    "chunks": [
+     "MY",
+     "SELF",
+     "MYSELF"
+    ],
+    "heard": [
+     "MY",
+     "MYSE",
+     "MYSELF"
+    ]
+   },
+   {
+    "id": "runner",
+    "kind": "masking-field",
+    "label": {
+     "en": "Lanterns lit after the route is chosen",
+     "ru": "Фонари, зажжённые после выбора пути"
+    },
+    "model": "restore",
+    "lists": [
+     "123",
+     "145"
+    ],
+    "seqs": [
+     [
+      "1",
+      "2",
+      "3"
+     ],
+     [
+      "1",
+      "silence",
+      "3"
+     ],
+     [
+      "1",
+      "noise",
+      "3"
+     ],
+     [
+      "1",
+      "noise",
+      "5"
+     ]
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.wm",
+    "type": "claim",
+    "name": "working memory holds information temporarily, with a limited capacity",
+    "provenance": "SOURCE",
+    "quote": "Working memory is a cognitive system with a limited capacity that can hold information temporarily.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.middle",
+    "type": "claim",
+    "name": "the first and last items are recalled best, the middle worst",
+    "provenance": "SOURCE",
+    "quote": "Serial-position effect is the tendency of a person to recall the first and last items in a series best, and the middle items worst.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.primacy",
+    "type": "claim",
+    "name": "the primacy effect",
+    "provenance": "SOURCE",
+    "quote": "Among earlier list items, the first few items are recalled more frequently than the middle items (the primacy effect).",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.recency",
+    "type": "claim",
+    "name": "the recency effect",
+    "provenance": "SOURCE",
+    "quote": "When asked to recall a list of items in any order (free recall), people tend to begin recall with the end of the list, recalling those items best (the recency effect).",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.slice",
+    "type": "claim",
+    "name": "our toy store: each arrival shunts every stored item by w and the newcomer takes 1 − w; every share computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.queue",
+    "type": "claim",
+    "name": "our read-out: the largest activity is performed first, then inhibits itself (competitive queuing); computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.seven",
+    "type": "claim",
+    "name": "memory span of young adults is about seven items",
+    "provenance": "SOURCE",
+    "quote": "Miller observed that the memory span of young adults is approximately seven items.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.four",
+    "type": "claim",
+    "name": "Cowan: working memory holds about four chunks",
+    "provenance": "SOURCE",
+    "quote": "Nonetheless, Cowan proposed that working memory has a capacity of about four chunks in young adults (and fewer in children and old adults).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.span",
+    "type": "claim",
+    "name": "memory span: the longest list repeated back in order",
+    "provenance": "SOURCE",
+    "quote": "In psychology and neuroscience, memory span is the longest list of items that a person can repeat back in correct order immediately after presentation on 50% of all trials.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.restorff",
+    "type": "claim",
+    "name": "the item that differs is more likely remembered",
+    "provenance": "SOURCE",
+    "quote": "The von Restorff effect, also known as the isolation effect, predicts that when multiple homogeneous stimuli are presented, the stimulus that differs from the rest is more likely to be remembered.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.chunk",
+    "type": "claim",
+    "name": "a chunk binds small pieces into a meaningful whole",
+    "provenance": "SOURCE",
+    "quote": "In cognitive psychology, chunking is a process by which small individual pieces of a set of information are bound together to create a meaningful whole later on in memory.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.inv",
+    "type": "claim",
+    "name": "our toy chunk: input T = Σ x_i z_i with z the learned pattern; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.field",
+    "type": "claim",
+    "name": "our toy Masking Field: input 1/n per letter heard, excitation and inhibition scaled by size; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.letters",
+    "type": "claim",
+    "name": "letters organize into words, words into phrases",
+    "provenance": "SOURCE",
+    "quote": "Then the letters organize themselves as words, which are still larger chunks, and he begins to hear whole phrases.\"",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.restore",
+    "type": "claim",
+    "name": "missing speech sounds can be restored by the brain",
+    "provenance": "SOURCE",
+    "quote": "Phonemic restoration effect is a perceptual phenomenon where under certain conditions, sounds actually missing from a speech signal can be restored by the brain and may appear to be heard.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.noise",
+    "type": "claim",
+    "name": "restoration needs a noise that could have masked the phoneme",
+    "provenance": "SOURCE",
+    "quote": "The effect occurs when missing phonemes in an auditory signal are replaced with a noise that would have the physical properties to mask those phonemes, creating an ambiguity.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.topdown",
+    "type": "claim",
+    "name": "the missing phoneme is filled in top-down",
+    "provenance": "SOURCE",
+    "quote": "This indicated that in the absence of a phoneme, the brain filled in the missing phoneme, through top-down processing.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.cart",
+    "type": "claim",
+    "name": "our cARTWORD toy: the best-fitting list chunk is matched against every slot; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n6"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m4"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k7"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.wm",
+    "also": [
+     "c.middle"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.slice",
+    "also": [
+     "c.primacy"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "cake",
+     "step": 1
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "transform",
+    "type": "mechanism",
+    "claim": "c.slice",
+    "also": [
+     "c.recency",
+     "c.middle"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "cake",
+     "step": 2
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.slice",
+    "also": [
+     "c.primacy",
+     "c.recency"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "cake",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cake",
+     "ask": {
+      "what": "x",
+      "i": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.queue",
+    "also": [
+     "c.recency"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "cake",
+     "step": 4
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "cake",
+     "ask": {
+      "what": "recall"
+     },
+     "items": [
+      "i5",
+      "i4",
+      "i3",
+      "i1",
+      "i2"
+     ],
+     "values": {
+      "i5": 5,
+      "i4": 4,
+      "i3": 3,
+      "i1": 1,
+      "i2": 2
+     },
+     "labels": {
+      "i5": {
+       "en": "item 5",
+       "ru": "пункт 5"
+      },
+      "i4": {
+       "en": "item 4",
+       "ru": "пункт 4"
+      },
+      "i3": {
+       "en": "item 3",
+       "ru": "пункт 3"
+      },
+      "i1": {
+       "en": "item 1",
+       "ru": "пункт 1"
+      },
+      "i2": {
+       "en": "item 2",
+       "ru": "пункт 2"
+      }
+     }
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "evidence",
+    "claim": "c.seven",
+    "also": [
+     "c.four",
+     "c.span",
+     "c.restorff"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "cake",
+     "step": 4
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.chunk",
+    "also": [
+     "c.inv"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "jars",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.inv",
+    "also": [
+     "c.chunk"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "jars",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "jars",
+     "ask": {
+      "what": "input",
+      "after": true
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.inv",
+    "also": [
+     "c.wm"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "jars",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "jars",
+     "ask": {
+      "what": "ratio"
+     },
+     "digits": 1
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.inv",
+    "also": [
+     "c.wm"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "jars",
+     "step": 1
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.chunk",
+    "also": [
+     "c.field"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "bowls",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.field",
+    "also": [
+     "c.chunk"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "bowls",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "bowls",
+     "ask": {
+      "what": "x",
+      "chunk": "MY",
+      "at": 1
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.field",
+    "also": [
+     "c.letters"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "bowls",
+     "step": 2
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "bowls",
+     "ask": {
+      "what": "winner",
+      "at": 3
+     },
+     "options": [
+      "my",
+      "self",
+      "myself"
+     ],
+     "choices": [
+      "my",
+      "self",
+      "myself"
+     ],
+     "values": {
+      "my": "MY",
+      "self": "SELF",
+      "myself": "MYSELF"
+     },
+     "labels": {
+      "my": {
+       "en": "the two-letter chunk",
+       "ru": "фрагмент из двух букв"
+      },
+      "self": {
+       "en": "the four-letter chunk",
+       "ru": "фрагмент из четырёх букв"
+      },
+      "myself": {
+       "en": "the six-letter chunk",
+       "ru": "фрагмент из шести букв"
+      }
+     }
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.letters",
+    "also": [
+     "c.field"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "bowls",
+     "step": 3
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "contrast",
+    "type": "condition",
+    "claim": "c.restore",
+    "also": [
+     "c.cart"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "runner",
+     "step": 1
+    }
+   },
+   {
+    "id": "k6",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.noise",
+    "also": [
+     "c.cart"
+    ],
+    "needs": [
+     "k5"
+    ],
+    "shows": {
+     "plate": "runner",
+     "step": 3
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "runner",
+     "ask": {
+      "what": "heard",
+      "seq": 4,
+      "slot": 2
+     },
+     "options": [
+      "two",
+      "four",
+      "gap"
+     ],
+     "choices": [
+      "two",
+      "four",
+      "gap"
+     ],
+     "values": {
+      "two": "2",
+      "four": "4",
+      "gap": "gap"
+     },
+     "labels": {
+      "two": {
+       "en": "sound 2",
+       "ru": "звук 2"
+      },
+      "four": {
+       "en": "sound 4",
+       "ru": "звук 4"
+      },
+      "gap": {
+       "en": "a gap",
+       "ru": "пробел"
+      }
+     }
+    }
+   },
+   {
+    "id": "k7",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.topdown",
+    "also": [
+     "c.noise",
+     "c.cart"
+    ],
+    "needs": [
+     "k6"
+    ],
+    "shows": {
+     "plate": "runner",
+     "step": 3
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Working memory, numbers and chunks",
+   "q1.label": "A list as a gradient",
+   "q1.hook": "Where is the order kept?",
+   "q1.hookBody": "A list is stored as a slope of activity. Each new item takes a slice, old items shrink alike, and recall reads the largest first.",
+   "n1.title": "A number heard once",
+   "n1.body": "Figure repeats a phone number heard once and asks where its order is kept. Ground: in how active each digit still is.",
+   "n2.title": "Two guests, two slices",
+   "n2.body": "Each arrival shrinks stored items by w = 0.6; the newcomer takes 0.4. Of two items the first is larger: primacy, as w > 1 − w.",
+   "n3.title": "The bow appears",
+   "n3.body": "After three items the shares are 0.36, 0.24 and 0.4: the middle is smallest, both ends larger. The bow of free recall first appears at the third item.",
+   "n4.title": "After five items",
+   "n4.body": "Every old item is shunted once per arrival, so xᵢ = w^(n−i)(1 − w). Compute the second item’s share after all five arrivals.",
+   "n4.ask": "Share of item 2",
+   "n5.title": "Largest first",
+   "n5.body": "Competitive queuing: the most active item is performed, then inhibits itself, and the next largest follows. Put the five items in recall order.",
+   "n6.title": "Seven, four, and an outlier",
+   "n6.body": "Span is about seven items, Cowan’s focus about four chunks. Neighbours with near shares swap places; an item that differs gets a larger share.",
+   "q2.label": "Why old learning survives",
+   "q2.hook": "Do new items erase chunks?",
+   "q2.hookBody": "New items shrink the old ones, yet a chunk that learned the old pattern is never confused: every old item shrinks by the same factor.",
+   "m1.title": "A chunk learns a pattern",
+   "m1.body": "After M then Y the store holds 0.6 and 0.4. A chunk MY learned that pattern; its input sums activity times weight: 0.52.",
+   "m2.title": "The rest of the word",
+   "m2.body": "The new letters take half the store: every old item is multiplied by w = 0.5. What input does the chunk MY receive now?",
+   "m2.ask": "Input to the chunk MY",
+   "m3.title": "Ratios kept",
+   "m3.body": "M and Y are now 0.3 and 0.2. Compute M over Y: before and after it is one number, so the chunk need not relearn.",
+   "m3.ask": "Ratio of M to Y",
+   "m4.title": "Invariance and normalization",
+   "m4.body": "Old items keep their ratios, so learned chunks stay valid; the total stays bounded at one. A store that is read without being rewritten.",
+   "q3.label": "Chunks and the future",
+   "q3.hook": "Can the future rewrite memory?",
+   "q3.hookBody": "Chunks of every length compete; the longest that fits masks its parts. A list chunk chosen later can restore a sound that noise hid.",
+   "k1.title": "Bowls of every size",
+   "k1.body": "Chunks MY, SELF and MYSELF listen at once, each getting 1/n per letter heard. After M Y, MY is full and MYSELF at 0.333.",
+   "k2.title": "The short word leads",
+   "k2.body": "The field runs to rest: bigger chunks excite themselves and inhibit the rest more. Compute the resting activity of MY after hearing M Y.",
+   "k2.ask": "Activity of MY",
+   "k3.title": "When the word is complete",
+   "k3.body": "After M Y S E the field is mixed. When every letter of the word has been heard, which chunk masks the others?",
+   "k4.title": "The longest list wins",
+   "k4.body": "MYSELF rests at 0.8, MY and SELF at 0.2: the whole masks its parts. Letters group into words, and words into phrases.",
+   "k5.title": "Silence stays silent",
+   "k5.body": "Our toy knows the lists 123 and 145. Hear 1, silence, 3: the list 123 is chosen, yet the silent slot is heard as a gap.",
+   "k6.title": "Noise before a five",
+   "k6.body": "Now hear 1, noise, 5. The last sound chooses the list after the noise has passed. What is heard in the noisy slot?",
+   "k7.title": "The future restores the past",
+   "k7.body": "The noise is heard as 4 because the list 145 expects it there. Matching from the top fills the gap, and the sounds are heard in order."
+  },
+  "ru": {
+   "title": "Рабочая память, числа и фрагменты",
+   "q1.label": "Список как градиент",
+   "q1.hook": "Где хранится порядок?",
+   "q1.hookBody": "Список хранится как склон активности. Каждый новый пункт берёт долю, старые сжимаются одинаково, а припоминание читает наибольший первым.",
+   "n1.title": "Номер, услышанный однажды",
+   "n1.body": "Фигура повторяет номер, услышанный один раз, и спрашивает, где хранится порядок. Фон: в том, насколько активна каждая цифра.",
+   "n2.title": "Два гостя, две доли",
+   "n2.body": "Каждый новый пункт сжимает все хранимые в w = 0.6 раз и берёт освободившиеся 0.4. Из двух первый больше: первичность, ведь w > 1 − w.",
+   "n3.title": "Появляется дуга",
+   "n3.body": "После трёх пунктов доли 0.36, 0.24 и 0.4: середина меньше всех, концы больше. Дуга свободного припоминания впервые появляется на третьем пункте.",
+   "n4.title": "После пяти пунктов",
+   "n4.body": "Каждый старый пункт шунтируется при каждом прибытии, поэтому xᵢ = w^(n−i)(1 − w). Посчитайте долю второго пункта после всех пяти.",
+   "n4.ask": "Доля пункта 2",
+   "n5.title": "Наибольший первым",
+   "n5.body": "Соревновательная очередь: самый активный пункт исполняется и гасит себя, за ним следующий по величине. Расставьте пять пунктов в порядке припоминания.",
+   "n6.title": "Семь, четыре и выскочка",
+   "n6.body": "Объём памяти около семи пунктов, фокус Коуэна около четырёх фрагментов. Соседи с близкими долями путаются; отличный от других пункт получает долю больше.",
+   "q2.label": "Почему старое не стирается",
+   "q2.hook": "Стирают ли новые пункты фрагменты?",
+   "q2.hookBody": "Новые пункты сжимают старые, но фрагмент, выучивший старый узор, не сбивается: все старые пункты сжимаются в одно и то же число раз.",
+   "m1.title": "Фрагмент выучивает узор",
+   "m1.body": "После М и Й в запасе 0.6 и 0.4. Фрагмент МЙ выучил этот узор; его вход — сумма активностей на веса: 0.52.",
+   "m2.title": "Остаток слова",
+   "m2.body": "Новые буквы берут половину запаса: каждый старый пункт умножается на w = 0.5. Какой вход теперь получает фрагмент МЙ?",
+   "m2.ask": "Вход фрагмента МЙ",
+   "m3.title": "Отношения сохранены",
+   "m3.body": "М и Й теперь 0.3 и 0.2. Посчитайте М к Й: до и после это одно число, и фрагменту не нужно переучиваться.",
+   "m3.ask": "Отношение М к Й",
+   "m4.title": "Инвариантность и нормировка",
+   "m4.body": "Старые пункты хранят отношения, и выученные фрагменты остаются верны; сумма ограничена единицей. Запас, который читают, не переписывая.",
+   "q3.label": "Фрагменты и будущее",
+   "q3.hook": "Меняет ли будущее прошлое?",
+   "q3.hookBody": "Фрагменты любой длины соревнуются; самый длинный подходящий маскирует свои части. Выбранный позже список может восстановить звук, скрытый шумом.",
+   "k1.title": "Чаши любого размера",
+   "k1.body": "Фрагменты МАЙ, СЕЛФ и МАЙСЕЛФ слушают сразу, каждый получает 1/n за букву. После М Й фрагмент МАЙ полон, МАЙСЕЛФ на 0.333.",
+   "k2.title": "Короткое слово впереди",
+   "k2.body": "Поле приходит в покой: крупные фрагменты сильнее возбуждают себя и тормозят других. Посчитайте активность МАЙ в покое после М Й.",
+   "k2.ask": "Активность МАЙ",
+   "k3.title": "Когда слово закончено",
+   "k3.body": "После М Й С Е поле смешано. Когда услышаны все буквы слова, какой фрагмент маскирует остальные?",
+   "k4.title": "Побеждает длинный список",
+   "k4.body": "МАЙСЕЛФ в покое на 0.8, МАЙ и СЕЛФ на 0.2: целое маскирует части. Буквы собираются в слова, слова во фразы.",
+   "k5.title": "Тишина остаётся тишиной",
+   "k5.body": "Наша игрушка знает списки 123 и 145. Слышим 1, тишину, 3: выбран список 123, но тихая позиция слышна как пробел.",
+   "k6.title": "Шум перед пятёркой",
+   "k6.body": "Теперь слышим 1, шум, 5. Последний звук выбирает список уже после шума. Что слышно в шумной позиции?",
+   "k7.title": "Будущее восстанавливает прошлое",
+   "k7.body": "Шум слышен как 4, потому что список 145 ждёт его там. Сопоставление сверху заполняет пробел, и звуки слышны по порядку."
+  }
+ }
+}

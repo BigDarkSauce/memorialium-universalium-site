@@ -32,5 +32,24 @@ import * as wmGradient from './wm-gradient.js';
 import * as dipole from './dipole.js';
 import * as conditioning from './conditioning.js';
 import * as derivation from './derivation.js';
+// Seeing and resonance boards (u5-u10)
+import * as boundarySurface from './boundary-surface.js';
+import * as bipole from './bipole.js';
+import * as artSearch from './art-search.js';
+import * as shroud from './shroud.js';
+// u11-u16 (stations c11-c16)
+import * as persistence from './persistence.js';
+import * as motion from './motion.js';
+import * as flowField from './flow-field.js';
+import * as laminar from './laminar.js';
+import * as disparity from './disparity.js';
+import * as vite from './vite.js';
+import * as stream from './stream.js';
+// u17-u22 (stations c17-c22)
+import * as maskingField from './masking-field.js';
+import * as cogem from './cogem.js';
+import * as spectralTiming from './spectral-timing.js';
+import * as gridKind from './grid.js';
+import * as morphogen from './morphogen.js';
 
-export const KINDS = Object.freeze(Object.fromEntries([dialogue, miuTree, miuChain, miuArith, tiling, theoremSet, rtn, canon, godelCode, quine, tribar, diagonal, machine, automaton, geometryKind, truthTable, tntKind, loopsKind, geneticKind, shunting, gate, serial, signalStore, wmGradient, dipole, conditioning, derivation].map((k) => [k.KIND, k])));
+export const KINDS = Object.freeze(Object.fromEntries([dialogue, miuTree, miuChain, miuArith, tiling, theoremSet, rtn, canon, godelCode, quine, tribar, diagonal, machine, automaton, geometryKind, truthTable, tntKind, loopsKind, geneticKind, shunting, gate, serial, signalStore, wmGradient, dipole, conditioning, derivation, boundarySurface, bipole, artSearch, shroud, persistence, motion, flowField, laminar, disparity, vite, stream, maskingField, cogem, spectralTiming, gridKind, morphogen].map((k) => [k.KIND, k])));

@@ -1,0 +1,703 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u22",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Adaptive resonance theory; Wikipedia: Self-organization; Wikipedia: Morphogen; Wikipedia: French flag model; Wikipedia: Turing pattern; Wikipedia: Reaction–diffusion system; Wikipedia: Hydra (genus); Wikipedia: Dictyostelium discoideum; Wikipedia: Measurement problem; Wikipedia: Complementarity (physics)",
+  "hash": "50ce729af6c49305",
+  "unit": "Conscious Mind, Resonant Brain lessons, u22: A universal developmental code. Film: c22. Pages: 1 Adaptive resonance theory (revision 1359592477), 2 Self-organization (revision 1370244345), 3 Morphogen (revision 1388109075), 4 French flag model (revision 1385142564), 5 Turing pattern (revision 1389769397), 6 Reaction–diffusion system (revision 1391214674), 7 Hydra (genus) (revision 1392239173), 8 Dictyostelium discoideum (revision 1392266939), 9 Measurement problem (revision 1386380610), 10 Complementarity (physics) (revision 1385895338)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Adaptive_resonance_theory&oldid=1359592477",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u22.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Adaptive resonance theory\" (revision 1359592477), \"Self-organization\" (revision 1370244345), \"Morphogen\" (revision 1388109075), \"French flag model\" (revision 1385142564), \"Turing pattern\" (revision 1389769397), \"Reaction–diffusion system\" (revision 1391214674), \"Hydra (genus)\" (revision 1392239173), \"Dictyostelium discoideum\" (revision 1392266939), \"Measurement problem\" (revision 1386380610), \"Complementarity (physics)\" (revision 1385895338), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Adaptive resonance theory» (правка 1359592477), «Self-organization» (правка 1370244345), «Morphogen» (правка 1388109075), «French flag model» (правка 1385142564), «Turing pattern» (правка 1389769397), «Reaction–diffusion system» (правка 1391214674), «Hydra (genus)» (правка 1392239173), «Dictyostelium discoideum» (правка 1392266939), «Measurement problem» (правка 1386380610), «Complementarity (physics)» (правка 1385895338), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "We met resonance in seeing, hearing, feeling and space. Is that one idea used many times, or many ideas with one name?",
+       "ru": "Резонанс встречался в зрении, слухе, чувстве и пространстве. Это одна идея много раз или много идей под одним именем?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "One law, like many bells cast from one bronze. Each rings at its own pitch, but they ring by the same physics.",
+       "ru": "Один закон, как много колоколов из одной бронзы. Каждый звучит своим тоном, но звучат они по одной физике."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And why should any of it be conscious?",
+       "ru": "А почему что-то из этого должно быть сознательным?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Because complementary streams each see part of the truth. When a stage is complete and stable, it resonates, and that is the moment we can act on.",
+       "ru": "Потому что взаимодополняющие потоки видят каждый часть правды. Когда стадия полна и устойчива, она резонирует, и на этот момент можно опереться в действии."
+      }
+     }
+    ]
+   },
+   {
+    "id": "mosaic",
+    "kind": "shunting",
+    "label": {
+     "en": "A mosaic workshop: tiles cooperate and compete",
+     "ru": "Мастерская мозаики: плитки сотрудничают и соревнуются"
+    },
+    "model": "network",
+    "I": [
+     1,
+     2,
+     1
+    ],
+    "A": 1,
+    "B": 1,
+    "k": 10
+   },
+   {
+    "id": "flag",
+    "kind": "morphogen",
+    "label": {
+     "en": "A flag on a stretching rubber sheet",
+     "ru": "Флаг на растягивающемся листе резины"
+    },
+    "model": "flag",
+    "sizes": [
+     12,
+     24,
+     48
+    ]
+   },
+   {
+    "id": "fire",
+    "kind": "morphogen",
+    "label": {
+     "en": "Fire and smoke on a dry hillside",
+     "ru": "Огонь и дым на сухом склоне"
+    },
+    "model": "turing",
+    "Ax": 1,
+    "Ay": 2,
+    "Dx": 1,
+    "Dy": 20,
+    "sizes": [
+     30,
+     60,
+     120
+    ]
+   },
+   {
+    "id": "clocks",
+    "kind": "morphogen",
+    "label": {
+     "en": "A self-adjusting balance: three clocks",
+     "ru": "Самонастраивающиеся весы: трое часов"
+    },
+    "model": "clocks"
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Physics puts the measurer outside the theory. Where is the measurer here?",
+       "ru": "Физика ставит измеряющего вне теории. Где измеряющий здесь?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Inside. The brain is the instrument, and it rebuilds itself as it measures: fast activities, slower transmitters, slowest traces.",
+       "ru": "Внутри. Мозг и есть прибор, и он перестраивает себя, измеряя: быстрые активности, медленнее медиаторы, медленнее всего следы."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then we know our tools better than ourselves.",
+       "ru": "Тогда мы знаем свои инструменты лучше, чем себя."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "For now. The same laws that build a mosaic or a flag can be taught, so the balance can be righted.",
+       "ru": "Пока да. Те же законы, что строят мозаику или флаг, можно преподавать, и весы можно выровнять."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.art",
+    "type": "claim",
+    "name": "adaptive resonance theory describes how the brain processes information",
+    "provenance": "SOURCE",
+    "quote": "Adaptive resonance theory (ART) is a theory developed by Stephen Grossberg and Gail Carpenter on aspects of how the brain processes information.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.plast",
+    "type": "claim",
+    "name": "ART answers the plasticity-stability problem",
+    "provenance": "SOURCE",
+    "quote": "The system thus offers a solution to the 'plasticity/stability' problem, i.e.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.selforg",
+    "type": "claim",
+    "name": "order arises from local interactions of parts",
+    "provenance": "SOURCE",
+    "quote": "Self-organization, also called spontaneous order in the social sciences, is a process where some form of overall order arises from local interactions between parts of an initially disordered system.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.mosT",
+    "type": "claim",
+    "name": "our mosaic: inputs (1, 2, 1) scaled ten times, A = B = 1; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.gradient",
+    "type": "claim",
+    "name": "morphogens subdivide a field of cells by concentration thresholds",
+    "provenance": "SOURCE",
+    "quote": "In classic models, morphogens provide spatial information by forming a concentration gradient that subdivides a field of cells by inducing or maintaining the expression of different target genes at distinct concentration thresholds.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.ffm",
+    "type": "claim",
+    "name": "the French flag model, Wolpert, the 1960s",
+    "provenance": "SOURCE",
+    "quote": "The French flag model is a conceptual definition of a morphogen, described by Lewis Wolpert in the 1960s.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.scale",
+    "type": "claim",
+    "name": "diffusion gradients do not scale with embryo size",
+    "provenance": "SOURCE",
+    "quote": "Diffusion gradients do not scale well yet embryos come in variety of sizes.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.flagT",
+    "type": "claim",
+    "name": "our toy flag: gradient e^(−2p) read by a shunting tissue or by fixed thresholds; bands counted",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.turing",
+    "type": "claim",
+    "name": "two diffusing substances can make a periodic pattern from a near-uniform start",
+    "provenance": "SOURCE",
+    "quote": "In his paper, Turing examined the behaviour of a system in which two diffusible substances interact with each other, and found that such a system is able to generate a spatially periodic pattern even from a random or almost uniform initial condition.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.unequal",
+    "type": "claim",
+    "name": "the instability needs unequal diffusion coefficients",
+    "provenance": "SOURCE",
+    "quote": "Prior to the discovery of this instability mechanism arising due to unequal diffusion coefficients of the two substances, diffusional effects were always presumed to have stabilizing influences on the system.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.actinh",
+    "type": "claim",
+    "name": "activator-inhibitor systems",
+    "provenance": "SOURCE",
+    "quote": "This class of systems is named activator-inhibitor system after its first representative: close to the ground state, one component stimulates the production of both components while the other one inhibits their growth.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.gmT",
+    "type": "claim",
+    "name": "our Gierer-Meinhardt toy: Ax = 1, Ay = 2, Dx = 1, Dy = 20, printed −Ay x corrected; RK4; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.hydra",
+    "type": "claim",
+    "name": "cut Hydra halves regenerate head and foot",
+    "provenance": "SOURCE",
+    "quote": "When a Hydra is cut in half, each half regenerates and forms into a small Hydra; the \"head\" regenerates a \"foot\" and the \"foot\" regenerates a \"head\".",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.camp",
+    "type": "claim",
+    "name": "Dictyostelium amoebae move toward the cell secreting most cAMP",
+    "provenance": "SOURCE",
+    "quote": "Every amoeba moves toward a central amoeba, the one dispensing the greatest amount of cAMP secretions.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.measure",
+    "type": "claim",
+    "name": "the measurement problem: one definite outcome",
+    "provenance": "SOURCE",
+    "quote": "In quantum mechanics, the measurement problem is the problem of definite outcomes: quantum systems have superpositions but quantum measurements only give one definite result.",
+    "anchor": {
+     "page": 9
+    }
+   },
+   {
+    "id": "c.compl",
+    "type": "claim",
+    "name": "complementary properties cannot all be measured at once",
+    "provenance": "SOURCE",
+    "quote": "The complementarity principle holds that certain pairs of complementary properties cannot all be observed or measured simultaneously.",
+    "anchor": {
+     "page": 10
+    }
+   },
+   {
+    "id": "c.clocksT",
+    "type": "claim",
+    "name": "our three memories: rates 10, 0.5 and 0.02 per unit time; settling times computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n4"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k4"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.art",
+    "also": [
+     "c.compl",
+     "c.plast"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.selforg",
+    "also": [
+     "c.mosT"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "mosaic",
+     "step": 2
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.mosT",
+    "also": [
+     "c.selforg"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "mosaic",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "mosaic",
+     "ask": {
+      "what": "x",
+      "i": 2,
+      "scaled": true
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.selforg",
+    "also": [
+     "c.mosT",
+     "c.plast"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "mosaic",
+     "step": 4
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.ffm",
+    "also": [
+     "c.gradient",
+     "c.flagT"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "flag",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "derive",
+    "type": "evidence",
+    "claim": "c.scale",
+    "also": [
+     "c.flagT"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "flag",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "flag",
+     "ask": {
+      "what": "band",
+      "i": 3,
+      "colour": "R",
+      "absolute": true
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.unequal",
+    "also": [
+     "c.turing",
+     "c.gmT"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "fire",
+     "step": 0
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "fire",
+     "ask": {
+      "what": "critical"
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.turing",
+    "also": [
+     "c.actinh",
+     "c.gmT"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "fire",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "fire",
+     "ask": {
+      "what": "peaks",
+      "i": 3
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.hydra",
+    "also": [
+     "c.gmT",
+     "c.camp"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "fire",
+     "step": 1
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.measure",
+    "also": [
+     "c.compl"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.clocksT",
+    "also": [
+     "c.selforg"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "clocks",
+     "step": 0
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.clocksT",
+    "also": [
+     "c.selforg"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "clocks",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "clocks",
+     "ask": {
+      "what": "time",
+      "which": "ltm"
+     },
+     "digits": 1
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.selforg",
+    "also": [
+     "c.clocksT",
+     "c.art"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "talk2"
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "A universal developmental code",
+   "q1.label": "One code for all",
+   "q1.hook": "One law, many bells?",
+   "q1.hookBody": "Resonance is the common coin of awareness; complementary streams resolve uncertainty in stages; cells everywhere cooperate and compete by one law.",
+   "n1.title": "Many bells, one bronze",
+   "n1.body": "Figure asks whether resonance is one idea or many. Ground: one law, and a stage that is complete and stable resonates.",
+   "n2.title": "Tiles cooperate and compete",
+   "n2.body": "Each tile excites itself and inhibits its neighbours. The pattern (1, 2, 1) is held as shares 0.25, 0.5 and 0.25.",
+   "n3.title": "Ten times brighter",
+   "n3.body": "Uncoupled cells would saturate. Scale every input ten times and compute the middle tile’s activity, x = B Iᵢ/(A + I).",
+   "n3.ask": "Middle tile, inputs scaled",
+   "n4.title": "The same law everywhere",
+   "n4.body": "Shares stay near 0.25, 0.5, 0.25 at any intensity: no noise, no saturation. Embryos, slime molds and brains use this cooperation and competition.",
+   "q2.label": "Form at any size",
+   "q2.hook": "Does a flag stretch?",
+   "q2.hookBody": "A shunting tissue keeps its bands in proportion as it grows; fixed thresholds lose them; a Turing pattern adds peaks instead.",
+   "m1.title": "The French flag",
+   "m1.body": "Each cell compares its activity with the largest. At 12, 24 and 48 cells the bands stay 4-4-4, 8-8-8, 16-16-16.",
+   "m2.title": "Fixed thresholds",
+   "m2.body": "Now read the same tissue with fixed thresholds tuned for 12 cells. At 24 cells the bands are 1-8-15. How many of 48 cells turn red?",
+   "m2.ask": "Red cells at 48",
+   "m3.title": "Fire and smoke",
+   "m3.body": "An activator feeds itself; its inhibitor spreads faster. With Ax = 1, Ay = 2, Dx = 1, compute the Dy above which the flat tissue breaks.",
+   "m3.ask": "Threshold for Dy",
+   "m4.title": "Grow the hillside",
+   "m4.body": "With Dy = 20 the tissue makes 3 peaks on 30 cells and 5 on 60. How many peaks on 120 cells?",
+   "m4.ask": "Peaks on 120 cells",
+   "m5.title": "Peaks or proportions",
+   "m5.body": "Reaction-diffusion keeps its own wavelength and adds peaks, like Hydra heads; the shunting code keeps proportions at any size.",
+   "q3.label": "A measuring device",
+   "q3.hook": "Who measures the measurer?",
+   "q3.hookBody": "The brain is a self-organizing instrument with three memories on three time scales; knowing it rebalances what we know of the world and ourselves.",
+   "k1.title": "The measurer inside",
+   "k1.body": "Physics keeps the measurer outside its theories. Ground: the brain is the instrument, and it rebuilds itself as it measures.",
+   "k2.title": "Three clocks in one cell",
+   "k2.body": "Activity, transmitter and trace each follow their own law, at rates 10, 0.5 and 0.02.",
+   "k3.title": "A cascade of time scales",
+   "k3.body": "Activity settles in 0.23 time units, the transmitter in 4.61. Compute how long the slowest memory, the trace, takes to settle.",
+   "k3.ask": "Settling time of the trace",
+   "k4.title": "Rebalancing the scales",
+   "k4.body": "We know our tools better than our minds. The laws that build a mosaic, a flag or a memory can be taught from vivid examples."
+  },
+  "ru": {
+   "title": "Всеобщий код развития",
+   "q1.label": "Один код для всех",
+   "q1.hook": "Один закон, много колоколов?",
+   "q1.hookBody": "Резонанс — общая монета осознания; взаимодополняющие потоки разрешают неопределённость по стадиям; клетки везде сотрудничают и соревнуются по одному закону.",
+   "n1.title": "Много колоколов, одна бронза",
+   "n1.body": "Фигура спрашивает, одна ли идея резонанс или много. Фон: один закон, и полная устойчивая стадия резонирует.",
+   "n2.title": "Плитки сотрудничают и соревнуются",
+   "n2.body": "Каждая плитка возбуждает себя и тормозит соседей. Узор (1, 2, 1) хранится как доли 0.25, 0.5 и 0.25.",
+   "n3.title": "В десять раз ярче",
+   "n3.body": "Несвязанные клетки насытились бы. Умножьте каждый вход в десять раз и посчитайте активность средней плитки, x = B Iᵢ/(A + I).",
+   "n3.ask": "Средняя плитка при умноженных входах",
+   "n4.title": "Один закон везде",
+   "n4.body": "Доли остаются около 0.25, 0.5, 0.25 при любой силе: ни шума, ни насыщения. Зародыши, слизевики и мозг пользуются этим сотрудничеством и соревнованием.",
+   "q2.label": "Форма любого размера",
+   "q2.hook": "Растягивается ли флаг?",
+   "q2.hookBody": "Шунтирующая ткань сохраняет пропорции полос при росте; фиксированные пороги их теряют; узор Тьюринга вместо этого добавляет пики.",
+   "m1.title": "Французский флаг",
+   "m1.body": "Каждая клетка сравнивает свою активность с наибольшей. При 12, 24 и 48 клетках полосы остаются 4-4-4, 8-8-8, 16-16-16.",
+   "m2.title": "Фиксированные пороги",
+   "m2.body": "Теперь прочтём ту же ткань фиксированными порогами для 12 клеток. При 24 клетках полосы 1-8-15. Сколько из 48 клеток станут красными?",
+   "m2.ask": "Красных клеток при 48",
+   "m3.title": "Огонь и дым",
+   "m3.body": "Активатор питает сам себя; его тормоз растекается быстрее. При Ax = 1, Ay = 2, Dx = 1 посчитайте Dy, выше которого ровная ткань распадается.",
+   "m3.ask": "Порог для Dy",
+   "m4.title": "Расширьте склон",
+   "m4.body": "При Dy = 20 ткань даёт 3 пика на 30 клетках и 5 на 60. Сколько пиков на 120 клетках?",
+   "m4.ask": "Пиков на 120 клетках",
+   "m5.title": "Пики или пропорции",
+   "m5.body": "Реакция-диффузия держит свою длину волны и добавляет пики, как головы гидры; шунтирующий код хранит пропорции при любом размере.",
+   "q3.label": "Измерительный прибор",
+   "q3.hook": "Кто измеряет измеряющего?",
+   "q3.hookBody": "Мозг — самоорганизующийся прибор с тремя памятями на трёх шкалах времени; знание о нём выравнивает то, что мы знаем о мире и о себе.",
+   "k1.title": "Измеряющий внутри",
+   "k1.body": "Физика держит измеряющего вне своих теорий. Фон: мозг и есть прибор, и он перестраивает себя, измеряя.",
+   "k2.title": "Трое часов в одной клетке",
+   "k2.body": "Активность, медиатор и след подчиняются каждый своему закону, со скоростями 10, 0.5 и 0.02.",
+   "k3.title": "Каскад шкал времени",
+   "k3.body": "Активность успокаивается за 0.23 единицы времени, медиатор за 4.61. Посчитайте, сколько успокаивается самая медленная память, след.",
+   "k3.ask": "Время успокоения следа",
+   "k4.title": "Выровнять весы",
+   "k4.body": "Свои инструменты мы знаем лучше, чем свой ум. Законы, строящие мозаику, флаг или память, можно учить на ярких примерах."
+  }
+ }
+}

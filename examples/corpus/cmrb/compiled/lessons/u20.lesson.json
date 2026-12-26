@@ -1,0 +1,866 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u20",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Hippocampus; Wikipedia: Classical conditioning; Wikipedia: Eyeblink conditioning; Wikipedia: Weber–Fechner law; Wikipedia: Contingent negative variation; Wikipedia: Purkinje cell; Wikipedia: Long-term depression; Wikipedia: Dopamine; Wikipedia: Temporal difference learning",
+  "hash": "215a767876034c62",
+  "unit": "Conscious Mind, Resonant Brain lessons, u20: Adaptively timed learning. Film: c20. Pages: 1 Hippocampus (revision 1392421951), 2 Classical conditioning (revision 1383889252), 3 Eyeblink conditioning (revision 1372847045), 4 Weber–Fechner law (revision 1383347697), 5 Contingent negative variation (revision 1380734941), 6 Purkinje cell (revision 1390084976), 7 Long-term depression (revision 1379547252), 8 Dopamine (revision 1391667527), 9 Temporal difference learning (revision 1388737963)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Hippocampus&oldid=1392421951",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u20.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Hippocampus\" (revision 1392421951), \"Classical conditioning\" (revision 1383889252), \"Eyeblink conditioning\" (revision 1372847045), \"Weber–Fechner law\" (revision 1383347697), \"Contingent negative variation\" (revision 1380734941), \"Purkinje cell\" (revision 1390084976), \"Long-term depression\" (revision 1379547252), \"Dopamine\" (revision 1391667527), \"Temporal difference learning\" (revision 1388737963), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Hippocampus» (правка 1392421951), «Classical conditioning» (правка 1383889252), «Eyeblink conditioning» (правка 1372847045), «Weber–Fechner law» (правка 1383347697), «Contingent negative variation» (правка 1380734941), «Purkinje cell» (правка 1390084976), «Long-term depression» (правка 1379547252), «Dopamine» (правка 1391667527), «Temporal difference learning» (правка 1388737963), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A tone, then half a second later a puff of air, and soon I blink just before the puff. Is there a clock in me that counts?",
+       "ru": "Звук, через полсекунды струя воздуха, и скоро я моргаю прямо перед струёй. Во мне есть часы, которые считают?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "No tick at all. Many cells start together when the tone sounds; each rises and fades at its own pace, like hourglasses of every size.",
+       "ru": "Никакого тиканья. Много клеток стартуют вместе со звуком; каждая растёт и гаснет в своём темпе, как песочные часы всех размеров."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And the puff picks out the right hourglass?",
+       "ru": "А струя выбирает нужные часы?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "It strengthens the ones that were active when it came. Their sum peaks on time, wider for longer waits.",
+       "ru": "Она усиливает те, что были активны в её момент. Их сумма достигает пика вовремя и шире при долгом ожидании."
+      }
+     }
+    ]
+   },
+   {
+    "id": "weber",
+    "kind": "spectral-timing",
+    "label": {
+     "en": "Hourglasses of graded size",
+     "ru": "Песочные часы разного размера"
+    },
+    "model": "weber",
+    "isis": [
+     0.4,
+     0.8,
+     1.6
+    ]
+   },
+   {
+    "id": "two",
+    "kind": "spectral-timing",
+    "label": {
+     "en": "A rising tide at two times",
+     "ru": "Прилив в два срока"
+    },
+    "model": "two",
+    "isis": [
+     0.4,
+     1.2
+    ]
+   },
+   {
+    "id": "cereb",
+    "kind": "spectral-timing",
+    "label": {
+     "en": "Sluice blocks worn by a teaching stream",
+     "ru": "Шлюзы, стёртые обучающим потоком"
+    },
+    "model": "cerebellum",
+    "isi": 0.5
+   },
+   {
+    "id": "held",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: one site of the spectrum",
+     "ru": "Выведите сами: один узел спектра"
+    },
+    "calc": "held",
+    "args": {
+     "r": 1,
+     "A": 1,
+     "B": 1,
+     "I": 1,
+     "t": 1,
+     "C": 0.01,
+     "D": 40
+    },
+    "steps": [
+     {
+      "id": "law",
+      "eq": "dx/dt = r [−A x + (1 − B x) I]",
+      "say": {
+       "en": "A site’s activity under a held cue I; sites differ only in their rate r.",
+       "ru": "Активность узла при удерживаемом знаке I; узлы различаются только скоростью r."
+      }
+     },
+     {
+      "id": "collect",
+      "eq": "dx/dt = r [I − (A + B I) x]",
+      "value": "speed",
+      "say": {
+       "en": "Collect the terms in x: a linear law whose speed is r (A + B I).",
+       "ru": "Соберём члены с x: линейный закон со скоростью r (A + B I)."
+      }
+     },
+     {
+      "id": "rest",
+      "eq": "x∞ = I/(A + B I)",
+      "value": "xinf",
+      "say": {
+       "en": "The bracket vanishes here: every site ends at the same height.",
+       "ru": "Скобка обращается в ноль здесь: все узлы приходят к одной высоте."
+      }
+     },
+     {
+      "id": "sol",
+      "eq": "x(t) = x∞ (1 − e^(−r (A + B I) t))",
+      "value": "x",
+      "say": {
+       "en": "Only the speed differs, and that orders the spectrum in time.",
+       "ru": "Различается только скорость, и это упорядочивает спектр во времени."
+      }
+     },
+     {
+      "id": "signal",
+      "eq": "f(x∞) = x∞^n/(K^n + x∞^n)",
+      "value": "f",
+      "say": {
+       "en": "The sigmoid signal that the habituative gate then multiplies.",
+       "ru": "Сигмоидный сигнал, который затем умножает привыкающие ворота."
+      }
+     }
+    ]
+   },
+   {
+    "id": "snc",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: our dopamine sketch",
+     "ru": "Выведите сами: наш набросок дофамина"
+    },
+    "calc": "snc",
+    "args": {
+     "WPD": 1,
+     "GP": 0.2,
+     "WRP": 1,
+     "WSP": 1,
+     "WiS": 0.8,
+     "inhibition": 0.8
+    },
+    "steps": [
+     {
+      "id": "law",
+      "eq": "D = W_PD [P − Γ_P]⁺ − inhibition",
+      "say": {
+       "en": "The SNc signal: drive above a threshold, minus a timed inhibition (our sketch).",
+       "ru": "Сигнал SNc: возбуждение выше порога минус торможение во времени (наш набросок)."
+      }
+     },
+     {
+      "id": "reward",
+      "eq": "reward alone: P = W_RP, no inhibition",
+      "value": "untrained",
+      "say": {
+       "en": "An unpredicted reward bursts.",
+       "ru": "Непредсказанная награда даёт всплеск."
+      }
+     },
+     {
+      "id": "cue",
+      "eq": "trained cue: P = W_SP W_iS",
+      "value": "cue",
+      "say": {
+       "en": "After learning, the cue itself bursts.",
+       "ru": "После обучения всплеск даёт сам знак."
+      }
+     },
+     {
+      "id": "ontime",
+      "eq": "reward on time: the inhibition cancels the burst",
+      "value": "predicted",
+      "say": {
+       "en": "A predicted reward is met by its timed inhibition.",
+       "ru": "Ожидаемую награду встречает её торможение во времени."
+      }
+     },
+     {
+      "id": "omit",
+      "eq": "reward omitted: P = 0 and the inhibition stays",
+      "value": "omitted",
+      "say": {
+       "en": "A missing reward leaves the inhibition alone: a dip.",
+       "ru": "Пропавшая награда оставляет торможение одно: провал."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.hippo",
+    "type": "claim",
+    "name": "the hippocampus serves consolidation and spatial memory",
+    "provenance": "SOURCE",
+    "quote": "The hippocampus plays important roles in the consolidation of information from short-term memory to long-term memory, and in spatial memory that enables navigation.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.both",
+    "type": "claim",
+    "name": "both eyeblink procedures need the cerebellum; trace also the hippocampus",
+    "provenance": "SOURCE",
+    "quote": "While both of these procedures require the cerebellum, the trace procedure also requires the hippocampus and medial prefrontal cortex.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.isi",
+    "type": "claim",
+    "name": "the interstimulus interval runs from CS onset to US onset",
+    "provenance": "SOURCE",
+    "quote": "In any case, the time between CS onset and US onset is the interstimulus interval (ISI).",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.precedes",
+    "type": "claim",
+    "name": "the learned blink comes before the US",
+    "provenance": "SOURCE",
+    "quote": "After many CS-US pairings, an association is formed such that a learned blink, or conditioned response (CR), occurs and precedes US onset.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.spec",
+    "type": "claim",
+    "name": "our spectrum: 60 sites, rates 0.08 to 6 per s, five trials; every time computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.weber",
+    "type": "claim",
+    "name": "Weber: the noticeable difference is proportional to the magnitude",
+    "provenance": "SOURCE",
+    "quote": "Weber's law states that just noticeable difference is proportional to the magnitude of the initial stimulus.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.cnv",
+    "type": "claim",
+    "name": "the CNV occurs between a warning and an imperative stimulus",
+    "provenance": "SOURCE",
+    "quote": "The contingent negative variation (CNV) is a negative slow surface potential, as measured by electroencephalography (EEG), that occurs during the period between a warning stimulus or signal and an imperative (\"go\") stimulus.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.expect",
+    "type": "claim",
+    "name": "the CNV relates to attention and expectancy",
+    "provenance": "SOURCE",
+    "quote": "The results of these conditions suggest that the CNV is related to attention and expectancy.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.purk",
+    "type": "claim",
+    "name": "Purkinje cells inhibit the deep cerebellar nuclei",
+    "provenance": "SOURCE",
+    "quote": "Purkinje cells send inhibitory projections to the deep cerebellar nuclei, constituting the sole output of all motor coordination in the cerebellar cortex.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.release",
+    "type": "claim",
+    "name": "a timed LTD decrease in Purkinje activity releases the nucleus to blink",
+    "provenance": "SOURCE",
+    "quote": "Therefore, an LTD-mediated decrease in PC activity at the appropriate time during a CS-US interval could release the INP from tonic inhibition and allow for execution of a CR.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.ltd",
+    "type": "claim",
+    "name": "cerebellar LTD at the parallel fibre-Purkinje synapse",
+    "provenance": "SOURCE",
+    "quote": "The result of the underlying-LTD molecular mechanism in cerebellum is the phosphorylation of AMPA glutamate receptors and their elimination from the surface of the parallel fiber-Purkinje cell (PF-PC) synapse.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.distort",
+    "type": "claim",
+    "name": "without cerebellar learning the timing of the response is distorted",
+    "provenance": "SOURCE",
+    "quote": "Mice took significantly longer to produce CRs, and the timing and gain of the response were distorted  (Chen et al., 1996).",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.cerebT",
+    "type": "claim",
+    "name": "our cerebellar toy: the response timed by Purkinje inhibition lifted at the learned time; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.siteT",
+    "type": "claim",
+    "name": "our site: r = 1, A = B = I = 1, n = 8, K = 0.3; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.rpe",
+    "type": "claim",
+    "name": "dopamine signals reward prediction error",
+    "provenance": "SOURCE",
+    "quote": "In the context of reward-related learning, dopamine also functions as a reward prediction error signal, that is, the degree to which the value of a reward is unexpected.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.backprop",
+    "type": "claim",
+    "name": "the burst moves back to the earliest reliable cue",
+    "provenance": "SOURCE",
+    "quote": "Over time this increase in firing back propagated to the earliest reliable stimulus for the reward.",
+    "anchor": {
+     "page": 9
+    }
+   },
+   {
+    "id": "c.sncT",
+    "type": "claim",
+    "name": "our SNc sketch: W_PD = 1, Γ_P = 0.2, W_iS = 0.8, timed inhibition 0.8; the book prints no equation",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n5"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.both",
+    "also": [
+     "c.hippo",
+     "c.precedes"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.spec",
+    "also": [
+     "c.isi"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "weber",
+     "step": 1
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.spec",
+    "also": [
+     "c.isi"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "weber",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "weber",
+     "ask": {
+      "what": "width",
+      "i": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.weber",
+    "also": [
+     "c.spec"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "weber",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "weber",
+     "ask": {
+      "what": "ratio",
+      "i": 3
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.weber",
+    "also": [
+     "c.spec"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "weber",
+     "step": 3
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "derive",
+    "type": "evidence",
+    "claim": "c.expect",
+    "also": [
+     "c.spec"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "two",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "two",
+     "ask": {
+      "what": "at",
+      "k": 2
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.cnv",
+    "also": [
+     "c.expect",
+     "c.spec"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "two",
+     "step": 2
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.purk",
+    "also": [
+     "c.cerebT"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "cereb",
+     "step": 0
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.release",
+    "also": [
+     "c.ltd",
+     "c.cerebT"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "cereb",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cereb",
+     "ask": {
+      "what": "onset",
+      "ablated": true
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.distort",
+    "also": [
+     "c.both",
+     "c.cerebT"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "cereb",
+     "step": 1
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "formula",
+    "type": "concept",
+    "claim": "c.siteT",
+    "also": [
+     "c.spec"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "held",
+     "step": 1
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.siteT",
+    "also": [
+     "c.spec"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "held",
+     "step": 0
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "held",
+     "ask": {
+      "what": "steps"
+     },
+     "items": [
+      "law",
+      "collect",
+      "rest",
+      "sol",
+      "signal"
+     ],
+     "values": {
+      "law": "law",
+      "collect": "collect",
+      "rest": "rest",
+      "sol": "sol",
+      "signal": "signal"
+     },
+     "labels": {
+      "law": {
+       "en": "the law of a site",
+       "ru": "закон узла"
+      },
+      "collect": {
+       "en": "collect the terms in x",
+       "ru": "собрать члены с x"
+      },
+      "rest": {
+       "en": "the common height",
+       "ru": "общая высота"
+      },
+      "sol": {
+       "en": "the solution in time",
+       "ru": "решение во времени"
+      },
+      "signal": {
+       "en": "the sigmoid signal",
+       "ru": "сигмоидный сигнал"
+      }
+     }
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.siteT",
+    "also": [
+     "c.spec"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "held",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "held",
+     "ask": {
+      "what": "value",
+      "key": "x"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "formula",
+    "type": "concept",
+    "claim": "c.rpe",
+    "also": [
+     "c.sncT"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "snc",
+     "step": 2
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.backprop",
+    "also": [
+     "c.sncT"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "snc",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "snc",
+     "ask": {
+      "what": "value",
+      "key": "cue"
+     },
+     "digits": 1
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Adaptively timed learning",
+   "q1.label": "Timing without a clock",
+   "q1.hook": "Who counts the half second?",
+   "q1.hookBody": "A spectrum of cells, each rising and fading at its own rate, learns when a reward comes; their sum peaks on time and widens in proportion.",
+   "n1.title": "A blink before the puff",
+   "n1.body": "Figure learns to blink just before a puff of air. Ground: no clock ticks; many cells start together and fade at their own pace.",
+   "n2.title": "The peak lands on time",
+   "n2.body": "Trained at intervals 0.4, 0.8 and 1.6 s, the recalled response peaks at 0.379, 0.754 and 1.504 s: just before each reward.",
+   "n3.title": "How wide is the peak?",
+   "n3.body": "At 0.4 s the full width at half the peak is 0.254 s. Compute the width for the interval of 0.8 s.",
+   "n3.ask": "Width at the 0.8 s interval",
+   "n4.title": "Width in proportion",
+   "n4.body": "Divide each width by its peak time. At 0.4 s the fraction is 0.669, at 0.8 s it is 0.578. Compute it for 1.6 s.",
+   "n4.ask": "Width over peak at 1.6 s",
+   "n5.title": "A Weber law of time",
+   "n5.body": "Longer waits give later, wider peaks, the width roughly in proportion to the wait, as Weber found for noticeable differences.",
+   "q2.label": "Waiting without giving up",
+   "q2.hook": "Why not quit too early?",
+   "q2.hookBody": "A timed inhibition holds the alarm while a reward is expected; the cerebellum times the response itself, and without it the response comes early.",
+   "m1.title": "Two intervals, two peaks",
+   "m1.body": "Trials alternate between 0.4 s and 1.2 s. The first recalled peak comes at 0.379 s. When does the second come?",
+   "m1.ask": "Time of the second peak",
+   "m2.title": "A watchdog on a leash",
+   "m2.body": "While a reward is due, the timed output holds back the orienting alarm, so an expected delay is not mistaken for failure. The CNV marks such waiting.",
+   "m3.title": "Sluices in the cerebellum",
+   "m3.body": "Purkinje cells hold the deep nuclei shut. In our toy, trained at 0.5 s, the blink starts at 0.377 s and peaks at 0.52 s.",
+   "m4.title": "Remove the cortex",
+   "m4.body": "Learning lifts Purkinje inhibition just before the reward. Ablate the cerebellar cortex and the nucleus is never held. When does the blink start?",
+   "m4.ask": "Onset without the cortex",
+   "m5.title": "Two timers together",
+   "m5.body": "Without the cortex the blink comes early and untimed. The hippocampus bridges the gap for attention; the cerebellum times the act.",
+   "q3.label": "Work it yourself",
+   "q3.hook": "Derive the timing laws",
+   "q3.hookBody": "One site of the spectrum under a held cue, step by step; then our sketch of the dopamine signal for a cue, a reward and a missing reward.",
+   "k1.title": "One hourglass",
+   "k1.body": "A site’s activity under a held cue: every site has the same law, and only its rate r differs.",
+   "k2.title": "Order the derivation",
+   "k2.body": "From the law of a site to its height, its course in time and its signal. Put the lines in order.",
+   "k3.title": "After one second",
+   "k3.body": "Every site ends at 0.5, at speed r (A + B I) = 2 here. Compute this site’s activity at t = 1.",
+   "k3.ask": "Activity at t = 1",
+   "k4.title": "A canal lock for dopamine",
+   "k4.body": "Our sketch: the signal is drive above a threshold, minus a timed inhibition. An unpredicted reward bursts at 0.8.",
+   "k5.title": "The burst moves back",
+   "k5.body": "After training the cue drives P = W_SP W_iS. Compute the burst the cue itself now gives.",
+   "k5.ask": "Burst at the trained cue"
+  },
+  "ru": {
+   "title": "Обучение, рассчитанное во времени",
+   "q1.label": "Время без часов",
+   "q1.hook": "Кто отсчитывает полсекунды?",
+   "q1.hookBody": "Спектр клеток, каждая растёт и гаснет в своём темпе, выучивает срок награды; их сумма достигает пика вовремя и расширяется пропорционально.",
+   "n1.title": "Моргнуть до струи",
+   "n1.body": "Фигура учится моргать прямо перед струёй воздуха. Фон: часы не тикают; много клеток стартуют вместе и гаснут в своём темпе.",
+   "n2.title": "Пик приходит вовремя",
+   "n2.body": "После обучения на интервалах 0.4, 0.8 и 1.6 с отклик достигает пика в 0.379, 0.754 и 1.504 с: чуть раньше каждой награды.",
+   "n3.title": "Насколько широк пик?",
+   "n3.body": "При 0.4 с полная ширина на половине пика 0.254 с. Посчитайте ширину для интервала 0.8 с.",
+   "n3.ask": "Ширина при интервале 0.8 с",
+   "n4.title": "Ширина пропорциональна",
+   "n4.body": "Разделите каждую ширину на время пика. При 0.4 с доля 0.669, при 0.8 с 0.578. Посчитайте её для 1.6 с.",
+   "n4.ask": "Ширина к пику при 1.6 с",
+   "n5.title": "Закон Вебера для времени",
+   "n5.body": "Долгое ожидание даёт поздние и широкие пики, ширина примерно пропорциональна ожиданию, как Вебер нашёл для заметных различий.",
+   "q2.label": "Ждать и не сдаваться",
+   "q2.hook": "Почему не бросить рано?",
+   "q2.hookBody": "Торможение во времени сдерживает тревогу, пока награду ждут; мозжечок сам рассчитывает ответ, а без него ответ приходит рано.",
+   "m1.title": "Два интервала, два пика",
+   "m1.body": "Пробы чередуют 0.4 с и 1.2 с. Первый пик отклика приходит в 0.379 с. Когда приходит второй?",
+   "m1.ask": "Время второго пика",
+   "m2.title": "Сторож на поводке",
+   "m2.body": "Пока награда ожидается, рассчитанный выход сдерживает тревогу ориентировки, и ожидаемая задержка не считается провалом. Такое ожидание отмечает УНВ.",
+   "m3.title": "Шлюзы мозжечка",
+   "m3.body": "Клетки Пуркинье держат глубокие ядра закрытыми. В нашей игрушке после обучения на 0.5 с моргание начинается в 0.377 с и достигает пика в 0.52 с.",
+   "m4.title": "Удалите кору",
+   "m4.body": "Обучение снимает торможение Пуркинье прямо перед наградой. Удалите кору мозжечка, и ядро ничто не держит. Когда начнётся моргание?",
+   "m4.ask": "Начало без коры",
+   "m5.title": "Два таймера вместе",
+   "m5.body": "Без коры моргание приходит рано и не вовремя. Гиппокамп держит паузу для внимания; мозжечок рассчитывает действие.",
+   "q3.label": "Выведите сами",
+   "q3.hook": "Выведите узел и провал",
+   "q3.hookBody": "Один узел спектра при удерживаемом знаке, шаг за шагом; затем наш набросок сигнала дофамина для знака, награды и пропавшей награды.",
+   "k1.title": "Одни песочные часы",
+   "k1.body": "Активность узла при удерживаемом знаке: у всех узлов один закон, и различается только скорость r.",
+   "k2.title": "Расставьте вывод",
+   "k2.body": "От закона узла к его высоте, ходу во времени и сигналу. Расставьте строки по порядку.",
+   "k3.title": "Через секунду",
+   "k3.body": "Все узлы приходят к 0.5, здесь со скоростью r (A + B I) = 2. Посчитайте активность узла при t = 1.",
+   "k3.ask": "Активность при t = 1",
+   "k4.title": "Шлюз для дофамина",
+   "k4.body": "Наш набросок: сигнал — это возбуждение выше порога минус торможение во времени. Непредсказанная награда даёт всплеск 0.8.",
+   "k5.title": "Всплеск сдвигается назад",
+   "k5.body": "После обучения знак даёт P = W_SP W_iS. Посчитайте всплеск, который теперь даёт сам знак.",
+   "k5.ask": "Всплеск на обученном знаке"
+  }
+ }
+}

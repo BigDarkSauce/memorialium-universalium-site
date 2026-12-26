@@ -1,0 +1,720 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u13",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Optical flow; Wikipedia: Smooth pursuit; Wikipedia: Log-polar coordinates; Wikipedia: Efference copy; Wikipedia: Two-streams hypothesis",
+  "hash": "688fee7790bf1906",
+  "unit": "Conscious Mind, Resonant Brain lessons, u13: Tracking, heading and steering. Film: c13. Pages: 1 Optical flow (revision 1384537808), 2 Smooth pursuit (revision 1373945837), 3 Log-polar coordinates (revision 1373442006), 4 Efference copy (revision 1374757793), 5 Two-streams hypothesis (revision 1386974771)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Optical_flow&oldid=1384537808",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u13.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Optical flow\" (revision 1384537808), \"Smooth pursuit\" (revision 1373945837), \"Log-polar coordinates\" (revision 1373442006), \"Efference copy\" (revision 1374757793), \"Two-streams hypothesis\" (revision 1386974771), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Optical flow» (правка 1384537808), «Smooth pursuit» (правка 1373945837), «Log-polar coordinates» (правка 1373442006), «Efference copy» (правка 1374757793), «Two-streams hypothesis» (правка 1386974771), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Driving at night, the snow streams out of one point ahead of me. Why that point?",
+       "ru": "Ночью снег в фарах летит из одной точки впереди. Почему именно из неё?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Because you are heading there. Every flake moves away from the place you are going, near ones faster than far ones.",
+       "ru": "Потому что ты едешь туда. Каждая снежинка уходит от места, куда ты движешься, ближние быстрее дальних."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And a deer crossing the road?",
+       "ru": "А олень, перебегающий дорогу?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "For the deer you must do the opposite: subtract the streaming background, not add it.",
+       "ru": "Для оленя нужно обратное: вычесть летящий фон, а не сложить его."
+      }
+     }
+    ]
+   },
+   {
+    "id": "inst",
+    "kind": "flow-field",
+    "label": {
+     "en": "A skimmer and a sieve",
+     "ru": "Шумовка и сито"
+    },
+    "model": "instruments"
+   },
+   {
+    "id": "snow",
+    "kind": "flow-field",
+    "label": {
+     "en": "Snow in the headlights",
+     "ru": "Снег в фарах"
+    },
+    "model": "snow",
+    "Tz": 2,
+    "x": 0.1,
+    "depths": [
+     2,
+     5,
+     20
+    ],
+    "Tx": 0.2,
+    "omega": 1
+   },
+   {
+    "id": "lp",
+    "kind": "flow-field",
+    "label": {
+     "en": "A shell unrolled on wax",
+     "ru": "Раковина, развёрнутая на воске"
+    },
+    "model": "logpolar",
+    "flows": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0.5
+     ]
+    ]
+   },
+   {
+    "id": "steer",
+    "kind": "flow-field",
+    "label": {
+     "en": "Sand heaped and scooped",
+     "ru": "Песок насыпан и вычерпан"
+    },
+    "model": "steer",
+    "heading": 0,
+    "goal": 20,
+    "steps": 4,
+    "obstacle": 5
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.flow",
+    "type": "claim",
+    "name": "optic flow: apparent motion caused by the observer’s own motion",
+    "provenance": "SOURCE",
+    "quote": "Optical flow or optic flow is the pattern of apparent motion of objects, surfaces, and edges in a visual scene caused by the relative motion between an observer and a scene.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.foe",
+    "type": "claim",
+    "name": "retinal velocities radiate from a focus of expansion in the direction of travel",
+    "provenance": "SOURCE",
+    "quote": "Army Air Forces, first identified that retinal velocities radiate from a \"focus of expansion\" in the direction of travel.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.navig",
+    "type": "claim",
+    "name": "optic flow serves tracking and navigation alike",
+    "provenance": "SOURCE",
+    "quote": "Optical flow was used by robotics researchers in many areas such as: object detection and tracking, image dominant plane extraction, movement detection, robot navigation and visual odometry.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.pursuit",
+    "type": "claim",
+    "name": "smooth pursuit keeps the eyes on a moving object",
+    "provenance": "SOURCE",
+    "quote": "In the scientific study of vision, smooth pursuit describes a type of eye movement in which the eyes remain fixated on a moving object.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.efference",
+    "type": "claim",
+    "name": "an efference copy shields perception from self-induced effects",
+    "provenance": "SOURCE",
+    "quote": "It can be collated with the (reafferent) sensory input that results from the agent's movement, enabling a comparison of actual movement with desired movement, and a shielding of perception from particular self-induced effects on the sensory input to achieve perceptual stability.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.corollary",
+    "type": "claim",
+    "name": "efference copy is also called corollary discharge",
+    "provenance": "SOURCE",
+    "quote": "An equivalent term with a different history is corollary discharge.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.logpolar",
+    "type": "claim",
+    "name": "log-polar coordinates: the logarithm of the distance and an angle",
+    "provenance": "SOURCE",
+    "quote": "Log-polar coordinates in the plane consist of a pair of real numbers (ρ,θ), where ρ is the logarithm of the distance between a given point and the origin and θ is the angle between a line of reference (the x-axis) and the line through the origin and the point.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.retina",
+    "type": "claim",
+    "name": "retinal receptors resemble a spiral coordinate system",
+    "provenance": "SOURCE",
+    "quote": "Also, the photo receptors in the retina in the human eye are distributed in a way that has big similarities with the spiral coordinate system.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.dorsal",
+    "type": "claim",
+    "name": "the dorsal stream guides actions and knows where things are",
+    "provenance": "SOURCE",
+    "quote": "The dorsal stream is proposed to be involved in the guidance of actions and recognizing where objects are in space.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.cells",
+    "type": "claim",
+    "name": "our linear cells: navigation adds centre and surround, tracking subtracts the surround; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.pinhole",
+    "type": "claim",
+    "name": "the standard pinhole flow u = (x Tz − Tx)/Z with unit focal length; our walker’s numbers computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.stars",
+    "type": "claim",
+    "name": "our STARS steering: Gaussian peaks for heading and goal, a dip for the obstacle; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n6"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.flow",
+    "also": [
+     "c.foe"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "mechanism",
+    "claim": "c.navig",
+    "also": [
+     "c.cells"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "inst",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.cells",
+    "also": [
+     "c.navig"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "inst",
+     "step": 0
+    },
+    "act": {
+     "plate": "inst",
+     "form": "pick",
+     "ask": {
+      "what": "track"
+     },
+     "options": [
+      "uni",
+      "still",
+      "against"
+     ],
+     "choices": [
+      "uni",
+      "still",
+      "against"
+     ],
+     "values": {
+      "uni": 1,
+      "still": 2,
+      "against": 3
+     },
+     "labels": {
+      "uni": {
+       "en": "uniform drift",
+       "ru": "общий снос"
+      },
+      "still": {
+       "en": "object on a still background",
+       "ru": "предмет на стоящем фоне"
+      },
+      "against": {
+       "en": "object against the background",
+       "ru": "предмет против фона"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.pinhole",
+    "also": [
+     "c.flow"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "snow",
+     "step": 0
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.pinhole",
+    "also": [
+     "c.foe"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "snow",
+     "step": 0
+    },
+    "act": {
+     "plate": "snow",
+     "form": "value",
+     "ask": {
+      "what": "u",
+      "i": 3
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.foe",
+    "also": [
+     "c.pinhole"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "snow",
+     "step": 1
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.pursuit",
+    "also": [
+     "c.pinhole"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "snow",
+     "step": 1
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.pinhole",
+    "also": [
+     "c.pursuit"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "snow",
+     "step": 2
+    },
+    "act": {
+     "plate": "snow",
+     "form": "value",
+     "ask": {
+      "what": "shift",
+      "i": 3
+     },
+     "digits": 1,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "mechanism",
+    "claim": "c.efference",
+    "also": [
+     "c.corollary"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "snow",
+     "step": 2
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.logpolar",
+    "also": [
+     "c.retina"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "lp",
+     "step": 1
+    },
+    "act": {
+     "plate": "lp",
+     "form": "value",
+     "ask": {
+      "what": "dir",
+      "i": 4
+     },
+     "digits": 1,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.retina",
+    "also": [
+     "c.logpolar"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "lp",
+     "step": 1
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.dorsal",
+    "also": [
+     "c.stars"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "steer",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.stars",
+    "also": [
+     "c.dorsal"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "steer",
+     "step": 1
+    },
+    "act": {
+     "plate": "steer",
+     "form": "value",
+     "ask": {
+      "what": "seq",
+      "i": 3
+     },
+     "digits": 1,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.stars",
+    "also": [
+     "c.dorsal"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "steer",
+     "step": 1
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.stars",
+    "also": [
+     "c.navig"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "steer",
+     "step": 2
+    },
+    "act": {
+     "plate": "steer",
+     "form": "value",
+     "ask": {
+      "what": "avoid"
+     },
+     "digits": 1,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.dorsal",
+    "also": [
+     "c.stars"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "steer",
+     "step": 2
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Tracking, heading and steering",
+   "q1.label": "Subtract or add",
+   "q1.hook": "Where am I heading?",
+   "q1.hookBody": "Navigation adds flow over the whole field to find the point it streams from; tracking subtracts the background to isolate an object.",
+   "q2.label": "Turning the head",
+   "q2.hook": "Why not trust the flow?",
+   "q2.hookBody": "A turning eye adds flow that ignores depth and drags the zero of the flow aside. A log-polar map turns spirals into straight lines.",
+   "q3.label": "Goals attract, obstacles repel",
+   "q3.hook": "Which way to steer?",
+   "q3.hookBody": "Heading and goal each heap up a Gaussian; an obstacle scoops one out. The walker steers to the highest peak, again and again.",
+   "n1.title": "Snow from one point",
+   "n1.body": "Figure sees the snow stream out of one point ahead. Ground: that point is where you are heading; a crossing deer needs the opposite operation.",
+   "n2.title": "The skimmer adds",
+   "n2.body": "A navigation cell adds centre and surround: 2 for a uniform drift, only 1 when an object moves alone. It is built for the whole field.",
+   "n3.title": "Which scene drives the sieve?",
+   "n3.body": "A tracking cell subtracts its surround from its centre, each as preferred minus opposite direction. Which scene drives it hardest?",
+   "n4.title": "Near flakes rush",
+   "n4.body": "Walking at 2 m/s, a point 0.1 rad off the focus moves at u = x Tz/Z: 0.100 at 2 m, 0.040 at 5 m.",
+   "n5.title": "A far point",
+   "n5.body": "Speed falls with depth, but the direction always points away from the focus. Compute the image speed of the same point at 20 m.",
+   "n5.ask": "Image speed at 20 m, rad/s",
+   "n6.title": "Zero at every depth",
+   "n6.body": "Step sideways at 0.2 m/s: the focus moves to x0 = Tx/Tz = 0.100 rad, where flow is zero at every depth. That zero is the heading.",
+   "m1.title": "The eye turns too",
+   "m1.body": "Pursuing a target, the eye rotates. Rotation adds flow that does not depend on depth, so it no longer cancels at the true focus.",
+   "m2.title": "A false focus",
+   "m2.body": "A 1°/s head turn moves the zero to x* = x0 + ωZ/Tz: 1.0° at 2 m, 2.5° at 5 m. Compute the shift at 20 m.",
+   "m2.ask": "Shift of the false focus at 20 m, degrees",
+   "m3.title": "Subtract the eye’s own turn",
+   "m3.body": "Every depth gives its own false focus, so the flow alone misleads. A copy of the eye’s own command lets the brain remove the rotation.",
+   "m4.title": "Spirals become straight",
+   "m4.body": "On the log-polar map a centred flow (k + iΩ)z becomes the same vector everywhere: expansion 0.0°, rotation 90.0°. Compute it for k = 1, Ω = 0.5.",
+   "m4.ask": "Direction of the half-turning spiral, degrees",
+   "m5.title": "One direction per flow",
+   "m5.body": "Each spiral of motion is one straight, uniform cortical flow, so cells tuned to one direction can read expansion, rotation and spiral alike.",
+   "k1.title": "Two heaps of sand",
+   "k1.body": "Heading 0° and goal 20° each heap up a Gaussian of width 20. Their sum peaks halfway, at 10.0°: the walker turns that way.",
+   "k2.title": "Steer, then steer again",
+   "k2.body": "The peak becomes the new heading and the sum is drawn again: 10.0°, then 15.0°. Compute the heading after the third step.",
+   "k2.ask": "Heading after the third step, degrees",
+   "k3.title": "Halfway each time",
+   "k3.body": "With equal widths each step goes halfway to the goal: 10.0, 15.0, 17.5, 18.8. The walker homes in without overshooting.",
+   "k4.title": "An obstacle at 5°",
+   "k4.body": "Now an obstacle scoops a narrow Gaussian, width 10 and weight 0.6, out of the sum at 5°. Where is the peak the walker steers to?",
+   "k4.ask": "The peak with the obstacle, degrees",
+   "k5.title": "Pushed past the obstacle",
+   "k5.body": "The dip at the obstacle pushes the peak away from it, close to the goal. Attraction and repulsion are read from one population of tuned cells."
+  },
+  "ru": {
+   "title": "Слежение, курс и руль",
+   "q1.label": "Вычесть или сложить",
+   "q1.hook": "Куда я еду?",
+   "q1.hookBody": "Навигация складывает поток по всему полю, чтобы найти точку его истока; слежение вычитает фон, чтобы выделить предмет.",
+   "q2.label": "Поворот головы",
+   "q2.hook": "Почему не верить потоку?",
+   "q2.hookBody": "Поворот глаза добавляет поток без глубины и сдвигает ноль потока. Логполярная карта превращает спирали в прямые.",
+   "q3.label": "Цели манят, преграды гонят",
+   "q3.hook": "Куда повернуть руль?",
+   "q3.hookBody": "Курс и цель насыпают по гауссиане, преграда вычерпывает свою. Идущий правит на высший пик, снова и снова.",
+   "n1.title": "Снег из одной точки",
+   "n1.body": "Фигура видит, как снег летит из одной точки. Фон: туда ты и едешь; для перебегающего оленя нужна обратная операция.",
+   "n2.title": "Шумовка складывает",
+   "n2.body": "Клетка навигации складывает центр и окружение: 2 при общем сносе, лишь 1, когда движется один предмет. Она создана для всего поля.",
+   "n3.title": "Какую сцену любит сито?",
+   "n3.body": "Клетка слежения вычитает окружение из центра, каждое как «своё минус встречное» направление. Какая сцена возбуждает её сильнее?",
+   "n4.title": "Ближние мчатся, дальние ползут",
+   "n4.body": "Шагая со скоростью 2 м/с, точка в 0.1 рад от фокуса движется с u = x Tz/Z: 0.100 на 2 м, 0.040 на 5 м.",
+   "n5.title": "Дальняя точка",
+   "n5.body": "Скорость падает с глубиной, а направление всегда от фокуса. Посчитайте скорость той же точки на глубине 20 м.",
+   "n5.ask": "Скорость в изображении на 20 м, рад/с",
+   "n6.title": "Ноль на любой глубине",
+   "n6.body": "Шагните вбок со скоростью 0.2 м/с, и фокус уйдёт в x0 = Tx/Tz = 0.100 рад, где поток равен нулю на любой глубине. Этот ноль и есть курс.",
+   "m1.title": "Глаз тоже поворачивается",
+   "m1.body": "Следя за целью, глаз поворачивается. Вращение добавляет поток, не зависящий от глубины, и он уже не гасится в истинном фокусе.",
+   "m2.title": "Ложный фокус",
+   "m2.body": "Поворот головы 1°/с сдвигает ноль в x* = x0 + ωZ/Tz: на 1.0° на 2 м, на 2.5° на 5 м. Посчитайте сдвиг на 20 м.",
+   "m2.ask": "Сдвиг ложного фокуса на 20 м, градусы",
+   "m3.title": "Вычесть собственный поворот",
+   "m3.body": "Каждая глубина даёт свой ложный фокус, и один поток вводит в заблуждение. Копия собственной команды глазу позволяет мозгу убрать вращение.",
+   "m4.title": "Спирали выпрямляются",
+   "m4.body": "На логполярной карте поток (k + iΩ)z с центром даёт везде один вектор: расширение 0.0°, вращение 90.0°. Посчитайте для k = 1, Ω = 0.5.",
+   "m4.ask": "Направление полуспирали, градусы",
+   "m5.title": "Одно направление на поток",
+   "m5.body": "Каждая спираль движения — один прямой однородный поток в коре, и клетки одного направления читают расширение, вращение и спираль одинаково.",
+   "k1.title": "Две кучи песка",
+   "k1.body": "Курс 0° и цель 20° насыпают по гауссиане шириной 20. Сумма достигает пика посередине, на 10.0°: туда идущий и поворачивает.",
+   "k2.title": "Поверни и снова поверни",
+   "k2.body": "Пик становится новым курсом, и сумму строят заново: 10.0°, затем 15.0°. Посчитайте курс после третьего шага.",
+   "k2.ask": "Курс после третьего шага, градусы",
+   "k3.title": "Каждый раз на полпути",
+   "k3.body": "При равных ширинах каждый шаг проходит полпути до цели: 10.0, 15.0, 17.5, 18.8. Идущий подходит к цели без перелёта.",
+   "k4.title": "Преграда на 5°",
+   "k4.body": "Теперь преграда вычерпывает из суммы узкую гауссиану, ширина 10, вес 0.6, на 5°. Где пик, на который правит идущий?",
+   "k4.ask": "Пик с преградой, градусы",
+   "k5.title": "Отброшен за преграду",
+   "k5.body": "Провал у преграды отталкивает пик от неё, ближе к цели. Притяжение и отталкивание читаются из одной популяции настроенных клеток."
+  }
+ }
+}

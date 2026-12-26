@@ -17,6 +17,8 @@
 import { gsd } from '../../../core/cmrb/learn.js';
 import * as S from '../../../core/cmrb/shunting.js';
 import * as G from '../../../core/cmrb/gate.js';
+import * as T from '../../../core/cmrb/timing.js';
+import * as CG from '../../../core/cmrb/cogem.js';
 import { makeKind, num, isNum, isNums, pos } from './cmrb-view.js';
 
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
@@ -25,6 +27,9 @@ export const CALCS = Object.freeze({
   hyper: { ok: (a) => isNums(a.I, 0, 1e4, 2, 10) && pos(a.A) && pos(a.B) && pos(a.C), run: (a) => { const r = S.hyperpolarizing(a.I, a); return { I: sum(a.I), level: r.level, silence: a.I.length - 1, ...Object.fromEntries(r.x.map((v, i) => [`x${i + 1}`, v])) }; }, inputs: (a) => `I = (${a.I.join(', ')}), A = ${a.A}, B = ${a.B}, C = ${a.C}` },
   shunt: { ok: (a) => isNums(a.I, 0, 1e4, 2, 8) && pos(a.A) && pos(a.B), run: (a) => { const r = S.equilibrium(a.I, a); return { I: sum(a.I), total: r.total, ...Object.fromEntries(r.x.map((v, i) => [`x${i + 1}`, v])), ...Object.fromEntries(r.theta.map((v, i) => [`theta${i + 1}`, v])) }; }, inputs: (a) => `I = (${a.I.join(', ')}), A = ${a.A}, B = ${a.B}` },
   mtm: { ok: (a) => pos(a.A) && pos(a.B) && isNum(a.S, 0, 1e3), run: (a) => G.steady(a.S, a), inputs: (a) => `A = ${a.A}, B = ${a.B}, S = ${a.S}` },
+  // u20 (c20): a spectral timing site under a held step (timing.js heldStep, sigmoid, gateSteady), and our SNc sketch (cogem.js rewardFilter)
+  held: { ok: (a) => pos(a.r) && pos(a.A) && isNum(a.B, 0, 10) && pos(a.I) && isNum(a.t, 0, 100) && pos(a.C) && pos(a.D), run: (a) => { const h = T.heldStep(a.t, a.r, a); const f = T.sigmoid(h.xInf); return { xinf: h.xInf, speed: h.rate, x: h.x, f, y: T.gateSteady(f, a.C, a.D).y }; }, inputs: (a) => `r = ${a.r}, A = ${a.A}, B = ${a.B}, I = ${a.I}, t = ${a.t}, C = ${a.C}, D = ${a.D}` },
+  snc: { ok: (a) => ['WPD', 'GP', 'WRP', 'WSP', 'WiS', 'inhibition'].every((k) => isNum(a[k], 0, 10)), run: (a) => ({ Preward: a.WRP, Pcue: a.WSP * a.WiS, ...CG.rewardFilter(a) }), inputs: (a) => `W_PD = ${a.WPD}, Γ_P = ${a.GP}, W_RP = ${a.WRP}, W_SP = ${a.WSP}, W_iS = ${a.WiS}, inhibition = ${a.inhibition}` },
 });
 const calcOf = (p) => CALCS[p?.calc] ?? null;
 const valuesOf = (p) => calcOf(p).run(p.args);

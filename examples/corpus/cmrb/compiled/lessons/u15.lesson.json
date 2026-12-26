@@ -1,0 +1,665 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u15",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Binocular disparity; Wikipedia: Stereopsis; Wikipedia: Correspondence problem; Wikipedia: Random dot stereogram; Wikipedia: Binocular rivalry; Wikipedia: Neural adaptation",
+  "hash": "0cbd9e64550b2964",
+  "unit": "Conscious Mind, Resonant Brain lessons, u15: Seeing in depth. Film: c15. Pages: 1 Binocular disparity (revision 1384919661), 2 Stereopsis (revision 1382746008), 3 Correspondence problem (revision 1360637230), 4 Random dot stereogram (revision 1386653569), 5 Binocular rivalry (revision 1325639342), 6 Neural adaptation (revision 1351325233)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Binocular_disparity&oldid=1384919661",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u15.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Binocular disparity\" (revision 1384919661), \"Stereopsis\" (revision 1382746008), \"Correspondence problem\" (revision 1360637230), \"Random dot stereogram\" (revision 1386653569), \"Binocular rivalry\" (revision 1325639342), \"Neural adaptation\" (revision 1351325233), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Binocular disparity» (правка 1384919661), «Stereopsis» (правка 1382746008), «Correspondence problem» (правка 1360637230), «Random dot stereogram» (правка 1386653569), «Binocular rivalry» (правка 1325639342), «Neural adaptation» (правка 1351325233), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Two lanterns cast threads at a row of pins. Each thread could end on any pin. How do my eyes know which pin each one meant?",
+       "ru": "Два фонаря бросают нити к ряду булавок. Каждая нить могла бы кончиться на любой. Как глаза знают, какую булавку она имела в виду?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "They try every pairing, then let the pairings on one thread fight. Only one bead may stay on each thread.",
+       "ru": "Они пробуют все пары и дают парам на одной нити бороться. На каждой нити может остаться лишь одна бусина."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And if the two pictures are too different to pair at all?",
+       "ru": "А если две картинки слишком разные, чтобы сойтись?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then they take turns, like two fires sharing one draught.",
+       "ru": "Тогда они чередуются, как два костра на одной тяге."
+      }
+     }
+    ]
+   },
+   {
+    "id": "geo",
+    "kind": "disparity",
+    "label": {
+     "en": "Two lanterns, two threads",
+     "ru": "Два фонаря, две нити"
+    },
+    "model": "geometry",
+    "I": 0.065,
+    "Z": [
+     1,
+     2
+    ],
+    "dZ": 0.01
+   },
+   {
+    "id": "pairs",
+    "kind": "disparity",
+    "label": {
+     "en": "Every possible pairing",
+     "ru": "Все возможные пары"
+    },
+    "model": "pairs",
+    "ns": [
+     3,
+     4,
+     6
+    ]
+   },
+   {
+    "id": "filt",
+    "kind": "disparity",
+    "label": {
+     "en": "One bead per thread",
+     "ru": "Одна бусина на нить"
+    },
+    "model": "filter"
+   },
+   {
+    "id": "scales",
+    "kind": "disparity",
+    "label": {
+     "en": "Two sand piles merge or not",
+     "ru": "Две кучи песка: слиться или нет"
+    },
+    "model": "scales",
+    "D": 1.5,
+    "sigmas": [
+     0.5,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "riv",
+    "kind": "disparity",
+    "label": {
+     "en": "Two fires, one draught",
+     "ru": "Два костра, одна тяга"
+    },
+    "model": "rivalry",
+    "signals": [
+     1,
+     2
+    ],
+    "A": 0.5,
+    "lambda": 1
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.disp",
+    "type": "claim",
+    "name": "binocular disparity: the difference between the two eyes’ images",
+    "provenance": "SOURCE",
+    "quote": "Binocular disparity is the difference between the images from the left and right eyes.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.horiz",
+    "type": "claim",
+    "name": "horizontal disparity comes from the eyes’ different directions and gives depth",
+    "provenance": "SOURCE",
+    "quote": "horizontal disparity: a difference caused by the left and right eyes looking from slightly different directions, which can cause depth differences between objects to be perceived;",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.stereo",
+    "type": "claim",
+    "name": "stereopsis rests mostly on binocular disparity",
+    "provenance": "SOURCE",
+    "quote": "The largest component of stereopsis is stereopsis from binocular disparity, which is enabled through binocular vision.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.corr",
+    "type": "claim",
+    "name": "finding corresponding points is the correspondence problem",
+    "provenance": "SOURCE",
+    "quote": "Finding corresponding pixels in stereo images is known as the correspondence problem.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.rds",
+    "type": "claim",
+    "name": "random dots alone give depth through stereopsis",
+    "provenance": "SOURCE",
+    "quote": "A random-dot stereogram (RDS) is stereo pair of images of random dots that, when viewed with the aid of a stereoscope, or with the eyes focused on a point in front of or behind the images, produces a sensation of depth due to stereopsis, with objects appearing to be in front of or behind the display level.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.rival",
+    "type": "claim",
+    "name": "binocular rivalry: perception alternates between the eyes’ images",
+    "provenance": "SOURCE",
+    "quote": "Binocular rivalry is a phenomenon of visual perception in which perception alternates between different images presented to each eye.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.small",
+    "type": "claim",
+    "name": "very small differences yield single vision and stereopsis",
+    "provenance": "SOURCE",
+    "quote": "Very small differences between images, however, might yield singleness of vision and stereopsis.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.adapt",
+    "type": "claim",
+    "name": "neural adaptation: responsiveness falls under a constant stimulus",
+    "provenance": "SOURCE",
+    "quote": "Neural adaptation or sensory adaptation is a gradual decrease over time in the responsiveness of the sensory system to a constant stimulus.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.geom",
+    "type": "claim",
+    "name": "standard geometry: disparity I ΔZ/(Z(Z + ΔZ)), our eyes 6.5 cm apart; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.filter",
+    "type": "claim",
+    "name": "our disparity filter: matches on one line of sight compete, each supported by its depth plane; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.scales",
+    "type": "claim",
+    "name": "our scales: two equal Gaussians of width σ, D apart, have one summit only if D < 2σ; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.gate",
+    "type": "claim",
+    "name": "our rivalry gate: the winner’s habituative transmitter drains, A = 0.5, λ = 1; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n6"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m3"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.disp",
+    "also": [
+     "c.stereo"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.horiz",
+    "also": [
+     "c.geom"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "geo",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.geom",
+    "also": [
+     "c.horiz"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "geo",
+     "step": 0
+    },
+    "act": {
+     "plate": "geo",
+     "form": "value",
+     "ask": {
+      "what": "exact",
+      "i": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.corr",
+    "also": [
+     "c.rds"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "pairs",
+     "step": 0
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.corr",
+    "also": [
+     "c.rds"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "pairs",
+     "step": 1
+    },
+    "act": {
+     "plate": "pairs",
+     "form": "value",
+     "ask": {
+      "what": "false",
+      "i": 3
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.rds",
+    "also": [
+     "c.corr"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "pairs",
+     "step": 1
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.stereo",
+    "also": [
+     "c.filter"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "filt",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.filter",
+    "also": [
+     "c.stereo"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "filt",
+     "step": 1
+    },
+    "act": {
+     "plate": "filt",
+     "form": "value",
+     "ask": {
+      "what": "activity",
+      "i": 5
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.small",
+    "also": [
+     "c.filter"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "filt",
+     "step": 1
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.small",
+    "also": [
+     "c.scales"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "scales",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.scales",
+    "also": [
+     "c.rival"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "scales",
+     "step": 0
+    },
+    "act": {
+     "plate": "scales",
+     "form": "pick",
+     "ask": {
+      "what": "rivals"
+     },
+     "options": [
+      "fine",
+      "mid",
+      "coarse"
+     ],
+     "choices": [
+      "fine",
+      "mid",
+      "coarse"
+     ],
+     "values": {
+      "fine": 0.5,
+      "mid": 1,
+      "coarse": 2
+     },
+     "labels": {
+      "fine": {
+       "en": "the finest scale",
+       "ru": "самый мелкий масштаб"
+      },
+      "mid": {
+       "en": "the middle scale",
+       "ru": "средний масштаб"
+      },
+      "coarse": {
+       "en": "the coarsest scale",
+       "ru": "самый крупный масштаб"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.rival",
+    "also": [
+     "c.scales"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "scales",
+     "step": 1
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.gate",
+    "also": [
+     "c.adapt"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "riv",
+     "step": 0
+    },
+    "act": {
+     "plate": "riv",
+     "form": "value",
+     "ask": {
+      "what": "z",
+      "i": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.rival",
+    "also": [
+     "c.gate",
+     "c.adapt"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "riv",
+     "step": 1
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Seeing in depth",
+   "q1.label": "Two eyes, two pictures",
+   "q1.hook": "How big is the difference?",
+   "q1.hookBody": "A step in depth shifts the two images by a tiny angle, and every feature could pair with many others: depth starts as a puzzle.",
+   "q2.label": "One bead per thread",
+   "q2.hook": "Which match survives?",
+   "q2.hookBody": "Matches that share a line of sight inhibit one another; the one supported by its depth plane keeps its bead.",
+   "q3.label": "Fuse or rival",
+   "q3.hook": "When do eyes take turns?",
+   "q3.hookBody": "Large scales fuse what small scales cannot; where nothing fuses, habituating gates make the eyes take turns.",
+   "n1.title": "Threads to the pins",
+   "n1.body": "Figure asks how the eyes know which pin each thread meant. Ground: they try every pairing and let pairings on one thread fight.",
+   "n2.title": "A tiny angle",
+   "n2.body": "Eyes 0.065 m apart fixate at 1 m; a point 1 cm farther falls on the two retinas 2.212 arcminutes apart.",
+   "n3.title": "Twice as far",
+   "n3.body": "Use δ = I ΔZ/(Z(Z + ΔZ)) for the same 1 cm step, now at Z = 2 m. Compute the disparity in arcminutes.",
+   "n3.ask": "Disparity at 2 m, arcminutes",
+   "n4.title": "Every pin, every thread",
+   "n4.body": "With n identical features per eye, any left one could pair with any right one: 9 pairings for 3 features, 16 for 4.",
+   "n5.title": "How many are false?",
+   "n5.body": "Only n of the pairings are true. For six identical features per eye, how many pairings are false?",
+   "n5.ask": "False pairings for six features",
+   "n6.title": "False matches outnumber true",
+   "n6.body": "False pairings grow as n² − n: 6, then 12. Random dots, all alike, still give depth, so the brain must solve this puzzle.",
+   "m1.title": "Support from the plane",
+   "m1.body": "Three features per eye make 9 candidate matches. The 3 at zero disparity support one another in one plane: support 3, against 1 or 2.",
+   "m2.title": "The lines of sight compete",
+   "m2.body": "Each match inhibits every match on its two lines of sight. The outer true matches end at 0.494. Compute the middle one, 1·1.",
+   "m2.ask": "Activity of the middle true match",
+   "m3.title": "One bead kept",
+   "m3.body": "False matches sink to 0.142 and 0.069; each line of sight keeps one bead. The disparity filter turns many pairings into one surface.",
+   "k1.title": "Each scale has a limit",
+   "k1.body": "Two eyes’ profiles stand 1.5 apart. A scale of width σ fuses them into one summit only while D < 2σ: limits 1.00, 2.00 and 4.00.",
+   "k2.title": "Which scale rivals?",
+   "k2.body": "Where the sum keeps two summits, two cells win and the eyes rival instead of fusing. Which scale keeps two summits?",
+   "k3.title": "Fine scales rival",
+   "k3.body": "The finest scale keeps two summits, the others one. Large scales fuse a disparity that small scales cannot: the size-disparity correlation.",
+   "k4.title": "The winner’s gate drains",
+   "k4.body": "A winning grouping drives its own gate: z* = A/(A + λS). Under signal 1 the gate rests at 0.333. Compute it under signal 2.",
+   "k4.ask": "Resting gate under signal 2",
+   "k5.title": "The rested rival wins",
+   "k5.body": "The harder a grouping works, the emptier its gate. When it tires below its rested rival, they swap: rivalry from the same circuit that fuses."
+  },
+  "ru": {
+   "title": "Видеть глубину",
+   "q1.label": "Два глаза, две картинки",
+   "q1.hook": "Велика ли разница?",
+   "q1.hookBody": "Шаг вглубь сдвигает две картинки на крохотный угол, а каждая черта может сойтись со многими: глубина начинается с головоломки.",
+   "q2.label": "Одна бусина на нить",
+   "q2.hook": "Какая пара выживет?",
+   "q2.hookBody": "Пары на одной линии взгляда тормозят друг друга; бусину сохраняет та, что поддержана своей плоскостью глубины.",
+   "q3.label": "Слиться или соперничать",
+   "q3.hook": "Когда глаза чередуются?",
+   "q3.hookBody": "Крупные масштабы сливают то, что не могут мелкие; где ничто не сливается, привыкающие ворота заставляют глаза чередоваться.",
+   "n1.title": "Нити к ряду булавок",
+   "n1.body": "Фигура спрашивает, как глаза знают, к какой булавке шла нить. Фон: они пробуют все пары и дают парам на одной нити бороться.",
+   "n2.title": "Крохотный угол",
+   "n2.body": "Глаза в 0.065 м друг от друга смотрят на 1 м; точка на 1 см дальше ложится на две сетчатки с разницей 2.212 угловой минуты.",
+   "n3.title": "Вдвое дальше",
+   "n3.body": "Возьмите δ = I ΔZ/(Z(Z + ΔZ)) для того же шага в 1 см, теперь при Z = 2 м. Посчитайте диспаратность в угловых минутах.",
+   "n3.ask": "Диспаратность на 2 м, минуты",
+   "n4.title": "Каждая булавка, каждая нить",
+   "n4.body": "При n одинаковых чертах в глазу любая левая может сойтись с любой правой: 9 пар для 3 черт, 16 для 4.",
+   "n5.title": "Сколько ложных?",
+   "n5.body": "Истинны лишь n пар. Сколько ложных пар при шести одинаковых чертах в каждом глазу?",
+   "n5.ask": "Ложных пар для шести черт",
+   "n6.title": "Ложных больше, чем истинных",
+   "n6.body": "Ложные пары растут как n² − n: 6, затем 12. Случайные точки, все одинаковые, всё равно дают глубину, и мозг должен решить головоломку.",
+   "m1.title": "Опора от плоскости",
+   "m1.body": "Три черты в глазу дают 9 пар-кандидатов. Три пары нулевой диспаратности поддерживают друг друга в одной плоскости: опора 3 против 1 или 2.",
+   "m2.title": "Линии взгляда соревнуются",
+   "m2.body": "Каждая пара тормозит все пары на двух своих линиях взгляда. Крайние истинные пары приходят к 0.494. Посчитайте среднюю, 1·1.",
+   "m2.ask": "Активность средней истинной пары",
+   "m3.title": "Бусина осталась одна",
+   "m3.body": "Ложные пары опускаются до 0.142 и 0.069; на каждой линии взгляда остаётся одна бусина. Фильтр диспаратности делает из многих пар одну поверхность.",
+   "k1.title": "У каждого масштаба предел",
+   "k1.body": "Профили двух глаз стоят в 1.5 друг от друга. Масштаб ширины σ сливает их в одну вершину, лишь пока D < 2σ: пределы 1.00, 2.00 и 4.00.",
+   "k2.title": "Какой масштаб соперничает?",
+   "k2.body": "Где у суммы две вершины, побеждают две клетки, и глаза соперничают вместо слияния. У какого масштаба две вершины?",
+   "k3.title": "Мелкие соперничают",
+   "k3.body": "У мелкого масштаба две вершины, у остальных одна. Крупные сливают диспаратность, которую мелкие не могут: связь размера и диспаратности.",
+   "k4.title": "Ворота победителя пустеют",
+   "k4.body": "Побеждающая группа гонит свои ворота: z* = A/(A + λS). При сигнале 1 ворота в покое на 0.333. Посчитайте при сигнале 2.",
+   "k4.ask": "Ворота в покое при сигнале 2",
+   "k5.title": "Отдохнувший побеждает",
+   "k5.body": "Чем сильнее работает группа, тем пустее её ворота. Устав ниже отдохнувшего соперника, она уступает: соперничество из той же схемы, что сливает."
+  }
+ }
+}

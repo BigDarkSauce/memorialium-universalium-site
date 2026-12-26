@@ -1,0 +1,672 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u5",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Illusory contour; Wikipedia: Filling-in; Wikipedia: Amodal perception; Wikipedia: Neon color spreading; Wikipedia: Ehrenstein illusion; Wikipedia: Complex cell",
+  "hash": "e7fce32f173e375e",
+  "unit": "Conscious Mind, Resonant Brain lessons, u5: Constructing reality. Film: c05. Pages: 1 Illusory contour (revision 1374718702), 2 Filling-in (revision 1327094178), 3 Amodal perception (revision 1384356350), 4 Neon color spreading (revision 1324007933), 5 Ehrenstein illusion (revision 1314451832), 6 Complex cell (revision 1326182261)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Illusory_contour&oldid=1374718702",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u5.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Illusory contour\" (revision 1374718702), \"Filling-in\" (revision 1327094178), \"Amodal perception\" (revision 1384356350), \"Neon color spreading\" (revision 1324007933), \"Ehrenstein illusion\" (revision 1314451832), \"Complex cell\" (revision 1326182261), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Illusory contour» (правка 1374718702), «Filling-in» (правка 1327094178), «Amodal perception» (правка 1384356350), «Neon color spreading» (правка 1324007933), «Ehrenstein illusion» (правка 1314451832), «Complex cell» (правка 1326182261), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I see a white square between four black discs with bites taken out. Nobody drew its edges. Who did?",
+       "ru": "Я вижу белый квадрат между четырьмя чёрными кругами с выкушенными углами. Его края никто не рисовал. Кто же их провёл?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Your own boundaries did. They join the bites inward, and they carry no colour of their own.",
+       "ru": "Твои собственные границы. Они соединяют вырезы друг с другом, и своего цвета у них нет."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then why does the square look whiter than the paper around it?",
+       "ru": "Тогда почему квадрат кажется белее бумаги вокруг?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Because brightness pours into whatever the boundaries close, like ink held by wax lines in wet paper.",
+       "ru": "Потому что яркость наполняет всё, что границы замкнули, как чернила, удержанные восковыми линиями на мокрой бумаге."
+      }
+     }
+    ]
+   },
+   {
+    "id": "rim",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "The rim of a gray disk on a checkerboard",
+     "ru": "Край серого круга на шахматной доске"
+    },
+    "model": "polarity",
+    "arcs": 8,
+    "magnitude": 0.5
+   },
+   {
+    "id": "rope",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "A rope between two posts",
+     "ru": "Верёвка между двумя столбами"
+    },
+    "model": "rope",
+    "cases": [
+     {
+      "name": {
+       "en": "lone",
+       "ru": "один"
+      },
+      "left": 1,
+      "right": 0
+     },
+     {
+      "name": {
+       "en": "tilted",
+       "ru": "наклон"
+      },
+      "left": 1,
+      "right": 1,
+      "tiltR": 30
+     },
+     {
+      "name": {
+       "en": "mixed",
+       "ru": "смешан"
+      },
+      "left": -1,
+      "right": 1,
+      "tiltR": 10
+     }
+    ]
+   },
+   {
+    "id": "line",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Ink held by a wall",
+     "ru": "Чернила за стеной"
+    },
+    "model": "line",
+    "kinds": [
+     "walled",
+     "open",
+     "leaky"
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.illusory",
+    "type": "claim",
+    "name": "an illusory contour is an edge seen with no change of light across it",
+    "provenance": "SOURCE",
+    "quote": "An illusory contour or subjective contour is a visual illusion that evokes the perception of an edge without a luminance or color change across that edge.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.kanizsa",
+    "type": "claim",
+    "name": "Kanizsa figures align cut circles so their edges form a shape",
+    "provenance": "SOURCE",
+    "quote": "Kanizsa figures trigger the percept of an illusory contour by aligning circles with wedge-shaped portions removed in the visual field such that the edges form a shape.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.modal",
+    "type": "claim",
+    "name": "Kanizsa figures: modal completion of the shape, amodal of the inducers",
+    "provenance": "SOURCE",
+    "quote": "Kanizsa figures involve modal completion of the illusory shape and amodal completion of the inducers.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.amodal",
+    "type": "claim",
+    "name": "amodal perception: the whole perceived from its parts",
+    "provenance": "SOURCE",
+    "quote": "Amodal perception is the perception of the whole of a physical structure when only parts of it affect the sensory receptors.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.complex",
+    "type": "claim",
+    "name": "complex cells pool the inputs of several simple cells",
+    "provenance": "SOURCE",
+    "quote": "Complex cells receive inputs from a number of simple cells.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.polar",
+    "type": "claim",
+    "name": "our toy rim: signed contrast in alternating arcs, polarity cells and a pooling cell; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.rope",
+    "type": "claim",
+    "name": "our toy rope: poles tuned to 40 degrees either way, the sign pooled away, both poles needed; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.ehren",
+    "type": "claim",
+    "name": "lines that stop at a circle make a brighter centre",
+    "provenance": "SOURCE",
+    "quote": "In the discovery of the optical illusion, Ehrenstein found that grating patterns of straight lines that stop at a certain point appear to have a brighter centre, compared to the background.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.fill",
+    "type": "claim",
+    "name": "edges decide the colour and lightness of surfaces through filling-in",
+    "provenance": "SOURCE",
+    "quote": "There is general agreement that edges play a central role in determining the apparent colour and lightness of surfaces through similar filling-in mechanisms.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.spread",
+    "type": "claim",
+    "name": "filling-in may be a real spreading of neural activity",
+    "provenance": "SOURCE",
+    "quote": "There are at least three different kinds of experiments whose results support the idea that a real spreading of neural activity in early visual areas is the basis for filling-in of visual information.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.line",
+    "type": "claim",
+    "name": "our worked line of filling-in: a wall, no wall, a leaky wall; every level computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.neon",
+    "type": "claim",
+    "name": "neon colour spreading: fluid borders of colour near black lines",
+    "provenance": "SOURCE",
+    "quote": "Neon color spreading (also referred to as neon-like color spreading) is an optical illusion in the category of transparency effects, characterized by fluid borders between the edges of a colored object and the background in the presence of black lines.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.neonic",
+    "type": "claim",
+    "name": "neon spreading works like illusory contours",
+    "provenance": "SOURCE",
+    "quote": "The neon color spreading effect works in a similar way to another illusion: illusory contours.",
+    "anchor": {
+     "page": 4
+    }
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n5"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m4"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k4"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.illusory",
+    "also": [
+     "c.kanizsa"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.polar",
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "rim",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.polar",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "rim",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "rim",
+     "ask": {
+      "what": "pieces",
+      "of": "plus"
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.complex",
+    "also": [
+     "c.polar"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "rim",
+     "step": 2
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "rim",
+     "ask": {
+      "what": "closed"
+     },
+     "options": [
+      "plus",
+      "minus",
+      "pooled"
+     ],
+     "choices": [
+      "plus",
+      "minus",
+      "pooled"
+     ],
+     "values": {
+      "plus": "plus",
+      "minus": "minus",
+      "pooled": "pooled"
+     },
+     "labels": {
+      "plus": {
+       "en": "the light-to-dark cells",
+       "ru": "клетки «светлое к тёмному»"
+      },
+      "minus": {
+       "en": "the dark-to-light cells",
+       "ru": "клетки «тёмное к светлому»"
+      },
+      "pooled": {
+       "en": "the cells that pool both",
+       "ru": "клетки, складывающие оба знака"
+      }
+     }
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.amodal",
+    "also": [
+     "c.complex",
+     "c.polar"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "rim",
+     "step": 3
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.kanizsa",
+    "also": [
+     "c.rope"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "rope",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.rope",
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "rope",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "rope",
+     "ask": {
+      "what": "pole",
+      "i": 3,
+      "side": "R"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.rope",
+    "also": [
+     "c.kanizsa"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "rope",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "rope",
+     "ask": {
+      "what": "holds"
+     },
+     "options": [
+      "lone",
+      "tilted",
+      "mixed"
+     ],
+     "choices": [
+      "lone",
+      "tilted",
+      "mixed"
+     ],
+     "values": {
+      "lone": 1,
+      "tilted": 2,
+      "mixed": 3
+     },
+     "labels": {
+      "lone": {
+       "en": "the lone inducer",
+       "ru": "одинокий индуктор"
+      },
+      "tilted": {
+       "en": "the pair turned 30°",
+       "ru": "пара с поворотом 30°"
+      },
+      "mixed": {
+       "en": "the mixed pair",
+       "ru": "смешанная пара"
+      }
+     }
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.modal",
+    "also": [
+     "c.rope",
+     "c.illusory"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "rope",
+     "step": 2
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.fill",
+    "also": [
+     "c.line"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "line",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.spread",
+    "also": [
+     "c.line"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "line",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "line",
+     "ask": {
+      "what": "mean",
+      "kind": "open",
+      "side": "in"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.line",
+    "also": [
+     "c.fill"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "line",
+     "step": 2
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.neon",
+    "also": [
+     "c.neonic",
+     "c.ehren"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "line",
+     "step": 2
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Constructing reality",
+   "q1.label": "Invisible boundaries",
+   "q1.hook": "Why is a boundary invisible?",
+   "q1.hookBody": "Round a disk whose contrast flips sign, cells that keep the sign cannot close a boundary; a cell pooling both can, and loses the sign.",
+   "q2.label": "Every line is completed",
+   "q2.hook": "When does a rope hold?",
+   "q2.hookBody": "Completion runs inward between two inducers, only if both are nearly aligned, whatever their contrast sign: a rope that holds only when tied at both posts.",
+   "q3.label": "Ink and wax",
+   "q3.hook": "What holds the ink?",
+   "q3.hookBody": "Surface brightness flows outward and unoriented, so only a closed boundary can hold it. Take the wall away and the level drains.",
+   "n1.title": "Edges nobody drew",
+   "n1.body": "Figure sees a square that no line encloses. Ground: boundaries join the inducers, carry no colour, and hold the brightness that fills them.",
+   "n2.title": "Contrast flips round the rim",
+   "n2.body": "Round a gray disk on a checkerboard the signed contrast alternates arc by arc: 0.500 light-to-dark, then −0.500 dark-to-light, and so on.",
+   "n3.title": "One sign only",
+   "n3.body": "A light-to-dark cell answers s⁺ = max(s, 0) and is silent on the other arcs. How many separate pieces does its boundary make round the rim?",
+   "n3.ask": "Pieces of the light-to-dark boundary",
+   "n4.title": "Which boundary closes?",
+   "n4.body": "The dark-to-light cells break up the same way on the other arcs. Which cells draw one closed boundary round the disk?",
+   "n5.title": "Closed, and colourless",
+   "n5.body": "Pooling b = |s| closes the rim in 1 piece, but the cell no longer knows light from dark. A boundary is recognised without being seen: amodal.",
+   "m1.title": "Three pairs of posts",
+   "m1.body": "A lone inducer; an aligned pair with its right post turned 30°; a pair of opposite contrast, the right turned 10°. Which pairs can string a rope?",
+   "m2.title": "A tuned, sign-blind pole",
+   "m2.body": "Each pole takes |contrast| × max(0, 1 − |tilt|/40°): the sign is pooled away, the tilt costs. Compute the right pole of the mixed pair.",
+   "m2.ask": "Right pole of the mixed pair",
+   "m3.title": "Which rope holds?",
+   "m3.body": "A rope holds only when min(L, 1) + min(R, 1) exceeds 1.5: both posts must pull. Which pair strings a boundary?",
+   "m4.title": "Inward, oriented, sign-blind",
+   "m4.body": "Only the mixed pair holds, 1.750: completion needs two aligned inducers and ignores their contrast sign. That is why every line we see is partly completed.",
+   "k1.title": "A walled compartment",
+   "k1.body": "Bright sources inside a compartment, a dark one just outside, a wall between. Walled, the inside settles at 20.000 and the outside at −5.000.",
+   "k2.title": "Take the wall away",
+   "k2.body": "Filling-in flows to every neighbour, unoriented. With no wall, the outside rises to 5.456. What mean level is left inside?",
+   "k2.ask": "Mean level inside with no wall",
+   "k3.title": "A leaky wall",
+   "k3.body": "A wall made of weak boundary signals lets some brightness through: 17.251 stays inside. The closer the boundary to closed, the more it holds.",
+   "k4.title": "Banks and flood",
+   "k4.body": "Boundaries are oriented and must close; surfaces are unoriented and flow. Open a gap in a boundary and colour floods out: neon spreading."
+  },
+  "ru": {
+   "title": "Построение реальности",
+   "q1.label": "Невидимые границы",
+   "q1.hook": "Почему граница невидима?",
+   "q1.hookBody": "Граница должна замкнуться вокруг круга, чей контраст меняет знак. Клетки со знаком её не замкнут; клетка, сложившая оба знака, замкнёт, но знак потеряет.",
+   "q2.label": "Каждая линия достроена",
+   "q2.hook": "Когда верёвка держит?",
+   "q2.hookBody": "Достройка идёт внутрь между двумя индукторами, только если оба почти выровнены, при любом знаке контраста: верёвка держит, лишь привязанная к обоим столбам.",
+   "q3.label": "Чернила и воск",
+   "q3.hook": "Что удерживает чернила?",
+   "q3.hookBody": "Яркость поверхности течёт наружу и во все стороны, поэтому удержать её может только замкнутая граница. Уберите стену, и уровень уйдёт.",
+   "n1.title": "Края, которых никто не рисовал",
+   "n1.body": "Фигура видит квадрат без контура. Фон: границы соединяют индукторы, своего цвета не имеют и держат заполняющую их яркость.",
+   "n2.title": "Контраст меняет знак по краю",
+   "n2.body": "Вокруг серого круга на шахматной доске знак контраста чередуется от дуги к дуге: 0.500 от светлого к тёмному, затем −0.500 и так далее.",
+   "n3.title": "Только один знак",
+   "n3.body": "Клетка «от светлого к тёмному» отвечает s⁺ = max(s, 0) и молчит на других дугах. Сколько отдельных кусков даёт её граница по краю?",
+   "n3.ask": "Кусков границы «светлое к тёмному»",
+   "n4.title": "Какая граница замкнётся?",
+   "n4.body": "Клетки «тёмное к светлому» так же рвутся на других дугах. Какие клетки дают одну замкнутую границу вокруг круга?",
+   "n5.title": "Замкнута и бесцветна",
+   "n5.body": "Сумма b = |s| замыкает край в 1 кусок, но клетка уже не отличает светлое от тёмного. Границу узнают, не видя её: она амодальна.",
+   "m1.title": "Три пары столбов",
+   "m1.body": "Одинокий индуктор; пара, где правый столб повёрнут на 30°; пара с противоположным контрастом, правый повёрнут на 10°. Какие пары натянут верёвку?",
+   "m2.title": "Настроенный полюс без знака",
+   "m2.body": "Полюс берёт |контраст| × max(0, 1 − |наклон|/40°): знак отброшен, наклон стоит дорого. Посчитайте правый полюс смешанной пары.",
+   "m2.ask": "Правый полюс смешанной пары",
+   "m3.title": "Какая верёвка держит?",
+   "m3.body": "Верёвка держит, только если min(L, 1) + min(R, 1) больше 1.5: тянуть должны оба столба. Какая пара даёт границу?",
+   "m4.title": "Внутрь, по ориентации, без знака",
+   "m4.body": "Держит только смешанная пара, 1.750: достройке нужны два выровненных индуктора, знак контраста ей безразличен. Поэтому всякая видимая линия отчасти достроена.",
+   "k1.title": "Отсек за стеной",
+   "k1.body": "Светлые источники внутри отсека, тёмный снаружи, между ними стена. За стеной внутри устанавливается 20.000, снаружи −5.000.",
+   "k2.title": "Уберите стену",
+   "k2.body": "Заполнение течёт ко всем соседям, без ориентации. Без стены снаружи поднимается до 5.456. Какой средний уровень остаётся внутри?",
+   "k2.ask": "Средний уровень внутри без стены",
+   "k3.title": "Протекающая стена",
+   "k3.body": "Стена из слабых граничных сигналов пропускает часть яркости: внутри остаётся 17.251. Чем плотнее граница, тем больше она держит.",
+   "k4.title": "Берега и паводок",
+   "k4.body": "Границы ориентированы и должны замыкаться; поверхности без ориентации и текут. Откройте брешь в границе, и цвет растечётся: неоновое растекание."
+  }
+ }
+}

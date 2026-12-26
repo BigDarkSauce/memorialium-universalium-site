@@ -1,0 +1,784 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u12",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Motion perception; Wikipedia: Barberpole illusion; Wikipedia: Beta movement; Wikipedia: Phi phenomenon; Wikipedia: Ternus illusion; Wikipedia: Two-streams hypothesis",
+  "hash": "e67692012614fddb",
+  "unit": "Conscious Mind, Resonant Brain lessons, u12: Object motion. Film: c12. Pages: 1 Motion perception (revision 1373877477), 2 Barberpole illusion (revision 1381255514), 3 Beta movement (revision 1360618632), 4 Phi phenomenon (revision 1375503510), 5 Ternus illusion (revision 1280398937), 6 Two-streams hypothesis (revision 1386974771)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Motion_perception&oldid=1373877477",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u12.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Motion perception\" (revision 1373877477), \"Barberpole illusion\" (revision 1381255514), \"Beta movement\" (revision 1360618632), \"Phi phenomenon\" (revision 1375503510), \"Ternus illusion\" (revision 1280398937), \"Two-streams hypothesis\" (revision 1386974771), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Motion perception» (правка 1373877477), «Barberpole illusion» (правка 1381255514), «Beta movement» (правка 1360618632), «Phi phenomenon» (правка 1375503510), «Ternus illusion» (правка 1280398937), «Two-streams hypothesis» (правка 1386974771), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "The barber’s pole only turns, yet its stripes climb. Is my eye lying?",
+       "ru": "Столб цирюльника лишь вращается, а полосы ползут вверх. Глаз мне лжёт?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Your eye sees each stripe through a window. Inside it, a line moving along itself looks exactly like a line standing still.",
+       "ru": "Глаз видит каждую полосу через окно. Внутри окна линия, скользящая вдоль себя, ничем не отличается от стоящей."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then who decides where the stripe goes?",
+       "ru": "Кто же решает, куда идёт полоса?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "The stripe’s ends, where it meets the window’s edges. They are few, but they are not ambiguous.",
+       "ru": "Концы полосы, где она встречает края окна. Их немного, но они однозначны."
+      }
+     }
+    ]
+   },
+   {
+    "id": "pole",
+    "kind": "motion",
+    "label": {
+     "en": "Terminators vote",
+     "ru": "Голосуют концы"
+    },
+    "model": "barberpole",
+    "apertures": [
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "phi": 45
+   },
+   {
+    "id": "plaid",
+    "kind": "motion",
+    "label": {
+     "en": "Two lines on sliding glass",
+     "ru": "Две линии на скользящем стекле"
+    },
+    "model": "plaid",
+    "normals": [
+     45,
+     -45
+    ],
+    "speeds": [
+     1,
+     1
+    ]
+   },
+   {
+    "id": "gw",
+    "kind": "motion",
+    "label": {
+     "en": "Two dunes and a summit",
+     "ru": "Две дюны и вершина"
+    },
+    "model": "gwave",
+    "K": 1,
+    "Ls": [
+     1.5,
+     2.5
+    ],
+    "ratios": [
+     0.1,
+     0.5,
+     2,
+     10
+    ],
+    "T": 50,
+    "A": 10,
+    "isis": [
+     50,
+     100
+    ]
+   },
+   {
+    "id": "cap",
+    "kind": "motion",
+    "label": {
+     "en": "Wax seals along a ribbon",
+     "ru": "Печати вдоль ленты"
+    },
+    "model": "capture",
+    "n": 20,
+    "theta": 45
+   },
+   {
+    "id": "prime",
+    "kind": "motion",
+    "label": {
+     "en": "Two forks and a bowl",
+     "ru": "Два камертона и чаша"
+    },
+    "model": "prime",
+    "g": 0.5,
+    "k": 1
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.motion",
+    "type": "claim",
+    "name": "motion perception infers speed and direction",
+    "provenance": "SOURCE",
+    "quote": "Motion perception is the process of inferring the speed and direction of elements in a scene based on visual, vestibular and proprioceptive inputs.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.aperture",
+    "type": "claim",
+    "name": "a contour’s motion is ambiguous along itself",
+    "provenance": "SOURCE",
+    "quote": "The motion direction of a contour is ambiguous, because the motion component parallel to the line cannot be inferred based on the visual input.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.pole",
+    "type": "claim",
+    "name": "the barberpole’s stripes seem to move along its axis",
+    "provenance": "SOURCE",
+    "quote": "This visual illusion occurs when a diagonally striped pole is rotated around its vertical axis (horizontally), it appears as though the stripes are moving in the direction of its vertical axis (downwards in the case of the animation to the right) rather than around it.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.term",
+    "type": "claim",
+    "name": "longer edges give more terminators moving one way",
+    "provenance": "SOURCE",
+    "quote": "The vertical aperture, for instance, has longer edges at the vertical orientation, creating a larger number of terminators unambiguously moving vertically.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.v5",
+    "type": "claim",
+    "name": "a patient without motion vision points to area V5/MT",
+    "provenance": "SOURCE",
+    "quote": "Neuropsychological studies of a patient who could not see motion, seeing the world in a series of static \"frames\" instead, suggested that visual area V5 in humans is homologous to motion processing area V5/MT in primates.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.beta",
+    "type": "claim",
+    "name": "beta movement: two brief figures seen as one moving",
+    "provenance": "SOURCE",
+    "quote": "The term beta movement is used for the optical illusion of apparent motion in which the very short projection of one figure and a subsequent very short projection of a more or less similar figure in a neighbouring location are experienced as one figure moving.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.exner",
+    "type": "claim",
+    "name": "two stationary sparks seen as one light moving",
+    "provenance": "SOURCE",
+    "quote": "In 1875, Sigmund Exner showed that, under the right conditions, people will see two quick, spatially separated but stationary electrical sparks as a single light moving from place to place, while quicker flashes were interpreted as motion between two stationary lights.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.phi",
+    "type": "claim",
+    "name": "in phi the stimuli themselves do not seem to move",
+    "provenance": "SOURCE",
+    "quote": "In contrast to beta movement, seen at lower frequencies, the stimuli themselves do not appear to move.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.ternus",
+    "type": "claim",
+    "name": "Ternus displays give element or group motion",
+    "provenance": "SOURCE",
+    "quote": "Depending on various factors including the time intervals between frames as well as spacing and layout, observers perceive either element motion, in which L appears to move to R while C remains stationary or they report experiencing group motion, in which L and C appear to move together to C and R.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.dorsal",
+    "type": "claim",
+    "name": "the dorsal stream knows where objects are",
+    "provenance": "SOURCE",
+    "quote": "The dorsal stream is proposed to be involved in the guidance of actions and recognizing where objects are in space.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.ioc",
+    "type": "claim",
+    "name": "our plaid: normals 45° and −45°, normal speeds 1; the object’s velocity is the intersection of constraints, computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.gw",
+    "type": "claim",
+    "name": "our G-wave: two flash traces spread by a Gaussian of width K; the summit’s path and the half time computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.loop",
+    "type": "claim",
+    "name": "our MT− to MSTv loop: feedback with a modulatory on-centre spreads the ends’ direction along the line; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n5"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.pole",
+    "also": [
+     "c.aperture"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.term",
+    "also": [
+     "c.aperture"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "pole",
+     "step": 0
+    },
+    "act": {
+     "plate": "pole",
+     "form": "pick",
+     "ask": {
+      "what": "dir",
+      "i": 1
+     },
+     "options": [
+      "right",
+      "down"
+     ],
+     "choices": [
+      "right",
+      "down"
+     ],
+     "values": {
+      "right": 0,
+      "down": 270
+     },
+     "labels": {
+      "right": {
+       "en": "to the right",
+       "ru": "вправо"
+      },
+      "down": {
+       "en": "downwards",
+       "ru": "вниз"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.aperture",
+    "also": [
+     "c.ioc"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "plaid",
+     "step": 0
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.ioc",
+    "also": [
+     "c.motion"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "plaid",
+     "step": 1
+    },
+    "act": {
+     "plate": "plaid",
+     "form": "value",
+     "ask": {
+      "what": "speed"
+     },
+     "digits": 2,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.motion",
+    "also": [
+     "c.ioc",
+     "c.v5"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "plaid",
+     "step": 1
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.beta",
+    "also": [
+     "c.exner",
+     "c.gw"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "gw",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.gw",
+    "also": [
+     "c.phi"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "gw",
+     "step": 0
+    },
+    "act": {
+     "plate": "gw",
+     "form": "pick",
+     "ask": {
+      "what": "leaps"
+     },
+     "options": [
+      "l15",
+      "l25"
+     ],
+     "choices": [
+      "l15",
+      "l25"
+     ],
+     "values": {
+      "l15": 1.5,
+      "l25": 2.5
+     },
+     "labels": {
+      "l15": {
+       "en": "L = 1.5",
+       "ru": "расстояние 1.5"
+      },
+      "l25": {
+       "en": "L = 2.5",
+       "ru": "расстояние 2.5"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.gw",
+    "also": [
+     "c.exner"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "gw",
+     "step": 1
+    },
+    "act": {
+     "plate": "gw",
+     "form": "value",
+     "ask": {
+      "what": "to"
+     },
+     "digits": 2,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.gw",
+    "also": [
+     "c.beta"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "gw",
+     "step": 2
+    },
+    "act": {
+     "plate": "gw",
+     "form": "value",
+     "ask": {
+      "what": "half",
+      "i": 2
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.phi",
+    "also": [
+     "c.gw",
+     "c.ternus"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "gw",
+     "step": 2
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.dorsal",
+    "also": [
+     "c.loop"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "cap",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.loop",
+    "also": [
+     "c.motion"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "cap",
+     "step": 2
+    },
+    "act": {
+     "plate": "cap",
+     "form": "value",
+     "ask": {
+      "what": "cycles"
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.loop",
+    "also": [
+     "c.dorsal"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "cap",
+     "step": 2
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.loop",
+    "also": [
+     "c.motion"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "prime",
+     "step": 0
+    },
+    "act": {
+     "plate": "prime",
+     "form": "pick",
+     "ask": {
+      "what": "silent"
+     },
+     "options": [
+      "bu",
+      "td",
+      "match",
+      "clash"
+     ],
+     "choices": [
+      "bu",
+      "td",
+      "match",
+      "clash"
+     ],
+     "values": {
+      "bu": 1,
+      "td": 2,
+      "match": 3,
+      "clash": 4
+     },
+     "labels": {
+      "bu": {
+       "en": "bottom-up only",
+       "ru": "только снизу"
+      },
+      "td": {
+       "en": "top-down only",
+       "ru": "только сверху"
+      },
+      "match": {
+       "en": "both, matching",
+       "ru": "оба, согласны"
+      },
+      "clash": {
+       "en": "both, conflicting",
+       "ru": "оба, спорят"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.dorsal",
+    "also": [
+     "c.loop"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "prime",
+     "step": 0
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Object motion",
+   "q1.label": "The window problem",
+   "q1.hook": "Which way does it go?",
+   "q1.hookBody": "Through a small window a line shows only its motion across itself. Terminators and a second line settle the true direction.",
+   "q2.label": "Motion where nothing moves",
+   "q2.hook": "How does a peak travel?",
+   "q2.hookBody": "Two flashes, one waning and one waxing, are spread by a Gaussian. Their sum has a summit that glides between them, or leaps.",
+   "q3.label": "Capture along a contour",
+   "q3.hook": "How do the ends win?",
+   "q3.hookBody": "Feedback from MSTv to MT− amplifies the direction its window chose and silences rivals, so the ends’ direction spreads inward, cycle by cycle.",
+   "n1.title": "Stripes that climb",
+   "n1.body": "Figure sees the pole’s stripes climb while it only turns. Ground: inside a window a line moving along itself looks like one standing still.",
+   "n2.title": "A tall window",
+   "n2.body": "Lines at 45° slide right behind a window 1 wide and 3 tall. Count where the line ends ride. Which way do the stripes seem to move?",
+   "n3.title": "Each detector sees one part",
+   "n3.body": "Two gratings cross, their normals at 45° and −45°. Each detector reports only the speed along its normal: 1.00 and 1.00.",
+   "n4.title": "Where the constraints meet",
+   "n4.body": "Only one velocity v satisfies both: v · n1 = 1 and v · n2 = 1. It points straight right. Compute its speed.",
+   "n4.ask": "Speed of the plaid",
+   "n5.title": "Faster than either part",
+   "n5.body": "The plaid moves right, a direction neither detector reported, and faster than either. Object motion is computed from many ambiguous parts.",
+   "m1.title": "Two flashes, one motion",
+   "m1.body": "Flash 1 wanes as flash 2 waxes. At L = 1.5, K = 1 their sum’s summit glides from 0.05 through 0.31 and 1.19 to 1.45.",
+   "m2.title": "Glide or leap?",
+   "m2.body": "The slope of the summit’s path is smallest at the midpoint: 4/L − L/K². For which separation does a saddle open, so the summit leaps?",
+   "m3.title": "The leap past 2K",
+   "m3.body": "At L = 2.5 two summits stand, one near each flash. When they are equally high the global peak jumps across the saddle. Where does it land?",
+   "m3.ask": "Where the summit lands",
+   "m4.title": "Halfway at the same time",
+   "m4.body": "The summit reaches L/2 when both traces are equal, whatever L and K: 121 ms for a 50 ms gap. Compute it for a 100 ms gap.",
+   "m4.ask": "Halfway time for a 100 ms gap, ms",
+   "m5.title": "A wave, not a copy",
+   "m5.body": "Nothing moves between the flashes, yet a peak travels and arrives on time for any distance. Apparent motion is computed by this spreading wave.",
+   "k1.title": "Ends sure, middle unsure",
+   "k1.body": "A line of 20 places: only the 2 ends see the true direction; inside, three directions compete. The mean speed read is 0.736 of the true one.",
+   "k2.title": "Cycle after cycle",
+   "k2.body": "Each MSTv cell sums its window; a clear winner is amplified, its rivals silenced. After one cycle 4 places are captured. How many cycles until all are?",
+   "k2.ask": "Cycles to capture the line",
+   "k3.title": "The whole line agrees",
+   "k3.body": "Every place now carries the true direction and the mean speed is 1.000. Capture spreads from the ends, so a longer line takes longer.",
+   "k4.title": "Which case stays silent?",
+   "k4.body": "The same loop that captures can prime: a top-down expectation multiplies bottom-up input. Which of the four cases gives no output at all?",
+   "k5.title": "A prime cannot drive",
+   "k5.body": "Top-down alone gives 0.00; matched with input it amplifies to 1.50; in conflict it weakens to 0.50. One circuit captures, primes and resonates."
+  },
+  "ru": {
+   "title": "Движение предметов",
+   "q1.label": "Задача окна",
+   "q1.hook": "Куда оно движется?",
+   "q1.hookBody": "В маленьком окне линия показывает лишь движение поперёк себя. Концы и вторая линия решают, куда она идёт на самом деле.",
+   "q2.label": "Движение без движения",
+   "q2.hook": "Как пик путешествует?",
+   "q2.hookBody": "Две вспышки, гаснущая и растущая, размыты гауссианом. У их суммы есть вершина, которая скользит между ними или прыгает.",
+   "q3.label": "Захват вдоль контура",
+   "q3.hook": "Как побеждают концы?",
+   "q3.hookBody": "Обратная связь сверху усиливает направление, выбранное окном, и гасит соперников, и направление концов расходится внутрь, цикл за циклом.",
+   "n1.title": "Полосы ползут вверх",
+   "n1.body": "Фигура видит, как полосы ползут, хотя столб лишь вращается. Фон: в окне линия, скользящая вдоль себя, выглядит стоящей.",
+   "n2.title": "Высокое окно",
+   "n2.body": "Линии под 45° едут вправо за окном шириной 1 и высотой 3. Сосчитайте, где едут концы линий. Куда кажутся движущимися полосы?",
+   "n3.title": "Каждый детектор видит часть",
+   "n3.body": "Две решётки пересекаются, нормали под 45° и −45°. Каждый детектор сообщает только скорость вдоль своей нормали: 1.00 и 1.00.",
+   "n4.title": "Где сходятся ограничения",
+   "n4.body": "Обоим условиям v · n1 = 1 и v · n2 = 1 отвечает одна скорость v. Она направлена вправо. Посчитайте её модуль.",
+   "n4.ask": "Скорость клетки",
+   "n5.title": "Быстрее любой части",
+   "n5.body": "Клетка идёт вправо — этого направления не сообщал ни один детектор — и быстрее обоих. Движение предмета вычисляется из многих неоднозначных частей.",
+   "m1.title": "Две вспышки, одно движение",
+   "m1.body": "Вспышка 1 гаснет, вспышка 2 растёт. При L = 1.5 и K = 1 вершина суммы скользит от 0.05 через 0.31 и 1.19 к 1.45.",
+   "m2.title": "Скользит или прыгает?",
+   "m2.body": "Наклон пути вершины меньше всего посередине: 4/L − L/K². При каком расстоянии открывается седло и вершина прыгает?",
+   "m3.title": "Прыжок за 2K",
+   "m3.body": "При L = 2.5 стоят две вершины, по одной у каждой вспышки. Когда они равны, главный пик перепрыгивает седло. Куда он садится?",
+   "m3.ask": "Куда садится вершина",
+   "m4.title": "Середина в одно время",
+   "m4.body": "Вершина в L/2, когда следы равны, при любых L и K. При паузе 50 мс это 121 мс. Посчитайте для паузы 100 мс.",
+   "m4.ask": "Время середины при паузе 100 мс, мс",
+   "m5.title": "Волна, а не копия",
+   "m5.body": "Между вспышками ничего не движется, а пик идёт и прибывает вовремя на любом расстоянии. Кажущееся движение вычисляет эта растекающаяся волна.",
+   "k1.title": "Концы уверены, середина нет",
+   "k1.body": "Линия из 20 мест: лишь 2 конца видят истинное направление, внутри спорят три. Средняя прочитанная скорость — 0.736 истинной.",
+   "k2.title": "Цикл за циклом",
+   "k2.body": "Каждая верхняя клетка суммирует своё окно; ясный победитель усилен, соперники погашены. После цикла захвачено 4 места. Через сколько циклов все?",
+   "k2.ask": "Циклов до захвата линии",
+   "k3.title": "Вся линия согласна",
+   "k3.body": "Теперь каждое место несёт истинное направление, средняя скорость 1.000. Захват идёт от концов, и длинной линии нужно больше времени.",
+   "k4.title": "Какой случай молчит?",
+   "k4.body": "Та же петля, что захватывает, может настраивать: ожидание сверху умножает вход снизу. Какой из четырёх случаев не даёт выхода вовсе?",
+   "k5.title": "Настройка не ведёт",
+   "k5.body": "Одно лишь ожидание даёт 0.00; согласное со входом усиливает до 1.50; спорящее ослабляет до 0.50. Одна схема захватывает, настраивает и резонирует."
+  }
+ }
+}

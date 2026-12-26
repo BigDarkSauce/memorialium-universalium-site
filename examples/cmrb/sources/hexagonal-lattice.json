@@ -1,0 +1,12 @@
+{
+ "format": "cmrb-source/1",
+ "title": "Hexagonal lattice",
+ "url": "https://en.wikipedia.org/w/index.php?title=Hexagonal_lattice&oldid=1377823533",
+ "revid": 1377823533,
+ "revised": "2026-10-01T09:11:14Z",
+ "licence": "CC BY-SA 4.0",
+ "attribution": "From the Wikipedia article \"Hexagonal lattice\", CC BY-SA 4.0",
+ "chars": 1247,
+ "bytes": 1257,
+ "text": "The hexagonal lattice (sometimes called triangular lattice) is one of the five two-dimensional Bravais lattice types. The symmetry category of the lattice is wallpaper group p6m. The primitive translation vectors of the hexagonal lattice form an angle of 120° and are of equal lengths,\n\n|𝐚1|=|𝐚2|=a.\nThe reciprocal lattice of the hexagonal lattice is a hexagonal lattice in reciprocal space with orientation changed by 90° and primitive lattice vectors of length\n\ng=4πa3.\n\n\n== Honeycomb point set ==\n\nThe honeycomb point set is a special case of the hexagonal lattice with a two-atom basis.  The centers of the hexagons of a honeycomb form a hexagonal lattice, and the honeycomb point set can be seen as the union of two offset hexagonal lattices.\nIn nature, carbon atoms of the two-dimensional material graphene are arranged in a honeycomb point set.\n\n\n== Crystal classes ==\nThe hexagonal lattice class names, Schönflies notation, Hermann-Mauguin notation, orbifold notation, Coxeter notation, and wallpaper groups are listed in the table below.\n\n\n== See also ==\nSquare lattice (see dots in a diagonal square centered)\nHexagonal tiling\nClose-packing\nCentered hexagonal number\nEisenstein integer\nVoronoi diagram\nHermite constant\n\n\n== References =="
+}

@@ -1,0 +1,12 @@
+{
+ "format": "cmrb-source/1",
+ "title": "Population vector",
+ "url": "https://en.wikipedia.org/w/index.php?title=Population_vector&oldid=1297388551",
+ "revid": 1297388551,
+ "revised": "2025-06-25T22:15:17Z",
+ "licence": "CC BY-SA 4.0",
+ "attribution": "From the Wikipedia article \"Population vector\", CC BY-SA 4.0",
+ "chars": 456,
+ "bytes": 460,
+ "text": "In neuroscience, a population vector is the sum of the preferred directions of a population of neurons, weighted by the respective spike counts.\nThe formula for computing the (normalized) population vector, F, takes the following form:\nF=∑jmjFj∑jmj\nWhere mj is the activity of cell j, and Fj is the preferred input for cell j.\nNote that the vector F encodes the input direction, Fj, in terms of the activation of a population of neurons.\n\n\n== References =="
+}

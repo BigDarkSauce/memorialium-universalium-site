@@ -1,0 +1,703 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u9",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Competitive learning; Wikipedia: Cosine similarity; Wikipedia: Adaptive resonance theory; Wikipedia: P300 (neuroscience); Wikipedia: Mismatch negativity",
+  "hash": "57708d12fe0952dd",
+  "unit": "Conscious Mind, Resonant Brain lessons, u9: Learning categories: the ART cycle. Film: c09. Pages: 1 Competitive learning (revision 1355139545), 2 Cosine similarity (revision 1378075969), 3 Adaptive resonance theory (revision 1359592477), 4 P300 (neuroscience) (revision 1385693017), 5 Mismatch negativity (revision 1390844583)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Competitive_learning&oldid=1355139545",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u9.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Competitive learning\" (revision 1355139545), \"Cosine similarity\" (revision 1378075969), \"Adaptive resonance theory\" (revision 1359592477), \"P300 (neuroscience)\" (revision 1385693017), \"Mismatch negativity\" (revision 1390844583), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Competitive learning» (правка 1355139545), «Cosine similarity» (правка 1378075969), «Adaptive resonance theory» (правка 1359592477), «P300 (neuroscience)» (правка 1385693017), «Mismatch negativity» (правка 1390844583), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "How does a category know that an input belongs to it?",
+       "ru": "Как категория узнаёт, что вход принадлежит ей?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "It weighs the input against its learned weights, feature by feature, like a wax seal pressed into a shape. The best fit wins.",
+       "ru": "Она взвешивает вход против выученных весов, признак за признаком, как восковая печать, вдавленная в форму. Побеждает лучшее совпадение."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And if the best fit is still poor?",
+       "ru": "А если лучшее совпадение всё же плохое?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then an alarm rings, the guess is set aside, and the search goes on, to a better seal or a fresh one.",
+       "ru": "Тогда звенит тревога, догадку откладывают, и поиск продолжается — к лучшей печати или к новой."
+      }
+     }
+    ]
+   },
+   {
+    "id": "filter",
+    "kind": "art-search",
+    "label": {
+     "en": "Weathervanes in the wind: the adaptive filter",
+     "ru": "Флюгеры на ветру: адаптивный фильтр"
+    },
+    "model": "choice",
+    "S": [
+     0.8,
+     0.6,
+     0
+    ],
+    "Z": [
+     [
+      0.6,
+      0.8,
+      0
+     ],
+     [
+      0,
+      0.6,
+      0.8
+     ],
+     [
+      0.8,
+      0,
+      0.6
+     ]
+    ],
+    "r": 0.5,
+    "tune": 3
+   },
+   {
+    "id": "alarm",
+    "kind": "art-search",
+    "label": {
+     "en": "The alarm balance",
+     "ru": "Весы тревоги"
+    },
+    "model": "vigilance",
+    "I": 10,
+    "X": 7,
+    "rhos": [
+     0.65,
+     0.7,
+     0.75
+    ]
+   },
+   {
+    "id": "letters",
+    "kind": "art-search",
+    "label": {
+     "en": "Seals for letters: ART 1",
+     "ru": "Печати для букв: ART 1"
+    },
+    "model": "art1",
+    "letters": "ABCDEFGH",
+    "rhos": [
+     0.5,
+     0.8
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.comp",
+    "type": "claim",
+    "name": "competitive learning: nodes compete to respond",
+    "provenance": "SOURCE",
+    "quote": "Competitive learning is a form of unsupervised learning in artificial neural networks, in which nodes compete for the right to respond to a subset of the input data.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.vec",
+    "type": "claim",
+    "name": "the competitors find which is most similar to the input",
+    "provenance": "SOURCE",
+    "quote": "For every input vector, the competitive neurons “compete” with each other to see which one of them is the most similar to that particular input vector.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.cos",
+    "type": "claim",
+    "name": "cosine similarity is a dot product over lengths",
+    "provenance": "SOURCE",
+    "quote": "Cosine similarity is the cosine of the angle between the vectors; that is, it is the dot product of the vectors divided by the product of their lengths.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.filter",
+    "type": "claim",
+    "name": "our filter: one input and three weight vectors of length one; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.best",
+    "type": "claim",
+    "name": "the best match is the neuron whose weights fit the input best",
+    "provenance": "SOURCE",
+    "quote": "Its best match is the single neuron whose set of weights (weight vector) most closely matches the input vector.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.vig",
+    "type": "claim",
+    "name": "within the vigilance threshold the input joins the expected class",
+    "provenance": "SOURCE",
+    "quote": "As long as this difference between sensation and expectation does not exceed a set threshold called the 'vigilance parameter', the sensed object will be considered a member of the expected class.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.reset",
+    "type": "claim",
+    "name": "below vigilance the winner is inhibited and a search begins",
+    "provenance": "SOURCE",
+    "quote": "Otherwise, if the match level is below the vigilance parameter (i.e. the input vector's match is outside the normal expected range for that neuron) the winning recognition neuron is inhibited and a search procedure is carried out.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.alarm",
+    "type": "claim",
+    "name": "our alarm: an input and its attended part, three vigilances; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.p3a",
+    "type": "claim",
+    "name": "the P3a goes with orienting and novelty",
+    "provenance": "SOURCE",
+    "quote": "The P3a has been associated with brain activity related to the engagement of attention (especially the orienting, involuntary shifts to changes in the environment), and the processing of novelty.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.mmn",
+    "type": "claim",
+    "name": "a deviant differs from the standards",
+    "provenance": "SOURCE",
+    "quote": "In hearing, a deviant sound can differ from the standards in one or more perceptual features such as pitch, duration, loudness, or location.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.commit",
+    "type": "claim",
+    "name": "if nothing fits, an uncommitted neuron is committed",
+    "provenance": "SOURCE",
+    "quote": "If no committed recognition neuron's match overcomes the vigilance parameter, then an uncommitted neuron is committed and its weights are adjusted towards matching the input vector.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.letters",
+    "type": "claim",
+    "name": "our ART 1 with fast learning on our own 5 by 5 letters; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n6"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m4"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k4"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.comp",
+    "also": [
+     "c.vec"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.cos",
+    "also": [
+     "c.filter"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "filter",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.filter",
+    "also": [
+     "c.cos"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "filter",
+     "step": 0
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "filter",
+     "ask": {
+      "what": "T",
+      "j": 3
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.vec",
+    "also": [
+     "c.filter"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "filter",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "filter",
+     "ask": {
+      "what": "winner"
+     },
+     "options": [
+      "one",
+      "two",
+      "three"
+     ],
+     "choices": [
+      "one",
+      "two",
+      "three"
+     ],
+     "values": {
+      "one": 1,
+      "two": 2,
+      "three": 3
+     },
+     "labels": {
+      "one": {
+       "en": "category 1",
+       "ru": "категория 1"
+      },
+      "two": {
+       "en": "category 2",
+       "ru": "категория 2"
+      },
+      "three": {
+       "en": "category 3",
+       "ru": "категория 3"
+      }
+     }
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.filter",
+    "also": [
+     "c.best"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "filter",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "filter",
+     "ask": {
+      "what": "tuned",
+      "k": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.best",
+    "also": [
+     "c.filter",
+     "c.vec"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "filter",
+     "step": 1
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.vig",
+    "also": [
+     "c.alarm"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "alarm",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.alarm",
+    "also": [
+     "c.vig"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "alarm",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "alarm",
+     "ask": {
+      "what": "net",
+      "i": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.reset",
+    "also": [
+     "c.alarm"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "alarm",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "alarm",
+     "ask": {
+      "what": "reset"
+     },
+     "options": [
+      "low",
+      "mid",
+      "high"
+     ],
+     "choices": [
+      "low",
+      "mid",
+      "high"
+     ],
+     "values": {
+      "low": 0.65,
+      "mid": 0.7,
+      "high": 0.75
+     },
+     "labels": {
+      "low": {
+       "en": "ρ = 0.65",
+       "ru": "бдительность 0.65"
+      },
+      "mid": {
+       "en": "ρ = 0.7",
+       "ru": "бдительность 0.7"
+      },
+      "high": {
+       "en": "ρ = 0.75",
+       "ru": "бдительность 0.75"
+      }
+     }
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.p3a",
+    "also": [
+     "c.reset",
+     "c.mmn"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "alarm",
+     "step": 1
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.commit",
+    "also": [
+     "c.letters"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "letters",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.letters",
+    "also": [
+     "c.vig"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "letters",
+     "step": 1
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.letters",
+    "also": [
+     "c.reset"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "letters",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "letters",
+     "ask": {
+      "what": "count",
+      "k": 2
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.vig",
+    "also": [
+     "c.letters",
+     "c.commit"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "letters",
+     "step": 2
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Learning categories: the ART cycle",
+   "q1.label": "The adaptive filter",
+   "q1.hook": "Which category answers?",
+   "q1.hookBody": "Each category scores the input by a dot product with its weights; the winner then leans its weights toward the input.",
+   "q2.label": "The alarm and the search",
+   "q2.hook": "When is a guess reset?",
+   "q2.hookBody": "The orienting system weighs vigilance times the input against the attended match. If the input outweighs it, the guess is reset and search goes on.",
+   "q3.label": "How fine a category?",
+   "q3.hook": "What does vigilance decide?",
+   "q3.hookBody": "Eight letters are learned one after another. Low vigilance lumps them into broad categories; high vigilance splits them into fine ones.",
+   "n1.title": "A seal and its fit",
+   "n1.body": "Figure asks how a category knows its input. Ground: it weighs input against learned weights; a poor best fit rings an alarm.",
+   "n2.title": "A dot product per category",
+   "n2.body": "T_j = S · z_j: the first category scores 0.960, the second 0.360. All weights have length one, so T is a cosine.",
+   "n3.title": "The third vane",
+   "n3.body": "Compute the third category’s score T₃ = S · z₃, feature by feature.",
+   "n3.ask": "Score of category 3",
+   "n4.title": "Which vane points best?",
+   "n4.body": "The largest score wins the competition. Which category answers this input?",
+   "n5.title": "The winner learns",
+   "n5.body": "The winner moves its weights z ← z + r (S − z) with r = 0.5. What score does the same input give it after one step?",
+   "n5.ask": "Score after one learning step",
+   "n6.title": "Tuned to the input",
+   "n6.body": "Step by step the score climbs to 0.995: the winner becomes the best match for inputs like this one. Learning is choice plus tuning.",
+   "m1.title": "Weigh the match",
+   "m1.body": "An input of size 10 meets a prototype; 7 of its features survive the match. The balance weighs ρ|I| against |X*| at three vigilances.",
+   "m2.title": "The net at low vigilance",
+   "m2.body": "The orienting system gets ρ|I| − |X*|: resonance if it is not above zero. Compute it at ρ = 0.65.",
+   "m2.ask": "Net input at ρ = 0.65",
+   "m3.title": "Which vigilance resets?",
+   "m3.body": "At ρ = 0.7 the pans balance exactly at 0.000. At which vigilance does the alarm win and reset the guess?",
+   "m4.title": "An alarm you can record",
+   "m4.body": "At ρ = 0.75 the net is above zero: reset, then search. A deviant among standards evokes such alarms; the novelty P3a goes with orienting.",
+   "k1.title": "Eight letters in turn",
+   "k1.body": "Our letters A to H, of 11 to 16 cells each, arrive in turn. A letter that fits no seal founds a new one.",
+   "k2.title": "Coarse at ρ = 0.5",
+   "k2.body": "At ρ = 0.5 the letters share 3 categories; C joins one with a match of only 0.545, and F with 0.500.",
+   "k3.title": "Raise the vigilance",
+   "k3.body": "Now ρ = 0.8: a poorer fit is reset and searched past. How many categories do the same eight letters make?",
+   "k3.ask": "Categories at ρ = 0.8",
+   "k4.title": "Vigilance sets the grain",
+   "k4.body": "Every letter now resonates at 0.818 or better. One dial decides how general a category is, from broad kinds to single exemplars."
+  },
+  "ru": {
+   "title": "Учить категории: цикл ART",
+   "q1.label": "Адаптивный фильтр",
+   "q1.hook": "Какая категория отвечает?",
+   "q1.hookBody": "Каждая категория оценивает вход скалярным произведением со своими весами; победитель затем наклоняет веса к входу.",
+   "q2.label": "Тревога и поиск",
+   "q2.hook": "Когда догадку сбрасывают?",
+   "q2.hookBody": "Ориентирующая система взвешивает бдительность, умноженную на вход, против внимаемого совпадения. Если вход перевешивает, догадку сбрасывают.",
+   "q3.label": "Насколько тонка категория?",
+   "q3.hook": "Что решает бдительность?",
+   "q3.hookBody": "Восемь букв учатся одна за другой. Низкая бдительность сводит их в широкие категории, высокая дробит на тонкие.",
+   "n1.title": "Печать и её отпечаток",
+   "n1.body": "Фигура спрашивает, как категория узнаёт свой вход. Фон: она взвешивает вход против весов; плохое лучшее совпадение звонит тревогу.",
+   "n2.title": "Скалярное произведение",
+   "n2.body": "T_j = S · z_j: первая категория набирает 0.960, вторая 0.360. Все веса длины один, поэтому T — косинус.",
+   "n3.title": "Третий флюгер",
+   "n3.body": "Посчитайте оценку третьей категории T₃ = S · z₃, признак за признаком.",
+   "n3.ask": "Оценка категории 3",
+   "n4.title": "Какой флюгер точнее?",
+   "n4.body": "Наибольшая оценка выигрывает конкуренцию. Какая категория отвечает на этот вход?",
+   "n5.title": "Победитель учится",
+   "n5.body": "Победитель сдвигает веса z ← z + r (S − z) при r = 0.5. Какую оценку даёт ему тот же вход после одного шага?",
+   "n5.ask": "Оценка после одного шага",
+   "n6.title": "Настроен на вход",
+   "n6.body": "Шаг за шагом оценка растёт до 0.995: победитель становится лучшим совпадением для таких входов. Обучение — выбор и настройка.",
+   "m1.title": "Взвесьте совпадение",
+   "m1.body": "Вход размера 10 встречает прототип; после совпадения остаются 7 признаков. Весы сравнивают ρ|I| с |X*| при трёх бдительностях.",
+   "m2.title": "Сумма при низкой бдительности",
+   "m2.body": "Ориентирующая система получает ρ|I| − |X*|: резонанс, если не выше нуля. Посчитайте при ρ = 0.65.",
+   "m2.ask": "Сумма при ρ = 0.65",
+   "m3.title": "Какая бдительность сбросит?",
+   "m3.body": "При ρ = 0.7 чаши уравновешены ровно на 0.000. При какой бдительности тревога побеждает и сбрасывает догадку?",
+   "m4.title": "Тревога, которую можно записать",
+   "m4.body": "При ρ = 0.75 сумма выше нуля: сброс и поиск. Отклоняющийся стимул среди стандартных вызывает такую тревогу; новизна даёт волну P3a.",
+   "k1.title": "Восемь букв по очереди",
+   "k1.body": "Наши буквы от A до H, по 11–16 клеток на сетке 5 × 5, приходят одна за другой. Буква без подходящей печати основывает новую.",
+   "k2.title": "Грубо при ρ = 0.5",
+   "k2.body": "При ρ = 0.5 буквы делят 3 категории; C входит в одну при совпадении всего 0.545, а F — при 0.500.",
+   "k3.title": "Поднимите бдительность",
+   "k3.body": "Теперь ρ = 0.8: плохое совпадение сбрасывается, поиск идёт дальше. Сколько категорий дают те же восемь букв?",
+   "k3.ask": "Категорий при ρ = 0.8",
+   "k4.title": "Бдительность задаёт зерно",
+   "k4.body": "Каждая буква теперь резонирует при 0.818 или выше. Одна ручка решает, насколько общей будет категория: от широких видов до образцов."
+  }
+ }
+}

@@ -1,0 +1,8 @@
+/**
+ * Set for plates of kind `bipole` (js/arche/c1-plates/kinds/bipole.js, book cmrb): the kind's computed view built on the stage
+ * by the shared cmrb set (cmrb-view.js).
+ */
+import * as kind from '../../arche/c1-plates/kinds/bipole.js';
+import { makeViewSet } from './cmrb-view.js';
+
+export default function make(kit) { return makeViewSet(kit, kind); }

@@ -1,0 +1,804 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u21",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Cognitive map; Wikipedia: Place cell; Wikipedia: Grid cell; Wikipedia: Head direction cell; Wikipedia: Path integration; Wikipedia: Hexagonal lattice; Wikipedia: Least common multiple; Wikipedia: Adaptive resonance theory; Wikipedia: Entorhinal cortex",
+  "hash": "c09257a0a90b4ff4",
+  "unit": "Conscious Mind, Resonant Brain lessons, u21: Learning maps to navigate space. Film: c21. Pages: 1 Cognitive map (revision 1368875677), 2 Place cell (revision 1388530071), 3 Grid cell (revision 1380631922), 4 Head direction cell (revision 1381430891), 5 Path integration (revision 1354148857), 6 Hexagonal lattice (revision 1377823533), 7 Least common multiple (revision 1377929597), 8 Adaptive resonance theory (revision 1359592477), 9 Entorhinal cortex (revision 1353663772)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Cognitive_map&oldid=1368875677",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u21.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Cognitive map\" (revision 1368875677), \"Place cell\" (revision 1388530071), \"Grid cell\" (revision 1380631922), \"Head direction cell\" (revision 1381430891), \"Path integration\" (revision 1354148857), \"Hexagonal lattice\" (revision 1377823533), \"Least common multiple\" (revision 1377929597), \"Adaptive resonance theory\" (revision 1359592477), \"Entorhinal cortex\" (revision 1353663772), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Cognitive map» (правка 1368875677), «Place cell» (правка 1388530071), «Grid cell» (правка 1380631922), «Head direction cell» (правка 1381430891), «Path integration» (правка 1354148857), «Hexagonal lattice» (правка 1377823533), «Least common multiple» (правка 1377929597), «Adaptive resonance theory» (правка 1359592477), «Entorhinal cortex» (правка 1353663772), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I walked across a meadow in the dark and still found my way back. I had no map and no geometry. How?",
+       "ru": "Я прошла через луг в темноте и всё равно нашла дорогу назад. Ни карты, ни геометрии. Как?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "By adding up your own steps and turns. Cells that fire in bands as you move, and their meeting points, become your map.",
+       "ru": "Складывая собственные шаги и повороты. Клетки, которые вспыхивают полосами на ходу, и места их встреч становятся твоей картой."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Bands make a map?",
+       "ru": "Полосы делают карту?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Crossed at the right angle they meet most often, in hexagons. Several sizes of hexagon together mark one place in a whole town.",
+       "ru": "Скрещённые под нужным углом, они встречаются чаще всего — шестиугольниками. Несколько размеров вместе отмечают одно место в целом городе."
+      }
+     }
+    ]
+   },
+   {
+    "id": "honey",
+    "kind": "grid",
+    "label": {
+     "en": "Honeycomb under the sand: why hexagons",
+     "ru": "Соты под песком: почему шестиугольники"
+    },
+    "model": "lattice",
+    "s": 20,
+    "L": 100
+   },
+   {
+    "id": "ring",
+    "kind": "grid",
+    "label": {
+     "en": "A bead on a ring track",
+     "ru": "Бусина на круговой дорожке"
+    },
+    "model": "stripe",
+    "l": 40,
+    "pref": 0,
+    "moves": [
+     [
+      30,
+      0
+     ],
+     [
+      30,
+      60
+     ],
+     [
+      25,
+      120
+     ]
+    ]
+   },
+   {
+    "id": "fences",
+    "kind": "grid",
+    "label": {
+     "en": "Two picket fences crossed",
+     "ru": "Два скрещённых частокола"
+    },
+    "model": "coincidence",
+    "pairs": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "cogs",
+    "kind": "grid",
+    "label": {
+     "en": "Cog wheels marking a long road",
+     "ru": "Шестерни, размечающие долгую дорогу"
+    },
+    "model": "lcm",
+    "sets": [
+     [
+      41,
+      53,
+      59
+     ],
+     [
+      40,
+      50,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "survey",
+    "kind": "art-search",
+    "label": {
+     "en": "A surveyor checks the stakes",
+     "ru": "Землемер проверяет колышки"
+    },
+    "model": "vigilance",
+    "I": 5,
+    "X": 4,
+    "rhos": [
+     0.6,
+     0.9
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.map",
+    "type": "claim",
+    "name": "a cognitive map orders what one knows of a space",
+    "provenance": "SOURCE",
+    "quote": "A cognitive map is a type of mental representation used by an individual to order their personal store of  information about their everyday or metaphorical spatial environment, and the relationship of its component parts.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.tolman",
+    "type": "claim",
+    "name": "Tolman introduced the cognitive map in 1948",
+    "provenance": "SOURCE",
+    "quote": "The concept was introduced by Edward Tolman in 1948.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.place",
+    "type": "claim",
+    "name": "place cells were discovered in the rat hippocampus in 1971",
+    "provenance": "SOURCE",
+    "quote": "Place cells were first discovered by John O'Keefe and Jonathan Dostrovsky in 1971 in rats' hippocampuses.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.hexgrid",
+    "type": "claim",
+    "name": "a grid cell has many fields tessellating space in hexagons",
+    "provenance": "SOURCE",
+    "quote": "In contrast to a hippocampal place cell, a grid cell has multiple firing fields, with regular spacing, which tessellate the environment in a hexagonal pattern.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.triang",
+    "type": "claim",
+    "name": "grid fields form a periodic triangular array",
+    "provenance": "SOURCE",
+    "quote": "Grid cells are neurons that fire when a freely moving animal traverses a set of small regions (firing fields) which are roughly equal in size and arranged in a periodic triangular array that covers the entire available environment.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.scales",
+    "type": "claim",
+    "name": "grid cells integrate across many scales",
+    "provenance": "SOURCE",
+    "quote": "The result of this is that \"grid cells and even same scale modules of grid cells do not function as isolated entities, but rather integrate their information across the many grid scales in order to form a unique compressed representation of the animal's spatial location.\"",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.lattice",
+    "type": "claim",
+    "name": "the hexagonal lattice is also called triangular",
+    "provenance": "SOURCE",
+    "quote": "The hexagonal lattice (sometimes called triangular lattice) is one of the five two-dimensional Bravais lattice types.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.energy",
+    "type": "claim",
+    "name": "our count: stripes 20 cm apart in a 100 cm box; points and inputs computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.pathint",
+    "type": "claim",
+    "name": "path integration is dead reckoning",
+    "provenance": "SOURCE",
+    "quote": "Path integration is the method thought to be used by animals for dead reckoning.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.speed",
+    "type": "claim",
+    "name": "direction, speed and duration tell where one has moved",
+    "provenance": "SOURCE",
+    "quote": "Together, these sources of information can tell the animal which direction it is moving, at what speed, and for how long.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.hd",
+    "type": "claim",
+    "name": "head direction cells fire when the head points one way",
+    "provenance": "SOURCE",
+    "quote": "Head direction (HD) cells are neurons found in a number of brain regions that increase their firing rates above baseline levels only when the animal's head points in a specific direction.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.ringT",
+    "type": "claim",
+    "name": "our stripe cell: a ring of period 40 cm preferring 0°; phases computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.coinT",
+    "type": "claim",
+    "name": "two stripe cells of one period coactivate when cos θ = n/m; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.lcm",
+    "type": "claim",
+    "name": "the least common multiple is the smallest number divisible by both",
+    "provenance": "SOURCE",
+    "quote": "In mathematics, the least common multiple (LCM), lowest common multiple, or smallest common multiple (SCM) of two integers a and b, usually denoted by lcm(a, b), is the smallest positive integer that is divisible by both a and b.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.cogT",
+    "type": "claim",
+    "name": "our grid scales 41, 53, 59 cm (all prime) against 40, 50, 60 cm; periods computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.vig",
+    "type": "claim",
+    "name": "within the vigilance threshold the input joins the expected class",
+    "provenance": "SOURCE",
+    "quote": "As long as this difference between sensation and expectation does not exceed a set threshold called the 'vigilance parameter', the sensed object will be considered a member of the expected class.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.plast",
+    "type": "claim",
+    "name": "ART answers the plasticity-stability problem",
+    "provenance": "SOURCE",
+    "quote": "The system thus offers a solution to the 'plasticity/stability' problem, i.e.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.stable",
+    "type": "claim",
+    "name": "place cells keep stable fields when cues are removed",
+    "provenance": "SOURCE",
+    "quote": "Hippocampal place cells have stable firing patterns even when cues from a location are removed and specific place fields begin firing when exposed to signals or a subset of signals from a previous location.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.survT",
+    "type": "claim",
+    "name": "our surveyor: a match of 4 out of 5 checked at two vigilances; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n4"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.map",
+    "also": [
+     "c.tolman",
+     "c.place"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "part",
+    "type": "evidence",
+    "claim": "c.hexgrid",
+    "also": [
+     "c.triang",
+     "c.energy"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "honey",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.energy",
+    "also": [
+     "c.lattice"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "honey",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "honey",
+     "ask": {
+      "what": "energy",
+      "lattice": "hex"
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.scales",
+    "also": [
+     "c.hexgrid",
+     "c.energy"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "honey",
+     "step": 1
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.pathint",
+    "also": [
+     "c.speed",
+     "c.ringT"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "ring",
+     "step": 1
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.ringT",
+    "also": [
+     "c.hd"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "ring",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "ring",
+     "ask": {
+      "what": "phase",
+      "k": 3
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.coinT",
+    "also": [
+     "c.triang"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "fences",
+     "step": 0
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.coinT",
+    "also": [
+     "c.lattice"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "fences",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "fences",
+     "ask": {
+      "what": "angle",
+      "i": 1
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "predict",
+    "type": "principle",
+    "claim": "c.triang",
+    "also": [
+     "c.coinT"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "fences",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "fences",
+     "ask": {
+      "what": "most"
+     },
+     "options": [
+      "p12",
+      "p13",
+      "p23",
+      "p14"
+     ],
+     "choices": [
+      "p12",
+      "p13",
+      "p23",
+      "p14"
+     ],
+     "values": {
+      "p12": 1,
+      "p13": 2,
+      "p23": 3,
+      "p14": 4
+     },
+     "labels": {
+      "p12": {
+       "en": "n = 1, m = 2",
+       "ru": "n = 1, m = 2 (пара первая)"
+      },
+      "p13": {
+       "en": "n = 1, m = 3",
+       "ru": "n = 1, m = 3 (пара вторая)"
+      },
+      "p23": {
+       "en": "n = 2, m = 3",
+       "ru": "n = 2, m = 3 (пара третья)"
+      },
+      "p14": {
+       "en": "n = 1, m = 4",
+       "ru": "n = 1, m = 4 (пара четвёртая)"
+      }
+     }
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.lcm",
+    "also": [
+     "c.cogT",
+     "c.scales"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "cogs",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.lcm",
+    "also": [
+     "c.cogT"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "cogs",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cogs",
+     "ask": {
+      "what": "km",
+      "i": 1
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "contrast",
+    "type": "condition",
+    "claim": "c.lcm",
+    "also": [
+     "c.cogT"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "cogs",
+     "step": 1
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.vig",
+    "also": [
+     "c.survT"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "survey",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "survey",
+     "ask": {
+      "what": "reset"
+     },
+     "options": [
+      "low",
+      "high"
+     ],
+     "choices": [
+      "low",
+      "high"
+     ],
+     "values": {
+      "low": 0.6,
+      "high": 0.9
+     },
+     "labels": {
+      "low": {
+       "en": "vigilance 0.6",
+       "ru": "бдительность 0.6"
+      },
+      "high": {
+       "en": "vigilance 0.9",
+       "ru": "бдительность 0.9"
+      }
+     }
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.plast",
+    "also": [
+     "c.stable",
+     "c.vig"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "survey",
+     "step": 1
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Learning maps to navigate space",
+   "q1.label": "Maps before geometry",
+   "q1.hook": "How is space mapped?",
+   "q1.hookBody": "Place cells mark places, but how do they arise and cover large spaces? Grid cells tile space with hexagons: the most frequent and strongest coincidences.",
+   "n1.title": "Home in the dark",
+   "n1.body": "Figure finds her way back across a dark meadow with no map. Place cells were found in 1971; how they arise was still open.",
+   "n2.title": "Squares or hexagons?",
+   "n2.body": "In a 100 cm box with stripes 20 cm apart, pairs of stripes at 90° meet at 25 points; triples at 60° meet at 23.",
+   "n3.title": "Frequency times energy",
+   "n3.body": "A square point gets input from 2 stripes, 50 in all. A hexagonal point gets 3. Compute the total input of the hexagonal points.",
+   "n3.ask": "Total input, hexagons",
+   "n4.title": "Hexagons win",
+   "n4.body": "Fewer points, but more input each: the hexagonal triples beat the square pairs, so learning picks hexagons, at many scales.",
+   "q2.label": "Stripes and hexagons",
+   "q2.hook": "Why sixty degrees?",
+   "q2.hookBody": "A stripe cell is a ring attractor that integrates movement in its direction and resets each period; two stripe cells meet most often at sixty degrees.",
+   "m1.title": "A bead on a ring",
+   "m1.body": "A stripe cell’s bump moves by d cos(h − θ)/l of the ring. A 30 cm run along its preferred direction moves it 0.75 round.",
+   "m2.title": "Turns and resets",
+   "m2.body": "Next, 30 cm at 60° wraps the ring once, to 0.125. Then 25 cm at 120°, partly backwards. Compute the phase after it.",
+   "m2.ask": "Phase after the third run",
+   "m3.title": "Crossed fences",
+   "m3.body": "Two stripe cells of period l, at angle θ, coincide along a run when d_θ = n l and d_0 = m l, so cos θ = n/m.",
+   "m4.title": "The commonest angle",
+   "m4.body": "The coincidence recurs every |m| periods, so the smallest m is the most frequent. Compute θ for n = 1, m = 2 in degrees.",
+   "m4.ask": "Angle θ in degrees",
+   "m5.title": "Which crossing is commonest?",
+   "m5.body": "Of these four pairs, which coincides most often as the animal runs, and so is learned as the grid’s angle?",
+   "q3.label": "A town from small grids",
+   "q3.hook": "Small grids, a whole town?",
+   "q3.hookBody": "A place cell fed by grids of several scales fires again only where all of them peak together; ART matching keeps the learned places stable.",
+   "k1.title": "Three cog wheels",
+   "k1.body": "Grids of 41, 53 and 59 cm all peak together at the start. They peak together again only at their least common multiple.",
+   "k2.title": "How far apart?",
+   "k2.body": "The three scales are prime, so their least common multiple is their product. Compute it in kilometres.",
+   "k2.ask": "Place period in km",
+   "k3.title": "Shared factors fail",
+   "k3.body": "Scales of 40, 50 and 60 cm share factors: they meet again after only 6 m. Coprime scales give one place over a whole town.",
+   "k4.title": "The surveyor’s check",
+   "k4.body": "A learned place expects 5 cues; 4 match. The alarm compares ρ times 5 against 4. At which vigilance is the place reset and searched anew?",
+   "k5.title": "Stable places",
+   "k5.body": "A good match resonates and refines its place; a poor one resets. Top-down matching keeps place cells stable for months, as ART does."
+  },
+  "ru": {
+   "title": "Как учатся карты пространства",
+   "q1.label": "Карты до геометрии",
+   "q1.hook": "Как отображается пространство?",
+   "q1.hookBody": "Клетки места отмечают места, но откуда они и как покрывают большие пространства? Клетки решётки выкладывают пространство шестиугольниками.",
+   "n1.title": "Домой в темноте",
+   "n1.body": "Фигура находит путь назад через тёмный луг без карты. Клетки места нашли в 1971 году; откуда они берутся, оставалось открытым.",
+   "n2.title": "Квадраты или шестиугольники?",
+   "n2.body": "В ящике 100 см с полосами через 20 см пары полос под 90° встречаются в 25 точках, тройки под 60° — в 23.",
+   "n3.title": "Частота на энергию",
+   "n3.body": "Квадратная точка получает вход от 2 полос, всего 50. Шестиугольная получает 3. Посчитайте общий вход шестиугольных точек.",
+   "n3.ask": "Общий вход шестиугольников",
+   "n4.title": "Шестиугольники побеждают",
+   "n4.body": "Точек меньше, но вход у каждой больше: тройки шестиугольников бьют пары квадратов, и обучение выбирает шестиугольники разных масштабов.",
+   "q2.label": "Полосы и шестиугольники",
+   "q2.hook": "Почему шестьдесят градусов?",
+   "q2.hookBody": "Клетка полосы — кольцевой аттрактор, суммирующий движение в своём направлении и сбрасывающийся каждый период; две такие клетки чаще всего встречаются под шестьюдесятью градусами.",
+   "m1.title": "Бусина на кольце",
+   "m1.body": "Пятно клетки полосы сдвигается на d cos(h − θ)/l кольца. Пробег 30 см точно вдоль её направления сдвигает его на 0.75 круга.",
+   "m2.title": "Повороты и сбросы",
+   "m2.body": "Затем 30 см под 60° проворачивают кольцо через ноль, к 0.125. Потом 25 см под 120°, отчасти назад. Посчитайте фазу после этого.",
+   "m2.ask": "Фаза после третьего пробега",
+   "m3.title": "Скрещённые частоколы",
+   "m3.body": "Две клетки полосы периода l под углом θ совпадают на пробеге, когда d_θ = n l и d_0 = m l, так что cos θ = n/m.",
+   "m4.title": "Самый частый угол",
+   "m4.body": "Совпадение повторяется каждые |m| периодов, поэтому наименьшее m самое частое. Посчитайте θ в градусах при n = 1, m = 2.",
+   "m4.ask": "Угол θ в градусах",
+   "m5.title": "Какое пересечение чаще?",
+   "m5.body": "Какая из четырёх пар совпадает чаще всего на бегу и потому выучивается как угол решётки?",
+   "q3.label": "Город из малых решёток",
+   "q3.hook": "Как малые решётки покрывают город?",
+   "q3.hookBody": "Клетка места, питаемая решётками нескольких масштабов, снова вспыхивает только там, где все они совпадают; сопоставление АРТ сохраняет выученные места.",
+   "k1.title": "Три шестерни",
+   "k1.body": "Решётки 41, 53 и 59 см все совпадают на старте. Снова вместе они совпадут только на своём наименьшем общем кратном.",
+   "k2.title": "Как далеко?",
+   "k2.body": "Три масштаба — простые числа, и их наименьшее общее кратное равно произведению. Посчитайте его в километрах.",
+   "k2.ask": "Период места в км",
+   "k3.title": "Общие делители подводят",
+   "k3.body": "Масштабы 40, 50 и 60 см имеют общие делители: они встречаются снова уже через 6 м. Взаимно простые дают одно место на целый город.",
+   "k4.title": "Проверка землемера",
+   "k4.body": "Выученное место ждёт 5 признаков; совпали 4. Тревога сравнивает ρ на 5 с 4. При какой бдительности место сбрасывается и ищется заново?",
+   "k5.title": "Устойчивые места",
+   "k5.body": "Хорошее совпадение резонирует и уточняет место; плохое сбрасывается. Сопоставление сверху держит клетки места устойчивыми месяцами, как в АРТ."
+  }
+ }
+}

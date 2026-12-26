@@ -1,0 +1,666 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u11",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Persistence of vision; Wikipedia: Afterimage; Wikipedia: Illusory contour; Wikipedia: Neural adaptation; Wikipedia: Opponent-process theory",
+  "hash": "c471587e4acb33da",
+  "unit": "Conscious Mind, Resonant Brain lessons, u11: Seeing a changing world. Film: c11. Pages: 1 Persistence of vision (revision 1393204522), 2 Afterimage (revision 1384463009), 3 Illusory contour (revision 1374718702), 4 Neural adaptation (revision 1351325233), 5 Opponent-process theory (revision 1372993716)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Persistence_of_vision&oldid=1393204522",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u11.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Persistence of vision\" (revision 1393204522), \"Afterimage\" (revision 1384463009), \"Illusory contour\" (revision 1374718702), \"Neural adaptation\" (revision 1351325233), \"Opponent-process theory\" (revision 1372993716), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Persistence of vision» (правка 1393204522), «Afterimage» (правка 1384463009), «Illusory contour» (правка 1374718702), «Neural adaptation» (правка 1351325233), «Opponent-process theory» (правка 1372993716), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A torch swung in the dark leaves a tail of embers. If my boundaries held themselves on, would every moving thing drag such a tail?",
+       "ru": "Факел в темноте оставляет хвост из углей. Если мои границы держат себя сами, не потянет ли всё движущееся такой хвост?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "It would, unless something cuts them. A boundary that sustains itself must also be erasable the moment its input goes.",
+       "ru": "Потянет, если их ничто не обрежет. Граница, которая держит себя, должна и стираться, как только вход исчезнет."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Who cuts it?",
+       "ru": "Кто её режет?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Its rival: the crosswise orientation. It rested while the other worked, so it surges when the flash ends.",
+       "ru": "Её соперник — поперечная ориентация. Она отдыхала, пока другая работала, и потому вспыхивает, когда вспышка кончается."
+      }
+     }
+    ]
+   },
+   {
+    "id": "race",
+    "kind": "persistence",
+    "label": {
+     "en": "Crosswise millraces",
+     "ru": "Поперечные мельничные протоки"
+    },
+    "model": "flash",
+    "durations": [
+     10,
+     50,
+     400
+    ],
+    "J": 1
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A rope bridge is held from both banks. Cut one anchor and the rest still hangs for a while.",
+       "ru": "Верёвочный мост держится с двух берегов. Обрежь одну опору, и остальное ещё висит какое-то время."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "A contour drawn by grouping hangs the same way. The blade lands only where an input stopped, and the rest must fall by itself.",
+       "ru": "Контур, собранный группировкой, висит так же. Лезвие падает лишь там, где вход прекратился, а остальное должно упасть само."
+      }
+     }
+    ]
+   },
+   {
+    "id": "abl",
+    "kind": "persistence",
+    "label": {
+     "en": "Remove the habituation",
+     "ru": "Уберите привыкание"
+    },
+    "model": "ablation",
+    "duration": 50
+   },
+   {
+    "id": "erode",
+    "kind": "persistence",
+    "label": {
+     "en": "An illusory contour erodes inward",
+     "ru": "Иллюзорный контур тает внутрь"
+    },
+    "model": "erosion",
+    "n": 9
+   },
+   {
+    "id": "adapt",
+    "kind": "persistence",
+    "label": {
+     "en": "Adapters before the test",
+     "ru": "Адаптеры перед пробой"
+    },
+    "model": "adapt",
+    "relations": [
+     "none",
+     "same",
+     "perpendicular"
+    ],
+    "test": 50
+   },
+   {
+    "id": "ill",
+    "kind": "persistence",
+    "label": {
+     "en": "Real and illusory contours",
+     "ru": "Настоящие и иллюзорные контуры"
+    },
+    "model": "illusory",
+    "durations": [
+     10,
+     20,
+     50,
+     100,
+     200
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.persist",
+    "type": "claim",
+    "name": "visual persistence: a percept continues after the light has stopped",
+    "provenance": "SOURCE",
+    "quote": "Persistence of vision or visual persistence is the optical illusion that occurs when the visual perception of an object continues for some time after the rays of light proceeding from it have ceased to enter the eye.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.blur",
+    "type": "claim",
+    "name": "motion blur counts as persistence of vision",
+    "provenance": "SOURCE",
+    "quote": "Basically everything that resembles motion blur seen in fast-moving objects could be regarded as \"persistence of vision\".",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.inverse",
+    "type": "claim",
+    "name": "visible persistence runs inverse to duration and intensity",
+    "provenance": "SOURCE",
+    "quote": "Visible persistence has an inverse relation to the duration and intensity of the stimulus, and presumably depends on neural persistence in the visual pathway.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.adapt",
+    "type": "claim",
+    "name": "neural adaptation: responsiveness falls under a constant stimulus",
+    "provenance": "SOURCE",
+    "quote": "Neural adaptation or sensory adaptation is a gradual decrease over time in the responsiveness of the sensory system to a constant stimulus.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.opp",
+    "type": "claim",
+    "name": "opponent processes explain negative afterimages",
+    "provenance": "SOURCE",
+    "quote": "This theory also explains negative afterimages; once a stimulus of a certain color is presented, the opponent color is perceived after the stimulus is removed because the anabolic and catabolic processes are reversed.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.illusory",
+    "type": "claim",
+    "name": "an illusory contour is an edge with no luminance change across it",
+    "provenance": "SOURCE",
+    "quote": "An illusory contour or subjective contour is a visual illusion that evokes the perception of an edge without a luminance or color change across that edge.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.kanizsa",
+    "type": "claim",
+    "name": "Kanizsa inducers make an illusory contour from their edges",
+    "provenance": "SOURCE",
+    "quote": "Kanizsa figures trigger the percept of an illusory contour by aligning circles with wedge-shaped portions removed in the visual field such that the edges form a shape.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.model",
+    "type": "claim",
+    "name": "our model: crosswise orientations as a gated dipole; the rebound at offset cuts the boundary; every value computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.erode",
+    "type": "claim",
+    "name": "our bipole toy: a cell stays on only with both neighbours on, so a contour reset at its ends erodes inward",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n4"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m4"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.blur",
+    "also": [
+     "c.persist"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.adapt",
+    "also": [
+     "c.model"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "race",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.model",
+    "also": [
+     "c.adapt"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "race",
+     "step": 1
+    },
+    "act": {
+     "plate": "race",
+     "form": "value",
+     "ask": {
+      "what": "rebound",
+      "i": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.opp",
+    "also": [
+     "c.model"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "race",
+     "step": 1
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.illusory",
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.kanizsa",
+    "also": [
+     "c.erode"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "erode",
+     "step": 1
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.model",
+    "also": [
+     "c.persist"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "abl",
+     "step": 1
+    },
+    "act": {
+     "plate": "abl",
+     "form": "value",
+     "ask": {
+      "what": "T",
+      "i": 2
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.erode",
+    "also": [
+     "c.blur"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "erode",
+     "step": 4
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.inverse",
+    "also": [
+     "c.model"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "ill",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.adapt",
+    "also": [
+     "c.model"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "adapt",
+     "step": 0
+    },
+    "act": {
+     "plate": "adapt",
+     "form": "pick",
+     "ask": {
+      "what": "longest"
+     },
+     "options": [
+      "none",
+      "same",
+      "perp"
+     ],
+     "choices": [
+      "none",
+      "same",
+      "perp"
+     ],
+     "values": {
+      "none": "none",
+      "same": "same",
+      "perp": "perpendicular"
+     },
+     "labels": {
+      "none": {
+       "en": "no adapter",
+       "ru": "без адаптера"
+      },
+      "same": {
+       "en": "the same orientation",
+       "ru": "та же ориентация"
+      },
+      "perp": {
+       "en": "the perpendicular one",
+       "ru": "поперечная"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.model",
+    "also": [
+     "c.adapt"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "adapt",
+     "step": 1
+    },
+    "act": {
+     "plate": "adapt",
+     "form": "value",
+     "ask": {
+      "what": "T",
+      "i": 2
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.illusory",
+    "also": [
+     "c.model",
+     "c.kanizsa"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "ill",
+     "step": 0
+    },
+    "act": {
+     "plate": "ill",
+     "form": "pick",
+     "ask": {
+      "what": "peak"
+     },
+     "options": [
+      "d10",
+      "d50",
+      "d200"
+     ],
+     "choices": [
+      "d10",
+      "d50",
+      "d200"
+     ],
+     "values": {
+      "d10": 10,
+      "d50": 50,
+      "d200": 200
+     },
+     "labels": {
+      "d10": {
+       "en": "10 ms",
+       "ru": "10 мс"
+      },
+      "d50": {
+       "en": "50 ms",
+       "ru": "50 мс"
+      },
+      "d200": {
+       "en": "200 ms",
+       "ru": "200 мс"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.inverse",
+    "also": [
+     "c.illusory",
+     "c.model"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "ill",
+     "step": 1
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Seeing a changing world",
+   "q1.label": "A boundary that lets go",
+   "q1.hook": "What erases a boundary?",
+   "q1.hookBody": "Boundaries hold themselves on by feedback. When a flash ends, the rested crosswise channel rebounds and cuts the old line.",
+   "q2.label": "The blade and the bridge",
+   "q2.hook": "What if nothing cuts?",
+   "q2.hookBody": "Without habituating gates there is no rebound, and a boundary lingers like a comet tail. With them, an illusory contour falls from its ends inward.",
+   "q3.label": "Eight hourglasses",
+   "q3.hook": "What sets how long?",
+   "q3.hookBody": "Persistence falls with a longer or brighter flash, shifts after adapters, and runs longer and stranger for illusory contours.",
+   "n1.title": "Comet tails of embers",
+   "n1.body": "Figure fears that self-held boundaries would trail every moving thing. Ground: such a boundary must also be erasable when its input goes.",
+   "n2.title": "The busier gate drains",
+   "n2.body": "Horizontal is ON during the flash; vertical, its rival, only idles. After 10, 50 and 400 ms the ON gate holds 0.608, 0.476 and 0.400.",
+   "n3.title": "The flash ends",
+   "n3.body": "Both channels now get only the tonic input, but the vertical gate is fuller, so vertical wins. Compute its rebound after the 50 ms flash.",
+   "n3.ask": "Rebound after the 50 ms flash",
+   "n4.title": "Longer flash, larger cut",
+   "n4.body": "A longer flash drains more and releases a larger rebound: 0.029 after 10 ms, 0.133 after 400. The perpendicular rebound is the reset signal.",
+   "m1.title": "Held from both banks",
+   "m1.body": "An illusory contour has no light edge of its own. Ground: the blade lands only where an input stopped, and the rest must fall by itself.",
+   "m2.title": "Cut only at the inducers",
+   "m2.body": "The rebound resets the two ends, where the inducers were. Each inner cell needs both neighbours on, so the contour erodes inward, one place per step.",
+   "m3.title": "Remove the habituation",
+   "m3.body": "If no gate drains, no rebound comes. Only the slow leak λ resets the boundary. With the whole dipole it falls in 68 ms. And without?",
+   "m3.ask": "Persistence with no rebound, ms",
+   "m4.title": "The tail is cut",
+   "m4.body": "Without a rebound a boundary lingers for hundreds of milliseconds, a tail behind every moving edge. With it, all nine places here fall in four steps.",
+   "k1.title": "Longer flash, shorter persistence",
+   "k1.body": "For real contours our model gives 226 ms after a 10 ms flash and 45 ms after 200 ms: persistence runs inverse to duration.",
+   "k2.title": "Which adapter lengthens it?",
+   "k2.body": "First a 500 ms adapter, a 30 ms blank, then the 50 ms test. A perpendicular adapter drains the rival gate. Which adapter makes the test persist longest?",
+   "k3.title": "The same orientation first",
+   "k3.body": "A same-orientation adapter pre-drains the ON gate, so the rebound grows to 0.119. Compute the test’s persistence after that adapter.",
+   "k3.ask": "Persistence after the same adapter, ms",
+   "k4.title": "Which inducer lasts longest?",
+   "k4.body": "An illusory contour is reset only at its 4 inducer sites and needs time to form. After which inducer duration does it persist longest?",
+   "k5.title": "Rises, then falls",
+   "k5.body": "Illusory contours outlast real ones and rise then fall with inducer duration: 92, 266, then 238 ms. Too brief, and the contour barely formed."
+  },
+  "ru": {
+   "title": "Видеть меняющийся мир",
+   "q1.label": "Граница, которая отпускает",
+   "q1.hook": "Что стирает границу?",
+   "q1.hookBody": "Границы держат себя обратной связью. Когда вспышка кончается, отдохнувший поперечный канал даёт отдачу и режет старую линию.",
+   "q2.label": "Лезвие и мост",
+   "q2.hook": "А если ничто не режет?",
+   "q2.hookBody": "Без привыкающих ворот нет отдачи, и граница тянется, как хвост кометы. С ними иллюзорный контур рушится от концов внутрь.",
+   "q3.label": "Восемь песочных часов",
+   "q3.hook": "Что задаёт длительность?",
+   "q3.hookBody": "Послесвечение короче после долгой или яркой вспышки, меняется после адаптеров и дольше и страннее у иллюзорных контуров.",
+   "n1.title": "Хвосты из углей",
+   "n1.body": "Фигура боится, что самодержащиеся границы потянутся за всем движущимся. Фон: такая граница должна и стираться, когда вход исчезает.",
+   "n2.title": "Занятые ворота пустеют",
+   "n2.body": "Горизонталь включена во время вспышки, вертикаль, её соперник, лишь ждёт. Через 10, 50 и 400 мс ворота ВКЛ держат 0.608, 0.476 и 0.400.",
+   "n3.title": "Вспышка кончается",
+   "n3.body": "Теперь оба канала получают лишь тонус, но вертикальные ворота полнее, и вертикаль побеждает. Посчитайте отдачу после вспышки 50 мс.",
+   "n3.ask": "Отдача после вспышки 50 мс",
+   "n4.title": "Дольше вспышка — сильнее срез",
+   "n4.body": "Долгая вспышка сильнее опустошает и даёт большую отдачу: 0.029 после 10 мс, 0.133 после 400. Поперечная отдача и есть сигнал сброса.",
+   "m1.title": "Мост с двух берегов",
+   "m1.body": "У иллюзорного контура нет своего светового края. Фон: лезвие падает лишь там, где вход прекратился, остальное падает само.",
+   "m2.title": "Срез только у индукторов",
+   "m2.body": "Отдача сбрасывает два конца, где стояли индукторы. Каждой внутренней клетке нужны оба соседа, и контур тает внутрь, по месту за шаг.",
+   "m3.title": "Уберите привыкание",
+   "m3.body": "Если ворота не пустеют, отдачи нет. Границу сбрасывает лишь медленная утечка λ. С целым диполем она падает за 68 мс. А без него?",
+   "m3.ask": "Послесвечение без отдачи, мс",
+   "m4.title": "Хвост обрезан",
+   "m4.body": "Без отдачи граница держится сотни миллисекунд — хвост за каждым движущимся краем. С отдачей все девять мест здесь падают за четыре шага.",
+   "k1.title": "Дольше вспышка — короче след",
+   "k1.body": "Для настоящих контуров наша модель даёт 226 мс после вспышки 10 мс и 45 мс после 200 мс: след обратен длительности.",
+   "k2.title": "Какой адаптер удлиняет?",
+   "k2.body": "Сначала адаптер 500 мс, пауза 30 мс, затем проба 50 мс. Поперечный адаптер опустошает ворота соперника. После какого проба держится дольше?",
+   "k3.title": "Сначала та же ориентация",
+   "k3.body": "Адаптер той же ориентации заранее опустошает ворота ВКЛ, и отдача растёт до 0.119. Посчитайте послесвечение пробы после него.",
+   "k3.ask": "Послесвечение после той же, мс",
+   "k4.title": "Какой индуктор дольше?",
+   "k4.body": "Иллюзорный контур сбрасывается лишь в 4 местах индукторов и не сразу возникает. После какой длительности индуктора он держится дольше?",
+   "k5.title": "Растёт, потом падает",
+   "k5.body": "Иллюзорные контуры живут дольше настоящих и сначала растут, потом падают: 92, 266, затем 238 мс. Слишком коротко — контур едва возник."
+  }
+ }
+}

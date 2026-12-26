@@ -1,0 +1,718 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u6",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Cornsweet illusion; Wikipedia: Color constancy; Wikipedia: Koffka ring; Wikipedia: Filling-in; Wikipedia: Lateral inhibition",
+  "hash": "777bbceb575f7237",
+  "unit": "Conscious Mind, Resonant Brain lessons, u6: Brightness and filling-in. Film: c06. Pages: 1 Cornsweet illusion (revision 1286997042), 2 Color constancy (revision 1387391722), 3 Koffka ring (revision 1340632529), 4 Filling-in (revision 1327094178), 5 Lateral inhibition (revision 1383342128)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Cornsweet_illusion&oldid=1286997042",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u6.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Cornsweet illusion\" (revision 1286997042), \"Color constancy\" (revision 1387391722), \"Koffka ring\" (revision 1340632529), \"Filling-in\" (revision 1327094178), \"Lateral inhibition\" (revision 1383342128), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Cornsweet illusion» (правка 1286997042), «Color constancy» (правка 1387391722), «Koffka ring» (правка 1340632529), «Filling-in» (правка 1327094178), «Lateral inhibition» (правка 1383342128), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "The left half of this card looks lighter than the right, yet a light meter says both halves send exactly the same light.",
+       "ru": "Левая половина карточки кажется светлее правой, а люксметр говорит, что обе посылают ровно один и тот же свет."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Only a thin cusp at the middle differs. Everything else you see was filled in from that edge.",
+       "ru": "Отличается только узкий выступ посередине. Всё остальное, что ты видишь, заполнено от этого края."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Filled in by what?",
+       "ru": "Заполнено чем?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "By springs at the edge, poured into tanks that boundaries seal. Break a tank open and its level is lost.",
+       "ru": "Родниками у края, налитыми в баки, которые запечатаны границами. Разбей бак, и его уровень пропадёт."
+      }
+     }
+    ]
+   },
+   {
+    "id": "coce",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Two sealed tanks, a warm and a cold spring",
+     "ru": "Два запечатанных бака, тёплый и холодный родник"
+    },
+    "model": "coce",
+    "f": 5,
+    "a": 10,
+    "D": 1,
+    "joinedWidth": 100
+   },
+   {
+    "id": "ratio",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "A lantern over two trays",
+     "ru": "Фонарь над двумя лотками"
+    },
+    "model": "ratio",
+    "A": 0.8,
+    "B": 0.2,
+    "I": 100,
+    "eps": 1
+   },
+   {
+    "id": "mill",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "The four-stage mill: a disk in an annulus",
+     "ru": "Четырёхступенчатая мельница: диск в кольце"
+    },
+    "model": "mill",
+    "lights": [
+     {
+      "whole": 1
+     },
+     {
+      "whole": 100
+     },
+     {
+      "whole": 1,
+      "disk": 1
+     }
+    ]
+   },
+   {
+    "id": "rings",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "A gray ring on two grounds",
+     "ru": "Серое кольцо на двух фонах"
+    },
+    "model": "rings",
+    "n": 40,
+    "ring": 0.5,
+    "left": 0.8,
+    "right": 0.2,
+    "D": 0.05,
+    "delta": 100
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.corn",
+    "type": "claim",
+    "name": "the static Cornsweet figure: two halves fading toward a centre line",
+    "provenance": "SOURCE",
+    "quote": "An equivalent static version of illusion is composed of a gray rectangle where the left half fades to a lighter shade as it approaches a vertical center line, and the right half fades to a darker gray approaching the same line.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.same",
+    "type": "claim",
+    "name": "the left half looks lighter though both halves are the same",
+    "provenance": "SOURCE",
+    "quote": "As a result, the whole left half of the rectangle appears lighter than the right half, but in fact the brightness of both areas is exactly the same.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.coce",
+    "type": "claim",
+    "name": "our toy: two framed tanks fed by opposite feature contours at the edge; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.const",
+    "type": "claim",
+    "name": "colour constancy: perceived colour stays under changing light",
+    "provenance": "SOURCE",
+    "quote": "Color constancy is a feature of the human color perception system which ensures that the perceived color of objects remains relatively constant under varying illumination conditions.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.apple",
+    "type": "claim",
+    "name": "a green apple looks green at midday and at sunset",
+    "provenance": "SOURCE",
+    "quote": "A green apple for instance looks green at midday, when the main illumination is white sunlight, and also at sunset, when the main illumination is red.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.ratio",
+    "type": "claim",
+    "name": "our lantern and trays: reflectances under a sloping light; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.lat",
+    "type": "claim",
+    "name": "lateral inhibition increases contrast",
+    "provenance": "SOURCE",
+    "quote": "Lateral inhibition increases the contrast and sharpness in visual response.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.mill",
+    "type": "claim",
+    "name": "our disk and annulus through the four-stage mill; every level computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.edges",
+    "type": "claim",
+    "name": "edges decide the lightness of surfaces through filling-in",
+    "provenance": "SOURCE",
+    "quote": "There is general agreement that edges play a central role in determining the apparent colour and lightness of surfaces through similar filling-in mechanisms.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.kline",
+    "type": "claim",
+    "name": "in the Koffka figure a black line separates the ring from its grounds",
+    "provenance": "SOURCE",
+    "quote": "In Figure 1, the gray ring is separated from the background by a black line.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.kdark",
+    "type": "claim",
+    "name": "with the line, the half on the light ground looks darker",
+    "provenance": "SOURCE",
+    "quote": "This makes the upper half of the ring appear darker than the lower half.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.kgone",
+    "type": "claim",
+    "name": "without the line the illusion almost disappears",
+    "provenance": "SOURCE",
+    "quote": "As a result, the contrast illusion almost completely disappears.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.rings",
+    "type": "claim",
+    "name": "our ring of cells, each half fed by its contrast with its ground; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n4"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m6"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.corn",
+    "also": [
+     "c.same"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.coce",
+    "also": [
+     "c.corn"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "coce",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.coce",
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "coce",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "coce",
+     "ask": {
+      "what": "raised"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.same",
+    "also": [
+     "c.coce",
+     "c.edges"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "coce",
+     "step": 2
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.const",
+    "also": [
+     "c.apple"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "ratio",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.ratio",
+    "also": [
+     "c.const"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "ratio",
+     "step": 1
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.ratio",
+    "also": [
+     "c.lat"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "ratio",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "ratio",
+     "ask": {
+      "what": "exact"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.mill",
+    "also": [
+     "c.const"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "mill",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "mill",
+     "ask": {
+      "what": "change",
+      "i": 2
+     },
+     "options": [
+      "same",
+      "up",
+      "down"
+     ],
+     "choices": [
+      "same",
+      "up",
+      "down"
+     ],
+     "values": {
+      "same": "same",
+      "up": "up",
+      "down": "down"
+     },
+     "labels": {
+      "same": {
+       "en": "it stays the same",
+       "ru": "остаётся прежним"
+      },
+      "up": {
+       "en": "it rises",
+       "ru": "поднимается"
+      },
+      "down": {
+       "en": "it falls",
+       "ru": "падает"
+      }
+     }
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.mill",
+    "also": [
+     "c.lat"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "mill",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "mill",
+     "ask": {
+      "what": "level",
+      "i": 3
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.lat",
+    "also": [
+     "c.mill",
+     "c.const"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "mill",
+     "step": 1
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.rings",
+    "also": [
+     "c.edges"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "rings",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.kgone",
+    "also": [
+     "c.rings"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "rings",
+     "step": 1
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.kline",
+    "also": [
+     "c.rings"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "rings",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "rings",
+     "ask": {
+      "what": "lighter"
+     },
+     "options": [
+      "left",
+      "right"
+     ],
+     "choices": [
+      "left",
+      "right"
+     ],
+     "values": {
+      "left": "left",
+      "right": "right"
+     },
+     "labels": {
+      "left": {
+       "en": "the half on the light ground",
+       "ru": "половина на светлом фоне"
+      },
+      "right": {
+       "en": "the half on the dark ground",
+       "ru": "половина на тёмном фоне"
+      }
+     }
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.kdark",
+    "also": [
+     "c.rings"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "rings",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "rings",
+     "ask": {
+      "what": "split",
+      "side": "left"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.kdark",
+    "also": [
+     "c.edges",
+     "c.kline"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "rings",
+     "step": 2
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Brightness and filling-in",
+   "q1.label": "The same light, two greys",
+   "q1.hook": "Why do equal halves differ?",
+   "q1.hookBody": "The Cornsweet card differs only in a cusp at its centre. Boundaries seal two tanks, and each fills from the spring at its own wall.",
+   "q2.label": "Discounting the lantern",
+   "q2.hook": "Why is light discounted?",
+   "q2.hookBody": "Comparing neighbours across a border divides the light out; a mill of four stages then fills each region, so the whole scene can brighten without changing.",
+   "q3.label": "A ring cut in two",
+   "q3.hook": "What does a line do?",
+   "q3.hookBody": "A uniform gray ring lies half on a light ground, half on a dark one. Draw a line between the halves and they part.",
+   "n1.title": "Equal light, unequal grey",
+   "n1.body": "Figure: both halves send the same light, yet the left looks lighter. Ground: only the cusp differs; the rest is filled in from it.",
+   "n2.title": "Springs at the edge",
+   "n2.body": "The light is flat except at the cusp, so only the edge signals: a warm spring of 5.000 and a cold one as strong below zero.",
+   "n3.title": "Fill a sealed tank",
+   "n3.body": "Frame and edge seal each half: a tank of width a = 10 fills to f/(D a), with D = 1. What level does the warm tank reach?",
+   "n3.ask": "Level of the warm tank",
+   "n4.title": "Open the wall",
+   "n4.body": "Remove the middle boundary and the two springs mix in one region: (f − f)/(D W) = 0. What closes decides what fills.",
+   "m1.title": "A lantern over trays",
+   "m1.body": "Trays of reflectance 0.8 and 0.2 meet under a sloping light I ± ε, with I = 100, ε = 1. They send back 80.800 and 19.800.",
+   "m2.title": "The light cancels",
+   "m2.body": "Across the border the ratio is 4.081, close to A/B = 4.000: reflectance survives, illumination nearly divides out.",
+   "m3.title": "Difference over sum",
+   "m3.body": "A bounded reading compares (L − R)/(L + R); its limit is (A − B)/(A + B). Compute it across the border.",
+   "m3.ask": "Difference over sum across the border",
+   "m4.title": "A hundred times the light",
+   "m4.body": "A disk 0.6 in an annulus 0.3 runs through the mill: features, boundaries, filling-in. Light the whole display a hundredfold. What does the disk look like?",
+   "m5.title": "Light the disk alone",
+   "m5.body": "Under light 1 and light 100 the disk reads 1.371 and 1.373: constancy. Now add light on the disk only. Compute its seen level.",
+   "m5.ask": "Seen level of the lit disk",
+   "m6.title": "Constancy and contrast",
+   "m6.body": "A light on everything changes no ratio; a light on the disk alone changes its ratio to the annulus, so it brightens. Competition reads ratios.",
+   "k1.title": "Two grounds, one ring",
+   "k1.body": "A ring of 0.5 lies on grounds of 0.8 and 0.2. Each half takes its contrast with its ground: 0.429 on the dark side, negative on the light.",
+   "k2.title": "One ring, one level",
+   "k2.body": "With no line the ring fills as one: 1.870 and 2.086, nearly alike. The contrast illusion almost disappears.",
+   "k3.title": "Draw the line",
+   "k3.body": "A thin line now walls the two halves, so each fills from its own contrast alone. Which half fills higher?",
+   "k4.title": "The darker half",
+   "k4.body": "The half on the dark ground rises to 8.571. Compute the level of the half on the light ground.",
+   "k4.ask": "Level of the half on the light ground",
+   "k5.title": "A line makes two surfaces",
+   "k5.body": "Below zero against far above: the half on the light ground looks darker. One boundary turned one surface into two."
+  },
+  "ru": {
+   "title": "Яркость и заполнение",
+   "q1.label": "Один свет, два серых",
+   "q1.hook": "Почему равные половины различны?",
+   "q1.hookBody": "Карточка Корнсвита отличается только выступом в центре. Границы запечатывают два бака, и каждый наполняется от родника у своей стенки.",
+   "q2.label": "Вычесть фонарь",
+   "q2.hook": "Почему свет не в счёт?",
+   "q2.hookBody": "Сравнение соседей через границу делит свет прочь; четыре ступени мельницы заполняют каждую область, и сцена может светлеть, не меняясь.",
+   "q3.label": "Кольцо, разрезанное надвое",
+   "q3.hook": "Что делает одна линия?",
+   "q3.hookBody": "Ровное серое кольцо лежит наполовину на светлом фоне, наполовину на тёмном. Проведите линию между половинами, и они разойдутся.",
+   "n1.title": "Равный свет, неравный серый",
+   "n1.body": "Фигура: обе половины посылают один свет, но левая светлее. Фон: отличается лишь выступ; остальное заполнено от него.",
+   "n2.title": "Родники у края",
+   "n2.body": "Свет ровный везде, кроме выступа, поэтому сигналы идут только от края: тёплый родник 5.000 и холодный такой же величины ниже нуля.",
+   "n3.title": "Наполните запечатанный бак",
+   "n3.body": "Рамка и край запечатывают каждую половину: бак ширины a = 10 наполняется до f/(D a) при D = 1. Какого уровня достигает тёплый бак?",
+   "n3.ask": "Уровень тёплого бака",
+   "n4.title": "Откройте стену",
+   "n4.body": "Уберите среднюю границу, и два родника смешаются в одной области: (f − f)/(D W) = 0. Что замкнуто, то и заполняется.",
+   "m1.title": "Фонарь над лотками",
+   "m1.body": "Лотки с отражением 0.8 и 0.2 сходятся под наклонным светом I ± ε, где I = 100, ε = 1. Они возвращают 80.800 и 19.800.",
+   "m2.title": "Свет сокращается",
+   "m2.body": "Через границу отношение 4.081, близко к A/B = 4.000: отражение остаётся, освещение почти сокращается.",
+   "m3.title": "Разность через сумму",
+   "m3.body": "Ограниченное показание сравнивает (L − R)/(L + R); его предел (A − B)/(A + B). Посчитайте его через границу.",
+   "m3.ask": "Разность через сумму на границе",
+   "m4.title": "Свет в 100 раз ярче",
+   "m4.body": "Диск 0.6 в кольце 0.3 проходит мельницу: признаки, границы, заполнение. Осветите весь рисунок в 100 раз ярче. Каким выглядит диск?",
+   "m5.title": "Осветите один диск",
+   "m5.body": "При свете 1 и 100 диск читается 1.371 и 1.373: постоянство. Теперь добавьте свет только на диск. Посчитайте его видимый уровень.",
+   "m5.ask": "Видимый уровень освещённого диска",
+   "m6.title": "Постоянство и контраст",
+   "m6.body": "Свет на всё не меняет отношений; свет только на диск меняет его отношение к кольцу, и диск светлеет. Конкуренция читает отношения.",
+   "k1.title": "Два фона, одно кольцо",
+   "k1.body": "Кольцо 0.5 лежит на фонах 0.8 и 0.2. Каждая половина получает контраст с фоном: 0.429 на тёмной стороне, ниже нуля на светлой.",
+   "k2.title": "Одно кольцо, один уровень",
+   "k2.body": "Без линии кольцо заполняется целиком: 1.870 и 2.086, почти поровну. Иллюзия контраста почти исчезает.",
+   "k3.title": "Проведите линию",
+   "k3.body": "Тонкая линия разделяет половины, и каждая заполняется только своим контрастом. Какая половина заполнится выше?",
+   "k4.title": "Тёмная половина",
+   "k4.body": "Половина на тёмном фоне поднимается до 8.571. Посчитайте уровень половины на светлом фоне.",
+   "k4.ask": "Уровень половины на светлом фоне",
+   "k5.title": "Линия делает две поверхности",
+   "k5.body": "Ниже нуля против высоко над ним: половина на светлом фоне выглядит темнее. Одна граница превратила одну поверхность в две."
+  }
+ }
+}

@@ -31,5 +31,24 @@ import wmGradient from './wm-gradient.js';
 import dipole from './dipole.js';
 import conditioning from './conditioning.js';
 import derivation from './derivation.js';
+// Seeing and resonance boards (u5-u10)
+import boundarySurface from './boundary-surface.js';
+import bipole from './bipole.js';
+import artSearch from './art-search.js';
+import shroud from './shroud.js';
+// u11-u16 (stations c11-c16)
+import persistence from './persistence.js';
+import motion from './motion.js';
+import flowField from './flow-field.js';
+import laminar from './laminar.js';
+import disparity from './disparity.js';
+import vite from './vite.js';
+import stream from './stream.js';
+// u17-u22 (stations c17-c22)
+import maskingField from './masking-field.js';
+import cogem from './cogem.js';
+import spectralTiming from './spectral-timing.js';
+import grid from './grid.js';
+import morphogen from './morphogen.js';
 
-export const KINDS = Object.freeze({ placeholder, 'diagonal': diagonal, 'dialogue': dialogue, 'automaton': automaton, 'canon': canon, 'genetic': genetic, 'geometry': geometry, 'godel-code': godelCode, 'loops': loops, 'machine': machine, 'miu-arith': miuArith, 'miu-chain': miuChain, 'miu-tree': miuTree, 'quine': quine, 'rtn': rtn, 'theorem-set': theoremSet, 'tiling': tiling, 'tnt': tnt, 'tribar': tribar, 'truth-table': truthTable, shunting, gate, serial, 'signal-store': signalStore, 'wm-gradient': wmGradient, dipole, conditioning, derivation });
+export const KINDS = Object.freeze({ placeholder, 'diagonal': diagonal, 'dialogue': dialogue, 'automaton': automaton, 'canon': canon, 'genetic': genetic, 'geometry': geometry, 'godel-code': godelCode, 'loops': loops, 'machine': machine, 'miu-arith': miuArith, 'miu-chain': miuChain, 'miu-tree': miuTree, 'quine': quine, 'rtn': rtn, 'theorem-set': theoremSet, 'tiling': tiling, 'tnt': tnt, 'tribar': tribar, 'truth-table': truthTable, shunting, gate, serial, 'signal-store': signalStore, 'wm-gradient': wmGradient, dipole, conditioning, derivation, 'boundary-surface': boundarySurface, bipole, 'art-search': artSearch, shroud, persistence, motion, 'flow-field': flowField, laminar, disparity, vite, stream, 'masking-field': maskingField, cogem, 'spectral-timing': spectralTiming, grid, morphogen });

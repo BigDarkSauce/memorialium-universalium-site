@@ -1,0 +1,669 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u14",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Neocortex; Wikipedia: Cortical column; Wikipedia: Pyramidal cell; Wikipedia: Visual cortex; Wikipedia: Illusory contour",
+  "hash": "8d0384e382fec310",
+  "unit": "Conscious Mind, Resonant Brain lessons, u14: The laminar cortex. Film: c14. Pages: 1 Neocortex (revision 1381668011), 2 Cortical column (revision 1363776213), 3 Pyramidal cell (revision 1377331929), 4 Visual cortex (revision 1392454102), 5 Illusory contour (revision 1374718702)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Neocortex&oldid=1381668011",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u14.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Neocortex\" (revision 1381668011), \"Cortical column\" (revision 1363776213), \"Pyramidal cell\" (revision 1377331929), \"Visual cortex\" (revision 1392454102), \"Illusory contour\" (revision 1374718702), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Neocortex» (правка 1381668011), «Cortical column» (правка 1363776213), «Pyramidal cell» (правка 1377331929), «Visual cortex» (правка 1392454102), «Illusory contour» (правка 1374718702), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Frost draws ferns on the window by itself. My breath only fogs what is already there. Are they the same thing?",
+       "ru": "Мороз сам рисует папоротники на окне. Моё дыхание лишь затуманивает то, что уже есть. Это одно и то же?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Both make some parts of the glass stand out, so they share properties. But frost can draw where nothing was; breath cannot.",
+       "ru": "Оба выделяют части стекла, и потому похожи. Но мороз рисует там, где ничего не было, а дыхание — нет."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "So grouping can create, and attention can only prime?",
+       "ru": "Значит, группировка может создавать, а внимание лишь настраивает?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Yes, and one six-layered circuit has to do both without confusing them.",
+       "ru": "Да, и одна шестислойная схема должна делать и то и другое, не путая их."
+      }
+     }
+    ]
+   },
+   {
+    "id": "att",
+    "kind": "laminar",
+    "label": {
+     "en": "Locks of an aqueduct",
+     "ru": "Шлюзы акведука"
+    },
+    "model": "attend",
+    "Et": 1,
+    "Jt": 0.8,
+    "inputs": [
+     0.05,
+     0.25,
+     1
+    ]
+   },
+   {
+    "id": "bip",
+    "kind": "laminar",
+    "label": {
+     "en": "A rope bridge from both banks",
+     "ru": "Верёвочный мост с двух берегов"
+    },
+    "model": "bipole",
+    "w": 1,
+    "v": 1,
+    "a": 0.1,
+    "theta": 0.3,
+    "b": 0.5
+   },
+   {
+    "id": "race",
+    "kind": "laminar",
+    "label": {
+     "en": "A shared trough with a spout",
+     "ru": "Общий жёлоб с носиком"
+    },
+    "model": "race",
+    "counts": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "G": 0.15
+   },
+   {
+    "id": "fold",
+    "kind": "laminar",
+    "label": {
+     "en": "Candles on melting pedestals",
+     "ru": "Свечи на тающих подставках"
+    },
+    "model": "folded",
+    "shares": [
+     0.4,
+     0.35,
+     0.25
+    ],
+    "cycles": 3
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.six",
+    "type": "claim",
+    "name": "the neocortex has six layers",
+    "provenance": "SOURCE",
+    "quote": "The neocortex is made up of six layers, labelled from the outermost inwards, I to VI.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.uniform",
+    "type": "claim",
+    "name": "the neocortex is relatively uniform",
+    "provenance": "SOURCE",
+    "quote": "The structure of the neocortex is relatively uniform (hence the alternative names \"iso-\" and \"homotypic\" cortex), consisting of six horizontal layers segregated principally by cell type and neuronal connections.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.canon",
+    "type": "claim",
+    "name": "there is canonical circuitry within the cortex",
+    "provenance": "SOURCE",
+    "quote": "There is some canonical circuitry within the cortex; for example, pyramidal neurons in the upper layers II and III project their axons to other areas of neocortex, while those in the deeper layers V and VI often project out of the cortex, e.g. to the thalamus, brainstem, and spinal cord.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.l4",
+    "type": "claim",
+    "name": "layer IV receives most input from outside the cortex",
+    "provenance": "SOURCE",
+    "quote": "Neurons in layer IV receive the majority of the synaptic connections from outside the cortex (mostly from thalamus), and themselves make short-range, local connections to other cortical layers.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.column",
+    "type": "claim",
+    "name": "each column has the same neurons, connectivity and firing properties",
+    "provenance": "SOURCE",
+    "quote": "Each contains the same types of neurons, connectivity, and firing properties.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.v2att",
+    "type": "claim",
+    "name": "V2 cells show a small attentional modulation",
+    "provenance": "SOURCE",
+    "quote": "Recent research has shown that V2 cells show a small amount of attentional modulation (more than V1, less than V4), are tuned for moderately complex patterns, and may be driven by multiple orientations at different subregions within a single receptive field.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.v4",
+    "type": "claim",
+    "name": "attention changes firing rates in V4 by about 20%",
+    "provenance": "SOURCE",
+    "quote": "Most studies indicate that selective attention can change firing rates in V4 by about 20%.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.illusoryV",
+    "type": "claim",
+    "name": "early areas V1 and V2 are thought to form illusory contours",
+    "provenance": "SOURCE",
+    "quote": "It is thought that early visual cortical regions such as V1 V2 in the visual system are responsible for forming illusory contours.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.deep",
+    "type": "claim",
+    "name": "illusory contours go with activity in the deep layers of V1",
+    "provenance": "SOURCE",
+    "quote": "Studies using human neuroimaging techniques have found that illusory contours are associated with activity in the deep layers of primary visual cortex.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.oncentre",
+    "type": "claim",
+    "name": "our layer 4 toy: the 6-to-4 on-centre, excitation 1 and inhibition 0.8, primes but cannot fire a cell; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.bip",
+    "type": "claim",
+    "name": "our bipole toy: excitation from both flanks against one shared, saturating inhibition; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.fold",
+    "type": "claim",
+    "name": "our folded-feedback toy: each cycle squares the groupings’ shares and renormalizes; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n5"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m3"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.six",
+    "also": [
+     "c.uniform"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "mechanism",
+    "claim": "c.l4",
+    "also": [
+     "c.oncentre"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "att",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.oncentre",
+    "also": [
+     "c.v2att"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "att",
+     "step": 0
+    },
+    "act": {
+     "plate": "att",
+     "form": "pick",
+     "ask": {
+      "what": "enhanced"
+     },
+     "options": [
+      "weak",
+      "mid",
+      "strong"
+     ],
+     "choices": [
+      "weak",
+      "mid",
+      "strong"
+     ],
+     "values": {
+      "weak": 0.05,
+      "mid": 0.25,
+      "strong": 1
+     },
+     "labels": {
+      "weak": {
+       "en": "the weak input",
+       "ru": "слабый вход"
+      },
+      "mid": {
+       "en": "the middle input",
+       "ru": "средний вход"
+      },
+      "strong": {
+       "en": "the strong input",
+       "ru": "сильный вход"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.oncentre",
+    "also": [
+     "c.l4"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "att",
+     "step": 1
+    },
+    "act": {
+     "plate": "att",
+     "form": "value",
+     "ask": {
+      "what": "attended",
+      "i": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.v4",
+    "also": [
+     "c.oncentre",
+     "c.v2att"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "att",
+     "step": 1
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.canon",
+    "also": [
+     "c.bip"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "bip",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.bip",
+    "also": [
+     "c.illusoryV"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "bip",
+     "step": 1
+    },
+    "act": {
+     "plate": "bip",
+     "form": "value",
+     "ask": {
+      "what": "u",
+      "i": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.deep",
+    "also": [
+     "c.bip",
+     "c.illusoryV"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "bip",
+     "step": 2
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.column",
+    "also": [
+     "c.fold"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "race",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.fold",
+    "also": [
+     "c.column"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "race",
+     "step": 0
+    },
+    "act": {
+     "plate": "race",
+     "form": "pick",
+     "ask": {
+      "what": "never"
+     },
+     "options": [
+      "one",
+      "four",
+      "eight"
+     ],
+     "choices": [
+      "one",
+      "four",
+      "eight"
+     ],
+     "values": {
+      "one": 1,
+      "four": 4,
+      "eight": 8
+     },
+     "labels": {
+      "one": {
+       "en": "one grouping",
+       "ru": "одна группа"
+      },
+      "four": {
+       "en": "four groupings",
+       "ru": "четыре группы"
+      },
+      "eight": {
+       "en": "eight groupings",
+       "ru": "восемь групп"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.fold",
+    "also": [
+     "c.canon"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "fold",
+     "step": 1
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.fold",
+    "also": [
+     "c.canon"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "fold",
+     "step": 2
+    },
+    "act": {
+     "plate": "fold",
+     "form": "value",
+     "ask": {
+      "what": "share",
+      "i": 1,
+      "k": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.uniform",
+    "also": [
+     "c.fold",
+     "c.column"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "fold",
+     "step": 3
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "The laminar cortex",
+   "q1.label": "Attention can only prime",
+   "q1.hook": "Can attention fire a cell?",
+   "q1.hookBody": "Top-down attention reaches layer 4 through a modulatory on-centre: it raises weak inputs, damps strong ones, and alone fires nothing.",
+   "q2.label": "Two banks, one bridge",
+   "q2.hook": "When does grouping fire?",
+   "q2.hookBody": "A bipole cell in layer 2/3 fires with support from both sides, or with input of its own, but never from one flank alone.",
+   "q3.label": "Folded feedback chooses",
+   "q3.hook": "How is one grouping chosen?",
+   "q3.hookBody": "Groupings share one trough and race to its spout. The loop through layers 6 and 4 sharpens the race until one grouping wins.",
+   "n1.title": "Frost and breath",
+   "n1.body": "Frost draws on the glass where nothing was; breath only fogs what is there. Ground: one six-layered circuit must group and attend without confusing them.",
+   "n2.title": "Warm but silent",
+   "n2.body": "Attention alone lifts a layer 4 cell to 0.071, below the 0.1 it needs to fire. Unattended inputs of 0.05, 0.25 and 1 give 0.048, 0.200, 0.500.",
+   "n3.title": "Which input does it help?",
+   "n3.body": "Attention adds excitation 1 and inhibition 0.8 to the same cell. Which of the three inputs does attention actually raise?",
+   "n4.title": "The middle input attended",
+   "n4.body": "Put E_b = 0.25 into x = (E_b + E_t − J_t)/(1 + E_b + E_t + J_t). Unattended it gave 0.200. Compute it attended.",
+   "n4.ask": "The middle input, attended",
+   "n5.title": "Weak raised, strong damped",
+   "n5.body": "The weak input rises to 0.088, the strong one falls to 0.316. Attention changes firing modestly, and never creates it from nothing.",
+   "m1.title": "One bank alone",
+   "m1.body": "One flank excites the cell by 1.000, but the shared inhibition rises to 0.909 at once: the net 0.091 stays under the threshold 0.3.",
+   "m2.title": "Both banks",
+   "m2.body": "Two flanks double the excitation to 2.000, but the inhibition saturates near v and reaches only 0.952. Compute the net input u.",
+   "m2.ask": "Net input with two flanks",
+   "m3.title": "Inward, never outward",
+   "m3.body": "Two flanks fire the cell, so a contour completes between inducers; its own input of 0.5 fires it too. One flank never does, so grouping cannot spill outward.",
+   "k1.title": "More rivals, lower ceilings",
+   "k1.body": "In one shared trough each of n groupings rises toward B/(A + n): 0.500 alone, 0.200 among 4, against a spout at G = 0.15.",
+   "k2.title": "Who never reaches the spout?",
+   "k2.body": "Normalization keeps the total fixed, so every new rival lowers everyone’s ceiling. With how many equal groupings does none ever reach the spout?",
+   "k3.title": "One cycle of the loop",
+   "k3.body": "Shares 0.40, 0.35, 0.25 pass 2/3 → 6 → 4 → 2/3 once through a faster-than-linear signal: 0.464, 0.355, 0.181.",
+   "k4.title": "Square and renormalize",
+   "k4.body": "Each cycle squares every share and divides by the sum of squares. Compute the leading grouping’s share after the second cycle.",
+   "k4.ask": "The leader’s share after two cycles",
+   "k5.title": "The strongest grouping wins",
+   "k5.body": "After three cycles the leader holds 0.732 and the weakest only 0.017. Folded feedback through layers 6 and 4 chooses, in every area alike."
+  },
+  "ru": {
+   "title": "Слоистая кора",
+   "q1.label": "Внимание лишь настраивает",
+   "q1.hook": "Зажжёт ли внимание клетку?",
+   "q1.hookBody": "Внимание сверху приходит в слой 4 через модулирующий центр: усиливает слабые входы, глушит сильные, а само ничего не зажигает.",
+   "q2.label": "Два берега, один мост",
+   "q2.hook": "Когда группа зажигается?",
+   "q2.hookBody": "Биполярная клетка слоя 2/3 зажигается при поддержке с обеих сторон или со своим входом, но не от одного берега.",
+   "q3.label": "Свёрнутая связь выбирает",
+   "q3.hook": "Как выбрана одна группа?",
+   "q3.hookBody": "Группы делят один жёлоб и бегут к его носику. Петля через слои 6 и 4 обостряет гонку, пока не победит одна.",
+   "n1.title": "Мороз и дыхание",
+   "n1.body": "Мороз рисует там, где ничего не было; дыхание лишь туманит имеющееся. Фон: одна шестислойная схема должна группировать и внимать, не путая.",
+   "n2.title": "Тёплая, но молчит",
+   "n2.body": "Одно внимание поднимает клетку слоя 4 до 0.071, ниже нужных 0.1. Без внимания входы 0.05, 0.25 и 1 дают 0.048, 0.200, 0.500.",
+   "n3.title": "Какому входу оно поможет?",
+   "n3.body": "Внимание добавляет той же клетке возбуждение 1 и торможение 0.8. Какой из трёх входов оно на деле повышает?",
+   "n4.title": "Средний вход под вниманием",
+   "n4.body": "Подставьте E_b = 0.25 в x = (E_b + E_t − J_t)/(1 + E_b + E_t + J_t). Без внимания было 0.200. Посчитайте с вниманием.",
+   "n4.ask": "Средний вход с вниманием",
+   "n5.title": "Слабым помочь, сильных унять",
+   "n5.body": "Слабый вход растёт до 0.088, сильный падает до 0.316. Внимание меняет разряд умеренно и никогда не создаёт его из ничего.",
+   "m1.title": "Один берег",
+   "m1.body": "Один берег возбуждает клетку на 1.000, но общее торможение сразу растёт до 0.909: итог 0.091 ниже порога 0.3.",
+   "m2.title": "Оба берега",
+   "m2.body": "Два берега удваивают возбуждение до 2.000, а торможение насыщается у v и достигает лишь 0.952. Посчитайте итог u.",
+   "m2.ask": "Итог при двух берегах",
+   "m3.title": "Внутрь, но не наружу",
+   "m3.body": "Два берега зажигают клетку, и контур достраивается между индукторами; свой вход 0.5 тоже зажигает. Один берег — никогда, и группа не растекается наружу.",
+   "k1.title": "Больше соперников — ниже потолок",
+   "k1.body": "В общем жёлобе каждая из n групп поднимается к B/(A + n): 0.500 одна, 0.200 среди 4, против носика G = 0.15.",
+   "k2.title": "Кто не дойдёт до носика?",
+   "k2.body": "Нормировка держит сумму, и каждый новый соперник опускает потолок всем. При скольких равных группах ни одна не дойдёт до носика?",
+   "k3.title": "Один цикл петли",
+   "k3.body": "Доли 0.40, 0.35, 0.25 один раз проходят 2/3 → 6 → 4 → 2/3 через сигнал быстрее линейного: 0.464, 0.355, 0.181.",
+   "k4.title": "Квадрат и нормировка",
+   "k4.body": "Каждый цикл возводит доли в квадрат и делит на сумму квадратов. Посчитайте долю ведущей группы после второго цикла.",
+   "k4.ask": "Доля лидера после двух циклов",
+   "k5.title": "Побеждает сильнейшая группа",
+   "k5.body": "Через три цикла у лидера 0.732, у слабейшей лишь 0.017. Свёрнутая связь через слои 6 и 4 выбирает — в каждой области одинаково."
+  }
+ }
+}

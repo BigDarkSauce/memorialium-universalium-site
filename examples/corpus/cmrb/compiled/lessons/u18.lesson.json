@@ -1,0 +1,971 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u18",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Amygdala; Wikipedia: Orbitofrontal cortex; Wikipedia: Second-order conditioning; Wikipedia: Blocking effect; Wikipedia: Opponent-process theory; Wikipedia: Yerkes–Dodson law; Wikipedia: Somatic marker hypothesis; Wikipedia: Memory consolidation; Wikipedia: Habituation; Wikipedia: Classical conditioning",
+  "hash": "1ba060097604ec05",
+  "unit": "Conscious Mind, Resonant Brain lessons, u18: From knowing to feeling. Film: c18. Pages: 1 Amygdala (revision 1392133112), 2 Orbitofrontal cortex (revision 1390808043), 3 Second-order conditioning (revision 1335026885), 4 Blocking effect (revision 1363085081), 5 Opponent-process theory (revision 1372993716), 6 Yerkes–Dodson law (revision 1373761390), 7 Somatic marker hypothesis (revision 1388617751), 8 Memory consolidation (revision 1388476885), 9 Habituation (revision 1387765136), 10 Classical conditioning (revision 1383889252)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Amygdala&oldid=1392133112",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u18.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Amygdala\" (revision 1392133112), \"Orbitofrontal cortex\" (revision 1390808043), \"Second-order conditioning\" (revision 1335026885), \"Blocking effect\" (revision 1363085081), \"Opponent-process theory\" (revision 1372993716), \"Yerkes–Dodson law\" (revision 1373761390), \"Somatic marker hypothesis\" (revision 1388617751), \"Memory consolidation\" (revision 1388476885), \"Habituation\" (revision 1387765136), \"Classical conditioning\" (revision 1383889252), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Amygdala» (правка 1392133112), «Orbitofrontal cortex» (правка 1390808043), «Second-order conditioning» (правка 1335026885), «Blocking effect» (правка 1363085081), «Opponent-process theory» (правка 1372993716), «Yerkes–Dodson law» (правка 1373761390), «Somatic marker hypothesis» (правка 1388617751), «Memory consolidation» (правка 1388476885), «Habituation» (правка 1387765136), «Classical conditioning» (правка 1383889252), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A bell means nothing to me, yet after it rang before every supper I start to feel warm when I hear it. Where does the warmth come from?",
+       "ru": "Колокол для меня ничего не значит, но после того как он звенел перед каждым ужином, мне тепло от его звука. Откуда это тепло?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "From a loop: what you see reaches what you value, and what you value reaches back to what you see.",
+       "ru": "Из петли: то, что ты видишь, доходит до того, что ты ценишь, а ценное возвращается к увиденному."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And when I have just eaten?",
+       "ru": "А если я только что поела?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then the loop has no drive behind it. The bell rings, and the hearth stays cold.",
+       "ru": "Тогда за петлёй нет влечения. Колокол звенит, а очаг остаётся холодным."
+      }
+     }
+    ]
+   },
+   {
+    "id": "hearth",
+    "kind": "cogem",
+    "label": {
+     "en": "The hearth house: object, value, object-value",
+     "ru": "Дом с очагом: объект, ценность, объект-ценность"
+    },
+    "model": "loop",
+    "trials": 6,
+    "drives": [
+     1,
+     0.2
+    ]
+   },
+   {
+    "id": "unblock",
+    "kind": "cogem",
+    "label": {
+     "en": "Equal novelty, opposite sign",
+     "ru": "Равная новизна, разный знак"
+    },
+    "model": "unblock",
+    "I": 2,
+    "J": 2,
+    "dJ": 1
+   },
+   {
+    "id": "fear",
+    "kind": "dipole",
+    "label": {
+     "en": "Two pans: fear and relief",
+     "ru": "Две чаши: страх и облегчение"
+    },
+    "model": "steady",
+    "I": 1,
+    "J": 2,
+    "A": 1,
+    "B": 1
+   },
+   {
+    "id": "dial",
+    "kind": "dipole",
+    "label": {
+     "en": "The tonic dial: an Inverted U",
+     "ru": "Ручка тонуса: перевёрнутая буква U"
+    },
+    "model": "inverted-u",
+    "A": 1,
+    "B": 1,
+    "G": 1,
+    "J": 1,
+    "levels": [
+     0.5,
+     1,
+     1.5,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "outstar",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: the outstar",
+     "ru": "Выведите сами: аутстар"
+    },
+    "calc": "gsd",
+    "args": {
+     "z0": 0,
+     "h": 0.8,
+     "M": 1,
+     "f": 1,
+     "t": 2
+    },
+    "steps": [
+     {
+      "id": "law",
+      "eq": "dz/dt = M f (h − z)",
+      "say": {
+       "en": "Each trace z moves toward the pattern value h, but only while the sampling signal f is on.",
+       "ru": "Каждый след z движется к значению узора h, но только пока включён сигнал выборки f."
+      }
+     },
+     {
+      "id": "gap",
+      "eq": "d(z − h)/dt = −M f (z − h)",
+      "value": "rate",
+      "say": {
+       "en": "The gap to the pattern shrinks in proportion to itself, at the rate M f.",
+       "ru": "Разрыв до узора сжимается пропорционально себе, со скоростью M f."
+      }
+     },
+     {
+      "id": "decay",
+      "eq": "z − h = (z0 − h) e^(−M f t)",
+      "value": "factor",
+      "say": {
+       "en": "So the gap decays exponentially while the gate is open.",
+       "ru": "Значит, разрыв экспоненциально гаснет, пока ворота открыты."
+      }
+     },
+     {
+      "id": "sol",
+      "eq": "z = h + (z0 − h) e^(−M f t)",
+      "value": "z",
+      "say": {
+       "en": "The trace after the sampling time: it has learned part of the pattern.",
+       "ru": "След после времени выборки: он выучил часть узора."
+      }
+     }
+    ]
+   },
+   {
+    "id": "cistern",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: the cistern",
+     "ru": "Выведите сами: цистерна"
+    },
+    "calc": "mtm",
+    "args": {
+     "A": 1,
+     "B": 1,
+     "S": 3
+    },
+    "steps": [
+     {
+      "id": "law",
+      "eq": "dy/dt = A(B − y) − S y",
+      "say": {
+       "en": "The transmitter refills toward B and is used up in proportion to the signal S.",
+       "ru": "Медиатор пополняется к B и расходуется пропорционально сигналу S."
+      }
+     },
+     {
+      "id": "rest",
+      "eq": "A(B − y) = S y",
+      "say": {
+       "en": "At rest, refilling equals use.",
+       "ru": "В покое пополнение равно расходу."
+      }
+     },
+     {
+      "id": "collect",
+      "eq": "(A + S) y = AB",
+      "say": {
+       "en": "Collect the terms in y.",
+       "ru": "Соберём члены с y."
+      }
+     },
+     {
+      "id": "store",
+      "eq": "y* = AB/(A + S)",
+      "value": "y",
+      "say": {
+       "en": "The resting store falls as the signal grows.",
+       "ru": "Запас в покое падает с ростом сигнала."
+      }
+     },
+     {
+      "id": "out",
+      "eq": "T* = S y* = ABS/(A + S)",
+      "value": "T",
+      "say": {
+       "en": "The gated output still grows with S, but saturates at AB.",
+       "ru": "Пропущенный выход всё равно растёт с S, но насыщается у AB."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.amyg",
+    "type": "claim",
+    "name": "the amygdala processes memory, decisions and emotional responses",
+    "provenance": "SOURCE",
+    "quote": "The amygdala has a primary role in the processing of memory, decision-making, and emotional responses (including fear, anxiety, and aggression).",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.ofc",
+    "type": "claim",
+    "name": "the orbitofrontal cortex represents reward in decision-making",
+    "provenance": "SOURCE",
+    "quote": "It is defined as the part of the prefrontal cortex that receives projections from the medial dorsal nucleus of the thalamus, and is thought to represent emotion, taste, smell and reward in decision-making.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.ofcval",
+    "type": "claim",
+    "name": "the OFC represents the affective value of reinforcers",
+    "provenance": "SOURCE",
+    "quote": "It has been proposed that the OFC is involved in sensory integration, in representing the affective value of reinforcers, and in decision-making and expectation.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.second",
+    "type": "claim",
+    "name": "a light learned through a bell comes to stand for food",
+    "provenance": "SOURCE",
+    "quote": "For example, an animal might first learn to associate a bell with food (first-order conditioning), but then learn to associate a light with the bell (second-order conditioning), associating the light to food (unconditioned stimulus).",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.loop",
+    "type": "claim",
+    "name": "our toy CogEM loop: six pairings, threshold θ = 1.2, rate 0.5; every weight and activity computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.somatic",
+    "type": "claim",
+    "name": "emotional processes guide decision-making",
+    "provenance": "SOURCE",
+    "quote": "The somatic marker hypothesis, formulated by Antonio Damasio and associated researchers, proposes that emotional processes guide (or bias) behavior, particularly decision-making.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.fast",
+    "type": "claim",
+    "name": "emotions make fast decisions possible under uncertainty",
+    "provenance": "SOURCE",
+    "quote": "In contrast, the somatic marker hypothesis proposes that emotions play a critical role in the ability to make fast, rational decisions in complex and uncertain situations.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.blocked",
+    "type": "claim",
+    "name": "a cue is blocked when another already predicts the outcome",
+    "provenance": "SOURCE",
+    "quote": "In other words, an association between the tone CS2 and the US has been \"blocked\" because the CS1–US association already exists.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.difference",
+    "type": "claim",
+    "name": "learning rests on the difference between prediction and outcome",
+    "provenance": "SOURCE",
+    "quote": "Blocking is an outcome of other models that also base learning on the difference between what is predicted and what actually happens.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.unbl",
+    "type": "claim",
+    "name": "our toy dipole: tonic arousal 2, shock 2, changed by 1 either way; computed just after the change",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.bproc",
+    "type": "claim",
+    "name": "a B-process opposite in direction follows the A-process",
+    "provenance": "SOURCE",
+    "quote": "The theory also proposes that this process automatically causes a B-process, which is subjectively and physiologically opposite in direction to the A-process.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.habit",
+    "type": "claim",
+    "name": "repeated presentation decreases the reaction",
+    "provenance": "SOURCE",
+    "quote": "Repeated presentation of a stimulus will cause a decrease in reaction to the stimulus.",
+    "anchor": {
+     "page": 9
+    }
+   },
+   {
+    "id": "c.dip",
+    "type": "claim",
+    "name": "our twin cisterns: I = 1, J = 2, A = B = 1; every level computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.yd",
+    "type": "claim",
+    "name": "performance increases with arousal only up to a point",
+    "provenance": "SOURCE",
+    "quote": "The law dictates that performance increases with physiological or mental arousal, but only up to a point.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.toohigh",
+    "type": "claim",
+    "name": "too much arousal lowers performance",
+    "provenance": "SOURCE",
+    "quote": "When levels of arousal become too high, performance decreases.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.iu",
+    "type": "claim",
+    "name": "our tonic dial: f(w) = [w − 1]⁺ before each gate, J = 1; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.outstar",
+    "type": "claim",
+    "name": "our outstar: one sampling cell learning a pattern value 0.8 by gated steepest descent; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.interval",
+    "type": "claim",
+    "name": "learning is fastest when the CS-US interval is short",
+    "provenance": "SOURCE",
+    "quote": "Pavlov reported many basic facts about conditioning; for example, he found that learning occurred most rapidly when the interval between the CS and the appearance of the US was relatively short.",
+    "anchor": {
+     "page": 10
+    }
+   },
+   {
+    "id": "c.recon",
+    "type": "claim",
+    "name": "recalled memories can become unstable and be updated",
+    "provenance": "SOURCE",
+    "quote": "A third process, reconsolidation, has been proposed, in which previously consolidated memories can become unstable again after retrieval and may need to be updated before being re-stabilized.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.cistern",
+    "type": "claim",
+    "name": "our cistern: A = B = 1, signal S = 3; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n6"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k4"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.amyg",
+    "also": [
+     "c.ofc"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.loop",
+    "also": [
+     "c.ofcval"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "hearth",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.loop",
+    "also": [
+     "c.second"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "hearth",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "hearth",
+     "ask": {
+      "what": "w"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "predict",
+    "type": "condition",
+    "claim": "c.loop",
+    "also": [
+     "c.ofcval"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "hearth",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "hearth",
+     "ask": {
+      "what": "fires"
+     },
+     "options": [
+      "hungry",
+      "sated"
+     ],
+     "choices": [
+      "hungry",
+      "sated"
+     ],
+     "values": {
+      "hungry": 1,
+      "sated": 0.2
+     },
+     "labels": {
+      "hungry": {
+       "en": "hungry, D = 1",
+       "ru": "голоден, D = 1"
+      },
+      "sated": {
+       "en": "sated, D = 0.2",
+       "ru": "сыт, D = 0.2"
+      }
+     }
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.loop",
+    "also": [
+     "c.ofcval"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "hearth",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "hearth",
+     "ask": {
+      "what": "ov",
+      "i": 1
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.somatic",
+    "also": [
+     "c.fast",
+     "c.ofcval"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "hearth",
+     "step": 2
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.blocked",
+    "also": [
+     "c.unbl"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "unblock",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.difference",
+    "also": [
+     "c.unbl"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "unblock",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "unblock",
+     "ask": {
+      "what": "down"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.bproc",
+    "also": [
+     "c.habit",
+     "c.dip"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "fear",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "fear",
+     "ask": {
+      "what": "later",
+      "t": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.yd",
+    "also": [
+     "c.iu"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "dial",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "dial",
+     "ask": {
+      "what": "best"
+     },
+     "options": [
+      "low",
+      "mid",
+      "high"
+     ],
+     "choices": [
+      "low",
+      "mid",
+      "high"
+     ],
+     "values": {
+      "low": 0.5,
+      "mid": 1,
+      "high": 4
+     },
+     "labels": {
+      "low": {
+       "en": "arousal 0.5",
+       "ru": "возбуждение 0.5"
+      },
+      "mid": {
+       "en": "arousal 1, at the threshold",
+       "ru": "возбуждение 1, на пороге"
+      },
+      "high": {
+       "en": "arousal 4",
+       "ru": "возбуждение 4"
+      }
+     }
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "derive",
+    "type": "principle",
+    "claim": "c.toohigh",
+    "also": [
+     "c.yd",
+     "c.iu"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "dial",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "dial",
+     "ask": {
+      "what": "on",
+      "i": 5
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "formula",
+    "type": "concept",
+    "claim": "c.outstar",
+    "also": [
+     "c.interval"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "outstar",
+     "step": 1
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.outstar",
+    "also": [
+     "c.second"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "outstar",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "outstar",
+     "ask": {
+      "what": "value",
+      "key": "z"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.habit",
+    "also": [
+     "c.cistern"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "cistern",
+     "step": 0
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "cistern",
+     "ask": {
+      "what": "steps"
+     },
+     "items": [
+      "law",
+      "rest",
+      "collect",
+      "store",
+      "out"
+     ],
+     "values": {
+      "law": "law",
+      "rest": "rest",
+      "collect": "collect",
+      "store": "store",
+      "out": "out"
+     },
+     "labels": {
+      "law": {
+       "en": "the law of the transmitter",
+       "ru": "закон медиатора"
+      },
+      "rest": {
+       "en": "refilling equals use",
+       "ru": "пополнение равно расходу"
+      },
+      "collect": {
+       "en": "collect the terms in y",
+       "ru": "собрать члены с y"
+      },
+      "store": {
+       "en": "the resting store",
+       "ru": "запас в покое"
+      },
+      "out": {
+       "en": "the gated output",
+       "ru": "пропущенный выход"
+      }
+     }
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.cistern",
+    "also": [
+     "c.habit",
+     "c.recon"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "cistern",
+     "step": 5
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cistern",
+     "ask": {
+      "what": "value",
+      "key": "T"
+     },
+     "digits": 2
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "From knowing to feeling",
+   "q1.label": "A cue that feels",
+   "q1.hook": "Why is a bell warm?",
+   "q1.hookBody": "An object, a value and an object-value cell close a loop. Pairing teaches two paths; a drive must be present for the loop to fire.",
+   "n1.title": "A bell that feels warm",
+   "n1.body": "Figure feels warm at a bell rung before supper. Ground: what is seen reaches what is valued, and value reaches back.",
+   "n2.title": "Before pairing",
+   "n2.body": "The bell’s object category only primes its object-value cell: activity 1, below the threshold 1.2. No value is reached yet.",
+   "n3.title": "Six suppers with a bell",
+   "n3.body": "Bell and food together teach two paths: bell to value (a conditioned reinforcer) and value to object-value (incentive). Compute the first weight.",
+   "n3.ask": "Conditioned reinforcer weight w",
+   "n4.title": "Hungry or sated?",
+   "n4.body": "The bell alone drives value by D·w, and the object-value cell gets 1 + z·value. With which drive does it pass 1.2?",
+   "n5.title": "The bell alone, hungry",
+   "n5.body": "Hunger is full, D = 1. Compute the object-value cell’s activity when the bell rings with no food in sight.",
+   "n5.ask": "Object-value activity, hungry",
+   "n6.title": "Feeling guides attention",
+   "n6.body": "Sated, the cell stays at 1.18, below threshold: the bell loses its pull. Fed back to what is seen, value amplifies fitting cues and blocks others.",
+   "q2.label": "Fear, relief and arousal",
+   "q2.hook": "Where does relief come from?",
+   "q2.hookBody": "Opposed channels with tiring transmitters: a fall in shock rebounds into relief, and a middle arousal answers best.",
+   "m1.title": "A blocked cue",
+   "m1.body": "A dipole at tonic arousal 2 under shock 2 rests at fear 0.133. A new cue beside the old one learns nothing, unless the shock changes.",
+   "m2.title": "Up is fear, down is…",
+   "m2.body": "Change the shock by 1, before the gates move. A rise adds fear: 0.333. Compute the net response just after the shock falls instead.",
+   "m2.ask": "Net response after the fall",
+   "m3.title": "Shock off: relief",
+   "m3.body": "Shock J = 2 stops; the rested OFF store wins, OFF = I (y2 − y1), decaying as e^(−(A + I) t). Compute OFF one time unit later.",
+   "m3.ask": "The relief one time unit later",
+   "m4.title": "Turn the tonic dial",
+   "m4.body": "Each channel has a threshold of 1 before its gate. The same input J = 1 arrives at five arousal levels. Where is the reply largest?",
+   "m5.title": "The golden mean",
+   "m5.body": "At the threshold the reply is 0.5; underaroused, a high threshold, it is 0.333. Compute it overaroused, at I = 4.",
+   "m5.ask": "Reply at arousal 4",
+   "q3.label": "Work it yourself",
+   "q3.hook": "Derive the two laws",
+   "q3.hookBody": "A thought experiment asks a sampling cell to learn a pattern; a transmitter that refills and is used up gives the cisterns.",
+   "k1.title": "A cell that samples",
+   "k1.body": "One sampling cell sends a signal f to many pattern cells. Each trace z learns its cell’s value h, but only while f is on.",
+   "k2.title": "How much is learned",
+   "k2.body": "Starting from zero, with h = 0.8, M = f = 1, the gate stays open for t = 2. Compute the trace z.",
+   "k2.ask": "The trace z",
+   "k3.title": "Order the cistern’s steps",
+   "k3.body": "From the law of a transmitter that refills and is used up, reach its resting store and gated output. Put the lines in order.",
+   "k4.title": "The gated output",
+   "k4.body": "With A = B = 1 and S = 3 the store rests at 0.25. Compute the gated output T, the signal the twin cisterns compare.",
+   "k4.ask": "Gated output T"
+  },
+  "ru": {
+   "title": "От знания к чувству",
+   "q1.label": "Знак, который чувствуют",
+   "q1.hook": "Как колокол становится тёплым?",
+   "q1.hookBody": "Объект, ценность и клетка объект-ценность замыкают петлю. Сочетание учит два пути; чтобы петля сработала, нужно влечение.",
+   "n1.title": "Тёплый колокол",
+   "n1.body": "Фигуре тепло от колокола перед ужином. Фон: увиденное доходит до ценного, а ценное возвращается назад.",
+   "n2.title": "До сочетания",
+   "n2.body": "Категория колокола лишь подготавливает свою клетку объект-ценность: активность 1, ниже порога 1.2. Ценность ещё не задета.",
+   "n3.title": "Шесть ужинов с колоколом",
+   "n3.body": "Колокол с едой учат два пути: колокол к ценности (условный подкрепитель) и ценность к объекту-ценности (побуждение). Посчитайте первый вес.",
+   "n3.ask": "Вес условного подкрепителя w",
+   "n4.title": "Голоден или сыт?",
+   "n4.body": "Один колокол даёт ценности D·w, а клетка объект-ценность получает 1 + z·ценность. При каком влечении она превысит 1.2?",
+   "n5.title": "Один колокол, голод",
+   "n5.body": "Голод полный, D = 1. Посчитайте активность клетки объект-ценность, когда колокол звенит без еды.",
+   "n5.ask": "Активность объект-ценности при голоде",
+   "n6.title": "Чувство ведёт внимание",
+   "n6.body": "У сытого клетка стоит на 1.18, ниже порога: колокол теряет силу. Возвращаясь к увиденному, ценность усиливает подходящие знаки и глушит другие.",
+   "q2.label": "Страх, облегчение и возбуждение",
+   "q2.hook": "Откуда берётся облегчение?",
+   "q2.hookBody": "Противоположные каналы с устающими медиаторами: спад удара отдаётся облегчением, а лучше всего отвечает среднее возбуждение.",
+   "m1.title": "Заблокированный знак",
+   "m1.body": "Диполь при тоническом возбуждении 2 и ударе 2 покоится на страхе 0.133. Новый знак рядом ничему не учится, если удар не изменится.",
+   "m2.title": "Вверх страх, вниз…",
+   "m2.body": "Изменим удар на 1, пока ворота не сдвинулись. Рост добавляет страх: 0.333. Посчитайте итоговый отклик сразу после спада удара.",
+   "m2.ask": "Итоговый отклик после спада",
+   "m3.title": "Удар выключен: облегчение",
+   "m3.body": "Удар J = 2 прекращён; отдохнувший запас ВЫКЛ побеждает: ВЫКЛ = I (y2 − y1). Он гаснет как e^(−(A + I) t). Посчитайте ВЫКЛ через единицу времени.",
+   "m3.ask": "Облегчение через единицу времени",
+   "m4.title": "Поверните ручку тонуса",
+   "m4.body": "У каждого канала порог 1 перед воротами. Тот же вход J = 1 приходит при пяти уровнях возбуждения. Где ответ наибольший?",
+   "m5.title": "Золотая середина",
+   "m5.body": "На пороге ответ 0.5; при недовозбуждении, с высоким порогом, 0.333. Посчитайте его при перевозбуждении, I = 4.",
+   "m5.ask": "Ответ при возбуждении 4",
+   "q3.label": "Выведите сами",
+   "q3.hook": "Выведите два закона",
+   "q3.hookBody": "Мысленный опыт требует, чтобы клетка выборки выучила узор; медиатор, который пополняется и расходуется, даёт цистерны.",
+   "k1.title": "Клетка, берущая выборку",
+   "k1.body": "Одна клетка выборки шлёт сигнал f многим клеткам узора. Каждый след z учит значение h своей клетки, но только пока f включён.",
+   "k2.title": "Сколько выучено",
+   "k2.body": "С нуля, при h = 0.8 и M = f = 1, ворота открыты на время t = 2. Посчитайте след z.",
+   "k2.ask": "След z",
+   "k3.title": "Расставьте шаги цистерны",
+   "k3.body": "От закона медиатора, который пополняется и расходуется, дойдите до запаса в покое и выхода. Расставьте строки по порядку.",
+   "k4.title": "Пропущенный выход",
+   "k4.body": "При A = B = 1 и S = 3 запас в покое 0.25. Посчитайте выход T — сигнал, который сравнивают две цистерны.",
+   "k4.ask": "Пропущенный выход T"
+  }
+ }
+}

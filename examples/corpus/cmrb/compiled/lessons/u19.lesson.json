@@ -1,0 +1,860 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u19",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Prefrontal cortex; Wikipedia: Orbitofrontal cortex; Wikipedia: Sensory-specific satiety; Wikipedia: Dopamine; Wikipedia: Temporal difference learning; Wikipedia: Dorsolateral prefrontal cortex; Wikipedia: Chunking (psychology); Wikipedia: Classical conditioning; Wikipedia: Working memory; Wikipedia: Opponent-process theory; Wikipedia: Reward system",
+  "hash": "4b1bbe88fc2e2190",
+  "unit": "Conscious Mind, Resonant Brain lessons, u19: How prefrontal cortex works. Film: c19. Pages: 1 Prefrontal cortex (revision 1390718492), 2 Orbitofrontal cortex (revision 1390808043), 3 Sensory-specific satiety (revision 1372406277), 4 Dopamine (revision 1391667527), 5 Temporal difference learning (revision 1388737963), 6 Dorsolateral prefrontal cortex (revision 1390073848), 7 Chunking (psychology) (revision 1372257119), 8 Classical conditioning (revision 1383889252), 9 Working memory (revision 1391260838), 10 Opponent-process theory (revision 1372993716), 11 Reward system (revision 1387462879)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Prefrontal_cortex&oldid=1390718492",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u19.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Prefrontal cortex\" (revision 1390718492), \"Orbitofrontal cortex\" (revision 1390808043), \"Sensory-specific satiety\" (revision 1372406277), \"Dopamine\" (revision 1391667527), \"Temporal difference learning\" (revision 1388737963), \"Dorsolateral prefrontal cortex\" (revision 1390073848), \"Chunking (psychology)\" (revision 1372257119), \"Classical conditioning\" (revision 1383889252), \"Working memory\" (revision 1391260838), \"Opponent-process theory\" (revision 1372993716), \"Reward system\" (revision 1387462879), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Prefrontal cortex» (правка 1390718492), «Orbitofrontal cortex» (правка 1390808043), «Sensory-specific satiety» (правка 1372406277), «Dopamine» (правка 1391667527), «Temporal difference learning» (правка 1388737963), «Dorsolateral prefrontal cortex» (правка 1390073848), «Chunking (psychology)» (правка 1372257119), «Classical conditioning» (правка 1383889252), «Working memory» (правка 1391260838), «Opponent-process theory» (правка 1372993716), «Reward system» (правка 1387462879), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "They cut out a piece of the frontal lobe and the animal still learned. So that piece does nothing?",
+       "ru": "Вырезали кусочек лобной доли, а животное всё равно училось. Значит, этот кусочек ничего не делает?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "It depends on how they cut. One way also severs the fibres passing by; another spares them. Two trenches, two answers.",
+       "ru": "Зависит от того, как резали. Один способ рвёт и проходящие волокна, другой их щадит. Две траншеи — два ответа."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then what is this cortex for?",
+       "ru": "Тогда для чего эта кора?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "For keeping three things apart: how much you want something now, how likely it is, and which act earned it.",
+       "ru": "Чтобы держать порознь три вещи: насколько тебе это нужно сейчас, насколько это вероятно и какой поступок это заработал."
+      }
+     }
+    ]
+   },
+   {
+    "id": "trace",
+    "kind": "cogem",
+    "label": {
+     "en": "The kitchen: a loop that needs help across a gap",
+     "ru": "Кухня: петле нужна помощь через паузу"
+    },
+    "model": "trace",
+    "protocols": [
+     "delay",
+     "trace",
+     "pilot"
+    ]
+   },
+   {
+    "id": "lock",
+    "kind": "cogem",
+    "label": {
+     "en": "A two-key lock in a lottery hall",
+     "ru": "Замок с двумя ключами в зале лотерей"
+    },
+    "model": "polyvalent",
+    "R": [
+     1,
+     1
+    ],
+    "D": [
+     0.2,
+     1
+    ]
+   },
+   {
+    "id": "sat",
+    "kind": "cogem",
+    "label": {
+     "en": "Two orchards and a full basket",
+     "ru": "Два сада и полная корзина"
+    },
+    "model": "satiation"
+   },
+   {
+    "id": "dop",
+    "kind": "cogem",
+    "label": {
+     "en": "A canal lock: dopamine bursts and dips",
+     "ru": "Шлюз: всплески и провалы дофамина"
+    },
+    "model": "dopamine"
+   },
+   {
+    "id": "seesaw",
+    "kind": "dipole",
+    "label": {
+     "en": "Two seesaws: the gated dipole",
+     "ru": "Двое качелей: управляемый диполь"
+    },
+    "model": "steady",
+    "I": 0.5,
+    "J": 1,
+    "A": 0.1,
+    "B": 1
+   },
+   {
+    "id": "beads",
+    "kind": "masking-field",
+    "label": {
+     "en": "Bead strings: a reinforced list chunk",
+     "ru": "Нити бус: подкреплённый фрагмент"
+    },
+    "model": "plan",
+    "chunks": [
+     "AB",
+     "ABC",
+     "ABCD",
+     "ABCDE"
+    ],
+    "heard": "ABCD",
+    "boost": 0
+   },
+   {
+    "id": "sluice",
+    "kind": "wm-gradient",
+    "label": {
+     "en": "A sluice and a sieve before the store",
+     "ru": "Шлюз и сито перед хранилищем"
+    },
+    "model": "gated",
+    "want": "red",
+    "r": 0.8,
+    "cut": 6,
+    "stream": [
+     {
+      "f": "red"
+     },
+     {
+      "f": "blue"
+     },
+     {
+      "f": "red"
+     },
+     {
+      "f": "ochre"
+     },
+     {
+      "f": "blue"
+     },
+     {
+      "f": "red"
+     },
+     {
+      "gate": "reset"
+     },
+     {
+      "f": "red"
+     }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.pfc",
+    "type": "claim",
+    "name": "the prefrontal cortex serves planning, decisions and working memory",
+    "provenance": "SOURCE",
+    "quote": "This brain region has been implicated in executive functions, such as planning, decision making, working memory, personality expression, moderating social behavior and controlling certain aspects of speech and language.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.theories",
+    "type": "claim",
+    "name": "theories of the OFC often fail on other findings",
+    "provenance": "SOURCE",
+    "quote": "While most of these theories explain certain aspects of electrophysiological observations and lesion related changes in behavior, they often fail to explain, or are contradicted by other findings.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.tracedef",
+    "type": "claim",
+    "name": "in trace conditioning the CS and US do not overlap",
+    "provenance": "SOURCE",
+    "quote": "Trace conditioning: During trace conditioning, the CS and US do not overlap.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.indirect",
+    "type": "claim",
+    "name": "trace conditioning needs indirect pathways that hold the CS",
+    "provenance": "SOURCE",
+    "quote": "The direct projections are sufficient for delay conditioning, but in the case of trace conditioning, where the CS needs to be internally represented despite a lack of external stimulus, indirect pathways are necessary.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.loopT",
+    "type": "claim",
+    "name": "our toy loop: gain 0.5, threshold 0.5, a timed support 0.8 after the cue; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.ofcval",
+    "type": "claim",
+    "name": "the OFC represents the affective value of reinforcers",
+    "provenance": "SOURCE",
+    "quote": "It has been proposed that the OFC is involved in sensory integration, in representing the affective value of reinforcers, and in decision-making and expectation.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.poly",
+    "type": "claim",
+    "name": "our two-key lock: value input = reinforcer × drive; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.ssat",
+    "type": "claim",
+    "name": "satisfaction from one food declines while appetite for a new one returns",
+    "provenance": "SOURCE",
+    "quote": "Sensory specific satiety is a phenomenon that refers to the declining satisfaction generated by the consumption of a certain type of food, and the consequent renewal in appetite resulting from the exposure to a new flavour or food.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.satT",
+    "type": "claim",
+    "name": "our toy meals: taste times drive, a habituated pathway 0.4, choice by the ratio rule; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.devalue",
+    "type": "claim",
+    "name": "OFC and amygdala connectivity is needed for devaluation",
+    "provenance": "SOURCE",
+    "quote": "The OFC and basolateral amygdala (BLA) are highly interconnected, and their connectivity is necessary for devaluation tasks.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.rpe",
+    "type": "claim",
+    "name": "dopamine signals reward prediction error",
+    "provenance": "SOURCE",
+    "quote": "In the context of reward-related learning, dopamine also functions as a reward prediction error signal, that is, the degree to which the value of a reward is unexpected.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.below",
+    "type": "claim",
+    "name": "dopamine firing falls below normal when an expected reward is missing",
+    "provenance": "SOURCE",
+    "quote": "Subsequently, the firing rate for the dopamine cells decreased below normal activation when the expected reward was not produced.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.backprop",
+    "type": "claim",
+    "name": "the burst moves back to the earliest reliable cue",
+    "provenance": "SOURCE",
+    "quote": "Over time this increase in firing back propagated to the earliest reliable stimulus for the reward.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.bproc",
+    "type": "claim",
+    "name": "a B-process opposite in direction follows the A-process",
+    "provenance": "SOURCE",
+    "quote": "The theory also proposes that this process automatically causes a B-process, which is subjectively and physiologically opposite in direction to the A-process.",
+    "anchor": {
+     "page": 10
+    }
+   },
+   {
+    "id": "c.dipT",
+    "type": "claim",
+    "name": "our seesaws: A = 0.1, B = 1, I = 0.5, J = 1; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.subseq",
+    "type": "claim",
+    "name": "sequences consist of sub-sequences",
+    "provenance": "SOURCE",
+    "quote": "Thus sequences can consist of sub-sequences and these can, in turn, consist of sub-sub-sequences.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.field",
+    "type": "claim",
+    "name": "our toy Masking Field of chunks AB to ABCDE, with a reward gain added to one chunk; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.reward",
+    "type": "claim",
+    "name": "the reward system serves wanting and associative learning",
+    "provenance": "SOURCE",
+    "quote": "The reward system (the mesocorticolimbic circuit) is a group of neural structures responsible for incentive salience (i.e., \"wanting\"; desire or craving for a reward and motivation), associative learning (primarily positive reinforcement and classical conditioning), and positively-valenced emotions,",
+    "anchor": {
+     "page": 11
+    }
+   },
+   {
+    "id": "c.dlpfc",
+    "type": "claim",
+    "name": "the dlPFC serves working memory, flexibility, planning and inhibition",
+    "provenance": "SOURCE",
+    "quote": "An important function of the dlPFC is the executive functions, such as working memory, cognitive flexibility, planning, inhibition, and abstract reasoning.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.limited",
+    "type": "claim",
+    "name": "working memory has a limited capacity",
+    "provenance": "SOURCE",
+    "quote": "Working memory is widely acknowledged as having limited capacity.",
+    "anchor": {
+     "page": 9
+    }
+   },
+   {
+    "id": "c.gateT",
+    "type": "claim",
+    "name": "our toy sieve and gate: only red passes, stored as a primacy gradient 0.8^(k − 1), a reset empties it; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n6"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m4"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k4"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.pfc",
+    "also": [
+     "c.theories"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "predict",
+    "type": "condition",
+    "claim": "c.tracedef",
+    "also": [
+     "c.loopT"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "trace",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "trace",
+     "ask": {
+      "what": "fails"
+     },
+     "options": [
+      "delay",
+      "trace",
+      "pilot"
+     ],
+     "choices": [
+      "delay",
+      "trace",
+      "pilot"
+     ],
+     "values": {
+      "delay": "delay",
+      "trace": "trace",
+      "pilot": "pilot"
+     },
+     "labels": {
+      "delay": {
+       "en": "delay: the cue lasts to the reward",
+       "ru": "задержка: знак длится до награды"
+      },
+      "trace": {
+       "en": "trace: a gap before the reward",
+       "ru": "след: пауза перед наградой"
+      },
+      "pilot": {
+       "en": "trace with timed support",
+       "ru": "след с опорой во времени"
+      }
+     }
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.indirect",
+    "also": [
+     "c.loopT"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "trace",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "trace",
+     "ask": {
+      "what": "a",
+      "name": "pilot"
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.poly",
+    "also": [
+     "c.ofcval"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "lock",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "lock",
+     "ask": {
+      "what": "winner",
+      "rule": "product"
+     },
+     "options": [
+      "f1",
+      "f2"
+     ],
+     "choices": [
+      "f1",
+      "f2"
+     ],
+     "values": {
+      "f1": 1,
+      "f2": 2
+     },
+     "labels": {
+      "f1": {
+       "en": "food 1: sated drive",
+       "ru": "еда 1: влечение насыщено"
+      },
+      "f2": {
+       "en": "food 2: hungry drive",
+       "ru": "еда 2: влечение голодное"
+      }
+     }
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.ssat",
+    "also": [
+     "c.satT"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "sat",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "sat",
+     "ask": {
+      "what": "score",
+      "lesion": "none"
+     },
+     "digits": 1
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "evidence",
+    "claim": "c.devalue",
+    "also": [
+     "c.satT"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "sat",
+     "step": 3
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.rpe",
+    "also": [
+     "c.backprop"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "dop",
+     "step": 0
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.below",
+    "also": [
+     "c.rpe"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "dop",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "dop",
+     "ask": {
+      "what": "case",
+      "name": "omitted"
+     },
+     "digits": 1
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.bproc",
+    "also": [
+     "c.dipT"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "seesaw",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "seesaw",
+     "ask": {
+      "what": "rebound"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.bproc",
+    "also": [
+     "c.below",
+     "c.dipT"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "seesaw",
+     "step": 4
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.subseq",
+    "also": [
+     "c.field"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "beads",
+     "step": 1
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.reward",
+    "also": [
+     "c.field"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "beads",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "beads",
+     "ask": {
+      "what": "gain"
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.dlpfc",
+    "also": [
+     "c.gateT"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "sluice",
+     "step": 0
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "sluice",
+     "ask": {
+      "what": "level",
+      "k": 3
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.limited",
+    "also": [
+     "c.gateT"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "sluice",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "sluice",
+     "ask": {
+      "what": "flushed"
+     },
+     "digits": 0
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "How prefrontal cortex works",
+   "q1.label": "What is worth it now",
+   "q1.hook": "How is value chosen?",
+   "q1.hookBody": "Object, value and object-value categories need help to bridge a gap in time; two keys open a choice; eating one food shifts it.",
+   "n1.title": "Two kinds of trench",
+   "n1.body": "A lesion that also cuts passing fibres misleads. Ground: this cortex keeps apart how wanted, how likely, and what earned it.",
+   "n2.title": "A gap before the reward",
+   "n2.body": "The cue-value loop decays once its cue goes off. It must still be active when the reward comes. Which protocol cannot learn?",
+   "n3.title": "Help across the gap",
+   "n3.body": "Alone, the loop falls to 0.141 by the reward, below 0.5. A timed support holds it. Compute its activity with that support.",
+   "n3.ask": "Loop activity with support",
+   "n4.title": "Two keys, one lock",
+   "n4.body": "Both foods reward equally, R = 1; the drives are 0.2 for food 1 and 1 for food 2. If value is R × D, which wins?",
+   "n5.title": "Sated on the main dish",
+   "n5.body": "The main dish is chosen with share 0.649 when hungry and 0.225 after eating it. Compute the difference score, 100 (before − after).",
+   "n5.ask": "Difference score",
+   "n6.title": "Lesions remove the shift",
+   "n6.body": "Without the amygdala’s value stage or the orbitofrontal object-value stage, drive cannot reach choice: the score drops to 0.",
+   "q2.label": "Abandoning what fails",
+   "q2.hook": "How is failure noticed?",
+   "q2.hookBody": "Two mismatch signals: a dopamine dip when a predicted reward is missing, and a rebound in a gated dipole when arousal resets a plan.",
+   "m1.title": "Bursts before learning",
+   "m1.body": "In our sketch an untrained reward bursts at 0.8; once a cue predicts it, the cue itself bursts at 0.6.",
+   "m2.title": "A missing reward",
+   "m2.body": "A timed inhibition arrives just when the reward is due. If the reward never comes, nothing cancels it. Compute the dopamine signal.",
+   "m2.ask": "Signal when the reward is omitted",
+   "m3.title": "A rebound resets",
+   "m3.body": "With A = 0.1 the stores refill slowly. Input J = 1 stops, both channels get I = 0.5. Compute the OFF rebound, I (y2 − y1).",
+   "m3.ask": "The OFF rebound",
+   "m4.title": "Two ways to quit",
+   "m4.body": "A dip weakens the habit that predicted the missing reward; an unexpected event arouses both channels, and the rebound shuts the active plan.",
+   "q3.label": "Plans and storage",
+   "q3.hook": "What is kept, and why?",
+   "q3.hookBody": "A list chunk amplified by reward becomes a plan; a sieve and a gate store only what the task needs, in order.",
+   "k1.title": "Strings of beads",
+   "k1.body": "Heard A B C D: chunks AB, ABC, ABCD and ABCDE compete. At rest ABCD leads at 0.687 and masks its parts.",
+   "k2.title": "Reward makes a plan",
+   "k2.body": "Suppose AB alone was followed by reward. Learned feedback adds a gain g to AB. Compute the smallest g that lets AB win the field.",
+   "k2.ask": "Smallest gain g",
+   "k3.title": "The sieve and the sluice",
+   "k3.body": "Six items arrive; only red ones pass the sieve and are stored, each smaller by r = 0.8. Compute the level of the third stored item.",
+   "k3.ask": "Level of the third stored item",
+   "k4.title": "A reset clears the store",
+   "k4.body": "Then the gate resets and one more red item arrives. How many stored items does the reset throw away?",
+   "k4.ask": "Items thrown away"
+  },
+  "ru": {
+   "title": "Как работает префронтальная кора",
+   "q1.label": "Что ценно сейчас",
+   "q1.hook": "Как выбирается ценность?",
+   "q1.hookBody": "Категориям объекта, ценности и объекта-ценности нужна помощь через паузу; выбор открывают два ключа; съеденная еда его сдвигает.",
+   "n1.title": "Два вида траншей",
+   "n1.body": "Повреждение, рвущее и проходящие волокна, вводит в заблуждение. Фон: эта кора разводит желанность, вероятность и заслугу.",
+   "n2.title": "Пауза перед наградой",
+   "n2.body": "Петля знак–ценность гаснет, когда знак выключен. Она должна быть активна при награде. Какой протокол не может научиться?",
+   "n3.title": "Помощь через паузу",
+   "n3.body": "Без помощи петля к награде падает до 0.141, ниже 0.5. Опора во времени её держит. Посчитайте активность с этой опорой.",
+   "n3.ask": "Активность петли с опорой",
+   "n4.title": "Два ключа, один замок",
+   "n4.body": "Обе еды одинаково награждают, R = 1; влечение к еде 1 равно 0.2, к еде 2 равно 1. Если ценность R × D, что победит?",
+   "n5.title": "Сыт основным блюдом",
+   "n5.body": "Основное блюдо выбирают с долей 0.649 на голодный желудок и 0.225 после еды. Посчитайте разность, 100 (до − после).",
+   "n5.ask": "Разность выбора",
+   "n6.title": "Повреждение снимает сдвиг",
+   "n6.body": "Без стадии ценности в миндалине или стадии объекта-ценности в орбитофронтальной коре влечение не доходит до выбора: разность падает до 0.",
+   "q2.label": "Бросить то, что не работает",
+   "q2.hook": "Как замечают неудачу?",
+   "q2.hookBody": "Два сигнала рассогласования: провал дофамина, когда ожидаемой награды нет, и отдача в управляемом диполе, когда возбуждение сбрасывает план.",
+   "m1.title": "Всплески до обучения",
+   "m1.body": "В нашем наброске необученная награда даёт всплеск 0.8; когда знак её предсказывает, всплеск даёт сам знак: 0.6.",
+   "m2.title": "Пропавшая награда",
+   "m2.body": "Торможение во времени приходит точно к сроку награды. Если награды нет, его нечем погасить. Посчитайте сигнал дофамина.",
+   "m2.ask": "Сигнал при пропавшей награде",
+   "m3.title": "Отдача сбрасывает",
+   "m3.body": "При A = 0.1 запасы пополняются медленно. Вход J = 1 прекращён, оба канала получают I = 0.5. Посчитайте отдачу ВЫКЛ, I (y2 − y1).",
+   "m3.ask": "Отдача ВЫКЛ",
+   "m4.title": "Два способа бросить",
+   "m4.body": "Провал ослабляет привычку, предсказавшую пропавшую награду; неожиданное событие возбуждает оба канала, и отдача закрывает активный план.",
+   "q3.label": "Планы и хранение",
+   "q3.hook": "Что хранят и почему?",
+   "q3.hookBody": "Фрагмент списка, усиленный наградой, становится планом; сито и затвор хранят только нужное задаче и по порядку.",
+   "k1.title": "Нити бус",
+   "k1.body": "Услышаны А Б В Г: фрагменты от двух до пяти букв соревнуются. В покое ведёт фрагмент из четырёх букв, 0.687, и маскирует части.",
+   "k2.title": "Награда делает план",
+   "k2.body": "Пусть награда шла только за фрагментом из двух букв. Обратная связь добавляет ему усиление g. Посчитайте наименьшее g для его победы.",
+   "k2.ask": "Наименьшее усиление g",
+   "k3.title": "Сито и шлюз",
+   "k3.body": "Приходят шесть пунктов; сито пропускает лишь красные, каждый следующий меньше в r = 0.8 раз. Посчитайте уровень третьего хранимого.",
+   "k3.ask": "Уровень третьего хранимого",
+   "k4.title": "Сброс очищает хранилище",
+   "k4.body": "Затем затвор сбрасывается, и приходит ещё один красный пункт. Сколько хранимых пунктов выбрасывает сброс?",
+   "k4.ask": "Выброшено пунктов"
+  }
+ }
+}

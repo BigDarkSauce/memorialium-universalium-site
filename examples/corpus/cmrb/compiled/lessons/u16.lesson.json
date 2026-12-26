@@ -1,0 +1,835 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u16",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Motor coordination; Wikipedia: Babbling; Wikipedia: Population vector; Wikipedia: Efference copy; Wikipedia: Auditory scene analysis; Wikipedia: Missing fundamental; Wikipedia: Pitch (music); Wikipedia: Interaural time difference; Wikipedia: Sound localization",
+  "hash": "1fba95dcc605a211",
+  "unit": "Conscious Mind, Resonant Brain lessons, u16: Reaching, hearing and speaking. Film: c16. Pages: 1 Motor coordination (revision 1388490744), 2 Babbling (revision 1385078787), 3 Population vector (revision 1297388551), 4 Efference copy (revision 1374757793), 5 Auditory scene analysis (revision 1365166005), 6 Missing fundamental (revision 1391615150), 7 Pitch (music) (revision 1389533571), 8 Interaural time difference (revision 1309694621), 9 Sound localization (revision 1383765699)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Motor_coordination&oldid=1388490744",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u16.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Motor coordination\" (revision 1388490744), \"Babbling\" (revision 1385078787), \"Population vector\" (revision 1297388551), \"Efference copy\" (revision 1374757793), \"Auditory scene analysis\" (revision 1365166005), \"Missing fundamental\" (revision 1391615150), \"Pitch (music)\" (revision 1389533571), \"Interaural time difference\" (revision 1309694621), \"Sound localization\" (revision 1383765699), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Motor coordination» (правка 1388490744), «Babbling» (правка 1385078787), «Population vector» (правка 1297388551), «Efference copy» (правка 1374757793), «Auditory scene analysis» (правка 1365166005), «Missing fundamental» (правка 1391615150), «Pitch (music)» (правка 1389533571), «Interaural time difference» (правка 1309694621), «Sound localization» (правка 1383765699), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A baby waves its arms and babbles for months. Is that just play?",
+       "ru": "Младенец месяцами машет руками и лепечет. Это просто игра?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "It is calibration. Each wave teaches the hand what its own movements look like; each babble teaches the voice what it sounds like.",
+       "ru": "Это настройка. Каждый взмах учит руку, как выглядят её движения; каждый лепет учит голос, как он звучит."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And later, how does it reach for a cup?",
+       "ru": "А потом как она тянется к чашке?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Like an archer: target minus where the hand is now, and one GO signal that moves every joint together.",
+       "ru": "Как лучник: цель минус то, где рука сейчас, и один сигнал ИДИ, двигающий все суставы вместе."
+      }
+     }
+    ]
+   },
+   {
+    "id": "pop",
+    "kind": "vite",
+    "label": {
+     "en": "An archer’s notch",
+     "ru": "Выемка лучника"
+    },
+    "model": "population",
+    "rates": [
+     1,
+     1,
+     0
+    ],
+    "prefs": [
+     0,
+     120,
+     240
+    ]
+   },
+   {
+    "id": "yoke",
+    "kind": "vite",
+    "label": {
+     "en": "One yoke for every sledge",
+     "ru": "Одно ярмо на все сани"
+    },
+    "model": "yoke",
+    "T": [
+     10,
+     20,
+     40
+    ],
+    "P": [
+     2,
+     4,
+     8
+    ],
+    "g": 1,
+    "t": 1
+   },
+   {
+    "id": "prof",
+    "kind": "vite",
+    "label": {
+     "en": "Honey from a tilting ladle",
+     "ru": "Мёд из наклоняемого ковша"
+    },
+    "model": "profile",
+    "gs": [
+     1,
+     4
+    ],
+    "D0": 1
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A tone, a burst of noise, the tone again: I hear the tone go on right through the noise. But it stopped!",
+       "ru": "Тон, всплеск шума, снова тон: я слышу, как тон тянется сквозь шум. Но он же прерывался!"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Your hearing waited for the second tone before deciding what the noise hid. Leave the second tone out, and the illusion never forms.",
+       "ru": "Слух дождался второго тона, прежде чем решить, что скрывал шум. Убери второй тон, и иллюзии не будет."
+      }
+     }
+    ]
+   },
+   {
+    "id": "cont",
+    "kind": "stream",
+    "label": {
+     "en": "A thread through a snowdrift",
+     "ru": "Нить сквозь сугроб"
+    },
+    "model": "continuity"
+   },
+   {
+    "id": "sieve",
+    "kind": "stream",
+    "label": {
+     "en": "A sieve with harmonic holes",
+     "ru": "Сито с гармоническими отверстиями"
+    },
+    "model": "sieve",
+    "components": [
+     440,
+     660,
+     880
+    ]
+   },
+   {
+    "id": "itd",
+    "kind": "stream",
+    "label": {
+     "en": "A tug-of-war between two ears",
+     "ru": "Перетягивание между ушами"
+    },
+    "model": "itd",
+    "paths": [
+     10,
+     20
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.coord",
+    "type": "claim",
+    "name": "motor coordination orchestrates many body parts toward one intended action",
+    "provenance": "SOURCE",
+    "quote": "In physiology, motor coordination is the orchestrated movement of multiple body parts as required to accomplish intended actions, like walking.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.vary",
+    "type": "claim",
+    "name": "there are many ways to coordinate body parts toward one goal",
+    "provenance": "SOURCE",
+    "quote": "Goal-directed and coordinated movement of body parts is inherently variable because there are many ways of coordinating body parts to achieve the intended movement goal.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.babble",
+    "type": "claim",
+    "name": "babbling: an infant experimenting with articulate sounds",
+    "provenance": "SOURCE",
+    "quote": "Babbling is a stage in child development and a state in language acquisition during which an infant appears to be experimenting with uttering articulate sounds, but does not yet produce any recognizable words.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.popvec",
+    "type": "claim",
+    "name": "a population vector sums preferred directions weighted by spike counts",
+    "provenance": "SOURCE",
+    "quote": "In neuroscience, a population vector is the sum of the preferred directions of a population of neurons, weighted by the respective spike counts.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.effcopy",
+    "type": "claim",
+    "name": "a copy of a motor signal is an efference copy",
+    "provenance": "SOURCE",
+    "quote": "A motor signal from the central nervous system (CNS) to the periphery is called an efference, and a copy of this signal is called an efference copy.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.asa",
+    "type": "claim",
+    "name": "auditory scene analysis organizes sound into meaningful elements",
+    "provenance": "SOURCE",
+    "quote": "This is understood as the process by which the human auditory system organizes sound into perceptually meaningful elements.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.stream",
+    "type": "claim",
+    "name": "a perceived sequence of grouped sounds is an auditory stream",
+    "provenance": "SOURCE",
+    "quote": "When sounds are grouped by the auditory system into a perceived sequence, distinct from other co-occurring sequences, each of these perceived sequences is called an \"auditory stream\".",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.missing",
+    "type": "claim",
+    "name": "the missing fundamental: a pitch heard though the fundamental is absent",
+    "provenance": "SOURCE",
+    "quote": "The missing fundamental phenomenon is the perceptual phenomenon of hearing a pitch corresponding to the lowest (fundamental) harmonic when presented with sound made of a set of frequency multiples (overtones), even when it is actually absent.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.assign",
+    "type": "claim",
+    "name": "given enough harmonics the auditory system assigns a pitch",
+    "provenance": "SOURCE",
+    "quote": "It is established in psychoacoustics that the auditory system, with its natural tendency to distinguish a tone from another, will persistently assign a pitch to a complex tone given that a sufficient set of harmonics are present in the spectrum.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.pitch",
+    "type": "claim",
+    "name": "pitch orders sounds on a frequency-related scale",
+    "provenance": "SOURCE",
+    "quote": "Pitch is a perceptual property that allows sounds to be ordered on a frequency-related scale.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.itd",
+    "type": "claim",
+    "name": "the interaural time difference cues the direction of a sound source",
+    "provenance": "SOURCE",
+    "quote": "It is important in the localization of sounds, as it provides a cue to the direction or angle of the sound source from the head.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.path",
+    "type": "claim",
+    "name": "a path length difference makes a time difference that points to the source",
+    "provenance": "SOURCE",
+    "quote": "This pathlength difference results in a time difference between the sound's arrivals at the ears, which is detected and aids the process of identifying the direction of sound source.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.phase",
+    "type": "claim",
+    "name": "ITDs are read from phase at low frequencies",
+    "provenance": "SOURCE",
+    "quote": "The auditory system evaluates interaural time differences from: (a) Phase delays at low frequencies and (b) group delays at high frequencies.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.vite",
+    "type": "claim",
+    "name": "our VITE: the difference vector D = T − P, one GO signal G = g t for every joint; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.res",
+    "type": "claim",
+    "name": "our resonance toy of one tone channel: bottom-up energy builds it, its own top-down feedback holds it; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.sieve",
+    "type": "claim",
+    "name": "our harmonic sieve after SPINET: the pitch whose harmonics best fit the components; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n7"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m5"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k5"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.babble",
+    "also": [
+     "c.coord"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.popvec",
+    "also": [
+     "c.vite"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "pop",
+     "step": 1
+    },
+    "act": {
+     "plate": "pop",
+     "form": "value",
+     "ask": {
+      "what": "angle"
+     },
+     "digits": 1,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.effcopy",
+    "also": [
+     "c.vite"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "yoke",
+     "step": 0
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.vite",
+    "also": [
+     "c.coord"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "yoke",
+     "step": 1
+    },
+    "act": {
+     "plate": "yoke",
+     "form": "value",
+     "ask": {
+      "what": "left",
+      "i": 3
+     },
+     "digits": 2,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.coord",
+    "also": [
+     "c.vite",
+     "c.vary"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "yoke",
+     "step": 2
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.vite",
+    "also": [
+     "c.coord"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "prof",
+     "step": 1
+    },
+    "act": {
+     "plate": "prof",
+     "form": "value",
+     "ask": {
+      "what": "peak",
+      "i": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "n7",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.vary",
+    "also": [
+     "c.vite"
+    ],
+    "needs": [
+     "n6"
+    ],
+    "shows": {
+     "plate": "prof",
+     "step": 2
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.asa",
+    "also": [
+     "c.stream"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.res",
+    "also": [
+     "c.stream"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "cont",
+     "step": 0
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.res",
+    "also": [
+     "c.asa"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "cont",
+     "step": 0
+    },
+    "act": {
+     "plate": "cont",
+     "form": "pick",
+     "ask": {
+      "what": "longer"
+     },
+     "options": [
+      "noise",
+      "silence"
+     ],
+     "choices": [
+      "noise",
+      "silence"
+     ],
+     "values": {
+      "noise": "noise",
+      "silence": "silence"
+     },
+     "labels": {
+      "noise": {
+       "en": "noise",
+       "ru": "шум"
+      },
+      "silence": {
+       "en": "silence",
+       "ru": "тишина"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.res",
+    "also": [
+     "c.stream"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "cont",
+     "step": 1
+    },
+    "act": {
+     "plate": "cont",
+     "form": "value",
+     "ask": {
+      "what": "hold",
+      "i": 1
+     },
+     "digits": 2,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.stream",
+    "also": [
+     "c.res",
+     "c.asa"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "cont",
+     "step": 2
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.assign",
+    "also": [
+     "c.sieve"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "sieve",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.sieve",
+    "also": [
+     "c.missing"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "sieve",
+     "step": 2
+    },
+    "act": {
+     "plate": "sieve",
+     "form": "value",
+     "ask": {
+      "what": "pitch"
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.missing",
+    "also": [
+     "c.pitch",
+     "c.sieve"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "sieve",
+     "step": 1
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.path",
+    "also": [
+     "c.itd"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "itd",
+     "step": 0
+    },
+    "act": {
+     "plate": "itd",
+     "form": "value",
+     "ask": {
+      "what": "itd",
+      "i": 2
+     },
+     "digits": 2,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.phase",
+    "also": [
+     "c.itd",
+     "c.stream"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "itd",
+     "step": 1
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Reaching, hearing and speaking",
+   "q1.label": "Plans in targets, not forces",
+   "q1.hook": "How does a reach unfold?",
+   "q1.hookBody": "Cells vote a direction; the plan is target minus present position; one GO signal multiplies it, so every joint arrives together.",
+   "q2.label": "A thread through the snow",
+   "q2.hook": "Why does it go on?",
+   "q2.hookBody": "A resonance needs time to build but little to hold. Noise can hold a tone’s resonance across a gap; silence cannot.",
+   "q3.label": "Pitch and place",
+   "q3.hook": "What pitch, and where?",
+   "q3.hookBody": "A harmonic sieve hears a fundamental that is not there; a time difference between the ears says where the sound came from.",
+   "n1.title": "Babbling is calibration",
+   "n1.body": "Figure thinks babbling is play. Ground: each wave and babble teaches what one’s own movements look and sound like; later, reaching works like an archer.",
+   "n2.title": "Cells vote a direction",
+   "n2.body": "Three cells prefer 0°, 120° and 240°; the first two fire at 1, the third is silent. Sum the preferred directions weighted by rate. Which way?",
+   "n2.ask": "Direction of the population vector, degrees",
+   "n3.title": "Target minus present position",
+   "n3.body": "Joints aim at 10, 20, 40 from 2, 4, 8. An efference copy holds where each is, so D = T − P: 8, 16, 32.",
+   "n4.title": "One GO signal for all",
+   "n4.body": "All joints share one G = g t, so every D shrinks by e^(−S), S = g t²/2. Compute joint 3’s distance left at t = 1.",
+   "n4.ask": "Distance left for joint 3 at t = 1",
+   "n5.title": "Synergy and synchrony",
+   "n5.body": "Every joint has 0.607 of its distance left at the same moment: far and near arrive together. Scaling G changes only the speed, not the path.",
+   "n6.title": "A bell of speed",
+   "n6.body": "Speed v = g t D0 e^(−g t²/2) rises and falls like a bell, peaking at 0.607 for g = 1. Compute the peak for g = 4.",
+   "n6.ask": "Peak speed for g = 4",
+   "n7.title": "Faster, same shape",
+   "n7.body": "A stronger GO signal doubles the peak and halves the time to it, 0.500 instead of 1.000; the bell keeps its shape.",
+   "m1.title": "A tone through noise",
+   "m1.body": "Figure hears a tone continue through a burst of noise, though it stopped. Ground: hearing waited for the second tone before deciding.",
+   "m2.title": "Slow to build",
+   "m2.body": "In our toy a tone channel’s resonance grows from its band’s energy and its own feedback. From nothing it needs 0.436 to be heard.",
+   "m3.title": "Noise or silence?",
+   "m3.body": "Feedback is modulatory: it amplifies only energy already in the band. Which gap holds a resonant tone above threshold longer?",
+   "m4.title": "Quick to hold",
+   "m4.body": "Start from a resonant tone and switch to the gap. Silence lets it fall below threshold in 0.133. Compute how long noise holds it.",
+   "m4.ask": "How long noise holds the tone",
+   "m5.title": "Backwards in time",
+   "m5.body": "Noise alone settles at 0.132, never the tone. Only a second tone, arriving in time, keeps the stream: hearing decides after the fact.",
+   "k1.title": "Three components",
+   "k1.body": "A sound has components at 440, 660 and 880 Hz and nothing below. Given enough harmonics, hearing assigns a pitch all the same.",
+   "k2.title": "The sieve finds the pitch",
+   "k2.body": "The sieve’s holes sit at n f0. Find the f0 whose harmonics catch all three components. What pitch is heard?",
+   "k2.ask": "Pitch heard, Hz",
+   "k3.title": "A missing fundamental",
+   "k3.body": "The components are harmonics 2, 3 and 4 of a fundamental that is not there. Pitch is the sieve’s category, not a component.",
+   "k4.title": "Which ear first?",
+   "k4.body": "Sound from one side travels farther to the far ear. At 343 m/s, a 10 cm path takes 0.292 ms longer. Compute it for 20 cm.",
+   "k4.ask": "Time difference for 20 cm, ms",
+   "k5.title": "Phase works only low",
+   "k5.body": "Phase stays unambiguous below 1/(2 ITD): about 858 Hz for 20 cm. Low sounds are placed by time; a stream is heard where its time difference points."
+  },
+  "ru": {
+   "title": "Тянуться, слышать, говорить",
+   "q1.label": "Планы в целях, а не силах",
+   "q1.hook": "Как разворачивается движение?",
+   "q1.hookBody": "Клетки голосуют за направление; план — цель минус текущее положение; один сигнал ИДИ умножает его, и все суставы приходят вместе.",
+   "q2.label": "Нить сквозь снег",
+   "q2.hook": "Почему тон не прерывается?",
+   "q2.hookBody": "Резонансу нужно время, чтобы возникнуть, и мало, чтобы держаться. Шум может удержать резонанс тона через паузу, тишина — нет.",
+   "q3.label": "Высота и место",
+   "q3.hook": "Какая высота и где?",
+   "q3.hookBody": "Гармоническое сито слышит основной тон, которого нет; разница времени между ушами говорит, откуда пришёл звук.",
+   "n1.title": "Лепет — это настройка",
+   "n1.body": "Фигура считает лепет игрой. Фон: каждый взмах и лепет учат, как выглядят и звучат свои движения; потом движение идёт как у лучника.",
+   "n2.title": "Клетки голосуют",
+   "n2.body": "Три клетки предпочитают 0°, 120° и 240°; первые две дают 1, третья молчит. Сложите направления с весами частот. Куда?",
+   "n2.ask": "Направление вектора популяции, градусы",
+   "n3.title": "Цель минус положение",
+   "n3.body": "Три сустава целят в 10, 20 и 40 из 2, 4 и 8. Копия исходящей команды хранит положение, и D = T − P: 8, 16, 32.",
+   "n4.title": "Один сигнал ИДИ на всех",
+   "n4.body": "У всех суставов общий G = g t, и каждый D убывает как e^(−S), S = g t²/2. Посчитайте остаток сустава 3 при t = 1.",
+   "n4.ask": "Остаток сустава 3 при t = 1",
+   "n5.title": "Синергия и синхронность",
+   "n5.body": "У каждого сустава в один момент остаётся 0.607 пути: дальние и ближние приходят вместе. Изменение G меняет лишь скорость, не путь.",
+   "n6.title": "Колокол скорости",
+   "n6.body": "Скорость v = g t D0 e^(−g t²/2) растёт и падает колоколом; при g = 1 пик 0.607. Посчитайте пик при g = 4.",
+   "n6.ask": "Пиковая скорость при g = 4",
+   "n7.title": "Быстрее, та же форма",
+   "n7.body": "Сильнее сигнал ИДИ — пик вдвое выше и наступает вдвое раньше, 0.500 вместо 1.000; колокол сохраняет форму.",
+   "m1.title": "Тон сквозь шум",
+   "m1.body": "Фигура слышит, как тон тянется сквозь шум, хотя он прерывался. Фон: слух дождался второго тона, прежде чем решить.",
+   "m2.title": "Медленно возникает",
+   "m2.body": "В нашей игрушке резонанс канала тона растёт от энергии полосы и своей обратной связи. С нуля ему нужно 0.436, чтобы быть услышанным.",
+   "m3.title": "Шум или тишина?",
+   "m3.body": "Обратная связь модулирующая: она усиливает лишь уже имеющуюся в полосе энергию. Какая пауза дольше держит резонанс тона над порогом?",
+   "m4.title": "Быстро удерживается",
+   "m4.body": "Начните с резонансного тона и включите паузу. В тишине он падает ниже порога за 0.133. Посчитайте, сколько его держит шум.",
+   "m4.ask": "Сколько шум держит тон",
+   "m5.title": "Назад во времени",
+   "m5.body": "Шум один устанавливается на 0.132 и тоном не становится. Лишь второй тон, пришедший вовремя, сохраняет поток: слух решает задним числом.",
+   "k1.title": "Три компонента",
+   "k1.body": "У звука компоненты 440, 660 и 880 Гц и ничего ниже. При достаточном числе гармоник слух всё равно назначает высоту.",
+   "k2.title": "Сито находит высоту",
+   "k2.body": "Отверстия сита стоят в n f0. Найдите f0, гармоники которой ловят все три компонента. Какая высота слышна?",
+   "k2.ask": "Слышимая высота, Гц",
+   "k3.title": "Отсутствующий основной тон",
+   "k3.body": "Компоненты — гармоники 2, 3 и 4 основного тона, которого нет. Высота — категория сита, а не компонент.",
+   "k4.title": "Какое ухо первым?",
+   "k4.body": "Звук сбоку идёт до дальнего уха дольше. При 343 м/с путь в 10 см даёт лишние 0.292 мс. Посчитайте для 20 см.",
+   "k4.ask": "Разница времени для 20 см, мс",
+   "k5.title": "Фаза работает на низких",
+   "k5.body": "Фаза однозначна ниже 1/(2 ITD): около 858 Гц для 20 см. Низкие звуки размещает время; поток слышен там, куда указывает разница времени."
+  }
+ }
+}

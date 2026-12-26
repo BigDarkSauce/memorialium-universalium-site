@@ -1,0 +1,597 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u8",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Adaptive resonance theory; Wikipedia: Catastrophic interference; Wikipedia: Priming (psychology); Wikipedia: Predictive coding; Wikipedia: Attention",
+  "hash": "66c12c63c8f49762",
+  "unit": "Conscious Mind, Resonant Brain lessons, u8: Attention and the matching rule. Film: c08. Pages: 1 Adaptive resonance theory (revision 1359592477), 2 Catastrophic interference (revision 1388210478), 3 Priming (psychology) (revision 1392579392), 4 Predictive coding (revision 1387330263), 5 Attention (revision 1393127348)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Adaptive_resonance_theory&oldid=1359592477",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u8.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Adaptive resonance theory\" (revision 1359592477), \"Catastrophic interference\" (revision 1388210478), \"Priming (psychology)\" (revision 1392579392), \"Predictive coding\" (revision 1387330263), \"Attention\" (revision 1393127348), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Adaptive resonance theory» (правка 1359592477), «Catastrophic interference» (правка 1388210478), «Priming (psychology)» (правка 1392579392), «Predictive coding» (правка 1387330263), «Attention» (правка 1393127348), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "If I expect a friend at the station, why don’t I see her face on every stranger who walks past?",
+       "ru": "Если я жду подругу на вокзале, почему я не вижу её лицо в каждом прохожем?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "An expectation can prepare cells, but it cannot fire them alone. It is a weight on one pan of a balance.",
+       "ru": "Ожидание может подготовить клетки, но не может зажечь их само. Это груз на одной чаше весов."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And when she really arrives?",
+       "ru": "А когда она действительно приходит?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Where input and expectation agree, two pushes beat one restraint, and those cells win. The rest are pressed down.",
+       "ru": "Где вход и ожидание согласны, два толчка побеждают одно торможение, и эти клетки выигрывают. Остальные прижаты."
+      }
+     }
+    ]
+   },
+   {
+    "id": "rule",
+    "kind": "art-search",
+    "label": {
+     "en": "A row of brass balances",
+     "ru": "Ряд латунных весов"
+    },
+    "model": "match",
+    "A": 0.5,
+    "B": 1,
+    "C": 1,
+    "scale": 0.4
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Some models say the top-down signal subtracts what it predicts, so only the error climbs up.",
+       "ru": "Некоторые модели говорят, что сигнал сверху вычитает предсказанное, и наверх идёт только ошибка."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then a face you predicted perfectly would vanish from the very cells that carry it.",
+       "ru": "Тогда лицо, которое ты предсказала безупречно, исчезло бы из тех самых клеток, что его несут."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And what keeps a match bright instead?",
+       "ru": "А что же оставляет совпадение ярким?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Excitatory matching: the prototype adds to what it predicts and quiets the rest. Turn down its restraint, and it can even light its own cells.",
+       "ru": "Возбуждающее совпадение: прототип добавляет к предсказанному и гасит остальное. Ослабь его торможение, и он сможет зажечь свои клетки сам."
+      }
+     }
+    ]
+   },
+   {
+    "id": "learn",
+    "kind": "gate",
+    "label": {
+     "en": "Footprints in wet clay: learning in resonance",
+     "ru": "Следы во влажной глине: обучение в резонансе"
+    },
+    "law": "ltm",
+    "h": 1,
+    "z0": 0,
+    "M": 1,
+    "t": 2,
+    "gates": [
+     0,
+     0.025,
+     1
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "nodes": [
+   {
+    "id": "c.art",
+    "type": "claim",
+    "name": "ART: recognition from top-down expectations meeting bottom-up information",
+    "provenance": "SOURCE",
+    "quote": "The primary intuition behind the ART model is that object identification and recognition generally occur as a result of the interaction of 'top-down' observer expectations with 'bottom-up' sensory information.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.proto",
+    "type": "claim",
+    "name": "expectations are prototypes compared with the sensed features",
+    "provenance": "SOURCE",
+    "quote": "The model postulates that 'top-down' expectations take the form of a memory template or prototype that is then compared with the actual features of an object as detected by the senses.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.rule",
+    "type": "claim",
+    "name": "our counting rule for one feature cell: A = 0.5, B = C = 1; every case computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.prime",
+    "type": "claim",
+    "name": "priming: exposure to one stimulus influences the response to the next",
+    "provenance": "SOURCE",
+    "quote": "Priming is a concept in psychology and psycholinguistics to describe how exposure to one stimulus may influence a response to a subsequent stimulus, without conscious guidance or intention.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.att",
+    "type": "claim",
+    "name": "attention: internal goals modulate neuronal tuning",
+    "provenance": "SOURCE",
+    "quote": "In neuropsychology, attention is understood as a set of mechanisms by which sensory cues and internal goals modulate neuronal tuning and orient behavioral and cognitive processes.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.vol",
+    "type": "claim",
+    "name": "our volition: the prototype's inhibition scaled down; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.rao",
+    "type": "claim",
+    "name": "predictive coding: a top-down model corrected by error signals",
+    "provenance": "SOURCE",
+    "quote": "Their paper demonstrated that there could be a generative model of a scene (top-down processing), which would receive feedback via error signals (how much the visual input varied from the prediction), which would subsequently lead to updating the prediction.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.cat",
+    "type": "claim",
+    "name": "catastrophic forgetting in artificial networks",
+    "provenance": "SOURCE",
+    "quote": "Catastrophic interference, also known as catastrophic forgetting, is the tendency of an artificial neural network to abruptly and drastically forget previously learned information upon learning new information.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.human",
+    "type": "claim",
+    "name": "humans typically do not forget catastrophically",
+    "provenance": "SOURCE",
+    "quote": "This is an issue when modelling human memory, because unlike these networks, humans typically do not show catastrophic forgetting.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.stab",
+    "type": "claim",
+    "name": "ART offers a solution to the stability-plasticity problem",
+    "provenance": "SOURCE",
+    "quote": "The system thus offers a solution to the 'plasticity/stability' problem, i.e. the problem of acquiring new knowledge without disrupting existing knowledge that is also called incremental learning.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.gate",
+    "type": "claim",
+    "name": "our gated trace: it moves toward the sample only while its gate is open; computed",
+    "provenance": "ILLUSTRATION"
+   }
+  ],
+  "relations": []
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n5"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m4"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k3"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.art",
+    "also": [
+     "c.proto"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.rule",
+    "also": [
+     "c.proto"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "rule",
+     "step": 0
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.rule",
+    "also": [
+     "c.proto"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "rule",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "rule",
+     "ask": {
+      "what": "fires"
+     },
+     "options": [
+      "prime",
+      "match",
+      "mismatch"
+     ],
+     "choices": [
+      "prime",
+      "match",
+      "mismatch"
+     ],
+     "values": {
+      "prime": "prime",
+      "match": "match",
+      "mismatch": "mismatch"
+     },
+     "labels": {
+      "prime": {
+       "en": "a prime alone",
+       "ru": "один прайм"
+      },
+      "match": {
+       "en": "a match",
+       "ru": "совпадение"
+      },
+      "mismatch": {
+       "en": "a mismatch",
+       "ru": "несовпадение"
+      }
+     }
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.rule",
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "rule",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "rule",
+     "ask": {
+      "what": "x",
+      "case": "match"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.prime",
+    "also": [
+     "c.rule"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "rule",
+     "step": 1
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.rao",
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.att",
+    "also": [
+     "c.vol"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "rule",
+     "step": 2
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.vol",
+    "also": [
+     "c.att"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "rule",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "rule",
+     "ask": {
+      "what": "vol",
+      "case": "prime"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.att",
+    "also": [
+     "c.vol",
+     "c.prime"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "rule",
+     "step": 2
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.cat",
+    "also": [
+     "c.human"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "learn",
+     "step": 0
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.gate",
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "learn",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "learn",
+     "ask": {
+      "what": "z",
+      "i": 3
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.stab",
+    "also": [
+     "c.gate",
+     "c.human"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "learn",
+     "step": 1
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Attention and the matching rule",
+   "q1.label": "The matching rule",
+   "q1.hook": "Can expectation alone fire?",
+   "q1.hookBody": "A top-down prototype excites the features it predicts and inhibits all of them: alone it only primes, with input it wins two against one.",
+   "q2.label": "Echo, not cancellation",
+   "q2.hook": "How does imagery arise?",
+   "q2.hookBody": "Matching amplifies what it predicts instead of subtracting it; volition turns down the prototype’s restraint, so expectation can light its cells.",
+   "q3.label": "Only resonance learns",
+   "q3.hook": "Why does memory stay stable?",
+   "q3.hookBody": "A trace moves only while its gate is open, and resonance opens it. Brief, unmatched activity hardly moves it, so old learning survives.",
+   "n1.title": "A face on every stranger?",
+   "n1.body": "Figure expects a friend yet sees her on no stranger. Ground: an expectation prepares cells but cannot fire them; agreement wins.",
+   "n2.title": "Four cases of one cell",
+   "n2.body": "Input alone, a prime alone, a match and a mismatch. Each brings excitatory inputs E and inhibitory inputs N to one feature cell.",
+   "n3.title": "Which one fires?",
+   "n3.body": "Input alone always fires. Of the other three cases, which drives the cell above rest?",
+   "n4.title": "Two against one",
+   "n4.body": "x = (B E − C N)/(A + E + N) with A = 0.5, B = C = 1. Input alone gives 0.667. Compute the matched cell.",
+   "n4.ask": "Matched cell",
+   "n5.title": "Primes, never creates",
+   "n5.body": "A prime alone and a mismatch rest at 0.000. An expectation readies its cells and quiets the rest, but only real input makes them fire.",
+   "m1.title": "Subtract, or amplify?",
+   "m1.body": "Figure cites models that subtract the prediction. Ground: a predicted face would vanish; matching must add to what it predicts.",
+   "m2.title": "Pull out the stop",
+   "m2.body": "Volition scales the prototype’s inhibition by s = 0.4. The matched cell rises to 0.552, stronger than before.",
+   "m3.title": "A prime under volition",
+   "m3.body": "With the same scaled inhibition, what does a prime alone now give? Above zero, an expectation lights its own cells.",
+   "m3.ask": "Prime alone under volition",
+   "m4.title": "Imagery and its risk",
+   "m4.body": "Goals reshape what cells answer. With the stop open, expectation fires alone: imagery and planning; left open by accident, hallucination.",
+   "k1.title": "Forgetting everything at once",
+   "k1.body": "Many artificial networks forget old learning when they learn new; people typically do not. Three traces start alike, each behind its own gate.",
+   "k2.title": "Learn in resonance",
+   "k2.body": "A trace follows dz/dt = M f (h − z): it moves only while its gate f is open. Compute the trace behind the fully open gate.",
+   "k2.ask": "Trace behind the open gate",
+   "k3.title": "Stable and plastic",
+   "k3.body": "A brief, unmatched flicker moves its trace only 0.049; a shut gate keeps 0.000. Only resonance learns much, so new learning spares the old."
+  },
+  "ru": {
+   "title": "Внимание и правило совпадения",
+   "q1.label": "Правило совпадения",
+   "q1.hook": "Зажжёт ли ожидание само?",
+   "q1.hookBody": "Прототип сверху возбуждает предсказанные признаки и тормозит все: один он лишь подготавливает, со входом побеждает два к одному.",
+   "q2.label": "Эхо, а не гашение",
+   "q2.hook": "Откуда берётся воображение?",
+   "q2.hookBody": "Совпадение усиливает предсказанное, а не вычитает его; воля ослабляет торможение прототипа, и ожидание может зажечь свои клетки.",
+   "q3.label": "Учится только резонанс",
+   "q3.hook": "Почему память устойчива?",
+   "q3.hookBody": "След движется, лишь пока его ворота открыты, а открывает их резонанс. Краткая несовпавшая активность почти не сдвигает его, и старое знание живёт.",
+   "n1.title": "Лицо на каждом прохожем?",
+   "n1.body": "Фигура ждёт подругу, но не видит её в прохожих. Фон: ожидание готовит клетки, но не зажигает их; побеждает согласие.",
+   "n2.title": "Четыре случая одной клетки",
+   "n2.body": "Вход один, прайм один, совпадение и несовпадение. Каждый даёт клетке признака возбуждающие входы E и тормозящие N.",
+   "n3.title": "Какой срабатывает?",
+   "n3.body": "Один вход срабатывает всегда. Какой из трёх других случаев поднимает клетку выше покоя?",
+   "n4.title": "Два против одного",
+   "n4.body": "x = (B E − C N)/(A + E + N), где A = 0.5, B = C = 1. Один вход даёт 0.667. Посчитайте клетку совпадения.",
+   "n4.ask": "Клетка совпадения",
+   "n5.title": "Готовит, но не создаёт",
+   "n5.body": "Один прайм и несовпадение остаются на 0.000. Ожидание готовит свои клетки и гасит остальные, но зажигает их только настоящий вход.",
+   "m1.title": "Вычесть или усилить?",
+   "m1.body": "Фигура приводит модели, вычитающие предсказание. Фон: предсказанное лицо исчезло бы; совпадение должно усиливать предсказанное.",
+   "m2.title": "Вытяните регистр",
+   "m2.body": "Воля умножает торможение прототипа на s = 0.4. Клетка совпадения поднимается до 0.552, сильнее прежнего.",
+   "m3.title": "Прайм под волей",
+   "m3.body": "При том же ослабленном торможении что даёт теперь один прайм? Выше нуля ожидание зажигает свои клетки само.",
+   "m3.ask": "Один прайм под волей",
+   "m4.title": "Воображение и его риск",
+   "m4.body": "Цели меняют то, на что отвечают клетки. С открытым регистром ожидание зажигается само: воображение и план; открыт случайно — галлюцинация.",
+   "k1.title": "Забыть всё сразу",
+   "k1.body": "Многие искусственные сети забывают старое, выучив новое; люди обычно нет. Три следа начинают одинаково, каждый за своими воротами.",
+   "k2.title": "Учиться в резонансе",
+   "k2.body": "След следует dz/dt = M f (h − z): он движется, лишь пока ворота f открыты. Посчитайте след за полностью открытыми воротами.",
+   "k2.ask": "След за открытыми воротами",
+   "k3.title": "Устойчиво и пластично",
+   "k3.body": "Краткая несовпавшая вспышка сдвигает след лишь на 0.049; закрытые ворота держат 0.000. Много учится только резонанс, и новое щадит старое."
+  }
+ }
+}
