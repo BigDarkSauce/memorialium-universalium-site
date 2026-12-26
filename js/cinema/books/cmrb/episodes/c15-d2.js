@@ -1,0 +1,258 @@
+/**
+ * Film c15, deep dive 2: "Venetian blind, the 3D Cornsweet effect and random dots" (plan: coverage/s4.json c15d2, clusters
+ * ch11.I, J). It branches from the scene "chalk-line". The plan's scene venetian-blind is filmed in two: Panum's limiting case
+ * with dichoptic masking, then the blind itself.
+ *   panum-masking  beads on threads with a weighing pan: equals stay (Panum), 2 against 1 wins (dichoptic masking) (ch11.I)
+ *   venetian-blind two blinds of periods 3 and 2 meet every 6; bias removes three matches; stepped glass slats (ch11.I)
+ *   3d-craik       pollen on two sheets by Julesz's recipe; threads from both eyes lift the hidden square (ch11.J)
+ */
+import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
+import { every } from '../../../episodes/ep01-parts.js';
+import { set, lab, win, ease, txt, slate, floor, FLOOR_Y, cam, S3, shot, threads, lantern } from './c15-kit.js';
+import { grid } from './c15-rigor.js';
+import { matchLattice, survivors, obligate, venetianBlind } from '../../../../core/cmrb/stereo.js';
+import { rds, matchRow } from '../../../../core/cmrb/c15-depth.js';
+import * as V from './c15-values.js';
+
+const { f1, f2 } = V;
+
+/**
+ * Dichoptic masking [ours toy]: a high-contrast left edge at xL and a low-contrast right edge at xR = xL − 1 do not fuse (the
+ * obligate cell is silent); their monocular copies, added to five planes, coincide only on the near plane (strength 2), and
+ * the filter keeps every copy no stronger competitor shares a line of sight with.
+ */
+export function masking(xL = 0, { L = 1, R = 0.2 } = {}) {
+  const xR = xL - 1; const fused = obligate(L, R).x > 0; const bs = [];
+  for (const d of [-2, -1, 0, 1, 2]) {
+    const a = xL - d / 2; const b = xR + d / 2;
+    if (Math.abs(a - b) < 1e-9) bs.push({ d, x: a, strength: 2, lL: xL, lR: xR });
+    else { bs.push({ d, x: a, strength: 1, lL: xL, lR: a - d / 2 }); bs.push({ d, x: b, strength: 1, lL: b + d / 2, lR: xR }); }
+  }
+  const kept = bs.map((m) => !bs.some((o) => o !== m && o.strength > m.strength && (o.lL === m.lL || o.lR === m.lR)));
+  return { fused, boundaries: bs.map((b, k) => ({ ...b, kept: kept[k] })) };
+}
+const MASK = masking();
+const MASK_WIN = MASK.boundaries.filter((b) => b.kept);
+
+export const PLAY = Object.freeze({
+  id: 'c15d2',
+  title: 'Venetian blind, the 3D Cornsweet effect and random dots',
+  scenes: [
+    {
+      id: 'panum-masking', dur: 30, title: 'Beads, threads and a weighing pan',
+      beats: [
+        { at: 0.4, say: 'Panum\'s limiting case, 1858: one bar to the left eye, two to the right.' },
+        { at: 4.8, say: 'The left bar fuses with both: one bead near, one far, on one thread.' },
+        { at: 9.2, say: 'They weigh the same, so neither wipes the other: both are seen.' },
+        { at: 13.6, say: 'Unique-matching models (Marr and Poggio 1976) cannot allow that. Now dichoptic masking.' },
+        { at: 18.0, say: `High contrast left, low right: the obligate cell gives ${f2(obligate(1, 0.2).x)}. No fusion.` },
+        { at: 22.4, say: `Their copies meet on the near plane: ${MASK_WIN[0].strength} against 1. That copy wins.` },
+        { at: 26.8, say: 'Only verticals are inhibited; horizontals close the frame. The high contrast is seen.' },
+      ],
+      camera: [cam(0, [0.6, 1.2, 9.2], [0.6, 0.2, 0], 10), cam(15, [0.2, 1.4, 9.0], [0.4, 0.2, 0], 10), cam(30, [0.6, 1.2, 9.4], [0.6, 0.3, 0], 10)],
+      shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
+      model: { text: 'our toy: strengths count coincident inputs (summation only)', up: 0.86 },
+    },
+    {
+      id: 'venetian-blind', dur: 30, title: 'Two blinds meet every sixth unit',
+      beats: [
+        { at: 0.4, say: 'Venetian blind (Howard and Rogers 1995): four bars left, six right.' },
+        { at: 4.8, say: `Periods 3 and 2: ratio ${f1(V.VB.periodRatio)}, so 2·3 = 3·2 = 6.` },
+        { at: 9.2, say: 'Every second left bar meets every third right bar: those fuse at fixation.' },
+        { at: 13.6, say: `Fixation-plane bias wipes ${V.VB.removed.length} far-flung pairings on their lines of sight.` },
+        { at: 18.0, say: `${V.VB.kept.length} pairings survive: fixation, near, far, and again.` },
+        { at: 22.4, say: 'So the bars rise in ramps of three, then step back down.' },
+        { at: 26.8, say: 'Real strength adds bias and feedback too; the pan shows summation only.' },
+      ],
+      camera: [cam(1.6, [0.0, 1.6, 9.4], [0, 0.2, 0], 10), cam(15, [0.6, 2.0, 9.0], [0.2, 0.0, 0], 10), cam(30, [1.6, 1.4, 9.2], [0.2, -0.2, 0], 10)],
+      shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6)],
+      model: { text: 'our geometry: left bars at 0, 3, 6, 9 · right at 0, 2, ..., 10 · |d| ≤ 2', up: 0.86 },
+    },
+    {
+      id: '3d-craik', dur: 32, title: 'Pollen lifted by an invisible plate',
+      beats: [
+        { at: 0.4, say: 'Julesz\'s recipe: strew random dots on a sheet.' },
+        { at: 4.8, say: `Lift a square, slide it two dots on the second sheet: ${V.RDS.moved} dots moved.` },
+        { at: 9.2, say: `Copy the rest (${V.RDS.copied}), and refill the uncovered strip (${V.RDS.refilled}).` },
+        { at: 13.6, say: 'Either sheet alone shows nothing: no edge, no square.' },
+        { at: 18.0, say: 'Matched along lines of sight, the square rises: dense stereograms (Fang and Grossberg 2009).' },
+        { at: 22.4, say: 'In the Cornsweet display, the right brightnesses fill in at the very near plane.' },
+        { at: 26.8, say: 'Sparse dots: the square is completed in V2 and looks opaque.' },
+      ],
+      camera: [cam(1.6, [0.0, 1.0, 9.0], [0, 0.4, 0], 10), cam(16, [0.0, 1.4, 8.8], [0, 0.4, 0], 10), cam(32, [1.8, 2.6, 8.4], [0.6, 0.0, 0], 10)],
+      shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6)],
+      model: { text: 'our stereogram: 32 × 16 dots, square slid 2; our matcher, window 7', up: 0.86 },
+    },
+  ],
+});
+
+export const INDEX = indexOf(PLAY);
+export const CREDIT = Object.freeze({
+  text: 'After Stephen Grossberg, Conscious Mind, Resonant Brain (2021), Chapter 11; on Wikipedia, random dot stereogram (CC BY-SA 4.0)',
+  href: 'https://en.wikipedia.org/wiki/Random_dot_stereogram',
+  note: 'Our own words and drawings. The bead strengths, the blind geometry, the stereogram and its matcher are our toys, computed by js/core/cmrb/stereo.js and c15-depth.js.',
+});
+
+// =============================================== panum-masking ==============================================================
+const GX = (x) => 0.2 + 1.4 * x; const GY = (d) => 0.3 + 0.8 * d;
+const PAN = [3.6, 0.6, 0];
+function pan(p, tilt) {
+  const L = 0.8; const a = [PAN[0] - L * Math.cos(tilt), PAN[1] - L * Math.sin(tilt), 0]; const b = [PAN[0] + L * Math.cos(tilt), PAN[1] + L * Math.sin(tilt), 0];
+  return [
+    { id: `${p}-post`, kind: 'bar', material: 'brass', channel: 1, a: [PAN[0], FLOOR_Y, 0], b: PAN, thick: 0.05, g: 30 },
+    { id: `${p}-beam`, kind: 'bar', material: 'brass', channel: 1, a, b, thick: 0.04, g: 30 },
+    { id: `${p}-bl`, kind: 'bowl', material: 'brass', channel: 1, pos: [a[0], a[1] - 0.35, 0], radius: 0.3, depth: 0.16, g: 70 },
+    { id: `${p}-br`, kind: 'bowl', material: 'brass', channel: 1, pos: [b[0], b[1] - 0.35, 0], radius: 0.3, depth: 0.16, g: 70 },
+    { id: `${p}-sl`, kind: 'bar', material: 'brass', channel: 1, a, b: [a[0], a[1] - 0.3, 0], thick: 0.015, g: 8 },
+    { id: `${p}-sr`, kind: 'bar', material: 'brass', channel: 1, a: b, b: [b[0], b[1] - 0.3, 0], thick: 0.015, g: 8 },
+  ];
+}
+const PANUM = matchLattice([0], [-1, 1]);
+const panum = set('pm', (l) => {
+  const masked = l >= 13.8;
+  const out = [floor('pm-floor'), { id: 'pm-back', kind: 'slab', material: 'stone', channel: 1, tint: '#1f1d22', pos: [0.2, 0.3, -0.35], size: [5.0, 3.6, 0.12], g: 200, k: 0.35 }];
+  if (!masked) {
+    out.push(threads('pm-lt', [[[GX(1.0), GY(-2), 0], [GX(-1.0), GY(2), 0]]], { tint: '#9fd7f0', to: 3 }));
+    out.push(threads('pm-rt', [[[GX(-2.0), GY(-2), 0], [GX(0), GY(2), 0]], [[GX(0), GY(-2), 0], [GX(2.0), GY(2), 0]]], { tint: '#f0c38a', to: 3 }));
+    out.push({ id: 'pm-beads', kind: 'spheres', material: 'glass', channel: 2, radius: 0.16, points: PANUM.map((m) => [GX(m.x), GY(m.d), 0.1]), g: 60, from: 1, to: 3 });
+    out.push(...pan('pm-pan', 0));
+    out.push({ ...txt('2 · 2', [PAN[0], PAN[1] + 0.35, 0.2], { h: 0.2, ink: 'gold', from: 2, to: 3 }), id: 'pm-w' });
+  } else {
+    // dichoptic masking: the copies on five planes, the coincident near copy heavier
+    out.push(...MASK.boundaries.map((b, k) => ({ id: `pm-c${k}`, kind: 'spheres', material: 'glass', channel: 2, radius: 0.09 + 0.07 * b.strength, points: [[GX(b.x), GY(b.d), 0.1]], g: 40, alpha: l >= 22.6 && !b.kept ? 0.15 : 1, from: 3 })));
+    out.push(threads('pm-lt2', [[[GX(1.0), GY(-2), 0], [GX(-1.0), GY(2), 0]]], { tint: '#9fd7f0', from: 3 }));
+    out.push(threads('pm-rt2', [[[GX(-2.0), GY(-2), 0], [GX(0), GY(2), 0]]], { tint: '#f0c38a', from: 3 }));
+    out.push(...pan('pm-pan2', l >= 22.6 ? -0.25 * ease((l - 22.6) / 1.2) : 0));
+    out.push({ ...txt('2 · 1', [PAN[0], PAN[1] + 0.4, 0.2], { h: 0.2, ink: 'gold', from: 5 }), id: 'pm-w2' });
+    out.push(...slate([0.2, 2.45, -0.2], [`obligate(1, 0.2) = ${f2(obligate(1, 0.2).x)}: no binocular match`, `near plane: copies coincide, strength ${MASK_WIN[0].strength}`], { h: 0.14, from: 4, froms: [4, 5], w: 4.6 }).map((p, i) => ({ ...p, id: `pm-sl${i}` })));
+  }
+  out.push({ ...txt('near', [-2.6, GY(1.5), 0.1], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'pm-n' });
+  out.push({ ...txt('far', [-2.6, GY(-1.5), 0.1], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'pm-f' });
+  return out;
+}, (l, end) => [
+  lab('eq', 'equal beads on one thread: both stay (McKee and colleagues 1995: the bar masks both)', [0.2, GY(-2.2), 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
+  lab('hc', 'left: high contrast · right: low contrast, not aligned', [0.2, GY(-2.2), 0.4], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
+  lab('hz', 'horizontals are never inhibited: one closed frame on the near plane; V4 fills the high contrast', [0.2, GY(-2.2), 0.4], { tone: 'gold', size: 'xs', alpha: end(27.2) }),
+  lab('brk', 'the analogy breaks: real strengths come from summation, bias and feedback together; the pan shows summation only', [0, FLOOR_Y - 0.25, 1.2], { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
+]);
+
+// =============================================== venetian-blind =============================================================
+const VX = (x) => -2.6 + 0.52 * x; const TOPL = 2.3; const TOPR = 1.0; const RAMP_Y = -0.9;
+const blind = set('vb', (l) => {
+  const out = [floor('vb-floor')];
+  [0, 3, 6, 9].forEach((x, i) => out.push({ id: `vb-l${i}`, kind: 'slab', material: 'glass', channel: 1, tint: '#9fd7f0', pos: [VX(x), TOPL, 0], size: [0.1, 0.5, 0.1], g: 30 }));
+  [0, 2, 4, 6, 8, 10].forEach((x, i) => out.push({ id: `vb-r${i}`, kind: 'slab', material: 'glass', channel: 1, tint: '#f0c38a', pos: [VX(x), TOPR, 0], size: [0.1, 0.5, 0.1], g: 30 }));
+  out.push({ ...txt('left eye', [VX(-1.6), TOPL, 0], { h: 0.18, ink: 'gold', font: 'serif', align: 'right' }), id: 'vb-tl' });
+  out.push({ ...txt('right eye', [VX(-1.6), TOPR, 0], { h: 0.18, ink: 'gold', font: 'serif', align: 'right' }), id: 'vb-tr' });
+  const fix = V.VB.kept.filter((m) => m.d === 0);
+  out.push(threads('vb-fix', fix.map((m) => [[VX(m.xL), TOPL - 0.26, 0.05], [VX(m.xR), TOPR + 0.26, 0.05]]), { tint: '#ffd36b', from: 2, thick: 0.02 }));
+  out.push(threads('vb-gone', V.VB.removed.map((m) => [[VX(m.xL), TOPL - 0.26, 0.05], [VX(m.xR), TOPR + 0.26, 0.05]]), { tint: '#b8592e', from: 3, to: 4 }));
+  const others = V.VB.kept.filter((m) => m.d !== 0);
+  out.push(threads('vb-kept', others.map((m) => [[VX(m.xL), TOPL - 0.26, 0.05], [VX(m.xR), TOPR + 0.26, 0.05]]), { tint: '#7fe0cf', from: 4 }));
+  V.VB.nearest.forEach((m, i) => out.push({ id: `vb-p${i}`, kind: 'slab', material: 'glass', channel: 2, pos: [VX(m.xR), RAMP_Y + 0.45 * m.d, 0.3 - 0.35 * m.d], size: [0.9, 0.6, 0.05], g: 90, from: 5 }));
+  out.push(...slate([2.6, 0.2, -0.6], [`p_L/p_R = ${f1(V.VB.periodRatio)} → 2·p_L = 3·p_R`, `bias removes ${V.VB.removed.length} · kept ${V.VB.kept.length}`, `ramps: d = ${V.VB.nearest.map((m) => (m.d > 0 ? `+${m.d}` : `${m.d}`)).join(', ')}`], { h: 0.14, from: 1, froms: [1, 3, 5], w: 3.6 }).map((p, i) => ({ ...p, id: `vb-sl${i}` })));
+  return out;
+}, (l, end) => [
+  lab('six', 'they coincide every 6 units: fused at fixation', [VX(6), TOPL + 0.55, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
+  lab('bias', 'rust: very near and very far pairings, wiped by the fixation plane', [VX(5), TOPR - 0.55, 0.2], { tone: 'ember', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
+  lab('ramp', 'fixation, near, then a step back to far: stepped glass slats', [VX(5), RAMP_Y - 0.75, 0.6], { tone: 'gold', size: 'xs', alpha: end(23.0) }),
+  lab('brk', 'the analogy breaks: the slats show the percept, not the eyes\' images', [0, FLOOR_Y - 0.25, 1.2], { tone: 'dim', size: 'xs', alpha: end(27.0) }),
+]);
+
+// =============================================== 3d-craik ===================================================================
+const DOT = 0.085; const SHEET_L = -1.55; const SHEET_R = 1.55; const SH_Y = 1.0;
+const dotsOf = (arr, w, h, cx, y0, z, lift = null) => {
+  const pts = []; for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) if (arr[y * w + x]) pts.push([cx + (x - w / 2) * DOT, y0 + (h / 2 - y) * DOT + (lift ? lift(x, y) : 0), z + (lift ? lift(x, y) * 0.8 : 0)]);
+  return pts;
+};
+const pollen = (id, pts, { from, to } = {}) => ({ id, kind: 'cloud', material: 'pollen', body: false, g: 2 * pts.length, k: 1.6, ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}), points: (j) => pts[j % pts.length] });
+const FOUND = (() => { const r = V.RDS; const out = new Int8Array(r.w * r.h); for (let y = 0; y < r.h; y += 1) out.set(matchRow(r.left.slice(y * r.w, (y + 1) * r.w), r.right.slice(y * r.w, (y + 1) * r.w), { dmax: 3, win: 3 }), y * r.w); return out; })();
+const RIGHT_PTS = dotsOf(V.RDS.right, V.RDS.w, V.RDS.h, SHEET_R, SH_Y, 0);
+const LEFT_PTS = dotsOf(V.RDS.left, V.RDS.w, V.RDS.h, SHEET_L, SH_Y, 0);
+const LIFT_X = 0; const LIFT_Y = -0.95;
+const LIFTED = dotsOf(V.RDS.right, V.RDS.w, V.RDS.h, LIFT_X, LIFT_Y, 0.4, (x, y) => (FOUND[y * V.RDS.w + x] < 0 ? 0.35 : 0));
+const FOUND_OK = (() => { let ok = 0; let n = 0; for (let i = 0; i < FOUND.length; i += 1) if (V.RDS.truth[i]) { n += 1; if (FOUND[i] === V.RDS.truth[i]) ok += 1; } return (100 * ok) / n; })();
+const craik = set('ck', (l) => {
+  const out = [floor('ck-floor')];
+  out.push({ id: 'ck-sheetL', kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [SHEET_L, SH_Y, -0.06], size: [V.RDS.w * DOT + 0.2, V.RDS.h * DOT + 0.2, 0.06], g: 120 });
+  out.push({ id: 'ck-sheetR', kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [SHEET_R, SH_Y, -0.06], size: [V.RDS.w * DOT + 0.2, V.RDS.h * DOT + 0.2, 0.06], g: 120, from: 1 });
+  out.push(pollen('ck-pL', LEFT_PTS));
+  out.push(pollen('ck-pR', RIGHT_PTS, { from: 1 }));
+  out.push({ ...txt('left sheet', [SHEET_L, SH_Y + 0.95, 0], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'ck-tl' });
+  out.push({ ...txt('right sheet', [SHEET_R, SH_Y + 0.95, 0], { h: 0.18, ink: 'gold', font: 'serif', from: 1 }), id: 'ck-tr' });
+  out.push(...lantern('ck-eL', [-3.3, FLOOR_Y, 1.0], { h: 0.3 }), ...lantern('ck-eR', [3.3, FLOOR_Y, 1.0], { h: 0.3 }));
+  out.push({ id: 'ck-plate', kind: 'slab', material: 'glass', channel: 2, pos: [LIFT_X + (16 - V.RDS.w / 2) * DOT, LIFT_Y + 0.35, 0.7], size: [12 * DOT, 8 * DOT, 0.03], g: 90, from: 4 });
+  out.push(pollen('ck-lift', LIFTED, { from: 4 }));
+  out.push(...slate([0, 2.45, -0.6], [`moved ${V.RDS.moved} · copied ${V.RDS.copied} · refilled ${V.RDS.refilled}`, `our matcher finds the square: ${f1(FOUND_OK)}% of its dots`], { h: 0.14, from: 1, froms: [1, 4], w: 4.4 }).map((p, i) => ({ ...p, id: `ck-sl${i}` })));
+  out.push({ ...txt(`each dot: about ${f1(0.5 * 7)} candidate partners (density 0.5 × range 7)`, [0, -1.55, 1.0], { h: 0.13, ink: 'gold', from: 5 }), id: 'ck-rho' });
+  return out;
+}, (l, end) => [
+  lab('none', 'one sheet alone: no edge, no square', [SHEET_L, SH_Y - 0.95, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
+  lab('rise', 'the square rises on its pane: V1 matches black-white and white-black edges', [LIFT_X, LIFT_Y + 0.95, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 26.4, 26.8) }),
+  lab('occ', 'an occluded bar: large bipoles bridge behind the occluder, small ones ring the dots', [0, -1.95, 0.8], { tone: 'light', size: 'xs', alpha: end(27.2) }),
+  lab('brk', 'the analogy breaks: take the glass away and the grains stay where they were; the surface exists only in the pairing', [0, FLOOR_Y - 0.25, 1.2], { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
+]);
+
+// =============================================== cast and proofs ============================================================
+export const ANCHORS = Object.freeze({
+  domain: 'Scales and panes',
+  anchors: Object.freeze([
+    Object.freeze({ noun: 'scale', shares: 'weighs two loads and tips toward the heavier' }),
+    Object.freeze({ noun: 'pane', shares: 'a thin sheet that stands at one depth' }),
+  ]),
+});
+
+export const CAST = Object.freeze([
+  part('equal strengths coexist', 'scale', 'brass', 'panum-masking', 'two binocular matches of equal strength on one line of sight do not inhibit each other; 2 against 1 wins', 'a brass weighing pan that balances for two equal beads and tips for two against one',
+    'c15d2.panum-masking', 'Real strengths come from summation, bias and feedback together; the pan shows summation only.'),
+  part('the Venetian blind percept', 'pane', 'glass', 'venetian-blind', 'the matches that survive fixation-plane bias, at depths 0, +1, −1 repeating', 'glass slats stepped in ramps of three',
+    'c15d2.venetian-blind', 'The slats show the percept, not the images, and the matches are our geometry of the display.'),
+  part('lines of sight in the blind', 'thread', 'thread', 'venetian-blind', 'a pairing is removed exactly when it shares a line of sight with a fixation match', 'threads strung between the two blinds\' slats, rust ones cut where a gold one shares an end',
+    'c15d2.thread', 'Threads are drawn between images; in the brain the pairings are cells in V2, not strings.'),
+  part('a random-dot stereogram', 'pollen', 'pollen', '3d-craik', 'a region shifted between two otherwise identical random textures, visible only by binocular matching', 'pollen on two sheets with a hidden square slid on the second, lifted on a pane when both eyes look',
+    'c15d2.3d-craik', 'Removing the glass leaves the grains where they were: the surface exists only in the pairing of two images.'),
+]);
+
+export const PROOFS = Object.freeze({
+  'c15d2.panum-masking': P('The pan: one left bar at 0 to 3 and two right bars k = 0.5 to 2.5 either side give two matches on one left line of sight; with equal strengths both survive, with one 0.5 heavier the lighter is removed; and a high-contrast left edge with a right edge five times weaker never fuses, while their copies coincide on the near plane alone and win (2 against 1).',
+    () => every(grid([0, 1, 2, 3], [0.5, 1, 1.5, 2, 2.5]), ([x, k]) => {
+      const ms = matchLattice([x], [x - k, x + k]);
+      if (ms.length !== 2 || ms[0].xL !== ms[1].xL) return 'two matches on one thread';
+      if (!survivors(ms, [1, 1]).every(Boolean)) return 'equals should stay';
+      const s = survivors(ms, [1.5, 1]); if (!(s[0] && !s[1])) return 'the lighter should go';
+      const m = masking(x, { L: 1 + k, R: 0.2 * (1 + k) }); if (m.fused) return 'fused against the contrast constraint';
+      const win2 = m.boundaries.filter((b) => b.kept);
+      return win2.length === 1 && win2[0].d === 1 && win2[0].strength === 2 ? true : `kept ${JSON.stringify(win2)}`;
+    })),
+  'c15d2.venetian-blind': P('Stepped slats: blinds of periods 3 and 2 with 2 to 8 left bars, placed at 0, 6 or 12, coincide exactly at multiples of 6 (2·3 = 3·2), and every right bar\'s nearest left bar repeats the ramp 0, +1, −1.',
+    () => every(grid([2, 3, 4, 5, 6, 7, 8], [0, 6, 12]), ([nL, s]) => {
+      const left = Array.from({ length: nL }, (_, i) => s + 3 * i); const right = Array.from({ length: Math.floor((3 * (nL - 1)) / 2) + 1 }, (_, i) => s + 2 * i);
+      const r = venetianBlind({ left, right });
+      if (Math.abs(r.periodRatio - 1.5) > 1e-12) return 'period ratio';
+      const fix = r.kept.filter((m) => m.d === 0).map((m) => m.xL - s);
+      if (!fix.every((x) => x % 6 === 0) || fix.length !== Math.floor((3 * (nL - 1)) / 6) + 1) return `fixation at ${fix}`;
+      return r.nearest.every((m, i) => m.d === [0, 1, -1][i % 3]) ? true : `ramp ${r.nearest.map((m) => m.d)}`;
+    })),
+  'c15d2.thread': P('Threads cut at a gold end: over the same blinds, a pairing is removed exactly when it shares a left or right bar with a fixation pairing, and the removed and kept pairings together are all pairings within |d| ≤ 2.',
+    () => every(grid([2, 3, 4, 5, 6, 7, 8], [0, 6, 12]), ([nL, s]) => {
+      const left = Array.from({ length: nL }, (_, i) => s + 3 * i); const right = Array.from({ length: Math.floor((3 * (nL - 1)) / 2) + 1 }, (_, i) => s + 2 * i);
+      const r = venetianBlind({ left, right }); const all = matchLattice(left, right, { dmax: 2 }); const fix = all.filter((m) => m.d === 0);
+      const shares = (m) => m.d !== 0 && fix.some((f) => f.xL === m.xL || f.xR === m.xR);
+      if (r.removed.length + r.kept.length !== all.length) return 'not a partition';
+      return r.removed.every(shares) && r.kept.every((m) => !shares(m)) ? true : 'cut rule';
+    })),
+  'c15d2.3d-craik': P('Pollen in depth: for ten seeds and squares slid 1 or 2 dots, Julesz\'s recipe moves, copies and refills every dot exactly once (the refilled strip is the slide times the square\'s height), and line-of-sight matching recovers the slide on at least 70% of the square\'s dots and the background on at least 90%.',
+    () => every(grid([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 2]), ([seed, shift]) => {
+      const r = rds({ seed, shift }); if (r.moved + r.refilled + r.copied !== r.w * r.h || r.refilled !== shift * 8 || r.moved !== 12 * 8) return 'recipe counts';
+      let ri = 0; let rt = 0; let bi = 0; let bt = 0;
+      for (let y = 0; y < r.h; y += 1) {
+        const m = matchRow(r.left.slice(y * r.w, (y + 1) * r.w), r.right.slice(y * r.w, (y + 1) * r.w), { dmax: 3, win: 3 });
+        for (let x = 3; x < r.w - 3; x += 1) { const t = r.truth[y * r.w + x]; if (t) { rt += 1; if (m[x] === t) ri += 1; } else { bt += 1; if (m[x] === t) bi += 1; } }
+      }
+      return ri / rt >= 0.7 && bi / bt >= 0.9 ? true : `square ${ri}/${rt}, background ${bi}/${bt}`;
+    })),
+});
+
+export function makeEpisode({ glyph, n } = {}) {
+  return makeDive({ play: PLAY, sets: { 'panum-masking': panum, 'venetian-blind': blind, '3d-craik': craik }, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+}
