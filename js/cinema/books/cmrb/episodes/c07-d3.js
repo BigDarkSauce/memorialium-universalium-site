@@ -93,7 +93,7 @@ export const CAST = Object.freeze([
   part('bipoles at a T-junction', 'lantern', 'glass', '2d-3d',
     'a horizontal bipole fed on both poles at the T\'s top against a vertical one fed on one, then the stem broken', 'lanterns lit on a beam only where two supports reach it',
     'c07d3.t-junction', 'Lanterns emit light; cells only signal, and the gap in the stem is invisible until colour flows through it.'),
-  part('opponent filling-in (tissue contrast)', 'seesaw', 'root', '2d-3d',
+  part('opponent filling-in (tissue contrast)', 'seesaw', 'wood', '2d-3d',
     'tonic red and green cells at each place: red inhibited across the border releases its green partner', 'a seesaw with a red and a green lantern, the green swinging up next to bright red',
     'c07d3.tissue', 'Real opponent cells are graded, not seesaws; and the green is a feature contour, not paint on the disk.'),
   part('closed and open boundaries across depths', 'pane', 'glass', 'closed-open',
@@ -147,7 +147,7 @@ const LANTERNS = [-0.9, -0.3, 0.3, 0.9]; // a row under the disk: positions acro
 const seesaw = (id, x, y, tilt, from, to) => {
   const a = [x - 0.32 * Math.cos(tilt), y + 0.32 * Math.sin(tilt), 0.3]; const b = [x + 0.32 * Math.cos(tilt), y - 0.32 * Math.sin(tilt), 0.3];
   return [
-    { id: `${id}-pl`, kind: 'bar', material: 'root', channel: 2, a, b, thick: 0.03, g: 16, from, to },
+    { id: `${id}-pl`, kind: 'bar', material: 'wood', channel: 2, a, b, thick: 0.03, g: 16, from, to },
     { id: `${id}-r`, kind: 'spheres', material: 'glass', channel: 3, tint: '#e0453c', radius: 0.1, points: [[a[0], a[1] + 0.12, a[2]]], g: 12, from, to },
     { id: `${id}-g`, kind: 'spheres', material: 'glass', channel: 3, tint: '#5fd06a', radius: 0.1, points: [[b[0], b[1] + 0.12, b[2]]], g: 12, from, to },
   ];

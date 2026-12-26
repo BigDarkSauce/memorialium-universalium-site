@@ -29,7 +29,7 @@ const CORNER = Object.freeze({ w: [0.3, 0.18], h: 1.18 }); const CENTRE = Object
 const plank = (i, k, y0 = -0.95, scatter = 0, id) => {
   const side = i < 6 ? 1 : -1; const j = i % 6; const x = -1.9 + j * 0.76; const jit = ((k * 7 + i * 13) % 5) * 0.012;
   const dz = side * (0.62 + jit) + scatter * side * (0.4 + (i % 3) * 0.3); const dy = scatter * (0.2 + (i % 4) * 0.12);
-  return { kind: 'bar', material: 'root', channel: 1, tint: ['#7a5232', '#8a6040', '#6a4628', '#94683e'][(k + i) % 4], a: [x - 0.34, y0 + dy, dz], b: [x + 0.34, y0 + dy + 0.02, dz], thick: 0.11, id, g: 30 };
+  return { kind: 'bar', material: 'wood', channel: 1, tint: ['#7a5232', '#8a6040', '#6a4628', '#94683e'][(k + i) % 4], a: [x - 0.34, y0 + dy, dz], b: [x + 0.34, y0 + dy + 0.02, dz], thick: 0.11, id, g: 30 };
 };
 
 // ---- the camera --------------------------------------------------------------------------------------------------------

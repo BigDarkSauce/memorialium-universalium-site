@@ -164,7 +164,7 @@ const form = {
 const STICK_Y = (k) => 2.2 - k * 0.68; const NOTCH = 0.3;
 const stick = (id, n, x0, y, ch = 1) => {
   const len = 0.6 + Math.max(0, n - 1) * NOTCH + 0.4;
-  return [{ id: `${id}w`, kind: 'bar', material: 'root', ch, a: [x0, y, 0], b: [x0 + len, y, 0], thick: 0.1, g: 140 },
+  return [{ id: `${id}w`, kind: 'bar', material: 'wood', ch, a: [x0, y, 0], b: [x0 + len, y, 0], thick: 0.1, g: 140 },
     ...(n ? [{ id: `${id}n`, kind: 'tubes', material: 'iron', ch, paths: upto(n - 1).map((k) => [[x0 + 0.3 + k * NOTCH, y - 0.17, 0.06], [x0 + 0.3 + k * NOTCH, y + 0.17, 0.06]]), thick: 0.022, g: 40 * n }] : [])];
 };
 const tally = {
@@ -180,7 +180,7 @@ const tally = {
       };
       return [...row(1.6, 'L', true), ...row(-0.3, 'R', false)];
     }
-    const out = [{ id: 'long', kind: 'bar', material: 'root', ch: 1, a: [-4.6, 1.3, 0], b: [60, 1.3, 0], thick: 0.1, g: 500 },
+    const out = [{ id: 'long', kind: 'bar', material: 'wood', ch: 1, a: [-4.6, 1.3, 0], b: [60, 1.3, 0], thick: 0.1, g: 500 },
       { id: 'longn', kind: 'tubes', material: 'iron', ch: 1, paths: upto(40).map((k) => [[-4.3 + k * 0.25, 1.15, 0.06], [-4.3 + k * 0.25, 1.45, 0.06]]), thick: 0.018, g: 600 }];
     upto(4).forEach((k) => out.push({ id: `v${k}`, kind: 'text', text: austere(k), pos: [-3.6 + k * 1.6, -0.3, 0.05], height: 0.42, material: 'chalk', ch: 3 }));
     return out;
@@ -199,7 +199,7 @@ const tally = {
 
 const aStick = (id, k, x, y) => [
   ...typeRow('a', x - 0.5, y, `${id}a`),
-  { id: `${id}w`, kind: 'bar', material: 'root', ch: 1, a: [x - 0.25, y, 0], b: [x + 0.4 + k * 0.3, y, 0], thick: 0.09, g: 100 },
+  { id: `${id}w`, kind: 'bar', material: 'wood', ch: 1, a: [x - 0.25, y, 0], b: [x + 0.4 + k * 0.3, y, 0], thick: 0.09, g: 100 },
   ...(k ? [{ id: `${id}n`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(k - 1).map((j) => [[x + 0.2 + j * 0.3, y - 0.17, 0.06], [x + 0.2 + j * 0.3, y + 0.17, 0.06]]), thick: 0.022, g: 40 * k }] : []),
 ];
 const austereScene = {
@@ -212,7 +212,7 @@ const austereScene = {
     }
     return [{ id: 'tab', kind: 'slab', material: 'stone', ch: 2, pos: [0, 0.9, -0.35], size: [4.6, 3.6, 0.14], g: 500 },
       ...aStick('cv', 3, -0.5, 2.1),
-      { id: 'cnw', kind: 'bar', material: 'root', ch: 1, a: [-1.15, 0.6, 0], b: [0.65, 0.6, 0], thick: 0.09, g: 100 },
+      { id: 'cnw', kind: 'bar', material: 'wood', ch: 1, a: [-1.15, 0.6, 0], b: [0.65, 0.6, 0], thick: 0.09, g: 100 },
       { id: 'cnn', kind: 'tubes', material: 'iron', ch: 1, paths: upto(2).map((j) => [[-0.8 + j * 0.3, 0.43, 0.06], [-0.8 + j * 0.3, 0.77, 0.06]]), thick: 0.022, g: 120 },
       ...typeRow('0', 1.0, 0.6, 'cz')];
   },
@@ -264,9 +264,9 @@ export const CAST = Object.freeze([
   ...castOf('numerals'),
   C('a string of TNT, apart from its meaning', 'movable type', 'gold', 'form', 'a TNT string is a shape set by rules; its meaning is a separate reading that may or may not fit', 'type set block by block, the same blocks whatever the words are taken to mean', 'tnt.sort',
     'printed words mean something to every reader; a TNT string means nothing until an interpretation is earned'),
-  C('numerals and bracketed sums', 'tally stick', 'root', 'tally', 'a numeral has one S per unit; 1+2+3 must be written as one of two bracketed strings', 'one notch per thing counted; sticks bound in pairs, one pair inside another', 'tnt.tally',
+  C('numerals and bracketed sums', 'tally stick', 'wood', 'tally', 'a numeral has one S per unit; 1+2+3 must be written as one of two bracketed strings', 'one notch per thing counted; sticks bound in pairs, one pair inside another', 'tnt.tally',
     'sticks can be counted at a glance; TNT never shortens a numeral, and SSS0 is still not three'),
-  C('an austere variable', 'tally stick', 'root', 'austere', 'every variable is a followed by ticks, as every numeral is S\'s followed by 0', 'a stick with an a cut at its head and one notch per tick', 'tnt.austere',
+  C('an austere variable', 'tally stick', 'wood', 'austere', 'every variable is a followed by ticks, as every numeral is S\'s followed by 0', 'a stick with an a cut at its head and one notch per tick', 'tnt.austere',
     'notches on a stick count something; the ticks count nothing, they only keep variables apart'),
   C('a theorem', 'chain', 'iron', 'ledger', 'a string is a theorem when a derivation reaches it line by line from the axioms', 'a chain hangs from its anchor link by link; with no chain, nothing holds the string up', 'tnt.chain',
     'a chain shows its links; whether no derivation exists at all is not something a look can settle'),

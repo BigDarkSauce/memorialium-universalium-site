@@ -96,7 +96,7 @@ const grayChip = set('gc', (l) => {
   const sup = [show ? r.gray : 1, show ? (r.great ?? 0) : 0.9];
   const out = [floor('gc-floor')];
   // the shared logs: three stored items g, r, ay (root logs), glowing with m
-  [-0.35, 0, 0.35].forEach((dz, i) => out.push({ id: `gc-log${i}`, kind: 'bar', material: 'root', channel: 1, tint: '#6b4a2f', a: [-4.3, FLOOR_Y + 0.12 + 0.12 * i, dz], b: [0.3, FLOOR_Y + 0.12 + 0.12 * (2 - i), dz], thick: 0.09, g: 60 }));
+  [-0.35, 0, 0.35].forEach((dz, i) => out.push({ id: `gc-log${i}`, kind: 'bar', material: 'wood', channel: 1, tint: '#6b4a2f', a: [-4.3, FLOOR_Y + 0.12 + 0.12 * i, dz], b: [0.3, FLOOR_Y + 0.12 + 0.12 * (2 - i), dz], thick: 0.09, g: 60 }));
   out.push({ id: 'gc-emb', ...cloud('ember', [-2.0, FLOOR_Y + 0.35, 0], [2.0, 0.12, 0.4], { g: Math.round(60 + 160 * (show ? r.m : 1)), seed: 3 }) });
   FIRE.forEach((fr, i) => {
     out.push({ id: `gc-f${i}`, ...flame([fr.x, FLOOR_Y + 0.6 + 0.6 * sup[i], 0], { g: Math.round(80 + 380 * sup[i]), h: 0.3 + 1.0 * sup[i], w: 0.15 + 0.3 * sup[i] }) });

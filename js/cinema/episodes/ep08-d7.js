@@ -214,8 +214,8 @@ const dam = {
     const lines = v === 'short' ? SHORTCUT : v === 'route' ? ROUTE : DISASTER;
     const bad = refusedLines(v === 'capture' ? checkDerivation(DISASTER, { known: ['∀a:a=a'] }) : checkDerivation(lines));
     const out = [{ id: 'water', kind: 'water', material: 'water', ch: 1, pos: [2.6, -1.4, -2.2], radius: 4.2, ripples: v === 'capture' ? 3 : 1, g: 700 }];
-    upto(4).forEach((j) => out.push({ id: `post${j}`, kind: 'bar', material: 'root', ch: 1, a: [-3.4 + j * 0.9, 1.95, -0.3], b: [-3.4 + j * 0.9, 2.7, -0.3], thick: 0.06, g: 70 }));
-    out.push({ id: 'rail', kind: 'bar', material: 'root', ch: 1, a: [-3.6, 2.5, -0.25], b: [0.4, 2.5, -0.25], thick: 0.04, g: 160 });
+    upto(4).forEach((j) => out.push({ id: `post${j}`, kind: 'bar', material: 'wood', ch: 1, a: [-3.4 + j * 0.9, 1.95, -0.3], b: [-3.4 + j * 0.9, 2.7, -0.3], thick: 0.06, g: 70 }));
+    out.push({ id: 'rail', kind: 'bar', material: 'wood', ch: 1, a: [-3.6, 2.5, -0.25], b: [0.4, 2.5, -0.25], thick: 0.04, g: 160 });
     lines.forEach((l, j) => {
       const refused = bad.includes(j + 1); const p = BLOCK(j);
       out.push({ id: `b${v}${j}`, kind: 'slab', material: 'stone', ch: 2, pos: [p[0], p[1], -0.1], size: [3.2, 0.5, 0.3], g: 130 });
@@ -249,7 +249,7 @@ export const CAST = Object.freeze([
     'a net catches what is there; a rule only rewrites a string already written'),
   C('an equation, line by line', 'odometer', 'brass', 'wheels', 'every line of the two derivations is a closed equation whose sides have equal value, and add S adds one to both', 'two wheels kept level, each click of add S turning both one tooth', 'tnt.eqrules',
     'the wheels show truth at a glance; TNT may not look at them, only at the rules'),
-  C('a rule with its restriction', 'fence', 'root', 'dam', 'specification may not put in a term whose letter is quantified inside', 'a fence on the dam: the legal route passes, the captured line is stopped', 'tnt.fences',
+  C('a rule with its restriction', 'fence', 'wood', 'dam', 'specification may not put in a term whose letter is quantified inside', 'a fence on the dam: the legal route passes, the captured line is stopped', 'tnt.fences',
     'a fence can be climbed; the checker simply refuses the line, and nothing floods'),
 ]);
 export const PROOFS = Object.freeze({

@@ -86,7 +86,7 @@ export function pond(p, c, R, rings, { from, to, alpha } = {}) {
 /** A row of wooden (root) blocks in a dam crest: block i at x_i with swelling s_i (0..1) and wear w_i (0..1). */
 export function block(p, x, y, s, w, { z = 0.35, from, to, alpha } = {}) {
   const hgt = 0.25 + 0.45 * clamp01(s) * (1 - 0.7 * clamp01(w));
-  return { id: p, kind: 'bar', material: 'root', channel: 1, a: [x, y, z], b: [x, y + hgt, z], thick: 0.16, g: 40, ...sh(from, to, alpha) };
+  return { id: p, kind: 'bar', material: 'wood', channel: 1, a: [x, y, z], b: [x, y + hgt, z], thick: 0.16, g: 40, ...sh(from, to, alpha) };
 }
 
 /** A brass watchdog sitting at c facing +x (head raised by bark 0..1), its iron collar ring. */

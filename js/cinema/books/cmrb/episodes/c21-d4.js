@@ -90,7 +90,7 @@ export const CREDIT = Object.freeze({
 export const ANCHORS = G('Wind, oil, looms and presses', A('oil', 'what keeps shutters and drums moving at their rate'), A('loom', 'a frame that weaves cloth by its own fixed rule'), A('printing press', 'inks the type, then presses the sheet'), A('metronome', 'a beat that keeps time for the stroke'));
 
 export const CAST = Object.freeze([
-  part('hippocampal inactivation', 'surveyor\'s stake', 'root', 'remapping-realignment', 'grid fields losing their regularity when top-down feedback stops: noisy path integration plus tonic inhibition', 'stakes jostled by wind and pressed down once the evening plan stops coming',
+  part('hippocampal inactivation', 'surveyor\'s stake', 'wood', 'remapping-realignment', 'grid fields losing their regularity when top-down feedback stops: noisy path integration plus tonic inhibition', 'stakes jostled by wind and pressed down once the evening plan stops coming',
     'c21d4.remapping-realignment', 'Noise and uniform inhibition stand in for the missing feedback; they are not the whole circuit.'),
   part('acetylcholine', 'oil', 'honey', 'medial-septum', 'acetylcholine keeping response rates high; its loss read as a larger leak', 'oil from the septum that keeps the shutters quick',
     'c21d4.medial-septum', 'Oil is a crude stand-in for acetylcholine acting on many channels.'),
@@ -173,7 +173,7 @@ const LOOMS = [{ x: -3.4, name: 'SOM: any angles, learned' }, { x: 0, name: 'int
 const looms = set('kg', (l) => {
   const out = [ground('kg-floor', { tint: '#3a3430' })];
   LOOMS.forEach((lm, i) => {
-    out.push({ id: `kg-f${i}`, kind: 'tubes', material: 'root', channel: 1, paths: [[[lm.x - 1.1, FLOOR_Y, -0.6], [lm.x - 1.1, 0.9, -0.6]], [[lm.x + 1.1, FLOOR_Y, -0.6], [lm.x + 1.1, 0.9, -0.6]], [[lm.x - 1.1, 0.9, -0.6], [lm.x + 1.1, 0.9, -0.6]]], thick: 0.06, g: 80, straight: true });
+    out.push({ id: `kg-f${i}`, kind: 'tubes', material: 'wood', channel: 1, paths: [[[lm.x - 1.1, FLOOR_Y, -0.6], [lm.x - 1.1, 0.9, -0.6]], [[lm.x + 1.1, FLOOR_Y, -0.6], [lm.x + 1.1, 0.9, -0.6]], [[lm.x - 1.1, 0.9, -0.6], [lm.x + 1.1, 0.9, -0.6]]], thick: 0.06, g: 80, straight: true });
     const warp = Array.from({ length: 9 }, (_, k) => [[lm.x - 0.9 + k * 0.225, -1.6, -0.6], [lm.x - 0.9 + k * 0.225, 0.8, -0.6]]);
     out.push({ id: `kg-w${i}`, kind: 'tubes', material: 'thread', channel: 2, paths: warp, thick: 0.012, g: 90, straight: true, from: 1 });
     const cloth = i === 1 && l >= 8.8 ? V.PEAK_45 : V.PEAK_HEX;

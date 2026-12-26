@@ -213,7 +213,7 @@ const fenceSet = set('sp', () => [
   { id: 'sp-ropes', kind: 'tubes', material: 'thread', channel: 2, paths: POSTS.slice(0, -1).filter((_, i) => i !== FENCE).map((x, i) => ropeTaut(x, POSTS[POSTS.indexOf(x) + 1])), thick: 0.03, g: 160 },
   { id: 'sp-ropeA', kind: 'tubes', material: 'thread', channel: 2, paths: [ropeTaut(POSTS[FENCE], POSTS[FENCE + 1])], thick: 0.03, g: 50, to: 1 },
   { id: 'sp-ropeB', kind: 'tubes', material: 'thread', channel: 2, paths: [ropeSlack(POSTS[FENCE], POSTS[FENCE + 1])], thick: 0.03, g: 50, from: 1 },
-  { id: 'sp-fence', kind: 'bar', material: 'stone', channel: 1, tint: '#6d5a48', a: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, PY - 0.3, 0.1], b: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, PY + 1.0, 0.1], thick: 0.07, g: 30, from: 1 },
+  { id: 'sp-fence', kind: 'bar', material: 'wood', channel: 1, a: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, PY - 0.3, 0.1], b: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, PY + 1.0, 0.1], thick: 0.07, g: 30, from: 1 },
   // two walls with the same four corner inducers: the completed outline (thread) closes only on the smooth one
   ...Object.entries(WALLS).map(([k, c]) => ({ id: `sp-wall-${k}`, kind: 'slab', material: 'stone', channel: 1, tint: k === 'brick' ? '#9a4c36' : '#a8a196', pos: c, size: [2.6, 1.7, 0.08], g: 120, from: 2 })),
   { id: 'sp-mortar', kind: 'grid', material: 'iron', channel: 1, tint: '#d8d0c0', pos: [WALLS.brick[0], WALLS.brick[1], 0.1], xs: [-1.3, -0.65, 0, 0.65, 1.3], ys: [-0.85, -0.5, -0.15, 0.2, 0.55, 0.85], z: 0, thick: 0.015, g: 80, from: 2 },

@@ -58,6 +58,8 @@ export const FREE = Object.freeze([
   G('Living crowds', 'ant colony, beehive, flock of starlings, school of fish, termite mound, coral reef, slime mould, ant trail'),
   // Added for Conscious Mind, Resonant Brain (docs/rebuild/cmrb-study/01-PALACE-PLAN.md section 1), each a thing you can touch.
   G('Waterworks, play and craft', 'water, cistern, tank, trough, dam, dike, aqueduct, canal, seesaw, carousel, yoke, bow, lid, table, cake, spice rack, meadow, orchard, footprints, stepping stones, rope bridge, theatre seats, mosaic, rubber sheet, railway, bonfire, campfire, measuring chain, surveyor\'s stake, trellis'),
+  // Added for the GEB foundations programme (docs/rebuild/gebf-study/01-PALACE-PLAN.md section 6), each a thing you can touch.
+  G('Workshop, office and play', 'type case, composing stick, printing forme, switchboard, switch, lamp, dial, socket, diving bell, key ring, ledger, logbook, wax tablet, comb, peg, name tag, rack, drawer, desk, turntable, film reel, light table, easel, camera, corridor, terrace, tower, stilts, courthouse, running track, tile, necklace, zipper, marble run, garden bed, jukebox, plate'),
 ]);
 
 const ALL = new Map();

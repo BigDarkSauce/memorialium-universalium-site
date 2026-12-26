@@ -13,16 +13,16 @@
  * A material also has a nature (docs/rebuild/cinema/02-MATTER.md): 'grains' stuff is granular by nature and stays grains on screen
  * (sand, ash, fire, starlight); 'body' stuff is a solid or a surface, so once its grains have gathered into a clear shape they solidify into
  * a real object with that material's surface (js/cinema/surfaces.js), act, and dissolve back into grains. And a grain shape, so even loose
- * grains differ: a sand grain, a flake of ash, a shard of glass, a drop of water, a spark, a mote of smoke, a chip of metal.
+ * grains differ: a sand grain, a flake of ash, a shard of glass, a drop of water, a spark, a mote of smoke, a chip of metal, a splinter of wood, a clod of earth.
  *
  *   MATERIALS · materialOf(name) · motionOf(name) -> [flow, fall, heat, rigid] · stamp(form, at, count, name)
  *   SHAPES (grain sprite ids) · blankForm(n) -> { pos, col, mat, glint, shape, body }   (every grain starts as sand, in no body)
  *   markBody(form, at, count, channel)   grains that become a solid body in channel 1..3 (they fade as the body appears)
  */
 
-export const SHAPES = Object.freeze({ grain: 0, flake: 1, shard: 2, drop: 3, spark: 4, mote: 5, chip: 6 });
+export const SHAPES = Object.freeze({ grain: 0, flake: 1, shard: 2, drop: 3, spark: 4, mote: 5, chip: 6, splinter: 7, clod: 8 });
 const NATURE = { granular: 'grains', fire: 'grains', light: 'grains', shadow: 'grains', vapour: 'grains' };
-const SHAPE_OF = { sand: 'grain', ash: 'flake', salt: 'shard', pollen: 'mote', snow: 'flake', chalk: 'flake', glass: 'shard', ice: 'shard', water: 'drop', ink: 'drop', mercury: 'drop', honey: 'drop', fire: 'spark', ember: 'spark', light: 'spark', starlight: 'spark', smoke: 'mote', shadow: 'mote' };
+const SHAPE_OF = { sand: 'grain', ash: 'flake', salt: 'shard', pollen: 'mote', snow: 'flake', chalk: 'flake', glass: 'shard', ice: 'shard', water: 'drop', ink: 'drop', mercury: 'drop', honey: 'drop', fire: 'spark', ember: 'spark', light: 'spark', starlight: 'spark', smoke: 'mote', shadow: 'mote', wood: 'splinter', earth: 'clod' };
 const M = (domain, color, [flow, fall, heat, rigid], glint, verbs) => ({ domain, color, motion: Object.freeze([flow, fall, heat, rigid]), glint, verbs: Object.freeze(verbs) });
 
 export const MATERIALS = ({
@@ -53,6 +53,10 @@ export const MATERIALS = ({
   root: M('organic', '#9a7650', [0.04, 0, 0, 0.6], 0, ['branches', 'feeds', 'grows from one seed']),
   leaf: M('organic', '#86b86f', [0.15, 0, 0, 0.2], 0, ['unfolds', 'turns to the light', 'falls']),
   wax: M('organic', '#f0deb5', [0, 0, 0, 0.7], 0.1, ['takes an imprint', 'seals', 'melts']),
+  // Sawn timber (planks, beams, seesaws, yokes, sluice gates, fences, stakes, scaffolds, bows): not bark, which is root.
+  wood: M('timber', '#b8875a', [0, 0, 0, 0.9], 0.02, ['is sawn into planks', 'bears a load', 'floats']),
+  // Soil and mud: heaped, trodden, a bed for water.
+  earth: M('soil', '#7b5b3e', [0, 0.08, 0, 0.55], 0, ['is dug', 'holds water', 'is heaped and trodden']),
 });
 Object.freeze(MATERIALS);
 

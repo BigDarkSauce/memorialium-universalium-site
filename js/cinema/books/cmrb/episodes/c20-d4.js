@@ -83,7 +83,7 @@ export const CREDIT = Object.freeze({
 export const ANCHORS = G('Mill and valley', A('millstone', 'grinds as much grain as the wheel is fed'), A('lever', 'lifts or drops a bar across the gate'), A('mirror', 'flashes the sun where the teacher looks'), A('telescope', 'swings to the spot the flash has taught'));
 
 export const CAST = Object.freeze([
-  part('miscalibrated gains', 'sluice gate', 'root', 'autism-fragile', 'timing, vigilance, arousal and gating gains, each able to start a vicious circle', 'a mill whose sluices open too early, too fine, too low or jam open',
+  part('miscalibrated gains', 'sluice gate', 'wood', 'autism-fragile', 'timing, vigilance, arousal and gating gains, each able to start a vicious circle', 'a mill whose sluices open too early, too fine, too low or jam open',
     'c20d4.autism-fragile', 'This is a model of mechanisms, not a portrait of persons; routes differ between individuals.'),
   part('the circadian GO source', 'tide', 'water', 'tonic-go', 'a slow pacemaker that keeps GO signals on through the day', 'a tide that fills and empties a basin, turning whatever wheel is left',
     'c20d4.tonic-go', 'The SCN keeps its own time and light only sets it; the tide is an image.'),
@@ -105,7 +105,7 @@ const autism = set('au', (l) => {
   ];
   SLU.forEach((s, j) => {
     const x = -4.0 + j * 0.95; const bad = l > 8.8 && j <= k;
-    out.push({ id: `au-s${j}`, kind: 'bar', material: 'root', channel: 1, a: [x, FLOOR_Y + 1.7, 0.2], b: [x, FLOOR_Y + 1.7 + (bad ? 0.15 + 0.12 * j : 0.45), 0.2], thick: 0.14, g: 30 });
+    out.push({ id: `au-s${j}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_Y + 1.7, 0.2], b: [x, FLOOR_Y + 1.7 + (bad ? 0.15 + 0.12 * j : 0.45), 0.2], thick: 0.14, g: 30 });
   });
   out.push({ id: 'au-gr', ...cloud('sand', [-1.0, FLOOR_Y + 0.1, 0.6], [0.35 - 0.05 * Math.min(4, k), 0.08, 0.25], { g: 120, seed: 4 }) });
   if (loop > 0.05) out.push({ id: 'au-lp', kind: 'band', material: 'gold', channel: 3, path: Array.from({ length: 33 }, (_, j) => [-2.6 + 1.25 * Math.cos((2 * Math.PI * j) / 32), FLOOR_Y + 0.8 + 0.7 * Math.sin((2 * Math.PI * j) / 32), -0.25]), width: 0.04, closed: true, g: 60, alpha: loop });
@@ -172,7 +172,7 @@ const imitation = set('im', (l) => {
     { id: 'im-mr', kind: 'lens', material: 'glass', channel: 2, pos: [TH[0] + 0.3, FLOOR_Y + 1.4, TH[2]], radius: 0.25, thick: 0.05, rot: [0, -0.6 + 0.4 * Math.sin(cyc * 2 * Math.PI), 0], g: 40 },
     { id: 'im-ts', kind: 'bar', material: 'brass', channel: 1, a: [LH[0] - 0.1, FLOOR_Y + 1.3, LH[2]], b: [LH[0] - 0.1 - 0.85 * aim - 0.2, FLOOR_Y + 1.3 + 0.25 - 0.35 * aim, LH[2] + 0.3 * aim], thick: 0.06, g: 30 },
     { id: 'im-an', ...cloud('sand', ANT, [0.25, 0.08, 0.25], { g: 80, seed: 2 }) },
-    { id: 'im-st', kind: 'bar', material: 'root', channel: 1, a: [ANT[0] - 0.6, FLOOR_Y + 0.05, ANT[2] - 0.2], b: [ANT[0] + 0.1, FLOOR_Y + 0.25, ANT[2]], thick: 0.03, g: 16 },
+    { id: 'im-st', kind: 'bar', material: 'wood', channel: 1, a: [ANT[0] - 0.6, FLOOR_Y + 0.05, ANT[2] - 0.2], b: [ANT[0] + 0.1, FLOOR_Y + 0.25, ANT[2]], thick: 0.03, g: 16 },
   ];
   if (glint > 0.05) out.push({ id: 'im-gl', ...trail('light', [[TH[0] + 0.3, FLOOR_Y + 1.4, TH[2]], [ANT[0], ANT[1] + 0.1, ANT[2]]], { g: Math.round(40 + 60 * glint), jitter: 0.02 }) });
   out.push(word('im-z', `trial ${trial}: association ${f3(z)}${ahead ? ', looks ahead' : ''}`, [LH[0], FLOOR_Y + 1.75, LH[2] + 0.2], { h: 0.14, ink: ahead ? 'gold' : 'chalk', from: 4 }));

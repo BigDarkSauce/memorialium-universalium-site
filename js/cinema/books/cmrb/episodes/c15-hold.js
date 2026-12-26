@@ -5,7 +5,7 @@
  * disparity I·ΔZ/(Z(Z+ΔZ)) beside its approximation, the beads that survive on each line of sight (planeSupport, survivors),
  * and whether two Gaussian heaps D = δ apart make one summit (fusion) or two (rivalry).
  */
-import { lab, txt, lantern, threads, pin, funnel, plotFn, FLOOR_Y } from './c15-kit.js';
+import { lab, txt, lantern, threads, pin, funnel, plotFn, heap, FLOOR_Y } from './c15-kit.js';
 import { planeSupport, survivors, sizeDisparity } from '../../../../core/cmrb/stereo.js';
 import { sumAt } from '../../../../core/cmrb/gauss.js';
 import { holdState, HOLD_SIGMA, f2 } from './c15-values.js';
@@ -15,13 +15,15 @@ const PIN_Z0 = -0.9; const CM = 0.12; // drawing: 1 cm of depth is 0.16 units (e
 const fuseWord = (r) => (r.fuses ? 'fuses' : 'rivals');
 
 /**
- * The two eyes' profiles for disparity D (arcmin) at width sigma, as a gold curve (bodies only: the scene's sand stays as it
- * lay) over the large-scale heap at world x c, scaled to fit 3.2 units, with a marker on every summit.
+ * The two eyes' profiles for disparity D (arcmin) at width sigma, as a gold curve over a heap of sand poured by the two
+ * funnels (the hold re-forms its grains: the heap takes the summed profile as the dials move), at world x c, scaled to fit
+ * 3.2 units, with a marker on every summit.
  */
 function holdPile(D, sigma, c, name) {
   const comps = [{ mu: -D / 2, sigma }, { mu: D / 2, sigma }]; const xr = Math.max(D / 2 + 3 * sigma, 2); const s = 1.6 / xr;
   const top = Math.max(sumAt(comps, 0), sumAt(comps, D / 2)); const r = sizeDisparity({ D, sigma });
   return [
+    heap('hd-heap', (x) => sumAt(comps, (x - c) / s) / top, c - 1.6, c + 1.6, TY, 1.2, 0.2, { g: 1400, depth: 0.5 }),
     plotFn('hd-cv', (x) => sumAt(comps, x) / top, { o: [c - 1.6, TY, 0.5], w: 3.2, h: 1.2, xr: [-xr, xr], yr: [0, 1], mat: 'brass', tint: '#ffd36b', thick: 0.04 }),
     ...r.peaks.map((x, k) => ({ id: `hd-mk${k}`, kind: 'slab', material: r.fuses ? 'stone' : 'glass', channel: 2, pos: [c + x * s, TY + 1.2 * (sumAt(comps, x) / top) + 0.14, 0.5], size: [0.14, 0.22, 0.14], g: 30 })),
     ...funnel('hd-fL', [c - (D / 2) * s, TY + 1.9, 0.5]), ...funnel('hd-fR', [c + (D / 2) * s, TY + 1.9, 0.5]),
@@ -31,6 +33,7 @@ function holdPile(D, sigma, c, name) {
 
 export const HOLD = Object.freeze({
   id: 'lanterns',
+  grains: true,
   title: 'Your turn: two lanterns, beads and two scales',
   goal: 'Move the pin until the large scale fuses it but the small scale rivals, with three or more pins per eye.',
   start: Object.freeze({ dZ: 0.25, n: 1, scale: 0 }),

@@ -156,16 +156,16 @@ export const CREDIT = Object.freeze({
 });
 
 export const CAST = Object.freeze([
-  part('the BCS and FCS as constructions', 'scaffold', 'root', 'facades',
+  part('the BCS and FCS as constructions', 'scaffold', 'wood', 'facades',
     'boundaries tied by long-range cooperation and kept apart by short-range competition, with no surface of their own', 'timber props behind painted fronts, cables tying distant fronts into one street and sandbags parting neighbours',
     'c07.facades', 'A film set is built to deceive; percepts usually fit the world well enough to act on, they are simply not copies.'),
   part('half-wave rectified simple cells', 'valve', 'brass', 'double-filter',
     'two simple cells of opposite polarity, each with threshold Γ, pooled by a complex cell: c = [s − Γ]⁺ + [−s − Γ]⁺ = [|s| − Γ]⁺', 'two brass one-way valves needing a minimum pressure, both emptying into one glass tank',
     'c07.double-filter', 'No light flows across an edge; the valves stand for adding the signals of cells tuned to opposite contrasts.'),
-  part('end gaps', 'timber', 'root', 'end-gaps',
+  part('end gaps', 'timber', 'wood', 'end-gaps',
     'oriented complex responses around a line end: a U round a thick bar, nothing across a thin line\'s end', 'long timbers laid where cells respond, their lengths the computed responses, leaving a narrow end open',
     'c07.end-gaps', 'No one chooses timbers: fields are fixed, the plug is made by competition, and the gap exists only for some widths.'),
-  part('end cuts', 'seesaw', 'root', 'end-cuts',
+  part('end cuts', 'seesaw', 'wood', 'end-cuts',
     'tonic vertical and horizontal hypercomplex cells at each place; spatial inhibition lowers the vertical one past the end and releases the horizontal one', 'a seesaw at each place, its vertical seat pressed up by sand beside the line, its horizontal seat dropping',
     'c07.end-cuts', 'Cells are graded, not two-position seesaws; and the iron bar marks a boundary that has no visible colour.'),
   part('Type 2 end gaps and neon spreading', 'dam', 'stone', 'neon-explained',

@@ -94,8 +94,8 @@ const desirability = set('ds', (l) => {
     { ...txt('food 1', [OX[0], FY + 1.85, -0.9], { h: 0.2, ink: 'gold', font: 'serif' }), id: 'ds-n1' },
     { ...txt('food 2', [OX[1], FY + 1.85, -0.9], { h: 0.2, ink: 'gold', font: 'serif' }), id: 'ds-n2' },
     { id: 'ds-path', kind: 'spheres', material: 'stone', channel: 2, tint: '#a39b8e', radius: 0.07, points: Array.from({ length: 14 }, (_, k) => { const u = k / 13; const side = k % 2 ? 1 : -1; return [side * 2.2 * u, FY + 0.13, 0.9 - 1.6 * u]; }), g: 40 },
-    { id: 'ds-post', kind: 'bar', material: 'root', channel: 1, a: [0, FY + 0.1, 0.9], b: [0, FY + 1.3, 0.9], thick: 0.05, g: 20 },
-    { id: 'ds-arm', kind: 'bar', material: 'root', channel: 1, a: [0, FY + 1.2, 0.9], b: [0.65 * (1 - 2 * p), FY + 1.28, 0.9 - 0.2], thick: 0.06, g: 20 },
+    { id: 'ds-post', kind: 'bar', material: 'wood', channel: 1, a: [0, FY + 0.1, 0.9], b: [0, FY + 1.3, 0.9], thick: 0.05, g: 20 },
+    { id: 'ds-arm', kind: 'bar', material: 'wood', channel: 1, a: [0, FY + 1.2, 0.9], b: [0.65 * (1 - 2 * p), FY + 1.28, 0.9 - 0.2], thick: 0.06, g: 20 },
     ...lantern('ds-lamp', [-0.9, FY + 0.1, 0.9], { glow: 1 - 0.75 * eat, h: 0.5 }),
   ];
   out.push({ ...txt('drive for food 1', [-0.9, FY + 1.05, 1.0], { h: 0.12, ink: 'chalk' }), id: 'ds-lt' });

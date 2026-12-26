@@ -145,11 +145,11 @@ export const PALETTES = Object.freeze({
       G('Fibres', A('net', 'a quantifier is a net thrown over every number at once'), A('chain', 'link after link')),
       G('Organic', A('tree rings', 'one more ring each year'), A('domino', 'knock the first, each knocks the next')),
     ], [
-      C('a numeral', 'tally stick', 'root'),
+      C('a numeral', 'tally stick', 'wood'),
       C('the successor', 'odometer', 'brass'),
       C('a quantifier', 'net', 'thread'),
       C('induction', 'domino', 'stone'),
-      C('omega-incompleteness', 'fence', 'root'),
+      C('omega-incompleteness', 'fence', 'wood'),
     ]),
 
   levels: P('levels', 'The same system can be told at many levels, from atoms to meanings, and each level has its own laws.',

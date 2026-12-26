@@ -41,6 +41,12 @@ registerBook({
   study: 'docs/rebuild/cmrb-study', notes: 'js/cinema/books/cmrb/notes', lessons: 'examples/corpus/cmrb/compiled/lessons', status: 'made',
   load: () => import('./cmrb.js'),
 });
+registerBook({
+  id: 'gebf', title: 'Foundations of Gödel, Escher, Bach', subtitle: 'Logic, sets, machines and self-reference from the ground up',
+  author: 'Our own course', prefix: 'gf',
+  study: 'docs/rebuild/gebf-study', notes: 'js/cinema/books/gebf/notes', lessons: 'examples/corpus/gebf/compiled/lessons', status: 'building',
+  load: () => import('./gebf.js'),
+});
 
 export const books = () => [...REG.values()];
 export const bookById = (id) => REG.get(id) ?? null;

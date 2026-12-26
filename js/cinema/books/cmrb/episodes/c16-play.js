@@ -166,7 +166,7 @@ export const CAST = Object.freeze([
   part('the difference vector', 'bow', 'brass', 'bow',
     'D_i = T_i − P_i per muscle; the movement is the population vote Σ r_k (cos φ_k, sin φ_k)', 'a brass wire strung from the arrow tip to the target post, its length the distance left, with iron vanes voting behind',
     'c16.bow', 'At contact the wire drops slack and the scene dims: a Where match silences, while a What match rings louder.'),
-  part('synergy, synchrony and speed', 'yoke', 'root', 'yoke',
+  part('synergy, synchrony and speed', 'yoke', 'wood', 'yoke',
     'dP_i/dt = G(t)[T_i − P_i]+ gives x_i(t) = x_i(0) e^(−S(t)): one fraction for every joint, any G only changes when', 'sledges on tracks of different length pulled home together by one drum, a timber yoke across their ropes',
     'c16.yoke', 'A timber yoke appears and is struck out: there is no coupling, only the shared drum speed, a signal.'),
   part('the continuity illusion', 'thread', 'thread', 'continuity',

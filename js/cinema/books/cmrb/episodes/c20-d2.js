@@ -83,7 +83,7 @@ export const CAST = Object.freeze([
     'c20d2.episodic-memory', 'The brain generates its own timing; a sundial only borrows the sun.'),
   part('space from the same gradient', 'measuring chain', 'iron', 'episodic-memory', 'medial entorhinal grid scales graded like the rates', 'a surveyor\'s chain of graded links laid beside the sundial',
     'c20d2.episodic-memory', 'A chain measures one line; grid cells of many scales code a whole plane.'),
-  part('hippocampal support during consolidation', 'scaffold', 'root', 'nstart-memory', 'endogenous hippocampal activity after training that strengthens the cortex until it holds alone', 'a wooden scaffold that must stay until the mortar of the arch has set',
+  part('hippocampal support during consolidation', 'scaffold', 'wood', 'nstart-memory', 'endogenous hippocampal activity after training that strengthens the cortex until it holds alone', 'a wooden scaffold that must stay until the mortar of the arch has set',
     'c20d2.nstart-memory', 'The hippocampus works during this time, bursting with BDNF; a scaffold only stands there.'),
   part('consolidated cortical memory', 'arch', 'stone', 'nstart-memory', 'thalamocortical weights strong enough to carry the response alone', 'an arch standing on its own abutments',
     'c20d2.nstart-memory', 'An arch either stands or falls; a weight passes its threshold gradually.'),
@@ -142,7 +142,7 @@ const nstart = set('ns', (l) => {
   const out = [floor('ns-floor')];
   out.push({ id: 'ns-st', kind: 'spheres', material: 'stone', channel: 1, radius: 0.2, points: ARC.map(([x, y, z], k) => [x + 0.3 * fall * (k - 4) / 4, y - (y - FLOOR_Y - 0.2) * fall, z + 0.2 * fall * ((k % 3) - 1)]), g: 80 });
   out.push({ id: 'ns-mo', kind: 'tubes', material: 'chalk', channel: 2, paths: [ARC.map(([x, y, z]) => [x, y, z + 0.21])], thick: 0.01 + 0.03 * w, g: 40, alpha: 1 - fall });
-  if (!pulled || (take === 1 && l < 20.4)) out.push({ id: 'ns-sc', kind: 'tubes', material: 'root', channel: 1, paths: [[[AC[0] - 1.1, FLOOR_Y, 0.25], [AC[0] - 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] + 1.1, FLOOR_Y, 0.25], [AC[0] + 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] - 1.1, FLOOR_Y + 1.3, 0.25], [AC[0] + 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] - 1.1, FLOOR_Y + 0.6, 0.25], [AC[0] + 1.1, FLOOR_Y + 0.6, 0.25]]], thick: 0.06, g: 100, straight: true, alpha: pulled ? clamp01((20.4 - l) / 1.0) : 1 });
+  if (!pulled || (take === 1 && l < 20.4)) out.push({ id: 'ns-sc', kind: 'tubes', material: 'wood', channel: 1, paths: [[[AC[0] - 1.1, FLOOR_Y, 0.25], [AC[0] - 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] + 1.1, FLOOR_Y, 0.25], [AC[0] + 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] - 1.1, FLOOR_Y + 1.3, 0.25], [AC[0] + 1.1, FLOOR_Y + 1.3, 0.25]], [[AC[0] - 1.1, FLOOR_Y + 0.6, 0.25], [AC[0] + 1.1, FLOOR_Y + 0.6, 0.25]]], thick: 0.06, g: 100, straight: true, alpha: pulled ? clamp01((20.4 - l) / 1.0) : 1 });
   out.push(word('ns-cl', `${take === 0 ? 'lesion at 12 h' : 'lesion at 14 days'}: w = ${f3(take === 0 ? EARLY.w : LATE.w)}`, [AC[0], FLOOR_Y + 1.75, 0.3], { h: 0.16, ink: (take === 0 ? EARLY : LATE).survivesLesion ? 'gold' : 'rust' }));
   const ch = chart('ns-ch', [2.6, 0.75, -0.6], 4.0, 2.2, { T: 336, vmax: 1.0, from: 2 });
   out.push(...ch.pieces, plot('ns-h', ch.map, HT, { mat: 'chalk', from: 2 }), plot('ns-w', ch.map, WT, { mat: 'gold', from: 3 }));

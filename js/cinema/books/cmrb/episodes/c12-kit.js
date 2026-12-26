@@ -42,7 +42,7 @@ export function needle(id, x, { x0 = -3, x1 = 3, y0 = FY, z = 0.7, h = 0.55, fro
 }
 
 const SPHERE_OK = new Set(['glass', 'mercury', 'ice', 'water', 'stone', 'gold', 'brass']);
-const TUBE_OK = new Set(['root', 'thread', 'iron', 'brass', 'chalk', 'leaf']);
+const TUBE_OK = new Set(['root', 'wood', 'thread', 'iron', 'brass', 'chalk', 'leaf']);
 /** The bead material for an arrow of material mat (spheres come in fewer materials than bars). */
 export const headOf = (mat) => (SPHERE_OK.has(mat) ? mat : 'stone');
 

@@ -243,7 +243,7 @@ const basal = set('bg', (l) => {
   const on = SC.onsets.filter((o) => o <= T); const last = on.length ? on.at(-1) + 0.05 : 0;
   const L = T < last ? 0 : (2 / 2) * (1 - Math.exp(-2 * (T - last))); const tip = on.length && T - on.at(-1) < 0.05 ? 1 : 0;
   const out = [floor('bg-floor'),
-    { id: 'bg-fr', kind: 'tubes', material: 'root', channel: 1, paths: [[[-3.6, FLOOR_Y, 0], [-3.6, FLOOR_Y + 1.8, 0]], [[-1.6, FLOOR_Y, 0], [-1.6, FLOOR_Y + 1.8, 0]], [[-3.6, FLOOR_Y + 1.8, 0], [-1.6, FLOOR_Y + 1.8, 0]]], thick: 0.06, g: 80, straight: true },
+    { id: 'bg-fr', kind: 'tubes', material: 'wood', channel: 1, paths: [[[-3.6, FLOOR_Y, 0], [-3.6, FLOOR_Y + 1.8, 0]], [[-1.6, FLOOR_Y, 0], [-1.6, FLOOR_Y + 1.8, 0]], [[-3.6, FLOOR_Y + 1.8, 0], [-1.6, FLOOR_Y + 1.8, 0]]], thick: 0.06, g: 80, straight: true },
     { id: 'bg-sl', kind: 'slab', material: 'iron', channel: 1, pos: [-2.6, FLOOR_Y + 2.05 + (l > 3 ? 0.25 : 0), 0], size: [0.6, 0.35, 0.3], g: 40 },
     { id: 'bg-bk', kind: 'bowl', material: 'iron', channel: 1, pos: [-2.6, FLOOR_Y + 0.9, 0], rot: [0, 0, tip ? 1.8 : 0.3 * L], radius: 0.35, depth: 0.3, g: 60 },
   ];

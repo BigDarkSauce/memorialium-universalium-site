@@ -13,7 +13,7 @@ export default P('c19', 'Choosing well needs three numbers kept apart: how much 
   ], [
     C('object-value choice', 'lock', 'brass', 'c19:lottery-lock',
       ['object-value choice', 'a two-key safe deposit lock in a lottery hall', 'c19.lottery-lock', 'Overlay of the numbers: product versus sum, and a note that real activities are continuous, not keys.']),
-    C('two mismatch mechanisms', 'seesaw', 'root', 'c19:two-seesaws',
+    C('two mismatch mechanisms', 'seesaw', 'wood', 'c19:two-seesaws',
       ['two mismatch mechanisms', 'two seesaws with leaking water pails', 'c19.two-seesaws', 'Chip with the computed outputs; seesaws and gravity are only an image of competing rates.']),
     C('list chunks become plans', 'bead', 'glass', 'c19:bead-strings',
       ['list chunks become plans', 'bead strings on a jeweller\'s board', 'c19.bead-strings', 'Chip: combs here are fixed shapes for clarity; real chunks are learned weights.']),

@@ -128,7 +128,7 @@ const bag = set('bt', (l) => {
   });
   GARMENTS.forEach((gname, i) => {
     const x = 2.3 + i * 1.05;
-    out.push({ id: `bt-gs${i}`, kind: 'bar', material: 'root', channel: 1, a: [x, -0.85, 0], b: [x, 0.9, 0], thick: 0.04, g: 14, from: 3 });
+    out.push({ id: `bt-gs${i}`, kind: 'bar', material: 'wood', channel: 1, a: [x, -0.85, 0], b: [x, 0.9, 0], thick: 0.04, g: 14, from: 3 });
     out.push({ id: `bt-gb${i}`, kind: 'slab', material: 'chalk', channel: 1, tint: '#7f8ff0', pos: [x, 0.45, 0], size: [0.8, 0.9, 0.1], g: 40, from: 3 });
     out.push({ id: `bt-gk${i}`, kind: 'band', material: 'wax', channel: 2, path: knotRing([x, 0.45, 0.1], 0.14), width: 0.06, closed: true, g: 20, from: 3 });
     out.push(word(`bt-gn${i}`, gname, [x, 1.1, 0.1], { h: 0.12, ink: 'gold', from: 3 }));

@@ -170,7 +170,7 @@ export const CREDIT = Object.freeze({
 
 const C = (stands, anchor, material, scene, idea, thing, proof, breaks) => Object.freeze({ stands, anchor, material, scene, maps: Object.freeze([Object.freeze({ idea, thing })]), proof, breaks });
 export const CAST = Object.freeze([
-  C('a numeral', 'tally stick', 'root', 'numerals', 'SSS0 names three: one S for each step from zero', 'a stick with three notches: one cut for each thing counted', 'tnt.numeral',
+  C('a numeral', 'tally stick', 'wood', 'numerals', 'SSS0 names three: one S for each step from zero', 'a stick with three notches: one cut for each thing counted', 'tnt.numeral',
     'a stick runs out of wood; a numeral can always take one more S'),
   C('the successor', 'odometer', 'brass', 'successor', 'S makes the next number, and only ever goes up', 'a wheel that clicks one tooth forward and never back', 'tnt.successor',
     'a wheel of ten teeth comes round to where it began; the successor never returns to a number'),
@@ -178,7 +178,7 @@ export const CAST = Object.freeze([
     'a stamp leaves the same mark every time; specification changes the mark by the numeral put in'),
   C('a quantifier', 'net', 'thread', 'quantifier', '∀a: speaks of every number at once', 'one net thrown over the whole row, every number under it', 'tnt.net',
     'a net is finite and only the numbers drawn lie under it; ∀ covers infinitely many'),
-  C('omega-incompleteness', 'fence', 'root', 'fence', 'each instance (0+n)=n proved, while ∀a:(0+a)=a is not, without induction', 'every post set and checked, and no sign saying the whole fence is sound', 'tnt.fence',
+  C('omega-incompleteness', 'fence', 'wood', 'fence', 'each instance (0+n)=n proved, while ∀a:(0+a)=a is not, without induction', 'every post set and checked, and no sign saying the whole fence is sound', 'tnt.fence',
     'a real fence ends and can be walked; this one has a post for every number and no last one'),
   C('induction', 'domino', 'stone', 'induction', 'the claim for 0, and from a to Sa, give it for every number', 'the first domino knocked, each knocking the next, topples them all', 'tnt.induction',
     'a row of dominoes ends after a dozen; induction reaches every number, and takes no time'),

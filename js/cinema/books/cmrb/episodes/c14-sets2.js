@@ -156,7 +156,7 @@ const stepping = set('ss', (l) => {
   const k = shotOf(l, SS_AT); const tau = k >= 3 ? clamp((l - 13.4) * 0.5, 0, 3) : 0; const tauLit = k >= 4 ? clamp((l - 17.6) * 0.6, 0, 3) : 0;
   const soften = k >= 5 ? ease((l - 21.4) / 2.0) : 0;
   const out = [
-    { id: 'ss-mud', kind: 'slab', material: 'stone', channel: 1, tint: '#3b3026', pos: [0, SY - 0.12, 0.4], size: [7.4, 0.1, 3.6], g: 200, k: 0.35 },
+    { id: 'ss-mud', kind: 'slab', material: 'earth', channel: 1, tint: '#3b3026', pos: [0, SY - 0.12, 0.4], size: [7.4, 0.1, 3.6], g: 200, k: 0.35 },
     { id: 'ss-shL', kind: 'slab', material: 'stone', channel: 1, tint: '#6d655c', pos: [-4.4, SY, 0.4], size: [1.6, 0.4, 3.6], g: 100 },
     { id: 'ss-shR', kind: 'slab', material: 'stone', channel: 1, tint: '#6d655c', pos: [4.4, SY, 0.4], size: [1.6, 0.4, 3.6], g: 100 },
     { id: 'ss-line', kind: 'tubes', material: 'thread', channel: 3, tint: '#ffd36b', paths: [[[SX(0), SY + 0.12, 0], [SX(N - 1), SY + 0.12, 0]]], thick: 0.025, g: 60, straight: true, alpha: 0.7 },

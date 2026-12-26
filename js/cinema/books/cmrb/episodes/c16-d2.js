@@ -120,7 +120,7 @@ const directSet = set('dm', (l) => {
     { id: 'dm-up', kind: 'bar', material: 'iron', channel: 1, a: w([0, 0], 0.1), b: w(arm.e, 0.1), thick: 0.07, g: 30 },
     { id: 'dm-fo', kind: 'bar', material: 'iron', channel: 1, a: w(arm.e, 0.1), b: w(arm.h, 0.1), thick: 0.06, g: 30 },
     { id: 'dm-hand', kind: 'spheres', material: 'brass', channel: 3, radius: 0.09, points: [w(arm.h, 0.1)], g: 16 },
-    o.tool > 0 && { id: 'dm-stick', kind: 'bar', material: 'root', channel: 2, a: w(arm.h, 0.1), b: w(arm.tip, 0.1), thick: 0.04, g: 24 },
+    o.tool > 0 && { id: 'dm-stick', kind: 'bar', material: 'wood', channel: 2, a: w(arm.h, 0.1), b: w(arm.tip, 0.1), thick: 0.04, g: 24 },
     { id: 'dm-tower', kind: 'bar', material: 'stone', channel: 1, tint: '#d8d0c0', a: lh, b: [lh[0], lh[1] + 1.4, lh[2]], thick: 0.16, g: 40 },
     { id: 'dm-light', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffd07a', radius: 0.15, points: [[lh[0], lh[1] + 1.55, lh[2]]], g: 16 },
     { id: 'dm-path', kind: 'tubes', material: 'chalk', channel: 3, paths: [trail(path, s)], thick: 0.018, g: 60 },

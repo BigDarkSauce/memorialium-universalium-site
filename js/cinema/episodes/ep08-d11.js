@@ -179,7 +179,7 @@ const flute = {
       { id: `s-${v}`, kind: 'text', text: str, pos: [0, 1.6, -0.08], height: str.length > 20 ? 0.32 : 0.5, material: 'iron', ch: 3 },
     ];
     if (v !== 'sheet') {
-      out.push({ id: `tally${n}`, kind: 'bar', material: 'root', ch: 1, a: [-3.6, 0.55, 0], b: [-3.6 + 0.25 * n + 0.3, 0.55, 0], thick: 0.08, g: 200 });
+      out.push({ id: `tally${n}`, kind: 'bar', material: 'wood', ch: 1, a: [-3.6, 0.55, 0], b: [-3.6 + 0.25 * n + 0.3, 0.55, 0], thick: 0.08, g: 200 });
       out.push({ id: `notch${n}`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(n - 1).map((k) => [[-3.4 + k * 0.25, 0.38, 0.06], [-3.4 + k * 0.25, 0.72, 0.06]]), thick: 0.018, g: 260 });
       out.push({ id: `peb${n}`, kind: 'spheres', material: 'stone', ch: 2, points: pebbles(n), radius: PEB, g: 420 });
       if (n === 13) out.push({ id: 'motes', kind: 'cloud', material: 'pollen', pos: [0, 0.2, 0.6], size: [7, 1.6, 0.4], g: 300 });
@@ -239,7 +239,7 @@ export const CAST = Object.freeze([
     'a real ladder has a top; this series has none, and unlike a strange loop it never comes back'),
   C('claims that are trivially true', 'rubber stamp', 'gold', 'assay', 'each claim is a famous problem with one number changed, which makes it easy', 'coins struck with grand crests, each crest hiding a one-line sum', 'tnt.classics',
     'a coin is weighed by its metal; a claim is weighed by what it says, not by how grand it sounds'),
-  C('the S count of a piece', 'tally stick', 'root', 'flute', 'the numeral SSS…0 names the number its notches count; one more S is one more pebble', 'a stick notched once per S, pebbles laid out to match', 'tnt.pieces',
+  C('the S count of a piece', 'tally stick', 'wood', 'flute', 'the numeral SSS…0 names the number its notches count; one more S is one more pebble', 'a stick notched once per S, pebbles laid out to match', 'tnt.pieces',
     'the flute is a fiction of the dialogue; only the arithmetic of the string decides truth'),
   C('negation as parity', 'domino', 'stone', 'edits', 'each tilde flips the claim; two tildes restore it, so truth depends on their parity', 'a domino that one push lays down and a second stands back up', 'tnt.tildes',
     'a domino cannot rise by itself; a double tilde simply cancels, with no force at all'),

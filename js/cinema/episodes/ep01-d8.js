@@ -81,8 +81,8 @@ function puppets(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, -0.8], size: [8.4, 0.3, 4.0], g: 200 },
     { kind: 'slab', material: 'chalk', channel: 1, pos: [0, 0.2, SCREEN_Z], size: [4.6, 2.6, 0.04], g: 300 },
-    { kind: 'bar', material: 'root', channel: 1, a: [-2.35, FLOOR, SCREEN_Z], b: [-2.35, 1.6, SCREEN_Z], thick: 0.06, g: 40 },
-    { kind: 'bar', material: 'root', channel: 1, a: [2.35, FLOOR, SCREEN_Z], b: [2.35, 1.6, SCREEN_Z], thick: 0.06, g: 40 },
+    { kind: 'bar', material: 'wood', channel: 1, a: [-2.35, FLOOR, SCREEN_Z], b: [-2.35, 1.6, SCREEN_Z], thick: 0.06, g: 40 },
+    { kind: 'bar', material: 'wood', channel: 1, a: [2.35, FLOOR, SCREEN_Z], b: [2.35, 1.6, SCREEN_Z], thick: 0.06, g: 40 },
     flame(LAMPP, { g: 220, h: 0.4, w: 0.15 }),
     { kind: 'cloud', material: 'shadow', body: false, g: 700, k: 1.4, points: shadowOf(-1.2, -0.7, 'warrior') },
     { kind: 'cloud', material: 'shadow', body: false, g: 600, k: 1.4, points: shadowOf(0.6, -0.8, 'tortoise') },

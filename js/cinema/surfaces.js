@@ -7,35 +7,42 @@
  *   glass  glass, ice                clear: mostly reflection at grazing angles (Fresnel), a sharp glint, a faint tint
  *   water  water, mercury, honey, ink a moving surface: waves and expanding ripples, Fresnel reflection, sun glints, depth colour
  *   wax    wax                       soft light that wraps round the edge, a little translucent
- *   wood   root                      bark with grooves and grain
+ *   bark   root                      bark with grooves and grain
+ *   wood   wood                      sawn timber: wavy grain lines along the piece (uAxis, per body), a tone of its own per board, matte
+ *   earth  earth                     soil and mud: clumps, crumbs, a few pebbles, damp darker patches, matte
  *   fibre  thread, leaf              a satin sheen along the strand
  *   (chalk, paper too, is drawn with the wax family: soft, matte light in chalk's own pale colour)
  *
- *   surface(THREE, material) -> ShaderMaterial (cached per material) with uniforms uTime, uOpacity, uTint, uRipple (water)
+ *   surface(THREE, material) -> ShaderMaterial (cached per material) with uniforms uTime, uOpacity, uTint, uRipple (water),
+ *     uAxis (wood: the piece's long axis in its own frame, set per body by js/cinema/bodies.js)
  *   familyOf(material) -> family name
  */
 import { MATERIALS } from '../core/cinema/materials.js';
 
-const FAMILY = { brass: 'metal', iron: 'metal', gold: 'metal', rust: 'metal', stone: 'stone', glass: 'glass', ice: 'glass', water: 'water', mercury: 'water', honey: 'water', ink: 'water', wax: 'wax', root: 'wood', thread: 'fibre', chalk: 'wax', leaf: 'fibre' };
+const FAMILY = { brass: 'metal', iron: 'metal', gold: 'metal', rust: 'metal', stone: 'stone', glass: 'glass', ice: 'glass', water: 'water', mercury: 'water', honey: 'water', ink: 'water', wax: 'wax', root: 'bark', wood: 'wood', earth: 'earth', thread: 'fibre', chalk: 'wax', leaf: 'fibre' };
 export const familyOf = (m) => FAMILY[m] ?? null;
 
 const VERT = `
-varying vec3 vW; varying vec3 vN; varying vec2 vUv;
+varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec3 vO; varying vec3 vOrg;
 void main() {
   #ifdef USE_INSTANCING
     vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.0);
     vN = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * normal);
+    vO = (instanceMatrix * vec4(position, 1.0)).xyz;
   #else
     vec4 w = modelMatrix * vec4(position, 1.0);
     vN = normalize(mat3(modelMatrix) * normal);
+    // The body's own frame in world units (a beam is a unit rod stretched along y): its grain follows the piece.
+    vO = position * vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz));
   #endif
+  vOrg = modelMatrix[3].xyz;
   vW = w.xyz; vUv = uv;
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 
 const COMMON = `
-uniform float uTime, uOpacity; uniform vec3 uTint; uniform vec4 uRipple;
-varying vec3 vW; varying vec3 vN; varying vec2 vUv;
+uniform float uTime, uOpacity; uniform vec3 uTint; uniform vec4 uRipple; uniform vec3 uAxis;
+varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec3 vO; varying vec3 vOrg;
 const vec3 L = vec3(-0.4364, 0.7758, 0.4364);
 const vec3 WARM = vec3(1.0, 0.9, 0.74);
 float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -130,7 +137,7 @@ void main() {
   vec3 col = uTint * (0.12 + 0.8 * wrap * WARM) + uTint * vec3(1.0, 0.6, 0.35) * rim * 0.35 + WARM * 0.12 * pow(max(dot(reflect(-v, n), L), 0.0), 14.0);
   gl_FragColor = vec4(col, uOpacity);
 }`,
-  wood: `
+  bark: `
 void main() {
   vec3 n = normalize(vN);
   float grain = sin((vW.y * 9.0 + vW.x * 2.0 + fbm(vW * 2.5) * 7.0)) * 0.5 + 0.5;
@@ -138,6 +145,35 @@ void main() {
   vec3 alb = uTint * (0.55 + 0.4 * grain) * (1.0 - 0.45 * groove);
   float lam = max(dot(n, L) * 0.75 + 0.25, 0.0);
   gl_FragColor = vec4(alb * (0.16 + 1.25 * lam * WARM), uOpacity);
+}`,
+  wood: `
+void main() {
+  vec3 v = normalize(cameraPosition - vW); vec3 n = normalize(vN);
+  vec3 A = normalize(uAxis); float along = dot(vO, A); vec3 perp = vO - A * along;
+  vec3 B1 = normalize(cross(A, vec3(0.31, 0.83, 0.47))); vec3 B2 = cross(A, B1);
+  float seed = hash(floor(vOrg * 5.0) + 0.37);
+  // Grain lines run along the piece: stripes across it, bent by a slow warp along it (flat-sawn figure), plus fine pores.
+  float warp = fbm(vec3(along * 1.4, dot(perp, B1) * 2.5, seed * 11.0));
+  float ring = fract(dot(perp, B1) * 24.0 + dot(perp, B2) * 13.0 + warp * 4.5 + seed * 7.0);
+  float late = smoothstep(0.55, 0.75, ring) * smoothstep(1.0, 0.82, ring);
+  float pore = noise(vec3(along * 34.0, dot(perp, B1) * 140.0, dot(perp, B2) * 140.0));
+  float knot = smoothstep(0.86, 0.93, noise(vec3(along * 2.2, seed * 17.0, dot(perp, B1) * 3.0)));
+  vec3 alb = uTint * (0.82 + 0.3 * (seed - 0.5)) * (1.0 - 0.32 * late - 0.4 * knot) * (0.9 + 0.14 * pore);
+  float lam = max(dot(n, L) * 0.72 + 0.28, 0.0);
+  float sheen = pow(max(dot(reflect(-v, n), L), 0.0), 18.0) * 0.06;
+  gl_FragColor = vec4(alb * (0.14 + 1.15 * lam * WARM) + WARM * sheen, uOpacity);
+}`,
+  earth: `
+void main() {
+  vec3 v = normalize(cameraPosition - vW); vec3 n = normalize(vN);
+  float clump = fbm(vW * 4.0); float crumb = noise(vW * 28.0); float pebble = smoothstep(0.8, 0.9, noise(vW * 11.0 + 5.3));
+  float damp = smoothstep(0.35, 0.7, fbm(vW * 1.3 + 2.0));
+  vec3 alb = uTint * (0.6 + 0.55 * clump) * (0.85 + 0.25 * crumb);
+  alb = mix(alb, alb * 0.62, damp * 0.6) + vec3(0.07, 0.06, 0.05) * pebble;
+  n = normalize(n + 0.4 * (vec3(noise(vW * 18.0), noise(vW * 18.0 + 4.0), noise(vW * 18.0 + 8.0)) - 0.5));
+  float lam = max(dot(n, L) * 0.7 + 0.3, 0.0);
+  float wet = damp * 0.08 * pow(max(dot(reflect(-v, n), L), 0.0), 20.0);
+  gl_FragColor = vec4(alb * (0.08 + 0.85 * lam * WARM) + WARM * wet, uOpacity);
 }`,
   fibre: `
 void main() {
@@ -158,7 +194,7 @@ export function surface(THREE, material) {
   const defines = { TARNISH: material === 'rust' ? '0.9' : material === 'iron' ? '0.25' : '0.08', REFLECT: material === 'mercury' ? '0.7' : material === 'honey' ? '0.04' : '0.03' };
   const m = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: COMMON + FRAG[fam], defines,
-    uniforms: { uTime: { value: 0 }, uOpacity: { value: 1 }, uTint: { value: new THREE.Vector3(tint.r, tint.g, tint.b) }, uRipple: { value: new THREE.Vector4(0, 0, 0, 0) } },
+    uniforms: { uTime: { value: 0 }, uOpacity: { value: 1 }, uTint: { value: new THREE.Vector3(tint.r, tint.g, tint.b) }, uRipple: { value: new THREE.Vector4(0, 0, 0, 0) }, uAxis: { value: new THREE.Vector3(0, 1, 0) } },
     transparent: true, side: fam === 'glass' || fam === 'water' ? THREE.DoubleSide : THREE.FrontSide,
     depthWrite: !(fam === 'glass' || fam === 'water'),
   });

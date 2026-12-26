@@ -146,7 +146,7 @@ const kitchen = set('kt', (l) => {
   out.push({ id: 'kt-stove', kind: 'slab', material: 'iron', channel: 1, pos: [KX[1], KY + 0.4, -0.4], size: [0.9, 0.7, 0.6], g: 70 });
   out.push({ ...flame([KX[1], KY + 0.78, -0.4], { g: Math.round(30 + 300 * a), h: 0.15 + 0.5 * a, w: 0.1 + 0.2 * a }), id: 'kt-fire' });
   out.push({ id: 'kt-table', kind: 'slab', material: 'wax', channel: 1, tint: '#7a5634', pos: [KX[2], KY + 0.45, -0.2], size: [1.3, 0.08, 0.8], g: 60 });
-  out.push({ id: 'kt-legs', kind: 'bar', material: 'root', channel: 1, a: [KX[2], KY + 0.1, -0.2], b: [KX[2], KY + 0.42, -0.2], thick: 0.08, g: 16 });
+  out.push({ id: 'kt-legs', kind: 'bar', material: 'wood', channel: 1, a: [KX[2], KY + 0.1, -0.2], b: [KX[2], KY + 0.42, -0.2], thick: 0.08, g: 16 });
   const laid = pr && pr.t >= P.us && (loopAt(P.us, P) >= 0.5);
   if (laid) out.push({ id: 'kt-plates', kind: 'spheres', material: 'gold', channel: 3, radius: 0.1, points: [[KX[2] - 0.35, KY + 0.55, -0.2], [KX[2] + 0.35, KY + 0.55, -0.2]], g: 30 });
   out.push({ id: 'kt-wire', kind: 'tubes', material: 'brass', channel: 2, paths: [[[KX[0] + 0.4, KY + 1.3, -0.6], [KX[1] - 0.3, KY + 1.0, -0.6]], [[KX[1] + 0.3, KY + 1.0, -0.6], [KX[2] - 0.3, KY + 0.8, -0.6]], [[KX[2] + 0.2, KY + 1.5, -0.7], [KX[0] - 0.2, KY + 1.55, -0.7]]], thick: 0.02, g: 90, from: 1 });

@@ -21,10 +21,10 @@ const surveyors = set('sv', (l) => {
   const walk = clamp01(l / 20);
   const out = [floor('sv-floor'),
     { id: 'sv-hill', kind: 'band', material: 'leaf', channel: 1, tint: '#4d5b3c', path: STAKES.map(([x, z]) => [x, FLOOR_Y + 0.04, z]), width: 0.5, g: 90 }];
-  STAKES.forEach(([x, z], i) => out.push({ id: `sv-st${i}`, kind: 'bar', material: 'root', channel: 1, a: [x, FLOOR_Y, z], b: [x, FLOOR_Y + 0.5, z], thick: 0.04, g: 12 }));
+  STAKES.forEach(([x, z], i) => out.push({ id: `sv-st${i}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_Y, z], b: [x, FLOOR_Y + 0.5, z], thick: 0.04, g: 12 }));
   // the theodolite: tripod, brass disc, telescope turned as it walks
   const tx = -4.4 + 3.0 * walk; const ang = 0.6 * Math.sin(l * 0.7);
-  out.push({ id: 'sv-tp', kind: 'tubes', material: 'root', channel: 1, paths: [-1, 0, 1].map((s) => [[tx + 0.25 * s, FLOOR_Y, 0.25 * (s === 0 ? -1 : 0.6)], [tx, FLOOR_Y + 0.9, 0.3]]), thick: 0.025, g: 30, straight: true });
+  out.push({ id: 'sv-tp', kind: 'tubes', material: 'wood', channel: 1, paths: [-1, 0, 1].map((s) => [[tx + 0.25 * s, FLOOR_Y, 0.25 * (s === 0 ? -1 : 0.6)], [tx, FLOOR_Y + 0.9, 0.3]]), thick: 0.025, g: 30, straight: true });
   out.push({ id: 'sv-cp', kind: 'disc', material: 'brass', channel: 2, pos: [tx, FLOOR_Y + 0.95, 0.3], rot: FLAT, radius: 0.2, thick: 0.05, g: 30 });
   out.push({ id: 'sv-tl', kind: 'bar', material: 'brass', channel: 2, a: [tx - 0.25 * Math.cos(ang), FLOOR_Y + 1.08, 0.3 + 0.25 * Math.sin(ang)], b: [tx + 0.25 * Math.cos(ang), FLOOR_Y + 1.12, 0.3 - 0.25 * Math.sin(ang)], thick: 0.05, g: 20 });
   // the chain: brass beads strung along the ground

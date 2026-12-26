@@ -20,7 +20,7 @@ import { stickOf, ODOMETER, ROW, postX, NET, DOMINOES, dominoX, openRow } from '
 
 export const FLOOR_Y = -1.45;
 const WOOD = 0; const STONE = 3000; const TXT = 6000;
-const T = Object.freeze({ chalk: toneOf('chalk'), root: toneOf('root'), iron: toneOf('iron'), brass: toneOf('brass'), thread: toneOf('thread'), stone: toneOf('stone'), sand: toneOf('sand'), light: toneOf('light'), shadow: toneOf('shadow') });
+const T = Object.freeze({ chalk: toneOf('chalk'), root: toneOf('root'), wood: toneOf('wood'), iron: toneOf('iron'), brass: toneOf('brass'), thread: toneOf('thread'), stone: toneOf('stone'), sand: toneOf('sand'), light: toneOf('light'), shadow: toneOf('shadow') });
 
 export const STICK_Y = 0.0; export const STICK_T = 0.11;
 /** Where a stick for a numeral lies when centred at cx. */
@@ -98,7 +98,7 @@ export function createForms({ glyph, n = 12000 }) {
   /** A stick with its notches, grains from `at`; returns the next free grain. */
   function stick(f, at, numeral, cx, y = STICK_Y, x0 = null) {
     const s = x0 === null ? stickAt(numeral, cx) : stickOf(numeral, x0); const from = s.notches.length ? s.notches[0] - 0.35 : cx - s.length / 2;
-    at = K.rod(f, at, 360, [from, y, 0], [from + s.length, y, 0], T.root, 0.9, 'root', STICK_T * 1.6);
+    at = K.rod(f, at, 360, [from, y, 0], [from + s.length, y, 0], T.wood, 0.9, 'wood', STICK_T * 1.6);
     for (const x of s.notches) at = K.rod(f, at, 70, [x, y - 0.22, 0.04], [x, y + 0.22, 0.04], T.iron, 1.0, 'iron', 0.03);
     return at;
   }
@@ -144,8 +144,8 @@ export function createForms({ glyph, n = 12000 }) {
   function fence(far) {
     const f = base(); let at = WOOD;
     const count = far ? ROW.count + 4 : ROW.count;
-    for (let k = 0; k < count; k += 1) at = K.rod(f, at, 110, [postX(k), FENCE.y0, 0], [postX(k), FENCE.y1, 0], k < ROW.count ? T.root : T.shadow, k < ROW.count ? 0.9 : 1.2 - 0.15 * (k - ROW.count), k < ROW.count ? 'root' : 'shadow', 0.1);
-    for (const y of FENCE.rails) at = K.rod(f, at, 300, [postX(0) - 0.3, y, 0.08], [postX(ROW.count - 1) + 0.3, y, 0.08], T.root, 0.8, 'root', 0.06);
+    for (let k = 0; k < count; k += 1) at = K.rod(f, at, 110, [postX(k), FENCE.y0, 0], [postX(k), FENCE.y1, 0], k < ROW.count ? T.wood : T.shadow, k < ROW.count ? 0.9 : 1.2 - 0.15 * (k - ROW.count), k < ROW.count ? 'wood' : 'shadow', 0.1);
+    for (const y of FENCE.rails) at = K.rod(f, at, 300, [postX(0) - 0.3, y, 0.08], [postX(ROW.count - 1) + 0.3, y, 0.08], T.wood, 0.8, 'wood', 0.06);
     markBody(f, WOOD, ROW.count * 110, 2); markBody(f, WOOD + count * 110, 600, 2);
     return f;
   }

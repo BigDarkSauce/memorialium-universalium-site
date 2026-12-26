@@ -192,7 +192,7 @@ const shuttleSet = set('sb', (l) => {
     { id: 'sb-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [0, FLOOR_Y + 0.3, 0.4], size: [0.12, 0.6, 1.4], g: 40 },
     { id: 'sb-animal', kind: 'spheres', material: 'gold', channel: 3, radius: 0.16, points: [[PONDS[side][0], PONDS[side][1] + 0.2, PONDS[side][2]]], g: 90, to: 1 },
     { id: 'sb-pivot', kind: 'bar', material: 'stone', channel: 1, a: [SEE[0], FLOOR_Y, SEE[2]], b: SEE, thick: 0.1, g: 30 },
-    { id: 'sb-seesaw', kind: 'bar', material: 'stone', channel: 1, a: [SEE[0] - L * Math.cos(tilt), SEE[1] - L * Math.sin(tilt), SEE[2]], b: [SEE[0] + L * Math.cos(tilt), SEE[1] + L * Math.sin(tilt), SEE[2]], thick: 0.09, g: 60 },
+    { id: 'sb-seesaw', kind: 'bar', material: 'wood', channel: 1, a: [SEE[0] - L * Math.cos(tilt), SEE[1] - L * Math.sin(tilt), SEE[2]], b: [SEE[0] + L * Math.cos(tilt), SEE[1] + L * Math.sin(tilt), SEE[2]], thick: 0.09, g: 60 },
     { id: 'sb-magnet', kind: 'slab', material: 'iron', channel: 1, pos: [3.6, 2.3, -0.4], size: [0.7, 0.3, 0.3], g: 40, from: 1 },
     { id: 'sb-chain', kind: 'spheres', material: 'stone', channel: 3, tint: '#93a0ad', radius: 0.07, points: Array.from({ length: 7 }, (_, i) => [3.6 + 0.05 * Math.sin(i), 2.0 - i * 0.28, -0.4]), g: 50, from: 1, alpha: win(l, 26.4, 28.0) },
     { id: 'sb-bottle', kind: 'spheres', material: 'glass', channel: 3, tint: '#ffd36b', radius: 0.2, points: [[3.6, 0.0, -0.4]], g: 30, from: 1, alpha: win(l, 28.0, 29.0) },
@@ -266,7 +266,7 @@ export const CAST = Object.freeze([
     'c04d1.contrast', 'The network conserves its total only approximately; a few grains spill to mark the approximation.'),
   part('partial reward', 'water wheel', 'iron', 'partial-reward', 'the net output at reward onset, direct reward plus the rebound from disconfirmed non-reward', 'an iron wheel turned by two sluices at once',
     'c04d1.partial-reward', 'The wheel\'s momentum is not the mechanism; persistence is learned, so the wheel is braked between runs.'),
-  part('learned helplessness', 'seesaw', 'stone', 'shuttle-box', 'net motivation to escape: relief from escape minus learned fear of the refuge', 'a stone seesaw that sinks from the relief side as fear of the refuge is loaded on',
+  part('learned helplessness', 'seesaw', 'wood', 'shuttle-box', 'net motivation to escape: relief from escape minus learned fear of the refuge', 'a stone seesaw that sinks from the relief side as fear of the refuge is loaded on',
     'c04d1.shuttle-box', 'A seesaw weighs mass; here the loads are learned predictions, and the toy rate of fear learning is ours.'),
 ]);
 

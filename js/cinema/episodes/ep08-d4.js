@@ -124,8 +124,8 @@ const POSTS = ROW.count;
 const posts = {
   props(local) {
     const out = [];
-    for (let k = 0; k < POSTS; k += 1) out.push({ id: `p${k}`, kind: 'bar', material: 'root', ch: 1, a: [postX(k), FENCE.y0, 0], b: [postX(k), FENCE.y1, 0], thick: 0.07, g: 110 });
-    FENCE.rails.forEach((y, r) => out.push({ id: `r${r}`, kind: 'bar', material: 'root', ch: 1, a: [postX(0) - 0.3, y, 0.08], b: [postX(POSTS - 1) + 0.3, y, 0.08], thick: 0.04, g: 280 }));
+    for (let k = 0; k < POSTS; k += 1) out.push({ id: `p${k}`, kind: 'bar', material: 'wood', ch: 1, a: [postX(k), FENCE.y0, 0], b: [postX(k), FENCE.y1, 0], thick: 0.07, g: 110 });
+    FENCE.rails.forEach((y, r) => out.push({ id: `r${r}`, kind: 'bar', material: 'wood', ch: 1, a: [postX(0) - 0.3, y, 0.08], b: [postX(POSTS - 1) + 0.3, y, 0.08], thick: 0.04, g: 280 }));
     out.push({ id: 'boardA', kind: 'slab', material: 'wax', ch: 2, pos: [-2.4, 1.75, -0.1], size: [3.4, 0.8, 0.12], g: 260 });
     out.push({ id: 'boardB', kind: 'slab', material: 'wax', ch: 2, pos: [2.4, 1.75, -0.1], size: [3.4, 0.8, 0.12], g: 260 });
     for (let k = 0; k < POSTS; k += 1) out.push({ id: `s${k}`, kind: 'disc', material: 'brass', ch: 2, pos: [postX(k), 0.0, 0.12], radius: 0.15, thick: 0.08, on: STAMPED(k), g: 30 });
@@ -237,7 +237,7 @@ const sound = {
       return out;
     }
     const out = [];
-    upto(4).forEach((n) => { const x = -4.2 + n * 1.0; out.push({ id: `ts${n}`, kind: 'bar', material: 'root', ch: 1, a: [x, -1.3, 0], b: [x, -0.8 + n * 0.25, 0], thick: 0.07, g: 80 }); });
+    upto(4).forEach((n) => { const x = -4.2 + n * 1.0; out.push({ id: `ts${n}`, kind: 'bar', material: 'wood', ch: 1, a: [x, -1.3, 0], b: [x, -0.8 + n * 0.25, 0], thick: 0.07, g: 80 }); });
     out.push({ id: 'sup', kind: 'cloud', material: 'smoke', pos: [2.6, 1.2, -0.3], size: [3.0, 1.6, 1.2], g: 1000 });
     out.push({ id: 'god', kind: 'text', text: 'α  β', pos: [2.6, 1.2, 0.3], height: 0.6, material: 'gold', ch: 3 });
     return out;
@@ -268,7 +268,7 @@ export const CREDIT = Object.freeze({
 });
 export const CAST = Object.freeze([
   ...castOf('fence'),
-  C('the pyramidal family, case by case', 'fence', 'root', 'posts', '(0+n)=n is derived from (0+m)=m, m one less, by the same three lines', 'each post set and stamped by looking at the post before', 'tnt.cascade',
+  C('the pyramidal family, case by case', 'fence', 'wood', 'posts', '(0+n)=n is derived from (0+m)=m, m one less, by the same three lines', 'each post set and stamped by looking at the post before', 'tnt.cascade',
     'an inspector could walk a real fence to its end; this fence has no end, and no stamp on the sign'),
   C('a supernatural element', 'ladder', 'iron', 'fog', 'every numeral n obeys 0+n=n, while an element beyond all of them does not', 'every numbered rung is sound; the rungs in the fog above them are not', 'tnt.model',
     'real fog is only far away; these rungs lie above every numbered rung, which no ladder can have'),

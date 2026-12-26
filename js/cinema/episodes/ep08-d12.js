@@ -188,7 +188,7 @@ const ticks = (L, local, id, rows, t0, dt, stop, x = 1.0) => rows.filter(Boolean
   L(`${id}${k}`, r.ok ? `✓ ${r.by}` : `✗ ${r.why}`, [x, SLAB_Y(k, all.length), 0.3], { size: 'xs', tone: r.ok ? 'gold' : 'ember', alpha: fade(local, when, when + 0.5, stop - 0.4, stop) });
 });
 const stick = (id, n, x, y0) => [
-  { id: `${id}w`, kind: 'bar', material: 'root', ch: 1, a: [x, y0, 0], b: [x, y0 + 0.5 + n * 0.22, 0], thick: 0.07, g: 90 },
+  { id: `${id}w`, kind: 'bar', material: 'wood', ch: 1, a: [x, y0, 0], b: [x, y0 + 0.5 + n * 0.22, 0], thick: 0.07, g: 90 },
   ...(n ? [{ id: `${id}n`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(n - 1).map((k) => [[x - 0.13, y0 + 0.3 + k * 0.22, 0.05], [x + 0.13, y0 + 0.3 + k * 0.22, 0.05]]), thick: 0.02, g: 30 * n }] : []),
 ];
 const netPaths = (lift, y0, x0, x1, hole = false) => {

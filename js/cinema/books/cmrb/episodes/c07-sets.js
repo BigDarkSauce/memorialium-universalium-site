@@ -25,9 +25,9 @@ const facadesSet = set('fa', (l) => {
     out.push({ id: `fa-door${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#3a2e28', pos: [x, FLOOR_Y + 0.55, 0.07], size: [0.5, 1.1, 0.04], g: 30 });
     out.push({ id: `fa-win${i}`, kind: 'grid', material: 'iron', channel: 1, pos: [x, FLOOR_Y + 1.85, 0.08], xs: [-0.55, -0.15, 0.15, 0.55], ys: [-0.25, 0.25], z: 0, thick: 0.02, g: 40 });
     // the props behind: timber braces and posts (root)
-    out.push({ id: `fa-brace${i}`, kind: 'bar', material: 'root', channel: 2, a: [x, TOP - 0.2, -0.08], b: [x, FLOOR_Y, -1.5], thick: 0.06, g: 40 });
-    out.push({ id: `fa-post${i}`, kind: 'bar', material: 'root', channel: 2, a: [x - 0.7, TOP - 0.1, -0.1], b: [x - 0.7, FLOOR_Y, -0.1], thick: 0.05, g: 30 });
-    out.push({ id: `fa-post${i}b`, kind: 'bar', material: 'root', channel: 2, a: [x + 0.7, TOP - 0.1, -0.1], b: [x + 0.7, FLOOR_Y, -0.1], thick: 0.05, g: 30 });
+    out.push({ id: `fa-brace${i}`, kind: 'bar', material: 'wood', channel: 2, a: [x, TOP - 0.2, -0.08], b: [x, FLOOR_Y, -1.5], thick: 0.06, g: 40 });
+    out.push({ id: `fa-post${i}`, kind: 'bar', material: 'wood', channel: 2, a: [x - 0.7, TOP - 0.1, -0.1], b: [x - 0.7, FLOOR_Y, -0.1], thick: 0.05, g: 30 });
+    out.push({ id: `fa-post${i}b`, kind: 'bar', material: 'wood', channel: 2, a: [x + 0.7, TOP - 0.1, -0.1], b: [x + 0.7, FLOOR_Y, -0.1], thick: 0.05, g: 30 });
   });
   // a neon poster on the second front: a red cross inside four black lines, red spread to the circle
   const P = [FRONT_X[1], FLOOR_Y + 1.85, 0.1];
@@ -145,8 +145,8 @@ const endGapsSet = set('eg', (l) => {
     out.push({ id: `eg-paper-${k}`, kind: 'slab', material: 'chalk', channel: 1, pos: [c[0], c[1] + 0.12, c[2]], size: [3.55, 3.4, 0.06], g: 120, k: 0.4, ...sh });
     out.push({ id: `eg-ink-${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#1c1c22', pos: toW(c, 0, 1.5, 0.05), size: [w * SC, 3.0 * SC, 0.03], g: 60, ...sh });
   }
-  out.push({ id: 'eg-timber-thick', kind: 'tubes', material: 'root', channel: 2, paths: THICK_PATHS, thick: 0.012, straight: true, g: 260 });
-  out.push({ id: 'eg-timber-thin', kind: 'tubes', material: 'root', channel: 2, paths: THIN_PATHS, thick: 0.012, straight: true, g: 200, from: 1 });
+  out.push({ id: 'eg-timber-thick', kind: 'tubes', material: 'wood', channel: 2, paths: THICK_PATHS, thick: 0.012, straight: true, g: 260 });
+  out.push({ id: 'eg-timber-thin', kind: 'tubes', material: 'wood', channel: 2, paths: THIN_PATHS, thick: 0.012, straight: true, g: 200, from: 1 });
   out.push({ id: 'eg-lobes', kind: 'tubes', material: 'brass', channel: 3, paths: lobes(PANEL.thin), thick: 0.012, straight: true, g: 70, from: 1, alpha: win(l, 14.0, 14.8, 22.6, 23.2) });
   // shot 2: colour spills out of the open end; a stone plug and a serifed letter
   out.push({ id: 'eg-spill', kind: 'cloud', material: 'water', body: false, g: 260, k: 1.1, from: 2, points: cloudOf((j) => { const a = -Math.PI / 2 + (hash(j, 1) - 0.5) * 2.4; const r = 0.05 + 0.6 * hash(j, 2); const p = toW(PANEL.thin, 0, -0.1, 0.14); return [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a) * 0.8, p[2]]; }) });
@@ -180,7 +180,7 @@ const endCutsSet = set('ec', (l) => {
     const y = yOf(i); const a = s2 * 0.32 * (Math.min(cut.yv[i], 1) - cut.yh[i]);
     const le = [SX - ARM * Math.cos(a), y + ARM * Math.sin(a), 0]; const re = [SX + ARM * Math.cos(a), y - ARM * Math.sin(a), 0];
     out.push({ id: `ec-pivot${i}`, kind: 'spheres', material: 'stone', channel: 1, radius: 0.07, points: [[SX, y - 0.08, 0]], g: 10 });
-    out.push({ id: `ec-plank${i}`, kind: 'bar', material: 'root', channel: 2, a: le, b: re, thick: 0.045, g: 30 });
+    out.push({ id: `ec-plank${i}`, kind: 'bar', material: 'wood', channel: 2, a: le, b: re, thick: 0.045, g: 30 });
     out.push({ id: `ec-vseat${i}`, kind: 'slab', material: 'stone', channel: 2, tint: '#7d8fa6', pos: [le[0], le[1] + 0.06, 0], size: [0.06, 0.16, 0.16], g: 10 });
     out.push({ id: `ec-hseat${i}`, kind: 'slab', material: 'stone', channel: 2, tint: '#c79a5a', pos: [re[0], re[1] + 0.04, 0], size: [0.18, 0.06, 0.16], g: 10 });
     if (cut.yh[i] > 0) out.push({ id: `ec-lamp${i}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.04 + 0.08 * cut.yh[i], points: [[re[0] + 0.2, re[1] + 0.1, 0]], g: 30, from: 2 });

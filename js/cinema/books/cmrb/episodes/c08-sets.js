@@ -26,7 +26,7 @@ const drifts = set('dr', (l) => {
     { ...txt('known', [STELE[0], STELE[1] + 0.35, STELE[2] + 0.3], { h: 0.28, font: 'serif', ink: 'chalk', to: 1 }), id: 'dr-name0' },
     { ...txt('known', [STELE[0], STELE[1] + 0.35, STELE[2] + 0.3], { h: 0.28, font: 'serif', ink: 'gold', from: 1 }), id: 'dr-name1', alpha: 0.4 + 0.6 * glow },
     { ...cloud('light', [STELE[0], STELE[1] + 0.2, STELE[2] + 0.2], [1.5, 2.2, 0.6], { g: 320, k: 1.1, from: 1 }), id: 'dr-glow' },
-    { id: 'dr-board', kind: 'slab', material: 'wax', channel: 2, tint: '#7a5a3a', pos: [1.4, FY + 0.18, 0.5], size: [1.6, 0.06, 2.6], g: 120, k: 0.4, from: 2 },
+    { id: 'dr-board', kind: 'slab', material: 'wood', channel: 2, pos: [1.4, FY + 0.18, 0.5], size: [1.6, 0.06, 2.6], g: 120, k: 0.4, from: 2 },
     // the offset grating: two half-gratings of horizontal bars, offset by half a period, with no line between them
     ...Array.from({ length: 6 }, (_, k) => ({ id: `dr-gl${k}`, kind: 'bar', material: 'chalk', channel: 2, tint: '#fbf6ea', a: [-3.6, -0.35 + 0.22 * k, -1.6], b: [-2.45, -0.35 + 0.22 * k, -1.6], thick: 0.045, g: 14, k: 1.3, from: 3 })),
     ...Array.from({ length: 6 }, (_, k) => ({ id: `dr-gr${k}`, kind: 'bar', material: 'chalk', channel: 2, tint: '#fbf6ea', a: [-2.45, -0.24 + 0.22 * k, -1.6], b: [-1.3, -0.24 + 0.22 * k, -1.6], thick: 0.045, g: 14, k: 1.3, from: 3 })),

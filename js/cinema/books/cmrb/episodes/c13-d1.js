@@ -132,7 +132,7 @@ const hsSet = set('hs', (l) => {
     { id: 'hs-wr', kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [DOCK[0], FY + 0.35, 0.9], size: [3.6, 0.7, 0.2], g: 80 },
     { id: 'hs-water', kind: 'water', material: 'water', channel: 2, pos: [DOCK[0] + 0.4, FY + 0.05 + 0.4 * fl, 0], radius: 0.4 + 1.4 * fl, ripples: 2, g: 100, from: 2 },
     // the hull (wax tinted as timber), the compass first, then rudder and lookout
-    { id: 'hs-hull', kind: 'slab', material: 'wax', channel: 1, tint: '#8a5a3a', pos: [hx, FY + 0.45 + 0.3 * fl, 0], size: [2.2, 0.4, 0.8], g: 120 },
+    { id: 'hs-hull', kind: 'slab', material: 'wood', channel: 1, tint: '#9a6a42', pos: [hx, FY + 0.45 + 0.3 * fl, 0], size: [2.2, 0.4, 0.8], g: 120 },
     { id: 'hs-comp', kind: 'disc', material: 'brass', channel: 2, pos: [hx - 0.4, FY + 0.72 + 0.3 * fl, 0], rot: [Math.PI / 2, 0, 0], radius: 0.24, thick: 0.05, g: 40 },
     { id: 'hs-needle', kind: 'bar', material: 'iron', channel: 3, a: [hx - 0.4, FY + 0.76 + 0.3 * fl, 0.0], b: [hx - 0.4 + 0.2 * Math.cos(0.4 * Math.sin(l)), FY + 0.76 + 0.3 * fl, -0.2 * Math.sin(0.4 * Math.sin(l))], thick: 0.02, g: 20 },
     { id: 'hs-rud', kind: 'slab', material: 'iron', channel: 2, pos: [hx - 1.2, FY + 0.45 + 0.3 * fl, 0], size: [0.08, 0.5, 0.4], g: 30, from: 1 },

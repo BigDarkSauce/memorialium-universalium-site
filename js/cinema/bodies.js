@@ -6,7 +6,7 @@
  *   createBodies(THREE, scene) -> { update(specs, time), dispose() }
  * Kinds: gear { pos, radius, teeth, angle, thick } · bar { a, b, thick } · bowl { pos, radius, depth } ·
  *   spheres { points: [[x,y,z]...], radius } · slab { pos, size: [w,h,d] } · disc { pos, radius, thick } ·
- *   water { pos, radius, ripple?: [x, z, t0, strength] } · tubes { paths: [[[x,y,z]...]...], thick, straight? } · grid { xs, ys, z, thick } ·
+ *   water { pos, radius, ripple?: [x, z, t0, strength] } · tubes { paths: [[[x,y,z]...]...], thick, straight? (rods corner to corner, sharp corners) } · grid { xs, ys, z, thick } ·
  *   band { path: [[x,y,z]...], width, twist (half turns along it), closed? } · lens { pos, radius, thick, rot? }
  *   text { text, pos, height, font?: 'mono'|'serif', align?: 'center'|'left'|'right', rot? }: crisp letters of the material,
  *   drawn from the page's own fonts onto a texture, lit a little so they read as cut or cast, not as a label.
@@ -93,13 +93,21 @@ export function createBodies(THREE, scene) {
       case 'disc': { const g = new THREE.CylinderGeometry(spec.radius, spec.radius * 1.03, spec.thick ?? 0.25, 64, 1); g.rotateX(Math.PI / 2); return mesh(g); }
       case 'water': { const g = new THREE.CircleGeometry(spec.radius, 96); g.rotateX(-Math.PI / 2); return mesh(g); }
       case 'tubes': {
-        const group = new THREE.Group();
+        const group = new THREE.Group(); const t = spec.thick ?? 0.04;
+        if (spec.straight) {
+          // Straight legs keep sharp corners: each leg is a rod from corner to corner (a tube sampled along the whole path
+          // would cut every corner off), carried on past an inner corner by its thickness so the outer corner is square.
+          const g = rod(t);
+          for (const path of spec.paths) for (let i = 1; i < path.length; i += 1) {
+            const a = path[i - 1]; const b = path[i]; const d = b.map((x, k) => x - a[k]); const L = Math.hypot(...d) || 1;
+            const ea = i > 1 ? a.map((x, k) => x - (d[k] / L) * t) : a; const eb = i < path.length - 1 ? b.map((x, k) => x + (d[k] / L) * t) : b;
+            const m = new THREE.Mesh(g, mat); placeRod(m, ea, eb); group.add(m);
+          }
+          return group;
+        }
         for (const path of spec.paths) {
-          const pts = path.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
-          let curve;
-          if (spec.straight) { curve = new THREE.CurvePath(); for (let i = 1; i < pts.length; i += 1) curve.add(new THREE.LineCurve3(pts[i - 1], pts[i])); }
-          else curve = new THREE.CatmullRomCurve3(pts);
-          group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(6, path.length * (spec.straight ? 2 : 4)), spec.thick ?? 0.04, 6, false), mat));
+          const curve = new THREE.CatmullRomCurve3(path.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
+          group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(6, path.length * 4), t, 6, false), mat));
         }
         return group;
       }
@@ -150,6 +158,18 @@ export function createBodies(THREE, scene) {
     else if (s.rot) obj.rotation.set(s.rot[0], s.rot[1], s.rot[2]);
   }
 
+  /** The long axis of a body in its own frame, for the wood grain (js/cinema/surfaces.js uAxis): a rod runs along y. */
+  function axisOf(s) {
+    const dir = (pts) => { const a = pts[0]; const b = pts.at(-1); const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; return Math.hypot(...d) > 1e-6 ? d : [1, 0, 0]; };
+    switch (s.kind) {
+      case 'slab': { const [w, h, d] = s.size; return w >= h && w >= d ? [1, 0, 0] : h >= d ? [0, 1, 0] : [0, 0, 1]; }
+      case 'disc': return [1, 0, 0];
+      case 'tubes': return s.straight ? [0, 1, 0] : dir(s.paths[0]);
+      case 'band': return dir(s.path);
+      default: return [0, 1, 0];
+    }
+  }
+
   function update(specs = [], time = 0) {
     const seen = new Set();
     for (const s of specs) {
@@ -163,6 +183,7 @@ export function createBodies(THREE, scene) {
         const obj = build(s, mat); if (!mat) mat = obj.userData.ownMaterial; obj.renderOrder = mat.depthWrite ? 0 : 1;
         obj.traverse?.((o) => { o.renderOrder = obj.renderOrder; });
         scene.add(obj); e = { key, obj, mat }; live.set(s.id, e);
+        if (mat.uniforms.uAxis) { const ax = axisOf(s); mat.uniforms.uAxis.value.set(ax[0], ax[1], ax[2]); }
       }
       e.obj.visible = true;
       place(e.obj, s);

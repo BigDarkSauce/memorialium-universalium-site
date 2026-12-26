@@ -72,7 +72,7 @@ const babbleSet = set('bb', (l) => {
     { id: 'bb-hand', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: [hand], g: 20 },
     { id: 'bb-eye', kind: 'lens', material: 'glass', channel: 2, pos: EYE, radius: 0.2, thick: 0.12, g: 40 },
     { id: 'bb-gaze', kind: 'tubes', material: 'chalk', channel: 3, paths: [[EYE, hand]], thick: 0.008, straight: true, g: 30 },
-    { id: 'bb-frame', kind: 'bar', material: 'root', channel: 1, a: [EYE[0] - 1.2, EYE[1] - 0.25, EYE[2] - 0.1], b: [EYE[0] + 1.2, EYE[1] - 0.25, EYE[2] - 0.1], thick: 0.04, g: 40 },
+    { id: 'bb-frame', kind: 'bar', material: 'wood', channel: 1, a: [EYE[0] - 1.2, EYE[1] - 0.25, EYE[2] - 0.1], b: [EYE[0] + 1.2, EYE[1] - 0.25, EYE[2] - 0.1], thick: 0.04, g: 40 },
     n > 0 && { id: 'bb-thr', kind: 'tubes', material: 'thread', channel: 2, paths: threads, thick: 0.009, straight: true, g: 120, alpha: 0.6 + 0.4 * clamp01((l - 8.8) / 2) },
     // the gate (a brass latch) that releases the looked-at reach
     { id: 'bb-gate', kind: 'slab', material: 'brass', channel: 3, pos: [SL[0] + SW / 2 + 0.25, SL[1] - 0.3, SL[2] + 0.1], rot: [0, 0, -1.2 * ease((l - 17.8) / 1.0)], size: [0.08, 0.6, 0.08], g: 30, from: 2 },
@@ -168,7 +168,7 @@ export function yokePieces(id, d, c, { spin = 0, yokeAlpha = 1, from } = {}) {
     out.push({ id: `${id}-h${i}`, kind: 'bar', material: 'chalk', channel: 3, a: [x0 + L / 2, FY + 0.04, YK.Z[i] - 0.3], b: [x0 + L / 2, FY + 0.04, YK.Z[i] + 0.3], thick: 0.045, g: 24, alpha: c >= 0.5 ? 1 : 0.3, ...sh(from) });
   });
   out.push({ id: `${id}-drum`, kind: 'gear', material: 'iron', channel: 1, pos: YK.DRUM, radius: 0.45, teeth: 10, angle: spin, thick: 0.6, rot: [0, Math.PI / 2, 0], g: 160, ...sh(from) });
-  out.push({ id: `${id}-yoke`, kind: 'bar', material: 'root', channel: 1, a: [YK.HOME + 0.45, FY + 0.32, -1.25], b: [YK.HOME + 0.45, FY + 0.32, 1.25], thick: 0.07, g: 40, alpha: yokeAlpha, ...sh(from) });
+  out.push({ id: `${id}-yoke`, kind: 'bar', material: 'wood', channel: 1, a: [YK.HOME + 0.45, FY + 0.32, -1.25], b: [YK.HOME + 0.45, FY + 0.32, 1.25], thick: 0.07, g: 40, alpha: yokeAlpha, ...sh(from) });
   out.push({ id: `${id}-home`, kind: 'bar', material: 'brass', channel: 1, a: [YK.HOME + 0.2, FY + 0.03, -1.3], b: [YK.HOME + 0.2, FY + 0.03, 1.3], thick: 0.03, g: 20, ...sh(from) });
   return out;
 }

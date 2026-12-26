@@ -12,7 +12,9 @@
  * reframing itself is scaled by the most solid body's weight, so a body fading in or out moves the view continuously: the view is a pure function of the frame and the screen, and a seek redraws it exactly. Landscape screens
  * (aspect >= 1) and frames with no bodies get the fitted camera unchanged, so the desktop film is untouched.
  *
- *   phoneView(camera, bodies, { aspect, width, pxPerEm?, maxZoom?, margin?, rise? }) -> camera (span 0 once reframed)
+ *   phoneView(camera, bodies, { aspect, width, pxPerEm?, maxZoom?, margin?, rise?, force? }) -> camera (span 0 once reframed)
+ *     (force: reframe even when aspect >= 1, for the band above a hold sheet, which may be wider than tall; whole: never
+ *     closer than the whole drawing, so a hold keeps the bodies its dials move in view)
  *   bodyPoints(body) -> [[x,y,z]]   corners of a body's bounds in world space (what the view frames)
  *   textEm(body) -> world height of one em of a text body
  */
@@ -75,7 +77,7 @@ export function phoneView(camera, bodies = [], { aspect, width, ...o } = {}) {
   const P = { ...PHONE, ...o };
   const c0 = fit(camera, aspect);
   const live = (bodies ?? []).filter((b) => weight(b.solid ?? 0) > 0);
-  if (!(aspect < 1) || !(width > 0) || !live.length) return c0;
+  if (!(aspect < 1 || o.force) || !(width > 0) || !live.length) return c0;
   const f = norm(sub(c0.look, c0.pos)); const r = norm(cross(f, [0, 1, 0])); const u = cross(r, f);
   const dist0 = Math.hypot(...sub(c0.look, c0.pos)); const th = Math.tan(((c0.fov ?? 42) * Math.PI) / 360);
   const V0 = 2 * dist0 * th * aspect;
@@ -91,10 +93,13 @@ export function phoneView(camera, bodies = [], { aspect, width, ...o } = {}) {
   if (tx) {
     const em = -soft(texts.map((s) => ({ w: s.w, lo: -textEm(s.b), hi: -textEm(s.b) })), 40).hi;
     const legible = (width * em) / P.pxPerEm;
-    const want = clamp(Math.max(legible, tx.hi - tx.lo + 2 * P.margin), V0 / P.maxZoom, V0);
+    const all = soft(spans.map((sp) => ({ w: sp.w, ...sp.x })), 8);
+    // whole: never closer than the whole drawing (a hold: the bodies the dials move must stay in view, letters or not).
+    const allY = P.whole ? soft(spans.map((sp) => ({ w: sp.w, ...sp.y })), 8) : null;
+    const need = P.whole ? Math.max(tx.hi - tx.lo, all.hi - all.lo, (allY.hi - allY.lo + 2 * P.margin) * aspect - 2 * P.margin) : tx.hi - tx.lo;
+    const want = clamp(Math.max(legible, need + 2 * P.margin), V0 / P.maxZoom, V0);
     V = V0 + (want - V0) * Math.max(...texts.map((sp) => sp.w));
     // Centre on the whole drawing (the parts the text describes), as far as keeps every text body in the view.
-    const all = soft(spans.map((sp) => ({ w: sp.w, ...sp.x })), 8);
     const a = tx.hi + P.margin - V / 2; const b = tx.lo - P.margin + V / 2;
     const c = a <= b ? clamp((all.lo + all.hi) / 2, a, b) : (tx.lo + tx.hi) / 2;
     // The view stays within what the fitted camera showed, widened to the text if a text body stands past its edge.
@@ -109,4 +114,24 @@ export function phoneView(camera, bodies = [], { aspect, width, ...o } = {}) {
   const look = c0.look.map((x, d) => x + r[d] * cx + u[d] * cy);
   // span 0: the view is already framed for this screen, so fitting it again (a flight's ends) leaves it as it is.
   return { ...c0, look, pos: look.map((x, d) => x - f[d] * dist), span: 0 };
+}
+
+/**
+ * The phone view while a hold's panel stands over the foot of the screen as a sheet: the frame is framed (phoneView) for
+ * the band of the screen the sheet leaves free, band = [top, bottom] as fractions of the stage's height from its top (the
+ * top bar above, the sheet below), and then shown in that band: the camera backs off by 1 / (bottom - top) and its look
+ * moves so the framed centre sits in the middle of the band. No rise: a hold hides the caption. A landscape screen keeps
+ * phoneView as it is (the desktop panel stands beside the scene, not over it).
+ *   phoneHoldView(camera, bodies, { aspect, width, band: [top, bottom], ...phoneView options }) -> camera (span 0)
+ */
+export function phoneHoldView(camera, bodies = [], { aspect, width, band = [0, 1], ...o } = {}) {
+  if (!(aspect < 1)) return phoneView(camera, bodies, { aspect, width, ...o });
+  const top = clamp(band[0], 0, 0.8); const k = clamp(band[1] - top, 0.2, 1 - top);
+  // force: the band may be wider than tall, yet it is still a phone: frame onto the text as a phone does.
+  const v = phoneView(camera, bodies, { aspect: aspect / k, width, ...o, rise: 0, maxRise: 1, force: true, whole: true });
+  const f = norm(sub(v.look, v.pos)); const r = norm(cross(f, [0, 1, 0])); const u = cross(r, f);
+  const dist = Math.hypot(...sub(v.look, v.pos)) / k; const half = dist * Math.tan(((v.fov ?? 42) * Math.PI) / 360);
+  const yc = 1 - (2 * top + k); // the band's middle in normalised device height (+1 is the top of the screen)
+  const look = v.look.map((x, d) => x - u[d] * yc * half);
+  return { ...v, look, pos: look.map((x, d) => x - f[d] * dist), span: 0 };
 }

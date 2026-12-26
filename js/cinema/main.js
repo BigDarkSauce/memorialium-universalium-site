@@ -14,7 +14,7 @@ import { createPlayer } from './player.js';
 import { createPalace } from './palace.js';
 import { books, bookById, bookIdOf, filmPattern, parentOf, filmHref } from './books/index.js';
 import { fit, bezier3 } from './camera.js';
-import { phoneView } from '../core/cinema/phone.js';
+import { phoneView, phoneHoldView } from '../core/cinema/phone.js';
 import { createFreeCam } from './freecam.js';
 import { createNotes } from './notes.js';
 import { locate } from '../core/cinema/timeline.js';
@@ -72,7 +72,22 @@ async function boot() {
   const free = createFreeCam(document, { onChange: () => { dirty = true; syncFree(); } });
   // The film's camera as this screen frames it: fitted to its span, and on a portrait phone framed again onto the frame's
   // text bodies and raised clear of the caption (js/core/cinema/phone.js); a desktop screen gets the fitted camera.
-  const view = (f) => phoneView(f.camera, f.bodies, { aspect: aspect(), width: stageHost.clientWidth });
+  // While a hold's panel stands over the foot of a phone as a sheet, the frame is framed in the band the sheet leaves free
+  // (between the top bar and the sheet), so the bodies the dials move stay in view (phoneHoldView).
+  const view = (f) => {
+    const band = mode === 'episode' && aspect() < 1 ? holdBand() : null;
+    return band ? phoneHoldView(f.camera, f.bodies, { aspect: aspect(), width: stageHost.clientWidth, band }) : phoneView(f.camera, f.bodies, { aspect: aspect(), width: stageHost.clientWidth });
+  };
+  /** The free band of a phone screen while a hold sheet is open, as fractions of the stage height: [top, bottom], or null. */
+  function holdBand() {
+    const sheet = film?.holdPanel?.el; if (!sheet || sheet.hidden) return null;
+    const st = stageHost.getBoundingClientRect(); if (!(st.height > 0)) return null;
+    const bar = film.root.querySelector('.cine-bar')?.getBoundingClientRect();
+    if (bar && bar.height > 0) { const h = `${Math.round(st.bottom - bar.top)}px`; if (filmEl.style.getPropertyValue('--cine-bar-h') !== h) filmEl.style.setProperty('--cine-bar-h', h); }
+    const sr = sheet.getBoundingClientRect(); const tr = top.getBoundingClientRect();
+    const y0 = Math.min(0.5, Math.max(0, (tr.bottom - st.top) / st.height)); const y1 = Math.min(1, Math.max(y0 + 0.2, (sr.top - st.top) / st.height));
+    return [y0, y1];
+  }
   // In a film the phone view glides (0.3 s) instead of jumping where a film's bodies pop in or out at full solidity or a
   // text body changes its words; the frame itself stays a pure function of time. A seek, a hold's start or a pause in
   // drawing snaps it, so any moment shown after a seek is exactly phoneView of that frame.
@@ -166,12 +181,13 @@ async function boot() {
         // episode's hold understands: a string, a tape, a choice). holdFrame(state, previous, mix, time) -> frame.
         onMove: (s, prev) => { const fr = current ?? episode.holdFrame(prev, prev, 1, seconds()); hold = { s, prev, from: mixed(fr), fromKey: `hold${(flightId += 1)}`, start: seconds() }; dirty = true; },
         onContinue: () => {
-          const fr = holdFrameNow();
+          const fr = holdFrameNow(); f.holdPanel.el?.classList.remove('is-folded');
           bridge = { form: mixed(fr), key: `bridge${(flightId += 1)}`, start: seconds(), dur: 1.4 };
           hold = null; f.holdPanel.close(); f.player.release(episode.hold.id);
         },
       });
     }
+    if (f.holdPanel?.el) addFold(f.holdPanel.el);
     films.set(id, f);
     return f;
   }
@@ -199,7 +215,19 @@ async function boot() {
     bridge = { form: mixed(current), key: `back${(flightId += 1)}`, start: seconds(), dur: 1.4 }; hold = null;
     ret = null; showFilm(f); f.player.seek(t); f.player.play(1); dirty = true; updateHash();
   }
+  /** A phone folds the hold's sheet away to see the whole scene (CSS shows the fold only on narrow screens). It goes last
+   *  in the panel, so the panel's own moves stay its first buttons. */
+  function addFold(panel) {
+    const fold = el('button', 'cine-btn cine-btn--ghost cine-hold__fold', { type: 'button', 'aria-expanded': 'true', 'aria-label': 'Fold the panel away', title: 'Fold the panel away', text: '▾' });
+    fold.addEventListener('click', () => {
+      const open = !panel.classList.toggle('is-folded');
+      fold.setAttribute('aria-expanded', String(open)); fold.textContent = open ? '▾' : '▴';
+      const say = open ? 'Fold the panel away' : 'Open the panel'; fold.setAttribute('aria-label', say); fold.title = say; dirty = true;
+    });
+    panel.append(fold);
+  }
   function openHold(f) {
+    f.holdPanel?.el?.classList.remove('is-folded'); const fb = f.holdPanel?.el?.querySelector('.cine-hold__fold'); if (fb) { fb.textContent = '▾'; fb.setAttribute('aria-expanded', 'true'); }
     const fr = current ?? f.episode.frameAt(f.player.state().t);
     hold = { s: f.episode.hold.start, from: mixed(fr), fromKey: `holdstart${(flightId += 1)}`, start: seconds() };
     f.holdPanel?.open(); dirty = true;

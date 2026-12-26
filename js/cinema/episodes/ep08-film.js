@@ -53,13 +53,13 @@ export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
   function stickBodies(id, numeral, solid, { cx = 0, x0 = null } = {}) {
     const s = x0 === null ? stickAt(numeral, cx) : stickOf(numeral, x0);
     const from = s.notches.length ? s.notches[0] - 0.35 : cx - s.length / 2;
-    return [{ id: `${id}-wood`, kind: 'bar', material: 'root', channel: 2, solid, a: [from, STICK_Y, 0], b: [from + s.length, STICK_Y, 0], thick: STICK_T },
+    return [{ id: `${id}-wood`, kind: 'bar', material: 'wood', channel: 2, solid, a: [from, STICK_Y, 0], b: [from + s.length, STICK_Y, 0], thick: STICK_T },
       ...s.notches.map((x, k) => ({ id: `${id}-n${k}`, kind: 'bar', material: 'iron', channel: 2, solid, a: [x, STICK_Y - 0.2, 0.06], b: [x, STICK_Y + 0.2, 0.06], thick: 0.025 }))];
   }
   function fenceBodies(solid) {
     const out = [];
-    for (let k = 0; k < ROW.count; k += 1) out.push({ id: `post${k}`, kind: 'bar', material: 'root', channel: 2, solid, a: [postX(k), FENCE.y0, 0], b: [postX(k), FENCE.y1, 0], thick: 0.07 });
-    FENCE.rails.forEach((y, r) => out.push({ id: `rail${r}`, kind: 'bar', material: 'root', channel: 2, solid, a: [postX(0) - 0.3, y, 0.08], b: [postX(ROW.count - 1) + 0.3, y, 0.08], thick: 0.04 }));
+    for (let k = 0; k < ROW.count; k += 1) out.push({ id: `post${k}`, kind: 'bar', material: 'wood', channel: 2, solid, a: [postX(k), FENCE.y0, 0], b: [postX(k), FENCE.y1, 0], thick: 0.07 });
+    FENCE.rails.forEach((y, r) => out.push({ id: `rail${r}`, kind: 'bar', material: 'wood', channel: 2, solid, a: [postX(0) - 0.3, y, 0.08], b: [postX(ROW.count - 1) + 0.3, y, 0.08], thick: 0.04 }));
     return out;
   }
   function bodiesAt(scene, local) {

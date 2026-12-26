@@ -90,7 +90,7 @@ const sm = (p) => onFloor(p, { ...SB, L: SL });
 const moves = set('sm', (l) => {
   const out = [ground('sm-floor', { tint: '#4a4136' })];
   const walls = V.MAZE.map(sm);
-  out.push({ id: 'sm-walls', kind: 'tubes', material: 'root', channel: 1, paths: [walls.map((p) => [p[0], p[1] + 0.1, p[2]])], thick: 0.06, g: 120, straight: true });
+  out.push({ id: 'sm-walls', kind: 'tubes', material: 'wood', channel: 1, paths: [walls.map((p) => [p[0], p[1] + 0.1, p[2]])], thick: 0.06, g: 120, straight: true });
   out.push({ id: 'sm-cord', kind: 'tubes', material: 'thread', channel: 2, paths: [V.MAZE_BACK.map((p) => { const q = sm(p); return [q[0], q[1] + 0.2, q[2]]; })], thick: 0.025, g: 100, straight: true, from: 3 });
   out.push({ id: 'sm-knots', kind: 'spheres', material: 'brass', channel: 3, radius: 0.08, points: V.MAZE_BACK.map((p) => { const q = sm(p); return [q[0], q[1] + 0.22, q[2]]; }), g: 40, from: 3 });
   const u = clamp01((l - 17.2) / 4); const legs = V.MAZE_BACK.length - 1; const s = u * legs; const k = Math.min(legs - 1, Math.floor(s));
@@ -118,7 +118,7 @@ const FORK = [-1.2, -0.2];
 const voteSet = set('sv', (l) => {
   const maze = l < 17.2 ? V.VOTE_A : V.VOTE_B; const out = [ground('sv-floor', { tint: '#3d4a2c' })];
   out.push({ id: 'sv-path', kind: 'tubes', material: 'root', channel: 1, paths: [[[FORK[0], FLOOR_Y + 0.05, 2.0], [FORK[0], FLOOR_Y + 0.05, FORK[1]]], [[FORK[0], FLOOR_Y + 0.05, FORK[1]], [FORK[0] - 2.2, FLOOR_Y + 0.05, FORK[1] - 2.0]], [[FORK[0], FLOOR_Y + 0.05, FORK[1]], [FORK[0] + 2.2, FLOOR_Y + 0.05, FORK[1] - 2.0]]], thick: 0.08, g: 120, straight: true });
-  out.push({ id: 'sv-post', kind: 'bar', material: 'root', channel: 1, a: [FORK[0], FLOOR_Y, FORK[1] - 0.2], b: [FORK[0], FLOOR_Y + 1.2, FORK[1] - 0.2], thick: 0.06, g: 30 });
+  out.push({ id: 'sv-post', kind: 'bar', material: 'wood', channel: 1, a: [FORK[0], FLOOR_Y, FORK[1] - 0.2], b: [FORK[0], FLOOR_Y + 1.2, FORK[1] - 0.2], thick: 0.06, g: 30 });
   if (l >= 13.0) [0, 1].forEach((b) => {
     const n = Math.round(maze.piles[b] * 10); const bx = FORK[0] + (b ? 1.1 : -1.1); const bz = FORK[1] - 1.0;
     const pts = Array.from({ length: n }, (_, k) => [bx + 0.16 * ((k % 4) - 1.5), FLOOR_Y + 0.08 + 0.14 * Math.floor(k / 4), bz + 0.05 * (k % 3)]);

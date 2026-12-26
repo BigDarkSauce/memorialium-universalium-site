@@ -20,7 +20,7 @@ export function seesaw(id, c, tilt, { levels = [0.6, 0.6], len = 1.6, from, to, 
   const ends = [[x - dx, top + dy, z], [x + dx, top - dy, z]];
   const out = [
     { id: `${id}-ful`, kind: 'bar', material: 'iron', channel: 1, a: [x, y, z], b: [x, top - 0.04, z], thick: 0.07, g: 24, ...sh(from, to), ...al(alpha) },
-    { id: `${id}-pl`, kind: 'bar', material: 'root', channel: 1, a: ends[0], b: ends[1], thick: 0.06, g: 60, ...sh(from, to), ...al(alpha) },
+    { id: `${id}-pl`, kind: 'bar', material: 'wood', channel: 1, a: ends[0], b: ends[1], thick: 0.06, g: 60, ...sh(from, to), ...al(alpha) },
   ];
   if (pails) ends.forEach((e, k) => {
     out.push({ id: `${id}-p${k}`, kind: 'bowl', material: 'brass', channel: 2, pos: [e[0], e[1] + 0.22, e[2]], radius: 0.2, depth: 0.22, g: 50, ...sh(from, to), ...al(alpha) });
@@ -69,9 +69,9 @@ export function well(id, c, level, { from, to, alpha } = {}) {
   return [
     { id: `${id}-r`, kind: 'slab', material: 'stone', channel: 1, tint: '#6f675d', pos: [x, y + 0.2, z], size: [0.8, 0.4, 0.8], g: 70, ...sh(from, to), ...al(alpha) },
     { id: `${id}-w`, kind: 'water', material: 'water', channel: 2, pos: [x, y + 0.2 + 0.18 * clamp01(level), z], radius: 0.32, ripples: 0.3, g: 60, ...sh(from, to), ...al(alpha) },
-    { id: `${id}-p0`, kind: 'bar', material: 'root', channel: 1, a: [x - 0.38, y + 0.4, z], b: [x - 0.38, y + 1.0, z], thick: 0.04, g: 14, ...sh(from, to), ...al(alpha) },
-    { id: `${id}-p1`, kind: 'bar', material: 'root', channel: 1, a: [x + 0.38, y + 0.4, z], b: [x + 0.38, y + 1.0, z], thick: 0.04, g: 14, ...sh(from, to), ...al(alpha) },
-    { id: `${id}-b`, kind: 'bar', material: 'root', channel: 1, a: [x - 0.42, y + 1.0, z], b: [x + 0.42, y + 1.0, z], thick: 0.04, g: 14, ...sh(from, to), ...al(alpha) },
+    { id: `${id}-p0`, kind: 'bar', material: 'wood', channel: 1, a: [x - 0.38, y + 0.4, z], b: [x - 0.38, y + 1.0, z], thick: 0.04, g: 14, ...sh(from, to), ...al(alpha) },
+    { id: `${id}-p1`, kind: 'bar', material: 'wood', channel: 1, a: [x + 0.38, y + 0.4, z], b: [x + 0.38, y + 1.0, z], thick: 0.04, g: 14, ...sh(from, to), ...al(alpha) },
+    { id: `${id}-b`, kind: 'bar', material: 'wood', channel: 1, a: [x - 0.42, y + 1.0, z], b: [x + 0.42, y + 1.0, z], thick: 0.04, g: 14, ...sh(from, to), ...al(alpha) },
   ];
 }
 

@@ -74,8 +74,8 @@ export function hearth(id, c, orient, burn, { from, to } = {}) {
   for (let k = 0; k < 4; k += 1) {
     const o = -0.36 + 0.24 * k;
     logs.push(orient === 'V'
-      ? { id: `${id}-l${k}`, kind: 'bar', material: 'root', channel: 1, a: [x + o, y + 0.12, z], b: [x + o, y + 0.95, z], thick: 0.06, g: 18, ...sh(from, to) }
-      : { id: `${id}-l${k}`, kind: 'bar', material: 'root', channel: 1, a: [x - 0.5, y + 0.25 + 0.22 * k, z], b: [x + 0.5, y + 0.25 + 0.22 * k, z], thick: 0.06, g: 18, ...sh(from, to) });
+      ? { id: `${id}-l${k}`, kind: 'bar', material: 'wood', channel: 1, a: [x + o, y + 0.12, z], b: [x + o, y + 0.95, z], thick: 0.06, g: 18, ...sh(from, to) }
+      : { id: `${id}-l${k}`, kind: 'bar', material: 'wood', channel: 1, a: [x - 0.5, y + 0.25 + 0.22 * k, z], b: [x + 0.5, y + 0.25 + 0.22 * k, z], thick: 0.06, g: 18, ...sh(from, to) });
   }
   const b = clamp01(burn);
   return [

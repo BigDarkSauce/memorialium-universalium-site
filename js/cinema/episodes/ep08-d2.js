@@ -74,7 +74,7 @@ export const CREDIT = Object.freeze({
 const C = (stands, anchor, material, scene, idea, thing, proof, breaks) => Object.freeze({ stands, anchor, material, scene, maps: Object.freeze([Object.freeze({ idea, thing })]), proof, breaks });
 export const CAST = Object.freeze([
   ...castOf('derive', 'quantifier'),
-  C('S0=0 against axiom 1', 'tally stick', 'root', 'clash', 'S0 names one, 0 names zero; S0=0 contradicts ~S0=0', 'a stick with one notch is not a stick with none', 'tnt.restrict',
+  C('S0=0 against axiom 1', 'tally stick', 'wood', 'clash', 'S0 names one, 0 names zero; S0=0 contradicts ~S0=0', 'a stick with one notch is not a stick with none', 'tnt.restrict',
     'sticks can be compared by eye; TNT only sees two strings, one of them derived by a bent rule'),
   C('a rule with its restriction', 'rubber stamp', 'brass', 'guard', 'generalization may not be pressed on a variable a fantasy holds fixed', 'a stamp kept from pressing where the paper is held down', 'tnt.restrict',
     'a stamp could still be pressed there by hand; a checked derivation simply refuses the line'),

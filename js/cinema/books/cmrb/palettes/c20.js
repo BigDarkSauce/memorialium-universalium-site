@@ -19,6 +19,6 @@ export default P('c20', 'No clock ticks: a population of habituating cells at ma
       ['timed learning of the weights', 'pans under the wheels collecting gold dust from a timed shower', 'c20d1.derivation-gated-1', 'Chip: gold is not conserved in the model; z_i approaches I_US. Values on screen come from the run listed.']),
     C('timed inhibition of reset', 'leash', 'iron', 'c20:watchdog',
       ['timed inhibition of reset', 'a watchdog on a timed leash', 'c20.watchdog', 'Chip: no dog in the brain; the orienting system is a population whose net input is the sum shown on the dial.']),
-    C('cerebellar timing', 'sluice gate', 'root', 'c20:sluice-blocks',
+    C('cerebellar timing', 'sluice gate', 'wood', 'c20:sluice-blocks',
       ['cerebellar timing', 'a dam with timed sluice blocks worn by a teaching stream', 'c20.sluice-blocks', 'Chip: LTD here looks like wear, but LTP restores unused blocks; and an inset shows the cone flash data as the source of the mGluR idea.']),
   ]);

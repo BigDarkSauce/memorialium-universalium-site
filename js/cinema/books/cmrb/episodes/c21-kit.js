@@ -37,7 +37,7 @@ export function clipLine(u, d, [x0, x1, y0, y1]) {
  * A picket fence = one stripe family: wooden rails on the floor along the lines p·u = (k + phase)·s (u at thetaDeg), clipped to
  * the box [0, L]², with a short post at each end. `glow` 0..1 adds gold sparks along every rail (a family firing).
  */
-export function fence(p, { thetaDeg, s, L = 100, phase = 0, box = {}, thick = 0.05, posts = true, mat = 'root', tint = mat === 'root' ? '#c08a4a' : undefined, from, to, alpha } = {}) {
+export function fence(p, { thetaDeg, s, L = 100, phase = 0, box = {}, thick = 0.05, posts = true, mat = 'wood', tint = mat === 'root' ? '#c08a4a' : undefined, from, to, alpha } = {}) {
   const u = [Math.cos(thetaDeg * RAD), Math.sin(thetaDeg * RAD)]; const S = sh(from, to, alpha); const out = [];
   const reach = Math.ceil((L * 1.5) / s) + 1;
   for (let k = -reach; k <= reach; k += 1) {
@@ -103,7 +103,7 @@ export const cog = (id, x, y, radius, teeth, angle, { z = 0, from, to, alpha } =
 /** A wooden surveyor's stake at world (x, z), height h, with a gold cap when matched (cap 0..1) or rust when pulled. */
 export function stake(p, x, z, { h = 0.6, cap = 0, pulled = 0, from, to, alpha } = {}) {
   const S = sh(from, to, alpha); const lean = 0.35 * clamp01(pulled);
-  const out = [{ id: `${p}-s`, kind: 'bar', material: 'root', channel: 1, a: [x, FLOOR_Y + 0.02 + 0.3 * lean, z], b: [x + lean, FLOOR_Y + h + 0.3 * lean, z], thick: 0.045, g: 14, ...S }];
+  const out = [{ id: `${p}-s`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_Y + 0.02 + 0.3 * lean, z], b: [x + lean, FLOOR_Y + h + 0.3 * lean, z], thick: 0.045, g: 14, ...S }];
   if (cap > 0.02) out.push({ id: `${p}-c`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.07, points: [[x + lean, FLOOR_Y + h + 0.05, z]], g: 8, ...sh(from, to, (alpha ?? 1) * clamp01(cap)) });
   return out;
 }

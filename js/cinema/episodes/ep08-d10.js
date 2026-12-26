@@ -127,7 +127,7 @@ const stones = {
     return [
       { id: 'row', kind: 'spheres', material: 'stone', ch: 1, points: upto(ROWN - 1).map((k) => [STONE_X(k), FLOOR + 0.16, 0.6]), radius: 0.16, g: 360 },
       { id: 'block', kind: 'spheres', material: 'stone', ch: 2, points: pts, radius: 0.09, g: 600 },
-      { id: 'stick', kind: 'bar', material: 'root', ch: 1, a: [-3.5, 1.9, 0], b: [2.0, 1.9, 0], thick: 0.09, g: 220 },
+      { id: 'stick', kind: 'bar', material: 'wood', ch: 1, a: [-3.5, 1.9, 0], b: [2.0, 1.9, 0], thick: 0.09, g: 220 },
       { id: 'notches', kind: 'tubes', material: 'iron', ch: 1, paths: upto(ROWN - 1).map((k) => [[STONE_X(k), 1.72, 0.06], [STONE_X(k), 2.08, 0.06]]), thick: 0.02, g: 180 },
     ];
   },
@@ -225,7 +225,7 @@ export const CREDIT = Object.freeze({
 });
 export const CAST = Object.freeze([
   ...castOf('numerals'),
-  C('counting, the ground of the laws', 'tally stick', 'root', 'stones', 'counting the same things in any order gives one number; the laws of + and · rest on that', 'one notch per stone, the same nine whether read from left or right', 'tnt.count',
+  C('counting, the ground of the laws', 'tally stick', 'wood', 'stones', 'counting the same things in any order gives one number; the laws of + and · rest on that', 'one notch per stone, the same nine whether read from left or right', 'tnt.count',
     'stones that merge or split break the picture; ideal numbers never do'),
   C('N!+1 against each number up to N', 'chain', 'iron', 'wheels', 'N!+1 leaves remainder 1 on division by every k from 2 to N', 'a chain of N!+1 links wrapped on a k-tooth wheel leaves one link over', 'tnt.euclid',
     'this is one N at a time; "whatever N is" needs an argument, not a row of wheels'),

@@ -37,8 +37,8 @@ function layout(s, prev, mix) {
     ...gauge('ho-vm', [-1.7, FY + 0.05, 0.4], vm / 2.6, { h: 1.6 }), ...gauge('ho-vd', [-1.2, FY + 0.05, 0.4], vd / 2.6, { h: 1.6 }),
     { ...txt(`main ${f2(vm)}`, [-1.75, FY + 1.85, 0.5], { h: 0.12, ink: 'gold' }), id: 'ho-vmt' },
     { ...txt(`dessert ${f2(vd)}`, [-1.1, FY + 2.05, 0.5], { h: 0.12, ink: 'gold' }), id: 'ho-vdt' },
-    { id: 'ho-post', kind: 'bar', material: 'root', channel: 1, a: [0.3, FY, 0.4], b: [0.3, FY + 1.3, 0.4], thick: 0.05, g: 20 },
-    { id: 'ho-arm', kind: 'bar', material: 'root', channel: 1, a: [0.3, FY + 1.2, 0.4], b: [0.3 - 0.6 * (1 - 2 * p), FY + 1.2 + 0.1, 0.4], thick: 0.06, g: 20 },
+    { id: 'ho-post', kind: 'bar', material: 'wood', channel: 1, a: [0.3, FY, 0.4], b: [0.3, FY + 1.3, 0.4], thick: 0.05, g: 20 },
+    { id: 'ho-arm', kind: 'bar', material: 'wood', channel: 1, a: [0.3, FY + 1.2, 0.4], b: [0.3 - 0.6 * (1 - 2 * p), FY + 1.2 + 0.1, 0.4], thick: 0.06, g: 20 },
     // difference score: two stone columns, before and after (percent choosing the main dish)
     ...gauge('ho-sb', [2.1, FY + 0.05, 0.6], b.before, { h: 1.2, mat: 'gold' }), ...gauge('ho-sa', [2.5, FY + 0.05, 0.6], p, { h: 1.2, mat: 'gold' }),
     { ...txt(`${f1(100 * b.before)}%  →  ${f1(100 * p)}%`, [2.3, FY + 1.5, 0.7], { h: 0.12, ink: 'gold' }), id: 'ho-st' },

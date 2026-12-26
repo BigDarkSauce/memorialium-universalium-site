@@ -45,7 +45,7 @@ void main() {
   gl_PointSize = uSize * uPR * (0.55 + aSeed * 0.9) * (12.0 / max(-mv.z, 0.5));
   gl_Position = projectionMatrix * mv;
 }`;
-// Grain sprites by material (js/core/cinema/materials.js SHAPES): 0 grain, 1 flake, 2 shard, 3 drop, 4 spark, 5 mote, 6 chip.
+// Grain sprites by material (js/core/cinema/materials.js SHAPES): 0 grain, 1 flake, 2 shard, 3 drop, 4 spark, 5 mote, 6 chip, 7 splinter, 8 clod.
 const FRAG = `
 uniform float uGlow;
 varying vec3 vCol; varying float vShape; varying float vSeed;
@@ -72,6 +72,13 @@ void main() {
   } else if (k == 6) {     // chip: a small solid square-ish fleck
     vec2 b = abs(q) * vec2(2.0, 2.4);
     a = smoothstep(0.55, 0.45, max(b.x, b.y));
+  } else if (k == 7) {     // splinter: a long thin sliver of timber with grain lines along it
+    vec2 b = abs(q) * vec2(4.2, 1.15);
+    a = smoothstep(0.55, 0.42, max(b.x, b.y)) * (0.72 + 0.28 * sin(q.x * 46.0 + vSeed * 9.0));
+  } else if (k == 8) {     // clod: a lumpy crumb of earth, lit a little from the upper left
+    float t = atan(q.y, q.x);
+    float d = length(c) * (1.0 + 0.2 * sin(t * 3.0 + vSeed * 13.0) + 0.1 * sin(t * 7.0 + vSeed * 5.0));
+    a = smoothstep(0.5, 0.36, d) * (0.62 + 0.38 * smoothstep(0.42, 0.05, length(c - vec2(-0.1, -0.12))));
   } else {                 // grain: a soft round grain
     float d = length(c);
     float core = smoothstep(0.5, 0.0, d); a = core * core;

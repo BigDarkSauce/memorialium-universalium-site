@@ -13,7 +13,7 @@ export default P('c16', 'Plans are made in targets and differences, not forces: 
   ], [
     C('the difference vector', 'bow', 'brass', 'c16:bow',
       ['the difference vector', 'an archer\'s bow and arrow notch', 'c16.bow', 'At contact the wire drops slack and the scene dims (no resonance glow), contrasted with a small inset of a What-stream bell that rings louder at a match.']),
-    C('synergy, synchrony and speed', 'yoke', 'root', 'c16:yoke',
+    C('synergy, synchrony and speed', 'yoke', 'wood', 'c16:yoke',
       ['synergy, synchrony and speed', 'a team of oxen on one yoke pulling sledges of different distance', 'c16.yoke', 'A ghost yoke appears and is struck out: there is no physical coupling, only the shared drum speed, labelled as a signal.']),
     C('the continuity illusion', 'thread', 'thread', 'c16:continuity',
       ['the continuity illusion', 'a thread pulled through a snowdrift', 'c16.continuity', 'In row 1 the thread inside the snow is drawn as selected snow grains turning gold (selection from noise), not a pre-existing thread.']),

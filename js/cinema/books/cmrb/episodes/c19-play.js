@@ -158,7 +158,7 @@ export const CAST = Object.freeze([
     `a polyvalent object-value cell: value V = R × D, so satiety vetoes any cue (${f2(V.VIVID.product[0])} against ${f2(V.VIVID.product[1])}, where sums give ${f2(V.VIVID.sum[0])})`,
     'a two-key safe deposit lock in a lottery hall: object key and value key; the widest box rings the bell',
     'c19.lottery-lock', 'Overlay of the numbers: product versus sum, and a note that real activities are continuous, not keys.'),
-  part('two mismatch mechanisms', 'seesaw', 'root', 'two-seesaws',
+  part('two mismatch mechanisms', 'seesaw', 'wood', 'two-seesaws',
     `a gated dipole: transmitter y = AB/(A + S); an arousal step rebounds OFF = ABJ(ΔI − A)/((A+I)(A+I+J)) (${f4(V.NOV[0])} at J = 1)`,
     'two seesaws with leaking water pails: one equal gust tips each active seesaw toward its fuller pail',
     'c19.two-seesaws', 'Chip with the computed outputs; seesaws and gravity are only an image of competing rates.'),

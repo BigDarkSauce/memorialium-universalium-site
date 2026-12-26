@@ -186,8 +186,8 @@ const gorge = {
     out.push({ id: 'thread', kind: 'tubes', material: 'thread', ch: 2, paths: thread(local), thick: 0.025, g: 300 });
     const a = BANKS[0][0] + BANK[0] / 2; const b = BANKS[1][0] - BANK[0] / 2;
     out.push({ id: 'cable', kind: 'tubes', material: 'iron', ch: 1, paths: [upto(16).map((k) => { const u = k / 16; return [a + (b - a) * u, 0.2 - 0.4 * 4 * u * (1 - u), 0]; })], thick: 0.11, g: 400 });
-    out.push({ id: 'plank', kind: 'tubes', material: 'root', ch: 1, paths: upto(6).map((j) => [[-0.9 + j * 0.3, -1.05, 1.4], [-0.9 + j * 0.3, -1.05, 1.9]]), thick: 0.05, g: 220 });
-    const I = 7; out.push({ id: 'tally', kind: 'bar', material: 'root', ch: 2, a: [-1.3, 2.4, 0], b: [1.3, 2.4, 0], thick: 0.09, g: 160 });
+    out.push({ id: 'plank', kind: 'tubes', material: 'wood', ch: 1, paths: upto(6).map((j) => [[-0.9 + j * 0.3, -1.05, 1.4], [-0.9 + j * 0.3, -1.05, 1.9]]), thick: 0.05, g: 220 });
+    const I = 7; out.push({ id: 'tally', kind: 'bar', material: 'wood', ch: 2, a: [-1.3, 2.4, 0], b: [1.3, 2.4, 0], thick: 0.09, g: 160 });
     out.push({ id: 'notch', kind: 'tubes', material: 'iron', ch: 2, paths: upto(I - 1).map((j) => { const x = -1.0 + j * 0.3 + Math.floor(j / 3) * 0.12; return [[x, 2.22, 0.06], [x, 2.58, 0.06]]; }), thick: 0.02, g: 140 });
     return out;
   },
@@ -215,7 +215,7 @@ export const CAST = Object.freeze([
     'the brass is our marking; in TNT every line is the same kind of link, none special'),
   C('listing theorems in order', 'ratchet', 'brass', 'mill', 'a mill that turns out every theorem in turn decides a question only if x or ~x must come', 'a wheel that clicks forward one tooth per theorem and never back', 'tnt.mill',
     'a ratchet turns forever without saying when to stop; completeness is what makes the wait finite'),
-  C('a weak proof of a strong fact', 'tally stick', 'root', 'gorge', 'counting I\'s in threes shows MU is no theorem of MIU, by reasoning far weaker than the system', 'a stick with notches grouped in threes, enough to span a small gap', 'tnt.miu',
+  C('a weak proof of a strong fact', 'tally stick', 'wood', 'gorge', 'counting I\'s in threes shows MU is no theorem of MIU, by reasoning far weaker than the system', 'a stick with notches grouped in threes, enough to span a small gap', 'tnt.miu',
     'for MIU the stick suffices; for TNT Gödel shows no tool weaker than TNT can carry its consistency'),
 ]);
 export const PROOFS = Object.freeze({

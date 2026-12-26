@@ -88,7 +88,7 @@ const availability = set('av', (l) => {
     out.push(...well(`av-w${i}`, [WX[i], FY + 0.08, -0.4], p));
     out.push({ ...txt(`p = ${f1(p)}`, [WX[i], FY + 1.25, -0.3], { h: 0.15, ink: 'gold' }), id: `av-p${i}-${p}` });
   });
-  out.push({ id: 'av-post', kind: 'bar', material: 'root', channel: 1, a: [1.3, FY, 0.4], b: [1.3, FY + 1.7, 0.4], thick: 0.05, g: 20 });
+  out.push({ id: 'av-post', kind: 'bar', material: 'wood', channel: 1, a: [1.3, FY, 0.4], b: [1.3, FY + 1.7, 0.4], thick: 0.05, g: 20 });
   out.push(...pebbles('av-pouch', [0.8, FY + 1.55, 0.5], [1.8, FY + 1.55, 0.5], HISTORY.slice(k, k + 5), { alpha: lesion ? 0.25 : 1 }));
   out.push({ ...txt(lesion ? 'pouch removed: each draw starts afresh' : 'the last five draws', [1.3, FY + 1.85, 0.55], { h: 0.12, ink: lesion ? 'rust' : 'chalk' }), id: `av-pt${lesion ? 'L' : ''}` });
   // chance of picking the best, and what no history earns

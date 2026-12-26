@@ -168,10 +168,10 @@ export const CAST = Object.freeze([
   part('the timed response', 'tide', 'water', 'tide-gate',
     'the summed spectral response, present from the cue and largest at the expected time', 'a tide rising from the horn that floods the lock gate only at high water',
     'c20.tide-gate', 'Tides are periodic and global; the timed response is triggered anew by each cue and belongs to it alone.'),
-  part('three competences', 'bow', 'root', 'archer',
+  part('three competences', 'bow', 'wood', 'archer',
     'fast motivated attention, timed responding and timed persistence of attention together', 'an archer whose eye snaps to the target, who holds the draw and releases on a count',
     'c20.archer', 'There is no archer: the three parts are different brain circuits working together.'),
-  part('cerebellar timing', 'sluice gate', 'root', 'sluice-blocks',
+  part('cerebellar timing', 'sluice gate', 'wood', 'sluice-blocks',
     'parallel fibre synapses depressed where their delayed calcium meets the climbing fibre teaching signal', 'a dam whose wooden blocks swell in turn and are worn by a teaching stream',
     'c20.sluice-blocks', 'LTD looks like wear here, but LTP restores unused blocks; and blocks do not swell by calcium.'),
 ]);

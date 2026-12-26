@@ -78,15 +78,15 @@ const archer = set('ar', (l) => {
   const [bx, by, bz] = BOW; const pull = 0.35 * draw;
   const limb = Array.from({ length: 13 }, (_, k) => { const a = -0.9 + (1.8 * k) / 12; return [bx + 0.35 * Math.cos(a) - 0.35, by + 1.0 * Math.sin(a), bz]; });
   const out = [floor('ar-floor'),
-    { id: 'ar-bow', kind: 'band', material: 'root', channel: 1, path: limb, width: 0.07, g: 70 },
+    { id: 'ar-bow', kind: 'band', material: 'wood', channel: 1, path: limb, width: 0.07, g: 70 },
     { id: 'ar-str', kind: 'tubes', material: 'thread', channel: 2, paths: [[limb[0], [bx - 0.35 - pull, by, bz], limb[12]]], thick: 0.012, g: 80, straight: true },
-    { id: 'ar-st', kind: 'bar', material: 'root', channel: 1, a: [bx - 0.2, FLOOR_Y, bz], b: [bx - 0.2, by - 0.9, bz], thick: 0.08, g: 30 },
+    { id: 'ar-st', kind: 'bar', material: 'wood', channel: 1, a: [bx - 0.2, FLOOR_Y, bz], b: [bx - 0.2, by - 0.9, bz], thick: 0.08, g: 30 },
     { id: 'ar-tg', kind: 'disc', material: 'stone', channel: 1, pos: TGT, radius: 0.55, thick: 0.1, g: 80, k: 0.5 },
     { id: 'ar-tc', kind: 'disc', material: 'gold', channel: 3, pos: [TGT[0], TGT[1], TGT[2] + 0.06], radius: 0.16, thick: 0.04, g: 20 },
   ];
   // the arrow: drawn back, then in flight to the target
   const ax0 = bx - 0.35 - pull; const head = l < REL ? [ax0 + 1.1, by, bz] : [ax0 + 1.1 + (TGT[0] - ax0 - 1.1) * fly, by + 0.25 * Math.sin(Math.PI * fly), bz + (TGT[2] - bz) * fly];
-  out.push({ id: 'ar-ar', kind: 'bar', material: 'root', channel: 1, a: [head[0] - 1.1, head[1], head[2]], b: head, thick: 0.025, g: 24 });
+  out.push({ id: 'ar-ar', kind: 'bar', material: 'wood', channel: 1, a: [head[0] - 1.1, head[1], head[2]], b: head, thick: 0.025, g: 24 });
   if (l > REL + 0.9) out.push({ id: 'ar-pth', kind: 'tubes', material: 'brass', channel: 2, paths: [Array.from({ length: 12 }, (_, k) => { const s = k / 11; return [ax0 + 1.1 + (TGT[0] - ax0 - 1.1) * s, by + 0.25 * Math.sin(Math.PI * s), bz + (TGT[2] - bz) * s]; })], thick: 0.012, g: 40 });
   // the eye-lens that snaps to the target, the ratchet that holds the draw, the metronome that releases
   const snap = ease((l - 4.8) / 0.4);

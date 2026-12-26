@@ -13,9 +13,9 @@ export default P('c07', 'Certainty about orientation costs certainty about posit
   ], [
     C('half-wave rectified simple cells', 'valve', 'brass', 'c07:double-filter',
       ['half-wave rectified simple cells', 'two one-way valves feeding one pipe', 'c07.double-filter', 'A card: no light flows across edges; the valve picture stands for adding signals of cells tuned to opposite contrasts.']),
-    C('end gaps', 'timber', 'root', 'c07:end-gaps',
+    C('end gaps', 'timber', 'wood', 'c07:end-gaps',
       ['end gaps', 'a dam built from long timbers that cannot close a narrow end', 'c07.end-gaps', 'A card: no one fits the plug: a competitive circuit makes it (next cluster); and the gap exists only for widths in a range relative to field size.']),
-    C('end cuts', 'seesaw', 'root', 'c07:end-cuts',
+    C('end cuts', 'seesaw', 'wood', 'c07:end-cuts',
       ['end cuts', 'seesaws pinned at the line end', 'c07.end-cuts', 'A card: cells are graded, not binary seesaws; the iron bar marks a boundary that has no visible colour.']),
     C('bipole cells', 'rope bridge', 'thread', 'c07:bipoles',
       ['bipole cells', 'a rope bridge with two anchor rings', 'c07.bipoles', 'A card: bipole firing is graded and lasts only while inputs last; no one throws lines.']),

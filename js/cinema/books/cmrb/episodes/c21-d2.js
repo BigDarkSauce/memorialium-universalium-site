@@ -148,7 +148,7 @@ const NEAR = [[12, 14], [26, 8], [8, 30], [22, 26]];
 const FAR = [[55, 20], [80, 40], [40, 60], [70, 78], [20, 85], [90, 90], [60, 45]];
 const pups = set('gc', (l) => {
   const out = [ground('gc-floor', { tint: '#4f4536' })];
-  out.push({ id: 'gc-wall', kind: 'tubes', material: 'root', channel: 1, paths: [[onFloor([0, 0], AB), onFloor([100, 0], AB), onFloor([100, 100], AB), onFloor([0, 100], AB), onFloor([0, 0], AB)].map((p) => [p[0], p[1] + 0.15, p[2]])], thick: 0.05, g: 120, straight: true });
+  out.push({ id: 'gc-wall', kind: 'tubes', material: 'wood', channel: 1, paths: [[onFloor([0, 0], AB), onFloor([100, 0], AB), onFloor([100, 100], AB), onFloor([0, 100], AB), onFloor([0, 0], AB)].map((p) => [p[0], p[1] + 0.15, p[2]])], thick: 0.05, g: 120, straight: true });
   const nest = onFloor([10, 10], AB);
   out.push({ id: 'gc-nest', kind: 'tubes', material: 'root', channel: 1, paths: Array.from({ length: 9 }, (_, k) => { const a = (k * Math.PI) / 9; return [[nest[0] - 0.45 * Math.cos(a), FLOOR_Y + 0.1, nest[2] - 0.45 * Math.sin(a) * 0.6], [nest[0] + 0.45 * Math.cos(a), FLOOR_Y + 0.18, nest[2] + 0.45 * Math.sin(a) * 0.6]]; }), thick: 0.035, g: 90 });
   out.push(...nodes('gc-near', NEAR, { box: AB, radius: 0.22, mat: 'gold', from: 1 }));

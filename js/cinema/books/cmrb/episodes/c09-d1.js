@@ -123,7 +123,7 @@ export const CAST = Object.freeze([
   part('exogenous arousal', 'rope', 'thread', 'thought-experiment-3',
     'net input to the arousal node ρ|I| − |X*|: zero with no input, never positive when X* = I; an endogenous e − |X*| fires when F1 is silent', 'a bell rope pulled by the incoming mail, held still by the weight of letters on the table',
     'c09d1.rope', 'No rope is pulled: the input excites the arousal node directly, and F1 activity inhibits it.'),
-  part('the gated dipole field', 'seesaw', 'root', 'thought-experiment-4',
+  part('the gated dipole field', 'seesaw', 'wood', 'thought-experiment-4',
     'an arousal step rebounds only habituated active dipoles; held-off categories release their share to the rest', 'a row of seesaws: only those already pressed down flip when the ground is shaken',
     'c09d1.seesaw', 'Seesaws flip by weight; dipoles rebound by depleted transmitter, and the field is recurrent and normalised.'),
   part('medium-term memory', 'millrace', 'water', 'medium-term',
@@ -222,7 +222,7 @@ const te3 = set('t3', (l) => {
   return [
     ...table('t3'),
     ...letterOn('t3-E', V.EF.E, [-3.2, 0.1, 0]),
-    { id: 't3-frame', kind: 'bar', material: 'root', channel: 1, a: [2.9, TABLE_Y, -0.6], b: [2.9, 2.5, -0.6], thick: 0.06, g: 40 },
+    { id: 't3-frame', kind: 'bar', material: 'wood', channel: 1, a: [2.9, TABLE_Y, -0.6], b: [2.9, 2.5, -0.6], thick: 0.06, g: 40 },
     bell('t3-bell', [2.9, 2.35, -0.3], ring, { radius: 0.3, depth: 0.34 }),
     { id: 't3-rope', kind: 'tubes', material: 'thread', channel: 2, paths: [[[2.9, 2.0, -0.3], [2.9, 0.4 - pull, -0.2], [2.2, -0.6 - pull, 0.3]]], thick: 0.03, g: 120 },
     ...RINGS.map((x, i) => ({ id: `t3-r${i}`, kind: 'disc', material: 'gold', channel: 1, pos: [x, 1.25 + 0.06 * Math.sin(l * 9 + i) * (ring ? 1 : 0), -0.5], radius: 0.24, thick: 0.06, g: 40 })),
@@ -247,8 +247,8 @@ const te4 = set('t4', (l) => {
     floor('t4-floor', { size: [12, 0.06, 5] }),
     ...SX.flatMap((x, i) => [
       { id: `t4-w${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#a0927f', pos: [x, FY + 0.3, 0], rot: [0, 0, Math.PI / 4], size: [0.45, 0.45, 0.45], g: 30 },
-      { id: `t4-s${i}`, kind: 'bar', material: 'root', channel: 2, a: [x - 0.62 * Math.cos(tilt(i)), FY + 0.66 - 0.62 * Math.sin(tilt(i)), 0], b: [x + 0.62 * Math.cos(tilt(i)), FY + 0.66 + 0.62 * Math.sin(tilt(i)), 0], thick: 0.09, g: 50 },
-      { id: `t4-seat${i}`, kind: 'bar', material: 'root', channel: 2, a: [x - 0.55 * Math.cos(tilt(i)), FY + 0.7 - 0.55 * Math.sin(tilt(i)), 0], b: [x - 0.55 * Math.cos(tilt(i)), FY + 0.95 - 0.55 * Math.sin(tilt(i)), 0], thick: 0.06, g: 20 },
+      { id: `t4-s${i}`, kind: 'bar', material: 'wood', channel: 2, a: [x - 0.62 * Math.cos(tilt(i)), FY + 0.66 - 0.62 * Math.sin(tilt(i)), 0], b: [x + 0.62 * Math.cos(tilt(i)), FY + 0.66 + 0.62 * Math.sin(tilt(i)), 0], thick: 0.09, g: 50 },
+      { id: `t4-seat${i}`, kind: 'bar', material: 'wood', channel: 2, a: [x - 0.55 * Math.cos(tilt(i)), FY + 0.7 - 0.55 * Math.sin(tilt(i)), 0], b: [x - 0.55 * Math.cos(tilt(i)), FY + 0.95 - 0.55 * Math.sin(tilt(i)), 0], thick: 0.06, g: 20 },
     ]),
     ...V.REALLOC.before.map((x, j) => gauge(`t4-g${j}`, [2.8 + j * 0.45, FY, 0.2], mix(x, V.REALLOC.after[j], realloc), { scale: 2.6, from: 1 })),
     ...slate('t4-slate', [-0.6, 1.75, -0.5], [

@@ -134,7 +134,7 @@ const windows = set('sw', (l) => {
     out.push({ id: `sw-mu${i}`, ...txt(`μ ${f1(V.MUS[i])}`, [x, FLOOR_Y + 0.3 + H + 0.34, 0.3], { h: 0.13, ink: 'chalk', from: 1 }) });
     out.push({ id: `sw-w${i}`, ...txt(`${f1(w.window)}`, [x, FLOOR_Y + 0.3 + H + 0.12, 0.3], { h: 0.14, ink: 'gold', from: 1 }) });
   });
-  out.push({ id: 'sw-fence', kind: 'tubes', material: 'root', channel: 1, paths: Array.from({ length: 27 }, (_, k) => [[-5.2 + k * 0.4, FLOOR_Y + 0.05, FENCE_Z - 0.3], [-5.2 + k * 0.4, FLOOR_Y + 0.4, FENCE_Z - 0.3]]), thick: 0.03, g: 80 });
+  out.push({ id: 'sw-fence', kind: 'tubes', material: 'wood', channel: 1, paths: Array.from({ length: 27 }, (_, k) => [[-5.2 + k * 0.4, FLOOR_Y + 0.05, FENCE_Z - 0.3], [-5.2 + k * 0.4, FLOOR_Y + 0.4, FENCE_Z - 0.3]]), thick: 0.03, g: 80 });
   out.push(...board('sw-sl', [0, 1.4, -2.2], [
     'window = active time × running speed',
     `μ = 1: ${f3(V.WINDOWS[0].peak)} peak, ${f1(V.WINDOWS[0].window)} cm    μ = 0.1: ${f3(V.WINDOWS[9].peak)}, ${f1(V.WINDOWS[9].window)} cm`,

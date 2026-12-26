@@ -153,7 +153,7 @@ const gastrula = set('bg', (l) => {
     floor('bg-floor'),
     { id: 'bg-wall', kind: 'band', material: 'wax', channel: 1, path: ringPath(0.9 * contract), width: 0.22, closed: true, g: 200 },
     { id: 'bg-cells', kind: 'spheres', material: 'glass', channel: 3, radius: 0.13, points: cells.map(([x, y]) => [x, y, 0.1]), g: 30 },
-    { id: 'bg-posts', kind: 'bar', material: 'root', channel: 2, a: [POSTS[0][0], POSTS[0][1], 0.1], b: [POSTS[4][0], POSTS[4][1] + 0.05, 0.1], thick: 0.06, g: 40 },
+    { id: 'bg-posts', kind: 'bar', material: 'wood', channel: 2, a: [POSTS[0][0], POSTS[0][1], 0.1], b: [POSTS[4][0], POSTS[4][1] + 0.05, 0.1], thick: 0.06, g: 40 },
     { id: 'bg-pods', kind: 'tubes', material: 'leaf', channel: 2, paths: cells.flatMap(([x, y], i) => POSTS.filter((_, j) => (i + j) % 2 === 0 || STICKY[j] > 0.5).map(([px, py]) => [[x, y, 0.1], [x + (px - x) * 0.5, y + (py - y) * 0.5 * reach + 0.1, 0.15], [x + (px - x) * reach, y + (py - y) * reach * (1 - 0.6 * contract), 0.1]])), thick: 0.02, g: 160, from: 1 },
     { id: 'bg-honey', ...cloud('honey', [BC[0], POSTS[2][1], 0.2], [0.5, 0.25, 0.2], { g: 120, from: 1 }) },
     { id: 'bg-ax', kind: 'bar', material: 'iron', channel: 1, a: [tx(0), ty(0), 0.2], b: [tx(40), ty(0), 0.2], thick: 0.02, g: 20, from: 4 },

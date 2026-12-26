@@ -21,6 +21,8 @@
  *                camera?, createHold? | dials?, ...anything the panel reads (goal, judge, readout, title) }
  *     layout gives pieces exactly as a set's layout does (bodies only: their solidity is `alpha`, default 1); the grains
  *     stay as the film's frame had them at the hold, so a piece should use the channel its scene's piece used there.
+ *     With grains: true the hold's grains re-form as well: each state's formation is the floor and its layout's pieces
+ *     (grain-only pieces too, such as a sand heap of kind 'cloud' with body: false), and a move flows between them.
  *     The film then carries hold (this object, given to the panel), holdFrame(state, prev, mix, time) (a frame: mix runs
  *     0 to 1 over a move, time is real seconds) and createHold (hold.createHold, or the generic dial panel
  *     js/cinema/dial-hold.js when hold.dials is given). A PLAY hold with no kit hold, or a kit hold the PLAY never
@@ -149,7 +151,11 @@ function createKitForms({ glyph, n, play, sets }) {
     const w = where.get(key); if (!w) throw new RangeError(`no formation "${key}"`);
     const { s, k } = w; const next = s.shots[k + 1]?.at ?? s.dur;
     const rest = Math.min(next - 0.05, s.shots[k].at + (s.shots[k].dur ?? 0) + 0.6);
-    const pieces = sets[s.id].layout(rest).filter((p) => (p.from ?? 0) <= k && k < (p.to ?? Infinity) && p.grains !== false);
+    return fromPieces(sets[s.id].layout(rest).filter((p) => (p.from ?? 0) <= k && k < (p.to ?? Infinity)));
+  }
+  /** A formation of the floor and the given pieces' grains (pieces with grains: false add none). */
+  function fromPieces(all) {
+    const pieces = all.filter((p) => p && p.grains !== false);
     const want = pieces.map((p) => p.g ?? DEFAULT_G[p.kind] * (p.kind === 'text' ? [...p.text].filter((c) => c.trim()).length : p.kind === 'spheres' ? Math.min(8, p.points.length) : 1));
     const tot = want.reduce((a, b) => a + b, 0); const scale = tot > budget ? budget / tot : 1;
     const f = copyForm(floor); let at = 0;
@@ -161,7 +167,7 @@ function createKitForms({ glyph, n, play, sets }) {
     });
     return f;
   }
-  return { get(key) { if (!cache.has(key)) cache.set(key, Object.freeze(make(key))); return cache.get(key); } };
+  return { get(key) { if (!cache.has(key)) cache.set(key, Object.freeze(make(key))); return cache.get(key); }, fromPieces };
 }
 
 export const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
@@ -215,7 +221,7 @@ export function makeDive({ play, sets, credit, index = indexOf(play), glyph = gl
   }
   const film = makeFilm({ play: P, forms, labelsAt, bodiesAt, credit, index });
   const models = Object.fromEntries(play.scenes.map((s) => [s.id, s.model ?? sets[s.id]?.model]).filter(([, m]) => m));
-  return withHold(withModels(film, models), hold, models);
+  return withHold(withModels(film, models), hold, models, forms);
 }
 
 /** Pieces as bodies at full (or `alpha`) solidity, keyed by `${prefix}.${i}` unless they carry an id. */
@@ -232,7 +238,7 @@ function piecesToBodies(pieces, prefix) {
 }
 
 /** The kit's interactive hold (see the header): the film waits at the PLAY hold and draws holdFrame while the learner moves. */
-function withHold(film, hold, models = {}) {
+function withHold(film, hold, models = {}, forms = null) {
   const ids = film.ep.holds.map((h) => h.id);
   if (!hold) {
     if (ids.length) throw new RangeError(`${film.play.id}: the screenplay holds at "${ids.join('", "')}" but makeDive was given no hold`);
@@ -244,12 +250,27 @@ function withHold(film, hold, models = {}) {
   if (!createHold) throw new RangeError(`${film.play.id}: hold "${hold.id}" needs createHold or dials`);
   const t = film.ep.holds[0].t; const base = film.frameAt(t); const { scene } = locate(film.ep, t);
   const m = models[scene.id];
+  // hold.grains: the hold's grains re-form too (sand heaps that grow as a dial turns): a state's formation is the floor and
+  // its layout's pieces, built once per state (a small cache keeps the frame pure and cheap), and a move flows from the
+  // previous state's formation into the new one over mix.
+  const grainCache = new Map();
+  function formOf(s) {
+    const key = `hold.${hold.id}.${JSON.stringify(s)}`;
+    if (!grainCache.has(key)) {
+      if (grainCache.size >= 64) grainCache.delete(grainCache.keys().next().value);
+      grainCache.set(key, Object.freeze(forms.fromPieces(hold.layout(s, s, 1, 0) ?? [])));
+    }
+    return { key, form: grainCache.get(key) };
+  }
   function holdFrame(state, prev, mix, time) {
+    const grains = hold.grains && forms ? { a: formOf(prev ?? state), b: formOf(state) } : null;
     const camera = drift(hold.camera ?? base.camera, time, 0.5);
     const labels = (hold.labels?.(state, prev, mix, time) ?? []).filter((l) => l && l.text).map((l) => ({ tone: 'light', size: 'sm', alpha: 1, ...l }));
     if (m) { const { text, ...place } = typeof m === 'string' ? { text: m } : m; labels.push(modelBadge(camera, text, 1, scene.id, place)); }
     return {
-      from: base.to, to: base.to, fromKey: base.toKey, toKey: base.toKey, mix: 1, lift: 0, stagger: 0, jitter: 1, time, size: base.size, glow: 1,
+      ...(grains ? { from: grains.a.form, to: grains.b.form, fromKey: grains.a.key, toKey: grains.b.key, mix, lift: 0.3, stagger: 0.3 }
+        : { from: base.to, to: base.to, fromKey: base.toKey, toKey: base.toKey, mix: 1, lift: 0, stagger: 0 }),
+      jitter: 1, time, size: base.size, glow: 1,
       camera, labels, bodies: piecesToBodies(hold.layout(state, prev, mix, time), `hold.${hold.id}`),
     };
   }
