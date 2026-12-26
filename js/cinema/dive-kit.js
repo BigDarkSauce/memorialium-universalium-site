@@ -29,6 +29,7 @@
  *     js/cinema/dial-hold.js when hold.dials is given). A PLAY hold with no kit hold, or a kit hold the PLAY never
  *     reaches, is refused: the film would stop and wait for a move nobody can make.
  */
+import { cells, cellWidth, textWidth } from '../core/cinema/type.js';
 import { build, span, locate } from '../core/cinema/timeline.js';
 import { solidity } from '../core/cinema/bodies.js';
 import { markBody, MATERIALS } from '../core/cinema/materials.js';
@@ -44,7 +45,7 @@ export const FLOOR = -1.9;
 const TONES = new Map();
 const toneOf = (m) => { if (!TONES.has(m)) TONES.set(m, hex(MATERIALS[m].color)); return TONES.get(m); };
 const DEFAULT_G = { slab: 260, bar: 90, spheres: 50, disc: 160, lens: 180, gear: 260, tubes: 160, band: 360, grid: 260, text: 70, water: 420, bowl: 200, lathe: 160, extrude: 120, ring: 30, chain: 16, cloud: 400 };
-const KIT_KEYS = new Set(['g', 'k', 'from', 'to', 'alpha', 'grains', 'body', 'tone', 'delay', 'float']);
+const KIT_KEYS = new Set(['g', 'k', 'from', 'to', 'alpha', 'grains', 'body', 'tone', 'delay']);
 
 /** Euler XYZ as three.js applies it: v' = Rx Ry Rz v. */
 export function rotate(v, rot) {
@@ -58,7 +59,7 @@ export function rotate(v, rot) {
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const lerp = (a, b, u) => a.map((x, d) => x + (b[d] - x) * u);
 /** Width of a string as a text body draws it (an em of 0.6 height for mono, 0.5 for serif). */
-export const textWidth = (s, height, font = 'mono') => s.length * height * (font === 'serif' ? 0.5 : 0.6);
+export { textWidth };
 
 function polyAt(pts, s) { // s in 0..1 by arc length
   const len = [0]; for (let i = 1; i < pts.length; i += 1) len.push(len[i - 1] + Math.hypot(...pts[i].map((x, d) => x - pts[i - 1][d])));
@@ -137,10 +138,10 @@ export function sample(p, j, count, at, letter) {
       return add(pos, rotate([rr * Math.cos(a), -p.depth * Math.cos((u * Math.PI) / 2), rr * Math.sin(a)], p.rot));
     }
     case 'text': {
-      const chars = [...p.text]; const live = chars.map((ch, i) => (ch.trim() ? i : -1)).filter((i) => i >= 0);
+      const chars = cells(p.text); const live = chars.map((ch, i) => (ch.trim() ? i : -1)).filter((i) => i >= 0);
       if (!live.length) return pos;
       const per = Math.max(1, Math.floor(count / live.length)); const ci = live[Math.min(live.length - 1, Math.floor(j / per))]; const jj = j % per;
-      const h = p.height ?? 0.6; const em = h * (p.font === 'serif' ? 0.5 : 0.6); const w = chars.length * em;
+      const h = p.height ?? 0.6; const em = h * cellWidth(p.font); const w = chars.length * em;
       const x0 = p.align === 'left' ? 0 : p.align === 'right' ? -w : -w / 2;
       const pts = letter(chars[ci], per, h * 0.72, 7 + ci);
       const s = [x0 + (ci + 0.5) * em + pts[jj * 3], pts[jj * 3 + 1], pts[jj * 3 + 2] * 0.2];

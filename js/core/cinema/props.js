@@ -13,6 +13,8 @@
  *   jar(id, { foot, height, radius, level, liquid }) -> at { surface }   a glass jar holding a level of liquid
  *   hourglass(id, { foot, height, done }) -> at { neck }                 done 0..1 of the sand has run; its volume is conserved
  *   board(id, { pos, size, tilt? }) -> at { face }                       a writing slate in a wooden frame on an easel's legs
+ *   funnel(id, { foot, height, radius, spout, spoutH, wall }) -> at { mouth, spout }   a glass funnel: a cone over a spout
+ *   divingBell(id, { foot, height, radius, wall }) -> at { top, rim }    a glass diving bell, open below, closed and domed above
  */
 const { cos, sin, hypot, PI } = Math;
 const V = (a, b) => a.map((x, i) => x + b[i]);
@@ -146,4 +148,19 @@ export function hourglass(id, { foot, height = 1.2, done = 0.5, tint = '#e2b877'
   ] };
 }
 
-export const PROPS = Object.freeze({ balance, bell, lantern, column, jar, board, hourglass });
+/** A glass funnel, the foot of its spout at foot: a thin wall that runs up the spout, out along the cone to the mouth and back down inside. */
+export function funnel(id, { foot, height = 1.3, radius = 0.8, spout = 0.1, spoutH = 0.35, wall = 0.025, ...t }) {
+  const H = height; const R = radius; const r = spout; const s = Math.min(spoutH, H * 0.8); const w = wall;
+  return { at: { mouth: V(foot, [0, H, 0]), spout: foot }, pieces: [
+    turned(`${id}-glass`, 'glass', foot, [[r, 0], [r, s], [R, H], [R - w, H], [r - w, s], [r - w, 0]], { channel: 2, g: 90, ...t }),
+  ] };
+}
+
+/** A glass diving bell standing on its open rim at foot: straight sides, a shoulder, a dome closed at the top. */
+export function divingBell(id, { foot, height = 1.2, radius = 0.7, wall = 0.03, ...t }) {
+  const H = height; const R = radius; const w = wall;
+  const profile = [[R, 0], [R, H * 0.55], [R * 0.8, H * 0.85], [R * 0.35, H * 0.98], [0, H], [0, H - w], [R * 0.35 - w, H * 0.98 - w], [R * 0.8 - w, H * 0.85 - w], [R - w, H * 0.55], [R - w, 0]];
+  return { at: { top: V(foot, [0, H, 0]), rim: foot }, pieces: [turned(`${id}-glass`, 'glass', foot, profile, { channel: 2, g: 120, ...t })] };
+}
+
+export const PROPS = Object.freeze({ balance, bell, lantern, column, jar, board, hourglass, funnel, divingBell });

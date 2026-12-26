@@ -3,7 +3,7 @@
  * fantasy). Every line on a tablet is a line hilbert.js built and checked; every lamp is the checker's verdict; the tally
  * sticks are as long as the computed derivations (./gf04-values.js).
  */
-import { set, lab, win, ease, txt, slate, mill, floor, strike, plate, tablet, press, strip, pool, bell, tally, litAt, GREEN, FLOOR_Y } from './gf04-kit.js';
+import { set, lab, win, ease, txt, words, standingMill, floor, strike, plate, tablet, press, strip, pool, bell, tally, litAt, afloat, post, GREEN, FLOOR_Y } from './gf04-kit.js';
 import * as V from './gf04-values.js';
 
 // ================================================ system =================================================================
@@ -13,16 +13,16 @@ const system = set('sy', (l) => {
   const pressDown = Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (l - 17.8) / 1.4))));
   return [
     floor('sy-floor'),
-    ...mill([-4.7, 0.4, -0.6], l, { r: 0.85 }),
-    ...PLATES.flatMap(([k, s, y]) => plate(`sy-${k}`, [PX, y, -0.4], k, s, { w: PW, lit: (k === 'K' && l > 8.4 && l < 16.6) || l > 20.6 })),
-    ...strip('sy-yes', [-0.6, -0.65, 0], V.K_YES.f, { from: 1 }),
-    { id: 'sy-yesl', kind: 'spheres', material: 'glass', channel: 2, points: [[0.75, -0.65, 0.05]], radius: 0.09, g: 20, tint: GREEN, from: 1 },
-    ...strip('sy-no', [-0.6, -1.3, 0], V.K_NO.f, { from: 2, ink: 'rust' }),
-    strike('sy-nox', [-0.6, -1.3, 0.12], V.K_NO.f, 0.2, { from: 2 }),
+    ...standingMill([-4.7, 0.4, -0.6], l, { r: 0.85, id: 'sy-millp' }),
+    ...PLATES.flatMap(([k, s, y]) => afloat(plate(`sy-${k}`, [PX, y, -0.4], k, s, { w: PW, lit: (k === 'K' && l > 8.4 && l < 16.6) || l > 20.6 }))),
+    ...afloat([
+      ...strip('sy-yes', [-0.6, -0.65, 0], V.K_YES.f, { from: 1 }),
+      { id: 'sy-yesl', kind: 'spheres', material: 'glass', channel: 2, points: [[0.75, -0.65, 0.05]], radius: 0.09, g: 20, tint: GREEN, from: 1 },
+      ...strip('sy-no', [-0.6, -1.3, 0], V.K_NO.f, { from: 2, ink: 'rust' }),
+      strike('sy-nox', [-0.6, -1.3, 0.12], V.K_NO.f, 0.2, { from: 2 }),
+    ]),
     ...press('sy-pr', [4.4, FLOOR_Y + 0.03, -0.2], pressDown, { from: 3, w: 1.8, hh: 2.0 }),
-    ...strip('sy-c', [3.6, -0.75, 0.3], 'C', { from: 3 }),
-    ...strip('sy-cb', [5.2, -0.75, 0.3], 'C → B', { from: 3 }),
-    ...strip('sy-b', [4.4, -1.5, 0.35], 'B', { from: 3, alpha: win(l, 19.0, 19.6) }),
+    ...afloat([...strip('sy-c', [3.6, -0.75, 0.3], 'C', { from: 3 }), ...strip('sy-cb', [5.2, -0.75, 0.3], 'C → B', { from: 3 }), ...strip('sy-b', [4.4, -1.5, 0.35], 'B', { from: 3, alpha: win(l, 19.0, 19.6) })]),
   ];
 }, (l, end) => [
   lab('m', 'the mill of rules (gf01)', [-4.7, -0.85, 0.6], { tone: 'dim', size: 'xs', alpha: end(1.2) }),
@@ -39,9 +39,9 @@ const identity = set('id', (l) => {
   const sway = 0.08 * Math.sin(l * 2.3);
   return [
     floor('id-floor'),
-    ...plate('id-S', [-2.6, 2.3, -0.5], 'S', V.SCHEMAS.S, { h: 0.15, lit: cur === 0 }),
-    ...plate('id-K', [3.3, 2.3, -0.5], 'K', V.SCHEMAS.K, { h: 0.15, lit: cur === 1 || cur === 3 }),
-    ...tablet('id-t', [0.2, 0.1, 0], V.ID, { h: 0.18, froms: (i) => i + 1, checked: (i) => l > ID_T[i] + 1.4, lit: (i) => i === cur }),
+    ...afloat([...plate('id-S', [-2.6, 2.3, -0.5], 'S', V.SCHEMAS.S, { h: 0.15, lit: cur === 0 }), ...plate('id-K', [3.3, 2.3, -0.5], 'K', V.SCHEMAS.K, { h: 0.15, lit: cur === 1 || cur === 3 })]),
+    ...afloat(tablet('id-t', [0.2, 0.1, 0], V.ID, { h: 0.18, froms: (i) => i + 1, checked: (i) => l > ID_T[i] + 1.4, lit: (i) => i === cur })),
+    post('id-handp', [-4.6 + sway, 1.25, 0.6], { material: 'brass', thick: 0.03, over: 0.02, from: 6 }),
     { id: 'id-hand', kind: 'bar', material: 'brass', channel: 2, a: [-4.6 + sway, 1.25, 0.6], b: [-3.6 + sway, 0.75, 0.4], thick: 0.04, g: 40, from: 6 },
     { id: 'id-tip', kind: 'spheres', material: 'brass', channel: 2, points: [[-3.6 + sway, 0.75, 0.4]], radius: 0.07, g: 20, from: 6 },
   ];
@@ -57,9 +57,8 @@ const identity = set('id', (l) => {
 const TESTS = ['1  is it one of the hypotheses?', '2  an instance of K, S or N?', '3  pressed: C and C → it above?'];
 const checker = set('ck', (l) => [
   floor('ck-floor'),
-  ...slate([0, 1.75, -0.4], TESTS, { h: 0.22, ink: 'chalk', inks: TESTS.map((_, i) => (l > 0.6 + i * 1.2 && l < 8.8 ? 'gold' : 'chalk')), align: 'left', w: 6.0 }),
-  ...tablet('ck-f', [0, -0.45, 0], V.FAKE, { h: 0.24, from: 1, checked: (i) => i < 2, bad: (i) => i === 2 && l > 12.4 }),
-  strike('ck-x', [-0.2, -0.45 - 0.24 * 1.62, 0.2], '3  p    MP 1,2', 0.24, { from: 1, alpha: win(l, 12.6, 13.2) }),
+  ...words([0, 1.75, -0.4], TESTS, { h: 0.22, ink: 'chalk', inks: TESTS.map((_, i) => (l > 0.6 + i * 1.2 && l < 8.8 ? 'gold' : 'chalk')), align: 'left', w: 6.0 }),
+  ...afloat([...tablet('ck-f', [0, -0.45, 0], V.FAKE, { h: 0.24, from: 1, checked: (i) => i < 2, bad: (i) => i === 2 && l > 12.4 }), strike('ck-x', [-0.2, -0.45 - 0.24 * 1.62, 0.2], '3  p    MP 1,2', 0.24, { from: 1, alpha: win(l, 12.6, 13.2) })]),
 ], (l, end) => [
   lab('dec', 'each test finite: checking is decidable', [0, 0.6, 0.4], { tone: 'light', size: 'xs', alpha: end(4.8) * win(l, 4.8, 5.4, 8.4, 8.8) }),
   lab('why', 'no earlier line ends in "→ p"', [3.2, -0.85, 0.4], { tone: 'ember', size: 'sm', alpha: end(13.4) }),
@@ -77,7 +76,7 @@ const bellScene = set('be', (l) => [
   { id: 'be-beam', kind: 'bar', material: 'wood', channel: 1, a: [-5.1, 2.6, -0.5], b: [-2.4, 2.6, -0.2], thick: 0.08, g: 60 },
   ...bell('be-b', -2.6, bellY(l), 2.6, { z: -0.2 }),
   txt('A', [-2.6, bellY(l) + 0.42, 0.25], { h: 0.36, ink: 'wax' }),
-  ...slate([2.6, 1.3, -0.3], CASES, { h: 0.17, ink: 'chalk', align: 'left', inks: CASES.map((_, i) => (litAt(l, [8.8, 13.0, 17.2]) === i ? 'gold' : 'chalk')), w: 5.4 }),
+  ...words([2.6, 1.3, -0.3], CASES, { h: 0.17, ink: 'chalk', align: 'left', inks: CASES.map((_, i) => (litAt(l, [8.8, 13.0, 17.2]) === i ? 'gold' : 'chalk')), w: 5.4 }),
   txt('Γ, A ⊢ B   ⟹   Γ ⊢ A → B', [2.6, -0.2, 0.2], { h: 0.24, ink: 'gold' }),
 ], (l, end) => [
   lab('down', 'lowering the bell: assume A', [-2.6, 1.0, 0.6], { tone: 'light', size: 'xs', alpha: end(5.0) * win(l, 5.0, 5.6, 8.6, 9.0) }),
@@ -98,7 +97,7 @@ const transform = set('tr', (l) => {
     ...bell('tr-b', -4.0, by, 2.6, { z: -0.2, r: 0.7 }),
     txt('A = p', [-4.0, by + 0.32, 0.25], { h: 0.2, ink: 'wax', alpha: 1 - win(l, 20.6, 21.0) }),
     txt('p', [-4.0, bareY, 0.25], { h: 0.3, ink: 'rust', from: 4 }),
-    ...tablet('tr-t', [1.6, 0.35, 0], V.DED_ROWS, { h: 0.17, gap: 1.55, froms: (i) => groupOf(i) + 1, checked: (i) => l > 17.2, lit: (i) => litAt(l, GROUPS.map((g) => g[2])) === groupOf(i) && l < 17.2 }),
+    ...afloat(tablet('tr-t', [1.6, 0.35, 0], V.DED_ROWS, { h: 0.17, gap: 1.55, froms: (i) => groupOf(i) + 1, checked: (i) => l > 17.2, lit: (i) => litAt(l, GROUPS.map((g) => g[2])) === groupOf(i) && l < 17.2 })),
   ];
 }, (l, end) => [
   lab('g1', 'p → p (A itself)', [6.3, 0.35 + 0.17 * 1.55 * 3, 0.3], { tone: 'gold', size: 'xs', alpha: end(5.0) }),
@@ -113,8 +112,9 @@ const TALLY_Y = [1.5, 0.8, 0.1, -0.6];
 const TALLY_T = [2.6, 9.8, 10.6, 11.4];
 const fantasy = set('fa', (l) => [
   floor('fa-floor'),
+  post('fa-post', [TX0 - 0.06, TALLY_Y[0] + 0.12, 0], { thick: 0.06 }),
   ...V.HS.lengths.flatMap((n, i) => tally(`fa-t${i}`, TX0, TALLY_Y[i], n * PER, n, { from: i ? 1 : 0 })),
-  ...slate([3.9, 0.55, -0.3], V.ND_STEPS, { h: 0.17, ink: 'chalk', align: 'left', inks: V.ND_STEPS.map(() => (l > 12.8 ? 'gold' : 'chalk')), from: 2, w: 3.0 }),
+  ...words([3.9, 0.55, -0.3], V.ND_STEPS, { h: 0.17, ink: 'chalk', align: 'left', inks: V.ND_STEPS.map(() => (l > 12.8 ? 'gold' : 'chalk')), from: 2, w: 3.0 }),
 ], (l, end) => [
   ...['r from p, p → q, q → r', 'discharge p', 'discharge q → r', 'discharge p → q'].map((s, i) => lab(`tl${i}`, s, [TX0 + 0.1, TALLY_Y[i] + 0.3, 0.3], { tone: i ? 'light' : 'dim', size: 'xs', alpha: end(TALLY_T[i]), align: 'left' })),
   lab('rec', 'each discharge: 3n + 2 lines', [-2.4, -1.35, 0.4], { tone: 'gold', size: 'sm', alpha: end(11.6) }),

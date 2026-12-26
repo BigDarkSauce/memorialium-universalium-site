@@ -13,6 +13,7 @@
  *   drawn from the page's own fonts onto a texture, lit a little so they read as cut or cast, not as a label.
  *   Any body may carry tint: '#rrggbb' over its material's colour (the surface stays the material's).
  */
+import { setInCells, textWidth } from '../core/cinema/type.js';
 import { surface } from './surfaces.js';
 import { MATERIALS } from '../core/cinema/materials.js';
 
@@ -58,9 +59,11 @@ export function createBodies(THREE, scene) {
     const fam = getComputedStyle(document.documentElement).getPropertyValue(spec.font === 'serif' ? '--mu-font-serif' : '--mu-font-mono').trim() || 'monospace';
     const px = 128; const c = document.createElement('canvas'); const g = c.getContext('2d');
     const font = `${spec.font === 'serif' ? '500' : '600'} ${px}px ${fam}`; g.font = font;
-    const w = Math.max(8, Math.ceil(g.measureText(spec.text).width) + px * 0.4); c.width = w; c.height = Math.ceil(px * 1.35);
+    const mono = spec.font !== 'serif'; const wide = mono ? textWidth(spec.text, px) : g.measureText(spec.text).width;
+    const w = Math.max(8, Math.ceil(wide) + px * 0.4); c.width = w; c.height = Math.ceil(px * 1.35);
     g.font = font; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillStyle = '#fff';
-    g.fillText(spec.text, w / 2, c.height / 2);
+    if (!mono) g.fillText(spec.text, w / 2, c.height / 2);
+    else for (const { ch, x, squeeze } of setInCells(spec.text, (s) => g.measureText(s).width / px)) { g.setTransform(squeeze, 0, 0, 1, (w - wide) / 2 + x * px, c.height / 2); g.fillText(ch, 0, 0); }
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const tint = new THREE.Color(MATERIALS[spec.material].color);
     const mat = new THREE.ShaderMaterial({

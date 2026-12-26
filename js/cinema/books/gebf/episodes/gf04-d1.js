@@ -11,7 +11,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { at as cam } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, txt, slate, floor, strip, board, chainLinks, litAt, RED, FLOOR_Y } from './gf04-kit.js';
+import { set, lab, win, txt, words, floor, strip, standingBoard, chainLinks, litAt, afloat, post, RED, FLOOR_Y } from './gf04-kit.js';
 import * as V from './gf04-values.js';
 import { PROOFS } from './gf04-rigor.js';
 
@@ -102,12 +102,16 @@ const chain = set('ch', (l) => {
   return [
     floor('ch-floor'),
     { ...chainLinks(CENTRES, { a: 0.21, b: 0.11 }), id: 'ch-links' },
-    { id: 'ch-pul', kind: 'gear', material: 'iron', channel: 1, pos: [X0 - 0.75, CY + 0.45, -0.1], radius: 0.5, teeth: 20, angle: 0.25 * l, thick: 0.14, g: 140 },
+    { id: 'ch-pul', kind: 'gear', material: 'iron', channel: 1, pos: [X0 - 0.55, CY + 0.33, -0.1], radius: 0.5, teeth: 20, angle: 0.25 * l, thick: 0.14, g: 140 },
+    { id: 'ch-axl', kind: 'bar', material: 'iron', channel: 1, a: [X0 - 0.55, CY + 0.33, -0.3], b: [X0 - 0.55, CY + 0.33, 0.0], thick: 0.06, g: 12 },
+    post('ch-pulp', [X0 - 0.55, CY + 0.33, -0.35], { thick: 0.07 }),
+    post('ch-endp', [-X0 + 0.25, CY + 0.06, -0.02], { thick: 0.06 }),
     ...V.CHAIN.flatMap((f, i) => [
+      { id: `ch-th${i}`, kind: 'bar', material: 'iron', channel: 1, a: [tagX(i), CENTRES[2 * i][1] - 0.07, 0], b: [tagX(i), CY - 0.4, 0], thick: 0.014, g: 10 },
       { id: `ch-tg${i}`, kind: 'slab', material: 'iron', channel: 1, pos: [tagX(i), CY - 0.62, 0], size: [0.7, 0.4, 0.08], g: 30, tint: glow && inCore(i) ? '#8a3a2a' : '#40474f' },
       { ...txt(f, [tagX(i), CY - 0.62, 0.17], { h: 0.15, ink: glow && inCore(i) ? 'gold' : 'chalk' }), id: `ch-tt${i}` },
     ]),
-    ...slate([0, 2.05, -0.4], PROOF, { h: 0.19, ink: 'chalk', align: 'left', froms: [1, 2, 3, 4], inks: PROOF.map((_, i) => (litAt(l, [4.6, 8.8, 13.0, 17.2]) === i ? 'gold' : 'chalk')), w: 5.6 }),
+    ...words([0, 2.05, -0.4], PROOF, { h: 0.19, ink: 'chalk', align: 'left', froms: [1, 2, 3, 4], inks: PROOF.map((_, i) => (litAt(l, [4.6, 8.8, 13.0, 17.2]) === i ? 'gold' : 'chalk')), w: 5.6 }),
   ];
 }, (l, end) => [
   ...V.CHAIN.map((_, i) => lab(`n${i}`, String(i + 1), [tagX(i), CY - 1.05, 0.3], { tone: inCore(i) && l > 25.6 ? 'ember' : 'dim', size: 'xs', alpha: end(1.2) })),
@@ -120,12 +124,10 @@ const BXS = [-3.9, -2.0, -0.1, 1.8];
 const ROWS4 = [[true, true], [true, false], [false, true], [false, false]];
 const decide = set('de', (l) => [
   floor('de-floor'),
-  ...ROWS4.flatMap(([p, q], i) => board(`de-a${i}`, [BXS[i], 1.5, 0], [['p', p], ['q', q]], V.logic.evaluate(V.CONTRA, { p, q }), { w: 1.7 })),
-  ...strip('de-sa', [-1.05, 0.6, 0.1], V.CONTRA, { h: 0.2 }),
-  ...strip('de-ka', [3.9, 1.5, 0.1], `Kalmár: ${V.CONTRA_KAL.lines} lines ✓`, { h: 0.18 }),
-  ...ROWS4.flatMap(([p, q], i) => board(`de-b${i}`, [BXS[i], -0.5, 0], [['p', p], ['q', q]], V.logic.evaluate(V.UNPROV, { p, q }), { w: 1.7, from: 1 })),
-  ...strip('de-sb', [-1.05, -1.4, 0.1], V.UNPROV, { h: 0.2, from: 1 }),
-  ...strip('de-kb', [3.9, -0.5, 0.1], 'a false row: no theorem', { h: 0.18, from: 1, ink: 'rust' }),
+  ...ROWS4.flatMap(([p, q], i) => standingBoard(`de-a${i}`, [BXS[i], 1.5, 0], [['p', p], ['q', q]], V.logic.evaluate(V.CONTRA, { p, q }), { w: 1.7 })),
+  ...afloat([...strip('de-sa', [-1.05, 0.6, 0.1], V.CONTRA, { h: 0.2 }), ...strip('de-ka', [3.9, 1.5, 0.1], `Kalmár: ${V.CONTRA_KAL.lines} lines ✓`, { h: 0.18 })]),
+  ...ROWS4.flatMap(([p, q], i) => standingBoard(`de-b${i}`, [BXS[i], -0.5, 0], [['p', p], ['q', q]], V.logic.evaluate(V.UNPROV, { p, q }), { w: 1.7, from: 1 })),
+  ...afloat([...strip('de-sb', [-1.05, -1.4, 0.1], V.UNPROV, { h: 0.2, from: 1 }), ...strip('de-kb', [3.9, -0.5, 0.1], 'a false row: no theorem', { h: 0.18, from: 1, ink: 'rust' })]),
 ], (l, end) => [
   lab('dec', 'a procedure that always stops with yes or no', [3.9, 2.35, 0.3], { tone: 'dim', size: 'xs', alpha: end(1.2) }),
 ]);
@@ -137,12 +139,13 @@ const dropScene = set('dr', (l) => {
   const fail = V.TWO.fails[0];
   return [
     floor('dr-floor'),
-    ...slate([1.4, 1.75, -0.4], DROP, { h: 0.19, ink: 'chalk', align: 'left', froms: [0, 1, 2, 3], inks: DROP.map((_, i) => (litAt(l, [0.4, 4.6, 13.0, 21.4]) === i ? 'gold' : 'chalk')), w: 6.4 }),
+    ...words([1.4, 1.75, -0.4], DROP, { h: 0.19, ink: 'chalk', align: 'left', froms: [0, 1, 2, 3], inks: DROP.map((_, i) => (litAt(l, [0.4, 4.6, 13.0, 21.4]) === i ? 'gold' : 'chalk')), w: 6.4 }),
+    post('dr-dialp', [-3.8, 0.0, -0.1], { thick: 0.05 }),
     { id: 'dr-dial', kind: 'disc', material: 'brass', channel: 1, pos: [-3.8, 0.0, 0], radius: 0.65, thick: 0.12, g: 140 },
     { id: 'dr-lev', kind: 'bar', material: 'brass', channel: 2, a: [-3.8, 0.0, 0.1], b: [-3.8 + 0.6 * Math.sin(lever), 0.6 * Math.cos(lever), 0.15], thick: 0.05, g: 40 },
     ...[0, 1, 2].map((k) => ({ ...txt(String(k), [-3.8 + 0.9 * Math.sin(-0.9 + k * 0.9), 0.9 * Math.cos(-0.9 + k * 0.9), 0.3], { h: 0.22, ink: 'chalk' }), id: `dr-n${k}` })),
-    ...board('dr-b', [0.6, -0.4, 0], [['A', fail.A], ['B', fail.B]], false, { w: 1.8, from: 2 }),
-    ...strip('dr-n', [3.2, -0.4, 0.1], '(¬A → ¬B) → (B → A)', { h: 0.2, ink: 'rust', from: 2 }),
+    ...standingBoard('dr-b', [0.6, -0.4, 0], [['A', fail.A], ['B', fail.B]], false, { w: 1.8, from: 2 }),
+    ...afloat(strip('dr-n', [3.2, -0.4, 0.1], '(¬A → ¬B) → (B → A)', { h: 0.2, ink: 'rust', from: 2 })),
   ];
 }, (l, end) => [
   lab('pos', 'the three values 0, 1, 2 (0 counts as true)', [-3.8, -1.0, 0.5], { tone: 'light', size: 'xs', alpha: end(21.6) }),
@@ -153,17 +156,18 @@ const dropScene = set('dr', (l) => {
 // ================================================ explode ================================================================
 const explode = set('ex', (l) => [
   floor('ex-floor'),
-  { ...chainLinks(CENTRES.map((c, k) => [c[0], c[1] - 0.9 - 0.35 * Math.max(0, l - 13.4) * ((k * 7) % 5) / 5, 0]), { a: 0.21, b: 0.11 }), id: 'ex-links', tint: l > 13.4 ? '#8a5a40' : undefined },
-  ...slate([0, 1.5, -0.4], ['add p:        consistent (p = T), not sound (p = F)', `add p and ¬p:  every B, in ${V.EXPLODE.length} lines`], { h: 0.2, ink: 'chalk', froms: [0, 1], inks: [l < 9 ? 'gold' : 'chalk', l >= 9 ? 'gold' : 'chalk'], align: 'left', w: 6.6 }),
-  ...strip('ex-b', [0, 0.2, 0.1], `${V.EXPLODE.map((r) => r.by.split(' ')[0]).join(', ')}`, { h: 0.18, from: 1 }),
+  post('ex-p0', [X0 - 0.25, CENTRES[0][1] - 0.9, -0.02], { thick: 0.06 }),
+  { ...chainLinks(CENTRES.map((c, k) => [c[0], Math.max(FLOOR_Y + 0.16, c[1] - 0.9 - 0.35 * Math.max(0, l - 13.4) * ((k * 7) % 5) / 5), 0]), { a: 0.21, b: 0.11 }), id: 'ex-links', tint: l > 13.4 ? '#8a5a40' : undefined },
+  ...words([0, 1.5, -0.4], ['add p:        consistent (p = T), not sound (p = F)', `add p and ¬p:  every B, in ${V.EXPLODE.length} lines`], { h: 0.2, ink: 'chalk', froms: [0, 1], inks: [l < 9 ? 'gold' : 'chalk', l >= 9 ? 'gold' : 'chalk'], align: 'left', w: 6.6 }),
+  ...afloat(strip('ex-b', [0, 0.2, 0.1], `${V.EXPLODE.map((r) => r.by.split(' ')[0]).join(', ')}`, { h: 0.18, from: 1 })),
 ], (l, end) => [
   lab('all', 'every formula', [0, -1.6, 0.5], { tone: 'ember', size: 'sm', alpha: end(13.8) }),
 ]);
 
 const coda = set('cd', (l) => [
   floor('cd-floor'),
-  ...ROWS4.flatMap(([p, q], i) => board(`cd-b${i}`, [BXS[i] + 1.0, 0.6, 0], [['p', p], ['q', q]], true, { w: 1.7 })),
-  ...slate([0, -0.9, -0.3], ['finite proofs, infinite sets', 'next: three keys called complete'], { h: 0.22, ink: 'chalk', inks: ['gold', 'chalk'] }),
+  ...ROWS4.flatMap(([p, q], i) => standingBoard(`cd-b${i}`, [BXS[i] + 1.0, 0.6, 0], [['p', p], ['q', q]], true, { w: 1.7 })),
+  ...words([0, -0.9, 0.3], ['finite proofs, infinite sets', 'next: three keys called complete'], { h: 0.22, ink: 'chalk', inks: ['gold', 'chalk'] }),
 ]);
 
 const SETS = { chain, decide, drop: dropScene, explode, coda };

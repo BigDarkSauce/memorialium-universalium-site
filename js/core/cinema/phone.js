@@ -18,6 +18,7 @@
  *   bodyPoints(body) -> [[x,y,z]]   corners of a body's bounds in world space (what the view frames)
  *   textEm(body) -> world height of one em of a text body
  */
+import { textWidth } from './type.js';
 import { fit } from '../../cinema/camera.js';
 
 export const PHONE = Object.freeze({ pxPerEm: 12, maxZoom: 2, margin: 0.5, rise: 0.12, maxRise: 0.28 });
@@ -49,7 +50,7 @@ export const textEm = (b) => (b.height ?? 0.6) * (b.scale ?? 1);
 export function bodyPoints(b) {
   switch (b.kind) {
     case 'text': {
-      const h = b.height ?? 0.6; const w = [...(b.text ?? '')].length * h * (b.font === 'serif' ? 0.5 : 0.6);
+      const h = b.height ?? 0.6; const w = textWidth(b.text, h, b.font);
       const x0 = b.align === 'left' ? 0 : b.align === 'right' ? -w : -w / 2;
       return placed(box([x0, -h / 2, 0], [x0 + w, h / 2, 0]), b);
     }

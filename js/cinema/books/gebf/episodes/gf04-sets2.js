@@ -3,7 +3,7 @@
  * coda). The bowls stay clear because trueUnder finds every line true; the lamps are truth tables computed by geb/logic.js;
  * the boards fold by Kalmár's construction as hilbert.js counts it; the jar fills by Lindenbaum's construction.
  */
-import { set, lab, win, ease, txt, slate, mill, floor, strike, strip, funnel, bowl, board, jar, chainLinks, key, door, tablet, litAt, CLEAR, MUD, FLOOR_Y } from './gf04-kit.js';
+import { set, lab, win, ease, txt, words, standingMill, floor, strike, strip, funnel, bowl, standingBoard, jar, chainLinks, key, door, tablet, litAt, afloat, post, plinth, CLEAR, MUD, FLOOR_Y } from './gf04-kit.js';
 import { trail } from '../../../episodes/ep01-parts.js';
 import * as V from './gf04-values.js';
 
@@ -27,7 +27,7 @@ function rig(id, cx, tints, o = {}) {
 const funnelScene = set('fu', (l) => [
   floor('fu-floor'),
   ...rig('fu', 0, [CLEAR, CLEAR, CLEAR]),
-  ...strip('fu-in', [0, 2.55, 0.3], 'K · S · N · Γ', { h: 0.2 }),
+  ...afloat(strip('fu-in', [0, 2.55, 0.3], 'K · S · N · Γ', { h: 0.2 })),
 ], (l, end) => [
   lab('b0', 'axiom: a tautology', [-2.4, -2.05, 0.6], { tone: 'gold', size: 'xs', alpha: end(8.8) }),
   lab('b1', 'hypothesis: true by choice of v', [0, -2.35, 0.6], { tone: 'gold', size: 'xs', alpha: end(9.6) }),
@@ -40,11 +40,10 @@ const funnelScene = set('fu', (l) => [
 const BX = [-3.45, -1.15, 1.15, 3.45];
 const unprovable = set('un', (l) => [
   floor('un-floor'),
-  ...slate([0, 1.9, -0.4], [V.UNPROV], { h: 0.32, ink: 'gold' }),
-  ...V.UNPROV_ROWS.flatMap((r, i) => board(`un-b${i}`, [BX[i], 0.2, 0], [['p', r.p], ['q', r.q]], r.v, { w: 1.9 })),
-  strike('un-x', [BX[3], -0.6, 0.25], 'no derivation', 0.22, { alpha: win(l, 4.6, 5.2) }),
-  { ...txt('no derivation', [BX[3], -0.6, 0.2], { h: 0.22, ink: 'rust', alpha: win(l, 4.4, 5.0) }), grains: false },
-  ...slate([0, -1.5, -0.2], ['A and ¬A: on every row one lamp is dark'], { h: 0.2, ink: 'chalk', from: 0, alphas: [win(l, 8.6, 9.4)] }),
+  ...words([0, 1.9, -0.4], [V.UNPROV], { h: 0.32, ink: 'gold' }),
+  ...V.UNPROV_ROWS.flatMap((r, i) => standingBoard(`un-b${i}`, [BX[i], 0.2, 0], [['p', r.p], ['q', r.q]], r.v, { w: 1.9 })),
+  ...afloat([strike('un-x', [BX[3], -0.6, 0.25], 'no derivation', 0.22, { alpha: win(l, 4.6, 5.2) }), { ...txt('no derivation', [BX[3], -0.6, 0.2], { h: 0.22, ink: 'rust', alpha: win(l, 4.4, 5.0) }), grains: false }]),
+  ...words([0, -1.5, 0.3], ['A and ¬A: on every row one lamp is dark'], { h: 0.2, ink: 'chalk', from: 0, alphas: [win(l, 8.6, 9.4)] }),
 ], (l, end) => [
   lab('ff', 'the false row', [BX[3], 1.05, 0.4], { tone: 'ember', size: 'sm', alpha: end(1.2) }),
 ]);
@@ -56,11 +55,14 @@ const muddy = set('mu', (l) => {
   return [
     floor('mu-floor'),
     ...rig('mu', -2.6, tints, { mudFrom: 1 }),
+    post('mu-mpp', [-0.3, 3.0, -0.1], { material: 'iron', thick: 0.06 }),
     { id: 'mu-mp', kind: 'tubes', material: 'iron', channel: 1, paths: [pipe], thick: 0.06, g: 80, tint: '#5a4a38' },
     { ...trail('earth', pipe, { g: 140, k: 0.8 }), id: 'mu-mud' },
-    ...strip('mu-r', [2.1, 2.55, 0.3], 'A → B,  B   ⊢   A', { h: 0.2, ink: 'rust' }),
-    ...strip('mu-e', [2.1, 1.85, 0.3], 'q → p,  p   ⊢   q    at p = T, q = F', { h: 0.17, ink: 'chalk', alpha: win(l, 4.4, 5.0), grains: false }),
-    ...tablet('mu-t', [2.9, -0.3, 0], V.EXPLODE, { h: 0.2, from: 1, checked: () => V.EXPLODE_CHECK.ok && l > 16.0, lit: (i) => l > 16.4 && l < 20.4 && i === Math.min(6, Math.floor((l - 16.4) / 0.55)) }),
+    ...afloat([
+      ...strip('mu-r', [2.1, 2.55, 0.3], 'A → B,  B   ⊢   A', { h: 0.2, ink: 'rust' }),
+      ...strip('mu-e', [2.1, 1.85, 0.3], 'q → p,  p   ⊢   q    at p = T, q = F', { h: 0.17, ink: 'chalk', alpha: win(l, 4.4, 5.0), grains: false }),
+      ...tablet('mu-t', [2.9, -0.3, 0], V.EXPLODE, { h: 0.2, from: 1, checked: () => V.EXPLODE_CHECK.ok && l > 16.0, lit: (i) => l > 16.4 && l < 20.4 && i === Math.min(6, Math.floor((l - 16.4) / 0.55)) }),
+    ]),
   ];
 }, (l, end) => [
   lab('mud', 'the unsound rule', [-0.5, 2.4, 0.4], { tone: 'ember', size: 'xs', alpha: end(1.0) }),
@@ -76,19 +78,19 @@ const foldScene = set('fo', (l) => {
   return [
     floor('fo-floor'),
     ...four.flatMap((b, i) => [
-      ...board(`fo-a${i}`, [b.x, 1.2, 0], [['p', b.p], ['q', b.q]], b.lit, { w: 1.9, to: 1 }),
-      ...strip(`fo-s${i}`, [b.x, -0.05, 0.1], `${b.lits} ⊢ A`, { h: 0.19, to: 1 }),
+      ...standingBoard(`fo-a${i}`, [b.x, 1.2, 0], [['p', b.p], ['q', b.q]], b.lit, { w: 1.9, to: 1 }),
+      ...afloat(strip(`fo-s${i}`, [b.x, -0.05, 0.1], `${b.lits} ⊢ A`, { h: 0.19, to: 1 })),
     ]),
     ...[true, false].flatMap((p, i) => {
       const x = FOLD_X[1][i] * (1 - slide2 * 0.9);
       return [
-        ...board(`fo-b${i}`, [x, 1.2, 0], [['p', p]], true, { w: 1.5, from: 1, to: 2 }),
-        ...strip(`fo-t${i}`, [x, -0.05, 0.1], `${p ? 'p' : '¬p'} ⊢ A`, { h: 0.2, from: 1, to: 2 }),
+        ...standingBoard(`fo-b${i}`, [x, 1.2, 0], [['p', p]], true, { w: 1.5, from: 1, to: 2 }),
+        ...afloat(strip(`fo-t${i}`, [x, -0.05, 0.1], `${p ? 'p' : '¬p'} ⊢ A`, { h: 0.2, from: 1, to: 2 })),
       ];
     }),
-    ...strip('fo-u', [0, 0.6, 0.1], `⊢ ${V.KAL_F}`, { h: 0.3, from: 2 }),
-    ...slate([0, -1.0, -0.2], [`${V.KAL.rows} row derivations, ${V.KAL.folds} folds, ${V.KAL.lines} lines, checked`], { h: 0.2, ink: 'gold', from: 2 }),
-    ...slate([0, 2.55, -0.6], [`A = ${V.KAL_F}`], { h: 0.22, ink: 'chalk', to: 1 }),
+    ...afloat(strip('fo-u', [0, 0.6, 0.1], `⊢ ${V.KAL_F}`, { h: 0.3, from: 2 })),
+    ...words([0, -1.0, -0.2], [`${V.KAL.rows} row derivations, ${V.KAL.folds} folds, ${V.KAL.lines} lines, checked`], { h: 0.2, ink: 'gold', from: 2 }),
+    ...words([0, 2.55, -0.6], [`A = ${V.KAL_F}`], { h: 0.22, ink: 'chalk', to: 1 }),
   ];
 }, (l, end) => [
   lab('lem', 'lemma: (p → A) → ((¬p → A) → A)', [0, 2.4, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2, 20.6, 21.0) }),
@@ -105,8 +107,8 @@ const jarScene = set('ja', (l) => [
     const t0 = DROP0 + i * DROP; const u = ease((l - t0) / 0.7); const y = 2.7 + (JAR[1] + 0.3 + i * 0.27 - 2.7) * u;
     return { ...txt(f, [JAR[0], y, 0.1], { h: 0.2, ink: V.LINDEN_TAKEN[i] ? 'gold' : 'rust', alpha: win(l, t0 - 0.3, t0) }), id: `ja-f${i}`, grains: false };
   }),
-  ...slate([2.4, 1.2, -0.3], [`list: ${V.C.LINDEN_LIST.join(', ')}`, `valuation: ${Object.entries(V.LINDEN.valuation).map(([a, v]) => `${a} ${v ? 'T' : 'F'}`).join(', ')}`], { h: 0.18, ink: 'chalk', align: 'left', w: 5.2 }),
-  ...slate([2.4, -0.6, -0.3], [`${V.DEPTH3.tautologies} of ${V.DEPTH3.formulas} formulas are tautologies`, 'n atoms: 2ⁿ rows, 2ⁿ − 1 folds'], { h: 0.18, ink: 'gold', align: 'left', w: 5.2, alphas: [win(l, 12.4, 13.0), win(l, 16.4, 17.0)] }),
+  ...words([2.4, 1.2, -0.3], [`list: ${V.C.LINDEN_LIST.join(', ')}`, `valuation: ${Object.entries(V.LINDEN.valuation).map(([a, v]) => `${a} ${v ? 'T' : 'F'}`).join(', ')}`], { h: 0.18, ink: 'chalk', align: 'left', w: 5.2 }),
+  ...words([2.4, -0.6, -0.3], [`${V.DEPTH3.tautologies} of ${V.DEPTH3.formulas} formulas are tautologies`, 'n atoms: 2ⁿ rows, 2ⁿ − 1 folds'], { h: 0.18, ink: 'gold', align: 'left', w: 5.2, alphas: [win(l, 12.4, 13.0), win(l, 16.4, 17.0)] }),
 ], (l, end) => [
   lab('rule', 'gold: taken · rust: its negation taken', [-2.4, 0.75, 0.6], { tone: 'light', size: 'xs', alpha: end(5.2) }),
   lab('lift', 'Henkin lifts this to quantifiers (gf10)', [2.4, 2.25, 0.3], { tone: 'dim', size: 'xs', alpha: end(1.2) }),
@@ -120,9 +122,13 @@ const beyond = set('by', (l) => [
   ...door('by-d', [0, FLOOR_Y, -0.4], ['beyond the mill'], win(l, 1.2, 3.6), { w: 1.6, H: 2.6 }),
   { ...chainLinks(CH), id: 'by-ch' },
   { id: 'by-pul', kind: 'gear', material: 'iron', channel: 1, pos: [-3.6, 1.15, -0.1], radius: 0.42, teeth: 18, angle: 0.4 * l, thick: 0.14, g: 120 },
+  { id: 'by-axl', kind: 'bar', material: 'iron', channel: 1, a: [-3.6, 1.15, -0.25], b: [-3.6, 1.15, 0.0], thick: 0.06, g: 12 },
+  post('by-pulp', [-3.6, 1.15, -0.3], { thick: 0.07 }),
+  post('by-ringp', [3.6, 1.38, -0.08], { thick: 0.05 }),
   { id: 'by-ring', kind: 'band', material: 'gold', channel: 1, path: Array.from({ length: 25 }, (_, k) => [3.6 + 0.35 * Math.cos((k / 24) * 2 * Math.PI), 1.0 + 0.35 * Math.sin((k / 24) * 2 * Math.PI), 0]), width: 0.05, closed: true, g: 60 },
   ...[0, 1, 2].flatMap((k) => key(`by-k${k}`, [3.6 + 0.3 * Math.cos(-1.2 - k * 0.5), 1.0 + 0.35 * Math.sin(-1.2 - k * 0.5), 0.05], { L: 0.8 })),
   ...key('by-k3', [4.6, -0.6, 0.05], { L: 0.8, tint: '#9a8a70' }),
+  plinth('by-k3p', 5.0, -0.77, { w: 1.2, d: 0.5, z: 0.05 }),
 ], (l, end) => [
   lab('c', 'dive 1: finite links of an infinite chain', [-3.6, -1.6, 0.6], { tone: 'light', size: 'xs', alpha: end(1.0) }),
   lab('k', 'dive 2: three keys called complete', [4.0, -1.4, 0.6], { tone: 'light', size: 'xs', alpha: end(8.2) }),
@@ -131,9 +137,9 @@ const beyond = set('by', (l) => [
 // ================================================ coda ===================================================================
 const coda = set('cd', (l) => [
   floor('cd-floor'),
-  ...mill([-3.8, 0.2, -0.6], l, { r: 0.8 }),
-  ...slate([1.4, 1.2, -0.4], ['theorems = tautologies', 'checking: easy · finding: hard'], { h: 0.26, ink: 'gold' }),
-  ...slate([1.4, -0.4, -0.3], ['GEB: cinema.html#ep07  #ep08  #ep04', 'next here: gf05 sets'], { h: 0.2, ink: 'chalk', alphas: [win(l, 8.0, 8.8), win(l, 8.4, 9.2)] }),
+  ...standingMill([-3.8, 0.2, -0.6], l, { r: 0.8, id: 'cd-millp' }),
+  ...words([1.4, 1.2, -0.4], ['theorems = tautologies', 'checking: easy · finding: hard'], { h: 0.26, ink: 'gold' }),
+  ...words([1.4, -0.4, -0.3], ['GEB: cinema.html#ep07  #ep08  #ep04', 'next here: gf05 sets'], { h: 0.2, ink: 'chalk', alphas: [win(l, 8.0, 8.8), win(l, 8.4, 9.2)] }),
 ]);
 
 export const SETS2 = { funnel: funnelScene, unprovable, muddy, fold: foldScene, jar: jarScene, beyond, coda };

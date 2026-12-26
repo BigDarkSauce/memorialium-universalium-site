@@ -4,17 +4,16 @@
  * and dipole.arousalStep; the lever tilts by art.vigilance. The lever is exported for the hold (./c09-hold.js).
  */
 import * as V from './c09-values.js';
-import { floor, slate, FLOOR_Y, set, lab, win, clamp, clamp01, mix, beads, board, key, alarm, stones, bell, gauge, candle, txt, cloud } from './c09-kit.js';
+import { floor, slate, FLOOR_Y, FLOOR_TOP, set, lab, win, clamp, clamp01, mix, beads, board, key, alarm, stones, gauge, candle, txt, cloud, standing, plinth } from './c09-kit.js';
 import { balance, bell as castBell } from '../../../../core/cinema/props.js';
 
 const { f2, f3, sg } = V;
-const FLOOR_TOP = FLOOR_Y + 0.03 + 0.05; // the slab's upper face (half its height and its bevel)
 const FY = FLOOR_Y + 0.04;
 
 // =============================================== cycle =====================================================================
 const D = V.letter('D'); const nD = V.A.size(D);
 const W_BEFORE = (() => { const t = V.RUN08.trace; const w = []; for (const s of t) { if (s.id === 'D') break; w[s.chosen] = s.w; } return w; })();
-const RACK = [[-3.9, 0.95], [-3.9, -0.05], [-3.9, -1.05]]; const MAT = [-0.9, -0.1, 0]; const PIV = [2.5, 0.55, 0];
+const RACK = [[-3.9, 0.95], [-3.9, -0.05], [-3.9, -1.05]]; const RACK_X = -3.35; const RACK_TOP = 1.75; const MAT = [-0.9, -0.1, 0]; const PIV = [2.5, 0.55, 0];
 // the search, phase by phase: [start, tried category (-1 none), X*]
 const TRY = [V.D_STEP.resets[0].j, V.D_STEP.resets[1].j];
 function phase(l) {
@@ -31,7 +30,9 @@ const cycleSet = set('cy', (l) => {
   const lift = (j) => (p.k === j && !reset(l, j) ? 0.25 : 0);
   return [
     floor('cy-floor', { size: [12, 0.06, 5] }),
-    // the rack: keys and the prototypes they carry (A's, and B ∧ C)
+    // the rack: a wooden key board standing on two feet; keys and the prototypes they carry hang on its face (A's, and B ∧ C)
+    { id: 'cy-rack-panel', kind: 'slab', material: 'wood', channel: 1, pos: [RACK_X, (FLOOR_TOP + RACK_TOP) / 2, -0.11], size: [2.15, RACK_TOP - FLOOR_TOP, 0.06], g: 160 },
+    ...[-0.9, 0.9].map((dx, i) => ({ id: `cy-rack-foot${'LR'[i]}`, kind: 'slab', material: 'wood', channel: 1, pos: [RACK_X + dx, FLOOR_TOP + 0.04, -0.11], size: [0.12, 0.08, 0.6], g: 16 })),
     ...[0, 1].flatMap((j) => [
       ...key(`cy-k${j}`, [RACK[j][0], RACK[j][1] + lift(j), 0], { tint: reset(l, j) ? '#b8592e' : undefined }),
       board(`cy-pb${j}`, [RACK[j][0] + 1.0, RACK[j][1] + lift(j), 0], { cell: 0.13 }),
@@ -41,15 +42,14 @@ const cycleSet = set('cy', (l) => {
     board('cy-pb2', [RACK[2][0] + 1.0, RACK[2][1], 0], { cell: 0.13, from: 4 }),
     beads('cy-p2', D, [RACK[2][0] + 1.0, RACK[2][1], 0.02], { cell: 0.13, mat: 'brass', from: 4 }),
     // the mat at F1: X, then X* for the key being tried
-    board('cy-mat', MAT, { cell: 0.25, tint: '#3a3028' }),
+    ...standing('cy-mat', MAT, { cell: 0.25, tint: '#3a3028' }),
     beads('cy-X', p.X, [MAT[0], MAT[1], 0.03], { cell: 0.25 }),
     beads('cy-off', D.map((v, i) => (v && !p.X[i] ? 1 : 0)), [MAT[0], MAT[1], 0.03], { cell: 0.25, mat: 'stone', tint: '#9a6a58' }),
     // the alarm: sand for ρ|I| on the left, a stone for each matched feature on the right, the gong above
     ...al.pieces,
-    stones('cy-sand', [al.left[0], al.left[1] - 0.3, 0], nD, { tint: '#e9c58f' }),
-    stones('cy-st', [al.right[0], al.right[1] - 0.3, 0], V.A.size(p.X)),
-    bell('cy-gong', [PIV[0] + 1.6, PIV[1] + 0.7, 0], rung(l), { radius: 0.3, depth: 0.3 }),
-    { id: 'cy-gpost', kind: 'bar', material: 'iron', channel: 1, a: [PIV[0] + 1.6, FY, -0.1], b: [PIV[0] + 1.6, PIV[1] + 0.95, -0.1], thick: 0.03, g: 20 },
+    stones('cy-sand', al.left, nD, { tint: '#e9c58f' }),
+    stones('cy-st', al.right, V.A.size(p.X)),
+    ...castBell('cy-gong', { top: [PIV[0] + 1.6, PIV[1] + 0.55, -1.0], height: 0.6, floorY: FLOOR_TOP, swing: rung(l) }).pieces,
     ...slate('cy-slate', [0.2, 2.35, -0.6], [
       { text: '(a) I → X at F1, I → A (gain ρ); X ⊣ A; T = S·z chooses Y', from: 0 },
       { text: '(b) Y → V = U·z;  X* = I ∧ V', from: 1 },
@@ -61,7 +61,7 @@ const cycleSet = set('cy', (l) => {
   const p = phase(l); const X = V.A.size(p.X); const net = V.A.vigilance(0.8, nD, X).net;
   return [
     lab('I', `D: |I| = ${nD}`, [MAT[0], MAT[1] - 0.95, 0.3], { tone: 'light', size: 'sm', alpha: end(1.0) }),
-    lab('X', p.k < 0 ? `before feedback X = I: net (ρ − 1)|I| = ${sg(net)}` : `|X*| = ${X}, match ${f3(X / nD)}: net ${sg(net)}`, [PIV[0], PIV[1] - 1.55, 0.3], { tone: net > 0 ? 'ember' : 'gold', size: 'sm', alpha: end(5.0) }),
+    lab('X', p.k < 0 ? `before feedback X = I: net (ρ − 1)|I| = ${sg(net)}` : `|X*| = ${X}, match ${f3(X / nD)}: net ${sg(net)}`, [PIV[0], FY + 0.05, 1.5], { tone: net > 0 ? 'ember' : 'gold', size: 'sm', alpha: end(5.0) }),
     lab('k0', 'A\'s key', [RACK[0][0] + 1.0, RACK[0][1] + 0.55, 0.2], { tone: 'dim', size: 'xs', alpha: end(1.6) }),
     lab('k1', 'B-and-C key', [RACK[1][0] + 1.0, RACK[1][1] + 0.55, 0.2], { tone: 'dim', size: 'xs', alpha: end(1.8) }),
     lab('k2', 'blank key cut to D', [RACK[2][0] + 1.0, RACK[2][1] - 0.55, 0.2], { tone: 'gold', size: 'xs', alpha: end(27.6) }),
@@ -92,10 +92,11 @@ const crierSet = set('cr', (l) => {
     }),
     // the watchman's tower and bell
     { id: 'cr-tower', kind: 'bar', material: 'stone', channel: 1, tint: '#7a7068', a: [3.4, FY, -0.4], b: [3.4, FY + 3.1, -0.4], thick: 0.16, g: 50 },
-    bell('cr-bell', [3.4, FY + 3.0, -0.1], swing, { radius: 0.3, depth: 0.36 }),
+    { id: 'cr-arm', kind: 'bar', material: 'iron', channel: 1, a: [3.4, FY + 3.05, -0.4], b: [3.4, FY + 3.05, 0.06], thick: 0.04, g: 10 },
+    ...castBell('cr-bell', { top: [3.4, FY + 3.0, 0.06], height: 0.5, frame: false, swing }).pieces,
     { id: 'cr-smoke', kind: 'cloud', material: 'smoke', body: false, g: 260, k: 0.7, from: 1, points: (j) => [2.6 + Math.sin(j * 0.7) * 0.2 * ((j % 37) / 37), FY + 1.0 + ((j * 0.618) % 1) * 2.2, -0.9] },
     // the timeline of three bells at the foot: P120, N200, P300
-    ...[-1.6, 0, 1.6].map((x, i) => bell(`cr-tl${i}`, [x - 0.4, FY + 0.5, 1.4], 0, { radius: 0.16, depth: 0.2, from: 2 })),
+    ...[-1.6, 0, 1.6].flatMap((x, i) => castBell(`cr-tl${i}`, { top: [x - 0.4, FY + 0.62, 1.4], height: 0.3, floorY: FLOOR_TOP, from: 2 }).pieces),
     ...slate('cr-slate', [-0.7, 2.45, -0.8], [
       { text: 'arousal to every dipole: I → I* = I + ΔI', from: 1 },
       { text: 'OFF = f(I*) y₂ − f(I* + J) y₁', from: 1 },
@@ -108,8 +109,8 @@ const crierSet = set('cr', (l) => {
   lab('on', `active office: ON ${f3(ON_STEADY)}`, [OFF_X[ACTIVE], HALL_Y + 1.1, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 2.0, 2.6, 13.4, 13.8) }),
   lab('off', `after the bell: OFF ${f3(V.REBOUND_ACTIVE)} · idle ${f3(V.REBOUND_IDLE)}`, [OFF_X[ACTIVE] + 0.4, HALL_Y + 1.1, 0.6], { tone: 'ember', size: 'xs', alpha: end(14.0) }),
   lab('tl', 'P120 mismatch · N200 arousal · P300 reset', [0, FY + 0.05, 1.6], { tone: 'gold', size: 'xs', alpha: end(23.0) }),
-  lab('pn', 'PN: top-down, conditionable, specific, match · N200: the opposite four', [-0.75, -1.2, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 22.6, 23.2, 25.6, 26.0) }),
-  lab('brk', 'no clerk knows: the drop is a rebound in habituated dipoles', [-0.75, -1.2, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 18.2, 18.8, 22.0, 22.4) }),
+  lab('pn', 'PN: top-down, conditionable, specific, match · N200: the opposite four', [-0.75, HALL_Y + 2.75, -0.5], { tone: 'dim', size: 'xs', alpha: win(l, 22.6, 23.2, 25.6, 26.0) }),
+  lab('brk', 'no clerk knows: the drop is a rebound in habituated dipoles', [-0.75, HALL_Y + 2.75, -0.5], { tone: 'dim', size: 'xs', alpha: win(l, 18.2, 18.8, 22.0, 22.4) }),
 ]);
 
 // =============================================== vigilance =================================================================
@@ -144,8 +145,8 @@ const vigSet = set('vg', (l) => {
     ...lever('vg-lv', rho, nI, nX),
     ...castBell('vg-gong', { top: [3.35, -0.35, 0.2], height: 0.7, floorY: FLOOR_TOP, swing: V.A.vigilance(rho, nI, nX).net > 1e-9 ? 0.3 * Math.sin(l * 7) : 0 }).pieces,
     // E and F on 5 × 3 grids
-    board('vg-Eb', [-3.5, 1.1, 0], { cols: 3, rows: 5, cell: 0.16, from: 4, to: 5 }), beads('vg-E', V.EF.E, [-3.5, 1.1, 0.02], { cols: 3, cell: 0.16, from: 4, to: 5 }),
-    board('vg-Fb', [-2.7, 1.1, 0], { cols: 3, rows: 5, cell: 0.16, from: 4, to: 5 }), beads('vg-F', V.EF.F, [-2.7, 1.1, 0.02], { cols: 3, cell: 0.16, mat: 'brass', from: 4, to: 5 }),
+    ...standing('vg-Eb', [-3.5, 1.1, 0], { cols: 3, rows: 5, cell: 0.16, from: 4, to: 5 }), beads('vg-E', V.EF.E, [-3.5, 1.1, 0.02], { cols: 3, cell: 0.16, from: 4, to: 5 }),
+    ...standing('vg-Fb', [-2.7, 1.1, 0], { cols: 3, rows: 5, cell: 0.16, from: 4, to: 5 }), beads('vg-F', V.EF.F, [-2.7, 1.1, 0.02], { cols: 3, cell: 0.16, mat: 'brass', from: 4, to: 5 }),
     ...rowOf('vg-row', V.artRun(0.65, 8), { from: 5 }),
     ...slate('vg-slate', [3.6, 1.95, -0.5], [
       { text: 'net = ρ|I| − |X*|', from: 0 },
@@ -171,6 +172,7 @@ const codaSet = set('cd', (l) => [
   floor('cd-floor', { size: [12, 0.06, 5] }),
   ...candle('cd-cand', [3.4, FY, 0.8], 1),
   { id: 'cd-ring', kind: 'disc', material: 'gold', channel: 1, pos: [-3.4, 0.3, 0], radius: 0.55, thick: 0.1, g: 100 },
+  ...plinth('cd-ring-pl', -3.4, 0, 0.3 - 0.55),
   beads('cd-p', V.RUN05.categories[0].w, [-3.4, 0.3, 0.08], { cell: 0.16, mat: 'brass' }),
   ...lever('cd-lv', 0.7, 10, 7),
   ...slate('cd-slate', [2.9, 1.9, -0.4], [{ text: 'tonic ρ + phasic burst' }, { text: 'nucleus basalis → ACh → layer 5' }], { h: 0.18 }),

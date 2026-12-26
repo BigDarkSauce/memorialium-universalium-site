@@ -10,7 +10,7 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
 import { RIG } from './c09-rigor.js';
-import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, txt } from './c09-kit.js';
+import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, txt, shelf, FLOOR_TOP } from './c09-kit.js';
 
 const { f2, f3 } = V;
 const FY = FLOOR_Y + 0.04;
@@ -213,14 +213,16 @@ function stencils(id, run, { x0 = 0 } = {}) {
     txt(`${id}-m${j}`, c.members.join(''), [x, CY - 0.75, 0.05], { h: 0.2 }),
   ]; });
 }
-const art11 = set('a1', (l) => { const n = fed(l, 6.0); return [floor('a1-floor', { size: [12, 0.06, 5] }), ...lettersRow('a1-L', n), ...stencils('a1-st', V.artRun(0.5, n)),
+/** The wall shelf both rows stand on: letters on the upper ledge, stencils on the lower. */
+const rowsShelf = (id) => shelf(id, { x: [-4.5, 4.5], ys: [LY - 0.435, CY - 0.5], z: -0.06, top: LY + 0.4 });
+const art11 = set('a1', (l) => { const n = fed(l, 6.0); return [floor('a1-floor', { size: [12, 0.06, 5] }), ...rowsShelf('a1-sh'), ...lettersRow('a1-L', n), ...stencils('a1-st', V.artRun(0.5, n)),
   ...slate('a1-slate', [0, 2.75, -0.6], [{ text: 'T_j = |I ∧ w_j|/(α + |w_j|) · match = |I ∧ w_j|/|I| · w ← I ∧ w', from: 0 }], { h: 0.16 })]; },
 (l, end) => { const n = fed(l, 6.0); const s = V.RUN05.trace[n - 1]; return [
   lab('now', `${s.id}: ${s.resets.length ? `reset at ${s.resets.map((r) => f3(r.match)).join(', ')}, ` : ''}${s.isNew ? 'new stencil' : `joins at ${f3(s.match)}`}`, [0, 0.55, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 6.4, 7.0, 29.8, 30.2) }),
   lab('book', 'book: 20 letters, ρ 0.5 → 4 categories; ρ 0.8 → 9', [0, -2.15, 0.6], { tone: 'light', size: 'xs', alpha: end(26.4) }),
   lab('brk', 'letters go in raw for clarity; a brain would feed boundaries and surfaces', [0, -2.15, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 8.8) }),
 ]; });
-const art12 = set('a2', (l) => { const n = fed(l, 3.0); return [floor('a2-floor', { size: [12, 0.06, 5] }), ...lettersRow('a2-L', n), ...stencils('a2-st', V.artRun(0.8, n)),
+const art12 = set('a2', (l) => { const n = fed(l, 3.0); return [floor('a2-floor', { size: [12, 0.06, 5] }), ...rowsShelf('a2-sh'), ...lettersRow('a2-L', n), ...stencils('a2-st', V.artRun(0.8, n)),
   ...slate('a2-slate', [0, 2.75, -0.6], [{ text: 'search: reset while |I ∧ w|/|I| < ρ = 0.8', from: 0 }], { h: 0.16 })]; },
 (l, end) => { const n = fed(l, 3.0); const s = V.RUN08.trace[n - 1]; return [
   lab('now', `${s.id}: ${s.resets.length ? `reset at ${s.resets.map((r) => f3(r.match)).join(', ')}, ` : ''}${s.isNew ? 'new stencil' : `joins at ${f3(s.match)}`}`, [0, 0.55, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 3.4, 4.0, 25.8, 26.2) }),
@@ -235,12 +237,15 @@ const stepAt = (l) => Math.max(0, Math.min(19, Math.floor((l - 9.4) / 0.6)));
 const ORDER = V.A.SUPERSET.order.split('');
 const rack = (id, run, s, x0, tone) => { const W = protosAt(run, s); const st = run.cycles[Math.floor(s / 5)].steps[s % 5]; return [
   { id: `${id}-car`, kind: 'gear', material: 'iron', channel: 2, pos: [x0, -1.15, -0.3], radius: 0.6, teeth: 10, angle: s * 0.4, thick: 0.2, g: 160 },
+  { id: `${id}-car-axle`, kind: 'bar', material: 'iron', channel: 1, a: [x0, -1.15, -0.5], b: [x0, -1.15, -0.15], thick: 0.05, g: 8 },
+  { id: `${id}-car-post`, kind: 'bar', material: 'iron', channel: 1, a: [x0, FLOOR_TOP, -0.5], b: [x0, -1.1, -0.5], thick: 0.06, g: 12 },
   ...[0, 1].map((j) => beads(`${id}-w${j}`, W[j] ?? [0, 0, 0, 0, 0], [x0 + (j ? 1.0 : -1.0), 0.45, 0.05], { cols: 5, cell: 0.3, mat: st.chosen === j ? 'gold' : 'brass' })),
   ...[0, 1].map((j) => board(`${id}-b${j}`, [x0 + (j ? 1.0 : -1.0), 0.45, 0], { cols: 5, rows: 1, cell: 0.3, mat: 'brass', tint: '#8a6a3a' })),
   txt(`${id}-in`, `${ORDER[s % 5]} → node ${st.chosen + 1}`, [x0, 1.15, 0.05], { h: 0.24, ink: tone }),
 ]; };
 const art13 = set('a3', (l) => { const s = stepAt(l); return [floor('a3-floor', { size: [12, 0.06, 5] }),
-  ...SUP.map((v, k) => beads(`a3-in${k}`, v, [-2.1 + k * 1.4, 2.2, 0], { cols: 5, cell: 0.2, mat: 'stone', tint: '#ece6da' })),
+  ...shelf('a3-sh', { x: [-4.4, 4.4], ys: [0.45 - 0.21, 2.2 - 0.16], z: -0.05, top: 2.5 }),
+  ...SUP.flatMap((v, k) => [board(`a3-inb${k}`, [-2.1 + k * 1.4, 2.2, 0], { cols: 5, rows: 1, cell: 0.2 }), beads(`a3-in${k}`, v, [-2.1 + k * 1.4, 2.2, 0.02], { cols: 5, cell: 0.2, mat: 'stone', tint: '#ece6da' })]),
   ...rack('a3-off', V.SUPER_OFF, s, -2.4, 'rust'), ...rack('a3-on', V.SUPER_ON, s, 2.4, 'gold'),
   ...slate('a3-slate', [0, -1.55, 0.4], [{ text: 'without: w ← I   ·   with: w ← I ∧ w', from: 1 }], { h: 0.16 })]; },
 (l, end) => { const s = stepAt(l); return [

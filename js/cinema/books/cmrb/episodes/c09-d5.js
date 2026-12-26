@@ -10,7 +10,7 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
 import { RIG } from './c09-rigor.js';
-import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, key, gauge, txt, flame } from './c09-kit.js';
+import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, key, gauge, txt, flame, standing, FLOOR_TOP } from './c09-kit.js';
 
 const { f2 } = V;
 const FY = FLOOR_Y + 0.04;
@@ -159,12 +159,17 @@ export const PROOFS = Object.freeze({
 
 // =============================================== vigilance diseases =======================================================
 const DOORS = [-2.4, 2.4];
-const keysOf = (id, run, cx, from) => run.categories.flatMap((c, j) => key(`${id}${j}`, [cx - 0.9 + (j % 3) * 0.9, -0.9 - Math.floor(j / 3) * 0.35, 0.4], { len: 0.6, from }));
+/** The keys of a run hung on a key board standing before its door. */
+const keysOf = (id, run, cx, from) => [
+  { id: `${id}-panel`, kind: 'slab', material: 'wood', channel: 1, pos: [cx, (FLOOR_TOP - 0.62) / 2, 0.31], size: [2.7, -0.62 - FLOOR_TOP, 0.06], g: 60, from },
+  ...run.categories.flatMap((c, j) => key(`${id}${j}`, [cx - 0.9 + (j % 3) * 0.9, -0.9 - Math.floor(j / 3) * 0.35, 0.4], { len: 0.6, from })),
+];
 const vdSet = set('vd', (l) => [
   floor('vd-floor', { size: [12, 0.06, 5] }),
-  ...DOORS.map((x, i) => ({ id: `vd-door${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#6b4f3a', pos: [x, 0.65, -0.4], size: [1.3, 2.4, 0.12], g: 120 })),
-  { id: 'vd-weld', kind: 'bar', material: 'brass', channel: 1, a: [DOORS[0] - 1.3, 1.6, 0], b: [DOORS[0] + 0.1, 1.6, 0], thick: 0.035, g: 30 },
-  { id: 'vd-blob', kind: 'spheres', material: 'brass', channel: 1, radius: 0.09, points: [[DOORS[0] - 1.2, 1.6, 0.02]], g: 10 },
+  ...DOORS.map((x, i) => ({ id: `vd-door${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#6b4f3a', pos: [x, (FLOOR_TOP + 1.85) / 2, -0.4], size: [1.3, 1.85 - FLOOR_TOP, 0.12], g: 120 })),
+  { id: 'vd-jamb', kind: 'slab', material: 'stone', channel: 1, tint: '#7a6a58', pos: [DOORS[0] - 1.25, (FLOOR_TOP + 1.95) / 2, -0.4], size: [0.22, 1.95 - FLOOR_TOP, 0.3], g: 60 },
+  { id: 'vd-weld', kind: 'bar', material: 'brass', channel: 1, a: [DOORS[0] - 1.25, 1.6, -0.3], b: [DOORS[0] + 0.1, 1.6, -0.3], thick: 0.035, g: 30 },
+  { id: 'vd-blob', kind: 'spheres', material: 'brass', channel: 1, radius: 0.09, points: [[DOORS[0] - 1.15, 1.6, -0.26]], g: 10 },
   ...keysOf('vd-kA', V.RUN1, DOORS[0], 1),
   ...keysOf('vd-kB', V.RUN0, DOORS[1], 2),
   ...V.RUN0.categories.map((c, j) => beads(`vd-w${j}`, c.w, [DOORS[1] - 0.4 + j * 0.9, 1.2, -0.3], { cell: 0.12, mat: 'brass', from: 2 })),
@@ -182,11 +187,13 @@ const sAt = (l) => (l < 9.0 ? 1 : mix(1, V.SURVIVE, (l - 9.2) / 3.6));
 const adSet = set('ad', (l) => { const s = sAt(l); return [
   floor('ad-floor', { size: [12, 0.06, 5] }),
   { id: 'ad-valve', kind: 'disc', material: 'brass', channel: 1, pos: [-2.4, 2.0, 0], radius: 0.32, thick: 0.2, g: 60 },
-  { id: 'ad-pipe', kind: 'tubes', material: 'brass', channel: 1, paths: [[[-4.2, 2.0, 0], [-2.7, 2.0, 0]], [[-2.4, 1.7, 0], [-2.4, 1.2, 0]]], thick: 0.06, straight: true, g: 60 },
+  { id: 'ad-pipe', kind: 'tubes', material: 'brass', channel: 1, paths: [[[-4.2, FLOOR_TOP, 0], [-4.2, 2.0, 0]], [[-4.2, 2.0, 0], [-2.7, 2.0, 0]], [[-2.4, 1.7, 0], [-2.4, 1.2, 0]]], thick: 0.06, straight: true, g: 60 },
   { id: 'ad-oil', kind: 'water', material: 'honey', channel: 2, pos: [-2.4, -0.4, 0.2], radius: 0.15 + 0.6 * s, ripples: 2, g: 60 },
   ...[1.15, 0.0].map((y, i) => ({ id: `ad-layer${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5a5048', pos: [1.6, y, -0.3], size: [4.2, 0.5, 0.2], g: 80 })),
+  // the two layers are courses of a wall between two stone piers
+  ...[-0.6, 3.8].map((x, i) => ({ id: `ad-pier${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#6a6058', pos: [x, (FLOOR_TOP + 1.5) / 2, -0.3], size: [0.2, 1.5 - FLOOR_TOP, 0.3], g: 40 })),
   { id: 'ad-plaque', kind: 'spheres', material: 'stone', channel: 2, tint: '#8a7a55', radius: 0.07, points: Array.from({ length: 14 }, (_, k) => [0.0 + (k % 7) * 0.5, k < 7 ? 1.15 : 0.0, -0.15]), g: 60 },
-  ...V.RUN_AD.categories.map((c, j) => [board(`ad-b${j}`, [0.9 + j * 1.3, -1.15, 0.4], { cell: 0.14, from: 1 }), beads(`ad-w${j}`, c.w, [0.9 + j * 1.3, -1.15, 0.42], { cell: 0.14, mat: 'brass', from: 1 })]).flat(),
+  ...V.RUN_AD.categories.map((c, j) => [...standing(`ad-b${j}`, [0.9 + j * 1.3, -1.15, 0.4], { cell: 0.14, from: 1 }), beads(`ad-w${j}`, c.w, [0.9 + j * 1.3, -1.15, 0.42], { cell: 0.14, mat: 'brass', from: 1 })]).flat(),
   ...slate('ad-slate', [-2.0, -1.35, 0.5], [{ text: `ρ = 0.8 × s = ${f2(0.8 * s)}`, from: 1 }], { h: 0.18 }),
 ]; }, (l, end) => [
   lab('l3', 'layer 3', [3.95, 1.15, 0], { tone: 'dim', size: 'xs', alpha: end(4.8) }),

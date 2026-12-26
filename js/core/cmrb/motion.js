@@ -197,6 +197,9 @@ const captureCache = new Map();
  * 2-3 flank. Each cycle every MSTv cell sums its window per direction; if its winner leads the runner-up by the margin it
  * feeds back: a modulatory on-centre (activity x gain, ceiling 1) at its own MT- position and a driving off-surround that
  * silences the other directions there. Undecided cells send nothing. Synchronous updates.
+ * radius is the pooling window, not the front's speed: the margin decides how far the front moves. Measured on 40
+ * positions, it advances 1 position per end per cycle at radius 1 and 2, and 2 at radius 3 (after a first cycle that
+ * takes 2 at radius 2 and 3). The films use radius 1; captureFront's r per cycle is the book's reading, not this toy.
  * @param {{ n?: number, thetaDeg?: number, gain?: number, margin?: number, radius?: number, maxCycles?: number }} [p]
  * @returns {{ cycles: number, captured: number[], speed: number[], final: number[] }} captured and speed (mean speed label of
  *   each position's strongest direction) before the first cycle and after each; final the winning direction per position

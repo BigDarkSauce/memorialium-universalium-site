@@ -9,6 +9,7 @@
 import { textWidth } from '../../../dive-kit.js';
 import { txt, slate, frame, mill, clamp01, ease, win, lab, set } from './gf01-kit.js';
 import { floor, strike, FLOOR_Y } from './gf02-kit.js';
+import { funnel as funnelProp, divingBell, chain } from '../../../../core/cinema/props.js';
 
 export { txt, slate, frame, mill, clamp01, ease, win, lab, set, floor, strike, FLOOR_Y, textWidth };
 
@@ -76,25 +77,27 @@ export const pool = (id, pos, r, o = {}) => tag([
   { kind: 'disc', material: 'stone', channel: 1, pos: [pos[0], pos[1] - 0.08, pos[2]], radius: r + 0.15, thick: 0.14, rot: [Math.PI / 2, 0, 0], g: 120, k: 0.4, tint: '#5c5650', ...sh(o) },
 ], id);
 
-/** A glass diving bell whose rim is at height y, hung from an iron chain to `top`, a brass rim and cap. */
+/** A glass diving bell (js/core/cinema/props.js divingBell) whose open rim is at height y, a brass hoop round the rim, hung by an iron chain to `top`. */
 export function bell(id, x, y, top, o = {}) {
-  const r = o.r ?? 0.75; const z = o.z ?? 0;
+  const r = o.r ?? 0.75; const z = o.z ?? 0; const H = r * 1.5;
+  const glass = divingBell('b', { foot: [x, y, z], height: H, radius: r, ...sh(o) }).pieces[0];
   return tag([
-    { kind: 'lens', material: 'glass', channel: 2, pos: [x, y + r * 0.62, z], radius: r, thick: r * 1.25, rot: [Math.PI / 2, 0, 0], g: 220, ...sh(o) },
-    { kind: 'disc', material: 'brass', channel: 1, pos: [x, y, z], radius: r * 0.98, thick: 0.08, rot: [Math.PI / 2, 0, 0], g: 60, ...sh(o) },
-    { kind: 'disc', material: 'brass', channel: 1, pos: [x, y + r * 1.52, z], radius: r * 0.28, thick: 0.12, rot: [Math.PI / 2, 0, 0], g: 30, ...sh(o) },
-    { kind: 'bar', material: 'iron', channel: 1, a: [x, y + r * 1.55, z], b: [x, top, z], thick: 0.035, g: 40, ...sh(o) },
+    glass,
+    { kind: 'ring', material: 'brass', channel: 1, pos: [x, y + 0.03, z], rot: [Math.PI / 2, 0, 0], radius: r, thick: 0.03, g: 40, ...sh(o) },
+    chain('c', [x, y + H - 0.01, z], [x, top, z], { material: 'iron', link: 0.12, thick: 0.016, channel: 1, ...sh(o) }),
   ], id);
 }
 
-/** A glass funnel of stacked rings: mouth radius r at height y, narrowing to a neck 1.3 below. */
+/**
+ * A glass funnel (js/core/cinema/props.js funnel) with its mouth of radius r at pos and its spout foot 1.45 below, held by
+ * three iron legs from the floor to the middle of the cone (a funnel stand).
+ */
 export function funnel(id, pos, r, o = {}) {
-  const [x, y, z] = pos; const n = 6; const out = [];
-  for (let i = 0; i < n; i += 1) {
-    const u = i / (n - 1); const rr = r * (1 - u * 0.82); const yy = y - u * 1.3; const path = Array.from({ length: 25 }, (_, k) => [x + rr * Math.cos((k / 24) * 2 * Math.PI), yy, z + rr * Math.sin((k / 24) * 2 * Math.PI)]);
-    out.push({ kind: 'band', material: 'glass', channel: 2, path, width: 0.26, closed: true, g: 60, ...sh(o) });
-  }
-  return tag(out, id);
+  const [x, y, z] = pos; const H = 1.45; const sp = r * 0.12; const s = 0.15; const foot = [x, y - H, z];
+  const f = funnelProp('f', { foot, height: H, radius: r, spout: sp, spoutH: s, wall: 0.03, ...sh(o) });
+  const u = 0.55; const rc = sp + (r - sp) * ((u * H - s) / (H - s));
+  const legs = [Math.PI * 0.5 + 0.35, Math.PI * 1.17, Math.PI * 1.83].map((a) => ({ kind: 'bar', material: 'iron', channel: 1, a: [x + r * 1.15 * Math.cos(a), o.floorY ?? FLOOR_Y, z - r * 1.15 * Math.sin(a)], b: [x + rc * Math.cos(a), foot[1] + u * H, z - rc * Math.sin(a)], thick: 0.025, g: 30, ...sh(o) }));
+  return tag([...f.pieces, ...legs], id);
 }
 
 /** A brass bowl with water in it; tint the water clear or muddy. */
@@ -123,16 +126,13 @@ export function board(id, pos, values, lit, o = {}) {
   return tag(out, id);
 }
 
-/** A glass jar of stacked rings on a stone foot: foot at pos, radius r, height H. */
+/** A glass jar on a stone foot: foot at pos, radius r, height H; one turned glass wall, open at the top, with a floor. */
 export function jar(id, pos, r, H, o = {}) {
-  const [x, y, z] = pos; const n = Math.max(3, Math.round(H / 0.26)); const out = [
+  const [x, y, z] = pos; const w = Math.max(0.018, r * 0.06);
+  return tag([
     { kind: 'disc', material: 'stone', channel: 1, pos: [x, y - 0.05, z], radius: r + 0.08, thick: 0.1, rot: [Math.PI / 2, 0, 0], g: 60, tint: '#6a645c', ...sh(o) },
-  ];
-  for (let i = 0; i < n; i += 1) {
-    const yy = y + 0.13 + i * 0.26; const path = Array.from({ length: 25 }, (_, k) => [x + r * Math.cos((k / 24) * 2 * Math.PI), yy, z + r * Math.sin((k / 24) * 2 * Math.PI)]);
-    out.push({ kind: 'band', material: 'glass', channel: 2, path, width: 0.26, closed: true, g: 40, ...sh(o) });
-  }
-  return tag(out, id);
+    { kind: 'lathe', material: 'glass', channel: 2, pos: [x, y, z], profile: [[0, 0], [r, 0], [r, H], [r - w, H], [r - w, w], [0, w]], g: Math.round(40 + 60 * r), ...sh(o) },
+  ], id);
 }
 
 /** Links of an iron chain along a polyline of centres: alternating ellipses, as one tubes body. */
@@ -183,3 +183,30 @@ export function tally(id, x0, y, L, count, o = {}) {
     txt(String(count), [x0 + L + 0.35, y, z + 0.1], { h: 0.24, ink: 'chalk', ...sh(o) }),
   ], id);
 }
+
+/** Why a board of words may hang in the air: it is the film's caption of formulas, not a thing standing in the room. */
+export const WORDS = 'a board of words: the formulas the scene is about, not furniture';
+/** Mark pieces as a diagram that hangs on purpose (tools/scene-check.mjs lets them be). */
+export const afloat = (pieces, why = WORDS) => pieces.map((p) => ({ ...p, float: why }));
+/** A slate of words that floats on purpose and enters with its first line (never empty in view). */
+export function words(pos, lines, o = {}) {
+  const ps = slate(pos, lines, o); const f0 = o.froms?.[0]; const a0 = o.alphas?.[0];
+  ps[0] = { ...ps[0], ...(f0 !== undefined && o.from === undefined ? { from: f0 } : {}), ...(a0 !== undefined ? { alpha: a0 } : {}) };
+  return afloat(ps);
+}
+/** Two wooden legs behind a panel centred at pos (w by H, its back at z - d/2), from its top down to the floor: it stands. */
+export const legs = (id, pos, w, H, o = {}) => [-1, 1].map((k, i) => ({ id: `${id}${i}`, kind: 'bar', material: 'wood', channel: 1, a: [pos[0] + k * (w / 2 - 0.15), pos[1] + H / 2 - 0.08, pos[2] - (o.d ?? 0.1) / 2 - 0.04], b: [pos[0] + k * (w / 2 - 0.08), FLOOR_Y, pos[2] - (o.d ?? 0.1) / 2 - 0.3], thick: o.thick ?? 0.04, g: 24, ...sh(o) }));
+/** A switchboard (board) standing on its legs. */
+export const standingBoard = (id, pos, values, lit, o = {}) => { const w = o.w ?? 0.5 + values.length * 0.55 + 0.5; const H = o.H ?? 1.0; return [...board(id, pos, values, lit, o), ...legs(`${id}leg`, pos, w, H, o)]; };
+/** A wooden post from the floor up to `top` (an axle's bearing, a nail's peg). */
+export const post = (id, top, o = {}) => ({ id, kind: 'bar', material: o.material ?? 'wood', channel: 1, a: [top[0], FLOOR_Y, top[2]], b: [top[0], top[1] + (o.over ?? 0.06), top[2]], thick: o.thick ?? 0.06, g: 30, ...sh(o) });
+/** A stone plinth whose top is at y, centred at x (something small lies on it). */
+export const plinth = (id, x, y, o = {}) => ({ id, kind: 'slab', material: 'stone', channel: 1, tint: o.tint ?? '#4a4540', pos: [x, (y + FLOOR_Y) / 2, o.z ?? 0], size: [o.w ?? 0.9, y - FLOOR_Y, o.d ?? 0.5], g: 60, k: 0.4, ...sh(o) });
+/** A wooden shelf whose top is at y from x0 to x1, on two posts at its back. */
+export const shelf = (id, x0, x1, y, o = {}) => { const z = o.z ?? 0; const d = o.d ?? 0.45; return [
+  { id: `${id}s`, kind: 'slab', material: 'wood', channel: 1, pos: [(x0 + x1) / 2, y - 0.05, z], size: [x1 - x0, 0.1, d], g: 80, k: 0.45, ...sh(o) },
+  ...[x0 + 0.1, x1 - 0.1].map((x, i) => ({ id: `${id}p${i}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_Y, z - d / 2 + 0.05], b: [x, y - 0.1, z - d / 2 + 0.05], thick: 0.05, g: 30, ...sh(o) })),
+]; };
+/** The mill of gf01 standing: its wheel on the axle, the axle's back end in a wooden bearing post. */
+export const standingMill = (pos, l, o = {}) => [...mill(pos, l, o), post(o.id ?? 'millp', [pos[0], pos[1], pos[2] - 0.4], { thick: 0.08 })];
+

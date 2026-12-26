@@ -348,19 +348,29 @@ export function sncFilter(blocks, opts = {}) {
  * an unexpected one.
  * [ours] mismatch 1, vigilance 0.5, gain 10 (the timed signal outweighs a full mismatch tenfold at its peak).
  * @param {{ isi: number, mismatch?: number, vigilance?: number, gain?: number } & Partial<TimingParams>} opts
- * @returns {{ start: number, end: number, peak: number, at: (t: number) => { excess: number, reset: boolean } }}
- *   start, end: the protected window (s) on the recall response trained at `isi`
+ * @returns {{ start: number, end: number, peak: number, at: (t: number) => { excess: number, reset: boolean },
+ *   windows: Array<[number, number]>, contiguous: boolean }}
+ *   start, end: the protected window (s) around the peak of the recall response trained at `isi`; windows: every
+ *   grid interval where the leash holds. From an ISI of about 0.9 s the fast sites' early bump makes a second, earlier
+ *   window (contiguous false); start then marks the window around the peak, not the bump (fixed 2026-12-26: start had
+ *   been the first crossing, before the gap).
  */
 export function startWindow({ isi, mismatch = 1, vigilance = 0.5, gain = 10, ...opts }) {
   const run = train({ isis: [isi], ...opts });
   const at = (t) => { const excess = mismatch - (gain * valueAt(run, 'R', t)) / run.amp; return { excess, reset: excess > vigilance }; };
   const need = ((mismatch - vigilance) / gain) * run.amp;
   const { R, dt } = run;
-  let k = 0; while (k < R.length && R[k] < need) k++;
+  const p0 = Math.round(run.peak / dt);
+  let k = p0; while (k > 0 && R[k - 1] >= need) k--;
   const start = k === 0 ? 0 : (k - 1 + (need - R[k - 1]) / (R[k] - R[k - 1])) * dt;
-  let j = Math.round(run.peak / dt); while (j < R.length - 1 && R[j] >= need) j++;
+  let j = p0; while (j < R.length - 1 && R[j] >= need) j++;
   const end = R[j] >= need ? j * dt : (j - 1 + (R[j - 1] - need) / (R[j - 1] - R[j])) * dt;
-  return { start, end, peak: run.peak, at };
+  const windows = []; let a = -1;
+  for (let i = 0; i < R.length; i++) {
+    if (R[i] >= need && a < 0) a = i;
+    if ((R[i] < need || i === R.length - 1) && a >= 0) { windows.push([a * dt, (R[i] < need ? i - 1 : i) * dt]); a = -1; }
+  }
+  return { start, end, peak: run.peak, at, windows, contiguous: windows.length === 1 };
 }
 
 // --- nSTART consolidation (ch15.K-L) [toy, ours] ------------------------------------------------------------------------

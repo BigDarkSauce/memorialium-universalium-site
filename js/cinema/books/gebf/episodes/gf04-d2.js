@@ -9,7 +9,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { at as cam } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, ease, txt, slate, floor, board, key, door, frame, FLOOR_Y } from './gf04-kit.js';
+import { set, lab, win, ease, txt, words, floor, standingBoard, key, door, frame, legs, post, shelf, plinth, FLOOR_Y } from './gf04-kit.js';
 import * as V from './gf04-values.js';
 import { PROOFS } from './gf04-rigor.js';
 
@@ -81,20 +81,22 @@ const DOORS = [[-2.2, ['every valid formula', 'is provable']], [0.6, ['every sen
 const RING = [-4.6, 1.6, 0.2];
 /** Where key one is at local l: on the ring, then at door one (4.6), then at door two (13.0). */
 function keyOne(l) {
-  const atRing = [RING[0] + 0.15, RING[1] - 0.4, 0.3]; const atDoor = (k) => [DOORS[k][0] - 1.35, FLOOR_Y + 1.1, 0.3];
+  const atRing = [RING[0] + 0.15, RING[1] - 0.4, 0.3]; const atDoor = (k) => [DOORS[k][0] - 1.35, FLOOR_Y + 1.1, -0.31];
   const u1 = ease((l - 4.8) / 1.6); const u2 = ease((l - 13.2) / 1.8); const u3 = ease((l - 17.4) / 1.4);
   const a = atRing.map((v, d) => v + (atDoor(0)[d] - v) * u1); const b = a.map((v, d) => v + (atDoor(1)[d] - v) * u2);
   return b.map((v, d) => v + (atRing[d] - v) * u3);
 }
+const keyMoving = (l) => [[4.8, 1.6], [13.2, 1.8], [17.4, 1.4]].some(([t, d]) => l > t && l < t + d);
 const keys = set('ke', (l) => [
   floor('ke-floor'),
+  post('ke-nailp', [RING[0], RING[1] + 0.4, -0.38], { thick: 0.06 }),
   { id: 'ke-nail', kind: 'bar', material: 'iron', channel: 1, a: [RING[0], RING[1] + 0.4, -0.3], b: [RING[0], RING[1] + 0.4, 0.3], thick: 0.04, g: 20 },
   { id: 'ke-ring', kind: 'band', material: 'gold', channel: 1, path: Array.from({ length: 25 }, (_, k) => [RING[0] + 0.35 * Math.cos((k / 24) * 2 * Math.PI), RING[1] + 0.35 * Math.sin((k / 24) * 2 * Math.PI), RING[2]]), width: 0.05, closed: true, g: 60 },
-  ...key('ke-k1', keyOne(l), { L: 0.9 }),
+  ...key('ke-k1', keyOne(l), { L: 0.9 }).map((p) => (keyMoving(l) ? { ...p, float: 'carried between the ring and a lock' } : p)),
   ...[1, 2].flatMap((k) => key(`ke-k${k + 1}`, [RING[0] - 0.1 + 0.18 * k, RING[1] - 0.45 - 0.08 * k, 0.25 + 0.05 * k], { L: 0.8 })),
   ...DOORS.flatMap(([x, words], k) => door(`ke-d${k}`, [x, FLOOR_Y, -0.4], words, k === 0 ? win(l, 6.4, 8.4) * (1 - win(l, 12.0, 13.0)) : 0, { w: 1.5, H: 2.1, ph: 0.15 })),
-  ...board('ke-p1', [-0.6, -1.05, 0.6], [['p', true]], true, { w: 1.3, H: 0.8, from: 1 }),
-  ...board('ke-p0', [1.8, -1.05, 0.6], [['p', false]], false, { w: 1.3, H: 0.8, from: 1 }),
+  ...standingBoard('ke-p1', [-0.6, -1.05, 0.6], [['p', true]], true, { w: 1.3, H: 0.8, from: 1 }),
+  ...standingBoard('ke-p0', [1.8, -1.05, 0.6], [['p', false]], false, { w: 1.3, H: 0.8, from: 1 }),
 ], (l, end) => [
   lab('k1', 'key 1: semantic completeness', [RING[0], RING[1] + 0.85, 0.4], { tone: 'gold', size: 'xs', alpha: end(1.2) }),
   lab('open', 'H: tautologies are theorems', [-2.2, 1.3, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 7.0, 7.6, 12.0, 12.4) }),
@@ -105,8 +107,10 @@ const keys = set('ke', (l) => [
 const stoneRow = (x0, n, y, gap = 0.36) => Array.from({ length: n }, (_, i) => [x0 + i * gap, y, 0]);
 const godel = set('go', (l) => [
   floor('go-floor'),
-  ...slate([-2.6, 1.7, -0.4], ['1929  completeness', 'true in every model', '  ⟹  provable'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk', 'chalk'] }),
-  ...slate([2.6, 1.7, -0.4], ['1931  incompleteness', 'consistent, listable, arithmetic', '  ⟹  some sentence undecided'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk', 'chalk'] }),
+  ...words([-2.6, 1.7, -0.4], ['1929  completeness', 'true in every model', '  ⟹  provable'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk', 'chalk'] }),
+  ...words([2.6, 1.7, -0.4], ['1931  incompleteness', 'consistent, listable, arithmetic', '  ⟹  some sentence undecided'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk', 'chalk'] }),
+  ...shelf('go-sh0', -4.7, -0.15, -0.12),
+  ...shelf('go-sh1', -4.7, 3.95, -1.12, { from: 1 }),
   { id: 'go-std', kind: 'spheres', material: 'stone', channel: 2, points: stoneRow(-4.4, 12, 0.0), radius: 0.12, g: 200, tint: '#d8d0c2' },
   { id: 'go-ns1', kind: 'spheres', material: 'stone', channel: 2, points: stoneRow(-4.4, 12, -1.0), radius: 0.12, g: 200, tint: '#d8d0c2', from: 1 },
   { id: 'go-ns2', kind: 'spheres', material: 'gold', channel: 1, points: stoneRow(1.6, 7, -1.0, 0.36), radius: 0.12, g: 160, from: 1 },
@@ -125,6 +129,7 @@ const grid = (cx, cy, codes, id, o = {}) => {
     ...(lit.length ? [{ id: `${id}-on`, kind: 'spheres', material: 'glass', channel: 2, points: lit, radius: 0.11, g: 120, tint: '#ffd36b', ...o }] : []),
     ...(pts.length ? [{ id: `${id}-off`, kind: 'spheres', material: 'glass', channel: 2, points: pts, radius: 0.11, g: 120, tint: '#3a3f46', ...o }] : []),
     { id: `${id}-pl`, kind: 'slab', material: 'iron', channel: 1, pos: [cx, cy, 0], size: [1.6, 1.6, 0.1], g: 80, tint: '#3d434b', ...o },
+    ...legs(`${id}-leg`, [cx, cy, 0], 1.6, 1.6, o),
     ...frame([cx, cy, 0.06], 1.66, 1.66, { thick: 0.03, ...o }).map((p, k) => ({ ...p, id: `${id}-fr${k}` })),
   ];
 };
@@ -137,8 +142,9 @@ const ring = set('ri', (l) => [
   ...grid(-3.4, 1.0, new Set([...V.NEGIMP.keys()]), 'ri-ni'),
   ...grid(-0.9, 1.0, andOrCodes, 'ri-ao'),
   ...key('ri-k4', [1.0, -1.0, 0.2], { L: 0.8, tint: '#8a7d68', from: 1 }),
-  ...slate([2.9, 1.2, -0.4], ['{¬, →}: all 16', `{∧, ∨}: ${andOrCodes.size}, all true on T, T`, 'no ¬ from ∧, ∨'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk', 'chalk'] }),
-  ...slate([2.9, -1.0 + 0.0, -0.4].map((v, d) => (d === 0 ? v + 0.9 : v)), ['reals, NP: unrelated'], { h: 0.18, ink: 'chalk', from: 1 }),
+  plinth('ri-k4p', 1.4, -1.17, { w: 1.2, z: 0.2, from: 1 }),
+  ...words([2.9, 1.2, -0.4], ['{¬, →}: all 16', `{∧, ∨}: ${andOrCodes.size}, all true on T, T`, 'no ¬ from ∧, ∨'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk', 'chalk'] }),
+  ...words([2.9, -1.0 + 0.0, -0.4].map((v, d) => (d === 0 ? v + 0.9 : v)), ['reals, NP: unrelated'], { h: 0.18, ink: 'chalk', from: 1 }),
 ], (l, end) => [
   lab('a', '{¬, →}', [-3.4, 2.05, 0.3], { tone: 'gold', size: 'sm', alpha: end(4.8) }),
   lab('b', '{∧, ∨}', [-0.9, 2.05, 0.3], { tone: 'light', size: 'sm', alpha: end(9.0) }),
@@ -149,7 +155,7 @@ const ring = set('ri', (l) => [
 const coda = set('cd', (l) => [
   floor('cd-floor'),
   ...door('cd-d', [0, FLOOR_Y, -0.4], ['the mill'], 1 - win(l, 1.0, 4.0), { w: 1.6, H: 2.4 }),
-  ...slate([0, -0.5, 0.6], ['complete: every tautology proved', 'next: gf05 sets'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk'] }),
+  ...words([0, -0.5, 0.6], ['complete: every tautology proved', 'next: gf05 sets'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk'] }),
 ]);
 
 const SETS = { keys, godel, ring, coda };

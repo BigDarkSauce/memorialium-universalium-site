@@ -13,7 +13,8 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
 import { RIG } from './c09-rigor.js';
-import { floor, slate, strike, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, bell, gauge, alarm, stones, txt, hash } from './c09-kit.js';
+import { floor, slate, strike, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, gauge, alarm, stones, txt, hash, standing, shelf, plinth, easel, FLOOR_TOP } from './c09-kit.js';
+import { bell as castBell } from '../../../../core/cinema/props.js';
 
 const { f2, f3, sg } = V;
 const FY = FLOOR_Y + 0.04;
@@ -263,7 +264,7 @@ const sgSet = set('sg', (l) => {
   const bound = clamp01((l - 17.8) / 1.5); const pulse = 0.55 + 0.45 * Math.sin(l * 5) * (1 - bound) + 0.45 * bound;
   return [
     floor('sg-floor', { size: [12, 0.06, 5] }),
-    { id: 'sg-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4440', pos: [MOS[0], 0.6, -0.25], size: [2.6, 3.5, 0.1], g: 140 },
+    { id: 'sg-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4440', pos: [MOS[0], (FLOOR_TOP + 2.35) / 2, -0.25], size: [2.6, 2.35 - FLOOR_TOP, 0.1], g: 140 }, // the wall stands on the floor
     ...tiles.map((t, i) => ({ id: `sg-t${i}`, kind: 'slab', material: 'glass', channel: 2, tint: TINTS[(t.r * 7 + t.c) % TINTS.length], pos: [MOS[0] + (t.c - 3) * TS, MOS[1] + (3 - t.r) * TS, -0.12], size: [TS * 0.9, TS * 0.9, 0.05], g: 14 })),
     { id: 'sg-lintel', kind: 'slab', material: 'stone', channel: 1, tint: '#9a9284', pos: [MOS[0], 1.95, -0.1], size: [2.4, 0.42, 0.25], g: 80 },
     txt('sg-name', 'GRANDMOTHER', [MOS[0], 1.88, 0.16], { h: 0.2, ink: 'gold' }),
@@ -282,9 +283,13 @@ const sgSet = set('sg', (l) => {
 
 // =============================================== exemplars and prototypes ==================================================
 const DIE_ROWS = [[V.RUN1, 'ρ 1', 1.35], [V.RUN05, 'ρ 0.5', 0.05], [V.RUN0, 'ρ 0', -1.25]];
+const DIE_MAX = Math.max(...DIE_ROWS.map(([run]) => run.categories.length)); const DRAWER_TOP = -0.38;
 const exSet = set('ex', (l) => [
   floor('ex-floor', { size: [12, 0.06, 5] }),
-  { id: 'ex-drawer', kind: 'slab', material: 'stone', channel: 1, tint: '#6b4f3a', pos: [-3.9, -0.9, 0], size: [1.2, 0.8, 0.9], g: 60 },
+  { id: 'ex-drawer', kind: 'slab', material: 'stone', channel: 1, tint: '#6b4f3a', pos: [-3.9, (FLOOR_TOP + DRAWER_TOP) / 2, 0], size: [1.2, DRAWER_TOP - FLOOR_TOP, 0.9], g: 60 },
+  // the coins stand in a row of slots in a card propped on the drawer
+  { id: 'ex-card', kind: 'slab', material: 'wood', channel: 1, pos: [-3.88, (DRAWER_TOP + 0.22) / 2, 0.255], size: [1.2, 0.22 - DRAWER_TOP, 0.03], g: 30 },
+  ...shelf('ex-sh', { x: [-2.85, -2.3 + (DIE_MAX - 1) * 0.95 + 0.55], ys: DIE_ROWS.map(([, , y]) => y - 0.42), z: -0.05, d: 0.08, top: 1.85, from: 1 }),
   ...V.LETTERS.map((L, k) => beads(`ex-c${k}`, L.v, [-4.3 + (k % 4) * 0.28, -0.25 + Math.floor(k / 4) * 0.3, 0.3], { cell: 0.05, mat: 'gold' })),
   ...DIE_ROWS.flatMap(([run, , y], r) => run.categories.flatMap((c, j) => [
     { id: `ex-d${r}${j}`, kind: 'disc', material: 'brass', channel: 1, pos: [-2.3 + j * 0.95, y, -0.05], radius: 0.42, thick: 0.08, g: 40, from: 1 },
@@ -305,8 +310,8 @@ const mtSet = set('mt', (l) => {
   const a = alarm('mt-a', [-2.1, 0.7, 0], net, { L: 1.0, k: 0.6, post: 1.4 }); const b = alarm('mt-b', [2.1, 0.7, 0], 0, { L: 1.0, post: 1.4 });
   return [
     floor('mt-floor', { size: [12, 0.06, 5] }), ...a.pieces, ...b.pieces,
-    stones('mt-sa', [a.left[0], a.left[1] - 0.32, 0], nE, { tint: '#e9c58f' }), stones('mt-sb', [a.right[0], a.right[1] - 0.32, 0], nEF),
-    board('mt-Eb', [-2.1, 2.05, 0], { cols: 3, rows: 5, cell: 0.13 }), beads('mt-E', V.EF.E, [-2.1, 2.05, 0.02], { cols: 3, cell: 0.13 }),
+    stones('mt-sa', a.left, nE, { tint: '#e9c58f' }), stones('mt-sb', a.right, nEF),
+    ...standing('mt-Eb', [-2.1, 2.05, -0.8], { cols: 3, rows: 5, cell: 0.13 }), beads('mt-E', V.EF.E, [-2.1, 2.05, -0.78], { cols: 3, cell: 0.13 }),
     txt('mt-name', l < 13.2 ? '"eff"' : '"ee"', [2.1, 1.95, 0.05], { h: 0.3, ink: l < 13.2 ? 'rust' : 'gold' }),
     { id: 'mt-map', kind: 'tubes', material: 'thread', channel: 2, paths: [0, 1, 2, 3].map((i) => [[-1.0, 0.2 + i * 0.25, 0.1], [0, 0.4 + i * 0.12, 0.3], [1.0, 0.2 + i * 0.25, 0.1]]), thick: 0.012, g: 80 },
     ...slate('mt-slate', [0, -0.9, 0.5], [
@@ -331,15 +336,20 @@ const EXA = FF.A.map((_, k) => [-3.4 + k * 0.42, FY + 0.05, 0.6]); const EXB = F
 function bellsAt(id, pA) {
   const drop = (pA - 0.5) * 1.2;
   return [
+    // a gallows frame carries the pulley: two posts on the floor, a beam, a hanger
+    ...[-1.9, 1.9].map((x, i) => ({ id: `${id}-fr-post${'LR'[i]}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_TOP, PUL[2]], b: [x, PUL[1] + 0.5, PUL[2]], thick: 0.07, g: 24 })),
+    { id: `${id}-fr-beam`, kind: 'bar', material: 'wood', channel: 1, a: [-1.95, PUL[1] + 0.5, PUL[2]], b: [1.95, PUL[1] + 0.5, PUL[2]], thick: 0.08, g: 30 },
+    { id: `${id}-pulhang`, kind: 'bar', material: 'iron', channel: 1, a: [PUL[0], PUL[1] + 0.47, PUL[2] - 0.13], b: [PUL[0], PUL[1], PUL[2] - 0.13], thick: 0.03, g: 10 },
+    { id: `${id}-pulaxle`, kind: 'bar', material: 'iron', channel: 1, a: [PUL[0], PUL[1], PUL[2] - 0.13], b: [PUL[0], PUL[1], PUL[2] + 0.08], thick: 0.035, g: 8 },
     { id: `${id}-pul`, kind: 'gear', material: 'iron', channel: 1, pos: PUL, radius: 0.32, teeth: 12, angle: drop * 3, thick: 0.12, g: 60 },
     { id: `${id}-rope`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[BA[0], BA[1] - drop + 0.3, 0], [-0.3, PUL[1], 0], [0.3, PUL[1], 0], [BB[0], BB[1] + drop + 0.3, 0]]], thick: 0.025, g: 90 },
-    bell(`${id}-A`, [BA[0], BA[1] - drop, 0], 0, { radius: 0.28, depth: 0.34 }), bell(`${id}-B`, [BB[0], BB[1] + drop, 0], 0, { radius: 0.28, depth: 0.34 }),
+    ...castBell(`${id}-A`, { top: [BA[0], BA[1] - drop + 0.3, 0], height: 0.5, frame: false }).pieces, ...castBell(`${id}-B`, { top: [BB[0], BB[1] + drop + 0.3, 0], height: 0.5, frame: false }).pieces,
   ];
 }
 const g1Set = set('g1', (l) => { const c = cAt(l); const pA = V.A.gcm(V.TEST_ITEM, FF.A, FF.B, c); return [
   floor('g1-floor', { size: [12, 0.06, 5] }), ...bellsAt('g1', pA),
   ...EXA.map((p, k) => crystal(`g1-a${k}`, p, 60)), ...EXB.map((p, k) => crystal(`g1-b${k}`, p, 60)), crystal('g1-test', [0, FY + 0.05, 1.0], 80),
-  { id: 'g1-th', kind: 'tubes', material: 'thread', channel: 2, paths: [...EXA.map((p) => [[p[0], p[1] + 0.2, p[2]], [BA[0], BA[1] - (pA - 0.5) * 1.2 - 0.35, 0]]), ...EXB.map((p) => [[p[0], p[1] + 0.2, p[2]], [BB[0], BB[1] + (pA - 0.5) * 1.2 - 0.35, 0]])], thick: 0.008, g: 60 },
+  { id: 'g1-th', kind: 'tubes', material: 'thread', channel: 2, paths: [...EXA.map((p) => [[p[0], p[1] + 0.2, p[2]], [BA[0], BA[1] - (pA - 0.5) * 1.2 - 0.28, 0]]), ...EXB.map((p) => [[p[0], p[1] + 0.2, p[2]], [BB[0], BB[1] + (pA - 0.5) * 1.2 - 0.28, 0]])], thick: 0.008, g: 60 },
   ...slate('g1-slate', [2.9, 2.55, -0.6], [{ text: 'P(A) = Σ_A S / (Σ_A S + Σ_B S)' }, { text: 'S = e^(−c d)', from: 0 }], { h: 0.16 }),
 ]; }, (l, end) => { const c = cAt(l); const pA = V.A.gcm(V.TEST_ITEM, FF.A, FF.B, c); return [
   lab('p', `c = ${f2(c)}: P(A) = ${f3(pA)}`, [0, 0.35, 0.6], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
@@ -364,13 +374,14 @@ const g2Set = set('g2', (l) => { const a = aAt(l); const r = V.A.shuntingShare(2
 const CARD = (k, i) => [-3.4 + (i % 5) * 0.95, (k === 'A' ? 1.0 : 0.05), 0];
 const g3Set = set('g3', (l) => [
   floor('g3-floor', { size: [12, 0.06, 5] }),
+  ...shelf('g3-sh', { x: [-3.95, 0.95], ys: [1.0 - 0.29, 0.05 - 0.29], z: 0, top: 1.45 }),
   ...['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4'].flatMap((k, n) => { const p = CARD(k[0], n % 5); return [
     { id: `g3-c${n}`, kind: 'slab', material: 'chalk', channel: 1, pos: p, size: [0.82, 0.58, 0.05], g: 30 },
     txt(`g3-t${n}`, FF.items[k].join(''), [p[0], p[1] - 0.06, 0.08], { h: 0.2, ink: 'stone' }),
   ]; }),
-  ...slate('g3-book', [2.0, 2.15, -0.3], [{ text: 'book: within 2.4 · between 1.6 · ratio 1.5', from: 1 }], { h: 0.16 }),
-  strike('g3-x', [2.0, 2.15, -0.3 + 0.06 + 0.12], 'book: within 2.4 · between 1.6 · ratio 1.5', 0.16, { from: 2 }),
-  ...slate('g3-calc', [1.4, -1.0, 0.3], [
+  ...slate('g3-book-slate', [2.0, 2.15, -0.3], [{ text: 'book: within 2.4 · between 1.6 · ratio 1.5', from: 1 }], { h: 0.16 }),
+  strike('g3-book-slate-x', [2.0, 2.15, -0.3 + 0.06 + 0.12], 'book: within 2.4 · between 1.6 · ratio 1.5', 0.16, { from: 2 }),
+  ...slate('g3-calc-slate', [1.4, -1.0, 0.3], [
     { text: `self-pairs: (${RS.counts.withinA[0]} + ${RS.counts.withinB[0]})/(${RS.counts.withinA[1]} + ${RS.counts.withinB[1]}) = ${f2(RS.within)}; between ${RS.counts.between[0]}/${RS.counts.between[1]} = ${f2(RS.between)}`, from: 2 },
     { text: `ratio ${f2(RS.within)} / ${f2(RS.between)} = ${f2(RS.ratio)}`, from: 2 },
     { text: `distinct pairs: ${f2(RP.within)} / ${f2(RP.between)} = ${f2(RP.ratio)}`, from: 2 },
@@ -386,8 +397,12 @@ const g4Set = set('g4', (l) => [
   floor('g4-floor', { size: [12, 0.06, 5] }),
   ...V.OLD.map((o, i) => gauge(`g4-o${i}`, [-3.4 + i * 0.5, FY, 0.2], o.p, { scale: 2.2, mat: o.k[0] === 'A' ? 'brass' : 'iron' })),
   { id: 'g4-one', kind: 'bar', material: 'chalk', channel: 1, a: [-3.7, FY + 2.2, 0.2], b: [0.9, FY + 2.2, 0.2], thick: 0.01, g: 20 },
+  // the line p = 1 is a cord stretched between two rods
+  ...[-3.7, 0.9].map((x, i) => ({ id: `g4-rod${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FLOOR_TOP, 0.2], b: [x, FY + 2.25, 0.2], thick: 0.025, g: 14 })),
   { id: 'g4-big', kind: 'slab', material: 'glass', channel: 3, pos: [2.6, 0.2, 0], size: [1.9, 1.6, 0.06], g: 60, from: 1 },
-  { id: 'g4-small', kind: 'slab', material: 'glass', channel: 3, pos: [3.6, 1.35, 0.1], size: [0.45, 0.45, 0.06], g: 30, from: 1 },
+  ...easel('g4-big-ez', { x: [1.65, 3.55], y: [-0.6, 1.0], z: 0, d: 0.06, from: 1 }),
+  { id: 'g4-small', kind: 'slab', material: 'glass', channel: 3, pos: [4.0, 1.35, 0.1], size: [0.45, 0.45, 0.06], g: 30, from: 1 },
+  ...plinth('g4-small-pl', 4.0, 0.1, 1.35 - 0.225, { radius: 0.1, from: 1 }),
 ], (l, end) => [
   ...V.OLD.map((o, i) => lab(`k${i}`, o.k, [-3.4 + i * 0.5, FY - 0.2, 0.5], { tone: 'light', size: 'xs', alpha: end(1.0 + 0.1 * i) })),
   lab('one', 'perfect recall: 1', [-1.4, FY + 2.45, 0.3], { tone: 'dim', size: 'xs', alpha: end(9.0) }),

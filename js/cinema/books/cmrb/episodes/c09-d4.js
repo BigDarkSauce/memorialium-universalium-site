@@ -9,7 +9,8 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
 import { RIG } from './c09-rigor.js';
-import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, bell, gauge, alarm, stones, txt, hash } from './c09-kit.js';
+import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, gauge, alarm, stones, txt, hash, FLOOR_TOP } from './c09-kit.js';
+import { bell as castBell } from '../../../../core/cinema/props.js';
 
 const { f2, f3, sg, vec } = V;
 const FY = FLOOR_Y + 0.04;
@@ -163,8 +164,10 @@ export const PROOFS = Object.freeze({
 const PORTS = [[-2.4, -1.5, 0.2], [0, -1.5, -0.6], [2.4, -1.5, 0.3]];
 const heap = (id, c, share, from, to) => ({ id, kind: 'cloud', material: 'sand', body: false, g: Math.max(30, Math.round(900 * share)), k: 1, from, to, points: (j) => { const u = Math.sqrt(hash(j, 4)); const a = hash(j, 6) * Math.PI * 2; const r = (0.25 + 0.75 * share) * u; return [c[0] + r * Math.cos(a), c[1] + 1.1 * share * (1 - u) + 0.02, c[2] + r * Math.sin(a)]; } });
 const htSet = set('ht', (l) => [
+  floor('ht-floor', { size: [12, 0.06, 5] }),
   { id: 'ht-table', kind: 'slab', material: 'stone', channel: 1, tint: '#4f6a7a', pos: [0, -1.62, 0], size: [7.4, 0.12, 3.4], g: 200, k: 0.5 },
-  ...PORTS.map((c, j) => ({ id: `ht-flag${j}`, kind: 'bar', material: 'iron', channel: 1, a: [c[0], -1.55, c[2] - 0.6], b: [c[0], -0.75, c[2] - 0.6], thick: 0.02, g: 10 })),
+  { id: 'ht-table-base', kind: 'slab', material: 'wood', channel: 1, pos: [0, (FLOOR_TOP - 1.68) / 2, 0], size: [7.0, -1.68 - FLOOR_TOP, 3.0], g: 60 },
+  ...PORTS.map((c, j) => ({ id: `ht-flag${j}`, kind: 'bar', material: 'iron', channel: 1, a: [c[0], -1.575, c[2] - 0.6], b: [c[0], -0.75, c[2] - 0.6], thick: 0.02, g: 10 })),
   ...PORTS.map((c, j) => heap(`ht-h${j}`, c, V.SHARES[j], 0, 1)),
   ...PORTS.map((c, j) => heap(`ht-k${j}`, c, V.COND[j], 1)),
   ...PORTS.slice(1).map((c, j) => ({ id: `ht-box${j}`, kind: 'slab', material: 'glass', channel: 3, pos: [c[0], -1.1, c[2]], size: [1.5, 0.9, 1.2], g: 60, from: 2 })),
@@ -188,8 +191,11 @@ const gbSet = set('gb', (l) => {
   return [
     floor('gb-floor', { size: [12, 0.06, 5] }),
     ...FLOORS.map((y, i) => ({ id: `gb-f${i}`, kind: 'slab', material: 'stone', channel: 1, tint: i < 3 ? '#6a5f55' : '#4d453f', pos: [-1.0, y - 0.33, -0.3], size: [3.6, 0.08, 1.4], g: 50 })),
-    ...FLOORS.slice(0, 5).flatMap((y, i) => [0, 1].map((k) => bell(`gb-b${i}${k}`, [-1.9 + k * 1.8, y, 0], (i < 2 && !mismatch ? 0.35 * Math.sin(l * 2 * Math.PI * 1.2 + k) : i >= 3 && mismatch ? 0.35 * Math.sin(l * 2 * Math.PI * 0.3 + k) : 0), { radius: 0.17, depth: 0.22 }))),
-    { id: 'gb-path', kind: 'tubes', material: 'thread', channel: 2, paths: [[[1.2, FLOORS[5], 0.4], [1.2, FLOORS[0] + 0.2, 0.4], [0.6, FLOORS[3], 0.4], [0.2, FLOORS[4], 0.4], [-0.2, FLOORS[2], 0.4]]], thick: 0.025, g: 90, from: 2 },
+    // the walls of the tower the layers are floors of
+    ...[-2.85, 0.85].map((x, i) => ({ id: `gb-wall${'LR'[i]}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5a514a', pos: [x, (FLOOR_TOP + FLOORS[0] + 0.45) / 2, -0.3], size: [0.1, FLOORS[0] + 0.45 - FLOOR_TOP, 1.4], g: 80 })),
+    // each layer's two bells in their frames, standing on its floor
+    ...FLOORS.slice(0, 5).flatMap((y, i) => [0, 1].flatMap((k) => castBell(`gb-b${i}${k}`, { top: [-1.9 + k * 1.8, y + 0.1, 0], height: 0.32, floorY: y - 0.29, swing: (i < 2 && !mismatch ? 0.35 * Math.sin(l * 2 * Math.PI * 1.2 + k) : i >= 3 && mismatch ? 0.35 * Math.sin(l * 2 * Math.PI * 0.3 + k) : 0) }).pieces)),
+    { id: 'gb-path', kind: 'tubes', material: 'thread', channel: 2, paths: [[[1.2, FLOOR_TOP, 0.4], [1.2, FLOORS[5], 0.4], [1.2, FLOORS[0] + 0.2, 0.4], [0.6, FLOORS[3], 0.4], [0.2, FLOORS[4], 0.4], [-0.2, FLOORS[2], 0.4]]], thick: 0.025, g: 90, from: 2 },
     gauge('gb-win', [2.4, FY, 0.3], 20, { scale: 0.05, mat: 'gold' }),
     gauge('gb-g', [2.9, FY, 0.3], R[0].ms, { scale: 0.05 }),
     gauge('gb-be', [3.4, FY, 0.3], R[2].ms, { scale: 0.025, mat: 'rust', from: 1 }),
@@ -209,12 +215,13 @@ const chSet = set('ch', (l) => {
   const al = alarm('ch-al', [2.1, 0.55, 0], net, { L: 1.1, k: 1.4, post: 1.3 }); const open = clamp01((l - 13.4) / 0.8);
   return [
     floor('ch-floor', { size: [12, 0.06, 5] }),
+    // the supply pipe rises from the floor to the valve
     { id: 'ch-valve', kind: 'disc', material: 'brass', channel: 1, pos: [-1.8, 2.1, 0], radius: 0.3, thick: 0.2, g: 60 },
-    { id: 'ch-pipe', kind: 'tubes', material: 'brass', channel: 1, paths: [[[-4.0, 2.1, 0], [-2.1, 2.1, 0]], [[-1.8, 1.8, 0], [-1.8, 1.45, 0]]], thick: 0.06, straight: true, g: 60 },
+    { id: 'ch-pipe', kind: 'tubes', material: 'brass', channel: 1, paths: [[[-4.0, FLOOR_TOP, 0], [-4.0, 2.1, 0]], [[-4.0, 2.1, 0], [-2.1, 2.1, 0]], [[-1.8, 1.8, 0], [-1.8, 1.45, 0]]], thick: 0.06, straight: true, g: 60 },
     { id: 'ch-oil', kind: 'water', material: 'honey', channel: 2, pos: [-1.8, -0.35, 0.2], radius: 0.25 + 0.6 * open, ripples: 2, g: 60, alpha: Math.max(0.05, open) },
     ...[-3.0, -2.2, -1.4, -0.6].map((x, i) => ({ id: `ch-sp${i}`, kind: 'tubes', material: 'iron', channel: 2, paths: [Array.from({ length: 30 }, (_, k) => [x + 0.14 * Math.cos(k * 1.2), -1.8 + k * (0.045 + 0.012 * open), 0.14 * Math.sin(k * 1.2)])], thick: 0.02, g: 60 })),
     ...al.pieces,
-    stones('ch-sand', [al.left[0], al.left[1] - 0.32, 0], nE, { tint: '#e9c58f' }), stones('ch-st', [al.right[0], al.right[1] - 0.32, 0], nEF),
+    stones('ch-sand', al.left, nE, { tint: '#e9c58f' }), stones('ch-st', al.right, nEF),
     ...slate('ch-slate', [0.9, 2.35, -0.6], [
       { text: `ρ = tonic ${f2(V.ACH.rho0)} + phasic burst`, from: 0 },
       { text: `${f2(V.ACH.rho0)} × ${nE} − ${nEF} = ${sg(V.EF_TONIC.net)}`, from: 1 },

@@ -11,7 +11,8 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
 import { RIG } from './c09-rigor.js';
-import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, bell, gauge, txt } from './c09-kit.js';
+import { floor, slate, FLOOR_Y, FLOOR_TOP, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, gauge, txt, easel, standing, plinth } from './c09-kit.js';
+import { bell as castBell } from '../../../../core/cinema/props.js';
 import { cistern, wheel } from './c04-parts.js';
 
 const { f2, f3, sg, vec } = V;
@@ -208,13 +209,19 @@ export const PROOFS = Object.freeze({
 
 // =============================================== shared: the post office table ============================================
 const TABLE_Y = -0.85;
-const table = (id) => [floor(`${id}-floor`, { size: [12, 0.06, 5] }), { id: `${id}-table`, kind: 'slab', material: 'stone', channel: 1, tint: '#6b4f3a', pos: [0, TABLE_Y, 0], size: [8.4, 0.14, 2.6], g: 160, k: 0.5 }];
-const letterOn = (id, v, pos, o = {}) => [{ id: `${id}-paper`, kind: 'slab', material: 'chalk', channel: 1, pos: [pos[0], pos[1], pos[2] - 0.06], size: [0.85, 1.15, 0.04], g: 40, ...(o.from !== undefined ? { from: o.from } : {}) }, beads(`${id}-b`, v, [pos[0], pos[1], pos[2]], { cols: 3, cell: 0.19, mat: o.mat ?? 'stone', tint: o.tint ?? '#2d2a28', from: o.from })];
+const TABLE_TOP = TABLE_Y + 0.07;
+// a sorting table: a thick top on four turned-square legs
+const table = (id) => [floor(`${id}-floor`, { size: [12, 0.06, 5] }), { id: `${id}-table`, kind: 'slab', material: 'stone', channel: 1, tint: '#6b4f3a', pos: [0, TABLE_Y, 0], size: [8.4, 0.14, 2.6], g: 160, k: 0.5 },
+  ...[[-3.9, -1.05], [3.9, -1.05], [-3.9, 1.05], [3.9, 1.05]].map(([x, z], i) => ({ id: `${id}-tleg${i}`, kind: 'slab', material: 'wood', channel: 1, pos: [x, (FLOOR_TOP + TABLE_Y) / 2, z], size: [0.16, TABLE_Y - FLOOR_TOP, 0.16], g: 30 }))];
+/** A letter: a sheet of paper standing on a small stand on the table, its pattern in beads. */
+const letterOn = (id, v, pos, o = {}) => [{ id: `${id}-paper`, kind: 'slab', material: 'chalk', channel: 1, pos: [pos[0], pos[1], pos[2] - 0.06], size: [0.85, 1.15, 0.04], g: 40, ...(o.from !== undefined ? { from: o.from } : {}) }, beads(`${id}-b`, v, [pos[0], pos[1], pos[2]], { cols: 3, cell: 0.19, mat: o.mat ?? 'stone', tint: o.tint ?? '#2d2a28', from: o.from }),
+  ...easel(`${id}-ez`, { x: [pos[0] - 0.425, pos[0] + 0.425], y: [pos[1] - 0.575, pos[1] + 0.575], z: pos[2] - 0.06, d: 0.04, floorY: TABLE_TOP, from: o.from })];
 
 const te1 = set('t1', (l) => [
   ...table('t1'),
   ...letterOn('t1-F', V.EF.F, [-2.4, 0.2, 0]), ...letterOn('t1-E', V.EF.E, [-0.6, 0.2, 0]),
   { id: 't1-stamp', kind: 'disc', material: 'wax', channel: 2, tint: '#b8322c', pos: [1.6, 0.55, 0.1], radius: 0.42, thick: 0.12, g: 90 },
+  ...plinth('t1-stamp-pl', 1.6, 0.1, 0.55 - 0.42, { radius: 0.12, floorY: TABLE_TOP }),
   txt('t1-Y', 'Y', [1.6, 0.47, 0.25], { h: 0.32, ink: 'chalk' }),
   { id: 't1-th', kind: 'tubes', material: 'thread', channel: 2, paths: [[[-2.4, 0.85, 0], [1.6, 0.98, 0.1]], [[-0.6, 0.85, 0], [1.6, 0.98, 0.1]]], thick: 0.014, g: 60, from: 1 },
   ...slate('t1-slate', [1.9, 2.05, -0.5], [
@@ -235,10 +242,11 @@ const te2 = set('t2', (l) => {
     ...table('t2'),
     ...letterOn('t2-E', V.EF.E, [0.6, 0.2, 0]),
     { id: 't2-ring', kind: 'disc', material: 'gold', channel: 1, pos: [mix(-2.4, -0.6, slide), 0.25, -0.1], radius: 0.62, thick: 0.1, g: 110 },
+    ...plinth('t2-ring-pl', mix(-2.4, -0.6, slide), -0.1, 0.25 - 0.62, { radius: 0.14, floorY: TABLE_TOP }),
     beads('t2-F', V.EF.F, [mix(-2.4, -0.6, slide), 0.25, 0.0], { cols: 3, cell: 0.19, mat: 'brass' }),
     beads('t2-X', V.A.and(V.EF.E, V.EF.F), [2.4, 0.2, 0.02], { cols: 3, cell: 0.19, from: 1 }),
     beads('t2-miss', V.EF.E.map((x, i) => (x && !V.EF.F[i] ? 1 : 0)), [2.4, 0.2, 0.02], { cols: 3, cell: 0.19, mat: 'stone', tint: '#8a3020', from: 1 }),
-    board('t2-Xb', [2.4, 0.2, 0], { cols: 3, rows: 5, cell: 0.19, from: 1 }),
+    ...standing('t2-Xb', [2.4, 0.2, 0], { cols: 3, rows: 5, cell: 0.19, floorY: TABLE_TOP, from: 1 }),
     ...slate('t2-slate', [0.2, 2.1, -0.5], [
       { text: 'step 1: T(X(1)) = T(X(2)): F2 sees no error', from: 0 },
       { text: 'step 2: Y → X(1) top-down, learned with Y', from: 1 },
@@ -258,9 +266,14 @@ const te3 = set('t3', (l) => {
     ...table('t3'),
     ...letterOn('t3-E', V.EF.E, [-3.2, 0.1, 0]),
     { id: 't3-frame', kind: 'bar', material: 'wood', channel: 1, a: [2.9, TABLE_Y, -0.6], b: [2.9, 2.5, -0.6], thick: 0.06, g: 40 },
-    bell('t3-bell', [2.9, 2.35, -0.3], ring, { radius: 0.3, depth: 0.34 }),
-    { id: 't3-rope', kind: 'tubes', material: 'thread', channel: 2, paths: [[[2.9, 2.0, -0.3], [2.9, 0.4 - pull, -0.2], [2.2, -0.6 - pull, 0.3]]], thick: 0.03, g: 120 },
-    ...RINGS.map((x, i) => ({ id: `t3-r${i}`, kind: 'disc', material: 'gold', channel: 1, pos: [x, 1.25 + 0.06 * Math.sin(l * 9 + i) * (ring ? 1 : 0), -0.5], radius: 0.24, thick: 0.06, g: 40 })),
+    { id: 't3-arm', kind: 'bar', material: 'wood', channel: 1, a: [2.9, 2.5, -0.6], b: [2.9, 2.5, -0.3], thick: 0.06, g: 12 },
+    ...castBell('t3-bell', { top: [2.9, 2.45, -0.3], height: 0.5, frame: false, swing: ring }).pieces,
+    { id: 't3-rope', kind: 'tubes', material: 'thread', channel: 2, paths: [[[2.9, 1.86, -0.3], [2.9, 0.4 - pull, -0.2], [2.2, -0.6 - pull, 0.3]]], thick: 0.03, g: 120 },
+    // every listener: a small gong on a rod standing on the table, all shivering with the same ring
+    ...RINGS.flatMap((x, i) => { const y = 1.25 + 0.06 * Math.sin(l * 9 + i) * (ring ? 1 : 0); return [
+      { id: `t3-r${i}`, kind: 'disc', material: 'gold', channel: 1, pos: [x, y, -0.5], radius: 0.24, thick: 0.06, g: 40 },
+      { id: `t3-rod${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, TABLE_TOP, -0.5], b: [x, y - 0.23, -0.5], thick: 0.025, g: 12 },
+    ]; }),
     ...slate('t3-slate', [-0.6, 2.35, -0.6], [
       { text: 'endogenous: e − |X*|   ·   exogenous: ρ|I| − |X*|', from: 1 },
       { text: `I = 0:  ${f2(1)} − 0 = ${sg(V.ENDO.net)} (flood)   ·   ρ·0 − 0 = ${f2(V.EXO.net)}`, from: 1 },
@@ -307,6 +320,11 @@ const mt = set('mt', (l) => {
     ...cistern('mt-on', [-3.1, FY, 0], V.GATE_ON.y, { w: 1.1, h: 1.3 }),
     ...cistern('mt-off', [-1.7, FY, 0], V.GATE_OFF.y, { w: 1.1, h: 1.3 }),
     wheel('mt-wOn', [-3.1, FY + 1.85, 0], l * (1.2 - 0.8 * off)), wheel('mt-wOff', [-1.7, FY + 1.85, 0], l * (0.6 + 0.6 * off)),
+    // each wheel turns on an axle carried by a post standing on its reservoir's back wall
+    ...[-3.1, -1.7].flatMap((x, i) => [
+      { id: `mt-wh${i}-post`, kind: 'bar', material: 'wood', channel: 1, a: [x, FY + 1.3, -0.5], b: [x, FY + 1.9, -0.5], thick: 0.07, g: 14 },
+      { id: `mt-wh${i}-axle`, kind: 'bar', material: 'iron', channel: 1, a: [x, FY + 1.85, -0.5], b: [x, FY + 1.85, 0.16], thick: 0.04, g: 10 },
+    ]),
     ...V.REALLOC.before.map((x, j) => gauge(`mt-g${j}`, [0.2 + j * 0.45, FY, 0.2], mix(x, V.REALLOC.after[j], realloc), { scale: 2.6, from: 1 })),
     ...V.PASSES.map((p, k) => gauge(`mt-p${k}`, [2.4 + k * 0.45, FY, 0.2], p.searched, { scale: 0.35, mat: 'rust', from: 2 })),
     ...slate('mt-slate', [0.4, 2.15, -0.5], [

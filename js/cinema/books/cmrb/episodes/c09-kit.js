@@ -8,6 +8,10 @@
 import { textWidth } from '../../../dive-kit.js';
 import { floor, slate, strike, FLOOR_Y } from './c04-parts.js';
 import { set, lab, win, at, cloud, flame, every, clamp01, ease } from '../../../episodes/ep01-parts.js';
+import { balance, column } from '../../../../core/cinema/props.js';
+
+/** The floor slab's upper face (half its height and its bevel). */
+export const FLOOR_TOP = FLOOR_Y + 0.03 + 0.05;
 
 export { floor, slate, strike, FLOOR_Y, set, lab, win, at, cloud, flame, every, clamp01, ease, textWidth };
 
@@ -65,25 +69,53 @@ export function candle(id, pos, lit, { h = 0.7, from, to } = {}) {
 }
 
 /**
- * The alarm balance: a brass beam over a brass wedge (the fulcrum), pans hanging from its ends; the beam tilts toward the
- * heavier side, angle ∝ net = ρ|I| − |X*| (left pan, the sand, goes down when net > 0).
+ * The alarm balance: the cast balance of js/core/cinema/props.js (stand, knife edge, pierced beam, pans on chains); the beam
+ * tilts toward the heavier side, angle ∝ net = ρ|I| − |X*| (left pan, the sand, goes down when net > 0). left and right are
+ * the floors of the two pans, where the sand and the stones lie.
  */
-export function alarm(id, pivot, net, { L = 1.3, k = 0.18, max = 0.3, post = 1.2, from, to } = {}) {
+export function alarm(id, pivot, net, { L = 1.3, k = 0.18, max = 0.3, floorY = FLOOR_TOP, from, to } = {}) {
   const d = Math.abs(net) < 1e-9 ? 0 : clamp(Math.sign(net) * 0.05 + net * k, -max, max); // positive d lifts the right end and drops the left pan: net > 0 drops the sand
-  const le = [pivot[0] - L * Math.cos(d), pivot[1] - L * Math.sin(d), pivot[2]]; const re = [pivot[0] + L * Math.cos(d), pivot[1] + L * Math.sin(d), pivot[2]];
-  return {
-    left: le, right: re,
-    pieces: [
-      { id: `${id}-post`, kind: 'bar', material: 'brass', channel: 1, a: [pivot[0], pivot[1] - post, pivot[2]], b: [pivot[0], pivot[1] - 0.12, pivot[2]], thick: 0.04, g: 20, ...sh(from, to) },
-      { id: `${id}-wedge`, kind: 'slab', material: 'brass', channel: 1, pos: [pivot[0], pivot[1] - 0.09, pivot[2]], rot: [0, 0, Math.PI / 4], size: [0.16, 0.16, 0.14], g: 24, ...sh(from, to) },
-      { id: `${id}-beam`, kind: 'bar', material: 'brass', channel: 1, a: le, b: re, thick: 0.035, g: 36, ...sh(from, to) },
-      { id: `${id}-pl`, kind: 'bowl', material: 'brass', channel: 2, pos: [le[0], le[1] - 0.32, le[2]], radius: 0.3, depth: 0.1, g: 40, ...sh(from, to) },
-      { id: `${id}-pr`, kind: 'bowl', material: 'brass', channel: 2, pos: [re[0], re[1] - 0.32, re[2]], radius: 0.3, depth: 0.1, g: 40, ...sh(from, to) },
-      { id: `${id}-cl`, kind: 'bar', material: 'iron', channel: 1, a: le, b: [le[0], le[1] - 0.3, le[2]], thick: 0.01, g: 8, ...sh(from, to) },
-      { id: `${id}-cr`, kind: 'bar', material: 'iron', channel: 1, a: re, b: [re[0], re[1] - 0.3, re[2]], thick: 0.01, g: 8, ...sh(from, to) },
-    ],
-  };
+  const b = balance(id, { pivot, arm: L, tilt: d, floorY, ...sh(from, to) });
+  return { left: b.at.left, right: b.at.right, pieces: b.pieces };
 }
+
+/**
+ * A display stand for an upright panel (a stencil board, a wax pool, a ring): two wooden posts behind the panel on flat feet,
+ * and a ledge between them that the panel's lower edge rests on. x: [left, right] of the panel, y: [bottom, top], z its
+ * centre and d its thickness.
+ */
+export function easel(id, { x, y, z, d = 0.05, floorY = FLOOR_TOP, from, to }) {
+  const [x0, x1] = x; const [y0, y1] = y; const zb = z - d / 2 - 0.035; const t = sh(from, to); const wood = { material: 'wood', channel: 1 };
+  const zf = z + d / 2 + 0.05; const ledge = 0.05;
+  return [
+    { id: `${id}-ledge`, kind: 'slab', ...wood, pos: [(x0 + x1) / 2, y0 - ledge / 2, (zb + zf) / 2 - 0.01], size: [x1 - x0 + 0.08, ledge, zf - zb + 0.06], g: 30, ...t },
+    ...[x0 + 0.06, x1 - 0.06].flatMap((px, i) => [
+      { id: `${id}-post${'LR'[i]}`, kind: 'bar', ...wood, a: [px, floorY, zb], b: [px, Math.max(y0 + 0.2, y1 - 0.08), zb], thick: 0.035, g: 18, ...t },
+      { id: `${id}-foot${'LR'[i]}`, kind: 'slab', ...wood, pos: [px, floorY + 0.025, zb + 0.06], size: [0.08, 0.05, 0.5], g: 14, ...t },
+    ]),
+  ];
+}
+
+/** A wall shelf of several ledges on two tall posts: ys are the ledges' upper faces, top the posts' height. */
+export function shelf(id, { x, ys, z, d = 0.05, top, floorY = FLOOR_TOP, from, to }) {
+  const [x0, x1] = x; const zb = z - d / 2 - 0.035; const zf = z + d / 2 + 0.05; const t = sh(from, to); const wood = { material: 'wood', channel: 1 };
+  return [
+    ...ys.map((y, k) => ({ id: `${id}-ledge${k}`, kind: 'slab', ...wood, pos: [(x0 + x1) / 2, y - 0.025, (zb + zf) / 2 - 0.01], size: [x1 - x0 + 0.12, 0.05, zf - zb + 0.06], g: 40, ...t })),
+    ...[x0, x1].flatMap((px, i) => [
+      { id: `${id}-post${'LR'[i]}`, kind: 'bar', ...wood, a: [px, floorY, zb], b: [px, top, zb], thick: 0.05, g: 20, ...t },
+      { id: `${id}-foot${'LR'[i]}`, kind: 'slab', ...wood, pos: [px, floorY + 0.025, zb + 0.06], size: [0.1, 0.05, 0.55], g: 14, ...t },
+    ]),
+  ];
+}
+
+/** A stencil board (kit board) at pos on its own stand. */
+export const standing = (id, pos, o = {}) => {
+  const cell = o.cell ?? 0.16; const w = (o.cols ?? 5) * cell + 0.12; const h = (o.rows ?? 5) * cell + 0.12;
+  return [board(id, pos, o), ...easel(`${id}-ez`, { x: [pos[0] - w / 2, pos[0] + w / 2], y: [pos[1] - h / 2, pos[1] + h / 2], z: pos[2] - 0.05, d: 0.05, from: o.from, to: o.to, ...(o.floorY !== undefined ? { floorY: o.floorY } : {}) })];
+};
+
+/** A stone plinth (props column) from the floor up to topY at (x, z): what a ring or a tablet stands on. */
+export const plinth = (id, x, z, topY, { radius = 0.18, floorY = FLOOR_TOP, from, to } = {}) => column(id, { foot: [x, floorY, z], height: topY - floorY, radius, ...sh(from, to) }).pieces;
 
 /** n stones in a pan at c (a small heap of pebbles), as one spheres body. */
 export function stones(id, c, n, { r = 0.055, from, to, tint = '#8d8679', mat = 'stone' } = {}) {
