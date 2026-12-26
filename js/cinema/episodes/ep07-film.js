@@ -307,7 +307,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       mix, lift: 0.6, stagger: 0.3, jitter: 1.2, time, size: 6, glow: 1,
       camera: drift(HOLD_CAMERA, time, 0.5),
       labels: [{ id: 'goal', text: `goal: ${HOLD.goal}`, at: [0, 2.1, 0], tone: 'gold', size: 'sm', lang: 'zxx', alpha: 1 }],
-      bodies: [pool(), ...textBodies(key(s), Math.max(0, (mix - 0.85) / 0.15))],
+      bodies: [pool(), ...textBodies(key(s), Math.min(1, Math.max(0, (mix - 0.85) / 0.15)))],
     };
   }
   return play === PLAY ? { ...film, hold: HOLD, holdFrame } : film;

@@ -15,6 +15,16 @@
  *   model: a scene that shows a model of our own (not the book's picture) says so, in its PLAY scene (`model: 'our toy
  *     language: ...'`) or its set (`sets[id].model`); the kit turns it into a small dim label that stays in a corner of
  *     the frame for the whole scene (modelBadge), so a viewer never takes our model for the book's.
+ *   hold (optional): an interactive beat. The PLAY scene declares where the film waits (`hold: { at, id }`, as GEB films
+ *     do; the player stops there) and makeDive({ ..., hold }) says what the learner does there:
+ *       hold = { id, start, layout(state, prev, mix, time) -> [piece], labels?(state, prev, mix, time) -> [label],
+ *                camera?, createHold? | dials?, ...anything the panel reads (goal, judge, readout, title) }
+ *     layout gives pieces exactly as a set's layout does (bodies only: their solidity is `alpha`, default 1); the grains
+ *     stay as the film's frame had them at the hold, so a piece should use the channel its scene's piece used there.
+ *     The film then carries hold (this object, given to the panel), holdFrame(state, prev, mix, time) (a frame: mix runs
+ *     0 to 1 over a move, time is real seconds) and createHold (hold.createHold, or the generic dial panel
+ *     js/cinema/dial-hold.js when hold.dials is given). A PLAY hold with no kit hold, or a kit hold the PLAY never
+ *     reaches, is refused: the film would stop and wait for a move nobody can make.
  */
 import { build, span, locate } from '../core/cinema/timeline.js';
 import { solidity } from '../core/cinema/bodies.js';
@@ -24,6 +34,8 @@ import { grain } from './episodes/ep01-forms.js';
 import { put, letterSampler, floorForm, copyForm } from './episodes/ep15-forms.js';
 import { glyphPoints } from './glyphs.js';
 import { makeFilm } from './film.js';
+import { drift } from './camera.js';
+import { createDialHold } from './dial-hold.js';
 
 export const FLOOR = -1.9;
 const TONES = new Map();
@@ -177,7 +189,7 @@ export function modelBadge(camera, text, alpha = 1, id = 'model', place = MODEL_
   return { id: `badge.${id}`, text, at, tone: 'dim', size: 'xs', alpha };
 }
 
-export function makeDive({ play, sets, credit, index = indexOf(play), glyph = glyphPoints, n = 12000 }) {
+export function makeDive({ play, sets, credit, index = indexOf(play), glyph = glyphPoints, n = 12000, hold = null }) {
   const P = { ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) };
   const forms = createKitForms({ glyph, n, play: P, sets });
   const byId = new Map(P.scenes.map((s) => [s.id, s]));
@@ -202,7 +214,46 @@ export function makeDive({ play, sets, credit, index = indexOf(play), glyph = gl
     return L(local, end).filter((l) => l && l.text).map((l) => ({ tone: 'light', size: 'sm', alpha: 1, ...l }));
   }
   const film = makeFilm({ play: P, forms, labelsAt, bodiesAt, credit, index });
-  return withModels(film, Object.fromEntries(play.scenes.map((s) => [s.id, s.model ?? sets[s.id]?.model]).filter(([, m]) => m)));
+  const models = Object.fromEntries(play.scenes.map((s) => [s.id, s.model ?? sets[s.id]?.model]).filter(([, m]) => m));
+  return withHold(withModels(film, models), hold, models);
+}
+
+/** Pieces as bodies at full (or `alpha`) solidity, keyed by `${prefix}.${i}` unless they carry an id. */
+function piecesToBodies(pieces, prefix) {
+  const out = [];
+  for (const [i, p] of (pieces ?? []).entries()) {
+    if (!p || p.body === false || !p.channel) continue;
+    const solid = Math.max(0, Math.min(1, p.alpha ?? 1)); if (!(solid > 0)) continue;
+    const b = { solid, id: `${prefix}.${i}` };
+    for (const [key, v] of Object.entries(p)) if (!KIT_KEYS.has(key)) b[key] = v;
+    out.push(b);
+  }
+  return out;
+}
+
+/** The kit's interactive hold (see the header): the film waits at the PLAY hold and draws holdFrame while the learner moves. */
+function withHold(film, hold, models = {}) {
+  const ids = film.ep.holds.map((h) => h.id);
+  if (!hold) {
+    if (ids.length) throw new RangeError(`${film.play.id}: the screenplay holds at "${ids.join('", "')}" but makeDive was given no hold`);
+    return film;
+  }
+  if (!hold.id || hold.start === undefined || typeof hold.layout !== 'function') throw new RangeError(`${film.play.id}: a hold needs an id, a start state and a layout`);
+  if (ids.length !== 1 || ids[0] !== hold.id) throw new RangeError(`${film.play.id}: the screenplay must hold once, at "${hold.id}" (it holds at: ${ids.join(', ') || 'nowhere'})`);
+  const createHold = hold.createHold ?? (hold.dials ? createDialHold : null);
+  if (!createHold) throw new RangeError(`${film.play.id}: hold "${hold.id}" needs createHold or dials`);
+  const t = film.ep.holds[0].t; const base = film.frameAt(t); const { scene } = locate(film.ep, t);
+  const m = models[scene.id];
+  function holdFrame(state, prev, mix, time) {
+    const camera = drift(hold.camera ?? base.camera, time, 0.5);
+    const labels = (hold.labels?.(state, prev, mix, time) ?? []).filter((l) => l && l.text).map((l) => ({ tone: 'light', size: 'sm', alpha: 1, ...l }));
+    if (m) { const { text, ...place } = typeof m === 'string' ? { text: m } : m; labels.push(modelBadge(camera, text, 1, scene.id, place)); }
+    return {
+      from: base.to, to: base.to, fromKey: base.toKey, toKey: base.toKey, mix: 1, lift: 0, stagger: 0, jitter: 1, time, size: base.size, glow: 1,
+      camera, labels, bodies: piecesToBodies(hold.layout(state, prev, mix, time), `hold.${hold.id}`),
+    };
+  }
+  return { ...film, hold, holdFrame, createHold };
 }
 
 /**

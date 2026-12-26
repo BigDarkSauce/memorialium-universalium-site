@@ -49,6 +49,7 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c' } =
       if (el.textContent !== l.text) el.textContent = l.text;
       el.dataset.tone = l.tone ?? 'sand';
       el.dataset.size = l.size ?? 'md';
+      el.toggleAttribute('data-badge', String(l.id).startsWith('badge.')); // a model badge: the phone keeps it clear of the top bar (css/cinema.css)
       if (l.lang) el.lang = l.lang; else el.removeAttribute('lang');
       const [x, y, ok] = project(l.at);
       el.hidden = !ok || (l.alpha ?? 1) < 0.02;

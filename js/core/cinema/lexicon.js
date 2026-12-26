@@ -56,6 +56,8 @@ export const FREE = Object.freeze([
   G('Instruments, keepsakes and paths', 'violin, phonograph, record player, gramophone record, goblet, wine glass, music box, organ pipe, harpsichord, abacus, slide rule, typewriter, telephone, television, cairn, staircase, stair, ladder, milestone, signpost, knotted cord, oyster, pearl, die, dice, bell jar, lantern, mirror'),
   G('Creatures, valves and pipes', 'hawk, eagle, owl, wasp, beetle, moth, crab, tortoise, sloth, faucet, tap, valve, pipe, siphon, pump, sluice gate, weir, millrace, bucket, stele, scroll, codex, tablet of clay, inkwell, quill'),
   G('Living crowds', 'ant colony, beehive, flock of starlings, school of fish, termite mound, coral reef, slime mould, ant trail'),
+  // Added for Conscious Mind, Resonant Brain (docs/rebuild/cmrb-study/01-PALACE-PLAN.md section 1), each a thing you can touch.
+  G('Waterworks, play and craft', 'water, cistern, tank, trough, dam, dike, aqueduct, canal, seesaw, carousel, yoke, bow, lid, table, cake, spice rack, meadow, orchard, footprints, stepping stones, rope bridge, theatre seats, mosaic, rubber sheet, railway, bonfire, campfire, measuring chain, surveyor\'s stake, trellis'),
 ]);
 
 const ALL = new Map();

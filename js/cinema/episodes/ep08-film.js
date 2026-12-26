@@ -207,7 +207,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       mix, lift: 0.6, stagger: 0.3, jitter: 1.2, time, size: 6, glow: 1,
       camera: drift(HOLD_CAMERA, time, 0.5),
       labels: [{ id: 'val', text: `names ${tnt.value(s)}`, at: [0, 2.2, 0], tone: 'gold', size: 'sm', alpha: 1 }],
-      bodies: textBodies(`term:${s}`, Math.max(0, (mix - 0.85) / 0.15)),
+      bodies: textBodies(`term:${s}`, Math.min(1, Math.max(0, (mix - 0.85) / 0.15))),
     };
   }
   return play === PLAY ? { ...film, hold: HOLD, holdFrame } : film;

@@ -167,15 +167,20 @@ function leaveObjects(leave, data, geo, s) {
   const i = list(data.stations).findIndex((st) => st.id === leave.at);
   if (i < 0) return [];
   const style = leave.shown ? { ink: leave.focus ? 'accent' : 'c-ink' } : { ink: 'ink-4', dash: '4 3', opacity: 0.6 };
-  let x1; let y1; let x2; let y2; let tx; let ty; let anchor;
+  // The words wrap at 16 characters beside an arrow out of the ring, where they reach towards the sheet's edge; under
+  // a dropped arrow they stand centred below their station with the ring's width to hand, so a phrase of up to 22
+  // ("product ×1 leaves") stays whole on one line.
+  let x1; let y1; let x2; let y2; let tx; let ty; let anchor; let chars = geo.compact ? 12 : 16;
   if (geo.compact) {
     // On a phone there is no room beside the column: the product drops out under its station's right corner.
     x1 = geo.x0 + geo.boxW - 12; y1 = geo.ys[i] + geo.boxH + 3; x2 = x1; y2 = y1 + 18; tx = x1 - 10; ty = y1 + s + 2; anchor = 'end';
   } else {
     const { a, x, y } = geo.at(i); const c = Math.cos(a); const sn = Math.sin(a);
-    if (sn > 0.2) {
-      // A station low on the ring: the product drops straight out of it, its words under the arrow.
-      x1 = x; y1 = y + geo.boxH / 2 + 3; x2 = x; y2 = y1 + 40; tx = x; ty = y2 + s + 4; anchor = 'middle';
+    if (sn > -0.2) {
+      // A station low on the ring, or level with its middle: the product drops straight out of it, its words under
+      // the arrow. Level with the middle, an arrow out sideways left no room for its words before the sheet's edge
+      // (a station at either side stands within 70 of it), so it drops too.
+      x1 = x; y1 = y + geo.boxH / 2 + 3; x2 = x; y2 = y1 + 40; tx = x; ty = y2 + s + 4; anchor = 'middle'; chars = 22;
     } else {
       x1 = x + c * (geo.boxW / 2 + 4); y1 = y + sn * (geo.boxH / 2 + 4); x2 = x1 + c * 46; y2 = y1 + sn * 46;
       tx = x2 + c * 8; ty = y2 + s * 0.35; anchor = c < -0.3 ? 'end' : c > 0.3 ? 'start' : 'middle';
@@ -184,7 +189,7 @@ function leaveObjects(leave, data, geo, s) {
   // The product leaving is a Transformation out of the ring (it becomes the cell's sugar), drawn as the steps are.
   const out = stepObjects({ id: 'leave', shown: true, focus: leave.focus, ran: leave.ran }, [[x1, y1], [x2, y2]], 2)
     .map((o) => (o.id === 'leave.line' || o.id === 'leave.head' ? { ...o, ink: style.ink } : o));
-  if (leave.shown) wrap(leave.text, geo.compact ? 12 : 16).forEach((t, k) => out.push({ id: k ? `leave.text${k + 1}` : 'leave.text', kind: 'text', x: round(tx), y: round(ty + k * lineH(s)), text: t, anchor, size: s, weight: 700, ink: leave.focus ? 'accent-ink' : 'c-ink' }));
+  if (leave.shown) wrap(leave.text, chars).forEach((t, k) => out.push({ id: k ? `leave.text${k + 1}` : 'leave.text', kind: 'text', x: round(tx), y: round(ty + k * lineH(s)), text: t, anchor, size: s, weight: 700, ink: leave.focus ? 'accent-ink' : 'c-ink' }));
   return out;
 }
 

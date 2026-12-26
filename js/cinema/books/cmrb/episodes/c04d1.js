@@ -1,0 +1,273 @@
+/**
+ * Film c04, deep dive 1: "Normalisation in learning: peak shift and partial reward" (plan: coverage/s1.json c04d1,
+ * clusters ch01.K and ch01.L). It branches from the scene "relief".
+ *   subtract       sand heaped round the rewarded 550 nm on a wooden tray, a red bell scooped out round the punished 570 nm:
+ *                  the pile leans away, lower and narrower
+ *   renormalise    a brass gate pours back all the sand there was: the narrower pile rises above the chalk line of the
+ *                  trained peak (behavioural contrast); a few grains spill
+ *   partial-reward a water wheel with two sluices: expected non-reward drains the frustration cistern, so reward arrives
+ *                  with a rebound, settling to the same steady output
+ *   shuttle-box    two ponds and a stone seesaw: relief from escape against fear of the refuge, until no net motivation is
+ *                  left (learned helplessness); then a chain of iron nails carries affect link by link
+ * Every number is computed (js/core/cmrb/gauss.js, dipole.js, c04-learning.js) and rounded half up (round.js); the
+ * wavelengths and the toy schedules are the synthesis's illustrative values or ours, labelled so on screen.
+ */
+import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
+import { set, lab, win, at as cam, every } from '../../../episodes/ep01-parts.js';
+import { peakShift, gaussian } from '../../../../core/cmrb/gauss.js';
+import * as dipole from '../../../../core/cmrb/dipole.js';
+import { shuttle } from '../../../../core/cmrb/c04-learning.js';
+import { floor, cistern, wheel, curve, FLOOR_Y } from './c04-parts.js';
+import { f1, f2, f3, SHIFT, gPlus, gMinus, gNet, PARTIAL, SHUTTLE } from './c04-values.js';
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+// ---- the tray: wavelength 482..636 nm along x, response along y ---------------------------------------------------------
+const TRAY_Y = -1.25; const HY = 2.1;
+const X = (w) => (w - 556) * 0.056;
+const map = (w, g) => [X(w), TRAY_Y + 0.06 + g * HY, 0];
+const W0 = 482; const W1 = 636;
+/** Grains of sand under a profile g (deterministic low-discrepancy points). */
+const heap = (g) => (j) => { const w = W0 + ((j * 0.618034) % 1) * (W1 - W0); const v = (j * 0.7548777) % 1; return [X(w), TRAY_Y + 0.08 + v * g(w) * HY, (((j * 0.5698403) % 1) - 0.5) * 0.5]; };
+const renorm = (w) => gNet(w) * SHIFT.areaRatio;
+const TICKS = [500, 520, 540, 550, 570, 600, 620];
+
+export const PLAY = Object.freeze({
+  id: 'c04d1',
+  title: 'Normalisation in learning: peak shift and partial reward',
+  scenes: [
+    {
+      id: 'subtract', dur: 36, title: 'Sand on a curved tray',
+      beats: [
+        { at: 0.4, say: 'Reward pecking at 550 nm: responding spreads to nearby colours.', concept: 'generalisation gradient' },
+        { at: 5.2, say: 'Then train no pecking at 570 nm: a negative gradient centred there.' },
+        { at: 10.0, say: `Subtract: the net peak moves to ${f1(SHIFT.peak)} nm, away from the punished colour.`, concept: 'peak shift' },
+        { at: 15.0, say: `But subtraction only lowers: the net peak is ${f3(SHIFT.netPeak)}, below the old 1.` },
+        { at: 20.0, say: `And narrower: ${f1(SHIFT.widthNet)} nm wide at half height, against ${f1(SHIFT.widthPlus)} nm.` },
+        { at: 25.0, say: 'Gradients that overlap and slide need orderly maps of colour.' },
+        { at: 30.4, say: 'Subtraction explains the shift, but not pecking more than ever.' },
+      ],
+      camera: [cam(0, [0.2, 0.7, 9.6], [0.2, 0.0, 0], 9.5), cam(20, [-0.2, 0.5, 8.8], [-0.2, -0.1, 0], 9), cam(36, [0.0, 0.6, 9.2], [0.0, 0.0, 0], 9)],
+      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.4, dur: 1.6, stagger: 0.3 }, { at: 10.2, dur: 2.4, stagger: 0.5, lift: 0.4 }],
+      model: { text: 'illustrative gradients: σ = 20 nm, punished height 0.8', up: 0.86 },
+    },
+    {
+      id: 'renormalise', dur: 34, title: 'All the sand poured back',
+      beats: [
+        { at: 0.4, say: 'Shunting networks keep their total activity nearly fixed.', concept: 'normalisation' },
+        { at: 5.0, say: 'So a brass gate pours all the sand back into the narrower outline.' },
+        { at: 10.0, say: `The areas differ ${f2(SHIFT.areaRatio)} times: the peak rises from ${f3(SHIFT.netPeak)} to ${f3(SHIFT.renormPeak)}.` },
+        { at: 15.0, say: 'Above the trained peak, at a colour never trained: behavioural contrast.', concept: 'behavioural contrast' },
+        { at: 20.0, say: `Exact conservation is not needed: any factor above ${f2(SHIFT.contrastNeeds)} gives contrast.` },
+        { at: 25.0, say: 'The same normalisation shapes brightness and the bowed serial curve.' },
+        { at: 29.6, say: 'A few grains spill: the network conserves only approximately.' },
+      ],
+      camera: [cam(2, [0.0, 0.9, 9.4], [0.0, 0.2, 0], 9.5), cam(34, [0.3, 0.8, 9.0], [0.0, 0.3, 0], 9)],
+      shots: [{ at: 0.4, dur: 1.6, stagger: 0.3 }, { at: 9.8, dur: 3.0, stagger: 0.6, lift: 0.6 }],
+      model: { text: 'illustrative gradients: σ = 20 nm, punished height 0.8', up: 0.86 },
+    },
+    {
+      id: 'partial-reward', dur: 36, title: 'A wheel with two sluices',
+      beats: [
+        { at: 0.4, say: 'Rats rewarded on only some runs run faster, and persist longer.', concept: 'partial reward' },
+        { at: 5.0, say: 'On a partial schedule they come to expect no reward on this run.' },
+        { at: 10.0, say: 'That expectation drains the frustration channel\'s cistern ahead of time.' },
+        { at: 15.0, say: 'Reward then removes it and adds J: a rebound joins the reward.' },
+        { at: 20.0, say: `Onset ${f3(PARTIAL.partialOnset)} against ${f3(PARTIAL.continuousOnset)} on a continuous schedule; the excess is the rebound.` },
+        { at: 25.4, say: `Both settle to ${f3(PARTIAL.steady)}: the boost is brief, tied to the moment.` },
+        { at: 30.6, say: 'Gambling and a rare phone call follow this logic; persistence can also help.' },
+      ],
+      camera: [cam(2, [0.0, 1.2, 10.2], [0.0, 0.0, 0], 10), cam(36, [0.4, 1.0, 9.8], [0.2, 0.0, 0], 10)],
+      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 10.2, dur: 1.4, stagger: 0.3 }, { at: 15.2, dur: 1.4, stagger: 0.3 }],
+      model: { text: 'our numbers: A = B = 1, I = 0.5, J = 1, expected non-reward 1', up: 0.86 },
+    },
+    {
+      id: 'shuttle-box', dur: 36, title: 'Two ponds and a seesaw',
+      beats: [
+        { at: 0.4, say: 'In a shuttle box the floor shocks; the animal flees to the other half.', concept: 'learned helplessness' },
+        { at: 5.0, say: 'Escape earns relief, a rebound; but then that half is shocked too.' },
+        { at: 10.0, say: `Relief stays ${f3(SHUTTLE.relief)}, while fear of the refuge climbs toward ${f3(SHUTTLE.fearMax)}.` },
+        { at: 15.0, say: `From crossing ${SHUTTLE.stopsAt + 1}, fear outweighs relief: no reason left to escape.` },
+        { at: 20.0, say: 'Learned helplessness: no exploring, persistent distress, as Seligman found.' },
+        { at: 25.0, say: 'Conditioned reinforcers carry feeling: the sight of food, then chains of cues.', concept: 'conditioned reinforcers' },
+        { at: 30.4, say: 'Advertising pairs a product with an arousing image to borrow its pull.' },
+      ],
+      camera: [cam(2, [0.0, 1.6, 10.0], [0.0, -0.2, 0], 10), cam(24, [0.2, 1.2, 9.6], [0.4, 0.0, 0], 9.5), cam(36, [0.6, 1.0, 9.4], [0.8, 0.2, 0], 9.5)],
+      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 25.2, dur: 1.6, stagger: 0.4 }],
+      model: { text: 'our toy: fear of the refuge grows 30% of the way per shock', up: 0.86 },
+    },
+  ],
+});
+
+// ---- sets ---------------------------------------------------------------------------------------------------------------------
+const tray = (id) => [
+  { id: `${id}-tray`, kind: 'slab', material: 'stone', channel: 1, tint: '#6b5540', pos: [0, TRAY_Y - 0.06, 0], size: [9.2, 0.12, 1.0], g: 200, k: 0.5 },
+  { id: `${id}-ruler`, kind: 'bar', material: 'brass', channel: 1, a: [X(W0), TRAY_Y + 0.01, 0.52], b: [X(W1), TRAY_Y + 0.01, 0.52], thick: 0.02, g: 40 },
+];
+const tickLabels = (end, from = 1.2) => TICKS.map((w, i) => lab(`w${w}`, String(w), [X(w), TRAY_Y - 0.32, 0.55], { tone: w === 550 ? 'gold' : w === 570 ? 'ember' : 'dim', size: 'xs', alpha: end(from + 0.1 * i) }));
+const chalkLine = (id, o = {}) => curve(id, gPlus, { x0: W0, x1: W1, n: 50, map, material: 'chalk', thick: 0.018, ...o });
+
+const subtract = set('ps', () => [
+  floor('ps-floor'), ...tray('ps'),
+  { id: 'ps-plus', kind: 'cloud', material: 'sand', body: false, g: 2600, k: 1.0, points: heap(gPlus), to: 2 },
+  curve('ps-minus', gMinus, { x0: W0, x1: W1, n: 50, map, material: 'iron', tint: '#c8553a', thick: 0.03, from: 1 }),
+  { id: 'ps-net', kind: 'cloud', material: 'sand', body: false, g: 2600, k: 1.0, points: heap(gNet), from: 2 },
+  chalkLine('ps-chalk', { from: 2 }),
+  { id: 'ps-peak', kind: 'bar', material: 'gold', channel: 3, a: map(SHIFT.peak, 0), b: map(SHIFT.peak, SHIFT.netPeak + 0.08), thick: 0.02, g: 90, from: 2 },
+], (l, end) => [
+  ...tickLabels(end),
+  lab('gp', 'G+: rewarded, around 550', [X(550), TRAY_Y + HY + 0.35, 0], { tone: 'gold', size: 'sm', alpha: win(l, 1.4, 2.0, 9.8, 10.2) }),
+  lab('gm', 'G−: punished, around 570', [X(605), TRAY_Y + 0.8 * HY + 0.1, 0], { tone: 'ember', size: 'sm', alpha: end(6.0) }),
+  lab('pk', `net peak ${f3(SHIFT.netPeak)} at ${f1(SHIFT.peak)} nm`, [X(SHIFT.peak) - 1.8, TRAY_Y + SHIFT.netPeak * HY + 0.45, 0], { tone: 'gold', size: 'sm', alpha: end(11.0) }),
+  lab('ch', 'chalk: the old gradient, peak 1', [X(510) - 0.8, TRAY_Y + 0.95 * HY, 0], { tone: 'light', size: 'xs', alpha: end(15.6) }),
+  lab('wd', `half-height widths: ${f1(SHIFT.widthNet)} nm against ${f1(SHIFT.widthPlus)} nm`, [0, TRAY_Y - 0.75, 0.6], { tone: 'light', size: 'xs', alpha: end(20.4) }),
+  lab('eq', 'N(w) = max(G+(w) − G−(w), 0)', [0, 2.7, 0], { tone: 'gold', size: 'sm', alpha: end(10.6) }),
+]);
+
+const renormalise = set('rn', (l) => {
+  const pour = win(l, 6.0, 9.6);
+  return [
+    floor('rn-floor'), ...tray('rn'),
+    { id: 'rn-net', kind: 'cloud', material: 'sand', body: false, g: 2400, k: 1.0, points: heap(gNet), to: 1 },
+    { id: 'rn-full', kind: 'cloud', material: 'sand', body: false, g: 3000, k: 1.0, points: heap(renorm), from: 1 },
+    { id: 'rn-spill', kind: 'cloud', material: 'sand', body: false, g: 120, k: 0.8, from: 1, points: (j) => [X(W1) + 0.2 + ((j * 0.618) % 1) * 0.6, FLOOR_Y + 0.05 + ((j * 0.7548) % 1) * 0.1, (((j * 0.5698) % 1) - 0.5) * 0.6] },
+    chalkLine('rn-chalk'),
+    curve('rn-outline', renorm, { x0: W0, x1: W1, n: 60, map, material: 'brass', thick: 0.03, from: 1 }),
+    { id: 'rn-gate', kind: 'slab', material: 'brass', channel: 1, pos: [-2.4, 2.35 + 0.4 * pour, 0], size: [0.5, 0.22, 0.4], g: 60 },
+    { id: 'rn-chute', kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: [[[-2.4, 2.24, 0], [-2.4, 1.95, 0], [X(SHIFT.peak) - 0.25, TRAY_Y + SHIFT.renormPeak * HY + 0.3, 0]]], thick: 0.05, g: 60 },
+  ];
+}, (l, end) => [
+  ...tickLabels(end, 0.8),
+  lab('one', 'chalk: trained peak 1 at 550', [X(505), TRAY_Y + HY + 0.15, 0], { tone: 'light', size: 'xs', alpha: end(1.6) }),
+  lab('ratio', `area of G+ ÷ area of N = ${f2(SHIFT.areaRatio)}`, [0, 2.75, 0], { tone: 'gold', size: 'sm', alpha: end(10.4) }),
+  lab('top', `${f3(SHIFT.renormPeak)} at ${f1(SHIFT.peak)} nm`, [X(SHIFT.peak) + 1.7, TRAY_Y + SHIFT.renormPeak * HY + 0.1, 0], { tone: 'gold', size: 'md', alpha: end(11.0) }),
+  lab('need', `contrast needs a factor over 1/${f3(SHIFT.netPeak)} = ${f2(SHIFT.contrastNeeds)}`, [0, 2.4, 0], { tone: 'light', size: 'xs', alpha: end(20.4) }),
+  lab('spill', 'only approximately conserved', [X(W1) - 0.5, FLOOR_Y + 0.45, 0.6], { tone: 'dim', size: 'xs', alpha: end(30.0) }),
+]);
+
+// partial reward: a reward cistern and a frustration cistern feed a wheel through two sluices
+const RC = [-3.4, FLOOR_Y + 0.02, 0]; const FC = [3.4, FLOOR_Y + 0.02, 0]; const WH = [0, -0.2, 0];
+const A1 = 1; const B1 = 1; const I1 = 0.5; const JN = 1;
+const yRest = dipole.steady({ I: I1, J: 0, A: A1, B: B1 }).y2; const yDrained = dipole.steady({ I: I1 + JN, J: 0, A: A1, B: B1 }).y2;
+const partialSet = set('pr', (l) => {
+  const drained = win(l, 10.4, 13.0);
+  const yF = yRest + (yDrained - yRest) * drained;
+  const speed = l < 15.2 ? PARTIAL.continuousOnset : PARTIAL.partialOnset;
+  const both = l >= 15.2 ? 1 : 0;
+  return [
+    floor('pr-floor'),
+    ...cistern('pr-r', RC, yRest),
+    ...cistern('pr-f', FC, yF),
+    wheel('pr-wheel', WH, -1.4 * speed * l, { radius: 0.9 }),
+    { id: 'pr-axle', kind: 'bar', material: 'iron', channel: 1, a: WH, b: [0, FLOOR_Y, -0.3], thick: 0.07, g: 20 },
+    { id: 'pr-sluiceA', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-2.75, -1.2, 0.2], [-2.0, 1.4, 0.2], [-0.6, 1.2, 0.2]]], thick: 0.06, g: 70 },
+    { id: 'pr-sluiceB', kind: 'tubes', material: 'iron', channel: 1, paths: [[[2.75, -1.2, 0.2], [2.0, 1.4, 0.2], [0.6, 1.2, 0.2]]], thick: 0.06, g: 70, alpha: 0.35 + 0.65 * both },
+    { id: 'pr-pourA', kind: 'cloud', material: 'water', body: false, g: 140, k: 1.1, points: (j, n) => [-0.55 + 0.03 * Math.sin(j), 1.15 - ((j + 0.5) / n) * 0.5, 0.25] },
+    { id: 'pr-pourB', kind: 'cloud', material: 'water', body: false, g: 140, k: 1.1, from: 2, points: (j, n) => [0.55 + 0.03 * Math.sin(j), 1.15 - ((j + 0.5) / n) * 0.5, 0.25] },
+  ];
+}, (l, end) => [
+  lab('r', 'reward channel', [RC[0], 0.0, 0.6], { tone: 'gold', size: 'xs', alpha: end(1.6) }),
+  lab('f', 'frustration channel', [FC[0], 0.0, 0.6], { tone: 'ember', size: 'xs', alpha: end(1.8) }),
+  lab('yr', `gate ${f3(yRest)}`, [RC[0], -0.35, 0.6], { tone: 'light', size: 'sm', alpha: end(2.4) }),
+  lab('yf', `gate ${f3(l < 10.4 ? yRest : yDrained)}`, [FC[0], -0.35, 0.6], { tone: 'light', size: 'sm', alpha: end(2.6) }),
+  lab('cont', `continuous: (I+J)·${f3(yRest)} − I·${f3(yRest)} = ${f3(PARTIAL.continuousOnset)}`, [0, 2.4, 0], { tone: 'light', size: 'sm', alpha: win(l, 3.0, 3.6, 19.6, 20.0) }),
+  lab('part', `partial: (I+J)·${f3(yRest)} − I·${f3(yDrained)} = ${f3(PARTIAL.partialOnset)}`, [0, 2.0, 0], { tone: 'gold', size: 'sm', alpha: end(16.0) }),
+  lab('ex', `excess ${f3(PARTIAL.excess)} = I·(${f3(yRest)} − ${f3(yDrained)}), the rebound`, [0, 2.4, 0], { tone: 'gold', size: 'xs', alpha: end(20.4) }),
+  lab('st', `steady, both schedules: ${f3(PARTIAL.steady)}`, [0, -1.2, 1.2], { tone: 'light', size: 'xs', alpha: end(25.8) }),
+  lab('brk', 'not momentum: the wheel is braked between runs; persistence is learned', [0, -1.55, 1.2], { tone: 'dim', size: 'xs', alpha: end(31.0) }),
+]);
+
+// the shuttle box: two ponds, a stone seesaw of net motivation, then a chain of iron nails
+const PONDS = [[-2.0, FLOOR_Y + 0.05, 0.4], [2.0, FLOOR_Y + 0.05, 0.4]];
+const crossing = (l) => clamp(Math.floor((l - 6) / 2.2), 0, SHUTTLE.net.length - 1);
+const SEE = [0, -0.6, -0.6];
+const shuttleSet = set('sb', (l) => {
+  const k = crossing(l); const net = l < 6 ? SHUTTLE.relief : SHUTTLE.net[k];
+  const tilt = clamp(-2.2 * net, -0.5, 0.5); const L = 2.2;
+  const side = l < 6 ? 0 : (k + 1) % 2;
+  return [
+    floor('sb-floor'),
+    ...PONDS.map((p, i) => ({ id: `sb-basin${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: [p[0], p[1] - 0.03, p[2]], size: [2.2, 0.1, 1.4], g: 60 })),
+    ...PONDS.map((p, i) => ({ id: `sb-pond${i}`, kind: 'water', material: 'water', channel: 2, tint: '#c4f0ff', pos: [p[0], p[1] + 0.06, p[2]], radius: 0.62, ripples: 3, g: 120 })),
+    { id: 'sb-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [0, FLOOR_Y + 0.3, 0.4], size: [0.12, 0.6, 1.4], g: 40 },
+    { id: 'sb-animal', kind: 'spheres', material: 'gold', channel: 3, radius: 0.16, points: [[PONDS[side][0], PONDS[side][1] + 0.2, PONDS[side][2]]], g: 90, to: 1 },
+    { id: 'sb-pivot', kind: 'bar', material: 'stone', channel: 1, a: [SEE[0], FLOOR_Y, SEE[2]], b: SEE, thick: 0.1, g: 30 },
+    { id: 'sb-seesaw', kind: 'bar', material: 'stone', channel: 1, a: [SEE[0] - L * Math.cos(tilt), SEE[1] - L * Math.sin(tilt), SEE[2]], b: [SEE[0] + L * Math.cos(tilt), SEE[1] + L * Math.sin(tilt), SEE[2]], thick: 0.09, g: 60 },
+    { id: 'sb-magnet', kind: 'slab', material: 'iron', channel: 1, pos: [3.6, 2.3, -0.4], size: [0.7, 0.3, 0.3], g: 40, from: 1 },
+    { id: 'sb-chain', kind: 'spheres', material: 'stone', channel: 3, tint: '#93a0ad', radius: 0.07, points: Array.from({ length: 7 }, (_, i) => [3.6 + 0.05 * Math.sin(i), 2.0 - i * 0.28, -0.4]), g: 50, from: 1, alpha: win(l, 26.4, 28.0) },
+    { id: 'sb-bottle', kind: 'spheres', material: 'glass', channel: 3, tint: '#ffd36b', radius: 0.2, points: [[3.6, 0.0, -0.4]], g: 30, from: 1, alpha: win(l, 28.0, 29.0) },
+  ];
+}, (l, end) => {
+  const k = crossing(l); const net = l < 6 ? SHUTTLE.relief : SHUTTLE.net[k];
+  return [
+    lab('rl', 'relief of escaping', [-2.2, 0.3, -0.6], { tone: 'light', size: 'xs', alpha: end(5.4) }),
+    lab('fr', 'fear of the refuge', [2.2, 0.3, -0.6], { tone: 'ember', size: 'xs', alpha: end(5.8) }),
+    lab('net', l < 6 ? `relief ${f3(SHUTTLE.relief)}` : `crossing ${k + 1}: relief ${f3(SHUTTLE.relief)} − fear ${f3(SHUTTLE.fear[k])} = ${f3(net)}`, [0, 2.4, 0], { tone: net > 0 ? 'light' : 'ember', size: 'sm', alpha: win(l, 3.0, 3.6, 24.6, 25.0) }),
+    lab('stop', 'no net motivation: helplessness', [0, 2.0, 0], { tone: 'ember', size: 'xs', alpha: win(l, 16.0, 16.6, 24.6, 25.0) }),
+    lab('chain', 'secondary conditioning: cue after cue, link by link', [2.2, 2.75, -0.4], { tone: 'gold', size: 'xs', alpha: end(26.6) }),
+    lab('bottle', 'the product, glowing with borrowed affect', [2.6, -0.45, -0.4], { tone: 'light', size: 'xs', alpha: end(30.8) }),
+  ];
+});
+
+const SETS = { subtract, renormalise, 'partial-reward': partialSet, 'shuttle-box': shuttleSet };
+
+export const INDEX = indexOf(PLAY);
+export const CREDIT = Object.freeze({
+  text: 'After Stephen Grossberg, Conscious Mind, Resonant Brain (2021), Chapter 1; on Wikipedia, learned helplessness (CC BY-SA 4.0)',
+  href: 'https://en.wikipedia.org/wiki/Learned_helplessness',
+  note: 'Our own words and drawings; no figure of the book is reproduced. Peak shift is computed by js/core/cmrb/gauss.js on illustrative gradients, partial reward by js/core/cmrb/dipole.js, the shuttle box by our toy in js/core/cmrb/c04-learning.js.',
+});
+
+const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
+const simpson = (f, a, b, n = 4000) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i += 1) s += (i % 2 ? 4 : 2) * f(a + i * h); return (s * h) / 3; };
+
+export const PROOFS = Object.freeze({
+  'c04d1.peak-shift': P('The sand left after scooping is N = max(G+ − G−, 0): for every punished colour above the rewarded one and every scoop depth tried, the net peak moves away from the punished colour, stays below the rewarded peak of 1, and the pile is narrower at half height.',
+    () => every(grid([10, 20, 30, 40], [0.4, 0.6, 0.8], [15, 20]), ([d, amp, sigma]) => {
+      const r = peakShift({ plus: { mu: 550, sigma }, minus: { mu: 550 + d, sigma, amp } });
+      if (!(r.shift < 0)) return `peak moved toward the punished colour (${r.shift})`;
+      if (!(r.netPeak < 1)) return `net peak ${r.netPeak}`;
+      if (!(r.widthNet < r.widthPlus)) return 'not narrower';
+      return true;
+    })),
+  'c04d1.contrast': P('Pouring back all the sand: N* = N·(∫G+/∫N) holds the area of G+ (checked by our own Simpson integral), its peak is the net peak times the area ratio, and it rises above the trained peak exactly when that ratio exceeds 1/(net peak).',
+    () => every(grid([10, 20, 30, 40], [0.4, 0.6, 0.8], [15, 20]), ([d, amp, sigma]) => {
+      const r = peakShift({ plus: { mu: 550, sigma }, minus: { mu: 550 + d, sigma, amp } });
+      const N = (w) => Math.max(gaussian(w, 550, sigma) - gaussian(w, 550 + d, sigma, amp), 0) * r.areaRatio;
+      const area = simpson(N, 400, 720);
+      if (Math.abs(area - r.areaPlus) > 1e-3 * r.areaPlus) return `area ${area} against ${r.areaPlus}`;
+      if (Math.abs(r.renormPeak - r.netPeak * r.areaRatio) > 1e-12) return 'peak is not net peak times the ratio';
+      if ((r.renormPeak > 1) !== (r.areaRatio > r.contrastNeeds)) return 'contrast condition fails';
+      return true;
+    })),
+  'c04d1.partial-reward': P('The second sluice is the rebound: when an expected non-reward Jn has drained the frustration gate, reward onset gives (I+J)·y − I·y_drained, above the continuous (I+J)·y − I·y by exactly I·(y − y_drained), while both settle to the same steady ON.',
+    () => every(grid([0.25, 0.5, 1, 2], [0.5, 1, 2], [0.5, 1]), ([I, J, Jn]) => {
+      const A = 1; const B = 1; const r = dipole.partialReward({ I, J, Jn, A, B });
+      const y = (A * B) / (A + I); const yd = (A * B) / (A + I + Jn);
+      if (!(r.partialOnset > r.continuousOnset)) return 'no boost';
+      if (Math.abs(r.excess - I * (y - yd)) > 1e-12) return `excess ${r.excess}`;
+      if (Math.abs(r.steady - dipole.steady({ I, J, A, B }).on) > 1e-12) return 'steady differs';
+      return true;
+    })),
+  'c04d1.shuttle-box': P('The seesaw is relief minus learned fear of the refuge: while arousal is below the gate rate (I < A) the dipole\'s relief is smaller than the shock\'s fear, so as fear of the refuge grows the net motivation falls every crossing and reaches zero within sixty.',
+    () => every(grid([0.1, 0.25, 0.5, 0.8], [0.1, 0.3, 0.5, 0.7, 0.9], [1, 2]), ([I, rate, J]) => {
+      const s = shuttle(60, { I, J, A: 1, B: 1, rate });
+      if (!(s.relief < s.fearMax)) return 'relief not below fear';
+      for (let k = 1; k < s.net.length; k += 1) if (!(s.net[k] <= s.net[k - 1])) return `net rose at ${k}`;
+      if (s.stopsAt < 0) return 'motivation never ran out';
+      return true;
+    })),
+});
+
+export const CAST = Object.freeze([
+  part('peak shift by normalisation', 'sand', 'sand', 'subtract', 'the net generalisation gradient N = max(G+ − G−, 0)', 'the sand left on the tray after a red bell of it is scooped out',
+    'c04d1.peak-shift', 'Real gradients are firing rates in a map of colour cells, not a heap; the tray only shows the shape.'),
+  part('behavioural contrast', 'sand', 'sand', 'renormalise', 'renormalisation of the total activity of a shunting map', 'all the sand there was poured back into the narrower outline',
+    'c04d1.contrast', 'The network conserves its total only approximately; a few grains spill to mark the approximation.'),
+  part('partial reward', 'water wheel', 'iron', 'partial-reward', 'the net output at reward onset, direct reward plus the rebound from disconfirmed non-reward', 'an iron wheel turned by two sluices at once',
+    'c04d1.partial-reward', 'The wheel\'s momentum is not the mechanism; persistence is learned, so the wheel is braked between runs.'),
+  part('learned helplessness', 'seesaw', 'stone', 'shuttle-box', 'net motivation to escape: relief from escape minus learned fear of the refuge', 'a stone seesaw that sinks from the relief side as fear of the refuge is loaded on',
+    'c04d1.shuttle-box', 'A seesaw weighs mass; here the loads are learned predictions, and the toy rate of fear learning is ours.'),
+]);
+
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });

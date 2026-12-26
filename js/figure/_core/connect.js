@@ -161,6 +161,8 @@ export function connector({ id, type, points, sign, rate, maxRate, provenance, l
   if (tail) out.push({ id: `${id}.tail`, kind: 'path', ink: color, ...tail });
   // midAt: where the mid symbol stands (a layout whose gaps carry other lines at their middle moves it off).
   const mid = along(points, midAt);
+  // How far a pill's stacked phrase reaches past one line, either side of the line it stands on (0 unwrapped).
+  let stackReach = 0;
   if (s.family === 'association') {
     const w = label.length * size * 0.56 + size;
     out.push(badge(`${id}.word.bg`, mid.p, w, size), text(`${id}.word`, mid.p, label, size, { role: 'note', ink: 'ink-2' }));
@@ -175,6 +177,7 @@ export function connector({ id, type, points, sign, rate, maxRate, provenance, l
     // symbol (order, most arguments) writes its phrase alone in the pill.
     // phraseWrap: a narrow gap wraps the phrase on its words into stacked lines inside one pill.
     const lines = phraseLines(phrase, phraseWrap); const ps = phraseSize(size); const lh = r2(ps * 1.2);
+    stackReach = ((lines.length - 1) * lh) / 2;
     const w = s.mid ? phraseWidth(phrase, size, phraseWrap) : r2(Math.max(...lines.map((l) => l.length)) * ps * 0.56 + sym);
     const h = Math.max(sym * 1.25, lines.length * lh + ps * 0.35);
     // wraps: the stage grows the pill around its words as drawn (text raised to its screen floor), js/figure/stage.js.
@@ -197,7 +200,9 @@ export function connector({ id, type, points, sign, rate, maxRate, provenance, l
     // An exception to the caption's provenance: a dotted overlay and the word along the line.
     out.push({ id: `${id}.dots`, kind: 'path', d: lineD(pts), ink: 'paper-lit', width: 1.4, dash: '1 4' });
     const q = along(points, 0.5);
-    out.push(text(`${id}.prov`, at(q.p, norm(q.u), sym * 1.05), provWord ?? PROV_WORD[provenance], sym, { role: 'note', ink: 'ink-3' }));
+    // Under a pill whose phrase wrapped (standing at the same middle), the word steps down past its last line.
+    const off = sym * 1.05 + (midAt === 0.5 ? stackReach : 0);
+    out.push(text(`${id}.prov`, at(q.p, norm(q.u), off), provWord ?? PROV_WORD[provenance], sym, { role: 'note', ink: 'ink-3' }));
   }
   out.push({ id: `${id}.pulse`, kind: 'dot', x: r2(points[0][0]), y: r2(points[0][1]), r: r2(Math.max(5, size * 0.4)), ink: pulseInk, shown: false });
   if (s.family === 'influence') out.push(text(`${id}.token`, points[0], TOKEN[sign] ?? '?', 18, { shown: false, weight: 700, ink: 'accent-ink', role: 'label' }));

@@ -67,6 +67,17 @@ export function focalOf(lesson, node, stations) {
 }
 
 /**
+ * The station the product leaves the ring from (cycle-ring draws a leave mark only at a station): the product's
+ * own station when it is one (the Calvin cycle's G3P), else the station whose step releases it (a rhodium cycle's
+ * alkane comes off the alkyl hydride complex in reductive elimination).
+ */
+function leaveStationOf(model, stations, arcs, madeId) {
+  if (stations.includes(madeId)) return madeId;
+  const arc = arcs.find((a) => list(list(model.steps).find((s) => s.id === a.step)?.out).some((o) => o.species === madeId));
+  return arc?.from ?? null;
+}
+
+/**
  * @returns {{ node, lang, stations, arcs, leave, ledger, focus: string[], act: string|null, focal: string }}
  */
 export function stateFor(lesson, compiled, nodeId, { lang = 'en', solved = false } = {}) {
@@ -89,6 +100,7 @@ export function stateFor(lesson, compiled, nodeId, { lang = 'en', solved = false
   const brought = new Set([...list(node.shows?.steps), ...(form === 'order' && solved ? list(node.act.steps) : [])]);
   const made = ledgerOf(model, model.basis).made;
   const madeId = Object.keys(made)[0] ?? null;
+  const leaveAt = madeId ? leaveStationOf(model, stations, arcs, madeId) : null;
   return {
     node: nodeId, lang, act: form, title: say(lesson, lang, 'figure.title'),
     // The beads draw the same two numbers as the count's words: molecules made per turn of the basis, element atoms each.
@@ -97,7 +109,7 @@ export function stateFor(lesson, compiled, nodeId, { lang = 'en', solved = false
       const s = list(model.steps).find((x) => x.id === a.step);
       return { id: a.step, label: labelOf(s, lang), uses: cur(s), feed: a.feeds.map((f) => `+ ${shortOf(sp(f.species), lang)} ×${f.n}`).join(', '), shown: shownSteps.has(a.step), focus: focus.has(a.step), hidden: hideNames, ran: shownSteps.has(a.step) && !hideNames && brought.has(a.step) };
     }),
-    leave: madeId ? { at: `st.${madeId}`, text: fill(say(lesson, lang, 'leave.text'), { what: shortOf(sp(madeId), lang), n: made[madeId] }), shown: upto.some((n) => n.shows?.leave === true), focus: focus.has('leave'), ran: node.shows?.leave === true } : null,
+    leave: leaveAt ? { at: `st.${leaveAt}`, text: fill(say(lesson, lang, 'leave.text'), { what: shortOf(sp(madeId), lang), n: made[madeId] }), shown: upto.some((n) => n.shows?.leave === true), focus: focus.has('leave'), ran: node.shows?.leave === true } : null,
     focal: focalOf(lesson, node, stations),
     ledger: { shown: upto.some((n) => n.shows?.ledger === true), focus: focus.has('ledger'), title: fill(say(lesson, lang, 'ledger.title'), { n: model.basis }), lines: ledgerLines(lesson, model, lang) },
     focus: [...focus],

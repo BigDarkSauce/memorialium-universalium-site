@@ -1,0 +1,258 @@
+/**
+ * Film c12, deep dive 2: "Feature tracking, Korte's laws and Ternus displays" (plan: coverage/s4.json c12d2, clusters
+ * ch08.B, H, I). It branches from the scene "two-rivers".
+ *   motion-forest     an ember leopard under leaf shadow: a short-range cell accumulates along its field (feature tracking)
+ *   kortes-laws       a mill: pond (sustained) and race (transient) turn an AND gear; a funnel pools both polarities;
+ *                     Korte's laws and V2 persistence
+ *   ternus-explained  lamps on a stone shelf hand their glow over through smoke: element and group motion from transients
+ * Every number is computed (js/core/cmrb/motion.js, c12-motion.js) and rounded half up; the field sizes, rates, threshold
+ * and K = 1.6 spacings are ours.
+ */
+import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
+import * as V from './c12-values.js';
+import { floor, slate, FY, set, lab, win, every, grid, clamp01, mix, hash, arrow, arrows, gauge, dial, field } from './c12-kit.js';
+
+const { f1, f2, f3, ms } = V;
+const M = V.M;
+const at = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
+const MODEL = { up: 0.86 };
+const TS = V.TERNUS_SHORT; const TL = V.TERNUS_LONG;
+const dirWord = (d) => (d < 0 ? 'leftward' : 'rightward');
+
+export const PLAY = Object.freeze({
+  id: 'c12d2',
+  title: 'Feature tracking, Korte\'s laws and Ternus displays',
+  scenes: [
+    {
+      id: 'motion-forest', dur: 36, title: 'An ember leopard in leaf shadow',
+      beats: [
+        { at: 0.4, say: 'A leopard walks through moving leaf shadow: arrows flicker every way.' },
+        { at: 4.6, say: 'Its outline moves truly, and feature tracking follows the outline.' },
+        { at: 8.8, say: 'A short-range cell sums its inputs along a long, narrow field.' },
+        { at: 13.0, say: `Moving along it, a contour stays s/v = 0.2 s: peak ${f3(V.ACC_ALIGNED)}.` },
+        { at: 17.2, say: `Crossing it, d/v = 0.04 s: peak ${f3(V.ACC_CROSS)}, ${f1(V.ACC_ALIGNED / V.ACC_CROSS)} times weaker.` },
+        { at: 21.4, say: 'Then the directions compete, and the aligned one wins.' },
+        { at: 25.6, say: 'Short-range amplification, then competition, then long-range capture.' },
+        { at: 30.0, say: 'Nothing predicts: the cell only sums what falls in its field.' },
+      ],
+      camera: [at(0, [0.0, 0.9, 9.6], [0.0, 0.0, 0]), at(36, [0.5, 1.0, 9.8], [0.3, 0.0, 0])],
+      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
+      model: { text: 'our cell: A = 10/s, I = 1, field 1° × 0.2°, v = 5°/s', ...MODEL },
+    },
+    {
+      id: 'kortes-laws', dur: 40, title: 'A mill of pond, race and gears',
+      beats: [
+        { at: 0.4, say: 'Inside Motion BCS, sustained cells know orientation and contrast polarity.' },
+        { at: 4.6, say: 'Transient cells fire ON when light rises, OFF when it falls.' },
+        { at: 8.8, say: 'Level 4 multiplies the two: both must push, like an AND gear.' },
+        { at: 13.0, say: `A dark-light edge moving left: transient ${V.EDGE.transient}, a ${dirWord(V.EDGE.direction)} gear turns.` },
+        { at: 17.2, say: `Reverse the contrast: ${V.EDGE_REV.transient} fires, and the same ${dirWord(V.EDGE_REV.direction)} wheel turns.` },
+        { at: 21.4, say: `Level 5 pools ${V.L5} channels: 2 polarities, 6 orientations, 2 eyes.` },
+        { at: 25.6, say: 'Its Gaussian long-range filter sums them: that sum is the G-wave.' },
+        { at: 29.8, say: 'Korte: the longest ISI that gives motion shrinks as flashes separate.' },
+        { at: 34.0, say: 'Passive decay is far too fast; V2 persistence feeds MT instead.' },
+      ],
+      camera: [at(0, [0.0, 1.2, 10.2], [0.0, 0.0, 0], 10), at(40, [0.6, 1.3, 10.4], [0.4, 0.0, 0], 10)],
+      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }, { at: 30.0, dur: 1.2, stagger: 0.3 }],
+      model: { text: 'our count: 6 orientations; Korte\'s figures as stated', ...MODEL },
+    },
+    {
+      id: 'ternus-explained', dur: 40, title: 'Lamps that hand over their glow',
+      beats: [
+        { at: 0.4, say: 'A Ternus display: three lamps, then the same three shifted one place.' },
+        { at: 4.6, say: 'Short ISI: the middle two seem still, one lamp hops end to end.' },
+        { at: 8.8, say: 'Long ISI: all three shift together. Group motion.' },
+        { at: 13.0, say: 'Transient cells see only change: ON where light rises, OFF where it falls.' },
+        { at: 17.2, say: `At 10 ms the shared lamps dim only ${f3(TS.delta)}: below threshold, silent.` },
+        { at: 21.4, say: 'Only the ends signal: a G-wave over three places, needing K > 1.5.' },
+        { at: 25.6, say: `At 200 ms they dim ${f3(TL.delta)}: three OFFs, three ONs; each trio peaks mid.` },
+        { at: 29.8, say: 'Reverse the contrast and every lamp signals: group motion at any ISI.' },
+        { at: 34.0, say: 'Attention shifts take equal times over different distances, like the half-time.' },
+      ],
+      camera: [at(0, [0.0, 1.0, 9.8], [0.0, -0.1, 0]), at(40, [0.4, 1.2, 10.0], [0.2, -0.1, 0])],
+      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }, { at: 34.2, dur: 1.2, stagger: 0.3 }],
+      model: { text: 'our display: A = 5/s, threshold 0.3, K = 1.6 spacings', ...MODEL },
+    },
+  ],
+});
+
+export const INDEX = indexOf(PLAY);
+export const CREDIT = Object.freeze({
+  text: 'After Stephen Grossberg, Conscious Mind, Resonant Brain (2021), Chapter 8 (Motion BCS, Grossberg and Rudd 1992; Francis and Grossberg 1996); on Wikipedia, Ternus illusion (CC BY-SA 4.0)',
+  href: 'https://en.wikipedia.org/wiki/Ternus_illusion',
+  note: 'Our own drawings of the Ternus display and the Motion BCS levels. The accumulation and Ternus numbers are our toys of the stated mechanisms; Korte\'s figures are quoted as stated.',
+});
+
+export const ANCHORS = Object.freeze({
+  domain: 'Mill and lamps',
+  anchors: Object.freeze([
+    Object.freeze({ noun: 'gear', shares: 'turns only when both drives push together' }),
+    Object.freeze({ noun: 'funnel', shares: 'gathers many streams into one outlet' }),
+    Object.freeze({ noun: 'lantern', shares: 'glows when lit and dims when snuffed' }),
+  ]),
+});
+
+export const CAST = Object.freeze([
+  part('feature tracking by accumulation', 'ember', 'ember', 'motion-forest',
+    'a cell dx/dt = −Ax + I fed while a contour stays in its field: peak (I/A)(1 − e^(−A·dwell)), larger when the contour moves along the field', 'the sparks along an ember leopard\'s outline, each brighter where the last one landed',
+    'c12d2.accumulate', 'Nothing in the cell predicts where the contour goes; it only sums what falls in its field.'),
+  part('the Level 4 AND', 'gear', 'brass', 'kortes-laws',
+    'D = S × T: a sustained polarity cell times a transient cell; the sign of the transient and the polarity fix the direction', 'a brass gear that turns only when the still pond and the rushing race push at once',
+    'c12d2.and', 'Real cells time-average and compete; a rigid gear does neither.'),
+  part('the Level 5 pool', 'funnel', 'iron', 'kortes-laws',
+    'a direction cell sums 4n Level 4 channels (2 polarities × n orientations × 2 eyes), so it codes direction whatever the contrast', 'an iron funnel gathering every gear that turns the same way into one great wheel',
+    'c12d2.pool', 'The funnel pours water; the filter sums signals through an elongated Gaussian kernel.'),
+  part('Ternus by transients', 'lantern', 'brass', 'ternus-explained',
+    'a shared position dims by 1 − e^(−A·ISI) during the gap; below the threshold it sends no transient: element motion; above it, group motion', 'lanterns on a shelf whose glow is handed through smoke only where one is lit or snuffed',
+    'c12d2.ternus', 'Lanterns burn fuel and glow by themselves; the cells answer only to changes in their input.'),
+]);
+
+const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
+export const PROOFS = Object.freeze({
+  'c12d2.accumulate': P('The outline\'s sparks grow brighter along the field than across it: the peak (I/A)(1 − e^(−A·dwell)) matches the cell\'s closed form, never exceeds I/A, and a contour moving along the field (dwell s/v) always outscores one crossing it (dwell d/v) when the field is longer than wide.',
+    () => every(grid([5, 10, 20], [1, 0.6], [0.2, 0.1], [2, 5, 10]), ([A, s, d, v]) => {
+      const al = V.C.accumulationPeak({ A, I: 1, dwell: V.C.dwell({ s, d, v, alphaDeg: 0 }) });
+      const cr = V.C.accumulationPeak({ A, I: 1, dwell: V.C.dwell({ s, d, v, alphaDeg: 90 }) });
+      if (!near(al, V.C.flashCell(s / v, { A, J: 1, T: s / v }), 1e-12)) return 'not the cell';
+      if (al > 1 / A + 1e-12) return 'above I/A';
+      if (!(al > cr)) return 'crossing beat aligned';
+      return true;
+    })),
+  'c12d2.and': P('The gear turns only when both push: the product S × T is zero when either signal is zero (a sum is not), and for every polarity and direction of an edge the Level 4 cell that fires (polarity, ON or OFF) codes the true direction of motion.',
+    () => every(grid([1, -1], [1, -1], [0, 0.5, 1], [0, 0.5, 1]), ([pol, vel, S, T]) => {
+      const e = M.edgeDirection({ polarity: pol, velocity: vel });
+      if (e.direction !== vel) return 'Level 4 coded the wrong direction';
+      const prod = M.combine(S, T, 'product'); const sum = M.combine(S, T, 'sum');
+      if ((S === 0 || T === 0) && prod !== 0) return 'the AND fired on one input';
+      if (S > 0 && T > 0 && !(prod > 0)) return 'the AND did not fire on both';
+      if ((S > 0 || T > 0) && !(sum > 0)) return 'the sum did not fire';
+      return true;
+    })),
+  'c12d2.pool': P('The funnel gathers 4n channels and loses no direction: enumerating 2 polarities × n orientations × 2 eyes gives exactly level5Channels(n) distinct channels, and both contrast polarities of a moving edge feed the same Level 5 direction.',
+    () => every(grid([1, 2, 3, 4, 5, 6, 8, 10, 12, 16], [1, -1]), ([n, vel]) => {
+      const set = new Set(); for (const p of [1, -1]) for (let o = 0; o < n; o += 1) for (const eye of ['L', 'R']) set.add(`${p}|${o}|${eye}`);
+      if (set.size !== M.level5Channels(n)) return `${set.size} channels against ${M.level5Channels(n)}`;
+      if (M.edgeDirection({ polarity: 1, velocity: vel }).direction !== M.edgeDirection({ polarity: -1, velocity: vel }).direction) return 'polarities disagree';
+      return true;
+    })),
+  'c12d2.ternus': P('The lanterns hand over by transients: for every ISI, the shared positions dim by 1 − e^(−A·ISI); below the threshold only the ends signal (element motion from 0 to 3), above it all three on each side do (group motion from 1 to 2), and with reversed contrast every ISI gives group motion; each wave is continuous at K = 1.6.',
+    () => every(grid([0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.1, 0.15, 0.2, 0.5], [false, true]), ([ISI, reverse]) => {
+      const r = M.ternus({ ISI, reverse });
+      if (!near(r.delta, 1 - Math.exp(-5 * ISI), 1e-12)) return 'delta';
+      const element = !reverse && r.delta <= 0.3;
+      if (element && !(r.kind === 'element' && near(r.start, 0, 1e-6) && near(r.end, 3, 1e-6))) return `expected element, got ${r.kind}`;
+      if (!element && !(r.kind === 'group' && near(r.start, 1, 1e-6) && near(r.end, 2, 1e-6))) return `expected group, got ${r.kind}`;
+      if (!r.continuous) return 'the wave leapt';
+      return true;
+    })),
+});
+
+// =============================================== motion forest ===========================================================
+const LEO = (l) => [-1.6 + 0.12 * Math.sin(l * 1.6), -0.2, 0]; // the leopard walks on the spot; the shadows slide past
+/** The leopard's outline: an ellipse with a head bump, as points about c. */
+const outline = (c) => Array.from({ length: 41 }, (_, i) => { const a = (i / 40) * Math.PI * 2; const r = 1 + 0.25 * Math.max(0, Math.cos(a)) ** 6; return [c[0] + 0.9 * r * Math.cos(a), c[1] + 0.42 * r * Math.sin(a), c[2] + 0.05]; });
+const FA = [1.2, 1.3, 0]; const FC = [3.0, 1.3, 0];
+const tmF = (l) => 0.2 * clamp01((l - 13.0) / 7);
+const forestSet = set('mf', (l) => {
+  const c = LEO(l); const tm = tmF(l);
+  const xa = V.C.flashCell(Math.min(tm, 0.2), { A: 10, J: 1, T: 0.2 }); const xc = V.C.flashCell(Math.min(tm, 0.04), { A: 10, J: 1, T: 0.04 });
+  const win2 = clamp01((l - 21.6) / 2);
+  return [
+    floor('mf-floor', { size: [12, 0.06, 5] }),
+    { id: 'mf-leo', kind: 'cloud', material: 'ember', body: false, g: 700, k: 1.3, points: (j) => { const a = hash(j, 3) * Math.PI * 2; const r = Math.sqrt(hash(j, 5)); const spot = Math.floor(hash(j, 7) * 18); const sa = (spot / 18) * Math.PI * 2; const sr = 0.25 + 0.5 * hash(spot, 9); return [-1.6 + 0.9 * sr * Math.cos(sa) + 0.12 * r * Math.cos(a), -0.2 + 0.42 * sr * Math.sin(sa) + 0.12 * r * Math.sin(a), 0]; } },
+    { id: 'mf-shade', kind: 'cloud', material: 'shadow', body: false, g: 500, k: 0.6, points: (j) => [-4 + hash(j, 11) * 8, 1.4 + hash(j, 13) * 1.2, -0.8 + hash(j, 17) * 0.4] },
+    { id: 'mf-line', kind: 'tubes', material: 'brass', channel: 2, paths: [outline(c)], thick: 0.025, g: 160 },
+    ...arrows('mf-flick', Array.from({ length: 10 }, (_, i) => ({ p: [c[0] - 0.6 + 0.13 * i, c[1] - 0.15 + 0.3 * ((i * 7) % 3) / 2, 0.12], deg: mix((i * 97 + Math.floor(l * 2) * 53) % 360, 0, win2), len: 0.22 })), { mat: 'chalk', g: 80 }),
+    ...arrow('mf-true', [c[0] + 1.1, c[1], 0.12], 0, 0.5, { mat: 'gold' }),
+    // two receptive fields: one along the motion, one across; a contour bar passes through each
+    { id: 'mf-fa', kind: 'slab', material: 'glass', channel: 1, pos: FA, size: [1.0, 0.2, 0.04], g: 80, from: 1 },
+    { id: 'mf-fc', kind: 'slab', material: 'glass', channel: 1, pos: FC, size: [0.2, 1.0, 0.04], g: 80, from: 1 },
+    gauge('mf-ga', [FA[0], FY, 0.3], xa, { scale: 14, mat: 'gold', thick: 0.12, from: 1 }),
+    gauge('mf-gc', [FC[0], FY, 0.3], xc, { scale: 14, mat: 'iron', thick: 0.12, from: 1 }),
+    ...slate('mf-slate', [-1.2, 2.0, -0.8], [
+      { text: 'dx/dt = −A x + I   while inside', from: 1 },
+      { text: `along:  0.1 (1 − e^(−10 · 0.2)) = ${f3(V.ACC_ALIGNED)}`, from: 1 },
+      { text: `across: 0.1 (1 − e^(−10 · 0.04)) = ${f3(V.ACC_CROSS)}`, from: 1 },
+      { text: 'amplify → compete → capture', from: 2 },
+    ], { h: 0.15 }),
+  ];
+}, (l, end) => [
+  lab('fa', 'field along the motion', [FA[0], FA[1] + 0.4, 0.3], { tone: 'light', size: 'xs', alpha: end(9.4) }),
+  lab('fc', 'field across it', [FC[0], FC[1] + 0.7, 0.3], { tone: 'light', size: 'xs', alpha: end(9.8) }),
+  lab('pk', `peaks ${f3(V.C.flashCell(Math.min(tmF(l), 0.2), { A: 10, J: 1, T: 0.2 }))} · ${f3(V.C.flashCell(Math.min(tmF(l), 0.04), { A: 10, J: 1, T: 0.04 }))}`, [(FA[0] + FC[0]) / 2, FY + 1.55, 0.4], { tone: 'gold', size: 'sm', alpha: end(13.2) }),
+  lab('brk', 'no arrow ahead of the spark: nothing predicts', [-1.6, -1.2, 0.6], { tone: 'dim', size: 'xs', alpha: end(30.2) }),
+]);
+
+// =============================================== Korte's laws ============================================================
+const POND = [-3.2, -0.2, 0]; const RACE = [-3.2, -1.3, 0]; const GX = [-1.4, -0.5, 0.4, 1.3]; const GY = 0.4;
+const GEARS = [{ pol: 1, tr: 'ON' }, { pol: 1, tr: 'OFF' }, { pol: -1, tr: 'ON' }, { pol: -1, tr: 'OFF' }];
+const korteSet = set('kl', (l) => {
+  const rev = l >= 17.2 && l < 21.4; const e = rev ? V.EDGE_REV : V.EDGE; const act = l >= 13.0 && l < 29.8;
+  const live = GEARS.findIndex((g) => g.pol === e.level4.polarity && g.tr === e.transient);
+  const late = l >= 30.0; const trickle = late ? 1 : 0;
+  return [
+    floor('kl-floor', { size: [12, 0.06, 5] }),
+    { id: 'kl-pond', kind: 'water', material: 'water', channel: 2, pos: POND, radius: 0.7, ripples: 1, g: 160 },
+    { id: 'kl-race', kind: 'water', material: 'water', channel: 2, pos: RACE, radius: 0.55, ripples: 3, g: 160 },
+    { id: 'kl-edge', kind: 'slab', material: 'stone', channel: 1, tint: rev ? '#e8e2d4' : '#1c1a1e', pos: [POND[0] - 0.35 + 0.7 * ((l * 0.25) % 1) * -1 + 0.35, POND[1] + 0.35, -0.2], size: [0.7, 0.5, 0.04], g: 40, from: 1 },
+    ...GEARS.map((g, i) => ({ id: `kl-g${i}`, kind: 'gear', material: 'brass', channel: 2, pos: [GX[i], GY, 0], radius: 0.36, teeth: 10, angle: act && i === live ? l * 2.4 : 0, thick: 0.18, g: 160 })),
+    { id: 'kl-fun', kind: 'bowl', material: 'iron', channel: 1, pos: [2.6, 0.9, 0], radius: 0.8, depth: 0.6, rot: [Math.PI, 0, 0], g: 160, from: 2 },
+    { id: 'kl-wheel', kind: 'gear', material: 'iron', channel: 2, pos: [2.6, -0.6, 0], radius: 0.65, teeth: 14, angle: act || late ? l * 1.2 : 0, thick: 0.22, g: 220, from: 2 },
+    { id: 'kl-up', kind: 'water', material: 'water', channel: 3, pos: [2.6, 2.3, -0.6], radius: 0.5, ripples: 1, g: 80, from: 3 },
+    { id: 'kl-ch', kind: 'tubes', material: 'thread', channel: 3, paths: [[[2.6, 2.25, -0.4], [2.6, 1.5, 0]]], thick: 0.03, g: 40, from: 3, alpha: Math.max(0.05, trickle) },
+    ...slate('kl-slate', [-0.3, 2.1, -0.8], [
+      { text: 'L4:  D = S(θ, polarity) × T(ON | OFF)', from: 1 },
+      { text: `L5:  4n = ${V.L5} channels (n = 6)`, from: 2 },
+      { text: 'Korte: max ISI falls as distance grows', from: 3 },
+      { text: '~0.5 s small distances; > 350 ms in the model', from: 3 },
+    ], { h: 0.15 }),
+  ];
+}, (l, end) => {
+  const rev = l >= 17.2 && l < 21.4; const e = rev ? V.EDGE_REV : V.EDGE;
+  return [
+    lab('pond', 'pond: sustained cells', [POND[0], POND[1] + 0.85, 0.3], { tone: 'light', size: 'xs', alpha: end(1.0) }),
+    lab('race', 'race: ON fills, OFF drains', [RACE[0], RACE[1] - 0.4, 0.6], { tone: 'light', size: 'xs', alpha: end(4.8) }),
+    ...GEARS.map((g, i) => lab(`g${i}`, `${g.pol > 0 ? 'DL' : 'LD'} ${g.tr}`, [GX[i], GY - 0.55 - 0.18 * (i % 2), 0.5], { tone: 'dim', size: 'xs', alpha: end(9.2 + 0.2 * i) })),
+    lab('e', `${rev ? 'light-dark' : 'dark-light'} edge moving left: ${e.transient} → ${dirWord(e.direction)}`, [0, -1.55, 0.8], { tone: 'gold', size: 'sm', alpha: win(l, 13.2, 13.8, 21.0, 21.4) }),
+    lab('w', 'one great wheel per direction', [2.6, -1.45, 0.5], { tone: 'light', size: 'xs', alpha: end(21.8) }),
+    lab('v2', 'V2 boundary persistence keeps the wheel turning', [2.6, 2.95, -0.6], { tone: 'gold', size: 'xs', alpha: end(34.2) }),
+    lab('brk', 'cells time-average and compete; the upstream pond is a boundary signal, not water', [0, -1.95, 0.8], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
+  ];
+});
+
+// =============================================== Ternus explained ========================================================
+const SX = (p) => -2.4 + p * 1.2; const SHELF = 1.1; const SMOKE = -0.6;
+const isiAt = (l) => (l < 8.8 || (l >= 13.0 && l < 25.6) || l >= 34.0 ? 0.01 : 0.2);
+const ternusSet = set('tx', (l) => {
+  const isi = isiAt(l); const rev = l >= 29.8 && l < 34.0; const r = M.ternus({ ISI: isi, reverse: rev });
+  const ph = (l % 2.4) / 2.4; const frame = ph < 0.45 ? 1 : ph >= 0.45 + isi * 2 ? 2 : 0; const lit = frame === 1 ? [0, 1, 2] : frame === 2 ? [1, 2, 3] : [];
+  const u = clamp01((ph - 0.45) / 0.4); const wpos = mix(r.start, r.end, u * u * (3 - 2 * u));
+  return [
+    floor('tx-floor', { size: [12, 0.06, 5] }),
+    { id: 'tx-shelf', kind: 'slab', material: 'stone', channel: 1, tint: '#7b7066', pos: [SX(1.5), SHELF - 0.25, 0], size: [5.0, 0.12, 0.6], g: 120 },
+    ...[0, 1, 2, 3].map((p) => ({ id: `tx-l${p}`, kind: 'bowl', material: 'brass', channel: 1, pos: [SX(p), SHELF - 0.08, 0], radius: 0.22, depth: 0.14, g: 60 })),
+    { id: 'tx-flame', kind: 'spheres', material: 'gold', channel: 2, tint: rev ? '#3a3640' : '#ffcf6a', radius: 0.12, points: (lit.length ? lit : [0]).map((p) => [SX(p), SHELF + 0.12, 0]), g: 40, alpha: lit.length ? 1 : 0.02 },
+    { id: 'tx-smoke', kind: 'cloud', material: 'smoke', body: false, g: 900, k: 0.7, points: (j) => [SX(-0.4) + hash(j, 3) * 4.8 * 1.0, SMOKE - 0.25 + hash(j, 5) * 0.5, -0.3 + hash(j, 7) * 0.6] },
+    { id: 'tx-src', kind: 'spheres', material: 'gold', channel: 3, tint: '#ff9a4a', radius: 0.08, points: [...r.from.map((p) => [SX(p), SMOKE, 0.3]), ...r.to.map((p) => [SX(p), SMOKE - 0.05, 0.36])], g: 30, from: 1 },
+    { id: 'tx-glow', kind: 'spheres', material: 'brass', channel: 3, radius: 0.15, points: [[SX(wpos), SMOKE + 0.05, 0.45]], g: 30, from: 1 },
+    ...dial('tx-dial', [3.4, -1.0, 0.0], isi < 0.05 ? -0.8 : 0.8, { r: 0.36 }),
+    ...slate('tx-slate', [0.0, 2.35, -0.8], [
+      { text: 'ON = [dI/dt]+,  OFF = [−dI/dt]+', from: 1 },
+      { text: `ISI 10 ms: shared dim ${f3(TS.delta)} < 0.3  →  0 to 3`, from: 1 },
+      { text: `ISI 200 ms: dim ${f3(TL.delta)} > 0.3  →  1 to 2`, from: 2 },
+      { text: `three bells, K = 1: ${V.TERNUS_PROFILE.map(f3).join(' ')}`, from: 2 },
+      { text: 'equal-time attention shifts (Remington and Pierce 1984)', from: 3 },
+    ], { h: 0.14 }),
+  ];
+}, (l, end) => {
+  const isi = isiAt(l); const rev = l >= 29.8 && l < 34.0; const r = M.ternus({ ISI: isi, reverse: rev });
+  return [
+    lab('isi', `ISI ${ms(isi, 0)} ms${rev ? ', reversed contrast' : ''}: ${r.kind} motion`, [3.4, -0.45, 0.3], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
+    lab('sh', 'stone shelf: the display', [SX(-0.6), SHELF + 0.2, 0.3], { tone: 'light', size: 'xs', alpha: end(1.2) }),
+    lab('sm', 'smoke: transient cells, glowing only at change', [SX(1.5), SMOKE - 0.55, 0.6], { tone: 'light', size: 'xs', alpha: end(13.4) }),
+    lab('brk', 'no operator sets the speed; too far, and the beam blinks across', [0, -1.75, 0.8], { tone: 'dim', size: 'xs', alpha: end(34.4) }),
+  ];
+});
+
+const SETS = Object.freeze({ 'motion-forest': forestSet, 'kortes-laws': korteSet, 'ternus-explained': ternusSet });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });

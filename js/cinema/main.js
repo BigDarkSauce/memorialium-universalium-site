@@ -14,6 +14,7 @@ import { createPlayer } from './player.js';
 import { createPalace } from './palace.js';
 import { books, bookById, bookIdOf, filmPattern, parentOf, filmHref } from './books/index.js';
 import { fit, bezier3 } from './camera.js';
+import { phoneView } from '../core/cinema/phone.js';
 import { createFreeCam } from './freecam.js';
 import { createNotes } from './notes.js';
 import { locate } from '../core/cinema/timeline.js';
@@ -69,7 +70,21 @@ async function boot() {
   const seconds = () => performance.now() / 1000;
   // Free view: the viewer's own camera at any moment of a film; the film's camera is kept and glided back to.
   const free = createFreeCam(document, { onChange: () => { dirty = true; syncFree(); } });
-  const draw = (f) => { current = f; stage.draw({ ...f, camera: free.camera(fit(f.camera, aspect()), seconds()) }); };
+  // The film's camera as this screen frames it: fitted to its span, and on a portrait phone framed again onto the frame's
+  // text bodies and raised clear of the caption (js/core/cinema/phone.js); a desktop screen gets the fitted camera.
+  const view = (f) => phoneView(f.camera, f.bodies, { aspect: aspect(), width: stageHost.clientWidth });
+  // In a film the phone view glides (0.3 s) instead of jumping where a film's bodies pop in or out at full solidity or a
+  // text body changes its words; the frame itself stays a pure function of time. A seek, a hold's start or a pause in
+  // drawing snaps it, so any moment shown after a seek is exactly phoneView of that frame.
+  let eased = null;
+  function easedView(f) {
+    const v = view(f); const now = seconds();
+    if (aspect() >= 1 || !eased || Math.abs((f.time ?? 0) - eased.t) > 0.5 || now - eased.at > 0.5) { eased = { pos: v.pos, look: v.look, t: f.time ?? 0, at: now }; return v; }
+    const k = 1 - Math.exp(-(now - eased.at) / 0.3);
+    eased = { pos: eased.pos.map((x, i) => x + (v.pos[i] - x) * k), look: eased.look.map((x, i) => x + (v.look[i] - x) * k), t: f.time ?? 0, at: now };
+    return { ...v, pos: eased.pos, look: eased.look };
+  }
+  const draw = (f) => { current = f; stage.draw({ ...f, camera: free.camera(mode === 'episode' ? easedView(f) : view(f), seconds()) }); };
 
   // ---- the film's own chrome (shared by every episode) --------------------------------------------------------
   const filmEl = el('div', 'cine-film', { hidden: '' });
@@ -142,8 +157,10 @@ async function boot() {
       onEnd: () => { markWatched(f.station); watched = readWatched(); palace.refresh(); },
       onChange: () => { dirty = true; if (!f.player.state().held) f.holdPanel?.close(); updateHash(); },
     });
-    if (mod.createHold && episode.hold) {
-      f.holdPanel = mod.createHold(filmEl, {
+    // A hand-built film exports createHold from its module; a film on the dive kit carries it (episode.createHold).
+    const makeHold = mod.createHold ?? episode.createHold;
+    if (makeHold && episode.hold) {
+      f.holdPanel = makeHold(filmEl, {
         hold: episode.hold,
         // A move: the grains flow from what is on screen now into the episode's frame for the new state (any state the
         // episode's hold understands: a string, a tape, a choice). holdFrame(state, previous, mix, time) -> frame.
@@ -225,7 +242,7 @@ async function boot() {
     showFilm(f);
     const target = f.episode.frameAt(t); const station = palace.stationAt(sid).p;
     palace.show(false); mode = 'flight';
-    fly({ fromForm: mixed(current ?? palace.frame(seconds(), aspect())), toForm: mixed(target), camA: current?.camera ?? palace.cameraAt(0, aspect()), camB: target.camera, ctrl: [station[0] * 1.15, station[1] + 2.2, station[2] * 1.15 + 3],
+    fly({ fromForm: mixed(current ?? palace.frame(seconds(), aspect())), toForm: mixed(target), camA: current ? view(current) : palace.cameraAt(0, aspect()), camB: view(target), ctrl: [station[0] * 1.15, station[1] + 2.2, station[2] * 1.15 + 3],
       then: () => { mode = 'episode'; filmEl.hidden = false; f.root.hidden = false; f.player.seek(t); if (t === 0 && !after) f.player.play(1); updateHash(); after?.(); } });
   }
   function backToBoard() {
@@ -233,14 +250,14 @@ async function boot() {
     film.player.pause(); film.holdPanel?.close(); hold = null; bridge = null; about.hidden = true; filmEl.hidden = true; mode = 'flight';
     free.leave(seconds());
     const target = palace.formOf().form;
-    fly({ fromForm: mixed(current), toForm: target, camA: current.camera, camB: palace.cameraAt(0, aspect()), ctrl: [0, 15, 14],
+    fly({ fromForm: mixed(current), toForm: target, camA: view(current), camB: palace.cameraAt(0, aspect()), ctrl: [0, 15, 14],
       then: () => { mode = 'board'; palace.show(true); palace.refresh(); updateHash(); } });
   }
   function syncFree() {
     freeBtn.setAttribute('aria-pressed', String(free.on)); freeBtn.textContent = free.on ? 'Film view' : 'Free view';
     freeHint.hidden = !free.on; filmEl.classList.toggle('is-free', free.on);
   }
-  const toggleFree = () => { if (mode !== 'episode' || !current) return; free.toggle(fit(current.camera, aspect()), seconds()); };
+  const toggleFree = () => { if (mode !== 'episode' || !current) return; free.toggle(view(current), seconds()); };
   freeBtn.addEventListener('click', toggleFree);
   notesBtn.addEventListener('click', toggleNotes);
   back.addEventListener('click', backToBoard);
@@ -312,7 +329,7 @@ async function boot() {
     book: () => meta.id,
     open: (t, sid = book.STATIONS[0]?.id) => openEpisode(sid, t), back: () => backToBoard(), board: (id) => palace.setBoard(id), select: (id) => palace.select(id),
     lit() {
-      if (current) stage.draw({ ...current, camera: fit(current.camera, aspect()) });
+      if (current) stage.draw({ ...current, camera: view(current) });
       const gl = stage.canvas.getContext('webgl2') ?? stage.canvas.getContext('webgl');
       const w = gl.drawingBufferWidth; const h = gl.drawingBufferHeight; const px = new Uint8Array(4); let lit = 0; let all = 0;
       for (let y = 4; y < h; y += Math.max(1, Math.floor(h / 60))) for (let x = 4; x < w; x += Math.max(1, Math.floor(w / 80))) { gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); all += 1; if (px[0] + px[1] + px[2] > 60) lit += 1; }

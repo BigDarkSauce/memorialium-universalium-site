@@ -6,14 +6,14 @@
  *     boards:   [{ id, title, short, tone: 'gold'|'light' }]
  *     stations: [{ id, board, title, blurb, lesson: { href, title }, concepts: [..], episode? }]
  *     told:     { [stationId]: [{ concept, t }] }   where each episode tells its concepts
- *     episodes: { [filmId]: { station, load() } }   numbered in this order
+ *     episodes: { [filmId]: { station, load(), number? } }   numbered in this order unless a number is given
  *     casts:    { [stationId]: [cast parts] } · palettes: { [stationId]: palette }
  */
 export function makeBook({ boards = [], stations = [], told = {}, episodes = {}, casts = {}, palettes = {} } = {}) {
   const BOARDS = Object.freeze(boards.map((b) => Object.freeze({ ...b })));
   const STATIONS = Object.freeze(stations.map((s) => Object.freeze({ ...s, concepts: Object.freeze([...(s.concepts ?? [])]) })));
   const byId = new Map(STATIONS.map((s) => [s.id, s]));
-  const EPISODES = Object.freeze(Object.fromEntries(Object.entries(episodes).map(([id, e], i) => [id, Object.freeze({ number: i + 1, station: e.station, load: e.load })])));
+  const EPISODES = Object.freeze(Object.fromEntries(Object.entries(episodes).map(([id, e], i) => [id, Object.freeze({ number: e.number ?? i + 1, station: e.station, load: e.load })])));
   const PALETTES = Object.freeze({ ...palettes });
   const CASTS = Object.freeze({ ...casts });
   for (const s of STATIONS) {

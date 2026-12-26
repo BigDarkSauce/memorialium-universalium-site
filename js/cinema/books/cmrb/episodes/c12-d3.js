@@ -1,0 +1,294 @@
+/**
+ * Film c12, deep dive 3: "Scales, induced motion and the slow time course of capture" (plan: coverage/s4.json c12d3,
+ * clusters ch08.K, N, O). It branches from the scene "plaid".
+ *   multiple-scales  rain gauges of four widths under a squall: unweighted the widest always fills; capped to equal openings
+ *                    and inhibited by the next wider, each prefers its own speed
+ *   line-motion      wax beads along a thread melting outward from a candle: attention's gradient stalls at 1.354 cm;
+ *                    induced motion is modulation (1.5 × 0 = 0)
+ *   slow-time-1..3   an hourglass beside three stamped ribbons: capture needs cycles; Pack and Born's 170 ms; T = τL/(2r)
+ * Every number is computed (js/core/cmrb/motion.js, c12-motion.js) and rounded half up; widths, trail, attention profile,
+ * r and τ are ours; the times quoted from experiments are stated by the book.
+ */
+import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
+import * as V from './c12-values.js';
+import { floor, slate, FY, set, lab, win, every, grid, clamp01, mix, hash, arrows, gauge, curve } from './c12-kit.js';
+
+const { f0, f1, f2, f3, ms } = V;
+const M = V.M;
+const at = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
+const MODEL = { up: 0.86 };
+const RUNS = V.SCALE_RUNS; const WINNERS = RUNS.map((r) => V.WIDTHS[r.winner]);
+const FR = V.FRONTS; const F20 = FR[2]; const F8 = FR[0];
+
+/** One step of the slow-time scene: its beats (the set is shared). */
+const slowScene = (k, title, beats) => ({
+  id: `slow-time-${k}`, dur: 30, title, beats,
+  camera: [at(0, [0.0, 1.0, 10.2], [0.0, 0.0, 0], 10), at(30, [0.4, 1.1, 10.2], [0.2, 0.0, 0], 10)],
+  shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 17.4, dur: 1.2, stagger: 0.3 }],
+  model: { text: `our toy: r = ${V.FRONT.r} unit per end per cycle, τ = ${ms(V.FRONT.tau, 0)} ms`, ...MODEL },
+});
+
+export const PLAY = Object.freeze({
+  id: 'c12d3',
+  title: 'Scales, induced motion and the slow time course of capture',
+  scenes: [
+    {
+      id: 'multiple-scales', dur: 36, title: 'Rain gauges under a squall',
+      beats: [
+        { at: 0.4, say: 'Short-range motion: under 15 arcmin and 100 ms. Long-range: degrees, half a second.' },
+        { at: 4.6, say: 'Many scales watch the same motion; wider fields hold more inputs.' },
+        { at: 8.8, say: `Unweighted, the widest never loses: at speed 8, ${RUNS[4].raw.map(f0).join(', ')}.` },
+        { at: 13.0, say: 'Cap them: weight each input 1/n, an equal total per scale.' },
+        { at: 17.2, say: 'Now a wide field needs more of its inputs active to fire.' },
+        { at: 21.4, say: 'Let each scale be inhibited by the next wider one.' },
+        { at: 25.6, say: `Speeds ${V.SPEEDS.join(', ')}: winners ${WINNERS.join(', ')} wide.` },
+        { at: 30.0, say: 'MT is binocular and speed-tuned: the long-range filter\'s earliest home.' },
+      ],
+      camera: [at(0, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 10), at(36, [0.4, 1.2, 10.2], [0.2, 0.0, 0], 10)],
+      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }, { at: 30.2, dur: 1.2, stagger: 0.3 }],
+      model: { text: `our scales: widths ${V.WIDTHS.join(', ')}, trail p = ${V.TRAIL}`, ...MODEL },
+    },
+    {
+      id: 'line-motion', dur: 36, title: 'Wax beads by a candle',
+      beats: [
+        { at: 0.4, say: 'A cue dot flashes, then a bar: it seems to grow from the dot.' },
+        { at: 4.6, say: 'Our toy: input 0.6 everywhere, attention 0.5 e^(−x²/2) around the cue.' },
+        { at: 8.8, say: 'Each cell integrates dv/dt = −v + 0.6 + a(x) toward threshold 0.8.' },
+        { at: 13.0, say: `It fires only where a(x) > 0.2: within ${f3(V.LINE.reach)} cm of the cue.` },
+        { at: 17.2, say: `Times ${V.LINE_T.slice(0, 3).map(f3).join(', ')} at 0, 0.5, 1 cm; at 1.5 cm, never.` },
+        { at: 21.4, say: 'The spotlight alone stalls; spread along the grouped bar finishes it.' },
+        { at: 25.6, say: `Induced motion: 1.5 × 0 = ${f1(V.INDUCED[0])}, but 1.5 × 0.4 = ${f1(V.INDUCED[1])}.` },
+        { at: 30.0, say: 'Attention can lift a dot, never paint the empty space beside it.' },
+      ],
+      camera: [at(0, [0.0, 0.8, 9.6], [0.0, -0.1, 0]), at(36, [0.5, 0.9, 9.8], [0.3, -0.1, 0])],
+      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }],
+      model: { text: 'our toy: L = 0.6, a = 0.5 e^(−x²/2), threshold 0.8', ...MODEL },
+    },
+    slowScene(1, 'An hourglass and three ribbons', [
+      { at: 0.4, say: 'Feature tracking takes far longer than detecting that something moved.' },
+      { at: 4.6, say: 'Castet\'s lines were shown for 167 ms; plaids shift over 60 to 150 ms.' },
+      { at: 8.8, say: 'A single feedforward sweep would finish in tens of milliseconds.' },
+      { at: 13.0, say: 'A loop must cycle, each pass capturing a little more.' },
+      { at: 17.2, say: `At 167 ms our ends have captured ${f2(F20.perEnd)} units each.` },
+      { at: 21.4, say: `The 8-unit line is done; the 20-unit line keeps ${f1(F20.uncaptured)} at its middle.` },
+      { at: 25.6, say: 'Counted pinches become a stream: capture is continuous in the brain.' },
+    ]),
+    slowScene(2, 'The pen of pursuit', [
+      { at: 0.4, say: 'Pack and Born recorded MT cells in alert macaques.' },
+      { at: 4.6, say: 'At first the cells answer the perpendicular, the aperture\'s reading.' },
+      { at: 8.8, say: 'Over about 170 ms they swing to the true direction.' },
+      { at: 13.0, say: 'Early pursuit eye movements err the same way, then correct.' },
+      { at: 17.2, say: 'Chey, Grossberg and Mingolla\'s earlier simulation maps to about 170 ms too.' },
+      { at: 21.4, say: 'The same loop explains the slowness and its time course.' },
+      { at: 25.6, say: 'Prediction first, data later: the shift was simulated before it was seen.' },
+    ]),
+    slowScene(3, 'How capture time should scale', [
+      { at: 0.4, say: 'How long should capture take?' },
+      { at: 4.6, say: 'Each cycle of length τ captures r more from each end.' },
+      { at: 8.8, say: 'So a line of length L is done at T = τL/(2r).' },
+      { at: 13.0, say: `L = 8: ${ms(F8.done, 0)} ms. L = 20: ${ms(F20.done, 0)} ms. Linear in length.` },
+      { at: 17.2, say: 'Larger receptive fields give larger r: faster capture.' },
+      { at: 21.4, say: 'Slower cycles, larger τ: slower capture, in proportion.' },
+      { at: 25.6, say: 'Testable: capture time should grow with length, shrink with field size.' },
+    ]),
+  ],
+});
+
+export const INDEX = indexOf(PLAY);
+export const CREDIT = Object.freeze({
+  text: 'After Stephen Grossberg, Conscious Mind, Resonant Brain (2021), Chapter 8 (Chey, Grossberg and Mingolla 1997, 1998; Castet and colleagues 1993; Pack and Born 2001); on Wikipedia, Line-motion illusion (CC BY-SA 4.0)',
+  href: 'https://en.wikipedia.org/wiki/Motion_perception',
+  note: 'Our own drawings. The scale model, the attention profile and the capture rate are our constructions of the stated principles, labelled ours; the experimental times are quoted as the book states them.',
+});
+
+export const ANCHORS = Object.freeze({
+  domain: 'Weather and wax',
+  anchors: Object.freeze([
+    Object.freeze({ noun: 'funnel', shares: 'scales a wide catch down to one outlet' }),
+    Object.freeze({ noun: 'candle', shares: 'warms most near its flame, less farther off' }),
+    Object.freeze({ noun: 'sand', shares: 'falls a pinch at a time through a neck' }),
+  ]),
+});
+
+export const CAST = Object.freeze([
+  part('equal total weight per scale', 'funnel', 'brass', 'multiple-scales',
+    'normalized a_s = min(n_s, vp)/n_s; out_s = [a_s − a_(s+1)]+ peaks at the preferred speed n_s/p', 'brass funnel caps that scale every gauge to the same opening, so each overflows for its own squall',
+    'c12d3.scales', 'Gauges keep everything they catch; cells leak and compete, as the two competitive stages show.'),
+  part('attention\'s gradient', 'candle', 'wax', 'line-motion',
+    'v → L + a(x) crosses θ only where a(x) > θ − L, at time −ln(1 − θ/(L + a(x)))', 'wax beads melting in order of distance from a candle flame, stalling where its warmth runs out',
+    'c12d3.line', 'A candle would warm the bare thread too; attention multiplies what is there and leaves empty space empty.'),
+  part('capture takes cycles', 'sand', 'sand', 'slow-time-1',
+    'each cycle τ adds r per end: captured min(L/2, rt/τ) per end, uncaptured L − 2 × that', 'an hourglass whose pinches of sand mark the stamp\'s presses along three ribbons',
+    'c12d3.front', 'Sand falls in counted pinches; the loop runs continuously, so the front moves smoothly.'),
+  part('the ribbon of capture', 'ribbon', 'chalk', 'slow-time-2',
+    'capture finishes at T = τL/(2r): linear in length, inverse in r', 'three chalk ribbons of different lengths whose middles turn gold last',
+    'c12d3.ribbon', 'A ribbon is one strip; in MT the captured direction spreads through a population of cells.'),
+]);
+
+const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
+export const PROOFS = Object.freeze({
+  'c12d3.scales': P('The caps make each gauge prefer its own squall: unweighted, the widest scale is never below a narrower one at any speed; weighted 1/n, every competitive output except the widest rises up to v = n/p and falls after it (a single peak at its preferred speed), and the winner widens as the speed grows.',
+    () => every(grid([0.25, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12], [1, 2]), ([v, p]) => {
+      const W = [1, 2, 4, 8]; const r = V.C.scaleResponses({ widths: W, p, v });
+      for (let i = 0; i < W.length - 1; i += 1) if (r.raw[W.length - 1] < r.raw[i] - 1e-12) return 'the widest lost unweighted';
+      for (let i = 0; i < W.length - 1; i += 1) {
+        const pref = W[i] / p; const up = V.C.scaleResponses({ widths: W, p, v: v * 1.1 }).out[i];
+        if (v * 1.1 <= pref && !(up > r.out[i] - 1e-12)) return `scale ${W[i]} fell before its preferred speed`;
+        if (v >= pref && !(up < r.out[i] + 1e-12)) return `scale ${W[i]} rose past its preferred speed`;
+      }
+      const faster = V.C.scaleResponses({ widths: W, p, v: v * 2 });
+      if (faster.winner < r.winner) return 'the winner narrowed at a higher speed';
+      return true;
+    })),
+  'c12d3.line': P('The melt stalls where the candle\'s warmth runs out: a cell at x reaches threshold exactly when L + a(x) > θ, i.e. for |x| below the reach width √(2 ln(amp/(θ − L))); its time −ln(1 − θ/(L + a(x))) grows with distance; and attention multiplies, so it never lights empty space.',
+    () => every(grid([0, 0.3, 0.6, 1, 1.2, 1.35, 1.36, 1.5, 2, 3], [0.6], [0, 0.4]), ([x, L, d]) => {
+      const lm = M.lineMotion({ L }); const t = lm.time(x); const a = 0.5 * Math.exp(-(x * x) / 2);
+      if ((Number.isFinite(t)) !== (L + a > 0.8)) return 'fires where it should not';
+      if ((x < lm.reach) !== Number.isFinite(t)) return 'reach and firing disagree';
+      if (Number.isFinite(t) && x + 0.1 < lm.reach && !(lm.time(x + 0.1) > t)) return 'time did not grow with distance';
+      if (M.modulate(1.5, d) !== 1.5 * d || (d === 0 && M.modulate(1.5, d) !== 0)) return 'attention painted';
+      return true;
+    })),
+  'c12d3.front': P('Sand marks the cycles: the captured length per end is min(L/2, r t/τ), the uncaptured middle L − 2 × that never grows with time, reaches zero exactly at T = τL/(2r), and is positive before it.',
+    () => every(grid([8, 14, 20], [0.5, 1], [0.02, 0.03], [0.05, 0.1, 0.167, 0.3]), ([L, r, tau, t]) => {
+      const f = M.captureFront({ L, r, tau, t }); const g = M.captureFront({ L, r, tau, t: t + 0.01 });
+      if (!near(f.perEnd, Math.min(L / 2, (r * t) / tau))) return 'per end';
+      if (g.uncaptured > f.uncaptured + 1e-12) return 'the middle grew';
+      if ((f.uncaptured > 1e-12) !== (t < f.done - 1e-12)) return 'done time disagrees';
+      return true;
+    })),
+  'c12d3.ribbon': P('Capture time is linear in length and inverse in the per-cycle reach: T(L) = τL/(2r) doubles when L doubles, halves when r doubles, and scales with τ.',
+    () => every(grid([4, 8, 10, 20, 40], [0.5, 1, 2], [0.01, 0.02]), ([L, r, tau]) => {
+      const T = M.captureFront({ L, r, tau, t: 0 }).done;
+      if (!near(M.captureFront({ L: 2 * L, r, tau, t: 0 }).done, 2 * T)) return 'not linear in length';
+      if (!near(M.captureFront({ L, r: 2 * r, tau, t: 0 }).done, T / 2)) return 'not inverse in r';
+      if (!near(M.captureFront({ L, r, tau: 2 * tau, t: 0 }).done, 2 * T)) return 'not linear in τ';
+      return true;
+    })),
+});
+
+// =============================================== multiple scales =========================================================
+const GXS = [-3.2, -1.9, -0.3, 1.9]; const GW = [0.3, 0.5, 0.8, 1.3]; const GH = 1.6; const GB = FY;
+const speedAt = (l) => V.SPEEDS[Math.floor(clamp01((l - 25.6) / 4.39) * 4.999)] ?? 2;
+const levels = (l) => {
+  const v = l < 25.6 ? 8 : speedAt(l); const r = V.C.scaleResponses({ widths: V.WIDTHS, p: V.TRAIL, v });
+  if (l < 13.0) return { v, h: r.raw.map((k) => k / 8) };
+  if (l < 21.4) return { v, h: r.norm };
+  return { v, h: r.out.map((o) => o * 1.6) };
+};
+const scalesSet = set('ms', (l) => {
+  const { v, h } = levels(l); const sq = ((l * 0.6 * Math.max(1, v / 4)) % 9) - 4.5;
+  return [
+    floor('ms-floor', { size: [12, 0.06, 5] }),
+    { id: 'ms-ledge', kind: 'slab', material: 'stone', channel: 1, tint: '#6a6158', pos: [-0.5, GB + 0.06, 0], size: [7.0, 0.12, 1.2], g: 120 },
+    ...GXS.flatMap((x, i) => [
+      { id: `ms-gl${i}`, kind: 'slab', material: 'glass', channel: 1, pos: [x, GB + 0.12 + GH / 2, 0], size: [GW[i], GH, 0.5], g: 80, k: 0.4 },
+      { id: `ms-w${i}`, kind: 'slab', material: 'ice', channel: 2, tint: '#7fb6d8', pos: [x, GB + 0.12 + Math.max(0.03, clamp01(h[i]) * GH) / 2, 0], size: [GW[i] - 0.06, Math.max(0.03, clamp01(h[i]) * GH), 0.44], g: 60 },
+      { id: `ms-cap${i}`, kind: 'bowl', material: 'brass', channel: 3, pos: [x, GB + GH + 0.45, 0], radius: GW[i] / 2 + 0.08, depth: 0.25, g: 60, from: 1 },
+    ]),
+    { id: 'ms-squall', kind: 'cloud', material: 'smoke', body: false, g: 500, k: 0.7, points: (j) => [-1.0 + (hash(j, 3) - 0.5) * 2.4, 2.4 + hash(j, 5) * 0.5, (hash(j, 7) - 0.5) * 0.8] },
+    { id: 'ms-rain', kind: 'tubes', material: 'thread', channel: 2, tint: '#9bc7e6', paths: Array.from({ length: 8 }, (_, k) => [[sq + k * 0.2 - 0.7, 2.3, 0.2], [sq + k * 0.2 - 0.8, GB + GH + 0.6, 0.2]]), thick: 0.008, g: 60 },
+    // the twin lenses: dichoptic apparent motion in one binocular chamber
+    { id: 'ms-lensL', kind: 'lens', material: 'glass', channel: 1, pos: [3.4, 1.0, 0], radius: 0.3, thick: 0.08, g: 60, from: 3 },
+    { id: 'ms-lensR', kind: 'lens', material: 'glass', channel: 1, pos: [4.1, 1.0, 0], radius: 0.3, thick: 0.08, g: 60, from: 3 },
+    { id: 'ms-glow', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffd27a', radius: 0.07, points: [[mix(3.4, 4.1, (l * 0.7) % 1), 0.3, 0.1]], g: 20, from: 3 },
+    ...slate('ms-slate', [1.6, 2.35, -0.8], [
+      { text: 'k_s = min(n_s, v p)', from: 0 },
+      { text: 'a_s = k_s / n_s   (equal total weight)', from: 1 },
+      { text: 'out_s = [a_s − a_(s+1)]+,  prefers v = n_s / p', from: 2 },
+    ], { h: 0.15 }),
+  ];
+}, (l, end) => {
+  const { v, h } = levels(l);
+  return [
+    ...GXS.map((x, i) => lab(`n${i}`, `n = ${V.WIDTHS[i]}: ${f2(l < 13 ? h[i] * 8 : l < 21.4 ? h[i] : h[i] / 1.6)}`, [x, GB - 0.3, 0.6], { tone: 'light', size: 'xs', alpha: end(1.0 + 0.2 * i) })),
+    lab('v', `squall speed v = ${v} · ${l < 13 ? 'unweighted' : l < 21.4 ? 'capped (1/n)' : 'capped and competing'}`, [-0.5, 3.1, 0], { tone: 'gold', size: 'sm', alpha: end(8.8) }),
+    lab('brk', 'gauges keep what they catch; cells leak and compete', [-0.5, -1.55, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
+    lab('mt', 'Gengerelli 1948: one eye, then the other: motion between them', [3.75, 1.6, 0.3], { tone: 'dim', size: 'xs', alpha: end(30.4) }),
+  ];
+});
+
+// =============================================== line motion =============================================================
+const CX = -3.2; const XS = 1.6; // 1 cm = 1.6 world units from the candle
+const BEADS = Array.from({ length: 16 }, (_, i) => i * 0.25);
+const lineSet = set('lm', (l) => {
+  const tt = 3.2 * clamp01((l - 13.0) / 8); const spread = clamp01((l - 21.6) / 3.5);
+  return [
+    floor('lm-floor', { size: [12, 0.06, 5] }),
+    { id: 'lm-candle', kind: 'bar', material: 'wax', channel: 2, tint: '#efe2c4', a: [CX - 0.5, FY, 0], b: [CX - 0.5, FY + 1.2, 0], thick: 0.1, g: 60 },
+    { id: 'lm-fl', kind: 'cloud', material: 'fire', body: false, g: 200, k: 1.2, points: (j) => [CX - 0.5 + (hash(j, 3) - 0.5) * 0.1, FY + 1.25 + hash(j, 5) * 0.3, (hash(j, 7) - 0.5) * 0.1] },
+    { id: 'lm-thread', kind: 'tubes', material: 'thread', channel: 1, paths: [[[CX, 0.2, 0], [CX + 4.0 * XS, 0.2, 0]]], thick: 0.012, g: 60 },
+    ...BEADS.map((x, i) => {
+      const t = M.lineMotion().time(x); const melted = Number.isFinite(t) ? tt >= t : spread * 4 >= x;
+      return { id: `lm-b${i}`, kind: 'disc', material: 'wax', channel: 2, tint: melted ? '#f2c54a' : '#d8cbb0', pos: [CX + x * XS, 0.2, 0.02], radius: melted ? 0.1 : 0.07, thick: 0.06, g: 30 };
+    }),
+    { id: 'lm-stall', kind: 'bar', material: 'rust', channel: 3, a: [CX + V.LINE.reach * XS, -0.2, 0.05], b: [CX + V.LINE.reach * XS, 0.6, 0.05], thick: 0.015, g: 20, from: 1 },
+    { id: 'lm-ruler', kind: 'bar', material: 'chalk', channel: 1, a: [CX, -0.45, 0], b: [CX + 4 * XS, -0.45, 0], thick: 0.02, g: 40 },
+    ...[0, 1, 2, 3, 4].map((c) => ({ id: `lm-t${c}`, kind: 'bar', material: 'chalk', channel: 1, a: [CX + c * XS, -0.55, 0], b: [CX + c * XS, -0.35, 0], thick: 0.012, g: 8 })),
+    curve('lm-a', (x) => 0.6 + 0.5 * Math.exp(-(x * x) / 2), { x0: 0, x1: 4, n: 40, map: (x, y) => [CX + x * XS, FY + 0.2 + y * 1.0, -0.3], material: 'brass', thick: 0.02, from: 1 }),
+    { id: 'lm-th', kind: 'bar', material: 'chalk', channel: 2, a: [CX, FY + 0.2 + 0.8, -0.3], b: [CX + 4 * XS, FY + 0.2 + 0.8, -0.3], thick: 0.01, g: 30, from: 1 },
+    // induced motion: a dot on a sliding frame; the gain multiplies the dot and leaves the paper blank
+    { id: 'lm-frame', kind: 'slab', material: 'stone', channel: 1, tint: '#cfc8b8', pos: [2.9 + 0.3 * Math.sin(l), 1.65, -0.4], size: [1.4, 0.9, 0.04], g: 60, from: 3 },
+    { id: 'lm-dot', kind: 'cloud', material: 'salt', body: false, g: 160, k: 1.2, from: 3, points: (j) => [2.9 + (hash(j, 3) - 0.5) * 0.1, 1.65 + (hash(j, 5) - 0.5) * 0.1, -0.3] },
+    ...slate('lm-slate', [0.6, 1.85, -0.8], [
+      { text: 'dv/dt = −v + 0.6 + 0.5 e^(−x²/2);  θ = 0.8', from: 1 },
+      { text: `reach √(2 ln 2.5) = ${f3(V.LINE.reach)} cm`, from: 1 },
+      { text: `t = ${V.LINE_T.slice(0, 3).map(f3).join(', ')}, never  (x = 0, 0.5, 1, 1.5)`, from: 1 },
+      { text: `gain × activity: 1.5 × 0 = ${f1(V.INDUCED[0])};  1.5 × 0.4 = ${f1(V.INDUCED[1])}`, from: 3 },
+    ], { h: 0.14 }),
+  ];
+}, (l, end) => [
+  lab('cue', 'cue dot', [CX - 0.5, FY + 1.8, 0.3], { tone: 'light', size: 'xs', alpha: end(1.0) }),
+  lab('st', `the spotlight stalls at ${f3(V.LINE.reach)} cm`, [CX + V.LINE.reach * XS, 0.8, 0.3], { tone: 'ember', size: 'xs', alpha: end(13.4) }),
+  lab('ru', '0 · 1 · 2 · 3 · 4 cm', [CX + 2 * XS, -0.8, 0.4], { tone: 'dim', size: 'xs', alpha: end(1.4) }),
+  lab('gr', 'grouping spreads along the bar', [CX + 3 * XS, 0.55, 0.3], { tone: 'gold', size: 'xs', alpha: end(21.8) }),
+  lab('brk', 'a candle would warm bare thread too; attention only multiplies', [0.6, -1.55, 1.0], { tone: 'dim', size: 'xs', alpha: end(30.2) }),
+]);
+
+// =============================================== slow time (three steps share one set) ==================================
+const LENS = [8, 14, 20]; const RYS = [1.1, 0.2, -0.7]; const UX = 0.3; // world units per line unit
+const tSlow = (l) => 0.167 * clamp01((l - 9.0) / 9.0);
+function ribbons(id, t, { capturedTint = '#f2c54a' } = {}) {
+  return LENS.flatMap((L, k) => {
+    const f = M.captureFront({ L, ...V.FRONT, t }); const x0 = -L * UX / 2 - 0.6;
+    const isCap = (i) => i < f.perEnd - 1e-9 || i >= L - f.perEnd + 1e-9;
+    return [
+      { id: `${id}-band${k}`, kind: 'band', material: 'chalk', channel: 1, tint: '#e9e1cf', path: [[x0 - 0.1, RYS[k], 0], [x0 + L * UX + 0.1, RYS[k], 0]], width: 0.38, g: 120 },
+      ...arrows(`${id}-c${k}`, Array.from({ length: L }, (_, i) => i).filter(isCap).map((i) => ({ p: [x0 + (i + 0.15) * UX, RYS[k], 0.05], deg: 0, len: 0.2 })), { mat: 'brass', tint: capturedTint, g: 40 }),
+      ...arrows(`${id}-u${k}`, Array.from({ length: L }, (_, i) => i).filter((i) => !isCap(i)).map((i) => ({ p: [x0 + (i + 0.3) * UX, RYS[k] + 0.08, 0.05], deg: -45, len: 0.18 })), { mat: 'chalk', tint: '#9a9080', g: 40 }),
+    ];
+  });
+}
+const slowSet = (step) => set(`st${step}`, (l) => {
+  const t = tSlow(l); const shut = t >= 0.167 - 1e-9;
+  return [
+    floor(`st${step}-floor`, { size: [12, 0.06, 5] }),
+    ...ribbons(`st${step}`, t),
+    // the hourglass: two glass lenses and the sand between them
+    { id: `st${step}-hgT`, kind: 'lens', material: 'glass', channel: 1, pos: [3.4, 0.9, 0], radius: 0.38, thick: 0.4, rot: [Math.PI / 2, 0, 0], g: 60 },
+    { id: `st${step}-hgB`, kind: 'lens', material: 'glass', channel: 1, pos: [3.4, -0.1, 0], radius: 0.38, thick: 0.4, rot: [Math.PI / 2, 0, 0], g: 60 },
+    { id: `st${step}-sand`, kind: 'cloud', material: 'sand', body: false, g: 400, k: 1, points: (j) => { const u = hash(j, 3); return u < 0.5 ? [3.4 + (hash(j, 5) - 0.5) * 0.4, 0.8 + hash(j, 7) * 0.2, (hash(j, 9) - 0.5) * 0.3] : u < 0.6 ? [3.4, 0.4 + hash(j, 11) * 0.3, 0] : [3.4 + (hash(j, 5) - 0.5) * 0.5, -0.25 + hash(j, 7) * 0.15, (hash(j, 9) - 0.5) * 0.3]; } },
+    { id: `st${step}-shut`, kind: 'slab', material: 'iron', channel: 3, pos: [-1.0, shut ? 2.0 : 3.0, 0.35], size: [7.4, 0.08, 0.06], g: 60, from: 1 },
+    ...(step === 2 ? [curve('st2-pen', (x) => 0.4 * Math.exp(-x / 0.06) * Math.sin(x * 40) - 0.3 * Math.exp(-x / 0.08), { x0: 0, x1: 0.3, n: 40, map: (x, y) => [-3.6 + x * 12, -1.5 + y, 0.2], material: 'iron', thick: 0.015, from: 1 })] : []),
+    ...slate(`st${step}-slate`, [-1.0, 2.55, -0.8], step === 1 ? [
+      { text: `per end: min(L/2, r t/τ);  at 167 ms: ${f2(F20.perEnd)}`, from: 1 },
+      { text: `uncaptured at 167 ms: ${FR.map((f) => f1(f.uncaptured)).join(', ')}  (L = ${LENS.join(', ')})`, from: 2 },
+    ] : step === 2 ? [
+      { text: 'MT: perpendicular first, true direction after ~170 ms', from: 1 },
+      { text: 'pursuit errs early the same way (Pack and Born 2001)', from: 2 },
+    ] : [
+      { text: 'T = τ L / (2 r)', from: 1 },
+      { text: `L = ${LENS.join(', ')}:  T = ${FR.map((f) => ms(f.done, 0)).join(', ')} ms`, from: 2 },
+    ], { h: 0.15 }),
+  ];
+}, (l, end) => {
+  const t = tSlow(l);
+  return [
+    lab('t', `t = ${ms(t, 0)} ms`, [3.4, 1.55, 0.3], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
+    ...LENS.map((L, k) => lab(`L${k}`, `L = ${L}`, [-L * UX / 2 - 1.1, RYS[k], 0.3], { tone: 'light', size: 'xs', alpha: end(1.0 + 0.2 * k) })),
+    lab('brk', step === 1 ? 'pinches are counted; the loop runs continuously' : step === 2 ? 'a pen trace: early pursuit (our sketch of the stated finding)' : 'larger fields, larger r; slower cycles, larger τ', [-1.0, -1.45, 1.0], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
+  ];
+});
+
+const SETS = Object.freeze({ 'multiple-scales': scalesSet, 'line-motion': lineSet, 'slow-time-1': slowSet(1), 'slow-time-2': slowSet(2), 'slow-time-3': slowSet(3) });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });

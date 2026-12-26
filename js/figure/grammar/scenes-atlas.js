@@ -11,6 +11,7 @@ const P = (en, ru) => ({ en, ru });
 const r2 = (v) => Math.round(v * 100) / 100;
 import { ATLAS_VIEWS } from './atlas-layout.js';
 import { sequence } from '../_core/instruments.js';
+import { phraseWidth } from '../_core/connect.js';
 
 export const LENSES = Object.freeze({
   how: Object.freeze(['causes', 'counterfactual', 'mechanism-step', 'before', 'prerequisite', 'located-in', 'part-of', 'generalises']),
@@ -27,6 +28,34 @@ const FAMILY_OF_KIND = Object.freeze({
   recap: 'concept', rebuild: 'concept', transfer: 'concept', name: 'concept',
 });
 const SIZE = Object.freeze({ w: 840, h: 600 });
+/**
+ * Where a link's pill stands, as a fraction of its route: the middle of its longest level run. A pill is level, so on
+ * an upright run it straddled the next link's upright beside it; the run into or out of a column is long and its own.
+ * On the last run the pill (`w` wide) keeps 13 clear of the arrowhead, as the layout's gaps do.
+ */
+export function pillAt(points, w = 0) {
+  const runs = points.slice(1).map((q, i) => ({ a: points[i], b: q, len: Math.hypot(q[0] - points[i][0], q[1] - points[i][1]) }));
+  const total = runs.reduce((t, r) => t + r.len, 0);
+  const level = runs.filter((r) => Math.abs(r.b[1] - r.a[1]) < 0.5);
+  if (!total || !level.length) return 0.5;
+  const best = level.reduce((m, r) => (r.len > m.len ? r : m));
+  const before = runs.slice(0, runs.indexOf(best)).reduce((t, r) => t + r.len, 0);
+  const into = best === runs.at(-1) ? Math.max(best.len / 4, Math.min(best.len / 2, best.len - 13 - w / 2)) : best.len / 2;
+  return r2((before + into) / total);
+}
+
+/** A course moment's outline family (the layout tool sizes its box by it): from the kind of lesson node it opens. */
+export function familyOf(n, data) {
+  if (n.kind === 'misconception') return 'claim';
+  const opened = n.opens ? data.nodes.find((m) => m.zoom === 'lesson' && m.id === `${n.lesson}/${n.opens.node}`) : null;
+  return FAMILY_OF_KIND[opened?.kind] ?? 'claim';
+}
+/**
+ * A link's phrase wraps on its words at this many characters, inside its pill; the layout
+ * (tools/grammar-atlas-layout.mjs) opens the gap between columns to the widest pill so wrapped, so no pill covers its
+ * own arrowhead.
+ */
+export const PHRASE_WRAP = 14;
 const Q = (t, lang) => (lang === 'ru' ? `«${t}»` : `“${t}”`);
 
 /** The moment a view opens on before the reader picks one: the one with the most relations under the lens. */
@@ -58,14 +87,12 @@ export const atlas = {
     const view = ATLAS_VIEWS[`${s.chapter}|${s.lens}|${focus}`];
     const byId = new Map(data.nodes.map((n) => [n.id, n]));
     const lessonNodes = data.nodes.filter((n) => n.zoom === 'lesson');
-    const lessonKind = new Map(lessonNodes.map((n) => [n.id, n.kind]));
     const chapterNodes = data.nodes.filter((n) => n.zoom === 'course' && n.lesson === s.chapter);
     const mis = chapterNodes.filter((n) => n.kind === 'misconception').map((n) => n.id);
     const momentsOf = lessonNodes.filter((n) => n.id.startsWith(`${s.chapter}/`)).length;
     const nodes = Object.entries(view.nodes).map(([id, [x, y, w, h]]) => {
       const n = byId.get(id);
-      const kind = n.opens ? lessonKind.get(`${n.lesson}/${n.opens.node}`) : null;
-      const family = n.kind === 'misconception' ? 'claim' : FAMILY_OF_KIND[kind] ?? 'claim';
+      const family = familyOf(n, data);
       let picture;
       if (n.still) picture = { source: 'still', instrument: `still:${n.still}`, raster: true, src: `../assets/atlas/${n.still}`, w: 64, h: 48, objects: [], provenance: 'the lesson’s own figure at this moment', says: P('a still of the lesson’s figure', 'кадр из рисунка урока') };
       else if (n.kind === 'misconception') picture = sequence({ at: mis.indexOf(id), of: mis.length, name: 'misconceptions' });
@@ -77,7 +104,7 @@ export const atlas = {
     const lensEdges = data.edges.filter((e) => e.zoom === 'course' && types.has(e.type) && chapterNodes.some((n) => n.id === e.from) && chapterNodes.some((n) => n.id === e.to));
     const edges = lensEdges.filter((e) => view.edges[e.id]).map((e) => {
       const st = styleOf(e.type);
-      return { id: e.id, type: e.type, from: e.from, to: e.to, provenance: PROV[e.provenance] ?? 'synthesis', phrase: L(e.phrase, lang) || undefined, label: st.family === 'association' ? L(e.phrase, lang) : undefined, points: view.edges[e.id] };
+      return { id: e.id, type: e.type, from: e.from, to: e.to, provenance: PROV[e.provenance] ?? 'synthesis', phrase: L(e.phrase, lang) || undefined, phraseWrap: PHRASE_WRAP, midAt: pillAt(view.edges[e.id], phraseWidth(L(e.phrase, lang), 13, PHRASE_WRAP)), label: st.family === 'association' ? L(e.phrase, lang) : undefined, points: view.edges[e.id] };
     });
     // Motion only where it is earned: a stated causal relation, an order, a transformation, leaving the moment.
     const runs = s.ran ? edges.filter((e) => motionOf(e.type, { provenance: e.provenance, perturbed: true }) !== 'none').map((e, i) => ({ edge: e.id, at: r2((e.from === focus ? 0.6 : 0) + i * 0.15) })) : [];

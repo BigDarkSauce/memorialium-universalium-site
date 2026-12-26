@@ -1,0 +1,209 @@
+/**
+ * Film c10, deep dive 1: "Why V4; neglect; seeing and imagining" (plan: coverage/s3.json c10d1, clusters ch06.D, F and J). It
+ * branches from the scene "shroud".
+ *   v4-seeing           a stage: the hidden part of a statue sketched backstage (V2), only unhidden parts lit (V4) (ch06.D)
+ *   visual-neglect      the glowing cloth torn on its left; extinction computed; a line that lets the cloth flow (ch06.F)
+ *   retinotopic-qualia  a window sliding with the eyes over a painted landscape; a lever that opens imagery (ch06.J)
+ * Every number is computed (js/core/cmrb/attention.js, c10-seeing.js) and rounded half up; the toys are ours.
+ */
+import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
+import { every } from '../../../episodes/ep01-parts.js';
+import { extinction, shroud, SHROUD_SIGNALS, gainField, headCentred, volition } from '../../../../core/cmrb/attention.js';
+import { occlusion } from '../../../../core/cmrb/c10-seeing.js';
+import { set, lab, win, slate, txt, cloud, table, waxShape, cloth, cam, clamp01, FY } from './c10-kit.js';
+import * as V from './c10-values.js';
+
+const { f3, f1, deg } = V;
+const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
+const S3 = { at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 };
+const Q = V.QUALIA;
+
+export const PLAY = Object.freeze({
+  id: 'c10d1',
+  title: 'Why V4; neglect; seeing and imagining',
+  scenes: [
+    {
+      id: 'v4-seeing', dur: 28, title: 'A stage with a lit floor and a backstage board',
+      beats: [
+        { at: 0.4, say: 'A bar hidden behind a pillar is still recognised whole.' },
+        { at: 4.8, say: 'Backstage, V2 completes the hidden part, for naming only.' },
+        { at: 9.2, say: 'On the lit stage, V4 shows only unhidden surfaces of opaque things.' },
+        { at: 13.6, say: `Were both seen, ${V.OCC.doubled.length} places would hold two surfaces: the pillar turns glass.` },
+        { at: 18.0, say: 'V4 is the first stage complete enough: boundaries closed, surfaces filled.' },
+        { at: 22.4, say: 'So only trustworthy surfaces become visible, and guide eyes and hands.' },
+        { at: 25.4, say: 'Visibility is a flag for action: this surface is safe to use.' },
+      ],
+      camera: [cam(0, [0.0, 1.4, 9.0], [0, 0.3, 0], 9.5), cam(14, [1.4, 1.2, 8.6], [0.8, 0.3, -0.4], 9.5), cam(28, [0.0, 1.6, 9.2], [0, 0.3, 0], 9.5)],
+      shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 9.4, dur: 1.2, stagger: 0.3 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
+      model: { text: 'our line of 10 places: occluder over 3 to 5, bar over 1 to 8', up: 0.86 },
+    },
+    {
+      id: 'visual-neglect', dur: 30, title: 'The glowing cloth with a torn half',
+      beats: [
+        { at: 0.4, say: 'After a parietal lesion, half of space can vanish from awareness.' },
+        { at: 4.8, say: 'Under the torn half of the cloth, surfaces stay lit but undraped.' },
+        { at: 9.2, say: 'Look to the right: the left objects slide under the intact half.' },
+        { at: 13.6, say: `Alone, a halved left input still gets ${f3(V.EXT.alone)}.` },
+        { at: 18.0, say: `Against an intact rival: ${f3(V.EXT.withRival.left)} to ${f3(V.EXT.withRival.right)}; chosen, ${f3(V.NEG_RIVAL.final[0])}.` },
+        { at: 22.4, say: 'Join the two by a line, and attention flows along it.' },
+        { at: 26.4, say: 'Neglected objects are still known: their feature-category resonances survive.' },
+      ],
+      camera: [cam(1.6, [0.0, 2.4, 8.4], [0, -0.4, 0], 9), cam(15, [0.4, 2.6, 8.0], [0.2, -0.4, 0], 9), cam(30, [0.0, 2.4, 8.6], [0, -0.3, 0], 9)],
+      shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
+      model: { text: 'our toy: x = I/(1 + ΣI), the lesion halving the left input; choice net f = 4x²', up: 0.86 },
+    },
+    {
+      id: 'retinotopic-qualia', dur: 28, title: 'A window over a painted landscape',
+      beats: [
+        { at: 0.4, say: 'What we see shifts opposite to every eye movement: it is retinotopic.' },
+        { at: 4.8, say: `A point at head +4°: seen at ${deg(Q[0].retinal)}, ${deg(Q[1].retinal)}, ${deg(Q[2].retinal)}.` },
+        { at: 9.2, say: 'Seeing and imagery both light V1; disrupting V1 disrupts both.' },
+        { at: 13.6, say: `An expectation alone only primes: balanced inhibition leaves net ${f1(V.PRIME.net)}.` },
+        { at: 18.0, say: `A basal ganglia lever halves the inhibition: net ${f1(V.IMAGERY.net)}, over threshold ${f1(V.THETA)}.` },
+        { at: 22.4, say: 'The window fills from memory: imagery, opened by volition.' },
+        { at: 25.4, say: 'Seen imagery should need V1 and parietal cortex; known imagery perhaps not.' },
+      ],
+      camera: [cam(1.6, [0.0, 0.8, 9.0], [0, 0.4, 0], 9.5), cam(14, [0.0, 0.9, 8.6], [0, 0.4, 0], 9.5), cam(28, [0.3, 1.0, 9.2], [0.2, 0.4, 0], 9.5)],
+      shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
+      model: { text: 'our toy: net = E − s·inh, E = inh = 1, threshold 0.2', up: 0.86 },
+    },
+  ],
+});
+
+export const INDEX = indexOf(PLAY);
+export const CREDIT = Object.freeze({
+  text: 'After Stephen Grossberg, Conscious Mind, Resonant Brain (2021), Chapter 6; on Wikipedia, hemispatial neglect and mental image (CC BY-SA 4.0)',
+  href: 'https://en.wikipedia.org/wiki/Hemispatial_neglect',
+  note: 'Our own words and drawings; no text or figure of the book is reproduced. The stage line, the extinction toy, the window\'s angles and the volition toy are ours, computed by js/core/cmrb/attention.js and c10-seeing.js.',
+});
+
+export const ANCHORS = Object.freeze({
+  domain: 'Stage and window',
+  anchors: Object.freeze([
+    Object.freeze({ noun: 'pillar', shares: 'hides part of what stands behind it' }),
+    Object.freeze({ noun: 'window', shares: 'frames whatever lies behind it as it moves' }),
+    Object.freeze({ noun: 'lever', shares: 'opens a gate that is shut by default' }),
+  ]),
+});
+
+export const CAST = Object.freeze([
+  part('seen against recognized surfaces', 'pillar', 'stone', 'v4-seeing', 'V4 holds one opaque surface per place while V2 completes the occluded bar for recognition', 'a stone pillar on a lit stage, the statue behind it sketched whole only on a backstage board',
+    'c10d1.v4-seeing', 'No audience watches; seeing is a resonance between V4 and PPC, and the stage is only a map of where completions live.'),
+  part('neglect as a torn shroud', 'shroud', 'thread', 'visual-neglect', 'a lesioned input that wins alone but loses to an intact rival in the normalized, then chosen, competition', 'a cloth torn on its left half over lit wax shapes',
+    'c10d1.visual-neglect', 'The clinical literature remains debated, and the cloth\'s left-right tear simplifies a network of regions.'),
+  part('retinotopic qualia', 'window', 'glass', 'retinotopic-qualia', 'seen position = head-centred position minus eye position, shifting opposite to each saccade', 'a glass window sliding with the eyes over a fixed painted landscape',
+    'c10d1.retinotopic-qualia', 'Qualia are not seen through a window; retinotopic surface activity in V4 resonating with PPC is the seeing.'),
+  part('volitional imagery', 'lever', 'iron', 'retinotopic-qualia', 'a basal ganglia signal that scales the on-centre\'s inhibition down so an expectation fires', 'an iron lever that opens the shuttered projector behind the window',
+    'c10d1.imagery', 'A projector drives its picture by itself; the brain\'s top-down signal only primes until volition opens the gate, and caveats remain.'),
+]);
+
+export const PROOFS = Object.freeze({
+  'c10d1.v4-seeing': P('For bars and occluders placed anywhere on a line of 12 places: V4 never holds more than one surface at a place, V2 represents the bar over its whole span (hidden part included), and two surfaces would stand exactly where occluder and bar overlap, no more and no fewer.',
+    () => every(grid([[2, 5], [3, 7], [4, 6], [5, 9], [0, 3]], [[1, 11], [3, 9], [5, 8], [0, 6]]), ([occ, bar]) => {
+      const r = occlusion({ n: 12, occluder: occ, bar });
+      if (r.v4.some((x) => x > 1)) return 'two seen at one place';
+      const span = r.v2.map((x, i) => (x ? i : -1)).filter((i) => i >= 0);
+      if (span.length !== bar[1] - bar[0] || span[0] !== bar[0]) return 'bar not completed';
+      const want = []; for (let i = Math.max(occ[0], bar[0]); i < Math.min(occ[1], bar[1]); i += 1) want.push(i);
+      return JSON.stringify(want) === JSON.stringify(r.doubled) ? true : `doubled ${r.doubled}`;
+    })),
+  'c10d1.visual-neglect': P('A weakened left input (0.2 to 0.9 of normal) facing an intact right input (1 to 1.5): its normalized share alone exceeds its share against the rival, it loses that comparison, and in the choice network (f = 4x², 20 units on, 40 off) the intact side alone keeps the shroud.',
+    () => every(grid([0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], [1, 1.2, 1.5]), ([l, r]) => {
+      const e = extinction({ lesion: l }); const two = [l, r]; const sum = l + r;
+      const left = l / (1 + sum); const right = r / (1 + sum);
+      if (!(e.alone > left) || !(left < right)) return 'normalized shares';
+      const c = shroud({ f: SHROUD_SIGNALS.square, inputs: two, dt: 0.02 });
+      return c.winner === 1 ? true : `choice ${c.final}`;
+    })),
+  'c10d1.retinotopic-qualia': P('For head-centred points from −8° to +10° and eye positions from −8° to +8°: the seen (retinal) place is head minus eye, a saccade of Δ moves it by exactly −Δ, and the gain-field population decodes the head-centred place back within 0.1°.',
+    () => every(grid([-8, -2, 4, 10], [-8, -4, 0, 4, 8]), ([h, e]) => {
+      const r = h - e; if (headCentred(r, e) !== h) return 'sum';
+      const r2 = h - (e + 4); if (r2 - r !== -4) return 'shift';
+      return Math.abs(gainField(r, e).head - h) < 0.1 ? true : `decoded ${gainField(r, e).head}`;
+    })),
+  'c10d1.imagery': P('An expectation with excitation E and equal inhibition: at scale 1 the net input is exactly 0 (a prime), and it fires exactly when volition scales the inhibition below 1 − θ/E.',
+    () => every(grid([0.5, 1, 2], [0, 0.25, 0.5, 0.75, 1, 1.25], [0.1, 0.3]), ([E, s, th]) => {
+      const v = volition({ E, inh: E, scale: s, theta: th });
+      if (s === 1 && v.net !== 0) return 'prime not zero';
+      return v.fires === (s < 1 - th / E) ? true : `E ${E} s ${s}`;
+    })),
+});
+
+// ---- sets ------------------------------------------------------------------------------------------------------------------
+const PX = -1.0; const PIECE = 0.32; const BAR_X = -1.0; const BD = [2.6, 0.6, -0.9];
+const yOf = (i) => -1.25 + 0.32 * i;
+const v4seeing = set('vs', (l) => {
+  const glassy = win(l, 14.0, 15.0, 17.2, 18.0);
+  const out = [
+    table('vs-stage', [0, 0], 8.0, 2.4, { tint: '#3a2e24' }),
+    { id: 'vs-pillar', kind: 'slab', material: 'stone', channel: 1, tint: '#7d756c', pos: [PX, (yOf(3) + yOf(5)) / 2, 0.45], size: [1.4, PIECE * 3, 0.4], g: 160, k: 0.5, alpha: 1 - glassy },
+    { id: 'vs-glass', kind: 'slab', material: 'glass', channel: 2, tint: '#cfe6ee', pos: [PX, (yOf(3) + yOf(5)) / 2, 0.45], size: [1.4, PIECE * 3, 0.4], g: 60, from: 3, alpha: glassy },
+    { id: 'vs-backb', kind: 'slab', material: 'stone', channel: 1, tint: '#1f1c22', pos: BD, size: [1.6, 3.2, 0.12], g: 120, from: 1 },
+    { id: 'vs-sketch', kind: 'tubes', material: 'chalk', channel: 3, paths: [[[BD[0] - 0.15, yOf(1), BD[2] + 0.12], [BD[0] - 0.15, yOf(8) + 0.3, BD[2] + 0.12], [BD[0] + 0.15, yOf(8) + 0.3, BD[2] + 0.12], [BD[0] + 0.15, yOf(1), BD[2] + 0.12], [BD[0] - 0.15, yOf(1), BD[2] + 0.12]]], thick: 0.02, g: 120, from: 1 },
+    { ...cloud('light', [BAR_X, 0.0, 0.6], [2.4, 3.0, 1.2], { g: 300, k: 0.7, from: 2 }), id: 'vs-lit' },
+    { id: 'vs-arm', kind: 'bar', material: 'iron', channel: 2, a: [-3.4, FY + 0.6, 0.8], b: [BAR_X - 0.2, yOf(7), 0.2], thick: 0.04, g: 30, from: 5 },
+    ...slate([-3.6, 1.15, -0.9], [`V2 ${V.OCC.v2.join('')}`, `V4 ${V.OCC.v4.join('')}`], { h: 0.18, from: 2, ink: 'gold' }).map((p, i) => ({ ...p, id: `vs-sl${i}` })),
+    { ...txt('V2', [BD[0], yOf(9) + 0.2, BD[2] + 0.2], { h: 0.24, ink: 'gold', from: 1 }), id: 'vs-t2' },
+  ];
+  V.OCC.v2.forEach((b, i) => { if (b && !(i >= 3 && i < 6)) out.push({ id: `vs-bar${i}`, kind: 'slab', material: 'wax', channel: 2, tint: '#efe2c4', pos: [BAR_X, yOf(i), 0.0], size: [0.3, PIECE * 0.95, 0.3], g: 26 }); });
+  return out;
+}, (l, end) => [
+  lab('hid', 'recognised whole: the hidden part completed backstage', [BD[0], 1.75, BD[2]], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
+  lab('gl', `${V.OCC.doubled.length} places with two surfaces: glass`, [PX, 0.6, 0.7], { tone: 'ember', size: 'sm', alpha: win(l, 14.2, 14.8, 17.4, 17.8) }),
+  lab('act', 'only lit, unhidden surfaces guide the hand', [-2.2, FY - 0.25, 1.0], { tone: 'gold', size: 'xs', alpha: win(l, 23.0, 23.6, 27.2, 27.8) }),
+  lab('brk', 'the analogy breaks: no audience watches; seeing is a V4-PPC resonance, the stage only maps where completions live', [0, FY - 0.6, 1.2], { tone: 'dim', size: 'xs', alpha: end(18.6) }),
+]);
+
+const L = { c: [-1.4, 0.2], w: 1.0, d: 0.8, top: FY + 0.45 }; const R = { c: [1.4, 0.2], w: 1.0, d: 0.8, top: FY + 0.45 };
+const neglect = set('ng', (l) => {
+  const slide = win(l, 9.6, 11.0, 12.6, 13.4) * 2.8; const joined = win(l, 22.8, 24.0);
+  const at = (s) => ({ ...s, c: [s.c[0] + slide, s.c[1]] });
+  const both = { c: [slide, 0.2], w: 3.8, d: 0.8, top: FY + 0.45 };
+  const leftDrape = l > 9.6 && l < 13.4 ? clamp01((slide - 1.2) / 1.2) : joined;
+  return [
+    table('ng-table', [0, 0], 8.0, 2.6, { tint: '#262226' }),
+    ...waxShape('ng-l', at(L).c, [L.w, 0.45, L.d], { tint: '#e6dcc4', lit: 0.45 + 0.5 * leftDrape }), ...waxShape('ng-r', at(R).c, [R.w, 0.45, R.d], { lit: 0.9 }),
+    ...cloth('ng-cr', [at(R)], [1 - joined], { Y: 0.5 }),
+    ...cloth('ng-cl', [at(L)], [leftDrape * (1 - joined)], { Y: 0.5, alpha: l > 9.6 && l < 13.4 ? 1 : 0.35 }),
+    ...cloth('ng-cb', [both], [joined], { Y: 0.5, from: 4, alpha: joined }),
+    { id: 'ng-line', kind: 'tubes', material: 'thread', channel: 1, tint: '#f6e7b8', paths: [[[slide - 0.9, FY + 0.12, 0.2], [slide + 0.9, FY + 0.12, 0.2]]], thick: 0.03, g: 60, from: 4 },
+    { id: 'ng-tear', kind: 'slab', material: 'stone', channel: 1, tint: '#141216', pos: [-0.05, FY + 0.06, 1.25], size: [0.06, 0.02, 0.3], g: 10 },
+    ...slate([0, 1.35, -1.4], [`alone: ${f3(V.EXT.alone)}`, `against the rival: ${f3(V.EXT.withRival.left)} | ${f3(V.EXT.withRival.right)}`, `choice network: ${f3(V.NEG_RIVAL.final[0])} | ${f3(V.NEG_RIVAL.final[1])}`], { h: 0.16, from: 2, froms: [2, 3, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `ng-sl${i}` })),
+  ];
+}, (l, end) => [
+  lab('torn', 'torn: lit surfaces, nothing drapes them', [-1.4, FY + 1.1, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 5.4, 6.0, 9.0, 9.4) }),
+  lab('gaze', 'gaze right: a head-centred shroud, retinotopic qualia', [1.4, FY + 1.3, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 10.4, 11.0, 13.0, 13.4) }),
+  lab('dm', 'Driver and Mattingley (1998): seen when fixating right; lost when paired', [0, FY - 0.35, 1.5], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 21.8, 22.2) }),
+  lab('grp', 'grouped, even behind an occluder: extinction ends', [0, FY + 1.2, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 23.4, 24.0, 26.0, 26.4) }),
+  lab('brk', 'the analogy breaks: neglect involves a debated network of regions; a clean tear is schematic', [0, FY - 0.35, 1.5], { tone: 'dim', size: 'xs', alpha: end(26.6) }),
+]);
+
+const HILLS = [[-3.6, 0.5, '#6f8a5a'], [-2.0, 0.9, '#58714a'], [-0.4, 0.6, '#7b9361'], [1.2, 1.1, '#526b45'], [2.8, 0.7, '#6a8556'], [4.2, 0.9, '#5e7a4e']];
+const eyeAt = (l) => (l < 5.2 ? 0 : l < 6.6 ? Q[0].eye : l < 8.0 ? Q[1].eye : Q[2].eye);
+const qualia = set('rq', (l) => {
+  const ex = 0.3 * eyeAt(l); const dark = win(l, 13.8, 14.8); const open = win(l, 18.4, 19.6);
+  return [
+    { id: 'rq-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#2c3a46', pos: [0, 0.3, -1.0], size: [9.6, 2.8, 0.12], g: 160, k: 0.45 * (1 - 0.7 * dark) },
+    ...HILLS.map(([x, h, tint], i) => ({ id: `rq-h${i}`, kind: 'slab', material: 'wax', channel: 2, tint, pos: [x, -0.6 + h / 2, -0.9], size: [1.5, h, 0.06], g: 40, alpha: 1 - 0.8 * dark })),
+    { id: 'rq-pt', kind: 'spheres', material: 'gold', channel: 3, radius: 0.1, points: [[1.2, 0.8, -0.85]], g: 20, alpha: 1 - 0.8 * dark },
+    { id: 'rq-rail', kind: 'bar', material: 'iron', channel: 1, a: [-4.6, -1.0, 0.5], b: [4.6, -1.0, 0.5], thick: 0.04, g: 40 },
+    { id: 'rq-pane', kind: 'slab', material: 'glass', channel: 2, tint: '#d6edf4', pos: [ex, 0.3, 0.5], size: [1.6, 1.6, 0.05], g: 70 },
+    ...[[-0.8, 0], [0.8, 0]].map(([dx], i) => ({ id: `rq-f${i}`, kind: 'bar', material: 'iron', channel: 1, a: [ex + dx, -0.5, 0.5], b: [ex + dx, 1.1, 0.5], thick: 0.04, g: 20 })),
+    ...[-0.5, 1.1].map((y, i) => ({ id: `rq-g${i}`, kind: 'bar', material: 'iron', channel: 1, a: [ex - 0.8, y, 0.5], b: [ex + 0.8, y, 0.5], thick: 0.04, g: 20 })),
+    { ...cloud('light', [ex, 0.3, -0.7], [1.5, 1.5, 0.2], { g: 260, k: 1.0 }), id: 'rq-lit' },
+    { id: 'rq-proj', kind: 'bowl', material: 'brass', channel: 2, pos: [ex, 0.3, 2.4], rot: [Math.PI / 2, 0, 0], radius: 0.3, depth: 0.35, g: 60, from: 2 },
+    { id: 'rq-lever', kind: 'bar', material: 'iron', channel: 2, a: [ex + 1.4, -1.0, 2.0], b: [ex + 1.4 + 0.6 * Math.sin(-0.6 + 1.2 * open), -1.0 + 0.6 * Math.cos(-0.6 + 1.2 * open), 2.0], thick: 0.045, g: 30, from: 2 },
+    { ...cloud('light', [ex, 0.3, 1.45], [0.4, 0.4, 1.8], { g: Math.round(30 + 260 * open), k: 1.1, from: 3 }), id: 'rq-beam' },
+    ...slate([-3.2, 1.75, -0.8], [`eye ${deg(Q[0].eye)}: seen ${deg(Q[0].retinal)}`, `eye ${deg(Q[1].eye)}: seen ${deg(Q[1].retinal)}`, `eye ${deg(Q[2].eye)}: seen ${deg(Q[2].retinal)}`], { h: 0.15, from: 1, ink: 'gold' }).map((p, i) => ({ ...p, id: `rq-sl${i}` })),
+    ...slate([3.2, 1.75, -0.8], [`prime: ${f1(V.PRIME.net)}`, `lever: ${f1(V.IMAGERY.net)} > ${f1(V.THETA)}`], { h: 0.16, from: 2, froms: [2, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `rq-sv${i}` })),
+  ];
+}, (l, end) => [
+  lab('eye', `eye at ${deg(eyeAt(l))}`, [0.3 * eyeAt(l), 1.35, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.8, 13.2) }),
+  lab('v1', 'Kosslyn and colleagues (1999): V1 in perception and imagery', [0, -1.45, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.6, 10.2, 13.0, 13.4) }),
+  lab('bg', 'basal ganglia gate perceptual, cognitive, emotional and motor loops', [0, -1.45, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 18.8, 19.4, 22.0, 22.4) }),
+  lab('brk', 'the analogy breaks: no window is looked through; retinotopic V4 activity resonating with PPC is the seeing', [0, -1.45, 0.6], { tone: 'dim', size: 'xs', alpha: end(22.8) }),
+]);
+
+export function makeEpisode({ glyph, n } = {}) {
+  return makeDive({ play: PLAY, sets: { 'v4-seeing': v4seeing, 'visual-neglect': neglect, 'retinotopic-qualia': qualia }, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+}

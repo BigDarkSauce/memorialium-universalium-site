@@ -93,8 +93,10 @@ export function createPalace(host, { book, meta, building = null, others = [], n
   const top = el('header', 'cine-palace__top');
   const name = el('div', 'cine-palace__name');
   name.append(el('p', 'cine-palace__kicker', { text: `${meta.title} · a memory palace` }));
-  const tabs = el('div', 'cine-tabs', { role: 'tablist', 'aria-label': 'Boards' });
-  const tabBtns = BOARDS.map((b) => { const t = el('button', 'cine-tab', { type: 'button', role: 'tab', 'aria-selected': String(b.id === board), 'data-board': b.id, text: b.title }); t.addEventListener('click', () => setBoard(b.id)); tabs.append(t); return t; });
+  // More than two boards: the tabs name each board by its short name (the full title is the tab's tooltip and the card's kicker).
+  const MANY = BOARDS.length > 2;
+  const tabs = el('div', 'cine-tabs', { role: 'tablist', 'aria-label': 'Boards', ...(MANY ? { 'data-many': 'true' } : {}) });
+  const tabBtns = BOARDS.map((b) => { const t = el('button', 'cine-tab', { type: 'button', role: 'tab', 'aria-selected': String(b.id === board), 'data-board': b.id, 'data-tone': b.tone ?? 'gold', text: MANY ? b.short : b.title, title: b.title }); t.addEventListener('click', () => setBoard(b.id)); tabs.append(t); return t; });
   name.append(tabs);
   const tools = el('div', 'cine-palace__tools');
   const indexBtn = el('button', 'cine-btn', { type: 'button', text: 'Index', title: 'Every concept (I)' });
