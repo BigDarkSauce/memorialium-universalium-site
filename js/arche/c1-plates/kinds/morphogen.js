@@ -16,6 +16,7 @@ import { flag, absoluteFlag, gmCriticalDy, gmSimulate } from '../../../core/cmrb
 import { cascade } from '../../../core/cmrb/c22-code.js';
 import { makeKind, num, isNum, isNums, pos } from './cmrb-view.js';
 import { masked } from './cmrb-mask.js';
+import { streamLaws, balance } from '../../../core/cmrb/c22-final.js';
 
 const at = (list, i) => (Number.isInteger(i) && i >= 1 && i <= list.length ? i - 1 : null);
 const COL = { B: { en: 'blue', ru: 'синий' }, W: { en: 'white', ru: 'белый' }, R: { en: 'red', ru: 'красный' } };
@@ -23,6 +24,44 @@ const TONE = { B: 'water', W: 'ice', R: 'ember' };
 const MEM = { stm: { en: 'STM: activity', ru: 'КП: активность' }, mtm: { en: 'MTM: transmitter', ru: 'СП: медиатор' }, ltm: { en: 'LTM: trace', ru: 'ДП: след' } };
 const bandsOf = (n, absolute) => (absolute ? absoluteFlag(n) : flag(n)).bands;
 const gm = (p, n) => gmSimulate({ n, Ax: p.Ax, Ay: p.Ay, Dx: p.Dx, Dy: p.Dy, T: 600, dt: 0.01 });
+
+/*
+ * Models added for u22's remaining acts (2026-12-26):
+ * model "laws": { e, eps, rho, inputs: [match, far] }   complementary learning laws (c22-final.js streamLaws, our toy): step 0
+ *   each input's match with the expectation e; 1 what the What stream learns (only in a resonance, match >= rho); 2 what the
+ *   Where stream learns (eps |e − i|).   asks (value): { what: 'what'|'where', i }   (pick) { what: 'learns', i }: the stream
+ *   ('what' | 'where') that learns from input i while the other learns nothing
+ * model "pans": { cases: [[tools, self]] }   the final balance (c22-final.js balance): step 0 the two inputs of each case; 1 each
+ *   pan's share I_k/I.   asks (value): { what: 'share', i, pan: 'tools'|'self' }   (pick) { what: 'level' }: the case (value i)
+ *   whose pans balance
+ */
+const PAN = { tools: { en: 'T', ru: 'О' }, self: { en: 'M', ru: 'З' } };
+const MORE = {
+  laws: {
+    check: (p) => (pos(p.e) && isNum(p.eps, 0.01, 1) && isNum(p.rho, 0.01, 1) && isNums(p.inputs, 0.01, 10, 2, 3) ? [] : ['a laws plate has e > 0, eps and rho in (0, 1] and 2 or 3 inputs']),
+    steps: () => 2,
+    view(p, step) {
+      const r = streamLaws(p); const k = ['match', 'what', 'where'][step];
+      const bars = r.map((c, i) => ({ id: `${k}${i}`, label: `i = ${num(c.input, 1)}`, value: c[k], shown: num(c[k], 2), tone: ['sand', 'gold', 'water'][step] }));
+      const lines = [`expectation e = ${p.e}, rate ε = ${p.eps}, vigilance ρ = ${p.rho}`, ['match = min(i, e)/max(i, e)', 'What: learns ε min(i, e) only if match ≥ ρ (resonance)', 'Where: learns ε |e − i| (the difference)'][step]];
+      return { lines, bars, max: step === 0 ? 1 : Math.max(0.1, ...r.map((c) => Math.max(c.what, c.where))), ceiling: step === 0 ? { value: p.rho, label: { en: 'ρ', ru: 'ρ' } } : undefined, caption: { en: 'Our toy of the two learning laws; every value computed.', ru: 'Наша игрушка двух законов обучения; всё посчитано.' }, cue: ['how well each input matches', 'What learns at a match', 'Where learns from a mismatch'][step] };
+    },
+    answer(p, a) { const i = at(p.inputs, a?.i); return i !== null && (a.what === 'what' || a.what === 'where') ? streamLaws(p)[i][a.what] : null; },
+    test(p, a, v) { const i = at(p.inputs, a?.i); if (a?.what !== 'learns' || i === null || (v !== 'what' && v !== 'where')) return false; const c = streamLaws(p)[i]; const o = v === 'what' ? 'where' : 'what'; return c[v] > 0 && c[o] === 0; },
+  },
+  pans: {
+    check: (p) => (Array.isArray(p.cases) && p.cases.length >= 2 && p.cases.length <= 3 && p.cases.every((c) => isNums(c, 0.1, 100, 2, 2)) ? [] : ['a pans plate has 2 or 3 cases [tools, self] of positive inputs']),
+    steps: () => 1,
+    view(p, step) {
+      const r = balance(p.cases);
+      const bars = p.cases.flatMap((c, i) => ['tools', 'self'].map((k, j) => { const v = step ? r[i].share[j] : c[j]; return { id: `${step ? 's' : 'i'}${i}${k}`, label: { en: `${PAN[k].en}${i + 1}`, ru: `${PAN[k].ru}${i + 1}` }, value: v, shown: num(v, step ? 2 : 0), tone: j ? 'glass' : 'iron', sep: i > 0 && j === 0 }; }));
+      const lines = ['x_k = B I_k/(A + I), A = B = 1', step ? 'share of each pan = I_k/I' : 'inputs: knowledge of the tools, of ourselves'];
+      return { lines, bars, max: step ? 1 : Math.max(...p.cases.flat()), caption: { en: 'T: tools, M: mirror, cases 1 to 3. Our balance, read by the shunting law.', ru: 'О: орудия, З: зеркало, случаи 1–3. Наши весы по закону шунтирования.' }, cue: step ? 'only the proportion counts' : 'two pans' };
+    },
+    answer(p, a) { const i = at(p.cases, a?.i); const j = ['tools', 'self'].indexOf(a?.pan); return a?.what === 'share' && i !== null && j >= 0 ? balance(p.cases)[i].share[j] : null; },
+    test(p, a, v) { const i = at(p.cases, v); if (a?.what !== 'level' || i === null) return false; const l = balance(p.cases).map((c) => c.level); return l[i] && l.filter(Boolean).length === 1; },
+  },
+};
 
 const MODELS = {
   flag: {
@@ -58,14 +97,16 @@ const MODELS = {
     },
     answer(p, a) { const c = cascade(); if (!Object.hasOwn(MEM, a?.which)) return null; return a.what === 'rate' ? c[a.which].rate : a.what === 'time' ? c[a.which].t : null; },
   },
+  ...MORE,
 };
 const model = (p) => MODELS[p?.model] ?? null;
 const keyOf = (p, a) => { if (!a) return null; try { const v = model(p).answer(p, a); return typeof v === 'number' ? v : null; } catch { return null; } };
 
 export const { KIND, check, steps, answer, test, order, facts, draw, view, askBar } = makeKind({
   KIND: 'morphogen',
-  check: (p) => (model(p) ? model(p).check(p) : ['a morphogen plate\'s model is "flag", "turing" or "clocks"']),
+  check: (p) => (model(p) ? model(p).check(p) : ['a morphogen plate\'s model is "flag", "turing", "clocks", "laws" or "pans"']),
   steps: (p) => model(p).steps(p),
   view: (p, { step, hide }) => { const v = model(p).view(p, step, hide); return { ...v, bars: masked(v.bars, keyOf(p, hide)) }; },
   answer: (p, a) => model(p).answer(p, a),
+  test: (p, a, v) => model(p).test?.(p, a, v) ?? false,
 });

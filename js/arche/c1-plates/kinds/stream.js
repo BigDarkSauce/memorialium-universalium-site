@@ -15,6 +15,7 @@
 import * as R from '../../../core/cmrb/c16-toys.js';
 import * as Au from '../../../core/cmrb/audio.js';
 import { paramsOf } from './cmrb-params.js';
+import { masked } from './cmrb-mask.js';
 import { makeKind, num, isNums } from './cmrb-view.js';
 
 const idx = (a, n) => (Number.isInteger(a?.i) && a.i >= 1 && a.i <= n ? a.i - 1 : null);
@@ -64,6 +65,37 @@ const MODELS = {
     },
     answer(p, a) { const i = idx(a, p.paths.length); if (i === null) return null; const x = Au.itd(p.paths[i] / 100); return a.what === 'itd' ? 1000 * x : a.what === 'limit' ? Au.phaseLimit(x) : null; },
     bar: (p, a) => (idx(a, p.paths.length) !== null ? ({ itd: `t${a.i - 1}`, limit: `f${a.i - 1}` }[a.what] ?? null) : null),
+  },
+  // u16 extension (act a1): two voices parted into strips, audio.js streams (ARTSTREAM): { components: [Hz] }
+  //   step 0 the components; 1 the strip each joins; 2 each strip's pitch   asks (value): { what: 'pitch', i } (strip i)
+  strips: {
+    check: (p) => (isNums(p.components, 20, 5000, 3, 8) ? [] : ['a strips plate has 3 to 8 component frequencies (Hz)']),
+    steps: () => 2,
+    calc: (p) => Au.streams(p.components),
+    view(p, step, hide) {
+      const s = this.calc(p); const stripOf = (f) => s.find((x) => x.members.includes(f))?.strip ?? 0;
+      let bars;
+      if (step === 0) bars = p.components.map((f, i) => ({ id: `c${i}`, label: `f${i + 1}`, value: f, shown: num(f, 0), tone: 'glass' }));
+      else if (step === 1) bars = p.components.map((f, i) => ({ id: `s${i}`, label: `f${i + 1}`, value: stripOf(f), shown: num(stripOf(f), 0), tone: stripOf(f) === 1 ? 'gold' : 'sand' }));
+      else bars = s.map((x, i) => ({ id: `p${i}`, label: L(`strip ${x.strip}`, `полоса ${x.strip}`), value: x.pitch, shown: num(x.pitch, 0), tone: 'gold' }));
+      const lines = [['components of two voices, mixed (Hz)'], ['strip 1 takes the sieve’s winner and every component on its harmonics;', 'the rest go on to the next strip'], ['each strip’s pitch: its own sieve winner']][step];
+      return { lines, bars: hide ? masked(bars, this.answer(p, hide)) : bars, max: step === 1 ? 2.5 : Math.max(...p.components), caption: L('Our strips after ARTSTREAM: a component joins a strip within 0.02 octave of its harmonics.', 'Наши полосы: компонент входит в полосу, если до её гармоники меньше 0,02 октавы.'), cue: ['two voices mixed', 'which strip claims each', 'two pitches, two streams'][step] };
+    },
+    answer(p, a) { const s = this.calc(p); const i = idx(a, s.length); return a?.what === 'pitch' && i !== null ? s[i].pitch : null; },
+    bar: (p, a) => (a?.what === 'pitch' && idx(a, 8) !== null ? `p${a.i - 1}` : null),
+  },
+  // u16 extension (act a7): where a sound is heard, c16-toys.js opponentITD: { itds: [ms], gainL }
+  //   step 0 the opponent balance with equal populations; 1 with a weaker left population (gainL)   asks (value): { what: 'weak', i } · { what: 'balance', i }
+  opponent: {
+    check: (p) => (isNums(p.itds, -1, 1, 2, 4) && typeof p.gainL === 'number' && p.gainL > 0 && p.gainL <= 1 ? [] : ['an opponent plate has 2 to 4 ITDs (ms) and a left gain in (0, 1]']),
+    steps: () => 1,
+    view(p, step, hide) {
+      const g = step ? p.gainL : 1;
+      const bars = p.itds.map((t, i) => { const b = R.opponentITD(t, { s: 0.15, gainL: g }).balance; return { id: `${step ? 'w' : 'b'}${i}`, label: L(`ITD ${t} ms`, `ITD ${t} мс`), value: b, shown: num(b), tone: step ? 'ember' : 'gold' }; });
+      return { lines: ['R = 1/(1 + e^(−ITD/s)),  L = 1 − R,  s = 0.15 ms', `balance = (g_R R − g_L L)/(g_R R + g_L L),  g_L = ${g}`], bars: hide ? masked(bars, this.answer(p, hide)) : bars, min: -1, max: 1, caption: L('Our opponent code: positive balance is heard to the right.', 'Наш оппонентный код: положительный баланс слышен справа.'), cue: step ? 'a weaker left population' : 'two populations in balance' };
+    },
+    answer(p, a) { const i = idx(a, p.itds.length); if (i === null) return null; return a.what === 'weak' ? R.opponentITD(p.itds[i], { s: 0.15, gainL: p.gainL }).balance : a.what === 'balance' ? R.opponentITD(p.itds[i], { s: 0.15 }).balance : null; },
+    bar: (p, a) => (idx(a, p.itds.length) !== null ? ({ weak: `w${a.i - 1}`, balance: `b${a.i - 1}` }[a.what] ?? null) : null),
   },
 };
 const model = (p) => MODELS[p?.model] ?? null;

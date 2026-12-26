@@ -124,6 +124,91 @@
     "right": 0.2,
     "D": 0.05,
     "delta": 100
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Some philosophers say the brain fills nothing in: it simply ignores what is missing.",
+       "ru": "Некоторые философы говорят, что мозг ничего не заполняет, а просто не замечает пропусков."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then hold a red disk in a black frame still on the eye. The frame fades, and red pours over where the black was.",
+       "ru": "Тогда удержи на сетчатке неподвижно красный диск в чёрной рамке. Рамка гаснет, и красное растекается туда, где было чёрное."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "So something did spread. But what decides where it stops?",
+       "ru": "Значит, что-то всё же растеклось. Но что решает, где ему остановиться?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "The edges that stay. A boundary blocks the flow, and the flow also starts at a boundary.",
+       "ru": "Края, которые остались. Граница преграждает поток, и поток тоже начинается у границы."
+      }
+     }
+    ]
+   },
+   {
+    "id": "yar",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Yarbus: frames that fade",
+     "ru": "Ярбус: гаснущие рамки"
+    },
+    "model": "yarbus",
+    "red": 0.5,
+    "black": 0.1,
+    "white": 0.9,
+    "D": 0.01,
+    "reach": 4
+   },
+   {
+    "id": "neon",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Blue where none is printed",
+     "ru": "Синее там, где его нет"
+    },
+    "model": "neon",
+    "J": 0.3,
+    "k": 0.5,
+    "blacks": [
+     0.4,
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "net",
+    "kind": "shunting",
+    "label": {
+     "en": "Three cells, two lights",
+     "ru": "Три клетки, два света"
+    },
+    "model": "network",
+    "I": [
+     1,
+     2,
+     1
+    ],
+    "A": 1,
+    "B": 1,
+    "k": 100
    }
   ]
  },
@@ -243,6 +328,64 @@
     "type": "claim",
     "name": "our ring of cells, each half fed by its contrast with its ground; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.dennett",
+    "type": "claim",
+    "name": "Dennett and Kinsbourne denied an active filling-in process",
+    "provenance": "SOURCE",
+    "quote": "Dennett and Kinsbourne (Dennett 1992; Dennett and Kinsbourne 1992) opposed to the idea that an active filling-in process would take place in our brain on philosophical grounds.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.krauskopf",
+    "type": "claim",
+    "name": "a stabilized disk fades and fills with the colour of its ring",
+    "provenance": "SOURCE",
+    "quote": "After a few seconds of (peripheral) fixation, the disk tends to disappear, whereas the outer contour of the ring is perceived much longer, and the area of the disk is filled-in with the colour of the ring (Krauskopf 1967).",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.stab",
+    "type": "claim",
+    "name": "filling-in is shown with images stabilized on the retina",
+    "provenance": "SOURCE",
+    "quote": "Classical demonstrations of perceptual filling-in involve filling in at the blind spot in monocular vision, and images stabilized on the retina either by means of special lenses, or under certain conditions of steady fixation.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.yarbus",
+    "type": "claim",
+    "name": "our line through the Yarbus display: regions filled between boundaries, before and after the frames fade; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.neonbox",
+    "type": "claim",
+    "name": "our neon cross: the blue boundary w = max(0, J - k J_black) at each junction, and the circle filled; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.spreadb",
+    "type": "claim",
+    "name": "filling-in spreads from boundaries and stops at the next border",
+    "provenance": "SOURCE",
+    "quote": "This experiment is grounded on the assumption that filling-in consists of a spreading of neural activity from the boundaries of luminance and through the surfaces, that is stopped when another luminance-contrast border is reached (this is proposed by many models of brightness perception, see for example Walls 1954, Gerrits and Vendrik 1970, Cohen and Grossberg 1984), and that the process takes some time to be completed.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.netbox",
+    "type": "claim",
+    "name": "our three cells with inputs 1, 2 and 1, alone and in a shunting on-centre off-surround network; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -261,6 +404,14 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p7"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r5"
    }
   ],
   "nodes": [
@@ -617,6 +768,252 @@
      "plate": "rings",
      "step": 2
     }
+   },
+   {
+    "type": "concept",
+    "needs": [],
+    "question": "q4",
+    "id": "p1",
+    "kind": "pose",
+    "claim": "c.dennett",
+    "also": [
+     "c.krauskopf"
+    ],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "type": "concept",
+    "needs": [
+     "p1"
+    ],
+    "question": "q4",
+    "id": "p2",
+    "kind": "whole",
+    "claim": "c.yarbus",
+    "also": [
+     "c.stab"
+    ],
+    "shows": {
+     "plate": "yar",
+     "step": 0
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "p2"
+    ],
+    "question": "q4",
+    "id": "p3",
+    "kind": "run",
+    "claim": "c.yarbus",
+    "shows": {
+     "plate": "yar",
+     "step": 1
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "p3"
+    ],
+    "question": "q4",
+    "id": "p4",
+    "kind": "derive",
+    "claim": "c.yarbus",
+    "also": [
+     "c.krauskopf"
+    ],
+    "shows": {
+     "plate": "yar",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "yar",
+     "ask": {
+      "what": "after",
+      "region": "diskBlack"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "type": "evidence",
+    "needs": [
+     "p4"
+    ],
+    "question": "q4",
+    "id": "p5",
+    "kind": "contrast",
+    "claim": "c.krauskopf",
+    "also": [
+     "c.yarbus"
+    ],
+    "shows": {
+     "plate": "yar",
+     "step": 2
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "p5"
+    ],
+    "question": "q4",
+    "id": "p6",
+    "kind": "predict",
+    "claim": "c.neonbox",
+    "also": [
+     "c.dennett"
+    ],
+    "shows": {
+     "plate": "neon",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "neon",
+     "ask": {
+      "what": "spreads"
+     },
+     "options": [
+      "faint",
+      "middle",
+      "strong"
+     ],
+     "choices": [
+      "faint",
+      "middle",
+      "strong"
+     ],
+     "values": {
+      "faint": 1,
+      "middle": 2,
+      "strong": 3
+     },
+     "labels": {
+      "faint": {
+       "en": "faint black",
+       "ru": "слабый чёрный"
+      },
+      "middle": {
+       "en": "middle black",
+       "ru": "средний чёрный"
+      },
+      "strong": {
+       "en": "strong black",
+       "ru": "сильный чёрный"
+      }
+     }
+    }
+   },
+   {
+    "type": "principle",
+    "needs": [
+     "p6"
+    ],
+    "question": "q4",
+    "id": "p7",
+    "kind": "reveal",
+    "claim": "c.spreadb",
+    "also": [
+     "c.neonbox",
+     "c.dennett"
+    ],
+    "shows": {
+     "plate": "neon",
+     "step": 2
+    }
+   },
+   {
+    "type": "concept",
+    "needs": [],
+    "question": "q5",
+    "id": "r1",
+    "kind": "pose",
+    "claim": "c.netbox",
+    "also": [
+     "c.lat"
+    ],
+    "shows": {
+     "plate": "net",
+     "step": 0
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r1"
+    ],
+    "question": "q5",
+    "id": "r2",
+    "kind": "run",
+    "claim": "c.netbox",
+    "shows": {
+     "plate": "net",
+     "step": 1
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r2"
+    ],
+    "question": "q5",
+    "id": "r3",
+    "kind": "part",
+    "claim": "c.netbox",
+    "shows": {
+     "plate": "net",
+     "step": 2
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r3"
+    ],
+    "question": "q5",
+    "id": "r4",
+    "kind": "derive",
+    "claim": "c.netbox",
+    "shows": {
+     "plate": "net",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "net",
+     "ask": {
+      "what": "x",
+      "i": 2,
+      "scaled": true
+     },
+     "digits": 3
+    }
+   },
+   {
+    "type": "principle",
+    "needs": [
+     "r4"
+    ],
+    "question": "q5",
+    "id": "r5",
+    "kind": "reveal",
+    "claim": "c.lat",
+    "also": [
+     "c.netbox"
+    ],
+    "shows": {
+     "plate": "net",
+     "step": 4
+    }
    }
   ],
   "edges": []
@@ -666,7 +1063,39 @@
    "k4.body": "The half on the dark ground rises to 8.571. Compute the level of the half on the light ground.",
    "k4.ask": "Level of the half on the light ground",
    "k5.title": "A line makes two surfaces",
-   "k5.body": "Below zero against far above: the half on the light ground looks darker. One boundary turned one surface into two."
+   "k5.body": "Below zero against far above: the half on the light ground looks darker. One boundary turned one surface into two.",
+   "q4.label": "Dikes that open",
+   "q4.hook": "Is filling-in real?",
+   "q4.hookBody": "Stabilize a frame and colour flows over it; break a boundary at its ends and colour spreads. Something fills in, and edges decide where.",
+   "p1.title": "Is anything filled in?",
+   "p1.body": "Figure repeats the philosophers: nothing is filled in. Ground answers with a display held still on the eye: a frame fades and colour pours over it.",
+   "p2.title": "Two disks, two frames",
+   "p2.body": "Red disks, one in a black and one in a white rectangle, on red. Our luminances: red 0.500, black 0.100, white 0.900.",
+   "p3.title": "Each region fills",
+   "p3.body": "Between its boundaries each region fills to ΣX/(D N): the disk in black reaches 6.154, while the disk in white sinks below zero.",
+   "p4.title": "Stabilize the frames",
+   "p4.body": "The rectangles’ edges fade, and red floods the ground and both frames. The disks keep their own edges and contours. What level does the disk in black keep?",
+   "p4.ask": "Disk in black after the frames fade",
+   "p5.title": "Dikes that also feed",
+   "p5.body": "The ground sinks below zero while both disks hold their levels. A boundary blocks the flow, and only a living boundary keeps feeding it.",
+   "p6.title": "Colour where none is printed",
+   "p6.body": "Blue of contrast 0.300 meets black of 0.400, 0.500 or 1.000 at a cross. In which display does blue appear where no blue is printed?",
+   "p7.title": "Filling-in is real",
+   "p7.body": "Only strong black opens end gaps, and blue fills the circle to 8.015. A surface is built there, and when it resonates it is seen.",
+   "q5.label": "When competition is good",
+   "q5.hook": "How do cells not saturate?",
+   "q5.hookBody": "Bright light saturates lone cells; dim light drowns them in noise. Shunting competition keeps each cell’s share of the total at every light.",
+   "r1.title": "Inputs one, two, one",
+   "r1.body": "Three cells receive inputs 1.00, 2.00 and 1.00. Now light the scene a hundredfold. What should the cells report?",
+   "r2.title": "Alone, they saturate",
+   "r2.body": "Uncoupled cells under the hundredfold light read 0.990, 0.995 and 0.990: all near the ceiling, the pattern lost. Too dim, and noise would drown it.",
+   "r3.title": "Ratios carry the pattern",
+   "r3.body": "The pattern is in the shares θᵢ = Iᵢ/ΣIₖ: 0.250, 0.500 and 0.250. A good network keeps them at every light level.",
+   "r4.title": "Shunting keeps the ratios",
+   "r4.body": "In the shunting on-centre off-surround network xᵢ = B kIᵢ/(A + kΣIₖ), with A = B = 1 and k = 100. Compute cell 2.",
+   "r4.ask": "Cell 2 under the hundredfold light",
+   "r5.title": "Competition that helps",
+   "r5.body": "All three cells together reach only 0.998, never the ceiling for each: the off-surround divides out the light and solves the noise-saturation dilemma."
   },
   "ru": {
    "title": "Яркость и заполнение",
@@ -712,7 +1141,39 @@
    "k4.body": "Половина на тёмном фоне поднимается до 8.571. Посчитайте уровень половины на светлом фоне.",
    "k4.ask": "Уровень половины на светлом фоне",
    "k5.title": "Линия делает две поверхности",
-   "k5.body": "Ниже нуля против высоко над ним: половина на светлом фоне выглядит темнее. Одна граница превратила одну поверхность в две."
+   "k5.body": "Ниже нуля против высоко над ним: половина на светлом фоне выглядит темнее. Одна граница превратила одну поверхность в две.",
+   "q4.label": "Дамбы, что открываются",
+   "q4.hook": "Реально ли заполнение?",
+   "q4.hookBody": "Закрепите рамку на сетчатке, и цвет перетекает через неё; порвите границу на концах, и цвет растекается. Что-то заполняется, а края решают, где.",
+   "p1.title": "Заполняется ли что-нибудь?",
+   "p1.body": "Фигура повторяет философов: ничего не заполняется. Фон отвечает картинкой, неподвижной на сетчатке: рамка гаснет, и цвет перетекает через неё.",
+   "p2.title": "Два диска, две рамки",
+   "p2.body": "Красные диски на красном, один в чёрном, другой в белом прямоугольнике. Наши яркости: красный 0.500, чёрный 0.100, белый 0.900.",
+   "p3.title": "Каждая область заполняется",
+   "p3.body": "Между своими границами каждая область заполняется до ΣX/(D N): диск в чёрном доходит до 6.154, а диск в белом опускается ниже нуля.",
+   "p4.title": "Закрепим рамки",
+   "p4.body": "Края прямоугольников гаснут, красное заливает фон и обе рамки. Диски сохраняют свои края и контуры. Какой уровень сохранит диск в чёрном?",
+   "p4.ask": "Диск в чёрном, когда рамки погасли",
+   "p5.title": "Дамбы, которые и питают",
+   "p5.body": "Фон опускается ниже нуля, а оба диска держат свои уровни. Граница преграждает поток, и питает его только живая граница.",
+   "p6.title": "Цвет, которого не печатали",
+   "p6.body": "Синее с контрастом 0.300 встречает на кресте чёрное 0.400, 0.500 или 1.000. В какой картинке синее появится там, где его не печатали?",
+   "p7.title": "Заполнение реально",
+   "p7.body": "Концевые бреши открывает лишь сильный чёрный, и синее заполняет круг до 8.015. Там строится поверхность, и когда она резонирует, её видно.",
+   "q5.label": "Когда соперничество полезно",
+   "q5.hook": "Как клеткам не насытиться?",
+   "q5.hookBody": "Яркий свет насыщает одиночные клетки, тусклый топит их в шуме. Шунтирующее соперничество сохраняет долю каждой клетки при любом свете.",
+   "r1.title": "Входы один, два, один",
+   "r1.body": "Три клетки получают входы 1.00, 2.00 и 1.00. Теперь осветим сцену стократно ярче. Что должны сообщить клетки?",
+   "r2.title": "Поодиночке они насыщаются",
+   "r2.body": "Несвязанные клетки при стократном свете дают 0.990, 0.995 и 0.990: все у потолка, узор потерян. При тусклом свете его утопил бы шум.",
+   "r3.title": "Узор несут отношения",
+   "r3.body": "Узор хранится в долях θᵢ = Iᵢ/ΣIₖ: 0.250, 0.500 и 0.250. Хорошая сеть сохраняет их при любом свете.",
+   "r4.title": "Шунтирование хранит отношения",
+   "r4.body": "В шунтирующей сети «центр возбуждает, окружение тормозит» xᵢ = B kIᵢ/(A + kΣIₖ), где A = B = 1 и k = 100. Посчитайте клетку 2.",
+   "r4.ask": "Клетка 2 при стократном свете",
+   "r5.title": "Соперничество, которое помогает",
+   "r5.body": "Все три клетки вместе дают лишь 0.998 и ни одна не упирается в потолок: торможение окружения делит свет и снимает дилемму шума и насыщения."
   }
  }
 }

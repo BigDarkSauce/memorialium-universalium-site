@@ -39,6 +39,7 @@ import * as F from '../../../core/cmrb/filling.js';
 import { diskAnnulus } from '../../../core/cmrb/c06-surface.js';
 import { makeKind, num, isNum, pos } from './cmrb-view.js';
 import { masked } from './cmrb-mask.js';
+import { MORE as MORE_U57 } from './boundary-surface-more.js';
 
 const ours = { en: 'Our model: our toy numbers; every level computed.', ru: 'Наша модель: числа наши; каждый уровень посчитан.' };
 const tone = (v) => (v < 0 ? 'ice' : 'gold');
@@ -172,7 +173,7 @@ const MODELS = {
     view(p, step) {
       const n = p.ends.length; const t = beadThread(p.ends, p.range);
       const cellName = (k) => L(`${k < 0 ? '–' : k + 1}|${k + 1 >= n ? '–' : k + 2}`);
-      const lines = ['line end in each row: 1, else 0', ...(step >= 1 ? [`a bipole cell sits between two rows; each flank reaches ${p.range} row${p.range > 1 ? 's' : ''}`] : []), ...(step >= 2 ? ['AND rule: it fires only when both flanks see an end'] : [])];
+      const lines = ['line end in a row: 1, else 0', ...(step >= 1 ? [`bipole cell between two rows, flanks of ${p.range} row${p.range > 1 ? 's' : ''}`] : []), ...(step >= 2 ? ['AND rule: fires when both flanks see an end'] : [])];
       let bars;
       const whole = (id, label, v, t) => ({ id, label, value: v, shown: String(v), tone: t });
       if (step === 0) bars = p.ends.map((e, r) => whole(`r${r}`, L(`row ${r + 1}`, `ряд ${r + 1}`), e, 'sand'));
@@ -182,7 +183,7 @@ const MODELS = {
         const count = t.cells.filter((c) => c.fires).length;
         bars.push({ id: 'count', label: L('firing', 'горят'), value: count, shown: String(count), tone: 'sand', sep: true });
       }
-      return { lines, bars, max: step === 2 ? Math.max(2, t.cells.filter((c) => c.fires).length / 3) : 2, caption: { en: `Our grating: ${n} rows of line ends; a|b names the cell between rows a and b.`, ru: `Наша решётка: ${n} рядов концов линий; a|b — клетка между рядами a и b.` }, cue: ['line ends', 'two flanks each', 'the AND rule threads them'][step] };
+      return { lines, bars, max: step === 2 ? Math.max(2, t.cells.filter((c) => c.fires).length / 3) : 2, caption: { en: 'a|b: our cell between rows a and b.', ru: 'a|b: наша клетка между рядами a и b.' }, cue: ['line ends', 'two flanks each', 'the AND rule threads them'][step] };
     },
     answer(p, a) {
       const t = beadThread(p.ends, p.range);
@@ -198,15 +199,15 @@ const MODELS = {
     view(p, step) {
       const r = p.s.map((v) => edgeReadings(v, p.Gamma));
       const name = (i) => L(`edge ${i + 1}`, `край ${i + 1}`);
-      const lines = [`edges s = ${p.s.map((v) => num(v, 2)).join(', ')} (s > 0: left side lighter),  Γ = ${p.Gamma}`,
-        ...(step >= 1 ? ['boundary: b = [s − Γ]⁺ + [−s − Γ]⁺, both polarities pooled'] : []),
-        ...(step >= 2 ? ['surface: which side is lighter, sign(s), filled in: no position'] : []),
+      const lines = [`edges s = ${p.s.map((v) => num(v, 2)).join(', ')},  Γ = ${p.Gamma}  (s > 0: left lighter)`,
+        ...(step >= 1 ? ['boundary: b = [s − Γ]⁺ + [−s − Γ]⁺'] : []),
+        ...(step >= 2 ? ['surface: sign(s), no position'] : []),
         ...(step >= 3 ? ['together: s = sign(s) × (b + Γ)'] : [])];
       const key = ['e', 'b', 'l', 'r'][step];
       const val = (i) => [p.s[i], r[i].boundary, r[i].lighter, recoverEdge(r[i].boundary, r[i].lighter, p.Gamma)][step];
       const bars = p.s.map((_, i) => (step === 2 ? { ...bar(`${key}${i}`, name(i), val(i)), shown: num(val(i), 0) } : bar(`${key}${i}`, name(i), val(i))));
       const lo = Math.min(0, ...bars.map((b) => b.value)); const hi = Math.max(0.1, ...bars.map((b) => b.value));
-      return { lines, bars, min: lo, max: hi, caption: [{ en: 'Our edges: the same contrast, opposite polarity.', ru: 'Наши края: тот же контраст, противоположный знак.' }, { en: 'The boundary surveyor knows how strong, not which side.', ru: 'Землемер границ знает силу, но не сторону.' }, { en: 'The surface surveyor knows which side, not where or how strong.', ru: 'Землемер поверхностей знает сторону, но не место и не силу.' }, { en: 'Together the two readings give the whole edge back.', ru: 'Вместе два отсчёта возвращают весь край.' }][step], cue: ['two edges', 'the boundary surveyor', 'the surface surveyor', 'both together'][step] };
+      return { lines, bars, min: lo, max: hi, caption: [{ en: 'Our edges: same contrast, opposite polarity.', ru: 'Наши края: тот же контраст, разный знак.' }, { en: 'Boundary: how strong, not which side.', ru: 'Граница: сила, но не сторона.' }, { en: 'Surface: which side, not where.', ru: 'Поверхность: сторона, но не место.' }, { en: 'Both readings: the whole edge.', ru: 'Оба отсчёта: весь край.' }][step], cue: ['two edges', 'the boundary surveyor', 'the surface surveyor', 'both together'][step] };
     },
     answer(p, a) {
       const i = at(p.s, a?.i); if (i === null) return null;
@@ -225,6 +226,8 @@ const MODELS = {
     bar: (p, a) => ({ boundary: 'b', lighter: 'l', recover: 'r' }[a?.what] ? `${{ boundary: 'b', lighter: 'l', recover: 'r' }[a.what]}${a.i - 1}` : null),
   },
 };
+// u5-u7 extension: models ehrenstein, kanizsa, neon, webs, closure, yarbus (documented in boundary-surface-more.js)
+Object.assign(MODELS, MORE_U57);
 const model = (p) => MODELS[p?.model] ?? null;
 const answerOf = (p, a) => { try { return model(p).answer(p, a); } catch { return null; } };
 

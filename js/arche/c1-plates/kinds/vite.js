@@ -13,6 +13,7 @@
  */
 import * as Mo from '../../../core/cmrb/motor.js';
 import { paramsOf } from './cmrb-params.js';
+import { masked } from './cmrb-mask.js';
 import { makeKind, num, isNums, pos } from './cmrb-view.js';
 
 const idx = (a, n) => (Number.isInteger(a?.i) && a.i >= 1 && a.i <= n ? a.i - 1 : null);
@@ -57,6 +58,22 @@ const MODELS = {
     },
     answer(p, a) { const v = Mo.populationVector(p.rates, p.prefs); return { x: v.x, y: v.y, angle: v.angleDeg }[a?.what] ?? null; },
     bar: (p, a) => ({ x: 'x', y: 'y', angle: 'ang' }[a?.what] ?? null),
+  },
+  // u16 extension (acts a2, a8): babbling calibrates the plan, motor.js vamTrials: { z0, k, eps, postures, trials }
+  //   step 0 the mismatch D = (z − k) T on each babbled trial; 1 the gain z after each trial (it settles at k)
+  //   asks (value): { what: 'z', k } (z after trial k) · { what: 'D', k } (D on trial k)
+  vam: {
+    check: (p) => (pos(p.z0) && pos(p.k) && pos(p.eps) && isNums(p.postures, 0.01, 10, 1, 6) && Number.isInteger(p.trials) && p.trials >= 2 && p.trials <= 6 ? [] : ['a vam plate has z0, k, eps, 1 to 6 postures and 2 to 6 trials']),
+    steps: () => 1,
+    calc: (p) => Mo.vamTrials({ z0: p.z0, k: p.k, eps: p.eps, postures: p.postures, trials: p.trials }),
+    view(p, step, hide) {
+      const r = this.calc(p);
+      const vals = step ? r.z.slice(1) : r.D;
+      const bars = vals.map((v, i) => ({ id: `${step ? 'z' : 'D'}${i}`, label: L(`trial ${i + 1}`, `проба ${i + 1}`), value: v, shown: num(v), tone: step ? 'gold' : 'sand' }));
+      return { lines: step ? ['z ← z − ε T D:  z falls while D > 0'] : ['babble: T = P, then D = z T − k T'], bars: hide ? masked(bars, this.answer(p, hide)) : bars, max: step ? Math.max(...vals) : Math.max(...vals), ceiling: step ? { value: p.k, label: L(`k = ${p.k}`, `k = ${p.k}`) } : undefined, caption: L(`Our arm: z from ${p.z0}, step ε = ${p.eps}.`, `Наша рука: z от ${p.z0}, шаг ε = ${p.eps}.`), cue: step ? 'the gain settles' : 'the mismatch shrinks' };
+    },
+    answer(p, a) { const r = this.calc(p); if (!Number.isInteger(a?.k) || a.k < 1 || a.k > p.trials) return null; return a.what === 'z' ? r.z[a.k] : a.what === 'D' ? r.D[a.k - 1] : null; },
+    bar: (p, a) => (Number.isInteger(a?.k) && a.k >= 1 && a.k <= p.trials ? ({ z: `z${a.k - 1}`, D: `D${a.k - 1}` }[a.what] ?? null) : null),
   },
 };
 const model = (p) => MODELS[p?.model] ?? null;

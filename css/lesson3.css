@@ -11,6 +11,16 @@
 .l3-top { position: absolute; top: 0; left: 0; right: 0; height: var(--l3-top); display: flex; align-items: center; gap: 18px; padding: 0 18px; border-bottom: 1px solid color-mix(in srgb, var(--mu-cine-dim) 22%, transparent); background: color-mix(in srgb, var(--mu-cine-night) 92%, transparent); }
 .l3-title { margin: 0; font: italic 400 24px/1.1 var(--mu-font-serif); white-space: nowrap; }
 .l3-qbar { display: flex; gap: 8px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.l3-q { flex: none; }
+/* Tabs fit the bar (js/lesson3/qbar.js): all titles, the current title only, or numbers (titles as tooltips). */
+.l3-qbar[data-mode="numbers"] .l3-q__t, .l3-qbar[data-mode="current"] .l3-q:not([aria-current="true"]) .l3-q__t { display: none; }
+.l3-qbar[data-mode="numbers"] .l3-q, .l3-qbar[data-mode="current"] .l3-q:not([aria-current="true"]) { padding: 4px; gap: 0; }
+.l3-qbar[data-mode="numbers"] .l3-q__ok, .l3-qbar[data-mode="current"] .l3-q:not([aria-current="true"]) .l3-q__ok { display: none; }
+.l3-qbar[data-mode="numbers"] .l3-q--done .l3-q__n, .l3-qbar[data-mode="current"] .l3-q--done:not([aria-current="true"]) .l3-q__n { background: color-mix(in srgb, var(--mu-cine-thread) 26%, transparent); color: var(--mu-cine-thread); }
+/* A bar that still overflows fades at the edge that hides tabs, so the reader sees there is more. */
+.l3-qbar[data-over="end"] { mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.l3-qbar[data-over="start"] { mask-image: linear-gradient(90deg, transparent, #000 36px); }
+.l3-qbar[data-over="both"] { mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 .l3-q { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--mu-cine-dim) 40%, transparent); background: transparent; color: var(--mu-cine-text); font: 500 15px/1.2 var(--mu-font-sans); cursor: pointer; white-space: nowrap; }
 .l3-q[aria-current="true"] { border-color: var(--mu-cine-gold); background: color-mix(in srgb, var(--mu-cine-gold) 12%, transparent); }
 .l3-q:disabled { opacity: 0.45; cursor: default; }
@@ -31,6 +41,7 @@
 .l3-type--mechanism { color: var(--mu-cine-gold); background: color-mix(in srgb, var(--mu-cine-gold) 14%, transparent); }
 .l3-type--outcome { color: var(--mu-cine-thread); background: color-mix(in srgb, var(--mu-cine-thread) 14%, transparent); }
 .l3-type--principle { color: var(--mu-cine-ember); background: color-mix(in srgb, var(--mu-cine-ember) 14%, transparent); }
+.l3-type--evidence { color: var(--mu-cine-sand); background: color-mix(in srgb, var(--mu-cine-sand) 14%, transparent); }
 .l3-card__title { margin: 0 0 10px; font: italic 400 32px/1.1 var(--mu-font-serif); }
 .l3-card__hook { margin: 0 0 8px; font: italic 400 19px/1.35 var(--mu-font-serif); color: var(--mu-cine-gold); }
 .l3-card__body { margin: 0 0 16px; font: 400 19px/1.5 var(--mu-font-serif); }
@@ -100,6 +111,10 @@
   .l3 { --l3-top: 56px; --l3-strip: 118px; }
   .l3 .cine-stage { inset: var(--l3-top) 0 calc(48vh + var(--l3-strip)) 0; }
   .l3-title { display: none; }
+  .l3-top { gap: 10px; padding: 0 10px; }
+  .l3-qbar { gap: 4px; }
+  .l3-qbar[data-mode="numbers"] .l3-q { padding: 2px; }
+  .l3-tools .l3-btn { padding: 8px 11px; }
   .l3-q__t { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
   .l3-tools .l3-btn--link { display: none; }
   .l3-card { top: auto; left: 8px; right: 8px; bottom: calc(var(--l3-strip) + 6px); width: auto; height: calc(48vh - 12px); padding: 16px; }
@@ -112,6 +127,9 @@
 /* Words on a set stand on a dark backing, so they read over gold, stone or glass alike. */
 .l3 .cine-label:not([data-size="xs"]) { padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--mu-cine-night) 72%, transparent); text-shadow: none; }
 .l3 .cine-label[data-size="sm"] { font-size: 15px; }
+/* A set's caption (js/lesson3/kinds/cmrb-view.js): one label of rows, pinned at the column-name row and hung a fixed
+   distance below it in pixels, so it never overlaps the names however small the phone draws the set. */
+.l3 .cine-label[data-size="cap"] { font-size: 14px; line-height: 1.3; white-space: pre-line; text-align: center; translate: 0 calc(50% + 16px); }
 
 /* The map's pictures: each step's own set, framed on what it adds, with its computed cue. */
 .l3-thumbhost { position: fixed; left: -10000px; top: 0; pointer-events: none; }

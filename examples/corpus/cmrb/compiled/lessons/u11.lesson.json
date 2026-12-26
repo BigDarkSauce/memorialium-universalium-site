@@ -152,6 +152,113 @@
      100,
      200
     ]
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A lamp beside a candle makes its afterglow shorter. Is the candle’s glow a different flame from the edges I see?",
+       "ru": "Лампа рядом со свечой укорачивает её послесвечение. Разве свечение свечи — другое пламя, чем мои края?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "The same machinery: every boundary is a pair of crosswise channels, and their rebound is what cuts.",
+       "ru": "Тот же механизм: каждая граница — пара поперечных каналов, и режет именно их отдача."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And brighter flashes, nearer neighbours, later masks?",
+       "ru": "А яркие вспышки, близкие соседи, поздние маски?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Each changes either the rebound or the boundary it must cut. Compute them.",
+       "ru": "Каждый меняет либо отдачу, либо границу, которую она режет. Посчитайте."
+      }
+     }
+    ]
+   },
+   {
+    "id": "dip",
+    "kind": "dipole",
+    "label": {
+     "en": "Horizontal against vertical",
+     "ru": "Горизонталь против вертикали"
+    },
+    "model": "steady",
+    "I": 0.5,
+    "J": 1,
+    "A": 1,
+    "B": 1
+   },
+   {
+    "id": "erode11",
+    "kind": "persistence",
+    "label": {
+     "en": "A longer illusory contour",
+     "ru": "Иллюзорный контур длиннее"
+    },
+    "model": "erosion",
+    "n": 11
+   },
+   {
+    "id": "lum",
+    "kind": "persistence",
+    "label": {
+     "en": "Brighter flashes",
+     "ru": "Вспышки ярче"
+    },
+    "model": "luminance",
+    "Js": [
+     0.5,
+     1,
+     2,
+     4
+    ],
+    "duration": 50
+   },
+   {
+    "id": "flank",
+    "kind": "persistence",
+    "label": {
+     "en": "A trailing flank",
+     "ru": "Соседняя полоса"
+    },
+    "model": "flank",
+    "distances": [
+     0.5,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "mask",
+    "kind": "persistence",
+    "label": {
+     "en": "A mask at the test’s place",
+     "ru": "Маска на месте пробы"
+    },
+    "model": "mask",
+    "isis": [
+     0,
+     50,
+     100,
+     200
+    ]
    }
   ]
  },
@@ -239,6 +346,24 @@
     "type": "claim",
     "name": "our bipole toy: a cell stays on only with both neighbours on, so a contour reset at its ends erodes inward",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.dipbcs",
+    "type": "claim",
+    "name": "our gated dipole in the boundary system: the horizontal and vertical orientations at one place are its ON and OFF channels; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.flank",
+    "type": "claim",
+    "name": "our spatial competition: a nearby flank weakens the boundary, so the rebound cuts it sooner; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.mask",
+    "type": "claim",
+    "name": "our mask: an early mask weakens the boundary before the rebound has cut it, a late one comes after; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -257,6 +382,14 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p5"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r5"
    }
   ],
   "nodes": [
@@ -575,6 +708,247 @@
      "plate": "ill",
      "step": 1
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.adapt",
+    "also": [
+     "c.dipbcs"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.dipbcs",
+    "also": [
+     "c.adapt"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "dip",
+     "step": 1
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.dipbcs",
+    "also": [
+     "c.model"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "dip",
+     "step": 3
+    },
+    "act": {
+     "plate": "dip",
+     "form": "value",
+     "ask": {
+      "what": "on"
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.erode",
+    "also": [
+     "c.kanizsa"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "erode11",
+     "step": 0
+    },
+    "act": {
+     "plate": "erode11",
+     "form": "value",
+     "ask": {
+      "what": "steps"
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.erode",
+    "also": [
+     "c.dipbcs"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "erode11",
+     "step": 5
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.inverse",
+    "also": [
+     "c.model"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "lum",
+     "step": 0
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.inverse",
+    "also": [
+     "c.model"
+    ],
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "lum",
+     "step": 1
+    },
+    "act": {
+     "plate": "lum",
+     "form": "value",
+     "ask": {
+      "what": "T",
+      "i": 4
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.flank",
+    "also": [
+     "c.model"
+    ],
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "flank",
+     "step": 1
+    },
+    "act": {
+     "plate": "flank",
+     "form": "pick",
+     "ask": {
+      "what": "shortest"
+     },
+     "options": [
+      "d05",
+      "d1",
+      "d3"
+     ],
+     "choices": [
+      "d05",
+      "d1",
+      "d3"
+     ],
+     "values": {
+      "d05": 0.5,
+      "d1": 1,
+      "d3": 3
+     },
+     "labels": {
+      "d05": {
+       "en": "d = 0.5",
+       "ru": "расстояние 0.5"
+      },
+      "d1": {
+       "en": "d = 1",
+       "ru": "расстояние 1"
+      },
+      "d3": {
+       "en": "d = 3",
+       "ru": "расстояние 3"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "r4",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.mask",
+    "also": [
+     "c.model"
+    ],
+    "needs": [
+     "r3"
+    ],
+    "shows": {
+     "plate": "mask",
+     "step": 0
+    },
+    "act": {
+     "plate": "mask",
+     "form": "value",
+     "ask": {
+      "what": "T",
+      "i": 1
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "r5",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.inverse",
+    "also": [
+     "c.flank",
+     "c.mask"
+    ],
+    "needs": [
+     "r4"
+    ],
+    "shows": {
+     "plate": "flank",
+     "step": 0
+    }
    }
   ],
   "edges": []
@@ -619,7 +993,37 @@
    "k4.title": "Which inducer lasts longest?",
    "k4.body": "An illusory contour is reset only at its 4 inducer sites and needs time to form. After which inducer duration does it persist longest?",
    "k5.title": "Rises, then falls",
-   "k5.body": "Illusory contours outlast real ones and rise then fall with inducer duration: 92, 266, then 238 ms. Too brief, and the contour barely formed."
+   "k5.body": "Illusory contours outlast real ones and rise then fall with inducer duration: 92, 266, then 238 ms. Too brief, and the contour barely formed.",
+   "q4.label": "The whole field as dipoles",
+   "q4.hook": "Where is the dipole?",
+   "q4.hookBody": "At every place the horizontal and vertical orientations form a gated dipole. Its rebound resets the ends; bipole grouping lets the rest fall.",
+   "p1.title": "A candle and a lamp",
+   "p1.body": "Figure asks whether afterglow differs from edges. Ground: one crosswise pair cuts both; brightness, neighbours and masks change the rebound or the boundary.",
+   "p2.title": "Two gated orientations",
+   "p2.body": "During a horizontal flash ON gets I + J = 1.5, OFF only I = 0.5. The busier store drains to 0.400; the rested one keeps 0.667.",
+   "p3.title": "The held signal",
+   "p3.body": "The gated signals are 0.600 and 0.333, and the two channels compete. Compute the net horizontal signal that holds the boundary while the flash lasts.",
+   "p3.ask": "Net ON signal",
+   "p4.title": "Eleven places",
+   "p4.body": "An illusory contour of 11 places. The rebound resets both ends; each step strips one more place from each end. How many steps until none is left?",
+   "p4.ask": "Steps until the contour is gone",
+   "p5.title": "Reset from the ends",
+   "p5.body": "Here 11 places fall in five steps: the contour collapses from its inducers inward, so a longer one lingers longer. The crosswise rebound starts it.",
+   "q5.label": "Brighter, nearer, later",
+   "q5.hook": "What else sets the time?",
+   "q5.hookBody": "A brighter flash drains its gate harder; a near flank weakens the boundary; an early mask finds it weakened. Each property follows from the same reset.",
+   "r1.title": "A brighter flash",
+   "r1.body": "The same 50 ms flash, brighter: the ON gate drains harder, so the rebound grows, from 0.053 at J = 0.5 to 0.227 at J = 4.",
+   "r2.title": "The brightest flash",
+   "r2.body": "Persistence falls as intensity rises: 139 ms at J = 0.5, 68 at J = 1, 37 at J = 2. Compute it at J = 4.",
+   "r2.ask": "Persistence at J = 4, ms",
+   "r3.title": "Which flank shortens it?",
+   "r3.body": "A flank line trails the test at distance d. With spatial competition off, persistence is 68 ms at every distance. Switch it on: which flank gives the shortest?",
+   "r4.title": "A mask at once",
+   "r4.body": "A mask on the test weakens its boundary by 0.4; at 100 or 200 ms it is too late (68 ms). Compute persistence with the mask at once.",
+   "r4.ask": "Persistence with the mask at 0 ms",
+   "r5.title": "One reset, eight properties",
+   "r5.body": "A near flank gives 16 ms, a far one 66: competition weakens what must be cut. Brighter, nearer or masked sooner, shorter. All eight follow from one reset."
   },
   "ru": {
    "title": "Видеть меняющийся мир",
@@ -660,7 +1064,37 @@
    "k4.title": "Какой индуктор дольше?",
    "k4.body": "Иллюзорный контур сбрасывается лишь в 4 местах индукторов и не сразу возникает. После какой длительности индуктора он держится дольше?",
    "k5.title": "Растёт, потом падает",
-   "k5.body": "Иллюзорные контуры живут дольше настоящих и сначала растут, потом падают: 92, 266, затем 238 мс. Слишком коротко — контур едва возник."
+   "k5.body": "Иллюзорные контуры живут дольше настоящих и сначала растут, потом падают: 92, 266, затем 238 мс. Слишком коротко — контур едва возник.",
+   "q4.label": "Всё поле — диполи",
+   "q4.hook": "Где же диполь?",
+   "q4.hookBody": "В каждом месте горизонталь и вертикаль образуют диполь с воротами. Его отдача сбрасывает концы, а группировка даёт остальному упасть.",
+   "p1.title": "Свеча и лампа",
+   "p1.body": "Фигура спрашивает, отличается ли послесвечение от краёв. Фон: одна поперечная пара режет и то и другое; яркость, соседи и маски меняют отдачу или границу.",
+   "p2.title": "Две ориентации с воротами",
+   "p2.body": "Пока горизонтальная вспышка держится, ВКЛ получает I + J = 1.5, а ВЫКЛ лишь I = 0.5. Занятый запас падает до 0.400, отдохнувший хранит 0.667.",
+   "p3.title": "Удержанный сигнал",
+   "p3.body": "Сигналы после ворот — 0.600 и 0.333, и каналы соревнуются. Посчитайте чистый горизонтальный сигнал, который держит границу, пока длится вспышка.",
+   "p3.ask": "Чистый сигнал ВКЛ",
+   "p4.title": "Одиннадцать мест",
+   "p4.body": "Иллюзорный контур длиннее, из 11 мест. Отдача сбрасывает оба крайних места, и каждый шаг снимает ещё по месту с каждого конца. Сколько шагов, пока ничего не останется?",
+   "p4.ask": "Шагов до исчезновения контура",
+   "p5.title": "Сброс от концов",
+   "p5.body": "Здесь 11 мест падают за пять шагов: контур рушится от индукторов внутрь, и длинный держится дольше. Начинает всё поперечная отдача.",
+   "q5.label": "Ярче, ближе, позже",
+   "q5.hook": "Что ещё задаёт время?",
+   "q5.hookBody": "Яркая вспышка сильнее опустошает ворота, близкая полоса ослабляет границу, ранняя маска застаёт её ослабленной. Все свойства следуют из одного сброса.",
+   "r1.title": "Вспышка ярче",
+   "r1.body": "Та же вспышка 50 мс, но ярче: ворота ВКЛ пустеют сильнее, и отдача растёт — от 0.053 при J = 0.5 до 0.227 при J = 4.",
+   "r2.title": "Самая яркая вспышка",
+   "r2.body": "Послесвечение падает с ростом яркости: 139 мс при J = 0.5, 68 при J = 1, 37 при J = 2. Посчитайте его при J = 4.",
+   "r2.ask": "Послесвечение при J = 4, мс",
+   "r3.title": "Какая полоса укорачивает?",
+   "r3.body": "Полоса идёт за пробой на расстоянии d. Без пространственной конкуренции след — 68 мс при любом расстоянии. Включите её: какая полоса даст самый короткий?",
+   "r4.title": "Маска сразу",
+   "r4.body": "Маска на месте пробы ослабляет границу на 0.4. Через 100 или 200 мс она опаздывает: 68 мс. Посчитайте послесвечение с маской через 0 мс.",
+   "r4.ask": "Послесвечение с маской через 0 мс",
+   "r5.title": "Один сброс, восемь свойств",
+   "r5.body": "Близкая полоса даёт 16 мс, дальняя 66: конкуренция ослабляет то, что надо срезать. Ярче, ближе, раньше маска — короче. Все восемь свойств из одного сброса."
   }
  }
 }

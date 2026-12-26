@@ -7,16 +7,16 @@
   "ru"
  ],
  "source": {
-  "name": "Wikipedia: Working memory; Wikipedia: Serial-position effect; Wikipedia: Chunking (psychology); Wikipedia: The Magical Number Seven, Plus or Minus Two; Wikipedia: Von Restorff effect; Wikipedia: Phonemic restoration effect; Wikipedia: Memory span",
-  "hash": "84fdaee7ea4bbed5",
-  "unit": "Conscious Mind, Resonant Brain lessons, u17: Working memory, numbers and chunks. Film: c17. Pages: 1 Working memory (revision 1391260838), 2 Serial-position effect (revision 1373724506), 3 Chunking (psychology) (revision 1372257119), 4 The Magical Number Seven, Plus or Minus Two (revision 1392374871), 5 Von Restorff effect (revision 1391707199), 6 Phonemic restoration effect (revision 1370508637), 7 Memory span (revision 1388477023)",
+  "name": "Wikipedia: Working memory; Wikipedia: Serial-position effect; Wikipedia: Chunking (psychology); Wikipedia: The Magical Number Seven, Plus or Minus Two; Wikipedia: Von Restorff effect; Wikipedia: Phonemic restoration effect; Wikipedia: Memory span; Wikipedia: Numerical cognition; Wikipedia: Positional notation; Wikipedia: Weber–Fechner law",
+  "hash": "49e724cc3f95addb",
+  "unit": "Conscious Mind, Resonant Brain lessons, u17: Working memory, numbers and chunks. Film: c17. Pages: 1 Working memory (revision 1391260838), 2 Serial-position effect (revision 1373724506), 3 Chunking (psychology) (revision 1372257119), 4 The Magical Number Seven, Plus or Minus Two (revision 1392374871), 5 Von Restorff effect (revision 1391707199), 6 Phonemic restoration effect (revision 1370508637), 7 Memory span (revision 1388477023), 8 Numerical cognition (revision 1387927972), 9 Positional notation (revision 1391362535), 10 Weber–Fechner law (revision 1383347697)",
   "url": "https://en.wikipedia.org/w/index.php?title=Working_memory&oldid=1391260838",
   "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
   "path": "examples/cmrb/units/u17.source.json"
  },
  "attribution": {
-  "en": "Quotes from the English Wikipedia articles \"Working memory\" (revision 1391260838), \"Serial-position effect\" (revision 1373724506), \"Chunking (psychology)\" (revision 1372257119), \"The Magical Number Seven, Plus or Minus Two\" (revision 1392374871), \"Von Restorff effect\" (revision 1391707199), \"Phonemic restoration effect\" (revision 1370508637), \"Memory span\" (revision 1388477023), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
-  "ru": "Цитаты из статей английской Википедии «Working memory» (правка 1391260838), «Serial-position effect» (правка 1373724506), «Chunking (psychology)» (правка 1372257119), «The Magical Number Seven, Plus or Minus Two» (правка 1392374871), «Von Restorff effect» (правка 1391707199), «Phonemic restoration effect» (правка 1370508637), «Memory span» (правка 1388477023), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+  "en": "Quotes from the English Wikipedia articles \"Working memory\" (revision 1391260838), \"Serial-position effect\" (revision 1373724506), \"Chunking (psychology)\" (revision 1372257119), \"The Magical Number Seven, Plus or Minus Two\" (revision 1392374871), \"Von Restorff effect\" (revision 1391707199), \"Phonemic restoration effect\" (revision 1370508637), \"Memory span\" (revision 1388477023), \"Numerical cognition\" (revision 1387927972), \"Positional notation\" (revision 1391362535), \"Weber–Fechner law\" (revision 1383347697), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Working memory» (правка 1391260838), «Serial-position effect» (правка 1373724506), «Chunking (psychology)» (правка 1372257119), «The Magical Number Seven, Plus or Minus Two» (правка 1392374871), «Von Restorff effect» (правка 1391707199), «Phonemic restoration effect» (правка 1370508637), «Memory span» (правка 1388477023), «Numerical cognition» (правка 1387927972), «Positional notation» (правка 1391362535), «Weber–Fechner law» (правка 1383347697), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
  },
  "pattern": {
   "id": "C1"
@@ -149,6 +149,65 @@
       "1",
       "noise",
       "5"
+     ]
+    ]
+   },
+   {
+    "id": "spans",
+    "kind": "wm-gradient",
+    "label": {
+     "en": "Stepping stones: how long a list",
+     "ru": "Камни через ручей: длина списка"
+    },
+    "model": "spans",
+    "u1": 1,
+    "uInf": 0.2,
+    "phi": 0.8,
+    "r": 0.6,
+    "M": 3,
+    "isolate": 5,
+    "boost": 1.5
+   },
+   {
+    "id": "numline",
+    "kind": "wm-gradient",
+    "label": {
+     "en": "Sand on a sloped trough: numbers",
+     "ru": "Песок в наклонном жёлобе: числа"
+    },
+    "model": "numbers",
+    "pairs": [
+     [
+      2,
+      3
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      2,
+      9
+     ]
+    ],
+    "words": [
+     [
+      "three"
+     ],
+     [
+      "three",
+      "ty"
+     ],
+     [
+      "three",
+      "hundred"
+     ],
+     [
+      "seven"
+     ],
+     [
+      "seven",
+      "ty"
      ]
     ]
    }
@@ -316,6 +375,74 @@
     "type": "claim",
     "name": "our cARTWORD toy: the best-fitting list chunk is matched against every slot; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.spanT",
+    "name": "our toy store: entry strengths falling toward a floor, a normalization path and a ceiling; the longest primacy gradient computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.isoT",
+    "name": "our toy: one item entered 1.5 times as strongly; later shunts do not depend on it; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.numbers",
+    "name": "animals have an approximate sense of number",
+    "provenance": "SOURCE",
+    "quote": "A variety of research has demonstrated that non-human animals, including rats, lions and various species of primates have an approximate sense of number (referred to as \"numerosity\").",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.closer",
+    "name": "two numbers are harder to tell apart as their difference shrinks",
+    "provenance": "SOURCE",
+    "quote": "Psychological studies show that it becomes increasingly difficult to discriminate between two numbers as the difference between them decreases.",
+    "anchor": {
+     "page": 10
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.weber",
+    "name": "number neurons follow Weber's law: the ratio matters",
+    "provenance": "SOURCE",
+    "quote": "Note that these neuronal responses followed Weber's law, as has been demonstrated for other sensory dimensions, and consistent with the ratio dependence observed for non-human animals' and infants' numerical behavior.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.numT",
+    "name": "our toy number line, d′ = |ln(b/a)|/(0.2 √2), and place map, value = digit × 10^place; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.place",
+    "name": "in place-value notation a symbol's value depends on its position",
+    "provenance": "SOURCE",
+    "quote": "Positional notation, also known as place-value notation, is the property of a numeral system that the value represented by each symbol in a written numeral depends not only on its appearance but also on its position.",
+    "anchor": {
+     "page": 9
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.babylon",
+    "name": "base 60 survives in minutes and degrees",
+    "provenance": "SOURCE",
+    "quote": "The Babylonian numeral system, base 60, was the first positional system to be developed, and its influence is present today in the way time and angles are counted in tallies related to 60, such as 60 minutes in an hour and 360 degrees in a circle.",
+    "anchor": {
+     "page": 9
+    }
    }
   ],
   "relations": []
@@ -334,6 +461,10 @@
    {
     "id": "q3",
     "answerNode": "k7"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p4"
    }
   ],
   "nodes": [
@@ -476,6 +607,61 @@
     }
    },
    {
+    "id": "n7",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.spanT",
+    "also": [
+     "c.four",
+     "c.span"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "spans",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "spans",
+     "ask": {
+      "what": "span"
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "n8",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.isoT",
+    "also": [
+     "c.restorff"
+    ],
+    "needs": [
+     "n7"
+    ],
+    "shows": {
+     "plate": "spans",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "spans",
+     "ask": {
+      "what": "x",
+      "i": 5,
+      "isolated": true
+     },
+     "digits": 3
+    }
+   },
+   {
     "id": "n6",
     "question": "q1",
     "kind": "reveal",
@@ -487,11 +673,11 @@
      "c.restorff"
     ],
     "needs": [
-     "n5"
+     "n8"
     ],
     "shows": {
-     "plate": "cake",
-     "step": 4
+     "plate": "spans",
+     "step": 3
     }
    },
    {
@@ -712,6 +898,62 @@
     }
    },
    {
+    "id": "k8",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.restore",
+    "also": [
+     "c.cart"
+    ],
+    "needs": [
+     "k5"
+    ],
+    "shows": {
+     "plate": "runner",
+     "step": 2
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "runner",
+     "ask": {
+      "what": "heard",
+      "seq": 3,
+      "slot": 2
+     },
+     "options": [
+      "two",
+      "four",
+      "gap"
+     ],
+     "choices": [
+      "two",
+      "four",
+      "gap"
+     ],
+     "values": {
+      "two": "2",
+      "four": "4",
+      "gap": "gap"
+     },
+     "labels": {
+      "two": {
+       "en": "sound 2",
+       "ru": "звук 2"
+      },
+      "four": {
+       "en": "sound 4",
+       "ru": "звук 4"
+      },
+      "gap": {
+       "en": "a gap",
+       "ru": "пробел"
+      }
+     }
+    }
+   },
+   {
     "id": "k6",
     "question": "q3",
     "kind": "predict",
@@ -721,7 +963,7 @@
      "c.cart"
     ],
     "needs": [
-     "k5"
+     "k8"
     ],
     "shows": {
      "plate": "runner",
@@ -784,6 +1026,116 @@
      "plate": "runner",
      "step": 3
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.numbers",
+    "also": [
+     "c.closer"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "numline",
+     "step": 0
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.closer",
+    "also": [
+     "c.weber",
+     "c.numT"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "numline",
+     "step": 0
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "numline",
+     "ask": {
+      "what": "hardest"
+     },
+     "items": [
+      "q89",
+      "q23",
+      "q29"
+     ],
+     "values": {
+      "q89": 2,
+      "q23": 1,
+      "q29": 3
+     },
+     "labels": {
+      "q89": {
+       "en": "8 and 9",
+       "ru": "8 и 9"
+      },
+      "q23": {
+       "en": "2 and 3",
+       "ru": "2 и 3"
+      },
+      "q29": {
+       "en": "2 and 9",
+       "ru": "2 и 9"
+      }
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.place",
+    "also": [
+     "c.numT"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "numline",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "numline",
+     "ask": {
+      "what": "value",
+      "i": 5
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "evidence",
+    "claim": "c.babylon",
+    "also": [
+     "c.place",
+     "c.weber"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "numline",
+     "step": 2
+    }
    }
   ],
   "edges": []
@@ -837,7 +1189,27 @@
    "k6.title": "Noise before a five",
    "k6.body": "Now hear 1, noise, 5. The last sound chooses the list after the noise has passed. What is heard in the noisy slot?",
    "k7.title": "The future restores the past",
-   "k7.body": "The noise is heard as 4 because the list 145 expects it there. Matching from the top fills the gap, and the sounds are heard in order."
+   "k7.body": "The noise is heard as 4 because the list 145 expects it there. Matching from the top fills the gap, and the sounds are heard in order.",
+   "n7.title": "How long a list?",
+   "n7.body": "Our store adds items with falling strengths. Find where the slope first turns upward: what is the longest list still stored in primacy order?",
+   "n7.ask": "Longest primacy list",
+   "n8.title": "The item that differs",
+   "n8.body": "Item 5 now enters 1.5 times as strongly, and the later shunts do not depend on it. Compute its stored activity in the list of nine.",
+   "n8.ask": "Activity of item 5",
+   "k8.title": "Noise before a three",
+   "k8.body": "Hear 1, noise, 3. The list 123 fits best and resonates with what is heard. What does the noisy slot become?",
+   "q4.label": "Where numbers come from",
+   "q4.hook": "Is eight far from nine?",
+   "q4.hookBody": "Numbers sit on a line where size blurs: pairs are told apart by their ratio. Words for places then turn a digit into tens and hundreds.",
+   "p1.title": "A sense of number",
+   "p1.body": "Animals judge amounts without counting. The harder pairs are the close ones; the plate gives each pair’s ratio, larger number over smaller.",
+   "p2.title": "Hardest first",
+   "p2.body": "Our line codes a number by its logarithm, so only the ratio counts. Order the three pairs from hardest to easiest to tell apart.",
+   "p3.title": "Seven and ty",
+   "p3.body": "On the plate one digit strip feeds three place streams. A digit word picks its strip, a place word its stream. What does seven plus ty select?",
+   "p3.ask": "Number selected",
+   "p4.title": "A place for every digit",
+   "p4.body": "A symbol’s value depends on its position. Bases differ: base 60 survives in 60 minutes and 360 degrees; ours is ten."
   },
   "ru": {
    "title": "Рабочая память, числа и фрагменты",
@@ -887,7 +1259,27 @@
    "k6.title": "Шум перед пятёркой",
    "k6.body": "Теперь слышим 1, шум, 5. Последний звук выбирает список уже после шума. Что слышно в шумной позиции?",
    "k7.title": "Будущее восстанавливает прошлое",
-   "k7.body": "Шум слышен как 4, потому что список 145 ждёт его там. Сопоставление сверху заполняет пробел, и звуки слышны по порядку."
+   "k7.body": "Шум слышен как 4, потому что список 145 ждёт его там. Сопоставление сверху заполняет пробел, и звуки слышны по порядку.",
+   "n7.title": "Какой длины список?",
+   "n7.body": "Наше хранилище добавляет пункты со слабеющей силой. Найдите, где склон впервые идёт вверх: какой самый длинный список ещё хранится по первичности?",
+   "n7.ask": "Длина списка первичности",
+   "n8.title": "Пункт, который отличается",
+   "n8.body": "Пункт 5 теперь входит в 1.5 раза сильнее, а последующие шунты от него не зависят. Посчитайте его активность в списке из девяти.",
+   "n8.ask": "Активность пункта 5",
+   "k8.title": "Шум перед тройкой",
+   "k8.body": "Слышно 1, шум, 3. Список 123 подходит лучше всех и резонирует с услышанным. Чем станет зашумлённая позиция?",
+   "q4.label": "Откуда берутся числа",
+   "q4.hook": "Далеко ли восемь от девяти?",
+   "q4.hookBody": "Числа лежат на линии, где величина размывается: пары различаются по отношению. Слова разрядов превращают цифру в десятки и сотни.",
+   "p1.title": "Чувство числа",
+   "p1.body": "Животные оценивают количество без счёта. Труднее всего близкие пары; рисунок даёт отношение каждой пары, большее число к меньшему.",
+   "p2.title": "Самая трудная первой",
+   "p2.body": "Наша линия кодирует число его логарифмом, поэтому важно только отношение. Расставьте три пары от самой трудной к самой лёгкой для различения.",
+   "p3.title": "Семь и «десят»",
+   "p3.body": "На рисунке одна полоса цифры питает три потока разрядов. Слово цифры выбирает полосу, слово разряда поток. Что выбирают «семь» и «десят»?",
+   "p3.ask": "Выбранное число",
+   "p4.title": "Место для каждой цифры",
+   "p4.body": "Значение символа зависит от его места. Основания разные: шестидесятеричное живёт в 60 минутах и 360 градусах; наше основание десять."
   }
  }
 }

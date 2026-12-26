@@ -226,6 +226,145 @@
       }
      }
     ]
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Ripples from stones of every size spread in one pond. Are the hourglasses for when and the grids for where the same trick?",
+       "ru": "Круги от камней всех размеров расходятся в одном пруду. Песочные часы для «когда» и решётки для «где» — один приём?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "One design: a gradient of rates or scales along the hippocampal axis. Slow sites keep the time long; large scales keep the space wide.",
+       "ru": "Один замысел: градиент скоростей или масштабов вдоль оси гиппокампа. Медленные узлы держат долгое время, крупные масштабы — широкое место."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And when the tone stops before the puff comes?",
+       "ru": "А если звук кончается до прихода струи?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then nothing outside bridges the gap. The hippocampus must hold it inside: that is trace conditioning.",
+       "ru": "Тогда снаружи паузу ничто не перекрывает. Гиппокамп держит её внутри: это следовое обусловливание."
+      }
+     }
+    ]
+   },
+   {
+    "id": "sites",
+    "kind": "spectral-timing",
+    "label": {
+     "en": "Stones of every size in one pond",
+     "ru": "Камни всех размеров в одном пруду"
+    },
+    "model": "sites",
+    "rates": [
+     0.5,
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "proc",
+    "kind": "spectral-timing",
+    "label": {
+     "en": "A bridge with a missing plank",
+     "ru": "Мост без одной доски"
+    },
+    "model": "procedure",
+    "cases": [
+     [
+      0.6,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.2,
+      0.5
+     ]
+    ]
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "If I wait and nothing comes, when should I give up and look elsewhere?",
+       "ru": "Если я жду, а ничего нет, когда пора сдаться и искать в другом месте?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Not while the reward is due. A watchdog on a timed leash holds the alarm from the cue until just past the expected time.",
+       "ru": "Не пока награда ожидается. Сторож на поводке во времени сдерживает тревогу от знака до чуть позже срока."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "One signal for the whole wait and for the moment itself?",
+       "ru": "Один сигнал и на всё ожидание, и на сам момент?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "A tide: rising from the bell, highest at the reward. Its rise holds the alarm; its peak releases the act.",
+       "ru": "Прилив: поднимается от звонка, выше всего к награде. Подъём сдерживает тревогу, пик выпускает действие."
+      }
+     }
+    ]
+   },
+   {
+    "id": "guard",
+    "kind": "spectral-timing",
+    "label": {
+     "en": "A watchdog on a timed leash",
+     "ru": "Сторож на поводке во времени"
+    },
+    "model": "window",
+    "isi": 0.4,
+    "probes": [
+     0.2,
+     0.4,
+     0.9
+    ]
+   },
+   {
+    "id": "trial",
+    "kind": "spectral-timing",
+    "label": {
+     "en": "An archer who releases on a count",
+     "ru": "Лучник, отпускающий на счёт"
+    },
+    "model": "trial",
+    "isi": 0.5
    }
   ]
  },
@@ -385,6 +524,60 @@
     "type": "claim",
     "name": "our SNc sketch: W_PD = 1, Γ_P = 0.2, W_iS = 0.8, timed inhibition 0.8; the book prints no equation",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.long",
+    "type": "claim",
+    "name": "hippocampal subregions along the long axis differ in their place fields",
+    "provenance": "SOURCE",
+    "quote": "The subregions along the longitudinal axis have been linked to different functions, project with different neural pathways, and have varying numbers of place cells with differentially sized place fields.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.sitesT",
+    "type": "claim",
+    "name": "our sites: rates 0.5, 1, 2 and 4 per s, no learning; peaks, widths and heights computed (RK4)",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.trace",
+    "type": "claim",
+    "name": "trace: a stimulus-free interval between CS offset and US onset",
+    "provenance": "SOURCE",
+    "quote": "In the trace EBC, the CS precedes the US and there is a stimulus free period (trace interval) between CS offset and US onset.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.delay",
+    "type": "claim",
+    "name": "delay: CS and US overlap and end together",
+    "provenance": "SOURCE",
+    "quote": "In delay EBC, the CS onset precedes the US onset and the two stimuli overlap and coterminate, with the stimuli converging in the cerebellar cortex and interpositus nucleus.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.procT",
+    "type": "claim",
+    "name": "our three trials: CS of 0.6, 0.5 and 0.2 s, US at 0.5 s; gaps computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.guardT",
+    "type": "claim",
+    "name": "our START toy: mismatch 1, vigilance 0.5, gain 10, trained at 0.4 s; the book prints no equation; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.trialT",
+    "type": "claim",
+    "name": "one trial at 0.5 s: our guard and our cerebellar toy; times computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -403,6 +596,14 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p5"
+   },
+   {
+    "id": "q5",
+    "answerNode": "s5"
    }
   ],
   "nodes": [
@@ -761,6 +962,306 @@
      },
      "digits": 1
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.long",
+    "also": [
+     "c.hippo"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.sitesT",
+    "also": [
+     "c.long"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "sites",
+     "step": 1
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.sitesT",
+    "also": [
+     "c.long"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "sites",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "sites",
+     "ask": {
+      "what": "peak",
+      "i": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.trace",
+    "also": [
+     "c.delay",
+     "c.procT"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "proc",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "proc",
+     "ask": {
+      "what": "trace"
+     },
+     "options": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "choices": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "values": {
+      "c1": 1,
+      "c2": 2,
+      "c3": 3
+     },
+     "labels": {
+      "c1": {
+       "en": "CS 0.6 s, US at 0.5 s",
+       "ru": "знак 0.6 с, струя в 0.5 с"
+      },
+      "c2": {
+       "en": "CS 0.5 s, US at 0.5 s",
+       "ru": "знак 0.5 с, струя в 0.5 с"
+      },
+      "c3": {
+       "en": "CS 0.2 s, US at 0.5 s",
+       "ru": "знак 0.2 с, струя в 0.5 с"
+      }
+     }
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.both",
+    "also": [
+     "c.trace",
+     "c.procT"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "proc",
+     "step": 1
+    }
+   },
+   {
+    "id": "s1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.expect",
+    "also": [
+     "c.cnv"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "s2",
+    "question": "q5",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.guardT",
+    "also": [
+     "c.expect"
+    ],
+    "needs": [
+     "s1"
+    ],
+    "shows": {
+     "plate": "guard",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "guard",
+     "ask": {
+      "what": "frac",
+      "i": 1
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "s3",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.guardT",
+    "also": [
+     "c.expect"
+    ],
+    "needs": [
+     "s2"
+    ],
+    "shows": {
+     "plate": "guard",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "guard",
+     "ask": {
+      "what": "resets"
+     },
+     "options": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "choices": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "values": {
+      "t1": 1,
+      "t2": 2,
+      "t3": 3
+     },
+     "labels": {
+      "t1": {
+       "en": "missing at 0.2 s",
+       "ru": "нет в 0.2 с"
+      },
+      "t2": {
+       "en": "missing at 0.4 s",
+       "ru": "нет в 0.4 с"
+      },
+      "t3": {
+       "en": "missing at 0.9 s",
+       "ru": "нет в 0.9 с"
+      }
+     }
+    }
+   },
+   {
+    "id": "s4",
+    "question": "q5",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.trialT",
+    "also": [
+     "c.purk",
+     "c.release"
+    ],
+    "needs": [
+     "s3"
+    ],
+    "shows": {
+     "plate": "trial",
+     "step": 0
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "trial",
+     "ask": {
+      "what": "events"
+     },
+     "items": [
+      "guard",
+      "onset",
+      "peak",
+      "end"
+     ],
+     "values": {
+      "guard": "guard",
+      "onset": "onset",
+      "peak": "peak",
+      "end": "end"
+     },
+     "labels": {
+      "guard": {
+       "en": "the guard holds the alarm",
+       "ru": "охрана держит тревогу"
+      },
+      "onset": {
+       "en": "the blink starts",
+       "ru": "моргание начинается"
+      },
+      "peak": {
+       "en": "the blink peaks",
+       "ru": "моргание на пике"
+      },
+      "end": {
+       "en": "the guard lets go",
+       "ru": "охрана отпускает"
+      }
+     }
+    }
+   },
+   {
+    "id": "s5",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.cnv",
+    "also": [
+     "c.trialT",
+     "c.both"
+    ],
+    "needs": [
+     "s4"
+    ],
+    "shows": {
+     "plate": "trial",
+     "step": 0
+    }
    }
   ],
   "edges": []
@@ -812,7 +1313,35 @@
    "k4.body": "Our sketch: the signal is drive above a threshold, minus a timed inhibition. An unpredicted reward bursts at 0.8.",
    "k5.title": "The burst moves back",
    "k5.body": "After training the cue drives P = W_SP W_iS. Compute the burst the cue itself now gives.",
-   "k5.ask": "Burst at the trained cue"
+   "k5.ask": "Burst at the trained cue",
+   "q4.label": "One design, when and where",
+   "q4.hook": "Why one design twice?",
+   "q4.hookBody": "A gradient of rates times long waits as a gradient of scales spans wide spaces; a gap between cue and puff needs the hippocampus.",
+   "p1.title": "Ripples in one pond",
+   "p1.body": "Figure asks whether timing and places share a trick. Ground: one gradient along the hippocampus, of rates for when and of scales for where.",
+   "p2.title": "Slow sites peak late",
+   "p2.body": "Without learning, sites at rates 4, 2 and 1 per s peak at 0.116, 0.208 and 0.375 s, ever wider and lower.",
+   "p3.title": "The slowest site",
+   "p3.body": "Halve the rate once more. Compute when the site at 0.5 per s peaks: slow sites reach the long delays.",
+   "p3.ask": "Peak time at rate 0.5",
+   "p4.title": "A missing plank",
+   "p4.body": "The puff comes at 0.5 s. In which trial does the tone end before it, leaving a stimulus-free gap to bridge?",
+   "p5.title": "The hippocampus bridges gaps",
+   "p5.body": "Only the 0.2 s tone leaves a gap of 0.3 s. Both procedures need the cerebellum; the trace one also the hippocampus.",
+   "q5.label": "Guarding the wait",
+   "q5.hook": "When is absence a failure?",
+   "q5.hookBody": "A timed signal holds the orienting alarm through the whole wait and peaks at the reward; the cerebellum times the act itself.",
+   "s1.title": "A watchdog on a leash",
+   "s1.body": "Figure asks when to give up. Ground: not while the reward is due; one rising signal guards the wait and peaks on time.",
+   "s2.title": "Present all along",
+   "s2.body": "Trained at 0.4 s, the response peaks at 0.379 s. Compute its size at 0.2 s as a fraction of that peak.",
+   "s2.ask": "Fraction of the peak at 0.2 s",
+   "s3.title": "Expected or unexpected?",
+   "s3.body": "The guard holds from 0.159 to 0.743 s. A reward fails to come. At which moment does its absence reset attention?",
+   "s4.title": "Two timers in one trial",
+   "s4.body": "Trained at 0.5 s: the hippocampal guard and the cerebellar blink. Put the four events of one trial in their order in time.",
+   "s5.title": "Attention held, act timed",
+   "s5.body": "The guard comes first and goes last; the blink starts and peaks inside it. The CNV is predicted to mark this timed wait."
   },
   "ru": {
    "title": "Обучение, рассчитанное во времени",
@@ -860,7 +1389,35 @@
    "k4.body": "Наш набросок: сигнал — это возбуждение выше порога минус торможение во времени. Непредсказанная награда даёт всплеск 0.8.",
    "k5.title": "Всплеск сдвигается назад",
    "k5.body": "После обучения знак даёт P = W_SP W_iS. Посчитайте всплеск, который теперь даёт сам знак.",
-   "k5.ask": "Всплеск на обученном знаке"
+   "k5.ask": "Всплеск на обученном знаке",
+   "q4.label": "Один замысел: когда и где",
+   "q4.hook": "Зачем один замысел дважды?",
+   "q4.hookBody": "Градиент скоростей отмеряет долгие ожидания, как градиент масштабов охватывает широкие места; пауза между знаком и струёй требует гиппокампа.",
+   "p1.title": "Круги в одном пруду",
+   "p1.body": "Фигура спрашивает, общий ли приём у времени и места. Фон: один градиент вдоль гиппокампа, скоростей для «когда» и масштабов для «где».",
+   "p2.title": "Медленные узлы поздние",
+   "p2.body": "Без обучения узлы со скоростями 4, 2 и 1 в секунду достигают пика в 0.116, 0.208 и 0.375 с, всё шире и ниже.",
+   "p3.title": "Самый медленный узел",
+   "p3.body": "Уменьшите скорость ещё вдвое. Посчитайте, когда достигает пика узел со скоростью 0.5: медленные узлы дотягиваются до долгих задержек.",
+   "p3.ask": "Время пика при скорости 0.5",
+   "p4.title": "Мост без доски",
+   "p4.body": "Струя приходит в 0.5 с. В какой пробе звук кончается раньше, оставляя пустую паузу, которую надо перекрыть?",
+   "p5.title": "Гиппокамп перекрывает паузы",
+   "p5.body": "Только звук в 0.2 с оставляет паузу 0.3 с. Обеим процедурам нужен мозжечок; следовой ещё и гиппокамп.",
+   "q5.label": "Охрана ожидания",
+   "q5.hook": "Когда отсутствие — провал?",
+   "q5.hookBody": "Сигнал во времени сдерживает тревогу ориентировки всё ожидание и достигает пика к награде; мозжечок рассчитывает само действие.",
+   "s1.title": "Сторож на поводке",
+   "s1.body": "Фигура спрашивает, когда сдаться. Фон: не пока награда ожидается; один растущий сигнал охраняет ожидание и достигает пика вовремя.",
+   "s2.title": "Есть всё время",
+   "s2.body": "После обучения на 0.4 с отклик достигает пика в 0.379 с. Посчитайте его величину в 0.2 с как долю этого пика.",
+   "s2.ask": "Доля пика в 0.2 с",
+   "s3.title": "Ожидаемое или нет?",
+   "s3.body": "Охрана держится с 0.159 до 0.743 с. Награда не приходит. В какой момент её отсутствие сбрасывает внимание?",
+   "s4.title": "Два таймера в пробе",
+   "s4.body": "Обучение на 0.5 с: охрана гиппокампа и моргание мозжечка. Расставьте четыре события одной пробы по времени.",
+   "s5.title": "Внимание держится, действие вовремя",
+   "s5.body": "Охрана приходит первой и уходит последней; моргание начинается и достигает пика внутри неё. Такое ожидание должна отмечать УНВ."
   }
  }
 }

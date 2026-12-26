@@ -25,6 +25,9 @@ import { slicing, recallOrder } from '../../../core/cmrb/c17-wm.js';
 import { gatedStore } from '../../../core/cmrb/c19-pfc.js';
 import { makeKind, num, isNum, isNums } from './cmrb-view.js';
 import { masked } from './cmrb-mask.js';
+// lesson u17 additions (models spans, numbers)
+import { attention, thetaPath, general, primacySpan } from '../../../core/cmrb/wm.js';
+import { numberDiscrimination, espan } from '../../../core/cmrb/audio.js';
 
 const ours = { en: 'Our toy gradient and threshold; times computed from the wave.', ru: 'Градиент и порог наши; времена посчитаны по волне.' };
 const oursW = { en: 'Our toy shunt w; every share computed.', ru: 'Наш игрушечный шунт w; каждая доля посчитана.' };
@@ -113,6 +116,70 @@ const MODELS = {
     },
   },
 };
+/**
+ * Added for the extended lesson u17 (models are only added here, never changed):
+ * model "spans" (wm.js attention, thetaPath, general, primacySpan): { u1, uInf, phi, r, M, isolate, boost }   entry strengths
+ *   u_i = u1 φ^(i−1) + u∞(1 − φ^(i−1)), normalization path θ_i = r^(i−1), ceiling M. Step 0 the store after as many items as
+ *   still form a primacy gradient (the transient span), 1 after one more; 2 nine items; 3 nine items with item `isolate`
+ *   entered `boost` times as strongly (von Restorff).   asks (value): { what: 'span' } · { what: 'x', i, isolated }
+ * model "numbers" (audio.js numberDiscrimination, espan): { pairs: [[a, b]], words: [[number words]] }   step 0 each pair's
+ *   ratio; 1 its d′ in our log-scale code (sd 0.2); 2 the place-value map: a digit word picks a strip, a place word its stream.
+ *   asks (order) { what: 'hardest' }: pair numbers (from 1), hardest first · (value) { what: 'value', i } · { what: 'dprime', i }
+ */
+const NUMWORD = { one: 'один', two: 'два', three: 'три', four: 'четыре', five: 'пять', six: 'шесть', seven: 'семь', eight: 'восемь', nine: 'девять', ty: 'десят', hundred: 'сто', thousand: 'тысяча' };
+// short stage labels (the words themselves are printed in a formal line)
+const NUMSHORT = { hundred: 'hun', thousand: 'thou' };
+const NUMSHORT_RU = { hundred: 'сто', thousand: 'тыс' };
+const spanStore = (p, j, isolated) => {
+  const u = attention({ u1: p.u1, uInf: p.uInf, phi: p.phi }, 12).map((v, k) => (isolated && k === p.isolate - 1 ? v * p.boost : v));
+  return general(u, thetaPath(p.r, 12), p.M, j);
+};
+const tmsOf = (p) => primacySpan(attention({ u1: p.u1, uInf: p.uInf, phi: p.phi }, 12), thetaPath(p.r, 12), p.M);
+Object.assign(MODELS, {
+  spans: {
+    check: (p) => (isNum(p.u1, 0.1, 5) && isNum(p.uInf, 0, 5) && isNum(p.phi, 0.05, 0.99) && isNum(p.r, 0.05, 0.99) && isNum(p.M, 0.5, 10) && Number.isInteger(p.isolate) && p.isolate >= 2 && p.isolate <= 8 && isNum(p.boost, 1.05, 4) && tmsOf(p) < 9 ? [] : ['a spans plate has u1, u∞, φ, r, a ceiling M, an isolated item 2 to 8 and its boost']),
+    steps: () => 3,
+    view(p, { step, hide }, key) {
+      const tms = tmsOf(p); const j = [tms, tms + 1, 9, 9][step];
+      const x = spanStore(p, j, step === 3);
+      const bars = x.map((v, i) => ({ id: `x${i}`, label: { en: `${i + 1}`, ru: `${i + 1}` }, value: v, shown: num(v, 3), tone: step === 3 && i === p.isolate - 1 ? 'gold' : 'mercury' }));
+      const lines = ['x_i(j) = u_i Π_{k>i} w_k, u_i = u₁ φ^(i−1) + u∞(1 − φ^(i−1))', step === 3 ? `item ${p.isolate} entered ${num(p.boost, 1)} times as strongly` : `u₁ = ${p.u1}, u∞ = ${p.uInf}, φ = ${p.phi}, θ_i = ${p.r}^(i−1), M = ${p.M}`];
+      return { lines, bars: masked(bars, key), max: 1, caption: oursW, cue: ['a primacy gradient', 'one item more', 'a list of nine', 'one item stands out'][step] };
+    },
+    answer(p, a) {
+      if (a?.what === 'span') return tmsOf(p);
+      if (a?.what === 'x' && Number.isInteger(a.i) && a.i >= 1 && a.i <= 9) return spanStore(p, 9, Boolean(a.isolated))[a.i - 1];
+      return null;
+    },
+  },
+  numbers: {
+    check: (p) => (Array.isArray(p.pairs) && p.pairs.length >= 2 && p.pairs.length <= 4 && p.pairs.every((q) => isNums(q, 1, 99, 2, 2) && q[0] < q[1]) && Array.isArray(p.words) && p.words.length >= 2 && p.words.length <= 5 && p.words.every((w) => { try { espan(w); return w.every((x) => Object.hasOwn(NUMWORD, x)); } catch { return false; } }) ? [] : ['a numbers plate has 2 to 4 pairs a < b and 2 to 5 number words (a digit word, then ty, hundred or thousand)']),
+    steps: () => 2,
+    view(p, { step, hide }, key) {
+      const pairName = (q) => ({ en: `${q[0]} vs ${q[1]}`, ru: `${q[0]} и ${q[1]}` });
+      let bars; let lines;
+      if (step < 2) {
+        const away = step === 1 && hide?.what === 'hardest';
+        bars = p.pairs.map((q, i) => { const d = numberDiscrimination(q[0], q[1]); const v = step ? d.dprime : d.ratio; return { id: `q${i}`, label: pairName(q), value: away ? NaN : v, shown: away ? '?' : num(v, 2), tone: step ? 'gold' : 'sand', hi: away }; });
+        lines = step ? ['d′ = |ln(b/a)| / (σ √2), σ = 0.2 (our code)'] : ['ratio b/a of each pair'];
+      } else {
+        bars = p.words.map((w, i) => { const v = espan(w).value; return { id: `w${i}`, label: { en: w.map((x) => NUMSHORT[x] ?? x).join('+'), ru: w.map((x) => NUMSHORT_RU[x] ?? NUMWORD[x]).join('+') }, value: v, shown: num(v, 0), tone: 'gold' }; });
+        lines = ['digit word → strip d, place word → stream s: value = d · 10^s', `words: ${p.words.map((w) => w.join(' + ')).join(' · ')}`];
+      }
+      return { lines, bars: masked(bars, key), max: step === 2 ? Math.max(...p.words.map((w) => espan(w).value)) : Math.max(...p.pairs.map((q) => numberDiscrimination(q[0], q[1])[step ? 'dprime' : 'ratio'])), caption: { en: 'Our toy number line and place map; every value computed.', ru: 'Наша игрушечная числовая линия и карта разрядов; каждое значение посчитано.' }, cue: ['how far apart, as a ratio', 'how easy to tell apart', 'place value'][step] };
+    },
+    answer(p, a) {
+      if (a?.what === 'value' && Number.isInteger(a.i) && a.i >= 1 && a.i <= p.words.length) return espan(p.words[a.i - 1]).value;
+      if (a?.what === 'dprime' && Number.isInteger(a.i) && a.i >= 1 && a.i <= p.pairs.length) return numberDiscrimination(...p.pairs[a.i - 1]).dprime;
+      return null;
+    },
+    order(p, a, values) {
+      if (a?.what !== 'hardest') return null;
+      const d = p.pairs.map((q) => numberDiscrimination(q[0], q[1]).dprime); if (new Set(d.map((v) => v.toFixed(9))).size !== d.length) return null;
+      return d.map((v, i) => [v, i + 1]).sort((x, y) => x[0] - y[0]).map(([, i]) => i).filter((i) => values.includes(i));
+    },
+  },
+});
 const model = (p) => MODELS[p?.model ?? 'readout'] ?? null;
 const keyOf = (p, a) => { if (!a) return null; try { const v = model(p).answer(p, a); return typeof v === 'number' ? v : null; } catch { return null; } };
 

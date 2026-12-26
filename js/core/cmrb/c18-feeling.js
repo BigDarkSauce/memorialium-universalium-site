@@ -209,3 +209,48 @@ export function hearth({ trials = 0, D = 1, J = 0, dI = 0, I = 1, A = 1, B = 1 }
     fear: d ? d.on : 0, relief: d ? d.rebound : 0, novelty, flips: J > 0 && novelty > 0, A,
   };
 }
+
+// --- lesson u18 additions: the macrocircuit's firing order, and a felt versus an unfelt emotion [toys, ours] -----------------
+
+/**
+ * The CogEM macrocircuit as a chain (ch13.A, lesson u18) [toy, ours]: after `trials` pairings (cogem.js pairing) the bell
+ * alone starts the object category charging; each stage charges as x(t) = s (1 - e^-(t - t0)) from the moment the stage
+ * before it fires, and fires on reaching its threshold, after tau = -ln(1 - theta/s) (never if s <= theta). Sources: object
+ * s = 1; value s = D w (the conditioned reinforcer, gated by the drive); object-value s = 1 + z D w against pairing's theta
+ * (polyvalent: object input alone only primes); action s = 1. [ours] stage threshold 0.5.
+ * @param {{ trials?: number, D?: number, theta?: number }} [o]
+ * @returns {{ stages: Array<{ id: 'object'|'value'|'ov'|'motor', s: number, theta: number, t: number|null }>, w: number, z: number }}
+ */
+export function cogemChain({ trials = 6, D = 1, theta = 0.5 } = {}) {
+  const p = pairing({ trials, D });
+  const w = p.w[0]; const z = p.z[0];
+  const spec = [['object', 1, theta], ['value', D * w, theta], ['ov', 1 + z * D * w, p.theta], ['motor', 1, theta]];
+  let t0 = 0; const stages = [];
+  for (const [id, s, th] of spec) {
+    const t = t0 === null || !(s > th) ? null : t0 - Math.log(1 - th / s);
+    stages.push({ id, s, theta: th, t });
+    t0 = t;
+  }
+  return { stages, w, z };
+}
+
+/**
+ * A felt and an unfelt emotion (ch13.V, lesson u18) [toy, ours]: the bell alone after pairing. The value category (amygdala)
+ * gets D w o from the object category o; the object-value cell (orbitofrontal) gets 1 + z v and is active at pairing's theta;
+ * its feedback a [ov - theta]+ adds to the object category unless that path is cut. At rest
+ * o = 1 + a [1 + z D w o - theta]+, so while the cell is active o = (1 + a (1 - theta))/(1 - a z D w). A cognitive-emotional
+ * resonance (the conscious feeling of our toy) needs the cell active AND its feedback amplifying the object (o > 1); cut
+ * feedback leaves a value response with no resonance; a sated drive leaves the cell below theta. [ours] a = 0.5.
+ * @param {{ trials?: number, D?: number, cut?: boolean, a?: number }} [o]
+ * @returns {{ object: number, value: number, ov: number, active: boolean, resonates: boolean, theta: number, w: number, z: number }}
+ */
+export function feeling({ trials = 6, D = 1, cut = false, a = 0.5 } = {}) {
+  const p = pairing({ trials, D });
+  const w = p.w[0]; const z = p.z[0]; const k = a * z * D * w;
+  if (!cut && !(k < 1)) throw new RangeError(`feeling: the loop gain a z D w must stay below 1 (got ${k})`);
+  let o = 1;
+  if (!cut && 1 + z * D * w >= p.theta) o = (1 + a * (1 - p.theta)) / (1 - k);
+  const value = D * w * o; const ov = 1 + z * value;
+  const active = ov >= p.theta;
+  return { object: o, value, ov, active, resonates: !cut && active && o > 1, theta: p.theta, w, z };
+}

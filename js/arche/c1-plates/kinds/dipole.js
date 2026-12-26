@@ -59,6 +59,28 @@ const MODELS = {
     bar: (p, a) => (a?.what === 'on' ? `on${a.i - 1}` : null),
   },
 };
+/**
+ * Added for the extended lesson u18 (models are only added here, never changed):
+ * model "excitability" (dipole.js invertedUThreshold, invertedUSlope): { A, B, G, levels: [I] }   f(w) = [w − Γ]⁺, Γ = G. Step 0
+ *   the smallest phasic input that gets any response at each arousal level, J* = [Γ − I]⁺; 1 the gain just above it,
+ *   A²B/(A + f(I))². Under-aroused: a high threshold, then full gain; over-aroused: no threshold, little gain.
+ *   asks (value): { what: 'threshold', i } · { what: 'slope', i }
+ */
+Object.assign(MODELS, {
+  excitability: {
+    check: (p) => (pos(p.A) && pos(p.B) && isNum(p.G, 0, 10) && isNums(p.levels, 0, 100, 2, 5) ? [] : ['an excitability plate has A, B > 0, a threshold G and 2 to 5 arousal levels']),
+    steps: () => 1,
+    view(p, step) {
+      const bars = p.levels.map((I, i) => { const v = step ? D.invertedUSlope(p, I) : D.invertedUThreshold(p, I); return { id: `${step ? 's' : 't'}${i}`, label: { en: `I = ${I}`, ru: `I = ${I}` }, value: v, shown: num(v), tone: step ? 'gold' : 'sand' }; });
+      return { lines: [`f(w) = [w − Γ]⁺ in each channel, Γ = ${p.G}; arousal I = ${p.levels.join(', ')}`, step ? 'gain just above threshold: A²B/(A + f(I))²' : 'smallest phasic input that gets a response: J* = [Γ − I]⁺'], bars, max: Math.max(1, ...bars.map((b) => b.value)), caption: ours, cue: step ? 'how sharply each level answers' : 'how much it takes to answer at all' };
+    },
+    answer(p, a) {
+      if (!(Number.isInteger(a?.i) && a.i >= 1 && a.i <= p.levels.length)) return null;
+      return a.what === 'threshold' ? D.invertedUThreshold(p, p.levels[a.i - 1]) : a.what === 'slope' ? D.invertedUSlope(p, p.levels[a.i - 1]) : null;
+    },
+    bar: (p, a) => ({ threshold: `t${a?.i - 1}`, slope: `s${a?.i - 1}` }[a?.what] ?? null),
+  },
+});
 const model = (p) => MODELS[p?.model] ?? null;
 
 export const { KIND, check, steps, answer, test, order, facts, draw, view, askBar } = makeKind({

@@ -7,16 +7,16 @@
   "ru"
  ],
  "source": {
-  "name": "Wikipedia: Attention; Wikipedia: Change blindness; Wikipedia: Visual crowding; Wikipedia: Hemispatial neglect; Wikipedia: Saccade; Wikipedia: Two-streams hypothesis",
-  "hash": "5da05d4c754f2899",
-  "unit": "Conscious Mind, Resonant Brain lessons, u10: Conscious seeing and invariant recognition. Film: c10. Pages: 1 Attention (revision 1393127348), 2 Change blindness (revision 1388213332), 3 Visual crowding (revision 1375825038), 4 Hemispatial neglect (revision 1390559920), 5 Saccade (revision 1374500057), 6 Two-streams hypothesis (revision 1386974771)",
+  "name": "Wikipedia: Attention; Wikipedia: Change blindness; Wikipedia: Visual crowding; Wikipedia: Hemispatial neglect; Wikipedia: Saccade; Wikipedia: Two-streams hypothesis; Wikipedia: Visual agnosia",
+  "hash": "fa1cc72a7b4318dd",
+  "unit": "Conscious Mind, Resonant Brain lessons, u10: Conscious seeing and invariant recognition. Film: c10. Pages: 1 Attention (revision 1393127348), 2 Change blindness (revision 1388213332), 3 Visual crowding (revision 1375825038), 4 Hemispatial neglect (revision 1390559920), 5 Saccade (revision 1374500057), 6 Two-streams hypothesis (revision 1386974771), 7 Visual agnosia (revision 1376677407)",
   "url": "https://en.wikipedia.org/w/index.php?title=Attention&oldid=1393127348",
   "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
   "path": "examples/cmrb/units/u10.source.json"
  },
  "attribution": {
-  "en": "Quotes from the English Wikipedia articles \"Attention\" (revision 1393127348), \"Change blindness\" (revision 1388213332), \"Visual crowding\" (revision 1375825038), \"Hemispatial neglect\" (revision 1390559920), \"Saccade\" (revision 1374500057), \"Two-streams hypothesis\" (revision 1386974771), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
-  "ru": "Цитаты из статей английской Википедии «Attention» (правка 1393127348), «Change blindness» (правка 1388213332), «Visual crowding» (правка 1375825038), «Hemispatial neglect» (правка 1390559920), «Saccade» (правка 1374500057), «Two-streams hypothesis» (правка 1386974771), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+  "en": "Quotes from the English Wikipedia articles \"Attention\" (revision 1393127348), \"Change blindness\" (revision 1388213332), \"Visual crowding\" (revision 1375825038), \"Hemispatial neglect\" (revision 1390559920), \"Saccade\" (revision 1374500057), \"Two-streams hypothesis\" (revision 1386974771), \"Visual agnosia\" (revision 1376677407), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Attention» (правка 1393127348), «Change blindness» (правка 1388213332), «Visual crowding» (правка 1375825038), «Hemispatial neglect» (правка 1390559920), «Saccade» (правка 1374500057), «Two-streams hypothesis» (правка 1386974771), «Visual agnosia» (правка 1376677407), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
  },
  "pattern": {
   "id": "C1"
@@ -127,6 +127,148 @@
      10
     ],
     "resonance": 0.3
+   },
+   {
+    "id": "focus",
+    "kind": "shroud",
+    "label": {
+     "en": "A spotlight on one surface",
+     "ru": "Луч на одной поверхности"
+    },
+    "model": "focus",
+    "boost": 3,
+    "others": [
+     1,
+     4,
+     9
+    ]
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I learned the cup on the table. Must I learn it again on the shelf, and again on the floor?",
+       "ru": "Я выучила чашку на столе. Учить её заново на полке и снова на полу?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "A seal for every place would never end. The what stream keeps one category for the cup, wherever it stands.",
+       "ru": "Печать для каждого места не кончилась бы никогда. Поток «что» хранит одну категорию чашки, где бы она ни стояла."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then how do I reach for it?",
+       "ru": "Как же я тогда тянусь к ней?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "The where stream keeps its place, measured from the head, and moves it before the eyes even land.",
+       "ru": "Поток «где» хранит её место, отсчитанное от головы, и переносит его ещё до того, как глаза приземлятся."
+      }
+     }
+    ]
+   },
+   {
+    "id": "views",
+    "kind": "shroud",
+    "label": {
+     "en": "A seal and a map table",
+     "ru": "Печать и карта на столе"
+    },
+    "model": "views",
+    "shape": [
+     1,
+     1,
+     0,
+     1
+    ],
+    "places": [
+     2,
+     5,
+     10
+    ]
+   },
+   {
+    "id": "remap",
+    "kind": "shroud",
+    "label": {
+     "en": "A tracing sheet pinned while the lens moves",
+     "ru": "Калька прижата, пока движется линза"
+    },
+    "model": "remap",
+    "retinal": 8,
+    "eye": -3,
+    "saccade": 6
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A friend after a stroke sees a cup clearly but cannot say what it is.",
+       "ru": "Подруга после инсульта ясно видит чашку, но не может сказать, что это."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Seeing and knowing ring in two towers: one with the surface, one with the category. Usually they ring in step.",
+       "ru": "Видение и знание звонят в двух башнях: одна с поверхностью, другая с категорией. Обычно они звонят в такт."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And if one tower falls?",
+       "ru": "А если одна башня рухнет?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then you see without knowing, or know without seeing that half of the world.",
+       "ru": "Тогда видишь, не зная, или знаешь, не видя ту половину мира."
+      }
+     }
+    ]
+   },
+   {
+    "id": "towers",
+    "kind": "shroud",
+    "label": {
+     "en": "Two bell towers ringing in step",
+     "ru": "Две колокольни звонят в такт"
+    },
+    "model": "towers",
+    "cases": [
+     "none",
+     "it",
+     "ppc"
+    ],
+    "dw": 4,
+    "Ks": [
+     3,
+     1.5
+    ]
    }
   ]
  },
@@ -246,6 +388,60 @@
     "type": "claim",
     "name": "our shares: each of the regions lit at once gets an equal normalized part; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.focus",
+    "type": "claim",
+    "name": "our surface attention: one input multiplied by 3 in a normalizing field of others; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.kinds",
+    "type": "claim",
+    "name": "attention to regions of space, to features or to whole objects",
+    "provenance": "SOURCE",
+    "quote": "Spatial, feature-based, and object-based attention – prioritizing regions in space, particular features (e.g., color, motion), or whole objects.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.dorsal",
+    "type": "claim",
+    "name": "the dorsal stream processes where an object is",
+    "provenance": "SOURCE",
+    "quote": "The dorsal stream (or, \"where pathway\") leads to the parietal lobe, which is involved with processing the object's spatial location relative to the viewer and with speech repetition.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.views",
+    "type": "claim",
+    "name": "our shape of four cells at several places, ART 1 at ρ = 0.9; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.remap",
+    "type": "claim",
+    "name": "our one-dimensional saccade: retinal 8°, eye −3°, saccade 6°; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.agn",
+    "type": "claim",
+    "name": "visual agnosia: objects seen but not recognised",
+    "provenance": "SOURCE",
+    "quote": "Visual agnosia is an impairment in recognition of visually presented objects.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.towers",
+    "type": "claim",
+    "name": "our logic of the two resonances, and two coupled bells for their synchrony; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -264,6 +460,14 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p6"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r4"
    }
   ],
   "nodes": [
@@ -279,6 +483,34 @@
     }
    },
    {
+    "id": "n6",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.focus",
+    "also": [
+     "c.kinds",
+     "c.att"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "focus",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "focus",
+     "ask": {
+      "what": "focus",
+      "i": 3
+     },
+     "digits": 3
+    }
+   },
+   {
     "id": "n2",
     "question": "q1",
     "kind": "run",
@@ -288,7 +520,7 @@
      "c.att"
     ],
     "needs": [
-     "n1"
+     "n6"
     ],
     "shows": {
      "plate": "race",
@@ -646,6 +878,255 @@
      "plate": "flicker",
      "step": 1
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.ventral",
+    "also": [
+     "c.dorsal"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.views",
+    "also": [
+     "c.ventral"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "views",
+     "step": 1
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.remap",
+    "also": [
+     "c.dorsal",
+     "c.sacc"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "remap",
+     "step": 0
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.remap",
+    "also": [
+     "c.sacc"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "remap",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "remap",
+     "ask": {
+      "what": "holds"
+     },
+     "options": [
+      "pred",
+      "late"
+     ],
+     "choices": [
+      "pred",
+      "late"
+     ],
+     "values": {
+      "pred": "predictive",
+      "late": "late"
+     },
+     "labels": {
+      "pred": {
+       "en": "remapped with the eye",
+       "ru": "переносится вместе с глазом"
+      },
+      "late": {
+       "en": "retina updated late",
+       "ru": "сетчатка обновлена поздно"
+      }
+     }
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.remap",
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "remap",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "remap",
+     "ask": {
+      "what": "head",
+      "when": "during",
+      "mode": "late"
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "p6",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.dorsal",
+    "also": [
+     "c.remap",
+     "c.ventral"
+    ],
+    "needs": [
+     "p5"
+    ],
+    "shows": {
+     "plate": "remap",
+     "step": 1
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.agn",
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.towers",
+    "also": [
+     "c.ventral"
+    ],
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "towers",
+     "step": 0
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "towers",
+     "ask": {
+      "what": "phase",
+      "i": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.agn",
+    "also": [
+     "c.towers"
+    ],
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "towers",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "towers",
+     "ask": {
+      "what": "agnosia"
+     },
+     "options": [
+      "none",
+      "it",
+      "ppc"
+     ],
+     "choices": [
+      "none",
+      "it",
+      "ppc"
+     ],
+     "values": {
+      "none": "none",
+      "it": "it",
+      "ppc": "ppc"
+     },
+     "labels": {
+      "none": {
+       "en": "nothing lesioned",
+       "ru": "без повреждения"
+      },
+      "it": {
+       "en": "temporal cortex lesioned",
+       "ru": "повреждена височная кора"
+      },
+      "ppc": {
+       "en": "parietal cortex lesioned",
+       "ru": "повреждена теменная кора"
+      }
+     }
+    }
+   },
+   {
+    "id": "r4",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.neglect",
+    "also": [
+     "c.agn",
+     "c.towers"
+    ],
+    "needs": [
+     "r3"
+    ],
+    "shows": {
+     "plate": "towers",
+     "step": 1
+    }
    }
   ],
   "edges": []
@@ -692,7 +1173,38 @@
    "k4.title": "How many is too many?",
    "k4.body": "Each region a flicker lights gets 1/(1 + n). A shroud needs 0.3. From how many regions on does none win one?",
    "k5.title": "Blind to the change",
-   "k5.body": "Four regions get 0.200 each, under 0.3: no shroud, no conscious change. Attention’s limits make change blindness."
+   "k5.body": "Four regions get 0.200 each, under 0.3: no shroud, no conscious change. Attention’s limits make change blindness.",
+   "n6.title": "A spotlight among nine",
+   "n6.body": "Surface attention multiplies one surface’s input by 3; nine others keep 1. Each share is I/(1 + ΣI). Compute the attended share.",
+   "n6.ask": "Attended share",
+   "q4.label": "What and where",
+   "q4.hook": "Where is the cup now?",
+   "q4.hookBody": "The what stream learns one invariant category instead of one per place; the where stream keeps the place, remapped before each saccade lands.",
+   "p1.title": "One cup, many places",
+   "p1.body": "Figure fears learning the cup anew at every place. Ground: the what stream keeps one category; the where stream keeps the place.",
+   "p2.title": "A seal for every place",
+   "p2.body": "Position-specific ART 1 learns 2 categories for 2 places and 10 for 10. One invariant category does for all, but cannot say where.",
+   "p3.title": "Measured from the head",
+   "p3.body": "The cup lies at 8° on the retina while the eye points at −3°: 5° from the head. A saccade of 6° is coming.",
+   "p4.title": "Which keeps the shroud?",
+   "p4.body": "The outflow command moves the eye signal at once. Which update keeps the shroud’s head-centred place during the saccade?",
+   "p5.title": "A shroud that jumps",
+   "p5.body": "If the retinal position updates only after the eye lands, where does the shroud sit during the saccade, in head-centred degrees?",
+   "p5.ask": "Head-centred place, late update",
+   "p6.title": "Remapped before landing",
+   "p6.body": "Predictive remapping keeps the shroud at 5°; a late update flings it to 11° and would reset the cup’s category. Where keeps place, what keeps identity.",
+   "q5.label": "Seeing and knowing",
+   "q5.hook": "Can one see unknowing?",
+   "q5.hookBody": "Knowing rides on a feature-category resonance with temporal cortex, seeing on a surface-shroud resonance with parietal cortex; they ring in step, and a lesion silences one.",
+   "r1.title": "Seen, yet unnamed",
+   "r1.body": "Figure’s friend sees a cup clearly but cannot say what it is. Ground: seeing and knowing ring in two towers that usually ring together.",
+   "r2.title": "Two bells in step",
+   "r2.body": "Our two resonances are bells whose frequencies differ by 4, coupled with strength K. Strongly enough coupled, they lock. At K = 3, compute the lag in radians.",
+   "r2.ask": "Locked lag at K = 3",
+   "r3.title": "Which brain sees unknowing?",
+   "r3.body": "Our logic: knowing needs V4 with temporal cortex, seeing needs V4 with parietal cortex. Which lesion leaves a cup seen but not recognised?",
+   "r4.title": "Agnosia and neglect",
+   "r4.body": "Without temporal cortex the cup is seen, not known: visual agnosia. Without parietal cortex it is known, not seen: neglect. At K = 1.5 the bells slip."
   },
   "ru": {
    "title": "Сознательное зрение и инвариантное узнавание",
@@ -735,7 +1247,38 @@
    "k4.title": "Сколько — это слишком?",
    "k4.body": "Каждая область, зажжённая мерцанием, получает 1/(1 + n). Покрову нужно 0.3. Начиная со скольких областей ни одна его не получит?",
    "k5.title": "Слепота к изменению",
-   "k5.body": "Четыре области получают по 0.200, меньше 0.3: нет покрова, нет осознанного изменения. Пределы внимания рождают слепоту к изменениям."
+   "k5.body": "Четыре области получают по 0.200, меньше 0.3: нет покрова, нет осознанного изменения. Пределы внимания рождают слепоту к изменениям.",
+   "n6.title": "Луч среди девяти",
+   "n6.body": "Внимание к поверхности умножает её вход на 3; у девяти других по 1. Каждая доля равна I/(1 + ΣI). Посчитайте долю под вниманием.",
+   "n6.ask": "Доля под вниманием",
+   "q4.label": "Что и где",
+   "q4.hook": "Где теперь чашка?",
+   "q4.hookBody": "Поток «что» учит одну инвариантную категорию вместо категории на каждое место; поток «где» хранит место и переносит его до конца каждой саккады.",
+   "p1.title": "Одна чашка, много мест",
+   "p1.body": "Фигура боится учить чашку заново на каждом месте. Фон: поток «что» хранит одну категорию; поток «где» хранит место.",
+   "p2.title": "Печать для каждого места",
+   "p2.body": "Привязанная к месту сеть учит 2 категории для 2 мест и 10 для 10. Одна инвариантная категория годится для всех, но не скажет где.",
+   "p3.title": "Отсчёт от головы",
+   "p3.body": "Чашка лежит на 8° на сетчатке, а глаз смотрит на −3°: 5° от головы. Готовится саккада на 6°.",
+   "p4.title": "Что удержит покров?",
+   "p4.body": "Исходящая команда сразу меняет сигнал глаза. Какое обновление удержит место покрова относительно головы во время саккады?",
+   "p5.title": "Покров, который прыгает",
+   "p5.body": "Если положение на сетчатке обновится лишь после приземления глаза, где окажется покров во время саккады, в градусах от головы?",
+   "p5.ask": "Место от головы, позднее обновление",
+   "p6.title": "Перенесён до приземления",
+   "p6.body": "Упреждающий перенос держит покров на 5°; позднее обновление бросает его на 11° и сбросило бы категорию чашки. «Где» хранит место, «что» хранит суть.",
+   "q5.label": "Видеть и знать",
+   "q5.hook": "Можно видеть, не зная?",
+   "q5.hookBody": "Знание держится на резонансе признаков и категорий с височной корой, видение — на резонансе поверхности и покрова с теменной; они звонят в такт, и повреждение глушит один.",
+   "r1.title": "Видит, но не называет",
+   "r1.body": "Подруга Фигуры ясно видит чашку, но не может сказать, что это. Фон: видение и знание звонят в двух башнях, обычно вместе.",
+   "r2.title": "Два колокола в такт",
+   "r2.body": "Наши два резонанса — колокола с разницей частот 4 и связью силы K. При достаточной связи они сцепляются. При K = 3 посчитайте сдвиг в радианах.",
+   "r2.ask": "Сдвиг при K = 3",
+   "r3.title": "Какой мозг видит, не зная?",
+   "r3.body": "Наша логика: знанию нужна V4 с височной корой, видению — V4 с теменной. Какое повреждение оставляет чашку видимой, но неузнанной?",
+   "r4.title": "Агнозия и игнорирование",
+   "r4.body": "Без височной коры чашку видно, но не узнать: зрительная агнозия. Без теменной её знают, но не видят: игнорирование. При K = 1.5 колокола срываются."
   }
  }
 }

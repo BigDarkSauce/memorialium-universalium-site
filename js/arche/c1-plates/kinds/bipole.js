@@ -17,6 +17,7 @@
 import * as K from '../../../core/cmrb/boundary.js';
 import { makeKind, num, isNum, isNums, pos } from './cmrb-view.js';
 import { masked } from './cmrb-mask.js';
+import { MORE as MORE_U7 } from './bipole-more.js';
 
 const L = (en, ru = en) => ({ en, ru });
 const tone = (v) => (v < 0 ? 'ice' : 'gold');
@@ -89,6 +90,8 @@ const MODELS = {
     bar: (p, a) => (a?.what === 'share' ? `c${a.cycle}g${a.i - 1}` : null),
   },
 };
+// u7 extension: models endgap, xjunction (documented in bipole-more.js)
+Object.assign(MODELS, MORE_U7);
 const model = (p) => MODELS[p?.model] ?? null;
 const answerOf = (p, a) => { try { return model(p).answer(p, a); } catch { return null; } };
 

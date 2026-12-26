@@ -187,3 +187,17 @@ export function crib({ eps, theta = 0.8, max = 1000 }) {
   for (let k = 1; k <= max; k++) { v += eps * (1 - v); z.push(v); if (v > theta) return { trials: k, z }; }
   return { trials: Infinity, z };
 }
+
+// --- delay and trace procedures (ch15.B) ---------------------------------------------------------------------------------------
+
+/**
+ * A conditioning trial by its timing: the CS lasts `cs` seconds from 0, the US starts at the ISI. If the CS is still on at US
+ * onset (cs >= isi) the procedure is delay conditioning; otherwise it is trace conditioning, with a stimulus-free trace interval
+ * isi - cs that the hippocampus has to bridge (ch15.B.1-2).
+ * @param {{ cs: number, isi: number }} o seconds @returns {{ gap: number, trace: boolean }}
+ */
+export function procedure({ cs, isi }) {
+  if (!(cs > 0) || !(isi > 0)) throw new RangeError('cs and isi must be positive');
+  const gap = Math.max(0, isi - cs);
+  return { gap, trace: gap > 0 };
+}

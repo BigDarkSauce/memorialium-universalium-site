@@ -7,16 +7,16 @@
   "ru"
  ],
  "source": {
-  "name": "Wikipedia: Adaptive resonance theory; Wikipedia: Self-organization; Wikipedia: Morphogen; Wikipedia: French flag model; Wikipedia: Turing pattern; Wikipedia: Reaction–diffusion system; Wikipedia: Hydra (genus); Wikipedia: Dictyostelium discoideum; Wikipedia: Measurement problem; Wikipedia: Complementarity (physics)",
-  "hash": "50ce729af6c49305",
-  "unit": "Conscious Mind, Resonant Brain lessons, u22: A universal developmental code. Film: c22. Pages: 1 Adaptive resonance theory (revision 1359592477), 2 Self-organization (revision 1370244345), 3 Morphogen (revision 1388109075), 4 French flag model (revision 1385142564), 5 Turing pattern (revision 1389769397), 6 Reaction–diffusion system (revision 1391214674), 7 Hydra (genus) (revision 1392239173), 8 Dictyostelium discoideum (revision 1392266939), 9 Measurement problem (revision 1386380610), 10 Complementarity (physics) (revision 1385895338)",
+  "name": "Wikipedia: Adaptive resonance theory; Wikipedia: Self-organization; Wikipedia: Morphogen; Wikipedia: French flag model; Wikipedia: Turing pattern; Wikipedia: Reaction–diffusion system; Wikipedia: Hydra (genus); Wikipedia: Dictyostelium discoideum; Wikipedia: Measurement problem; Wikipedia: Complementarity (physics); Wikipedia: Two-streams hypothesis",
+  "hash": "9f9f82cb15db7fac",
+  "unit": "Conscious Mind, Resonant Brain lessons, u22: A universal developmental code. Film: c22. Pages: 1 Adaptive resonance theory (revision 1359592477), 2 Self-organization (revision 1370244345), 3 Morphogen (revision 1388109075), 4 French flag model (revision 1385142564), 5 Turing pattern (revision 1389769397), 6 Reaction–diffusion system (revision 1391214674), 7 Hydra (genus) (revision 1392239173), 8 Dictyostelium discoideum (revision 1392266939), 9 Measurement problem (revision 1386380610), 10 Complementarity (physics) (revision 1385895338), 11 Two-streams hypothesis (revision 1386974771)",
   "url": "https://en.wikipedia.org/w/index.php?title=Adaptive_resonance_theory&oldid=1359592477",
   "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
   "path": "examples/cmrb/units/u22.source.json"
  },
  "attribution": {
-  "en": "Quotes from the English Wikipedia articles \"Adaptive resonance theory\" (revision 1359592477), \"Self-organization\" (revision 1370244345), \"Morphogen\" (revision 1388109075), \"French flag model\" (revision 1385142564), \"Turing pattern\" (revision 1389769397), \"Reaction–diffusion system\" (revision 1391214674), \"Hydra (genus)\" (revision 1392239173), \"Dictyostelium discoideum\" (revision 1392266939), \"Measurement problem\" (revision 1386380610), \"Complementarity (physics)\" (revision 1385895338), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
-  "ru": "Цитаты из статей английской Википедии «Adaptive resonance theory» (правка 1359592477), «Self-organization» (правка 1370244345), «Morphogen» (правка 1388109075), «French flag model» (правка 1385142564), «Turing pattern» (правка 1389769397), «Reaction–diffusion system» (правка 1391214674), «Hydra (genus)» (правка 1392239173), «Dictyostelium discoideum» (правка 1392266939), «Measurement problem» (правка 1386380610), «Complementarity (physics)» (правка 1385895338), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+  "en": "Quotes from the English Wikipedia articles \"Adaptive resonance theory\" (revision 1359592477), \"Self-organization\" (revision 1370244345), \"Morphogen\" (revision 1388109075), \"French flag model\" (revision 1385142564), \"Turing pattern\" (revision 1389769397), \"Reaction–diffusion system\" (revision 1391214674), \"Hydra (genus)\" (revision 1392239173), \"Dictyostelium discoideum\" (revision 1392266939), \"Measurement problem\" (revision 1386380610), \"Complementarity (physics)\" (revision 1385895338), \"Two-streams hypothesis\" (revision 1386974771), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Adaptive resonance theory» (правка 1359592477), «Self-organization» (правка 1370244345), «Morphogen» (правка 1388109075), «French flag model» (правка 1385142564), «Turing pattern» (правка 1389769397), «Reaction–diffusion system» (правка 1391214674), «Hydra (genus)» (правка 1392239173), «Dictyostelium discoideum» (правка 1392266939), «Measurement problem» (правка 1386380610), «Complementarity (physics)» (правка 1385895338), «Two-streams hypothesis» (правка 1386974771), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
  },
  "pattern": {
   "id": "C1"
@@ -157,6 +157,144 @@
        "ru": "Пока да. Те же законы, что строят мозаику или флаг, можно преподавать, и весы можно выровнять."
       }
      }
+    ]
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Why should a brain be conscious at all? Could it not just compute in the dark?",
+       "ru": "Зачем мозгу вообще сознание? Разве нельзя просто считать в темноте?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Each stream computes some things well and others badly; the gaps are closed stage by stage. Only a complete, stable stage resonates, and we are aware of it.",
+       "ru": "Каждый поток что-то считает хорошо, а что-то плохо; пробелы закрываются ступень за ступенью. Резонирует только полная, устойчивая ступень, и её мы осознаём."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "A signal lamp lit only when the bridge is complete?",
+       "ru": "Сигнальная лампа, которая горит, лишь когда мост достроен?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "And lit so that we may act on what it shows: to see in order to look and reach.",
+       "ru": "И горит, чтобы мы могли действовать по ней: видеть, чтобы смотреть и тянуться."
+      }
+     }
+    ]
+   },
+   {
+    "id": "rule",
+    "kind": "art-search",
+    "label": {
+     "en": "Many bells tuned to one bronze",
+     "ru": "Много колоколов из одной бронзы"
+    },
+    "model": "match",
+    "A": 0.5,
+    "B": 1,
+    "C": 1
+   },
+   {
+    "id": "rim",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "A signal lamp on a complete bridge",
+     "ru": "Сигнальная лампа на достроенном мосту"
+    },
+    "model": "polarity",
+    "arcs": 8,
+    "magnitude": 0.5
+   },
+   {
+    "id": "laws",
+    "kind": "morphogen",
+    "label": {
+     "en": "A library and a tailor",
+     "ru": "Библиотека и портной"
+    },
+    "model": "laws",
+    "e": 1,
+    "eps": 0.5,
+    "rho": 0.8,
+    "inputs": [
+     1,
+     0.3
+    ]
+   },
+   {
+    "id": "talk4",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "We know our tools far better than our minds. Is that a scale with tools on one pan and a mirror on the other?",
+       "ru": "Свои орудия мы знаем куда лучше, чем свой ум. Это весы с орудиями на одной чаше и зеркалом на другой?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Yes, and schools mostly add weight to the tools. The laws we met can be taught from vivid examples of seeing, hearing and feeling.",
+       "ru": "Да, и школа в основном добавляет груз орудиям. Законы, которые мы встретили, можно учить на ярких примерах зрения, слуха и чувства."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then I should simply learn more of everything?",
+       "ru": "Значит, надо просто больше узнавать обо всём?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "A shunting balance weighs proportions. Only more on the mirror’s pan moves it.",
+       "ru": "Шунтирующие весы взвешивают пропорции. Сдвигает их только добавка на чашу зеркала."
+      }
+     }
+    ]
+   },
+   {
+    "id": "pans",
+    "kind": "morphogen",
+    "label": {
+     "en": "Tools on one pan, a mirror on the other",
+     "ru": "Орудия на одной чаше, зеркало на другой"
+    },
+    "model": "pans",
+    "cases": [
+     [
+      9,
+      1
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      9,
+      9
+     ]
     ]
    }
   ]
@@ -317,6 +455,60 @@
     "type": "claim",
     "name": "our three memories: rates 10, 0.5 and 0.02 per unit time; settling times computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.reset",
+    "type": "claim",
+    "name": "ART compares the strength of a match with the vigilance",
+    "provenance": "SOURCE",
+    "quote": "After the input vector is classified, the reset module compares the strength of the recognition match to the vigilance parameter.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.ruleT",
+    "type": "claim",
+    "name": "our matching cell: A = 0.5, B = C = 1; the four cases computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.rimT",
+    "type": "claim",
+    "name": "our rim: 8 arcs of contrast 0.5 alternating in sign; the pieces of each boundary computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.where",
+    "type": "claim",
+    "name": "the dorsal stream was termed the where pathway",
+    "provenance": "SOURCE",
+    "quote": "It was initially termed the \"where\" pathway since it was thought that the dorsal stream processes information regarding the spatial properties of an object.",
+    "anchor": {
+     "page": 11
+    }
+   },
+   {
+    "id": "c.what",
+    "type": "claim",
+    "name": "the ventral stream is the what stream",
+    "provenance": "SOURCE",
+    "quote": "The dorsal stream is interconnected with the parallel ventral stream (the \"what\" stream) which runs downward from V1 into the temporal lobe.",
+    "anchor": {
+     "page": 11
+    }
+   },
+   {
+    "id": "c.lawsT",
+    "type": "claim",
+    "name": "our two learning laws: expectation 1, rate 0.5, vigilance 0.8, inputs 1 and 0.3; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.pansT",
+    "type": "claim",
+    "name": "our final balance: two kinds of knowledge as inputs of one shunting balance, A = B = 1; shares computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -335,6 +527,14 @@
    {
     "id": "q3",
     "answerNode": "k4"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p7"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r5"
    }
   ],
   "nodes": [
@@ -608,6 +808,367 @@
     "shows": {
      "plate": "talk2"
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.art",
+    "also": [
+     "c.compl"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.reset",
+    "also": [
+     "c.ruleT",
+     "c.art"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "rule",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "rule",
+     "ask": {
+      "what": "fires"
+     },
+     "options": [
+      "prime",
+      "match",
+      "mismatch"
+     ],
+     "choices": [
+      "prime",
+      "match",
+      "mismatch"
+     ],
+     "values": {
+      "prime": "prime",
+      "match": "match",
+      "mismatch": "mismatch"
+     },
+     "labels": {
+      "prime": {
+       "en": "an expectation alone",
+       "ru": "одно ожидание"
+      },
+      "match": {
+       "en": "a match",
+       "ru": "совпадение"
+      },
+      "mismatch": {
+       "en": "a mismatch",
+       "ru": "несовпадение"
+      }
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.rimT",
+    "also": [
+     "c.compl"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "rim",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "rim",
+     "ask": {
+      "what": "closed"
+     },
+     "options": [
+      "plus",
+      "minus",
+      "pooled"
+     ],
+     "choices": [
+      "plus",
+      "minus",
+      "pooled"
+     ],
+     "values": {
+      "plus": "plus",
+      "minus": "minus",
+      "pooled": "pooled"
+     },
+     "labels": {
+      "plus": {
+       "en": "the light-to-dark cells",
+       "ru": "клетки «светлое к тёмному»"
+      },
+      "minus": {
+       "en": "the dark-to-light cells",
+       "ru": "клетки «тёмное к светлому»"
+      },
+      "pooled": {
+       "en": "the cells that pool both",
+       "ru": "клетки, складывающие оба знака"
+      }
+     }
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.lawsT",
+    "also": [
+     "c.what",
+     "c.where"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "laws",
+     "step": 0
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.lawsT",
+    "also": [
+     "c.what",
+     "c.where"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "laws",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "laws",
+     "ask": {
+      "what": "learns",
+      "i": 2
+     },
+     "options": [
+      "what",
+      "where"
+     ],
+     "choices": [
+      "what",
+      "where"
+     ],
+     "values": {
+      "what": "what",
+      "where": "where"
+     },
+     "labels": {
+      "what": {
+       "en": "the What stream",
+       "ru": "поток «что»"
+      },
+      "where": {
+       "en": "the Where stream",
+       "ru": "поток «где»"
+      }
+     }
+    }
+   },
+   {
+    "id": "p6",
+    "question": "q4",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.lawsT",
+    "also": [
+     "c.where"
+    ],
+    "needs": [
+     "p5"
+    ],
+    "shows": {
+     "plate": "laws",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "laws",
+     "ask": {
+      "what": "where",
+      "i": 2
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "p7",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.compl",
+    "also": [
+     "c.lawsT",
+     "c.what",
+     "c.where"
+    ],
+    "needs": [
+     "p6"
+    ],
+    "shows": {
+     "plate": "laws",
+     "step": 2
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.selforg",
+    "also": [
+     "c.measure"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk4"
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.pansT",
+    "also": [],
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "pans",
+     "step": 0
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.pansT",
+    "also": [],
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "pans",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "pans",
+     "ask": {
+      "what": "share",
+      "i": 2,
+      "pan": "self"
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "r4",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.pansT",
+    "also": [],
+    "needs": [
+     "r3"
+    ],
+    "shows": {
+     "plate": "pans",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "pans",
+     "ask": {
+      "what": "level"
+     },
+     "options": [
+      "b1",
+      "b2",
+      "b3"
+     ],
+     "choices": [
+      "b1",
+      "b2",
+      "b3"
+     ],
+     "values": {
+      "b1": 1,
+      "b2": 2,
+      "b3": 3
+     },
+     "labels": {
+      "b1": {
+       "en": "tools 9, mirror 1",
+       "ru": "орудия 9, зеркало 1"
+      },
+      "b2": {
+       "en": "tools 18, mirror 2",
+       "ru": "орудия 18, зеркало 2"
+      },
+      "b3": {
+       "en": "tools 9, mirror 9",
+       "ru": "орудия 9, зеркало 9"
+      }
+     }
+    }
+   },
+   {
+    "id": "r5",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.selforg",
+    "also": [
+     "c.pansT",
+     "c.measure"
+    ],
+    "needs": [
+     "r4"
+    ],
+    "shows": {
+     "plate": "pans",
+     "step": 1
+    }
    }
   ],
   "edges": []
@@ -639,7 +1200,7 @@
    "m3.body": "An activator feeds itself; its inhibitor spreads faster. With Ax = 1, Ay = 2, Dx = 1, compute the Dy above which the flat tissue breaks.",
    "m3.ask": "Threshold for Dy",
    "m4.title": "Grow the hillside",
-   "m4.body": "With Dy = 20 the tissue makes 3 peaks on 30 cells and 5 on 60. How many peaks on 120 cells?",
+   "m4.body": "With Dy = 20 the tissue makes 3 peaks on 30 cells and 5 on 60 (RK4). How many peaks on 120 cells?",
    "m4.ask": "Peaks on 120 cells",
    "m5.title": "Peaks or proportions",
    "m5.body": "Reaction-diffusion keeps its own wavelength and adds peaks, like Hydra heads; the shunting code keeps proportions at any size.",
@@ -654,7 +1215,39 @@
    "k3.body": "Activity settles in 0.23 time units, the transmitter in 4.61. Compute how long the slowest memory, the trace, takes to settle.",
    "k3.ask": "Settling time of the trace",
    "k4.title": "Rebalancing the scales",
-   "k4.body": "We know our tools better than our minds. The laws that build a mosaic, a flag or a memory can be taught from vivid examples."
+   "k4.body": "We know our tools better than our minds. The laws that build a mosaic, a flag or a memory can be taught from vivid examples.",
+   "q4.label": "Why we are conscious",
+   "q4.hook": "Why not compute unaware?",
+   "q4.hookBody": "Every resonance obeys one matching rule; only complete stages resonate; complementary streams learn by complementary laws, and resonance binds us to act.",
+   "p1.title": "A lamp on the bridge",
+   "p1.body": "Figure asks why a brain is conscious. Ground: streams resolve uncertainty stage by stage; a complete, stable stage resonates, so that we can act.",
+   "p2.title": "One rule for every bell",
+   "p2.body": "A cell gets bottom-up input and a top-down expectation. Of these cases, which one makes it fire, as every resonance needs?",
+   "p3.title": "Which boundary is complete?",
+   "p3.body": "Round our gray disk the contrast flips sign on each of 8 arcs. Which cells draw one closed boundary that can resonate?",
+   "p4.title": "A library and a tailor",
+   "p4.body": "The What stream matches its input against an expectation; the Where stream measures their difference. Input 1 matches fully, input 0.3 poorly.",
+   "p5.title": "Who learns from a mismatch?",
+   "p5.body": "Give input 0.3 against the expectation 1. Which stream learns from it while the other learns nothing?",
+   "p6.title": "How much is learned?",
+   "p6.body": "The Where stream learns ε times the difference |e − i|. Compute what it learns from input 0.3.",
+   "p6.ask": "Where learns from 0.3",
+   "p7.title": "Complementary laws",
+   "p7.body": "What learns only in resonance, so it keeps its categories; Where learns from mismatch, so its maps stay calibrated. Neither can do the other’s job.",
+   "q5.label": "A final thought",
+   "q5.hook": "Tools or mirror?",
+   "q5.hookBody": "We know the external world better than ourselves. A balance read by the shunting law shows what rebalances it and what does not.",
+   "r1.title": "Tools and a mirror",
+   "r1.body": "Figure: we know our tools better than our minds. Ground: a scale with tools on one pan and a mirror on the other.",
+   "r2.title": "Two pans, one balance",
+   "r2.body": "Knowledge of the tools and of ourselves are two inputs of one shunting balance: 9 against 1, then 18 against 2, then 9 against 9.",
+   "r3.title": "Learn more of both",
+   "r3.body": "At 9 against 1 the tools take 0.9 of the balance. Double both pans to 18 against 2. Compute the mirror’s share now.",
+   "r3.ask": "The mirror’s share at 18 to 2",
+   "r4.title": "What rebalances it?",
+   "r4.body": "Which of the three balances leaves the two pans level?",
+   "r5.title": "Rebalancing ourselves",
+   "r5.body": "Doubling everything keeps the old proportion; only more knowledge of minds levels the pans. The same few laws, taught by vivid examples, can do it."
   },
   "ru": {
    "title": "Всеобщий код развития",
@@ -682,7 +1275,7 @@
    "m3.body": "Активатор питает сам себя; его тормоз растекается быстрее. При Ax = 1, Ay = 2, Dx = 1 посчитайте Dy, выше которого ровная ткань распадается.",
    "m3.ask": "Порог для Dy",
    "m4.title": "Расширьте склон",
-   "m4.body": "При Dy = 20 ткань даёт 3 пика на 30 клетках и 5 на 60. Сколько пиков на 120 клетках?",
+   "m4.body": "При Dy = 20 ткань даёт 3 пика на 30 клетках и 5 на 60 (RK4). Сколько пиков на 120 клетках?",
    "m4.ask": "Пиков на 120 клетках",
    "m5.title": "Пики или пропорции",
    "m5.body": "Реакция-диффузия держит свою длину волны и добавляет пики, как головы гидры; шунтирующий код хранит пропорции при любом размере.",
@@ -697,7 +1290,39 @@
    "k3.body": "Активность успокаивается за 0.23 единицы времени, медиатор за 4.61. Посчитайте, сколько успокаивается самая медленная память, след.",
    "k3.ask": "Время успокоения следа",
    "k4.title": "Выровнять весы",
-   "k4.body": "Свои инструменты мы знаем лучше, чем свой ум. Законы, строящие мозаику, флаг или память, можно учить на ярких примерах."
+   "k4.body": "Свои инструменты мы знаем лучше, чем свой ум. Законы, строящие мозаику, флаг или память, можно учить на ярких примерах.",
+   "q4.label": "Зачем нам сознание",
+   "q4.hook": "Почему не считать в темноте?",
+   "q4.hookBody": "Каждый резонанс подчиняется одному правилу совпадения; резонируют только полные ступени; дополнительные потоки учатся по дополнительным законам, а резонанс связывает нас с действием.",
+   "p1.title": "Лампа на мосту",
+   "p1.body": "Фигура спрашивает, зачем мозгу сознание. Фон: потоки снимают неопределённость ступень за ступенью; полная, устойчивая ступень резонирует, чтобы мы могли действовать.",
+   "p2.title": "Одно правило для всех",
+   "p2.body": "Клетка получает вход снизу и ожидание сверху. Какой из этих случаев заставляет её вспыхнуть, как нужно каждому резонансу?",
+   "p3.title": "Какая граница полная?",
+   "p3.body": "Вокруг нашего серого круга контраст меняет знак на каждой из 8 дуг. Какие клетки рисуют одну замкнутую границу, способную резонировать?",
+   "p4.title": "Библиотека и портной",
+   "p4.body": "Поток «что» сверяет вход с ожиданием; поток «где» меряет их разность. Вход 1 совпадает полностью, вход 0.3 плохо.",
+   "p5.title": "Кто учится на несовпадении?",
+   "p5.body": "Подайте вход 0.3 против ожидания 1. Какой поток учится на нём, пока другой не учится ничему?",
+   "p6.title": "Сколько выучено?",
+   "p6.body": "Поток «где» учит ε, умноженное на разность |e − i|. Посчитайте, что он выучит от входа 0.3.",
+   "p6.ask": "Выучено потоком «где» от 0.3",
+   "p7.title": "Дополнительные законы",
+   "p7.body": "Поток «что» учится только в резонансе и потому хранит свои категории; поток «где» учится на несовпадении, и его карты остаются выверенными. Ни один не заменит другой.",
+   "q5.label": "Последняя мысль",
+   "q5.hook": "Орудия или зеркало?",
+   "q5.hookBody": "Внешний мир мы знаем лучше, чем себя. Весы по закону шунтирования показывают, что их уравновешивает, а что нет.",
+   "r1.title": "Орудия и зеркало",
+   "r1.body": "Фигура: свои орудия мы знаем лучше, чем ум. Фон: весы с орудиями на одной чаше и зеркалом на другой.",
+   "r2.title": "Две чаши, одни весы",
+   "r2.body": "Знание орудий и знание себя — два входа одних шунтирующих весов: 9 против 1, затем 18 против 2, затем 9 против 9.",
+   "r3.title": "Узнать больше обо всём",
+   "r3.body": "При 9 против 1 орудия берут 0.9 весов. Удвойте обе чаши до 18 против 2. Посчитайте теперь долю зеркала.",
+   "r3.ask": "Доля зеркала при 18 к 2",
+   "r4.title": "Что их уравновешивает?",
+   "r4.body": "Какие из трёх весов оставляют обе чаши вровень?",
+   "r5.title": "Уравновесить себя",
+   "r5.body": "Удвоение всего сохраняет прежнюю пропорцию; чаши выравнивает только больше знания об уме. Те же немногие законы, преподанные на ярких примерах, могут это сделать."
   }
  }
 }

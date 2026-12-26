@@ -16,12 +16,25 @@
  *   whole line is captured   asks (value): { what: 'cycles' }
  * model "prime": { g, k }   one MT− direction under bottom-up input and top-down priming (ART Matching Rule): step 0 the four
  *   cases' outputs   asks (pick): { what: 'silent' } the one case with no output (values: 1..4)
+ * Added for u12's full coverage (2026-12-26), all computed by c12-motion.js, motion.js and gwave.js, our toy parameters:
+ * model "streams": {}   a form (orientation) cell and a motion (direction) cell: step 0 a vertical line moving right then left;
+ *   1 a 45° line moving right   asks (pick): { what: 'blind' } the cell that cannot tell right from left (values: 'form', 'motion')
+ * model "aftereffect": { A, B, J, I }   opponent directions through gates: step 0 input on; 1 its offset, the rebound
+ *   asks (value): { what: 'rebound' } (every column printing the same number is hidden too)
+ * model "speeds": { K, tau (ms), Ls }   toy G-wave: step 0 the time to the midpoint (τ ln 2, the same for each L); 1 the speed
+ *   through the midpoint   asks (value): { what: 'speed', i }   (pick): { what: 'faster' } (values: the Ls)
+ * model "formotion": { K, shift, ratios, discs, lines }   step 0 the two frames' marks; 1 what they share (marks, completed
+ *   outlines); 2 the outline's G-wave summit   asks (pick): { what: 'carries' } ('disc', 'line', 'square') · (value): { what: 'w', i }
+ * model "scales": { widths, trail, v }   step 0 each scale's normalized share; 1 the competition
+ *   asks (pick): { what: 'wins' } (values: the widths)
+ * model "front": { Ls, r, tau (ms) }   capture from both ends: step 0 cycles; 1 time T = τL/(2r)   asks (value): { what: 'time', i }
  */
 import * as M from '../../../core/cmrb/motion.js';
 import * as W from '../../../core/cmrb/gwave.js';
 import * as C from '../../../core/cmrb/c12-motion.js';
 import { paramsOf } from './cmrb-params.js';
 import { makeKind, num, isNum, isNums, pos } from './cmrb-view.js';
+import { masked } from './cmrb-mask.js';
 
 const idx = (a, n) => (Number.isInteger(a?.i) && a.i >= 1 && a.i <= n ? a.i - 1 : null);
 const L = (en, ru) => ({ en, ru });
@@ -115,6 +128,110 @@ const MODELS = {
     test(p, a, v) { const out = this.CASES.map((c) => C.primeMatch({ ...c, g: p.g, k: p.k })); return a?.what === 'silent' && Number.isInteger(v) && out[v - 1] === 0 && out.filter((x) => x === 0).length === 1; },
     answer: () => null,
     bar: () => null,
+  },
+  // ---- added for lesson u12 (2026-12-26) so every planned act of c12 is practised ----
+  streams: {
+    check: () => [],
+    steps: () => 1,
+    STIM: [{ lineDeg: 90, moveDeg: 0 }, { lineDeg: 90, moveDeg: 180 }, { lineDeg: 45, moveDeg: 0 }],
+    calc() { return this.STIM.map((s) => C.streamCells(s)); },
+    view(p, step) {
+      const c = this.calc();
+      const bar = (id, label, v, tone, sep) => ({ id, label, value: v, shown: num(v, 2), tone, sep });
+      const bars = step === 0
+        ? [bar('fR', L('F →', 'Ф →'), c[0].form, 'ice'), bar('fL', L('F ←', 'Ф ←'), c[1].form, 'ice'), bar('mR', L('M →', 'Д →'), c[0].motion, 'water', true), bar('mL', L('M ←', 'Д ←'), c[1].motion, 'water')]
+        : [bar('fT', L('F, 45° line', 'Ф, линия 45°'), c[2].form, 'ice'), bar('mT', L('M, 45° line', 'Д, линия 45°'), c[2].motion, 'water', true)];
+      return { lines: ['form: cos²(line − preferred orientation)', 'motion: [cos(direction − preferred direction)]⁺'], bars, max: 1, caption: L('Ours: F a form cell (vertical), M a motion cell (rightward).', 'Наши: Ф — клетка формы (вертикаль), Д — клетка движения (вправо).'), cue: step ? 'a tilted line moving right' : 'a vertical line, right then left' };
+    },
+    test(p, a, v) {
+      const c = this.calc(); const blind = { form: c[0].form === c[1].form, motion: c[0].motion === c[1].motion };
+      return a?.what === 'blind' && Object.hasOwn(blind, v) && blind[v] && Object.values(blind).filter(Boolean).length === 1;
+    },
+    answer: () => null,
+    bar: () => null,
+  },
+  aftereffect: {
+    check: (p) => (pos(p.A) && pos(p.B) && pos(p.J) && pos(p.I) ? [] : ['an aftereffect plate has A, B, a tonic J and an input I, all positive']),
+    steps: () => 1,
+    view(p, step, hide) {
+      const d = M.transparencyDipole(p); const ON = L('ON', 'ВКЛ'); const OFF = L('OFF', 'ВЫКЛ');
+      let bars = step === 0
+        ? [{ id: 'on', label: ON, value: d.on, shown: num(d.on), tone: 'water' }, { id: 'off', label: OFF, value: d.off, shown: num(d.off), tone: 'ice' }, { id: 'net', label: L('net', 'разность'), value: d.net, shown: num(d.net), tone: 'gold', sep: true }]
+        : [{ id: 'ron', label: ON, value: d.reboundOn, shown: num(d.reboundOn), tone: 'water' }, { id: 'roff', label: OFF, value: d.reboundOff, shown: num(d.reboundOff), tone: 'ice' }, { id: 'reb', label: L('rebound', 'отдача'), value: d.rebound, shown: num(d.rebound), tone: 'gold', sep: true }];
+      if (hide?.what === 'rebound') bars = masked(bars, d.rebound);
+      const lines = ['z = A/(A + B S),  output S z', step ? 'input off, gates lag: both get J; rebound = J (z_off − z_on)' : 'input on: ON gets J + I, OFF gets J'];
+      return { lines, bars, max: Math.max(d.on, d.off), caption: L(`Our opponent directions: A = ${p.A}, B = ${p.B}, tonic J = ${p.J}, input I = ${p.I}.`, `Наши встречные направления: A = ${p.A}, B = ${p.B}, тонус J = ${p.J}, вход I = ${p.I}.`), cue: step ? 'the input stops' : 'the input is on' };
+    },
+    answer: (p, a) => (a?.what === 'rebound' ? M.transparencyDipole(p).rebound : null),
+    bar: (p, a) => (a?.what === 'rebound' ? 'reb' : null),
+  },
+  speeds: {
+    check: (p) => (pos(p.K) && isNum(p.tau, 1, 1000) && isNums(p.Ls, 0.1, 10, 2, 5) && p.Ls.every((x) => x < 2 * p.K) ? [] : ['a speeds plate has K, tau (ms) and 2 to 5 separations below 2K']),
+    steps: () => 1,
+    calc: (p) => ({ mid: 1000 * C.toyMidTime(p.tau / 1000), speeds: p.Ls.map((x) => W.toyMidSpeed(x, p.K, p.tau / 1000)) }),
+    view(p, step) {
+      const c = this.calc(p);
+      const bars = step === 0
+        ? p.Ls.map((x, i) => ({ id: `t${i}`, label: String(x), value: c.mid, shown: num(c.mid, 0), tone: 'sand' }))
+        : p.Ls.map((x, i) => ({ id: `s${i}`, label: String(x), value: c.speeds[i], shown: num(c.speeds[i], 1), tone: 'ember' }));
+      const lines = ['x0 = e^(−t/τ),  xL = 1 − e^(−t/τ): equal at t = τ ln 2', ...(step ? ['speed at L/2 = (2/τ) / (4/L − L/K²)'] : [])];
+      return { lines, bars, max: step ? Math.max(...c.speeds) : c.mid, caption: L(`Our G-wave: K = ${p.K}, τ = ${p.tau} ms; columns: L.`, `Наша G-волна: K = ${p.K}, τ = ${p.tau} мс; столбцы: L.`), cue: step ? 'speed through the midpoint' : 'time to the midpoint, ms' };
+    },
+    answer(p, a) { const i = idx(a, p.Ls.length); return a?.what === 'speed' && i !== null ? this.calc(p).speeds[i] : null; },
+    test(p, a, v) { const s = this.calc(p).speeds; return a?.what === 'faster' && v === p.Ls[s.indexOf(Math.max(...s))]; },
+    bar: (p, a) => (a?.what === 'speed' && idx(a, p.Ls.length) !== null ? `s${a.i - 1}` : null),
+  },
+  formotion: {
+    check: (p) => (pos(p.K) && isNum(p.shift, 0.1, 10) && p.shift < 2 * p.K && isNums(p.ratios, 0.001, 1000, 2, 5) && Number.isInteger(p.discs) && Number.isInteger(p.lines) ? [] : ['a formotion plate has K, a shift below 2K, 2 to 5 ratios and its counts of discs and lines']),
+    steps: () => 2,
+    F1: Object.freeze({ marks: ['disc'], boundaries: ['square'] }),
+    F2: Object.freeze({ marks: ['line'], boundaries: ['square'] }),
+    view(p, step, hide) {
+      let bars; const lines = ['frame 1: discs complete a square;  frame 2: lines complete a square'];
+      if (step === 0) {
+        bars = [{ id: 'd', label: L('discs, frame 1', 'диски, кадр 1'), value: p.discs, shown: num(p.discs, 0), tone: 'iron' }, { id: 'l', label: L('lines, frame 2', 'линии, кадр 2'), value: p.lines, shown: num(p.lines, 0), tone: 'iron' }];
+      } else if (step === 1) {
+        const c = C.correspondence(this.F1, this.F2);
+        bars = [{ id: 'sm', label: L('shared marks', 'общих меток'), value: c.marks.length, shown: num(c.marks.length, 0), tone: 'sand' }, { id: 'sb', label: L('shared outlines', 'общих контуров'), value: c.boundaries.length, shown: num(c.boundaries.length, 0), tone: 'gold' }];
+      } else {
+        const w = W.track(p.shift, p.K, p.ratios); lines.splice(0, 1, 'the outline’s summit as frame 2 waxes; columns: xL/x0');
+        bars = w.map((x, i) => ({ id: `w${i}`, label: String(p.ratios[i]), value: x, shown: num(x, 2), tone: 'sand' }));
+        if (hide?.what === 'w') { const i = idx(hide, p.ratios.length); if (i !== null) bars = masked(bars, w[i]); }
+      }
+      return { lines, bars, max: step === 2 ? p.shift : step === 1 ? 1 : Math.max(p.discs, p.lines), caption: L(`Our frames: shift ${p.shift} K, K = ${p.K}.`, `Наши кадры: сдвиг ${p.shift} K, K = ${p.K}.`), cue: ['two frames, no common mark', 'what the frames share', 'the outline glides'][step] };
+    },
+    answer(p, a) { const i = idx(a, p.ratios.length); return a?.what === 'w' && i !== null ? W.track(p.shift, p.K, p.ratios)[i] : null; },
+    test(p, a, v) { const s = C.correspondence(this.F1, this.F2).shared; return a?.what === 'carries' && s.length === 1 && v === s[0]; },
+    bar: (p, a) => (a?.what === 'w' && idx(a, p.ratios.length) !== null ? `w${a.i - 1}` : null),
+  },
+  scales: {
+    check: (p) => (isNums(p.widths, 0.1, 100, 2, 5) && p.widths.every((n, i) => i === 0 || n > p.widths[i - 1]) && pos(p.trail) && pos(p.v) ? [] : ['a scales plate has 2 to 5 increasing widths, a trail and a speed']),
+    steps: () => 1,
+    view(p, step) {
+      const r = C.scaleResponses({ widths: p.widths, p: p.trail, v: p.v }); const key = step ? 'out' : 'norm';
+      const bars = r[key].map((x, i) => ({ id: `${key}${i}`, label: `n = ${p.widths[i]}`, value: x, shown: num(x), tone: step ? 'gold' : 'water' }));
+      const lines = ['k = min(n, v p),  a = k/n;  columns: widths n', ...(step ? ['out = [a − a(next wider)]⁺'] : [])];
+      return { lines, bars, max: 1, caption: L(`Our scales: trail p = ${p.trail}, dot speed v = ${p.v}.`, `Наши масштабы: след p = ${p.trail}, скорость точки v = ${p.v}.`), cue: step ? 'the scales compete' : 'each scale’s share' };
+    },
+    test(p, a, v) {
+      const r = C.scaleResponses({ widths: p.widths, p: p.trail, v: p.v }); const top = Math.max(...r.out);
+      return a?.what === 'wins' && r.out.filter((x) => x === top).length === 1 && v === p.widths[r.out.indexOf(top)];
+    },
+    answer: () => null,
+    bar: () => null,
+  },
+  front: {
+    check: (p) => (isNums(p.Ls, 1, 100, 2, 4) && pos(p.r) && isNum(p.tau, 1, 1000) ? [] : ['a front plate has 2 to 4 line lengths, a reach r and a cycle tau (ms)']),
+    steps: () => 1,
+    calc: (p) => p.Ls.map((x) => { const f = M.captureFront({ L: x, r: p.r, tau: p.tau / 1000, t: 0 }); return { cycles: x / (2 * p.r), ms: 1000 * f.done }; }),
+    view(p, step) {
+      const c = this.calc(p);
+      const bars = c.map((x, i) => (step ? { id: `t${i}`, label: L(`line ${p.Ls[i]}`, `линия ${p.Ls[i]}`), value: x.ms, shown: num(x.ms, 0), tone: 'sand' } : { id: `c${i}`, label: L(`line ${p.Ls[i]}`, `линия ${p.Ls[i]}`), value: x.cycles, shown: num(x.cycles, 0), tone: 'water' }));
+      const lines = ['each cycle τ, capture spreads r places from both ends', ...(step ? ['T = τ L / (2r)'] : [])];
+      return { lines, bars, max: Math.max(...bars.map((b) => b.value)), caption: L(`Our loop: r = ${p.r} per cycle, τ = ${p.tau} ms.`, `Наша петля: r = ${p.r} за цикл, τ = ${p.tau} мс.`), cue: step ? 'time to capture, ms' : 'cycles to capture' };
+    },
+    answer(p, a) { const i = idx(a, p.Ls.length); return a?.what === 'time' && i !== null ? this.calc(p)[i].ms : null; },
+    bar: (p, a) => (a?.what === 'time' && idx(a, p.Ls.length) !== null ? `t${a.i - 1}` : null),
   },
 };
 const model = (p) => MODELS[p?.model] ?? null;

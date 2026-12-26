@@ -143,6 +143,120 @@
      0.25
     ],
     "cycles": 3
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A thin dark line ends on the page. Why should its end be any trouble?",
+       "ru": "Тонкая тёмная линия кончается на странице. Чем же её конец так труден?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Cells that are sure of a line’s orientation are vague about where it is. Across a thin end they see too little dark, so the boundary stops short.",
+       "ru": "Клетки, уверенные в ориентации линии, плохо знают, где она. Поперёк тонкого конца они видят слишком мало тёмного, и граница обрывается раньше."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And colour could leak out through that gap?",
+       "ru": "И через эту брешь может вытечь цвет?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Unless an end cut closes it. Where a stronger boundary breaks a weaker one instead, colour does leak: that is neon.",
+       "ru": "Если её не закроет концевой срез. А где сильная граница рвёт слабую, цвет и правда вытекает: это неон."
+      }
+     }
+    ]
+   },
+   {
+    "id": "gap",
+    "kind": "bipole",
+    "label": {
+     "en": "A cell across each line end",
+     "ru": "Клетка поперёк каждого конца"
+    },
+    "model": "endgap",
+    "L": 3,
+    "Gamma": 0.2,
+    "widths": [
+     0.5,
+     1,
+     4
+    ]
+   },
+   {
+    "id": "neon",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Red lines meet black ones",
+     "ru": "Красные линии встречают чёрные"
+    },
+    "model": "neon",
+    "J": 0.4,
+    "k": 0.5,
+    "blacks": [
+     1,
+     0.6
+    ],
+    "hue": "red"
+   },
+   {
+    "id": "xj",
+    "kind": "bipole",
+    "label": {
+     "en": "Two edges crossing at an X",
+     "ru": "Два края крестом"
+    },
+    "model": "xjunction",
+    "J": 1,
+    "like": 0.5,
+    "k": 0.7,
+    "cases": [
+     {
+      "name": {
+       "en": "unique",
+       "ru": "одна"
+      },
+      "vPreserves": true,
+      "hPreserves": false
+     },
+     {
+      "name": {
+       "en": "equal",
+       "ru": "равные"
+      },
+      "vPreserves": true,
+      "hPreserves": true
+     }
+    ]
+   },
+   {
+    "id": "surv",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Two systems read two edges",
+     "ru": "Две системы читают два края"
+    },
+    "model": "surveyors",
+    "s": [
+     0.6,
+     -0.6
+    ],
+    "Gamma": 0.2
    }
   ]
  },
@@ -262,6 +376,50 @@
     "type": "claim",
     "name": "our CC loop: shares squared and renormalized each cycle; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.endsing",
+    "type": "claim",
+    "name": "end-stopped cells detect line endings, crossings and vertices",
+    "provenance": "SOURCE",
+    "quote": "Later, many other cells with specific functions have been discovered: (a) end-stopped cells, which are thought to detect singularities like line and edge crossings, vertices, and line endings; (b) bar and grating cells.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.gapbox",
+    "type": "claim",
+    "name": "our cell across a line end: c = [min(w, L)/L - Gamma]+ with L = 3, Gamma = 0.2; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.neon",
+    "type": "claim",
+    "name": "neon colour spreading is a transparency effect near black lines",
+    "provenance": "SOURCE",
+    "quote": "Neon color spreading (also referred to as neon-like color spreading) is an optical illusion in the category of transparency effects, characterized by fluid borders between the edges of a colored object and the background in the presence of black lines.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.neonbox",
+    "type": "claim",
+    "name": "our neon cross: the red boundary w = max(0, J - k J_black) at each junction, and the circle filled; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.xjbox",
+    "type": "claim",
+    "name": "our X-junction: a polarity-keeping edge weakened by like competition, the weaker edge broken when strong >= weak/k; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.bcsbox",
+    "type": "claim",
+    "name": "our two systems: a boundary reading that pools polarity and a surface reading that keeps it; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -280,6 +438,18 @@
    {
     "id": "q3",
     "answerNode": "k6"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p5"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r6"
+   },
+   {
+    "id": "q6",
+    "answerNode": "s4"
    }
   ],
   "nodes": [
@@ -618,6 +788,400 @@
      "plate": "loop",
      "step": 3
     }
+   },
+   {
+    "type": "concept",
+    "needs": [],
+    "question": "q4",
+    "id": "p1",
+    "kind": "pose",
+    "claim": "c.endsing",
+    "also": [
+     "c.ends"
+    ],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "type": "concept",
+    "needs": [
+     "p1"
+    ],
+    "question": "q4",
+    "id": "p2",
+    "kind": "whole",
+    "claim": "c.gapbox",
+    "shows": {
+     "plate": "gap",
+     "step": 0
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "p2"
+    ],
+    "question": "q4",
+    "id": "p3",
+    "kind": "predict",
+    "claim": "c.gapbox",
+    "shows": {
+     "plate": "gap",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "gap",
+     "ask": {
+      "what": "open"
+     },
+     "options": [
+      "thin",
+      "mid",
+      "thick"
+     ],
+     "choices": [
+      "thin",
+      "mid",
+      "thick"
+     ],
+     "values": {
+      "thin": 1,
+      "mid": 2,
+      "thick": 3
+     },
+     "labels": {
+      "thin": {
+       "en": "the thinnest line",
+       "ru": "самая тонкая линия"
+      },
+      "mid": {
+       "en": "the middle line",
+       "ru": "средняя линия"
+      },
+      "thick": {
+       "en": "the thickest line",
+       "ru": "самая толстая линия"
+      }
+     }
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "p3"
+    ],
+    "question": "q4",
+    "id": "p4",
+    "kind": "derive",
+    "claim": "c.gapbox",
+    "shows": {
+     "plate": "gap",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "gap",
+     "ask": {
+      "what": "end",
+      "i": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "type": "principle",
+    "needs": [
+     "p4"
+    ],
+    "question": "q4",
+    "id": "p5",
+    "kind": "reveal",
+    "claim": "c.endsing",
+    "also": [
+     "c.gapbox"
+    ],
+    "shows": {
+     "plate": "gap",
+     "step": 2
+    }
+   },
+   {
+    "type": "concept",
+    "needs": [],
+    "question": "q5",
+    "id": "r1",
+    "kind": "whole",
+    "claim": "c.neon",
+    "also": [
+     "c.neonbox"
+    ],
+    "shows": {
+     "plate": "neon",
+     "step": 0
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r1"
+    ],
+    "question": "q5",
+    "id": "r2",
+    "kind": "derive",
+    "claim": "c.neonbox",
+    "shows": {
+     "plate": "neon",
+     "step": 0
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "neon",
+     "ask": {
+      "what": "threshold"
+     },
+     "digits": 1
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r2"
+    ],
+    "question": "q5",
+    "id": "r3",
+    "kind": "predict",
+    "claim": "c.neonbox",
+    "shows": {
+     "plate": "neon",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "neon",
+     "ask": {
+      "what": "spreads"
+     },
+     "options": [
+      "strong",
+      "faint"
+     ],
+     "choices": [
+      "strong",
+      "faint"
+     ],
+     "values": {
+      "strong": 1,
+      "faint": 2
+     },
+     "labels": {
+      "strong": {
+       "en": "strong black",
+       "ru": "сильный чёрный"
+      },
+      "faint": {
+       "en": "faint black",
+       "ru": "слабый чёрный"
+      }
+     }
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r3"
+    ],
+    "question": "q5",
+    "id": "r4",
+    "kind": "run",
+    "claim": "c.neonbox",
+    "also": [
+     "c.neon"
+    ],
+    "shows": {
+     "plate": "neon",
+     "step": 2
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r4"
+    ],
+    "question": "q5",
+    "id": "r5",
+    "kind": "predict",
+    "claim": "c.xjbox",
+    "also": [
+     "c.neon"
+    ],
+    "shows": {
+     "plate": "xj",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "xj",
+     "ask": {
+      "what": "front",
+      "i": 1
+     },
+     "options": [
+      "v",
+      "h",
+      "none"
+     ],
+     "choices": [
+      "v",
+      "h",
+      "none"
+     ],
+     "values": {
+      "v": "v",
+      "h": "h",
+      "none": "none"
+     },
+     "labels": {
+      "v": {
+       "en": "the vertical edge’s square",
+       "ru": "квадрат вертикального края"
+      },
+      "h": {
+       "en": "the horizontal edge’s square",
+       "ru": "квадрат горизонтального края"
+      },
+      "none": {
+       "en": "neither",
+       "ru": "ни один"
+      }
+     }
+    }
+   },
+   {
+    "type": "principle",
+    "needs": [
+     "r5"
+    ],
+    "question": "q5",
+    "id": "r6",
+    "kind": "reveal",
+    "claim": "c.xjbox",
+    "also": [
+     "c.neon"
+    ],
+    "shows": {
+     "plate": "xj",
+     "step": 1
+    }
+   },
+   {
+    "type": "concept",
+    "needs": [],
+    "question": "q6",
+    "id": "s1",
+    "kind": "pose",
+    "claim": "c.bcsbox",
+    "also": [
+     "c.illusory"
+    ],
+    "shows": {
+     "plate": "surv",
+     "step": 0
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "s1"
+    ],
+    "question": "q6",
+    "id": "s2",
+    "kind": "derive",
+    "claim": "c.bcsbox",
+    "also": [
+     "c.complex"
+    ],
+    "shows": {
+     "plate": "surv",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "surv",
+     "ask": {
+      "what": "boundary",
+      "i": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "s2"
+    ],
+    "question": "q6",
+    "id": "s3",
+    "kind": "predict",
+    "claim": "c.bcsbox",
+    "shows": {
+     "plate": "surv",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "surv",
+     "ask": {
+      "what": "tells"
+     },
+     "options": [
+      "boundary",
+      "surface"
+     ],
+     "choices": [
+      "boundary",
+      "surface"
+     ],
+     "values": {
+      "boundary": "boundary",
+      "surface": "surface"
+     },
+     "labels": {
+      "boundary": {
+       "en": "the boundary system",
+       "ru": "система границ"
+      },
+      "surface": {
+       "en": "the surface system",
+       "ru": "система поверхностей"
+      }
+     }
+    }
+   },
+   {
+    "type": "principle",
+    "needs": [
+     "s3"
+    ],
+    "question": "q6",
+    "id": "s4",
+    "kind": "reveal",
+    "claim": "c.complex",
+    "also": [
+     "c.bcsbox"
+    ],
+    "shows": {
+     "plate": "surv",
+     "step": 3
+    }
    }
   ],
   "edges": []
@@ -669,7 +1233,49 @@
    "k5.body": "Three fuzzy groupings start at 0.400, 0.350 and 0.250. Each cycle squares and renormalizes. What share does the first hold after two cycles?",
    "k5.ask": "Share of grouping 1 after two cycles",
    "k6.title": "One sharp grouping",
-   "k6.body": "After three cycles 0.732 against 0.251 and 0.017: feedback through a power function chooses one grouping from many fuzzy ones."
+   "k6.body": "After three cycles 0.732 against 0.251 and 0.017: feedback through a power function chooses one grouping from many fuzzy ones.",
+   "q4.label": "End gaps",
+   "q4.hook": "Why do thin ends leak?",
+   "q4.hookBody": "An oriented cell across a thin line’s end sees too little dark to answer, so the boundary stops short of the end: an end gap.",
+   "p1.title": "Where a line ends",
+   "p1.body": "Figure asks why a line’s end is any trouble. Ground: cells sure of orientation are vague about position, so a thin end leaks.",
+   "p2.title": "Three line widths",
+   "p2.body": "Lines 0.500, 1.000 and 4.000 wide end on the paper. A horizontal cell of length L = 3 sits across each end.",
+   "p3.title": "Which end stays open?",
+   "p3.body": "The cell answers only if the dark it covers beats its threshold Γ. Which line leaves its end open, with no boundary across it?",
+   "p4.title": "Response at the middle end",
+   "p4.body": "c = [min(w, L)/L − Γ]⁺ with L = 3 and Γ = 0.2. Compute the response across the end of the line 1.000 wide.",
+   "p4.ask": "Response across the middle line’s end",
+   "p5.title": "Type 1 end gaps",
+   "p5.body": "Below the width Γ L, 0.6, an end gives 0.000: an end gap. Certainty about orientation costs certainty about position, and colour could leak there.",
+   "q5.label": "Neon and transparency",
+   "q5.hook": "Who breaks the red boundary?",
+   "q5.hookBody": "A stronger boundary cuts a weaker one near their junction; colour flows out of the gap, and at an X the broken edge goes behind.",
+   "r1.title": "Red meets black",
+   "r1.body": "Red lines of contrast 0.400 meet black ones of 1.000 or 0.600, with k = 0.5. Where black wins, the red boundary breaks.",
+   "r2.title": "When does red break?",
+   "r2.body": "The red boundary keeps w = max(0, J − k·J(black)); it vanishes once J(black) reaches J/k. Compute that threshold.",
+   "r2.ask": "Black contrast that breaks the red boundary",
+   "r3.title": "Where does red spread?",
+   "r3.body": "An end gap lets red flow out of its line into a circle that end cuts join. In which display does red spread?",
+   "r4.title": "Neon explained",
+   "r4.body": "Strong black leaves red 0.000 at the junctions; faint black leaves 0.100 and nothing spills. Through the gaps red fills the circle to 8.015.",
+   "r5.title": "Which square is in front?",
+   "r5.body": "At an X the vertical edge keeps its polarity and competes down to 0.500; the horizontal one reverses and keeps 1.000. Which square looks in front?",
+   "r6.title": "Transparency from end gaps",
+   "r6.body": "The stronger horizontal edge breaks the vertical one at the X, so the vertical edge’s square goes behind. Equal edges, 0.500 each, leave either in front.",
+   "q6.label": "Two systems",
+   "q6.hook": "Why two systems, not one?",
+   "q6.hookBody": "Boundaries form by long-range cooperation and short-range competition, blind to contrast sign; surfaces fill in and keep it. Each lacks what the other has.",
+   "s1.title": "Two readers of one scene",
+   "s1.body": "Two edges of contrast 0.60 and −0.60. The boundary contour system pools their polarity; the feature contour system keeps it and fills surfaces.",
+   "s2.title": "The boundary reading",
+   "s2.body": "A boundary pools both signs: b = [s − Γ]⁺ + [−s − Γ]⁺ with Γ = 0.2. Compute b at the second edge.",
+   "s2.ask": "Boundary reading at edge 2",
+   "s3.title": "Who tells them apart?",
+   "s3.body": "Both edges give the boundary system the same reading. Which system tells the two edges apart?",
+   "s4.title": "Complementary systems",
+   "s4.body": "Boundaries know where and how strong, not which side; surfaces know which side, not where. Together, sign × (b + Γ), they give the edges back."
   },
   "ru": {
    "title": "Как границы рождаются и выбирают",
@@ -717,7 +1323,49 @@
    "k5.body": "Три размытые группировки начинают с 0.400, 0.350 и 0.250. Каждый проход возводит в квадрат и нормирует. Какая доля у первой после двух проходов?",
    "k5.ask": "Доля группы 1 после двух проходов",
    "k6.title": "Одна чёткая группировка",
-   "k6.body": "После трёх проходов 0.732 против 0.251 и 0.017: обратная связь через степенную функцию выбирает одну группировку из многих размытых."
+   "k6.body": "После трёх проходов 0.732 против 0.251 и 0.017: обратная связь через степенную функцию выбирает одну группировку из многих размытых.",
+   "q4.label": "Концевые бреши",
+   "q4.hook": "Почему тонкий конец течёт?",
+   "q4.hookBody": "Ориентированная клетка поперёк конца тонкой линии видит слишком мало тёмного, чтобы ответить, и граница обрывается раньше конца: концевая брешь.",
+   "p1.title": "Где линия кончается",
+   "p1.body": "Фигура спрашивает, чем труден конец линии. Фон: клетки, уверенные в ориентации, плохо знают положение, и тонкий конец протекает.",
+   "p2.title": "Три ширины линий",
+   "p2.body": "Линии шириной 0.500, 1.000 и 4.000 кончаются на бумаге. Поперёк каждого конца лежит горизонтальная клетка длины L = 3.",
+   "p3.title": "Какой конец остаётся открытым?",
+   "p3.body": "Клетка отвечает, только если тёмное под ней превышает её порог Γ. У какой линии конец останется открытым, без границы поперёк?",
+   "p4.title": "Отклик у среднего конца",
+   "p4.body": "c = [min(w, L)/L − Γ]⁺, где L = 3 и Γ = 0.2. Посчитайте отклик поперёк конца линии шириной 1.000.",
+   "p4.ask": "Отклик поперёк конца средней линии",
+   "p5.title": "Концевые бреши первого типа",
+   "p5.body": "При ширине меньше Γ L, то есть 0.6, конец даёт 0.000: концевая брешь. Уверенность в ориентации стоит уверенности в положении, и там может вытечь цвет.",
+   "q5.label": "Неон и прозрачность",
+   "q5.hook": "Кто рвёт красную границу?",
+   "q5.hookBody": "Сильная граница перерезает слабую у их стыка; цвет вытекает из бреши, а на крестовине порванный край уходит назад.",
+   "r1.title": "Красное встречает чёрное",
+   "r1.body": "Красные линии с контрастом 0.400 встречают чёрные с 1.000 или 0.600, при k = 0.5. Где побеждает чёрное, красная граница рвётся.",
+   "r2.title": "Когда красное рвётся?",
+   "r2.body": "Красная граница сохраняет w = max(0, J − k J₍ч₎), где J₍ч₎ — контраст чёрного; она исчезает, когда J₍ч₎ достигает J/k. Посчитайте этот порог.",
+   "r2.ask": "Контраст чёрного, рвущий красную границу",
+   "r3.title": "Где красное растечётся?",
+   "r3.body": "Концевая брешь выпускает красное из линии в круг, который соединяют концевые срезы. В какой картинке красное растечётся?",
+   "r4.title": "Неон объяснён",
+   "r4.body": "Сильный чёрный оставляет красному у стыков 0.000; слабый оставляет 0.100, и ничего не вытекает. Через бреши красное заполняет круг до 8.015.",
+   "r5.title": "Какой квадрат впереди?",
+   "r5.body": "На крестовине вертикальный край сохраняет знак и в соперничестве слабеет до 0.500; горизонтальный меняет знак и держит 1.000. Какой квадрат кажется впереди?",
+   "r6.title": "Прозрачность из концевых брешей",
+   "r6.body": "Более сильный горизонтальный край рвёт вертикальный на крестовине, и квадрат вертикального края уходит назад. Равные края, по 0.500, оставляют впереди любой.",
+   "q6.label": "Две системы",
+   "q6.hook": "Зачем нужны две системы?",
+   "q6.hookBody": "Границы строятся дальним сотрудничеством и ближним соперничеством, слепыми к знаку контраста; поверхности заполняются и знак хранят. Каждой не хватает того, что есть у другой.",
+   "s1.title": "Два чтеца одной сцены",
+   "s1.body": "Два края с контрастом 0.60 и −0.60. Система граничных контуров складывает их знаки; система контуров признаков знак хранит и заполняет поверхности.",
+   "s2.title": "Отсчёт границы",
+   "s2.body": "Граница складывает оба знака: b = [s − Γ]⁺ + [−s − Γ]⁺, где Γ = 0.2. Посчитайте b у второго края.",
+   "s2.ask": "Отсчёт границы у края 2",
+   "s3.title": "Кто их различит?",
+   "s3.body": "Оба края дают системе границ одинаковый отсчёт. Какая система различит эти два края?",
+   "s4.title": "Взаимодополняющие системы",
+   "s4.body": "Границы знают, где край и насколько он силён, но не сторону; поверхности знают сторону, но не место. Вместе, знак × (b + Γ), они возвращают края."
   }
  }
 }

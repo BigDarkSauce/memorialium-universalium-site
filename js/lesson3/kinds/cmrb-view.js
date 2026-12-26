@@ -128,9 +128,11 @@ export function makeViewSet(kit, kind) {
     });
     if (L.ceiling) out.push({ id: 'ceil', text: say(L.ceiling.label, lang), at: [L.width / 2 - 0.45, L.ceiling.y + 0.24, 0.35], tone: 'thread', size: 'sm', alpha: a });
     if (v.caption) {
-      // A caption a phone can hold: cut at a space into rows of about 44 characters, one label each.
-      const y0 = L.cols.length ? Math.min(L.zero, ...L.cols.map((c) => c.y ?? L.zero)) - 1.05 : (L.lines.at(-1)?.pos[1] ?? 0) - 0.75;
-      captionRows(say(v.caption, lang)).forEach((row, j) => out.push({ id: `cap${j}`, text: row, at: [0, y0 - j * 0.3, 0.3], tone: 'dim', size: 'sm', alpha: span(local, GATHER + 1.2, GATHER + 2) }));
+      // A caption a phone can hold: cut at a space into rows of about 44 characters, one label of rows. It is pinned at the
+      // lowest column-name row and hung below it by a fixed pixel gap (css/lesson3.css, data-size "cap"), so the names and
+      // the caption never overlap at any size the stage draws the set.
+      const y0 = L.cols.length ? Math.min(L.zero, ...L.cols.map((c) => c.y ?? L.zero)) - 0.32 : (L.lines.at(-1)?.pos[1] ?? 0) - 0.45;
+      out.push({ id: 'cap', text: captionRows(say(v.caption, lang)).join('\n'), at: [0, y0, 0.3], tone: 'dim', size: 'cap', alpha: span(local, GATHER + 1.2, GATHER + 2) });
     }
     return out;
   }

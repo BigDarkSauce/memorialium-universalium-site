@@ -161,6 +161,89 @@
      0.6,
      0.9
     ]
+   },
+   {
+    "id": "path",
+    "kind": "grid",
+    "label": {
+     "en": "A traveller without a map",
+     "ru": "Путник без карты"
+    },
+    "model": "path",
+    "runs": [
+     [
+      0,
+      40
+     ],
+     [
+      90,
+      30
+     ],
+     [
+      90,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Lanterns hang over a dark field, one for each place cell. But how is each lantern hung, and how do small ones cover a town?",
+       "ru": "Над тёмным полем висят фонари, по одному на клетку места. Но как вешают каждый, и как маленькие покрывают город?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "That was what the first maps of place cells left open. A place cell can listen to grids of several sizes at once.",
+       "ru": "Это и оставили открытым первые карты клеток места. Клетка места может слушать решётки нескольких размеров сразу."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And fire wherever they all agree?",
+       "ru": "И вспыхивать там, где все они согласны?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Yes. Whether it fires once or many times in a big room depends on how those sizes fit together.",
+       "ru": "Да. Вспыхнет она в большом зале один раз или много, зависит от того, как эти размеры сочетаются."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lamps",
+    "kind": "grid",
+    "label": {
+     "en": "Lanterns over a dark field",
+     "ru": "Фонари над тёмным полем"
+    },
+    "model": "fields",
+    "track": 2000,
+    "sets": [
+     [
+      41,
+      53,
+      59
+     ],
+     [
+      30,
+      45,
+      60
+     ]
+    ]
    }
   ]
  },
@@ -336,6 +419,28 @@
     "type": "claim",
     "name": "our surveyor: a match of 4 out of 5 checked at two vigilances; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.pathT",
+    "type": "claim",
+    "name": "our walk: 40 cm, a left turn and 30 cm, another left turn and 20 cm; distances computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.multi",
+    "type": "claim",
+    "name": "in larger environments place cells can have several fields",
+    "provenance": "SOURCE",
+    "quote": "However, in larger environments, place cells have been shown to contain multiple place fields which are usually irregular.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.fieldT",
+    "type": "claim",
+    "name": "our place cell on a 20 m track fed by grids of 41, 53, 59 cm or of 30, 45, 60 cm; fields computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -354,6 +459,14 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p4"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r5"
    }
   ],
   "nodes": [
@@ -707,6 +820,205 @@
      "plate": "survey",
      "step": 1
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.pathint",
+    "also": [
+     "c.map"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.pathT",
+    "also": [
+     "c.speed"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "path",
+     "step": 0
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.pathT",
+    "also": [
+     "c.speed"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "path",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "path",
+     "ask": {
+      "what": "home"
+     },
+     "digits": 1
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.speed",
+    "also": [
+     "c.pathint",
+     "c.pathT"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "path",
+     "step": 1
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.place",
+    "also": [
+     "c.tolman",
+     "c.map"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.fieldT",
+    "also": [
+     "c.lcm"
+    ],
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "lamps",
+     "step": 0
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.fieldT",
+    "also": [
+     "c.lcm"
+    ],
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "lamps",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "lamps",
+     "ask": {
+      "what": "fields",
+      "i": 2
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "r4",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.fieldT",
+    "also": [
+     "c.lcm"
+    ],
+    "needs": [
+     "r3"
+    ],
+    "shows": {
+     "plate": "lamps",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "lamps",
+     "ask": {
+      "what": "single"
+     },
+     "options": [
+      "coprime",
+      "shared"
+     ],
+     "choices": [
+      "coprime",
+      "shared"
+     ],
+     "values": {
+      "coprime": 1,
+      "shared": 2
+     },
+     "labels": {
+      "coprime": {
+       "en": "grids of 41, 53, 59 cm",
+       "ru": "решётки 41, 53, 59 см"
+      },
+      "shared": {
+       "en": "grids of 30, 45, 60 cm",
+       "ru": "решётки 30, 45, 60 см"
+      }
+     }
+    }
+   },
+   {
+    "id": "r5",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.multi",
+    "also": [
+     "c.fieldT",
+     "c.place"
+    ],
+    "needs": [
+     "r4"
+    ],
+    "shows": {
+     "plate": "lamps",
+     "step": 1
+    }
    }
   ],
   "edges": []
@@ -754,7 +1066,33 @@
    "k4.title": "The surveyor’s check",
    "k4.body": "A learned place expects 5 cues; 4 match. The alarm compares ρ times 5 against 4. At which vigilance is the place reset and searched anew?",
    "k5.title": "Stable places",
-   "k5.body": "A good match resonates and refines its place; a poor one resets. Top-down matching keeps place cells stable for months, as ART does."
+   "k5.body": "A good match resonates and refines its place; a poor one resets. Top-down matching keeps place cells stable for months, as ART does.",
+   "q4.label": "Home without a map",
+   "q4.hook": "How did she get back?",
+   "q4.hookBody": "Before any geometry, a brain can add up its own turns and runs: dead reckoning, the movement signals stripe cells integrate.",
+   "p1.title": "Lost in the meadow",
+   "p1.body": "Figure crossed a dark meadow and found her way back with no map. Ground: by adding up her own steps and turns.",
+   "p2.title": "Turns and runs",
+   "p2.body": "Her walk: 40 cm straight, a 90° left turn and 30 cm, another 90° left turn and 20 cm.",
+   "p3.title": "How far from home?",
+   "p3.body": "After the first two runs she is 50 cm from the start. Add the third run and compute her distance from home.",
+   "p3.ask": "Distance home in cm",
+   "p4.title": "A map from movement",
+   "p4.body": "Direction, speed and duration are enough to know where one is. Stripe cells integrate exactly these signals, and grids and places grow from them.",
+   "q5.label": "Places from grids",
+   "q5.hook": "One lantern or many?",
+   "q5.hookBody": "Place cells were known, but not how they arise or cover large spaces. A cell fed by grids fires wherever all of them peak together.",
+   "r1.title": "Lanterns over a field",
+   "r1.body": "Place cells were found in 1971, but how each is hung over its place, and how small ones cover a town, stayed open.",
+   "r2.title": "Where grids agree",
+   "r2.body": "Grids of 41, 53 and 59 cm meet again after 1282.07 m; grids of 30, 45 and 60 cm after only 1.8 m.",
+   "r3.title": "A 20 m room",
+   "r3.body": "On a 20 m track the cell fires at the start and at each multiple of its period. Count the fields the 30, 45, 60 cm grids give.",
+   "r3.ask": "Fields on the 20 m track",
+   "r4.title": "One place, one lantern",
+   "r4.body": "Which set of grids gives this place cell a single field over the whole 20 m track?",
+   "r5.title": "Many fields in big rooms",
+   "r5.body": "Coprime scales give one field over a town; shared factors repeat it. In large rooms real place cells do show several fields."
   },
   "ru": {
    "title": "Как учатся карты пространства",
@@ -798,7 +1136,33 @@
    "k4.title": "Проверка землемера",
    "k4.body": "Выученное место ждёт 5 признаков; совпали 4. Тревога сравнивает ρ на 5 с 4. При какой бдительности место сбрасывается и ищется заново?",
    "k5.title": "Устойчивые места",
-   "k5.body": "Хорошее совпадение резонирует и уточняет место; плохое сбрасывается. Сопоставление сверху держит клетки места устойчивыми месяцами, как в АРТ."
+   "k5.body": "Хорошее совпадение резонирует и уточняет место; плохое сбрасывается. Сопоставление сверху держит клетки места устойчивыми месяцами, как в АРТ.",
+   "q4.label": "Домой без карты",
+   "q4.hook": "Как она вернулась?",
+   "q4.hookBody": "Ещё до всякой геометрии мозг может складывать свои повороты и пробеги: счисление пути, сигналы движения, которые копят клетки полос.",
+   "p1.title": "Ночью на лугу",
+   "p1.body": "Фигура прошла тёмный луг и вернулась без карты. Фон: складывая собственные шаги и повороты.",
+   "p2.title": "Повороты и пробеги",
+   "p2.body": "Её путь: 40 см прямо, поворот налево на 90° и 30 см, ещё поворот налево на 90° и 20 см.",
+   "p3.title": "Далеко ли до дома?",
+   "p3.body": "После первых двух пробегов она в 50 см от начала. Добавьте третий и посчитайте расстояние до дома.",
+   "p3.ask": "Расстояние до дома, см",
+   "p4.title": "Карта из движения",
+   "p4.body": "Направления, скорости и длительности хватает, чтобы знать, где ты. Клетки полос копят именно эти сигналы, а из них растут решётки и места.",
+   "q5.label": "Места из решёток",
+   "q5.hook": "Один фонарь или много?",
+   "q5.hookBody": "Клетки места были известны, но не то, как они возникают и покрывают большие пространства. Клетка от решёток вспыхивает там, где все они на пике.",
+   "r1.title": "Фонари над полем",
+   "r1.body": "Клетки места нашли в 1971 году, но как каждая подвешена над своим местом и как маленькие покрывают город, оставалось открытым.",
+   "r2.title": "Где решётки согласны",
+   "r2.body": "Решётки 41, 53 и 59 см снова сходятся через 1282.07 м; решётки 30, 45 и 60 см — всего через 1.8 м.",
+   "r3.title": "Зал в 20 м",
+   "r3.body": "На дорожке в 20 м клетка вспыхивает в начале и на каждом кратном своего периода. Сколько полей дают решётки 30, 45, 60 см?",
+   "r3.ask": "Полей на дорожке 20 м",
+   "r4.title": "Одно место, один фонарь",
+   "r4.body": "Какой набор решёток даёт этой клетке места одно поле на всей дорожке в 20 м?",
+   "r5.title": "Много полей в больших залах",
+   "r5.body": "Взаимно простые масштабы дают одно поле на город; общие множители его повторяют. В больших залах настоящие клетки места и правда имеют несколько полей."
   }
  }
 }

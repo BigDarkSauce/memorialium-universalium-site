@@ -7,16 +7,16 @@
   "ru"
  ],
  "source": {
-  "name": "Wikipedia: Lateral inhibition; Wikipedia: Mach bands; Wikipedia: Shunting inhibition; Wikipedia: Weber–Fechner law; Wikipedia: Color constancy; Wikipedia: Winner-take-all (computing); Wikipedia: Sigmoid function; Wikipedia: Working memory; Wikipedia: Serial-position effect; Wikipedia: Membrane potential",
-  "hash": "557c35016fbff09e",
-  "unit": "Conscious Mind, Resonant Brain lessons, u3: The shunting network. Film: c03. Pages: 1 Lateral inhibition (revision 1383342128), 2 Mach bands (revision 1318727679), 3 Shunting inhibition (revision 1342693702), 4 Weber–Fechner law (revision 1383347697), 5 Color constancy (revision 1387391722), 6 Winner-take-all (computing) (revision 1360746903), 7 Sigmoid function (revision 1393287025), 8 Working memory (revision 1391260838), 9 Serial-position effect (revision 1373724506), 10 Membrane potential (revision 1385731775)",
+  "name": "Wikipedia: Lateral inhibition; Wikipedia: Mach bands; Wikipedia: Shunting inhibition; Wikipedia: Weber–Fechner law; Wikipedia: Color constancy; Wikipedia: Winner-take-all (computing); Wikipedia: Sigmoid function; Wikipedia: Working memory; Wikipedia: Serial-position effect; Wikipedia: Membrane potential; Wikipedia: Neural adaptation",
+  "hash": "938c14b5b0cef4ea",
+  "unit": "Conscious Mind, Resonant Brain lessons, u3: The shunting network. Film: c03. Pages: 1 Lateral inhibition (revision 1383342128), 2 Mach bands (revision 1318727679), 3 Shunting inhibition (revision 1342693702), 4 Weber–Fechner law (revision 1383347697), 5 Color constancy (revision 1387391722), 6 Winner-take-all (computing) (revision 1360746903), 7 Sigmoid function (revision 1393287025), 8 Working memory (revision 1391260838), 9 Serial-position effect (revision 1373724506), 10 Membrane potential (revision 1385731775), 11 Neural adaptation (revision 1351325233)",
   "url": "https://en.wikipedia.org/w/index.php?title=Lateral_inhibition&oldid=1383342128",
   "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
   "path": "examples/cmrb/units/u3.source.json"
  },
  "attribution": {
-  "en": "Quotes from the English Wikipedia articles \"Lateral inhibition\" (revision 1383342128), \"Mach bands\" (revision 1318727679), \"Shunting inhibition\" (revision 1342693702), \"Weber–Fechner law\" (revision 1383347697), \"Color constancy\" (revision 1387391722), \"Winner-take-all (computing)\" (revision 1360746903), \"Sigmoid function\" (revision 1393287025), \"Working memory\" (revision 1391260838), \"Serial-position effect\" (revision 1373724506), \"Membrane potential\" (revision 1385731775), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
-  "ru": "Цитаты из статей английской Википедии «Lateral inhibition» (правка 1383342128), «Mach bands» (правка 1318727679), «Shunting inhibition» (правка 1342693702), «Weber–Fechner law» (правка 1383347697), «Color constancy» (правка 1387391722), «Winner-take-all (computing)» (правка 1360746903), «Sigmoid function» (правка 1393287025), «Working memory» (правка 1391260838), «Serial-position effect» (правка 1373724506), «Membrane potential» (правка 1385731775), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+  "en": "Quotes from the English Wikipedia articles \"Lateral inhibition\" (revision 1383342128), \"Mach bands\" (revision 1318727679), \"Shunting inhibition\" (revision 1342693702), \"Weber–Fechner law\" (revision 1383347697), \"Color constancy\" (revision 1387391722), \"Winner-take-all (computing)\" (revision 1360746903), \"Sigmoid function\" (revision 1393287025), \"Working memory\" (revision 1391260838), \"Serial-position effect\" (revision 1373724506), \"Membrane potential\" (revision 1385731775), \"Neural adaptation\" (revision 1351325233), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Lateral inhibition» (правка 1383342128), «Mach bands» (правка 1318727679), «Shunting inhibition» (правка 1342693702), «Weber–Fechner law» (правка 1383347697), «Color constancy» (правка 1387391722), «Winner-take-all (computing)» (правка 1360746903), «Sigmoid function» (правка 1393287025), «Working memory» (правка 1391260838), «Serial-position effect» (правка 1373724506), «Membrane potential» (правка 1385731775), «Neural adaptation» (правка 1351325233), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
  },
  "pattern": {
   "id": "C1"
@@ -304,6 +304,21 @@
       }
      }
     ]
+   },
+   {
+    "id": "cone",
+    "kind": "gate",
+    "label": {
+     "en": "A photoreceptor’s transmitter gate",
+     "ru": "Ворота медиатора фоторецептора"
+    },
+    "law": "mtm",
+    "A": 1,
+    "B": 1,
+    "S": [
+     10,
+     20
+    ]
    }
   ]
  },
@@ -479,6 +494,22 @@
     "type": "claim",
     "name": "the adaptation level and noise suppression, derived step by step (our derivation)",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.adaptation",
+    "type": "claim",
+    "name": "neural adaptation: responsiveness falls under a constant stimulus",
+    "provenance": "SOURCE",
+    "quote": "Neural adaptation or sensory adaptation is a gradual decrease over time in the responsiveness of the sensory system to a constant stimulus.",
+    "anchor": {
+     "page": 11
+    }
+   },
+   {
+    "id": "c.photo",
+    "type": "claim",
+    "name": "our toy photoreceptor: a transmitter gate with A = B = 1 under light 10, then 20; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -492,7 +523,7 @@
    },
    {
     "id": "q2",
-    "answerNode": "m5"
+    "answerNode": "m7"
    },
    {
     "id": "q3",
@@ -962,6 +993,51 @@
      },
      "digits": 2
     }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.adaptation",
+    "also": [
+     "c.photo"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "cone",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cone",
+     "ask": {
+      "what": "T",
+      "i": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m7",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.adaptation",
+    "also": [
+     "c.weber",
+     "c.photo"
+    ],
+    "needs": [
+     "m6"
+    ],
+    "shows": {
+     "plate": "cone",
+     "step": 2
+    }
    }
   ],
   "edges": []
@@ -1018,7 +1094,12 @@
    "k5.body": "A rising wave reaches the most active item first, which then inhibits itself. Order the items as they will be performed.",
    "k6.title": "Work it: below rest",
    "k6.body": "Ten cells, B = 9, C = 1: inhibition can push a cell below rest. Compute the level every share is compared with.",
-   "k6.ask": "The adaptation level C/(B + C)"
+   "k6.ask": "The adaptation level C/(B + C)",
+   "m6.title": "Adaptation in time",
+   "m6.body": "A photoreceptor’s signal S passes a transmitter that tires, giving T = ABS/(A + S). Under light 10, T is 0.909. Double the light: T?",
+   "m6.ask": "Gated output under light 20",
+   "m7.title": "Dividing by recent light",
+   "m7.body": "Doubling the light raised the output only from 0.909 to 0.952: the gate divides by recent light, so the receptor stays sensitive to change."
   },
   "ru": {
    "title": "Шунтирующая сеть",
@@ -1071,7 +1152,12 @@
    "k5.body": "Растущая волна сначала достигает самого активного пункта, и он сам себя тормозит. Расставьте пункты в порядке исполнения.",
    "k6.title": "Посчитайте: ниже покоя",
    "k6.body": "Десять клеток, B = 9, C = 1: торможение опускает клетку ниже покоя. Посчитайте уровень, с которым сравнивается каждая доля.",
-   "k6.ask": "Уровень адаптации C/(B + C)"
+   "k6.ask": "Уровень адаптации C/(B + C)",
+   "m6.title": "Приспособление во времени",
+   "m6.body": "Сигнал фоторецептора S проходит через устающий медиатор: T = ABS/(A + S). При свете 10 T равно 0.909. Удвоим свет: T?",
+   "m6.ask": "Выход ворот при свете 20",
+   "m7.title": "Деление на недавний свет",
+   "m7.body": "Удвоение света подняло выход лишь с 0.909 до 0.952: ворота делят на недавний свет, и рецептор остаётся чутким к перемене."
   }
  }
 }

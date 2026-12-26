@@ -7,16 +7,16 @@
   "ru"
  ],
  "source": {
-  "name": "Wikipedia: Amygdala; Wikipedia: Orbitofrontal cortex; Wikipedia: Second-order conditioning; Wikipedia: Blocking effect; Wikipedia: Opponent-process theory; Wikipedia: Yerkes–Dodson law; Wikipedia: Somatic marker hypothesis; Wikipedia: Memory consolidation; Wikipedia: Habituation; Wikipedia: Classical conditioning",
-  "hash": "1ba060097604ec05",
-  "unit": "Conscious Mind, Resonant Brain lessons, u18: From knowing to feeling. Film: c18. Pages: 1 Amygdala (revision 1392133112), 2 Orbitofrontal cortex (revision 1390808043), 3 Second-order conditioning (revision 1335026885), 4 Blocking effect (revision 1363085081), 5 Opponent-process theory (revision 1372993716), 6 Yerkes–Dodson law (revision 1373761390), 7 Somatic marker hypothesis (revision 1388617751), 8 Memory consolidation (revision 1388476885), 9 Habituation (revision 1387765136), 10 Classical conditioning (revision 1383889252)",
+  "name": "Wikipedia: Amygdala; Wikipedia: Orbitofrontal cortex; Wikipedia: Second-order conditioning; Wikipedia: Blocking effect; Wikipedia: Opponent-process theory; Wikipedia: Yerkes–Dodson law; Wikipedia: Somatic marker hypothesis; Wikipedia: Memory consolidation; Wikipedia: Habituation; Wikipedia: Classical conditioning; Wikipedia: Affective neuroscience",
+  "hash": "b854fff8e190fb95",
+  "unit": "Conscious Mind, Resonant Brain lessons, u18: From knowing to feeling. Film: c18. Pages: 1 Amygdala (revision 1392133112), 2 Orbitofrontal cortex (revision 1390808043), 3 Second-order conditioning (revision 1335026885), 4 Blocking effect (revision 1363085081), 5 Opponent-process theory (revision 1372993716), 6 Yerkes–Dodson law (revision 1373761390), 7 Somatic marker hypothesis (revision 1388617751), 8 Memory consolidation (revision 1388476885), 9 Habituation (revision 1387765136), 10 Classical conditioning (revision 1383889252), 11 Affective neuroscience (revision 1377613759)",
   "url": "https://en.wikipedia.org/w/index.php?title=Amygdala&oldid=1392133112",
   "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
   "path": "examples/cmrb/units/u18.source.json"
  },
  "attribution": {
-  "en": "Quotes from the English Wikipedia articles \"Amygdala\" (revision 1392133112), \"Orbitofrontal cortex\" (revision 1390808043), \"Second-order conditioning\" (revision 1335026885), \"Blocking effect\" (revision 1363085081), \"Opponent-process theory\" (revision 1372993716), \"Yerkes–Dodson law\" (revision 1373761390), \"Somatic marker hypothesis\" (revision 1388617751), \"Memory consolidation\" (revision 1388476885), \"Habituation\" (revision 1387765136), \"Classical conditioning\" (revision 1383889252), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
-  "ru": "Цитаты из статей английской Википедии «Amygdala» (правка 1392133112), «Orbitofrontal cortex» (правка 1390808043), «Second-order conditioning» (правка 1335026885), «Blocking effect» (правка 1363085081), «Opponent-process theory» (правка 1372993716), «Yerkes–Dodson law» (правка 1373761390), «Somatic marker hypothesis» (правка 1388617751), «Memory consolidation» (правка 1388476885), «Habituation» (правка 1387765136), «Classical conditioning» (правка 1383889252), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+  "en": "Quotes from the English Wikipedia articles \"Amygdala\" (revision 1392133112), \"Orbitofrontal cortex\" (revision 1390808043), \"Second-order conditioning\" (revision 1335026885), \"Blocking effect\" (revision 1363085081), \"Opponent-process theory\" (revision 1372993716), \"Yerkes–Dodson law\" (revision 1373761390), \"Somatic marker hypothesis\" (revision 1388617751), \"Memory consolidation\" (revision 1388476885), \"Habituation\" (revision 1387765136), \"Classical conditioning\" (revision 1383889252), \"Affective neuroscience\" (revision 1377613759), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Amygdala» (правка 1392133112), «Orbitofrontal cortex» (правка 1390808043), «Second-order conditioning» (правка 1335026885), «Blocking effect» (правка 1363085081), «Opponent-process theory» (правка 1372993716), «Yerkes–Dodson law» (правка 1373761390), «Somatic marker hypothesis» (правка 1388617751), «Memory consolidation» (правка 1388476885), «Habituation» (правка 1387765136), «Classical conditioning» (правка 1383889252), «Affective neuroscience» (правка 1377613759), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
  },
  "pattern": {
   "id": "C1"
@@ -232,6 +232,71 @@
       }
      }
     ]
+   },
+   {
+    "id": "flow",
+    "kind": "cogem",
+    "label": {
+     "en": "The hearth house: who fires when",
+     "ru": "Дом с очагом: кто когда срабатывает"
+    },
+    "model": "chain",
+    "trials": 6,
+    "show": [
+     "value",
+     "motor",
+     "object",
+     "ov"
+    ]
+   },
+   {
+    "id": "attend",
+    "kind": "cogem",
+    "label": {
+     "en": "A lantern carried back to the window",
+     "ru": "Фонарь, несомый обратно к окну"
+    },
+    "model": "attend",
+    "c": 4,
+    "w": 1
+   },
+   {
+    "id": "tone",
+    "kind": "dipole",
+    "label": {
+     "en": "A cistern pair: under and over",
+     "ru": "Пара цистерн: мало и много"
+    },
+    "model": "excitability",
+    "A": 1,
+    "B": 1,
+    "G": 1,
+    "levels": [
+     0.25,
+     1,
+     3
+    ]
+   },
+   {
+    "id": "doors",
+    "kind": "cogem",
+    "label": {
+     "en": "The hearth house from four doorways",
+     "ru": "Дом с очагом из четырёх дверей"
+    },
+    "model": "feeling",
+    "trials": 6
+   },
+   {
+    "id": "seal",
+    "kind": "cogem",
+    "label": {
+     "en": "A wax seal softened when opened",
+     "ru": "Восковая печать, мягкая при вскрытии"
+    },
+    "model": "recon",
+    "window": 4,
+    "cycles": 6
    }
   ]
  },
@@ -413,6 +478,106 @@
     "type": "claim",
     "name": "our cistern: A = B = 1, signal S = 3; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.apart",
+    "name": "cognition was long studied without emotion",
+    "provenance": "SOURCE",
+    "quote": "While emotions are integral to thought processes, cognition has been investigated without emotion until the late 1990s, focusing instead on non-emotional processes such as memory, attention, perception, problem solving, and mental imagery.",
+    "anchor": {
+     "page": 11
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.chainT",
+    "name": "our toy chain: each stage charges once the stage before it fires; every firing time computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.attT",
+    "name": "our toy blocking loop: incentive gain c = 4, weight w = 1; the rest point computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.autism",
+    "name": "the amygdala is studied in autism",
+    "provenance": "SOURCE",
+    "quote": "Many studies have also focused on the connections between the amygdala and autism.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.autT",
+    "name": "our toy: thresholds and gains of one dipole at three arousal levels, Γ = 1; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.markers",
+    "name": "somatic markers act consciously or unconsciously",
+    "provenance": "SOURCE",
+    "quote": "When making subsequent decisions, these somatic markers and their evoked emotions are consciously or unconsciously associated with their past outcomes, and influence decision-making in favor of some behaviors instead of others.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.aware",
+    "name": "conscious emotional awareness has its own cortical support",
+    "provenance": "SOURCE",
+    "quote": "The anterior cingulate cortex is important for conscious, subjective emotional awareness as well as motivation.",
+    "anchor": {
+     "page": 11
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.feelT",
+    "name": "our toy loop: orbitofrontal feedback a = 0.5 to the object category; intact, cut and sated cases computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.unstable",
+    "name": "a recalled memory becomes unstable for a while",
+    "provenance": "SOURCE",
+    "quote": "Memory reconsolidation highlights the dynamic nature of memory, suggesting that recalling previously consolidated memories can make them temporarily unstable thus open to modification.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.inhib",
+    "name": "protein synthesis inhibitors weaken memory",
+    "provenance": "SOURCE",
+    "quote": "Studies have shown that protein synthesis inhibitors administered after learning weaken memory, suggesting that protein synthesis is required for memory consolidation.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.disrupt",
+    "name": "disrupted reconsolidation alters fear memories",
+    "provenance": "SOURCE",
+    "quote": "Furthermore, studies have shown that when reconsolidation is disrupted, memory expression can be altered, particularly in fear-related learning paradigms.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.reconT",
+    "name": "our toy: recall opens the trace for 4 h; a blocker of read-in halves the opened trace each of 6 cycles; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -426,11 +591,19 @@
    },
    {
     "id": "q2",
-    "answerNode": "m5"
+    "answerNode": "m7"
    },
    {
     "id": "q3",
     "answerNode": "k4"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p4"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r4"
    }
   ],
   "nodes": [
@@ -566,6 +739,90 @@
     }
    },
    {
+    "id": "n7",
+    "question": "q1",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.chainT",
+    "also": [
+     "c.apart",
+     "c.ofc"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "flow",
+     "step": 0
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "flow",
+     "ask": {
+      "what": "fires"
+     },
+     "items": [
+      "object",
+      "value",
+      "ov",
+      "motor"
+     ],
+     "values": {
+      "object": "object",
+      "value": "value",
+      "ov": "ov",
+      "motor": "motor"
+     },
+     "labels": {
+      "object": {
+       "en": "window: object",
+       "ru": "окно: объект"
+      },
+      "value": {
+       "en": "hearth: value",
+       "ru": "очаг: ценность"
+      },
+      "ov": {
+       "en": "table: object-value",
+       "ru": "стол: объект-ценность"
+      },
+      "motor": {
+       "en": "door: action",
+       "ru": "дверь: действие"
+      }
+     }
+    }
+   },
+   {
+    "id": "n8",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.attT",
+    "also": [
+     "c.blocked"
+    ],
+    "needs": [
+     "n7"
+    ],
+    "shows": {
+     "plate": "attend",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "attend",
+     "ask": {
+      "what": "x",
+      "i": 2,
+      "feedback": true
+     },
+     "digits": 3
+    }
+   },
+   {
     "id": "n6",
     "question": "q1",
     "kind": "reveal",
@@ -576,7 +833,7 @@
      "c.ofcval"
     ],
     "needs": [
-     "n5"
+     "n8"
     ],
     "shows": {
      "plate": "hearth",
@@ -735,6 +992,52 @@
     }
    },
    {
+    "id": "m6",
+    "question": "q2",
+    "kind": "derive",
+    "type": "condition",
+    "claim": "c.autT",
+    "also": [
+     "c.yd",
+     "c.autism"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "tone",
+     "step": 0
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "tone",
+     "ask": {
+      "what": "threshold",
+      "i": 1
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "m7",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "outcome",
+    "claim": "c.toohigh",
+    "also": [
+     "c.autism",
+     "c.autT"
+    ],
+    "needs": [
+     "m6"
+    ],
+    "shows": {
+     "plate": "tone",
+     "step": 1
+    }
+   },
+   {
     "id": "k1",
     "question": "q3",
     "kind": "formula",
@@ -864,6 +1167,235 @@
      },
      "digits": 2
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.markers",
+    "also": [
+     "c.feelT"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "doors",
+     "step": 0
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.feelT",
+    "also": [
+     "c.amyg"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "doors",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "doors",
+     "ask": {
+      "what": "resonates"
+     },
+     "options": [
+      "intact",
+      "cut",
+      "sated"
+     ],
+     "choices": [
+      "intact",
+      "cut",
+      "sated"
+     ],
+     "values": {
+      "intact": "intact",
+      "cut": "cut",
+      "sated": "sated"
+     },
+     "labels": {
+      "intact": {
+       "en": "hungry, loop intact",
+       "ru": "голоден, петля цела"
+      },
+      "cut": {
+       "en": "hungry, feedback cut",
+       "ru": "голоден, связь перерезана"
+      },
+      "sated": {
+       "en": "sated",
+       "ru": "сыт"
+      }
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.feelT",
+    "also": [
+     "c.aware"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "doors",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "doors",
+     "ask": {
+      "what": "object",
+      "case": "intact"
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.aware",
+    "also": [
+     "c.markers",
+     "c.feelT"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "doors",
+     "step": 2
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.unstable",
+    "also": [
+     "c.recon"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "seal",
+     "step": 0
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.reconT",
+    "also": [
+     "c.unstable",
+     "c.inhib"
+    ],
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "seal",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "seal",
+     "ask": {
+      "what": "lost"
+     },
+     "options": [
+      "open",
+      "closed",
+      "late"
+     ],
+     "choices": [
+      "open",
+      "closed",
+      "late"
+     ],
+     "values": {
+      "open": "open",
+      "closed": "closed",
+      "late": "late"
+     },
+     "labels": {
+      "open": {
+       "en": "recalled, then blocker",
+       "ru": "вспомнил, затем блокатор"
+      },
+      "closed": {
+       "en": "blocker, no recall",
+       "ru": "блокатор без воспоминания"
+      },
+      "late": {
+       "en": "blocker 6 h after recall",
+       "ru": "блокатор через 6 ч"
+      }
+     }
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.reconT",
+    "also": [
+     "c.inhib"
+    ],
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "seal",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "seal",
+     "ask": {
+      "what": "after",
+      "group": "open"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "r4",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "evidence",
+    "claim": "c.disrupt",
+    "also": [
+     "c.recon",
+     "c.reconT"
+    ],
+    "needs": [
+     "r3"
+    ],
+    "shows": {
+     "plate": "seal",
+     "step": 1
+    }
    }
   ],
   "edges": []
@@ -916,7 +1448,41 @@
    "k3.body": "From the law of a transmitter that refills and is used up, reach its resting store and gated output. Put the lines in order.",
    "k4.title": "The gated output",
    "k4.body": "With A = B = 1 and S = 3 the store rests at 0.25. Compute the gated output T, the signal the twin cisterns compare.",
-   "k4.ask": "Gated output T"
+   "k4.ask": "Gated output T",
+   "n7.title": "Through the house in turn",
+   "n7.body": "After six suppers the bell rings alone. Each stage charges only once the stage before it in the loop has fired. Order the four stages by firing time.",
+   "n8.title": "Attention follows value",
+   "n8.body": "A valued cue and a new one share limited capacity. Feedback c = 4 through the drive amplifies the valued cue. Compute the new cue’s share at rest.",
+   "n8.ask": "Share of the new cue",
+   "m6.title": "Too little arousal",
+   "m6.body": "An under-aroused dipole: tonic I = 0.25, threshold Γ = 1 in each channel. How large must a phasic input be to get any reply?",
+   "m6.ask": "Smallest input that answers",
+   "m7.title": "Two ways to miss",
+   "m7.body": "Under-aroused: a high threshold, then full gain 1. Over-aroused at I = 3: no threshold, gain only 0.111. Autism research looks at the amygdala here.",
+   "q4.label": "Felt or unfelt",
+   "q4.hook": "When is an emotion felt?",
+   "q4.hookBody": "Four accounts of emotion meet in one house: amygdala, orbitofrontal table, the object seen. Only a closed loop of resonance becomes a feeling.",
+   "p1.title": "Markers felt or not",
+   "p1.body": "Emotions bias choices whether or not we notice them. Our loop learned w and z from six suppers; orbitofrontal feedback a = 0.5 returns to the object.",
+   "p2.title": "Which case resonates?",
+   "p2.body": "Three cases: hungry with the loop intact, hungry with the feedback cut, and sated. In which one does the bell reach a resonance?",
+   "p3.title": "The amplified object",
+   "p3.body": "With the loop closed, o = 1 + a [ov − θ]⁺ and ov = 1 + z w o. Compute where the object category settles when hungry.",
+   "p3.ask": "Object category at rest",
+   "p4.title": "An emotion that acts unfelt",
+   "p4.body": "Cut feedback leaves the orbitofrontal cell and the amygdala active, yet nothing is amplified: a response without a feeling. Felt emotion needs the closed loop.",
+   "q5.label": "Opening an old memory",
+   "q5.hook": "Can recall rewrite fear?",
+   "q5.hookBody": "A recalled memory is opened like a softened seal: for a while it can be rewritten, or erased, before it sets again.",
+   "r1.title": "A seal opened by recall",
+   "r1.body": "Recall makes a stored fear trace unstable for a few hours. Three groups get a blocker of protein synthesis: recalled first, never recalled, or recalled long before.",
+   "r2.title": "Who loses the fear?",
+   "r2.body": "The blocker stops the trace from being written back. Which group comes out with its fear memory gone?",
+   "r3.title": "What is left",
+   "r3.body": "In the window each read-in cycle the blocker halves the opened trace, for six cycles. What fear trace is left in the recalled group?",
+   "r3.ask": "Fear trace left",
+   "r4.title": "Shut outside the window",
+   "r4.body": "Unopened, or opened too long ago, the trace stays whole. Disrupted reconsolidation alters fear memories: recall is a chance to change them."
   },
   "ru": {
    "title": "От знания к чувству",
@@ -965,7 +1531,41 @@
    "k3.body": "От закона медиатора, который пополняется и расходуется, дойдите до запаса в покое и выхода. Расставьте строки по порядку.",
    "k4.title": "Пропущенный выход",
    "k4.body": "При A = B = 1 и S = 3 запас в покое 0.25. Посчитайте выход T — сигнал, который сравнивают две цистерны.",
-   "k4.ask": "Пропущенный выход T"
+   "k4.ask": "Пропущенный выход T",
+   "n7.title": "По дому по очереди",
+   "n7.body": "После шести ужинов звонит один колокол. Каждая стадия заряжается, лишь когда сработала предыдущая в петле. Расставьте четыре стадии по времени срабатывания.",
+   "n8.title": "Внимание идёт за ценностью",
+   "n8.body": "Ценный и новый знаки делят ограниченную ёмкость. Обратная связь c = 4 через влечение усиливает ценный знак. Посчитайте долю нового знака в покое.",
+   "n8.ask": "Доля нового знака",
+   "m6.title": "Слишком мало возбуждения",
+   "m6.body": "Недовозбуждённый диполь: тоническое I = 0.25, порог Γ = 1 в каждом канале. Каким должен быть фазный вход, чтобы получить хоть какой-то ответ?",
+   "m6.ask": "Наименьший вход с ответом",
+   "m7.title": "Два способа промахнуться",
+   "m7.body": "Недовозбуждён: высокий порог, затем полное усиление 1. Перевозбуждён при I = 3: порога нет, усиление лишь 0.111. Исследования аутизма смотрят здесь на миндалину.",
+   "q4.label": "Прочувствовано или нет",
+   "q4.hook": "Когда эмоция ощущается?",
+   "q4.hookBody": "Четыре взгляда на эмоцию сходятся в одном доме: миндалина, орбитофронтальный стол, видимый объект. Чувством становится лишь замкнутая петля резонанса.",
+   "p1.title": "Маркеры, замеченные или нет",
+   "p1.body": "Эмоции склоняют выбор, замечаем мы их или нет. Наша петля выучила w и z за шесть ужинов; орбитофронтальная связь a = 0.5 возвращается к объекту.",
+   "p2.title": "Где возникает резонанс?",
+   "p2.body": "Три случая: голоден и петля цела, голоден и обратная связь перерезана, сыт. В каком из них колокол доходит до резонанса?",
+   "p3.title": "Усиленный объект",
+   "p3.body": "При замкнутой петле o = 1 + a [ov − θ]⁺ и ov = 1 + z w o. Посчитайте, где устанавливается категория объекта у голодного.",
+   "p3.ask": "Категория объекта в покое",
+   "p4.title": "Эмоция, действующая неощутимо",
+   "p4.body": "При перерезанной связи орбитофронтальная клетка и миндалина активны, но ничто не усилено: ответ без чувства. Ощущаемой эмоции нужна замкнутая петля.",
+   "q5.label": "Вскрыть старое воспоминание",
+   "q5.hook": "Может ли память переписать страх?",
+   "q5.hookBody": "Вспомненное воспоминание вскрыто, как размягчённая печать: какое-то время его можно переписать или стереть, пока оно не застынет снова.",
+   "r1.title": "Печать, вскрытая памятью",
+   "r1.body": "Воспоминание делает хранимый след страха нестойким на несколько часов. Три группы получают блокатор синтеза белка: вспомнив, не вспоминая или вспомнив давно.",
+   "r2.title": "Кто теряет страх?",
+   "r2.body": "Блокатор не даёт следу записаться обратно. Какая группа выходит без воспоминания о страхе?",
+   "r3.title": "Что осталось",
+   "r3.body": "В окне каждый цикл записи блокатор вдвое ослабляет вскрытый след, всего шесть циклов. Какой след страха остаётся у вспомнившей группы?",
+   "r3.ask": "Оставшийся след страха",
+   "r4.title": "Закрыто вне окна",
+   "r4.body": "Невскрытый или вскрытый слишком давно след остаётся целым. Нарушенная реконсолидация меняет память страха: воспоминание даёт шанс её изменить."
   }
  }
 }

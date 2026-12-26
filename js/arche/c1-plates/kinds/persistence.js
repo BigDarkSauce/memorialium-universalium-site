@@ -17,6 +17,13 @@
  *   asks (value): { what: 'real', i } · { what: 'illusory', i }   (pick): { what: 'peak' } (values: durations)
  * model "erosion": { n }   the inward erosion of an illusory contour after its ends are reset: step k the positions still on
  *   asks (value): { what: 'steps' } the steps until nothing is left
+ * Added for u11 (2026-12-26), persistence.js on the same gate:
+ * model "luminance": { Js, duration }   step 0 the rebound at each intensity J; 1 the persistence (property 2)
+ *   asks (value): { what: 'T', i } · { what: 'rebound', i }   (pick): { what: 'shortest' } (values: the Js)
+ * model "flank": { distances }   step 0 persistence beside a trailing flank at each distance; 1 with spatial competition off
+ *   (property 5)   asks (value): { what: 'T', i }   (pick): { what: 'shortest' } (values: the distances)
+ * model "mask": { isis }   persistence against the interval before a mask at the test's place (property 6)
+ *   asks (value): { what: 'T', i }
  */
 import * as P from '../../../core/cmrb/persistence.js';
 import { paramsOf } from './cmrb-params.js';
@@ -109,6 +116,46 @@ const MODELS = {
     },
     answer: (p, a) => (a?.what === 'steps' ? P.inwardErosion(p.n).steps.length - 1 : null),
     bar: () => null,
+  },
+  // ---- added for lesson u11 (2026-12-26): properties 2, 5 and 6 of persistence, so all eight are practised ----
+  luminance: {
+    check: (p) => (isNums(p.Js, 0.05, 20, 2, 5) && isNum(p.duration, 1, 1000) ? [] : ['a luminance plate has 2 to 5 flash intensities J and a duration (ms)']),
+    steps: () => 1,
+    calc: (p) => P.luminanceCurve(p.Js, { ...P.STUDY, duration: p.duration }).map((x) => ({ rebound: x.rebound, T: persist({ duration: p.duration, J: x.J }) })),
+    view(p, step) {
+      const c = this.calc(p); const name = (J) => `J = ${J}`;
+      const bars = step === 0 ? c.map((x, i) => ({ id: `reb${i}`, label: name(p.Js[i]), value: x.rebound, shown: num(x.rebound), tone: 'ice' }))
+        : c.map((x, i) => ({ id: `T${i}`, label: name(p.Js[i]), value: x.T, shown: num(x.T, 0), tone: 'ember' }));
+      return { lines: [`flash ${p.duration} ms at intensity J;  R0 = I (y(OFF) − y(ON))`], bars, max: step === 0 ? Math.max(...c.map((x) => x.rebound)) * 1.2 : Math.max(...c.map((x) => x.T)), caption: ours, cue: step ? 'persistence at each intensity, ms' : 'the rebound at each intensity' };
+    },
+    answer(p, a) { const c = this.calc(p); const i = idx(a, c.length); return i === null ? null : ({ rebound: c[i].rebound, T: c[i].T }[a.what] ?? null); },
+    test(p, a, v) { const c = this.calc(p); return a?.what === 'shortest' && v === p.Js[c.map((x) => x.T).indexOf(Math.min(...c.map((x) => x.T)))]; },
+    bar: (p, a) => (idx(a, p.Js.length) !== null && (a.what === 'rebound' || a.what === 'T') ? `${a.what === 'rebound' ? 'reb' : 'T'}${a.i - 1}` : null),
+  },
+  flank: {
+    check: (p) => (isNums(p.distances, 0.1, 10, 2, 5) ? [] : ['a flank plate has 2 to 5 flank distances']),
+    steps: () => 1,
+    calc: (p) => [P.flankCurve(p.distances).map((r) => r.persistence), P.flankCurve(p.distances, { competition: 0 }).map((r) => r.persistence)],
+    view(p, step) {
+      const c = this.calc(p)[step];
+      const bars = c.map((T, i) => ({ id: `${step ? 'off' : 'T'}${i}`, label: { en: `d = ${p.distances[i]}`, ru: `d = ${p.distances[i]}` }, value: T, shown: num(T, 0), tone: step ? 'sand' : 'ember' }));
+      return { lines: ['a flank at distance d divides the boundary by 1 + c e^(−d²/(2w²))', step ? 'competition off: c = 0' : 'c = 0.6, w = 1'], bars, max: Math.max(...this.calc(p).flat()), caption: ours, cue: step ? 'spatial competition switched off' : 'persistence beside a flank, ms' };
+    },
+    answer(p, a) { const c = this.calc(p)[0]; const i = idx(a, c.length); return a?.what === 'T' && i !== null ? c[i] : null; },
+    test(p, a, v) { const c = this.calc(p)[0]; return a?.what === 'shortest' && v === p.distances[c.indexOf(Math.min(...c))]; },
+    bar: (p, a) => (a?.what === 'T' && idx(a, p.distances.length) !== null ? `T${a.i - 1}` : null),
+  },
+  mask: {
+    check: (p) => (isNums(p.isis, 0, 1000, 2, 5) ? [] : ['a mask plate has 2 to 5 intervals (ms) before the mask']),
+    steps: () => 0,
+    calc: (p) => P.maskCurve(p.isis).map((r) => r.persistence),
+    view(p) {
+      const c = this.calc(p);
+      const bars = c.map((T, i) => ({ id: `T${i}`, label: ms(p.isis[i]), value: T, shown: num(T, 0), tone: 'ember' }));
+      return { lines: ['a mask at the test’s place, ISI ms after offset, scales the boundary by 1 − 0.4'], bars, max: Math.max(...c), caption: ours, cue: 'persistence against the interval before the mask, ms' };
+    },
+    answer(p, a) { const c = this.calc(p); const i = idx(a, c.length); return a?.what === 'T' && i !== null ? c[i] : null; },
+    bar: (p, a) => (a?.what === 'T' && idx(a, p.isis.length) !== null ? `T${a.i - 1}` : null),
   },
 };
 const model = (p) => MODELS[p?.model] ?? null;

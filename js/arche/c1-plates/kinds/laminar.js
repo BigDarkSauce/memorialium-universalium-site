@@ -18,6 +18,8 @@
 import * as Lm from '../../../core/cmrb/laminar.js';
 import { bipole } from '../../../core/cmrb/boundary.js';
 import { paramsOf } from './cmrb-params.js';
+import * as C14 from '../../../core/cmrb/c14-laminar.js';
+import { masked } from './cmrb-mask.js';
 import { makeKind, num, isNum, isNums, pos } from './cmrb-view.js';
 
 const idx = (a, n) => (Number.isInteger(a?.i) && a.i >= 1 && a.i <= n ? a.i - 1 : null);
@@ -74,6 +76,55 @@ const MODELS = {
     answer(p, a) { const i = idx(a, p.counts.length); if (i === null) return null; const x = Lm.groupingRace(p.counts[i], { A: 1, B: 1, G: p.G }); return a.what === 'time' ? x.time : a.what === 'ceiling' ? x.ceiling : null; },
     test(p, a, v) { const never = p.counts.filter((n) => !Lm.groupingRace(n, { A: 1, B: 1, G: p.G }).fires); return a?.what === 'never' && never.length === 1 && never[0] === v; },
     bar: (p, a) => (idx(a, p.counts.length) !== null ? ({ time: `t${a.i - 1}`, ceiling: `c${a.i - 1}` }[a.what] ?? null) : null),
+  },
+  // u14 extension (acts a1, a2): one column of the loom, c14-laminar.js loomCell: attention through 6-to-4, grouping in 2/3
+  loom: {
+    check: (p) => (Array.isArray(p.cases) && p.cases.length >= 2 && p.cases.length <= 4 && p.cases.every((c) => Array.isArray(c) && c.length === 3 && (c[0] === 0 || c[0] === 1) && [0, 1, 2].includes(c[1]) && isNum(c[2], 0, 10)) ? [] : ['a loom plate has 2 to 4 cases [attention 0|1, flanks 0..2, input E_b]']),
+    steps: () => 1,
+    calc: (p) => p.cases.map(([att, flanks, Eb]) => C14.loomCell({ attention: att === 1, flanks, Eb })),
+    name: (c) => {
+      const fl = [['', ''], ['flank', 'берег'], ['two flanks', 'два берега']][c[1]];
+      if (!c[0]) return L(fl[0] || 'nothing', fl[1] || 'ничего');
+      return c[1] ? L(`att. + ${fl[0]}`, `вним. + ${fl[1]}`) : L('attention', 'внимание');
+    },
+    view(p, step, hide) {
+      const r = this.calc(p);
+      const bars = r.map((x, i) => ({ id: `${step ? 'u' : 'x'}${i}`, label: this.name(p.cases[i]), value: step ? x.u : x.x, shown: num(step ? x.u : x.x), tone: step ? 'ember' : 'water' }));
+      return { lines: step ? ['layer 2/3:  u = b + w(L + R) − v S/(a + S),  b = layer 4'] : ['layer 4:  x = (B(E_b + E_t) − C J_t)/(A + E_b + E_t + J_t)', 'E_t = 1, J_t = 0.8 with attention;  E_t = J_t = 0 without'], bars: hide ? masked(bars, this.answer(p, hide)) : bars, max: Math.max(1.2, ...r.map((x) => x.u)), ceiling: step ? { value: 0.3, label: L('fires above 0.3', 'выше 0,3 — разряд') } : { value: 0.1, label: L('fires above 0.1', 'выше 0,1 — разряд') }, caption: L('Our loom: one column, w = v = 1, a = 0.1; no bottom-up input.', 'Наш станок: одна колонка, w = v = 1, a = 0,1; входа снизу нет.'), cue: step ? 'layer 2/3 decides' : 'layer 4 warmed' };
+    },
+    answer(p, a) { const i = idx(a, p.cases.length); if (i === null) return null; const x = this.calc(p)[i]; return a.what === 'u' ? x.u : a.what === 'x' ? x.x : null; },
+    test(p, a, v) { const fire = this.calc(p).map((x, i) => (x.layer23 ? i + 1 : null)).filter((x) => x !== null); return a?.what === 'fires' && fire.length === 1 && fire[0] === v; },
+    bar: (p, a) => (idx(a, p.cases.length) !== null && (a.what === 'u' || a.what === 'x') ? `${a.what}${a.i - 1}` : null),
+  },
+  // u14 extension (self-similar hierarchy): the same bipole in areas whose flank signal decays as e^(−d/λ), c14-laminar.js reach
+  reach: {
+    check: (p) => (isNums(p.lambdas, 0.1, 20, 2, 4) ? [] : ['a reach plate has 2 to 4 decay lengths λ']),
+    steps: () => 1,
+    view(p, step, hide) {
+      const r = p.lambdas.map((lambda) => C14.reach({ lambda }));
+      const bars = r.map((x, i) => ({ id: `${step ? 'd' : 's'}${i}`, label: L(`λ = ${p.lambdas[i]}`, `λ = ${p.lambdas[i]}`), value: step ? x.d : x.s, shown: num(step ? x.d : x.s), tone: step ? 'gold' : 'sand' }));
+      return { lines: step ? ['largest half-gap that still groups:  d* = −λ ln s*'] : ['both flanks send s = e^(−d/λ);  two flanks fire while s > s*', 'w = v = 1, a = 0.1, threshold 0.3 in every area'], bars: hide ? masked(bars, this.answer(p, hide)) : bars, max: step ? Math.max(...r.map((x) => x.d)) : 1, caption: L('Our areas: one circuit, longer horizontal axons where λ is larger.', 'Наши области: одна схема, длиннее горизонтальные аксоны там, где λ больше.'), cue: step ? 'how far each area groups' : 'the same flank threshold' };
+    },
+    answer(p, a) { const i = idx(a, p.lambdas.length); if (i === null) return null; const x = C14.reach({ lambda: p.lambdas[i] }); return a.what === 'reach' ? x.d : a.what === 's' ? x.s : null; },
+    bar: (p, a) => (idx(a, p.lambdas.length) !== null ? ({ reach: `d${a.i - 1}`, s: `s${a.i - 1}` }[a.what] ?? null) : null),
+  },
+  // u14 extension (act a7): a grouping that primes itself, c14-laminar.js selfPriming: stones in a line, a stray beside it
+  prime: {
+    check: (p) => (Number.isInteger(p.n) && p.n >= 3 && p.n <= 7 && isNum(p.stray, 0, 5) ? [] : ['a prime plate has 3 to 7 stones and a stray input']),
+    steps: () => 2,
+    calc: (p) => C14.selfPriming({ n: p.n, stray: p.stray }),
+    view(p, step, hide) {
+      const r = this.calc(p);
+      const pick = [(s) => s.u, (s) => s.layer4, (s) => s.setTime][step];
+      const stray = [r.stray.u, r.stray.x, r.stray.setTime][step];
+      const bars = [...r.stones.map((s, i) => ({ id: `${'gxm'[step]}${i}`, label: L(`stone ${i + 1}`, `камень ${i + 1}`), value: pick(s), shown: num(pick(s)), tone: ['ember', 'water', 'sand'][step] })),
+        Number.isFinite(stray) ? { id: `${'gxm'[step]}s`, label: L('stray', 'чужой'), value: stray, shown: num(stray), tone: 'ice', sep: true } : { id: 'ms', label: L('stray', 'чужой'), value: 0, shown: '∞', tone: 'ice', sep: true }];
+      const lines = [['layer 2/3:  u = b + w(L + R) − v S/(a + S);  inducers at the two ends'], ['layer 4 under the 2/3 → 6 → 4 loop:  x = (B(E_b + E_t) − C J_t)/(A + E_b + E_t + J_t)', 'E_t = 1, J_t = 0.9;  the stray gets the off-surround J = 0.5'], ['mortar dz/dt = y(1 − z),  y = u/(1 + u):  sets at t = ln 2 / y']][step];
+      return { lines, bars: hide ? masked(bars, this.answer(p, hide)) : bars, min: step === 1 ? -0.15 : 0, max: [1.2, 0.35, 2][step], ceiling: step === 0 ? { value: 0.3, label: L('groups above 0.3', 'выше 0,3 — группа') } : step === 1 ? { value: 0.1, label: L('fires above 0.1', 'выше 0,1 — разряд') } : undefined, caption: L('Our toy: inducer 1 at each end; the stray’s input 0.3.', 'Наша игрушка: индуктор 1 на концах; вход чужого 0,3.'), cue: ['who groups', 'what layer 4 holds', 'when mortar sets'][step] };
+    },
+    answer(p, a) { const r = this.calc(p); const i = idx(a, p.n); if (i === null) return null; const s = r.stones[i]; return a.what === 'layer4' ? s.layer4 : a.what === 'u' ? s.u : a.what === 'set' ? s.setTime : null; },
+    test(p, a, v) { const r = this.calc(p); const cat = { end: r.stones[0].setTime, inner: r.stones[1].setTime, stray: r.stray.setTime ?? Infinity }; const never = Object.keys(cat).filter((k) => !Number.isFinite(cat[k])); return a?.what === 'never' && never.length === 1 && never[0] === v; },
+    bar: (p, a) => (idx(a, p.n) !== null ? ({ layer4: `x${a.i - 1}`, u: `g${a.i - 1}`, set: `m${a.i - 1}` }[a.what] ?? null) : null),
   },
 };
 const model = (p) => MODELS[p?.model] ?? null;

@@ -176,6 +176,93 @@
      10,
      20
     ]
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "At a party two voices talk at once, and still I follow one of them. How?",
+       "ru": "На вечеринке два голоса звучат разом, а я всё равно слежу за одним. Как?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Each voice is a family of harmonics. Strips sort the sound by families: what is speaking.",
+       "ru": "Каждый голос — семья гармоник. Полосы сортируют звук по семьям: что звучит."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And where it speaks from?",
+       "ru": "А откуда звучит?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "That travels the other arm of the river, from the time difference between the ears.",
+       "ru": "Это идёт другим рукавом реки, от разницы во времени между ушами."
+      }
+     }
+    ]
+   },
+   {
+    "id": "strips",
+    "kind": "stream",
+    "label": {
+     "en": "Two voices in two strips",
+     "ru": "Два голоса в двух полосах"
+    },
+    "model": "strips",
+    "components": [
+     150,
+     300,
+     420,
+     450,
+     600,
+     630,
+     840
+    ]
+   },
+   {
+    "id": "vam",
+    "kind": "vite",
+    "label": {
+     "en": "A balance being trued",
+     "ru": "Весы, которые выверяют"
+    },
+    "model": "vam",
+    "z0": 1.3,
+    "k": 1,
+    "eps": 0.5,
+    "postures": [
+     1
+    ],
+    "trials": 4
+   },
+   {
+    "id": "opp",
+    "kind": "stream",
+    "label": {
+     "en": "A rope between two ears",
+     "ru": "Канат между ушами"
+    },
+    "model": "opponent",
+    "itds": [
+     -0.3,
+     0,
+     0.3
+    ],
+    "gainL": 0.5
    }
   ]
  },
@@ -329,6 +416,64 @@
     "type": "claim",
     "name": "our harmonic sieve after SPINET: the pitch whose harmonics best fit the components; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.segre",
+    "type": "claim",
+    "name": "segregated elements linked in time make an auditory stream",
+    "provenance": "SOURCE",
+    "quote": "In many circumstances the segregated elements can be linked together in time, producing an auditory stream.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.split",
+    "type": "claim",
+    "name": "differences between sounds favour separate streams",
+    "provenance": "SOURCE",
+    "quote": "The tendency towards segregation into separate streams is favored  by differences in the acoustical properties of sounds A and B.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.eyehand",
+    "type": "claim",
+    "name": "eye-hand coordination: eye movements shape hand movements",
+    "provenance": "SOURCE",
+    "quote": "Eye–hand coordination is associated with how eye movements are coordinated with and influence hand movements.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.feedback",
+    "type": "claim",
+    "name": "coordination is tuned by sensory feedback",
+    "provenance": "SOURCE",
+    "quote": "The modifications of these parameters typically relies on sensory feedback from one or more sensory modalities (see multisensory integration), such as proprioception and vision.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.strips",
+    "type": "claim",
+    "name": "our strips after ARTSTREAM: the sieve’s winner claims the components on its harmonics, the rest go on; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.vam",
+    "type": "claim",
+    "name": "our babbling arm: the gain z is trued by the mismatch D = (z − k) T on each babble, z starting at 1.3, step 0.5; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.opp",
+    "type": "claim",
+    "name": "our opponent code of where: right- and left-preferring populations, a weakened left population as in a lesion; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -347,6 +492,18 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p5"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r3"
+   },
+   {
+    "id": "q6",
+    "answerNode": "s3"
    }
   ],
   "nodes": [
@@ -722,6 +879,205 @@
      "plate": "itd",
      "step": 1
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.segre",
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.strips",
+    "also": [
+     "c.stream"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "strips",
+     "step": 0
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.split",
+    "also": [
+     "c.strips"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "strips",
+     "step": 1
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.strips",
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "strips",
+     "step": 2
+    },
+    "act": {
+     "plate": "strips",
+     "form": "value",
+     "ask": {
+      "what": "pitch",
+      "i": 2
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.missing",
+    "also": [
+     "c.strips",
+     "c.segre"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "strips",
+     "step": 2
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.eyehand",
+    "also": [
+     "c.babble"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "vam",
+     "step": 0
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.vam",
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "vam",
+     "step": 1
+    },
+    "act": {
+     "plate": "vam",
+     "form": "value",
+     "ask": {
+      "what": "z",
+      "k": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.feedback",
+    "also": [
+     "c.vam"
+    ],
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "vam",
+     "step": 1
+    }
+   },
+   {
+    "id": "s1",
+    "question": "q6",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.itd",
+    "also": [
+     "c.opp"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "opp",
+     "step": 0
+    }
+   },
+   {
+    "id": "s2",
+    "question": "q6",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.opp",
+    "needs": [
+     "s1"
+    ],
+    "shows": {
+     "plate": "opp",
+     "step": 1
+    },
+    "act": {
+     "plate": "opp",
+     "form": "value",
+     "ask": {
+      "what": "weak",
+      "i": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "s3",
+    "question": "q6",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.path",
+    "also": [
+     "c.opp"
+    ],
+    "needs": [
+     "s2"
+    ],
+    "shows": {
+     "plate": "opp",
+     "step": 1
+    }
    }
   ],
   "edges": []
@@ -777,7 +1133,41 @@
    "k4.body": "Sound from one side travels farther to the far ear. At 343 m/s, a 10 cm path takes 0.292 ms longer. Compute it for 20 cm.",
    "k4.ask": "Time difference for 20 cm, ms",
    "k5.title": "Phase works only low",
-   "k5.body": "Phase stays unambiguous below 1/(2 ITD): about 858 Hz for 20 cm. Low sounds are placed by time; a stream is heard where its time difference points."
+   "k5.body": "Phase stays unambiguous below 1/(2 ITD): about 858 Hz for 20 cm. Low sounds are placed by time; a stream is heard where its time difference points.",
+   "q4.label": "Two voices, two strips",
+   "q4.hook": "How are voices parted?",
+   "q4.hookBody": "One arm of hearing asks what: strips sort components into families of harmonics, one stream per voice. The other arm asks where.",
+   "p1.title": "Following one voice",
+   "p1.body": "Figure follows one voice among two. Ground: elements parted and linked in time make a stream; what it is and where it is go separate ways.",
+   "p2.title": "Seven components, mixed",
+   "p2.body": "Two voices sound at once: components at 150, 300, 420, 450, 600, 630 and 840 Hz, with nothing to say which voice each belongs to.",
+   "p3.title": "Strip 1 claims its family",
+   "p3.body": "Strip 1’s sieve wins at 150 Hz and claims the four components on its harmonics. The three left over go on to strip 2.",
+   "p4.title": "The second voice’s pitch",
+   "p4.body": "Strip 2 runs its own sieve on 420, 630 and 840 Hz. What pitch does the second stream carry, in hertz?",
+   "p4.ask": "Pitch of strip 2, Hz",
+   "p5.title": "Two streams, one missing",
+   "p5.body": "Strip 2 hears a fundamental none of its components has. Each voice becomes its own stream, whoever speaks: what is computed apart from where.",
+   "q5.label": "Babble, then reach",
+   "q5.hook": "How does babbling calibrate?",
+   "q5.hookBody": "In a circular reaction the arm moves at random while the eyes watch; each babble trues the plan until target and position agree.",
+   "r1.title": "Babbling sets the target",
+   "r1.body": "Eye movements guide the hand. In a babble the arm’s own position becomes the target, so any D ≠ 0 is an error: 0.300 at first.",
+   "r2.title": "Truing the gain",
+   "r2.body": "Each babble lowers the gain by ε T D. From z = 1.3 the first trial gives 1.150. Compute z after the second trial.",
+   "r2.ask": "Gain z after two trials",
+   "r3.title": "Feedback until level",
+   "r3.body": "The mismatch halves each trial, and z settles at the true gain 1: 1.038, then 1.019. Sensory feedback tunes the plan, then the plan runs alone.",
+   "q6.label": "Where a sound is heard",
+   "q6.hook": "What if one side weakens?",
+   "q6.hookBody": "Where is coded by two opposed populations, not a map. A stream is heard where their balance points; weaken one and the world tilts.",
+   "s1.title": "Two populations pull",
+   "s1.body": "Time differences cue direction. Right- and left-preferring cells pull like a rope: at ±0.3 ms the balance is ±0.762, at 0 ms exactly 0.000.",
+   "s2.title": "A weaker left side",
+   "s2.body": "After a lesion the left population counts half, g_L = 0.5. A sound straight ahead, ITD 0, arrives. Compute the balance it is heard at.",
+   "s2.ask": "Balance for a sound straight ahead",
+   "s3.title": "Heard on the wrong side",
+   "s3.body": "The sound ahead is heard to the right, and left sounds are pulled toward the middle. Where a stream resonates decides where, and whether, it is heard."
   },
   "ru": {
    "title": "Тянуться, слышать, говорить",
@@ -829,7 +1219,41 @@
    "k4.body": "Звук сбоку идёт до дальнего уха дольше. При 343 м/с путь в 10 см даёт лишние 0.292 мс. Посчитайте для 20 см.",
    "k4.ask": "Разница времени для 20 см, мс",
    "k5.title": "Фаза работает на низких",
-   "k5.body": "Фаза однозначна ниже 1/(2 ITD): около 858 Гц для 20 см. Низкие звуки размещает время; поток слышен там, куда указывает разница времени."
+   "k5.body": "Фаза однозначна ниже 1/(2 ITD): около 858 Гц для 20 см. Низкие звуки размещает время; поток слышен там, куда указывает разница времени.",
+   "q4.label": "Два голоса, две полосы",
+   "q4.hook": "Как разделить голоса?",
+   "q4.hookBody": "Один рукав слуха спрашивает «что»: полосы делят компоненты на семьи гармоник, по потоку на голос. Другой рукав спрашивает «где».",
+   "p1.title": "Следить за одним голосом",
+   "p1.body": "Фигура следит за одним голосом из двух. Фон: части, разделённые и связанные во времени, дают поток; что это и где это идут разными путями.",
+   "p2.title": "Семь компонентов вперемешку",
+   "p2.body": "Два голоса звучат разом: компоненты 150, 300, 420, 450, 600, 630 и 840 Гц, и ничто не говорит, чей каждый из них.",
+   "p3.title": "Полоса 1 берёт свою семью",
+   "p3.body": "Сито полосы 1 побеждает на 150 Гц и забирает четыре компонента на своих гармониках. Три оставшихся уходят в полосу 2.",
+   "p4.title": "Высота второго голоса",
+   "p4.body": "Полоса 2 пускает своё сито по 420, 630 и 840 Гц. Какую высоту несёт второй поток, в герцах?",
+   "p4.ask": "Высота полосы 2, Гц",
+   "p5.title": "Два потока, один без основы",
+   "p5.body": "Полоса 2 слышит основной тон, которого нет среди её компонентов. Каждый голос — свой поток: «что» вычисляется отдельно от «где».",
+   "q5.label": "Сначала лепет, потом жест",
+   "q5.hook": "Как лепет настраивает руку?",
+   "q5.hookBody": "В круговой реакции рука движется наугад, а глаза следят; каждый лепет выверяет план, пока цель и положение не совпадут.",
+   "r1.title": "Лепет задаёт цель",
+   "r1.body": "Движения глаз направляют руку. В лепете положение самой руки становится целью, и любое D ≠ 0 — ошибка: сначала 0.300.",
+   "r2.title": "Выверить долю",
+   "r2.body": "Каждый лепет снижает долю на ε T D. От z = 1.3 первая проба даёт 1.150. Посчитайте z после второй пробы.",
+   "r2.ask": "Доля z после двух проб",
+   "r3.title": "Обратная связь до равновесия",
+   "r3.body": "Рассогласование каждый раз вдвое меньше, и z оседает на верной доле 1: 1.038, затем 1.019. Обратная связь настраивает план, потом он работает сам.",
+   "q6.label": "Где слышен звук",
+   "q6.hook": "А если одна сторона слабеет?",
+   "q6.hookBody": "«Где» кодируют две противоположные популяции, а не карта. Поток слышен там, куда указывает их баланс; ослабь одну — мир накренится.",
+   "s1.title": "Тянут две популяции",
+   "s1.body": "Разность времени подсказывает направление. Клетки правого и левого тянут как канат: при ±0.3 мс баланс ±0.762, при 0 мс ровно 0.000.",
+   "s2.title": "Ослабленная левая сторона",
+   "s2.body": "После поражения левая популяция весит вдвое меньше, g_L = 0.5. Звук прямо впереди, разность 0. Посчитайте баланс, с которым он слышен.",
+   "s2.ask": "Баланс для звука прямо впереди",
+   "s3.title": "Слышен не с той стороны",
+   "s3.body": "Звук впереди слышен справа, а левые звуки стягиваются к середине. Где поток резонирует, там он и слышен, и слышен ли вообще."
   }
  }
 }

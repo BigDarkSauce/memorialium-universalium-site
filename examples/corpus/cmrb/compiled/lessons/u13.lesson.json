@@ -129,6 +129,62 @@
     "goal": 20,
     "steps": 4,
     "obstacle": 5
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A row of vanes on a ridge, each pointing a little differently. Which one tells the wind?",
+       "ru": "Ряд флюгеров на гребне, каждый смотрит чуть иначе. Какой из них показывает ветер?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "None alone. Read them together: the vote of the whole row is finer than any single vane.",
+       "ru": "Ни один в одиночку. Читайте их вместе: голос всего ряда точнее любого флюгера."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And my heading?",
+       "ru": "А мой курс?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "The same: cells tuned to spirals vote, and a heading off to the side turns expansion into spiral.",
+       "ru": "Так же: голосуют клетки, настроенные на спирали, а курс в сторону превращает расширение в спираль."
+      }
+     }
+    ]
+   },
+   {
+    "id": "vanes",
+    "kind": "flow-field",
+    "label": {
+     "en": "Vanes on a ridge",
+     "ru": "Флюгеры на гребне"
+    },
+    "model": "mstd",
+    "stim": 50,
+    "n": 8,
+    "eccs": [
+     0.25,
+     0.5,
+     0.75
+    ],
+    "sigma": 38,
+    "target": 61
    }
   ]
  },
@@ -242,6 +298,12 @@
     "type": "claim",
     "name": "our STARS steering: Gaussian peaks for heading and goal, a dip for the obstacle; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.mstd",
+    "type": "claim",
+    "name": "our heading toy: Gaussian MT+ cells vote, a ground plane turns an eccentric heading into spiral flow on the log-polar map, and our pooling √(σ² + s²) widens tuning; the 61° spiral-tuning width is read off the book’s figure, not computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -260,6 +322,10 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p6"
    }
   ],
   "nodes": [
@@ -613,6 +679,154 @@
      "plate": "steer",
      "step": 2
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.navig",
+    "also": [
+     "c.mstd"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.mstd",
+    "also": [
+     "c.navig"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "vanes",
+     "step": 0
+    },
+    "act": {
+     "plate": "vanes",
+     "form": "pick",
+     "ask": {
+      "what": "reads"
+     },
+     "options": [
+      "top",
+      "vote"
+     ],
+     "choices": [
+      "top",
+      "vote"
+     ],
+     "values": {
+      "top": "top",
+      "vote": "vote"
+     },
+     "labels": {
+      "top": {
+       "en": "the top cell",
+       "ru": "лучшая клетка"
+      },
+      "vote": {
+       "en": "the population vote",
+       "ru": "голос популяции"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.mstd",
+    "also": [
+     "c.navig"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "vanes",
+     "step": 1
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.mstd",
+    "also": [
+     "c.foe"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "vanes",
+     "step": 2
+    },
+    "act": {
+     "plate": "vanes",
+     "form": "value",
+     "ask": {
+      "what": "ground",
+      "i": 2
+     },
+     "digits": 1,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.mstd",
+    "also": [
+     "c.retina"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "vanes",
+     "step": 3
+    },
+    "act": {
+     "plate": "vanes",
+     "form": "value",
+     "ask": {
+      "what": "spread"
+     },
+     "digits": 1,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "p6",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.mstd",
+    "also": [
+     "c.navig"
+    ],
+    "needs": [
+     "p5"
+    ],
+    "shows": {
+     "plate": "vanes",
+     "step": 3
+    }
    }
   ],
   "edges": []
@@ -665,7 +879,24 @@
    "k4.body": "Now an obstacle scoops a narrow Gaussian, width 10 and weight 0.6, out of the sum at 5°. Where is the peak the walker steers to?",
    "k4.ask": "The peak with the obstacle, degrees",
    "k5.title": "Pushed past the obstacle",
-   "k5.body": "The dip at the obstacle pushes the peak away from it, close to the goal. Attraction and repulsion are read from one population of tuned cells."
+   "k5.body": "The dip at the obstacle pushes the peak away from it, close to the goal. Attraction and repulsion are read from one population of tuned cells.",
+   "q4.label": "Vanes that vote",
+   "q4.hook": "Who reads the heading?",
+   "q4.hookBody": "No single cell knows the heading. A population of tuned cells votes, and a heading off to the side shows up as spiral flow on the cortical map.",
+   "p1.title": "A row of vanes",
+   "p1.body": "Figure asks which vane tells the wind. Ground: none alone; the row’s vote is finer than any vane, and heading is read the same way.",
+   "p2.title": "Top cell or vote?",
+   "p2.body": "8 cells, every 45°, each 38° wide, see motion at 50°. The 45° cell answers 0.99, its neighbours 0.42 and 0.57. Which read-out lands nearer 50°?",
+   "p3.title": "The vote is finer",
+   "p3.body": "The top cell says 45.0°, the vote 50.0°: reading the whole population recovers a direction that lies between the cells’ preferences.",
+   "p4.title": "Heading off to the side",
+   "p4.body": "Heading at e = 0 gives pure expansion; to the side, a spiral: pitch 10.1° at e = 0.25, 32.8° at 0.75. Compute it at e = 0.5.",
+   "p4.ask": "Spiral pitch at e = 0.5, degrees",
+   "p5.title": "Wider tuning by pooling",
+   "p5.body": "MT cells are 38° wide; spiral tuning, read off the book’s figure, is about 61°. Our toy pools as √(σ² + s²). What spread s gives 61°?",
+   "p5.ask": "Spread s, degrees",
+   "p6.title": "Heading from a population",
+   "p6.body": "In our toy a spread of 47.7° turns 38° into 61°. Heading is added over a wide region and read from many tuned cells, never from one."
   },
   "ru": {
    "title": "Слежение, курс и руль",
@@ -714,7 +945,24 @@
    "k4.body": "Теперь преграда вычерпывает из суммы узкую гауссиану, ширина 10, вес 0.6, на 5°. Где пик, на который правит идущий?",
    "k4.ask": "Пик с преградой, градусы",
    "k5.title": "Отброшен за преграду",
-   "k5.body": "Провал у преграды отталкивает пик от неё, ближе к цели. Притяжение и отталкивание читаются из одной популяции настроенных клеток."
+   "k5.body": "Провал у преграды отталкивает пик от неё, ближе к цели. Притяжение и отталкивание читаются из одной популяции настроенных клеток.",
+   "q4.label": "Флюгеры голосуют",
+   "q4.hook": "Кто читает курс?",
+   "q4.hookBody": "Ни одна клетка не знает курса. Голосует популяция настроенных клеток, а курс в сторону виден как спиральный поток на корковой карте.",
+   "p1.title": "Ряд флюгеров",
+   "p1.body": "Фигура спрашивает, какой флюгер показывает ветер. Фон: ни один в одиночку; голос ряда точнее любого флюгера, и курс читается так же.",
+   "p2.title": "Лучшая клетка или голос?",
+   "p2.body": "8 клеток, через 45°, шириной 38°, видят движение под 50°. Клетка 45° отвечает 0.99, соседи 0.42 и 0.57. Какое чтение ближе к 50°?",
+   "p3.title": "Голос точнее",
+   "p3.body": "Лучшая клетка говорит 45.0°, голос — 50.0°: чтение всей популяции находит направление между предпочтениями клеток.",
+   "p4.title": "Курс в сторону",
+   "p4.body": "Курс при e = 0 даёт чистое расширение, курс в сторону — спираль: наклон 10.1° при e = 0.25, 32.8° при 0.75. Посчитайте его при e = 0.5.",
+   "p4.ask": "Наклон спирали при e = 0.5, градусы",
+   "p5.title": "Шире настройка от суммы",
+   "p5.body": "Клетки МТ шириной 38°; настройка на спирали, снятая с рисунка книги, около 61°. В нашей игрушке ширины складываются как √(σ² + s²). Какой разброс s даст 61°?",
+   "p5.ask": "Разброс s, градусы",
+   "p6.title": "Курс из популяции",
+   "p6.body": "В нашей игрушке разброс 47.7° превращает 38° в 61°. Курс складывается по широкой области и читается по многим клеткам, а не по одной."
   }
  }
 }

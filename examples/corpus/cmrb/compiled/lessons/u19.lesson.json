@@ -7,16 +7,16 @@
   "ru"
  ],
  "source": {
-  "name": "Wikipedia: Prefrontal cortex; Wikipedia: Orbitofrontal cortex; Wikipedia: Sensory-specific satiety; Wikipedia: Dopamine; Wikipedia: Temporal difference learning; Wikipedia: Dorsolateral prefrontal cortex; Wikipedia: Chunking (psychology); Wikipedia: Classical conditioning; Wikipedia: Working memory; Wikipedia: Opponent-process theory; Wikipedia: Reward system",
-  "hash": "4b1bbe88fc2e2190",
-  "unit": "Conscious Mind, Resonant Brain lessons, u19: How prefrontal cortex works. Film: c19. Pages: 1 Prefrontal cortex (revision 1390718492), 2 Orbitofrontal cortex (revision 1390808043), 3 Sensory-specific satiety (revision 1372406277), 4 Dopamine (revision 1391667527), 5 Temporal difference learning (revision 1388737963), 6 Dorsolateral prefrontal cortex (revision 1390073848), 7 Chunking (psychology) (revision 1372257119), 8 Classical conditioning (revision 1383889252), 9 Working memory (revision 1391260838), 10 Opponent-process theory (revision 1372993716), 11 Reward system (revision 1387462879)",
+  "name": "Wikipedia: Prefrontal cortex; Wikipedia: Orbitofrontal cortex; Wikipedia: Sensory-specific satiety; Wikipedia: Dopamine; Wikipedia: Temporal difference learning; Wikipedia: Dorsolateral prefrontal cortex; Wikipedia: Chunking (psychology); Wikipedia: Classical conditioning; Wikipedia: Working memory; Wikipedia: Opponent-process theory; Wikipedia: Reward system; Wikipedia: Ventrolateral prefrontal cortex",
+  "hash": "141efc9a4d0a83f6",
+  "unit": "Conscious Mind, Resonant Brain lessons, u19: How prefrontal cortex works. Film: c19. Pages: 1 Prefrontal cortex (revision 1390718492), 2 Orbitofrontal cortex (revision 1390808043), 3 Sensory-specific satiety (revision 1372406277), 4 Dopamine (revision 1391667527), 5 Temporal difference learning (revision 1388737963), 6 Dorsolateral prefrontal cortex (revision 1390073848), 7 Chunking (psychology) (revision 1372257119), 8 Classical conditioning (revision 1383889252), 9 Working memory (revision 1391260838), 10 Opponent-process theory (revision 1372993716), 11 Reward system (revision 1387462879), 12 Ventrolateral prefrontal cortex (revision 1208724886)",
   "url": "https://en.wikipedia.org/w/index.php?title=Prefrontal_cortex&oldid=1390718492",
   "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
   "path": "examples/cmrb/units/u19.source.json"
  },
  "attribution": {
-  "en": "Quotes from the English Wikipedia articles \"Prefrontal cortex\" (revision 1390718492), \"Orbitofrontal cortex\" (revision 1390808043), \"Sensory-specific satiety\" (revision 1372406277), \"Dopamine\" (revision 1391667527), \"Temporal difference learning\" (revision 1388737963), \"Dorsolateral prefrontal cortex\" (revision 1390073848), \"Chunking (psychology)\" (revision 1372257119), \"Classical conditioning\" (revision 1383889252), \"Working memory\" (revision 1391260838), \"Opponent-process theory\" (revision 1372993716), \"Reward system\" (revision 1387462879), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
-  "ru": "Цитаты из статей английской Википедии «Prefrontal cortex» (правка 1390718492), «Orbitofrontal cortex» (правка 1390808043), «Sensory-specific satiety» (правка 1372406277), «Dopamine» (правка 1391667527), «Temporal difference learning» (правка 1388737963), «Dorsolateral prefrontal cortex» (правка 1390073848), «Chunking (psychology)» (правка 1372257119), «Classical conditioning» (правка 1383889252), «Working memory» (правка 1391260838), «Opponent-process theory» (правка 1372993716), «Reward system» (правка 1387462879), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+  "en": "Quotes from the English Wikipedia articles \"Prefrontal cortex\" (revision 1390718492), \"Orbitofrontal cortex\" (revision 1390808043), \"Sensory-specific satiety\" (revision 1372406277), \"Dopamine\" (revision 1391667527), \"Temporal difference learning\" (revision 1388737963), \"Dorsolateral prefrontal cortex\" (revision 1390073848), \"Chunking (psychology)\" (revision 1372257119), \"Classical conditioning\" (revision 1383889252), \"Working memory\" (revision 1391260838), \"Opponent-process theory\" (revision 1372993716), \"Reward system\" (revision 1387462879), \"Ventrolateral prefrontal cortex\" (revision 1208724886), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Prefrontal cortex» (правка 1390718492), «Orbitofrontal cortex» (правка 1390808043), «Sensory-specific satiety» (правка 1372406277), «Dopamine» (правка 1391667527), «Temporal difference learning» (правка 1388737963), «Dorsolateral prefrontal cortex» (правка 1390073848), «Chunking (psychology)» (правка 1372257119), «Classical conditioning» (правка 1383889252), «Working memory» (правка 1391260838), «Opponent-process theory» (правка 1372993716), «Reward system» (правка 1387462879), «Ventrolateral prefrontal cortex» (правка 1208724886), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
  },
  "pattern": {
   "id": "C1"
@@ -178,6 +178,34 @@
      {
       "f": "red"
      }
+    ]
+   },
+   {
+    "id": "trench",
+    "kind": "cogem",
+    "label": {
+     "en": "Two kinds of trench in one delta",
+     "ru": "Две канавы в одной дельте"
+    },
+    "model": "lesion"
+   },
+   {
+    "id": "wells",
+    "kind": "cogem",
+    "label": {
+     "en": "Three wells and a tally of pebbles",
+     "ru": "Колодцы и счёт камешков"
+    },
+    "model": "wells",
+    "schedules": [
+     [
+      0.8,
+      0.2
+     ],
+     [
+      0.5,
+      0.4
+     ]
     ]
    }
   ]
@@ -370,6 +398,38 @@
     "type": "claim",
     "name": "our toy sieve and gate: only red passes, stored as a primacy gradient 0.8^(k − 1), a reset empties it; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.lateral",
+    "name": "the lateral OFC may serve the reversal of behaviour",
+    "provenance": "SOURCE",
+    "quote": "It has been suggested that the medial OFC is involved in making stimulus-reward associations and the reinforcement of behavior, while the lateral OFC is involved in stimulus-outcome associations and the evaluation and possibly reversal of behavior.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.lesT",
+    "name": "our toy lesion map: an aspiration also cuts fibres passing by; every performance computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "type": "claim",
+    "id": "c.vlpfc",
+    "name": "the ventrolateral PFC responds to decision uncertainty",
+    "provenance": "SOURCE",
+    "quote": "The right middle VLPFC (BA 45) responds to decision uncertainty (presumably in right-handed individuals).",
+    "anchor": {
+     "page": 12
+    }
+   },
+   {
+    "type": "claim",
+    "id": "c.wellT",
+    "name": "our toy wells: samples needed n = p(1 − p)/(p − q)² before the gap beats the noise; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -388,6 +448,10 @@
    {
     "id": "q3",
     "answerNode": "k4"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p4"
    }
   ],
   "nodes": [
@@ -406,6 +470,55 @@
     }
    },
    {
+    "id": "n7",
+    "question": "q1",
+    "kind": "predict",
+    "type": "condition",
+    "claim": "c.lesT",
+    "also": [
+     "c.theories",
+     "c.lateral"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "trench",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "trench",
+     "ask": {
+      "what": "spared",
+      "method": "excitotoxic"
+     },
+     "options": [
+      "reversal",
+      "devaluation"
+     ],
+     "choices": [
+      "reversal",
+      "devaluation"
+     ],
+     "values": {
+      "reversal": "reversal",
+      "devaluation": "devaluation"
+     },
+     "labels": {
+      "reversal": {
+       "en": "reversal learning",
+       "ru": "переучивание"
+      },
+      "devaluation": {
+       "en": "devaluation",
+       "ru": "обесценивание"
+      }
+     }
+    }
+   },
+   {
     "id": "n2",
     "question": "q1",
     "kind": "predict",
@@ -415,7 +528,7 @@
      "c.loopT"
     ],
     "needs": [
-     "n1"
+     "n7"
     ],
     "shows": {
      "plate": "trace",
@@ -757,6 +870,113 @@
      },
      "digits": 0
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "whole",
+    "type": "concept",
+    "claim": "c.vlpfc",
+    "also": [
+     "c.wellT"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "wells",
+     "step": 0
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.wellT",
+    "also": [
+     "c.vlpfc"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "wells",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "wells",
+     "ask": {
+      "what": "hardest"
+     },
+     "options": [
+      "s1",
+      "s2"
+     ],
+     "choices": [
+      "s1",
+      "s2"
+     ],
+     "values": {
+      "s1": 1,
+      "s2": 2
+     },
+     "labels": {
+      "s1": {
+       "en": "wells 0.8 and 0.2",
+       "ru": "колодцы 0.8 и 0.2"
+      },
+      "s2": {
+       "en": "wells 0.5 and 0.4",
+       "ru": "колодцы 0.5 и 0.4"
+      }
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.wellT",
+    "also": [
+     "c.vlpfc"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "wells",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "wells",
+     "ask": {
+      "what": "needed",
+      "i": 2
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.ofcval",
+    "also": [
+     "c.vlpfc",
+     "c.dlpfc"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "wells",
+     "step": 1
+    }
    }
   ],
   "edges": []
@@ -807,7 +1027,21 @@
    "k3.ask": "Level of the third stored item",
    "k4.title": "A reset clears the store",
    "k4.body": "Then the gate resets and one more red item arrives. How many stored items does the reset throw away?",
-   "k4.ask": "Items thrown away"
+   "k4.ask": "Items thrown away",
+   "n7.title": "Two ways to cut",
+   "n7.body": "Aspiration removes orbitofrontal cells and the fibres passing by; an excitotoxin kills only the cells. Which task survives an excitotoxic lesion?",
+   "q4.label": "Wanted, likely, earned",
+   "q4.hook": "Is the reward still there?",
+   "q4.hookBody": "Choosing well keeps three numbers apart: how much an outcome is wanted, how likely it is, and which act earned it. Here: how likely.",
+   "p1.title": "Wells that sometimes pay",
+   "p1.body": "Two schedules of wells, each paying with a fixed probability. Telling the better well needs a history of tries; uncertainty engages the ventrolateral cortex.",
+   "p2.title": "Which needs more history?",
+   "p2.body": "Which schedule needs the longer history before the better well stands out, and so suffers most when that history is lost?",
+   "p3.title": "Counting the pebbles",
+   "p3.body": "For wells 0.5 and 0.4, the error of the better rate, √(p(1 − p)/n), must shrink to the gap between them. How many samples n does that take?",
+   "p3.ask": "Samples needed",
+   "p4.title": "Three numbers kept apart",
+   "p4.body": "Orbitofrontal cells weigh how much a reward is wanted, ventrolateral cells how likely it is, dorsolateral working memory which act earned it."
   },
   "ru": {
    "title": "Как работает префронтальная кора",
@@ -854,7 +1088,21 @@
    "k3.ask": "Уровень третьего хранимого",
    "k4.title": "Сброс очищает хранилище",
    "k4.body": "Затем затвор сбрасывается, и приходит ещё один красный пункт. Сколько хранимых пунктов выбрасывает сброс?",
-   "k4.ask": "Выброшено пунктов"
+   "k4.ask": "Выброшено пунктов",
+   "n7.title": "Два способа повредить",
+   "n7.body": "Аспирация удаляет орбитофронтальные клетки и проходящие мимо волокна; эксайтотоксин убивает только клетки. Какая задача переживёт эксайтотоксическое повреждение?",
+   "q4.label": "Желанно, вероятно, заслужено",
+   "q4.hook": "Награда ещё на месте?",
+   "q4.hookBody": "Хороший выбор держит три числа порознь: насколько исход желанен, насколько вероятен и какое действие его заслужило. Здесь: насколько вероятен.",
+   "p1.title": "Колодцы, что иногда платят",
+   "p1.body": "Две схемы колодцев, каждый платит с постоянной вероятностью. Чтобы узнать лучший, нужна история попыток; неопределённость задействует вентролатеральную кору.",
+   "p2.title": "Где нужна история длиннее?",
+   "p2.body": "Какой схеме нужна более длинная история, прежде чем лучший колодец выделится, и какая сильнее пострадает, если историю потерять?",
+   "p3.title": "Считаем камешки",
+   "p3.body": "Для колодцев 0.5 и 0.4 ошибка лучшей частоты, √(p(1 − p)/n), должна сжаться до разрыва между ними. Сколько попыток n для этого нужно?",
+   "p3.ask": "Нужно попыток",
+   "p4.title": "Три числа порознь",
+   "p4.body": "Орбитофронтальные клетки взвешивают, насколько награда желанна, вентролатеральные — насколько вероятна, дорсолатеральная рабочая память — какое действие её заслужило."
   }
  }
 }

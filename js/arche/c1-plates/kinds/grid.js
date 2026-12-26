@@ -17,11 +17,44 @@
 import { coincidence, coactivationEnergy, lcm, ringPhase } from '../../../core/cmrb/grid.js';
 import { makeKind, num, isNum } from './cmrb-view.js';
 import { masked } from './cmrb-mask.js';
+import { placeFields, homeVector } from '../../../core/cmrb/c21-space.js';
 
 const ours = { en: 'Our toy numbers; every value computed (grid.js).', ru: 'Наши игрушечные числа; каждое значение посчитано.' };
 const at = (list, i) => (Number.isInteger(i) && i >= 1 && i <= list.length ? i - 1 : null);
 const phaseAfter = (p, k) => (k === 0 ? 0 : ringPhase({ v: p.moves.slice(0, k).map((m) => m[0]), h: p.moves.slice(0, k).map((m) => m[1]), dt: 1 }, { thetaDeg: p.pref, l: p.l }).phase);
 const okPair = (q) => Array.isArray(q) && q.length === 2 && q.every(Number.isInteger) && q[1] !== 0 && Math.abs(q[0]) < Math.abs(q[1]) && q[0] !== q[1];
+
+/*
+ * Models added for u21's remaining acts (2026-12-26):
+ * model "path": { runs: [[turn, d]] }   dead reckoning (c21-space.js homeVector): each run turns by `turn` degrees from the
+ *   heading so far, then goes d cm. Step 0 the runs' lengths; 1 the distance from the start after each run.
+ *   asks (value): { what: 'away', k } · { what: 'home' } (after the last run)
+ * model "fields": { track, sets: [[scales in cm]] }   a place cell fed by grids of these scales fires where all peak together
+ *   (c21-space.js placeFields): step 0 each set's period in m; 1 its fields on a track of `track` cm.
+ *   asks (value): { what: 'fields', i }   (pick) { what: 'single' }: the set (value i) whose cell has one field
+ */
+const MORE = {
+  path: {
+    check: (p) => (Array.isArray(p.runs) && p.runs.length >= 2 && p.runs.length <= 5 && p.runs.every((r) => Array.isArray(r) && isNum(r[0], -180, 180) && isNum(r[1], 1, 1000)) ? [] : ['a path plate has 2 to 5 runs [turn in degrees, distance in cm]']),
+    steps: () => 1,
+    view(p, step) {
+      const h = homeVector(p.runs);
+      const bars = p.runs.map((r, k) => { const v = step ? h.away[k] : r[1]; return { id: `${step ? 'a' : 'd'}${k}`, label: { en: `run ${k + 1}`, ru: `пробег ${k + 1}` }, value: v, shown: num(v, step ? 1 : 0), tone: step ? 'gold' : 'sand' }; });
+      return { lines: [`runs (turn, cm): ${p.runs.map((r) => `${r[0]}°, ${r[1]}`).join(' · ')}`, step ? 'distance from the start = |Σ d (cos h, sin h)|' : 'heading h = the sum of the turns so far'], bars, max: Math.max(...bars.map((b) => b.value)), caption: ours, cue: step ? 'how far from home' : 'turns and runs' };
+    },
+    answer(p, a) { const h = homeVector(p.runs); if (a?.what === 'home') return h.home; return a?.what === 'away' && Number.isInteger(a.k) && a.k >= 1 && a.k <= p.runs.length ? h.away[a.k - 1] : null; },
+  },
+  fields: {
+    check: (p) => (isNum(p.track, 10, 1e6) && Array.isArray(p.sets) && p.sets.length >= 2 && p.sets.length <= 3 && p.sets.every((s) => Array.isArray(s) && s.length >= 2 && s.length <= 4 && s.every((x) => Number.isInteger(x) && x >= 2 && x <= 500)) ? [] : ['a fields plate has a track in cm and 2 or 3 sets of 2 to 4 whole scales']),
+    steps: () => 1,
+    view(p, step) {
+      const bars = p.sets.map((s, i) => { const f = placeFields(s, p.track); const v = step ? f.fields : f.period / 100; return { id: `${step ? 'F' : 'T'}${i}`, label: { en: `set ${i + 1}`, ru: `набор ${i + 1}` }, value: v, shown: num(v, step ? 0 : 2), tone: step ? 'gold' : 'sand' }; });
+      return { lines: ['scales (cm): ' + p.sets.map((s) => `(${s.join(', ')})`).join(' and '), step ? `fields on a ${num(p.track / 100, 0)} m track = ⌊track/period⌋ + 1` : 'period = lcm of the scales (in m)'], bars, max: Math.max(...bars.map((b) => b.value)), caption: ours, cue: step ? 'one field or many' : 'where all grids meet again' };
+    },
+    answer(p, a) { const i = at(p.sets, a?.i); return a?.what === 'fields' && i !== null ? placeFields(p.sets[i], p.track).fields : null; },
+    test(p, a, v) { const i = at(p.sets, v); if (a?.what !== 'single' || i === null) return false; const one = p.sets.map((s) => placeFields(s, p.track).fields === 1); return one[i] && one.filter(Boolean).length === 1; },
+  },
+};
 
 const MODELS = {
   stripe: {
@@ -65,13 +98,14 @@ const MODELS = {
     },
     answer(p, a) { const i = at(p.sets, a?.i); if (i === null) return null; const cm = lcm(...p.sets[i]); return a.what === 'metres' ? cm / 100 : a.what === 'km' ? cm / 1e5 : null; },
   },
+  ...MORE,
 };
 const model = (p) => MODELS[p?.model] ?? null;
 const keyOf = (p, a) => { if (!a) return null; try { const v = model(p).answer(p, a); return typeof v === 'number' ? v : null; } catch { return null; } };
 
 export const { KIND, check, steps, answer, test, order, facts, draw, view, askBar } = makeKind({
   KIND: 'grid',
-  check: (p) => (model(p) ? model(p).check(p) : ['a grid plate\'s model is "stripe", "coincidence", "lattice" or "lcm"']),
+  check: (p) => (model(p) ? model(p).check(p) : ['a grid plate\'s model is "stripe", "coincidence", "lattice", "lcm", "path" or "fields"']),
   steps: (p) => model(p).steps(p),
   view: (p, { step, hide }) => { const v = model(p).view(p, step); return { ...v, bars: masked(v.bars, keyOf(p, hide)) }; },
   answer: (p, a) => model(p).answer(p, a),

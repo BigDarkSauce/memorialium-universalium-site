@@ -124,6 +124,119 @@
      "open",
      "leaky"
     ]
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Radial lines stop on a circle, and I see a bright disk there. Yet a light meter finds the same light inside and out.",
+       "ru": "Радиальные линии обрываются на окружности, и я вижу там яркий диск. А прибор находит внутри и снаружи один и тот же свет."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "You recognise the circle through the line ends, and you see the disk. Knowing a shape and seeing a surface are different acts.",
+       "ru": "Окружность ты узнаёшь по концам линий, а диск видишь. Узнать форму и увидеть поверхность — разные дела."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then which should I trust: what I see, or what I know is there?",
+       "ru": "Чему же мне верить: тому, что я вижу, или тому, что я знаю?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Both are built. Boundaries are grouped and known; surfaces are filled in and seen. Neither copies the light.",
+       "ru": "Оба построены. Границы собираются и узнаются, поверхности заполняются и видны. Ни то, ни другое не копирует свет."
+      }
+     }
+    ]
+   },
+   {
+    "id": "ehr",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "A ring of line ends",
+     "ru": "Кольцо из концов линий"
+    },
+    "model": "ehrenstein",
+    "counts": [
+     4,
+     6,
+     7,
+     8,
+     12
+    ]
+   },
+   {
+    "id": "kan",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Three Kanizsa squares",
+     "ru": "Три квадрата Канижи"
+    },
+    "model": "kanizsa",
+    "variants": [
+     "plain",
+     "reverse",
+     "lines"
+    ]
+   },
+   {
+    "id": "neon",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Blue between black lines",
+     "ru": "Синее между чёрными линиями"
+    },
+    "model": "neon",
+    "J": 0.3,
+    "k": 0.5,
+    "blacks": [
+     1,
+     0.5
+    ]
+   },
+   {
+    "id": "close",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Closed and open banks",
+     "ru": "Замкнутые и открытые берега"
+    },
+    "model": "closure",
+    "n": 24,
+    "m": 8,
+    "D": 0.0005
+   },
+   {
+    "id": "webs",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Webs over a shaded disk",
+     "ru": "Сети над затенённым диском"
+    },
+    "model": "webs",
+    "scales": [
+     0.4,
+     0.2,
+     0.1,
+     0.05,
+     0.025
+    ],
+    "theta": 0.06,
+    "m": 40
    }
   ]
  },
@@ -247,6 +360,76 @@
     "anchor": {
      "page": 4
     }
+   },
+   {
+    "id": "c.surfaces",
+    "type": "claim",
+    "name": "surfaces are a stage between features and recognition",
+    "provenance": "SOURCE",
+    "quote": "The encoding of surfaces is thought to be an indispensable part of visual perception, forming a critical intermediate stage of visual processing between the initial analysis of visual features and the ability to recognize complex stimuli like faces and scenes.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.ehrbox",
+    "type": "claim",
+    "name": "our Ehrenstein grid: a ring boundary only when no gap between line ends exceeds 60 degrees; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.kanbox",
+    "type": "claim",
+    "name": "our Kanizsa squares, plain, reversed and with lines, filled in on a grid; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.mcomp",
+    "type": "claim",
+    "name": "modal completion: a shape seen though it is not drawn",
+    "provenance": "SOURCE",
+    "quote": "Modal completion is a similar phenomenon in which a shape is perceived to be occluding other shapes even when the shape itself is not drawn.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.neonbox",
+    "type": "claim",
+    "name": "our neon cross: the blue boundary w = max(0, J - k J_black) at each junction, and the circle filled; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.closebox",
+    "type": "claim",
+    "name": "our ring of cells: a region closed or open, and the surface contour at its wall; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.spreadb",
+    "type": "claim",
+    "name": "filling-in spreads from boundaries and stops at the next border",
+    "provenance": "SOURCE",
+    "quote": "This experiment is grounded on the assumption that filling-in consists of a spreading of neural activity from the boundaries of luminance and through the surfaces, that is stopped when another luminance-contrast border is reached (this is proposed by many models of brightness perception, see for example Walls 1954, Gerrits and Vendrik 1970, Cohen and Grossberg 1984), and that the process takes some time to be completed.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.depth",
+    "type": "claim",
+    "name": "illusory contours bring brightness and depth with them",
+    "provenance": "SOURCE",
+    "quote": "Illusory brightness and depth ordering often accompany illusory contours.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.webs",
+    "type": "claim",
+    "name": "our shaded disk: webs at five scales, each capturing gray in its own depth tray; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -265,6 +448,18 @@
    {
     "id": "q3",
     "answerNode": "k4"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p6"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r7"
+   },
+   {
+    "id": "q6",
+    "answerNode": "s5"
    }
   ],
   "nodes": [
@@ -581,6 +776,428 @@
      "plate": "line",
      "step": 2
     }
+   },
+   {
+    "type": "concept",
+    "needs": [],
+    "question": "q4",
+    "id": "p1",
+    "kind": "pose",
+    "claim": "c.ehren",
+    "also": [
+     "c.surfaces"
+    ],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "p1"
+    ],
+    "question": "q4",
+    "id": "p2",
+    "kind": "run",
+    "claim": "c.ehrbox",
+    "also": [
+     "c.ehren"
+    ],
+    "shows": {
+     "plate": "ehr",
+     "step": 0
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "p2"
+    ],
+    "question": "q4",
+    "id": "p3",
+    "kind": "derive",
+    "claim": "c.ehrbox",
+    "shows": {
+     "plate": "ehr",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "ehr",
+     "ask": {
+      "what": "first"
+     },
+     "digits": 0
+    }
+   },
+   {
+    "type": "evidence",
+    "needs": [
+     "p3"
+    ],
+    "question": "q4",
+    "id": "p4",
+    "kind": "contrast",
+    "claim": "c.ehrbox",
+    "also": [
+     "c.ehren"
+    ],
+    "shows": {
+     "plate": "ehr",
+     "step": 2
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "p4"
+    ],
+    "question": "q4",
+    "id": "p5",
+    "kind": "predict",
+    "claim": "c.kanbox",
+    "also": [
+     "c.modal"
+    ],
+    "shows": {
+     "plate": "kan",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "kan",
+     "ask": {
+      "what": "amodal"
+     },
+     "options": [
+      "plain",
+      "reverse",
+      "lines"
+     ],
+     "choices": [
+      "plain",
+      "reverse",
+      "lines"
+     ],
+     "values": {
+      "plain": "plain",
+      "reverse": "reverse",
+      "lines": "lines"
+     },
+     "labels": {
+      "plain": {
+       "en": "black on white",
+       "ru": "чёрные на белом"
+      },
+      "reverse": {
+       "en": "both contrasts on gray",
+       "ru": "оба контраста на сером"
+      },
+      "lines": {
+       "en": "with lines",
+       "ru": "с линиями"
+      }
+     }
+    }
+   },
+   {
+    "type": "principle",
+    "needs": [
+     "p5"
+    ],
+    "question": "q4",
+    "id": "p6",
+    "kind": "reveal",
+    "claim": "c.amodal",
+    "also": [
+     "c.mcomp",
+     "c.kanbox"
+    ],
+    "shows": {
+     "plate": "kan",
+     "step": 1
+    }
+   },
+   {
+    "type": "concept",
+    "needs": [],
+    "question": "q5",
+    "id": "r1",
+    "kind": "whole",
+    "claim": "c.neon",
+    "also": [
+     "c.neonbox"
+    ],
+    "shows": {
+     "plate": "neon",
+     "step": 0
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r1"
+    ],
+    "question": "q5",
+    "id": "r2",
+    "kind": "predict",
+    "claim": "c.neonbox",
+    "shows": {
+     "plate": "neon",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "neon",
+     "ask": {
+      "what": "spreads"
+     },
+     "options": [
+      "strong",
+      "faint"
+     ],
+     "choices": [
+      "strong",
+      "faint"
+     ],
+     "values": {
+      "strong": 1,
+      "faint": 2
+     },
+     "labels": {
+      "strong": {
+       "en": "strong black",
+       "ru": "сильный чёрный"
+      },
+      "faint": {
+       "en": "faint black",
+       "ru": "слабый чёрный"
+      }
+     }
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r2"
+    ],
+    "question": "q5",
+    "id": "r3",
+    "kind": "derive",
+    "claim": "c.neonbox",
+    "shows": {
+     "plate": "neon",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "neon",
+     "ask": {
+      "what": "wall",
+      "i": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r3"
+    ],
+    "question": "q5",
+    "id": "r4",
+    "kind": "run",
+    "claim": "c.neonbox",
+    "also": [
+     "c.neonic"
+    ],
+    "shows": {
+     "plate": "neon",
+     "step": 2
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r4"
+    ],
+    "question": "q5",
+    "id": "r5",
+    "kind": "part",
+    "claim": "c.closebox",
+    "also": [
+     "c.spreadb"
+    ],
+    "shows": {
+     "plate": "close",
+     "step": 1
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "r5"
+    ],
+    "question": "q5",
+    "id": "r6",
+    "kind": "derive",
+    "claim": "c.closebox",
+    "shows": {
+     "plate": "close",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "close",
+     "ask": {
+      "what": "contrast",
+      "closed": false
+     },
+     "digits": 3
+    }
+   },
+   {
+    "type": "principle",
+    "needs": [
+     "r6"
+    ],
+    "question": "q5",
+    "id": "r7",
+    "kind": "reveal",
+    "claim": "c.spreadb",
+    "also": [
+     "c.closebox",
+     "c.fill"
+    ],
+    "shows": {
+     "plate": "close",
+     "step": 2
+    }
+   },
+   {
+    "type": "concept",
+    "needs": [],
+    "question": "q6",
+    "id": "s1",
+    "kind": "pose",
+    "claim": "c.depth",
+    "also": [
+     "c.webs"
+    ],
+    "shows": {
+     "plate": "webs",
+     "step": 0
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "s1"
+    ],
+    "question": "q6",
+    "id": "s2",
+    "kind": "predict",
+    "claim": "c.webs",
+    "shows": {
+     "plate": "webs",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "webs",
+     "ask": {
+      "what": "rim"
+     },
+     "options": [
+      "coarse",
+      "middle",
+      "fine"
+     ],
+     "choices": [
+      "coarse",
+      "middle",
+      "fine"
+     ],
+     "values": {
+      "coarse": 1,
+      "middle": 3,
+      "fine": 5
+     },
+     "labels": {
+      "coarse": {
+       "en": "the coarsest tray",
+       "ru": "самый грубый лоток"
+      },
+      "middle": {
+       "en": "a middle tray",
+       "ru": "средний лоток"
+      },
+      "fine": {
+       "en": "the finest tray",
+       "ru": "самый тонкий лоток"
+      }
+     }
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "s2"
+    ],
+    "question": "q6",
+    "id": "s3",
+    "kind": "run",
+    "claim": "c.webs",
+    "shows": {
+     "plate": "webs",
+     "step": 1
+    }
+   },
+   {
+    "type": "mechanism",
+    "needs": [
+     "s3"
+    ],
+    "question": "q6",
+    "id": "s4",
+    "kind": "derive",
+    "claim": "c.webs",
+    "shows": {
+     "plate": "webs",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "webs",
+     "ask": {
+      "what": "flat"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "type": "principle",
+    "needs": [
+     "s4"
+    ],
+    "question": "q6",
+    "id": "s5",
+    "kind": "reveal",
+    "claim": "c.depth",
+    "also": [
+     "c.webs"
+    ],
+    "shows": {
+     "plate": "webs",
+     "step": 2
+    }
    }
   ],
   "edges": []
@@ -625,7 +1242,56 @@
    "k3.title": "A leaky wall",
    "k3.body": "A wall made of weak boundary signals lets some brightness through: 17.251 stays inside. The closer the boundary to closed, the more it holds.",
    "k4.title": "Banks and flood",
-   "k4.body": "Boundaries are oriented and must close; surfaces are unoriented and flow. Open a gap in a boundary and colour floods out: neon spreading."
+   "k4.body": "Boundaries are oriented and must close; surfaces are unoriented and flow. Open a gap in a boundary and colour floods out: neon spreading.",
+   "q4.label": "Seeing and knowing",
+   "q4.hook": "Is a seen disk real?",
+   "q4.hookBody": "The Ehrenstein disk is seen though no light marks it; the circle round it is only recognised. Boundaries are known, surfaces are seen.",
+   "p1.title": "Light that is not there",
+   "p1.body": "Figure sees a bright disk inside line ends that stop on a circle. Ground: the circle is recognised, the disk is seen, the light is unchanged.",
+   "p2.title": "The same light everywhere",
+   "p2.body": "On our grid the paper inside the ring and outside it sends the same light, 1.000 each. Whatever looks brighter is made by the brain.",
+   "p3.title": "When does the ring close?",
+   "p3.body": "Lines are drawn one by one, spreading round. A ring boundary forms only once no gap between line ends exceeds 60°. How many lines close it first?",
+   "p3.ask": "Fewest lines that close the ring",
+   "p4.title": "A disk lights up",
+   "p4.body": "Before the ring closes, the disk stands only 0.640 above the paper; once closed, 2.872. A boundary must form before a surface can be seen.",
+   "p5.title": "Which square has no brightness?",
+   "p5.body": "Three Kanizsa squares: black pac-men on white, pac-men of both contrasts on gray, and pac-men with lines. Which square is completed with no brightness of its own?",
+   "p6.title": "Recognised, not seen",
+   "p6.body": "The reversed square is seen 0.000 above its paper: a boundary with no visible quality, amodal. The plain one stands 0.515 above it: modal, seen brighter.",
+   "q5.label": "Floods through gaps",
+   "q5.hook": "When does colour escape?",
+   "q5.hookBody": "A boundary broken at its ends lets colour pour out; a closed one holds it and is confirmed by the surface it holds.",
+   "r1.title": "Blue between black lines",
+   "r1.body": "A cross of lines, blue in the middle and black beyond, on white. Blue contrast 0.300; the black is 1.000 in one display and 0.500 in the other.",
+   "r2.title": "Which display spreads?",
+   "r2.body": "Where black meets blue, the stronger black boundary competes with the blue one. In which display does blue pour out into a circle?",
+   "r3.title": "What is left of blue?",
+   "r3.body": "Near a junction the blue boundary keeps w = max(0, J − k·J(black)), with k = 0.5. Compute it for the faint black.",
+   "r3.ask": "Blue boundary with faint black",
+   "r4.title": "Colour floods the circle",
+   "r4.body": "With strong black the blue boundary is 0.000: an end gap, and blue fills the illusory circle to 8.015. With faint black nothing spills.",
+   "r5.title": "Banks that close or leak",
+   "r5.body": "A region on a ring of cells: walled on both sides it holds 2000.000 against 0.000. With one wall gone, the two sides read 701.281 and 639.107.",
+   "r6.title": "What does the surface report?",
+   "r6.body": "Surface contours read difference over sum at the wall, (in − out)/(in + out). Compute it for the open region.",
+   "r6.ask": "Surface contour of the open region",
+   "r7.title": "Complementary consistency",
+   "r7.body": "Closed, the contour is 1.000; open, almost nothing. Only a boundary that contains its surface gets it back as feedback: banks and flood must agree.",
+   "q6.label": "Webs and depth",
+   "q6.hook": "Why does a disk bulge?",
+   "q6.hookBody": "Boundary webs form at many scales; each captures gray in a filling-in domain at its own depth, so shading becomes shape.",
+   "s1.title": "A shaded disk looks round",
+   "s1.body": "Our disk is lit from the eye: its gray falls from 0.995 near the centre to 0.436 near the rim. Why does it look like a ball?",
+   "s2.title": "Which tray holds the rim?",
+   "s2.body": "Webs form at five scales; where the gray changes fast, even the finest web responds. Which depth tray captures the gray at the rim?",
+   "s3.title": "Webs at many scales",
+   "s3.body": "Counting radii, the coarsest tray takes 7 and the finest 4: coarse webs near the centre, fine ones at the rim, each tray at its own depth.",
+   "s4.title": "Only the rim",
+   "s4.body": "Keep only the rim: one compartment fills flat at the mean gray, √(1 − r²) averaged over the disk with weight r. Compute that level.",
+   "s4.ask": "Flat level with the rim only",
+   "s5.title": "Depth from boundary webs",
+   "s5.body": "One flat level makes a flat disk. Many webs capture the gray in trays at many depths, so a flat picture yields a rounded surface."
   },
   "ru": {
    "title": "Построение реальности",
@@ -666,7 +1332,56 @@
    "k3.title": "Протекающая стена",
    "k3.body": "Стена из слабых граничных сигналов пропускает часть яркости: внутри остаётся 17.251. Чем плотнее граница, тем больше она держит.",
    "k4.title": "Берега и паводок",
-   "k4.body": "Границы ориентированы и должны замыкаться; поверхности без ориентации и текут. Откройте брешь в границе, и цвет растечётся: неоновое растекание."
+   "k4.body": "Границы ориентированы и должны замыкаться; поверхности без ориентации и текут. Откройте брешь в границе, и цвет растечётся: неоновое растекание.",
+   "q4.label": "Видеть и узнавать",
+   "q4.hook": "Реален ли увиденный диск?",
+   "q4.hookBody": "Диск Эренштейна виден, хотя свет его не отмечает; окружность вокруг него только узнаётся. Границы узнаются, поверхности видны.",
+   "p1.title": "Свет, которого нет",
+   "p1.body": "Фигура видит яркий диск внутри концов линий, обрывающихся на окружности. Фон: окружность узнана, диск увиден, а свет не изменился.",
+   "p2.title": "Везде одинаковый свет",
+   "p2.body": "На нашей сетке бумага внутри кольца и снаружи посылает одинаковый свет, по 1.000. Всё, что кажется ярче, сделано мозгом.",
+   "p3.title": "Когда кольцо замкнётся?",
+   "p3.body": "Линии рисуют по одной, вразброс по кругу. Граница кольца возникает, лишь когда ни один промежуток между концами не больше 60°. Сколько линий впервые её замкнут?",
+   "p3.ask": "Наименьшее число линий, замыкающих кольцо",
+   "p4.title": "Диск загорается",
+   "p4.body": "Пока кольцо не замкнуто, диск выше бумаги лишь на 0.640; замкнутое — на 2.872. Сначала должна возникнуть граница, и только тогда видна поверхность.",
+   "p5.title": "У какого квадрата нет яркости?",
+   "p5.body": "Три квадрата Канижи: чёрные пакманы на белом, пакманы обоих контрастов на сером и пакманы с линиями. Какой квадрат достроен без собственной яркости?",
+   "p6.title": "Узнан, но не увиден",
+   "p6.body": "Обратный квадрат виден на 0.000 выше своей бумаги: граница без видимого качества, амодальная. Простой стоит на 0.515 выше: модальный, виден ярче.",
+   "q5.label": "Паводок сквозь бреши",
+   "q5.hook": "Когда цвет вырывается?",
+   "q5.hookBody": "Граница, порванная на концах, выпускает цвет; замкнутая удерживает его и получает подтверждение от поверхности, которую держит.",
+   "r1.title": "Синее между чёрными линиями",
+   "r1.body": "Крест линий на белом: в середине синие, дальше чёрные. Контраст синего 0.300; чёрного в одной картинке 1.000, в другой 0.500.",
+   "r2.title": "Где цвет растечётся?",
+   "r2.body": "Там, где чёрное встречает синее, более сильная чёрная граница соперничает с синей. В какой картинке синее разольётся в круг?",
+   "r3.title": "Что осталось от синего?",
+   "r3.body": "У стыка синяя граница сохраняет w = max(0, J − k J₍ч₎), где k = 0.5 и J₍ч₎ — контраст чёрного. Посчитайте её для слабого чёрного.",
+   "r3.ask": "Синяя граница при слабом чёрном",
+   "r4.title": "Цвет заливает круг",
+   "r4.body": "При сильном чёрном синяя граница равна 0.000: концевая брешь, и синее заполняет иллюзорный круг до 8.015. При слабом чёрном ничего не вытекает.",
+   "r5.title": "Берега замкнутые и дырявые",
+   "r5.body": "Область на кольце клеток: огороженная с обеих сторон, она держит 2000.000 против 0.000. Без одной стены стороны дают 701.281 и 639.107.",
+   "r6.title": "О чём сообщает поверхность?",
+   "r6.body": "Контур поверхности читает у стены разность, делённую на сумму: (внутри − снаружи)/(внутри + снаружи). Посчитайте его для открытой области.",
+   "r6.ask": "Контур поверхности открытой области",
+   "r7.title": "Взаимная согласованность",
+   "r7.body": "Замкнутая область даёт контур 1.000, открытая — почти ничего. Обратную связь получает только граница, держащая свою поверхность: берега и паводок должны согласоваться.",
+   "q6.label": "Сети и глубина",
+   "q6.hook": "Почему диск выпуклый?",
+   "q6.hookBody": "Сети границ возникают во многих масштабах; каждая ловит серое в области заполнения своей глубины, и тень становится формой.",
+   "s1.title": "Затенённый диск кажется круглым",
+   "s1.body": "Наш диск освещён со стороны глаза: серое падает от 0.995 у центра до 0.436 у края. Почему он похож на шар?",
+   "s2.title": "Какой лоток держит край?",
+   "s2.body": "Сети возникают в пяти масштабах; где серое меняется быстро, отвечает даже самая тонкая. Какой лоток глубины ловит серое у края?",
+   "s3.title": "Сети во многих масштабах",
+   "s3.body": "По радиусам самый грубый лоток берёт 7, самый тонкий 4: грубые сети у центра, тонкие у края, и каждый лоток на своей глубине.",
+   "s4.title": "Только край",
+   "s4.body": "Оставим только край: один отсек заполняется ровно, до среднего серого √(1 − r²) по диску с весом r. Посчитайте этот уровень.",
+   "s4.ask": "Ровный уровень, когда есть только край",
+   "s5.title": "Глубина из сетей границ",
+   "s5.body": "Один ровный уровень даёт плоский диск. Много сетей ловят серое в лотки на многих глубинах, и плоская картинка становится выпуклой поверхностью."
   }
  }
 }

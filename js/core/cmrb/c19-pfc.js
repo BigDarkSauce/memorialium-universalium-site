@@ -222,3 +222,26 @@ export function vpa(items, p = {}) {
   let fef = 0; primed.forEach((x, i) => { if (x > primed[fef]) fef = i; });
   return { primed, plain, fef };
 }
+
+// --- lesson u19 addition: two ways to lesion the same place (ch14.A) [toy, ours] -----------------------------------------------
+
+/** [ours] What each lesion method removes near the orbitofrontal cortex: its cells, and fibres of passage that run by it. */
+export const LESIONS = Object.freeze({
+  none: Object.freeze({ cells: 0, fibres: 0 }),
+  excitotoxic: Object.freeze({ cells: 1, fibres: 0 }),
+  aspiration: Object.freeze({ cells: 1, fibres: 0.8 }),
+});
+/** [ours] What each task needs: devaluation the orbitofrontal cells themselves; reversal a pathway whose fibres pass by them. */
+export const TASKS = Object.freeze({ devaluation: Object.freeze({ cells: 1, fibres: 0 }), reversal: Object.freeze({ cells: 0, fibres: 1 }) });
+
+/**
+ * Performance of a task after a lesion (ch14.A, lesson u19) [toy, ours]: the product over what the task needs of the share
+ * that survives, (1 - cells)^needs.cells (1 - fibres)^needs.fibres. An aspiration also cuts fibres of passage, so it impairs
+ * reversal; an excitotoxic lesion kills only cells, so reversal survives and devaluation does not.
+ * @param {'devaluation'|'reversal'} task @param {'none'|'excitotoxic'|'aspiration'} method @returns {number}
+ */
+export function lesionMap(task, method) {
+  const need = TASKS[task]; const cut = LESIONS[method];
+  if (!need || !cut) throw new RangeError(`lesionMap: unknown task "${task}" or method "${method}"`);
+  return (1 - cut.cells) ** need.cells * (1 - cut.fibres) ** need.fibres;
+}

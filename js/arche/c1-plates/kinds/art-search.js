@@ -26,6 +26,11 @@ import * as A from '../../../core/cmrb/art.js';
 import { cell } from '../../../core/cmrb/c08-matching.js';
 import { makeKind, num, isNum, isNums, pos } from './cmrb-view.js';
 import { masked } from './cmrb-mask.js';
+// u8-u10 extension models (drift, rare, markers, seal, walk, superset, cycle): see the comment above MODELS_U8U9
+import { drift as matchDrift } from '../../../core/cmrb/c08-matching.js';
+import { drift as walkRun } from '../../../core/cmrb/c09-art.js';
+import { rareCases, markers as markerRun } from '../../../core/cmrb/resonance-acts.js';
+import { instar, passiveDecay } from '../../../core/cmrb/learn.js';
 
 const L = (en, ru = en) => ({ en, ru });
 const bar = (id, label, value, t = value < 0 ? 'ice' : 'gold', extra = {}) => ({ id, label, value, shown: num(value), tone: t, ...extra });
@@ -138,6 +143,173 @@ const MODELS = {
     bar: (p, a) => ({ overwrites: `${a?.rule}o`, categories: `${a?.rule}k`, fresh: `${a?.rule}f${a?.epoch}`, changed: `${a?.rule}c${a?.epoch}` }[a?.what] ?? null),
   },
 };
+
+/*
+ * MODELS_U8U9 (u8 and u9 extension, every planned act of c08 and c09):
+ * model "drift": { I, w0, r, at }   our drift toy (c08-matching.drift): step 0 the prototype w0; 1 its size |w| after each
+ *   trial count in `at` under matching (X = I ∧ w); 2 the same under explaining away (X = max(I − w, 0)).
+ *   asks (value): { what: 'total', rule: 'art'|'suppress', k }   (pick) { what: 'keeps' }: the rule ('art'|'suppress') whose
+ *   prototype keeps its size
+ * model "rare": { rho }   resonance-acts.rareCases: categories before H (step 0) and after H and A (step 1) under matching,
+ *   replacement and learning shut.   asks (value): { what: 'cats', rule, when: 'before'|'after' }   (pick) { what: 'keeps' }:
+ *   the rule that keeps every old prototype and learns H · { what: 'recognised' }: 'H'|'A' · { what: 'amnesic' }: the rule
+ *   that keeps the old and stores nothing new
+ * model "markers": { I, Xs, rho }   resonance-acts.markers: step 0 the gap |I| − |X*| per case (N200); 1 the net ρ|I| − |X*|
+ *   (P300 if > 0).   asks (value): { what: 'gap'|'net', i }   (pick) { what: 'p300' }: the case (1-based) with both markers
+ * model "seal": { H, Z0, lit }   instar and passive decay (learn.js): step 0 the start weights; 1 the instar after `lit` time
+ *   units with its category active; 2 after as long idle: instar against passive decay.   asks (value): { what: 'lit', i } ·
+ *   { what: 'idle', law: 'instar'|'decay', i }   (pick) { what: 'keeps' }: the law that keeps its weights while idle
+ * model "walk": { start, rival, inputs }   competitive learning with fast learning (c09-art.drift): step 0 the first
+ *   category's angle after each input; 1 the choice values of the first input shown again.   asks (value): { what: 'angle', k }
+ *   · { what: 'recall', j }   (pick) { what: 'recall' }: the category (1-based) that wins the first input again
+ * model "superset": { cycles }   art.supersetRecoding: step 0 the sizes of A B C D; 1 recodes per cycle without matching;
+ *   2 with matching.   asks (value): { what: 'recodes', match, cycle } · { what: 'settled' } (with matching)
+ *   (pick) { what: 'settles' }: 'match'|'replace'
+ * model "cycle": { letters, letter, rho }   one letter's search in ART 1 (art.art1 on the letters up to it): step 0 its choice
+ *   value for each committed category; 1 the match of each category tried, in order.   asks (value): { what: 'match', n } ·
+ *   { what: 'resets' }   (pick) { what: 'lands' }: the category number it resonates with, or 'new'
+ */
+const cnt = (id, label, v, t = 'gold', extra = {}) => ({ id, label, value: v, shown: String(v), tone: t, ...extra });
+const RARE = { match: L('matching', 'совпадение'), replace: L('replace', 'замена'), shut: L('shut', 'закрыто') };
+const driftRun = (p, rule) => matchDrift({ rule, I: p.I, w0: p.w0, r: p.r, trials: Math.max(...p.at) });
+const sealIdle = (p, law) => { const z = instar(p.Z0, p.H, 1, p.lit); return law === 'instar' ? instar(z, p.H, 0, p.lit) : passiveDecay(z, 0, p.H, 1, p.lit); };
+const walkOf = (p) => walkRun({ start: p.start, rival: p.rival, inputs: p.inputs });
+const superOf = (p, match) => A.supersetRecoding({ match, cycles: p.cycles });
+const stepOf = (p) => { const ids = [...p.letters.slice(0, p.letters.indexOf(p.letter) + 1)]; return A.art1(ids.map((id) => ({ id, v: A.grid(A.LETTERS[id]) })), { rho: p.rho }).trace.at(-1); };
+const MODELS_U8U9 = {
+  drift: {
+    check: (p) => (isNums(p.I, 0, 1, 2, 8) && isNums(p.w0, 0, 1, p.I.length, p.I.length) && isNum(p.r, 0.01, 1) && isNums(p.at, 0, 40, 2, 5) && p.at.every(Number.isInteger) ? [] : ['a drift plate has an input I, a prototype w0 of its length, a rate r and 2 to 5 whole trial counts']),
+    steps: () => 2,
+    view(p, step) {
+      const lines = ['X = I ∧ w (matching) or max(I − w, 0) (explaining away)', `w ← w + r (X − w),  r = ${p.r}`];
+      if (step === 0) return { lines, bars: p.w0.map((w, i) => bar(`w${i}`, L(`feature ${i + 1}`, `признак ${i + 1}`), w, 'sand')), max: 1, caption: { en: 'The learned prototype w; the input has every feature.', ru: 'Выученный прототип w; у входа есть все признаки.' }, cue: 'the learned prototype' };
+      const rule = step === 1 ? 'art' : 'suppress'; const run = driftRun(p, rule);
+      return { lines, bars: p.at.map((k) => bar(`${rule}${k}`, L(`t${k}`, `п${k}`), run[k].total, rule === 'art' ? 'gold' : 'ice')), max: p.w0.length,
+        caption: rule === 'art' ? { en: 'Matching: the size of the prototype after t trials.', ru: 'Совпадение: размер прототипа после п проб.' } : { en: 'Explaining away: the size of the prototype after t trials.', ru: 'Вычитание: размер прототипа после п проб.' },
+        cue: rule === 'art' ? 'an echo keeps the prototype' : 'cancellation wears it away' };
+    },
+    answer: (p, a) => (a?.what === 'total' && (a.rule === 'art' || a.rule === 'suppress') && p.at.includes(a.k) ? driftRun(p, a.rule)[a.k].total : null),
+    test: (p, a, v) => {
+      if (a?.what !== 'keeps' || (v !== 'art' && v !== 'suppress')) return false;
+      const keeps = (rule) => { const r = driftRun(p, rule); return Math.abs(r.at(-1).total - r[0].total) < 1e-9; };
+      return keeps(v) && !keeps(v === 'art' ? 'suppress' : 'art');
+    },
+    bar: (p, a) => (a?.what === 'total' ? `${a.rule}${a.k}` : null),
+  },
+  rare: {
+    check: (p) => (isNum(p.rho, 0.05, 1) ? [] : ['a rare plate has a vigilance in (0, 1]']),
+    steps: () => 1,
+    view(p, step) {
+      const c = rareCases(p.rho); const when = step ? 'after' : 'before';
+      return { lines: ['letters A, B, C, D three times; H once; A again', `ρ = ${p.rho}`],
+        bars: Object.keys(RARE).map((k) => cnt(`${when}${k}`, RARE[k], c[k][when], step ? 'gold' : 'sand')), max: 6,
+        caption: step ? { en: 'Categories once H and then A have come: matching, replacement, learning shut.', ru: 'Категории после H и возврата A: совпадение, замена, обучение закрыто.' } : { en: 'Categories before H: matching, replacement, learning shut after the twelfth letter.', ru: 'Категории до H: совпадение, замена, обучение закрыто после двенадцатой буквы.' },
+        cue: step ? 'after the rare letter' : 'before the rare letter' };
+    },
+    answer: (p, a) => (a?.what === 'cats' && Object.hasOwn(RARE, a.rule) && (a.when === 'before' || a.when === 'after') ? rareCases(p.rho)[a.rule][a.when] : null),
+    test: (p, a, v) => {
+      const c = rareCases(p.rho); const only = (f) => Object.hasOwn(RARE, v) && f(c[v]) && Object.keys(RARE).filter((k) => f(c[k])).length === 1;
+      if (a?.what === 'keeps') return only((x) => x.kept && x.learnsNew);
+      if (a?.what === 'amnesic') return only((x) => x.kept && !x.learnsNew);
+      if (a?.what === 'recognised') return (v === 'H' || v === 'A') && c.match.recognised[v] && !c.match.recognised[v === 'H' ? 'A' : 'H'];
+      return false;
+    },
+    bar: (p, a) => (a?.what === 'cats' ? `${a.when}${a.rule}` : null),
+  },
+  markers: {
+    check: (p) => (pos(p.I) && isNums(p.Xs, 0, p.I, 2, 4) && isNum(p.rho, 0, 1) ? [] : ['a markers plate has |I| > 0, 2 to 4 attended sizes in [0, |I|] and a vigilance']),
+    steps: () => 1,
+    view(p, step) {
+      const m = markerRun(p);
+      const lines = [`|I| = ${p.I},  |X*| = ${p.Xs.join(', ')},  ρ = ${p.rho}`, step ? 'net = ρ|I| − |X*|: a reset, then a P300, if above 0' : 'gap = |I| − |X*|: a mismatch, an N200, if above 0'];
+      const bars = m.map((x, i) => (step ? bar(`n${i}`, L(`case ${i + 1}`, `случай ${i + 1}`), x.net) : bar(`g${i}`, L(`case ${i + 1}`, `случай ${i + 1}`), x.gap, 'sand')));
+      return { lines, bars, min: step ? Math.min(0, ...m.map((x) => x.net)) : 0, max: step ? Math.max(0.1, ...m.map((x) => x.net)) : p.I, caption: ours, cue: step ? 'the arousal burst' : 'the mismatch' };
+    },
+    answer: (p, a) => { const i = at(p.Xs, a?.i); if (i === null) return null; const x = markerRun(p)[i]; return a.what === 'gap' ? x.gap : a.what === 'net' ? x.net : null; },
+    test: (p, a, v) => { if (a?.what !== 'p300') return false; const m = markerRun(p); const both = m.map((x) => x.n200 && x.p300); return at(p.Xs, v) !== null && both[v - 1] && both.filter(Boolean).length === 1; },
+    bar: (p, a) => (a?.what === 'gap' ? `g${a.i - 1}` : a?.what === 'net' ? `n${a.i - 1}` : null),
+  },
+  seal: {
+    check: (p) => (isNums(p.H, 0, 1, 2, 5) && isNums(p.Z0, 0, 1, p.H.length, p.H.length) && isNum(p.lit, 0.1, 20) ? [] : ['a seal plate has a pattern H, start weights Z0 of its length and a time lit']),
+    steps: () => 2,
+    view(p, step) {
+      const lines = ['instar: dz/dt = f (h − z), f = 1 while its category is active', `h = (${p.H.join(', ')}),  active for t = ${p.lit}`];
+      const zb = (id, z, t) => z.map((v, i) => bar(`${id}${i}`, L(`z${i + 1}`), v, t, { sep: id === 'dec' && i === 0 }));
+      if (step === 0) return { lines, bars: zb('z', p.Z0, 'sand'), max: 1, caption: { en: 'The start weights of the category.', ru: 'Начальные веса категории.' }, cue: 'a cold seal' };
+      if (step === 1) return { lines, bars: zb('lit', instar(p.Z0, p.H, 1, p.lit), 'gold'), max: 1, caption: ours, cue: 'the warm seal takes the print' };
+      lines.push('passive decay: dz/dt = −z + f h, f = 0 while idle');
+      return { lines, bars: [...zb('in', sealIdle(p, 'instar'), 'gold').map((b) => ({ ...b, label: L(`in ${b.label.en}`, `ин ${b.label.ru}`) })), ...zb('dec', sealIdle(p, 'decay'), 'ice').map((b) => ({ ...b, label: L(`dec ${b.label.en}`, `пз ${b.label.ru}`) }))], max: 1,
+        caption: { en: `After as long idle: in, the instar; dec, passive decay.`, ru: 'После такого же покоя: ин, инстар; пз, пассивное забывание.' }, cue: 'the seal cools' };
+    },
+    answer(p, a) {
+      const i = at(p.H, a?.i); if (i === null) return null;
+      if (a.what === 'lit') return instar(p.Z0, p.H, 1, p.lit)[i];
+      if (a.what === 'idle' && (a.law === 'instar' || a.law === 'decay')) return sealIdle(p, a.law)[i];
+      return null;
+    },
+    test: (p, a, v) => {
+      if (a?.what !== 'keeps' || (v !== 'instar' && v !== 'decay')) return false;
+      const z = instar(p.Z0, p.H, 1, p.lit); const keeps = (law) => sealIdle(p, law).every((x, i) => Math.abs(x - z[i]) < 1e-9);
+      return keeps(v) && !keeps(v === 'instar' ? 'decay' : 'instar');
+    },
+    bar: (p, a) => (a?.what === 'lit' ? `lit${a.i - 1}` : a?.what === 'idle' ? `${a.law === 'instar' ? 'in' : 'dec'}${a.i - 1}` : null),
+  },
+  walk: {
+    check: (p) => (isNum(p.start, -180, 180) && isNum(p.rival, -180, 180) && isNums(p.inputs, -180, 180, 2, 6) ? [] : ['a walk plate has a start, a rival and 2 to 6 input angles']),
+    steps: () => 1,
+    view(p, step) {
+      const r = walkOf(p); const lines = ['T_j = cos(θ − z_j); the winner copies its input: z ← θ', `categories start at ${p.start}° and ${p.rival}°`];
+      if (step === 0) return { lines, bars: r.steps.map((s, k) => ({ id: `a${k}`, label: L(`${s.input}°`), value: s.z[0], shown: num(s.z[0], 0), tone: 'sand' })), max: Math.max(...p.inputs), caption: { en: 'The first category\'s angle, in degrees, after each input.', ru: 'Угол первой категории, в градусах, после каждого входа.' }, cue: 'the dune walks' };
+      lines.push(`the first input, ${p.start}°, again`);
+      return { lines, bars: r.recall.T.map((t, j) => bar(`r${j}`, L(`category ${j + 1}`, `категория ${j + 1}`), t)), min: Math.min(0, ...r.recall.T), max: 1, caption: ours, cue: 'the first marker buried' };
+    },
+    answer(p, a) {
+      const r = walkOf(p);
+      if (a?.what === 'angle') { const k = at(r.steps, a.k); return k === null ? null : r.steps[k].z[0]; }
+      if (a?.what === 'recall' && (a.j === 1 || a.j === 2)) return r.recall.T[a.j - 1];
+      return null;
+    },
+    test: (p, a, v) => a?.what === 'recall' && (v === 1 || v === 2) && walkOf(p).recall.winner === v - 1,
+    bar: (p, a) => (a?.what === 'angle' ? `a${a.k - 1}` : a?.what === 'recall' ? `r${a.j - 1}` : null),
+  },
+  superset: {
+    check: (p) => (Number.isInteger(p.cycles) && p.cycles >= 2 && p.cycles <= 6 ? [] : ['a superset plate has 2 to 6 cycles']),
+    steps: () => 2,
+    view(p, step) {
+      const lines = ['the sequence A B C A D, repeated'];
+      if (step === 0) return { lines, bars: ['A', 'B', 'C', 'D'].map((id) => cnt(`s${id}`, L(id), A.size(A.SUPERSET[id]), 'sand')), max: 5, caption: { en: 'Our four patterns: the size of each.', ru: 'Наши четыре узора: размер каждого.' }, cue: 'four patterns' };
+      const match = step === 2; const r = superOf(p, match);
+      lines.push(match ? 'matching: w ← I ∧ w' : 'no matching: the winner takes its input, w ← I');
+      return { lines, bars: r.cycles.map((c, k) => cnt(`${match ? 'on' : 'off'}${k + 1}`, L(`c${k + 1}`, `ц${k + 1}`), c.recodes, match ? 'gold' : 'ice')), max: 5,
+        caption: { en: 'Recoded prototypes in each cycle c.', ru: 'Перекодированные прототипы в каждом цикле ц.' }, cue: match ? 'resealed, then still' : 'recoded every time' };
+    },
+    answer(p, a) {
+      if (a?.what === 'settled') return superOf(p, true).settledAt;
+      if (a?.what === 'recodes' && typeof a.match === 'boolean') { const r = superOf(p, a.match); const k = at(r.cycles, a.cycle); return k === null ? null : r.cycles[k].recodes; }
+      return null;
+    },
+    test: (p, a, v) => a?.what === 'settles' && (v === 'match' || v === 'replace') && superOf(p, v === 'match').settled && !superOf(p, v !== 'match').settled,
+    bar: (p, a) => (a?.what === 'recodes' ? `${a.match ? 'on' : 'off'}${a.cycle}` : null),
+  },
+  cycle: {
+    check: (p) => (typeof p.letters === 'string' && [...p.letters].every((c) => Object.hasOwn(A.LETTERS, c)) && p.letters.indexOf(p.letter) >= 1 && isNum(p.rho, 0, 1) ? [] : ['a cycle plate has letters, one of them (not the first) as its letter, and a vigilance']),
+    steps: () => 1,
+    view(p, step) {
+      const s = stepOf(p); const lines = [`letter ${p.letter} after ${p.letters.slice(0, p.letters.indexOf(p.letter)).split('').join(', ')},  ρ = ${p.rho}`, 'T_j = |I ∧ w_j|/(α + |w_j|);  match |I ∧ w|/|I| ≥ ρ, else reset'];
+      if (step === 0) return { lines, bars: s.T.map((t, j) => bar(`T${j}`, L(`category ${j + 1}`, `категория ${j + 1}`), t)), max: Math.max(1, ...s.T), caption: { en: `Our letters: the choice value of ${p.letter} at each committed category.`, ru: `Наши буквы: оценка выбора ${p.letter} у каждой занятой категории.` }, cue: 'the hypotheses' };
+      return { lines, bars: s.resets.map((x, n) => bar(`m${n + 1}`, L(`try ${n + 1}`, `проба ${n + 1}`), x.match, 'ice')), max: 1, ceiling: { value: p.rho, label: L('ρ') }, caption: { en: 'The match of each category tried, in order; below ρ each is reset.', ru: 'Совпадение каждой испытанной категории по порядку; ниже ρ каждую сбрасывают.' }, cue: 'test, reset, search' };
+    },
+    answer(p, a) {
+      const s = stepOf(p);
+      if (a?.what === 'resets') return s.resets.length;
+      if (a?.what === 'match') { const n = at(s.resets, a.n); return n === null ? null : s.resets[n].match; }
+      return null;
+    },
+    test: (p, a, v) => { if (a?.what !== 'lands') return false; const s = stepOf(p); return s.isNew ? v === 'new' : v === s.chosen + 1; },
+    bar: (p, a) => (a?.what === 'match' ? `m${a.n}` : null),
+  },
+};
+Object.assign(MODELS, MODELS_U8U9);
 const model = (p) => MODELS[p?.model] ?? null;
 const answerOf = (p, a) => { try { return model(p).answer(p, a); } catch { return null; } };
 

@@ -147,6 +147,134 @@
     "model": "prime",
     "g": 0.5,
     "k": 1
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "One glacier feeds two rivers. Why would one image need two streams?",
+       "ru": "Один ледник питает две реки. Зачем одному образу два потока?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Because no cell can be fine at everything. One stream fixes orientation and depth, the other direction.",
+       "ru": "Потому что ни одна клетка не точна во всём. Один поток фиксирует ориентацию и глубину, другой — направление."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "So each is coarse where the other is fine?",
+       "ru": "Значит, каждый груб там, где другой точен?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Yes, and they need each other: a sluice from one into the other lends it what it lacks.",
+       "ru": "Да, и они нужны друг другу: шлюз из одного в другой даёт ему недостающее."
+      }
+     }
+    ]
+   },
+   {
+    "id": "streams",
+    "kind": "motion",
+    "label": {
+     "en": "A form cell and a motion cell",
+     "ru": "Клетка формы и клетка движения"
+    },
+    "model": "streams"
+   },
+   {
+    "id": "mae",
+    "kind": "motion",
+    "label": {
+     "en": "Opponent directions",
+     "ru": "Встречные направления"
+    },
+    "model": "aftereffect",
+    "A": 1,
+    "B": 1,
+    "J": 0.5,
+    "I": 2
+   },
+   {
+    "id": "speeds",
+    "kind": "motion",
+    "label": {
+     "en": "Farther flashes, faster motion",
+     "ru": "Дальше вспышки — быстрее ход"
+    },
+    "model": "speeds",
+    "K": 1,
+    "tau": 100,
+    "Ls": [
+     0.5,
+     1,
+     1.5,
+     1.9
+    ]
+   },
+   {
+    "id": "form",
+    "kind": "motion",
+    "label": {
+     "en": "A square by two hands",
+     "ru": "Квадрат двумя руками"
+    },
+    "model": "formotion",
+    "K": 1,
+    "shift": 1.8,
+    "ratios": [
+     0.5,
+     1,
+     2
+    ],
+    "discs": 4,
+    "lines": 8
+   },
+   {
+    "id": "scales",
+    "kind": "motion",
+    "label": {
+     "en": "Gauges of four widths",
+     "ru": "Мерники четырёх ширин"
+    },
+    "model": "scales",
+    "widths": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "trail": 1,
+    "v": 1.5
+   },
+   {
+    "id": "front",
+    "kind": "motion",
+    "label": {
+     "en": "Capture from both ends",
+     "ru": "Захват с обоих концов"
+    },
+    "model": "front",
+    "Ls": [
+     8,
+     14,
+     20
+    ],
+    "r": 1,
+    "tau": 20
    }
   ]
  },
@@ -270,6 +398,62 @@
     "type": "claim",
     "name": "our MT− to MSTv loop: feedback with a modulatory on-centre spreads the ends’ direction along the line; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.ventral",
+    "type": "claim",
+    "name": "the ventral stream represents form",
+    "provenance": "SOURCE",
+    "quote": "The ventral stream is associated with object recognition and form representation.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.fast",
+    "type": "claim",
+    "name": "at faster alternation an illusory object seems to move between the stimuli",
+    "provenance": "SOURCE",
+    "quote": "However, at faster alternation rates, and when the distance between the stimuli is optimal, an illusory \"object\"—matching the background color—appears to move between the stimuli, alternately occluding them.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.streams",
+    "type": "claim",
+    "name": "our two cells: a form cell tuned to orientation and blind to direction, a motion cell tuned to direction and pooling orientations; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.mae",
+    "type": "claim",
+    "name": "our opponent directions through habituative gates: when motion stops the rested direction rebounds; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.speed",
+    "type": "claim",
+    "name": "our toy G-wave weights: the midpoint is reached at the same time for every separation, so farther flashes mean faster motion; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.formotion",
+    "type": "claim",
+    "name": "our formotion frames: discs and lines share no mark, only the completed square, whose boundary the G-wave carries; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.scales",
+    "type": "claim",
+    "name": "our scales: each normalized by its width and inhibited by the next wider one, so each prefers its own speed; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.front",
+    "type": "claim",
+    "name": "our capture front: each cycle spreads capture by one place from both ends, so the time grows with length; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -288,6 +472,18 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p5"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r6"
+   },
+   {
+    "id": "q6",
+    "answerNode": "s5"
    }
   ],
   "nodes": [
@@ -683,6 +879,444 @@
      "plate": "prime",
      "step": 0
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.ventral",
+    "also": [
+     "c.dorsal"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.streams",
+    "also": [
+     "c.ventral"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "streams",
+     "step": 1
+    },
+    "act": {
+     "plate": "streams",
+     "form": "pick",
+     "ask": {
+      "what": "blind"
+     },
+     "options": [
+      "form",
+      "motion"
+     ],
+     "choices": [
+      "form",
+      "motion"
+     ],
+     "values": {
+      "form": "form",
+      "motion": "motion"
+     },
+     "labels": {
+      "form": {
+       "en": "the form cell",
+       "ru": "клетка формы"
+      },
+      "motion": {
+       "en": "the motion cell",
+       "ru": "клетка движения"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.streams",
+    "also": [
+     "c.dorsal"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "streams",
+     "step": 0
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.mae",
+    "also": [
+     "c.motion"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "mae",
+     "step": 1
+    },
+    "act": {
+     "plate": "mae",
+     "form": "value",
+     "ask": {
+      "what": "rebound"
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.mae",
+    "also": [
+     "c.streams"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "mae",
+     "step": 1
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.fast",
+    "also": [
+     "c.phi"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "speeds",
+     "step": 0
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.speed",
+    "also": [
+     "c.beta"
+    ],
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "speeds",
+     "step": 0
+    },
+    "act": {
+     "plate": "speeds",
+     "form": "pick",
+     "ask": {
+      "what": "faster"
+     },
+     "options": [
+      "l05",
+      "l19"
+     ],
+     "choices": [
+      "l05",
+      "l19"
+     ],
+     "values": {
+      "l05": 0.5,
+      "l19": 1.9
+     },
+     "labels": {
+      "l05": {
+       "en": "L = 0.5",
+       "ru": "расстояние 0.5"
+      },
+      "l19": {
+       "en": "L = 1.9",
+       "ru": "расстояние 1.9"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.speed",
+    "also": [
+     "c.gw"
+    ],
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "speeds",
+     "step": 1
+    },
+    "act": {
+     "plate": "speeds",
+     "form": "value",
+     "ask": {
+      "what": "speed",
+      "i": 3
+     },
+     "digits": 1,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "r4",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.formotion",
+    "also": [
+     "c.fast"
+    ],
+    "needs": [
+     "r3"
+    ],
+    "shows": {
+     "plate": "form",
+     "step": 0
+    },
+    "act": {
+     "plate": "form",
+     "form": "pick",
+     "ask": {
+      "what": "carries"
+     },
+     "options": [
+      "disc",
+      "line",
+      "square"
+     ],
+     "choices": [
+      "disc",
+      "line",
+      "square"
+     ],
+     "values": {
+      "disc": "disc",
+      "line": "line",
+      "square": "square"
+     },
+     "labels": {
+      "disc": {
+       "en": "the discs",
+       "ru": "диски"
+      },
+      "line": {
+       "en": "the lines",
+       "ru": "линии"
+      },
+      "square": {
+       "en": "the completed square",
+       "ru": "достроенный квадрат"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "r5",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.formotion",
+    "also": [
+     "c.gw"
+    ],
+    "needs": [
+     "r4"
+    ],
+    "shows": {
+     "plate": "form",
+     "step": 2
+    },
+    "act": {
+     "plate": "form",
+     "form": "value",
+     "ask": {
+      "what": "w",
+      "i": 3
+     },
+     "digits": 2,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "r6",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.formotion",
+    "also": [
+     "c.fast"
+    ],
+    "needs": [
+     "r5"
+    ],
+    "shows": {
+     "plate": "form",
+     "step": 2
+    }
+   },
+   {
+    "id": "s1",
+    "question": "q6",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.motion",
+    "also": [
+     "c.scales"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "scales",
+     "step": 0
+    }
+   },
+   {
+    "id": "s2",
+    "question": "q6",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.scales",
+    "also": [
+     "c.motion"
+    ],
+    "needs": [
+     "s1"
+    ],
+    "shows": {
+     "plate": "scales",
+     "step": 0
+    },
+    "act": {
+     "plate": "scales",
+     "form": "pick",
+     "ask": {
+      "what": "wins"
+     },
+     "options": [
+      "w1",
+      "w2",
+      "w4"
+     ],
+     "choices": [
+      "w1",
+      "w2",
+      "w4"
+     ],
+     "values": {
+      "w1": 1,
+      "w2": 2,
+      "w4": 4
+     },
+     "labels": {
+      "w1": {
+       "en": "width 1",
+       "ru": "ширина 1"
+      },
+      "w2": {
+       "en": "width 2",
+       "ru": "ширина 2"
+      },
+      "w4": {
+       "en": "width 4",
+       "ru": "ширина 4"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "s3",
+    "question": "q6",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.scales",
+    "also": [
+     "c.motion"
+    ],
+    "needs": [
+     "s2"
+    ],
+    "shows": {
+     "plate": "scales",
+     "step": 1
+    }
+   },
+   {
+    "id": "s4",
+    "question": "q6",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.front",
+    "also": [
+     "c.loop"
+    ],
+    "needs": [
+     "s3"
+    ],
+    "shows": {
+     "plate": "front",
+     "step": 1
+    },
+    "act": {
+     "plate": "front",
+     "form": "value",
+     "ask": {
+      "what": "time",
+      "i": 3
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "s5",
+    "question": "q6",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.front",
+    "also": [
+     "c.loop"
+    ],
+    "needs": [
+     "s4"
+    ],
+    "shows": {
+     "plate": "front",
+     "step": 1
+    }
    }
   ],
   "edges": []
@@ -732,7 +1366,52 @@
    "k4.title": "Which case stays silent?",
    "k4.body": "The same loop that captures can prime: a top-down expectation multiplies bottom-up input. Which of the four cases gives no output at all?",
    "k5.title": "A prime cannot drive",
-   "k5.body": "Top-down alone gives 0.00; matched with input it amplifies to 1.50; in conflict it weakens to 0.50. One circuit captures, primes and resonates."
+   "k5.body": "Top-down alone gives 0.00; matched with input it amplifies to 1.50; in conflict it weakens to 0.50. One circuit captures, primes and resonates.",
+   "q4.label": "Two rivers, one image",
+   "q4.hook": "Why two streams?",
+   "q4.hookBody": "A form cell fixes orientation but not direction; a motion cell fixes direction but pools orientations. Opponent directions rebound when motion stops.",
+   "p1.title": "One glacier, two rivers",
+   "p1.body": "Figure asks why one image needs two streams. Ground: the form stream is fine at orientation and depth, the motion stream at direction.",
+   "p2.title": "Which cell is blind?",
+   "p2.body": "A diagonal line moving right drives the motion cell fully, the form cell at 0.50. Now a vertical line moves right, then left: which cell cannot tell?",
+   "p3.title": "Complementary deficits",
+   "p3.body": "The form cell gives 1.00 both ways; the motion cell 1.00, then 0.00. Each stream is coarse where the other is fine, so the two must cooperate.",
+   "p4.title": "When the motion stops",
+   "p4.body": "Opponent directions share a tonic input; motion adds to one. With motion on, the outputs are 0.714 and 0.333. At offset the gates lag: compute the rebound.",
+   "p4.ask": "Rebound of the opposite direction",
+   "p5.title": "After the waterfall",
+   "p5.body": "When motion stops, the rested direction wins by 0.190, so still things seem to drift backwards. Opponent pairs serve both streams, orientations and directions alike.",
+   "q5.label": "Laws of seen motion",
+   "q5.hook": "Faster when farther?",
+   "q5.hookBody": "Phi at fast alternation, beta at slower; farther flashes seem faster, arriving in the same time. Illusory squares move too, carried by their boundaries.",
+   "r1.title": "Same time, any distance",
+   "r1.body": "Our G-wave summit reaches the midpoint at τ ln 2 = 69 ms for every separation L. So farther flashes must be crossed faster.",
+   "r2.title": "Which pair is faster?",
+   "r2.body": "Two pairs of flashes, one 0.5 apart and one 1.9 apart, both reach their midpoint in the same 69 ms. Which motion is faster through the midpoint?",
+   "r3.title": "Speed at the midpoint",
+   "r3.body": "The midpoint speed is (2/τ)/(4/L − L/K²): 2.7 at L = 0.5, 6.7 at L = 1, 97.4 at L = 1.9. Compute it at L = 1.5.",
+   "r3.ask": "Midpoint speed at L = 1.5",
+   "r4.title": "What carries the square?",
+   "r4.body": "Frame 1: 4 discs imply a square. Frame 2: 8 lines imply one too. The frames alternate and a square moves. What do both frames contain?",
+   "r5.title": "The outline glides",
+   "r5.body": "No mark is shared, one outline is. Shifted 1.8 K, under 2K, its summit glides: 0.24, then 0.90. Where is it at xL/x0 = 2?",
+   "r5.ask": "Summit at xL/x0 = 2",
+   "r6.title": "A double illusion",
+   "r6.body": "An illusory square moves by apparent motion: two illusions at once. Motion is carried by completed boundaries, not by the marks that induce them.",
+   "q6.label": "Scales and slow capture",
+   "q6.hook": "Who reads which speed?",
+   "q6.hookBody": "Scales of different widths compete, so each prefers its own speed. Capture spreads from the ends cycle by cycle, so a long line takes longer.",
+   "s1.title": "Gauges of four widths",
+   "s1.body": "A dot at speed 1.5 leaves a trail of 1. Scales of width 1, 2, 4 and 8 hold shares of it: 1.000 down to 0.188.",
+   "s2.title": "Which scale wins?",
+   "s2.body": "Each scale is inhibited by the next wider one: out = [a − a(next wider)]⁺. At speed 1.5, which scale answers most?",
+   "s3.title": "Each scale its speed",
+   "s3.body": "Width 2 wins with 0.375; width 1 gives only 0.250. Faster dots move the win to wider scales: each scale prefers its own speed.",
+   "s4.title": "Capture takes time",
+   "s4.body": "Each 20 ms cycle captures one more place at both ends: lines of 8 and 14 places take 80 and 140 ms. Compute the time for 20 places.",
+   "s4.ask": "Time to capture 20 places, ms",
+   "s5.title": "Slow, from the ends",
+   "s5.body": "Capture grows with length, cycle by cycle, so a brief glimpse of a long contour still leaves its middle ambiguous. Scales and cycles shape what we see."
   },
   "ru": {
    "title": "Движение предметов",
@@ -778,7 +1457,52 @@
    "k4.title": "Какой случай молчит?",
    "k4.body": "Та же петля, что захватывает, может настраивать: ожидание сверху умножает вход снизу. Какой из четырёх случаев не даёт выхода вовсе?",
    "k5.title": "Настройка не ведёт",
-   "k5.body": "Одно лишь ожидание даёт 0.00; согласное со входом усиливает до 1.50; спорящее ослабляет до 0.50. Одна схема захватывает, настраивает и резонирует."
+   "k5.body": "Одно лишь ожидание даёт 0.00; согласное со входом усиливает до 1.50; спорящее ослабляет до 0.50. Одна схема захватывает, настраивает и резонирует.",
+   "q4.label": "Две реки, один образ",
+   "q4.hook": "Зачем два потока?",
+   "q4.hookBody": "Клетка формы фиксирует ориентацию, но не направление; клетка движения фиксирует направление, но смешивает ориентации. Встречные направления дают отдачу, когда движение стихает.",
+   "p1.title": "Один ледник, две реки",
+   "p1.body": "Фигура спрашивает, зачем одному образу два потока. Фон: поток формы точен в ориентации и глубине, поток движения — в направлении.",
+   "p2.title": "Какая клетка слепа?",
+   "p2.body": "Диагональная линия вправо полностью возбуждает клетку движения, клетку формы — на 0.50. Теперь вертикаль идёт вправо, потом влево: какая клетка их не различит?",
+   "p3.title": "Взаимные слабости",
+   "p3.body": "Клетка формы даёт 1.00 в обе стороны, клетка движения — 1.00, потом 0.00. Каждый поток груб там, где другой точен, и им нужно сотрудничать.",
+   "p4.title": "Когда движение кончается",
+   "p4.body": "Встречные направления делят тонус, движение добавляется к одному. При движении выходы 0.714 и 0.333. В конце ворота отстают: посчитайте отдачу.",
+   "p4.ask": "Отдача встречного направления",
+   "p5.title": "После водопада",
+   "p5.body": "Когда движение стихает, отдохнувшее направление побеждает на 0.190, и неподвижное будто плывёт назад. Встречные пары служат обоим потокам.",
+   "q5.label": "Законы видимого движения",
+   "q5.hook": "Быстрее, если дальше?",
+   "q5.hookBody": "Фи при частой смене, бета при более редкой; дальние вспышки кажутся быстрее и приходят за то же время. Иллюзорные квадраты тоже движутся — их несут границы.",
+   "r1.title": "То же время, любое расстояние",
+   "r1.body": "Вершина нашей G-волны доходит до середины за τ ln 2 = 69 мс при любом расстоянии L. Значит, дальние вспышки надо пересечь быстрее.",
+   "r2.title": "Какая пара быстрее?",
+   "r2.body": "Две пары вспышек, на расстоянии 0.5 и 1.9, обе доходят до середины за те же 69 мс. Какое движение быстрее проходит середину?",
+   "r3.title": "Скорость в середине",
+   "r3.body": "Скорость в середине равна (2/τ)/(4/L − L/K²): 2.7 при L = 0.5, 6.7 при L = 1, 97.4 при L = 1.9. Посчитайте её при L = 1.5.",
+   "r3.ask": "Скорость в середине при L = 1.5",
+   "r4.title": "Что несёт квадрат?",
+   "r4.body": "Кадр 1: 4 диска намечают квадрат. Кадр 2: 8 линий намечают его же. Кадры сменяются, и квадрат движется. Что есть в обоих кадрах?",
+   "r5.title": "Контур скользит",
+   "r5.body": "Общих меток нет, общий контур один. Сдвиг 1.8 K меньше 2K, и вершина скользит: 0.24, затем 0.90. Где она при xL/x0 = 2?",
+   "r5.ask": "Вершина при xL/x0 = 2",
+   "r6.title": "Двойная иллюзия",
+   "r6.body": "Иллюзорный квадрат движется кажущимся движением: две иллюзии сразу. Движение несут достроенные границы, а не метки, которые их наводят.",
+   "q6.label": "Масштабы и медленный захват",
+   "q6.hook": "Кто читает какую скорость?",
+   "q6.hookBody": "Масштабы разной ширины соревнуются, и каждый предпочитает свою скорость. Захват идёт от концов цикл за циклом, и длинная линия требует больше времени.",
+   "s1.title": "Мерники четырёх ширин",
+   "s1.body": "Точка со скоростью 1.5 оставляет след длиной 1. Масштабы ширины 1, 2, 4 и 8 считают свою долю следа, делённую на ширину: от 1.000 до 0.188.",
+   "s2.title": "Какой масштаб побеждает?",
+   "s2.body": "Каждый масштаб тормозится следующим, более широким: выход = [a − a(шире)]⁺. Какой масштаб ответит сильнее всех при скорости 1.5?",
+   "s3.title": "Каждому своя скорость",
+   "s3.body": "Ширина 2 побеждает с 0.375, ширина 1 даёт лишь 0.250. Быстрые точки сдвигают победу к широким масштабам: у каждого своя скорость.",
+   "s4.title": "Захвату нужно время",
+   "s4.body": "Каждый цикл 20 мс захватывает ещё по месту с обоих концов: линии из 8 и 14 мест требуют 80 и 140 мс. Посчитайте время для 20 мест.",
+   "s4.ask": "Время захвата 20 мест, мс",
+   "s5.title": "Медленно, от концов",
+   "s5.body": "Захват растёт с длиной, цикл за циклом, и короткий взгляд на длинный контур оставляет его середину неясной. Масштабы и циклы формируют увиденное."
   }
  }
 }

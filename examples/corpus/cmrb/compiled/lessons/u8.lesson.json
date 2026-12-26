@@ -7,16 +7,16 @@
   "ru"
  ],
  "source": {
-  "name": "Wikipedia: Adaptive resonance theory; Wikipedia: Catastrophic interference; Wikipedia: Priming (psychology); Wikipedia: Predictive coding; Wikipedia: Attention",
-  "hash": "66c12c63c8f49762",
-  "unit": "Conscious Mind, Resonant Brain lessons, u8: Attention and the matching rule. Film: c08. Pages: 1 Adaptive resonance theory (revision 1359592477), 2 Catastrophic interference (revision 1388210478), 3 Priming (psychology) (revision 1392579392), 4 Predictive coding (revision 1387330263), 5 Attention (revision 1393127348)",
+  "name": "Wikipedia: Adaptive resonance theory; Wikipedia: Catastrophic interference; Wikipedia: Priming (psychology); Wikipedia: Predictive coding; Wikipedia: Attention; Wikipedia: Henry Molaison; Wikipedia: Visual agnosia",
+  "hash": "88cc67f8bf65e12d",
+  "unit": "Conscious Mind, Resonant Brain lessons, u8: Attention and the matching rule. Film: c08. Pages: 1 Adaptive resonance theory (revision 1359592477), 2 Catastrophic interference (revision 1388210478), 3 Priming (psychology) (revision 1392579392), 4 Predictive coding (revision 1387330263), 5 Attention (revision 1393127348), 6 Henry Molaison (revision 1392940431), 7 Visual agnosia (revision 1376677407)",
   "url": "https://en.wikipedia.org/w/index.php?title=Adaptive_resonance_theory&oldid=1359592477",
   "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
   "path": "examples/cmrb/units/u8.source.json"
  },
  "attribution": {
-  "en": "Quotes from the English Wikipedia articles \"Adaptive resonance theory\" (revision 1359592477), \"Catastrophic interference\" (revision 1388210478), \"Priming (psychology)\" (revision 1392579392), \"Predictive coding\" (revision 1387330263), \"Attention\" (revision 1393127348), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
-  "ru": "Цитаты из статей английской Википедии «Adaptive resonance theory» (правка 1359592477), «Catastrophic interference» (правка 1388210478), «Priming (psychology)» (правка 1392579392), «Predictive coding» (правка 1387330263), «Attention» (правка 1393127348), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+  "en": "Quotes from the English Wikipedia articles \"Adaptive resonance theory\" (revision 1359592477), \"Catastrophic interference\" (revision 1388210478), \"Priming (psychology)\" (revision 1392579392), \"Predictive coding\" (revision 1387330263), \"Attention\" (revision 1393127348), \"Henry Molaison\" (revision 1392940431), \"Visual agnosia\" (revision 1376677407), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Adaptive resonance theory» (правка 1359592477), «Catastrophic interference» (правка 1388210478), «Priming (psychology)» (правка 1392579392), «Predictive coding» (правка 1387330263), «Attention» (правка 1393127348), «Henry Molaison» (правка 1392940431), «Visual agnosia» (правка 1376677407), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
  },
  "pattern": {
   "id": "C1"
@@ -131,6 +131,85 @@
      0.025,
      1
     ]
+   },
+   {
+    "id": "drift",
+    "kind": "art-search",
+    "label": {
+     "en": "Echo against noise-cancelling",
+     "ru": "Эхо против шумоподавления"
+    },
+    "model": "drift",
+    "I": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "w0": [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "r": 0.3,
+    "at": [
+     0,
+     1,
+     2,
+     4,
+     12
+    ]
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Yesterday I saw a strange bird I had never met. I saw it clearly, yet I could not name it.",
+       "ru": "Вчера я видела странную птицу, какой никогда не встречала. Видела ясно, но назвать не смогла."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Seeing works on anything; naming works only on what you have learned. They are different jobs.",
+       "ru": "Видеть можно что угодно; узнавать — только выученное. Это разные работы."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And if I meet it only once, can I still learn it?",
+       "ru": "А если я встречу её лишь раз, смогу ли выучить?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "A good learner stores a rare event at once, without wiping out the birds it already knows.",
+       "ru": "Хороший ученик сразу сохраняет редкое событие, не стирая птиц, которых уже знает."
+      }
+     }
+    ]
+   },
+   {
+    "id": "rare",
+    "kind": "art-search",
+    "label": {
+     "en": "Footprints in wet clay: a rare letter",
+     "ru": "Следы во влажной глине: редкая буква"
+    },
+    "model": "rare",
+    "rho": 0.9
    }
   ]
  },
@@ -234,6 +313,48 @@
     "type": "claim",
     "name": "our gated trace: it moves toward the sample only while its gate is open; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.drift",
+    "type": "claim",
+    "name": "our drift toy: an input with one unexpected feature, matched or explained away, r = 0.3; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.rare",
+    "type": "claim",
+    "name": "our rare letter: A to D three times, H once, A again; ART 1 at ρ = 0.9 under three regimes; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.agn",
+    "type": "claim",
+    "name": "visual agnosia: objects seen but not recognised",
+    "provenance": "SOURCE",
+    "quote": "Visual agnosia is an impairment in recognition of visually presented objects.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.hm",
+    "type": "claim",
+    "name": "Henry Molaison could form no new memories after surgery",
+    "provenance": "SOURCE",
+    "quote": "Although the surgery was partially successful in controlling his epilepsy, a severe side effect was that he became unable to form new memories.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.hmold",
+    "type": "claim",
+    "name": "Molaison recalled old long-term memories but could not create new ones",
+    "provenance": "SOURCE",
+    "quote": "Similarly, his ability to recall long-term memories that existed well before his surgery, but inability to create new long-term memories, suggests that encoding and retrieval of long-term memory information may also be mediated by distinct systems.",
+    "anchor": {
+     "page": 6
+    }
    }
   ],
   "relations": []
@@ -252,6 +373,10 @@
    {
     "id": "q3",
     "answerNode": "k3"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p7"
    }
   ],
   "nodes": [
@@ -393,6 +518,81 @@
     }
    },
    {
+    "id": "m5",
+    "question": "q2",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.drift",
+    "also": [
+     "c.rao"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "drift",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "drift",
+     "ask": {
+      "what": "keeps"
+     },
+     "options": [
+      "art",
+      "suppress"
+     ],
+     "choices": [
+      "art",
+      "suppress"
+     ],
+     "values": {
+      "art": "art",
+      "suppress": "suppress"
+     },
+     "labels": {
+      "art": {
+       "en": "matching, an echo",
+       "ru": "совпадение, эхо"
+      },
+      "suppress": {
+       "en": "subtracting the prediction",
+       "ru": "вычитание предсказания"
+      }
+     }
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.drift",
+    "also": [
+     "c.rao"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "drift",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "drift",
+     "ask": {
+      "what": "total",
+      "rule": "suppress",
+      "k": 1
+     },
+     "digits": 3
+    }
+   },
+   {
     "id": "m2",
     "question": "q2",
     "kind": "run",
@@ -402,7 +602,7 @@
      "c.vol"
     ],
     "needs": [
-     "m1"
+     "m6"
     ],
     "shows": {
      "plate": "rule",
@@ -510,6 +710,238 @@
      "plate": "learn",
      "step": 1
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.agn",
+    "also": [
+     "c.stab"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.rare",
+    "also": [
+     "c.cat"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "rare",
+     "step": 0
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.agn",
+    "also": [
+     "c.rare"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "rare",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "rare",
+     "ask": {
+      "what": "recognised"
+     },
+     "options": [
+      "h",
+      "a"
+     ],
+     "choices": [
+      "h",
+      "a"
+     ],
+     "values": {
+      "h": "H",
+      "a": "A"
+     },
+     "labels": {
+      "h": {
+       "en": "the new H",
+       "ru": "новая H"
+      },
+      "a": {
+       "en": "the returning A",
+       "ru": "вернувшаяся A"
+      }
+     }
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.rare",
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "rare",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "rare",
+     "ask": {
+      "what": "cats",
+      "rule": "match",
+      "when": "after"
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.stab",
+    "also": [
+     "c.rare",
+     "c.cat"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "rare",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "rare",
+     "ask": {
+      "what": "keeps"
+     },
+     "options": [
+      "match",
+      "replace",
+      "shut"
+     ],
+     "choices": [
+      "match",
+      "replace",
+      "shut"
+     ],
+     "values": {
+      "match": "match",
+      "replace": "replace",
+      "shut": "shut"
+     },
+     "labels": {
+      "match": {
+       "en": "matching",
+       "ru": "совпадение"
+      },
+      "replace": {
+       "en": "replace the winner",
+       "ru": "замена победителя"
+      },
+      "shut": {
+       "en": "learning shut",
+       "ru": "обучение закрыто"
+      }
+     }
+    }
+   },
+   {
+    "id": "p6",
+    "question": "q4",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.hm",
+    "also": [
+     "c.hmold",
+     "c.rare"
+    ],
+    "needs": [
+     "p5"
+    ],
+    "shows": {
+     "plate": "rare",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "rare",
+     "ask": {
+      "what": "amnesic"
+     },
+     "options": [
+      "match",
+      "replace",
+      "shut"
+     ],
+     "choices": [
+      "match",
+      "replace",
+      "shut"
+     ],
+     "values": {
+      "match": "match",
+      "replace": "replace",
+      "shut": "shut"
+     },
+     "labels": {
+      "match": {
+       "en": "matching",
+       "ru": "совпадение"
+      },
+      "replace": {
+       "en": "replace the winner",
+       "ru": "замена победителя"
+      },
+      "shut": {
+       "en": "learning shut",
+       "ru": "обучение закрыто"
+      }
+     }
+    }
+   },
+   {
+    "id": "p7",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.hmold",
+    "also": [
+     "c.stab",
+     "c.rare",
+     "c.hm"
+    ],
+    "needs": [
+     "p6"
+    ],
+    "shows": {
+     "plate": "rare",
+     "step": 1
+    }
    }
   ],
   "edges": []
@@ -552,7 +984,30 @@
    "k2.body": "A trace follows dz/dt = M f (h − z): it moves only while its gate f is open. Compute the trace behind the fully open gate.",
    "k2.ask": "Trace behind the open gate",
    "k3.title": "Stable and plastic",
-   "k3.body": "A brief, unmatched flicker moves its trace only 0.049; a shut gate keeps 0.000. Only resonance learns much, so new learning spares the old."
+   "k3.body": "A brief, unmatched flicker moves its trace only 0.049; a shut gate keeps 0.000. Only resonance learns much, so new learning spares the old.",
+   "m5.title": "Which prototype survives?",
+   "m5.body": "A prototype has four features; the input brings five. Each trial learns the attended pattern. Under which rule does the prototype keep its size?",
+   "m6.title": "Cancellation wears it away",
+   "m6.body": "Explaining away keeps only the residual max(I − w, 0). With r = 0.3, what size is the prototype after one trial?",
+   "m6.ask": "Size after one trial",
+   "q4.label": "One rare letter",
+   "q4.hook": "Can one glimpse teach?",
+   "q4.hookBody": "Seeing works on anything, recognising only on what was learned. A rare event must be stored at once, without wiping out what is known.",
+   "p1.title": "Seen but not named",
+   "p1.body": "Figure saw a strange bird clearly but could not name it. Ground: seeing works on anything; recognising works only on what was learned.",
+   "p2.title": "Three ways to meet H",
+   "p2.body": "Letters A to D arrive three times: matching makes 4 categories, replacing the winner by its input only 1. Then H comes once, then A.",
+   "p3.title": "Which one is recognised?",
+   "p3.body": "Under matching both letters are processed. Which one resonates with a category learned before it, so it is recognised, not only seen?",
+   "p4.title": "Room for the newcomer",
+   "p4.body": "Under matching, H fits no old category at ρ = 0.9. How many categories are there once H and A have come?",
+   "p4.ask": "Categories after H",
+   "p5.title": "Learn it, keep the rest",
+   "p5.body": "Which regime stores H in a category of its own and leaves every old prototype exactly as it was?",
+   "p6.title": "A library without a desk",
+   "p6.body": "After surgery Henry Molaison kept old memories but could form no new ones. Which regime of our toy behaves like that?",
+   "p7.title": "Fast, yet stable",
+   "p7.body": "Matching learns H at once in its own category and keeps all 4 old ones; replacing loses them. Shut learning keeps the old, like Molaison."
   },
   "ru": {
    "title": "Внимание и правило совпадения",
@@ -591,7 +1046,30 @@
    "k2.body": "След следует dz/dt = M f (h − z): он движется, лишь пока ворота f открыты. Посчитайте след за полностью открытыми воротами.",
    "k2.ask": "След за открытыми воротами",
    "k3.title": "Устойчиво и пластично",
-   "k3.body": "Краткая несовпавшая вспышка сдвигает след лишь на 0.049; закрытые ворота держат 0.000. Много учится только резонанс, и новое щадит старое."
+   "k3.body": "Краткая несовпавшая вспышка сдвигает след лишь на 0.049; закрытые ворота держат 0.000. Много учится только резонанс, и новое щадит старое.",
+   "m5.title": "Какой прототип уцелеет?",
+   "m5.body": "У прототипа четыре признака, у входа пять. Каждая проба учит внимаемый узор. При каком правиле прототип сохраняет свой размер?",
+   "m6.title": "Вычитание его стирает",
+   "m6.body": "Вычитание оставляет лишь остаток max(I − w, 0). При r = 0.3 каков размер прототипа после одной пробы?",
+   "m6.ask": "Размер после одной пробы",
+   "q4.label": "Одна редкая буква",
+   "q4.hook": "Научит ли один взгляд?",
+   "q4.hookBody": "Видеть можно что угодно, узнавать — только выученное. Редкое событие надо сохранить сразу, не стирая уже известного.",
+   "p1.title": "Видно, но не названо",
+   "p1.body": "Фигура ясно видела странную птицу, но не смогла назвать её. Фон: видеть можно что угодно, узнавать — только выученное.",
+   "p2.title": "Три способа встретить H",
+   "p2.body": "Буквы от A до D приходят трижды: совпадение даёт 4 категории, замена победителя входом — лишь 1. Затем раз приходит H, потом A.",
+   "p3.title": "Какую из них узнают?",
+   "p3.body": "При совпадении обрабатываются обе буквы. Какая резонирует с категорией, выученной до неё, то есть узнана, а не только увидена?",
+   "p4.title": "Место для новенькой",
+   "p4.body": "При совпадении H не подходит ни к одной старой категории при ρ = 0.9. Сколько категорий станет после H и A?",
+   "p4.ask": "Категорий после H",
+   "p5.title": "Выучить и сохранить прочее",
+   "p5.body": "Какой режим кладёт H в собственную категорию и оставляет каждый старый прототип точно таким, каким он был?",
+   "p6.title": "Библиотека без стойки",
+   "p6.body": "После операции Генри Молисон помнил старое, но не мог запомнить новое. Какой режим нашей модели ведёт себя так же?",
+   "p7.title": "Быстро, но устойчиво",
+   "p7.body": "Совпадение сразу учит H в своей категории и хранит все 4 старые; замена их теряет. Закрытое обучение хранит старое, как у Молисона."
   }
  }
 }

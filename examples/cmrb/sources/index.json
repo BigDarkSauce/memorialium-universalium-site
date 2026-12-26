@@ -2,8 +2,8 @@
  "format": "cmrb-sources/1",
  "note": "Open sources the cmrb lessons may quote, word for word. The book itself is private and never quoted.",
  "total": {
-  "files": 131,
-  "bytes": 2206968
+  "files": 133,
+  "bytes": 2230710
  },
  "sources": [
   {
@@ -727,6 +727,16 @@
    "bytes": 11100
   },
   {
+   "file": "n200-neuroscience.json",
+   "title": "N200 (neuroscience)",
+   "url": "https://en.wikipedia.org/w/index.php?title=N200_(neuroscience)&oldid=1380726412",
+   "revid": 1380726412,
+   "revised": "2026-10-17T13:37:10Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 8735,
+   "bytes": 8736
+  },
+  {
    "file": "neocortex.json",
    "title": "Neocortex",
    "url": "https://en.wikipedia.org/w/index.php?title=Neocortex&oldid=1381668011",
@@ -1225,6 +1235,16 @@
    "licence": "CC BY-SA 4.0",
    "chars": 2316,
    "bytes": 2318
+  },
+  {
+   "file": "visual-agnosia.json",
+   "title": "Visual agnosia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Visual_agnosia&oldid=1376677407",
+   "revid": 1376677407,
+   "revised": "2026-09-25T16:31:33Z",
+   "licence": "CC BY-SA 4.0",
+   "chars": 14997,
+   "bytes": 15006
   },
   {
    "file": "visual-cortex.json",

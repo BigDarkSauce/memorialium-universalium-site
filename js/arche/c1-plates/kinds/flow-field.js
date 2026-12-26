@@ -15,6 +15,11 @@
  * model "steer": { heading, goal, steps, obstacle }   STARS: S(φ) = G(φ; heading, 20) + G(φ; goal, 20) − 0.6 G(φ; obstacle, 10):
  *   step 0 the first peak; 1 the headings when each peak becomes the new heading; 2 with an obstacle: the peak
  *   asks (value): { what: 'seq', i } · { what: 'avoid' }   (pick): { what: 'side' } (values: 'goal' or 'away')
+ * model "mstd": { stim, n, eccs, sigma, target }   added for u13 (2026-12-26), our toys on heading.js: step 0 n MT+ cells (width
+ *   sigma) answer a direction; 1 the top cell against the population vote; 2 the ground-plane toy: spiral pitch (minus the mean cortical direction) per
+ *   heading eccentricity; 3 our pooling √(σ² + s²) and the spread s that reaches the target width (61°: read off the book's
+ *   figure, not computed)   asks (pick): { what: 'reads' } ('top' or 'vote', the closer to stim) · (value): { what: 'ground', i }
+ *   · { what: 'spread' }
  */
 import * as H from '../../../core/cmrb/heading.js';
 import { paramsOf } from './cmrb-params.js';
@@ -101,6 +106,34 @@ const MODELS = {
       return v === (away ? 'goal' : 'away');
     },
     bar: (p, a) => (a?.what === 'avoid' ? 'av' : a?.what === 'seq' && idx(a, p.steps) !== null ? `q${a.i - 1}` : null),
+  },
+  // ---- added for lesson u13 (2026-12-26): MSTd heading, so every planned act of c13 is practised ----
+  mstd: {
+    check: (p) => (isNum(p.stim, 0, 359) && Number.isInteger(p.n) && p.n >= 4 && p.n <= 12 && isNums(p.eccs, 0, 1, 2, 4) && isNum(p.sigma, 5, 90) && isNum(p.target, p.sigma, 120) ? [] : ['an mstd plate has a stimulus direction, 4 to 12 cells, 2 to 4 eccentricities (0 to 1), an MT width sigma and a wider target width']),
+    steps: () => 3,
+    calc(p) {
+      const pop = H.populationReadout(p.stim, { n: p.n, sigma: p.sigma }); const spread = H.spreadFor(p.sigma, p.target);
+      return { pop, ground: p.eccs.map((e) => -H.groundPlaneDirection(e)), spread, pooled: H.pooledWidth(p.sigma, spread) };
+    },
+    view(p, step) {
+      const c = this.calc(p); let bars; const lines = [`R(φ) = e^(−(φ − pref)²/(2σ²)),  σ = ${p.sigma}°`];
+      if (step === 0) bars = c.pop.rates.map((r, i) => ({ id: `r${i}`, label: `${c.pop.prefs[i]}°`, value: r, shown: num(r, 2), tone: 'gold' }));
+      else if (step === 1) { lines.push('top cell against the vote Σ R·(cos, sin) pref'); bars = [{ id: 'top', label: L('top cell', 'лучшая клетка'), value: c.pop.top, shown: num(c.pop.top, 1), tone: 'iron' }, { id: 'vote', label: L('the vote', 'голосование'), value: c.pop.vectorDeg, shown: num(c.pop.vectorDeg, 1), tone: 'gold' }]; }
+      else if (step === 2) { lines.push('ground plane, heading at e: spiral pitch = −(mean cortical direction of arg(1 − e/z))'); bars = c.ground.map((g, i) => ({ id: `g${i}`, label: `e = ${p.eccs[i]}`, value: g, shown: num(g, 1), tone: 'sand' })); }
+      else { lines.push('our pooling: width √(σ² + s²)'); bars = [{ id: 'sig', label: L('MT width', 'ширина МТ'), value: p.sigma, shown: num(p.sigma, 0), tone: 'water' }, { id: 'spr', label: L('spread s', 'разброс s'), value: c.spread, shown: num(c.spread, 1), tone: 'sand' }, { id: 'pool', label: L('pooled', 'сумма'), value: c.pooled, shown: num(c.pooled, 0), tone: 'gold', sep: true }]; }
+      const min = 0;
+      const max = step === 0 ? 1 : step === 1 ? Math.max(c.pop.top, c.pop.vectorDeg) : step === 2 ? Math.max(...c.ground) : c.pooled;
+      return { lines, bars, min, max, caption: L(`Our toy: ${p.n} cells, stimulus ${p.stim}°; ${p.target}° is read off the book’s figure.`, `Наша игрушка: ${p.n} клеток, стимул ${p.stim}°; ${p.target}° снято с рисунка книги.`), cue: ['the population answers', 'two read-outs', 'heading turns flow into spirals', 'pooling widens tuning'][step] };
+    },
+    answer(p, a) {
+      const c = this.calc(p); if (a?.what === 'spread') return c.spread;
+      const i = idx(a, p.eccs.length); return a?.what === 'ground' && i !== null ? c.ground[i] : null;
+    },
+    test(p, a, v) {
+      const { pop } = this.calc(p); const err = { top: Math.abs(pop.top - p.stim), vote: Math.abs(pop.vectorDeg - p.stim) };
+      return a?.what === 'reads' && Object.hasOwn(err, v) && err[v] < err[v === 'top' ? 'vote' : 'top'];
+    },
+    bar: (p, a) => (a?.what === 'spread' ? 'spr' : a?.what === 'ground' && idx(a, p.eccs.length) !== null ? `g${a.i - 1}` : null),
   },
 };
 const model = (p) => MODELS[p?.model] ?? null;

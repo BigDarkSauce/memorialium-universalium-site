@@ -333,6 +333,36 @@
     "type": "claim",
     "name": "our toy Inverted U: a threshold inside each channel, before its gate; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.reliefpain",
+    "type": "claim",
+    "name": "relief from pain can induce pleasant feelings",
+    "provenance": "SOURCE",
+    "quote": "Self-report measures and subjective ratings show that relief from physical pain can induce pleasant feelings, and a reduction of negative affect.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.withdrawal",
+    "type": "claim",
+    "name": "withdrawal: the opposite effect remains after the first process dies out",
+    "provenance": "SOURCE",
+    "quote": "This also explains withdrawal syndrome, which occurs by the negative, drug-opposite effects remaining after the initial, pleasurable process dies out.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.downward",
+    "type": "claim",
+    "name": "the downward part of the inverted U: negative effects of arousal",
+    "provenance": "SOURCE",
+    "quote": "The downward part is caused by negative effects of arousal (or stress) on cognitive processes like attention (e.g., \"tunnel vision\"), memory, and problem-solving.",
+    "anchor": {
+     "page": 5
+    }
    }
   ],
   "relations": []
@@ -346,11 +376,11 @@
    },
    {
     "id": "q2",
-    "answerNode": "m5"
+    "answerNode": "m6"
    },
    {
     "id": "q3",
-    "answerNode": "k5"
+    "answerNode": "k7"
    }
   ],
   "nodes": [
@@ -603,8 +633,8 @@
    {
     "id": "m5",
     "question": "q2",
-    "kind": "reveal",
-    "type": "principle",
+    "kind": "derive",
+    "type": "outcome",
     "claim": "c.adapt",
     "also": [
      "c.dipole"
@@ -615,6 +645,16 @@
     "shows": {
      "plate": "twin",
      "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "twin",
+     "ask": {
+      "what": "later",
+      "t": 1
+     },
+     "digits": 3
     }
    },
    {
@@ -762,7 +802,7 @@
     "id": "k5",
     "question": "q3",
     "kind": "derive",
-    "type": "principle",
+    "type": "evidence",
     "claim": "c.toohigh",
     "also": [
      "c.yd",
@@ -784,6 +824,70 @@
       "i": 1
      },
      "digits": 3
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.reliefpain",
+    "also": [
+     "c.withdrawal",
+     "c.dipole"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "twin",
+     "step": 4
+    }
+   },
+   {
+    "id": "k6",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.toohigh",
+    "also": [
+     "c.downward",
+     "c.iu"
+    ],
+    "needs": [
+     "k5"
+    ],
+    "shows": {
+     "plate": "arousal",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "arousal",
+     "ask": {
+      "what": "on",
+      "i": 3
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k7",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.yd",
+    "also": [
+     "c.toohigh",
+     "c.iu"
+    ],
+    "needs": [
+     "k6"
+    ],
+    "shows": {
+     "plate": "arousal",
+     "step": 1
     }
    }
   ],
@@ -827,7 +931,7 @@
    "m4.body": "J stops. Both channels now get I, but the OFF store is fuller, so OFF briefly wins: I times the difference of the stores.",
    "m4.ask": "The OFF rebound",
    "m5.title": "A transient rebound",
-   "m5.body": "The rebound is half the ON response here and fades as the stores even out: 0.030 one time unit later. Relief is a rebound.",
+   "m5.body": "The rebound is half the ON response here, and fades as the stores even out, by e^−(A + I)t. How large is it one time unit later?",
    "k1.title": "Drives inside, cues outside",
    "k1.body": "Hunger is a drive of 0.4 with food in sight, cue 0.5; the mating drive is 0.7 with no partner, cue 0.",
    "k2.title": "What is released?",
@@ -837,8 +941,16 @@
    "k4.title": "Which arousal answers best?",
    "k4.body": "Each channel has a threshold before its gate. The same input J arrives at three arousal levels. Where is the response largest?",
    "k5.title": "Too little arousal",
-   "k5.body": "At the threshold the response is 0.333 and at high arousal 0.167. Compute it at low arousal: a raised threshold, a weaker reply.",
-   "k5.ask": "Response at low arousal"
+   "k5.body": "At the threshold the response is 0.333. Compute it at low arousal: a raised threshold, a weaker reply.",
+   "k5.ask": "Response at low arousal",
+   "m5.ask": "The rebound one time unit after offset",
+   "m6.title": "Relief, frustration, exploring",
+   "m6.body": "From 0.133 to 0.030 in one unit: relief is brief. A withdrawn reward rebounds the other way as frustration; repeated relief extinguishes fear and frees exploring.",
+   "k6.title": "Too much arousal",
+   "k6.body": "Now arousal sits far above the threshold. Every input gets through, but the tired transmitters fill the denominator. Compute the response.",
+   "k6.ask": "Response at high arousal",
+   "k7.title": "Two kinds of depression",
+   "k7.body": "Underaroused: 0.200, a raised threshold, then an overreaction. Overaroused: 0.167, any input passes but faintly. The golden mean, 0.333, lies between."
   },
   "ru": {
    "title": "Первые контуры чувства",
@@ -877,7 +989,7 @@
    "m4.body": "J прекращается. Оба канала получают I, но запас ВЫКЛ полнее, и ВЫКЛ ненадолго побеждает: I, умноженное на разность запасов.",
    "m4.ask": "Отдача ВЫКЛ",
    "m5.title": "Кратковременная отдача",
-   "m5.body": "Здесь отдача равна половине отклика ВКЛ и гаснет, пока запасы выравниваются: 0.030 через единицу времени. Облегчение — это отдача.",
+   "m5.body": "Отдача здесь вдвое меньше отклика ВКЛ и гаснет, пока запасы выравниваются, как e^−(A + I)t. Какова она через одну единицу времени?",
    "k1.title": "Влечения внутри, знаки снаружи",
    "k1.body": "Голод — влечение 0.4, еда видна, знак 0.5; влечение к паре 0.7, партнёра нет, знак 0.",
    "k2.title": "Что будет разрешено?",
@@ -887,8 +999,16 @@
    "k4.title": "При каком возбуждении лучше?",
    "k4.body": "У каждого канала порог перед воротами. Тот же вход J приходит при трёх уровнях возбуждения. Где отклик наибольший?",
    "k5.title": "Слишком мало возбуждения",
-   "k5.body": "На пороге отклик 0.333, при высоком возбуждении 0.167. Посчитайте его при низком: порог выше, ответ слабее.",
-   "k5.ask": "Отклик при низком возбуждении"
+   "k5.body": "На пороге отклик 0.333. Посчитайте его при низком возбуждении: порог выше, ответ слабее.",
+   "k5.ask": "Отклик при низком возбуждении",
+   "m5.ask": "Отдача через единицу времени после выключения",
+   "m6.title": "Облегчение, досада, поиск",
+   "m6.body": "С 0.133 до 0.030 за единицу: облегчение кратко. Отнятая награда отскакивает в другую сторону досадой; повторное облегчение гасит страх и освобождает поиск.",
+   "k6.title": "Слишком сильное возбуждение",
+   "k6.body": "Теперь возбуждение далеко выше порога. Любой вход проходит, но уставшие медиаторы заполняют знаменатель. Посчитайте отклик.",
+   "k6.ask": "Отклик при высоком возбуждении",
+   "k7.title": "Два вида подавленности",
+   "k7.body": "Недовозбуждение: 0.200, порог выше, а затем бурный ответ. Перевозбуждение: 0.167, всё проходит, но слабо. Золотая середина, 0.333, между ними."
   }
  }
 }

@@ -1,0 +1,1128 @@
+{
+ "format": "mu-lesson/2",
+ "id": "cmrb-u1",
+ "authored": "hand",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "source": {
+  "name": "Wikipedia: Stephen Grossberg; Wikipedia: Lateral inhibition; Wikipedia: Illusory contour; Wikipedia: Amodal perception; Wikipedia: Catastrophic interference; Wikipedia: Adaptive resonance theory; Wikipedia: Complex cell; Wikipedia: Two-streams hypothesis; Wikipedia: Hard problem of consciousness",
+  "hash": "f5ddd0c69d40c669",
+  "unit": "Conscious Mind, Resonant Brain lessons, u1: Why a mind is hard to see. Film: c01. Pages: 1 Stephen Grossberg (revision 1392249035), 2 Lateral inhibition (revision 1383342128), 3 Illusory contour (revision 1374718702), 4 Amodal perception (revision 1384356350), 5 Catastrophic interference (revision 1388210478), 6 Adaptive resonance theory (revision 1359592477), 7 Complex cell (revision 1326182261), 8 Two-streams hypothesis (revision 1386974771), 9 Hard problem of consciousness (revision 1392525726)",
+  "url": "https://en.wikipedia.org/w/index.php?title=Stephen_Grossberg&oldid=1392249035",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+  "path": "examples/cmrb/units/u1.source.json"
+ },
+ "attribution": {
+  "en": "Quotes from the English Wikipedia articles \"Stephen Grossberg\" (revision 1392249035), \"Lateral inhibition\" (revision 1383342128), \"Illusory contour\" (revision 1374718702), \"Amodal perception\" (revision 1384356350), \"Catastrophic interference\" (revision 1388210478), \"Adaptive resonance theory\" (revision 1359592477), \"Complex cell\" (revision 1326182261), \"Two-streams hypothesis\" (revision 1386974771), \"Hard problem of consciousness\" (revision 1392525726), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Stephen Grossberg» (правка 1392249035), «Lateral inhibition» (правка 1383342128), «Illusory contour» (правка 1374718702), «Amodal perception» (правка 1384356350), «Catastrophic interference» (правка 1388210478), «Adaptive resonance theory» (правка 1359592477), «Complex cell» (правка 1326182261), «Two-streams hypothesis» (правка 1386974771), «Hard problem of consciousness» (правка 1392525726), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+ },
+ "pattern": {
+  "id": "C1"
+ },
+ "latinNames": [],
+ "model": {
+  "format": "mu-plate/1",
+  "plates": [
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "People keep telling me the brain is a computer. Is it a board of switches that are on or off?",
+       "ru": "Мне всё говорят, что мозг — компьютер. Это щит выключателей, каждый включён или выключен?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Switches would lose the pattern the moment the light grew. The brain keeps the pattern by sharing.",
+       "ru": "Выключатели потеряли бы узор, едва свет станет ярче. Мозг сохраняет узор, деля его между клетками."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And where is the mind in all that?",
+       "ru": "А где же во всём этом ум?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "In the same equations, read a second time: once as cells, once as what you see.",
+       "ru": "В тех же уравнениях, прочитанных второй раз: один раз как клетки, другой — как то, что ты видишь."
+      }
+     }
+    ]
+   },
+   {
+    "id": "net",
+    "kind": "shunting",
+    "label": {
+     "en": "One valley in two inks",
+     "ru": "Одна долина в двух чернилах"
+    },
+    "model": "network",
+    "I": [
+     0.2,
+     0.4,
+     0.8
+    ],
+    "A": 1,
+    "B": 1,
+    "k": 100
+   },
+   {
+    "id": "thread",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Beads threaded in the dark",
+     "ru": "Бусы на нитке в темноте"
+    },
+    "model": "thread",
+    "ends": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "range": 1
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "I learn a new face every day. Why don’t the old faces wash away?",
+       "ru": "Я каждый день узнаю новое лицо. Почему старые не стираются?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Because you press the clay only where it already fits. A network that presses it flat each time forgets.",
+       "ru": "Потому что ты давишь глину только там, где она уже подходит. Сеть, которая каждый раз раскатывает её заново, забывает."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And when nothing fits?",
+       "ru": "А если ничего не подходит?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Then you take a fresh lump, and the old shapes stay as they were.",
+       "ru": "Тогда берёшь свежий ком, а старые формы остаются как были."
+      }
+     }
+    ]
+   },
+   {
+    "id": "clay",
+    "kind": "art-search",
+    "label": {
+     "en": "Clay pressed where it fits",
+     "ru": "Глина, прижатая по месту"
+    },
+    "model": "clay",
+    "order": "ABCDEFGH",
+    "rho": 0.8
+   },
+   {
+    "id": "lamps",
+    "kind": "art-search",
+    "label": {
+     "en": "Two flames, one lantern",
+     "ru": "Два пламени, один фонарь"
+    },
+    "model": "match",
+    "A": 0.5,
+    "B": 1,
+    "C": 1
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Surely each part of the brain does its own job, like the modules of a machine?",
+       "ru": "Наверное, каждая часть мозга делает свою работу, как блоки машины?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Send two surveyors over one edge. Neither can draw it alone; each lacks what the other has.",
+       "ru": "Пошли двух землемеров к одному краю. Ни один не нарисует его сам: каждому недостаёт того, что есть у другого."
+      }
+     }
+    ]
+   },
+   {
+    "id": "edges",
+    "kind": "boundary-surface",
+    "label": {
+     "en": "Two surveyors, one edge",
+     "ru": "Два землемера, один край"
+    },
+    "model": "surveyors",
+    "s": [
+     0.6,
+     -0.6
+    ],
+    "Gamma": 0.1
+   },
+   {
+    "id": "bells",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "So every resonance is a conscious moment?",
+       "ru": "Значит, каждый резонанс — миг сознания?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "No. A tower has named bells, and bells in the cellar that ring unheard. Some sounds never ring at all.",
+       "ru": "Нет. В башне есть колокола с именами и колокола в подвале, что звенят неслышно. А иные звуки не звенят вовсе."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then what makes a bell heard?",
+       "ru": "Тогда что делает колокол слышным?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Cells that carry the feeling itself, the quality of a colour or a sound, inside the ringing.",
+       "ru": "Клетки, несущие само ощущение, качество цвета или звука, внутри звона."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And the rest of the book?",
+       "ru": "А остальная книга?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "A staircase: seeing, hearing, feeling, acting, planning, with the same few laws on every landing.",
+       "ru": "Лестница: видеть, слышать, чувствовать, действовать, планировать — с одними и теми же законами на каждой площадке."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "know": {
+  "format": "mu-know/1",
+  "relations": [],
+  "nodes": [
+   {
+    "id": "c.mindbody",
+    "type": "claim",
+    "name": "nonlinear differential equations show how brain mechanisms give rise to behaviour",
+    "provenance": "SOURCE",
+    "quote": "At that time, Grossberg introduced the paradigm of using nonlinear systems of differential equations to show how brain mechanisms can give rise to behavioral functions.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.classical",
+    "type": "claim",
+    "name": "the paradigm helps to solve the mind/body problem",
+    "provenance": "SOURCE",
+    "quote": "This paradigm is helping to solve the classical mind/body problem, and is the basic mathematical formalism that is used in biological neural network research today.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.lateral",
+    "type": "claim",
+    "name": "lateral inhibition: an excited neuron reduces the activity of its neighbours",
+    "provenance": "SOURCE",
+    "quote": "In neurobiology, lateral inhibition is the capacity of an excited neuron to reduce the activity of its neighbors.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.contrast",
+    "type": "claim",
+    "name": "lateral inhibition creates contrast",
+    "provenance": "SOURCE",
+    "quote": "This creates a contrast in stimulation that allows increased sensory perception.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.ratios",
+    "type": "claim",
+    "name": "our toy reading: reflectances 0.2, 0.4, 0.8 under light 1 and 100, A = B = 1; every activity computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.illusory",
+    "type": "claim",
+    "name": "an illusory contour is an edge seen without a luminance change",
+    "provenance": "SOURCE",
+    "quote": "An illusory contour or subjective contour is a visual illusion that evokes the perception of an edge without a luminance or color change across that edge.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.abutting",
+    "type": "claim",
+    "name": "abutting line gratings create an illusory contour at their boundary",
+    "provenance": "SOURCE",
+    "quote": "In abutting line gratings, illusory contours are created at the boundary between two misaligned gratings.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.thread",
+    "type": "claim",
+    "name": "our toy grating: bipole cells with one-row flanks under the AND rule; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.amodal",
+    "type": "claim",
+    "name": "amodal perception: the whole perceived from parts",
+    "provenance": "SOURCE",
+    "quote": "Amodal perception is the perception of the whole of a physical structure when only parts of it affect the sensory receptors.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.kanizsa",
+    "type": "claim",
+    "name": "Kanizsa figures: modal completion of the shape, amodal of the inducers",
+    "provenance": "SOURCE",
+    "quote": "Kanizsa figures involve modal completion of the illusory shape and amodal completion of the inducers.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.catastrophic",
+    "type": "claim",
+    "name": "catastrophic forgetting: new learning erases old",
+    "provenance": "SOURCE",
+    "quote": "Catastrophic interference, also known as catastrophic forgetting, is the tendency of an artificial neural network to abruptly and drastically forget previously learned information upon learning new information.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.humans",
+    "type": "claim",
+    "name": "humans typically do not forget catastrophically",
+    "provenance": "SOURCE",
+    "quote": "This is an issue when modelling human memory, because unlike these networks, humans typically do not show catastrophic forgetting.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.dilemma",
+    "type": "claim",
+    "name": "ART proposed a solution of the stability-plasticity dilemma",
+    "provenance": "SOURCE",
+    "quote": "ART proposed a solution of the stability-plasticity dilemma; namely, how a brain or machine can learn quickly about new objects and events without just as quickly being forced to forget previously learned, but still useful, memories.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.clay",
+    "type": "claim",
+    "name": "our toy learner: ART 1 on our letters, vigilance 0.8, three passes, with and without matching; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.intuition",
+    "type": "claim",
+    "name": "recognition comes from top-down expectations meeting bottom-up information",
+    "provenance": "SOURCE",
+    "quote": "The primary intuition behind the ART model is that object identification and recognition generally occur as a result of the interaction of 'top-down' observer expectations with 'bottom-up' sensory information.",
+    "anchor": {
+     "page": 6
+    }
+   },
+   {
+    "id": "c.focus",
+    "type": "claim",
+    "name": "top-down expectations focus attention and lead to a synchronous resonance",
+    "provenance": "SOURCE",
+    "quote": "ART predicts how learned top-down expectations focus attention on expected combinations of features, leading to a synchronous resonance that can drive fast learning.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.count",
+    "type": "claim",
+    "name": "our toy counting rule: x = (BE − CN)/(A + E + N), A = 0.5, B = C = 1; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.resonant",
+    "type": "claim",
+    "name": "all conscious states are resonant states",
+    "provenance": "SOURCE",
+    "quote": "Grossberg has predicted that \"all conscious states are resonant states\".",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.qualia",
+    "type": "claim",
+    "name": "a resonance is conscious when it includes cells that represent qualia",
+    "provenance": "SOURCE",
+    "quote": "Such a resonant state can also lead to conscious awareness when it includes feature-selective cells that represent qualia.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.modules",
+    "type": "claim",
+    "name": "many proposed independent modules, as in a digital computer",
+    "provenance": "SOURCE",
+    "quote": "Many scientists have proposed that our brains possess independent modules, as in a digital computer.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.complex",
+    "type": "claim",
+    "name": "complex cells pool simple cells",
+    "provenance": "SOURCE",
+    "quote": "Complex cells receive inputs from a number of simple cells.",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.survey",
+    "type": "claim",
+    "name": "our toy surveyors: one edge of contrast 0.6, both polarities, threshold 0.1; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.complementary",
+    "type": "claim",
+    "name": "parallel streams compute complementary properties",
+    "provenance": "SOURCE",
+    "quote": "Complementary Computing (Grossberg, 2000, 2012) concerns the discovery that pairs of parallel cortical processing streams compute complementary properties in the brain.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.strengths",
+    "type": "claim",
+    "name": "each stream has complementary strengths and weaknesses",
+    "provenance": "SOURCE",
+    "quote": "Each stream has complementary computational strengths and weaknesses, much as in physical principles like the Heisenberg Uncertainty Principle.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.whatwhere",
+    "type": "claim",
+    "name": "the ventral what stream serves recognition",
+    "provenance": "SOURCE",
+    "quote": "The ventral stream (also known as the \"what pathway\") leads to the temporal lobe, which is involved with object and visual identification and recognition.",
+    "anchor": {
+     "page": 8
+    }
+   },
+   {
+    "id": "c.laminar",
+    "type": "claim",
+    "name": "the cortex is organised into layered circuits",
+    "provenance": "SOURCE",
+    "quote": "The cerebral cortex, the seat of higher intelligence in all modalities, is organized into layered circuits (often six main layers) that undergo characteristic bottom-up, top-down, and horizontal interactions.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.hard",
+    "type": "claim",
+    "name": "the hard problem: why organisms have qualia",
+    "provenance": "SOURCE",
+    "quote": "In philosophy of mind, the hard problem of consciousness (or simply the hard problem) is to explain how and why organisms have qualia, phenomenal consciousness, or subjective experience.",
+    "anchor": {
+     "page": 9
+    }
+   },
+   {
+    "id": "c.unified",
+    "type": "claim",
+    "name": "the models explain perception, cognition, emotion and action",
+    "provenance": "SOURCE",
+    "quote": "These models have provided unified and principled explanations of psychological and neurobiological data about processes including auditory and visual perception, attention, consciousness, cognition, cognitive-emotional interactions, and action in both typical, or normal, individuals and clinical patients.",
+    "anchor": {
+     "page": 1
+    }
+   },
+   {
+    "id": "c.blueprint",
+    "type": "claim",
+    "name": "a blueprint for autonomous adaptive machines",
+    "provenance": "SOURCE",
+    "quote": "Taken together, they provide a blueprint for designing autonomous adaptive intelligent algorithms, agents, and mobile robots.",
+    "anchor": {
+     "page": 1
+    }
+   }
+  ]
+ },
+ "reason": {
+  "format": "mu-reason/1",
+  "questions": [
+   {
+    "id": "q1",
+    "answerNode": "n7"
+   },
+   {
+    "id": "q2",
+    "answerNode": "m7"
+   },
+   {
+    "id": "q3",
+    "answerNode": "k7"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "n1",
+    "question": "q1",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.mindbody",
+    "also": [
+     "c.classical"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk"
+    }
+   },
+   {
+    "id": "n2",
+    "question": "q1",
+    "kind": "whole",
+    "type": "condition",
+    "claim": "c.lateral",
+    "also": [
+     "c.ratios"
+    ],
+    "needs": [
+     "n1"
+    ],
+    "shows": {
+     "plate": "net",
+     "step": 1
+    }
+   },
+   {
+    "id": "n3",
+    "question": "q1",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.lateral",
+    "also": [
+     "c.contrast",
+     "c.ratios"
+    ],
+    "needs": [
+     "n2"
+    ],
+    "shows": {
+     "plate": "net",
+     "step": 3
+    }
+   },
+   {
+    "id": "n4",
+    "question": "q1",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.contrast",
+    "also": [
+     "c.ratios"
+    ],
+    "needs": [
+     "n3"
+    ],
+    "shows": {
+     "plate": "net",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "net",
+     "ask": {
+      "what": "x",
+      "i": 3,
+      "scaled": true
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "n5",
+    "question": "q1",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.illusory",
+    "also": [
+     "c.abutting"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "thread",
+     "step": 0
+    }
+   },
+   {
+    "id": "n6",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.abutting",
+    "also": [
+     "c.thread"
+    ],
+    "needs": [
+     "n5"
+    ],
+    "shows": {
+     "plate": "thread",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "thread",
+     "ask": {
+      "what": "fires"
+     }
+    }
+   },
+   {
+    "id": "n7",
+    "question": "q1",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.amodal",
+    "also": [
+     "c.kanizsa",
+     "c.thread"
+    ],
+    "needs": [
+     "n6"
+    ],
+    "shows": {
+     "plate": "thread",
+     "step": 2
+    }
+   },
+   {
+    "id": "m1",
+    "question": "q2",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.catastrophic",
+    "also": [
+     "c.humans"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "m2",
+    "question": "q2",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.dilemma",
+    "also": [
+     "c.clay"
+    ],
+    "needs": [
+     "m1"
+    ],
+    "shows": {
+     "plate": "clay",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "clay",
+     "ask": {
+      "what": "keeps"
+     },
+     "options": [
+      "match",
+      "replace"
+     ],
+     "choices": [
+      "match",
+      "replace"
+     ],
+     "values": {
+      "match": "match",
+      "replace": "replace"
+     },
+     "labels": {
+      "match": {
+       "en": "match before learning",
+       "ru": "сначала совпадение"
+      },
+      "replace": {
+       "en": "replace by the input",
+       "ru": "замена входом"
+      }
+     }
+    }
+   },
+   {
+    "id": "m3",
+    "question": "q2",
+    "kind": "run",
+    "type": "outcome",
+    "claim": "c.dilemma",
+    "also": [
+     "c.clay"
+    ],
+    "needs": [
+     "m2"
+    ],
+    "shows": {
+     "plate": "clay",
+     "step": 1
+    }
+   },
+   {
+    "id": "m4",
+    "question": "q2",
+    "kind": "derive",
+    "type": "evidence",
+    "claim": "c.catastrophic",
+    "also": [
+     "c.clay"
+    ],
+    "needs": [
+     "m3"
+    ],
+    "shows": {
+     "plate": "clay",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "clay",
+     "ask": {
+      "what": "overwrites",
+      "rule": "replace"
+     }
+    }
+   },
+   {
+    "id": "m5",
+    "question": "q2",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.intuition",
+    "also": [
+     "c.count"
+    ],
+    "needs": [
+     "m4"
+    ],
+    "shows": {
+     "plate": "lamps",
+     "step": 0
+    }
+   },
+   {
+    "id": "m6",
+    "question": "q2",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.focus",
+    "also": [
+     "c.count"
+    ],
+    "needs": [
+     "m5"
+    ],
+    "shows": {
+     "plate": "lamps",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "lamps",
+     "ask": {
+      "what": "x",
+      "case": "match"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "m7",
+    "question": "q2",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.resonant",
+    "also": [
+     "c.focus",
+     "c.count"
+    ],
+    "needs": [
+     "m6"
+    ],
+    "shows": {
+     "plate": "lamps",
+     "step": 1
+    }
+   },
+   {
+    "id": "k1",
+    "question": "q3",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.modules",
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "k2",
+    "question": "q3",
+    "kind": "part",
+    "type": "mechanism",
+    "claim": "c.complex",
+    "also": [
+     "c.survey"
+    ],
+    "needs": [
+     "k1"
+    ],
+    "shows": {
+     "plate": "edges",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "edges",
+     "ask": {
+      "what": "boundary",
+      "i": 2
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "k3",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.strengths",
+    "also": [
+     "c.survey"
+    ],
+    "needs": [
+     "k2"
+    ],
+    "shows": {
+     "plate": "edges",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "edges",
+     "ask": {
+      "what": "tells"
+     },
+     "options": [
+      "boundary",
+      "surface"
+     ],
+     "choices": [
+      "boundary",
+      "surface"
+     ],
+     "values": {
+      "boundary": "boundary",
+      "surface": "surface"
+     },
+     "labels": {
+      "boundary": {
+       "en": "the boundary surveyor",
+       "ru": "землемер границ"
+      },
+      "surface": {
+       "en": "the surface surveyor",
+       "ru": "землемер поверхностей"
+      }
+     }
+    }
+   },
+   {
+    "id": "k4",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.complementary",
+    "also": [
+     "c.strengths",
+     "c.survey"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "edges",
+     "step": 3
+    }
+   },
+   {
+    "id": "k5",
+    "question": "q3",
+    "kind": "name",
+    "type": "concept",
+    "claim": "c.laminar",
+    "also": [
+     "c.whatwhere"
+    ],
+    "needs": [
+     "k4"
+    ],
+    "shows": {
+     "plate": "edges",
+     "step": 3
+    }
+   },
+   {
+    "id": "k6",
+    "question": "q3",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.qualia",
+    "also": [
+     "c.hard",
+     "c.resonant"
+    ],
+    "needs": [
+     "k5"
+    ],
+    "shows": {
+     "plate": "bells"
+    }
+   },
+   {
+    "id": "k7",
+    "question": "q3",
+    "kind": "whole",
+    "type": "outcome",
+    "claim": "c.unified",
+    "also": [
+     "c.blueprint"
+    ],
+    "needs": [
+     "k6"
+    ],
+    "shows": {
+     "plate": "bells"
+    }
+   }
+  ],
+  "edges": []
+ },
+ "strings": {
+  "en": {
+   "title": "Why a mind is hard to see",
+   "q1.label": "One equation, two readings",
+   "q1.hook": "Brain or mind?",
+   "q1.hookBody": "A brain is not a board of switches. One network keeps a pattern under any light, and threads edges that are recognised but never seen.",
+   "q2.label": "Learning without forgetting",
+   "q2.hook": "Why do old memories survive?",
+   "q2.hookBody": "Learning fast without erasing the past needs expectations that must match first. A lantern lights only where expectation and input meet.",
+   "q3.label": "Surveyors and bells",
+   "q3.hook": "Modules or partners?",
+   "q3.hookBody": "Parallel streams are complementary: each lacks what the other knows. And not every resonance is conscious.",
+   "n1.title": "A board of switches?",
+   "n1.body": "Figure asks whether the brain is a computer of on and off switches. Ground: one set of equations, read once as cells and once as seeing.",
+   "n2.title": "Cells alone saturate",
+   "n2.body": "Three patches reflect 0.2, 0.4 and 0.8. Under light 100, cells working alone reach 0.952, 0.976 and 0.988: the pattern is lost.",
+   "n3.title": "Neighbours share the sites",
+   "n3.body": "In the shunting network each cell is inhibited by its neighbours. Under light 1 the cells hold 0.083, 0.167 and 0.333.",
+   "n4.title": "Now raise the light",
+   "n4.body": "Light 100 multiplies every input, but the shares stay 0.143, 0.286 and 0.571 of the whole. What does the brightest patch’s cell hold now?",
+   "n4.ask": "Activity of the brightest cell under light 100",
+   "n5.title": "Line ends in a column",
+   "n5.body": "Two offset gratings meet. Their line ends stand in a column, row under row, the last row empty. No line joins them, yet an edge appears.",
+   "n6.title": "Thread the beads",
+   "n6.body": "A bipole cell between two rows fires only if both its flanks see a line end. How many cells fire along our column?",
+   "n6.ask": "Firing bipole cells",
+   "n7.title": "Recognised, not seen",
+   "n7.body": "The threaded boundary is real to the brain but carries no brightness of its own: amodal, recognised without being seen. A modal shape is also seen.",
+   "m1.title": "Clay that keeps its shape",
+   "m1.body": "Figure learns new faces daily without losing the old. Ground: clay pressed only where it fits keeps its shapes; clay pressed flat forgets.",
+   "m2.title": "Which rule keeps old shapes?",
+   "m2.body": "Our learner sees the letters A to H, three passes. Either the prototype must match before it learns, or each winner is replaced by the input.",
+   "m3.title": "Matching: learning settles",
+   "m3.body": "With matching: 5 then 2 new categories, 3 then 1 changes, nothing in the last pass. 7 categories, and no prototype ever gains a feature.",
+   "m4.title": "Replacing: shapes erased",
+   "m4.body": "Without matching, one category is pressed flat by every letter. How many times does a prototype gain features it did not have?",
+   "m4.ask": "Overwrites without matching",
+   "m5.title": "Two flames, one lantern",
+   "m5.body": "A feature cell gets excitation E and inhibition N. Input alone: E 1, N 0. A prime alone: 1 and 1. A match: 2 and 1.",
+   "m6.title": "The counting rule",
+   "m6.body": "Count x = (BE − CN)/(A + E + N), A 0.5, B = C = 1. A prime alone gives 0, a warm glass. And a match?",
+   "m6.ask": "Activity at a match",
+   "m7.title": "Lit states are conscious",
+   "m7.body": "A match stays above zero while expectation and input agree; held by feedback, that is a resonance. The book’s promise: every conscious state is resonant.",
+   "k1.title": "Independent modules?",
+   "k1.body": "Figure expects each part of the brain to do its own job, like a machine. Ground sends two surveyors to one edge instead.",
+   "k2.title": "The boundary surveyor",
+   "k2.body": "Two edges of contrast 0.6, lighter on the left and on the right. A complex cell pools both polarities past threshold 0.1. Its reading for the second?",
+   "k2.ask": "Boundary reading of the second edge",
+   "k3.title": "Who tells them apart?",
+   "k3.body": "The boundary surveyor reads the same for both edges. Which surveyor can tell which side of each edge is lighter?",
+   "k4.title": "Complementary, not independent",
+   "k4.body": "The boundary knows the strength, the surface the side: sign times (0.5 + 0.1) gives back 0.6 and −0.6. Each stream lacks what the other has.",
+   "k5.title": "Many pairs, one cortex",
+   "k5.body": "What and Where, boundary and surface, form and motion come in such pairs, all built on one layered cortex with bottom-up, top-down and horizontal links.",
+   "k6.title": "Bells heard and unheard",
+   "k6.body": "Not every resonance is conscious, and not every dynamics resonates. The heard ones include cells for qualia: the book’s answer to the hard problem.",
+   "k7.title": "A staircase of chapters",
+   "k7.body": "The book climbs from seeing and hearing to feeling, acting and planning: a few laws reused everywhere, and a blueprint for autonomous machines."
+  },
+  "ru": {
+   "title": "Почему ум трудно увидеть",
+   "q1.label": "Одно уравнение, два прочтения",
+   "q1.hook": "Мозг или ум?",
+   "q1.hookBody": "Мозг — не щит выключателей. Одна сеть хранит узор при любом свете и протягивает края, которые узнаются, но не видны.",
+   "q2.label": "Учиться, не забывая",
+   "q2.hook": "Почему старое не стирается?",
+   "q2.hookBody": "Быстро учиться, не стирая прошлого, можно, если ожидание сначала должно совпасть. Фонарь горит только там, где встречаются ожидание и вход.",
+   "q3.label": "Землемеры и колокола",
+   "q3.hook": "Блоки или партнёры?",
+   "q3.hookBody": "Параллельные потоки дополняют друг друга: каждому недостаёт того, что знает другой. И не всякий резонанс сознателен.",
+   "n1.title": "Щит выключателей?",
+   "n1.body": "Фигура спрашивает, не компьютер ли мозг из выключателей. Фон: одни уравнения, прочитанные раз как клетки и раз как видение.",
+   "n2.title": "Одинокие клетки насыщаются",
+   "n2.body": "Три пятна отражают 0.2, 0.4 и 0.8. При свете 100 клетки поодиночке доходят до 0.952, 0.976 и 0.988: узор потерян.",
+   "n3.title": "Соседи делят места",
+   "n3.body": "В шунтирующей сети каждую клетку тормозят соседи. При свете 1 клетки держат 0.083, 0.167 и 0.333.",
+   "n4.title": "Теперь прибавим свет",
+   "n4.body": "Свет 100 умножает каждый вход, но доли остаются 0.143, 0.286 и 0.571 от целого. Сколько теперь держит клетка самого светлого пятна?",
+   "n4.ask": "Активность самой светлой клетки при свете 100",
+   "n5.title": "Концы линий в столбце",
+   "n5.body": "Встречаются две сдвинутые решётки. Концы их линий стоят столбцом, ряд под рядом, последний ряд пуст. Линии нет, а край виден.",
+   "n6.title": "Нанижем бусы",
+   "n6.body": "Биполярная клетка между двумя рядами горит, только если оба её крыла видят конец линии. Сколько клеток горит вдоль столбца?",
+   "n6.ask": "Горящие биполярные клетки",
+   "n7.title": "Узнано, но не видно",
+   "n7.body": "Протянутая граница реальна для мозга, но не несёт своей яркости: амодальна, узнаётся, не будучи видимой. Модальная фигура ещё и видна.",
+   "m1.title": "Глина, что держит форму",
+   "m1.body": "Фигура каждый день узнаёт новые лица и не теряет старые. Фон: глина, прижатая по месту, хранит формы; раскатанная — забывает.",
+   "m2.title": "Какое правило хранит формы?",
+   "m2.body": "Наш ученик видит буквы от A до H, три прохода. Либо образец должен совпасть, прежде чем учиться, либо победителя заменяет вход.",
+   "m3.title": "С совпадением учёба оседает",
+   "m3.body": "С совпадением: 5, потом 2 новых класса, 3, потом 1 изменение, в последнем проходе ничего. 7 классов, и ни один образец не приобрёл черты.",
+   "m4.title": "Замена стирает формы",
+   "m4.body": "Без совпадения один класс раскатывается каждой буквой. Сколько раз образец приобретает черты, которых у него не было?",
+   "m4.ask": "Перезаписи без совпадения",
+   "m5.title": "Два пламени, один фонарь",
+   "m5.body": "Клетка признака получает возбуждение E и торможение N. Один вход: E 1, N 0. Один прайм: 1 и 1. Совпадение: 2 и 1.",
+   "m6.title": "Правило счёта",
+   "m6.body": "x = (BE − CN)/(A + E + N), A 0.5, B = C = 1. Один прайм даёт 0: лишь греет стекло. Сколько даёт совпадение?",
+   "m6.ask": "Активность при совпадении",
+   "m7.title": "Горящие состояния сознательны",
+   "m7.body": "Совпадение держится выше нуля, пока ожидание и вход согласны; удержанное обратной связью, это резонанс. Обещание книги: всякое сознательное состояние резонансно.",
+   "k1.title": "Независимые блоки?",
+   "k1.body": "Фигура ждёт, что каждая часть мозга делает свою работу, как в машине. Фон вместо этого посылает двух землемеров к одному краю.",
+   "k2.title": "Землемер границ",
+   "k2.body": "Два края контраста 0.6, один светлее слева, другой справа. Сложная клетка суммирует обе полярности выше порога 0.1. Что она читает для второго?",
+   "k2.ask": "Отсчёт границы для второго края",
+   "k3.title": "Кто их различит?",
+   "k3.body": "Землемер границ читает одно и то же для обоих краёв. Какой землемер скажет, с какой стороны каждого края светлее?",
+   "k4.title": "Дополняют, а не независимы",
+   "k4.body": "Граница знает силу, поверхность — сторону: знак, умноженный на (0.5 + 0.1), возвращает 0.6 и −0.6. Каждому потоку недостаёт того, что есть у другого.",
+   "k5.title": "Много пар, одна кора",
+   "k5.body": "«Что» и «где», граница и поверхность, форма и движение идут такими парами, и все построены на одной слоистой коре со связями снизу, сверху и вбок.",
+   "k6.title": "Слышные и неслышные колокола",
+   "k6.body": "Не всякий резонанс сознателен, и не всякая динамика резонирует. Слышные включают клетки качеств ощущения: ответ книги на трудную проблему.",
+   "k7.title": "Лестница глав",
+   "k7.body": "Книга поднимается от зрения и слуха к чувству, действию и плану: немногие законы повсюду и чертёж для самостоятельных машин."
+  }
+ }
+}

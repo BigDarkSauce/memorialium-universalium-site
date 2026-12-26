@@ -116,3 +116,29 @@ export function vote(preds, weights) {
   let choice = 0; piles.forEach((v, b) => { if (v > piles[choice] + 1e-12) choice = b; });
   return { piles, choice };
 }
+
+/**
+ * How many fields a place cell fed by grids of these whole-centimetre scales has on a straight track of `track` cm: it fires
+ * where every grid peaks together, at 0 and at each multiple of their least common multiple P (ch16.J), so floor(track/P) + 1.
+ * Coprime scales give one field over a whole town; scales with shared factors repeat inside a large room (ch16.B, ch16.C).
+ * @param {number[]} scales whole cm @param {number} track cm @returns {{ period: number, fields: number }}
+ */
+export function placeFields(scales, track) {
+  if (!Array.isArray(scales) || !scales.length || !scales.every((s) => Number.isInteger(s) && s > 0)) throw new RangeError('scales must be positive whole cm');
+  const g = (a, b) => (b ? g(b, a % b) : a);
+  const period = scales.reduce((a, b) => (a / g(a, b)) * b, 1);
+  return { period, fields: Math.floor(track / period) + 1 };
+}
+
+/**
+ * Dead reckoning (ch16.A, ch16.D): runs given as a turn (degrees, counter-clockwise, relative to the heading so far; the first
+ * relative to heading 0) and a distance; returns the distance from the start after each run and the final home vector.
+ * @param {Array<[number, number]>} runs [turn, distance] @returns {{ away: number[], home: number, bearing: number }}
+ *   bearing: the direction (degrees, counter-clockwise from heading 0, in (-180, 180]) that points back to the start
+ */
+export function homeVector(runs) {
+  let h = 0; let x = 0; let y = 0; const away = [];
+  for (const [a, d] of runs) { h += a; x += d * Math.cos(h * RAD); y += d * Math.sin(h * RAD); away.push(Math.hypot(x, y)); }
+  let b = Math.atan2(-y, -x) / RAD; if (b <= -180) b += 360;
+  return { away, home: Math.hypot(x, y), bearing: b };
+}

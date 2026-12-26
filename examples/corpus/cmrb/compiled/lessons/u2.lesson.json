@@ -278,6 +278,77 @@
       }
      }
     ]
+   },
+   {
+    "id": "talk4",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "At noon my three cloths look red, pink and pale. At dusk they send a tenth of the light, yet they look the same.",
+       "ru": "В полдень мои три ткани выглядят красной, розовой и бледной. В сумерках они шлют десятую долю света, а выглядят так же."
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Because each cell answers to the whole scene, not to its own point. That takes division, not addition.",
+       "ru": "Потому что каждая клетка отвечает всей сцене, а не своей точке. Для этого нужно деление, а не сложение."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And on what clock does all this run?",
+       "ru": "А по каким часам всё это идёт?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "On three at once: activity in moments, transmitters slower, learned weights slowest of all.",
+       "ru": "По трём сразу: активность — мгновениями, медиаторы — медленнее, выученные веса — медленнее всех."
+      }
+     }
+    ]
+   },
+   {
+    "id": "loom",
+    "kind": "shunting",
+    "label": {
+     "en": "Three cloths at noon and dusk",
+     "ru": "Три ткани в полдень и в сумерках"
+    },
+    "model": "network",
+    "I": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "A": 1,
+    "B": 1,
+    "k": 10
+   },
+   {
+    "id": "double",
+    "kind": "shunting",
+    "label": {
+     "en": "Double the inputs",
+     "ru": "Удвоим входы"
+    },
+    "model": "network",
+    "I": [
+     0.5,
+     0.5
+    ],
+    "A": 1,
+    "B": 1,
+    "k": 2
    }
   ]
  },
@@ -463,6 +534,58 @@
     "type": "claim",
     "name": "the learning law and its solution, derived step by step (our derivation)",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.inference",
+    "type": "claim",
+    "name": "Helmholtz: unconscious inferences in perception",
+    "provenance": "SOURCE",
+    "quote": "In the third and final volume, published in 1867, Helmholtz described the importance of unconscious inferences for perception.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.loudness",
+    "type": "claim",
+    "name": "a linear step in a stimulus is not a linear step in perception",
+    "provenance": "SOURCE",
+    "quote": "For example, the amplitude of a sound wave can be varied, causing the sound to appear louder or softer, but a linear step in sound pressure amplitude does not result in a linear step in perceived loudness.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.cloths",
+    "type": "claim",
+    "name": "our three cloths: reflectances 0.2, 0.5, 0.8 under light 1 and ten times more; every activity computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.notlinear",
+    "type": "claim",
+    "name": "a nonlinear differential equation is not linear in the unknown and its derivatives",
+    "provenance": "SOURCE",
+    "quote": "A nonlinear differential equation is a differential equation that is not a linear equation in the unknown function and its derivatives (the linearity or non-linearity in the arguments of the function are not considered here).",
+    "anchor": {
+     "page": 12
+    }
+   },
+   {
+    "id": "c.scales",
+    "type": "claim",
+    "name": "one memory behaving over time scales from milliseconds to years",
+    "provenance": "SOURCE",
+    "quote": "The alternative Unitary Model proposes that short-term memory consists of temporary activations of long term representations (that there is one memory that behaves variously over all time scales, from milliseconds to years).",
+    "anchor": {
+     "page": 7
+    }
+   },
+   {
+    "id": "c.doubling",
+    "type": "claim",
+    "name": "our two equal inputs 0.5, then doubled, A = B = 1; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -481,6 +604,10 @@
    {
     "id": "q3",
     "answerNode": "k6"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p6"
    }
   ],
   "nodes": [
@@ -881,6 +1008,127 @@
      },
      "digits": 2
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.inference",
+    "also": [
+     "c.loudness"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk4"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "whole",
+    "type": "condition",
+    "claim": "c.cloths",
+    "also": [
+     "c.nonlinear"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "loom",
+     "step": 2
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.nonlinear",
+    "also": [
+     "c.cloths"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "loom",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "loom",
+     "ask": {
+      "what": "x",
+      "i": 1,
+      "scaled": true
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "contrast",
+    "type": "evidence",
+    "claim": "c.loudness",
+    "also": [
+     "c.doubling"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "double",
+     "step": 3
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.notlinear",
+    "also": [
+     "c.doubling"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "double",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "double",
+     "ask": {
+      "what": "total",
+      "scaled": true
+     },
+     "digits": 2
+    }
+   },
+   {
+    "id": "p6",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.scales",
+    "also": [
+     "c.notlinear",
+     "c.doubling"
+    ],
+    "needs": [
+     "p5"
+    ],
+    "shows": {
+     "plate": "double",
+     "step": 4
+    }
    }
   ],
   "edges": []
@@ -936,7 +1184,24 @@
    "k5.body": "Five lines of the derivation lie out of place. Put them in order, each line resting on the one before.",
    "k6.title": "The trace after one unit",
    "k6.body": "With z₀ = 0, h = 1, M = 1 and an open gate f = 1, how far has the trace come after one unit of time?",
-   "k6.ask": "Trace z at t = 1"
+   "k6.ask": "Trace z at t = 1",
+   "q4.label": "The Three N’s",
+   "q4.hook": "Why not add and scale?",
+   "q4.hookBody": "Seeing a scene takes nonlinear, nonlocal and nonstationary networks: each cell divides by the whole, inputs multiply gates, and memories run on several clocks.",
+   "p1.title": "A tenth of the light",
+   "p1.body": "Figure’s cloths send a tenth of the light at dusk yet look the same. Ground: each cell answers the whole scene, by division.",
+   "p2.title": "Shares of the whole",
+   "p2.body": "Our cloths reflect 0.2, 0.5 and 0.8. Each one’s share of the total is 0.133, 0.333 and 0.533, a nonlocal quantity.",
+   "p3.title": "Ten times the light",
+   "p3.body": "Under light 1 the network holds 0.080, 0.200 and 0.320. Multiply every input by 10: what does the darkest cloth’s cell hold now?",
+   "p3.ask": "Darkest cloth’s cell under ten times the light",
+   "p4.title": "Two equal inputs",
+   "p4.body": "Two cells get 0.5 each and settle at 0.250 apiece, a total of 0.500. A linear cell would simply double with its inputs.",
+   "p5.title": "Double them",
+   "p5.body": "Both inputs become 1. Each cell multiplies its input by its free sites, so doubling never doubles. What total do the two cells reach?",
+   "p5.ask": "Total activity after doubling",
+   "p6.title": "Nonlinear, on many clocks",
+   "p6.body": "Each cell went from 0.250 to 0.333, not 0.500: gates multiply. Activities, transmitters and weights then change on clocks from moments to years."
   },
   "ru": {
    "title": "Уравнения памяти",
@@ -988,7 +1253,24 @@
    "k5.body": "Пять строк вывода перепутаны. Расставьте их так, чтобы каждая опиралась на предыдущую.",
    "k6.title": "След через единицу времени",
    "k6.body": "При z₀ = 0, h = 1, M = 1 и открытых воротах f = 1: сколько пути прошёл след за единицу времени?",
-   "k6.ask": "След z при t = 1"
+   "k6.ask": "След z при t = 1",
+   "q4.label": "Три «не»",
+   "q4.hook": "Почему не сложить и умножить?",
+   "q4.hookBody": "Чтобы видеть сцену, нужны нелинейные, нелокальные и нестационарные сети: клетка делит на целое, входы умножаются на ворота, память идёт по нескольким часам.",
+   "p1.title": "Десятая доля света",
+   "p1.body": "Ткани Фигуры в сумерках шлют десятую долю света, а выглядят так же. Фон: каждая клетка отвечает всей сцене, делением.",
+   "p2.title": "Доли целого",
+   "p2.body": "Наши ткани отражают 0.2, 0.5 и 0.8. Доля каждой в сумме — 0.133, 0.333 и 0.533: величина нелокальная.",
+   "p3.title": "Вдесятеро больше света",
+   "p3.body": "При свете 1 сеть держит 0.080, 0.200 и 0.320. Умножим каждый вход на 10: сколько теперь держит клетка самой тёмной ткани?",
+   "p3.ask": "Клетка самой тёмной ткани при вдесятеро большем свете",
+   "p4.title": "Два равных входа",
+   "p4.body": "Две клетки получают по 0.5 и оседают на 0.250 каждая, в сумме 0.500. Линейная клетка просто удвоилась бы вместе со входами.",
+   "p5.title": "Удвоим их",
+   "p5.body": "Оба входа становятся 1. Каждая клетка умножает вход на свои свободные места, поэтому удвоение не удваивает. Какой суммы достигнут две клетки?",
+   "p5.ask": "Сумма активности после удвоения",
+   "p6.title": "Нелинейно, по многим часам",
+   "p6.body": "Каждая клетка перешла от 0.250 к 0.333, а не к 0.500: ворота умножают. Активности, медиаторы и веса меняются по часам от мгновений до лет."
   }
  }
 }

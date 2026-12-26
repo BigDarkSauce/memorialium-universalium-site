@@ -7,16 +7,16 @@
   "ru"
  ],
  "source": {
-  "name": "Wikipedia: Competitive learning; Wikipedia: Cosine similarity; Wikipedia: Adaptive resonance theory; Wikipedia: P300 (neuroscience); Wikipedia: Mismatch negativity",
-  "hash": "57708d12fe0952dd",
-  "unit": "Conscious Mind, Resonant Brain lessons, u9: Learning categories: the ART cycle. Film: c09. Pages: 1 Competitive learning (revision 1355139545), 2 Cosine similarity (revision 1378075969), 3 Adaptive resonance theory (revision 1359592477), 4 P300 (neuroscience) (revision 1385693017), 5 Mismatch negativity (revision 1390844583)",
+  "name": "Wikipedia: Competitive learning; Wikipedia: Cosine similarity; Wikipedia: Adaptive resonance theory; Wikipedia: P300 (neuroscience); Wikipedia: Mismatch negativity; Wikipedia: N200 (neuroscience)",
+  "hash": "fdad5f4c09a6bb7e",
+  "unit": "Conscious Mind, Resonant Brain lessons, u9: Learning categories: the ART cycle. Film: c09. Pages: 1 Competitive learning (revision 1355139545), 2 Cosine similarity (revision 1378075969), 3 Adaptive resonance theory (revision 1359592477), 4 P300 (neuroscience) (revision 1385693017), 5 Mismatch negativity (revision 1390844583), 6 N200 (neuroscience) (revision 1380726412)",
   "url": "https://en.wikipedia.org/w/index.php?title=Competitive_learning&oldid=1355139545",
   "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
   "path": "examples/cmrb/units/u9.source.json"
  },
  "attribution": {
-  "en": "Quotes from the English Wikipedia articles \"Competitive learning\" (revision 1355139545), \"Cosine similarity\" (revision 1378075969), \"Adaptive resonance theory\" (revision 1359592477), \"P300 (neuroscience)\" (revision 1385693017), \"Mismatch negativity\" (revision 1390844583), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
-  "ru": "Цитаты из статей английской Википедии «Competitive learning» (правка 1355139545), «Cosine similarity» (правка 1378075969), «Adaptive resonance theory» (правка 1359592477), «P300 (neuroscience)» (правка 1385693017), «Mismatch negativity» (правка 1390844583), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
+  "en": "Quotes from the English Wikipedia articles \"Competitive learning\" (revision 1355139545), \"Cosine similarity\" (revision 1378075969), \"Adaptive resonance theory\" (revision 1359592477), \"P300 (neuroscience)\" (revision 1385693017), \"Mismatch negativity\" (revision 1390844583), \"N200 (neuroscience)\" (revision 1380726412), CC BY-SA 4.0. Nothing is quoted from the book Conscious Mind, Resonant Brain. The dialogues, the plates, our toy parameters and every computed number are the lesson's own, made by js/core/cmrb.",
+  "ru": "Цитаты из статей английской Википедии «Competitive learning» (правка 1355139545), «Cosine similarity» (правка 1378075969), «Adaptive resonance theory» (правка 1359592477), «P300 (neuroscience)» (правка 1385693017), «Mismatch negativity» (правка 1390844583), «N200 (neuroscience)» (правка 1380726412), лицензия CC BY-SA 4.0. Из книги «Conscious Mind, Resonant Brain» ничего не цитируется. Диалоги, рисунки, наши игрушечные параметры и все посчитанные числа сделаны уроком (js/core/cmrb)."
  },
  "pattern": {
   "id": "C1"
@@ -124,6 +124,327 @@
     "rhos": [
      0.5,
      0.8
+    ]
+   },
+   {
+    "id": "cups",
+    "kind": "signal-store",
+    "label": {
+     "en": "A fixed measure of mercury",
+     "ru": "Постоянная мера ртути"
+    },
+    "x0": [
+     0.3,
+     0.25,
+     0.2,
+     0.05
+    ],
+    "A": 0.1,
+    "B": 1,
+    "T": 60,
+    "signals": [
+     "linear",
+     "slower",
+     "faster",
+     "sigmoid"
+    ],
+    "K": 0.2
+   },
+   {
+    "id": "cycle",
+    "kind": "art-search",
+    "label": {
+     "en": "A locksmith’s door: one search",
+     "ru": "Дверь слесаря: один поиск"
+    },
+    "model": "cycle",
+    "letters": "ABCD",
+    "letter": "D",
+    "rho": 0.8
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "When a guess is wrong, who notices? The category that made it?",
+       "ru": "Когда догадка неверна, кто это замечает? Категория, что её сделала?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "No. The categories know how an input was sorted, not whether the sorting was right.",
+       "ru": "Нет. Категории знают, как вход рассортирован, но не знают, верно ли."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then who knows?",
+       "ru": "Тогда кто знает?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "A town crier who hears only that something is wrong and rings for every category alike. It never knows which guess failed.",
+       "ru": "Глашатай, который слышит лишь, что что-то не так, и звонит всем категориям одинаково. Какая догадка ошиблась, он не знает."
+      }
+     }
+    ]
+   },
+   {
+    "id": "markers",
+    "kind": "art-search",
+    "label": {
+     "en": "Three cycles, three recordings",
+     "ru": "Три цикла, три записи"
+    },
+    "model": "markers",
+    "I": 10,
+    "Xs": [
+     10,
+     8,
+     6
+    ],
+    "rho": 0.75
+   },
+   {
+    "id": "psr",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: the crier’s balance",
+     "ru": "Выведите сами: весы глашатая"
+    },
+    "calc": "arousal",
+    "args": {
+     "rho": 0.85,
+     "I": 11,
+     "X": 9
+    },
+    "steps": [
+     {
+      "id": "exc",
+      "eq": "excitation of A = ρ |I|",
+      "say": {
+       "en": "The input excites the orienting system A, scaled by vigilance.",
+       "ru": "Вход возбуждает ориентирующую систему A, умноженный на бдительность."
+      },
+      "value": "excite"
+     },
+     {
+      "id": "inh",
+      "eq": "inhibition of A = |X*|",
+      "say": {
+       "en": "The attended pattern inhibits A, feature for feature.",
+       "ru": "Внимаемый узор тормозит A, признак за признаком."
+      },
+      "value": "inhibit"
+     },
+     {
+      "id": "net",
+      "eq": "net input to A = ρ |I| − |X*|",
+      "say": {
+       "en": "The two meet only in A, the one place that can compare them.",
+       "ru": "Они встречаются только в A, единственном месте, где их можно сравнить."
+      },
+      "value": "net"
+     },
+     {
+      "id": "cond",
+      "eq": "reset ⇔ ρ |I| − |X*| > 0 ⇔ ρ > |X*| / |I|",
+      "say": {
+       "en": "A fires and resets the guess when the attended share falls below vigilance.",
+       "ru": "A срабатывает и сбрасывает догадку, когда внимаемая доля ниже бдительности."
+      },
+      "value": "ratio"
+     }
+    ]
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "If a category learns every input it wins, why does it not drift away from what it first learned?",
+       "ru": "Если категория учит каждый выигранный вход, почему она не уплывает от выученного вначале?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "In plain competitive learning it does: a slow chain of near inputs walks it off like a dune.",
+       "ru": "В простом конкурентном обучении уплывает: медленная цепочка близких входов уводит её, как дюну."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And in adaptive resonance?",
+       "ru": "А в адаптивном резонансе?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "A seal learns only while it is warm, and the expectation presses back what it knows. After a pass or two nothing is recoded.",
+       "ru": "Печать учится, лишь пока тёплая, а ожидание вдавливает обратно то, что знает. Через проход-другой ничего не перекодируется."
+      }
+     }
+    ]
+   },
+   {
+    "id": "seal",
+    "kind": "art-search",
+    "label": {
+     "en": "Wax seals warmed by a candle",
+     "ru": "Восковые печати у свечи"
+    },
+    "model": "seal",
+    "H": [
+     0.8,
+     0.6,
+     0
+    ],
+    "Z0": [
+     0.2,
+     0.2,
+     0.2
+    ],
+    "lit": 3
+   },
+   {
+    "id": "walk",
+    "kind": "art-search",
+    "label": {
+     "en": "A dune walking downwind",
+     "ru": "Дюна, идущая по ветру"
+    },
+    "model": "walk",
+    "start": 0,
+    "rival": -60,
+    "inputs": [
+     20,
+     40,
+     60,
+     80,
+     100
+    ]
+   },
+   {
+    "id": "recode",
+    "kind": "art-search",
+    "label": {
+     "en": "A seal pressed again and again",
+     "ru": "Печать, вдавленная вновь и вновь"
+    },
+    "model": "superset",
+    "cycles": 4
+   },
+   {
+    "id": "track",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: match tracking",
+     "ru": "Выведите сами: слежение за совпадением"
+    },
+    "calc": "track",
+    "args": {
+     "I": 11,
+     "X": 9,
+     "rho0": 0.5,
+     "eps": 0.001
+    },
+    "steps": [
+     {
+      "id": "m",
+      "eq": "match = |X*| / |I| ≥ ρ0: the category of F resonates",
+      "say": {
+       "en": "E is shown; the category of F resonates with it at baseline vigilance.",
+       "ru": "Показана E; категория F резонирует с ней при исходной бдительности."
+      },
+      "value": "match"
+     },
+     {
+      "id": "r",
+      "eq": "wrong name: ρ = match + ε",
+      "say": {
+       "en": "Its name is wrong, so vigilance rises just above the match.",
+       "ru": "Имя неверно, и бдительность поднимается чуть выше совпадения."
+      },
+      "value": "rho"
+     },
+     {
+      "id": "n",
+      "eq": "net = ρ |I| − |X*| > 0: reset",
+      "say": {
+       "en": "Now the orienting system fires and resets the category of F.",
+       "ru": "Теперь ориентирующая система срабатывает и сбрасывает категорию F."
+      },
+      "value": "net"
+     },
+     {
+      "id": "k",
+      "eq": "no committed category fits: a new one learns E",
+      "say": {
+       "en": "Search finds none, so an uncommitted category learns E and its name.",
+       "ru": "Поиск ничего не находит, и свободная категория учит E и её имя."
+      }
+     }
+    ]
+   },
+   {
+    "id": "ff",
+    "kind": "derivation",
+    "label": {
+     "en": "Two bells rung by similarity",
+     "ru": "Два колокола сходства"
+    },
+    "calc": "fivefour",
+    "args": {
+     "selfPairs": false
+    },
+    "steps": [
+     {
+      "id": "wi",
+      "eq": "within = shared features per pair inside a category",
+      "say": {
+       "en": "Pairs of items inside one category: the features they share, on average.",
+       "ru": "Пары внутри одной категории: сколько признаков у них общих в среднем."
+      },
+      "value": "within"
+     },
+     {
+      "id": "bt",
+      "eq": "between = shared features per pair across the categories",
+      "say": {
+       "en": "Pairs with one item from each category, likewise.",
+       "ru": "Пары по одному предмету из каждой категории, так же."
+      },
+      "value": "between"
+     },
+     {
+      "id": "ra",
+      "eq": "ratio = within / between",
+      "say": {
+       "en": "Little above one: the two categories are only loosely separated.",
+       "ru": "Чуть больше единицы: две категории разделены слабо."
+      },
+      "value": "ratio"
+     }
     ]
    }
   ]
@@ -238,6 +559,80 @@
     "type": "claim",
     "name": "our ART 1 with fast learning on our own 5 by 5 letters; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.store",
+    "type": "claim",
+    "name": "our mercury cups: four cells, A = 0.1, B = 1, stored for 60; each pattern integrated",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.cycle",
+    "type": "claim",
+    "name": "our letter D searched after A, B and C at ρ = 0.8; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.markers",
+    "type": "claim",
+    "name": "our marker reading: a mismatch where an N200 is recorded, a reset where a P300 follows; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.psr",
+    "type": "claim",
+    "name": "our orienting balance: |I| = 11 and |X*| = 9 at ρ = 0.85; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.seal",
+    "type": "claim",
+    "name": "our seal: instar learning while its category is active, against passive decay; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.walk",
+    "type": "claim",
+    "name": "our competitive learning on a circle with fast learning; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.recode",
+    "type": "claim",
+    "name": "our four patterns in the order A B C A D, repeated with and without matching; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.track",
+    "type": "claim",
+    "name": "our match tracking: E shown to the category of F, ρ0 = 0.5, ε = 0.001; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.ff",
+    "type": "claim",
+    "name": "the five-four category structure: features shared within and between categories; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.mmn2",
+    "type": "claim",
+    "name": "the MMN belongs to the events that switch attention to change",
+    "provenance": "SOURCE",
+    "quote": "The MMN is a component of the chain of brain events causing attention switches to changes in the environment.",
+    "anchor": {
+     "page": 5
+    }
+   },
+   {
+    "id": "c.n200",
+    "type": "claim",
+    "name": "the N200 was studied as a mismatch detector",
+    "provenance": "SOURCE",
+    "quote": "Past research focused on the N200 as a mismatch detector, but it has also been found to reflect executive cognitive control functions, and has recently been used in the study of language (Folstein & Van Petten, 2008; Schmitt, Münte, & Kutas, 2000).",
+    "anchor": {
+     "page": 6
+    }
    }
   ],
   "relations": []
@@ -256,6 +651,18 @@
    {
     "id": "q3",
     "answerNode": "k4"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p6"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r6"
+   },
+   {
+    "id": "q6",
+    "answerNode": "s5"
    }
   ],
   "nodes": [
@@ -372,6 +779,33 @@
     }
    },
    {
+    "id": "n7",
+    "question": "q1",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.store",
+    "also": [
+     "c.comp"
+    ],
+    "needs": [
+     "n4"
+    ],
+    "shows": {
+     "plate": "cups",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cups",
+     "ask": {
+      "what": "total",
+      "k": 1
+     },
+     "digits": 3
+    }
+   },
+   {
     "id": "n5",
     "question": "q1",
     "kind": "derive",
@@ -381,7 +815,7 @@
      "c.best"
     ],
     "needs": [
-     "n4"
+     "n7"
     ],
     "shows": {
      "plate": "filter",
@@ -590,6 +1024,87 @@
     }
    },
    {
+    "id": "k5",
+    "question": "q3",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.cycle",
+    "also": [
+     "c.reset"
+    ],
+    "needs": [
+     "k3"
+    ],
+    "shows": {
+     "plate": "cycle",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "cycle",
+     "ask": {
+      "what": "match",
+      "n": 2
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "k6",
+    "question": "q3",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.commit",
+    "also": [
+     "c.cycle"
+    ],
+    "needs": [
+     "k5"
+    ],
+    "shows": {
+     "plate": "cycle",
+     "step": 1
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "cycle",
+     "ask": {
+      "what": "lands"
+     },
+     "options": [
+      "one",
+      "two",
+      "fresh"
+     ],
+     "choices": [
+      "one",
+      "two",
+      "fresh"
+     ],
+     "values": {
+      "one": 1,
+      "two": 2,
+      "fresh": "new"
+     },
+     "labels": {
+      "one": {
+       "en": "category 1",
+       "ru": "категория 1"
+      },
+      "two": {
+       "en": "category 2",
+       "ru": "категория 2"
+      },
+      "fresh": {
+       "en": "a new category",
+       "ru": "новая категория"
+      }
+     }
+    }
+   },
+   {
     "id": "k4",
     "question": "q3",
     "kind": "reveal",
@@ -600,11 +1115,485 @@
      "c.commit"
     ],
     "needs": [
-     "k3"
+     "k6"
     ],
     "shows": {
      "plate": "letters",
      "step": 2
+    }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.reset",
+    "also": [
+     "c.comp"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.markers",
+    "also": [
+     "c.n200"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "markers",
+     "step": 0
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "predict",
+    "type": "evidence",
+    "claim": "c.p3a",
+    "also": [
+     "c.markers",
+     "c.mmn2"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "markers",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "markers",
+     "ask": {
+      "what": "p300"
+     },
+     "options": [
+      "one",
+      "two",
+      "three"
+     ],
+     "choices": [
+      "one",
+      "two",
+      "three"
+     ],
+     "values": {
+      "one": 1,
+      "two": 2,
+      "three": 3
+     },
+     "labels": {
+      "one": {
+       "en": "case 1",
+       "ru": "случай 1"
+      },
+      "two": {
+       "en": "case 2",
+       "ru": "случай 2"
+      },
+      "three": {
+       "en": "case 3",
+       "ru": "случай 3"
+      }
+     }
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.psr",
+    "also": [
+     "c.vig"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "psr",
+     "step": 4
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "psr",
+     "ask": {
+      "what": "steps"
+     },
+     "items": [
+      "exc",
+      "inh",
+      "net",
+      "cond"
+     ],
+     "values": {
+      "exc": "exc",
+      "inh": "inh",
+      "net": "net",
+      "cond": "cond"
+     },
+     "labels": {
+      "exc": {
+       "en": "the input excites A",
+       "ru": "вход возбуждает A"
+      },
+      "inh": {
+       "en": "the attended pattern inhibits A",
+       "ru": "внимаемый узор тормозит A"
+      },
+      "net": {
+       "en": "they meet in A",
+       "ru": "они встречаются в A"
+      },
+      "cond": {
+       "en": "the reset condition",
+       "ru": "условие сброса"
+      }
+     }
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.psr",
+    "also": [
+     "c.vig"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "psr",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "psr",
+     "ask": {
+      "what": "value",
+      "key": "net"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "p6",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.mmn2",
+    "also": [
+     "c.p3a",
+     "c.psr",
+     "c.n200",
+     "c.markers"
+    ],
+    "needs": [
+     "p5"
+    ],
+    "shows": {
+     "plate": "markers",
+     "step": 1
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.comp",
+    "also": [
+     "c.vec"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.walk",
+    "also": [
+     "c.comp"
+    ],
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "walk",
+     "step": 0
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.walk",
+    "also": [
+     "c.vec"
+    ],
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "walk",
+     "step": 0
+    },
+    "act": {
+     "type": "transfer",
+     "form": "pick",
+     "plate": "walk",
+     "ask": {
+      "what": "recall"
+     },
+     "options": [
+      "one",
+      "two"
+     ],
+     "choices": [
+      "one",
+      "two"
+     ],
+     "values": {
+      "one": 1,
+      "two": 2
+     },
+     "labels": {
+      "one": {
+       "en": "category 1",
+       "ru": "категория 1"
+      },
+      "two": {
+       "en": "category 2",
+       "ru": "категория 2"
+      }
+     }
+    }
+   },
+   {
+    "id": "r4",
+    "question": "q5",
+    "kind": "derive",
+    "type": "mechanism",
+    "claim": "c.seal",
+    "also": [
+     "c.best"
+    ],
+    "needs": [
+     "r3"
+    ],
+    "shows": {
+     "plate": "seal",
+     "step": 1
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "seal",
+     "ask": {
+      "what": "lit",
+      "i": 1
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "r5",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.recode",
+    "also": [
+     "c.commit"
+    ],
+    "needs": [
+     "r4"
+    ],
+    "shows": {
+     "plate": "recode",
+     "step": 2
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "recode",
+     "ask": {
+      "what": "settled"
+     },
+     "digits": 0
+    }
+   },
+   {
+    "id": "r6",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.best",
+    "also": [
+     "c.seal",
+     "c.walk",
+     "c.recode"
+    ],
+    "needs": [
+     "r5"
+    ],
+    "shows": {
+     "plate": "seal",
+     "step": 2
+    }
+   },
+   {
+    "id": "s1",
+    "question": "q6",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.vig",
+    "also": [
+     "c.track"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "track",
+     "step": 0
+    }
+   },
+   {
+    "id": "s2",
+    "question": "q6",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.track",
+    "also": [
+     "c.reset"
+    ],
+    "needs": [
+     "s1"
+    ],
+    "shows": {
+     "plate": "track",
+     "step": 4
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "track",
+     "ask": {
+      "what": "steps"
+     },
+     "items": [
+      "m",
+      "r",
+      "n",
+      "k"
+     ],
+     "values": {
+      "m": "m",
+      "r": "r",
+      "n": "n",
+      "k": "k"
+     },
+     "labels": {
+      "m": {
+       "en": "a resonance, wrongly named",
+       "ru": "резонанс с неверным именем"
+      },
+      "r": {
+       "en": "vigilance rises past the match",
+       "ru": "бдительность выше совпадения"
+      },
+      "n": {
+       "en": "the category is reset",
+       "ru": "категорию сбрасывают"
+      },
+      "k": {
+       "en": "a new category learns E",
+       "ru": "новая категория учит E"
+      }
+     }
+    }
+   },
+   {
+    "id": "s3",
+    "question": "q6",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.track",
+    "needs": [
+     "s2"
+    ],
+    "shows": {
+     "plate": "track",
+     "step": 4
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "track",
+     "ask": {
+      "what": "value",
+      "key": "rho"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "s4",
+    "question": "q6",
+    "kind": "derive",
+    "type": "evidence",
+    "claim": "c.ff",
+    "needs": [
+     "s3"
+    ],
+    "shows": {
+     "plate": "ff",
+     "step": 3
+    },
+    "act": {
+     "type": "derive",
+     "form": "value",
+     "plate": "ff",
+     "ask": {
+      "what": "value",
+      "key": "ratio"
+     },
+     "digits": 3
+    }
+   },
+   {
+    "id": "s5",
+    "question": "q6",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.commit",
+    "also": [
+     "c.track",
+     "c.ff"
+    ],
+    "needs": [
+     "s4"
+    ],
+    "shows": {
+     "plate": "track",
+     "step": 4
     }
    }
   ],
@@ -653,7 +1642,63 @@
    "k3.body": "Now ρ = 0.8: a poorer fit is reset and searched past. How many categories do the same eight letters make?",
    "k3.ask": "Categories at ρ = 0.8",
    "k4.title": "Vigilance sets the grain",
-   "k4.body": "Every letter now resonates at 0.818 or better. One dial decides how general a category is, from broad kinds to single exemplars."
+   "k4.body": "Every letter now resonates at 0.818 or better. One dial decides how general a category is, from broad kinds to single exemplars.",
+   "n7.title": "A fixed measure of mercury",
+   "n7.body": "Before a winner is chosen, a recurrent shunting network shares a bounded total among its cells. Under a linear signal, what total does it store?",
+   "n7.ask": "Total stored, linear signal",
+   "k5.title": "One letter’s search",
+   "k5.body": "D comes after A, B and C. Its best choice scores 0.947 but matches only 0.643, below ρ = 0.8: reset. Compute the next try’s match.",
+   "k5.ask": "Match of the second try",
+   "k6.title": "Where does D land?",
+   "k6.body": "The second try is reset too: 0.714 is below ρ = 0.8. With every committed category reset, where does D resonate?",
+   "q4.label": "The crier and the town",
+   "q4.hook": "Who flags a wrong guess?",
+   "q4.hookBody": "Categories know how an input is sorted; the orienting system knows only that an error occurred. Their balance in one place sets reset, and leaves marks we record.",
+   "p1.title": "Who notices the error?",
+   "p1.body": "Figure asks who sees a wrong guess. Ground: categories know how an input was sorted, not whether rightly; a crier hears only that something is wrong.",
+   "p2.title": "Three cycles, three mismatches",
+   "p2.body": "An input of 10 features meets prototypes that keep 10, 8 or 6 of them. Wherever features are lost, an N200 marks the mismatch.",
+   "p3.title": "Which one also resets?",
+   "p3.body": "At ρ = 0.75 a reset is followed by a P300, the wave of orienting to novelty. Which case evokes both an N200 and a P300?",
+   "p4.title": "Derive the crier’s rule",
+   "p4.body": "Excitation from the input, inhibition from the attended pattern, their one meeting place, the reset condition: put the four lines in order.",
+   "p5.title": "Net at ρ = 0.85",
+   "p5.body": "E has 11 features and the prototype of F keeps 9 of them. Compute the net input to A at ρ = 0.85.",
+   "p5.ask": "Net input to A",
+   "p6.title": "Markers of the cycle",
+   "p6.body": "The net is above 0, so A resets the guess. A mismatch shows as an N200; the reset that switches attention, as a P300.",
+   "q5.label": "Learning that stays",
+   "q5.hook": "Why don’t categories drift?",
+   "q5.hookBody": "Plain competitive learning lets a slow chain of inputs walk a category away. Gated instars and top-down matching make adaptive resonance settle.",
+   "r1.title": "Why no drift?",
+   "r1.body": "Figure asks why a category that learns every win does not drift. Ground: in plain competitive learning it does; resonant seals stay put.",
+   "r2.title": "The dune walks off",
+   "r2.body": "Two categories start at 0° and −60°. Inputs at 20°, 40° and on to 100° each win the first category, which copies each one.",
+   "r3.title": "Who answers 0° now?",
+   "r3.body": "The very first input, 0°, is shown again. Which category wins it now?",
+   "r4.title": "A warm seal learns",
+   "r4.body": "An instar follows dz/dt = f (h − z) only while its category is active. Start z = 0.2, h = 0.8, active for 3. Compute z₁.",
+   "r4.ask": "Weight z₁ after the candle",
+   "r5.title": "Reseal until still",
+   "r5.body": "Without matching, all 5 presentations of every cycle recode a prototype. With matching, from which cycle on does nothing change?",
+   "r5.ask": "First still cycle",
+   "r6.title": "Stable by matching",
+   "r6.body": "After the walk, 0° goes to the other category. An instar keeps its weights while idle, and matching stops recoding after the first cycle.",
+   "q6.label": "Match tracking",
+   "q6.hook": "What fixes a wrong name?",
+   "q6.hookBody": "A wrong prediction raises vigilance just past the current match, so search finds a finer category; the five-four structure tests prototypes against exemplars.",
+   "s1.title": "E called F",
+   "s1.body": "Our letter E contains every cell of F. Shown E, the category of F resonates at baseline vigilance and predicts the wrong name.",
+   "s2.title": "Track the match",
+   "s2.body": "Four lines lie out of place: the wrong resonance, the raised vigilance, the reset, the new category. Order them.",
+   "s3.title": "How far does ρ rise?",
+   "s3.body": "E has 11 cells and keeps 9 under the prototype of F. Vigilance rises to the match plus ε = 0.001. Compute the new ρ.",
+   "s3.ask": "Raised vigilance",
+   "s4.title": "Five against four",
+   "s4.body": "In the five-four structure, pairs share 1.938 features inside a category and 1.650 across. Compute their ratio.",
+   "s4.ask": "Within over between",
+   "s5.title": "Only as general as allowed",
+   "s5.body": "ρ rises to 0.819, the net turns positive and a new category learns E. Only as much generality is given up as the error demands."
   },
   "ru": {
    "title": "Учить категории: цикл ART",
@@ -697,7 +1742,63 @@
    "k3.body": "Теперь ρ = 0.8: плохое совпадение сбрасывается, поиск идёт дальше. Сколько категорий дают те же восемь букв?",
    "k3.ask": "Категорий при ρ = 0.8",
    "k4.title": "Бдительность задаёт зерно",
-   "k4.body": "Каждая буква теперь резонирует при 0.818 или выше. Одна ручка решает, насколько общей будет категория: от широких видов до образцов."
+   "k4.body": "Каждая буква теперь резонирует при 0.818 или выше. Одна ручка решает, насколько общей будет категория: от широких видов до образцов.",
+   "n7.title": "Постоянная мера ртути",
+   "n7.body": "Прежде чем выбрать победителя, рекуррентная шунтирующая сеть делит между клетками ограниченную сумму. Какую сумму она хранит при линейном сигнале?",
+   "n7.ask": "Сумма при линейном сигнале",
+   "k5.title": "Поиск одной буквы",
+   "k5.body": "D приходит после A, B и C. Лучший выбор набирает 0.947, но совпадает лишь на 0.643, ниже ρ = 0.8: сброс. Посчитайте совпадение следующей пробы.",
+   "k5.ask": "Совпадение второй пробы",
+   "k6.title": "Куда попадёт D?",
+   "k6.body": "Вторая проба тоже сброшена: 0.714 ниже ρ = 0.8. Когда все занятые категории сброшены, где резонирует D?",
+   "q4.label": "Глашатай и город",
+   "q4.hook": "Кто отмечает неверную догадку?",
+   "q4.hookBody": "Категории знают, как вход рассортирован; ориентирующая система знает лишь, что случилась ошибка. Их равновесие в одном месте решает сброс и оставляет записываемые следы.",
+   "p1.title": "Кто замечает ошибку?",
+   "p1.body": "Фигура спрашивает, кто видит неверную догадку. Фон: категории знают, как вход рассортирован, но не верно ли; глашатай слышит лишь, что что-то не так.",
+   "p2.title": "Три цикла, три несовпадения",
+   "p2.body": "Вход из 10 признаков встречает прототипы, сохраняющие 10, 8 или 6 из них. Где признаки теряются, волна N200 отмечает несовпадение.",
+   "p3.title": "Какой ещё и сбрасывает?",
+   "p3.body": "При ρ = 0.75 за сбросом следует волна P300, ориентировка на новизну. Какой случай вызывает и N200, и P300?",
+   "p4.title": "Выведите правило глашатая",
+   "p4.body": "Возбуждение от входа, торможение от внимаемого узора, их единственное место встречи, условие сброса: расставьте четыре строки по порядку.",
+   "p5.title": "Сумма при ρ = 0.85",
+   "p5.body": "У E 11 признаков, и прототип F сохраняет 9 из них. Посчитайте суммарный вход в A при ρ = 0.85.",
+   "p5.ask": "Суммарный вход в A",
+   "p6.title": "Метки цикла",
+   "p6.body": "Сумма выше 0, и A сбрасывает догадку. Несовпадение видно как N200; сброс, переключающий внимание, — как P300.",
+   "q5.label": "Обучение, которое держится",
+   "q5.hook": "Почему категории не уплывают?",
+   "q5.hookBody": "Простое конкурентное обучение позволяет медленной цепочке входов увести категорию. Инстары с воротами и совпадение сверху дают адаптивному резонансу успокоиться.",
+   "r1.title": "Почему нет дрейфа?",
+   "r1.body": "Фигура спрашивает, почему категория, учащая каждую победу, не уплывает. Фон: в простом конкурентном обучении уплывает; резонансные печати стоят.",
+   "r2.title": "Дюна уходит",
+   "r2.body": "Две категории начинают с 0° и −60°. Входы 20°, 40° и далее до 100° выигрывает первая категория и каждый раз копирует вход.",
+   "r3.title": "Кто ответит на 0° теперь?",
+   "r3.body": "Самый первый вход, 0°, показан снова. Какая категория выигрывает его теперь?",
+   "r4.title": "Тёплая печать учится",
+   "r4.body": "Инстар следует dz/dt = f (h − z), лишь пока его категория активна. Начало z = 0.2, h = 0.8, активна время 3. Посчитайте z₁.",
+   "r4.ask": "Вес z₁ после свечи",
+   "r5.title": "Перепечатывать до покоя",
+   "r5.body": "Без совпадения все 5 предъявлений каждого цикла перекодируют прототип. С совпадением с какого цикла ничего не меняется?",
+   "r5.ask": "Первый спокойный цикл",
+   "r6.title": "Устойчиво благодаря совпадению",
+   "r6.body": "После прогулки 0° достаётся другой категории. Инстар хранит веса в покое, а совпадение прекращает перекодирование после первого цикла.",
+   "q6.label": "Слежение за совпадением",
+   "q6.hook": "Что исправит неверное имя?",
+   "q6.hookBody": "Неверное предсказание поднимает бдительность чуть выше текущего совпадения, и поиск находит более тонкую категорию; структура пять-четыре проверяет прототипы против образцов.",
+   "s1.title": "E назвали F",
+   "s1.body": "Наша буква E содержит каждую клетку F. Показанная E резонирует с категорией F при исходной бдительности, и та предсказывает неверное имя.",
+   "s2.title": "Проследите совпадение",
+   "s2.body": "Четыре строки не на своих местах: неверный резонанс, поднятая бдительность, сброс, новая категория. Расставьте их.",
+   "s3.title": "Насколько растёт ρ?",
+   "s3.body": "У E 11 клеток, и под прототипом F остаются 9. Бдительность поднимается до совпадения плюс ε = 0.001. Посчитайте новое ρ.",
+   "s3.ask": "Поднятая бдительность",
+   "s4.title": "Пять против четырёх",
+   "s4.body": "В структуре пять-четыре пары делят 1.938 признака внутри категории и 1.650 между категориями. Посчитайте их отношение.",
+   "s4.ask": "Внутри к между",
+   "s5.title": "Обобщать ровно настолько",
+   "s5.body": "ρ растёт до 0.819, сумма становится положительной, и новая категория учит E. Обобщения теряется ровно столько, сколько требует ошибка."
   }
  }
 }

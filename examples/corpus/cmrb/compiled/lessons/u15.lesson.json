@@ -130,6 +130,119 @@
     ],
     "A": 0.5,
     "lambda": 1
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Outline, colour and depth: three separate maps, and the brain lays them on top of one another?",
+       "ru": "Контур, цвет и глубина — три отдельные карты, и мозг кладёт их одна на другую?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Three trays would never line up. One pour of wax gives all three at once: that is the point of a facade.",
+       "ru": "Три подноса никогда не совпадут. Одна заливка воска даёт всё сразу — в этом смысл фасада."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "Then what decides the depth of a colour?",
+       "ru": "Тогда что решает, на какой глубине цвет?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "The rim that catches it. Pour one stream of ink over every tray and watch.",
+       "ru": "Бортик, который его ловит. Лей одну струю чернил на все подносы и смотри."
+      }
+     }
+    ]
+   },
+   {
+    "id": "trays",
+    "kind": "disparity",
+    "label": {
+     "en": "Glass trays catching ink",
+     "ru": "Стеклянные подносы ловят чернила"
+    },
+    "model": "trays",
+    "rims": [
+     "broken",
+     "closed",
+     "offset"
+    ],
+    "names": [
+     {
+      "en": "far",
+      "ru": "далеко"
+     },
+     {
+      "en": "fixation",
+      "ru": "фиксация"
+     },
+     {
+      "en": "near",
+      "ru": "близко"
+     }
+    ]
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "Hold up a finger: each eye sees a strip of the wall the other cannot. Where does that strip go?",
+       "ru": "Подними палец: каждый глаз видит полоску стены, которой не видит другой. Куда девается эта полоска?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "It has no partner, so no disparity. Its edge is chalked onto every depth along its line of sight.",
+       "ru": "У неё нет пары, а значит, нет диспаратности. Её край наносят мелом на каждую глубину вдоль линии взгляда."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And the wrong depths?",
+       "ru": "А лишние глубины?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "The disparity filter wipes them, and the surface closes where it fits.",
+       "ru": "Их стирает фильтр диспаратности, и поверхность замыкается там, где подходит."
+      }
+     }
+    ]
+   },
+   {
+    "id": "dav",
+    "kind": "disparity",
+    "label": {
+     "en": "A chalk line through glass plates",
+     "ru": "Меловая линия сквозь стёкла"
+    },
+    "model": "davinci"
    }
   ]
  },
@@ -239,6 +352,58 @@
     "type": "claim",
     "name": "our rivalry gate: the winner’s habituative transmitter drains, A = 0.5, λ = 1; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.fill",
+    "type": "claim",
+    "name": "Hering: the surfaces between edges are filled in",
+    "provenance": "SOURCE",
+    "quote": "In about 1864, Ewald Hering suggested that the visual directions must contain equal \"edges\" and that the surfaces between these edges are \"filled in\" during perception.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.global",
+    "type": "claim",
+    "name": "the visual system prefers surfaces, filled in after disparities are set",
+    "provenance": "SOURCE",
+    "quote": "This research shows, among other things, that the visual system prefers to see surfaces (globality principle) and that shapes are only filled in after disparities have been established.",
+    "anchor": {
+     "page": 2
+    }
+   },
+   {
+    "id": "c.occl",
+    "type": "claim",
+    "name": "some areas of a scene are visible from one view only",
+    "provenance": "SOURCE",
+    "quote": "One of the most significant sources of errors in stereoscopic correspondence determination is the presence of areas in a scene that are only visible from one camera perspective.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.occl2",
+    "type": "claim",
+    "name": "such image areas are called occlusions",
+    "provenance": "SOURCE",
+    "quote": "These image areas are called occlusions.",
+    "anchor": {
+     "page": 3
+    }
+   },
+   {
+    "id": "c.trays",
+    "type": "claim",
+    "name": "our depth trays: one stream of feature ink for every depth, filled in by the diffusion law; a rim is a wall; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.davinci",
+    "type": "claim",
+    "name": "our Nakayama-Shimojo display: binocular matches plus every monocular edge on five depth planes, then the disparity filter; computed",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -257,6 +422,14 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p5"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r5"
    }
   ],
   "nodes": [
@@ -568,6 +741,249 @@
      "plate": "riv",
      "step": 1
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.fill",
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.trays",
+    "also": [
+     "c.fill"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "trays",
+     "step": 0
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.trays",
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "trays",
+     "step": 0
+    },
+    "act": {
+     "plate": "trays",
+     "form": "pick",
+     "ask": {
+      "what": "seen"
+     },
+     "options": [
+      "far",
+      "fix",
+      "near"
+     ],
+     "choices": [
+      "far",
+      "fix",
+      "near"
+     ],
+     "values": {
+      "far": 1,
+      "fix": 2,
+      "near": 3
+     },
+     "labels": {
+      "far": {
+       "en": "the far tray, rim broken",
+       "ru": "дальний, бортик разорван"
+      },
+      "fix": {
+       "en": "the fixation tray, rim closed",
+       "ru": "на фиксации, бортик замкнут"
+      },
+      "near": {
+       "en": "the near tray, rim offset",
+       "ru": "ближний, бортик сдвинут"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.trays",
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "trays",
+     "step": 1
+    },
+    "act": {
+     "plate": "trays",
+     "form": "value",
+     "ask": {
+      "what": "level",
+      "i": 1
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.global",
+    "also": [
+     "c.trays"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "trays",
+     "step": 1
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.occl",
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "run",
+    "type": "mechanism",
+    "claim": "c.davinci",
+    "also": [
+     "c.occl"
+    ],
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "dav",
+     "step": 0
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.davinci",
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "dav",
+     "step": 1
+    },
+    "act": {
+     "plate": "dav",
+     "form": "value",
+     "ask": {
+      "what": "kept",
+      "i": 2
+     },
+     "digits": 0,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "r4",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.davinci",
+    "also": [
+     "c.occl2"
+    ],
+    "needs": [
+     "r3"
+    ],
+    "shows": {
+     "plate": "dav",
+     "step": 1
+    },
+    "act": {
+     "plate": "dav",
+     "form": "pick",
+     "ask": {
+      "what": "monocular"
+     },
+     "options": [
+      "far",
+      "fix",
+      "near"
+     ],
+     "choices": [
+      "far",
+      "fix",
+      "near"
+     ],
+     "values": {
+      "far": -1,
+      "fix": 0,
+      "near": 1
+     },
+     "labels": {
+      "far": {
+       "en": "the far plane",
+       "ru": "дальняя плоскость"
+      },
+      "fix": {
+       "en": "the fixation plane",
+       "ru": "плоскость фиксации"
+      },
+      "near": {
+       "en": "the near plane",
+       "ru": "ближняя плоскость"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "r5",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.occl2",
+    "also": [
+     "c.davinci"
+    ],
+    "needs": [
+     "r4"
+    ],
+    "shows": {
+     "plate": "dav",
+     "step": 2
+    }
    }
   ],
   "edges": []
@@ -615,7 +1031,35 @@
    "k4.body": "A winning grouping drives its own gate: z* = A/(A + λS). Under signal 1 the gate rests at 0.333. Compute it under signal 2.",
    "k4.ask": "Resting gate under signal 2",
    "k5.title": "The rested rival wins",
-   "k5.body": "The harder a grouping works, the emptier its gate. When it tires below its rested rival, they swap: rivalry from the same circuit that fuses."
+   "k5.body": "The harder a grouping works, the emptier its gate. When it tires below its rested rival, they swap: rivalry from the same circuit that fuses.",
+   "q4.label": "Trays catch the ink",
+   "q4.hook": "Which depth gets the colour?",
+   "q4.hookBody": "Form, colour and depth come from one process: a boundary both contains the filling-in and decides at which depth it is seen.",
+   "p1.title": "One pour, not three trays",
+   "p1.body": "Figure pictures outline, colour and depth as three maps laid together. Ground: they would never line up; one filling-in carries all three.",
+   "p2.title": "One stream for every depth",
+   "p2.body": "The same ink, 0.100 in all, falls on every depth tray. The far rim has a gap; the near rim is sealed but sits beside the ink.",
+   "p3.title": "Which tray shows a surface?",
+   "p3.body": "Ink spreads by diffusion and fades slowly; a rim is a wall it cannot cross. Which tray holds enough ink to be seen?",
+   "p4.title": "What a broken rim holds",
+   "p4.body": "The sealed rim holds the full level 1.000. The far rim’s gap lets the ink run along the whole tray. Compute the level left inside it.",
+   "p4.ask": "Level inside the broken rim",
+   "p5.title": "Boundaries choose the depth",
+   "p5.body": "Only the closed, aligned rim passes 0.5; the offset one holds 0.000. Surfaces are filled in after disparities are set, at the depth whose boundary closes.",
+   "q5.label": "A chalk line through glass",
+   "q5.hook": "Where do lone edges go?",
+   "q5.hookBody": "An edge seen by one eye has no disparity. It is added to every depth along its line of sight, and the disparity filter keeps what fits.",
+   "r1.title": "A strip one eye sees",
+   "r1.body": "Figure notices a strip of wall that only one eye sees. Ground: its edge has no partner, so it is chalked onto every depth along its line.",
+   "r2.title": "Every edge on every plane",
+   "r2.body": "The left eye sees one wide bar, the right eye also a thin bar. Copied to all five planes, the edges give 4 to 6 boundaries on each.",
+   "r3.title": "The filter clears the planes",
+   "r3.body": "A match with its monocular copies weighs 3, a lone copy 1; each boundary loses to a stronger one on its lines of sight. How many stay far?",
+   "r3.ask": "Boundaries kept on the far plane",
+   "r4.title": "Where does the bar close?",
+   "r4.body": "Only the right eye sees the thin bar’s left edge. In which plane does a surface close using an edge seen by one eye?",
+   "r5.title": "Depth from one eye",
+   "r5.body": "The wide bar closes near; the thin bar closes far, using an edge seen by one eye. Occlusions, a problem for matching, become a source of depth."
   },
   "ru": {
    "title": "Видеть глубину",
@@ -659,7 +1103,35 @@
    "k4.body": "Побеждающая группа гонит свои ворота: z* = A/(A + λS). При сигнале 1 ворота в покое на 0.333. Посчитайте при сигнале 2.",
    "k4.ask": "Ворота в покое при сигнале 2",
    "k5.title": "Отдохнувший побеждает",
-   "k5.body": "Чем сильнее работает группа, тем пустее её ворота. Устав ниже отдохнувшего соперника, она уступает: соперничество из той же схемы, что сливает."
+   "k5.body": "Чем сильнее работает группа, тем пустее её ворота. Устав ниже отдохнувшего соперника, она уступает: соперничество из той же схемы, что сливает.",
+   "q4.label": "Подносы ловят чернила",
+   "q4.hook": "Какой глубине достанется цвет?",
+   "q4.hookBody": "Форма, цвет и глубина рождаются одним процессом: граница и удерживает заполнение, и решает, на какой глубине его видно.",
+   "p1.title": "Одна заливка, не три подноса",
+   "p1.body": "Фигура представляет контур, цвет и глубину тремя картами, сложенными вместе. Фон: они не совпадут; одно заполнение несёт всё сразу.",
+   "p2.title": "Одна струя на все глубины",
+   "p2.body": "Одни и те же чернила, всего 0.100, падают на каждый поднос. У дальнего бортика разрыв; ближний замкнут, но стоит рядом со струёй.",
+   "p3.title": "Где видна поверхность?",
+   "p3.body": "Чернила растекаются и медленно гаснут; бортик — стена, которую им не пересечь. Какой поднос удержит столько, чтобы стало видно?",
+   "p4.title": "Что держит разорванный бортик",
+   "p4.body": "Замкнутый бортик держит полный уровень 1.000. Разрыв дальнего пускает чернила по всему подносу. Посчитайте уровень, оставшийся внутри.",
+   "p4.ask": "Уровень внутри разорванного",
+   "p5.title": "Границы выбирают глубину",
+   "p5.body": "Лишь замкнутый совпавший бортик выше 0.5; сдвинутый держит 0.000. Поверхность заполняется после диспаратности, на глубине, где граница замкнута.",
+   "q5.label": "Мел сквозь стёкла",
+   "q5.hook": "Куда идёт край одного глаза?",
+   "q5.hookBody": "Край, видимый одним глазом, не имеет диспаратности. Его добавляют на все глубины вдоль линии взгляда, а фильтр оставляет подходящее.",
+   "r1.title": "Полоска для одного глаза",
+   "r1.body": "Фигура замечает полоску стены, видимую одним глазом. Фон: у её края нет пары, и его наносят мелом на каждую глубину вдоль линии.",
+   "r2.title": "Каждый край на каждой плоскости",
+   "r2.body": "Левый глаз видит широкую полосу, правый — ещё и тонкую. Скопированные на все пять плоскостей, края дают на каждой от 4 до 6 границ.",
+   "r3.title": "Фильтр очищает плоскости",
+   "r3.body": "Совпадение двух глаз с копиями весит 3, одинокая копия 1; граница проигрывает более сильной на своей линии. Сколько останется на дальней плоскости?",
+   "r3.ask": "Границ на дальней плоскости",
+   "r4.title": "Где замкнётся полоса?",
+   "r4.body": "Левый край тонкой полосы видит только правый глаз. В какой плоскости замкнётся поверхность с краем одного глаза?",
+   "r5.title": "Глубина от одного глаза",
+   "r5.body": "Широкая полоса замыкается близко, тонкая — далеко, с краем одного глаза. Заслонения, беда для сопоставления, становятся источником глубины."
   }
  }
 }

@@ -17,6 +17,8 @@
  */
 import * as S from '../../../core/cmrb/stereo.js';
 import { paramsOf } from './cmrb-params.js';
+import * as Tr from '../../../core/cmrb/trays.js';
+import { masked } from './cmrb-mask.js';
 import { makeKind, num, isNum, isNums, pos } from './cmrb-view.js';
 
 const idx = (a, n) => (Number.isInteger(a?.i) && a.i >= 1 && a.i <= n ? a.i - 1 : null);
@@ -79,6 +81,43 @@ const MODELS = {
     },
     answer(p, a) { const i = idx(a, p.signals.length); if (i === null) return null; const g = S.rivalryGate(p.signals[i], { A: p.A, B: 1, lambda: p.lambda }); return a.what === 'z' ? g.z : a.what === 'T' ? g.T : null; },
     bar: (p, a) => (idx(a, p.signals.length) !== null && (a.what === 'z' || a.what === 'T') ? `${a.what}${a.i - 1}` : null),
+  },
+  // u15 extension (acts a1, a2): depth trays, trays.js depthTrays: one stream of ink for every depth, only an aligned, closed
+  // rim holds it   rims: 2 to 5 of 'closed' | 'broken' | 'offset', names: { en, ru } per tray
+  //   step 0 the ink each rim receives; 1 the level held inside each rim   asks (value): { what: 'level', i }  (pick): { what: 'seen' } (values: tray numbers)
+  trays: {
+    check: (p) => (Array.isArray(p.rims) && p.rims.length >= 2 && p.rims.length <= 5 && p.rims.every((r) => ['closed', 'broken', 'offset'].includes(r)) && Array.isArray(p.names) && p.names.length === p.rims.length && p.names.every((n) => typeof n?.en === 'string' && typeof n?.ru === 'string') ? [] : ['a trays plate has 2 to 5 rims (closed, broken, offset), each with a name']),
+    steps: () => 1,
+    calc: (p) => Tr.depthTrays({ rims: p.rims }),
+    view(p, step, hide) {
+      const r = this.calc(p);
+      const bars = r.trays.map((t, i) => ({ id: `${step ? 'v' : 'r'}${i}`, label: p.names[i], value: step ? t.level : t.received, shown: num(step ? t.level : t.received), tone: step ? 'water' : 'glass' }));
+      return { lines: ['dS_i/dt = −D S_i + Σ_j P_ij (S_j − S_i) + X_i', step ? 'a rim is a wall: P = 0 across it;  level = mean S inside the rim' : 'one stream: the same ink X falls on every tray'], bars: hide ? masked(bars, this.answer(p, hide)) : bars, max: step ? 1 : 0.12, ceiling: step ? { value: 0.5 * r.full, label: L('seen above 0.5', 'видно выше 0,5') } : undefined, caption: L('Our trays: ink 0.01 per cell on 10 of 30 cells, D = 0.01.', 'Наши подносы: чернила 0,01 на клетку, 10 из 30 клеток, D = 0,01.'), cue: step ? 'what each rim holds' : 'the same ink everywhere' };
+    },
+    answer(p, a) { const i = idx(a, p.rims.length); if (i === null || a.what !== 'level') return null; return this.calc(p).trays[i].level; },
+    test(p, a, v) { const seen = this.calc(p).trays.map((t, i) => (t.seen ? i + 1 : null)).filter((x) => x !== null); return a?.what === 'seen' && seen.length === 1 && seen[0] === v; },
+    bar: (p, a) => (a?.what === 'level' && idx(a, p.rims.length) !== null ? `v${a.i - 1}` : null),
+  },
+  // u15 extension (act a5): the monocular-binocular interface on the Nakayama-Shimojo display, stereo.js davinci: step 0 every
+  // boundary on each depth plane (binocular matches plus every monocular edge copied along its line of sight); 1 those the
+  // disparity filter keeps; 2 the surfaces that close   asks (value): { what: 'kept', i } (planes very far .. very near)
+  //   (pick): { what: 'monocular' } the plane whose closed surface uses a monocular edge (values: plane disparities d)
+  davinci: {
+    PLANES: [-2, -1, 0, 1, 2],
+    NAMES: [L('very far', 'очень далеко'), L('far', 'далеко'), L('fixation', 'фиксация'), L('near', 'близко'), L('very near', 'очень близко')],
+    check: () => [],
+    steps: () => 2,
+    calc() { return S.davinci(S.NAKAYAMA_SHIMOJO); },
+    count(step) { const r = this.calc(); return this.PLANES.map((d) => (step === 2 ? r.closed.filter((c) => c.d === d).length : r.boundaries.filter((b) => b.d === d && (step === 0 || b.kept)).length)); },
+    view(p, step, hide) {
+      const c = this.count(step);
+      const bars = c.map((x, i) => ({ id: `${'bkc'[step]}${i}`, label: this.NAMES[i], value: x, shown: num(x, 0), tone: ['glass', 'gold', 'water'][step] }));
+      const lines = [['every monocular edge is copied to every plane along its line of sight', 'a binocular match adds its two monocular copies'], ['the disparity filter: a boundary loses to any stronger one on its lines of sight'], ['a surface closes between kept verticals joined by horizontals']][step];
+      return { lines, bars: hide ? masked(bars, this.answer(p, hide)) : bars, max: 6, caption: L('Our display: only the right eye sees the thin bar.', 'Наш показ: тонкую полосу видит лишь правый глаз.'), cue: ['all boundaries per plane', 'kept after the filter', 'surfaces that close'][step] };
+    },
+    answer(p, a) { const i = idx(a, 5); return a?.what === 'kept' && i !== null ? this.count(1)[i] : null; },
+    test(p, a, v) { const r = this.calc(); const mono = (c) => r.boundaries.some((b) => b.d === c.d && b.kept && !b.binocular && (Math.abs(b.x - c.from) < 1e-9 || Math.abs(b.x - c.to) < 1e-9)); const ds = [...new Set(r.closed.filter(mono).map((c) => c.d))]; return a?.what === 'monocular' && ds.length === 1 && ds[0] === v; },
+    bar: (p, a) => (a?.what === 'kept' && idx(a, 5) !== null ? `k${a.i - 1}` : null),
   },
 };
 const model = (p) => MODELS[p?.model] ?? null;

@@ -20,6 +20,20 @@
  *   asks (value): { what: 'case', name: untrained|cue|predicted|omitted|early }
  * model "trace": { protocols: [delay|trace|pilot] }   the cortex-amygdala-OFC loop's activity when the reward arrives, against
  *   the learning threshold θ.   asks (value): { what: 'a', name }   (pick) { what: 'fails' }: the protocol that cannot learn
+ * Added for the extended lessons u18-u19 (core: c18-feeling.js cogemChain, feeling, blockingEquilibrium, reconsolidate;
+ * c19-pfc.js lesionMap, historyNeeded):
+ * model "chain": { trials, show: [the four stage ids in display order] }   step 0 what each stage charges toward; 1 firing times
+ *   after the bell.   asks (value): { what: 't'|'s', stage }   (order) { what: 'fires' }: stage ids in firing order (all hidden)
+ * model "attend": { c, w }   motivated attention: step 0 two cues without feedback; 1 with the incentive loop, at rest.
+ *   asks (value): { what: 'x', i, feedback }
+ * model "feeling": { trials }   three cases (intact, cut, sated): step 0 w, z; 1 object-value against θ; 2 the object category.
+ *   asks (value): { what: 'object'|'value'|'ov', case }   (pick) { what: 'resonates' }: the case in resonance
+ * model "recon": { window, cycles }   a fear trace and a read-in blocker in three groups: step 0 before; 1 after.
+ *   asks (value): { what: 'after', group }   (pick) { what: 'lost' }: the group whose trace falls below one half
+ * model "lesion": {}   excitotoxic and aspiration lesions: step 0 what each removes; 1 performance of devaluation and reversal.
+ *   asks (value): { what: 'perf', task, method }   (pick) { what: 'spared', method }: the task the method leaves intact
+ * model "wells": { schedules: [[p, q]] }   step 0 the probabilities; 1 samples needed p(1 − p)/(p − q)².
+ *   asks (value): { what: 'needed', i }   (pick) { what: 'hardest' }: the schedule (option value i) needing most history
  */
 import { pairing, polyvalent, satiation, rewardFilter } from '../../../core/cmrb/cogem.js';
 import { unblocking } from '../../../core/cmrb/c18-feeling.js';
@@ -27,12 +41,23 @@ import { steady } from '../../../core/cmrb/dipole.js';
 import { PROTOCOLS, loopLearns, LOOP } from '../../../core/cmrb/c19-pfc.js';
 import { makeKind, num, isNum, isNums, pos } from './cmrb-view.js';
 import { masked } from './cmrb-mask.js';
+// lesson u18-u19 additions (models chain, attend, feeling, recon, lesion, wells)
+import { cogemChain, feeling, blockingEquilibrium, reconsolidate } from '../../../core/cmrb/c18-feeling.js';
+import { lesionMap, LESIONS, historyNeeded } from '../../../core/cmrb/c19-pfc.js';
 
 const ours = { en: 'Our toy circuit; every activity computed from its laws.', ru: 'Наш игрушечный контур; каждая активность посчитана по его законам.' };
 const at = (list, i) => (Number.isInteger(i) && i >= 1 && i <= list.length ? i - 1 : null);
 const unique = (xs, ok) => xs.filter(ok).length === 1;
 const PROT = { delay: { en: 'delay', ru: 'задержка' }, trace: { en: 'trace', ru: 'след' }, pilot: { en: 'trace + timed support', ru: 'след + опора во времени' } };
 const CASE = { untrained: { en: 'reward, untrained', ru: 'награда, без обучения' }, cue: { en: 'trained cue', ru: 'обученный знак' }, predicted: { en: 'predicted reward', ru: 'ожидаемая награда' }, omitted: { en: 'reward omitted', ru: 'награды нет' }, early: { en: 'early reward', ru: 'ранняя награда' } };
+const STAGE_IDS = ['object', 'value', 'ov', 'motor'];
+const STAGE = { object: { en: 'window: object', ru: 'окно: объект' }, value: { en: 'hearth: value', ru: 'очаг: ценность' }, ov: { en: 'table: object-value', ru: 'стол: объект-ценность' }, motor: { en: 'door: action', ru: 'дверь: действие' } };
+const SHORT = { object: { en: 'window', ru: 'окно' }, value: { en: 'hearth', ru: 'очаг' }, ov: { en: 'table', ru: 'стол' }, motor: { en: 'door', ru: 'дверь' } };
+const FEEL = [{ id: 'intact', args: {}, label: { en: 'intact', ru: 'цела' } }, { id: 'cut', args: { cut: true }, label: { en: 'cut', ru: 'разрыв' } }, { id: 'sated', args: { D: 0.2 }, label: { en: 'sated', ru: 'сыт' } }];
+const RECON = [{ id: 'open', args: { reactivated: true, at: 0, event: 'anisomycin' }, label: { en: 'recall', ru: 'вспомнил' } }, { id: 'closed', args: { reactivated: false, event: 'anisomycin' }, label: { en: 'none', ru: 'нет' } }, { id: 'late', args: { reactivated: true, at: 6, event: 'anisomycin' }, label: { en: 'late', ru: 'поздно' } }];
+const METHOD = { none: { en: 'none', ru: 'нет' }, excitotoxic: { en: 'toxin', ru: 'токсин' }, aspiration: { en: 'suction', ru: 'отсос' } };
+const SET = [{ en: 'A', ru: 'А' }, { en: 'B', ru: 'Б' }, { en: 'C', ru: 'В' }];
+const TASK = { devaluation: { en: 'devaluation', ru: 'обесценивание' }, reversal: { en: 'reversal', ru: 'переучивание' } };
 const FOOD = [{ en: 'main dish', ru: 'основное блюдо' }, { en: 'dessert', ru: 'десерт' }];
 
 const MODELS = {
@@ -103,10 +128,12 @@ const MODELS = {
   dopamine: {
     check: () => [],
     steps: () => 1,
-    view(p, step) {
+    view(p, step, hide) {
       const r = rewardFilter(); const names = step === 0 ? ['untrained', 'cue'] : ['untrained', 'cue', 'predicted', 'omitted', 'early'];
       const bars = names.map((k) => ({ id: k, label: CASE[k], value: r[k], shown: num(r[k], 2), tone: r[k] < 0 ? 'ice' : 'gold' }));
-      return { lines: ['D = W_PD [P − Γ_P]⁺ − timed inhibition, W_PD = 1, Γ_P = 0.2', ...(step ? ['timed inhibition 0.8 arrives at the expected time'] : [])], bars, max: 1, min: step ? -0.8 : 0, caption: { en: 'Our sketch: the book prints no equation for this filter.', ru: 'Наш набросок: книга не печатает уравнения этого фильтра.' }, cue: step ? 'bursts and a dip' : 'bursts before learning' };
+      // while a case is asked, the inhibition's size is not printed (it is the dip the learner computes)
+      const timed = hide ? 'timed inhibition arrives at the expected time' : 'timed inhibition 0.8 arrives at the expected time';
+      return { lines: ['D = W_PD [P − Γ_P]⁺ − timed inhibition, W_PD = 1, Γ_P = 0.2', ...(step ? [timed] : [])], bars, max: 1, min: step ? -0.8 : 0, caption: { en: 'Our sketch: the book prints no equation for this filter.', ru: 'Наш набросок: книга не печатает уравнения этого фильтра.' }, cue: step ? 'bursts and a dip' : 'bursts before learning' };
     },
     answer: (p, a) => (a?.what === 'case' && Object.hasOwn(CASE, a.name) ? rewardFilter()[a.name] : null),
   },
@@ -120,16 +147,105 @@ const MODELS = {
     answer: (p, a) => (a?.what === 'a' && p.protocols.includes(a.name) ? loopLearns(PROTOCOLS[a.name]).a : null),
     test: (p, a, v) => a?.what === 'fails' && p.protocols.includes(v) && !loopLearns(PROTOCOLS[v]).learns && unique(p.protocols, (k) => !loopLearns(PROTOCOLS[k]).learns),
   },
+  // ---- lesson u18-u19 additions --------------------------------------------------------------------------------------------
+  chain: {
+    check: (p) => (Number.isInteger(p.trials) && p.trials >= 1 && p.trials <= 20 && Array.isArray(p.show) && p.show.length === 4 && STAGE_IDS.every((s) => p.show.includes(s)) ? [] : ['a chain plate has 1 to 20 pairings and shows the four stages object, value, ov, motor in some order']),
+    steps: () => 1,
+    view(p, step, hide) {
+      const c = cogemChain({ trials: p.trials }); const by = Object.fromEntries(c.stages.map((s) => [s.id, s]));
+      const away = step === 1 && hide?.what === 'fires';
+      const bars = p.show.map((id) => { const s = by[id]; const v = step ? s.t : s.s; return { id, label: SHORT[id], value: away ? NaN : v, shown: away ? '?' : num(v, 2), tone: step ? 'gold' : 'sand', hi: away }; });
+      const lines = step ? ['fires at t₀ − ln(1 − θ/s), t₀ when the stage before it fires', 'θ = 0.5; the object-value cell θ = 1.2']
+        : [`after ${p.trials} pairings: w = ${num(c.w, 2)}, z = ${num(c.z, 2)}`, 'each stage charges x = s (1 − e^(−t)) once the stage before it fires', 'window: object · hearth: value · table: object-value · door: action'];
+      return { lines, bars, max: step ? Math.max(...c.stages.map((s) => s.t ?? 0)) : 2, caption: ours, cue: step ? (away ? 'which stage fires first?' : 'firing times after the bell') : 'what each stage is driven toward' };
+    },
+    answer(p, a) { const s = cogemChain({ trials: p.trials }).stages.find((x) => x.id === a?.stage); if (!s) return null; return a.what === 't' ? s.t : a.what === 's' ? s.s : null; },
+    order(p, a, values) {
+      if (a?.what !== 'fires') return null;
+      const st = cogemChain({ trials: p.trials }).stages; if (st.some((s) => s.t === null)) return null;
+      return [...st].sort((x, y) => x.t - y.t).map((s) => s.id).filter((id) => values.includes(id));
+    },
+  },
+  attend: {
+    check: (p) => (isNum(p.c, 0.5, 10) && isNum(p.w, 0.1, 2) ? [] : ['an attend plate has an incentive gain c in [0.5, 10] and a reinforcer weight w in [0.1, 2]']),
+    steps: () => 1,
+    view(p, step) {
+      const e = blockingEquilibrium(step ? { c: p.c, w: p.w } : { c: 0, w: p.w });
+      const bars = [{ id: 'x1', label: { en: 'valued cue', ru: 'ценный знак' }, value: e.x1, shown: num(e.x1), tone: 'gold' }, { id: 'x2', label: { en: 'new cue', ru: 'новый знак' }, value: e.x2, shown: num(e.x2), tone: 'sand' }];
+      const lines = ['dx_i/dt = −x_i + (1 − x_i)(1 + c_i d) − x_i Σ_{k≠i}(1 + c_k d)', step ? `dd/dt = −d + w x_1, c = ${p.c}, w = ${p.w}: at rest x_2 = 1/(3 + c w x_1)` : 'no feedback yet: c = 0'];
+      return { lines, bars, max: 1, caption: ours, cue: step ? 'feedback amplifies the valued cue' : 'equal shares without feedback' };
+    },
+    answer(p, a) { const e = blockingEquilibrium(a?.feedback ? { c: p.c, w: p.w } : { c: 0, w: p.w }); return a?.what === 'x' && (a.i === 1 || a.i === 2) ? (a.i === 1 ? e.x1 : e.x2) : null; },
+  },
+  feeling: {
+    check: (p) => (Number.isInteger(p.trials) && p.trials >= 1 && p.trials <= 20 ? [] : ['a feeling plate has 1 to 20 pairings']),
+    steps: () => 2,
+    view(p, step) {
+      const f0 = feeling({ trials: p.trials });
+      let bars; const lines = ['value v = D w o · object-value = 1 + z v · o = 1 + a [ov − θ]⁺', ...(step ? ['hungry, loop intact · hungry, feedback cut · sated, D = 0.2'] : [])];
+      if (step === 0) { bars = [{ id: 'w', label: { en: 'reinforcer w', ru: 'подкрепитель w' }, value: f0.w, shown: num(f0.w), tone: 'gold' }, { id: 'z', label: { en: 'incentive z', ru: 'побуждение z' }, value: f0.z, shown: num(f0.z), tone: 'gold' }]; lines.push('a = 0.5, θ = 1.2; a cut feedback leaves o = 1'); }
+      else {
+        const key = step === 1 ? 'ov' : 'object';
+        bars = FEEL.map((c) => { const f = feeling({ trials: p.trials, ...c.args }); return { id: `${key}-${c.id}`, label: c.label, value: f[key], shown: num(f[key]), tone: step === 1 ? (f.active ? 'gold' : 'sand') : (f.resonates ? 'gold' : 'mercury') }; });
+        lines.push(step === 1 ? 'the orbitofrontal cell is active at θ' : 'at rest, with the loop closed: o = (1 + a (1 − θ))/(1 − a z D w)');
+      }
+      return { lines, bars, max: step === 0 ? 1 : 2.6, ceiling: step === 1 ? { value: f0.theta, label: { en: `θ = ${f0.theta}`, ru: `θ = ${f0.theta}` } } : null, caption: ours, cue: ['what pairing taught', 'the orbitofrontal cell in three cases', 'the object category: amplified only in resonance'][step] };
+    },
+    answer(p, a) { const c = FEEL.find((x) => x.id === a?.case); if (!c || !['object', 'value', 'ov'].includes(a.what)) return null; return feeling({ trials: p.trials, ...c.args })[a.what]; },
+    test: (p, a, v) => a?.what === 'resonates' && FEEL.some((c) => c.id === v) && feeling({ trials: p.trials, ...FEEL.find((c) => c.id === v).args }).resonates && unique(FEEL, (c) => feeling({ trials: p.trials, ...c.args }).resonates),
+  },
+  recon: {
+    check: (p) => (isNum(p.window, 1, 12) && Number.isInteger(p.cycles) && p.cycles >= 1 && p.cycles <= 12 ? [] : ['a recon plate has a window of 1 to 12 hours and 1 to 12 read-in cycles']),
+    steps: () => 1,
+    view(p, step) {
+      const bars = RECON.map((g) => { const r = reconsolidate({ ...g.args, window: p.window, cycles: p.cycles }); const v = step ? r.after[0] : r.before[0]; return { id: `${g.id}${step}`, label: g.label, value: v, shown: num(v), tone: step && r.open ? 'ice' : 'water' }; });
+      const lines = [`recall opens the trace for ${p.window} h · a blocker of read-in in that window: w → (1 − η) w each cycle`, ...(step ? [`η = 0.5, ${p.cycles} read-in cycles`] : ['the fear trace before']), 'recall: blocker just after recall · none: blocker, no recall · late: blocker 6 h after recall'];
+      return { lines, bars, max: 1, caption: ours, cue: step ? 'the trace after the blocker' : 'one fear trace, three groups' };
+    },
+    answer(p, a) { const g = RECON.find((x) => x.id === a?.group); return a?.what === 'after' && g ? reconsolidate({ ...g.args, window: p.window, cycles: p.cycles }).after[0] : null; },
+    test: (p, a, v) => { if (a?.what !== 'lost') return false; const lost = (g) => reconsolidate({ ...g.args, window: p.window, cycles: p.cycles }).after[0] < 0.5; const g = RECON.find((x) => x.id === v); return Boolean(g) && lost(g) && unique(RECON, lost); },
+  },
+  lesion: {
+    check: () => [],
+    steps: () => 1,
+    view(p, step, hide) {
+      let bars; const lines = ['performance = (1 − cells)^needs (1 − fibres)^needs'];
+      if (step === 0) { bars = Object.keys(METHOD).filter((m) => m !== 'none').flatMap((m, j) => [{ id: `c-${m}`, label: { en: 'cells', ru: 'клетки' }, value: LESIONS[m].cells, shown: num(LESIONS[m].cells, 1), tone: 'sand', sep: j > 0 }, { id: `f-${m}`, label: { en: 'fibres', ru: 'волокна' }, value: LESIONS[m].fibres, shown: num(LESIONS[m].fibres, 1), tone: 'water' }]); lines.push('left pair: toxin (an excitotoxic lesion) · right pair: aspiration'); }
+      else {
+        bars = Object.keys(TASK).flatMap((t, j) => Object.keys(METHOD).filter((m) => m !== 'none').map((m, k) => { const v = lesionMap(t, m); const away = hide?.what === 'spared' && m === hide.method; return { id: `${t}-${m}`, label: METHOD[m], value: away ? NaN : v, shown: away ? '?' : num(v, 1), tone: 'gold', sep: j > 0 && k === 0, hi: away }; }));
+        lines.push('left: devaluation (needs the cells) · right: reversal (needs fibres passing by) · suction: aspiration');
+      }
+      return { lines, bars, max: 1, caption: { en: 'Our toy lesion map; every performance computed.', ru: 'Наша игрушечная карта повреждений; каждый результат посчитан.' }, cue: step ? 'what each task keeps' : 'what each method removes' };
+    },
+    answer: (p, a) => (a?.what === 'perf' && Object.hasOwn(TASK, a.task) && Object.hasOwn(METHOD, a.method) ? lesionMap(a.task, a.method) : null),
+    test: (p, a, v) => a?.what === 'spared' && Object.hasOwn(METHOD, a.method) && Object.hasOwn(TASK, v) && lesionMap(v, a.method) >= 0.9 && unique(Object.keys(TASK), (t) => lesionMap(t, a.method) >= 0.9),
+  },
+  wells: {
+    check: (p) => (Array.isArray(p.schedules) && p.schedules.length >= 2 && p.schedules.length <= 3 && p.schedules.every((s) => isNums(s, 0.01, 0.99, 2, 2) && s[0] > s[1]) ? [] : ['a wells plate has 2 or 3 schedules, each a better and a worse reward probability']),
+    steps: () => 1,
+    view(p, step) {
+      const name = (s) => ({ en: `${s[0]} vs ${s[1]}`, ru: `${s[0]} против ${s[1]}` });
+      const bars = step === 0
+        ? p.schedules.flatMap((s, j) => s.map((q, k) => ({ id: `p${j}${k}`, label: { en: `${SET[j].en}${k + 1}`, ru: `${SET[j].ru}${k + 1}` }, value: q, shown: num(q, 1), tone: 'water', sep: j > 0 && k === 0 })))
+        : p.schedules.map((s, j) => { const n = historyNeeded(s[0], s[1]); return { id: `n${j}`, label: { en: `set ${SET[j].en}`, ru: `набор ${SET[j].ru}` }, value: n, shown: num(n, 2), tone: 'gold' }; });
+      const lines = [`reward probabilities: ${p.schedules.map((s, j) => `set ${SET[j].en} ${name(s).en}`).join(' · ')}`, ...(step ? ['samples needed: n = p(1 − p)/(p − q)²'] : [])];
+      return { lines, bars, max: step ? Math.max(...p.schedules.map((s) => historyNeeded(s[0], s[1]))) : 1, caption: ours, cue: step ? 'history each schedule needs' : 'two schedules of wells' };
+    },
+    answer: (p, a) => { const i = at(p.schedules, a?.i); return a?.what === 'needed' && i !== null ? historyNeeded(...p.schedules[i]) : null; },
+    test: (p, a, v) => { const i = at(p.schedules, v); const ns = p.schedules.map((s) => historyNeeded(s[0], s[1])); return a?.what === 'hardest' && i !== null && unique(ns, (n) => n === Math.max(...ns)) && ns[i] === Math.max(...ns); },
+  },
 };
 const model = (p) => MODELS[p?.model] ?? null;
 const keyOf = (p, a) => { if (!a) return null; try { const v = model(p).answer(p, a); return typeof v === 'number' ? v : null; } catch { return null; } };
 
 export const { KIND, check, steps, answer, test, order, facts, draw, view, askBar } = makeKind({
   KIND: 'cogem',
-  check: (p) => (model(p) ? model(p).check(p) : ['a cogem plate\'s model is "loop", "unblock", "polyvalent", "satiation", "dopamine" or "trace"']),
+  check: (p) => (model(p) ? model(p).check(p) : ['a cogem plate\'s model is "loop", "unblock", "polyvalent", "satiation", "dopamine", "trace", "chain", "attend", "feeling", "recon", "lesion" or "wells"']),
   steps: (p) => model(p).steps(p),
-  view: (p, { step, hide }) => { const v = model(p).view(p, step); return { ...v, bars: masked(v.bars, keyOf(p, hide)) }; },
+  // models that read `hide` (dopamine, chain, lesion) keep more than the asked column off the plate; the rest ignore it
+  view: (p, { step, hide }) => { const v = model(p).view(p, step, hide); return { ...v, bars: masked(v.bars, keyOf(p, hide)) }; },
   answer: (p, a) => model(p).answer(p, a),
   test: (p, a, v) => model(p).test?.(p, a, v) ?? false,
+  order: (p, a, values) => model(p).order?.(p, a, values) ?? null,
   extra: (p) => (p.model === 'unblock' ? [unblocking({ I: p.I, J: p.J, dJ: p.dJ, A: 1, B: 1 }).reliefIf] : []),
 });

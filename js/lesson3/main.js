@@ -12,6 +12,7 @@ import { glyphPoints } from '../cinema/glyphs.js';
 import { smooth } from '../core/cinema/ease.js';
 import { bookById, filmHref, DEFAULT_BOOK } from '../cinema/books/index.js';
 import { createSets } from './sets.js';
+import { qbarMode, overflowOf } from './qbar.js';
 import { readLesson, start, next, back, go, answer, reveal, stateOf } from './lesson.js';
 
 const N = 12000;
@@ -78,17 +79,34 @@ async function boot() {
   // ---- the question bar ----------------------------------------------------------------------------------------
   function paintQbar() {
     qbar.replaceChildren();
+    const at = read.steps[walk.at].qIndex;
     read.questions.forEach((q, qi) => {
       const done = q.steps.every((s) => stateOf(walk, read, s.index) === 'done');
-      const here = read.steps[walk.at].qIndex === qi;
-      const b = el('button', 'l3-q', { type: 'button', 'aria-current': String(here) });
+      const here = at === qi;
+      // A tab may show only its number: the title is its tooltip and its accessible name.
+      const b = el('button', `l3-q${done ? ' l3-q--done' : ''}`, { type: 'button', 'aria-current': String(here), title: q.label, 'aria-label': `Question ${qi + 1}: ${q.label}${done ? ' (answered)' : ''}` });
       b.append(el('span', 'l3-q__n', { text: String(qi + 1) }), el('span', 'l3-q__t', { text: q.label }));
-      if (done) b.append(el('span', 'l3-q__ok', { 'aria-label': 'answered', text: '✓' }));
+      if (done) b.append(el('span', 'l3-q__ok', { 'aria-hidden': 'true', text: '✓' }));
       b.disabled = q.steps[0].index > walk.reached;
       b.addEventListener('click', () => move(go(walk, read, q.steps[0].index)));
       qbar.append(b);
     });
+    fitQbar();
   }
+  /** Fit the tabs to the bar (js/lesson3/qbar.js): every title if they fit, else the current one, else numbers that scroll. */
+  function fitQbar() {
+    const tabs = [...qbar.children]; if (!tabs.length) return;
+    const widths = () => tabs.map((t) => t.getBoundingClientRect().width);
+    qbar.dataset.mode = 'full'; const full = widths();
+    qbar.dataset.mode = 'numbers'; const compact = widths();
+    const gap = parseFloat(getComputedStyle(qbar).columnGap) || 0;
+    qbar.dataset.mode = qbarMode({ full, compact, current: read.steps[walk.at].qIndex, available: qbar.clientWidth, gap });
+    const cur = tabs[read.steps[walk.at].qIndex];
+    if (cur && qbar.scrollWidth > qbar.clientWidth) qbar.scrollLeft = Math.max(0, cur.offsetLeft - qbar.offsetLeft - (qbar.clientWidth - cur.offsetWidth) / 2);
+    markQbar();
+  }
+  const markQbar = () => { qbar.dataset.over = overflowOf(qbar); };
+  qbar.addEventListener('scroll', markQbar, { passive: true });
 
   // ---- the card: the step, its source, its act -------------------------------------------------------------------
   function paintCard(feedback = null) {
@@ -278,7 +296,7 @@ async function boot() {
     if (e.key === 'ArrowRight' || (e.key === ' ' && !(e.target instanceof HTMLButtonElement))) { e.preventDefault(); move(next(walk, read)); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); move(back(walk)); }
   });
-  addEventListener('resize', () => { stage.resize(); dirty = true; });
+  addEventListener('resize', () => { stage.resize(); fitQbar(); dirty = true; });
 
   let lastDraw = 0;
   function loop(ms) {

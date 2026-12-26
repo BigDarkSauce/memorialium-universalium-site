@@ -107,3 +107,42 @@ export function flashCell(t, { A, J, T, on = 0 }) {
 
 /** One flash spread by the kernel: x(t) g(w). Its maximum over w is at w = 0 whenever x > 0. */
 export const oneFlashField = (w, x, K) => x * kernel(w, K);
+
+// --- Added for lesson u12 (2026-12-26): the two streams, formotion and the toy midpoint time [ours] ---------------------
+
+const clean = (x) => (Math.abs(x) < 1e-12 ? 0 : x);
+
+/**
+ * Two streams for one image (ch08.A) [ours, a linear toy]: a form-stream complex cell tuned to the orientation prefOrient,
+ * blind to direction and to contrast polarity (cos² of the orientation difference), and a motion-stream cell tuned to the
+ * direction prefDir, pooling orientations and polarities ([cos of the direction difference]⁺).
+ * @param {{ lineDeg: number, moveDeg: number, prefOrient?: number, prefDir?: number }} s
+ * @returns {{ form: number, motion: number }} vertical line moving right: 1, 1; moving left: 1, 0; a 45° line moving right: 0.5, 1
+ */
+export function streamCells({ lineDeg, moveDeg, prefOrient = 90, prefDir = 0 }) {
+  const c = Math.cos((lineDeg - prefOrient) * DEG);
+  const d = Math.cos((moveDeg - prefDir) * DEG);
+  return { form: clean(c * c), motion: clean(Math.max(0, d)) };
+}
+
+/**
+ * Formotion (ch08.E) [ours]: what two apparent-motion frames share. Each frame lists the marks drawn and the boundaries the
+ * form stream completes from them; motion can only be carried by what both frames contain.
+ * @param {{ marks: string[], boundaries: string[] }} f1 @param {{ marks: string[], boundaries: string[] }} f2
+ * @returns {{ marks: string[], boundaries: string[], shared: string[] }} four discs and eight lines, each completing a square:
+ *   no shared mark, one shared boundary ('square')
+ */
+export function correspondence(f1, f2) {
+  const both = (a, b) => [...new Set(a)].filter((x) => b.includes(x));
+  const marks = both(f1.marks, f2.marks); const boundaries = both(f1.boundaries, f2.boundaries);
+  return { marks, boundaries, shared: [...marks, ...boundaries] };
+}
+
+/**
+ * With the toy weights x0 = e^{-t/tau}, xL = 1 - e^{-t/tau} (gwave.js toyWeights) the two traces are equal, and the summit
+ * stands at L/2 for every L < 2K, at t = tau ln 2. @param {number} tau seconds @returns {number} seconds (0.1 -> 0.0693)
+ */
+export function toyMidTime(tau) {
+  if (!(tau > 0)) throw new RangeError('toyMidTime needs tau > 0');
+  return tau * Math.LN2;
+}

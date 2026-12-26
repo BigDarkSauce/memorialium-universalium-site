@@ -123,6 +123,203 @@
      0.25
     ],
     "cycles": 3
+   },
+   {
+    "id": "talk2",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "A weaver keeps one loom and strings it differently for every cloth. Does the cortex do that too?",
+       "ru": "Ткач держит один станок и для каждой ткани натягивает его по-своему. Кора делает так же?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Yes: one column groups in layer 2/3 and attends through layers 6 and 4, and it does both at once.",
+       "ru": "Да: одна колонка группирует в слое 2/3 и внимает через слои 6 и 4, причём одновременно."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "And the next area up?",
+       "ru": "А следующая область выше?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "The same frame again, with longer threads. Let us test the column first.",
+       "ru": "Та же рама снова, только нити длиннее. Сначала испытаем колонку."
+      }
+     }
+    ]
+   },
+   {
+    "id": "loom",
+    "kind": "laminar",
+    "label": {
+     "en": "One loom, one column",
+     "ru": "Один станок, одна колонка"
+    },
+    "model": "loom",
+    "cases": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "areas",
+    "kind": "laminar",
+    "label": {
+     "en": "Nested sieves, wider mesh",
+     "ru": "Вложенные сита, шире ячейка"
+    },
+    "model": "reach",
+    "lambdas": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "talk3",
+    "kind": "dialogue",
+    "label": {
+     "en": "Figure and Ground",
+     "ru": "Фигура и Фон"
+    },
+    "lines": [
+     {
+      "who": "figure",
+      "say": {
+       "en": "An illusory contour makes cells fire where the picture has nothing. Will they learn a fantasy?",
+       "ru": "Иллюзорный контур зажигает клетки там, где на картинке пусто. Не выучат ли они фантазию?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Only if nothing checks them. The grouping sends its own signal down to layer 6 at every stone of the path.",
+       "ru": "Только если их ничто не проверяет. Группа сама шлёт сигнал вниз, в слой 6, на каждом камне тропы."
+      }
+     },
+     {
+      "who": "figure",
+      "say": {
+       "en": "So the path lays its own mortar?",
+       "ru": "Значит, тропа сама кладёт свой раствор?"
+      }
+     },
+     {
+      "who": "ground",
+      "say": {
+       "en": "Yes, and a stray stone beside it gets none.",
+       "ru": "Да, а чужой камень рядом не получает ничего."
+      }
+     }
+    ]
+   },
+   {
+    "id": "stones",
+    "kind": "laminar",
+    "label": {
+     "en": "Stepping stones and mortar",
+     "ru": "Камни тропы и раствор"
+    },
+    "model": "prime",
+    "n": 5,
+    "stray": 0.3
+   },
+   {
+    "id": "feed",
+    "kind": "derivation",
+    "label": {
+     "en": "Work it yourself: two paths into layer 4",
+     "ru": "Выведите сами: два пути в слой 4"
+    },
+    "calc": "shunt",
+    "args": {
+     "I": [
+      10,
+      20,
+      10
+     ],
+     "A": 1,
+     "B": 1
+    },
+    "steps": [
+     {
+      "id": "direct",
+      "eq": "dx_i/dt = −A x_i + (B − x_i) I_i",
+      "say": {
+       "en": "The direct path: the input opens free sites in its own layer 4 cell.",
+       "ru": "Прямой путь: вход открывает свободные места в своей клетке слоя 4."
+      }
+     },
+     {
+      "id": "six",
+      "eq": "dx_i/dt = −A x_i + (B − x_i) I_i − x_i Σ_{k≠i} I_k",
+      "say": {
+       "en": "The path through layer 6: the other inputs shunt the cell, an off-surround.",
+       "ru": "Путь через слой 6: чужие входы шунтируют клетку, это окружение."
+      }
+     },
+     {
+      "id": "gather",
+      "eq": "dx_i/dt = −(A + I) x_i + B I_i,   I = Σ I_k",
+      "value": "I",
+      "say": {
+       "en": "Gather the terms in x_i: the total input joins the decay.",
+       "ru": "Соберём члены с x_i: сумма входов присоединяется к затуханию."
+      }
+     },
+     {
+      "id": "rest",
+      "eq": "x_i = B I_i / (A + I)",
+      "value": "x2",
+      "say": {
+       "en": "Set the rate to zero: each cell holds its share of the total.",
+       "ru": "Приравняем скорость к нулю: каждая клетка держит свою долю суммы."
+      }
+     },
+     {
+      "id": "ratio",
+      "eq": "x_i / x_j = I_i / I_j",
+      "say": {
+       "en": "Ratios survive: the pattern is kept, the intensity divided out.",
+       "ru": "Отношения сохраняются: узор остаётся, яркость делится."
+      }
+     },
+     {
+      "id": "bound",
+      "eq": "Σ x_i = B I / (A + I) < B",
+      "value": "total",
+      "say": {
+       "en": "The total stays below B, however bright the input.",
+       "ru": "Сумма остаётся ниже B, как ни ярок вход."
+      }
+     }
+    ]
    }
   ]
  },
@@ -236,6 +433,50 @@
     "type": "claim",
     "name": "our folded-feedback toy: each cycle squares the groupings’ shares and renormalizes; computed",
     "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.v2same",
+    "type": "claim",
+    "name": "V2 shares many properties with V1",
+    "provenance": "SOURCE",
+    "quote": "V2 has many properties in common with V1: Cells are tuned to simple properties such as orientation, spatial frequency, and color.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.v2ill",
+    "type": "claim",
+    "name": "V2 responses are modulated by illusory contours",
+    "provenance": "SOURCE",
+    "quote": "The responses of many V2 neurons are also modulated by more complex properties, such as the orientation of illusory contours, binocular disparity, and whether the stimulus is part of the figure or the ground.",
+    "anchor": {
+     "page": 4
+    }
+   },
+   {
+    "id": "c.loom",
+    "type": "claim",
+    "name": "our loom: one column, layer 4 under the biased 6-to-4 on-centre feeding a layer 2/3 bipole, no bottom-up input; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.reach",
+    "type": "claim",
+    "name": "our areas: one bipole circuit whose flank signal decays as e^(−d/λ), λ = 1 and 3; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.prime",
+    "type": "claim",
+    "name": "our stepping stones: a grouping between two inducers primes layer 4 through 2/3 → 6 → 4, E_t = 1, J_t = 0.9; computed",
+    "provenance": "ILLUSTRATION"
+   },
+   {
+    "id": "c.feed",
+    "type": "claim",
+    "name": "the feedforward on-centre off-surround into layer 4 derived step by step (our derivation; numbers computed)",
+    "provenance": "ILLUSTRATION"
    }
   ],
   "relations": []
@@ -254,6 +495,14 @@
    {
     "id": "q3",
     "answerNode": "k5"
+   },
+   {
+    "id": "q4",
+    "answerNode": "p6"
+   },
+   {
+    "id": "q5",
+    "answerNode": "r8"
    }
   ],
   "nodes": [
@@ -578,6 +827,395 @@
      "plate": "fold",
      "step": 3
     }
+   },
+   {
+    "id": "p1",
+    "question": "q4",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.canon",
+    "also": [
+     "c.column"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk2"
+    }
+   },
+   {
+    "id": "p2",
+    "question": "q4",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.loom",
+    "also": [
+     "c.canon"
+    ],
+    "needs": [
+     "p1"
+    ],
+    "shows": {
+     "plate": "loom",
+     "step": 0
+    },
+    "act": {
+     "plate": "loom",
+     "form": "pick",
+     "ask": {
+      "what": "fires"
+     },
+     "options": [
+      "att",
+      "attone",
+      "two"
+     ],
+     "choices": [
+      "att",
+      "attone",
+      "two"
+     ],
+     "values": {
+      "att": 1,
+      "attone": 2,
+      "two": 3
+     },
+     "labels": {
+      "att": {
+       "en": "attention alone",
+       "ru": "одно внимание"
+      },
+      "attone": {
+       "en": "attention and one flank",
+       "ru": "внимание и один берег"
+      },
+      "two": {
+       "en": "two flanks, no attention",
+       "ru": "два берега без внимания"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "p3",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.loom",
+    "also": [
+     "c.bip"
+    ],
+    "needs": [
+     "p2"
+    ],
+    "shows": {
+     "plate": "loom",
+     "step": 1
+    },
+    "act": {
+     "plate": "loom",
+     "form": "value",
+     "ask": {
+      "what": "u",
+      "i": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "p4",
+    "question": "q4",
+    "kind": "run",
+    "type": "evidence",
+    "claim": "c.v2same",
+    "also": [
+     "c.reach"
+    ],
+    "needs": [
+     "p3"
+    ],
+    "shows": {
+     "plate": "areas",
+     "step": 0
+    }
+   },
+   {
+    "id": "p5",
+    "question": "q4",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.reach",
+    "also": [
+     "c.v2same"
+    ],
+    "needs": [
+     "p4"
+    ],
+    "shows": {
+     "plate": "areas",
+     "step": 1
+    },
+    "act": {
+     "plate": "areas",
+     "form": "value",
+     "ask": {
+      "what": "reach",
+      "i": 2
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "p6",
+    "question": "q4",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.v2ill",
+    "also": [
+     "c.reach",
+     "c.uniform"
+    ],
+    "needs": [
+     "p5"
+    ],
+    "shows": {
+     "plate": "areas",
+     "step": 1
+    }
+   },
+   {
+    "id": "r1",
+    "question": "q5",
+    "kind": "pose",
+    "type": "concept",
+    "claim": "c.deep",
+    "also": [
+     "c.illusoryV"
+    ],
+    "needs": [],
+    "shows": {
+     "plate": "talk3"
+    }
+   },
+   {
+    "id": "r2",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.prime",
+    "also": [
+     "c.l4"
+    ],
+    "needs": [
+     "r1"
+    ],
+    "shows": {
+     "plate": "stones",
+     "step": 1
+    },
+    "act": {
+     "plate": "stones",
+     "form": "value",
+     "ask": {
+      "what": "layer4",
+      "i": 3
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "r3",
+    "question": "q5",
+    "kind": "predict",
+    "type": "mechanism",
+    "claim": "c.prime",
+    "needs": [
+     "r2"
+    ],
+    "shows": {
+     "plate": "stones",
+     "step": 1
+    },
+    "act": {
+     "plate": "stones",
+     "form": "pick",
+     "ask": {
+      "what": "never"
+     },
+     "options": [
+      "end",
+      "inner",
+      "stray"
+     ],
+     "choices": [
+      "end",
+      "inner",
+      "stray"
+     ],
+     "values": {
+      "end": "end",
+      "inner": "inner",
+      "stray": "stray"
+     },
+     "labels": {
+      "end": {
+       "en": "an end stone",
+       "ru": "крайний камень"
+      },
+      "inner": {
+       "en": "a stone between",
+       "ru": "камень посередине"
+      },
+      "stray": {
+       "en": "the stray stone",
+       "ru": "чужой камень"
+      }
+     },
+     "type": "transfer"
+    }
+   },
+   {
+    "id": "r4",
+    "question": "q5",
+    "kind": "run",
+    "type": "outcome",
+    "claim": "c.prime",
+    "also": [
+     "c.deep"
+    ],
+    "needs": [
+     "r3"
+    ],
+    "shows": {
+     "plate": "stones",
+     "step": 2
+    }
+   },
+   {
+    "id": "r5",
+    "question": "q5",
+    "kind": "formula",
+    "type": "mechanism",
+    "claim": "c.feed",
+    "also": [
+     "c.l4"
+    ],
+    "needs": [
+     "r4"
+    ],
+    "shows": {
+     "plate": "feed",
+     "step": 2
+    }
+   },
+   {
+    "id": "r6",
+    "question": "q5",
+    "kind": "rebuild",
+    "type": "mechanism",
+    "claim": "c.feed",
+    "needs": [
+     "r5"
+    ],
+    "shows": {
+     "plate": "feed",
+     "step": 6
+    },
+    "act": {
+     "type": "rebuild",
+     "form": "order",
+     "plate": "feed",
+     "ask": {
+      "what": "steps"
+     },
+     "items": [
+      "direct",
+      "six",
+      "gather",
+      "rest",
+      "ratio",
+      "bound"
+     ],
+     "values": {
+      "direct": "direct",
+      "six": "six",
+      "gather": "gather",
+      "rest": "rest",
+      "ratio": "ratio",
+      "bound": "bound"
+     },
+     "labels": {
+      "direct": {
+       "en": "the direct path",
+       "ru": "прямой путь"
+      },
+      "six": {
+       "en": "add the path through layer 6",
+       "ru": "добавить путь через слой 6"
+      },
+      "gather": {
+       "en": "gather the terms",
+       "ru": "собрать члены"
+      },
+      "rest": {
+       "en": "set the rate to zero",
+       "ru": "скорость равна нулю"
+      },
+      "ratio": {
+       "en": "ratios survive",
+       "ru": "отношения сохраняются"
+      },
+      "bound": {
+       "en": "the total stays below the ceiling",
+       "ru": "сумма ниже потолка"
+      }
+     }
+    }
+   },
+   {
+    "id": "r7",
+    "question": "q5",
+    "kind": "derive",
+    "type": "outcome",
+    "claim": "c.feed",
+    "needs": [
+     "r6"
+    ],
+    "shows": {
+     "plate": "feed",
+     "step": 6
+    },
+    "act": {
+     "plate": "feed",
+     "form": "value",
+     "ask": {
+      "what": "value",
+      "key": "x2"
+     },
+     "digits": 3,
+     "type": "derive"
+    }
+   },
+   {
+    "id": "r8",
+    "question": "q5",
+    "kind": "reveal",
+    "type": "principle",
+    "claim": "c.uniform",
+    "also": [
+     "c.feed",
+     "c.prime"
+    ],
+    "needs": [
+     "r7"
+    ],
+    "shows": {
+     "plate": "feed",
+     "step": 6
+    }
    }
   ],
   "edges": []
@@ -622,7 +1260,45 @@
    "k4.body": "Each cycle squares every share and divides by the sum of squares. Compute the leading grouping’s share after the second cycle.",
    "k4.ask": "The leader’s share after two cycles",
    "k5.title": "The strongest grouping wins",
-   "k5.body": "After three cycles the leader holds 0.732 and the weakest only 0.017. Folded feedback through layers 6 and 4 chooses, in every area alike."
+   "k5.body": "After three cycles the leader holds 0.732 and the weakest only 0.017. Folded feedback through layers 6 and 4 chooses, in every area alike.",
+   "q4.label": "One loom, every area",
+   "q4.hook": "What does one column do?",
+   "q4.hookBody": "One six-layered column attends through layers 6 and 4 and groups in layer 2/3; the same column repeats, area after area.",
+   "p1.title": "One frame, many cloths",
+   "p1.body": "Figure asks whether cortex keeps one loom for every cloth. Ground: one column groups and attends at once, and repeats in every area.",
+   "p2.title": "Which column fires?",
+   "p2.body": "Attention alone holds layer 4 at 0.071, under its 0.1. With no input anywhere, which column will make layer 2/3 fire?",
+   "p3.title": "Attention plus one flank",
+   "p3.body": "Attention lifts b to 0.071; one flank adds excitation 1, and the shared inhibition rises with it. Compute layer 2/3’s net input u.",
+   "p3.ask": "Net input u: attention, one flank",
+   "p4.title": "The same circuit higher up",
+   "p4.body": "V2 shares many properties with V1. Our V2 repeats V1’s bipole with longer axons; in both, two flanks fire once each sends more than 0.612.",
+   "p5.title": "How far does V2 group?",
+   "p5.body": "A flank at half-gap d sends e^(−d/λ). V1, with λ = 1, groups up to 0.491. Compute the reach of V2, with λ = 3.",
+   "p5.ask": "Largest half-gap V2 groups across",
+   "p6.title": "Wider grouping, one design",
+   "p6.body": "V2 groups across gaps three times as wide by the same rule. Its cells answer illusory contours, and its layers repeat the loom below.",
+   "q5.label": "A path lays its mortar",
+   "q5.hook": "Can grouping teach itself?",
+   "q5.hookBody": "A grouping feeds layer 6 wherever it spans, so layer 4 there is matched, primed but silent, and only cells grouped together learn.",
+   "r1.title": "Firing with no input",
+   "r1.body": "Figure fears that cells fired by an illusory contour learn a fantasy. Ground: the grouping primes their layer 4 through layer 6, and nothing more.",
+   "r2.title": "Primed but silent",
+   "r2.body": "Inducers stand at both ends, the stones between get no input, yet their 2/3 cells group at 1.048. Compute layer 4 of the middle stone.",
+   "r2.ask": "Layer 4 of the middle stone",
+   "r3.title": "Where will mortar never set?",
+   "r3.body": "Mortar, the horizontal learning, grows only under a firing 2/3 cell. The stray gets no flanks, and its layer 4 only the off-surround. Which stone never sets?",
+   "r4.title": "Only the path wires",
+   "r4.body": "Inner stones set in 1.355, end stones in 1.866, the stray never. The grouping is its own gate, so learning stays stable.",
+   "r5.title": "Two paths into layer 4",
+   "r5.body": "The thalamus drives layer 4 directly and through layer 6, which feeds layer 4 back: an on-centre off-surround of shunting cells.",
+   "r6.title": "Put the derivation together",
+   "r6.body": "Six lines of the derivation lie out of place. Order them so that each line follows from the one before.",
+   "r7.title": "The middle cell",
+   "r7.body": "Inputs 10, 20 and 10 with A = B = 1 give a total I = 40. Compute the middle cell, x_i = B I_i/(A + I).",
+   "r7.ask": "Activity of the middle cell",
+   "r8.title": "One code for every area",
+   "r8.body": "The sides hold 0.244 and the total stays at 0.976, under B. The same law grows, groups and learns in every area of a uniform cortex."
   },
   "ru": {
    "title": "Слоистая кора",
@@ -663,7 +1339,45 @@
    "k4.body": "Каждый цикл возводит доли в квадрат и делит на сумму квадратов. Посчитайте долю ведущей группы после второго цикла.",
    "k4.ask": "Доля лидера после двух циклов",
    "k5.title": "Побеждает сильнейшая группа",
-   "k5.body": "Через три цикла у лидера 0.732, у слабейшей лишь 0.017. Свёрнутая связь через слои 6 и 4 выбирает — в каждой области одинаково."
+   "k5.body": "Через три цикла у лидера 0.732, у слабейшей лишь 0.017. Свёрнутая связь через слои 6 и 4 выбирает — в каждой области одинаково.",
+   "q4.label": "Один станок, все области",
+   "q4.hook": "Что делает одна колонка?",
+   "q4.hookBody": "Одна шестислойная колонка внимает через слои 6 и 4 и группирует в слое 2/3; та же колонка повторяется из области в область.",
+   "p1.title": "Одна рама, много тканей",
+   "p1.body": "Фигура спрашивает, держит ли кора один станок для всех тканей. Фон: одна колонка разом группирует и внимает и повторяется в каждой области.",
+   "p2.title": "Какая колонка зажжётся?",
+   "p2.body": "Одно внимание держит слой 4 на 0.071, ниже его 0.1. Входа нет нигде. Какая колонка зажжёт слой 2/3?",
+   "p3.title": "Внимание и один берег",
+   "p3.body": "Внимание поднимает b до 0.071; один берег добавляет возбуждение 1, и общее торможение растёт вместе с ним. Посчитайте итог u слоя 2/3.",
+   "p3.ask": "Итог u: внимание и один берег",
+   "p4.title": "Та же схема выше",
+   "p4.body": "Зона V2 во многом похожа на V1. Наша V2 повторяет биполь V1 с длинными аксонами; в обеих два берега зажигают, если каждый шлёт больше 0.612.",
+   "p5.title": "Как далеко группирует V2?",
+   "p5.body": "Берег на полузазоре d шлёт e^(−d/λ). V1 при λ = 1 группирует до 0.491. Посчитайте охват V2 при λ = 3.",
+   "p5.ask": "Наибольший полузазор для V2",
+   "p6.title": "Шире группа, замысел один",
+   "p6.body": "V2 группирует через втрое более широкие зазоры по тому же правилу. Её клетки отвечают на иллюзорные контуры, а её слои повторяют станок ниже.",
+   "q5.label": "Тропа кладёт раствор",
+   "q5.hook": "Учит ли группа сама себя?",
+   "q5.hookBody": "Группа питает слой 6 везде, где она тянется, и слой 4 там согласован, настроен, но молчит; учатся только клетки одной группы.",
+   "r1.title": "Разряд без входа",
+   "r1.body": "Фигура боится, что клетки, зажжённые иллюзорным контуром, выучат фантазию. Фон: группа лишь настраивает их слой 4 через слой 6.",
+   "r2.title": "Настроена, но молчит",
+   "r2.body": "Индукторы стоят на концах, камни между ними без входа, но их клетки 2/3 группируются на 1.048. Посчитайте слой 4 среднего камня.",
+   "r2.ask": "Слой 4 среднего камня",
+   "r3.title": "Где раствор не схватится?",
+   "r3.body": "Раствор, горизонтальное обучение, растёт лишь под зажжённой клеткой 2/3. У чужого нет берегов, а его слою 4 достаётся лишь окружение. Где раствор не схватится?",
+   "r4.title": "Связывается лишь тропа",
+   "r4.body": "Средние камни схватываются за 1.355, крайние за 1.866, чужой никогда. Группа сама себе ворота, и обучение устойчиво.",
+   "r5.title": "Два пути в слой 4",
+   "r5.body": "Таламус возбуждает слой 4 напрямую и через слой 6, который питает слой 4 обратно: центр и окружение из шунтирующих клеток.",
+   "r6.title": "Соберите вывод",
+   "r6.body": "Шесть строк вывода перепутаны. Расставьте их так, чтобы каждая следовала из предыдущей.",
+   "r7.title": "Средняя клетка",
+   "r7.body": "Входы 10, 20 и 10 при A = B = 1 дают сумму I = 40. Посчитайте среднюю клетку, x_i = B I_i/(A + I).",
+   "r7.ask": "Активность средней клетки",
+   "r8.title": "Один код для всех областей",
+   "r8.body": "Края держат 0.244, а сумма остаётся 0.976, ниже B. Один закон растит, группирует и учит в каждой области однородной коры."
   }
  }
 }
