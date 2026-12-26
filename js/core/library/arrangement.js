@@ -9,6 +9,8 @@
  *   moveToWing(arr, id, wing) (into that wing's nearest free niche) · rename(arr, id, name)
  *   nameTier(arr, wing, tier, name) · nameAisle(arr, wing, aisle, name) · renameWing(arr, wing, name)
  *   addWing(arr, { name? }) -> { arrangement, id } · removeWing(arr, wing) (only an empty wing, never the last)
+ *   removalOf(arr, wing) -> { count, last, targets: [{ id, free, fits }] }  (what taking a wing down would ask)
+ *   removeWingInto(arr, wing, into?) (an empty wing comes down; a full one first moves every memento into `into`)
  *   add(arr, { name, kind, wing?, tier?, aisle?, href? }) -> { arrangement, id } · remove(arr, id)
  *   search(arr, query) -> [ids] · hitsByWing(arr, ids) -> { wing: count } · countByWing(arr) · freeNiches(arr, wing)
  *   exportJSON(arr) · importJSON(text) -> arrangement (either format)
@@ -216,6 +218,40 @@ export function removeWing(arr, wing) {
   const n = arr.mementos.filter((m) => m.wing === wing).length;
   if (n) throw new RangeError(`${w.name} still holds ${n} memento${n === 1 ? '' : 's'}: move them first`);
   const out = copy(arr); out.wings = out.wings.filter((x) => x.id !== wing); return checked(out);
+}
+
+/** What taking a wing down would ask: how many mementos it holds, whether it is the last, and which wings could take them. */
+export function removalOf(arr, wing) {
+  needWing(arr, wing);
+  const count = arr.mementos.filter((m) => m.wing === wing).length;
+  const targets = arr.wings.filter((w) => w.id !== wing).map((w) => { const free = freeNiches(arr, w.id).length; return { id: w.id, free, fits: free >= count }; });
+  return { count, last: arr.wings.length === 1, targets };
+}
+
+/**
+ * Take a wing down. An empty wing simply comes down; a wing that holds mementos first moves every one of them into the
+ * wing `into`: a memento keeps its tier and aisle where that niche is free there, the rest take that wing's nearest free
+ * niches in their own order. No memento is ever deleted: without a target, or without room for all, it is refused.
+ */
+export function removeWingInto(arr, wing, into) {
+  const w = needWing(arr, wing);
+  if (arr.wings.length === 1) throw new RangeError('the last wing cannot be taken down');
+  const own = arr.mementos.filter((m) => m.wing === wing);
+  if (!own.length) return removeWing(arr, wing);
+  if (into === undefined || into === null) throw new RangeError(`${w.name} holds ${own.length} memento${own.length === 1 ? '' : 's'}: choose a wing to move them into`);
+  if (into === wing) throw new RangeError('choose another wing to move the mementos into');
+  const t = needWing(arr, into);
+  const free = freeNiches(arr, into);
+  if (free.length < own.length) throw new RangeError(`${t.name} has only ${free.length} free niche${free.length === 1 ? '' : 's'} for the ${own.length} memento${own.length === 1 ? '' : 's'} of ${w.name}: choose another wing, or make room first`);
+  const taken = new Set(arr.mementos.filter((m) => m.wing === into).map((m) => `${m.niche.tier}:${m.niche.aisle}`));
+  const spot = new Map();
+  for (const m of own) { const k = `${m.niche.tier}:${m.niche.aisle}`; if (!taken.has(k)) { taken.add(k); spot.set(m.id, { ...m.niche }); } }
+  const rest = free.filter((n) => !taken.has(`${n.tier}:${n.aisle}`));
+  for (const m of own) if (!spot.has(m.id)) { const n = rest.shift(); spot.set(m.id, { tier: n.tier, aisle: n.aisle }); }
+  const out = copy(arr);
+  out.mementos = out.mementos.map((m) => (spot.has(m.id) ? { ...m, wing: into, niche: spot.get(m.id) } : m));
+  out.wings = out.wings.filter((x) => x.id !== wing);
+  return checked(out);
 }
 
 function nextId(arr) { let k = arr.mementos.length + 1; while (byId(arr, `m${k}`)) k += 1; return `m${k}`; }

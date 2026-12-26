@@ -16,10 +16,10 @@ import { mementoForm } from './forms.js';
 import { niche, parseKey, nicheKey, poseAt, TABLE } from '../core/library/theatre.js';
 import {
   FORMAT, FORMAT_V1, defaultArrangement, migrate, place as placeIn, moveToWing as moveWing, rename, nameTier, nameAisle, renameWing,
-  addWing, removeWing, add, remove, search, byId, at, wingById, exportJSON, importJSON, countByWing, hitsByWing, freeNiches,
+  addWing, removeWingInto, add, remove, search, byId, at, wingById, exportJSON, importJSON, countByWing, hitsByWing, freeNiches,
 } from '../core/library/arrangement.js';
 import { styleOf, MAX_WINGS } from '../core/library/wings.js';
-import { frameOf, ringRadius, toWorld, poseToWorld, viewToWorld, turnPath, turnSeconds, planView, shortest } from '../core/library/ring.js';
+import { frameOf, wingYaw, ringRadius, toWorld, poseToWorld, viewToWorld, turnPath, turnSeconds, planView, shortest } from '../core/library/ring.js';
 import { entryAt, moveAt, openAt, shaftAt, overview, nicheView, tableView, entryCamera, ENTRY, settleAt, SETTLE, sectorOf, SECTOR } from '../core/library/motion.js';
 import { span } from '../core/cinema/timeline.js';
 
@@ -145,6 +145,43 @@ async function boot() {
     goWing(id, 1);
   }
 
+  /**
+   * Take a wing down (after the owner confirmed it in the dialog): its mementos, if any, first move into the wing `into`
+   * (js/core/library/arrangement.js removeWingInto refuses, with a plain reason, rather than lose one). The ring re-forms:
+   * every wing's place is recomputed, the camera starts where the removed wing stood and turns to the wing that received
+   * the mementos, or else to its left-hand neighbour. The change is saved; for a few seconds it can be undone.
+   */
+  function takeDown(id, into) {
+    const w = wingById(arr, id); if (!w) return;
+    const before = arr; const i = index(id); const oldN = n();
+    const movedIds = arr.mementos.filter((m) => m.wing === id).map((m) => m.id);
+    const next = removeWingInto(arr, id, into); // throws a RangeError the dialog shows; nothing has changed yet
+    if (carried) putBack(true);
+    const dest = into ?? arr.wings[i - 1]?.id ?? arr.wings[i + 1].id;
+    born.delete(id);
+    view = { kind: 'overview', wing: dest }; turn = 0;
+    commit(next);
+    // the camera starts where the removed wing stood (half a step between its old neighbours in the new ring), then turns
+    const fromYaw = n() <= 1 ? wingYaw(i, oldN) : -((i - 0.5) * 2 * Math.PI) / n();
+    cam = { yaw: fromYaw, view: overview(aspect(), 0) }; camGlide = null;
+    const now = seconds();
+    for (const mid of movedIds) { const m = byId(next, mid); moves.set(mid, { from: 'sky', to: homeOf(m), start: now + 0.4 }); }
+    setView({ kind: 'overview', wing: dest });
+    const d = wing(dest); const s = styleOf(w.style);
+    const said = movedIds.length
+      ? `${s.numeral} · ${w.name} is taken down; its ${movedIds.length} ${movedIds.length === 1 ? 'memento now stands' : 'mementos now stand'} in ${styleOf(d.style).numeral} · ${d.name}.`
+      : `${s.numeral} · ${w.name} is taken down; the ring closes up.`;
+    ui.announce(said);
+    ui.offerUndo(said, () => {
+      if (arr !== next) { ui.announce('It can no longer be undone: the Memorialium has changed since.'); return; }
+      const t = seconds(); born.set(id, t);
+      commit(before);
+      for (const mid of movedIds) { const m = byId(before, mid); moves.set(mid, { from: 'sky', to: homeOf(m), start: t + 0.4 }); }
+      goWing(id);
+      ui.announce(`${s.numeral} · ${w.name} stands again${movedIds.length ? ', with its mementos back in their niches' : ''}.`);
+    }, 10);
+  }
+
   const ui = createUI(root, {
     go: (key) => { if (carried) putBack(true); setView({ kind: 'niche', wing: view.wing, key }); ui.focusNiche(key); },
     back: () => { if (view.kind === 'table') putBack(); else setView({ kind: 'overview', wing: view.wing }); },
@@ -162,7 +199,7 @@ async function boot() {
     remove: (id) => { const m = byId(arr, id); if (carried === id) carried = null; commit(remove(arr, id), `“${m.name}” is taken out of the Memorialium.`); setView({ kind: 'overview', wing: view.wing }); },
     nameTier: (t, nm) => commit(nameTier(arr, view.wing, t, nm)), nameAisle: (a, nm) => commit(nameAisle(arr, view.wing, a, nm)),
     renameWing: safe((id, nm) => commit(renameWing(arr, id, nm), `The wing is now called “${nm.trim()}”.`)),
-    removeWing: safe((id) => { const w = wing(id); const next = removeWing(arr, id); born.delete(id); commit(next, `${w.name} is taken down.`); goWing(arr.wings[Math.min(index(view.wing), n() - 1)].id); }),
+    removeWing: (id, into) => takeDown(id, into), // a refusal is thrown to the dialog, which shows it
     addWing: safe(raiseWing),
     search: (q) => {
       matches = new Set(search(arr, q)); ui.setHits([...matches], q); dirty = true; sync();
@@ -189,6 +226,7 @@ async function boot() {
 
   const compass = createCompass(root, {
     goWing: (id) => goWing(id), step: stepWing, addWing: safe(raiseWing), drop: safe(toWing),
+    removeWing: (id) => { if (carried) putBack(true); ui.confirmRemoveWing(id); },
     plan: () => { if (view.kind === 'plan') setView({ kind: 'overview', wing: view.wing }); else { if (carried) putBack(true); setView({ kind: 'plan', wing: view.wing }); } },
     picking: () => ui.picking, cancelPick: () => ui.cancelPick(),
   });
@@ -340,7 +378,7 @@ async function boot() {
     /** Look from a camera given in the faced wing's own frame (a browser check's close look at a wing's table). */
     peekLocal: (c) => { peek = c && viewToWorld(frameW(view.wing), c); dirty = true; },
     turn: (d) => ui.turn(d), facing: () => turn,
-    addWing: () => raiseWing(), goWing: (id, dir = 0) => goWing(id, dir), stepWing: (d) => stepWing(d), plan: () => setView({ kind: 'plan', wing: view.wing }),
+    addWing: () => raiseWing(), removeWing: (id, into) => takeDown(id, into), goWing: (id, dir = 0) => goWing(id, dir), stepWing: (d) => stepWing(d), plan: () => setView({ kind: 'plan', wing: view.wing }),
     search: (q) => { ui.search.value = q; ui.search.dispatchEvent(new Event('input')); },
     open: (id) => openMemento(id),
     moveAndHold: (id, key, after) => { held = seconds(); moveTo(id, key); held += after; dirty = true; },

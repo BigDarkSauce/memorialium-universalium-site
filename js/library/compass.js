@@ -7,10 +7,10 @@
  * (the next wing to the right is the petal to the right); it turns as the visitor turns. A search lights the petals of
  * the wings that hold what was found, with how many. A press on a petal turns to that wing; in the middle of a move, or
  * when a jar is dragged onto it, a petal takes the memento into that wing. Below: the faced wing's name and fill, the
- * turning buttons, a new wing, and the plan.
+ * turning buttons, a new wing, removing the faced wing (it asks first: ui.js confirmRemoveWing), and the plan.
  *
  *   createCompass(root, on) -> { render(arr, { wing, kind, counts, hits, query }), place(yaw, arr), togglePlan() }
- *     on: { goWing(id), step(d), addWing(), drop(mementoId, wingId), plan(), picking() -> id | null, cancelPick() }
+ *     on: { goWing(id), step(d), addWing(), removeWing(id), drop(mementoId, wingId), plan(), picking() -> id | null, cancelPick() }
  *   createPlanLayer(root, on) -> { place(show, arr, { project, frameOf, matches }) }   on: { open(id), goWing(id) }
  */
 import { styleOf, MAX_WINGS } from '../core/library/wings.js';
@@ -45,10 +45,12 @@ export function createCompass(root, on) {
   const row = el('div', 'lib-compass__row');
   const addBtn = btn('lib-btn--ghost', '+ Wing', { title: 'Raise a new wing round the rotunda' });
   const planBtn = btn('lib-btn--ghost', 'Plan', { 'aria-pressed': 'false', title: 'See every wing from above (P)' });
-  row.append(addBtn, planBtn);
+  const removeBtn = btn('lib-btn--ghost lib-compass__remove', 'Remove wing');
+  row.append(addBtn, planBtn, removeBtn);
   box.append(rose, cap, row); root.append(box);
   prev.addEventListener('click', () => on.step(-1)); next.addEventListener('click', () => on.step(1));
   addBtn.addEventListener('click', () => on.addWing()); planBtn.addEventListener('click', () => on.plan());
+  removeBtn.addEventListener('click', () => { if (!removeBtn.disabled && removeBtn.dataset.wing) on.removeWing(removeBtn.dataset.wing); });
 
   let items = new Map(); let shapeKey = null; let lastYaw = null; let state = null;
 
@@ -88,6 +90,10 @@ export function createCompass(root, on) {
     name.replaceChildren(el('span', 'lib-compass__num', { text: `${s.numeral} · ` }), el('span', null, { text: cur.name }), el('span', 'lib-compass__fill', { text: ` ${st.counts[cur.id] ?? 0}/49` }));
     prev.hidden = next.hidden = arr.wings.length < 2;
     addBtn.disabled = arr.wings.length >= MAX_WINGS; addBtn.title = addBtn.disabled ? `The ring is full: ${MAX_WINGS} wings` : 'Raise a new wing round the rotunda';
+    // the faced wing is the selected one: the button names it, and the last wing can never be removed
+    removeBtn.disabled = arr.wings.length < 2; removeBtn.dataset.wing = cur.id;
+    removeBtn.setAttribute('aria-label', removeBtn.disabled ? `Remove wing: ${badge(cur)} is the last wing and stays` : `Remove wing ${badge(cur)}…`);
+    removeBtn.title = removeBtn.disabled ? 'The last wing cannot be removed' : `Remove ${badge(cur)} (it asks first)`;
     planBtn.setAttribute('aria-pressed', String(st.kind === 'plan')); planBtn.textContent = st.kind === 'plan' ? 'Theatre' : 'Plan';
     box.classList.toggle('is-plan', st.kind === 'plan');
   }

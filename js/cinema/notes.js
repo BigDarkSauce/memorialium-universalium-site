@@ -1,9 +1,10 @@
 /**
  * Study notes beside the film: for the scene on screen, the questions of the GEB deep study that this scene answers
- * (docs/rebuild/geb-study, built into js/cinema/notes/<film>.json by tools/notes-build.mjs), each opening to its
+ * (docs/rebuild/geb-study, built into js/cinema/notes/<film>.json by tools/notes-build.mjs; another book's notes lie in its own
+ * folder, js/cinema/books/index.js `notes`, passed as base), each opening to its
  * subquestions and the written answer of the synthesis. A drawer at the right; the film keeps playing.
  *
- *   createNotes(host) -> { show(filmId, sceneId, sceneTitle), toggle(on?), isOpen(), dispose() }
+ *   createNotes(host, { base }) -> { show(filmId, sceneId, sceneTitle), toggle(on?), isOpen(), dispose() }
  * Markers in the answers: [inf] inferred from the book, [ana] our analogy, [ext] outside the book, [unc] uncertain.
  */
 const MARK = Object.freeze({ inf: 'inferred', ana: 'analogy', ext: 'outside the book', unc: 'uncertain' });
@@ -25,7 +26,7 @@ function para(text) {
   return p;
 }
 
-export function createNotes(host) {
+export function createNotes(host, { base = './js/cinema/notes' } = {}) {
   const panel = el('aside', 'cine-notes'); panel.hidden = true; panel.setAttribute('aria-label', 'Study notes');
   const head = el('header', 'cine-notes__head');
   const kicker = el('p', 'cine-notes__k', 'Study notes'); const title = el('h2', 'cine-notes__h');
@@ -37,7 +38,7 @@ export function createNotes(host) {
   close.addEventListener('click', () => toggle(false));
 
   async function load(film) {
-    if (!cache.has(film)) cache.set(film, fetch(`./js/cinema/notes/${film}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    if (!cache.has(film)) cache.set(film, fetch(`${base}/${film}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
     return cache.get(film);
   }
   async function show(film, scene, sceneTitle) {

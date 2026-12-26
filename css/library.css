@@ -258,3 +258,26 @@ html, body { margin: 0; height: 100%; background: var(--mu-cine-night); color: v
   .lib-hint { left: 12px; right: 150px; text-align: left; }
   .lib-results { max-height: 50vh; }
 }
+
+/* ---- removing a wing: the compass button, the dialog that names the wing, the few seconds to undo ------------------------ */
+.lib-compass__row { flex-wrap: wrap; justify-content: center; }
+.lib-compass__remove:not(:disabled) { color: color-mix(in srgb, var(--mu-cine-ember) 75%, var(--mu-cine-text)); }
+.lib-compass__remove:not(:disabled):hover { color: var(--mu-cine-text); border-color: var(--mu-cine-ember); }
+.lib-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.lib-btn--danger { background: linear-gradient(to bottom, var(--mu-cine-ember), color-mix(in srgb, var(--mu-cine-ember) 70%, var(--mu-cine-night))); border-color: var(--mu-cine-ember); color: var(--mu-cine-night); }
+.lib-dialog--wing { border-color: color-mix(in srgb, var(--wing) 60%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--wing) 25%, transparent), 0 24px 60px rgb(0 0 0 / 0.6); }
+.lib-dialog--wing .lib-dialog__h { color: var(--mu-cine-text); }
+.lib-wingseal { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--wing) 14%, var(--mu-cine-panel)); border: 1px solid color-mix(in srgb, var(--wing) 45%, transparent); }
+.lib-wingseal__sign { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 400 22px/1 "Segoe UI Symbol", var(--mu-font-serif); color: var(--mu-cine-night); background: var(--wing); box-shadow: 0 0 14px color-mix(in srgb, var(--wing) 60%, transparent); }
+.lib-wingseal__text { font: 600 18px/1.15 var(--mu-font-serif); color: var(--wing); }
+.lib-wingseal__stone { font: italic 400 14px/1.2 var(--mu-font-serif); color: var(--mu-cine-dim); }
+.lib-dialog__count { margin: 0; font: 600 15px/1.3 var(--mu-font-sans); color: var(--mu-cine-text); }
+.lib-dialog__list { margin: 0; padding-left: 20px; font: 400 15px/1.4 var(--mu-font-serif); color: var(--mu-cine-text); }
+.lib-dialog__list li::marker { color: var(--wing); }
+.lib-dialog__more { font-style: italic; color: var(--mu-cine-dim); list-style: none; }
+.lib-undo { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 7; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; max-width: calc(100vw - 32px); border-radius: 999px; background: color-mix(in srgb, var(--mu-cine-panel) 94%, transparent); border: 1px solid color-mix(in srgb, var(--mu-cine-gold) 40%, transparent); box-shadow: 0 16px 40px rgb(0 0 0 / 0.55); font: 500 15px/1.3 var(--mu-font-sans); color: var(--mu-cine-text); }
+@media (max-width: 720px) {
+  .lib-compass__row .lib-compass__remove { flex-basis: 100%; justify-content: center; }
+  .lib-undo { left: 8px; right: 150px; transform: none; border-radius: 14px; flex-wrap: wrap; font-size: 13px; padding: 8px 10px; bottom: max(8px, env(safe-area-inset-bottom)); }
+  .lib-dialog__list { font-size: 14px; }
+}

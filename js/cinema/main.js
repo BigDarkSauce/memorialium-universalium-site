@@ -5,14 +5,14 @@
  * Frames are drawn only while something moves: the film's time, a flight, the learner's move, the drifting board, or
  * (paused) the living materials at a gentle rate.
  * Deep links: #part1, #part2, #ep01, #ep01@42.5 (paused at that moment), and the same for every episode id.
+ * Books: ?book=<id> picks the book whose palace this is (js/cinema/books/index.js; Gödel, Escher, Bach by default), and
+ * its films keep their own ids (cinema.html?book=cmrb#c01@12).
  */
 import * as THREE from '../../vendor/three/three.module.js';
 import { createStage } from './stage.js';
 import { createPlayer } from './player.js';
 import { createPalace } from './palace.js';
-import { EPISODES } from './episodes/index.js';
-import { stationById } from './catalog.js';
-import { castOf } from './casts.js';
+import { books, bookById, bookIdOf, filmPattern, parentOf, filmHref } from './books/index.js';
 import { fit, bezier3 } from './camera.js';
 import { createFreeCam } from './freecam.js';
 import { createNotes } from './notes.js';
@@ -22,6 +22,8 @@ import { smooth } from '../core/cinema/ease.js';
 const N = 12000;
 const FLIGHT = 1.6;
 const WATCHED_KEY = 'mu.cinema.watched';
+/** GEB keeps the key it always had; another book's stations are remembered under a key of its own. */
+let watchedKey = WATCHED_KEY;
 const page = document.documentElement;
 
 function el(tag, cls, attrs = {}) {
@@ -31,12 +33,12 @@ function el(tag, cls, attrs = {}) {
 }
 
 function readWatched() {
-  try { const v = JSON.parse(localStorage.getItem(WATCHED_KEY) ?? '[]'); return new Set(Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []); } catch { return new Set(); }
+  try { const v = JSON.parse(localStorage.getItem(watchedKey) ?? '[]'); return new Set(Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []); } catch { return new Set(); }
 }
 function markWatched(id) {
   const w = readWatched(); if (w.has(id)) return;
   w.add(id);
-  try { localStorage.setItem(WATCHED_KEY, JSON.stringify([...w])); } catch { /* storage refused: the glow lasts this visit only */ }
+  try { localStorage.setItem(watchedKey, JSON.stringify([...w])); } catch { /* storage refused: the glow lasts this visit only */ }
 }
 
 /** The grains as they stand at a moment of a frame (the mix done on the CPU, once): a flight's starting point. */
@@ -48,9 +50,15 @@ function mixed(f) {
   return { pos, col, mat: near.mat, glint: near.glint, shape: near.shape, body: near.body };
 }
 
-const episodeOfStation = (sid) => { const st = stationById(sid); return st?.episode && EPISODES[st.episode] ? st.episode : null; };
-
 async function boot() {
+  const which = bookIdOf(location.search);
+  if (!which.known) page.dataset.bookError = `no book "${which.asked}"`;
+  const meta = bookById(which.id); const book = await meta.load();
+  const { EPISODES, stationById, castOf } = book;
+  const episodeOfStation = (sid) => { const st = stationById(sid); return st?.episode && EPISODES[st.episode] ? st.episode : null; };
+  page.dataset.book = meta.id;
+  watchedKey = meta.id === 'geb' ? WATCHED_KEY : `${WATCHED_KEY}.${meta.id}`;
+  document.title = `${meta.title} · Cinema · Memorialium Universalium`;
   await Promise.all([document.fonts.load('600 80px "EB Garamond"'), document.fonts.load('400 20px "EB Garamond"'), document.fonts.load('400 16px "Alegreya Sans"'), document.fonts.load('400 16px "IBM Plex Mono"')]).catch(() => {});
   const stageHost = document.querySelector('[data-stage]'); const ui = document.querySelector('[data-ui]');
   const stage = createStage(stageHost, THREE, { n: N });
@@ -82,7 +90,7 @@ async function boot() {
   const playerHost = el('div', 'cine-players');
   filmEl.append(top, playerHost, about, freeHint);
   // Study notes: the deep study's questions this scene answers, beside the film (js/cinema/notes.js).
-  const notes = createNotes(filmEl);
+  const notes = createNotes(filmEl, { base: `./${meta.notes}` });
   const syncNotes = () => { notesBtn.setAttribute('aria-pressed', String(notes.isOpen())); if (!notes.isOpen() || !film) return; const { scene } = locate(film.episode.ep, film.player.state().t); notes.show(film.id, scene.id, scene.title); };
   const toggleNotes = () => { notes.toggle(); syncNotes(); };
   ui.append(filmEl);
@@ -114,7 +122,7 @@ async function boot() {
    *  (sublessons: short films that branch from a scene, js/cinema/episodes/epNN-dK.js) are registered as it loads. */
   async function loadEpisode(id) {
     if (!modules.has(id)) {
-      if (!EPISODES[id]) { const parent = id.slice(0, 4); if (!modules.has(parent)) await loadEpisode(parent); }
+      if (!EPISODES[id]) { const parent = parentOf(id); if (parent !== id && !modules.has(parent)) await loadEpisode(parent); }
       const loader = EPISODES[id]?.load ?? deepIndex.get(id)?.load;
       if (!loader) throw new Error(`no film "${id}"`);
       const mod = await loader(); modules.set(id, mod);
@@ -185,6 +193,8 @@ async function boot() {
   }
 
   const palace = createPalace(ui, {
+    book, meta, building: book.BUILDING ?? null,
+    others: books().filter((b) => b.id !== meta.id && b.status === 'made').map((b) => ({ title: b.title, href: filmHref(b.id) })),
     n: N, watched: () => watched, onOpen: (sid, t) => openEpisode(sid, t),
     // The station card lists the station's deep dives (alcoves); opening one flies to its scene and branches there.
     deeperOf: async (sid) => { const id = episodeOfStation(sid); if (!id) return []; try { return (await loadEpisode(id)).DEEPER ?? []; } catch { return []; } },
@@ -299,7 +309,8 @@ async function boot() {
     holds: () => (film ? film.episode.ep.holds.map((h) => ({ ...h })) : []),
     held: () => film?.player.state().held ?? null,
     scenes: () => (film ? film.episode.ep.scenes.map((s, index) => ({ id: s.id, index, start: s.start, dur: s.dur })) : []),
-    open: (t, sid = 'miu') => openEpisode(sid, t), back: () => backToBoard(), board: (id) => palace.setBoard(id), select: (id) => palace.select(id),
+    book: () => meta.id,
+    open: (t, sid = book.STATIONS[0]?.id) => openEpisode(sid, t), back: () => backToBoard(), board: (id) => palace.setBoard(id), select: (id) => palace.select(id),
     lit() {
       if (current) stage.draw({ ...current, camera: fit(current.camera, aspect()) });
       const gl = stage.canvas.getContext('webgl2') ?? stage.canvas.getContext('webgl');
@@ -310,10 +321,10 @@ async function boot() {
   };
 
   // ---- start where the address says ----------------------------------------------------------------------------
-  const m = /^#(ep\d\d(?:d\d+)?)(?:@(\d+(?:\.\d+)?))?$/.exec(location.hash);
-  const b = /^#(part[12])$/.exec(location.hash);
-  if (b) palace.setBoard(b[1]);
-  if (m && EPISODES[m[1].slice(0, 4)]) {
+  const m = filmPattern(meta).exec(location.hash.slice(1));
+  const b = book.BOARDS.find((x) => location.hash === `#${x.id}`);
+  if (b) palace.setBoard(b.id);
+  if (m && EPISODES[parentOf(m[1])]) {
     try { await loadEpisode(m[1]); } catch (e) { page.dataset.loadError = String(e?.message ?? e); }
     const f = filmOf(m[1]); showFilm(f);
     mode = 'episode'; palace.show(false); filmEl.hidden = false; f.root.hidden = false;

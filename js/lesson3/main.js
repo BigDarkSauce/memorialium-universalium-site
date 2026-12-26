@@ -10,7 +10,7 @@ import { createFreeCam } from '../cinema/freecam.js';
 import { fit } from '../cinema/camera.js';
 import { glyphPoints } from '../cinema/glyphs.js';
 import { smooth } from '../core/cinema/ease.js';
-import { STATIONS } from '../cinema/catalog.js';
+import { bookById, filmHref, DEFAULT_BOOK } from '../cinema/books/index.js';
 import { createSets } from './sets.js';
 import { readLesson, start, next, back, go, answer, reveal, stateOf } from './lesson.js';
 
@@ -61,8 +61,10 @@ async function boot() {
   const mapBtn = el('button', 'l3-btn', { type: 'button', 'aria-expanded': 'false', title: 'The whole reasoning (M)', text: 'Map' });
   const freeBtn = el('button', 'l3-btn', { type: 'button', 'aria-pressed': 'false', title: 'Turn around the set (F)', text: 'Free view' });
   // The film of this lesson's station (the palace's catalog ties each station to its lesson); the palace if none.
-  const station = STATIONS.find((st) => new URL(st.lesson.href, location.href).searchParams.get('unit') === unit && course === 'geb');
-  const filmLink = el('a', 'l3-btn l3-btn--link', { href: station ? `./cinema.html#${station.episode}` : './cinema.html', title: station ? `Watch ${station.title}` : 'The memory palace', text: station ? 'Watch the film' : 'Films' });
+  // A course that is a book of the palace (js/cinema/books/index.js) links to that book's films; any other to the default palace.
+  const bookMeta = bookById(course); const book = bookMeta ? await bookMeta.load() : null;
+  const station = book?.STATIONS.find((st) => st.episode && new URL(st.lesson.href, location.href).searchParams.get('unit') === unit) ?? null;
+  const filmLink = el('a', 'l3-btn l3-btn--link', { href: station ? filmHref(course, station.episode) : filmHref(bookMeta ? course : DEFAULT_BOOK), title: station ? `Watch ${station.title}` : 'The memory palace', text: station ? 'Watch the film' : 'Films' });
   // The way back: the Memorialium (library.html), where the book's memento stands.
   const home = el('a', 'l3-btn l3-btn--link', { href: './library.html', title: 'Back to the Memorialium', text: '‹ Library' });
   tools.append(mapBtn, freeBtn, filmLink, home); top.append(titleEl, qbar, tools);

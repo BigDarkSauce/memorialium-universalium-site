@@ -4,13 +4,13 @@
  * loop drawn as a braid of three threads. The board drifts slowly and turns under a drag; stations are DOM buttons pinned
  * to their place each frame; a list, a station card and the concept index give the same choices without the picture.
  *
- *   createPalace(host, { n, watched(), onOpen(stationId, t) }) ->
+ *   createPalace(host, { book, meta, n, watched(), onOpen(stationId, t) }) ->
  *     { frame(now), place(project), setBoard(id), board(), select(id), stationAt(id), formOf(boardId), cameraAt(now),
  *       openIndex(), closePanels(), show(on), busy(now) }
+ * book is a book module (js/cinema/books/<id>.js: BOARDS, STATIONS, stationById, conceptIndex, paletteOf, castOf) and meta its
+ * registry entry (js/cinema/books/index.js); boards alternate their turning, and a board with no station yet shows the
+ * palace being built.
  */
-import { BOARDS, STATIONS, conceptIndex, stationById } from './catalog.js';
-import { paletteOf } from './palettes.js';
-import { castOf } from './casts.js';
 import { TONE, grain } from './episodes/ep01-forms.js';
 import { clockText } from './player.js';
 
@@ -25,23 +25,27 @@ function el(tag, cls, attrs = {}) {
 }
 
 /** The staircase of a board: dir is +1 (Part I, turning one way) or -1 (Part II, the other). */
-function geometry(dir, a0) {
+function geometry(dir, a0, count = 8) {
   const at = (u) => { const a = a0 + dir * Math.PI * 2 * TURNS * u; return { a, p: [R * Math.sin(a), Y0 + RISE * u, R * Math.cos(a)] }; };
-  const stations = Array.from({ length: 8 }, (_, i) => at(0.05 + (0.9 * i) / 7));
+  const stations = Array.from({ length: count }, (_, i) => at(count > 1 ? 0.05 + (0.9 * i) / (count - 1) : 0.5));
   const top = at(1).p; const foot = at(0).p;
   const c1 = [top[0] * 0.35, top[1] + 3.4, top[2] * 0.35]; const c2 = [foot[0] * 0.2, foot[1] - 3.0, foot[2] * 0.2];
   const loop = (u) => { const v = 1 - u; return [0, 1, 2].map((d) => v * v * v * top[d] + 3 * v * v * u * c1[d] + 3 * v * u * u * c2[d] + u * u * u * foot[d]); };
   return { at, stations, loop };
 }
 
-const BOARD_GEO = { part1: geometry(1, -0.35), part2: geometry(-1, 0.35) };
+/** The palette of a board by its tone: gold (GEB's Part I) or light (its Part II). */
 const PALETTE = {
-  part1: { step: TONE.sand, strands: [TONE.gold, TONE.sand, TONE.ember], ring: TONE.sand, core: TONE.light },
-  part2: { step: TONE.light, strands: [TONE.light, TONE.thread, TONE.shadow.map((x) => x * 2.4)], ring: TONE.light, core: TONE.thread },
+  gold: { step: TONE.sand, strands: [TONE.gold, TONE.sand, TONE.ember], ring: TONE.sand, core: TONE.light },
+  light: { step: TONE.light, strands: [TONE.light, TONE.thread, TONE.shadow.map((x) => x * 2.4)], ring: TONE.light, core: TONE.thread },
 };
+/** Each board's staircase: the first turns one way, the next the other, and so on; as many stations as stand on it. */
+function boardGeometry(book) {
+  return Object.fromEntries(book.BOARDS.map((b, k) => [b.id, geometry(k % 2 === 0 ? 1 : -1, k % 2 === 0 ? -0.35 : 0.35, Math.max(1, book.STATIONS.filter((s) => s.board === b.id).length))]));
+}
 
-function buildForm(n, boardId, watched) {
-  const g = BOARD_GEO[boardId]; const pal = PALETTE[boardId];
+function buildForm(book, geo, n, boardId, watched) {
+  const { STATIONS } = book; const g = geo[boardId]; const pal = PALETTE[book.BOARDS.find((b) => b.id === boardId)?.tone] ?? PALETTE.gold;
   const pos = new Float32Array(n * 3); const col = new Float32Array(n * 3); let i = 0;
   const put = (p, tone, k) => { pos.set(p, i * 3); const b = k * (0.75 + 0.4 * grain(i, 61)); col[i * 3] = tone[0] * b; col[i * 3 + 1] = tone[1] * b; col[i * 3 + 2] = tone[2] * b; i += 1; };
   for (let s = 0; s < STEPS; s += 1) {
@@ -76,17 +80,19 @@ function buildForm(n, boardId, watched) {
   return { pos, col };
 }
 
-export function createPalace(host, { n = 12000, watched = () => new Set(), onOpen = () => {}, deeperOf = async () => [], onOpenDeep = () => {} } = {}) {
+export function createPalace(host, { book, meta, building = null, others = [], n = 12000, watched = () => new Set(), onOpen = () => {}, deeperOf = async () => [], onOpenDeep = () => {} } = {}) {
+  const { BOARDS, STATIONS, conceptIndex, stationById, paletteOf, castOf } = book;
+  const BOARD_GEO = boardGeometry(book);
   const cache = new Map();
-  const formOf = (boardId) => { const w = watched(); const key = `${boardId}:${[...w].sort().join(',')}`; if (!cache.has(key)) cache.set(key, { key, form: buildForm(n, boardId, w) }); return cache.get(key); };
-  let board = 'part1'; let fromBoard = 'part1'; let switchAt = -1e9; let selected = null;
+  const formOf = (boardId) => { const w = watched(); const key = `${boardId}:${[...w].sort().join(',')}`; if (!cache.has(key)) cache.set(key, { key, form: buildForm(book, BOARD_GEO, n, boardId, w) }); return cache.get(key); };
+  let board = BOARDS[0].id; let fromBoard = board; let switchAt = -1e9; let selected = null;
   let angle = 0.2; let target = null; let dragging = null; let lastNow = 0; let moved = true;
 
   // ---- DOM ----------------------------------------------------------------------------------------------------
   const root = el('div', 'cine-palace');
   const top = el('header', 'cine-palace__top');
   const name = el('div', 'cine-palace__name');
-  name.append(el('p', 'cine-palace__kicker', { text: 'Gödel, Escher, Bach · a memory palace' }));
+  name.append(el('p', 'cine-palace__kicker', { text: `${meta.title} · a memory palace` }));
   const tabs = el('div', 'cine-tabs', { role: 'tablist', 'aria-label': 'Boards' });
   const tabBtns = BOARDS.map((b) => { const t = el('button', 'cine-tab', { type: 'button', role: 'tab', 'aria-selected': String(b.id === board), 'data-board': b.id, text: b.title }); t.addEventListener('click', () => setBoard(b.id)); tabs.append(t); return t; });
   name.append(tabs);
@@ -125,8 +131,9 @@ export function createPalace(host, { n = 12000, watched = () => new Set(), onOpe
 
   function renderCard() {
     const st = selected ? stationById(selected) : null;
+    if (!st && !STATIONS.some((s) => s.board === board)) { renderBuilding(); return; }
     cardEl.hidden = !st; if (!st) return;
-    cardEl.replaceChildren();
+    cardEl.replaceChildren(); delete cardEl.dataset.building;
     const close = el('button', 'cine-x', { type: 'button', 'aria-label': 'Close', text: '×' });
     close.addEventListener('click', () => select(null));
     cardEl.append(close, el('p', 'cine-station__kicker', { text: BOARDS.find((b) => b.id === st.board).title }), el('h2', 'cine-station__title', { text: st.title }), el('p', 'cine-station__blurb', { text: st.blurb }));
@@ -153,6 +160,19 @@ export function createPalace(host, { n = 12000, watched = () => new Set(), onOpe
     if (pal) cardEl.append(paletteSection(pal));
   }
 
+  /** A board on which no station stands yet: the staircase is drawn, and the card says the palace is being built. */
+  function renderBuilding() {
+    cardEl.hidden = false; cardEl.dataset.building = 'true'; cardEl.replaceChildren();
+    cardEl.append(el('p', 'cine-station__kicker', { text: [meta.author, meta.subtitle].filter(Boolean).join(' · ') || meta.title }),
+      el('h2', 'cine-station__title', { text: meta.title }),
+      el('p', 'cine-station__blurb', { text: building?.lead ?? 'This palace is being built.' }));
+    if (building?.note) cardEl.append(el('p', 'cine-panel__note', { text: building.note }));
+    const acts = el('div', 'cine-station__acts');
+    acts.append(el('p', 'cine-station__soon', { text: 'Stations in preparation.' }));
+    for (const o of others) acts.append(el('a', 'cine-link', { href: o.href, text: `Visit the palace of ${o.title}` }));
+    cardEl.append(acts);
+  }
+
   /** The station's metaphor palette: what physical behaviour the idea shares, the anchors by domain, and the cast. */
   function paletteSection(pal) {
     const sec = el('section', 'cine-palette', { 'aria-label': 'Physical anchors' });
@@ -177,7 +197,9 @@ export function createPalace(host, { n = 12000, watched = () => new Set(), onOpe
     close.addEventListener('click', () => closePanels());
     index.append(close, el('h2', 'cine-panel__h', { id: 'cine-index-h', text: 'Index of concepts' }), el('p', 'cine-panel__note', { text: 'Every idea of the course, with the station that tells it. Times open the film at that moment.' }));
     const ul = el('ul', 'cine-index__list');
-    for (const e of conceptIndex()) {
+    const entries = conceptIndex();
+    if (!entries.length) index.append(el('p', 'cine-panel__note', { text: 'No concept is indexed yet: the stations of this palace are still being built.' }));
+    for (const e of entries) {
       const st = stationById(e.station); const b = el('button', 'cine-index__item', { type: 'button' });
       b.append(el('span', 'cine-index__c', { text: e.concept }), el('span', 'cine-index__m', { text: `${st.title} · ${BOARDS.find((x) => x.id === e.board).short}` }), el('span', 'cine-index__t', { text: e.t !== undefined ? clockText(e.t) : 'soon' }));
       b.dataset.live = String(e.t !== undefined);

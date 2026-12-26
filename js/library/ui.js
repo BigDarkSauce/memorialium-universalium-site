@@ -5,15 +5,15 @@
  * receives the owner's intents through `on`.
  *
  *   createUI(root, on) -> { render(arr, view), place(project, view), announce(text), doorsPanel(memento | null), setFree(on),
- *                          focusNiche(key), searchInput, dialogs }
+ *                          focusNiche(key), searchInput, dialogs, confirmRemoveWing(wingId), offerUndo(text, undo, secs) }
  *   on: { go(key), back(), carry(id), putBack(), rename(id, name), move(id, key), pick(id|null), add({ name, kind, key }),
- *         remove(id), nameTier(t, name), nameAisle(a, name), search(q), exportFile(), importFile(file), free(), overview(),
+ *         remove(id), removeWing(wingId, intoWingId?) (throws a plain RangeError to refuse), nameTier(t, name), nameAisle(a, name), search(q), exportFile(), importFile(file), free(), overview(),
  *         turn(step) }   (turn: on a narrow screen the overview faces three aisles at a time; step -1 or +1)
  * A press goes to the niche whose centre on the screen is nearest the pointer (js/core/library/pick.js), so a far niche is
  * as easy to touch as a near one.
  */
 import { NICHES, TIERS, AISLES, nicheKey, parseKey, GEO, radiusOf, ledgeY, angleOf, step } from '../core/library/theatre.js';
-import { at, byId, wingById, freeNiches, KINDS, MAX_NAME } from '../core/library/arrangement.js';
+import { at, byId, wingById, freeNiches, removalOf, KINDS, MAX_NAME } from '../core/library/arrangement.js';
 import { styleOf } from '../core/library/wings.js';
 import { doorsOf } from './doors.js';
 import { nearest } from '../core/library/pick.js';
@@ -241,16 +241,23 @@ export function createUI(root, on) {
 
   // ---- dialogs -----------------------------------------------------------------------------------------------------
   const dlg = el('dialog', 'lib-dialog'); root.append(dlg);
-  function dialog(title, build, okText, ok) {
-    dlg.replaceChildren();
+  /** opts: { cancelText, kind (a modifier class), hue (the wing's colour as --wing), danger (the action button warns),
+   *  focusCancel (a removal opens on its safe answer) }. Returns { go, err } so the dialog can enable and explain. */
+  function dialog(title, build, okText, ok, opts = {}) {
+    dlg.replaceChildren(); dlg.className = `lib-dialog${opts.kind ? ` lib-dialog--${opts.kind}` : ''}`;
+    if (opts.hue) dlg.style.setProperty('--wing', opts.hue); else dlg.style.removeProperty('--wing');
     const form = el('form', 'lib-dialog__form', { method: 'dialog' });
     form.append(el('h2', 'lib-dialog__h', { text: title }));
     const err = el('p', 'lib-dialog__err', { role: 'alert' });
-    const first = build(form);
-    const row = el('div', 'lib-card__row'); const cancel = btn('lib-btn--ghost', 'Cancel'); const go = el('button', 'lib-btn lib-btn--go', { type: 'submit', text: okText });
+    const row = el('div', 'lib-card__row'); const cancel = btn('lib-btn--ghost lib-dialog__cancel', opts.cancelText ?? 'Cancel');
+    const go = el('button', `lib-btn lib-btn--go lib-dialog__go${opts.danger ? ' lib-btn--danger' : ''}`, { type: 'submit', text: okText });
+    const ctl = { go, err };
+    const first = build(form, ctl);
     cancel.addEventListener('click', () => dlg.close()); row.append(go, cancel); form.append(err, row);
-    form.addEventListener('submit', (e) => { e.preventDefault(); try { ok(form); dlg.close(); } catch (x) { err.textContent = x.message; } });
-    dlg.append(form); dlg.showModal(); first?.focus(); first?.select?.();
+    form.addEventListener('submit', (e) => { e.preventDefault(); if (go.disabled) return; try { ok(form); dlg.close(); } catch (x) { err.textContent = x.message; } });
+    dlg.append(form); dlg.showModal();
+    if (opts.focusCancel) cancel.focus(); else { first?.focus(); first?.select?.(); }
+    return ctl;
   }
   const field = (form, label, input) => { const l = el('label', 'lib-field'); l.append(el('span', null, { text: label }), input); form.append(l); return input; };
   function openRename(m) {
@@ -282,9 +289,8 @@ export function createUI(root, on) {
       for (let a = 0; a < AISLES; a += 1) ain.push(field(g2, `Aisle ${a + 1}`, el('input', 'lib-input', { value: W().aisles[a], maxlength: String(MAX_NAME), required: '' })));
       f.append(g1, g2);
       if (arr.wings.length > 1) {
-        const empty = !arr.mementos.some((m) => m.wing === w0.id);
-        const down = btn('lib-btn--ghost', 'Take this wing down…', { title: empty ? '' : 'Move its mementos to other wings first' }); down.disabled = !empty;
-        down.addEventListener('click', () => { dlg.close(); confirmWingDown(w0); });
+        const down = btn('lib-btn--ghost', 'Remove this wing…', { title: 'It asks first, and moves any mementos into another wing' });
+        down.addEventListener('click', () => { dlg.close(); confirmRemoveWing(w0.id); });
         f.append(down);
       }
       return wname;
@@ -302,8 +308,65 @@ export function createUI(root, on) {
       return choice;
     }, 'Send it', () => on.toWing(m.id, choice.value));
   }
-  function confirmWingDown(w) {
-    dialog(`Take down ${badge(w)}?`, (f) => { f.append(el('p', 'lib-dialog__note', { text: 'The wing is empty; its theatre is taken down and the ring closes up. Its style returns to the next wing raised.' })); return null; }, 'Take it down', () => on.removeWing(w.id));
+  /**
+   * Removing a wing always asks. The dialog names the wing (its numeral, sign, name and colour) and how many mementos it
+   * holds. An empty wing: Remove / Keep. A wing with mementos: move them all into another wing (its free niches; a wing
+   * without room for all says so and cannot be chosen), then remove; or keep the wing. Nothing is ever deleted unseen.
+   */
+  function confirmRemoveWing(id) {
+    const w = wingById(arr, id); if (!w) return null;
+    const s = styleOf(w.style); const plan = removalOf(arr, id);
+    if (plan.last) { announceLast(w); return null; }
+    const own = arr.mementos.filter((m) => m.wing === id);
+    const called = w.name.replace(/^The /, 'the ');
+    const plural = (k) => `${k} memento${k === 1 ? '' : 's'}`;
+    let choice = null;
+    const head = (f) => {
+      const seal = el('div', 'lib-wingseal');
+      seal.append(el('span', 'lib-wingseal__sign', { text: s.sign, 'aria-hidden': 'true' }),
+        el('span', 'lib-wingseal__text', { text: `${s.numeral} · ${w.name}` }), el('span', 'lib-wingseal__stone', { text: s.stone }));
+      f.append(seal, el('p', 'lib-dialog__count', { text: own.length ? `It holds ${plural(own.length)}.` : 'It holds no mementos.' }));
+    };
+    const opts = { cancelText: 'Keep', kind: 'wing', hue: s.hue, danger: true, focusCancel: true };
+    if (!own.length) {
+      return dialog(`Remove ${called}?`, (f) => {
+        head(f); f.append(el('p', 'lib-dialog__note', { text: 'Its theatre is taken down and the ring closes up round the rotunda. Its style returns to the next wing raised.' }));
+        return null;
+      }, 'Remove', () => on.removeWing(id), opts);
+    }
+    return dialog(`Remove ${called}?`, (f, ctl) => {
+      head(f);
+      const list = el('ul', 'lib-dialog__list');
+      for (const m of own.slice(0, 5)) list.append(el('li', null, { text: m.name }));
+      if (own.length > 5) list.append(el('li', 'lib-dialog__more', { text: `and ${own.length - 5} more` }));
+      f.append(list, el('p', 'lib-dialog__note', { text: 'Its mementos are not thrown away: they move into another wing, keeping their niche where it is free there, and then the wing comes down. Or keep the wing.' }));
+      choice = field(f, 'Move them into', el('select', 'lib-input lib-dialog__into'));
+      for (const t of plan.targets) {
+        const tw = wingById(arr, t.id);
+        choice.append(el('option', null, { value: t.id, text: `${styleOf(tw.style).sign} ${badge(tw)} — ${t.fits ? `${t.free} free niches` : `only ${t.free} free: not enough room`}` }));
+      }
+      const best = plan.targets.find((t) => t.fits); if (best) choice.value = best.id;
+      const check = () => {
+        const t = plan.targets.find((x) => x.id === choice.value);
+        ctl.go.disabled = !t?.fits;
+        ctl.err.textContent = t?.fits ? '' : `${badge(wingById(arr, t.id))} has only ${t.free} free niche${t.free === 1 ? '' : 's'} for these ${plural(own.length)}: choose another wing, or make room first.`;
+        if (!best) ctl.err.textContent = `No other wing has room for all ${plural(own.length)}. Make room, or raise a new wing first; nothing is removed.`;
+      };
+      choice.addEventListener('change', check); queueMicrotask(check);
+      return choice;
+    }, `Move ${own.length} and remove`, () => on.removeWing(id, choice.value), opts);
+  }
+  function announceLast(w) { live.textContent = ''; live.textContent = `${badge(w)} is the last wing; it cannot be removed.`; }
+
+  // ---- a few seconds to take an action back -----------------------------------------------------------------------------
+  const undoBar = el('div', 'lib-undo', { hidden: '', role: 'status' }); root.append(undoBar);
+  let undoTimer = null;
+  function offerUndo(text, undo, secs = 8) {
+    clearTimeout(undoTimer); undoBar.replaceChildren(); undoBar.hidden = false;
+    const b = btn('lib-btn--go', 'Undo');
+    b.addEventListener('click', () => { clearTimeout(undoTimer); undoBar.hidden = true; undo(); });
+    undoBar.append(el('span', null, { text }), b);
+    undoTimer = setTimeout(() => { undoBar.hidden = true; }, secs * 1000);
   }
   function confirmRemove(m) {
     dialog(`Remove “${m.name}”?`, (f) => { f.append(el('p', 'lib-dialog__note', { text: 'The jar is taken out of the theatre. Export first if you want to keep a copy of the arrangement.' })); return null; }, 'Remove', () => on.remove(m.id));
@@ -381,7 +444,7 @@ export function createUI(root, on) {
     turn: (d) => on.turn(d),
     get picking() { return picking; },
     get focused() { return focused; },
-    search, dialogOpen: () => dlg.open,
+    search, dialogOpen: () => dlg.open, confirmRemoveWing, offerUndo,
     rename: (m) => openRename(m),
   };
 }
