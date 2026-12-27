@@ -15,7 +15,7 @@ export default P('rf01', 'A function is a rule with exactly one output per input
     C('exponential and logarithm', 'stepping stones', 'sand', 'rf01:stones',
       ['exponential and logarithm', 'sand doubling on each stepping stone', 'rf01.stones', 'The last stones crumble under impossible sand heights: a real quantity cannot double forever, so the picture stops at a ceiling (preview of saturation).']),
     C('threshold and the four fates', 'weir', 'stone', 'rf01:weir',
-      ['threshold and the four fates', 'a stone weir and four lipped rings', 'rf01.weir', 'A caption notes the pools lose the water they spill, unlike a cell\'s signal; the runs are labelled numerical (RK4, dt = 0.01), checked in ch05.']),
+      ['threshold and the four fates', 'a stone weir and four lipped rings', 'rf01.weir', 'A caption notes the pools lose the water they spill, unlike a cell\'s signal; the runs are labelled numerical (RK4, dt = 0.01), checked in foundations episode 5.']),
     C('the sigmoid', 'sluice gate', 'iron', 'rf01:gate',
       ['the sigmoid', 'an iron sluice gate lifted by a float', 'rf01.gate', 'A bucket beside it fills and saturates without the slow start; a label: "saturating is not sigmoid".']),
     C('Gaussians and the hat', 'sand dune', 'sand', 'rf01d1:dunes',

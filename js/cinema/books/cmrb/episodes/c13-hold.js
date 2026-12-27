@@ -28,7 +28,7 @@ export const SNOW_HOLD = Object.freeze({
   title: 'Your turn: turn your eyes, trust the copy, place the obstacle',
   goal: 'Turn your eyes at 1°/s or more, raise the copy until the false focus at 10 m is within 1°, and place the obstacle so the walker swerves past the goal\'s side.',
   start: Object.freeze({ omega: 0, g: 0, obstacle: 14 }),
-  camera: Object.freeze({ pos: [0.0, 5.4, 7.6], look: [0.0, -1.2, -0.6] }),
+  camera: Object.freeze({ pos: [0.0, 5.4, 7.6], look: [0.0, -1.2, -0.6], phone: Object.freeze({ look: [-1.1, -1.5, 0.7], span: 7.2 }) }),
   dials: Object.freeze([
     Object.freeze({ id: 'omega', label: 'eye turn ω', min: 0, max: 2, step: 0.25, unit: '°/s' }),
     Object.freeze({ id: 'g', label: 'copy gain g', min: 0, max: 1, step: 0.1 }),
@@ -54,7 +54,7 @@ export const SNOW_HOLD = Object.freeze({
       ...walker('hd-w', STEER.WC, input.heading),
       ...poles('hd-p', input),
       ...ruler('hd-ru', RC, 0.15, shifts, { span: 12 }),
-      summits('hd-sum', input),
+      ...summits('hd-sum', input),
       ...steerSlate(),
     ];
   },

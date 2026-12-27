@@ -46,6 +46,14 @@ function inRod(q, { a, b, thick = 0.05 }) {
   return u > end && u < 1 - end && Math.hypot(...q.map((x, i) => x - a[i] - u * d[i])) < thick - MEET;
 }
 
+/** Is a point in the hollow of a turned vessel? Going outward from it, its wall is met twice (inner face, outer face) or not at all;
+ *  from inside solid material the profile is met once. An upright turned part only. */
+function inHollow(q, { pos = [0, 0, 0], profile }) {
+  const r = Math.hypot(q[0] - pos[0], q[2] - pos[2]); const y = q[1] - pos[1];
+  const met = profile.slice(1).filter(([r2, y2], i) => { const [r1, y1] = profile[i]; return (y1 > y) !== (y2 > y) && r1 + ((y - y1) * (r2 - r1)) / (y2 - y1) > r; });
+  return met.length % 2 === 0;
+}
+
 /** Built objects are named `${object}-${part}`; two objects clash when points of one lie inside a solid part of the other. */
 const objectOf = (id) => id.replace(/-[^-]*$/, '');
 /** Ids of two parts (`sm-desk`, `sm-lamp`) all fall into one object, `sm`, which hides what runs into what: here each is its own. */
@@ -57,7 +65,7 @@ export function clashes(pieces, { sample, groupOf = objectOf, ignore = /floor|sl
     if (groupOf(a.id) === groupOf(b.id) || !boxesNear(a, b, 0)) continue;
     const mid = b.lo.map((x, d) => (x + b.hi[d]) / 2); const half = b.lo.map((x, d) => (b.hi[d] - x) / 2 - 0.015);
     if (b.p.rot?.some((r) => Math.abs(r) > 0.05) || !['slab', 'lathe', 'bar', 'disc'].includes(b.p.kind)) continue;
-    const round = b.p.kind === 'lathe'; const inside = a.pts.filter((q) => (b.p.kind !== 'bar' || inRod(q, b.p)) && (round ? Math.hypot(q[0] - mid[0], q[2] - mid[2]) < half[0] * 0.6 && Math.abs(q[1] - mid[1]) < half[1] : [0, 1, 2].every((d) => Math.abs(q[d] - mid[d]) < half[d]))).length;
+    const round = b.p.kind === 'lathe'; const inside = a.pts.filter((q) => (b.p.kind !== 'bar' || inRod(q, b.p)) && (round ? Math.hypot(q[0] - mid[0], q[2] - mid[2]) < half[0] * 0.6 && Math.abs(q[1] - mid[1]) < half[1] && !inHollow(q, b.p) : [0, 1, 2].every((d) => Math.abs(q[d] - mid[d]) < half[d]))).length;
     const key = [groupOf(a.id), groupOf(b.id)].sort().join(' × '); const share = inside / a.pts.length;
     if (inside > 2 && share > (out.get(key)?.share ?? 0)) out.set(key, { a: a.id, b: b.id, share });
   }

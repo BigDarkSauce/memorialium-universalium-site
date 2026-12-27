@@ -22,5 +22,5 @@ export default P('gf06', 'Two collections have the same size when they can be pa
     C('the set nobody names', 'jar', 'glass', 'gf06d2:d-set',
       ['the set nobody names', 'a jar of slips no list can name', 'gf06d2.d-set', 'A caption under the tally: "a check of every map up to four elements, a proof for every set only by the argument"; beyond n = 4 the tally greys out.']),
     C('the ladder of sizes', 'staircase', 'stone', 'gf06d2:ladder',
-      ['the ladder of sizes', 'a staircase whose every step is a larger infinity', 'gf06d2.ladder', 'A caption under the tally: "a check of every map up to four elements, a proof for every set only by the argument"; beyond n = 4 the tally greys out.']),
+      ['the ladder of sizes', 'a staircase whose every step is a larger infinity', 'gf06d2.ladder', 'A staircase ends at a top step in sight; the ladder of sizes has no top, since every set has a strictly larger power set, so no drawn staircase reaches its end.']),
   ]);

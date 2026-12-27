@@ -14,6 +14,7 @@
  */
 import { indexOf, part } from '../../../dive-kit.js';
 import * as V from './c13-values.js';
+import { phonedAt } from './c13-kit.js';
 
 const { f1, f2, f3, mn } = V;
 const at = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
@@ -35,7 +36,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.4, say: 'The best design for one job is the worst for the other.' },
         { at: 29.5, say: 'One front end feeds both; they split at MT: MT− and MT+.' },
       ],
-      camera: [at(0, [0.0, 4.4, 8.2], [0.0, -1.0, 0], 10), at(16, [0.8, 3.8, 8.6], [0.2, -0.8, 0], 10), at(32, [-0.2, 1.6, 9.6], [-0.2, -0.1, 0], 10)],
+      camera: phonedAt([at(0, [0.0, 4.4, 8.2], [0.0, -1.0, 0], 10), at(16, [0.8, 3.8, 8.6], [0.2, -0.8, 0], 10), at(32, [-0.2, 1.6, 9.6], [-0.2, -0.1, 0], 10)], [[0, [0.0, 0.6, -1.6], 6.4], [4.6, [3.2, -0.5, 1.9], 3.8], [9.0, [-3.4, -0.5, 1.9], 4.0], [13.4, [0.0, 0.6, -1.6], 6.4], [17.8, [3.2, -0.5, 1.9], 3.8], [26.4, [0.0, 0.6, -1.6], 6.4], [29.5, [0.0, -0.8, 1.2], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.8, dur: 1.4, stagger: 0.3 }, { at: 22.4, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our field: twelve patches, MT+ width 38°', up: 0.86 },
     },
@@ -51,7 +52,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.4, say: 'Two back-extended streaks meet there: heading lives in the pattern.' },
         { at: 29.5, say: 'A gust adds the flakes\' own fall: the burst point smears.' },
       ],
-      camera: [at(0, [-0.4, 0.6, 9.6], [-0.4, 0.2, 0], 9.8), at(16, [0.2, 0.8, 9.2], [0.0, 0.2, 0], 9.8), at(32, [-0.4, 0.6, 9.6], [-0.4, 0.2, 0], 9.8)],
+      camera: phonedAt([at(0, [-0.4, 0.6, 9.6], [-0.4, 0.2, 0], 9.8), at(16, [0.2, 0.8, 9.2], [0.0, 0.2, 0], 9.8), at(32, [-0.4, 0.6, 9.6], [-0.4, 0.2, 0], 9.8)], [[0, [-2.25, 0.3, 0], 5.0], [4.6, [2.65, 0.45, -0.3], 4.8], [13.4, [-2.25, 0.1, 0], 5.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }, { at: 29.8, dur: 1.0, stagger: 0.2 }],
     },
     {
@@ -66,7 +67,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.4, say: `g = 0.9 leaves ${f2(V.RESID09.shiftDeg)}° at 10 m; g = 0.8 leaves ${f2(V.RESID08.shiftDeg)}°.` },
         { at: 29.5, say: 'One depth only: the ticks collapse to one sharp, wrong point.' },
       ],
-      camera: [at(0, [-0.4, 0.4, 9.8], [-0.4, 0.0, 0], 9.8), at(16, [-0.6, 0.2, 9.4], [-0.6, -0.2, 0], 9.8), at(32, [-0.4, 0.4, 9.8], [-0.4, 0.0, 0], 9.8)],
+      camera: phonedAt([at(0, [-0.4, 0.4, 9.8], [-0.4, 0.0, 0], 9.8), at(16, [-0.6, 0.2, 9.4], [-0.6, -0.2, 0], 9.8), at(32, [-0.4, 0.4, 9.8], [-0.4, 0.0, 0], 9.8)], [[0, [-2.25, 0.35, 0], 5.0], [4.6, [2.65, 0.45, -0.3], 4.8], [13.4, [-2.1, -0.9, 0.2], 4.4], [17.8, [-2.25, 0.4, 0], 5.0], [22.2, [2.65, 0.45, -0.3], 4.8], [26.4, [-1.7, -1.0, 0.2], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }, { at: 29.8, dur: 1.0, stagger: 0.2 }],
       model: { text: 'small-angle forms; our snow', up: 0.86 },
     },
@@ -82,7 +83,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.4, say: 'The outflow copy removes Ω: the pure expansion (k, 0) returns.' },
         { at: 30.0, say: 'Move the centre off the fovea and the arrows bend.' },
       ],
-      camera: [at(0, [0.0, 1.0, 10.4], [0.0, 0.5, 0], 10.2), at(17, [0.4, 1.2, 10.0], [0.2, 0.5, 0], 10.2), at(33, [0.0, 1.0, 10.4], [0.0, 0.5, 0], 10.2)],
+      camera: phonedAt([at(0, [0.0, 1.0, 10.4], [0.0, 0.5, 0], 10.2), at(17, [0.4, 1.2, 10.0], [0.2, 0.5, 0], 10.2), at(33, [0.0, 1.0, 10.4], [0.0, 0.5, 0], 10.2)], [[0, [0.0, 2.5, -0.6], 4.6], [4.6, [-2.6, 0.0, 0], 3.8], [9.0, [0.0, 2.5, -0.6], 4.6], [17.8, [2.3, 0.0, 0], 4.2], [22.2, [0.0, 2.5, -0.6], 4.6], [26.4, [2.3, 0.3, 0], 4.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 17.8, dur: 1.0, stagger: 0.2 }, { at: 26.6, dur: 1.0, stagger: 0.2 }, { at: 30.2, dur: 1.0, stagger: 0.2 }],
       model: { text: `our plate: k = ${V.K}/s, radii ${0.15} to ${1.25}`, up: 0.86 },
     },
@@ -98,7 +99,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.4, say: 'Graziano\'s 57 MSTd cells crowd near expansion: forward travel is common.' },
         { at: 30.4, say: 'A real vane drinks wind through a wide funnel, not one gust.' },
       ],
-      camera: [at(0, [0.0, 1.4, 10.2], [0.0, 0.0, 0], 10), at(17, [0.6, 2.0, 9.6], [0.2, -0.2, 0], 10), at(34, [0.0, 1.4, 10.2], [0.0, 0.0, 0], 10)],
+      camera: phonedAt([at(0, [0.0, 1.4, 10.2], [0.0, 0.0, 0], 10), at(17, [0.6, 2.0, 9.6], [0.2, -0.2, 0], 10), at(34, [0.0, 1.4, 10.2], [0.0, 0.0, 0], 10)], [[0, [0.5, 0.2, -0.5], 6.9]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.8, dur: 1.4, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }, { at: 25.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our vanes: 12 cells every 30°, width 61°; our ground plane', up: 0.86 },
     },
@@ -112,7 +113,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.8, say: `Add a leak: the eye settles at ${f2(V.LEAKY.e)}, slipping ${f2(V.LEAKY.slip)}°/s forever.` },
         { at: 22.0, say: 'So slip alone cannot hold pursuit: the second dive goes on.' },
       ],
-      camera: [at(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.6), at(26, [0.4, 1.2, 9.6], [0.2, 0.3, 0], 9.6)],
+      camera: phonedAt([at(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.6), at(26, [0.4, 1.2, 9.6], [0.2, 0.3, 0], 9.6)], [[0, [-1.9, 0.0, 0.2], 4.6], [9.0, [2.7, 2.1, -0.6], 5.0], [13.4, [2.8, -0.2, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 17.8, dur: 1.2, stagger: 0.3 }],
       model: { text: `our loop: g = ${V.PG}/s, leak ${V.PL}/s`, up: 0.86 },
     },
@@ -129,7 +130,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 30.6, say: 'Our Phase 2 note said one summit near 47°: the truth is two.' },
         { at: 34.8, say: 'Your turn: turn your eyes, trust the copy, place the obstacle.' },
       ],
-      camera: [at(0, [0.3, 1.6, 9.6], [0.1, 0.0, 0], 10), at(4, [0.0, 5.4, 7.6], [0.0, -1.2, -0.6], 10), at(20, [0.8, 5.0, 7.8], [0.2, -1.2, -0.6], 10), at(40, [0.0, 5.4, 7.6], [0.0, -1.2, -0.6], 10)],
+      camera: phonedAt([at(0, [0.3, 1.6, 9.6], [0.1, 0.0, 0], 10), at(4, [0.0, 5.4, 7.6], [0.0, -1.2, -0.6], 10), at(20, [0.8, 5.0, 7.8], [0.2, -1.2, -0.6], 10), at(40, [0.0, 5.4, 7.6], [0.0, -1.2, -0.6], 10)], [[0, [0.2, -1.2, 0.8], 5.6], [9.0, [0.0, 0.5, -3.0], 6.6], [13.4, [0.0, -1.4, 0.8], 5.6], [26.4, [0.6, -1.2, 0.5], 6.0], [30.6, [0.0, 0.5, -3.0], 6.6], [34.8, [0.2, -1.2, 0.8], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.2, stagger: 0.3 }, { at: 17.9, dur: 1.0, stagger: 0.2 }, { at: 20.0, dur: 1.0, stagger: 0.2 }, { at: 22.4, dur: 1.0, stagger: 0.2 }, { at: 26.6, dur: 1.2, stagger: 0.3 }, { at: 34.9, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our widths 20° and 10°, obstacle 0.6', up: 0.86 },
       hold: { at: 39.0, id: 'snow-and-sand' },
@@ -143,7 +144,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 13.4, say: 'Ground: the same peak shift; whether VIP talks to the amygdala is open.' },
         { at: 17.8, say: 'Next: c14, the laminar cortex.' },
       ],
-      camera: [at(0, [0.0, 5.0, 8.0], [0.0, -0.8, -0.4], 10), at(4.5, [0.0, 1.0, 10.0], [0.0, 0.2, 0], 9.5), at(22, [0.0, 1.4, 11.0], [0.0, 0.3, 0], 10)],
+      camera: phonedAt([at(0, [0.0, 5.0, 8.0], [0.0, -0.8, -0.4], 10), at(4.5, [0.0, 1.0, 10.0], [0.0, 0.2, 0], 9.5), at(22, [0.0, 1.4, 11.0], [0.0, 0.3, 0], 10)], [[0, [0.0, 0.0, 0], 8.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],

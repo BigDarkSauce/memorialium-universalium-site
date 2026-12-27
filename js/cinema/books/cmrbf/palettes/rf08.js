@@ -19,5 +19,5 @@ export default P('rf08', 'The state is a point that flows along arrows; the arro
     C('linearisation and its blind spot', 'lens', 'glass', 'rf08:lens',
       ['linearisation and its blind spot', 'a brass-rimmed lens over a relief map', 'rf08.lens', 'Under the lens both marbles look identical (circles); pulled back, one shrinks inward, one spreads: the linear view could not tell them apart.']),
     C('the Gierer-Meinhardt reaction', 'hearth', 'fire', 'rf08d1:hearth',
-      ['the Gierer-Meinhardt reaction', 'a fire that makes its own smothering ash', 'rf08d1.hearth', 'A draught through the hearth would spread ash unevenly; a note says that spreading is diffusion, which this station does not include, and points to ch12.']),
+      ['the Gierer-Meinhardt reaction', 'a fire that makes its own smothering ash', 'rf08d1.hearth', 'A draught through the hearth would spread ash unevenly; a note says that spreading is diffusion, which this station does not include, and points to foundations episode 12.']),
   ]);

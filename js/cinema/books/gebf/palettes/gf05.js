@@ -20,9 +20,9 @@ export default P('gf05', 'Everything later is built from collections and arrows 
     C('a relation', 'thread', 'thread', 'gf05d1:pegs',
       ['a relation', 'threads strung between brass pegs on a board', 'gf05d1.pegs', 'A chain x→y→z without its shortcut thread glows amber with the caption "transitivity is a rule about chains: the board does not enforce it".']),
     C('an equivalence', 'knot', 'thread', 'gf05d1:bundles',
-      ['an equivalence', 'the same threads knotted into bundles', 'gf05d1.bundles', 'A chain x→y→z without its shortcut thread glows amber with the caption "transitivity is a rule about chains: the board does not enforce it".']),
+      ['an equivalence', 'the same threads knotted into bundles', 'gf05d1.bundles', 'A knot could tie one thread into two bundles, but an element belongs to exactly one class: the bundles are fixed by the relation, not by how the threads happen to be tied.']),
     C('an isomorphism', 'dial', 'brass', 'gf05d2:gear',
       ['an isomorphism', 'a brass dial geared to a stone square', 'gf05d2.gear', 'A caption beside the shaft: "no physical link is needed: any bijection that preserves + is an isomorphism"; the shaft fades to a dotted thread.']),
     C('an invariant refusing an isomorphism', 'gear', 'brass', 'gf05d2:jam',
-      ['an invariant refusing an isomorphism', 'the toggle machine jamming on the dial', 'gf05d2.jam', 'A caption beside the shaft: "no physical link is needed: any bijection that preserves + is an isomorphism"; the shaft fades to a dotted thread.']),
+      ['an invariant refusing an isomorphism', 'the toggle machine jamming on the dial', 'gf05d2.jam', 'A jammed machine looks like a broken gear, but nothing could be fixed: no isomorphism exists, because the element orders 1, 2, 2, 2 and 1, 4, 2, 4 differ; the refusal is a theorem, not a fault.']),
   ]);

@@ -16,6 +16,22 @@ import * as V from './c13-values.js';
 
 export { floor, slate, FLOOR_Y, set, lab, win, at, every, clamp, clamp01, mix, hash, txt, ease, textWidth };
 export const FY = FLOOR_Y + 0.04;
+/** A label's alpha over several caption spans [a, b): it fades in just after a and out just before b (b = Infinity: to the end). */
+export const spans = (l, ...ws) => Math.max(0, ...ws.map(([a, b]) => win(l, a + 0.2, a + 0.8, b - 0.4, b)));
+// ---- standing pieces (the repair: every object stands on the floor or on something that does) ------------------------------
+import { easel, plinth, rod, slateUp, ownSet, phonedAt, FT } from './c12-kit.js';
+export { easel, plinth, rod, slateUp, ownSet, phonedAt, FT };
+/** A wooden trestle bench: a plank whose upper face is at topY, from x0 to x1, depth d, on two legs at its ends. */
+export function bench(id, { x, topY, z, d = 0.36, from, to }) {
+  const [x0, x1] = x; const s = sh(from, to); const wood = { material: 'wood', channel: 1 };
+  return [
+    { id: `${id}-plank`, kind: 'slab', ...wood, pos: [(x0 + x1) / 2, topY - 0.025, z], size: [x1 - x0, 0.05, d], g: 40, ...s },
+    ...[x0 + 0.12, x1 - 0.12].flatMap((px, i) => [
+      { id: `${id}-leg${'LR'[i]}`, kind: 'bar', ...wood, a: [px, FT, z], b: [px, topY - 0.05, z], thick: 0.04, g: 14, ...s },
+      { id: `${id}-foot${'LR'[i]}`, kind: 'slab', ...wood, pos: [px, FT + 0.025, z], size: [0.1, 0.05, d], g: 10, ...s },
+    ]),
+  ];
+}
 const sh = (from, to, alpha) => ({ ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}), ...(alpha !== undefined ? { alpha } : {}) });
 const frac = (x) => x - Math.floor(x);
 
@@ -64,6 +80,8 @@ export function screen(id, c, S, { w = 0.5, h = 0.32, from, to } = {}) {
   return [
     { id: `${id}-gl`, kind: 'slab', material: 'stone', channel: 1, tint: '#111827', pos: [c[0], c[1], c[2] - 0.08], size: [W, Hh, 0.03], g: 120, k: 0.3, ...sh(from, to) },
     { id: `${id}-fr`, kind: 'tubes', material: 'iron', channel: 1, paths: [corners], thick: 0.04, straight: true, g: 90, ...sh(from, to) },
+    // two iron posts on flat feet carry the frame's lower corners
+    ...[-1, 1].flatMap((k) => rod(`${id}-post${k < 0 ? 'L' : 'R'}`, [c[0] + k * (W / 2 - 0.25), c[1] - Hh / 2 - 0.03, c[2]], { thick: 0.045, ...sh(from, to) })),
   ];
 }
 

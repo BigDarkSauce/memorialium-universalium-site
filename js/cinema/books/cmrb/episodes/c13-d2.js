@@ -11,7 +11,8 @@ import * as V from './c13-values.js';
 import * as H from '../../../../core/cmrb/heading.js';
 import { and as bitAnd } from '../../../../core/cmrb/art.js';
 import { A, G } from '../palettes/kit.js';
-import { floor, slate, FY, set, lab, win, at as cam, every, clamp, clamp01, mix, hash, ease, txt } from './c13-kit.js';
+import { floor, slate, FY, set, lab, win, at as cam, every, clamp, clamp01, mix, hash, ease, txt, ownSet, rod, phonedAt, FT, spans } from './c13-kit.js';
+import { board } from '../../../../core/cinema/props.js';
 
 const { f2, f3 } = V;
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
@@ -36,7 +37,7 @@ export const PLAY = Object.freeze({
         { at: 26.0, say: 'Other signals: target position, acceleration, velocity memory, an efference copy.' },
         { at: 29.6, say: 'The bearer has gears for a face: circuits, not intentions.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 10.0], [0.0, 0.3, 0], 9.8), cam(33, [0.5, 1.4, 9.6], [0.2, 0.3, 0], 9.8)],
+      camera: phonedAt([cam(0, [0.0, 1.2, 10.0], [0.0, 0.3, 0], 9.8), cam(33, [0.5, 1.4, 9.6], [0.2, 0.3, 0], 9.8)], [[0, [-2.0, 0.1, 0.3], 4.6], [18.0, [2.5, 2.0, -0.6], 4.6], [22.2, [2.45, -0.3, 0], 4.8], [29.6, [-2.8, -0.4, 0.3], 4.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 18.0, dur: 1.2, stagger: 0.3 }, { at: 29.8, dur: 1.0, stagger: 0.2 }],
       model: { text: `our loop: g = ${V.PG}/s, T = ${V.PT}°/s, leak ${V.PL}/s`, up: 0.86 },
     },
@@ -52,7 +53,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: `Copy gain 0.9: the target seems ${f2(V.EXTRA.perceivedTarget)}°/s; a still ground drifts ${f2(V.EXTRA.backgroundDrift)}°/s.` },
         { at: 29.8, say: 'Only the eye turns; the rower travels. There the picture stops.' },
       ],
-      camera: [cam(0, [0.0, 2.4, 9.6], [0.0, -0.3, 0], 10), cam(33, [0.6, 2.0, 9.8], [0.3, -0.3, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 2.4, 9.6], [0.0, -0.3, 0], 10), cam(33, [0.6, 2.0, 9.8], [0.3, -0.3, 0], 10)], [[0, [-1.8, -1.2, 0.5], 4.6], [9.0, [0.6, 1.95, -0.8], 5.0], [13.4, [2.7, 0.3, 0.2], 3.8], [22.2, [-1.4, -1.0, 0.5], 5.0], [26.6, [0.6, 1.95, -0.8], 5.0], [29.8, [-1.8, -1.2, 0.5], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.2, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }, { at: 26.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our arithmetic: target 10°/s; our copy gain 0.9', up: 0.86 },
     },
@@ -68,7 +69,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: `Without the off-surround: ${list(V.ART_EXCITE)}; noise survives and is learned.` },
         { at: 29.8, say: 'Errors near 1.5° (dots, Yosemite), 3° (video): within the human 1 to 3°.' },
       ],
-      camera: [cam(0, [0.4, 2.2, 9.7], [0.2, -0.3, 0], 10), cam(6, [0.0, 3.2, 9.0], [0.0, -0.4, 0], 10), cam(33, [0.5, 2.8, 9.4], [0.2, -0.4, 0], 10)],
+      camera: phonedAt([cam(0, [0.4, 2.2, 9.7], [0.2, -0.3, 0], 10), cam(6, [0.0, 3.2, 9.0], [0.0, -0.4, 0], 10), cam(33, [0.5, 2.8, 9.4], [0.2, -0.4, 0], 10)], [[0, [-1.2, -1.6, 0.4], 5.0], [4.6, [1.6, 2.2, -1.4], 4.8], [9.0, [3.6, 0.0, 0], 4.2], [17.8, [-1.2, -1.0, 0.4], 5.0], [22.4, [3.3, -1.3, -0.7], 3.8], [29.8, [-1.2, -1.4, 0.4], 5.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.3 }, { at: 18.0, dur: 1.4, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our rates ε = 0.1, λ = 1; our four-cell template', up: 0.86 },
     },
@@ -85,7 +86,7 @@ export const CREDIT = Object.freeze({
 // =============================================== smooth pursuit ============================================================
 const BEARER = [-3.2, -0.9, 0.3]; const GO = [0.6, -1.3, 0]; const GW = 3.4; const GH = 2.0;
 const gx = (t) => GO[0] + (t / 1.0) * GW; const gy = (v) => GO[1] + (v / 10) * GH;
-const spSet = set('sp', (l) => {
+const spSet = ownSet('sp', (l) => {
   const fa = 0.5 + 0.35 * Math.sin(l * 0.5) + (l > 9 && l < 9.6 ? 0.25 : 0); const lag = l < 9 ? 0 : 0.06;
   const fly = [BEARER[0] + 3.0 * Math.cos(fa), BEARER[1] + 3.0 * Math.sin(fa), BEARER[2]];
   const beam = [BEARER[0] + 2.8 * Math.cos(fa - lag), BEARER[1] + 2.8 * Math.sin(fa - lag), BEARER[2]];
@@ -93,23 +94,24 @@ const spSet = set('sp', (l) => {
   const pts = Array.from({ length: 31 }, (_, i) => { const t = (i / 30) * Math.max(0.02, show); return [gx(t), gy(H.pursuit(t, { g: V.PG, T: V.PT, l: V.PL }).e), GO[2] + 0.05]; });
   return [
     floor('sp-floor', { size: [12, 0.06, 5] }),
-    { id: 'sp-arm', kind: 'bar', material: 'brass', channel: 1, a: [BEARER[0], FY, BEARER[2]], b: BEARER, thick: 0.05, g: 30 },
-    { id: 'sp-lamp', kind: 'lens', material: 'glass', channel: 2, pos: BEARER, radius: 0.25, thick: 0.22, g: 60 },
+    { id: 'sp-lamp-arm', kind: 'bar', material: 'brass', channel: 1, a: [BEARER[0], FY, BEARER[2]], b: [BEARER[0], BEARER[1] - 0.23, BEARER[2]], thick: 0.05, g: 30 },
+    { id: 'sp-lamp-glass', kind: 'lens', material: 'glass', channel: 2, pos: BEARER, radius: 0.25, thick: 0.22, g: 60 },
     { id: 'sp-beam', kind: 'bar', material: 'glass', channel: 3, a: BEARER, b: beam, thick: 0.05, g: 60 },
-    { id: 'sp-fly', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.07, points: [fly], g: 16 },
+    { id: 'sp-fly', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.07, points: [fly], g: 16, float: 'a firefly in flight' },
     { id: 'sp-embers', kind: 'cloud', material: 'ember', body: false, g: 280, k: 1.2, points: (j) => { const a = 0.15 + 0.75 * hash(j, 11); return [BEARER[0] + 3.0 * Math.cos(a), BEARER[1] + 3.0 * Math.sin(a) + (hash(j, 13) - 0.5) * 0.12, BEARER[2]]; } },
     { id: 'sp-gears', kind: 'gear', material: 'brass', channel: 2, pos: [BEARER[0] - 0.4, BEARER[1] + 0.7, BEARER[2]], radius: 0.28, teeth: 10, angle: l * 0.8, thick: 0.1, g: 60, from: 3 },
+    ...board('sp-graph', { pos: [GO[0] + GW / 2 + 0.1, GO[1] + GH / 2 + 0.15, -0.09], size: [GW + 0.7, GH + 0.7], floorY: FT, from: 2 }).pieces,
     { id: 'sp-axes', kind: 'tubes', material: 'chalk', channel: 1, straight: true, thick: 0.014, g: 60, from: 2, paths: [[[GO[0], gy(10) + 0.3, 0], [GO[0], GO[1], 0], [GO[0] + GW + 0.2, GO[1], 0]], [[GO[0], gy(10), 0], [GO[0] + GW, gy(10), 0]], [[GO[0], gy(V.LEAKY.e), 0], [GO[0] + GW, gy(V.LEAKY.e), 0]]] },
     { id: 'sp-curve', kind: 'tubes', material: 'iron', channel: 2, paths: [pts], thick: 0.025, g: 80, from: 2 },
-    ...slate('sp-slate', [2.5, 1.85, -0.6], [
+    ...slate('sp-slate', [2.5, 2.0, -0.6], [
       { text: 'de/dt = g s − l e,   s = T − e' },
       { text: '0 = g (T − e*) − l e*', from: 2 },
       { text: `e* = gT/(g + l) = ${f2(V.LEAKY.e)},  s* = ${f2(V.LEAKY.slip)}`, from: 2 },
     ], { h: 0.16 }),
   ];
 }, (l, end) => [
-  lab('T', 'target 10°/s', [gx(1) + 0.2, gy(10) + 0.2, 0.2], { tone: 'light', size: 'xs', alpha: end(18.4) }),
-  lab('s', `slip ${f2(V.LEAKY.slip)}°/s stays`, [gx(1) + 0.2, gy(V.LEAKY.e) - 0.3, 0.2], { tone: 'ember', size: 'xs', alpha: end(22.4) }),
+  lab('T', 'target 10°/s', [gx(1) + 0.2, gy(10) + 0.2, 0.2], { tone: 'light', size: 'xs', alpha: spans(l, [18.0, 29.6]) }),
+  lab('s', `slip ${f2(V.LEAKY.slip)}°/s stays`, [gx(1) + 0.2, gy(V.LEAKY.e) - 0.3, 0.2], { tone: 'ember', size: 'xs', alpha: spans(l, [22.2, 29.6]) }),
   lab('spem', 'accurate beyond 30°/s (Lisberger and colleagues)', [BEARER[0] + 1.2, FY - 0.25, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.6, 9.0) }),
   lab('circ', 'LIP, FEF, colliculus · FPA, MT, MST · shared: cerebellum, NRTP', [BEARER[0] + 1.2, FY - 0.25, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 13.6, 14.2, 17.4, 17.8) }),
   lab('brk', 'no one aims: gains and signals only', [BEARER[0] + 1.2, FY - 0.25, 1.0], { tone: 'ember', size: 'xs', alpha: end(30.0) }),
@@ -118,22 +120,23 @@ const spSet = set('sp', (l) => {
 // =============================================== predictive pursuit ========================================================
 const DIAL = [2.6, 0.6, 0.2]; const eyeAt = (l) => 10 * clamp01((l - 13.6) / 6.0);
 const needle = (id, c, v, len, mat, o = {}) => ({ id, kind: 'bar', material: mat, channel: 2, a: c, b: [c[0] + len * Math.cos(Math.PI - (v / 10) * Math.PI), c[1] + len * Math.sin(Math.PI - (v / 10) * Math.PI), c[2] + 0.04], thick: 0.025, g: 24, ...o });
-const ppSet = set('pp', (l) => {
+const ppSet = ownSet('pp', (l) => {
   const eye = eyeAt(l); const d = H.predictiveDrive({ target: V.PT, eye }); const boat = -3.2 + 0.25 * eye; const lamp = -1.0 + 0.0 * l;
   return [
     floor('pp-floor', { size: [12, 0.06, 5] }),
     { id: 'pp-bed', kind: 'slab', material: 'glass', channel: 1, tint: '#1f4e6a', pos: [-1.6, FY + 0.02, 0.3], size: [7.0, 0.03, 1.8], g: 120, k: 0.5 },
     ...[-3, 0].map((x, i) => ({ id: `pp-r${i}`, kind: 'water', material: 'water', channel: 2, pos: [x, FY + 0.05, 0.3], radius: 0.85, ripples: 2, g: 100 })),
     { id: 'pp-reeds', kind: 'cloud', material: 'leaf', body: false, g: 260, k: 1, points: (j) => [-4.8 + hash(j, 21) * 6.4 - (eye * 0.06), FY + 0.1 + hash(j, 23) * 0.5, -1.6 + hash(j, 27) * 0.3] },
-    { id: 'pp-boat', kind: 'slab', material: 'wood', channel: 1, tint: '#9a6a42', pos: [boat, FY + 0.15, 0.6], size: [1.1, 0.22, 0.4], g: 60 },
+    { id: 'pp-boat-hull', kind: 'slab', material: 'wood', channel: 1, tint: '#9a6a42', pos: [boat, FY + 0.15, 0.6], size: [1.1, 0.22, 0.4], g: 60 },
     { id: 'pp-lamp', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.1, points: [[lamp, FY + 0.3, 0.2]], g: 16 },
-    { id: 'pp-ratchet', kind: 'gear', material: 'iron', channel: 2, pos: [boat + 0.55, FY + 0.35, 0.6], radius: 0.16, teeth: 9, angle: -eye * 0.2, thick: 0.08, g: 40 },
-    { id: 'pp-dial', kind: 'disc', material: 'brass', channel: 1, pos: DIAL, radius: 0.85, thick: 0.06, g: 80 },
+    { id: 'pp-boat-ratchet', kind: 'gear', material: 'iron', channel: 2, pos: [boat + 0.55, FY + 0.35, 0.6], radius: 0.16, teeth: 9, angle: -eye * 0.2, thick: 0.08, g: 40 },
+    { id: 'pp-dial-face', kind: 'disc', material: 'brass', channel: 1, pos: DIAL, radius: 0.85, thick: 0.06, g: 80 },
+    ...rod('pp-dial-stand', [DIAL[0], DIAL[1] - 0.84, DIAL[2] - 0.05], { mat: 'brass', thick: 0.04 }),
     txt('pp-d0', '0', [DIAL[0] - 1.05, DIAL[1], DIAL[2] + 0.1], { h: 0.16, ink: 'chalk' }),
     txt('pp-d10', '10°/s', [DIAL[0] + 1.3, DIAL[1], DIAL[2] + 0.1], { h: 0.16, ink: 'chalk' }),
-    needle('pp-n1', DIAL, d.targetSlip, 0.7, 'iron'),
-    needle('pp-n2', DIAL, d.backgroundSlip, 0.6, 'iron', { tint: '#6c7b8a' }),
-    needle('pp-sum', DIAL, d.drive, 0.8, 'gold', { channel: 3 }),
+    needle('pp-dial-n1', DIAL, d.targetSlip, 0.7, 'iron'),
+    needle('pp-dial-n2', DIAL, d.backgroundSlip, 0.6, 'iron', { tint: '#6c7b8a' }),
+    needle('pp-dial-sum', DIAL, d.drive, 0.8, 'gold', { channel: 3 }),
     ...slate('pp-slate', [0.6, 1.95, -0.8], [
       { text: 'target slip = T − e,   background slip = e' },
       { text: 'MSTv drive = (T − e) + e = T', from: 1 },
@@ -143,7 +146,7 @@ const ppSet = set('pp', (l) => {
 }, (l, end) => {
   const eye = eyeAt(l); const d = H.predictiveDrive({ target: V.PT, eye });
   return [
-    lab('dl', `eye ${f2(eye)}: target ${f2(d.targetSlip)} + background ${f2(d.backgroundSlip)} = ${f2(d.drive)}°/s`, [DIAL[0], DIAL[1] - 1.15, 0.4], { tone: 'gold', size: 'sm', alpha: end(13.8) }),
+    lab('dl', `eye ${f2(eye)}: target ${f2(d.targetSlip)} + background ${f2(d.backgroundSlip)} = ${f2(d.drive)}°/s`, [DIAL[0], DIAL[1] - 1.15, 0.4], { tone: 'gold', size: 'sm', alpha: spans(l, [13.4, 22.2]) }),
     lab('okn', 'OKN: the eye pulled toward the large-field motion', [-2.0, FY + 1.35, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.6, 9.0) }),
     lab('les', 'MT lesion: retinotopic deficit · MST lesion: directional · MST keeps firing when the target vanishes', [-1.0, FY + 1.35, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 22.6, 23.2, 26.0, 26.4) }),
     lab('brk', 'in pursuit the background slips by rotation alone', [-2.0, FY + 1.35, 1.0], { tone: 'ember', size: 'xs', alpha: end(30.0) }),
@@ -158,8 +161,8 @@ function filing(j) {
   const radial = Math.atan2(z - PLATE[2], x - PLATE[0]); const noisy = radial + (hash(j, 37) - 0.5) * 2.6; const agrees = Math.abs(Math.sin((noisy - radial) / 2)) < 0.38;
   return { x, z, radial, noisy, agrees };
 }
-const haSet = set('ha', (l) => {
-  const drop = ease((l - 18.0) / 2.0); const match = ease((l - 22.4) / 2.0);
+const haSet = ownSet('ha', (l) => {
+  const drop = ease((l - 18.0) / 2.0); const lowering = drop < 0.999 ? { float: 'being lowered onto the plate' } : {}; const match = ease((l - 22.4) / 2.0);
   const kept = []; const gone = [];
   for (let j = 0; j < N; j += 1) {
     const f = filing(j); const a = f.agrees ? mix(f.noisy, f.radial, match) : f.noisy; const len = 0.12;
@@ -172,18 +175,19 @@ const haSet = set('ha', (l) => {
     { id: 'ha-plate', kind: 'slab', material: 'glass', channel: 1, pos: PLATE, size: [4.6, 0.04, 2.6], g: 160, k: 0.3 },
     { id: 'ha-keep', kind: 'tubes', material: 'iron', channel: 2, paths: kept, thick: 0.014, straight: true, g: 120 },
     { id: 'ha-gone', kind: 'tubes', material: 'iron', channel: 2, paths: gone, thick: 0.014, straight: true, g: 80, alpha: 1 - 0.85 * match },
-    { id: 'ha-sten', kind: 'grid', material: 'brass', channel: 3, pos: [PLATE[0], PLATE[1] + 2.4 - 2.1 * drop, PLATE[2]], rot: [Math.PI / 2, 0, 0], xs: [-2.0, -1.0, 0, 1.0, 2.0], ys: [-1.1, -0.4, 0.4, 1.1], thick: 0.02, g: 100, from: 2 },
+    { id: 'ha-sten', kind: 'grid', material: 'brass', channel: 3, ...lowering, pos: [PLATE[0], PLATE[1] + 2.4 - 2.35 * drop, PLATE[2]], rot: [Math.PI / 2, 0, 0], xs: [-2.0, -1.0, 0, 1.0, 2.0], ys: [-1.1, -0.4, 0.4, 1.1], thick: 0.02, g: 100, from: 2 },
+    ...board('ha-graph', { pos: [3.6, 0.0, -0.09], size: [3.8, 2.2], floorY: FT, from: 1, to: 2 }).pieces,
     { id: 'ha-gate', kind: 'tubes', material: 'chalk', channel: 3, paths: [gate], thick: 0.02, g: 60, from: 1, to: 2 },
     { id: 'ha-gax', kind: 'tubes', material: 'chalk', channel: 1, paths: [[[2.0, 0.9, 0], [2.0, -0.9, 0], [5.2, -0.9, 0]]], thick: 0.012, straight: true, g: 40, from: 1, to: 2 },
     ...V.ART_MATCH.map((x, i) => ({ id: `ha-c${i}`, kind: 'bar', material: 'gold', channel: 3, a: [2.4 + i * 0.6, FY, -0.8], b: [2.4 + i * 0.6, FY + 0.05 + 0.6 * mix(1, x, match), -0.8], thick: 0.08, g: 20, from: 3 })),
     ...slate('ha-slate', [1.6, 2.2, -1.4], [
       { text: 'dz/dt = ε (1 − z) − λ I z,   output I z' },
       { text: `z* = ε/(ε + λI):  steady ${f3(V.TRANSIENT_STEADY)}`, from: 1 },
-      { text: 'x_i = [b_i (1 + t_i) − max t]+', from: 3 },
+      { text: 'xᵢ = [bᵢ (1 + tᵢ) − max t]⁺', from: 3 },
     ], { h: 0.16 }),
   ];
 }, (l, end) => [
-  lab('cells', `MT+ cells, input (1,1,1,1), template (1,1,0,0) → ${list(V.ART_MATCH)}`, [3.3, FY + 1.0, -0.6], { tone: 'gold', size: 'xs', alpha: end(22.6) }),
+  lab('cells', `MT+ cells, input (1,1,1,1), template (1,1,0,0) → ${list(V.ART_MATCH)}`, [3.3, FY + 1.0, -0.6], { tone: 'gold', size: 'xs', alpha: spans(l, [22.4, 29.8]) }),
   lab('tr', 'transient output after a step', [3.6, 1.1, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 17.4, 17.8) }),
   lab('learn', 'templates learned from past flow (Cameron, Grossberg, Guenther 1998)', [-1.2, FY + 1.2, 1.6], { tone: 'dim', size: 'xs', alpha: win(l, 18.2, 18.8, 22.0, 22.2) }),
   lab('brk', 'a real stencil is cut by many journeys · how the two streams develop: open', [-1.2, FY + 1.2, 1.6], { tone: 'ember', size: 'xs', alpha: end(30.0) }),

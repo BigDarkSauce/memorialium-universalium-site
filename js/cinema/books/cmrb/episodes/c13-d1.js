@@ -9,7 +9,8 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c13-values.js';
 import * as H from '../../../../core/cmrb/heading.js';
-import { floor, slate, FY, set, lab, win, at as cam, every, clamp, clamp01, mix, hash, ease, txt } from './c13-kit.js';
+import { floor, slate, FY, set, lab, win, at as cam, every, clamp, clamp01, mix, hash, ease, txt, ownSet, easel, rod, phonedAt, FT, spans } from './c13-kit.js';
+import { balance } from '../../../../core/cinema/props.js';
 
 const { f1, f2 } = V;
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
@@ -36,7 +37,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: 'At that width invariance peaks, while heading sensitivity stays level.' },
         { at: 33.6, say: 'Evolution or development set the glass; nobody holds the lantern.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 10.4], [0.0, 0.3, 0], 10), cam(18, [0.6, 1.4, 10.0], [0.3, 0.4, 0], 10), cam(37, [0.0, 1.2, 10.4], [0.0, 0.3, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.2, 10.4], [0.0, 0.3, 0], 10), cam(18, [0.6, 1.4, 10.0], [0.3, 0.4, 0], 10), cam(37, [0.0, 1.2, 10.4], [0.0, 0.3, 0], 10)], [[0, [-2.6, -0.4, 1.0], 5.2], [13.4, [-2.6, -0.6, 1.2], 5.2], [17.8, [1.5, 0.8, -1.0], 6.0], [30.0, [4.0, -0.6, -0.6], 4.0], [33.6, [-2.6, -0.5, 1.2], 5.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.2, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }, { at: 30.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our pooling toy; 52, 61, 77 read off the book\'s Fig 9.14', up: 0.86 },
     },
@@ -51,7 +52,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: 'Tested on random dots, OpenGL Yosemite and driving video in Boston.' },
         { at: 26.0, say: 'Later stages rework earlier ones; a hull\'s planks stay put.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 10.2], [0.0, 0.2, 0], 10), cam(6, [0.0, 2.6, 9.6], [0.0, -0.3, 0], 10), cam(30, [0.6, 2.2, 9.8], [0.3, -0.3, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.4, 10.2], [0.0, 0.2, 0], 10), cam(6, [0.0, 2.6, 9.6], [0.0, -0.3, 0], 10), cam(30, [0.6, 2.2, 9.8], [0.3, -0.3, 0], 10)], [[0, [1.2, 1.7, -1.4], 5.0], [9.0, [-1.6, -1.1, 0], 4.4], [13.4, [1.2, 1.7, -1.4], 5.0], [17.8, [-1.0, -1.1, 0], 4.6], [22.2, [3.3, -1.4, 0.2], 4.4], [26.0, [1.2, -0.8, 0], 6.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.3 }, { at: 17.9, dur: 1.4, stagger: 0.3 }],
     },
     {
@@ -66,7 +67,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Kin to double-opponent colour cells: red-green there, right-left here.' },
         { at: 29.6, say: `A leftward object gives ${V.sg(V.R_LEFT.linear, 0)}; a real cell clamps it at ${V.R_LEFT.R}.` },
       ],
-      camera: [cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.6), cam(33, [0.5, 1.2, 9.6], [0.2, 0.3, 0], 9.6)],
+      camera: phonedAt([cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.6), cam(33, [0.5, 1.2, 9.6], [0.2, 0.3, 0], 9.6)], [[0, [0.0, 1.6, -0.4], 3.6], [4.6, [3.6, 1.85, -0.6], 4.8], [9.0, [0.0, -0.3, 0], 4.2], [22.2, [3.6, 1.85, -0.6], 4.8], [26.4, [0.0, -0.3, 0], 4.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.0, stagger: 0.2 }, { at: 18.0, dur: 1.0, stagger: 0.2 }, { at: 22.4, dur: 1.0, stagger: 0.2 }, { at: 29.8, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our linear form, unit motion energies', up: 0.86 },
     },
@@ -86,7 +87,7 @@ const WALL = [1.5, 0.75, -1.0]; const WW = 5.6; const WH = 3.0;
 const lsx = (sigma) => WALL[0] - WW / 2 + 0.3 + ((Math.log10(sigma) - 1) / (Math.log10(200) - 1)) * (WW - 0.6);
 const lsy = (w) => WALL[1] - WH / 2 + 0.3 + ((w - 40) / 140) * (WH - 0.6);
 const handAt = (l) => (l < 13.4 ? 0 : clamp(ease((l - 13.6) / 8) * 5, 0, 5));
-const svSet = set('sv', (l) => {
+const svSet = ownSet('sv', (l) => {
   const hand = handAt(l); const sel = Math.round(hand); const sigma = SIGMAS[sel];
   const toy = Array.from({ length: 30 }, (_, i) => { const s = 10 * (16 ** (i / 29)); return [lsx(s), lsy(Math.min(180, V.H.pooledWidth(s, V.SPREAD))), WALL[2] + 0.12]; });
   return [
@@ -95,8 +96,11 @@ const svSet = set('sv', (l) => {
       { id: `sv-post${i}`, kind: 'bar', material: 'brass', channel: 1, a: [LX(i) - 1.0, FY, 1.2], b: [LX(i) - 1.0, LY, 1.2], thick: 0.03, g: 20 },
       { id: `sv-gl${i}`, kind: 'lens', material: 'glass', channel: 2, pos: [LX(i) - 1.0, LY + 0.2, 1.2], radius: 0.2, thick: 0.04 + 0.002 * s, g: 40 },
     ]),
-    { id: 'sv-hand', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.09, points: [[LX(0) - 1.0 + hand * 0.95, LY + 0.58, 1.2]], g: 16, from: 1 },
+    // the hand: a gold bead sliding along a brass rail laid across the tops of the glasses
+    { id: 'sv-rail-bar', kind: 'bar', material: 'brass', channel: 1, a: [LX(0) - 1.1, LY + 0.42, 1.2], b: [LX(5) - 0.9, LY + 0.42, 1.2], thick: 0.02, g: 30, from: 1 },
+    { id: 'sv-rail-hand', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.09, points: [[LX(0) - 1.0 + hand * 0.95, LY + 0.53, 1.2]], g: 16, from: 1 },
     { id: 'sv-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#2b2a30', pos: WALL, size: [WW, WH, 0.12], g: 200, k: 0.45 },
+    ...easel('sv-wall-ez', { x: [WALL[0] - WW / 2, WALL[0] + WW / 2], y: [WALL[1] - WH / 2, WALL[1] + WH / 2], z: WALL[2], d: 0.12, floorY: FT }),
     { id: 'sv-axes', kind: 'tubes', material: 'chalk', channel: 2, paths: [[[lsx(10), lsy(180), WALL[2] + 0.1], [lsx(10), lsy(40), WALL[2] + 0.1], [lsx(200), lsy(40), WALL[2] + 0.1]], [[lsx(38), lsy(40), WALL[2] + 0.1], [lsx(38), lsy(61), WALL[2] + 0.1], [lsx(10), lsy(61), WALL[2] + 0.1]]], thick: 0.025, straight: true, g: 80 },
     ...[[10, '10'], [38, '38'], [160, '160']].map(([s, t]) => txt(`sv-x${s}`, t, [lsx(s), lsy(40) - 0.2, WALL[2] + 0.14], { h: 0.13, ink: 'chalk' })),
     ...[[61, '61'], [120, '120']].map(([w, t]) => txt(`sv-y${w}`, t, [lsx(10) - 0.28, lsy(w), WALL[2] + 0.14], { h: 0.13, ink: 'chalk' })),
@@ -112,31 +116,33 @@ const svSet = set('sv', (l) => {
 }, (l, end) => {
   const sel = Math.round(handAt(l)); const s = SIGMAS[sel];
   return [
-    lab('sel', `glass σ = ${s}°: toy width ${f1(V.H.pooledWidth(s, V.SPREAD))}°`, [LX(sel) - 1.0, LY + 0.95, 1.2], { tone: 'gold', size: 'xs', alpha: end(13.8) }),
-    lab('bk', 'rust beads: the book\'s curve, read by eye (52, 61, 77)', [WALL[0], WALL[1] - WH / 2 - 0.25, WALL[2] + 0.3], { tone: 'ember', size: 'xs', alpha: end(18.0) }),
+    lab('sel', `glass σ = ${s}°: toy width ${f1(V.H.pooledWidth(s, V.SPREAD))}°`, [LX(sel) - 1.0, LY + 0.95, 1.2], { tone: 'gold', size: 'xs', alpha: spans(l, [13.4, 17.8], [33.6, Infinity]) }),
+    lab('bk', 'rust beads: the book\'s curve, read by eye (52, 61, 77)', [WALL[0], WALL[1] - WH / 2 - 0.25, WALL[2] + 0.3], { tone: 'ember', size: 'xs', alpha: spans(l, [17.8, 30.0]) }),
     lab('pears', 'Figures 9.12-9.13: one cartoon, two fixations; five fixations on three pears', [-2.4, FY + 2.4, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.6, 9.0) }),
     lab('para', 'heading is where the focus lies: pure invariance would erase it', [-2.4, FY + 2.4, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 9.2, 9.8, 13.0, 13.4) }),
-    lab('g', 'gold: invariance · brass: heading sensitivity (the book\'s panels)', [WALL[0] + WW / 2 + 0.6, FY + 2.3, -0.4], { tone: 'light', size: 'xs', alpha: end(30.2) }),
+    lab('g', 'gold: invariance · brass: heading sensitivity (the book\'s panels)', [WALL[0] + WW / 2 + 0.6, FY + 2.3, -0.4], { tone: 'light', size: 'xs', alpha: spans(l, [30.0, 33.6]) }),
     lab('brk', 'the optimum stays; how each brain reaches it is open', [-2.4, FY + 2.4, 1.0], { tone: 'ember', size: 'xs', alpha: end(33.8) }),
   ];
 });
 
 // =============================================== heading-stars =============================================================
 const DOCK = [-1.6, FY, 0]; const flood = (l) => ease((l - 17.9) / 2.5);
-const hsSet = set('hs', (l) => {
+const hsSet = ownSet('hs', (l) => {
   const fl = flood(l); const sail = ease((l - 21.0) / 6) * 3.4;
-  const hx = DOCK[0] + sail;
+  const hx = DOCK[0] + sail; const afloat = fl > 0.02 ? { float: 'afloat on the flooded dock' } : {};
   return [
     floor('hs-floor', { size: [12, 0.06, 5] }),
     { id: 'hs-wl', kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [DOCK[0], FY + 0.35, -0.9], size: [3.6, 0.7, 0.2], g: 80 },
     { id: 'hs-wr', kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [DOCK[0], FY + 0.35, 0.9], size: [3.6, 0.7, 0.2], g: 80 },
     { id: 'hs-water', kind: 'water', material: 'water', channel: 2, pos: [DOCK[0] + 0.4, FY + 0.05 + 0.4 * fl, 0], radius: 0.4 + 1.4 * fl, ripples: 2, g: 100, from: 2 },
     // the hull (wax tinted as timber), the compass first, then rudder and lookout
-    { id: 'hs-hull', kind: 'slab', material: 'wood', channel: 1, tint: '#9a6a42', pos: [hx, FY + 0.45 + 0.3 * fl, 0], size: [2.2, 0.4, 0.8], g: 120 },
-    { id: 'hs-comp', kind: 'disc', material: 'brass', channel: 2, pos: [hx - 0.4, FY + 0.72 + 0.3 * fl, 0], rot: [Math.PI / 2, 0, 0], radius: 0.24, thick: 0.05, g: 40 },
-    { id: 'hs-needle', kind: 'bar', material: 'iron', channel: 3, a: [hx - 0.4, FY + 0.76 + 0.3 * fl, 0.0], b: [hx - 0.4 + 0.2 * Math.cos(0.4 * Math.sin(l)), FY + 0.76 + 0.3 * fl, -0.2 * Math.sin(0.4 * Math.sin(l))], thick: 0.02, g: 20 },
-    { id: 'hs-rud', kind: 'slab', material: 'iron', channel: 2, pos: [hx - 1.2, FY + 0.45 + 0.3 * fl, 0], size: [0.08, 0.5, 0.4], g: 30, from: 1 },
-    { id: 'hs-mast', kind: 'bar', material: 'brass', channel: 2, a: [hx + 0.5, FY + 0.65 + 0.3 * fl, 0], b: [hx + 0.5, FY + 1.7 + 0.3 * fl, 0], thick: 0.04, g: 30, from: 1 },
+    // dry, the hull rests on two keel blocks; flooded, it floats off them
+    ...[-0.6, 0.6].map((dx, i) => ({ id: `hs-keel-block${'LR'[i]}`, kind: 'slab', material: 'wood', channel: 1, tint: '#6b4a30', pos: [DOCK[0] + dx, (FT + FY + 0.25) / 2, 0], size: [0.3, FY + 0.25 - FT, 0.5], g: 20 })),
+    { id: 'hs-ship-hull', kind: 'slab', material: 'wood', channel: 1, tint: '#9a6a42', pos: [hx, FY + 0.45 + 0.3 * fl, 0], size: [2.2, 0.4, 0.8], g: 120, ...afloat },
+    { id: 'hs-ship-comp', kind: 'disc', material: 'brass', channel: 2, pos: [hx - 0.4, FY + 0.72 + 0.3 * fl, 0], rot: [Math.PI / 2, 0, 0], radius: 0.24, thick: 0.05, g: 40, ...afloat },
+    { id: 'hs-ship-needle', kind: 'bar', material: 'iron', channel: 3, a: [hx - 0.4, FY + 0.76 + 0.3 * fl, 0.0], b: [hx - 0.4 + 0.2 * Math.cos(0.4 * Math.sin(l)), FY + 0.76 + 0.3 * fl, -0.2 * Math.sin(0.4 * Math.sin(l))], thick: 0.02, g: 20, ...afloat },
+    { id: 'hs-ship-rud', kind: 'slab', material: 'iron', channel: 2, pos: [hx - 1.14, FY + 0.45 + 0.3 * fl, 0], size: [0.08, 0.5, 0.4], g: 30, from: 1, ...afloat },
+    { id: 'hs-ship-mast', kind: 'bar', material: 'brass', channel: 2, a: [hx + 0.5, FY + 0.65 + 0.3 * fl, 0], b: [hx + 0.5, FY + 1.7 + 0.3 * fl, 0], thick: 0.04, g: 30, from: 1, ...afloat },
     ...[0, 1, 2].flatMap((i) => [
       { id: `hs-bowl${i}`, kind: 'bowl', material: 'brass', channel: 1, pos: [2.0 + i * 1.3, FY + 0.22, 0.4 - 0.2 * i], radius: 0.55, depth: 0.2, g: 50, from: 2 },
       { id: `hs-basin${i}`, kind: 'water', material: 'water', channel: 2, pos: [2.0 + i * 1.3, FY + 0.18, 0.4 - 0.2 * i], radius: 0.5, ripples: 1 + i, g: 60, from: 2 },
@@ -150,12 +156,12 @@ const hsSet = set('hs', (l) => {
     ], { h: 0.15 }),
   ];
 }, (l, end) => [
-  lab('b0', 'random dots', [2.0, FY - 0.3, 1.0], { tone: 'light', size: 'xs', alpha: end(18.6) }),
-  lab('b1', 'Yosemite (OpenGL)', [3.3, FY - 0.3, 0.8], { tone: 'light', size: 'xs', alpha: end(18.8) }),
-  lab('b2', 'Boston driving video', [4.6, FY - 0.3, 0.6], { tone: 'light', size: 'xs', alpha: end(19.0) }),
+  lab('b0', 'random dots', [2.0, FY - 0.8, 1.0], { tone: 'light', size: 'xs', alpha: spans(l, [22.2, Infinity]) }),
+  lab('b1', 'Yosemite (OpenGL)', [3.3, FY - 0.3, 0.8], { tone: 'light', size: 'xs', alpha: spans(l, [22.2, Infinity]) }),
+  lab('b2', 'Boston driving video', [4.6, FY - 0.8, 0.6], { tone: 'light', size: 'xs', alpha: spans(l, [22.2, Infinity]) }),
   lab('paint', 'painted water on the dock wall: constructed vectors', [DOCK[0], FY + 1.6, -1.0], { tone: 'dim', size: 'xs', alpha: win(l, 9.2, 9.8, 17.4, 17.8) }),
-  lab('clip', 'the clips and the accuracy metric are the authors\' own', [-2.2, FY + 2.3, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 25.6, 26.0) }),
-  lab('brk', 'the compass is quietly reworked as the ship sails', [-2.2, FY + 2.3, 0.6], { tone: 'ember', size: 'xs', alpha: end(26.2) }),
+  lab('clip', 'the clips and the accuracy metric are the authors\' own', [3.3, FY + 0.9, 0.0], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 25.6, 26.0) }),
+  lab('brk', 'the compass is quietly reworked as the ship sails', [0.6, FY + 2.3, 0.6], { tone: 'ember', size: 'xs', alpha: end(26.2) }),
 ]);
 
 // =============================================== double opponent ===========================================================
@@ -164,27 +170,25 @@ const PIV = [0, 0.3, 0]; const ARM = 1.4;
 const DCASES = [V.CASES3[0].m, V.CASES3[1].m, V.CASES3[2].m, V.CASES3[2].m, { Cpref: 0, Canti: 1, Spref: 0, Santi: 0 }];
 const dShot = (l) => (l < 13.6 ? 0 : l < 18.0 ? 1 : l < 22.4 ? 2 : l < 29.8 ? 3 : 4);
 const tiltOf = (k) => { const r = H.tracking(DCASES[k]); return k === 3 ? r.single : k === 4 ? r.R : r.R; };
-const doSet = set('do', (l) => {
+const doSet = ownSet('do', (l) => {
   const k = dShot(l); const u = ease((l - [0.4, 13.6, 18.0, 22.4, 29.8][k]) / 1.0); const tl = mix(tiltOf(Math.max(0, k - 1)), tiltOf(k), k === 0 ? 1 : u);
   // the beam tips toward the left pan (the "excite" pan) by 0.12 rad per unit of R; it never tips past level the other way
   const d = Math.min(0.3, 0.12 * tl); const m = DCASES[k];
-  const le = [PIV[0] - ARM * Math.cos(d), PIV[1] - ARM * Math.sin(d), 0]; const re = [PIV[0] + ARM * Math.cos(d), PIV[1] + ARM * Math.sin(d), 0];
-  const pile = (id, c, hgt, s, o = {}) => ({ id, kind: 'cloud', material: 'sand', body: false, g: 160, k: 1, from: s, to: s + 1, ...o, points: (j) => { const q = Math.sqrt(hash(j, 3)); const a = hash(j, 5) * Math.PI * 2; return [c[0] + 0.24 * q * Math.cos(a), c[1] + Math.max(0.01, hgt) * (1 - q), c[2] + 0.24 * q * Math.sin(a) * 0.5]; } });
+  const bal = balance('do-bal', { pivot: PIV, arm: ARM, tilt: d, floorY: FT, material: 'iron' });
+  const lp = bal.at.left; const rp = bal.at.right;
+  const pile = (id, c, hgt, s, o = {}) => ({ id, kind: 'cloud', material: 'sand', body: false, g: 160, k: 1, from: s, to: s + 1, ...o, points: (j) => { const q = Math.sqrt(hash(j, 3)); const a = hash(j, 5) * Math.PI * 2; return [c[0] + 0.24 * q * Math.cos(a), c[1] + 0.02 + Math.max(0.01, hgt) * (1 - q), c[2] + 0.24 * q * Math.sin(a) * 0.5]; } });
   const leftLoad = (s) => DCASES[s].Cpref + (s === 3 ? 0 : DCASES[s].Santi); const rightLoad = (s) => DCASES[s].Canti + DCASES[s].Spref;
-  const lp = [le[0], le[1] - 0.4, 0]; const rp = [re[0], re[1] - 0.4, 0];
   return [
     floor('do-floor', { size: [12, 0.06, 5] }),
-    { id: 'do-post', kind: 'bar', material: 'iron', channel: 1, a: [PIV[0], FY, 0], b: [PIV[0], PIV[1] - 0.1, 0], thick: 0.05, g: 30 },
-    { id: 'do-beam', kind: 'bar', material: 'iron', channel: 1, a: le, b: re, thick: 0.04, g: 40 },
-    { id: 'do-pl', kind: 'bowl', material: 'iron', channel: 2, pos: lp, radius: 0.32, depth: 0.1, g: 40 },
-    { id: 'do-pr', kind: 'bowl', material: 'iron', channel: 2, pos: rp, radius: 0.32, depth: 0.1, g: 40, alpha: 1 },
-    { id: 'do-stop', kind: 'slab', material: 'iron', channel: 2, pos: [PIV[0] + ARM, PIV[1] - 0.22, 0], size: [0.12, 0.1, 0.12], g: 16, from: 4 },
-    ...DCASES.map((_, s) => pile(`do-sl${s}`, [PIV[0] - ARM, PIV[1] - 0.38, 0], 0.2 * leftLoad(s), s)),
-    ...DCASES.map((_, s) => pile(`do-sr${s}`, [PIV[0] + ARM, PIV[1] - 0.38, 0], 0.2 * rightLoad(s), s)),
+    ...bal.pieces,
+    // the stop: an iron lug on the pillar under the beam, so it never tips past level the other way
+    { id: 'do-stop-lug', kind: 'slab', material: 'iron', channel: 2, pos: [PIV[0] + 0.18, PIV[1] - 0.2, 0], size: [0.24, 0.06, 0.08], g: 16, from: 4 },
+    ...DCASES.map((_, s) => pile(`do-sl${s}`, lp, 0.2 * leftLoad(s), s)),
+    ...DCASES.map((_, s) => pile(`do-sr${s}`, rp, 0.2 * rightLoad(s), s)),
     // the receptive field overhead: centre disc and surround ring, iron, with chalk arrows of the motion in each
-    { id: 'do-c', kind: 'disc', material: 'iron', channel: 1, pos: [0, 2.0, -0.4], radius: 0.32, thick: 0.03, g: 40 },
-    { id: 'do-ring', kind: 'tubes', material: 'iron', channel: 1, paths: [Array.from({ length: 33 }, (_, i) => [0.75 * Math.cos((i / 32) * Math.PI * 2), 2.0 + 0.75 * Math.sin((i / 32) * Math.PI * 2), -0.4])], thick: 0.02, g: 40 },
-    { id: 'do-arr', kind: 'tubes', material: 'chalk', channel: 3, straight: true, thick: 0.02, g: 60, paths: [
+    { id: 'do-c', kind: 'disc', material: 'iron', channel: 1, pos: [0, 2.0, -0.4], radius: 0.32, thick: 0.03, g: 40, float: 'a drawing of the receptive field: centre and surround' },
+    { id: 'do-ring', kind: 'tubes', material: 'iron', channel: 1, paths: [Array.from({ length: 33 }, (_, i) => [0.75 * Math.cos((i / 32) * Math.PI * 2), 2.0 + 0.75 * Math.sin((i / 32) * Math.PI * 2), -0.4])], thick: 0.02, g: 40, float: 'a drawing of the receptive field: centre and surround' },
+    { id: 'do-arr', kind: 'tubes', material: 'chalk', channel: 3, straight: true, thick: 0.02, g: 60, float: 'a drawing of the receptive field: centre and surround', paths: [
       ...(m.Cpref ? [[[-0.18, 2.0, -0.3], [0.18, 2.0, -0.3]]] : []), ...(m.Canti ? [[[0.18, 2.0, -0.3], [-0.18, 2.0, -0.3]]] : []),
       ...(m.Spref ? [[[-1.0, 2.45, -0.3], [-0.6, 2.45, -0.3]], [[0.6, 1.55, -0.3], [1.0, 1.55, -0.3]]] : []),
       ...(m.Santi ? [[[-0.6, 2.45, -0.3], [-1.0, 2.45, -0.3]], [[1.0, 1.55, -0.3], [0.6, 1.55, -0.3]]] : []),
@@ -202,11 +206,11 @@ const doSet = set('do', (l) => {
   const k = dShot(l);
   const names = ['uniform rightward field', 'rightward object, still ground', 'rightward object, leftward ground', 'surround-anti pan removed: single opponency', 'leftward object: clamped at zero'];
   return [
-    lab('case', `${names[k]}: tilt ${f2(tiltOf(k))}`, [0, -1.2, 0.8], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
-    lab('lp', 'left pan: C(pref) + S(anti)', [PIV[0] - ARM, PIV[1] + 0.45, 0.4], { tone: 'light', size: 'xs', alpha: end(4.8) }),
-    lab('rp', 'right pan: C(anti) + S(pref)', [PIV[0] + ARM, PIV[1] + 0.45, 0.4], { tone: 'light', size: 'xs', alpha: end(5.0) }),
-    lab('col', 'colour: (R − G) centre against (R − G) surround marks feature contours', [-3.0, FY + 1.2, 0.8], { tone: 'dim', size: 'xs', alpha: win(l, 26.6, 27.2, 29.2, 29.6) }),
-    lab('brk', 'a balance tips both ways; a cell fires only above zero', [-3.0, FY + 1.2, 0.8], { tone: 'ember', size: 'xs', alpha: end(30.0) }),
+    lab('case', `${names[k]}: tilt ${f2(tiltOf(k))}`, [0, FY - 0.65, 1.0], { tone: 'gold', size: 'sm', alpha: spans(l, [9.0, 22.2], [26.4, Infinity]) }),
+    lab('lp', 'left pan: C(pref) + S(anti)', [PIV[0] - ARM, PIV[1] + 0.45, 0.4], { tone: 'light', size: 'xs', alpha: spans(l, [9.0, 22.2], [26.4, Infinity]) }),
+    lab('rp', 'right pan: C(anti) + S(pref)', [PIV[0] + ARM, PIV[1] + 0.45, 0.4], { tone: 'light', size: 'xs', alpha: spans(l, [9.0, 22.2], [26.4, Infinity]) }),
+    lab('col', 'colour: (R − G) centre against (R − G) surround marks feature contours', [0, FY - 0.3, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 26.6, 27.2, 29.2, 29.6) }),
+    lab('brk', 'a balance tips both ways; a cell fires only above zero', [0, FY - 0.3, 1.0], { tone: 'ember', size: 'xs', alpha: end(30.0) }),
   ];
 });
 
