@@ -16,6 +16,7 @@ import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { birdTiles, mirrorOf, images, groupings, VERBUM, atnCalls, miuStrings, oneEye } from '../../core/geb/zen-cinema.js';
 import { miu } from '../../core/geb/index.js';
 import { at, lab, set, board, tiles, cloud, trail, win, every } from './ep01-parts.js';
+import { drop as rodDown, legs, floated, phonedPlay } from './ep12-stand-e.js';
 
 const FLOOR = -1.9;
 // ---- the numbers ------------------------------------------------------------------------------------------------------
@@ -31,6 +32,7 @@ function bird(c, dir, flap) { // a chevron of two strokes, pointing the way it f
   const w = 0.22; const h = 0.1 + 0.06 * flap;
   return [[c[0] - dir * w, c[1] + h, c[2]], [c[0] + dir * 0.06, c[1], c[2]], [c[0] - dir * w, c[1] - h * 0.3, c[2]]];
 }
+const PAIL = { kind: 'bowl', material: 'brass', channel: 1, pos: [-1.2, -0.6, 0], radius: 1.1, depth: 0.7, g: 200, from: 1 };
 function birds(l) {
   const fly = Math.max(0, l - 6) * 0.12; const flap = Math.sin(l * 6);
   const pos = (t) => { const c = tileAt(t); if (t.i < 2) return c; const d = t.dark ? -1 : 1; return [c[0] + d * fly * (t.i - 1), c[1] + 0.15 * (t.i - 1), c[2]]; };
@@ -38,15 +40,18 @@ function birds(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 200, to: 1 },
     ...TILES.filter((t) => t.i < 2).map((t) => ({ kind: 'slab', material: t.dark ? 'iron' : 'chalk', channel: 1, pos: tileAt(t), size: [TW * 0.98, TH * 0.95, 0.08], g: 30, to: 1 })),
-    { id: 'dark', kind: 'tubes', material: 'iron', channel: 2, paths: TILES.filter((t) => t.i >= 2 && t.dark).map((t) => bird(pos(t), -1, flap)), thick: 0.035, g: 260, to: 1 },
-    { id: 'light', kind: 'tubes', material: 'chalk', channel: 2, paths: TILES.filter((t) => t.i >= 2 && !t.dark).map((t) => bird(pos(t), 1, -flap)), thick: 0.035, g: 260, to: 1 },
+    floated({ id: 'dark', kind: 'tubes', material: 'iron', channel: 2, paths: TILES.filter((t) => t.i >= 2 && t.dark).map((t) => bird(pos(t), -1, flap)), thick: 0.035, g: 260, to: 1 }, 'birds rising out of the field, in flight'),
+    floated({ id: 'light', kind: 'tubes', material: 'chalk', channel: 2, paths: TILES.filter((t) => t.i >= 2 && !t.dark).map((t) => bird(pos(t), 1, -flap)), thick: 0.035, g: 260, to: 1 }, 'birds rising out of the field, in flight'),
     // the pail, its water and the moon in it; then the bottom falls out
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 200, from: 1 },
-    { kind: 'bowl', material: 'brass', channel: 1, pos: [-1.2, -0.6, 0], radius: 1.1, depth: 0.7, g: 200, from: 1 },
+    PAIL,
     { id: 'pailwater', kind: 'water', material: 'water', channel: 2, pos: [-1.2, -1.0 - 0.8 * drop, 0], radius: 0.95, alpha: 1 - drop, g: 200, from: 1 },
-    { id: 'moon', kind: 'disc', material: 'gold', channel: 3, pos: [-1.2, -0.97 - 1.2 * drop, 0], radius: 0.25, thick: 0.02, rot: [Math.PI / 2, 0, 0], alpha: 1 - drop, g: 60, from: 1 },
-    { kind: 'disc', material: 'gold', channel: 3, pos: [1.6, 1.5, -1.6], radius: 0.4, thick: 0.05, g: 80, from: 1 },
+    floated({ id: 'moon', kind: 'disc', material: 'gold', channel: 3, pos: [-1.2, -0.97 - 1.2 * drop, 0], radius: 0.25, thick: 0.02, rot: [Math.PI / 2, 0, 0], alpha: 1 - drop, g: 60, from: 1 }, 'the moon reflected on the water'),
+    floated({ kind: 'disc', material: 'gold', channel: 3, pos: [1.6, 1.5, -1.6], radius: 0.4, thick: 0.05, g: 80, from: 1 }, 'the moon in the night sky'),
     cloud('water', [-1.2, FLOOR + 0.05, 0.2], [1.6, 0.05, 1.0], { g: 200, from: 1 }),
+    // what holds them: two thin rods under the field's lowest row, two thin legs under the pail
+    ...[-1.55, 1.55].map((x, k) => rodDown(`birds-field-leg${k}`, [x, -1.0 - TH * 0.475 + 0.004, 0], { channel: 1, to: 1 })),
+    ...legs('birds-pail', PAIL, { spread: 0.12 }),
   ];
 }
 
@@ -54,6 +59,7 @@ function birds(l) {
 const WEB_R = 1.9; const WC = [0, 0.3, 0];
 const spoke = (k) => (k / DROPS) * Math.PI * 2;
 const dropAt = (k) => [WC[0] + WEB_R * 0.72 * Math.cos(spoke(k)), WC[1] + WEB_R * 0.72 * Math.sin(spoke(k)), 0.05];
+const RAIL = { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.6, 0.6], size: [3.8, 0.12, 0.5], g: 120, from: 1 };
 function dew(l) {
   const beat = Math.floor((l - 14) / 0.5); const grouping = l < 20 ? 3 : 2;
   const beads = Array.from({ length: 6 }, (_, k) => [-1.4 + k * 0.5 + Math.floor(k / grouping) * 0.25, -1.45, 0.6]);
@@ -64,9 +70,12 @@ function dew(l) {
     ] },
     { kind: 'spheres', material: 'glass', channel: 2, points: Array.from({ length: DROPS }, (_, k) => dropAt(k)), radius: 0.16, g: 240 },
     { kind: 'spheres', material: 'water', channel: 2, points: Array.from({ length: 24 }, (_, k) => { const a = spoke(k) + 0.13; const r = 0.6 + (k % 3) * 0.4; return [WC[0] + r * Math.cos(a), WC[1] + r * Math.sin(a), 0.03]; }), radius: 0.05, g: 120 },
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.6, 0.6], size: [3.8, 0.12, 0.5], g: 120, from: 1 },
+    RAIL,
     { id: 'beats', kind: 'spheres', material: 'brass', channel: 2, points: beads, radius: 0.12, g: 80, from: 1 },
     { id: 'tap', kind: 'spheres', material: 'gold', channel: 3, points: [beads[((beat % 6) + 6) % 6].map((x, d) => (d === 1 ? x + 0.25 : x))], radius: 0.07, alpha: l > 14 ? 1 : 0, g: 30, from: 1 },
+    // what holds them: two thin posts at the ends of the web's side threads, two thin legs under the stone rail
+    ...[-WEB_R, WEB_R].map((x, k) => rodDown(`dew-web-post${k}`, [WC[0] + x, WC[1], 0], { channel: 1 })),
+    ...legs('dew-rail', RAIL),
   ];
 }
 
@@ -85,13 +94,20 @@ function gates(l) {
     { kind: 'bar', material: 'iron', channel: 1, a: [0.8, FLOOR, 0], b: [0.8, 0.9, 0], thick: 0.12, g: 60 },
     { kind: 'bar', material: 'iron', channel: 1, a: [3.4, FLOOR, 0], b: [3.4, 0.9, 0], thick: 0.12, g: 60 },
     { kind: 'slab', material: 'iron', channel: 1, pos: [2.1, 1.05, 0], size: [2.8, 0.3, 0.3], g: 100 },
-    { id: 'bars', kind: 'grid', material: 'iron', channel: 2, xs: [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4], ys: [-1.85, -0.5, 0.85], z: 0, pos: [0.9, 0, 0], rot: [0, -1.3 * open, 0], thick: 0.04, g: 200 },
+    { id: 'bars', kind: 'grid', material: 'iron', channel: 2, xs: [0, 1, 2, 3, 4, 5, 6].map((k) => k * 0.383), ys: [-1.85, -0.5, 0.85], z: 0, pos: [0.95, 0, 0], rot: [0, -1.3 * open, 0], thick: 0.04, g: 200 },
     { id: 'eye', kind: 'disc', material: 'gold', channel: 3, pos: [2.1, 1.05, 0.2], radius: 0.13, thick: 0.03, g: 40 },
   ];
 }
 const shownString = (l) => STRINGS[Math.max(0, Math.min(STRINGS.length - 1, Math.floor((l - 12) / STEP_S)))];
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  birds: [[0, [0, 0.2, 0], 6.0], [16.4, [-0.4, -0.3, 0], 5.0]],
+  dew: [[0, [0, 0.3, 0], 4.6], [5.8, [1.35, 0.3, 0], 3.2], [10.8, [0, 0.1, 0], 4.6], [15.4, [0, -0.9, 0.4], 4.6]],
+  gates: [[0, [0, -0.3, 0], 7.6]],
+});
+
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep12d10',
   title: 'Reflections and the two gates',
   scenes: [
@@ -138,7 +154,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.4 }],
     },
   ],
-});
+}, FRAMES));
 
 const SETS = {
   birds: set('birds', birds, (l, end) => [

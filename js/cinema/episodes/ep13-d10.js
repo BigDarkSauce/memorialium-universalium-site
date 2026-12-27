@@ -13,6 +13,7 @@ import { span } from '../../core/cinema/timeline.js';
 import { pressRun, ladderName, systemName, ladderSentence, sentenceOf, OMEGA_SYSTEM, isOmegaAxiom, nat, wPow, OMEGA, ONE, cmpOrd, ordName, tower, atTen,
   whiteleyWorlds, godelWorlds, facesSeen, dragonCurve, foldLift, photograph, depthOf } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, indexOf, part, P, fail, fade } from '../dive-kit.js';
+import { stood, holdUp, rod, strut, floated, phonedPlay } from './ep13-stand-j.js';
 
 const V = (at, pos, look, s = 7.4) => ({ at, pos, look, span: s });
 const up = (local, a, b) => span(local, a, b);
@@ -48,7 +49,7 @@ const liftAt = (local) => { const r = ROUNDS[Math.max(0, roundAt(local))]; retur
 let flat = null;
 /** The depth of the photographed, fully folded dragon: a constant, so it is computed once rather than every frame. */
 const flatDepth = () => { flat ??= depthOf(photograph(foldLift(CURVE, 1))); return flat; };
-const frame = (k) => { const w = 2.55 + 0.16 * k; const h = 1.72 + 0.16 * k; return [[-w, -h + 0.25, 0.05], [w, -h + 0.25, 0.05], [w, h + 0.25, 0.05], [-w, h + 0.25, 0.05], [-w, -h + 0.25, 0.05]]; };
+const frame = (k) => { const w = 2.55 + 0.16 * k; const h = 1.72 + 0.16 * k; return [[-w, -h + 0.25, -0.03], [w, -h + 0.25, -0.03], [w, h + 0.25, -0.03], [-w, h + 0.25, -0.03], [-w, -h + 0.25, -0.03]]; };
 
 // ---- the stair of names ---------------------------------------------------------------------------------------------
 const STEP = (i) => [-2.6 + i * 0.36, -1.95 + i * 0.25, 0];
@@ -58,14 +59,21 @@ const W2 = wPow(nat(2));
 // ---- the mirrors -----------------------------------------------------------------------------------------------------
 const SEAT = 2.3; const TURN = 5.8;
 const figure = (x, seed) => [
-  { id: `head${seed}`, kind: 'spheres', material: 'stone', channel: 2, tint: '#d8c8b0', points: [[x, 0.95, -0.3]], radius: 0.3, g: 120 },
+  { id: `head${seed}`, kind: 'spheres', material: 'stone', channel: 2, tint: '#d8c8b0', points: [[x, 0.92, -0.3]], radius: 0.3, g: 120 },
   { id: `body${seed}`, kind: 'bar', material: 'stone', channel: 1, tint: '#9a8a78', a: [x, 0.55, -0.3], b: [x, -0.7, -0.3], thick: 0.34, g: 160 },
 ];
 const mirrorRot = (side, local) => { const u = up(local, TURN, TURN + 1.6) * (1 - up(local, 10.6, 11.6)); return [0, side * FACE * (1 - 2 * u), 0]; };
 const handX = (side) => side * 1.25;
 const FACE = 0.95;
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  chain: [[0,[0.03,1.42,-0.07],7.6], [6.2,[-0.11,0.54,-0.03],7.38], [11.2,[-0.43,0.54,-0.02],7.07], [16.2,[-0.76,0.54,-0.01],6.98], [28.6,[-0.4,0.52,0.02],6.8], [36,[-0.54,0.5,0.02],7.52]],
+  dragon: [[0,[0.02,1.16,-0.02],7.2], [6.2,[0.01,-0.11,0.02],6.94], [27,[0.2,0.16,0],7.32]],
+  stair: [[0,[-0.02,0.81,-0.04],6.6], [7.5,[0.34,0.23,0.03],6.36], [13.9,[0.65,0.26,0.03],6.21], [23.6,[0.21,0.24,-0.04],6.6]],
+  mirrors: [[0,[-0.07,1.22,-0.08],7.37], [6.6,[-1.16,0.08,0.05],6], [12,[-0.63,0.08,0.04],6.67], [17.4,[0,1.3,0],5.2], [22.8,[-0.05,0.08,0.01],7.4]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d10',
   title: 'Lucas, the Dragon and the ladder of names',
   scenes: [
@@ -127,9 +135,9 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.6, dur: 1.2, lift: 0.3 }, { at: 11.8, dur: 1.2, lift: 0.3 }, { at: 27.2, dur: 1.2, lift: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
-const SETS = {
+const RAW_SETS = {
   chain: {
     layout: (local) => {
       const op = up(local, OPEN, OPEN + 1.4); const cr = up(local, CRACK, CRACK + 0.8); const sag = 0.12 * op;
@@ -141,13 +149,13 @@ const SETS = {
           out.push({ id: 'link4b', kind: 'tubes', material: 'iron', channel: 2, paths: [loop(CX, y - sag, plane, 'right', 0.09 * op)], thick: 0.045, g: 110 });
         } else out.push({ id: `link${i}`, kind: 'tubes', material: 'iron', channel: 2, paths: [loop(CX, y, plane)], thick: 0.045, g: 200, ...(i === 1 && cr > 0 ? { tint: '#b0623c' } : {}) });
       });
-      [0, 1, 2].forEach((k) => out.push({ id: `weight${k}`, kind: 'slab', material: 'iron', channel: 2, pos: [CX, LY(6) - 0.55 - k * 0.36 - sag, 0], size: [0.6 + 0.12 * k, 0.3, 0.5], alpha: up(local, 25.8 + k * 1.2, 26.6 + k * 1.2), g: 90 }));
+      [0, 1, 2].forEach((k) => out.push({ id: `weight${k}`, kind: 'slab', material: 'iron', channel: 2, pos: [CX, LY(6) - 0.5 - k * 0.36 - sag, 0], size: [0.6 + 0.12 * k, 0.3, 0.5], alpha: up(local, 25.8 + k * 1.2, 26.6 + k * 1.2), g: 90 }));
       out.push({ id: 'thread', kind: 'cloud', material: 'light', body: false, from: 1, g: 420, k: 1.3, points: (j, count) => { const u = j / count; return [CX + 0.02 * Math.sin(j * 1.7), LY(3) - 0.2 - u * 1.25, 0.03 * Math.cos(j * 2.3)]; } });
       // the press: base, posts, crosshead, a ram that stamps, and the plate showing what it printed last
       const PX = 1.6;
       out.push({ id: 'pbase', kind: 'slab', material: 'iron', channel: 1, pos: [PX, -1.75, 0], size: [2.0, 0.34, 1.0], g: 240 });
-      out.push({ id: 'post0', kind: 'bar', material: 'iron', channel: 1, a: [PX - 0.8, -1.6, 0], b: [PX - 0.8, 0.95, 0], thick: 0.06, g: 70 });
-      out.push({ id: 'post1', kind: 'bar', material: 'iron', channel: 1, a: [PX + 0.8, -1.6, 0], b: [PX + 0.8, 0.95, 0], thick: 0.06, g: 70 });
+      out.push({ id: 'post0', kind: 'bar', material: 'iron', channel: 1, a: [PX - 0.8, -1.58, 0], b: [PX - 0.8, 0.88, 0], thick: 0.06, g: 70 });
+      out.push({ id: 'post1', kind: 'bar', material: 'iron', channel: 1, a: [PX + 0.8, -1.58, 0], b: [PX + 0.8, 0.88, 0], thick: 0.06, g: 70 });
       out.push({ id: 'head', kind: 'slab', material: 'iron', channel: 1, pos: [PX, 1.0, 0], size: [1.9, 0.24, 0.6], g: 120 });
       out.push({ id: 'ram', kind: 'slab', material: 'brass', channel: 2, pos: [PX, local < 3 ? 0.4 : ramY(local) - 0.7, 0], size: [1.0, 0.5, 0.5], g: 140 });
       out.push({ id: 'sheet', kind: 'slab', material: 'chalk', channel: 2, pos: [PX, -1.54, 0.05], size: [1.1, 0.05, 0.7], g: 80 });
@@ -165,7 +173,7 @@ const SETS = {
   },
   dragon: {
     layout: (local) => {
-      const u = liftAt(local); const pts = foldLift(CURVE, u).map(([x, y, z]) => [x, y, 0.04 + z]);
+      const u = liftAt(local); const pts = foldLift(CURVE, u).map(([x, y, z]) => [x, y, 0.08 + z]);
       const r = Math.max(0, roundAt(local)); const ro = ROUNDS[r]; const slit = local >= ro.cut && local < ro.flash ? up(local, ro.cut, ro.cut + 0.6) : 0;
       const photos = photosAt(local); const camIn = up(local, ROUNDS[2].flash - 0.2, ROUNDS[2].flash + 0.6);
       const out = [
@@ -177,7 +185,7 @@ const SETS = {
         { id: 'slitA', kind: 'bar', material: 'iron', channel: 3, a: [-0.75, -0.25, 0.03], b: [-0.75, 0.75, 0.03], thick: 0.025, alpha: slit, g: 50 },
         { id: 'slitB', kind: 'bar', material: 'iron', channel: 3, a: [0.95, -0.15, 0.03], b: [0.95, 0.85, 0.03], thick: 0.025, alpha: slit, g: 50 },
         { id: 'camera', kind: 'slab', material: 'iron', channel: 3, pos: [2.9 - 1.4 * camIn, -1.6 + 0.5 * camIn, 1.4 - 1.36 * camIn], size: [0.8, 0.55, 0.5 - 0.46 * camIn], g: 120 },
-        { id: 'lens', kind: 'lens', material: 'glass', channel: 3, pos: [2.9 - 1.4 * camIn - 0.4 * (1 - camIn), -1.6 + 0.5 * camIn, 1.4 - 1.36 * camIn + 0.1 * camIn], radius: 0.2, thick: 0.12 * (1 - camIn) + 0.02, rot: [0, -Math.PI / 2 * (1 - camIn), 0], g: 60 },
+        { id: 'lens', kind: 'lens', material: 'glass', channel: 3, pos: [2.9 - 1.4 * camIn - 0.55 * (1 - camIn), -1.6 + 0.5 * camIn, 1.4 - 1.36 * camIn + 0.1 * camIn + 2.0 * camIn * (1 - camIn)], radius: 0.2, thick: 0.12 * (1 - camIn) + 0.02, rot: [0, -Math.PI / 2 * (1 - camIn), 0], g: 60 },
       ];
       for (let k = 0; k < 3; k += 1) { const f = frame(k); for (let e = 0; e < 4; e += 1) out.push({ id: `frame${k}-${e}`, kind: 'bar', material: 'brass', channel: 3, a: f[e], b: f[e + 1], thick: 0.035, alpha: k < photos ? up(local, ROUNDS[k].flash, ROUNDS[k].flash + 0.5) : 0, g: 30 }); }
       return out;
@@ -197,8 +205,8 @@ const SETS = {
       for (let i = 0; i < 15; i += 1) out.push({ id: `step${i}`, kind: 'slab', material: 'stone', channel: 1, pos: STEP(i), size: [0.42, 0.26, 1.3], g: 50 });
       PLAQUES.forEach(([i, name, at], k) => {
         const p = STEP(i);
-        out.push({ id: `plaque${k}`, kind: 'slab', material: 'iron', channel: 2, pos: [p[0], p[1] + 0.75, -0.62], size: [k === 3 ? 1.1 : 0.9, 0.5, 0.06], g: 90 });
-        out.push({ id: `name${k}`, kind: 'text', text: name, font: 'serif', height: 0.36, material: 'gold', channel: 3, pos: [p[0], p[1] + 0.69, -0.5], alpha: up(local, at, at + 0.8), g: 300 });
+        out.push({ id: `plaque${k}`, kind: 'slab', material: 'iron', channel: 2, pos: [p[0] + (k === 3 ? -0.07 : 0), p[1] + 0.75, -0.62], size: [k === 3 ? 1.1 : 0.9, 0.5, 0.06], g: 90 });
+        out.push({ id: `name${k}`, kind: 'text', text: name, font: 'serif', height: 0.36, material: 'gold', channel: 3, pos: [p[0] + (k === 3 ? -0.07 : 0), p[1] + 0.69, -0.5], alpha: up(local, at, at + 0.8), g: 300 });
       });
       out.push({ id: 'fog', kind: 'cloud', material: 'smoke', body: false, g: 900, k: 0.45, points: (j) => { const u = (j * 0.618) % 1; const v = (j * 0.7548) % 1; return [2.2 + u * 1.2, 1.5 + v * 1.3, -0.6 + ((j * 0.37) % 1) * 1.2]; } });
       [0.18, 0.28, 0.42].forEach((r, k) => out.push({ id: `stone${k}`, kind: 'spheres', material: 'stone', channel: 2, points: [[-0.6 + k * 1.0, -1.95 + r, 1.3]], radius: r, from: 1, g: 70 }));
@@ -255,6 +263,30 @@ const SETS = {
       return out;
     },
   },
+};
+
+const flying = (p, local) => { const c = up(local, ROUNDS[2].flash - 0.2, ROUNDS[2].flash + 0.6); return c > 0 && c < 1 ? floated(p, 'the camera leaps into its own photograph') : p; };
+/** What holds each set up (ep13-stand-j.js): posts under the beam, the press's stem and sign rods, an easel under the paper, rods
+ *  under the photographs' frames, posts under the plaques, the sign, the sitters and the hand mirrors. */
+const SETS = {
+  chain: stood(RAW_SETS.chain, (ps, local) => holdUp(ps, {
+    ceiling: (p) => [-0.95, 0.95].map((dx, k) => rod(`chain-ceiling-post${k}`, [CX + dx, 2.8, 0], p)),
+    ram: (p) => [strut('chain-ram-stem', [p.pos[0], p.pos[1] + 0.25, 0], [p.pos[0], 0.88, 0], p, { thick: 0.03 })],
+    plate: (p) => [-0.8, 0.8].map((dx, k) => rod(`chain-plate-rod${k}`, [p.pos[0] + dx, 1.54, -0.05], p, { floorY: 1.12 })),
+  })),
+  dragon: stood(RAW_SETS.dragon, (ps, local) => holdUp(ps.map((p) => (p.id === 'camera' || p.id === 'lens' ? flying(p, local) : p)), {
+    sheet: (p) => [-1.6, 1.6].map((x, k) => rod(`dragon-sheet-leg${k}`, [x, -1.05, -0.12], p)),
+    'frame0-0': (p) => [-2.4, 2.4].map((x, k) => rod(`dragon-frame0-rod${k}`, [x, p.a[1], -0.12], p)),
+    'frame1-0': (p) => [-2.56, 2.56].map((x, k) => rod(`dragon-frame1-rod${k}`, [x, p.a[1], -0.12], p)),
+  })),
+  stair: stood(RAW_SETS.stair, (ps) => holdUp(ps, Object.fromEntries(PLAQUES.map(([i], k) => [`plaque${k}`, (p) => [rod(`stair-plaque${k}-post`, [STEP(i)[0], STEP(i)[1] + 0.5, -0.62], p, { floorY: STEP(i)[1] + 0.13 })]])))),
+  mirrors: stood(RAW_SETS.mirrors, (ps) => holdUp(ps, {
+    sign: (p) => [-1.5, 1.5].map((x, k) => rod(`mirrors-sign-post${k}`, [x, 1.65, -0.4], p, { floorY: -0.77 })),
+    body0: (p) => [rod('mirrors-sitter0-post', [-SEAT - 0.05, 0.92, -0.68], p)],
+    body1: (p) => [rod('mirrors-sitter1-post', [SEAT + 0.05, 0.92, -0.68], p)],
+    'handle-1': (p) => [rod('mirrors-hand0-rod', [handX(-1), -0.5, 0.1], p, { floorY: -0.77 })],
+    handle1: (p) => [rod('mirrors-hand1-rod', [handX(1), -0.5, 0.1], p, { floorY: -0.77 })],
+  })),
 };
 
 // ---- computed checks the labels and proofs share ---------------------------------------------------------------------

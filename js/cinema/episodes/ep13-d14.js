@@ -11,6 +11,7 @@ import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { nat, wPow, OMEGA, ONE, cmpOrd, ordName, tower, ladderName, patches, tableOf, outside } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
+import { stood, holdUp, under, rod, bounds, span as upright, phonedPlay, GROUND, FLOOR } from './ep13-stand-k.js';
 
 const V = (at, pos, look, s = 7.0) => ({ at, pos, look, span: s });
 const up = (local, a, b) => span(local, a, b);
@@ -27,15 +28,24 @@ const PATCHED = patches(tableOf(4, 30, 3), 20);
 
 // ---- bells -----------------------------------------------------------------------------------------------------------
 /** A bell: a brass pan turned mouth down, a clapper below; few grains of its own (the branch carries the gathering). */
-const bell = (id, [x, y, z], r, material = 'brass', alpha = 1, from, to) => [
+const bell = (id, [x, y, z], r, material = 'brass', alpha = 1, from, to, stem = true) => [
   { id, kind: 'bowl', material, channel: 2, pos: [x, y, z], radius: r, depth: r * 1.35, rot: [Math.PI, 0, 0], alpha, g: 8, ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) },
   { id: `${id}c`, kind: 'spheres', material: 'gold', channel: 2, points: [[x, y - r * 0.25, z]], radius: r * 0.18, alpha, g: 8, ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) },
+  // the clapper's thin stem up into the crown (a bell on a spindle has the spindle instead)
+  ...(stem ? [{ id: `${id}-stem`, kind: 'bar', material: 'iron', channel: 2, grains: false, a: [x, y - r * 0.25, z], b: [x, y + r * 1.3, z], thick: Math.max(0.01, r * 0.04), alpha, ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) }] : []),
 ];
 const BRANCH = Array.from({ length: 30 }, (_, i) => { const u = i / 29; return [-3.3 + 6.6 * u, 2.05 + 0.12 * Math.sin(u * 7), 0.15 * Math.cos(u * 5)]; });
 const ringsAt = (local) => Math.max(1, Math.min(8, Math.floor((local - 1.0) / 3.2) + 1));
 const TITLE = (k) => `Cantata${'ta'.repeat(Math.max(0, k - 1))}…`;
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  bells: [[0, [0.03, 1.74, -0.03], 7], [7.8, [0.29, 0.17, -0.02], 6.76]],
+  omega: [[0, [0.06, 1.53, 0.01], 7], [8, [0.03, 0.22, 0.04], 6.89]],
+  epsilon: [[0, [0.03, 1.2, -0.02], 6.99], [7.2, [0.21, 0.18, 0.02], 6.56]],
+  uncle: [[0, [0, 1.49, -0.01], 7], [6.4, [0.15, 0.31, -0.01], 6.95]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d14',
   title: 'Bells up to epsilon zero',
   scenes: [
@@ -90,7 +100,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 21.6, dur: 1.4, lift: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   bells: {
@@ -116,7 +126,7 @@ const SETS = {
   omega: {
     layout: (local) => {
       const out = [{ id: 'beam', kind: 'bar', material: 'iron', channel: 1, a: [-3.3, 2.2, 0], b: [3.3, 2.2, 0], thick: 0.07, g: 200 }];
-      const hook = (id, x, y, from, to) => ({ id, kind: 'bar', material: 'iron', channel: 1, a: [x, 2.2, 0], b: [x, y, 0], thick: 0.02, g: 12, from, ...(to !== undefined ? { to } : {}) });
+      const hook = (id, x, y, from, to) => ({ id, kind: 'bar', material: 'iron', channel: 1, a: [x, 2.13, 0], b: [x, y, 0], thick: 0.02, g: 12, from, ...(to !== undefined ? { to } : {}) });
       // shot 0: a row of small bells going on to the right, shrinking
       for (let i = 0; i < 11; i += 1) { const x = -3.0 + i * 0.58 * (1 - i * 0.025); const r = 0.22 * (1 - i * 0.05); out.push(...bell(`s${i}`, [x, 1.3, 0], r, 'brass', 1, 0, 1)); out.push(hook(`h${i}`, x, 1.3 + r * 1.3, 0, 1)); }
       // shot 1: the row recast as one bell ω, and the row goes on: ω+1, ω+2, …
@@ -145,7 +155,7 @@ const SETS = {
       const named = up(local, 6.6, 7.6);
       const out = [{ id: 'ground', kind: 'slab', material: 'stone', channel: 1, tint: '#3a332c', pos: [0, -1.85, 0], size: [7, 0.12, 2.2], g: 300 }];
       const T = [[-0.9, -0.85, 0.25], [-0.9, -0.3, 0.36], [-0.9, 0.45, 0.5], [-0.9, 1.45, 0.68]];
-      for (let i = 0; i < 4; i += 1) out.push(...bell(`t${i}`, [T[i][0], T[i][1], 0], T[i][2], i === 3 ? 'gold' : 'brass', i === 3 ? up(local, 5.8, 6.6) : 1));
+      for (let i = 0; i < 4; i += 1) out.push(...bell(`t${i}`, [T[i][0], T[i][1], 0], T[i][2], i === 3 ? 'gold' : 'brass', i === 3 ? up(local, 5.8, 6.6) : 1, undefined, undefined, false));
       ['ω', 'ω^ω', 'ω^ω^ω'].forEach((t, i) => {
         out.push({ id: `pl${i}`, kind: 'slab', material: 'iron', channel: 1, pos: [1.0, T[i][1] - 0.1, 0], size: [1.2, 0.36, 0.06], g: 60 });
         out.push({ id: `plt${i}`, kind: 'text', text: t, font: 'serif', height: 0.26, material: 'gold', channel: 3, pos: [1.0, T[i][1] - 0.13, 0.12], g: 160 });
@@ -168,15 +178,15 @@ const SETS = {
       for (let i = 0; i < 5; i += 1) {
         const x = -2.6 + i * 1.3;
         out.push(...bell(`g${i}`, [x, 1.5, 0], 0.32, 'brass', up(local, 1.0 + i * 1.0, 1.6 + i * 1.0)));
-        out.push({ id: `hk${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, 2.3, 0], b: [x, 1.9, 0], thick: 0.02, g: 10 });
+        out.push({ id: `hk${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, 2.23, 0], b: [x, 1.9, 0], thick: 0.02, g: 10 });
         out.push({ id: `pl${i}`, kind: 'slab', material: 'iron', channel: 1, pos: [x, 0.7, 0], size: [0.9, 0.36, 0.06], g: 40 });
         out.push({ id: `G${i}`, kind: 'text', text: i < 4 ? ladderName(i) : '…', font: 'serif', height: 0.28, material: 'gold', channel: 3, pos: [x, 0.67, 0.12], g: 120 });
       }
       out.push({ id: 'card', kind: 'slab', material: 'chalk', channel: 2, pos: [2.6, 0.05, 0.3], rot: [0, -0.25, 0.08], size: [1.0, 0.5, 0.03], from: 1, g: 60 });
       out.push({ id: 'cardt', kind: 'text', text: 'uncle', font: 'serif', height: 0.26, material: 'iron', channel: 3, pos: [2.6, 0.03, 0.4], rot: [0, -0.25, 0.08], from: 1, g: 200 });
       out.push({ id: 'table', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.25, 0.3], size: [5.0, 0.16, 1.6], from: 1, g: 300 });
-      out.push({ id: 'pan', kind: 'bowl', material: 'brass', channel: 2, pos: [-0.4, -0.95, 0.4], radius: 0.55, depth: 0.25, from: 1, g: 120 });
-      out.push({ id: 'soup', kind: 'water', material: 'water', channel: 2, pos: [-0.4, -1.0, 0.4], radius: 0.48, from: 1, g: 80 });
+      out.push({ id: 'pan', kind: 'bowl', material: 'brass', channel: 2, pos: [-0.4, -0.915, 0.4], radius: 0.55, depth: 0.25, from: 1, g: 120 });
+      out.push({ id: 'soup', kind: 'water', material: 'water', channel: 2, pos: [-0.4, -0.965, 0.4], radius: 0.48, from: 1, g: 80 });
       out.push({ id: 'steam', kind: 'cloud', material: 'smoke', body: false, from: 1, g: 300, k: 0.5, points: (j) => [-0.4 + 0.3 * Math.sin(j * 2.4) * ((j * 0.618) % 1), -0.9 + 0.9 * ((j * 0.754) % 1), 0.4 + 0.3 * Math.cos(j * 2.4) * ((j * 0.618) % 1)] });
       return out;
     },
@@ -244,7 +254,36 @@ export const CAST = Object.freeze([
     'a card names a relative; arithmoquining makes G from its uncle by one exact operation'),
 ]);
 
-const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+// What holds it all up (ep13-stand-k.js): thin iron posts under the branch and the beams, legs behind the sign and under the
+// table, wires from the beam to each name plate, a spindle through the stacked bells and rods between the stacked plates, on
+// the channel and timing of what they hold, down to the ground slab's top.
+const PLATE_X = [0.48, 1.52];
+const STOOD = {
+  bells: stood(SETS.bells, (ps) => holdUp(ps, {
+    branch: (p) => [rod('bells-branch-postL', [-3.25, 2.0, 0.15], p, { floorY: GROUND }), rod('bells-branch-postR', [3.2, 2.08, 0.05], p, { floorY: GROUND })],
+    sign: (p) => under('bells-sign', p, { back: true, floorY: GROUND, spread: 0.4 }),
+  })),
+  omega: stood(SETS.omega, (ps) => holdUp(ps, {
+    beam: (p) => [-3.2, 3.2].map((x, k) => rod(`omega-beam-post${k}`, [x, 2.13, 0], p, { floorY: GROUND })),
+  })),
+  epsilon: stood(SETS.epsilon, (ps) => holdUp(ps, {
+    t0: (p) => [upright('epsilon-tower-spindle', -0.9, 0, 1.12, GROUND, p)],
+    t3: (p) => [upright('epsilon-tower-spindletop', -0.9, 0, 2.37, 1.12, p)],
+    pl0: (p) => PLATE_X.map((x, k) => upright(`epsilon-plate0-leg${k}`, x, 0, bounds(p).lo[1], GROUND, p)),
+    pl1: (p) => PLATE_X.map((x, k) => upright(`epsilon-plate1-rod${k}`, x, 0, bounds(p).lo[1], -0.77, p)),
+    pl2: (p) => PLATE_X.map((x, k) => upright(`epsilon-plate2-rod${k}`, x, 0, bounds(p).lo[1], -0.22, p)),
+    pl3: (p) => PLATE_X.map((x, k) => upright(`epsilon-plate3-rod${k}`, x, 0, bounds(p).lo[1], 0.53, p)),
+    next: (p) => [-0.38, 0.38].map((dx, k) => upright(`epsilon-next-leg${k}`, 2.6 + dx, 0, 1.22, GROUND, p)),
+  })),
+  uncle: stood(SETS.uncle, (ps) => holdUp(ps, {
+    beam: (p) => [-3.2, 3.2].map((x, k) => rod(`uncle-beam-post${k}`, [x, 2.23, 0], p)),
+    ...Object.fromEntries([0, 1, 2, 3, 4].map((i) => [`pl${i}`, (p) => [-0.38, 0.38].map((dx, k) => upright(`uncle-plate${i}-wire${k}`, p.pos[0] + dx, 0, 2.23, 0.88, p))])),
+    table: (p) => under('uncle-table', p, { floorY: FLOOR, spread: 0.42 }),
+    card: (p) => [rod('uncle-card-post', [2.3, -0.2, 0.3], p, { floorY: -1.165 })],
+  })),
+};
+
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({

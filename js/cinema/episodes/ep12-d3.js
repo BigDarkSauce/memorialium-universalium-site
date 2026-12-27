@@ -11,6 +11,7 @@ import { numberOf } from '../../core/geb/godelnum-cinema.js';
 import { reachableCounts, CANDIDATES, refute, DERIVATION, lineRule, paramsOf, r1, r2, r3, r4, digitEdit, nonStrings, arithMatches } from '../../core/geb/arith-cinema.js';
 import { layers } from '../../core/geb/miu.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { phonedPlay, rod, ends, pin, under, floated } from './ep12-stand-b.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 8.6) => ({ pos, look, span });
@@ -43,7 +44,13 @@ const fmt = (p) => Object.entries(p ?? {}).map(([k, v]) => `${k} = ${v}`).join('
 /** Rule 2 used without its condition n < 10^m: take MI as 3·10^0 + 1 (m = 0, n = 1) and the formula gives 4, no MIU-number. */
 const BROKEN = r2(0, 1n);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  wheel: [[0, [-0.5, 0.4, 0], 6.8], [21.4, [0.0, 0.4, 0], 7.4]],
+  foundry: [[0, [-2.8, 1.0, 0], 4.6], [6.4, [0.0, 0.4, 0], 8.6]],
+  abacus: [[0, [0.3, 0.5, 0], 7.2]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep12d3',
   title: 'From one eye to arithmetic',
   scenes: [
@@ -87,7 +94,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   wheel: {
@@ -100,9 +107,10 @@ const SETS = {
         { id: 'notches', kind: 'spheres', material: 'gold', channel: 3, points: [1, 2].map(NOTCH), radius: 0.17, g: 120 },
         { id: 'zero', kind: 'spheres', material: 'stone', channel: 3, points: [NOTCH(0)], radius: 0.17, g: 60 },
         { id: 'pointer', kind: 'bar', material: 'iron', channel: 3, a: [W[0], W[1], 0.25], b: NOTCH(r).map((x, d) => (d === 2 ? 0.25 : W[d] + (x - W[d]) * 0.8)), thick: 0.05, g: 60 },
-        { id: 'post', kind: 'bar', material: 'iron', channel: 1, a: [W[0], -1.9, -0.1], b: [W[0], W[1], -0.1], thick: 0.06, g: 60 },
+        { id: 'post', kind: 'bar', material: 'iron', channel: 1, a: [W[0], -1.9, -0.16], b: [W[0], W[1], -0.16], thick: 0.06, g: 60 },
         { id: 'cord', kind: 'tubes', material: 'thread', channel: 1, paths: [[[0.6, 1.9, 0], [4.4, 1.9, 0]]], thick: 0.03, g: 120 },
         { id: 'pebbles', kind: 'spheres', material: 'stone', channel: 3, points: PEB(peb), radius: 0.13, from: 1, g: 200 },
+        ...ends('wheel-cord', [0.6, 1.9, 0], [4.4, 1.9, 0], { channel: 1 }, { floorY: -1.88 }),
       ];
     },
     labels: (local, end) => {
@@ -123,23 +131,25 @@ const SETS = {
       const out = [
         { id: 'floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.85, 0], size: [9.6, 0.2, 2.6], g: 500 },
         { id: 'crucible', kind: 'bowl', material: 'iron', channel: 1, pos: [-3.4, 1.4, -0.2], radius: 0.65, depth: 0.5, g: 200 },
+        rod('foundry-crucible-pin', [-3.4, 1.4 - 0.5 + 0.004, -0.2], { channel: 1 }, { floorY: -1.75 }),
         { id: 'letters', kind: 'text', text: 'M I U', font: 'serif', material: 'wax', channel: 3, pos: [-3.4, 2.05, -0.2], height: 0.5, alpha: 1 - fadeIn(local, 3.0, 5.0), g: 360 },
         { id: 'code', kind: 'text', text: '3 1 0', font: 'mono', material: 'gold', channel: 3, pos: [-3.4, 2.05, -0.2], height: 0.5, alpha: fadeIn(local, 3.4, 5.2), grains: false },
         // a parabola in chalk and its equation (Descartes)
-        { id: 'curve', kind: 'tubes', material: 'chalk', channel: 1, paths: [Array.from({ length: 21 }, (_, i) => { const x = (i - 10) / 10; return [2.6 + x * 1.3, 0.6 + x * x * 1.2, -0.4]; })], thick: 0.03, alpha: fadeIn(local, 27.6, 28.6), g: 150 },
+        floated({ id: 'curve', kind: 'tubes', material: 'chalk', channel: 1, paths: [Array.from({ length: 21 }, (_, i) => { const x = (i - 10) / 10; return [2.6 + x * 1.3, 0.6 + x * x * 1.2, -0.4]; })], thick: 0.03, alpha: fadeIn(local, 27.6, 28.6), g: 150 }, 'a chalk curve drawn beside its equation: a diagram of the parabola, not a thing'),
         { id: 'eq', kind: 'text', text: 'y = x²', font: 'serif', material: 'chalk', channel: 1, pos: [2.6, 2.1, -0.4], height: 0.36, alpha: fadeIn(local, 28.0, 29.0), grains: false },
       ];
       NUMS.forEach((num, i) => {
         const u = pourAt(local, i); const p = BAR(i); const L = barLen(i);
-        out.push({ id: `bar${i}`, kind: 'slab', material: 'gold', channel: 1, pos: [p[0], p[1] - 0.3 + 0.3 * u, p[2]], size: [L > 1.15 ? 1.15 : L, 0.32, 0.5], alpha: u, g: 90 });
+        const bar = { id: `bar${i}`, kind: 'slab', material: 'gold', channel: 1, pos: [p[0], p[1] - 0.3 + 0.3 * u, p[2]], size: [L > 1.15 ? 1.15 : L, 0.32, 0.5], alpha: u, g: 90 };
+        out.push(bar, ...under(`foundry-bar${i}`, bar, { spread: 0.36, floorY: -1.75 }));
         out.push({ id: `num${i}`, kind: 'text', text: num, font: 'mono', material: 'gold', channel: 1, pos: [p[0], -1.62, p[2] + 0.62], rot: [-0.6, 0, 0], height: Math.min(0.24, 1.0 / num.length / 0.6), alpha: u, grains: false });
       });
       return out;
     },
     labels: (local, end) => {
       const out = DERIVATION.map((s, i) => ({ id: `s${i}`, text: s, at: [BAR(i)[0], BAR(i)[1] + 0.55, BAR(i)[2]], tone: 'light', size: 'xs', alpha: pourAt(local, i) * end(0) }));
-      RULES.forEach((r, i) => out.push({ id: `r${i}`, text: `rule ${r}`, at: [(BAR(i)[0] + BAR(i + 1)[0]) / 2, BAR(i)[1] + 0.95, 0.4], tone: 'gold', size: 'xs', alpha: pourAt(local, i + 1) * end(0) }));
-      out.push({ id: 'x10', text: '301 → 3010: append 0 = ×10', at: [BAR(4)[0], BAR(4)[1] + 1.0, 0.4], tone: 'gold', size: 'xs', alpha: fadeIn(local, 11.2, 11.8) * (1 - fadeIn(local, 16.2, 16.6)) });
+      RULES.forEach((r, i) => out.push({ id: `r${i}`, text: `rule ${r}`, at: [(BAR(i)[0] + BAR(i + 1)[0]) / 2, BAR(i)[1] + 1.05, 0.4], tone: 'gold', size: 'xs', alpha: pourAt(local, i + 1) * end(0) }));
+      out.push({ id: 'x10', text: '301 → 3010: append 0 = ×10', at: [BAR(4)[0], BAR(4)[1] + 1.5, 0.4], tone: 'gold', size: 'xs', alpha: fadeIn(local, 11.2, 11.8) * (1 - fadeIn(local, 16.2, 16.6)) });
       out.push({ id: 'both', text: `every line checked as a string and as arithmetic: ${DERIVATION.every(arithMatches) ? 'agree' : 'disagree'}`, at: [0, 2.3, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 22.4, 23.0) * end(0) });
       return out;
     },
@@ -152,10 +162,11 @@ const SETS = {
       const out = [
         { id: 'frame-t', kind: 'bar', material: 'root', channel: 1, a: [ROD_X(-0.6), ROD_Y1 + 0.15, 0], b: [ROD_X(7.6), ROD_Y1 + 0.15, 0], thick: 0.09, g: 120 },
         { id: 'frame-b', kind: 'bar', material: 'root', channel: 1, a: [ROD_X(-0.6), ROD_Y0 - 0.15, 0], b: [ROD_X(7.6), ROD_Y0 - 0.15, 0], thick: 0.09, g: 120 },
+        ...ends('abacus-frame', [ROD_X(-0.6) + 0.04, ROD_Y1 + 0.15, 0], [ROD_X(7.6) - 0.04, ROD_Y1 + 0.15, 0], { channel: 1 }),
         { id: 'slate', kind: 'slab', material: 'stone', channel: 1, pos: [0.2, 2.25, -0.3], size: [6.6, 0.85, 0.12], g: 300 },
         { id: 'slate-t', kind: 'text', text: r ? `${FROM[r - 1]}  →  ${FORMULA[r - 1]}` : 'axiom: 31', font: 'mono', material: 'chalk', channel: 1, pos: [0.2, 2.25, -0.18], height: 0.24, grains: false },
       ];
-      const rods = []; for (let p = 0; p < 8; p += 1) rods.push([[ROD_X(p), ROD_Y0 - 0.15, 0], [ROD_X(p), ROD_Y1 + 0.15, 0]]);
+      const rods = []; for (let p = 0; p < 8; p += 1) rods.push([[ROD_X(p), ROD_Y0 - 0.07, 0], [ROD_X(p), ROD_Y1 + 0.07, 0]]);
       out.push({ id: 'rods', kind: 'tubes', material: 'thread', channel: 2, paths: rods, thick: 0.025, straight: true, g: 320 });
       const beads = [];
       [...num].reverse().forEach((d, p) => { for (let b = 0; b < Number(d); b += 1) beads.push([ROD_X(p), ROD_Y0 + 0.12 + b * 0.3, 0]); });

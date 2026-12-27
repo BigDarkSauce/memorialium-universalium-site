@@ -6,6 +6,7 @@
  * table (js/core/geb/godel.js).
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedPlay } from './ep12-stand.js';
 import { godel } from '../../core/geb/index.js';
 import { makeEpisode as filmOver } from './ep12-film.js';
 import { CAST as EP_CAST } from './ep12-play.js';
@@ -14,7 +15,8 @@ import { PROOFS as ALL } from './ep12-rigor.js';
 const FRONT = (z = 10, y = 0.8, x = 0, ly = 0.2) => ({ pos: [x, y, z], look: [0, ly, 0] });
 const g = (s) => String(godel.encode([...s], godel.TNT_CODES)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added. */
+export const RAW = Object.freeze({
   id: 'ep12d2',
   title: 'TNT about TNT',
   scenes: [
@@ -65,6 +67,18 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/**
+ * What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay).
+ */
+export const FRAMES = Object.freeze({
+  type: [[0, [0.03, 1.25, -0.38], 9.54], [6.4, [0.06, -0.42, 0.08], 7.54]],
+  crucible: [[0, [-0.04, 0.84, -0.17], 7.5], [6.3, [-0.01, -0.32, 0.04], 7.5]],
+  proof: [[0, [-0.9, 1.0, -0.2], 6.4], [7.2, [-0.2, 0.4, 0], 6.4]],
+  producible: [[0, [-0.01, 0.76, -0.07], 9], [7.2, [-0.05, -0.15, -0.05], 9]],
+  meta: [[0, [0, 0.3, 0], 7.6]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

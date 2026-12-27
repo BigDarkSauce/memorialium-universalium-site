@@ -19,12 +19,14 @@
  * Shot keys (ep12-forms.js): dust, type:S, stacks:S, crucible, assay:S, card:S, ladder, key:right|forged, search, quipu.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedPlay } from './ep12-stand.js';
 
 const FRONT = (z = 10, y = 0.8, x = 0, ly = 0.2) => ({ pos: [x, y, z], look: [0, ly, 0] });
 /** The hold: spell the string whose number is this (MUIU; js/core/geb/godelnum-cinema.js stringOf). */
 export const HOLD = Object.freeze({ id: 'spell', start: '', target: '3010', maxLen: 8 });
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added. */
+export const RAW = Object.freeze({
   id: 'ep12',
   title: 'Numbers that name sentences',
   scenes: [
@@ -178,6 +180,27 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/**
+ * What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay).
+ */
+export const FRAMES = Object.freeze({
+  type: [[0, [0.03, 1.28, -0.39], 9.61], [6.6, [0.05, -0.39, 0.12], 8.38], [11.2, [0.03, -0.44, 0.07], 7.18]],
+  primes: [[0, [-0.06, -0.14, -0.11], 7], [6.2, [-0.04, -0.67, -0.06], 7]],
+  crucible: [[0, [0.07, 0.89, -0.14], 7.5], [6.2, [0.01, -0.35, 0.07], 7.5]],
+  assay: [[0, [-0.07, 1.63, -0.07], 9.5], [6.2, [0, -0.07, -0.01], 9.5]],
+  longer: [[0, [0.06, 0.12, -0.11], 8], [5.8, [-0.05, -0.69, -0.02], 8]],
+  card: [[0, [-0.04, 0.26, -0.06], 6.5], [6.2, [-0.01, 1.15, -0.15], 6.5]],
+  rule: [[0, [0.01, 0.39, -0.11], 7], [11.2, [-0.06, 1.14, -0.21], 7]],
+  ladder: [[0, [0.02, 0.42, -0.03], 7]],
+  producible: [[0, [-0.04, 0.75, -0.06], 9], [6.4, [-0.03, -0.15, -0.03], 9]],
+  proof: [[0, [-0.9, 1.0, -0.2], 6.4], [6.4, [-0.2, 0.4, 0], 6.4]],
+  forged: [[0, [-0.9, 1.0, -0.2], 6.4], [6, [-0.2, 0.4, 0], 6.4]],
+  search: [[0, [-0.03, 0.65, -0.11], 8], [6.2, [-0.01, -0.07, -0.05], 8]],
+  meta: [[0, [0, 0.3, 0], 7.6]],
+  coda: [[0, [-0.06, 1.25, -0.06], 8], [5.4, [0, -0.4, 0.12], 8.71], [10.2, [0.01, 1.22, -0.39], 9.85]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 

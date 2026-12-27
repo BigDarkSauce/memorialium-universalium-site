@@ -16,6 +16,8 @@ import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { complement, LOOP, cycleFrom, QUESTIONS, classify, orchardTrees, hiddenFrom, gcd, ioTest, bySearch, REDUCE_STRINGS, PAIR } from '../../core/geb/zen-cinema.js';
 import { miu } from '../../core/geb/index.js';
 import { at, lab, set, board, cloud, trail, win, every } from './ep01-parts.js';
+import { stood, legs, pin, rod, bar, behind, byId, floated } from './ep12-stand-d.js';
+import { phonedPlay } from './ep07-stand.js';
 
 const FLOOR = -1.9;
 // ---- the numbers ------------------------------------------------------------------------------------------------------
@@ -49,7 +51,7 @@ function vine(l) {
     ...board([0.5, 1.2, 0], ['DNA'], { h: 0.32, mat: 'iron', ink: 'gold', pad: 0.4, g: 100, from: 1 }),
     ...board([2.6, -0.1, 0], ['RNA'], { h: 0.32, mat: 'iron', ink: 'gold', pad: 0.4, g: 100, from: 1 }),
     ...board([0.5, -1.3, 0], ['protein'], { h: 0.32, mat: 'iron', ink: 'gold', pad: 0.4, g: 100, from: 1 }),
-    { kind: 'tubes', material: 'brass', channel: 2, paths: [[[1.1, 1.0, 0], [2.3, 0.3, 0]], [[2.3, -0.5, 0], [1.3, -1.15, 0]], [[-0.1, -1.0, 0], [-0.35, 0.1, 0], [-0.05, 0.95, 0]]], thick: 0.03, g: 120, from: 1 },
+    { kind: 'tubes', material: 'brass', channel: 2, paths: [[[1.33, 0.95, 0], [2.3, 0.3, 0]], [[2.3, -0.5, 0], [1.4, -1.1, 0]], [[-0.1, -0.91, 0], [-0.35, 0.1, 0], [-0.05, 0.81, 0]]], thick: 0.03, g: 120, from: 1 },
     { kind: 'bar', material: 'chalk', channel: 2, a: [-3.9, FLOOR + 0.05, 1.0], b: [3.9, FLOOR + 0.05, 1.0], thick: 0.03, g: 60, from: 1, alpha: win(l, 22, 23) },
   ];
 }
@@ -95,7 +97,9 @@ function orchard(l) {
   ];
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({vine: [[0, [-0.22, 0.97, -0.07], 8], [5.8, [0.1, -0.29, -0.02], 8]], ice: [[0, [-0.32, 0.52, -0.08], 7.4], [6, [-0.09, -1.07, 0.1], 7.4], [26.2, [0.11, -1.6, 0.39], 7.4]], orchard: [[0, [-0.57, -0.25, -2.26], 6.51], [5.4, [-0.01, -1.56, -2.32], 6.04], [17.1, [0.26, -0.13, 0.24], 7.15]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep12d7',
   title: 'A Mu Offering I: the dream and the question',
   scenes: [
@@ -140,9 +144,27 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.4, lift: 0.4, stagger: 0.4 }, { at: 14.4, dur: 1.8, lift: 0.4, stagger: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
-const SETS = {
+// ---- what holds it up (ep12-stand-d.js): rods under the ladder's backbones and a spine behind its rungs, rods behind the three
+// boards of the loop, a pin under the tray, legs under the iron board, rods under the melting block, legs under the cards,
+// the funnel's spout on a rod
+const fixVine = (ps) => { const m = byId(ps); const out = [...ps]; const lad = m.get('vine5');
+  if (lad) out.push(...[0.75, 2.25].map((x, k) => rod(`vine-ladder-foot${k}`, [x, -1.4, 0], lad)), rod('vine-ladder-spine', [1.5, 1.3, -0.045], lad));
+  [['vine30', 'dna'], ['vine32', 'rna'], ['vine34', 'protein']].forEach(([k, n]) => { const b = m.get(k); if (b) out.push(...[-0.62, 0.62].map((dx, j) => behind(`vine-${n}-rod${j}`, b, b.pos[0] + dx))); });
+  return out; };
+const fixIce = (ps, l) => { const m = byId(ps); const out = [...ps];
+  if (m.has('ice1')) out.push(pin('ice-tray', m.get('ice1'), { x: -2.2, z: 0, up: 0.01, thick: 0.03 }));
+  if (m.has('ice6')) out.push(...legs('ice-board', m.get('ice6'), { back: true, spread: 0.36 }));
+  const b2 = m.get('ice2'); if (b2) { const bot = b2.pos[1] - b2.size[1] / 2; out.push(...[-2.6, -0.6].map((x, k) => rod(`ice-block2-rod${k}`, [x, bot + 0.004, 0], b2))); }
+  return out; };
+const fixOrchard = (ps) => { const m = byId(ps); const out = [...ps];
+  for (const [k, n] of [['orchard4', 'k'], ['orchard6', 'notk']]) if (m.has(k)) out.push(...legs(`orchard-card-${n}`, m.get(k), { back: true, spread: n === 'k' ? 0.42 : 0.3 }));
+  if (m.has('orchard9')) out.push(rod('orchard-funnel-rod', [2.7, -0.49, 0], m.get('orchard9'), { thick: 0.03 }));
+  for (const [k, n] of [['orchard10', 'test'], ['orchard12', 'notest']]) if (m.has(k)) out.push(...legs(`orchard-board-${n}`, m.get(k), { spread: 0.4 }));
+  return out; };
+
+const SETS0 = {
   vine: set('vine', vine, (l, end) => [
     lab('pair', 'A–T and C–G only: each strand fixes the other', [1.5, 1.95, 0], { tone: 'gold', size: 'sm', alpha: win(l, 5.4, 6.2, 13.2, 13.6) }),
     lab('loop', `found by search: ${CYCLE.join(' → ')}`, [1.2, 2.0, 0], { tone: 'gold', size: 'sm', alpha: win(l, 15.2, 16.0) * end(0) }),
@@ -157,10 +179,11 @@ const SETS = {
   orchard: set('orchard', orchard, (l, end) => [
     lab('road', `from the road: ${ROADSIDE.length} trees hidden`, [2.2, -0.4, -0.6], { tone: 'light', size: 'sm', alpha: win(l, 1.5, 2.3, 4.2, 4.6) }),
     lab('mound', `from the mound: ${TREES.length - HIDDEN.length} sight lines for ${TREES.length} trees`, [0, -0.5, -2.4], { tone: 'gold', size: 'sm', alpha: win(l, 6, 6.8, 13.4, 13.8) }),
-    lab('tt', 'K and ~K: exactly one true in each row; both, never', [-0.9, 2.2, 0], { tone: 'light', size: 'xs', alpha: win(l, 16, 16.8) * end(0) }),
-    lab('brk', 'from another mound the rows never align: a change of domain promises nothing', [0, 2.3, 0], { tone: 'dim', size: 'xs', alpha: win(l, 30.6, 31.4) * end(0) }),
+    lab('tt', 'K and ~K: exactly one true in each row; both, never', [-0.9, 2.05, 0], { tone: 'light', size: 'xs', alpha: win(l, 16, 16.8) * end(0) }),
+    lab('brk', 'from another mound the rows never align: a change of domain promises nothing', [0, 2.45, 0], { tone: 'dim', size: 'xs', alpha: win(l, 30.6, 31.4) * end(0) }),
   ]),
 };
+const SETS = { vine: stood(SETS0.vine, fixVine), ice: stood(SETS0.ice, fixIce), orchard: stood(SETS0.orchard, fixOrchard) };
 
 // ---- cast and proofs ------------------------------------------------------------------------------------------------------------
 export const ANCHORS = Object.freeze({ domain: 'The night garden', anchors: Object.freeze([

@@ -9,6 +9,7 @@
 import { godel, towerBound, substitute, substByArithmetic, checkTriple, pqEnumeration, confirmedBy, isTheorem } from '../../core/geb/sub-cinema.js';
 import { toCodons, fromCodons, numeral } from '../../core/geb/mumon-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { stood, holdUp, under, rod, strut, legs, phonedPlay } from './ep12-stand-c.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 8.6) => ({ pos, look, span });
@@ -48,7 +49,7 @@ const WHEEL_X = [-2.4, 0, 2.4];
 const SETTINGS = [{ f: AA, k: 2, r: AA2, ok: true }, { f: 'SSS0', k: 2, r: 'S0', ok: false }];
 const settingAt = (local) => (local < 12.4 ? 0 : 1);
 
-export const PLAY = Object.freeze({
+export const RAW = Object.freeze({
   id: 'ep12d6',
   title: 'Saying theoremhood, and swapping a variable',
   scenes: [
@@ -119,8 +120,8 @@ const SETS = {
     ],
     labels: (local, end) => {
       const out = SEALS.flatMap((s, i) => [
-        { id: `n${i}`, text: s.name, at: [SEAL_X(i), 1.25 + (i % 2) * 0.35, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 3.4 + i * 3.2, 4.0 + i * 3.2) * (1 - fadeIn(local, 27.8, 28.2)) },
-        { id: `c${i}`, text: `S-count: ${s.count}`, at: [SEAL_X(i), -1.95, 1.0], tone: 'light', size: 'xs', alpha: fadeIn(local, 4.4 + i * 3.2, 5.0 + i * 3.2) * (1 - fadeIn(local, 27.8, 28.2)) },
+        { id: `n${i}`, text: s.name, at: [SEAL_X(i), 1.25 + (i % 2) * 0.4, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 3.4 + i * 3.2, 4.0 + i * 3.2) * (1 - fadeIn(local, 27.8, 28.2)) },
+        { id: `c${i}`, text: `S-count: ${s.count}`, at: [SEAL_X(i), -2.12 + (i % 2) * 0.44, 1.0], tone: 'light', size: 'xs', alpha: fadeIn(local, 4.4 + i * 3.2, 5.0 + i * 3.2) * (1 - fadeIn(local, 27.8, 28.2)) },
       ]);
       PLACES.forEach(([say, tnt], i) => out.push({ id: `p${i}`, text: `${say}: ${tnt}`, at: [0, 2.3 - i * 0.38, 0], tone: i % 2 ? 'ember' : 'gold', size: 'xs', alpha: fadeIn(local, 28.4 + i * 0.6, 28.8 + i * 0.6) * end(0) }));
       return out;
@@ -142,7 +143,7 @@ const SETS = {
       const k = stepAt(local);
       return [
         { id: 'k', text: `step ${k}: ${k ? LIST[k - 1] : '—'}`, at: [-1.5, 2.3, 0], tone: 'gold', size: 'xs', alpha: end(3.6) },
-        ...PROBES.map((s, i) => ({ id: `pl${i}`, text: `${s}: ${confirmedBy(s, k) ? `stamped at ${confirmedBy(s, k)}` : isTheorem(s) ? 'waiting' : 'waiting, forever'}`, at: [-3.0 + i * 2.0, -0.6, 0.3], tone: confirmedBy(s, k) ? 'gold' : isTheorem(s) ? 'light' : 'ember', size: 'xs', alpha: end(5.6) })),
+        ...PROBES.map((s, i) => ({ id: `pl${i}`, text: `${s}: ${confirmedBy(s, k) ? `stamped at ${confirmedBy(s, k)}` : isTheorem(s) ? 'waiting' : 'waiting, forever'}`, at: [-3.0 + i * 2.0 + (i % 2 ? -0.25 : 0.2), -0.6 + (i % 2 ? 0 : 0.5), 0.3], tone: confirmedBy(s, k) ? 'gold' : isTheorem(s) ? 'light' : 'ember', size: 'xs', alpha: end(5.6) })),
       ];
     },
   },
@@ -190,6 +191,43 @@ const SETS = {
     },
   },
 };
+
+// What holds it all up (ep12-stand-c.js): thin iron legs, posts and hoist arms on the channel and timing of what they hold.
+// Each seal hangs from a hoist behind it whose arm rides down with the handle (the stamping seal's arm holds its top rim); the
+// tweezers hang from an arm on a pole.
+const TABLE_TOP = -1.65; const BASE_TOP = -1.25;
+const hoist = (name, holder, y, x, zBack, zFront, top = 0.9, floorY = -1.9) => [
+  rod(`${name}-post`, [x, top, zBack], holder, { floorY }), strut(`${name}-arm`, [x, y, zBack], [x, y, zFront], holder)];
+const STOOD = {
+  seals: stood(SETS.seals, (ps) => holdUp(ps, {
+    sheet: (p) => legs('seals-sheet', p, { inset: 0.4 }),
+    ...Object.fromEntries(SEALS.map((_, i) => [`handle${i}`, (p) => hoist(`seals-hoist${i}`, p, p.b[1] - 0.05, p.b[0], -1.2, -0.1)])),
+  })),
+  expresses: stood(SETS.expresses, (ps) => holdUp(ps, {
+    board: (p) => under('expresses-board', p, { floorY: TABLE_TOP }),
+    seal: (p) => hoist('expresses-seal', p, p.pos[1] + p.radius - 0.03, p.pos[0], -0.45, p.pos[2] - p.thick / 2 + 0.014, 1.4, TABLE_TOP),
+    ...Object.fromEntries(PROBES.map((_, i) => [`probe${i}`, (p) => under(`expresses-probe${i}`, p, { floorY: TABLE_TOP })])),
+  })),
+  tray: stood(SETS.tray, (ps) => holdUp(ps, {
+    tray: (p) => legs('tray-tray', p, { inset: 0.4 }),
+    'tweezer-a': (p) => [rod('tray-tweezer-pole', [-3.1, 2.3, -0.2], p), strut('tray-tweezer-arm', [-3.1, p.a[1], -0.2], p.a, p)],
+    counter: (p) => [rod('tray-counter-pin', [p.pos[0], p.pos[1] - p.radius * 0.88, p.pos[2]], p)],
+  })),
+  sub: stood(SETS.sub, (ps) => holdUp(ps, {
+    base: (p) => legs('sub-base', p, { inset: 0.4 }),
+    axle: (p) => [-3.1, 3.1].map((x, k) => rod(`sub-axle-post${k}`, [x, p.a[1] - p.thick, p.a[2]], p, { floorY: BASE_TOP })),
+    click: () => 'the click: a flash of gold that shows the setting holds, not a part of the machine',
+  })),
+};
+
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  seals: [[0, [0, 0, 0], 7.6], [29.0, [0, 0.9, 0], 3.7]],
+  expresses: [[0, [0, 0.2, 0], 8]],
+  tray: [[0, [0.3, 0.1, 0], 7.6]],
+  sub: [[0, [0, 0.2, 0], 7.2]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, PHONE));
 
 export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
@@ -241,4 +279,4 @@ export const CAST = Object.freeze([
     'the TNT formula for SUB is never written out; only its behaviour is checked'),
 ]);
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });

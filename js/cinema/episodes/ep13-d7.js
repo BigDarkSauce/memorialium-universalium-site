@@ -12,6 +12,7 @@ import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { godel } from '../../core/geb/index.js';
 import { makeDive, P, every, at, fade, span, textWidth } from './ep13-kit.js';
+import { bar, post, phonedPlay } from './ep13-stand-i.js';
 
 // ---- the liar, loops and the Cretan, exhaustively -------------------------------------------------------------------
 /** Sentences that each say "sentence `of` is `value`": the assignments where every sentence is true exactly when it holds. */
@@ -57,7 +58,7 @@ const glass = (id, c, turning) => {
   const at0 = (p) => (turning ? (l) => rotZ(p, flip(l), c) : () => p);
   const capT = [c[0], c[1] + 1.25, c[2]]; const capB = [c[0], c[1] - 1.25, c[2]];
   const bulbs = [[c[0], c[1] + 0.6, c[2]], [c[0], c[1] - 0.6, c[2]]];
-  const posts = [-1, 1].map((s) => [[c[0] + 0.72 * s, c[1] - 1.25, c[2]], [c[0] + 0.72 * s, c[1] + 1.25, c[2]]]);
+  const posts = [-1, 1].map((s) => [[c[0] + 0.72 * s, c[1] - 1.14, c[2]], [c[0] + 0.72 * s, c[1] + 1.14, c[2]]]); // posts end on the caps
   return [
     { id: `${id}b`, kind: 'spheres', material: 'glass', points: bulbs, radius: 0.55, n: 500, live: (l) => ({ points: bulbs.map((p) => at0(p)(l)) }) },
     ...[capT, capB].map((p, i) => ({ id: `${id}c${i}`, kind: 'bar', material: 'brass', a: [p[0] - 0.85, p[1], p[2]], b: [p[0] + 0.85, p[1], p[2]], thick: 0.11, n: 150, live: (l) => ({ a: at0([p[0] - 0.85, p[1], p[2]])(l), b: at0([p[0] + 0.85, p[1], p[2]])(l) }) })),
@@ -65,14 +66,23 @@ const glass = (id, c, turning) => {
     { id: `${id}sand`, kind: 'grains', material: 'sand', n: 450, k: 0.9, pts: (j, g) => (j < 120 ? [c[0] + (g(93) - 0.5) * 0.05, c[1] - 0.5 + j / 120, c[2] + 0.2] : [c[0] + (g(94) - 0.5) * 0.7 * (1 - g(95)), c[1] - 0.95 + 0.35 * g(95), c[2] + (g(96) - 0.5) * 0.4]) },
   ];
 };
-const sill = { id: 'sill', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.25, 0], size: [9, 0.3, 1.6], n: 700, k: 0.45 };
-const liarSet = [sill, ...glass('hgA', HG, true), ...glass('hgB', [2.4, 0.4, 0], false),
+const sill = { id: 'sill', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.38, 0], size: [9, 0.3, 1.6], n: 700, k: 0.45 };
+// What holds the liar's set up (ep13-stand-i.js): four thin legs under the sill (lowered so the turning glass clears it); the
+// turning glass rides on a pivot pin from an upright behind it; the resting glass stands on two short feet; the honest Cretan on a peg.
+const SILL_TOP = -1.23;
+const sillLegs = [[-4.2, -0.55], [4.2, -0.55], [-4.2, 0.55], [4.2, 0.55]].map(([x, z], k) => post(`liar-sill-leg${k}`, [x, -1.53, z], { channel: 1 }));
+const pivot = (id, c) => [bar(`${id}-pin`, [c[0], c[1], c[2] - 0.75], [c[0], c[1], c[2]]),
+  bar(`${id}-upright`, [c[0], SILL_TOP, c[2] - 0.75], [c[0], c[1], c[2] - 0.75])];
+const feet = (id, c) => [-1, 1].map((s, k) => bar(`${id}-foot${k ? 'R' : 'L'}`, [c[0] + 0.6 * s, c[1] - 1.25 - 0.11, c[2]], [c[0] + 0.6 * s, SILL_TOP, c[2]]));
+const liarSet = [sill, ...sillLegs, ...glass('hgA', HG, true), ...pivot('liar-glassA', HG), ...glass('hgB', [2.4, 0.4, 0], false), ...feet('liar-glassB', [2.4, 0.4, 0]),
   { id: 'wA', kind: 'text', text: 'this statement is false', pos: [HG[0], 2.25, 0.3], height: 0.3, font: 'serif', material: 'chalk', channel: 3, n: 500 },
   { id: 'wB', kind: 'text', text: 'every Cretan statement is false', pos: [2.4, 2.25, 0.3], height: 0.3, font: 'serif', material: 'chalk', channel: 3, n: 600 },
   { id: 'honest', kind: 'spheres', material: 'gold', channel: 3, points: [[3.9, -0.8, 0.3]], radius: 0.2, n: 100 },
+  bar('liar-honest-peg', [3.9, -1.0, 0.3], [3.9, SILL_TOP, 0.3], { channel: 3 }),
 ];
 const RESP = ['neither', 'both', 'meaningless', 'ill-formed'];
-const responseSet = [sill, ...glass('hgA', HG, true),
+const responseSet = [sill, ...sillLegs, ...glass('hgA', HG, true), ...pivot('liar-glassA', HG),
+  ...[0.2, 2.6].flatMap((x, c) => [-0.7, 0.7].map((dx, k) => bar(`liar-resp${c}-rod${k ? 'R' : 'L'}`, [x + dx, 0.9, -0.126], [x + dx, SILL_TOP, -0.126]))),
   ...RESP.flatMap((r, i) => [
     { id: `r${i}`, kind: 'slab', material: 'wax', pos: [0.2 + (i % 2) * 2.4, 1.1 - Math.floor(i / 2) * 1.2, 0], size: [2.1, 0.85, 0.2], n: 260 },
     { id: `r${i}t`, kind: 'text', text: r, pos: [0.2 + (i % 2) * 2.4, 1.1 - Math.floor(i / 2) * 1.2, 0.2], height: 0.34, font: 'serif', material: 'rust', channel: 3, n: 260 },
@@ -82,7 +92,18 @@ const responseSet = [sill, ...glass('hgA', HG, true),
 const SHELF = (i) => [-4.0 + i * 0.95, -0.6, -0.25 * i];
 const NT = 10; const GLOW = 7;
 const pressX = (l) => { const u = Math.min(1, span(l, 1.5, 11)); return SHELF(0)[0] + u * (SHELF(GLOW)[0] - SHELF(0)[0]); };
+// What holds the shelf scene up (ep13-stand-i.js): four thin legs under the turned shelf, a post at each end of the rail
+// standing on the shelf, and a pin that hangs the press from the rail (it rides along with the press).
+const SH_C = [0.2, -1.25, -1.1]; const SH_A = Math.atan2(0.25, 0.95);
+const onShelf = (u, w) => [SH_C[0] + u * Math.cos(SH_A) + w * Math.sin(SH_A), SH_C[2] - u * Math.sin(SH_A) + w * Math.cos(SH_A)];
+const shelfLegs = [[-4.7, -0.32], [4.7, -0.32], [-4.7, 0.32], [4.7, 0.32]].map(([u, w], k) => { const [x, z] = onShelf(u, w); return post(`oyster-shelf-leg${k}`, [x, -1.35, z], { channel: 1 }); });
+const RAIL_A = [SHELF(0)[0] - 0.5, 1.55, SHELF(0)[2]]; const RAIL_B = [SHELF(NT - 1)[0] + 0.5, 1.55, SHELF(NT - 1)[2]];
+const railZ = (x) => RAIL_A[2] + ((RAIL_B[2] - RAIL_A[2]) * (x - RAIL_A[0])) / (RAIL_B[0] - RAIL_A[0]);
+const pressZ = (x) => -0.25 * (x - SHELF(0)[0]) / 0.95 + 0.3;
+const pressPin = (x) => ({ a: [x, 1.55, railZ(x) + 0.045], b: [x, 1.55, pressZ(x) - 0.105] });
 const shelfSet = (second) => [
+  ...shelfLegs, post('oyster-rail-postL', RAIL_A, { floorY: -1.15 }), post('oyster-rail-postR', RAIL_B, { floorY: -1.15 }),
+  bar('oyster-press-pin', pressPin(SHELF(0)[0]).a, pressPin(SHELF(0)[0]).b, { live: (l) => pressPin(pressX(l)) }),
   { id: 'shelf', kind: 'slab', material: 'stone', channel: 1, pos: [0.2, -1.25, -1.1], rot: [0, Math.atan2(0.25, 0.95), 0], size: [10.6, 0.2, 1.0], n: 700, k: 0.45 },
   ...Array.from({ length: NT }, (_, i) => { const p = SHELF(i); return [
     { id: `tab${i}`, kind: 'slab', material: 'wax', pos: p, size: [0.75, 1.1, 0.14], n: 140, ...(i === GLOW ? { tint: second ? '#8fa8ff' : '#7f8ff0' } : {}) },
@@ -91,21 +112,26 @@ const shelfSet = (second) => [
   { id: 'glow', kind: 'grains', material: 'ink', n: 500, k: 1.1, pts: (j, g) => { const p = SHELF(GLOW); return [p[0] + (g(97) - 0.5) * 1.0, p[1] + (g(98) - 0.5) * 1.4, p[2] + 0.12 + g(99) * 0.1]; } },
   { id: 'rail', kind: 'bar', material: 'brass', a: [SHELF(0)[0] - 0.5, 1.55, SHELF(0)[2]], b: [SHELF(NT - 1)[0] + 0.5, 1.55, SHELF(NT - 1)[2]], thick: 0.05, n: 300 },
   { id: 'press', kind: 'gear', material: 'brass', pos: [SHELF(0)[0], 1.3, SHELF(0)[2] + 0.3], radius: 0.45, teeth: 12, thick: 0.2, n: 300, live: (l) => { const x = pressX(l); const z = -0.25 * (x - SHELF(0)[0]) / 0.95; return { pos: [x, 1.3, z + 0.3], angle: -x * 2 }; } },
-  { id: 'ram', kind: 'bar', material: 'brass', a: [SHELF(0)[0], 1.3, SHELF(0)[2] + 0.3], b: [SHELF(0)[0], 0.3, SHELF(0)[2] + 0.3], thick: 0.06, n: 120, live: (l) => { const x = pressX(l); const z = -0.25 * (x - SHELF(0)[0]) / 0.95 + 0.3; const dip = l < 11 ? 0.25 * Math.max(0, Math.sin(Math.PI * ((x - SHELF(0)[0]) / 0.95))) : 0.05 * Math.sin(l * 25) * Math.exp(-(l - 11)); return { a: [x, 1.3, z], b: [x, 0.3 - dip, z] }; } },
-  ...Array.from({ length: GLOW }, (_, i) => { const p = SHELF(i); const ok = TABLETS[i].a + TABLETS[i].b === TABLETS[i].c; return ok ? { id: `seal${i}`, kind: 'disc', material: 'gold', pos: [p[0], p[1] - 0.25, p[2] + 0.18], radius: 0.18, thick: 0.06, n: 40, win: [1.8 + i * 1.3, 2.4 + i * 1.3] } : null; }).filter(Boolean),
+  { id: 'ram', kind: 'bar', material: 'brass', a: [SHELF(0)[0], 0.85, SHELF(0)[2] + 0.3], b: [SHELF(0)[0], 0.3, SHELF(0)[2] + 0.3], thick: 0.06, n: 120, live: (l) => { const x = pressX(l); const z = -0.25 * (x - SHELF(0)[0]) / 0.95 + 0.3; const dip = l < 11 ? 0.25 * Math.max(0, Math.sin(Math.PI * ((x - SHELF(0)[0]) / 0.95))) : 0.05 * Math.sin(l * 25) * Math.exp(-(l - 11)); return { a: [x, 0.85, z], b: [x, 0.3 - dip, z] }; } },
+  ...Array.from({ length: GLOW }, (_, i) => { const p = SHELF(i); const ok = TABLETS[i].a + TABLETS[i].b === TABLETS[i].c; return ok ? { id: `seal${i}`, kind: 'disc', material: 'gold', pos: [p[0], p[1] - 0.25, p[2] + 0.105], radius: 0.18, thick: 0.06, n: 40, win: [1.8 + i * 1.3, 2.4 + i * 1.3] } : null; }).filter(Boolean),
 ];
 const pearlSet = [
   { id: 'shellA', kind: 'bowl', material: 'gold', pos: [0, 0.2, 0], radius: 1.4, depth: 0.5, n: 600 },
   { id: 'shellB', kind: 'disc', material: 'gold', pos: [0, 1.0, -0.9], rot: [-1.0, 0, 0], radius: 1.4, thick: 0.1, n: 500 },
   { id: 'pearl', kind: 'spheres', material: 'glass', channel: 3, points: [[0, 0.5, 0]], radius: 0.42, n: 200 },
-  { id: 'loop', kind: 'tubes', material: 'thread', paths: [Array.from({ length: 21 }, (_, i) => { const a = (i / 20) * Math.PI * 2; return [3.0 + 0.9 * Math.cos(a), 0.4 + 0.6 * Math.sin(a), 0]; })], thick: 0.04, n: 300 },
+  ...[0, 1, 2].map((k) => { const a = (k / 3) * Math.PI * 2 + 0.5; return post(`oyster-shell-leg${k}`, [0.7 * Math.cos(a), -0.233, 0.7 * Math.sin(a)]); }),
+  bar('oyster-shell-prop', [0, 0.2, -1.4], [0, 1.26, -1.4]),
+  bar('oyster-pearl-pin', [0, 0.08, 0], [0, -0.3, 0], { channel: 3 }),
+  { id: 'loop', float: 'a drawn sign for the loop inside the proof, not an object in the room', kind: 'tubes', material: 'thread', paths: [Array.from({ length: 21 }, (_, i) => { const a = (i / 20) * Math.PI * 2; return [3.0 + 0.9 * Math.cos(a), 0.4 + 0.6 * Math.sin(a), 0]; })], thick: 0.04, n: 300 },
 ];
 const readSet = (stamped) => [
   { id: 'tab', kind: 'slab', material: 'wax', pos: [-1.6, 0.3, 0], size: [3.0, 3.4, 0.25], n: 700, tint: '#7f8ff0' },
+  ...[-1, 1].map((s, k) => post(`tablets-tab-leg${k ? 'R' : 'L'}`, [-1.6 + 1.02 * s, -1.1, -0.151])),
   { id: 'n', kind: 'text', text: String(SHOWN_N), pos: [-1.6, 0.9, 0.24], height: 0.9, material: 'rust', channel: 3, n: 300 },
   { id: 'arith', kind: 'text', text: '= 2²·3²·5¹', pos: [-1.6, -0.3, 0.24], height: 0.4, material: 'rust', channel: 3, n: 300 },
   ...(stamped ? [
     { id: 'key', kind: 'disc', material: 'iron', pos: [2.0, 1.4, 0], radius: 0.7, thick: 0.2, n: 400 },
+    bar('tablets-key-arm', [2.705, 1.4, 0], [3.8, 1.4, 0]), post('tablets-key-post', [3.8, 1.4, 0]),
     { id: 'keyt', kind: 'text', text: 'code', pos: [2.0, 1.4, 0.16], height: 0.34, font: 'serif', material: 'gold', channel: 3, n: 160 },
     { id: 'str', kind: 'text', text: `"${SHOWN}" is a numeral`, pos: [2.0, -0.5, 0.2], height: 0.36, font: 'serif', material: 'gold', channel: 3, n: 500 },
   ] : []),
@@ -114,7 +140,13 @@ const readSet = (stamped) => [
 const SETS = { dust: [], 'liar:glass': liarSet, 'liar:resp': responseSet, 'shelf:one': shelfSet(false), 'shelf:pearl': pearlSet, 'shelf:two': shelfSet(true), 'read:plain': readSet(false), 'read:stamp': readSet(true) };
 
 // ---- screenplay ---------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  liar: [[0, [-2.6, 0.5, 0], 4.2], [17.0, [0.3, 0.2, 0], 9.4], [23.0, [1.4, 0.5, 0], 5.0], [27.8, [-1.2, -0.2, 0], 5.0]],
+  oyster: [[0, [0.3, 0.1, -1.4], 9.7], [6.8, [2.7, 0, -1.4], 5.0], [22.8, [1.0, 0.6, 0], 6.0], [29.0, [0.3, -0.2, -1.4], 9.7]],
+  tablets: [[0, [-1.6, 0.3, 0], 3.8], [6.4, [-0.4, 0.3, 0], 6.8], [12.4, [0.45, 0.3, 0], 7.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d7',
   title: 'The oyster and the pearl',
   scenes: [
@@ -157,7 +189,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, key: 'read:plain', dur: 3.2, lift: 0.8, stagger: 0.5 }, { at: 10.8, key: 'read:stamp', dur: 1.8, lift: 0.4, stagger: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- labels ------------------------------------------------------------------------------------------------------
 function labelsAt(scene, local, L) {

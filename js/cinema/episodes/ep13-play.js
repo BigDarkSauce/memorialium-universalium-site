@@ -22,6 +22,7 @@
  * Shot keys (ep13-forms.js): dust, liar:on|off, stamp:0|h|1|2, subst:0|1, mirror, ice, lock, well, fork:1|2, table:k.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedPlay } from './ep13-stand.js';
 import { construction } from '../../core/geb/quine.js';
 
 const FRONT = (z = 10, y = 0.8, x = 0, ly = 0.2) => ({ pos: [x, y, z], look: [0, ly, 0] });
@@ -31,7 +32,8 @@ export const QUINED = construction('has no proof')[3];
 export const HOLD = Object.freeze({ id: 'diagonal', start: '', table: 0 });
 const flicker = (from, to, every) => { const out = []; for (let t = from, k = 0; t < to; t += every, k += 1) out.push({ at: t, key: k % 2 ? 'liar:off' : 'liar:on', dur: 0.5, stagger: 0.1 }); return out; };
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added. */
+export const RAW = Object.freeze({
   id: 'ep13',
   title: 'The incompleteness theorem',
   scenes: [
@@ -169,6 +171,23 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  liar: [[0, [-0.02, 0.63, -0.89], 7.94], [6.2, [0.04, -0.07, -0.7], 7.73]],
+  swap: [[0, [-0.07, -0.06, -0.65], 7.5]],
+  quote: [[0, [-0.5, 0.2, -0.12], 9.5], [6.2, [-0.3, -0.4, -0.05], 9.5], [12.4, [1.08, -0.4, 0.02], 5.2]],
+  subst: [[0, [-0.1, 1.65, -0.12], 8], [6.2, [-0.36, -0.41, -0.62], 8.11], [11, [-0.51, 1.88, -1.46], 6.6], [15.8, [-0.55, 0.59, -1.89], 6.6]],
+  mirror: [[0, [0.09, 1.16, -0.63], 7.5], [6.8, [0.03, 0.02, -0.41], 7.5]],
+  iceberg: [[0, [0.05, -0.06, -0.24], 8.5]],
+  lock: [[0, [0.2, 0.4, -0.09], 7], [6.4, [1.2, -0.05, 0], 5.6], [17.4, [-0.3, -0.05, 0], 7.4]],
+  well: [[0, [-0.03, 0.47, -0.06], 7], [6.4, [-0.04, -0.5, 0], 7]],
+  fork: [[0, [0.07, 1.09, -0.07], 8], [6.4, [0.02, -1.2, 0.02], 8.14], [16.4, [-0.07, 1.28, -0.04], 8.48]],
+  table: [[0, [-0.04, 0.68, -0.02], 7], [5.8, [0.01, 0, 0.01], 7]],
+  patch: [[0, [-0.03, 0.29, -0.1], 7.5]],
+  coda: [[0, [0.07, 1.12, -0.65], 7.5], [5, [0.03, 0.05, -0.36], 8.29], [10, [0.02, 1.28, -0.36], 9.79]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 

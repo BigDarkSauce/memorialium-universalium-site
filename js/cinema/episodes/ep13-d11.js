@@ -11,6 +11,7 @@ import { span } from '../../core/cinema/timeline.js';
 import { ladderName, systemName, codeOf, tokens, ownNumeralLength, UNCLE, tableOf, outside, proofNum, isMiuPair, isMiuMuPair, muDerivations, treeLevel, miuNum } from '../../core/geb/incompleteness-cinema.js';
 import { TNT_AXIOMS } from '../../core/geb/proofpair-cinema.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
+import { stood, holdUp, under, rod, lowRod, phonedPlay } from './ep13-stand-j.js';
 
 const V = (at, pos, look, s = 7.2) => ({ at, pos, look, span: s });
 const up = (local, a, b) => span(local, a, b);
@@ -29,14 +30,20 @@ const SELF = Object.freeze(['a=0', '~a=0', 'a=S0', "a=a'", '~a=SS0', 'a=(S0+S0)'
 
 // ---- the dam -----------------------------------------------------------------------------------------------------------
 const HOLE = [0.8, -0.95, 0.32]; const SEAM = [-1.3, -0.5, 0.32]; const ROLL = [8.0, 11.0];
-const boulderAt = (local) => { const u = ease(up(local, ...ROLL)); return [3.4 + (HOLE[0] - 3.4) * u, -1.55 + (HOLE[1] - -1.55) * u, 1.5 + (HOLE[2] + 0.05 - 1.5) * u]; };
+const boulderAt = (local) => { const u = up(local, ...ROLL); const v = ease(Math.min(1, u / 0.7)); const w = ease(Math.max(0, (u - 0.55) / 0.45)); return [3.4 + (HOLE[0] - 3.4) * v, -1.55 + (HOLE[1] - -1.55) * w, 1.5 + (HOLE[2] + 0.05 - 1.5) * v]; };
 const fall = (src, spread) => (j, count) => { const u = (j * 0.618034) % 1; const v = (j * 0.754878) % 1; const t = u; return [src[0] + (v - 0.5) * spread + 0.1 * Math.sin(j), src[1] - t * (src[1] + 1.95), src[2] + 0.05 + 0.9 * t * t]; };
 
 // ---- the tree -----------------------------------------------------------------------------------------------------------
 const DEPTH = 5; const nodeAt = (d, i) => [((i + 0.5) / 2 ** d) * 6.2 - 3.1, 1.95 - d * 0.78, 0];
 const segs = (pale) => { const out = []; for (let d = 0; d < DEPTH; d += 1) for (let i = 0; i < 2 ** d; i += 1) { const c = 2 * i + (pale ? 0 : 1); out.push([nodeAt(d, i), nodeAt(d + 1, c)]); } return out; };
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  dam: [[0,[0.63,0.06,-0.02],7.75], [11.6,[0.23,0.13,-0.03],7], [16.8,[-0.24,0.13,-0.01],6.85], [22,[-0.39,0.14,0.03],7.5], [36.8,[-0.01,0.16,-0.01],7.37]],
+  stencil: [[0,[0.01,1.8,-0.05],6.6], [6.4,[0,0.01,0.01],6.17], [18.3,[-0.26,-0.12,-0.07],6.44], [32.4,[0.04,-0.12,0.03],6.74]],
+  tree: [[0,[-0.1,0.96,-0.05],7.39], [6.4,[0.25,0.28,-0.05],7.4], [11.6,[0.1,0.27,-0.07],7.2], [16.8,[0.15,0.28,-0.03],7.2], [22,[0.88,0.28,-0.03],6.64], [27.2,[0.2,0.28,-0.04],7.2], [32.4,[0.02,0.28,-0.04],7.34]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d11',
   title: 'Patch it, and it opens again',
   scenes: [
@@ -84,27 +91,27 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 10.6, dur: 1.2, lift: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
-const SETS = {
+const RAW_SETS = {
   dam: {
     layout: (local) => {
       const b = boulderAt(local);
       const out = [
         { id: 'wall', kind: 'slab', material: 'stone', channel: 1, pos: [0, -0.4, 0], size: [6.2, 3.2, 0.6], g: 700 },
-        { id: 'crest', kind: 'slab', material: 'stone', channel: 1, tint: '#a89c88', pos: [0, 1.25, 0.05], size: [6.5, 0.22, 0.8], g: 200 },
+        { id: 'crest', kind: 'slab', material: 'stone', channel: 1, tint: '#a89c88', pos: [0, 1.31, 0.05], size: [6.5, 0.22, 0.8], g: 200 },
         { id: 'lake', kind: 'water', material: 'water', channel: 1, pos: [0, 1.0, -1.8], radius: 2.6, g: 300 },
         { id: 'pool', kind: 'water', material: 'water', channel: 1, pos: [0.4, -1.95, 1.4], radius: 1.4, g: 200 },
         { id: 'boulder', kind: 'spheres', material: 'stone', channel: 2, tint: '#c9bda8', points: [b], radius: 0.4, g: 160 },
         { id: 'bG', kind: 'text', text: 'G', font: 'serif', height: 0.42, material: 'gold', channel: 3, pos: [b[0], b[1] - 0.02, b[2] + 0.45], g: 200 },
-        { id: 'seam', kind: 'bar', material: 'iron', channel: 3, a: [SEAM[0] - 0.5, SEAM[1] + 0.1, 0.31], b: [SEAM[0] + 0.5, SEAM[1] - 0.12, 0.31], thick: 0.03, from: 2, g: 60 },
+        { id: 'seam', kind: 'bar', material: 'iron', channel: 3, a: [SEAM[0] - 0.5, SEAM[1] + 0.1, 0.316], b: [SEAM[0] + 0.5, SEAM[1] - 0.12, 0.316], thick: 0.03, from: 2, g: 60 },
         { id: 'g2', kind: 'text', text: 'G′', font: 'serif', height: 0.36, material: 'gold', channel: 3, pos: [SEAM[0], SEAM[1] + 0.35, 0.4], from: 2, g: 260 },
         { id: 'leak', kind: 'cloud', material: 'water', body: false, to: 1, g: 520, k: 1.1, points: fall(HOLE, 0.22) },
         { id: 'leak2', kind: 'cloud', material: 'water', body: false, from: 2, g: 520, k: 1.1, points: fall(SEAM, 0.5) },
       ];
       AXIOM_SIZES.forEach((_, k) => {
-        out.push({ id: `ax${k}`, kind: 'slab', material: 'stone', channel: 2, tint: '#8d8070', pos: [-2.4 + k * 1.2, 0.35, 0.33], size: [0.62, 0.42, 0.1], g: 60 });
-        out.push({ id: `axt${k}`, kind: 'text', text: `A${k + 1}`, font: 'serif', height: 0.26, material: 'gold', channel: 3, pos: [-2.4 + k * 1.2, 0.33, 0.44], g: 160 });
+        out.push({ id: `ax${k}`, kind: 'slab', material: 'stone', channel: 2, tint: '#8d8070', pos: [-2.4 + k * 1.2, 0.35, 0.36], size: [0.62, 0.42, 0.1], g: 60 });
+        out.push({ id: `axt${k}`, kind: 'text', text: `A${k + 1}`, font: 'serif', height: 0.26, material: 'gold', channel: 3, pos: [-2.4 + k * 1.2, 0.33, 0.47], g: 160 });
       });
       return out;
     },
@@ -126,7 +133,7 @@ const SETS = {
         { id: 'slate', kind: 'slab', material: 'stone', channel: 1, pos: [0, 1.0, -0.25], size: [5.8, 1.9, 0.14], g: 400 },
         { id: 'plate', kind: 'slab', material: 'iron', channel: 1, pos: [0, 1.45, -0.1], size: [5.4, 0.62, 0.08], g: 300 },
         { id: 'cut', kind: 'text', text: widened ? "~∃a:∃a′:<(TNT+G)-PROOF-PAIR{a,a′}∧AQ{a″,a′}>" : "~∃a:∃a′:<PROOF-PAIR{a,a′}∧AQ{a″,a′}>", font: 'mono', height: 0.19, material: 'gold', channel: 3, pos: [0, 1.4, 0.02], g: 600 },
-        { id: 'roller', kind: 'bar', material: 'iron', channel: 2, a: [-2.7 + 5.4 * ink, 1.0, 0.1], b: [-2.7 + 5.4 * ink, 1.85, 0.1], thick: 0.09, alpha: ink > 0 && ink < 1 ? 1 : 0, g: 80 },
+        { id: 'roller', kind: 'bar', material: 'iron', channel: 2, a: [-2.7 + 5.4 * ink, 1.0, 0.06], b: [-2.7 + 5.4 * ink, 1.85, 0.06], thick: 0.09, alpha: ink > 0 && ink < 1 ? 1 : 0, g: 80 },
         { id: 'sheet', kind: 'slab', material: 'stone', channel: 2, tint: '#cfc4b0', pos: [0, 0.55 + 0.1 * lift, 0.1 + 0.25 * lift], rot: [-(Math.PI / 2) * (1 - lift) * 0.85, 0, 0], size: [1.6, 0.7, 0.05], alpha: up(local, 12.8, 13.4), g: 120 },
         { id: 'g2', kind: 'text', text: 'G′', font: 'serif', height: 0.4, material: 'gold', channel: 3, pos: [0, 0.55 + 0.1 * lift, 0.18 + 0.25 * lift], alpha: lift, g: 200 },
       ];
@@ -150,7 +157,7 @@ const SETS = {
       { id: 'm', text: `MU · MUU → m = ${M1}, n = ${miuNum('MUU')}`, at: [-1.2, -0.15, 0.3], tone: 'gold', size: 'xs', alpha: up(local, 17.0, 17.6) * end(0) },
       { id: 'acc', text: `MIU+MU: ${isMiuMuPair(M1, miuNum('MUU')) ? 'accepted' : 'rejected'} · MIU: ${isMiuPair(M1, miuNum('MUU')) ? 'accepted' : 'rejected'}`, at: [-0.6, -2.3, 0.4], tone: 'light', size: 'xs', alpha: up(local, 21.6, 22.2) * (1 - up(local, 26.2, 26.8)) },
       { id: 'more', text: `and MU, MUU, M: m = ${M2}, n = 3`, at: [-0.6, -2.3, 0.4], tone: 'gold', size: 'xs', alpha: up(local, 26.6, 27.2) * end(0) },
-      { id: 'rec', text: 'new player, new record', at: [1.5, -0.45, 0.4], tone: 'dim', size: 'xs', alpha: up(local, 31.8, 32.4) * end(0) },
+      { id: 'rec', text: 'new player, new record', at: [1.9, -0.55, 0.4], tone: 'dim', size: 'xs', alpha: up(local, 31.8, 32.4) * end(0) },
     ],
   },
   tree: {
@@ -179,6 +186,17 @@ const SETS = {
       return out;
     },
   },
+};
+
+/** The slate on two back legs, the lifted print on a stick, the record on its spindle, the arm on its post (ep13-stand-j.js). */
+const SETS = {
+  ...RAW_SETS,
+  stencil: stood(RAW_SETS.stencil, (ps) => holdUp(ps, {
+    slate: (p) => under('stencil-slate', p, { back: true }),
+    sheet: (p) => [lowRod('stencil-sheet-stick', p)],
+    record: (p) => [rod('stencil-record-spindle', [p.pos[0], p.pos[1] - 0.03, p.pos[2]], p)],
+    arm: (p) => [rod('stencil-arm-post', [p.a[0], p.a[1] - 0.03, p.a[2]], p)],
+  })),
 };
 
 export const INDEX = indexOf(PLAY);

@@ -14,6 +14,8 @@
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { codon, indexOf as codonIndex, fold, unfold, translate, backTranslate, readCord, cordPath, wellFormed, DIRS, BENDS, TWISTS, sortedLetters, CRADLE, cradleClosure, knots, SIGNET } from '../../core/geb/zen-cinema.js';
 import { at, lab, set, board, tiles, cloud, trail, win, every } from './ep01-parts.js';
+import { stood, legs, pin, rod, bar, behind, byId, floated } from './ep12-stand-d.js';
+import { phonedPlay } from './ep07-stand.js';
 
 const FLOOR = -1.9;
 // ---- the numbers ------------------------------------------------------------------------------------------------------
@@ -92,7 +94,9 @@ function signet(l) {
   ];
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({cord: [[0, [0.04, 1.17, -0.06], 8], [6.2, [0, -0.1, -0.02], 7.29]], cradle: [[0, [0.06, 1.02, -0.03], 7.62], [6.2, [0.01, -1.11, 0.06], 7.78], [11.4, [-0.01, -0.45, 0.01], 7.95], [16.6, [-0.2, 0.3, 0], 9.2]], signet: [[0, [0.05, 0.59, -0.12], 8.2], [6.4, [-0.04, -0.48, 0.03], 7.3]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep12d8',
   title: 'A Mu Offering II: a formal system of string',
   scenes: [
@@ -138,10 +142,32 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.4 }],
     },
   ],
-});
+}, PHONE));
+
+// ---- what holds it up (ep12-stand-d.js): rods behind the title board and the triplet tiles, a peg under the cord's first inch,
+// a stem from the pointer to its tile, rods behind the two name boards (they also stand behind the tags), a pin under the
+// arrow; pegs under the five holds (the constellation of figures is a diagram); legs under the wax and chalk pads, and a
+// press post with an arm that carries the signet
+const fixCord = (ps, l) => { const m = byId(ps); const out = [...ps];
+  if (m.has('cord1')) out.push(...legs('cord-title', m.get('cord1'), { back: true, spread: 0.34 }));
+  [3, 9, 15, 21, 27].forEach((t, i) => { const p = m.get(`cord${t + 2}`); if (p && i % 2 === 0) out.push(behind(`cord-trip${i}-rod`, p, [-2.6, -1.3, 0, 1.3, 2.6][i])); });
+  if (m.has('cord')) out.push(rod('cord-peg', [CORD0[0], CORD0[1] - 0.085, 0], m.get('cord')));
+  const nd = m.get('cord34'); if (nd) { const [x, y, z] = nd.points[0]; out.push(bar('cord-pointer-stem', [x, y + 0.09, z], [x, 0.64, 0.05], nd, { thick: 0.015 })); }
+  for (const [k, n] of [['cord57', 'eye'], ['cord59', 'me']]) if (m.has(k)) out.push(...legs(`cord-name-${n}`, m.get(k), { back: true, spread: n === 'me' ? 0.29 : 0.34 }));
+  if (m.has('cord61')) out.push(rod('cord-arrow-pin', [-0.25, -0.24, 0.1], m.get('cord61'), { thick: 0.018 }));
+  return out; };
+const DIAGRAM = 'the constellation of figures by number of moves: a diagram of the system\'s theorems, not a thing on the bench';
+const fixCradle = (ps) => { const m = byId(ps); const out = ps.map((p) => (p.id === 'figs' || p.id === 'knots' ? floated(p, DIAGRAM) : p));
+  const h = m.get('cradle1'); if (h) out.push(...h.points.map(([x, y, z], k) => rod(`cradle-hold${k}-peg`, [x, y - 0.068, z], h, { thick: 0.02 })));
+  return out; };
+const fixSignet = (ps) => { const m = byId(ps); const out = [...ps];
+  if (m.has('signet3')) out.push(...legs('signet-wax', m.get('signet3'), { spread: 0.3, thick: 0.028 }));
+  if (m.has('signet4')) out.push(...legs('signet-chalk', m.get('signet4'), { spread: 0.36, thick: 0.028 }));
+  const hd = m.get('handle'); if (hd) { const [x, top, z] = hd.b; out.push(rod('signet-press-post', [x, 1.35, -0.62], hd, { thick: 0.025 }), bar('signet-press-arm', [x, top, z], [x, top, -0.62], hd, { thick: 0.02 })); }
+  return out; };
 
 const tone = (st) => (st === 'present' ? 'gold' : st === 'open' ? 'ember' : 'dim');
-const SETS = {
+const SETS0 = {
   cord: set('cord', cord, (l, end) => {
     const k = inchesAt(l); const f = k ? FOLDS[k - 1] : null;
     return [
@@ -170,6 +196,7 @@ const SETS = {
     ];
   }),
 };
+const SETS = { cord: stood(SETS0.cord, fixCord), cradle: stood(SETS0.cradle, fixCradle), signet: stood(SETS0.signet, fixSignet) };
 
 // ---- cast and proofs ------------------------------------------------------------------------------------------------------------
 export const ANCHORS = Object.freeze({ domain: 'The string workshop', anchors: Object.freeze([

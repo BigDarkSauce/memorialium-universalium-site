@@ -12,6 +12,7 @@ import { span } from '../../core/cinema/timeline.js';
 import { ladderName, ladderSentence, sentenceOf, OMEGA_SYSTEM, isOmegaAxiom, instanceText, instanceNumber, diagonalDigits, differsFromAll, millTable } from '../../core/geb/incompleteness-cinema.js';
 import { ADDITION, byRule, bySearch } from './ep13-d9.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
+import { rod, under, strut, phonedPlay } from './ep13-stand-i.js';
 
 const V = (at, pos, look, s = 7.0) => ({ at, pos, look, span: s });
 const up = (local, a, b) => span(local, a, b);
@@ -36,11 +37,13 @@ const KEYS = 7; const keyA = (k) => Math.PI * (0.88 - k * 0.127);
 const keyIn = (local, k) => ease(up(local, 4.0 + k * 1.1, 5.0 + k * 1.1));
 const MOULD = [-1.9, 1.6, 0];
 const key = (id, base, drop, alpha) => {
-  const top = [base[0], base[1] + 0.04, base[2]]; const p = [top[0] + (MOULD[0] - top[0]) * (1 - drop), top[1] + (MOULD[1] - 0.3 - top[1]) * (1 - drop), top[2] * drop];
+  // a key leaves the mould below its spout and hangs on the ring once it lands; in flight it falls freely
+  const top = [base[0], base[1] + 0.04, base[2]]; const p = [top[0] + (MOULD[0] - top[0]) * (1 - drop), top[1] + (MOULD[1] - 0.57 - top[1]) * (1 - drop), top[2] * drop];
+  const fall = drop < 1 ? { float: 'a key falling from the spout onto the ring' } : {};
   return [
-    { id: `${id}bow`, kind: 'disc', material: 'gold', channel: 2, pos: [p[0], p[1] - 0.14, p[2]], radius: 0.11, thick: 0.04, alpha, g: 30 },
-    { id: `${id}sh`, kind: 'bar', material: 'gold', channel: 2, a: [p[0], p[1] - 0.24, p[2]], b: [p[0], p[1] - 0.72, p[2]], thick: 0.03, alpha, g: 30 },
-    { id: `${id}bit`, kind: 'slab', material: 'gold', channel: 2, pos: [p[0] + 0.06, p[1] - 0.64, p[2]], size: [0.1, 0.12, 0.03], alpha, g: 20 },
+    { id: `${id}bow`, kind: 'disc', material: 'gold', channel: 2, pos: [p[0], p[1] - 0.14, p[2]], radius: 0.11, thick: 0.04, alpha, g: 30, ...fall },
+    { id: `${id}sh`, kind: 'bar', material: 'gold', channel: 2, a: [p[0], p[1] - 0.24, p[2]], b: [p[0], p[1] - 0.72, p[2]], thick: 0.03, alpha, g: 30, ...fall },
+    { id: `${id}bit`, kind: 'slab', material: 'gold', channel: 2, pos: [p[0] + 0.07, p[1] - 0.64, p[2]], size: [0.1, 0.12, 0.03], alpha, g: 20, ...fall },
   ];
 };
 
@@ -53,7 +56,13 @@ const GATE_X = [-1.9, -0.4, 1.1]; const GATE_NAMES = ['express', 'represent', 'b
 const settingAt = (local) => (local < 5.6 ? MILL[MILL.length - 1] : local < 16.4 ? CYCLE[Math.min(7, Math.floor((local - 5.6) / 1.35))] : MILL[0]);
 const WHEEL = [-0.4, -1.05, -0.2];
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  mould: [[0, [0.2, 0.4, 0], 5.8], [11.9, [0.4, 0.3, 0], 3.8], [22.8, [0.2, 0.4, 0], 5.8]],
+  tray: [[0, [0, 0.2, 0], 4.4]],
+  mill: [[0, [0.1, 0.3, 0], 6.0]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d12',
   title: 'The mould, the tray and the mill',
   scenes: [
@@ -100,7 +109,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 27.4, dur: 1.4, lift: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   mould: {
@@ -112,8 +121,8 @@ const SETS = {
         { id: 'ring', kind: 'tubes', material: 'iron', channel: 1, paths: [RING], thick: 0.05, g: 400 },
         { id: 'post', kind: 'bar', material: 'iron', channel: 1, a: [RING_C[0] - RING_R[0], -0.35, 0], b: [RING_C[0] - RING_R[0], -2.0, 0], thick: 0.05, g: 40 },
         { id: 'post2', kind: 'bar', material: 'iron', channel: 1, a: [RING_C[0] + RING_R[0], -0.35, 0], b: [RING_C[0] + RING_R[0], -2.0, 0], thick: 0.05, g: 40 },
-        { id: 'cal1', kind: 'bar', material: 'brass', channel: 3, a: [MOULD[0] - 0.75, MOULD[1] + 0.6, 0.35], b: [MOULD[0] - 0.62, MOULD[1] - 0.45, 0.35], thick: 0.025, from: 1, g: 40 },
-        { id: 'cal2', kind: 'bar', material: 'brass', channel: 3, a: [MOULD[0] + 0.75, MOULD[1] + 0.6, 0.35], b: [MOULD[0] + 0.62, MOULD[1] - 0.45, 0.35], thick: 0.025, from: 1, g: 40 },
+        { id: 'cal1', kind: 'bar', material: 'brass', channel: 3, a: [MOULD[0] - 0.75, MOULD[1] + 0.6, 0.35], b: [MOULD[0] - 0.55, MOULD[1] - 0.45, 0.35], thick: 0.025, from: 1, g: 40 },
+        { id: 'cal2', kind: 'bar', material: 'brass', channel: 3, a: [MOULD[0] + 0.75, MOULD[1] + 0.6, 0.35], b: [MOULD[0] + 0.55, MOULD[1] - 0.45, 0.35], thick: 0.025, from: 1, g: 40 },
         { id: 'cal3', kind: 'bar', material: 'brass', channel: 3, a: [MOULD[0] - 0.75, MOULD[1] + 0.6, 0.35], b: [MOULD[0] + 0.75, MOULD[1] + 0.6, 0.35], thick: 0.025, from: 1, g: 40 },
         { id: 'lock', kind: 'slab', material: 'iron', channel: 3, tint: '#3a3f48', pos: [1.9, 1.55, 0.1], size: [1.5, 1.0, 0.4], alpha: lock, from: 1, g: 200 },
         { id: 'lockt', kind: 'text', text: 'Gω+1', font: 'serif', height: 0.34, material: 'gold', channel: 3, pos: [1.9, 1.7, 0.4], alpha: lock, from: 1, g: 300 },
@@ -124,12 +133,14 @@ const SETS = {
         { id: 'pour', kind: 'cloud', material: 'ember', body: false, to: 1, g: 260, k: 1.2, points: (j, count) => { const u = j / count; return [MOULD[0] + 0.04 * Math.sin(j), MOULD[1] - 0.65 - u * 0.5, 0.04 * Math.cos(j)]; } },
       ];
       for (let k = 0; k < KEYS; k += 1) out.push(...key(`k${k}`, ringAt(keyA(k)), keyIn(local, k), keyIn(local, k) > 0 ? 1 : 0));
-      return out;
+      // what holds the mould and the lock up (ep13-stand-i.js): thin rods behind them, down to the floor
+      const of = (id) => out.find((q) => q.id === id);
+      return [...out, ...under('mould-block', of('mould'), { back: true }), ...under('mould-lock', of('lock'), { back: true })];
     },
     labels: (local, end) => {
       const out = [];
-      for (let k = 0; k < 4; k += 1) { const p = ringAt(keyA(k)); out.push({ id: `kn${k}`, text: `${ladderName(k)}: ${instanceNumber(k)}`, at: [p[0], p[1] - 1.0, p[2] + 0.3], tone: 'gold', size: 'xs', alpha: up(local, 11.4 + k * 0.5, 12.0 + k * 0.5) * (1 - up(local, 21.6, 22.2)) }); }
-      out.push({ id: 'ring', text: '… G(n), for every n', at: [RING_C[0] + 1.6, 0.25, 0.5], tone: 'light', size: 'xs', alpha: up(local, 6.4, 7.0) * (1 - up(local, 21.6, 22.2)) });
+      for (let k = 0; k < 4; k += 1) { const p = ringAt(keyA(k)); out.push({ id: `kn${k}`, text: `${ladderName(k)}: ${instanceNumber(k)}`, at: [p[0], p[1] - 1.0 - (k === 0 ? 0.25 : k % 2 ? -0.15 : 0), p[2] + 0.3], tone: 'gold', size: 'xs', alpha: up(local, 11.4 + k * 0.5, 12.0 + k * 0.5) * (1 - up(local, 21.6, 22.2)) }); }
+      out.push({ id: 'ring', text: '… G(n), for every n', at: [RING_C[0] + 1.2, 0.25, 0.5], tone: 'light', size: 'xs', alpha: up(local, 6.4, 7.0) * (1 - up(local, 21.6, 22.2)) });
       out.push({ id: 'pat', text: 'N(n+1) = 10·N(n) + 1', at: [0.4, 2.3, 0], tone: 'light', size: 'xs', alpha: up(local, 12.6, 13.2) * (1 - up(local, 16.4, 17.0)) });
       out.push({ id: 'oa', text: `OMEGA-AXIOM: 40 strings, ${40 - NOT_SCHEMA.length} yes`, at: [0.4, 2.3, 0], tone: 'gold', size: 'xs', alpha: up(local, 17.0, 17.6) * (1 - up(local, 21.6, 22.2)) });
       out.push({ id: 'none', text: `no key G…${ladderName(19)} opens it`, at: [1.9, 0.75, 0.4], tone: 'ember', size: 'xs', alpha: up(local, 27.8, 28.4) * (1 - up(local, 32.2, 32.8)) });
@@ -144,6 +155,7 @@ const SETS = {
         { id: 'tray', kind: 'slab', material: 'stone', channel: 1, tint: '#5a4030', pos: [0, ROW_Y(2.5), -0.12], size: [3.6, 2.9, 0.12], g: 400 },
         { id: 'rim', kind: 'slab', material: 'stone', channel: 1, tint: '#3e2a1e', pos: [0, ROW_Y(2.5) - 1.5, 0.0], size: [3.8, 0.12, 0.3], g: 100 },
         { id: 'sand', kind: 'cloud', material: 'sand', body: false, g: 600, k: 0.5, points: (j) => [X0 - 0.2 + ((j * 0.618) % 1) * 3.1, ROW_Y(5) - 0.35 + ((j * 0.754) % 1) * 0.15, 0.0] },
+        ...under('tray-rim', { id: 'rim', kind: 'slab', channel: 1, pos: [0, ROW_Y(2.5) - 1.5, 0.0], size: [3.8, 0.12, 0.3] }, { spread: 0.46 }),
         { id: 'dnew', kind: 'text', text: `0.${d.slice(0, 6).join('')}…`, font: 'mono', height: 0.3, align: 'left', material: 'gold', channel: 3, pos: [X0, ROW_Y(-1.2), 0.1], alpha: up(local, 9.0, 10.0) * (1 - up(local, 11.6, 12.2)), g: 300 },
       ];
       for (let i = 0; i < SHOW; i += 1) {
@@ -177,14 +189,19 @@ const SETS = {
         { id: 'wheel', kind: 'gear', material: 'brass', channel: 2, pos: WHEEL, radius: 0.85, teeth: 12, angle: -turn, thick: 0.24, g: 260 },
         { id: 'axle', kind: 'bar', material: 'iron', channel: 2, a: [WHEEL[0], WHEEL[1], -0.5], b: [WHEEL[0], WHEEL[1], 0.3], thick: 0.06, g: 30 },
         { id: 'beam', kind: 'slab', material: 'stone', channel: 1, tint: '#9a8a76', pos: [2.0, -1.55, 0], size: [1.8, 0.34, 0.5], g: 160 },
-        { id: 'slot', kind: 'bar', material: 'iron', channel: 3, a: [2.0, -1.38, 0.26], b: [2.08, -1.72, 0.26], thick: 0.03, alpha: split, g: 30 },
+        { id: 'slot', kind: 'bar', material: 'iron', channel: 3, a: [2.0, -1.38, 0.28], b: [2.08, -1.72, 0.28], thick: 0.03, alpha: split, g: 30 },
         { id: 'hammer', kind: 'bar', material: 'iron', channel: 2, a: [WHEEL[0] + 0.85, WHEEL[1], 0.2], b: [WHEEL[0] + 2.2, WHEEL[1] + 0.25 - 0.35 * strike, 0.2], thick: 0.07, g: 60 },
         { id: 'lump', kind: 'spheres', material: 'gold', channel: 2, points: [[2.3, 0.1, 0.3]], radius: lump, from: 1, g: 60 },
         { id: 'glow', kind: 'cloud', material: 'fire', body: false, from: 1, g: 300, k: 1.0, points: (j) => { const a = j * 2.399; const r = 0.3 + 0.35 * ((j * 0.618) % 1); return [2.3 + r * Math.cos(a), 0.1 + r * Math.sin(a), 0.3 + 0.2 * Math.sin(j)]; } },
         { id: 'water', kind: 'cloud', material: 'water', body: false, g: 500, k: 0.9, points: (j, count) => { const k = j % 3; const u = (j * 0.618) % 1; return [GATE_X[k] + 0.25 * Math.sin(j), 0.6 - u * 1.2, 0.15]; } },
       ];
+      // what holds the mill up (ep13-stand-i.js): thin rods behind the house and the race, short legs under the beam, a crank
+      // arm from the wheel's axle to the hammer, and a stand under the lump
+      const of = (id) => out.find((q) => q.id === id);
+      out.push(...under('mill-house', of('house'), { back: true, spread: 0.43 }), ...under('mill-race', of('race'), { back: true, spread: 0.43 }), ...under('mill-beam', of('beam')),
+        strut('mill-hammer-crank', [WHEEL[0] + 0.06, WHEEL[1], 0.2], [WHEEL[0] + 0.85, WHEEL[1], 0.2], { channel: 2 }), rod('mill-lump-stand', [2.3, 0.0, 0.3], of('lump'), { channel: 2 }));
       GATE_X.forEach((x, k) => {
-        const y = 1.05 + 0.6 * (on[k] ? 1 : 0);
+        const y = 1.09 + 0.56 * (on[k] ? 1 : 0); // a shut gate rests on the race, an open one against the house
         out.push({ id: `gate${k}`, kind: 'slab', material: 'iron', channel: 2, pos: [x, y, 0.15], size: [1.3, 0.5, 0.08], g: 80 });
         out.push({ id: `gt${k}`, kind: 'text', text: GATE_NAMES[k], font: 'serif', height: 0.22, material: 'gold', channel: 3, pos: [x, y - 0.03, 0.25], g: 200 });
       });

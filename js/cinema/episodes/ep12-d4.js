@@ -7,6 +7,7 @@
  */
 import { producibleByDepth, isMiuNumber, pqNumbers, numeral, CODONS, toCodons, fromCodons, insertS, BACH } from '../../core/geb/mumon-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { phonedPlay, rod, ends, under, floated, aloft } from './ep12-stand-b.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 8.6) => ({ pos, look, span });
@@ -45,7 +46,13 @@ function cordBeads(codons, y, x0, gap = 0.2, step = 0.19) {
 }
 const beadPieces = (id, list, ch, alpha = 1) => Object.entries(DIGIT_MAT).map(([d, m]) => ({ id: `${id}-${d}`, kind: 'spheres', material: m, channel: ch, points: list.filter((b) => b.d === d).map((b) => b.p), radius: 0.075, alpha, g: 40 })).filter((p) => p.points.length);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  stars: [[0, [-1.2, 0.2, 0], 6.6], [32.2, [0.9, 0.4, 0], 6.4]],
+  mumon: [[0, [-1.0, 0.3, 0], 6.2], [16.6, [-1.0, 0.6, 0], 6.0], [21.8, [0.55, 0.9, 0], 7.9]],
+  codons: [[0, [1.0, 0.3, 0], 8.2], [16.8, [-1.2, 0.2, 0], 5.0], [22.4, [1.0, 0.3, 0], 8.2], [28.2, [0.3, -0.6, 0], 5.0]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep12d4',
   title: 'MUMON and the codons',
   scenes: [
@@ -93,22 +100,25 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   stars: {
     layout: (local) => {
       const d = shownDepth(local); const out = [
         { id: 'ground', kind: 'slab', material: 'stone', channel: 1, pos: [0.4, -1.75, 0], size: [9.4, 0.16, 2.6], g: 400 },
-        { id: 'dark', kind: 'disc', material: 'stone', channel: 1, pos: DARK, radius: 0.32, thick: 0.06, g: 120 },
+        floated({ id: 'dark', kind: 'disc', material: 'stone', channel: 1, pos: DARK, radius: 0.32, thick: 0.06, g: 120 }, 'the dark patch of night sky where 30 would shine'),
       ];
       const pts = []; for (let k = 0; k <= Math.min(d, 4); k += 1) { const s = [...LAYERS[k]]; s.forEach((_, i) => pts.push(starAt(k, i, s.length))); }
-      out.push({ id: 'stars', kind: 'spheres', material: 'gold', channel: 3, points: pts, radius: 0.07, g: 300 });
+      out.push(floated({ id: 'stars', kind: 'spheres', material: 'gold', channel: 3, points: pts, radius: 0.07, g: 300 }, 'stars in the night sky'));
       out.push({ id: 'far', kind: 'cloud', material: 'starlight', body: false, g: 600, points: (j, count) => { const k = 5 + (j % 2); const n = LAYERS[k].size; const i = Math.floor(j / 2) % n; return starAt(k, i, n); } });
       const pq = []; PQ.forEach((row, dd) => row.forEach((_, i) => pq.push(pqAt(dd, i))));
-      out.push({ id: 'pq', kind: 'spheres', material: 'glass', channel: 1, points: pq, radius: 0.09, alpha: fadeIn(local, 31.4, 32.4), g: 160 });
+      out.push(floated({ id: 'pq', kind: 'spheres', material: 'glass', channel: 1, points: pq, radius: 0.09, alpha: fadeIn(local, 31.4, 32.4), g: 160 }, 'a smaller sky: the pq-numbers as stars'));
       const ly = lanternY(local);
-      out.push({ id: 'lantern', kind: 'bar', material: 'brass', channel: 1, a: [1.2, ly - 0.5, 0.6], b: [1.2, ly, 0.6], thick: 0.06, alpha: fadeIn(local, 32.6, 33.4), g: 60 });
+      // the lantern rises out of the ground (its buried part was hidden in the stone) on a thin pole; its top stops short of the lens
+      const GROUND = -1.67; const lo = Math.max(ly - 0.5, GROUND);
+      out.push({ id: 'lantern', kind: 'bar', material: 'brass', channel: 1, a: [1.2, lo, 0.6], b: [1.2, Math.max(lo + 0.01, ly - 0.06), 0.6], thick: 0.06, alpha: fadeIn(local, 32.6, 33.4), g: 60 });
+      if (lo > GROUND + 0.02) out.push(rod('stars-lantern-pole', [1.2, lo + 0.004, 0.6], { channel: 1, alpha: fadeIn(local, 32.6, 33.4) }, { floorY: GROUND }));
       out.push({ id: 'lens', kind: 'lens', material: 'glass', channel: 1, pos: [1.2, ly + 0.15, 0.6], radius: 0.2, thick: 0.2, alpha: fadeIn(local, 32.6, 33.4), g: 60 });
       return out;
     },
@@ -116,9 +126,9 @@ const SETS = {
       const d = shownDepth(local); const out = [];
       [...LAYERS[0], ...LAYERS[1]].forEach((n, i) => { const k = i ? 1 : 0; const idx = i ? i - 1 : 0; out.push({ id: `n${n}`, text: n, at: starAt(k, idx, LAYERS[k].size).map((x, dd) => x + (dd === 1 ? 0.25 : 0)), tone: 'gold', size: 'xs', alpha: end(3.0) }); });
       out.push({ id: 'depth', text: `step ${d}: ${[...Array(d + 1).keys()].reduce((s, k) => s + NEW[k], 0)} numbers`, at: [-1.4, 2.2, 0], tone: 'light', size: 'sm', alpha: end(3.0) });
-      out.push({ id: 'thirty', text: `30: dark at every step · 1s: 0, a multiple of 3`, at: [DARK[0], DARK[1] + 0.5, DARK[2]], tone: 'ember', size: 'xs', alpha: fadeIn(local, 16.2, 16.8) * end(0) });
+      out.push({ id: 'thirty', text: `30: dark at every step · 1s: 0, a multiple of 3`, at: [DARK[0] - 0.45, DARK[1] + 0.5, DARK[2]], tone: 'ember', size: 'xs', alpha: fadeIn(local, 16.2, 16.8) * end(0) });
       out.push({ id: 'slip', text: `the book lists ${SLIP.said}: MIII, three 1s\nMIU-number: ${isMiuNumber(SLIP.said) ? 'yes' : 'no'}\n${SLIP.meant} (MIIII) was meant\nMIU-number: ${isMiuNumber(SLIP.meant) ? 'yes' : 'no'}, made at step ${LAYERS.findIndex((s) => s.has(SLIP.meant))}`, at: [-1.4, -2.15, 0.3], tone: 'ember', size: 'sm', alpha: fadeIn(local, 26.0, 26.6) * (1 - fadeIn(local, 30.6, 31.2)) });
-      out.push({ id: 'pqk', text: `pq-numbers: - is 1, p is 2, q is 3 · e.g. ${PQ[0][0]}`, at: [3.2, 0.7, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 31.6, 32.2) * end(0) });
+      out.push({ id: 'pqk', text: `pq-numbers: - is 1, p is 2, q is 3 · e.g. ${PQ[0][0]}`, at: [3.2, -1.55, 0.3], tone: 'light', size: 'xs', alpha: fadeIn(local, 31.6, 32.2) * end(0) });
       out.push({ id: 'tnt', text: 'TNT', at: [1.2, lanternY(local) + 0.55, 0.6], tone: 'gold', size: 'sm', alpha: fadeIn(local, 33.0, 33.6) * end(0) });
       return out;
     },
@@ -127,13 +137,16 @@ const SETS = {
     layout: (local) => {
       const sp = sheetAt(local);
       return [
+        ...under('mumon-desk', { kind: 'slab', channel: 1, pos: [-1.0, -1.45, 0.4], size: [5.6, 0.35, 1.8] }, { spread: 0.44 }),
         { id: 'desk', kind: 'slab', material: 'stone', channel: 1, pos: [-1.0, -1.45, 0.4], size: [5.6, 0.35, 1.8], g: 400 },
         { id: 'window', kind: 'slab', material: 'glass', channel: 2, pos: WINDOW, size: [5.0, 1.3, 0.05], g: 200 },
-        { id: 'sill', kind: 'bar', material: 'stone', channel: 1, a: [WINDOW[0] - 2.6, WINDOW[1] - 0.7, WINDOW[2]], b: [WINDOW[0] + 2.6, WINDOW[1] - 0.7, WINDOW[2]], thick: 0.07, g: 80 },
-        { id: 'sheet', kind: 'slab', material: 'chalk', channel: 3, pos: sp, size: [5.0, 0.62, 0.03], rot: [-1.2 * (1 - fadeIn(local, 13.4, 16.4)), 0, 0], g: 260 },
+        { id: 'sill', kind: 'bar', material: 'stone', channel: 1, a: [WINDOW[0] - 2.6, WINDOW[1] - 0.73, WINDOW[2]], b: [WINDOW[0] + 2.6, WINDOW[1] - 0.73, WINDOW[2]], thick: 0.07, g: 80 },
+        ...ends('mumon-sill', [WINDOW[0] - 2.5, WINDOW[1] - 0.8, WINDOW[2]], [WINDOW[0] + 2.5, WINDOW[1] - 0.8, WINDOW[2]], { channel: 1 }),
+        aloft({ id: 'sheet', kind: 'slab', material: 'chalk', channel: 3, pos: sp, size: [5.0, 0.62, 0.03], rot: [-1.2 * (1 - fadeIn(local, 13.4, 16.4)), 0, 0], g: 260 }, 'the sheet carried from the desk up to the window', local > 13.4 && local < 16.4),
         { id: 'formula', kind: 'text', text: FORMULA, font: 'mono', material: 'iron', channel: 3, pos: sp.map((x, d) => x + (d === 2 ? 0.1 + 0.02 * (1 - fadeIn(local, 13.4, 16.4)) : d === 1 ? 0.09 * (1 - fadeIn(local, 13.4, 16.4)) : 0)), rot: [-1.2 * (1 - fadeIn(local, 13.4, 16.4)), 0, 0], height: 0.17, alpha: fadeIn(local, 8.0, 10.4), grains: false },
         { id: 'machine', kind: 'gear', material: 'brass', channel: 2, pos: [-1.0, 0.6, -1.6], radius: 1.4, teeth: 16, angle: local * 0.15, thick: 0.2, alpha: fadeIn(local, 26.2, 27.2) * 0.9, g: 300 },
         { id: 'staff', kind: 'tubes', material: 'thread', channel: 1, paths: [0, 1, 2, 3, 4].map((k) => [[2.4, STAFF(k), 0.2], [4.4, STAFF(k), 0.2]]), thick: 0.012, straight: true, alpha: fadeIn(local, 21.0, 21.8), g: 200 },
+        ...ends('mumon-staff', [2.4, STAFF(4), 0.2], [4.4, STAFF(4), 0.2], { channel: 1, alpha: fadeIn(local, 21.0, 21.8) }),
         { id: 'notes', kind: 'spheres', material: 'gold', channel: 2, points: BACH.map((b, i) => [2.7 + i * 0.48, noteY(b.semitone), 0.25]), radius: 0.1, alpha: fadeIn(local, 21.2, 22.0), g: 80 },
       ];
     },
@@ -143,9 +156,9 @@ const SETS = {
         { id: 'pred', text: 'b is a MIU-number: one free variable', at: [-1.0, -2.1, 1.0], tone: 'light', size: 'xs', alpha: fadeIn(local, 5.6, 6.2) * (1 - fadeIn(local, 10.0, 10.4)) },
         { id: 'ss', text: `the numeral: ${numeral(30).length - 1} S then 0`, at: [-1.0, -2.1, 1.0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 10.4, 11.0) * (1 - fadeIn(local, 15.0, 15.4)) },
         { id: 'read', text: lifted ? 'at the window: MU is a theorem of MIU' : 'at the desk: 30 is a MIU-number', at: [sheetAt(local)[0], sheetAt(local)[1] + 0.6, sheetAt(local)[2] + 0.3], tone: lifted ? 'gold' : 'light', size: 'xs', alpha: fadeIn(local, 10.6, 11.2) * end(0) },
-        { id: 'tnt', text: 'TNT\'s own rules: lengthening and shortening', at: [-1.0, 2.35, -1.6], tone: 'ember', size: 'xs', alpha: fadeIn(local, 26.4, 27.0) * end(0) },
+        { id: 'tnt', text: 'TNT\'s own rules: lengthening and shortening', at: [-1.0, 2.5, -1.6], tone: 'ember', size: 'xs', alpha: fadeIn(local, 26.4, 27.0) * end(0) },
       ];
-      BACH.forEach((b, i) => out.push({ id: `b${i}`, text: `${b.letter} = ${b.note}`, at: [2.7 + i * 0.48, STAFF(4) + 0.35 + (i % 2) * 0.25, 0.25], tone: 'gold', size: 'xs', alpha: fadeIn(local, 21.4 + i * 0.3, 21.8 + i * 0.3) * end(0) }));
+      BACH.forEach((b, i) => out.push({ id: `b${i}`, text: `${b.letter} = ${b.note}`, at: [2.7 + i * 0.48, STAFF(4) + 0.35 + (i % 3) * 0.4, 0.25], tone: 'gold', size: 'xs', alpha: fadeIn(local, 21.4 + i * 0.3, 21.8 + i * 0.3) * end(0) }));
       return out;
     },
   },
@@ -160,9 +173,14 @@ const SETS = {
       const out = [
         { id: 'table', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.85, 0], size: [8.0, 0.2, 2.0], g: 400 },
         { id: 'cords', kind: 'tubes', material: 'thread', channel: 1, paths: [[[-2.8, 1.3, 0.15], [ax.end, 1.3, 0.15]], [[-2.8, -0.05, 0.15], [l6.end + 0.8, -0.05, 0.15]], [[-1.3, -1.35, 0.15], [s0.end, -1.35, 0.15]]], thick: 0.02, straight: true, g: 260 },
+        // thin posts at the cords' ends, just behind the beads: the left one holds the first two cords
+        rod('codons-cord-postL', [-2.8, 1.3, 0.03], { channel: 1 }, { floorY: -1.75 }),
+        rod('codons-cord1-postR', [ax.end, 1.3, 0.03], { channel: 1 }, { floorY: -1.75 }),
+        rod('codons-cord2-postR', [l6.end + 0.8, -0.05, 0.03], { channel: 1 }),
+        ...ends('codons-cord3', [-1.3, -1.35, 0.03], [s0.end, -1.35, 0.03], { channel: 1 }, { floorY: -1.75 }),
         ...beadPieces('ax', ax.beads, 3),
         ...beadPieces('l6', shifted, 2),
-        ...beadPieces('ins', ins, 2, fadeIn(local, 15.8, 16.6)),
+        ...beadPieces('ins', ins, 2, fadeIn(local, 15.8, 16.6)).map((b) => aloft(b, 'the inserted codon, lowered onto the cord', splice < 1)),
         ...beadPieces('s0', s0.beads, 3, fadeIn(local, 27.0, 28.0)),
       ];
       return out;

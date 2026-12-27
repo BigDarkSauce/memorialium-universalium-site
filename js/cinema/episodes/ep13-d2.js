@@ -6,13 +6,15 @@
  * (js/core/geb/incompleteness-cinema.js secondWorlds). Built on episode 13's sets.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedPlay } from './ep13-stand.js';
 import { makeEpisode as filmOver } from './ep13-film.js';
 import { CAST as EP_CAST } from './ep13-play.js';
 import { PROOFS as ALL } from './ep13-rigor.js';
 
 const FRONT = (z = 10, y = 0.8, x = 0, ly = 0.2) => ({ pos: [x, y, z], look: [0, ly, 0] });
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added. */
+export const RAW = Object.freeze({
   id: 'ep13d2',
   title: 'Can arithmetic vouch for itself?',
   scenes: [
@@ -57,6 +59,15 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  lock: [[0, [0.2, 0.5, -0.18], 7.85], [7.2, [1.2, -0.05, 0], 5.6]],
+  iceberg: [[0, [-0.06, -0.07, -0.25], 8.5]],
+  well: [[0, [0.07, 0.53, -0.06], 7], [6.8, [0.01, -0.5, 0.01], 7]],
+  patch: [[0, [-0.04, 0.26, -0.09], 7.5]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

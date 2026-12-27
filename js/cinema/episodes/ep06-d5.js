@@ -16,6 +16,8 @@ const lerp = (a, b, u) => a + (b - a) * u;
 
 // ---- scene 1: the comb ------------------------------------------------------------------------------------------------
 const BX = (i) => -4.2 + i * 0.6;
+// how many cuts of the slip read as whole words: computed once (2^14 cuts), not on every frame
+const READINGS = readings().length;
 const shiftAt = (l) => span(l, 10.8, 12.2) + span(l, 16.0, 17.4) - span(l, 21.2, 22.6);
 function comb(l) {
   const s = shiftAt(l);
@@ -36,7 +38,7 @@ const combLabels = (l, end) => {
   const out = []; let at0 = 0;
   pieces.forEach((w, i) => { const mid = at0 + (w.length - 1) / 2; out.push(lab(`w${i}`, w, [BX(mid), 1.45, 0.3], { tone: ok ? 'gold' : 'ember', size: 'md', alpha: win(l, 5.6, 33.4) })); at0 += w.length; });
   for (let i = pieces.length; i < 6; i += 1) out.push(lab(`w${i}`, '', [0, 0, 0], { alpha: 0 }));
-  out.push(lab('all', `all ${2 ** (SLIP.length - 1)} ways to cut the slip: ${readings().length} read as whole words`, [0, 2.2, 0.3], { tone: 'light', alpha: win(l, 17.4, 25.8) }));
+  out.push(lab('all', `all ${2 ** (SLIP.length - 1)} ways to cut the slip: ${READINGS} read as whole words`, [0, 2.2, 0.3], { tone: 'light', alpha: win(l, 17.4, 25.8) }));
   out.push(lab('gene', 'mRNA is read in triplets: one base added or lost shifts every codon after it', [0, 2.2, 0.3], { tone: 'light', alpha: win(l, 26.6, 30.6) }));
   out.push(lab('brk', 'the frame chooses among readings; it cannot create one the letters do not allow', [0, -2.85, 0.3], { tone: 'dim', alpha: end(31.2) }));
   return out;

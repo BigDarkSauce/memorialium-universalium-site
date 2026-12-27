@@ -16,6 +16,7 @@ import {
   readings, tableOf, godelWorlds, liarWorlds,
 } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, P, every, at, fade, span, textWidth } from './ep13-kit.js';
+import { iron, down, legs, phonedPlay } from './ep13-stand-g.js';
 
 // ---- the numbers the film shows (computed) -------------------------------------------------------------------------
 const AQ0 = aqFormula('a=S0'); const AQN = aqFormula('~a=S0');
@@ -45,12 +46,15 @@ const ROWS = Object.freeze([
 // ---- the sets ----------------------------------------------------------------------------------------------------
 const BENCH = { id: 'bench', kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.15, -0.2], size: [9, 0.3, 2.6], n: 900, k: 0.5 };
 const DIE = [-2.0, 0.35, 0];
+const BENCH_TOP = -2.0;
+const dieBody = (w, h, y) => ({ id: 'die', kind: 'slab', material: 'gold', pos: [DIE[0], DIE[1] + y, 0], size: [w, h, 0.5], n: 800 });
 const die = (txt, plate, { w = 2.6, h = 1.0, y = 0 } = {}) => [
-  { id: 'die', kind: 'slab', material: 'gold', pos: [DIE[0], DIE[1] + y, 0], size: [w, h, 0.5], n: 800 },
+  dieBody(w, h, y),
   { id: 'dietext', kind: 'text', text: txt, pos: [DIE[0], DIE[1] + y, 0.4], height: 0.62, material: 'rust', channel: 3 },
   { id: 'handle', kind: 'bar', material: 'root', a: [DIE[0], DIE[1] + y + h / 2, 0], b: [DIE[0], DIE[1] + y + h / 2 + 1.1, 0], thick: 0.12 },
   { id: 'plate', kind: 'slab', material: 'stone', pos: [DIE[0], DIE[1] + y + h / 2 + 1.35, 0.05], size: [textWidth(plate, 0.28) + 0.6, 0.5, 0.1], n: 500, k: 0.5 },
   { id: 'platetext', kind: 'text', text: plate, pos: [DIE[0], DIE[1] + y + h / 2 + 1.35, 0.24], height: 0.28, material: 'gold', channel: 3 },
+  ...legs('serial-die', dieBody(w, h, y), { back: true, floorY: BENCH_TOP }),
 ];
 /** The numeral as a row of brass S, leaving the die's blank and winding off into the dark. */
 const chainAt = (k, count = 18) => { const u = k / (count - 1); const a = u * Math.PI * 4; return [DIE[0] - 0.55 + 4.8 * u + 0.5 * Math.sin(a) * u, DIE[1] - 0.2 + 1.6 * u * u + 0.35 * Math.cos(a) * u, -0.2 - 10 * u * u]; };
@@ -59,6 +63,7 @@ const SHEET = [2.3, 0.1, -0.2];
 const sheet = (lines, { w = 4.2, h = 2.6, hgt = 0.36, pos = SHEET } = {}) => [
   { id: 'sheet', kind: 'slab', material: 'stone', channel: 1, pos, size: [w, h, 0.08], n: 700, k: 0.45 },
   ...lines.map((t, i) => ({ id: `line${i}`, kind: 'text', text: t, pos: [pos[0], pos[1] + ((lines.length - 1) / 2 - i) * hgt * 1.6, pos[2] + 0.16], height: hgt, material: 'gold', channel: 3, n: Math.min(900, t.length * 40) })),
+  ...legs('serial-sheet', { channel: 1, pos, size: [w, h, 0.08] }, { floorY: BENCH_TOP }),
 ];
 
 // the diagonal: rows of formulas, columns of their numbers; a cell is "row with column's numeral"; the diagonal is AQ
@@ -70,6 +75,8 @@ const gridSet = [
   ...DROWS.map((f, c) => ({ id: `ch${c}`, kind: 'text', text: `n${c + 1}`, pos: [GX(c), GY(0) + 0.62, 0.05], height: 0.3, material: 'chalk', channel: 3, n: 100 })),
   { id: 'diag', kind: 'spheres', material: 'gold', points: DROWS.map((_, i) => [GX(i), GY(i), 0.12]), radius: 0.17, n: 400, channel: 1 },
   { id: 'dust', kind: 'grains', material: 'ash', n: 500, k: 0.18, pts: (j, g) => [GX(Math.floor(g(70) * 5)) + (g(71) - 0.5) * 1.1, GY(Math.floor(g(72) * 5)) + (g(73) - 0.5) * 0.5, 0.02] },
+  ...[0, 5].map((c, k) => down(`diagonal-grid-post${k}`, [GX(c) - CELL[0] / 2, GY(5) + CELL[1] / 2, 0], {})),
+  iron('diagonal-beads-wire', [GX(0), GY(0), 0.06], [GX(4), GY(4), 0.06], { channel: 1 }, { thick: 0.018 }),
 ];
 const twinSet = [
   ...[['quotation', 'Gödel number'], ['preceding', 'substituting'], ['a copy', 'a number']].flatMap(([l, r], i) => [
@@ -77,8 +84,9 @@ const twinSet = [
     { id: `br${i}`, kind: 'slab', material: 'stone', pos: [2.2, 1.15 - i * 0.85, 0], size: [3.4, 0.66, 0.2], n: 300, k: 0.4 },
     { id: `tl${i}`, kind: 'text', text: l, pos: [-2.2, 1.15 - i * 0.85, 0.26], height: 0.36, font: 'serif', material: 'chalk', channel: 3, n: 300 },
     { id: `tr${i}`, kind: 'text', text: r, pos: [2.2, 1.15 - i * 0.85, 0.26], height: 0.36, font: 'serif', material: 'gold', channel: 3, n: 300 },
-    { id: `rod${i}`, kind: 'bar', material: 'brass', a: [-0.55, 1.15 - i * 0.85, 0.1], b: [0.55, 1.15 - i * 0.85, 0.1], thick: 0.04, n: 60 },
+    { id: `rod${i}`, kind: 'bar', material: 'brass', a: [-0.5, 1.15 - i * 0.85, 0.1], b: [0.5, 1.15 - i * 0.85, 0.1], thick: 0.04, n: 60 },
   ]),
+  ...[-2.2, 2.2].flatMap((x, k) => legs(`diagonal-twins${k}`, { pos: [x, 1.15, 0], size: [3.4, 0.66, 0.2] }, { back: true })),
 ];
 
 // the uncle die, its serial u, the press and the counter
@@ -88,8 +96,16 @@ const uncleDie = (pressed) => [
   ...UNC_LINES.map((t, i) => ({ id: `ut${i}`, kind: 'text', text: t, pos: [-1.2, 1.5 - i * 0.5, 0.36], height: 0.4, material: 'rust', channel: 3, n: 700, live: pressed ? (l) => ({ pos: [-1.2, 1.5 - i * 0.5 - 0.22 * pulse(l), 0.36] }) : undefined })),
   { id: 'plate', kind: 'slab', material: 'stone', pos: [-1.2, 2.55, 0.05], size: [textWidth(`u = ${U_HEAD} …`, 0.26) + 0.9, 0.48, 0.1], n: 500, k: 0.5, live: pressed ? (l) => ({ pos: [-1.2, 2.55 - 0.22 * pulse(l), 0.05] }) : undefined },
   { id: 'platetext', kind: 'text', text: `u = ${U_HEAD} …`, pos: [-1.2, 2.55, 0.24], height: 0.26, material: 'gold', channel: 3, n: 700, live: pressed ? (l) => ({ pos: [-1.2, 2.55 - 0.22 * pulse(l), 0.24] }) : undefined },
+  ...uncleStand(pressed),
 ];
 const pulse = (l) => Math.max(0, Math.sin(Math.PI * span(l, 3.0, 5.0)));
+const UNC_W = textWidth(UNC_LINES[0], 0.4) + 0.5;
+const uncleStand = (pressed) => {
+  const ride = (a, b) => (pressed ? { live: (l) => ({ a: [a[0], a[1] - 0.22 * pulse(l), a[2]], ...(b ? { b: [b[0], b[1] - 0.22 * pulse(l), b[2]] } : {}) }) } : {});
+  const ls = legs('uncle-die', { pos: [-1.2, 1.25, 0], size: [UNC_W, 1.4, 0.45] }, { back: true, floorY: BENCH_TOP });
+  const stem = [[-1.2, 1.95, 0], [-1.2, 2.31, 0.05]];
+  return [...ls.map((r) => ({ ...r, ...ride(r.a) })), iron('uncle-plate-stem', stem[0], stem[1], {}, { thick: 0.03, ...ride(stem[0], stem[1]) })];
+};
 const uncleSheet = [
   { id: 'sheet', kind: 'slab', material: 'stone', channel: 1, pos: [-1.2, -0.75, -0.1], size: [5.6, 1.6, 0.08], n: 700, k: 0.45 },
   { id: 'g', kind: 'text', text: 'G', pos: [-3.3, -0.75, 0.1], height: 1.0, font: 'serif', material: 'gold', channel: 3, n: 400 },
@@ -98,6 +114,9 @@ const uncleSheet = [
   { id: 'mirror', kind: 'slab', material: 'glass', pos: [-1.2, -0.75, -0.5], size: [6.4, 2.2, 0.06], n: 500, k: 0.25 },
   { id: 'gearA', kind: 'gear', material: 'brass', pos: [3.0, -0.5, 0], radius: 0.75, teeth: 14, thick: 0.25, n: 500, live: (l) => ({ angle: 0.9 * l }) },
   { id: 'gearB', kind: 'gear', material: 'brass', pos: [3.0 + 1.32, -0.5 + 0.55, 0], radius: 0.55, teeth: 10, thick: 0.25, n: 400, live: (l) => ({ angle: -0.9 * l * (14 / 10) + 0.3 }) },
+  ...legs('uncle-sheet', { channel: 1, pos: [-1.2, -0.75, -0.1], size: [5.6, 1.6, 0.08] }, { floorY: BENCH_TOP }),
+  down('uncle-gearA-post', [3.0, -0.5, -0.15], {}, { floorY: BENCH_TOP, thick: 0.03 }),
+  down('uncle-gearB-post', [3.0 + 1.32, -0.5 + 0.55, -0.15], {}, { floorY: BENCH_TOP, thick: 0.03 }),
 ];
 
 // the readings: three slates of G, three of the tenth-power example; the family: uncle, one step, G
@@ -113,14 +132,15 @@ const readSet = [
   ...slate('t2', 2.6, 0.45, 'no a: T-pair(a, 1024)', 'chalk'),
   ...slate('t3', 2.6, -0.8, '1024 lacks the T property', 'chalk'),
   { id: 'arrows', kind: 'tubes', material: 'brass', paths: [[[-2.4, 1.25, 0.1], [-2.4, 0.9, 0.1]], [[-2.4, 0, 0.1], [-2.4, -0.35, 0.1]], [[2.6, 1.25, 0.1], [2.6, 0.9, 0.1]], [[2.6, 0, 0.1], [2.6, -0.35, 0.1]]], thick: 0.05, n: 300 },
+  ...[-2.4, 2.6].flatMap((x, k) => legs(`reading-slates${k}`, { channel: 1, pos: [x, -0.8, 0], size: [4.5, 0.82, 0.12] })),
 ];
 const familySet = [
-  { id: 'tree', kind: 'tubes', material: 'root', paths: [[[0, -2.0, 0], [0, -0.9, 0.1], [-1.6, 0.2, 0], [-2.4, 1.0, 0]], [[0, -0.9, 0.1], [1.6, 0.2, 0], [2.4, 1.0, 0]]], thick: 0.09, n: 900 },
+  { id: 'tree', kind: 'tubes', material: 'root', paths: [[[0, -2.0, 0], [0, -0.9, 0.1], [-1.6, 0.2, 0], [-2.4, 0.5, 0]], [[0, -0.9, 0.1], [1.6, 0.2, 0], [2.4, 0.5, 0]]], thick: 0.09, n: 900 },
   { id: 'nu', kind: 'disc', material: 'stone', pos: [-2.4, 1.35, 0], radius: 0.75, thick: 0.18, n: 500 },
   { id: 'nut', kind: 'text', text: 'uncle', pos: [-2.4, 1.35, 0.18], height: 0.34, font: 'serif', material: 'chalk', channel: 3, n: 300 },
   { id: 'ng', kind: 'disc', material: 'stone', pos: [2.4, 1.35, 0], radius: 0.75, thick: 0.18, n: 500 },
   { id: 'ngt', kind: 'text', text: 'G', pos: [2.4, 1.35, 0.18], height: 0.7, font: 'serif', material: 'gold', channel: 3, n: 250 },
-  { id: 'step', kind: 'tubes', material: 'brass', paths: [[[-1.5, 1.55, 0.1], [0, 1.85, 0.15], [1.5, 1.55, 0.1]]], thick: 0.05, n: 300 },
+  { id: 'step', kind: 'tubes', material: 'brass', paths: [[[-1.6, 1.55, 0.16], [0, 1.85, 0.16], [1.6, 1.55, 0.16]]], thick: 0.05, n: 300 },
 ];
 
 // the cabinets: drawers of words on the left, of numbers on the right, joined by brass rods; the first rod glows
@@ -134,7 +154,7 @@ const cabinetSet = [
     { id: `dr${i}`, kind: 'slab', material: 'stone', pos: [CX, RY(i), 0], size: [DW, 0.56, 0.25], n: 220, k: 0.45 },
     { id: `wl${i}`, kind: 'text', text: l, pos: [-CX, RY(i), 0.28], height: 0.28, font: 'serif', material: 'chalk', channel: 3, n: 220 },
     { id: `wr${i}`, kind: 'text', text: r, pos: [CX, RY(i), 0.28], height: 0.28, font: 'serif', material: 'gold', channel: 3, n: 220 },
-    { id: `rod${i}`, kind: 'bar', material: 'brass', a: [-EDGE[0] + 0.05, RY(i), 0.05], b: [EDGE[0] - 0.05, RY(i), 0.05], thick: i === 0 ? 0.06 : 0.035, n: 60, ...(i === 0 ? { tint: '#ff7438' } : {}) },
+    { id: `rod${i}`, kind: 'bar', material: 'brass', a: [-(CX - DW / 2), RY(i), 0.05], b: [CX - DW / 2, RY(i), 0.05], thick: i === 0 ? 0.06 : 0.035, n: 60, ...(i === 0 ? { tint: '#ff7438' } : {}) },
   ]),
 ];
 
@@ -154,7 +174,15 @@ const SETS = {
 };
 
 // ---- the screenplay ------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  serial: [[0, [0.02, 1.61, 0.01], 8], [6.4, [-0.94, 0.07, 0.06], 6.42], [11.4, [1.49, 1.38, -2.03], 4.25], [20.8, [0.72, -0.03, -1.06], 9.25], [26.6, [0.58, 0.05, -0.23], 9.25]],
+  diagonal: [[0, [0.44, 1.76, 0.01], 8.8], [6.4, [0.48, 0.24, 0.03], 8.8], [17.8, [-0.03, -0.23, 0], 8.5]],
+  uncle: [[0, [-0.98, 2.44, -0.02], 8], [6.6, [-1.27, 0.58, -0.02], 8], [11.8, [-0.47, 0.25, 0.03], 9.25], [18.4, [0.6, 0.15, 0.03], 11.2]],
+  reading: [[0, [0.1, 0.07, -0.4], 10.6], [16.6, [-0.11, 0.07, -0.02], 10], [23.2, [-0.09, 0.1, -0.01], 9.16], [26.4, [-0.03, 0.1, 0], 8.14]],
+  cabinets: [[0, [0.02, 1.13, -0.07], 7.99], [6, [-0.08, 0.06, 0.04], 7.8]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d3',
   title: 'From serial number to G',
   scenes: [
@@ -223,7 +251,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, key: 'cab:rows', dur: 4.0, lift: 0.8, stagger: 0.6 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- labels: the computed numbers, pinned to their things ------------------------------------------------------------
 function labelsAt(scene, local, L) {
@@ -239,10 +267,10 @@ function labelsAt(scene, local, L) {
     L('brk', 'unlike a serial, this number is computed from the die\'s own symbols', [0, -2.85, 0.6], { tone: 'dim', size: 'sm', alpha: end(27.0, 27.8) });
   }
   if (scene.id === 'diagonal') {
-    L('cell', 'cell: the row\'s formula with the column\'s numeral', [GX(2), GY(4) - 0.8, 0.2], { tone: 'dim', size: 'sm', alpha: fade(local, 6.0, 6.8, 14.0, 14.6) });
+    L('cell', 'cell: the row\'s formula with the column\'s numeral', [GX(2), GY(4) - 0.72, 0.2], { tone: 'dim', size: 'sm', alpha: fade(local, 6.0, 6.8, 14.0, 14.6) });
     L('diag', 'the diagonal: each formula with its own number', [GX(4) + 0.8, GY(4) - 0.3, 0.2], { tone: 'gold', alpha: fade(local, 10.8, 11.6, 14.0, 14.6) });
     L('nk', 'nk = the number of row k', [GX(2), GY(0) + 1.15, 0.2], { tone: 'dim', size: 'sm', alpha: fade(local, 4.0, 4.8, 14.0, 14.6) });
-    L('pr', 'bounded loops compute it: primitive recursive, so TNT can say it', [0, -2.0, 0.2], { tone: 'dim', size: 'sm', alpha: fade(local, 12.4, 13.2, 14.0, 14.6) });
+    L('pr', 'bounded loops compute it: primitive recursive, so TNT can say it', [0, -2.15, 0.2], { tone: 'dim', size: 'sm', alpha: fade(local, 12.4, 13.2, 14.0, 14.6) });
     L('ql', 'quining', [-2.2, 2.15, 0.2], { tone: 'light', alpha: end(16.0, 16.8) });
     L('qr', 'arithmoquining', [2.2, 2.15, 0.2], { tone: 'light', alpha: end(16.0, 16.8) });
     const f = FORMULAS[0];
@@ -253,7 +281,7 @@ function labelsAt(scene, local, L) {
     L('digits', `shortened u: ${U_DIGITS} digits\nthe full u spells out PROOF-PAIR and AQ:\nfar longer, the same head`, [-1.2, -0.5, 0.4], { tone: 'light', alpha: fade(local, 12.4, 13.2, 15.4, 15.8) });
     L('atoms', `u S's: about 10^${U_DIGITS - 1} symbols;\nthe visible universe holds about 10^80 atoms`, [-1.2, -2.0, 0.3], { tone: 'dim', size: 'sm', alpha: fade(local, 18.0, 18.8, scene.dur - 0.8, scene.dur) });
     L('count', `counter: G's number = AQ(u) ${sameRuns(G_RUNS, aqOfNumber(U)) ? '✓' : '✗'}\n${sayRuns(G_RUNS).slice(0, 34)} …`, [3.4, 0.9, 0.3], { tone: 'gold', alpha: end(21.8, 22.6) });
-    L('closed', 'free variables left: 0', [3.4, -1.6, 0.3], { tone: 'light', alpha: end(26.8, 27.6) });
+    L('closed', 'free variables left: 0', [3.4, -1.45, 0.3], { tone: 'light', alpha: end(26.8, 27.6) });
     L('brk', 'a die touches its paper;\nG reaches itself only through what its numbers code', [-1.2, -2.0, 0.3], { tone: 'dim', size: 'sm', alpha: fade(local, 4.0, 4.8, 9.4, 10.0) });
   }
   if (scene.id === 'reading') {

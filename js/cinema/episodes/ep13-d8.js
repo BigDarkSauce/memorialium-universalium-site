@@ -11,6 +11,7 @@
 import { build } from '../../core/cinema/timeline.js';
 import { tableOf } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, P, every, at, fade, span } from './ep13-kit.js';
+import { rod, rods, floated, phonedPlay } from './ep13-stand-h.js';
 
 // ---- computed --------------------------------------------------------------------------------------------------
 /** reach[i][j]: system i derives string j. Our table: every system misses its own string i (the diagonal), the rest is mixed. */
@@ -54,7 +55,7 @@ const THINGS = [
 ];
 const TY = -1.3; const TZ = 0.4;
 const thingProps = [
-  { id: 'phono', kind: 'disc', material: 'brass', pos: [-3.2, TY + 0.25, TZ], radius: 0.45, thick: 0.4, n: 260 },
+  { id: 'phono', kind: 'disc', material: 'brass', pos: [-3.2, TY + 0.35, TZ], radius: 0.45, thick: 0.4, n: 260 },
   { id: 'record', kind: 'disc', material: 'iron', pos: [-1.9, TY + 0.5, TZ], radius: 0.5, thick: 0.05, n: 240 },
   { id: 'arm', kind: 'bar', material: 'brass', a: [-1.0, TY, TZ], b: [-0.4, TY + 0.9, TZ], thick: 0.05, n: 120 },
   { id: 'print', kind: 'slab', material: 'chalk', pos: [0.6, TY + 0.45, TZ], size: [0.8, 0.9, 0.05], n: 200 },
@@ -81,7 +82,9 @@ function inShadow(w, r) {
 const shadowSet = [
   { id: 'table', kind: 'slab', material: 'stone', channel: 1, pos: [0, TY - 0.2, TZ], size: [8.4, 0.2, 1.6], n: 600, k: 0.45 },
   { id: 'lit', kind: 'grains', material: 'light', n: 2600, k: 0.5, pts: (j, g) => { for (let k = 0; k < 8; k += 1) { const p = [(g(60 + k) - 0.5) * 11, -1.2 + g(70 + k) * 5.2, WALL]; if (!inShadow(p, g(80 + k))) return p; } return [0, -6, WALL - 3]; } },
-  { id: 'candle', kind: 'bar', material: 'wax', a: [FLAME[0], TY - 0.1, FLAME[2]], b: [FLAME[0], FLAME[1] - 0.15, FLAME[2]], thick: 0.12, n: 160 },
+  { id: 'shadows-candle-wax', kind: 'bar', material: 'wax', a: [FLAME[0], TY - 0.1, FLAME[2]], b: [FLAME[0], FLAME[1] - 0.15, FLAME[2]], thick: 0.12, n: 160 },
+  ...rods('shadows-table-leg', [[-4.0, -1.596, -0.25], [4.0, -1.596, -0.25], [-4.0, -1.596, 1.05], [4.0, -1.596, 1.05]], { channel: 1 }),
+  rod('shadows-candle-stick', [FLAME[0], TY + 0.05, FLAME[2]], {}, { thick: 0.036 }), // a pricket: the spike runs up into the wax
   { id: 'flame', kind: 'grains', material: 'fire', n: 300, k: 1.4, pts: (j, g) => { const u = g(75); const r = 0.08 * Math.sin(Math.PI * Math.sqrt(u)); const a = g(76) * 6.28; return [FLAME[0] + r * Math.cos(a), FLAME[1] - 0.1 + 0.35 * u, FLAME[2] + r * Math.sin(a)]; } },
   ...thingProps,
   ...thingProps.map((p, i) => ({ id: `sh${i}`, kind: 'grains', material: 'shadow', n: 200, k: 0.6, pts: shadowOf(p, THINGS[i].sharp) })),
@@ -90,32 +93,38 @@ const shadowSet = [
 const PH = [0, -0.6, 0];
 const knot = (k) => Array.from({ length: 24 }, (_, i) => { const u = i / 23; const a = u * Math.PI * 4 + k * 1.57; const r = 2.6 * (1 - u) + 0.8; return [PH[0] + r * Math.cos(a), PH[1] + 0.6 + 0.9 * Math.sin(a * 0.5 + k) * (1 - u), PH[2] + r * Math.sin(a) * 0.5]; });
 const THREADS = [['canon', '#ffd36b'], ['formal system', '#7f8ff0'], ['self-reference', '#ff7438'], ['level-crossing', '#86b86f']];
+const PZ = [2.2, 1.3, 1.75]; // the panes' depths: the third stands in front of the knot of threads, not through it
 const centralSet = (panes) => [
   { id: 'turntable', kind: 'disc', material: 'brass', pos: PH, rot: [Math.PI / 2, 0, 0], radius: 1.0, thick: 0.25, n: 500 },
   { id: 'disk', kind: 'disc', material: 'iron', pos: [PH[0], PH[1] + 0.16, PH[2]], rot: [Math.PI / 2, 0, 0], radius: 0.85, thick: 0.04, n: 300 },
   { id: 'tonearm', kind: 'bar', material: 'brass', a: [PH[0] + 1.1, PH[1] + 0.2, PH[2] - 0.6], b: [PH[0] + 0.3, PH[1] + 0.25, PH[2] + 0.1], thick: 0.04, n: 120 },
-  ...THREADS.map(([, tint], k) => ({ id: `th${k}`, kind: 'tubes', material: 'thread', paths: [knot(k)], thick: 0.035, tint, n: 300 })),
+  ...[0, 1, 2].map((k) => rod(`central-turntable-leg${k}`, [PH[0] + 0.7 * Math.cos(0.5 + k * 2.09), PH[1] - 0.125 - 0.02, PH[2] + 0.7 * Math.sin(0.5 + k * 2.09)], {})),
+  rod('central-tonearm-pivot', [PH[0] + 1.1, PH[1] + 0.2 - 0.04 + 0.004, PH[2] - 0.6], {}),
+  ...THREADS.map(([, tint], k) => floated({ id: `th${k}`, kind: 'tubes', material: 'thread', paths: [knot(k)], thick: 0.035, tint, n: 300 }, 'a thread of one of the book\'s themes, braided with the others over the record: a diagram of where they meet')),
   ...(panes ? ['the events', 'the mapping to Gödel', 'the dialogue does what it tells'].flatMap((t, i) => [
-    { id: `pane${i}`, kind: 'slab', material: 'glass', pos: [0, 1.0, 2.2 - i * 0.9], size: [5.6, 1.0, 0.05], n: 300, k: 0.25, live: (l) => ({ pos: [6 * (1 - span(l, 0.6 + i * 2.4, 2.2 + i * 2.4)) * (i % 2 ? -1 : 1), 2.1 - i * 0.9, 2.2 - i * 0.9] }) },
-    { id: `pt${i}`, kind: 'text', text: t, pos: [0, 1.0, 2.3 - i * 0.9], height: 0.32, font: 'serif', material: 'chalk', channel: 3, n: 400, live: (l) => ({ pos: [6 * (1 - span(l, 0.6 + i * 2.4, 2.2 + i * 2.4)) * (i % 2 ? -1 : 1), 2.1 - i * 0.9, 2.3 - i * 0.9] }) },
+    floated({ id: `pane${i}`, kind: 'slab', material: 'glass', pos: [0, 1.0, PZ[i]], size: [5.6, 1.0, 0.05], n: 300, k: 0.25, live: (l) => ({ pos: [6 * (1 - span(l, 0.6 + i * 2.4, 2.2 + i * 2.4)) * (i % 2 ? -1 : 1), 2.1 - i * 0.9, PZ[i]] }) }, 'a glass caption sliding in: a reading laid over the scene, not a thing on the floor'),
+    { id: `pt${i}`, kind: 'text', text: t, pos: [0, 1.0, PZ[i] + 0.1], height: 0.32, font: 'serif', material: 'chalk', channel: 3, n: 400, live: (l) => ({ pos: [6 * (1 - span(l, 0.6 + i * 2.4, 2.2 + i * 2.4)) * (i % 2 ? -1 : 1), 2.1 - i * 0.9, PZ[i] + 0.1] }) },
   ]) : []),
 ];
 
 const halvesSet = [
   { id: 'floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.6, 0], size: [9, 0.2, 3], n: 600, k: 0.35 },
+  ...rods('halves-floor-leg', [[-4.3, -1.696, -1.3], [4.3, -1.696, -1.3], [-4.3, -1.696, 1.3], [4.3, -1.696, 1.3]], { channel: 1 }),
   { id: 'pane', kind: 'slab', material: 'glass', pos: [0, 0.3, 0], size: [0.06, 3.6, 2.8], n: 600, k: 0.25 },
   { id: 'player', kind: 'disc', material: 'brass', pos: [-2.4, -1.3, 0], rot: [Math.PI / 2, 0, 0], radius: 0.6, thick: 0.25, n: 300, solidAt: (l, s) => s * (1 - span(l, 16.0, 16.4)) },
   { id: 'goblet', kind: 'bowl', material: 'gold', pos: [2.4, -0.2, 0], radius: 0.45, depth: 0.5, n: 300, solidAt: (l, s) => s * (1 - span(l, 23.6, 23.9)) },
   { id: 'stem', kind: 'bar', material: 'gold', a: [2.4, -1.5, 0], b: [2.4, -0.7, 0], thick: 0.05, n: 100, solidAt: (l, s) => s * (1 - span(l, 23.6, 23.9)) },
-  { id: 'giftL', kind: 'slab', material: 'wax', pos: [-3.8, -0.4, 0.4], size: [0.4, 0.4, 0.05], n: 60, tint: '#ff9a4a', live: (l) => ({ pos: [-3.8 + 1.0 * span(l, 3.0, 6.0), -0.4, 0.4] }) },
-  { id: 'giftR', kind: 'slab', material: 'wax', pos: [3.8, -0.4, 0.4], size: [0.4, 0.4, 0.4], n: 60, tint: '#bfe3ff', live: (l) => ({ pos: [3.8 - 1.0 * span(l, 3.0, 6.0), -0.4, 0.4] }) },
+  floated({ id: 'giftL', kind: 'slab', material: 'wax', pos: [-3.8, -0.4, 0.4], size: [0.4, 0.4, 0.05], n: 60, tint: '#ff9a4a', live: (l) => ({ pos: [-3.8 + 1.0 * span(l, 3.0, 6.0), -0.4, 0.4] }) }, 'a gift held out by the figure of ash and passed on'),
+  floated({ id: 'giftR', kind: 'slab', material: 'wax', pos: [3.8, -0.4, 0.7], size: [0.4, 0.4, 0.4], n: 60, tint: '#bfe3ff', live: (l) => ({ pos: [3.8 - 1.0 * span(l, 3.0, 6.0), -0.4, 0.7] }) }, 'a gift held out by the figure of ash and passed on, in front of the goblet'),
   ...[[-3.9, 'T'], [-1.3, 'C'], [1.3, 'T'], [3.9, 'A']].map(([x, w], i) => ({ id: `fig${i}`, kind: 'grains', material: 'ash', n: 450, k: 0.7, pts: (j, g) => (j < 120 ? [x + 0.22 * Math.cos(g(77) * 6.28) * Math.sqrt(g(78)), 0.6 + 0.22 * Math.sin(g(77) * 6.28) * Math.sqrt(g(78)), 0.2] : [x + (g(79) - 0.5) * 0.6 * (1 - 0.4 * g(80)), -1.5 + 1.8 * g(80), 0.2]) })),
 ];
 
 const SETS = { dust: [], shadows: shadowSet, 'central:knot': centralSet(false), 'central:panes': centralSet(true), halves: halvesSet };
 
 // ---- screenplay ---------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({ shadows: [[0, [-0.48, 1.52, -1.38], 9.11], [6.6, [-3.9, -0.6, -2.2], 8.6], [12, [3.9, -0.6, -2.2], 9.4], [17.4, [4.6, -0.6, -2.2], 8.6], [23, [0.89, -1, -1.82], 8.75], [28.2, [0.19, -1.21, -1.52], 9.69]], central: [[0, [0.06, 1.06, -0.09], 8], [6.4, [0.05, -0.53, 0.68], 8], [11.8, [0, 0.7, 1], 8], [17.4, [-0.07, 0.25, 0.73], 8]], halves: [[0, [0.02, 1.06, -0.16], 9.6], [6.2, [0.04, 0.04, -0.09], 9.6]] });
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d8',
   title: 'The story and the theorem',
   scenes: [
@@ -157,7 +166,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, key: 'halves', dur: 3.4, lift: 0.8, stagger: 0.5 }],
     },
   ],
-});
+}, FRAMES));
 
 // ---- labels ------------------------------------------------------------------------------------------------------
 function labelsAt(scene, local, L) {
@@ -176,7 +185,7 @@ function labelsAt(scene, local, L) {
     L('rec', 'the record half', [-2.4, 2.4, 0], { tone: 'light', alpha: fade(local, 0.8, 1.6, 22.4, 23.0) });
     L('gob', 'the goblet half', [2.4, 2.4, 0], { tone: 'light', alpha: fade(local, 0.8, 1.6, 22.4, 23.0) });
     L('giver', `giver: ${ROLES[0].giver} · receiver: ${ROLES[0].receiver}`, [-2.4, 1.95, 0], { tone: 'gold', size: 'sm', alpha: fade(local, 6.0, 6.8, 22.4, 23.0) });
-    L('giver2', `giver: ${ROLES[1].giver} · receiver: ${ROLES[1].receiver}`, [2.4, 1.95, 0], { tone: 'gold', size: 'sm', alpha: fade(local, 6.0, 6.8, 22.4, 23.0) });
+    L('giver2', `giver: ${ROLES[1].giver} · receiver: ${ROLES[1].receiver}`, [2.4, 1.45, 0], { tone: 'gold', size: 'sm', alpha: fade(local, 6.0, 6.8, 22.4, 23.0) });
     const a = align(RECORD_HALF, GOBLET_HALF);
     L('align', `events in the same order: ${a.inOrder} · shifted: ${a.shifted} · on one side only: ${a.unmatched}`, [0, 2.95, 0], { tone: 'gold', alpha: fade(local, 17.0, 17.8, 22.4, 23.0) });
     L('brk', 'three characters, roles shifted: a transformed copy, not a mirror', [0, 3.4, 0], { tone: 'dim', size: 'sm', alpha: fade(local, 18.0, 18.8, 22.4, 23.0) });

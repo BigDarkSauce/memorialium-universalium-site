@@ -6,6 +6,7 @@
  * system leaves it open. Built on episode 13's sets (same scene ids, labels and bodies).
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedPlay } from './ep13-stand.js';
 import { makeEpisode as filmOver } from './ep13-film.js';
 import { CAST as EP_CAST } from './ep13-play.js';
 import { PROOFS as ALL } from './ep13-rigor.js';
@@ -13,7 +14,8 @@ import { PROOFS as ALL } from './ep13-rigor.js';
 const FRONT = (z = 10, y = 0.8, x = 0, ly = 0.2) => ({ pos: [x, y, z], look: [0, ly, 0] });
 const flicker = (from, to, every) => { const out = []; for (let t = from, k = 0; t < to; t += every, k += 1) out.push({ at: t, key: k % 2 ? 'liar:off' : 'liar:on', dur: 0.5, stagger: 0.1 }); return out; };
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added. */
+export const RAW = Object.freeze({
   id: 'ep13d1',
   title: 'The uncle, step by step',
   scenes: [
@@ -68,6 +70,16 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  liar: [[0, [-0.03, 0.65, -0.91], 7.9], [7.2, [0.05, -0.07, -0.74], 7.57]],
+  quote: [[0, [-0.5, 0.17, -0.14], 9.5], [6.8, [-0.3, -0.4, -0.06], 9.5], [12.2, [0.99, -0.4, 0.04], 5.2]],
+  subst: [[0, [-0.01, 1.66, -0.11], 8], [6.8, [-0.39, 1.88, -1.01], 6.6], [12.6, [-0.57, 0.61, -1.8], 6.6]],
+  mirror: [[0, [-0.04, 1.16, -0.67], 7.5], [6.4, [0.05, 0.01, -0.48], 7.5]],
+  lock: [[0, [0.2, 0.4, -0.05], 7], [6.4, [1.2, -0.05, 0], 5.6]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

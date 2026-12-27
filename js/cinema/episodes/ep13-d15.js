@@ -12,6 +12,7 @@ import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { nested, SELF_CASES, selfListFits, otherListFits, mixReading, correctReading, tableOf, outside, patch } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
+import { stood, holdUp, rod, bounds, span as upright, phonedPlay, FLOOR } from './ep13-stand-k.js';
 
 const V = (at, pos, look, s = 7.0) => ({ at, pos, look, span: s });
 const up = (local, a, b) => span(local, a, b);
@@ -30,11 +31,11 @@ const fmt = (x) => x.toFixed(1);
 // ---- the camera obscuras ----------------------------------------------------------------------------------------------
 const BIG = { c: [-1.3, 0.2, 0], w: 3.0, h: 2.0, d: 1.6 }; const SMALL = { c: [2.1, -0.5, 0], w: 1.4, h: 1.0, d: 1.0 };
 const chamber = (id, { c, w, h, d }) => [
-  { id: `${id}back`, kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [c[0], c[1], c[2] - d / 2], size: [w, h, 0.1], g: 160 },
+  { id: `${id}back`, kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [c[0], c[1], c[2] - d / 2], size: [w - 0.1, h - 0.12, 0.1], g: 160 },
   { id: `${id}roof`, kind: 'slab', material: 'stone', channel: 1, pos: [c[0], c[1] + h / 2, c[2]], size: [w + 0.1, 0.12, d], g: 120 },
   { id: `${id}floor`, kind: 'slab', material: 'stone', channel: 1, pos: [c[0], c[1] - h / 2, c[2]], size: [w + 0.1, 0.12, d], g: 120 },
-  { id: `${id}l`, kind: 'slab', material: 'stone', channel: 1, pos: [c[0] - w / 2, c[1], c[2]], size: [0.1, h, d], g: 80 },
-  { id: `${id}r`, kind: 'slab', material: 'stone', channel: 1, pos: [c[0] + w / 2, c[1], c[2]], size: [0.1, h, d], g: 80 },
+  { id: `${id}l`, kind: 'slab', material: 'stone', channel: 1, pos: [c[0] - w / 2, c[1], c[2]], size: [0.1, h - 0.12, d], g: 80 },
+  { id: `${id}r`, kind: 'slab', material: 'stone', channel: 1, pos: [c[0] + w / 2, c[1], c[2]], size: [0.1, h - 0.12, d], g: 80 },
 ];
 /** The valley as projected: a ridge line and a sun, on the back wall; blur scatters it. */
 const valley = ({ c, w, h, d }, blur, n0) => (j) => {
@@ -59,9 +60,19 @@ const cell = (x0, y, i, size = 0.42) => [x0 + (i % 4) * (size + 0.06), y + Math.
 // ---- the cup ------------------------------------------------------------------------------------------------------------
 const CUPP = [-1.4, -1.1, 0.2]; const DIP = [5.6, 8.0];
 /** The mercury column: beads from the bulb at y0 up to frac of a 0..100° scale 1.5 long. */
+/** The cup as thin glass: a base and four walls making the same 1.0 × 1.1 × 1.0 box as before, open at the top. */
+const cupOf = ([x, y0, z], t = 0.04) => { const y = y0 - 0.2; const h = 1.1; const b = y - h / 2; const H = h - t; const m = b + t + H / 2; const G = { kind: 'slab', material: 'glass', channel: 2 };
+  return [{ id: 'cup', ...G, pos: [x, b + t / 2, z], size: [1.0, t, 1.0], g: 40 }, { id: 'cup-wallL', ...G, pos: [x - 0.5 + t / 2, m, z], size: [t, H, 1.0], g: 20 }, { id: 'cup-wallR', ...G, pos: [x + 0.5 - t / 2, m, z], size: [t, H, 1.0], g: 20 },
+    { id: 'cup-wallB', ...G, pos: [x, m, z - 0.5 + t / 2], size: [1.0 - 2 * t, H, t], g: 20 }, { id: 'cup-wallF', ...G, pos: [x, m, z + 0.5 - t / 2], size: [1.0 - 2 * t, H, t], g: 20 }]; };
 const column = (frac, y0) => Array.from({ length: Math.max(2, Math.round(1 + frac * 21)) }, (_, i) => [CUPP[0] + 0.15, y0 + i * 0.07, CUPP[2] + 0.05]);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  camera: [[0, [0.4, 0.93, -0.11], 6.95], [6.6, [0.4, 0.2, -0.1], 6.95], [22.8, [0.29, -0.4, 0.02], 6.94], [28.2, [0.4, 1.2, 0], 6.4]],
+  dark: [[0, [0, 1.03, -0.04], 7], [6.4, [-0.31, 0.09, -0.01], 6.87], [18.2, [-0.64, -1.06, 0.03], 6.61], [23.3, [0.33, -0.19, -0.01], 6.77]],
+  thermometer: [[0, [-0.02, 0.72, -0.05], 6.57], [6.4, [-1.27, -0.46, -0.01], 4.44], [11.6, [-0.79, -0.46, 0], 4.92], [16.8, [0.28, -0.45, 0.03], 6.34], [31.6, [0.04, -0.27, -0.02], 6.98]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d15',
   title: 'The theorem as a mirror, not a law',
   scenes: [
@@ -107,7 +118,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 21.0, dur: 1.4, lift: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   camera: {
@@ -120,14 +131,14 @@ const SETS = {
         { id: 'imgSelf', kind: 'cloud', material: 'light', body: false, from: 1, g: 1600, k: 1.6, points: selfImage },
         { id: 'imgSmall', kind: 'cloud', material: 'light', body: false, g: 500, k: 0.55, points: valley(SMALL, 0.22, 3) },
         { id: 'mirror', kind: 'slab', material: 'glass', channel: 2, pos: [BIG.c[0] - 1.0, -0.55, 1.4], rot: [0, 0.4 + 0.9 * sw, 0], size: [0.7, 1.0, 0.05], g: 80 },
-        { id: 'mframe', kind: 'bar', material: 'brass', channel: 2, a: [BIG.c[0] - 1.0, -1.05, 1.4], b: [BIG.c[0] - 1.0, -1.6, 1.4], thick: 0.04, g: 30 },
-        { id: 'spot', kind: 'disc', material: 'stone', channel: 3, tint: '#050505', pos: [SPOT[0], SPOT[1], BIG.c[2] - BIG.d / 2 + 0.09], radius: 0.16, thick: 0.01, alpha: spot, g: 30 },
+        { id: 'mframe', kind: 'bar', material: 'brass', channel: 2, a: [BIG.c[0] - 1.0, -1.05, 1.4], b: [BIG.c[0] - 1.0, -1.9, 1.4], thick: 0.04, g: 30 },
+        { id: 'camera-picture-spot', kind: 'disc', material: 'stone', channel: 3, tint: '#050505', pos: [SPOT[0], SPOT[1], BIG.c[2] - BIG.d / 2 + 0.09], radius: 0.16, thick: 0.01, alpha: spot, g: 30 },
         { id: 'shadow', kind: 'cloud', material: 'shadow', body: false, from: 1, g: 300, k: 0.9, points: (j) => { const a = hash(j, 4) * Math.PI * 2; const r = 0.2 * Math.sqrt(hash(j, 5)); return [BIG.c[0] - 0.35 + r * Math.cos(a), BIG.c[1] - 0.1 + r * Math.sin(a), BIG.c[2] - BIG.d / 2 + 0.1]; } },
         { id: 'plaque', kind: 'slab', material: 'iron', channel: 1, pos: [2.1, 0.75, 0.1], size: [2.0, 0.5, 0.08], g: 120 },
         { id: 'plaquet', kind: 'text', text: 'metaphor, not theorem', font: 'serif', height: 0.22, material: 'gold', channel: 3, pos: [2.1, 0.72, 0.2], g: 500 },
       ];
       // the nested copies of the chamber in its own picture: a third, a ninth, …
-      LEVELS.slice(0, 4).forEach((s, k) => { const w = BIG.w * 0.9 * s; const h = BIG.h * 0.9 * s; const cx = BIG.c[0] - 0.35; const cy = BIG.c[1] - 0.1; const z = BIG.c[2] - BIG.d / 2 + 0.08; const pts = [[cx - w / 2, cy - h / 2, z], [cx + w / 2, cy - h / 2, z], [cx + w / 2, cy + h / 2, z], [cx - w / 2, cy + h / 2, z], [cx - w / 2, cy - h / 2, z]]; for (let e = 0; e < 4; e += 1) out.push({ id: `n${k}-${e}`, kind: 'bar', material: 'brass', channel: 3, a: pts[e], b: pts[e + 1], thick: 0.022, alpha: up(local, SWING[1] + k * 0.5, SWING[1] + 0.5 + k * 0.5), g: 8 }); });
+      LEVELS.slice(0, 4).forEach((s, k) => { const w = BIG.w * 0.9 * s; const h = BIG.h * 0.9 * s; const cx = BIG.c[0] - 0.35; const cy = BIG.c[1] - 0.1; const z = BIG.c[2] - BIG.d / 2 + 0.08; const pts = [[cx - w / 2, cy - h / 2, z], [cx + w / 2, cy - h / 2, z], [cx + w / 2, cy + h / 2, z], [cx - w / 2, cy + h / 2, z], [cx - w / 2, cy - h / 2, z]]; for (let e = 0; e < 4; e += 1) out.push({ id: `camera-picture-n${k}e${e}`, kind: 'bar', material: 'brass', channel: 3, a: pts[e], b: pts[e + 1], thick: 0.022, alpha: up(local, SWING[1] + k * 0.5, SWING[1] + 0.5 + k * 0.5), g: 8 }); });
       return out;
     },
     labels: (local, end) => {
@@ -158,7 +169,7 @@ const SETS = {
         { id: 'diag', kind: 'text', text: '1 0 0 1 1 0 …', font: 'mono', height: 0.26, material: 'rust', channel: 3, pos: [2.2, 1.57, 0.02], from: 2, g: 300 },
       ];
       for (let i = 0; i < NEED; i += 1) {
-        const inS = i < CAP; const p = inS ? cell(-2.8, -1.1, i) : [-3.0 + (i - CAP) * 0.22 + 0.2 * spill, -1.1 - spill * (0.5 + 0.1 * (i % 3)) + (1 - spill) * 0.6, 0.6 * spill];
+        const inS = i < CAP; const p = inS ? cell(-2.8, -1.1, i) : [-3.0 + (i - CAP) * 0.22 + 0.2 * spill, -1.1 - spill * (0.5 + 0.1 * (i % 3)) + (1 - spill) * 0.6, (0.6 + (i % 2 ? 0.2 : -0.2)) * spill];
         out.push({ id: `e${i}`, kind: 'slab', material: 'stone', channel: 2, tint: inS ? '#c9bda8' : '#b0623c', pos: p, size: [0.36, 0.36, 0.36], from: 1, alpha: inS ? 1 : spill, g: 12 });
         out.push({ id: `f${i}`, kind: 'slab', material: 'gold', channel: 2, pos: cell(-0.2, -1.1, i), size: [0.36, 0.36, 0.36], from: 1, alpha: up(local, 21.4 + i * 0.12, 21.8 + i * 0.12), g: 12 });
       }
@@ -180,13 +191,13 @@ const SETS = {
       const dip = ease(up(local, ...DIP)); const frac = (CUP.tt + (READ - CUP.tt) * up(local, DIP[1], DIP[1] + 2.0)) / 100; const fold = ease(up(local, 21.4, 23.4));
       return [
         { id: 'table', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.95, 0], size: [6.6, 0.2, 2.0], g: 300 },
-        { id: 'cup', kind: 'slab', material: 'glass', channel: 2, pos: [CUPP[0], CUPP[1] - 0.2, CUPP[2]], size: [1.0, 1.1, 1.0], g: 120 },
+        ...cupOf(CUPP),
         { id: 'water', kind: 'water', material: 'water', channel: 2, pos: [CUPP[0], CUPP[1] + 0.2, CUPP[2]], radius: 0.44, g: 60 },
         { id: 'steam', kind: 'cloud', material: 'smoke', body: false, to: 1, g: 300, k: 0.5, points: (j) => [CUPP[0] + (hash(j, 1) - 0.5) * 0.7, CUPP[1] + 0.4 + hash(j, 2) * 1.0, CUPP[2] + (hash(j, 3) - 0.5) * 0.5] },
         { id: 'tube', kind: 'bar', material: 'glass', channel: 2, a: [CUPP[0] + 0.15, 1.2 - 1.0 * dip, CUPP[2] + 0.05], b: [CUPP[0] + 0.15, -0.4 - 1.0 * dip, CUPP[2] + 0.05], thick: 0.06, g: 60 },
         { id: 'mercury', kind: 'spheres', material: 'mercury', channel: 3, points: column(frac, -0.35 - 1.0 * dip), radius: 0.04, g: 80 },
         { id: 'ruler', kind: 'slab', material: 'brass', channel: 2, pos: [1.6, -1.72, 0.2], size: [3.0, 0.08, 0.3], g: 100 },
-        { id: 'rod', kind: 'bar', material: 'iron', channel: 2, a: [0.6, -1.55, 0.2], b: [0.6 + 2.0 * Math.cos(Math.PI * fold), -1.55 + 0.5 * Math.sin(Math.PI * fold), 0.2], thick: 0.05, g: 80 },
+        { id: 'rod', kind: 'bar', material: 'iron', channel: 2, a: [0.6, -1.62, 0.2], b: [0.6 + 2.0 * Math.cos(Math.PI * fold), -1.62 + 0.5 * Math.sin(Math.PI * fold), 0.2 - 0.9 * Math.sin((Math.PI * fold) / 2)], thick: 0.05, g: 80 },
         { id: 'rack', kind: 'slab', material: 'iron', channel: 1, pos: [1.6, 0.9, -0.2], size: [3.0, 1.5, 0.08], from: 1, g: 200 },
       ];
     },
@@ -256,7 +267,35 @@ export const CAST = Object.freeze([
     'physical disturbance has a correction table; the logical limits have none, so the metaphor understates them'),
 ]);
 
-const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+// What holds it all up (ep13-stand-k.js): thin iron stilts under the two chambers down into the hill, two posts from the
+// small chamber's roof to the plaque, posts under the ring, the other figure, the racks and the diagonal plate, legs under the
+// correction board, and a thin stand whose arm carries the thermometer into the cup (its rod no taller than the arm); each on the channel and timing of what
+// it holds.
+const HILL = (x) => -1.6 + 0.05 * (x - 0.4) - 0.005;
+const DARK_FLOOR = -1.835; const TABLE_TOP = -1.845;
+const stilts = (id, p) => { const { lo, hi } = bounds(p); return [[lo[0] + 0.15, -0.6], [hi[0] - 0.15, -0.6], [lo[0] + 0.15, 0.6], [hi[0] - 0.15, 0.6]].map(([x, z], k) => rod(`${id}-stilt${k}`, [x, lo[1] + 0.004, z], p, { floorY: HILL(x), thick: 0.03 })); };
+const rackLegs = (id, x0, cols, p) => [x0 + 0.05, x0 + cols * 0.48 - 0.05].map((x, k) => rod(`${id}-leg${k}`, [x, -1.32, 0], p, { floorY: DARK_FLOOR }));
+const STOOD = {
+  camera: stood(SETS.camera, (ps) => holdUp(ps, {
+    bigfloor: (p) => stilts('camera-big', p),
+    smallfloor: (p) => stilts('camera-small', p),
+    plaque: (p) => [1.5, 2.7].map((x, k) => upright(`camera-plaque-post${k}`, x, 0.1, bounds(p).lo[1], 0.062, p)),
+  })),
+  dark: stood(SETS.dark, (ps) => holdUp(ps, {
+    void: (p) => [rod('dark-void-post', [0, 0.7, -0.37], p, { floorY: DARK_FLOOR })],
+    otherb: (p) => [-0.29, 0.29].map((dx, k) => rod(`dark-other-leg${k}`, [2.0 + dx, bounds(p).lo[1] + 0.004, 0], p, { floorY: DARK_FLOOR })),
+    rackS: (p) => rackLegs('dark-rackS', -3.0, 4, p),
+    rackB: (p) => rackLegs('dark-rackB', -0.4, 4, p),
+    diagPlate: (p) => [1.75, 3.3].map((x, k) => rod(`dark-diag-post${k}`, [x, bounds(p).lo[1] + 0.004, -0.1], p, { floorY: DARK_FLOOR })),
+  })),
+  thermometer: stood(SETS.thermometer, (ps) => holdUp(ps, {
+    tube: (p) => [upright('thermometer-stand-post', -2.05, 0.25, p.a[1] + 0.05, TABLE_TOP, p, { thick: 0.025 }),
+      { id: 'thermometer-stand-arm', kind: 'bar', material: 'iron', tint: '#4a4440', channel: p.channel, grains: false, a: [-2.05, p.a[1] - 0.05, 0.25], b: [p.a[0] - 0.06, p.a[1] - 0.05, p.a[2]], thick: 0.022 }],
+    rack: (p) => [0.4, 2.8].map((x, k) => upright(`thermometer-board-leg${k}`, x, -0.2, bounds(p).lo[1], TABLE_TOP, p)),
+  })),
+};
+
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({

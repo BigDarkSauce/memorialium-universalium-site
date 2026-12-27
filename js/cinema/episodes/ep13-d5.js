@@ -10,6 +10,7 @@
 import { build } from '../../core/cinema/timeline.js';
 import { secondWorlds, codeOf, group3 } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, P, every, at, fade, span, textWidth } from './ep13-kit.js';
+import { rod, rods, floated, phonedPlay } from './ep13-stand-h.js';
 
 // ---- computed --------------------------------------------------------------------------------------------------
 /**
@@ -56,16 +57,17 @@ const DOOR = [-1.4, 0.5, 0];
 const KEYS = 7;
 const keyOn = (k, l) => { const a = -0.9 + (k / (KEYS - 1)) * 1.8; const try_ = span(l, 4 + k * 2.2, 5.0 + k * 2.2) * (1 - span(l, 5.6 + k * 2.2, 6.4 + k * 2.2)); const rest = [3.3 + 0.6 * Math.cos(a), -0.9 + 0.6 * Math.sin(a), 0.3]; const hole = [DOOR[0] + 0.55, DOOR[1] - 0.3, 0.7]; return rest.map((x, d) => x + (hole[d] - x) * try_); };
 const vaultSet = [
-  { id: 'door', kind: 'disc', material: 'iron', pos: DOOR, radius: 2.3, thick: 0.35, n: 1500 },
-  { id: 'rim', kind: 'tubes', material: 'brass', paths: [Array.from({ length: 41 }, (_, i) => { const a = (i / 40) * Math.PI * 2; return [DOOR[0] + 2.35 * Math.cos(a), DOOR[1] + 2.35 * Math.sin(a), 0.2]; })], thick: 0.06, n: 500 },
-  { id: 'spokes', kind: 'tubes', material: 'brass', paths: [0, 1, 2].map((k) => { const a = k * Math.PI / 3; return [[DOOR[0] - 1.1 * Math.cos(a), DOOR[1] - 1.1 * Math.sin(a), 0.28], [DOOR[0] + 1.1 * Math.cos(a), DOOR[1] + 1.1 * Math.sin(a), 0.28]]; }), thick: 0.07, n: 300 },
-  { id: 'hub', kind: 'disc', material: 'brass', pos: [DOOR[0], DOOR[1], 0.32], radius: 0.32, thick: 0.15, n: 200 },
+  { id: 'vault-door-plate', kind: 'disc', material: 'iron', pos: DOOR, radius: 2.3, thick: 0.35, n: 1500 },
+  { id: 'vault-door-rim', kind: 'tubes', material: 'brass', paths: [Array.from({ length: 41 }, (_, i) => { const a = (i / 40) * Math.PI * 2; return [DOOR[0] + 2.35 * Math.cos(a), DOOR[1] + 2.35 * Math.sin(a), 0.2]; })], thick: 0.06, n: 500 },
+  { id: 'vault-door-spokes', kind: 'tubes', material: 'brass', paths: [0, 1, 2].map((k) => { const a = k * Math.PI / 3; return [[DOOR[0] - 1.1 * Math.cos(a), DOOR[1] - 1.1 * Math.sin(a), 0.28], [DOOR[0] + 1.1 * Math.cos(a), DOOR[1] + 1.1 * Math.sin(a), 0.28]]; }), thick: 0.07, n: 300 },
+  { id: 'vault-door-hub', kind: 'disc', material: 'brass', pos: [DOOR[0], DOOR[1], 0.32], radius: 0.32, thick: 0.15, n: 200 },
   { id: 'sign', kind: 'slab', material: 'stone', pos: [DOOR[0], DOOR[1] + 1.55, 0.3], size: [textWidth('no key on the ring opens me', 0.26, 'serif') + 0.5, 0.5, 0.08], n: 300 },
   { id: 'signt', kind: 'text', text: 'no key on the ring opens me', pos: [DOOR[0], DOOR[1] + 1.55, 0.45], height: 0.26, font: 'serif', material: 'gold', channel: 3, n: 600 },
-  { id: 'hole', kind: 'disc', material: 'rust', pos: [DOOR[0] + 0.55, DOOR[1] - 0.3, 0.33], radius: 0.13, thick: 0.05, n: 80 },
+  { id: 'vault-door-hole', kind: 'disc', material: 'rust', pos: [DOOR[0] + 0.55, DOOR[1] - 0.3, 0.33], radius: 0.13, thick: 0.05, n: 80 },
   { id: 'ring', kind: 'tubes', material: 'iron', paths: [Array.from({ length: 25 }, (_, i) => { const a = (i / 24) * Math.PI * 2; return [3.3 + 0.35 * Math.cos(a), -0.9 + 0.35 * Math.sin(a), 0.3]; })], thick: 0.04, n: 200, channel: 3 },
-  ...Array.from({ length: KEYS }, (_, k) => ({ id: `key${k}`, kind: 'spheres', material: 'brass', channel: 3, points: [keyOn(k, 0)], radius: 0.12, n: 60, live: (l) => ({ points: [keyOn(k, l)] }) })),
+  ...Array.from({ length: KEYS }, (_, k) => floated({ id: `key${k}`, kind: 'spheres', material: 'brass', channel: 3, points: [keyOn(k, 0)], radius: 0.12, n: 60, live: (l) => ({ points: [keyOn(k, l)] }) }, 'a key carried to the lock to be tried, by a hand the film does not show, and back to the ring')),
 ];
+vaultSet.push(rod('vault-ring-post', [3.3, -0.9 - 0.35 - 0.04 + 0.004, 0.3], vaultSet.find((p) => p.id === 'ring')));
 
 const SCROLL = [0.6, 0.6, 0];
 const oathSet = [
@@ -73,14 +75,15 @@ const oathSet = [
   { id: 'l1', kind: 'text', text: 'TNT is consistent:', pos: [SCROLL[0], 1.25, 0.1], height: 0.36, font: 'serif', material: 'rust', channel: 3, n: 500 },
   { id: 'l2', kind: 'text', text: '~∃a:PROOF-PAIR{a,SSS…S0}', pos: [SCROLL[0], 0.55, 0.1], height: 0.38, material: 'rust', channel: 3, n: 800 },
   { id: 'l3', kind: 'text', text: `${group3(CON)} S's`, pos: [SCROLL[0], -0.1, 0.1], height: 0.3, material: 'rust', channel: 3, n: 450 },
-  { id: 'seal', kind: 'disc', material: 'wax', pos: [-2.6, 2.4, 0.4], radius: 0.6, thick: 0.25, n: 500, live: (l) => ({ pos: [-2.6, 2.3 + 0.12 * Math.sin(l * 1.3) - 0.5 * span(l, 4, 7) * (1 - span(l, 8, 9.5)), 0.4] }) },
+  floated({ id: 'seal', kind: 'disc', material: 'wax', pos: [-2.6, 2.4, 0.4], radius: 0.6, thick: 0.25, n: 500, live: (l) => ({ pos: [-2.6, 2.3 + 0.12 * Math.sin(l * 1.3) - 0.5 * span(l, 4, 7) * (1 - span(l, 8, 9.5)), 0.4] }) }, 'the seal of proof hovering over the scroll: that it cannot come down is what the scene says'),
   { id: 'sealt', kind: 'text', text: 'proved', pos: [-2.6, 2.4, 0.6], height: 0.22, font: 'serif', material: 'rust', channel: 3, n: 200, live: (l) => ({ pos: [-2.6, 2.3 + 0.12 * Math.sin(l * 1.3) - 0.5 * span(l, 4, 7) * (1 - span(l, 8, 9.5)), 0.6] }) },
 ];
+oathSet.push(...rods('oath-scroll-leg', [[-3.4, 0.6, 0], [4.2, 0.6, 0]], oathSet[0]));
 const burst = FORMULAS.slice(0, 14).map((f, i) => { const a = (i / 14) * Math.PI * 2; return { id: `f${i}`, kind: 'text', text: f.s, pos: [0.3 + 2.9 * Math.cos(a), 0.1 + 2.0 * Math.sin(a), 0.2], height: 0.3, material: 'chalk', channel: 3, n: 120 }; });
 const explodeSet = [
-  { id: 'pA', kind: 'slab', material: 'stone', pos: [-0.5, 0.1, 0], size: [1.2, 0.8, 0.15], n: 300 },
+  floated({ id: 'pA', kind: 'slab', material: 'stone', pos: [-0.5, 0.1, 0], size: [1.2, 0.8, 0.15], n: 300 }, 'the premise p as a tablet in the middle of the burst of formulas it implies with ~p: a diagram'),
   { id: 'pAt', kind: 'text', text: 'p', pos: [-0.5, 0.1, 0.2], height: 0.5, material: 'gold', channel: 3, n: 150 },
-  { id: 'pB', kind: 'slab', material: 'stone', pos: [1.1, 0.1, 0], size: [1.2, 0.8, 0.15], n: 300 },
+  floated({ id: 'pB', kind: 'slab', material: 'stone', pos: [1.1, 0.1, 0], size: [1.2, 0.8, 0.15], n: 300 }, 'the premise ~p as a tablet in the middle of the burst of formulas it implies with p: a diagram'),
   { id: 'pBt', kind: 'text', text: '~p', pos: [1.1, 0.1, 0.2], height: 0.5, material: 'gold', channel: 3, n: 200 },
   ...burst,
   { id: 'sparks', kind: 'grains', material: 'ember', n: 700, k: 0.9, pts: (j, g) => { const a = g(80) * Math.PI * 2; const r = 0.4 + 2.6 * Math.sqrt(g(81)); return [0.3 + r * Math.cos(a) * 1.3, 0.1 + r * Math.sin(a), (g(82) - 0.5) * 0.6]; } },
@@ -91,14 +94,16 @@ const mirrorSet = [
   { id: 'face', kind: 'grains', material: 'light', n: 900, k: 0.7, pts: (j, g) => { const a = g(83) * Math.PI * 2; const r = Math.sqrt(g(84)); let x = 1.0 * r * Math.cos(a); if (x > -0.18 && x < 0.32) x = x < 0.07 ? -0.2 : 0.34; return [x, 0.6 + 1.3 * r * Math.sin(a), 0.2]; } },
 ];
 
+mirrorSet.push(...rods('oath-mirror-legL', [[-1.75, -1.396, 0], [-1.05, -1.396, 0]], mirrorSet[0]), ...rods('oath-mirror-legR', [[1.05, -1.396, 0], [1.75, -1.396, 0]], mirrorSet[1]));
 const FENCE = (k) => [-4.2 + 0.9 * k + 0.02 * k * k, -1.0, -0.6 * k - 0.04 * k * k];
 const POSTS = 18;
 const fenceSet = [
-  { id: 'rails', kind: 'tubes', material: 'root', paths: [0, 0.7].map((h) => Array.from({ length: POSTS }, (_, k) => { const p = FENCE(k); return [p[0], p[1] + 0.35 + h, p[2]]; })), thick: 0.05, n: 800 },
-  ...Array.from({ length: POSTS }, (_, k) => { const p = FENCE(k); return { id: `post${k}`, kind: 'bar', material: 'root', a: [p[0], p[1] - 0.9, p[2]], b: [p[0], p[1] + 1.4, p[2]], thick: 0.08, n: 110 }; }),
+  { id: 'fence-fence-rails', kind: 'tubes', material: 'root', paths: [0, 0.7].map((h) => Array.from({ length: POSTS }, (_, k) => { const p = FENCE(k); return [p[0], p[1] + 0.35 + h, p[2]]; })), thick: 0.05, n: 800 },
+  ...Array.from({ length: POSTS }, (_, k) => { const p = FENCE(k); return { id: `fence-fence-post${k}`, kind: 'bar', material: 'root', a: [p[0], p[1] - 0.9, p[2]], b: [p[0], p[1] + 1.4, p[2]], thick: 0.08, n: 110 }; }),
   ...Array.from({ length: 6 }, (_, k) => { const p = FENCE(k); return { id: `tag${k}`, kind: 'text', text: numeral(k), pos: [p[0], p[1] + 1.7, p[2] + 0.1], height: 0.3, material: 'chalk', channel: 3, n: 30 + 20 * k }; }),
   { id: 'frame', kind: 'tubes', material: 'iron', straight: true, paths: [[[2.2, 0.3, 1.2], [4.6, 0.3, 1.2], [4.6, 1.9, 1.2], [2.2, 1.9, 1.2], [2.2, 0.3, 1.2]]], thick: 0.06, n: 400 },
-  { id: 'nail', kind: 'spheres', material: 'brass', channel: 3, points: [[3.4, 2.1, 1.2]], radius: 0.07, n: 40 },
+  { id: 'nail', kind: 'spheres', material: 'brass', channel: 3, points: [[3.4, 2.05, 1.2]], radius: 0.07, n: 40 },
+  ...rods('fence-frame-leg', [[2.2, 0.244, 1.2], [4.6, 0.244, 1.2]], {}),
 ];
 const slateSet = (lines) => lines.map((t, i) => ({ id: `in${i}`, kind: 'text', text: t, pos: [-0.8, 3.5 - i * 0.6, 0.6], height: 0.3, material: 'gold', channel: 3, n: Math.min(600, t.length * 16) }));
 
@@ -109,7 +114,9 @@ const SETS = {
 };
 
 // ---- screenplay ---------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({ vault: [[0, [0.17, 1.67, -0.13], 10.3], [7, [0.14, 0.45, -0.02], 8.45]], oath: [[0, [0.37, 2.02, 0.01], 9.59], [6.8, [0.4, 0.27, 0.02], 8.24], [13.7, [0.3, 0.09, 0.01], 9.2], [22.4, [0.05, 0.09, -0.02], 7.65]], fence: [[0, [-0.88, 1.98, -2.09], 9.01], [6.8, [-0.9, 0.69, -1.5], 9.25], [13.9, [0.04, 0.7, -0.96], 9.4], [22.6, [0.5, 0.7, -0.96], 10.6]] });
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d5',
   title: 'The lock, the oath and the fence',
   scenes: [
@@ -152,7 +159,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, key: 'fence:posts', dur: 3.6, lift: 0.8, stagger: 0.5 }, { at: 11.4, key: 'fence:all', dur: 1.8, lift: 0.4, stagger: 0.3 }],
     },
   ],
-});
+}, FRAMES));
 
 // ---- labels ------------------------------------------------------------------------------------------------------
 function labelsAt(scene, local, L) {
@@ -176,7 +183,7 @@ function labelsAt(scene, local, L) {
     L('brk', 'we are not a fixed list of axioms we can inspect: the parallel breaks', [0.1, -2.55, 0.3], { tone: 'dim', size: 'sm', alpha: end(28.4, 29.2) });
   }
   if (scene.id === 'fence') {
-    for (let k = 0; k < 4; k += 1) { const p = FENCE(k); L(`ok${k}`, '✓ checked', [p[0], p[1] - 1.2, p[2]], { tone: 'gold', size: 'sm', alpha: fade(local, 6.4 + k * 0.5, 7.0 + k * 0.5, 11.0, 11.4) }); }
+    for (let k = 0; k < 4; k += 1) { const p = FENCE(k); L(`ok${k}`, '✓ checked', [p[0], p[1] - (k % 2 ? 1.05 : 0.5), p[2]], { tone: 'gold', size: 'sm', alpha: fade(local, 6.4 + k * 0.5, 7.0 + k * 0.5, 11.0, 11.4) }); }
     const ic = interchangeHolds();
     L('ic', `"no a" = "every a, not": ${ic.ok ? 'holds' : 'fails'} on all ${ic.cases} predicates of 1 to 4 things`, [2.6, -2.0, 0.4], { tone: 'gold', alpha: fade(local, 17.0, 17.8, 26.6, 27.0) });
     L('empty', 'no certificate', [3.4, 1.1, 1.2], { tone: 'ember', alpha: end(22.4, 23.2) });

@@ -10,6 +10,7 @@
 import { build } from '../../core/cinema/timeline.js';
 import { isProofPair } from '../../core/geb/godelnum-cinema.js';
 import { makeDive, P, every, at, fade, span } from './ep13-kit.js';
+import { rod, floated, phonedPlay } from './ep13-stand-h.js';
 
 // ---- number systems, exactly: a + b·√d with rational a, b (BigInt fractions) -----------------------------------------
 const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
@@ -73,13 +74,13 @@ const searched = () => (SEARCH ??= (() => { const checked = 20000; for (let k = 
 const seg = (id, a, b, w = 0.9) => { const dx = b[0] - a[0]; const dz = b[2] - a[2]; const len = Math.hypot(dx, dz); return { id, kind: 'slab', material: 'stone', channel: 1, pos: [(a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2], rot: [Math.PI / 2, 0, Math.atan2(dz, dx)], size: [len, w, 0.08], n: 260, k: 0.45 }; };
 const ROAD = { s: [0, -2.2, 5], f1: [0, -2.2, 1], e: [-2.6, -2.2, -3], n: [2.6, -2.2, -3], g: [1.0, -2.2, -7], ng: [4.4, -2.2, -7] };
 const sign = (id, p, text, mat = 'gold') => [
-  { id, kind: 'bar', material: 'root', a: [p[0], -2.2, p[2]], b: [p[0], -0.4, p[2]], thick: 0.06, n: 80 },
-  { id: `${id}b`, kind: 'slab', material: 'stone', pos: [p[0], -0.25, p[2]], size: [Math.max(1.6, text.length * 0.17 + 0.4), 0.46, 0.08], n: 160 },
-  { id: `${id}t`, kind: 'text', text, pos: [p[0], -0.25, p[2] + 0.12], height: 0.27, font: 'serif', material: mat, channel: 3, n: Math.min(400, text.length * 22) },
+  { id: `${id}-post`, kind: 'bar', material: 'root', a: [p[0], -2.2, p[2]], b: [p[0], -0.4, p[2]], thick: 0.06, n: 80 },
+  { id: `${id}-board`, kind: 'slab', material: 'stone', pos: [p[0], -0.25, p[2]], size: [Math.max(1.6, text.length * 0.17 + 0.4), 0.46, 0.08], n: 160 },
+  { id: `${id}-words`, kind: 'text', text, pos: [p[0], -0.25, p[2] + 0.12], height: 0.27, font: 'serif', material: mat, channel: 3, n: Math.min(400, text.length * 22) },
 ];
 const roadsSet = [
   seg('r0', ROAD.s, ROAD.f1), seg('r1', ROAD.f1, ROAD.e), seg('r2', ROAD.f1, ROAD.n), seg('r3', ROAD.n, ROAD.g), seg('r4', ROAD.n, ROAD.ng),
-  ...sign('s1', [-1.6, 0, -1.0], 'Euclid'), ...sign('s2', [1.7, 0, -1.0], 'non-Euclid'), ...sign('s3', [1.2, 0, -5.2], 'TNT + G'), ...sign('s4', [4.0, 0, -5.2], 'TNT + ~G', 'rust'),
+  ...sign('roads-s1', [-1.6, 0, -1.0], 'Euclid'), ...sign('roads-s2', [1.7, 0, -1.0], 'non-Euclid'), ...sign('roads-s3', [1.2, 0, -5.2], 'TNT + G'), ...sign('roads-s4', [4.0, 0, -5.2], 'TNT + ~G', 'rust'),
 ];
 const MS_X = [-4.6, -3.0, -1.4, 0.2];
 const milesSet = [
@@ -94,8 +95,10 @@ const milesSet = [
   { id: 'mGn', kind: 'text', text: 'I', pos: [2.2, -1.55, 2.42], height: 0.6, font: 'serif', material: 'rust', channel: 3, n: 100 },
 ];
 const RL = -4.4; const TICK = 0.55; const NUMS = 10;
+const rulerAt = (u) => [RL - 0.3 + u * (5.2 - RL + 0.3), -0.6 - 0.16 + 0.004, -6 * u];
 const rulerSet = (glow) => [
   { id: 'ruler', kind: 'bar', material: 'brass', a: [RL - 0.3, -0.6, 0], b: [5.2, -0.6, -6], thick: 0.16, n: 700 },
+  ...[0.1, 0.33, 0.9].map((u, k) => rod(`ruler-ruler-leg${k}`, rulerAt(u), {})),
   ...Array.from({ length: 22 }, (_, k) => { const u = k / 21; const x = RL + u * 9.6 * 0.95; const z = -6 * (x - RL + 0.3) / 9.9; return { id: `t${k}`, kind: 'bar', material: 'brass', a: [x, -0.45, z], b: [x, k < NUMS ? 0.05 : -0.1, z], thick: 0.025, n: 30 }; }),
   ...Array.from({ length: NUMS }, (_, k) => { const x = RL + (k / 21) * 9.6 * 0.95; const z = -6 * (x - RL + 0.3) / 9.9; return { id: `n${k}`, kind: 'text', text: String(k), pos: [x, 0.35, z], height: 0.36, material: 'gold', channel: 3, n: 60 }; }),
   ...(glow ? [
@@ -105,21 +108,22 @@ const rulerSet = (glow) => [
 ];
 const STARS = Array.from({ length: 8 }, (_, k) => [-3.6 + k * 1.0, -0.6, 0]);
 const starsSet = [
-  { id: 'cat', kind: 'spheres', material: 'gold', channel: 2, points: STARS, radius: 0.13, n: 320 },
+  floated({ id: 'cat', kind: 'spheres', material: 'gold', channel: 2, points: STARS, radius: 0.13, n: 320 }, 'stars of the catalogue: points of light in the night sky'),
   ...STARS.map((p, k) => ({ id: `cn${k}`, kind: 'text', text: String(k + 1), pos: [p[0], p[1] - 0.5, 0], height: 0.32, material: 'chalk', channel: 3, n: 40 })),
-  { id: 'pair', kind: 'spheres', material: 'glass', channel: 1, points: [[-1.2, 1.6, 0], [1.2, 1.6, 0]], radius: 0.24, n: 200, live: (l) => { const a = Math.PI * span(l, 13.5, 16.5); return { points: [[-1.2 * Math.cos(a), 1.6 + 0.6 * Math.sin(a), 1.2 * Math.sin(a) * 0.5], [1.2 * Math.cos(a), 1.6 - 0.6 * Math.sin(a), -1.2 * Math.sin(a) * 0.5]] }; } },
+  floated({ id: 'pair', kind: 'spheres', material: 'glass', channel: 1, points: [[-1.2, 1.6, 0], [1.2, 1.6, 0]], radius: 0.24, n: 200, live: (l) => { const a = Math.PI * span(l, 13.5, 16.5); return { points: [[-1.2 * Math.cos(a), 1.6 + 0.6 * Math.sin(a), 1.2 * Math.sin(a) * 0.5], [1.2 * Math.cos(a), 1.6 - 0.6 * Math.sin(a), -1.2 * Math.sin(a) * 0.5]] }; } }, 'two stars in the sky, i and −i, swapping places'),
   { id: 'faint', kind: 'grains', material: 'starlight', n: 900, k: 0.35, pts: (j, g) => [(g(87) - 0.5) * 9, 0.4 + g(88) * 3.0, -1 - g(89) * 3] },
 ];
 const CELLS = 4;
 const tableSet = (x0, op, filled) => [
   { id: `${op}slab`, kind: 'slab', material: 'chalk', channel: 1, pos: [x0, 0.3, -0.1], size: [3.2, 3.2, 0.08], n: 400, k: 0.3 },
+  rod(`tables-${op === '+' ? 'plus' : 'times'}-post`, [x0, 0.3 - 1.6 + 0.004, -0.1], { channel: 1 }),
   { id: `${op}grid`, kind: 'grid', material: 'iron', xs: Array.from({ length: CELLS + 1 }, (_, c) => x0 - 1.4 + c * 0.7), ys: Array.from({ length: CELLS + 1 }, (_, r) => 1.7 - r * 0.7), z: 0.0, thick: 0.02, n: 300 },
   { id: `${op}h`, kind: 'text', text: op, pos: [x0 - 1.05, 1.35, 0.06], height: 0.45, material: 'rust', channel: 3, n: 80 },
   ...Array.from({ length: (CELLS - 1) * (CELLS - 1) }, (_, i) => { const r = Math.floor(i / 3) + 1; const c = (i % 3) + 1; return { id: `${op}c${i}`, kind: 'text', text: filled ? '·' : '?', pos: [x0 - 1.05 + c * 0.7, 1.35 - r * 0.7, 0.06], height: 0.36, material: 'rust', channel: 3, n: 30 }; }),
 ];
 const tablesSet = [...tableSet(-2.1, '+', false), ...tableSet(2.1, '×', false)];
 const sliverSet = [
-  { id: 'sliver', kind: 'lens', material: 'ice', pos: [0, 0.4, 0], radius: 1.6, thick: 0.05, rot: [0.3, 1.2, 0.4], n: 700 },
+  floated({ id: 'sliver', kind: 'lens', material: 'ice', pos: [0, 0.4, 0], radius: 1.6, thick: 0.05, rot: [0.3, 1.2, 0.4], n: 700 }, 'a sliver of ice drifting in the falling snow, as thin as ε'),
   { id: 'eps', kind: 'text', text: 'ε² = 0', pos: [0, -1.6, 0.2], height: 0.5, material: 'ice', channel: 3, n: 300 },
   { id: 'cold', kind: 'grains', material: 'snow', n: 600, k: 0.4, pts: (j, g) => [(g(90) - 0.5) * 7, -2 + g(91) * 5, (g(92) - 0.5) * 3] },
 ];
@@ -127,7 +131,9 @@ const sliverSet = [
 const SETS = { dust: [], 'roads:fork': roadsSet, 'roads:miles': milesSet, 'ruler:plain': rulerSet(false), 'ruler:glow': rulerSet(true), stars: starsSet, tables: tablesSet, sliver: sliverSet };
 
 // ---- screenplay ---------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({ roads: [[0, [0.91, -0.04, -2.61], 9], [6.6, [1.03, -1.73, -2.82], 8.77], [12, [0.87, -1.56, -2.43], 8.77], [17.6, [-1.1, -1.2, 2.77], 9]], ruler: [[0, [-2.37, 0.71, -1.64], 6.54], [6.8, [-0.9, -0.77, -2.67], 8.99], [12, [-0.7, -0.84, -3.19], 9.34], [18, [-0.8, -0.87, -3.6], 9.07], [27.2, [-1.1, -0.83, -3.44], 8.61]], stars: [[0, [0, 1.56, 0.09], 9], [6.4, [-0.04, 0.15, 0.43], 8.93], [22, [-0.04, 0.16, 0.03], 8.61]], tables: [[0, [-0.02, 1.5, -0.03], 8.6], [6.6, [0.07, 0.02, 0], 8.6], [23.8, [-0.07, 0.35, -0.03], 7.2]] });
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d6',
   title: 'Supernatural numbers',
   scenes: [
@@ -181,7 +187,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, key: 'tables', dur: 3.4, lift: 0.8, stagger: 0.5 }, { at: 16.8, key: 'sliver', dur: 2.0, lift: 0.5, stagger: 0.4 }],
     },
   ],
-});
+}, FRAMES));
 
 // ---- labels ------------------------------------------------------------------------------------------------------
 function labelsAt(scene, local, L) {

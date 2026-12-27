@@ -9,6 +9,7 @@
 import { isProofPair, searchPartner, linesOf, numberOf, stringOf, arith } from '../../core/geb/godelnum-cinema.js';
 import { TNT_EXAMPLES, checkTNT, splitLines, miuLineChecks, miuStrings, theoremBySearch, theoremByInvariant } from '../../core/geb/proofpair-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { stood, holdUp, under, rod, pin, bounds, strut, phonedPlay } from './ep12-stand-c.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 8.6) => ({ pos, look, span });
@@ -23,10 +24,10 @@ const fits301 = () => FITS_301;
 const SHORTEST = searchPartner(301n, 6).found;
 function key(id, lines, y, x0, { ch = 2, slide = 0, bad = -1 } = {}) {
   const x = x0 + slide; const out = [
-    { id: `${id}-bow`, kind: 'disc', material: 'iron', channel: ch, pos: [x - 0.45, y, 0], radius: 0.34, thick: 0.08, g: 100 },
-    { id: `${id}-shaft`, kind: 'bar', material: 'iron', channel: ch, a: [x - 0.12, y, 0], b: [x + 0.55 * lines.length + 0.3, y, 0], thick: 0.06, g: 120 },
+    { id: `${id}-key-bow`, kind: 'disc', material: 'iron', channel: ch, pos: [x - 0.45, y, 0], radius: 0.34, thick: 0.08, g: 100 },
+    { id: `${id}-key-shaft`, kind: 'bar', material: 'iron', channel: ch, a: [x - 0.12, y, 0], b: [x + 0.55 * lines.length + 0.3, y, 0], thick: 0.06, g: 120 },
   ];
-  lines.forEach((l, i) => { const h = 0.12 + String(l.line).length * 0.07; out.push({ id: `${id}-t${i}`, kind: 'bar', material: i === bad ? 'rust' : 'iron', channel: ch, a: [x + 0.35 + i * 0.55, y, 0], b: [x + 0.35 + i * 0.55, y - h, 0], thick: 0.07, g: 40 }); });
+  lines.forEach((l, i) => { const h = 0.12 + String(l.line).length * 0.07; out.push({ id: `${id}-key-t${i}`, kind: 'bar', material: i === bad ? 'rust' : 'iron', channel: ch, a: [x + 0.35 + i * 0.55, y, 0], b: [x + 0.35 + i * 0.55, y - h, 0], thick: 0.07, g: 40 }); });
   return out;
 }
 const toothAt = (x0, i, y) => [x0 + 0.35 + i * 0.55, y - 0.85, 0.3];
@@ -44,7 +45,7 @@ const ROAD = (u) => [-3.4 + u * 7.6, -1.7, -0.6 - u * 3.4];
 const STRINGS = miuStrings(6);
 const SPLIT = { found: STRINGS.filter((s) => theoremBySearch(s)).length, none: STRINGS.filter((s) => !theoremByInvariant(s)).length };
 
-export const PLAY = Object.freeze({
+export const RAW = Object.freeze({
   id: 'ep12d5',
   title: 'Keys, locks and proof-pairs',
   scenes: [
@@ -131,7 +132,7 @@ const SETS = {
       { id: 'i1', text: '1. strings that name strings: Gödel numbering', at: [0, 2.3, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 5.8, 6.4) * end(0) },
       { id: 'i2', text: '2. one string that speaks of itself: the diagonal', at: [0, 1.9, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 11.2, 11.8) * end(0) },
       { id: 'pm', text: '1931: Principia\'s system', at: [2.9, -0.8, 0.4], tone: 'light', size: 'xs', alpha: fadeIn(local, 21.6, 22.2) * end(0) },
-      { id: 'tnt', text: 'here: TNT', at: [3.9, -0.8, 0.4], tone: 'light', size: 'xs', alpha: fadeIn(local, 22.0, 22.6) * end(0) },
+      { id: 'tnt', text: 'here: TNT', at: [3.9, -0.5, 0.4], tone: 'light', size: 'xs', alpha: fadeIn(local, 22.0, 22.6) * end(0) },
       { id: 'as', text: 'assumed: what BlooP tests, TNT represents', at: [0, -2.2, 1.0], tone: 'ember', size: 'xs', alpha: fadeIn(local, 26.2, 26.8) * end(0) },
     ],
   },
@@ -148,10 +149,10 @@ const SETS = {
     },
     labels: (local, end) => {
       const slide = 1.4 * fadeIn(local, 10.0, 11.2); const out = [];
-      GOOD_LINES.forEach((l, i) => out.push({ id: `g${i}`, text: `${l.line} ${stringOf(l.line)}`, at: toothAt(-2.6 + slide, i, 0.9 + 0.35), tone: 'gold', size: 'xs', alpha: fadeIn(local, 5.8 + i * 0.6, 6.2 + i * 0.6) * (1 - fadeIn(local, 15.8, 16.2)) }));
-      BAD_LINES.forEach((l, i) => out.push({ id: `b${i}`, text: `${l.line}${l.ok ? '' : ': no rule'}`, at: toothAt(-2.6, i, -0.7 + 0.35), tone: l.ok ? 'light' : 'ember', size: 'xs', alpha: fadeIn(local, 16.6 + i * 0.5, 17.0 + i * 0.5) * end(0) }));
+      GOOD_LINES.forEach((l, i) => out.push({ id: `g${i}`, text: `${l.line} ${stringOf(l.line)}`, at: toothAt(-2.6 + slide, i, 0.9 + 0.35 - (i % 2 ? 0 : 0.32)), tone: 'gold', size: 'xs', alpha: fadeIn(local, 5.8 + i * 0.6, 6.2 + i * 0.6) * (1 - fadeIn(local, 15.8, 16.2)) }));
+      BAD_LINES.forEach((l, i) => out.push({ id: `b${i}`, text: `${l.line}${l.ok ? '' : ': no rule'}`, at: toothAt(-2.6, i, -0.7 + 0.35 - (i % 2 ? 0 : 0.32)), tone: l.ok ? 'light' : 'ember', size: 'xs', alpha: fadeIn(local, 16.6 + i * 0.5, 17.0 + i * 0.5) * end(0) }));
       out.push({ id: 'turn', text: `opens 301: ${PAIR.ok ? 'yes' : 'no'}, in ${PAIR.checks} checks`, at: [3.6, 1.65, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 11.6, 12.2) * end(0) });
-      out.push({ id: 'jam', text: `opens 30: no, after ${UNPAIR.checks} checks`, at: [0.6, -1.55, 0.6], tone: 'ember', size: 'xs', alpha: fadeIn(local, 18.6, 19.2) * end(0) });
+      out.push({ id: 'jam', text: `opens 30: no, after ${UNPAIR.checks} checks`, at: [0.6, -1.9, 0.6], tone: 'ember', size: 'xs', alpha: fadeIn(local, 18.6, 19.2) * end(0) });
       out.push({ id: 'none', text: `below a million, keys for 301: ${fits301()} · shortest has ${String(SHORTEST).length} digits`, at: [0, 2.3, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 27.8, 28.4) * end(0) });
       return out;
     },
@@ -183,7 +184,7 @@ const SETS = {
     layout: (local) => {
       const d = roadDepth(local); const n = Math.min(30, 4 + d * 4);
       const slabs = Array.from({ length: 9 }, (_, i) => ({ id: `road${i}`, kind: 'slab', material: 'stone', channel: 1, pos: ROAD(i / 8), size: [1.0, 0.12, 0.9], rot: [0, -0.42, 0], g: 60 }));
-      const keys = Array.from({ length: n }, (_, i) => { const u = ((i / 30) + local * 0.012) % 1; const p = ROAD(u); return [p[0], p[1] + 0.35, p[2]]; });
+      const keys = Array.from({ length: n }, (_, i) => { const u = ((i / 30) + local * 0.012) % 1; const p = ROAD(u); return [p[0], p[1] + 0.24, p[2]]; });
       return [
         ...slabs,
         { id: 'one', kind: 'bar', material: 'iron', channel: 2, a: [-3.4, 1.0, 0.8], b: [-2.2, 1.0, 0.8], thick: 0.05, g: 80 },
@@ -204,8 +205,8 @@ const SETS = {
   exists: {
     layout: (local) => [
       { id: 'ground', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.9, 0], size: [7.0, 0.14, 2.6], g: 300 },
-      { id: 'post-l', kind: 'bar', material: 'stone', channel: 1, a: [-1.4, -1.85, 0], b: [-1.4, 1.2, 0], thick: 0.16, g: 120 },
-      { id: 'post-r', kind: 'bar', material: 'stone', channel: 1, a: [1.4, -1.85, 0], b: [1.4, 1.2, 0], thick: 0.16, g: 120 },
+      { id: 'post-l', kind: 'bar', material: 'stone', channel: 1, a: [-1.4, -1.83, 0], b: [-1.4, 1.2, 0], thick: 0.16, g: 120 },
+      { id: 'post-r', kind: 'bar', material: 'stone', channel: 1, a: [1.4, -1.83, 0], b: [1.4, 1.2, 0], thick: 0.16, g: 120 },
       { id: 'plate', kind: 'disc', material: 'iron', channel: 2, pos: [0, 1.55, 0.05], radius: 0.6, thick: 0.08, g: 200 },
       { id: 'sign', kind: 'text', text: 'n', font: 'serif', material: 'chalk', channel: 2, pos: [0.3, 1.55, 0.14], height: 0.5, g: 120 },
       { id: 'E', kind: 'text', text: '∃m', font: 'serif', material: 'gold', channel: 2, pos: [-0.3, 1.55, 0.14], height: 0.42, alpha: fadeIn(local, 1.0, 2.0), grains: false },
@@ -221,6 +222,47 @@ const SETS = {
     ],
   },
 };
+
+// What holds it all up (ep12-stand-c.js): thin iron rods on the channel and timing of what they hold. The keys' rods stand
+// just behind them (z -0.09), clear of the other key's teeth; each key's parts share its name (good-key, bad-key).
+const TABLE_TOP = -1.6; const GROUND_TOP = -1.83;
+const keyRods = (ps, name, dx) => {
+  const bow = ps.find((p) => p.id === `${name}-key-bow`); const shaft = ps.find((p) => p.id === `${name}-key-shaft`);
+  return [rod(`${name}-key-rodbow`, [bow.pos[0] + dx, bow.pos[1], -0.09], bow), rod(`${name}-key-rodend`, [shaft.b[0] - 0.1 - 2 * dx, shaft.b[1], -0.09], shaft)];
+};
+const STOOD = {
+  lens: stood(SETS.lens, (ps) => holdUp(ps, {
+    mirror: (p) => [-1, 1].map((s, k) => rod(`lens-mirror-leg${k}`, [p.pos[0] + s * 0.6 * Math.sin(0.35), bounds(p).lo[1] + 0.004, p.pos[2] + s * 0.6 * Math.cos(0.35)], p, { floorY: TABLE_TOP })),
+    card: (p) => [-0.5, 0.5].map((z, k) => rod(`lens-card-leg${k}`, [p.pos[0], p.pos[1] - p.size[1] / 2 + 0.004, z], p, { floorY: TABLE_TOP })),
+  })),
+  miukeys: stood(SETS.miukeys, (ps) => [...holdUp(ps, { lock: (p) => under('miukeys-lock', p) }), ...keyRods(ps, 'good', 0), ...keyRods(ps, 'bad', 0.2)]),
+  tntkeys: stood(SETS.tntkeys, (ps) => holdUp(ps, {
+    'shaft-a': (p) => [rod('tntkeys-shafta-rod0', [-3.7, 0.9, -0.11], p), rod('tntkeys-shafta-rod1', [p.b[0] - 0.1, 0.9, -0.11], p)],
+    'shaft-b': (p) => [rod('tntkeys-shaftb-rod0', [-3.5, -0.6, -0.11], p), rod('tntkeys-shaftb-rod1', [p.b[0] - 0.3, -0.6, -0.11], p)],
+    ok: (p) => pin('tntkeys-ok', p),
+  })),
+  ring: stood(SETS.ring, (ps) => holdUp(ps, {
+    ...Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`road${i}`, (p) => pin(`ring-road${i}`, p)])),
+    one: (p) => [rod('ring-one-post', [-2.8, 1.0 - 0.05, 0.8], p)],
+    'one-bow': (p) => [rod('ring-onebow-post', [-3.65, 1.0, 0.86], p)],
+    'one-lock': (p) => under('ring-onelock', p),
+    loop: (p) => [rod('ring-loop-post', [2.6, 0.8 - 0.04, -2.6], p)],
+  })),
+  exists: stood(SETS.exists, (ps) => holdUp(ps, {
+    plate: (p) => [strut('exists-lintel', [-1.25, 1.2, -0.06], [1.25, 1.2, -0.06], p)],
+    invariant: (p) => pin('exists-invariant', p, { floorY: GROUND_TOP }),
+  })),
+};
+
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  lens: [[0, [-0.4, 0.6, 0], 5.8], [21.4, [1.6, 0.2, 0], 5.6]],
+  miukeys: [[0, [0.4, 0.2, 0], 7.8], [5.6, [-0.75, 0.6, 0], 5.5], [11.2, [1.0, 0.6, 0], 6.6], [16.4, [-0.2, -0.2, 0], 6.5]],
+  tntkeys: [[0, [0.2, 0.2, 0], 8.6]],
+  ring: [[0, [-2.6, 1.0, 0.8], 3.6], [11.0, [-0.3, -0.5, -1.6], 9.6]],
+  exists: [[0, [0.01, 1.31, -0.01], 7.6], [6.2, [-0.03, 0.06, 0.28], 7.6]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, PHONE));
 
 export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
@@ -281,4 +323,4 @@ export const CAST = Object.freeze([
     'MIU happens to have a test for its nontheorems; TNT has none, which the chapter will use'),
 ]);
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });

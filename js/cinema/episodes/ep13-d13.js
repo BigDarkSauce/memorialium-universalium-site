@@ -11,6 +11,7 @@ import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { sAdd, sMul, sEq, sSucc, linearSolutions, boxSolutions, cubeSolutions, muDerivations, proofNum } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
+import { stood, holdUp, under, rod, phonedPlay } from './ep13-stand-j.js';
 
 const V = (at, pos, look, s = 7.0) => ({ at, pos, look, span: s });
 const up = (local, a, b) => span(local, a, b);
@@ -46,7 +47,14 @@ const hash = (j, k) => { const x = Math.sin(j * 12.9898 + k * 78.233) * 43758.54
 const LOBES = [[0, 0, 0, 0.55], [-0.55, -0.1, 0.1, 0.42], [0.55, -0.08, -0.1, 0.45], [0.2, 0.3, 0, 0.4], [-0.25, 0.25, -0.15, 0.38]];
 const puff = (c, n0) => (j) => { const L = LOBES[j % LOBES.length]; const z = hash(j, n0 + 1) * 2 - 1; const a = hash(j, n0 + 2) * Math.PI * 2; const r = L[3] * Math.cbrt(hash(j, n0 + 3)); const q = Math.sqrt(1 - z * z); return [c[0] + L[0] + r * q * Math.cos(a), c[1] + L[1] + r * z * 0.7, c[2] + L[2] + r * q * Math.sin(a)]; };
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  tools: [[0,[0.04,1.14,-0.07],7], [6.4,[-1.0,-0.6,0.03],4.6], [11.6,[1.01,-0.32,0.03],6.41], [16.8,[0.73,-0.51,0.05],6.57], [22,[0.43,-0.78,0.06],6.8], [27.2,[0.1,-1.04,0.08],6.98]],
+  choice: [[0,[0.06,0.85,-0.05],6.6], [6.4,[-0.23,0.01,0],6.28], [26.8,[-0.02,-0.01,-0.03],6.78]],
+  sieve: [[0,[0.04,0.87,-0.37],6.8], [6.4,[0.2,-0.63,0.2],6.59]],
+  close: [[0,[0.08,1.08,-0.06],7], [6.4,[0.42,-0.12,-0.02],6.75], [17,[0.16,-0.11,0.04],6.22], [27.4,[0.09,-0.11,0.04],6.94]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d13',
   title: 'Which arithmetic, and a Diophantine G',
   scenes: [
@@ -103,19 +111,19 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 16.0, dur: 1.4, lift: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 const ticks = (a, b, n, h, z) => Array.from({ length: n + 1 }, (_, i) => { const x = a[0] + ((b[0] - a[0]) * i) / n; return [[x, a[1], z], [x, a[1] + (i % 5 === 0 ? h : h * 0.55), z]]; });
 
-const SETS = {
+const RAW_SETS = {
   tools: {
     layout: () => [
       { id: 'bench', kind: 'slab', material: 'stone', channel: 1, pos: [-0.6, -1.4, 0], size: [5.6, 0.25, 1.4], g: 300 },
       { id: 'plank0', kind: 'slab', material: 'wax', channel: 2, tint: '#a8763e', pos: [-2.0, -1.12, 0.1], size: [1.5, 0.3, 0.6], g: 120 },
       { id: 'plank1', kind: 'slab', material: 'wax', channel: 2, tint: '#9a6a36', pos: [-0.48, -1.12, 0.1], size: [1.5, 0.3, 0.6], g: 120 },
-      { id: 'rule', kind: 'slab', material: 'brass', channel: 2, pos: [-1.24, -0.82, 0.38], size: [3.04, 0.12, 0.18], g: 120 },
-      { id: 'ticks', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: ticks([-2.74, -0.76], [0.26, -0.76], 20, 0.1, 0.48), thick: 0.012, g: 200 },
-      { id: 'tape', kind: 'band', material: 'thread', channel: 2, tint: '#d9c48a', path: Array.from({ length: 30 }, (_, i) => { const u = i / 29; return [1.0 + u * 1.6, -1.25 + 0.15 * Math.sin(u * 9), 0.4 * Math.cos(u * 4)]; }), width: 0.14, g: 200 },
+      { id: 'rule', kind: 'slab', material: 'brass', channel: 2, pos: [-1.24, -0.85, 0.38], size: [3.04, 0.12, 0.18], g: 120 },
+      { id: 'ticks', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: ticks([-2.74, -0.79], [0.26, -0.79], 20, 0.1, 0.48), thick: 0.012, g: 200 },
+      { id: 'tape', kind: 'band', material: 'thread', channel: 2, tint: '#d9c48a', path: Array.from({ length: 30 }, (_, i) => { const u = i / 29; return [1.0 + u * 1.6, -1.11 + 0.15 * Math.sin(u * 9), 0.4 * Math.cos(u * 4)]; }), width: 0.14, g: 200 },
       { id: 'cloudA', kind: 'cloud', material: 'smoke', body: false, to: 1, g: 700, k: 0.8, points: puff(cloudAt(0, -1), 0) },
       { id: 'cloudB', kind: 'cloud', material: 'smoke', body: false, to: 1, g: 700, k: 0.8, points: puff(cloudAt(0, 1), 1) },
       { id: 'cloudAB', kind: 'cloud', material: 'smoke', body: false, from: 1, g: 1200, k: 0.9, points: puff(cloudAt(20, 1), 2) },
@@ -142,7 +150,7 @@ const SETS = {
       const lean = ease(up(local, 3.0, 6.0));
       const a = [0.4 + 0.2 * lean, -1.1, 0.2]; const b = [0.4 + 1.6 * lean + 0.2, -1.1 + 2.0 - 0.6 * lean, 0.2];
       out.push({ id: 'hand', kind: 'bar', material: 'brass', channel: 2, a, b, thick: 0.08, g: 120 });
-      out.push({ id: 'marks', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: Array.from({ length: 11 }, (_, i) => { const u = i / 10; const p = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, 0.3]; return [p, [p[0] + 0.08, p[1] - 0.06, 0.3]]; }), thick: 0.012, g: 120 });
+      out.push({ id: 'marks', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: Array.from({ length: 11 }, (_, i) => { const u = i / 10; const p = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + 0.07, 0.3]; return [p, [p[0] + 0.08, p[1] - 0.06, 0.3]]; }), thick: 0.012, g: 120 });
       return out;
     },
     labels: (local, end) => {
@@ -202,6 +210,19 @@ const SETS = {
       ];
     },
   },
+};
+
+/** What holds each set up (ep13-stand-j.js): legs under the bench and the shelf, the sieve on two legs that rock with it, the small
+ *  sieve and the jar on legs; the picked notes are a tune drawn in the air. */
+const SETS = {
+  tools: stood(RAW_SETS.tools, (ps) => holdUp(ps, { bench: (p) => under('tools-bench', p, { spread: 0.42 }) })),
+  choice: stood(RAW_SETS.choice, (ps) => holdUp(ps, { shelf: (p) => under('choice-shelf', p, { spread: 0.42 }) })),
+  sieve: stood(RAW_SETS.sieve, (ps, local) => holdUp(ps, { rim: (p) => [-1, 1].map((s, k) => rod(`sieve-rim-leg${k}`, [s * SR, SV[1] + tilt(local) * s * SR - 0.03, 0], p, { floorY: -1.85 })) })),
+  close: stood(RAW_SETS.close, (ps) => holdUp(ps, {
+    rim: (p) => [-1, 1].map((s, k) => rod(`close-sieve-leg${k}`, [-1.4 + s * SR * 0.7, -0.93, 0], p)),
+    jar: (p) => under('close-jar', p),
+    notes: () => 'a tune picked out of the air: the notes are drawn, not things',
+  })),
 };
 
 export const INDEX = indexOf(PLAY);

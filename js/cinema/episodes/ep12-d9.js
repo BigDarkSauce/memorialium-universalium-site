@@ -17,6 +17,7 @@ import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { HARP, response, sounding, levelOf, WORDS, THINGS, classesUnder, sconceRow, darkFeet } from '../../core/geb/zen-cinema.js';
 import { at, lab, set, board, cloud, trail, flame, win, every } from './ep01-parts.js';
+import { drop, phonedPlay } from './ep12-stand-e.js';
 
 const FLOOR = -1.9;
 // ---- the numbers ------------------------------------------------------------------------------------------------------
@@ -36,13 +37,13 @@ function fork(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 240 },
     // the fork: two tines and a stem
-    { kind: 'bar', material: 'brass', channel: 2, a: [-2.9 - w, -0.2, 0.3], b: [-2.9 - w, 1.3, 0.3], thick: 0.06, g: 50, to: 1 },
-    { kind: 'bar', material: 'brass', channel: 2, a: [-2.5 + w, -0.2, 0.3], b: [-2.5 + w, 1.3, 0.3], thick: 0.06, g: 50, to: 1 },
-    { kind: 'bar', material: 'brass', channel: 2, a: [-2.9, -0.2, 0.3], b: [-2.5, -0.2, 0.3], thick: 0.06, g: 30, to: 1 },
-    { kind: 'bar', material: 'brass', channel: 2, a: [-2.7, -0.2, 0.3], b: [-2.7, -1.4, 0.3], thick: 0.06, g: 40, to: 1 },
+    { id: 'fork-tuning-tineL', kind: 'bar', material: 'brass', channel: 2, a: [-2.9 - w, -0.2, 0.3], b: [-2.9 - w, 1.3, 0.3], thick: 0.06, g: 50, to: 1 },
+    { id: 'fork-tuning-tineR', kind: 'bar', material: 'brass', channel: 2, a: [-2.5 + w, -0.2, 0.3], b: [-2.5 + w, 1.3, 0.3], thick: 0.06, g: 50, to: 1 },
+    { id: 'fork-tuning-bridge', kind: 'bar', material: 'brass', channel: 2, a: [-2.9, -0.2, 0.3], b: [-2.5, -0.2, 0.3], thick: 0.06, g: 30, to: 1 },
+    { id: 'fork-tuning-stem', kind: 'bar', material: 'brass', channel: 2, a: [-2.7, -0.2, 0.3], b: [-2.7, -1.4, 0.3], thick: 0.06, g: 40, to: 1 },
     // the harp: a brass frame and twenty thread strings, shorter for higher pitch
-    { kind: 'bar', material: 'brass', channel: 1, a: [HX(0) - 0.2, FLOOR + 0.2, 0], b: [HX(19) + 0.2, FLOOR + 0.2, 0], thick: 0.06, g: 60, to: 1 },
-    { id: 'strings', kind: 'tubes', material: 'thread', channel: 2, g: 500, to: 1, thick: 0.014, paths: HARP.map((hz, k) => {
+    { id: 'fork-harp-frame', kind: 'bar', material: 'brass', channel: 1, a: [HX(0) - 0.2, FLOOR + 0.2, 0], b: [HX(19) + 0.2, FLOOR + 0.2, 0], thick: 0.06, g: 60, to: 1 },
+    { id: 'fork-harp-strings', kind: 'tubes', material: 'thread', channel: 2, g: 500, to: 1, thick: 0.014, paths: HARP.map((hz, k) => {
       const top = FLOOR + 0.2 + 3.4 * (220 / hz); const a = f ? response(hz, f) * 0.12 * Math.sin(l * 30 + k) : 0;
       return Array.from({ length: 7 }, (_, i) => { const u = i / 6; return [HX(k) + a * Math.sin(Math.PI * u), FLOOR + 0.2 + (top - FLOOR - 0.2) * u, 0]; }); }) },
     // the gate without a door and its three tiers
@@ -52,6 +53,9 @@ function fork(l) {
     ...board([0, 0.35, 0], ['verse'], { h: 0.26, mat: 'iron', ink: 'gold', pad: 0.3, g: 80, from: 1 }),
     ...board([0, -0.35, 0], ['comment'], { h: 0.26, mat: 'iron', ink: 'gold', pad: 0.3, g: 80, from: 1 }),
     ...board([0, -1.05, 0], ['koan'], { h: 0.26, mat: 'iron', ink: 'gold', pad: 0.3, g: 80, from: 1 }),
+    // what holds them: a thin pin under the fork's stem; two thin hangers behind the tiers, from the lintel to the floor
+    drop('fork-tuning-pin', [-2.7, -1.4, 0.3], { channel: 2, to: 1 }),
+    ...[-0.45, 0.45].map((x, k) => drop(`fork-gate-hanger${k}`, [x, 1.05, -0.098], { channel: 1, from: 1 })),
   ];
 }
 
@@ -59,9 +63,9 @@ function fork(l) {
 function scroll(l) {
   const pass = Math.min(1, Math.max(0, (l - 15) / 6)); const fadeWords = Math.min(1, Math.max(0, (l - 22) / 3));
   return [
-    { kind: 'slab', material: 'chalk', channel: 1, pos: [0, 0.6, 0], size: [6.6, 2.0, 0.08], g: 300, to: 1 },
-    { kind: 'bar', material: 'root', channel: 1, a: [-3.4, 1.65, 0], b: [3.4, 1.65, 0], thick: 0.08, g: 60, to: 1 },
-    { kind: 'bar', material: 'root', channel: 1, a: [-3.4, -0.45, 0], b: [3.4, -0.45, 0], thick: 0.08, g: 60, to: 1 },
+    { id: 'scroll-hang-sheet', kind: 'slab', material: 'chalk', channel: 1, pos: [0, 0.6, 0], size: [6.6, 2.0, 0.08], g: 300, to: 1 },
+    { id: 'scroll-hang-rollT', kind: 'bar', material: 'root', channel: 1, a: [-3.4, 1.65, 0], b: [3.4, 1.65, 0], thick: 0.08, g: 60, to: 1 },
+    { id: 'scroll-hang-rollB', kind: 'bar', material: 'root', channel: 1, a: [-3.4, -0.45, 0], b: [3.4, -0.45, 0], thick: 0.08, g: 60, to: 1 },
     ...SCROLL.map((t, i) => ({ kind: 'text', text: t, pos: [0, 1.15 - i * 0.55, 0.16], height: 0.24, font: 'mono', material: 'stone', channel: 3, to: 1 })),
     // a window, a buffalo of shadow passing, its tail left behind; words that say words have no power
     { kind: 'tubes', material: 'iron', channel: 1, paths: [[[-1.6, -0.8, -0.2], [1.6, -0.8, -0.2], [1.6, 1.6, -0.2], [-1.6, 1.6, -0.2], [-1.6, -0.8, -0.2]], [[0, -0.8, -0.2], [0, 1.6, -0.2]], [[-1.6, 0.4, -0.2], [1.6, 0.4, -0.2]]], thick: 0.05, g: 200, from: 1 },
@@ -69,24 +73,28 @@ function scroll(l) {
       return tail ? [-1.95 + u * 0.35, 0.35 + v * 0.12, 0] : [-1.4 + u * 2.6, -0.3 + v * 1.1 * (0.4 + 0.6 * Math.sin(Math.PI * u)), 0]; } },
     { id: 'power', kind: 'text', text: 'words have no power', pos: [0, -1.45, 0.4], height: 0.32, font: 'serif', material: 'chalk', channel: 3, alpha: 1 - fadeWords, grains: false, from: 1 },
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 200, from: 1, alpha: pass > 0 ? 1 : 1 },
+    // what holds them: two thin posts behind the scroll's rollers, two thin legs under the window
+    ...[-3.36, 3.36].map((x, k) => drop(`scroll-hang-post${k}`, [x, 1.73, -0.106], { channel: 1, to: 1 })),
+    ...[-1.6, 1.6].map((x, k) => drop(`scroll-window-leg${k}`, [x, -0.85, -0.2], { channel: 1, from: 1 })),
   ];
 }
 
 // ---- scene 3: blade, staff and pebbles ---------------------------------------------------------------------------------------
 const PEB = THINGS.map((t, i) => ({ t, i }));
+const PEB_Y = FLOOR + 0.09; // pebbles rest on the floor (radius 0.09)
 const heapOf = (t) => ((t >> 0) & 1) * 2 + ((t >> 1) & 1);
 function staff(l) {
   const cut = Math.min(1, Math.max(0, (l - 2) / 3)); const sink = Math.min(1, Math.max(0, (l - 8) / 3)); const sort = Math.min(1, Math.max(0, (l - 13) / 3));
   const seen = [0, 0, 0, 0];
-  const pebbles = PEB.map(({ t, i }) => { const h = heapOf(t); const k = seen[h]++; const a = [-3.2 + (i % 10) * 0.32, -1.55, 0.6 + Math.floor(i / 10) * 0.3]; const b = [-3.0 + h * 1.0 + (k % 3) * 0.22, -1.6 + Math.floor(k / 3) * 0.2, 0.9];
+  const pebbles = PEB.map(({ t, i }) => { const h = heapOf(t); const k = seen[h]++; const a = [-3.2 + (i % 10) * 0.32, PEB_Y, 0.6 + Math.floor(i / 10) * 0.3]; const b = [-3.0 + h * 1.0 + (k % 3) * 0.22, PEB_Y + Math.floor(k / 3) * 0.2, 0.9];
     return a.map((x, d) => x + (b[d] - x) * sort); });
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 220, to: 1 },
     { kind: 'water', material: 'water', channel: 2, pos: [-1.8, FLOOR + 0.05, -0.4], radius: 1.3, ripples: 3, g: 300, to: 1 },
-    { kind: 'bar', material: 'iron', channel: 2, a: [-3.4 + 3.2 * cut, 0.2, -0.4], b: [-2.8 + 3.2 * cut, -1.75, -0.4], thick: 0.04, g: 60, to: 1 },
+    { id: 'staff-blade-iron', kind: 'bar', material: 'iron', channel: 2, a: [-3.4 + 3.2 * cut, 0.2, -0.4], b: [-2.8 + 3.2 * cut, -1.75, -0.4], thick: 0.04, g: 60, to: 1 },
     trail('light', [[-3.1, FLOOR + 0.1, -0.4], [-3.1 + 2.6 * cut, FLOOR + 0.1, -0.4]], { g: 120, to: 1 }),
     // the staff, and its name that sinks
-    { kind: 'bar', material: 'root', channel: 2, a: [2.6, -1.5, 0], b: [2.6, 1.3, 0], thick: 0.07, g: 80, to: 1 },
+    { id: 'staff-staff-wood', kind: 'bar', material: 'root', channel: 2, a: [2.6, -1.5, 0], b: [2.6, 1.3, 0], thick: 0.07, g: 80, to: 1 },
     { id: 'name', kind: 'text', text: 'staff', pos: [2.6, 1.7 - 2.6 * sink, 0.3], height: 0.4, font: 'serif', material: 'gold', channel: 3, grains: false, alpha: 1 - 0.7 * sink, to: 1 },
     { id: 'pebbles', kind: 'spheres', material: 'stone', channel: 2, points: pebbles, radius: 0.09, g: 300, to: 1 },
     // three laps round a house, and the word that appears in the dust
@@ -94,6 +102,9 @@ function staff(l) {
     { kind: 'slab', material: 'wax', channel: 1, pos: [0, -0.6, 0], size: [1.7, 0.3, 1.3], tint: '#7a3a22', g: 100, from: 1 },
     trail('sand', Array.from({ length: 40 }, (_, i) => { const a = (i / 39) * Math.PI * 6; const r = 1.3 + 0.08 * Math.sin(i); return [r * Math.cos(a) * 1.2, FLOOR + 0.03, r * Math.sin(a) * 0.8]; }), { g: 700, from: 1 }),
     { kind: 'text', text: 'the word', pos: [0, FLOOR + 0.06, 1.55], height: 0.36, font: 'serif', material: 'chalk', channel: 3, rot: [-Math.PI / 2.4, 0, 0], from: 1 },
+    // what holds them: a thin pin under the moving blade's edge and one under the staff
+    drop('staff-blade-pin', [-2.8 + 3.2 * cut, -1.75, -0.4], { channel: 2, to: 1 }),
+    drop('staff-staff-pin', [2.6, -1.5, 0], { channel: 2, to: 1 }),
   ];
 }
 
@@ -110,16 +121,26 @@ function lamp(l) {
     ...LAMPS.map((m) => ({ kind: 'bar', material: 'brass', channel: 2, a: [LX(m.x), -0.4, 0], b: [LX(m.x), FLOOR, 0], thick: 0.03, g: 20, to: 1 })),
     ...LAMPS.map((m) => flame([LX(m.x), -0.25, 0], { g: 90, h: 0.4, to: 1 })),
     ...LAMPS.map((m) => cloud('light', [LX(m.x) - (m.reach + m.foot) / 2, FLOOR + 0.04, 0.3], [m.reach - m.foot, 0.02, 0.8], { g: 160, k: 1.1, to: 1 })),
-    ...row.map((m, k) => ({ id: `foot${k}`, kind: 'disc', material: 'stone', channel: 1, pos: [LX(m.x), FLOOR + 0.02, 0.3], radius: 0.3, thick: 0.03, rot: [Math.PI / 2, 0, 0], tint: dark.includes(k) ? '#050505' : '#d8b860', g: 40, to: 1 })),
+    ...row.map((m, k) => ({ id: `foot${k}`, kind: 'disc', material: 'stone', channel: 1, pos: [LX(m.x), FLOOR + 0.02, 0.34], radius: 0.3, thick: 0.03, rot: [Math.PI / 2, 0, 0], tint: dark.includes(k) ? '#050505' : '#d8b860', g: 40, to: 1 })),
     // the Un-mode: a vase kicked over, a snowflake into air, a wheel of three modes
     { kind: 'slab', material: 'glass', channel: 2, pos: [-2.4, -1.45, 0.2], size: [0.5, 0.9, 0.5], rot: [0, 0, Math.min(1.4, Math.max(0, (l - 15) * 1.2))], g: 120, from: 1 },
     cloud('snow', [0, 0.4, 0], [1.6, 1.2, 0.8], { g: 400, k: 0.9, from: 1 }),
     { kind: 'gear', material: 'brass', channel: 2, pos: [2.4, 0.0, 0], radius: 1.0, teeth: 12, angle: turn, thick: 0.15, g: 260, from: 1 },
     ...['M-mode', 'I-mode', 'Un-mode'].map((t, k) => ({ kind: 'text', text: t, pos: [2.4, 0.55 - k * 0.45, 0.25], height: 0.24, material: k === 2 ? 'gold' : 'chalk', channel: 3, from: 1 })),
+    // what holds it: a thin axle post behind the wheel
+    drop('lamp-gear-axle', [2.4, 0.0, -0.099], { channel: 2, from: 1 }),
   ];
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  fork: [[0, [0.2, 0.3, 0], 7.4], [16.2, [0, 0, 0], 4.6]],
+  scroll: [[0, [0.3, 0.6, 0], 7.4], [16.2, [0, 0.1, 0], 4.6]],
+  staff: [[0, [-0.4, -0.3, 0], 7.4], [21.2, [0, -1.2, 0.4], 4.8]],
+  lamp: [[0, [0, -0.6, 0], 7.0], [16.0, [0.3, -0.4, 0], 7.0]],
+});
+
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep12d9',
   title: 'The gateless gate: words against the world',
   scenes: [
@@ -176,7 +197,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 14.2, dur: 1.8, lift: 0.4, stagger: 0.3 }],
     },
   ],
-});
+}, FRAMES));
 
 const SETS = {
   fork: set('fork', fork, (l, end) => [

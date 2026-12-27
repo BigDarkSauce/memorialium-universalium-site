@@ -145,7 +145,7 @@ const roadSet = {
   layout: (local) => {
     const wet = local > 7.5; const bank = ease((local - 9.5) / 1.5); const press = ease((local - 3.4) / 1.4);
     const drive = local < 12 ? 0.1 : ease((local - 12) / 5.0) * 0.62 + 0.1; const p = along(drive); const slide = ease((local - 15.5) / 1.6);
-    const car = [p[0] + 0.2 * slide, p[1], p[2] - 0.75 * slide];
+    const car = [p[0] + 0.2 * slide, p[1], p[2] - 0.5 * slide]; // it skids up to the bank, not into it
     const cross = ease((local - 23.5) / 4.0);
     return [
       { id: 'frame', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.1, 0], size: [7.2, 0.3, 2.8], g: 280 },

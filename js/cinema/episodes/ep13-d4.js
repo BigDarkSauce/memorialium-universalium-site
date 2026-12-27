@@ -12,6 +12,7 @@ import { build } from '../../core/cinema/timeline.js';
 import { quine } from '../../core/geb/index.js';
 import { godelWorlds } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, P, every, at, fade, span, textWidth } from './ep13-kit.js';
+import { iron, down, legs, floated, phonedPlay } from './ep13-stand-g.js';
 import { QUINE_WORD, sameLetters, verdict, wordNumber, numberWord, wordsOf, lettersOf, template, fixedPoints } from '../../core/geb/selfquote-cinema.js';
 
 // ---- the words, computed ---------------------------------------------------------------------------------------
@@ -43,31 +44,50 @@ const stairSet = (marked) => [
   { id: 'yard', kind: 'disc', material: 'stone', channel: 1, pos: [0, Y0, 0], rot: [Math.PI / 2, 0, 0], radius: 3.4, thick: 0.18, n: 900, k: 0.4 },
   { id: 'column', kind: 'bar', material: 'stone', a: [0, Y0, 0], b: [0, Y0 + 0.6 + STEPS * RISE, 0], thick: 0.28, n: 400 },
   ...Array.from({ length: STEPS }, (_, k) => { const { a, y } = stepAt(k); return { id: `st${k}`, kind: 'slab', material: 'stone', pos: [R * Math.cos(a), y, R * Math.sin(a)], rot: [0, -a, 0], size: [1.5, 0.1, 0.5], n: 90 }; }),
-  { id: 'above', kind: 'spheres', material: 'gold', channel: 3, points: [[R, Y0 + 0.62, 0]], radius: 0.16, n: 80, live: (l, t, sc) => ({ points: [walker(sc, 0.22)] }) },
-  { id: 'below', kind: 'spheres', material: 'glass', channel: 3, points: [[R, Y0 + 0.2, 0]], radius: 0.16, n: 80, live: (l, t, sc) => ({ points: [walker(sc, -0.2)] }) },
+  floated({ id: 'above', kind: 'spheres', material: 'gold', channel: 3, points: [[R, Y0 + 0.62, 0]], radius: 0.16, n: 80, live: (l, t, sc) => ({ points: [walker(sc, 0.22)] }) }, 'a walker token climbing over the treads, in mid-stride between two'),
+  floated({ id: 'below', kind: 'spheres', material: 'glass', channel: 3, points: [[R, Y0 + 0.2, 0]], radius: 0.16, n: 80, live: (l, t, sc) => ({ points: [walker(sc, -0.2)] }) }, 'a walker token beneath the treads (Escher\'s other side), in mid-stride'),
+  ...Array.from({ length: STEPS }, (_, k) => { const { a, y } = stepAt(k); return iron(`stair-step${k}-arm`, [0.27 * Math.cos(a), y, 0.27 * Math.sin(a)], [0.5 * Math.cos(a), y, 0.5 * Math.sin(a)], {}, { thick: 0.03 }); }),
   { id: 'heard', kind: 'text', text: marked ? quine.precede(HEARD) : `${HEARD} ${HEARD}`, pos: [0, 3.3, 0], height: 0.42, font: 'serif', material: 'chalk', channel: 3, n: 1100 },
 ];
 /** A walker on the stair: up and round with time, then out onto the courtyard (the same one), as a function of local time. */
 function walker(l, dy) { const u = span(l, 2.0, 20.0); const s = u * (STEPS - 1); const a = s * TURN; const y = Y0 + 0.4 + s * RISE + dy; const out = span(l, 20.0, 23.0); return [R * Math.cos(a) * (1 + out), y * (1 - out) + (Y0 + 0.25) * out, R * Math.sin(a) * (1 + out)]; }
 
 const VI = [-1.2, 0.0, 0];
+const BOW_Z = 0.13; // the bow lies on the strings (z 0.08)
+/** The glass case: the prop keeps its box of grains, its body is the floor pane, and five more panes (no grains) close the box.
+ * A thin pane shows two faces where the box showed one, so the five upright panes are drawn at half strength (same glass). */
+const CASE = { c: [VI[0], VI[1] + 0.6, 0], s: [2.2, 4.4, 1.0], t: 0.04 };
+const pane = (id, dp, size, rot) => ({ id, kind: 'slab', material: 'glass', channel: 2, n: 0, pos: CASE.c.map((x, d) => x + dp[d]), size, ...(rot ? { rot } : {}), solidAt: (l, s) => s * 0.5 });
+const { s: CS, t: CT } = CASE;
+const casePanes = [
+  pane('violin-case-front', [0, 0, CS[2] / 2 - CT / 2], [CS[0], CS[1], CT]),
+  pane('violin-case-left', [-CS[0] / 2 + CT / 2, 0, 0], [CS[2] - 2 * CT, CS[1], CT], [0, Math.PI / 2, 0]),
+  pane('violin-case-right', [CS[0] / 2 - CT / 2, 0, 0], [CS[2] - 2 * CT, CS[1], CT], [0, Math.PI / 2, 0]),
+  pane('violin-case-top', [0, CS[1] / 2 - CT / 2, 0], [CS[0] - 2 * CT, CS[2] - 2 * CT, CT], [Math.PI / 2, 0, 0]),
+  pane('violin-case-back', [0, 0, -CS[2] / 2 + CT / 2], [CS[0], CS[1], CT]),
+];
+const CASE_FLOOR = CASE.c[1] - CS[1] / 2 + CT;
 const violinPath = Array.from({ length: 33 }, (_, i) => { const u = (i / 32) * Math.PI * 2; const w = 0.62 + 0.18 * Math.cos(2 * u) - 0.22 * Math.cos(4 * u) * Math.abs(Math.sin(u)) * 0.6; return [VI[0] + w * Math.sin(u), VI[1] - 1.15 * Math.cos(u), VI[2]]; });
 const violin = (encased) => [
   { id: 'body', kind: 'tubes', material: 'root', paths: [violinPath], thick: 0.07, n: 600 },
-  { id: 'neck', kind: 'bar', material: 'root', a: [VI[0], VI[1] + 1.1, 0], b: [VI[0], VI[1] + 2.55, 0], thick: 0.08, n: 200 },
+  { id: 'neck', kind: 'bar', material: 'root', a: [VI[0], VI[1] + 1.23, 0], b: [VI[0], VI[1] + 2.55, 0], thick: 0.08, n: 200 },
   { id: 'strings', kind: 'tubes', material: 'thread', paths: [-0.09, -0.03, 0.03, 0.09].map((x) => [[VI[0] + x * 1.6, VI[1] - 0.7, 0.08], [VI[0] + x, VI[1] + 2.5, 0.08]]), thick: 0.012, n: 300 },
   ...(encased ? [
-    { id: 'case', kind: 'slab', material: 'glass', pos: [VI[0], VI[1] + 0.6, 0], size: [2.2, 4.4, 1.0], n: 700, k: 0.22 },
+    { id: 'case', kind: 'slab', material: 'glass', pos: [VI[0], VI[1] + 0.6, 0], size: [2.2, 4.4, 1.0], n: 700, k: 0.22, live: () => ({ pos: [CASE.c[0], CASE.c[1] - CS[1] / 2 + CT / 2, 0], size: [CS[0] - 2 * CT, CT, CS[2] - 2 * CT] }) },
+    ...casePanes,
+    ...legs('violin-case', { pos: [CASE.c[0], CASE.c[1] - CS[1] / 2 + CT / 2, 0], size: [CS[0] - 2 * CT, CT, CS[2] - 2 * CT] }),
+    down('violin-body-pin', [VI[0], VI[1] - 1.22, 0], {}, { floorY: CASE_FLOOR }),
     { id: 'plaque', kind: 'slab', material: 'stone', pos: [VI[0], VI[1] - 2.05, 0.4], size: [2.0, 0.5, 0.1], n: 300 },
     { id: 'plaquet', kind: 'text', text: '"violin"', pos: [VI[0], VI[1] - 2.05, 0.55], height: 0.32, font: 'serif', material: 'gold', channel: 3, n: 300 },
   ] : [
-    { id: 'bow', kind: 'bar', material: 'root', a: [VI[0] - 1.4, VI[1] + 0.1, 0.25], b: [VI[0] + 1.4, VI[1] + 0.6, 0.25], thick: 0.035, n: 200, live: (l) => { const d = 0.6 * Math.sin(l * 2.2); return { a: [VI[0] - 1.4 + d, VI[1] + 0.1 + d * 0.18, 0.25], b: [VI[0] + 1.4 + d, VI[1] + 0.6 + d * 0.18, 0.25] }; } },
-    { id: 'fly', kind: 'spheres', material: 'stone', channel: 3, points: [[1.0, 1.6, 0.3]], radius: 0.07, n: 40, live: (l) => ({ points: [[1.0 + 0.5 * Math.sin(l * 3.1), 1.6 + 0.3 * Math.sin(l * 4.3) - 2.2 * span(l, 9.2, 10.0) ** 2, 0.3]] }) },
+    { id: 'bow', kind: 'bar', material: 'root', a: [VI[0] - 1.4, VI[1] + 0.1, BOW_Z], b: [VI[0] + 1.4, VI[1] + 0.6, BOW_Z], thick: 0.035, n: 200, live: (l) => { const d = 0.6 * Math.sin(l * 2.2); return { a: [VI[0] - 1.4 + d, VI[1] + 0.1 + d * 0.18, BOW_Z], b: [VI[0] + 1.4 + d, VI[1] + 0.6 + d * 0.18, BOW_Z] }; } },
+    floated({ id: 'fly', kind: 'spheres', material: 'stone', channel: 3, points: [[1.0, 1.6, 0.3]], radius: 0.07, n: 40, live: (l) => ({ points: [[1.0 + 0.5 * Math.sin(l * 3.1), 1.6 + 0.3 * Math.sin(l * 4.3) - 2.2 * span(l, 9.2, 10.0) ** 2, 0.3]] }) }, 'a fly in the air'),
+    down('violin-body-pin', [VI[0], VI[1] - 1.22, 0], {}),
   ]),
   { id: 'word', kind: 'text', text: 'violin', pos: [2.2, 1.0, 0], height: 0.7, font: 'serif', material: 'gold', channel: 3, n: 500 },
 ];
 
-const PAPER = [1.6, -0.2, -0.1];
+const PAPER = [1.6, -0.2, -0.32];
 const stampSet = (x, shown) => {
   const printed = quine.precede(x); const h = Math.min(0.42, 4.6 / Math.max(8, printed.length * 0.5));
   return [
@@ -75,7 +95,9 @@ const stampSet = (x, shown) => {
     { id: 'stampt', kind: 'text', text: x, pos: [-2.6, 1.3, 0.38], height: 0.4, font: 'serif', material: 'chalk', channel: 3, n: Math.min(700, x.length * 45), live: (l) => ({ pos: [-2.6 + 0.5 * press(l), 1.3 - 0.4 * press(l), 0.38] }) },
     { id: 'handle', kind: 'bar', material: 'root', a: [-2.6, 1.75, 0], b: [-2.6, 2.9, 0], thick: 0.11, n: 160, live: (l) => ({ a: [-2.6 + 0.5 * press(l), 1.75 - 0.4 * press(l), 0], b: [-2.6 + 0.5 * press(l), 2.9 - 0.4 * press(l), 0] }) },
     { id: 'paper', kind: 'slab', material: 'stone', channel: 1, pos: PAPER, size: [5.2, 1.6, 0.06], n: 600, k: 0.35 },
-    { id: 'print', kind: 'text', text: printed, pos: [PAPER[0], PAPER[1], 0.08], height: h, font: 'serif', material: 'gold', channel: 3, n: Math.min(900, printed.length * 30), win: shown ? [0, 0.01] : [3.3, 3.8] },
+    ...legs('stamp-paper', { channel: 1, pos: PAPER, size: [5.2, 1.6, 0.06] }),
+    down('stamp-stamp-rod', [-2.6, 1.3, -0.276], {}, { thick: 0.03, live: (l) => ({ a: [-2.6 + 0.5 * press(l), 1.3 - 0.4 * press(l), -0.276], b: [-2.6 + 0.5 * press(l), -1.9, -0.276] }) }),
+    { id: 'print', kind: 'text', text: printed, pos: [PAPER[0], PAPER[1], PAPER[2] + 0.18], height: h, font: 'serif', material: 'gold', channel: 3, n: Math.min(900, printed.length * 30), win: shown ? [0, 0.01] : [3.3, 3.8] },
   ];
 };
 const press = (l) => Math.max(0, Math.sin(Math.PI * span(l, 2.4, 4.0)));
@@ -84,7 +106,8 @@ const strip = (id, y, text, mat) => { const ls = lines(text, 34); return [
   { id, kind: 'slab', material: 'stone', channel: 1, pos: [0, y, -0.1], size: [8.6, 0.5 * ls.length + 0.3, 0.08], n: 700, k: 0.35 },
   ...ls.map((t, i) => ({ id: `${id}t${i}`, kind: 'text', text: t, pos: [0, y + ((ls.length - 1) / 2 - i) * 0.5, 0.12], height: 0.32, font: 'serif', material: mat, channel: 3, n: Math.min(900, t.length * 22) })),
 ]; };
-const stripSet = (blank) => [...strip('p', 1.3, PSENT, 'gold'), ...strip('q', -1.2, quine.precede(blank), blank === X0 ? 'gold' : 'chalk')];
+const stripSet = (blank) => { const p = strip('p', 1.3, PSENT, 'gold'); const q = strip('q', -1.2, quine.precede(blank), blank === X0 ? 'gold' : 'chalk');
+  return [...p, ...q, ...legs('strips-p', p[0], { back: true }), ...(q[0].pos[1] - q[0].size[1] / 2 > -1.8 ? legs('strips-q', q[0], { spread: 0.3 }) : [])]; };
 
 const BEAM = [-2.1, 1.7, 0];
 const balance = [
@@ -97,12 +120,17 @@ const balance = [
 ];
 /** The liar's balance never settles: each value tips it to the other, so it keeps swinging (no damping). */
 const tilt = (l) => 0.28 * Math.sin(l * 1.6);
+const beamEnd = (l, sgn) => { const a = tilt(l); return [BEAM[0] + sgn * 1.4 * Math.cos(a), BEAM[1] + sgn * 1.4 * Math.sin(a) - 0.05, 0]; };
+const hangers = (side, sgn) => [-1, 1].map((k) => { const at0 = (l) => { const e = beamEnd(l, sgn); return { a: e, b: [e[0] + k * 0.5, e[1] - 0.95, 0] }; };
+  return iron(`press-pan${side}-hang${k < 0 ? 'L' : 'R'}`, at0(0).a, at0(0).b, {}, { thick: 0.012, live: (l) => at0(l) }); });
+const panHangers = [...hangers('L', -1), ...hangers('R', 1)];
 const PR = [2.3, 0.2, 0];
 const pressSet = [
-  { id: 'colL', kind: 'bar', material: 'iron', a: [PR[0] - 1.3, -2.2, 0], b: [PR[0] - 1.3, 2.4, 0], thick: 0.11, n: 220 },
-  { id: 'colR', kind: 'bar', material: 'iron', a: [PR[0] + 1.3, -2.2, 0], b: [PR[0] + 1.3, 2.4, 0], thick: 0.11, n: 220 },
+  { id: 'colL', kind: 'bar', material: 'iron', a: [PR[0] - 1.3, -1.56, 0], b: [PR[0] - 1.3, 2.26, 0], thick: 0.11, n: 220 },
+  { id: 'colR', kind: 'bar', material: 'iron', a: [PR[0] + 1.3, -1.56, 0], b: [PR[0] + 1.3, 2.26, 0], thick: 0.11, n: 220 },
+  ...[-1, 1].map((k) => ({ id: `press-col${k < 0 ? 'L' : 'R'}-foot`, kind: 'bar', material: 'iron', a: [PR[0] + k * 1.3, -2.2, 0], b: [PR[0] + k * 1.3, -1.64, 0], thick: 0.11, n: 0 })),
   { id: 'top', kind: 'bar', material: 'iron', a: [PR[0] - 1.45, 2.4, 0], b: [PR[0] + 1.45, 2.4, 0], thick: 0.14, n: 200 },
-  { id: 'screw', kind: 'bar', material: 'iron', a: [PR[0], 2.4, 0], b: [PR[0], 1.0, 0], thick: 0.07, n: 150, live: (l) => ({ b: [PR[0], 1.0 - jam(l), 0] }) },
+  { id: 'screw', kind: 'bar', material: 'iron', a: [PR[0], 2.26, 0], b: [PR[0], 1.0, 0], thick: 0.07, n: 150, live: (l) => ({ b: [PR[0], 1.0 - jam(l), 0] }) },
   { id: 'platen', kind: 'disc', material: 'iron', pos: [PR[0], 0.9, 0], rot: [Math.PI / 2, 0, 0], radius: 1.0, thick: 0.16, n: 300, live: (l) => ({ pos: [PR[0], 0.9 - jam(l), 0] }) },
   { id: 'sheet', kind: 'slab', material: 'chalk', channel: 1, pos: [PR[0], -1.6, 0], size: [3.0, 0.08, 1.4], n: 300, k: 0.35 },
 ];
@@ -124,6 +152,10 @@ const jokesWord = [
     { id: `sb${i}`, kind: 'slab', material: 'stone', channel: 1, pos: [QX(i), -1.2, 0], size: [0.7, 0.8, 0.3], n: 120, win: [7.6, 8.4] },
     { id: `st${i}`, kind: 'text', text: QUINE_WORD.surname[i], pos: [QX(i), -1.38, 0.3], height: 0.6, font: 'serif', material: 'chalk', channel: 3, n: 120, win: [7.6, 8.4] },
   ]),
+  iron('jokes-type-rail', [-2.2, 0.578, 0], [2.2, 0.578, 0], { channel: 1 }),
+  ...[-2.2, 2.2].map((x, k) => down(`jokes-type-post${k}`, [x, 0.556, 0], { channel: 1 })),
+  iron('jokes-sur-rail', [-2.05, -1.622, 0], [2.05, -1.622, 0], { channel: 1, win: [7.6, 8.4] }),
+  ...[-2.05, 2.05].map((x, k) => down(`jokes-sur-post${k}`, [x, -1.644, 0], { channel: 1, win: [7.6, 8.4] })),
   { id: 'links', kind: 'tubes', material: 'thread', paths: [...QUINE_WORD.word].map((_, i) => [[QX(i), 0.55, 0.2], [QX(i) + 0.08, -0.15, 0.3], [QX(i), -0.75, 0.2]]), thick: 0.02, n: 40, win: [11.2, 12.0] },
 ];
 const WALK = [-3.6, -1.55, 0.4];
@@ -153,7 +185,10 @@ const fixedWords = [
     { id: `lamp${i}`, kind: 'spheres', material: WORDS_HIT.includes(i + 1) ? 'gold' : 'glass', channel: 2, points: [[CX(i), 1.15, 0]], radius: WORDS_HIT.includes(i + 1) ? 0.15 : 0.09, n: 20,
       solidAt: (local, s) => s * span(local, SWEEP(i, 4.2, 0.17), SWEEP(i, 4.2, 0.17) + 0.2) },
   ]).flat(),
-  { id: 'needle', kind: 'bar', material: 'brass', a: [CX(0), 0.2, 0.2], b: [CX(0), 1.5, 0.2], thick: 0.03, n: 60, live: (l, t, local) => { const x = CX(Math.min(19, Math.max(0, (local - 4.2) / 0.17))); return { a: [x, 0.2, 0.2], b: [x, 1.5, 0.2] }; } },
+  { id: 'needle', kind: 'bar', material: 'brass', a: [CX(0), 0.2, 0.17], b: [CX(0), 1.5, 0.17], thick: 0.03, n: 60, live: (l, t, local) => { const x = CX(Math.min(19, Math.max(0, (local - 4.2) / 0.17))); return { a: [x, 0.2, 0.17], b: [x, 1.5, 0.17] }; } },
+  iron('fixed-chips-rail', [CX(0) - 0.29, 0.318, 0], [CX(19) + 0.29, 0.318, 0], { channel: 1 }),
+  ...[CX(0) - 0.29, CX(19) + 0.29].map((x, k) => down(`fixed-chips-post${k}`, [x, 0.296, 0], { channel: 1 })),
+  ...Array.from({ length: 20 }, (_, i) => { const r = WORDS_HIT.includes(i + 1) ? 0.15 : 0.09; return iron(`fixed-lamp${i}-stem`, [CX(i), 0.76, 0], [CX(i), 1.15 - r, 0], { solidAt: (local, s) => s * span(local, SWEEP(i, 4.2, 0.17), SWEEP(i, 4.2, 0.17) + 0.2) }, { thick: 0.015 }); }),
   { id: 'sent', kind: 'text', text: wordSentence, pos: [0, -1.0, 0.2], height: SENT_H, font: 'mono', material: 'chalk', channel: 3, n: 1400, win: [7.6, 8.4] },
 ];
 const GX = (k) => -1.9 + (k % 10) * 0.42; const GY = (k) => 2.0 - Math.floor(k / 10) * 0.3;
@@ -161,9 +196,9 @@ const MISS = Array.from({ length: 99 }, (_, i) => i + 1).filter((k) => !LETTERS_
 const lettersSentences = LETTERS_HIT.map((n) => quine.precede(template(n, 'letters')));
 const fixedLetters = [
   { id: 'tmpl2', kind: 'text', text: 'when quined has N letters', pos: [0, 2.6, 0], height: 0.36, font: 'serif', material: 'gold', channel: 3, n: 900 },
-  { id: 'misses', kind: 'spheres', material: 'glass', channel: 2, points: MISS.map((k) => [GX(k), GY(k), 0]), radius: 0.07, n: 200,
-    live: (l, t, local) => { const upto = Math.floor((local - 15.3) / 0.036); return { points: MISS.map((k) => [GX(k), GY(k), k <= upto ? 0 : -60]) }; } },
-  { id: 'hits', kind: 'spheres', material: 'gold', channel: 2, points: LETTERS_HIT.map((k) => [GX(k), GY(k), 0.05]), radius: 0.13, n: 60, solidAt: (local, s) => s * span(local, 15.3 + 0.036 * LETTERS_HIT[0], 15.6 + 0.036 * LETTERS_HIT[0]) },
+  floated({ id: 'misses', kind: 'spheres', material: 'glass', channel: 2, points: MISS.map((k) => [GX(k), GY(k), 0]), radius: 0.07, n: 200,
+    live: (l, t, local) => { const upto = Math.floor((local - 15.3) / 0.036); return { points: MISS.map((k) => [GX(k), GY(k), k <= upto ? 0 : -60]) }; } }, 'a grid of lamps, one for each N from 1 to 99: a picture of the search'),
+  floated({ id: 'hits', kind: 'spheres', material: 'gold', channel: 2, points: LETTERS_HIT.map((k) => [GX(k), GY(k), 0.05]), radius: 0.13, n: 60, solidAt: (local, s) => s * span(local, 15.3 + 0.036 * LETTERS_HIT[0], 15.6 + 0.036 * LETTERS_HIT[0]) }, 'the lamps of the grid that fit, in the same picture of the search'),
   ...lettersSentences.map((t, i) => ({ id: `ls${i}`, kind: 'text', text: t, pos: [0, -1.2 - i * 0.55, 0.2], height: 0.24, font: 'mono', material: 'chalk', channel: 3, n: 1100, win: [4.0 + i * 0.6, 4.8 + i * 0.6] })),
 ];
 
@@ -174,11 +209,21 @@ const SETS = {
   'jokes:pot': jokesPot, 'jokes:word': jokesWord, 'jokes:banner': jokesBanner, 'fixed:words': fixedWords, 'fixed:letters': fixedLetters,
   'stamp:0': stampSet(FRAGS[0], false), 'stamp:1': stampSet(FRAGS[1], false), 'stamp:2': stampSet(FRAGS[2], false), 'stamp:3': stampSet(FRAGS[3], false),
   'strip:mustard': stripSet(BLANKS[0]), 'strip:own': stripSet(X0), 'strip:part': stripSet(FRAGS[1]),
-  'press:liar': [...balance, ...pressText(QUINE_LIAR, 'gold')], 'press:noproof': [...pressSet, ...pressText(NOPROOF, 'gold')],
+  'press:liar': [...balance, ...pressText(QUINE_LIAR, 'gold'), ...panHangers], 'press:noproof': [...pressSet, ...pressText(NOPROOF, 'gold')],
 };
 
 // ---- screenplay ---------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  stair: [[0, [0.03, 1.48, -0.12], 8.43], [4.7, [0.03, 0.43, -0.04], 8.24]],
+  violin: [[0, [0.38, 1.62, 0], 7.99], [6.2, [0.36, 0.36, 0.03], 7.64]],
+  jokes: [[0, [-0.1, 0.21, -0.1], 6.76], [6.3, [0, -0.17, -0.02], 7.6], [16.4, [0.07, -0.24, 0.01], 8.35], [24, [-0.03, 0.05, 0.01], 8.4]],
+  stamp: [[0, [-0.24, 0.93, 0.01], 9.6], [5.6, [-0.23, 0.44, 0.03], 9.6]],
+  strips: [[0, [-0.02, 1.32, -0.04], 9.2], [6.4, [0.02, 0.22, 0.01], 9.2], [9.2, [0.02, 0.9, -0.01], 9.2], [13.3, [0.06, 0.05, 0.03], 9.2], [20.1, [0, 0.96, -0.02], 9.2], [24, [-0.05, 0.2, 0], 9.2]],
+  fixed: [[0, [-0.04, 1.85, -0.03], 9.25], [6.4, [0.03, 0.29, -0.01], 9.18], [17.3, [0.05, 1.02, -0.02], 9], [19.8, [0, 0.46, -0.01], 10]],
+  press: [[0, [-0.66, 1.64, -0.04], 9.8], [6.8, [-0.19, 0.68, 0.02], 9.8], [12.2, [0.1, 1.02, 0], 9.8], [17.2, [0.27, 0.63, 0], 9.8]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep13d4',
   title: 'The quining bench',
   scenes: [
@@ -279,7 +324,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, key: 'press:liar', dur: 3.4, lift: 0.8, stagger: 0.5 }, { at: 11.2, key: 'press:noproof', dur: 2.4, lift: 0.6, stagger: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- labels ------------------------------------------------------------------------------------------------------
 function labelsAt(scene, local, L) {
@@ -307,9 +352,9 @@ function labelsAt(scene, local, L) {
   if (scene.id === 'fixed') {
     const xs = monoWords(wordSentence, SENT_X0, SENT_H);
     if (local < 14.6) xs.forEach((x, i) => L(`w${i}`, String(i + 1), [x, -1.55, 0.3], { tone: 'gold', size: 'sm', alpha: fade(local, 8.4 + i * 0.12, 8.8 + i * 0.12, 13.8, 14.4) }));
-    L('cnt', `quined, it has ${wordsOf(wordSentence)} words; N = ${WORDS_HIT.join(', ')} is the only fit from 1 to 20`, [0, -1.95, 0.3], { tone: 'gold', alpha: fade(local, 9.0, 9.8, 13.8, 14.4) });
+    L('cnt', `quined, it has ${wordsOf(wordSentence)} words; N = ${WORDS_HIT.join(', ')} is the only fit from 1 to 20`, [0, -2.05, 0.3], { tone: 'gold', alpha: fade(local, 9.0, 9.8, 13.8, 14.4) });
     L('found', `fits from 1 to 99: ${LETTERS_HIT.join(' and ')}`, [2.9, 2.0, 0.3], { tone: 'gold', alpha: fade(local, 19.2, 20.0, 26.2, 27) });
-    L('lc', lettersSentences.map((t) => `${lettersOf(t)} letters`).join(' · '), [2.9, 1.6, 0.3], { tone: 'light', size: 'sm', alpha: fade(local, 20.0, 20.8, 26.2, 27) });
+    L('lc', lettersSentences.map((t) => `${lettersOf(t)} letters`).join(' · '), [2.9, 1.5, 0.3], { tone: 'light', size: 'sm', alpha: fade(local, 20.0, 20.8, 26.2, 27) });
   }
   if (scene.id === 'stamp') {
     const x = local < 9.6 ? FRAGS[0] : local < 17.4 ? FRAGS[1] : local < 25.2 ? FRAGS[2] : FRAGS[3];

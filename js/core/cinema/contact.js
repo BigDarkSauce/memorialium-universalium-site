@@ -54,18 +54,30 @@ function inHollow(q, { pos = [0, 0, 0], profile }) {
   return met.length % 2 === 0;
 }
 
+/** Is a point inside a turned slab? Asked in the slab's own frame (its turns undone in reverse order), so a slope is a slope. */
+function inTurned(q, { pos = [0, 0, 0], size, rot }) {
+  const [a, b, c] = rot.map((r) => -r); const [x, y, z] = q.map((v, d) => v - pos[d]);
+  const y1 = y * Math.cos(a) - z * Math.sin(a); const z1 = y * Math.sin(a) + z * Math.cos(a);
+  const x2 = x * Math.cos(b) + z1 * Math.sin(b); const z2 = -x * Math.sin(b) + z1 * Math.cos(b);
+  const local = [x2 * Math.cos(c) - y1 * Math.sin(c), x2 * Math.sin(c) + y1 * Math.cos(c), z2];
+  return local.every((v, d) => Math.abs(v) < size[d] / 2 - MEET);
+}
+
 /** Built objects are named `${object}-${part}`; two objects clash when points of one lie inside a solid part of the other. */
 const objectOf = (id) => id.replace(/-[^-]*$/, '');
 /** Ids of two parts (`sm-desk`, `sm-lamp`) all fall into one object, `sm`, which hides what runs into what: here each is its own. */
 export const fineObject = (id) => (id.split('-').length <= 2 ? id : objectOf(id));
 /** `share` is how much of the piece `a` lies inside `b`: a joint is a few hundredths, a collision much more. */
-export function clashes(pieces, { sample, groupOf = objectOf, ignore = /floor|slate/ }) {
+/** `steep` also tests slabs turned by more than LEVEL. Those are mostly joints (tiles in a pane, the stones of an arch), so they are for looking at. */
+const LEVEL = 0.05;
+export function clashes(pieces, { sample, groupOf = objectOf, ignore = /floor|slate/, steep = false }) {
   const c = clouds(pieces, sample).filter((k) => !ignore.test(k.id) && k.p.kind !== 'spheres'); const out = new Map();
   for (const a of c) for (const b of c) {
     if (groupOf(a.id) === groupOf(b.id) || !boxesNear(a, b, 0)) continue;
     const mid = b.lo.map((x, d) => (x + b.hi[d]) / 2); const half = b.lo.map((x, d) => (b.hi[d] - x) / 2 - 0.015);
-    if (b.p.rot?.some((r) => Math.abs(r) > 0.05) || !['slab', 'lathe', 'bar', 'disc'].includes(b.p.kind)) continue;
-    const round = b.p.kind === 'lathe'; const inside = a.pts.filter((q) => (b.p.kind !== 'bar' || inRod(q, b.p)) && (round ? Math.hypot(q[0] - mid[0], q[2] - mid[2]) < half[0] * 0.6 && Math.abs(q[1] - mid[1]) < half[1] && !inHollow(q, b.p) : [0, 1, 2].every((d) => Math.abs(q[d] - mid[d]) < half[d]))).length;
+    const turned = b.p.kind === 'slab' && b.p.rot?.some((r) => r !== 0);
+    if ((!(turned && steep) && b.p.rot?.some((r) => Math.abs(r) > LEVEL)) || !['slab', 'lathe', 'bar', 'disc'].includes(b.p.kind)) continue;
+    const round = b.p.kind === 'lathe'; const inside = a.pts.filter((q) => (turned ? inTurned(q, b.p) : (b.p.kind !== 'bar' || inRod(q, b.p)) && (round ? Math.hypot(q[0] - mid[0], q[2] - mid[2]) < half[0] * 0.6 && Math.abs(q[1] - mid[1]) < half[1] && !inHollow(q, b.p) : [0, 1, 2].every((d) => Math.abs(q[d] - mid[d]) < half[d])))).length;
     const key = [groupOf(a.id), groupOf(b.id)].sort().join(' × '); const share = inside / a.pts.length;
     if (inside > 2 && share > (out.get(key)?.share ?? 0)) out.set(key, { a: a.id, b: b.id, share });
   }
