@@ -12,7 +12,7 @@ const { f2, f3, f4, sgn } = V;
 const FY = FLOOR_Y;
 
 // =============================================== two-seesaws ================================================================
-const SJ = Object.freeze([1, 0.5, 0]); const SX = [-0.8, 1.15, 3.1]; const SZ = 0.7;
+const SJ = Object.freeze([1, 0.5, 0]); const SX = [-0.2, 1.5, 3.2]; const SZ = 0.7;
 const DOPA = Object.freeze([['surprise', V.SNC.untrained], ['cue', V.SNC.cue], ['predicted', V.SNC.predicted], ['omitted', V.SNC.omitted]]);
 const twoSeesaws = set('ts', (l) => {
   const gust = ease((l - 27.0) / 1.0); const off = ease((l - 35.8) / 1.0);
@@ -32,14 +32,17 @@ const twoSeesaws = set('ts', (l) => {
     const d = steady({ ...V.DIP_P, J }); const lv = [d.y1 / d.y2, 1];
     const held = J > 0 ? -0.22 : 0; const tip = J > 0 ? 0.36 * clamp01(V.NOV[k] / V.NOV[0]) : 0; const offTip = k === 0 ? 0.4 : 0;
     const tilt = l < 27.0 ? held : (k === 0 ? tip + (offTip - tip) * off : tip);
-    out.push(...seesaw(`ts-s${k}`, [SX[k], FY, SZ], (l >= 9.4 ? 1 : 0) * tilt, { levels: lv, from: 2, len: 1.4 }));
+    out.push(...seesaw(`ts-s${k}`, [SX[k], FY, SZ], (l >= 9.4 ? 1 : 0) * tilt, { levels: lv, from: 2, len: 1.2 }));
     out.push({ ...txt(`J = ${J === 0.5 ? '0.5' : String(J)}`, [SX[k], FY + 0.15, SZ + 0.45], { h: 0.15, ink: 'gold', from: 2 }), id: `ts-j${k}` });
-    out.push({ ...txt('ON', [SX[k] - 0.7, FY + 0.98, SZ + 0.1], { h: 0.12, ink: 'chalk', from: 3 }), id: `ts-on${k}` });
-    out.push({ ...txt('OFF', [SX[k] + 0.7, FY + 0.98, SZ + 0.1], { h: 0.12, ink: 'chalk', from: 3 }), id: `ts-off${k}` });
+    out.push({ ...txt('ON', [SX[k] - 0.6, FY + 0.98, SZ + 0.1], { h: 0.14, ink: 'chalk', from: 3 }), id: `ts-on${k}` });
+    out.push({ ...txt('OFF', [SX[k] + 0.6, FY + 0.98, SZ + 0.1], { h: 0.14, ink: 'chalk', from: 3 }), id: `ts-off${k}` });
     if (l >= 27.0) out.push({ ...txt(J > 0 ? `OFF ${f4(V.NOV[k])}` : 'stays level', [SX[k], FY + 1.35, SZ + 0.1], { h: 0.13, ink: J > 0 ? 'gold' : 'chalk', from: 6 }), id: `ts-r${k}` });
   });
-  if (gust > 0 && gust < 1) out.push({ ...cloud('smoke', [0.9, FY + 1.5, SZ], [4.6, 0.6, 0.6], { g: 260, k: 0.5 * (1 - gust) + 0.2 }), id: 'ts-gust' });
-  out.push(...slateFit('ts-sl', [1.5, 2.0, -1.5], [
+  if (gust > 0 && gust < 1) out.push({ ...cloud('smoke', [1.5, FY + 1.5, SZ], [4.6, 0.6, 0.6], { g: 260, k: 0.5 * (1 - gust) + 0.2 }), id: 'ts-gust' });
+  // the book's swapped roles, struck and corrected, head the one slate
+  const sl = slateFit('ts-sl', [1.5, 1.9, -1.5], [
+    'Phase 2: J tonic, I phasic',
+    'the book: I tonic arousal, J phasic input',
     'S₁ = f(I + J),  S₂ = f(I)      (I tonic arousal, J phasic input)',
     'dy/dt = A(B − y) − S·y   ⇒   y* = AB/(A + S)',
     'ON = S₁y₁ − S₂y₂ = A²B[f(I+J) − f(I)] / ((A+f(I))(A+f(I+J)))',
@@ -47,12 +50,11 @@ const twoSeesaws = set('ts', (l) => {
     'gust I → I*:  OFF = ABJ(ΔI − A) / ((A+I)(A+I+J))',
     `ΔI = 0.5:  ${f4(V.NOV[0])} (J = 1) · ${f4(V.NOV[1])} (J = 0.5) · 0 (J = 0) · ΔI = 0.05: ${sgn(f4(V.NOV_WEAK))}`,
     `J off:  OFF = ABf(I)[…]/(…) = ${f4(V.DIP.rebound)} = ${f2(V.DIP.ratio)} × ON,  half-life ${f3(V.HALF)}`,
-  ], { h: 0.13, froms: [3, 4, 4, 5, 6, 7, 8], w: 6.6 }));
-  const tc = slateFit('ts-c', [-3.65, 1.75, -1.6], ['Phase 2: J tonic, I phasic', 'the book: I tonic arousal, J phasic input'], { h: 0.12, from: 3 });
-  out.push(...tc, strikeLine(tc, 'Phase 2: J tonic, I phasic', 'ts-c-slate-strike', { from: 3 }));
+  ], { h: 0.15, froms: [3, 3, 3, 4, 4, 5, 6, 7, 8] });
+  out.push(...sl, strikeLine(sl, 'Phase 2: J tonic, I phasic', 'ts-sl-slate-strike', { from: 3 }));
   return out;
 }, (l, end) => [
-  lab('now', 'bursts and dips: Now Print signals, broadcast widely; the book prints no equation for this filter', [-3.1, FY + 2.85, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
+  lab('now', 'bursts and dips: Now Print signals, broadcast widely; the book prints no equation for this filter', [-3.1, FY + 2.85, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 8.6, 9.0) }),
   lab('one', 'one gust for all: the orienting system knows only that something failed', [0.9, FY + 2.0, 1.0], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
   lab('pail', 'each pail drains while its end is pushed down and refills slowly: the transmitter', [0.9, FY - 0.0, 1.4], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 26.6, 27.0) }),
   lab('tip', 'the gust tips each active seesaw toward its fuller pail: reset, hardest where J was largest', [0.9, FY + 2.0, 1.0], { tone: 'gold', size: 'xs', alpha: win(l, 27.4, 28.0, 35.2, 35.6) }),

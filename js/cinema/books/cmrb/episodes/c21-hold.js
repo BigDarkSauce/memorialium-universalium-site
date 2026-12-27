@@ -9,7 +9,9 @@
  */
 import { runCount, pairCount, tripleCount, bestRunAngle } from '../../../../core/cmrb/c21-space.js';
 import { coactivationEnergy, placePeriod } from '../../../../core/cmrb/grid.js';
-import { ground, fence, nodes, onFloor, board, txt, walker, FLOOR_Y } from './c21-kit.js';
+import { ground, fence, nodes, onFloor, boardUp as board, txt, walker, FLOOR_Y } from './c21-kit.js';
+/** Fence B's rails rest on fence A's and the third fence's on B's; A's short posts stand in from the box's edge, below the rails above. */
+const FEN = { inset: 0.25, postH: 0 };
 import { f0, f2, f3, thousands } from './c21-values.js';
 
 export const START = Object.freeze({ theta: 40, fences: 2 });
@@ -41,9 +43,9 @@ export const readout = (s) => `θ ${th(s)}° · ${runOf(s).count}/60 pickets lin
 export function fencesFor(prefix, s, { prev = s, mix = 1 } = {}) {
   const a = th(prev) + (th(s) - th(prev)) * Math.min(1, Math.max(0, mix)); const r = runOf(s); const m = meetOf(s);
   const out = [ground(`${prefix}-floor`, { tint: '#4a4136' })];
-  out.push(...fence(`${prefix}-A`, { thetaDeg: 0, s: S, L, box: BOX, posts: true }));
-  out.push(...fence(`${prefix}-B`, { thetaDeg: a, s: S, L, box: BOX, posts: true, mat: 'brass', thick: 0.03 }));
-  if (third(s)) out.push(...fence(`${prefix}-C`, { thetaDeg: 2 * a, s: S, L, box: BOX, posts: false, mat: 'iron', thick: 0.025 }));
+  out.push(...fence(`${prefix}-A`, { thetaDeg: 0, s: S, L, box: BOX, ...FEN }));
+  out.push(...fence(`${prefix}-B`, { thetaDeg: a, s: S, L, box: BOX, mat: 'brass', thick: 0.03, ...FEN, posts: false, rise: 0.09 }));
+  if (third(s)) out.push(...fence(`${prefix}-C`, { thetaDeg: 2 * a, s: S, L, box: BOX, mat: 'iron', thick: 0.025, ...FEN, posts: false, rise: 0.155 }));
   // the walk along fence A's direction (y = 0): the pickets of A where B lines up too, inside the box
   const hits = r.hits.filter((k) => k * S < L);
   out.push(...nodes(`${prefix}-hit`, [[0, 0], ...hits.map((k) => [k * S, 0])], { box: BOX, L, radius: 0.16, mat: 'gold', lift: 0.05 }));
@@ -57,9 +59,9 @@ export function fencesFor(prefix, s, { prev = s, mix = 1 } = {}) {
     `box 100 cm: ${m.count} ${m.kind} × ${third(s) ? 3 : 2} = ${m.inputs}`,
     `square pair: ${SQUARE.square} × 2 = ${SQUARE.energySquare}`,
     `cogs 41, 53, 59: one place in ${thousands(LCM.cm)} cm`,
-  ], { h: 0.15, inks: ['gold', 'gold', 'chalk', 'gold', 'chalk', 'chalk'] }));
-  out.push({ id: `${prefix}-a`, ...txt('fence A', [BOX.c[0] - 1.6, FLOOR_Y + 0.4, BOX.c[1] - 2.65], { h: 0.2, ink: 'gold' }) });
-  out.push({ id: `${prefix}-b`, ...txt(`fence B at ${th(s)}°`, [BOX.c[0] + 1.2, FLOOR_Y + 0.4, BOX.c[1] - 2.65], { h: 0.2, ink: 'gold' }) });
+  ], { h: 0.2, inks: ['gold', 'gold', 'chalk', 'gold', 'chalk', 'chalk'] }));
+  out.push({ id: `${prefix}-a`, ...txt('fence A', [BOX.c[0] - 0.4, FLOOR_Y + 0.4, BOX.c[1] - 2.65], { h: 0.2, ink: 'gold' }) });
+  out.push({ id: `${prefix}-b`, ...txt(`fence B at ${th(s)}°`, [BOX.c[0] + 1.7, FLOOR_Y + 0.4, BOX.c[1] - 2.65], { h: 0.2, ink: 'gold' }) });
   return out;
 }
 
@@ -76,7 +78,7 @@ export const HOLD = Object.freeze({
     { id: 'hd-a', text: judge(s).won ? 'a hexagonal lattice: the commonest, strongest meeting' : `${runOf(s).count} of 60 pickets line up`, at: [BOX.c[0], 0.2, 1.4], tone: 'gold', size: 'xs' },
     { id: 'hd-b', text: 'gold: pickets of A where B lines up too', at: [BOX.c[0], -0.3, 2.2], tone: 'light', size: 'xs' },
   ],
-  camera: Object.freeze({ pos: [0.0, 4.4, 8.0], look: [0, -1.0, -0.6], span: 10.5 }),
+  camera: Object.freeze({ pos: [0.0, 4.4, 8.0], look: [0, -1.0, -0.6], span: 10.5, phone: Object.freeze({ look: [-0.15, -1.0, -2.2], span: 6.3 }) }),
 });
 
 export { f0, f2 };

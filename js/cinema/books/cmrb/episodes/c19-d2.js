@@ -21,7 +21,8 @@ const pc = (x) => f1(100 * x);
 /** What a phone shows per caption (c17-kit phonePlan): 'w' the whole set, every word whole; 's' the slate alone, legible; or a named frame. */
 const PHONE = {
   'availability-vlpfc': { w: [[0.46, -0.4, -0.4], 8.6], S: [[-1.35, 1.3, -1.9], 5.0], plan: ['w', 'w', 'w', 'w', 'w', 's', 's'] },
-  'visual-search': { w: [[-0.29, -0.4, -0.4], 8.7], plan: ['w', 'w', 'w', 'w', 'w', 'w', 'w'] },
+  // visual-search: the meadow, then the crowd, then the timer, the vote and the slate, each framed alone and legible
+  'visual-search': { w: [[-2.0, -0.4, -0.4], 4.6], b: [[2.2, -0.2, -0.4], 4.4], t: [[-2.25, -0.4, -0.4], 4.8], v: [[-1.25, 0.0, -0.8], 4.2], S: [[2.2, 0.6, -1.2], 5.6], plan: ['w', 'w', 'b', 't', 't', 'v', 's'] },
   'contextual-cueing': { w: [[0.95, -0.4, -0.4], 9.2], S: [[-0.9, 1.15, -1.8], 5.4], p: [[3.6, -0.3, -0.6], 3.8], plan: ['w', 'w', 's', 's', 'p', 'p', 'w'] },
 };
 export const PLAY = phonedPlay(PHONE, {
@@ -137,16 +138,16 @@ const search = set('vs', (l) => {
   const hop = Math.min(11, Math.max(0, Math.floor((l - 9.4) / 0.4))); const target = 9;
   out.push({ id: 'vs-eye', kind: 'spheres', material: 'gold', channel: 3, radius: 0.07, points: [[crowd[Math.min(hop, target)][0], crowd[Math.min(hop, target)][1], crowd[Math.min(hop, target)][2] + 0.2]], g: 20, from: 2 });
   out.push({ ...txt('pop-out: LIP → FEF → DLPFC', [-2.0, FY + 1.3, 0.3], { h: 0.15, ink: 'gold', from: 1 }), id: 'vs-o1' });
-  out.push({ ...txt('search: DLPFC → FEF → LIP, later', [2.0, FY + 1.85, 0.3], { h: 0.15, ink: 'gold', from: 2 }), id: 'vs-o2' });
-  out.push(...gauge('vs-timer', [-4.0, FY + 0.1, 0.2], slope / 40, { h: 1.4, mat: 'brass', from: 3 }));
-  out.push({ ...txt(`${f1(slope)} ms/item`, [-4.0, FY + 1.7, 0.3], { h: 0.13, ink: 'gold', from: 3 }), id: 'vs-sv' });
+  out.push({ ...txt('search: DLPFC → FEF → LIP, later', [2.3, FY + 1.85, 0.3], { h: 0.15, ink: 'gold', from: 2 }), id: 'vs-o2' });
+  out.push(...gauge('vs-timer', [-3.75, FY + 0.1, 0.2], slope / 40, { h: 1.4, mat: 'brass', from: 3 }));
+  out.push({ ...txt(`${f1(slope)} ms/item`, [-3.75, FY + 1.7, 0.3], { h: 0.15, ink: 'gold', from: 3 }), id: 'vs-sv' });
   // ARTSCENE: three patches lift from the fog and vote
   const vote = clamp01((l - 22.6) / 3);
   out.push(...boardBehind('vs-pb', { x: [-3.15, 0.75], y: [FY + 1.45, FY + 2.6], z: -1.3, from: 5 }));
   [-2.6, -1.6, -0.6].forEach((x, k) => out.push({ id: `vs-patch${k}`, kind: 'slab', material: 'wax', channel: 1, tint: '#9ab07a', pos: [x, FY + 1.9, -1.2], size: [0.8, 0.5, 0.06], g: 40, from: 5, alpha: clamp01(vote * 3 - k) }));
   if (vote > 0) out.push({ id: 'vs-stones', kind: 'spheres', material: 'stone', channel: 2, tint: '#8f867b', radius: 0.1, points: [0, 1, 2].filter((k) => vote * 3 > k + 0.5).map((k) => [0.4, FY + 1.7 + 0.2 * k, -1.2]), g: 30, from: 5 });
   out.push({ ...txt('meadow', [0.4, FY + 2.4, -1.1], { h: 0.16, ink: 'gold', font: 'serif', from: 5 }), id: 'vs-label' });
-  out.push(...slateFit('vs-sl', [2.2, 0.4 + 1.2, -2.0], ['error of rival scene classifiers cut by 16.15% (the book\'s figure)'], { h: 0.13, from: 6, w: 6.4 }));
+  out.push(...slateFit('vs-sl', [2.2, 0.4 + 1.2, -2.0], ['error of rival scene classifiers cut by 16.15% (the book\'s figure)'], { h: 0.14, from: 6 }));
   return out;
 }, (l, end) => [
   lab('pop', 'one red poppy in green grass: it pops out', [-1.6, FY + 0.85, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),

@@ -8,7 +8,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, txt, FLOOR_Y, board, strike, cam, clamp01, cloud, ground, fence } from './c21-kit.js';
+import { set, lab, win, txt, FLOOR_Y, boardUp as board, rod, FT, phonedPlay, strike, cam, clamp01, cloud, ground, fence } from './c21-kit.js';
 import * as V from './c21-values.js';
 import { PROOFS as ALL } from './c21-rigor.js';
 import { shots } from './c21-play.js';
@@ -16,7 +16,14 @@ import { shots } from './c21-play.js';
 const { f1, f2, f3, list } = V;
 const pct = (x) => `${V.f1(100 * x)}%`;
 
-export const PLAY = Object.freeze({
+/** What a phone shows per caption (c17-kit phonePlan): a named frame [look, span] per caption, arriving 0.8 s after it starts. */
+const PHONE = {
+  'spectral-laws': { O: [[-1.6, -0.2, -1.6], 5.0], S: [[3.2, 0.2, -1.4], 4.4], plan: ['o', 'o', 'o', 'o', 's', 'o'] },
+  // the hourglass row whole, or the slate with the hourglasses between the frame's edges
+  'spectral-windows': { O: [[0, -0.6, 0.0], 9.9], S: [[-0.03, 0.2, -1.4], 6.14], plan: ['o', 's', 'o', 'o', 's', 's'] },
+  'grid-modules': { O: [[-2.0, -1.0, -0.6], 5.4], S: [[2.88, -0.3, -1.0], 4.25], plan: ['o', 'o', 's', 's', 's', 'o'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c21d3',
   title: 'Spectral spacing and grid modules',
   scenes: [
@@ -24,7 +31,7 @@ export const PLAY = Object.freeze({
       id: 'spectral-laws', dur: 28, title: 'The printed laws, term by term',
       beats: [
         { at: 0.4, say: 'Ten groups of map cells along the axis, each with its own rate μ.' },
-        { at: 4.6, say: 'STM: μ[−AV + (B − V)(Σwx + f(V)·z) − (C + V)·Σg(V_k)].' },
+        { at: 4.6, say: 'STM: μ[−AV + (B − V)(Σwx + f(V)·z) − (C + V)·Σg(Vₖ)].' },
         { at: 8.8, say: 'μ multiplies everything: it sets the speed, not where the cell settles.' },
         { at: 13.0, say: 'MTM: dz/dt = η[(1 − z) − γ·z·f(V)²]: strong self-excitation uses up the gate.' },
         { at: 17.2, say: 'The gate multiplies self-excitation, not the input: our earlier sketch erred.' },
@@ -89,24 +96,27 @@ export const PROOFS = ALL;
 // ---- spectral-laws -----------------------------------------------------------------------------------------------------------
 const laws = set('sl', (l) => {
   const out = [ground('sl-floor', { tint: '#2e2b28' })];
-  out.push(...board('sl-stm', [-1.6, 1.55, -1.6], [
-    'STM  dV_j/dt = μ_m [ −A·V_j',
-    '   + (B − V_j)( Σ w_dpsj·x_dps + f(V_j)·z_j )',
-    '   − (C + V_j) Σ_k≠j g(V_k) ]',
-  ], { h: 0.16, froms: [1, 1, 1], from: 1 }));
-  out.push(...board('sl-mtm', [-1.6, 0.25, -1.6], [
-    'MTM  dz_j/dt = η [ (1 − z_j) − γ·z_j·f(V_j)² ]',
-  ], { h: 0.16, from: 3 }));
-  out.push(...board('sl-ltm', [-1.6, -0.75, -1.6], [
-    'LTM  dw/dt = λ·g(V_j)[ (1 − w)·x_dps − w·Σ_other x ]',
-    `x = (${V.LTM_X.join(', ')})  →  w = x/Σx = (${list(V.LTM_W, f3)})`,
-  ], { h: 0.15, froms: [5, 5], from: 5 }));
+  // the three laws on one slate on its easel, each line arriving with its caption
+  out.push(...board('sl-stm', [-1.6, 0.45, -1.6], [
+    'STM  dVⱼ/dt = μₘ [ −A·Vⱼ',
+    '   + (B − Vⱼ)( Σ w(dps, j)·x(dps) + f(Vⱼ)·zⱼ )',
+    '   − (C + Vⱼ) Σ(k ≠ j) g(Vₖ) ]',
+    'MTM  dzⱼ/dt = η [ (1 − zⱼ) − γ·zⱼ·f(Vⱼ)² ]',
+    'LTM  dw/dt = λ·g(Vⱼ)[ (1 − w)·x(dps) − w·Σ(others) x ]',
+    `x = (${V.LTM_X.join(', ')})`,
+    `→  w = x/Σx = (${list(V.LTM_W, f3)})`,
+    'print: Σ over (p,q,r) ≠ (d,p,s)',
+    'reuses p; read "every other input"',
+  ], { h: 0.15, froms: [1, 1, 1, 3, 5, 5, 5, 5, 5], from: 1, inks: ['gold', 'gold', 'gold', 'gold', 'gold', 'gold', 'gold', 'chalk', 'chalk'] }));
+  // the sketch struck and the printed term, on a small slate of their own
   const sketch = 'sketch: (B − V)·z·Σ w·x';
-  out.push({ id: 'sl-old', ...txt(sketch, [3.2, 0.6, -1.2], { h: 0.16, ink: 'chalk', from: 4 }) });
-  out.push({ id: 'sl-st', ...strike('sl-st', [3.2, 0.6, -1.2], sketch, 0.16, { from: 4 }) });
-  out.push({ id: 'sl-new', ...txt('printed: z gates f(V), the self-excitation', [3.2, 0.2, -1.2], { h: 0.15, ink: 'gold', from: 4 }) });
-  out.push({ id: 'sl-ix', ...txt('print: Σ over (p,q,r) ≠ (d,p,s) reuses p; read "every other input"', [1.0, -1.65, -0.6], { h: 0.13, ink: 'chalk', from: 5 }) });
+  const sk = board('sl-sk', [3.2, 0.95, -1.2], [sketch, 'printed: z gates f(V), the self-excitation'], { h: 0.15, from: 4, inks: ['chalk', 'gold'] });
+  const skl = sk.find((q) => q.text === sketch);
+  out.push(...sk, { ...strike('sl-sk-slate-st', skl.pos, sketch, 0.15, { from: 4 }), id: 'sl-sk-slate-st' });
   // a film strip of four frames whose bars are the settled weights
+  // a film strip of four frames hung from a brass rail on two rods
+  out.push({ id: 'sl-rail', kind: 'bar', material: 'brass', channel: 1, a: [2.25, -0.32, -1.4], b: [4.6, -0.32, -1.4], thick: 0.03, g: 20, from: 5 });
+  out.push(...rod('sl-rail-l', [2.3, -0.32, -1.45], { from: 5 }), ...rod('sl-rail-r', [4.55, -0.32, -1.45], { from: 5 }));
   V.LTM_W.forEach((w, i) => {
     const x = 2.6 + i * 0.55;
     out.push({ id: `sl-fr${i}`, kind: 'slab', material: 'chalk', channel: 1, pos: [x, -0.8, -1.4], size: [0.48, 0.9, 0.04], g: 40, from: 5 });
@@ -131,15 +141,22 @@ const windows = set('sw', (l) => {
     out.push({ id: `sw-g${i}`, kind: 'slab', material: 'glass', channel: 1, pos: [x, FLOOR_Y + 0.12 + H / 2, 0.2], size: [0.34, H, 0.34], g: 50, k: 0.5 });
     out.push({ id: `sw-sd${i}`, ...cloud('sand', [x, FLOOR_Y + 0.15 + H * (0.25 + 0.5 * (1 - run)) / 2, 0.2], [0.1, 0.12 + 0.2 * H * (1 - run), 0.1], { g: 40, seed: i }) });
     out.push({ id: `sw-st${i}`, kind: 'band', material: 'gold', channel: 3, path: [[x - (w.window * CMW) / 2, FLOOR_Y + 0.08, FENCE_Z], [x + (w.window * CMW) / 2, FLOOR_Y + 0.08, FENCE_Z]], width: 0.1, g: 30, from: 1 });
-    out.push({ id: `sw-mu${i}`, ...txt(`μ ${f1(V.MUS[i])}`, [x, FLOOR_Y + 0.3 + H + 0.34, 0.3], { h: 0.13, ink: 'chalk', from: 1 }) });
-    out.push({ id: `sw-w${i}`, ...txt(`${f1(w.window)}`, [x, FLOOR_Y + 0.3 + H + 0.12, 0.3], { h: 0.14, ink: 'gold', from: 1 }) });
+    out.push({ id: `sw-mu${i}`, ...txt(`μ ${f1(V.MUS[i])}`, [x, FLOOR_Y + 0.3 + H + 0.44, 0.3], { h: 0.24, ink: 'chalk', from: 1 }) });
+    out.push({ id: `sw-w${i}`, ...txt(`${f1(w.window)}`, [x, FLOOR_Y + 0.3 + H + 0.14, 0.3], { h: 0.24, ink: 'gold', from: 1 }) });
   });
   out.push({ id: 'sw-fence', kind: 'tubes', material: 'wood', channel: 1, paths: Array.from({ length: 27 }, (_, k) => [[-5.2 + k * 0.4, FLOOR_Y + 0.05, FENCE_Z - 0.3], [-5.2 + k * 0.4, FLOOR_Y + 0.4, FENCE_Z - 0.3]]), thick: 0.03, g: 80 });
-  out.push(...board('sw-sl', [0, 1.4, -2.2], [
+  // the slate in two turns: the rule and μ = 1 first; after the row of ten, all of it with the gated windows
+  out.push(...board('sw-sla', [0, 1.4, -2.2], [
     'window = active time × running speed',
-    `μ = 1: ${f3(V.WINDOWS[0].peak)} peak, ${f1(V.WINDOWS[0].window)} cm    μ = 0.1: ${f3(V.WINDOWS[9].peak)}, ${f1(V.WINDOWS[9].window)} cm`,
-    `gated (k = 0.5): ${V.GATED.map((g) => f1(g.window)).join(', ')} cm`,
-  ], { h: 0.15, froms: [1, 2, 4], from: 1 }));
+    `μ = 1: ${f3(V.WINDOWS[0].peak)} peak, ${f1(V.WINDOWS[0].window)} cm`,
+  ], { h: 0.18, from: 1, to: 2 }));
+  out.push(...board('sw-sl', [0, 1.2, -2.2], [
+    'window = active time × running speed',
+    `μ = 1: ${f3(V.WINDOWS[0].peak)} peak, ${f1(V.WINDOWS[0].window)} cm`,
+    `μ = 0.1: ${f3(V.WINDOWS[9].peak)}, ${f1(V.WINDOWS[9].window)} cm`,
+    'gated (k = 0.5):',
+    `${V.GATED.map((g) => f1(g.window)).join(', ')} cm`,
+  ], { h: 0.18, from: 4 }));
   return out;
 }, (l, end) => [
   lab('ex', 'gold: the stretch of path each cell samples, in cm', [0, -0.4, 2.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.4, 13.0) }),
@@ -179,7 +196,7 @@ const modules = set('gm', (l) => {
   ], { h: 0.15, froms: [2, 3, 3, 4], from: 2 }));
   return out;
 }, (l, end) => [
-  lab('hd', 'the compass turns with the head; reins drive the walking carousels', [-2.0, 0.4, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2) }),
+  lab('hd', 'the compass turns with the head; reins drive the walking carousels', [-2.0, 0.4, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 21.8, 22.4) }),
   lab('brk', 'a carousel coasts; a ring\'s bump stops when the velocity input stops', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 

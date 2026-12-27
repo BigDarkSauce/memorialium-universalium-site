@@ -8,7 +8,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, txt, FLOOR_Y, board, cam, clamp01, trail, ground, onFloor, cloud } from './c21-kit.js';
+import { set, lab, win, txt, FLOOR_Y, boardUp as board, phonedPlay, cam, clamp01, trail, ground, onFloor, cloud } from './c21-kit.js';
 import * as V from './c21-values.js';
 import { PROOFS as ALL } from './c21-rigor.js';
 import { shots } from './c21-play.js';
@@ -16,7 +16,13 @@ import { goApproach } from '../../../../core/cmrb/grid.js';
 
 const { f0, f1, f2, list } = V;
 
-export const PLAY = Object.freeze({
+/** What a phone shows per caption (c17-kit phonePlan): a named frame [look, span] per caption, arriving 0.8 s after it starts. */
+const PHONE = {
+  'visual-path': { O: [[-1.6, -1.0, -0.6], 5.4], S: [[3.4, -0.6, -2.6], 4.0], plan: ['o', 'o', 's', 'o', 's', 's'] },
+  'looking-reaching': { O: [[0.65, -0.3, -0.8], 5.9], plan: ['o', 'o', 'o', 'o', 'o', 'o'] },
+  'grid-place': { O: [[-2.6, -0.9, -0.2], 4.4], S: [[2.7, -0.4, -0.6], 4.4], plan: ['o', 'o', 's', 's', 'o', 'o'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c21d1',
   title: 'Cues, difference vectors and identical maps',
   scenes: [
@@ -52,7 +58,7 @@ export const PLAY = Object.freeze({
       id: 'grid-place', dur: 26, title: 'Moulds pressed by stamps',
       beats: [
         { at: 0.4, say: 'A self-organizing map: weights filter inputs, cells compete, winners learn.' },
-        { at: 4.6, say: 'The winner\'s weights move toward its input: dw/dt = ε·x_j·(s_i − w).' },
+        { at: 4.6, say: 'The winner\'s weights move toward its input: dw/dt = ε·xⱼ·(sᵢ − w).' },
         { at: 8.8, say: `Our mould starts at ${list(V.MOULD[0])}, pressed by ${list(V.MOULD_X)}.` },
         { at: 13.0, say: `After εt = 1: ${list(V.MOULD[2])}; after 4: ${list(V.MOULD[4])}.` },
         { at: 17.2, say: 'GridPlaceMap: map one learns grids from stripes, map two places from grids.' },
@@ -117,7 +123,7 @@ const visual = set('vp', (l) => {
 }, (l, end) => [
   lab('two', 'landmarks by eye · distance by counting turns and runs', [-1.6, 0.4, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 8.2, 8.8) }),
   lab('zig', 'first voyages zigzag; later ones run straight', [-1.6, 0.4, 1.0], { tone: 'gold', size: 'xs', alpha: win(l, 13.4, 14.0, 16.6, 17.2) }),
-  lab('brk', 'there is no navigator: the straight route emerges from learning circuits', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('brk', 'there is no navigator: the straight route emerges from learning circuits', [3.4, -1.3, 1.5], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 // ---- looking-reaching --------------------------------------------------------------------------------------------------------
@@ -142,7 +148,7 @@ const reach = set('lr', (l) => {
     `G = 2:  ${list(V.GO.two)}   (t = 1, 2)`,
     `G = t:  ${list(V.GO.ramp)}   (t = 1, 2)`,
     `reactive DV = TPV − NET = (${V.DV.join(', ')})`,
-  ], { h: 0.15, froms: [1, 2, 3, 3, 5], from: 1 }));
+  ], { h: 0.17, froms: [1, 2, 3, 3, 5], from: 1 }));
   return out;
 }, (l, end) => [
   lab('stop', 'no line left: no movement', [bx(10), 0.2, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2, 20.8, 21.4) }),
@@ -157,27 +163,27 @@ const place = set('gp', (l) => {
   TX.forEach((x, j) => ROW_Z.forEach((rz, r) => {
     const win2 = j === 1; const press = win2 && l >= 4.6 ? 0.08 : 0;
     out.push({ id: `gp-t${r}${j}`, kind: 'slab', material: 'wax', channel: 1, tint: win2 ? '#f0d48a' : '#c9a865', pos: [x, FLOOR_Y + 0.12 - press, rz], size: [1.1, 0.2, 1.0], g: 80 });
-    out.push({ id: `gp-s${r}${j}`, kind: 'bar', material: 'brass', channel: 2, a: [x, FLOOR_Y + 0.35 + (win2 ? 0 : 0.25), rz], b: [x, FLOOR_Y + 1.1, rz], thick: 0.09, g: 30, from: 1 });
+    out.push({ id: `gp-s${r}${j}`, kind: 'bar', material: 'brass', channel: 2, a: [x, FLOOR_Y + 0.22 - press, rz], b: [x, FLOOR_Y + 1.1 - press, rz], thick: 0.09, g: 30, from: 1 });
   }));
   // the winning mould's four weights as wax columns, the input as gold beside them
   z.forEach((w, i) => {
     const x = 1.0 + i * 0.55;
     out.push({ id: `gp-w${i}`, kind: 'bar', material: 'wax', channel: 1, a: [x, FLOOR_Y + 0.03, 0.6], b: [x, FLOOR_Y + 0.05 + 3 * w, 0.6], thick: 0.16, g: 30, from: 2 });
-    out.push({ id: `gp-x${i}`, kind: 'bar', material: 'gold', channel: 3, a: [x + 0.18, FLOOR_Y + 0.03, 0.6], b: [x + 0.18, FLOOR_Y + 0.05 + 3 * V.MOULD_X[i], 0.6], thick: 0.05, g: 14, from: 2 });
+    out.push({ id: `gp-x${i}`, kind: 'bar', material: 'gold', channel: 3, a: [x + 0.24, FLOOR_Y + 0.03, 0.6], b: [x + 0.24, FLOOR_Y + 0.05 + 3 * V.MOULD_X[i], 0.6], thick: 0.05, g: 14, from: 2 });
     out.push({ id: `gp-v${i}`, ...txt(f2(w), [x, FLOOR_Y + 0.3 + 3 * Math.max(w, V.MOULD_X[i]), 0.8], { h: 0.16, ink: 'gold', from: 2 }) });
   });
   out.push({ id: 'gp-sum', ...txt(`Σw = ${f2(z.reduce((a, b) => a + b, 0))}`, [1.8, FLOOR_Y + 2.4, 0.8], { h: 0.18, ink: 'chalk', from: 3 }) });
   out.push({ id: 'gp-r1', ...txt('map 1 (MEC): grids from stripes', [-2.6, FLOOR_Y + 0.42, 1.0], { h: 0.15, ink: 'chalk', from: 4 }) });
   out.push({ id: 'gp-r2', ...txt('map 2 (hippocampus): places from grids', [-2.6, FLOOR_Y + 1.5, -1.3], { h: 0.15, ink: 'chalk', from: 4 }) });
   out.push(...board('gp-eq', [3.2, 1.3, -2.2], [
-    'dw_ij/dt = ε·x_j·(s_i − w_ij)',
+    'dwᵢⱼ/dt = ε·xⱼ·(sᵢ − wᵢⱼ)',
     'winner only; total weight kept',
     '(Royer and Paré 2003)',
   ], { h: 0.15, froms: [1, 1, 3], from: 1 }));
   return out;
 }, (l, end) => [
   lab('win', 'the deepest-pressed tablet wins and learns; its neighbours flatten', [-2.6, 0.2, 1.4], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.2, 8.8) }),
-  lab('brk', 'real weights never harden: they keep tracking the statistics', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('brk', 'real weights never harden: they keep tracking the statistics', [-2.6, -1.3, 1.5], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 export function makeEpisode({ glyph, n } = {}) {

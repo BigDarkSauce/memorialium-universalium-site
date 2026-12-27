@@ -4,7 +4,7 @@
  * 20 cells, walled, open and with thin wax), read by time; the meadow's fires stand as tall as a computed Gierer-Meinhardt
  * run of 60 cells at the dialled Dy, its stones ring the computed peaks.
  */
-import { set, lab, win, floor, txt, TOP, range, plotBoard, bars, curve, baseLine, PB, strip, stripInk, stripX, WS, dropper, meadow, fires,
+import { set, lab, win, floor, txt, TOP, range, plotBoard, bars, curve, baseLine, PB, bP, strip, stripInk, stripX, WS, dropper, meadow, fires,
   fireX, MD, paper, inkSpot, PP } from './rf12-kit.js';
 import { createDialHold } from '../../../dial-hold.js';
 import { slate, T4, T5 } from './rf07-sets.js';
@@ -56,6 +56,8 @@ const leakSet = set('lk', (l) => {
   ];
 }, (l) => [
   lab('wash', 'the bright side drains into the dark: no edge is left', [-3.5, TOP + 0.05, WS.z + 0.75], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 8.0, 8.4) }),
+  // under thin wax the boundary signal narrows the last inside cell's links on both sides, so its bar stands tallest: say so beside it
+  ...(leakState(l).wax === 0.35 ? [lab('edge', 'the boundary cell itself: its links are narrowed', bP(9.5 / 20, SY * leakState(l).S[9] + 0.18, 1, 0.1), { tone: 'light', size: 'xs', alpha: win(l, 9.6, 10.2, 12.2, 12.6) })] : []),
 ]);
 
 // ================================================ why: rebuild the inside =================================================

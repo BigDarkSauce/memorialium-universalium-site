@@ -8,14 +8,20 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, txt, FLOOR_Y, board, cam, clamp01, cloud, ground, onFloor, fence, nodes, honeycomb } from './c21-kit.js';
+import { set, lab, win, txt, FLOOR_Y, boardUp as board, rod, FT, phonedPlay, cam, clamp01, cloud, ground, onFloor, fence, nodes, honeycomb } from './c21-kit.js';
 import * as V from './c21-values.js';
 import { PROOFS as ALL } from './c21-rigor.js';
 import { shots } from './c21-play.js';
 
 const { f0, f1, f2 } = V;
 
-export const PLAY = Object.freeze({
+/** What a phone shows per caption (c17-kit phonePlan): a named frame [look, span] per caption, arriving 0.8 s after it starts. */
+const PHONE = {
+  'gridsmap-hexagonal': { O: [[-1.5, -0.9, -2.8], 5.85], S: [[1.5, -0.9, -2.8], 5.85], plan: ['o', 'o', 'o', 's', 's', 's'] },
+  'most-frequent': { O: [[0, -1.2, 0.4], 5.8], S: [[0, -0.9, -2.8], 4.9], plan: ['o', 'o', 'o', 's', 's', 's'] },
+  'grid-cells': { O: [[-1.4, -1.0, -0.6], 5.2], S: [[3.6, -0.5, -2.2], 4.0], plan: ['o', 'o', 's', 's', 's', 's'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c21d2',
   title: 'GRIDSmap, hexagons beat squares, development',
   scenes: [
@@ -94,14 +100,15 @@ const grates = set('gs', (l) => {
   out.push({ id: 'gs-pour', ...cloud('sand', [0, FLOOR_Y + 2.2, -0.6], [3.6, 0.6, 1.2], { g: 260, to: 2 }) });
   out.push({ id: 'gs-pa', kind: 'spheres', material: 'stone', channel: 3, tint: '#d8d0c0', radius: 0.11, points: V.PEAK_HEX.map((p) => onFloor(p, { ...GA, lift: 0.08 })), g: 120, from: 2 });
   out.push({ id: 'gs-pb', kind: 'spheres', material: 'stone', channel: 3, tint: '#a89c88', radius: 0.11, points: V.PEAK_45.map((p) => onFloor(p, { ...GB, lift: 0.08 })), g: 120, from: 2 });
-  out.push({ id: 'gs-ta', ...txt(`0/60/120°: gridness ${f2(V.SCORE_HEX)}`, [GA.c[0], FLOOR_Y + 0.4, GA.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 2 }) });
-  out.push({ id: 'gs-tb', ...txt(`0/45/90°: gridness ${f2(V.SCORE_45)}`, [GB.c[0], FLOOR_Y + 0.4, GB.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 2 }) });
-  out.push(...board('gs-sl', [0, -0.35, -3.7], [
-    'map cells: largest total input wins',
-    'trials: regular by about trial 3',
-    'stripe steps 7, 10, 15, 20°, random: hexagons',
-    `the 0/90 pair alone: gridness ${f2(V.SCORE_SQ)}`,
-  ], { h: 0.15, froms: [1, 3, 3, 4], from: 1 }));
+  out.push({ id: 'gs-ta', ...txt(`0/60/120°: gridness ${f2(V.SCORE_HEX)}`, [GA.c[0] - 0.25, FLOOR_Y + 0.4, GA.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 2 }) });
+  out.push({ id: 'gs-tb', ...txt(`0/45/90°: gridness ${f2(V.SCORE_45)}`, [GB.c[0] + 0.25, FLOOR_Y + 0.4, GB.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 2 }) });
+  // a narrow slate between the two sieves, so a phone can frame it with either one
+  out.push(...board('gs-sl', [0, 0.1, -3.7], [
+    'map cells: largest', 'total input wins',
+    'trials: regular by', 'about trial 3',
+    'stripe steps 7,', '10, 15, 20°,', 'random: hexagons',
+    'the 0/90 pair', 'alone: gridness', f2(V.SCORE_SQ),
+  ], { h: 0.19, froms: [1, 1, 3, 3, 3, 3, 3, 4, 4, 4], from: 1 }));
   return out;
 }, (l, end) => [
   lab('peak', 'stones pile where the most grates line up', [0, 0.2, 1.6], { tone: 'gold', size: 'xs', alpha: win(l, 9.2, 9.8, 12.6, 13.2) }),
@@ -126,15 +133,17 @@ const cisterns = set('mf', (l) => {
     out.push(...V.HEX1.map(([x, y], i) => ({ id: `mf-hx${i}`, kind: 'water', material: 'water', channel: 2, pos: onFloor([x, y], { ...CB, lift: 0.04 }), radius: 0.2, ripples: 1, g: 14, from: 3 })));
     out.push(...honeycomb('mf-hc', V.HEX1, V.HS1, { box: CB, from: 4, alpha: 0.6 }));
     out.push({ id: 'mf-rain', ...cloud('ash', [0, FLOOR_Y + 2.4, -0.9], [5.2, 0.8, 1.6], { g: 200, from: 3 }) });
-    out.push({ id: 'mf-ga', ...txt(`${V.ENERGY.square} × 2 = ${V.ENERGY.energySquare}`, [CA.c[0], FLOOR_Y + 0.4, CA.c[1] - 2.5], { h: 0.22, ink: 'gold', from: 4 }) });
-    out.push({ id: 'mf-gb', ...txt(`${V.ENERGY.hex} × 3 = ${V.ENERGY.energyHex}`, [CB.c[0], FLOOR_Y + 0.4, CB.c[1] - 2.5], { h: 0.22, ink: 'gold', from: 4 }) });
+    out.push({ id: 'mf-ga', ...txt(`${V.ENERGY.square} × 2 = ${V.ENERGY.energySquare}`, [-1.6, FLOOR_Y + 0.4, CA.c[1] - 2.5], { h: 0.22, ink: 'gold', from: 4 }) });
+    out.push({ id: 'mf-gb', ...txt(`${V.ENERGY.hex} × 3 = ${V.ENERGY.energyHex}`, [1.6, FLOOR_Y + 0.4, CB.c[1] - 2.5], { h: 0.22, ink: 'gold', from: 4 }) });
   }
   out.push(...board('mf-sl', [0, -0.35, -3.7], [
-    `triplet rows at x = 0: y = ${V.HEX_ROWS_EVEN.map(f1).join(', ')}`,
+    'triplet rows at x = 0:',
+    `y = ${V.HEX_ROWS_EVEN.map(f1).join(', ')}`,
     `at x = 20: y = ${V.HEX_ROWS_ODD.map(f1).join(', ')}`,
     '5 + 4 + 5 + 4 + 5 = 23 triple meetings',
-    `closed box [0, 100]: ${V.ENERGY_CLOSED.square} · 2 = ${V.ENERGY_CLOSED.energySquare} < ${V.ENERGY_CLOSED.hex} · 3 = ${V.ENERGY_CLOSED.energyHex}`,
-  ], { h: 0.14, froms: [3, 3, 3, 5], from: 3 }));
+    'closed box [0, 100]:',
+    `${V.ENERGY_CLOSED.square} · 2 = ${V.ENERGY_CLOSED.energySquare} < ${V.ENERGY_CLOSED.hex} · 3 = ${V.ENERGY_CLOSED.energyHex}`,
+  ], { h: 0.17, froms: [3, 3, 3, 3, 5, 5], from: 3 }));
   return out;
 }, (l, end) => [
   lab('pair', 'gold: the pair meets every 20 cm', [0, -0.6, 2.6], { tone: 'gold', size: 'xs', alpha: win(l, 1.0, 1.6, 4.0, 4.6) }),
@@ -165,7 +174,7 @@ const pups = set('gc', (l) => {
   return out;
 }, (l, end) => [
   lab('near', 'early place fields near the nest', [-1.6, 0.0, 1.2], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.2, 8.8) }),
-  lab('brk', 'rats develop in days; the gamma ordering is a prediction, not data', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('brk', 'rats develop in days; the gamma ordering is a prediction, not data', [3.6, -1.3, 1.5], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 export function makeEpisode({ glyph, n } = {}) {

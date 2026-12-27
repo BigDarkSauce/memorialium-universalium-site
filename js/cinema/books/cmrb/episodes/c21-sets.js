@@ -3,7 +3,7 @@
  * derives grains and solid bodies). Positions move by js/core/cmrb (grid: routeMoves, hexLattice, ringPhase); every printed number
  * comes from ./c21-values.js.
  */
-import { set, lab, win, ease, txt, FLOOR_Y, board, clamp01, trail, lantern, ground, onFloor, honeycomb, nodes, walker, ringTrack, fence, BACK } from './c21-kit.js';
+import { set, lab, win, ease, txt, FLOOR_Y, boardUp as board, clamp01, trail, lantern, ground, onFloor, honeycomb, nodes, walker, ringTrack, fence, BACK } from './c21-kit.js';
 import * as V from './c21-values.js';
 
 const { f0, f1, f2, f3 } = V;
@@ -26,8 +26,8 @@ const meadow = set('md', (l) => {
   const u = ((l - 1) / 3) % 1; const wpt = along(l < 1 ? 0 : u);
   const pts = Array.from({ length: 41 }, (_, j) => mw(along(j / 40)));
   out.push({ id: 'md-wear', ...trail('sand', pts, { g: Math.round(80 + 340 * trips), jitter: 0.06 * (1 - 0.6 * trips) }) });
-  out.push({ id: 'md-path', kind: 'tubes', material: 'chalk', channel: 2, tint: '#d8c8a0', paths: [pts.map((q) => [q[0], q[1] + 0.02, q[2]])], thick: 0.07, g: 160, straight: true, from: 3 });
-  const w = mw(wpt); out.push(...walker('md-w', w[0], w[2], { to: 5 }));
+  out.push({ id: 'md-path', kind: 'tubes', material: 'chalk', channel: 2, tint: '#d8c8a0', paths: [pts.map((q) => [q[0], q[1] - 0.005, q[2]])], thick: 0.05, g: 160, straight: true, from: 3 });
+  const w = mw(wpt); out.push(...walker('md-w', w[0], w[2], { to: 5, y0: FLOOR_Y + 0.07 }));
   out.push(...board('md-h', [-3.0, BACK.y, BACK.z], [
     'cartography: Greek for papyrus + writing',
     'Euclid, about 300 BC',
@@ -44,7 +44,7 @@ const meadow = set('md', (l) => {
 }, (l, end) => [
   lab('wear', 'trip after trip, the walker wears a path', [-1.6, 0.4, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 8.2, 8.8) }),
   lab('nomap', 'no axioms, no charts: the brain builds its own map', [-1.6, 0.4, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
-  lab('brk', 'these paths lie in the world; the brain\'s map is inside, in learned synapses', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('brk', 'these paths lie in the world; the brain\'s map is inside, in learned synapses', [3.0, -1.3, 1.5], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 // =============================================== lanterns =================================================================
@@ -92,14 +92,15 @@ const honey = set('hc', (l) => {
   out.push(...nodes('hc-p3', PH3, { box: HB1, radius: 0.09, mat: 'glass', from: 2 }));
   out.push(...honeycomb('hc-b', V.HEX2, V.HS2, { box: HB2, from: 3 }));
   out.push(...nodes('hc-q', V.HEX2, { box: HB2, radius: 0.2, mat: 'gold', from: 3 }));
-  out.push({ id: 'hc-t1', ...txt(`dorsal: spacing ${f2(V.HS1)} cm`, [HB1.c[0], FLOOR_Y + 0.35, HB1.c[1] - 2.65], { h: 0.2, ink: 'gold', from: 1 }) });
-  out.push({ id: 'hc-t2', ...txt(`ventral: spacing ${f2(V.HS2)} cm`, [HB2.c[0], FLOOR_Y + 0.35, HB2.c[1] - 2.65], { h: 0.2, ink: 'gold', from: 3 }) });
+  out.push({ id: 'hc-t1', ...txt(`dorsal: spacing ${f2(V.HS1)} cm`, [HB1.c[0] - 0.25, FLOOR_Y + 0.35, HB1.c[1] - 2.65], { h: 0.2, ink: 'gold', from: 1 }) });
+  out.push({ id: 'hc-t2', ...txt(`ventral: spacing ${f2(V.HS2)} cm`, [HB2.c[0] + 0.25, FLOOR_Y + 0.35, HB2.c[1] - 2.65], { h: 0.2, ink: 'gold', from: 3 }) });
+  // a narrow slate between the two honeycombs, so a phone can frame it with either one
   out.push(...board('hc-s', [0, BACK.y + 0.2, BACK.z - 0.2], [
-    'grid cell: fields on a triangular lattice',
-    'one site: one spacing, many phases',
-    'dorsal → ventral: larger spacing, wider fields',
-    'periods together: unambiguous far beyond one',
-  ], { h: 0.16, froms: [0, 2, 3, 5], from: 0 }));
+    'grid cell: fields on', 'a triangular lattice',
+    'one site: one', 'spacing, many phases',
+    'dorsal → ventral:', 'larger spacing,', 'wider fields',
+    'periods together:', 'unambiguous far', 'beyond one',
+  ], { h: 0.19, froms: [0, 0, 2, 2, 3, 3, 3, 5, 5, 5], from: 0 }));
   return out;
 }, (l, end) => [
   lab('ph', 'three cells, one spacing, shifted phases', [HB1.c[0], 0.0, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
@@ -121,7 +122,7 @@ const FIRES = (() => {
 const ring = set('rg', (l) => {
   const out = [ground('rg-floor', { tint: '#6e6250' })];
   const t = walkT(l); const phi = V.phaseAt(t); const fr = phi - Math.floor(phi);
-  out.push(...ringTrack('rg-ring', RING_C, 1.05, fr, { lamps: 8, lit: Math.floor(fr * 8 + 1e-9) % 8 }));
+  out.push(...ringTrack('rg-ring', RING_C, 1.05, fr, { lamps: 8, lit: Math.floor(fr * 8 + 1e-9) % 8, stand: true }));
   out.push({ id: 'rg-belt', kind: 'tubes', material: 'thread', channel: 2, paths: [[[RING_C[0] - 1.5, RING_C[1] - 1.25, RING_C[2]], [RING_C[0] + 1.5, RING_C[1] - 1.25, RING_C[2]]]], thick: 0.04, g: 40, straight: true, from: 1 });
   const w = rw(V.walkerAt(t));
   out.push(...walker('rg-w', w[0], w[2], { from: 3 }));
@@ -133,7 +134,7 @@ const ring = set('rg', (l) => {
   out.push(...board('rg-eq', [-0.6, BACK.y, BACK.z], [
     'dφ/dt = v(t)·cos(h(t) − θ)/l',
     'φ = (distance along θ)/l, mod 1',
-  ], { h: 0.17, froms: [2, 2], from: 2 }));
+  ], { h: 0.19, froms: [2, 2], from: 2 }));
   out.push(...board('rg-lp', [3.4, BACK.y, BACK.z], [
     `along θ (0°), 80 cm: ${f2(V.LEG_LAPS[0])} laps`,
     `across θ (90°), 60 cm: ${f2(V.LEG_LAPS[1])} laps`,
@@ -143,7 +144,7 @@ const ring = set('rg', (l) => {
 }, (l, end) => [
   lab('reset', 'count up, wrap round, count again', [RING_C[0], 1.0, 0.0], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 9.0) }),
   lab('stripes', 'firing places: parallel stripes, perpendicular to θ', [2.2, -0.9, 2.6], { tone: 'gold', size: 'xs', alpha: win(l, 26.0, 26.6) }),
-  lab('brk', 'a bead would coast; the bump stops the moment the velocity input stops', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(26.2) }),
+  lab('brk', 'a bead would coast; the bump stops the moment the velocity input stops', [3.35, -1.75, 1.5], { tone: 'dim', size: 'xs', alpha: end(26.2) }),
 ]);
 
 export const SETS1 = Object.freeze({ meadow, 'lanterns-field': lanterns, honeycomb: honey, 'ring-track': ring });

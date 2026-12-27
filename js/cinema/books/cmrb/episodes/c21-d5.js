@@ -8,14 +8,21 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, txt, FLOOR_Y, board, cam, clamp01, trail, ground, onFloor, walker } from './c21-kit.js';
+import { set, lab, win, txt, FLOOR_Y, boardUp as board, rod, FT, phonedPlay, cam, clamp01, trail, ground, onFloor, walker } from './c21-kit.js';
 import * as V from './c21-values.js';
 import { PROOFS as ALL } from './c21-rigor.js';
 import { shots } from './c21-play.js';
 
 const { f0, f1, f2, list } = V;
 
-export const PLAY = Object.freeze({
+/** What a phone shows per caption (c17-kit phonePlan): a named frame [look, span] per caption, arriving 0.8 s after it starts. */
+const PHONE = {
+  'sovereign-moves': { O: [[-1.8, -1.2, -0.6], 4.6], S: [[1.35, -0.8, -2.0], 5.7], plan: ['o', 's', 's', 's', 's'] },
+  'sovereign-vote': { O: [[-0.83, -1.0, 0.4], 4.4], S: [[3.4, 0.2, -1.4], 3.2], plan: ['o', 'o', 's', 'o', 'o', 's'] },
+  // both sources, then each river with its house and mill, then the slate with what lies between
+  'toward-synthesis': { w: [[0, -1.2, 0.4], 7.5], O: [[-2.5, -1.0, -0.6], 4.2], r: [[1.85, -1.0, -0.6], 4.2], S: [[0.06, -0.6, -2.0], 4.6], plan: ['w', 'o', 'r', 's', 's', 's'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c21d5',
   title: 'SOVEREIGN and episodic memory',
   scenes: [
@@ -94,7 +101,9 @@ const moves = set('sm', (l) => {
   out.push({ id: 'sm-cord', kind: 'tubes', material: 'thread', channel: 2, paths: [V.MAZE_BACK.map((p) => { const q = sm(p); return [q[0], q[1] + 0.2, q[2]]; })], thick: 0.025, g: 100, straight: true, from: 3 });
   out.push({ id: 'sm-knots', kind: 'spheres', material: 'brass', channel: 3, radius: 0.08, points: V.MAZE_BACK.map((p) => { const q = sm(p); return [q[0], q[1] + 0.22, q[2]]; }), g: 40, from: 3 });
   const u = clamp01((l - 17.2) / 4); const legs = V.MAZE_BACK.length - 1; const s = u * legs; const k = Math.min(legs - 1, Math.floor(s));
-  const a = V.MAZE_BACK[k]; const b = V.MAZE_BACK[k + 1]; const w = sm([a[0] + (b[0] - a[0]) * (s - k), a[1] + (b[1] - a[1]) * (s - k)]);
+  const a = V.MAZE_BACK[k]; const b = V.MAZE_BACK[k + 1]; const q = [a[0] + (b[0] - a[0]) * (s - k), a[1] + (b[1] - a[1]) * (s - k)];
+  // the walker keeps 6 cm inside the walled loop, beside the cord rather than in it
+  const qc = Math.hypot(50 - q[0], 50 - q[1]) || 1; const w = sm([q[0] + (6 * (50 - q[0])) / qc, q[1] + (6 * (50 - q[1])) / qc]);
   out.push(...walker('sm-w', w[0], w[2]));
   // the reactive difference vector, on a small grid at the right
   const g0 = [2.4, -1.6]; const gs = 0.45; const gw = (x, y) => [g0[0] + x * gs, FLOOR_Y + 0.08, g0[1] - y * gs];
@@ -104,9 +113,10 @@ const moves = set('sm', (l) => {
   out.push({ id: 'sm-dvt', ...txt(`DV = (${V.DV.join(', ')})`, [g0[0] + 1.0, FLOOR_Y + 0.5, g0[1] - 1.2], { h: 0.18, ink: 'gold', from: 2 }) });
   out.push(...board('sm-sl', [0.4, -0.35, -3.7], [
     'reactive DV = TPV − NET',
-    'NET: present position from vision, joints, balance',
+    'NET: present position from',
+    'vision, joints, balance',
     ...V.MAZE_MOVES.map((m, i) => `move ${i + 1}: turn ${f0(m.a)}°, run ${f0(m.d)} cm`),
-  ], { h: 0.14, froms: [1, 1, 3, 3, 3], from: 1 }));
+  ], { h: 0.17, froms: [1, 1, 1, 3, 3, 3], from: 1 }));
   return out;
 }, (l, end) => [
   lab('go', 'GO chooses: the reactive DV, or the planned one', [2.4, 0.2, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
@@ -136,8 +146,8 @@ const voteSet = set('sv', (l) => {
   ], { h: 0.15, froms: [2, 2, 3, 4], from: 2 }));
   return out;
 }, (l, end) => [
-  lab('heter', 'parallel READ circuits: whichever drive is strongest leads', [-1.2, 0.8, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
-  lab('brk', 'no scouts in the brain: the votes are list chunk activities', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('heter', 'parallel READ circuits: whichever drive is strongest leads', [3.4, -0.2, 0.0], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
+  lab('brk', 'no scouts in the brain: the votes are list chunk activities', [3.4, -1.3, 1.5], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 // ---- toward-synthesis -------------------------------------------------------------------------------------------------------
@@ -153,11 +163,11 @@ const rivers = set('ts', (l) => {
       out.push({ id: `ts-bed${i}-${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#3d6f93', pos: [(p0[0] + p1[0]) / 2, FLOOR_Y + 0.04, (p0[2] + p1[2]) / 2], rot: [0, -Math.atan2(dz, dx), 0], size: [Math.hypot(dx, dz) + 0.3, 0.05, 0.42], g: 60, k: 0.8, ...(br ? { from: br } : {}) });
     });
     pools.forEach(([p, br], k) => out.push({ id: `ts-w${i}-${k}`, kind: 'water', material: 'water', channel: 2, pos: p, radius: 0.24, ripples: 2, g: 20, ...(br ? { from: br } : {}) }));
-    out.push({ id: `ts-h${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#d8ccb4', pos: [a[0], FLOOR_Y + 0.35, a[2]], size: [0.7, 0.7, 0.6], g: 60, from: 1 });
+    out.push({ id: `ts-h${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#d8ccb4', pos: [a[0], FLOOR_Y + 0.42, a[2]], size: [0.7, 0.7, 0.6], g: 60, from: 1 });
     out.push({ id: `ts-m${i}`, kind: 'gear', material: 'iron', channel: 2, pos: [b[0], FLOOR_Y + 0.55, b[2]], radius: 0.45, teeth: 12, angle: l * 0.8, thick: 0.15, g: 120, from: 2 });
-    out.push({ id: `ts-n${i}`, ...txt(r.name, [r.x, FLOOR_Y + 0.45, 1.6], { h: 0.2, ink: 'gold' }) });
-    out.push({ id: `ts-ha${i}`, ...txt(i ? 'DLPFC: spatial context' : 'VLPFC: object context', [a[0], FLOOR_Y + 1.0, a[2]], { h: 0.14, ink: 'chalk', from: 1 }) });
-    out.push({ id: `ts-mb${i}`, ...txt(i ? 'spectral spacing' : 'spectral timing', [b[0], FLOOR_Y + 1.25, b[2]], { h: 0.14, ink: 'gold', from: 2 }) });
+    out.push({ id: `ts-n${i}`, ...txt(r.name, [r.x + (i ? 1.05 : -0.6), FLOOR_Y + 0.45, 1.6], { h: 0.2, ink: 'gold' }) });
+    out.push({ id: `ts-ha${i}`, ...txt(i ? 'DLPFC: spatial context' : 'VLPFC: object context', [a[0] + (i ? 0.4 : 0), FLOOR_Y + 1.0, a[2]], { h: 0.14, ink: 'chalk', from: 1 }) });
+    out.push({ id: `ts-mb${i}`, ...txt(i ? 'spectral spacing' : 'spectral timing', [b[0] + (i ? 0.2 : -0.2), FLOOR_Y + 1.25, b[2]], { h: 0.14, ink: 'gold', from: 2 }) });
   });
   out.push(...board('ts-sl', [0, -0.35, -3.7], [
     `μ rescales time: windows from ${f2(V.WINDOWS[0].duration)} s to ${f2(V.WINDOWS[9].duration)} s`,
@@ -166,7 +176,7 @@ const rivers = set('ts', (l) => {
   ], { h: 0.15, froms: [3, 3, 4], from: 3 }));
   return out;
 }, (l, end) => [
-  lab('town', 'the town uses both mills: what happened, and where', [0, 0.4, 1.6], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
+  lab('town', 'the town uses both mills: what happened, and where', [1.85, 0.4, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
   lab('brk', 'rivers flow one way; these projections run both ways', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 

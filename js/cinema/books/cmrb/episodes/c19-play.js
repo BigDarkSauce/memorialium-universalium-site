@@ -24,11 +24,11 @@ const { f2, f3, f4, sgn } = V;
  */
 const PHONE = {
   trenches: { w: [[0.15, -0.8, -0.4], 9.2], S: [[0, -0.35, -2.2], 4.9], plan: ['s', 'w', 'w', 'w', 'w', 'w'] },
-  // railway and two-seesaws: station names and seesaw marks stand all across their sets, so any slate-only frame would cut words
-  railway: { w: [[0.34, -1.0, -0.6], 9.2], plan: ['w', 'w', 'w', 'w', 'w', 'w', 'w'] },
-  kitchen: { w: [[0.13, -0.3, -0.6], 8.8], S: [[0.5, 0.6, -1.2], 8.0], plan: ['w', 'w', 'w', 's', 's', 's', 'w'] },
+  // railway: large station names and one slate behind the middle of the map read together in a frame of the whole map
+  railway: { w: [[-0.6, -0.6, -1.0], 7.7], plan: ['w', 'w', 'w', 'w', 'w', 'w', 'w'] },
+  kitchen: { w: [[0.05, -0.3, -0.6], 8.3], plan: ['w', 'w', 'w', 'w', 'w', 'w', 'w'] },
   'lottery-lock': { w: [[0.68, -0.4, -0.4], 10.0], O: [[-2.1, 0.3, 0], 5.0], S: [[3.3, 0.75, -1.2], 5.3], plan: ['o', 'o', 's', 's', 's', 'o', 'o', 'o'] },
-  'two-seesaws': { w: [[-0.64, 0.0, -0.4], 9.8], d: [[-3.7, 0.2, -0.6], 3.9], plan: ['w', 'd', 'w', 'w', 'w', 'w', 'w', 'w', 'w'] },
+  'two-seesaws': { w: [[1.5, 0.4, -0.4], 5.9], d: [[-3.7, 0.2, -0.6], 3.9], plan: ['w', 'd', 'w', 'w', 'w', 'w', 'w', 'w', 'w'] },
   'bead-strings': { w: [[0.0, -0.3, -0.4], 8.6], S: [[0.85, 1.9, -1.8], 6.4], plan: ['w', 's', 'w', 'w', 'w', 'w', 's'] },
   'sluice-sieve': { w: [[0.23, -0.5, -0.4], 9.8], S: [[-0.1, 1.55, -1.7], 4.5], plan: ['s', 's', 'w', 's', 's', 'w', 'w'] },
   coda: { w: [[0.24, -1.0, 0], 8.0], plan: ['w', 'w', 'w', 'w'] },

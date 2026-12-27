@@ -3,7 +3,7 @@
  * cogs of the least common multiple, the surveyor's ART check, and the hold's opening. Every printed number comes from
  * ./c21-values.js (js/core/cmrb grid, c21-space, art).
  */
-import { set, lab, win, txt, FLOOR_Y, board, strike, clamp01, ease, ground, onFloor, fence, nodes, walker, cog, stake, honeycomb, BACK } from './c21-kit.js';
+import { set, lab, win, txt, FLOOR_Y, boardUp as board, strike, clamp01, ease, ground, onFloor, fence, nodes, walker, cog, stake, honeycomb, BACK } from './c21-kit.js';
 import { fencesFor, START } from './c21-hold.js';
 import * as V from './c21-values.js';
 
@@ -14,9 +14,11 @@ const FB = { c: [-1.9, -0.6], w: 0.05 };
 const thetaAt = (l) => (l >= 21.4 && l < 25.6 ? V.THETA45 : 60);
 const fences = set('cf', (l) => {
   const th = thetaAt(l); const out = [ground('cf-floor')];
-  out.push(...fence('cf-A', { thetaDeg: 0, s: V.S1, box: FB }));
-  out.push(...fence(`cf-B${th === 60 ? 'a' : 'b'}`, { thetaDeg: th, s: V.S1, box: FB, mat: 'brass', thick: 0.03, from: 1 }));
-  if (l >= 25.6) out.push(...fence('cf-C', { thetaDeg: 120, s: V.S1, box: FB, mat: 'iron', thick: 0.025, posts: false, from: 6 }));
+  // fence B's rails rest on fence A's, the third fence's on B's; A's posts stand in from the edge, below the rails above; all dissolve when the lattice is laid
+  const FEN = { inset: 0.25, postH: 0, to: 7 };
+  out.push(...fence('cf-A', { thetaDeg: 0, s: V.S1, box: FB, ...FEN }));
+  out.push(...fence(`cf-B${th === 60 ? 'a' : 'b'}`, { thetaDeg: th, s: V.S1, box: FB, mat: 'brass', thick: 0.03, from: 1, ...FEN, posts: false, rise: 0.09 }));
+  if (l >= 25.6) out.push(...fence('cf-C', { thetaDeg: 120, s: V.S1, box: FB, mat: 'iron', thick: 0.025, from: 6, ...FEN, posts: false, rise: 0.155 }));
   // the walk along fence A's direction (y = 0) and its counters
   const x = Math.min(100, Math.max(0, (l - 4.6) * 9)); const w = onFloor([x, 0], FB);
   if (l < 25.6) out.push(...walker('cf-w', w[0], w[2] + 0.25, { to: 6 }));
@@ -27,8 +29,8 @@ const fences = set('cf', (l) => {
   if (l >= 25.6) out.push({ id: 'cf-tri', kind: 'spheres', material: 'stone', channel: 3, tint: '#d8d0c0', radius: 0.12, points: V.TRIPLE60.points.map((p) => onFloor(p, { ...FB, lift: 0.08 })), g: 120, from: 6 });
   if (l >= 29.8) out.push(...honeycomb('cf-hx', V.HEX1, V.HS1, { box: FB, from: 7 }));
   out.push(...board('cf-d', [3.3, BACK.y + 0.4, BACK.z + 1.0], [
-    '(1)  d_θ = d₀ · cos θ',
-    '(2)  d_θ = n·l,  d₀ = m·l  ⇒  n·l = m·l·cos θ',
+    '(1)  d(θ) = d₀ · cos θ',
+    '(2)  d(θ) = n·l,  d₀ = m·l  ⇒  n·l = m·l·cos θ',
     '(3)  cos θ = n / m',
     '(4)  n = ±1, m = ±2:  cos θ = ±1/2,  θ = ±60°',
   ], { h: 0.15, froms: [1, 2, 3, 4], from: 1, to: 5 }));
@@ -47,9 +49,9 @@ const fences = set('cf', (l) => {
   return out;
 }, (l, end) => [
   lab('proj', 'a step along x has cos θ of a step along θ', [FB.c[0], 0.2, 1.6], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.2, 8.8) }),
-  lab('bell', 'gold: both fire (the bell rings)', [FB.c[0], 0.2, 1.6], { tone: 'gold', size: 'xs', alpha: win(l, 9.4, 10.0, 20.8, 21.4) }),
-  lab('rare', 'at 36.87° the bell rings five times less often', [FB.c[0], 0.2, 1.6], { tone: 'gold', size: 'xs', alpha: win(l, 21.8, 22.4, 25.0, 25.6) }),
-  lab('brk', 'fences stand still; stripe cells fire because integrated displacement crosses n·l', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(30.2) }),
+  lab('bell', 'gold: both fire (the bell rings)', [FB.c[0], 0.2, 1.6], { tone: 'gold', size: 'xs', alpha: win(l, 9.4, 10.0, 12.4, 13.0) }),
+  lab('rare', 'at 36.87° the bell rings five times less often', [3.3, -1.6, -1.0], { tone: 'gold', size: 'xs', alpha: win(l, 21.8, 22.4, 25.0, 25.6) }),
+  lab('brk', 'fences stand still; stripe cells fire because integrated displacement crosses n·l', [3.3, -1.3, 1.5], { tone: 'dim', size: 'xs', alpha: end(30.2) }),
 ]);
 
 // =============================================== cogs =====================================================================
@@ -74,26 +76,27 @@ const cogs = set('cg', (l) => {
     out.push({ id: `cg-n${i}`, ...txt(`${n} cm`, [RX0 - 0.55, LANE_TOP + 0.15, z + 0.2], { h: 0.18, ink: 'gold' }) });
   });
   if (l >= 13.0) out.push({ id: 'cg-mile', kind: 'slab', material: 'stone', channel: 1, tint: '#e0d8c8', pos: [RX0 + (V.FIRST - lo) * RSC, FLOOR_Y + 0.55, -1.75], size: [0.5, 1.0, 0.25], g: 80, from: 3 });
-  out.push({ id: 'cg-ctr', ...txt(`${thousands(here)} cm`, [cx, LANE_TOP + 1.25, -1.1], { h: 0.24, ink: 'gold', from: 1, to: 4 }) });
+  // the road counter stands above the lane names, where a phone frames it with the cogs setting out
+  out.push({ id: 'cg-ctr', ...txt(`${thousands(here)} cm`, [RX0 + 0.9, LANE_TOP + 1.25, -1.1], { h: 0.24, ink: 'gold', from: 1, to: 4 }) });
   if (l >= 13.0) out.push({ id: 'cg-ml', ...txt(`${thousands(V.PP.cm)} cm`, [RX0 + (V.FIRST - lo) * RSC, FLOOR_Y + 1.3, -1.7], { h: 0.22, ink: 'gold', from: 3 }) });
   // the shared-factor road: 40, 50, 60 over 0..640 cm
   if (l >= 17.2) {
     const sx = (p) => RX0 + p * 0.0135; const z0 = 2.0;
     out.push({ id: 'cg-r2', kind: 'slab', material: 'stone', channel: 1, tint: '#8a8070', pos: [sx(320), FLOOR_Y + 0.04, z0], size: [640 * 0.0135 + 0.3, 0.06, 0.8], g: 80, from: 4 });
     V.SHARED.forEach((n, i) => { for (let p = 0; p <= 640; p += n) out.push({ id: `cg-s${i}-${p}`, kind: 'bar', material: MARK[i], channel: 2, a: [sx(p), LANE_TOP, z0 - 0.25 + 0.25 * i], b: [sx(p), LANE_TOP + (p === V.PP_SHARED.cm ? 0.45 : 0.18), z0 - 0.25 + 0.25 * i], thick: p === V.PP_SHARED.cm ? 0.04 : 0.025, g: 4, from: 4 }); });
-    out.push({ id: 'cg-s6', ...txt(`40, 50, 60 all meet at ${V.PP_SHARED.cm} cm`, [sx(V.PP_SHARED.cm) - 2.2, LANE_TOP + 0.45, z0], { h: 0.18, ink: 'gold', from: 4 }) });
+    out.push({ id: 'cg-s6', ...txt(`40, 50, 60 all meet at ${V.PP_SHARED.cm} cm`, [sx(V.PP_SHARED.cm) - 1.4, LANE_TOP + 0.45, z0], { h: 0.18, ink: 'gold', from: 4 }) });
   }
-  out.push(...board('cg-eq', [2.6, 0.2, -2.9], [
+  out.push(...board('cg-eq', [2.4, 0.2, -2.9], [
     'all three at 0 again only at a',
     'common multiple; the first is the LCM',
     `LCM(41, 53, 59) = 41·53·59 = ${thousands(V.PP.cm)} cm`,
     `= ${f2(V.PP.km)} km: one place field in a town`,
     `stripe scales 20, 35: LCM ${V.STRIPE_LCM} cm only`,
-  ], { h: 0.15, froms: [1, 1, 3, 3, 5], from: 1 }));
+  ], { h: 0.17, froms: [1, 1, 3, 3, 5], from: 1 }));
   return out;
 }, (l, end) => [
   lab('amb', 'one cog alone marks every 41 cm: which mark is home?', [-2.0, 0.2, 1.4], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.0, 4.6) }),
-  lab('ff', 'fast forward to the first joint mark', [-2.0, 0.2, 1.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.2, 13.8, 16.6, 17.2) }),
+  lab('ff', 'fast forward to the first joint mark', [1.0, 0.2, 1.0], { tone: 'gold', size: 'xs', alpha: win(l, 13.2, 13.8, 16.6, 17.2) }),
   lab('brk', 'real grids are two-dimensional and their scales noisy: this road is the exact 1D case', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(25.4) }),
 ]);
 
@@ -120,18 +123,18 @@ const surveyor = set('sv', (l) => {
   if (plan) out.push(...sheet('sv-pa', plan, 1.2, v === 3 ? 0.35 : 1));
   if (newPlan) out.push(...sheet('sv-pb', newPlan, 3.6, 1));
   const m = v === null ? null : v === 0 ? 1 : v === 1 ? V.TRACE[1].match : v === 2 ? V.A3_MATCH : V.B1_MATCH;
-  if (m !== null) out.push({ id: 'sv-meter', ...txt(`visit ${id}: match ${f3(m)} ${m >= V.RHO ? '≥' : '<'} ρ = ${f2(V.RHO)}  ${m >= V.RHO ? 'resonance · gamma' : 'reset · beta'}`, [2.3, -1.55, 1.0], { h: 0.17, ink: m >= V.RHO ? 'gold' : 'rust', from: 1 }) });
+  if (m !== null) out.push({ id: 'sv-meter', ...txt(`visit ${id}: match ${f3(m)} ${m >= V.RHO ? '≥' : '<'} ρ = ${f2(V.RHO)}  ${m >= V.RHO ? 'resonance · gamma' : 'reset · beta'}`, [2.3, -1.55, 0.3], { h: 0.16, ink: m >= V.RHO ? 'gold' : 'rust', from: 1 }) });
   out.push(...board('sv-r', [2.4, BACK.y + 0.6, BACK.z], [
     'match = |visit ∧ plan| / |visit|',
     'resonate if match ≥ ρ: plan ← visit ∧ plan',
     'else reset: search, or a new plan',
-  ], { h: 0.15, froms: [1, 2, 4], from: 1, to: 5 }));
+  ], { h: 0.17, froms: [1, 2, 4], from: 1, to: 5 }));
   out.push(...board('sv-x', [2.4, BACK.y + 0.6, BACK.z], [
     'stability: Kentros 2004 (attention); NMDA 1998',
     'hippocampus off: grids lose periodicity',
     '(Bonnevie 2013)',
     'SOVEREIGN: routes as turns and runs',
-  ], { h: 0.15, froms: [5, 5, 5, 6], from: 5 }));
+  ], { h: 0.17, froms: [5, 5, 5, 6], from: 5 }));
   return out;
 }, (l, end) => [
   lab('drift', 'self-organizing maps alone drift under dense, changing input', [-2.4, 0.6, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.0, 4.6) }),
@@ -142,7 +145,7 @@ const surveyor = set('sv', (l) => {
 // =============================================== your-fences ==============================================================
 const yours = set('yf', () => fencesFor('yf', START), (l, end) => [
   lab('try', 'turn fence B; add the third fence', [-1.9, 0.2, 1.4], { tone: 'gold', size: 'xs', alpha: win(l, 4.6, 5.2, 10.6, 11.2) }),
-  lab('nx', 'next: c22, a universal developmental code', [0, 2.4, -1.0], { tone: 'dim', size: 'xs', alpha: end(16.8) }),
+  lab('nx', 'next: a universal developmental code', [0, 2.4, -1.0], { tone: 'dim', size: 'xs', alpha: end(16.8) }),
 ]);
 
 export const SETS2 = Object.freeze({ 'crossed-fences': fences, cogs, surveyor, 'your-fences': yours });

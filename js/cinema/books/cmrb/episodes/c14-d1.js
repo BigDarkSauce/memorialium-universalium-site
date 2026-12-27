@@ -164,7 +164,7 @@ const paths1 = set('p1', (l) => {
     '0 = −(A + I)·xᵢ + B·Iᵢ,   I = Σ Iₖ',
     'xᵢ = B·Iᵢ/(A + I) = θᵢ · B·I/(A + I)',
     `total ${f3(V.NORM1.total)} → ${f3(V.NORM10.total)}  <  B = 1`,
-    'printed: chapter 2, Figure 2.23 (PDF 101)',
+    'printed: chapter 2, Figure 2.23',
   ], { h: 0.17, froms: [1, 2, 2, 4, 5], from: 1 }));
   return out;
 }, (l, end) => [

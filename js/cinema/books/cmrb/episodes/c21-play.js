@@ -13,11 +13,25 @@
  *   your-fences     the hold: turn the fence yourself; Figure and Ground
  */
 import { indexOf, part } from '../../../dive-kit.js';
-import { cam } from './c21-kit.js';
+import { cam, phoned } from './c21-kit.js';
 import * as V from './c21-values.js';
 
 const { f0, f1, f2, f3, thousands } = V;
-const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
+/**
+ * What a phone shows per caption (c17-kit phonePlan): a frame name per caption ('o' is O, 's' is S, or another named frame of the
+ * entry); each frame is [look, span] and arrives 0.8 s after its caption starts, so the view moves between captions.
+ */
+export const PHONE = {
+  'lanterns-field': { O: [[0, -0.6, -2.4], 5.0], plan: ['o', 'o', 'o', 'o', 'o', 'o'] },
+  honeycomb: { O: [[-1.7, -1.0, -3.2], 6.3], S: [[1.8, -1.0, -3.2], 6.3], plan: ['o', 'o', 'o', 's', 's', 's'] },
+  'ring-track': { O: [[-3.0, -0.8, -1.4], 4.0], S: [[-1.6, -0.8, -2.4], 6.0], L: [[3.35, -1.0, -2.6], 4.0], plan: ['o', 'o', 's', 'L', 'L', 'L', 'L'] },
+  'crossed-fences': { O: [[-1.9, -1.2, -1.6], 5.4], S: [[3.3, -0.6, -2.4], 5.0], plan: ['o', 'o', 'o', 's', 's', 's', 'o', 's'] },
+  cogs: { O: [[-3.1, -1.2, -0.4], 5.6], S: [[2.4, -0.9, -1.6], 5.4], plan: ['o', 'o', 's', 's', 's', 's', 's'] },
+  surveyor: { O: [[-2.6, -1.2, -0.4], 4.2], S: [[2.3, -0.9, -1.6], 5.6], plan: ['o', 's', 's', 'o', 's', 's', 's'] },
+  'your-fences': { O: [[-0.15, -1.0, -2.2], 6.3], plan: ['o', 'o', 'o', 'o', 'o'] },
+  meadow: { O: [[-1.6, -1.0, -1.5], 6.0], S: [[-3.0, -0.9, -2.6], 5.0], m: [[3.0, -0.9, -2.6], 4.6], plan: ['o', 's', 's', 'm', 'm', 'm'] },
+};
+const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => phoned({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) }, PHONE[s.id])) });
 const SH = [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }, { at: 30.0, dur: 1.0, stagger: 0.2 }];
 export const shots = (n) => SH.slice(0, n);
 const TOPCAM = (t, dz = 0) => cam(t, [0.0, 4.4, 7.6 + dz], [0, -1.0, -0.6], 10.5);
@@ -87,8 +101,8 @@ export const PLAY = Object.freeze(keyed({
       id: 'crossed-fences', dur: 34, title: 'Two picket fences crossed',
       beats: [
         { at: 0.4, say: 'Two stripe cells of period l, directions 0 and θ. When do both fire?', concept: 'why hexagons' },
-        { at: 4.6, say: 'Step 1: a run d₀ along 0 projects to d_θ = d₀ cos θ.' },
-        { at: 8.8, say: 'Step 2: one fires at d_θ = n·l, the other at d₀ = m·l.' },
+        { at: 4.6, say: 'Step 1: a run d₀ along 0 projects to d(θ) = d₀ cos θ.' },
+        { at: 8.8, say: 'Step 2: one fires at d(θ) = n·l, the other at d₀ = m·l.' },
         { at: 13.0, say: 'Step 3: so n·l = m·l·cos θ; cancel l: cos θ = n/m.' },
         { at: 17.2, say: `Step 4: smallest pair 1/2 gives θ = ${f0(V.MOST.thetaDeg)}°: every second picket.` },
         { at: 21.4, say: `n = 4, m = 5 gives θ = ${f2(V.THETA45)}°: only every fifth picket.` },
@@ -136,7 +150,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 4.4, say: 'Find the angle with the most crossings, then add the third fence.' },
         { at: 8.4, say: 'The slate counts crossings on a walk and triple meetings in the box.' },
         { at: 13.4, say: 'Figure: so hexagons are just the commonest meeting of moving stripes?' },
-        { at: 16.6, say: 'Ground: commonest and strongest, picked by competition. Next: c22.' },
+        { at: 16.6, say: 'Ground: commonest and strongest, picked by competition. Next: a universal developmental code.' },
       ],
       camera: [TOPCAM(1.6, 0.4), TOPCAM(22, 0.4)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.6, dur: 1.0, stagger: 0.2 }, { at: 13.6, dur: 1.0, stagger: 0.2 }],

@@ -70,7 +70,7 @@ const trenches = set('tr', (l) => {
 }, (l, end) => [
   lab('pass', 'fibres of passage: axons crossing on their way elsewhere', [-DX + 0.5, FY + 0.25, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
   lab('cells', 'cells die; passing fibres survive', [-DX, FY + 1.6, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 11.6, 12.2, 17.6, 18.0) }),
-  lab('cuts', 'the scoop severs the fibres beneath: a field downstream dries', [DX, FY + 0.55, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 15.8, 16.4, 21.8, 22.2) }),
+  lab('cuts', 'the scoop severs the fibres beneath: a field downstream dries', [DX + 0.6, FY - 0.1, 1.5], { tone: 'ember', size: 'xs', alpha: win(l, 15.8, 16.4, 21.8, 22.2) }),
   lab('brk', 'the analogy breaks: lesions are not water; the point is only which structures are destroyed', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(23.0) }),
 ]);
 
@@ -98,8 +98,8 @@ const railway = set('rw', (l) => {
   const run = ease((l - 9.4) / 4); const thick = 0.016 + 0.024 * run; const solid = l >= 22.6;
   const out = [
     floor('rw-floor'),
-    block('rw-table', -0.6, -0.3, MY - 0.06, 6.7, 3.6, { tint: '#3a332c' }),
-    { id: 'rw-map', kind: 'slab', material: 'brass', channel: 1, tint: '#5c4a2c', pos: [-0.6, MY - 0.03, -0.3], size: [7.0, 0.06, 3.9], g: 220, k: 0.35 },
+    block('rw-table', -0.6, -0.3, MY - 0.06, 6.4, 3.6, { tint: '#3a332c' }),
+    { id: 'rw-map', kind: 'slab', material: 'brass', channel: 1, tint: '#5c4a2c', pos: [-0.6, MY - 0.03, -0.3], size: [6.7, 0.06, 3.9], g: 220, k: 0.35 },
     { id: 'rw-red', kind: 'tubes', material: 'thread', channel: 2, tint: '#e0533f', paths: seg(RED, 0), thick: solid ? 0.03 : thick, g: 140, from: 1 },
     { id: 'rw-green', kind: 'tubes', material: 'thread', channel: 2, tint: '#5fc86e', paths: seg(GREEN, 0.005), thick: solid ? 0.03 : thick, g: 140, from: 1 },
     { id: 'rw-pale', kind: 'tubes', material: 'thread', channel: 2, tint: '#e6e0d0', paths: seg(PALE, 0.01), thick: 0.022, g: 150, from: 1 },
@@ -111,14 +111,17 @@ const railway = set('rw', (l) => {
     const u = ((l - 9.4) / 6) % 1;
     out.push({ id: 'rw-trains', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: [trainAt(RED_LOOP, u), trainAt(GREEN_LOOP, (u + 0.33) % 1), trainAt(PALE_LOOP, (u + 0.66) % 1)], g: 30, from: 2 });
   }
-  for (const n of Object.keys(ST)) out.push({ ...txt(n, [ST[n][0], MY + 0.16, ST[n][1] - 0.8 + 0.3], { h: 0.14, ink: ['AMGY', 'LH', 'OFC', 'BG'].includes(n) ? 'rust' : ['VLPFC', 'DLPFC', 'VPS', 'VPA', 'PHC', 'PRC'].includes(n) ? 'leaf' : 'chalk' }), id: `rw-n-${n}` });
-  out.push(...slateFit('rw-sl', [-1.7, MY + 0.8, -2.6], [
+  // station names large enough to read when the phone shows the whole map (span about 7.4)
+  for (const n of Object.keys(ST)) out.push({ ...txt(n, [ST[n][0], MY + 0.16, ST[n][1] - 0.8 + 0.3], { h: 0.24, ink: ['AMGY', 'LH', 'OFC', 'BG'].includes(n) ? 'rust' : ['VLPFC', 'DLPFC', 'VPS', 'VPA', 'PHC', 'PRC'].includes(n) ? 'leaf' : 'chalk' }), id: `rw-n-${n}` });
+  // one slate behind the middle of the map, no wider than the map, so map and slate read in one phone frame
+  const sl = slateFit('rw-sl', [-0.6, MY + 1.05, -2.6], [
     'OFC: desirability (MOTIVATOR)',
     'VLPFC: availability (LIST PARSE)',
     'DLPFC: credit assignment (LIST PARSE)',
-  ], { h: 0.18, froms: [4, 4, 4] }));
-  const cx = slateFit('rw-cx', [2.85, MY + 0.8, -2.6], ['caption: "dorsolateral hippocampal cortex"', 'DLPFC: dorsolateral prefrontal cortex'], { h: 0.13, from: 4 });
-  out.push(...cx, strikeLine(cx, 'caption: "dorsolateral hippocampal cortex"', 'rw-cx-slate-strike', { from: 4 }));
+    'caption: "dorsolateral hippocampal cortex"',
+    'DLPFC: dorsolateral prefrontal cortex',
+  ], { h: 0.22, froms: [4, 4, 4, 4, 4], maxW: 6.2 });
+  out.push(...sl, strikeLine(sl, 'caption: "dorsolateral hippocampal cortex"', 'rw-sl-slate-strike', { from: 4 }));
   return out;
 }, (l, end) => [
   lab('liv', 'red: cognitive-emotional · green: working memory · pale (black in the book): perception and space', [-0.6, MY + 0.2, 1.45], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 13.2, 13.6) }),
@@ -131,7 +134,7 @@ const railway = set('rw', (l) => {
 // =============================================== kitchen ====================================================================
 // three protocols, each played in its own window of the scene (local time -> protocol time)
 const WINDOWS = Object.freeze([['delay', 13.8, 4.4], ['trace', 18.2, 4.4], ['pilot', 22.6, 4.6]]);
-const KX = [-2.6, 0, 2.6]; const KY = FY;
+const KX = [-2.45, 0, 2.45]; const KY = FY;
 /** The protocol on show at local time l and its own clock (seconds since its cue came on), or null before the first. */
 function protoAt(l) {
   for (let k = WINDOWS.length - 1; k >= 0; k -= 1) { const [name, t0, d] = WINDOWS[k]; if (l >= t0) return { name, t: Math.min(1, (l - t0) / d) * 6 }; }
@@ -142,11 +145,11 @@ const kitchen = set('kt', (l) => {
   const a = pr ? loopAt(pr.t, P) : clamp01((l - 4.8) / 4) * 0.9; const cueOn = pr ? pr.t < P.off : l >= 4.8;
   const out = [floor('kt-floor')];
   ['corridor: object', 'kitchen: value', 'dining: object-value'].forEach((name, k) => {
-    out.push({ id: `kt-fl${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#4b3f33', pos: [KX[k], KY + 0.05, -0.2], size: [2.3, 0.1, 1.6], g: 80, k: 0.4 });
-    out.push({ id: `kt-wall${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#3a332c', pos: [KX[k], (FT + KY + 2.05) / 2, -1.06], size: [2.3, KY + 2.05 - FT, 0.08], g: 120, k: 0.35 });
-    out.push({ ...txt(name, [KX[k], KY + 1.85, -0.9], { h: 0.18, ink: 'gold', font: 'serif' }), id: `kt-n${k}` });
+    out.push({ id: `kt-fl${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#4b3f33', pos: [KX[k], KY + 0.05, -0.2], size: [2.2, 0.1, 1.6], g: 80, k: 0.4 });
+    out.push({ id: `kt-wall${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#3a332c', pos: [KX[k], (FT + KY + 2.05) / 2, -1.06], size: [2.2, KY + 2.05 - FT, 0.08], g: 120, k: 0.35 });
+    out.push({ ...txt(name, [KX[k], KY + 2.35, -0.9], { h: 0.22, ink: 'gold', font: 'serif' }), id: `kt-n${k}` });
   });
-  out.push(...bellHung2('kt-bell', [KX[0], KY + 1.62, -0.3], { r: 0.3, swing: cueOn ? 0.25 * Math.sin(l * 9) : 0, side: -1.35 }));
+  out.push(...bellHung2('kt-bell', [KX[0], KY + 1.62, -0.3], { r: 0.3, swing: cueOn ? 0.25 * Math.sin(l * 9) : 0, side: -1.3 }));
   out.push({ id: 'kt-stove', kind: 'slab', material: 'iron', channel: 1, pos: [KX[1], KY + 0.45, -0.4], size: [0.9, 0.7, 0.6], g: 70 });
   out.push({ ...flame([KX[1], KY + 0.83, -0.4], { g: Math.round(30 + 300 * a), h: 0.15 + 0.5 * a, w: 0.1 + 0.2 * a }), id: 'kt-fire' });
   out.push({ id: 'kt-table', kind: 'slab', material: 'wax', channel: 1, tint: '#7a5634', pos: [KX[2], KY + 0.45, -0.2], size: [1.3, 0.08, 0.8], g: 60 });
@@ -156,18 +159,18 @@ const kitchen = set('kt', (l) => {
   out.push({ id: 'kt-wire', kind: 'tubes', material: 'brass', channel: 2, paths: [[[KX[0] + 0.4, KY + 1.3, -0.995], [KX[1] - 0.3, KY + 1.0, -0.995]], [[KX[1] + 0.3, KY + 1.0, -0.995], [KX[2] - 0.3, KY + 0.8, -0.995]], [[KX[2] + 0.2, KY + 1.5, -0.995], [KX[0] - 0.2, KY + 1.55, -0.995]]], thick: 0.02, g: 90, from: 1 });
   if (a > 0.05) out.push({ ...trail('light', [[KX[0] + 0.4, KY + 1.3, -0.55], [KX[1], KY + 1.0, -0.55], [KX[2] - 0.3, KY + 0.8, -0.55]], { g: Math.round(40 + 200 * a), jitter: 0.04 }), id: 'kt-glow' });
   if (pr && pr.name === 'pilot') out.push({ ...flame([KX[1] + 0.85, KY + 1.4, -0.7], { g: 60, h: 0.18, w: 0.06, mat: 'light' }), id: 'kt-pilot' });
-  out.push(...gauge('kt-g', [3.85, KY + 0.1, -0.2], a, { h: 1.6 }));
-  out.push({ ...txt(`loop ${f2(a)}`, [3.85, KY + 1.95, -0.1], { h: 0.16, ink: 'gold' }), id: 'kt-gv' });
-  out.push({ ...txt('learns at 0.50', [3.85, KY + 0.1 + 0.8 + 0.05, 0.05], { h: 0.11, ink: 'chalk' }), id: 'kt-th' });
+  out.push(...gauge('kt-g', [3.3, KY + 0.1, -0.2], a, { h: 1.6 }));
+  out.push({ ...txt(`loop ${f2(a)}`, [3.3, KY + 1.95, -0.1], { h: 0.22, ink: 'gold' }), id: 'kt-gv' });
+  out.push({ ...txt('learns at 0.50', [3.3 - 0.15 - 0.84, KY + 0.1 + 0.8 + 0.05, 0.05], { h: 0.2, ink: 'chalk' }), id: 'kt-th' });
   out.push(...slateFit('kt-sl', [0, 1.15, -1.5], [
     `delay: bell on at dinner, loop ${f2(V.LOOPS.delay.a)}: learns`,
     `trace gap: bell stops first, ${f2(V.LOOPS.trace.a)}: nothing learned`,
     `pilot light (hippocampus): ${f2(V.LOOPS.pilot.a)}: learns`,
-  ], { h: 0.185, froms: [3, 4, 5] }));
+  ], { h: 0.2, froms: [3, 4, 5], maxW: 6.4 }));
   return out;
 }, (l, end) => [
   lab('cr', 'sensory cortex → amygdala: conditioned reinforcer learning', [-1.3, FY + 1.5, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
-  lab('im', 'amygdala → OFC: incentive motivational learning', [1.3, FY + 1.3, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 6.0, 6.6, 9.0, 9.4) }),
+  lab('im', 'amygdala → OFC: incentive motivational learning', [1.3, FY + 0.95, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 6.0, 6.6, 9.0, 9.4) }),
   lab('res', 'the loop hums: cognitive-emotional resonance, a feeling', [0, FY + 2.2, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
   lab('pl', 'a small blue pilot light: the hippocampus holds the loop until dinner', [1.2, FY + 2.2, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 23.0, 23.6, 26.6, 27.0) }),
   lab('brk', 'the analogy breaks: categories are distributed cell patterns, not rooms', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(26.8) }),

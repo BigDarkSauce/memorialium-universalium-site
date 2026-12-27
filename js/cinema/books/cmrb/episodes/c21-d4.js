@@ -11,14 +11,21 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, txt, FLOOR_Y, board, strike, cam, clamp01, cloud, ground, onFloor, stake, honeycomb } from './c21-kit.js';
+import { set, lab, win, txt, FLOOR_Y, boardUp as board, rod, FT, phonedPlay, strike, cam, clamp01, cloud, ground, onFloor, stake, honeycomb } from './c21-kit.js';
 import * as V from './c21-values.js';
 import { PROOFS as ALL } from './c21-rigor.js';
 import { shots } from './c21-play.js';
 
 const { f1, f2, f3, list } = V;
 
-export const PLAY = Object.freeze({
+/** What a phone shows per caption (c17-kit phonePlan): a named frame [look, span] per caption, arriving 0.8 s after it starts. */
+const PHONE = {
+  'remapping-realignment': { O: [[-1.1, -0.9, -2.8], 5.9], S: [[1.18, -0.9, -2.8], 5.85], plan: ['o', 'o', 'o', 'o', 's', 's'] },
+  'medial-septum': { O: [[-1.5, -0.2, -1.4], 4.3], S: [[2.85, -0.3, -1.0], 4.0], plan: ['o', 'o', 's', 'o', 'o', 's'] },
+  'kinds-grid': { O: [[-1.35, -0.2, -1.2], 6.0], S: [[1.45, -0.2, -1.2], 6.1], plan: ['o', 'o', 'o', 's', 's'] },
+  'intrinsic-theta': { O: [[-2.6, -0.2, -0.6], 4.4], S: [[2.3, -0.2, -1.0], 4.4], plan: ['o', 'o', 'o', 's', 's', 's'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c21d4',
   title: 'Remapping, theta and three kinds of model',
   scenes: [
@@ -67,7 +74,7 @@ export const PLAY = Object.freeze({
       id: 'intrinsic-theta', dur: 26, title: 'A press that inks, then prints',
       beats: [
         { at: 0.4, say: 'Theta separates reading out from reading in.' },
-        { at: 4.6, say: 'Read out S_k·z_ki; contrast-enhance; read in the result; repeat.' },
+        { at: 4.6, say: 'Read out Sₖ·zₖᵢ; contrast-enhance; read in the result; repeat.' },
         { at: 8.8, say: 'A uniform pattern is suppressed: a grey plate prints nothing.' },
         { at: 13.0, say: 'Phase precession: a shunting cell, dx/dt = −Ax + (B − x)I, crosses Γ.' },
         { at: 17.2, say: 'Its moment: t* = −ln(1 − Γ(A + I)/(B·I))/(A + I).' },
@@ -125,14 +132,18 @@ const remap = set('rm', (l) => {
   const wind = clamp01((l - 8.8) / 3);
   STK.forEach((p, i) => { const q = onFloor(p, MB); const jx = 0.18 * wind * Math.sin(i * 2.3 + l * 3); out.push(...stake(`rm-s${i}`, q[0] + jx, q[2], { h: 0.55 - 0.25 * wind, pulled: 0.3 * wind * ((i % 3) / 2) })); });
   out.push({ id: 'rm-wind', ...cloud('ash', [MB.c[0], FLOOR_Y + 1.0, MB.c[1]], [2.4, 0.6, 2.2], { g: 160, from: 2 }) });
-  out.push({ id: 'rm-ta', ...txt(`intact: ${f2(V.INACT.before.score)} (ours)`, [MA.c[0], FLOOR_Y + 0.4, MA.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 1 }) });
-  out.push({ id: 'rm-tb', ...txt(`inactivated: ${f2(V.INACT.after.score)} (ours)`, [MB.c[0], FLOOR_Y + 0.4, MB.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 4 }) });
-  out.push(...board('rm-sl', [0, -0.35, -3.7], [
-    `book: gridness ${f2(V.INACTIVATION_BOOK.before.gridness)} → ${f2(V.INACTIVATION_BOOK.after.gridness)},  peak 14.56 → 11.33 Hz`,
-    `our toy: ${f2(V.INACT.before.score)} → ${f2(V.INACT.after.score)}  (arbitrary units)`,
-    'data: 1.12 → 0.09 and 0.6 → 0.047',
-    'head direction tuning appears; back in 6 h',
-  ], { h: 0.15, froms: [3, 4, 5, 5], from: 3, inks: ['gold', 'chalk', 'gold', 'gold'] }));
+  // each score in two lines, held clear of the slate between the floors
+  out.push({ id: 'rm-ta', ...txt(`intact: ${f2(V.INACT.before.score)}`, [MA.c[0] - 0.45, FLOOR_Y + 0.62, MA.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 1 }) });
+  out.push({ id: 'rm-ta2', ...txt('(ours)', [MA.c[0] - 0.45, FLOOR_Y + 0.36, MA.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 1 }) });
+  out.push({ id: 'rm-tb', ...txt(`inactivated: ${f2(V.INACT.after.score)}`, [MB.c[0] + 0.25, FLOOR_Y + 0.62, MB.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 4 }) });
+  out.push({ id: 'rm-tb2', ...txt('(ours)', [MB.c[0] + 0.25, FLOOR_Y + 0.36, MB.c[1] - 2.65], { h: 0.19, ink: 'gold', from: 4 }) });
+  // a narrow slate between the two floors, so a phone can frame it with either one
+  out.push(...board('rm-sl', [0, -0.1, -3.7], [
+    `book: gridness ${f2(V.INACTIVATION_BOOK.before.gridness)} → ${f2(V.INACTIVATION_BOOK.after.gridness)},`, 'peak 14.56 → 11.33 Hz',
+    `our toy: ${f2(V.INACT.before.score)} → ${f2(V.INACT.after.score)}`, '(arbitrary units)',
+    'data: 1.12 → 0.09', 'and 0.6 → 0.047',
+    'head direction', 'tuning appears;', 'back in 6 h',
+  ], { h: 0.17, froms: [3, 3, 4, 4, 5, 5, 5, 5, 5], from: 3, inks: ['gold', 'gold', 'chalk', 'chalk', 'gold', 'gold', 'gold', 'gold', 'gold'] }));
   return out;
 }, (l, end) => [
   lab('realign', 'remapping: places reshuffle; grids shift as a whole', [0, 0.3, 1.6], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.0, 4.6) }),
@@ -143,20 +154,22 @@ const remap = set('rm', (l) => {
 const septum = set('ms', (l) => {
   const oiled = l < 4.6 ? 1 : l < 13.0 ? 1 - clamp01((l - 4.6) / 4) : 0;
   const out = [ground('ms-floor', { tint: '#2f2c28' })];
+  // a stone bench carries the shutters and the drum; the oil can stands on an iron rod from it
+  out.push({ id: 'ms-bench', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4540', pos: [-1.0, (FT - 1.0) / 2, -0.6], size: [6.0, -1.0 - FT, 0.9], g: 120, k: 0.4 });
+  out.push(...rod('ms-can-rod', [-3.6, 0.3, -0.6], { floorY: -1.0 }));
   out.push({ id: 'ms-can', kind: 'slab', material: 'brass', channel: 1, pos: [-3.6, 0.6, -0.6], size: [0.5, 0.6, 0.5], g: 60 });
   out.push({ id: 'ms-oil', kind: 'water', material: 'honey', channel: 2, pos: [-3.6, 0.92, -0.6], radius: 0.2, ripples: 1, g: 40, k: 1 });
   out.push({ id: 'ms-spout', kind: 'bar', material: 'brass', channel: 1, a: [-3.3, 0.7, -0.6], b: [-2.4, 0.3, -0.6], thick: 0.05, g: 20 });
   if (oiled > 0.05) out.push({ id: 'ms-drip', ...cloud('ember', [-2.35, 0.0, -0.6], [0.05, 0.25 * oiled, 0.05], { g: 50 }) });
   // three shutters (wheels) and a drum: their speed falls as the oil stops
   [0, 1, 2].forEach((i) => out.push({ id: `ms-sh${i}`, kind: 'gear', material: 'iron', channel: 2, pos: [-1.6 + i * 1.0, -0.6, -0.6], radius: 0.38, teeth: 10, angle: l * (0.6 + 2.4 * oiled) * (i + 1) * 0.5, thick: 0.12, g: 90 }));
-  out.push({ id: 'ms-drum', kind: 'disc', material: 'brass', channel: 1, pos: [1.6, -0.6, -0.6], radius: 0.45, thick: 0.3, g: 80, from: 1 });
+  out.push({ id: 'ms-drum', kind: 'disc', material: 'brass', channel: 1, pos: [1.6, -0.53, -0.6], radius: 0.45, thick: 0.3, g: 80, from: 1 });
   out.push({ id: 'ms-beat', ...txt(oiled > 0.5 ? 'theta 6-10 Hz' : 'theta slows', [1.6, 0.15, -0.3], { h: 0.16, ink: 'gold', from: 1 }) });
-  out.push({ id: 'ms-p1', ...txt('6-12 Hz (PDF 603)', [3.5, 0.9, -1.2], { h: 0.15, ink: 'chalk', from: 1 }) });
-  out.push({ id: 'ms-p2', ...txt('6-10 Hz (PDF 631, active)', [3.5, 0.55, -1.2], { h: 0.15, ink: 'gold', from: 1 }) });
-  out.push({ id: 'ms-d1', ...txt('delta "104 Hz"', [3.5, 0.05, -1.2], { h: 0.16, ink: 'chalk', from: 5 }) });
-  out.push({ id: 'ms-ds', ...strike('ms-ds', [3.5, 0.05, -1.2], 'delta "104 Hz"', 0.16, { from: 5 }) });
-  out.push({ id: 'ms-d2', ...txt('= 1-4 Hz', [3.5, -0.3, -1.2], { h: 0.16, ink: 'gold', from: 5 }) });
-  out.push(...board('ms-sl', [-0.4, 1.3, -2.2], [
+  // the printed rates and the misprint, on a slate of their own
+  const pb = board('ms-pb', [3.5, 0.3, -1.2], ['6-12 Hz (once)', '6-10 Hz (later, active)', 'delta "104 Hz"', '= 1-4 Hz'], { h: 0.15, froms: [1, 1, 5, 5], from: 1, inks: ['chalk', 'gold', 'chalk', 'gold'] });
+  const pbl = pb.find((q) => q.text === 'delta "104 Hz"');
+  out.push(...pb, { ...strike('ms-pb-slate-st', pbl.pos, 'delta "104 Hz"', 0.15, { from: 5 }), id: 'ms-pb-slate-st' });
+  out.push(...board('ms-sl', [-1.45, 1.3, -2.2], [
     `leak A = ${V.LEAKS[0]}: peak ${f3(V.LEAKY[0].peak)}, window ${f1(V.LEAKY[0].window)} cm`,
     `leak A = ${V.LEAKS[1]}: peak ${f3(V.LEAKY[1].peak)}, window ${f1(V.LEAKY[1].window)} cm`,
     'book run: gridness 1.13 → −0.46',
@@ -164,12 +177,12 @@ const septum = set('ms', (l) => {
   ], { h: 0.15, froms: [3, 3, 3, 4], from: 3 }));
   return out;
 }, (l, end) => [
-  lab('stop', 'the oiler stops: shutters stick and the drum slows, one cause for both', [-1.0, 0.6, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 12.4, 13.0) }),
-  lab('brk', 'oil is a crude stand-in for acetylcholine acting on many channels', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('stop', 'the oiler stops: shutters stick and the drum slows, one cause for both', [-1.0, 0.6, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 8.8) }),
+  lab('brk', 'oil is a crude stand-in for acetylcholine acting on many channels', [2.85, -1.3, 1.5], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 // ---- kinds-grid ------------------------------------------------------------------------------------------------------------
-const LOOMS = [{ x: -3.4, name: 'SOM: any angles, learned' }, { x: 0, name: 'interference: exactly 3 at 60°' }, { x: 3.4, name: 'attractor: tuned 2D weights' }];
+const LOOMS = [{ x: -3.0, name: 'SOM: any angles, learned' }, { x: 0, name: 'interference: exactly 3 at 60°' }, { x: 3.0, name: 'attractor: tuned 2D weights' }];
 const looms = set('kg', (l) => {
   const out = [ground('kg-floor', { tint: '#3a3430' })];
   LOOMS.forEach((lm, i) => {
@@ -178,14 +191,15 @@ const looms = set('kg', (l) => {
     out.push({ id: `kg-w${i}`, kind: 'tubes', material: 'thread', channel: 2, paths: warp, thick: 0.012, g: 90, straight: true, from: 1 });
     const cloth = i === 1 && l >= 8.8 ? V.PEAK_45 : V.PEAK_HEX;
     out.push({ id: `kg-c${i}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.045, points: cloth.map(([x, y]) => [lm.x - 0.9 + x * 0.018, -1.5 + y * 0.022, -0.5]), g: 60, from: 1 });
-    out.push({ id: `kg-n${i}`, ...txt(lm.name, [lm.x, 1.25, -0.4], { h: 0.14, ink: 'gold', from: 1 }) });
+    out.push({ id: `kg-n${i}`, ...txt(lm.name, [lm.x, 1.25, -0.4], { h: 0.16, ink: 'gold', from: 1 }) });
   });
-  out.push({ id: 'kg-jam', ...txt(`45°: gridness ${f2(V.SCORE_45)}, the cloth tangles`, [0, -1.35, 0.5], { h: 0.16, ink: 'chalk', from: 2 }) });
-  out.push(...board('kg-sl', [0, 1.65, -2.2], [
-    'SOM: isotropic inhibition; asymmetry only in 1D rings',
-    'interference: no stage suppresses weaker meetings',
-    'Kropff-Treves: grids anywhere, algorithmic normalization',
-  ], { h: 0.14, froms: [1, 2, 4], from: 1 }));
+  out.push({ id: 'kg-jam', ...txt(`45°: gridness ${f2(V.SCORE_45)},`, [0, -1.15, 0.5], { h: 0.16, ink: 'chalk', from: 2 }) });
+  out.push({ id: 'kg-jam2', ...txt('the cloth tangles', [0, -1.4, 0.5], { h: 0.16, ink: 'chalk', from: 2 }) });
+  out.push(...board('kg-sl', [0, 2.4, -2.2], [
+    'SOM: isotropic inhibition;', 'asymmetry only in 1D rings',
+    'interference: no stage', 'suppresses weaker meetings',
+    'Kropff-Treves: anywhere,', 'algorithmic normalization',
+  ], { h: 0.17, froms: [1, 1, 2, 2, 4, 4], from: 1 }));
   return out;
 }, (l, end) => [
   lab('brk', 'models are not built by weavers: what each loom needs is its model\'s assumption', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(18.0) }),
@@ -196,7 +210,10 @@ const PX = -2.6;
 const press = set('it', (l) => {
   const cyc = (l % 2.4) / 2.4; const down = cyc > 0.6 ? Math.sin(((cyc - 0.6) / 0.4) * Math.PI) : 0;
   const out = [ground('it-floor', { tint: '#2f2c28' })];
-  out.push({ id: 'it-bed', kind: 'slab', material: 'iron', channel: 1, pos: [PX, -1.3, -0.6], size: [2.2, 0.3, 1.2], g: 120 });
+  // the press: a bed on the floor, two iron columns and a crossbeam that carries the screw
+  out.push({ id: 'it-bed', kind: 'slab', material: 'iron', channel: 1, pos: [PX, (FT - 1.15) / 2, -0.6], size: [2.2, -1.15 - FT, 1.2], g: 120 });
+  [-1, 1].forEach((k, i) => out.push({ id: `it-col${i}`, kind: 'bar', material: 'iron', channel: 1, a: [PX + k * 1.06, -1.15, -0.6], b: [PX + k * 1.06, 1.44, -0.6], thick: 0.04, g: 30 }));
+  out.push({ id: 'it-beam', kind: 'slab', material: 'iron', channel: 1, pos: [PX, 1.5, -0.6], size: [2.3, 0.12, 0.2], g: 40 });
   out.push({ id: 'it-plat', kind: 'slab', material: 'iron', channel: 1, pos: [PX, 0.2 - 0.9 * down, -0.6], size: [2.0, 0.2, 1.0], g: 100 });
   out.push({ id: 'it-screw', kind: 'bar', material: 'iron', channel: 1, a: [PX, 0.3 - 0.9 * down, -0.6], b: [PX, 1.4, -0.6], thick: 0.08, g: 30 });
   const grey = l >= 8.8 && l < 13.0;
@@ -219,7 +236,7 @@ const press = set('it', (l) => {
   return out;
 }, (l, end) => [
   lab('grey', 'a uniform plate: the squeegee clears it all', [PX, 0.2, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
-  lab('brk', 'no outside clock: the rhythm emerges when inhibition is slow', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('brk', 'no outside clock: the rhythm emerges when inhibition is slow', [2.3, -1.3, 1.5], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 export function makeEpisode({ glyph, n } = {}) {

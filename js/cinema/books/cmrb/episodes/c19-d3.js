@@ -25,7 +25,8 @@ const FY = FLOOR_Y;
 const PHONE = {
   'search-vps': { w: [[-0.22, -0.2, -0.6], 7.8], S: [[0, 1.35, -2.9], 4.6], plan: ['w', 's', 's', 'w', 'w', 'w', 'w', 'w'] },
   'synchronized-feature': { w: [[-1.07, 0, -0.2], 9.5], S: [[-3.1, 1.5, -0.8], 5.6], plan: ['w', 'w', 's', 's', 's', 'w', 'w'] },
-  'dog-eats-dog': { w: [[0.4, -0.2, -0.4], 8.6], plan: ['w', 'w', 'w', 'w', 'w'] },
+  // dog-eats-dog: the bead strings and their combs (with the slate above them), then the gauges and the feeling, each legible
+  'dog-eats-dog': { w: [[-1.3, 0.0, -0.4], 5.4], g: [[3.3, -0.4, -0.4], 3.7], plan: ['w', 'g', 'w', 'g', 'w'] },
 };
 export const PLAY = phonedPlay(PHONE, {
   id: 'c19d3',
@@ -171,16 +172,16 @@ const dogs = set('dd', (l) => {
   words.forEach((wd, k) => out.push({ ...txt(wd, [-2.4 + 1.0 * k, FY + 0.76, 0.78], { h: 0.2, ink: 'gold' }), id: `dd-w${k}-${wd}` }));
   out.push(...comb('dd-c0', -2.4, w === 0 ? FY + 1.35 : FY + 2.3, w === 0 ? 0.2 : -0.85, 1, { step: 1.0 }));
   out.push(...comb('dd-c1', -2.4, w === 1 ? FY + 1.35 : FY + 2.6, w === 1 ? 0.2 : -0.85, 3, { step: 1.0 }));
-  out.push({ ...txt('chunk DOG', [-3.4, w === 0 ? FY + 1.35 : FY + 2.3, 0.25], { h: 0.13, ink: 'chalk' }), id: 'dd-cn0' });
-  out.push({ ...txt('chunk DOG EATS DOG', [0.9, w === 1 ? FY + 1.35 : FY + 2.6, 0.25], { h: 0.13, ink: 'chalk' }), id: 'dd-cn1' });
-  out.push(...gauge('dd-g0', [1.8, FY + 0.1, 0.3], x[0], { h: 1.2, mat: w === 0 ? 'gold' : 'brass' }), ...gauge('dd-g1', [2.3, FY + 0.1, 0.3], x[1], { h: 1.2, mat: w === 1 ? 'gold' : 'brass' }));
-  out.push({ ...txt(`${f3(x[0])}  ${f3(x[1])}`, [2.05, FY + 1.5, 0.4], { h: 0.13, ink: 'gold' }), id: 'dd-gv' });
+  out.push({ ...txt('chunk DOG', [-3.2, w === 0 ? FY + 1.35 : FY + 2.3, 0.25], { h: 0.15, ink: 'chalk' }), id: 'dd-cn0' });
+  out.push({ ...txt('chunk DOG EATS DOG', [0.25, w === 1 ? FY + 1.35 : FY + 2.6, 0.25], { h: 0.15, ink: 'chalk' }), id: 'dd-cn1' });
+  out.push(...gauge('dd-g0', [2.0, FY + 0.1, 0.3], x[0], { h: 1.2, mat: w === 0 ? 'gold' : 'brass' }), ...gauge('dd-g1', [2.5, FY + 0.1, 0.3], x[1], { h: 1.2, mat: w === 1 ? 'gold' : 'brass' }));
+  out.push({ ...txt(`${f3(x[0])}  ${f3(x[1])}`, [2.25, FY + 1.5, 0.4], { h: 0.15, ink: 'gold' }), id: 'dd-gv' });
   if (feel) {
-    out.push({ id: 'dd-warm', kind: 'water', material: 'honey', channel: 2, pos: [3.4, FY + 0.3, 0.2], radius: 0.4, ripples: 0.2, g: 60, alpha: w === 0 ? 1 : 0.3 });
-    out.push({ ...cloud('ash', [3.4, FY + 1.0, -0.4], [0.6, 0.4, 0.3], { g: w === 1 ? 160 : 20 }), id: 'dd-cold' });
-    out.push({ ...txt(w === 1 ? 'a different drive: a wary feeling' : 'warmth', [3.4, FY + 1.5, 0.3], { h: 0.14, ink: 'gold', font: 'serif' }), id: `dd-f${w}` });
+    out.push({ id: 'dd-warm', kind: 'water', material: 'honey', channel: 2, pos: [3.5, FY + 0.3, 0.2], radius: 0.4, ripples: 0.2, g: 60, alpha: w === 0 ? 1 : 0.3 });
+    out.push({ ...cloud('ash', [3.5, FY + 1.0, -0.4], [0.6, 0.4, 0.3], { g: w === 1 ? 160 : 20 }), id: 'dd-cold' });
+    out.push({ ...txt(w === 1 ? 'a different drive: a wary feeling' : 'warmth', [3.3, FY + 1.5, 0.3], { h: 0.15, ink: 'gold', font: 'serif' }), id: `dd-f${w}` });
   }
-  out.push(...slateFit('dd-sl', [0, 2.85, -1.8], ['prototype attention: feature-category resonance', 'surface attention: surface-shroud resonance', 'motivated attention: cognitive-emotional resonance'], { h: 0.14, from: 4, w: 6.4 }));
+  out.push(...slateFit('dd-sl', [-1.2, 2.85, -1.8], ['prototype attention: feature-category resonance', 'surface attention: surface-shroud resonance', 'motivated attention: cognitive-emotional resonance'], { h: 0.15, from: 4 }));
   return out;
 }, (l, end) => [
   lab('mask', 'the longer list chunk masks the word it contains', [-1.0, FY + 2.2, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
