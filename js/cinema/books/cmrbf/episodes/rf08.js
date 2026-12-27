@@ -18,7 +18,7 @@ export const HOLD = Object.freeze({
   id: 'share', start: START, dials: DIALS, title: 'Share or choose', grains: true,
   goal: 'Find the inhibition a at which sharing turns into choosing: below it both starts end at one point, above it they end at different winners.',
   judge, readout, layout: (state) => holdLayout(state),
-  camera: Object.freeze({ pos: [-2.5, 0.5, 7.8], look: [-2.5, -0.7, 0], span: 6.4, phone: Object.freeze({ look: [-2.6, -0.75, 0.1], span: 5.8 }) }),
+  camera: Object.freeze({ pos: [-2.5, 0.5, 7.8], look: [-2.5, -0.7, 0], span: 6.4, phone: Object.freeze({ look: [-2.45, 0.6, 0.1], span: 6.0 }) }),
 });
 
 export const SETS = Object.freeze(gateLabels({ ...SETS1, ...SETS2 }, PLAY));

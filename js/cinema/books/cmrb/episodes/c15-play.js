@@ -14,7 +14,7 @@
  */
 import { indexOf, part } from '../../../dive-kit.js';
 import * as V from './c15-values.js';
-import { cam, S3, shot } from './c15-kit.js';
+import { cam, S3, shot, phonedAt } from './c15-kit.js';
 
 const { f1, f2, f3, sgn } = V;
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
@@ -33,7 +33,8 @@ export const PLAY = Object.freeze(keyed({
         { at: 18.0, say: 'The mould was widened twice: 2D to 3D, then into layers.' },
         { at: 22.4, say: 'It could have cracked. The laminar cast also solved attention.' },
       ],
-      camera: [cam(0, [0.0, 1.6, 9.4], [0, 0.0, 0], 10), cam(14, [-1.4, 2.2, 8.6], [-0.4, -0.2, 0], 10), cam(28, [0.4, 1.6, 9.2], [0.2, 0.1, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.6, 9.4], [0, 0.0, 0], 10), cam(14, [-1.4, 2.2, 8.6], [-0.4, -0.2, 0], 10), cam(28, [0.4, 1.6, 9.2], [0.2, 0.1, 0], 10)],
+        [[0, [-2.3, 0.0, 0], 4.6], [4.8, [-2.3, -0.9, 0], 4.2], [9.2, [2.7, -0.9, 0], 4.6], [13.6, [-2.3, -0.9, 0], 4.2], [18.8, [-0.25, 1.2, -1.6], 5.6], [22.4, [-1.9, -0.9, 0], 4.8]]),
       shots: [S3, shot(5.0), shot(9.4), shot(18.2), shot(22.6)],
     },
     {
@@ -47,7 +48,8 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'Discounting the illuminant keeps that shift small. V2 completes, V4 shows.' },
         { at: 26.6, say: 'Three uncertainties are resolved before stable surfaces exist.' },
       ],
-      camera: [cam(1.6, [3.2, 1.2, 8.6], [0, -0.1, 0], 9.5), cam(15, [1.0, 2.4, 8.4], [0, -0.2, 0], 9.5), cam(30, [0.0, 4.6, 6.6], [0, -0.6, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [3.2, 1.2, 8.6], [0, -0.1, 0], 9.5), cam(15, [1.0, 2.4, 8.4], [0, -0.2, 0], 9.5), cam(30, [0.0, 4.6, 6.6], [0, -0.6, 0], 9.5)],
+        [[0, [-0.1, -0.3, 0], 6.6], [5.4, [2.6, 1.4, -0.9], 4.8], [9.2, [0.4, -0.5, 0.3], 6.4], [13.6, [0.3, -0.4, 0], 5.2], [18.0, [0.3, 0.3, 0], 5.2], [22.4, [0.3, -0.8, 0.5], 5.6], [26.6, [-2.6, 1.95, -0.9], 4.0]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6)],
     },
     {
@@ -62,7 +64,8 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.8, say: `Three pins each: ${V.C3.total} crossings, ${V.C3.false} false. Ten pins: ${V.C10.false} false.`, concept: 'the Correspondence Problem' },
         { at: 31.0, say: 'Several constraints, at several stages, must find the right ones.' },
       ],
-      camera: [cam(1.6, [0.0, 3.6, 8.0], [0, -0.6, -1.0], 9.5), cam(18, [0.5, 3.3, 8.2], [0.2, -0.5, -1.0], 9.5), cam(34, [0.0, 2.6, 8.6], [0, -0.4, -1.2], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 3.6, 8.0], [0, -0.6, -1.0], 9.5), cam(18, [0.5, 3.3, 8.2], [0.2, -0.5, -1.0], 9.5), cam(34, [0.0, 2.6, 8.6], [0, -0.4, -1.2], 9.5)],
+        [[0, [0, -1.0, 0.6], 4.6], [5.4, [0, 1.0, -4.8], 6.4], [22.4, [0.3, -0.3, -2.2], 6.4], [26.8, [0, -1.1, -0.6], 4.6], [31.0, [0, 1.0, -4.8], 6.4]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'standard small-angle geometry, not in the book', up: 0.86 },
     },
@@ -77,7 +80,8 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: `Equal beads cannot be told apart: all nine tie at ${f2(V.TIE)}.` },
         { at: 26.8, say: 'The filter lives in V2 layer 2/3, inside bipole grouping.' },
       ],
-      camera: [cam(1.6, [0.6, 3.4, 9.4], [0.6, 0.2, -0.4], 10.5), cam(16, [1.2, 3.0, 9.6], [0.8, 0.2, -0.4], 10.5), cam(32, [0.8, 2.4, 10.0], [0.8, 0.2, -0.2], 10.5)],
+      camera: phonedAt([cam(1.6, [0.6, 3.4, 9.4], [0.6, 0.2, -0.4], 10.5), cam(16, [1.2, 3.0, 9.6], [0.8, 0.2, -0.4], 10.5), cam(32, [0.8, 2.4, 10.0], [0.8, 0.2, -0.2], 10.5)],
+        [[0, [0, 0.35, 0], 7.0], [18.6, [4.1, 1.0, 0.45], 3.8], [26.8, [0, 0.35, 0], 7.0]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our toy: support = matches in a plane; network gains 1.5 and 6', up: 0.86 },
     },
@@ -92,7 +96,8 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: `A copy with no rival survives everywhere, and closes ${V.NS.closed.length} outlines.`, concept: 'DaVinci stereopsis' },
         { at: 26.8, say: 'Thick bar near, thin bar far: one eye\'s edge found its depth.' },
       ],
-      camera: [cam(1.6, [3.0, 2.0, 8.6], [0, 0.0, 0], 10), cam(16, [1.0, 2.4, 8.8], [0, 0.0, 0], 10), cam(32, [0.0, 1.0, 9.6], [0, 0.1, 0], 10)],
+      camera: phonedAt([cam(1.6, [3.0, 2.0, 8.6], [0, 0.0, 0], 10), cam(16, [1.0, 2.4, 8.8], [0, 0.0, 0], 10), cam(32, [0.0, 1.0, 9.6], [0, 0.1, 0], 10)],
+        [[0, [2.4, 2.45, -0.6], 4.8], [4.8, [0.2, 0.4, 0], 9.0]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our geometry of the Nakayama-Shimojo display, five planes', up: 0.86 },
     },
@@ -108,7 +113,8 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.8, say: `σ = 0.5: ${f2(V.SMALL.curvature)}, two summits at ±${f3(V.SMALL.peaks[1])}: rivalry.` },
         { at: 31.2, say: 'Your turn: move a pin, and choose the scale.' },
       ],
-      camera: [cam(1.6, [0.0, 1.6, 9.6], [0, 0.0, 0], 10), cam(18, [0.0, 1.2, 9.2], [0, 0.1, 0], 10), cam(36, [0.0, 1.8, 9.8], [0, 0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.6, 9.6], [0, 0.0, 0], 10), cam(18, [0.0, 1.2, 9.2], [0, 0.1, 0], 10), cam(36, [0.0, 1.8, 9.8], [0, 0.2, 0], 10.5)],
+        [[0, [-2.7, -0.6, 0], 4.6], [5.4, [0, 1.75, -0.7], 5.0], [18.0, [-2.7, -0.5, 0], 4.6], [27.4, [2.9, -0.4, 0], 4.8]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'standard calculus; sand stands for Gaussian profiles', up: 0.86 },
       hold: { at: 33.6, id: 'lanterns' },

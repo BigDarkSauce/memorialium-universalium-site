@@ -75,7 +75,8 @@ export function hearth(id, c, orient, burn, { from, to } = {}) {
     const o = -0.36 + 0.24 * k;
     logs.push(orient === 'V'
       ? { id: `${id}-l${k}`, kind: 'bar', material: 'wood', channel: 1, a: [x + o, y + 0.12, z], b: [x + o, y + 0.95, z], thick: 0.06, g: 18, ...sh(from, to) }
-      : { id: `${id}-l${k}`, kind: 'bar', material: 'wood', channel: 1, a: [x - 0.5, y + 0.25 + 0.22 * k, z], b: [x + 0.5, y + 0.25 + 0.22 * k, z], thick: 0.06, g: 18, ...sh(from, to) });
+      // laid one on another (each log rests on the one below, the lowest on the base)
+      : { id: `${id}-l${k}`, kind: 'bar', material: 'wood', channel: 1, a: [x - 0.5, y + 0.16 + 0.12 * k, z], b: [x + 0.5, y + 0.16 + 0.12 * k, z], thick: 0.06, g: 18, ...sh(from, to) });
   }
   const b = clamp01(burn);
   return [
@@ -86,3 +87,42 @@ export function hearth(id, c, orient, burn, { from, to } = {}) {
     { ...cloud('ash', [x, y + 0.14, z + 0.2], [1.0, 0.08, 0.3], { g: Math.round(20 + 120 * (1 - b)), ...sh(from, to) }), id: `${id}-ash` },
   ];
 }
+
+// ---- standing pieces (the repair: every object stands on the floor or on something that does; added, nothing above changed
+// except the horizontal hearth's logs, which now lie on one another) ------------------------------------------------------
+import { slateOn, ownSet, rod, FT, easel } from './c14-kit.js';
+import { shelf as woodShelf } from './c09-kit.js';
+import { chalkBoard } from './c03-kit.js';
+export { slateOn, ownSet, rod, FT, easel, woodShelf, chalkBoard };
+export { phonedAt } from './c04-parts.js';
+/** A block standing on the floor whose top face is at topY (a table, a bench or a wall seen from the front). */
+export const block = (id, x, z, topY, w, d, { tint = '#2c2824', mat = 'stone', from, to, alpha } = {}) => ({ id, kind: 'slab', material: mat, channel: 1, tint, pos: [x, (topY + FT) / 2, z], size: [w, topY - FT, d], g: 160, k: 0.4, ...sh(from, to), ...al(alpha) });
+/**
+ * Straight thread segments [a, b] cut where they pass through something: `gaps` are functions of a segment giving the parameter
+ * u (0..1) where it meets an obstacle and the half-gap du there, or null. The drawn line is the same; only the cut leaves room.
+ */
+export function cutSegs(segs, gaps) {
+  const out = [];
+  for (const [a, b] of segs) {
+    const cuts = gaps.map((g) => g(a, b)).filter(Boolean).sort((p, q) => p[0] - q[0]);
+    let u0 = 0; const at = (u) => a.map((v, i) => v + (b[i] - v) * u);
+    for (const [u, du] of cuts) { if (u - du > u0) out.push([at(u0), at(u - du)]); u0 = Math.max(u0, u + du); }
+    if (u0 < 1) out.push([at(u0), b]);
+  }
+  return out;
+}
+/** A gap where a segment crosses the plane z = z0 (a glass plate of half-thickness half). */
+export const plateGap = (z0, half = 0.04) => (a, b) => { const dz = b[2] - a[2]; if (Math.abs(dz) < 1e-9) return null; const u = (z0 - a[2]) / dz; return u > 0 && u < 1 ? [u, half / Math.abs(dz)] : null; };
+/** A gap where a segment comes within r of an upright rod at (x, z) (a pin or a post), or ends at it. */
+export const rodGap = (x, z, r = 0.07) => (a, b) => {
+  const dx = b[0] - a[0]; const dz = b[2] - a[2]; const L2 = dx * dx + dz * dz; if (L2 < 1e-12) return null;
+  const u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / L2)); const d = Math.hypot(a[0] + u * dx - x, a[2] + u * dz - z);
+  if (d > r) return null; const du = Math.sqrt(r * r - d * d) / Math.sqrt(L2); return [u, du];
+};
+/** The lantern with a brass foot plate under its post, so it stands on a table or the floor. */
+export const lanternOn = (id, p, o = {}) => [...lantern(id, p, o), { id: `${id}-foot`, kind: 'slab', material: 'brass', channel: 1, pos: [p[0], p[1] + 0.02, p[2]], size: [0.3, 0.04, 0.3], g: 20, ...sh(o.from, o.to) }];
+/** A funnel the right way up: a brass bowl, mouth up (its rim at p), and the spout below its bottom. */
+export const funnelUp = (id, p, { r = 0.24, from, to } = {}) => [
+  { id: `${id}-b`, kind: 'bowl', material: 'brass', channel: 1, pos: p, radius: r, depth: r * 0.9, g: 40, ...sh(from, to) },
+  { id: `${id}-s`, kind: 'bar', material: 'brass', channel: 1, a: [p[0], p[1] - r * 0.9, p[2]], b: [p[0], p[1] - r * 0.9 - 0.18, p[2]], thick: 0.03, g: 12, ...sh(from, to) },
+];

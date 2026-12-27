@@ -3,7 +3,7 @@
  * kit. Every angle, count and bead strength is drawn from ./c15-values.js (js/core/cmrb stereo, c15-depth): the crossings
  * are the intersections of the drawn threads, the bead sizes the plane supports, their glow the filter network's activities.
  */
-import { set, lab, win, ease, clamp01, txt, slate, floor, FLOOR_Y, strike, trail, cloud, lantern, threads, pin, shelf } from './c15-kit.js';
+import { ownSet as set, lab, win, ease, clamp01, txt, floor, FLOOR_Y, strike, trail, cloud, lantern, threads, pin, shelf, lanternOn, slateOn, woodShelf, block, cutSegs, plateGap, rodGap, FT } from './c15-kit.js';
 import * as V from './c15-values.js';
 
 const { f2, f3 } = V;
@@ -23,13 +23,15 @@ const relief = set('rl', (l) => {
     out.push({ id: 'rl-top', kind: 'slab', material: 'wax', channel: 2, tint: '#e9b072', pos: [RX - 0.15 * w, FLOOR_Y + 0.85, 0], size: [w * 0.45, 0.3, 0.7], g: 140, k: 0.7, to: 4 });
   }
   for (let k = 0; k < 4; k += 1) out.push({ id: `rl-ly${k}`, kind: 'slab', material: 'wax', channel: 2, tint: ['#c47a3e', '#d98a4a', '#e39c5e', '#efb57a'][k], pos: [RX, FLOOR_Y + 0.46 + 0.13 * k, 0], size: [w, 0.09, 1.1 - 0.08 * k], g: 90, k: 0.6, from: 4 });
+  // the three trays lie on the ledges of one wooden wall shelf, still out of line with each other
+  out.push(...woodShelf('rl-rack', { x: [TX - 1.45, TX + 1.4], ys: [0, 1, 2].map((k) => FLOOR_Y + 0.32 + 0.55 * k), z: 0, d: 1.2, top: FLOOR_Y + 1.62, floorY: FT, from: 2 }));
   ['outline', 'paint', 'height'].forEach((name, k) => {
     out.push({ id: `rl-tray${k}`, kind: 'slab', material: 'glass', channel: 1, pos: [TX + [-0.35, 0.3, -0.1][k], FLOOR_Y + 0.35 + 0.55 * k, [0.2, -0.25, 0.1][k]], size: [1.7, 0.06, 1.1], g: 110, from: 2 });
     out.push({ ...txt(name, [TX + 1.45, FLOOR_Y + 0.42 + 0.55 * k, 0.5], { h: 0.2, ink: 'gold', font: 'serif', from: 2 }), id: `rl-tn${k}` });
   });
   out.push({ id: 'rl-tray0-mark', kind: 'tubes', material: 'chalk', channel: 2, paths: [[[TX - 1.05, FLOOR_Y + 0.4, -0.25], [TX + 0.35, FLOOR_Y + 0.4, -0.25], [TX + 0.35, FLOOR_Y + 0.4, 0.55], [TX - 1.05, FLOOR_Y + 0.4, 0.55], [TX - 1.05, FLOOR_Y + 0.4, -0.25]]], thick: 0.02, g: 40, from: 2 });
   out.push({ id: 'rl-paint', kind: 'water', material: 'ink', channel: 2, pos: [TX + 0.3, FLOOR_Y + 0.93, -0.25], radius: 0.4, ripples: 0.2, g: 120, from: 2 });
-  out.push(...slate([0.2, 2.75, -1.6], ['2D BCS/FCS 1984-88 · FACADE from 1987', 'laminar 1997, 1999 · 3D LAMINART 2003, 2005'], { h: 0.17, from: 3, froms: [3, 3] }).map((p, i) => ({ ...p, id: `rl-tl${i}` })));
+  out.push(...slateOn('rl-tl', [0.2, 2.75, -1.6], ['2D BCS/FCS 1984–88 · FACADE from 1987', 'laminar 1997, 1999 · 3D LAMINART 2003, 2005'], { h: 0.17, from: 3, froms: [3, 3] }));
   return out;
 }, (l, end) => [
   lab('one', 'one pour: outline, tint and height together', [RX, FLOOR_Y + 1.35, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 13.0, 13.4) }),
@@ -49,7 +51,8 @@ function rims(k) {
   return [[[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], [x0, y, z0]]];
 }
 const trays = set('ty', (l) => {
-  const out = [floor('ty-floor')];
+  // the five glass trays lie on the ledges of a wooden wall shelf (the offset tray still sits off the stream)
+  const out = [floor('ty-floor'), ...woodShelf('ty-rack', { x: [-1.35, 2.95], ys: [0, 1, 2, 3, 4].map((k) => TRAY_Y(k) - 0.02), z: 0, d: 1.2, top: TRAY_Y(4) + 0.3, floorY: FT })];
   for (let k = 0; k < 5; k += 1) {
     out.push(shelf(`ty-s${k}`, [k === 3 ? 0.8 : 0, TRAY_Y(k), 0], TRAY_W + (k === 3 ? 1.6 : 0), TRAY_D));
     out.push({ id: `ty-r${k}`, kind: 'tubes', material: 'chalk', channel: 2, ...(k === 1 ? { tint: '#c98a6a' } : {}), paths: rims(k), thick: 0.03, g: 70, from: 1 });
@@ -61,8 +64,8 @@ const trays = set('ty', (l) => {
   out.push({ id: 'ty-ice', kind: 'slab', material: 'ice', channel: 2, pos: [0, TRAY_Y(2) + 0.06, 0], size: [1.7, 0.05, 0.9], g: 160, from: 3, to: 4 });
   out.push({ id: 'ty-ice2', kind: 'slab', material: 'ice', channel: 2, tint: '#f4fbff', pos: [0, TRAY_Y(4) + 0.06, 0], size: [1.7, 0.05, 0.9], g: 160, from: 4 });
   out.push({ ...trail('light', [[0.1, 1.95, 0.1], [0.05, TRAY_Y(4) + 0.1, 0.1]], { g: 160, jitter: 0.05, from: 4 }), id: 'ty-bright' });
-  out.push(...slate([2.6, 1.55, -0.9], ['boundary = barrier + generator', 'only aligned, closed rims capture'], { h: 0.16, from: 1, froms: [1, 2] }).map((p, i) => ({ ...p, id: `ty-a${i}` })));
-  out.push(...slate([-2.6, 1.95, -0.9], ['1 discount the illuminant', '2 end gaps and end cuts', '3 fuzzy → sharp grouping'], { h: 0.16, from: 5 }).map((p, i) => ({ ...p, id: `ty-b${i}` })));
+  out.push(...slateOn('ty-a', [2.6, 1.55, -0.9], ['boundary = barrier + generator', 'only aligned, closed rims capture'], { h: 0.16, from: 1, froms: [1, 2] }));
+  out.push(...slateOn('ty-b', [-2.6, 1.95, -0.9], ['1 discount the illuminant', '2 end gaps and end cuts', '3 fuzzy → sharp grouping'], { h: 0.16, from: 5 }));
   return out;
 }, (l, end) => [
   lab('gap', 'broken rim: it leaks, no surface here', [-1.0, TRAY_Y(1) - 0.05, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
@@ -91,33 +94,36 @@ const farZ = (l) => -2.4 - 1.6 * ease((l - 22.8) / 3.0);
 const lanternsThreads = set('lt', (l) => {
   const far = [0, TY, farZ(l)]; const many = l >= 27.0; const pins3 = [-0.8, 0, 0.8].map((x) => [x, TY, -1.6]);
   const out = [
-    floor('lt-floor'),
-    { id: 'lt-table', kind: 'slab', material: 'stone', channel: 1, tint: '#2c2824', pos: [0, TY - 0.05, -0.4], size: [5.2, 0.1, 6.0], g: 200, k: 0.35 },
-    ...lantern('lt-L', LAMP.L), ...lantern('lt-R', LAMP.R),
+    floor('lt-floor', { size: [12, 0.06, 10], pos: [0, FLOOR_Y, -2.5] }),
+    block('lt-table', 0, -0.4, TY, 5.2, 6.0),
+    ...lanternOn('lt-L', LAMP.L), ...lanternOn('lt-R', LAMP.R),
     { id: 'lt-plate', kind: 'slab', material: 'glass', channel: 1, pos: [0, TY + 0.25, PLATE_Z], size: [3.6, 0.5, 0.04], g: 120, k: 0.4 },
   ];
   if (!many) {
     out.push(pin('lt-fix', FIX, { to: 6 }), pin('lt-far', far, { to: 6 }));
     const lamps = [LAMP.L, LAMP.R].map((e) => [e[0], TY + 0.25, e[2]]);
-    out.push(threads('lt-th', lamps.flatMap((e) => [[e, [FIX[0], TY + 0.25, FIX[2]]], [e, [far[0], TY + 0.25, far[2]]]]), { to: 6 }));
+    // each thread leaves its lantern's post, passes the plate and ends at its pin: cut where it goes through them
+    const gaps = [plateGap(PLATE_Z), rodGap(FIX[0], FIX[2]), rodGap(far[0], far[2]), rodGap(LAMP.L[0], LAMP.L[2], 0.09), rodGap(LAMP.R[0], LAMP.R[2], 0.09)];
+    out.push(threads('lt-th', cutSegs(lamps.flatMap((e) => [[e, [FIX[0], TY + 0.25, FIX[2]]], [e, [far[0], TY + 0.25, far[2]]]]), gaps), { to: 6 }));
     const marks = [LAMP.L, LAMP.R].flatMap((e) => [atPlate(e, FIX), atPlate(e, far)]);
     out.push({ id: 'lt-marks', kind: 'spheres', material: 'gold', channel: 3, radius: 0.05, points: marks, g: 90, to: 6 });
   } else {
     out.push(...pins3.map((p, i) => pin(`lt-p${i}`, p, { from: 6 })));
     const segs = [LAMP.L, LAMP.R].flatMap((e) => pins3.map((p) => [[e[0], TY + 0.06, e[2]], [p[0] + (p[0] - e[0]) * 0.25, TY + 0.06, p[2] + (p[2] - e[2]) * 0.25]]));
-    out.push(threads('lt-th3', segs, { from: 6, g: 160 }));
+    const gaps3 = [plateGap(PLATE_Z), ...pins3.map((q) => rodGap(q[0], q[2])), rodGap(LAMP.L[0], LAMP.L[2], 0.09), rodGap(LAMP.R[0], LAMP.R[2], 0.09)];
+    out.push(threads('lt-th3', cutSegs(segs, gaps3), { from: 6, g: 160 }));
     const pts = []; pins3.forEach((a, i) => pins3.forEach((b, j) => { if (i !== j) pts.push(crossing(a, b)); }));
     out.push({ id: 'lt-false', kind: 'spheres', material: 'glass', channel: 2, radius: 0.08, points: pts, g: 60, from: 6 });
     out.push({ id: 'lt-true', kind: 'spheres', material: 'gold', channel: 3, radius: 0.1, points: pins3.map((p) => [p[0], TY + 0.06, p[2]]), g: 40, from: 6 });
   }
-  out.push(...slate([0, 1.0, -4.8], [
+  out.push(...slateOn('lt-sl', [0, 1.0, -4.8], [
     'γ(Z) = 2·atan(I/2Z) ≈ I/Z',
     'δ = I/Z − I/(Z+ΔZ)',
     'δ = I·ΔZ / (Z(Z+ΔZ))   exact',
     `= ${V.e4(V.DISP1.exact)} rad = ${f2(V.DISP1.exactArcmin)}′  ·  I·ΔZ/Z² ≈ ${f2(V.DISP1.approxArcmin)}′`,
     `Z = 2 m: ${f3(V.DISP2.exactArcmin)}′, ${f2(V.QUARTER)}× smaller`,
     `n = 3: ${V.C3.total} crossings, ${V.C3.correct} true, ${V.C3.false} false`,
-  ], { h: 0.2, from: 1, froms: [1, 2, 3, 4, 5, 6] }).map((p, i) => ({ ...p, id: `lt-sl${i}` })));
+  ], { h: 0.2, from: 1, froms: [1, 2, 3, 4, 5, 6] }));
   return out;
 }, (l, end) => [
   lab('eyes', 'two lanterns: the eyes, I apart (drawn wider than 6.5 cm)', [0, TY + 1.15, 1.5], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),
@@ -139,7 +145,8 @@ const rosSegs = () => { const segs = []; for (let j = 0; j < 3; j += 1) segs.pus
 const lineOfSight = set('ls', (l) => {
   const out = [
     floor('ls-floor'),
-    { id: 'ls-back', kind: 'slab', material: 'stone', channel: 1, tint: '#1f1d22', pos: [0, GY(0), -0.35], size: [6.6, 3.9, 0.12], g: 220, k: 0.35 },
+    // a dark board standing on the floor; the threads are pinned flat on its face, the beads strung on them
+    block('ls-back', 0, -0.1, GY(0) + 1.95, 6.6, 0.12, { tint: '#1f1d22' }),
     threads('ls-left', losSegs(), { tint: '#9fd7f0', g: 140 }),
     threads('ls-right', rosSegs(), { tint: '#f0c38a', g: 140 }),
   ];
@@ -151,9 +158,12 @@ const lineOfSight = set('ls', (l) => {
     out.push({ ...txt(String(s), [GX(m.x) + 0.32, GY(m.d) + 0.2, GZ + 0.15], { h: 0.18, ink: 'chalk', from: 3, to: 6 }), id: `ls-s${k}` });
   });
   [0, 4, 8].forEach((k, i) => { const m = V.TR.matches[k]; out.push({ id: `ls-bar${i}`, kind: 'slab', material: 'glass', channel: 2, pos: [GX(m.x), GY(m.d), GZ + 0.1], size: [0.9, 0.1, 0.1], g: 50, from: 6 }); });
-  out.push(...slate([4.1, 1.8, -0.2], ['Phase 2: true 2 · false 1', 'corrected: 3 · 2 · 1'], { h: 0.16, from: 3, froms: [3, 3], w: 2.9 }).map((p, i) => ({ ...p, id: `ls-c${i}` })));
-  out.push({ ...strike('ls-strike', [4.1, 1.8 + 0.13, -0.2 + 0.07 + 0.13], 'Phase 2: true 2 · false 1', 0.16, { from: 3 }) });
-  out.push(...slate([4.1, 0.2, -0.2], [`true  ${f3(V.TR_TRUE)} ${f3(V.TR_MID)}`, `false ${f3(V.TR_ONE)} · ${f3(V.TR_TWO)}`, `all equal: ${f2(V.TIE)} each`], { h: 0.16, from: 4, froms: [4, 4, 5], w: 2.9 }).map((p, i) => ({ ...p, id: `ls-n${i}` })));
+  // two slates on the ledges of one wooden shelf beside the board (an easel each would put one's posts through the other)
+  const SZ = 0.45; const cH = 2 * 0.16 * 1.6 + 0.35; const nH = 3 * 0.16 * 1.6 + 0.35;
+  out.push(...woodShelf('ls-shelf', { x: [4.1 - 1.45, 4.1 + 1.45], ys: [0.2 - nH / 2, 1.8 - cH / 2], z: SZ, d: 0.14, top: 1.8 + cH / 2 - 0.08, floorY: FT, from: 3 }));
+  out.push(...slateOn('ls-c', [4.1, 1.8, SZ], ['Phase 2: true 2 · false 1', 'corrected: 3 · 2 · 1'], { h: 0.16, from: 3, froms: [3, 3], w: 2.9, stand: false }));
+  out.push({ ...strike('ls-strike', [4.1, 1.8 + 0.13, SZ + 0.07 + 0.02], 'Phase 2: true 2 · false 1', 0.16, { from: 3 }) });
+  out.push(...slateOn('ls-n', [4.1, 0.2, SZ], [`true  ${f3(V.TR_TRUE)} ${f3(V.TR_MID)}`, `false ${f3(V.TR_ONE)} · ${f3(V.TR_TWO)}`, `all equal: ${f2(V.TIE)} each`], { h: 0.16, from: 4, froms: [4, 4, 5], w: 2.9, stand: false }));
   out.push({ ...txt('near', [-2.9, GY(2), 0.1], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'ls-near' });
   out.push({ ...txt('far', [-2.9, GY(-2), 0.1], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'ls-far' });
   out.push({ ...txt('d', [-2.9, GY(0), 0.1], { h: 0.2, ink: 'gold' }), id: 'ls-d' });

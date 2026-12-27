@@ -9,7 +9,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, ease, txt, slate, floor, FLOOR_Y, cam, S3, shot, cloud, plotFn } from './c15-kit.js';
+import { ownSet as set, lab, win, ease, txt, floor, FLOOR_Y, cam, S3, shot, phonedAt, cloud, plotFn, slateOn, woodShelf, rod, easel, chalkBoard, block, FT } from './c15-kit.js';
 import { cistern, wheel } from './c04-parts.js';
 import { grid, near, control } from './c15-rigor.js';
 import { gateGap, rivalryRun } from '../../../../core/cmrb/stereo.js';
@@ -36,7 +36,7 @@ export const PLAY = Object.freeze({
         { at: 26.8, say: `Our toy: fast, ${f1(FAST.swapsPerPhase)} swaps a phase; slow, strong, ${SLOW.switchesAtSwaps} of ${SLOW.switches.length} at swaps.` },
         { at: 31.0, say: 'Contrast speeds habituation, as in visual persistence.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 9.6], [0, 0.4, 0], 10), cam(17, [0.6, 1.2, 9.2], [0.3, 0.4, 0], 10), cam(34, [0.0, 1.4, 9.6], [0, 0.5, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0, 0.4, 0], 10), cam(17, [0.6, 1.2, 9.2], [0.3, 0.4, 0], 10), cam(34, [0.0, 1.4, 9.6], [0, 0.5, 0], 10)], [[0, [0, -1, 0], 6.6], [18.6, [-0.3, 1.4, -0.4], 8.2]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our rivalry toy (not the book\'s equations); gate A = 0.5, λ = 1 for the gaps', up: 0.86 },
     },
@@ -51,7 +51,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Attend to one edge, it comes forward and forces a flip.' },
         { at: 26.8, say: `On the log-polar map a straight line bends: at 60°, log r = ${f3(V.LOG60)}.` },
       ],
-      camera: [cam(1.6, [0.0, 0.8, 9.2], [0, 0.3, 0], 9.5), cam(15, [2.2, 1.6, 8.6], [0, 0.3, 0], 9.5), cam(30, [-1.0, 1.2, 9.0], [0.4, 0.2, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.2], [0, 0.3, 0], 9.5), cam(15, [2.2, 1.6, 8.6], [0, 0.3, 0], 9.5), cam(30, [-1.0, 1.2, 9.0], [0.4, 0.2, 0], 9.5)], [[0, [0, 1, -0.4], 5], [9.8, [-3.4, 2.2, -0.8], 4.6], [18.2, [0, 1, -0.4], 5], [27.4, [3.2, -0.3, 0], 3.6]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our cube; flips every 4 s stand for tiring hinges', up: 0.86 },
     },
@@ -66,7 +66,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'The model also yields lightness; the score measures disparity only.' },
         { at: 26.8, say: 'Radar images too: three boundary scales, blended into one picture.' },
       ],
-      camera: [cam(1.6, [0.0, 1.4, 9.0], [0, 0.0, 0], 9.5), cam(15, [2.4, 2.4, 8.0], [0, -0.2, 0], 9.5), cam(30, [-1.6, 2.0, 8.6], [0, -0.1, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.0], [0, 0.0, 0], 9.5), cam(15, [2.4, 2.4, 8.0], [0, -0.2, 0], 9.5), cam(30, [-1.6, 2.0, 8.6], [0, -0.1, 0], 9.5)], [[0, [0.6, 0.3, -0.8], 7.8]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our terraced scene and matcher stand beside the book\'s benchmark', up: 0.86 },
     },
@@ -97,14 +97,18 @@ const stim = set('sr', (l) => {
   const zV = traceAt(tr, 'zV', t); const zH = traceAt(tr, 'zH', t);
   const out = [floor('sr-floor')];
   out.push(...cistern('sr-cV', [-2.2, FLOOR_Y, -0.2], zV, { w: 1.0, h: 1.0, d: 0.8 }), ...cistern('sr-cH', [1.0, FLOOR_Y, -0.2], zH, { w: 1.0, h: 1.0, d: 0.8 }));
+  // each wheel turns on an iron axle post behind it
   out.push(wheel('sr-wV', [-0.95, FLOOR_Y + 0.6, -0.2], 4 * (l + traceAt(tr, 'bV', t)), { radius: 0.4 }), wheel('sr-wH', [2.25, FLOOR_Y + 0.6, -0.2], 4 * (l + traceAt(tr, 'bH', t)), { radius: 0.4 }));
+  out.push(...rod('sr-wV-axle', [-0.95, FLOOR_Y + 0.6, -0.36]), ...rod('sr-wH-axle', [2.25, FLOOR_Y + 0.6, -0.36]));
+  // the two timelines lie on the ledges of a wooden wall shelf
+  out.push(...woodShelf('sr-shelf', { x: [-3.75, 3.75], ys: [1.05 - 0.13, 1.75 - 0.13], z: -0.4, d: 0.08, top: 2.0, floorY: FT, from: 4 }));
   out.push({ ...txt('vertical', [-1.6, FLOOR_Y + 1.25, 0.3], { h: 0.16, ink: 'gold', font: 'serif' }), id: 'sr-tv' });
   out.push({ ...txt('horizontal', [1.6, FLOOR_Y + 1.25, 0.3], { h: 0.16, ink: 'gold', font: 'serif' }), id: 'sr-th' });
   out.push(...timeline('sr-fast', FAST, 333, 1.75, 4));
   out.push(...timeline('sr-slow', SLOW, 1000, 1.05, 5));
   out.push({ ...txt('fast, low contrast', [tx(0) - 0.15, 1.75, -0.2], { h: 0.14, ink: 'gold', font: 'serif', align: 'right', from: 4 }), id: 'sr-lf' });
   out.push({ ...txt('slow, high contrast', [tx(0) - 0.15, 1.05, -0.2], { h: 0.14, ink: 'gold', font: 'serif', align: 'right', from: 5 }), id: 'sr-ls' });
-  out.push(...slate([0, 2.75, -0.8], [`gap after a swap: ${f3(GAP.c1f)} (c 1, 333 ms) · ${f3(GAP.c2f)} (c 2) · ${f3(GAP.c1s)} (c 1, 1 s) · ${f3(GAP.c2s)} (c 2, 1 s)`], { h: 0.13, from: 4, w: 7.4 }).map((p, i) => ({ ...p, id: `sr-sl${i}` })));
+  out.push(...slateOn('sr-sl', [0, 2.75, -0.8], [`gap after a swap: ${f3(GAP.c1f)} (c 1, 333 ms) · ${f3(GAP.c2f)} (c 2) · ${f3(GAP.c1s)} (c 1, 1 s) · ${f3(GAP.c2s)} (c 2, 1 s)`], { h: 0.13, from: 4, w: 7.4 }));
   return out;
 }, (l, end) => [
   lab('res', 'reservoirs: the habituative gates of the two groupings', [-0.6, FLOOR_Y - 0.1, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),
@@ -126,16 +130,22 @@ const EDGES = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [
 const slanted = set('ss', (l) => {
   const flip = l < 18.2 ? 0 : l < 22.6 ? (Math.floor((l - 18.2) / 2.2) % 2 ? 1 - ease(((l - 18.2) % 2.2) / 0.8) : ease(((l - 18.2) % 2.2) / 0.8)) : ease((l - 22.6) / 1.0);
   const c = corners(clampFlip(flip));
-  const out = [floor('ss-floor'), { id: 'ss-glass', kind: 'slab', material: 'glass', channel: 1, tint: '#5b7c88', pos: [CUBE[0] + 0.75, CUBE[1] + 0.75, -1.0], size: [2.6, 2.6, 0.04], g: 120 }];
+  // the glass pane stands on an easel; the wire cube on an iron stand whose top holds the middle of one connecting edge (its
+  // midpoint never moves when the cube flips)
+  const G = [CUBE[0] + 0.75, CUBE[1] + 0.75, -1.0];
+  const out = [floor('ss-floor'), { id: 'ss-glass-pane', kind: 'slab', material: 'glass', channel: 1, tint: '#5b7c88', pos: G, size: [2.6, 2.6, 0.04], g: 120 },
+    ...easel('ss-glass-ez', { x: [G[0] - 1.3, G[0] + 1.3], y: [G[1] - 1.3, G[1] + 1.3], z: G[2], d: 0.04, floorY: FT })];
   out.push({ id: 'ss-wire', kind: 'tubes', material: 'iron', channel: 2, paths: EDGES.filter((_, k) => k !== 9).map(([a, b]) => [c[a], c[b]]), thick: 0.025, g: 200 });
+  out.push(...rod('ss-stand', [CUBE[0] + 0.225, CUBE[1] + 0.225 - 0.03, 0]));
   out.push({ id: 'ss-green', kind: 'tubes', material: 'thread', channel: 2, tint: '#7fe08a', paths: [[c[1], c[5]]], thick: 0.04, g: 60 });
   out.push({ id: 'ss-hinges', kind: 'spheres', material: 'brass', channel: 3, radius: 0.08, points: c, g: 70, from: 3 });
   out.push({ ...cloud('light', [(c[1][0] + c[5][0]) / 2, (c[1][1] + c[5][1]) / 2, (c[1][2] + c[5][2]) / 2 + 0.2], [0.4, 0.4, 0.3], { g: 220, from: 5 }), id: 'ss-lamp' });
   // inset: the straight line x = 1 and its log-polar image
+  out.push(...chalkBoard('ss-board', [3.2, -0.35, -0.08], [2.8, 1.6], { floorY: FT, from: 6 }));
   out.push(plotFn('ss-lp', (th) => lineImage(th), { o: [2.0, -1.0, 0], w: 2.4, h: 1.1, xr: [-1.2, 1.2], yr: [0, 1.1], mat: 'chalk', from: 6 }));
   out.push({ id: 'ss-axis', kind: 'tubes', material: 'iron', channel: 1, paths: [[[2.0, -1.0, 0], [4.4, -1.0, 0]]], thick: 0.012, g: 30, from: 6 });
   out.push({ ...txt(`log r = −log cos θ · 60° → ${f3(V.LOG60)}`, [3.2, 0.35, 0], { h: 0.14, ink: 'gold', from: 6 }), id: 'ss-lt' });
-  out.push(...slate([-3.2, 2.2, -0.8], ['flat, collinear: bipole cells', 'collinear in depth: disparity-gradient cells', 'not collinear: angle cells'], { h: 0.14, from: 2, froms: [2, 2, 3], w: 4.0 }).map((p, i) => ({ ...p, id: `ss-sl${i}` })));
+  out.push(...slateOn('ss-sl', [-3.4, 2.2, -0.8], ['flat, collinear: bipole cells', 'collinear in depth: disparity-gradient cells', 'not collinear: angle cells'], { h: 0.14, from: 2, froms: [2, 2, 3], w: 4.0 }));
   return out;
 }, (l, end) => [
   lab('green', 'the same green edge: far-to-near here, near-to-far in the other figure', [CUBE[0] + 0.6, CUBE[1] + 2.0, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),
@@ -154,15 +164,19 @@ const reliefPts = (want) => {
 const GOOD = reliefPts(true); const BAD = reliefPts(false);
 const recon = set('rc', (l) => {
   const rise = ease((l - 4.8) / 3); const sweep = clamp((l - 18.2) / 4);
-  const out = [floor('rc-floor'), { id: 'rc-base', kind: 'slab', material: 'stone', channel: 1, tint: '#3a332c', pos: [RX(32), RY - 0.08, RZ(3.5)], size: [6.8, 0.1, 2.0], g: 160 }];
-  out.push({ id: 'rc-photoL', kind: 'slab', material: 'stone', channel: 1, tint: '#4e5560', pos: [-1.8, 1.6, -1.4], size: [2.2, 1.3, 0.05], g: 100 });
-  out.push({ id: 'rc-photoR', kind: 'slab', material: 'stone', channel: 1, tint: '#4e5560', pos: [1.0, 1.6, -1.4], size: [2.2, 1.3, 0.05], g: 100 });
-  out.push({ ...txt('left photograph', [-1.8, 2.45, -1.3], { h: 0.15, ink: 'gold', font: 'serif' }), id: 'rc-tl' });
-  out.push({ ...txt('right photograph', [1.0, 2.45, -1.3], { h: 0.15, ink: 'gold', font: 'serif' }), id: 'rc-tr' });
+  // the relief's stone base stands on the floor; the two photographs stand on easels behind it, the slate between
+  const out = [floor('rc-floor', { size: [12, 0.06, 5], pos: [0, FLOOR_Y, -0.5] }), block('rc-base', RX(32), RZ(3.5), RY - 0.03, 6.8, 2.0, { tint: '#3a332c' })];
+  [-1.8, 1.0].forEach((x, i) => {
+    const P = [x, 1.55, -1.9];
+    out.push({ id: `rc-photo${'LR'[i]}-print`, kind: 'slab', material: 'stone', channel: 1, tint: '#4e5560', pos: P, size: [2.2, 1.3, 0.05], g: 100 });
+    out.push(...easel(`rc-photo${'LR'[i]}-ez`, { x: [x - 1.1, x + 1.1], y: [P[1] - 0.65, P[1] + 0.65], z: P[2], d: 0.05, floorY: FT }));
+  });
+  out.push({ ...txt('left photograph', [-1.8, 2.35, -1.8], { h: 0.15, ink: 'gold', font: 'serif' }), id: 'rc-tl' });
+  out.push({ ...txt('right photograph', [1.0, 2.35, -1.8], { h: 0.15, ink: 'gold', font: 'serif' }), id: 'rc-tr' });
   out.push({ id: 'rc-good', kind: 'spheres', material: 'stone', channel: 2, tint: '#d8cdb8', radius: 0.06, points: GOOD.map((p) => [p[0], RY + (p[1] - RY) * rise, p[2]]), g: 300, from: 1 });
   out.push({ id: 'rc-bad', kind: 'spheres', material: 'glass', channel: 2, radius: 0.06, points: BAD.map((p) => [p[0], RY + (p[1] - RY) * rise, p[2]]), g: 60, from: 4 });
   out.push({ id: 'rc-ruler', kind: 'bar', material: 'brass', channel: 1, a: [RX(64 * sweep), RY, RZ(-1)], b: [RX(64 * sweep), RY, RZ(8)], thick: 0.04, g: 40, from: 4 });
-  out.push(...slate([2.4, 0.9, -0.9], [`book (Tsukuba): ${f1(V.TSUKUBA.acc)}% · ${f1(V.TSUKUBA.miss)} in 100 missed`, `our terraces: ${f1(V.TOY.accuracy)}% of ${V.TOY.total}`], { h: 0.14, from: 2, froms: [2, 4], w: 4.2 }).map((p, i) => ({ ...p, id: `rc-sl${i}` })));
+  out.push(...slateOn('rc-sl', [2.4, 0.75, -1.3], [`book (Tsukuba): ${f1(V.TSUKUBA.acc)}% · ${f1(V.TSUKUBA.miss)} in 100 missed`, `our terraces: ${f1(V.TOY.accuracy)}% of ${V.TOY.total}`], { h: 0.14, from: 2, froms: [2, 4], w: 4.2 }));
   return out;
 }, (l, end) => [
   lab('zk', 'comparable to Zitnick and Kanade (2000), which gave a disparity map only, by no brain-like means', [0, 2.9, -1.2], { tone: 'light', size: 'xs', alpha: win(l, 9.6, 10.2, 17.6, 18.0) }),

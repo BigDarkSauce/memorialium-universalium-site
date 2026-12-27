@@ -8,7 +8,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, ease, txt, slate, floor, FLOOR_Y, cam, S3, shot, cloud, plotFn } from './c15-kit.js';
+import { ownSet as set, lab, win, ease, txt, floor, FLOOR_Y, cam, S3, shot, phonedAt, cloud, plotFn, slateOn, rod, chalkBoard, FT } from './c15-kit.js';
 import { grid, near, control, summitsByScan } from './c15-rigor.js';
 import { scaleDepthMap, voteDepth, ellipseDepth, sizeDisparity } from '../../../../core/cmrb/stereo.js';
 import { sumAt } from '../../../../core/cmrb/gauss.js';
@@ -33,7 +33,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Brown and Weisstein (1988): the finer grating usually looks nearer, and switches.' },
         { at: 26.8, say: 'Near and far belong to groupings of scales, not to one size.' },
       ],
-      camera: [cam(0, [0.0, 2.6, 8.8], [0, -0.6, 0], 9.5), cam(15, [1.2, 2.0, 8.6], [0.2, -0.6, 0], 9.5), cam(30, [0.0, 1.0, 9.2], [0, -0.4, 0], 9.5)],
+      camera: phonedAt([cam(0, [0.0, 2.6, 8.8], [0, -0.6, 0], 9.5), cam(15, [1.2, 2.0, 8.6], [0.2, -0.6, 0], 9.5), cam(30, [0.0, 1.0, 9.2], [0, -0.4, 0], 9.5)], [[0, [0.2, 0, 0], 7.4]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our toy: scale s answers from the rim to radius 1 − s/5 and votes depths 1..s', up: 0.86 },
     },
@@ -63,7 +63,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Its displaced verticals fuse: the square floats forward, as in sparse dots.' },
         { at: 26.8, say: 'Perpendicular lines rival at the second competitive stage, after binocular combination.' },
       ],
-      camera: [cam(1.6, [0.0, 2.2, 9.0], [0, 0.0, 0], 10), cam(16, [1.6, 1.6, 8.8], [0.2, 0.0, 0], 10), cam(32, [2.4, 1.2, 8.4], [0.2, 0.2, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 2.2, 9.0], [0, 0.0, 0], 10), cam(16, [1.6, 1.6, 8.8], [0.2, 0.0, 0], 10), cam(32, [2.4, 1.2, 8.4], [0.2, 0.2, 0], 10)], [[0, [-1.2, 0.2, 0], 5.2], [9.8, [0.5, 0.3, 0], 7.8]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our scales: σ = 2 and 0.5 at disparity 2 (Gaussian toy)', up: 0.86 },
     },
@@ -81,16 +81,22 @@ export const CREDIT = Object.freeze({
 const EGG = [-1.0, FLOOR_Y + 0.1, 0]; const RINGS = 5; const R0 = 1.6;
 const depthY = (dep) => 0.25 + 0.45 * (dep - 2); // depth 2 (rim) to 3 (centre)
 const multi = set('ms', (l) => {
-  const out = [floor('ms-floor'), { id: 'ms-paper', kind: 'slab', material: 'stone', channel: 1, tint: '#d8cdb8', pos: [EGG[0], EGG[1], 0], size: [4.0, 0.04, 2.6], g: 160, k: 0.4 }];
+  const PAPER = FT + 0.04; // the paper lies on the floor
+  const out = [floor('ms-floor'), { id: 'ms-paper', kind: 'slab', material: 'stone', channel: 1, tint: '#d8cdb8', pos: [EGG[0], FT + 0.02, 0], size: [4.0, 0.04, 2.6], g: 160, k: 0.4 }];
   const laid = Math.min(RINGS, Math.floor((l - 13.8) / 0.8) + 1);
+  // each wax ring's top is where it was drawn; a raised ring is a layer reaching down to the one below (a stepped dome), and the
+  // rings not yet raised lie flat on the highest raised one
+  const tops = Array.from({ length: RINGS }, (_, k) => { const dep = ellipseDepth(1 - k / RINGS - 1e-9); return EGG[1] + 0.05 + depthY(dep) + 0.025; });
+  const raised = l >= 13.8 ? laid : 0; let below = PAPER;
   for (let k = 0; k < RINGS; k += 1) {
-    const r = 1 - k / RINGS; const dep = ellipseDepth(r - 1e-9); const radius = R0 * r;
-    out.push({ id: `ms-ring${k}`, kind: 'disc', material: 'wax', channel: 2, tint: ['#efe2c4', '#e2d3b0', '#d4c39c', '#c6b388', '#b8a374'][k], pos: [EGG[0], EGG[1] + 0.05 + (l >= 13.8 && k < laid ? depthY(dep) : 0.02 * k), 0], rot: [-Math.PI / 2, 0, 0], radius, thick: 0.05, g: 120 });
+    const radius = R0 * (1 - k / RINGS); const top = k < raised ? tops[k] : below + 0.04;
+    out.push({ id: `ms-ring${k}`, kind: 'disc', material: 'wax', channel: 2, tint: ['#efe2c4', '#e2d3b0', '#d4c39c', '#c6b388', '#b8a374'][k], pos: [EGG[0], (top + below) / 2, 0], rot: [-Math.PI / 2, 0, 0], radius, thick: top - below, g: 120 });
+    below = top;
   }
-  out.push({ id: 'ms-flat', kind: 'disc', material: 'wax', channel: 2, tint: '#9b9182', pos: [2.6, EGG[1] + 0.06, 0], rot: [-Math.PI / 2, 0, 0], radius: 0.9, thick: 0.05, g: 120, from: 2 });
+  out.push({ id: 'ms-flat', kind: 'disc', material: 'wax', channel: 2, tint: '#9b9182', pos: [2.6, FT + 0.025, 0], rot: [-Math.PI / 2, 0, 0], radius: 0.9, thick: 0.05, g: 120, from: 2 });
   out.push({ ...txt('edges only: flat grey', [2.6, EGG[1] + 0.4, 1.1], { h: 0.16, ink: 'gold', font: 'serif', from: 2 }), id: 'ms-ft' });
   out.push({ ...cloud('ink', [EGG[0], EGG[1] + 0.6, 0], [2.6, 0.2, 1.6], { g: 160, from: 4 }), id: 'ms-ink' });
-  out.push(...slate([1.6, 1.9, -1.0], [`retinal size S/Z: 0.1/1 = 1/10 = ${f2(RET10)} rad`, `votes: rim ${f2(V.ELLIPSE[5].depth)} … centre ${f2(V.ELLIPSE[0].depth)} (higher = nearer)`], { h: 0.14, froms: [0, 4], w: 4.6 }).map((p, i) => ({ ...p, id: `ms-sl${i}` })));
+  out.push(...slateOn('ms-sl', [1.6, 1.9, -1.5], [`retinal size S/Z: 0.1/1 = 1/10 = ${f2(RET10)} rad`, `votes: rim ${f2(V.ELLIPSE[5].depth)} … centre ${f2(V.ELLIPSE[0].depth)} (higher = nearer)`], { h: 0.14, froms: [0, 4], w: 4.6 }));
   return out;
 }, (l, end) => [
   lab('pool', 'complex cells pool opposite polarities: the reversing outline stays continuous', [EGG[0], EGG[1] + 1.4, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 8.8, 9.2) }),
@@ -103,7 +109,9 @@ const multi = set('ms', (l) => {
 const SIEVE = (s) => [-3.0, -1.2 + 0.62 * s, 0]; const SHELF = (k) => [2.4, -1.35 + 0.62 * (4 - k), 0]; // k = 0 farthest
 const dome = (l) => { const u = ease((l - 18.2) / 3); return Array.from({ length: 5 }, (_, k) => u * Math.max(0, 1 - Math.abs(k - 2) / 2.5)); };
 const scaleDepth = set('sd', (l) => {
-  const out = [floor('sd-floor')];
+  // the sieves rest against two iron posts behind them, the glass shelves slide on two more
+  const out = [floor('sd-floor'), ...[-0.3, 0.3].flatMap((dx, i) => rod(`sd-sieves-post${'LR'[i]}`, [SIEVE(0)[0] + dx, SIEVE(4)[1] + 0.12, -0.45], { thick: 0.04 })),
+    ...[-0.6, 0.6].flatMap((dx, i) => rod(`sd-shelves-post${'LR'[i]}`, [SHELF(0)[0] + dx, SHELF(0)[1] + 0.3, -0.44], { thick: 0.04 }))];
   for (let s = 0; s < 5; s += 1) {
     const c = SIEVE(s); const m = 2 + (4 - s); const xs = Array.from({ length: m }, (_, i) => -0.4 + (0.8 * i) / (m - 1));
     out.push({ id: `sd-sv${s}`, kind: 'grid', material: 'iron', channel: 1, pos: c, rot: [-Math.PI / 2, 0, 0], xs, ys: xs, z: 0, thick: 0.012, g: 60 });
@@ -119,7 +127,7 @@ const scaleDepth = set('sd', (l) => {
   out.push({ id: 'sd-ropes', kind: 'tubes', material: 'thread', channel: 2, tint: '#d8b070', paths: ropes, thick: 0.014, g: 200, from: 1 });
   out.push({ ...cloud('sand', [SIEVE(0)[0], SIEVE(0)[1] - 0.25, 0], [0.6, 0.3, 0.4], { g: 160, from: 3, to: 4 }), id: 'sd-rim' });
   out.push({ ...cloud('sand', [SIEVE(4)[0], SIEVE(4)[1] - 0.25, 0], [0.6, 0.3, 0.4], { g: 160, from: 4 }), id: 'sd-mid' });
-  out.push(...slate([0, 2.45, -0.8], [`links: 1 + 2 + 3 + 4 + 5 = ${V.SDM.links}`, `finest alone → ${f2(V.VOTE_FINE.depth)} · coarsest alone → ${f2(V.VOTE_COARSE.depth)}`], { h: 0.14, from: 1, froms: [1, 2], w: 4.4 }).map((p, i) => ({ ...p, id: `sd-sl${i}` })));
+  out.push(...slateOn('sd-sl', [0, 2.45, -0.8], [`links: 1 + 2 + 3 + 4 + 5 = ${V.SDM.links}`, `finest alone → ${f2(V.VOTE_FINE.depth)} · coarsest alone → ${f2(V.VOTE_COARSE.depth)}`], { h: 0.14, from: 1, froms: [1, 2], w: 4.4 }));
   return out;
 }, (l, end) => [
   lab('r', 'the rim: only fine scales answer, so far shelves rise', [0, -1.75, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
@@ -137,12 +145,18 @@ const weft = (horizontal, z) => Array.from({ length: 13 }, (_, i) => (horizontal
 const kk = set('kk', (l) => {
   const lift = ease((l - 9.4) / 2); const turn = Math.floor(Math.max(0, l - 13.8) / 1.6) % 2;
   const out = [floor('kk-floor')];
-  out.push({ id: 'kk-table', kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [-1.2, LOOM_Y, -0.3], size: [4.2, 2.8, 0.06], g: 160, k: 0.4 });
-  out.push({ id: 'kk-warpL', kind: 'tubes', material: 'thread', channel: 2, tint: '#9fd7f0', paths: warp(0, -0.2 + 0.5 * lift), thick: 0.035, g: 160 });
-  out.push({ id: 'kk-warpR', kind: 'tubes', material: 'thread', channel: 2, tint: '#f0c38a', paths: warp(0.12 * (1 - lift), -0.18 + 0.5 * lift), thick: 0.035, g: 160, from: 1 });
+  // the loom: two wooden side boards on the floor, the dark board held between them, each warp strung between two iron beams
+  out.push(...[-3.34, 0.94].map((x, i) => ({ id: `kk-loom-side${'LR'[i]}`, kind: 'slab', material: 'wood', channel: 1, pos: [x, (FT + 1.65) / 2, 0.05], size: [0.08, 1.65 - FT, 0.8], g: 60 })));
+  out.push({ id: 'kk-table', kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [-1.2, LOOM_Y, -0.26], size: [4.2, 2.8, 0.06], g: 160, k: 0.4 });
+  const beams = (p, z, dy, o = {}) => [-1, 1].map((sg, i) => ({ id: `${p}-beam${'BT'[i]}`, kind: 'bar', material: 'iron', channel: 1, a: [-3.29, LOOM_Y + sg * (1.2 + dy), z], b: [0.89, LOOM_Y + sg * (1.2 + dy), z], thick: 0.03, g: 40, ...o }));
+  const zL = -0.2 + 0.5 * lift; const zR = -0.18 + 0.5 * lift;
+  out.push({ id: 'kk-warpL-threads', kind: 'tubes', material: 'thread', channel: 2, tint: '#9fd7f0', paths: warp(0, zL), thick: 0.035, g: 160 }, ...beams('kk-warpL', zL, 0.05));
+  out.push({ id: 'kk-warpR-threads', kind: 'tubes', material: 'thread', channel: 2, tint: '#f0c38a', paths: warp(0.12 * (1 - lift), zR), thick: 0.035, g: 160, from: 1 }, ...beams('kk-warpR', zR, 0.11, { from: 1 }));
   out.push({ id: 'kk-weftA', kind: 'tubes', material: 'thread', channel: 2, tint: '#7fe0cf', paths: weft(false, -0.1), thick: 0.012, g: 120, from: 3, alpha: turn ? 0.25 : 1 });
   out.push({ id: 'kk-weftB', kind: 'tubes', material: 'thread', channel: 2, tint: '#f3d98a', paths: weft(true, -0.12), thick: 0.012, g: 120, from: 3, alpha: turn ? 1 : 0.25 });
-  out.push({ id: 'kk-square', kind: 'slab', material: 'glass', channel: 2, pos: [-1.2, LOOM_Y, 0.2 + 0.6 * ease((l - 22.6) / 2)], size: [1.2, 1.2, 0.03], g: 120, from: 4 });
+  const sqZ = 0.2 + 0.6 * ease((l - 22.6) / 2);
+  out.push({ id: 'kk-square-pane', kind: 'slab', material: 'glass', channel: 2, pos: [-1.2, LOOM_Y, sqZ], size: [1.2, 1.2, 0.03], g: 120, from: 4 }, ...rod('kk-square-stand', [-1.2, LOOM_Y - 0.6, sqZ], { from: 4 }));
+  out.push(...chalkBoard('kk-board', [2.8, 0.4, -0.08], [3.0, 2.9], { floorY: FT, from: 2 }));
   const cP = (D, s) => (x) => sumAt([{ mu: -D / 2, sigma: s }, { mu: D / 2, sigma: s }], x) / 2;
   out.push(plotFn('kk-c', cP(KD, 2), { o: [1.6, 0.6, 0], w: 2.4, h: 0.9, xr: [-4, 4], yr: [0, 1], from: 2 }));
   out.push(plotFn('kk-f', cP(KD, 0.5), { o: [1.6, -0.8, 0], w: 2.4, h: 0.9, xr: [-4, 4], yr: [0, 1], from: 3 }));

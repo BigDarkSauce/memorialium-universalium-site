@@ -9,8 +9,8 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, ease, txt, slate, floor, FLOOR_Y, cam, S3, shot, shelf, chalkMark, cloud } from './c15-kit.js';
-import { chalkPieces, PY, PX } from './c15-sets2.js';
+import { ownSet as set, lab, win, ease, txt, floor, FLOOR_Y, cam, S3, shot, phonedAt, shelf, chalkMark, cloud, slateOn, woodShelf, FT } from './c15-kit.js';
+import { chalkPieces, rack, PY, PX } from './c15-sets2.js';
 import { grid, nsVariant } from './c15-rigor.js';
 import { obligate, minMatchable, logSlope, davinci, NAKAYAMA_SHIMOJO } from '../../../../core/cmrb/stereo.js';
 import { gillam, depthStage, rectifiedDifference } from '../../../../core/cmrb/c15-depth.js';
@@ -35,7 +35,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: `A plain summing cell would fire ${f2(V.OB102.plain)} for 1 and 0.2: it cannot refuse.` },
         { at: 26.8, say: `Still, three rectangles leave ${V.C3.total} fusable pairings, ${V.C3.false} false.` },
       ],
-      camera: [cam(0, [0.0, 1.2, 9.6], [0, 0.2, 0], 10), cam(16, [0.8, 1.4, 9.2], [0.4, 0.2, 0], 10), cam(32, [0.0, 1.2, 9.8], [0, 0.3, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.2, 9.6], [0, 0.2, 0], 10), cam(16, [0.8, 1.4, 9.2], [0.4, 0.2, 0], 10), cam(32, [0.0, 1.2, 9.8], [0, 0.3, 0], 10)], [[0, [-0.8, 0, 0], 6], [18.6, [3, 0.5, 0.45], 4.6], [26.8, [-0.8, 0, 0], 6]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our obligate toy: w 0.9, g 1.2, θ 0.3 (one reading of the circuit)', up: 0.86 },
     },
@@ -50,7 +50,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: `Exactly ${V.NS.closed.length} frames close; honey fills only those: thick near, thin far.` },
         { at: 26.8, say: `Reverse the polarities: the same depths, ${V.NS_REV.closed.length} frames, opposite brightness.` },
       ],
-      camera: [cam(1.6, [2.2, 1.0, 9.2], [0, -0.6, 0], 10), cam(16, [1.0, 1.8, 9.4], [0, 0.0, 0], 10), cam(32, [0.0, 1.2, 9.8], [0, 0.2, 0], 10)],
+      camera: phonedAt([cam(1.6, [2.2, 1.0, 9.2], [0, -0.6, 0], 10), cam(16, [1.0, 1.8, 9.4], [0, 0.0, 0], 10), cam(32, [0.0, 1.2, 9.8], [0, 0.2, 0], 10)], [[0, [0, 2.55, -0.7], 4.8], [4.8, [0.2, 0.2, 0], 8.4]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our geometry of the display; strengths count coincident inputs', up: 0.86 },
     },
@@ -65,7 +65,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: `The glow strengthens every side: bias ${f2(0.5)} loses to feedback ${f2(1)}.` },
         { at: 26.8, say: 'Thin bar near, thin bar far; the fixation frame never fills.' },
       ],
-      camera: [cam(1.6, [-2.0, 1.4, 9.4], [0, 0.0, 0], 10), cam(16, [0.0, 1.6, 9.2], [0, 0.0, 0], 10), cam(32, [1.4, 1.2, 9.6], [0, 0.1, 0], 10)],
+      camera: phonedAt([cam(1.6, [-2.0, 1.4, 9.4], [0, 0.0, 0], 10), cam(16, [0.0, 1.6, 9.2], [0, 0.0, 0], 10), cam(32, [1.4, 1.2, 9.6], [0, 0.1, 0], 10)], [[0, [0, 2.55, -0.7], 5], [4.8, [0.2, 0.2, 0], 8.4]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our Gillam toy: bias b = 0.5, feedback f = 1, fill where both eyes agree', up: 0.86 },
     },
@@ -81,10 +81,14 @@ export const CREDIT = Object.freeze({
 
 // =============================================== polarity-contrast ==========================================================
 const BAND = { '4': -1.2, '3B': -0.2, '2/3': 0.9 };
+/** The three layers as one stone wall from the floor: each band from the midpoint below it to the midpoint above (its label stays at BAND). */
+const BAND_EDGES = [FT, (BAND['4'] + BAND['3B']) / 2, (BAND['3B'] + BAND['2/3']) / 2, BAND['2/3'] + 0.45];
+const WALL_Z = -0.17;
 const polarity = set('pc', (l) => {
   const out = [floor('pc-floor')];
   Object.entries(BAND).forEach(([name, y], i) => {
-    out.push({ id: `pc-b${i}`, kind: 'slab', material: 'stone', channel: 1, tint: ['#2c2722', '#352f29', '#3e372f'][i], pos: [-0.6, y, -0.5], size: [5.4, 0.9, 0.2], g: 120, k: 0.4 });
+    const y0 = BAND_EDGES[i]; const y1 = BAND_EDGES[i + 1];
+    out.push({ id: `pc-wall-b${i}`, kind: 'slab', material: 'stone', channel: 1, tint: ['#2c2722', '#352f29', '#3e372f'][i], pos: [-0.6, (y0 + y1) / 2, WALL_Z], size: [5.4, y1 - y0, 0.2], g: 120, k: 0.4 });
     out.push({ ...txt(`layer ${name}`, [-3.65, y, -0.3], { h: 0.2, ink: 'gold', font: 'serif', align: 'right' }), id: `pc-n${i}` });
   });
   // the case on show: 0 like polarity and contrast, 1 opposite polarity, 2 like polarity, contrast 1 against 0.2
@@ -94,21 +98,25 @@ const polarity = set('pc', (l) => {
   out.push({ id: 'pc-chR', kind: 'tubes', material: 'brass', channel: 1, paths: [[[0.8, BAND['4'], 0], [-0.3, BAND['3B'] - 0.2, 0]]], thick: 0.05, g: 60 });
   out.push({ ...cloud('ink', [-1.45, (BAND['4'] + BAND['3B']) / 2 - 0.1, 0.05], [0.5, 0.5, 0.1], { g: 160 }), id: 'pc-inkL' });
   out.push({ ...cloud(kase === 1 ? 'water' : 'ink', [0.25, (BAND['4'] + BAND['3B']) / 2 - 0.1, 0.05], [0.5 * flowR + 0.1, 0.5 * flowR + 0.1, 0.1], { g: Math.round(30 + 130 * flowR) }), id: 'pc-inkR' });
-  out.push({ id: 'pc-post', kind: 'bar', material: 'brass', channel: 2, a: [-0.6, BAND['3B'] - 0.3, 0.1], b: [-0.6, BAND['3B'] + 0.05, 0.1], thick: 0.04, g: 20 });
-  out.push({ id: 'pc-beam', kind: 'bar', material: 'brass', channel: 2, a: [-1.3, BAND['3B'] + 0.05 - 0.7 * Math.sin(tilt), 0.1], b: [0.1, BAND['3B'] + 0.05 + 0.7 * Math.sin(tilt), 0.1], thick: 0.06, g: 40 });
-  if (open) out.push({ id: 'pc-rod', kind: 'bar', material: 'glass', channel: 2, a: [-0.6, BAND['3B'] + 0.1, 0.1], b: [-0.6, BAND['2/3'] - 0.1, 0.1], thick: 0.09, g: 60, from: 2, to: 3 });
+  // the gate: a brass post set against the wall, the beam pivoting on its top, the glass rod rising from it when open
+  out.push({ id: 'pc-gate-post', kind: 'bar', material: 'brass', channel: 2, a: [-0.6, BAND['3B'] - 0.3, 0.0], b: [-0.6, BAND['3B'] + 0.05, 0.0], thick: 0.04, g: 20 });
+  out.push({ id: 'pc-gate-beam', kind: 'bar', material: 'brass', channel: 2, a: [-1.3, BAND['3B'] + 0.05 - 0.7 * Math.sin(tilt), 0.08], b: [0.1, BAND['3B'] + 0.05 + 0.7 * Math.sin(tilt), 0.08], thick: 0.06, g: 40 });
+  if (open) out.push({ id: 'pc-gate-rod', kind: 'bar', material: 'glass', channel: 2, a: [-0.6, BAND['3B'] + 0.1, 0.03], b: [-0.6, BAND['2/3'] - 0.1, 0.03], thick: 0.09, g: 60, from: 2, to: 3 });
   out.push({ id: 'pc-pool', kind: 'water', material: 'ink', channel: 2, pos: [-0.6, BAND['2/3'] + 0.46, 0.2], radius: 0.5, ripples: 0.3, g: 140, from: 2 });
-  out.push(...slate([3.6, 1.1, -0.2], [
-    'n_L = [L − w·n_R]⁺, n_R = [R − w·n_L]⁺',
-    'x = [L + R − g(n_L + n_R) − θ]⁺',
+  // two slates on the ledges of one wooden shelf beside the wall
+  const SZ = 0.45; const aH = 5 * 0.14 * 1.6 + 0.35; const bH = 2 * 0.13 * 1.6 + 0.35;
+  out.push(...woodShelf('pc-shelf', { x: [3.0 - 2.1, 3.0 + 2.1], ys: [-0.75 - bH / 2, 1.1 - aH / 2], z: SZ, d: 0.14, top: 1.1 + aH / 2 - 0.08, floorY: FT, from: 4 }));
+  out.push(...slateOn('pc-sl', [3.0, 1.1, SZ], [
+    'nₗ = [L − w·nᵣ]⁺, nᵣ = [R − w·nₗ]⁺',
+    'x = [L + R − g(nₗ + nᵣ) − θ]⁺',
     `(1, 1) → ${f3(V.OB11.x)} · (1, 0.8) → ${f3(V.OB108.x)} · (1, 0.2) → 0`,
     `plain [L + R − θ]⁺: (1, 0.2) → ${f2(V.OB102.plain)}`,
     `Phase 1 toy: ${f2(V.RD11.y)} and ${f2(V.RD102.raw)} → 0`,
-  ], { h: 0.14, from: 4, froms: [4, 4, 4, 5, 5], w: 4.2 }).map((p, i) => ({ ...p, id: `pc-sl${i}` })));
-  out.push(...slate([3.6, -0.75, -0.2], [
-    `weakest match R_min = (g − 1)L + θ = ${f2(V.RMIN)} at L = 1`,
+  ], { h: 0.14, from: 4, froms: [4, 4, 4, 5, 5], w: 4.2, stand: false }));
+  out.push(...slateOn('pc-ll', [3.0, -0.75, SZ], [
+    `weakest match Rₘᵢₙ = (g − 1)L + θ = ${f2(V.RMIN)} at L = 1`,
     `log-log slope ${f2(SLOPE12)} (L 1→2), ${f2(SLOPE48)} (4→8); a pure ratio: 1`,
-  ], { h: 0.13, from: 5, w: 4.2 }).map((p, i) => ({ ...p, id: `pc-ll${i}` })));
+  ], { h: 0.13, from: 5, w: 4.2, stand: false }));
   return out;
 }, (l, end) => [
   lab('like', 'like polarity, similar flow: the gate opens; a binocular simple cell', [-0.6, BAND['2/3'] + 1.0, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 4.4, 4.8) }),
@@ -121,7 +129,7 @@ const polarity = set('pc', (l) => {
 
 // =============================================== davinci-stereopsis =========================================================
 const honeyIn = (p, c, { from, z = -0.18 } = {}) => ({ id: p, kind: 'water', material: 'honey', channel: 2, pos: [PX((c.from + c.to) / 2), PY(c.d) + 0.06, z], radius: Math.min(0.42, 0.4 * (c.to - c.from)), ripples: 0.2, g: 140, ...(from !== undefined ? { from } : {}) });
-const frameOf = (p, c, { from, z = -0.05 } = {}) => {
+const frameOf = (p, c, { from, z = -0.12 } = {}) => {
   const x0 = PX(c.from); const x1 = PX(c.to); const y0 = PY(c.d) + 0.04; const y1 = PY(c.d) + 0.5;
   return { id: p, kind: 'tubes', material: 'iron', channel: 2, paths: [[[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]]], thick: 0.035, g: 90, ...(from !== undefined ? { from } : {}) };
 };
@@ -131,8 +139,9 @@ const davinciSet = set('dv', (l) => {
   const out = [floor('dv-floor'), ...chalkPieces('dv', r, disp, { stage: Math.min(stage, 5) })];
   if (stage >= 5) r.closed.forEach((c, k) => { out.push(frameOf(`dv-fr${k}`, c)); out.push(honeyIn(`dv-h${k}`, c)); });
   [-2, -1, 0, 1, 2].forEach((d) => out.push({ ...txt(V.PLANE_NAMES[d], [-3.5, PY(d) + 0.12, 0.3], { h: 0.16, ink: 'gold', font: 'serif', align: 'right' }), id: `dv-n${d}` }));
-  out.push(...slate([0, 2.55, -0.7], ['left: thick bar [0, 4]', 'right: thick [−1, 3] + thin [3.5, 5]'], { h: 0.15, w: 4.2 }).map((p, i) => ({ ...p, id: `dv-sl${i}` })));
-  out.push(...slate([0, -2.35 + 0.0, 0.6], [rev ? 'reversed polarities: same two frames' : 'match: like polarity, |d| ≤ 2'], { h: 0.13, w: 4.0, from: rev ? 6 : 1, to: rev ? undefined : 6 }).map((p, i) => ({ ...p, id: `dv-ft${rev ? 'r' : ''}${i}` })));
+  out.push(...slateOn('dv-sl', [0, 2.55, -0.7], ['left: thick bar [0, 4]', 'right: thick [−1, 3] + thin [3.5, 5]'], { h: 0.15, w: 4.2 }));
+  // the rule, on a low slate lying against the floor in front of the rack
+  out.push(...slateOn(`dv-ft${rev ? 'r' : ''}`, [0, FT + 0.28, 1.2], [rev ? 'reversed polarities: same two frames' : 'match: like polarity, |d| ≤ 2'], { h: 0.13, w: 4.0, from: rev ? 6 : 1, to: rev ? undefined : 6, stand: false }));
   return out;
 }, (l, end) => [
   lab('det', 'the detective (learned occlusion) waits in a corner, never consulted', [3.3, PY(2) + 0.6, 0.3], { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
@@ -142,17 +151,26 @@ const davinciSet = set('dv', (l) => {
 
 // =============================================== surface-contour ============================================================
 const GIL = gillam();
+/** A Gillam frame: as frameOf but lower (marks and frames here are shorter, so the tilted fixation shelf clears the planes
+ *  above and below it), its corners riding the tilted fixation shelf. */
+const gilFrame = (p, c, tilt) => {
+  const z = -0.12; const yb = (x) => PY(c.d) + 0.04 + (c.d === 0 ? Math.sin(tilt) * x : 0); const x0 = PX(c.from); const x1 = PX(c.to);
+  return { id: p, kind: 'tubes', material: 'iron', channel: 2, paths: [[[x0, yb(x0), z], [x1, yb(x1), z], [x1, yb(x1) + 0.32, z], [x0, yb(x0) + 0.32, z], [x0, yb(x0), z]]], thick: 0.035, g: 90 };
+};
 /** Draw one Gillam pass: kept verticals (red binocular, chalk monocular), closed frames (honey where they fill). */
 function gillamPieces(p, r, { tilt = 0, glow = false } = {}) {
-  const out = [];
-  [-2, -1, 0, 1, 2].forEach((d) => out.push({ ...shelf(`${p}-sh${d}`, [0, PY(d), 0], 6.6, 0.9), ...(d === 0 && tilt ? { rot: [0, 0, tilt] } : {}) }));
+  const out = [...rack(p, { pivot: true })];
+  // the fixation shelf is cut from glass plate along its tilted outline (it pivots about its middle on the stone block)
+  const tiltedGlass = (d) => { const c = Math.cos(tilt); const sn = Math.sin(tilt); const rect = [[-3.3, -0.02], [3.3, -0.02], [3.3, 0.02], [-3.3, 0.02]];
+    return { id: `${p}-sh${d}`, kind: 'extrude', material: 'glass', channel: 1, tint: '#5b7c88', pos: [0, PY(d), 0], outline: rect.map(([x, y]) => [x * c - y * sn, x * sn + y * c]), depth: 0.9, g: 120, k: 0.5 }; };
+  [-2, -1, 0, 1, 2].forEach((d) => out.push(d === 0 ? tiltedGlass(d) : shelf(`${p}-sh${d}`, [0, PY(d), 0], 6.6, 0.9)));
   r.boundaries.forEach((b, k) => {
     if (!b.kept) return;
     const y = PY(b.d) + 0.02 + (b.d === 0 ? Math.sin(tilt) * PX(b.x) : 0);
-    out.push(chalkMark(`${p}-m${k}`, [PX(b.x), y, 0], { ...(b.binocular ? { tint: '#e2584a' } : {}), h: b.binocular ? 0.52 : 0.42 }));
+    out.push(chalkMark(`${p}-m${k}`, [PX(b.x), y, 0], { ...(b.binocular ? { tint: '#e2584a' } : {}), h: b.binocular ? 0.34 : 0.28 }));
   });
   r.closed.forEach((c, k) => {
-    out.push(frameOf(`${p}-fr${k}`, c));
+    out.push(gilFrame(`${p}-fr${k}`, c, tilt));
     if (c.fills) out.push(honeyIn(`${p}-h${k}`, c));
     if (c.fills && glow) out.push({ ...cloud('light', [PX((c.from + c.to) / 2), PY(c.d) + 0.28, 0], [0.8 * (c.to - c.from) + 0.3, 0.6, 0.3], { g: 200 }), id: `${p}-gl${k}` });
   });
@@ -164,9 +182,10 @@ const surface = set('sc', (l) => {
   const tilt = which === 'first' ? 0 : -0.06 * ease((l - 9.4) / 2);
   out.push(...gillamPieces('sc', GIL[which], { tilt, glow: which === 'final' }));
   [-2, -1, 0, 1, 2].forEach((d) => out.push({ ...txt(V.PLANE_NAMES[d], [-3.5, PY(d) + 0.12, 0.3], { h: 0.16, ink: 'gold', font: 'serif', align: 'right' }), id: `sc-n${d}` }));
-  out.push(...slate([0, 2.55, -0.7], ['left: thick bar [0, 4]', 'right: thin [−1, 0.5] + thin [3.5, 5]'], { h: 0.15, w: 4.4 }).map((p, i) => ({ ...p, id: `sc-sl${i}` })));
+  out.push(...slateOn('sc-sl', [0, 2.55, -0.7], ['left: thick bar [0, 4]', 'right: thin [−1, 0.5] + thin [3.5, 5]'], { h: 0.15, w: 4.4 }));
+  // the stage reached, on a low slate on the floor in front of the rack (one slate per stage, each with its line)
   const lines = { first: 'first pass: near, fixation, far close', biasOnly: 'bias alone: only fixation closes, and cannot fill', final: 'with surface contours: near and far' };
-  ['first', 'biasOnly', 'final'].forEach((k, i) => out.push({ ...txt(lines[k], [0, -2.25, 0.6], { h: 0.15, ink: 'gold', from: [0, 2, 4][i], to: [2, 4, undefined][i] }), id: `sc-st${i}` }));
+  ['first', 'biasOnly', 'final'].forEach((k, i) => out.push(...slateOn(`sc-st${i}`, [0, FT + 0.29, 1.2], [lines[k]], { h: 0.15, w: 4.8, from: [0, 2, 4][i], to: [2, 4, undefined][i], stand: false })));
   return out;
 }, (l, end) => [
   lab('unf', 'fixation frame: the eyes disagree inside it, so it never fills', [0.8, PY(0) + 0.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.8, 9.2) }),

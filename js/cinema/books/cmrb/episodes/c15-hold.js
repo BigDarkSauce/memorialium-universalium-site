@@ -5,7 +5,7 @@
  * disparity I·ΔZ/(Z(Z+ΔZ)) beside its approximation, the beads that survive on each line of sight (planeSupport, survivors),
  * and whether two Gaussian heaps D = δ apart make one summit (fusion) or two (rivalry).
  */
-import { lab, txt, lantern, threads, pin, funnel, plotFn, heap, FLOOR_Y } from './c15-kit.js';
+import { block, lab, txt, lanternOn as lantern, threads, pin, funnelUp as funnel, plotFn, heap, FLOOR_Y } from './c15-kit.js';
 import { planeSupport, survivors, sizeDisparity } from '../../../../core/cmrb/stereo.js';
 import { sumAt } from '../../../../core/cmrb/gauss.js';
 import { holdState, HOLD_SIGMA, f2 } from './c15-values.js';
@@ -27,6 +27,10 @@ function holdPile(D, sigma, c, name) {
     plotFn('hd-cv', (x) => sumAt(comps, x) / top, { o: [c - 1.6, TY, 0.5], w: 3.2, h: 1.2, xr: [-xr, xr], yr: [0, 1], mat: 'brass', tint: '#ffd36b', thick: 0.04 }),
     ...r.peaks.map((x, k) => ({ id: `hd-mk${k}`, kind: 'slab', material: r.fuses ? 'stone' : 'glass', channel: 2, pos: [c + x * s, TY + 1.2 * (sumAt(comps, x) / top) + 0.14, 0.5], size: [0.14, 0.22, 0.14], g: 30 })),
     ...funnel('hd-fL', [c - (D / 2) * s, TY + 1.9, 0.5]), ...funnel('hd-fR', [c + (D / 2) * s, TY + 1.9, 0.5]),
+    // the heap lies on a stone table; the funnels are clipped to an iron rail behind them, on two posts on the table
+    block('hd-table', c, 0.3, TY - 0.01, 3.9, 1.2, { tint: '#3a332c' }),
+    { id: 'hd-rail', kind: 'bar', material: 'iron', channel: 1, a: [c - 1.75, TY + 1.9, 0.23], b: [c + 1.75, TY + 1.9, 0.23], thick: 0.03, g: 40 },
+    ...[-1.75, 1.75].map((dx, i) => ({ id: `hd-rail-post${'LR'[i]}`, kind: 'bar', material: 'iron', channel: 1, a: [c + dx, TY - 0.01, 0.23], b: [c + dx, TY + 1.93, 0.23], thick: 0.035, g: 30 })),
     { ...txt(name, [c, TY - 0.22, 1.0], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'hd-sc' },
   ];
 }
@@ -37,7 +41,7 @@ export const HOLD = Object.freeze({
   title: 'Your turn: two lanterns, beads and two scales',
   goal: 'Move the pin until the large scale fuses it but the small scale rivals, with three or more pins per eye.',
   start: Object.freeze({ dZ: 0.25, n: 1, scale: 0 }),
-  camera: Object.freeze({ pos: [0.0, 1.9, 9.6], look: [0, 0.1, 0] }),
+  camera: Object.freeze({ pos: [0.0, 1.9, 9.6], look: [0, 0.1, 0], phone: Object.freeze({ look: [-1.2, 0.5, 0], span: 6.6 }) }),
   dials: Object.freeze([
     Object.freeze({ id: 'dZ', label: 'pin behind fixation, ΔZ', min: 0, max: 6, step: 0.25, unit: 'cm' }),
     Object.freeze({ id: 'n', label: 'identical pins per eye', min: 1, max: 4, step: 1 }),

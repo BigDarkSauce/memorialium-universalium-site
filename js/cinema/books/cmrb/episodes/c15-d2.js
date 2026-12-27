@@ -8,7 +8,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, ease, txt, slate, floor, FLOOR_Y, cam, S3, shot, threads, lantern } from './c15-kit.js';
+import { ownSet as set, lab, win, ease, txt, floor, FLOOR_Y, cam, S3, shot, phonedAt, threads, lanternOn, slateOn, block, rod, easel, FT } from './c15-kit.js';
 import { grid, control } from './c15-rigor.js';
 import { matchLattice, survivors, obligate, venetianBlind, filterNetwork } from '../../../../core/cmrb/stereo.js';
 import { rds, matchRow, depthStage } from '../../../../core/cmrb/c15-depth.js';
@@ -49,7 +49,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: `Their copies meet on the near plane: ${MASK_WIN[0].strength} against 1. That copy wins.` },
         { at: 26.8, say: 'Only verticals are inhibited; horizontals close the frame. The high contrast is seen.' },
       ],
-      camera: [cam(0, [0.6, 1.2, 9.2], [0.6, 0.2, 0], 10), cam(15, [0.2, 1.4, 9.0], [0.4, 0.2, 0], 10), cam(30, [0.6, 1.2, 9.4], [0.6, 0.3, 0], 10)],
+      camera: phonedAt([cam(0, [0.6, 1.2, 9.2], [0.6, 0.2, 0], 10), cam(15, [0.2, 1.4, 9.0], [0.4, 0.2, 0], 10), cam(30, [0.6, 1.2, 9.4], [0.6, 0.3, 0], 10)], [[0, [0.9, 0.3, 0.1], 7.6], [18.6, [0.2, 2.4, -0.22], 5], [22.4, [0.9, 0.3, 0.1], 7.6]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our toy: strengths count coincident inputs (summation only)', up: 0.86 },
     },
@@ -64,7 +64,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'So the bars rise in ramps of three, then step back down.' },
         { at: 26.8, say: 'Real strength adds bias and feedback too; the pan shows summation only.' },
       ],
-      camera: [cam(1.6, [0.0, 1.6, 9.4], [0, 0.2, 0], 10), cam(15, [0.6, 2.0, 9.0], [0.2, 0.0, 0], 10), cam(30, [1.6, 1.4, 9.2], [0.2, -0.2, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 1.6, 9.4], [0, 0.2, 0], 10), cam(15, [0.6, 2.0, 9.0], [0.2, 0.0, 0], 10), cam(30, [1.6, 1.4, 9.2], [0.2, -0.2, 0], 10)], [[0, [-0.4, 0.6, 0], 8.4], [23, [0.6, -0.6, 0.2], 6]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6)],
       model: { text: 'our geometry: left bars at 0, 3, 6, 9 · right at 0, 2, ..., 10 · |d| ≤ 2', up: 0.86 },
     },
@@ -79,7 +79,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'In the Cornsweet display, the right brightnesses fill in at the very near plane.' },
         { at: 26.8, say: 'Sparse dots: the square is completed in V2 and looks opaque.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 9.0], [0, 0.4, 0], 10), cam(16, [0.0, 1.4, 8.8], [0, 0.4, 0], 10), cam(32, [1.8, 2.6, 8.4], [0.6, 0.0, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.0], [0, 0.4, 0], 10), cam(16, [0.0, 1.4, 8.8], [0, 0.4, 0], 10), cam(32, [1.8, 2.6, 8.4], [0.6, 0.0, 0], 10)], [[0, [0, 1, 0], 7.8], [18.4, [0, -0.5, 0.7], 4], [26.8, [0, 1, 0], 7.8]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6)],
       model: { text: 'our stereogram: 32 × 16 dots, square slid 2; our matcher, window 7', up: 0.86 },
     },
@@ -95,36 +95,37 @@ export const CREDIT = Object.freeze({
 
 // =============================================== panum-masking ==============================================================
 const GX = (x) => 0.2 + 1.4 * x; const GY = (d) => 0.3 + 0.8 * d;
-const PAN = [3.6, 0.6, 0];
+const PAN = [3.6, 0.6, 0.45]; // the pan stands in front of the board
 function pan(p, tilt) {
-  const L = 0.8; const a = [PAN[0] - L * Math.cos(tilt), PAN[1] - L * Math.sin(tilt), 0]; const b = [PAN[0] + L * Math.cos(tilt), PAN[1] + L * Math.sin(tilt), 0];
+  const L = 0.8; const Z = PAN[2]; const a = [PAN[0] - L * Math.cos(tilt), PAN[1] - L * Math.sin(tilt), Z]; const b = [PAN[0] + L * Math.cos(tilt), PAN[1] + L * Math.sin(tilt), Z];
   return [
-    { id: `${p}-post`, kind: 'bar', material: 'brass', channel: 1, a: [PAN[0], FLOOR_Y, 0], b: PAN, thick: 0.05, g: 30 },
+    { id: `${p}-post`, kind: 'bar', material: 'brass', channel: 1, a: [PAN[0], FLOOR_Y, Z], b: PAN, thick: 0.05, g: 30 },
     { id: `${p}-beam`, kind: 'bar', material: 'brass', channel: 1, a, b, thick: 0.04, g: 30 },
-    { id: `${p}-bl`, kind: 'bowl', material: 'brass', channel: 1, pos: [a[0], a[1] - 0.35, 0], radius: 0.3, depth: 0.16, g: 70 },
-    { id: `${p}-br`, kind: 'bowl', material: 'brass', channel: 1, pos: [b[0], b[1] - 0.35, 0], radius: 0.3, depth: 0.16, g: 70 },
-    { id: `${p}-sl`, kind: 'bar', material: 'brass', channel: 1, a, b: [a[0], a[1] - 0.3, 0], thick: 0.015, g: 8 },
-    { id: `${p}-sr`, kind: 'bar', material: 'brass', channel: 1, a: b, b: [b[0], b[1] - 0.3, 0], thick: 0.015, g: 8 },
+    { id: `${p}-bl`, kind: 'bowl', material: 'brass', channel: 1, pos: [a[0], a[1] - 0.35, Z], radius: 0.3, depth: 0.16, g: 70 },
+    { id: `${p}-br`, kind: 'bowl', material: 'brass', channel: 1, pos: [b[0], b[1] - 0.35, Z], radius: 0.3, depth: 0.16, g: 70 },
+    { id: `${p}-sl`, kind: 'bar', material: 'brass', channel: 1, a, b: [a[0], a[1] - 0.35 - 0.15, Z], thick: 0.015, g: 8 },
+    { id: `${p}-sr`, kind: 'bar', material: 'brass', channel: 1, a: b, b: [b[0], b[1] - 0.35 - 0.15, Z], thick: 0.015, g: 8 },
   ];
 }
 const PANUM = matchLattice([0], [-1, 1]);
 const panum = set('pm', (l) => {
   const masked = l >= 13.8;
-  const out = [floor('pm-floor'), { id: 'pm-back', kind: 'slab', material: 'stone', channel: 1, tint: '#1f1d22', pos: [0.2, 0.3, -0.35], size: [5.0, 3.6, 0.12], g: 200, k: 0.35 }];
+  // a dark board standing on the floor: the threads lie on its face, the derivation slate stands on its top edge
+  const out = [floor('pm-floor'), block('pm-back', 0.2, -0.22, 2.0, 5.8, 0.12, { tint: '#1f1d22' })];
   if (!masked) {
     out.push(threads('pm-lt', [[[GX(1.0), GY(-2), 0], [GX(-1.0), GY(2), 0]]], { tint: '#9fd7f0', to: 3 }));
     out.push(threads('pm-rt', [[[GX(-2.0), GY(-2), 0], [GX(0), GY(2), 0]], [[GX(0), GY(-2), 0], [GX(2.0), GY(2), 0]]], { tint: '#f0c38a', to: 3 }));
     out.push({ id: 'pm-beads', kind: 'spheres', material: 'glass', channel: 2, radius: 0.16, points: PANUM.map((m) => [GX(m.x), GY(m.d), 0.1]), g: 60, from: 1, to: 3 });
     out.push(...pan('pm-pan', 0));
-    out.push({ ...txt('2 · 2', [PAN[0], PAN[1] + 0.35, 0.2], { h: 0.2, ink: 'gold', from: 2, to: 3 }), id: 'pm-w' });
+    out.push({ ...txt('2 · 2', [PAN[0], PAN[1] + 0.35, PAN[2] + 0.2], { h: 0.2, ink: 'gold', from: 2, to: 3 }), id: 'pm-w' });
   } else {
     // dichoptic masking: the copies on five planes, the coincident near copy heavier
     out.push(...MASK.boundaries.map((b, k) => ({ id: `pm-c${k}`, kind: 'spheres', material: 'glass', channel: 2, radius: 0.09 + 0.07 * b.strength, points: [[GX(b.x), GY(b.d), 0.1]], g: 40, alpha: l >= 22.6 && !b.kept ? 0.15 : 1, from: 3 })));
     out.push(threads('pm-lt2', [[[GX(1.0), GY(-2), 0], [GX(-1.0), GY(2), 0]]], { tint: '#9fd7f0', from: 3 }));
     out.push(threads('pm-rt2', [[[GX(-2.0), GY(-2), 0], [GX(0), GY(2), 0]]], { tint: '#f0c38a', from: 3 }));
     out.push(...pan('pm-pan2', l >= 22.6 ? -0.25 * ease((l - 22.6) / 1.2) : 0));
-    out.push({ ...txt('2 · 1', [PAN[0], PAN[1] + 0.4, 0.2], { h: 0.2, ink: 'gold', from: 5 }), id: 'pm-w2' });
-    out.push(...slate([0.2, 2.45, -0.2], [`obligate(1, 0.2) = ${f2(obligate(1, 0.2).x)}: no binocular match`, `near plane: copies coincide, strength ${MASK_WIN[0].strength}`], { h: 0.14, from: 4, froms: [4, 5], w: 4.6 }).map((p, i) => ({ ...p, id: `pm-sl${i}` })));
+    out.push({ ...txt('2 · 1', [PAN[0], PAN[1] + 0.4, PAN[2] + 0.2], { h: 0.2, ink: 'gold', from: 5 }), id: 'pm-w2' });
+    out.push(...slateOn('pm-sl', [0.2, 2.0 + (2 * 0.14 * 1.6 + 0.35) / 2, -0.22], [`obligate(1, 0.2) = ${f2(obligate(1, 0.2).x)}: no binocular match`, `near plane: copies coincide, strength ${MASK_WIN[0].strength}`], { h: 0.14, from: 4, froms: [4, 5], w: 4.6, stand: false }));
   }
   out.push({ ...txt('near', [-2.6, GY(1.5), 0.1], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'pm-n' });
   out.push({ ...txt('far', [-2.6, GY(-1.5), 0.1], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'pm-f' });
@@ -139,7 +140,11 @@ const panum = set('pm', (l) => {
 // =============================================== venetian-blind =============================================================
 const VX = (x) => -2.6 + 0.52 * x; const TOPL = 2.3; const TOPR = 1.0; const RAMP_Y = -0.9;
 const blind = set('vb', (l) => {
-  const out = [floor('vb-floor')];
+  // an iron frame on the floor: two posts and two rails the slats of each eye hang from
+  const fx = [VX(0) - 0.4, VX(10) + 0.35];
+  const out = [floor('vb-floor'), ...fx.map((x, i) => ({ id: `vb-frame-post${'LR'[i]}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FT, 0], b: [x, TOPL + 0.33, 0], thick: 0.045, g: 30 })),
+    ...fx.map((x, i) => ({ id: `vb-frame-foot${'LR'[i]}`, kind: 'slab', material: 'iron', channel: 1, pos: [x, FT + 0.02, 0], size: [0.3, 0.04, 0.5], g: 14 })),
+    ...[TOPL, TOPR].map((y, i) => ({ id: `vb-frame-rail${i}`, kind: 'bar', material: 'iron', channel: 1, a: [fx[0] + 0.05, y + 0.28, 0], b: [fx[1] - 0.05, y + 0.28, 0], thick: 0.03, g: 40 }))];
   [0, 3, 6, 9].forEach((x, i) => out.push({ id: `vb-l${i}`, kind: 'slab', material: 'glass', channel: 1, tint: '#9fd7f0', pos: [VX(x), TOPL, 0], size: [0.1, 0.5, 0.1], g: 30 }));
   [0, 2, 4, 6, 8, 10].forEach((x, i) => out.push({ id: `vb-r${i}`, kind: 'slab', material: 'glass', channel: 1, tint: '#f0c38a', pos: [VX(x), TOPR, 0], size: [0.1, 0.5, 0.1], g: 30 }));
   out.push({ ...txt('left eye', [VX(-1.6), TOPL, 0], { h: 0.18, ink: 'gold', font: 'serif', align: 'right' }), id: 'vb-tl' });
@@ -149,8 +154,9 @@ const blind = set('vb', (l) => {
   out.push(threads('vb-gone', V.VB.removed.map((m) => [[VX(m.xL), TOPL - 0.26, 0.05], [VX(m.xR), TOPR + 0.26, 0.05]]), { tint: '#b8592e', from: 3, to: 4 }));
   const others = V.VB.kept.filter((m) => m.d !== 0);
   out.push(threads('vb-kept', others.map((m) => [[VX(m.xL), TOPL - 0.26, 0.05], [VX(m.xR), TOPR + 0.26, 0.05]]), { tint: '#7fe0cf', from: 4 }));
-  V.VB.nearest.forEach((m, i) => out.push({ id: `vb-p${i}`, kind: 'slab', material: 'glass', channel: 2, pos: [VX(m.xR), RAMP_Y + 0.45 * m.d, 0.3 - 0.35 * m.d], size: [0.9, 0.6, 0.05], g: 90, from: 5 }));
-  out.push(...slate([2.6, 0.2, -0.6], [`p_L/p_R = ${f1(V.VB.periodRatio)} → 2·p_L = 3·p_R`, `bias removes ${V.VB.removed.length} · kept ${V.VB.kept.length}`, `ramps: d = ${V.VB.nearest.map((m) => (m.d > 0 ? `+${m.d}` : `${m.d}`)).join(', ')}`], { h: 0.14, from: 1, froms: [1, 3, 5], w: 3.6 }).map((p, i) => ({ ...p, id: `vb-sl${i}` })));
+  // each stepped pane stands on an iron rod from the floor
+  V.VB.nearest.forEach((m, i) => { const c = [VX(m.xR), RAMP_Y + 0.45 * m.d, 0.3 - 0.35 * m.d]; out.push({ id: `vb-p${i}-pane`, kind: 'slab', material: 'glass', channel: 2, pos: c, size: [0.9, 0.6, 0.05], g: 90, from: 5 }, ...rod(`vb-p${i}-stand`, [c[0], c[1] - 0.3, c[2]], { from: 5 })); });
+  out.push(...slateOn('vb-sl', [2.6, 0.2, -0.6], [`pₗ/pᵣ = ${f1(V.VB.periodRatio)} → 2·pₗ = 3·pᵣ`, `bias removes ${V.VB.removed.length} · kept ${V.VB.kept.length}`, `ramps: d = ${V.VB.nearest.map((m) => (m.d > 0 ? `+${m.d}` : `${m.d}`)).join(', ')}`], { h: 0.14, from: 1, froms: [1, 3, 5], w: 3.6 }));
   return out;
 }, (l, end) => [
   lab('six', 'they coincide every 6 units: fused at fixation', [VX(6), TOPL + 0.55, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
@@ -174,16 +180,22 @@ const LIFTED = dotsOf(V.RDS.right, V.RDS.w, V.RDS.h, LIFT_X, LIFT_Y, 0.4, (x, y)
 const FOUND_OK = (() => { let ok = 0; let n = 0; for (let i = 0; i < FOUND.length; i += 1) if (V.RDS.truth[i]) { n += 1; if (FOUND[i] === V.RDS.truth[i]) ok += 1; } return (100 * ok) / n; })();
 const craik = set('ck', (l) => {
   const out = [floor('ck-floor')];
-  out.push({ id: 'ck-sheetL', kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [SHEET_L, SH_Y, -0.06], size: [V.RDS.w * DOT + 0.2, V.RDS.h * DOT + 0.2, 0.06], g: 120 });
-  out.push({ id: 'ck-sheetR', kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [SHEET_R, SH_Y, -0.06], size: [V.RDS.w * DOT + 0.2, V.RDS.h * DOT + 0.2, 0.06], g: 120, from: 1 });
+  // each sheet stands on a wooden easel
+  const SW = V.RDS.w * DOT + 0.2; const SHH = V.RDS.h * DOT + 0.2;
+  [SHEET_L, SHEET_R].forEach((x, i) => {
+    const f = i ? { from: 1 } : {};
+    out.push({ id: `ck-sheet${'LR'[i]}-board`, kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [x, SH_Y, -0.06], size: [SW, SHH, 0.06], g: 120, ...f });
+    out.push(...easel(`ck-sheet${'LR'[i]}-ez`, { x: [x - SW / 2, x + SW / 2], y: [SH_Y - SHH / 2, SH_Y + SHH / 2], z: -0.06, d: 0.06, floorY: FT, ...f }));
+  });
   out.push(pollen('ck-pL', LEFT_PTS));
   out.push(pollen('ck-pR', RIGHT_PTS, { from: 1 }));
   out.push({ ...txt('left sheet', [SHEET_L, SH_Y + 0.95, 0], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'ck-tl' });
   out.push({ ...txt('right sheet', [SHEET_R, SH_Y + 0.95, 0], { h: 0.18, ink: 'gold', font: 'serif', from: 1 }), id: 'ck-tr' });
-  out.push(...lantern('ck-eL', [-3.3, FLOOR_Y, 1.0], { h: 0.3 }), ...lantern('ck-eR', [3.3, FLOOR_Y, 1.0], { h: 0.3 }));
-  out.push({ id: 'ck-plate', kind: 'slab', material: 'glass', channel: 2, pos: [LIFT_X + (16 - V.RDS.w / 2) * DOT, LIFT_Y + 0.35, 0.7], size: [12 * DOT, 8 * DOT, 0.03], g: 90, from: 4 });
+  out.push(...lanternOn('ck-eL', [-3.3, FLOOR_Y, 1.0], { h: 0.3 }), ...lanternOn('ck-eR', [3.3, FLOOR_Y, 1.0], { h: 0.3 }));
+  const PLATE = [LIFT_X + (16 - V.RDS.w / 2) * DOT, LIFT_Y + 0.35, 0.7];
+  out.push({ id: 'ck-plate-pane', kind: 'slab', material: 'glass', channel: 2, pos: PLATE, size: [12 * DOT, 8 * DOT, 0.03], g: 90, from: 4 }, ...rod('ck-plate-stand', [PLATE[0], PLATE[1] - 4 * DOT, PLATE[2]], { from: 4 }));
   out.push(pollen('ck-lift', LIFTED, { from: 4 }));
-  out.push(...slate([0, 2.45, -0.6], [`moved ${V.RDS.moved} · copied ${V.RDS.copied} · refilled ${V.RDS.refilled}`, `our matcher finds the square: ${f1(FOUND_OK)}% of its dots`], { h: 0.14, from: 1, froms: [1, 4], w: 4.4 }).map((p, i) => ({ ...p, id: `ck-sl${i}` })));
+  out.push(...slateOn('ck-sl', [0, 2.45, -0.6], [`moved ${V.RDS.moved} · copied ${V.RDS.copied} · refilled ${V.RDS.refilled}`, `our matcher finds the square: ${f1(FOUND_OK)}% of its dots`], { h: 0.14, from: 1, froms: [1, 4], w: 4.4 }));
   out.push({ ...txt(`each dot: about ${f1(0.5 * 7)} candidate partners (density 0.5 × range 7)`, [0, -1.55, 1.0], { h: 0.13, ink: 'gold', from: 5 }), id: 'ck-rho' });
   return out;
 }, (l, end) => [
