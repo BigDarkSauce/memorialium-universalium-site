@@ -97,7 +97,7 @@ const cogs = set('cg', (l) => {
 }, (l, end) => [
   lab('amb', 'one cog alone marks every 41 cm: which mark is home?', [-2.0, 0.2, 1.4], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.0, 4.6) }),
   lab('ff', 'fast forward to the first joint mark', [1.0, 0.2, 1.0], { tone: 'gold', size: 'xs', alpha: win(l, 13.2, 13.8, 16.6, 17.2) }),
-  lab('brk', 'real grids are two-dimensional and their scales noisy: this road is the exact 1D case', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(25.4) }),
+  lab('brk', 'real grids are two-dimensional and their scales noisy: this road is the exact 1D case', [0, -1.85, 2.3], { tone: 'dim', size: 'xs', alpha: end(25.4) }),
 ]);
 
 // =============================================== surveyor =================================================================

@@ -15,12 +15,27 @@
  *   your-flag        the hold: grow a flag of cells beside a fire of the same tissue; the coda
  */
 import { indexOf, part } from '../../../dive-kit.js';
-import { cam, shots } from './c22-kit.js';
+import { cam, shots, phoned } from './c22-kit.js';
 import { G, A } from '../palettes/kit.js';
 import * as V from './c22-values.js';
 
 const { f3, f2, f0 } = V;
-const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
+/**
+ * What a phone shows per caption (c17-kit phonePlan): a frame name per caption; each frame is [look, span] and arrives 0.8 s
+ * after its caption starts, so the view moves between captions, never during one.
+ */
+export const PHONE = {
+  'one-bronze': { W: [[0, 0.9, 0], 9.8], L: [[-2.5, 1.0, 0], 5.2], R: [[2.6, 1.0, 0], 5.2], S: [[-2.4, -0.8, 0.5], 4.9], D: [[2.4, -0.4, 0.5], 4.4], plan: ['W', 'L', 'R', 'S', 'W', 'D', 'D'] },
+  'signal-lamp': { O: [[0, 0.2, 0], 10.8], G: [[-2.0, 0.0, 0], 5.0], L: [[0, 0.6, 0], 4.5], S: [[3.4, 1.9, -1.0], 3.8], plan: ['O', 'O', 'O', 'G', 'L', 'S'] },
+  'library-tailor': { L: [[-2.6, 0.4, 0], 4.6], T: [[2.9, 0.3, 0], 4.6], plan: ['L', 'L', 'L', 'T', 'T', 'T', 'T'] },
+  'mosaic-workshop': { A: [[-2.3, 0.5, 0], 4.9], B: [[2.5, 0.5, 0], 4.4], R: [[0.2, 0.3, 0.5], 7.6], plan: ['A', 'A', 'A', 'B', 'R', 'R', 'R'] },
+  'hillside-fire': { F: [[0, -0.6, 0], 9.8], E: [[-1.9, 1.6, -0.4], 6.0], D: [[-1.9, 0.8, -0.3], 6.0], C: [[3.3, 0.2, -0.3], 5.0], N: [[-0.45, 0.0, 0], 10.8], plan: ['F', 'E', 'E', 'D', 'D', 'C', 'F', 'N'] },
+  'hydra-heads': { P0: [[-4.4, -0.5, 0], 2.4], P1: [[-2.2, -0.5, 0], 2.4], P2: [[0, -0.3, 0], 2.4], P34: [[3.3, -0.2, 0], 4.5], R: [[2.3, 0, 0], 6.6], plan: ['P0', 'P1', 'P2', 'P34', 'R', 'R'] },
+  balance: { B: [[0, 0.3, 0], 6.8], D: [[3.2, -0.5, 0.4], 3.8], L: [[-3.2, 1.0, -0.3], 3.6], plan: ['B', 'B', 'D', 'L', 'L', 'L', 'L'] },
+  'tools-mirror': { S: [[0, 0.3, 0], 5.0], L: [[-4.2, -0.5, 0.5], 3.1], R: [[4.2, -0.5, 0.5], 3.0], plan: ['S', 'S', 'L', 'L', 'L', 'R'] },
+  'your-flag': { O: [[0, 0.3, 0], 7.6], plan: ['O', 'O', 'O', 'O', 'O', 'O'] },
+};
+const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => phoned({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) }, PHONE[s.id])) });
 const shares = V.RATIO3.theta.map(f2).join(', ');
 const alone = (k) => V.TRIO_ALONE[k][0] / V.TRIO_ALONE[k][1];
 

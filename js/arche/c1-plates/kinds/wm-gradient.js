@@ -123,7 +123,7 @@ const MODELS = {
  *   still form a primacy gradient (the transient span), 1 after one more; 2 nine items; 3 nine items with item `isolate`
  *   entered `boost` times as strongly (von Restorff).   asks (value): { what: 'span' } · { what: 'x', i, isolated }
  * model "numbers" (audio.js numberDiscrimination, espan): { pairs: [[a, b]], words: [[number words]] }   step 0 each pair's
- *   ratio; 1 its d′ in our log-scale code (sd 0.2); 2 the place-value map: a digit word picks a strip, a place word its stream.
+ *   ratio; 1 its index z = d′/√2 in our log-scale code (sd 0.2; correct = Φ(z)); 2 the place-value map: a digit word picks a strip, a place word its stream.
  *   asks (order) { what: 'hardest' }: pair numbers (from 1), hardest first · (value) { what: 'value', i } · { what: 'dprime', i }
  */
 const NUMWORD = { one: 'один', two: 'два', three: 'три', four: 'четыре', five: 'пять', six: 'шесть', seven: 'семь', eight: 'восемь', nine: 'девять', ty: 'десят', hundred: 'сто', thousand: 'тысяча' };
@@ -161,7 +161,7 @@ Object.assign(MODELS, {
       if (step < 2) {
         const away = step === 1 && hide?.what === 'hardest';
         bars = p.pairs.map((q, i) => { const d = numberDiscrimination(q[0], q[1]); const v = step ? d.dprime : d.ratio; return { id: `q${i}`, label: pairName(q), value: away ? NaN : v, shown: away ? '?' : num(v, 2), tone: step ? 'gold' : 'sand', hi: away }; });
-        lines = step ? ['d′ = |ln(b/a)| / (σ √2), σ = 0.2 (our code)'] : ['ratio b/a of each pair'];
+        lines = step ? ['z = |ln(b/a)| / (σ √2), σ = 0.2 (our code); correct Φ(z)'] : ['ratio b/a of each pair'];
       } else {
         bars = p.words.map((w, i) => { const v = espan(w).value; return { id: `w${i}`, label: { en: w.map((x) => NUMSHORT[x] ?? x).join('+'), ru: w.map((x) => NUMSHORT_RU[x] ?? NUMWORD[x]).join('+') }, value: v, shown: num(v, 0), tone: 'gold' }; });
         lines = ['digit word → strip d, place word → stream s: value = d · 10^s', `words: ${p.words.map((w) => w.join(' + ')).join(' · ')}`];

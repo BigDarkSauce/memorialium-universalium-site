@@ -421,7 +421,7 @@
    {
     "type": "claim",
     "id": "c.numT",
-    "name": "our toy number line, d′ = |ln(b/a)|/(0.2 √2), and place map, value = digit × 10^place; computed",
+    "name": "our toy number line, z = |ln(b/a)|/(0.2 √2), and place map, value = digit × 10^place; computed",
     "provenance": "ILLUSTRATION"
    },
    {

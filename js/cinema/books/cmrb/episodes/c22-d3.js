@@ -9,14 +9,21 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, floor, FLOOR_Y, slate, strike, cam, shots, clamp, clamp01, cloud, trail } from './c22-kit.js';
+import { set, lab, win, floor, FLOOR_Y, FT, board, strikeOn, boardBehind, cam, shots, clamp, clamp01, cloud, trail, phonedPlay } from './c22-kit.js';
 import * as V from './c22-values.js';
 import { PROOFS as ALL } from './c22-rigor.js';
 
 const { f3, f2 } = V;
 const winner = V.CHOICE.winner;
 
-export const PLAY = Object.freeze({
+/** What a phone shows per caption (c17-kit phonePlan): a named frame [look, span] per caption, arriving 0.8 s after it starts. */
+export const PHONE = {
+  'arrows-time': { W: [[0, -0.2, -0.4], 7.4], plan: ['W', 'W', 'W', 'W', 'W', 'W', 'W'] },
+  'dimensions-space': { W: [[0, 0, 0], 9.0], S: [[0, 1.9, -0.6], 4.7], F: [[-2.6, 0, 0], 3.8], R: [[2.8, -0.6, 0.3], 4.3], plan: ['W', 'S', 'F', 'F', 'R', 'R'] },
+  'waves-particles': { W: [[0, -0.6, -0.6], 7.4], plan: ['W', 'W', 'W', 'W', 'W', 'W', 'W'] },
+};
+
+export const PLAY = phonedPlay(PHONE, {
   id: 'c22d3',
   title: 'Arrows of time and dimensions of space',
   scenes: [
@@ -94,8 +101,9 @@ export const PROOFS = ALL;
 
 // ---- arrows-time --------------------------------------------------------------------------------------------------------
 const PX = { A: -3.2, B: 0, C: 3.2 }; const PY = FLOOR_Y + 0.1;
-const print = (id, x, o) => ({ id, kind: 'slab', material: 'stone', channel: 1, tint: '#8b7656', pos: [x, PY, 0.3], size: [0.5, 0.06, 0.9], g: 40, ...o });
-const arrow = (id, x0, x1, z, w, o) => ({ id, kind: 'bar', material: 'brass', channel: 2, a: [x0, PY + 0.25, z], b: [x0 + (x1 - x0) * clamp01(w * 2.4), PY + 0.25, z], thick: 0.03 + 0.1 * w, g: 40, ...o });
+const print = (id, x, o) => ({ id: `${id}-step`, kind: 'slab', material: 'stone', channel: 1, tint: '#8b7656', pos: [x, PY, 0.3], size: [0.5, 0.06, 0.9], g: 40, ...o });
+/** A brass rod lying on the sand, as long and as thick as the trace w. */
+const arrow = (id, x0, x1, z, w, o) => ({ id: `${id}-rod`, kind: 'bar', material: 'brass', channel: 2, a: [x0, FT + 0.03 + 0.1 * w, z], b: [x0 + (x1 - x0) * clamp01(w * 2.4), FT + 0.03 + 0.1 * w, z], thick: 0.03 + 0.1 * w, g: 40, ...o });
 const arrows = set('at', (l) => {
   const z = l < 13.0 ? V.AB : V.ABC; const grow = win(l, 9.0, 11.0); const g2 = win(l, 13.2, 15.0); const g3 = win(l, 17.4, 19.0);
   return [
@@ -105,17 +113,17 @@ const arrows = set('at', (l) => {
     arrow('at-ba', PX.B - 0.3, PX.A + 0.3, 0.7, z.BA * grow, { from: 2 }),
     arrow('at-bc', PX.B + 0.3, PX.C - 0.3, 0.0, z.BC * g2, { from: 3 }),
     arrow('at-cb', PX.C - 0.3, PX.B + 0.3, 0.7, (z.CB ?? 0) * g2, { from: 3 }),
-    { id: 'at-ac', kind: 'tubes', material: 'brass', channel: 2, paths: [[[PX.A, PY + 0.3, -0.5], [0, PY + 0.3 + 1.2 * V.ABC.AC, -0.9], [PX.C, PY + 0.3, -0.5]]], thick: 0.025, g: 60, from: 4, alpha: g3 },
-    ...slate('at-sl', [0, 1.0, -1.4], [
-      { text: `z_AB ${f3(z.AB)}   z_BA ${f3(z.BA)}` },
-      ...(l > 13.0 ? [{ text: `z_BC ${f3(V.ABC.BC)}   z_CB ${f3(V.ABC.CB)}` }] : []),
-      ...(l > 17.2 ? [{ text: `z_AC ${f3(V.ABC.AC)}   z_CA ${f3(V.ABC.CA)}` }] : []),
+    { id: 'at-ac-arch', kind: 'tubes', material: 'brass', channel: 2, paths: [[[PX.A, FT + 0.025, -0.5], [0, PY + 0.3 + 1.2 * V.ABC.AC, -0.9], [PX.C, FT + 0.025, -0.5]]], thick: 0.025, g: 60, from: 4, alpha: g3 },
+    ...board('at-sl', [0, 0.5, -1.4], [
+      `z_AB ${f3(z.AB)}   z_BA ${f3(z.BA)}`,
+      ...(l > 13.0 ? [`z_BC ${f3(V.ABC.BC)}   z_CB ${f3(V.ABC.CB)}`] : []),
+      ...(l > 17.2 ? [`z_AC ${f3(V.ABC.AC)}   z_CA ${f3(V.ABC.CA)}`] : []),
     ], { h: 0.2, from: 2 }),
-    ...slate('at-law', [0, 2.2, -1.6], [{ text: 'dz_ij/dt = x_i (−z_ij + x_j), the same law both ways' }], { h: 0.17, from: 1, to: 5 }),
+    ...board('at-law', [0, 1.75, -1.7], ['dzᵢⱼ/dt = xᵢ (−zᵢⱼ + xⱼ), the same law both ways'], { h: 0.17, from: 1, to: 5 }),
   ];
 }, (l, end) => [
   lab('fw', 'forward (front row) · backward (back row)', [0, PY + 0.75, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 16.8, 17.2) }),
-  lab('late', 'the arrow is global, not absolute', [0, 2.2, -1.2], { tone: 'gold', size: 'xs', alpha: end(21.6) }),
+  lab('late', 'the arrow is global, not absolute', [0, 1.75, -1.2], { tone: 'gold', size: 'xs', alpha: end(21.6) }),
   lab('brk', 'the physics comparison is the author\'s reflection', [0, -1.75, 1.4], { tone: 'dim', size: 'xs', alpha: win(l, 0.8, 1.4, 4.2, 4.6) }),
 ]);
 
@@ -123,26 +131,29 @@ const arrows = set('at', (l) => {
 const VX = (x) => 1.6 + 2.4 * x; const VY = (y) => -1.0 + 2.4 * y;
 const dims = set('dm', (l) => {
   const prog = clamp01((l - 17.4) / 3.0); const k = Math.min(V.VITE.P[0].length - 1, Math.round(prog * (V.VITE.P[0].length - 1)));
-  const hand = [VX(V.VITE.P[0][k]), VY(V.VITE.P[1][k]), 0.2];
+  const hand = [VX(V.VITE.P[0][k]), VY(V.VITE.P[1][k]), 0.15];
+  const st = board('dm-st', [0, 1.9, -0.6], [{ text: 'book: string theory, 11 dimensions', ink: 'chalk' }, 'superstrings: 10 · M-theory: 11'], { h: 0.18, from: 1, to: 2 });
   return [
     floor('dm-floor'),
-    ...slate('dm-st', [0, 1.9, -0.6], [{ text: 'book: string theory, 11 dimensions', ink: 'chalk' }, { text: 'superstrings: 10 · M-theory: 11' }], { h: 0.18, from: 1, to: 3 }),
-    strike('dm-x', [0, 1.9 + 0.5 * 0.18 * 1.55, -0.6 + 0.18], 'book: string theory, 11 dimensions', 0.18, { from: 1, to: 3, thick: 0.007 }),
-    // completion: two blocks above and below a bar, seen as one block behind it; a dotted bipole line between two pacmen-like ends
-    { id: 'dm-top', kind: 'slab', material: 'chalk', channel: 1, pos: [-2.6, 0.9, 0], size: [1.2, 0.9, 0.06], g: 60, from: 2 },
-    { id: 'dm-bar', kind: 'slab', material: 'stone', channel: 1, tint: '#7a6a5a', pos: [-2.6, 0.0, 0.1], size: [3.0, 0.5, 0.06], g: 60, from: 2 },
-    { id: 'dm-bot', kind: 'slab', material: 'chalk', channel: 1, pos: [-2.6, -0.9, 0], size: [1.2, 0.9, 0.06], g: 60, from: 2 },
-    { id: 'dm-bip', kind: 'spheres', material: 'gold', channel: 3, radius: 0.035, points: Array.from({ length: 9 }, (_, i) => [-3.2 + 0.0, -0.45 + (0.9 * i) / 8, 0.15]).concat(Array.from({ length: 9 }, (_, i) => [-2.0, -0.45 + (0.9 * i) / 8, 0.15])), g: 30, from: 3 },
-    // the reach: the target, the taut string from start to target, the hand riding the VITE path
-    { id: 'dm-tgt', kind: 'spheres', material: 'brass', channel: 3, radius: 0.12, points: [[VX(1), VY(0.5), 0.2]], g: 12, from: 4 },
-    { id: 'dm-str', kind: 'tubes', material: 'thread', channel: 2, paths: [[[VX(0), VY(0), 0.15], [VX(1), VY(0.5), 0.15]]], thick: 0.02, g: 60, from: 4 },
-    { id: 'dm-hand', kind: 'spheres', material: 'gold', channel: 3, radius: 0.14, points: [hand], g: 14, from: 4 },
-    ...slate('dm-sl', [VX(0.5), -1.55, 0.6], [{ text: `hand at t = ${f2(V.VITE.t[k])}: (${f3(V.VITE.P[0][k])}, ${f3(V.VITE.P[1][k])})` }], { h: 0.16, from: 4 }),
+    ...st,
+    strikeOn(st, 'book: string theory, 11 dimensions', 'dm-st-slate-x', { from: 1, to: 2, thick: 0.007 }),
+    // completion, drawn on a board: two blocks above and below a bar, seen as one block behind it; a dotted bipole line at each end
+    ...boardBehind('dm-fig', { x: [-4.2, -1.0], y: [-1.5, 1.5], z: -0.1, from: 2 }),
+    { id: 'dm-fig-top', kind: 'slab', material: 'chalk', channel: 1, pos: [-2.6, 0.9, 0], size: [1.2, 0.9, 0.06], g: 60, from: 2 },
+    { id: 'dm-fig-bar', kind: 'slab', material: 'stone', channel: 1, tint: '#7a6a5a', pos: [-2.6, 0.0, 0.04], size: [3.0, 0.5, 0.06], g: 60, from: 2 },
+    { id: 'dm-fig-bot', kind: 'slab', material: 'chalk', channel: 1, pos: [-2.6, -0.9, 0], size: [1.2, 0.9, 0.06], g: 60, from: 2 },
+    { id: 'dm-fig-bip', kind: 'spheres', material: 'gold', channel: 3, radius: 0.035, points: Array.from({ length: 9 }, (_, i) => [-3.2, -0.45 + (0.9 * i) / 8, 0.1]).concat(Array.from({ length: 9 }, (_, i) => [-2.0, -0.45 + (0.9 * i) / 8, 0.1])), g: 30, from: 3 },
+    // the reach, drawn on a board: the target, the taut string from start to target, the hand riding the VITE path
+    ...boardBehind('dm-reach', { x: [1.2, 4.4], y: [-1.2, 0.7], z: 0.0, from: 4 }),
+    { id: 'dm-reach-tgt', kind: 'spheres', material: 'brass', channel: 3, radius: 0.12, points: [[VX(1), VY(0.5), 0.15]], g: 12, from: 4 },
+    { id: 'dm-reach-str', kind: 'tubes', material: 'thread', channel: 2, paths: [[[VX(0), VY(0), 0.1], [VX(1), VY(0.5), 0.1]]], thick: 0.02, g: 60, from: 4 },
+    { id: 'dm-reach-hand', kind: 'spheres', material: 'gold', channel: 3, radius: 0.14, points: [hand], g: 14, from: 4 },
+    ...board('dm-sl', [VX(0.5), -1.55, 0.6], [`hand at t = ${f2(V.VITE.t[k])}: (${f3(V.VITE.P[0][k])}, ${f3(V.VITE.P[1][k])})`], { h: 0.16, from: 4 }),
   ];
 }, (l, end) => [
   lab('beh', 'one block seen behind the bar, though the picture is flat', [-2.6, 1.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 17.0, 17.4) }),
-  lab('tern', 'in the Ternus display a disk jumps over the others', [-2.6, -1.65, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 13.6, 14.2, 17.0, 17.4) }),
-  lab('unc', 'space learned from acting: supported in outline, still a hypothesis', [0, 2.9, 0], { tone: 'dim', size: 'xs', alpha: end(21.6) }),
+  lab('tern', 'in the Ternus display a disk jumps over the others', [-2.6, -1.75, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 13.6, 14.2, 17.0, 17.4) }),
+  lab('unc', 'space learned from acting: supported in outline, still a hypothesis', [2.8, 1.2, 0], { tone: 'dim', size: 'xs', alpha: end(21.6) }),
 ]);
 
 // ---- waves-particles ----------------------------------------------------------------------------------------------------
@@ -151,21 +162,22 @@ const PEB = (i) => [CELLS[i][0], FLOOR_Y + 0.15, CELLS[i][1]];
 const waves = set('wp', (l) => {
   const primed = l > 17.2; const run = primed ? V.CHOICE_RUN_P : V.CHOICE_RUN; const t = primed ? clamp((l - 18.0) * 8, 0, 60) : clamp((l - 13.0) * 8, 0, 60);
   const x = V.recurrentAt(run, l < 13.0 ? 0 : t); const ring = ((l * 0.9) % 1.6);
+  const ph = board('wp-ph', [0, 1.6, -2.0], [
+    { text: 'book: orbits as wavelengths (Bohr)', ink: 'chalk' }, 'de Broglie 1924, on Bohr\'s 1913 rule',
+    { text: 'book: Higgs credited to the Standard Model', ink: 'chalk' }, 'mechanism: Higgs; Englert-Brout; 1964',
+  ], { h: 0.18, from: 5 });
   return [
     { id: 'wp-pond', kind: 'water', material: 'water', channel: 2, pos: [0, FLOOR_Y + 0.06, 0], radius: 3.4, g: 300 },
-    { id: 'wp-src', kind: 'spheres', material: 'gold', channel: 3, radius: 0.16, points: [[0, FLOOR_Y + 0.2, 0]], g: 14 },
+    { id: 'wp-src-ball', kind: 'spheres', material: 'gold', channel: 3, radius: 0.16, points: [[0, FLOOR_Y + 0.2, 0]], g: 14 },
     ...(l < 13.0 ? [{ id: 'wp-ring', ...trail('light', Array.from({ length: 25 }, (_, i) => { const a = (i / 24) * Math.PI * 2; const r = 0.4 + ring * 1.6; return [r * Math.cos(a), FLOOR_Y + 0.12, r * Math.sin(a)]; }), { g: 200 }) }] : []),
-    { id: 'wp-axons', kind: 'tubes', material: 'thread', channel: 2, paths: CELLS.map(([cx, cz]) => [[0, FLOOR_Y + 0.15, 0], [cx * 0.5, FLOOR_Y + 0.3, cz * 0.5], [cx, FLOOR_Y + 0.15, cz]]), thick: 0.012 + 0.0, g: 80, from: 1 },
-    { id: 'wp-cells', kind: 'spheres', material: 'stone', channel: 1, radius: 0.16, points: CELLS.map((_, i) => PEB(i)), g: 30 },
-    ...CELLS.map((_, i) => ({ id: `wp-x${i}`, kind: 'slab', material: 'gold', channel: 3, pos: [PEB(i)[0], FLOOR_Y + 0.3 + 0.6 * x[i], PEB(i)[2]], size: [0.18, Math.max(0.04, 1.2 * x[i]), 0.18], g: 20, from: 3 })),
-    ...(primed ? [{ id: 'wp-peb', kind: 'spheres', material: 'stone', channel: 3, radius: 0.12, points: [[PEB(0)[0] + 0.25, FLOOR_Y + 0.15 + 1.4 * (1 - win(l, 17.4, 18.0)), PEB(0)[2]]], g: 16, from: 4 }] : []),
-    ...slate('wp-sl', [0, 1.6, -2.0], [{ text: `cells ${x.map(f3).join('  ')}` }, { text: primed ? `prime +${f2(V.PRIME_SIZE)} on cell 1` : 'no prime' }], { h: 0.18, from: 3 }),
-    ...slate('wp-ph', [0, 1.6, -2.0], [
-      { text: 'book: orbits as wavelengths (Bohr)', ink: 'chalk' }, { text: 'de Broglie 1924, on Bohr\'s 1913 rule' },
-      { text: 'book: Higgs credited to the Standard Model', ink: 'chalk' }, { text: 'mechanism: Higgs; Englert-Brout; 1964' },
-    ], { h: 0.15, from: 5 }),
-    strike('wp-x1', [0, 1.6 + 1.5 * 0.15 * 1.55, -2.0 + 0.18], 'book: orbits as wavelengths (Bohr)', 0.15, { from: 5, thick: 0.006 }),
-    strike('wp-x2', [0, 1.6 - 0.5 * 0.15 * 1.55, -2.0 + 0.18], 'book: Higgs credited to the Standard Model', 0.15, { from: 6, thick: 0.006 }),
+    { id: 'wp-axons-tubes', kind: 'tubes', material: 'thread', channel: 2, paths: CELLS.map(([cx, cz]) => [[0, FLOOR_Y + 0.15, 0], [cx * 0.5, FLOOR_Y + 0.3, cz * 0.5], [cx, FLOOR_Y + 0.15, cz]]), thick: 0.012, g: 80, from: 1 },
+    { id: 'wp-cells-balls', kind: 'spheres', material: 'stone', channel: 1, radius: 0.16, points: CELLS.map((_, i) => PEB(i)), g: 30 },
+    ...CELLS.map((_, i) => ({ id: `wp-x${i}-col`, kind: 'slab', material: 'gold', channel: 3, pos: [PEB(i)[0], PEB(i)[1] + 0.14 + Math.max(0.04, 1.2 * x[i]) / 2, PEB(i)[2]], size: [0.18, Math.max(0.04, 1.2 * x[i]), 0.18], g: 20, from: 3 })),
+    ...(primed ? [{ id: 'wp-peb-stone', kind: 'spheres', material: 'stone', channel: 3, radius: 0.12, points: [[PEB(0)[0] + 0.25, FLOOR_Y + 0.15 + 1.4 * (1 - win(l, 17.4, 18.0)), PEB(0)[2]]], g: 16, from: 4 }] : []),
+    ...board('wp-sl', [0, 1.6, -2.0], [`cells ${x.map(f3).join('  ')}`, primed ? `prime +${f2(V.PRIME_SIZE)} on cell 1` : 'no prime'], { h: 0.18, from: 3, to: 5 }),
+    ...ph,
+    strikeOn(ph, 'book: orbits as wavelengths (Bohr)', 'wp-ph-slate-x1', { from: 5, thick: 0.006 }),
+    strikeOn(ph, 'book: Higgs credited to the Standard Model', 'wp-ph-slate-x2', { from: 6, thick: 0.006 }),
   ];
 }, (l, end) => [
   lab('ei', 'Einstein: light quanta, photoelectric effect (Nobel Prize for 1921)', [0, 2.9, 0], { tone: 'light', size: 'xs', alpha: win(l, 0.8, 1.4, 4.2, 4.6) }),

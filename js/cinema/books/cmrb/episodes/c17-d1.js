@@ -38,7 +38,7 @@ export const PLAY = phonedPlay(PHONE, {
       ],
       camera: [cam(0, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(14, [0.3, 1.4, 9.2], [0.2, 0.0, 0], 10), cam(28, [0.0, 1.4, 9.8], [0, 0.0, 0], 10.5)],
       shots: shots(6),
-      model: { text: 'our toy: n coded on ln n with standard deviation 0.2; d′ = ln(b/a)/(0.2·√2)', up: 0.86 },
+      model: { text: 'our toy: n coded on ln n with standard deviation 0.2; z = ln(b/a)/(0.2·√2), correct Φ(z)', up: 0.86 },
     },
     {
       id: 'place-value', dur: 26, title: 'Two lamps cross on seventy',
@@ -110,7 +110,7 @@ const numbers = set('nc', (l) => {
   }
   [2, 3, 8, 9].forEach((n) => { out.push(heap(`nc-h${n}`, n, { from: 2 })); out.push({ id: `nc-n${n}`, ...txt(String(n), [NX(n), TROUGH_Y + 0.85, 0.1], { h: 0.22, ink: 'gold', from: 2 }) }); });
   out.push(...board('nc-pr', [3.6, 0.7, -0.4], [
-    'pair   ratio   d′     correct',
+    'pair   ratio   z      correct',
     ...V.PAIRS.map((p) => `(${p.a},${p.b})  ${V.f2(p.ratio).padEnd(6)}  ${V.f2(p.dprime).padEnd(5)}  ${f3(p.pc)}`),
     'one apart, yet (8,9) is the hardest',
   ], { h: 0.16, from: 4 }));

@@ -5,24 +5,25 @@
  * reading, morph.js flag) or by thresholds fixed for 12 cells (morph.js absoluteFlag). The fire is Gierer-Meinhardt as
  * corrected (morph.js gmSimulate, run at load in ./c22-values.js): it keeps its own wavelength, so it adds peaks. Pure.
  */
-import { flagSheet, fireRow, slate, clamp01 } from './c22-kit.js';
+import { flagSheet, fireRow, board, clamp01 } from './c22-kit.js';
 import { holdState, f0 } from './c22-values.js';
 
 export const START = Object.freeze({ grow: 0, k: 1, read: 0 });
 export const stateOf = holdState;
 const bandsText = (b) => b.join('-');
 
-/** The flag and the fire for state s (the sheet's width eased from prev to s by mix). */
+/** The flag and the fire for state s (the sheet's width eased from prev to s by mix); the flag on its easel behind the fire's bank. */
+const CW = 1.8; // world width of 12 cells
 export function flagPieces(prefix, s, { prev = s, mix = 1 } = {}) {
   const c = stateOf(s); const p = stateOf(prev);
-  const w = 2.4 * 2 ** p.g + (2.4 * 2 ** c.g - 2.4 * 2 ** p.g) * clamp01(mix);
+  const w = CW * 2 ** p.g + (CW * 2 ** c.g - CW * 2 ** p.g) * clamp01(mix);
   return [
-    ...flagSheet(`${prefix}-fl`, [0, 1.25, 0], c.shown.colours, { w: Math.min(9.6, w), hgt: 1.3 }),
-    ...fireRow(`${prefix}-fr`, c.gm.x, c.gm.y, { base: -1.35, x0: -Math.min(4.8, w / 2), x1: Math.min(4.8, w / 2), smoke: false }),
-    ...slate(`${prefix}-sl`, [0, -0.15, 0.5], [
+    ...flagSheet(`${prefix}-fl`, [0, 1.3, -0.35], c.shown.colours, { w: Math.min(7.2, w), hgt: 1.3 }),
+    ...fireRow(`${prefix}-fr`, c.gm.x, c.gm.y, { base: -1.35, x0: -Math.min(3.6, w / 2), x1: Math.min(3.6, w / 2), smoke: false }),
+    ...board(`${prefix}-sl`, [0, -0.2, 0.5], [
       { text: `${c.n} cells, input ×${f0(c.k)}, ${c.read} reading: bands ${bandsText(c.shown.bands)}`, ink: c.shown.bands.every((b) => b === c.n / 3) ? 'gold' : 'chalk' },
       { text: `the same tissue as fire: ${c.gmN} cells, ${c.gm.count} peaks` },
-    ], { h: 0.17 }),
+    ], { h: 0.2 }),
   ];
 }
 
@@ -52,5 +53,5 @@ export const HOLD = Object.freeze({
       { id: 'yf-b', text: 'Gierer-Meinhardt: its own wavelength', at: [0, -1.85, 0.6], tone: 'light', size: 'xs' },
     ];
   },
-  camera: Object.freeze({ pos: [0, 0.4, 11.6], look: [0, 0.2, 0], span: 11.5 }),
+  camera: Object.freeze({ pos: [0, 0.4, 11.6], look: [0, 0.2, 0], span: 11.5, phone: Object.freeze({ look: [0, 0.3, 0], span: 7.6 }) }),
 });
