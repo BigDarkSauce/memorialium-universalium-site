@@ -4,9 +4,44 @@
  * iron combs over a bead thread, windows and gauges. Pure: every position is a closed form of its arguments. Slates, text,
  * the floor, strikes, lanterns and plotted curves come from stations c03, c04 and c15 (./c15-kit.js).
  */
-import { slate, txt, curve, floor, FLOOR_Y, strike, win, lab, set, clamp01, ease, cloud, trail, flame, lantern, gauge, plotFn, cam, S3, shot, sh } from './c15-kit.js';
+import { slate, txt, curve, floor, FLOOR_Y, strike, win, lab, clamp01, ease, cloud, trail, flame, lantern, gauge, plotFn, cam, S3, shot, sh, ownSet, slateOn, rod, FT, easel, block, phonedAt } from './c15-kit.js';
 
-export { slate, txt, curve, floor, FLOOR_Y, strike, win, lab, set, clamp01, ease, cloud, trail, flame, lantern, gauge, plotFn, cam, S3, shot, sh };
+/** set is ownSet (c12-kit): every two-part id becomes its own object, so scene-check sees each thing. */
+export { slate, txt, curve, floor, FLOOR_Y, strike, win, lab, ownSet as set, clamp01, ease, cloud, trail, flame, lantern, gauge, plotFn, cam, S3, shot, sh, slateOn, rod, FT, easel, block, phonedAt };
+/** Standing pieces from the repaired stations: hangers and hung bells, plaques on rods, boards behind drawings (c18), phone plans (c17). */
+export { hanger, bellHung, plaqueOn, boardBehind } from './c18-kit.js';
+import { hanger, bellHung } from './c18-kit.js';
+/** The hung bell (c18 bellHung) with its brass body on channel 2, where this station's bells have always drawn their grains. */
+export const bellHung2 = (p, pos, o = {}) => bellHung(p, pos, o).map((q) => (q.id === `${p}-b` ? { ...q, channel: 2 } : q));
+/** A hanger (c16) with an iron collar where its arm meets its post, so the joint holds however the two are sampled. */
+export function hangerCapped(id, top, o = {}) {
+  const parts = hanger(id, top, o); const arm = parts.find((q) => q.id === `${id}-arm`);
+  return [...parts, { id: `${id}-cap`, kind: 'slab', material: 'iron', channel: 1, pos: [arm.a[0], arm.a[1] + 0.005, arm.a[2]], size: [0.09, 0.07, 0.09], g: 10, ...sh(o.from, o.to) }];
+}
+export { phonePlan, phoned, phonedPlay } from './c17-kit.js';
+/** A line longer than max characters broken at the space nearest its middle (again while too long); continuations are indented. */
+export function wrapLine(t, max) {
+  if (t.length <= max) return [t];
+  const mid = t.length / 2; let best = -1;
+  for (let i = 1; i < t.length - 1; i += 1) if (t[i] === ' ' && t[i - 1] !== ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+  if (best < 0) return [t];
+  return [...wrapLine(t.slice(0, best).trimEnd(), max), ...wrapLine(`   ${t.slice(best + 1).trimStart()}`, max)];
+}
+/**
+ * A slate on its easel (slateOn) whose lines are broken so it is at most about 5.4 wide: on a phone, a slate that wide can be framed
+ * whole with letters at least 9 px high. Each piece keeps its line's shot; an explicit width is dropped.
+ */
+export function slateFit(id, pos, lines, o = {}) {
+  const h = o.h ?? 0.24; const max = Math.floor(((o.maxW ?? 5.4) - 0.5) / (0.6 * h)); const outL = []; const outF = [];
+  lines.forEach((t, i) => { for (const piece of wrapLine(t, max)) { outL.push(piece); outF.push(o.froms?.[i]); } });
+  const { w, froms, maxW, ...rest } = o;
+  return slateOn(id, pos, outL, { ...rest, ...(froms ? { froms: outF } : {}) });
+}
+/** A rust strike through the slate line that reads `text` (a part of slateOn or slateFit), as strike would be placed by hand. */
+export function strikeLine(parts, text, id, o = {}) {
+  const line = parts.find((q) => q.kind === 'text' && q.text === text);
+  return strike(id, line.pos, text, line.height, o);
+}
 
 const al = (alpha) => (alpha !== undefined ? { alpha: clamp01(alpha) } : {});
 const rotY = (v, a) => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)];

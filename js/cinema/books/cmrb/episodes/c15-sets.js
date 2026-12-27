@@ -64,7 +64,7 @@ const trays = set('ty', (l) => {
   out.push({ id: 'ty-ice', kind: 'slab', material: 'ice', channel: 2, pos: [0, TRAY_Y(2) + 0.06, 0], size: [1.7, 0.05, 0.9], g: 160, from: 3, to: 4 });
   out.push({ id: 'ty-ice2', kind: 'slab', material: 'ice', channel: 2, tint: '#f4fbff', pos: [0, TRAY_Y(4) + 0.06, 0], size: [1.7, 0.05, 0.9], g: 160, from: 4 });
   out.push({ ...trail('light', [[0.1, 1.95, 0.1], [0.05, TRAY_Y(4) + 0.1, 0.1]], { g: 160, jitter: 0.05, from: 4 }), id: 'ty-bright' });
-  out.push(...slateOn('ty-a', [2.6, 1.55, -0.9], ['boundary = barrier + generator', 'only aligned, closed rims capture'], { h: 0.16, from: 1, froms: [1, 2] }));
+  out.push(...slateOn('ty-a', [1.0, 2.4, -0.9], ['boundary = barrier + generator', 'only aligned, closed rims capture'], { h: 0.16, from: 1, froms: [1, 2] }));
   out.push(...slateOn('ty-b', [-2.6, 1.95, -0.9], ['1 discount the illuminant', '2 end gaps and end cuts', '3 fuzzy → sharp grouping'], { h: 0.16, from: 5 }));
   return out;
 }, (l, end) => [
@@ -170,7 +170,7 @@ const lineOfSight = set('ls', (l) => {
   return out;
 }, (l, end) => [
   lab('lt', 'left lines of sight: x + d/2 fixed', [-1.7, GY(2.6), 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 12.8, 13.2) }),
-  lab('rt', 'right lines of sight: x − d/2 fixed', [1.7, GY(2.6), 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.6, 6.2, 12.8, 13.2) }),
+  lab('rt', 'right lines of sight: x − d/2 fixed', [1.7, GY(3.1), 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.6, 6.2, 12.8, 13.2) }),
   lab('neck', 'a necklace in one depth plane: three beads support each other', [0, GY(0) - 0.45, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
   lab('win', 'on every thread the heaviest bead stays', [0, GY(-2.6), 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 22.0, 22.4) }),
   lab('v2', 'V2 layer 2/3: the same interneurons as bipole grouping (Cao and Grossberg 2005)', [0, GY(-2.6), 0.4], { tone: 'light', size: 'xs', alpha: win(l, 27.2, 27.8, 31.4, 31.8) }),

@@ -15,10 +15,25 @@
  */
 import { indexOf, part } from '../../../dive-kit.js';
 import * as V from './c19-values.js';
-import { cam, S3, shot } from './c19-kit.js';
+import { cam, S3, shot, phoned } from './c19-kit.js';
 
 const { f2, f3, f4, sgn } = V;
-const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
+/**
+ * What a phone shows (c17-kit phonePlan): per caption 'w' the whole set (every word on it whole), 's' its slate alone, legible,
+ * or a named frame; each frame arrives 0.8 s after its caption starts.
+ */
+const PHONE = {
+  trenches: { w: [[0.15, -0.8, -0.4], 9.2], S: [[0, -0.35, -2.2], 4.9], plan: ['s', 'w', 'w', 'w', 'w', 'w'] },
+  // railway and two-seesaws: station names and seesaw marks stand all across their sets, so any slate-only frame would cut words
+  railway: { w: [[0.34, -1.0, -0.6], 9.2], plan: ['w', 'w', 'w', 'w', 'w', 'w', 'w'] },
+  kitchen: { w: [[0.13, -0.3, -0.6], 8.8], S: [[0.5, 0.6, -1.2], 8.0], plan: ['w', 'w', 'w', 's', 's', 's', 'w'] },
+  'lottery-lock': { w: [[0.68, -0.4, -0.4], 10.0], O: [[-2.1, 0.3, 0], 5.0], S: [[3.3, 0.75, -1.2], 5.3], plan: ['o', 'o', 's', 's', 's', 'o', 'o', 'o'] },
+  'two-seesaws': { w: [[-0.64, 0.0, -0.4], 9.8], d: [[-3.7, 0.2, -0.6], 3.9], plan: ['w', 'd', 'w', 'w', 'w', 'w', 'w', 'w', 'w'] },
+  'bead-strings': { w: [[0.0, -0.3, -0.4], 8.6], S: [[0.85, 1.9, -1.8], 6.4], plan: ['w', 's', 'w', 'w', 'w', 'w', 's'] },
+  'sluice-sieve': { w: [[0.23, -0.5, -0.4], 9.8], S: [[-0.1, 1.55, -1.7], 4.5], plan: ['s', 's', 'w', 's', 's', 'w', 'w'] },
+  coda: { w: [[0.24, -1.0, 0], 8.0], plan: ['w', 'w', 'w', 'w'] },
+};
+const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => phoned({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) }, PHONE[s.id] && { ...PHONE[s.id], O: PHONE[s.id].O ?? PHONE[s.id].w, S: PHONE[s.id].S ?? PHONE[s.id].w })) });
 
 export const PLAY = Object.freeze(keyed({
   id: 'c19',

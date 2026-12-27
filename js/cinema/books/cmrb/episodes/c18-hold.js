@@ -62,5 +62,5 @@ export const HOLD = Object.freeze({
       { id: 'yh-c', text: `hunger ${f2(s.D)}`, at: [HX.hearth - 1.2, -1.3, 0.6], tone: 'light', size: 'xs' },
     ];
   },
-  camera: Object.freeze({ pos: [2.6, 0.9, 12.6], look: [2.6, 0.4, 0], span: 12, phone: Object.freeze({ look: [-0.6, 0.6, 0], span: 6.2 }) }),
+  camera: Object.freeze({ pos: [2.6, 0.9, 12.6], look: [2.6, 0.4, 0], span: 12, phone: Object.freeze({ look: [-0.8, 0.95, 0], span: 7.6 }) }),
 });

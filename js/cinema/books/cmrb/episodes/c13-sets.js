@@ -49,13 +49,14 @@ const twoSet = ownSet('ti', (l) => {
     ...rod('ti-sieve-stem', [3.2, FY + 0.4 + 0.55 * R, 2.02]),
     { id: 'ti-sieve-leaf', kind: 'spheres', material: 'gold', channel: 3, radius: 0.1, points: [[3.2, FY + 0.5 + 0.55 * R, 2.02]], g: 20 },
     { id: 'ti-sieve-gauge', kind: 'bar', material: 'gold', channel: 3, a: [2.1, FY, 1.9], b: [2.1, FY + 0.05 + 0.6 * R, 1.9], thick: 0.07, g: 30 },
+    // the slate comes in with the leaf (17.8 s): before that the captions carry the formulas, and a phone shows each instrument alone
     ...slate('ti-slate', [0, 0.9, -1.6], [
-      { text: 'sieve:    R = [C(pref) − C(anti)] − [S(pref) − S(anti)]' },
-      { text: 'skimmer:  H = Σ over the field of G(φᵢ − φₚ; 38°)' },
-      { text: `uniform drift:  R = ${V.R_UNIFORM.R},  H = ${f2(V.H_UNIFORM)}`, from: 0 },
+      { text: 'sieve:    R = [C(pref) − C(anti)] − [S(pref) − S(anti)]', from: 1 },
+      { text: 'skimmer:  H = Σ over the field of G(φᵢ − φₚ; 38°)', from: 1 },
+      { text: `uniform drift:  R = ${V.R_UNIFORM.R},  H = ${f2(V.H_UNIFORM)}`, from: 1 },
       { text: `one leaf across:  R = ${V.R_STILL.R},  H = ${f2(V.H_CROSS)}`, from: 1 },
       { text: `against a counter-current:  R = ${V.R_AGAINST.R},  H = ${f2(V.H_AGAINST)}`, from: 2 },
-    ], { h: 0.16 }),
+    ], { h: 0.16, from: 1 }),
   ];
 }, (l, end) => {
   const k = shotOf(l); const { H, R } = readings(k);

@@ -9,7 +9,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, ease, clamp01, txt, slate, floor, FLOOR_Y, cloud, gauge, well, pebbles, plotFn, cam, S3, shot } from './c19-kit.js';
+import { set, lab, win, ease, clamp01, txt, floor, FLOOR_Y, cloud, gauge, well, pebbles, plotFn, cam, S3, shot, phonedPlay, slateFit, easel, block, FT, boardBehind, phoned } from './c19-kit.js';
 import { grid, near, control } from './c19-rigor.js';
 import { identifyBest, winStay, searchSlope, cueing } from '../../../../core/cmrb/c19-pfc.js';
 import * as V from './c19-values.js';
@@ -18,7 +18,13 @@ const { f1, f2 } = V;
 const FY = FLOOR_Y;
 const pc = (x) => f1(100 * x);
 
-export const PLAY = Object.freeze({
+/** What a phone shows per caption (c17-kit phonePlan): 'w' the whole set, every word whole; 's' the slate alone, legible; or a named frame. */
+const PHONE = {
+  'availability-vlpfc': { w: [[0.46, -0.4, -0.4], 8.6], S: [[-1.35, 1.3, -1.9], 5.0], plan: ['w', 'w', 'w', 'w', 'w', 's', 's'] },
+  'visual-search': { w: [[-0.29, -0.4, -0.4], 8.7], plan: ['w', 'w', 'w', 'w', 'w', 'w', 'w'] },
+  'contextual-cueing': { w: [[0.95, -0.4, -0.4], 9.2], S: [[-0.9, 1.15, -1.8], 5.4], p: [[3.6, -0.3, -0.6], 3.8], plan: ['w', 'w', 's', 's', 'p', 'p', 'w'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c19d2',
   title: 'Availability, visual search and contextual cueing',
   scenes: [
@@ -88,9 +94,9 @@ const availability = set('av', (l) => {
     out.push(...well(`av-w${i}`, [WX[i], FY + 0.08, -0.4], p));
     out.push({ ...txt(`p = ${f1(p)}`, [WX[i], FY + 1.25, -0.3], { h: 0.15, ink: 'gold' }), id: `av-p${i}-${p}` });
   });
-  out.push({ id: 'av-post', kind: 'bar', material: 'wood', channel: 1, a: [1.3, FY, 0.4], b: [1.3, FY + 1.7, 0.4], thick: 0.05, g: 20 });
-  out.push(...pebbles('av-pouch', [0.8, FY + 1.55, 0.5], [1.8, FY + 1.55, 0.5], HISTORY.slice(k, k + 5), { alpha: lesion ? 0.25 : 1 }));
-  out.push({ ...txt(lesion ? 'pouch removed: each draw starts afresh' : 'the last five draws', [1.3, FY + 1.85, 0.55], { h: 0.12, ink: lesion ? 'rust' : 'chalk' }), id: `av-pt${lesion ? 'L' : ''}` });
+  out.push({ id: 'av-post', kind: 'bar', material: 'wood', channel: 1, a: [2.2, FY, 0.4], b: [2.2, FY + 1.7, 0.4], thick: 0.05, g: 20 });
+  out.push(...pebbles('av-pouch', [1.7, FY + 1.55, 0.5], [2.7, FY + 1.55, 0.5], HISTORY.slice(k, k + 5), { alpha: lesion ? 0.25 : 1 }));
+  out.push({ ...txt(lesion ? 'pouch removed: each draw starts afresh' : 'the last five draws', [2.2, FY + 1.85, 0.55], { h: 0.12, ink: lesion ? 'rust' : 'chalk' }), id: `av-pt${lesion ? 'L' : ''}` });
   // chance of picking the best, and what no history earns
   const bars = [['easy, 1 draw', V.PICK.easy1], ['easy, 5', V.PICK.easy5], ['close, 5', V.PICK.hard5], ['close, 25', V.PICK.hard25]];
   bars.forEach(([name, v], i) => {
@@ -98,11 +104,11 @@ const availability = set('av', (l) => {
     out.push({ ...txt(pc(v), [2.7 + 0.55 * i, FY + 1.55, -0.1], { h: 0.11, ink: 'gold', from: 4 }), id: `av-gv${i}` });
     out.push({ ...txt(name, [2.7 + 0.55 * i, FY - 0.05 - 0.13 * (i % 2), 0.0], { h: 0.1, ink: 'chalk', from: 4 }), id: `av-gn${i}` });
   });
-  out.push(...slate([-0.4, 1.3, -1.9], [
+  out.push(...slateFit('av-sl', [-1.2, 1.3, -1.9], [
     `win-stay lose-shift (no history): stays where p is high, π ∝ 1/(1 − p)`,
     `near-certain (0.9, 0.1, 0.1): ${f2(V.WS_SURE.reward)} of best ${f2(V.WS_SURE.best)} · close (0.5, 0.4, 0.3): ${f2(V.WS_HARD.reward)} of ${f2(V.WS_HARD.best)}`,
     `history to tell p from q ≈ p(1 − p)/(p − q)²: ${f2(V.HIST_EASY)} for 0.8/0.2, ${f2(V.HIST_HARD)} for 0.5/0.4`,
-  ], { h: 0.14, froms: [5, 5, 6], w: 8.4 }).map((q, i) => ({ ...q, id: `av-sl${i}` })));
+  ], { h: 0.14, froms: [5, 5, 6], w: 8.4 }));
   return out;
 }, (l, end) => [
   lab('close', 'close odds: (0.5, 0.4, 0.3)', [-0.6, FY + 1.6, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
@@ -125,20 +131,22 @@ const search = set('vs', (l) => {
   ];
   if (hue > 0) out.push({ id: 'vs-red', kind: 'spheres', material: 'glass', channel: 2, tint: '#c86a3a', radius: 0.07, points: Array.from({ length: 10 }, (_, j) => [-3.2 + 0.25 * j, FY + 0.38, -0.5 + 0.1 * (j % 3)]), g: 40, alpha: hue });
   // the crowd: pale faces, the remembered face found by hops
-  const crowd = Array.from({ length: 12 }, (_, j) => [1.2 + 0.42 * (j % 4), FY + 0.5 + 0.38 * Math.floor(j / 4), -0.4]);
+  const crowd = Array.from({ length: 12 }, (_, j) => [1.2 + 0.42 * (j % 4), FY + 0.5 + 0.38 * Math.floor(j / 4), -0.1 - 0.3 * Math.floor(j / 4)]);
+  [0, 1, 2].forEach((r) => out.push({ ...block(`vs-tier${r}`, 1.83, -0.1 - 0.3 * r, FY + 0.37 + 0.38 * r, 1.8, 0.3, { mat: 'wood', tint: '#6a4a30', from: 2 }), id: `vs-tier${r}` }));
   out.push({ id: 'vs-crowd', kind: 'spheres', material: 'glass', channel: 2, tint: '#e8d8c4', radius: 0.13, points: crowd, g: 70, from: 2 });
   const hop = Math.min(11, Math.max(0, Math.floor((l - 9.4) / 0.4))); const target = 9;
-  out.push({ id: 'vs-eye', kind: 'spheres', material: 'gold', channel: 3, radius: 0.07, points: [[crowd[Math.min(hop, target)][0], crowd[Math.min(hop, target)][1], -0.2]], g: 20, from: 2 });
+  out.push({ id: 'vs-eye', kind: 'spheres', material: 'gold', channel: 3, radius: 0.07, points: [[crowd[Math.min(hop, target)][0], crowd[Math.min(hop, target)][1], crowd[Math.min(hop, target)][2] + 0.2]], g: 20, from: 2 });
   out.push({ ...txt('pop-out: LIP → FEF → DLPFC', [-2.0, FY + 1.3, 0.3], { h: 0.15, ink: 'gold', from: 1 }), id: 'vs-o1' });
   out.push({ ...txt('search: DLPFC → FEF → LIP, later', [2.0, FY + 1.85, 0.3], { h: 0.15, ink: 'gold', from: 2 }), id: 'vs-o2' });
   out.push(...gauge('vs-timer', [-4.0, FY + 0.1, 0.2], slope / 40, { h: 1.4, mat: 'brass', from: 3 }));
   out.push({ ...txt(`${f1(slope)} ms/item`, [-4.0, FY + 1.7, 0.3], { h: 0.13, ink: 'gold', from: 3 }), id: 'vs-sv' });
   // ARTSCENE: three patches lift from the fog and vote
   const vote = clamp01((l - 22.6) / 3);
+  out.push(...boardBehind('vs-pb', { x: [-3.15, 0.75], y: [FY + 1.45, FY + 2.6], z: -1.3, from: 5 }));
   [-2.6, -1.6, -0.6].forEach((x, k) => out.push({ id: `vs-patch${k}`, kind: 'slab', material: 'wax', channel: 1, tint: '#9ab07a', pos: [x, FY + 1.9, -1.2], size: [0.8, 0.5, 0.06], g: 40, from: 5, alpha: clamp01(vote * 3 - k) }));
   if (vote > 0) out.push({ id: 'vs-stones', kind: 'spheres', material: 'stone', channel: 2, tint: '#8f867b', radius: 0.1, points: [0, 1, 2].filter((k) => vote * 3 > k + 0.5).map((k) => [0.4, FY + 1.7 + 0.2 * k, -1.2]), g: 30, from: 5 });
   out.push({ ...txt('meadow', [0.4, FY + 2.4, -1.1], { h: 0.16, ink: 'gold', font: 'serif', from: 5 }), id: 'vs-label' });
-  out.push(...slate([2.2, 0.4 + 1.2, -2.0], ['error of rival scene classifiers cut by 16.15% (the book\'s figure)'], { h: 0.13, from: 6, w: 6.4 }).map((q, i) => ({ ...q, id: `vs-sl${i}` })));
+  out.push(...slateFit('vs-sl', [2.2, 0.4 + 1.2, -2.0], ['error of rival scene classifiers cut by 16.15% (the book\'s figure)'], { h: 0.13, from: 6, w: 6.4 }));
   return out;
 }, (l, end) => [
   lab('pop', 'one red poppy in green grass: it pops out', [-1.6, FY + 0.85, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),
@@ -162,17 +170,18 @@ const cueingSet = set('cc', (l) => {
   });
   // the slate of curves: fixations per epoch, Old and New
   const o = [2.3, FY + 0.5, -0.6]; const w = 2.6; const h = 1.6;
-  out.push({ id: 'cc-slate', kind: 'slab', material: 'stone', channel: 1, tint: '#2a2a2a', pos: [o[0] + w / 2, o[1] + h / 2, o[2] - 0.2], size: [w + 0.9, h + 0.7, 0.08], g: 120, from: 3 });
+  out.push({ id: 'cc-slate', kind: 'slab', material: 'stone', channel: 1, tint: '#2a2a2a', pos: [o[0] + w / 2, o[1] + h / 2, o[2] - 0.07], size: [w + 0.9, h + 0.7, 0.08], g: 120, from: 3 });
+  out.push(...easel('cc-ez', { x: [o[0] - 0.45, o[0] + w + 0.45], y: [o[1] - 0.35, o[1] + h + 0.35], z: o[2] - 0.07, d: 0.08, floorY: FT, from: 3 }));
   const upto = Math.max(0.01, epoch);
   out.push(plotFn('cc-new', (e) => cueing(Math.min(e, upto)).fresh, { o, w, h, xr: [0, 6], yr: [1, 7], mat: 'chalk', from: 3 }));
   out.push(plotFn('cc-old', (e) => cueing(Math.min(e, upto)).old, { o: [o[0], o[1], o[2] + 0.02], w, h, xr: [0, 6], yr: [1, 7], mat: 'brass', tint: '#ffd36b', from: 3 }));
   out.push({ ...txt('New', [o[0] + w + 0.3, o[1] + (h * (cueing(upto).fresh - 1)) / 6, o[2]], { h: 0.13, ink: 'chalk', from: 3 }), id: 'cc-ln' });
   out.push({ ...txt('Old', [o[0] + w + 0.3, o[1] + (h * (cueing(upto).old - 1)) / 6, o[2]], { h: 0.13, ink: 'gold', from: 3 }), id: 'cc-lo' });
   out.push({ ...txt(`epoch ${f1(epoch)}: Old ${f2(cueing(epoch).old)}, New ${f2(cueing(epoch).fresh)}`, [o[0] + w / 2, o[1] + h + 0.15, o[2]], { h: 0.13, ink: 'gold', from: 3 }), id: 'cc-now' });
-  out.push(...slate([-0.9, 1.15, -1.8], [
+  out.push(...slateFit('cc-sl', [-0.9, 1.15, -1.8], [
     'objects in VLPFC and PRC · positions in DLPFC and PHC',
     'association ∝ co-occurrence × attentional valence; gated by a dopamine burst',
-  ], { h: 0.14, froms: [2, 3], w: 7.4 }).map((q, i) => ({ ...q, id: `cc-sl${i}` })));
+  ], { h: 0.14, froms: [2, 3], w: 7.4 }));
   return out;
 }, (l, end) => [
   lab('beach', 'people are found on the sand, not in the sky', [-0.9, FY + 1.3, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 4.4, 4.8) }),

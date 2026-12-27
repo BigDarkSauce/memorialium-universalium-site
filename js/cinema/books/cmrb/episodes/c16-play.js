@@ -87,7 +87,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 34.0, say: 'No yoke binds the sledges: only the shared drum speed, a signal.' },
         { at: 37.6, say: 'Your turn: set the tracks and the GO signal.' },
       ],
-      camera: phonedAt([at(0, [0.4, 2.6, 8.0], [0.4, -0.5, -0.6], 9.5), at(20, [0.0, 2.4, 8.3], [0.2, -0.4, -0.6], 9.5), at(42, [0.4, 2.6, 8.0], [0.4, -0.5, -0.6], 9.5)], [[0, [0.6, -1.6, 0], 6.4], [4.6, [0.5, 0.8, -2.7], 4.6], [21.4, [0.6, -1.6, 0], 6.4]]),
+      camera: phonedAt([at(0, [0.4, 2.6, 8.0], [0.4, -0.5, -0.6], 9.5), at(20, [0.0, 2.4, 8.3], [0.2, -0.4, -0.6], 9.5), at(42, [0.4, 2.6, 8.0], [0.4, -0.5, -0.6], 9.5)], [[0, [0.6, -1.6, 0], 6.4], [4.6, [0.5, -1.2, -2.7], 4.6], [21.4, [0.6, -1.6, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 0.8, stagger: 0.2 }, { at: 9.0, dur: 0.8, stagger: 0.2 }, { at: 13.2, dur: 0.8, stagger: 0.2 }, { at: 17.4, dur: 0.8, stagger: 0.2 }, { at: 21.6, dur: 0.8, stagger: 0.2 }, { at: 25.8, dur: 0.8, stagger: 0.2 }, { at: 34.2, dur: 0.8, stagger: 0.2 }],
       model: { text: `our toy: G = g t, V follows T − P at once; g = ${V.YOKE_G}`, up: 0.86 },
       hold: { at: 40.6, id: 'yoke' },

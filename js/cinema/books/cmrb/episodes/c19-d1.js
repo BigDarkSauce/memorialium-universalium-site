@@ -10,7 +10,7 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, ease, clamp01, txt, slate, floor, FLOOR_Y, strike, cloud, trail, lantern, gauge, tree, bell, cam, S3, shot } from './c19-kit.js';
+import { set, lab, win, ease, clamp01, txt, floor, FLOOR_Y, strike, cloud, trail, lantern, gauge, tree, cam, S3, shot, phonedPlay, slateFit, strikeLine, rod, FT, bellHung2, phoned } from './c19-kit.js';
 import { grid, near, rk4Scalar, control } from './c19-rigor.js';
 import { sncFilter } from '../../../../core/cmrb/timing.js';
 import { satiation, rewardFilter, tasteValue, MEALS } from '../../../../core/cmrb/cogem.js';
@@ -21,7 +21,13 @@ import * as V from './c19-values.js';
 const { f1, f2, sgn } = V;
 const FY = FLOOR_Y;
 
-export const PLAY = Object.freeze({
+/** What a phone shows per caption (c17-kit phonePlan): 'w' the whole set, every word whole; 's' the slate alone, legible; or a named frame. */
+const PHONE = {
+  'desirability-selective': { w: [[0.8, -0.6, -0.6], 9.2], S: [[0, 1.25, -2.2], 4.3], plan: ['w', 'w', 's', 'w', 's', 'w', 'w'] },
+  'motivator-amygdala': { w: [[1.04, -0.4, -0.4], 9.0], S: [[-0.6, 1.45, -2.4], 4.7], plan: ['w', 'w', 'w', 'w', 's', 'w', 'w', 's'] },
+  'learning-value': { w: [[0.84, -0.3, -0.4], 9.2], S: [[3.1, 0.75, -1.2], 4.8], plan: ['w', 's', 's', 'w', 's', 's', 'w', 'w'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c19d1',
   title: 'Desirability: satiation, MOTIVATOR and taste-drive cells',
   scenes: [
@@ -96,7 +102,7 @@ const desirability = set('ds', (l) => {
     { ...txt('food 2', [OX[1], FY + 1.85, -0.9], { h: 0.2, ink: 'gold', font: 'serif' }), id: 'ds-n2' },
     { id: 'ds-path', kind: 'spheres', material: 'stone', channel: 2, tint: '#a39b8e', radius: 0.07, points: Array.from({ length: 14 }, (_, k) => { const u = k / 13; const side = k % 2 ? 1 : -1; return [side * 2.2 * u, FY + 0.13, 0.9 - 1.6 * u]; }), g: 40 },
     { id: 'ds-post', kind: 'bar', material: 'wood', channel: 1, a: [0, FY + 0.1, 0.9], b: [0, FY + 1.3, 0.9], thick: 0.05, g: 20 },
-    { id: 'ds-arm', kind: 'bar', material: 'wood', channel: 1, a: [0, FY + 1.2, 0.9], b: [0.65 * (1 - 2 * p), FY + 1.28, 0.9 - 0.2], thick: 0.06, g: 20 },
+    { id: 'ds-arm', kind: 'bar', material: 'wood', channel: 1, a: [0, FY + 1.36, 0.9], b: [0.65 * (1 - 2 * p), FY + 1.36, 0.9 - 0.2], thick: 0.06, g: 20 },
     ...lantern('ds-lamp', [-0.9, FY + 0.1, 0.9], { glow: 1 - 0.75 * eat, h: 0.5 }),
   ];
   out.push({ ...txt('drive for food 1', [-0.9, FY + 1.05, 1.0], { h: 0.12, ink: 'chalk' }), id: 'ds-lt' });
@@ -105,10 +111,10 @@ const desirability = set('ds', (l) => {
   out.push(...gauge('ds-b', [3.7, FY + 0.1, 0.6], V.SAT.before, { h: 1.4, mat: 'gold', from: 2 }), ...gauge('ds-a', [4.2, FY + 0.1, 0.6], p, { h: 1.4, mat: 'gold', from: 3 }));
   out.push({ ...txt('before  after', [3.95, FY - 0.05, 0.75], { h: 0.12, ink: 'chalk', from: 2 }), id: 'ds-ba' });
   out.push({ ...txt(lesioned ? `lesion: ${f1(V.SAT_OFC.score)} points` : `${f1(100 * V.SAT.before)}% − ${f1(100 * p)}% = ${f1(100 * (V.SAT.before - p))}`, [3.95, FY + 1.75, 0.75], { h: 0.14, ink: lesioned ? 'rust' : 'gold', from: 3 }), id: `ds-sc${lesioned ? 'L' : ''}` });
-  out.push(...slate([0, 1.25, -2.2], [
+  out.push(...slateFit('ds-sl', [0, 1.25, -2.2], [
     'difference score = % before − % after (choices of the sated food\'s object)',
     'controls and VLPFC lesions shift · OFC (and amygdala) lesions do not',
-  ], { h: 0.15, froms: [2, 4], w: 7.2 }).map((q, i) => ({ ...q, id: `ds-sl${i}` })));
+  ], { h: 0.15, froms: [2, 4], w: 7.2 }));
   return out;
 }, (l, end) => [
   lab('lamp', 'the stomach lamp dims for food 1 only: selective satiety', [-0.9, FY + 1.35, 1.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.6, 6.2, 12.8, 13.2) }),
@@ -127,32 +133,34 @@ const motivator = set('ma', (l) => {
     floor('ma-floor'),
     { id: 'ma-sea', kind: 'water', material: 'water', channel: 2, pos: [0, FY + 0.06, 1.0], radius: 2.4, ripples: 0.6, g: 120 },
     { id: 'ma-tower', kind: 'slab', material: 'stone', channel: 1, tint: '#d8d0c2', pos: [-3.0, FY + 1.0, -0.6], size: [0.6, 2.0, 0.6], g: 120 },
-    { id: 'ma-lens', kind: 'lens', material: 'glass', channel: 2, pos: [-3.0, FY + 2.2, -0.6], radius: 0.32, thick: 0.18, g: 60 },
+    { id: 'ma-lens', kind: 'lens', material: 'glass', channel: 2, pos: [-3.0, FY + 2.33, -0.6], radius: 0.32, thick: 0.18, g: 60 },
     { ...trail('light', [[-2.8, FY + 2.2, -0.5], [-0.6, FY + 1.2, 0.8], [1.2, FY + 0.6, 1.4]], { g: 220, jitter: 0.12 }), id: 'ma-beam' },
     { id: 'ma-belltower', kind: 'slab', material: 'stone', channel: 1, tint: '#6b6157', pos: [1.6, FY + 0.9, -0.8], size: [0.9, 1.8, 0.7], g: 120, from: 2 },
-    bell('ma-bell', [1.6, FY + 2.2, -0.6], { swing: Math.abs(d) > 0.01 ? 0.12 * Math.sign(d) * Math.abs(d) * 3 * Math.sin(l * 9) : 0, from: 2 }),
-    { id: 'ma-clock', kind: 'slab', material: 'glass', channel: 2, pos: [2.6, FY + 0.8, -0.4], size: [0.36, 1.4, 0.36], g: 60, from: 3 },
-    { id: 'ma-tide', kind: 'bar', material: 'brass', channel: 2, a: [2.6, FY + 0.12, -0.4], b: [2.6, FY + 0.12 + 1.2 * tide, -0.4], thick: 0.1, g: 30, from: 3 },
-    { ...txt('reward due', [1.7, FY + 1.32, -0.3], { h: 0.11, ink: 'chalk', from: 3 }), id: 'ma-due' },
+    ...bellHung2('ma-bell', [1.6, FY + 2.62, -0.6], { r: 0.32, swing: Math.abs(d) > 0.01 ? 0.12 * Math.sign(d) * Math.abs(d) * 3 * Math.sin(l * 9) : 0, side: -0.95, from: 2 }),
+    // the tide clock: a turned glass tube (up the outside, down the inside) with the brass tide rising in its hollow
+    { id: 'ma-clock', kind: 'lathe', material: 'glass', channel: 2, pos: [2.6, FT, -0.4], profile: [[0.2, 0], [0.2, 1.47], [0.16, 1.47], [0.16, 0.06], [0, 0.06]], g: 60, from: 3 },
+    { id: 'ma-tide', kind: 'bar', material: 'brass', channel: 2, a: [2.6, FY + 0.14, -0.4], b: [2.6, FY + 0.12 + 1.2 * tide, -0.4], thick: 0.1, g: 30, from: 3 },
+    { ...txt('reward due', [2.1, FY + 1.32, -0.3], { h: 0.11, ink: 'chalk', from: 3 }), id: 'ma-due' },
     { ...txt('ITA → ORB  (seen)', [-1.2, FY + 0.35, 1.9], { h: 0.14, ink: 'gold', font: 'serif' }), id: 'ma-p0' },
-    { ...txt('RHIN → MORB  (tasted)', [1.2, FY + 0.35, 1.9], { h: 0.14, ink: 'gold', font: 'serif' }), id: 'ma-p1' },
+    { ...txt('RHIN → MORB  (tasted)', [2.6, FY + 0.35, 1.9], { h: 0.14, ink: 'gold', font: 'serif' }), id: 'ma-p1' },
   ];
   // the dopamine columns, the latest case lit
   out.push({ id: 'ma-base', kind: 'slab', material: 'stone', channel: 1, tint: '#4d4439', pos: [4.25, FY + 1.0, -0.2], size: [2.1, 0.04, 0.3], g: 30, from: 4 });
+  out.push(...rod('ma-base-rodL', [3.25, FY + 0.98, -0.3], { from: 4 }), ...rod('ma-base-rodR', [5.25, FY + 0.98, -0.3], { from: 4 }));
   CASES.forEach(([name, v], k) => {
     if (c < k) return;
     const x = 3.4 + 0.42 * k; const y0 = FY + 1.0; const top = y0 + 0.8 * v;
-    out.push({ id: `ma-d${k}`, kind: 'bar', material: v < 0 ? 'rust' : 'gold', channel: 3, a: [x, y0, -0.1], b: [x, Math.abs(v) < 0.02 ? y0 + 0.02 : top, -0.1], thick: 0.07, g: 24 });
+    out.push({ id: `ma-d${k}`, kind: 'bar', material: v < 0 ? 'rust' : 'gold', channel: 3, a: [x, v < 0 ? y0 - 0.02 : y0 + 0.02, -0.1], b: [x, Math.abs(v) < 0.04 ? y0 + 0.04 : top, -0.1], thick: 0.07, g: 24, from: 4 });
     out.push({ ...txt(sgn(f2(v)), [x, v < 0 ? top - 0.14 : Math.max(top, y0) + 0.14, 0], { h: 0.1, ink: v < 0 ? 'rust' : 'gold' }), id: `ma-dv${k}` });
     out.push({ ...txt(name, [x, FY + 2.0 + 0.14 * (k % 2), 0], { h: 0.1, ink: 'chalk' }), id: `ma-dn${k}` });
   });
-  out.push(...slate([-0.6, 1.45, -2.4], [
+  const msl = slateFit('ma-sl', [-0.6, 1.45, -2.4], [
     'our toy: dopamine = PPTN drive above threshold − timed striosomal inhibition',
     'W_PD = 1, Γ_P = 0.2, W_RP = W_SP = 1, learned W_iS = 0.8, inhibition 0.8 (ours)',
     'Phase 2: "the book\'s SNc equation"',
     'the book prints only the variables (Fig. 14.4a); its caption writes GP for Γ_P',
-  ], { h: 0.14, froms: [4, 4, 7, 7], w: 7.6 }).map((q, i) => ({ ...q, id: `ma-sl${i}` })));
-  out.push({ ...strike('ma-strike', [-0.6, 1.45 - 0.5 * 0.14 * 1.6, -2.4 + 0.07 + 0.13], 'Phase 2: "the book\'s SNc equation"', 0.14, { from: 7 }) });
+  ], { h: 0.14, froms: [4, 4, 7, 7] });
+  out.push(...msl, strikeLine(msl, 'Phase 2: "the book\'s SNc equation"', 'ma-sl-slate-strike', { from: 7 }));
   return out;
 }, (l, end) => [
   lab('lamp', 'the keeper keeps the lamp toward ships expected home: sustained cortex-amygdala-OFC resonance', [-2.0, FY + 2.6, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
@@ -171,12 +179,12 @@ const learning = set('lv', (l) => {
   const vMain = tasteValue(MEALS.main, drives, 1 + hab * (MEALS.habituated - 1)); const vDes = tasteValue(MEALS.dessert, drives);
   const out = [
     floor('lv-floor'),
-    { id: 'lv-rack', kind: 'slab', material: 'stone', channel: 1, tint: '#3b332b', pos: [-1.3, JY + 0.2, -0.6], size: [4.6, 1.8, 0.12], g: 140, k: 0.4 },
-    { id: 'lv-shelf', kind: 'slab', material: 'stone', channel: 1, tint: '#5a4e42', pos: [-1.3, JY - 0.42, -0.35], size: [4.4, 0.08, 0.5], g: 50 },
+    { id: 'lv-rack', kind: 'slab', material: 'stone', channel: 1, tint: '#3b332b', pos: [-1.3, (FT + JY + 1.1) / 2, -0.6], size: [4.6, JY + 1.1 - FT, 0.12], g: 140, k: 0.4 },
+    { id: 'lv-shelf', kind: 'slab', material: 'stone', channel: 1, tint: '#5a4e42', pos: [-1.3, JY - 0.42, -0.29], size: [4.4, 0.08, 0.5], g: 50 },
   ];
   JARS.forEach(([name, tint], k) => {
     const lit = drives[k];
-    out.push({ id: `lv-j${k}`, kind: 'slab', material: 'glass', channel: 2, tint, pos: [JX(k), JY - 0.1, -0.3], size: [0.42, 0.6, 0.42], g: 60 });
+    out.push({ id: `lv-j${k}`, kind: 'slab', material: 'glass', channel: 2, tint, pos: [JX(k), JY - 0.08, -0.3], size: [0.42, 0.6, 0.42], g: 60 });
     out.push({ ...cloud('light', [JX(k), JY + 0.55, -0.3], [0.3, 0.2, 0.2], { g: Math.round(20 + 160 * lit), k: 0.4 + lit }), id: `lv-lamp${k}` });
     out.push({ ...txt(name, [JX(k), JY - 0.62, -0.05], { h: 0.13, ink: 'gold', font: 'serif' }), id: `lv-n${k}` });
     out.push({ ...txt(`×${f2(lit)}`, [JX(k), JY + 0.85, -0.25], { h: 0.12, ink: 'chalk', from: 1 }), id: `lv-d${k}` });
@@ -187,10 +195,10 @@ const learning = set('lv', (l) => {
   [['main dish', -1.8, vMain], ['dessert', 0.8, vDes]].forEach(([name, x, v], k) => {
     out.push({ id: `lv-m${k}`, kind: 'slab', material: 'wax', channel: 1, tint: '#c8a97a', pos: [x, FY + 0.3, 0.5], size: [0.9, 0.5, 0.7], g: 70, ...(k === 1 ? { from: 1 } : {}) });
     out.push({ id: `lv-f${k}`, kind: 'slab', material: 'wax', channel: 3, tint: '#f0d090', pos: [x, FY + 0.56 + 0.15 * v, 0.5], size: [0.7, 0.04 + 0.3 * v, 0.5], g: 50, ...(k === 1 ? { from: 6 } : { from: 2 }) });
-    out.push({ ...txt(`${name}: ${f2(v)}`, [x, FY + 0.85, 1.0], { h: 0.15, ink: 'gold', ...(k === 1 ? { from: 6 } : { from: 2 }) }), id: `lv-mv${k}` });
+    out.push({ ...txt(`${name}: ${f2(v)}`, [x, FY + 0.12, 1.15], { h: 0.15, ink: 'gold', ...(k === 1 ? { from: 6 } : { from: 2 }) }), id: `lv-mv${k}` });
   });
   if (hab > 0) out.push({ ...cloud('smoke', [-1.8, FY + 1.0, 0.3], [0.8, 0.5, 0.3], { g: Math.round(150 * hab) }), id: 'lv-smoke' });
-  out.push(...slate([3.1, 0.75, -1.2], [
+  const lsl = slateFit('lv-sl', [3.1, 0.75, -1.2], [
     'taste-drive cell: taste × drive',
     'value = Σ taste × drive',
     `main (0.1, 0.8, 0.9, 0.6), drives 1: ${f2(V.MAIN_HUNGRY)}`,
@@ -198,8 +206,8 @@ const learning = set('lv', (l) => {
     `cue habituated × 0.4: ${f2(V.MAIN_HAB)}`,
     `dessert (1, 0, 0, 0.3), fresh: ${f2(V.DESSERT_FED)} = ${f1(V.RATIO)}×`,
     'Phase 2: dimmed the dessert\'s own sweet drive',
-  ], { h: 0.14, froms: [1, 2, 4, 4, 5, 6, 6], w: 4.6 }).map((q, i) => ({ ...q, id: `lv-sl${i}` })));
-  out.push({ ...strike('lv-strike', [3.1, 0.75 - 3 * 0.14 * 1.6, -1.2 + 0.07 + 0.13], 'Phase 2: dimmed the dessert\'s own sweet drive', 0.14, { from: 6 }) });
+  ], { h: 0.14, froms: [1, 2, 4, 4, 5, 6, 6] });
+  out.push(...lsl, strikeLine(lsl, 'Phase 2: dimmed the dessert\'s own sweet drive', 'lv-sl-slate-strike', { from: 6 }));
   return out;
 }, (l, end) => [
   lab('glu', 'real cells: glucose-sensitive neurons in LH are excited by low glucose and by its taste', [-1.3, JY + 1.25, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),

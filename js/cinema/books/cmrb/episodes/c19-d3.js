@@ -10,8 +10,8 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, ease, clamp01, txt, slate, floor, FLOOR_Y, cloud, trail, gauge, pane, sieve, comb, cam, S3, shot } from './c19-kit.js';
-import { funnel } from './c15-kit.js';
+import { set, lab, win, ease, clamp01, txt, floor, FLOOR_Y, cloud, trail, gauge, pane, sieve, comb, cam, S3, shot, phonedPlay, slateFit, rod, FT, phoned } from './c19-kit.js';
+import { funnelUp } from './c15-kit.js';
 import { grid, near, shuntRest, control } from './c19-rigor.js';
 import { vpa, FIELD } from '../../../../core/cmrb/c19-pfc.js';
 import { primeChain, onCenter } from '../../../../core/cmrb/laminar.js';
@@ -21,7 +21,13 @@ import * as V from './c19-values.js';
 const { f2, f3 } = V;
 const FY = FLOOR_Y;
 
-export const PLAY = Object.freeze({
+/** What a phone shows per caption (c17-kit phonePlan): 'w' the whole set, every word whole; 's' the slate alone, legible; or a named frame. */
+const PHONE = {
+  'search-vps': { w: [[-0.22, -0.2, -0.6], 7.8], S: [[0, 1.35, -2.9], 4.6], plan: ['w', 's', 's', 'w', 'w', 'w', 'w', 'w'] },
+  'synchronized-feature': { w: [[-1.07, 0, -0.2], 9.5], S: [[-3.1, 1.5, -0.8], 5.6], plan: ['w', 'w', 's', 's', 's', 'w', 'w'] },
+  'dog-eats-dog': { w: [[0.4, -0.2, -0.4], 8.6], plan: ['w', 'w', 'w', 'w', 'w'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c19d3',
   title: 'What-to-Where search and the meaning of word sequences',
   scenes: [
@@ -89,7 +95,7 @@ const searchVps = set('sv', (l) => {
   const out = [floor('sv-floor'), { id: 'sv-room', kind: 'slab', material: 'stone', channel: 1, tint: '#3a342e', pos: [0, FY + 0.05, -0.4], size: [6.2, 0.1, 4.0], g: 140, k: 0.4 }];
   for (let k = 0; k < 8; k += 1) {
     const p = winAt(k); const yaw = -Math.atan2(p[0], -(p[2] + 0.4) || 1e-6);
-    out.push(...pane(`sv-w${k}`, p, clamp01(lit(k)), { yaw, tint: k === 1 ? '#e8b06a' : '#9fc4d8' }));
+    out.push(...pane(`sv-w${k}`, p, clamp01(lit(k)), { yaw, tint: k === 1 ? '#e8b06a' : '#9fc4d8' }), ...rod(`sv-w${k}-stand`, [p[0], p[1] - 0.35, p[2]], { floorY: FY + 0.1 }));
     const name = k === 1 ? 'target' : flare && k === 5 ? 'flare' : null;
     if (name) out.push({ ...txt(name, [p[0], p[1] + 0.55, p[2] + 0.1], { h: 0.13, ink: 'gold' }), id: `sv-wl${k}` });
   }
@@ -97,18 +103,18 @@ const searchVps = set('sv', (l) => {
   const aimNow = target === null ? aim : aim.map((x, d) => [0, FY + 1.1, -2][d] + (x - [0, FY + 1.1, -2][d]) * (flare ? 1 : swing));
   const base = [0, FY + 1.0, -0.4]; const dir = aimNow.map((x, d) => x - base[d]); const L = Math.hypot(...dir) || 1;
   const tip = base.map((x, d) => x + (dir[d] / L) * 0.9);
-  out.push({ id: 'sv-mount', kind: 'bar', material: 'brass', channel: 1, a: [0, FY + 0.1, -0.4], b: base, thick: 0.05, g: 20 });
+  out.push({ id: 'sv-mount', kind: 'bar', material: 'brass', channel: 1, a: [0, FY + 0.1, -0.4], b: [base[0], base[1] - 0.075, base[2]], thick: 0.05, g: 20 });
   out.push({ id: 'sv-scope', kind: 'bar', material: 'brass', channel: 2, a: base, b: tip, thick: 0.07, g: 40 });
-  out.push({ id: 'sv-eye', kind: 'lens', material: 'glass', channel: 2, pos: tip, radius: 0.1, thick: 0.05, rot: [0, Math.atan2(dir[0], dir[2]), 0], g: 20 });
-  out.push({ id: 'sv-lectern', kind: 'slab', material: 'stone', channel: 1, tint: '#7a6e60', pos: [-2.9, FY + 0.5, 1.3], size: [0.6, 0.9, 0.4], g: 40 });
-  out.push({ ...txt('template: amber ring', [-2.9, FY + 1.15, 1.6], { h: 0.13, ink: 'gold', font: 'serif' }), id: 'sv-card' });
+  out.push({ id: 'sv-eye', kind: 'lens', material: 'glass', channel: 2, pos: tip.map((x, d) => x + (dir[d] / L) * 0.05), radius: 0.1, thick: 0.05, rot: [0, Math.atan2(dir[0], dir[2]), 0], g: 20 });
+  out.push({ id: 'sv-lectern', kind: 'slab', material: 'stone', channel: 1, tint: '#7a6e60', pos: [-2.2, FY + 0.55, 1.3], size: [0.6, 0.9, 0.4], g: 40 });
+  out.push({ ...txt('template: amber ring', [-2.2, FY + 1.15, 1.6], { h: 0.13, ink: 'gold', font: 'serif' }), id: 'sv-card' });
   if (target !== null && !flare) out.push({ ...txt('VPA leads FEF by about 20 ms', [1.6, FY + 0.4, 1.0], { h: 0.13, ink: 'gold' }), id: 'sv-lag' });
-  out.push(...slate([0, 1.35, -2.9], [
+  out.push(...slateFit('sv-sl', [0, 1.35, -2.9], [
     '1 ITp, ITa → PFC · 2 ITp → VPA (extrafoveal) · 3 ITa → PRC, VPS → VLPFC',
     '4 VLPFC → VPS, VPA: modulatory expectations (ART Matching Rule)',
     '5 matched VPA enhanced, mismatched suppressed · 6 VPA → FEF → saccade',
     '7 primed VPS match resonates; the category is stored in VLPFC',
-  ], { h: 0.14, froms: [1, 2, 3, 7], w: 8.4 }).map((q, i) => ({ ...q, id: `sv-sl${i}` })));
+  ], { h: 0.14, froms: [1, 2, 3, 7], w: 8.4 }));
   return out;
 }, (l, end) => [
   lab('task', 'fixate a cue, hold it over a delay, find it among eight, hold the gaze 800 ms', [0, FY + 2.3, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 4.4, 4.8) }),
@@ -122,7 +128,12 @@ const LY = (k) => FY + 0.8 + 0.72 * k; // sieve levels, 0 lowest
 const sieves = set('sf', (l) => {
   const prime = clamp01((l - 5.0) / 2); const input = l >= 13.8 && l < 18.2; const driving = l >= 18.2 && l < 22.6;
   const levels = input ? V.CHAIN_IN : V.CHAIN;
-  const out = [floor('sf-floor'), ...funnel('sf-spout', [0, LY(3) + 0.85, 0])];
+  const top = LY(3) + 0.85;
+  const out = [floor('sf-floor'), ...funnelUp('sf-spout', [0, top, 0]),
+    ...[[-0.92, -0.62], [0.92, -0.62], [-0.92, 0.62], [0.92, 0.62]].flatMap(([x, z], i) => rod(`sf-frame-post${i}`, [x, top, z], { thick: 0.03 })),
+    ...[-0.62, 0.62].map((z, i) => ({ id: `sf-frame-rail${i}`, kind: 'bar', material: 'iron', channel: 1, a: [-0.92, top + 0.03, z], b: [0.92, top + 0.03, z], thick: 0.03, g: 14 })),
+    { id: 'sf-frame-cross', kind: 'bar', material: 'iron', channel: 1, a: [0, top + 0.03, -0.62], b: [0, top + 0.03, 0.62], thick: 0.03, g: 14 },
+    ...rod('sf-gauge-post', [2.0, LY(3) + 0.3, 0.08], { thick: 0.03 })];
   for (let k = 0; k < 4; k += 1) {
     const v = driving ? V.DRIVING : prime > 0 ? levels[k].layer4 : 0; const fires = v > 0.1;
     out.push(sieve(`sf-s${k}`, [0, LY(k), 0], 1.8, 1.2, { n: 6, rot: [Math.PI / 2, 0, 0] }));
@@ -133,18 +144,18 @@ const sieves = set('sf', (l) => {
   }
   if (prime > 0) out.push({ ...trail('light', [[0, LY(3) + 0.6, 0.1], [0, LY(0) - 0.2, 0.1]], { g: Math.round(60 + 80 * prime), jitter: 0.05 }), id: 'sf-prime' });
   if (input) out.push({ ...cloud('sand', [0, LY(1) - 0.05, 0], [0.9, 0.12, 0.6], { g: 360 }), id: 'sf-grain' });
-  if (input) out.push({ id: 'sf-col', kind: 'tubes', material: 'brass', channel: 3, tint: '#ffd36b', paths: [[[0, LY(1) - 0.2, 0.25], [0, LY(1) + 0.2, 0.25]]], thick: 0.08, g: 40 });
-  out.push(...slate([-3.1, 1.5, -0.8], [
+  if (input) out.push({ id: 'sf-col', kind: 'tubes', material: 'brass', channel: 3, tint: '#ffd36b', paths: [[[0, LY(1) - 0.11, 0.25], [0, LY(1) + 0.2, 0.25]]], thick: 0.08, g: 40 });
+  out.push(...slateFit('sf-sl', [-3.1, 1.5, -0.8], [
     'layer 4: x = (B(E_b + E_t) − C·J_t) / (A + E_b + E_t + J_t)',
     `prime alone (E_b = 0): ${f3(V.CHAIN[0].layer4)} < 0.1`,
     `matched input E_b = 0.5: ${f3(V.CHAIN_IN[1].layer4)}`,
     `driving prime (J_t = 0): ${f2(V.DRIVING)}`,
-  ], { h: 0.13, froms: [2, 2, 3, 4], w: 5.0 }).map((q, i) => ({ ...q, id: `sf-sl${i}` })));
+  ], { h: 0.13, froms: [2, 2, 3, 4], w: 5.0 }));
   return out;
 }, (l, end) => [
-  lab('fold', 'the pattern settles in each lower tray (layer 6) and loosens matching holes above (layer 4)', [0, LY(3) + 1.25, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 13.2, 13.6) }),
-  lab('gamma', 'matched grain passes and the sieves hum together: gamma synchrony (MEG and fMRI)', [0, LY(3) + 1.25, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
-  lab('hall', 'a prime that drives would make the brain see what it expects', [0, LY(3) + 1.25, 0.4], { tone: 'ember', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
+  lab('fold', 'the pattern settles in each lower tray (layer 6) and loosens matching holes above (layer 4)', [0, FY + 0.35, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 13.2, 13.6) }),
+  lab('gamma', 'matched grain passes and the sieves hum together: gamma synchrony (MEG and fMRI)', [0, FY + 0.35, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
+  lab('hall', 'a prime that drives would make the brain see what it expects', [0, FY + 0.35, 0.9], { tone: 'ember', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
   lab('brk', 'the analogy breaks: the prime alone never drives activity; the column appears only with matched input', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(23.0) }),
 ]);
 
@@ -153,13 +164,15 @@ const dogs = set('dd', (l) => {
   const whole = l >= 9.4; const x = whole ? V.DOG_WHOLE : V.DOG_ALONE; const w = x[1] > x[0] ? 1 : 0; const feel = l >= 13.8;
   const out = [floor('dd-floor'), { id: 'dd-bench', kind: 'slab', material: 'stone', channel: 1, tint: '#4a3e33', pos: [-1.0, FY + 0.35, 0], size: [4.4, 0.7, 1.4], g: 140 }];
   const words = whole ? ['DOG', 'EATS', 'DOG'] : ['DOG'];
+  out.push(...rod('dd-thread-postL', [-3.0, FY + 0.94, 0.2], { floorY: FY + 0.7, mat: 'wood', thick: 0.035 }), ...rod('dd-thread-postR', [0.6, FY + 0.94, 0.2], { floorY: FY + 0.7, mat: 'wood', thick: 0.035 }));
+  out.push(...rod('dd-rack-post', [-2.57, FY + 2.72, -0.85], { mat: 'wood', thick: 0.04 }));
   out.push({ id: 'dd-thread', kind: 'tubes', material: 'thread', channel: 1, paths: [[[-3.0, FY + 0.95, 0.2], [0.6, FY + 0.95, 0.2]]], thick: 0.012, g: 30 });
   out.push({ id: 'dd-beads', kind: 'spheres', material: 'glass', channel: 2, tint: '#cfe7f2', radius: 0.13, points: words.map((_, k) => [-2.4 + 1.0 * k, FY + 0.95, 0.2]), g: 50 });
-  words.forEach((wd, k) => out.push({ ...txt(wd, [-2.4 + 1.0 * k, FY + 1.3, 0.25], { h: 0.2, ink: 'gold' }), id: `dd-w${k}-${wd}` }));
-  out.push(...comb('dd-c0', -2.4, w === 0 ? FY + 1.65 : FY + 2.3, w === 0 ? 0.2 : -0.6, 1, { step: 1.0 }));
-  out.push(...comb('dd-c1', -2.4, w === 1 ? FY + 1.65 : FY + 2.6, w === 1 ? 0.2 : -0.6, 3, { step: 1.0 }));
-  out.push({ ...txt('chunk DOG', [-3.4, w === 0 ? FY + 1.65 : FY + 2.3, 0.25], { h: 0.13, ink: 'chalk' }), id: 'dd-cn0' });
-  out.push({ ...txt('chunk DOG EATS DOG', [0.9, w === 1 ? FY + 1.65 : FY + 2.6, 0.25], { h: 0.13, ink: 'chalk' }), id: 'dd-cn1' });
+  words.forEach((wd, k) => out.push({ ...txt(wd, [-2.4 + 1.0 * k, FY + 0.76, 0.78], { h: 0.2, ink: 'gold' }), id: `dd-w${k}-${wd}` }));
+  out.push(...comb('dd-c0', -2.4, w === 0 ? FY + 1.35 : FY + 2.3, w === 0 ? 0.2 : -0.85, 1, { step: 1.0 }));
+  out.push(...comb('dd-c1', -2.4, w === 1 ? FY + 1.35 : FY + 2.6, w === 1 ? 0.2 : -0.85, 3, { step: 1.0 }));
+  out.push({ ...txt('chunk DOG', [-3.4, w === 0 ? FY + 1.35 : FY + 2.3, 0.25], { h: 0.13, ink: 'chalk' }), id: 'dd-cn0' });
+  out.push({ ...txt('chunk DOG EATS DOG', [0.9, w === 1 ? FY + 1.35 : FY + 2.6, 0.25], { h: 0.13, ink: 'chalk' }), id: 'dd-cn1' });
   out.push(...gauge('dd-g0', [1.8, FY + 0.1, 0.3], x[0], { h: 1.2, mat: w === 0 ? 'gold' : 'brass' }), ...gauge('dd-g1', [2.3, FY + 0.1, 0.3], x[1], { h: 1.2, mat: w === 1 ? 'gold' : 'brass' }));
   out.push({ ...txt(`${f3(x[0])}  ${f3(x[1])}`, [2.05, FY + 1.5, 0.4], { h: 0.13, ink: 'gold' }), id: 'dd-gv' });
   if (feel) {
@@ -167,7 +180,7 @@ const dogs = set('dd', (l) => {
     out.push({ ...cloud('ash', [3.4, FY + 1.0, -0.4], [0.6, 0.4, 0.3], { g: w === 1 ? 160 : 20 }), id: 'dd-cold' });
     out.push({ ...txt(w === 1 ? 'a different drive: a wary feeling' : 'warmth', [3.4, FY + 1.5, 0.3], { h: 0.14, ink: 'gold', font: 'serif' }), id: `dd-f${w}` });
   }
-  out.push(...slate([0, 2.85, -1.8], ['prototype attention: feature-category resonance', 'surface attention: surface-shroud resonance', 'motivated attention: cognitive-emotional resonance'], { h: 0.14, from: 4, w: 6.4 }).map((q, i) => ({ ...q, id: `dd-sl${i}` })));
+  out.push(...slateFit('dd-sl', [0, 2.85, -1.8], ['prototype attention: feature-category resonance', 'surface attention: surface-shroud resonance', 'motivated attention: cognitive-emotional resonance'], { h: 0.14, from: 4, w: 6.4 }));
   return out;
 }, (l, end) => [
   lab('mask', 'the longer list chunk masks the word it contains', [-1.0, FY + 2.2, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),

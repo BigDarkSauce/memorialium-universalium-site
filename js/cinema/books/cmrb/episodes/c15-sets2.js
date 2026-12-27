@@ -93,8 +93,8 @@ const mergeOrNot = set('mn', (l) => {
   for (let k = 0; k < 16; k += 1) out.push({ id: `mn-st${k}`, kind: 'slab', material: 'stone', channel: 1, tint: k % 2 ? '#5a5048' : '#25211d', pos: [-5 + 0.66 * k + 0.33, BASE - 0.005, 0.7], size: [0.62, 0.02, 0.4], g: 12 });
   out.push(...pilePair('mnL', CX[0], dLarge(l), SIG[0]));
   out.push(...pilePair('mnR', CX[1], 1.5, SIG[1], { marker: 'glass' }));
-  out.push({ ...txt('large scale, σ = 1', [CX[0], BASE - 0.12, 1.0], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'mn-tL' });
-  out.push({ ...txt('small scale, σ = 0.5', [CX[1], BASE - 0.12, 1.0], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'mn-tR' });
+  out.push({ ...txt('large scale, σ = 1', [CX[0] - 0.45, BASE - 0.12, 1.0], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'mn-tL' });
+  out.push({ ...txt('small scale, σ = 0.5', [CX[1] + 0.5, BASE - 0.12, 1.0], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'mn-tR' });
   out.push(...slateOn('mn-sl', [0, 1.75, -0.7], [
     'f(x) = e^(−(x−a)²/2σ²) + e^(−(x+a)²/2σ²)',
     'f is even, so f′(0) = 0',
@@ -110,7 +110,7 @@ const mergeOrNot = set('mn', (l) => {
   lab('stripes', 'the map under the heaps: left and right eye columns', [0, BASE + 0.05, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),
   lab('D', `D now: ${f2(dLarge(l))} (2σ = ${f2(V.LIMIT_BIG)})`, [CX[0], BASE + 2.25, 0], { tone: 'gold', size: 'sm', alpha: win(l, 18.4, 19.0, 23.6, 24.2) }),
   lab('one', 'one summit: one complex cell wins, the eyes fuse', [CX[0], BASE + 2.25, 0], { tone: 'gold', size: 'xs', alpha: win(l, 24.4, 25.0, 30.8, 31.2) }),
-  lab('two', 'two summits: two cells win and rival', [CX[1], BASE + 2.25, 0], { tone: 'ember', size: 'xs', alpha: end(27.4) }),
+  lab('two', 'two summits: two cells win and rival', [CX[1], BASE + 1.85, 0], { tone: 'ember', size: 'xs', alpha: end(27.4) }),
   lab('brk', 'the analogy breaks: sand cones are not Gaussians; the threshold D < 2σ is for Gaussians', [0, FLOOR_Y - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
 ]);
 
