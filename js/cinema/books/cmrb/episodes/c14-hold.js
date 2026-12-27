@@ -9,7 +9,7 @@
  */
 import { loomCell, LOOM } from '../../../../core/cmrb/c14-laminar.js';
 import { attentionCrossover } from '../../../../core/cmrb/laminar.js';
-import { loom, slate, floor, FLOOR_Y, clamp01, BAR_DY } from './c14-kit.js';
+import { loom, slateOn, floor, FLOOR_Y, clamp01, BAR_DY } from './c14-kit.js';
 import { f3, f2 } from './c14-values.js';
 
 export const START = Object.freeze({ att: 0, flanks: 0, Eb: 0 });
@@ -38,14 +38,14 @@ export function column(prefix, s, { prev = s, mix = 1 } = {}) {
       { id: `${prefix}-rR`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[X + 1.05, Y23, 0.25], [X + 0.12, Y23, 0.25]]], thick: 0.03, g: 30, straight: true }] : []),
     { id: `${prefix}-att`, kind: 'tubes', material: 'brass', channel: 1, paths: [[[X + 0.9, Y0 + 1.1, 0.15], [X + 0.4, Y0, 0.15], [X + 0.4, Y0 - BAR_DY[4], 0.15], [X + 0.2, Y0 - BAR_DY[5], 0.15], [X + 0.05, Y4 - 0.1, 0.2]]], thick: 0.04, g: 60, alpha: att ? 1 : 0.15 },
     { id: `${prefix}-in`, kind: 'bar', material: 'brass', channel: 1, a: [X, FLOOR_Y + 0.05, 0.25], b: [X, Y4 - 0.15, 0.25], thick: 0.015 + 0.045 * clamp01(s.Eb / 4), g: 40, alpha: s.Eb > 0 ? 1 : 0.15 },
-    ...slate([2.35, 0.45, -0.3], [
-      `attention ${att ? 'on' : 'off'} · flanks ${fl} · input E_b = ${f2(s.Eb)}`,
+    ...slateOn(`${prefix}-st`, [2.35, 0.45, -0.3], [
+      `attention ${att ? 'on' : 'off'} · flanks ${fl} · input Eb = ${f2(s.Eb)}`,
       `layer 4: x = ${f3(c.x)}   (unattended ${f3(c.x0)})`,
       `layer 4 ${c.layer4 ? 'fires' : 'stays silent'} (threshold 0.1)`,
       `2/3: u = ${f3(c.x)} + ${fl} − ${f3(c.inhibition)} = ${f3(c.u)}`,
       `2/3 ${c.layer23 ? 'fires' : 'stays silent'} (threshold 0.3)`,
-      att ? `attention ${c.effect === 'none' ? 'off' : c.effect} (crossover E_b = ${f3(CROSSOVER.Eb)})` : `crossover at E_b = ${f3(CROSSOVER.Eb)}`,
-    ], { h: 0.15, inks: [ink(true), ink(true), ink(c.layer4), ink(true), ink(c.layer23), c.effect === 'suppressed' ? 'rust' : 'gold'] }).map((q, i) => ({ ...q, id: `${prefix}-sl${i}` })),
+      att ? `attention ${c.effect === 'none' ? 'off' : c.effect} (crossover Eb = ${f3(CROSSOVER.Eb)})` : `crossover at Eb = ${f3(CROSSOVER.Eb)}`,
+    ], { h: 0.15, inks: [ink(true), ink(true), ink(c.layer4), ink(true), ink(c.layer23), c.effect === 'suppressed' ? 'rust' : 'gold'] }),
   ];
 }
 
@@ -78,5 +78,6 @@ export const HOLD = Object.freeze({
       { id: 'hd-i', text: 'LGN input', at: [X + 0.5, FLOOR_Y + 0.3, 0.4], tone: 'light', size: 'xs' },
     ];
   },
-  camera: Object.freeze({ pos: [1.7, 0.4, 12.2], look: [1.7, 0.0, 0], span: 12 }),
+  // the phone frames the column the dials move (layer 4, the grouping cell, its flanks, the attention path) with its labels
+  camera: Object.freeze({ pos: [1.7, 0.4, 12.2], look: [1.7, 0.0, 0], span: 12, phone: Object.freeze({ look: [-1.6, 0.45, 0], span: 5.0 }) }),
 });

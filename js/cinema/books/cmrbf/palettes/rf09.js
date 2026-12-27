@@ -17,7 +17,7 @@ export default P('rf09', 'A hidden landscape whose height only falls along the m
     C('content-addressable memory', 'wax seal', 'gold', 'rf09d1:seals',
       ['content-addressable memory', 'seals pressed into a wax tray', 'rf09d1.seals', 'Many more seals are pressed and hollows merge into a shallow muddle where the marble stops between memories: capacity is exceeded.']),
     C('the Cohen-Grossberg theorem', 'siphon', 'mercury', 'rf09:siphons',
-      ['the Cohen-Grossberg theorem', 'jars of mercury joined by two-way siphons', 'rf09.siphons', 'With one-way valves the gauge needle rises and falls: no Lyapunov function, which leads to ch09.E.']),
+      ['the Cohen-Grossberg theorem', 'jars of mercury joined by two-way siphons', 'rf09.siphons', 'With one-way valves the gauge needle rises and falls: no Lyapunov function, as the three campfires show.']),
     C('asymmetry and endless cycling', 'campfire', 'fire', 'rf09:campfires',
       ['asymmetry and endless cycling', 'three campfires in a ring', 'rf09.campfires', 'An ember fades to a speck so faint the camera\'s light meter reads zero and the fire is declared out: a note says that is rounding in the simulation, not the equations.']),
   ]);

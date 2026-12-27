@@ -9,7 +9,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, ease, txt, slate, tube, floor, FLOOR_Y, cloud, trail, cistern, cam, levelY } from './c14-kit.js';
+import { ownSet as set, lab, win, ease, txt, slateOn, tube, floor, FLOOR_Y, cloud, trail, cistern, cam, levelY, rod, phonedAt, FT } from './c14-kit.js';
 import { strike } from './c04-parts.js';
 import { textWidth } from '../../../dive-kit.js';
 import * as V from './c14-values.js';
@@ -17,7 +17,6 @@ import { PROOFS as ALL } from './c14-rigor.js';
 
 const { f3, f4, pct } = V;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-const ids = (prefix, pieces) => pieces.map((p, i) => ({ ...p, id: `${prefix}${i}` }));
 const SHOTS = [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }];
 const shots = (n) => SHOTS.slice(0, n);
 
@@ -36,7 +35,8 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'A universal developmental code, 1978: growth and learning share their laws.' },
         { at: 25.6, say: `One law, z = w(1 − e^(−Lt)): ${f3(V.BAL[0].z)}, ${f3(V.BAL[1].z)}, ${f3(V.BAL[2].z)}.` },
       ],
-      camera: [cam(0, [0.0, -0.4, 8.6], [0, 0.4, 0], 9), cam(15, [0.3, 0.2, 9.4], [0.2, 0.5, 0], 9.5), cam(30, [0.0, 0.4, 9.8], [0, 0.5, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, -0.4, 8.6], [0, 0.4, 0], 9), cam(15, [0.3, 0.2, 9.4], [0.2, 0.5, 0], 9.5), cam(30, [0.0, 0.4, 9.8], [0, 0.5, 0], 10)],
+        [[0, [0, -0.4, 0], 5.0], [9.2, [0, 2.55, -0.8], 7.0], [17.8, [0, -0.2, 0.4], 5.4], [21.8, [0, 2.55, -0.8], 7.0]]),
       shots: shots(7),
       model: { text: 'our toy: w = L = 1 for the balance law', up: 0.86 },
     },
@@ -50,7 +50,8 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Ratios survive, intensity is divided out, the total stays below B.' },
         { at: 21.4, say: 'This law is printed in the book\'s chapter 2, not only a standard form.' },
       ],
-      camera: [cam(1.6, [0.0, 0.6, 10.4], [0, 0.1, 0], 10.5), cam(13, [0.3, 0.5, 10.0], [0.2, 0.1, 0], 10.5), cam(26, [0.0, 0.6, 10.4], [0, 0.1, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 10.4], [0, 0.1, 0], 10.5), cam(13, [0.3, 0.5, 10.0], [0.2, 0.1, 0], 10.5), cam(26, [0.0, 0.6, 10.4], [0, 0.1, 0], 10.5)],
+        [[0, [-2.4, 0.5, 0], 5.6], [9.2, [2.6, 0.6, -0.3], 5.6], [13.4, [-2.4, -0.5, 0.3], 4.8], [21.8, [2.6, 0.6, -0.3], 5.6]]),
       shots: shots(6),
       model: { text: 'our toy: A = B = 1; the shunting law is printed (chapter 2, Fig. 2.23)', up: 0.86 },
     },
@@ -64,7 +65,8 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'A driving on-centre would fire cells with no input, and teach them fantasy.' },
         { at: 21.4, say: 'Data agree: Stratford 1996, weak 6-to-4 drive; Callaway 1998, layer 4 stays monocular.' },
       ],
-      camera: [cam(1.6, [0.0, 0.6, 9.6], [0, 0.2, 0], 10), cam(13, [0.2, 0.5, 9.2], [0.1, 0.2, 0], 10), cam(26, [0.0, 0.6, 9.6], [0, 0.2, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.6], [0, 0.2, 0], 10), cam(13, [0.2, 0.5, 9.2], [0.1, 0.2, 0], 10), cam(26, [0.0, 0.6, 9.6], [0, 0.2, 0], 10)],
+        [[0, [-1.8, -0.3, 0], 5.2], [9.2, [3.0, 0.5, -0.3], 6.2], [17.4, [-1.8, -0.3, 0.3], 5.6]]),
       shots: shots(6),
       model: { text: 'our model: A = B = C = 1, E_t = 1, J_t = 1 (balanced) or 0.8 (bias 0.2)', up: 0.86 },
     },
@@ -79,7 +81,8 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: `The gain picture: ${f3(V.GAIN[0].before)} → ${f3(V.GAIN[0].after)} (${pct(V.GAIN[0].change)}), ${f3(V.GAIN[1].before)} → ${f3(V.GAIN[1].after)} (${pct(V.GAIN[1].change)}). A simplification.` },
         { at: 25.6, say: 'The cortical dimmer is a learned balance in a loop, not a knob.' },
       ],
-      camera: [cam(1.6, [0.0, 0.6, 10.0], [0, 0.2, 0], 10.5), cam(15, [0.3, 0.5, 9.6], [0.2, 0.2, 0], 10.5), cam(30, [0.0, 0.6, 10.0], [0, 0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 10.0], [0, 0.2, 0], 10.5), cam(15, [0.3, 0.5, 9.6], [0.2, 0.2, 0], 10.5), cam(30, [0.0, 0.6, 10.0], [0, 0.2, 0], 10.5)],
+        [[0, [2.5, 0.55, -0.3], 5.8], [17.6, [-2.85, 0.4, 0.2], 4.6], [21.8, [2.5, 0.55, -0.3], 5.8], [25.8, [-2.85, 1.0, 0.1], 4.4]]),
       shots: shots(7),
       model: { text: 'our model: E_t = 1, J_t = 0.8 (bias 0.2); gain toy gT = 1, not printed in the book', up: 0.86 },
     },
@@ -117,23 +120,27 @@ const universal = set('ud', (l) => {
   for (let i = 0; i < ARCH_N; i += 1) {
     const s = archStone(i); const on = i < placed || l > 10.5;
     const loose = i === 5 ? crack : 0;
-    out.push({ id: `ud-s${i}`, kind: 'slab', material: 'stone', channel: 1, tint: i === 5 ? '#9a8f80' : '#8a8178', pos: [s.x, s.y - 0.3 * loose, 0], rot: [0, 0, s.a - Math.PI / 2], size: [0.55, 0.42, 0.6], g: 40, alpha: on ? 1 : 0.05 });
-    out.push({ id: `ud-h${i}`, kind: 'slab', material: 'brass', channel: 1, pos: [s.x + 0.32 * Math.cos(s.a), s.y + 0.32 * Math.sin(s.a) - 0.12, 0.32], size: [0.22, 0.05, 0.2], g: 12, alpha: on ? 1 : 0.05 });
+    out.push({ id: `ud-s${i}-stone`, kind: 'slab', material: 'stone', channel: 1, tint: i === 5 ? '#9a8f80' : '#8a8178', pos: [s.x, s.y - 0.3 * loose, 0], rot: [0, 0, s.a - Math.PI / 2], size: [0.5, 0.42, 0.6], g: 40, alpha: on ? 1 : 0.05 });
+    out.push({ id: `ud-s${i}-shelf`, kind: 'slab', material: 'brass', channel: 1, pos: [s.x + 0.32 * Math.cos(s.a), s.y - 0.3 * loose + 0.32 * Math.sin(s.a) - 0.12, 0.32], size: [0.22, 0.05, 0.2], g: 12, alpha: on ? 1 : 0.05 });
   }
+  // the abutments: stone blocks from the floor up to the feet of the arch (its lowest stones' corners)
+  const foot = ARCH_C[1] + ARCH_R * Math.sin(Math.PI / (2 * ARCH_N)) - 0.3; const ax = ARCH_R * Math.cos(Math.PI / (2 * ARCH_N));
+  [-1, 1].forEach((k, i) => out.push({ id: `ud-abut-${'LR'[i]}`, kind: 'slab', material: 'stone', channel: 1, tint: '#6d655c', pos: [k * ax, (foot + FT) / 2, 0], size: [0.7, foot - FT, 0.7], g: 60, k: 0.45 }));
   out.push({ id: 'ud-sand', ...cloud('sand', [2.9, FLOOR_Y + 0.2, 0.6], [1.0, 0.3, 0.6], { g: 200, to: 2 }) });
   const sc = ease((l - 17.6) / 1.6) * (l >= 17.4 ? 1 : 0);
-  out.push({ id: 'ud-scaf', kind: 'tubes', material: 'iron', channel: 2, paths: [[[-1.4, FLOOR_Y + 0.05 + 2.2 * sc, 0.9], [-1.4, 0.9 + 2.2 * sc - 2.2, 0.9]], [[1.4, FLOOR_Y + 0.05 + 2.2 * sc, 0.9], [1.4, 0.9 + 2.2 * sc - 2.2, 0.9]], [[-1.4, 0.9 + 2.2 * sc - 2.2, 0.9], [1.4, 0.9 + 2.2 * sc - 2.2, 0.9]]], thick: 0.04, g: 80, straight: true, from: 4 });
-  out.push({ id: 'ud-sct', ...txt('V2 attention', [0, FLOOR_Y + 0.35 + 2.2 * sc, 1.0], { h: 0.2, ink: 'gold', from: 4 }) });
-  out.push(...ids('ud-rg', slate([0, 2.55, -0.8], [
+  const scTop = 0.9 + 2.2 * sc - 2.2; // the scaffold grows up from the floor to the shelves' height
+  out.push({ id: 'ud-scaf', kind: 'tubes', material: 'iron', channel: 2, paths: [[[-1.4, FT, 0.9], [-1.4, scTop, 0.9]], [[1.4, FT, 0.9], [1.4, scTop, 0.9]], [[-1.4, scTop, 0.9], [1.4, scTop, 0.9]]], thick: 0.04, g: 80, straight: true, from: 4 });
+  out.push({ id: 'ud-sct', ...txt('V2 attention', [0, scTop + 0.25, 1.0], { h: 0.2, ink: 'gold', from: 4 }) });
+  out.push(...slateOn('ud-rg', [0, 2.55, -0.8], [
     '1  groupings are the substrate attention acts on',
     '2  learning their horizontal links needs a matching gate',
     '3  attention from above needs reliable groupings first',
-  ], { h: 0.17, froms: [2, 2, 2], from: 2, to: 3 })));
-  out.push(...ids('ud-es', slate([0, 2.55, -0.8], [
+  ], { h: 0.17, froms: [2, 2, 2], from: 2, to: 3 }));
+  out.push(...slateOn('ud-es', [0, 2.55, -0.8], [
     'escape: 2/3 → 6 → 4 → 2/3 supplies the gate from within',
     'growth of connections, tuning of synapses: one law',
     `dz/dt = L·(w − z):  z = ${V.BAL.map((b) => f3(b.z)).join(', ')} at t = 1, 2, 3`,
-  ], { h: 0.17, froms: [3, 5, 6], from: 3 })));
+  ], { h: 0.17, froms: [3, 5, 6], from: 3 }));
   return out;
 }, (l, end) => [
   lab('sh', 'each placed stone carries a shelf for the next', [0, 1.75, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 2.0, 2.6, 8.4, 9.0) }),
@@ -149,16 +156,16 @@ const paths1 = set('p1', (l) => {
   const out = [floor('p1-floor')];
   TRX.forEach((x, i) => out.push(...cistern(`p1-c${i}`, [x, FLOOR_Y + 0.02, 0], xs[i] / 0.6, { w: 1.2, h: 2.0, d: 0.9 })));
   out.push({ id: 'p1-st', ...trail('water', [[TRX[1], 2.2, 0], [TRX[1], levelY(0.75), 0]], { g: Math.round(120 + 200 * b), jitter: 0.06 + 0.12 * b }) });
-  out.push({ id: 'p1-lgn', kind: 'tubes', material: 'brass', channel: 3, paths: [[[TRX[0] - 0.9, 2.0, 0.3], [TRX[2] + 0.9, 2.0, 0.3]], [[TRX[2] + 0.9, 2.0, 0.3], [TRX[2] + 1.3, 0.4, 0.3], [TRX[0] - 0.9, 0.4, 0.3]]], thick: 0.03, g: 60, from: 0, straight: true });
-  out.push(...[0, 1, 2].map((i) => ({ id: `p1-v${i}`, ...txt(f3(V.NORM1.x[i]), [TRX[i], -2.25, 0.6], { h: 0.2, ink: 'gold', from: 3, to: 4 }) })));
-  out.push(...[0, 1, 2].map((i) => ({ id: `p1-w${i}`, ...txt(f3(V.NORM10.x[i]), [TRX[i], -2.25, 0.6], { h: 0.2, ink: 'gold', from: 4 }) })));
-  out.push(...ids('p1-sl', slate([2.6, 0.6, -0.3], [
-    'dx_i/dt = −A·x_i + (B − x_i)·I_i − x_i·Σ(k≠i) I_k',
-    '0 = −(A + I)·x_i + B·I_i,   I = Σ I_k',
-    'x_i = B·I_i/(A + I) = θ_i · B·I/(A + I)',
+  out.push({ id: 'p1-lgn', float: 'a wiring diagram of the two input paths, drawn above the channels', kind: 'tubes', material: 'brass', channel: 3, paths: [[[TRX[0] - 0.9, 2.0, 0.3], [TRX[2] + 0.9, 2.0, 0.3]], [[TRX[2] + 0.9, 2.0, 0.3], [TRX[2] + 1.3, 0.4, 0.3], [TRX[0] - 0.9, 0.4, 0.3]]], thick: 0.03, g: 60, from: 0, straight: true });
+  out.push(...[0, 1, 2].map((i) => ({ id: `p1-v${i}`, ...txt(f3(V.NORM1.x[i]), [TRX[i], -1.68, 0.75], { h: 0.2, ink: 'gold', from: 3, to: 4 }) })));
+  out.push(...[0, 1, 2].map((i) => ({ id: `p1-w${i}`, ...txt(f3(V.NORM10.x[i]), [TRX[i], -1.68, 0.75], { h: 0.2, ink: 'gold', from: 4 }) })));
+  out.push(...slateOn('p1-sl', [2.6, 0.6, -0.3], [
+    'dxᵢ/dt = −A·xᵢ + (B − xᵢ)·Iᵢ − xᵢ·Σ(k≠i) Iₖ',
+    '0 = −(A + I)·xᵢ + B·Iᵢ,   I = Σ Iₖ',
+    'xᵢ = B·Iᵢ/(A + I) = θᵢ · B·I/(A + I)',
     `total ${f3(V.NORM1.total)} → ${f3(V.NORM10.total)}  <  B = 1`,
     'printed: chapter 2, Figure 2.23 (PDF 101)',
-  ], { h: 0.17, froms: [1, 2, 2, 4, 5], from: 1 })));
+  ], { h: 0.17, froms: [1, 2, 2, 4, 5], from: 1 }));
   return out;
 }, (l, end) => [
   lab('d', 'LGN → 4: the direct path', [TRX[1], 2.3, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.4, 9.0) }),
@@ -177,7 +184,11 @@ function lamp(p, x, act, { sw = 1, dim = 0, from, to } = {}) {
     { id: `${p}-bulb`, kind: 'lens', material: 'glass', channel: 2, pos: [x, 1.0, 0], radius: 0.32, thick: 0.32, g: 50, ...o },
     { id: `${p}-glow`, ...cloud('light', [x, 1.0, 0], [0.3 + 0.5 * act, 0.3 + 0.5 * act, 0.3 + 0.5 * act], { g: Math.round(20 + 380 * clamp(act, 0, 1)), ...o }) },
     { id: `${p}-sw`, kind: 'slab', material: 'brass', channel: 1, pos: [x - 0.45, -0.9, 0.3], rot: [0, 0, sw ? -0.4 : 0.4], size: [0.06, 0.32, 0.06], g: 12, ...o },
+    { id: `${p}-swpost`, kind: 'bar', material: 'iron', channel: 1, a: [x - 0.45, FT, 0.3], b: [x - 0.45, -1.1, 0.3], thick: 0.03, g: 12, ...o },
+    { id: `${p}-swfoot`, kind: 'slab', material: 'iron', channel: 1, pos: [x - 0.45, FT + 0.02, 0.3], size: [0.2, 0.04, 0.2], g: 8, ...o },
     { id: `${p}-box`, kind: 'slab', material: 'iron', channel: 1, pos: [x + 0.45, -0.6, 0.2], size: [0.45, 0.45, 0.3], g: 30, ...o },
+    { id: `${p}-boxpost`, kind: 'bar', material: 'iron', channel: 1, a: [x + 0.45, FT, 0.2], b: [x + 0.45, -0.825, 0.2], thick: 0.04, g: 12, ...o },
+    { id: `${p}-boxfoot`, kind: 'slab', material: 'iron', channel: 1, pos: [x + 0.45, FT + 0.02, 0.2], size: [0.24, 0.04, 0.24], g: 8, ...o },
     { id: `${p}-knob`, kind: 'disc', material: 'brass', channel: 1, pos: [x + 0.45, -0.6, 0.38], rot: [0, 0, dim * 2.4], radius: 0.12, thick: 0.05, g: 12, ...o },
   ];
 }
@@ -187,14 +198,14 @@ const paths2 = set('p2', (l) => {
   const acts = on ? [0.333, 0.5, 0.3] : [l < 15 ? V.BALANCED : V.ALONE, l < 15 ? V.BALANCED : V.ALONE, 0];
   const out = [floor('p2-floor')];
   LX.forEach((x, i) => out.push(...lamp(`p2-l${i}`, x, acts[i] / 0.6, { sw: on, dim: i < 2 ? dim : 0 })));
-  out.push(...ids('p2-sl', slate([3.0, 0.5, -0.3], [
-    'x = (B(E_b + E_t) − C·J_t)/(A + E_b + E_t + J_t)',
-    `E_b = 0, B·E_t = C·J_t  ⇒  x = ${f3(V.BALANCED)}`,
-    `E_b = 0, bias 0.2:  x = 0.2/2.8 = ${f3(V.ALONE)} < 0.1`,
+  out.push(...slateOn('p2-sl', [3.0, 0.5, -0.3], [
+    'x = (B(Eb + Eₜ) − C·Jₜ)/(A + Eb + Eₜ + Jₜ)',
+    `Eb = 0, B·Eₜ = C·Jₜ  ⇒  x = ${f3(V.BALANCED)}`,
+    `Eb = 0, bias 0.2:  x = 0.2/2.8 = ${f3(V.ALONE)} < 0.1`,
     'a driving on-centre: cells fire on expectation alone',
-  ], { h: 0.16, froms: [2, 3, 3, 4], from: 2 })));
-  out.push({ id: 'p2-t', ...txt('switch off: the dimmer lights nothing', [LX[1], -2.25, 0.6], { h: 0.2, ink: 'gold', from: 3, to: 4 }) });
-  out.push({ id: 'p2-t2', ...txt('switch on: lamps light; the dimmer adjusts', [LX[1], -2.25, 0.6], { h: 0.2, ink: 'gold', from: 4 }) });
+  ], { h: 0.16, froms: [2, 3, 3, 4], from: 2 }));
+  out.push({ id: 'p2-t', ...txt('switch off: the dimmer lights nothing', [LX[1], -1.68, 0.75], { h: 0.2, ink: 'gold', from: 3, to: 4 }) });
+  out.push({ id: 'p2-t2', ...txt('switch on: lamps light; the dimmer adjusts', [LX[1], -1.68, 0.75], { h: 0.2, ink: 'gold', from: 4 }) });
   return out;
 }, (l, end) => [
   lab('sw', 'street switch: LGN → 4', [LX[0] - 0.45, -1.35, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.4, 9.0) }),
@@ -212,27 +223,28 @@ const paths3 = set('p3', (l) => {
   const out = [floor('p3-floor')];
   out.push(...lamp('p3-w', -3.8, (weak.x0 + (weak.x1 - weak.x0) * att) * 4, {}));
   out.push(...lamp('p3-s', -1.9, strong.x0 + (strong.x1 - strong.x0) * att, {}));
-  out.push({ id: 'p3-box', kind: 'slab', material: 'glass', channel: 3, pos: [-2.85, 2.05, 0.1], size: [1.6, 0.9, 0.6], g: 50, from: 0 });
-  out.push({ id: 'p3-se', kind: 'tubes', material: 'iron', channel: 2, paths: [coil(-3.25, 1.65, 2.45)], thick: 0.02, g: 70 });
-  out.push({ id: 'p3-si', kind: 'tubes', material: 'iron', channel: 2, tint: '#b8592e', paths: [coil(-2.45, 1.65, 2.42)], thick: 0.02, g: 70 });
-  out.push(...ids('p3-sl', slate([2.5, 0.55, -0.3], [
-    'x0 = B·E_b/(A + E_b),   e = B·E_t − C·J_t',
-    'x1 = (B·E_b + e)/(A + E_b + E_t + J_t)',
-    'x1 > x0  ⇔  B·E_b + e > x0(A + E_b) + x0(E_t + J_t)',
-    '        ⇔  e > x0·(E_t + J_t)',
-    `crossover x0 = ${f3(V.CROSS.x0)} at E_b = ${f3(V.CROSS.Eb)}`,
-    `E_b 0.05: ${f4(V.ATT[0].x0)} → ${f4(V.ATT[0].x1)};  E_b 4: ${f3(V.ATT[3].x0)} → ${f3(V.ATT[3].x1)}`,
+  out.push({ id: 'p3-box-glass', kind: 'slab', material: 'glass', channel: 3, pos: [-2.85, 2.3, 0.1], size: [1.6, 0.9, 0.6], g: 50, from: 0 });
+  out.push({ id: 'p3-box-se', kind: 'tubes', material: 'iron', channel: 2, paths: [coil(-3.25, 1.9, 2.7)], thick: 0.02, g: 70 });
+  out.push({ id: 'p3-box-si', kind: 'tubes', material: 'iron', channel: 2, tint: '#b8592e', paths: [coil(-2.45, 1.9, 2.67)], thick: 0.02, g: 70 });
+  out.push(...rod('p3-box', [-2.85, 1.85, 0.1], { thick: 0.035 }));
+  out.push(...slateOn('p3-sl', [2.5, 0.55, -0.3], [
+    'x₀ = B·Eb/(A + Eb),   e = B·Eₜ − C·Jₜ',
+    'x₁ = (B·Eb + e)/(A + Eb + Eₜ + Jₜ)',
+    'x₁ > x₀  ⇔  B·Eb + e > x₀(A + Eb) + x₀(Eₜ + Jₜ)',
+    '        ⇔  e > x₀·(Eₜ + Jₜ)',
+    `crossover x₀ = ${f3(V.CROSS.x0)} at Eb = ${f3(V.CROSS.Eb)}`,
+    `Eb 0.05: ${f4(V.ATT[0].x0)} → ${f4(V.ATT[0].x1)};  Eb 4: ${f3(V.ATT[3].x0)} → ${f3(V.ATT[3].x1)}`,
     `gain toy: ${f3(V.GAIN[0].before)} → ${f3(V.GAIN[0].after)},  ${f3(V.GAIN[1].before)} → ${f3(V.GAIN[1].after)};  0 → ${f3(V.GAIN0.after)}`,
     LINE6,
-  ], { h: 0.15, froms: [0, 1, 2, 2, 3, 4, 5, 5], from: 0 })));
+  ], { h: 0.15, froms: [0, 1, 2, 2, 3, 4, 5, 5], from: 0 }));
   const h = 0.15; const top = 0.55 + 3.5 * h * 1.6; const y6 = top - 7 * h * 1.6;
   const ix = LINE6.indexOf('a gain'); const em = h * 0.6;
-  out.push(strike('p3-x', [2.5 - textWidth(LINE6, h) / 2 + (ix + 3) * em, y6 + 0.05, -0.3 + 0.07 + 0.13], 'a gain', h, { from: 5, g: 90 }));
+  out.push(strike('p3-x', [2.5 - textWidth(LINE6, h) / 2 + (ix + 3) * em, y6 + 0.05, -0.3 + 0.07 + 0.13], 'a gain', h, { from: 5, g: 90, float: 'a strike drawn through the slate\'s words' }));
   return out;
 }, (l, end) => [
-  lab('w', 'dim bulb (E_b 0.05, glow ×4)', [-3.8, 1.55, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0) }),
-  lab('s', 'bright bulb (E_b 4)', [-1.9, 1.55, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 1.8, 2.4) }),
-  lab('sp', 'excitation and inhibition, stronger by a hair', [-2.85, 2.75, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 2.4, 3.0, 12.6, 13.2) }),
+  lab('w', 'dim bulb (Eb 0.05, glow ×4)', [-3.8, 1.55, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0) }),
+  lab('s', 'bright bulb (Eb 4)', [-1.9, 1.55, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 1.8, 2.4) }),
+  lab('sp', 'excitation and inhibition, stronger by a hair', [-2.85, 3.0, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 2.4, 3.0, 12.6, 13.2) }),
   lab('up', `up ${pct(V.ATT[0].change)}`, [-3.8, -1.3, 0.6], { tone: 'gold', size: 'sm', alpha: win(l, 18.6, 19.2) }),
   lab('dn', `down ${pct(-V.ATT[3].change)}`, [-1.9, -1.3, 0.6], { tone: 'ember', size: 'sm', alpha: win(l, 18.8, 19.4) }),
   lab('cor', 'the membrane form: enhance below the crossover, spare or suppress above', [0, -2.3, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 22.4, 23.0, 25.2, 25.8) }),

@@ -163,9 +163,9 @@ export const PLAY = Object.freeze(keyed({
 
 export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
-  text: 'Standard mathematics in our own words: linear approximation, Taylor polynomials and their remainder, Newton\'s method and its failures; on Wikipedia, Taylor\'s theorem, Non-analytic smooth function and Newton\'s method (CC BY-SA 4.0); OpenStax Calculus Volume 1, sections 4.2 and 4.9 (CC BY-NC-SA 4.0)',
+  text: 'Standard mathematics in our own words: linear approximation, Taylor polynomials and their remainder, Newton\'s method and its failures; on Wikipedia, Taylor\'s theorem, Non-analytic smooth function and Newton\'s method and Flat spline (CC BY-SA 4.0); OpenStax Calculus Volume 1, sections 4.2 and 4.9 (CC BY-NC-SA 4.0)',
   href: 'https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method',
-  note: 'No text or figure of Conscious Mind, Resonant Brain is reproduced. Every value is computed by the foundations core derivative.js (taylorExp, newton); the warning e^(−1/x²) is an external fact, its value computed. How the sources were used: the scenes were designed first from standard calculus; Taylor\'s theorem, Non-analytic smooth function, Newton\'s method and the OpenStax sections were read after the design and only confirmed it.',
+  note: 'No text or figure of Conscious Mind, Resonant Brain is reproduced. Every value is computed by the foundations core derivative.js (taylorExp, newton); the warning e^(−1/x²) is an external fact, its value computed. How the sources were used: the scenes were designed first from standard calculus; Taylor\'s theorem, Non-analytic smooth function, Newton\'s method, Flat spline (how the drawing rail is built) and the OpenStax sections were read after the design and only confirmed it.',
 });
 export const CAST = Object.freeze([
   part('the tangent line', 'ruler', 'brass', 'tangent',

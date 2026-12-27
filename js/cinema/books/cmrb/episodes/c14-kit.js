@@ -99,3 +99,41 @@ export function stone(p, c, { r = 0.36, mortar = 0, sink = 0, tint = '#8f867b', 
     { id: `${p}-m`, kind: 'disc', material: 'stone', channel: 2, tint: '#ece6da', pos: [x, y - 0.07 - 0.25 * sink, z], rot: [Math.PI / 2, 0, 0], radius: r + 0.06 + 0.3 * clamp01(mortar), thick: 0.04, g: 60, ...sh(from, to, (alpha ?? 1) * clamp01(mortar / 0.1)) },
   ];
 }
+
+// ---- standing pieces (the repair: every object stands on the floor or on something that does; added, nothing above changed) --
+import { easel } from './c09-kit.js';
+import { ownSet, rod, phonedAt, FT } from './c12-kit.js';
+import { slate as slate3 } from './c03-kit.js';
+export { easel, ownSet, rod, phonedAt, FT };
+/**
+ * A c03 slate (same size and line places as `slate`) that stands on a wooden easel on the floor and enters with its first line:
+ * the slab is `${id}-slate`, line i `${id}-slate-l${i}`. stand: false leaves the easel out (one easel shared by slates in turn).
+ */
+export function slateOn(id, pos, lines, o = {}) {
+  const froms = (o.froms ?? []).filter((x) => x !== undefined); const first = Math.min(o.from ?? Infinity, ...froms);
+  const f0 = Number.isFinite(first) ? first : undefined;
+  const [slab, ...rest] = slate3(pos, lines, { ...o, ...(f0 !== undefined ? { from: f0, froms: lines.map((_, i) => o.froms?.[i] ?? o.from ?? f0) } : {}) });
+  const parts = [{ ...slab, id: `${id}-slate` }, ...rest.map((p, i) => ({ ...p, id: `${id}-slate-l${i}` }))];
+  if (o.stand === false) return parts;
+  const [w, h, d] = slab.size;
+  return [...parts, ...easel(`${id}-ez`, { x: [pos[0] - w / 2, pos[0] + w / 2], y: [pos[1] - h / 2, pos[1] + h / 2], z: pos[2], d, floorY: o.floorY ?? FT, ...sh(f0, o.to) })];
+}
+
+/** The trough with a hand's breadth between its channels' walls, so neighbouring cisterns stand apart, and the spout clear of the
+ *  water lines in front (same levels, heights and spout height as `trough`). */
+export function troughApart(p, n, levels, { x0 = -4.4, x1 = -0.6, G = 0.3, h = 2.0, spout = true, from, to, alpha } = {}) {
+  const w = (x1 - x0) / n; const out = [];
+  for (let i = 0; i < n; i += 1) out.push(...cistern(`${p}-c${i}`, [x0 + w * (i + 0.5), FLOOR_Y + 0.02, 0], levels[i], { w: w - 0.16, h, d: 0.9, from, to, alpha }));
+  const ys = FLOOR_Y + 0.02 + 0.12 + G * (h - 0.24);
+  if (spout) out.push({ id: `${p}-spout`, kind: 'bar', material: 'brass', channel: 1, a: [x0 - 0.2, ys, 0.58], b: [x1 + 0.2, ys, 0.58], thick: 0.035, g: 40, ...sh(from, to, alpha) });
+  return out;
+}
+/** A basin of the aqueduct on a stone pier from the floor (its step reaches down to the floor), the gate clear of the wall. */
+export function basinOn(p, c, level, { gate = 0, from, to, alpha } = {}) {
+  const [x, y, z] = c; const s = sh(from, to, alpha);
+  return [
+    { id: `${p}-pier`, kind: 'slab', material: 'stone', channel: 1, tint: '#5a524a', pos: [x, (y + FT) / 2, z], size: [1.7, y - FT, 1.2], g: 90, k: 0.45, ...s },
+    ...cistern(`${p}-cs`, [x, y, z], level, { w: 1.2, h: 1.0, d: 0.9, from, to, alpha }),
+    { id: `${p}-gate`, kind: 'slab', material: 'iron', channel: 1, pos: [x + 0.7, y + 0.55 + 0.5 * clamp01(gate), z], size: [0.08, 0.6, 0.8], g: 40, ...s },
+  ];
+}

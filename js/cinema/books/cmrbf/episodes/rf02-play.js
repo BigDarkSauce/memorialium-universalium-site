@@ -141,9 +141,9 @@ export const PLAY = Object.freeze(keyed({
 export const INDEX = indexOf(PLAY);
 
 export const CREDIT = Object.freeze({
-  text: 'Standard mathematics in our own words: difference quotients and limits, the derivative rules, Fermat\'s rule and the second derivative; on Wikipedia, Derivative, Chain rule and Inflection point (CC BY-SA 4.0); OpenStax Calculus Volume 1, chapter 3 (CC BY-NC-SA 4.0)',
+  text: 'Standard mathematics in our own words: difference quotients and limits, the derivative rules, Fermat\'s rule and the second derivative; on Wikipedia, Derivative, Chain rule, Inflection point and Gear train (CC BY-SA 4.0); OpenStax Calculus Volume 1, chapter 3 and section 4.3 (CC BY-NC-SA 4.0)',
   href: 'https://openstax.org/books/calculus-volume-1/pages/3-introduction',
-  note: 'No text or figure of Conscious Mind, Resonant Brain is reproduced. Every number on screen is computed by the foundations cores derivative.js and rf02-film.js and the cmrb cores gate.js and gauss.js; the gear radii and A = B = 1 are our choices, labelled on screen. How the sources were used: the scenes were designed first from standard calculus; the Wikipedia article Chain rule was the one source read while building that changed the film, in its chain-rule scene of gears; Derivative, Inflection point and the OpenStax chapter were read after the scenes were designed and only confirmed them.',
+  note: 'No text or figure of Conscious Mind, Resonant Brain is reproduced. Every number on screen is computed by the foundations cores derivative.js and rf02-film.js and the cmrb cores gate.js and gauss.js; the gear radii and A = B = 1 are our choices, labelled on screen. How the sources were used: the scenes were designed first from standard calculus; the Wikipedia article Chain rule was the one source read while building that changed the film, in its chain-rule scene of gears; Derivative, Inflection point, Gear train (how the gears are built), the OpenStax chapter and its section 4.3 (Fermat\'s theorem) were read after the scenes were designed and only confirmed them.',
 });
 
 export const CAST = Object.freeze([

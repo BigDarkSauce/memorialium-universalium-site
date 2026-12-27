@@ -28,7 +28,7 @@ const ACT_PHONE = {
   1: [[0, ALL_F, 7.0], [9.6, SLATE_F, 5.0], [13.0, WELL_F, 4.2], [25.6, GATE_F, 5.6]],
   2: [[0, ALL_F, 7.0], [4.6, WELL_F, 4.2], [9.6, SLATE_F, 5.0], [17.2, WELL_F, 4.2]],
   3: [[0, ALL_F, 7.0], [9.6, SLATE_F, 5.0], [13.0, WELL_F, 4.2], [17.2, GATE_F, 5.6], [21.4, ALL_F, 7.0]],
-  4: [[0, WELL_F, 4.2], [9.6, SLATE_F, 5.0], [13.0, ALL_F, 7.0], [17.6, SLATE_F, 5.0], [21.4, ALL_F, 7.0]],
+  4: [[0, SLATE_F, 5.0], [17.2, ALL_F, 7.0]],
 };
 /** One step of the MODE scene (the set is shared). */
 const actScene = (k, title, beats, model) => ({
@@ -349,9 +349,9 @@ const actSet = (step) => set(`ma${step}`, (l) => {
       { text: 'many dots → short-range filters → ambiguous', from: 1 },
       { text: `c = 0: wells ${f2(V.MODE_STORED[3][0])} each, no winner`, from: 2 },
     ] : [
-      { text: 'p(I, S) = p(S | I) p(I) = p(I | S) p(S)', from: 1 },
-      { text: `p(I) = 0.28 + 0.18 = ${f2(B.evidence)}`, from: 1 },
-      { text: `p(S | I) = ${f3(B.posterior[0])}, ${f3(B.posterior[1])}`, from: 2 },
+      { text: 'p(I, S) = p(S | I) p(I) = p(I | S) p(S)', from: 0 },
+      { text: `p(I) = 0.28 + 0.18 = ${f2(B.evidence)}`, from: 0 },
+      { text: `p(S | I) = ${f3(B.posterior[0])}, ${f3(B.posterior[1])}`, from: 1 },
     ], { h: 0.15 }),
   ];
 }, (l, end) => {
