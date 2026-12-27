@@ -53,7 +53,7 @@ const crowdsSet = set('cr', (l) => {
 // ================================================ wheel and step: the transmitter gate ======================================
 const readouts = (id, S, y, o = {}) => [
   txt(`${id}-S`, `S = ${F(S, 0)}`, [WH.CX + 0.75, TOP + 1.05, WH.Z + 0.35], { h: 0.17, align: 'left', ...o }),
-  txt(`${id}-y`, `y = ${F(y, 2)}`, [WH.CX + 0.55, TOP + 1.42, WH.Z + 0.35], { h: 0.17, align: 'left', ...o }),
+  txt(`${id}-y`, `y = ${F(y, 2)}`, [WH.CX + 0.92, TOP + 1.42, WH.Z + 0.35], { h: 0.17, align: 'left', ...o }),
   txt(`${id}-T`, `T = S y = ${F(S * y, 2)}`, [WH.WX - 0.85, WH.WY + WH.WR + 0.35, WH.Z + 0.35], { h: 0.17, ink: 'gold', align: 'left', ...o }),
 ];
 const wheelSet = set('wl', (l) => {
@@ -109,8 +109,8 @@ export function holdLayout(state) {
   return [
     floor('dl-floor'),
     ...graph('dl-gr', GPOS, GSZ, [0, TEND], [0, 4.2], [{ fn: (u) => Tof(u, S1) }], { dots: [{ x: 1, y: m.over }, { x: 2.99, y: m.hab }, { x: 3, y: m.under }] }).pieces,
-    txt('dl-ax', 'T for 1 → S₁ → 1', [GPOS[0] - 0.8, GPOS[1] + GSZ[1] / 2 + 0.42, GPOS[2] + 0.08], { h: 0.16, align: 'left' }),
-    txt('dl-hab', `habituated ${F(m.hab, 4)}`, [GPOS[0] - 0.8, GPOS[1] + GSZ[1] / 2 + 0.72, GPOS[2] + 0.08], { h: 0.17, ink: 'gold', align: 'left' }),
+    txt('dl-ax', 'T for 1 → S₁ → 1', [GPOS[0] - 0.8, GPOS[1] + GSZ[1] / 2 + 0.52, GPOS[2] + 0.08], { h: 0.16, align: 'left' }),
+    txt('dl-hab', `habituated ${F(m.hab, 4)}`, [GPOS[0] - 0.8, GPOS[1] + GSZ[1] / 2 + 0.84, GPOS[2] + 0.08], { h: 0.17, ink: 'gold', align: 'left' }),
   ];
 }
 const dialSet = set('dl', () => holdLayout(START));

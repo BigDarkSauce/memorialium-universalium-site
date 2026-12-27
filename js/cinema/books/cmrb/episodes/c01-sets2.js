@@ -184,7 +184,7 @@ const staircase = set('sc', (l) => {
     out.push({ id: `sc-q${k}`, kind: 'bar', material: 'wood', channel: 1, a: [SX(r), y, -0.42], b: [SX(r), topOf(b) + 1.35, -0.42], thick: 0.05, g: 16, from: k + 1 });
     out.push(...motif(k, [midX(b), y, -0.05]).map((p) => ({ ...p, from: k + 1 })));
   });
-  out.push(word('sc-here', 'c01 · you are here', [SX(0) + 0.6, FLOOR_Y + 0.3, 1.0], { h: 0.13, ink: 'gold' }));
+  out.push(word('sc-here', 'episode 1 · you are here', [SX(0) + 0.6, FLOOR_Y + 0.3, 1.0], { h: 0.13, ink: 'gold' }));
   const loop = Array.from({ length: 25 }, (_, j) => { const u = j / 24; return [SX(21) - u * (SX(21) - SX(0)), topOf(BOARDS[5]) + 1.0 + 1.0 * Math.sin(Math.PI * u) - (topOf(BOARDS[5]) + 1.2 - FLOOR_Y) * u * u, -1.2]; });
   out.push({ id: 'sc-loop', kind: 'band', material: 'gold', channel: 3, path: loop, width: 0.05, g: 60, from: 6 });
   return out;

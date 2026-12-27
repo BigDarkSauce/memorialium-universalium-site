@@ -11,7 +11,10 @@ import { every } from '../../../episodes/ep01-parts.js';
 import { artscan, shroud, SHROUD_SIGNALS } from '../../../../core/cmrb/attention.js';
 import { matchCases } from '../../../../core/cmrb/art.js';
 import { stereogram, fuseShare } from '../../../../core/cmrb/c10-seeing.js';
-import { set, lab, win, slate, txt, cloud, table, waxShape, cloth, beadString, resetBox, bell, lens, cam, clamp01, FY } from './c10-kit.js';
+import { set, lab, win, slate, txt, cloud, table, waxShape, cloth, beadString, resetBox, lens, cam, clamp01, FY, easel, phonedAt } from './c10-kit.js';
+import { bell as propBell } from '../../../../core/cinema/props.js';
+/** A lens standing on edge on the table at (x, z), on a small iron foot. */
+const standLens = (id, x, z, o = {}) => [lens(`${id}-glass`, [x, FY + 0.33, z], { radius: 0.3, ...o }), { id: `${id}-foot`, kind: 'slab', material: 'iron', channel: 1, pos: [x, FY + 0.02, z], size: [0.34, 0.04, 0.14], g: 12 }];
 import * as V from './c10-values.js';
 
 const { f3, f1 } = V;
@@ -33,7 +36,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Tolerance trades against selectivity; passive viewing suggests low vigilance.' },
         { at: 26.4, say: `Attention brightens: a tripled focus gets ${f3(V.FOCUS.focus)} against ${f3(V.FOCUS.other)}.` },
       ],
-      camera: [cam(0, [0.0, 1.8, 9.0], [0, -0.1, 0], 9.5), cam(15, [0.4, 1.6, 8.6], [0.3, -0.1, 0], 9.5), cam(30, [0.0, 1.8, 9.2], [0, 0.0, 0], 9.5)],
+      camera: phonedAt([cam(0, [0.0, 1.8, 9.0], [0, -0.1, 0], 9.5), cam(15, [0.4, 1.6, 8.6], [0.3, -0.1, 0], 9.5), cam(30, [0.0, 1.8, 9.2], [0, 0.0, 0], 9.5)], [[0.0, [0.2, -0.6, -0.2], 6.6], [10.2, [0.0, 1.6, -1.4], 5.2], [13.6, [0.2, -0.6, -0.2], 6.6]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our ARTSCAN event logic; the focus toy x = I/(1 + ΣI)', up: 0.86 },
     },
@@ -48,7 +51,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'An iron scaffold, kept head-centred by gain fields, holds the boundary.' },
         { at: 26.4, say: 'Rods carry it back to each new eye position to guide filling-in.' },
       ],
-      camera: [cam(1.6, [0.0, 1.2, 9.0], [0, 0.3, 0], 9.5), cam(15, [0.0, 1.0, 8.6], [0, 0.3, 0], 9.5), cam(30, [0.3, 1.2, 9.2], [0.2, 0.3, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.0], [0, 0.3, 0], 9.5), cam(15, [0.0, 1.0, 8.6], [0, 0.3, 0], 9.5), cam(30, [0.3, 1.2, 9.2], [0.2, 0.3, 0], 9.5)], [[0.0, [-2.6, 0.2, -0.3], 3.4], [6.0, [2.6, 0.2, -0.3], 3.4], [9.2, [0.0, 2.0, -1.4], 5.8], [14.6, [-0.75, 0.6, 0.0], 3.0], [18.0, [0.0, 0.4, 0.0], 5.0], [23.4, [-0.75, 0.4, -0.6], 3.0]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our stereogram: 16 × 12 dots, square 6 × 6 shifted by 2, fixed seed', up: 0.86 },
     },
@@ -63,7 +66,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'With no bell, equal inputs: no winner, and nowhere to look.' },
         { at: 25.4, say: 'Context, value and goals join later, in Chapters 12 to 14.' },
       ],
-      camera: [cam(1.6, [0.0, 2.0, 9.4], [0, 0.4, 0], 10), cam(14, [0.0, 2.2, 9.0], [0, 0.3, 0], 10), cam(28, [0.3, 1.8, 9.4], [0.2, 0.2, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 2.0, 9.4], [0, 0.4, 0], 10), cam(14, [0.0, 2.2, 9.0], [0, 0.3, 0], 10), cam(28, [0.3, 1.8, 9.4], [0.2, 0.2, 0], 10)], [[0.0, [0.0, 0.0, 0.0], 7.0], [10.2, [0.0, 1.0, -0.4], 6.4], [14.6, [-0.9, -0.8, 0.2], 3.0], [18.0, [-0.9, -0.8, 0.5], 3.6], [23.4, [2.6, 1.4, -1.4], 4.0]]),
       shots: [S3, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our toy: bottom-up 0.5, the prime adds 0.3; choice net f = 4x²', up: 0.86 },
     },
@@ -162,13 +165,16 @@ const swapSet = set('sw', (l) => {
     ...waxShape('sw-q', OBJ2.c, [OBJ2.w, 0.45, OBJ2.d], { tint: '#9fc3cf', lit: 0.5, from: 3 }),
     ...cloth('sw-c', [OBJ, OBJ2], [1 - slide, slide], { Y: 0.45 }),
     ...resetBox('sw-box', BX, { strike }),
+    // the threads of beads rest on a wooden rack behind the objects
+    { id: 'sw-rack-rail', kind: 'bar', material: 'wood', channel: 1, a: [-2.9, 0.795, -0.8], b: [1.2, 0.795, -0.8], thick: 0.03, g: 30, from: 1 },
+    ...[-2.9, 1.2].map((x, i) => ({ id: `sw-rack-post${'LR'[i]}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FY, -0.8], b: [x, 0.81, -0.8], thick: 0.04, g: 16, from: 1 })),
   ];
   if (!late) out.push(...beadString('sw-s', [-2.6, 0.9, -0.8], [0.4, 0.9, -0.8], l < 5 ? 1 : l < 7.2 ? 2 : 3, { from: 1, to: 3 }));
   else {
     out.push(...beadString('sw-a', [-2.6, 0.9, -0.8], [-1.1, 0.9, -0.8], 2, { from: 3 }));
     out.push(...beadString('sw-b', [-0.6, 0.9, -0.8], [0.9, 0.9, -0.8], l > 16 ? 1 : 0, { from: 3, tint: '#9fc3cf' }));
   }
-  out.push(...slate([0, 1.9, -1.4], [`swap in the blink: ${V.SWAP.categories.map((c) => c.join(' ')).join(' | ')}, resets ${V.SWAP.resets}`, `attention first: ${V.SWAP_LATE.categories.map((c) => c.join(' ')).join(' | ')}, resets ${V.SWAP_LATE.resets}`], { h: 0.16, from: 2, froms: [2, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `sw-sl${i}` })));
+  out.push(...slate('sw-sl', [0, 1.9, -1.6], [`swap in the blink: ${V.SWAP.categories.map((c) => c.join(' ')).join(' | ')}, resets ${V.SWAP.resets}`, `attention first: ${V.SWAP_LATE.categories.map((c) => c.join(' ')).join(' | ')}, resets ${V.SWAP_LATE.resets}`], { h: 0.16, from: 2, froms: [2, 3], ink: 'gold' }));
   return out;
 }, (l, end) => [
   lab('bl', 'the blink of a saccade: swapped', [OBJ.c[0], 0.6, 0.6], { tone: 'ember', size: 'sm', alpha: win(l, 6.8, 7.2, 9.0, 9.4) }),
@@ -188,38 +194,42 @@ const stability = set('st', (l) => {
   const jump = Math.floor(Math.max(0, l - 18.0) / 1.3) % 3; const lx = [-0.6, 0, 0.6][jump];
   return [
     table('st-table', [0, 0], 8.4, 2.0, { tint: '#2b2622' }),
-    { id: 'st-bl', kind: 'slab', material: 'chalk', channel: 1, tint: '#f4efe2', pos: [-2.6, 0.2, -0.3], size: [2.8, 2.2, 0.06], g: 120, k: 0.7 },
-    { id: 'st-br', kind: 'slab', material: 'chalk', channel: 1, tint: '#f4efe2', pos: [2.6, 0.2, -0.3], size: [2.8, 2.2, 0.06], g: 120, k: 0.7, from: 1 },
-    dots('st-dl', V.RDS.left, -3.8, 1.1, -0.22),
-    dots('st-dr', V.RDS.right, 1.4, 1.1, -0.22, { from: 1 }),
-    { id: 'st-sq', kind: 'spheres', material: 'gold', channel: 3, radius: 0.055, points: fusedPts(), g: 120, from: 3 },
+    // each eye's image is a sheet on its own easel on the table
+    { id: 'st-bl-sheet', kind: 'slab', material: 'chalk', channel: 1, tint: '#f4efe2', pos: [-2.6, 0.2, -0.3], size: [2.8, 2.2, 0.06], g: 120, k: 0.7 },
+    ...easel('st-bl-ez', { x: [-4.0, -1.2], y: [-0.9, 1.3], z: -0.3, d: 0.06, floorY: FY }),
+    { id: 'st-br-sheet', kind: 'slab', material: 'chalk', channel: 1, tint: '#f4efe2', pos: [2.6, 0.2, -0.3], size: [2.8, 2.2, 0.06], g: 120, k: 0.7, from: 1 },
+    ...easel('st-br-ez', { x: [1.2, 4.0], y: [-0.9, 1.3], z: -0.3, d: 0.06, floorY: FY, from: 1 }),
+    dots('st-bl-dots', V.RDS.left, -3.8, 1.1, -0.22),
+    dots('st-br-dots', V.RDS.right, 1.4, 1.1, -0.22, { from: 1 }),
+    { id: 'st-sq', kind: 'spheres', material: 'gold', channel: 3, radius: 0.055, points: fusedPts(), g: 120, from: 3, float: 'the fused square: a percept seen in depth in front of both images' },
     ...lensPair(lx),
-    ...[[-1.25, 1.2, -1.25, -0.0], [-0.3, 1.2, -0.3, -0.0], [-1.25, 1.2, -0.3, 1.2], [-1.25, -0.0, -0.3, -0.0]].map(([a, b, c, d], i) => ({ id: `st-sc${i}`, kind: 'bar', material: 'iron', channel: 1, a: [a, b, -0.6], b: [c, d, -0.6], thick: 0.035, g: 30, from: 4 })),
-    ...slate([0, 2.25, -1.0], ['1 copy  2 shift the square  3 refill the gap', `fused at ${V.RDS.d}: ${f3(V.RDS_IN_D)} · at 0: ${f3(V.RDS_IN_0)} · outside at 0: ${f3(V.RDS_OUT_0)}`], { h: 0.15, from: 1, froms: [1, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `st-sl${i}` })),
+    ...[-1.25, -0.3].map((x, i) => ({ id: `st-sc-foot${'LR'[i]}`, kind: 'slab', material: 'iron', channel: 1, pos: [x, FY + 0.02, -0.85], size: [0.2, 0.04, 0.3], g: 10, from: 4 })),
+    ...[[-1.25, 1.2, -1.25, FY + 0.04], [-0.3, 1.2, -0.3, FY + 0.04], [-1.25, 1.2, -0.3, 1.2], [-1.25, -0.0, -0.3, -0.0]].map(([a, b, c, d], i) => ({ id: `st-sc-bar${i}`, kind: 'bar', material: 'iron', channel: 1, a: [a, b, -0.85], b: [c, d, -0.85], thick: 0.035, g: 30, from: 4 })),
+    ...slate('st-sl', [0, 2.25, -1.6], ['1 copy  2 shift the square  3 refill the gap', `fused at ${V.RDS.d}: ${f3(V.RDS_IN_D)} · at 0: ${f3(V.RDS_IN_0)} · outside at 0: ${f3(V.RDS_OUT_0)}`], { h: 0.15, from: 1, froms: [1, 3], ink: 'gold' }),
   ];
 }, (l, end) => [
-  lab('l', 'left eye', [-2.6, -1.05, -0.2], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 12.8, 13.2) }),
-  lab('r', 'right eye: each image alone is noise', [2.6, -1.05, -0.2], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
+  lab('l', 'left eye', [-2.6, -1.05, -0.2], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 5.6, 6.0) }),
+  lab('r', 'right eye: each image alone is noise', [2.6, -1.05, -0.2], { tone: 'light', size: 'xs', alpha: win(l, 6.0, 6.6, 12.8, 13.2) }),
   lab('f', 'fused: the hidden square stands out', [-0.75, 1.5, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 14.2, 14.8, 21.8, 22.2) }),
   lab('fg', 'Fang and Grossberg (2009): first fusion takes tens to hundreds of ms', [0, FY - 0.35, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 14.2, 14.8, 21.8, 22.2) }),
   lab('brk', 'the analogy breaks: the scaffold is a predictively updated neural boundary, not a fixed frame (3D ARTSCAN)', [0, FY - 0.35, 1.2], { tone: 'dim', size: 'xs', alpha: end(22.8) }),
 ]);
-function lensPair(x) { return [lens('st-le0', [x - 0.5, -1.05, 0.9], { radius: 0.3 }), lens('st-le1', [x + 0.5, -1.05, 0.9], { radius: 0.3 })]; }
+function lensPair(x) { return [...standLens('st-le0', x - 0.5, 0.75), ...standLens('st-le1', x + 0.5, 0.75)]; }
 
-const SPOT = [-2.7, -0.9, 0.9, 2.7]; const BELL = [0, 2.3, -0.6];
+const SPOT = [-2.7, -0.9, 0.9, 2.7]; const BELL = [0, 2.75, -0.6]; const LIP = [0, 2.2, -0.6]; const LY = FY + 0.4 + 0.17; // the bell's crown and lip; a lantern stands on each object
 const waldo = set('wd', (l) => {
   const ring = win(l, 9.6, 10.4); const choose = l >= 18.0 && l < 22.4 ? 1 : 0; const none = l >= 22.4;
-  const out = [table('wd-table', [0, 0], 8.0, 2.4, { tint: '#262124' }), bell('wd-bell', BELL, { swing: 0.2 * Math.sin(7 * l) * ring })];
+  const out = [table('wd-table', [0, 0], 8.0, 2.4, { tint: '#262124' }), ...propBell('wd-bell', { top: BELL, height: 0.5, swing: 0.2 * Math.sin(7 * l) * ring, floorY: FY }).pieces];
   SPOT.forEach((x, i) => {
     out.push(...waxShape(`wd-o${i}`, [x, 0.3], [0.8, 0.4, 0.7], { tint: i === 1 ? '#d9b26a' : '#cfc6b4', lit: 0.5 }));
-    out.push({ id: `wd-t${i}`, kind: 'tubes', material: 'thread', channel: 1, tint: '#f0d38a', paths: [[[BELL[0], BELL[1] - 0.4, BELL[2]], [x * 0.6, 1.4, -0.4], [x, 0.55, 0.1]]], thick: 0.012, g: 30, from: 1, alpha: 0.4 + 0.6 * ring });
+    out.push({ id: `wd-t${i}`, kind: 'tubes', material: 'thread', channel: 1, tint: '#f0d38a', paths: [[LIP, [x * 0.6, 1.0, -0.4], [x, LY + 0.18, 0.1]]], thick: 0.012, g: 30, from: 1, alpha: 0.4 + 0.6 * ring });
     const lit = i === 1 && !none ? (l > 13.6 ? 1 : 0.15) : 0.08;
-    out.push({ id: `wd-l${i}`, kind: 'slab', material: 'glass', channel: 2, tint: '#e8d8a8', pos: [x, 0.65, 0.1], size: [0.26, 0.34, 0.26], g: 30, from: 1 });
-    if (lit > 0.1) out.push({ ...cloud('fire', [x, 0.65, 0.1], [0.12, 0.2, 0.12], { g: 120, k: 1.2, from: 2 }), id: `wd-f${i}` });
+    out.push({ id: `wd-l${i}`, kind: 'slab', material: 'glass', channel: 2, tint: '#e8d8a8', pos: [x, LY, 0.1], size: [0.26, 0.34, 0.26], g: 30, from: 1 });
+    if (lit > 0.1) out.push({ ...cloud('fire', [x, LY, 0.1], [0.12, 0.2, 0.12], { g: 120, k: 1.2, from: 2 }), id: `wd-f${i}` });
   });
-  out.push(...cloth('wd-c', [{ c: [SPOT[1], 0.3], w: 0.8, d: 0.7, top: FY + 0.4 }], [choose], { Y: 0.2, from: 3 }));
-  out.push(lens('wd-eye', [none ? 0 : choose ? SPOT[1] : 0, -0.1, 1.2], { radius: 0.3 }));
-  out.push(...slate([3.0, 1.9, -1.2], [`inputs ${V.WALDO_INPUT.map(f1).join(' ')}`, `shroud ${V.WALDO.final.map(f3).join(' ')}`, `no bell: winner ${V.NO_BELL.winner === null ? 'none' : V.NO_BELL.winner}`], { h: 0.15, from: 3, froms: [3, 3, 4], ink: 'gold' }).map((p, i) => ({ ...p, id: `wd-sl${i}` })));
+  out.push(...cloth('wd-c', [{ c: [SPOT[1], 0.3], w: 0.8, d: 0.7, top: LY + 0.17 }], [choose], { Y: 0.2, from: 3 }));
+  out.push(...standLens('wd-eye', none ? 0 : choose ? SPOT[1] : 0, 1.0));
+  out.push(...slate('wd-sl', [3.0, 1.9, -1.6], [`inputs ${V.WALDO_INPUT.map(f1).join(' ')}`, `shroud ${V.WALDO.final.map(f3).join(' ')}`, `no bell: winner ${V.NO_BELL.winner === null ? 'none' : V.NO_BELL.winner}`], { h: 0.15, from: 3, froms: [3, 3, 4], ink: 'gold' }));
   return out;
 }, (l, end) => [
   lab('ring', 'the name bell rings', [BELL[0], BELL[1] + 0.6, BELL[2]], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),

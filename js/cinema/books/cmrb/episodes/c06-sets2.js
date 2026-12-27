@@ -28,7 +28,7 @@ const ratiosAcross = set('ra', (l) => {
     { id: 'ra-rail', kind: 'bar', material: 'stone', channel: 1, a: [0, GY + 0.45, -1.0], b: [0, GY + 0.45, 0.4], thick: 0.04, g: 20 },
     { id: 'ra-roof', kind: 'bar', material: 'iron', channel: 2, a: [-4.4, 0.2 + slope * 4.4, -0.6], b: [4.4, 0.2 - slope * 4.4, -0.6], thick: 0.05, g: 50 },
     // the roof rests on a stone column at each end
-    ...[-4.2, 4.2].flatMap((x, i) => propColumn(`ra-col${'LR'[i]}`, { foot: [x, GY + 0.05, -0.6], height: 0.2 - slope * x - 0.07 - (GY + 0.05), radius: 0.1 }).pieces.map((q) => ({ ...q, id: q.id.replace(`ra-col${'LR'[i]}-`, `ra-col${'LR'[i]}`) }))), // one object with the roof: a sloped bar's box would count its own column as a clash
+    ...[-4.2, 4.2].flatMap((x, i) => propColumn(`ra-col${'LR'[i]}`, { foot: [x, GY + 0.05, -0.6], height: 0.2 - slope * x - 0.07 - (GY + 0.05), radius: 0.1 }).pieces),
     { ...trail('light', [[-4.3, 0.1 + 0.06 * 4.3, -0.5], [4.3, 0.1 - 0.06 * 4.3, -0.5]], { g: 300, jitter: 0.12 }), id: 'ra-lamps' },
     ...propBalance('ra-bac', { pivot: [0, GY + 0.95, 0.75], arm: 0.6, tilt: 4 * (r.exact - r.limit), floorY: GY + 0.05 }).pieces,
     ...propBalance('ra-bwi', { pivot: [-2.4, GY + 0.95, 0.75], arm: 0.6, tilt: 4 * (eps / V.RATIO_P.I), floorY: GY + 0.05 }).pieces,

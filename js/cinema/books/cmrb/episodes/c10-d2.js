@@ -10,7 +10,7 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { magnification, corticalPosition, criticalSpacing, criticalSpacingLogPolar, crowded, changeBlindness, focusAdvantage } from '../../../../core/cmrb/attention.js';
-import { set, lab, win, slate, txt, cloud, curve, table, cam, clamp01, FY } from './c10-kit.js';
+import { set, lab, win, slate, txt, cloud, curve, table, cam, clamp01, FY, easel, phonedAt } from './c10-kit.js';
 import * as V from './c10-values.js';
 
 const { f3, f2 } = V;
@@ -33,7 +33,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: `A log-polar map: ${f2(V.U[0])}, ${f2(V.U[1])}, ${f2(V.U[2])}, ${f2(V.U[3])} mm from the fovea.` },
         { at: 25.4, say: 'Equal steps outward crowd ever closer on the cortex.' },
       ],
-      camera: [cam(0, [0.0, 1.6, 9.2], [0, 0.0, 0], 10), cam(14, [0.4, 1.4, 8.8], [0.4, 0.0, 0], 10), cam(28, [0.0, 1.6, 9.4], [0, 0.1, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.6, 9.2], [0, 0.0, 0], 10), cam(14, [0.4, 1.4, 8.8], [0.4, 0.0, 0], 10), cam(28, [0.0, 1.6, 9.4], [0, 0.1, 0], 10)], [[0.0, [-1.8, -1.0, 0.0], 4.6], [6.0, [-0.36, -1.0, 0.0], 8.0], [10.4, [-1.6, 0.6, -0.8], 4.6], [19.2, [-0.2, 1.0, -0.8], 7.6], [23.2, [1.6, 1.3, -0.8], 4.8]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'illustrative fit: M0 = 8 mm/deg, E2 = 0.75 deg', up: 0.86 },
     },
@@ -48,7 +48,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: `Solved: s* = (E2 + E)(exp(0.5) − 1), so s*/E tends to ${f3(V.BOUMA_EXACT)}.` },
         { at: 27.0, say: 'Grow and spread letters with magnification, and halos stay apart.' },
       ],
-      camera: [cam(1.6, [0.0, 1.2, 9.4], [0, 0.3, 0], 10), cam(16, [0.0, 1.0, 9.0], [0, 0.3, 0], 10), cam(32, [0.3, 1.2, 9.4], [0.3, 0.3, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.4], [0, 0.3, 0], 10), cam(16, [0.0, 1.0, 9.0], [0, 0.3, 0], 10), cam(32, [0.3, 1.2, 9.4], [0.3, 0.3, 0], 10)], [[0.0, [-2.75, -0.9, 0.0], 3.4], [6.0, [-1.6, 1.4, -1.2], 4.2], [10.4, [0.2, -0.2, -0.4], 4.4], [19.2, [1.6, 1.4, -1.2], 6.2], [27.8, [0.64, -0.9, 0.0], 3.4]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }, { at: 27.2, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our merging distance w = 3 mm; M0 = 8, E2 = 0.75 (illustrative)', up: 0.86 },
     },
@@ -63,7 +63,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Joined dots vanish together: grouping forms without awareness.' },
         { at: 26.4, say: 'A turning grid refreshes its transients; still dots lose to it.' },
       ],
-      camera: [cam(1.6, [0.0, 3.4, 7.6], [0, -0.6, 0], 9.5), cam(15, [0.2, 3.6, 7.2], [0.2, -0.7, 0], 9.5), cam(30, [0.0, 3.2, 7.8], [0, -0.5, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 3.4, 7.6], [0, -0.6, 0], 9.5), cam(15, [0.2, 3.6, 7.2], [0.2, -0.7, 0], 9.5), cam(30, [0.0, 3.2, 7.8], [0, -0.5, 0], 9.5)], [[0.0, [0.0, -1.0, -0.1], 6.6], [10.4, [-2.0, 0.4, -1.8], 4.0], [13.6, [0.0, -0.8, 0.0], 4.0], [18.0, [1.2, -0.6, 0.0], 3.6], [23.4, [2.2, 0.6, -2.2], 3.0]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our toy: x = I/(1 + ΣI), a resonance needs 0.3', up: 0.86 },
     },
@@ -167,13 +167,13 @@ const magSet = set('mg', (l) => {
     out.push({ ...txt(`${e}°`, [XE(e), FY + 0.12, 0.9], { h: 0.16, ink: 'chalk', from: 1 }), id: `mg-e${i}` });
   });
   const pts = Array.from({ length: 41 }, (_, k) => { const e = k / 2; return [XE(e), 0.6 + corticalPosition(e) * 0.07, -0.8]; });
-  out.push({ ...curve(pts, { mat: 'brass', thick: 0.03, from: 3 }), id: 'mg-u' });
-  out.push(...slate([-1.6, 2.35, -1.2], ['M(E) = M0/(1 + E/E2)', 'u(E) = ∫ M = M0·E2·ln(1 + E/E2)'], { h: 0.17, from: 3, froms: [2, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `mg-sl${i}` })));
+  out.push({ ...curve(pts, { mat: 'brass', thick: 0.03, from: 3 }), id: 'mg-u', float: 'a plotted curve: u(E) drawn over the scale it measures' });
+  out.push(...slate('mg-sl', [-1.6, 2.35, -1.6], ['M(E) = M0/(1 + E/E2)', 'u(E) = ∫ M = M0·E2·ln(1 + E/E2)'], { h: 0.17, from: 3, froms: [2, 3], ink: 'gold' }));
   E.forEach((e, i) => out.push({ ...txt(f2(V.U[i]), [XE(e), 0.85 + V.U[i] * 0.07, -0.75], { h: 0.14, ink: 'gold', from: 4 }), id: `mg-uv${i}` }));
   return out;
 }, (l, end) => [
-  lab('fov', 'fovea: fine', [XE(0), FY + 0.6, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
-  lab('per', 'periphery: coarse', [XE(18), FY + 0.6, 0.9], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
+  lab('fov', 'fovea: fine', [XE(0), FY + 0.6, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 6.8, 7.4, 12.8, 13.2) }),
+  lab('per', 'periphery: coarse', [XE(12), FY + 0.6, 0.9], { tone: 'light', size: 'xs', alpha: win(l, 6.8, 7.4, 12.8, 13.2) }),
   lab('cur', 'u(E): millimetres of cortex from the fovea', [XE(10), 1.65, -0.8], { tone: 'light', size: 'xs', alpha: end(18.8) }),
   lab('brk', 'the analogy breaks: magnification is cortex per degree, not paper texture; receptive fields grow with it', [0, FY - 0.35, 1.2], { tone: 'dim', size: 'xs', alpha: end(25.6) }),
 ]);
@@ -188,13 +188,14 @@ const letterRow = (id, e, s, h, from, to, merged) => {
 };
 const boumaSet = set('bm', (l) => {
   const out = [
-    { id: 'bm-floor', kind: 'slab', material: 'stone', channel: 1, tint: '#24222a', pos: [0, FY - 0.08, 0], size: [9.0, 0.06, 2.0], g: 100 },
-    { id: 'bm-paper', kind: 'slab', material: 'chalk', channel: 1, tint: '#efe8d6', pos: [-0.2, -0.95, -0.1], size: [7.4, 0.9, 0.06], g: 160, k: 0.6 },
+    table('bm-dais', [0, 0], 9.0, 2.0, { tint: '#24222a' }),
+    { id: 'bm-paper-sheet', kind: 'slab', material: 'chalk', channel: 1, tint: '#efe8d6', pos: [-0.2, -0.95, -0.1], size: [7.4, 0.9, 0.06], g: 160, k: 0.6 },
+    ...easel('bm-paper-ez', { x: [-3.9, 3.5], y: [-1.4, -0.5], z: -0.1, d: 0.06, floorY: FY }),
     ...letterRow('bm-a', 1.4, 0.9, -0.95, 0, 2, false),
     ...letterRow('bm-b', 12, 0.9, -0.95, 2, 6, crowded(12, 0.9)),
     ...letterRow('bm-c', 12, criticalSpacingLogPolar(12) * 1.15, -0.95, 6, undefined, crowded(12, criticalSpacingLogPolar(12) * 1.15)),
-    ...slate([-1.6, 1.55, -0.6], ['s·M(E) = w', `s* = w(1 + E/E2)/M0 → ${f3(V.BOUMA_LIN)}·E`], { h: 0.17, from: 1, froms: [1, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `bm-s${i}` })),
-    ...slate([2.4, 1.55, -0.6], ['u(E + s) − u(E) = w', `s* = (E2 + E)(e^0.5 − 1) → ${f3(V.BOUMA_EXACT)}·E`], { h: 0.17, from: 4, froms: [4, 5], ink: 'gold' }).map((p, i) => ({ ...p, id: `bm-x${i}` })),
+    ...slate('bm-s', [-1.6, 1.55, -1.4], ['s·M(E) = w', `s* = w(1 + E/E2)/M0 → ${f3(V.BOUMA_LIN)}·E`], { h: 0.17, from: 1, froms: [1, 3], ink: 'gold' }),
+    ...slate('bm-x', [2.4, 1.55, -1.4], ['u(E + s) − u(E) = w', `s* = (E2 + E)(e^0.5 − 1) → ${f3(V.BOUMA_EXACT)}·E`], { h: 0.17, from: 4, froms: [4, 5], ink: 'gold' }),
   ];
   E.forEach((e, i) => {
     out.push({ ...txt(`${e}°: ${f3(V.SC_LIN[i])} | ${f3(V.SC_EXACT[i])}`, [-0.2, 0.75 - 0.22 * i, -0.4], { h: 0.15, ink: 'chalk', from: 2 }), id: `bm-t${i}` });
@@ -206,7 +207,7 @@ const boumaSet = set('bm', (l) => {
   lab('tab', 'eccentricity: first-order | exact s*', [-0.2, 1.0, -0.4], { tone: 'light', size: 'xs', alpha: win(l, 9.8, 10.4, 17.6, 18.0) }),
   lab('big', 'spaced past s*: halos apart again', [ROWX(12), -0.3, 0.3], { tone: 'gold', size: 'xs', alpha: end(27.6) }),
   lab('grp', 'grouping changes crowding (Herzog and colleagues, 2015); dARTSCAN simulated it (Foley and colleagues, 2012)', [0, FY - 0.35, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 28.0, 28.6) }),
-  lab('brk', 'the analogy breaks: shrouds merge by pooling and competition, not by ink diffusing', [0, FY - 0.7, 1.2], { tone: 'dim', size: 'xs', alpha: end(23.0) }),
+  lab('brk', 'the analogy breaks: shrouds merge by pooling and competition, not by ink diffusing', [1.2, FY - 0.7, 1.2], { tone: 'dim', size: 'xs', alpha: end(23.0) }),
 ]);
 
 const TILES = []; for (let r = 0; r < 3; r += 1) for (let c = 0; c < 5; c += 1) TILES.push([-2.4 + 1.2 * c, -0.9 + 0.9 * r]);
@@ -220,14 +221,22 @@ const changeSet = set('cb', (l) => {
     const wet = i === CHANGED ? share + poured * (V.FOCUS.focus - share) : share * (1 - poured) + poured * V.FOCUS.other;
     if (wet > 0) out.push({ id: `cb-w${i}`, kind: 'water', material: 'water', channel: 3, pos: [x, FY + 0.1, z], radius: 0.12 + 1.3 * wet, ripples: 1, g: 30, k: 0.9, alpha: clamp01(wet * 5) });
   });
-  out.push({ id: 'cb-cup', kind: 'slab', material: 'glass', channel: 2, tint: '#cfe7ee', pos: [TILES[CHANGED][0] + 0.2 * poured, FY + 1.1 - 0.3 * poured, TILES[CHANGED][1]], rot: [0, 0, 1.2 * poured], size: [0.3, 0.42, 0.3], g: 40 });
+  // the cup hangs from a pouring stand whose foot rests on the next tile
+  const cup = [TILES[CHANGED][0] + 0.2 * poured, FY + 1.1 - 0.3 * poured, TILES[CHANGED][1]];
+  out.push({ id: 'cb-cup-glass', kind: 'slab', material: 'glass', channel: 2, tint: '#cfe7ee', pos: cup, rot: [0, 0, 1.2 * poured], size: [0.3, 0.42, 0.3], g: 40 });
+  out.push({ id: 'cb-cup-foot', kind: 'slab', material: 'iron', channel: 1, pos: [0.95, FY + 0.11, cup[2]], size: [0.3, 0.04, 0.3], g: 12 });
+  out.push({ id: 'cb-cup-post', kind: 'bar', material: 'iron', channel: 1, a: [0.95, FY + 0.13, cup[2]], b: [0.95, FY + 1.5, cup[2]], thick: 0.04, g: 20 });
+  out.push({ id: 'cb-cup-arm', kind: 'bar', material: 'iron', channel: 1, a: [0.95, FY + 1.5, cup[2]], b: [cup[0], cup[1] + 0.2, cup[2]], thick: 0.03, g: 16 });
   out.push({ ...cloud('light', [0, FY + 0.6, -0.1], [6.0, 0.6, 2.8], { g: 300, k: 1.2, from: 1, to: 3 }), id: 'cb-flash' });
-  out.push(...slate([-2.0, 0.55, -2.3], V.FLICKER.map((x) => `${x.n} lit: ${f3(x.share)}${x.resonates ? ' resonates' : ''}`), { h: 0.15, from: 2, ink: 'gold' }).map((p, i) => ({ ...p, id: `cb-sl${i}` })));
+  out.push(...slate('cb-sl', [-2.0, 0.55, -2.3], V.FLICKER.map((x) => `${x.n} lit: ${f3(x.share)}${x.resonates ? ' resonates' : ''}`), { h: 0.15, from: 2, ink: 'gold' }));
   // motion-induced blindness: a turning grid and two joined dots
   const ang = 0.6 * l; const fade = win(l, 23.0, 23.8, 26.0, 26.8);
-  out.push({ id: 'cb-grid', kind: 'grid', material: 'iron', channel: 1, pos: [2.2, 0.4, -2.2], rot: [0, 0, ang], xs: [-0.6, -0.3, 0, 0.3, 0.6], ys: [-0.6, -0.3, 0, 0.3, 0.6], z: 0, thick: 0.02, g: 120, from: 4 });
-  out.push({ id: 'cb-dots', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: [[1.8, 1.1, -2.0], [2.6, 1.1, -2.0]], g: 30, from: 4, alpha: 1 - fade });
-  out.push({ id: 'cb-bar', kind: 'bar', material: 'brass', channel: 2, a: [1.8, 1.1, -2.0], b: [2.6, 1.1, -2.0], thick: 0.012, g: 14, from: 4, alpha: 1 - fade });
+  // a dark display board on an easel carries the turning grid and the joined dots
+  out.push({ id: 'cb-mib-board', kind: 'slab', material: 'stone', channel: 1, tint: '#1c1b20', pos: [2.2, 0.55, -2.28], size: [1.9, 1.9, 0.1], g: 80, from: 4 });
+  out.push(...easel('cb-mib-ez', { x: [1.25, 3.15], y: [-0.4, 1.5], z: -2.28, d: 0.1, from: 4 }));
+  out.push({ id: 'cb-mib-grid', kind: 'grid', material: 'iron', channel: 1, pos: [2.2, 0.4, -2.2], rot: [0, 0, ang], xs: [-0.6, -0.3, 0, 0.3, 0.6], ys: [-0.6, -0.3, 0, 0.3, 0.6], z: 0, thick: 0.02, g: 120, from: 4 });
+  out.push({ id: 'cb-mib-dots', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: [[1.8, 1.1, -2.15], [2.6, 1.1, -2.15]], g: 30, from: 4, alpha: 1 - fade });
+  out.push({ id: 'cb-mib-bar', kind: 'bar', material: 'brass', channel: 2, a: [1.8, 1.1, -2.17], b: [2.6, 1.1, -2.17], thick: 0.012, g: 14, from: 4, alpha: 1 - fade });
   return out;
 }, (l, end) => [
   lab('g', 'Simons and Chabris (1999): the gorilla; Rensink and colleagues (1997): flicker', [0, FY - 0.35, 1.7], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 8.8, 9.2) }),

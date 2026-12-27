@@ -11,7 +11,7 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { contourSalience, saccadeSequence, remap, gainField, artscan } from '../../../../core/cmrb/attention.js';
 import { surfaceContour } from '../../../../core/cmrb/c10-seeing.js';
-import { set, lab, win, slate, txt, cloud, trail, curve, table, cloth, candle, lens, cam, FY } from './c10-kit.js';
+import { set, lab, win, slate, txt, cloud, trail, curve, table, cloth, candle, lens, cam, FY, phonedAt } from './c10-kit.js';
 import * as V from './c10-values.js';
 
 const { f3, deg } = V;
@@ -34,7 +34,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Freed below, walls complete behind the occluder: figure-ground separation begins.' },
         { at: 25.4, say: 'Contours peak at corners: the salient features the eyes will visit.' },
       ],
-      camera: [cam(0, [0.0, 2.6, 8.8], [0, -0.2, 0], 9.5), cam(14, [1.2, 2.8, 8.2], [0.4, -0.2, 0], 9.5), cam(28, [0.0, 2.4, 8.8], [0, -0.1, 0], 9.5)],
+      camera: phonedAt([cam(0, [0.0, 2.6, 8.8], [0, -0.2, 0], 9.5), cam(14, [1.2, 2.8, 8.2], [0.4, -0.2, 0], 9.5), cam(28, [0.0, 2.4, 8.8], [0, -0.1, 0], 9.5)], [[0.0, [0.0, -0.6, -0.5], 6.8], [10.4, [0.0, 1.0, -1.3], 7.2], [13.6, [2.6, 2.0, -1.7], 4.2], [19.0, [-2.2, -1.2, 1.1], 3.6]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our line of 24 cells, sources 1, D = 0.01; contour = centre minus mean of neighbours', up: 0.86 },
     },
@@ -49,7 +49,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Eyes do prefer to explore one object first (Theeuwes and colleagues, 2010).' },
         { at: 25.4, say: 'Snuffed candles relight in time; this happens after V2, perhaps in V3A.' },
       ],
-      camera: [cam(1.6, [0.0, 3.6, 7.0], [0, -0.8, 0], 8.5), cam(14, [0.6, 3.8, 6.6], [0.3, -0.9, 0], 8.5), cam(28, [0.0, 3.4, 7.2], [0, -0.7, 0], 8.5)],
+      camera: phonedAt([cam(1.6, [0.0, 3.6, 7.0], [0, -0.8, 0], 8.5), cam(14, [0.6, 3.8, 6.6], [0.3, -0.9, 0], 8.5), cam(28, [0.0, 3.4, 7.2], [0, -0.7, 0], 8.5)], [[0.0, [-0.7, -0.9, 0.3], 4.0], [13.6, [2.9, 0.1, -2.1], 4.2], [18.0, [-0.7, -0.9, 0.3], 4.0]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our quadrilateral; salience = turning angle / π', up: 0.86 },
     },
@@ -64,7 +64,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: `Without prediction: old ${deg(8)} plus new ${deg(3)} gives ${deg(V.REMAP_LATE.during)}, off the shroud.` },
         { at: 25.4, say: 'Areas are spatiotopic only for attended items (Burr and Morrone, 2011).' },
       ],
-      camera: [cam(1.6, [0.0, 2.4, 8.4], [0, -0.4, 0], 9), cam(14, [0.0, 2.6, 8.0], [0, -0.5, 0], 9), cam(28, [0.3, 2.4, 8.4], [0.2, -0.4, 0], 9)],
+      camera: phonedAt([cam(1.6, [0.0, 2.4, 8.4], [0, -0.4, 0], 9), cam(14, [0.0, 2.6, 8.0], [0, -0.5, 0], 9), cam(28, [0.3, 2.4, 8.4], [0.2, -0.4, 0], 9)], [[0.0, [0.0, -0.2, 0.2], 4.6], [14.6, [0.0, 1.2, -1.6], 5.0], [18.0, [0.0, -0.2, 0.4], 4.6]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'one dimension, degrees; gain field: our Gaussian grid, width 3', up: 0.86 },
     },
@@ -79,7 +79,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'One hook for P wherever it fell: position invariance, learned unsupervised.' },
         { at: 25.4, say: 'Persistent IT cells play the lanterns; the cloth lifting puts all out.' },
       ],
-      camera: [cam(1.6, [0.0, 1.6, 9.0], [0, 0.2, 0], 9.5), cam(14, [0.4, 1.4, 8.6], [0.3, 0.2, 0], 9.5), cam(28, [0.0, 1.6, 9.2], [0, 0.3, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.6, 9.0], [0, 0.2, 0], 9.5), cam(14, [0.4, 1.4, 8.6], [0.3, 0.2, 0], 9.5), cam(28, [0.0, 1.6, 9.2], [0, 0.3, 0], 9.5)], [[0.0, [-2.6, -0.3, 0.2], 3.0], [6.0, [2.6, -0.3, 0.2], 3.0], [14.6, [0.0, 0.2, -0.2], 6.4]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our ARTSCAN event logic, with and without integrators (pARTSCAN)', up: 0.86 },
     },
@@ -172,27 +172,27 @@ const UP = FY + 0.8; const CX = (i) => -3.3 + 0.28 * i; const SY = 0.011;
 const contours = set('sc', (l) => {
   const raise = win(l, 18.4, 19.6); const complete = win(l, 22.8, 24.0);
   const out = [
-    { id: 'sc-up', kind: 'slab', material: 'stone', channel: 1, tint: '#5a524a', pos: [0, UP - 0.06, -0.5], size: [8.0, 0.12, 1.6], g: 160, k: 0.4 },
+    table('sc-up', [0, -0.5], 8.0, 1.6, { y: UP, tint: '#5a524a' }),
     table('sc-low', [0, 1.1], 8.0, 1.2, { tint: '#3a342e' }),
     // closed pool on the left: four walls; open patch on the right: a gap in its front and back walls
-    ...[[-2.2, -0.1, 2.0, 0.1], [-2.2, -0.9, 2.0, 0.1], [-3.2, -0.5, 0.1, 0.9], [-1.2, -0.5, 0.1, 0.9]].map(([x, z, w, d], i) => ({ id: `sc-w${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#9a9187', pos: [x, UP + 0.12 + 0.1 * raise, z], size: [w, 0.24, d], g: 40 })),
-    ...[[1.4, -0.1, 0.7, 0.1], [3.0, -0.1, 0.7, 0.1], [1.4, -0.9, 0.7, 0.1], [3.0, -0.9, 0.7, 0.1]].map(([x, z, w, d], i) => ({ id: `sc-o${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#9a9187', pos: [x, UP + 0.12, z], size: [w, 0.24, d], g: 30 })),
+    ...[[-2.2, -0.1, 2.0, 0.1], [-2.2, -0.9, 2.0, 0.1], [-3.2, -0.5, 0.1, 0.9], [-1.2, -0.5, 0.1, 0.9]].map(([x, z, w, d], i) => ({ id: `sc-pool-w${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#9a9187', pos: [x, UP + 0.12 + 0.1 * raise, z], size: [w, 0.24, d], g: 40 })),
+    ...[[1.4, -0.1, 0.7, 0.1], [3.0, -0.1, 0.7, 0.1], [1.4, -0.9, 0.7, 0.1], [3.0, -0.9, 0.7, 0.1]].map(([x, z, w, d], i) => ({ id: `sc-open-o${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#9a9187', pos: [x, UP + 0.12, z], size: [w, 0.24, d], g: 30 })),
     { id: 'sc-pool', kind: 'water', material: 'water', channel: 3, pos: [-2.2, UP + 0.1, -0.5], radius: 0.75, ripples: 2, g: 80, from: 1 },
     { id: 'sc-leak', kind: 'water', material: 'water', channel: 3, pos: [2.2, UP + 0.02, -0.5], radius: 1.3, ripples: 0, g: 80, from: 1, alpha: 0.6 },
-    // the lower terrace: copies of the near walls sink; a hidden wall completes
-    ...[-3.2, -1.2].map((x, i) => ({ id: `sc-c${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#7a7168', pos: [x, FY + 0.12 - 0.22 * raise, 1.1], size: [0.1, 0.24, 0.9], g: 30, from: 3 })),
+    // the lower terrace: copies of the near walls fade; a hidden wall completes
+    ...[-3.2, -1.2].map((x, i) => ({ id: `sc-c${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#7a7168', pos: [x, FY + 0.12, 1.1], size: [0.1, 0.24, 0.9], g: 30, from: 3, alpha: 1 - raise })),
     { id: 'sc-hid', kind: 'bar', material: 'chalk', channel: 2, a: [-3.6, FY + 0.15, 1.1], b: [-3.6 + 3.0 * complete, FY + 0.15, 1.1], thick: 0.03, g: 40, from: 4 },
-    { ...curve(V.CLOSED.S.map((s, i) => [CX(i), 0.9 + SY * s, -1.3]), { mat: 'brass', thick: 0.025, from: 2 }), id: 'sc-sc' },
-    { ...curve(V.OPEN.S.map((s, i) => [CX(i) + 0.0, 0.9 + SY * s, -1.35]), { mat: 'chalk', thick: 0.02, from: 2 }), id: 'sc-so' },
-    { id: 'sc-rims', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: V.CLOSED.rims.map((c, k) => [CX(k ? 16 : 7), 0.9 + SY * 100 + 0.12, -1.3]), g: 30, from: 2 },
-    ...slate([2.6, 2.0, -1.5], [`closed rims: ${f3(V.CLOSED.rims[0])} | ${f3(V.CLOSED.rims[1])}`, `open: at most ${f3(V.OPEN.peak)}`], { h: 0.17, from: 2, ink: 'gold' }).map((p, i) => ({ ...p, id: `sc-sl${i}` })),
+    { ...curve(V.CLOSED.S.map((s, i) => [CX(i), 0.9 + SY * s, -1.3]), { mat: 'brass', thick: 0.025, from: 2 }), id: 'sc-sc', float: 'a plotted profile of the filled-in surface' },
+    { ...curve(V.OPEN.S.map((s, i) => [CX(i) + 0.0, 0.9 + SY * s, -1.35]), { mat: 'chalk', thick: 0.02, from: 2 }), id: 'sc-so', float: 'a plotted profile of the filled-in surface' },
+    { id: 'sc-rims', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: V.CLOSED.rims.map((c, k) => [CX(k ? 16 : 7), 0.9 + SY * 100 + 0.12, -1.3]), g: 30, from: 2, float: 'the rims marked on the plotted profile' },
+    ...slate('sc-sl', [2.6, 2.0, -1.7], [`closed rims: ${f3(V.CLOSED.rims[0])} | ${f3(V.CLOSED.rims[1])}`, `open: at most ${f3(V.OPEN.peak)}`], { h: 0.17, from: 2, ink: 'gold' }),
   ];
   return out;
 }, (l, end) => [
   lab('lap', 'laps at the rim: a surface contour', [-2.2, UP + 0.7, -0.5], { tone: 'gold', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
-  lab('leak', 'open wall: leaks both ways, no lapping', [2.2, UP + 0.7, -0.5], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
-  lab('prof', 'filled-in profiles: closed (brass), open (chalk)', [-0.6, 2.25, -1.3], { tone: 'light', size: 'xs', alpha: win(l, 9.8, 10.4, 17.6, 18.0) }),
-  lab('far', 'farther depth: copies sink, the hidden wall completes', [-1.6, FY + 0.6, 1.1], { tone: 'gold', size: 'xs', alpha: win(l, 19.0, 19.6, 25.0, 25.4) }),
+  lab('leak', 'open wall: leaks both ways, no lapping', [2.2, UP + 1.15, -0.5], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
+  lab('prof', 'filled-in profiles: closed (brass), open (chalk)', [-0.6, 2.25, -1.3], { tone: 'light', size: 'xs', alpha: win(l, 9.8, 10.4, 13.2, 13.6) }),
+  lab('far', 'farther depth: copies fade, the hidden wall completes', [-1.6, FY + 0.6, 1.1], { tone: 'gold', size: 'xs', alpha: win(l, 19.0, 19.6, 25.0, 25.4) }),
   lab('brk', 'the analogy breaks: the feedback is a neural contrast signal; terraces stand for depth planes', [0, FY - 0.35, 1.8], { tone: 'dim', size: 'xs', alpha: end(25.6) }),
 ]);
 
@@ -213,11 +213,11 @@ const explore = set('ex', (l) => {
   });
   pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; out.push(...candle(`ex-m${i}`, [(p[0] + q[0]) / 2, p[1], (p[2] + q[2]) / 2], 0.12, { lit: 0.25 })); });
   if (target) out.push({ ...trail('light', [[target[0] - 0.3, 0.8, target[2]], [target[0], 0.5, target[2]], [target[0], FY + 1.0, target[2]]], { g: 160, jitter: 0.05, from: 2 }), id: 'ex-moth' });
-  out.push(...slate([2.6, 0.1, -2.1], [`visit order: ${order1}`, 'rectangle 1.0, 0.9, 0.8, 0.7; edges 0.4:', `order ${V.RECT_VISITS.map((i) => i + 1).join(' ')}`], { h: 0.15, from: 2, ink: 'gold' }).map((p, i) => ({ ...p, id: `ex-sl${i}` })));
+  out.push(...slate('ex-sl', [2.9, 0.1, -2.1], [`visit order: ${order1}`, 'rectangle 1.0, 0.9, 0.8, 0.7;', `edges 0.4: order ${V.RECT_VISITS.map((i) => i + 1).join(' ')}`], { h: 0.15, from: 2, ink: 'gold' }));
   return out;
 }, (l, end) => [
   lab('tall', 'tallest where the outline turns most', [-0.4, 0.9, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 1.0, 1.6, 8.8, 9.2) }),
-  lab('moth', `saccade ${visitAt(l)}: to the tallest remaining flame`, [-0.4, 1.2, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 9.8, 10.2, 17.6, 18.0) }),
+  lab('moth', `saccade ${visitAt(l)}: to the tallest remaining flame`, [-0.4, 1.2, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 9.8, 10.2, 13.2, 13.6) }),
   lab('cl', 'the cloth holds: every view of one object', [-0.4, 1.2, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 18.6, 19.2, 22.0, 22.4) }),
   lab('brk', 'the analogy breaks: snuffed candles relight in time; the choice is competition, not a moth\'s preference', [0, FY - 0.35, 2.0], { tone: 'dim', size: 'xs', alpha: end(22.8) }),
 ]);
@@ -231,17 +231,20 @@ const remapSet = set('pr', (l) => {
     { id: 'pr-mapgrid', kind: 'grid', material: 'iron', channel: 1, pos: [0, FY + 0.07, MAPZ], rot: [-Math.PI / 2, 0, 0], xs: [-3, -2, -1, 0, 1, 2, 3], ys: [-0.7, 0, 0.7], z: 0, thick: 0.01, g: 100 },
     { id: 'pr-pins', kind: 'spheres', material: 'brass', channel: 2, radius: 0.07, points: [[-3.1, FY + 0.1, MAPZ - 0.7], [3.1, FY + 0.1, MAPZ - 0.7], [-3.1, FY + 0.1, MAPZ + 0.7], [3.1, FY + 0.1, MAPZ + 0.7]], g: 30 },
     { id: 'pr-shroud', kind: 'spheres', material: 'gold', channel: 3, radius: 0.12, points: [[DX * V.REMAP.before, FY + 0.15, MAPZ]], g: 30, from: 2 },
-    lens('pr-lens', [DX * eye, FY + 0.7, MAPZ + 0.2], { radius: 0.45, rot: [-Math.PI / 2, 0, 0] }),
-    { id: 'pr-arm', kind: 'bar', material: 'iron', channel: 1, a: [DX * eye, FY + 0.7, MAPZ + 0.65], b: [DX * eye, 1.0, 1.0], thick: 0.03, g: 20 },
+    // the lens rides on an arm from a post that slides along the table between the two sheets
+    lens('pr-lens-glass', [DX * eye, FY + 0.7, MAPZ + 0.2], { radius: 0.45, rot: [-Math.PI / 2, 0, 0] }),
+    { id: 'pr-lens-arm', kind: 'bar', material: 'iron', channel: 1, a: [DX * eye, FY + 0.7, MAPZ + 0.62], b: [DX * eye, FY + 1.1, 0.75], thick: 0.03, g: 20 },
+    { id: 'pr-lens-post', kind: 'bar', material: 'iron', channel: 1, a: [DX * eye, FY + 0.04, 0.75], b: [DX * eye, FY + 1.1, 0.75], thick: 0.035, g: 20 },
+    { id: 'pr-lens-foot', kind: 'slab', material: 'iron', channel: 1, pos: [DX * eye, FY + 0.02, 0.75], size: [0.22, 0.04, 0.18], g: 12 },
     { id: 'pr-sheet2', kind: 'slab', material: 'chalk', channel: 1, tint: '#d7cdb4', pos: [0, FY + 0.04, 1.15], size: [6.4, 0.03, 0.5], g: 80 },
     { id: 'pr-pin2', kind: 'spheres', material: 'brass', channel: 2, radius: 0.09, points: [[DX * (-3 + 6 * pinMove), FY + 0.12, 1.15]], g: 20 },
     ...[-10, -5, 0, 5, 10].map((d, i) => ({ ...txt(`${d > 0 ? '+' : ''}${d}`, [DX * d, FY + 0.1, 1.55], { h: 0.14, ink: 'chalk' }), id: `pr-n${i}` })),
     { id: 'pr-ghost', kind: 'spheres', material: 'stone', channel: 3, tint: '#c4542c', radius: 0.11, points: [[DX * V.REMAP_LATE.during, FY + 0.15, MAPZ]], g: 20, from: 4 },
-    ...slate([0, 1.4, -1.6], [
+    ...slate('pr-sl', [0, 1.4, -1.75], [
       `before: ${deg(8)} + ${deg(-3)} = ${deg(V.REMAP.before)}`,
       `predictive: ${deg(2)} + ${deg(3)} = ${deg(V.REMAP.during)}; decoded ${deg(V.GAIN_AFTER.head)}`,
       `late: ${deg(8)} + ${deg(3)} = ${deg(V.REMAP_LATE.during)}`,
-    ], { h: 0.16, from: 2, froms: [2, 3, 4], ink: 'gold' }).map((p, i) => ({ ...p, id: `pr-sl${i}` })),
+    ], { h: 0.16, from: 2, froms: [2, 3, 4], ink: 'gold' }),
   ];
   return out;
 }, (l, end) => [
@@ -255,19 +258,22 @@ const remapSet = set('pr', (l) => {
 const HOOK = (k) => [-2.4 + 2.4 * k, 1.5, -0.6];
 const LANT = { V: [-2.6, -0.2, 0.2], X: [0, -0.2, 0.2], V1: [2.6, -0.2, 0.2] };
 const lantern = (id, p, lit, o = {}) => [
+  { id: `${id}-foot`, kind: 'slab', material: 'iron', channel: 1, pos: [p[0], FY + 0.02, p[2]], size: [0.3, 0.04, 0.3], g: 12, ...o },
+  { id: `${id}-post`, kind: 'bar', material: 'iron', channel: 1, a: [p[0], FY + 0.04, p[2]], b: [p[0], p[1] - 0.25, p[2]], thick: 0.04, g: 16, ...o },
   { id: `${id}-g`, kind: 'slab', material: 'glass', channel: 2, tint: '#e8d8a8', pos: p, size: [0.36, 0.5, 0.36], g: 40, ...o },
   lit > 0.05 ? { ...cloud('fire', [p[0], p[1], p[2]], [0.16, 0.26, 0.16], { g: Math.round(30 + 120 * lit), k: 1.2, ...o }), id: `${id}-f` } : null,
 ].filter(Boolean);
 const partscan = set('ps', (l) => {
   const integ = l >= 18.2; const out = [ table('ps-floor', [0, 0], 8.0, 2.4, { tint: '#221e1c' }),
-    { id: 'ps-rail', kind: 'bar', material: 'iron', channel: 1, a: [-3.6, 1.7, -0.6], b: [3.6, 1.7, -0.6], thick: 0.05, g: 40 } ];
+    { id: 'ps-rail-bar', kind: 'bar', material: 'iron', channel: 1, a: [-3.6, 1.7, -0.6], b: [3.6, 1.7, -0.6], thick: 0.05, g: 40 },
+    ...[-3.6, 3.6].flatMap((x, i) => [{ id: `ps-rail-foot${'LR'[i]}`, kind: 'slab', material: 'iron', channel: 1, pos: [x, FY + 0.02, -0.6], size: [0.3, 0.04, 0.3], g: 12 }, { id: `ps-rail-post${'LR'[i]}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FY + 0.04, -0.6], b: [x, 1.72, -0.6], thick: 0.05, g: 20 }]) ];
   const run = integ ? V.P_INTEG : V.P_PLAIN; const out2 = run.categories;
   out2.forEach((cat, k) => {
-    out.push({ id: `ps-h${k}`, kind: 'bar', material: 'iron', channel: 1, a: [HOOK(k)[0], 1.7, -0.6], b: [HOOK(k)[0], 1.35, -0.6], thick: 0.03, g: 20, from: 2 });
+    out.push({ id: `ps-rail-h${k}`, kind: 'bar', material: 'iron', channel: 1, a: [HOOK(k)[0], 1.7, -0.6], b: [HOOK(k)[0], 1.35, -0.6], thick: 0.03, g: 20, from: 2 });
     out.push({ ...txt(cat.join(' + '), [HOOK(k)[0], 1.05, -0.45], { h: 0.18, ink: 'gold', from: 2 }), id: `ps-ht${k}` });
-    cat.forEach((v) => out.push({ id: `ps-s${k}${v}`, kind: 'tubes', material: 'thread', channel: 1, tint: '#f0d38a', paths: [[LANT[v], [(LANT[v][0] + HOOK(k)[0]) / 2, 0.9, -0.2], [HOOK(k)[0], 1.35, -0.6]]], thick: 0.014, g: 30, from: 2 }));
+    cat.forEach((v) => out.push({ id: `ps-s${k}${v}`, kind: 'tubes', material: 'thread', channel: 1, tint: '#f0d38a', paths: [[[LANT[v][0], LANT[v][1] + 0.26, LANT[v][2]], [(LANT[v][0] + HOOK(k)[0]) / 2, 0.9, -0.2], [HOOK(k)[0], 1.35, -0.6]]], thick: 0.014, g: 30, from: 2 }));
   });
-  for (let k = out2.length; k < 3; k += 1) out.push({ id: `ps-h${k}`, kind: 'bar', material: 'iron', channel: 1, a: [HOOK(k)[0], 1.7, -0.6], b: [HOOK(k)[0], 1.35, -0.6], thick: 0.03, g: 20, from: 2, alpha: 0.2 });
+  for (let k = out2.length; k < 3; k += 1) out.push({ id: `ps-rail-h${k}`, kind: 'bar', material: 'iron', channel: 1, a: [HOOK(k)[0], 1.7, -0.6], b: [HOOK(k)[0], 1.35, -0.6], thick: 0.03, g: 20, from: 2, alpha: 0.2 });
   const out3 = win(l, 25.6, 26.6);
   const v1Lit = l < 4.8 ? 0 : l < 9.2 ? 1 : integ ? 1 - out3 : 0;
   out.push(...lantern('ps-lv', LANT.V, 1 - out3));
@@ -279,7 +285,7 @@ const partscan = set('ps', (l) => {
   return out;
 }, (l, end) => [
   lab('ph', 'P at the fovea: view V, object O', [LANT.V[0], 0.4, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 1.0, 1.6, 4.4, 4.8) }),
-  lab('pp', 'P in the periphery: V1 struck, O1 founded', [LANT.V1[0], 0.4, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 8.8, 9.2) }),
+  lab('pp', 'P in the periphery: V1 struck, O1 founded', [LANT.V1[0], 0.4, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 6.0, 6.6, 8.8, 9.2) }),
   lab('out', 'the saccade puts V1 out before O returns', [LANT.V1[0], 0.4, 0.2], { tone: 'ember', size: 'xs', alpha: win(l, 9.6, 10.2, 17.4, 17.8) }),
   lab('one', 'with integrators: V and V1 on one hook', [0, 2.1, -0.6], { tone: 'gold', size: 'sm', alpha: win(l, 18.6, 19.2, 25.2, 25.6) }),
   lab('brk', 'the analogy breaks: integrators are reset with the shroud, not left to burn', [0, FY - 0.35, 1.4], { tone: 'dim', size: 'xs', alpha: end(25.6) }),

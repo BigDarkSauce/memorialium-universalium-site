@@ -11,7 +11,8 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { art1, grid as bitsOf, LETTERS, and } from '../../../../core/cmrb/art.js';
 import { differenceVector, recalibrate, splitBrain } from '../../../../core/cmrb/c10-seeing.js';
-import { set, lab, win, slate, txt, cloud, table, cam, clamp01, FY } from './c10-kit.js';
+import { set, lab, win, slate, txt, cloud, table, cam, clamp01, FY, phonedAt } from './c10-kit.js';
+import { shelf } from './c09-kit.js';
 import * as V from './c10-values.js';
 
 const { f3, f1 } = V;
@@ -34,7 +35,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Being invariant, the library cannot point to where anything is.' },
         { at: 25.4, say: 'It still refines: a book may move to a finer shelf.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 9.0], [0, 0.3, 0], 9.5), cam(14, [0.4, 1.2, 8.6], [0.3, 0.3, 0], 9.5), cam(28, [0.0, 1.4, 9.2], [0, 0.3, 0], 9.5)],
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.0], [0, 0.3, 0], 9.5), cam(14, [0.4, 1.2, 8.6], [0.3, 0.3, 0], 9.5), cam(28, [0.0, 1.4, 9.2], [0, 0.3, 0], 9.5)], [[0.0, [-1.6, 0.0, -0.4], 4.8], [13.6, [2.9, 1.1, -1.4], 4.8], [22.4, [-1.6, 0.0, -0.4], 4.8]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 25.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our 5 × 5 letters; ART 1, vigilance 0.9', up: 0.86 },
     },
@@ -49,7 +50,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Here forgetting is good: maps for small limbs must be wiped.' },
         { at: 26.4, say: 'A match that is zero cannot resonate: motor commands are never conscious.' },
       ],
-      camera: [cam(1.6, [0.0, 1.4, 9.0], [0, 0.2, 0], 9.5), cam(15, [0.4, 1.2, 8.6], [0.3, 0.2, 0], 9.5), cam(30, [0.0, 1.4, 9.2], [0, 0.3, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.0], [0, 0.2, 0], 9.5), cam(15, [0.4, 1.2, 8.6], [0.3, 0.2, 0], 9.5), cam(30, [0.0, 1.4, 9.2], [0, 0.3, 0], 9.5)], [[0.0, [-2.4, 0.2, 0.2], 3.6], [14.6, [2.3, 0.6, -0.8], 4.6]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our arm: lengths 1, 1.4, 1.8, 2.2; six trials a year, rate 0.5', up: 0.86 },
     },
@@ -63,7 +64,7 @@ export const PLAY = Object.freeze({
         { at: 18.0, say: `A right-field flash reaches the ${V.SPLIT.cutRight.reaches} half, where speech is: named.` },
         { at: 22.4, say: 'Sperry and Gazzaniga\'s patients behaved almost as if with two brains.' },
       ],
-      camera: [cam(1.6, [0.0, 1.8, 8.8], [0, 0.2, 0], 9), cam(13, [0.0, 2.0, 8.4], [0, 0.2, 0], 9), cam(26, [0.3, 1.8, 9.0], [0.2, 0.2, 0], 9)],
+      camera: phonedAt([cam(1.6, [0.0, 1.8, 8.8], [0, 0.2, 0], 9), cam(13, [0.0, 2.0, 8.4], [0, 0.2, 0], 9), cam(26, [0.3, 1.8, 9.0], [0.2, 0.2, 0], 9)], [[0.0, [0.0, 0.4, -0.4], 5.6]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our logic: crossed fields, speech on the left', up: 0.86 },
     },
@@ -181,7 +182,8 @@ const SHELF = (r) => -0.9 + 0.75 * r;
 const library = set('lb', (l) => {
   const out = [
     table('lb-floor', [0, 0], 8.0, 2.0, { tint: '#2a241f' }),
-    ...[0, 1, 2, 3].map((r) => ({ id: `lb-sh${r}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5c4b3a', pos: [-1.6, SHELF(r), -0.6], size: [4.2, 0.08, 0.6], g: 40 })),
+    // a bookcase: four ledges on two posts standing on the table
+    ...shelf('lb-case', { x: [-3.7, 0.5], ys: [0, 1, 2, 3].map((r) => SHELF(r) + 0.04), z: -0.6, d: 0.45, top: SHELF(3) + 0.3, floorY: FY }),
   ];
   const n = l < 9.4 ? 2 + Math.floor(clamp01((l - 1) / 8) * 2) : V.LIB.after;
   for (let k = 0; k < V.LIB.after; k += 1) {
@@ -189,12 +191,12 @@ const library = set('lb', (l) => {
     out.push({ id: `lb-s${k}`, kind: 'bar', material: 'chalk', channel: 2, tint: isNew ? '#f3d98a' : '#efe6d2', a: [-3.2 + 0.8 * k, SHELF(1) + 0.18, -0.5], b: [-3.2 + 0.8 * k, SHELF(1) + 0.18, -0.1], thick: 0.11, g: 30, alpha: k < n ? 1 : 0 });
     out.push({ ...txt('ABCDH'[k], [-3.2 + 0.8 * k, SHELF(1) + 0.48, -0.25], { h: 0.24, ink: isNew ? 'gold' : 'chalk', font: 'serif' }), id: `lb-t${k}`, alpha: k < n ? 1 : 0 });
   }
-  out.push(...slate([2.6, 1.2, -0.8], [`A-D thrice: ${V.LIB.before} categories`, `H once: ${V.LIB.after}; old kept: ${V.LIB.kept ? 'yes' : 'no'}`, 'What: invariant, excitatory, match learning'], { h: 0.15, from: 2, froms: [2, 2, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `lb-sl${i}` })));
+  out.push(...slate('lb-sl', [2.9, 1.2, -1.6], [`A-D thrice: ${V.LIB.before} categories`, `H once: ${V.LIB.after}; old kept: ${V.LIB.kept ? 'yes' : 'no'}`, 'What: invariant, excitatory, match learning'], { h: 0.15, from: 2, froms: [2, 2, 3], ink: 'gold' }));
   out.push({ id: 'lb-move', kind: 'bar', material: 'chalk', channel: 2, tint: '#efe6d2', a: [-1.6 + 0.6 * win(l, 25.8, 26.8), SHELF(2) + 0.18, -0.5], b: [-1.6 + 0.6 * win(l, 25.8, 26.8), SHELF(2) + 0.18, -0.1], thick: 0.11, g: 20, from: 4 });
   return out;
 }, (l, end) => [
   lab('k', 'nothing discarded', [-1.6, SHELF(3) + 0.4, -0.6], { tone: 'gold', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
-  lab('n', 'a new scroll, H: the four old prototypes unchanged', [0.0, SHELF(1) + 0.9, -0.3], { tone: 'gold', size: 'xs', alpha: win(l, 10.0, 10.6, 17.6, 18.0) }),
+  lab('n', 'a new scroll, H: the four old prototypes unchanged', [0.0, SHELF(1) + 0.9, -0.3], { tone: 'gold', size: 'xs', alpha: win(l, 10.0, 10.6, 13.2, 13.6) }),
   lab('w', 'no shelf says where in the world a thing is', [-1.6, FY - 0.25, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 22.8, 23.4, 25.0, 25.4) }),
   lab('brk', 'the analogy breaks: the library still learns; a book is re-shelved to a finer category, none removed', [0, FY - 0.25, 0.8], { tone: 'dim', size: 'xs', alpha: end(25.6) }),
 ]);
@@ -205,16 +207,16 @@ const tailor = set('tl', (l) => {
   const year = l < 13.6 ? 0 : Math.min(3, Math.floor((l - 13.6) / 1.1));
   const out = [
     table('tl-floor', [0, 0], 8.0, 2.2, { tint: '#2a2622' }),
-    { id: 'tl-tgt', kind: 'spheres', material: 'gold', channel: 3, radius: 0.1, points: [[HAND0[0] + S * 3, HAND0[1] + S * 4, 0.2]], g: 20 },
-    { id: 'tl-hand', kind: 'spheres', material: 'stone', channel: 2, tint: '#c79a6a', radius: 0.12, points: [hand], g: 20 },
-    { id: 'tl-ruler', kind: 'bar', material: 'brass', channel: 2, a: hand, b: [HAND0[0] + S * 3, HAND0[1] + S * 4, 0.2], thick: 0.035, g: 30, alpha: 1 - u * 0.999 },
+    { id: 'tl-tgt', kind: 'spheres', material: 'gold', channel: 3, radius: 0.1, points: [[HAND0[0] + S * 3, HAND0[1] + S * 4, 0.2]], g: 20, float: 'a diagram of the reach: hand, target and the difference vector between them' },
+    { id: 'tl-hand', kind: 'spheres', material: 'stone', channel: 2, tint: '#c79a6a', radius: 0.12, points: [hand], g: 20, float: 'a diagram of the reach: hand, target and the difference vector between them' },
+    { id: 'tl-ruler', kind: 'bar', material: 'brass', channel: 2, a: hand, b: [HAND0[0] + S * 3, HAND0[1] + S * 4, 0.2], thick: 0.035, g: 30, alpha: 1 - u * 0.999, float: 'a diagram of the reach: hand, target and the difference vector between them' },
     { ...txt(`|T − P| = ${f1(Math.hypot(T[0] - Pp[0], T[1] - Pp[1]))}`, [-2.2, 1.55, 0.25], { h: 0.18, ink: 'gold', from: 1 }), id: 'tl-len' },
     // the growing arm: a mannequin column whose height is the year's arm length, chalk lines at the gain
     { id: 'tl-arm', kind: 'slab', material: 'stone', channel: 1, tint: '#8a7b68', pos: [2.2, FY + (0.7 * V.ARM[year]) / 2, -0.2], size: [0.4, 0.7 * V.ARM[year], 0.4], g: 60, from: 2 },
     { id: 'tl-chalk', kind: 'bar', material: 'chalk', channel: 2, a: [1.8, FY + 0.7 * V.CALIB.w[year], 0.05], b: [2.6, FY + 0.7 * V.CALIB.w[year], 0.05], thick: 0.02, g: 20, from: 2 },
     { id: 'tl-old', kind: 'bar', material: 'chalk', channel: 2, tint: '#9a8f7c', a: [1.8, FY + 0.7 * V.ARM[0], 0.05], b: [2.6, FY + 0.7 * V.ARM[0], 0.05], thick: 0.015, g: 16, from: 3, alpha: 1 - win(l, 22.8, 23.8) },
     { ...cloud('chalk', [2.2, FY + 0.7 * V.ARM[0], 0.1], [0.8, 0.08, 0.2], { g: 80, k: 0.7, from: 4 }), id: 'tl-dust' },
-    ...slate([2.4, 1.75, -1.0], [`gain by year: ${V.CALIB.w.map(f3).join(' ')}`, `old chalk on the grown arm: off by ${f3(V.STALE.infantOnAdult)}`], { h: 0.15, from: 2, froms: [2, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `tl-sl${i}` })),
+    ...slate('tl-sl', [2.4, 1.75, -1.6], [`gain by year: ${V.CALIB.w.map(f3).join(' ')}`, `old chalk on the grown arm: off by ${f3(V.STALE.infantOnAdult)}`], { h: 0.15, from: 2, froms: [2, 3], ink: 'gold' }),
   ];
   return out;
 }, (l, end) => [
@@ -229,14 +231,15 @@ const hemispheres = set('hm', (l) => {
   const cut = win(l, 13.8, 14.6); const flashL = win(l, 14.6, 15.0, 17.2, 17.8); const flashR = win(l, 18.4, 18.8, 21.6, 22.2);
   return [
     table('hm-floor', [0, 0], 7.0, 2.2, { tint: '#28232a' }),
-    ...HEM.map((x, i) => ({ id: `hm-h${i}`, kind: 'slab', material: 'stone', channel: 1, tint: i ? '#5a6470' : '#6d5a62', pos: [x, 0.2, -0.3], size: [2.0, 1.8, 1.2], g: 220, k: 0.45 })),
-    { id: 'hm-bridge0', kind: 'slab', material: 'stone', channel: 1, tint: '#a39887', pos: [-0.15 - 0.25 * cut, 0.3, 0.1], size: [0.3, 0.2, 0.5], g: 30 },
-    { id: 'hm-bridge1', kind: 'slab', material: 'stone', channel: 1, tint: '#a39887', pos: [0.15 + 0.25 * cut, 0.3, 0.1], size: [0.3, 0.2, 0.5], g: 30 },
+    ...HEM.map((x, i) => ({ id: `hm-h${i}`, kind: 'slab', material: 'stone', channel: 1, tint: i ? '#5a6470' : '#6d5a62', pos: [x, (1.1 + FY) / 2, -0.3], size: [2.0, 1.1 - FY, 1.2], g: 220, k: 0.45 })),
+    // the corpus callosum: two halves meeting in the middle; cut, each draws back toward its own hemisphere
+    { id: 'hm-bridge0', kind: 'slab', material: 'stone', channel: 1, tint: '#a39887', pos: [-0.3 + (0.3 - 0.22 * cut) / 2, 0.3, 0.1], size: [0.3 - 0.22 * cut, 0.2, 0.5], g: 30 },
+    { id: 'hm-bridge1', kind: 'slab', material: 'stone', channel: 1, tint: '#a39887', pos: [0.3 - (0.3 - 0.22 * cut) / 2, 0.3, 0.1], size: [0.3 - 0.22 * cut, 0.2, 0.5], g: 30 },
     { ...txt('speech, lists, sums', [HEM[0], 0.75, 0.42], { h: 0.12, ink: 'gold', from: 1 }), id: 'hm-tl' },
     { ...txt('mazes, scenes, tones', [HEM[1], 0.75, 0.42], { h: 0.12, ink: 'gold', from: 1 }), id: 'hm-tr' },
     { ...cloud('light', [HEM[1], 0.0, 0.5], [1.4, 0.8, 0.3], { g: Math.round(20 + 260 * flashL), k: 1.3, from: 2 }), id: 'hm-fl' },
     { ...cloud('light', [HEM[0], 0.0, 0.5], [1.4, 0.8, 0.3], { g: Math.round(20 + 260 * flashR), k: 1.3, from: 3 }), id: 'hm-fr' },
-    ...slate([0, 1.85, -1.0], [`left field, cut: reaches ${V.SPLIT.cutLeft.reaches}, named ${V.SPLIT.cutLeft.named ? 'yes' : 'no'}`, `right field, cut: reaches ${V.SPLIT.cutRight.reaches}, named ${V.SPLIT.cutRight.named ? 'yes' : 'no'}`], { h: 0.15, from: 2, froms: [2, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `hm-sl${i}` })),
+    ...slate('hm-sl', [0, 1.85, -1.6], [`left field, cut: reaches ${V.SPLIT.cutLeft.reaches}, named ${V.SPLIT.cutLeft.named ? 'yes' : 'no'}`, `right field, cut: reaches ${V.SPLIT.cutRight.reaches}, named ${V.SPLIT.cutRight.named ? 'yes' : 'no'}`], { h: 0.15, from: 2, froms: [2, 3], ink: 'gold' }),
   ];
 }, (l, end) => [
   lab('l', 'left: analytic, temporal', [HEM[0], -0.95, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),

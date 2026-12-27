@@ -116,7 +116,7 @@ const coda = set('cd', (l) => [
   ...balance('cd-bal', { pivot: [0, 0.4, 0], arm: 0.9, tilt: -0.27 * win(l, 4, 6), floorY: FY }).pieces,
   { id: 'cd-fig', ...cloud('sand', [-2.6, -0.6, 0.6], [0.5, 1.8, 0.4], { g: 380, k: 1.1 }) },
   { id: 'cd-gnd', ...cloud('salt', [2.6, -0.6, 0.6], [0.5, 1.8, 0.4], { g: 380, k: 1.1, seed: 9 }) },
-  { id: 'cd-next', ...txt('c09', [0, 2.0, -0.2], { h: 0.5, font: 'serif' }) },
+  { id: 'cd-next', ...txt('episode 9', [0, 2.0, -0.2], { h: 0.4, font: 'serif' }) },
 ], (l, end) => [
   lab('f', 'Figure', [-2.6, 0.6, 0.6], { tone: 'gold', size: 'xs', alpha: end(1.0) }),
   lab('g', 'Ground', [2.6, 0.6, 0.6], { tone: 'light', size: 'xs', alpha: end(1.2) }),

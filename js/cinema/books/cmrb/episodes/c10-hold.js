@@ -17,7 +17,7 @@ export const CLOTH_HOLD = Object.freeze({
   title: 'Your turn: scan an object, then look away',
   goal: 'Look at all four corners of object A so its views bind into one category; then drag attention to B and watch the reset.',
   start: Object.freeze({ views: 1, attend: 0, shroud: 1 }),
-  camera: Object.freeze({ pos: [0.0, 2.2, 9.4], look: [0, -0.2, 0] }),
+  camera: Object.freeze({ pos: [0.0, 2.2, 9.4], look: [0, -0.2, 0], phone: Object.freeze({ look: [0.4, -0.7, 0], span: 6.4 }) }),
   dials: Object.freeze([
     Object.freeze({ id: 'views', label: 'glimpses of A (one saccade each)', min: 1, max: 4, step: 1 }),
     Object.freeze({ id: 'attend', label: 'attend to (0 object A, 1 object B)', min: 0, max: 1, step: 1 }),

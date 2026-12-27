@@ -182,7 +182,7 @@ const descent = set('de', (l) => {
 
 const coda = set('cd', (l) => [
   floor('cd-floor'), ...DOWN.pieces, ...walker('cd-w', DOWN.treads.at(-1)),
-  ...wordSlate('cd-sl', [0.2, 1.7, -0.6], [{ text: 'least element ⇔ induction' }, { text: 'next: gf02d2, bottoming out' }], { ink: 'chalk', lit: 0, h: 0.24 }),
+  ...wordSlate('cd-sl', [0.2, 1.7, -0.6], [{ text: 'least element ⇔ induction' }, { text: 'next: bottoming out' }], { ink: 'chalk', lit: 0, h: 0.24 }),
 ]);
 
 const SETS = { strong, factor, floor: floorSet, descent, coda };

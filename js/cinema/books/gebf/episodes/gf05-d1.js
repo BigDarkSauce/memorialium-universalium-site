@@ -179,7 +179,7 @@ const coda = set('cd', (l) => [
   ...pegboard('cd-board', [-2.0, 0.1, -0.12], [3.0, 2.2]),
   ...[0, 1, 2].flatMap((i) => [...peg(`cd-l${i}`, [-3.0, 0.8 - i * 0.7, 0], null), ...peg(`cd-r${i}`, [-1.0, 0.8 - i * 0.7, 0], null)]),
   threads('cd-t', [[0, 1], [1, 0], [2, 1]].map(([a, b]) => threadPath([-3.0, 0.8 - a * 0.7, 0], [-1.0, 0.8 - b * 0.7, 0], 0.1))),
-  ...S('cd-sl', [2.4, 0.2, -0.3], ['one thread per bead', 'is a function', 'next: gf06'], { h: 0.22, ink: 'chalk', inks: ['gold', 'gold', 'chalk'] }),
+  ...S('cd-sl', [2.4, 0.2, -0.3], ['one thread per bead', 'is a function', 'next: episode 6'], { h: 0.22, ink: 'chalk', inks: ['gold', 'gold', 'chalk'] }),
 ]);
 
 const SETS = { pegs: pegsScene, bundles, orders, coda };

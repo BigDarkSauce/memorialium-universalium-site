@@ -168,7 +168,7 @@ const coda = set('cd', (l) => [
   mount('cd-dp', [-2.4, 0.4, 0]), mount('cd-tp', [-0.4, 0.4, 0]),
   ...dial('cd-d', [-2.4, 0.4, 0], (Math.floor(l / 1.5) % 4) * Q, { r: 0.6 }),
   ...tile('cd-t', [-0.4, 0.4, 0], (Math.floor(l / 1.5) % 4) * Q, { s: 1.1 }),
-  ...S('cd-sl', [2.6, 0.4, -0.3], ['same shape, other names', 'next: gf06'], { h: 0.22, ink: 'chalk', inks: ['gold', 'chalk'] }),
+  ...S('cd-sl', [2.6, 0.4, -0.3], ['same shape, other names', 'next: episode 6'], { h: 0.22, ink: 'chalk', inks: ['gold', 'chalk'] }),
 ]);
 
 const SETS = { gear, 'twenty-four': twenty, jam, coda };

@@ -38,7 +38,7 @@ const instrumentsSet = set('in', (l) => {
     floor('in-floor'),
     ...table('in-t', Math.max(-1, Math.min(1, (tot - (V.C03.B - V.C03.A)) * 6)), l >= 12.6 && l < 14.8 ? 1 : 0.5, lit),
     ...graph('in-gr', GI, GIS, [0, 12], [0.7, 1.0], [{ fn: (t) => sum(recurrentAt(r, t)), upto: Math.max(0.05, tm) }, { fn: () => V.C03.B - V.C03.A }], { dots: [{ x: tm, y: tot }] }).pieces,
-    txt('in-gt', `c03's total: ${F(tot, 3)}`, [GI[0] - 0.65, GI[1] + GIS[1] / 2 + 0.42, GI[2] + 0.08], { h: 0.15, ink: 'gold', align: 'left' }),
+    txt('in-gt', `linear total: ${F(tot, 3)}`, [GI[0] - 0.65, GI[1] + GIS[1] / 2 + 0.42, GI[2] + 0.08], { h: 0.15, ink: 'gold', align: 'left' }),
     ...slate('in-pf', l, T6, [[0, 'four checks, four faults'], [1, 'closed form: wrong weights, signs'], [2, 'S′ = −A S + (B − S) S'], [2, `S → B − A = ${show.bA}: run ${show.total}`], [3, 'halving: ratio 2 or 16, or a bug'], [4, 'determinism: no random, no clock'], [5, 'checks test the code, not the brain']], { h: 0.16 }),
   ];
 }, (l) => [

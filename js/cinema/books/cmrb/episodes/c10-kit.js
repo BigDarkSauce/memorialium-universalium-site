@@ -3,19 +3,27 @@
  * on a table, the glowing cloth (the attentional shroud: a mesh of thread tubes whose drape over each shape is that shape's
  * computed shroud activity), a string of glass beads on a thread (views bound to one object), the iron reset box with its
  * hammer, a hung brass bell, a lens, and candles. Pure: every position is a closed form of its arguments.
+ * Everything stands: every set is laid on station c03's stone floor, a table is a stone bench down to that floor, and a slate
+ * stands on c09's easel (c03 standSlate). A piece named `scene-thing` is its own object for the contact check
+ * (js/core/cinema/contact.js groups by the name before its last dash), so parts of one object are named `scene-thing-part`.
  */
-import { slate, txt, curve } from './c03-kit.js';
-import { win, lab, set, clamp01, ease, cloud, trail, flame } from '../../../episodes/ep01-parts.js';
+import { standSlate as slate, txt, curve, floor as stoneFloor, FLOOR_TOP, phonedAt, easel } from './c03-kit.js';
+import { win, lab, set as kitSet, clamp01, ease, cloud, trail, flame } from '../../../episodes/ep01-parts.js';
 
-export { slate, txt, curve, win, lab, set, clamp01, ease, cloud, trail, flame };
+export { slate, txt, curve, win, lab, clamp01, ease, cloud, trail, flame, FLOOR_TOP, phonedAt, easel };
+
+/** A piece named `scene-thing` becomes `scene-thing-body`, so that the contact check sees it as an object of its own. */
+const own = (p) => (/^[^-]+-[^-]+$/.test(p.id ?? '') ? { ...p, id: `${p.id}-body` } : p);
+/** The kit's set, on the stone floor, every unnamed-part piece its own object. */
+export const set = (name, layout, labels) => kitSet(name, (l) => [stoneFloor(name), ...layout(l)].filter(Boolean).map(own), labels);
 
 export const sh = (from, to) => ({ ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) });
 const al = (alpha) => (alpha !== undefined ? { alpha: clamp01(alpha) } : {});
 export const cam = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
 export const FY = -1.5;
 
-/** A table top (stone) at height y, centred at c, of size w × d. */
-export const table = (id, c, w, d, { y = FY, tint = '#2b2724', from, to, alpha } = {}) => ({ id, kind: 'slab', material: 'stone', channel: 1, tint, pos: [c[0], y - 0.05, c[1]], size: [w, 0.1, d], g: 140, k: 0.3, ...sh(from, to), ...al(alpha) });
+/** A stone bench whose top is at height y, centred at c, of size w × d, standing on the floor. */
+export const table = (id, c, w, d, { y = FY, tint = '#2b2724', from, to, alpha } = {}) => ({ id, kind: 'slab', material: 'stone', channel: 1, tint, pos: [c[0], (y + FLOOR_TOP) / 2, c[1]], size: [w, y - FLOOR_TOP, d], g: 140, k: 0.3, ...sh(from, to), ...al(alpha) });
 
 /** A lit wax shape: a block of wax standing on the table at (x, z), its glow (light grains) scaled by `lit`. */
 export function waxShape(id, c, size, { y = FY, tint = '#efe2c4', lit = 1, from, to, alpha, glow = true } = {}) {
@@ -47,7 +55,7 @@ export function clothPatch(s, d, { Y = 1.0, m = 0.32, rows = 9, cols = 12, pts =
 /** The cloth as pieces, one per shape: solidity follows its share (a faint 0.3 when it holds none). */
 export const cloth = (id, shapes, drape, o = {}) => {
   const { from, to, alpha = 1, g = 500, k = 1.1, channel = 3, ...geo } = o;
-  return shapes.map((s, i) => ({ id: `${id}${i}`, kind: 'tubes', material: 'thread', channel, tint: '#f3d98a', paths: clothPatch(s, drape[i] ?? 0, geo), thick: 0.013, g, k, ...sh(from, to), alpha: clamp01(alpha * (0.3 + 0.7 * clamp01(drape[i] ?? 0))) }));
+  return shapes.map((s, i) => ({ id: `${id}${i}`, kind: 'tubes', material: 'thread', channel, tint: '#f3d98a', paths: clothPatch(s, drape[i] ?? 0, geo), float: 'attention: activity that hovers over the surface it fits, settling as it wins', thick: 0.013, g, k, ...sh(from, to), alpha: clamp01(alpha * (0.3 + 0.7 * clamp01(drape[i] ?? 0))) }));
 };
 
 /** A string of glass beads on a thread from a to b (n beads), the thread in its own tint. */
@@ -65,7 +73,8 @@ export function resetBox(id, c, { strike = 0, from, to, alpha } = {}) {
   return [
     { id: `${id}-box`, kind: 'slab', material: 'iron', channel: 1, tint: '#4a4644', pos: [x, y + 0.3, z], size: [1.5, 0.6, 0.9], g: 160, k: 0.4, ...sh(from, to), ...al(alpha) },
     { id: `${id}-lid`, kind: 'slab', material: 'iron', channel: 1, tint: '#5a5552', pos: [x, y + 0.64, z], size: [1.58, 0.07, 0.98], g: 60, ...sh(from, to), ...al(alpha) },
-    { id: `${id}-post`, kind: 'bar', material: 'iron', channel: 1, a: [pivot[0], y, z], b: pivot, thick: 0.05, g: 30, ...sh(from, to), ...al(alpha) },
+    { id: `${id}-foot`, kind: 'slab', material: 'iron', channel: 1, pos: [pivot[0], y + 0.02, z], size: [0.3, 0.04, 0.3], g: 16, ...sh(from, to), ...al(alpha) },
+    { id: `${id}-post`, kind: 'bar', material: 'iron', channel: 1, a: [pivot[0], y + 0.04, z], b: pivot, thick: 0.05, g: 30, ...sh(from, to), ...al(alpha) },
     { id: `${id}-arm`, kind: 'bar', material: 'iron', channel: 1, a: pivot, b: head, thick: 0.04, g: 30, ...sh(from, to), ...al(alpha) },
     { id: `${id}-head`, kind: 'slab', material: 'iron', channel: 1, pos: head, size: [0.32, 0.22, 0.3], g: 40, ...sh(from, to), ...al(alpha) },
   ];

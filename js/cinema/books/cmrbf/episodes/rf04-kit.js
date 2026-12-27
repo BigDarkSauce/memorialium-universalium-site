@@ -50,7 +50,7 @@ export function lawCistern(id, x, lev, o = {}) {
       ...(ticks.length ? [
         { id: `${id}-gauge`, kind: 'bar', material: 'wood', channel: 1, a: [gx, TOP, z], b: [gx, TOP + H + 0.15, z], thick: 0.035, g: 24, ...sh(o) },
         { id: `${id}-marks`, kind: 'tubes', material: 'chalk', channel: 1, straight: true, thick: 0.01, paths: ticks.map((k) => [[gx + 0.02, TOP + 0.05 + k.lev, z + 0.03], [gx + 0.12, TOP + 0.05 + k.lev, z + 0.03]]), g: 14, ...sh(o) },
-        ...ticks.map((k, i) => txt(`${id}-tk${i}`, k.say, [gx + 0.17, TOP + 0.05 + k.lev, z + 0.06], { h: o.h ?? 0.17, ink: k.ink ?? 'chalk', align: 'left', ...sh(o) })),
+        ...ticks.map((k, i) => txt(`${id}-tk${i}`, k.say, [gx + 0.17, TOP + 0.05 + Math.max(k.lev, 0.08), z + 0.06], { h: o.h ?? 0.17, ink: k.ink ?? 'chalk', align: 'left', ...sh(o) })),
       ] : []),
       ...(o.ring !== undefined ? [{ id: `${id}-bal`, kind: 'ring', material: 'brass', channel: 1, pos: [x, TOP + 0.05 + o.ring, z], rot: [Math.PI / 2, 0, 0], radius: R + 0.03, thick: 0.014, g: 12, float: 'a brass ring round the column at the balance level', ...sh(o) }] : []),
       ...(o.float ? [{ id: `${id}-float`, kind: 'disc', material: 'brass', channel: 1, pos: [x, surf + 0.03, z], rot: [Math.PI / 2, 0, 0], radius: R * 0.6, thick: 0.05, g: 30, float: 'a float riding on the water', ...sh(o) }] : []),

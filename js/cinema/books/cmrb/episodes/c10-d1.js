@@ -10,7 +10,7 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
 import { extinction, shroud, SHROUD_SIGNALS, gainField, headCentred, volition } from '../../../../core/cmrb/attention.js';
 import { occlusion } from '../../../../core/cmrb/c10-seeing.js';
-import { set, lab, win, slate, txt, cloud, table, waxShape, cloth, cam, clamp01, FY } from './c10-kit.js';
+import { set, lab, win, slate, txt, cloud, table, waxShape, cloth, cam, clamp01, FY, FLOOR_TOP, phonedAt } from './c10-kit.js';
 import * as V from './c10-values.js';
 
 const { f3, f1, deg } = V;
@@ -33,7 +33,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'So only trustworthy surfaces become visible, and guide eyes and hands.' },
         { at: 25.4, say: 'Visibility is a flag for action: this surface is safe to use.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 9.0], [0, 0.3, 0], 9.5), cam(14, [1.4, 1.2, 8.6], [0.8, 0.3, -0.4], 9.5), cam(28, [0.0, 1.6, 9.2], [0, 0.3, 0], 9.5)],
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.0], [0, 0.3, 0], 9.5), cam(14, [1.4, 1.2, 8.6], [0.8, 0.3, -0.4], 9.5), cam(28, [0.0, 1.6, 9.2], [0, 0.3, 0], 9.5)], [[0.0, [-1.0, -0.3, 0.3], 3.4], [6.0, [2.6, 0.1, -0.9], 3.6], [10.4, [-2.3, 0.2, -0.6], 4.6], [14.4, [-1.0, -0.3, 0.3], 3.4], [23.4, [-2.2, -0.6, 0.4], 4.2]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 9.4, dur: 1.2, stagger: 0.3 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our line of 10 places: occluder over 3 to 5, bar over 1 to 8', up: 0.86 },
     },
@@ -48,7 +48,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Join the two by a line, and attention flows along it.' },
         { at: 26.4, say: 'Neglected objects are still known: their feature-category resonances survive.' },
       ],
-      camera: [cam(1.6, [0.0, 2.4, 8.4], [0, -0.4, 0], 9), cam(15, [0.4, 2.6, 8.0], [0.2, -0.4, 0], 9), cam(30, [0.0, 2.4, 8.6], [0, -0.3, 0], 9)],
+      camera: phonedAt([cam(1.6, [0.0, 2.4, 8.4], [0, -0.4, 0], 9), cam(15, [0.4, 2.6, 8.0], [0.2, -0.4, 0], 9), cam(30, [0.0, 2.4, 8.6], [0, -0.3, 0], 9)], [[0.0, [0.0, -0.9, 0.2], 5.0], [10.6, [2.8, -0.9, 0.2], 5.0], [14.6, [0.0, 1.0, -1.6], 4.4], [23.4, [0.0, -0.9, 0.2], 5.0]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our toy: x = I/(1 + ΣI), the lesion halving the left input; choice net f = 4x²', up: 0.86 },
     },
@@ -63,7 +63,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'The window fills from memory: imagery, opened by volition.' },
         { at: 25.4, say: 'Seen imagery should need V1 and parietal cortex; known imagery perhaps not.' },
       ],
-      camera: [cam(1.6, [0.0, 0.8, 9.0], [0, 0.4, 0], 9.5), cam(14, [0.0, 0.9, 8.6], [0, 0.4, 0], 9.5), cam(28, [0.3, 1.0, 9.2], [0.2, 0.4, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.0], [0, 0.4, 0], 9.5), cam(14, [0.0, 0.9, 8.6], [0, 0.4, 0], 9.5), cam(28, [0.3, 1.0, 9.2], [0.2, 0.4, 0], 9.5)], [[0.0, [0.0, 0.3, 0.0], 4.6], [6.0, [-2.2, 1.2, -0.4], 4.4], [9.2, [0.0, 0.3, 0.0], 4.6], [14.6, [2.4, 1.0, 0.4], 4.6], [22.4, [0.0, 0.3, 0.6], 4.6]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our toy: net = E − s·inh, E = inh = 1, threshold 0.2', up: 0.86 },
     },
@@ -170,25 +170,31 @@ export const PROOFS = Object.freeze({
 });
 
 // ---- sets ------------------------------------------------------------------------------------------------------------------
-const PX = -1.0; const PIECE = 0.32; const BAR_X = -1.0; const BD = [2.6, 0.6, -0.9];
-const yOf = (i) => -1.25 + 0.32 * i;
+const PX = -1.0; const PIECE = 0.32; const BAR_X = -1.0; const BD = [2.6, FY + 1.6, -0.9];
+/** Place i of the bar, counted up from the stage: place 1 rests on the stage top. */
+const yOf = (i) => FY + 0.16 + PIECE * (i - 1);
 const v4seeing = set('vs', (l) => {
   const glassy = win(l, 14.0, 15.0, 17.2, 18.0);
   const out = [
     table('vs-stage', [0, 0], 8.0, 2.4, { tint: '#3a2e24' }),
-    { id: 'vs-pillar', kind: 'slab', material: 'stone', channel: 1, tint: '#7d756c', pos: [PX, (yOf(3) + yOf(5)) / 2, 0.45], size: [1.4, PIECE * 3, 0.4], g: 160, k: 0.5, alpha: 1 - glassy },
-    { id: 'vs-glass', kind: 'slab', material: 'glass', channel: 2, tint: '#cfe6ee', pos: [PX, (yOf(3) + yOf(5)) / 2, 0.45], size: [1.4, PIECE * 3, 0.4], g: 60, from: 3, alpha: glassy },
-    { id: 'vs-backb', kind: 'slab', material: 'stone', channel: 1, tint: '#1f1c22', pos: BD, size: [1.6, 3.2, 0.12], g: 120, from: 1 },
+    // the occluder is a panel held up by two side posts that stand clear of the bar
+    { id: 'vs-pillar-panel', kind: 'slab', material: 'stone', channel: 1, tint: '#7d756c', pos: [PX, (yOf(3) + yOf(5)) / 2, 0.45], size: [1.4, PIECE * 3, 0.4], g: 160, k: 0.5, alpha: 1 - glassy },
+    ...[-1, 1].map((k, i) => ({ id: `vs-pillar-foot${'LR'[i]}`, kind: 'slab', material: 'stone', channel: 1, tint: '#7d756c', pos: [PX + k * 0.6, FY + 0.02, 0.45], size: [0.22, 0.04, 0.3], g: 12 })),
+    ...[-1, 1].map((k, i) => ({ id: `vs-pillar-post${'LR'[i]}`, kind: 'bar', material: 'stone', channel: 1, tint: '#7d756c', a: [PX + k * 0.6, FY + 0.04, 0.45], b: [PX + k * 0.6, yOf(3) - PIECE / 2 + 0.04, 0.45], thick: 0.06, g: 20 })),
+    { id: 'vs-pillar-glass', kind: 'slab', material: 'glass', channel: 2, tint: '#cfe6ee', pos: [PX, (yOf(3) + yOf(5)) / 2, 0.45], size: [1.4, PIECE * 3, 0.4], g: 60, from: 3, alpha: glassy },
+    { id: 'vs-backb-slate', kind: 'slab', material: 'stone', channel: 1, tint: '#1f1c22', pos: BD, size: [1.6, 3.2, 0.12], g: 120, from: 1 },
     { id: 'vs-sketch', kind: 'tubes', material: 'chalk', channel: 3, paths: [[[BD[0] - 0.15, yOf(1), BD[2] + 0.12], [BD[0] - 0.15, yOf(8) + 0.3, BD[2] + 0.12], [BD[0] + 0.15, yOf(8) + 0.3, BD[2] + 0.12], [BD[0] + 0.15, yOf(1), BD[2] + 0.12], [BD[0] - 0.15, yOf(1), BD[2] + 0.12]]], thick: 0.02, g: 120, from: 1 },
     { ...cloud('light', [BAR_X, 0.0, 0.6], [2.4, 3.0, 1.2], { g: 300, k: 0.7, from: 2 }), id: 'vs-lit' },
-    { id: 'vs-arm', kind: 'bar', material: 'iron', channel: 2, a: [-3.4, FY + 0.6, 0.8], b: [BAR_X - 0.2, yOf(7), 0.2], thick: 0.04, g: 30, from: 5 },
-    ...slate([-3.6, 1.15, -0.9], [`V2 ${V.OCC.v2.join('')}`, `V4 ${V.OCC.v4.join('')}`], { h: 0.18, from: 2, ink: 'gold' }).map((p, i) => ({ ...p, id: `vs-sl${i}` })),
+    { id: 'vs-arm-post', kind: 'bar', material: 'iron', channel: 2, a: [-3.4, FY, 0.8], b: [-3.4, FY + 0.6, 0.8], thick: 0.05, g: 16, from: 5 },
+    { id: 'vs-arm-rod', kind: 'bar', material: 'iron', channel: 2, a: [-3.4, FY + 0.6, 0.8], b: [BAR_X - 0.2, yOf(7), 0.2], thick: 0.04, g: 30, from: 5 },
+    ...slate('vs-sl', [-3.6, 1.15, -1.6], [`V2 ${V.OCC.v2.join('')}`, `V4 ${V.OCC.v4.join('')}`], { h: 0.18, from: 2, ink: 'gold' }),
     { ...txt('V2', [BD[0], yOf(9) + 0.2, BD[2] + 0.2], { h: 0.24, ink: 'gold', from: 1 }), id: 'vs-t2' },
   ];
-  V.OCC.v2.forEach((b, i) => { if (b && !(i >= 3 && i < 6)) out.push({ id: `vs-bar${i}`, kind: 'slab', material: 'wax', channel: 2, tint: '#efe2c4', pos: [BAR_X, yOf(i), 0.0], size: [0.3, PIECE * 0.95, 0.3], g: 26 }); });
+  // the bar is whole: its middle stands behind the occluder (seen only when the occluder turns to glass)
+  V.OCC.v2.forEach((b, i) => { if (b) out.push({ id: `vs-bar${i}`, kind: 'slab', material: 'wax', channel: 2, tint: '#efe2c4', pos: [BAR_X, yOf(i), 0.0], size: [0.3, PIECE * 0.95, 0.3], g: 26 }); });
   return out;
 }, (l, end) => [
-  lab('hid', 'recognised whole: the hidden part completed backstage', [BD[0], 1.75, BD[2]], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
+  lab('hid', 'recognised whole: the hidden part completed backstage', [BD[0], 1.75, BD[2]], { tone: 'light', size: 'xs', alpha: win(l, 6.0, 6.6, 10.0, 10.4) }),
   lab('gl', `${V.OCC.doubled.length} places with two surfaces: glass`, [PX, 0.6, 0.7], { tone: 'ember', size: 'sm', alpha: win(l, 14.2, 14.8, 17.4, 17.8) }),
   lab('act', 'only lit, unhidden surfaces guide the hand', [-2.2, FY - 0.25, 1.0], { tone: 'gold', size: 'xs', alpha: win(l, 23.0, 23.6, 27.2, 27.8) }),
   lab('brk', 'the analogy breaks: no audience watches; seeing is a V4-PPC resonance, the stage only maps where completions live', [0, FY - 0.6, 1.2], { tone: 'dim', size: 'xs', alpha: end(18.6) }),
@@ -208,7 +214,7 @@ const neglect = set('ng', (l) => {
     ...cloth('ng-cb', [both], [joined], { Y: 0.5, from: 4, alpha: joined }),
     { id: 'ng-line', kind: 'tubes', material: 'thread', channel: 1, tint: '#f6e7b8', paths: [[[slide - 0.9, FY + 0.12, 0.2], [slide + 0.9, FY + 0.12, 0.2]]], thick: 0.03, g: 60, from: 4 },
     { id: 'ng-tear', kind: 'slab', material: 'stone', channel: 1, tint: '#141216', pos: [-0.05, FY + 0.06, 1.25], size: [0.06, 0.02, 0.3], g: 10 },
-    ...slate([0, 1.35, -1.4], [`alone: ${f3(V.EXT.alone)}`, `against the rival: ${f3(V.EXT.withRival.left)} | ${f3(V.EXT.withRival.right)}`, `choice network: ${f3(V.NEG_RIVAL.final[0])} | ${f3(V.NEG_RIVAL.final[1])}`], { h: 0.16, from: 2, froms: [2, 3, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `ng-sl${i}` })),
+    ...slate('ng-sl', [0, 1.35, -1.6], [`alone: ${f3(V.EXT.alone)}`, `against the rival: ${f3(V.EXT.withRival.left)} | ${f3(V.EXT.withRival.right)}`, `choice network: ${f3(V.NEG_RIVAL.final[0])} | ${f3(V.NEG_RIVAL.final[1])}`], { h: 0.16, from: 2, froms: [2, 3, 3], ink: 'gold' }),
   ];
 }, (l, end) => [
   lab('torn', 'torn: lit surfaces, nothing drapes them', [-1.4, FY + 1.1, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 5.4, 6.0, 9.0, 9.4) }),
@@ -223,19 +229,23 @@ const eyeAt = (l) => (l < 5.2 ? 0 : l < 6.6 ? Q[0].eye : l < 8.0 ? Q[1].eye : Q[
 const qualia = set('rq', (l) => {
   const ex = 0.3 * eyeAt(l); const dark = win(l, 13.8, 14.8); const open = win(l, 18.4, 19.6);
   return [
-    { id: 'rq-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#2c3a46', pos: [0, 0.3, -1.0], size: [9.6, 2.8, 0.12], g: 160, k: 0.45 * (1 - 0.7 * dark) },
-    ...HILLS.map(([x, h, tint], i) => ({ id: `rq-h${i}`, kind: 'slab', material: 'wax', channel: 2, tint, pos: [x, -0.6 + h / 2, -0.9], size: [1.5, h, 0.06], g: 40, alpha: 1 - 0.8 * dark })),
+    { id: 'rq-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#2c3a46', pos: [0, (2.4 + FLOOR_TOP) / 2, -1.0], size: [9.6, 2.4 - FLOOR_TOP, 0.12], g: 160, k: 0.45 * (1 - 0.7 * dark) },
+    ...HILLS.map(([x, h, tint], i) => ({ id: `rq-hills-h${i}`, kind: 'slab', material: 'wax', channel: 2, tint, pos: [x, -0.6 + h / 2, -0.9], size: [1.5, h, 0.06], g: 40, alpha: 1 - 0.8 * dark })),
     { id: 'rq-pt', kind: 'spheres', material: 'gold', channel: 3, radius: 0.1, points: [[1.2, 0.8, -0.85]], g: 20, alpha: 1 - 0.8 * dark },
-    { id: 'rq-rail', kind: 'bar', material: 'iron', channel: 1, a: [-4.6, -1.0, 0.5], b: [4.6, -1.0, 0.5], thick: 0.04, g: 40 },
-    { id: 'rq-pane', kind: 'slab', material: 'glass', channel: 2, tint: '#d6edf4', pos: [ex, 0.3, 0.5], size: [1.6, 1.6, 0.05], g: 70 },
-    ...[[-0.8, 0], [0.8, 0]].map(([dx], i) => ({ id: `rq-f${i}`, kind: 'bar', material: 'iron', channel: 1, a: [ex + dx, -0.5, 0.5], b: [ex + dx, 1.1, 0.5], thick: 0.04, g: 20 })),
-    ...[-0.5, 1.1].map((y, i) => ({ id: `rq-g${i}`, kind: 'bar', material: 'iron', channel: 1, a: [ex - 0.8, y, 0.5], b: [ex + 0.8, y, 0.5], thick: 0.04, g: 20 })),
+    { id: 'rq-rail-bar', kind: 'bar', material: 'iron', channel: 1, a: [-4.6, -1.0, 0.5], b: [4.6, -1.0, 0.5], thick: 0.04, g: 40 },
+    ...[-4.5, 4.5].map((x, i) => ({ id: `rq-rail-post${'LR'[i]}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FLOOR_TOP, 0.5], b: [x, -1.02, 0.5], thick: 0.05, g: 16 })),
+    { id: 'rq-win-pane', kind: 'slab', material: 'glass', channel: 2, tint: '#d6edf4', pos: [ex, 0.3, 0.5], size: [1.6, 1.6, 0.05], g: 70 },
+    ...[[-0.8, 0], [0.8, 0]].map(([dx], i) => ({ id: `rq-win-f${i}`, kind: 'bar', material: 'iron', channel: 1, a: [ex + dx, -0.955, 0.5], b: [ex + dx, 1.1, 0.5], thick: 0.04, g: 20 })),
+    ...[-0.5, 1.1].map((y, i) => ({ id: `rq-win-g${i}`, kind: 'bar', material: 'iron', channel: 1, a: [ex - 0.8, y, 0.5], b: [ex + 0.8, y, 0.5], thick: 0.04, g: 20 })),
     { ...cloud('light', [ex, 0.3, -0.7], [1.5, 1.5, 0.2], { g: 260, k: 1.0 }), id: 'rq-lit' },
-    { id: 'rq-proj', kind: 'bowl', material: 'brass', channel: 2, pos: [ex, 0.3, 2.4], rot: [Math.PI / 2, 0, 0], radius: 0.3, depth: 0.35, g: 60, from: 2 },
-    { id: 'rq-lever', kind: 'bar', material: 'iron', channel: 2, a: [ex + 1.4, -1.0, 2.0], b: [ex + 1.4 + 0.6 * Math.sin(-0.6 + 1.2 * open), -1.0 + 0.6 * Math.cos(-0.6 + 1.2 * open), 2.0], thick: 0.045, g: 30, from: 2 },
+    { id: 'rq-proj-foot', kind: 'slab', material: 'brass', channel: 2, pos: [ex, FLOOR_TOP + 0.02, 2.4], size: [0.4, 0.04, 0.4], g: 16, from: 2 },
+    { id: 'rq-proj-post', kind: 'bar', material: 'brass', channel: 2, a: [ex, FLOOR_TOP + 0.04, 2.4], b: [ex, 0.02, 2.4], thick: 0.05, g: 20, from: 2 },
+    { id: 'rq-proj-bowl', kind: 'bowl', material: 'brass', channel: 2, pos: [ex, 0.3, 2.4], rot: [Math.PI / 2, 0, 0], radius: 0.3, depth: 0.35, g: 60, from: 2 },
+    { id: 'rq-lever-post', kind: 'bar', material: 'iron', channel: 2, a: [ex + 1.4, FLOOR_TOP, 2.0], b: [ex + 1.4, -1.0, 2.0], thick: 0.05, g: 16, from: 2 },
+    { id: 'rq-lever-arm', kind: 'bar', material: 'iron', channel: 2, a: [ex + 1.4, -1.0, 2.0], b: [ex + 1.4 + 0.6 * Math.sin(-0.6 + 1.2 * open), -1.0 + 0.6 * Math.cos(-0.6 + 1.2 * open), 2.0], thick: 0.045, g: 30, from: 2 },
     { ...cloud('light', [ex, 0.3, 1.45], [0.4, 0.4, 1.8], { g: Math.round(30 + 260 * open), k: 1.1, from: 3 }), id: 'rq-beam' },
-    ...slate([-3.2, 1.75, -0.8], [`eye ${deg(Q[0].eye)}: seen ${deg(Q[0].retinal)}`, `eye ${deg(Q[1].eye)}: seen ${deg(Q[1].retinal)}`, `eye ${deg(Q[2].eye)}: seen ${deg(Q[2].retinal)}`], { h: 0.15, from: 1, ink: 'gold' }).map((p, i) => ({ ...p, id: `rq-sl${i}` })),
-    ...slate([3.2, 1.75, -0.8], [`prime: ${f1(V.PRIME.net)}`, `lever: ${f1(V.IMAGERY.net)} > ${f1(V.THETA)}`], { h: 0.16, from: 2, froms: [2, 3], ink: 'gold' }).map((p, i) => ({ ...p, id: `rq-sv${i}` })),
+    ...slate('rq-sl', [-3.2, 1.75, -0.8], [`eye ${deg(Q[0].eye)}: seen ${deg(Q[0].retinal)}`, `eye ${deg(Q[1].eye)}: seen ${deg(Q[1].retinal)}`, `eye ${deg(Q[2].eye)}: seen ${deg(Q[2].retinal)}`], { h: 0.15, from: 1, ink: 'gold', stand: false }),
+    ...slate('rq-sv', [3.2, 1.75, -0.8], [`prime: ${f1(V.PRIME.net)}`, `lever: ${f1(V.IMAGERY.net)} > ${f1(V.THETA)}`], { h: 0.16, from: 2, froms: [2, 3], ink: 'gold', stand: false }),
   ];
 }, (l, end) => [
   lab('eye', `eye at ${deg(eyeAt(l))}`, [0.3 * eyeAt(l), 1.35, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.8, 13.2) }),

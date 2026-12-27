@@ -15,7 +15,7 @@
  */
 import { indexOf, part } from '../../../dive-kit.js';
 import * as V from './c10-values.js';
-import { cam } from './c10-kit.js';
+import { cam, phonedAt } from './c10-kit.js';
 
 const { f3 } = V;
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
@@ -36,7 +36,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'Through the doorway each room repairs the other: What and Where.' },
         { at: 25.4, say: 'Views live in posterior IT; invariant categories in anterior IT.' },
       ],
-      camera: [cam(0, [0.0, 2.6, 9.0], [0, -0.4, 0], 10), cam(14, [-0.6, 2.2, 8.4], [-0.6, -0.4, 0], 10), cam(28, [0.6, 2.4, 8.8], [0.6, -0.3, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 2.6, 9.0], [0, -0.4, 0], 10), cam(14, [-0.6, 2.2, 8.4], [-0.6, -0.4, 0], 10), cam(28, [0.6, 2.4, 8.8], [0.6, -0.3, 0], 10)], [[0.0, [-2.4, -1.1, 0.0], 4.2], [10.4, [-2.4, 0.7, -1.6], 4.4], [13.6, [2.4, 0.8, -1.6], 4.4], [18.0, [2.4, -1.1, 0.0], 4.2], [22.4, [0.0, -0.3, 0.0], 9.4], [25.4, [0.0, 1.4, -1.4], 5.0]]),
       shots: [S3, { at: 5.0, dur: 1.4, stagger: 0.3 }, { at: 9.4, dur: 1.4, stagger: 0.3 }, { at: 18.2, dur: 1.4, stagger: 0.3 }, { at: 22.6, dur: 1.2, stagger: 0.2 }],
       model: { text: 'our shape, our tally of objects, views, places and sizes', up: 0.86 },
     },
@@ -51,7 +51,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'Boundary attention flows along groupings. Invariant learning needs the first two.' },
         { at: 25.4, say: 'The stencil works one view at a time; the lamp stays.' },
       ],
-      camera: [cam(1.6, [0.0, 2.2, 8.6], [0, -0.3, 0], 9.5), cam(14, [0.4, 2.0, 8.2], [0.4, -0.3, 0], 9.5), cam(28, [0.0, 2.4, 8.8], [0, -0.2, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 2.2, 8.6], [0, -0.3, 0], 9.5), cam(14, [0.4, 2.0, 8.2], [0.4, -0.3, 0], 9.5), cam(28, [0.0, 2.4, 8.8], [0, -0.2, 0], 9.5)], [[0.0, [0.0, -0.8, 0.0], 7.5], [5.8, [-2.9, -0.7, -0.4], 3.8], [13.6, [0.0, -0.6, 0.0], 3.6], [18.6, [2.9, -1.2, 0.0], 3.6], [25.4, [-1.45, -0.8, 0.0], 5.6]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 13.8, dur: 1.2, stagger: 0.3 }, { at: 18.2, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our eight features and prototype', up: 0.86 },
     },
@@ -66,7 +66,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: `Forty units later, lights off: ${f3(V.SQ.final[0])} and ${f3(V.SQ.final[1])}. One shroud, kept.` },
         { at: 26.6, say: 'Sprites, FINSTs, shrouds: the same attention, shaped like its object.' },
       ],
-      camera: [cam(1.6, [0.0, 1.4, 8.4], [0, -0.4, 0], 8.5), cam(16, [1.2, 2.6, 7.8], [0.2, -0.4, 0], 8.5), cam(30, [0.0, 3.2, 7.4], [0, -0.5, 0], 8.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 8.4], [0, -0.4, 0], 8.5), cam(16, [1.2, 2.6, 7.8], [0.2, -0.4, 0], 8.5), cam(30, [0.0, 3.2, 7.4], [0, -0.5, 0], 8.5)], [[0.0, [0.0, -1.2, 0.0], 4.4], [18.8, [0.0, 0.3, -1.6], 4.6], [26.6, [0.0, -0.9, 0.0], 4.6]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our run: A = B = 1, f = 4x², 20 units on, 40 off', up: 0.86 },
     },
@@ -81,7 +81,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: `Sigmoid: ${f3(V.SIG.final[0])} and 0. Linear: ${f3(V.LIN.final[0])} and ${f3(V.LIN.final[1])}, no choice.` },
         { at: 26.6, say: 'Choosing one shroud needs a faster-than-linear signal.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 9.2], [0, 0.4, 0], 9.5), cam(16, [0.0, 0.9, 8.8], [0, 0.3, 0], 9.5), cam(30, [0.3, 0.6, 9.0], [0.3, 0.0, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.2], [0, 0.4, 0], 9.5), cam(16, [0.0, 0.9, 8.8], [0, 0.3, 0], 9.5), cam(30, [0.3, 0.6, 9.0], [0.3, 0.0, 0], 9.5)], [[0.0, [-1.7, 1.15, -1.3], 5.4], [18.8, [2.3, -0.4, 0.2], 2.4], [23.2, [2.9, -0.4, 0.2], 4.4]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our run: inputs 1.0 and 0.9, A = B = 1, RK4 step 0.01', up: 0.86 },
     },
@@ -96,7 +96,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'ARTSCAN couples Where-stream attention with What-stream invariant learning.', concept: 'ARTSCAN' },
         { at: 25.4, say: 'Random saccades would mix objects; the eyes must stay on one.' },
       ],
-      camera: [cam(1.6, [0.0, 2.2, 9.2], [0, 0.0, 0], 9.5), cam(14, [0.0, 2.6, 8.8], [0, 0.0, 0], 9.5), cam(28, [0.4, 2.2, 9.2], [0.2, 0.1, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 2.2, 9.2], [0, 0.0, 0], 9.5), cam(14, [0.0, 2.6, 8.8], [0, 0.0, 0], 9.5), cam(28, [0.4, 2.2, 9.2], [0.2, 0.1, 0], 9.5)], [[0.0, [0.0, -0.5, -0.3], 7.4], [14.6, [0.0, 1.3, -1.2], 4.6], [22.4, [0.0, -0.4, -0.3], 7.4]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 13.8, dur: 1.2, stagger: 0.3 }, { at: 18.2, dur: 1.2, stagger: 0.3 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our ARTSCAN event logic, after Figs 6.3 and 6.14', up: 0.86 },
     },
@@ -111,7 +111,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'Gain fields keep the shroud head-centred through saccades, updated before landing.', concept: 'predictive remapping' },
         { at: 26.6, say: 'Chiu and Yantis found such a brief parietal burst at attention shifts.' },
       ],
-      camera: [cam(1.6, [0.0, 1.8, 9.2], [0, -0.1, 0], 10), cam(16, [0.6, 1.6, 8.8], [0.4, -0.1, 0], 10), cam(32, [0.0, 2.0, 9.6], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.8, 9.2], [0, -0.1, 0], 10), cam(16, [0.6, 1.6, 8.8], [0.4, -0.1, 0], 10), cam(32, [0.0, 2.0, 9.6], [0, 0.0, 0], 10.5)], [[0.0, [0.6, -1.0, 0.0], 5.6], [9.2, [1.9, -0.8, 0.0], 3.6], [14.6, [0.4, -0.9, 0.0], 6.4], [23.2, [0.0, 1.3, -1.6], 5.8], [26.6, [0.4, -0.9, 0.0], 6.0]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 13.8, dur: 1.2, stagger: 0.3 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }, { at: 27.2, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our ARTSCAN event logic; gain field: retinal and eye Gaussians, width 3', up: 0.86 },
       hold: { at: 29.4, id: 'cloth' },
@@ -127,7 +127,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'Lesion PPC, neglect: objects are still known, but not seen.', concept: 'visual neglect' },
         { at: 26.6, say: 'Whether knowing alone is conscious is left open here.' },
       ],
-      camera: [cam(1.6, [0.0, 2.6, 10.6], [0, 0.9, 0], 11), cam(16, [0.0, 2.4, 10.2], [0, 0.9, 0], 11), cam(30, [0.5, 2.8, 10.8], [0.3, 1.0, 0], 11)],
+      camera: phonedAt([cam(1.6, [0.0, 2.6, 10.6], [0, 0.9, 0], 11), cam(16, [0.0, 2.4, 10.2], [0, 0.9, 0], 11), cam(30, [0.5, 2.8, 10.8], [0.3, 1.0, 0], 11)], [[0.0, [-3.0, 0.5, -0.4], 3.6], [4.8, [3.0, 0.5, -0.4], 3.6], [9.2, [0.0, 0.8, -0.6], 7.6], [18.0, [0.0, 1.95, -1.75], 4.8], [26.6, [0.0, 0.6, -0.6], 7.6]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 9.4, dur: 1.2, stagger: 0.3 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our bells: detuned by 4, coupled 3 (in step) or 1.5 (slipping)', up: 0.86 },
     },
@@ -139,7 +139,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 7.6, say: 'Figure: and each flicker spreads the cloth thin: change blindness.', concept: 'change blindness' },
         { at: 11.2, say: 'Ground: five dives go deeper. Next: c11, a changing world.' },
       ],
-      camera: [cam(1.6, [0.0, 1.6, 9.6], [0, 0.0, 0], 9), cam(14.5, [0.0, 2.0, 10.6], [0, 0.1, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.6, 9.6], [0, 0.0, 0], 9), cam(14.5, [0.0, 2.0, 10.6], [0, 0.1, 0], 9.5)], [[0.0, [0.0, -0.2, -0.6], 4.8]]),
       shots: [S3],
     },
   ],

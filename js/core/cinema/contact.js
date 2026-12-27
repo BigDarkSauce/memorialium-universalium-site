@@ -47,14 +47,19 @@ function inRod(q, { a, b, thick = 0.05 }) {
 }
 
 /** Built objects are named `${object}-${part}`; two objects clash when points of one lie inside a solid part of the other. */
-export function clashes(pieces, { sample, groupOf = (id) => id.replace(/-[^-]*$/, ''), ignore = /floor|slate/ }) {
+const objectOf = (id) => id.replace(/-[^-]*$/, '');
+/** Ids of two parts (`sm-desk`, `sm-lamp`) all fall into one object, `sm`, which hides what runs into what: here each is its own. */
+export const fineObject = (id) => (id.split('-').length <= 2 ? id : objectOf(id));
+/** `share` is how much of the piece `a` lies inside `b`: a joint is a few hundredths, a collision much more. */
+export function clashes(pieces, { sample, groupOf = objectOf, ignore = /floor|slate/ }) {
   const c = clouds(pieces, sample).filter((k) => !ignore.test(k.id) && k.p.kind !== 'spheres'); const out = new Map();
   for (const a of c) for (const b of c) {
     if (groupOf(a.id) === groupOf(b.id) || !boxesNear(a, b, 0)) continue;
     const mid = b.lo.map((x, d) => (x + b.hi[d]) / 2); const half = b.lo.map((x, d) => (b.hi[d] - x) / 2 - 0.015);
     if (b.p.rot?.some((r) => Math.abs(r) > 0.05) || !['slab', 'lathe', 'bar', 'disc'].includes(b.p.kind)) continue;
     const round = b.p.kind === 'lathe'; const inside = a.pts.filter((q) => (b.p.kind !== 'bar' || inRod(q, b.p)) && (round ? Math.hypot(q[0] - mid[0], q[2] - mid[2]) < half[0] * 0.6 && Math.abs(q[1] - mid[1]) < half[1] : [0, 1, 2].every((d) => Math.abs(q[d] - mid[d]) < half[d]))).length;
-    if (inside > 2) out.set([groupOf(a.id), groupOf(b.id)].sort().join(' × '), { a: a.id, b: b.id });
+    const key = [groupOf(a.id), groupOf(b.id)].sort().join(' × '); const share = inside / a.pts.length;
+    if (inside > 2 && share > (out.get(key)?.share ?? 0)) out.set(key, { a: a.id, b: b.id, share });
   }
   return [...out.values()];
 }

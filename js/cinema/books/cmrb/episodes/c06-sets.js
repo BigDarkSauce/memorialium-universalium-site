@@ -123,8 +123,8 @@ const coce = set('cc', (l) => {
     lab('stage', stage, [STRIP_C[0], STRIP_C[1] - 0.82, STRIP_C[2]], { tone: 'light', size: 'xs', alpha: end(2.0) }),
     lab('cold', 'cold spring: −f', [-0.9, TY + 0.6, TD / 2 + 0.3], { tone: 'light', size: 'xs', alpha: win(l, 9.6, 10.2, 25.4, 25.8) }),
     lab('warm', 'warm spring: +f', [0.9, TY + 0.6, TD / 2 + 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 9.8, 10.4, 25.4, 25.8) }),
-    lab('lv0', `left tank: ${f3(lo)}`, [TX[0], TY + 0.5, -0.2], { tone: 'light', size: 'sm', alpha: win(l, 14.6, 15.2, 25.6, 26.0) }),
-    lab('lv1', `right tank: +${f3(hi)}`, [TX[1], TY + 0.5, -0.2], { tone: 'gold', size: 'sm', alpha: win(l, 14.8, 15.4, 25.6, 26.0) }),
+    lab('lv0', `left tank: ${f3(lo)}`, [TX[0], TY + 0.5, -0.2], { tone: 'light', size: 'xs', alpha: win(l, 14.6, 15.2, 25.6, 26.0) }),
+    lab('lv1', `right tank: +${f3(hi)}`, [TX[1], TY + 0.5, -0.2], { tone: 'gold', size: 'xs', alpha: win(l, 14.8, 15.4, 25.6, 26.0) }),
     lab('rim', 'the black frame closes both tanks', [0, TY + 0.55, TD / 2 + 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.6, 9.0) }),
     lab('open', `rim lowered: one lake, mean ${f3(V.COCE_OPEN.compartments[0].mean)}`, [0, TY + 0.55, TD / 2 + 0.6], { tone: 'gold', size: 'sm', alpha: end(27.6) }),
     lab('webs', 'small boundary webs on the cusps keep a little shading', [0, TY - 0.1, TD / 2 + 1.1], { tone: 'dim', size: 'xs', alpha: end(28.2) }),
@@ -215,8 +215,6 @@ const goodCompetition = set('gc', (l) => {
     { id: 'gc-lid', kind: 'slab', material: 'brass', channel: 2, pos: [VX[1], lidY, 0], size: [2.6, 0.1, 0.9], g: 90, alpha: 1 - off },
     ...[-1, 1].map((s) => ({ id: `gc-spring${s < 0 ? 'L' : 'R'}`, kind: 'tubes', material: 'brass', channel: 2, paths: [Array.from({ length: 9 }, (_, k) => [VX[1] + s * 0.9 + (k % 2 ? 0.08 : -0.08), lidY + 0.05 + ((2.9 - lidY) * k) / 8, 0])], thick: 0.02, g: 40, alpha: 1 - off })),
     { id: 'gc-beam', kind: 'bar', material: 'iron', channel: 2, a: [VX[0] - 0.6, 2.95, 0], b: [VX[2] + 0.6, 2.95, 0], thick: 0.05, g: 40 },
-    ...VX.map((vx, i) => ({ ...trail('sand', [[vx, 2.6, 0.05], [vx, VY + VH + 0.2, 0.05]], { g: [70, 140, 70][i], jitter: 0.08, to: 3 }), id: `gc-st${i}` })),
-    ...VX.map((vx, i) => ({ ...trail('sand', [[vx, 2.6, 0.05], [vx, VY + VH + 0.2, 0.05]], { g: [180, 360, 180][i], jitter: 0.16, from: 3 }), id: `gc-sx${i}` })),
     ...standSlate('gc-sl', [2.6, 0.75, -0.2], [
       'dxᵢ/dt = −A·xᵢ + (B − xᵢ)·Iᵢ − xᵢ·Σₖ≠ᵢ Iₖ',
       '0 = −A·xᵢ + B·Iᵢ − xᵢ·I',
@@ -226,6 +224,9 @@ const goodCompetition = set('gc', (l) => {
       'no lid:  xᵢ = B·Iᵢ/(A + Iᵢ)  →  B',
       'B·ΣC = D·ΣE  ⇒  uniform light → 0',
     ], { h: 0.19, froms: [1, 2, 2, 2, 2, 4, 5], from: 1, gap: 1.55 }),
+    // the sand streams follow the slate: their grain count changes at the third shot, and present pieces after them would be reshuffled
+    ...VX.map((vx, i) => ({ ...trail('sand', [[vx, 2.6, 0.05], [vx, VY + VH + 0.2, 0.05]], { g: [70, 140, 70][i], jitter: 0.08, to: 3 }), id: `gc-st${i}` })),
+    ...VX.map((vx, i) => ({ ...trail('sand', [[vx, 2.6, 0.05], [vx, VY + VH + 0.2, 0.05]], { g: [180, 360, 180][i], jitter: 0.16, from: 3 }), id: `gc-sx${i}` })),
     ...strip([2.6, -1.25, 0.05], V.STEP_OUT, { w: 2.6, h: 0.6, scale: 3.5, from: 5 }),
     ...easel('gc-ezs', { x: [1.15, 4.05], y: [-1.65, -0.85], z: 0.05, d: 0.1, from: 5 }),
   ];
@@ -237,7 +238,7 @@ const goodCompetition = set('gc', (l) => {
     lab('noise', 'too little: lost in noise', [VX[1], 0.2, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 4.8, 5.4, 6.6, 7.0) }),
     lab('sat', 'too much: every site open', [VX[1], 0.2, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 7.0, 7.4, 8.6, 9.0) }),
     lab('th', `θ = ${V.LOW.theta.map(f2).join(', ')}`, [2.6, -1.2, 0], { tone: 'light', size: 'sm', alpha: win(l, 13.6, 14.2, 25.4, 25.8) }),
-    lab('tot', `total ${f3(x.reduce((a, b) => a + b, 0))} < B = 1`, [VX[1], 3.2, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2, 25.4, 25.8) }),
+    lab('tot', `total ${f3(x.reduce((a, b) => a + b, 0))} < B = 1`, [VX[1] + 0.5, 3.2, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2, 25.4, 25.8) }),
     lab('brim', 'no lid: every vessel near the brim, pattern lost', [VX[1], 3.2, 0.5], { tone: 'ember', size: 'xs', alpha: end(26.8) }),
     lab('uni', `uniform input: largest |x| ${f3(Math.max(...V.UNIFORM_OUT.map(Math.abs)))}; a step: −f beside +f`, [2.6, -1.8, 0], { tone: 'light', size: 'xs', alpha: end(30.0) }),
   ];
