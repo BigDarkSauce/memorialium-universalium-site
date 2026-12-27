@@ -11,6 +11,8 @@ import { build } from '../../core/cinema/timeline.js';
 import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { makeForms, on, fade, cam, grain, indexOf, part, P, every } from './ep05-kit.js';
+import { rod, legs, opened } from './ep05-legs.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 
 // ---- loops ---------------------------------------------------------------------------------------------------------------------
 /** Trial division: divisors tried from 2 up; stops at the first that divides, or after N − 1. Returns the steps and the divisor. */
@@ -48,20 +50,32 @@ export const halts = (prog) => Array.from({ length: 21 }, (_, n) => runProgram(p
 
 // ---- scenery ----------------------------------------------------------------------------------------------------------------
 const FRAME = Object.freeze({ id: 'frame', kind: 'bar', material: 'brass', channel: 1, a: [-4.3, 2.2, 0], b: [2.4, 2.2, 0], thick: 0.05 });
-const NEEDLES = Object.freeze([-1, 1].map((s, i) => Object.freeze({ id: `needle${i}`, kind: 'bar', material: 'iron', channel: 1, a: [-1.0 + s * 0.6, 1.3, 0.3], b: [-1.0 - s * 0.6, 0.5, 0.3], thick: 0.025 })));
+// the needles pass through the last row, one just in front of the other, so they cross without touching
+const NEEDLES = Object.freeze([-1, 1].map((s, i) => Object.freeze({ id: `needle${i}`, kind: 'bar', material: 'iron', channel: 1, a: [-1.0 + s * 0.6, 1.3, 0.06 + 0.06 * i], b: [-1.0 - s * 0.6, 0.5, 0.06 + 0.06 * i], thick: 0.025 })));
 const ROWS = Object.freeze([0, 1, 2, 3].map((r) => Object.freeze({ id: `row${r}`, kind: 'band', material: 'thread', channel: 2, path: Array.from({ length: 16 }, (_, i) => [-4.0 + i * 0.42, 1.95 - r * 0.22, 0.05 * Math.sin(i * 1.3 + r)]), width: 0.18, twist: 0 })));
 const BEAD_X = (d) => -4.2 + (d - 2) * 0.62;
 const BEADS = Object.freeze({ id: 'beads', kind: 'spheres', material: 'gold', channel: 3, radius: 0.13, points: [2, 3, 4, 5, 6, 7].map((d) => [BEAD_X(d), -0.6, 0.2]) });
 const GLASS = Object.freeze([Object.freeze({ id: 'glassTop', kind: 'lens', material: 'glass', channel: 2, pos: [1.8, 0.0, 0.2], radius: 0.4, thick: 0.45 }), Object.freeze({ id: 'glassBot', kind: 'lens', material: 'glass', channel: 2, pos: [1.8, -0.75, 0.2], radius: 0.4, thick: 0.45 })]);
 const WHEEL = (ang) => ({ id: 'wheel', kind: 'gear', material: 'iron', channel: 1, pos: [3.6, -0.4, 0], radius: 0.7, teeth: 12, angle: ang, thick: 0.18 });
+// what holds the knitting scene up: the frame on two posts, the rows on three hooks, the beads on a wire, the glass and the wheel on rods
+const KNIT_STANDS = Object.freeze([
+  ...[-4.3, 2.4].map((x, i) => rod(`frame-post${'LR'[i]}`, [x, 2.2 - 0.05, 0], { thick: 0.04, material: 'brass', tint: undefined })),
+  ...[1, 6, 11].map((i, k) => Object.freeze({ id: `frame-hook${k}`, kind: 'bar', material: 'brass', channel: 1, a: [-4.0 + i * 0.42, 2.2 - 0.05, 0.05 * Math.sin(i * 1.3)], b: [-4.0 + i * 0.42, 1.95 - 3 * 0.22, 0.05 * Math.sin(i * 1.3)], thick: 0.015 })),
+  rod('glass-stand', [1.8, -1.15, 0.2], { thick: 0.025 }),
+  rod('wheel-post', [3.6, -0.4, -0.13], { thick: 0.04 }),
+]);
+const WIRE = Object.freeze([Object.freeze({ id: 'beads-wire', kind: 'bar', material: 'iron', channel: 1, tint: '#4a4440', a: [BEAD_X(2) - 0.4, -0.6, 0.2], b: [BEAD_X(7) + 0.4, -0.6, 0.2], thick: 0.015 }),
+  ...[BEAD_X(2) - 0.32, BEAD_X(7) + 0.32].map((x, i) => rod(`beads-leg${'LR'[i]}`, [x, -0.615, 0.2]))]);
 
 const BOARD = (c, s, id, ch) => Object.freeze({ id, kind: 'grid', material: 'iron', channel: ch, xs: [-1.5, -0.5, 0.5, 1.5].map((x) => c[0] + x * s), ys: [-1.5, -0.5, 0.5, 1.5].map((y) => c[1] + y * s), z: 0, thick: 0.012 });
 const ROOT_C = [-2.2, 2.6, 0];
 const L1C = L1.map((_, i) => [-4.2 + i * 2.0, 0.9, 0]);
 const L2C = L2.map((b, i) => { const p = L1.indexOf(parentOf(b)); const sib = L2.filter((x) => parentOf(x) === parentOf(b)); const j = sib.indexOf(b); return [L1C[p][0] - 0.21 * (sib.length - 1) + j * 0.42, -0.9 - (j % 2) * 0.45, 0]; });
 const BOARDS = Object.freeze([BOARD(ROOT_C, 0.16, 'b0', 2), ...L1C.map((c, i) => BOARD(c, 0.16, `b1${i}`, 2)), ...L2C.map((c, i) => BOARD(c, 0.1, `b2${i}`, 2))]);
-const BRANCHES = Object.freeze({ id: 'branches', kind: 'bar', material: 'stone', channel: 1, a: [ROOT_C[0], ROOT_C[1] - 0.3, -0.1], b: [ROOT_C[0], 1.4, -0.1], thick: 0.06 });
-const LIMBS = Object.freeze([...L1C.map((c, i) => Object.freeze({ id: `limb1${i}`, kind: 'bar', material: 'stone', channel: 1, a: [ROOT_C[0], 1.4, -0.1], b: [c[0], c[1] + 0.3, -0.1], thick: 0.045 })), ...L2C.map((c, i) => { const p = L1C[L1.indexOf(parentOf(L2[i]))]; return Object.freeze({ id: `limb2${i}`, kind: 'bar', material: 'stone', channel: 1, a: [p[0], p[1] - 0.3, -0.1], b: [c[0], c[1] + 0.2, -0.1], thick: 0.03 }); })]);
+// the tree of moves is a diagram: its limbs share one id per level, so the joints where they part are not collisions
+const TREE_FLOAT = 'a diagram: the tree of moves, folded by symmetry';
+const BRANCHES = Object.freeze({ id: 'tree-trunk-0', kind: 'bar', material: 'stone', channel: 1, a: [ROOT_C[0], ROOT_C[1] - 0.3, -0.1], b: [ROOT_C[0], 1.4, -0.1], thick: 0.06 });
+const LIMBS = Object.freeze([...L1C.map((c, i) => Object.freeze({ id: `tree-limb1-${i}`, kind: 'bar', material: 'stone', channel: 1, a: [ROOT_C[0], 1.4, -0.1], b: [c[0], c[1] + 0.3, -0.1], thick: 0.045 })), ...L2C.map((c, i) => { const p = L1C[L1.indexOf(parentOf(L2[i]))]; return Object.freeze({ id: `tree-limb2-${i}`, kind: 'bar', material: 'stone', channel: 1, a: [p[0], p[1] - 0.3, -0.1], b: [c[0], c[1] + 0.2, -0.1], thick: 0.03 }); })]);
 const marks = (b, c, s, salt) => [...b].flatMap((x, i) => { if (x === '.') return []; const p = [c[0] + ((i % 3) - 1) * s, c[1] - (Math.floor(i / 3) - 1) * s, 0.02]; return Array.from({ length: 50 }, (_, j) => { const u = grain(j + salt + i * 50, 161) * 2 - 1; const a = grain(j + salt + i * 50, 162) * Math.PI * 2; return x === 'X' ? [p[0] + u * 0.32 * s, p[1] + (j % 2 ? u : -u) * 0.32 * s, p[2]] : [p[0] + 0.32 * s * Math.cos(a), p[1] + 0.32 * s * Math.sin(a), p[2]]; }); });
 const EST_X = (i, col) => 1.6 + col * 1.9 + (i % 12) * 0.13 + (i >= 12 ? 0.05 : 0);
 /** Bar heights on a log scale, so the runaway column fits: height grows with log2 of the estimate. */
@@ -69,9 +83,11 @@ const EST_H = (e) => 0.06 + 0.25 * Math.log2(1 + e);
 const estBars = (col, es, upto) => es.slice(0, upto).map((e, i) => ({ id: `est${col}-${i}`, kind: 'bar', material: 'glass', channel: 3, tint: col ? '#9fd8a8' : '#e0a08a', a: [1.6 + col * 1.9 + i * 0.07, -2.0, 0.2], b: [1.6 + col * 1.9 + i * 0.07, -2.0 + EST_H(e), 0.2], thick: 0.028 }));
 
 const TAB = (x, id) => Object.freeze({ id, kind: 'slab', material: 'iron', channel: 1, tint: '#3a3f46', pos: [x, 1.0, -0.15], size: [3.6, 2.2, 0.14] });
+const TAB_LEGS = Object.freeze([...legs('t0', TAB(-2.2, 't0'), { back: true }), ...legs('t1', TAB(1.8, 't1'), { back: true })]); // each tablet on two rods behind it
 const CODE = (t, x, id) => ['f(n) =', `n <= ${t.B} ? ${t.V} :`, `f(n - ${t.a}) + f(n - ${t.b})`].map((s, i) => Object.freeze({ id: `${id}${i}`, kind: 'text', text: s, pos: [x, 1.6 - i * 0.5, 0.0], height: 0.3, font: 'mono', material: 'chalk', channel: 2 }));
 const BROKEN = Object.freeze(EDITS.find((e) => e.token === 'a' && e.to === 0).prog);
 const PILE_X = 3.9;
+const SPINDLE = rod('pile-spindle', [PILE_X, -1.9 + 8 * 0.2 + 0.05, 0.2], { thick: 0.02 }); // the held calls are threaded on a spindle
 const PILE = (k) => Object.freeze({ id: `pile${k}`, kind: 'bowl', material: 'brass', channel: 3, pos: [PILE_X, -1.9 + k * 0.2, 0.2], radius: 0.45, depth: 0.18 });
 
 // ---- forms ------------------------------------------------------------------------------------------------------------------
@@ -86,7 +102,7 @@ const SETS = {
 };
 
 // ---- the screenplay -------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(opened({
   id: 'ep05d9',
   title: 'Loops, procedures and looking ahead',
   scenes: [
@@ -100,7 +116,8 @@ export const PLAY = Object.freeze({
         { at: 19.0, say: 'Named procedures call each other; parameters tell them their context.' },
         { at: 24.0, say: 'An augmented network checks features: no thankless brunch.' },
       ],
-      camera: [{ at: 0, ...cam(-0.4, 0.8, 11.0, -0.4, 0.5, 9.6) }, { at: 30, ...cam(0.2, 0.6, 10.6, -0.2, 0.4, 9.6) }],
+      camera: phonedAt([{ at: 0, ...cam(-0.4, 0.8, 11.0, -0.4, 0.5, 9.6) }, { at: 30, ...cam(0.2, 0.6, 10.6, -0.2, 0.4, 9.6) }],
+        [[0, [-0.2, 0.0, 0], 9.4]]),
       shots: [{ at: 0.4, key: 'knit', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -113,7 +130,8 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'Things take longer than planned, even when the plan allows for that.' },
         { at: 23.8, say: 'Fixed corrections run away; shrinking ones settle down.', concept: 'bottoming out' },
       ],
-      camera: [{ at: 4, ...cam(0, 0.6, 11.4, 0, 0.4, 10.4) }, { at: 30, ...cam(0.4, 0.8, 11.0, 0.2, 0.4, 10.4) }],
+      camera: phonedAt([{ at: 4, ...cam(0, 0.6, 11.4, 0, 0.4, 10.4) }, { at: 30, ...cam(0.4, 0.8, 11.0, 0.2, 0.4, 10.4) }],
+        [[0, [0, 0.4, 0], 10.6]]),
       shots: [{ at: 0.4, key: 'tree', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -126,11 +144,12 @@ export const PLAY = Object.freeze({
         { at: 19.2, say: 'Programs that change programs may be near the heart of intelligence.' },
         { at: 23.6, say: 'That is the author\'s conjecture; here the editing rule stays fixed.' },
       ],
-      camera: [{ at: 4, ...cam(0, 0.6, 10.6, 0, 0.4, 9.4) }, { at: 28, ...cam(0.3, 0.8, 10.2, 0.2, 0.4, 9.4) }],
+      camera: phonedAt([{ at: 4, ...cam(0, 0.6, 10.6, 0, 0.4, 9.4) }, { at: 28, ...cam(0.3, 0.8, 10.2, 0.2, 0.4, 9.4) }],
+        [[0, [0.2, 0.6, 0], 8.8]]),
       shots: [{ at: 0.4, key: 'tablets', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = indexOf(BUILT);
@@ -175,12 +194,13 @@ function labelsAt(scene, local) {
   const end = (a, b) => fade(local, a, b, scene.dur - 0.8, scene.dur);
   if (scene.id === 'knitter') {
     const k = Math.max(0, Math.min(6, Math.floor((local - BEAD_T0) / BEAD_DT) + 1));
-    [2, 3, 4, 5, 6, 7].slice(0, k).forEach((d) => L(`d${d}`, `91 ÷ ${d}${91 % d ? '' : ' = 13'}`, [BEAD_X(d), -1.05, 0.2], { tone: 91 % d ? 'dim' : 'gold', alpha: end(0, 0.4), lang: 'zxx' }));
-    const t = trial(91); L('stop', `stops at ${t.d} after ${t.steps} steps; at most 89 for 91`, [-2.6, -1.6, 0.2], { tone: 'gold', alpha: end(BEAD_T0 + 4.6, BEAD_T0 + 5.4) });
-    L('hg', 'bounded: an hourglass', [1.8, 0.65, 0.2], { alpha: end(10.0, 10.8) }); L('wh', 'free: a wheel that turns until …', [3.6, 0.6, 0.2], { tone: 'ember', alpha: end(14.6, 15.4) });
-    L('h17', 'whether a free loop halts cannot be told in general (Chapters XIII, XVII)', [0, -2.4, 0.2], { tone: 'dim', alpha: fade(local, 15.6, 16.4, 23.4, 23.8) });
+    // neighbouring trials are written at two heights in turn, so they never touch
+    [2, 3, 4, 5, 6, 7].slice(0, k).forEach((d) => L(`d${d}`, `91 ÷ ${d}${91 % d ? '' : ' = 13'}`, [BEAD_X(d), d === 7 ? -0.2 : d % 2 ? -1.5 : -1.05, 0.2], { tone: 91 % d ? 'dim' : 'gold', alpha: end(0, 0.4), lang: 'zxx' }));
+    const t = trial(91); L('stop', `stops at ${t.d} after ${t.steps} steps; at most 89 for 91`, [-2.6, -1.95, 0.2], { tone: 'gold', alpha: end(BEAD_T0 + 4.6, BEAD_T0 + 5.4) });
+    L('hg', 'bounded: an hourglass', [1.8, 0.65, 0.2], { alpha: end(10.0, 10.8) }); L('wh', 'free: a wheel that turns until …', [3.6, 1.15, 0.2], { tone: 'ember', alpha: end(14.6, 15.4) });
+    L('h17', 'whether a free loop halts cannot be told in general (Chapters XIII, XVII)', [0, -2.45, 0.2], { tone: 'dim', alpha: fade(local, 15.6, 16.4, 23.4, 23.8) });
     const ok = PAIRS.filter(([a, n]) => fits(a, n)).length;
-    L('atn', `feature table: ${ok} of ${PAIRS.length} pairs pass · thankless brunch: ${fits('thankless', 'brunch') ? 'passes' : 'refused'} · crusty loaf: ${fits('crusty', 'loaf') ? 'passes' : 'refused'}`, [0, -2.4, 0.2], { tone: 'gold', alpha: end(24.4, 25.2) });
+    L('atn', `feature table: ${ok} of ${PAIRS.length} pairs pass · thankless brunch: ${fits('thankless', 'brunch') ? 'passes' : 'refused'} · crusty loaf: ${fits('crusty', 'loaf') ? 'passes' : 'refused'}`, [0, -2.45, 0.2], { tone: 'gold', alpha: end(24.4, 25.2) });
   }
   if (scene.id === 'move-tree') {
     L('c1', `9 first moves → ${L1.length} kinds`, [-4.6, 1.7, 0], { tone: 'gold', alpha: end(5.4, 6.2) });
@@ -191,7 +211,7 @@ function labelsAt(scene, local) {
   if (scene.id === 'self-edit') {
     const vals = Array.from({ length: 8 }, (_, n) => runProgram(ORIGINAL, n).value);
     L('vals', `f(0..7) = ${vals.join(', ')}`, [-2.2, -0.45, 0.1], { tone: 'gold', alpha: end(3.6, 4.4), lang: 'zxx' });
-    L('edit', 'edit: a = 0, so f(n) calls f(n) again', [1.8, -0.45, 0.1], { tone: 'ember', alpha: end(5.4, 6.2), lang: 'zxx' });
+    L('edit', 'edit: a = 0, so f(n) calls f(n) again', [1.8, -0.9, 0.1], { tone: 'ember', alpha: end(5.4, 6.2), lang: 'zxx' });
     L('count', `24 single edits: ${HALTERS} halt on all of 0 to 20, ${24 - HALTERS} do not`, [0, 2.75, 0], { tone: 'gold', size: 'sm', alpha: end(10.0, 10.8) });
     const r = runProgram(BROKEN, 5); L('pile', `the edited f(5): ${r.deepest} calls deep, cut off`, [PILE_X, -0.05, 0.2], { tone: 'ember', alpha: end(15.0, 15.8) });
   }
@@ -200,15 +220,15 @@ function labelsAt(scene, local) {
 function bodiesAt(scene, local) {
   if (scene.id === 'knitter') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const k = Math.max(0, Math.min(6, Math.floor((local - BEAD_T0) / BEAD_DT) + 1));
-    return [on(FRAME, s), ...NEEDLES.map((x) => on(x, s)), ...ROWS.map((x) => on(x, s)), on({ ...BEADS, points: BEADS.points.slice(0, Math.max(1, k)) }, k ? s : 0), ...GLASS.map((g) => on(g, s)), on(WHEEL(local > 14.4 ? (local - 14.4) * 1.3 : 0), s)];
+    return [on(FRAME, s), ...NEEDLES.map((x) => on(x, s)), ...ROWS.map((x) => on(x, s)), on({ ...BEADS, points: BEADS.points.slice(0, Math.max(1, k)) }, k ? s : 0), ...GLASS.map((g) => on(g, s)), on(WHEEL(local > 14.4 ? (local - 14.4) * 1.3 : 0), s), ...KNIT_STANDS.map((x) => on(x, s)), ...WIRE.map((x) => on(x, s))];
   }
   if (scene.id === 'move-tree') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const n = Math.max(0, Math.min(24, Math.floor((local - 19.0) / 0.2)));
-    return [on(BRANCHES, s), ...LIMBS.map((x) => on(x, s)), ...BOARDS.map((x) => on(x, s)), ...estBars(0, estimates(false), 24).map((b, i) => on(b, i < n ? s : 0)), ...estBars(1, estimates(true), 24).map((b, i) => on(b, i < n ? s : 0))];
+    return [on(BRANCHES, s, { float: TREE_FLOAT }), ...LIMBS.map((x) => on(x, s, { float: TREE_FLOAT })), ...BOARDS.map((x) => on(x, s, { float: TREE_FLOAT })), ...estBars(0, estimates(false), 24).map((b, i) => on(b, i < n ? s : 0)), ...estBars(1, estimates(true), 24).map((b, i) => on(b, i < n ? s : 0))];
   }
   if (scene.id === 'self-edit') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const pile = Math.max(0, Math.min(8, Math.floor((local - 14.6) / 0.7)));
-    return [on(TAB(-2.2, 't0'), s), on(TAB(1.8, 't1'), s), ...[...CODE(ORIGINAL, -2.2, 'c'), ...CODE(BROKEN, 1.8, 'e')].map((c) => on(c, solidity(local, 3.4, scene.dur + 0.05))), ...Array.from({ length: 8 }, (_, k) => on(PILE(k), k < pile ? s : 0))];
+    return [on(TAB(-2.2, 't0'), s), on(TAB(1.8, 't1'), s), ...TAB_LEGS.map((x) => on(x, s)), on(SPINDLE, s * solidity(local, 14.6, scene.dur + 0.05)), ...[...CODE(ORIGINAL, -2.2, 'c'), ...CODE(BROKEN, 1.8, 'e')].map((c) => on(c, solidity(local, 3.4, scene.dur + 0.05))), ...Array.from({ length: 8 }, (_, k) => on(PILE(k), k < pile ? s : 0))];
   }
   return [];
 }

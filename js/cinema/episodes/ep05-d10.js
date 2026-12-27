@@ -16,6 +16,8 @@ import { solidity, settle } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { makeForms, on, fade, cam, grain, indexOf, part, P, every } from './ep05-kit.js';
 import { rng } from '../../core/geb/recursion-cinema.js';
+import { rod, legs, opened } from './ep05-legs.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 
 // ---- a toy theorem system: where an axiom's effect reaches -----------------------------------------------------------
 const MAXLEN = 6;
@@ -82,28 +84,35 @@ const SOLVE = solveGoals(TABLE);
 const randomTable = (r) => { const objs = []; const nb = 2 + Math.floor(r() * 3); for (let i = 0; i < nb; i += 1) objs.push({ id: `B${i}`, kind: 'block', color: r() < 0.5 ? 'red' : 'green', cube: r() < 0.6 }); const np = 1 + Math.floor(r() * 2); for (let i = 0; i < np; i += 1) objs.push({ id: `P${i}`, kind: 'pyramid', on: r() < 0.6 ? `B${Math.floor(r() * nb)}` : null }); return { objects: objs }; };
 
 // ---- scenery ---------------------------------------------------------------------------------------------------------------
-const LOOM = Object.freeze([[-4.6, 0.2], [-0.2, 0.2]].map(([x, y], i) => Object.freeze({ id: `loom${i}`, kind: 'bar', material: 'brass', channel: 1, a: [x, y - 1.3, -0.1], b: [x, y + 1.3, -0.1], thick: 0.05 })));
+const LOOM = Object.freeze([[-4.6, 0.2], [-0.2, 0.2]].map(([x, y], i) => Object.freeze({ id: `loom${i}`, kind: 'bar', material: 'brass', channel: 1, a: [x, i ? -1.35 : -1.9, -0.1] /* the left post to the floor, the right one on the bench's end */, b: [x, y + 1.3, -0.1], thick: 0.05 })));
 const DNA = Object.freeze({ id: 'dna', kind: 'band', material: 'thread', channel: 2, path: Array.from({ length: 24 }, (_, i) => [-4.6 + i * 0.19, 0.6 + 0.08 * Math.sin(i * 0.9), 0]), width: 0.1, twist: 2 });
 const BASES = Object.freeze({ id: 'bases', kind: 'spheres', material: 'glass', channel: 2, radius: 0.07, points: Array.from({ length: 22 }, (_, i) => [-4.45 + i * 0.19, 0.6 + 0.08 * Math.sin(i * 0.9 + 0.5) + 0.12, 0]) });
 const READER = (x) => ({ id: 'reader', kind: 'spheres', material: 'brass', channel: 3, radius: 0.2, points: [[x, 0.6, 0.12]] });
 const readerX = (local) => -4.4 + Math.max(0, Math.min(1, (local - 4.6) / 8)) * 4.0;
 /** The chain the reader lets out folds into a clamp: a fixed fold, shown link by link as the reader advances. */
 const FOLD = [[0.4, 0.2], [0.9, 0.6], [1.5, 0.5], [1.7, -0.1], [1.3, -0.5], [0.8, -0.4], [0.9, 0.0], [1.4, 0.1]].map(([x, y]) => [x, y, 0.1]);
-const chain = (k) => FOLD.slice(0, k + 1).map((p, i) => (i ? { id: `link${i}`, kind: 'bar', material: 'wax', channel: 3, a: FOLD[i - 1], b: p, thick: 0.07 } : null)).filter(Boolean);
+// the links share one id per chain (thread-link-k), so the joints where they meet are not collisions
+const CHAIN_FLOAT = 'a diagram: the chain the reader lets out, drawn as it folds';
+const chain = (k) => FOLD.slice(0, k + 1).map((p, i) => (i ? { id: `thread-link-${i}`, kind: 'bar', material: 'wax', channel: 3, a: FOLD[i - 1], b: p, thick: 0.07, float: CHAIN_FLOAT } : null)).filter(Boolean);
 const BENCH = Object.freeze({ id: 'bench', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4640', pos: [1.6, -1.45, -0.2], size: [3.6, 0.2, 1.2] });
-const PROT = (i, dx) => ({ id: `prot${i}`, kind: 'slab', material: 'wax', channel: 1, tint: i ? '#d8b07a' : '#c88f5a', pos: [1.25 + i * 0.7 + dx, -1.05, 0], size: [0.6, 0.6, 0.4], rot: [0, 0, 0.7 * (i ? -1 : 1)] });
+const BENCH_LEGS = legs('bench', BENCH, { spread: 0.42 });
+// a folded shape rests on one corner on the bench: its centre sits half a diagonal above the bench top
+const PROT = (i, dx) => ({ id: `prot${i}`, kind: 'slab', material: 'wax', channel: 1, tint: i ? '#d8b07a' : '#c88f5a', pos: [1.25 + i * 0.7 + dx, -1.35 + 0.3 * (Math.cos(0.7) + Math.sin(0.7)) + 0.004, 0], size: [0.6, 0.6, 0.4], rot: [0, 0, 0.7 * (i ? -1 : 1)] });
 const WIRES = Object.freeze({ id: 'wires', kind: 'grid', material: 'iron', channel: 1, xs: [3.6, 3.9, 4.2, 4.5, 4.8], ys: [-1.4, -1.0, -0.6, -0.2, 0.2, 0.6], z: 0, thick: 0.02 });
+const WIRE_LEGS = Object.freeze([3.6, 4.8].map((x, i) => rod(`wires-leg${'LR'[i]}`, [x, -1.4, 0])));
 
 const FLOOR = Object.freeze({ id: 'floor', kind: 'slab', material: 'stone', channel: 1, tint: '#3e3a36', pos: [0, -1.6, -0.6], size: [10.4, 0.16, 4.0] });
 const BOTTLE = Object.freeze({ id: 'bottle', kind: 'spheres', material: 'glass', channel: 2, radius: 0.32, points: [[0, -1.2, 0]] });
 const TOKEN_AT = (s, i, d) => { const ring = RINGS[d]; const a = (i / ring.length) * Math.PI * 2 + d * 0.4; const r = 0.6 + d * 0.62; return [r * Math.cos(a) * 1.25, -1.45, r * Math.sin(a) * 0.55]; };
 const TOKENS = Object.freeze(RINGS.flatMap((ring, d) => ring.map((s, i) => ({ s, d, p: TOKEN_AT(s, i, d), b: !BASE.has(s) }))));
 const tokenBody = (id, pts, material, ch) => ({ id, kind: 'spheres', material, channel: ch, radius: 0.06, points: pts.length ? pts : [[0, -9, 0]] });
-const BROOM = (x) => ({ id: 'broom', kind: 'bar', material: 'root', channel: 3, a: [x, -1.45, 1.4], b: [x - 0.6, 0.4, 1.8], thick: 0.05 });
+const FLOOR_LEGS = legs('floor', FLOOR, { spread: 0.42 }); // the room's floor is a raised board on two rods
+const BROOM = (x) => ({ id: 'broom', kind: 'bar', material: 'root', channel: 3, a: [x, -1.45, 1.2], b: [x - 0.6, 0.4, 1.6], thick: 0.05 });
 const broomX = (local) => -5.5 + Math.max(0, Math.min(1, (local - 17.5) / 3.5)) * 11;
 
-const FRAME = Object.freeze([Object.freeze({ id: 'postL', kind: 'slab', material: 'stone', channel: 1, pos: [-2.6, 0.4, -0.3], size: [0.3, 4.6, 0.4] }), Object.freeze({ id: 'postR', kind: 'slab', material: 'stone', channel: 1, pos: [1.6, 0.4, -0.3], size: [0.3, 4.6, 0.4] }), Object.freeze({ id: 'top', kind: 'slab', material: 'stone', channel: 1, pos: [-0.5, 2.75, -0.3], size: [4.5, 0.3, 0.4] })]);
-const HOPPER = Object.freeze({ id: 'hopper', kind: 'bowl', material: 'brass', channel: 2, pos: [-0.5, 2.45, 0], radius: 0.6, depth: 0.4 });
+// the posts end under the lintel, which rests on them
+const FRAME = Object.freeze([Object.freeze({ id: 'postL', kind: 'slab', material: 'stone', channel: 1, pos: [-2.6, 0.35, -0.3], size: [0.3, 4.5, 0.4] }), Object.freeze({ id: 'postR', kind: 'slab', material: 'stone', channel: 1, pos: [1.6, 0.35, -0.3], size: [0.3, 4.5, 0.4] }), Object.freeze({ id: 'top', kind: 'slab', material: 'stone', channel: 1, pos: [-0.5, 2.75, -0.3], size: [4.5, 0.3, 0.4] })]);
+const HOPPER = Object.freeze({ id: 'hopper', kind: 'bowl', material: 'brass', channel: 2, pos: [-0.5, 2.55, 0], radius: 0.6, depth: 0.4 }); // hung just under the lintel
 const CHUTE_PATH = [[[-0.5, 2.1], [-1.9, 1.4]], [[-0.5, 2.1], [0.9, 1.4]], [[-1.9, 1.3], [-0.5, 0.5]], [[0.9, 1.3], [-0.5, 0.5]], [[-0.5, 0.4], [-1.9, -0.4]], [[-0.5, 0.4], [0.9, -0.4]], [[-1.9, -0.5], [-0.5, -1.2]], [[0.9, -0.5], [-0.5, -1.2]]];
 const CHUTES = Object.freeze(CHUTE_PATH.map(([a, b], i) => Object.freeze({ id: `chute${i}`, kind: 'bar', material: 'brass', channel: 2, a: [a[0], a[1], 0], b: [b[0], b[1], 0], thick: 0.06 })));
 const STRIP = Object.freeze({ id: 'strip', kind: 'slab', material: 'chalk', channel: 3, tint: '#2e2a26', pos: [-0.5, -1.75, 0.1], size: [6.4, 0.5, 0.06] });
@@ -113,17 +122,22 @@ const sandAlong = (count) => Array.from({ length: count }, (_, j) => { const c =
 /** Each sample sentence as a point: across by its subject's class and verb, up by its object's class and adjectives. */
 const CLS = ['person', 'animal', 'food', 'thing'];
 const spacePoint = (s, j) => [3.2 + CLS.indexOf(NOUNS[s.n1]) * 0.45 + Object.keys(VERBS).indexOf(s.v) * 0.1 + (grain(j, 184) - 0.5) * 0.08, -0.9 + CLS.indexOf(NOUNS[s.n2]) * 0.55 + Object.keys(ADJS).indexOf(s.a2) * 0.07 + (grain(j, 185) - 0.5) * 0.08, 0];
-const HULL = (() => { const pts = SAMPLES.map(spacePoint); const xs = pts.map((p) => p[0]); const ys = pts.map((p) => p[1]); const [x0, x1, y0, y1] = [Math.min(...xs) - 0.15, Math.max(...xs) + 0.15, Math.min(...ys) - 0.15, Math.max(...ys) + 0.15]; return Object.freeze({ id: 'hull', kind: 'tubes', material: 'chalk', channel: 1, paths: [[[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0], [x0, y0, 0]]], thick: 0.02, straight: true }); })();
+const HULL = (() => { const pts = SAMPLES.map(spacePoint); const xs = pts.map((p) => p[0]); const ys = pts.map((p) => p[1]); const [x0, x1, y0, y1] = [Math.min(...xs) - 0.15, Math.max(...xs) + 0.15, Math.min(...ys) - 0.15, Math.max(...ys) + 0.15]; return Object.freeze({ id: 'hull', kind: 'tubes', material: 'chalk', channel: 1, paths: [[[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0], [x0, y0, 0]]], thick: 0.02, straight: true, float: 'a diagram: the outline of the sentences the rules allow' }); })();
 
 const CH_X = (g) => -3.6 + g * 1.8; const CH_Y = 1.9;
 const CHAMBERS = Object.freeze(GOALS.map((_, g) => Object.freeze({ id: `ch${g}`, kind: 'slab', material: 'stone', channel: 1, tint: '#57524a', pos: [CH_X(g), CH_Y, -0.3], size: [1.4, 1.1, 0.3] })));
 const TABLETOP = Object.freeze({ id: 'tabletop', kind: 'slab', material: 'chalk', channel: 2, tint: '#7a8a7a', pos: [-0.6, -1.7, -0.2], size: [8.8, 0.14, 2.0] });
+// each chamber stands on two rods behind it, down to the table top; the table top on two rods to the floor
+const CHAMBER_LEGS = Object.freeze(CHAMBERS.flatMap((c) => legs(c.id, c, { back: true, floorY: -1.63 })));
+const TABLE_LEGS = legs('tabletop', TABLETOP, { spread: 0.45 });
+const MARKER = 'a diagram: the marker over the object being tried';
 const TINT = { red: '#c0453a', green: '#4a9a5a', blue: '#4a6ac0' };
-const OBJ = (o) => { const base = -1.63; if (o.kind === 'block') return { id: o.id, kind: 'slab', material: 'wax', channel: 3, tint: TINT[o.color], pos: [o.x, base + 0.35, 0], size: [0.7, 0.7, 0.7] }; const onB = o.on ? 0.7 : 0; return { id: o.id, kind: 'slab', material: 'wax', channel: 3, tint: TINT[o.color], pos: [o.x, base + 0.25 + onB, 0], size: [0.38, 0.38, 0.38], rot: [0, 0, Math.PI / 4] }; };
+const OBJ = (o) => { const base = -1.63; if (o.kind === 'block') return { id: o.id, kind: 'slab', material: 'wax', channel: 3, tint: TINT[o.color], pos: [o.x, base + 0.35, 0], size: [0.7, 0.7, 0.7] }; const onB = o.on ? 0.7 : 0; return { id: o.id, kind: 'slab', material: 'wax', channel: 3, tint: TINT[o.color], pos: [o.x, base + 0.27 + onB, 0], size: [0.38, 0.38, 0.38], rot: [0, 0, Math.PI / 4] }; };
 const ST_T0 = 3.8; const ST_DT = 0.75;
 const stepAt = (local) => Math.max(-1, Math.min(SOLVE.log.length - 1, Math.floor((local - ST_T0) / ST_DT)));
 const threadTo = (g) => [[CH_X(0) - 1.0, CH_Y - 0.65, 0.2], ...Array.from({ length: g + 1 }, (_, k) => [CH_X(k), CH_Y - 0.65 + 0.06 * Math.sin(k * 2), 0.2])];
 const LENS = (x) => ({ id: 'lens', kind: 'lens', material: 'glass', channel: 1, pos: [x, 0.0, 0.8], radius: 0.6, thick: 0.15 });
+const LENS_STAND = (x) => rod('lens-stand', [x, -0.6, 0.85]); // the lens is carried on a thin rod in front of the table
 
 // ---- forms ------------------------------------------------------------------------------------------------------------------
 // ---- three programs about numbers (J.1) ---------------------------------------------------------------------------------------
@@ -136,16 +150,20 @@ const numAt = (k) => [-0.75 + ((k - 1) % 6) * 0.3, 0.55 - Math.floor((k - 1) / 6
 const PED = (x) => ({ id: `ped${x}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5a544c', pos: [x, -1.45, 0], size: [2.6, 0.5, 1.2] });
 const PEDS = Object.freeze([-3.4, 0, 3.4].map(PED));
 const SLATE = Object.freeze({ id: 'slate', kind: 'slab', material: 'stone', channel: 1, tint: '#2c2a28', pos: [-3.4, 0.2, 0], size: [2.6, 2.0, 0.1] });
-const SUMS = sumLines(4).map((x, i) => Object.freeze({ id: `sum${i}`, kind: 'text', text: x.text, pos: [-3.4, 0.85 - i * 0.42, 0.1], height: 0.16, font: 'mono', material: 'chalk', channel: 3 }));
+// each pedestal on two short rods to the floor; the slate on two rods down to its pedestal
+const PROGRAM_LEGS = Object.freeze([...PEDS.flatMap((p) => legs(p.id, p, { spread: 0.4 })), ...legs('slate', SLATE, { floorY: -1.2 })]);
+const LATTICE = 'a diagram: the numbers 1 to 30 laid out in rows';
+const SUMS = sumLines(4).map((x, i) => Object.freeze({ id: `sum${i}`, kind: 'text', text: x.text, pos: [-3.4, 0.85 - i * 0.42, 0.1], height: 0.24, font: 'mono', material: 'chalk', channel: 3 }));
 const PRIMES = Object.freeze({ id: 'primes', kind: 'spheres', material: 'gold', channel: 2, radius: 0.1, points: NUMS.filter((k) => divisors(k) === 2).map(numAt) });
 const OTHERS = Object.freeze({ id: 'others', kind: 'spheres', material: 'stone', channel: 2, radius: 0.08, points: NUMS.filter((k) => divisors(k) !== 2).map(numAt) });
 const heap = (c, k) => Array.from({ length: k }, (_, i) => [c[0] + (i % 3) * 0.22 - 0.22, c[1] + Math.floor(i / 3) * 0.2, c[2] + (i % 2) * 0.1]);
 const pebbles = (u) => [...heap([3.4 - 0.6 * (1 - u), -1.08, 0.1], 2), ...heap([3.4 + 0.6 * (1 - u), -1.08, -0.1], 3).map((p) => (u > 0.5 ? [p[0], p[1] + (u - 0.5) * 0.4, p[2]] : p))];
 const PEBBLES = (u) => ({ id: 'pebbles', kind: 'spheres', material: 'stone', channel: 3, tint: '#b8ad9a', radius: 0.1, points: pebbles(u) });
-const CARDS = Object.freeze(Array.from({ length: 8 }, (_, i) => Object.freeze({ id: `card${i}`, kind: 'slab', material: 'chalk', channel: 3, tint: [2, 6].includes(i) ? '#5a5448' : '#d8d0c0', pos: [-2.1 + i * 0.6, 1.9, 0.4], size: [0.45, 0.6, 0.04] })));
+const MEMORY = 'a diagram: stored cards and the pointers that reach them';
+const CARDS = Object.freeze(Array.from({ length: 8 }, (_, i) => Object.freeze({ id: `card${i}`, kind: 'slab', material: 'chalk', channel: 3, tint: [2, 6].includes(i) ? '#5a5448' : '#d8d0c0', pos: [-2.1 + i * 0.6, 1.9, 0.4], size: [0.45, 0.6, 0.04], float: MEMORY })));
 /** Which stored cards some procedure can reach: our toy memory, where cards 2 and 6 have lost their pointer. */
 export const REACHABLE = Object.freeze([true, true, false, true, true, true, false, true]);
-const POINTERS = Object.freeze({ id: 'pointers', kind: 'tubes', material: 'thread', channel: 2, paths: CARDS.filter((_, i) => REACHABLE[i]).map((c) => [[0, 3.1, 0.4], [c.pos[0], c.pos[1] + 0.32, 0.4]]), thick: 0.015 });
+const POINTERS = Object.freeze({ id: 'pointers', kind: 'tubes', material: 'thread', channel: 2, paths: CARDS.filter((_, i) => REACHABLE[i]).map((c) => [[0, 3.1, 0.4], [c.pos[0], c.pos[1] + 0.32, 0.4]]), thick: 0.015, float: MEMORY });
 
 // ---- the little Turing test and the koan bug (K.2, K.3) ---------------------------------------------------------------------
 const choose = (n, k) => { let c = 1; for (let i = 0; i < k; i += 1) c = (c * (n - i)) / (i + 1); return Math.round(c); };
@@ -162,6 +180,9 @@ export const cascade = (nodes, i = 0) => (i + 1 >= nodes.length ? [] : [`the ${n
 const KOAN = cascade(NODES);
 const KLINE = (i) => Object.freeze({ id: `koan${i}`, kind: 'text', text: KOAN[i], pos: [-0.2, 1.3 - i * 0.55, 0.2], height: 0.24, font: 'serif', material: i === KOAN.length - 1 ? 'rust' : 'chalk', channel: 3 });
 const SCROLL = Object.freeze({ id: 'scroll', kind: 'slab', material: 'chalk', channel: 1, tint: '#3a3632', pos: [-0.2, 0.45, 0], size: [5.4, 2.6, 0.08] });
+const SCROLL_LEGS = legs('scroll', SCROLL, { back: true });
+/** Each column of tiles hangs on one rod just behind it, down to the floor. */
+const TILE_RODS = Object.freeze([1, 2, 3, 4].map((k) => rod(`tiles-rod${k}`, [tileAt(k)[0], tileAt(k)[1] + 0.25, -0.06 - 0.02 - 0.006])));
 
 // ---- SHRDLU: its name, "the", counting (L.1, L.3, L.4) ----------------------------------------------------------------------
 export const LINO = 'ETAOINSHRDLU'; export const MODERN = 'ETAOINSRHLDC';
@@ -177,6 +198,9 @@ export const countWord = (w) => { const i = NUMWORDS.indexOf(w); return i >= 0 ?
 const SHX = 1.2; // the blocks of the "the" demo are the chambers' table, moved right
 const OBJ2 = (o) => ({ ...OBJ(o), id: `s${o.id}`, pos: [OBJ(o).pos[0] * 0.55 + SHX, OBJ(o).pos[1], OBJ(o).pos[2]] });
 const TABLE2 = Object.freeze({ id: 'table2', kind: 'slab', material: 'chalk', channel: 2, tint: '#7a8a7a', pos: [SHX, -1.7, -0.2], size: [5.0, 0.14, 1.6] });
+const TABLE2_LEGS = legs('table2', TABLE2, { spread: 0.42 });
+/** Each column of keys hangs on one rod just behind it, down to the floor. */
+const KEY_RODS = Object.freeze([0, 6].map((i) => rod(`keys-rod${i ? 'R' : 'L'}`, [KEYS[i].pos[0], KEYS[i].pos[1] + 0.12, -0.06 - 0.02 - 0.006])));
 
 // ---- forms ------------------------------------------------------------------------------------------------------------------
 const SETS = {
@@ -197,7 +221,7 @@ const SETS = {
 };
 
 // ---- the screenplay ---------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(opened({
   id: 'ep05d10',
   title: 'Where knowledge lives',
   scenes: [
@@ -211,7 +235,8 @@ export const PLAY = Object.freeze({
         { at: 17.0, say: 'Early AI stored knowledge as passive packets, like a chess board as a table.' },
         { at: 21.4, say: 'Figure: computers never forget? Ground: storing is not knowing, without a path.' },
       ],
-      camera: [{ at: 0, ...cam(0, 0.4, 10.4, 0, 0.0, 9.6) }, { at: 17, ...cam(0, 1.0, 10.6, 0, 0.6, 9.8) }, { at: 26, ...cam(-0.5, 0.7, 10.6, -0.4, 0.0, 10.0) }],
+      camera: phonedAt([{ at: 0, ...cam(0, 0.4, 10.4, 0, 0.0, 9.6) }, { at: 17, ...cam(0, 1.0, 10.6, 0, 0.6, 9.8) }, { at: 26, ...cam(-0.5, 0.7, 10.6, -0.4, 0.0, 10.0) }],
+        [[0, [0, 0.4, 0], 10.0]]),
       shots: [{ at: 0.4, key: 'programs', dur: 3.0, stagger: 0.5, lift: 0.5 }, { at: 17.2, key: 'programs:cards', dur: 2.0, stagger: 0.3 }],
     },
     {
@@ -224,7 +249,8 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'Why not one molecule for both jobs? Crick left it open.' },
         { at: 23.4, say: 'A calculator knows how to add, at no address: only in wiring.' },
       ],
-      camera: [{ at: 0, ...cam(-0.6, 0.6, 10.6, -0.4, 0.0, 10.0) }, { at: 28, ...cam(0.2, 0.8, 10.2, 0, 0.0, 10.0) }],
+      camera: phonedAt([{ at: 0, ...cam(-0.6, 0.6, 10.6, -0.4, 0.0, 10.0) }, { at: 28, ...cam(0.2, 0.8, 10.2, 0, 0.0, 10.0) }],
+        [[0, [0, 0.3, 0], 10.0]]),
       shots: [{ at: 0.4, key: 'dna', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -237,7 +263,8 @@ export const PLAY = Object.freeze({
         { at: 17.6, say: 'A broom sweeps exactly those, and the old six remain.' },
         { at: 22.0, say: 'Store a memory under many handles: we never know the angle we need.' },
       ],
-      camera: [{ at: 4, ...cam(0, 2.6, 9.6, 0, -1.2, 10.6) }, { at: 26, ...cam(0.4, 2.8, 9.2, 0, -1.2, 10.6) }],
+      camera: phonedAt([{ at: 4, ...cam(0, 2.6, 9.6, 0, -1.2, 10.6) }, { at: 26, ...cam(0.4, 2.8, 9.2, 0, -1.2, 10.6) }],
+        [[0, [0, -0.6, 0], 10.6]]),
       shots: [{ at: 0.4, key: 'room', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -250,7 +277,8 @@ export const PLAY = Object.freeze({
         { at: 19.0, say: 'No gate can test truth: a grammar of true sentences would decide truth.' },
         { at: 23.8, say: 'The meaning is supplied by the reader, not by the chutes.' },
       ],
-      camera: [{ at: 4, ...cam(0.4, 0.6, 11.0, 0.6, 0.4, 10.2) }, { at: 28, ...cam(0.8, 0.8, 10.6, 0.8, 0.4, 10.2) }],
+      camera: phonedAt([{ at: 4, ...cam(0.4, 0.6, 11.0, 0.6, 0.4, 10.2) }, { at: 28, ...cam(0.8, 0.8, 10.6, 0.8, 0.4, 10.2) }],
+        [[0, [0.9, 0.7, 0], 9.6]]),
       shots: [{ at: 0.4, key: 'chutes', dur: 3.0, stagger: 0.5, lift: 0.5 }, { at: 14.6, key: 'chutes:space', dur: 2.6, stagger: 0.4 }],
     },
     {
@@ -264,7 +292,8 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Parsing leans on the world: a phrase with no referent is regrouped.' },
         { at: 26.0, say: 'Where the work happens is still the hardest open question.' },
       ],
-      camera: [{ at: 4, ...cam(-0.4, 0.6, 11.6, -0.2, 0.2, 10.4) }, { at: 30, ...cam(0.0, 0.8, 11.2, 0, 0.2, 10.4) }],
+      camera: phonedAt([{ at: 4, ...cam(-0.4, 0.6, 11.6, -0.2, 0.2, 10.4) }, { at: 30, ...cam(0.0, 0.8, 11.2, 0, 0.2, 10.4) }],
+        [[0, [-0.3, 0.6, 0], 9.0]]),
       shots: [{ at: 0.4, key: 'goals', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -277,7 +306,8 @@ export const PLAY = Object.freeze({
         { at: 17.8, say: 'A bug printed a node\'s inner name, G0025, in place of a word.' },
         { at: 22.4, say: 'A window onto a lower level; our neurons never print their labels.' },
       ],
-      camera: [{ at: 0, ...cam(0, 0.8, 11.0, 0, 0.6, 9.2) }, { at: 28, ...cam(0.3, 0.7, 10.6, 0, 0.6, 9.2) }],
+      camera: phonedAt([{ at: 0, ...cam(0, 0.8, 11.0, 0, 0.6, 9.2) }, { at: 28, ...cam(0.3, 0.7, 10.6, 0, 0.6, 9.2) }],
+        [[0, [0, 0.8, 0], 9.0]]),
       shots: [{ at: 0.4, key: 'windows', dur: 3.0, stagger: 0.5, lift: 0.5 }, { at: 13.6, key: 'windows:koan', dur: 2.6, stagger: 0.4 }],
     },
     {
@@ -290,11 +320,12 @@ export const PLAY = Object.freeze({
         { at: 18.0, say: 'SHRDLU takes no numerals and counts to ten, on arithmetic hardware.' },
         { at: 22.0, say: 'Handle the, of, and, a, to fully, and AI is solved, the author guesses.' },
       ],
-      camera: [{ at: 0, ...cam(-0.6, 0.6, 10.6, -0.4, 0.2, 9.6) }, { at: 26, ...cam(0.0, 0.7, 10.6, 0, 0.2, 9.6) }],
+      camera: phonedAt([{ at: 0, ...cam(-0.6, 0.6, 10.6, -0.4, 0.2, 9.6) }, { at: 26, ...cam(0.0, 0.7, 10.6, 0, 0.2, 9.6) }],
+        [[0, [-0.4, 0.4, 0], 8.8]]),
       shots: [{ at: 0.4, key: 'shrdlu', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = indexOf(BUILT);
@@ -357,38 +388,38 @@ function labelsAt(scene, local) {
   const end = (a, b) => fade(local, a, b, scene.dur - 0.8, scene.dur);
   if (scene.id === 'programs') {
     L('p1', 'prints in a fixed order', [-3.4, 1.55, 0], { alpha: fade(local, 1.6, 2.4, 16.8, 17.2) });
-    L('p2', 'Lenat\'s AM: layers of concepts', [0, 1.55, 0], { alpha: fade(local, 2.0, 2.8, 16.8, 17.2) });
+    L('p2', 'Lenat\'s AM: layers of concepts', [0, 2.05, 0], { alpha: fade(local, 2.0, 2.8, 16.8, 17.2) });
     L('p3', 'numbers tied to things', [3.4, 1.55, 0], { alpha: fade(local, 2.4, 3.2, 16.8, 17.2) });
-    L('none', 'no notion of what a sum is', [-3.4, -0.95, 0.7], { tone: 'dim', alpha: fade(local, 5.4, 6.2, 16.6, 17.0) });
-    L('prime', `${PRIMES.points.length} of 30 have exactly two divisors: the primes`, [0, -0.95, 0.7], { tone: 'gold', alpha: fade(local, 9.4, 10.2, 16.6, 17.0) });
+    L('none', 'no notion of what a sum is', [-3.4, -0.95, 0.7], { tone: 'dim', alpha: fade(local, 5.4, 6.2, 8.4, 8.8) }); // each program's verdict gives way to the next's
+    L('prime', `${PRIMES.points.length} of 30 have exactly two divisors: the primes`, [0, -0.95, 0.7], { tone: 'gold', alpha: fade(local, 9.4, 10.2, 12.8, 13.4) });
     L('peb', '2 pebbles and 3 pebbles: one heap of 5', [3.4, -0.95, 0.7], { alpha: fade(local, 13.6, 14.4, 16.6, 17.0) });
     L('chess', 'a board stored as an 8 by 8 table of entries: passive data', [0, 2.75, 0.4], { tone: 'dim', alpha: fade(local, 17.6, 18.4, 21.0, 21.4) });
     L('reach', `${REACHABLE.filter(Boolean).length} of ${REACHABLE.length} cards reachable: ${REACHABLE.filter((x) => !x).length} stored, forgotten`, [0, 1.35, 0.4], { tone: 'ember', alpha: end(21.8, 22.6) });
   }
   if (scene.id === 'thread') {
-    L('dna', 'data: a thread of bases', [-2.4, 1.3, 0], { alpha: end(1.6, 2.4) }); L('clamp', 'action: a folded chain', [1.1, 1.0, 0], { alpha: end(10.0, 10.8) });
+    L('dna', 'data: a thread of bases', [-2.4, 1.75, 0], { alpha: end(1.6, 2.4) }); L('clamp', 'action: a folded chain', [1.1, 1.0, 0], { alpha: end(10.0, 10.8) });
     L('two', 'easy to copy, compact, recombined · acts in three dimensions', [-1.0, 2.4, 0], { tone: 'dim', alpha: fade(local, 14.4, 15.2, 22.6, 23.0) });
-    L('calc', 'know-how in wiring, at no memory address', [4.2, 1.0, 0], { tone: 'ember', alpha: end(23.8, 24.6) });
+    L('calc', 'know-how in wiring, at no memory address', [4.2, 1.5, 0], { tone: 'ember', alpha: end(23.8, 24.6) });
   }
   if (scene.id === 'scent') {
     const ring = Math.max(0, Math.min(RINGS.length - 1, Math.floor((local - 8.6) / 1.0)));
-    L('base', `one axiom: ${BASE.size} theorems`, [-3.8, 0.4, 0], { alpha: end(1.0, 1.8) });
-    L('with', local < 8.6 ? 'second axiom inserted' : `ring ${ring}: ${RINGS.slice(0, ring + 1).flat().filter((s) => !BASE.has(s)).length} of ${needB.length} reached`, [0, 0.9, 0], { tone: 'gold', size: 'sm', alpha: end(5.2, 6.0) });
-    L('sweep', `negate it: sweep exactly ${needB.length}, keep ${BASE.size}`, [0, 0.4, 0], { tone: 'ember', alpha: end(13.4, 14.2) });
-    L('pointer', 'forgetting may be losing a high-level pointer, not the low-level trace', [0, 1.4, 0], { tone: 'dim', alpha: end(22.4, 23.2) });
+    L('base', `one axiom: ${BASE.size} theorems`, [-3.8, -0.2, 0], { alpha: end(1.0, 1.8) });
+    L('with', local < 8.6 ? 'second axiom inserted' : `ring ${ring}: ${RINGS.slice(0, ring + 1).flat().filter((s) => !BASE.has(s)).length} of ${needB.length} reached`, [0, 1.3, 0], { tone: 'gold', size: 'sm', alpha: end(5.2, 6.0) });
+    L('sweep', `negate it: sweep exactly ${needB.length}, keep ${BASE.size}`, [0, 0.6, 0], { tone: 'ember', alpha: end(13.4, 14.2) });
+    L('pointer', 'forgetting may be losing a high-level pointer, not the low-level trace', [0, 2.0, 0], { tone: 'dim', alpha: end(22.4, 23.2) });
   }
   if (scene.id === 'chutes') {
-    L('space', `the class rules allow ${SPACE} of ${ALL} sentences`, [-0.5, 3.45, 0], { tone: 'gold', alpha: fade(local, 10.0, 10.8, 18.8, 19.2) });
-    L('k1000', `1000 printed: all agree in class`, [-0.5, 3.1, 0], { alpha: fade(local, 15.0, 15.8, 18.8, 19.2) });
-    L('truth', 'a gate for "true": none can be built (Church, Tarski)', [-0.5, 3.45, 0], { tone: 'ember', alpha: end(19.4, 20.2) });
-    L('com', 'Comenius, 1633: false sentences would be ungrammatical', [-0.5, 3.1, 0], { tone: 'dim', alpha: fade(local, 20.4, 21.2, 23.6, 24.0) });
-    L('music', 'notes by a grammar alone would need a grammar of the listener\'s mind', [-0.5, 3.1, 0], { tone: 'dim', alpha: end(24.2, 25.0) });
+    L('space', `the class rules allow ${SPACE} of ${ALL} sentences`, [-0.5, 3.5, 0], { tone: 'gold', alpha: fade(local, 10.0, 10.8, 18.8, 19.2) });
+    L('k1000', `1000 printed: all agree in class`, [-0.5, 3.0, 0], { alpha: fade(local, 15.0, 15.8, 18.8, 19.2) });
+    L('truth', 'a gate for "true": none can be built (Church, Tarski)', [-0.5, 3.5, 0], { tone: 'ember', alpha: end(19.4, 20.2) });
+    L('com', 'Comenius, 1633: false sentences would be ungrammatical', [-0.5, 3.0, 0], { tone: 'dim', alpha: fade(local, 20.4, 21.2, 23.6, 24.0) });
+    L('music', 'notes by a grammar alone would need a grammar of the listener\'s mind', [-0.5, 3.0, 0], { tone: 'dim', alpha: end(24.2, 25.0) });
   }
   if (scene.id === 'windows') {
     const shown = local > 5.0 && local < 13.4;
     if (local < 13.6) for (const [k, t] of [[2, 'human, from an art journal'], [5, 'machine: past meaning'], [8, 'machine: typical'], [11, 'machine: lucid']]) L(`k${k}`, t, [tileAt(k)[0], tileAt(k)[1] - 0.5, 0.2], { tone: k <= 3 ? 'gold' : 'light', alpha: fade(local, 5.4 + k * 0.1, 6.2 + k * 0.1, 12.8, 13.2) });
     L('odds', `guess three at random: 1 chance in ${PICKS.length} to find all three; ${(PICKS.reduce((a, h) => a + h, 0) / PICKS.length).toFixed(2)} humans found on average`, [0, 2.55, 0.2], { tone: 'gold', alpha: fade(local, 1.6, 2.4, shown ? 99 : 4.8, shown ? 99 : 5.2) });
-    L('empty', 'its words were as empty as p and q', [0, 2.55, 0.2], { tone: 'dim', alpha: fade(local, 10.0, 10.8, 13.0, 13.4) });
+    L('empty', 'its words were as empty as p and q', [0, 3.0, 0.2], { tone: 'dim', alpha: fade(local, 10.0, 10.8, 13.0, 13.4) });
     L('chain', 'our toy chain by one recursive procedure, not the program\'s output', [-0.2, 2.15, 0.2], { tone: 'dim', alpha: fade(local, 15.4, 16.2, 22.0, 22.4) });
     L('atom', 'G0025: a node\'s inner name, printed by mistake', [-0.2, 1.3 - (KOAN.length - 1) * 0.55 - 0.45, 0.3], { tone: 'ember', alpha: end(18.4, 19.2) });
   }
@@ -403,11 +434,11 @@ function labelsAt(scene, local) {
     L('five', 'commonest nouns, by the book\'s source (unchecked): time, people, way, water, words', [SHX, 1.3, 0], { tone: 'light', alpha: end(22.6, 23.4) });
   }
   if (scene.id === 'chambers') {
-    GOALS.forEach((g, i) => L(`g${i}`, g, [CH_X(i), CH_Y + 0.75, 0], { tone: 'light', alpha: end(1.0 + i * 0.3, 1.8 + i * 0.3) }));
+    GOALS.forEach((g, i) => L(`g${i}`, g, [CH_X(i), CH_Y + 0.75 + (i % 2) * 0.45, 0], { tone: 'light', alpha: end(1.0 + i * 0.3, 1.8 + i * 0.3) }));
     const k = stepAt(local); const e = k >= 0 ? SOLVE.log[k] : null;
     if (e) L('step', `${GOALS[e.goal]} with X1 = ${e.x1}${e.x2 ? `, X2 = ${e.x2}` : ''}: ${e.ok ? 'holds' : 'fails, back up'}`, [-0.6, 0.6, 0], { tone: e.ok ? 'gold' : 'ember', size: 'sm', alpha: end(0, 0.4) });
     for (const o of TABLE.objects) L(`o${o.id}`, o.id, [o.x + (o.kind === 'pyramid' && !o.on ? 0 : 0.55), -0.6 + (o.on ? 0.7 : 0), 0.4], { tone: 'dim', alpha: end(2.0, 2.8), lang: 'zxx' });
-    L('found', SOLVE.found ? `found: ${SOLVE.found.join(' holds ')} · ${SOLVE.log.length} steps` : 'none', [-0.6, 0.15, 0], { tone: 'gold', alpha: end(ST_T0 + SOLVE.log.length * ST_DT, ST_T0 + SOLVE.log.length * ST_DT + 0.8) });
+    L('found', SOLVE.found ? `found: ${SOLVE.found.join(' holds ')} · ${SOLVE.log.length} steps` : 'none', [-0.6, 0.1, 0], { tone: 'gold', alpha: end(ST_T0 + SOLVE.log.length * ST_DT, ST_T0 + SOLVE.log.length * ST_DT + 0.8) });
     L('parse', 'a phrase that names nothing on the table is split another way', [-0.6, -2.4, 0.6], { tone: 'dim', alpha: end(22.0, 22.8) });
   }
   return out;
@@ -415,26 +446,26 @@ function labelsAt(scene, local) {
 function bodiesAt(scene, local) {
   if (scene.id === 'programs') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const u = Math.max(0, Math.min(1, (local - 13.2) / 2.4)); const c = solidity(local, 19.4, scene.dur + 0.05);
-    return [...PEDS.map((p) => on(p, s)), on(SLATE, s), ...SUMS.map((t) => on(t, s)), on(PRIMES, s), on(OTHERS, s), on(PEBBLES(u), s), ...CARDS.map((x) => on(x, c)), on(POINTERS, c)];
+    return [...PEDS.map((p) => on(p, s)), on(SLATE, s), ...PROGRAM_LEGS.map((x) => on(x, s)), ...SUMS.map((t) => on(t, s)), on(PRIMES, s, { float: LATTICE }), on(OTHERS, s, { float: LATTICE }), on(PEBBLES(u), s), ...CARDS.map((x) => on(x, c)), on(POINTERS, c)];
   }
   if (scene.id === 'windows') {
     const s = solidity(local, 2.8, 13.65); const k = solidity(local, 16.4, scene.dur + 0.05); const shown = local > 5.0;
-    return [...Array.from({ length: 12 }, (_, i) => on(TILE(i + 1, shown), s)), ...Array.from({ length: 12 }, (_, i) => on(TNUM(i + 1), s)), on(SCROLL, k), ...KOAN.map((_, i) => on(KLINE(i), k))];
+    return [...Array.from({ length: 12 }, (_, i) => on(TILE(i + 1, shown), s)), ...TILE_RODS.map((x) => on(x, s)), ...SCROLL_LEGS.map((x) => on(x, k)), ...Array.from({ length: 12 }, (_, i) => on(TNUM(i + 1), s)), on(SCROLL, k), ...KOAN.map((_, i) => on(KLINE(i), k))];
   }
   if (scene.id === 'shrdlu') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const red = local > 9.6 && local < 13.8; const blue = local > 13.8 && local < 18;
     const mark = red ? refer(TABLE, FIT.red).ids : blue ? TABLE.objects.filter((o) => o.kind === 'pyramid').map((o) => o.id) : [];
-    return [...KEYB.map((k) => on(k, s)), ...KEYT.map((k) => on(k, s)), on(TABLE2, s), ...TABLE.objects.map((o) => on(OBJ2(o), s)),
-      on({ id: 'refmark', kind: 'spheres', material: 'gold', channel: 2, radius: 0.09, points: mark.length ? mark.map((id) => { const o = OBJ2(TABLE.objects.find((x) => x.id === id)); return [o.pos[0], o.pos[1] + 0.6, 0.3]; }) : [[0, -9, 0]] }, mark.length ? s : 0)];
+    return [...KEYB.map((k) => on(k, s)), ...KEY_RODS.map((k) => on(k, s)), ...KEYT.map((k) => on(k, s)), on(TABLE2, s), ...TABLE2_LEGS.map((x) => on(x, s)), ...TABLE.objects.map((o) => on(OBJ2(o), s)),
+      on({ id: 'refmark', kind: 'spheres', material: 'gold', channel: 2, radius: 0.09, points: mark.length ? mark.map((id) => { const o = OBJ2(TABLE.objects.find((x) => x.id === id)); return [o.pos[0], o.pos[1] + 0.6, 0.3]; }) : [[0, -9, 0]], float: MARKER }, mark.length ? s : 0)];
   }
   if (scene.id === 'thread') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const k = Math.round(Math.max(0, Math.min(1, (local - 4.6) / 8)) * (FOLD.length - 1)); const apart = local > 14.4 ? settle(0, 0.5, local - 14.4, 1.6) : 0;
-    return [...LOOM.map((l) => on(l, s)), on(DNA, s), on(BASES, s), on(READER(readerX(local)), s), ...chain(FOLD.length - 1).map((l, i) => on(l, i < k ? s : 0)), on(BENCH, s), on(PROT(0, -apart), s), on(PROT(1, apart), s), on(WIRES, solidity(local, 23.4, scene.dur + 0.05))];
+    return [...LOOM.map((l) => on(l, s)), on(DNA, s), on(BASES, s), on(READER(readerX(local)), s), ...chain(FOLD.length - 1).map((l, i) => on(l, i < k ? s : 0)), on(BENCH, s), ...BENCH_LEGS.map((x) => on(x, s)), on(PROT(0, -apart), s), on(PROT(1, apart), s), on(WIRES, solidity(local, 23.4, scene.dur + 0.05)), ...WIRE_LEGS.map((x) => on(x, solidity(local, 23.4, scene.dur + 0.05)))];
   }
   if (scene.id === 'scent') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const ring = local < 8.6 ? -1 : Math.floor((local - 8.6) / 1.0); const sx = broomX(local);
     const swept = (t) => t.b && local > 17.5 && t.p[0] < sx; const isLit = (t) => t.b && t.d <= ring && !swept(t); const lit = TOKENS.filter(isLit);
-    return [on(FLOOR, s), on(BOTTLE, s), on(tokenBody('dark', TOKENS.filter((t) => !isLit(t) && !swept(t)).map((t) => t.p), 'stone', 1), s), on(tokenBody('lit', lit.map((t) => t.p), 'gold', 2), lit.length ? s : 0), on(BROOM(sx), local > 17.3 && local < 21.4 ? 1 : 0)];
+    return [on(FLOOR, s), ...FLOOR_LEGS.map((x) => on(x, s)), on(BOTTLE, s), on(tokenBody('dark', TOKENS.filter((t) => !isLit(t) && !swept(t)).map((t) => t.p), 'stone', 1), s), on(tokenBody('lit', lit.map((t) => t.p), 'gold', 2), lit.length ? s : 0), on(BROOM(sx), local > 17.3 && local < 21.4 ? 1 : 0, Math.abs(sx) > 5.1 ? { float: 'the broom carried in from beside the floor' } : {})];
   }
   if (scene.id === 'chutes') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const k = Math.max(0, Math.min(5, Math.floor((local - 4.0) / 2.6)));
@@ -444,10 +475,12 @@ function bodiesAt(scene, local) {
     const s = solidity(local, 2.8, scene.dur + 0.05); const k = stepAt(local); const e = k >= 0 ? SOLVE.log[k] : null;
     const reach = !e ? -1 : e.ok ? e.goal : e.goal - 1; const done = k === SOLVE.log.length - 1 && e.ok;
     const sweep = local > 21.6 ? -3.6 + Math.min(1, (local - 21.6) / 3.0) * 6.0 : -3.6;
-    const out = [...CHAMBERS.map((c, i) => on(c, s, i <= reach ? { tint: done ? '#8a7a4a' : '#6a6457' } : {})), on(TABLETOP, s), ...TABLE.objects.map((o) => on(OBJ(o), s)), on(LENS(sweep), local > 21.6 ? solidity(local, 21.6, scene.dur + 0.05) : 0)];
-    if (reach >= 0) out.push(on({ id: `thread${reach}`, kind: 'tubes', material: 'thread', channel: 2, paths: [threadTo(reach)], thick: 0.025 }, s));
-    else out.push(on({ id: 'thread0', kind: 'tubes', material: 'thread', channel: 2, paths: [threadTo(0)], thick: 0.025 }, 0));
-    if (e) { const b = TABLE.objects.find((o) => o.id === e.x1); out.push(on({ id: 'mark1', kind: 'spheres', material: 'gold', channel: 2, radius: 0.1, points: [[b.x, -0.7, 0.5]] }, s)); }
+    const lens = local > 21.6 ? solidity(local, 21.6, scene.dur + 0.05) : 0;
+    const out = [...CHAMBERS.map((c, i) => on(c, s, i <= reach ? { tint: done ? '#8a7a4a' : '#6a6457' } : {})), ...CHAMBER_LEGS.map((x) => on(x, s)), on(TABLETOP, s), ...TABLE_LEGS.map((x) => on(x, s)), ...TABLE.objects.map((o) => on(OBJ(o), s)), on(LENS(sweep), lens), on(LENS_STAND(sweep), lens)];
+    const THREAD = 'a diagram: the thread through the goals met so far';
+    if (reach >= 0) out.push(on({ id: `thread${reach}`, kind: 'tubes', material: 'thread', channel: 2, paths: [threadTo(reach)], thick: 0.025, float: THREAD }, s));
+    else out.push(on({ id: 'thread0', kind: 'tubes', material: 'thread', channel: 2, paths: [threadTo(0)], thick: 0.025, float: THREAD }, 0));
+    if (e) { const b = TABLE.objects.find((o) => o.id === e.x1); out.push(on({ id: 'mark1', kind: 'spheres', material: 'gold', channel: 2, radius: 0.1, points: [[b.x, -0.7, 0.5]], float: MARKER }, s)); }
     return out;
   }
   return [];

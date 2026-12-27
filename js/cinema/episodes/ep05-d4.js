@@ -11,6 +11,7 @@ import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
+import { phoned } from './ep05-play.js'; // a phone frame per caption on every camera key
 import { makeForms, on, fade, cam, grain, indexOf, part, P, every, figure } from './ep05-kit.js';
 import { LABYRINTH, replay, words } from '../../core/geb/recursion-cinema.js';
 
@@ -25,6 +26,15 @@ const LANDINGS = Object.freeze(LAND_Y.map((y, i) => Object.freeze({ id: `land${i
 const COLUMN = Object.freeze({ id: 'column', kind: 'bar', material: 'stone', channel: 1, a: [0, -2.2, -0.6], b: [0, 3.3, -0.6], thick: 0.22 });
 const LAMPS = Object.freeze(LAND_Y.map((y, i) => Object.freeze({ id: `lamp${i}`, kind: 'spheres', material: 'glass', channel: 2, radius: 0.15, points: [[0.75, y + 0.55, R - 0.3]] })));
 const DOOR = Object.freeze({ id: 'door', kind: 'slab', material: 'wax', channel: 2, pos: [-2.4, LAND_Y[1] + 0.45, 0.3], size: [0.55, 0.9, 0.08] });
+// ---- what holds things up: thin iron rods and short legs ---------------------------------------------------------------
+const IRON = { material: 'iron', tint: '#4a4440' };
+const rod = (id, a, b, channel = 1, thick = 0.022) => ({ id, kind: 'bar', ...IRON, channel, a, b, thick });
+/** Each lantern hangs from a crook: a post up from its landing and an arm out over the lamp. */
+const LAMP_CROOKS = LAND_Y.flatMap((y, i) => [rod(`lamp${i}-post`, [0.58, y + 0.07, R - 0.3], [0.58, y + 0.76, R - 0.3], 2), rod(`lamp${i}-arm`, [0.58, y + 0.76, R - 0.3], [0.75, y + 0.72, R - 0.3], 2)]);
+/** The door to the upper story stands in a frame of two thin posts down to the floor. */
+const DOOR_POSTS = [-1, 1].map((k) => rod(`door-post${k < 0 ? 'L' : 'R'}`, [-2.4 + k * 0.3, LAND_Y[1] + 0.9, 0.3], [-2.4 + k * 0.3, -1.9, 0.3], 2));
+/** Four short legs under a slab top, down to the floor. */
+const legs = (id, top) => { const [x, y, z] = top.pos; const [w, h, d] = top.size; return [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, k], n) => rod(`${id}-leg${n}`, [x + i * (w / 2 - 0.2), y - h / 2, z + k * (d / 2 - 0.2)], [x + i * (w / 2 - 0.2), -1.9, z + k * (d / 2 - 0.2)], 1, 0.05)); };
 const DOOR_LAMP = [-2.4, LAND_Y[1] + 1.1, 0.35];
 /** Where the friends stand after each event of the dialogue (well:k), and which lanterns burn. */
 const AT = { 0: [0, LAND_Y[0], R - 0.5], 1: [0, LAND_Y[1], R - 0.5], 2: [0, LAND_Y[2], R - 0.5], 3: [0, LAND_Y[3], R - 0.5], 4: [0, LAND_Y[4], R - 0.5], pop: [0, LAND_Y[3], R - 0.5], end: [0, LAND_Y[2], R - 0.5], out: [-2.4, LAND_Y[1], 0.5] };
@@ -41,6 +51,11 @@ const BEAD = (k) => [3.6, 0.3 + k * 0.36, 0];
 const BEADS = Object.freeze({ id: 'beads', kind: 'spheres', material: 'gold', channel: 3, radius: 0.15 });
 const PHASES = Object.freeze({ 0: [], 1: ['push'], 2: ['push', 'push'], pop: ['push', 'push', 'pop'], weasel: ['push', 'push', 'pop'] });
 const standIn = (ops) => { const d = replay(ops).at(-1)?.depth ?? 0; const p = d ? PRINTS[d - 1] : null; return d ? { c: [p.pos[0] - 0.25 * p.size[0], p.pos[1] - 0.45 * p.size[1], p.pos[2] + 0.05], h: 0.9 * 0.62 ** (d - 1) } : { c: [1.6, -1.44, 0.4], h: 1.3 }; };
+const TABLE_TOP = TABLE.pos[1] + TABLE.size[1] / 2;
+/** The largest print leans on two easel legs down to the table; the smaller prints lie on it. The beads ride a spindle. */
+const EASEL = (() => { const p = PRINTS[0]; const [x, y, z] = p.pos; const [w, h, d] = p.size; return [-1, 1].map((k) => rod(`print0-leg${k < 0 ? 'L' : 'R'}`, [x + k * w * 0.36, y - h / 2 + 0.3, z - d / 2 - 0.028], [x + k * w * 0.44, TABLE_TOP, z - 0.3], 2, 0.03)); })();
+const SPINDLE = rod('beads-spindle', [BEAD(0)[0], TABLE_TOP + 0.02, BEAD(0)[2]], [BEAD(0)[0], BEAD(1)[1] + 0.22, BEAD(0)[2]], 3, 0.02);
+const SPINDLE_FOOT = { id: 'beads-foot', kind: 'disc', ...IRON, channel: 3, pos: [BEAD(0)[0], TABLE_TOP + 0.012, BEAD(0)[2]], radius: 0.16, thick: 0.024, rot: [Math.PI / 2, 0, 0] };
 const PHIAL_AT = [[2.7, -1.2, 0.4], [3.4, -1.2, 0.4]];
 
 // ---- the desk with the drawing ------------------------------------------------------------------------------------------
@@ -48,6 +63,9 @@ const DESK = Object.freeze({ id: 'desk', kind: 'slab', material: 'stone', channe
 const PAPER = Object.freeze({ id: 'paper', kind: 'slab', material: 'chalk', channel: 2, pos: [-1.6, -1.46, 0.2], size: [3.4, 0.04, 1.8] });
 const BOOKS = Object.freeze([0, 1, 2].map((k) => Object.freeze({ id: `book${k}`, kind: 'slab', material: 'stone', channel: 1, tint: ['#7a3b2e', '#2e4a7a', '#4a6b3a'][k], pos: [1.5, -1.3 + k * 0.3, -0.2], size: [1.5 - k * 0.12, 0.28, 1.0] })));
 const CRYSTAL = Object.freeze({ id: 'crystal', kind: 'lens', material: 'ice', channel: 2, pos: [2.95, -0.95, 0.3], radius: 0.45, thick: 0.45 });
+const DESK_TOP = DESK.pos[1] + DESK.size[1] / 2;
+/** The pile of bowls stands in a rack of three thin rods touching their rims. */
+const RACK = [0, 1, 2].map((k) => { const a = (k * 2 * Math.PI) / 3 + Math.PI / 2; const r = 0.445; return rod(`rack-rod${k}`, [4.15 + r * Math.cos(a), DESK_TOP, -0.5 + r * Math.sin(a)], [4.15 + r * Math.cos(a), -1.28 + 3 * 0.2 + 0.04, -0.5 + r * Math.sin(a)], 3, 0.018); });
 const BOWLS = (n) => Array.from({ length: n }, (_, k) => Object.freeze({ id: `bowl${k}`, kind: 'bowl', material: 'brass', channel: 3, pos: [4.15, -1.28 + k * 0.2, -0.5], radius: 0.4, depth: 0.2 }));
 /** An original little creature of the page: an oval body, a head, a tail and four legs, as polylines. */
 const creature = (c, s, flip) => {
@@ -91,7 +109,7 @@ const SETS = {
 
 // ---- the screenplay ---------------------------------------------------------------------------------------------------
 const WELL = (y = 0.6, z = 10.6, x = 0.4) => cam(x, y + 0.6, z, 0, y, 7.6);
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep05d4',
   title: 'Down the stairs',
   scenes: [
@@ -106,6 +124,7 @@ export const PLAY = Object.freeze({
         { at: 24.6, say: 'The helicopter\'s lantern still burns: that first push is never popped.' },
       ],
       camera: [{ at: 0, ...WELL(2.4, 9.8, 0.6) }, { at: 6, ...WELL(1.5) }, { at: 11, ...WELL(0.4) }, { at: 16, ...WELL(-1.0, 10.4) }, { at: 20, ...WELL(-0.4, 10.6) }, { at: 25, ...WELL(0.6, 11.2) }, { at: 32, ...WELL(1.4, 10.6, -0.2) }],
+      phone: [[0, [-0.6, 0.6, 0], 5.8]],
       shots: [{ at: 0.4, key: 'well:0', dur: 3.0, stagger: 0.5, lift: 0.6, size: 5 }, { at: 5.0, key: 'well:1', dur: 2.4, stagger: 0.2 }, { at: 9.4, key: 'well:2', dur: 2.4, stagger: 0.2 }, { at: 13.8, key: 'well:3', dur: 1.8, stagger: 0.2 }, { at: 16.0, key: 'well:4', dur: 1.8, stagger: 0.2 }, { at: 18.8, key: 'well:pop', dur: 1.4, stagger: 0.2 }, { at: 20.6, key: 'well:end', dur: 1.4, stagger: 0.2 }, { at: 22.4, key: 'well:out', dur: 1.8, stagger: 0.2 }],
     },
     {
@@ -119,6 +138,7 @@ export const PLAY = Object.freeze({
         { at: 22.8, say: 'Popping an empty stack: the story will not say.', concept: 'stack' },
       ],
       camera: [{ at: 4, ...cam(0.2, 1.0, 10.6, 0.2, 0.2, 8.8) }, { at: 28, ...cam(0.6, 0.8, 10.0, 0.2, 0.2, 8.8) }],
+      phone: [[0, [0.5, 0.3, 0], 8.8]],
       shots: [{ at: 0.4, key: 'ph:0', dur: 3.0, stagger: 0.5, lift: 0.5 }, { at: 5.6, key: 'ph:1', dur: 2.4, stagger: 0.2 }, { at: 10.0, key: 'ph:2', dur: 2.4, stagger: 0.2 }, { at: 14.2, key: 'ph:pop', dur: 2.2, stagger: 0.2 }, { at: 18.8, key: 'ph:weasel', dur: 3.0, stagger: 0.3 }],
     },
     {
@@ -132,10 +152,11 @@ export const PLAY = Object.freeze({
         { at: 23.4, say: 'Four pushes, three pops: the kidnapper\'s frame stays open.' },
       ],
       camera: [{ at: 4, ...cam(0, 3.6, 8.6, 0.2, -1.0, 8.0) }, { at: 30, ...cam(0.4, 3.8, 8.2, 0.3, -1.0, 8.0) }],
+      phone: [[0, [0, -0.6, 0], 9.4]],
       shots: [{ at: 0.4, key: 'rep:0', dur: 3.0, stagger: 0.5, lift: 0.5 }, { at: 5.4, key: 'rep:climb', dur: 2.6, stagger: 0.2 }, { at: 10.0, key: 'rep:0', dur: 2.2, stagger: 0.2 }, { at: 14.4, key: 'rep:pop', dur: 1.2, stagger: 0.1 }, { at: 19.0, key: 'rep:up', dur: 2.8, stagger: 0.3 }],
     },
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = indexOf(BUILT);
@@ -185,8 +206,8 @@ function labelsAt(scene, local) {
   }
   if (scene.id === 'phials') {
     const k = current(scene, local)?.key.split(':')[1] ?? '0'; const d = replay(PHASES[k]).at(-1)?.depth ?? 0;
-    L('pot', 'pushing-potion', [PHIAL_AT[0][0], -0.75, 0.4], { alpha: end(1.0, 1.8) }); L('ton', 'popping-tonic', [PHIAL_AT[1][0] + 0.2, -0.45, 0.4], { alpha: end(1.0, 1.8) });
-    L('lvl', `level ${d} · beads ${d}`, [BEAD(0)[0], -0.1, 0], { tone: 'gold', size: 'sm', alpha: end(1.6, 2.4) });
+    L('pot', 'pushing-potion', [PHIAL_AT[0][0] - 0.5, -0.8, 0.4], { alpha: end(1.0, 1.8) }); L('ton', 'popping-tonic', [PHIAL_AT[1][0] + 1.1, -0.95, 0.4], { alpha: end(1.0, 1.8) });
+    L('lvl', `level ${d} · beads ${d}`, [BEAD(0)[0] + 0.9, 0.35, 0], { tone: 'gold', size: 'sm', alpha: end(1.6, 2.4) });
     L('cc', 'the first print: each half makes sense, the whole cannot exist', [PRINT_C[0], 2.45, 0], { tone: 'dim', alpha: fade(local, 6.0, 6.8, 13.0, 13.6) });
     L('pun', 'tonic: the drink that pops you home, and a piece\'s home key', [PRINT_C[0], 2.45, 0], { alpha: fade(local, 14.0, 14.8, 18.0, 18.6) });
     L('weasel', 'pop with nothing pushed: no level to return to', [-3.0, 2.45, 0.4], { tone: 'ember', alpha: end(19.6, 20.4) });
@@ -204,15 +225,15 @@ function bodiesAt(scene, local) {
   const key = current(scene, local)?.key;
   if (scene.id === 'well') {
     const s = solidity(local, 2.8, scene.dur + 0.05);
-    return [on(COLUMN, s), ...STEPS.map((x) => on(x, s)), ...LANDINGS.map((x) => on(x, s)), ...LAMPS.map((x) => on(x, s)), on(DOOR, s)];
+    return [on(COLUMN, s), ...STEPS.map((x) => on(x, s)), ...LANDINGS.map((x) => on(x, s)), ...LAMPS.map((x) => on(x, s)), ...LAMP_CROOKS.map((x) => on(x, s)), on(DOOR, s), ...DOOR_POSTS.map((x) => on(x, s))];
   }
   if (scene.id === 'phials') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const d = replay(PHASES[key?.split(':')[1] ?? '0']).at(-1)?.depth ?? 0;
-    return [on(TABLE, s), ...PRINTS.map((p) => on(p, s)), ...PHIALS.map((p) => on(p, s)), on({ ...BEADS, points: Array.from({ length: Math.max(1, d) }, (_, k) => BEAD(k)) }, d ? s : 0)];
+    return [on(TABLE, s), ...legs('table', TABLE).map((x) => on(x, s)), ...EASEL.map((x) => on(x, s)), on(SPINDLE, s), on(SPINDLE_FOOT, s), ...PRINTS.map((p) => on(p, s)), ...PHIALS.map((p) => on(p, s)), on({ ...BEADS, points: Array.from({ length: Math.max(1, d) }, (_, k) => BEAD(k)) }, d ? s : 0)];
   }
   if (scene.id === 'reptiles') {
     const s = solidity(local, 2.8, scene.dur + 0.05); const open = TRACE[local < 14.4 ? 3 : local < 19 ? 4 : 6].depth;
-    return [on(DESK, s), on(PAPER, s), ...BOOKS.map((x) => on(x, s)), on(CRYSTAL, s), ...BOWLS(4).map((x, k) => on(x, k < open ? s : 0))];
+    return [on(DESK, s), ...legs('desk', DESK).map((x) => on(x, s)), ...RACK.map((x) => on(x, s)), on(PAPER, s), ...BOOKS.map((x) => on(x, s)), on(CRYSTAL, s), ...BOWLS(4).map((x, k) => on(x, k < open ? s : 0))];
   }
   return [];
 }

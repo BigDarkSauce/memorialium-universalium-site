@@ -10,9 +10,10 @@
 import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { PLAYERS, SOUNDS, verdictOf, recordFor, play, OMEGA_RECORDS, playOmega, recipeRecord, RECIPE, swing, breaks, LIMIT } from '../../core/geb/consistency-cinema.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
 import { set, lab, at } from './ep01-parts.js';
-import { phonograph, goblet, table, ripples, shards } from './ep04-parts.js';
+import { phonograph, goblet, table, ripples, shards, SEAT } from './ep04-parts.js';
 
 const up = (l, a, b) => span(l, a, b);
 
@@ -27,10 +28,12 @@ const killers = (f0) => SWEEP.filter((f) => breaks(f, f0));
 
 // ---- scene 1: the blueprint ------------------------------------------------------------------------------------------
 const TOP = -0.7;
-const blueprint = (x, text, o) => [
-  { kind: 'slab', material: 'iron', channel: 1, tint: '#22406e', pos: [x, 0.85, -0.75], size: [1.7, 1.05, 0.06], g: 160, ...o },
+// the blueprint stands on two thin iron rods behind it, down to the table top; its chalk lines lie on its face
+const blueprint = (x, text, o, id) => [
+  { id: `${id}-sheet`, kind: 'slab', material: 'iron', channel: 1, tint: '#22406e', pos: [x, 0.85, -0.75], size: [1.7, 1.05, 0.06], g: 160, ...o },
   { kind: 'text', text, font: 'serif', height: 0.24, material: 'chalk', channel: 3, pos: [x, 1.08, -0.57], g: 260, ...o },
-  { kind: 'tubes', material: 'chalk', channel: 3, paths: [[[x - 0.6, 0.75, -0.58], [x + 0.6, 0.75, -0.58]], [[x - 0.6, 0.55, -0.58], [x + 0.3, 0.55, -0.58]], [[x - 0.45, 0.92, -0.58], [x - 0.45, 0.42, -0.58]]], thick: 0.012, g: 120, ...o },
+  { id: `${id}-lines`, kind: 'tubes', material: 'chalk', channel: 3, paths: [[[x - 0.6, 0.75, -0.708], [x + 0.6, 0.75, -0.708]], [[x - 0.6, 0.55, -0.708], [x + 0.3, 0.55, -0.708]], [[x - 0.45, 0.92, -0.708], [x - 0.45, 0.42, -0.708]]], thick: 0.012, g: 120, ...o },
+  ...[-1, 1].map((k) => ({ id: `${id}-rod${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'iron', channel: 1, tint: '#4a4440', a: [x + k * 0.6, 0.62, -0.802], b: [x + k * 0.6, TOP, -0.802], thick: 0.02, g: 18, ...o })),
 ];
 
 // ---- scene 2: Omega -----------------------------------------------------------------------------------------------------
@@ -52,7 +55,7 @@ export const PLAY = Object.freeze({
         { at: 27.4, say: 'Player 2 comes with a money-back promise, and its own blueprint.' },
         { at: 33.0, say: 'The same method, the same end. The fault is the expectation.' },
       ],
-      camera: [at(3, [0, 1.4, 9.4], [0, 0.0, 0], 7.0), at(12, [0.4, 1.0, 6.8], [0.1, 0.1, 0], 5.2), at(22, [0.6, 1.4, 9.2], [0.2, 0.0, 0], 7.0), at(39, [-0.4, 1.5, 9.6], [-0.2, 0.1, 0], 7.2)],
+      camera: phonedAt([at(3, [0, 1.4, 9.4], [0, 0.0, 0], 7.0), at(12, [0.4, 1.0, 6.8], [0.1, 0.1, 0], 5.2), at(22, [0.6, 1.4, 9.2], [0.2, 0.0, 0], 7.0), at(39, [-0.4, 1.5, 9.6], [-0.2, 0.1, 0], 7.2)], [[0, [0, 0.3, 0], 6.4], [6.0, [0.2, 0.3, 0], 4.2], [11.4, [0.2, 0.0, 0.3], 4.2], [16.8, [-0.9, 0.5, 0], 4.6], [22.4, [0.6, 0.3, 0], 5.2], [28.0, [-0.5, 0.3, 0.3], 4.8], [33.4, [0, 0.4, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 16.9, dur: 1.0, lift: 0.4 }, { at: 27.6, dur: 2.4, stagger: 0.4, lift: 0.6 }],
     },
     {
@@ -65,7 +68,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'Read the card, and aim a note at the furnace itself.' },
         { at: 28.2, say: 'Omega accepts the record and fails. Our ending, not the dialogue\'s.' },
       ],
-      camera: [at(3, [0, 0.6, 7.6], [0, -0.6, 0], 5.4), at(14, [1.4, 0.4, 6.6], [0, -0.7, 0], 5.0), at(24, [-0.6, -0.2, 6.4], [0, -1.0, 0.2], 4.8), at(34, [0, 0.6, 7.8], [0, -0.7, 0], 5.6)],
+      camera: phonedAt([at(3, [0, 0.6, 7.6], [0, -0.6, 0], 5.4), at(14, [1.4, 0.4, 6.6], [0, -0.7, 0], 5.0), at(24, [-0.6, -0.2, 6.4], [0, -1.0, 0.2], 4.8), at(34, [0, 0.6, 7.8], [0, -0.7, 0], 5.6)], [[0, [0, -0.6, 0.2], 4.4], [23.0, [-0.6, -0.7, 0.2], 5.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 11.4, dur: 1.4, lift: 0.4 }, { at: 23.4, dur: 1.2, lift: 0.4 }],
     },
     {
@@ -77,7 +80,7 @@ export const PLAY = Object.freeze({
         { at: 17.0, say: 'Sweep twenty notes: a glass breaks only at its own note.' },
         { at: 22.6, say: 'Sound is data that also acts; a proof string never pushes.' },
       ],
-      camera: [at(3, [0, 0.8, 9.0], [0, -0.4, 0], 6.6), at(14, [-0.6, 0.4, 8.4], [0, -0.5, 0], 6.2), at(28, [0.6, 0.6, 8.0], [0.4, -0.5, 0], 6.0)],
+      camera: phonedAt([at(3, [0, 0.8, 9.0], [0, -0.4, 0], 6.6), at(14, [-0.6, 0.4, 8.4], [0, -0.5, 0], 6.2), at(28, [0.6, 0.6, 8.0], [0.4, -0.5, 0], 6.0)], [[0, [0, -0.3, 0], 6.4], [11.8, [0, -0.2, 0], 5.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 7.4, dur: 0.8, lift: 0.4 }, { at: 11.6, dur: 2.0, stagger: 0.4, lift: 0.6 }, { at: 19.6, dur: 0.8, lift: 0.4 }],
     },
   ],
@@ -89,18 +92,18 @@ const SETS = {
     const tip = [0.25 + 0.25 * Math.cos(cut * 9), TOP + 0.08, 0.55 + 0.12 * Math.sin(cut * 9)];
     return [
       ...table(TOP),
-      ...phonograph([-1.75, TOP, -0.05], { s: 1, shake, to: 1 }),
-      ...phonograph([1.85, TOP, 0.0], { s: 0.72, tint: '#7a6440', horn: true }),
-      ...phonograph([-1.75, TOP, -0.05], { s: 1.18, tint: '#c9a24a', from: 2 }),
+      ...phonograph([-1.75, TOP, -0.05], { s: 1, shake, to: 1, id: 'bp-player1' }),
+      ...phonograph([1.85, TOP, 0.0], { s: 0.72, tint: '#7a6440', horn: true, id: 'bp-crude' }),
+      ...phonograph([-1.75, TOP, -0.05], { s: 1.18, tint: '#c9a24a', from: 2, id: 'bp-player2' }),
       shards([-1.75, TOP, 0.1], { mat: 'brass', g: 600, spread: 1.1, from: 1, k: 1.5 }),
-      ...blueprint(0.15, 'PLAYER 1', { to: 2 }),
-      ...blueprint(0.15, 'PLAYER 2', { from: 2 }),
+      ...blueprint(0.15, 'PLAYER 1', { to: 2 }, 'bp-print1'),
+      ...blueprint(0.6, 'PLAYER 2', { from: 2 }, 'bp-print2'),
       { kind: 'disc', material: 'wax', channel: 2, tint: '#3a2c26', pos: [0.25, TOP + 0.03, 0.55], radius: 0.4, thick: 0.03, rot: [-Math.PI / 2, 0, 0], g: 90 },
       { kind: 'disc', material: 'gold', channel: 2, pos: [0.25, TOP + 0.05, 0.55], radius: 0.12, thick: 0.02, rot: [-Math.PI / 2, 0, 0], g: 30 },
       { kind: 'bar', material: 'brass', channel: 2, a: [0.15, 0.35, -0.7], b: tip, thick: 0.02, g: 40 },
       { kind: 'slab', material: 'stone', channel: 1, tint: '#2c2a2a', pos: [0.55, TOP + 0.3, 0.95], size: [1.2, 0.46, 0.08], from: 2, g: 80 },
       { kind: 'text', text: 'EVERY SOUND', font: 'serif', height: 0.17, material: 'gold', channel: 3, pos: [0.55, TOP + 0.3, 1.11], from: 2, g: 200 },
-      { kind: 'bar', material: 'rust', channel: 3, a: [0.15, TOP + 0.5, 1.14], b: [0.95, TOP + 0.1, 1.14], thick: 0.02, alpha: up(l, 34.0, 35.0), from: 2, g: 30 },
+      { kind: 'bar', material: 'rust', channel: 3, a: [0.15, TOP + 0.5, 1.012], b: [0.95, TOP + 0.1, 1.012], thick: 0.02, alpha: up(l, 34.0, 35.0), from: 2, g: 30 },
       ripples([1.85, TOP + 1.0, 0.2], { gaps: 4, rings: 3, g: 260, from: 1, dir: Math.PI / 2 }),
     ];
   }, (l, end) => [
@@ -115,15 +118,15 @@ const SETS = {
     const glow = 1 - up(l, 23.6, 24.6); const lensTurn = 0.4 * Math.sin(l * 0.9);
     return [
       { kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [0, -1.95, 0], size: [5.2, 0.1, 2.0], g: 160 },
-      { kind: 'slab', material: 'brass', channel: 1, pos: [0, BASE_Y - 0.3, 0], size: [1.7, 0.6, 1.0], g: 200 },
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#120c0a', pos: [0, BASE_Y - 0.32, 0.47], size: [0.7, 0.36, 0.08], g: 60 },
-      ...goblet([0, BASE_Y, 0], { s: 1.1, ...recast(0), to: 1 }),
-      ...goblet([0, BASE_Y, 0], { s: 1.1, ...recast(1), from: 1 }),
+      { id: 'om-furnace-body', kind: 'slab', material: 'brass', channel: 1, pos: [0, BASE_Y - 0.3, 0], size: [1.7, 0.6, 1.0], g: 200 },
+      { id: 'om-furnace-door', kind: 'slab', material: 'stone', channel: 1, tint: '#120c0a', pos: [0, BASE_Y - 0.32, 0.47], size: [0.7, 0.36, 0.08], g: 60 },
+      ...goblet([0, BASE_Y + SEAT, 0], { s: 1.1, ...recast(0), to: 1, id: 'om-glass0' }),
+      ...goblet([0, BASE_Y + SEAT, 0], { s: 1.1, ...recast(1), from: 1, id: 'om-glass1' }),
       { kind: 'cloud', material: 'fire', body: false, g: 360, k: 1.2 * Math.max(0.2, glow), to: 2, points: (j) => { const u = (j * 0.618) % 1; const a = (j * 0.7548) % 1; return [-0.28 + 0.56 * a, BASE_Y - 0.48 + 0.3 * u * (1 - Math.abs(a - 0.5)), 0.56]; } },
       { kind: 'cloud', material: 'ash', body: false, g: 260, k: 0.6, from: 2, points: (j) => { const u = (j * 0.618) % 1; const a = (j * 0.7548) % 1; return [-0.3 + 0.6 * a, BASE_Y - 0.5 + 0.08 * u, 0.58]; } },
-      { kind: 'bar', material: 'rust', channel: 3, a: [-0.5, BASE_Y - 0.05, 0.52], b: [0.1, BASE_Y - 0.58, 0.52], thick: 0.02, from: 2, g: 40 },
-      { kind: 'bar', material: 'brass', channel: 2, a: [0.7, BASE_Y, 0.2], b: [0.95, BASE_Y + 0.55, 0.3], thick: 0.03, g: 30 },
-      { kind: 'lens', material: 'glass', channel: 2, pos: [0.95, BASE_Y + 0.62, 0.35], radius: 0.16, thick: 0.08, rot: [0, -0.5 + lensTurn, 0], g: 60 },
+      { id: 'om-furnace-crack', kind: 'bar', material: 'rust', channel: 3, a: [-0.5, BASE_Y - 0.05, 0.52], b: [0.1, BASE_Y - 0.58, 0.52], thick: 0.02, from: 2, g: 40 },
+      { id: 'om-scan-arm', kind: 'bar', material: 'brass', channel: 2, a: [0.7, BASE_Y, 0.2], b: [0.95, BASE_Y + 0.55, 0.3], thick: 0.03, g: 30 },
+      { id: 'om-scan-lens', kind: 'lens', material: 'glass', channel: 2, pos: [0.95, BASE_Y + 0.62, 0.35], radius: 0.16, thick: 0.08, rot: [0, -0.5 + lensTurn, 0], g: 60 },
       { kind: 'slab', material: 'stone', channel: 1, tint: '#1c1816', pos: [0, -1.72, 0.75], size: [1.1, 0.3, 0.04], g: 60 },
       { kind: 'text', text: `${RECIPE.furnace} Hz`, font: 'mono', height: 0.17, material: 'gold', channel: 3, pos: [0, -1.72, 0.9], g: 160 },
       ripples([-2.4, BASE_Y + 0.8, 0], { rings: 4, g: 300, dir: 0, arc: Math.PI * 0.5, to: 2 }),
@@ -140,18 +143,21 @@ const SETS = {
   }),
   sound: set('sn', (l) => {
     const sweep = up(l, 5.6, 7.3); const hx = -3.0 + 6.0 * sweep; const hy = -0.2 - 0.15 * Math.sin(sweep * Math.PI);
+    // the hammer is swung by a hand the scene leaves out; through the glasses it blurs into grains (a fast swing)
+    const blur = 1 - 0.6 * up(l, 5.5, 5.9) * (1 - up(l, 7.0, 7.4));
+    const swung = 'a sledgehammer swung by a hand the scene leaves out';
     const out = [
       ...table(-1.0, { w: 5.6, tint: '#5a5048' }),
-      { kind: 'slab', material: 'iron', channel: 2, pos: [hx, hy, 0.2], size: [0.5, 0.36, 0.36], to: 2, g: 120 },
-      { kind: 'bar', material: 'iron', channel: 2, a: [hx, hy + 0.18, 0.2], b: [hx - 0.4, hy + 1.6, 0.2], thick: 0.05, to: 2, g: 50 },
+      { id: 'sn-hammer-head', kind: 'slab', material: 'iron', channel: 2, pos: [hx, hy, 0.2], size: [0.5, 0.36, 0.36], to: 2, alpha: blur, float: swung, g: 120 },
+      { id: 'sn-hammer-haft', kind: 'bar', material: 'iron', channel: 2, a: [hx, hy + 0.18, 0.2], b: [hx - 0.4, hy + 1.6, 0.2], thick: 0.05, to: 2, alpha: blur, float: swung, g: 50 },
       shards([0, -0.98, 0.1], { g: 360, spread: 2.4, from: 1, to: 2 }),
       shards([0.6, -0.98, 0.1], { g: 220, spread: 0.6, from: 3 }),
       ripples([-2.7, 0.1, 0.1], { rings: 4, g: 300, dir: 0, arc: Math.PI * 0.45, from: 2 }),
     ];
     BELLS.forEach((f, i) => {
       const x = -1.8 + i * 1.2; const s = 1.15 - i * 0.12;
-      out.push(...goblet([x, -1.0, 0], { s, to: 1 }));
-      out.push(...goblet([x, -1.0, 0], { s, from: 2, ...(i === 2 ? { to: 3 } : {}) }));
+      out.push(...goblet([x, -1.0 + SEAT, 0], { s, to: 1, id: `sn-glass${i}` }));
+      out.push(...goblet([x, -1.0 + SEAT, 0], { s, from: 2, ...(i === 2 ? { to: 3 } : {}), id: `sn-tuned${i}` }));
     });
     return out;
   }, (l, end) => {

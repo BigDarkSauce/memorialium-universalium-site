@@ -11,6 +11,7 @@ import { withModels } from '../dive-kit.js';
 import { build } from '../../core/cinema/timeline.js';
 import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
+import { phoned } from './ep05-play.js'; // a phone frame per caption on every camera key
 import { makeForms, on, fade, cam, grain, indexOf, part, P, every, figure } from './ep05-kit.js';
 import { fetchOf, foldOf, djinnAt, upTime, expandGod, noGarble, TYPED, grantTyped, typelessFixed, NOTE, cadence, restsAt } from '../../core/geb/recursion-cinema.js';
 
@@ -20,11 +21,17 @@ const LAMP_Y = [-1.45, 0.2, 1.55, 2.6];
 const LAMP_S = [1, 0.62, 0.4, 0.26];
 const LAMP_TINT = ['#c27a4a', '#c8ccd4', '#ffd36b', '#fff4c8'];
 const LAMP_X = -1.4;
-const LAMPS = Object.freeze([0, 1, 2].map((k) => Object.freeze({ id: `lamp${k}`, kind: 'bowl', material: k === 2 ? 'gold' : 'brass', tint: LAMP_TINT[k], channel: 2, pos: [LAMP_X, LAMP_Y[k] + 0.22 * LAMP_S[k], 0], radius: 0.62 * LAMP_S[k], depth: 0.3 * LAMP_S[k] })));
-const SPOUTS = Object.freeze([0, 1, 2].map((k) => Object.freeze({ id: `spout${k}`, kind: 'bar', material: k === 2 ? 'gold' : 'brass', tint: LAMP_TINT[k], channel: 2, a: [LAMP_X + 0.3 * LAMP_S[k], LAMP_Y[k] + 0.12 * LAMP_S[k], 0], b: [LAMP_X + 0.95 * LAMP_S[k], LAMP_Y[k] + 0.38 * LAMP_S[k], 0], thick: 0.07 * LAMP_S[k] })));
+// The copper lamp stands on its foot on the table; the higher lamps are held up by their djinns, drawn in smoke grains.
+const HELD = (k) => (k ? { float: 'held up by its djinn, a figure of smoke grains' } : {});
+const LAMPS = Object.freeze([0, 1, 2].map((k) => Object.freeze({ id: `lamp${k}`, kind: 'bowl', material: k === 2 ? 'gold' : 'brass', tint: LAMP_TINT[k], channel: 2, pos: [LAMP_X, LAMP_Y[k] + 0.22 * LAMP_S[k], 0], radius: 0.62 * LAMP_S[k], depth: 0.3 * LAMP_S[k], ...HELD(k) })));
+const SPOUTS = Object.freeze([0, 1, 2].map((k) => Object.freeze({ id: `spout${k}`, kind: 'bar', material: k === 2 ? 'gold' : 'brass', tint: LAMP_TINT[k], channel: 2, a: [LAMP_X + 0.3 * LAMP_S[k], LAMP_Y[k] + 0.12 * LAMP_S[k], 0], b: [LAMP_X + 0.95 * LAMP_S[k], LAMP_Y[k] + 0.38 * LAMP_S[k], 0], thick: 0.07 * LAMP_S[k], ...HELD(k) })));
+const CAFE_TOP = -1.75 + 0.1;
+const LAMP_FOOT = Object.freeze({ id: 'lamp0-foot', kind: 'disc', material: 'brass', tint: LAMP_TINT[0], channel: 2, pos: [LAMP_X, (CAFE_TOP + LAMP_Y[0] + 0.22 - 0.3) / 2, 0], radius: 0.22, thick: LAMP_Y[0] + 0.22 - 0.3 - CAFE_TOP, rot: [Math.PI / 2, 0, 0] });
 const DIAL_C = [2.3, 0.6, 0];
 const DIAL = Object.freeze({ id: 'dial', kind: 'disc', material: 'brass', channel: 1, pos: [DIAL_C[0], DIAL_C[1], -0.1], radius: 1.35, thick: 0.12 });
-const COVER = Object.freeze({ id: 'cover', kind: 'lens', material: 'glass', channel: 3, pos: [DIAL_C[0], DIAL_C[1], 0.05], radius: 1.32, thick: 0.12 });
+const COVER = Object.freeze({ id: 'cover', kind: 'lens', material: 'glass', channel: 3, pos: [DIAL_C[0], DIAL_C[1], 0.05], radius: 1.32, thick: 0.06 });
+/** The dial stands on two thin iron legs behind it, down to the floor. */
+const DIAL_LEGS = Object.freeze([-1, 1].map((k) => Object.freeze({ id: `dial-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'iron', tint: '#4a4440', channel: 1, a: [DIAL_C[0] + k * 0.3, DIAL_C[1] - 0.6, -0.16 - 0.028], b: [DIAL_C[0] + k * 0.3, -1.9, -0.36], thick: 0.025 })));
 /** The moment on the dial at local time: the errand runs from 4 s to 16 s of the scene. */
 const T0 = 4; const T1 = 16;
 const momentAt = (local) => Math.max(0, Math.min(1, (local - T0) / (T1 - T0)));
@@ -34,7 +41,7 @@ const GOD = (k) => Object.freeze({ id: `god${k}`, kind: 'text', text: expandGod(
 const smokeColumn = (count) => Array.from({ length: count }, (_, j) => { const u = grain(j, 101); const y = LAMP_Y[0] + u * 4.6; const w = 0.12 + 0.35 * (1 - u) * grain(j, 102); const a = grain(j, 103) * Math.PI * 2; return [LAMP_X + w * Math.cos(a) + 0.1 * Math.sin(y * 3), y, w * Math.sin(a)]; });
 
 // ---- the music box and Tumbolia ---------------------------------------------------------------------------------------------
-const BOX = Object.freeze({ id: 'box', kind: 'slab', material: 'brass', channel: 1, tint: '#8a6a3a', pos: [0, -1.3, -0.2], size: [4.4, 1.1, 1.6] });
+const BOX = Object.freeze({ id: 'box', kind: 'slab', material: 'brass', channel: 1, tint: '#8a6a3a', pos: [0, -1.32, -0.2], size: [4.4, 1.06, 1.6] });
 const DRUM_Y = -0.45; const DRUM = Object.freeze({ id: 'drum', kind: 'bar', material: 'brass', channel: 2, a: [-1.6, DRUM_Y, 0.1], b: [1.6, DRUM_Y, 0.1], thick: 0.32 });
 const COMB = Object.freeze({ id: 'comb', kind: 'grid', material: 'iron', channel: 2, xs: Array.from({ length: 12 }, (_, i) => -1.5 + i * 0.27), ys: [DRUM_Y + 0.36, DRUM_Y + 1.1], z: 0.1, thick: 0.03 });
 const PIN_X = Array.from({ length: 11 }, (_, i) => -1.4 + i * 0.27);
@@ -78,7 +85,7 @@ const SETS = {
 };
 
 // ---- the screenplay ---------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep05d5',
   title: 'Djinns, the crash and the groove',
   scenes: [
@@ -94,6 +101,7 @@ export const PLAY = Object.freeze({
         { at: 27.6, say: 'Most slips are harmless, and many cancel out.' },
       ],
       camera: [{ at: 0, ...cam(0.6, 0.8, 11.6, 0.6, 0.4, 8.6) }, { at: 9, ...cam(0.0, 1.6, 10.8, 0.5, 1.0, 8.6) }, { at: 18, ...cam(0.4, 1.4, 11.0, 0.6, 0.8, 8.6) }, { at: 32, ...cam(0.8, 0.8, 11.4, 0.6, 0.5, 8.6) }],
+      phone: [[0, [0.3, 0.6, 0], 7.4]],
       shots: [{ at: 0.4, key: 'lamps', dur: 3.2, stagger: 0.6, lift: 0.6 }, { at: 16.6, key: 'lamps:god', dur: 1.6, stagger: 0.3 }],
     },
     {
@@ -107,6 +115,7 @@ export const PLAY = Object.freeze({
         { at: 23.0, say: 'A typed wish cannot mention itself, so every one has an answer.' },
       ],
       camera: [{ at: 4, ...cam(0, 0.6, 9.4, 0, 0.3, 6.4) }, { at: 12, ...cam(0.4, 0.8, 11.0, 0, 0.3, 7.4) }, { at: 28, ...cam(0.2, 0.8, 9.8, 0, 0.4, 6.6) }],
+      phone: [[0, [0.2, 0.3, 0], 6.2]],
       shots: [{ at: 0.4, key: 'box', dur: 2.8, stagger: 0.5, lift: 0.5 }, { at: 10.0, key: 'tumbolia', dur: 2.4, stagger: 0.6, lift: 0.8 }, { at: 17.6, key: 'restart', dur: 2.6, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -120,10 +129,11 @@ export const PLAY = Object.freeze({
         { at: 23.6, say: 'No running back: the groove runs one way, like time.' },
       ],
       camera: [{ at: 4, ...cam(0, 0.6, 10.4, 0, 0.2, 7.2) }, { at: 28, ...cam(0.6, 0.4, 9.8, 0.4, 0.0, 7.4) }],
+      phone: [[0, [0, 0.2, 0], 6.6]],
       shots: [{ at: 0.4, key: 'groove:0', dur: 3.0, stagger: 0.5, lift: 0.5 }, { at: 5.2, key: 'groove:1', dur: 4.0, stagger: 0.3 }, { at: 14.6, key: 'groove:2', dur: 3.0, stagger: 0.3 }],
     },
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = indexOf(BUILT);
@@ -171,10 +181,10 @@ function labelsAt(scene, local) {
     const m = momentAt(local); const who = djinnAt(m);
     ['copper lamp', 'silver lamp', 'gold lamp'].forEach((t, k) => L(`l${k}`, t, [LAMP_X - 0.75, LAMP_Y[k] + 0.1, 0], { tone: who.djinn === k && m > 0 && m < 1 ? 'gold' : 'dim', alpha: end(2.0 + k * 0.5, 2.8 + k * 0.5) }));
     L('m', `moment ${m.toFixed(3)} · ${m <= 0 ? 'the Genie begins' : m >= 1 ? 'granted: exactly one moment' : who.phase === 'top' ? 'the top of the tower' : `${who.djinn < 3 ? NAMES[who.djinn] : `djinn ${who.djinn}`} ${who.phase === 'up' ? 'fetches' : 'folds back'}`}`, [DIAL_C[0], DIAL_C[1] + 1.65, 0], { tone: m >= 1 ? 'gold' : 'light', size: 'sm', alpha: end(3.6, 4.4) });
-    L('sum', `up: ${['1/4', '1/8', '1/16'].join(' + ')} + … = 1/2 · down the same: 1/2`, [DIAL_C[0], DIAL_C[1] - 1.65, 0], { alpha: end(12.0, 12.8) });
-    L('err', `each errand 1/2^n, half its own: one moment in all, not two`, [DIAL_C[0], DIAL_C[1] - 1.95, 0], { tone: 'dim', alpha: end(14.0, 14.8) });
+    L('sum', `up: ${['1/4', '1/8', '1/16'].join(' + ')} + … = 1/2 · down the same: 1/2`, [DIAL_C[0], DIAL_C[1] - 1.65, 0], { alpha: fade(local, 12.0, 12.8, 23.0, 23.4) });
+    L('err', `each errand 1/2ⁿ, half its own: one moment in all, not two`, [DIAL_C[0], DIAL_C[1] + 2.05, 0], { tone: 'dim', alpha: fade(local, 14.0, 14.8, 23.0, 23.4) });
     TICKS.forEach((t, i) => L(`t${i}`, frac(t), [DIAL_C[0] + 1.5 * Math.sin(2 * Math.PI * t), DIAL_C[1] + 1.5 * Math.cos(2 * Math.PI * t), 0.1], { tone: 'dim', size: 'xs', alpha: i < 4 ? fade(local, 5, 5.8, 11.6, 12) : 0 }));
-    L('p', `p = 1 in a million: none in a million links ${(noGarble(1e-6, 1e6) * 100).toFixed(0)}%, in a billion ${noGarble(1e-6, 1e9) < 1e-300 ? '0' : noGarble(1e-6, 1e9).toExponential(1)}`, [DIAL_C[0], DIAL_C[1] - 1.65, 0], { tone: 'ember', alpha: fade(local, 23.4, 24.2, 30.6, 31.2) });
+    L('p', `p = 1 in a million: none in a million links ${(noGarble(1e-6, 1e6) * 100).toFixed(0)}%, in a billion ${noGarble(1e-6, 1e9) < 1e-300 ? '0' : noGarble(1e-6, 1e9).toExponential(1)}`, [DIAL_C[0], DIAL_C[1] + 2.05, 0], { tone: 'ember', alpha: fade(local, 23.4, 24.2, 30.6, 31.2) });
   }
   if (scene.id === 'jam') {
     L('c1', 'granted → it is not granted', [0, 2.1, 0], { tone: 'ember', alpha: fade(local, 5.0, 5.8, 9.6, 10) }); L('c2', 'not granted → it is granted', [0, 1.75, 0], { tone: 'ember', alpha: fade(local, 6.2, 7.0, 9.6, 10) });
@@ -196,7 +206,7 @@ function bodiesAt(scene, local) {
   const key = current(scene, local)?.key;
   if (scene.id === 'lamps') {
     const s = solidity(local, 3.0, scene.dur + 0.05); const shown = [0.4, 5.2, 9.6]; const g = local < 18 ? 0 : local < 19.6 ? 1 : local < 21.2 ? 2 : 3;
-    return [on(CAFE, s), ...LAMPS.map((l, k) => on(l, Math.min(s, solidity(local, shown[k], scene.dur + 0.05)))), ...SPOUTS.map((l, k) => on(l, Math.min(s, solidity(local, shown[k], scene.dur + 0.05)))), on(DIAL, s), on(HAND(momentAt(local)), s), on(COVER, s), on(GOD(g), solidity(local, 17.8, scene.dur + 0.05))];
+    return [on(CAFE, s), ...LAMPS.map((l, k) => on(l, Math.min(s, solidity(local, shown[k], scene.dur + 0.05)))), ...SPOUTS.map((l, k) => on(l, Math.min(s, solidity(local, shown[k], scene.dur + 0.05)))), on(LAMP_FOOT, s), on(DIAL, s), ...DIAL_LEGS.map((x) => on(x, s)), on(HAND(momentAt(local)), s), on(COVER, s), on(GOD(g), solidity(local, 17.8, scene.dur + 0.05))];
   }
   if (scene.id === 'jam') {
     if (key === 'tumbolia') return [];

@@ -14,6 +14,7 @@ import { solidity, settle, sway } from '../../core/cinema/bodies.js';
 import { geometry } from '../../core/geb/index.js';
 import { READINGS, verdict, satisfiable, amplitude, BREAK, countedArea, inLune } from '../../core/geb/geometry-cinema.js';
 import { drift } from '../camera.js';
+import { chain } from '../../core/cinema/props.js';
 import { glyphPoints } from '../glyphs.js';
 import { makeFilm } from '../film.js';
 import { PLAY, INDEX, CREDIT, HOLD } from './ep04-play.js';
@@ -23,7 +24,8 @@ import { TRIANGLES, TRIO, SADDLE_GEO, PQ_GRID, bubbleAt, LUNE, SHELF, OMEGA, tri
 const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
 const deg = (x) => `${Math.round(x * 10) / 10}°`;
 const sumText = (angles) => `${angles.map(deg).join(' + ')} = ${deg(angles.reduce((a, b) => a + b, 0))}`;
-const GRID_CAMERA = Object.freeze({ pos: [0, 0.5, 10.6], look: [0, 0.4, 0], fov: 42, span: 10 });
+// the phone frames the whole grid with its row and column numbers and the reading above it
+const GRID_CAMERA = Object.freeze({ pos: [0, 0.5, 10.6], look: [0, 0.4, 0], fov: 42, span: 10, phone: Object.freeze({ look: [0.2, 0.0, 0], span: 9.8 }) });
 /** The notes the record plays to the goblet (Hz), and the glass's own note. */
 export const NOTES = Object.freeze([330, 440, 520, 580, 610]); export const GLASS_NOTE = 610;
 
@@ -44,11 +46,11 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
   function gridLabels(L, reading, a) {
     for (const s of PQ_GRID.sums) L(`s${s}`, `${s}`, [cellAt(s, 1)[0], cellAt(s, 1)[1] - 0.42, 0], { tone: 'dim', size: 'xs', alpha: a });
     for (const z of PQ_GRID.zs) L(`z${z}`, `${z}`, [cellAt(2, z)[0] - 0.55, cellAt(2, z)[1], 0], { tone: 'dim', size: 'xs', alpha: a });
-    L('ax', 'x + y →   z ↑', [cellAt(9, 1)[0] + 1.0, cellAt(9, 1)[1] - 0.42, 0], { tone: 'dim', size: 'xs', alpha: a });
+    L('ax', 'x + y →   z ↑', [cellAt(9, 1)[0] + 0.6, cellAt(9, 1)[1] - 0.95, 0], { tone: 'dim', size: 'xs', alpha: a });
     if (!reading) return;
     const v = verdict(reading);
     L('reading', `q read as “${READINGS[reading].says}”`, [cellAt(5, 9)[0] + 0.48, cellAt(5, 9)[1] + 0.5, 0], { tone: 'light', alpha: a });
-    L('v', `false theorems: ${v.falseTheorems} · true but unproved: ${v.trueNonTheorems}`, [cellAt(5, 9)[0] + 0.48, cellAt(5, 9)[1] + 0.92, 0], { tone: v.consistent ? (v.complete ? 'gold' : 'light') : 'ember', alpha: a });
+    L('v', `false theorems: ${v.falseTheorems} · true but unproved: ${v.trueNonTheorems}`, [cellAt(5, 9)[0] + 0.48, cellAt(5, 9)[1] + 1.0, 0], { tone: v.consistent ? (v.complete ? 'gold' : 'light') : 'ember', alpha: a });
   }
 
   function labelsAt(scene, local) {
@@ -81,7 +83,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       }
       case 'keystone': {
         const ks = archStone((ARCH.stones - 1) / 2, true);
-        L('fifth', 'the fifth', [ks.c[0], ks.c[1] + 0.7, 0], { tone: 'gold', alpha: end(16.4, 17.2) });
+        L('fifth', 'the fifth', [ks.c[0] + 1.25, ks.c[1] + 0.1, 0], { tone: 'gold', alpha: end(16.4, 17.2) });
         L('four', 'postulates 1 to 4: still standing', [0, ARCH.c[1] - 0.55, 0.4], { alpha: end(17.0, 17.8) });
         L('28', '28 propositions, no fifth needed', [0, ARCH.c[1] - 0.55, 0.4], { tone: 'dim', alpha: fade(local, 1.4, 2.2, 13.8, 14.4) });
         break;
@@ -105,12 +107,12 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         if (key === 'pair') {
           const a = scene.id === 'absolute' ? end(2.4, 3.2) : fade(local, 2.4, 3.2, 8.0, 8.6);
           L('page', 'the page', [PAIR.board.pos[0], PAIR.board.pos[1] - 2.25, 0], { alpha: a });
-          L('sphere', 'the sphere', [PAIR.globe.c[0], PAIR.globe.c[1] - PAIR.globe.R - 0.65, 0], { alpha: a });
+          L('sphere', 'the sphere', [PAIR.globe.c[0] - 1.2, PAIR.globe.c[1] - PAIR.globe.R - 0.1, 0], { alpha: a }); // beside the stand's post
           if (scene.id === 'absolute') {
             L('f4a', 'postulates 1 to 4: hold', [PAIR.board.pos[0], PAIR.board.pos[1] + 2.3, 0], { size: 'xs', alpha: end(1.6, 2.4) });
             L('f4b', 'postulates 1 to 4: hold', [PAIR.globe.c[0], PAIR.globe.c[1] + PAIR.globe.R + 0.6, 0], { size: 'xs', alpha: end(1.6, 2.4) });
             L('p5a', 'fifth: one parallel', [PAIR.board.pos[0], PAIR.board.pos[1] - 2.75, 0], { tone: 'gold', alpha: end(5.4, 6.2) });
-            L('p5b', 'fifth: no parallel', [PAIR.globe.c[0], PAIR.globe.c[1] - PAIR.globe.R - 1.15, 0], { tone: 'ember', alpha: end(5.8, 6.6) });
+            L('p5b', 'fifth: no parallel', [PAIR.globe.c[0], -2.3, 0], { tone: 'ember', alpha: end(5.8, 6.6) });
           }
         }
         break;
@@ -128,7 +130,8 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         CYCLE_ARROWS.forEach((p, i) => L(`b${i}`, 'b', p[6], { tone: 'gold', size: 'md', alpha: a, lang: 'zxx' }));
         const nums = satisfiable((x, y) => x > y, Array.from({ length: 21 }, (_, i) => i));
         L('chess', 'beats at chess: possible', [0, 3.0, 0], { tone: 'gold', alpha: fade(local, 6.4, 7.2, 9.8, 10.2) });
-        L('nums', `bigger than: ${nums} of ${21 ** 3} ways to pick T, Z, E from 0 to 20 work`, [0, 3.0, 0], { tone: 'ember', alpha: end(11.4, 12.2) });
+        L('nums', `bigger than: ${nums} of ${21 ** 3} ways to pick`, [0, 3.2, 0], { tone: 'ember', alpha: end(11.4, 12.2) });
+        L('nums2', 'T, Z, E from 0 to 20 work', [0, 2.8, 0], { tone: 'ember', alpha: end(11.4, 12.2) });
         break;
       }
       case 'terms':
@@ -148,14 +151,15 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       case 'girard': {
         const ang = globeAngles('tilt', GLOBE, end(3.6, 4.4));
         L('area', `counted ${TILT_AREA.toFixed(3)} · (A + B + C − π) R² = ${geometry.excessRad(ang).toFixed(3)}`, [0, GLOBE.c[1] + GLOBE.R + 0.95, 0], { tone: 'gold', alpha: end(12.0, 12.8) });
-        L('cover', 'three double lunes: the sphere once, the triangle and its twin three times', [0, GLOBE.c[1] + GLOBE.R + 0.5, 0], { tone: 'light', alpha: end(6.0, 6.8) });
+        L('cover', 'three double lunes: the sphere once,', [0, GLOBE.c[1] + GLOBE.R + 0.55, 0], { tone: 'light', alpha: end(6.0, 6.8) });
+        L('cover2', 'the triangle and its twin three times', [0, GLOBE.c[1] + GLOBE.R + 0.2, 0], { tone: 'light', alpha: end(6.0, 6.8) });
         break;
       }
       case 'shelf': case 'records': {
         const broken = brokenBy(key); const rec = scene.id === 'records' && key !== 'shelf' ? SHELF[broken.at(-1)] : null;
         SHELF_GLASS.forEach((g, k) => {
           L(`n${k}`, `${SHELF[k]} Hz`, [g.c[0], POOL_Y - 0.45, 0.4], { tone: broken.includes(k) ? 'ember' : 'light', size: 'xs', alpha: end(3.6, 4.4) });
-          if (rec) { const A = amplitude(rec, SHELF[k]); L(`a${k}`, `swings ${A.toFixed(1)}${A > BREAK ? ' · breaks' : ''}`, [g.c[0], g.c[1] + 1.55, 0], { tone: A > BREAK ? 'ember' : 'dim', size: 'xs', alpha: 1 }); }
+          if (rec) { const A = amplitude(rec, SHELF[k]); L(`a${k}`, `swings ${A.toFixed(1)}${A > BREAK ? ' · breaks' : ''}`, [g.c[0], g.c[1] + 1.55 + (k % 2) * 0.42, 0], { tone: A > BREAK ? 'ember' : 'dim', size: 'xs', alpha: 1 }); }
         });
         if (rec) L('rec', `a record cut at ${rec} Hz`, [0, 2.6, 0], { tone: 'gold', alpha: 1 });
         break;
@@ -192,9 +196,45 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     { id: `${id}-stem`, kind: 'bar', material: 'glass', channel: 2, solid, a: [g.c[0], g.c[1] - g.stem / 2, g.c[2]], b: [g.c[0], g.c[1] + g.stem / 2 - g.bowl * 0.8, g.c[2]], thick: 0.04 },
     { id: `${id}-foot`, kind: 'lens', material: 'glass', channel: 2, solid, pos: [g.c[0], g.c[1] - g.stem / 2 - 0.03, g.c[2]], radius: g.foot, thick: 0.06, rot: [Math.PI / 2, 0, 0] },
   ];
+  // ---- what holds things up: thin posts, legs and a hoist; nothing wider than the thing it holds -----------------------
+  const FLOOR_Y = -1.9;
+  const KEY_W = 0.8; // the keystone a little narrower than its neighbours, so it sits between them without cutting into them
+  /** The hoist that lifts the keystone: a thin iron post beside the arch, an arm over the keystone, a chain down to it. */
+  const HOIST = Object.freeze({ x: 3.5, y: 3.5 });
+  const hoist = (solid, keyTop) => [
+    { id: 'hoist-post', kind: 'bar', material: 'iron', channel: 2, solid, a: [HOIST.x, FLOOR_Y, -0.1], b: [HOIST.x, HOIST.y, -0.1], thick: 0.045 },
+    { id: 'hoist-arm', kind: 'bar', material: 'iron', channel: 2, solid, a: [HOIST.x, HOIST.y, -0.1], b: [-0.15, HOIST.y, -0.1], thick: 0.035 },
+    chain('hoist-chain', [0, HOIST.y - 0.03, -0.05], [0, keyTop + 0.012, -0.05], { material: 'iron', channel: 2, solid, thick: 0.012 }),
+  ];
+  /** A slate on an easel's two thin legs behind its lower edge, down to the floor (like props.board's legs), so they never cross the drawing. */
+  const easel = (id, b, solid) => [-1, 1].map((k) => ({ id: `${id}-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'wood', channel: 1, solid,
+    a: [b.pos[0] + k * b.size[0] * 0.36, b.pos[1] - b.size[1] / 2 + 0.25, b.pos[2] - b.size[2] / 2 - 0.045], b: [b.pos[0] + k * b.size[0] * 0.46, FLOOR_Y, b.pos[2] - 0.45], thick: 0.035 }));
+  /** A globe on a thin brass post and a round foot. */
+  const globeStand = (id, g, solid) => [
+    { id: `${id}-post`, kind: 'bar', material: 'brass', channel: 2, solid, a: [g.c[0], FLOOR_Y + 0.05, g.c[2]], b: [g.c[0], g.c[1] - g.R * 0.985 + 0.01, g.c[2]], thick: 0.05 },
+    { id: `${id}-foot`, kind: 'disc', material: 'brass', channel: 2, solid, pos: [g.c[0], FLOOR_Y + 0.025, g.c[2]], radius: 0.42, thick: 0.05, rot: [-Math.PI / 2, 0, 0] },
+  ];
+  /** The fabric is stretched over four thin wooden corner posts. */
+  const SADDLE_FOUR = [SADDLE[0][0], SADDLE[0].at(-1), SADDLE.at(-2)[0], SADDLE.at(-2).at(-1)];
+  const saddlePosts = (solid) => SADDLE_FOUR.map((p, i) => ({ id: `saddle-post${'ABCD'[i]}`, kind: 'bar', material: 'wood', channel: 3, solid, a: [p[0], FLOOR_Y, p[2]], b: [p[0], p[1] - 0.02, p[2]], thick: 0.035 }));
+  /** The spirit level on two thin iron posts, set between the grid's columns. */
+  const levelPosts = (solid) => [-2.18, 2.52].flatMap((x, i) => { const top = LEVEL.a[1] - LEVEL.thick; const s = i ? 'R' : 'L'; return [
+    { id: `levelstand-post${s}`, kind: 'bar', material: 'iron', channel: 2, solid, a: [x, FLOOR_Y, 0], b: [x, top - 0.06, 0], thick: 0.025 },
+    { id: `levelstand-cradle${s}`, kind: 'bar', material: 'iron', channel: 2, solid, a: [x - 0.22, top - 0.03, 0], b: [x + 0.22, top - 0.03, 0], thick: 0.03 }]; });
+  /** A glass's bowl (an egg of glass round its stem and foot) rests in a thin brass ring on three thin legs, an egg-cup
+   *  tripod under the bowl's lowest curve: bowl { pos, radius, thick } as the lens it is. */
+  const tripod = (id, bowl, solid) => {
+    const [x, y, z] = bowl.pos; const R = bowl.radius; const T = bowl.thick; const r = Math.min(0.22, R * 0.4); const t = 0.018;
+    const yc = y - T * Math.sqrt(1 - (r / R) ** 2) - t * 0.6;
+    return [
+      { id: `${id}-ring`, kind: 'ring', material: 'brass', channel: 2, solid, pos: [x, yc, z], radius: r, thick: t, rot: [Math.PI / 2, 0, 0] },
+      ...[0, 1, 2].map((i) => { const a = Math.PI / 2 + (i * 2 * Math.PI) / 3; return { id: `${id}-leg${i}`, kind: 'bar', material: 'brass', channel: 2, solid, a: [x + r * Math.cos(a), yc - t, z + r * Math.sin(a)], b: [x + (r + 0.3) * Math.cos(a), FLOOR_Y, z + (r + 0.3) * Math.sin(a)], thick: 0.016 }; }),
+    ];
+  };
+
   const level = (local, solid, reading) => {
     const x = sway(settle(1.7, bubbleAt(verdict(reading).falseTheorems), local, 1.1), local - 1.6, 0.05);
-    return [{ id: 'tube', kind: 'bar', material: 'glass', channel: 2, solid, a: LEVEL.a, b: LEVEL.b, thick: LEVEL.thick },
+    return [{ id: 'tube', kind: 'bar', material: 'glass', channel: 2, solid, a: LEVEL.a, b: LEVEL.b, thick: LEVEL.thick }, ...levelPosts(solid),
       { id: 'bubble', kind: 'spheres', material: 'glass', channel: 3, solid, radius: LEVEL.bubble, points: [[x, LEVEL.a[1] + 0.05, 0]] }];
   };
 
@@ -216,8 +256,9 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         for (let i = 0; i < ARCH.stones; i += 1) {
           const st = archStone(i, false);
           if (!st.key) { out.push({ id: `stone${i}`, kind: 'slab', material: 'stone', channel: 2, solid, pos: st.c, size: [w, h, d], rot: [0, 0, st.rot] }); continue; }
-          const o = archStone(i, true); const u = local < 14.6 ? 0 : settle(0, 1, local - 14.6, 1.6);
-          out.push({ id: 'keystone', kind: 'slab', material: 'stone', channel: 3, solid, pos: [st.c[0], st.c[1] + (o.c[1] - st.c[1]) * u, 0], size: [w, h, d], rot: [0, 0, sway(st.rot + (o.rot - st.rot) * u, local - 16.4, 0.04)] });
+          const o = archStone(i, true); const u = local < 14.6 ? 0 : settle(0, 1, local - 14.6, 1.6); const ky = st.c[1] + (o.c[1] - st.c[1]) * u;
+          out.push({ id: 'keystone', kind: 'slab', material: 'stone', channel: 3, solid, pos: [st.c[0], ky, 0], size: [KEY_W, h, d], rot: [0, 0, sway(st.rot + (o.rot - st.rot) * u, local - 16.4, 0.04)] });
+          out.push(...hoist(solidity(local, 13.6, scene.dur + 0.05) * (solid > 0 ? 1 : 0), ky + h / 2));
         }
         break;
       }
@@ -226,9 +267,10 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       case 'saddle':
         out.push({ id: 'fabric', kind: 'tubes', material: 'thread', channel: 3, solid: s, paths: SADDLE, thick: 0.02 });
         SADDLE_SIDES.forEach((p, i) => out.push({ id: `geo${i}`, kind: 'band', material: 'gold', channel: 3, solid: s, path: p, width: 0.07, twist: 0, closed: false }));
+        out.push(...saddlePosts(s));
         break;
       case 'absolute': case 'coda':
-        if (key === 'pair') out.push(slab(PAIR.board, s, 'board-s'), chalk([[PAIR_FLAT[0], PAIR_FLAT[1], PAIR_FLAT[2], PAIR_FLAT[0]]], s, 'tri-s'), ball(PAIR.globe, s, 'globe-s'), arcs(PAIR_ARCS, s, 'arcs-s'));
+        if (key === 'pair') out.push(slab(PAIR.board, s, 'board-s'), ...easel('pagestand', PAIR.board, s), chalk([[PAIR_FLAT[0], PAIR_FLAT[1], PAIR_FLAT[2], PAIR_FLAT[0]]], s, 'tri-s'), ball(PAIR.globe, s, 'globe-s'), ...globeStand('globestand', PAIR.globe, s), arcs(PAIR_ARCS, s, 'arcs-s'));
         break;
       case 'twopq': case 'complete': case 'choose': out.push(slab(BOARD, solidity(local, scene.id === 'twopq' ? 3.6 : scene.id === 'complete' ? 2.8 : -2, scene.id === 'complete' ? Infinity : scene.dur + 0.05))); break;
       case 'level': {
@@ -238,8 +280,8 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       }
       case 'cycle': {
         const solid = solidity(local, 3.4, scene.dur + 0.05);
-        for (const k of ['T', 'Z', 'E']) out.push({ id: `stone${k}`, kind: 'disc', material: 'stone', channel: 2, solid, pos: [...CYCLE_POS[k].slice(0, 2), -0.1], radius: 0.55, thick: 0.18 });
-        out.push({ id: 'arrows', kind: 'tubes', material: 'brass', channel: 3, solid, paths: CYCLE_ARROWS, thick: 0.04 });
+        for (const k of ['T', 'Z', 'E']) out.push({ id: `stone${k}`, kind: 'disc', material: 'stone', channel: 2, solid, pos: [...CYCLE_POS[k].slice(0, 2), -0.1], radius: 0.55, thick: 0.18, float: 'a diagram: the three theorems as stones in a ring' });
+        out.push({ id: 'arrows', kind: 'tubes', material: 'brass', channel: 3, solid, paths: CYCLE_ARROWS, thick: 0.04, float: 'a diagram: the arrows of b between the stones' });
         break;
       }
       case 'terms':
@@ -256,7 +298,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         SHELF_GLASS.forEach((g, k) => {
           if (broken.includes(k)) return;
           const solid = solidity(local, scene.id === 'shelf' ? 3.8 : -2, goingNext.includes(k) ? next.at + 0.05 : Infinity);
-          out.push(...glassBodies(g, solid, `g${k}`));
+          const gl = glassBodies(g, solid, `g${k}`); out.push(...gl, ...tripod(`g${k}rest`, gl[0], solid));
         });
         const last = broken.at(-1); const sh = current(scene, local) ?? { at: 0 };
         out.push({ id: 'pool', kind: 'water', material: 'water', channel: 1, solid: 1, pos: [0, POOL_Y, 0], radius: 10, ...(last !== undefined ? { ripple: [SHELF_GLASS[last].c[0], 0.3, t - local + sh.at, 0.8] } : {}) });
@@ -264,9 +306,9 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       }
       case 'omega': {
         const g = key === 'omega:b' ? OMEGA_GLASS.b : OMEGA_GLASS.a; const sh = current(scene, local); const next = scene.shots.find((x) => x.at > local);
-        if (sh && key !== 'omega:shards') out.push(...glassBodies(g, solidity(local, sh.at + sh.dur, next ? next.at + 0.05 : scene.dur + 0.05), 'og'));
+        if (sh && key !== 'omega:shards') { const gl = glassBodies(g, solidity(local, sh.at + sh.dur, next ? next.at + 0.05 : scene.dur + 0.05), 'og'); out.push(...gl, ...tripod('ogrest', gl[0], gl[0].solid)); }
         const breaks = scene.shots.filter((x) => x.key === 'omega:shards').map((x) => x.at);
-        TALLY.forEach((p, k) => out.push({ id: `tally${k}`, kind: 'tubes', material: 'chalk', channel: 3, solid: breaks[k] === undefined ? 0 : solidity(local, breaks[k] + 0.6, scene.dur + 0.05), paths: [p], thick: 0.05, straight: true }));
+        TALLY.forEach((p, k) => out.push({ id: `tally${k}`, kind: 'tubes', material: 'chalk', channel: 3, solid: breaks[k] === undefined ? 0 : solidity(local, breaks[k] + 0.6, scene.dur + 0.05), paths: [p], thick: 0.05, straight: true, float: 'a diagram: the tally of broken glasses, one chalk stroke each' }));
         out.push({ id: 'pool', kind: 'water', material: 'water', channel: 1, solid: 1, pos: [0, POOL_Y, 0], radius: 10 });
         break;
       }
@@ -277,6 +319,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         out.push({ id: 'bowl', kind: 'lens', material: 'glass', channel: 2, solid, pos: [c[0] + dx, c[1] + stem / 2, c[2]], radius: bowl, thick: bowl * 1.7, rot: [Math.PI / 2, 0, 0] });
         out.push({ id: 'stem', kind: 'bar', material: 'glass', channel: 2, solid, a: [c[0] + dx * 0.5, c[1] - stem / 2, c[2]], b: [c[0] + dx, c[1] + stem / 2 - bowl * 0.8, c[2]], thick: 0.05 });
         out.push({ id: 'foot', kind: 'lens', material: 'glass', channel: 2, solid, pos: [c[0], c[1] - stem / 2 - 0.05, c[2]], radius: foot, thick: 0.08, rot: [Math.PI / 2, 0, 0] });
+        out.push(...tripod('gobletrest', { pos: [c[0], c[1] + stem / 2, c[2]], radius: bowl, thick: bowl * 1.7 }, solid));
         break;
       }
       default: break;
@@ -293,7 +336,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     return {
       from: F.get(`pq2:${p}`), to: F.get(`pq2:${r}`), fromKey: `pq2:${p}`, toKey: `pq2:${r}`,
       mix, lift: 0.3, stagger: 0.3, jitter: 1, time, size: 6, glow: 1,
-      camera: drift(GRID_CAMERA, time, 0.5), labels, bodies: [slab(BOARD, 1)],
+      camera: { ...drift(GRID_CAMERA, time, 0.5), phone: { ...GRID_CAMERA.phone, weight: 1, hold: true } }, labels, bodies: [slab(BOARD, 1)],
     };
   }
   return play === PLAY ? { ...film, hold: HOLD, holdFrame } : film;

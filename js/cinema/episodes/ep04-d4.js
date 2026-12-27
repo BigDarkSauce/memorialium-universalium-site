@@ -11,9 +11,11 @@
 import { withModels } from '../dive-kit.js';
 import { span } from '../../core/cinema/timeline.js';
 import { strings, READ, pqTheorem, pqString, axiomsOnly, swing, breaks, LIMIT, bach, PLAYERS, verdictOf, recordFor, play } from '../../core/geb/consistency-cinema.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
 import { set, lab, at, board } from './ep01-parts.js';
-import { phonograph, goblet, table, ripples, shards } from './ep04-parts.js';
+import { phonograph, goblet, table, ripples, shards, SEAT } from './ep04-parts.js';
+import { up as onRods, withRods } from './ep01-stand.js';
 
 const up = (l, a, b) => span(l, a, b);
 
@@ -50,7 +52,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'Explicit: the mapping is so short or familiar we look through it.' },
         { at: 28.2, say: 'Language is a looser isomorphism: many senses, context, a brain.' },
       ],
-      camera: [at(3, [0, 0.8, 9.0], [0, 0.0, 0], 6.8), at(14, [-0.9, 0.4, 7.0], [-1.1, -0.2, 0], 5.2), at(24, [0.6, 0.8, 8.4], [0.4, 0.0, 0], 6.4), at(34, [0, 0.9, 9.0], [0, 0.0, 0], 6.8)],
+      camera: phonedAt([at(3, [0, 0.8, 9.0], [0, 0.0, 0], 6.8), at(14, [-0.9, 0.4, 7.0], [-1.1, -0.2, 0], 5.2), at(24, [0.6, 0.8, 8.4], [0.4, 0.0, 0], 6.4), at(34, [0, 0.9, 9.0], [0, 0.0, 0], 6.8)], [[0, [-0.3, 0, 0], 6.6], [6.2, [1.6, 0.4, 0], 3.2], [11.8, [-0.3, 0, 0], 6.6], [23.0, [0.3, -0.3, 0.2], 5.0], [28.6, [-0.3, 0, 0], 6.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 12.0, dur: 1.6, lift: 0.4 }, { at: 20.2, dur: 1.6, lift: 0.4 }],
     },
     {
@@ -63,7 +65,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'In German, B is B flat and H is B natural.' },
         { at: 28.2, say: 'B flat, A, C, B: the glass tuned to B breaks on H.' },
       ],
-      camera: [at(3, [0, 0.9, 9.2], [0, -0.1, 0], 6.8), at(12, [1.0, 0.5, 7.6], [0.9, -0.3, 0], 5.6), at(22, [0.2, 0.8, 8.6], [0.4, -0.1, 0], 6.4), at(34, [0.8, 0.5, 7.6], [0.8, -0.3, 0], 5.6)],
+      camera: phonedAt([at(3, [0, 0.9, 9.2], [0, -0.1, 0], 6.8), at(12, [1.0, 0.5, 7.6], [0.9, -0.3, 0], 5.6), at(22, [0.2, 0.8, 8.6], [0.4, -0.1, 0], 6.4), at(34, [0.8, 0.5, 7.6], [0.8, -0.3, 0], 5.6)], [[0, [-2.0, -0.2, 0], 3.6], [6.2, [0.3, -0.1, 0], 5.0], [17.6, [-0.6, -0.3, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 12.4, dur: 0.8, lift: 0.4 }, { at: 17.2, dur: 2.4, stagger: 0.4, lift: 0.6 }, { at: 27.4, dur: 0.8, lift: 0.4 }],
     },
     {
@@ -76,7 +78,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'Low fidelity is safe but incomplete; a perfect player is impossible.' },
         { at: 28.2, say: 'In Gödel nothing breaks: a truth simply goes unproved.' },
       ],
-      camera: [at(3, [0, 1.2, 9.4], [-0.3, 0.2, 0], 7.0), at(14, [-0.6, 0.9, 8.2], [-0.5, 0.3, 0], 6.6), at(24, [0.6, 0.6, 8.4], [0.4, -0.3, 0], 6.2), at(34, [0, 1.0, 9.4], [-0.3, 0.0, 0], 7.0)],
+      camera: phonedAt([at(3, [0, 1.2, 9.4], [-0.3, 0.2, 0], 7.0), at(14, [-0.6, 0.9, 8.2], [-0.5, 0.3, 0], 6.6), at(24, [0.6, 0.6, 8.4], [0.4, -0.3, 0], 6.2), at(34, [0, 1.0, 9.4], [-0.3, 0.0, 0], 7.0)], [[0, [-0.6, 0.5, -0.2], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 0.8, lift: 0.4 }, { at: 14.6, dur: 1.6, lift: 0.5 }, { at: 20.6, dur: 0.8, lift: 0.4 }, { at: 28.4, dur: 2.0, lift: 0.6 }],
     },
     {
@@ -89,7 +91,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'The romantic reading: the drawing hand stands outside every map.' },
         { at: 28.2, say: 'Yet a machine\'s arm can map the hand too. Minds stay an open question.' },
       ],
-      camera: [at(3, [0, 2.8, 7.6], [0, -0.8, 0], 6.4), at(14, [0.6, 3.6, 5.0], [0.4, -0.9, 0], 4.6), at(24, [-1.2, 2.4, 7.2], [-0.4, -0.6, 0], 6.4), at(34, [0.6, 2.8, 7.8], [0.0, -0.6, 0], 6.8)],
+      camera: phonedAt([at(3, [0, 2.8, 7.6], [0, -0.8, 0], 6.4), at(14, [0.6, 3.6, 5.0], [0.4, -0.9, 0], 4.6), at(24, [-1.2, 2.4, 7.2], [-0.4, -0.6, 0], 6.4), at(34, [0.6, 2.8, 7.8], [0.0, -0.6, 0], 6.8)], [[0, [0, -0.7, 0], 5.0], [11.8, [0.8, -0.7, 0.3], 3.0], [17.4, [0, -0.7, 0], 5.0], [23.0, [-1.9, -0.6, 0.4], 3.8], [28.6, [-2.0, -0.3, -0.3], 4.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 11.6, dur: 2.0, stagger: 0.4, lift: 0.5 }, { at: 27.8, dur: 1.6, lift: 0.5 }],
     },
   ],
@@ -107,21 +109,24 @@ const SETS = {
     return [
       { kind: 'slab', material: 'stone', channel: 1, tint: '#4a4440', pos: [JAR[0], -1.35, 0], size: [2.2, 1.0, 1.4], g: 220 },
       { kind: 'spheres', material: 'glass', channel: 2, points: [[JAR[0], JAR[1] + 0.1, JAR[2]]], radius: 0.95, g: 260 },
-      { kind: 'bowl', material: 'brass', channel: 2, pos: [JAR[0], JAR[1] + 0.55, JAR[2]], radius: 0.42, depth: 0.5, rot: [Math.PI, 0, 0], g: 120 },
-      { kind: 'bar', material: 'brass', channel: 2, a: [JAR[0], JAR[1] + 0.5, JAR[2]], b: cl, thick: 0.02, g: 30 },
-      { kind: 'spheres', material: 'brass', channel: 2, points: [cl], radius: 0.07, g: 30 },
-      { kind: 'bar', material: 'iron', channel: 2, a: [JAR[0] - 0.9, -0.85, 0.2], b: [JAR[0] - 1.6, -0.85, 0.2], thick: 0.05, g: 40 },
-      { kind: 'slab', material: 'iron', channel: 2, pos: [JAR[0] - 1.75, -0.35, 0.2], size: [0.3, 1.0, 0.3], g: 80 },
-      { kind: 'bar', material: 'iron', channel: 2, a: [JAR[0] - 1.75, 0.15, 0.2], b: [JAR[0] - 1.75, 0.55 + 0.25 * Math.sin(l * 3) * up(l, 11.6, 12.2) * (1 - up(l, 19.6, 20.2)), 0.2], thick: 0.04, g: 30 },
+      { id: 'bj-bell-dome', kind: 'bowl', material: 'brass', channel: 2, pos: [JAR[0], JAR[1] + 0.55, JAR[2]], radius: 0.42, depth: 0.5, rot: [Math.PI, 0, 0], g: 120 },
+      // the bell hangs from the jar's crown on a thin brass hook; the clapper swings from the hook's foot
+      { id: 'bj-bell-hook', kind: 'bar', material: 'brass', channel: 2, a: [JAR[0], JAR[1] + 1.0, JAR[2]], b: [JAR[0], JAR[1] + 0.5, JAR[2]], thick: 0.015, g: 16 },
+      { id: 'bj-bell-clapper', kind: 'bar', material: 'brass', channel: 2, a: [JAR[0], JAR[1] + 0.5, JAR[2]], b: cl, thick: 0.02, g: 30 },
+      { id: 'bj-bell-ball', kind: 'spheres', material: 'brass', channel: 2, points: [cl], radius: 0.07, g: 30 },
+      { id: 'bj-pump-pipe', kind: 'bar', material: 'iron', channel: 2, a: [JAR[0] - 1.13, -0.85, 0.2], b: [JAR[0] - 1.6, -0.85, 0.2], thick: 0.05, g: 40 },
+      { id: 'bj-pump-body', kind: 'slab', material: 'iron', channel: 2, pos: [JAR[0] - 1.75, -0.35, 0.2], size: [0.3, 1.0, 0.3], g: 80 },
+      ...[-1, 1].map((k) => ({ id: `bj-pump-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'iron', channel: 2, a: [JAR[0] - 1.75 + k * 0.11, -0.85, 0.2], b: [JAR[0] - 1.75 + k * 0.16, -1.9, 0.2], thick: 0.022, g: 16 })),
+      { id: 'bj-pump-rod', kind: 'bar', material: 'iron', channel: 2, a: [JAR[0] - 1.75, 0.15, 0.2], b: [JAR[0] - 1.75, 0.55 + 0.25 * Math.sin(l * 3) * up(l, 11.6, 12.2) * (1 - up(l, 19.6, 20.2)), 0.2], thick: 0.04, g: 30 },
       { kind: 'cloud', material: 'smoke', body: false, g: 300, k: 0.35, to: 1, points: (j) => { const a = j * 2.39996; const r = 0.8 * Math.cbrt((j * 0.618) % 1); const z = ((j * 0.7548) % 1) * 2 - 1; const q = Math.sqrt(1 - z * z); return [JAR[0] + r * q * Math.cos(a), JAR[1] + 0.1 + r * z, r * q * Math.sin(a)]; } },
       { kind: 'cloud', material: 'smoke', body: false, g: 300, k: 0.35, from: 2, points: (j) => { const a = j * 2.39996; const r = 0.8 * Math.cbrt((j * 0.618) % 1); const z = ((j * 0.7548) % 1) * 2 - 1; const q = Math.sqrt(1 - z * z); return [JAR[0] + r * q * Math.cos(a), JAR[1] + 0.1 + r * z, r * q * Math.sin(a)]; } },
       ripples([JAR[0], JAR[1] + 0.3, 0.4], { rings: 3, r0: 1.05, dr: 0.25, g: 280, arc: Math.PI * 0.8, dir: Math.PI / 2, to: 1 }),
       ripples([JAR[0], JAR[1] + 0.3, 0.4], { rings: 3, r0: 1.05, dr: 0.25, g: 280, arc: Math.PI * 0.8, dir: Math.PI / 2, from: 2 }),
-      ...board([1.6, 0.95, 0], ['--p---q-----'], { h: 0.26, ink: 'chalk', mat: 'stone' }),
-      { kind: 'tubes', material: 'thread', channel: 3, paths: [[[1.6, 0.62, 0.1], [1.6, 0.0, 0.1]]], thick: 0.02, g: 60 },
-      ...board([1.6, -0.3, 0], ['2 + 3 = 5'], { h: 0.26, ink: 'gold', mat: 'iron' }),
+      ...withRods('bj', [...onRods(board([1.6, 0.95, 0], ['--p---q-----'], { h: 0.26, ink: 'chalk', mat: 'stone' }), { spread: 0.4 }),
+        { kind: 'tubes', material: 'thread', channel: 3, paths: [[[1.6, 0.62, 0.1], [1.6, 0.0, 0.1]]], thick: 0.02, g: 60 },
+        ...onRods(board([1.6, -0.3, 0], ['2 + 3 = 5'], { h: 0.26, ink: 'gold', mat: 'iron' }), { spread: 0.3 })]),
       { kind: 'text', text: 'bell', font: 'serif', height: 0.34, material: 'chalk', channel: 3, pos: [1.6, -1.1, 0.4], g: 300 },
-      { kind: 'tubes', material: 'thread', channel: 3, paths: [[[1.2, -1.05, 0.4], [0.9, -1.2, 0.5], [0.6, -0.95, 0.6], [0.3, -0.7, 0.6], [-0.35, -0.3, 0.6]]], thick: 0.02, alpha: Math.max(0.15, air), g: 90 },
+      { kind: 'tubes', material: 'thread', channel: 3, paths: [[[1.2, -1.05, 0.4], [0.9, -1.2, 0.5], [0.6, -0.95, 0.6], [0.3, -0.7, 0.6], [-0.35, -0.3, 0.6]]], thick: 0.02, alpha: Math.max(0.15, air), float: 'a diagram: a thread drawn from the word to the bell it names', g: 90 },
     ];
   }, (l, end) => [
     lab('one', `one link · ${S27.length} strings, ${TRUE27} true, theorems the same ${S27.filter((s) => pqTheorem(...s)).length}`, [1.6, 1.6, 0], { tone: 'gold', size: 'xs', alpha: up(l, 6.2, 6.8) * (1 - up(l, 22.4, 23.0)) }),
@@ -134,17 +139,17 @@ const SETS = {
     const hNote = noteAt(l); const hShake = 0.05 * Math.sin(l * 50) * (hNote === 3 ? up(l, 27.0, 27.4) : 0);
     return [
       ...table(-1.0, { w: 6.4 }),
-      ...phonograph([-2.1, -1.0, 0], { s: 0.95, to: 2 }),
-      ...goblet([0.6 + shake, -1.0, 0], { s: 1.0, to: 1 }),
+      ...phonograph([-2.1, -1.0, 0], { s: 0.95, to: 2, id: 'lv-player' }),
+      ...goblet([0.6 + shake, -1.0 + SEAT, 0], { s: 1.0, to: 1, id: 'lv-glass600' }),
       shards([0.6, -0.98, 0.1], { from: 1, to: 2, g: 280 }),
-      ...goblet([2.0 + tremble, -1.0, 0], { s: 1.15, to: 2 }),
+      ...goblet([2.0 + tremble, -1.0 + SEAT, 0], { s: 1.15, to: 2, id: 'lv-glass440' }),
       ripples([-1.2, 0.3, 0], { rings: 4, g: 300, dir: 0, arc: Math.PI * 0.5, to: 2 }),
       // the goblet of B-A-C-H: letters on a brass plate, a bow, the glass tuned to B
-      ...goblet([0.9 + hShake, -1.0, 0], { s: 1.2, wide: 1.1, from: 2, to: 3 }),
+      ...goblet([0.9 + hShake, -1.0 + SEAT, 0], { s: 1.2, wide: 1.1, from: 2, to: 3, id: 'lv-glassB' }),
       shards([0.9, -0.98, 0.1], { from: 3, g: 300 }),
       ...['B', 'A', 'C', 'H'].flatMap((ch, i) => [
-        { kind: 'slab', material: 'stone', channel: 1, tint: '#2a2624', pos: [-2.4 + i * 0.6, -0.7, 0.3], size: [0.5, 0.5, 0.12], from: 2, g: 40 },
-        { kind: 'text', text: ch, font: 'serif', height: 0.34, material: 'gold', channel: 3, pos: [-2.4 + i * 0.6, -0.73, 0.48], from: 2, g: 260 },
+        { kind: 'slab', material: 'stone', channel: 1, tint: '#2a2624', pos: [-2.4 + i * 0.6, -0.75, 0.3], size: [0.5, 0.5, 0.12], from: 2, g: 40 },
+        { kind: 'text', text: ch, font: 'serif', height: 0.34, material: 'gold', channel: 3, pos: [-2.4 + i * 0.6, -0.78, 0.48], from: 2, g: 260 },
       ]),
       ripples([-0.6, -0.3, 0.3], { rings: 3, g: 240, dir: 0, arc: Math.PI * 0.5, from: 2 }),
     ];
@@ -164,40 +169,46 @@ const SETS = {
   chart: set('ch', (l) => {
     const lit = (i) => up(l, 5.8 + i * 1.6, 6.4 + i * 1.6);
     const out = [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#3a3634', pos: [-1.55, 0.75, -0.2], size: [3.1, 2.5, 0.14], g: 260 },
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#4a3a30', pos: [0.9, -1.15, 0], size: [5.6, 0.16, 1.2], g: 200 },
+      // the chart stands behind the table on two thin iron rods; the table on two stone legs
+      { id: 'ch-chart-slate', kind: 'slab', material: 'stone', channel: 1, tint: '#3a3634', pos: [-1.55, 0.75, -0.55], size: [3.1, 2.5, 0.14], g: 260 },
+      ...[-1, 1].map((k) => ({ id: `ch-chart-rod${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'iron', channel: 1, tint: '#4a4440', a: [-1.55 + k * 1.1, 0.0, -0.648], b: [-1.55 + k * 1.1, -1.9, -0.648], thick: 0.022, g: 18 })),
+      { id: 'ch-table-top', kind: 'slab', material: 'stone', channel: 1, tint: '#4a3a30', pos: [0.9, -1.15, 0], size: [5.6, 0.16, 1.2], g: 200 },
+      ...[-1, 1].map((k) => ({ id: `ch-table-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'stone', channel: 1, tint: '#4a3a30', a: [0.9 + k * 2.5, -1.23, 0.3], b: [0.9 + k * 2.5, -1.9, 0.3], thick: 0.09, g: 40 })),
       shards([1.3, -1.05, 0.1], { from: 1, to: 2, g: 240 }),
       shards([1.3, -1.05, 0.1], { from: 3, to: 4, g: 240 }),
-      ...goblet([1.3, -1.07, 0], { s: 0.95, to: 1 }),
-      ...goblet([1.3, -1.07, 0], { s: 1.05, wide: 1.2, tall: 0.8, from: 2, to: 3 }),
-      ...goblet([1.3, -1.07, 0], { s: 1.05, wide: 1.2, tall: 0.8, from: 4 }),
-      ...goblet([0.3, -1.07, 0], { s: 1.15 }), ...goblet([2.3, -1.07, 0], { s: 0.8 }),
-      ...phonograph([-1.4, -1.07, 0.3], { s: 0.6, horn: false }),
+      ...goblet([1.3, -1.07 + SEAT, 0], { s: 0.95, to: 1, id: 'ch-glass3' }),
+      ...goblet([1.3, -1.07 + SEAT, 0], { s: 1.05, wide: 1.2, tall: 0.8, from: 2, to: 3, id: 'ch-retuned' }),
+      ...goblet([1.3, -1.07 + SEAT, 0], { s: 1.05, wide: 1.2, tall: 0.8, from: 4, id: 'ch-retuned2' }),
+      ...goblet([0.3, -1.07 + SEAT, 0], { s: 1.15, id: 'ch-glass1' }), ...goblet([2.3, -1.07 + SEAT, 0], { s: 0.8, id: 'ch-glass5' }),
+      ...phonograph([-1.4, -1.07, 0.3], { s: 0.6, horn: false, id: 'ch-player' }),
     ];
     CHART.forEach(([a, b], i) => {
       const y = 1.7 - i * 0.32;
-      out.push({ kind: 'text', text: `${a.padEnd(11)}${b}`, font: 'mono', height: 0.17, align: 'left', material: lit(i) > 0.5 ? 'gold' : 'chalk', channel: 3, pos: [-2.95, y, -0.0], alpha: 0.35 + 0.65 * lit(i), g: 300, grains: false });
+      out.push({ kind: 'text', text: `${a.padEnd(11)}${b}`, font: 'mono', height: 0.17, align: 'left', material: lit(i) > 0.5 ? 'gold' : 'chalk', channel: 3, pos: [-2.95, y, -0.4], alpha: 0.35 + 0.65 * lit(i), g: 300, grains: false });
     });
     return out;
   }, (l, end) => [
-    lab('cut', 'record cut at the third glass\'s note', [1.3, 0.6, 0], { tone: 'light', size: 'xs', alpha: up(l, 6.0, 6.6) * (1 - up(l, 11.0, 11.6)) }),
-    lab('again', 'retuned: a new record breaks it too', [1.3, 0.6, 0], { tone: 'ember', size: 'xs', alpha: up(l, 17.2, 17.8) * (1 - up(l, 22.4, 23.0)) }),
-    lab('three', `${PLAYERS.filter((p) => verdictOf(p).own === 'broken').length} strong players break · ${PLAYERS.filter((p) => play(p, recordFor(p)) === 'missed').length} weak ones miss · 0 perfect`, [0.6, 1.95, 0], { tone: 'gold', size: 'xs', alpha: up(l, 22.8, 23.4) * (1 - up(l, 28.0, 28.6)) }),
-    lab('stand', 'still standing: true, but not derivable here', [0.6, 1.9, 0], { tone: 'gold', size: 'xs', alpha: up(l, 30.4, 31.0) * end(0) }),
-    lab('fugue', 'Art of the Fugue stops as B-A-C-H enters: a question', [-0.4, -1.75, 0.6], { tone: 'light', size: 'xs', alpha: up(l, 29.0, 29.6) * end(0) }),
+    lab('cut', 'record cut at the third glass\'s note', [1.3, 2.35, 0], { tone: 'light', size: 'xs', alpha: up(l, 6.0, 6.6) * (1 - up(l, 11.0, 11.6)) }),
+    lab('again', 'retuned: a new record breaks it too', [1.3, 2.35, 0], { tone: 'ember', size: 'xs', alpha: up(l, 17.2, 17.8) * (1 - up(l, 22.4, 23.0)) }),
+    lab('three', `${PLAYERS.filter((p) => verdictOf(p).own === 'broken').length} strong players break · ${PLAYERS.filter((p) => play(p, recordFor(p)) === 'missed').length} weak ones miss · 0 perfect`, [0.6, 2.75, 0], { tone: 'gold', size: 'xs', alpha: up(l, 22.8, 23.4) * (1 - up(l, 28.0, 28.6)) }),
+    lab('stand', 'still standing: true, but not derivable here', [0.6, 2.75, 0], { tone: 'gold', size: 'xs', alpha: up(l, 30.4, 31.0) * end(0) }),
+    lab('fugue', 'Art of the Fugue stops as B-A-C-H enters: a question', [-0.4, -2.05, 0.6], { tone: 'light', size: 'xs', alpha: up(l, 29.0, 29.6) * end(0) }),
   ]),
   expect: set('ex', (l) => {
     const draw = up(l, 11.6, 16.0);
     const out = [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#5a4636', pos: [0, -0.8, 0], size: [4.6, 0.2, 2.8], g: 300 },
+      { id: 'ex-table-top', kind: 'slab', material: 'stone', channel: 1, tint: '#5a4636', pos: [0, -0.8, 0], size: [4.6, 0.2, 2.8], g: 300 },
+      ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, k]) => ({ id: `ex-table-leg${i < 0 ? 'L' : 'R'}${k < 0 ? 'B' : 'F'}`, kind: 'bar', material: 'stone', channel: 1, tint: '#5a4636', a: [i * 2.0, -0.9, k * 1.1], b: [i * 2.0, -1.9, k * 1.1], thick: 0.07, g: 30 })),
       { kind: 'text', text: 'ROOM', font: 'serif', height: 0.3, material: 'chalk', channel: 3, pos: [-1.3, -0.64, -0.6], rot: [-Math.PI / 2, 0, 0], g: 300 },
       ...edges(nest(0), { thick: 0.03, g: 50 }),
       ...[1, 2, 3].flatMap((k) => edges(nest(k), { thick: 0.028 / (k + 0.4), g: 30, from: 1, alpha: up(l, 11.6 + k, 12.4 + k) })),
       ...edges(nest(4), { thick: 0.006, g: 20, from: 1, alpha: up(l, 15.6, 16.4) }),
       { kind: 'cloud', material: 'ash', body: false, g: 420, k: 1.3, points: (j) => { const a = j * 2.39996; const r = 0.35 * Math.sqrt((j * 0.618) % 1); return [-2.6 + r * Math.cos(a), -0.55 + 0.1 * ((j * 0.7548) % 1), 1.0 + r * Math.sin(a)]; } },
-      { kind: 'bar', material: 'brass', channel: 2, a: [-2.9, -0.7, -1.4], b: [-2.6, 0.4, -1.0], thick: 0.05, from: 2, g: 40 },
-      { kind: 'bar', material: 'brass', channel: 2, a: [-2.6, 0.4, -1.0], b: [-2.55, -0.45, 0.6], thick: 0.04, from: 2, g: 40 },
-      { kind: 'gear', material: 'brass', channel: 2, pos: [-2.6, 0.4, -1.0], radius: 0.18, teeth: 8, angle: l * 0.8, thick: 0.08, from: 2, g: 60 },
+      // the machine's arm stands on a thin brass post beside the table
+      { id: 'ex-arm-post', kind: 'bar', material: 'brass', channel: 2, a: [-2.9, -0.7, -1.4], b: [-2.9, -1.9, -1.4], thick: 0.035, from: 2, g: 20 },
+      { id: 'ex-arm-upper', kind: 'bar', material: 'brass', channel: 2, a: [-2.9, -0.7, -1.4], b: [-2.6, 0.4, -1.0], thick: 0.05, from: 2, g: 40 },
+      { id: 'ex-arm-fore', kind: 'bar', material: 'brass', channel: 2, a: [-2.6, 0.4, -1.0], b: [-2.55, -0.45, 0.6], thick: 0.04, from: 2, g: 40 },
+      { id: 'ex-arm-gear', kind: 'gear', material: 'brass', channel: 2, pos: [-2.6, 0.4, -1.0], radius: 0.18, teeth: 8, angle: l * 0.8, thick: 0.08, from: 2, g: 60 },
     ];
     return out;
   }, (l, end) => [

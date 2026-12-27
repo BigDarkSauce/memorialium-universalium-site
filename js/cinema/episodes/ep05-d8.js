@@ -11,6 +11,8 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { makeForms, on, fade, cam, grain, indexOf, part, P, every } from './ep05-kit.js';
 import { G, fiboForward } from './ep05-rigor.js';
+import { legs, opened } from './ep05-legs.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 
 /** The Q-sequence to 1000 (ep05-rigor.js keeps 400). */
 export const Q = Object.freeze((() => { const q = [0, 1, 1]; for (let n = 3; n <= 1000; n += 1) q[n] = q[n - q[n - 1]] + q[n - q[n - 2]]; return q; })());
@@ -43,6 +45,7 @@ const GROW = [8, 13, 21, 34];
 const GL = Object.freeze(layout(G, 34, { x0: -0.8, w: 7.0 }));
 const fern = (N) => Object.freeze({ id: `fern${N}`, kind: 'tubes', material: 'leaf', channel: 3, paths: GL.edges.slice(0, N - 1), thick: 0.03 });
 const TABLET = Object.freeze({ id: 'tablet', kind: 'slab', material: 'stone', channel: 1, tint: '#3c3a36', pos: [3.9, 1.6, -0.2], size: [2.4, 1.7, 0.16] });
+const TABLET_LEGS = legs('tablet', TABLET, { back: true }); // the tablet stands on two rods behind it
 const TAB_TEXT = [`FIBO(15) = ${fiboForward(15)[14]}`, `forwards: ${fiboAdds(15)} additions`, `FIBO(6) by calls:`, `${fiboCalls(6).calls} calls, ${fiboCalls(6).depth} deep`].map((t, i) => Object.freeze({ id: `tab${i}`, kind: 'text', text: t, pos: [3.9, 2.2 - i * 0.38, 0.0], height: 0.22, font: 'mono', material: 'chalk', channel: 2 }));
 
 const HL = Object.freeze(layout(H, 30, { x0: 0.0, w: 3.0, dy: 0.44, y0: -2.0 }));
@@ -56,9 +59,10 @@ const NX = (n) => -4.85 + (n - 1) * 0.4;
 const NOTCHES = Object.freeze({ id: 'notches', kind: 'grid', material: 'iron', channel: 1, xs: Array.from({ length: 25 }, (_, n) => NX(n + 1)), ys: [-1.6, -1.56], z: 0.21, thick: 0.02 });
 const Q_T0 = 4.0; const Q_DT = 0.75;
 const qAt = (local) => Math.max(3, Math.min(24, 3 + Math.floor((local - Q_T0) / Q_DT)));
-const POINTER = (n, back, i) => ({ id: `ptr${i}`, kind: 'bar', material: 'brass', channel: 2, a: [NX(n), -1.45, 0.25], b: [NX(n - back), -1.45 + 0.02, 0.25 + 0.05 * i], thick: 0.025 });
+// the two pointers lie on the stick's top, side by side, from n back to the notches they read
+const POINTER = (n, back, i) => ({ id: `ptr${i}`, kind: 'bar', material: 'brass', channel: 2, a: [NX(n), -1.555, 0.04 + 0.08 * i], b: [NX(n - back), -1.555, 0.04 + 0.08 * i], thick: 0.025 });
 const SX = (n) => -4.6 + (n / 1000) * 9.2; const SY = (q) => 0.1 + (q / 560) * 2.9;
-const TREND = Object.freeze({ id: 'trend', kind: 'bar', material: 'gold', channel: 3, a: [SX(1), SY(0.5), 0], b: [SX(1000), SY(500), 0], thick: 0.018 });
+const TREND = Object.freeze({ id: 'trend', kind: 'bar', material: 'gold', channel: 3, a: [SX(1), SY(0.5), 0], b: [SX(1000), SY(500), 0], thick: 0.018, float: 'a diagram: the line n/2 drawn through the plotted tally' });
 
 const SLOPE = Object.freeze({ id: 'slope', kind: 'slab', material: 'stone', channel: 1, tint: '#6a6660', pos: [0, -1.2, -0.4], size: [10.4, 0.4, 2.6], rot: [0, 0, -0.12] });
 const ICE = Object.freeze({ id: 'ice', kind: 'slab', material: 'ice', channel: 2, pos: [0, -0.98, -0.4], size: [10.2, 0.06, 2.4], rot: [0, 0, -0.12] });
@@ -85,7 +89,7 @@ const SETS = {
 };
 
 // ---- the screenplay ----------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(opened({
   id: 'ep05d8',
   title: 'Ferns, marriages and chaos',
   scenes: [
@@ -99,7 +103,8 @@ export const PLAY = Object.freeze({
         { at: 18.6, say: 'Forwards, FIBO needs two numbers in hand; backwards, a stack of calls.', concept: 'stack' },
         { at: 23.4, say: 'A leaf matches the whole only rescaled, and only as a diagram.' },
       ],
-      camera: [{ at: 0, ...cam(0.4, -0.2, 10.6, 0.4, -0.8, 9.0) }, { at: 14, ...cam(0.6, 0.6, 11.2, 0.6, 0.2, 10.0) }, { at: 28, ...cam(0.8, 0.8, 11.0, 0.8, 0.4, 10.0) }],
+      camera: phonedAt([{ at: 0, ...cam(0.4, -0.2, 10.6, 0.4, -0.8, 9.0) }, { at: 14, ...cam(0.6, 0.6, 11.2, 0.6, 0.2, 10.0) }, { at: 28, ...cam(0.8, 0.8, 11.0, 0.8, 0.4, 10.0) }],
+        [[0, [-0.8, -0.6, 0], 6.4], [10.2, [-0.6, 0.6, 0], 8.4], [19.4, [3.9, 1.6, 0], 5.0], [24.2, [-0.6, 0.6, 0], 8.4]]),
       shots: [{ at: 0.4, key: 'g:8', dur: 2.6, stagger: 0.5, lift: 0.5 }, { at: 4.6, key: 'g:13', dur: 2.0, stagger: 0.3 }, { at: 8.2, key: 'g:21', dur: 2.0, stagger: 0.3 }, { at: 11.8, key: 'g:34', dur: 2.4, stagger: 0.3 }],
     },
     {
@@ -112,7 +117,8 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'F and M, defined through each other, pose the same riddle.' },
         { at: 22.6, say: 'Here we compute their trees; we claim no rule.' },
       ],
-      camera: [{ at: 4, ...cam(0, 0.0, 10.8, 0, -0.6, 10.0) }, { at: 26, ...cam(0.3, 0.2, 10.4, 0, -0.5, 10.0) }],
+      camera: phonedAt([{ at: 4, ...cam(0, 0.0, 10.8, 0, -0.6, 10.0) }, { at: 26, ...cam(0.3, 0.2, 10.4, 0, -0.5, 10.0) }],
+        [[0, [0, 0.2, 0], 10.6]]),
       shots: [{ at: 0.4, key: 'flip', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -125,7 +131,8 @@ export const PLAY = Object.freeze({
         { at: 19.2, say: 'A thousand values: a rising band, jittering without a visible law.' },
         { at: 23.8, say: 'Orderly by definition, chaotic to the eye.' },
       ],
-      camera: [{ at: 4, ...cam(0, 0.4, 10.6, 0, 0.3, 10.4) }, { at: 28, ...cam(0.3, 0.6, 10.2, 0, 0.4, 10.4) }],
+      camera: phonedAt([{ at: 4, ...cam(0, 0.4, 10.6, 0, 0.3, 10.4) }, { at: 28, ...cam(0.3, 0.6, 10.2, 0, 0.4, 10.4) }],
+        [[0, [0, 0.6, 0], 10.4]]),
       shots: [{ at: 0.4, key: 'tally', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -137,11 +144,12 @@ export const PLAY = Object.freeze({
         { at: 14.0, say: 'Then the set is called recursive: the two balls cover everything.', concept: 'recursion' },
         { at: 18.4, say: 'A ball that rewrites its own rule: the author\'s guess.' },
       ],
-      camera: [{ at: 4, ...cam(0, 0.8, 10.6, 0.2, 0.2, 10.4) }, { at: 22, ...cam(0.4, 1.0, 10.2, 0.4, 0.2, 10.4) }],
+      camera: phonedAt([{ at: 4, ...cam(0, 0.8, 10.6, 0.2, 0.2, 10.4) }, { at: 22, ...cam(0.4, 1.0, 10.2, 0.4, 0.2, 10.4) }],
+        [[0, [0.4, 0.6, 0], 10.6]]),
       shots: [{ at: 0.4, key: 'snow', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = indexOf(BUILT);
@@ -193,26 +201,29 @@ function labelsAt(scene, local) {
   const end = (a, b) => fade(local, a, b, scene.dur - 0.8, scene.dur);
   if (scene.id === 'frond') {
     const N = Number(current(scene, local)?.key.split(':')[1] ?? 8);
-    for (let n = 1; n <= N; n += 1) L(`n${n}`, String(n), [GL.pos[n][0] + 0.16, GL.pos[n][1] + 0.1, 0], { tone: FIB.has(n) ? 'gold' : 'dim', alpha: end(2.4, 3.2) });
+    // while the tablet speaks (18.6 to 24.2) the tree's words rest, so a phone can frame the tablet alone
+    const rest = 1 - fade(local, 18.0, 18.5, 24.0, 24.5);
+    for (let n = 1; n <= N; n += 1) L(`n${n}`, String(n), [GL.pos[n][0] + 0.16, GL.pos[n][1] + 0.1, 0], { tone: FIB.has(n) ? 'gold' : 'dim', alpha: end(2.4, 3.2) * rest });
     const { rows } = rowsOf(G, 34);
-    L('rows', `rows above the root: ${rows.slice(1, 8).map((r) => r.length).join(', ')} …`, [-0.6, 3.5, 0], { tone: 'gold', size: 'sm', alpha: end(9.6, 10.4) });
-    L('rule', `G(13) = 13 − G(G(12)) = 13 − G(${G(12)}) = ${G(13)}`, [-0.6, 3.1, 0], { lang: 'zxx', alpha: end(5.0, 5.8) });
+    L('rows', `rows above the root: ${rows.slice(1, 8).map((r) => r.length).join(', ')} …`, [-0.6, 3.5, 0], { tone: 'gold', size: 'sm', alpha: end(9.6, 10.4) * rest });
+    L('rule', `G(13) = 13 − G(G(12)) = 13 − G(${G(12)}) = ${G(13)}`, [-0.6, 3.1, 0], { lang: 'zxx', alpha: fade(local, 5.0, 5.8, 11.6, 12.2) }); // gone before the top row grows under it
   }
   if (scene.id === 'flip') {
     L('g', 'G', [-3.6, -2.4, 0], { size: 'md', tone: 'gold', alpha: end(1.0, 1.8), lang: 'zxx' }); L('h', 'H', [0, -2.4, 0], { size: 'md', tone: 'gold', alpha: end(1.0, 1.8), lang: 'zxx' }); L('f', 'G mirrored, renumbered', [3.6, -2.4, 0], { size: 'sm', alpha: end(9.8, 10.6) });
     L('hv', `H(1..12): ${Array.from({ length: 12 }, (_, i) => H(i + 1)).join(' ')}`, [0, 3.0, 0], { lang: 'zxx', alpha: end(1.6, 2.4) });
-    L('open', 'rule for the mirrored tree: open in the book; not claimed here', [3.2, 3.0, 0], { tone: 'ember', alpha: end(14.4, 15.2) });
+    L('open', 'rule for the mirrored tree: open in the book; not claimed here', [3.2, 3.5, 0], { tone: 'ember', alpha: end(14.4, 15.2) });
   }
   if (scene.id === 'tally') {
-    const n = qAt(local); for (let k = 1; k <= Math.min(24, n); k += 1) L(`q${k}`, String(Q[k]), [NX(k), -1.25, 0.3], { tone: k === n ? 'gold' : 'light', alpha: end(1.6, 2.4), lang: 'zxx' });
-    L('now', `Q(${n}) = Q(${n} − ${Q[n - 1]}) + Q(${n} − ${Q[n - 2]}) = ${Q[n - Q[n - 1]]} + ${Q[n - Q[n - 2]]} = ${Q[n]}`, [0, -0.7, 0.3], { tone: 'gold', size: 'sm', alpha: end(Q_T0, Q_T0 + 0.6), lang: 'zxx' });
+    // neighbouring values are written at two heights in turn, so close numbers never touch
+    const n = qAt(local); for (let k = 1; k <= Math.min(24, n); k += 1) L(`q${k}`, String(Q[k]), [NX(k), k % 2 ? -1.25 : -0.75, 0.3], { tone: k === n ? 'gold' : 'light', alpha: end(1.6, 2.4), lang: 'zxx' });
+    L('now', `Q(${n}) = Q(${n} − ${Q[n - 1]}) + Q(${n} − ${Q[n - 2]}) = ${Q[n - Q[n - 1]]} + ${Q[n - Q[n - 2]]} = ${Q[n]}`, [0, -0.2, 0.3], { tone: 'gold', size: 'sm', alpha: end(Q_T0, Q_T0 + 0.6), lang: 'zxx' });
     L('ratio', `Q(1000) = ${Q[1000]} · gold line: n/2`, [2.6, 3.3, 0], { alpha: end(19.6, 20.4) });
-    L('open', 'a description without recursion: open', [-2.6, 3.3, 0], { tone: 'dim', alpha: end(24.2, 25.0) });
+    L('open', 'a description without recursion: open', [-2.6, 3.8, 0], { tone: 'dim', alpha: end(24.2, 25.0) });
   }
   if (scene.id === 'snowball') {
     const show = (s, k) => [...s].filter((x) => x <= 200).slice(0, k).join(' ');
     L('b0', `Fibonacci: ${show(FIB, 12)}`, [BALLS[0].c[0], BALLS[0].c[1] + 1.25, 0], { tone: 'gold', alpha: end(1.6, 2.4), lang: 'zxx' });
-    L('b1', `Lucas (floor 1, 3): ${show(LUC, 10)}`, [BALLS[1].c[0], BALLS[1].c[1] + 1.65, 0], { alpha: end(5.4, 6.2), lang: 'zxx' });
+    L('b1', `Lucas (floor 1, 3): ${show(LUC, 10)}`, [BALLS[1].c[0], BALLS[1].c[1] + 2.15, 0], { alpha: end(5.4, 6.2), lang: 'zxx' });
     const rest = []; for (let n = 1; n <= 30; n += 1) if (!FIB.has(n)) rest.push(n);
     L('b2', `left out: ${rest.slice(0, 12).join(' ')} …`, [BALLS[2].c[0], BALLS[2].c[1] + 1.4, 0], { tone: 'ember', alpha: end(9.8, 10.6), lang: 'zxx' });
     L('b3', 'rewrites its rule: a conjecture, not a result', [4.6, 2.5, 0], { tone: 'dim', alpha: end(18.8, 19.6) });
@@ -223,7 +234,7 @@ function bodiesAt(scene, local) {
   const key = current(scene, local)?.key;
   if (scene.id === 'frond') {
     const N = Number(key?.split(':')[1] ?? 8); const sh = current(scene, local); const s = solidity(local, (sh?.at ?? 0) + (sh?.dur ?? 0), N === 34 ? scene.dur + 0.05 : (scene.shots.find((x) => x.at > (sh?.at ?? 0))?.at ?? scene.dur) + 0.05);
-    return [on(fern(N), s), on(TABLET, solidity(local, 3.0, scene.dur + 0.05)), ...(N === 34 ? TAB_TEXT.map((t) => on(t, solidity(local, 18.8, scene.dur + 0.05))) : [])];
+    return [on(fern(N), s), on(TABLET, solidity(local, 3.0, scene.dur + 0.05)), ...TABLET_LEGS.map((x) => on(x, solidity(local, 3.0, scene.dur + 0.05))), ...(N === 34 ? TAB_TEXT.map((t) => on(t, solidity(local, 18.8, 23.45))) : [])];
   }
   if (scene.id === 'flip') { const s = solidity(local, 3.2, scene.dur + 0.05); return [on(tree(GS, 'gtree', 'leaf', 3), s), on(tree(HL, 'htree', 'leaf', 3), s), on(H_NODES, s), on(tree(FL, 'ftree', 'root', 1), solidity(local, 9.8, scene.dur + 0.05))]; }
   if (scene.id === 'tally') { const s = solidity(local, 3.0, scene.dur + 0.05); const n = qAt(local); return [on(STICK, s), on(NOTCHES, s), on(POINTER(n, Q[n - 1], 0), s), on(POINTER(n, Q[n - 2], 1), s), on(TREND, solidity(local, 19.6, scene.dur + 0.05))]; }

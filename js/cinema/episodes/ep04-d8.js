@@ -10,6 +10,7 @@
  */
 import { span } from '../../core/cinema/timeline.js';
 import { rebuildRounds, HIVE_RECORDS, admit, nested, fixedPoint, apply, depth, echo } from '../../core/geb/consistency-cinema.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
 import { set, lab, at } from './ep01-parts.js';
 import { ripples, shards } from './ep04-parts.js';
@@ -25,7 +26,11 @@ const SPIRAL = Object.freeze({ c: [0.05, 0.02], s: 0.9, theta: 10 });
 const FIX = fixedPoint(SPIRAL.c, SPIRAL.s, SPIRAL.theta);
 const CORNER = Object.freeze({ w: [0.3, 0.18], h: 1.18 }); const CENTRE = Object.freeze({ w: [0, 0], h: 1.18 });
 
-// ---- the ship -----------------------------------------------------------------------------------------------------------
+// ---- the ship -----
+const AFLOAT = 'the ship rides on the water, which is drawn as grains';
+// ---- hive table: the stone plate stands on four short stone feet; records roll along its front, past the hive's door
+const FEET = [[-2.9, -0.8], [2.9, -0.8], [-2.9, 1.3], [2.9, 1.3]];
+// ---- ------------------------------------------------------------------------------------------------------
 const plank = (i, k, y0 = -0.95, scatter = 0, id) => {
   const side = i < 6 ? 1 : -1; const j = i % 6; const x = -1.9 + j * 0.76; const jit = ((k * 7 + i * 13) % 5) * 0.012;
   const dz = side * (0.62 + jit) + scatter * side * (0.4 + (i % 3) * 0.3); const dy = scatter * (0.2 + (i % 4) * 0.12);
@@ -53,7 +58,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'The assembly rule is spread among the parts, but it is still a design.' },
         { at: 28.2, say: 'Anything well defined has a blueprint, and a record can be aimed at it.' },
       ],
-      camera: [at(3, [0, 1.6, 8.6], [0, -0.6, 0], 6.4), at(12, [1.8, 1.2, 7.0], [0, -0.7, 0], 5.6), at(22, [-1.6, 1.8, 7.4], [0, -0.7, 0], 5.8), at(34, [0, 1.8, 8.6], [0, -0.6, 0], 6.4)],
+      camera: phonedAt([at(3, [0, 1.6, 8.6], [0, -0.6, 0], 6.4), at(12, [1.8, 1.2, 7.0], [0, -0.7, 0], 5.6), at(22, [-1.6, 1.8, 7.4], [0, -0.7, 0], 5.8), at(34, [0, 1.8, 8.6], [0, -0.6, 0], 6.4)], [[0, [0, -0.3, 0], 5.2], [11.8, [-0.4, -0.3, 0], 6.0], [17.4, [0, -0.3, 0], 5.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 12.6, dur: 0.8, lift: 0.4 }, { at: 17.6, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 28.4, dur: 0.8, lift: 0.4 }],
     },
     {
@@ -66,7 +71,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'The Tortoise\'s aim flips: a record that says it can be played here.' },
         { at: 28.2, say: 'A recogniser that is a definite procedure is a blueprint too.' },
       ],
-      camera: [at(3, [0, 0.8, 8.4], [0, 0.0, 0], 6.2), at(14, [-1.2, 0.6, 7.2], [-0.3, 0.0, 0], 5.6), at(24, [1.0, 1.0, 7.6], [0.3, 0.1, 0], 5.8), at(34, [0, 0.9, 8.4], [0, 0.0, 0], 6.2)],
+      camera: phonedAt([at(3, [0, 0.8, 8.4], [0, 0.0, 0], 6.2), at(14, [-1.2, 0.6, 7.2], [-0.3, 0.0, 0], 5.6), at(24, [1.0, 1.0, 7.6], [0.3, 0.1, 0], 5.8), at(34, [0, 0.9, 8.4], [0, 0.0, 0], 6.2)], [[0, [-0.3, -0.3, 0], 6.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 23.0, dur: 1.4, lift: 0.4 }],
     },
     {
@@ -79,7 +84,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'Screen 20 is turned 200 degrees, 0.12 as wide: one map, repeated.' },
         { at: 28.2, say: 'A hundredth of a second per level: fifty levels lag half a second.' },
       ],
-      camera: [at(3, [-0.6, 0.8, 8.4], [0.2, 0.2, 0], 6.2), at(14, [0.6, 0.6, 6.4], [0.9, 0.3, 0], 4.4), at(24, [0.9, 0.4, 5.6], [0.9, 0.35, 0], 3.8), at(34, [0.2, 0.7, 7.4], [0.6, 0.3, 0], 5.4)],
+      camera: phonedAt([at(3, [-0.6, 0.8, 8.4], [0.2, 0.2, 0], 6.2), at(14, [0.6, 0.6, 6.4], [0.9, 0.3, 0], 4.4), at(24, [0.9, 0.4, 5.6], [0.9, 0.35, 0], 3.8), at(34, [0.2, 0.7, 7.4], [0.6, 0.3, 0], 5.4)], [[0, [-0.3, 0.2, 0], 5.4], [6.2, [0.9, 0.35, 0], 3.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
@@ -90,17 +95,18 @@ const SETS = {
     const k = roundAt(l).round; const scatter = up(l, 28.6, 30.0);
     const out = [
       { kind: 'water', material: 'water', channel: 1, pos: [0, -1.35, 0], radius: 4.2, ripple: [0, 0, 0, 0.3] },
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#4a3420', pos: [0, -1.2, 0], size: [4.6, 0.35, 1.2], to: 2, g: 220 },
-      { kind: 'bar', material: 'root', channel: 1, a: [0.6, -1.0, 0], b: [0.6, 1.4, 0], thick: 0.07, to: 2, g: 60 },
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#b08a50', pos: [-0.3, -0.85, 0], size: [1.0, 0.3, 0.42], to: 1, g: 80 },
+      { kind: 'slab', material: 'stone', channel: 1, tint: '#4a3420', pos: [0, -1.2, 0], size: [4.6, 0.35, 1.2], to: 2, float: AFLOAT, g: 220 },
+      { kind: 'bar', material: 'root', channel: 1, a: [0.6, -1.0, 0], b: [0.6, 1.4, 0], thick: 0.07, to: 2, float: AFLOAT, g: 60 },
+      { kind: 'slab', material: 'stone', channel: 1, tint: '#b08a50', pos: [-0.3, -0.85, 0], size: [1.0, 0.3, 0.42], to: 1, float: AFLOAT, g: 80 },
       { kind: 'text', text: 'oak beam', font: 'serif', height: 0.18, material: 'gold', channel: 3, pos: [-0.3, -0.85, 0.34], to: 1, g: 200 },
       shards([-0.3, -0.98, 0], { mat: 'ash', g: 300, spread: 0.7, from: 1, to: 2 }),
       ripples([-3.3, -0.6, 0.2], { rings: 4, g: 300, mat: 'water', dir: 0, arc: Math.PI * 0.5, from: 1, to: 2 }),
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#4a3420', pos: [0, -1.2, 0], size: [4.6, 0.35, 1.2], from: 2, alpha: 1 - scatter, g: 220 },
+      { kind: 'slab', material: 'stone', channel: 1, tint: '#4a3420', pos: [0, -1.2, 0], size: [4.6, 0.35, 1.2], from: 2, alpha: 1 - scatter, float: AFLOAT, g: 220 },
       ripples([-3.3, -0.6, 0.2], { rings: 4, g: 300, mat: 'water', dir: 0, arc: Math.PI * 0.5, from: 3 }),
     ];
-    for (let i = 0; i < 12; i += 1) out.push({ ...plank(i, l < 12.6 ? k : 20, -0.95, 0), to: 2, id: `pa${i}` });
-    for (let i = 0; i < 12; i += 1) out.push({ ...plank(i, 3, -0.95, scatter * 2), from: 2, id: `pb${i}` });
+    // the planks lie on the hull's top edges (raised a hair so they rest on it, not in it)
+    for (let i = 0; i < 12; i += 1) out.push({ ...plank(i, l < 12.6 ? k : 20, -0.92, 0), to: 2, id: `pa${i}`, float: AFLOAT });
+    for (let i = 0; i < 12; i += 1) out.push({ ...plank(i, 3, -0.92, scatter * 2), from: 2, id: `pb${i}`, float: AFLOAT });
     return out;
   }, (l, end) => {
     const r = roundAt(l);
@@ -116,13 +122,14 @@ const SETS = {
     const rec = l < 23.0 ? HIVE_RECORDS[i] : FORGED; const t = l < 23.0 ? ((l - 6.0) % 0.45) / 0.45 : up(l, 24.2, 27.0);
     const ok = admit(rec); const x = l < 6.0 ? -3.0 : -3.0 + (ok ? 3.9 : 1.7) * Math.min(1, t * 1.4);
     return [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#2c2622', pos: [0, -1.55, 0], size: [6.4, 0.2, 2.0], g: 160 },
-      { kind: 'bowl', material: 'brass', channel: 2, pos: [1.6, 0.2, -0.2], radius: 0.9, depth: 0.8, rot: [0, 0.5, Math.PI / 2], g: 220 },
-      { kind: 'bar', material: 'brass', channel: 2, a: [2.3, 0.2, -0.4], b: [2.6, -1.45, 0], thick: 0.12, g: 60 },
+      { kind: 'slab', material: 'stone', channel: 1, tint: '#2c2622', pos: [0, -1.55, 0.25], size: [6.4, 0.2, 2.5], g: 160 },
+      ...FEET.map(([fx, fz], k) => ({ id: `hv-foot-${k}`, kind: 'bar', material: 'stone', channel: 1, tint: '#2c2622', a: [fx, -1.65, fz], b: [fx, -1.9, fz], thick: 0.06, g: 12 })),
+      { id: 'hv-guard-jaw', kind: 'bowl', material: 'brass', channel: 2, pos: [1.6, 0.2, -0.2], radius: 0.9, depth: 0.8, rot: [0, 0.5, Math.PI / 2], g: 220 },
+      { id: 'hv-guard-arm', kind: 'bar', material: 'brass', channel: 2, a: [2.3, 0.2, -0.4], b: [2.6, -1.45, 0], thick: 0.12, g: 60 },
       ...Array.from({ length: 7 }, (_, k) => ({ kind: 'disc', material: 'wax', channel: 2, tint: k % 2 ? '#b8862a' : '#d09a34', pos: [-0.5, -1.3 + k * 0.24, 0], radius: 0.85 * Math.cos((k / 7) * Math.PI * 0.48), thick: 0.24, rot: [-Math.PI / 2, 0, 0], g: 60 })),
       { kind: 'slab', material: 'stone', channel: 1, tint: '#120a04', pos: [-0.5, -1.2, 0.82], size: [0.36, 0.22, 0.06], g: 30 },
-      { kind: 'disc', material: 'wax', channel: 2, tint: rec.style === 'hive' ? '#3a2a14' : rec.style === 'tortoise' ? '#1c2a1c' : '#222', pos: [x, -1.2, 1.0], radius: 0.36, thick: 0.04, rot: [-Math.PI / 2 + 0.6, 0, 0], id: 'rec', grains: false },
-      { kind: 'disc', material: rec.label ? 'gold' : 'iron', channel: 2, pos: [x, -1.17, 1.03], radius: 0.11, thick: 0.02, rot: [-Math.PI / 2 + 0.6, 0, 0], id: 'lbl', grains: false },
+      { kind: 'disc', material: 'wax', channel: 2, tint: rec.style === 'hive' ? '#3a2a14' : rec.style === 'tortoise' ? '#1c2a1c' : '#222', pos: [x, -1.247, 1.15], radius: 0.36, thick: 0.04, rot: [-Math.PI / 2 + 0.6, 0, 0], id: 'rec', grains: false },
+      { kind: 'disc', material: rec.label ? 'gold' : 'iron', channel: 2, pos: [x, -1.217, 1.18], radius: 0.11, thick: 0.02, rot: [-Math.PI / 2 + 0.6, 0, 0], id: 'lbl', grains: false },
       { kind: 'cloud', material: 'pollen', body: false, g: 360, k: 1.3, points: (j) => { const a = j * 2.39996; const r = 0.5 + 0.35 * ((j * 0.618) % 1); return [-0.5 + r * 1.3 * Math.cos(a), -0.5 + r * Math.sin(a) * 0.9, 0.3 + r * 0.6 * Math.sin(a * 1.7)]; } },
       ripples([1.0, 0.2, 0.2], { rings: 3, g: 220, dir: Math.PI, arc: Math.PI * 0.5, r0: 0.5, from: 1 }),
     ];

@@ -9,6 +9,7 @@
  */
 import { span } from '../../core/cinema/timeline.js';
 import { strings, READ, pq2Theorem, pqString, openChain, loopCloses, excessArcsec, areaArcsec, GAUSS_KM, EARTH_KM } from '../../core/geb/consistency-cinema.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
 import { set, lab, at } from './ep01-parts.js';
 
@@ -53,7 +54,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'We cannot un-decide that stairs are stairs: the low level is fixed.' },
         { at: 28.2, say: 'Geometry finds a consistent reading; the impossible stair does not.' },
       ],
-      camera: [at(3, [0, 1.4, 9.4], [-0.6, 0.2, 0], 7.0), at(14, [-1.0, 1.0, 7.6], [-1.3, 0.3, 0], 5.6), at(24, [2.6, 3.4, 6.2], [1.6, -0.9, 0.2], 4.6), at(34, [0.4, 1.6, 9.2], [0.0, 0.0, 0], 7.0)],
+      camera: phonedAt([at(3, [0, 1.4, 9.4], [-0.6, 0.2, 0], 7.0), at(14, [-1.0, 1.0, 7.6], [-1.3, 0.3, 0], 5.6), at(24, [2.6, 3.4, 6.2], [1.6, -0.9, 0.2], 4.6), at(34, [0.4, 1.6, 9.2], [0.0, 0.0, 0], 7.0)], [[0, [-1.4, -0.3, 0], 3.6], [17.4, [1.7, -0.8, 0.2], 2.8], [28.6, [0.1, -0.2, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 6.2, dur: 2.0, stagger: 0.4, lift: 0.6 }, { at: 16.8, dur: 2.0, stagger: 0.4, lift: 0.6 }],
     },
     {
@@ -66,7 +67,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'The bridge never notices: every concrete sum agrees on every branch.' },
         { at: 28.2, say: 'Geometries differ in angles. Gauss\'s peaks could not have told them apart.' },
       ],
-      camera: [at(3, [0, 1.0, 9.4], [0, 0.4, 0], 7.0), at(14, [1.6, 0.8, 7.0], [1.2, 0.6, 0], 5.4), at(24, [-0.6, 1.4, 8.4], [0.2, 0.6, 0], 6.4), at(34, [0, 2.2, 8.6], [0, -0.2, -2.0], 7.2)],
+      camera: phonedAt([at(3, [0, 1.0, 9.4], [0, 0.4, 0], 7.0), at(14, [1.6, 0.8, 7.0], [1.2, 0.6, 0], 5.4), at(24, [-0.6, 1.4, 8.4], [0.2, 0.6, 0], 6.4), at(34, [0, 2.2, 8.6], [0, -0.2, -2.0], 7.2)], [[0, [0, 0.2, 0], 5.8], [11.8, [0.8, 0.2, 0], 4.4], [23.0, [-0.1, -0.5, 0], 4.0], [28.6, [0, -0.6, -4.2], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.2, dur: 2.0, stagger: 0.4, lift: 0.6 }, { at: 27.8, dur: 1.6, lift: 0.5 }],
     },
     {
@@ -79,7 +80,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'Number theory cannot be trimmed. Add rules, and a new hollow opens.' },
         { at: 28.2, say: 'Record and player each pass alone and fail together: the pairing.' },
       ],
-      camera: [at(3, [0, 3.0, 7.6], [0, 0.0, 0], 6.4), at(14, [-1.0, 2.2, 6.6], [0, 0.0, 0], 5.8), at(24, [0.8, 3.2, 7.2], [0, 0.0, 0], 6.2), at(34, [0, 3.0, 7.8], [0, 0.0, 0], 6.4)],
+      camera: phonedAt([at(3, [0, 3.0, 7.6], [0, 0.0, 0], 6.4), at(14, [-1.0, 2.2, 6.6], [0, 0.0, 0], 5.8), at(24, [0.8, 3.2, 7.2], [0, 0.0, 0], 6.2), at(34, [0, 3.0, 7.8], [0, 0.0, 0], 6.4)], [[0, [-0.2, 0.3, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 7.0, dur: 1.4, lift: 0.4 }, { at: 17.4, dur: 1.6, lift: 0.5 }, { at: 22.8, dur: 1.4, lift: 0.4 }, { at: 26.6, dur: 1.2, lift: 0.4 }],
     },
   ],
@@ -92,21 +93,24 @@ const SETS = {
       { kind: 'slab', material: 'stone', channel: 1, tint: '#3a3632', pos: [0, -1.95, 0], size: [7.4, 0.1, 2.6], g: 200 },
       { kind: 'slab', material: 'stone', channel: 1, tint: '#8a8276', pos: [B[0], -1.45, 0], size: [2.6, 0.9, 1.6], g: 260 },
       { kind: 'text', text: 'absolute geometry', font: 'serif', height: 0.2, material: 'gold', channel: 3, pos: [B[0], -1.45, 0.94], g: 300 },
-      ...[-1.1, 1.1].flatMap((dx) => [-0.6, 0.6].map((dz) => ({ kind: 'bar', material: 'iron', channel: 2, a: [B[0] + dx, -1.0, dz], b: [B[0] + dx, 0.9, dz], thick: 0.04, from: 1, g: 40 }))),
+      ...[-1.25, 1.25].flatMap((dx) => [-0.75, 0.75].map((dz) => ({ kind: 'bar', material: 'iron', channel: 2, a: [B[0] + dx, -1.0, dz], b: [B[0] + dx, 0.9, dz], thick: 0.04, from: 1, g: 40 }))),
       { kind: 'slab', material: 'glass', channel: 2, pos: [B[0], -0.45, 0], size: [2.4, 0.9, 1.4], alpha: ghost(0), from: 1, g: 160 },
       { kind: 'text', text: 'Euclid', font: 'serif', height: 0.24, material: 'gold', channel: 3, pos: [B[0], -0.45, 0.84], alpha: word(0), from: 1, grains: false },
       { kind: 'text', text: 'non-Euclid', font: 'serif', height: 0.24, material: 'chalk', channel: 3, pos: [B[0], -0.45, 0.84], alpha: word(1), from: 1, grains: false },
       { kind: 'slab', material: 'stone', channel: 1, tint: '#6a645c', pos: [B[0], 0.95, 0], size: [2.6, 0.12, 1.6], from: 1, g: 100 },
     ];
+    // the stair is one built object (fl-stair-*), its steps overlapping as a stair's do; a thin iron post under the third
+    // step of each flight carries it down to the floor
     stairLoop().forEach((f, i) => {
       const n = 6;
       for (let k = 0; k < n; k += 1) {
         const u = (k + 0.5) / n; const p = f.from.map((x, d) => x + (f.to[d] - x) * u);
-        out.push({ kind: 'slab', material: 'stone', channel: 1, tint: i === 3 ? '#b09070' : '#9a9282', pos: p, size: [0.42, 0.1, 0.42], from: 2, g: 24 });
+        out.push({ id: `fl-stair-f${i}s${k}`, kind: 'slab', material: 'stone', channel: 1, tint: i === 3 ? '#b09070' : '#9a9282', pos: p, size: [0.42, 0.1, 0.42], from: 2, g: 24 });
+        if (k === 2) out.push({ id: `fl-post-${i}`, kind: 'bar', material: 'iron', channel: 1, tint: '#4a4440', a: [p[0], p[1] - 0.05, p[2]], b: [p[0], -1.9, p[2]], thick: 0.022, from: 2, g: 16 });
       }
     });
     const last = stairLoop()[3].to; const first = stairLoop()[0].from;
-    out.push({ kind: 'bar', material: 'rust', channel: 3, a: last, b: first, thick: 0.02, from: 2, g: 40 });
+    out.push({ id: 'fl-stair-gap', kind: 'bar', material: 'rust', channel: 3, a: last, b: first, thick: 0.02, from: 2, g: 40 });
     return out;
   }, (l, end) => [
     lab('fixed', 'fixed: the frame · adjustable: what fills it', [B[0] + 0.4, 1.5, 0], { tone: 'light', size: 'xs', alpha: up(l, 1.2, 1.8) * (1 - up(l, 11.0, 11.6)) }),
@@ -118,17 +122,19 @@ const SETS = {
   trees: set('tr', (l) => {
     const depth = l < 17.2 ? 4 : 6;
     const out = [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#4a5a3a', pos: [0, -1.85, -1.6], size: [7.0, 0.2, 6.0], g: 220 },
-      { kind: 'bar', material: 'root', channel: 1, a: [-1.6, -1.75, 0], b: [-1.6, -0.2, 0], thick: 0.12, g: 60 },
-      ...[-0.7, 0, 0.7].map((a) => ({ kind: 'bar', material: 'root', channel: 1, a: [-1.6, -0.2, 0], b: [-1.6 + 1.0 * Math.sin(a), -0.2 + 1.0 * Math.cos(a), 0], thick: 0.06, g: 40 })),
-      { kind: 'bar', material: 'root', channel: 1, a: [1.4, -1.75, 0], b: [1.4, -0.2, 0], thick: 0.12, g: 60 },
-      { kind: 'tubes', material: 'root', channel: 1, paths: crown(4), thick: 0.025, g: 260, to: 1 },
-      { kind: 'tubes', material: 'root', channel: 1, paths: crown(6), thick: 0.018, g: 360, from: 1 },
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#7a7266', pos: [-0.1, -0.95, 0.2], size: [2.6, 0.14, 0.6], g: 120 },
+      { id: 'tr-land-ground', kind: 'slab', material: 'stone', channel: 1, tint: '#4a5a3a', pos: [0, -1.85, -1.6], size: [7.0, 0.2, 6.0], g: 220 },
+      { id: 'tr-geo-trunk', kind: 'bar', material: 'root', channel: 1, a: [-1.6, -1.75, 0], b: [-1.6, -0.2, 0], thick: 0.12, g: 60 },
+      ...[-0.7, 0, 0.7].map((a, i) => ({ id: `tr-geo-limb${i}`, kind: 'bar', material: 'root', channel: 1, a: [-1.6, -0.2, 0], b: [-1.6 + 1.0 * Math.sin(a), -0.2 + 1.0 * Math.cos(a), 0], thick: 0.06, g: 40 })),
+      { id: 'tr-num-trunk', kind: 'bar', material: 'root', channel: 1, a: [1.4, -1.75, 0], b: [1.4, -0.2, 0], thick: 0.12, g: 60 },
+      // the trunk narrows into the crown it carries
+      { id: 'tr-num-neck', kind: 'bar', material: 'root', channel: 1, a: [1.4, -0.3, 0], b: [1.4, 0.1, 0], thick: 0.06, g: 20 },
+      { id: 'tr-num-crown4', kind: 'tubes', material: 'root', channel: 1, paths: crown(4), thick: 0.025, g: 260, to: 1 },
+      { id: 'tr-num-crown6', kind: 'tubes', material: 'root', channel: 1, paths: crown(6), thick: 0.018, g: 360, from: 1 },
+      { kind: 'slab', material: 'stone', channel: 1, tint: '#7a7266', pos: [-0.1, -0.95, 0.2], size: [2.72, 0.14, 0.6], g: 120, id: 'tr-bridge-plank' },
       { kind: 'text', text: '17 × 23 = 391', font: 'mono', height: 0.17, material: 'gold', channel: 3, pos: [-0.1, -0.95, 0.62], g: 240 },
       { kind: 'text', text: 'Peano', font: 'serif', height: 0.2, material: 'gold', channel: 3, pos: [1.4, -1.35, 0.25], g: 200 },
       { kind: 'cloud', material: 'leaf', body: false, g: 360, k: 0.9, points: (j) => { const segs = crown(depth); const s = segs[j % segs.length]; const u = (j * 0.618) % 1; return s[1].map((x, d) => x + ((((j * [0.7548, 0.5698, 0.618][d]) % 1) - 0.5) * 0.18) * (u + 0.3)); } },
-      ...[[-2.4, 1.3], [0, 1.6], [2.4, 1.2]].map(([x, h]) => ({ kind: 'slab', material: 'stone', channel: 1, tint: '#6a665e', pos: [x, -1.75, -4.2], size: [h * 1.41, h * 1.41, 0.8], rot: [0, 0, Math.PI / 4], from: 2, g: 80 })),
+      ...[[-2.4, 1.3], [0, 1.6], [2.4, 1.2]].map(([x, h], i) => ({ id: `tr-land-peak${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#6a665e', pos: [x, -1.75, -4.2], size: [h * 1.41, h * 1.41, 0.8], rot: [0, 0, Math.PI / 4], from: 2, g: 80 })),
       { kind: 'cloud', material: 'light', body: false, g: 300, k: 1.2, from: 2, points: (j) => { const P3 = [[-2.4, -0.45, -4.2], [0, -0.15, -4.2], [2.4, -0.55, -4.2]]; const e = j % 3; const u = (j * 0.618) % 1; return P3[e].map((x, d) => x + (P3[(e + 1) % 3][d] - x) * u); } },
     ];
     return out;
@@ -144,10 +150,13 @@ const SETS = {
     const phase = l < 17.4 ? 'ge' : l < 22.8 ? 'trim' : 'num';
     const strs = phase === 'trim' ? MOULD_TRIM : MOULD_GE; const poured = phase === 'ge' ? up(l, 7.0, 8.4) : phase === 'trim' ? up(l, 18.6, 19.6) : 1;
     const out = [
-      { kind: 'slab', material: 'wax', channel: 1, tint: '#7a5a30', pos: [0, 0, -0.2], size: [5.2, 2.6, 0.3], g: 300 },
-      { kind: 'bowl', material: 'iron', channel: 2, pos: [-2.9, 1.9, 0.3], radius: 0.42, depth: 0.35, rot: [0, 0, -0.7], g: 100 },
+      { id: 'md-mould-body', kind: 'slab', material: 'wax', channel: 1, tint: '#7a5a30', pos: [0, 0, -0.2], size: [5.2, 2.6, 0.3], g: 300 },
+      // the mould leans on two thin iron legs behind it; the crucible rests on a thin iron post
+      ...[-1, 1].map((k) => ({ id: `md-mould-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'iron', channel: 1, tint: '#4a4440', a: [k * 1.7, -0.6, -0.372], b: [k * 2.0, -1.9, -0.6], thick: 0.022, g: 16 })),
+      { id: 'md-crucible-pot', kind: 'bowl', material: 'iron', channel: 2, pos: [-2.9, 1.9, 0.3], radius: 0.42, depth: 0.35, rot: [0, 0, -0.7], g: 100 },
+      { id: 'md-crucible-post', kind: 'bar', material: 'iron', channel: 2, a: [-3.05, 1.6, 0.3], b: [-3.05, -1.9, 0.3], thick: 0.025, g: 18 },
       { kind: 'cloud', material: 'ember', body: false, g: 260, k: 1.2, from: 1, to: 2, points: (j) => { const u = (j * 0.618) % 1; return [-2.6 + 0.9 * u, 1.75 - 0.9 * u * u, 0.3 + 0.05 * Math.sin(j)]; } },
-      { kind: 'bar', material: 'iron', channel: 2, a: [-2.6, 1.6, 0.4], b: [2.6, 1.6 - 0.1, 0.4], thick: 0.03, alpha: up(l, 16.6, 17.2) * (1 - up(l, 18.8, 19.4)), g: 30 },
+      { kind: 'bar', material: 'iron', channel: 2, a: [-2.6, 1.6, 0.4], b: [2.6, 1.6 - 0.1, 0.4], thick: 0.03, alpha: up(l, 16.6, 17.2) * (1 - up(l, 18.8, 19.4)), float: 'a diagram: the trimming edge drawn across the mould', g: 30 },
     ];
     if (phase !== 'num') {
       strs.forEach((s, i) => {

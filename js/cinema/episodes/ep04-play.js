@@ -16,6 +16,33 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { READING_ORDER } from './ep04-rigor.js';
+import { path } from '../camera.js';
+
+/**
+ * What a phone shows (js/core/cinema/phone.js): a scene's `phone` lists [local time, look, span] frames, one per caption
+ * that needs its own. Every camera key gets the active frame; a key is added 0.2 s before each frame's time and 0.8 s after it,
+ * so the phone switches between captions and arrives once its subject is there, and one at the scene's start, so a scene never
+ * opens easing from the last scene's frame. Added keys lie on the film's own camera path, so the desktop view is unchanged.
+ * (The same helper as episode 3's, ep03-play.js.)
+ */
+const r3 = (v) => v.map((x) => Math.round(x * 1000) / 1000);
+export function phoned(raw) {
+  const scenes = raw.scenes.map(({ phone, ...sc }) => sc);
+  const starts = build({ ...raw, scenes }).scenes.map((sc) => sc.start);
+  const cam = path(scenes.flatMap((sc, i) => sc.camera.map((k) => ({ ...k, t: starts[i] + k.at }))));
+  return { ...raw, scenes: raw.scenes.map(({ phone: frames, ...sc }, i) => {
+    if (!frames) return sc;
+    const times = new Set(sc.camera.map((k) => k.at)); if (sc.camera[0].at > 0.3) times.add(0);
+    frames.forEach(([t], k) => { if (!k) return; times.add(Math.round((t - 0.2) * 100) / 100); times.add(Math.round((t + 0.8) * 100) / 100); });
+    const active = (t) => frames.filter(([f], k) => !k || f + 0.8 <= t + 1e-9).at(-1);
+    return { ...sc, camera: [...times].sort((a, b) => a - b).map((t) => {
+      const own = sc.camera.find((k) => k.at === t); const c = cam(starts[i] + t); const [, look, span] = active(t);
+      return { ...(own ?? { at: t, pos: r3(c.pos), look: r3(c.look), span: Math.round(c.span * 100) / 100 }), phone: { look, span } };
+    }) };
+  }) };
+}
+// phone frames: the board whole, the globe with its angles, the grid with its numbers and readings, the page and the sphere
+const PH_BOARD = [[0, 0.3, 0], 9.6]; const PH_GLOBE = [[0, 0.3, 0], 6.8]; const PH_GRID = [[0.2, 0.0, 0], 9.8]; const PH_PAIR = [[-0.3, 0.4, 0], 10.4];
 
 const FRONT = (z = 10.5, y = 0.6, x = 0, span = 9.5) => ({ pos: [x, y, z], look: [0, 0.3, 0], span });
 const GLOBE = (x = 4.2, y = 3.0, z = 7.6) => ({ pos: [x, y, z], look: [0, 0.3, 0], span: 6.5 });
@@ -24,7 +51,8 @@ const GRIDCAM = (x = 0, z = 10.6, y = 0.5) => ({ pos: [x, y, z], look: [0, 0.4, 
 /** The interactive beat: the learner reads q in one of four ways; the goal is a reading that is consistent and complete. */
 export const HOLD = Object.freeze({ id: 'reading', start: 'none', options: READING_ORDER, goal: 'equalsOrOne' });
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added: deep dives reuse its scenes and add the keys on their own camera path. */
+export const RAW = Object.freeze({
   id: 'ep04',
   title: 'Consistency and geometry',
   scenes: [
@@ -37,6 +65,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 0, pos: [0, 2.4, 15], look: [0, 0.3, 0], span: 12 }, { at: 6, ...FRONT(11) }, { at: 18, ...FRONT(10.6, 0.7, 0.5) }],
       shots: [{ at: 0, key: 'dust', dur: 0 }, { at: 0.6, key: 'board', dur: 3.6, stagger: 0.7, lift: 0.8 }, { at: 6.2, key: 'post:line', dur: 2.0, stagger: 0.4, lift: 0.3 }, { at: 11.6, key: 'post:circle', dur: 2.2, stagger: 0.5, lift: 0.3 }],
+      phone: [[0, ...PH_BOARD]],
     },
     {
       id: 'fifth', dur: 20, title: 'The fifth',
@@ -48,6 +77,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...FRONT(10.6, 0.6, 0) }, { at: 20, ...FRONT(10.8, 0.8, -0.5) }],
       shots: [{ at: 0.4, key: 'par', dur: 2.6, stagger: 0.5, lift: 0.3 }, { at: 14.8, key: 'tri', dur: 2.2, stagger: 0.4, lift: 0.3 }],
+      phone: [[0, [0, 0.0, 0], 9.6]],
     },
     {
       id: 'keystone', dur: 22, title: 'The keystone',
@@ -59,6 +89,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, pos: [1.6, 1.0, 11.5], look: [0, 0.3, 0], span: 10 }, { at: 22, pos: [-1.8, 1.0, 11.2], look: [0, 0.5, 0], span: 10 }],
       shots: [{ at: 0.4, key: 'arch', dur: 3.6, stagger: 0.6, lift: 0.8 }, { at: 14.6, key: 'arch:open', dur: 2.6, stagger: 0, lift: 0 }],
+      phone: [[0, [0.35, 0.5, 0], 7.4]],
     },
     {
       id: 'globe', dur: 20, title: 'The globe',
@@ -70,6 +101,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...GLOBE(4.6, 3.2, 8.2) }, { at: 20, ...GLOBE(3.4, 3.6, 8.0) }],
       shots: [{ at: 0.4, key: 'globe:oct', dur: 3.8, stagger: 0.7, lift: 0.8 }],
+      phone: [[0, ...PH_GLOBE]],
     },
     {
       id: 'excess', dur: 16, title: 'The excess',
@@ -80,6 +112,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...GLOBE(3.0, 3.2, 8.4) }, { at: 16, ...GLOBE(1.2, 2.2, 8.6) }],
       shots: [{ at: 0.4, key: 'globe:tilt', dur: 2.4, stagger: 0.3, lift: 0.2 }, { at: 10.8, key: 'globe:small', dur: 2.2, stagger: 0.3, lift: 0.2 }],
+      phone: [[0, ...PH_GLOBE]],
     },
     {
       id: 'saddle', dur: 18, title: 'The saddle',
@@ -91,6 +124,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, pos: [0, 4.6, 9.2], look: [0, 0.4, 0], span: 9 }, { at: 18, pos: [2.2, 4.0, 9.0], look: [0, 0.4, 0], span: 9 }],
       shots: [{ at: 0.4, key: 'saddle', dur: 3.6, stagger: 0.6, lift: 0.8 }],
+      phone: [[0, [0, 0.4, 0], 7.2]],
     },
     {
       id: 'absolute', dur: 14, title: 'Two worlds',
@@ -101,6 +135,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...FRONT(11.4, 1.2, 0, 11) }, { at: 14, ...FRONT(11.2, 1.0, -0.4, 11) }],
       shots: [{ at: 0.4, key: 'pair', dur: 3.2, stagger: 0.6, lift: 0.8 }],
+      phone: [[0, ...PH_PAIR]],
     },
     {
       id: 'twopq', dur: 22, title: 'One more axiom',
@@ -112,6 +147,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...GRIDCAM() }, { at: 22, ...GRIDCAM(0.4, 10.4, 0.6) }],
       shots: [{ at: 0.4, key: 'pq2:none', dur: 3.2, stagger: 0.6, lift: 0.8 }, { at: 10.8, key: 'pq2:equals', dur: 2.4, stagger: 0.4, lift: 0.2 }],
+      phone: [[0, ...PH_GRID]],
     },
     {
       id: 'level', dur: 20, title: 'A level for readings',
@@ -123,6 +159,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...GRIDCAM(0, 11.4, 0.9) }, { at: 20, ...GRIDCAM(0.4, 11.2, 1.1) }],
       shots: [{ at: 0.4, key: 'level:equals', dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 7.6, key: 'level:atLeast', dur: 2.0, stagger: 0.3, lift: 0.2 }],
+      phone: [[0, [0.2, 0.6, 0], 9.8]],
     },
     {
       id: 'complete', dur: 20, title: 'Complete',
@@ -134,6 +171,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...GRIDCAM(0, 10.8, 0.5) }, { at: 20, ...GRIDCAM(-0.4, 10.6, 0.6) }],
       shots: [{ at: 0.4, key: 'pq2:atLeast', dur: 2.4, stagger: 0.4, lift: 0.3 }, { at: 10.2, key: 'pq2:equalsOrOne', dur: 2.4, stagger: 0.4, lift: 0.2 }],
+      phone: [[0, ...PH_GRID]],
     },
     {
       id: 'choose', dur: 10, title: 'Your reading',
@@ -143,6 +181,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...GRIDCAM(0, 10.6, 0.5) }, { at: 10, ...GRIDCAM(0.3, 10.6, 0.6) }],
       shots: [{ at: 0.4, key: 'pq2:none', dur: 2.0, stagger: 0.3, lift: 0.2 }],
+      phone: [[0, ...PH_GRID]],
       hold: { at: 3.0, id: 'reading' },
     },
     {
@@ -154,6 +193,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...FRONT(10.6, 0.6, 0, 8) }, { at: 16, ...FRONT(10.4, 0.9, 0.4, 8) }],
       shots: [{ at: 0.4, key: 'cycle', dur: 3.0, stagger: 0.6, lift: 0.8 }],
+      phone: [[0, [0, 0.5, 0], 6.0]],
     },
     {
       id: 'terms', dur: 18, title: 'Undefined terms',
@@ -164,6 +204,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...FRONT(10.6, 0.8, 0) }, { at: 9, ...GLOBE(3.6, 3.0, 8.0) }, { at: 18, ...GLOBE(2.4, 3.4, 8.2) }],
       shots: [{ at: 0.4, key: 'word', dur: 3.0, stagger: 0.5, lift: 0.4 }, { at: 6.6, key: 'globe:lines', dur: 3.0, stagger: 0.6, lift: 1.0 }],
+      phone: [[0, [0, 0.4, 0], 5.4], [6.6, [0.2, 0.3, 0], 7.0]],
     },
     {
       id: 'goblet', dur: 18, title: 'A note that breaks',
@@ -175,6 +216,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, pos: [-1.2, 1.0, 8.6], look: [-0.8, 0.4, 0], span: 7.5 }, { at: 18, pos: [0.4, 1.4, 9.4], look: [-0.4, 0.0, 0], span: 8.5 }],
       shots: [{ at: 0.4, key: 'goblet', dur: 3.4, stagger: 0.6, lift: 0.8 }, { at: 13.0, key: 'goblet:shards', dur: 1.4, stagger: 0.2, lift: 0.6 }],
+      phone: [[0, [-0.4, 0.3, 0], 5.6]],
     },
     {
       id: 'coda', dur: 12, title: 'Coda',
@@ -185,9 +227,12 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...FRONT(11.4, 1.2, 0, 11) }, { at: 12, pos: [0, 2.4, 15], look: [0, 0.3, 0], span: 12 }],
       shots: [{ at: 0.4, key: 'pair', dur: 2.6, stagger: 0.5, lift: 0.5 }, { at: 8.6, key: 'dust', dur: 3.2, stagger: 0.7, lift: -0.4 }],
+      phone: [[0, ...PH_PAIR]],
     },
   ],
 });
+
+export const PLAY = Object.freeze(phoned(RAW));
 
 const BUILT = build(PLAY);
 

@@ -5,10 +5,14 @@
  */
 const sh = (o) => ({ ...(o.from !== undefined ? { from: o.from } : {}), ...(o.to !== undefined ? { to: o.to } : {}), ...(o.alpha !== undefined ? { alpha: o.alpha } : {}) });
 
-/** A brass phonograph standing on y = base: cabinet, platter with a wax record, tone arm and horn. s scales it. */
-export function phonograph(p, { s = 1, shake = 0, tint, horn = true, ...o } = {}) {
+/** Ids for an object's parts (`${id}-${part}`, so scene-check reads them as one object), or none when id is not given. */
+const named = (id, parts, pieces) => (id ? pieces.map((q, i) => ({ ...q, id: `${id}-${parts[i]}` })) : pieces);
+
+/** A brass phonograph standing on y = base: cabinet, platter with a wax record, tone arm and horn. s scales it.
+ *  id (optional): its parts are named id-cab, id-rec, id-arm, id-neck, id-horn. */
+export function phonograph(p, { s = 1, shake = 0, tint, horn = true, id, ...o } = {}) {
   const x = p[0] + shake; const y = p[1]; const z = p[2]; const k = sh(o);
-  return [
+  return named(id, ['cab', 'rec', 'arm', 'neck', 'horn'], [
     { kind: 'slab', material: 'brass', channel: 2, pos: [x, y + 0.22 * s, z], size: [1.3 * s, 0.44 * s, 0.95 * s], g: 160, ...(tint ? { tint } : {}), ...k },
     { kind: 'disc', material: 'wax', channel: 2, tint: '#1a1414', pos: [x - 0.12 * s, y + 0.48 * s, z + 0.05 * s], radius: 0.42 * s, thick: 0.04 * s, rot: [-Math.PI / 2 + 0.38, 0, 0], g: 100, ...k },
     { kind: 'bar', material: 'brass', channel: 2, a: [x + 0.48 * s, y + 0.5 * s, z - 0.2 * s], b: [x + 0.02 * s, y + 0.56 * s, z + 0.25 * s], thick: 0.025 * s, g: 30, ...k },
@@ -16,19 +20,21 @@ export function phonograph(p, { s = 1, shake = 0, tint, horn = true, ...o } = {}
       { kind: 'bar', material: 'brass', channel: 2, a: [x + 0.4 * s, y + 0.44 * s, z - 0.3 * s], b: [x + 0.55 * s, y + 1.1 * s, z - 0.3 * s], thick: 0.06 * s, g: 40, ...k },
       { kind: 'bowl', material: 'brass', channel: 2, pos: [x + 0.75 * s, y + 1.45 * s, z - 0.25 * s], radius: 0.55 * s, depth: 0.5 * s, rot: [0.5, 0, 0.75], g: 160, ...k },
     ] : []),
-  ];
+  ]);
 }
 
-/** A glass goblet with its foot on y = base: foot, stem, bowl and rim. */
-export function goblet(p, { s = 1, wide = 1, tall = 1, tint, ...o } = {}) {
+/** A glass goblet with its foot on y = base: foot, stem, bowl and rim. id (optional): parts id-foot, id-stem, id-bowl. */
+export function goblet(p, { s = 1, wide = 1, tall = 1, tint, id, ...o } = {}) {
   const [x, y, z] = p; const k = sh(o); const t = tint ? { tint } : {};
   const bowlY = y + (0.5 + 0.3 * tall) * s; const r = 0.4 * s * wide;
-  return [
+  return named(id, ['foot', 'stem', 'bowl'], [
     { kind: 'lens', material: 'glass', channel: 2, pos: [x, y + 0.03 * s, z], radius: 0.32 * s, thick: 0.05 * s, rot: [Math.PI / 2, 0, 0], g: 60, ...t, ...k },
     { kind: 'bar', material: 'glass', channel: 2, a: [x, y + 0.04 * s, z], b: [x, bowlY - 0.25 * s * tall, z], thick: 0.04 * s, g: 40, ...t, ...k },
     { kind: 'lens', material: 'glass', channel: 2, pos: [x, bowlY, z], radius: r, thick: 0.3 * s * tall, rot: [Math.PI / 2, 0, 0], g: 160, ...t, ...k },
-  ];
+  ]);
 }
+/** How far a goblet's foot dips below its base line as the kit samples its lens: stand a goblet at y + SEAT so it rests on y. */
+export const SEAT = 0.025;
 
 /** A table top (stone) with two legs; its top face at y. */
 export const table = (y, { x = 0, w = 6, d = 1.6, tint = '#4a3a30' } = {}) => [

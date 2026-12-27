@@ -187,6 +187,7 @@ export function createForms({ glyph, n = 12000 }) {
       if (primes === 'wax') markBody(f, GRD + k * perP, perP, 2);
     });
     for (let j = 0; j < EDGE; j += 1) put(f, EA + j, [LINE.x0 - 0.3 + (grain(EA + j, 58)) * (NUMBERS.length * LINE.step + 0.3), LINE.y - 0.05, 0], TONE.light, 0.35, 'light');
+    markBody(f, EA, EDGE, 1); // the line of light solidifies into the stone ledge the numbers rest on (ep03-film.js)
     return f;
   }
   function net(z) {

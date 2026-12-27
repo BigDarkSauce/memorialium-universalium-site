@@ -12,6 +12,8 @@ import { solidity, settle } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { makeForms, on, fade, cam, grain, indexOf, part, P, every } from './ep05-kit.js';
 import { NOTE, rng } from '../../core/geb/recursion-cinema.js';
+import { rod, opened } from './ep05-legs.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 
 // ---- the gigue's key plan ------------------------------------------------------------------------------------------------
 /** A section moves the current key: 'A' goes from home to its dominant (push), 'B' from the dominant home (pop). A repeat of
@@ -50,6 +52,9 @@ const levelTrace = (phrase) => { let d = 1; let peak = 1; let pushes = 0; let po
 const SEA = Object.freeze({ id: 'sea', kind: 'water', material: 'water', channel: 1, pos: [0, -1.2, 0], radius: 5.0 });
 const HARB = { G: [-2.8, -1.15, 0.8], D: [2.6, -1.15, -0.4] };
 const PIERS = Object.freeze(Object.entries(HARB).map(([k, p]) => Object.freeze({ id: `pier${k}`, kind: 'slab', material: 'stone', channel: 2, pos: [p[0], p[1] + 0.05, p[2] - 0.6], size: [1.4, 0.3, 0.5] })));
+/** Each pier stands on two thin piles down through the water. */
+const PILES = Object.freeze(PIERS.flatMap((p) => [-0.5, 0.5].map((dx, i) => rod(`${p.id}-pile${'LR'[i]}`, [p.pos[0] + dx, p.pos[1] - p.size[1] / 2, p.pos[2]], { thick: 0.03 }))));
+const AFLOAT = 'the ship floats on the water, which is drawn as grains';
 /** The ship's place at local time: G until 4, sails to D by 9, jumps back to G at 10.6 (the repeat), to D by 14.6, home by 20. */
 const SHIP_PLAN = [[0, 'G'], [4, 'G'], [9, 'D'], [10.6, 'D'], [10.7, 'G'], [11.2, 'G'], [14.6, 'D'], [16, 'D'], [20.4, 'G']];
 function shipAt(local) {
@@ -63,30 +68,41 @@ const SECTION_AT = [4, 10.7, 16];
 const keysAt = (local) => { const k = SECTION_AT.filter((t) => t <= local).length + (local >= 20.4 ? 1 : 0); const plan = keyPlan('AABB', HOME); return k ? plan[Math.min(3, k - 1)] : [HOME]; };
 const shipBodies = (p, s, cur, homeDim) => [
   { id: 'hull', kind: 'slab', material: 'wax', channel: 3, tint: '#6b4a2e', pos: [p[0], p[1] + 0.12, p[2]], size: [1.2, 0.26, 0.42] },
-  { id: 'mast', kind: 'bar', material: 'brass', channel: 3, a: [p[0], p[1] + 0.2, p[2]], b: [p[0], p[1] + 1.6, p[2]], thick: 0.03 },
+  { id: 'mast', kind: 'bar', material: 'brass', channel: 3, a: [p[0], p[1] + 0.25, p[2]], b: [p[0], p[1] + 1.6, p[2]], thick: 0.03 },
   { id: 'home', kind: 'spheres', material: 'glass', channel: 3, tint: homeDim ? '#3a3020' : '#ffd36b', radius: 0.11, points: [[p[0] + 0.18, p[1] + 1.35, p[2]]] },
   { id: 'cur', kind: 'spheres', material: 'glass', channel: 3, tint: cur, radius: 0.11, points: [[p[0] - 0.18, p[1] + 1.0, p[2]]] },
-].map((b) => on(b, s));
-const SCORE = Object.freeze({ id: 'score', kind: 'band', material: 'thread', channel: 2, path: Array.from({ length: 30 }, (_, i) => [-4.2 + i * 0.29, 2.0 + 0.12 * Math.sin(i * 0.7), -0.6]), width: 0.4, twist: 0 });
+].map((b) => on(b, s, { float: AFLOAT }));
+const SCORE = Object.freeze({ id: 'score', kind: 'band', material: 'thread', channel: 2, path: Array.from({ length: 30 }, (_, i) => [-4.2 + i * 0.29, 2.0 + 0.12 * Math.sin(i * 0.7), -0.6]), width: 0.4, twist: 0, float: 'a diagram: the score drawn as a ribbon over the voyage' });
 
 // ---- scenery: the rack of hats ----------------------------------------------------------------------------------------------
 const RACK = Object.freeze({ id: 'rack', kind: 'bar', material: 'iron', channel: 1, a: [-3.4, 0.6, 0], b: [1.4, 0.6, 0], thick: 0.06 });
 const POSTS = Object.freeze([[-3.4, 0.6, 0], [1.4, 0.6, 0]].map((p, i) => Object.freeze({ id: `post${i}`, kind: 'bar', material: 'iron', channel: 1, a: [p[0], -1.9, 0], b: p, thick: 0.06 })));
 const PEG = (j) => [-2.6 + j * 1.2, 0.6, 0];
-const HAT = (j, y = 0, id = `hat${j}`) => ({ id, kind: 'bowl', material: 'brass', channel: 2, tint: ['#5a4632', '#3d4a5a', '#5a3d3d', '#3d5a44'][j % 4], pos: [PEG(j)[0], PEG(j)[1] - 0.05 + y, 0.25], radius: 0.42, depth: 0.32, rot: [Math.PI, 0, 0] });
+// a hat hangs in front of the rack on a short peg that runs forward and up into its crown
+const HAT_Z = 0.5;
+const HAT = (j, y = 0, id = `hat${j}`) => ({ id, kind: 'bowl', material: 'brass', channel: 2, tint: ['#5a4632', '#3d4a5a', '#5a3d3d', '#3d5a44'][j % 4], pos: [PEG(j)[0], PEG(j)[1] - 0.05 + y, HAT_Z], radius: 0.42, depth: 0.32, rot: [Math.PI, 0, 0] });
+const PEGS = Object.freeze([0, 1, 2].map((j) => Object.freeze({ id: `rack-peg${j}`, kind: 'bar', material: 'iron', channel: 1, a: [PEG(j)[0], 0.6, 0.06], b: [PEG(j)[0], 0.82, HAT_Z], thick: 0.025 })));
 const SMALL_RACK = Object.freeze({ id: 'small', kind: 'bar', material: 'iron', channel: 1, a: [2.4, -0.4, 0], b: [4.2, -0.4, 0], thick: 0.05 });
+const SMALL_POSTS = Object.freeze([2.4, 4.2].map((x, i) => rod(`small-post${'LR'[i]}`, [x, -0.45, 0], { thick: 0.05, tint: undefined })));
+const SMALL_X = (j) => 2.8 + j * 0.65 - (j === 2 ? 0.3 : 0); const SMALL_Z = 0.36;
+const SMALL_PEGS = Object.freeze([0, 1, 2].map((j) => Object.freeze({ id: `small-peg${j}`, kind: 'bar', material: 'iron', channel: 1, a: [SMALL_X(j), -0.4, 0.05], b: [SMALL_X(j), -0.25, SMALL_Z], thick: 0.02 })));
 const WORD_T0 = 3.0; const WORD_DT = 1.6;
 
 // ---- scenery: FANCY NOUN ------------------------------------------------------------------------------------------------------
 const FRAME = (k) => { const w = 9.0 - 2.6 * (k - 1); const h = 4.2 - 1.3 * (k - 1); const c = [0.0 + 0.4 * (k - 1), 0.5 - 0.45 * (k - 1)]; return { c, w, h }; };
-const walls = (k) => { const { c, w, h } = FRAME(k); const t = 0.12; return [[c[0], c[1] + h / 2, w, t], [c[0], c[1] - h / 2, w, t], [c[0] - w / 2, c[1], t, h], [c[0] + w / 2, c[1], t, h]].map(([x, y, sw, sh], i) => Object.freeze({ id: `w${k}${i}`, kind: 'slab', material: 'stone', channel: 1, pos: [x, y, 0], size: [sw, sh, 0.35] })); };
+// the sides run between the top and the bottom, so the stones of a frame meet and never overlap
+const walls = (k) => { const { c, w, h } = FRAME(k); const t = 0.12; return [[c[0], c[1] + h / 2, w, t], [c[0], c[1] - h / 2, w, t], [c[0] - w / 2, c[1], t, h - t], [c[0] + w / 2, c[1], t, h - t]].map(([x, y, sw, sh], i) => Object.freeze({ id: `w${k}${i}`, kind: 'slab', material: 'stone', channel: 1, pos: [x, y, 0], size: [sw, sh, 0.35] })); };
 const WALLS = Object.freeze([1, 2, 3].flatMap(walls));
+/** The outer frame stands on two rods to the floor; each copy rests on two short posts on the bottom of the frame around it. */
+const FRAME_POSTS = Object.freeze([1, 2, 3].flatMap((k) => { const { c, w, h } = FRAME(k); const y = c[1] - h / 2 - 0.06; const below = k === 1 ? -1.9 : FRAME(k - 1).c[1] - FRAME(k - 1).h / 2 + 0.06;
+  return [-0.3, 0.3].map((f, i) => rod(`frame${k}-post${'LR'[i]}`, [c[0] + f * w, y, 0], { floorY: below, thick: 0.03, material: 'stone', tint: '#4a4640' })); }));
+const WALKER = 'a diagram: the walker drawn as a bead on the network';
 const STATION = (() => { const xs = {}; return PHRASE.map((x) => { const f = FRAME(x.lv); xs[x.lv] = (xs[x.lv] ?? 0) + 1; return [f.c[0] - f.w / 2 + 0.55 + (xs[x.lv] - 1) * (x.lv === 1 ? 0.75 : 0.7), f.c[1] + f.h / 2 - 0.45, 0.25]; }); })();
 STATION[STATION.length - 1] = [FRAME(1).c[0] + FRAME(1).w / 2 - 0.6, FRAME(1).c[1] + FRAME(1).h / 2 - 0.45, 0.25];
 const W_T0 = 3.4; const W_DT = 1.9;
 const beadAt = (local) => { const k = Math.max(0, Math.min(PHRASE.length - 1, Math.floor((local - W_T0) / W_DT))); const u = Math.max(0, Math.min(1, (local - W_T0 - k * W_DT) / 0.8)); const a = STATION[Math.max(0, k - 1)]; const b = STATION[k]; const e = u * u * (3 - 2 * u); return local < W_T0 ? STATION[0] : a.map((x, d) => x + (b[d] - x) * e + (d === 2 ? 0.3 * Math.sin(Math.PI * e) : 0)); };
 const wordsAt = (local) => (local < W_T0 ? 0 : Math.min(PHRASE.length, 1 + Math.floor((local - W_T0) / W_DT)));
-const THREAD = Object.freeze({ id: 'thread', kind: 'tubes', material: 'thread', channel: 3, paths: [STATION.map((p) => [p[0], p[1] - 0.2, 0.2])], thick: 0.025 });
+const THREAD = Object.freeze({ id: 'thread', kind: 'tubes', material: 'thread', channel: 3, paths: [STATION.map((p) => [p[0], p[1] - 0.2, 0.2])], thick: 0.025, float: 'a diagram: the path the walk took, drawn as a thread' });
 const TRAY = Object.freeze({ id: 'tray', kind: 'slab', material: 'stone', channel: 2, tint: '#4a4640', pos: [0.4, -2.25, 0.3], size: [8.6, 0.12, 0.8] });
 const PROSE = (n) => ({ id: `prose${n}`, kind: 'text', text: PHRASE.slice(0, n).map((x) => x.w).join(' '), pos: [0.4, -1.95, 0.45], height: 0.27, font: 'serif', material: 'chalk', channel: 3 });
 
@@ -98,7 +114,7 @@ const SETS = {
 };
 
 // ---- the screenplay -------------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(opened({
   id: 'ep05d7',
   title: 'Stacks of keys, verbs and nouns',
   scenes: [
@@ -112,7 +128,8 @@ export const PLAY = Object.freeze({
         { at: 19.8, say: 'Only then can the piece rest. The ear keeps two lanterns, no more.' },
         { at: 24.6, say: 'In quick modulations home is lost; the score finds it again.' },
       ],
-      camera: [{ at: 0, ...cam(0, 2.4, 10.6, 0, -0.6, 9.6) }, { at: 14, ...cam(0.6, 2.2, 10.0, 0.4, -0.4, 9.2) }, { at: 28, ...cam(-0.2, 2.6, 10.4, -0.2, -0.3, 9.6) }],
+      camera: phonedAt([{ at: 0, ...cam(0, 2.4, 10.6, 0, -0.6, 9.6) }, { at: 14, ...cam(0.6, 2.2, 10.0, 0.4, -0.4, 9.2) }, { at: 28, ...cam(-0.2, 2.6, 10.4, -0.2, -0.3, 9.6) }],
+        [[0, [-0.2, 0.0, 0], 7.4]]),
       shots: [{ at: 0.4, key: 'gigue', dur: 3.0, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -125,7 +142,8 @@ export const PLAY = Object.freeze({
         { at: 19.0, say: 'A short rack overflows, and a hat falls: the sentence is lost.' },
         { at: 23.8, say: 'Said flat, one verb at a time, it needs one peg.' },
       ],
-      camera: [{ at: 4, ...cam(-0.4, 0.6, 10.0, -0.6, 0.0, 8.8) }, { at: 30, ...cam(0.2, 0.8, 9.8, -0.2, 0.0, 8.8) }],
+      camera: phonedAt([{ at: 4, ...cam(-0.4, 0.6, 10.0, -0.6, 0.0, 8.8) }, { at: 30, ...cam(0.2, 0.8, 9.8, -0.2, 0.0, 8.8) }],
+        [[0, [-1.0, 0.6, 0], 6.0], [15.2, [0.6, 0.2, 0], 8.2], [24.6, [-0.6, 0.0, 0], 7.2]]),
       shots: [{ at: 0.4, key: 'hats', dur: 2.8, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -138,11 +156,12 @@ export const PLAY = Object.freeze({
         { at: 20.6, say: 'Two pushes, two pops: back out, the last word lands.' },
         { at: 25.2, say: 'A walk that always takes the door would never say a word.' },
       ],
-      camera: [{ at: 4, ...cam(0.4, 0.6, 11.4, 0.4, 0.1, 9.8) }, { at: 30, ...cam(0.6, 0.8, 11.0, 0.4, 0.1, 9.8) }],
+      camera: phonedAt([{ at: 4, ...cam(0.4, 0.6, 11.4, 0.4, 0.1, 9.8) }, { at: 30, ...cam(0.6, 0.8, 11.0, 0.4, 0.1, 9.8) }],
+        [[0, [0.2, 0.6, 0], 9.6]]),
       shots: [{ at: 0.4, key: 'ornate', dur: 2.8, stagger: 0.5, lift: 0.5 }],
     },
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = indexOf(BUILT);
@@ -197,12 +216,15 @@ function labelsAt(scene, local) {
   }
   if (scene.id === 'ornate') {
     const n = wordsAt(local); const lv = n ? PHRASE[n - 1].lv : 1; const t = levelTrace(PHRASE.slice(0, Math.max(1, n)));
-    [1, 2, 3].forEach((k) => { const f = FRAME(k); L(`f${k}`, k === 3 ? 'FANCY NOUN, copy 3 (only its ORNATE NOUN)' : `FANCY NOUN${k > 1 ? `, copy ${k}` : ''}`, [f.c[0] - f.w / 2 + 0.2 + 1.4, f.c[1] - f.h / 2 + 0.3, 0.3], { tone: 'dim', alpha: end(2.0 + k * 0.6, 2.8 + k * 0.6) }); });
-    L('stack', `depth ${lv} · pushes ${t.pushes} · pops ${t.pops}`, [3.2, 3.1, 0], { tone: 'gold', size: 'sm', alpha: end(3.4, 4.2) });
-    PHRASE.forEach((x, i) => L(`w${i}`, x.w, [STATION[i][0], STATION[i][1] + 0.05, 0.3], { tone: i < n ? 'light' : 'dim', size: 'xs', alpha: end(2.4, 3.2) * (i < n ? 1 : 0.5) }));
+    // each frame is named in its own clear corner (the outer at its foot, copy 2 at its top right, copy 3 at its foot), so on a phone no two names touch
+    const place = { 1: (f) => [f.c[0] - f.w / 2 + 1.3, f.c[1] - f.h / 2 + 0.3], 2: (f) => [f.c[0] + f.w / 2 - 1.2, f.c[1] + f.h / 2 - 0.25], 3: (f) => [f.c[0] + 0.7, f.c[1] - f.h / 2 + 0.3] };
+    [1, 2, 3].forEach((k) => { const f = FRAME(k); L(`f${k}`, k === 3 ? 'FANCY NOUN, copy 3 (only its ORNATE NOUN)' : `FANCY NOUN${k > 1 ? `, copy ${k}` : ''}`, [...place[k](f), 0.3], { tone: 'dim', alpha: end(2.0 + k * 0.6, 2.8 + k * 0.6) }); });
+    L('stack', `depth ${lv} · pushes ${t.pushes} · pops ${t.pops}`, [3.2, 3.1, 0], { tone: 'gold', size: 'sm', alpha: fade(local, 3.4, 4.2, 25.0, 25.6) });
+    // neighbouring words are written above and below the walk in turn, so they never touch
+    PHRASE.forEach((x, i) => L(`w${i}`, x.w, [STATION[i][0], STATION[i][1] + (i % 2 ? -0.4 : 0.05), 0.3], { tone: i < n ? 'light' : 'dim', size: 'xs', alpha: end(2.4, 3.2) * (i < n ? 1 : 0.5) }));
     const mean = WALKS.reduce((a, b) => a + b, 0) / WALKS.length;
-    L('walks', `200 random walks: all stop, ${mean.toFixed(2)} calls on average`, [-2.2, 3.1, 0], { alpha: end(25.6, 26.4) });
-    L('never', 'always through the door: depth d with chance (1/2)^(d−1), never zero', [-2.2, 2.75, 0], { tone: 'ember', alpha: end(26.4, 27.2) });
+    L('walks', `200 random walks: all stop, ${mean.toFixed(2)} calls on average`, [-2.2, 3.25, 0], { alpha: end(25.6, 26.4) });
+    L('never', 'always through the door: depth d with chance (1/2)ᵈ⁻¹, never zero', [-2.2, 2.75, 0], { tone: 'ember', alpha: end(26.4, 27.2) });
   }
   return out;
 }
@@ -210,19 +232,19 @@ function bodiesAt(scene, local) {
   if (scene.id === 'gigue') {
     const s = solidity(local, 2.6, scene.dur + 0.05); const st = keysAt(local); const quick = local > 24.8;
     const cur = quick ? TINTS[Math.floor(local * 3) % 4] : st.length === 1 ? '#ffd36b' : '#e07a4a';
-    return [on(SEA, s, { ripple: [shipAt(local)[0], shipAt(local)[2], local, 0.4] }), ...PIERS.map((p) => on(p, s)), on(SCORE, solidity(local, 24.6, scene.dur + 0.05)), ...shipBodies(shipAt(local), s, cur, quick && local > 26)];
+    return [on(SEA, s, { ripple: [shipAt(local)[0], shipAt(local)[2], local, 0.4] }), ...PIERS.map((p) => on(p, s)), ...PILES.map((p) => on(p, s)), on(SCORE, solidity(local, 24.6, scene.dur + 0.05)), ...shipBodies(shipAt(local), s, cur, quick && local > 26)];
   }
   if (scene.id === 'hats') {
     const s = solidity(local, 2.6, scene.dur + 0.05);
-    const out = [on(RACK, s), ...POSTS.map((p) => on(p, s)), on(SMALL_RACK, s)];
-    SENT.forEach((x, i) => { if (x.open === undefined) return; const hungAt = WORD_T0 + i * WORD_DT; const lift = SENT.findIndex((y) => y.close === x.open); const liftAt = WORD_T0 + lift * WORD_DT; const up = local > liftAt ? settle(0, 1.4, local - liftAt, 3) : 0; out.push(on(HAT(x.open, up), s * solidity(local, hungAt, liftAt + 1.6))); });
+    const out = [on(RACK, s), ...POSTS.map((p) => on(p, s)), ...PEGS.map((p) => on(p, s)), on(SMALL_RACK, s), ...SMALL_POSTS.map((p) => on(p, s)), ...SMALL_PEGS.map((p) => on(p, s * solidity(local, 15.2, scene.dur + 0.05)))];
+    SENT.forEach((x, i) => { if (x.open === undefined) return; const hungAt = WORD_T0 + i * WORD_DT; const lift = SENT.findIndex((y) => y.close === x.open); const liftAt = WORD_T0 + lift * WORD_DT; const up = local > liftAt ? settle(0, 1.4, local - liftAt, 3) : 0; out.push(on(HAT(x.open, up), s * solidity(local, hungAt, liftAt + 1.6), up > 0.01 ? { float: 'a hat lifted off its peg by the verb that pays it' } : {})); });
     // the short rack: two hats hung, the third falls
-    [0, 1, 2].forEach((j) => { const t0 = 15.2 + j * 1.4; const fall = j === 2 && local > t0 + 0.6 ? settle(0, -2.0, local - t0 - 0.6, 2.4) : 0; out.push(on({ ...HAT(j, 0, `s${j}`), pos: [2.8 + j * 0.65 - (j === 2 ? 0.3 : 0), -0.45 + fall, 0.25], radius: 0.28, depth: 0.22 }, s * solidity(local, t0, scene.dur + 0.05))); });
+    [0, 1, 2].forEach((j) => { const t0 = 15.2 + j * 1.4; const fall = j === 2 && local > t0 + 0.6 ? settle(0, -2.0, local - t0 - 0.6, 2.4) : 0; out.push(on({ ...HAT(j, 0, `s${j}`), pos: [SMALL_X(j), -0.45 + fall, SMALL_Z], radius: 0.28, depth: 0.22 }, s * solidity(local, t0, scene.dur + 0.05), fall < -0.01 && fall > -1.4 ? { float: 'a hat falling from the short rack' } : {})); });
     return out;
   }
   if (scene.id === 'ornate') {
     const s = solidity(local, 2.6, scene.dur + 0.05); const n = wordsAt(local);
-    return [...WALLS.map((w) => on(w, s)), on(TRAY, s), on({ id: 'bead', kind: 'spheres', material: 'gold', channel: 2, radius: 0.13, points: [beadAt(local)] }, s), on(THREAD, solidity(local, 21.0, scene.dur + 0.05)), on(PROSE(Math.max(1, n)), n ? s : 0)];
+    return [...WALLS.map((w) => on(w, s)), ...FRAME_POSTS.map((w) => on(w, s)), on(TRAY, s), on({ id: 'bead', kind: 'spheres', material: 'gold', channel: 2, radius: 0.13, points: [beadAt(local)], float: WALKER }, s), on(THREAD, solidity(local, 21.0, scene.dur + 0.05)), on(PROSE(Math.max(1, n)), n ? s : 0)];
   }
   return [];
 }

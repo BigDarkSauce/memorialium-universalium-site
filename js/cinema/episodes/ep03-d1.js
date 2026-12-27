@@ -6,13 +6,16 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep03-film.js';
-import { PLAY as EP, CAST as EP_CAST } from './ep03-play.js';
+import { RAW as EP, CAST as EP_CAST, phoned } from './ep03-play.js';
 import { PROOFS as ALL } from './ep03-rigor.js';
 
 const from = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
 const TABLE = (x = 0.2, z = 10.4, y = 0.4) => ({ pos: [x, y, z], look: [-0.4, 0.3, 0], span: 9.5 });
 
-export const PLAY = Object.freeze({
+// phone: the table whole, with its row names on the left and the flipped row below
+const PH_TABLE = [[-0.8, 0.4, 0], 7.2];
+
+export const PLAY = Object.freeze(phoned({
   id: 'ep03d1',
   title: 'The diagonal',
   scenes: [
@@ -31,6 +34,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 5, ...TABLE(0.6, 11, 0.6) }, { at: 18, ...TABLE(0.2, 10.4, 0.4) }],
       shots: [{ at: 0.4, key: 'diag:table', dur: 3.2, stagger: 0.6, lift: 0.8 }],
+      phone: [[0, ...PH_TABLE]],
     },
     {
       id: 'flip', dur: 22, title: 'Flip the diagonal',
@@ -42,6 +46,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...TABLE(0, 10.8, 0.2) }, { at: 22, ...TABLE(0.4, 10.6, 0.1) }],
       shots: [{ at: 0.4, key: 'diag:flip', dur: 3.0, stagger: 0.4, lift: 0.4 }],
+      phone: [[0, ...PH_TABLE]],
     },
     from('list', [
       { at: 0.4, say: 'Turn the trick on machines that list, and ask: does machine n list n?' },
@@ -50,7 +55,7 @@ export const PLAY = Object.freeze({
       { at: 15.6, say: 'A listable set whose ground has no list: not recursive.' },
     ]),
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

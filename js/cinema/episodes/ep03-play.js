@@ -14,7 +14,33 @@
  * numbers:P, list:k, wait, sieve:pour, sieve:sort, sort:k, figfig.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { path } from '../camera.js';
 import { SORTED } from './ep03-rigor.js';
+
+/**
+ * What a phone shows (js/core/cinema/phone.js): a scene's `phone` lists [local time, look, span] frames, one per caption
+ * that needs its own. Every camera key gets the active frame; a key is added 0.2 s before each frame's caption and 0.8 s after it,
+ * so the phone switches between captions and arrives once the caption has begun, and one at the scene's start, so a scene never opens easing from the last
+ * scene's frame. Added keys lie on the film's own camera path, so the desktop view is unchanged.
+ */
+const r3 = (v) => v.map((x) => Math.round(x * 1000) / 1000);
+export function phoned(raw) {
+  const scenes = raw.scenes.map(({ phone, ...sc }) => sc);
+  const starts = build({ ...raw, scenes }).scenes.map((sc) => sc.start);
+  const cam = path(scenes.flatMap((sc, i) => sc.camera.map((k) => ({ ...k, t: starts[i] + k.at }))));
+  return { ...raw, scenes: raw.scenes.map(({ phone: frames, ...sc }, i) => {
+    if (!frames) return sc;
+    const times = new Set(sc.camera.map((k) => k.at)); if (sc.camera[0].at > 0.3) times.add(0);
+    frames.forEach(([t], k) => { if (!k) return; times.add(Math.round((t - 0.2) * 100) / 100); times.add(Math.round((t + 0.8) * 100) / 100); });
+    const active = (t) => frames.filter(([f], k) => !k || f + 0.8 <= t + 1e-9).at(-1);
+    return { ...sc, camera: [...times].sort((a, b) => a - b).map((t) => {
+      const own = sc.camera.find((k) => k.at === t); const c = cam(starts[i] + t); const [, look, span] = active(t);
+      return { ...(own ?? { at: t, pos: r3(c.pos), look: r3(c.look), span: Math.round(c.span * 100) / 100 }), phone: { look, span } };
+    }) };
+  }) };
+}
+// phone frames: the cell, the pieces apart, the tiles, the island, the net, the two halves of the number line, the sieve
+const CELL = [0, 0.4, 0]; const HALF_L = [[-2.9, -1.45, 0], 5.8]; const HALF_R = [[2.93, -1.45, 0], 6.0];
 
 const FRONT = (z = 10.5, y = 0.7, x = 0, span = 9.5) => ({ pos: [x, y, z], look: [0, 0.4, 0], span });
 const LINE = (x = 0, z = 11.5, y = 1.0) => ({ pos: [x, y, z], look: [0, -0.6, 0], span: 12.5 });
@@ -23,7 +49,8 @@ const TURNS = [30, 60, 90, 120, 150, 180].map((a, i) => ({ at: 3.6 + i * 0.5, ke
 /** The interactive beat: the learner sorts eight new strings, figure (a theorem) or ground. State: how many are sorted. */
 export const HOLD = Object.freeze({ id: 'sort', start: '0', strings: SORTED, goal: String(SORTED.length) });
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added: deep dives reuse its scenes and add the keys on their own camera path. */
+export const RAW = Object.freeze({
   id: 'ep03',
   title: 'Figure and ground',
   scenes: [
@@ -36,6 +63,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 0, pos: [0, 1.6, 14], look: [0, 0.4, 0], span: 12 }, { at: 14, ...FRONT(10.5, 0.8, 0.4, 7.5) }],
       shots: [{ at: 0, key: 'field', dur: 0 }, { at: 0.6, key: 'cell:fig', dur: 4.6, stagger: 0.8, lift: 1.2, size: 5.5 }],
+      phone: [[0, CELL, 5.0]],
     },
     {
       id: 'names', dur: 14, title: 'Figure and ground',
@@ -46,6 +74,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 14, ...FRONT(10.2, 0.6, -0.4, 7.5) }],
       shots: [{ at: 0, key: 'cell:fig', dur: 0.01 }],
+      phone: [[0, [0.3, 0.4, 0], 5.6]],
     },
     {
       id: 'twins', dur: 18, title: 'Twins',
@@ -57,6 +86,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...FRONT(11, 0.7, 0, 10.5) }, { at: 18, pos: [-1.8, 0.6, 10.2], look: [-1.6, 0.4, 0], span: 8 }],
       shots: [{ at: 0.4, key: 'cell:apart', dur: 2.4, stagger: 0.3, lift: 0.5 }, ...TURNS, { at: 10.0, key: 'cell:fit', dur: 2.0, stagger: 0.2, lift: 0.9 }],
+      phone: [[0, CELL, 9.4], [12.2, [-2.5, 0.4, 0], 5.0]],
     },
     {
       id: 'negative', dur: 14, title: 'The negative',
@@ -67,6 +97,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...FRONT(10.4, 0.7, 0, 7.5) }, { at: 14, ...FRONT(10.6, 0.9, 0.5, 7.5) }],
       shots: [{ at: 0.4, key: 'cell:fig', dur: 2.2, stagger: 0.3, lift: 0.6 }, { at: 5.0, key: 'cell:neg', dur: 2.2, stagger: 0.6 }],
+      phone: [[0, CELL, 5.0]],
     },
     {
       id: 'lace', dur: 20, title: 'Lace',
@@ -78,6 +109,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 5, ...FRONT(11.5, 1.0, 0, 8.5) }, { at: 20, pos: [-2.2, 2.0, 11.2], look: [0, 0.4, 0], span: 8.5 }],
       shots: [{ at: 0.4, key: 'tile', dur: 4.0, stagger: 0.6, lift: 0.8 }],
+      phone: [[0, [0, 0.9, 0], 6.6]],
     },
     {
       id: 'island', dur: 18, title: 'An island',
@@ -89,6 +121,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 5, pos: [0, 6.5, 7.8], look: [0, -0.7, 0], span: 8 }, { at: 18, pos: [1.2, 6.6, 7.4], look: [0, -0.7, 0], span: 8 }],
       shots: [{ at: 0.4, key: 'island', dur: 4.0, stagger: 0.6, lift: 1.0 }],
+      phone: [[0, [0, -0.7, 0], 6.6]],
     },
     {
       id: 'net', dur: 22, title: 'The net',
@@ -101,6 +134,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, pos: [0, 1.4, 9.4], look: [0, 0.6, 0], span: 7 }, { at: 11, pos: [0.4, 1.2, 9.6], look: [0, 0.4, 0], span: 7 }, { at: 16, ...LINE() }, { at: 22, ...LINE(0.6, 12.2, 1.2) }],
       shots: [{ at: 0.4, key: 'net:12', dur: 2.8, stagger: 0.6, lift: 0.8 }, { at: 7.6, key: 'net:7', dur: 2.4, stagger: 0.3, lift: 0.4 }, { at: 12.4, key: 'numbers:C', dur: 3.0, stagger: 0.5, lift: 0.6 }],
+      phone: [[0, [0, 0.5, 0], 4.6], [12.6, ...HALF_L], [17.4, ...HALF_R]],
     },
     {
       id: 'illegal', dur: 12, title: 'Reading a hole',
@@ -111,6 +145,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 12, ...LINE(-0.4, 12.0, 1.0) }],
       shots: [{ at: 0, key: 'numbers:C', dur: 0.01 }],
+      phone: [[0, ...HALF_L], [4.4, ...HALF_R], [8.4, ...HALF_L]],
     },
     {
       id: 'primes', dur: 24, title: 'Primes as figure',
@@ -122,6 +157,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, pos: [0, 1.4, 9.6], look: [0, 0.6, 0], span: 7 }, { at: 12, pos: [0, 1.3, 10], look: [0, 0.5, 0], span: 7.5 }, { at: 18, ...LINE(0, 12.4, 1.4) }, { at: 24, ...LINE(-0.6, 12.0, 1.6) }],
       shots: [{ at: 0.4, key: 'test:7', dur: 2.6, stagger: 0.5, lift: 0.5 }, ...[2, 3, 4, 5, 6].map((d, i) => ({ at: 5.8 + i * 1.6, key: `test:7:${d}`, dur: 0.9, stagger: 0.1, lift: 0.2 })), { at: 15.0, key: 'numbers:P', dur: 2.6, stagger: 0.5, lift: 0.9 }],
+      phone: [[0, [0, 0.95, 0], 4.6], [17.6, ...HALF_L]],
     },
     {
       id: 'list', dur: 20, title: 'A list in the sand',
@@ -132,6 +168,7 @@ export const PLAY = Object.freeze({
         { at: 15.6, say: 'The listed strings are the figure; untouched sand is the ground.' },
       ],
       camera: [{ at: 4, pos: [0, 1.6, 10.8], look: [0, 0.3, 0], span: 10 }, { at: 20, pos: [-0.8, 1.4, 10.4], look: [0, 0.3, 0], span: 10 }],
+      phone: [[0, [-0.3, 0.7, 0], 9.8]],
       shots: [
         { at: 0.4, key: 'list:1', dur: 2.6, stagger: 0.6, lift: 0.8 },
         ...[2, 3, 4, 5, 6].map((k, i) => ({ at: 3.6 + i * 1.8, key: `list:${k}`, dur: 1.2, stagger: 0.4, lift: 0.6 })),
@@ -146,6 +183,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 16, pos: [1.4, 1.2, 10.6], look: [0.6, 0.3, 0], span: 11 }],
       shots: [{ at: 0.4, key: 'wait', dur: 2.4, stagger: 0.4, lift: 0.4 }],
+      phone: [[0, [0.6, 0.8, 0], 11.6]],
     },
     {
       id: 'sieve', dur: 20, title: 'The sieve',
@@ -158,6 +196,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 6, pos: [3.6, 2.4, 9.6], look: [0, -0.2, 0], span: 10 }, { at: 20, pos: [4.2, 2.0, 9.2], look: [0, -0.4, 0], span: 10 }],
       shots: [{ at: 0.4, key: 'sieve:pour', dur: 2.8, stagger: 0.6, lift: 0.8 }, { at: 6.6, key: 'sieve:sort', dur: 3.0, stagger: 0.5, lift: 1.2 }],
+      phone: [[0, [0.27, 1.5, 0.5], 7.1], [8.2, [0.03, -1.0, 0], 6.7]],
     },
     {
       id: 'sort', dur: 10, title: 'Your turn',
@@ -167,6 +206,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 3, pos: [3.4, 2.2, 9.8], look: [0, 0, 0], span: 10 }, { at: 10, pos: [3.0, 2.0, 10], look: [0, 0, 0], span: 10 }],
       shots: [{ at: 0.4, key: 'sort:8', dur: 2.0, stagger: 0.5, lift: 0.8 }],
+      phone: [[0, [0.15, -0.9, 0], 7.2]],
       hold: { at: 3.0, id: 'sort' },
     },
     {
@@ -178,6 +218,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, pos: [-3.6, 0.8, 7.6], look: [-3.6, 0.3, 0], span: 6 }, { at: 18, pos: [-2.6, 0.9, 8.6], look: [-2.8, 0.3, 0], span: 8 }],
       shots: [{ at: 0.4, key: 'figfig', dur: 3.2, stagger: 0.6, lift: 0.8 }],
+      phone: [[0, [-1.3, 0.5, 0], 10.4]],
     },
     {
       id: 'both', dur: 16, title: 'Both sides',
@@ -188,6 +229,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...FRONT(11.5, 1.0, 0, 8.5) }, { at: 9, pos: [0, 4.0, 10], look: [0, -0.3, 0], span: 8 }, { at: 12, pos: [0, 6.5, 7.8], look: [0, -0.7, 0], span: 8 }, { at: 16, pos: [-1, 6.8, 7.6], look: [0, -0.7, 0], span: 8 }],
       shots: [{ at: 0.4, key: 'tile', dur: 3.0, stagger: 0.5, lift: 0.8 }, { at: 8.6, key: 'island', dur: 3.0, stagger: 0.5, lift: 0.8 }],
+      phone: [[0, [0, 0.9, 0], 6.6], [9.8, [0, -0.7, 0], 6.6]],
     },
     {
       id: 'coda', dur: 12, title: 'Coda',
@@ -198,9 +240,11 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...FRONT(10.6, 0.8, 0, 7.5) }, { at: 12, pos: [0, 1.8, 14], look: [0, 0.4, 0], span: 12 }],
       shots: [{ at: 0.4, key: 'cell:neg', dur: 2.6, stagger: 0.5, lift: 0.8 }, { at: 4.6, key: 'cell:fig', dur: 2.2, stagger: 0.5 }, { at: 8.6, key: 'field', dur: 3.2, stagger: 0.7, lift: -0.4 }],
+      phone: [[0, CELL, 5.0]],
     },
   ],
 });
+export const PLAY = Object.freeze(phoned(RAW));
 
 const BUILT = build(PLAY);
 

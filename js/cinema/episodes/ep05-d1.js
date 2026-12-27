@@ -7,13 +7,13 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep05-film.js';
-import { PLAY as EP, CAST as EP_CAST } from './ep05-play.js';
+import { RAW as EP, CAST as EP_CAST, phoned } from './ep05-play.js';
 import { PROOFS as ALL } from './ep05-rigor.js';
 
 const from = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
 const TREECAM = (x = -0.4, z = 11.2, y = 0.6, lx = -0.6, span = 11) => ({ pos: [x, y, z], look: [lx, 0.4, 0], span });
 
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep05d1',
   title: 'Looking ahead',
   scenes: [
@@ -26,6 +26,7 @@ export const PLAY = Object.freeze({
         { at: 16.0, say: 'The branches end where the game ends.' },
       ],
       camera: [{ at: 0, ...TREECAM(0, 12, 1.0) }, { at: 20, ...TREECAM() }],
+      phone: [[0, [-0.9, 0.5, 0], 9.0]],
       shots: [{ at: 0.4, key: 'ttt:tree', dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
     {
@@ -37,6 +38,7 @@ export const PLAY = Object.freeze({
         { at: 17.0, say: 'X plays the square that leaves O nothing: a win.' },
       ],
       camera: [{ at: 4, ...TREECAM(-0.2, 11.4, 0.6) }, { at: 22, ...TREECAM(0.2, 11.2, 0.8) }],
+      phone: [[0, [-0.9, 0.4, 0], 9.0]],
       shots: [{ at: 0, key: 'ttt:tree', dur: 0.01 }],
     },
     {
@@ -48,6 +50,7 @@ export const PLAY = Object.freeze({
         { at: 15.6, say: 'Here one step down is enough to find the winning square.' },
       ],
       camera: [{ at: 4, ...TREECAM(0.2, 9.6, 0.8, 0.0, 8) }, { at: 20, ...TREECAM(0.6, 9.4, 0.8, 0.0, 8) }],
+      phone: [[0, [0.15, 0.7, 0], 7.4]],
       shots: [{ at: 0.4, key: 'ttt:cut', dur: 3.0, stagger: 0.5, lift: 0.6 }],
     },
     from('stack', [
@@ -57,7 +60,7 @@ export const PLAY = Object.freeze({
       { at: 15.6, say: 'Recursion with a floor, whether brackets or games.' },
     ]),
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

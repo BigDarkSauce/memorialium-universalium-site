@@ -24,7 +24,8 @@ const smooth = (u) => u * u * (3 - 2 * u);
 export const PACE = Object.freeze({ network: [Infinity, 1], descend: [3.0, 1.1], stack: [3.4, 1.15], thread: [3.6, 0.7] });
 /** The move the reader has reached at local time (-1 before it starts). */
 export const moveAt = (scene, local) => { const [t0, dt] = PACE[scene] ?? [Infinity, 1]; return local < t0 ? -1 : Math.min(WALK.length - 1, Math.floor((local - t0) / dt)); };
-const HOLD_CAMERA = Object.freeze({ pos: [1.2, 0.8, 12.4], look: [1.1, 0.4, 0], fov: 42, span: 13.5 });
+// the phone frames the whole network and the bowls the walk moves
+const HOLD_CAMERA = Object.freeze({ pos: [1.2, 0.8, 12.4], look: [1.1, 0.4, 0], fov: 42, span: 13.5, phone: Object.freeze({ look: [0.9, 0.6, 0], span: 11.6 }) });
 
 /** The key changes of deep dive 2, per scene: when each move happens and where the piece starts. */
 export const KEY_SCENES = Object.freeze({ modulate: { start: [], ops: MODULATE, at: [4.0, 9.0] }, return: { start: MODULATE, ops: RESOLVE, at: [3.0, 8.0] }, pseudo: { start: [], ops: PSEUDO, at: [2.5, 6.0, 10.5] } });
@@ -57,7 +58,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
   function networkLabels(L, scene, local, end) {
     const al = scene.id === 'network' ? end(3.6, 4.4) : end(0, 0.6);
     for (const c of corridors(1)) L(`c${c.from}${c.to}`, c.label, [c.path[6][0], c.path[6][1] + (c.from === 3 ? -0.3 : 0.3), 0], { tone: c.label === 'B' ? 'gold' : 'light', size: 'md', alpha: al, lang: 'zxx' });
-    if (scene.id === 'network') L('callB', 'B: walk the whole network', [corridors(1)[1].path[6][0], LEVELS[0].y + 1.55, 0], { tone: 'gold', alpha: fade(local, 5.8, 6.6, 15.0, 15.6) });
+    if (scene.id === 'network') L('callB', 'B: walk the whole network', [corridors(1)[1].path[6][0], LEVELS[0].y + 1.85, 0], { tone: 'gold', alpha: fade(local, 5.8, 6.6, 15.0, 15.6) });
     if (scene.id !== 'network' || local > 17.6) for (const d of [2, 3]) L(`copy${d}`, `copy ${d}`, [roomPos(d, 0)[0] - 0.9 * LEVELS[d - 1].s - 0.5, LEVELS[d - 1].y, 0], { tone: 'dim', size: 'xs', alpha: scene.id === 'network' ? end(17.8, 18.6) : al });
   }
 
@@ -78,12 +79,12 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       const k = moveAt(scene.id, local);
       if (k >= 0) {
         const w = WALK[k]; const r = reads(k); const e = TRACE[k];
-        L('tape', `${INPUT.slice(0, r)} | ${INPUT.slice(r)}`, [-0.6, 3.85, 0], { size: 'md', alpha: end(0, 0.6), lang: 'zxx' });
-        L('move', e.type === 'call' ? `call B: depth ${e.depth}` : e.type === 'read' ? `read ${e.sym}` : 'back up', beadSpot(k).map((x, i) => x + [0.75, 0.3, 0][i]), { tone: e.type === 'read' ? 'light' : 'gold', size: 'xs', alpha: end(0, 0.6) });
+        L('tape', `${INPUT.slice(0, r)} | ${INPUT.slice(r)}`, [-0.6, 4.0, 0], { size: 'md', alpha: end(0, 0.6), lang: 'zxx' });
+        L('move', e.type === 'call' ? `call B: depth ${e.depth}` : e.type === 'read' ? `read ${e.sym}` : 'back up', beadSpot(k).map((x, i) => x + [-0.25, -0.42, 0][i]), { tone: e.type === 'read' ? 'light' : 'gold', size: 'xs', alpha: end(0, 0.6) });
         if (scene.id === 'stack') {
           L('stack', `stack: ${STACKS[k].length ? STACKS[k].join(' ') : 'empty'}`, [BOWLS.x, bowlHeight(0, 1) + 1.0, 0], { tone: 'gold', alpha: end(0, 0.6), lang: 'zxx' });
-          if (e.type !== 'read') L('pp', e.type === 'call' ? 'push' : 'pop', [BOWLS.x - 1.3, bowlHeight(0, 1) + 0.6, 0], { tone: e.type === 'call' ? 'light' : 'ember', size: 'md', alpha: end(0, 0.6) });
-          STACKS[k].forEach((_, j) => { if (j) L(`ret${j}`, `back to copy ${j}, room 2`, [BOWLS.x + 1.95, bowlHeight(j, STACKS[k].length), 0], { tone: 'dim', size: 'xs', alpha: end(10.8, 11.6) }); });
+          if (e.type !== 'read') L('pp', e.type === 'call' ? 'push' : 'pop', [BOWLS.x - 1.3, bowlHeight(0, 1) + 0.45, 0], { tone: e.type === 'call' ? 'light' : 'ember', size: 'md', alpha: end(0, 0.6) });
+          STACKS[k].forEach((_, j) => { if (j) L(`ret${j}`, `back to copy ${j}, room 2`, [BOWLS.x + 1.95, bowlHeight(j, STACKS[k].length) + (j - 1.5) * 0.3, 0], { tone: 'dim', size: 'xs', alpha: end(10.8, 11.6) }); });
         }
         if (w && scene.id === 'descend') L('depth', `depth ${w.depth}`, [3.2, 3.85, 0], { tone: 'gold', alpha: end(0, 0.6) });
       }
@@ -130,7 +131,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     }
     if (scene.id === 'qseq') {
       L('first', Q.slice(1, 18).join(', '), [0, 2.6, 0], { lang: 'zxx', alpha: end(2.4, 3.2) });
-      L('q18', `Q(18) = Q(18 − ${Q[17]}) + Q(18 − ${Q[16]}) = ${Q[18 - Q[17]]} + ${Q[18 - Q[16]]} = ${Q[18]}`, [0, 2.1, 0], { tone: 'gold', lang: 'zxx', alpha: end(5.4, 6.2) });
+      L('q18', `Q(18) = Q(18 − ${Q[17]}) + Q(18 − ${Q[16]}) = ${Q[18 - Q[17]]} + ${Q[18 - Q[16]]} = ${Q[18]}`, [0, 1.95, 0], { tone: 'gold', lang: 'zxx', alpha: end(5.4, 6.2) });
     }
     return out;
   }
@@ -144,14 +145,25 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       const solid = solidity(local, t0, gone); const mv = (p, q) => p.map((x, i) => x + (q[i] - x) * u);
       out.push({ id: `doll${j}`, kind: 'spheres', material: 'glass', channel: 2, solid, radius: d.r, points: [mv(from.body, d.body)] });
       out.push({ id: `head${j}`, kind: 'spheres', material: 'glass', channel: 2, solid, radius: d.hr, points: [mv(from.head, d.head)] });
+      const c = mv(from.body, d.body); const h = mv(from.head, d.head);
+      out.push(...post(`doll${j}`, c, d.r, solid));
+      out.push({ id: `doll${j}-neck`, kind: 'lens', material: 'glass', channel: 2, solid, pos: [c[0], (c[1] + d.r + h[1] - d.hr) / 2, c[2]], radius: 0.35 * d.hr, thick: 0.03, rot: [Math.PI / 2, 0, 0] });
     });
     return out;
   }
-  const rooms = (d, solid) => [0, 1, 2, 3].map((i) => ({ id: `room${d}-${i}`, kind: 'disc', material: 'stone', channel: 1, solid, pos: [...roomPos(d, i).slice(0, 2), -0.05], radius: 0.36 * LEVELS[d - 1].s, thick: 0.14 }));
+  // Each doll (and the pebble) stands on its own thin iron pin, on the dolls' own channel (2) so the grains of the
+  // next doll, forming on channel 1, keep their glow down to the floor; the network, the call trees and the
+  // score are diagrams drawn in the air, and say so.
+  const FLOOR_Y = -1.9;
+  const post = (id, c, r, solid) => [
+    { id: `${id}-seat`, kind: 'disc', material: 'iron', channel: 2, tint: '#4a4440', solid, pos: [c[0], c[1] - r * 0.965, c[2]], radius: 0.28 * r, thick: 0.02, rot: [Math.PI / 2, 0, 0] },
+    { id: `${id}-post`, kind: 'bar', material: 'iron', channel: 2, tint: '#4a4440', solid, a: [c[0], c[1] - r * 0.97, c[2]], b: [c[0], FLOOR_Y, c[2]], thick: 0.022 }];
+  const NET_FLOAT = 'a diagram: network B, its rooms and corridors drawn in the air';
+  const rooms = (d, solid) => [0, 1, 2, 3].map((i) => ({ id: `room${d}-${i}`, kind: 'disc', material: 'stone', channel: 1, solid, pos: [...roomPos(d, i).slice(0, 2), -0.05], radius: 0.36 * LEVELS[d - 1].s, thick: 0.14, float: NET_FLOAT }));
   const CORR = [1, 2, 3].map((d) => corridors(d).map((c) => c.path));
-  const halls = (d, solid) => ({ id: `halls${d}`, kind: 'tubes', material: 'brass', channel: 1, solid, paths: CORR[d - 1], thick: 0.035 * LEVELS[d - 1].s + 0.01 });
+  const halls = (d, solid) => ({ id: `halls${d}`, kind: 'tubes', material: 'brass', channel: 1, solid, paths: CORR[d - 1], thick: 0.035 * LEVELS[d - 1].s + 0.01, float: NET_FLOAT });
   const net = (solids) => solids.flatMap((s, i) => [...rooms(i + 1, s), halls(i + 1, s)]);
-  const bead = (p, solid) => ({ id: 'bead', kind: 'spheres', material: 'gold', channel: 2, solid, radius: 0.13, points: [p] });
+  const bead = (p, solid) => ({ id: 'bead', kind: 'spheres', material: 'gold', channel: 2, solid, radius: 0.13, points: [p], float: 'the reader: a bead moving along the drawn network' });
   const SPRINGS = [0, 1, 2, 3].map((k) => springPath(k));
   /** The bowls and the spring for a (possibly fractional) stack depth: whole bowls only, the spring pressed to match. */
   function stackBodies(depth, solid) {
@@ -161,47 +173,54 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       out.push({ id: `bowl${k}`, kind: 'bowl', material: 'brass', channel: 3, solid: solid * on, pos: [BOWLS.x, bowlHeight(k, depth) + (1 - on) * 0.9 + 0.02, 0], radius: BOWLS.radius, depth: BOWLS.depth });
     }
     SPRINGS.forEach((p, k) => out.push({ id: `spring${k}`, kind: 'tubes', material: 'brass', channel: 3, solid: solid * Math.max(0, 1 - Math.abs(depth - k) * 2), paths: [p], thick: 0.03 }));
+    // three thin guide rods hold the pile upright on the spring's base, touching each bowl's rim
+    [0, 1, 2].forEach((k) => { const a = (k * 2 * Math.PI) / 3 + Math.PI / 2; const r = BOWLS.radius + 0.045;
+      out.push({ id: `pile-rod${k}`, kind: 'bar', material: 'brass', channel: 3, solid, a: [BOWLS.x + r * Math.cos(a), -2.32, r * Math.sin(a)], b: [BOWLS.x + r * Math.cos(a), bowlHeight(0, 1) + 0.04, r * Math.sin(a)], thick: 0.018 }); });
     out.push({ id: 'floor', kind: 'bar', material: 'brass', channel: 3, solid: whole >= 0 ? solid : 0, a: [BOWLS.x - 0.7, -2.32, 0], b: [BOWLS.x + 0.7, -2.32, 0], thick: 0.05 });
     return out;
   }
-  const TREE_EDGES = FIBO_TREE.edges;
+  const TREE_EDGES = FIBO_TREE.edges; const FIBO_FLOAT = 'a diagram: the calls of FIBO drawn as a tree in the air';
+  const GAME_FLOAT = 'a diagram: the tree of moves and replies drawn in the air';
 
+  const pebbleAt = (local) => DOLLS[4].body.map((x, i) => x + (PEBBLE.c[i] - x) * settle(0, 1, local - 0.6, 1.8));
+  const MIRROR_LEGS = (solid) => { const [x, y, z] = MIRROR.pos; const [w, h, d] = MIRROR.size; const zb = z - d / 2 - 0.028;
+    return [-1, 1].map((k) => ({ id: `mirror-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'iron', channel: 2, tint: '#4a4440', solid, a: [x + k * w * 0.32, y - h / 2 + 0.3, zb], b: [x + k * w * 0.32, FLOOR_Y, zb], thick: 0.022 })); };
   function bodiesAt(scene, local) {
     const key = current(scene, local)?.key;
     switch (scene.id) {
       case 'dolls': return dollBodies(local, (j) => (j === 0 ? 4.0 : DOLL_AT[j]), Infinity);
       case 'pebble': return [...dollBodies(local, () => -9, scene.dur + 0.05),
-        { id: 'pebble', kind: 'spheres', material: 'stone', channel: 1, solid: solidity(local, 0.4, scene.dur + 0.05), radius: PEBBLE.r, points: [DOLLS[4].body.map((x, i) => x + (PEBBLE.c[i] - x) * settle(0, 1, local - 0.6, 1.8))] }];
+        { id: 'pebble', kind: 'spheres', material: 'stone', channel: 1, solid: solidity(local, 0.4, scene.dur + 0.05), radius: PEBBLE.r, points: [pebbleAt(local)] }, ...post('pebble', pebbleAt(local), PEBBLE.r, solidity(local, 0.4, scene.dur + 0.05))];
       case 'brackets': { const s = solidity(local, 3.4, scene.dur + 0.05); return [...INPUT].map((ch, i) => ({ id: `b${i}`, kind: 'text', text: ch, pos: [BRACKET_X[i], 0.9, 0.02], height: 1.1, font: 'mono', material: 'brass', channel: 1, solid: s })); }
-      case 'tunnel': return [{ id: 'mirror', kind: 'slab', material: 'glass', channel: 2, solid: solidity(local, 3.8, scene.dur + 0.05), pos: MIRROR.pos, size: MIRROR.size }];
+      case 'tunnel': { const s = solidity(local, 3.8, scene.dur + 0.05); return [{ id: 'mirror', kind: 'slab', material: 'glass', channel: 2, solid: s, pos: MIRROR.pos, size: MIRROR.size }, ...MIRROR_LEGS(s)]; }
       case 'network': { const a = solidity(local, 3.8); const b = solidity(local, 18.0); return [...net([a, b, b]), bead(beadSpot(0), a)]; }
       case 'descend': return [...net([1, 1, 1]), bead(beadAt('descend', local), 1)];
       case 'stack': return [...net([1, 1, 1]), bead(beadAt('stack', local), 1), ...stackBodies(depthAt(local), solidity(local, 3.0))];
-      case 'thread': { const g = solidity(local, -2); return [...net([g, g, g]), bead(beadAt('thread', local), g), { id: 'thread', kind: 'tubes', material: 'thread', channel: 3, solid: solidity(local, 3.4, scene.dur + 0.05), paths: [THREAD_PATH], thick: 0.03 }]; }
+      case 'thread': { const g = solidity(local, -2); return [...net([g, g, g]), bead(beadAt('thread', local), g), { id: 'thread', kind: 'tubes', material: 'thread', channel: 3, solid: solidity(local, 3.4, scene.dur + 0.05), paths: [THREAD_PATH], thick: 0.03, float: 'a diagram: the thread drawn along the bead\'s way' }]; }
       case 'walk': return [...net([1, 1, 1]), bead(beadSpot(0), 1), ...stackBodies(1, solidity(local, 2.4, scene.dur + 0.05))];
       case 'fibo': {
         if (key !== 'fibo:tree') {
           const s = solidity(local, key === 'fibo:line' ? 14.4 : -9, key === 'fibo:line' ? 18.45 : scene.dur + 0.05);
-          return [{ id: 'row-floor', kind: 'spheres', material: 'stone', channel: 1, solid: s, radius: 0.2, points: FIBO_ROW.slice(0, 2) }, { id: 'row', kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.26, points: FIBO_ROW.slice(2) }];
+          return [{ id: 'row-floor', kind: 'spheres', material: 'stone', channel: 1, solid: s, radius: 0.2, points: FIBO_ROW.slice(0, 2), float: FIBO_FLOAT }, { id: 'row', kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.26, points: FIBO_ROW.slice(2), float: FIBO_FLOAT }];
         }
         const s = solidity(local, 3.4, 12.05);
-        return [{ id: 'calls', kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.26, points: FIBO_TREE.nodes.filter((nd) => !nd.base).map((nd) => [nd.x, nd.y, 0]) },
-          { id: 'floors', kind: 'spheres', material: 'stone', channel: 1, solid: s, radius: 0.2, points: FIBO_TREE.nodes.filter((nd) => nd.base).map((nd) => [nd.x, nd.y, 0]) },
-          { id: 'edges', kind: 'tubes', material: 'brass', channel: 3, solid: s, paths: TREE_EDGES, thick: 0.025, straight: true }];
+        return [{ id: 'calls', kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.26, points: FIBO_TREE.nodes.filter((nd) => !nd.base).map((nd) => [nd.x, nd.y, 0]), float: FIBO_FLOAT },
+          { id: 'floors', kind: 'spheres', material: 'stone', channel: 1, solid: s, radius: 0.2, points: FIBO_TREE.nodes.filter((nd) => nd.base).map((nd) => [nd.x, nd.y, 0]), float: FIBO_FLOAT },
+          { id: 'edges', kind: 'tubes', material: 'brass', channel: 3, solid: s, paths: TREE_EDGES, thick: 0.025, straight: true, float: FIBO_FLOAT }];
       }
       case 'diagramG': return [{ id: 'fern', kind: 'tubes', material: 'leaf', channel: 3, solid: solidity(local, 3.8, scene.dur + 0.05), paths: DIAGRAM_G.edges, thick: 0.03 }];
       case 'tree': case 'values': case 'depth': {
         const layout = scene.id === 'depth' ? CUT_LAYOUT : TREE_LAYOUT; const sh = current(scene, local); const s = solidity(local, (sh?.at ?? 0) + (sh?.dur ?? 0), scene.dur + 0.05);
-        const out = [{ id: 'moves', kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.22, points: layout.nodes.filter((n) => !n.floor).map((n) => [n.x, n.y, 0]) },
-          { id: 'floor', kind: 'spheres', material: 'stone', channel: 1, solid: s, radius: 0.18, points: layout.nodes.filter((n) => n.floor).map((n) => [n.x, n.y, 0]) },
-          { id: 'fern', kind: 'tubes', material: 'leaf', channel: 3, solid: s, paths: layout.edges, thick: 0.03 }];
+        const out = [{ id: 'moves', kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.22, points: layout.nodes.filter((n) => !n.floor).map((n) => [n.x, n.y, 0]), float: GAME_FLOAT },
+          { id: 'floor', kind: 'spheres', material: 'stone', channel: 1, solid: s, radius: 0.18, points: layout.nodes.filter((n) => n.floor).map((n) => [n.x, n.y, 0]), float: GAME_FLOAT },
+          { id: 'fern', kind: 'tubes', material: 'leaf', channel: 3, solid: s, paths: layout.edges, thick: 0.03, float: GAME_FLOAT }];
         if (scene.id === 'depth') STEPS.forEach((st, k) => out.push({ id: `step${k}`, kind: 'slab', material: 'stone', channel: 1, solid: s, pos: st.pos, size: st.size }));
         return out;
       }
       case 'modulate': case 'return': case 'pseudo': {
         const { stack, depth } = keyStateAt(scene.id, local); const s = solidity(local, scene.id === 'modulate' ? 3.0 : -2, scene.id === 'pseudo' ? scene.dur + 0.05 : Infinity);
         return [...stackBodies(depth, s), ...stack.map((k, i) => ({ id: `key${i}`, kind: 'text', text: k, pos: [BOWLS.x, bowlHeight(i, depth) + 0.08, BOWLS.radius + 0.05], height: 0.42, font: 'serif', material: 'brass', channel: 2, solid: s * Math.max(0, Math.min(1, depth - i)) })),
-          { id: 'score', kind: 'tubes', material: 'thread', channel: 1, solid: s, paths: [[[0.6, 2.2, 0], [6.4, 2.2, 0]]], thick: 0.025, straight: true }];
+          { id: 'score', kind: 'tubes', material: 'thread', channel: 1, solid: s, paths: [[[0.6, 2.2, 0], [6.4, 2.2, 0]]], thick: 0.025, straight: true, float: 'a diagram: the line of the score drawn in the air' }];
       }
       case 'coda': { const sh = current(scene, local); return sh?.key === 'dolls:5' ? dollBodies(local, () => 3.4, 8.65) : []; }
       default: return [];
@@ -217,13 +236,13 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     const a = at(p); const b = at(c); const u = smooth(mix);
     const labels = [];
     const L = (id, text, pos, o = {}) => labels.push({ id, text, at: pos, tone: 'light', size: 'sm', alpha: 1, ...o });
-    L('tape', `${HOLD.text.slice(0, c.pos)} | ${HOLD.text.slice(c.pos)}`, [-0.6, 3.85, 0], { size: 'md', lang: 'zxx' });
+    L('tape', `${HOLD.text.slice(0, c.pos)} | ${HOLD.text.slice(c.pos)}`, [-0.6, 4.0, 0], { size: 'md', lang: 'zxx' });
     L('depth', won(c, HOLD.text) ? 'read, and the stack is empty' : `depth ${c.frames.length} · moves: ${movesFrom(c, HOLD.text).map((m) => m.label).join(', ') || 'none: start again'}`, [3.2, 3.85, 0], { tone: 'gold' });
     for (const cor of corridors(1)) L(`c${cor.from}${cor.to}`, cor.label, [cor.path[6][0], cor.path[6][1] + (cor.from === 3 ? -0.3 : 0.3), 0], { tone: cor.label === 'B' ? 'gold' : 'light', size: 'md', lang: 'zxx' });
     return {
       from: F.get('stack'), to: F.get('stack'), fromKey: 'stack', toKey: 'stack',
       mix: 1, lift: 0, stagger: 0, jitter: 1, time, size: 6, glow: 1,
-      camera: drift(HOLD_CAMERA, time, 0.5), labels,
+      camera: { ...drift(HOLD_CAMERA, time, 0.5), phone: { ...HOLD_CAMERA.phone, weight: 1, hold: true } }, labels,
       bodies: [...net([1, 1, 1]), bead(a.map((x, i) => x + (b[i] - x) * u), 1), ...stackBodies(p.frames.length + (c.frames.length - p.frames.length) * u, 1)],
     };
   }

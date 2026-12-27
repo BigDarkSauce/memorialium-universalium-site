@@ -11,6 +11,7 @@ import { build } from '../../core/cinema/timeline.js';
 import { solidity } from '../../core/cinema/bodies.js';
 import { rtn } from '../../core/geb/index.js';
 import { makeFilm } from '../film.js';
+import { phoned } from './ep05-play.js'; // a phone frame per caption on every camera key
 import { makeForms, on, fade, cam, grain, indexOf, part, P, every } from './ep05-kit.js';
 import { GRAMMAR } from './ep05-rigor.js';
 import { cf, intModel, intStage, skeleton, bands, fractions, harperTrace, catalan, arcDiagrams, anomaly, QED_A, treeCode, rng, randomTree } from '../../core/geb/recursion-cinema.js';
@@ -44,8 +45,10 @@ const arc = (x0, x1, h, wig = 0.05, steps = 40) => Array.from({ length: steps + 
 const PHOTONS = [arc(-2.8, 2.8, 1.9), arc(-2.0, -0.2, 0.8), arc(-1.55, -0.65, 0.38, 0.03)];
 const PAIR = Object.freeze({ c: [1.4, LY + 1.0, 0], r: 0.26 });
 const PAIR_PHOTON = [arc(0.6, 1.4 - PAIR.r, 1.0, 0.04).slice(0, 21), arc(1.4 + PAIR.r, 2.2, 1.0, 0.04).slice(20)];
-const HEAD = Object.freeze({ id: 'head', kind: 'spheres', material: 'ice', channel: 1, radius: 0.24, points: [B] });
+const HEAD = Object.freeze({ id: 'head', kind: 'spheres', material: 'ice', channel: 1, radius: 0.24, points: [B], float: 'a diagram: the end of the electron\'s drawn path' });
 const LENS = Object.freeze({ id: 'lens', kind: 'lens', material: 'glass', channel: 2, pos: [-1.1, LY + 0.5, 0.6], radius: 0.95, thick: 0.18 });
+/** The lens rides on a thin iron rod down to the floor, and slides with it. */
+const lensPost = (x, solid) => ({ id: 'lens-post', kind: 'bar', material: 'iron', channel: 2, tint: '#4a4440', solid, a: [x, LY + 0.5 - 0.95 + 0.02, 0.6], b: [x, -1.9, 0.6], thick: 0.022 });
 const lensX = (local) => -1.1 + 2.5 * Math.max(0, Math.min(1, (local - 14) / 6));
 
 // The toy grammar's diagrams, orders 0..3, in rows; each an electron line with arcs that do not cross.
@@ -58,6 +61,8 @@ const diagramPaths = (d, n, cx, cy) => {
 const ROW_Y = [2.5, 1.45, 0.4, -0.65];
 const LAYOUT = Object.freeze(ROWS.flatMap((ds, n) => ds.map((d, i) => diagramPaths(d, n, -3.9 + i * 1.18, ROW_Y[n]))));
 const TABLET = Object.freeze({ id: 'tablet', kind: 'slab', material: 'stone', channel: 1, pos: [3.0, 2.3, -0.1], size: [2.8, 0.9, 0.18] });
+/** The tablet stands on two thin iron rods behind it, down to the floor. */
+const tabletRods = (solid) => [-1, 1].map((k) => ({ id: `tablet-rod${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'iron', channel: 1, tint: '#4a4440', solid, a: [TABLET.pos[0] + k * TABLET.size[0] * 0.32, TABLET.pos[1] - 0.15, TABLET.pos[2] - TABLET.size[2] / 2 - 0.028], b: [TABLET.pos[0] + k * TABLET.size[0] * 0.32, -1.9, TABLET.pos[2] - TABLET.size[2] / 2 - 0.028], thick: 0.022 }));
 const RULE = Object.freeze({ id: 'rule', kind: 'text', text: 'D = ( D ) D | nothing', pos: [3.0, 2.3, 0.05], height: 0.24, font: 'mono', material: 'chalk', channel: 3 });
 const BAD = [[[-1.6, -1.75, 0], [-0.6, -1.75, 0]], arc(-1.3, -0.6, 0.3).map(([x, y]) => [x, y - 1.75, 0])];
 
@@ -124,7 +129,7 @@ const SETS = {
 
 // ---- the screenplay ----------------------------------------------------------------------------------------------------
 const PANECAM = (x = 0, z = 10.2, y = 0.5) => cam(x, y, z, 0, 0.35, 5.6);
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep05d3',
   title: 'Copies inside copies',
   scenes: [
@@ -139,6 +144,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Copies alone say nothing: the skeleton decides, like FIBO\'s floor.', concept: 'bottoming out' },
       ],
       camera: [{ at: 0, ...PANECAM(0.6, 11.2, 0.9) }, { at: 12, ...PANECAM(0.2, 10.0, 0.5) }, { at: 28, ...PANECAM(-0.2, 10.4, 0.6) }],
+      phone: [[0, [0, 0.4, 0], 5.6], [13.6, [0, 0.6, 0], 6.8]],
       shots: [{ at: 0.4, key: 'int:0', dur: 3.0, stagger: 0.5, lift: 0.6, size: 4.2 }, { at: 5.0, key: 'int:1', dur: 2.6, stagger: 0.3 }, { at: 9.6, key: 'int:2', dur: 2.4, stagger: 0.3 }, { at: 13.8, key: 'int:6', dur: 3.0, stagger: 0.3 }],
     },
     {
@@ -152,6 +158,7 @@ export const PLAY = Object.freeze({
         { at: 23.0, say: 'The book expected no experiment; graphene showed it in 2013.' },
       ],
       camera: [{ at: 4, ...PANECAM(0, 10.4, 0.6) }, { at: 27, ...PANECAM(0.4, 10.0, 0.4) }],
+      phone: [[0, [0, 0.3, 0], 6.4], [23.0, [0, 0.2, 0], 7.2]],
       shots: [{ at: 0.4, key: 'gplot', dur: 3.4, stagger: 0.6, lift: 0.4 }],
     },
     {
@@ -165,6 +172,7 @@ export const PLAY = Object.freeze({
         { at: 21.0, say: 'Summing all of it is Zeno with a vengeance.' },
       ],
       camera: [{ at: 4, ...cam(0, 0.8, 11.4, 0, 0.6, 8.4) }, { at: 24, ...cam(0.6, 0.9, 10.6, 0.4, 0.6, 8.0) }],
+      phone: [[0, [0, 0.3, 0], 7.8]],
       shots: [{ at: 0.4, key: 'comet', dur: 3.2, stagger: 0.6, lift: 0.6, size: 5 }],
     },
     {
@@ -177,6 +185,7 @@ export const PLAY = Object.freeze({
         { at: 19.6, say: 'Add order by order, and the digits settle onto the measurement.' },
       ],
       camera: [{ at: 4, ...cam(0, 0.9, 11.8, 0, 0.7, 9.8) }, { at: 25, ...cam(0.3, 0.8, 11.4, 0, 0.7, 9.8) }],
+      phone: [[0, [0, 0.9, 0], 9.4]],
       shots: [{ at: 0.4, key: 'rows', dur: 3.2, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -189,10 +198,11 @@ export const PLAY = Object.freeze({
         { at: 18.6, say: 'Sameness lives on an abstract plane: skeleton, function, style.' },
       ],
       camera: [{ at: 4, ...cam(0, 0.9, 11.2, 0, 0.6, 10.2) }, { at: 25, ...cam(0.3, 1.0, 10.8, 0, 0.6, 10.2) }],
+      phone: [[0, [0, 0.4, 0], 10.8]],
       shots: [{ at: 0.4, key: 'leaves', dur: 3.0, stagger: 0.5, lift: 0.5 }, { at: 9.8, key: 'leaves:link', dur: 2.0, stagger: 0.4 }],
     },
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = indexOf(BUILT);
@@ -265,7 +275,7 @@ function labelsAt(scene, local) {
   }
   if (scene.id === 'comet') {
     L('A', 'A', [A[0], LY - 0.4, 0], { size: 'md', alpha: end(1.6, 2.4), lang: 'zxx' }); L('B', 'B', [B[0], LY - 0.45, 0], { size: 'md', alpha: end(1.6, 2.4), lang: 'zxx' });
-    L('ph', 'photon out, photon back', [0, LY + 2.15, 0], { size: 'xs', alpha: end(9.8, 10.6) });
+    L('ph', 'photon out, photon back', [0, LY + 2.45, 0], { size: 'xs', alpha: end(9.8, 10.6) });
     L('pair', 'a photon is briefly a pair: a backward arrow, a positron going forward in time', [PAIR.c[0], PAIR.c[1] + 0.95, 0], { tone: 'ember', size: 'xs', alpha: fade(local, 11.6, 12.4, 17.4, 18.0) });
     L('fam', 'bare particles, alone, are hypothetical; as with F and M, each is defined with the others', [0, -1.3, 0], { tone: 'dim', size: 'xs', alpha: fade(local, 5.4, 6.2, 12.8, 13.4) });
     L('terms', 'virtual loops are terms in a calculation, not little particles', [0, -1.3, 0], { tone: 'dim', size: 'xs', alpha: end(18.4, 19.2) });
@@ -273,18 +283,18 @@ function labelsAt(scene, local) {
   if (scene.id === 'grammar') {
     ROWS.forEach((ds, n) => L(`n${n}`, `${n} loop${n === 1 ? '' : 's'}: ${ds.length}`, [-3.9, ROW_Y[n] + 0.42, 0], { tone: 'gold', size: 'xs', alpha: end(3.0 + n * 0.5, 3.8 + n * 0.5) }));
     L('cat', `orders 0 to 10: ${Array.from({ length: 11 }, (_, n) => catalan(n)).join(', ')}`, [-1.6, -1.25, 0], { size: 'xs', alpha: fade(local, 7.0, 7.8, 14.0, 14.6), lang: 'zxx' });
-    L('bad', 'charge lost at a vertex: not a diagram', [0.4, -1.25, 0], { tone: 'ember', size: 'xs', alpha: fade(local, 1.6, 2.4, 8.6, 9.2) });
+    L('bad', 'charge lost at a vertex: not a diagram', [0.4, -2.2, 0], { tone: 'ember', size: 'xs', alpha: fade(local, 1.6, 2.4, 8.6, 9.2) });
     const digits = [[1, 7], [2, 8], [3, 10], [4, 11], [5, 11]];
-    digits.forEach(([k, d], i) => L(`a${k}`, `${k} order${k > 1 ? 's' : ''}: ${fmt(anomaly(k), d)}`, [3.0, 1.35 - i * 0.36, 0], { size: 'xs', alpha: end(15.0 + i * 1.0, 15.8 + i * 1.0), lang: 'zxx' }));
-    L('meas', `measured: ${QED_A.measured}`, [3.0, 1.35 - 5 * 0.36, 0], { tone: 'gold', size: 'xs', alpha: end(20.4, 21.2), lang: 'zxx' });
+    digits.forEach(([k, d], i) => L(`a${k}`, `${k} order${k > 1 ? 's' : ''}: ${fmt(anomaly(k), d)}`, [3.0, 1.35 - i * 0.45, 0], { size: 'xs', alpha: end(15.0 + i * 1.0, 15.8 + i * 1.0), lang: 'zxx' }));
+    L('meas', `measured: ${QED_A.measured}`, [3.0, 1.35 - 5 * 0.45, 0], { tone: 'gold', size: 'xs', alpha: end(20.4, 21.2), lang: 'zxx' });
     L('src', 'right: real QED digits · left: our toy', [0, 3.35, 0], { tone: 'dim', size: 'xs', alpha: end(15.0, 15.8) });
   }
   if (scene.id === 'leaves') {
     const same = treeCode(LEAF_T) === treeCode(LEAF_C); const look = treeCode(LEAF_T) === treeCode(LOOKALIKE);
     L('m1', same ? 'same branching: a match' : 'no match', [-2.4, 3.2, 0], { tone: 'gold', size: 'xs', alpha: end(11.2, 12.0) });
-    L('m2', look ? 'match' : `same ${tips(LOOKALIKE)} tips, other veins: no match`, [2.6, 2.7, 0], { tone: 'ember', size: 'xs', alpha: end(14.6, 15.4) });
-    L('fish', 'a fish\'s scales are not small fish; its DNA is a coded copy of the whole', [0, 3.45, 0], { size: 'xs', alpha: fade(local, 18.8, 19.6, 22.0, 22.6) });
-    L('style', 'style: a mark in every fragment, still a word with no formula', [0, 3.45, 0], { tone: 'dim', size: 'xs', alpha: end(22.6, 23.4) });
+    L('m2', look ? 'match' : `same ${tips(LOOKALIKE)} tips, other veins: no match`, [2.6, 2.55, 0], { tone: 'ember', size: 'xs', alpha: end(14.6, 15.4) });
+    L('fish', 'a fish\'s scales are not small fish; its DNA is a coded copy of the whole', [0, 3.75, 0], { size: 'xs', alpha: fade(local, 18.8, 19.6, 22.0, 22.6) });
+    L('style', 'style: a mark in every fragment, still a word with no formula', [0, 3.75, 0], { tone: 'dim', size: 'xs', alpha: end(22.6, 23.4) });
   }
   return out;
 }
@@ -298,8 +308,8 @@ function bodiesAt(scene, local) {
       return out;
     }
     case 'butterfly': return [on(PANE, solidity(local, -2, scene.dur + 0.05)), ...THIRD.map((t) => on(t, solidity(local, 14.4, scene.dur + 0.05)))];
-    case 'comet': { const s = solidity(local, 3.6, scene.dur + 0.05); return [on(HEAD, s), on(LENS, solidity(local, 13.6, scene.dur + 0.05), { pos: [lensX(local), LY + 0.5, 0.6] })]; }
-    case 'grammar': { const s = solidity(local, 3.6, scene.dur + 0.05); return [on(TABLET, s), on(RULE, solidity(local, 5.6, scene.dur + 0.05))]; }
+    case 'comet': { const s = solidity(local, 3.6, scene.dur + 0.05); return [on(HEAD, s), on(LENS, solidity(local, 13.6, scene.dur + 0.05), { pos: [lensX(local), LY + 0.5, 0.6] }), lensPost(lensX(local), solidity(local, 13.6, scene.dur + 0.05))]; }
+    case 'grammar': { const s = solidity(local, 3.6, scene.dur + 0.05); return [on(TABLET, s), ...tabletRods(s), on(RULE, solidity(local, 5.6, scene.dur + 0.05))]; }
     case 'leaves': {
       const s = solidity(local, 3.4, scene.dur + 0.05);
       return [on(TABLE, s), on(LEAF_A, s), on(LEAF_B, s), on(LEAF_D, solidity(local, 13.8, scene.dur + 0.05))];

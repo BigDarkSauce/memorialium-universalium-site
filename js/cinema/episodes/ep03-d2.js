@@ -6,13 +6,13 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep03-film.js';
-import { PLAY as EP, CAST as EP_CAST } from './ep03-play.js';
+import { RAW as EP, CAST as EP_CAST, phoned } from './ep03-play.js';
 import { PROOFS as ALL } from './ep03-rigor.js';
 
 const from = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
 const WRITE = (x = 0.2, z = 10.6, y = 0.6) => ({ pos: [x, y, z], look: [0, 0.6, 0], span: 10.5 });
 
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep03d2',
   title: 'Primes, written out',
   scenes: [
@@ -32,6 +32,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...WRITE() }, { at: 18, ...WRITE(1.2, 10.8, 0.5) }],
       shots: [{ at: 0.4, key: 'deriv:dnd', dur: 3.0, stagger: 0.5, lift: 0.6 }],
+      phone: [[0, [0.7, 2.0, 0], 6.8]],
     },
     {
       id: 'climb', dur: 22, title: 'The ladder',
@@ -43,6 +44,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...WRITE(1.0, 11.2, 0.4) }, { at: 22, ...WRITE(0.6, 11.0, 0.4) }],
       shots: [{ at: 0.4, key: 'deriv:climb', dur: 3.0, stagger: 0.5, lift: 0.6 }],
+      phone: [[0, [0.7, 1.3, 0], 6.8]],
     },
     from('primes', [
       { at: 0.4, say: 'The same climb, made visible: seven beads in rows.' },
@@ -51,7 +53,7 @@ export const PLAY = Object.freeze({
       { at: 17.6, say: 'Every prime gets its theorem: a figure, not just a hole.' },
     ]),
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

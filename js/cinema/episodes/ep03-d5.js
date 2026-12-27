@@ -8,12 +8,20 @@
  * to size 6 sorted). One tap drips into two bowls: close in pitch one voice, far apart two (our stream tracker).
  */
 import { span } from '../../core/cinema/timeline.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js';
 import { FIGURES, DICT_A, DICT_B, verdict, pieces, normal, wordPixels, clearShift, sheet, boxMismatch, LETTERS, sortToy, sentences, toyTheorems, streams, ALTERNATING, SPLIT_AT } from '../../core/geb/figure-dives-cinema.js';
-import { makeDive, indexOf, part, P, fail, textWidth } from '../dive-kit.js';
+import { makeDive, indexOf, part, P, fail, textWidth, FLOOR } from '../dive-kit.js';
 import { set, lab, at, cloud, trail } from './ep01-parts.js';
 import { pixelSlabs } from './ep03-parts.js';
 
 const up = (l, a, b) => span(l, a, b);
+/** Ids by object (scene-thing-part), so scene-check sees each moving thing on its own. */
+const named = (prefix, list, more = {}) => list.map((p, i) => ({ ...p, id: `${prefix}${i}`, ...more }));
+/** Two back legs from the floor to the foot of an upright sheet (an easel), parts of the sheet's object. */
+const easel = (obj, xs, top, z, mat = 'iron') => xs.map((x, i) => ({ id: `${obj}-leg${i}`, kind: 'bar', material: mat, channel: 1, a: [x, FLOOR, z - 0.12], b: [x, top, z], thick: 0.05, g: 40 }));
+/** The phone follows the camera's own zoom into the coast: each key from `from` on frames what the key itself frames. */
+const zoomPhone = (keys, from) => keys.map((k) => (k.at >= from ? { ...k, phone: { look: k.look, span: Math.max(0.3, k.span * 0.9) } } : k));
+const LIFTED = 'lifted off its sheet and held out to show the hole it leaves, then set back';
 const down = (l, a, b) => 1 - span(l, a, b);
 
 // ---- scene 1: gold ------------------------------------------------------------------------------------------------------
@@ -81,7 +89,7 @@ export const PLAY = Object.freeze({
         { at: 21.8, say: 'Recognized by whose eye? Swap the dictionary, and every verdict flips.' },
         { at: 26.6, say: 'So the drawing claim is a picture, not a proof.' },
       ],
-      camera: [at(3, [0, 0.5, 5.6], [0, 0.0, 0], 4.6), at(12, [0.6, 0.6, 5.0], [0.6, 0.1, 0], 4.2), at(20, [0, 0.8, 5.4], [0, 0.0, 0], 4.6), at(30, [-0.4, 0.6, 5.6], [0, 0.0, 0], 4.8)],
+      camera: phonedAt([at(3, [0, 0.5, 5.6], [0, 0.0, 0], 4.6), at(12, [0.6, 0.6, 5.0], [0.6, 0.1, 0], 4.2), at(20, [0, 0.8, 5.4], [0, 0.0, 0], 4.6), at(30, [-0.4, 0.6, 5.6], [0, 0.0, 0], 4.8)], [[0, [0, 0.0, 0], 4.7], [6.4, [-1.2, 0.0, 0.3], 3.2], [11.8, [0, -0.1, 0], 4.7]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }],
     },
     {
@@ -94,7 +102,7 @@ export const PLAY = Object.freeze({
         { at: 21.8, say: 'Holes FIGURE, gold GROUND: the leftover is no shifted copy.' },
         { at: 26.6, say: 'A figure that names its own ground: a cousin of self-reference.' },
       ],
-      camera: [at(3, [0, 0.2, 5.0], [0, 0.0, 0], 4.2), at(14, [0.3, 0.5, 4.6], [0, -0.1, 0], 4.2), at(22, [-0.3, 0.2, 5.0], [0, 0.0, 0], 4.2), at(30, [0, 0.3, 5.0], [0, 0.0, 0], 4.2)],
+      camera: phonedAt([at(3, [0, 0.2, 5.0], [0, 0.0, 0], 4.2), at(14, [0.3, 0.5, 4.6], [0, -0.1, 0], 4.2), at(22, [-0.3, 0.2, 5.0], [0, 0.0, 0], 4.2), at(30, [0, 0.3, 5.0], [0, 0.0, 0], 4.2)], [[0, [0, 0.0, 0], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 20.8, dur: 2.4, stagger: 0.5, lift: 0.5 }],
     },
     {
@@ -108,7 +116,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'The unreached truth\'s mirror is false, yet no negated theorem.', concept: 'incompleteness' },
         { at: 31.4, say: 'Zoom into the coast: new detail each time. A picture, not a theorem.' },
       ],
-      camera: [at(3, [0, 3.6, 4.6], [0, LAND_Y, 0], 6.6), at(16, [-0.6, 3.2, 4.2], [-0.4, LAND_Y, 0.2], 6.4), at(27, [0.3, 3.4, 4.4], [0.2, LAND_Y, 0.2], 6.4), at(31.6, [0.1, 2.2, 2.6], [0.05, LAND_Y, 0.1], 3.0), at(33.8, [0.05, 0.9, 1.0], [0.02, LAND_Y, 0.15], 1.0), at(36, [0.03, 0.3, 0.45], [0.02, LAND_Y, 0.18], 0.35)],
+      camera: zoomPhone(phonedAt([at(3, [0, 3.6, 4.6], [0, LAND_Y, 0], 6.6), at(16, [-0.6, 3.2, 4.2], [-0.4, LAND_Y, 0.2], 6.4), at(27, [0.3, 3.4, 4.4], [0.2, LAND_Y, 0.2], 6.4), at(31.6, [0.1, 2.2, 2.6], [0.05, LAND_Y, 0.1], 3.0), at(33.8, [0.05, 0.9, 1.0], [0.02, LAND_Y, 0.15], 1.0), at(36, [0.03, 0.3, 0.45], [0.02, LAND_Y, 0.18], 0.35)], [[0, [0.1, -1.0, 0.0], 6.6], [27.2, [0.0, -1.0, 1.0], 5.0], [32.2, [0.1, -1.0, 0.1], 2.6]]), 33.0),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 10.6, dur: 2.4, stagger: 0.5, lift: 0.4 }, { at: 21.0, dur: 2.0, stagger: 0.4, lift: 0.4 }],
     },
     {
@@ -121,7 +129,7 @@ export const PLAY = Object.freeze({
         { at: 21.0, say: 'In Bach every line can be a figure, high, low or middle.' },
         { at: 25.8, say: 'But music has nothing like a listable set with an unlistable ground.' },
       ],
-      camera: [at(3, [0, 0.6, 7.6], [0, 0.35, 0], 4.6), at(12, [0.4, 0.5, 7.4], [0, 0.35, 0], 4.6), at(22, [0, 1.3, 8.2], [0, 0.8, 0], 4.8), at(30, [-0.3, 1.3, 8.2], [0, 0.8, 0], 4.8)],
+      camera: phonedAt([at(3, [0, 0.6, 7.6], [0, 0.35, 0], 4.6), at(12, [0.4, 0.5, 7.4], [0, 0.35, 0], 4.6), at(22, [0, 1.3, 8.2], [0, 0.8, 0], 4.8), at(30, [-0.3, 1.3, 8.2], [0, 0.8, 0], 4.8)], [[0, [0, 0.1, 0], 4.6], [21.8, [0, 0.7, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 10.6, dur: 1.8, lift: 0.4 }, { at: 20.4, dur: 2.0, stagger: 0.5, lift: 0.5 }],
     },
   ],
@@ -131,15 +139,16 @@ const SETS = {
   gold: set('gl', (l) => {
     const blobLift = up(l, 6.0, 7.6) * down(l, 13.4, 14.6); const checkLift = up(l, 11.4, 13.0) * down(l, 19.4, 20.6);
     return [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#23201d', pos: [0, 0.0, -0.12], size: [4.4, 2.4, 0.1], g: 260 },
-      ...pixelSlabs(BLOB.ground, { origin: [-2.0, 0.8, 0], cell: PX, mat: 'chalk', tint: '#857a68', g: 10 }),
-      ...pixelSlabs(BLOB.px, { origin: [-2.0, 0.8, 0], cell: PX, mat: 'chalk', tint: '#f4efe4', g: 10, lift: [0, 0.25 * blobLift, 0.55 * blobLift] }),
-      ...pixelSlabs(CHECK.ground, { origin: [0.4, 0.8, 0], cell: PX, mat: 'gold', tint: '#8a6a2a', g: 10 }),
-      ...pixelSlabs(CHECK.px, { origin: [0.4, 0.8, 0], cell: PX, mat: 'gold', g: 10, lift: [0, 0.25 * checkLift, 0.55 * checkLift] }),
+      { id: 'gl-sheet-slab', kind: 'slab', material: 'stone', channel: 1, tint: '#23201d', pos: [0, 0.0, -0.12], size: [4.4, 2.4, 0.1], g: 260 },
+      ...easel('gl-sheet', [-1.8, 1.8], -1.2, -0.12),
+      ...named('gl-sheet-blob', pixelSlabs(BLOB.ground, { origin: [-2.0, 0.8, 0], cell: PX, mat: 'chalk', tint: '#857a68', g: 10 })),
+      ...named('gl-blob-p', pixelSlabs(BLOB.px, { origin: [-2.0, 0.8, 0], cell: PX, mat: 'chalk', tint: '#f4efe4', g: 10, lift: [0, 0.25 * blobLift, 0.55 * blobLift] }), { float: LIFTED }),
+      ...named('gl-sheet-check', pixelSlabs(CHECK.ground, { origin: [0.4, 0.8, 0], cell: PX, mat: 'gold', tint: '#8a6a2a', g: 10 })),
+      ...named('gl-check-p', pixelSlabs(CHECK.px, { origin: [0.4, 0.8, 0], cell: PX, mat: 'gold', g: 10, lift: [0, 0.25 * checkLift, 0.55 * checkLift] }), { float: LIFTED }),
     ];
   }, (l, end) => [
     lab('blob', `ground: ${pieces(BLOB.ground).length} piece, a ring · cursive`, [-1.2, -1.05, 0.2], { tone: 'light', size: 'sm', alpha: up(l, 8.0, 8.6) * down(l, 21.4, 22.0) }),
-    lab('check', `ground: ${pieces(CHECK.ground).length} squares, each a copy · recursive`, [1.2, -1.05, 0.2], { tone: 'gold', size: 'sm', alpha: up(l, 13.2, 13.8) * down(l, 21.4, 22.0) }),
+    lab('check', `ground: ${pieces(CHECK.ground).length} squares, each a copy · recursive`, [1.2, -1.4, 0.2], { tone: 'gold', size: 'sm', alpha: up(l, 13.2, 13.8) * down(l, 21.4, 22.0) }),
     lab('swap', `mapmaker's dictionary of rings: blob recursive, checks cursive · ${FLIP} of ${FIGURES.length} figures flip`, [0, -1.05, 0.2], { tone: 'gold', size: 'xs', alpha: up(l, 22.2, 22.8) * end(0) }),
     lab('model', `our own 20 figures, 10 x 10 cells; dictionary A: the shapes of their pieces`, [0, 1.15, 0.2], { tone: 'dim', size: 'xs', alpha: up(l, 16.8, 17.4) * down(l, 21.4, 22.0) }),
   ]),
@@ -148,11 +157,12 @@ const SETS = {
     const lift2 = up(l, 23.0, 23.8) * down(l, 25.2, 26.0); const shift2 = up(l, 23.8, 25.2);
     const o = { origin: [WX, WY, 0], cell: WC, g: 8 };
     return [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#1b1917', pos: [0, 0.0, -0.1], size: [4.4, 2.2, 0.08], g: 200 },
-      ...pixelSlabs(SHEET1.holes, { ...o, mat: 'stone', tint: '#b9a88f', depth: 0.02, to: 1 }),
-      ...pixelSlabs(SHEET1.gold, { ...o, mat: 'gold', to: 1, lift: [0, V[1] * WC * shift1, 0.3 * lift1] }),
-      ...pixelSlabs(SHEET2.holes, { ...o, mat: 'stone', tint: '#b9a88f', depth: 0.02, from: 1 }),
-      ...pixelSlabs(SHEET2.gold, { ...o, mat: 'gold', from: 1, lift: [0, V[1] * WC * shift2, 0.3 * lift2 + 0.06 * shift2] }),
+      { id: 'wd-sheet-slab', kind: 'slab', material: 'stone', channel: 1, tint: '#1b1917', pos: [0, 0.0, -0.1], size: [4.4, 2.2, 0.08], g: 200 },
+      ...easel('wd-sheet', [-1.8, 1.8], -1.1, -0.1),
+      ...named('wd-sheet-ha', pixelSlabs(SHEET1.holes, { ...o, origin: [WX, WY, -0.03], mat: 'stone', tint: '#b9a88f', depth: 0.06, to: 1 })),
+      ...named('wd-gold1-p', pixelSlabs(SHEET1.gold, { ...o, origin: [WX, WY, 0.03], mat: 'gold', to: 1, lift: [0, V[1] * WC * shift1, 0.3 * lift1] }), { float: LIFTED }),
+      ...named('wd-sheet-hb', pixelSlabs(SHEET2.holes, { ...o, origin: [WX, WY, -0.03], mat: 'stone', tint: '#b9a88f', depth: 0.06, from: 1 })),
+      ...named('wd-gold2-p', pixelSlabs(SHEET2.gold, { ...o, origin: [WX, WY, 0.03], mat: 'gold', from: 1, lift: [0, V[1] * WC * shift2, 0.3 * lift2 + 0.06 * shift2] }), { float: LIFTED }),
     ];
   }, (l, end) => [
     lab('h', 'holes', [WX - 0.45, WY - 0.35, 0.2], { tone: 'light', size: 'sm', alpha: up(l, 2.4, 3.0) * down(l, 10.8, 11.4) }),
@@ -165,50 +175,52 @@ const SETS = {
   roots: set('rt', (l) => {
     const mirror = ([x, y, z]) => [-x, y + 0.01, z];
     return [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#3b3127', pos: [-1.75, LAND_Y - 0.06, 0], size: [3.5, 0.1, 3.6], g: 300 },
+      { id: 'rt-table-top', kind: 'slab', material: 'stone', channel: 1, tint: '#2a241e', pos: [0.12, LAND_Y - 0.13, 0], size: [7.9, 0.1, 4.6], g: 300 },
+      ...[[-3.7, -2.1], [3.95, -2.1], [-3.7, 2.1], [3.95, 2.1]].map(([x, z], i) => ({ id: `rt-table-leg${i}`, kind: 'bar', material: 'stone', channel: 1, tint: '#2a241e', a: [x, FLOOR, z], b: [x, LAND_Y - 0.18, z], thick: 0.12, g: 40 })),
+      { id: 'rt-table-land', kind: 'slab', material: 'stone', channel: 1, tint: '#3b3127', pos: [-1.75, LAND_Y - 0.06, 0], size: [3.5, 0.1, 3.6], g: 300 },
       { kind: 'water', material: 'water', channel: 1, pos: [1.85, LAND_Y - 0.03, 0], radius: 1.95, g: 400 },
       { kind: 'tubes', material: 'chalk', channel: 2, paths: [COAST], thick: 0.012, g: 300 },
       { kind: 'band', material: 'chalk', channel: 2, path: rect(-3.7, -2.15, 3.95, 2.15, LAND_Y), width: 0.04, g: 120 },
       { kind: 'band', material: 'chalk', channel: 2, path: rect(-3.55, -2.0, 3.8, 2.0, LAND_Y), width: 0.03, g: 100 },
       { kind: 'band', material: 'chalk', channel: 2, path: rect(-3.4, -1.85, 3.65, 1.85, LAND_Y), width: 0.025, g: 100 },
-      { kind: 'bar', material: 'root', channel: 2, a: [-2.7, LAND_Y - 0.05, 0], b: [-2.7, LAND_Y + 0.5, 0], thick: 0.09, from: 1, g: 60 },
-      { kind: 'tubes', material: 'root', channel: 2, paths: ROOTS, thick: 0.034, from: 1, g: 700 },
+      { id: 'rt-tree-trunk', kind: 'bar', material: 'root', channel: 2, a: [-2.7, LAND_Y - 0.01, 0], b: [-2.7, LAND_Y + 0.5, 0], thick: 0.09, from: 1, g: 60 },
+      { id: 'rt-tree-roots', kind: 'tubes', material: 'root', channel: 2, paths: ROOTS, thick: 0.034, from: 1, g: 700 },
       { kind: 'spheres', material: 'gold', channel: 3, points: [SEED], radius: 0.09, g: 60 },
-      { kind: 'text', text: 'q', font: 'mono', height: 0.26, material: 'gold', channel: 3, pos: [SEED[0], SEED[1] + 0.3, SEED[2]], g: 120 },
+      { kind: 'text', text: 'q', font: 'mono', height: 0.26, material: 'gold', channel: 3, pos: [SEED[0], SEED[1] + 0.3, SEED[2]], g: 120, alpha: down(l, 31.4, 32.0) },
       cloud('light', mirror(SEED), [0.16, 0.06, 0.16], { g: 220, k: 1.3 }),
-      { kind: 'text', text: '~q', font: 'mono', height: 0.26, material: 'glass', channel: 3, pos: [-SEED[0], SEED[1] + 0.3, SEED[2]], g: 160 },
+      { kind: 'text', text: '~q', font: 'mono', height: 0.26, material: 'glass', channel: 3, pos: [-SEED[0], SEED[1] + 0.3, SEED[2]], g: 160, alpha: down(l, 31.4, 32.0) },
       ...ROOTS.map((p) => trail('light', p.map(mirror), { g: 22, k: 1.0, from: 2, jitter: 0.02 })),
     ];
   }, (l, end) => [
-    lab('r1', 'strings', [-3.55, LAND_Y + 0.05, -2.3], { tone: 'dim', size: 'xs', alpha: up(l, 1.2, 1.8) * down(l, 30.8, 31.4) }),
-    lab('r2', 'well-formed formulas', [-2.9, LAND_Y + 0.05, -2.05], { tone: 'light', size: 'xs', alpha: up(l, 2.4, 3.0) * down(l, 30.8, 31.4) }),
-    lab('r3', 'sentences', [-3.0, LAND_Y + 0.05, -1.65], { tone: 'light', size: 'xs', alpha: up(l, 3.6, 4.2) * down(l, 30.8, 31.4) }),
+    lab('r1', 'strings', [-3.0, LAND_Y + 0.05, -2.35], { tone: 'dim', size: 'xs', alpha: up(l, 1.2, 1.8) * down(l, 30.8, 31.4) }),
+    lab('r2', 'well-formed formulas', [-0.4, LAND_Y + 0.05, -2.1], { tone: 'light', size: 'xs', alpha: up(l, 2.4, 3.0) * down(l, 30.8, 31.4) }),
+    lab('r3', 'sentences', [2.4, LAND_Y + 0.05, -1.85], { tone: 'light', size: 'xs', alpha: up(l, 3.6, 4.2) * down(l, 30.8, 31.4) }),
     lab('t', 'truths', [-1.8, LAND_Y + 0.05, -1.3], { tone: 'gold', size: 'sm', alpha: up(l, 6.0, 6.6) * down(l, 30.8, 31.4) }),
     lab('f', 'falsehoods', [1.8, LAND_Y + 0.05, -1.3], { tone: 'light', size: 'sm', alpha: up(l, 6.0, 6.6) * down(l, 30.8, 31.4) }),
     lab('toy', `a toy theory (axiom p, rules for &): ${TOY.count} sentences to size 6 · ${TOY.theorems} theorems, ${TOY.negated} negated`, [0, LAND_Y + 0.05, 2.45], { tone: 'gold', size: 'xs', alpha: up(l, 11.2, 11.8) * down(l, 20.8, 21.4) }),
     lab('unr', `q is true, never derived; ${TOY.unreachedTrue} truths unreached in all`, [-1.0, LAND_Y + 0.05, 1.55], { tone: 'gold', size: 'xs', alpha: up(l, 16.4, 17.0) * down(l, 30.8, 31.4) }),
-    lab('neg', '~q is false, and no theorem\'s negation', [1.0, LAND_Y + 0.05, 1.55], { tone: 'light', size: 'xs', alpha: up(l, 26.8, 27.4) * down(l, 30.8, 31.4) }),
+    lab('neg', '~q is false, and no theorem\'s negation', [1.0, LAND_Y + 0.05, 2.0], { tone: 'light', size: 'xs', alpha: up(l, 26.8, 27.4) * down(l, 30.8, 31.4) }),
   ]),
   tap: set('tp', (l) => {
     const { hi, lo } = levels(l);
     return [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#4b4540', pos: [0, -1.55, 0], size: [3.2, 0.24, 1.4], g: 260 },
-      { kind: 'bar', material: 'brass', channel: 1, a: [0, -1.45, -0.55], b: [0, 1.45, -0.55], thick: 0.06, g: 40 },
-      { kind: 'bar', material: 'brass', channel: 1, a: [0, 1.45, -0.55], b: [0, 1.45, 0], thick: 0.05, g: 30 },
-      { kind: 'bar', material: 'brass', channel: 1, a: [-BOWL_X, 1.4, 0], b: [BOWL_X, 1.4, 0], thick: 0.04, g: 30 },
-      { kind: 'bar', material: 'brass', channel: 1, a: [-BOWL_X, 1.4, 0], b: [-BOWL_X, SPOUT_Y, 0], thick: 0.035, g: 20 },
-      { kind: 'bar', material: 'brass', channel: 1, a: [BOWL_X, 1.4, 0], b: [BOWL_X, SPOUT_Y, 0], thick: 0.035, g: 20 },
-      { kind: 'bar', material: 'stone', channel: 1, tint: '#6a625a', a: [-BOWL_X, -1.43, 0], b: [-BOWL_X, hi - 0.12, 0], thick: 0.07, g: 30 },
-      { kind: 'bar', material: 'stone', channel: 1, tint: '#6a625a', a: [BOWL_X, -1.43, 0], b: [BOWL_X, lo - 0.14, 0], thick: 0.07, g: 30 },
-      { kind: 'lens', material: 'glass', channel: 2, pos: [-BOWL_X, hi - 0.05, 0], radius: 0.32, thick: 0.12, rot: [Math.PI / 2, 0, 0], g: 80 },
-      { kind: 'bowl', material: 'brass', channel: 2, pos: [BOWL_X, lo, 0], radius: 0.32, depth: 0.14, g: 80 },
-      { kind: 'spheres', material: 'water', channel: 3, points: [drop(l, 0, -BOWL_X, hi)], radius: 0.075, g: 20, id: 'tpdropA' },
-      { kind: 'spheres', material: 'water', channel: 3, points: [drop(l, 0.5, BOWL_X, lo)], radius: 0.075, g: 20, id: 'tpdropB' },
-      { kind: 'band', material: 'thread', channel: 2, path: wave(1.95, 0.14, -0.7, 24, -2.0, 2.0, true), width: 0.05, to: 1, g: 200 },
-      { kind: 'band', material: 'gold', channel: 2, path: wave(2.25, 0.06, -0.7), width: 0.05, from: 1, to: 2, g: 160 },
-      { kind: 'band', material: 'thread', channel: 2, path: wave(1.55, 0.06, -0.7), width: 0.05, from: 1, to: 2, g: 160 },
+      { id: 'tp-stand-base', kind: 'slab', material: 'stone', channel: 1, tint: '#4b4540', pos: [0, -1.665, 0], size: [3.2, 0.47, 1.4], g: 260 },
+      { id: 'tp-stand-post', kind: 'bar', material: 'brass', channel: 1, a: [0, -1.45, -0.55], b: [0, 1.45, -0.55], thick: 0.06, g: 40 },
+      { id: 'tp-stand-arm', kind: 'bar', material: 'brass', channel: 1, a: [0, 1.45, -0.55], b: [0, 1.45, 0], thick: 0.05, g: 30 },
+      { id: 'tp-stand-pipe', kind: 'bar', material: 'brass', channel: 1, a: [-BOWL_X, 1.4, 0], b: [BOWL_X, 1.4, 0], thick: 0.04, g: 30 },
+      { id: 'tp-stand-spoutL', kind: 'bar', material: 'brass', channel: 1, a: [-BOWL_X, 1.4, 0], b: [-BOWL_X, SPOUT_Y, 0], thick: 0.035, g: 20 },
+      { id: 'tp-stand-spoutR', kind: 'bar', material: 'brass', channel: 1, a: [BOWL_X, 1.4, 0], b: [BOWL_X, SPOUT_Y, 0], thick: 0.035, g: 20 },
+      { id: 'tp-hi-ped', kind: 'bar', material: 'stone', channel: 1, tint: '#6a625a', a: [-BOWL_X, -1.43, 0], b: [-BOWL_X, hi - 0.12, 0], thick: 0.07, g: 30 },
+      { id: 'tp-lo-ped', kind: 'bar', material: 'stone', channel: 1, tint: '#6a625a', a: [BOWL_X, -1.43, 0], b: [BOWL_X, lo - 0.14, 0], thick: 0.07, g: 30 },
+      { id: 'tp-hi-dish', kind: 'lens', material: 'glass', channel: 2, pos: [-BOWL_X, hi - 0.05, 0], radius: 0.32, thick: 0.12, rot: [Math.PI / 2, 0, 0], g: 80 },
+      { id: 'tp-lo-dish', kind: 'bowl', material: 'brass', channel: 2, pos: [BOWL_X, lo, 0], radius: 0.32, depth: 0.14, g: 80 },
+      { id: 'tp-dropA', kind: 'spheres', material: 'water', channel: 3, points: [drop(l, 0, -BOWL_X, hi)], radius: 0.075, g: 20, float: 'a drop in free fall from the spout' },
+      { id: 'tp-dropB', kind: 'spheres', material: 'water', channel: 3, points: [drop(l, 0.5, BOWL_X, lo)], radius: 0.075, g: 20, float: 'a drop in free fall from the spout' },
+      { id: 'tp-score-zig', kind: 'band', material: 'thread', channel: 2, path: wave(1.95, 0.14, -0.7, 24, -2.0, 2.0, true), width: 0.05, to: 1, g: 200, float: 'a drawn score: pitch against time' },
+      { id: 'tp-score-hi', kind: 'band', material: 'gold', channel: 2, path: wave(2.25, 0.06, -0.7), width: 0.05, from: 1, to: 2, g: 160, float: 'a drawn score: pitch against time' },
+      { id: 'tp-score-lo', kind: 'band', material: 'thread', channel: 2, path: wave(1.55, 0.06, -0.7), width: 0.05, from: 1, to: 2, g: 160, float: 'a drawn score: pitch against time' },
       ...MATCHES.flatMap((m, i) => [
-        { kind: 'slab', material: 'iron', channel: 1, tint: '#262a36', pos: [0, 3.0 - i * 0.48, -0.75], size: [textWidth(m.text, 0.2) + 0.4, 0.38, 0.08], from: 2, g: 50 },
+        { id: `tp-slate-m${i}`, kind: 'slab', material: 'iron', channel: 1, tint: '#262a36', pos: [0, 3.0 - i * 0.48, -0.75], size: [textWidth(m.text, 0.2) + 0.4, 0.38, 0.08], from: 2, g: 50 },
         { kind: 'text', text: m.text, font: 'mono', height: 0.2, material: m.ok ? 'gold' : 'rust', channel: 3, pos: [0, 3.0 - i * 0.48, -0.58], from: 2, g: 160 },
       ]),
     ];

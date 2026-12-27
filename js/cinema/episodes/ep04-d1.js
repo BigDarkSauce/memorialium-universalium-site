@@ -7,13 +7,13 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep04-film.js';
-import { PLAY as EP, CAST as EP_CAST } from './ep04-play.js';
+import { RAW as EP, CAST as EP_CAST, phoned } from './ep04-play.js';
 import { PROOFS as ALL } from './ep04-rigor.js';
 
 const from = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
 const G = (x = 3.0, y = 2.6, z = 8.4) => ({ pos: [x, y, z], look: [0, 0.3, 0], span: 6.8 });
 
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep04d1',
   title: 'Area from angles',
   scenes: [
@@ -32,6 +32,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...G(3.4, 2.2, 8.2) }, { at: 18, ...G(2.6, 2.6, 8.6) }],
       shots: [{ at: 0.4, key: 'lune', dur: 3.2, stagger: 0.5, lift: 0.4 }],
+      phone: [[0, [0, 0.6, 0], 6.4]],
     },
     {
       id: 'girard', dur: 24, title: 'Girard\'s lunes',
@@ -43,6 +44,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...G(3.0, 3.0, 8.4) }, { at: 24, ...G(1.6, 2.6, 8.8) }],
       shots: [{ at: 0.4, key: 'girard', dur: 3.2, stagger: 0.5, lift: 0.4 }],
+      phone: [[0, [0, 0.6, 0], 6.4]],
     },
     from('excess', [
       { at: 0.4, say: 'A smaller triangle: its angle sum comes down toward 180.' },
@@ -50,7 +52,7 @@ export const PLAY = Object.freeze({
       { at: 11.0, say: 'No excess, no area: on the flat page, angles cannot measure size.' },
     ]),
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

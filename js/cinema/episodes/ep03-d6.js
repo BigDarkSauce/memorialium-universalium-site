@@ -8,9 +8,10 @@
  * trace finds no axiom; a brass ladder of DF rungs climbs to P-----, beside MIU paths that swing longer and back.
  */
 import { span } from '../../core/cinema/timeline.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js';
 import { isPrime, isComposite, cSchedule, miuStrings, miuGround, dovetail, haltsWithin, MACHINES, decideFromIncreasing, COMPOSITES, SHUFFLED, STOPS, FF, evenTwos, dndRun, DND_SET, P_UP_TO_100, miuDetours, derivePrime } from '../../core/geb/figure-dives-cinema.js';
 import { derivable as miuDerivable } from '../../core/geb/miu.js';
-import { makeDive, indexOf, part, P, fail, textWidth } from '../dive-kit.js';
+import { makeDive, indexOf, part, P, fail, textWidth, FLOOR } from '../dive-kit.js';
 import { set, lab, at, cloud } from './ep01-parts.js';
 
 const up = (l, a, b) => span(l, a, b);
@@ -32,8 +33,8 @@ const walkerAt = (order, T, l, fallback) => {
 };
 const GROUND7 = miuGround(7); const YES = dovetail(40);
 const walker = (p, mat, head, alpha, id) => [
-  { id: `${id}b`, kind: 'bar', material: mat, channel: 2, a: [p[0] + 0.12, SAND_Y, p[2] + 0.12], b: [p[0] + 0.12, SAND_Y + 0.5, p[2] + 0.12], thick: 0.05, g: 30, ...(alpha !== undefined ? { alpha } : {}) },
-  { id: `${id}h`, kind: 'spheres', material: head, channel: 2, points: [[p[0] + 0.12, SAND_Y + 0.6, p[2] + 0.12]], radius: 0.1, g: 20, ...(alpha !== undefined ? { alpha } : {}) },
+  { id: `${id}-body`, kind: 'bar', material: mat, channel: 2, a: [p[0] + 0.12, SAND_Y, p[2] + 0.12], b: [p[0] + 0.12, SAND_Y + 0.5, p[2] + 0.12], thick: 0.05, g: 30, ...(alpha !== undefined ? { alpha } : {}) },
+  { id: `${id}-head`, kind: 'spheres', material: head, channel: 2, points: [[p[0] + 0.12, SAND_Y + 0.6, p[2] + 0.12]], radius: 0.1, g: 20, ...(alpha !== undefined ? { alpha } : {}) },
 ];
 
 // ---- scene 2: lamps -------------------------------------------------------------------------------------------------------
@@ -70,7 +71,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'For MIU the test lists the non-theorems, length by length.' },
         { at: 26.4, say: 'Where no G can exist, no test can either. Only waiting.', concept: 'recursively enumerable and recursive sets' },
       ],
-      camera: [at(3, [0, 3.0, 3.6], [0, SAND_Y, 0], 3.6), at(14, [0.6, 2.4, 3.4], [0.2, SAND_Y + 0.2, 0.1], 3.4), at(24, [-0.2, 3.2, 3.8], [0, SAND_Y, 0], 3.8), at(32, [0, 3.4, 4.0], [0, SAND_Y, 0], 4.0)],
+      camera: phonedAt([at(3, [0, 3.0, 3.6], [0, SAND_Y, 0], 3.6), at(14, [0.6, 2.4, 3.4], [0.2, SAND_Y + 0.2, 0.1], 3.4), at(24, [-0.2, 3.2, 3.8], [0, SAND_Y, 0], 3.8), at(32, [0, 3.4, 4.0], [0, SAND_Y, 0], 4.0)], [[0, [0.05, -1.05, 0.15], 3.6]]),
       shots: [{ at: 0.4, dur: 1.6, stagger: 0.4, lift: 0.5 }, { at: 16.2, dur: 1.4, lift: 0.4 }],
     },
     {
@@ -83,7 +84,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'No stop along the way can declare a single post dark.' },
         { at: 25.8, say: 'A ground with no rule of its own has no name; only sand.' },
       ],
-      camera: [at(3, [-0.2, 0.6, 5.2], [0, -0.6, 0], 5.2), at(14, [0.6, 0.5, 5.0], [0.2, -0.6, 0], 5.2), at(22, [-0.4, 0.8, 5.4], [0, -0.6, 0], 5.2), at(30, [0, 1.6, 5.6], [0, -0.9, 0], 5.6)],
+      camera: phonedAt([at(3, [-0.2, 0.6, 5.2], [0, -0.6, 0], 5.2), at(14, [0.6, 0.5, 5.0], [0.2, -0.6, 0], 5.2), at(22, [-0.4, 0.8, 5.4], [0, -0.6, 0], 5.2), at(30, [0, 1.6, 5.6], [0, -0.9, 0], 5.6)], [[0, [0.04, -1.0, 0.1], 5.2]]),
       shots: [{ at: 0.4, dur: 1.6, stagger: 0.4, lift: 0.5 }, { at: 15.8, dur: 1.2, lift: 0.4 }, { at: 25.6, dur: 1.4, lift: 0.4 }],
     },
     {
@@ -96,7 +97,7 @@ export const PLAY = Object.freeze({
         { at: 21.0, say: 'Both lists rise in order, so both are decidable: recursive.' },
         { at: 25.8, say: 'Another married pair: here the ground is the figure doubled.' },
       ],
-      camera: [at(3, [-0.2, 0.2, 5.8], [-0.2, -0.6, 0], 5.3), at(14, [0.3, 0.4, 5.6], [-0.1, -0.4, 0], 5.3), at(22, [-0.3, 1.6, 5.2], [-0.1, -0.4, 0], 5.3), at(30, [0, 1.0, 5.6], [0, -0.3, 0], 5.0)],
+      camera: phonedAt([at(3, [-0.2, 0.2, 5.8], [-0.2, -0.6, 0], 5.3), at(14, [0.3, 0.4, 5.6], [-0.1, -0.4, 0], 5.3), at(22, [-0.3, 1.6, 5.2], [-0.1, -0.4, 0], 5.3), at(30, [0, 1.0, 5.6], [0, -0.3, 0], 5.0)], [[0, [-0.17, -0.62, 0], 5.3], [26.6, [0, -0.1, 0], 5.0]]),
       shots: [{ at: 0.4, dur: 2.4, stagger: 0.5, lift: 0.5 }, { at: 24.2, dur: 1.4, lift: 0.4 }],
     },
     {
@@ -109,7 +110,7 @@ export const PLAY = Object.freeze({
         { at: 21.0, say: 'Trace back: 12, 9, 6, 3. No axiom ends it, so no theorem.' },
         { at: 25.8, say: 'The eye sees the remainder; the system builds it from an axiom.' },
       ],
-      camera: [at(3, [0, 0.6, 5.0], [0, 0.1, 0], 4.4), at(14, [0.4, 0.5, 4.8], [0.1, 0.1, 0], 4.4), at(22, [-0.3, 0.7, 5.0], [0, 0.1, 0], 4.4), at(30, [0, 0.6, 5.2], [0, 0.1, 0], 4.6)],
+      camera: phonedAt([at(3, [0, 0.6, 5.0], [0, 0.1, 0], 4.4), at(14, [0.4, 0.5, 4.8], [0.1, 0.1, 0], 4.4), at(22, [-0.3, 0.7, 5.0], [0, 0.1, 0], 4.4), at(30, [0, 0.6, 5.2], [0, 0.1, 0], 4.6)], [[0, [0.4, -0.25, 0], 5.2]]),
       shots: [{ at: 0.4, dur: 2.4, stagger: 0.5, lift: 0.5 }, { at: 15.8, dur: 1.4, lift: 0.4 }],
     },
     {
@@ -122,7 +123,7 @@ export const PLAY = Object.freeze({
         { at: 21.0, say: 'The ladder only climbs. MIU\'s paths swing longer, then shorter.' },
         { at: 25.8, say: 'Back-and-forth search is where Gödel-like limits live: a heuristic, not a theorem.' },
       ],
-      camera: [at(3, [-0.4, 0.6, 6.2], [-0.6, 0.35, 0], 4.6), at(14, [-0.6, 0.9, 5.8], [-0.7, 0.5, 0], 4.4), at(22, [0.6, 0.6, 6.2], [0.4, 0.35, 0], 4.8), at(30, [0.2, 0.7, 6.4], [0.2, 0.35, 0], 5.0)],
+      camera: phonedAt([at(3, [-0.4, 0.6, 6.2], [-0.6, 0.35, 0], 4.6), at(14, [-0.6, 0.9, 5.8], [-0.7, 0.5, 0], 4.4), at(22, [0.6, 0.6, 6.2], [0.4, 0.35, 0], 4.8), at(30, [0.2, 0.7, 6.4], [0.2, 0.35, 0], 5.0)], [[0, [-0.64, 0.05, 0.04], 4.6], [21.8, [0.6, 0.1, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 2.4, stagger: 0.5, lift: 0.5 }, { at: 20.8, dur: 1.6, lift: 0.4 }],
     },
   ],
@@ -132,6 +133,9 @@ const SETS = {
   walkers: set('wk', (l) => {
     const out = [
       cloud('sand', [0, SAND_Y - 0.02, 0], [2.5, 0.06, 2.6], { g: 3600, k: 0.7 }),
+      // the beach is a sand table: a board under the sand, on four legs
+      { id: 'wk-table-top', kind: 'slab', material: 'stone', channel: 1, tint: '#3a3026', pos: [0, SAND_Y - 0.09, 0], size: [3.9, 0.1, 3.3], g: 200 },
+      ...[[-1.8, -1.5], [1.8, -1.5], [-1.8, 1.5], [1.8, 1.5]].map(([x, z], i) => ({ id: `wk-table-leg${i}`, kind: 'bar', material: 'stone', channel: 1, tint: '#3a3026', a: [x, FLOOR, z], b: [x, SAND_Y - 0.14, z], thick: 0.08, g: 20 })),
       { kind: 'tubes', material: 'chalk', channel: 1, paths: [0, 1, 2, 3].flatMap((row) => Array.from({ length: 6 }, (_, i) => { const x = -1.2 + i * CW; const z = -0.95 + row * 0.62; return [[x, SAND_Y + 0.01, z - 0.26], [x, SAND_Y + 0.01, z + 0.26]]; })), thick: 0.008, g: 200 },
     ];
     for (let n = 1; n <= 20; n += 1) {
@@ -140,10 +144,10 @@ const SETS = {
       out.push({ kind: 'slab', material: 'stone', channel: 2, tint: f ? '#4a3a2a' : '#5a6a88', pos: [x + 0.06, y + 0.002, z + 0.06], size: [0.2, 0.006, 0.1], rot: [0, f ? 0.3 : -0.3, 0], g: 8, alpha: up(l, t - 0.1, t + 0.2) });
     }
     const gGone = up(l, 16.4, 17.6);
-    out.push(...walker(walkerAt(F_ORDER, F_T, l, [1.6, SAND_Y, -1.4]), 'brass', 'brass', undefined, 'wkF'));
-    out.push(...walker(walkerAt(G_ORDER, G_T, l, [-1.6, SAND_Y, 1.4]), 'iron', 'stone', 1 - gGone, 'wkG'));
+    out.push(...walker(walkerAt(F_ORDER, F_T, l, [1.6, SAND_Y, -1.4]), 'brass', 'brass', undefined, 'wk-F'));
+    out.push(...walker(walkerAt(G_ORDER, G_T, l, [-1.6, SAND_Y, 1.4]), 'iron', 'stone', 1 - gGone, 'wk-G'));
     const c = cellPos(13); const ring = (p, a, id) => ({ id, kind: 'band', material: 'gold', channel: 2, path: Array.from({ length: 25 }, (_, k) => [p[0] + 0.24 * Math.cos((k / 24) * Math.PI * 2), SAND_Y + 0.03, p[2] + 0.24 * Math.sin((k / 24) * Math.PI * 2)]), width: 0.03, closed: true, alpha: a, g: 40 });
-    out.push(ring(c, up(l, 10.8, 11.4) * down(l, 16.0, 16.6), 'wkring'));
+    out.push(ring(c, up(l, 10.8, 11.4) * down(l, 16.0, 16.6), 'wk-ring'));
     return out;
   }, (l, end) => {
     const t13 = tOf(13);
@@ -158,20 +162,21 @@ const SETS = {
   lamps: set('lp', (l) => {
     const second = l >= 15.8; const lighterX = second ? PX(Math.max(1, SHUF12.filter((n) => LIT_SHUF(n) <= l).at(-1) ?? 1)) : Math.min(PX(POSTS) + 0.3, -2.6 + Math.max(0, (l - 2.0)) * (0.42 / 0.9));
     const out = [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#2e2a26', pos: [0, POST_Y - 0.06, 0], size: [5.6, 0.12, 1.2], g: 240 },
+      // a stone bank of dressed blocks, one under each post and one at either end, from the floor to the posts' feet
+      ...Array.from({ length: POSTS + 2 }, (_, n) => ({ id: `lp-bank-b${n}`, kind: 'slab', material: 'stone', channel: 1, tint: '#2e2a26', pos: [PX(n), (FLOOR + POST_Y) / 2, 0], size: [0.42, POST_Y - FLOOR, 1.2], g: 40 })),
     ];
     for (let n = 1; n <= POSTS; n += 1) {
       const x = PX(n); const lit = isComposite(n) ? (second ? up(l, LIT_SHUF(n), LIT_SHUF(n) + 0.4) : up(l, LIT_IN_ORDER(n), LIT_IN_ORDER(n) + 0.4) * down(l, 15.4, 15.8)) : 0;
-      out.push({ kind: 'bar', material: 'iron', channel: 1, a: [x, POST_Y, 0], b: [x, POST_Y + 0.9, 0], thick: 0.025, g: 20 });
-      out.push({ kind: 'disc', material: 'brass', channel: 2, pos: [x, POST_Y + 0.9, 0], radius: 0.1, thick: 0.04, rot: [-Math.PI / 2, 0, 0], g: 12 });
-      out.push({ kind: 'spheres', material: 'gold', channel: 3, points: [[x, POST_Y + 1.02, 0]], radius: 0.08, g: 10, alpha: lit, id: `lplamp${n}` });
+      out.push({ id: `lp-post${n}-pole`, kind: 'bar', material: 'iron', channel: 1, a: [x, POST_Y, 0], b: [x, POST_Y + 0.9, 0], thick: 0.025, g: 20 });
+      out.push({ id: `lp-post${n}-dish`, kind: 'disc', material: 'brass', channel: 2, pos: [x, POST_Y + 0.9, 0], radius: 0.1, thick: 0.04, rot: [-Math.PI / 2, 0, 0], g: 12 });
+      out.push({ kind: 'spheres', material: 'gold', channel: 3, points: [[x, POST_Y + 1.02, 0]], radius: 0.08, g: 10, alpha: lit, id: `lp-post${n}-flame` });
       out.push({ kind: 'text', text: String(n), font: 'mono', height: 0.18, material: 'chalk', channel: 3, pos: [x, POST_Y + 0.15, 0.1], g: 80 });
       const dark = !isComposite(n) && !second && LIT_IN_ORDER(n) < l;
-      out.push({ kind: 'slab', material: 'iron', channel: 2, tint: '#1c1e24', pos: [x, POST_Y + 1.02, 0], size: [0.16, 0.16, 0.16], g: 8, alpha: dark ? up(l, LIT_IN_ORDER(n), LIT_IN_ORDER(n) + 0.4) * down(l, 15.4, 15.8) : 0, id: `lpcap${n}` });
+      out.push({ kind: 'slab', material: 'iron', channel: 2, tint: '#1c1e24', pos: [x, POST_Y + 1.02, 0], size: [0.16, 0.16, 0.16], g: 8, alpha: dark ? up(l, LIT_IN_ORDER(n), LIT_IN_ORDER(n) + 0.4) * down(l, 15.4, 15.8) : 0, id: `lp-post${n}-cap` });
     }
-    out.push({ id: 'lpman', kind: 'bar', material: 'brass', channel: 2, a: [lighterX, POST_Y, 0.4], b: [lighterX, POST_Y + 0.6, 0.4], thick: 0.05, g: 20 });
-    out.push({ id: 'lphead', kind: 'spheres', material: 'brass', channel: 2, points: [[lighterX, POST_Y + 0.7, 0.4]], radius: 0.09, g: 10 });
-    out.push({ id: 'lppole', kind: 'bar', material: 'brass', channel: 2, a: [lighterX, POST_Y + 0.4, 0.4], b: [lighterX + 0.1, POST_Y + 1.1, 0.15], thick: 0.015, g: 10 });
+    out.push({ id: 'lp-man-body', kind: 'bar', material: 'brass', channel: 2, a: [lighterX, POST_Y, 0.4], b: [lighterX, POST_Y + 0.6, 0.4], thick: 0.05, g: 20 });
+    out.push({ id: 'lp-man-head', kind: 'spheres', material: 'brass', channel: 2, points: [[lighterX, POST_Y + 0.7, 0.4]], radius: 0.09, g: 10 });
+    out.push({ id: 'lp-man-pole', kind: 'bar', material: 'brass', channel: 2, a: [lighterX, POST_Y + 0.4, 0.4], b: [lighterX + 0.1, POST_Y + 1.1, 0.15], thick: 0.015, g: 10 });
     out.push(cloud('sand', [0, POST_Y + 0.02, 0.9], [5.4, 0.05, 0.6], { g: 1500, k: 0.6, from: 2 }));
     return out;
   }, (l, end) => {
@@ -187,17 +192,19 @@ const SETS = {
     const out = [];
     for (let i = 0; i < R8.length; i += 1) {
       const x = ST_X + i * STEP_W; const h = R8[i] * SC; const a = i === 0 ? 1 : up(l, stepT(i - 1), stepT(i - 1) + 0.6);
-      out.push({ kind: 'slab', material: 'stone', channel: 1, tint: '#8f8579', pos: [x, ST_Y + h / 2, 0], size: [STEP_W * 0.98, h, 0.9], g: 40, alpha: a, id: `stl${i}`, to: 1 });
+      out.push({ kind: 'slab', material: 'stone', channel: 1, tint: '#8f8579', pos: [x, ST_Y + h / 2, 0], size: [STEP_W * 0.98, h, 0.9], g: 40, alpha: a, id: `st-stair-step${i}`, to: 1 }); out.push(...[-0.3, 0.3].map((dz, q) => ({ id: `st-stair-step${i}-post${q}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FLOOR, dz], b: [x, ST_Y, dz], thick: 0.03, g: 10, alpha: a, to: 1 })));
       out.push({ kind: 'text', text: String(R8[i]), font: 'mono', height: 0.2, material: 'chalk', channel: 3, pos: [x, ST_Y + h + 0.16, 0.46], g: 80, alpha: a, id: `stn${i}`, to: 1 });
       if (i < S7.length) out.push({ kind: 'text', text: String(S7[i]), font: 'mono', height: 0.18, material: 'gold', channel: 3, pos: [x + STEP_W / 2 + 0.02, ST_Y + h + (S7[i] * SC) / 2, 0.5], g: 60, alpha: up(l, stepT(i), stepT(i) + 0.6), id: `sts${i}`, to: 1 });
     }
     const k = Math.min(R8.length - 1, Math.max(0, Math.floor((l - 2.4) / 1.6))); const cx = ST_X + k * STEP_W; const ch = R8[k] * SC;
-    out.push({ id: 'stman', kind: 'bar', material: 'brass', channel: 2, a: [cx, ST_Y + ch, 0.1], b: [cx, ST_Y + ch + 0.42, 0.1], thick: 0.04, g: 20, to: 1 });
-    out.push({ id: 'sthead', kind: 'spheres', material: 'brass', channel: 2, points: [[cx, ST_Y + ch + 0.5, 0.1]], radius: 0.07, g: 10, to: 1 });
-    out.push({ kind: 'slab', material: 'iron', channel: 1, tint: '#262a36', pos: [1.95, -0.3, 0.5], size: [0.8, 2.3, 0.08], g: 60, to: 1 });
+    out.push({ id: 'st-man-body', kind: 'bar', material: 'brass', channel: 2, a: [cx, ST_Y + ch, 0.1], b: [cx, ST_Y + ch + 0.42, 0.1], thick: 0.04, g: 20, to: 1 });
+    out.push({ id: 'st-man-head', kind: 'spheres', material: 'brass', channel: 2, points: [[cx, ST_Y + ch + 0.5, 0.1]], radius: 0.07, g: 10, to: 1 });
+    out.push({ id: 'st-gaps-board', kind: 'slab', material: 'iron', channel: 1, tint: '#262a36', pos: [1.95, -0.3, 0.5], size: [0.8, 2.3, 0.08], g: 60, to: 1 });
+    out.push(...[1.65, 2.25].map((x, i) => ({ id: `st-gaps-leg${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FLOOR, 0.38], b: [x, -1.45, 0.5], thick: 0.04, g: 10, to: 1 })));
     out.push({ kind: 'text', text: 'GAPS', font: 'mono', height: 0.16, material: 'chalk', channel: 3, pos: [1.95, 0.67, 0.62], g: 60, to: 1 });
     S7.forEach((s, i) => out.push({ kind: 'text', text: String(s), font: 'mono', height: 0.2, material: 'gold', channel: 3, pos: [1.95, 0.4 - i * 0.27, 0.64], g: 50, alpha: up(l, stepT(i), stepT(i) + 0.6), id: `stc${i}`, to: 1 }));
-    out.push({ kind: 'slab', material: 'iron', channel: 1, tint: '#262a36', pos: [0, 0.0, 0], size: [4.6, 1.3, 0.08], g: 120, from: 1 });
+    out.push({ id: 'st-pair-board', kind: 'slab', material: 'iron', channel: 1, tint: '#262a36', pos: [0, 0.0, 0], size: [4.6, 1.3, 0.08], g: 120, from: 1 });
+    out.push(...[-2.0, 2.0].map((x, i) => ({ id: `st-pair-leg${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FLOOR, -0.12], b: [x, -0.65, 0], thick: 0.04, g: 10, from: 1 })));
     out.push({ kind: 'text', text: A16.join(' '), font: 'mono', height: 0.2, material: 'gold', channel: 3, pos: [0, 0.3, 0.12], g: 400, from: 1 });
     out.push({ kind: 'text', text: B16.join(' '), font: 'mono', height: 0.2, material: 'chalk', channel: 3, pos: [0, -0.3, 0.12], g: 200, from: 1 });
     return out;
@@ -214,31 +221,33 @@ const SETS = {
     const lines = five ? RUN5.lines : RUN3.lines;
     const lit = (i) => (five ? up(l, 6.0 + i * 2.6, 6.6 + i * 2.6) : up(l, 21.2 + i * 0.7, 21.8 + i * 0.7));
     return [
-      { kind: 'slab', material: 'stone', channel: 1, tint: '#3a1822', pos: [0, CORD_Y - 0.15, 0], size: [4.6, 0.1, 1.0], g: 200 },
-      { kind: 'tubes', material: 'thread', channel: 2, paths: [[[CX(-1), CORD_Y, 0], [CX(12), CORD_Y, 0]]], thick: 0.015, g: 140 },
-      { kind: 'spheres', material: 'glass', channel: 2, points: Array.from({ length: 12 }, (_, i) => [CX(i), CORD_Y, 0]), radius: 0.12, g: 240 },
-      { id: 'rdrod', kind: 'bar', material: 'brass', channel: 2, a: [x0, CORD_Y + 0.2, 0], b: [x0 + len * BEAD, CORD_Y + 0.2, 0], thick: 0.04, g: 40 },
-      { kind: 'slab', material: 'iron', channel: 1, tint: '#1d2230', pos: [0, 0.75, -0.3], size: [4.4, 1.5, 0.08], g: 160 },
+      { id: 'rd-table-top', kind: 'slab', material: 'stone', channel: 1, tint: '#3a1822', pos: [0, CORD_Y - 0.15, 0], size: [4.6, 0.1, 1.0], g: 200 },
+      ...[[-2.15, -0.4], [2.15, -0.4], [-2.15, 0.4], [2.15, 0.4]].map(([x, z], i) => ({ id: `rd-table-leg${i}`, kind: 'bar', material: 'stone', channel: 1, tint: '#3a1822', a: [x, FLOOR, z], b: [x, CORD_Y - 0.2, z], thick: 0.06, g: 20 })),
+      { id: 'rd-cord', kind: 'tubes', material: 'thread', channel: 2, paths: [[[CX(-1), CORD_Y, 0], [CX(12), CORD_Y, 0]]], thick: 0.015, g: 140 },
+      { id: 'rd-beads', kind: 'spheres', material: 'glass', channel: 2, points: Array.from({ length: 12 }, (_, i) => [CX(i), CORD_Y, 0]), radius: 0.12, g: 240 },
+      { id: 'rd-rod', kind: 'bar', material: 'brass', channel: 2, a: [x0, CORD_Y + 0.2, 0], b: [x0 + len * BEAD, CORD_Y + 0.2, 0], thick: 0.04, g: 40 },
+      { id: 'rd-board-face', kind: 'slab', material: 'iron', channel: 1, tint: '#1d2230', pos: [0, 0.75, -0.3], size: [4.4, 1.5, 0.08], g: 160 },
+      ...[-2.05, 2.05].map((x, i) => ({ id: `rd-board-post${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, CORD_Y - 0.1, -0.3], b: [x, 0.0, -0.3], thick: 0.04, g: 10 })),
       ...[0, 1, 2, 3].map((i) => (lines[i] ? { id: `rdln${i}`, kind: 'text', text: lines[i], font: 'mono', height: 0.2, material: five ? 'gold' : 'rust', channel: 3, pos: [0, (five ? 1.25 : 0.25) + (five ? -i : i) * 0.33, -0.12], grains: false, alpha: lit(i) * (five ? down(l, 15.0, 15.6) : 1) } : null)),
     ];
   }, (l, end) => [
     lab('over', `5 into 12: 12 = 2 × 5 + 2 · overhang 2`, [0.9, CORD_Y + 0.55, 0.4], { tone: 'gold', size: 'sm', alpha: up(l, 12.4, 13.0) * down(l, 15.2, 15.8) }),
     lab('flush', '3 into 12: 12 = 4 × 3 · flush', [0.9, CORD_Y + 0.55, 0.4], { tone: 'ember', size: 'sm', alpha: up(l, 18.6, 19.2) * down(l, 25.4, 26.0) }),
-    lab('noax', '---DND--- is no axiom: the divisor must exceed the dividend', [0, -0.15, 0.2], { tone: 'ember', size: 'xs', alpha: up(l, 24.0, 24.6) * end(0) }),
+    lab('noax', '---DND--- is no axiom: the divisor must exceed the dividend', [0, -1.55, 0.6], { tone: 'ember', size: 'xs', alpha: up(l, 24.0, 24.6) * end(0) }),
     lab('ax', 'axiom with x = -----, y = --', [0, 0.2, -0.1], { tone: 'light', size: 'xs', alpha: up(l, 6.4, 7.0) * down(l, 15.0, 15.6) }),
   ]),
   rungs: set('rg', (l) => {
     const LX = -0.9; const rungY = (i) => -1.0 + i * 0.62;
     const out = [
-      { kind: 'bar', material: 'brass', channel: 1, a: [LX - 0.45, -1.4, 0], b: [LX - 0.45, 1.6, 0], thick: 0.04, g: 40 },
-      { kind: 'bar', material: 'brass', channel: 1, a: [LX + 0.45, -1.4, 0], b: [LX + 0.45, 1.6, 0], thick: 0.04, g: 40 },
-      ...[0, 1, 2, 3].map((i) => ({ kind: 'bar', material: 'brass', channel: 1, a: [LX - 0.45, rungY(i), 0], b: [LX + 0.45, rungY(i), 0], thick: 0.03, g: 20 })),
+      { id: 'rg-ladder-railL', kind: 'bar', material: 'brass', channel: 1, a: [LX - 0.45, FLOOR, 0], b: [LX - 0.45, 1.6, 0], thick: 0.04, g: 40 },
+      { id: 'rg-ladder-railR', kind: 'bar', material: 'brass', channel: 1, a: [LX + 0.45, FLOOR, 0], b: [LX + 0.45, 1.6, 0], thick: 0.04, g: 40 },
+      ...[0, 1, 2, 3].map((i) => ({ id: `rg-ladder-rung${i}`, kind: 'bar', material: 'brass', channel: 1, a: [LX - 0.45, rungY(i), 0], b: [LX + 0.45, rungY(i), 0], thick: 0.03, g: 20 })),
       ...P5.map((line, i) => ({ kind: 'text', text: line, font: 'mono', height: 0.18, material: i === P5.length - 1 ? 'gold' : 'chalk', channel: 3, pos: [LX, rungY(i) + 0.16, 0.06], g: 160, alpha: up(l, 5.8 + i * 2.2, 6.4 + i * 2.2), id: `rgt${i}` })),
-      { kind: 'slab', material: 'iron', channel: 1, tint: '#262a36', pos: [LX, 1.85, -0.05], size: [1.2, 0.36, 0.06], g: 40 },
+      { id: 'rg-ladder-sign', kind: 'slab', material: 'iron', channel: 1, tint: '#262a36', pos: [LX, 1.78, -0.05], size: [1.2, 0.36, 0.06], g: 40 },
       { kind: 'text', text: 'P--', font: 'mono', height: 0.2, material: 'gold', channel: 3, pos: [LX, 1.85, 0.08], g: 80, alpha: up(l, 16.2, 16.8), id: 'rgp2' },
-      { kind: 'tubes', material: 'iron', channel: 2, paths: [MIUI.path.map((s, i) => [0.4 + i * 0.3, -1.2 + s.length * 0.25, 0])], thick: 0.025, from: 1, g: 200 },
-      { kind: 'spheres', material: 'glass', channel: 2, points: MIUI.path.map((s, i) => [0.4 + i * 0.3, -1.2 + s.length * 0.25, 0]), radius: 0.06, from: 1, g: 80 },
-      { kind: 'bar', material: 'chalk', channel: 2, a: [0.3, -1.2 + 4 * 0.25, 0.02], b: [2.6, -1.2 + 4 * 0.25, 0.02], thick: 0.01, from: 1, g: 30 },
+      { id: 'rg-chart-line', float: 'a drawn chart: string length along a derivation', kind: 'tubes', material: 'iron', channel: 2, paths: [MIUI.path.map((s, i) => [0.4 + i * 0.3, -1.2 + s.length * 0.25, 0])], thick: 0.025, from: 1, g: 200 },
+      { id: 'rg-chart-dots', float: 'a drawn chart: string length along a derivation', kind: 'spheres', material: 'glass', channel: 2, points: MIUI.path.map((s, i) => [0.4 + i * 0.3, -1.2 + s.length * 0.25, 0]), radius: 0.06, from: 1, g: 80 },
+      { id: 'rg-chart-target', float: 'a drawn chart: string length along a derivation', kind: 'bar', material: 'chalk', channel: 2, a: [0.3, -1.2 + 4 * 0.25, 0.02], b: [2.6, -1.2 + 4 * 0.25, 0.02], thick: 0.01, from: 1, g: 30 },
     ];
     return out;
   }, (l, end) => [

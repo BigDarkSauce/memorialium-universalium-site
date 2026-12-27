@@ -7,13 +7,15 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep05-film.js';
-import { PLAY as EP, CAST as EP_CAST } from './ep05-play.js';
+import { RAW as EP, CAST as EP_CAST, phoned } from './ep05-play.js';
 import { PROOFS as ALL } from './ep05-rigor.js';
 
 const from = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
+// phone: the score line, the bowls and their keys whole
+const PH_KEYS = [[3.6, 0.4, 0], 6.6];
 const KEYCAM = (x = 1.6, z = 11.6, y = 1.0) => ({ pos: [x + 2.0, y, z - 2.6], look: [3.5, 0.3, 0], span: 7.5 });
 
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep05d2',
   title: 'Keys on a stack',
   scenes: [
@@ -25,6 +27,7 @@ export const PLAY = Object.freeze({
         { at: 9.2, say: 'Then to A: push again. The key we hear is the top.', concept: 'key stack' },
       ],
       camera: [{ at: 0, ...KEYCAM(1.8, 12.2, 1.2) }, { at: 16, ...KEYCAM() }],
+      phone: [[0, ...PH_KEYS]],
       shots: [{ at: 0.4, key: 'keys', dur: 2.6, stagger: 0.5, lift: 0.6 }],
     },
     {
@@ -35,6 +38,7 @@ export const PLAY = Object.freeze({
         { at: 8.2, say: 'Pop D: home in G, and the whole piece can rest.' },
       ],
       camera: [{ at: 4, ...KEYCAM(1.4, 11.4, 1.0) }, { at: 14, ...KEYCAM(1.2, 11.6, 1.0) }],
+      phone: [[0, ...PH_KEYS]],
       shots: [{ at: 0, key: 'keys', dur: 0.01 }],
     },
     {
@@ -45,6 +49,7 @@ export const PLAY = Object.freeze({
         { at: 10.8, say: 'A local rest, while G waits below: the ear still feels tension.' },
       ],
       camera: [{ at: 4, ...KEYCAM(1.6, 11.6, 1.0) }, { at: 16, ...KEYCAM(1.8, 11.4, 1.2) }],
+      phone: [[0, ...PH_KEYS]],
       shots: [{ at: 0, key: 'keys', dur: 0.01 }],
     },
     from('thread', [
@@ -53,7 +58,7 @@ export const PLAY = Object.freeze({
       { at: 9.6, say: 'The written score is the thread that leads you back.' },
     ]),
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

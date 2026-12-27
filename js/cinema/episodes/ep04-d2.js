@@ -7,13 +7,13 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep04-film.js';
-import { PLAY as EP } from './ep04-play.js';
+import { RAW as EP, phoned } from './ep04-play.js';
 import { PROOFS as ALL } from './ep04-rigor.js';
 
 const from = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
 const SHELFCAM = (x = 0, z = 10.6, y = 1.6) => ({ pos: [x, y, z], look: [0, -0.3, 0], span: 9.5 });
 
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep04d2',
   title: 'A record for every player',
   scenes: [
@@ -32,6 +32,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...SHELFCAM() }, { at: 16, ...SHELFCAM(0.6, 10.4, 1.8) }],
       shots: [{ at: 0.4, key: 'shelf', dur: 3.4, stagger: 0.6, lift: 0.8 }],
+      phone: [[0, [0, -0.2, 0], 8.6]],
     },
     {
       id: 'records', dur: 20, title: 'One record each',
@@ -43,6 +44,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...SHELFCAM(0.2, 10.4, 1.6) }, { at: 20, ...SHELFCAM(-0.4, 10.6, 1.8) }],
       shots: [{ at: 0, key: 'shelf', dur: 0.01 }, { at: 6.0, key: 'shelf:2', dur: 1.4, stagger: 0.2, lift: 0.6 }, { at: 12.0, key: 'shelf:0,2', dur: 1.4, stagger: 0.2, lift: 0.6 }],
+      phone: [[0, [0, 0.2, 0], 8.6]],
     },
     {
       id: 'omega', dur: 22, title: 'A glass that retunes',
@@ -54,9 +56,10 @@ export const PLAY = Object.freeze({
       ],
       camera: [{ at: 4, ...SHELFCAM(0, 8.6, 1.2) }, { at: 22, ...SHELFCAM(0.8, 8.8, 1.4) }],
       shots: [{ at: 0.4, key: 'omega:a', dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 6.0, key: 'omega:shards', dur: 1.2, stagger: 0.2, lift: 0.6 }, { at: 9.2, key: 'omega:b', dur: 2.0, stagger: 0.4, lift: 0.6 }, { at: 15.0, key: 'omega:shards', dur: 1.2, stagger: 0.2, lift: 0.6 }],
+      phone: [[0, [-0.6, 0.0, 0], 4.8]],
     },
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

@@ -12,6 +12,8 @@ import { solidity, settle } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { makeForms, on, fade, cam, grain, indexOf, part, P, every } from './ep05-kit.js';
 import { words } from '../../core/geb/recursion-cinema.js';
+import { rod, legs, rail, opened } from './ep05-legs.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 
 // ---- computations ---------------------------------------------------------------------------------------------------------
 const CAP = 1000;
@@ -69,6 +71,8 @@ const BX = -1.4; const BASE = -2.0; const STEP = 0.34;
 const bowlY = (k, count) => BASE + 1.4 - count * STEP + k * STEP;
 const SPRING = (count) => Array.from({ length: 97 }, (_, i) => { const u = i / 96; const a = u * Math.PI * 14; return [BX + 0.38 * Math.cos(a), BASE + (bowlY(0, count) - 0.24 - BASE) * u, 0.38 * Math.sin(a)]; });
 const BOWL = (k, y) => Object.freeze({ id: `bowl${k}`, kind: 'bowl', material: 'brass', channel: 2, pos: [BX, y, 0], radius: 0.58, depth: 0.24 });
+// two thin guide rods behind the stack, as in a tray dispenser: every bowl's rim rests against them
+const GUIDES = [Math.PI * 1.2, Math.PI * 1.8].map((a, i) => rod(`spring-guide${'LR'[i]}`, [BX + 0.61 * Math.cos(a), bowlY(2, 3) + 0.12, 0.61 * Math.sin(a)], { thick: 0.018, material: 'brass', tint: undefined }));
 const PHONE = Object.freeze({ id: 'phone', kind: 'slab', material: 'wax', channel: 1, tint: '#7a2e26', pos: [-3.9, -0.6, 0], size: [1.2, 0.5, 0.8] });
 const LINES = ['A', 'B', 'C', 'D'];
 const CALL_T0 = 4.0; const CALL_DT = 2.6;
@@ -76,12 +80,20 @@ const eventAt = (local) => Math.min(CALLS.length - 1, Math.floor((local - CALL_T
 const HEIGHT_LINE = (() => { const pts = [[0.8, 2.3, 0]]; let x = 0.8; [0, ...STACKS.map((s) => s.length)].forEach((d, i, a) => { if (i) { pts.push([x, 2.3 - 0.45 * a[i - 1], 0]); x += 0.5; pts.push([x, 2.3 - 0.45 * a[i - 1], 0]); pts.push([x, 2.3 - 0.45 * d, 0]); } }); pts.push([x + 0.5, 2.3 - 0.45 * STACKS.at(-1).length, 0]); return pts; })();
 
 // ---- two pencils ---------------------------------------------------------------------------------------------------------------
-const SHEET = Object.freeze({ id: 'sheet', kind: 'slab', material: 'chalk', channel: 1, pos: [-1.2, 0.2, -0.15], size: [4.6, 3.6, 0.06] });
+const SHEET = Object.freeze({ id: 'sheet', kind: 'slab', material: 'chalk', channel: 1, pos: [-1.2, 0.2, -0.1], size: [4.6, 3.6, 0.06] });
 const stroke = (side, part) => Array.from({ length: 41 }, (_, i) => { const u = (part + i / 40) / 2; const a = u * Math.PI * 1.6 + (side ? Math.PI : 0); const r = 1.3 - 0.75 * u; return [-1.2 + r * Math.cos(a), 0.2 + r * Math.sin(a) * 0.95, 0]; });
-const PEN = (side, tip, lift = 0) => ({ id: `pen${side}`, kind: 'bar', material: side ? 'gold' : 'brass', channel: 2, a: [tip[0], tip[1], 0.05 + lift], b: [tip[0] + (side ? -0.5 : 0.5), tip[1] + 0.9, 0.5 + lift], thick: 0.05 });
+// the second pencil leans further out of the sheet, so the two cross in front of each other, never through
+const PEN = (side, tip, lift = 0) => ({ id: `pen${side}`, kind: 'bar', material: side ? 'gold' : 'brass', channel: 2, a: [tip[0], tip[1], 0.05 + lift], b: [tip[0] + (side ? -0.5 : 0.5), tip[1] + 0.9, (side ? 0.85 : 0.5) + lift], thick: 0.05, ...(lift > 0 ? { float: 'the pencil lifted off the sheet: the base case' } : {}) });
 const PEN_TIP = { 0: [stroke(0, 0)[0], stroke(1, 0)[0]], 1: [stroke(0, 0)[40], stroke(1, 0)[0]], 2: [stroke(0, 0)[40], stroke(1, 0)[40]], 3: [stroke(0, 1)[40], stroke(1, 0)[40]], 4: [stroke(0, 1)[40], stroke(1, 1)[40]] };
 const DRAWN = { 0: [], 1: [[0, 0]], 2: [[0, 0], [1, 0]], 3: [[0, 0], [1, 0], [0, 1]], 4: [[0, 0], [1, 0], [0, 1], [1, 1]] };
 const FM_ROWS = Array.from({ length: 9 }, (_, n) => married(n));
+
+// ---- what holds them up: the dolls on a thin rail, the mirrors and the phone on rods, the sheet on two easel legs behind it
+const DOLL_RAIL = rail('dolls', DOLLS[0].x - DOLLS[0].r - 0.1, PEBBLE.points[0][0] + 0.3, FLOOR, 0);
+const MIRROR_RODS = MIRRORS.flatMap((m) => [-0.8, 0.8].map((z, i) => rod(`${m.id}-leg${'LR'[i]}`, [m.pos[0], m.pos[1] - m.size[1] / 2, z])));
+const PHONE_LEGS = legs('phone', PHONE);
+const SHEET_LEGS = legs('sheet', SHEET, { back: true });
+const BRANCH_FLOAT = 'a diagram: the calls of FIBO(5) drawn as a tree of dolls';
 
 // ---- forms ---------------------------------------------------------------------------------------------------------------------
 const SETS = {
@@ -97,7 +109,7 @@ const SETS = {
 };
 
 // ---- the screenplay ---------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(opened({
   id: 'ep05d6',
   title: 'Calls, returns and the bottom',
   scenes: [
@@ -111,7 +123,8 @@ export const PLAY = Object.freeze({
         { at: 18.6, say: 'Equal dolls in a row are repetition, not recursion.' },
         { at: 23.2, say: 'And nesting can branch: a doll that opens onto two, like FIBO.' },
       ],
-      camera: [{ at: 0, ...cam(-0.6, 0.8, 11.2, -0.4, 0.2, 9.6) }, { at: 12, ...cam(0.6, 0.6, 10.8, 0.4, 0.2, 9.6) }, { at: 30, ...cam(0.2, 1.0, 11.0, 0.2, 0.6, 9.6) }],
+      camera: phonedAt([{ at: 0, ...cam(-0.6, 0.8, 11.2, -0.4, 0.2, 9.6) }, { at: 12, ...cam(0.6, 0.6, 10.8, 0.4, 0.2, 9.6) }, { at: 30, ...cam(0.2, 1.0, 11.0, 0.2, 0.6, 9.6) }],
+        [[0, [-2.2, 0.6, 0], 6.4], [14.8, [0.6, 0.8, 0], 8.0], [19.4, [-0.1, 0.4, 0], 9.4], [24.2, [-1.0, 0.8, 0], 6.0]]),
       shots: [{ at: 0.4, key: 'dolls', dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 18.6, key: 'dolls:row', dur: 2.0, stagger: 0.3 }, { at: 23.4, key: 'dolls:branch', dur: 2.6, stagger: 0.3 }],
     },
     {
@@ -124,7 +137,8 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'Radio news does it too: anchor, correspondent, reporter, interviewee.' },
         { at: 23.6, say: 'Drawn as heights, the calls go down and come back up.' },
       ],
-      camera: [{ at: 4, ...cam(-0.6, 0.4, 9.6, -0.8, 0.0, 7.4) }, { at: 22, ...cam(-0.2, 0.5, 9.4, -0.6, 0.1, 7.4) }, { at: 30, ...cam(0.2, 0.9, 10.2, 0, 0.5, 8.4) }],
+      camera: phonedAt([{ at: 4, ...cam(-0.6, 0.4, 9.6, -0.8, 0.0, 7.4) }, { at: 22, ...cam(-0.2, 0.5, 9.4, -0.6, 0.1, 7.4) }, { at: 30, ...cam(0.2, 0.9, 10.2, 0, 0.5, 8.4) }],
+        [[0, [-1.8, -0.6, 0], 5.6], [19.6, [-1.2, -0.6, 0], 6.6], [24.4, [0, 0.3, 0], 9.0]]),
       shots: [{ at: 0.4, key: 'bowls', dur: 3.0, stagger: 0.5, lift: 0.5 }, { at: 23.6, key: 'bowls:line', dur: 2.6, stagger: 0.4 }],
     },
     {
@@ -137,11 +151,12 @@ export const PLAY = Object.freeze({
         { at: 19.0, say: 'No top level, no monitor: a heterarchy, yet each use bottoms out.' },
         { at: 23.8, say: 'A node is expanded only when reached, so the diagram stays finite.' },
       ],
-      camera: [{ at: 4, ...cam(0.2, 0.6, 9.8, 0.4, 0.3, 8.2) }, { at: 30, ...cam(0.6, 0.8, 9.6, 0.6, 0.3, 8.2) }],
+      camera: phonedAt([{ at: 4, ...cam(0.2, 0.6, 9.8, 0.4, 0.3, 8.2) }, { at: 30, ...cam(0.6, 0.8, 9.6, 0.6, 0.3, 8.2) }],
+        [[0, [-1.2, 0.2, 0], 5.0], [5.8, [1.6, 0.7, 0], 6.2]]),
       shots: [{ at: 0.4, key: 'hands:0', dur: 2.6, stagger: 0.5, lift: 0.5 }, ...[1, 2, 3, 4].map((k) => ({ at: 3.4 + (k - 1) * 2.4, key: `hands:${k}`, dur: 2.0, stagger: 0.1 }))],
     },
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = indexOf(BUILT);
@@ -204,8 +219,8 @@ function labelsAt(scene, local) {
 function bodiesAt(scene, local) {
   const key = current(scene, local)?.key;
   if (scene.id === 'mirrors') {
-    if (key === 'dolls:branch') { const s = solidity(local, 24.6, scene.dur + 0.05); return [...BRANCH.map((d) => on(d, s)), ...MIRRORS.map((m) => on(m, solidity(local, -9, scene.dur + 0.05)))]; }
-    const s = solidity(local, 2.8, 23.45); const out = [...ROW.map((d) => on(d, s)), on(PEBBLE, s), ...MIRRORS.map((m) => on(m, s))];
+    if (key === 'dolls:branch') { const s = solidity(local, 24.6, scene.dur + 0.05); const m = solidity(local, -9, scene.dur + 0.05); return [...BRANCH.map((d) => on(d, s, { float: BRANCH_FLOAT })), ...MIRRORS.map((x) => on(x, m)), ...MIRROR_RODS.map((x) => on(x, m))]; }
+    const s = solidity(local, 2.8, 23.45); const out = [...ROW.map((d) => on(d, s)), on(PEBBLE, s), ...DOLL_RAIL.map((x) => on(x, s)), ...MIRRORS.map((m) => on(m, s)), ...MIRROR_RODS.map((x) => on(x, s))];
     if (key === 'dolls:row') out.push(...EQUAL.map((d) => on(d, solidity(local, 19.6, 23.45))));
     return out;
   }
@@ -213,11 +228,11 @@ function bodiesAt(scene, local) {
     const s = solidity(local, 2.8, scene.dur + 0.05); const k = local < CALL_T0 ? -1 : eventAt(local);
     const n = k < 0 ? 0 : STACKS[k].length; const prev = k <= 0 ? 0 : STACKS[k - 1].length; const u = k < 0 ? 1 : settle(0, 1, local - (CALL_T0 + k * CALL_DT), 4); const c = prev + (n - prev) * u;
     const bowls = [0, 1, 2].map((j) => { const there = Math.max(0, Math.min(1, c - j)); return on(BOWL(j, bowlY(j, c) + (1 - there) * 0.9), s * there); });
-    return [on(PHONE, s), ...bowls, on({ id: 'spring', kind: 'tubes', material: 'brass', channel: 3, paths: [SPRING(Math.round(c * 4) / 4)], thick: 0.025 }, s)];
+    return [on(PHONE, s), ...PHONE_LEGS.map((x) => on(x, s)), ...GUIDES.map((x) => on(x, s)), ...bowls, on({ id: 'spring', kind: 'tubes', material: 'brass', channel: 3, paths: [SPRING(Math.round(c * 4) / 4)], thick: 0.025 }, s)];
   }
   if (scene.id === 'hands') {
     const k = Number(key?.split(':')[1] ?? 0); const s = solidity(local, 2.6, scene.dur + 0.05); const lift = local > 11.0 ? Math.min(0.6, (local - 11.0) * 0.4) : 0;
-    return [on(SHEET, s), on(PEN(0, PEN_TIP[k][0], 0), s), on(PEN(1, PEN_TIP[k][1], lift), s)];
+    return [on(SHEET, s), ...SHEET_LEGS.map((x) => on(x, s)), on(PEN(0, PEN_TIP[k][0], 0), s), on(PEN(1, PEN_TIP[k][1], lift), s)];
   }
   return [];
 }

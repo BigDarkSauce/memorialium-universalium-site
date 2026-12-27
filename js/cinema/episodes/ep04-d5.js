@@ -13,6 +13,8 @@ import { flatAngles, sphericalAngles, angleSum } from '../../core/geb/geometry.j
 import { HTRIS, hsum, onGeodesic, AXES, linesOf, linesThrough, meet } from '../../core/geb/consistency-cinema.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
 import { set, lab, at } from './ep01-parts.js';
+import { chain } from '../../core/cinema/props.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 
 const up = (l, a, b) => span(l, a, b);
 const R = Math.PI / 180;
@@ -29,7 +31,7 @@ const LPAIRS = []; for (let i = 0; i < LINES.length; i += 1) for (let j = i + 1;
 // ---- the arch -------------------------------------------------------------------------------------------------------------
 const AC = [0.7, -1.55, 0]; const AR = 1.55; const ANG = [162, 126, 90, 54, 18];
 const NUM = ['I', 'II', 'V', 'III', 'IV'];
-const stone = (k, lift) => { const a = ANG[k] * R; const key = k === 2; const r = AR + (key ? 0.25 : 0); return { pos: [AC[0] + r * Math.cos(a), AC[1] + r * Math.sin(a) + (key ? lift : 0), 0], rot: [0, 0, a - Math.PI / 2], size: key ? [0.5, 1.2, 0.6] : [0.92, 0.62, 0.6] }; };
+const stone = (k, lift) => { const a = ANG[k] * R; const key = k === 2; const r = AR + (key ? 0.25 : 0); return { pos: [AC[0] + r * Math.cos(a), AC[1] + r * Math.sin(a) + (key ? lift : 0), 0], rot: [0, 0, a - Math.PI / 2], size: key ? [0.56, 1.2, 0.6] : [0.92, 0.62, 0.6] }; };
 
 // ---- the globe -------------------------------------------------------------------------------------------------------------
 const GC = [0, 0.15, 0]; const GR = 1.3;
@@ -53,7 +55,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'Euclid proved 28 propositions without it. By 1763, 28 failed proofs of it.' },
         { at: 28.2, say: 'Pull the fifth stone: four-postulate geometry still stands.' },
       ],
-      camera: [at(3, [0, 0.9, 9.2], [-0.3, 0.2, 0], 7.0), at(12, [0.6, 0.1, 7.6], [0.7, -0.4, 0], 5.6), at(24, [-0.6, -0.4, 7.2], [0.7, -0.2, 0], 5.6), at(34, [0.7, 0.6, 8.6], [0.7, 0.1, 0], 6.4)],
+      camera: phonedAt([at(3, [0, 0.9, 9.2], [-0.3, 0.2, 0], 7.0), at(12, [0.6, 0.1, 7.6], [0.7, -0.4, 0], 5.6), at(24, [-0.6, -0.4, 7.2], [0.7, -0.2, 0], 5.6), at(34, [0.7, 0.6, 8.6], [0.7, 0.1, 0], 6.4)], [[0, [-0.7, 0.3, 0], 5.6], [12.2, [0.95, -0.1, 0], 5.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 10.6, dur: 2.4, stagger: 0.4, lift: 0.6 }, { at: 28.6, dur: 1.4, lift: 0.4 }],
     },
     {
@@ -66,7 +68,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'In 1823 Bolyai, aged twenty, and Lobachevsky reached the same vein.' },
         { at: 28.2, say: 'Gauss had too. Strange, not contradictory: violets everywhere in spring.' },
       ],
-      camera: [at(3, [0, 1.0, 9.6], [0, 0.0, 0], 7.2), at(12, [-1.4, -0.4, 6.4], [-1.6, -0.6, 0], 4.6), at(24, [0.4, 0.2, 9.0], [0.2, -0.3, 0], 6.8), at(36, [0, 1.6, 9.2], [0, 0.4, 0], 7.0)],
+      camera: phonedAt([at(3, [0, 1.0, 9.6], [0, 0.0, 0], 7.2), at(12, [-1.4, -0.4, 6.4], [-1.6, -0.6, 0], 4.6), at(24, [0.4, 0.2, 9.0], [0.2, -0.3, 0], 6.8), at(36, [0, 1.6, 9.2], [0, 0.4, 0], 7.0)], [[0, [0, 0.0, 0], 6.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 22.8, dur: 2.4, stagger: 0.4, lift: 0.6 }],
     },
     {
@@ -79,7 +81,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'So a POINT is a pair of opposite spots: two LINES meet once.' },
         { at: 28.2, say: 'Undefined terms mean only what the postulates say about them.' },
       ],
-      camera: [at(3, [0, 1.2, 8.0], [0, 0.0, 0], 5.6), at(14, [3.6, 1.6, 6.8], [0, 0.1, 0], 5.2), at(24, [-2.4, 2.2, 6.8], [0, 0.1, 0], 5.2), at(34, [0.8, 1.0, 7.6], [0, 0.1, 0], 5.6)],
+      camera: phonedAt([at(3, [0, 1.2, 8.0], [0, 0.0, 0], 5.6), at(14, [3.6, 1.6, 6.8], [0, 0.1, 0], 5.2), at(24, [-2.4, 2.2, 6.8], [0, 0.1, 0], 5.2), at(34, [0.8, 1.0, 7.6], [0, 0.1, 0], 5.6)], [[0, [0, 0.3, 0], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 15.6, dur: 1.6, lift: 0.5 }, { at: 23.0, dur: 1.2, lift: 0.4 }],
     },
   ],
@@ -106,15 +108,21 @@ const SETS = {
     });
     out.push({ kind: 'slab', material: 'stone', channel: 1, tint: '#a49a88', pos: [AC[0] - AR, -1.75, 0], size: [0.7, 0.3, 0.6], from: 1, g: 60 });
     out.push({ kind: 'slab', material: 'stone', channel: 1, tint: '#a49a88', pos: [AC[0] + AR, -1.75, 0], size: [0.7, 0.3, 0.6], from: 1, g: 60 });
+    // the fifth stone is drawn up by a hoist: a thin iron post beside the arch, an arm over the stone, a chain down to it
+    const keyTop = stone(2, lift).pos[1] + 0.6; const HX = 3.2; const HY = 2.4; const hk = { from: 2, delay: -1.8 };
+    out.push({ id: 'arch-hoist-post', kind: 'bar', material: 'iron', channel: 2, a: [HX, -1.89, -0.1], b: [HX, HY, -0.1], thick: 0.04, g: 30, ...hk });
+    out.push({ id: 'arch-hoist-arm', kind: 'bar', material: 'iron', channel: 2, a: [HX, HY, -0.1], b: [AC[0] - 0.15, HY, -0.1], thick: 0.032, g: 30, ...hk });
+    out.push({ ...chain('arch-hoist-chain', [AC[0], HY - 0.03, -0.05], [AC[0], keyTop + 0.012, -0.05], { material: 'iron', channel: 2, thick: 0.011 }), ...hk });
     out.push({ kind: 'cloud', material: 'chalk', body: false, g: 280, k: 0.9, from: 1, points: (j) => { const u = (j * 0.618) % 1; const v = (j * 0.7548) % 1; return [AC[0] - 1.0 + 2.0 * u, -1.88 + 0.05 * v, 0.6 + 0.6 * ((j * 0.5698) % 1)]; } });
     return out;
   }, (l, end) => [
     lab('stand', 'a building stands, or it falls', [-2.1, 2.9, -1.2], { tone: 'light', size: 'xs', alpha: up(l, 6.0, 6.6) * (1 - up(l, 10.4, 11.0)) }),
     lab('crack', 'a bad proof: nothing falls', [0.9, -0.9, 1.0], { tone: 'ember', size: 'xs', alpha: up(l, 8.2, 8.8) * (1 - up(l, 10.4, 11.0)) }),
-    lab('four', 'I join · II extend · III circle · IV right angles', [0.7, 0.9, 0], { tone: 'gold', size: 'xs', alpha: up(l, 13.4, 14.0) * (1 - up(l, 22.4, 23.0)) }),
+    lab('four', 'I join · II extend · III circle · IV right angles', [0.7, 1.35, 0], { tone: 'gold', size: 'xs', alpha: up(l, 13.4, 14.0) * (1 - up(l, 22.4, 23.0)) }),
     lab('flat', `24 flat triangles: sum ${Math.min(...flatSums).toFixed(9)}° to ${Math.max(...flatSums).toFixed(9)}°`, [0.7, -2.2, 0.8], { tone: 'light', size: 'xs', alpha: up(l, 17.6, 18.2) * (1 - up(l, 22.4, 23.0)) }),
     lab('round', `24 on a sphere: ${Math.min(...roundSums).toFixed(1)}° to ${Math.max(...roundSums).toFixed(1)}°`, [0.7, -2.5, 0.8], { tone: 'light', size: 'xs', alpha: up(l, 18.2, 18.8) * (1 - up(l, 22.4, 23.0)) }),
-    lab('28', 'Props. 1–28: four stones only · Klügel, 1763: 28 faulty proofs', [0.7, 0.9, 0], { tone: 'gold', size: 'xs', alpha: up(l, 23.0, 23.6) * (1 - up(l, 28.0, 28.6)) }),
+    lab('28', 'Props. 1–28: four stones only', [0.7, 1.75, 0], { tone: 'gold', size: 'xs', alpha: up(l, 23.0, 23.6) * (1 - up(l, 28.0, 28.6)) }),
+    lab('28b', 'Klügel, 1763: 28 faulty proofs', [0.7, 1.35, 0], { tone: 'gold', size: 'xs', alpha: up(l, 23.0, 23.6) * (1 - up(l, 28.0, 28.6)) }),
     lab('still', 'a real arch would fall; absolute geometry stands', [0.7, -2.2, 0.8], { tone: 'gold', size: 'xs', alpha: up(l, 30.6, 31.2) * end(0) }),
   ]),
   shaft: set('sh', (l) => {
@@ -133,7 +141,7 @@ const SETS = {
     lab('s', 'Saccheri, 1733', [-1.9, 1.85, 0], { tone: 'light', size: 'xs', alpha: up(l, 1.0, 1.6) * end(0) }),
     lab('lam', 'Lambert: 1766, printed 1786', [-1.2, 2.2, 0], { tone: 'light', size: 'xs', alpha: up(l, 17.2, 17.8) * (1 - up(l, 22.4, 23.0)) }),
     lab('leg', 'Legendre, still "proving" it', [1.2, -2.15, 0.4], { tone: 'light', size: 'xs', alpha: up(l, 23.4, 24.0) * (1 - up(l, 28.0, 28.6)) }),
-    lab('b', 'Bolyai (20) · Lobachevsky, 1823', [0, 1.85, 0], { tone: 'gold', size: 'xs', alpha: up(l, 24.6, 25.2) * end(0) }),
+    lab('b', 'Bolyai (20) · Lobachevsky, 1823', [0, 2.25, 0], { tone: 'gold', size: 'xs', alpha: up(l, 24.6, 25.2) * end(0) }),
     lab('g', 'Gauss', [1.9, 1.85, 0], { tone: 'light', size: 'xs', alpha: up(l, 28.4, 29.0) * end(0) }),
     lab('h', `24 hyperbolic triangles: all < 180° (${Math.min(...HSUMS).toFixed(0)}° to ${Math.max(...HSUMS).toFixed(0)}°)`, [-1.6, -2.15, 0.4], { tone: 'gold', size: 'xs', alpha: up(l, 7.0, 7.6) * (1 - up(l, 22.4, 23.0)) }),
   ]),
@@ -146,7 +154,7 @@ const SETS = {
     { kind: 'tubes', material: 'thread', channel: 3, paths: [circle(N2)], thick: 0.025, from: 1, g: 260 },
     { kind: 'spheres', material: 'gold', channel: 3, points: [XP, XM], radius: 0.09, from: 1, g: 60 },
     { kind: 'bar', material: 'gold', channel: 3, a: XP, b: XM, thick: 0.02, from: 2, g: 60 },
-    { kind: 'slab', material: 'stone', channel: 1, tint: '#2a2826', pos: [0, -1.7, 0], size: [3.6, 0.12, 2.4], g: 120 },
+    { kind: 'slab', material: 'stone', channel: 1, tint: '#2a2826', pos: [0, -1.73, 0], size: [3.6, 0.12, 2.4], g: 120 },
   ], (l, end) => [
     lab('hyp', 'hyperbolic: absolute geometry + many parallels', [0, 1.95, 0], { tone: 'gold', size: 'xs', alpha: up(l, 6.0, 6.6) * (1 - up(l, 11.2, 11.8)) }),
     lab('ell', 'elliptic: a smaller common core, no parallels', [0, 1.95, 0], { tone: 'light', size: 'xs', alpha: up(l, 11.6, 12.2) * (1 - up(l, 16.8, 17.4)) }),
@@ -154,7 +162,8 @@ const SETS = {
     lab('p1', 'point', XP, { tone: 'light', size: 'xs', alpha: up(l, 17.6, 18.2) * (1 - up(l, 22.6, 23.2)) }),
     lab('p2', 'point', XM, { tone: 'light', size: 'xs', alpha: up(l, 17.6, 18.2) * (1 - up(l, 22.6, 23.2)) }),
     lab('P', 'one POINT', XP, { tone: 'gold', size: 'sm', alpha: up(l, 23.6, 24.2) * end(0) }),
-    lab('count', `${AXES.length} POINTS, ${LINES.length} LINES: every two POINTS on one LINE, every two LINES meet once`, [0, 1.75, 0], { tone: 'gold', size: 'xs', alpha: up(l, 26.0, 26.6) * end(0) }),
+    lab('count', `${AXES.length} POINTS, ${LINES.length} LINES: every two POINTS on one LINE,`, [0, 2.1, 0], { tone: 'gold', size: 'xs', alpha: up(l, 26.0, 26.6) * end(0) }),
+    lab('count2', 'every two LINES meet once', [0, 1.75, 0], { tone: 'gold', size: 'xs', alpha: up(l, 26.0, 26.6) * end(0) }),
   ]),
 };
 

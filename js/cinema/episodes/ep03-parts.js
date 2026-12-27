@@ -26,11 +26,11 @@ export const print = (mat, [x, y, z], { a = 0, len = 0.2, wid = 0.09, g = 46, k 
   points: (j) => { const u = frac(j * 0.618034) * 2 - 1; const v = frac(j * 0.7548777) * 2 - 1; const s = Math.sqrt(Math.max(0, 1 - u * u)) * v;
     const lx = u * len * 0.5; const lz = s * wid * 0.5; return [x + lx * Math.cos(a) - lz * Math.sin(a), y + 0.01 * frac(j * 0.5698), z + lx * Math.sin(a) + lz * Math.cos(a)]; } });
 
-/** A rectangular frame of four bars in the plane z (a window, a frame laid over a picture). */
-export function frame([cx, cy, z], w, h, { mat = 'brass', thick = 0.035, from, to, alpha } = {}) {
+/** A rectangular frame of four bars in the plane z (a window, a frame laid over a picture); with an id its bars are `${id}-bar0..3`. */
+export function frame([cx, cy, z], w, h, { mat = 'brass', thick = 0.035, from, to, alpha, id } = {}) {
   const a = alpha !== undefined ? { alpha } : {};
   const c = [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]];
-  return c.map((p, i) => ({ kind: 'bar', material: mat, channel: 2, a: [p[0], p[1], z], b: [c[(i + 1) % 4][0], c[(i + 1) % 4][1], z], thick, g: 30, ...sh(from, to), ...a }));
+  return c.map((p, i) => ({ ...(id ? { id: `${id}-bar${i}` } : {}), kind: 'bar', material: mat, channel: 2, a: [p[0], p[1], z], b: [c[(i + 1) % 4][0], c[(i + 1) % 4][1], z], thick, g: 30, ...sh(from, to), ...a }));
 }
 
 /** A pixel set laid as slabs, one per horizontal run; px is a Set of "x,y" (y down). */
