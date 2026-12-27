@@ -14,7 +14,7 @@ export default P('gf10', 'Completeness turns syntax into a model; compactness tu
     C('generalization', 'mould', 'wax', 'gf10:mould',
       ['generalization', 'a wax mould and the casts it gives', 'gf10.mould', 'The checker\'s verdict lamp beside the bench names the illegal line, captioned "the mark lives in the proof, not in the wax".']),
     C('the Henkin model', 'brick', 'stone', 'gf10:paper-house',
-      ['the Henkin model', 'a house built of bricks named by its own blueprint', 'gf10.paper-house', 'A plaque counts "bricks: a, c, c′, ... (countably many)" and notes bricks equal by proof are one brick — the house is not finite.']),
+      ['the Henkin model', 'a house built of bricks named by its own blueprint', 'gf10.paper-house', 'A plaque counts the names "a, c, c′, ... (countably many)" and notes that names proved equal are one brick: the house is names glued by proof, not a pile of stones.']),
     C('compactness', 'rope', 'thread', 'gf10:compact',
       ['compactness', 'a rope tied to finitely many hooks', 'gf10.compact', 'A caption: "compactness can be proved without proofs (ultraproducts); the rope is one route, not the only one".']),
     C('a nonstandard number', 'bead', 'gold', 'gf10:ruler',
