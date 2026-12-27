@@ -68,7 +68,7 @@ const delta = set('dl', (l) => {
   lab('boat', 'Helmholtz', boatAt(l).map((x, i) => x + [0, 0.3, 0][i]), { tone: 'dim', size: 'xs', alpha: win(l, 1.4, 2.0, 12.6, 13.2) }),
   lab('ramp', 'the light: a smooth ramp', [WALLX(6), 0.2, 0.3], { tone: 'light', size: 'xs', alpha: end(16.4) }),
   lab('resp', 'our network\'s response', [WALLX(12), 1.6, 0], { tone: 'gold', size: 'xs', alpha: end(17.4) }),
-  lab('dark', `dark band ${f2(MACH_E.min, 3)}`, [WALLX(MACH_E.argmin) + 1.2, 1.25 + MACH_E.min * 30 - 0.15, 0.1], { tone: 'light', size: 'xs', alpha: end(19.4) }),
+  lab('dark', `dark band ${f2(MACH_E.min, 3).replace(/^-/, '\u2212')}`, [WALLX(MACH_E.argmin) + 1.2, 1.25 + MACH_E.min * 30 - 0.15, 0.1], { tone: 'light', size: 'xs', alpha: end(19.4) }),
   lab('bright', `bright band +${f2(MACH_E.max, 3)}`, [WALLX(MACH_E.argmax), 1.25 + MACH_E.max * 30 + 0.3, 0.1], { tone: 'gold', size: 'xs', alpha: end(19.8) }),
 ]);
 

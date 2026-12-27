@@ -8,6 +8,11 @@ import { slate, txt, curve, f as fx } from './c03-kit.js';
 import { win, lab, set, clamp01, ease } from '../../../episodes/ep01-parts.js';
 
 export { slate, txt, curve, win, lab, set, clamp01, ease, fx };
+// what the repaired sets stand on: the stone floor, easels for boards and slates, the phone frames, and the built props
+export { easel, FLOOR_TOP } from './c09-kit.js';
+export { standSlate } from './c03-kit.js';
+export { floor, phonedAt } from './c04-parts.js';
+export { balance as propBalance, bell as propBell, lantern as propLantern, column as propColumn } from '../../../../core/cinema/props.js';
 
 const sh = (from, to) => ({ ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) });
 

@@ -101,7 +101,7 @@ const SCRIPT = {
       beats: [
         { at: 0.4, say: 'Each item lights its own cell, addressed by its content.' },
         { at: 4.6, say: 'Its glow lingers, then fades: a short-term memory trace.' },
-        { at: 8.8, say: 'Between cells, directed threads z_AB and z_BA: long-term traces.' },
+        { at: 8.8, say: 'Between cells, directed threads z(A→B) and z(B→A): long-term traces.' },
         { at: 13.2, say: 'A thread tracks its target only while its sender glows.', concept: 'gated steepest descent' },
         { at: 17.6, say: 'HM, 1957: his short-term memory held until a distraction.' },
         { at: 22.0, say: 'New lasting memories never formed; new skills did, unremembered.' },
@@ -170,7 +170,7 @@ export const CAST = Object.freeze([
     'The clash is learned confusion of links, not acoustic beating of tones.'),
   part('the functional stimulus', 'domino', 'chalk', 'chunks', 'a learned chunk of the list so far predicts the next item; a single item cannot when items repeat', 'dominoes fused into blocks that topple as one run', 'c02.chunks',
     'Prediction is not toppling: a chunk names the next item, it does not push it.'),
-  part('directed STM and LTM traces', 'knot', 'thread', 'two-traces', 'two directed traces z_AB and z_BA, learned while both cells are active, held when the sender is quiet', 'two threads tied each in one direction between two lanterns', 'c02.two-traces',
+  part('directed STM and LTM traces', 'knot', 'thread', 'two-traces', 'two directed traces z(A→B) and z(B→A), learned while both cells are active, held when the sender is quiet', 'two threads tied each in one direction between two lanterns', 'c02.two-traces',
     'A thread only tightens; a trace also loosens when its target falls below it.'),
   part('gates multiply: the Shunting Model\'s products', 'gate', 'iron', 'three-clocks', 'a signal times its MTM and LTM gates, so doubling inputs never doubles activity', 'an iron gate on a road that lets through traffic in proportion to how open it is', 'c02.three-clocks',
     'A road gate passes cars one by one; a synaptic gate scales a continuous signal, and its opening learns.'),

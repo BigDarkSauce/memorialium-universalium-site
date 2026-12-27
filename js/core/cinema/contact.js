@@ -36,6 +36,16 @@ export function floating(pieces, { sample, floorY = -1.9 }) {
   return c.filter((k, i) => !up.has(i) && !k.p.float && !HUNG.test(k.id)).map((k) => k.id);
 }
 
+/** Is a point inside a rod from a to b of radius r? A sloped rod fills a thin line of its box, not the box.
+ *  Parts that only meet (a tube resting on its post) are allowed the same small overlap at the ends as at the sides. */
+const MEET = 0.015;
+function inRod(q, { a, b, thick = 0.05 }) {
+  const d = b.map((x, i) => x - a[i]); const L2 = d.reduce((s, x) => s + x * x, 0) || 1e-9;
+  const u = d.reduce((s, x, i) => s + x * (q[i] - a[i]), 0) / L2;
+  const end = MEET / Math.sqrt(L2);
+  return u > end && u < 1 - end && Math.hypot(...q.map((x, i) => x - a[i] - u * d[i])) < thick - MEET;
+}
+
 /** Built objects are named `${object}-${part}`; two objects clash when points of one lie inside a solid part of the other. */
 export function clashes(pieces, { sample, groupOf = (id) => id.replace(/-[^-]*$/, ''), ignore = /floor|slate/ }) {
   const c = clouds(pieces, sample).filter((k) => !ignore.test(k.id) && k.p.kind !== 'spheres'); const out = new Map();
@@ -43,7 +53,7 @@ export function clashes(pieces, { sample, groupOf = (id) => id.replace(/-[^-]*$/
     if (groupOf(a.id) === groupOf(b.id) || !boxesNear(a, b, 0)) continue;
     const mid = b.lo.map((x, d) => (x + b.hi[d]) / 2); const half = b.lo.map((x, d) => (b.hi[d] - x) / 2 - 0.015);
     if (b.p.rot?.some((r) => Math.abs(r) > 0.05) || !['slab', 'lathe', 'bar', 'disc'].includes(b.p.kind)) continue;
-    const round = b.p.kind === 'lathe'; const inside = a.pts.filter((q) => (round ? Math.hypot(q[0] - mid[0], q[2] - mid[2]) < half[0] * 0.6 && Math.abs(q[1] - mid[1]) < half[1] : [0, 1, 2].every((d) => Math.abs(q[d] - mid[d]) < half[d]))).length;
+    const round = b.p.kind === 'lathe'; const inside = a.pts.filter((q) => (b.p.kind !== 'bar' || inRod(q, b.p)) && (round ? Math.hypot(q[0] - mid[0], q[2] - mid[2]) < half[0] * 0.6 && Math.abs(q[1] - mid[1]) < half[1] : [0, 1, 2].every((d) => Math.abs(q[d] - mid[d]) < half[d]))).length;
     if (inside > 2) out.set([groupOf(a.id), groupOf(b.id)].sort().join(' × '), { a: a.id, b: b.id });
   }
   return [...out.values()];

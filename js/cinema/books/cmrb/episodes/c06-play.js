@@ -16,7 +16,7 @@
  */
 import { indexOf, part } from '../../../dive-kit.js';
 import { f1, f2, f3, f4, s2, YARBUS, COCE_TOY, COCE_TOY_P, SHARE, GLOW, LOW, HIGH, BARE_HIGH, RATIO, RATIO_TOP, RATIO_BOT, BARS, KB_SPLIT, KB_WHOLE_MEAN } from './c06-values.js';
-import { cam } from './c06-kit.js';
+import { cam, phonedAt } from './c06-kit.js';
 
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
 const trio = (xs) => xs.map(f3).join(', ');
@@ -37,7 +37,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'A boundary is a barrier and a generator: red and green fill as one.' },
         { at: 25.4, say: 'In rivalry only winning boundaries let their colours fill in.' },
       ],
-      camera: [cam(0, [0.0, 6.2, 7.0], [0, -1.0, 0], 10), cam(14, [0.4, 6.0, 6.6], [0.2, -0.9, 0], 10), cam(28, [0.6, 5.6, 7.0], [0.6, -0.6, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 6.2, 7.0], [0, -1.0, 0], 10), cam(14, [0.4, 6.0, 6.6], [0.2, -0.9, 0], 10), cam(28, [0.6, 5.6, 7.0], [0.6, -0.6, 0], 10)], [[0, [0, -1.5, 0.6], 6.6], [17.2, [0, -0.3, -3.3], 6.8], [21.4, [4.75, -1.5, -0.4], 3.8], [25.4, [0, -1.5, 0.6], 6.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.0, dur: 1.8, stagger: 0.3 }, { at: 13.2, dur: 1.4, stagger: 0.3 }, { at: 21.6, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our line through the display: levels ΣX/(D·N) per region', up: 0.86 },
     },
@@ -52,7 +52,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: `Toy: +${COCE_TOY_P.f} over ${COCE_TOY_P.a} cells gives ${s2(COCE_TOY.closed.raised)}; −${COCE_TOY_P.f} gives ${s2(COCE_TOY.closed.dipped)}.` },
         { at: 25.6, say: `Lower the rim: both join the lake; 5 − 5 over 100 is ${f2(COCE_TOY.joined)}.` },
       ],
-      camera: [cam(1.6, [0.0, 3.4, 9.4], [0, 0.0, 0], 10), cam(15, [0.2, 3.2, 9.6], [0.2, 0.1, 0], 10), cam(30, [0.4, 3.4, 9.2], [0.2, 0.0, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 3.4, 9.4], [0, 0.0, 0], 10), cam(15, [0.2, 3.2, 9.6], [0.2, 0.1, 0], 10), cam(30, [0.4, 3.4, 9.2], [0.2, 0.0, 0], 10)], [[0, [0, 0.75, -2.0], 6.4], [4.6, [0, -1.2, 0], 6.2], [13.0, [0, 2.35, -2.3], 6.6], [25.6, [0, -1.2, 0], 6.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.4, stagger: 0.3 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.2, stagger: 0.2 }, { at: 25.8, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our cusp on 120 cells; toy f = 5, a = 10, D = 1', up: 0.86 },
     },
@@ -68,7 +68,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.4, say: 'Filling-in pours the rims\' colours back in, the lantern removed.' },
         { at: 29.0, say: `Which grey is white? The broad brightest; a narrow one glows ${f2(GLOW.narrow)}×.` },
       ],
-      camera: [cam(1.6, [0.0, 3.6, 9.4], [0, -0.4, 0], 10), cam(16, [0.0, 3.2, 9.2], [0, -0.3, 0], 10), cam(32, [0.3, 3.6, 9.0], [0.2, -0.3, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 3.6, 9.4], [0, -0.4, 0], 10), cam(16, [0.0, 3.2, 9.2], [0, -0.3, 0], 10), cam(32, [0.3, 3.6, 9.0], [0.2, -0.3, 0], 10)], [[0, [0, -0.6, 0], 7.6], [4.6, [0, 1.2, -0.3], 5.0], [8.8, [3.6, 0.6, -1.7], 3.8], [17.2, [-1.0, -0.6, 0.7], 4.4], [21.4, [0, -1.2, 0], 7.6], [29.0, [0.1, 1.2, -1.6], 4.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.4, stagger: 0.3 }, { at: 17.4, dur: 1.4, stagger: 0.3 }, { at: 21.6, dur: 1.4, stagger: 0.3 }, { at: 25.6, dur: 1.6, stagger: 0.3 }, { at: 29.2, dur: 1.2, stagger: 0.2 }],
       model: { text: 'our lantern: inverse-square light, trays 0.8 and 0.3', up: 0.86 },
     },
@@ -78,13 +78,13 @@ export const PLAY = Object.freeze(keyed({
         { at: 0.4, say: 'Light varies a millionfold; a cell has only a few sites to open.' },
         { at: 4.6, say: 'Too little input drowns in noise; too much fills every site.' },
         { at: 8.8, say: 'Each term has a job: decay, excitation shut near B, inhibition near 0.' },
-        { at: 13.0, say: 'At rest x_i(A + I) = B·I_i, so x_i = B·θ_i·I/(A + I).' },
+        { at: 13.0, say: 'At rest xᵢ(A + I) = B·Iᵢ, so xᵢ = B·θᵢ·I/(A + I).' },
         { at: 17.2, say: `Inputs 1, 2, 1 give ${trio(LOW.x)}; the total stays below B.` },
         { at: 21.4, say: `A hundred times more: ${trio(HIGH.x)}. The ratios hold.` },
         { at: 25.6, say: `Remove the lid: ${trio(BARE_HIGH)}. Every vessel at the brim.` },
         { at: 29.2, say: 'Balanced by distance, uniform light gives zero: only edges speak.' },
       ],
-      camera: [cam(1.6, [0.2, 1.2, 10.6], [0.2, 0.5, 0], 10.5), cam(16, [0.2, 1.1, 10.2], [0.2, 0.5, 0], 10.5), cam(32, [0.4, 1.2, 10.4], [0.3, 0.5, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.2, 1.2, 10.6], [0.2, 0.5, 0], 10.5), cam(16, [0.2, 1.1, 10.2], [0.2, 0.5, 0], 10.5), cam(32, [0.4, 1.2, 10.4], [0.3, 0.5, 0], 10.5)], [[0, [-2.7, 0.6, 0], 4.6], [8.8, [2.6, 0.75, -0.2], 5.8], [17.2, [-2.7, 0.6, 0], 4.6], [29.2, [2.6, 0.2, -0.2], 5.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.4, stagger: 0.3 }, { at: 25.8, dur: 1.4, stagger: 0.3 }, { at: 29.4, dur: 1.2, stagger: 0.2 }],
       model: { text: 'A = B = 1; kernels of width 1 and 4 are ours', up: 0.86 },
     },
@@ -100,7 +100,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.6, say: `Within one field only ε/I = ${f4(RATIO.within)} is left: nearly nothing.` },
         { at: 29.8, say: 'These border contrasts are feature contours: certain edges, lost interiors.', concept: 'feature contours' },
       ],
-      camera: [cam(1.6, [0.4, 1.2, 10.4], [0.4, 0.2, 0], 10), cam(17, [0.4, 1.0, 10.0], [0.4, 0.3, 0], 10), cam(34, [0.6, 1.2, 10.2], [0.5, 0.3, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.4, 1.2, 10.4], [0.4, 0.2, 0], 10), cam(17, [0.4, 1.0, 10.0], [0.4, 0.3, 0], 10), cam(34, [0.6, 1.2, 10.2], [0.5, 0.3, 0], 10)], [[0, [0, -0.9, 0.3], 6.8], [4.6, [0.3, 2.15, -1.3], 7.2], [29.8, [-0.5, -0.5, 0.5], 6.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.2, stagger: 0.2 }, { at: 25.8, dur: 1.2, stagger: 0.2 }],
     },
     {
@@ -116,7 +116,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 29.2, say: 'Filters alone cannot say same or different; rebuilt surfaces can.' },
         { at: 32.6, say: 'A flashed disk fills inward over time; a mask ring stops it.' },
       ],
-      camera: [cam(1.6, [0.0, 1.2, 11.2], [0, 0.4, 0], 10.5), cam(18, [0.0, 1.0, 11.0], [0, 0.4, 0], 10.5), cam(36, [0.3, 1.2, 10.8], [0.2, 0.3, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 11.2], [0, 0.4, 0], 10.5), cam(18, [0.0, 1.0, 11.0], [0, 0.4, 0], 10.5), cam(36, [0.3, 1.2, 10.8], [0.2, 0.3, 0], 10.5)], [[0, [-2.6, 0.7, -0.7], 5.4], [4.6, [2.6, 0.7, -0.7], 5.4], [8.8, [3.9, 0.5, -0.7], 3.6], [13.0, [-2.6, 0.7, -0.7], 5.4], [17.2, [3.9, 0.5, -0.7], 3.6], [25.4, [2.6, 0.5, -0.7], 5.4], [29.2, [0, 0.5, -0.7], 6.0], [32.6, [0, -1.3, 0.7], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 0.8, stagger: 0.2 }, { at: 21.6, dur: 0.8, stagger: 0.2 }, { at: 25.6, dur: 0.8, stagger: 0.2 }, { at: 32.8, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our 120-cell strips; kernels, threshold and D are ours', up: 0.86 },
       hold: { at: 12.6, id: 'disk-lamp' },
@@ -131,7 +131,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'Why wait? Incomplete, noisy patterns would make behaviour erratic.' },
         { at: 21.2, say: 'Dennett: nothing is filled in. Yet the spread has speed, and stops.' },
       ],
-      camera: [cam(1.6, [0.0, 0.8, 9.6], [0, 0.4, 0], 9), cam(13, [0.2, 0.9, 9.2], [0, 0.5, 0], 9), cam(26, [0.0, 1.0, 9.8], [0, 0.5, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.6], [0, 0.4, 0], 9), cam(13, [0.2, 0.9, 9.2], [0, 0.5, 0], 9), cam(26, [0.0, 1.0, 9.8], [0, 0.5, 0], 9.5)], [[0, [-0.9, 0.4, -0.3], 6.2], [13.0, [0, 2.1, -0.4], 4.4], [17.2, [0.8, 1.2, -0.2], 6.2], [21.2, [3.3, -0.3, 0.2], 3.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.4, stagger: 0.3 }, { at: 21.4, dur: 1.2, stagger: 0.2 }],
     },
     {
@@ -145,7 +145,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'Areas 1 and 3: rises F and F/3; the small sector wins by 2F/3.' },
         { at: 25.4, say: 'In Koffka-Benussi the grounds swamp the line\'s source: it is only a wall.' },
       ],
-      camera: [cam(1.6, [0.0, 6.0, 7.4], [0, -1.0, 0.9], 10), cam(14, [0.2, 6.0, 7.4], [0.2, -1.0, 0.9], 10), cam(28, [0.4, 5.6, 7.8], [0.3, -0.8, 0.9], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 6.0, 7.4], [0, -1.0, 0.9], 10), cam(14, [0.2, 6.0, 7.4], [0.2, -1.0, 0.9], 10), cam(28, [0.4, 5.6, 7.8], [0.3, -0.8, 0.9], 10)], [[0, [-2.3, -1.5, 0.5], 4.4], [13.0, [2.3, -1.5, 0.5], 4.4], [25.4, [-2.3, -1.5, 0.5], 4.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.6, stagger: 0.3 }, { at: 17.4, dur: 1.2, stagger: 0.2 }],
       model: { text: 'our rings of 40 cells, D = 0.05 and 0.02', up: 0.86 },
     },
@@ -157,7 +157,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 7.4, say: 'Figure: and the walls that hold it, I never see.' },
         { at: 10.8, say: 'Next: c07, how boundaries form and choose.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 10.0], [0, 0.2, 0], 9), cam(14, [0.0, 1.4, 11.0], [0, 0.3, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 10.0], [0, 0.2, 0], 9), cam(14, [0.0, 1.4, 11.0], [0, 0.3, 0], 9.5)], [[0, [0, 0, 0.3], 6.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
@@ -190,7 +190,7 @@ export const CAST = Object.freeze([
     'Stimulus to Feature to Boundary to Output, each stage computed from the one before', 'a stone mill wheel turning four rooms in order along one conveyor',
     'c06.mill', 'The stages run in parallel streams that feed each other; the conveyor in sequence is our simplification.'),
   part('normalisation by shunting competition', 'sand', 'sand', 'good-competition',
-    'activities x_i = B·I_i/(A + I) that keep the input ratios and never exceed B in total', 'sand poured into three vessels under one lid that presses harder as the total pour grows',
+    'activities xᵢ = B·Iᵢ/(A + I) that keep the input ratios and never exceed B in total', 'sand poured into three vessels under one lid that presses harder as the total pour grows',
     'c06.good-competition', 'Sand is conserved and activity is not; the lid stands for divisive inhibition from the other cells\' inputs.'),
   part('a line as wall and as source', 'glow', 'light', 'rings',
     'a filled-in sector whose level is its feature contour spread over its area', 'the glow of a ring that looks uniform until a line splits it into unequal parts',

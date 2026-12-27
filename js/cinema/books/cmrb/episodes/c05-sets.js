@@ -147,7 +147,7 @@ const complSet = set('cp', (l) => {
     lab('veins', 'veins and the blind spot cut the edge', [0, EDGE_Y + 1.1, 0], { tone: 'dim', size: 'xs', alpha: win(l, 1.6, 2.2, 4.8, 5.2) }),
     lab('in', 'ropes only between facing pieces: inward', [DEMO[0].x, -0.25, 0.3], { tone: 'thread', size: 'sm', alpha: win(l, 6.2, 6.8, 9.0, 9.4) }),
     lab('d0', `white–black: ${sum(V.ROPES.mixed)} > 1.5, holds`, [DEMO[0].x, -0.75, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 10.4, 11.0, 13.2, 13.6) }),
-    lab('d2', `tilted 30°: ${sum(V.ROPES.tilted)}, no rope`, [DEMO[2].x, -0.75, 0.3], { tone: 'ember', size: 'xs', alpha: win(l, 13.8, 14.4, 17.4, 17.8) }),
+    lab('d2', `tilted 30°: ${sum(V.ROPES.tilted)}, no rope`, [DEMO[2].x, -2.15, 0.3], { tone: 'ember', size: 'xs', alpha: win(l, 13.8, 14.4, 17.4, 17.8) }),
     lab('d1', `one post: ${sum(V.ROPES.lone)}, no rope\noutward, every speck would send lines`, [DEMO[1].x, -0.45, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 18.0, 18.6, 21.4, 21.8) }),
     lab('whole', 'the completed edge: built pieces look as real as signalled ones', [0, EDGE_Y + 1.1, 0], { tone: 'gold', size: 'sm', alpha: end(23.0) }),
     lab('brk', 'nobody strings it: cells with two-sided fields do', [0, -2.35, 0.6], { tone: 'dim', size: 'xs', alpha: end(23.6) }),
@@ -204,7 +204,7 @@ const banksSet = set('bf', (l) => {
   [-3.1, -2.0, -0.9].forEach((x, i) => out.push({ id: `bf-water${i}`, kind: 'water', material: 'water', channel: 2, tint: '#58b4e6', pos: [x, FLOOR_Y + 0.2, 0], radius: 0.9, ripples: 2, g: 90, from: 1 }));
   out.push({ id: 'bf-flood', kind: 'cloud', material: 'water', body: false, g: 500, k: 0.9, from: 1, points: (j) => { const u = ((j * 0.618034) % 1); const v = ((j * 0.7548777) % 1); return [-3.9 + 3.8 * u, FLOOR_Y + 0.12, -0.9 + 1.8 * v]; } });
   out.push({ id: 'bf-spill', kind: 'cloud', material: 'water', body: false, g: 300, k: 0.7, from: 1, to: 2, points: (j) => { const u = ((j * 0.618034) % 1); const v = ((j * 0.7548777) % 1); return [0.2 + 2.6 * u, FLOOR_Y + 0.1, -1.4 + 1.6 * v * (1 - 0.5 * u)]; } });
-  out.push(...slate('bf-t', [3.2, -0.2, -2.2], [
+  out.push(...slate('bf-t', [3.9, -0.2, -2.2], [
     { text: 'boundary    surface' },
     { text: 'inward      outward' },
     { text: 'oriented    unoriented' },
@@ -216,7 +216,7 @@ const banksSet = set('bf', (l) => {
   lab('o', `no levee: inside ${f3(V.LINE.open.inside.mean)}, outside ${f3(V.LINE.open.outside.mean)}`, [1.8, FLOOR_Y + 0.8, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 11.0, 11.6, 18.0, 18.4) }),
   lab('tx', `one polarity on a checkerboard: ${V.RIM_RUNS.plus} broken pieces`, [-1.6, FLOOR_Y + 0.8, -2.6], { tone: 'ember', size: 'xs', alpha: win(l, 14.0, 14.6, 18.0, 18.4) }),
   lab('fb', 'feedback: levees that held water thicken, useless ones sink', [-1.6, FLOOR_Y + 0.8, -2.6], { tone: 'light', size: 'xs', alpha: win(l, 19.0, 19.6, 27.2, 28) }),
-  lab('brk', 'no engineer: filled surfaces signal back to their boundaries', [3.2, -1.45, -2.0], { tone: 'dim', size: 'xs', alpha: end(22.8) }),
+  lab('brk', 'no engineer: filled surfaces signal back to their boundaries', [3.9, -1.45, -2.0], { tone: 'dim', size: 'xs', alpha: end(22.8) }),
 ]);
 
 // =============================================== neon ======================================================================

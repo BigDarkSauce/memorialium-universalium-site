@@ -21,7 +21,7 @@ export const MILL_HOLD = Object.freeze({
   title: 'Your turn: light the disk',
   goal: 'Raise the whole light tenfold or more and watch the disk\'s level; then add light to the disk alone.',
   start: Object.freeze({ whole: 1, extra: 0 }),
-  camera: Object.freeze({ pos: [2.3, 1.2, 12.6], look: [2.3, 0.4, 0] }),
+  camera: Object.freeze({ pos: [2.3, 1.2, 12.6], look: [2.3, 0.4, 0], phone: Object.freeze({ look: [2.4, 0.0, 0], span: 5.4 }) }),
   dials: Object.freeze([
     Object.freeze({ id: 'whole', label: 'light on the whole display (×)', min: 1, max: 100, step: 1 }),
     Object.freeze({ id: 'extra', label: 'extra light on the disk alone (× the whole)', min: 0, max: 2, step: 0.05 }),
