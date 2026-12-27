@@ -66,19 +66,39 @@ const SPHERE_PAIRS = Array.from({ length: 300 }, (_, k) => [geometry.point(-80 +
 const near = (a, b, e = 1e-9) => Math.abs(a - b) < e;
 const SADDLE_CASES = Array.from({ length: 24 }, (_, k) => [0, 1, 2].map((j) => { const a = ((k * 3 + j) / 3) * 2.1 + grain(k * 3 + j, 51); const r = 1.2 + 0.9 * grain(k * 3 + j, 52); return [r * Math.cos(a + (j * 2 * Math.PI) / 3), r * Math.sin(a + (j * 2 * Math.PI) / 3)]; }));
 
+/** The hyperbolic plane drawn in a disk with straight chords as lines (Beltrami, 1868): where two chords' lines cross. */
+const CHORD_CASES = Array.from({ length: 60 }, (_, k) => [0, 1, 2].map((j) => { const r = 0.85 * Math.sqrt(grain(k * 3 + j, 81)); const t = 2 * Math.PI * grain(k * 3 + j, 82); return [r * Math.cos(t), r * Math.sin(t)]; }));
+function missesInDisk(l, p, t) {
+  const m = lineThrough(p, [p[0] + Math.cos(t), p[1] + Math.sin(t)]); const d = l[0] * m[1] - l[1] * m[0];
+  return Math.abs(d) < 1e-12 || Math.hypot((l[2] * m[1] - l[1] * m[2]) / d, (l[0] * m[2] - l[2] * m[0]) / d) >= 1;
+}
+
 const BASE = {
   'geometry.ruler': P('through two distinct points of the page passes exactly one straight line, whichever end the ruler starts from', () => every(PAIRS, ([p, q]) => {
     const l1 = lineThrough(p, q); const l2 = lineThrough(q, p);
     return (l1.every((x, i) => near(x, l2[i])) && near(l1[0] * p[0] + l1[1] * p[1], l1[2]) && near(l1[0] * q[0] + l1[1] * q[1], l1[2])) || 'two lines';
   })),
-  'geometry.keystone': P('the four postulates stand with the fifth and without it: on the page exactly one line through a point misses a line; on the sphere every two lines meet', () => {
+  'geometry.keystone': P('on the page exactly one line through a point misses a line; in the hyperbolic plane two points still fix one line, yet many lines through a point miss a line; on the sphere every two lines meet, and opposite points share many lines', () => {
     const flat = every(Array.from({ length: 180 }, (_, k) => k), (k) => ((flatMeets(Math.tan((k * Math.PI) / 180), -1.2, 1.0) === null) === (k === 0)) || 'a second parallel');
     if (!flat.ok) return flat;
     const sphere = every(NORMALS.slice(1).map((n, i) => [NORMALS[i], n]), ([a, b]) => {
       const m = greatCircleMeets(a, b); if (!m) return 'parallel great circles';
       return m.every((p) => near(dot(p, a), 0) && near(dot(p, b), 0)) || 'not on both';
     });
-    return sphere.ok ? { ok: true, cases: flat.cases + sphere.cases } : sphere;
+    if (!sphere.ok) return sphere;
+    const opposite = every(NORMALS, (p) => { // great circles through p and -p: every plane that holds the axis
+      const u = norm([p[1] - p[2], p[2] - p[0], p[0] - p[1]]); const w = [p[1] * u[2] - p[2] * u[1], p[2] * u[0] - p[0] * u[2], p[0] * u[1] - p[1] * u[0]];
+      const ns = [0, 0.5, 1, 1.5].map((t) => u.map((x, i) => x * Math.cos(t) + w[i] * Math.sin(t)));
+      return ns.every((n, i) => near(dot(n, p), 0) && ns.every((q, j) => i === j || Math.abs(dot(n, q)) < 0.99)) || 'not many lines';
+    });
+    if (!opposite.ok) return opposite;
+    const hyper = every(CHORD_CASES, ([a, b, p]) => {
+      const l = lineThrough(a, b); const back = lineThrough(b, a);
+      if (!l.every((x, i) => near(x, back[i]))) return 'two lines';
+      const missed = Array.from({ length: 1800 }, (_, k) => k).filter((k) => missesInDisk(l, p, (k * Math.PI) / 1800)).length;
+      return missed > 1 || `only ${missed} parallels`;
+    });
+    return hyper.ok ? { ok: true, cases: flat.cases + sphere.cases + opposite.cases + hyper.cases } : hyper;
   }),
   'geometry.globe': P('every triangle on the sphere has angles adding to more than 180 degrees, and its excess times R² is its area', () => every([...Object.values(TRIANGLES), ...CHECKED], (v) => {
     const a = geometry.sphericalAngles(v); const s = geometry.angleSum(a);

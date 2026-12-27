@@ -109,10 +109,10 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
           L('page', 'the page', [PAIR.board.pos[0], PAIR.board.pos[1] - 2.25, 0], { alpha: a });
           L('sphere', 'the sphere', [PAIR.globe.c[0] - 1.2, PAIR.globe.c[1] - PAIR.globe.R - 0.1, 0], { alpha: a }); // beside the stand's post
           if (scene.id === 'absolute') {
-            L('f4a', 'postulates 1 to 4: hold', [PAIR.board.pos[0], PAIR.board.pos[1] + 2.3, 0], { size: 'xs', alpha: end(1.6, 2.4) });
-            L('f4b', 'postulates 1 to 4: hold', [PAIR.globe.c[0], PAIR.globe.c[1] + PAIR.globe.R + 0.6, 0], { size: 'xs', alpha: end(1.6, 2.4) });
-            L('p5a', 'fifth: one parallel', [PAIR.board.pos[0], PAIR.board.pos[1] - 2.75, 0], { tone: 'gold', alpha: end(5.4, 6.2) });
-            L('p5b', 'fifth: no parallel', [PAIR.globe.c[0], -2.3, 0], { tone: 'ember', alpha: end(5.8, 6.6) });
+            L('f4a', 'two points: one line', [PAIR.board.pos[0], PAIR.board.pos[1] + 2.3, 0], { size: 'xs', alpha: end(5.4, 6.2) });
+            L('f4b', 'opposite points: many lines', [PAIR.globe.c[0], PAIR.globe.c[1] + PAIR.globe.R + 0.6, 0], { size: 'xs', alpha: end(5.8, 6.6) });
+            L('p5a', 'fifth: one parallel', [PAIR.board.pos[0], PAIR.board.pos[1] - 2.75, 0], { tone: 'gold', alpha: end(1.6, 2.4) });
+            L('p5b', 'fifth: no parallel', [PAIR.globe.c[0], -2.3, 0], { tone: 'ember', alpha: end(2.0, 2.8) });
           }
         }
         break;

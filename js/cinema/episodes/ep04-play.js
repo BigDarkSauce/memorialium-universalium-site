@@ -3,8 +3,8 @@
  * Chalk on a dark glass board draws Euclid's postulates with a brass ruler; the fifth is the keystone of a stone arch that,
  * taken out, leaves the arch standing (absolute geometry, Saccheri's search for a contradiction, Beltrami); a glass globe
  * carries triangles whose angles add to more than 180 degrees, where a POINT is a pair of opposite points; fabric over a
- * saddle carries a triangle of computed geodesics that adds to less; the page and the sphere agree on four postulates and
- * part on the fifth. Then the chapter's own lesson: the pq-system with one more axiom is inconsistent read one way and
+ * saddle carries a triangle of computed geodesics that adds to less; the page has one parallel and the sphere none, but the
+ * sphere bends earlier postulates too; the hyperbolic plane keeps all four, so the fifth is independent. Then the chapter's own lesson: the pq-system with one more axiom is inconsistent read one way and
  * consistent read another (a spirit level for readings), incomplete under a loose reading and complete under a tight one;
  * the learner picks a reading; three players who beat each other in a ring are possible, three numbers bigger in a ring
  * are not; point and line are undefined terms; a glass shattered by its own note stands for a record no player can play.
@@ -129,9 +129,9 @@ export const RAW = Object.freeze({
     {
       id: 'absolute', dur: 14, title: 'Two worlds',
       beats: [
-        { at: 0.4, say: 'The page and the sphere both obey the first four postulates.' },
-        { at: 5.0, say: 'On the fifth they part: one parallel on the page, none on the sphere.' },
-        { at: 9.6, say: 'So the four cannot settle the fifth: it is independent of them.' },
+        { at: 0.4, say: 'On the page, one parallel through the point. On the sphere, none.' },
+        { at: 5.0, say: 'But the sphere bends earlier postulates too: opposite points share endlessly many lines.' },
+        { at: 9.6, say: 'The hyperbolic plane keeps all four and denies the fifth: it is independent.' },
       ],
       camera: [{ at: 4, ...FRONT(11.4, 1.2, 0, 11) }, { at: 14, ...FRONT(11.2, 1.0, -0.4, 11) }],
       shots: [{ at: 0.4, key: 'pair', dur: 3.2, stagger: 0.6, lift: 0.8 }],
@@ -222,7 +222,7 @@ export const RAW = Object.freeze({
       id: 'coda', dur: 12, title: 'Coda',
       beats: [
         { at: 0.4, who: 'Figure', say: 'So the fifth rule was never a law of space?' },
-        { at: 4.4, who: 'Ground', say: 'Only of the page. Other worlds keep the other four.' },
+        { at: 4.4, who: 'Ground', say: 'Only of the page. The hyperbolic world does without it.' },
         { at: 8.4, say: 'Next: stories inside stories, and the way back out.' },
       ],
       camera: [{ at: 4, ...FRONT(11.4, 1.2, 0, 11) }, { at: 12, pos: [0, 2.4, 15], look: [0, 0.3, 0], span: 12 }],

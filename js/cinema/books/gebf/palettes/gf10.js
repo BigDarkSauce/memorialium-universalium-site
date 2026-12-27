@@ -20,5 +20,5 @@ export default P('gf10', 'Completeness turns syntax into a model; compactness tu
     C('a nonstandard number', 'bead', 'gold', 'gf10:ruler',
       ['a nonstandard number', 'a gold bead beyond every mark of an iron ruler', 'gf10.ruler', 'A bridge into the hold: the ruler is finite and drawn, while the numerals go on for ever and the bead sits past all of them.']),
     C('the enumeration of validities', 'water wheel', 'water', 'gf10d2:mill',
-      ['the enumeration of validities', 'a mill printing every valid sentence onto a tape', 'gf10d2.mill', 'A three-row slate at the end (validity, PA, truth) with ticks and crosses, and "proved on board 4" written under the "not decidable" crosses.']),
+      ['the enumeration of validities', 'a mill printing every valid sentence onto a tape', 'gf10d2.mill', 'A three-row slate at the end (validity, PA, truth) with ticks and crosses, and "proved later in the palace" written under the "not decidable" crosses.']),
   ]);

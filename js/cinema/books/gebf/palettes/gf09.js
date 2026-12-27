@@ -7,7 +7,7 @@ export default P('gf09', 'A model is a key that fits every lock of a theory; two
   'blank counters moved by rule cards, a key turning three locks, protractors on a globe and on a glass disk', [
     G('Earth', A('counter', 'an undefined term: a blank piece moved only by the rules'), A('stone', 'the theory\'s axioms set down as a base'), A('bridge', 'an interpretation carrying one theory into another')),
     G('Tools', A('lock', 'an axiom a structure must open'), A('key', 'a model fitting every lock at once'), A('ruler', 'measuring lines inside each model'), A('gear', 'one element of a group turning another')),
-    G('Optical', A('globe', 'the sphere: a model where parallels never exist'), A('lens', 'the disk: a model where many parallels pass'), A('compass', 'drawing circles and angles in each model')),
+    G('Optical', A('globe', 'the sphere: a geometry where parallels never exist'), A('lens', 'the disk: a model where many parallels pass'), A('compass', 'drawing circles and angles in each model')),
     G('Air', A('fog', 'the unproved base under the last bridge'), A('horizon', 'the edge of the disk that is never reached')),
     G('Mechanisms', A('clockwork', 'a gear train: a group of turnings')),
   ], [
@@ -15,8 +15,8 @@ export default P('gf09', 'A model is a key that fits every lock of a theory; two
       ['undefined terms', 'blank stone counters moved by rule cards', 'gf09.blank', 'A caption over the repainted game: "the rules do not care what the pieces are; the people who wrote them did" — the geometry is shown beside on real ground.']),
     C('a model', 'key', 'iron', 'gf09:key',
       ['a model', 'one key turning every lock of the theory', 'gf09.key', 'Under the chest a second shelf labelled "the metal the key is made of": a note that the key works only if that metal (sets, numbers) is sound — consistency is relative.']),
-    C('two models of opposite shape', 'globe', 'brass', 'gf09:globe-disk',
-      ['two models of opposite shape', 'protractors on a globe and on a glass disk', 'gf09.globe-disk', 'Two great circles drawn on the globe cross twice, at opposite points, captioned "on the globe every two lines meet".']),
+    C('a geometry with no parallels', 'globe', 'brass', 'gf09:globe-disk',
+      ['a geometry with no parallels', 'protractors on a globe and on a glass disk', 'gf09.globe-disk', 'Two great circles drawn on the globe cross twice, at opposite points, captioned "on the globe every two lines meet"; meridians through both poles show it is not a model of postulates 1 to 4.']),
     C('relative consistency', 'bridge', 'stone', 'gf09d1:bridges',
       ['relative consistency', 'bridges that carry a contradiction from island to island', 'gf09d1.bridges', 'A sign at the bridges: "one way only" — consistency moves back, not forward; the fog is labelled "Gödel\'s second theorem, met later in the palace".']),
     C('an incomplete theory', 'clockwork', 'brass', 'gf09d2:gears',
