@@ -151,7 +151,7 @@ const roadSet = {
       { id: 'frame', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.1, 0], size: [7.2, 0.3, 2.8], g: 280 },
       { id: 'sand', kind: 'cloud', material: 'sand', body: false, g: 1400, points: (j) => [-3.4 + 6.8 * ((j * 0.618) % 1), -0.92 + 0.03 * ((j * 0.37) % 1), -1.25 + 2.5 * ((j * 0.4142) % 1)] },
       { id: 'mould', kind: 'slab', material: 'brass', channel: 2, pos: [0, 0.6 - 1.4 * press + 1.4 * ease((local - 5.2) / 1.0), 0], size: [1.4, 0.18, 0.5], rot: [0, 0.45, 0], grains: false, to: 2 },
-      { id: 'road', kind: 'band', material: 'wax', tint: wet ? '#3f3a33' : '#a8987a', channel: 2, path: ROAD, width: 0.5, g: 260, from: 1, to: 3 },
+      { id: 'road', kind: 'band', material: 'wax', tint: wet ? '#3f3a33' : '#a8987a', channel: 2, path: ROAD, width: 0.5, flat: true, g: 260, from: 1, to: 3 },
       { id: 'bank', kind: 'slab', material: 'stone', channel: 2, pos: [0.4, -0.91 + 0.2 * bank, -1.0], size: [2.2, 0.08 + 0.4 * bank, 0.3], rot: [0, 0.45, 0], grains: false, from: 1, to: 3 },
       ...carPieces('car', car, -0.45 + 1.1 * slide, { from: 1, to: 3 }),
       ...carPieces('ca', [-2.4 + 4.6 * cross, -0.86, 0.1], 0, { from: 3 }),

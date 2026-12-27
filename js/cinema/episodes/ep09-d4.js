@@ -176,7 +176,7 @@ const skySet = {
     ...tag([
       { id: 'deck', kind: 'grid', material: 'iron', channel: 3, xs: Array.from({ length: 9 }, (_, k) => BX(k - 0.5)), ys: Array.from({ length: 9 }, (_, k) => BY(k - 0.5)), z: -0.1, g: 260 },
       { id: 'stars', kind: 'cloud', material: 'starlight', body: false, g: 1600, points: starsOf(REAL.board, local > 5.0 ? SLIP : null) },
-      { id: 'groups', kind: 'tubes', material: 'brass', channel: 1, paths: linesOf(SEEN), thick: 0.025, g: 300 },
+      { id: 'groups', kind: 'tubes', straight: true, material: 'brass', channel: 1, paths: linesOf(SEEN), thick: 0.025, g: 300 },
       ...plated('sky-m', plate('m', `master: ${recall(REAL.board, true).pieces} of ${REAL.board.size}`, [3.1, 1.3, 0], { height: 0.3, w: 3.4 })),
       ...plate('n', `novice: ${recall(REAL.board, false).pieces} of ${REAL.board.size}`, [3.1, 0.3, 0], { height: 0.3, w: 3.4 }),
     ], 0),

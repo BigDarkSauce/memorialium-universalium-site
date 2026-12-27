@@ -125,7 +125,7 @@ const plateSet = stood({
       return [
         ...plate(`L${k}`, l, [-2.3, y, 0], { height: 0.2, pad: 0.1, to: 1, alpha: fill }),
         ...plate(`R${k}`, r, [2.3, y, 0], { height: 0.2, pad: 0.1, to: 1, slab: 'stone' }),
-        { id: `peg${k}`, kind: 'bar', material: 'gold', channel: 3, a: [-0.5, y, 0.05], b: [0.5, y, 0.05], thick: 0.04, g: 30, to: 1, alpha: last ? fill : 1 },
+        { id: `peg${k}`, kind: 'bar', material: 'gold', channel: 3, a: [-0.5, y, -0.11], b: [0.5, y, -0.11], thick: 0.04, g: 30, to: 1, alpha: last ? fill : 1 },
       ];
     }),
     ...AUSTERE.flatMap((s, k) => plate(`g${k}`, `${s} ${PER_SYMBOL[s].length}`, [-4.0 + (k % 10) * 0.88, 1.2 - Math.floor(k / 10) * 0.8, 0], { height: 0.28, pad: 0.1, from: 1 })),

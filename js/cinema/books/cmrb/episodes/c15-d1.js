@@ -131,7 +131,7 @@ const polarity = set('pc', (l) => {
 const honeyIn = (p, c, { from, z = -0.18 } = {}) => ({ id: p, kind: 'water', material: 'honey', channel: 2, pos: [PX((c.from + c.to) / 2), PY(c.d) + 0.06, z], radius: Math.min(0.42, 0.4 * (c.to - c.from)), ripples: 0.2, g: 140, ...(from !== undefined ? { from } : {}) });
 const frameOf = (p, c, { from, z = -0.12 } = {}) => {
   const x0 = PX(c.from); const x1 = PX(c.to); const y0 = PY(c.d) + 0.04; const y1 = PY(c.d) + 0.5;
-  return { id: p, kind: 'tubes', material: 'iron', channel: 2, paths: [[[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]]], thick: 0.035, g: 90, ...(from !== undefined ? { from } : {}) };
+  return { id: p, kind: 'tubes', straight: true, material: 'iron', channel: 2, paths: [[[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]]], thick: 0.035, g: 90, ...(from !== undefined ? { from } : {}) };
 };
 const davinciSet = set('dv', (l) => {
   const stage = l < 9.4 ? 1 : l < 13.8 ? 2 : l < 18.2 ? 3 : l < 22.6 ? 4 : l < 27.0 ? 5 : 6;
@@ -155,7 +155,7 @@ const GIL = gillam();
  *  above and below it), its corners riding the tilted fixation shelf. */
 const gilFrame = (p, c, tilt) => {
   const z = -0.12; const yb = (x) => PY(c.d) + 0.04 + (c.d === 0 ? Math.sin(tilt) * x : 0); const x0 = PX(c.from); const x1 = PX(c.to);
-  return { id: p, kind: 'tubes', material: 'iron', channel: 2, paths: [[[x0, yb(x0), z], [x1, yb(x1), z], [x1, yb(x1) + 0.32, z], [x0, yb(x0) + 0.32, z], [x0, yb(x0), z]]], thick: 0.035, g: 90 };
+  return { id: p, kind: 'tubes', straight: true, material: 'iron', channel: 2, paths: [[[x0, yb(x0), z], [x1, yb(x1), z], [x1, yb(x1) + 0.32, z], [x0, yb(x0) + 0.32, z], [x0, yb(x0), z]]], thick: 0.035, g: 90 };
 };
 /** Draw one Gillam pass: kept verticals (red binocular, chalk monocular), closed frames (honey where they fill). */
 function gillamPieces(p, r, { tilt = 0, glow = false } = {}) {

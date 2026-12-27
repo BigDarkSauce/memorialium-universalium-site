@@ -40,8 +40,8 @@ function birds(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 200, to: 1 },
     ...TILES.filter((t) => t.i < 2).map((t) => ({ kind: 'slab', material: t.dark ? 'iron' : 'chalk', channel: 1, pos: tileAt(t), size: [TW * 0.98, TH * 0.95, 0.08], g: 30, to: 1 })),
-    floated({ id: 'dark', kind: 'tubes', material: 'iron', channel: 2, paths: TILES.filter((t) => t.i >= 2 && t.dark).map((t) => bird(pos(t), -1, flap)), thick: 0.035, g: 260, to: 1 }, 'birds rising out of the field, in flight'),
-    floated({ id: 'light', kind: 'tubes', material: 'chalk', channel: 2, paths: TILES.filter((t) => t.i >= 2 && !t.dark).map((t) => bird(pos(t), 1, -flap)), thick: 0.035, g: 260, to: 1 }, 'birds rising out of the field, in flight'),
+    floated({ id: 'dark', kind: 'tubes', straight: true, material: 'iron', channel: 2, paths: TILES.filter((t) => t.i >= 2 && t.dark).map((t) => bird(pos(t), -1, flap)), thick: 0.035, g: 260, to: 1 }, 'birds rising out of the field, in flight'),
+    floated({ id: 'light', kind: 'tubes', straight: true, material: 'chalk', channel: 2, paths: TILES.filter((t) => t.i >= 2 && !t.dark).map((t) => bird(pos(t), 1, -flap)), thick: 0.035, g: 260, to: 1 }, 'birds rising out of the field, in flight'),
     // the pail, its water and the moon in it; then the bottom falls out
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 200, from: 1 },
     PAIL,

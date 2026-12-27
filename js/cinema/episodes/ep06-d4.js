@@ -100,7 +100,7 @@ function cloth(l, faint = 0) {
     { kind: 'spheres', material: 'glass', channel: 2, points: ROWS.map((_, r) => [-3.7, RY(r), 0.08]), radius: 0.075, g: 260 },
     ...LETTERS.map((ch, r) => ({ kind: 'text', text: ch, pos: [-4.05, RY(r), 0.12], height: 0.19, font: 'serif', material: 'gold', channel: 3 })),
     ...ROWS.map((t, r) => ({ kind: 'text', text: t.slice(1), pos: [-3.38, RY(r), 0.12], height: 0.15, font: 'serif', material: 'chalk', channel: 3, align: 'left', g: 12 * t.length })),
-    ...(faint ? [{ kind: 'tubes', material: 'brass', channel: 2, paths: [[23, 22, 21, 20, 19, 18].map((r, i) => [-3.7 + (i % 2 ? 0.22 : -0.22), RY(r), 0.16])], thick: 0.03, g: 200, alpha: faint }] : []),
+    ...(faint ? [{ kind: 'tubes', straight: true, material: 'brass', channel: 2, paths: [[23, 22, 21, 20, 19, 18].map((r, i) => [-3.7 + (i % 2 ? 0.22 : -0.22), RY(r), 0.16])], thick: 0.03, g: 200, alpha: faint }] : []),
   ];
 }
 const selvageLabels = (l, end) => [

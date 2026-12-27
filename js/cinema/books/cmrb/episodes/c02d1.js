@@ -120,7 +120,7 @@ const century = set('cc', (l) => {
   [-1, 1].forEach((k) => out.push({ id: `cab-side${k < 0 ? 'L' : 'R'}`, kind: 'slab', ...glass, pos: [-2.8 + k * 1.48, (F + 0.01 + CT) / 2, -0.03], size: [0.06, CT - F - 0.01, 0.9], g: 60 }));
   out.push({ id: 'cab-shelf0', kind: 'slab', ...glass, pos: [-2.8, T1 - 0.025, -0.03], size: [2.9, 0.05, 0.84], g: 60 }, { id: 'cab-shelf1', kind: 'slab', ...glass, pos: [-2.8, T2 - 0.025, -0.03], size: [2.9, 0.05, 0.84], g: 60 });
   const pipeAt = lift(SHELF[0], tried(l, 0));
-  out.push({ id: 'cc-pipe', ...(tried(l, 0) > 0.05 ? { float: 'carried to the glass head and tried inside it' } : {}), kind: 'tubes', material: 'iron', channel: 2, pos: pipeAt, paths: [[[-0.35, 0, 0], [0, 0, 0], [0, 0.35, 0], [0.35, 0.35, 0]]], thick: 0.07, g: 120, to: 1 });
+  out.push({ id: 'cc-pipe', ...(tried(l, 0) > 0.05 ? { float: 'carried to the glass head and tried inside it' } : {}), kind: 'tubes', straight: true, material: 'iron', channel: 2, pos: pipeAt, paths: [[[-0.35, 0, 0], [0, 0, 0], [0, 0.35, 0], [0.35, 0.35, 0]]], thick: 0.07, g: 120, to: 1 });
   out.push({ kind: 'bar', material: 'brass', channel: 2, a: [SHELF[1][0] - 0.25, SHELF[1][1] - 0.15, 0], b: [SHELF[1][0] + 0.25, SHELF[1][1] + 0.05, 0], thick: 0.04, g: 40, to: 1 });
   out.push({ kind: 'lens', material: 'glass', channel: 2, pos: lift(SHELF[2], tried(l, 1) * 0), radius: 0.3, thick: 0.05, g: 60, to: 1 });
   out.push({ kind: 'slab', material: 'chalk', channel: 2, pos: SHELF[3], size: [0.5, 0.32, 0.02], g: 40, to: 1 });

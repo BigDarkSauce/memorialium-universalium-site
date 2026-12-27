@@ -35,7 +35,7 @@ function stones() {
     ...board([5.6, -0.9, -0.6], ['Z'], { h: 0.4, ink: 'gold', pad: 0.4, g: 80 }),
     ...board([-2.0, 1.6, 0], [`halving: 30 steps sum to ${SHRINK30.toFixed(6)}`, `doubling: 30 steps sum to ${GROW30.toLocaleString('en-US')}`], { h: 0.27, font: 'serif', ink: 'gold', pad: 0.6, g: 300, to: 1 }),
     // the chalk triangle with A, B, Z, and the two readers in wax
-    { kind: 'tubes', material: 'chalk', channel: 2, paths: [[[1.4, -0.2, 0], [3.4, -0.2, 0], [2.4, 1.5, 0], [1.4, -0.2, 0]]], thick: 0.03, g: 160, from: 1 },
+    { kind: 'tubes', straight: true, material: 'chalk', channel: 2, paths: [[[1.4, -0.2, 0], [3.4, -0.2, 0], [2.4, 1.5, 0], [1.4, -0.2, 0]]], thick: 0.03, g: 160, from: 1 },
     ...board([-2.4, 1.3, 0], ['A: things equal to one thing', 'are equal to each other', 'B: two sides equal one thing', 'Z: those two sides are equal'], { h: 0.25, font: 'serif', ink: 'chalk', pad: 0.6, g: 360, from: 1 }),
     ...board([-2.4, -0.4, 0.4], ['reader 1: grants if A and B then Z; doubts A, B'], { h: 0.22, font: 'serif', ink: 'chalk', pad: 0.4, g: 200, from: 1 }),
     ...board([-2.4, -1.05, 0.4], ['reader 2: grants A and B; refuses the if-then'], { h: 0.22, font: 'serif', ink: 'chalk', pad: 0.4, g: 200, from: 1 }),
@@ -48,9 +48,9 @@ function jokes(l) {
   const split = Math.max(0, Math.min(1, (l - 17) / 1.5));
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.0, 0], size: [8, 0.4, 3], g: 300 },
-    { kind: 'bowl', material: 'brass', channel: 2, pos: [-1.4, -1.0, 0.4], radius: 0.8, depth: 0.7, g: 260 },
-    { kind: 'slab', material: 'wax', channel: 2, pos: [-1.4, -1.5, 0.4], size: [1.0, 0.12, 0.7], g: 120 },
-    { kind: 'tubes', material: 'chalk', channel: 2, paths: [rect(1.4, -0.9, 1.0, 1.2), rect(3.1, -0.9, 1.3, 1.0)], thick: 0.02, g: 200, to: 1 },
+    { kind: 'bowl', material: 'brass', channel: 2, pos: [-1.4, -1.1, 0.4], radius: 0.8, depth: 0.7, g: 260 }, // the helmet on the floor
+    { kind: 'slab', material: 'wax', channel: 2, pos: [-1.4, -1.6, 0.4], size: [1.0, 0.12, 0.7], g: 120 },
+    { kind: 'tubes', straight: true, material: 'chalk', channel: 2, paths: [rect(1.4, -0.9, 1.0, 1.2), rect(3.1, -0.9, 1.3, 1.0)], thick: 0.02, g: 200, to: 1 },
     ...board([2.2, 0.6, 0], ['pocket   ·   textbook'], { h: 0.24, font: 'serif', ink: 'chalk', pad: 0.4, g: 160, to: 1 }),
     ...board([0, 1.6, 0], ['A ,  B   ⟶   Z'], { h: 0.4, ink: 'gold', pad: 0.6, g: 200, to: 1 }),
     { kind: 'text', text: 'Taught-Us', pos: [-2.0, 1.4 + 0.5 * split, 0.2], height: 0.42, font: 'serif', material: 'gold', channel: 3, from: 1 },

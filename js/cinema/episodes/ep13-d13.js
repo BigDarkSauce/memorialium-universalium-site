@@ -172,7 +172,7 @@ const RAW_SETS = {
         { id: 'floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.95, 0], size: [6.0, 0.2, 2.0], g: 300 },
         { id: 'falling', kind: 'cloud', material: 'sand', body: false, from: 1, to: 2, g: 500, k: 1.1, points: (j) => { const i = j % SHOWN.length; const u = (j * 0.618) % 1; const x0 = -0.7 + i * 0.7; const x1 = -1.6 + i * 1.6; return [x0 + (x1 - x0) * u + 0.06 * Math.sin(j), SV[1] - 0.1 - u * 2.15, 0.3 * u + 0.06 * Math.cos(j)]; } },
         { id: 'heap', kind: 'cloud', material: 'sand', body: false, from: 2, g: 900, k: 0.9, points: (j) => { const a = j * 2.399; const r = 1.3 * Math.sqrt((j * 0.618) % 1); return [SV[0] + r * Math.cos(a), SV[1] + 0.05 + 0.5 * (1 - r / 1.3) * ((j * 0.37) % 1), r * Math.sin(a) * 0.55]; } },
-        { id: 'drops', kind: 'spheres', material: 'gold', channel: 3, points: SHOWN.map(([x, y], i) => [-1.6 + i * 1.6, -1.6, 0.6]), radius: 0.16, from: 1, to: 2, g: 60 },
+        { id: 'drops', float: 'gold drops in mid-fall through the sieve', kind: 'spheres', material: 'gold', channel: 3, points: SHOWN.map(([x, y], i) => [-1.6 + i * 1.6, -1.6, 0.6]), radius: 0.16, from: 1, to: 2, g: 60 },
       ];
     },
     labels: (local, end) => {

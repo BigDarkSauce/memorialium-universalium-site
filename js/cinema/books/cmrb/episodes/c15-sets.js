@@ -29,7 +29,7 @@ const relief = set('rl', (l) => {
     out.push({ id: `rl-tray${k}`, kind: 'slab', material: 'glass', channel: 1, pos: [TX + [-0.35, 0.3, -0.1][k], FLOOR_Y + 0.35 + 0.55 * k, [0.2, -0.25, 0.1][k]], size: [1.7, 0.06, 1.1], g: 110, from: 2 });
     out.push({ ...txt(name, [TX + 1.45, FLOOR_Y + 0.42 + 0.55 * k, 0.5], { h: 0.2, ink: 'gold', font: 'serif', from: 2 }), id: `rl-tn${k}` });
   });
-  out.push({ id: 'rl-tray0-mark', kind: 'tubes', material: 'chalk', channel: 2, paths: [[[TX - 1.05, FLOOR_Y + 0.4, -0.25], [TX + 0.35, FLOOR_Y + 0.4, -0.25], [TX + 0.35, FLOOR_Y + 0.4, 0.55], [TX - 1.05, FLOOR_Y + 0.4, 0.55], [TX - 1.05, FLOOR_Y + 0.4, -0.25]]], thick: 0.02, g: 40, from: 2 });
+  out.push({ id: 'rl-tray0-mark', kind: 'tubes', straight: true, material: 'chalk', channel: 2, paths: [[[TX - 1.05, FLOOR_Y + 0.4, -0.25], [TX + 0.35, FLOOR_Y + 0.4, -0.25], [TX + 0.35, FLOOR_Y + 0.4, 0.55], [TX - 1.05, FLOOR_Y + 0.4, 0.55], [TX - 1.05, FLOOR_Y + 0.4, -0.25]]], thick: 0.02, g: 40, from: 2 });
   out.push({ id: 'rl-paint', kind: 'water', material: 'ink', channel: 2, pos: [TX + 0.3, FLOOR_Y + 0.93, -0.25], radius: 0.4, ripples: 0.2, g: 120, from: 2 });
   out.push(...slateOn('rl-tl', [0.2, 2.75, -1.6], ['2D BCS/FCS 1984–88 · FACADE from 1987', 'laminar 1997, 1999 · 3D LAMINART 2003, 2005'], { h: 0.17, from: 3, froms: [3, 3] }));
   return out;
@@ -55,7 +55,7 @@ const trays = set('ty', (l) => {
   const out = [floor('ty-floor'), ...woodShelf('ty-rack', { x: [-1.35, 2.95], ys: [0, 1, 2, 3, 4].map((k) => TRAY_Y(k) - 0.02), z: 0, d: 1.2, top: TRAY_Y(4) + 0.3, floorY: FT })];
   for (let k = 0; k < 5; k += 1) {
     out.push(shelf(`ty-s${k}`, [k === 3 ? 0.8 : 0, TRAY_Y(k), 0], TRAY_W + (k === 3 ? 1.6 : 0), TRAY_D));
-    out.push({ id: `ty-r${k}`, kind: 'tubes', material: 'chalk', channel: 2, ...(k === 1 ? { tint: '#c98a6a' } : {}), paths: rims(k), thick: 0.03, g: 70, from: 1 });
+    out.push({ id: `ty-r${k}`, kind: 'tubes', straight: true, material: 'chalk', channel: 2, ...(k === 1 ? { tint: '#c98a6a' } : {}), paths: rims(k), thick: 0.03, g: 70, from: 1 });
     out.push({ ...txt(['very far', 'far', 'fixation', 'near', 'very near'][k], [-2.15, TRAY_Y(k) + 0.08, 0.7], { h: 0.16, ink: 'gold', font: 'serif', align: 'right' }), id: `ty-n${k}` });
   }
   out.push({ ...trail('ink', [[0.1, 1.95, 0], [0.05, 0.6, 0], [0, TRAY_Y(2) + 0.1, 0]], { g: 240, jitter: 0.06, from: 0 }), id: 'ty-stream' });

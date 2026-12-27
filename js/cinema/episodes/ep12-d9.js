@@ -42,10 +42,10 @@ function fork(l) {
     { id: 'fork-tuning-bridge', kind: 'bar', material: 'brass', channel: 2, a: [-2.9, -0.2, 0.3], b: [-2.5, -0.2, 0.3], thick: 0.06, g: 30, to: 1 },
     { id: 'fork-tuning-stem', kind: 'bar', material: 'brass', channel: 2, a: [-2.7, -0.2, 0.3], b: [-2.7, -1.4, 0.3], thick: 0.06, g: 40, to: 1 },
     // the harp: a brass frame and twenty thread strings, shorter for higher pitch
-    { id: 'fork-harp-frame', kind: 'bar', material: 'brass', channel: 1, a: [HX(0) - 0.2, FLOOR + 0.2, 0], b: [HX(19) + 0.2, FLOOR + 0.2, 0], thick: 0.06, g: 60, to: 1 },
+    { id: 'fork-harp-frame', kind: 'bar', material: 'brass', channel: 1, a: [HX(0) - 0.2, FLOOR + 0.06, 0], b: [HX(19) + 0.2, FLOOR + 0.06, 0], thick: 0.06, g: 60, to: 1 },
     { id: 'fork-harp-strings', kind: 'tubes', material: 'thread', channel: 2, g: 500, to: 1, thick: 0.014, paths: HARP.map((hz, k) => {
-      const top = FLOOR + 0.2 + 3.4 * (220 / hz); const a = f ? response(hz, f) * 0.12 * Math.sin(l * 30 + k) : 0;
-      return Array.from({ length: 7 }, (_, i) => { const u = i / 6; return [HX(k) + a * Math.sin(Math.PI * u), FLOOR + 0.2 + (top - FLOOR - 0.2) * u, 0]; }); }) },
+      const top = FLOOR + 0.06 + 3.4 * (220 / hz); const a = f ? response(hz, f) * 0.12 * Math.sin(l * 30 + k) : 0;
+      return Array.from({ length: 7 }, (_, i) => { const u = i / 6; return [HX(k) + a * Math.sin(Math.PI * u), FLOOR + 0.06 + (top - FLOOR - 0.06) * u, 0]; }); }) },
     // the gate without a door and its three tiers
     { kind: 'bar', material: 'stone', channel: 1, a: [-1.6, FLOOR, 0], b: [-1.6, 1.0, 0], thick: 0.22, g: 120, from: 1 },
     { kind: 'bar', material: 'stone', channel: 1, a: [1.6, FLOOR, 0], b: [1.6, 1.0, 0], thick: 0.22, g: 120, from: 1 },
@@ -68,7 +68,7 @@ function scroll(l) {
     { id: 'scroll-hang-rollB', kind: 'bar', material: 'root', channel: 1, a: [-3.4, -0.45, 0], b: [3.4, -0.45, 0], thick: 0.08, g: 60, to: 1 },
     ...SCROLL.map((t, i) => ({ kind: 'text', text: t, pos: [0, 1.15 - i * 0.55, 0.16], height: 0.24, font: 'mono', material: 'stone', channel: 3, to: 1 })),
     // a window, a buffalo of shadow passing, its tail left behind; words that say words have no power
-    { kind: 'tubes', material: 'iron', channel: 1, paths: [[[-1.6, -0.8, -0.2], [1.6, -0.8, -0.2], [1.6, 1.6, -0.2], [-1.6, 1.6, -0.2], [-1.6, -0.8, -0.2]], [[0, -0.8, -0.2], [0, 1.6, -0.2]], [[-1.6, 0.4, -0.2], [1.6, 0.4, -0.2]]], thick: 0.05, g: 200, from: 1 },
+    { kind: 'tubes', straight: true, material: 'iron', channel: 1, paths: [[[-1.6, -0.8, -0.2], [1.6, -0.8, -0.2], [1.6, 1.6, -0.2], [-1.6, 1.6, -0.2], [-1.6, -0.8, -0.2]], [[0, -0.8, -0.2], [0, 1.6, -0.2]], [[-1.6, 0.4, -0.2], [1.6, 0.4, -0.2]]], thick: 0.05, g: 200, from: 1 },
     { kind: 'cloud', material: 'ash', body: false, g: 900, k: 1.2, from: 1, points: (j, n) => { const u = (j * 0.618034) % 1; const v = (j * 0.7548777) % 1; const tail = j < n * 0.12;
       return tail ? [-1.95 + u * 0.35, 0.35 + v * 0.12, 0] : [-1.4 + u * 2.6, -0.3 + v * 1.1 * (0.4 + 0.6 * Math.sin(Math.PI * u)), 0]; } },
     { id: 'power', kind: 'text', text: 'words have no power', pos: [0, -1.45, 0.4], height: 0.32, font: 'serif', material: 'chalk', channel: 3, alpha: 1 - fadeWords, grains: false, from: 1 },

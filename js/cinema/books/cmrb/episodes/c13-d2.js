@@ -128,7 +128,7 @@ const ppSet = ownSet('pp', (l) => {
     ...[-3, 0].map((x, i) => ({ id: `pp-r${i}`, kind: 'water', material: 'water', channel: 2, pos: [x, FY + 0.05, 0.3], radius: 0.85, ripples: 2, g: 100 })),
     { id: 'pp-reeds', kind: 'cloud', material: 'leaf', body: false, g: 260, k: 1, points: (j) => [-4.8 + hash(j, 21) * 6.4 - (eye * 0.06), FY + 0.1 + hash(j, 23) * 0.5, -1.6 + hash(j, 27) * 0.3] },
     { id: 'pp-boat-hull', kind: 'slab', material: 'wood', channel: 1, tint: '#9a6a42', pos: [boat, FY + 0.15, 0.6], size: [1.1, 0.22, 0.4], g: 60 },
-    { id: 'pp-lamp', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.1, points: [[lamp, FY + 0.3, 0.2]], g: 16 },
+    { id: 'pp-lamp', float: 'a lamp marking where the target is predicted to be, moving above the bed', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.1, points: [[lamp, FY + 0.3, 0.2]], g: 16 },
     { id: 'pp-boat-ratchet', kind: 'gear', material: 'iron', channel: 2, pos: [boat + 0.55, FY + 0.35, 0.6], radius: 0.16, teeth: 9, angle: -eye * 0.2, thick: 0.08, g: 40 },
     { id: 'pp-dial-face', kind: 'disc', material: 'brass', channel: 1, pos: DIAL, radius: 0.85, thick: 0.06, g: 80 },
     ...rod('pp-dial-stand', [DIAL[0], DIAL[1] - 0.84, DIAL[2] - 0.05], { mat: 'brass', thick: 0.04 }),

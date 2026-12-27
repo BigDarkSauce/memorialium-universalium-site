@@ -117,8 +117,8 @@ const arrow = set('ar', (l) => {
     out.push(column(p[0], F + 0.05, x * 3.2, p[2], { mat: 'glass', thick: 0.14, g: 40, alpha: 0.35 + 0.65 * Math.min(1, x * 1.3 + (l > SIM0 + i * SLOW ? 0.2 : 0)) }));
     out.push({ kind: 'water', material: 'water', channel: 2, pos: [p[0], F + 0.055, p[2]], radius: 0.24, g: 30, alpha: 1 - Math.min(1, x * 1.4) });
   });
-  out.push(line([[PRINT[1][0] + 0.2, F + 0.3, 0.2], [PRINT[2][0] - 0.2, F + 0.3, 0.5]], { mat: 'thread', tint: '#ffd36b', g: 80 }));
-  out.push(line([[PRINT[1][0] - 0.2, F + 0.22, 0.2], [PRINT[0][0] + 0.2, F + 0.22, 0.5]], { mat: 'thread', tint: '#7fe0cf', g: 80 }));
+  out.push({ ...line([[PRINT[1][0] + 0.2, F + 0.3, 0.2], [PRINT[2][0] - 0.2, F + 0.3, 0.5]], { mat: 'thread', tint: '#ffd36b', g: 80 }), float: 'the trace from print B to print C drawn as a thread: a link, not a thing' });
+  out.push({ ...line([[PRINT[1][0] - 0.2, F + 0.22, 0.2], [PRINT[0][0] + 0.2, F + 0.22, 0.5]], { mat: 'thread', tint: '#7fe0cf', g: 80 }), float: 'the trace from print B to print A drawn as a thread: a link, not a thing' });
   out.push(column(GAUGE[0], F, zAt(l, 1, 2) * 12, 0, { mat: 'brass', thick: 0.16, g: 50 }), column(GAUGE[1], F, zAt(l, 1, 0) * 12, 0, { mat: 'iron', thick: 0.16, g: 50 }));
   out.push(...slate([3.45, 0.85, -0.6], ['dz/dt = M·x(B)·(x(C) − z)'], { id: 'ar-law', h: 0.16, pad: 0.3, g: 80 }));
   return out;
@@ -185,7 +185,7 @@ const twoTraces = set('tt', (l) => {
     out.push(flame([p[0], p[1] - 0.12, p[2]], { g: 120, h: 0.3, w: 0.08, to: 1 }));
   });
   // a directed thread from one lamp's glass to the next one's, its head bent back at the receiving lamp
-  const thread = (id, x0, x1, y, tint) => { const s = Math.sign(x1 - x0); return { ...line([[x0 + s * 0.22, y, 0], [x1 - s * 0.22, y, 0], [x1 - s * 0.42, y + (y > 0.2 ? 0.13 : -0.13), 0]], { mat: 'thread', tint, to: 1, g: 70 }), id }; };
+  const thread = (id, x0, x1, y, tint) => { const s = Math.sign(x1 - x0); return { ...line([[x0 + s * 0.22, y, 0], [x1 - s * 0.22, y, 0], [x1 - s * 0.42, y + (y > 0.2 ? 0.13 : -0.13), 0]], { mat: 'thread', tint, to: 1, g: 70 }), straight: true, id }; };
   out.push(thread('tt-ab', -2.4, 0, 0.38, '#ffd36b'), thread('tt-ba', 0, -2.4, 0.02, '#7fe0cf'), thread('tt-bc', 0, 2.4, 0.38, '#ffd36b'), thread('tt-cb', 2.4, 0, 0.02, '#7fe0cf'));
   out.push(...slate([0, 1.95, -0.3], ['dzⱼₖ/dt = M xⱼ (xₖ − zⱼₖ)'], { id: 'tt-law', h: 0.18, pad: 0.3, to: 1, g: 90 }));
   out.push(...slate([0, 0.5, -0.2], ['HM · operated 1952 · reported 1957', 'short-term memory: held, until distracted', 'new lasting memories: none', 'new skills: learned, not remembered'], { id: 'tt-hm', h: 0.24, font: 'serif', from: 1, alphas: [undefined, win(l, 17.8, 19), win(l, 22, 23), win(l, 23.4, 24.4)] }));

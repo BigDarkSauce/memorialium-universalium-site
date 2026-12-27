@@ -66,7 +66,7 @@ function cradle(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 220 },
     { kind: 'spheres', material: 'brass', channel: 2, points: CRADLE.holds.map((_, i) => [-1.6 + i * 0.8, -0.55, 0.1]), radius: 0.07, g: 60 },
-    { id: 'figs', kind: 'tubes', material: 'thread', channel: 2, paths: live.map((f) => turnPath(f.s, placeOf(f))), thick: 0.026, g: 700 },
+    { id: 'figs', kind: 'tubes', straight: true, material: 'thread', channel: 2, paths: live.map((f) => turnPath(f.s, placeOf(f))), thick: 0.026, g: 700 },
     { id: 'knots', kind: 'spheres', material: 'gold', channel: 2, points: KNOTTED(live), alpha: live.some((f) => knots(f.s)) ? 1 : 0, radius: 0.045, g: 60 },
     // the Baso pair, outside the constellation: grains only, never reached
     { kind: 'cloud', material: 'light', body: false, g: 260, k: 0.7, from: 1, points: (j, n) => { const p = turnPath(BASO, [-3.3, 1.2, 0]); const q = turnPath(BASO, [3.0, 1.2, 0]); const all = [...p, ...q]; const f = (j / n) * (all.length - 1); const i = Math.floor(f); const a = all[i]; const b = all[Math.min(all.length - 1, i + 1)]; return a.map((x, d) => x + (b[d] - x) * (f - i)); } },

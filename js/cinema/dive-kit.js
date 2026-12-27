@@ -67,6 +67,22 @@ function polyAt(pts, s) { // s in 0..1 by arc length
   const u = (want - len[i - 1]) / Math.max(1e-9, len[i] - len[i - 1]); return lerp(pts[i - 1], pts[i], Math.min(1, Math.max(0, u)));
 }
 
+/** A band's width stands upright along its path and turns with it, by `twist` half turns: the same strip the renderer draws
+ *  (js/cinema/bodies.js, case 'band'), so its grains and the standing check meet the body that is seen. */
+const BAND_FRAMES = new WeakMap(); const BAND_N = 48;
+const unit = (v, or) => { const m = Math.hypot(...v); return m > 1e-6 ? v.map((x) => x / m) : or; };
+function bandFrames({ path, closed = false, flat = false }) {
+  const known = BAND_FRAMES.get(path); if (known?.closed === closed && known.flat === flat) return known;
+  const open = Math.hypot(...path[0].map((x, d) => x - path.at(-1)[d])) > 1e-6; const pts = closed && open ? [...path, path[0]] : path;
+  const c = Array.from({ length: BAND_N + 1 }, (_, i) => polyAt(pts, i / BAND_N)); const frames = []; let n = null; let t = [1, 0, 0];
+  for (let i = 0; i <= BAND_N; i += 1) {
+    const from = c[Math.max(0, i - 1)]; const to = c[Math.min(BAND_N, i + 1)]; t = unit(to.map((x, d) => x - from[d]), t);
+    n ??= Math.abs(t[1]) > 0.9 ? [1, 0, 0] : flat ? unit([-t[2], 0, t[0]], [0, 0, 1]) : [0, 1, 0];
+    const along = n.reduce((s, x, d) => s + x * t[d], 0); n = unit(n.map((x, d) => x - along * t[d]), n); frames.push({ n, t });
+  }
+  const made = { closed, flat, pts, frames }; BAND_FRAMES.set(path, made); return made;
+}
+
 // A text piece's characters and its non-blank ones, worked out once per piece rather than once per grain (a long slate line
 // split into cells for each of its thousands of grains made a formation cost 20 ms).
 const TEXT_CELLS = new WeakMap();
@@ -131,10 +147,9 @@ export function sample(p, j, count, at, letter) {
       return add(pos, rotate([c[0] + (r2 - 0.5) * t * 2, c[1] + (r3 - 0.5) * t * 2, c[2] + (r4 - 0.5) * t * 2], p.rot));
     }
     case 'band': {
-      const c = polyAt(p.path, r1); const c2 = polyAt(p.path, Math.min(1, r1 + 0.01)); const tg = c2.map((x, d) => x - c[d]);
-      let side = [tg[1] * 0 - tg[2] * 1, tg[2] * 0 - tg[0] * 0, tg[0] * 1 - tg[1] * 0]; // tangent x up
-      const m = Math.hypot(...side) || 1; side = side.map((x) => x / m);
-      return c.map((x, d) => x + side[d] * (r2 - 0.5) * (p.width ?? 0.3));
+      const { pts, frames } = bandFrames(p); const c = polyAt(pts, r1); const { n, t } = frames[Math.round(r1 * BAND_N)];
+      const a = (p.twist ?? 0) * Math.PI * r1; const b = [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]];
+      return c.map((x, d) => x + (n[d] * Math.cos(a) + b[d] * Math.sin(a)) * (r2 - 0.5) * (p.width ?? 0.3));
     }
     case 'grid': {
       const nx = p.xs.length; const ny = p.ys.length; const k = Math.floor(r1 * (nx + ny)); const t = r2;

@@ -37,7 +37,7 @@ function delta(p, cx, { drained = 0, cut = 0, border = 0 }) {
   if (cut > 0) out.push({ id: `${p}-dry`, kind: 'tubes', material: 'root', channel: 2, tint: '#7a5a38', paths: rows, thick: 0.03, g: 50, alpha: cut });
   if (border > 0) {
     const x0 = cx + 0.15 - 0.45 - 0.9 * border; const x1 = cx + 0.15 + 0.45; const z0 = -0.55; const z1 = 0.35;
-    out.push({ id: `${p}-bd`, kind: 'tubes', material: 'chalk', channel: 3, paths: [[[x0, FY + 0.1, z0], [x1, FY + 0.1, z0], [x1, FY + 0.1, z1], [x0, FY + 0.1, z1], [x0, FY + 0.1, z0]]], thick: 0.02, g: 40 });
+    out.push({ id: `${p}-bd`, kind: 'tubes', straight: true, material: 'chalk', channel: 3, paths: [[[x0, FY + 0.1, z0], [x1, FY + 0.1, z0], [x1, FY + 0.1, z1], [x0, FY + 0.1, z1], [x0, FY + 0.1, z0]]], thick: 0.02, g: 40 });
   }
   return out;
 }

@@ -161,7 +161,7 @@ const mirror = {
       ...legs('mirror-chip-leg', [[1.6, -1.705, 0], [3.6, -1.705, 0]], { channel: 2, solid: s }),
       iron('mirror-clock-pin', [2.8, -1.1, 0.2], [2.8, -1.1, 0.0], { channel: 2, solid: s }),
       { id: 'clock', kind: 'gear', material: 'iron', channel: 2, solid: s, pos: [2.6, -1.1, 0.2], radius: 0.3, teeth: 8, angle: local * 2, thick: 0.1, grains: 0 },
-      floated({ id: 'threads', kind: 'tubes', material: 'thread', channel: 2, solid: s * fade(local, 10.6, 11.2), paths: [[[-2.5, -0.3, 0], X(TOP(k), 0, -0.36, 0), [2.6, -0.3, 0]]], thick: 0.02, grains: 0 }, 'lines of correspondence from each machine up to the step both carry: a diagram'),
+      floated({ id: 'threads', kind: 'tubes', straight: true, material: 'thread', channel: 2, solid: s * fade(local, 10.6, 11.2), paths: [[[-2.5, -0.3, 0], X(TOP(k), 0, -0.36, 0), [2.6, -0.3, 0]]], thick: 0.02, grains: 0 }, 'lines of correspondence from each machine up to the step both carry: a diagram'),
     ];
   },
   labels(local) {

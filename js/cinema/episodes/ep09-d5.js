@@ -166,7 +166,7 @@ const punchSet = {
         { id: 'tablet', kind: 'slab', material: 'wax', channel: 2, pos: [0.75, 0.2, -0.05], size: [4.8, 4.5, 0.2], g: 500 },
         { id: 'pits', kind: 'spheres', material: 'stone', channel: 1, tint: '#2a1d14', points: done ? pits(done) : [[PIT_X(0), PIT_Y(0), -0.3]], radius: 0.075, g: 400 },
         ...ROWS.map((r, ri) => words(`mn${ri}`, show(r.w), [-3.3, PIT_Y(ri), 0.1], 0.26, 'gold')),
-        { id: 'punch', kind: 'bar', material: 'brass', channel: 3, a: [PIT_X(0) - 0.15, PIT_Y(cur) + 0.55 + 0.3 * hit, 0.3], b: [PIT_X(15) + 0.15, PIT_Y(cur) + 0.55 + 0.3 * hit, 0.3], thick: 0.07, g: 160, alpha: local < 22 ? 1 : 0 },
+        { id: 'punch', float: 'the punch bar in mid-stroke above the card', kind: 'bar', material: 'brass', channel: 3, a: [PIT_X(0) - 0.15, PIT_Y(cur) + 0.55 + 0.3 * hit, 0.3], b: [PIT_X(15) + 0.15, PIT_Y(cur) + 0.55 + 0.3 * hit, 0.3], thick: 0.07, g: 160, alpha: local < 22 ? 1 : 0 },
       ], 0),
       ...tag([
         ...ARPEGGIO.map((n, k) => ({ id: `note${k}`, kind: 'disc', material: 'gold', channel: 1, pos: [-3.6 + k * 0.9, -0.3 + ['E', 'G', 'B'].indexOf(n) * 0.45, 0], radius: 0.28, thick: 0.08, g: 80, alpha: fadeIn(local, 23.6 + k * 0.4, 24.0 + k * 0.4) })),

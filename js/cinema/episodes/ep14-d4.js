@@ -67,7 +67,7 @@ const ropeSet = {
     out.push(
       { id: 'phos', kind: 'spheres', material: 'gold', channel: 3, points: [[-2.6, 0.4, 0]], radius: 0.5, g: 200, from: 1, to: 2 },
       { id: 'link1', kind: 'bar', material: 'brass', channel: 2, a: [-2.1, 0.4, 0], b: [-0.45, 0.4, 0], thick: 0.06, g: 60, from: 1, to: 2 },
-      { id: 'sugar', kind: 'tubes', material: 'brass', channel: 2, paths: [ring], thick: 0.07, g: 220, from: 1, to: 2 },
+      { id: 'sugar', kind: 'tubes', straight: true, material: 'brass', channel: 2, paths: [ring], thick: 0.07, g: 220, from: 1, to: 2 },
       { id: 'link2', kind: 'bar', material: 'brass', channel: 2, a: [0.65, 0.4, 0], b: [1.7, 0.4, 0], thick: 0.06, g: 60, from: 1, to: 2 },
       { id: 'base', kind: 'slab', material: 'glass', tint: tintOf('A'), channel: 2, pos: [2.5, 0.4, 0], size: [1.4, 0.9, 0.3], g: 260, from: 1, to: 2 },
       { id: 'baset', kind: 'text', text: 'A', pos: [2.5, 0.28, 0.32], height: 0.55, font: 'mono', material: 'gold', channel: 3, from: 1, to: 2 },

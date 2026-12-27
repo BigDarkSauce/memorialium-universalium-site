@@ -34,7 +34,7 @@ const tileX = (cx, n, i) => cx - ((n - 1) * STEP) / 2 + i * STEP;
 const frame = (c, n, i, j, { mat = 'brass', from, to, size = SIZE } = {}) => {
   const st = size + 0.06; const x0 = c[0] - ((n - 1) * st) / 2 + i * st - size / 2 - 0.07; const x1 = c[0] - ((n - 1) * st) / 2 + j * st + size / 2 + 0.07;
   const y0 = c[1] - size / 2 - 0.08; const y1 = c[1] + size / 2 + 0.08; const z = c[2] + 0.11; // laid on the tiles' face
-  return { kind: 'tubes', material: mat, channel: 2, paths: [[[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]]], thick: 0.035, g: 120, ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) };
+  return { kind: 'tubes', straight: true, material: mat, channel: 2, paths: [[[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]]], thick: 0.035, g: 120, ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) };
 };
 const TABLE = { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [7.2, 0.3, 3.0], g: 260 };
 

@@ -8,7 +8,7 @@
  *   spheres { points: [[x,y,z]...], radius } · slab { pos, size: [w,h,d] } · disc { pos, radius, thick } ·
  *   water { pos, radius, ripple?: [x, z, t0, strength] } · tubes { paths: [[[x,y,z]...]...], thick, straight? (rods corner to corner, sharp corners) } · grid { xs, ys, z, thick } ·
  *   lathe { pos, profile: [[radius, height]...] foot up, rot? } · extrude { pos, outline: [[x,y]...], holes?, depth, bevel?, rot? } · ring { pos, radius, thick, rot? } · chain { a, b, links, thick } ·
- *   band { path: [[x,y,z]...], width, twist (half turns along it), closed? } · lens { pos, radius, thick, rot? }
+ *   band { path: [[x,y,z]...], width, twist (half turns along it), closed?, flat? (its width lies level: a river, a road; else it stands on edge) } · lens { pos, radius, thick, rot? }
  *   text { text, pos, height, font?: 'mono'|'serif', align?: 'center'|'left'|'right', rot? }: crisp letters of the material,
  *   drawn from the page's own fonts onto a texture, lit a little so they read as cut or cast, not as a label.
  *   Any body may carry tint: '#rrggbb' over its material's colour (the surface stays the material's).
@@ -124,7 +124,7 @@ export function createBodies(THREE, scene) {
         const curve = new THREE.CatmullRomCurve3(pts, Boolean(spec.closed));
         const n = Math.max(24, pts.length * 14); const pos = []; const idx = [];
         let prevT = curve.getTangentAt(0).normalize();
-        let nrm = new THREE.Vector3(0, 1, 0); if (Math.abs(nrm.dot(prevT)) > 0.9) nrm.set(1, 0, 0);
+        let nrm = new THREE.Vector3(0, 1, 0); if (Math.abs(nrm.dot(prevT)) > 0.9) nrm.set(1, 0, 0); else if (spec.flat) nrm.crossVectors(prevT, new THREE.Vector3(0, 1, 0)).normalize();
         nrm.sub(prevT.clone().multiplyScalar(nrm.dot(prevT))).normalize();
         for (let i = 0; i <= n; i += 1) {
           const u = i / n; const p = curve.getPointAt(u % 1 === 0 && spec.closed && i === n ? 0 : u); const T = curve.getTangentAt(u === 1 && spec.closed ? 0 : u).normalize();
@@ -171,7 +171,7 @@ export function createBodies(THREE, scene) {
   }
 
   // What, if changed, needs new geometry; everything else is a transform or a uniform.
-  const keyOf = (s) => JSON.stringify([s.kind, s.material, s.text, s.height, s.font, s.align, s.radius, s.teeth, s.thick, s.depth, s.size, s.kind === 'spheres' ? s.points.length : 0, s.kind === 'tubes' ? [s.paths, s.straight] : 0, s.profile, s.outline, s.holes, s.bevel, s.kind === 'chain' ? s.links : 0, s.kind === 'band' ? [s.path, s.width, s.twist, s.closed] : 0, s.xs, s.ys, s.z]);
+  const keyOf = (s) => JSON.stringify([s.kind, s.material, s.text, s.height, s.font, s.align, s.radius, s.teeth, s.thick, s.depth, s.size, s.kind === 'spheres' ? s.points.length : 0, s.kind === 'tubes' ? [s.paths, s.straight] : 0, s.profile, s.outline, s.holes, s.bevel, s.kind === 'chain' ? s.links : 0, s.kind === 'band' ? [s.path, s.width, s.twist, s.closed, s.flat] : 0, s.xs, s.ys, s.z]);
 
   function place(obj, s) {
     if (s.kind === 'bar') { placeRod(obj, s.a, s.b); return; }

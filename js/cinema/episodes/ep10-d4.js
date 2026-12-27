@@ -368,7 +368,7 @@ function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
       const wall = { id: 'wall', kind: 'slab', material: 'stone', channel: 2, solid: all(), pos: [0, 1.6, -0.7], size: [7.4, 2.0, 0.2] };
       out.push(wall, ...backLegs('estate-wall', wall));
       out.push(textBody('estate', 'AUNT HILLARY', [0, 1.75, -0.5], 0.62, 'gold', 3, all()));
-      COLUMNS.forEach((x, k) => out.push({ id: `col${k}`, kind: 'bar', material: 'stone', channel: 2, solid: all(), a: [x, 0.6, -0.35], b: [x, 2.6, -0.35], thick: 0.13 }));
+      COLUMNS.forEach((x, k) => out.push({ id: `col${k}`, kind: 'bar', material: 'stone', channel: 2, solid: all(), a: [x, 0.6, -0.47], b: [x, 2.6, -0.47], thick: 0.13 })); // against the wall's face
       for (let k = 0; k < 10; k += 1) { const b = BIN(k); const bin = { id: `bin${k}`, kind: 'bowl', material: 'brass', channel: 1, solid: all(), pos: [b[0], b[1] + 0.3, b[2]], radius: 0.34, depth: 0.28 };
         out.push(bin, post(`estate-bin${k}-stem`, [b[0], b[1] + 0.3 - 0.28 + 0.004, b[2]], bin)); }
     }

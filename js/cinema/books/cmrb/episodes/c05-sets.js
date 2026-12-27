@@ -93,7 +93,7 @@ const invSet = set('iv', (l) => {
   // arrows: inward on white squares, outward on black (light to dark is positive)
   for (let i = 0; i < NJ; i += 1) {
     const a = ((i + 0.5) / NJ) * Math.PI * 2; const s = arcSign(i); const r0 = s > 0 ? 1.75 : 1.35; const r1 = s > 0 ? 1.35 : 1.75;
-    out.push({ id: `iv-ar${i}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[r0 * Math.cos(a), FLOOR_Y + 0.25, r0 * Math.sin(a)], [r1 * Math.cos(a), FLOOR_Y + 0.25, r1 * Math.sin(a)]]], thick: 0.025, g: 16, to: 3 });
+    out.push({ id: `iv-ar${i}`, float: 'an arrow drawn above the squares: the sign of the flow at that edge', kind: 'tubes', material: 'thread', channel: 2, paths: [[[r0 * Math.cos(a), FLOOR_Y + 0.25, r0 * Math.sin(a)], [r1 * Math.cos(a), FLOOR_Y + 0.25, r1 * Math.sin(a)]]], thick: 0.025, g: 16, to: 3 });
     const jx = JAR_R * Math.cos(a); const jz = JAR_R * Math.sin(a);
     out.push({ id: `iv-jar${i}`, kind: 'slab', material: 'glass', channel: 3, pos: [jx, FLOOR_Y + 0.4, jz], size: [0.24, 0.6, 0.24], g: 20, k: 0.4 });
     const level1 = s > 0 ? 0.5 : 0; const level2 = 0.5;

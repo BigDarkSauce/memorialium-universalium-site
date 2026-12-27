@@ -190,7 +190,7 @@ const layers = {
       ...stackOf.flatMap((l, k) => [-1.1, 1.1].flatMap((dx, i) => [-0.5, 0.5].map((z, j) => (k ? rod(`layers-post${k}${i}${j}`, [stackX + dx, -0.9 + (k - 1) * 0.55 + 0.04, z], [stackX + dx, -0.9 + k * 0.55 - 0.04, z], l) : post(`layers-post${k}${i}${j}`, [stackX + dx, -0.94, z], l))))),
       { id: 'roots', kind: 'tubes', material: 'root', channel: 2, solid: s * fade(local, 23.4, 24.0), paths: [0, 1, 2, 3, 4].map((k) => [[-2.2 + (k - 2) * 0.4, -1.1, 0], [-2.2 + (k - 2) * 0.7, -1.8, 0.2], [-2.2 + (k - 2) * 0.9, -2.1, 0]]), thick: 0.05, grains: 0 },
       { id: 'chip', kind: 'grid', material: 'brass', channel: 2, solid: s * fade(local, 23.4, 24.0), xs: [1.2, 1.7, 2.2, 2.7, 3.2], ys: [-1.9, -1.5, -1.1], z: 0, grains: 0 },
-      floated({ id: 'figs', kind: 'tubes', material: 'brass', channel: 2, solid: fig, paths: BONGARD.map((g, i) => poly(X(figAt(g, i), g.side === 'left' ? -0.3 * sep : 0.3 * sep), g.corners, 0.22 + g.size * 0.18, g.turn)), thick: g0(), grains: 300 }, why),
+      floated({ id: 'figs', kind: 'tubes', straight: true, material: 'brass', channel: 2, solid: fig, paths: BONGARD.map((g, i) => poly(X(figAt(g, i), g.side === 'left' ? -0.3 * sep : 0.3 * sep), g.corners, 0.22 + g.size * 0.18, g.turn)), thick: g0(), grains: 300 }, why),
       floated({ id: 'fills', kind: 'spheres', material: 'gold', channel: 2, solid: fig, radius: 0.1, points: BONGARD.map((g, i) => [g, i]).filter(([g]) => g.filled).map(([g, i]) => X(figAt(g, i), g.side === 'left' ? -0.3 * sep : 0.3 * sep)), grains: 0 }, why),
       floated({ id: 'divide', kind: 'bar', material: 'gold', channel: 2, solid: fig * fade(local, 13.6, 14.4), a: [0.55, 1.6, 0.1], b: [0.55, -0.7, 0.1], thick: 0.03, grains: 0 }, why),
     ];

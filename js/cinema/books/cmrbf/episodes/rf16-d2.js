@@ -99,7 +99,7 @@ const apartSet = set('ap', (l) => {
   return [
     floor('ap-floor'), ...XSA.flatMap((cx, i) => hgTray(`ap-t${i}`, [cx], [TR.sep[k][i]])),
     ...plotBoard('ap'), baseLine('ap-base'),
-    curve('ap-lead', [0, 1, 2].map((s) => [0.15 + 0.35 * s, 1.8 * ((Number(TR.lead[s]) - 1) / 0.34)]), { material: 'thread', tint: '#e0b04a', thick: 0.012 }),
+    curve('ap-lead', [0, 1, 2].map((s) => [0.15 + 0.35 * s, 1.8 * ((Number(TR.lead[s]) - 1) / 0.34)]), { material: 'thread', tint: '#e0b04a', thick: 0.012, straight: true }),
     say('ap-r0', `scale ${[1, 10, 100][k]}: ${tri(TR.seps[k])}`, 0, { y: TOP + 2.6 }),
     say('ap-r1', `middle lead ${TR.lead[k]}`, 1, { y: TOP + 2.6 }),
   ];

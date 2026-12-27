@@ -183,7 +183,7 @@ const v4seeing = set('vs', (l) => {
     ...[-1, 1].map((k, i) => ({ id: `vs-pillar-post${'LR'[i]}`, kind: 'bar', material: 'stone', channel: 1, tint: '#7d756c', a: [PX + k * 0.6, FY + 0.04, 0.45], b: [PX + k * 0.6, yOf(3) - PIECE / 2 + 0.04, 0.45], thick: 0.06, g: 20 })),
     { id: 'vs-pillar-glass', kind: 'slab', material: 'glass', channel: 2, tint: '#cfe6ee', pos: [PX, (yOf(3) + yOf(5)) / 2, 0.45], size: [1.4, PIECE * 3, 0.4], g: 60, from: 3, alpha: glassy },
     { id: 'vs-backb-slate', kind: 'slab', material: 'stone', channel: 1, tint: '#1f1c22', pos: BD, size: [1.6, 3.2, 0.12], g: 120, from: 1 },
-    { id: 'vs-sketch', kind: 'tubes', material: 'chalk', channel: 3, paths: [[[BD[0] - 0.15, yOf(1), BD[2] + 0.12], [BD[0] - 0.15, yOf(8) + 0.3, BD[2] + 0.12], [BD[0] + 0.15, yOf(8) + 0.3, BD[2] + 0.12], [BD[0] + 0.15, yOf(1), BD[2] + 0.12], [BD[0] - 0.15, yOf(1), BD[2] + 0.12]]], thick: 0.02, g: 120, from: 1 },
+    { id: 'vs-sketch', kind: 'tubes', straight: true, material: 'chalk', channel: 3, paths: [[[BD[0] - 0.15, yOf(1), BD[2] + 0.12], [BD[0] - 0.15, yOf(8) + 0.3, BD[2] + 0.12], [BD[0] + 0.15, yOf(8) + 0.3, BD[2] + 0.12], [BD[0] + 0.15, yOf(1), BD[2] + 0.12], [BD[0] - 0.15, yOf(1), BD[2] + 0.12]]], thick: 0.02, g: 120, from: 1 },
     { ...cloud('light', [BAR_X, 0.0, 0.6], [2.4, 3.0, 1.2], { g: 300, k: 0.7, from: 2 }), id: 'vs-lit' },
     { id: 'vs-arm-post', kind: 'bar', material: 'iron', channel: 2, a: [-3.4, FY, 0.8], b: [-3.4, FY + 0.6, 0.8], thick: 0.05, g: 16, from: 5 },
     { id: 'vs-arm-rod', kind: 'bar', material: 'iron', channel: 2, a: [-3.4, FY + 0.6, 0.8], b: [BAR_X - 0.2, yOf(7), 0.2], thick: 0.04, g: 30, from: 5 },

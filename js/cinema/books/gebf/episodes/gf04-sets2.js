@@ -12,7 +12,7 @@ const quantize = (u) => Math.round(Math.min(1, Math.max(0, u)) * 8) / 8; // tint
 
 /** The funnel rig: funnel mouth at [cx, 1.9], pipes to three bowls; water tint per bowl. */
 function rig(id, cx, tints, o = {}) {
-  const neck = [cx, 0.45, 0]; const bx = [cx - 2.0, cx, cx + 2.0]; const by = -1.35;
+  const neck = [cx, 0.45, 0]; const bx = [cx - 2.0, cx, cx + 2.0]; const by = FLOOR_Y + 0.03 + 0.32; // each bowl's foot on the floor (rim at its depth above it)
   const pipes = bx.map((x) => [neck, [neck[0], 0.1, 0], [x, -0.3, 0], [x, by + 0.15, 0]]);
   return [
     ...funnel(`${id}-f`, [cx, 1.9, 0], 0.8),

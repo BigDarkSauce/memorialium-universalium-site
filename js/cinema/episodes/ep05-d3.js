@@ -97,9 +97,9 @@ function iso(a, b) {
 }
 const LEAF_T = frond(SIDES); const LEAF_C = shuffled(LEAF_T, rng(3)); const LOOKALIKE = frond(SIDES_D);
 const VA = veins(SIDES, [-4.1, -1.3, 0], Math.PI / 2 - 0.12, 1.0); const VB = veins(SIDES, [-0.7, -0.9, 0], Math.PI / 2 + 0.55, 0.62, -1); const VD = veins(SIDES_D, [2.9, -1.3, 0], Math.PI / 2 + 0.12, 1.0);
-const LEAF_A = Object.freeze({ id: 'leafA', kind: 'tubes', material: 'leaf', tint: '#9fdc7c', channel: 2, paths: [...VA.paths, VA.outline], thick: 0.03 });
-const LEAF_B = Object.freeze({ id: 'leafB', kind: 'tubes', material: 'leaf', tint: '#9fdc7c', channel: 2, paths: [...VB.paths, VB.outline], thick: 0.022 });
-const LEAF_D = Object.freeze({ id: 'leafD', kind: 'tubes', material: 'leaf', tint: '#9fdc7c', channel: 3, paths: [...VD.paths, VD.outline], thick: 0.03 });
+const LEAF_A = Object.freeze({ id: 'leafA', float: 'a frond held up before the board to show its branching: a figure, not a thing at rest', kind: 'tubes', material: 'leaf', tint: '#9fdc7c', channel: 2, paths: [...VA.paths, VA.outline], thick: 0.03 });
+const LEAF_B = Object.freeze({ id: 'leafB', float: 'a frond held up before the board to show its branching: a figure, not a thing at rest', kind: 'tubes', material: 'leaf', tint: '#9fdc7c', channel: 2, paths: [...VB.paths, VB.outline], thick: 0.022 });
+const LEAF_D = Object.freeze({ id: 'leafD', float: 'a frond held up before the board to show its branching: a figure, not a thing at rest', kind: 'tubes', material: 'leaf', tint: '#9fdc7c', channel: 3, paths: [...VD.paths, VD.outline], thick: 0.03 });
 const TABLE = Object.freeze({ id: 'board', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4640', pos: [0, 0.4, -0.35], size: [10.4, 4.8, 0.16] });
 /** Lines of light from each tip of A to the same tip of B: the matching that the tree code finds. */
 const LINKS = VA.tipsAt.map((p, i) => [[p[0], p[1], 0.05], [VB.tipsAt[i][0], VB.tipsAt[i][1], 0.05]]);

@@ -54,7 +54,7 @@ function station(x, g, world) {
   const top = 1.5; const len = SPRING(g); const sx = x - 1.25;
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [x, -2.1, 0], size: [4.4, 0.4, 1.8] },
-    { kind: 'tubes', material: 'iron', channel: 2, paths: [[[sx - 0.6, -1.9, 0], [sx - 0.6, top + 0.25, 0], [sx, top + 0.25, 0], [sx, top, 0]]], thick: 0.05 },
+    { kind: 'tubes', straight: true, material: 'iron', channel: 2, paths: [[[sx - 0.6, -1.9, 0], [sx - 0.6, top + 0.25, 0], [sx, top + 0.25, 0], [sx, top, 0]]], thick: 0.05 },
     { kind: 'tubes', material: 'brass', channel: 2, paths: [helix(sx, top, len)], thick: 0.025, g: 260 },
     { kind: 'spheres', material: 'stone', channel: 1, points: [[sx, top - len - 0.3, 0]], radius: 0.3, g: 120 },
     ...board([sx, -1.2, 0.4], [`${N(springReading(1, g))} N`], { h: 0.26, mat: 'iron', ink: 'chalk', pad: 0.4, g: 120 }),

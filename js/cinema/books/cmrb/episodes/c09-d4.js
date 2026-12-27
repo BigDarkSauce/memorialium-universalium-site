@@ -196,7 +196,7 @@ const gbSet = set('gb', (l) => {
     ...[-2.85, 0.85].map((x, i) => ({ id: `gb-wall${'LR'[i]}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5a514a', pos: [x, (FLOOR_TOP + FLOORS[0] + 0.45) / 2, -0.3], size: [0.1, FLOORS[0] + 0.45 - FLOOR_TOP, 1.4], g: 80 })),
     // each layer's two bells in their frames, standing on its floor
     ...FLOORS.slice(0, 5).flatMap((y, i) => [0, 1].flatMap((k) => castBell(`gb-b${i}${k}`, { top: [-1.9 + k * 1.8, y + 0.1, 0], height: 0.32, floorY: y - 0.29, swing: (i < 2 && !mismatch ? 0.35 * Math.sin(l * 2 * Math.PI * 1.2 + k) : i >= 3 && mismatch ? 0.35 * Math.sin(l * 2 * Math.PI * 0.3 + k) : 0) }).pieces)),
-    { id: 'gb-path', kind: 'tubes', material: 'thread', channel: 2, paths: [[[1.2, FLOOR_TOP, 0.4], [1.2, FLOORS[5], 0.4], [1.2, FLOORS[0] + 0.2, 0.4], [0.6, FLOORS[3], 0.4], [0.2, FLOORS[4], 0.4], [-0.2, FLOORS[2], 0.4]]], thick: 0.025, g: 90, from: 2 },
+    { id: 'gb-path', kind: 'tubes', straight: true, material: 'thread', channel: 2, paths: [[[1.2, FLOOR_TOP, 0.4], [1.2, FLOORS[5], 0.4], [1.2, FLOORS[0] + 0.2, 0.4], [0.6, FLOORS[3], 0.4], [0.2, FLOORS[4], 0.4], [-0.2, FLOORS[2], 0.4]]], thick: 0.025, g: 90, from: 2 },
     gauge('gb-win', [2.4, FY, 0.3], 20, { scale: 0.05, mat: 'gold' }),
     gauge('gb-g', [2.9, FY, 0.3], R[0].ms, { scale: 0.05 }),
     gauge('gb-be', [3.4, FY, 0.3], R[2].ms, { scale: 0.025, mat: 'rust', from: 1 }),

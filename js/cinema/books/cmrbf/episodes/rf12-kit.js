@@ -83,7 +83,7 @@ export function marked(id, path, s, o = {}) {
   const trail = range(Math.min(10, Math.floor(Math.max(0, s))) + 1).map((q) => [qAt(path[q], q)[0], qAt(path[q], q)[1], QB.z + 0.11]);
   return [
     { id: `${id}-grain`, float: 'a dyed grain falling between the pegs', kind: 'spheres', material: 'glass', channel: 3, tint: '#3c4fd0', points: [p], radius: 0.035, g: 20, ...sh(o) },
-    ...(trail.length > 1 ? [{ id: `${id}-trail`, float: 'a thread marking the dyed grain\'s path', kind: 'tubes', material: 'thread', channel: 3, tint: '#5a6cf0', paths: [[...trail, p]], thick: 0.008, g: 40, ...sh(o) }] : []),
+    ...(trail.length > 1 ? [{ id: `${id}-trail`, float: 'a thread marking the dyed grain\'s path', kind: 'tubes', straight: true, material: 'thread', channel: 3, tint: '#5a6cf0', paths: [[...trail, p]], thick: 0.008, g: 40, ...sh(o) }] : []),
   ];
 }
 export const binTop = (m, fr) => [binX(m), QB.shelf + QB.slat + 0.08, QB.z + 0.12];

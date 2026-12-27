@@ -57,7 +57,7 @@ function ax(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.1, -0.35], size: [3.8, 4.1, 0.3], g: 360 },
     { kind: 'tubes', material: 'brass', channel: 2, paths: [LEFT, RIGHT], thick: 0.05, g: 300 },
-    { kind: 'tubes', material: 'iron', channel: 2, paths: [[[-0.35, 2.0, -0.15], [-0.1, 1.85, -0.15], [0.05, 1.95, -0.15], [0.12, 1.7, -0.15], [0.35, 1.6, -0.15]]], thick: 0.04, g: 80 },
+    { kind: 'tubes', straight: true, material: 'iron', channel: 2, paths: [[[-0.35, 2.0, -0.15], [-0.1, 1.85, -0.15], [0.05, 1.95, -0.15], [0.12, 1.7, -0.15], [0.35, 1.6, -0.15]]], thick: 0.04, g: 80 },
     cloud('ash', [0, 1.9, 0], [0.7, 0.3, 0.2], { g: 160, k: 0.5 }),
     { kind: 'spheres', material: 'brass', channel: 2, points: [ball], radius: 0.13, g: 60 },
     { kind: 'tubes', material: 'chalk', channel: 2, paths: [[START, [0.5, -1.75, 0], [1.6, -1.85, 0]]], thick: 0.03, g: 60, from: 2 },

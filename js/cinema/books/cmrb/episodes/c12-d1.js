@@ -349,13 +349,15 @@ const ratioAt = (l) => (l >= 34.2 && l < 38.0 ? Math.exp(mix(-0.7, 0.7, clamp01(
 const g1Set = set('g1', (l) => {
   const L = sepAt(l); const q = ratioAt(l); const x0 = 1 / (1 + q); const xL = q / (1 + q); const p = W.peak(L, 1, q);
   const hx = (w, Lh) => [HX + (w / Lh) * 2.4 * HS, HY + Math.max(-0.8, Math.min(0.8, W.h(w, Lh, 1) * 0.28)), 0.05];
+  const pierTop = DY + gw(x0 * 2, xL * 2, L, 1)(L / 2) * 0.7 - 0.03; // just under the ridge's tube at the pier
   return [
     floor('g1-floor', { size: [12, 0.06, 5] }),
     // the dunes and the ridge (equal weights unless the leap is shown), the stone notch at a saddle
     dune('g1-d0', -3.2, 0.6, 0.6, { s: 1, y0: DY, z: -0.5, g: 400, to: 5 }),
     ridge('g1-ridge', gw(x0 * 2, xL * 2, L, 1), { w0: -1.6, w1: L + 1.6, x0: -3.6, s: 0.8, y0: DY, scale: 0.7, z: 0.2, from: 5, thick: 0.03 }),
     ...needle('g1-n', -3.6 + p.w * 0.8, { x0: -3.6 - 1.3, x1: -3.6 + 4.1 * 0.8, z: 0.55, h: 0.4, from: 5 }),
-    { id: 'g1-pier', kind: 'slab', material: 'stone', channel: 1, tint: '#7a6f62', pos: [-3.6 + (L / 2) * 0.8, DY + 0.15, -0.2], size: [0.2, 0.3, 0.2], g: 60, from: 5 },
+    // the pier stands on the floor under the back of the ridge's middle and holds it up, clear of the notch in front (it stood behind the ridge, which hovered)
+    { id: 'g1-pier', kind: 'slab', material: 'stone', channel: 1, tint: '#7a6f62', pos: [-3.6 + (L / 2) * 0.8, (FT + pierTop) / 2, 0.152], size: [0.14, pierTop - FT, 0.068], g: 60, from: 5 },
     ...(p.saddle !== null ? [{ id: 'g1-notch', kind: 'slab', material: 'stone', channel: 3, pos: [-3.6 + p.saddle * 0.8, DY + W.Gw(p.saddle, x0 * 2, xL * 2, L, 1) * 0.7 - 0.04, 0.25], rot: [0, 0, Math.PI / 4], size: [0.12, 0.12, 0.12], g: 30, from: 5 }] : []),
     // the plotter: h(w) for L = 1, 1.5, 2, 2.5 as chalk and glass rods, drawn on a board
     ...chalkBoard('g1-board', HX + 1.2 * HS, -0.85, 2.4 * HS + 0.8, 1.9, -0.06, { from: 3 }),

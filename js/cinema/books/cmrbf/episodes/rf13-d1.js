@@ -76,7 +76,7 @@ const stallsSet = set('ms', (l) => {
     ...ST_X.flatMap((cx, i) => stall(`ms-st${i}`, cx, 0.25, 0.12 * x[i], clampT((0.06 - x[2]) / 0.05, 0, 1) * (i === 2 ? 1 : 0), { tint: TINTS[i] })),
     ...priceBoard('ms-pb', -3.6, -0.75, `price ${F(P, 2)}`),
     ...plotBoard('ms'), baseLine('ms-base'),
-    ...(b >= 3 ? mktCurves(t).map((pts, i) => curve(`ms-x${i}`, pts, i === 0 ? { material: 'brass', thick: 0.012 } : i === 1 ? { material: 'thread', tint: '#5a8ad0', thick: 0.01 } : { thick: 0.007 })) : []),
+    ...(b >= 3 ? mktCurves(t).map((pts, i) => curve(`ms-x${i}`, pts, { straight: true, ...(i === 0 ? { material: 'brass', thick: 0.012 } : i === 1 ? { material: 'thread', tint: '#5a8ad0', thick: 0.01 } : { thick: 0.007 }) })) : []),
     ...(b >= 4 ? [curve('ms-p', [[0, 0.9 * M.pv], [1, 0.9 * M.pv]], { straight: true, thick: 0.006, material: 'thread', tint: '#e0b04a' })] : []),
     above('ms-r0', `t = ${F(t, 1)}`, 0),
     above('ms-r1', `supplies (${x.map((v) => F(v, 2)).join(', ')})`, 1),

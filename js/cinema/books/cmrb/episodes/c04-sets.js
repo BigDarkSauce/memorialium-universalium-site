@@ -188,8 +188,8 @@ const cisternSet = set('cs', (l) => {
       { text: 'y* = AB / (A + S)', from: 2 },
       { text: 'T* = S·y* = ABS / (A + S)', from: 3 },
     ], { h: 0.26 }),
-    { id: 'cs-axes', kind: 'tubes', material: 'iron', channel: 1, paths: [[[G0[0], G0[1] + 1.55, 0.05], [G0[0], G0[1], 0.05], [G0[0] + GW, G0[1], 0.05]]], thick: 0.02, straight: true, g: 50, from: 3 },
-    trace('cs-trace', (x) => at(V.GATE_RUN, 'T', x), { x0: 0, x1: 10, xNow: l < RUN0 ? 0 : t, n: 60, map: mapT, from: 3, alpha: win(l, RUN0, RUN0 + 0.6) }),
+    { id: 'cs-axes', float: 'the axes of the plot of T over the run: a chart drawn in the air', kind: 'tubes', material: 'iron', channel: 1, paths: [[[G0[0], G0[1] + 1.55, 0.05], [G0[0], G0[1], 0.05], [G0[0] + GW, G0[1], 0.05]]], thick: 0.02, straight: true, g: 50, from: 3 },
+    { ...trace('cs-trace', (x) => at(V.GATE_RUN, 'T', x), { x0: 0, x1: 10, xNow: l < RUN0 ? 0 : t, n: 60, map: mapT, from: 3, alpha: win(l, RUN0, RUN0 + 0.6) }), float: 'the computed trace of T, plotted over its axes' },
   ];
 }, (l, end) => {
   const t = simC(l); const S = l < RUN0 ? 1 : at(V.GATE_RUN, 'S', t); const y = l < RUN0 ? V.GATE_LOW.y : at(V.GATE_RUN, 'y', t); const T = S * y;

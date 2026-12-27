@@ -66,7 +66,7 @@ const threeAttentions = set('ta', (l) => {
     { id: 'ta-lamp-shade', kind: 'bowl', material: 'brass', channel: 2, pos: [LAMP_X, 1.25, 0.1], rot: [Math.PI, 0, 0], radius: 0.24, depth: 0.2, g: 60 },
     { ...cloud('light', [LAMP_X, -0.3, 0.2], [1.25, 2.4, 0.85], { g: 420, k: 0.9, from: 2 }), id: 'ta-beam' },
     ...waxShape('ta-obj2', [TH_X, 0], [1.5, 0.3, 0.9], { lit: 0.4, glow: false }),
-    { id: 'ta-thread', kind: 'tubes', material: 'thread', channel: 3, tint: '#f6dc8e', paths: [outline], thick: 0.02, g: 120, k: 0.6 + glowRun, from: 3 },
+    { id: 'ta-thread', kind: 'tubes', straight: true, material: 'thread', channel: 3, tint: '#f6dc8e', paths: [outline], thick: 0.02, g: 120, k: 0.6 + glowRun, from: 3 },
     { ...trail('light', lit.length > 1 ? lit : [outline[0], outline[0]], { g: 260, jitter: 0.04, from: 3 }), id: 'ta-glow' },
     { ...txt('stencil', [ST_X, FY + 0.15, 1.2], { h: 0.24, ink: 'gold', font: 'serif' }), id: 'ta-n0' },
     { ...txt('lamp', [LAMP_X, FY + 0.15, 1.2], { h: 0.24, ink: 'gold', font: 'serif', from: 2 }), id: 'ta-n1' },

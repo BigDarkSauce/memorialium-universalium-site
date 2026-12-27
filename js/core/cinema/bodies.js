@@ -21,7 +21,7 @@ export const KINDS = Object.freeze({
   water: Object.freeze({ materials: ['water', 'mercury', 'honey', 'ink'], params: ['radius', 'ripples'], says: 'a liquid surface with waves, ripples and reflections' }),
   tubes: Object.freeze({ materials: ['root', 'wood', 'thread', 'iron', 'brass', 'chalk', 'leaf'], params: ['paths', 'thick'], says: 'roots, cords, wires or (straight) rails and frames along paths' }),
   grid: Object.freeze({ materials: ['iron', 'brass', 'root', 'wood'], params: ['xs', 'ys', 'z', 'thick'], says: 'a mesh, a sieve, a lattice' }),
-  band: Object.freeze({ materials: ['thread', 'brass', 'gold', 'iron', 'root', 'wood', 'leaf', 'chalk', 'wax', 'glass'], params: ['path', 'width', 'twist', 'closed'], says: 'a flat ribbon, tape or strip along a path, twisted by half turns' }),
+  band: Object.freeze({ materials: ['thread', 'brass', 'gold', 'iron', 'root', 'wood', 'leaf', 'chalk', 'wax', 'glass'], params: ['path', 'width', 'twist', 'closed', 'flat'], says: 'a flat ribbon, tape or strip along a path, twisted by half turns' }),
   lens: Object.freeze({ materials: ['glass', 'ice'], params: ['pos', 'radius', 'thick', 'rot'], says: 'a lens, a pane of curved glass, a drop seen side on' }),
   // Shapes for built things (js/core/cinema/props.js): most made objects are turned, cut from plate, or linked.
   lathe: Object.freeze({ materials: [...METAL, 'stone', 'wood', 'glass', 'ice', 'wax', 'chalk', 'earth'], params: ['pos', 'profile', 'rot'], says: 'a turned part: a bell, a pillar, a pan, a jar, a cone, a cylinder; profile [[radius, height]...] from the foot up' }),

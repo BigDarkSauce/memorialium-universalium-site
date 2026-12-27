@@ -61,7 +61,7 @@ function links() {
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.2, 0], size: [7, 0.2, 2.6], g: 200 },
     ...chain(-1.4, BOOK, BOOK_RULES, { fixed: 2 }),
     ...chain(1.6, SHORT, SHORT_RULES, { from: 1 }),
-    { kind: 'tubes', material: 'chalk', channel: 2, paths: [SLOT.map(([x, y, z]) => [x + 0, y + 0.2, z])], thick: 0.02, g: 60, from: 2 },
+    { kind: 'tubes', straight: true, material: 'chalk', channel: 2, paths: [SLOT.map(([x, y, z]) => [x + 0, y + 0.2, z])], thick: 0.02, g: 60, from: 2 },
     { kind: 'text', text: 'MU', pos: [1.6, -1.55, 0.62], height: 0.26, material: 'chalk', channel: 3, from: 2, alpha: 0.5 },
   ];
 }

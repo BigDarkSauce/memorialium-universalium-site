@@ -168,13 +168,13 @@ const OUT = [0, 72, 144, 216, 288].map((a) => [Math.cos((a * Math.PI) / 180) * 2
 const ring = (id, c, r, mat = 'brass', o = {}) => ({ id, kind: 'band', material: mat, channel: 1, path: Array.from({ length: 33 }, (_, j) => [c[0] + r * Math.cos((2 * Math.PI * j) / 32), c[1], c[2] + r * Math.sin((2 * Math.PI * j) / 32)]), width: 0.1, closed: true, g: 60, ...o });
 const modules = set('gm', (l) => {
   const turn = l * 0.4; const out = [ground('gm-floor', { tint: '#3a3430' })];
-  const C = [-2.0, FLOOR_Y + 0.25, -0.6];
+  const C = [-2.0, FLOOR_Y + 0.13, -0.6]; // the hoops (bands 0.1 wide, upright) stand on the ground's drawn top
   out.push(ring('gm-hd', C, 0.55));
   out.push({ id: 'gm-needle', kind: 'bar', material: 'iron', channel: 2, a: [C[0] - 0.45 * Math.cos(turn), C[1] + 0.05, C[2] - 0.45 * Math.sin(turn)], b: [C[0] + 0.45 * Math.cos(turn), C[1] + 0.05, C[2] + 0.45 * Math.sin(turn)], thick: 0.05, g: 30 });
   OUT.forEach(([dx, dz], i) => {
-    const c = [C[0] + dx, FLOOR_Y + 0.2, C[2] + dz];
+    const c = [C[0] + dx, FLOOR_Y + 0.13, C[2] + dz];
     out.push(ring(`gm-c${i}`, c, 0.32, 'brass', { from: 1 }));
-    out.push({ id: `gm-rein${i}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[C[0], C[1] + 0.1, C[2]], [c[0], c[1] + 0.1, c[2]]]], thick: 0.015, g: 30, straight: true, from: 1 });
+    out.push({ id: `gm-rein${i}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[C[0] + 0.55 * dx / Math.hypot(dx, dz), C[1] + 0.015, C[2] + 0.55 * dz / Math.hypot(dx, dz)], [c[0], c[1] + 0.015, c[2]]]], thick: 0.015, g: 30, straight: true, from: 1 });
   });
   // the module spacings: predicted 2s/√3 against the book's learned values, as brass columns
   const cols = [

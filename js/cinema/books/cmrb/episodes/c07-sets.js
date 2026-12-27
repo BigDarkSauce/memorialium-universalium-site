@@ -215,7 +215,7 @@ const endCutsSet = set('ec', (l) => {
   for (let d = 1; d <= 3; d++) out.push({ id: `ec-inh${d}`, kind: 'bar', material: 'rust', channel: 2, a: [-1.75, yOf(V.CUT_LINE_P.to) - 0.05, 0.1], b: [SX - ARM - 0.05, yOf(V.CUT_LINE_P.to + d) + 0.05, 0.1], thick: 0.012, g: 16, from: 1 });
   // the end cut: a short iron bar across the line's end, its ends splayed (orientational fuzziness)
   const ey = yOf(V.CUT_LINE_P.to + 1);
-  out.push({ id: 'ec-cut', kind: 'tubes', material: 'iron', channel: 3, paths: [[[-2.75, ey + 0.08, -0.3], [-2.6, ey, -0.3], [-2.2, ey, -0.3], [-2.05, ey - 0.08, -0.3]], [[-2.75, ey - 0.08, -0.3], [-2.6, ey, -0.3]], [[-2.2, ey, -0.3], [-2.05, ey + 0.08, -0.3]]], thick: 0.035, g: 60, from: 3 });
+  out.push({ id: 'ec-cut', float: 'the end cut drawn across the end of the ink line: a mark of where the line stops, not a thing', kind: 'tubes', material: 'iron', channel: 3, paths: [[[-2.75, ey + 0.08, -0.3], [-2.6, ey, -0.3], [-2.2, ey, -0.3], [-2.05, ey - 0.08, -0.3]], [[-2.75, ey - 0.08, -0.3], [-2.6, ey, -0.3]], [[-2.2, ey, -0.3], [-2.05, ey + 0.08, -0.3]]], thick: 0.035, g: 60, from: 3 });
   out.push(...slate('ec-slate', [2.75, 1.0, -0.3], [
     { text: 'stage 1: wᵥ = [T + g·c − k·N]⁺', from: 1 },
     { text: 'stage 2: yₕ = [wₕ − wᵥ]⁺', from: 2 },

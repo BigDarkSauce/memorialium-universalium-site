@@ -144,7 +144,7 @@ const backprop = set('bp', (l) => {
   out.push({ id: 'bp-back', kind: 'slab', material: 'stone', channel: 1, tint: '#3d3934', pos: [BACK[0], (F + 0.01 + WT) / 2, BACK[2]], size: [1.6, WT - F - 0.01, 0.15], g: 120 });
   out.push({ id: 'bp-hall', kind: 'slab', material: 'stone', channel: 1, tint: '#22252a', pos: [HALL[0] - 0.6, (F + 0.01 + WT) / 2, -0.5], size: [2.2, WT - F - 0.01, 0.1], g: 120 });
   const p = ferry(l); out.push({ id: 'bp-card', float: 'a weight card carried from the back room to the hall', kind: 'slab', material: 'chalk', channel: 2, tint: '#efe6d2', pos: [BACK[0] + 0.9 + (HALL[0] - 1.4 - BACK[0]) * p, -0.4 + 0.3 * Math.sin(Math.PI * p), 0.3], size: [0.4, 0.26, 0.02], g: 30 });
-  out.push({ ...line([[BACK[0] + 0.9, F + 0.04, 0.6], [HALL[0] - 1.0, F + 0.04, 0.6], [HALL[0] - 1.2, F + 0.04, 0.45]], { mat: 'chalk', tint: '#ff9a4a', g: 60 }), id: 'bp-arrow' }); // chalked on the floor
+  out.push({ ...line([[BACK[0] + 0.9, F + 0.04, 0.6], [HALL[0] - 1.0, F + 0.04, 0.6], [HALL[0] - 1.2, F + 0.04, 0.45]], { mat: 'chalk', tint: '#ff9a4a', g: 60 }), straight: true, id: 'bp-arrow' }); // chalked on the floor
   out.push(column(HALL[0] + 0.6, F, accA(l) * 0.025, 0.4, { mat: 'iron', g: 40 }), column(HALL[0] + 1.0, F, accB(l) * 0.025, 0.4, { mat: 'brass', g: 40 }));
   const n = holes(l); const xs = Array.from({ length: Math.max(2, n + 1) }, (_, i) => i * 0.32 - 1.2 + 3.0 + 0.6); out.push({ id: 'bp-holes-grid', kind: 'grid', material: 'brass', channel: 1, pos: [0, 0.3, -0.3], xs, ys: [-0.5, 0, 0.5], z: 0, thick: 0.03, g: 160 });
   [xs[0], xs.at(-1)].forEach((x, k) => out.push({ id: `bp-holes-leg${k}`, kind: 'bar', material: 'brass', channel: 1, a: [x, F + 0.02, -0.3], b: [x, -0.2, -0.3], thick: 0.03, g: 12 }));

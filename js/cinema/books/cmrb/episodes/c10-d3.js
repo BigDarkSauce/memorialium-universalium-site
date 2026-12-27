@@ -181,7 +181,7 @@ const contours = set('sc', (l) => {
     { id: 'sc-leak', kind: 'water', material: 'water', channel: 3, pos: [2.2, UP + 0.02, -0.5], radius: 1.3, ripples: 0, g: 80, from: 1, alpha: 0.6 },
     // the lower terrace: copies of the near walls fade; a hidden wall completes
     ...[-3.2, -1.2].map((x, i) => ({ id: `sc-c${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#7a7168', pos: [x, FY + 0.12, 1.1], size: [0.1, 0.24, 0.9], g: 30, from: 3, alpha: 1 - raise })),
-    { id: 'sc-hid', kind: 'bar', material: 'chalk', channel: 2, a: [-3.6, FY + 0.15, 1.1], b: [-3.6 + 3.0 * complete, FY + 0.15, 1.1], thick: 0.03, g: 40, from: 4 },
+    { id: 'sc-hid', kind: 'bar', material: 'chalk', channel: 2, a: [-3.6, FY + 0.03, 1.1], b: [-3.6 + 3.0 * complete, FY + 0.03, 1.1], thick: 0.03, g: 40, from: 4 },
     { ...curve(V.CLOSED.S.map((s, i) => [CX(i), 0.9 + SY * s, -1.3]), { mat: 'brass', thick: 0.025, from: 2 }), id: 'sc-sc', float: 'a plotted profile of the filled-in surface' },
     { ...curve(V.OPEN.S.map((s, i) => [CX(i) + 0.0, 0.9 + SY * s, -1.35]), { mat: 'chalk', thick: 0.02, from: 2 }), id: 'sc-so', float: 'a plotted profile of the filled-in surface' },
     { id: 'sc-rims', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: V.CLOSED.rims.map((c, k) => [CX(k ? 16 : 7), 0.9 + SY * 100 + 0.12, -1.3]), g: 30, from: 2, float: 'the rims marked on the plotted profile' },
@@ -202,7 +202,7 @@ const explore = set('ex', (l) => {
   const done = visitAt(l); const pts = V.QUAD.map(QX); const target = done > 0 ? pts[V.VISITS[Math.min(3, done - 1)]] : null;
   const out = [
     table('ex-table', [0, 0], 7.0, 3.4, { tint: '#262126' }),
-    { id: 'ex-out', kind: 'tubes', material: 'chalk', channel: 1, tint: '#efe6cf', paths: [[...pts, pts[0]]], thick: 0.025, g: 120 },
+    { id: 'ex-out', kind: 'tubes', straight: true, material: 'chalk', channel: 1, tint: '#efe6cf', paths: [[...pts, pts[0]]], thick: 0.025, g: 120 },
     { id: 'ex-wax', kind: 'slab', material: 'wax', channel: 1, tint: '#d8c49a', pos: [-0.4, FY + 0.03, 0.0], size: [2.6, 0.03, 1.6], g: 80, k: 0.4 },
     ...cloth('ex-cloth', [{ c: [-0.4, 0.0], w: 3.4, d: 2.0, top: FY + 0.1 }], [l < 22.4 ? 0.35 : 0.35 * (1 - win(l, 26.0, 27.0))], { Y: 0.8, from: 3 }),
   ];

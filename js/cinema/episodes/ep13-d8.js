@@ -56,7 +56,7 @@ const THINGS = [
 const TY = -1.3; const TZ = 0.4;
 const thingProps = [
   { id: 'phono', kind: 'disc', material: 'brass', pos: [-3.2, TY + 0.35, TZ], radius: 0.45, thick: 0.4, n: 260 },
-  { id: 'record', kind: 'disc', material: 'iron', pos: [-1.9, TY + 0.5, TZ], radius: 0.5, thick: 0.05, n: 240 },
+  { id: 'record', kind: 'disc', material: 'iron', pos: [-1.9, TY + 0.4, TZ], radius: 0.5, thick: 0.05, n: 240 },
   { id: 'arm', kind: 'bar', material: 'brass', a: [-1.0, TY, TZ], b: [-0.4, TY + 0.9, TZ], thick: 0.05, n: 120 },
   { id: 'print', kind: 'slab', material: 'chalk', pos: [0.6, TY + 0.45, TZ], size: [0.8, 0.9, 0.05], n: 200 },
   { id: 'shards', kind: 'spheres', material: 'glass', channel: 3, points: [[1.6, TY + 0.1, TZ], [1.85, TY + 0.15, TZ + 0.1], [2.0, TY + 0.08, TZ - 0.1]], radius: 0.1, n: 90 },

@@ -172,7 +172,7 @@ const regSet = set('rg', (l) => {
     // the G-wave preview: two dunes at the embers, the ridge, a needle at its summit
     dune('rg-d0', PX, 0.9, previewK, { s: PS, y0: FY + 0.05, z: -0.3, g: 600, from: 2 }),
     dune('rg-dL', PX + previewL * PS, 0.9, previewK, { s: PS, y0: FY + 0.05, z: -0.3, g: 600, from: 2 }),
-    ridge('rg-ridge', gw(pv.x0, pv.xL, previewL, previewK), { w0: -1.6, w1: previewL + 1.6, x0: PX, s: PS, y0: FY + 0.05, scale: 1.1, z: 0.2, from: 2, alpha: show ? 1 : 0 }),
+    { ...ridge('rg-ridge', gw(pv.x0, pv.xL, previewL, previewK), { w0: -1.6, w1: previewL + 1.6, x0: PX, s: PS, y0: FY + 0.05, scale: 1.1, z: 0.2, from: 2, alpha: show ? 1 : 0 }), float: 'the brass profile of the two dunes\' sum, drawn in front of them' },
     ...needle('rg-ndl', PX + pv.w * PS, { x0: PX - 1.6, x1: PX + (previewL + 1.6) * PS, z: 0.55, from: 2 }),
     ...slate('rg-gw-slate', [3.9, 0.6, -0.7], [
       { text: 'G = x0 g(w) + xL g(w − L)', from: 2 },

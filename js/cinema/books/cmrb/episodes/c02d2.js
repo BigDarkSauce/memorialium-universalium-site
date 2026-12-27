@@ -245,7 +245,7 @@ const a1 = set('k1', (l) => {
   out.push({ kind: 'slab', material: 'glass', channel: 1, pos: [TANK[0], F + 1.15, 0], size: [1.4, 2.3, 1.0], g: 160 });
   out.push({ kind: 'water', material: 'water', channel: 2, pos: [TANK[0], Math.min(lv(addLevel(l)), BRIM + 0.4), 0], radius: 0.5, g: 120 });
   out.push(cloud('water', [TANK[0] + 0.9, F + 0.05, 0.3], [0.9, 0.05, 0.8], { g: 200, k: 0.9 }));
-  [[-3.6, 1.9], [-3.6, 0.9], [0.4, 1.9]].forEach(([x, y], i) => out.push({ kind: 'tubes', material: 'iron', channel: 1, paths: [[[x, y, 0], [TANK[0] + (x < 0 ? -0.5 : 0.5), y, 0], [TANK[0] + (x < 0 ? -0.5 : 0.5), F + 2.4, 0]]], thick: 0.06, g: 80, ...(i === 2 ? { tint: '#5a6a7a' } : {}) }));
+  [[-3.6, 1.9], [-3.6, 0.9], [0.4, 1.9]].forEach(([x, y], i) => out.push({ kind: 'tubes', straight: true, material: 'iron', channel: 1, paths: [[[x, y, 0], [TANK[0] + (x < 0 ? -0.5 : 0.5), y, 0], [TANK[0] + (x < 0 ? -0.5 : 0.5), F + 2.4, 0]]], thick: 0.06, g: 80, ...(i === 2 ? { tint: '#5a6a7a' } : {}) }));
   out.push({ kind: 'bar', material: 'iron', channel: 1, a: [TANK[0] + 0.7, F + 0.3, 0], b: [TANK[0] + 1.3, F + 0.1, 0], thick: 0.05, g: 30 });
   out.push(...slate([0.9, 2.55, -0.4], ['dxᵢ/dt = −Aᵢ·xᵢ', '  + Σⱼ fⱼ(xⱼ)·Bⱼᵢ·zⱼᵢ', '  − Σⱼ gⱼ(xⱼ)·Cⱼᵢ·Zⱼᵢ', '  + Iᵢ'],
     { id: 'k1-law', h: 0.18, pad: 0.4, alphas: [1, win(l, 9.6, 10.6), win(l, 18.8, 19.8), win(l, 18.8, 19.8)] }));

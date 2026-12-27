@@ -11,6 +11,8 @@ import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { set, lab, win, ease, txt, slateOn, floor, FLOOR_Y, FT, cistern, millraces, stopwatch, plot, flame, cloud, trail, cam, phonedAt, chalkBoard, shelf } from './c11-kit.js';
 import * as V from './c11-values.js';
 import { PROOFS as ALL } from './c11-rigor.js';
+// A plot's line runs point to point between its computed values (a smooth curve would invent values between them).
+const straightCurve = (p) => (p?.kind === 'tubes' && /-cv$/.test(p.id ?? '') ? { ...p, straight: true } : p);
 
 const { f3, f2, f1, f0 } = V;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -170,8 +172,8 @@ const illusory = set('ic', (l) => {
     ...blades('real', Array.from({ length: N9 }, (_, i) => PX('real', i))),
     ...blades('ill', [PX('ill', 0), PX('ill', N9 - 1)]),
     ...chalkBoard('ic-pb', [0.05, -1.15, 0.5], [3.7, 1.3], { from: 5 }),
-    ...plot('ic-pi', [-1.6, -1.75, 0.57], { w: 3.2, h: 1.0, data: V.ILL.map((r) => [r.duration, r.illusory]), xr: [0, 200], yr: [0, 300], from: 5 }),
-    ...plot('ic-pr', [-1.6, -1.75, 0.57], { w: 3.2, h: 1.0, data: V.ILL.map((r) => [r.duration, r.real]), xr: [0, 200], yr: [0, 300], mat: 'iron', beads: false, from: 5 }).slice(1),
+    ...plot('ic-pi', [-1.6, -1.75, 0.57], { w: 3.2, h: 1.0, data: V.ILL.map((r) => [r.duration, r.illusory]), xr: [0, 200], yr: [0, 300], from: 5 }).map(straightCurve),
+    ...plot('ic-pr', [-1.6, -1.75, 0.57], { w: 3.2, h: 1.0, data: V.ILL.map((r) => [r.duration, r.real]), xr: [0, 200], yr: [0, 300], mat: 'iron', beads: false, from: 5 }).slice(1).map(straightCurve),
     { id: 'ic-pk', ...txt(`peak ${f1(V.PEAK.T)} ms at ${f0(V.PEAK.duration)} ms`, [0.0, -0.25, 0.62], { h: 0.15, from: 5 }) },
     ...slateOn('ic-f', [3.6, -1.3, -0.3], V.FORM.map((v, k) => `${[10, 20, 50][k]} ms: strength ${f3(v)}`), { h: 0.14, from: 4 }),
   ];

@@ -200,7 +200,7 @@ const SETS = {
     });
     for (let k = 1; k < SNAP.length; k += 1) {
       const d0 = DEPTHS[k - 1]; const d1 = DEPTHS[k]; const side = STORY[k - 1].op === 'side';
-      out.push({ id: `st-seg${k}`, kind: 'tubes', material: 'thread', ...(side ? { tint: '#e0603a' } : {}), channel: 2, paths: [[[LX(k - 1), LY(d0), 0], [LX(k), LY(d0), 0], ...(d1 !== d0 ? [[LX(k), LY(d1), 0]] : [])]], thick: 0.03, from: k, g: 90, float: LINE });
+      out.push({ id: `st-seg${k}`, kind: 'tubes', straight: true, material: 'thread', ...(side ? { tint: '#e0603a' } : {}), channel: 2, paths: [[[LX(k - 1), LY(d0), 0], [LX(k), LY(d0), 0], ...(d1 !== d0 ? [[LX(k), LY(d1), 0]] : [])]], thick: 0.03, from: k, g: 90, float: LINE });
     }
     out.push({ id: 'st-reads', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: STORY.map((e, k) => (e.reads ? [LX(k + 1), LY(DEPTHS[k + 1]), 0.05] : null)).filter(Boolean), from: 4, g: 40, float: LINE });
     return out;

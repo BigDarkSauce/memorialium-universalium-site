@@ -115,7 +115,7 @@ const gardens = set('gd', (l) => {
     const pipe = [[CIS.x + (x < 0 ? -1 : 1) * (CIS.w / 2 + 0.09), CIS.base + 0.3, CIS.z + 0.2 * (Math.abs(x) > 2 ? 1 : -1)], [x, CIS.base + 0.3, -0.55], [x, 0.66, -0.55]];
     out.push({ id: `gd-bed${b}-wall`, kind: 'slab', material: 'stone', channel: 1, pos: [x, (GY + 0.05 + FLOOR_TOP) / 2, 0.5], size: [2.0, GY + 0.05 - FLOOR_TOP, 0.1], g: 60, k: 0.45 });
     out.push({ id: `gd-bed${b}-soil`, kind: 'slab', material: 'stone', channel: 1, tint: '#6b5442', pos: [x, (SOIL_TOP + FLOOR_TOP) / 2, -0.005], size: [2.0, SOIL_TOP - FLOOR_TOP, 0.9], g: 60, k: 0.4 });
-    out.push({ id: `gd-v${b}-pipe`, kind: 'tubes', material: 'iron', channel: 1, paths: [pipe], thick: 0.025, g: 50 });
+    out.push({ id: `gd-v${b}-pipe`, kind: 'tubes', straight: true, material: 'iron', channel: 1, paths: [pipe], thick: 0.025, g: 50 });
     out.push({ id: `gd-v${b}-plate`, kind: 'slab', material: 'iron', channel: 1, pos: [x, 0.25, -0.58], size: [0.75, 0.75, 0.05], g: 50 });
     out.push({ id: `gd-v${b}-f1`, ...curve(valveCurve(BEDS_1[b].f), { mat: 'brass', thick: 0.025, pos: [x, 0.25, -0.53], to: 2, g: 60 }) });
     out.push({ id: `gd-v${b}-f2`, ...curve(valveCurve(BEDS_2[b].f), { mat: 'brass', thick: 0.025, pos: [x, 0.25, -0.53], from: 2, g: 60 }) });

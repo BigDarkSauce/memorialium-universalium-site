@@ -21,9 +21,11 @@ const FRAMES = [
 const CLOTH_Y = -1.6;
 function cloth(fr, from) {
   const xs = Array.from({ length: 17 }, (_, i) => fr.x - 0.9 + (1.8 * i) / 16);
-  if (fr.cloth === 'beads') return [{ id: `lm-cl-${fr.cloth}`, kind: 'spheres', material: 'glass', channel: 3, radius: 0.09, points: Array.from({ length: 7 }, (_, i) => [fr.x - 0.75 + 0.25 * i, CLOTH_Y, 0.25]), g: 50, from }];
+  if (fr.cloth === 'beads') return [{ id: `lm-cl-${fr.cloth}`, kind: 'spheres', material: 'glass', channel: 3, radius: 0.09, points: Array.from({ length: 7 }, (_, i) => [fr.x - 0.75 + 0.25 * i, FT + 0.09, 0.25]), g: 50, from }]; // the beads lie on the floor
   const y = fr.cloth === 'wave' ? (x, i) => CLOTH_Y + 0.16 * Math.sin(i * 1.3) : (x, i) => CLOTH_Y - 0.12 + 0.28 * Math.exp(-(((i - 8) / 4) ** 2)) + 0.06 * Math.sin(i);
-  return [{ id: `lm-cl-${fr.cloth}`, ...tube(xs.map((x, i) => [x, y(x, i), 0.25]), { mat: 'thread', thick: 0.03, tint: fr.tint, from }) }];
+  // the cloth stands on the floor at its lowest point (it was hovering a little above it)
+  const drop = FT + 0.03 - Math.min(...xs.map((x, i) => y(x, i)));
+  return [{ id: `lm-cl-${fr.cloth}`, ...tube(xs.map((x, i) => [x, y(x, i) + drop, 0.25]), { mat: 'thread', thick: 0.03, tint: fr.tint, from }) }];
 }
 const loomScene = set('lm', (l) => {
   const u = (l * 0.22) % 1; const restring = win(l, 25.6, 27.0);
