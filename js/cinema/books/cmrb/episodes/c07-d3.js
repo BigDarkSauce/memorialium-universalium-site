@@ -15,7 +15,13 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { set, lab, win, at as cam, every } from '../../../episodes/ep01-parts.js';
 import * as K from '../../../../core/cmrb/boundary.js';
 import * as C from '../../../../core/cmrb/c07-boundary.js';
-import { floor, slate, curve, FLOOR_Y } from './c04-parts.js';
+import { floor, slate, curve, FLOOR_Y, phonedAt } from './c04-parts.js';
+import { easel } from './c09-kit.js';
+import { chalkBoard } from './c03-kit.js';
+
+const FT = FLOOR_Y + 0.03; // the floor slab's upper face
+/** A panel's easel: two posts and a ledge to the floor (c09 kit). */
+const stand = (id, pos, size, o = {}) => easel(id, { x: [pos[0] - size[0] / 2, pos[0] + size[0] / 2], y: [pos[1] - size[1] / 2, pos[1] + size[1] / 2], z: pos[2], d: size[2], floorY: FT, ...o });
 import { f2, f3, TJ, TISSUE, CLOSED, OPEN, FUSE, PRUNE } from './c07-values.js';
 
 const FUSE_L = '1.0'; const FUSE_R = '0.6'; // the inputs of the worked fusion, as fuse(1.0, 0.6) in ./c07-values.js
@@ -37,7 +43,7 @@ export const PLAY = Object.freeze({
         { at: 28.4, say: 'Draw a black line on the border: the green lands in the line, lost.' },
         { at: 32.6, say: 'Every line has two sides: lines are thick.' },
       ],
-      camera: [cam(0, [0.0, 0.7, 9.2], [0.0, 0.2, 0], 9), cam(18, [0.4, 0.6, 9.0], [0.2, 0.0, 0], 9), cam(36, [0.0, 0.7, 9.2], [0.0, 0.1, 0], 9)],
+      camera: phonedAt([cam(0, [0.0, 0.7, 9.2], [0.0, 0.2, 0], 9), cam(18, [0.4, 0.6, 9.0], [0.2, 0.0, 0], 9), cam(36, [0.0, 0.7, 9.2], [0.0, 0.1, 0], 9)], [[0, [-2.2, 0.4, 0], 3.8], [22, [1.8, 0, 0], 3.8], [32.6, [0, 0.3, 0], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 10.0, dur: 1.4, stagger: 0.3 }, { at: 19.2, dur: 2.0, stagger: 0.4, lift: 0.4 }, { at: 28.6, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our toys: poles capped at 1, tonic 1, inhibition 0.8', up: 0.86 },
     },
@@ -52,7 +58,7 @@ export const PLAY = Object.freeze({
         { at: 24.2, say: 'With the binocular edge, the outline closes at one depth only.' },
         { at: 29.0, say: 'There the red fills in; on every other pane it runs off.' },
       ],
-      camera: [cam(1.5, [6.2, 1.6, 6.4], [0.4, 0.1, 0], 9.5), cam(20, [5.4, 1.4, 7.0], [0.4, 0.1, 0], 9.5), cam(34, [4.8, 1.3, 7.4], [0.4, 0.1, 0], 9.5)],
+      camera: phonedAt([cam(1.5, [6.2, 1.6, 6.4], [0.4, 0.1, 0], 9.5), cam(20, [5.4, 1.4, 7.0], [0.4, 0.1, 0], 9.5), cam(34, [4.8, 1.3, 7.4], [0.4, 0.1, 0], 9.5)], [[0, [0.4, 0.2, 0], 5.6], [14.6, [3, 1.7, 0], 2.6], [19.6, [0.4, 0.2, 0], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.8, dur: 1.6, stagger: 0.3 }, { at: 19.8, dur: 1.6, stagger: 0.3 }, { at: 28.4, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our ring of 24 cells; our midpoint rule', up: 0.86 },
     },
@@ -61,15 +67,15 @@ export const PLAY = Object.freeze({
       beats: [
         { at: 0.4, say: 'Surface contours arise where filled-in colour changes: at closed boundaries.', concept: 'surface contours' },
         { at: 5.0, say: 'Fed back, they strengthen their boundary and prune its copies farther back.' },
-        { at: 9.6, say: 'Pruning where S·e^(−d/λ) > θ; divide by S, take logarithms.' },
+        { at: 9.6, say: 'Pruning where S·exp(−d/λ) > θ; divide by S, take logarithms.' },
         { at: 14.4, say: 'Multiply by −λ, which flips the sign: d < λ·ln(S/θ).' },
         { at: 19.0, say: `S = 2 prunes to ${f3(PRUNE.dim)}; S = 4 to ${f3(PRUNE.bright)}, twice as deep.` },
         { at: 24.0, say: 'The brighter square clears more behind it, so it looks closer.' },
         { at: 28.6, say: 'Three rectangles: the front bar closes, its copies go, the back one completes.' },
       ],
-      camera: [cam(1.5, [6.0, 1.8, 6.0], [0.6, 0.0, -1.0], 10), cam(20, [5.2, 1.4, 7.0], [0.8, 0.0, -0.8], 10), cam(36, [3.0, 1.1, 8.6], [0.4, 0.2, -0.6], 10)],
+      camera: phonedAt([cam(1.5, [6.0, 1.8, 6.0], [0.6, 0.0, -1.0], 10), cam(20, [5.2, 1.4, 7.0], [0.8, 0.0, -0.8], 10), cam(36, [3.0, 1.1, 8.6], [0.4, 0.2, -0.6], 10)], [[0, [0, 0.4, -1], 4.4], [9.6, [-2.9, 1.6, -0.4], 4.4], [19, [1.4, 0, 0], 6.4], [28.6, [0, 0.4, -0.5], 4.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 19.2, dur: 1.4, stagger: 0.3 }, { at: 28.8, dur: 1.6, stagger: 0.3 }],
-      model: { text: 'our pruning: P(d) = S e^(−d/λ), λ = θ = 1', up: 0.86 },
+      model: { text: 'our pruning: P(d) = S·exp(−d/λ), λ = θ = 1', up: 0.86 },
     },
   ],
 });
@@ -100,7 +106,7 @@ export const CAST = Object.freeze([
     'filling-in on a ring of cells: walled on both sides it keeps a border contrast, with one gap it equalizes', 'glass panes along the line of sight, red held only on the pane whose outline closes',
     'c07d3.closed-open', 'Depth planes are representations, not panes; edges are copied along lines of sight, not cast as shadows.'),
   part('pruning by surface contours', 'kiln', 'fire', 'surface-contours',
-    'inhibition from a filled-in square\'s surface contours, S e^(−d/λ), removing copies of its boundary where it exceeds θ', 'a glowing rim whose heat melts copies of its outline on the sheets behind',
+    'inhibition from a filled-in square\'s surface contours, S·exp(−d/λ), removing copies of its boundary where it exceeds θ', 'a glowing rim whose heat melts copies of its outline on the sheets behind',
     'c07d3.surface-contours', 'No heat flows in the brain; melting is final, pruning is dynamic and lifts when the square goes.'),
 ]);
 
@@ -184,8 +190,9 @@ const DISK = [1.8, 0.3, 0]; const RIM = 1.15;
 const ringPath = (c, r, n = 40) => Array.from({ length: n + 1 }, (_, j) => { const a = (j / n) * Math.PI * 2; return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), c[2] + 0.1]; });
 const LANTERNS = [-0.9, -0.3, 0.3, 0.9]; // a row under the disk: positions across its left border (x from the border)
 const seesaw = (id, x, y, tilt, from, to) => {
-  const a = [x - 0.32 * Math.cos(tilt), y + 0.32 * Math.sin(tilt), 0.3]; const b = [x + 0.32 * Math.cos(tilt), y - 0.32 * Math.sin(tilt), 0.3];
+  const a = [x - 0.24 * Math.cos(tilt), y + 0.24 * Math.sin(tilt), 0.3]; const b = [x + 0.24 * Math.cos(tilt), y - 0.24 * Math.sin(tilt), 0.3];
   return [
+    { id: `${id}-post`, kind: 'bar', material: 'wood', channel: 1, a: [x, FT, 0.3], b: [x, y - 0.02, 0.3], thick: 0.03, g: 10, from, to },
     { id: `${id}-pl`, kind: 'bar', material: 'wood', channel: 2, a, b, thick: 0.03, g: 16, from, to },
     { id: `${id}-r`, kind: 'spheres', material: 'glass', channel: 3, tint: '#e0453c', radius: 0.1, points: [[a[0], a[1] + 0.12, a[2]]], g: 12, from, to },
     { id: `${id}-g`, kind: 'spheres', material: 'glass', channel: 3, tint: '#5fd06a', radius: 0.1, points: [[b[0], b[1] + 0.12, b[2]]], g: 12, from, to },
@@ -196,6 +203,9 @@ const tSet = set('tj', (l) => {
   const green = win(l, 24.0, 25.6) * (1 - win(l, 29.0, 30.4));
   const out = [
     floor('tj-floor'),
+    // the T is chalked on one board, the disk under its tissue on another
+    ...chalkBoard('tj-boardT', [TX, 0.15, -0.12], [3.2, 2.9]),
+    ...chalkBoard('tj-boardD', [DISK[0], DISK[1], -0.12], [2.8, 2.8], { from: 2 }),
     { id: 'tj-top', kind: 'bar', material: 'stone', channel: 1, tint: '#d8d2c6', a: [TX - 1.4, TY, 0], b: [TX + 1.4, TY, 0], thick: 0.07, g: 40 },
     { id: 'tj-stem0', kind: 'bar', material: 'stone', channel: 1, tint: '#d8d2c6', a: [TX, TY - 0.07, 0], b: [TX, TY - 2.4, 0], thick: 0.06, g: 40, to: 1 },
     { id: 'tj-stem1', kind: 'bar', material: 'stone', channel: 1, tint: '#d8d2c6', a: [TX, TY - 0.45, 0], b: [TX, TY - 2.4, 0], thick: 0.06, g: 40, from: 1 },
@@ -205,7 +215,7 @@ const tSet = set('tj', (l) => {
     // tissue contrast (from shot 2): the red ring, the gray disk, the tissue, the lantern seesaws
     { id: 'tj-disk', kind: 'disc', material: 'stone', channel: 1, tint: green > 0.5 ? '#6fb070' : '#8c8c8c', pos: DISK, radius: RIM - 0.25, thick: 0.05, g: 120, from: 2 },
     { id: 'tj-ring', kind: 'band', material: 'glass', channel: 1, tint: '#d8443c', path: ringPath(DISK, RIM), width: 0.4, closed: true, g: 120, from: 2 },
-    { id: 'tj-tissue', kind: 'slab', material: 'glass', channel: 3, pos: [DISK[0], DISK[1], 0.4], size: [2.8, 2.8, 0.02], g: 60, from: 2, alpha: 0.35 },
+    { id: 'tj-tissue', kind: 'slab', material: 'glass', channel: 3, pos: [DISK[0], DISK[1], 0.13], size: [2.7, 2.7, 0.02], g: 60, from: 2, alpha: 0.35 },
     { id: 'tj-ribbon', kind: 'band', material: 'iron', channel: 2, tint: '#141416', path: ringPath(DISK, RIM - 0.22).map((p) => [p[0], p[1], p[2] + 0.05]), width: 0.06, closed: true, g: 80, from: 3 },
   ];
   LANTERNS.forEach((x, i) => { const near = i === 2; out.push(...seesaw(`tj-s${i}`, DISK[0] - 1.0 + x * 0.9, -1.55, near ? 0.35 * green + 0 : 0, 2)); });
@@ -229,12 +239,14 @@ const paneSet = set('pn', (l) => {
   const out = [floor('pn-floor')];
   PANES.forEach((z, i) => {
     out.push({ id: `pn-pane${i}`, kind: 'slab', material: 'glass', channel: 3, pos: [0, PCY, z], size: [2.8, 2.2, 0.03], g: 70, k: 0.35 });
+    out.push(...stand(`pn-ez${i}`, [0, PCY, z], [2.8, 2.2, 0.03]));
     out.push({ id: `pn-cast${i}`, kind: 'tubes', material: 'chalk', channel: 2, paths: [outline(z + 0.03, false)], thick: 0.018, straight: true, g: 40, from: 2 });
   });
   out.push({ id: 'pn-etch', kind: 'bar', material: 'gold', channel: 2, a: [-PW, PCY - PH, PANES[ETCHED] + 0.04], b: [-PW, PCY + PH, PANES[ETCHED] + 0.04], thick: 0.03, g: 30, from: 2 });
   out.push({ id: 'pn-red', kind: 'slab', material: 'wax', channel: 3, tint: '#d8382f', pos: [0, PCY, PANES[ETCHED] + 0.02], size: [2 * PW - 0.06, 2 * PH - 0.06, 0.02], g: 80, from: 3 });
-  out.push({ id: 'pn-drips', kind: 'spheres', material: 'water', channel: 3, tint: '#e0453c', radius: 0.05, points: PANES.filter((_, i) => i !== ETCHED).flatMap((z) => [[-0.6, PCY - PH - 0.4 - 0.3 * (l % 1), z], [0.3, PCY - PH - 0.6, z]]), g: 40, from: 3 });
-  // the fused-position inset: left-eye and right-eye marks and their midpoint
+  out.push({ id: 'pn-drips', kind: 'spheres', material: 'water', channel: 3, tint: '#e0453c', radius: 0.05, points: PANES.filter((_, i) => i !== ETCHED).flatMap((z) => [[-0.6, PCY - PH - 0.4 - 0.3 * (l % 1), z], [0.3, PCY - PH - 0.6, z]]), g: 40, from: 3, float: 'drops of red falling from the panes that hold no outline' });
+  // the fused-position inset, chalked on a small board: left-eye and right-eye marks and their midpoint
+  out.push(...chalkBoard('pn-inset', [3.0, 1.78, -0.08], [1.3, 0.62], { from: 1 }));
   out.push({ id: 'pn-fuse', kind: 'spheres', material: 'glass', channel: 2, radius: 0.06, points: [[2.4 + FUSE.x + 0.2, 1.9, 0], [2.4 + 1.0, 1.9, 0], [2.4 + 0.6, 1.9, 0]].slice(1), g: 20, from: 1 });
   out.push({ id: 'pn-fused', kind: 'spheres', material: 'gold', channel: 2, radius: 0.08, points: [[2.4 + FUSE.x, 1.65, 0]], g: 20, from: 1 });
   return out;
@@ -242,7 +254,7 @@ const paneSet = set('pn', (l) => {
   lab('cl', `closed outline: contrast ${f2(CLOSED.contrast)}`, [-2.4, 1.6, 0], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 9.2, 9.6) }),
   lab('op', `one gap: ${f2(OPEN.contrast)}, nothing for the output to read`, [-2.4, 1.25, 0], { tone: 'ember', size: 'xs', alpha: win(l, 5.6, 6.2, 9.2, 9.6) }),
   lab('dv', 'nearer wall hides a strip of the far wall from the right eye', [0, 2.55, 0], { tone: 'light', size: 'xs', alpha: win(l, 10.2, 10.8, 14.2, 14.6) }),
-  lab('fx', `x_L 1.0, x_R 0.6 → fused ${f2(FUSE.x)}, d ${f2(FUSE.d)}`, [3.4, 2.2, 0], { tone: 'gold', size: 'xs', alpha: win(l, 14.8, 15.4, 19.2, 19.6) }),
+  lab('fx', `left eye 1.0, right eye 0.6 → fused ${f2(FUSE.x)}, d ${f2(FUSE.d)}`, [3.4, 2.2, 0], { tone: 'gold', size: 'xs', alpha: win(l, 14.8, 15.4, 19.2, 19.6) }),
   lab('et', 'binocular edge: one depth only', [-PW - 0.4, PCY + PH + 0.3, PANES[ETCHED]], { tone: 'gold', size: 'xs', alpha: end(20.4) }),
   lab('ca', 'edges with no disparity: copied to every pane', [1.6, PCY - PH - 0.4, 1.4], { tone: 'light', size: 'xs', alpha: win(l, 20.8, 21.4, 28.6, 29.0) }),
   lab('yw', 'Yazdanbakhsh and Watanabe (2004) support this', [0, 2.55, 0], { tone: 'dim', size: 'xs', alpha: end(29.6) }),
@@ -257,7 +269,7 @@ const pmap = (d, p) => [PG[0] + (d / 2) * PGW, PG[1] + p * PGH, PG[2]];
 
 const sheetSet = set('sc', () => {
   const out = [floor('sc-floor')];
-  SHEETS.forEach((z, i) => out.push({ id: `sc-sheet${i}`, kind: 'slab', material: 'glass', channel: 3, pos: [0, SCY, z], size: [2.0, 2.0, 0.025], g: 60, k: 0.3, to: 3 }));
+  SHEETS.forEach((z, i) => out.push({ id: `sc-sheet${i}`, kind: 'slab', material: 'glass', channel: 3, pos: [0, SCY, z], size: [2.0, 2.0, 0.025], g: 60, k: 0.3, to: 3 }, ...stand(`sc-ez${i}`, [0, SCY, z], [2.0, 2.0, 0.025], { to: 3 })));
   [[2, 1, 2], [4, 2, 3]].forEach(([S, from, to]) => {
     const p = prunedAt(S);
     const kept = SHEETS.map((z, i) => (i === 0 || p[i] ? null : square(z + 0.02))).filter(Boolean);
@@ -266,17 +278,19 @@ const sheetSet = set('sc', () => {
   });
   out.push({ id: 'sc-front', kind: 'slab', material: 'gold', channel: 3, pos: [0, SCY, 0.03], size: [2 * SQ, 2 * SQ, 0.02], g: 80, to: 3 });
   out.push({ id: 'sc-rim', kind: 'cloud', material: 'fire', body: false, g: 360, k: 1.2, to: 3, points: (j) => { const u = (j * 0.618034) % 1; const side = Math.floor(u * 4); const v = (u * 4) % 1; const e = [[-SQ + 2 * SQ * v, SCY - SQ], [SQ, SCY - SQ + 2 * SQ * v], [SQ - 2 * SQ * v, SCY + SQ], [-SQ, SCY + SQ - 2 * SQ * v]][side]; return [e[0], e[1], 0.06]; } });
+  out.push(...chalkBoard('sc-board', [PG[0] + PGW / 2, PG[1] + 0.72, PG[2] - 0.08], [2.5, 1.9], { from: 2, to: 3 }));
   out.push({ id: 'sc-axes', kind: 'tubes', material: 'iron', channel: 1, paths: [[pmap(0, 0), pmap(2, 0)], [pmap(0, 0), pmap(0, 4.2)]], thick: 0.014, straight: true, g: 40, from: 2, to: 3 });
   out.push(curve('sc-p2', (d) => 2 * Math.exp(-d), { x0: 0, x1: 2, n: 30, map: pmap, material: 'chalk', from: 2, to: 3 }));
   out.push(curve('sc-p4', (d) => 4 * Math.exp(-d), { x0: 0, x1: 2, n: 30, map: pmap, material: 'brass', thick: 0.03, from: 2, to: 3 }));
   out.push({ id: 'sc-theta', kind: 'bar', material: 'rust', channel: 2, a: pmap(0, 1), b: pmap(2, 1), thick: 0.012, g: 20, from: 2, to: 3 });
   out.push(...slate('sc-slate', [-2.9, 1.65, -0.4], [
-    { text: 'S·e^(−d/λ) > θ', from: 1 },
-    { text: 'e^(−d/λ) > θ/S', from: 1 },
+    { text: 'S·exp(−d/λ) > θ', from: 1 },
+    { text: 'exp(−d/λ) > θ/S', from: 1 },
     { text: '−d/λ > ln(θ/S)', from: 1 },
     { text: 'd < λ·ln(S/θ)', from: 1 },
   ], { h: 0.2, from: 1, to: 3 }));
   // three rectangles (shot 3): the front bar closed and seen, the vertical bar completed behind it, its middle unseen
+  out.push(...stand('sc-barez', [0, SCY, 0.1], [3.0, 0.7, 0.04], { from: 3 }), ...chalkBoard('sc-vboard', [0, SCY, -0.97], [1.6, 2.6], { from: 3 }));
   out.push({ id: 'sc-bar', kind: 'slab', material: 'glass', channel: 3, tint: '#f2d9a0', pos: [0, SCY, 0.1], size: [3.0, 0.7, 0.04], g: 80, from: 3 });
   out.push({ id: 'sc-vert', kind: 'tubes', material: 'chalk', channel: 2, paths: [[[-0.45, SCY + 1.2, -0.9], [-0.45, SCY + 0.38, -0.9]], [[0.45, SCY + 1.2, -0.9], [0.45, SCY + 0.38, -0.9]], [[-0.45, SCY - 0.38, -0.9], [-0.45, SCY - 1.2, -0.9]], [[0.45, SCY - 0.38, -0.9], [0.45, SCY - 1.2, -0.9]]], thick: 0.025, straight: true, g: 80, from: 3 });
   out.push({ id: 'sc-amodal', kind: 'tubes', material: 'thread', channel: 2, paths: [[[-0.45, SCY + 0.38, -0.9], [-0.45, SCY - 0.38, -0.9]], [[0.45, SCY + 0.38, -0.9], [0.45, SCY - 0.38, -0.9]]], thick: 0.01, straight: true, g: 40, from: 3 });

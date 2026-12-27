@@ -14,9 +14,12 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { set, lab, win, at as cam, every } from '../../../episodes/ep01-parts.js';
 import * as K from '../../../../core/cmrb/boundary.js';
 import * as C from '../../../../core/cmrb/c07-boundary.js';
-import { floor, slate, FLOOR_Y } from './c04-parts.js';
+import { floor, slate, FLOOR_Y, phonedAt } from './c04-parts.js';
+import { easel } from './c09-kit.js';
+import { standSlate } from './c03-kit.js';
 import { f2, GAMMA, GLASS, QUILT_G, QUILT_I, LINKS_G, LINKS_I, LINK_P, TEXTURE, ROPE } from './c07-values.js';
 
+const FT = FLOOR_Y + 0.03; // the floor slab's upper face
 const hash = (j, s) => { const x = Math.sin(j * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
 
@@ -35,7 +38,7 @@ export const PLAY = Object.freeze({
         { at: 23.6, say: 'Short-range cooperation is polarity-specific; bipoles later ignore polarity.' },
         { at: 28.6, say: 'So a reverse-contrast Kanizsa square still forms: long edges, pooled later.' },
       ],
-      camera: [cam(0, [0.6, 0.5, 9.4], [0.6, 0.3, 0], 9.5), cam(34, [0.9, 0.6, 9.0], [0.7, 0.3, 0], 9.5)],
+      camera: phonedAt([cam(0, [0.6, 0.5, 9.4], [0.6, 0.3, 0], 9.5), cam(34, [0.9, 0.6, 9.0], [0.7, 0.3, 0], 9.5)], [[0, [0, 0.25, 0], 4.6], [9.6, [1.6, 0.6, 0], 7.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 19.0, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our dots: 200 grains, the copy turned 6°, Γ = 0.1', up: 0.86 },
     },
@@ -50,7 +53,7 @@ export const PLAY = Object.freeze({
         { at: 23.4, say: 'Filters alone rank them the other way; bipoles restore the order.' },
         { at: 28.4, say: 'One parameter set, any input, one or two cycles: nonparametric, real time.' },
       ],
-      camera: [cam(1.5, [0.0, 0.4, 9.6], [0.0, 0.3, 0], 9.5), cam(34, [0.2, 0.6, 9.2], [0.0, 0.3, 0], 9.5)],
+      camera: phonedAt([cam(1.5, [0.0, 0.4, 9.6], [0.0, 0.3, 0], 9.5), cam(34, [0.2, 0.6, 9.2], [0.0, 0.3, 0], 9.5)], [[0, [0.2, 0.2, 0], 8], [9.6, [-1.95, 0.1, 0], 3.6], [14.2, [2.35, 0.1, 0], 3.6], [18.8, [0, 1.9, -0.2], 4.8], [28.4, [0.2, 0.2, 0], 8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.2, dur: 1.6, stagger: 0.3 }, { at: 19.0, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our quilts and links (range 1.2, band ±10°), after the published ranking', up: 0.86 },
     },
@@ -65,7 +68,7 @@ export const PLAY = Object.freeze({
         { at: 23.4, say: 'Banksy fills stencils on brick, leaves them bare on smooth walls.' },
         { at: 27.6, say: 'Bricks over a Mooney face break its chin-to-cheek contour.' },
       ],
-      camera: [cam(1.5, [0.0, 0.8, 9.6], [0.0, 0.2, 0], 9.5), cam(16, [0.4, 0.6, 9.0], [0.2, 0.2, 0], 9.5), cam(32, [0.0, 0.7, 9.4], [0.0, 0.2, 0], 9.5)],
+      camera: phonedAt([cam(1.5, [0.0, 0.8, 9.6], [0.0, 0.2, 0], 9.5), cam(16, [0.4, 0.6, 9.0], [0.2, 0.2, 0], 9.5), cam(32, [0.0, 0.7, 9.4], [0.0, 0.2, 0], 9.5)], [[0, [-1.2, 0.8, -0.4], 5.4], [9.6, [-1.8, 1, -0.4], 3.4], [14.4, [-1.2, 0.8, -0.4], 5.4], [18.8, [0.15, -0.9, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 19.0, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our toy: cross-oriented inhibition 1 at the bipole', up: 0.86 },
     },
@@ -256,21 +259,22 @@ const textureSet = set('tx', () => [
   floor('tx-floor'),
   ...[['g', QG], ['i', QI]].flatMap(([k, o]) => [
     { id: `tx-cloth-${k}`, kind: 'slab', material: 'chalk', channel: 1, tint: k === 'g' ? '#cbb89a' : '#b9c0b0', pos: [o[0] + 3 * QS, o[1] + 2.5 * QS, 0], size: [7 * QS + 0.3, 6 * QS + 0.3, 0.06], g: 120 },
+    ...easel(`tx-ez${k}`, { x: [o[0] + 3 * QS - (7 * QS + 0.3) / 2, o[0] + 3 * QS + (7 * QS + 0.3) / 2], y: [o[1] + 2.5 * QS - (6 * QS + 0.3) / 2, o[1] + 2.5 * QS + (6 * QS + 0.3) / 2], z: 0, d: 0.06, floorY: FT }),
     { id: `tx-border-${k}`, kind: 'bar', material: 'rust', channel: 1, a: [o[0] - 0.2, BORDER_Y(o), 0.08], b: [o[0] + 6 * QS + 0.2, BORDER_Y(o), 0.08], thick: 0.01, g: 20 },
   ]),
   { id: 'tx-st-g', kind: 'tubes', material: 'thread', channel: 2, paths: QUILT_G.map((e) => stitch(QG, e)), thick: 0.02, straight: true, g: 200 },
   { id: 'tx-st-i', kind: 'tubes', material: 'thread', channel: 2, paths: QUILT_I.map((e) => stitch(QI, e)), thick: 0.02, straight: true, g: 200 },
   { id: 'tx-fil-g', kind: 'tubes', material: 'iron', channel: 3, paths: linkPaths(QG, QUILT_G, LINKS_G), thick: 0.012, straight: true, g: 220, from: 1 },
   { id: 'tx-fil-i', kind: 'tubes', material: 'iron', channel: 3, paths: linkPaths(QI, QUILT_I, LINKS_I), thick: 0.012, straight: true, g: 220, from: 1 },
-  ...slate('tx-rank', [0, 2.05, -0.2], [
-    { text: 'people:      right easier than left', from: 2 },
-    { text: 'filters:     left easier than right', from: 2 },
-    { text: '+ bipoles:   right easier than left', from: 2 },
-  ], { h: 0.18, from: 2 }),
+  ...standSlate('tx-rank', [0, 2.05, -0.2], [
+    'people:      right easier than left',
+    'filters:     left easier than right',
+    '+ bipoles:   right easier than left',
+  ], { h: 0.18, gap: 1.55, from: 2 }),
 ], (l, end) => [
   lab('g', `left: ${TEXTURE.gAcross} links cross the border`, [QG[0] + 3 * QS, QG[1] - 0.45, 0.2], { tone: 'gold', size: 'sm', alpha: end(9.8) }),
   lab('i', `right: ${TEXTURE.iAcross} cross · ${TEXTURE.iSeam} along it`, [QI[0] + 3 * QS, QI[1] - 0.45, 0.2], { tone: 'gold', size: 'sm', alpha: end(14.4) }),
-  lab('bd', 'border', [QG[0] - 0.6, BORDER_Y(QG), 0.2], { tone: 'ember', size: 'xs', alpha: end(2.0) }),
+  lab('bd', 'border', [QG[0] + 6 * QS + 0.75, BORDER_Y(QG), 0.2], { tone: 'ember', size: 'xs', alpha: end(2.0) }),
   lab('bm', 'the Boltzmann Machine needs set biases and a cooling schedule', [0, -1.65, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 28.8, 29.4, 33.2, 33.6) }),
   lab('cc', 'complex channels: oriented filter, full-wave, larger filter; no bipoles', [0, -1.65, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 23.8, 24.4, 28.2, 28.6) }),
   lab('brk', 'filings stand for invisible groupings; the ranking is the published one', [0, -1.65, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 6.0, 6.6, 9.2, 9.6) }),
@@ -278,8 +282,9 @@ const textureSet = set('tx', () => [
 
 // =============================================== spatial impenetrability ===================================================
 const POSTS = [-3.6, -2.4, -1.2, 0, 1.2]; const PY = 0.9; const FENCE = 1; // the fence crosses the gap after post index 1
-const ropeTaut = (a, b) => [[a, PY + 0.4, 0], [(a + b) / 2, PY + 0.32, 0], [b, PY + 0.4, 0]];
-const ropeSlack = (a, b) => [[a, PY + 0.4, 0], [a + 0.3, PY - 0.2, 0.1], [b - 0.3, PY - 0.2, 0.1], [b, PY + 0.4, 0]];
+const RZ = -0.4; // the posts, ropes and fence stand behind the two walls
+const ropeTaut = (a, b) => [[a, PY + 0.4, RZ], [(a + b) / 2, PY + 0.32, RZ], [b, PY + 0.4, RZ]];
+const ropeSlack = (a, b) => [[a, PY + 0.4, RZ], [a + 0.3, PY - 0.2, RZ + 0.1], [b - 0.3, PY - 0.2, RZ + 0.1], [b, PY + 0.4, RZ]];
 const WALLS = { smooth: [-1.6, -1.05, 0], brick: [1.9, -1.05, 0] };
 /** The brick wall's mortar joints, relative to its centre: vertical joints at xs, bed joints at ys (drawn and read by the proof). */
 const MORTAR = Object.freeze({ xs: Object.freeze([-1.3, -0.65, 0, 0.65, 1.3]), ys: Object.freeze([-0.85, -0.5, -0.15, 0.2, 0.55, 0.85]) });
@@ -287,24 +292,24 @@ const corner = (c, sx, sy) => { const x = c[0] + sx * 0.75; const y = c[1] + sy 
 
 const fenceSet = set('sp', () => [
   floor('sp-floor'),
-  ...POSTS.map((x, i) => ({ id: `sp-post${i}`, kind: 'bar', material: 'stone', channel: 1, tint: '#8a8070', a: [x, FLOOR_Y + 2.4, 0], b: [x, PY + 0.55, 0], thick: 0.06, g: 20 })),
+  ...POSTS.map((x, i) => ({ id: `sp-post${i}`, kind: 'bar', material: 'stone', channel: 1, tint: '#8a8070', a: [x, FT, RZ], b: [x, PY + 0.55, RZ], thick: 0.06, g: 30 })),
   { id: 'sp-ropes', kind: 'tubes', material: 'thread', channel: 2, paths: POSTS.slice(0, -1).filter((_, i) => i !== FENCE).map((x, i) => ropeTaut(x, POSTS[POSTS.indexOf(x) + 1])), thick: 0.03, g: 160 },
   { id: 'sp-ropeA', kind: 'tubes', material: 'thread', channel: 2, paths: [ropeTaut(POSTS[FENCE], POSTS[FENCE + 1])], thick: 0.03, g: 50, to: 1 },
   { id: 'sp-ropeB', kind: 'tubes', material: 'thread', channel: 2, paths: [ropeSlack(POSTS[FENCE], POSTS[FENCE + 1])], thick: 0.03, g: 50, from: 1 },
-  { id: 'sp-fence', kind: 'bar', material: 'wood', channel: 1, a: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, PY - 0.3, 0.1], b: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, PY + 1.0, 0.1], thick: 0.07, g: 30, from: 1 },
+  { id: 'sp-fence', kind: 'bar', material: 'wood', channel: 1, a: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, FT, RZ + 0.1], b: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, PY + 1.0, RZ + 0.1], thick: 0.07, g: 30, from: 1 },
   // two walls with the same four corner inducers: the completed outline (thread) closes only on the smooth one
   ...Object.entries(WALLS).map(([k, c]) => ({ id: `sp-wall-${k}`, kind: 'slab', material: 'stone', channel: 1, tint: k === 'brick' ? '#9a4c36' : '#a8a196', pos: c, size: [2.6, 1.7, 0.08], g: 120, from: 2 })),
   { id: 'sp-mortar', kind: 'grid', material: 'iron', channel: 1, tint: '#d8d0c0', pos: [WALLS.brick[0], WALLS.brick[1], 0.1], xs: MORTAR.xs, ys: MORTAR.ys, z: 0, thick: 0.015, g: 80, from: 2 },
   ...Object.entries(WALLS).map(([k, c]) => ({ id: `sp-corners-${k}`, kind: 'tubes', material: 'iron', channel: 3, tint: '#18181c', paths: [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([sx, sy]) => corner(c, sx, sy)), thick: 0.035, straight: true, g: 80, from: 2 })),
   { id: 'sp-outline', kind: 'tubes', material: 'thread', channel: 2, paths: [[[WALLS.smooth[0] - 0.75, WALLS.smooth[1] - 0.55, 0.14], [WALLS.smooth[0] + 0.75, WALLS.smooth[1] - 0.55, 0.14], [WALLS.smooth[0] + 0.75, WALLS.smooth[1] + 0.55, 0.14], [WALLS.smooth[0] - 0.75, WALLS.smooth[1] + 0.55, 0.14], [WALLS.smooth[0] - 0.75, WALLS.smooth[1] - 0.55, 0.14]]], thick: 0.014, straight: true, g: 80, from: 2 },
 ], (l, end) => [
-  lab('free', `no fence: ${f2(ROPE.free.sum)} > 1.5, taut`, [POSTS[3] + 0.6, PY + 1.15, 0.2], { tone: 'thread', size: 'xs', alpha: end(5.4) }),
+  lab('free', `no fence: ${f2(ROPE.free.sum)} > 1.5, taut`, [POSTS[3] + 0.6, PY + 0.9, 0.2], { tone: 'thread', size: 'xs', alpha: Math.max(win(l, 5.4, 6.0, 9.2, 9.6), win(l, 14.6, 15.2, 32, 33)) }),
   lab('fenced', `fence: ${f2(ROPE.fenced.sum)} < 1.5, slack`, [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, PY + 1.35, 0.2], { tone: 'ember', size: 'xs', alpha: end(10.2) }),
-  lab('wire', 'a k-cell excites k-bipoles, inhibits other bipoles at its place', [2.6, PY + 1.6, 0], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 9.2, 9.6) }),
+  lab('wire', 'a k-cell excites k-bipoles, inhibits other bipoles at its place', [-1.2, PY + 1.9, 0], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 9.2, 9.6) }),
   lab('sm', 'smooth wall: the outline completes', [WALLS.smooth[0], WALLS.smooth[1] + 1.1, 0.3], { tone: 'thread', size: 'xs', alpha: end(19.8) }),
   lab('br', 'brick: mortar edges block it', [WALLS.brick[0], WALLS.brick[1] + 1.1, 0.3], { tone: 'ember', size: 'xs', alpha: end(20.2) }),
-  lab('tj', 'the same blocking starts figure-ground at T-junctions', [2.6, PY + 1.6, 0], { tone: 'dim', size: 'xs', alpha: win(l, 14.8, 15.4, 18.4, 18.8) }),
-  lab('brk', 'nothing is cut: inhibition acts only at the crossing place', [2.6, PY + 1.6, 0], { tone: 'dim', size: 'xs', alpha: end(24.0) }),
+  lab('tj', 'the same blocking starts figure-ground at T-junctions', [-1.2, PY + 1.9, 0], { tone: 'dim', size: 'xs', alpha: win(l, 14.8, 15.4, 18.4, 18.8) }),
+  lab('brk', 'nothing is cut: inhibition acts only at the crossing place', [0.15, PY + 1.9, 0], { tone: 'dim', size: 'xs', alpha: end(24.0) }),
 ]);
 
 const SETS = Object.freeze({ 'glass-patterns': glassSet, 'texture-segregation': textureSet, 'spatial-impenetrability': fenceSet });

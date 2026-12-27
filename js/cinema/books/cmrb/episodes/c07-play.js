@@ -15,6 +15,7 @@
  *   coda            Figure and Ground; texture, T-junctions and transparency go deeper; next station
  */
 import { indexOf, part } from '../../../dive-kit.js';
+import { phonedAt } from './c04-parts.js';
 import { f2, f3, SIMPLE, GAMMA, EDGE, GAP_WIDTH, CUT, NEON, NEON_GAP, ALIGN, AND_ONE, AND_TWO, LOOP, BAYES } from './c07-values.js';
 
 const SHARE0 = LOOP.cycles[0][0]; const SHARE3 = LOOP.cycles[3][0];
@@ -35,7 +36,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'FACADE: one cell carries form, colour and depth together.' },
         { at: 21.4, say: 'Percepts are constructions, not copies of the world.' },
       ],
-      camera: [at(0, [0.0, 0.6, 10.4], [0.0, 0.2, 0], 10), at(11, [3.6, 1.6, 7.8], [0.4, 0.2, -0.6], 10), at(17, [3.0, 3.2, -6.2], [0.0, 0.2, -0.6], 10), at(26, [0.2, 0.8, 10.2], [0.0, 0.2, 0], 10)],
+      camera: phonedAt([at(0, [0.0, 0.6, 10.4], [0.0, 0.2, 0], 10), at(11, [3.6, 1.6, 7.8], [0.4, 0.2, -0.6], 10), at(17, [3.0, 3.2, -6.2], [0.0, 0.2, -0.6], 10), at(26, [0.2, 0.8, 10.2], [0.0, 0.2, 0], 10)], [[0, [-2.2, -0.2, 0], 4.6], [4.4, [-1.1, -0.1, 0], 3.4], [8.6, [-1.1, 0.2, 0], 6.6], [12.8, [0, 0.2, 0], 9], [17.2, [0, 1.6, 0], 5.8], [21.4, [0, 0.2, 0], 9]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 8.8, dur: 1.6, stagger: 0.3 }, { at: 21.6, dur: 1.4, stagger: 0.3 }],
     },
     {
@@ -50,7 +51,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.8, say: 'Pooling every colour and polarity, it cannot say which drove it.' },
         { at: 31.2, say: 'So colour-blind complex cells are amodal boundary detectors.' },
       ],
-      camera: [at(1.5, [0.4, 1.0, 10.2], [0.4, 0.4, 0], 10), at(18, [0.6, 1.2, 9.6], [0.6, 0.5, 0], 10), at(36, [0.2, 1.0, 10.0], [0.4, 0.4, 0], 10)],
+      camera: phonedAt([at(1.5, [0.4, 1.0, 10.2], [0.4, 0.4, 0], 10), at(18, [0.6, 1.2, 9.6], [0.6, 0.5, 0], 10), at(36, [0.2, 1.0, 10.0], [0.4, 0.4, 0], 10)], [[0, [-2.6, 0.3, 0], 4.8], [9, [1.45, 0.5, 0], 5.1]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.2 }, { at: 18.2, dur: 1.2, stagger: 0.2 }, { at: 22.6, dur: 1.2, stagger: 0.2 }],
       model: { text: 'our pipes: s sweeps between −0.6 and 0.6', up: 0.86 },
     },
@@ -65,7 +66,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 23.2, say: 'Through the gap, colour would spill out of every line end.' },
         { at: 27.0, say: 'Serifs plug stroke ends in ink.' },
       ],
-      camera: [at(1.5, [0.0, 0.6, 10.0], [0.0, 0.4, 0], 10), at(16, [0.6, 0.6, 9.2], [0.6, 0.4, 0], 9.5), at(30, [0.0, 0.8, 9.8], [0.0, 0.4, 0], 10)],
+      camera: phonedAt([at(1.5, [0.0, 0.6, 10.0], [0.0, 0.4, 0], 10), at(16, [0.6, 0.6, 9.2], [0.6, 0.4, 0], 9.5), at(30, [0.0, 0.8, 9.8], [0.0, 0.4, 0], 10)], [[0, [-1.95, 0.1, 0], 4.2], [9.6, [1.95, 0.1, 0], 4.2], [18.8, [0, 0.2, 0], 8], [23.2, [1.95, -0.2, 0], 4.2], [27, [1.45, -0.6, 0], 5]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.8, dur: 1.6, stagger: 0.3 }, { at: 23.4, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our cells: lobes 3 long, 0.5 wide, Γ = 0.2', up: 0.86 },
     },
@@ -81,7 +82,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 27.2, say: 'Sharp in position, fuzzy in orientation; V2 cells confirmed both.' },
         { at: 31.2, say: 'It reads a pattern: no single place could decide.' },
       ],
-      camera: [at(1.5, [0.2, 0.6, 10.0], [0.2, 0.2, 0], 9.5), at(18, [0.6, 0.5, 9.4], [0.4, 0.1, 0], 9.5), at(34, [0.2, 0.6, 9.6], [0.2, 0.2, 0], 9.5)],
+      camera: phonedAt([at(1.5, [0.2, 0.6, 10.0], [0.2, 0.2, 0], 9.5), at(18, [0.6, 0.5, 9.4], [0.4, 0.1, 0], 9.5), at(34, [0.2, 0.6, 9.6], [0.2, 0.2, 0], 9.5)], [[0, [-0.3, 0.3, 0], 3.6], [4.6, [1.1, 0.5, 0], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.4, stagger: 0.3 }, { at: 18.4, dur: 1.4, stagger: 0.3 }, { at: 23.0, dur: 1.2, stagger: 0.2 }],
       model: { text: 'our line: gain 2, inhibition 0.8, range 3', up: 0.86 },
     },
@@ -90,14 +91,14 @@ export const PLAY = Object.freeze(keyed({
       beats: [
         { at: 0.4, say: 'Back to neon: black lines meet a red cross on white.' },
         { at: 4.6, say: 'Black outcontrasts red, so its vertical response is the larger.' },
-        { at: 9.0, say: `w_red = max(0, ${NEON.Jred} − ${NEON.k}·${NEON.Jblack}) = ${f2(NEON_GAP.red)}: a Type 2 end gap.` },
+        { at: 9.0, say: `w(red) = max(0, ${NEON.Jred} − ${NEON.k}·${NEON.Jblack}) = ${f2(NEON_GAP.red)}: a Type 2 end gap.` },
         { at: 13.6, say: 'Orientational competition then cuts across each black end.' },
         { at: 18.0, say: 'Bipoles join four end cuts into a circle; red seeps inside.' },
         { at: 22.6, say: `Lower the black below ${f2(NEON_GAP.threshold)} and the cracks seal: no neon.` },
       ],
-      camera: [at(3, [0.0, 6.2, 6.4], [0.0, -1.2, 0], 9.5), at(14, [1.2, 4.6, 5.4], [0.6, -1.4, 0.2], 8.5), at(28, [0.0, 6.0, 6.6], [0.0, -1.2, 0], 9.5)],
+      camera: phonedAt([at(3, [0.0, 6.2, 6.4], [0.0, -1.2, 0], 9.5), at(14, [1.2, 4.6, 5.4], [0.6, -1.4, 0.2], 8.5), at(28, [0.0, 6.0, 6.6], [0.0, -1.2, 0], 9.5)], [[0, [0, -1.8, 0], 6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.4, stagger: 0.3 }, { at: 18.2, dur: 1.6, stagger: 0.3 }, { at: 22.8, dur: 1.4, stagger: 0.3 }],
-      model: { text: 'our toy: J_red 0.4, J_black 1, k 0.5', up: 0.86 },
+      model: { text: 'our toy: J(red) 0.4, J(black) 1, k 0.5', up: 0.86 },
     },
     {
       id: 'bipoles', dur: 30, title: 'A rope bridge with two anchors',
@@ -110,7 +111,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.8, say: 'So boundaries complete inward between inducers, never outward into space.' },
         { at: 26.8, say: 'Long horizontal connections in V1 have this shape.' },
       ],
-      camera: [at(2, [0.0, 1.4, 10.2], [0.0, -0.2, 0], 10), at(16, [-1.2, 0.6, 9.2], [-0.2, -0.4, 0], 9.5), at(30, [0.4, 1.2, 10.0], [0.0, -0.2, 0], 10)],
+      camera: phonedAt([at(2, [0.0, 1.4, 10.2], [0.0, -0.2, 0], 10), at(16, [-1.2, 0.6, 9.2], [-0.2, -0.4, 0], 9.5), at(30, [0.4, 1.2, 10.0], [0.0, -0.2, 0], 10)], [[0, [0, -1, 0], 5.6], [4.8, [1.9, 1.3, -0.6], 3.6], [9.4, [0, -1, 0], 5.6], [18.2, [-3.5, -0.8, -0.4], 3.4], [22.8, [0, -1, 0], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.6, dur: 1.4, stagger: 0.3 }, { at: 14.0, dur: 1.4, stagger: 0.3 }, { at: 18.4, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our toy: jitter ±10°, poles capped at 1, threshold 1.5', up: 0.86 },
       hold: { at: 29.2, id: 'rope-bridge' },
@@ -127,7 +128,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.8, say: `Prior 0.01, hits 0.9, false alarms 0.1: p(H|D) = ${f3(BAYES.post)}.` },
         { at: 31.2, say: 'Easy, but it names no mechanism, and assumes a stationary world.' },
       ],
-      camera: [at(3, [0.0, 4.4, 6.6], [0.0, -1.3, 0.3], 9), at(18, [0.6, 3.8, 7.0], [0.3, -1.0, 0.3], 9), at(36, [0.0, 3.0, 9.4], [0.4, 0.0, 0], 10)],
+      camera: phonedAt([at(3, [0.0, 4.4, 6.6], [0.0, -1.3, 0.3], 9), at(18, [0.6, 3.8, 7.0], [0.3, -1.0, 0.3], 9), at(36, [0.0, 3.0, 9.4], [0.4, 0.0, 0], 10)], [[0, [0, -1.8, 0], 7.4], [9, [1.5, -1.3, 1], 6], [22.4, [0, 0.9, -2.3], 4.6], [31.2, [0, -1.5, 0], 7.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.4, stagger: 0.3 }, { at: 22.6, dur: 1.4, stagger: 0.3 }, { at: 27.0, dur: 1.2, stagger: 0.2 }],
       model: { text: 'our loop: the square law; our Bayes numbers', up: 0.86 },
     },
@@ -140,7 +141,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 12.8, say: 'Ground: and a stronger crossing edge makes the other look transparent.', concept: 'transparency' },
         { at: 16.8, say: 'Next: c08, attention and the ART Matching Rule.' },
       ],
-      camera: [at(2, [0.0, 1.0, 10.0], [0.0, 0.2, 0], 9.5), at(20, [0.0, 1.4, 11.0], [0.0, 0.3, 0], 10)],
+      camera: phonedAt([at(2, [0.0, 1.0, 10.0], [0.0, 0.2, 0], 9.5), at(20, [0.0, 1.4, 11.0], [0.0, 0.3, 0], 10)], [[0, [0.4, 0, 0], 8.6], [4.4, [3.45, -0.2, 0], 3], [8.6, [1.05, 0, 0], 3], [12.8, [-2.3, 0.1, 0], 3.4], [16.8, [0.4, 0, 0], 8.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
@@ -169,7 +170,7 @@ export const CAST = Object.freeze([
     'tonic vertical and horizontal hypercomplex cells at each place; spatial inhibition lowers the vertical one past the end and releases the horizontal one', 'a seesaw at each place, its vertical seat pressed up by sand beside the line, its horizontal seat dropping',
     'c07.end-cuts', 'Cells are graded, not two-position seesaws; and the iron bar marks a boundary that has no visible colour.'),
   part('Type 2 end gaps and neon spreading', 'dam', 'stone', 'neon-explained',
-    'the red boundary near a black one, w_red = [J_red − k·J_black]⁺, broken when J_black ≥ J_red/k', 'a low canal wall that cracks where it meets a high black seawall',
+    'the red boundary near a black one, w(red) = [J(red) − k·J(black)]⁺, broken when J(black) ≥ J(red)/k', 'a low canal wall that cracks where it meets a high black seawall',
     'c07.neon-explained', 'No wall cracks in the brain: a stronger boundary inhibits a weaker one, and colour spreads in a separate surface stream.'),
   part('bipole cells', 'rope bridge', 'thread', 'bipoles',
     'a bipole fires on input at its body, or when both poles get oriented input: capped poles make one alone too little', 'a rope bridge strung only when funnel anchors on both banks catch the thrown line',

@@ -14,9 +14,11 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { set, lab, win, at as cam, every } from '../../../episodes/ep01-parts.js';
 import * as K from '../../../../core/cmrb/boundary.js';
 import { sumAt } from '../../../../core/cmrb/gauss.js';
-import { floor, curve } from './c04-parts.js';
+import { floor, curve, FLOOR_Y, phonedAt } from './c04-parts.js';
+import { chalkBoard, pedestal } from './c03-kit.js';
 import { f2, f3, HYPER, IU_CURVE, IU_PEAK, ANALOG } from './c07-values.js';
 
+const FT = FLOOR_Y + 0.03; // the floor slab's upper face
 const hash = (j, s) => { const x = Math.sin(j * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
 const iu = (n) => IU_CURVE.find((c) => c.n === n);
@@ -35,7 +37,7 @@ export const PLAY = Object.freeze({
         { at: 19.0, say: `An opposite flank subtracts there: the crest moves to ${f3(HYPER.opposite.peak)}.` },
         { at: 24.0, say: 'Perceived position is the peak of activity, not the pile.' },
       ],
-      camera: [cam(0, [0.0, 0.6, 9.0], [0.0, 0.0, 0], 8.5), cam(30, [0.3, 0.7, 8.6], [0.2, 0.0, 0], 8.5)],
+      camera: phonedAt([cam(0, [0.0, 0.6, 9.0], [0.0, 0.0, 0], 8.5), cam(30, [0.3, 0.7, 8.6], [0.2, 0.0, 0], 8.5)], [[0, [0.3, -0.2, 0], 5.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 14.4, dur: 1.4, stagger: 0.3 }, { at: 19.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our profiles: unit Gaussians, flank 0.3 at 0.8', up: 0.86 },
     },
@@ -49,7 +51,7 @@ export const PLAY = Object.freeze({
         { at: 18.4, say: 'Test in one eye, flank in the other: repulsion survives, attraction goes.' },
         { at: 23.2, say: 'So monocular simple cells come first, binocular competition later.' },
       ],
-      camera: [cam(1.5, [0.0, 0.6, 9.0], [0.2, 0.0, 0], 8.5), cam(28, [0.3, 0.8, 8.8], [0.3, 0.0, 0], 8.5)],
+      camera: phonedAt([cam(1.5, [0.0, 0.6, 9.0], [0.2, 0.0, 0], 8.5), cam(28, [0.3, 0.8, 8.8], [0.3, 0.0, 0], 8.5)], [[0, [0.6, -0.2, 0], 5.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.6, dur: 1.4, stagger: 0.3 }, { at: 18.6, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our inhibition: 0.3, centred on a flank at 2', up: 0.86 },
     },
@@ -59,12 +61,12 @@ export const PLAY = Object.freeze({
         { at: 0.4, say: 'Line ends induce an illusory edge; pack more lines along it.' },
         { at: 5.0, say: 'Bipoles alone would sum more input: always stronger.' },
         { at: 9.6, say: 'But neighbours compete first, and closer neighbours compete harder.' },
-        { at: 14.2, say: `Each line nets max(0, 1 − 1.2e^(−s²/2)); the total peaks at ${IU_PEAK.n} lines.`, concept: 'the Inverted U' },
+        { at: 14.2, say: `Each line nets max(0, 1 − 1.2·exp(−s²/2)); the total peaks at ${IU_PEAK.n} lines.`, concept: 'the Inverted U' },
         { at: 19.4, say: `${IU_PEAK.n} lines give ${f2(IU_PEAK.total)}; 10 give ${f2(iu(10).total)}; 20 give ${f2(iu(20).total)}.` },
         { at: 24.4, say: 'Pac-men grow one continuous edge, so their strength only rises.' },
         { at: 29.0, say: 'Dotted pac-man edges should bring the Inverted U back.' },
       ],
-      camera: [cam(1.5, [0.0, 0.9, 9.4], [0.0, 0.0, 0], 9.5), cam(34, [0.2, 0.8, 9.2], [0.0, 0.0, 0], 9.5)],
+      camera: phonedAt([cam(1.5, [0.0, 0.9, 9.4], [0.0, 0.0, 0], 9.5), cam(34, [0.2, 0.8, 9.2], [0.0, 0.0, 0], 9.5)], [[0, [-0.7, -0.6, 0], 5.6], [14.2, [1.1, -0.5, 0], 7.6], [24.4, [-0.7, -0.6, 0], 5.6]]),
       shots: [{ at: 0.4, dur: 2.4, stagger: 0.5, lift: 0.6 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 14.4, dur: 1.4, stagger: 0.3 }, { at: 19.6, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our toy: side 10, inhibition 0.6 per neighbour, width 1', up: 0.86 },
     },
@@ -78,7 +80,7 @@ export const PLAY = Object.freeze({
         { at: 18.6, say: 'Attention and learning joined the same layers; speech models followed.' },
         { at: 22.6, say: 'Universality is a proposal, not yet a tested prediction.' },
       ],
-      camera: [cam(1.5, [0.0, 0.8, 9.0], [0.0, 0.2, 0], 9), cam(26, [0.4, 0.9, 8.8], [0.2, 0.2, 0], 9)],
+      camera: phonedAt([cam(1.5, [0.0, 0.8, 9.0], [0.0, 0.2, 0], 9), cam(26, [0.4, 0.9, 8.8], [0.2, 0.2, 0], 9)], [[0, [0.4, -0.2, 0], 6.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.6, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our level: E/(1 + E) once rivals are gone', up: 0.86 },
     },
@@ -113,7 +115,7 @@ export const CAST = Object.freeze([
     'each line end inhibited by its neighbours, harder as spacing shrinks, before bipoles sum them', 'candles along a cake\'s edge lighting a sugar line',
     'c07d2.inverted-u', 'Candles burn by chemistry; line ends interact by inhibition, and the numbers are a toy with the right shape.'),
   part('a line\'s net signal shrinking with density', 'flame', 'fire', 'inverted-u',
-    'one line\'s net signal max(0, 1 − 2·inh·e^(−s²/2)), falling as spacing s shrinks', 'each flame burning lower as neighbours crowd in',
+    'one line\'s net signal max(0, 1 − 2·inh·exp(−s²/2)), falling as spacing s shrinks', 'each flame burning lower as neighbours crowd in',
     'c07d2.flame', 'Flames steal oxygen; line ends lose activity to inhibition that recovers at once when neighbours go.'),
 ]);
 
@@ -213,7 +215,11 @@ const heap = (comps) => (j) => { const x = -3 + ((j * 0.618034) % 1) * 6.4; cons
 const trough = (id) => [
   floor(`${id}-floor`),
   { id: `${id}-tray`, kind: 'slab', material: 'stone', channel: 1, tint: '#6b5d4c', pos: [0, TR_Y - 0.05, 0], size: [7.4, 0.1, 0.9], g: 120 },
-  { id: `${id}-back`, kind: 'slab', material: 'stone', channel: 1, tint: '#3a352f', pos: [0, TR_Y + 1.0, -0.5], size: [7.4, 2.2, 0.08], g: 120 },
+  { id: `${id}-back`, kind: 'slab', material: 'stone', channel: 1, tint: '#3a352f', pos: [0, (FT + TR_Y + 2.1) / 2, -0.5], size: [7.4, TR_Y + 2.1 - FT, 0.08], g: 120 },
+  // the tray on four legs; a brass rail on two brackets from the back carries the pointers
+  ...[-3.4, 3.4].flatMap((x) => [-0.3, 0.3].map((z) => ({ id: `${id}-leg${x > 0 ? 'R' : 'L'}${z > 0 ? 'f' : 'b'}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FT, z], b: [x, TR_Y - 0.1, z], thick: 0.05, g: 12 }))),
+  { id: `${id}-rail`, kind: 'bar', material: 'brass', channel: 1, a: [-3.6, TR_Y + 2.18, 0.3], b: [3.6, TR_Y + 2.18, 0.3], thick: 0.03, g: 40 },
+  ...[-3.6, 3.6].map((x) => ({ id: `${id}-brk${x > 0 ? 'R' : 'L'}`, kind: 'bar', material: 'brass', channel: 1, a: [x, TR_Y + 2.18, -0.46], b: [x, TR_Y + 2.18, 0.3], thick: 0.03, g: 12 })),
 ];
 const pointer = (id, x, o = {}) => ({ id, kind: 'bar', material: 'brass', channel: 3, a: [X(x), TR_Y + 2.15, 0.3], b: [X(x), TR_Y + 1.75, 0.3], thick: 0.03, g: 20, ...o });
 const profileCurve = (id, comps, o) => curve(id, (x) => Math.max(0, sumAt(comps, x)), { x0: -3, x1: 3.2, n: 60, map: (x, y) => [X(x), TR_Y + 0.06 + y * HY, 0.25], material: 'chalk', thick: 0.025, ...o });
@@ -265,11 +271,14 @@ const candlesSet = set('cd', (l) => {
   const out = [
     floor('cd-floor'),
     { id: 'cd-cake', kind: 'slab', material: 'wax', channel: 1, tint: '#f1e2c4', pos: [(EDGE[0] + EDGE[1]) / 2, CAKE_Y - 0.55, 0], size: [5.2, 1.1, 1.4], g: 160 },
+    ...chalkBoard('cd-board', [G0[0] + GW / 2 + 0.15, G0[1] + 1.0, 0.1], [2.4, 2.4], { chalk: true }),
     { id: 'cd-axes', kind: 'tubes', material: 'iron', channel: 1, paths: [[gmap(2, 0), gmap(20, 0)], [gmap(2, 0), gmap(2, 4.6)]], thick: 0.015, straight: true, g: 40 },
     curve('cd-curve', (n) => K.invertedU(Math.round(n)).total, { x0: 2, x1: 20, n: 19, map: (n, y) => gmap(n, y), material: 'brass', thick: 0.025, from: 2 }),
   ];
   SHOT_N.forEach((n, k) => {
     const net = iu(n).perLine;
+    // a ridge of icing along the edge holds the candles (part of the candle row, so it shares the row's name)
+    out.push({ id: `cd-c${k}-ridge`, kind: 'bar', material: 'wax', channel: 1, tint: '#f1e2c4', a: [EDGE[0], CAKE_Y + 0.035, 0.45], b: [EDGE[1], CAKE_Y + 0.035, 0.45], thick: 0.05, g: 30, from: k, to: k + 1 });
     for (let i = 0; i < n; i++) out.push({ id: `cd-c${k}-${i}`, kind: 'bar', material: 'wax', channel: 2, tint: '#f4f0e6', a: [candleX(n, i), CAKE_Y, 0.45], b: [candleX(n, i), CAKE_Y + 0.42, 0.45], thick: 0.035, g: 8, from: k, to: k + 1 });
     out.push({ id: `cd-fl${k}`, kind: 'cloud', material: 'fire', body: false, g: 40 * n, k: 1.2, from: k, to: k + 1, points: (j) => { const i = j % n; const u = hash(j, 3); return [candleX(n, i) + (hash(j, 4) - 0.5) * 0.06 * (1 - u), CAKE_Y + 0.48 + u * 0.35 * net, 0.45]; } });
     out.push({ id: `cd-sugar${k}`, kind: 'bar', material: 'glass', channel: 3, tint: '#fff2c8', a: [EDGE[0], CAKE_Y + 0.02, 0.72], b: [EDGE[1], CAKE_Y + 0.02, 0.72], thick: 0.01 + 0.012 * iu(n).total, g: 60, from: k, to: k + 1 });
@@ -279,9 +288,9 @@ const candlesSet = set('cd', (l) => {
 }, (l, end) => {
   const k = l < 9.8 ? 0 : l < 14.4 ? 1 : l < 19.6 ? 2 : 3; const c = iu(SHOT_N[k]);
   return [
-    lab('n', `${c.n} lines, spacing ${f2(c.spacing)}: each nets ${f2(c.perLine)}, total ${f2(c.total)}`, [-0.7, CAKE_Y + 1.5, 0.4], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
-    lab('pk', `peak: ${IU_PEAK.n} lines, ${f2(IU_PEAK.total)}`, [gmap(IU_PEAK.n, 0)[0], G0[1] + 4.6 * GH + 0.25, 0.3], { tone: 'gold', size: 'xs', alpha: end(15.0) }),
-    lab('ax', 'contour strength against lines, 2 to 20', [G0[0] + GW / 2, G0[1] - 0.3, 0.3], { tone: 'dim', size: 'xs', alpha: end(2.0) }),
+    lab('n', `${c.n} lines, spacing ${f2(c.spacing)}: each nets ${f2(c.perLine)}, total ${f2(c.total)}`, [-0.7, CAKE_Y + 1.2, 0.4], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
+    lab('pk', `peak: ${IU_PEAK.n} lines, ${f2(IU_PEAK.total)}`, [gmap(IU_PEAK.n, 0)[0], G0[1] + 4.6 * GH + 0.7, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 15.0, 15.6, 24.0, 24.4) }),
+    lab('ax', 'contour strength against lines, 2 to 20', [G0[0] + GW / 2, G0[1] - 0.3, 0.3], { tone: 'dim', size: 'xs', alpha: win(l, 14.4, 15.0, 24.0, 24.4) }),
     lab('pac', 'pac-men: one edge grows, no new neighbours, no fall', [-0.7, CAKE_Y + 1.9, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 24.8, 25.4, 28.6, 29.0) }),
     lab('brk', 'candles burn by chemistry; line ends interact by inhibition', [-0.7, CAKE_Y + 1.9, 0.4], { tone: 'dim', size: 'xs', alpha: end(29.4) }),
   ];
@@ -291,6 +300,8 @@ const candlesSet = set('cd', (l) => {
 const LAYERS = [['1', '#efe3c9'], ['2/3', '#e9c98f'], ['4', '#e0b07a'], ['5', '#d49a66'], ['6', '#c2845a']];
 const laminarSet = set('lm', () => [
   floor('lm-floor'),
+  ...pedestal('lm-stand', -1.6, 0, 1.0 - 4 * 0.48 - 0.22, { radius: 0.35, from: 1 }),
+  { id: 'lm-step', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4540', pos: [2.1, (FT - 1.6) / 2, 0], size: [1.6, -1.6 - FT, 0.5], g: 30 },
   ...LAYERS.map(([, tint], i) => ({ id: `lm-l${i}`, kind: 'slab', material: 'wax', channel: 1, tint, pos: [-1.6, 1.0 - i * 0.48, 0], size: [3.0, 0.44, 1.2], g: 90, from: 1 })),
   ...LAYERS.map(([name], i) => ({ id: `lm-t${i}`, kind: 'text', text: name, pos: [-1.6, 1.0 - i * 0.48 - 0.08, 0.74], height: 0.24, font: 'mono', material: 'rust', channel: 3, from: 1 })),
   { id: 'lm-win', kind: 'bar', material: 'gold', channel: 2, a: [1.6, -1.6, 0], b: [1.6, -1.6 + 2.4 * ANALOG.strong, 0], thick: 0.12, g: 40 },

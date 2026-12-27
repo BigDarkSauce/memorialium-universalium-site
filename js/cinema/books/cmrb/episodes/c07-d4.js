@@ -13,7 +13,18 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { set, lab, win, at as cam, every } from '../../../episodes/ep01-parts.js';
 import * as C from '../../../../core/cmrb/c07-boundary.js';
-import { floor, slate, FLOOR_Y } from './c04-parts.js';
+import { floor, FLOOR_Y, phonedAt } from './c04-parts.js';
+import { easel } from './c09-kit.js';
+import { chalkBoard, standSlate } from './c03-kit.js';
+
+const FT = FLOOR_Y + 0.03; // the floor slab's upper face
+/** A panel's easel: two posts and a ledge to the floor (c09 kit). */
+const stand = (id, pos, size, o = {}) => easel(id, { x: [pos[0] - size[0] / 2, pos[0] + size[0] / 2], y: [pos[1] - size[1] / 2, pos[1] + size[1] / 2], z: pos[2], d: size[2], floorY: FT, ...o });
+/** Two shelves from a back wall at z -0.87 (dx to the right): each crate rests on its own, the near one reaching back to the far crate. */
+const shelves = (id, dx) => [
+  { id: `${id}0`, kind: 'slab', material: 'wood', channel: 1, pos: [(CRATES[0].x0 + CRATES[0].x1) / 2 + dx, CR_Y - CR_H / 2 - 0.02, -0.35], size: [CRATES[0].x1 - CRATES[0].x0 + 0.1, 0.04, 0.4], g: 30 },
+  { id: `${id}1`, kind: 'slab', material: 'wood', channel: 1, pos: [(CRATES[1].x0 + CRATES[1].x1) / 2 + dx, CR_Y - 0.1 - CR_H / 2 - 0.02, -0.7225], size: [CRATES[1].x1 - CRATES[1].x0 + 0.1, 0.04, 0.295], g: 30 },
+];
 import { f2, DAVINCI, XJ } from './c07-values.js';
 
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
@@ -34,7 +45,7 @@ export const PLAY = Object.freeze({
         { at: 23.6, say: `Without that boundary ${f2(DAVINCI.plain.cd)} leaks behind CD: transparent.` },
         { at: 28.2, say: 'Seeing marks what a hand can reach now.' },
       ],
-      camera: [cam(0, [0.0, 0.8, 9.6], [0.0, 0.2, 0], 9.5), cam(16, [0.2, 0.4, 9.2], [0.0, -0.3, 0], 9.5), cam(32, [0.0, 0.7, 9.6], [0.0, 0.1, 0], 9.5)],
+      camera: phonedAt([cam(0, [0.0, 0.8, 9.6], [0.0, 0.2, 0], 9.5), cam(16, [0.2, 0.4, 9.2], [0.0, -0.3, 0], 9.5), cam(32, [0.0, 0.7, 9.6], [0.0, 0.1, 0], 9.5)], [[0, [-2.6, 0.7, -0.4], 3.8], [4.8, [-0.5, 0.7, 0], 7.8], [14, [-0.2, -1.3, 0], 6.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 14.2, dur: 1.6, stagger: 0.3 }, { at: 23.8, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our crates; our far wall: 20 cells, AB 0-5, BC 6-9', up: 0.86 },
     },
@@ -49,7 +60,7 @@ export const PLAY = Object.freeze({
         { at: 23.6, say: `Both flipped: ${f2(XJ.opaque.v)} each; attention reaches ${f2(XJ.opaqueAttend.v)}, short of ${f2(1 / K_GAP)}.` },
         { at: 28.4, say: 'Monocular, oriented, one polarity: so it acts in layer 4 of V1.' },
       ],
-      camera: [cam(1.5, [0.0, 0.6, 9.0], [0.0, 0.2, 0], 8.5), cam(34, [0.3, 0.7, 8.8], [0.1, 0.2, 0], 8.5)],
+      camera: phonedAt([cam(1.5, [0.0, 0.6, 9.0], [0.0, 0.2, 0], 8.5), cam(34, [0.3, 0.7, 8.8], [0.1, 0.2, 0], 8.5)], [[0, [0, 0, 0], 4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 19.0, dur: 1.0, stagger: 0.2 }, { at: 21.4, dur: 1.0, stagger: 0.2 }, { at: 23.8, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our strengths: kept 0.5, flipped 1, k 0.7, attention 0.25', up: 0.86 },
     },
@@ -63,7 +74,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'Reared among checkers, transparency might change: untested.' },
         { at: 22.6, say: 'Left out to save computing time, found again through transparency.', concept: 'Method of Minimal Anatomies' },
       ],
-      camera: [cam(1.5, [0.0, 0.7, 9.2], [0.0, 0.2, 0], 9), cam(26, [0.4, 0.8, 9.0], [0.2, 0.2, 0], 9)],
+      camera: phonedAt([cam(1.5, [0.0, 0.7, 9.2], [0.0, 0.2, 0], 9), cam(26, [0.4, 0.8, 9.0], [0.2, 0.2, 0], 9)], [[0, [-1.5, 0.4, 0], 3.6], [18.8, [2.2, 0.8, 0], 4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 14.4, dur: 1.6, stagger: 0.3 }],
     },
   ],
@@ -177,9 +188,13 @@ const v2Set = set('v2', (l) => {
   const out = [floor('v2-floor')];
   // the x-ray room (left): both crates whole, the hidden part of the far one in luminous glass
   out.push({ id: 'v2-room', kind: 'slab', material: 'stone', channel: 1, tint: '#2e3440', pos: [-2.6, CR_Y, -0.9], size: [3.2, 2.0, 0.06], g: 100 });
+  out.push(...stand('v2-roomez', [-2.6, CR_Y, -0.9], [3.2, 2.0, 0.06]), ...shelves('v2-shX', 0));
+  out.push({ id: 'v2-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#2e3440', pos: [-2.6 + SHIFT, CR_Y, -0.9], size: [3.2, 2.0, 0.06], g: 100 });
+  out.push(...stand('v2-wallez', [-2.6 + SHIFT, CR_Y, -0.9], [3.2, 2.0, 0.06]), ...shelves('v2-shW', SHIFT));
   CRATES.forEach((c, i) => out.push({ id: `v2-x${i}`, kind: 'slab', material: 'glass', channel: 3, tint: i ? '#9fd8ff' : '#cde8ff', pos: [(c.x0 + c.x1) / 2, CR_Y - 0.1 * i, -0.3 - 0.4 * c.depth], size: [c.x1 - c.x0, CR_H, 0.25], g: 80 }));
   // the show window (right): only the seen runs of each crate, as opaque painted faces behind a glass pane
   out.push({ id: 'v2-pane', kind: 'slab', material: 'glass', channel: 3, pos: [-2.6 + SHIFT, CR_Y, 0.3], size: [3.2, 2.0, 0.03], g: 80 });
+  out.push(...stand('v2-paneez', [-2.6 + SHIFT, CR_Y, 0.3], [3.2, 2.0, 0.03]));
   [0, 1].forEach((idx) => seenRuns(idx).forEach(([a, b], r) => out.push({ id: `v2-w${idx}-${r}`, kind: 'slab', material: 'stone', channel: 1, tint: idx ? '#8a6a4a' : '#b08a5a', pos: [(a + b) / 2 + SHIFT, CR_Y - 0.1 * idx, -0.3 - 0.4 * CRATES[idx].depth], size: [b - a, CR_H, 0.25], g: 80 })));
   // the far wall's filling-in, cells as columns: top row with the boundary at C, bottom row without
   [['e', DAVINCI.enriched, 0], ['p', DAVINCI.plain, -0.0]].forEach(([k, r], row) => {
@@ -190,7 +205,7 @@ const v2Set = set('v2', (l) => {
   return out;
 }, (l, end) => [
   lab('xr', 'x-ray room (V2): whole, recognised, unseen', [-2.6, CR_Y + 1.25, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 13.6, 14.0) }),
-  lab('wn', 'show window (V4): front faces, seen', [-2.6 + SHIFT, CR_Y + 1.25, 0], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 13.6, 14.0) }),
+  lab('wn', 'show window (V4): front faces, seen', [-2.6 + SHIFT, CR_Y + 1.75, 0], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 13.6, 14.0) }),
   lab('ab', 'AB', [FX0 + 2.5 * FDX, FIDO_Y - 0.25, 0.4], { tone: 'light', size: 'xs', alpha: end(14.6) }),
   lab('bc', 'BC: one eye only', [FX0 + 7.5 * FDX, FIDO_Y - 0.25, 0.4], { tone: 'light', size: 'xs', alpha: end(14.8) }),
   lab('cd', 'behind CD', [FX0 + 15 * FDX, FIDO_Y - 0.25, 0.4], { tone: 'light', size: 'xs', alpha: end(15.0) }),
@@ -236,6 +251,8 @@ const CHECK = Array.from({ length: 16 }, (_, i) => i);
 
 const attSet = set('ad', (l) => [
   floor('ad-floor'),
+  ...chalkBoard('ad-board', [-1.5, 0.4, -0.12], [3.0, 2.0]),
+  ...chalkBoard('ad-chboard', [2.23, 0.13, -0.1], [2.0, 1.9], { from: 2 }),
   { id: 'ad-diskA', kind: 'disc', material: 'wax', channel: 1, tint: win(l, 10.0, 11.4) > 0.5 ? '#7a8fa6' : '#a9bccf', pos: DA, radius: DR, thick: 0.04, g: 120 },
   { id: 'ad-diskB', kind: 'disc', material: 'wax', channel: 1, tint: '#d0c4a8', pos: [DB[0], DB[1], DB[2] - 0.08], radius: DR, thick: 0.04, g: 120 },
   { id: 'ad-rimA', kind: 'tubes', material: 'thread', channel: 2, paths: rim(DA, DR), thick: 0.045, g: 80 },
@@ -243,9 +260,9 @@ const attSet = set('ad', (l) => [
   { id: 'ad-rimB1', kind: 'tubes', material: 'thread', channel: 2, paths: rim(DB, DR, [DA[0] + 0.15, DA[1]]).length ? rim(DB, DR, [DA[0] + 0.15, DA[1]]) : rim(DB, DR), thick: 0.02, g: 60, from: 1 },
   // the room of checkers (shot 2)
   ...CHECK.map((i) => ({ id: `ad-ch${i}`, kind: 'slab', material: 'stone', channel: 3, tint: (i + Math.floor(i / 4)) % 2 ? '#1c1c20' : '#e8e2d6', pos: [1.6 + (i % 4) * 0.42, -0.5 + Math.floor(i / 4) * 0.42, 0], size: [0.42, 0.42, 0.04], g: 10, from: 2 })),
-  ...slate('ad-mma', [2.25, 1.85, -0.2], [{ text: 'minimal anatomies:', from: 2 }, { text: 'add what new data need', from: 2 }], { h: 0.2, from: 2 }),
+  ...standSlate('ad-mma', [2.25, 1.85, -0.3], ['minimal anatomies:', 'add what new data need'], { h: 0.2, gap: 1.55, from: 2 }),
 ], (l, end) => [
-  lab('att', 'attended: a stronger rim', [DA[0] - 0.6, DA[1] + DR + 0.3, 0.2], { tone: 'gold', size: 'xs', alpha: end(1.6) }),
+  lab('att', 'attended: a stronger rim', [DA[0] - 0.3, DA[1] + DR + 0.3, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 1.6, 2.2, 18.2, 18.6) }),
   lab('gap', 'the other rim breaks at the crossings', [DB[0] + 0.6, DB[1] - DR - 0.3, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 13.8, 14.2) }),
   lab('dark', 'darker colour flows in: nearer and darker', [DA[0], DA[1] - DR - 0.3, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 10.6, 11.2, 13.8, 14.2) }),
   lab('q', 'a counterfactual, not an experiment', [2.25, -0.95, 0.3], { tone: 'ember', size: 'xs', alpha: end(19.2) }),
