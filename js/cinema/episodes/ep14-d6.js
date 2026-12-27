@@ -16,6 +16,7 @@
 import { toCodons, fromCodons, compile, familyMember, diffCount, TRIADS, PROGRESSION, soloLine, impliedChord, barsImplying } from '../../core/geb/replication-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, fadeIn, ease, retimed, retimeShots, between, spaced } from './ep14-parts.js';
+import { rod, under, stood, strut, backRods, standBy, phonedPlay } from './ep14-stand-d.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Furnace and cellar',
@@ -99,7 +100,7 @@ const crucibleSet = {
     { id: 'rt', text: `cast back: ${diffCount(fromCodons(DIGITS), SRC)} differences · 20 more strings, all exact`, at: [0, 2.4, 0.3], tone: 'gold', size: 'md', alpha: between(local, 21.4, 33.0) },
     { id: 'g', text: 'G does not contain its number: it describes it (arithmoquine of u)', at: [0, 0.1, 0.4], tone: 'light', size: 'md', alpha: between(local, 22.6, 33.0) },
     { id: 'out', text: 'the program outputs its number; G only describes its number', at: [0, -2.45, 0.3], tone: 'light', alpha: between(local, 27.4, 33.0) },
-    { id: 'ex', text: `exact, both ways: ${fromCodons(TNT_CODE) === TNT ? 'decoded back' : 'lost'}`, at: [-2.3, 1.95, 0.3], tone: 'gold', alpha: end(34.6) },
+    { id: 'ex', text: `exact, both ways: ${fromCodons(TNT_CODE) === TNT ? 'decoded back' : 'lost'}`, at: [-2.3, 2.4, 0.3], tone: 'gold', alpha: end(34.6) },
     { id: 'qu', text: 'quasi: partial, approximate, changing', at: [2.3, 1.95, 0.3], tone: 'dim', alpha: end(35.2) },
     { id: 'ch', text: 'TNT\'s mirror was built in Chapters IX and XIV (our three-digit code here)', at: [0, -1.65, 0.3], tone: 'light', alpha: end(36.6) },
     { id: 'xx', text: 'minds may refer to themselves this way too: Chapter XX', at: [0, -2.15, 0.3], tone: 'dim', alpha: end(41.6) },
@@ -108,24 +109,26 @@ const crucibleSet = {
 
 // ---- scene 2: the sonata, one voice and the harmony it implies -------------------------------------------------------------
 const FIG = ['Yes, it is me again.', 'No piano? I hear none.', 'Imagine yours? Fine.', 'Then I am not alone.'];
-const NX = (b, i) => 0.7 + (b * 4 + i) * 0.125; const NY = (p) => -0.9 + (p - 60) * 0.075;
+// the staff stands 0.8 nearer the page than it did, so a phone frame holds both at a legible size
+const SX = -0.8;
+const NX = (b, i) => SX + 0.7 + (b * 4 + i) * 0.125; const NY = (p) => -0.9 + (p - 60) * 0.075;
 const sonataSet = {
   layout: () => [
     { id: 'page', kind: 'slab', material: 'chalk', channel: 2, pos: [-2.6, 0.25, -0.15], size: [3.6, 3.9, 0.06], g: 260 },
     ...FIG.flatMap((l, k) => plate(`f${k}`, l, [-2.6, 1.75 - k * 0.95, 0], { height: 0.2, pad: 0.1 })),
     ...FIG.slice(0, 3).map((_, k) => ({ id: `gap${k}`, kind: 'bar', material: 'stone', channel: 2, a: [-3.6, 1.28 - k * 0.95, 0], b: [-1.6, 1.28 - k * 0.95, 0], thick: 0.03, g: 40 })),
-    { id: 'stave', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: [0, 1, 2, 3, 4].map((k) => [[0.5, -0.75 + k * 0.3, 0], [4.75, -0.75 + k * 0.3, 0]]), thick: 0.012, g: 220 },
-    { id: 'barlines', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: Array.from({ length: SHOWN + 1 }, (_, b) => [[0.6 + b * 0.5, -0.75, 0], [0.6 + b * 0.5, 0.45, 0]]), thick: 0.01, g: 120 },
+    { id: 'stave', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: [0, 1, 2, 3, 4].map((k) => [[SX + 0.5, -0.75 + k * 0.3, 0], [SX + 4.75, -0.75 + k * 0.3, 0]]), thick: 0.012, g: 220 },
+    { id: 'barlines', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: Array.from({ length: SHOWN + 1 }, (_, b) => [[SX + 0.6 + b * 0.5, -0.75, 0], [SX + 0.6 + b * 0.5, 0.45, 0]]), thick: 0.01, g: 120 },
     { id: 'notes', kind: 'spheres', material: 'gold', channel: 3, radius: 0.055, g: 180, points: LINE.slice(0, SHOWN).flatMap((bar, b) => bar.map((p, i) => [NX(b, i), NY(p), 0.05])) },
-    { id: 'chords', kind: 'spheres', material: 'glass', channel: 3, radius: 0.075, g: 160, from: 1, points: HEARD.slice(0, SHOWN).flatMap((c, b) => TRIADS[c].map((pc) => [0.6 + b * 0.5 + 0.25, NY(48 + pc), 0.1])) },
+    { id: 'chords', kind: 'spheres', material: 'glass', channel: 3, radius: 0.075, g: 160, from: 1, points: HEARD.slice(0, SHOWN).flatMap((c, b) => TRIADS[c].map((pc) => [SX + 0.6 + b * 0.5 + 0.25, NY(48 + pc), 0.1])) },
   ],
   labels: (local, end) => [
     { id: 'fig', text: 'one voice speaks (our lines)', at: [-2.6, 2.55, 0.3], tone: 'light', alpha: end(1.4) },
     { id: 'gr', text: 'the other\'s lines: never heard', at: [-2.6, -2.15, 0.3], tone: 'dim', alpha: end(3.6) },
-    { id: 'solo', text: `our solo line, ${SHOWN} of ${LINE.length} bars`, at: [2.4, 1.0, 0.3], tone: 'light', alpha: end(2.0) },
-    { id: 'miss', text: 'below: the unplayed harpsichord', at: [2.4, -2.55, 0.3], tone: 'dim', alpha: end(5.6) },
-    { id: 'heard', text: `heard: ${HEARD.slice(0, SHOWN).join(' ')} …`, at: [2.4, 1.45, 0.3], tone: 'gold', alpha: end(10.6) },
-    { id: 'rec', text: `${RECOVERED} of ${LINE.length} bars give back their chord`, at: [2.4, -2.2, 0.3], tone: 'gold', alpha: end(12.6) },
+    { id: 'solo', text: `our solo line, ${SHOWN} of ${LINE.length} bars`, at: [SX + 2.4, 1.0, 0.3], tone: 'light', alpha: end(2.0) },
+    { id: 'miss', text: 'below: the unplayed harpsichord', at: [SX + 2.4, -2.55, 0.3], tone: 'dim', alpha: end(5.6) },
+    { id: 'heard', text: `heard: ${HEARD.slice(0, SHOWN).join(' ')} …`, at: [SX + 2.4, 1.45, 0.3], tone: 'gold', alpha: end(10.6) },
+    { id: 'rec', text: `${RECOVERED} of ${LINE.length} bars give back their chord`, at: [SX + 2.4, -2.2, 0.3], tone: 'gold', alpha: end(12.6) },
     { id: 'many', text: `but every chord is implied by ${PER_CHORD.C} different bars: one way only`, at: [0, 2.6, 0.3], tone: 'ember', size: 'md', alpha: between(local, 13.4, 20.6) },
     { id: 'map', text: 'the lone voice → the solo violin · the unheard voice → the absent harpsichord', at: [0, -2.65, 0.3], tone: 'light', alpha: end(16.0) },
     { id: 'more', text: 'Crab Canon → a crab canon · Contracrostipunctus → an acrostic', at: [0, 2.6, 0.3], tone: 'light', alpha: end(21.2) },
@@ -134,11 +137,13 @@ const sonataSet = {
 
 // ---- scene 2: jars of starter; the echo; classes -------------------------------------------------------------------------
 const JX = (k) => -3.6 + k * 1.8;
+/** A jar's wall as a turned profile, the size of the glass bar it replaces: up the outside, back down the inside (hollow). */
+const JAR = Object.freeze([[0, 0], [0.55, 0], [0.55, 1.5], [0.5, 1.5], [0.5, 0.05], [0, 0.05]]);
 const HUE = ['#d9a441', '#c99a46', '#b78f4c', '#a38552', '#8f7b58'];
 const starterSet = {
   layout: (local) => [
     ...[0, 1, 2, 3, 4].flatMap((k) => [
-      { id: `jar${k}`, kind: 'bar', material: 'glass', channel: 2, a: [JX(k), -1.3, 0], b: [JX(k), 0.2, 0], thick: 0.55, g: 160, to: 1 },
+      { id: `jar${k}`, kind: 'lathe', material: 'glass', channel: 2, pos: [JX(k), -1.3, 0], profile: JAR, g: 160, to: 1 },
       { id: `honey${k}`, kind: 'bar', material: 'wax', tint: HUE[k], channel: 1, a: [JX(k), -1.25, 0], b: [JX(k), -0.45, 0], thick: 0.45, g: 100, to: 1 },
       { id: `clock${k}`, kind: 'gear', material: 'brass', channel: 3, pos: [JX(k), 0.9, 0], radius: 0.38, teeth: 10, angle: -local * 2.4 / 2 ** k, thick: 0.1, g: 100, to: 1 },
     ]),
@@ -181,10 +186,10 @@ const forgeSet = {
       { id: 'draw2T', kind: 'text', text: 'LOAD A; INC A', pos: [2.4, 1.05, 0.08], height: 0.22, font: 'mono', material: 'iron', channel: 3 },
       { id: 'draw2T2', kind: 'text', text: 'PRINT A; HALT', pos: [2.4, 0.72, 0.08], height: 0.22, font: 'mono', material: 'iron', channel: 3 },
       { id: 'hammer', kind: 'bar', material: 'iron', channel: 3, a: [-2.0, -0.85, 0.2], b: [-1.2, -0.3 + 0.2 * Math.abs(Math.sin(local * 2.5)), 0.2], thick: 0.06, g: 60 },
-      { id: 'tongs', kind: 'bar', material: 'iron', channel: 3, a: [-3.2, -0.8, 0.3], b: [-2.6, -0.95, 0.3], thick: 0.04, g: 40 },
+      { id: 'tongs', kind: 'bar', material: 'iron', channel: 3, a: [-3.2, -0.8, 0.3], b: [-2.6, -0.86, 0.3], thick: 0.04, g: 40 },
       ...(lvl >= 1 ? [
         { id: 'hammer2', kind: 'bar', material: 'iron', channel: 3, a: [2.8, -0.85, 0.2], b: [3.6, -0.4, 0.2], thick: 0.06, g: 60, from: 1 },
-        { id: 'tongs2', kind: 'bar', material: 'iron', channel: 3, a: [1.6, -0.8, 0.3], b: [2.2, -0.95, 0.3], thick: 0.04, g: 40, from: 1 },
+        { id: 'tongs2', kind: 'bar', material: 'iron', channel: 3, a: [1.6, -0.8, 0.3], b: [2.2, -0.86, 0.3], thick: 0.04, g: 40, from: 1 },
       ] : []),
       ...(lvl >= 2 ? BAY(2.4).map((p) => ({ ...p, from: 2 })) : []),
       ring('ring0', [2.4, 0.9, 0.1], 1.4, 0),
@@ -214,10 +219,39 @@ const starterExtra = (local) => [
 const forgeExtra = (local) => [
   { id: 'g3', text: 'G: program = TNT\'s rules · interpreter = Gödel numbering · processor = a reader', at: [0, 1.95, 0.3], tone: 'gold', alpha: between(local, 35.2, 46) },
 ];
-const SETS = { crucible: crucibleSet, sonata: sonataSet, starter: retimed(starterSet, STARTER_K, starterExtra), forge: retimed(forgeSet, FORGE_K, forgeExtra) };
+// ---- what holds the sets up (ep14-stand-d.js): rods behind plates, legs under mirrors, jars, anvils and drawings ----------
+const crucibleStood = stood(crucibleSet, (ps) => standBy(ps, [
+  [/^(ingot|mirA|mirB)$/, (p) => under(`crucible-${p.id}`, p)],
+  [/^(tnt|tntc|cat)-plate$/, (p) => backRods(`crucible-${p.id.replace('-plate', '')}`, p)],
+]));
+const sonataStood = stood(sonataSet, (ps) => standBy(ps, [
+  ['page', (p) => under('sonata-page', p, { back: true })],
+  ['stave', (p) => [SX + 0.5, SX + 4.75].map((x, k) => rod(`sonata-stave-post${k}`, [x, -0.75, 0], p))],
+]));
+const starterStood = stood(starterSet, (ps) => standBy(ps, [
+  [/^jar\d$/, (p) => under(`starter-${p.id}`, p)],
+  // each clock stands on a thin stem rising behind its jar, an arm to its axle
+  [/^clock\d$/, (p) => [rod(`starter-${p.id}-stem`, [p.pos[0], p.pos[1], -0.6], p), strut(`starter-${p.id}-arm`, [p.pos[0], p.pos[1], -0.6], [p.pos[0], p.pos[1], -0.054], p)]],
+  [/^(in|out|k\d)-plate$/, (p) => backRods(`starter-${p.id.replace('-plate', '')}`, p)],
+]));
+const forgeStood = stood(forgeSet, (ps) => standBy(ps, [
+  [/^(anvil|hearth)/, (p) => under(`forge-${p.id.replace('.', '_')}`, p)],
+  [/^drawing2?$/, (p) => under(`forge-${p.id}`, p, { back: true, spread: 0.4 })],
+  // the second bay's tools come before its anvil: each on a thin rod from its outer end, clear of where the anvil will stand
+  ['hammer2', (p) => [rod('forge-hammer2-rod', [3.55, -0.485, 0.2], p)]],
+  ['tongs2', (p) => [rod('forge-tongs2-rod', [1.62, -0.84, 0.3], p)]],
+]));
+const SETS = { crucible: crucibleStood, sonata: sonataStood, starter: retimed(starterStood, STARTER_K, starterExtra), forge: retimed(forgeStood, FORGE_K, forgeExtra) };
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
 const n1 = SRC.length; const n3 = DIGITS.length;
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  crucible: [[0, [0.03,1.39,-0.12],9], [4.4, [0.03,-0.21,0.01],9], [6.4, [0.04,-0.74,0.05],9], [12, [0.05,-0.43,0.03],9], [22, [-0.03,-0.9,0.11],9], [24.6, [-0.03,-0.27,0.06],9], [32.4, [0.04,1.36,-0.08],9.02], [37.6, [0.01,-0.17,0.06],8.36]],
+  sonata: [[0, [-0.22,0.25,0],8.45]],
+  starter: [[0, [0,1.27,-0.05],9.6], [6.4, [-0.11,-0.36,0.06],9.44], [17.2, [-0.01,1.76,-0.01],9], [20.2, [0,0.14,0.01],7.8], [30.8, [0.16,1.93,-0.03],9.15], [38.06, [0,0.9,0],8.6]],
+  forge: [[0, [0.01,1.41,-0.02],9.6], [4, [-0.2,-0.2,0],8.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep14d6',
   title: 'What copies itself, and what is the original',
   scenes: [
@@ -322,7 +356,7 @@ export const PLAY = Object.freeze({
       shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 9.6, dur: 1.6, lift: 0.4, stagger: 0.3 }, { at: 18.4, dur: 2.0, lift: 0.5, stagger: 0.4 }], FORGE_K),
     },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('self-rep by translation', 'crucible', 'iron', 'crucible', 'a program printed as its number by three-digit codons, decoded exactly', 'type melted in a crucible into an ingot struck with a number, then cast back', 'replication.crucible',

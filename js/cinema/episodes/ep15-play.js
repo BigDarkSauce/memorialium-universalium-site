@@ -11,11 +11,13 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { ruleText, TWO } from '../../core/geb/halting-cinema.js';
+import { phonedPlay } from './ep15-stand.js';
 
 const FRONT = (z = 10.4, y = 1.0, x = 0, span = 11) => ({ pos: [x, y, z], look: [0, 0.2, 0], span });
 const RUN_AT = (k) => 2.0 + (k - 1) * 2.4;
 
-export const PLAY = Object.freeze({
+/** The screenplay before phone frames (deep dives 1 and 2 reuse its scenes and frame them for their own captions). */
+export const RAW = Object.freeze({
   id: 'ep15',
   title: 'Church, Turing and halting',
   scenes: [
@@ -163,6 +165,24 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  clerk: [[0, [0.03, 0.89, -0.62], 12.68], [6.4, [0.05, 1.22, -0.42], 11.74], [10.8, [0.05, -0.73, 0.08], 11.07]],
+  tape: [[0, [-0.05, -0.73, 0.08], 11], [6.2, [-0.04, -0.15, 0.04], 11]],
+  run: [[0, [0.05, -0.15, 0.06], 11]],
+  thesis: [[0, [-0.02, 1.42, -0.11], 9.6], [6.2, [0.03, -0.17, 0.01], 9.6]],
+  versions: [[0, [-0.04, 1.32, -0.02], 8.4], [5.4, [-0.04, 0.17, 0.03], 8.4]],
+  steps: [[0, [0.03, 1.46, -0.09], 10], [6.4, [0.01, 0.17, -0.03], 10]],
+  computable: [[0, [0.01, 1.66, -0.09], 11], [6.8, [0.03, -0.29, 0.06], 11]],
+  tops: [[0, [-0.05, -0.96, 0.04], 10.5]],
+  decider: [[0, [0.05, 1.41, -0.07], 9], [6.2, [0.02, 0.41, -0.01], 9]],
+  contrary: [[0, [-0.07, 0.41, 0.02], 9.5]],
+  knot: [[0, [-0.03, 1.39, -0.09], 9], [5.6, [-0.04, -0.12, 0.01], 9]],
+  church: [[0, [0.05, -0.07, -1.16], 9.5], [6.4, [0.03, -0.55, -1.4], 8.6]],
+  coda: [[0, [-0.06, 1.64, -0.11], 11], [5.4, [0, 1.34, -0.25], 11.74], [9.6, [0.01, 0.81, -0.61], 12.85]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 

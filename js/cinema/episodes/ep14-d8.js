@@ -20,6 +20,7 @@ import { genetic } from '../../core/geb/index.js';
 import { godelCode, AUSTERE, operon, leibniz, firstWithin, cycleIn, knobTrail, buildFrom } from '../../core/geb/replication-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, beads, rowX, fadeIn, retimed, retimeShots, between, spaced } from './ep14-parts.js';
+import { bounds, rod, under, stood, strut, phonedPlay, gapX, foot, bracket, endPost } from './ep14-stand-e.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Lenses, rivers and candles',
@@ -68,7 +69,7 @@ const MESSAGES = Array.from({ length: 20 }, (_, k) => ['coil, crystal, wire, ear
 // ---- scene 1: lenses ------------------------------------------------------------------------------------------------------
 const SX = rowX(CODING.length, 7.4);
 const LEVEL_Y = [-0.8, 0.3, 1.4, 2.5];
-const lensSet = {
+const lensSet = stood({
   layout: (local) => [
     ...beads('dna', [...CODING], SX, -1.9, { radius: 0.15 }),
     { id: 'tube', kind: 'bar', material: 'brass', channel: 2, a: [-4.4, -1.5, -0.4], b: [-4.4, 2.9, -0.4], thick: 0.32, g: 200 },
@@ -82,16 +83,29 @@ const lensSet = {
   labels: (local, end) => {
     const live = (a, b) => fadeIn(local, a, a + 0.8) * (1 - fadeIn(local, b - 0.5, b));
     return [
-      { id: 'd1', text: 'transcription', at: [-3.4, LEVEL_Y[0], 0.3], tone: 'light', alpha: end(2.0) },
-      { id: 'd2', text: 'translation', at: [-3.4, LEVEL_Y[1], 0.3], tone: 'light', alpha: end(6.4) },
-      { id: 'd3', text: 'gene expression', at: [-3.4, LEVEL_Y[2], 0.3], tone: 'light', alpha: end(11.4) },
-      { id: 'd4', text: 'level N: traits', at: [-3.4, LEVEL_Y[3], 0.3], tone: 'dim', alpha: end(16.0) },
-      { id: 'n20', text: 'three levels decoded for 20 strands, each by its own decoder', at: [0.6, -2.5, 0.3], tone: 'gold', alpha: live(12.0, 21.6) },
+      { id: 'd1', text: 'transcription', at: [-2.8, LEVEL_Y[0], 0.3], tone: 'light', alpha: end(2.0) },
+      { id: 'd2', text: 'translation', at: [-2.8, LEVEL_Y[1], 0.3], tone: 'light', alpha: end(6.4) },
+      { id: 'd3', text: 'gene expression', at: [-2.8, LEVEL_Y[2], 0.3], tone: 'light', alpha: end(11.4) },
+      { id: 'd4', text: 'level N: traits', at: [-2.8, LEVEL_Y[3], 0.3], tone: 'dim', alpha: end(16.0) },
+      { id: 'n20', text: 'three levels decoded for 20 strands, each by its own decoder', at: [0.6, -1.38, 0.3], tone: 'gold', alpha: live(12.0, 21.6) },
       { id: 'q', text: 'Quine sentence: one half used, one mentioned · DNA copying: both strands are templates', at: [0.6, -2.5, 0.3], tone: 'light', alpha: live(16.4, 21.6) },
       { id: 'cat', text: 'the only shortcut: a pun, cat read straight off its genes', at: [0.6, 3.1, 0.3], tone: 'ember', alpha: live(22.0, 26.4) },
     ];
   },
-};
+}, (ps) => {
+  // the tube on a post; each plate on two rods (the lowest between the beads of the strand), the folded chain on a stem, the
+  // cat plate on a bracket standing on the amino-acid plate
+  const by = new Map(ps.map((p) => [p.id, p])); const l1 = by.get('l1-plate'); const l2 = by.get('l2-plate'); const cat = by.get('cat-plate');
+  const b1 = bounds(l1); const b2 = bounds(l2); const w = Math.min(b1.hi[0] - b1.lo[0], b2.hi[0] - b2.lo[0]) * 0.34;
+  const xs = [-1, 1].map((s) => gapX(0.6 + s * w, SX, CODING.length));
+  return [...ps,
+    endPost('lenses-tube-post', by.get('tube'), { thick: 0.03 }),
+    ...xs.map((x, k) => rod(`lenses-l1-leg${k}`, [x, b1.lo[1] + 0.004, 0], l1)),
+    ...xs.map((x, k) => rod(`lenses-l2-leg${k}`, [x, b2.lo[1] + 0.004, 0], l2, { floorY: b1.hi[1] })),
+    foot('lenses-fold', by.get('fold'), { floorY: b2.hi[1] }),
+    ...[-1, 1].flatMap((s, k) => bracket(`lenses-cat${k}`, cat, 0.6 + s * 0.98, b2.hi[1], 0)),
+  ];
+});
 
 // ---- scene 2: the Dogmap plate -------------------------------------------------------------------------------------------
 const ROWS = Object.freeze([
@@ -103,7 +117,7 @@ const ROWS = Object.freeze([
   ['Crick', 'Gödel'],
   ['a strand that kills its cell', "Gödel's theorem"],
 ]);
-const plateSet = {
+const plateSet = stood({
   layout: (local) => [
     { id: 'board', kind: 'slab', material: 'brass', channel: 1, pos: [0, 0.8, -0.25], size: [8.8, 4.6, 0.2], g: 400, to: 1 },
     ...ROWS.flatMap(([l, r], k) => {
@@ -127,21 +141,35 @@ const plateSet = {
       { id: 'all', text: `every symbol has a codon: ${AUSTERE.every((s) => PER_SYMBOL[s].length) ? 'yes' : 'no'}`, at: [0, -2.0, 0.3], tone: 'gold', alpha: end(24.6) },
     ];
   },
-};
+}, (ps) => {
+  // the board on two legs behind it; the code's plates in columns, each on a rod to the plate below, the floor or the
+  // punctuation plate; that plate on two legs
+  const by = new Map(ps.map((p) => [p.id, p])); const stop = bounds(by.get('stop-plate'));
+  const cols = AUSTERE.map((s, k) => by.get(`g${k}-plate`));
+  return [...ps,
+    ...under('plate-board', by.get('board'), { back: true }),
+    ...cols.map((p, k) => {
+      const b = bounds(p); const x = b.c[0]; const below = cols[k + 10];
+      const to = below ? bounds(below).hi[1] : (x > stop.lo[0] && x < stop.hi[0] ? stop.hi[1] : undefined);
+      return rod(`plate-g${k}-post`, [x, b.lo[1] + 0.004, 0], p, to === undefined ? {} : { floorY: to });
+    }),
+    ...under('plate-stop', by.get('stop-plate')),
+  ];
+});
 
 // ---- scene 3: sluices -------------------------------------------------------------------------------------------------------
 const stateAt = (local) => (local < 6 ? { inducer: false, repressor: false, product: false, inhibitor: false } : local < 12 ? { inducer: false, repressor: true, product: true, inhibitor: false } : local < 18 ? { inducer: false, repressor: false, product: false, inhibitor: true } : { inducer: true, repressor: true, product: true, inhibitor: false });
-const sluiceSet = {
+const sluiceSet = stood({
   layout: (local) => {
     const st = stateAt(local); const o = operon(st);
     const gateY = o.bound ? -0.6 : 0.9; const turn = o.made ? local * 1.6 : 0;
     return [
       { id: 'river', kind: 'water', material: 'water', channel: 1, pos: [0, -1.1, 0], radius: 5.0, ripples: o.made ? 3 : 1, g: 400, to: 1 },
-      { id: 'slotL', kind: 'bar', material: 'stone', channel: 2, a: [-2.6, -1.1, 0.4], b: [-2.6, 1.6, 0.4], thick: 0.1, g: 60, to: 1 },
-      { id: 'slotR', kind: 'bar', material: 'stone', channel: 2, a: [-1.6, -1.1, 0.4], b: [-1.6, 1.6, 0.4], thick: 0.1, g: 60, to: 1 },
+      { id: 'slotL', kind: 'bar', material: 'stone', channel: 2, a: [-2.65, -1.1, 0.4], b: [-2.65, 1.6, 0.4], thick: 0.1, g: 60, to: 1 },
+      { id: 'slotR', kind: 'bar', material: 'stone', channel: 2, a: [-1.55, -1.1, 0.4], b: [-1.55, 1.6, 0.4], thick: 0.1, g: 60, to: 1 },
       { id: 'gate', kind: 'slab', material: 'stone', channel: 2, pos: [-2.1, gateY, 0.4], size: [0.9, 1.0, 0.15], g: 160, to: 1 },
       ...[0, 1, 2].map((k) => ({ id: `mill${k}`, kind: 'gear', material: 'rust', channel: 2, pos: [0.2 + k * 1.6, -0.3, 0.4], radius: 0.55, teeth: 8, angle: k === 0 && st.inhibitor ? 0 : turn, thick: 0.14, g: 140, to: 1 })),
-      { id: 'stick', kind: 'bar', material: 'root', channel: 3, a: [-0.3, -0.9, 0.6], b: [0.7, 0.3, 0.6], thick: 0.05, g: 40, to: 1, alpha: st.inhibitor ? 1 : 0 },
+      { id: 'stick', kind: 'bar', material: 'root', channel: 3, a: [-0.3, -0.9, 0.56], b: [0.7, 0.3, 0.56], thick: 0.05, g: 40, to: 1, alpha: st.inhibitor ? 1 : 0 },
       { id: 'float', kind: 'spheres', material: 'glass', channel: 3, radius: 0.2, g: 40, to: 1, points: [[-2.1, gateY + 0.75, 0.4]], alpha: st.product && st.repressor ? 1 : 0 },
       { id: 'hook', kind: 'spheres', material: 'gold', channel: 3, radius: 0.16, g: 40, to: 1, points: [[-2.1, 1.9, 0.4]], alpha: st.inducer ? 1 : 0 },
       // the same seed stone grows different buildings
@@ -161,13 +189,24 @@ const sluiceSet = {
       { id: 'brk', text: 'a gate measures quantity only: it says nothing of how a kidney gets its shape', at: [0, -2.1, 0.3], tone: 'dim', alpha: end(27.0) },
     ];
   },
-};
+}, (ps) => {
+  // the gate's slots on rods under the water, each mill on an axle post behind it, the inducer resting on the raised gate,
+  // the seed and the buildings on rods to the floor
+  const by = new Map(ps.map((p) => [p.id, p])); const gate = by.get('gate');
+  return [...ps,
+    ...['slotL', 'slotR'].map((id) => endPost(`sluices-${id}-post`, by.get(id))),
+    ...[0, 1, 2].map((k) => { const p = by.get(`mill${k}`); return rod(`sluices-mill${k}-post`, [p.pos[0], p.pos[1], p.pos[2] - 0.07 - 0.024], p); }),
+    rod('sluices-hook-stem', [-2.1, 1.9 - 0.15, 0.4], by.get('hook'), { floorY: gate.pos[1] + gate.size[1] / 2 }),
+    foot('sluices-seed', by.get('seed')),
+    ...[0, 1, 2].flatMap((k) => under(`sluices-bld${k}`, by.get(`bld${k}`))),
+  ];
+});
 
 // ---- scene 4: the series and the roles ----------------------------------------------------------------------------------
 const PIY = (v) => -1.0 + (v - 0.6) * 6.5; const PX = (k) => -4.2 + k * 0.36;
-const radioSet = {
+const radioSet = stood({
   layout: (local) => [
-    { id: 'line', kind: 'bar', material: 'gold', channel: 3, a: [PX(0) - 0.2, PIY(Math.PI / 4), 0], b: [PX(SUMS.length - 1) + 0.3, PIY(Math.PI / 4), 0], thick: 0.025, g: 60, to: 1 },
+    { id: 'line', kind: 'bar', material: 'gold', channel: 3, a: [PX(0) - 0.2, PIY(Math.PI / 4), -0.1], b: [PX(SUMS.length - 1) + 0.3, PIY(Math.PI / 4), -0.1], thick: 0.025, g: 60, to: 1 },
     ...SUMS.map((s, k) => ({ id: `cd${k}`, kind: 'bar', material: 'wax', channel: 2, a: [PX(k), -2.0, 0], b: [PX(k), PIY(s), 0], thick: 0.07, g: 22, to: 1, alpha: fadeIn(local, 3.0 + k * 0.3, 3.4 + k * 0.3) })),
     { id: 'flames', kind: 'cloud', material: 'fire', body: false, g: 300, to: 1, points: (j) => { const k = j % SUMS.length; return [PX(k) + ((j * 0.37) % 1 - 0.5) * 0.08, PIY(SUMS[k]) + 0.1 + ((j * 0.53) % 1) * 0.18, 0]; } },
     ...ROLE_NAMES.flatMap((r, c) => plate(`h${c}`, r, [-2.4 + c * 1.75, 2.3, 0], { height: 0.2, pad: 0.08, slab: 'stone', from: 1 })),
@@ -184,31 +223,45 @@ const radioSet = {
       { id: 'n', text: `within 0.0005 of π/4 for good after ${N500} cells`, at: [0, 2.15, 0.3], tone: 'gold', size: 'md', alpha: live(11.6, 17.6) },
       { id: 'cells', text: 'real cells differ by which genes are on, not by a counter', at: [0, -2.4, 0.3], tone: 'dim', alpha: live(13.0, 17.6) },
       { id: 'tbl', text: 'DNA alone is program, data and the definition of its own language', at: [0, -1.6, 0.3], tone: 'gold', alpha: end(19.4) },
-      { id: 'alt', text: 'on another reading ribosomes are processors and tRNAs interpreters', at: [0, -2.1, 0.3], tone: 'dim', alpha: end(23.4) },
+      { id: 'alt', text: 'on another reading ribosomes are processors and tRNAs interpreters', at: [0, -2.4, 0.3], tone: 'dim', alpha: end(23.4) },
     ];
   },
-};
+}, (ps) => {
+  // the gold line on a post at each end, behind the candles; each role's plate on a rod down its column (the cells sit on it
+  // like beads on an abacus wire); each name plate on a rod to the one below, the last to the floor
+  const by = new Map(ps.map((p) => [p.id, p])); const line = by.get('line'); const names = Object.keys(ROLES).map((w, r) => by.get(`w${r}-plate`));
+  return [...ps,
+    ...[line.a, line.b].map((a, k) => rod(`radio-line-post${k}`, a, line)),
+    ...ROLE_NAMES.map((r, c) => { const p = by.get(`h${c}-plate`); const b = bounds(p); return rod(`radio-h${c}-post`, [b.c[0], b.lo[1] + 0.004, 0], p); }),
+    ...names.map((p, r) => { const b = bounds(p); const below = names[r + 1]; return rod(`radio-w${r}-post`, [b.c[0], b.lo[1] + 0.004, 0], p, below ? { floorY: bounds(below).hi[1] } : {}); }),
+  ];
+});
 
 // ---- scene 5: the first candle -----------------------------------------------------------------------------------------------
 const NODES = Object.keys(ORIGIN);
 const CX = (k) => -3.4 + k * 1.05;
-const candleSet = {
+const candleSet = stood({
   layout: () => [
     { id: 'table', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.55, 0], size: [9.4, 0.2, 2.0], g: 300 },
     ...NODES.map((v, k) => ({ id: `c${k}`, kind: 'bar', material: 'wax', channel: 2, a: [CX(k), -1.45, 0], b: [CX(k), -0.4, 0], thick: 0.14, g: 60 })),
     { id: 'flames', kind: 'cloud', material: 'fire', body: false, g: 300, points: (j) => { const k = j % NODES.length; return [CX(k) + ((j * 0.37) % 1 - 0.5) * 0.12, -0.25 + ((j * 0.53) % 1) * 0.3, 0]; } },
     { id: 'head', kind: 'bar', material: 'wax', channel: 2, a: [-4.5, -1.45, 0], b: [-4.5, -0.3, 0], thick: 0.16, g: 60 },
-    { id: 'doorL', kind: 'bar', material: 'stone', channel: 1, a: [-5.0, -1.55, -1.2], b: [-5.0, 1.6, -1.2], thick: 0.14, g: 80 },
+    { id: 'doorL', kind: 'bar', material: 'stone', channel: 1, a: [-5.14, -1.55, -1.2], b: [-5.14, 1.6, -1.2], thick: 0.14, g: 80 },
     { id: 'door', kind: 'slab', material: 'iron', channel: 1, pos: [-4.4, 0.05, -1.25], size: [1.2, 3.1, 0.1], g: 200 },
     { id: 'threads', kind: 'tubes', material: 'thread', channel: 3, paths: NODES.flatMap((v, k) => ORIGIN[v].filter((w) => NODES.includes(w)).map((w) => { const j = NODES.indexOf(w); const mid = (CX(k) + CX(j)) / 2; return [[CX(k), -0.4, 0], [mid, 0.4 + 0.25 * Math.abs(k - j), 0.2], [CX(j), -0.4, 0]]; })), thick: 0.015, g: 300 },
   ],
   labels: (local, end) => [
-    ...NODES.map((v, k) => ({ id: `n${k}`, text: v, at: [CX(k), -0.75 - (k % 2) * 0.4, 0.5], tone: 'gold', alpha: end(1.4 + k * 0.3) })),
+    // two rows a phone can tell apart (0.5 apart); the two longest names of the lower row a little apart sideways
+    ...NODES.map((v, k) => ({ id: `n${k}`, text: v, at: [CX(k) + (k === 3 ? -0.3 : k === 5 ? 0.5 : 0), -0.75 - (k % 2) * 0.5, 0.5], tone: 'gold', alpha: end(1.4 + k * 0.3) })),
     { id: 'u', text: 'unlit: the first one', at: [-4.5, 0.15, 0.3], tone: 'dim', alpha: end(4.0) },
-    { id: 'none', text: `nodes with no prerequisite: ${STARTS.length} of ${NODES.length} · a cycle: ${(cycleIn(ORIGIN) ?? []).join(' → ')}`, at: [0, 2.3, 0.3], tone: 'ember', size: 'md', alpha: end(8.0) },
+    { id: 'none', text: `nodes with no prerequisite: ${STARTS.length} of ${NODES.length} · a cycle: ${(cycleIn(ORIGIN) ?? []).join(' → ')}`, at: [0, 2.8, 0.3], tone: 'ember', size: 'md', alpha: end(8.0) },
     { id: 'open', text: 'what needs what today, not how it began: the origin stays open (RNA world: a later proposal)', at: [0, 1.85, 0.3], tone: 'dim', alpha: end(14.0) },
   ],
-};
+}, (ps) => {
+  // the table on four legs, the door's stone post on a rod to the floor
+  const by = new Map(ps.map((p) => [p.id, p])); const t = by.get('table'); const post = by.get('doorL');
+  return [...ps, ...under('firstcandle-tableF', t, { z: 0.8 }), ...under('firstcandle-tableB', t, { z: -0.8 }), endPost('firstcandle-doorL-post', post)];
+});
 
 // ---- scene 4: two radios ---------------------------------------------------------------------------------------------------
 const STEP = 0.9; const knobAt = (local) => { const u = Math.max(0, (local - 2.6) / STEP); const i = Math.min(TRAIL.length - 1, Math.floor(u)); const j = Math.min(TRAIL.length - 1, i + 1); const w = Math.min(1, u - Math.floor(u)); return TRAIL[i] + (TRAIL[j] - TRAIL[i]) * w; };
@@ -218,7 +271,7 @@ const PART_PIECE = {
   wire: (x) => ({ id: 'p-wire', kind: 'tubes', material: 'thread', channel: 2, thick: 0.02, g: 80, paths: [[[x - 0.35, -1.6, 0], [x, -1.25, 0.1], [x + 0.35, -1.6, 0]]] }),
   earphone: (x) => ({ id: 'p-ear', kind: 'disc', material: 'iron', channel: 2, pos: [x, -1.45, 0], radius: 0.24, thick: 0.1, g: 80 }),
 };
-const loudSet = {
+const loudSet = stood({
   layout: (local) => {
     const v = knobAt(local);
     return [
@@ -241,7 +294,18 @@ const loudSet = {
     { id: 'lvl', text: 'feedback in a cell: a product slowing its own making, a level only', at: [0, -2.35, 0.3], tone: 'light', alpha: between(local, 1.0, 9.8) },
     { id: 'cross', text: 'a loop that crosses levels: the signal is decoded into structure', at: [0, -2.35, 0.3], tone: 'light', alpha: end(12.6) },
   ],
-};
+}, (ps) => {
+  // each radio on two legs behind it, the meter on a post, the aerial's ends on short feet into the box, the broadcast
+  // plate on two rods on its radio, the parts built from the broadcast each on a short rod
+  const by = new Map(ps.map((p) => [p.id, p])); const loop = by.get('loopA').paths[0]; const top = 0.2 + 1.3 / 2;
+  return [...ps,
+    ...under('loudness-boxA', by.get('boxA'), { back: true }), ...under('loudness-boxB', by.get('boxB'), { back: true }),
+    rod('loudness-meter-post', by.get('meter').a, by.get('meter')),
+    ...[loop[0], loop.at(-1)].map((q, k) => strut(`loudness-loopA-foot${k}`, q, [q[0], top + 0.002, 0.12], by.get('loopA'))),
+    ...under('loudness-msg', by.get('msg-plate'), { floorY: top, spread: 0.2 }),
+    ...PARTS.map((p) => by.get(PART_PIECE[p](0).id)).filter(Boolean).map((p) => foot(`loudness-${p.id}`, p)),
+  ];
+});
 
 const LENS_K = [[0, 0], [7.6, 6], [17.4, 16.4], [27, 21.6], [32.4, 22], [40, 30]];
 const PLATE_K = [[0, 0], [12.4, 12], [24.4, 14], [26.8, 15.8], [40, 30]];
@@ -257,7 +321,16 @@ const SETS = {
 };
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
 const B = (says) => spaced(0.4, 2.45, says);
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  lenses: [[0, [-0.37, 1.67, -0.03], 9.6], [6.1, [-0.6, 0.37, -0.02], 8.6]],
+  plate: [[0, [0.03, 1.86, 0], 9.4], [6.1, [0.12, 0.57, -0.01], 8], [15.9, [-0.12, 0.57, -0.03], 8.5], [25.7, [0, 1.72, 0.03], 8.5], [28.15, [0.09, 1.93, 0.03], 9.56], [30.6, [-0.05, -0.2, 0], 9.12]],
+  sluices: [[0, [-0.04, 1.24, -0.18], 9.6], [3.65, [-0.04, -1.07, 0.2], 9.6], [23.25, [0.02, -0.66, 0.07], 9.6], [25.7, [-0.01, 1.37, -0.19], 9.6], [28.75, [-0.04, -0.02, 0], 9.6]],
+  loudness: [[0, [0.04, 1.23, -0.04], 9.4], [3.65, [0.1, -0.1, 0], 8.4]],
+  radio: [[0, [-0.05, 1.43, 0], 9.6], [3.65, [-0.05, 0.43, 0], 9.6], [6.7, [-0.05, -0.36, 0], 9.6], [15.9, [0.05, 1.62, -0.05], 9.6], [20.8, [-1.45, 0.5, 0], 7.1], [28.15, [1.13, 0.5, 0], 8.6]],
+  firstcandle: [[0, [-0.47, 1.25, -0.07], 9.8], [3.65, [-0.51, -0.14, 0.03], 9.8]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep14d8',
   title: 'Levels, the Dogmap and the first candle',
   scenes: [
@@ -381,7 +454,7 @@ export const PLAY = Object.freeze({
       shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }], CANDLE_K),
     },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('levels of meaning', 'lens', 'glass', 'lenses', 'each level has its own decoder and unit of sense', 'a tube of lenses, each bringing a different scale into focus', 'replication.levels',

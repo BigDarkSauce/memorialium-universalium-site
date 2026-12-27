@@ -12,11 +12,12 @@ import { makeEpisode as filmOver } from './ep14-film.js';
 import { CAST as EP_CAST } from './ep14-play.js';
 import { PROOFS as ALL } from './ep14-rigor.js';
 import { GENE } from './ep14-forms.js';
+import { phonedPlay } from './ep14-stand.js';
 
 const FRONT = (z = 10, y = 0.8, x = 0, ly = 0.2) => ({ pos: [x, y, z], look: [0, ly, 0] });
 const FIRST = genetic.translate(genetic.mrnaOf(GENE)).codons[0];
 
-export const PLAY = Object.freeze({
+export const RAW = Object.freeze({
   id: 'ep14d2',
   title: 'From letters to life',
   scenes: [
@@ -68,6 +69,16 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  bases: [[0, [0.03, 1.3, -0.2], 7.5], [6.8, [0.05, -0.5, 0.09], 7.5]],
+  codons: [[0, [-0.05, 1.09, -0.06], 7.8], [12.9, [-0.02, -0.71, 0.07], 7.24]],
+  fold: [[0, [0.03, 1.4, -0.1], 7.5]],
+  seed: [[0, [-0.07, 0.62, -0.09], 6.5], [6.8, [0, -0.35, 0.05], 6.88]],
+  mirror: [[0, [0.05, 1.1, -0.72], 7], [6.8, [0.05, -0.28, -0.56], 7]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

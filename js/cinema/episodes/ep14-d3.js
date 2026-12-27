@@ -18,6 +18,7 @@ import { reversePartner } from '../../core/geb/replication-cinema.js';
 import { STRAND } from './ep14-forms.js';
 import { makeDive, P, part, indexOf } from '../dive-kit.js';
 import { beads, plate, rowText, snapshot, parted, tag, rowX, fadeIn } from './ep14-parts.js';
+import { snapRig, rowRails, backPin, under, rod, strut, phonedPlay } from './ep14-stand-b.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Workshop of the strand',
@@ -86,6 +87,10 @@ const swiRun = run(SWI.enzyme, SWI.strand, { at: SWI.at });
 const swiOther = run(SWI.enzyme, SWI.strand, { at: SWI.other });
 const enzymePlate = (id, e, pos, height = 0.28) => plate(id, e.join(' · '), pos, { height, pad: 0.22 });
 const stepsAt = (from, every0, n) => Array.from({ length: n }, (_, k) => from + k * every0);
+// what holds the pieces up (ep14-stand-b.js): each step's wire on two posts, the clip on a stem, plates on rods behind
+const rigged = (prefix, trace, k, shot, o) => { const s = tag(snapshot(`${prefix}${k}`, trace, k, o), shot); return [...s, ...snapRig(s, `${prefix}${k}`)]; };
+const onLegs = (pieces) => { const p = pieces.find((q) => q.id.endsWith('-plate')); return [...pieces, ...under(p.id.replace(/-plate$/, ''), p, { back: true, spread: 0.5 })]; };
+const railed = (pieces, prefix, o) => [...pieces, ...rowRails(pieces, prefix, o)];
 
 // scene 1: ACA, both binding sites, then the rack of fifteen commands
 const ACA_AT = [0.4, 5.0, 7.6, 10.2, 13.6, 16.4]; const RACK_AT = 20.4;
@@ -93,13 +98,15 @@ const sandCloud = { id: 'sand', kind: 'cloud', material: 'sand', body: false, g:
 const rack = FAMILIES.flatMap((f, r) => f.cmds.flatMap((c, q) => plate(`tile-${c}`, `${c}\n${effectShown(c)}`, [-2.6 + q * 1.35, 2.5 - r * 1.15, 0], { height: 0.26, pad: 0.16 })));
 const beadsSet = {
   layout: (local) => [
-    ...ACA_L.flatMap((_, k) => tag(snapshot(`aL${k}`, ACA_L, k, { width: 2.4, radius: 0.24, local, at: ACA_AT[k] }), k)),
-    ...ACA_R.flatMap((_, k) => tag(snapshot(`aR${k}`, ACA_R, k, { width: 2.4, radius: 0.24, local, at: ACA_AT[4 + k] }), 4 + k)),
-    ...tag(enzymePlate('ae', ACA.enzyme, [0, 1.9, 0]), 0, 6),
+    ...ACA_L.flatMap((_, k) => rigged('aL', ACA_L, k, k, { width: 2.4, radius: 0.24, local, at: ACA_AT[k] })),
+    ...ACA_R.flatMap((_, k) => rigged('aR', ACA_R, k, 4 + k, { width: 2.4, radius: 0.24, local, at: ACA_AT[4 + k] })),
+    ...onLegs(tag(enzymePlate('ae', ACA.enzyme, [0, 1.9, 0]), 0, 6)),
     { id: 'fallen', kind: 'spheres', material: 'glass', tone: 'gold', tint: '#d9b25a', channel: 3, radius: 0.24, from: 1, to: 4, g: 60,
-      points: [[-1.2 - 1.0 * fadeIn(local, 5.2, 6.4), -0.35 - 0.9 * fadeIn(local, 5.2, 6.4) ** 2, 0.1 * fadeIn(local, 5.2, 6.4)]] },
+      points: [[-1.2 - 1.0 * fadeIn(local, 5.2, 6.4), -0.35 - 0.9 * fadeIn(local, 5.2, 6.4) ** 2, 0.1 * fadeIn(local, 5.2, 6.4)]],
+      float: 'a bead dropped off the strand: it falls, then rests on the heap of sand (grains, not a body)' },
     sandCloud,
     ...tag(rack, 6, Infinity),
+    ...tag(rack.filter((p) => p.id.endsWith('-plate')).map((p, i) => backPin(p.id.replace(/-plate$/, '-pin'), p, { dx: ((i % 4) - 1.5) * 0.12 })), 6, Infinity),
   ],
   labels: (local, end) => [
     { id: 'ca', text: 'the strand is used up: no ACA remains', at: [0, -1.85, 0.3], tone: 'dim', alpha: fadeIn(local, 11.0, 11.8) * (1 - fadeIn(local, 13.2, 13.6)) },
@@ -113,9 +120,9 @@ const beadsSet = {
 const ZIP_AT = stepsAt(5.0, 3.4, zipTrace.length - 1); ZIP_AT.unshift(0.4); const ZIP_PART = 20.0;
 const zipperSet = {
   layout: (local) => [
-    ...zipTrace.flatMap((_, k) => tag(snapshot(`z${k}`, zipTrace, k, { width: W, local, at: ZIP_AT[k] }), k)),
-    ...tag(enzymePlate('ze', ZIP.enzyme, [0, 2.15, 0]), 0, zipTrace.length),
-    ...tag(parted('zp', zipOut), zipTrace.length, Infinity),
+    ...zipTrace.flatMap((_, k) => rigged('z', zipTrace, k, k, { width: W, local, at: ZIP_AT[k] })),
+    ...onLegs(tag(enzymePlate('ze', ZIP.enzyme, [0, 2.15, 0]), 0, zipTrace.length)),
+    ...railed(tag(parted('zp', zipOut), zipTrace.length, Infinity), 'zp'),
   ],
   labels: (local, end) => {
     const k = ZIP_AT.filter((a) => a <= local).length - 1;
@@ -131,14 +138,15 @@ const zipperSet = {
 // scene 3: the switch, the products, the fork the rulebook leaves open
 const SWI_AT = stepsAt(4.2, 2.6, swiRun.trace.length - 1); SWI_AT.unshift(0.4); const SWI_PART = 27.2; const SWI_FORK = 32.4;
 const N_SWI = swiRun.trace.length;
+const PANE = { id: 'pane', kind: 'slab', material: 'glass', channel: 2, pos: [0, 0.1, 0.45], size: [W + 0.8, 0.1, 0.5], g: 160, from: 6, to: N_SWI };
 const switchSet = {
   layout: (local) => [
-    ...swiRun.trace.flatMap((_, k) => tag(snapshot(`s${k}`, swiRun.trace, k, { width: W, local, at: SWI_AT[k] }), k)),
-    ...tag(enzymePlate('se', SWI.enzyme, [0, 2.15, 0], 0.24), 0, N_SWI),
-    { id: 'pane', kind: 'slab', material: 'glass', channel: 2, pos: [0, 0.1, 0.45], size: [W + 0.8, 0.1, 0.5], g: 160, from: 6, to: N_SWI },
-    ...tag(parted('sp', swiRun.strands), N_SWI, N_SWI + 1),
-    ...tag(parted('sf', swiRun.strands, { top: 1.9, gap: 1.2 }), N_SWI + 1, Infinity),
-    ...tag(parted('sg', swiOther.strands, { top: -0.5, gap: 1.2, ink: 'chalk' }), N_SWI + 1, Infinity),
+    ...swiRun.trace.flatMap((_, k) => rigged('s', swiRun.trace, k, k, { width: W, local, at: SWI_AT[k] })),
+    ...onLegs(tag(enzymePlate('se', SWI.enzyme, [0, 2.15, 0], 0.24), 0, N_SWI)),
+    PANE, ...under('pane', PANE, { spread: 0.5 }),
+    ...railed(tag(parted('sp', swiRun.strands), N_SWI, N_SWI + 1), 'sp'),
+    ...railed(tag(parted('sf', swiRun.strands, { top: 1.9, gap: 1.2 }), N_SWI + 1, Infinity), 'sf', { postX: -W / 2 - 0.35 }),
+    ...railed(tag(parted('sg', swiOther.strands, { top: -0.5, gap: 1.2, ink: 'chalk' }), N_SWI + 1, Infinity), 'sg', { postX: -W / 2 - 0.35, post: false }),
   ],
   labels: (local, end) => {
     const k = SWI_AT.filter((a) => a <= local).length - 1; const st = swiRun.trace[Math.max(0, k)];
@@ -156,17 +164,24 @@ const switchSet = {
 const READ_W = 8.4; const RX = rowX(READ.length, READ_W);
 const duplets = READ.match(/../g); const readEnz = translate(READ, BOOK_CODE)[0];
 const SLIP = Object.freeze(['rpu', 'inc', 'cop', 'mvr', 'mvl', 'swi', 'lpu', 'int']);
+const trim = (a, b, d) => { const v = b.map((x, i) => x - a[i]); const L = Math.hypot(...v) || 1; return a.map((x, i) => x + (v[i] * d) / L); };
+const lowest = (pt) => pt.reduce((m, p) => (p[1] < m[1] ? p : m));
 function ruler(prefix, e, center, scale = 0.95) {
   const path = fold(e, BOOK_CODE).path; const xs = path.map((p) => p[0]); const ys = path.map((p) => p[1]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2; const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
   const pt = path.map(([a, b]) => [center[0] + (a - cx) * scale, center[1] + (b - cy) * scale, 0]);
   return { pt, pieces: [
-    ...pt.slice(1).map((b, k) => ({ id: `${prefix}seg${k}`, kind: 'bar', material: 'root', channel: 2, a: pt[k], b, thick: 0.075, g: 90 })),
+    // each segment ends inside its brass hinge balls, so neighbours meet in the ball and not in each other
+    ...pt.slice(1).map((b, k) => ({ id: `${prefix}seg${k}`, kind: 'bar', material: 'root', channel: 2, a: trim(pt[k], b, 0.1), b: trim(b, pt[k], 0.1), thick: 0.075, g: 90 })),
     { id: `${prefix}hinge`, kind: 'spheres', material: 'brass', channel: 3, points: pt, radius: 0.11, g: 180 },
+    rod(`${prefix}hinge-post`, lowest(pt), { channel: 3 }),
   ] };
 }
 const COMPASS = [3.0, 0.3, 0]; const DIRS = { A: [1, 0], C: [0, 1], T: [-1, 0], G: [0, -1] };
-const compass = (id, letter) => Object.entries(DIRS).flatMap(([b, [dx, dy]]) => [...beads(`${id}${b}`, [b], () => COMPASS[0] + dx * 0.95, COMPASS[1] + dy * 0.95, { radius: b === letter ? 0.32 : 0.15 }), { id: `${id}${b}t`, kind: 'text', text: b, pos: [COMPASS[0] + dx * 1.55, COMPASS[1] + dy * 1.45 - 0.12, 0.1], height: 0.34, font: 'mono', material: 'gold', channel: 3 }]);
+// the compass's four beads on a thin iron cross, its lowest bead on a post
+const cross = (id) => { const [x, y] = COMPASS; const g = 0.022 + 0.022 + 0.004; const o = { channel: 3 };
+  return [strut(`${id}-crossH`, [x - 0.95, y, 0], [x + 0.95, y, 0], o), strut(`${id}-crossU`, [x, y + g, 0], [x, y + 0.95, 0], o), strut(`${id}-crossD`, [x, y - g, 0], [x, y - 0.95, 0], o), rod(`${id}-post`, [x, y - 0.95, 0], o)]; };
+const compass = (id, letter) => [...cross(id), ...Object.entries(DIRS).flatMap(([b, [dx, dy]]) => [...beads(`${id}${b}`, [b], () => COMPASS[0] + dx * 0.95, COMPASS[1] + dy * 0.95, { radius: b === letter ? 0.32 : 0.15 }), { id: `${id}${b}t`, kind: 'text', text: b, pos: [COMPASS[0] + dx * 1.55, COMPASS[1] + dy * 1.45 - 0.12, 0.1], height: 0.34, font: 'mono', material: 'gold', channel: 3 }])];
 const fold1 = ruler('f1', readEnz, [-1.3, 0.3]); const fold2 = ruler('f2', SLIP, [-1.3, 0.3]);
 const DUP_AT = 5.0;
 const rulerSet = {
@@ -174,10 +189,14 @@ const rulerSet = {
     const k = Math.max(0, Math.min(8, Math.floor((local - DUP_AT) / 0.6))); const dx = RX(2 * k) - RX(0);
     return [
       ...tag(beads('rd', [...READ], RX, 1.05, { radius: 0.15 }), 0),
+      ...tag([strut('rd-rail', [RX(0) - 0.35, 1.05, -0.05], [RX(READ.length - 1) + 0.35, 1.05, -0.05], { channel: 3 }),
+        rod('rd-postL', [RX(0) - 0.4, 1.05, -0.05], { channel: 3 }), rod('rd-postR', [RX(READ.length - 1) + 0.4, 1.05, -0.05], { channel: 3 })], 0),
       ...tag([rowText('rdt', [...READ], [0, 1.75, 0.1], { height: 0.3 })], 0),
       { id: 'window', kind: 'band', material: 'brass', channel: 2, closed: true, width: 0.05, twist: 0, from: 0, to: 1, g: 200,
-        path: [[RX(0) - 0.27 + dx, 1.35, 0.1], [RX(1) + 0.27 + dx, 1.35, 0.1], [RX(1) + 0.27 + dx, 0.75, 0.1], [RX(0) - 0.27 + dx, 0.75, 0.1]] },
-      ...tag(duplets.flatMap((d, q) => (d.length < 2 ? [] : plate(`du${q}`, readEnz[q], [(RX(2 * q) + RX(2 * q + 1)) / 2, -0.15, 0], { height: 0.24, pad: 0.1, alpha: fadeIn(local, DUP_AT + q * 0.6, DUP_AT + q * 0.6 + 0.5) }))), 0),
+        path: [[RX(0) - 0.27 + dx, 1.35, 0.1], [RX(1) + 0.27 + dx, 1.35, 0.1], [RX(1) + 0.27 + dx, 0.75, 0.1], [RX(0) - 0.27 + dx, 0.75, 0.1]],
+        float: 'a reading frame slid along the row two letters at a time: a marker, not a part' },
+      ...tag(duplets.flatMap((d, q) => (d.length < 2 ? [] : plate(`du${q}`, readEnz[q], [(RX(2 * q) + RX(2 * q + 1)) / 2, -0.15, 0], { height: 0.24, pad: 0.1, alpha: fadeIn(local, DUP_AT + q * 0.6, DUP_AT + q * 0.6 + 0.5) })))
+        .flatMap((p) => (p.id.endsWith('-plate') ? [p, backPin(p.id.replace(/-plate$/, '-pin'), p)] : [p])), 0),
       ...tag([...fold1.pieces, ...compass('c1', fold(readEnz, BOOK_CODE).letter)], 1),
       ...tag([...fold2.pieces, ...compass('c2', fold(SLIP, BOOK_CODE).letter)], 2, Infinity),
     ];
@@ -189,7 +208,7 @@ const rulerSet = {
     { id: 'left', text: 'A left over', at: [RX(READ.length - 1), 2.25, 0.2], tone: 'dim', alpha: fadeIn(local, 11.6, 12.4) * (1 - fadeIn(local, 21.0, 21.4)) },
     ...(local > 21.4 && local < 31.8 ? fold1.pt.slice(1, -1).map((p, q) => ({ id: `k${q}`, text: readEnz[q + 1], at: [p[0] + 0.05, p[1] + 0.32, 0.2], tone: 'gold', lang: 'zxx', alpha: fadeIn(local, 23.6 + q * 0.15, 24.2 + q * 0.15) * (1 - fadeIn(local, 31.0, 31.6)) })) : []),
     ...(local > 31.8 ? fold2.pt.map((p, q) => ({ id: `s${q}`, text: SLIP[q], at: [p[0] + 0.05, p[1] + 0.32, 0.2], tone: 'gold', lang: 'zxx', alpha: end(33.4 + q * 0.15) })) : []),
-    ...[[fold1, 21.4, 31.6], [fold2, 31.8, 38]].flatMap(([f, a, b], q) => (local > a && local < b ? [{ id: `st${q}`, text: 'start →', at: [f.pt[0][0] - 0.75, f.pt[0][1], 0.2], tone: 'light', alpha: fadeIn(local, a + 2.6, a + 3.2) * (1 - fadeIn(local, b - 0.6, b)) }] : [])),
+    ...[[fold1, 21.4, 31.6], [fold2, 31.8, 38]].flatMap(([f, a, b], q) => (local > a && local < b ? [{ id: `st${q}`, text: 'start →', at: [f.pt[0][0] - 0.75, f.pt[0][1] - (q ? 0.15 : 0), 0.2], tone: 'light', alpha: fadeIn(local, a + 2.6, a + 3.2) * (1 - fadeIn(local, b - 0.6, b)) }] : [])),
     { id: 'b1', text: `binds ${fold(readEnz, BOOK_CODE).letter}`, at: [COMPASS[0], COMPASS[1] + 1.6, 0], tone: 'ember', size: 'md', alpha: fadeIn(local, 27.2, 28.0) * (1 - fadeIn(local, 31.0, 31.6)) },
     { id: 'b2', text: `printed: G · computed: ${fold(SLIP, BOOK_CODE).letter}`, at: [COMPASS[0], COMPASS[1] + 1.6, 0], tone: 'ember', size: 'md', alpha: end(33.0) },
     { id: 'dir', text: 'last segment: right A · up C · left T · down G', at: [0, -1.6, 0.3], tone: 'light', alpha: fadeIn(local, 27.0, 27.8) * (1 - fadeIn(local, 31.0, 31.6)) },
@@ -199,27 +218,35 @@ const rulerSet = {
 
 // scene 5: two looms, the census, the two-way street
 const LOOM = (x0, id) => [
-  { id: `${id}postL`, kind: 'bar', material: 'root', channel: 2, a: [x0 - 1.4, -1.9, 0], b: [x0 - 1.4, 1.9, 0], thick: 0.1, g: 120 },
-  { id: `${id}postR`, kind: 'bar', material: 'root', channel: 2, a: [x0 + 1.4, -1.9, 0], b: [x0 + 1.4, 1.9, 0], thick: 0.1, g: 120 },
+  // the posts stand just behind the beams, so a beam rests on them instead of running through them
+  { id: `${id}postL`, kind: 'bar', material: 'root', channel: 2, a: [x0 - 1.4, -1.9, LOOM_BACK], b: [x0 - 1.4, 1.9, LOOM_BACK], thick: 0.1, g: 120 },
+  { id: `${id}postR`, kind: 'bar', material: 'root', channel: 2, a: [x0 + 1.4, -1.9, LOOM_BACK], b: [x0 + 1.4, 1.9, LOOM_BACK], thick: 0.1, g: 120 },
   { id: `${id}beamT`, kind: 'bar', material: 'root', channel: 2, a: [x0 - 1.6, 1.75, 0], b: [x0 + 1.6, 1.75, 0], thick: 0.09, g: 110 },
   { id: `${id}beamB`, kind: 'bar', material: 'root', channel: 2, a: [x0 - 1.6, -1.5, 0], b: [x0 + 1.6, -1.5, 0], thick: 0.09, g: 110 },
   { id: `${id}warp`, kind: 'tubes', material: 'thread', channel: 1, straight: true, paths: Array.from({ length: 9 }, (_, k) => [[x0 - 1.1 + k * 0.275, 1.7, -0.05], [x0 - 1.1 + k * 0.275, -1.45, -0.05]]), thick: 0.012, g: 300 },
   ...[0, 1, 2].map((k) => ({ id: `${id}card${k}`, kind: 'slab', material: 'chalk', channel: 1, pos: [x0 - 0.9 + k * 0.9, 2.3, 0.05 * k], size: [0.75, 0.5, 0.03], g: 80 })),
+  // each card hangs on a thin wire from the top beam
+  ...[0, 1, 2].map((k) => strut(`${id}card${k}-wire`, [x0 - 0.9 + k * 0.9, 2.05, 0.05 * k], [x0 - 0.9 + k * 0.9, 1.75 + 0.09 + 0.025, 0], { channel: 1 })),
 ];
+const LOOM_BACK = -0.19;
+/** A plate in a loom held by two short struts from its edges to the posts. */
+const inLoom = (pieces, x0) => { const p = pieces.find((q) => q.id.endsWith('-plate')); const id = p.id.replace(/-plate$/, '');
+  const w = p.size[0] / 2; const [, y, z] = p.pos; const back = z - p.size[2] / 2;
+  return [...pieces, strut(`${id}-strutL`, [x0 - w, y, back], [x0 - 1.4 + 0.1 + 0.026, y, LOOM_BACK], p), strut(`${id}-strutR`, [x0 + w, y, back], [x0 + 1.4 - 0.1 - 0.026, y, LOOM_BACK], p)]; };
 const loomsSet = {
   layout: (local) => [
     ...LOOM(-2.7, 'lA'), ...LOOM(2.7, 'lB'),
     { id: 'cloth', kind: 'band', material: 'thread', channel: 1, width: 0.45, twist: 0, g: 420, path: [[2.7, -1.45, -0.1], [2.9, -2.0, -0.5], [4.3, -1.8, -0.7], [4.5, 1.0, -0.7], [4.1, 2.4, -0.5], [3.5, 2.3, -0.3]] },
-    { id: 'clothA', kind: 'band', material: 'thread', channel: 1, width: 0.45, twist: 0, g: 200, path: [[-2.7, -1.45, -0.1], [-2.7, -1.9, 0.2], [-2.7, -2.1, 0.5]] },
-    ...plate('lpA', 'MIU: fixed rules', [-2.7, 0.1, 0.25], { height: 0.24, pad: 0.16 }),
-    ...plate('lpB', 'strands ⇄ enzymes', [2.7, 0.1, 0.25], { height: 0.24, pad: 0.16 }),
-    { id: 'shuttle', kind: 'spheres', material: 'brass', channel: 3, radius: 0.12, g: 60, points: [[2.7 + 1.1 * Math.sin(local * 1.4), -0.7, 0.2]] },
+    { id: 'clothA', kind: 'band', material: 'thread', channel: 1, width: 0.45, twist: 0, g: 200, path: [[-2.7, -1.45, -0.16], [-2.7, -1.9, 0.2], [-2.7, -2.1, 0.5]] },
+    ...inLoom(plate('lpA', 'MIU: fixed rules', [-2.7, 0.1, 0.25], { height: 0.24, pad: 0.16 }), -2.7),
+    ...inLoom(plate('lpB', 'strands ⇄ enzymes', [2.7, 0.1, 0.25], { height: 0.24, pad: 0.16 }), 2.7),
+    { id: 'shuttle', kind: 'spheres', material: 'brass', channel: 3, radius: 0.12, g: 60, points: [[2.7 + 1.1 * Math.sin(local * 1.4), -0.7, 0.2]], float: 'a shuttle in flight, thrown to and fro across the warp' },
   ],
   labels: (local, end) => {
     const c = census(CENSUS_LEN);
     return [
-      { id: 'cen', text: `strands of 1 to ${c.maxLen} letters: ${fmt(c.all)} · leave two of themselves: ${fmt(c.two)} · by copying: ${c.byCopying}`, at: [0, 3.2, 0.4], tone: 'gold', size: 'md', alpha: end(16.4) },
-      { id: 'ep', text: `the episode's 16-letter strand: ${copiesIn(offspring(STRAND), STRAND)} copies, by copying`, at: [0, 2.75, 0.4], tone: 'light', size: 'md', alpha: end(21.4) },
+      { id: 'cen', text: `strands of 1 to ${c.maxLen} letters: ${fmt(c.all)} · leave two of themselves: ${fmt(c.two)} · by copying: ${c.byCopying}`, at: [0, 3.02, 0.4], tone: 'gold', size: 'md', alpha: end(16.4) },
+      { id: 'ep', text: `the episode's 16-letter strand: ${copiesIn(offspring(STRAND), STRAND)} copies, by copying`, at: [0, -2.0, 0.4], tone: 'light', size: 'md', alpha: end(21.4) },
       { id: 'brk', text: 'the weaver is an outsider the cell does not need', at: [0, 0.75, 0.4], tone: 'dim', alpha: end(26.4) },
     ];
   },
@@ -231,7 +258,15 @@ const SETS = { beads: beadsSet, zipper: zipperSet, switch: switchSet, ruler: rul
 const VIEW = (t, z, y = 0.6, x = 0, ly = 0.2, sp = 9.4) => ({ at: t, pos: [x, y, z], look: [x * 0.3, ly, 0], span: sp });
 const shots = (ats, first = 3.0) => ats.map((a, k) => ({ at: a, dur: k ? 1.0 : first, lift: k ? 0 : 0.8, stagger: k ? 0.1 : 0.5 }));
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  beads: [[0, [0.03, 1.06, -0.05], 5.8], [7, [0.05, 0.13, -0.02], 5.8], [18.3, [-0.06, 0.08, 0], 7.75], [21.4, [0.16, 1.61, 0.02], 9.22], [27.2, [0.55, 0.48, 0.03], 8.45]],
+  zipper: [[0, [0.07, 1.6, 0], 9.4], [7, [0.05, 0.21, 0.02], 9.36], [21, [0.02, 1.63, -0.05], 9.4], [26, [-0.09, -0.07, -0.02], 9.1]],
+  switch: [[0, [0.06, 1.61, -0.02], 9.4], [7.4, [0, 0.24, 0.03], 10.2], [24.3, [0, 0.17, 0.01], 8.61], [28.2, [0, 1.43, -0.04], 9.37], [37.6, [-0.1, 0.09, -0.02], 9.1]],
+  ruler: [[0, [-0.05, 1.85, -0.02], 10.25], [8.3, [-0.6, -0.13, -0.01], 10.25], [11.8, [-0.23, -0.15, 0.01], 10.25], [22.4, [0.36, 1.61, 0.02], 9.4], [27.6, [0.36, -0.03, 0.02], 9.4]],
+  looms: [[0, [-0.04, 1.66, -0.08], 10.4], [6.4, [0.03, 0.21, -0.02], 8.69]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep14d3',
   title: 'Typogenetics in full',
   scenes: [
@@ -307,7 +342,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.6, lift: 1.0, stagger: 0.6 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- cast and proofs -----------------------------------------------------------------------------------------------------
 export const CAST = Object.freeze([

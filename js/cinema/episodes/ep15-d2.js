@@ -7,12 +7,13 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep15-film.js';
-import { PLAY as EP } from './ep15-play.js';
+import { RAW as EP } from './ep15-play.js';
+import { phonedPlay } from './ep15-stand.js';
 import { PROOFS as ALL } from './ep15-rigor.js';
 
 const scene = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
 
-export const PLAY = Object.freeze({
+export const RAW = Object.freeze({
   id: 'ep15d2',
   title: 'The thesis, weak to bold',
   scenes: [
@@ -42,6 +43,15 @@ export const PLAY = Object.freeze({
     ]),
   ],
 });
+
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  versions: [[0, [0.03, 1.32, -0.07], 8.4], [5.4, [0.04, 0.17, -0.02], 8.4]],
+  thesis: [[0, [-0.03, 1.41, -0.07], 9.6], [6.2, [-0.01, -0.17, 0.06], 9.6]],
+  steps: [[0, [0.01, 1.53, -0.08], 10], [6.4, [-0.06, 0.18, -0.02], 10]],
+  computable: [[0, [0.03, 1.6, -0.1], 11], [6.8, [0.06, -0.29, 0.05], 11]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

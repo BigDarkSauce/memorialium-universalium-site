@@ -17,6 +17,7 @@ import { quote } from '../../core/geb/quine.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, fadeIn, ease, retimed, retimeShots, between, spaced } from './ep14-parts.js';
 import { sway } from '../../core/cinema/bodies.js';
+import { rod, under, pin, stood, strut, backRods, standBy, phonedPlay } from './ep14-stand-d.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Weights, lights and ice',
@@ -72,7 +73,7 @@ const icebergSet = {
     const drop = 1.3 * ease((local - 6.0) / 2.5); const wy = -0.2 - drop;
     return [
       { id: 'tip', kind: 'slab', material: 'ice', channel: 2, pos: [-2.2, 0.35, 0], size: [2.6, 1.1, 1.2], rot: [0, 0.2, 0.05], g: 400, to: 1 },
-      { id: 'mass', kind: 'slab', material: 'ice', channel: 2, pos: [-2.2, -1.5, -0.3], size: [4.2, 2.4, 2.4], rot: [0, 0.2, -0.05], g: 500, to: 1, alpha: fadeIn(local, 6.2, 8.0) },
+      { id: 'mass', kind: 'slab', material: 'ice', channel: 2, pos: [-2.2, -1.55, -0.3], size: [4.2, 2.4, 2.4], rot: [0, 0.2, -0.05], g: 500, to: 1, alpha: fadeIn(local, 6.2, 8.0) },
       { id: 'tipT', kind: 'text', text: 'This sentence is', pos: [-2.2, 0.55, 0.75], height: 0.26, font: 'serif', material: 'iron', channel: 3, to: 1 },
       { id: 'tipT2', kind: 'text', text: 'six words long.', pos: [-2.2, 0.17, 0.75], height: 0.26, font: 'serif', material: 'iron', channel: 3, to: 1 },
       { id: 'sea', kind: 'water', material: 'water', channel: 1, pos: [0, wy, 0], radius: 5.5, ripples: 3, g: 500, to: 1 },
@@ -84,7 +85,7 @@ const icebergSet = {
       { id: 'frL', kind: 'bar', material: 'stone', channel: 2, a: [-2.4, -1.2, 0], b: [-2.4, 1.9, 0], thick: 0.11, g: 90, from: 2 },
       { id: 'frT', kind: 'bar', material: 'stone', channel: 2, a: [-2.4, 1.9, 0], b: [2.4, 1.9, 0], thick: 0.11, g: 90, from: 2 },
       { id: 'frR1', kind: 'bar', material: 'stone', channel: 2, a: [2.4, 1.9, 0], b: [2.4, 0.55 + 0.1 * ease((local - 19.5) / 1.5), 0], thick: 0.11, g: 60, from: 2 },
-      { id: 'frR2', kind: 'bar', material: 'stone', channel: 2, a: [2.45 + 0.12 * ease((local - 19.5) / 1.5), 0.25, 0], b: [2.4, -1.2, 0], thick: 0.11, g: 60, from: 2 },
+      { id: 'frR2', kind: 'bar', material: 'stone', channel: 2, a: [2.45 + 0.12 * ease((local - 19.5) / 1.5), 0.25, 0], b: [2.4, -1.09, 0], thick: 0.11, g: 60, from: 2 },
       { id: 'frB', kind: 'bar', material: 'stone', channel: 2, a: [2.4, -1.2, 0], b: [-2.4, -1.2, 0], thick: 0.11, g: 90, from: 2 },
       ...[0, 1, 2].flatMap((k) => plate(`q${k}`, `${'“'.repeat(k + 1)}is six words long${'”'.repeat(k + 1)}`, [0, 1.25 - k * 0.8, 0], { height: 0.26, pad: 0.14, from: 2 })),
     ];
@@ -93,8 +94,8 @@ const icebergSet = {
     const live = (a, b) => fadeIn(local, a, a + 0.8) * (1 - fadeIn(local, b - 0.5, b));
     return [
       { id: 'under', text: 'below: find "this sentence", pick its referent, check the claim', at: [-2.2, -1.35, 1.4], tone: 'light', size: 'md', alpha: live(7.2, 11.8) },
-      { id: 'soapl', text: 'the quine: most of it above water', at: [2.4, 1.6, 0.5], tone: 'gold', size: 'md', alpha: live(2.8, 11.8) },
-      { id: 'kid', text: 'a child asks: which sentence?', at: [-2.2, 1.55, 0.5], tone: 'dim', alpha: live(4.0, 11.8) },
+      { id: 'soapl', text: 'the quine: most of it above water', at: [2.4, 1.9, 0.5], tone: 'gold', size: 'md', alpha: live(2.8, 11.8) },
+      { id: 'kid', text: 'a child asks: which sentence?', at: [-2.2, 1.25, 0.5], tone: 'dim', alpha: live(4.0, 11.8) },
       ...SENTENCES.map((s, k) => ({ id: `r${k}`, text: `${words(s.text)} words · ${s.reading()}`, at: [3.4, 2.2 - k * 0.78, 0.2], tone: k === 3 ? 'ember' : 'gold', alpha: live(13.0 + k * 0.4, 17.0) })),
       { id: 'pt', text: `${pointers} of 5 use the pointer "this sentence"`, at: [-0.9, -1.75, 0.2], tone: 'light', size: 'md', alpha: live(14.6, 17.0) },
       { id: 'len', text: 'a quote of n symbols takes n + 2 or more: checked for n = 1 to 40', at: [0, -1.65, 0.3], tone: 'gold', size: 'md', alpha: live(18.0, 22.4) },
@@ -113,7 +114,7 @@ const lanternSet = {
       ...plate('src', `${LINE1}\n${LINE2}`, [0, 0.6, 0], { height: 0.24, pad: 0.25, to: 2 }),
       { id: 'case', kind: 'slab', material: 'glass', channel: 1, pos: [0, 0.39, 0.35], size: [textWidth(LINE2) + 0.3, 0.42, 0.3], g: 200, to: 2 },
       { id: 'flame', kind: 'cloud', material: 'fire', body: false, g: 260, to: 2, points: (j, count) => { const u = (j / count); const x = -textWidth(LINE1) / 2 + u * textWidth(LINE1); return [x, 0.95 + 0.25 * ((j * 0.37) % 1), 0.25]; } },
-      ...plate('out', `${OUT.slice(0, DEF.length)}\n${OUT.slice(DEF.length + 1)}`, [0, -2.0 + 2.6 * slide, 0.5], { height: 0.24, pad: 0.25, slab: 'chalk', ink: 'iron', from: 1, to: 2, alpha: fadeIn(local, 14.6, 15.4) }),
+      ...plate('out', `${OUT.slice(0, DEF.length)}\n${OUT.slice(DEF.length + 1)}`, [0, -2.0 + 2.6 * slide, 0.56], { height: 0.24, pad: 0.25, slab: 'chalk', ink: 'iron', from: 1, to: 2, alpha: fadeIn(local, 14.6, 15.4) }),
       ...plate('short', SHORT, [0, 1.3, 0], { height: 0.42, pad: 0.3, from: 2 }),
       ...plate('lang', 'language: ENIUQ is built in', [0, -0.2, 0], { height: 0.26, pad: 0.2, slab: 'stone', from: 2 }),
     ];
@@ -151,7 +152,7 @@ const scaleSet = {
       { id: 'panL', kind: 'bowl', material: 'brass', channel: 2, pos: pan(L), radius: 0.8, depth: 0.25, g: 160 },
       { id: 'panR', kind: 'bowl', material: 'brass', channel: 2, pos: pan(R), radius: 0.8, depth: 0.25, g: 160 },
       ...Array.from({ length: CASES[k].holds }, (_, j) => ({ id: `gear${j}`, kind: 'gear', material: 'iron', channel: 3, pos: [pan(R)[0] - 0.45 + (j % 3) * 0.45, pan(R)[1] + 0.25 + Math.floor(j / 3) * 0.42, 0.2], radius: 0.2, teeth: 8, angle: j, thick: 0.08, g: 50 })),
-      { id: 'needle', kind: 'bar', material: 'brass', channel: 3, a: PIV, b: [PIV[0] + 1.0 * Math.sin(a), PIV[1] + 1.0 * Math.cos(a), 0.05], thick: 0.025, g: 40 },
+      { id: 'needle', kind: 'bar', material: 'brass', channel: 3, a: [PIV[0], PIV[1], 0.1], b: [PIV[0] + 1.0 * Math.sin(a), PIV[1] + 1.0 * Math.cos(a), 0.1], thick: 0.025, g: 40 },
       { id: 'band', kind: 'slab', material: 'glass', channel: 1, pos: [0, PIV[1] + 1.05, -0.15], size: [0.9, 0.22, 0.05], g: 60 },
       ...plate('casep', CASES[k].name, [pan(L)[0], pan(L)[1] + 0.32, 0.25], { height: 0.17, pad: 0.08 }),
     ];
@@ -180,8 +181,8 @@ const keysSet = {
     ...plate('prog', PROGRAMS[3], [-2.4, 1.2, 0], { height: 0.3, pad: 0.2, from: 1, to: 2 }),
     { id: 'mirror', kind: 'slab', material: 'glass', channel: 1, pos: [0, 0.4, 0], size: [0.1, 2.6, 1.2], g: 160, from: 1, to: 2 },
     ...plate('back', reverse(PROGRAMS[3]), [2.4, 1.2, 0], { height: 0.3, pad: 0.2, slab: 'stone', from: 1, to: 2 }),
-    { id: 'lock', kind: 'disc', material: 'iron', channel: 2, pos: [0, -1.0, 0.2], radius: 0.55, thick: 0.2, g: 180, from: 1, to: 2 },
-    { id: 'hole', kind: 'disc', material: 'rust', channel: 3, pos: [0, -1.0, 0.33], radius: 0.12, thick: 0.05, g: 40, from: 1, to: 2 },
+    { id: 'lock', kind: 'disc', material: 'iron', channel: 2, pos: [0, -1.0, 0.71], radius: 0.55, thick: 0.2, g: 180, from: 1, to: 2 },
+    { id: 'hole', kind: 'disc', material: 'rust', channel: 3, pos: [0, -1.0, 0.84], radius: 0.12, thick: 0.05, g: 40, from: 1, to: 2 },
     ...plate('ch1', `${quote(F)}\n${E}`, [0, 1.45, 0], { height: 0.22, pad: 0.15, from: 2 }),
     ...plate('ch2', `${quote(E)}\n${F}`, [0, -0.05, 0], { height: 0.22, pad: 0.15, slab: 'stone', from: 2 }),
   ],
@@ -199,6 +200,44 @@ const keysSet = {
     ];
   },
 };
+
+// ---- what holds the sets up (ep14-stand-d.js): rods behind plates to the floor, legs under the frame, the case and the box --
+const FRAME_TOP = -1.2 + 0.11; // the top of the cracked frame's bottom bar
+const iceStood = stood(icebergSet, (ps) => standBy(ps, [
+  ['tip', () => 'the tip of an iceberg floats in the sea'],
+  ['soap', () => 'a cake of wax soap floats in the sea'],
+  [/^s\d-plate$/, (p) => backRods(`iceberg-${p.id.slice(0, 2)}`, p)],
+  [/^q\d-plate$/, (p) => backRods(`iceberg-${p.id.slice(0, 2)}`, p, { floorY: FRAME_TOP })],
+  ['frB', (p) => [-2.4, 2.4].map((x, k) => rod(`iceberg-frame-leg${k ? 'R' : 'L'}`, [x, -1.2 - 0.11 + 0.004, 0], p))],
+]));
+const lanternStood = stood(lanternSet, (ps) => standBy(ps, [
+  [/^(src|short|lang)-plate$/, (p) => backRods(`lanterns-${p.id.replace('-plate', '')}`, p)],
+  ['case', (p) => under('lanterns-case', p)],
+  ['out-plate', (p) => (p.pos[1] - p.size[1] / 2 > -1.85 ? under('lanterns-out', p) : [])],
+]));
+/** Height of a pan's inside at (x, z): the bowl's surface below its rim centre. */
+const panFloor = (pan, x, z) => { const r = Math.min(0.99, Math.hypot(x - pan.pos[0], z - pan.pos[2]) / pan.radius); return pan.pos[1] - pan.depth * Math.sqrt(1 - r * r) - 0.03; }; // a stem's foot sits in the pan's sheet
+const scaleStood = stood(scaleSet, (ps) => {
+  const by = Object.fromEntries(ps.map((p) => [p.id, p]));
+  // two thin hangers from each string to the pan's rim (the string ends over the rim's centre)
+  const hang = (side) => { const s = by[`str${side}`]; const pan = by[`pan${side}`]; const top = [s.a[0], s.a[1] - 0.1, 0];
+    return [-1, 1].map((k) => strut(`scale-pan${side}-hang${k < 0 ? 'L' : 'R'}`, top, [pan.pos[0] + k * pan.radius, pan.pos[1], 0], pan, { thick: 0.012 })); };
+  return standBy(ps, [
+    ['foot', (p) => pin('scale-foot', p)],
+    ['band', (p) => [strut('scale-band-stem', [0, PIV[1] + 1.05 - 0.11, -0.15], [0, PIV[1], -0.15], p)]],
+    ['panL', () => hang('L')], ['panR', () => hang('R')],
+    // the lower row of gears and the case's name stand on thin stems in their pans
+    [/^gear[012]$/, (p) => [rod(`scale-${p.id}-stem`, [p.pos[0], p.pos[1] - 0.17, p.pos[2]], p, { floorY: panFloor(by.panR, p.pos[0], p.pos[2]) })]],
+    ['casep-plate', (p) => [-1, 1].map((k) => { const x = p.pos[0] + k * 0.45;
+      return rod(`scale-casep-stem${k < 0 ? 'L' : 'R'}`, [x, p.pos[1] - p.size[1] / 2 + 0.004, p.pos[2]], p, { floorY: panFloor(by.panL, x, p.pos[2]) }); })],
+  ]);
+});
+const keysStood = stood(keysSet, (ps) => standBy(ps, [
+  ['button', (p) => pin('keys-button', p)],
+  ['box', (p) => under('keys-box', p)],
+  ['mirror', (p) => pin('keys-mirror', p)],
+  [/^(btn|prog|back|ch1|ch2)-plate$/, (p) => backRods(`keys-${p.id.replace('-plate', '')}`, p)],
+]));
 
 const ICE_K = [[0, 0], [12.4, 12], [27, 17.2], [39.4, 22.8], [41.8, 27.6], [49.6, 33]];
 const LAN_K = [[0, 0], [12, 10.4], [26.4, 14.4], [36.6, 22.6], [51.8, 31]];
@@ -220,13 +259,20 @@ const scaleExtra = (local) => [
 const keysExtra = (local) => [
   { id: 'crab', text: `a crab ENIUQ prints its ${PROGRAM.length} characters backwards; reversed again, ${diffCount(reverse(reverse(PROGRAM)), PROGRAM)} differ`, at: [0, 2.75, 0.3], tone: 'gold', alpha: between(local, 24.4, 26.8) },
 ];
-const LAN = retimed(lanternSet, LAN_K, lanExtra);
+const LAN = retimed(lanternStood, LAN_K, lanExtra);
 const lanterns = { layout: (local) => [...LAN.layout(local), ...plate('py', PY_QUINE, [0, -1.95, 0.3], { height: 0.24, pad: 0.14, slab: 'stone', from: 2, grains: false, alpha: between(local, 46.8, 52) })], labels: LAN.labels };
-const SETS = { iceberg: retimed(icebergSet, ICE_K, iceExtra), lanterns, scale: retimed(scaleSet, SCALE_K, scaleExtra), keys: retimed(keysSet, KEYS_K, keysExtra) };
+const SETS = { iceberg: retimed(iceStood, ICE_K, iceExtra), lanterns, scale: retimed(scaleStood, SCALE_K, scaleExtra), keys: retimed(keysStood, KEYS_K, keysExtra) };
 
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
 const B = (says) => spaced(0.4, 2.45, says);
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  iceberg: [[0, [0.01,1.21,-0.21],9.6], [6.1, [-0.3,-0.8,0],8.65], [13.45, [0.41,1.93,-0.04],10], [20.8, [-0.85,0.16,-0.02],7.8], [25.7, [-0.54,0.62,0],8.42], [28.15, [0.25,1.91,0],9.84], [33.05, [0.03,0.03,0.04],8.45]],
+  lanterns: [[0, [-0.07,1.47,-0.06],9], [6.1, [0,-0.5,-0.01],7.8], [35.5, [-0.01,1.14,0],8.77], [40.4, [0,0.4,0],8.79], [42.85, [0.05,-0.16,0.01],8.73]],
+  scale: [[0, [0.01,1.55,-0.07],9], [3.65, [-0.4,0.4,0],7.35]],
+  keys: [[0, [-0.03,1.49,-0.06],9], [6.1, [0.26,-0.34,-0.01],8.13], [11, [0.24,0.74,-0.03],8.69], [13.45, [0.02,1.54,-0.04],9.1], [16.2, [0.02,-0.17,0],9.13], [25.7, [-0.07,0.34,0.02],9.2], [28.15, [-0.04,1.57,0.01],9.22], [33.05, [0,-0.1,0.04],7.87]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep14d5',
   title: 'Sentences, programs and keys that copy',
   scenes: [
@@ -337,7 +383,7 @@ export const PLAY = Object.freeze({
       shots: retimeShots([{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 10.8, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 21.6, dur: 2.2, lift: 0.5, stagger: 0.4 }], KEYS_K),
     },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('implicit self-reference', 'iceberg', 'ice', 'iceberg', 'the words show; the pointer-resolving is hidden in the reader', 'an iceberg whose tip carries the words', 'replication.quotes',

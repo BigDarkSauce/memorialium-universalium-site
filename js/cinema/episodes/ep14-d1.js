@@ -8,6 +8,7 @@ import { build } from '../../core/cinema/timeline.js';
 import { run, fold } from '../../core/geb/typogenetics-cinema.js';
 import { makeEpisode as filmOver } from './ep14-film.js';
 import { PROOFS as ALL } from './ep14-rigor.js';
+import { phonedPlay } from './ep14-stand.js';
 
 const FRONT = (z = 9.6, y = 0.8, x = 0, ly = 0.4) => ({ pos: [x, y, z], look: [0, ly, 0] });
 /** The four demonstrations: an enzyme and the strand it works on. */
@@ -21,7 +22,7 @@ const keyOf = (d, k) => `trun:${DEMOS[d].enzyme.join(',')}|${DEMOS[d].strand}|${
 const steps = (d, from = 4.4, every = 1.9) => { const n = run(DEMOS[d].enzyme, DEMOS[d].strand).trace.length; return [{ at: 0.4, key: keyOf(d, 0), dur: 3.0, lift: 0.8, stagger: 0.4 }, ...Array.from({ length: n - 1 }, (_, k) => ({ at: from + k * every, key: keyOf(d, k + 1), dur: 0.9, stagger: 0.1 }))]; };
 const out = (d) => run(DEMOS[d].enzyme, DEMOS[d].strand).strands.join(', ');
 
-export const PLAY = Object.freeze({
+export const RAW = Object.freeze({
   id: 'ep14d1',
   title: 'Commands at work',
   scenes: [
@@ -67,6 +68,15 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  insert: [[0, [0.03, 1.25, -0.1], 6.94], [8.3, [0.05, 0.35, -0.02], 6.73]],
+  delete: [[0, [-0.05, 0.67, -0.01], 6.5], [7, [-0.03, 0.36, 0.02], 6.5]],
+  cut: [[0, [0.07, 0.96, 0], 6.5], [6.8, [0.02, 0.36, 0.01], 6.5]],
+  switch: [[0, [-0.07, 0.68, -0.04], 6.5], [7, [0.02, 0.36, -0.02], 6.5]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

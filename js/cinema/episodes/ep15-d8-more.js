@@ -9,6 +9,7 @@ import { thesisWorlds } from '../../core/geb/ch17-cinema.js';
 import { fragment, searchFor } from '../../core/geb/church-cinema.js';
 import { PIECES, LIKES, truthOf, napkinUpTo } from '../../core/geb/crab-cinema.js';
 import { FRONT, fade, textProp, beam, P, L } from './ep15-kit.js';
+import { rod, strut, stood, floated } from './ep15-stand-l.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -81,7 +82,7 @@ const truthq = {
     return [
       ...YES.map((t, i) => L(`y${i}`, `${t} ✓ ${FOUND[i].depth}`, X(DOOR(i, 0), 0, i % 2 ? 1.15 : 0.8, 0.3), { tone: 'gold', size: 'xs', alpha: fade(local, 4.8, 5.4, this.dur - 0.8, this.dur) })),
       ...NO.map((t, i) => L(`n${i}`, `${t}: ${MISSED[i].found ? 'found?!' : 'no verdict'}`, X(DOOR(i, 1), 0, i % 2 ? -1.1 : -0.75, 0.3), { tone: 'ember', size: 'xs', alpha: fade(local, 7.4, 8.0, this.dur - 0.8, this.dur) })),
-      L('dep', 'search to depth 8: true ones found (depth shown), false ones never', [-1.8, 1.75, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 7.6, 8.2, 13.8, 14.2) }),
+      L('dep', 'search to depth 8: true ones found (depth shown), false ones never', [-1.8, 2.15, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 7.6, 8.2, 13.8, 14.2) }),
       L('pub', 'Polish 1933 · German 1935–36', [1.6, -1.4, 0.2], { tone: 'sand', size: 'xs', alpha: fade(local, 11.0, 11.6, this.dur - 0.8, this.dur) }),
       L('bif', 'G or ~G: both extensions consistent', [0, 2.3, 0], { tone: 'light', size: 'xs', alpha: fade(local, 14.2, 14.8, this.dur - 0.8, this.dur) }),
     ];
@@ -107,7 +108,7 @@ const crabmind = {
     const s = S(local, 2.6, this.dur + 0.4); const b = beam('even', { x: 0, y: 1.6, half: 2.2, tilt: 0, solid: s * fade(local, 20.0, 20.8), drop: 0.8, panR: 0.5 });
     const marks = Math.max(0, Math.min(PLAYED.length, Math.floor((local - 10.3) * 3)));
     return [
-      { id: 'tray', kind: 'slab', material: 'brass', channel: 1, solid: s, pos: [-0.4, -1.55, 0.2], size: [7.6, 0.08, 1.2], grains: 300 },
+      { id: 'tray', kind: 'slab', material: 'brass', channel: 1, solid: s, pos: [-0.4, -1.46, 0.2], size: [7.6, 0.08, 1.2], grains: 300 },
       ...PLAYED.map((p, i) => ({ id: `sheet${i}`, kind: 'slab', material: 'chalk', channel: 2, solid: s, pos: SHEET(i), size: [0.7, 0.04, 0.9], grains: 40 })),
       { id: 'ticks', kind: 'spheres', material: 'gold', channel: 2, solid: s * (marks ? 1 : 0), radius: 0.12, points: marks ? PLAYED.slice(0, marks).map((p, i) => X(SHEET(i), 0, 0.2, 0)) : [[0, -9, 0]], grains: 0 },
       { id: 'napkin', kind: 'slab', material: 'chalk', channel: 2, solid: s * fade(local, 13.6, 14.2), pos: [3.6, -0.6, 0.4], size: [0.9, 0.9, 0.03], rot: [0.3, 0.4, 0.2], tint: '#f4ece0', grains: 0 },
@@ -119,7 +120,7 @@ const crabmind = {
   },
   labels(local) {
     return [
-      L('l0', 'truth: not expressible (Tarski)', [-1.6, 1.65, 0], { tone: 'ember', size: 'xs', alpha: fade(local, 1.0, 1.6, 9.8, 10.3) }),
+      L('l0', 'truth: not expressible (Tarski)', [-1.6, 2.05, 0], { tone: 'ember', size: 'xs', alpha: fade(local, 1.0, 1.6, 9.8, 10.3) }),
       L('l1', 'theoremhood: not decidable (Church)', [1.6, 1.65, 0], { tone: 'ember', size: 'xs', alpha: fade(local, 4.2, 4.8, 9.8, 10.3) }),
       L('ai', 'from programs to minds: the AI version', [0, 0.0, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 7.2, 7.8, 9.8, 10.3) }),
       L('rt', `judged rightly: ${RIGHT} of ${PLAYED.length}`, [-0.6, -0.65, 0.4], { tone: 'gold', size: 'xs', alpha: fade(local, 10.8, 11.4, this.dur - 0.8, this.dur) }),
@@ -129,7 +130,39 @@ const crabmind = {
   },
 };
 
-export const SCENES = Object.freeze([grid, truthq, crabmind]);
+// ---- what holds the sets up (ep15-stand-l.js): thin rods on the channel and solidity of what they hold -------------------------
+const byId = (ps) => new Map(ps.map((p) => [p.id, p]));
+// the upper panels on rods behind the lower ones; each heap of worlds on a thin shelf with two brackets back to its panel
+const GRID = stood(grid, (ps) => {
+  const b = byId(ps); const out = [...ps];
+  [0, 1].forEach((i) => { const bx = b.get(`box${i}`); for (const dx of [-1.1, 1.1]) out.push(rod(`box${i}-post${dx < 0 ? 'L' : 'R'}`, [bx.pos[0] + dx, bx.pos[1] - 0.5, bx.pos[2] - 0.05 - 0.026], bx)); });
+  COMBOS.forEach((_, i) => { const w = b.get(`w${i}`); const c = CELL(i); const y = c[1] - 0.45 - 0.15 - 0.022;
+    out.push(strut(`w${i}-shelf`, [c[0] - 1.1, y, 0.2], [c[0] + 1.0, y, 0.2], w));
+    for (const x of [c[0] - 1.0, c[0] + 0.9]) out.push(strut(`w${i}-shelf-bracket${x < c[0] ? 'L' : 'R'}`, [x, y, 0.2 - 0.022], [x, y, -0.05], w)); });
+  return out;
+});
+// each door turns on a pin under its own middle (the pins stand in the gaps of the row below); the lower doors on short legs
+const TRUTHQ = stood(truthq, (ps) => {
+  const b = byId(ps); const out = ps.map((p) => (p.id === 'key' ? floated(p, 'a sign beside the doors: the search is the key that opens the true ones') : p));
+  YES.forEach((_, i) => { const d = b.get(`yes${i}`); const a = d.rot?.[1] ?? 0; const q = [-0.05 * Math.cos(a), 0, 0.05 * Math.sin(a)];
+    out.push(rod(`yes${i}-pin`, [d.pos[0] + q[0], d.pos[1] - 0.55, d.pos[2] + q[2]], d)); });
+  NO.forEach((_, i) => { const d = b.get(`no${i}`); for (const dx of [-0.47, 0.47]) out.push(rod(`no${i}-leg${dx < 0 ? 'L' : 'R'}`, [d.pos[0] + dx, d.pos[1] - 0.55 + 0.004, d.pos[2]], d)); });
+  return out;
+});
+const CRABMIND = stood(crabmind, (ps) => {
+  const b = byId(ps); const tr = b.get('tray'); const top = tr.pos[1] + 0.04;
+  const out = ps.map((p) => (p.id === 'even-post' ? { ...p, b: [p.b[0], p.b[1] - 0.06, p.b[2]] } : p)); // the post stops under the beam
+  for (const x of [-4.0, 3.2]) for (const z of [-0.25, 0.65]) out.push(rod(`tray-leg${x < 0 ? 'L' : 'R'}${z < 0 ? 'B' : 'F'}`, [x, top - 0.08, z], tr));
+  [0, 1].forEach((i) => { const lk = b.get(`lock${i}`); for (const dx of [-0.5, 0.5]) out.push(rod(`lock${i}-leg${dx < 0 ? 'L' : 'R'}`, [lk.pos[0] + dx, lk.pos[1], -0.15 - 0.026], lk, { floorY: top })); });
+  const nk = b.get('napkin'); out.push(rod('napkin-stem', [nk.pos[0], nk.pos[1] - 0.03, nk.pos[2]], nk));
+  const foot = b.get('even-foot'); out.push(rod('even-stem', [0, foot.pos[1] - 0.06, -0.3], foot, { floorY: top }));
+  const pans = [b.get('even-pan0'), b.get('even-pan1')];
+  out.push(rod('human-stem', [pans[0].pos[0], pans[0].pos[1] + 0.12, 0], b.get('human'), { floorY: pans[0].pos[1] - 0.22 }));
+  out.push(rod('mech-stem', [pans[1].pos[0], pans[1].pos[1] + 0.35, 0], b.get('mech'), { floorY: pans[1].pos[1] - 0.22 }));
+  return out;
+});
+
+export const SCENES = Object.freeze([GRID, TRUTHQ, CRABMIND]);
 export const MODELS = Object.freeze({ grid: grid.model });
 export const INDEPENDENT = `independent: ${OCCUR} of 4 combinations occur in our toy worlds`;
 

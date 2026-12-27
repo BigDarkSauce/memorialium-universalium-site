@@ -22,6 +22,7 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { precede } from '../../core/geb/quine.js';
+import { phonedPlay } from './ep14-stand.js';
 
 const FRONT = (z = 10, y = 0.8, x = 0, ly = 0.2) => ({ pos: [x, y, z], look: [0, ly, 0] });
 /** The program the press runs and prints (js/core/geb/quine.js precede). */
@@ -29,7 +30,7 @@ export const PROGRAM = precede('print this twice, first in quotes');
 /** The hold: build an enzyme that copies ACGT whole. */
 export const HOLD = Object.freeze({ id: 'enzyme', start: '', strand: 'ACGT', palette: Object.freeze(['cop', 'mvr', 'rpy', 'rpu', 'off']), maxLen: 6 });
 
-export const PLAY = Object.freeze({
+const RAW = Object.freeze({
   id: 'ep14',
   title: 'Self-reference and self-replication',
   scenes: [
@@ -168,6 +169,24 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  seed: [[0, [0.03, 0.81, -0.27], 7.73], [6.8, [0.06, -0.36, 0], 6.74]],
+  press: [[0, [-0.05, 0.85, -0.13], 9], [6.4, [-0.25, 0.06, -0.04], 9], [11.4, [0.29, 0.07, -0.02], 8.32], [16.2, [2.3, 0.06, 0.03], 4.4]],
+  strand: [[0, [0.02, 1.29, -0.12], 7.5], [6.2, [-0.22, -0.5, 0.13], 7.5]],
+  transcribe: [[0, [-0.07, 1.06, -0.07], 7.5], [6.8, [0.01, -0.64, 0.01], 7.5]],
+  code: [[0, [0.06, 1.11, -0.04], 7.8], [6.2, [-0.06, -0.71, 0.06], 7.43]],
+  enzyme: [[0, [-0.07, 1.38, -0.1], 7.5], [11.4, [0.06, 1.11, -0.08], 7.5]],
+  typo: [[0, [0.01, 0.88, -0.07], 7], [5.8, [-0.02, -0.93, 0.02], 7], [11, [-0.07, 0.88, -0.08], 7], [17.2, [0.01, 0.1, 0], 7]],
+  run: [[0, [0.03, 1.11, -0.01], 7], [6, [0.06, 0.1, 0.03], 7]],
+  part: [[0, [-0.05, 1.12, -0.04], 7], [6.6, [0.01, 0.2, -0.03], 7]],
+  split: [[0, [0.02, 1.62, -0.06], 7.6], [7.8, [-0.01, 0.4, -0.01], 8.8], [11.6, [-0.07, 0, 0.03], 8.8]],
+  dogmap: [[0, [0, 0.1, 0], 5]],
+  mirror: [[0, [-0.02, 1.11, -0.74], 7], [6.8, [-0.05, -0.3, -0.69], 7]],
+  coda: [[0, [0.06, 0.69, -0.07], 7], [5.4, [0.03, -0.34, 0.12], 8.07], [10.2, [0.02, 1.24, -0.27], 9.77]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 

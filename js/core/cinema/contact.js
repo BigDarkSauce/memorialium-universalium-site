@@ -20,9 +20,16 @@ function clouds(pieces, sample) {
   });
 }
 const boxesNear = (a, b, g) => [0, 1, 2].every((d) => a.lo[d] - g <= b.hi[d] && b.lo[d] - g <= a.hi[d]);
+/** How far a point is from a rod's surface. A long rod is sampled too thinly to find what stands on it, so it is measured. */
+function offRod(q, { a, b, thick = 0.05 }) {
+  const d = b.map((x, i) => x - a[i]); const L2 = d.reduce((s, x) => s + x * x, 0) || 1e-9;
+  const u = Math.min(1, Math.max(0, d.reduce((s, x, i) => s + x * (q[i] - a[i]), 0) / L2));
+  return Math.hypot(...q.map((x, i) => x - a[i] - u * d[i])) - thick;
+}
 /** Inside a box-like or round piece: exact for the kinds that hold other things' ends (a slab's body, a ball, a bar). */
 function near(a, b) {
   const g = Math.min(0.35, Math.max(a.gap, b.gap)); if (!boxesNear(a, b, g)) return false;
+  if ([[a, b], [b, a]].some(([rod, k]) => rod.p.kind === 'bar' && k.pts.some((q) => offRod(q, rod.p) <= TOUCH))) return true;
   const grid = new Set(); for (const q of a.pts) for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) for (const dz of [-1, 0, 1]) grid.add(cell([q[0] + dx * g, q[1] + dy * g, q[2] + dz * g], g));
   for (const q of b.pts) if (grid.has(cell(q, g)) && a.pts.some((r) => Math.hypot(r[0] - q[0], r[1] - q[1], r[2] - q[2]) <= g)) return true;
   return false;

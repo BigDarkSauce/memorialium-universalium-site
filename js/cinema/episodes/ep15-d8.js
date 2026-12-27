@@ -13,6 +13,7 @@ import { churchWorlds, gWithoutRepresentation, rootSearch, tcode, arithmoquine, 
 import { PIECES, truthOf } from '../../core/geb/crab-cinema.js';
 import { makeDive, FRONT, fade, ease, vlerp, textProp, part, P, L } from './ep15-kit.js';
 import { withModels } from '../dive-kit.js';
+import { rod, strut, stood, floated, phoned } from './ep15-stand-l.js';
 import { SCENES as MORE, MODELS, PROOFS as MORE_PROOFS, INDEPENDENT } from './ep15-d8-more.js';
 
 const S = solidity;
@@ -226,6 +227,52 @@ const melt = {
   },
 };
 
+// ---- what holds the sets up (ep15-stand-l.js): thin rods on the channel and solidity of what they hold -------------------------
+const byId = (ps) => new Map(ps.map((p) => [p.id, p]));
+const behind = (p, gap = 0.026) => p.pos[2] - p.size[2] / 2 - gap;
+const VERSIONS = stood(versions, (ps) => {
+  const b = byId(ps); const out = ps.map((p) => {
+    if (/^rung\d$/.test(p.id)) return { ...p, a: [1.59, p.a[1], p.a[2]], b: [2.41, p.b[1], p.b[2]] }; // the rungs meet the rails, not run into them
+    if (p.id === 'running') return floated(p, 'still searching: the beads that have not halted keep hopping');
+    return p; });
+  [0, 1].forEach((i) => { const pl = b.get(`plate${i}`); for (const dx of [-1.5, 1.5]) out.push(rod(`plate${i}-leg${dx < 0 ? 'L' : 'R'}`, [pl.pos[0] + dx, pl.pos[1], behind(pl)], pl)); });
+  const h = b.get('halted'); const y = -1.45 - 0.13 - 0.022;
+  out.push(strut('roots-rail', [-4.15, y, 0.4], [4.15, y, 0.4], h));
+  for (const x of [-4.0, 4.0]) out.push(rod(`roots-rail-leg${x < 0 ? 'L' : 'R'}`, [x, y - 0.022, 0.4], h));
+  return out;
+});
+const LOCK_STOOD = stood(lock, (ps) => {
+  const b = byId(ps); const body = b.get('body'); const out = ps.map((p) => (p.id === 'shackle'
+    ? { ...p, paths: [p.paths[0].map((q, i) => (i === 0 || i === 4 ? [q[0], LOCK[1] + 1.2 + 0.11, q[2]] : q))] } // its feet on the lock's top, not sunk in it
+    : p));
+  for (const dx of [-0.7, 0.7]) out.push(rod(`body-leg${dx < 0 ? 'L' : 'R'}`, [LOCK[0] + dx, LOCK[1] - 1.2 + 0.004, LOCK[2]], body));
+  const knot = b.get('knot'); const top = knot.paths[0].reduce((m, q) => (q[1] > m[1] ? q : m));
+  out.push(strut('knot-hanger', top, [LOCK[0], LOCK[1] + 2.45, 0.05], knot));
+  PANES.forEach((_, i) => { const pn = b.get(`pane${i}`); for (const dx of [-0.3, 0.3]) out.push(rod(`pane${i}-leg${dx < 0 ? 'L' : 'R'}`, [pn.pos[0] + dx, pn.pos[1] - 0.8, behind(pn)], pn)); });
+  return out;
+});
+const LISTER = stood(lister, (ps) => {
+  const fr = byId(ps).get('frame'); const out = [...ps];
+  for (const dx of [-1.8, 1.8]) out.push(rod(`frame-leg${dx < 0 ? 'L' : 'R'}`, [fr.pos[0] + dx, fr.pos[1] - 2.2 + 0.004, fr.pos[2]], fr));
+  return out;
+});
+// The mirror's frame stands a little in front of the glass and rests on the base: the long bars run to the corners, the short ones meet them.
+const TARSKI = stood(tarski, (ps) => {
+  const C = [[-1.9, -1.935], [1.9, -1.935], [1.9, 2.0], [-1.9, 2.0]].map(([x, y]) => X(MIR, x, y, 0.2)); const T = 0.14;
+  return ps.map((p) => {
+    const m = /^frame(\d)$/.exec(p.id); if (m) { const i = Number(m[1]); const [a, c] = [C[i], C[(i + 1) % 4]];
+      return i % 2 === 0 ? { ...p, a: X(a, i ? T : -T), b: X(c, i ? -T : T) } : { ...p, a: X(a, 0, i === 1 ? T : -T), b: X(c, 0, i === 1 ? -T : T) }; }
+    if (p.id === 'tbead') return floated(p, 'the uncle\'s number t, carried up into the blank of the reflection: a marker of the substitution');
+    return p; });
+});
+const MELT = stood(melt, (ps) => {
+  const b = byId(ps); const g = b.get('glass'); const out = [...ps]; const bottom = g.pos[1] - g.size[1] / 2;
+  for (const dx of [-1.4, 1.4]) out.push(rod(`glass-leg${dx < 0 ? 'L' : 'R'}`, [g.pos[0] + dx, bottom + 0.3, behind(g)], g));
+  out.push(rod('fluteA-post', [-4.24, b.get('fluteA').a[1], 0.4], b.get('fluteA')));
+  out.push(rod('fluteB-post', [-1.36, b.get('fluteB').b[1], 0.4], b.get('fluteB')));
+  return out;
+});
+
 // ---- rigor ------------------------------------------------------------------------------------------------------------------
 const PROOFS = {
   'halting.d8.partial': P('the square-root search halts on exactly the squares among 1 to 20 and is still running on the rest, however long it is let run', () => {
@@ -271,9 +318,21 @@ const CAST = [
     'silver never contradicts itself; the result does not forbid a good fallible guesser, human or machine'),
 ];
 
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  versions: [[0,[-0.45,0.16,-0.01],9.24], [11.8,[-0.25,-1.29,0.1],9.1]],
+  grid: [[0,[-0.03,1.25,-0.08],9.83], [4.6,[0,0.14,0.01],7.8]],
+  lock: [[0,[1.55,0.3,-0.01],5.5], [11.8,[-2.1,0.9,0],4.6], [31.6,[-0.71,0.17,0.07],6.25]],
+  lister: [[0,[-0.05,0.59,0.02],10.2]],
+  truthq: [[0,[-0.3,0.1,0],6.4]],
+  tarski: [[0,[0.22,0.51,0.01],10.2], [11.8,[0.78,0.31,0.06],8.29]],
+  melt: [[0,[0.17,-0.54,0.05],10.2], [6.4,[0.27,-0.83,0.1],10.2], [11.8,[0.26,-1.67,0.26],10.2], [17.2,[0.25,-0.79,0.14],10.2]],
+  crabmind: [[0,[0.15,1.0,0],7.6], [11.1,[-0.01,-1.5,0.13],10], [14.4,[0.02,-1.1,0.12],10], [21,[0.04,-0.15,0.03],10]],
+});
+
 const DIVE = makeDive({
   id: 'ep15d8', title: 'No key, no mirror: Church and Tarski',
-  scenes: [versions, MORE[0], lock, lister, MORE[1], tarski, melt, MORE[2]],
+  scenes: phoned([VERSIONS, MORE[0], LOCK_STOOD, LISTER, MORE[1], TARSKI, MELT, MORE[2]], FRAMES),
   credit: { text: 'Church\'s theorem; Tarski\'s undefinability theorem; Halting problem, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Tarski%27s_undefinability_theorem', note: 'A deep dive of episode 15. Captions are original; the toy Gödel coding and every check are computed (js/core/geb/church-cinema.js).' },
   cast: CAST, proofs: { ...PROOFS, ...MORE_PROOFS },
 });

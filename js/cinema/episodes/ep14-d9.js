@@ -22,6 +22,7 @@ import { checkChain, search } from '../../core/geb/miu.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, fadeIn, ease, lerp3, retimed, retimeShots, between, spaced } from './ep14-parts.js';
 import { glFrames, fixedPoints, henkinStep, godelStep, lobAt, heights } from '../../core/geb/replication-cinema.js';
+import { bounds, rod, under, stood, holdUp, phonedPlay, strut, span, wallLegs, FLOOR } from './ep14-stand-f.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Rods, walls and seals',
@@ -91,7 +92,7 @@ const rodSet = {
       { id: 'tmv', text: 'tobacco mosaic virus: an RNA thread in a helix of identical coat proteins', at: [0, 2.6, 0.3], tone: 'light', alpha: live(1.0, 12.0) },
       { id: 'n', text: `real rod: about 2,130 proteins, ${PER_TURN} a turn, 300 nm by 18 nm (here ${WASHERS})`, at: [0, 2.15, 0.3], tone: 'gold', alpha: live(6.0, 12.0) },
       { id: 'ord', text: `20 random arrival orders: the same rod every time (${same ? 'yes' : 'no'})`, at: [0, 2.6, 0.3], tone: 'gold', size: 'md', alpha: live(12.4, 22.0) },
-      { id: 'rib', text: 'the ribosome: a player that needs a separate dictionary', at: [3.2, 2.35, 0.3], tone: 'light', alpha: end(17.0) },
+      { id: 'rib', text: 'the ribosome: a player that needs a separate dictionary', at: [3.2, 1.55, 0.3], tone: 'light', alpha: end(17.0) },
       { id: 'brk', text: 'parts fit by shape and charge, not holes; and the fit is itself a fixed design', at: [0, -2.15, 0.3], tone: 'dim', alpha: end(22.4) },
     ];
   },
@@ -100,15 +101,31 @@ const rodSet = {
 // ---- scene 2: the city ---------------------------------------------------------------------------------------------------------
 const minuteAt = (local) => Math.max(0, Math.min(25, (local - 3.0) * 1.2));
 const WALL = 14; const WR = 2.3;
+/** A workshop's place: a 3 x 2 grid inside the wall, clear of its slabs; the scroll lands in the lane between the rows. */
+/** Each wall slab as wide as it can be (at most 1.0) without running into its neighbours round the oval, found once at load
+ * by the separating-axis test on the slabs' footprints at rest (at the narrow ends of the oval they would overlap). */
+const WALL_W = (() => {
+  const a = (k) => (k / WALL) * Math.PI * 2; const c = (k) => [WR * Math.cos(a(k)), WR * Math.sin(a(k)) * 0.55];
+  const axes = (k) => [[-Math.sin(a(k)), Math.cos(a(k))], [Math.cos(a(k)), Math.sin(a(k))]];
+  const corners = (k, w) => { const [d, n] = axes(k); return [-1, 1].flatMap((s) => [-1, 1].map((t) => [c(k)[0] + (s * w * d[0]) / 2 + t * 0.15 * n[0], c(k)[1] + (s * w * d[1]) / 2 + t * 0.15 * n[1]])); };
+  const apart = (i, wi, j, wj) => [...axes(i), ...axes(j)].some((ax) => { const pr = (q) => q[0] * ax[0] + q[1] * ax[1]; const A = corners(i, wi).map(pr); const B = corners(j, wj).map(pr);
+    return Math.min(...A) - Math.max(...B) > 0.02 || Math.min(...B) - Math.max(...A) > 0.02; });
+  // every slab still touching a neighbour narrows a step at a time, all at once, so the oval stays symmetric
+  let w = Array(WALL).fill(1.0); const pairs = Array.from({ length: WALL - 2 }, (_, i) => [i + 1, i + 2]);
+  for (let step = 0; step < 100; step += 1) { const hit = new Set(); for (const [i, j] of pairs) if (!apart(i, w[i], j, w[j])) { hit.add(i); hit.add(j); }
+    if (!hit.size) break; w = w.map((x, k) => (hit.has(k) ? x - 0.01 : x)); }
+  return w.map((x) => Math.round(x * 100) / 100);
+})();
+const shopAt = (k) => [-1.05 + (k % 3) * 1.05, -0.6, Math.floor(k / 3) ? 0.4 : -0.45];
 const citySet = {
   layout: (local) => {
     const m = minuteAt(local); const burst = ease((m - 24) / 1.0);
     return [
-      ...Array.from({ length: WALL }, (_, k) => { const a = (k / WALL) * Math.PI * 2; if (k === 0) return null; const r = WR + burst * 1.2; return { id: `wall${k}`, kind: 'slab', material: 'stone', channel: 2, pos: [r * Math.cos(a), -0.2, r * Math.sin(a) * 0.55], rot: [0, -(a + Math.PI / 2), 0], size: [1.0, 1.2, 0.3], g: 60 }; }).filter(Boolean),
-      { id: 'scroll', kind: 'bar', material: 'chalk', channel: 3, a: lerp3([5.0, -0.4, 0.5], [0.2, -0.4, 0], ease((local - 1.0) / 2.5)), b: lerp3([5.6, -0.4, 0.5], [0.8, -0.4, 0], ease((local - 1.0) / 2.5)), thick: 0.12, g: 60 },
+      ...Array.from({ length: WALL }, (_, k) => { const a = (k / WALL) * Math.PI * 2; if (k === 0) return null; const r = WR + burst * 1.2; return { id: `wall${k}`, kind: 'slab', material: 'stone', channel: 2, pos: [r * Math.cos(a), -0.2, r * Math.sin(a) * 0.55], rot: [0, -(a + Math.PI / 2), 0], size: [WALL_W[k], 1.2, 0.3], g: 60 }; }).filter(Boolean),
+      { id: 'scroll', kind: 'bar', material: 'chalk', channel: 3, a: lerp3([5.0, -0.4, 0.5], [0.2, -0.4, -0.025], ease((local - 1.0) / 2.5)), b: lerp3([5.6, -0.4, 0.5], [0.8, -0.4, -0.025], ease((local - 1.0) / 2.5)), thick: 0.12, g: 60 },
       { id: 'brazier', kind: 'cloud', material: 'fire', body: false, g: 160, points: (j) => [WR + 0.2 + ((j * 0.37) % 1 - 0.5) * 0.3, 0.6 + ((j * 0.53) % 1) * 0.4, 0.1] },
-      ...T4.map(([t], k) => ({ id: `shop${k}`, kind: 'slab', material: 'stone', channel: 1, pos: [-1.2 + (k % 3) * 1.2, -0.6, -0.6 + Math.floor(k / 3) * 0.9], size: [0.7, 0.5, 0.5], g: 50 })),
-      ...T4.map(([t], k) => ({ id: `lamp${k}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.13, g: 20, points: [[-1.2 + (k % 3) * 1.2, -0.2, -0.6 + Math.floor(k / 3) * 0.9]], alpha: m >= t ? 1 : 0 })),
+      ...T4.map(([t], k) => ({ id: `shop${k}`, kind: 'slab', material: 'stone', channel: 1, pos: shopAt(k), size: [0.7, 0.5, 0.5], g: 50 })),
+      ...T4.map(([t], k) => ({ id: `lamp${k}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.13, g: 20, points: [[shopAt(k)[0], -0.2, shopAt(k)[2]]], alpha: m >= t ? 1 : 0 })),
       { id: 'mules', kind: 'spheres', material: 'gold', channel: 3, radius: 0.06, g: 120, alpha: burst, points: Array.from({ length: 60 }, (_, j) => { const a = j * 2.4; const r = 0.5 + burst * (2.8 + (j % 5) * 0.3); return [r * Math.cos(a), -0.5, r * Math.sin(a) * 0.55]; }) },
     ];
   },
@@ -119,28 +136,29 @@ const citySet = {
       { id: 'min', text: `minute ${Math.floor(m)}: ${step[1]}`, at: [0, 1.9, 0.3], tone: 'gold', size: 'md', alpha: fadeIn(local, 3.0, 3.6) * (1 - fadeIn(local, 26.0, 26.6)) },
       { id: 'n', text: `about ${BURST} copies; ${ROUNDS} rounds: ${BURST}³ = ${(BURST ** ROUNDS).toLocaleString('en-US')}, ignoring losses`, at: [0, 2.45, 0.3], tone: 'ember', size: 'md', alpha: end(24.0) },
       { id: 'brk', text: 'the scroll carries only plans: the city\'s own workshops build the invaders', at: [0, -1.9, 0.3], tone: 'dim', alpha: end(26.6) },
-      { id: 'tc', text: 'the T player against the C player, as in the Dialogue', at: [0, -2.35, 0.3], tone: 'light', alpha: end(28.0) },
+      { id: 'tc', text: 'the T player against the C player, as in the Dialogue', at: [0, -2.45, 0.3], tone: 'light', alpha: end(28.0) },
     ];
   },
 };
 
 // ---- scene 3: the seal gate ------------------------------------------------------------------------------------------------
+const ROUND_X = 1.06; // a host plate and a phage plate side by side, just apart
 const SCROLLS = [[STRANDS[0], true], [STRANDS[1], false], [STRANDS[9], false], [STRANDS[2], true]];
 const sealSet = {
   layout: (local) => [
     { id: 'gateL', kind: 'bar', material: 'stone', channel: 2, a: [-0.6, -1.6, 0], b: [-0.6, 1.6, 0], thick: 0.18, g: 80, to: 1 },
     { id: 'gateR', kind: 'bar', material: 'stone', channel: 2, a: [0.6, -1.6, 0], b: [0.6, 1.6, 0], thick: 0.18, g: 80, to: 1 },
-    { id: 'lintel', kind: 'bar', material: 'stone', channel: 2, a: [-0.9, 1.6, 0], b: [0.9, 1.6, 0], thick: 0.2, g: 60, to: 1 },
+    { id: 'lintel', kind: 'bar', material: 'stone', channel: 2, a: [-0.9, 1.8, 0], b: [0.9, 1.8, 0], thick: 0.2, g: 60, to: 1 },
     ...SCROLLS.flatMap(([s, marked], k) => {
       const t0 = 3.0 + k * 3.2; const u = ease((local - t0) / 2.4); const cut = restricted(s, marked);
       const x = -4.0 + (cut ? Math.min(u, 0.6) : u) * 8.0; const y = 0.9 - k * 0.7;
       return [
-        ...plate(`sc${k}`, s, [x, y, 0.2], { height: 0.2, pad: 0.08, slab: 'chalk', ink: 'iron', to: 1, grains: false, alpha: (cut ? 1 - fadeIn(local, t0 + 1.6, t0 + 2.4) : 1) * fadeIn(local, t0 - 0.6, t0) }),
+        ...plate(`sc${k}`, s, [x, y, 0.3], { height: 0.2, pad: 0.08, slab: 'chalk', ink: 'iron', to: 1, grains: false, alpha: (cut ? 1 - fadeIn(local, t0 + 1.6, t0 + 2.4) : 1) * fadeIn(local, t0 - 0.6, t0) }),
         { id: `seal${k}`, kind: 'disc', material: 'wax', tint: '#b8322a', channel: 3, pos: [x - 1.1, y, 0.3], radius: 0.16, thick: 0.06, g: 20, to: 1, grains: false, alpha: marked ? fadeIn(local, t0 - 0.6, t0) : 0 },
       ];
     }),
     { id: 'burn', kind: 'cloud', material: 'fire', body: false, g: 200, to: 1, points: (j) => [-0.9 + ((j * 0.37) % 1 - 0.5) * 0.5, -1.4 + ((j * 0.53) % 1) * 0.8, 0.3] },
-    ...escalation(8).flatMap((w, k) => plate(`r${k}`, `${k + 1} ${w}`, [-3.5 + k * 1.0, 0.0, 0], { height: 0.22, pad: 0.08, slab: w === 'host' ? 'iron' : 'stone', from: 1 })),
+    ...escalation(8).flatMap((w, k) => plate(`r${k}`, `${k + 1} ${w}`, [(k - 3.5) * ROUND_X, 0.0, 0], { height: 0.22, pad: 0.08, slab: w === 'host' ? 'iron' : 'stone', from: 1 })),
   ],
   labels: (local, end) => {
     const live = (a, b) => fadeIn(local, a, a + 0.8) * (1 - fadeIn(local, b - 0.5, b));
@@ -159,12 +177,12 @@ const sealSet = {
 const HEX = Array.from({ length: 6 }, (_, k) => { const a = (k / 6) * Math.PI * 2; return [-2.6 + 1.0 * Math.cos(a), 0.6 + 1.0 * Math.sin(a), 0, a]; });
 const flatSet = {
   layout: (local) => {
-    const u = ease((local - 2.0) / 3.0); const wrong = fadeIn(local, 9.0, 10.0);
+    const u = ease((local - 2.0) / 3.0); const uxy = ease((local - 2.0) / 2.6); /* in line before they close in, so tiles never cut into each other */ const wrong = fadeIn(local, 9.0, 10.0);
     return [
-      ...HEX.map(([x, y, z, a], k) => ({ id: `tile${k}`, kind: 'slab', material: 'iron', channel: 2, pos: lerp3([x + 2.2 * Math.cos(k * 1.7), y - 1.6 + Math.sin(k), 1.2], [x, y, z], u), rot: [0, 0, a + Math.PI / 2], size: [1.0, 0.18, 0.5], g: 50, to: 1 })),
+      ...HEX.map(([x, y, z, a], k) => ({ id: `tile${k}`, kind: 'slab', material: 'iron', channel: 2, pos: [...lerp3([x + 2.2 * Math.cos(k * 1.7), y - 1.6 + Math.sin(k)], [x, y], uxy), 1.2 + (z - 1.2) * u], rot: [0, 0, a + Math.PI / 2], size: [1.0, 0.18, 0.5], g: 50, to: 1 })),
       ...[0, 1, 2, 3].map((k) => ({ id: `board${k}`, kind: 'bar', material: 'root', channel: 2, a: [1.6 + (k % 2) * 1.6, -1.2 + Math.floor(k / 2) * 1.4, 0], b: [1.6 + (k % 2) * 1.6, 0.0 + Math.floor(k / 2) * 1.4, 0], thick: 0.1, g: 40, to: 1 })),
-      { id: 'shelf', kind: 'bar', material: 'root', channel: 2, a: [1.4, 0.1, 0], b: [3.4, 0.1 - 0.9 * wrong, 0], thick: 0.08, g: 40, to: 1 },
-      ...plate('sheet', 'step 1 posts\nstep 2 shelf\nstep 3 top', [2.4, 2.0, 0], { height: 0.2, pad: 0.12, slab: 'chalk', ink: 'iron', to: 1 }),
+      { id: 'shelf', kind: 'bar', material: 'root', channel: 2, a: [1.4, 0.1 + 0.09 * wrong, 0.18], b: [3.4, 0.1 - 0.81 * wrong, 0.18], thick: 0.08, g: 40, to: 1 },
+      ...plate('sheet', 'step 1 posts\nstep 2 shelf\nstep 3 top', [2.4, 1.87, 0], { height: 0.2, pad: 0.12, slab: 'chalk', ink: 'iron', to: 1 }),
       ...plate('ug', UNCLE_G, [0, 1.4, 0], { height: 0.24, pad: 0.15, from: 1 }),
       ...plate('uh', UNCLE_H, [0.15, 0.5, 0], { height: 0.24, pad: 0.15, slab: 'stone', from: 1 }),
       ...plate('ok', `${GOOD[3].filter((x) => typeof x === 'string').join(' → ')}`, [0, -0.6, 0], { height: 0.24, pad: 0.12, from: 1 }),
@@ -209,12 +227,12 @@ const towerSet = {
     ];
   },
   labels: (local, end) => [
-    { id: 'rule', text: 'a world sees the worlds above it · "provable X" = X in every world it sees', at: [0, 2.7, 0.3], tone: 'light', alpha: between(local, 8.6, 17.4) },
+    { id: 'rule', text: 'a world sees the worlds above it · "provable X" = X in every world it sees', at: [0, 2.85, 0.3], tone: 'light', alpha: between(local, 8.6, 17.4) },
     { id: 'h1', text: 'H = "I am provable": a top world sees nothing, so H holds', at: [0, 2.3, 0.3], tone: 'gold', alpha: between(local, 9.4, 13.4) },
-    { id: 'h2', text: 'a world whose whole view is lit lights too: H everywhere', at: [0, 1.95, 0.3], tone: 'gold', alpha: between(local, 11.4, 13.4) },
+    { id: 'h2', text: 'a world whose whole view is lit lights too: H everywhere', at: [0, 1.9, 0.3], tone: 'gold', alpha: between(local, 11.4, 13.4) },
     { id: 'g1', text: 'G = "I am not provable": dark at the top, lit below', at: [0, 2.3, 0.3], tone: 'ember', alpha: between(local, 14.2, 19.6) },
-    { id: 'g2', text: 'G holds where a world sees further: "I am consistent"', at: [0, 1.95, 0.3], tone: 'light', alpha: between(local, 16.2, 19.6) },
-    { id: 'all', text: `all ${FRAMES.flat().length} frames of up to 4 worlds: one answer each, always`, at: [0, 2.7, 0.3], tone: 'gold', alpha: between(local, 17.4, 19.6) },
+    { id: 'g2', text: 'G holds where a world sees further: "I am consistent"', at: [0, 1.9, 0.3], tone: 'light', alpha: between(local, 16.2, 19.6) },
+    { id: 'all', text: `all ${FRAMES.flat().length} frames of up to 4 worlds: one answer each, always`, at: [0, 2.85, 0.3], tone: 'gold', alpha: between(local, 17.4, 19.6) },
     { id: 'lp', text: `a world that sees itself: H has ${fixedPoints(LOOP, henkinStep(LOOP)).length} answers, G has ${fixedPoints(LOOP, godelStep(LOOP)).length}`, at: [0, 0.35, 0.3], tone: 'ember', alpha: end(21.0) },
     { id: 'lb', text: 'Löb (1955), outside the book', at: [0, -1.0, 0.3], tone: 'light', alpha: end(23.6) },
     { id: 'lc', text: `Löb holds in all ${FRAMES.flat().reduce((a, fr) => a + 2 ** fr.length, 0).toLocaleString('en-US')} valuations; fails at the looped world`, at: [0, 2.75, 0.3], tone: 'gold', alpha: end(24.6) },
@@ -227,11 +245,11 @@ const ROD_K = [[0, 0], [12.6, 12.4], [25, 17], [35, 22.4], [50, 28]];
 const FLAT_K = [[0, 0], [15.4, 13.2], [28.4, 21], [42, 30]];
 const rodExtra = (local) => [
   { id: 'map1', text: 'labels → methylation · style screening → restriction · self-assembly → this virus', at: [0, 2.6, 0.3], tone: 'light', alpha: between(local, 37.4, 50) },
-  { id: 'map2', text: 'Henkin\'s theorem → the phage that succeeds · the recorder → translation', at: [0, 2.15, 0.3], tone: 'light', alpha: between(local, 39.6, 50) },
+  { id: 'map2', text: 'Henkin\'s theorem → the phage that succeeds · the recorder → translation', at: [0, 2.05, 0.3], tone: 'light', alpha: between(local, 39.6, 50) },
 ];
 const SETS = { rod: retimed(rodSet, ROD_K, rodExtra), city: citySet, seal: sealSet, flatpack: retimed(flatSet, FLAT_K), tower: towerSet };
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
-export const PLAY = Object.freeze({
+const RAW = {
   id: 'ep14d9',
   title: 'Trojan horses and sentences that succeed',
   scenes: [
@@ -344,7 +362,16 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 2.6, lift: 0.8, stagger: 0.5 }, { at: 13.6, dur: 0.6, lift: 0.2, stagger: 0.2 }, { at: 19.8, dur: 2.2, lift: 0.5, stagger: 0.4 }],
     },
   ],
+};
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  rod: [[0, [0.15, 1.19, -0.16], 9.2], [3.65, [0.15, 0.09, -0.03], 9.2], [6.1, [0.15, -0.37, 0.02], 9.2], [11, [0.15, 0.02, -0.02], 9.2], [37.15, [0.4, 1.3, 0], 5.8], [47.75, [0.15, 0.02, 0], 9.59]],
+  city: [[0, [-0.07, 1.07, -0.3], 9.02], [4, [-0.06, -0.72, 0.08], 8.6], [18, [0.07, -0.7, 0.07], 9.22]],
+  seal: [[0, [-0.05, 1.19, -0.22], 9.6], [3.9, [1.42, -0.07, 0.04], 6.75], [6.6, [1.81, -0.08, 0.04], 7.5], [9.3, [1.5, -0.08, 0.01], 7.9], [12, [-1.4, -0.08, -0.01], 8.0], [14.7, [0.47, 1.47, -0.01], 8.75], [17.4, [0.05, 1.45, -0.03], 9.6], [20.1, [0.03, -0.74, -0.01], 9.01]],
+  flatpack: [[0, [-0.06, 1.57, -0.06], 9.6], [3.75, [-0.15, 0.3, -0.01], 7.6], [16.4, [0.03, 1.58, -0.01], 9.67], [21.6, [0.01, -0.16, 0.04], 7.58]],
+  tower: [[0, [0.07, 1.47, -0.08], 9.59], [4, [-0.6, 0.4, -0.02], 6.5], [20.8, [0.14, 1.39, 0], 9.42], [24.2, [0, 0.23, 0.02], 7.8]],
 });
+export const PLAY = Object.freeze(phonedPlay(RAW, PHONE));
 
 export const CAST = Object.freeze([
   part('self-assembly', 'coil', 'brass', 'rod', 'coat proteins take places fixed by the thread, whatever order they arrive in', 'washers slotting onto a thread into a ribbed rod', 'replication.rod',
@@ -406,7 +433,62 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 14. Captions are original; the rod, the timeline, the restriction rule (ours), the escalation and the uncles are computed; explicit claims are checked in the MIU system.',
 });
 
-const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+// What holds it all up (ep14-stand-f.js): thin iron rods under the rod of washers, the dish, the pipe and the tape (a post
+// behind with a cross-arm, clear of the rod), two legs under each slab of the city wall and each workshop, a pin under the
+// landed scroll, feet under the gate posts and the flat-pack's posts, posts at the ends of the row of rounds, rods between
+// the stacked plates, a post under the lowest lantern, a wick under each fire and a post behind the looped lantern; on the
+// channel and timing of what they hold. Pieces in flight (washers, tiles, strands, the scroll, the bursting phages) say why.
+const helix = (i) => { const [x, , , a] = washerAt(i); return [x, 0.4 + 0.47 * Math.cos(a), 0.47 * Math.sin(a)]; };
+const DRIFT = 'coat proteins drifting in the cell\'s broth before they slot onto the thread';
+const TILE_FLY = 'iron tiles pulling themselves together: no hand places them';
+const wick = (id, c, p, r = 0.22, glass = 0.32) => rod(id, [c[0], c[1] - r, c[2]], p, { floorY: c[1] - glass });
+const STACK_X = [-0.95, 0.95];
+function standFlat(ps) {
+  const by = new Map(ps.map((q) => [q.id, q])); const extra = [];
+  const out = ps.map((q) => {
+    const m = /^tile(\d)$/.exec(q.id ?? ''); if (!m) return q;
+    const k = +m[1]; const [x, y, , a] = HEX[k]; const d = Math.hypot(q.pos[0] - x, q.pos[1] - y, q.pos[2]);
+    if (k === 4 || k === 5) extra.push(rod(`flat-tile${k}-post`, [x + 0.09 * Math.cos(a), y + 0.09 * Math.sin(a), 0], q, { alpha: Math.max(0, 1 - d / 0.4) }));
+    return d > 1e-4 ? { ...q, float: TILE_FLY } : q;
+  });
+  for (const k of [0, 1]) extra.push(rod(`flat-board${k}-foot`, by.get(`board${k}`).a, by.get(`board${k}`)));
+  const stack = ['ug', 'uh', 'ok', 'no'].map((n) => by.get(`${n}-plate`));
+  stack.slice(0, 3).forEach((q, j) => STACK_X.forEach((x, k) => extra.push(span(`flat-${['ug', 'uh', 'ok'][j]}-rod${k}`, x, 0, bounds(q).lo[1], bounds(stack[j + 1]).hi[1], q))));
+  extra.push(...under('flat-no', stack[3]));
+  return [...out, ...extra];
+}
+const STOOD = {
+  rod: stood(SETS.rod, (ps) => holdUp(ps, {
+    rna: (p) => { const b = helix(0.75 * PER_TURN); return [rod('rod-rna-postR', helix(119 / 3), p), rod('rod-rna-postB', [b[0], 0.4, -0.52], p, { floorY: -1.47 })]; },
+    ...Object.fromEntries(Array.from({ length: WASHERS }, (_, i) => [`w${i}`, (p) => (Math.abs(p.pos[0] - washerAt(i)[0]) < 1e-6 && Math.abs(p.pos[1] - 0.4) < 1e-6 ? [] : DRIFT)])),
+    dish: (p) => under('rod-dish', p),
+    pipe: (p) => under('rod-pipe', p),
+    tape: (p) => [rod('rod-tape-postR', [4.65, 1.9, 0], p), rod('rod-tape-postL', [1.8, 1.9, -0.6], p), strut('rod-tape-arm', [1.8, 1.9, -0.6], [1.8, 1.9, 0], p)],
+  })),
+  city: stood(SETS.city, (ps, l) => holdUp(ps, {
+    ...Object.fromEntries(Array.from({ length: WALL }, (_, k) => [`wall${k}`, (p) => wallLegs(`city-wall${k}`, p, (k / WALL) * Math.PI * 2)])),
+    ...Object.fromEntries(T4.map((_, k) => [`shop${k}`, (p) => under(`city-shop${k}`, p)])),
+    scroll: (p) => (l < 3.5 ? 'the sealed scroll carried in through the gate' : [rod('city-scroll-pin', [0.5, -0.52, -0.025], p, { alpha: fadeIn(l, 3.5, 3.8) })]),
+    mules: () => 'new phages bursting out of the split city',
+  })),
+  seal: stood(SETS.seal, (ps) => holdUp(ps, {
+    gateL: (p) => [rod('seal-gateL-foot', [p.a[0], -1.45, -0.21], p)],
+    gateR: (p) => [rod('seal-gateR-foot', [p.a[0], -1.45, -0.21], p)],
+    ...Object.fromEntries(SCROLLS.flatMap((_, k) => [[`sc${k}-plate`, () => 'a strand drifting through the cell past the gate'], [`seal${k}`, () => 'the home seal riding on its strand']])),
+    'r0-plate': (p) => [rod('seal-r0-post', [p.pos[0], bounds(p).lo[1], 0], p)],
+    'r7-plate': (p) => [rod('seal-r7-post', [p.pos[0], bounds(p).lo[1], 0], p)],
+  })),
+  flatpack: stood(SETS.flatpack, standFlat),
+  tower: stood(SETS.tower, (ps) => holdUp(ps, {
+    lamps: (p) => [rod('tower-lamps-post', [WP(0)[0], WP(0)[1] - 0.32, 0], p, { floorY: -1.6 })],
+    ...Object.fromEntries(TOWER.map((_, w) => [`fire${w}`, (p) => [wick(`tower-fire${w}-wick`, WP(w), p)]])),
+    loopLamp: (p) => [rod('tower-loopLamp-post', [0, 1.0 - Math.sqrt(0.42 ** 2 - 0.2 ** 2), -0.2], p)],
+    loopFire: (p) => [wick('tower-loopFire-wick', [0, 1.0, 0], p, 0.3, 0.42)],
+    'lob-plate': (p) => under('tower-lob', p),
+  })),
+};
+
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({

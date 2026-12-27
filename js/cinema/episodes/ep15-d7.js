@@ -12,6 +12,7 @@ import { twoWays } from '../../core/geb/crab-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, beam, part, P, L } from './ep15-kit.js';
 import { withModels } from '../dive-kit.js';
 import { SCENES as MORE, MODELS as MORE_MODELS, PROOFS as MORE_PROOFS } from './ep15-d7-more.js';
+import { iron, leg, legs, FLOOR, phonedScenes } from './ep15-stand-k.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -86,8 +87,13 @@ const doors = {
     const s = S(local, 2.6, this.dur + 0.4); const n = listedNow(local); const open = Math.min(1, n > 0 ? 0.5 + 0.5 * Math.sin(local * 4) ** 2 : 0);
     const needle = settle(1.6, 0.25, Math.max(0, local - 16.8), 1.4) + 0.08 * Math.sin(local * 2.3);
     return [
-      { id: 'ironframe', kind: 'bar', material: 'iron', channel: 1, solid: s, a: X(IRON, -0.8, -1.9, 0), b: X(IRON, -0.8, 1.7, 0), thick: 0.08, grains: 120 },
-      { id: 'ironframe2', kind: 'bar', material: 'iron', channel: 1, solid: s, a: X(IRON, 0.8, -1.9, 0), b: X(IRON, 0.8, 1.7, 0), thick: 0.08, grains: 120 },
+      { id: 'ironframe', kind: 'bar', material: 'iron', channel: 1, solid: s, a: X(IRON, -0.9, -1.9, 0), b: X(IRON, -0.9, 1.7, 0), thick: 0.08, grains: 120 },
+      { id: 'ironframe2', kind: 'bar', material: 'iron', channel: 1, solid: s, a: X(IRON, 0.9, -1.9, 0), b: X(IRON, 0.9, 1.7, 0), thick: 0.08, grains: 120 },
+      ...legs('doors-frame-foot', [X(IRON, -0.9, -1.905, 0), X(IRON, 0.9, -1.905, 0)], { channel: 1, solid: s }),
+      ...legs('doors-glass-leg', [X(GLASSD, -0.6, -1.805, 0), X(GLASSD, 0.6, -1.805, 0)], { channel: 1, solid: s * 0.8 }),
+      iron('doors-lamp-arm', X(IRON, -0.99, 1.2 + 0.08 * Math.sin(local * 3), 0), X(IRON, -1.3, 1.2 + 0.08 * Math.sin(local * 3), 0.6), { channel: 2, solid: s }),
+      leg('doors-compass-post', X(COMP, 0, 0, 0), { channel: 2, solid: s }),
+      iron('doors-compass-pin', X(COMP, 0, 0.086, 0.098), X(COMP, 0, 0.042, 0.027), { channel: 2, solid: s }),
       { id: 'irondoor', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: X(IRON, -0.75 + 0.75 * Math.cos(open * 1.1), -0.1, 0.75 * Math.sin(open * 1.1)), rot: [0, -open * 1.1, 0], size: [1.5, 3.4, 0.12], grains: 400 },
       { id: 'glassdoor', kind: 'slab', material: 'glass', channel: 1, solid: s * 0.8, pos: X(GLASSD, 0, -0.1, 0), size: [1.5, 3.4, 0.08], grains: 300 },
       textProp('thm', 'theorem', X(IRON, 0, 2.0, 0), { height: 0.3, font: 'serif', material: 'chalk', channel: 3, solid: s }),
@@ -132,6 +138,7 @@ const dream = {
     const rise = (i) => ease((local - 6.0 - i * 1.6) / 2.4);
     return [
       { id: 'desk', kind: 'slab', material: 'wax', channel: 1, solid: s, pos: DESK, size: [6.4, 0.25, 2.0], tint: '#5a3a22', grains: 600 },
+      ...legs('dream-desk-leg', [[-3.0, -0.85], [3.0, -0.85], [-3.0, 0.85], [3.0, 0.85]].map(([x, z]) => X(DESK, x, -0.13, z)), { channel: 1, solid: s }),
       { id: 'book', kind: 'slab', material: 'wax', channel: 1, solid: s, pos: X(DESK, -2.0, 0.28, 0), size: [1.4, 0.32, 1.0], tint: '#6b2f2a', grains: 200 },
       { id: 'letter', kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: X(DESK, 0.3, 0.16, 0.1), size: [1.2, 0.04, 0.9], grains: 150 },
       { id: 'candle', kind: 'bar', material: 'wax', channel: 2, solid: s, a: X(DESK, 2.4, 0.12, 0), b: X(DESK, 2.4, 1.2 - 0.02 * local, 0), thick: 0.13, grains: 200 },
@@ -165,15 +172,17 @@ const cubesScene = {
   shots: [{ at: 0.4, k: 0, dur: 2.8 }],
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const { props, pans } = beam('cu', { x: 0, y: 2.2, half: 2.6, solid: s * (1 - fade(local, 9.6, 10.4)), panR: 1.0, drop: 1.3 });
+    const beamSolid = s * (1 - fade(local, 9.6, 10.4));
+    const hung = props.map((p) => { const m = /^cu-cord(\d)(\d)$/.exec(p.id); return m ? { ...p, b: [pans[+m[1]][0], pans[+m[1]][1] + 0.05, m[2] === '1' ? 0.9 : -0.9] } : p; });
     const k = 0.11; const cube = (id, side, at) => ({ id, kind: 'slab', material: 'gold', channel: 3, solid: s * (1 - fade(local, 9.6, 10.4)), pos: X(at, 0, side * k / 2 + 0.02, 0), size: [side * k, side * k, side * k], grains: 60 });
     const [[a, b], [c, d]] = CU.ways;
     const street = local > 10.0 ? (local < 16 ? HOUSES[0] : HOUSES[1]) : HOUSES[0];
     const nH = street[1]; const wH = STREET.w / nH;
-    const houseProps = Array.from({ length: nH }, (_, i) => ({ id: `h${i}`, kind: 'slab', material: 'stone', channel: 2, solid: s * fade(local, 10.2, 11.0), pos: [STREET.x0 + (i + 0.5) * wH, STREET.y + 0.25, 0], size: [wH * 0.8, 0.5, 0.4], tint: i + 1 === street[0] ? '#e8b85a' : undefined, grains: Math.max(4, Math.floor(400 / nH)) }));
+    const houseProps = Array.from({ length: nH }, (_, i) => ({ id: `h${i}`, kind: 'slab', material: 'stone', channel: 2, solid: s * fade(local, 10.2, 11.0), pos: [STREET.x0 + (i + 0.5) * wH, FLOOR + 0.25, 0], size: [wH * 0.8, 0.5, 0.4], tint: i + 1 === street[0] ? '#e8b85a' : undefined, grains: Math.max(4, Math.floor(400 / nH)) }));
     return [
-      ...props,
-      cube('c1', a, X(pans[0], -0.45, 0, 0)), cube('c12', b, X(pans[0], 0.35, 0, 0)),
-      cube('c9', c, X(pans[1], -0.5, 0, 0)), cube('c10', d, X(pans[1], 0.4, 0, 0)),
+      ...hung, leg('cubes-balance-stem', [0, -0.485, 0], { channel: 2, solid: beamSolid }),
+      cube('c1', a, X(pans[0], 0.45, -0.2, 0)), cube('c12', b, X(pans[0], -0.69, 0, 0)),
+      cube('c9', c, X(pans[1], -0.525, 0, 0)), cube('c10', d, X(pans[1], 0.58, 0, 0)),
       ...houseProps.map((h) => (h.tint ? h : (({ tint, ...rest }) => rest)(h))),
       textProp('cf', '√2 = 1 + 1/(2 + 1/(2 + 1/(2 + …)))', [0, 1.3, 0], { height: 0.36, font: 'serif', material: 'chalk', channel: 1, solid: s * fade(local, 15.4, 16.2) }),
     ];
@@ -185,7 +194,7 @@ const cubesScene = {
       L('w', `${CU.n} = ${CU.ways.map(([x, y]) => `${x}³ + ${y}³`).join(' = ')}`, [0, 3.2, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 1.0, 1.6, 9.4, 10.0) }),
       L('h', `street of ${street[1]}: house ${street[0]}; 1 + … + ${street[0] - 1} = ${street[0] + 1} + … + ${street[1]} = ${((street[0] - 1) * street[0]) / 2}`, [0, STREET.y + 0.95, 0.3], { tone: 'gold', size: 'xs', alpha: fade(local, 11.0, 11.6, this.dur - 0.8, this.dur) }),
       L('all', `all streets to 100,000 houses: ${HOUSES.map(([x, n]) => `${x} of ${n}`).join(', ')}`, [0, 2.4, 0], { tone: 'light', size: 'xs', alpha: fade(local, 16.4, 17.0, this.dur - 0.8, this.dur) }),
-      L('conv', `its convergents ${conv} give exactly these`, [0, 2.0, 0], { tone: 'light', size: 'xs', alpha: fade(local, 17.2, 17.8, this.dur - 0.8, this.dur) }),
+      L('conv', `its convergents ${conv} give exactly these`, [0, 1.9, 0], { tone: 'light', size: 'xs', alpha: fade(local, 17.2, 17.8, this.dur - 0.8, this.dur) }),
     ];
   },
 };
@@ -232,9 +241,11 @@ const CAST = [
     'the balance checks the answer; it does not show which generalisation is natural'),
 ];
 
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep15-stand-k.js phonedScenes)
+const FRAMES = Object.freeze({ delta: [[0, [0.03, 0.56, -0.03], 10.4], [12.6, [0.02, -0.82, 0.09], 10.4]], doors: [[0, [0.3, 0.23, 0.03], 9.76]], decide: [[0, [-0.04, 1.48, -0.11], 10.03], [5.1, [0.5, -0.06, -0.01], 9.75], [14.8, [0.3, -0.6, 0.1], 8.8]], dream: [[0, [-0.04, -1.17, 0.12], 9.8], [8, [-0.04, -0.61, 0.1], 9.8], [11.8, [-0.05, -0.21, 0.07], 9.8]], myth: [[0, [0.02, 1.47, -0.09], 9.8], [4.6, [0.01, 1, -0.07], 9.8], [14.8, [-0.05, -0.01, 0.01], 9.8], [18.2, [0.01, -0.42, 0.06], 9.8]], cubes: [[0, [0.02, 1.61, -0.06], 10.2], [5.8, [0.06, 0.29, 0.03], 10.2], [11.2, [0.01, -1.47, 0.2], 10.2], [16.4, [-0.04, -0.45, 0.09], 10.2]], taxis: [[0, [-0.01, 1.71, -0.07], 10.01], [4.6, [0.05, -0.02, -0.02], 10]], street: [[0, [-0.07, 1.57, -0.04], 10], [4.5, [-0.06, -1.47, 0.11], 10], [7.8, [-0.02, -0.05, 0.05], 9.1]] });
 const DIVE = makeDive({
   id: 'ep15d7', title: 'Intuition and the goddess of numbers',
-  scenes: [delta, doors, MORE[0], dream, MORE[1], cubesScene, MORE[2], MORE[3]],
+  scenes: phonedScenes([delta, doors, MORE[0], dream, MORE[1], cubesScene, MORE[2], MORE[3]], FRAMES),
   credit: { text: 'Srinivasa Ramanujan; Church\'s theorem; Taxicab number, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Srinivasa_Ramanujan', note: 'A deep dive of episode 15. Captions are original; every count, check, near miss and street is computed (js/core/geb/church-cinema.js).' },
   cast: CAST, proofs: { ...PROOFS, ...MORE_PROOFS },
 });

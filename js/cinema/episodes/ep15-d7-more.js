@@ -9,6 +9,7 @@ import { fragment } from '../../core/geb/church-cinema.js';
 import { twoWays } from '../../core/geb/crab-cinema.js';
 import { twoWaysCubes, threeCubesTwoWays, eulerPolynomial, pellStreet, sqrtFraction, convergents } from '../../core/geb/ch17-cinema.js';
 import { FRONT, fade, lerp, ease, textProp, P, L } from './ep15-kit.js';
+import { iron, legs, floated, FLOOR } from './ep15-stand-k.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -37,11 +38,14 @@ const decide = {
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const k = Math.max(0, Math.min(3, Math.floor((local - 3.8) / 1.0)));
     const roll = (local * 0.6) % 1;
+    const gateSolid = s * fade(local, 0, 0.1, 13.6, 14.0);
     return [
+      ...[0, 1].flatMap((i) => [-1, 1].map((d) => iron(`decide-gate${i}-leg${d < 0 ? 'L' : 'R'}`, X(GATE(i), d * 0.356, -0.508, -0.1), [GATE(i)[0] + d * 0.7, FLOOR, -0.1], { channel: 2, solid: gateSolid }))),
       ...[0, 1].map((i) => ({ id: `gate${i}`, kind: 'gear', material: 'brass', channel: 2, solid: s * fade(local, 0, 0.1, 13.6, 14.0), pos: GATE(i), radius: 0.7, teeth: 4, angle: local * (i ? 1.1 : 0.9), thick: 0.16, grains: 160 })),
       ...STRINGS.slice(0, k + 1).map(([t, thm, tru], j) => textProp(`str${j}`, t, [lerp(-4.0, -0.2, ease((local - 3.8 - j) / 0.8)), 1.8 - j * 0.0 - j * 0.45, 0.2], { height: 0.3, material: tru ? 'gold' : 'rust', channel: 3, solid: s * fade(local, 3.8 + j, 4.2 + j, 13.6, 14.0) })),
-      { id: 'ribbon', kind: 'band', material: 'chalk', channel: 1, solid: s * fade(local, 14.0, 14.6), path: Array.from({ length: 12 }, (_, j) => [-3.6 + j * 0.65, -1.2 + 0.1 * Math.sin(j + roll * 6.28), 0.2]), width: 0.45, twist: 0, closed: false, grains: 0 },
+      { id: 'ribbon', kind: 'band', material: 'chalk', channel: 1, solid: s * fade(local, 14.0, 14.6), path: Array.from({ length: 12 }, (_, j) => [Math.min(2.97, -3.6 + j * 0.65), -1.2 + 0.1 * Math.sin(j + roll * 6.28), 0.2]), width: 0.45, twist: 0, closed: false, grains: 0 },
       { id: 'printer', kind: 'slab', material: 'iron', channel: 2, solid: s * fade(local, 14.0, 14.6), pos: [3.6, -1.1, 0], size: [1.2, 0.9, 0.8], grains: 0 },
+      ...legs('decide-printer-foot', [[3.1, -0.3], [4.1, -0.3], [3.1, 0.3], [4.1, 0.3]].map(([x, z]) => [x, -1.555, z]), { channel: 2, solid: s * fade(local, 14.0, 14.6) }),
       ...LEVELS[3].slice(0, 6).map((t, j) => textProp(`out${j}`, t, [-3.2 + j * 1.2 + roll * 1.2, -1.15, 0.3], { height: 0.16, material: 'chalk', channel: 3, solid: s * fade(local, 14.4, 15.0) })),
     ];
   },
@@ -51,7 +55,7 @@ const decide = {
       L('g0', 'theorem?', X(GATE(0), 0, -1.05, 0.3), { tone: 'sand', size: 'xs', alpha: fade(local, 1.0, 1.6, 13.6, 14.0) }),
       L('g1', 'true?', X(GATE(1), 0, -1.05, 0.3), { tone: 'sand', size: 'xs', alpha: fade(local, 1.0, 1.6, 13.6, 14.0) }),
       ...STRINGS.slice(0, k + 1).map(([t, thm, tru], j) => L(`v${j}`, `${t}: theorem ${thm ? 'yes' : 'no'} · true ${tru ? 'yes' : 'no'}`, [2.6, 1.8 - j * 0.45, 0.2], { tone: thm === tru ? 'light' : 'gold', size: 'xs', alpha: a })),
-      L('ns', 'standard: G true · nonstandard: ~G consistent too', [0, -0.7, 0.3], { tone: 'dim', size: 'xs', alpha: fade(local, 10.8, 11.4, 13.6, 14.0) }),
+      L('ns', 'standard: G true · nonstandard: ~G consistent too', [0, -1.35, 0.3], { tone: 'dim', size: 'xs', alpha: fade(local, 10.8, 11.4, 13.6, 14.0) }),
       L('pr', `${LISTED.toLocaleString('en-US')} listed to depth 8 · "0=S0" among them: ${NEVER ? 'no, and no verdict' : 'yes'}`, [0, 0.4, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 14.4, 15.0, this.dur - 0.8, this.dur) }),
     ];
   },
@@ -75,12 +79,13 @@ const myth = {
     const s = S(local, 2.6, this.dur + 0.4); const n = Math.max(0, Math.min(43, Math.floor((local - 14.0) * 12)));
     const halo = fade(local, 0.4, 1.2, 16.8, 17.4); const r = 1.0 + 0.08 * Math.sin(local * 2);
     return [
-      { id: 'halo', kind: 'band', material: 'gold', channel: 2, solid: s * halo, path: Array.from({ length: 25 }, (_, k) => [r * Math.cos((k / 24) * 6.283), 1.6 + r * 0.3 * Math.sin((k / 24) * 6.283), 0]), width: 0.08, twist: 0, closed: true, grains: 120 },
+      floated({ id: 'halo', kind: 'band', material: 'gold', channel: 2, solid: s * halo, path: Array.from({ length: 25 }, (_, k) => [r * Math.cos((k / 24) * 6.283), 1.6 + r * 0.3 * Math.sin((k / 24) * 6.283), 0]), width: 0.08, twist: 0, closed: true, grains: 120 }, 'the halo of the myth: a sign over the figure, not a thing in the room'),
+      ...legs('myth-string-post', [[-3.83, 0.92, 0], [3.83, 0.92, 0]], { channel: 1, solid: s * fade(local, 13.8, 14.4) }),
       { id: 'string', kind: 'bar', material: 'brass', channel: 1, solid: s * fade(local, 13.8, 14.4), a: [-3.8, 0.9, 0], b: [3.8, 0.9, 0], thick: 0.015, grains: 0 },
       { id: 'string2', kind: 'bar', material: 'brass', channel: 1, solid: s * fade(local, 13.8, 14.4), a: [-3.8, 0.2, 0], b: [3.8, 0.2, 0], thick: 0.015, grains: 0 },
       { id: 'primes', kind: 'spheres', material: 'gold', channel: 2, solid: s * (n > 0 ? 1 : 0), radius: 0.13, points: n > 0 ? Array.from({ length: Math.min(n, EULER.fail) }, (_, k) => BEAD(k)) : [[0, -9, 0]], grains: 0 },
       { id: 'composite', kind: 'spheres', material: 'stone', channel: 2, solid: s * (n > EULER.fail ? 1 : 0), radius: 0.17, points: [BEAD(EULER.fail)], tint: '#a04020', grains: 0 },
-      { id: 'figure', kind: 'spheres', material: 'stone', channel: 2, solid: s * halo, radius: 0.5, points: [[0, 0.6, -0.2]], tint: '#b89070', grains: 120 },
+      floated({ id: 'figure', kind: 'spheres', material: 'stone', channel: 2, solid: s * halo, radius: 0.5, points: [[0, 0.6, -0.2]], tint: '#b89070', grains: 120 }, 'the figure of the myth, an image under its halo, not a person in the room'),
     ];
   },
   labels(local) {
@@ -115,7 +120,7 @@ const taxis = {
       { id: 'branches', kind: 'tubes', material: 'root', channel: 2, solid: s, paths: ROADS.map((_, i) => [[0, -0.2, 0], [LEAF(i)[0] * 0.5, 0.3, 0], X(LEAF(i), 0, -0.4, 0)]), thick: 0.06, grains: 300 },
       textProp('root', String(T2.n), [0, -0.75, 0.4], { height: 0.5, material: 'gold', channel: 3, solid: s }),
       ...ROADS.map(([, v], i) => textProp(`leaf${i}`, v, LEAF(i), { height: 0.3, material: i === 1 ? 'gold' : 'brass', channel: 3, solid: s * fade(local, shownAt[i], shownAt[i] + 0.6) })),
-      { id: 'hardy', kind: 'spheres', material: 'gold', channel: 2, solid: s * fade(local, 14.0, 14.6), radius: 0.16, points: [X(LEAF(1), 0, 0.5, 0)], grains: 0 },
+      { id: 'hardy', kind: 'spheres', material: 'gold', channel: 2, solid: s * fade(local, 14.0, 14.6), radius: 0.16, points: [X(LEAF(1), 0, -0.4, 0)], grains: 0 },
     ];
   },
   labels(local) {
@@ -123,8 +128,8 @@ const taxis = {
     return [
       L('w2', `${T2.n} = ${T2.ways.map((w) => w.map((x) => `${x}³`).join('+')).join(' = ')}`, [0, -1.45, 0.4], { tone: 'gold', size: 'xs', alpha: fade(local, 1.0, 1.6, this.dur - 0.8, this.dur) }),
       ...ROADS.map(([t], i) => L(`r${i}`, t, X(LEAF(i), 0, 0.45, 0), { tone: 'sand', size: 'xs', alpha: fade(local, shownAt[i] + 0.3, shownAt[i] + 0.9, this.dur - 0.8, this.dur) })),
-      L('ext', `${T3W.n}: Leech, 1957 (Wikipedia, Taxicab number)`, [0, 2.45, 0], { tone: 'dim', size: 'xs', alpha: fade(local, 11.0, 11.6, 13.8, 14.2) }),
-      L('h', 'Hardy\'s choice', X(LEAF(1), 0, 0.9, 0), { tone: 'gold', size: 'xs', alpha: fade(local, 14.4, 15.0, this.dur - 0.8, this.dur) }),
+      L('ext', `${T3W.n}: Leech, 1957 (Wikipedia, Taxicab number)`, [0, 2.65, 0], { tone: 'dim', size: 'xs', alpha: fade(local, 11.0, 11.6, 13.8, 14.2) }),
+      L('h', 'Hardy\'s choice', X(LEAF(1), 0, 1.0, 0), { tone: 'gold', size: 'xs', alpha: fade(local, 14.4, 15.0, this.dur - 0.8, this.dur) }),
     ];
   },
 };
@@ -152,9 +157,9 @@ const street = {
       { id: 'road', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [0, -1.75, 0], size: [8.0, 0.1, 0.8], grains: 300 },
       { id: 'houses', kind: 'spheres', material: 'stone', channel: 2, solid: s, radius: 0.07, points: houses, tint: '#c8b090', grains: 150 },
       { id: 'house', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.16, points: [HOUSE(P4.x, P4.n)], grains: 40 },
-      { id: 'left', kind: 'bar', material: 'brass', channel: 2, solid: s * below, a: X(HOUSE(1, P4.n), 0, 0.3, 0), b: X(HOUSE(P4.x - 1, P4.n), 0, 0.3, 0), thick: 0.04, grains: 0 },
-      { id: 'right', kind: 'bar', material: 'iron', channel: 2, solid: s * below, a: X(HOUSE(P4.x + 1, P4.n), 0, 0.3, 0), b: X(HOUSE(P4.n, P4.n), 0, 0.3, 0), thick: 0.04, grains: 0 },
-      { id: 'arches', kind: 'tubes', material: 'brass', channel: 2, solid: s * fade(local, 7.0, 7.6), paths: arches, thick: 0.025, grains: 0 },
+      floated({ id: 'left', kind: 'bar', material: 'brass', channel: 2, solid: s * below, a: X(HOUSE(1, P4.n), 0, 0.3, 0), b: X(HOUSE(P4.x - 1, P4.n), 0, 0.3, 0), thick: 0.04, grains: 0 }, 'a bracket over the houses below the balancing one: a sign of their sum'),
+      floated({ id: 'right', kind: 'bar', material: 'iron', channel: 2, solid: s * below, a: X(HOUSE(P4.x + 1, P4.n), 0, 0.3, 0), b: X(HOUSE(P4.n, P4.n), 0, 0.3, 0), thick: 0.04, grains: 0 }, 'a bracket over the houses above the balancing one: a sign of their sum'),
+      floated({ id: 'arches', kind: 'tubes', material: 'brass', channel: 2, solid: s * fade(local, 7.0, 7.6), paths: arches, thick: 0.025, grains: 0 }, 'the convergents of the square root of 8 drawn as nested arches: a diagram'),
       textProp('cf', `√8 = [${CF[0]}; ${CF.slice(1, 5).join(', ')}, ...]`, [-1.8, 1.0, 0], { height: 0.28, material: 'chalk', channel: 3, solid: s * fade(local, 7.0, 7.6) }),
     ];
   },
@@ -162,7 +167,7 @@ const street = {
     const P4 = PELL[3];
     return [
       L('sum', `1+...+${P4.x - 1} = ${P4.x + 1}+...+${P4.n} = ${((P4.x - 1) * P4.x) / 2}`, [0, -0.85, 0.3], { tone: 'gold', size: 'xs', alpha: fade(local, 1.6, 2.2, this.dur - 0.8, this.dur) }),
-      L('h', `house ${P4.x} of ${P4.n}`, X(HOUSE(P4.x, P4.n), 0, 0.75, 0.3), { tone: 'light', size: 'xs', alpha: fade(local, 1.0, 1.6, this.dur - 0.8, this.dur) }),
+      L('h', `house ${P4.x} of ${P4.n}`, X(HOUSE(P4.x, P4.n), 0, 1.25, 0.3), { tone: 'light', size: 'xs', alpha: fade(local, 1.0, 1.6, this.dur - 0.8, this.dur) }),
       L('cv', `convergents: ${CONV.map(([p, q]) => `${p}/${q}`).join(' ')}`, [-1.8, 0.4, 0], { tone: 'sand', size: 'xs', alpha: fade(local, 7.4, 8.0, this.dur - 0.8, this.dur) }),
       L('st', 'stage 1: which form? · stage 2: which instance?', [0, 2.1, 0], { tone: 'light', size: 'xs', alpha: fade(local, 10.5, 11.1, 13.4, 13.8) }),
       L('hv', 'Hardy\'s version: mathematicians alike at bottom', [0, 2.1, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 13.8, 14.4, this.dur - 0.8, this.dur) }),

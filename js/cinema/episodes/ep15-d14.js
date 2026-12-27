@@ -13,6 +13,7 @@ import { PIECES, truthOf, wellFormed, twoSquaresNoSquare } from '../../core/geb/
 import { formCheck } from '../../core/geb/church-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, part, P, L } from './ep15-kit.js';
 import { withModels } from '../dive-kit.js';
+import { rod, post, floated, phonedScenes } from './ep15-stand-n.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -60,14 +61,17 @@ const magnify = {
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const rungs = local < 10.3 ? 2 : Math.min(8, 2 + Math.floor((local - 10.3) * 1.2));
     const world = fade(local, 13.6, 14.2, 15.4, 16.0); const words = fade(local, 15.4, 16.0);
+    const plaques = TOWER.map((t, k) => ({ id: `plaque${k}`, kind: 'slab', material: 'glass', channel: 2, solid: s * fade(local, 16.9 + k * 0.4, 17.5 + k * 0.4), pos: [1.6, -1.4 + k * 0.62, -0.2], size: [2.6, 0.48, 0.08], tint: '#9fc4ff', grains: 60 }));
     return [
       ...[-1, 1].map((d) => ({ id: `rail${d}`, kind: 'bar', material: 'gold', channel: 2, solid: s, a: [-2.6 + d * 0.55, -1.8, 0], b: [-2.6 + d * 0.55, 2.8, 0], thick: 0.05, grains: 150 })),
-      ...Array.from({ length: 8 }, (_, k) => ({ id: `rung${k}`, kind: 'bar', material: 'gold', channel: 2, solid: s * (k < rungs ? 1 : 0.12), a: X(RUNG(k), -0.55, 0, 0), b: X(RUNG(k), 0.55, 0, 0), thick: 0.035, grains: 30 })),
+      ...Array.from({ length: 8 }, (_, k) => ({ id: `rung${k}`, kind: 'bar', material: 'gold', channel: 2, solid: s * (k < rungs ? 1 : 0.12), a: X(RUNG(k), -0.52, 0, 0), b: X(RUNG(k), 0.52, 0, 0), thick: 0.035, grains: 30 })),
       ...Array.from({ length: Math.min(rungs, 8) }, (_, k) => textProp(`x${k}`, `${k + 2}×`, X(RUNG(k), -1.15, 0.05, 0.1), { height: 0.26, material: 'gold', channel: 3, solid: s * fade(local, k < 2 ? 0.6 + k * 1.2 : 10.3 + (k - 2) * 0.83, (k < 2 ? 1.0 + k * 1.2 : 10.7 + (k - 2) * 0.83)) })),
       textProp('soul', 'My soul doth magnify the Lord', [1.6, 2.4, 0], { height: 0.28, font: 'serif', material: 'chalk', channel: 3, solid: s * fade(local, 3.7, 4.4, 13.2, 13.6) }),
       textProp('world', 'world without end', [1.6, 2.4, 0], { height: 0.34, font: 'serif', material: 'gold', channel: 3, solid: s * world }),
       textProp('words', 'words without end', [1.6, 2.4, 0], { height: 0.34, font: 'serif', material: 'gold', channel: 3, solid: s * words }),
-      ...TOWER.map((t, k) => ({ id: `plaque${k}`, kind: 'slab', material: 'glass', channel: 2, solid: s * fade(local, 16.9 + k * 0.4, 17.5 + k * 0.4), pos: [1.6, -1.4 + k * 0.62, -0.2], size: [2.6, 0.48, 0.08], tint: '#9fc4ff', grains: 60 })),
+      ...plaques,
+      // each plaque on two thin pegs standing on the plaque below (the lowest on the ground)
+      ...plaques.flatMap((q, k) => [0.4, 2.8].map((x, i) => (k ? rod(`plaque${k}-peg${i}`, [x, -1.4 + (k - 1) * 0.62 + 0.24, -0.2], [x, -1.4 + k * 0.62 - 0.24, -0.2], q) : post(`plaque${k}-peg${i}`, [x, -1.64, -0.2], q)))),
       { id: 'loopghost', kind: 'band', material: 'glass', channel: 1, solid: s * 0.5 * fade(local, 20.2, 21.0), path: [[-2.6, 2.8, 0], [-0.8, 3.3, -0.6], [0.4, 0.6, -0.9], [-0.8, -2.0, -0.6], [-2.6, -1.8, 0]], width: 0.06, twist: 0, closed: false, grains: 0 },
     ];
   },
@@ -75,7 +79,7 @@ const magnify = {
     return [
       ...TOWER.map((t, k) => L(`t${k}`, t, [1.6, -1.4 + k * 0.62, 0.1], { tone: 'light', size: 'xs', alpha: fade(local, 17.3 + k * 0.4, 17.9 + k * 0.4, this.dur - 0.8, this.dur) })),
       L('bach', 'Bach, Magnificat in D, BWV 243', [1.6, 1.8, 0], { tone: 'sand', size: 'xs', alpha: fade(local, 7.2, 7.8, 13.2, 13.6) }),
-      L('noloop', 'a loop would need this path: no rung leads back', [-0.6, 0.0, 0.4], { tone: 'ember', size: 'xs', alpha: fade(local, 20.6, 21.2, 23.2, 23.6) }),
+      L('noloop', 'a loop would need this path: no rung leads back', [-0.6, 3.0, 0.4], { tone: 'ember', size: 'xs', alpha: fade(local, 20.6, 21.2, 23.2, 23.6) }),
     ];
   },
 };
@@ -96,10 +100,12 @@ const najunamar = {
   shots: [{ at: 0.4, k: 0, dur: 2.8 }],
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const u = ease((local - 4.0) / 2.6);
+    const pane = { id: 'glass', kind: 'slab', material: 'glass', channel: 1, solid: s, pos: [0, 0.6, -0.4], size: [6.0, 1.3, 0.06], tint: '#cfd8e8', grains: 200 };
+    const letter = { id: 'letter', kind: 'slab', material: 'chalk', channel: 2, solid: s * fade(local, 7.4, 8.0), pos: [-2.6, -1.1, 0], size: [1.6, 1.1, 0.04], grains: 100 };
     return [
-      { id: 'glass', kind: 'slab', material: 'glass', channel: 1, solid: s, pos: [0, 0.6, -0.4], size: [6.0, 1.3, 0.06], tint: '#cfd8e8', grains: 200 },
+      pane, ...[-2.9, 2.9].map((x, i) => post(`glass-post${i}`, [x, -0.05, -0.4], pane)),
       ...[...NAME].map((c, i) => { const j = NAME.length - 1 - i; const a = slot(i); const b = slot(j); const arc = Math.sin(u * Math.PI) * (i % 2 ? 0.9 : -0.9); return textProp(`c${i}`, c, vlerp(a, b, u).map((x, d) => (d === 1 ? x + arc : x)), { height: 0.52, font: 'serif', material: 'gold', channel: 3, solid: s }); }),
-      { id: 'letter', kind: 'slab', material: 'chalk', channel: 2, solid: s * fade(local, 7.4, 8.0), pos: [-2.6, -1.1, 0], size: [1.6, 1.1, 0.04], grains: 100 },
+      letter, ...[-3.2, -2.0].map((x, i) => post(`letter-leg${i}`, [x, -1.65, 0], letter)),
       textProp('taxi', '1729', [2.4, -1.1, 0], { height: 0.5, material: 'brass', channel: 3, solid: s * fade(local, 11.0, 11.6) }),
     ];
   },
@@ -130,11 +136,15 @@ const charlatan = {
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const after = ease((local - 11.0) / 1.4);
     const g = lerp(POST.crabBefore, POST.crabAfter, after);
+    const sieveSolid = s * fade(local, 10.6, 11.2);
     return [
+      // two thin legs under each jar (its underside at x ± 0.4 lies 0.9·√(1 − 0.4²) below the centre)
+      ...[0, 1].flatMap((i) => [-0.4, 0.4].map((dx, j) => post(`jar${i}-leg${j}`, X(JAR(i), dx, -0.9 * Math.sqrt(1 - 0.16), 0), { channel: 2, solid: s }))),
+      ...[-1, 1].map((d, i) => rod(`sieve-strut${i}`, [d * 1.2, 1.5, 0], [d * 2.4, 0.6, 0], { channel: 2, solid: sieveSolid })),
       ...[0, 1].map((i) => ({ id: `jar${i}`, kind: 'lens', material: 'glass', channel: 2, solid: s, pos: JAR(i), radius: 1.0, thick: 0.9, rot: [Math.PI / 2, 0, 0], tint: '#cfe0f0', grains: 200 })),
       { id: 'charl', kind: 'spheres', material: 'stone', channel: 2, solid: s, radius: 0.09, points: heap(0, 1 - g + 0.05, 60), tint: '#7a6a5a', grains: 150 },
       { id: 'genius', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.09, points: heap(1, g + 0.05, 60), grains: 150 },
-      { id: 'sieve', kind: 'grid', material: 'brass', channel: 2, solid: s * fade(local, 10.6, 11.2), xs: [-1.2, -0.6, 0, 0.6, 1.2], ys: [1.5, 1.8, 2.1], z: 0, grains: 0 },
+      { id: 'sieve', kind: 'grid', material: 'brass', channel: 2, solid: sieveSolid, xs: [-1.2, -0.6, 0, 0.6, 1.2], ys: [1.5, 1.8, 2.1], z: 0, grains: 0 },
       textProp('chk', 'every result checks', [0, 2.45, 0], { height: 0.24, font: 'serif', material: 'chalk', channel: 3, solid: s * fade(local, 11.0, 11.6) }),
     ];
   },
@@ -165,12 +175,15 @@ const piano = {
   shots: [{ at: 0.4, k: 0, dur: 2.8 }],
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const k = Math.floor((local - 3.0) * 2.5) % (SYMS.length + 3);
+    const box = { id: 'case', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [0, -1.5, 0], size: [7.4, 0.4, 1.6], tint: '#3a2a20', grains: 300 };
+    const eye = { id: 'eye', kind: 'lens', material: 'glass', channel: 2, solid: s * fade(local, 14.6, 15.2), pos: [3.2, 2.0, 0.6], radius: 0.35, thick: 0.25, rot: [0, -0.5, 0.3], tint: '#9fe6c0', grains: 0 };
     return [
-      { id: 'case', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [0, -1.5, 0], size: [7.4, 0.4, 1.6], tint: '#3a2a20', grains: 300 },
+      box, ...[-3.5, 3.5].flatMap((x, i) => [-0.65, 0.65].map((z, j) => post(`case-leg${i}${j}`, [x, -1.7, z], box))),
+      ...SYMS.map((c, i) => rod(`key${i}-pin`, [KEY(i)[0], -1.3, 0.1], [KEY(i)[0], (i === k ? -1.12 : -1.0) - 0.09, 0.1], { channel: 2, solid: s })),
+      eye, rod('eye-stalk', [3.2, 1.62, 0.6], [3.2, -1.3, 0.6], eye),
       ...SYMS.map((c, i) => ({ id: `key${i}`, kind: 'slab', material: 'ice', channel: 2, solid: s, pos: X(KEY(i), 0, i === k ? -0.12 : 0, 0), size: [0.7, 0.18, 1.1], tint: i === k ? '#ffd88a' : '#f4f0e8', grains: 60 })),
       ...SYMS.map((c, i) => textProp(`s${i}`, c, X(KEY(i), 0, 0.3, 0.3), { height: 0.36, material: 'gold', channel: 3, solid: s })),
       textProp('sheet', POSTULATE.text, [0, 1.2, 0], { height: 0.5, material: 'chalk', channel: 3, solid: s }),
-      { id: 'eye', kind: 'lens', material: 'glass', channel: 2, solid: s * fade(local, 14.6, 15.2), pos: [3.2, 2.0, 0.6], radius: 0.35, thick: 0.25, rot: [0, -0.5, 0.3], tint: '#9fe6c0', grains: 0 },
       { id: 'gaze', kind: 'bar', material: 'glass', channel: 2, solid: s * 0.6 * fade(local, 14.8, 15.4), a: [3.0, 1.9, 0.6], b: [0.6, 1.25, 0.1], thick: 0.02, grains: 0 },
     ];
   },
@@ -178,7 +191,7 @@ const piano = {
     return [
       L('ok', `form: ${PFORM.ok ? 'well formed' : 'not a formula'} (${PFORM.looks} symbols read) · truth: ${truthOf(POSTULATE).how}`, [0, 2.2, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 3.4, 4.0, this.dur - 0.8, this.dur) }),
       L('two', 'for the Crab: a tune · for Achilles: arithmetic', [0, 0.35, 0.4], { tone: 'light', size: 'xs', alpha: fade(local, 7.6, 8.2, this.dur - 0.8, this.dur) }),
-      L('pun', 'Peano → piano', [-2.8, 2.2, 0], { tone: 'sand', size: 'xs', alpha: fade(local, 4.4, 5.0, 7.0, 7.4) }),
+      L('pun', 'Peano → piano', [-2.8, 1.7, 0], { tone: 'sand', size: 'xs', alpha: fade(local, 4.4, 5.0, 7.0, 7.4) }),
     ];
   },
 };
@@ -202,21 +215,23 @@ const rhythms = {
     const target = SQ(5, 1.2);
     const nine = SQ(3, -3.8).map((p, k) => vlerp(p, target[k], u)); const sixteen = SQ(4, -2.6).map((p, k) => vlerp(p, target[9 + k], u));
     const beat = Math.floor(local * 3) % 12; const sig = beat < 3 ? 3 : beat < 7 ? 4 : 5; const pos = beat < 3 ? beat : beat < 7 ? beat - 3 : beat - 7;
+    const metro = { id: 'metronome', kind: 'bar', material: 'iron', channel: 2, solid: s * fade(local, 3.8, 4.4), a: [-1.0, 0.6, 0], b: [-1.0 + 0.7 * Math.sin(local * 9.42), 2.0, 0], thick: 0.04, grains: 40 };
     return [
+      rod('rhythms-rail', [-3.95, -1.78, 0], [2.4, -1.78, 0], { channel: 2, solid: s }),
+      metro, rod('metronome-post', [-1.0, 0.58, 0], [-1.0, FLOOR_Y, -0.4], metro),
       { id: 'nine', kind: 'spheres', material: 'brass', channel: 2, solid: s, radius: 0.1, points: nine, grains: 90 },
       { id: 'sixteen', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.1, points: sixteen, grains: 160 },
       { id: 'frame', kind: 'tubes', material: 'chalk', channel: 1, solid: s * fade(local, 3.0, 3.6), straight: true, paths: [[[1.08, -1.72, 0], [2.32, -1.72, 0], [2.32, -0.48, 0], [1.08, -0.48, 0], [1.08, -1.72, 0]]], thick: 0.02, grains: 0 },
-      { id: 'metronome', kind: 'bar', material: 'iron', channel: 2, solid: s * fade(local, 3.8, 4.4), a: [-1.0, 0.6, 0], b: [-1.0 + 0.7 * Math.sin(local * 9.42), 2.0, 0], thick: 0.04, grains: 40 },
-      { id: 'bars', kind: 'spheres', material: 'glass', channel: 2, solid: s * fade(local, 3.8, 4.4), radius: 0.12, points: Array.from({ length: sig }, (_, i) => [0.6 + i * 0.36, 1.4 + (i === pos ? 0.15 : 0), 0]), tint: '#9fc4ff', grains: 0 },
+      floated({ id: 'bars', kind: 'spheres', material: 'glass', channel: 2, solid: s * fade(local, 3.8, 4.4), radius: 0.12, points: Array.from({ length: sig }, (_, i) => [0.6 + i * 0.36, 1.4 + (i === pos ? 0.15 : 0), 0]), tint: '#9fc4ff', grains: 0 }, 'beat dots: a diagram of the bar the metronome counts'),
       textProp('piece', '(3·3)+(4·4)=(5·5)', [0, 2.5, 0], { height: 0.34, material: 'chalk', channel: 3, solid: s }),
     ];
   },
   labels(local) {
     return [
-      L('sum', '9 + 16 = 25', [1.7, -0.1, 0.2], { tone: 'gold', size: 'xs', alpha: fade(local, 3.4, 4.0, this.dur - 0.8, this.dur) }),
+      L('sum', '9 + 16 = 25', [1.7, -0.25, 0.2], { tone: 'gold', size: 'xs', alpha: fade(local, 3.4, 4.0, this.dur - 0.8, this.dur) }),
       L('sig', 'heard as 3/3 · 4/4 · 5/5', [1.4, 0.85, 0], { tone: 'light', size: 'xs', alpha: fade(local, 4.2, 4.8, this.dur - 0.8, this.dur) }),
       L('cnt', `(a·a)+(b·b)=(c·c), a ≤ b, all ≤ 20: ${RHY.all} strings, ${RHY.true.length} true`, [-1.8, 0.2, 0.2], { tone: 'gold', size: 'xs', alpha: fade(local, 7.6, 8.2, this.dur - 0.8, this.dur) }),
-      L('tr', RHY.true.map((t) => t.join('-')).join(' · '), [-1.8, -0.25, 0.2], { tone: 'sand', size: 'xs', alpha: fade(local, 11.2, 11.8, this.dur - 0.8, this.dur) }),
+      L('tr', RHY.true.map((t) => t.join('-')).join(' · '), [-1.8, -0.7, 0.2], { tone: 'sand', size: 'xs', alpha: fade(local, 11.2, 11.8, this.dur - 0.8, this.dur) }),
     ];
   },
 };
@@ -242,6 +257,10 @@ const cacophony = {
     return [
       textProp('noise', NOISE.text, [0, 2.3, 0], { height: 0.4, material: 'rust', channel: 3, solid: s * (1 - fade(local, 6.8, 7.2)) }),
       ...[0, 1, 2].map((i) => ({ id: `bin${i}`, kind: 'bowl', material: 'brass', channel: 2, solid: s, pos: BIN(i), radius: 0.9, depth: 0.3, grains: 200 })),
+      // two thin legs under each bin, from its underside at x ± 0.5 (0.3·(1 − 0.5²/0.9²) below the rim)
+      ...[0, 1, 2].flatMap((i) => [-0.5, 0.5].map((dx, j) => post(`bin${i}-leg${j}`, X(BIN(i), dx, -0.3 * (1 - 0.25 / 0.81), 0), { channel: 2, solid: s }))),
+      rod('checker-axle', [3.6, 1.6, 0.05], [3.6, 1.6, -1.0], { channel: 2, solid: s * fade(local, 17.4, 18.0) }),
+      post('checker-post', [3.6, 1.578, -1.0], { channel: 2, solid: s * fade(local, 17.4, 18.0) }),
       ...sheets(0, KINDS.ill), ...sheets(1, KINDS.false), ...sheets(2, KINDS.true),
       { id: 'checker', kind: 'gear', material: 'brass', channel: 2, solid: s * fade(local, 17.4, 18.0), pos: [3.6, 1.6, 0], radius: 0.4, teeth: 12, angle: local * 1.4, thick: 0.12, grains: 0 },
     ];
@@ -260,6 +279,7 @@ const cacophony = {
 };
 
 // ---- scene 7: the monochord -------------------------------------------------------------------------------------------------------
+const FLOOR_Y = -1.9;
 const SX = (f) => -3.6 + 7.2 * f; // a point on the string at fraction f of its length
 const RATIOS = [['1:2 octave', MC.octave], ['2:3 fifth', MC.fifth], ['3:4 fourth', MC.fourth]];
 const monochordScene = {
@@ -280,19 +300,21 @@ const monochordScene = {
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const vib = 0.04 * Math.sin(local * 40) * fade(local, 19.6, 20.0);
     const desc = Math.max(0, Math.min(4, Math.floor((local - 10.0) * 1.2)));
+    const box = { id: 'box', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [0, -1.25, 0], size: [7.8, 0.35, 1.0], tint: '#5a4030', grains: 300 };
     return [
-      { id: 'box', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [0, -1.25, 0], size: [7.8, 0.35, 1.0], tint: '#5a4030', grains: 300 },
+      box, ...[-3.7, 3.7].flatMap((x, i) => [-0.4, 0.4].map((z, j) => post(`box-leg${i}${j}`, [x, -1.425, z], box))),
+      ...[0, 1].map((f, i) => rod(`string-nut${i}`, [SX(f), -1.075, 0.2], [SX(f), -0.95 - 0.025, 0.2], { channel: 2, solid: s }, { thick: 0.03 })),
       { id: 'string', kind: 'bar', material: 'brass', channel: 2, solid: s, a: [SX(0), -0.95 + vib, 0.2], b: [SX(1), -0.95 - vib, 0.2], thick: 0.025, grains: 150 },
       ...RATIOS.map(([, f], i) => ({ id: `bridge${i}`, kind: 'bar', material: 'iron', channel: 2, solid: s * fade(local, 19.6 + i * 0.6, 20.2 + i * 0.6), a: [SX(f), -1.05, 0.25], b: [SX(f), -0.75, 0.25], thick: 0.04, grains: 0 })),
-      { id: 'root', kind: 'bar', material: 'rust', channel: 2, solid: s * fade(local, 22.8, 23.4), a: [SX(MC.root), -1.1, 0.3], b: [SX(MC.root), -0.4, 0.3], thick: 0.05, grains: 0 },
-      ...MISS.slice(2, 5).map((m, i) => ({ id: `miss${i}`, kind: 'spheres', material: 'glass', channel: 2, solid: s * fade(local, 13.2 + i * 0.6, 13.8 + i * 0.6), radius: 0.07, points: [[SX(m.b / m.a), -0.55 + i * 0.1, 0.3]], tint: '#9fe6c0', grains: 0 })),
-      ...Array.from({ length: 4 }, (_, k) => ({ id: `sq${k}`, kind: 'slab', material: 'glass', channel: 2, solid: s * fade(local, 10.0, 10.6) * (k <= desc ? 1 : 0.15), pos: [2.4, 1.2, -0.1 - k * 0.02], size: [1.6 / (1 + k * 0.6), 1.6 / (1 + k * 0.6), 0.02], tint: ['#ffd88a', '#f0b860', '#e09040', '#c06030'][k], grains: 30 })),
+      { id: 'root', kind: 'bar', material: 'rust', channel: 2, solid: s * fade(local, 22.8, 23.4), a: [SX(MC.root), -1.075, 0.3], b: [SX(MC.root), -0.4, 0.3], thick: 0.05, grains: 0 },
+      ...MISS.slice(2, 5).map((m, i) => floated({ id: `miss${i}`, kind: 'spheres', material: 'glass', channel: 2, solid: s * fade(local, 13.2 + i * 0.6, 13.8 + i * 0.6), radius: 0.07, points: [[SX(m.b / m.a), -0.55 + i * 0.1, 0.3]], tint: '#9fe6c0', grains: 0 }, 'a near-miss ratio marked above the string: a diagram')),
+      ...Array.from({ length: 4 }, (_, k) => floated({ id: `sq${k}`, kind: 'slab', material: 'glass', channel: 2, solid: s * fade(local, 10.0, 10.6) * (k <= desc ? 1 : 0.15), pos: [2.4, 1.2, -0.1 - k * 0.02], size: [1.6 / (1 + k * 0.6), 1.6 / (1 + k * 0.6), 0.02], tint: ['#ffd88a', '#f0b860', '#e09040', '#c06030'][k], grains: 30 }, 'the descent drawn as ever smaller squares: a diagram')),
       textProp('song', '∀a:∀b:<(a·a)=(SS0·(b·b))⊃a=0>', [-1.2, 2.3, 0], { height: 0.3, material: 'chalk', channel: 3, solid: s }),
     ];
   },
   labels(local) {
     return [
-      ...RATIOS.map(([t, f], i) => L(`r${i}`, t, [SX(f) + [0, -0.4, 0.5][i], -1.75, 0.5], { tone: 'light', size: 'xs', alpha: fade(local, 20.0 + i * 0.6, 20.6 + i * 0.6, this.dur - 0.8, this.dur) })),
+      ...RATIOS.map(([t, f], i) => L(`r${i}`, t, [SX(f) + [-0.75, -0.4, 0.5][i], -1.75, 0.5], { tone: 'light', size: 'xs', alpha: fade(local, 20.0 + i * 0.6, 20.6 + i * 0.6, this.dur - 0.8, this.dur) })),
       L('rt', `1/√2 = ${MC.root.toFixed(4)}: no whole-number ratio`, [SX(MC.root), 0.5, 0.4], { tone: 'ember', size: 'xs', alpha: fade(local, 23.0, 23.6, this.dur - 0.8, this.dur) }),
       L('ms', MISS.slice(2, 5).map((m) => `${m.a}²−2·${m.b}² = ${m.miss}`).join(' · '), [-1.2, 1.25, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 13.4, 14.0, this.dur - 0.8, this.dur) }),
       L('ds', 'a = 2c, then b² = 2c²: a smaller pair, without end', [2.4, 2.25, 0], { tone: 'sand', size: 'xs', alpha: fade(local, 10.2, 10.8, 19.2, 19.6) }),
@@ -300,6 +322,17 @@ const monochordScene = {
     ];
   },
 };
+
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  magnify: [[0, [0.03, 1.75, -0.09], 10.2], [4.5, [-0.18, 0.49, -0.03], 8.61], [15.4, [-0.6, 0.49, 0], 8.5]],
+  najunamar: [[0, [0, 1.56, -0.02], 9.64], [4.6, [0.06, -0.27, 0.05], 9.6], [7.8, [-0.1, -0.27, 0.05], 8.4]],
+  charlatan: [[0, [-0.07, 1.28, -0.12], 9.79], [4.6, [-0.03, -0.73, 0.03], 9.8], [11.8, [0, 0.25, -0.05], 7.8]],
+  piano: [[0, [-0.01, 1.38, -0.1], 9.8], [4.6, [-0.05, -0.32, 0.07], 9.8], [15.4, [-0.02, 0.11, 0.01], 9.8]],
+  rhythms: [[0, [0.06, 1.25, -0.09], 9.8], [4.6, [0.1, 0.35, -0.05], 7.2]],
+  cacophony: [[0, [0.01, 1.39, -0.1], 9.8], [4.6, [0.02, 0.11, 0.02], 9.8], [8, [0.04, -1.31, 0.16], 9.8], [18.2, [-0.03, -0.24, 0.05], 9.8]],
+  monochord: [[0, [-0.04, 1.48, -0.09], 9.98], [4.4, [-0.02, 0.19, -0.02], 9.75], [20.0, [0, -0.3, 0], 8]],
+});
 
 // ---- rigor ------------------------------------------------------------------------------------------------------------------------
 const PROOFS = {
@@ -344,7 +377,7 @@ const CAST = [
 
 const DIVE = makeDive({
   id: 'ep15d14', title: 'The Magnificrab\'s jokes, shown',
-  scenes: [magnify, najunamar, charlatan, piano, rhythms, cacophony, monochordScene],
+  scenes: phonedScenes('ep15d14', 'The Magnificrab\'s jokes, shown', [magnify, najunamar, charlatan, piano, rhythms, cacophony, monochordScene], FRAMES),
   credit: { text: 'Magnificat; Srinivasa Ramanujan; Peano axioms; 4′33″; Square root of 2; Hippasus, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Magnificat', note: 'A deep dive of episode 15, a companion to dive 4. Captions are original; the Magnificat\'s words are the King James Version; base rates are our own numbers and badged so; every count is computed (js/core/geb/ch17-cinema.js, crab-cinema.js).' },
   cast: CAST, proofs: PROOFS,
 });

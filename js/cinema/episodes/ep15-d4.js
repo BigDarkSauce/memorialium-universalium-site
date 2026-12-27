@@ -9,9 +9,12 @@
 import { solidity } from '../../core/cinema/bodies.js';
 import { PIECES, LIKES, truthOf, wellFormed, twoSquaresNoSquare, descent, evenSquareEvenRoot, twoWays, napkinUpTo, reversed, isPalindrome } from '../../core/geb/crab-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, textProp, beam, part, P, L } from './ep15-kit.js';
+import { rod, down, floated, phoned } from './ep15-stand-j.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
+// a side of a square frame starts just past the corner, where the side before it ends, so the two do not run into each other
+const inset = (a, b, d) => { const L = Math.hypot(...b.map((x, k) => x - a[k])) || 1; return a.map((x, k) => x + ((b[k] - x) * d) / L); };
 const DARK = '#2c2824';
 
 // ---- computed --------------------------------------------------------------------------------------------------------
@@ -52,6 +55,10 @@ const pieces = {
       ...Array.from({ length: 11 }, (_, q) => { const x = DRUM.c[0] - DRUM.len / 2 + 0.2 + q * 0.3; return { id: `tine${q}`, kind: 'bar', material: 'iron', channel: 2, solid: s, a: [x, DRUM.c[1] + DRUM.r + 0.05, DRUM.c[2] + 0.75 + q * 0.0], b: [x, DRUM.c[1] + DRUM.r - 0.02, DRUM.c[2] + 0.1], thick: 0.025, grains: 30 }; }),
       { id: 'case', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [DRUM.c[0], DRUM.c[1] - 0.75, DRUM.c[2]], size: [DRUM.len + 0.8, 0.3, 1.8], grains: 400 },
       { id: 'sheet', kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: SHEET, size: [7.6, 0.95, 0.1], tint: DARK, grains: 600 },
+      // the comb's tines are fixed at their far ends to a thin back rail on two posts in the case; the sheet stands on two thin posts
+      rod('pieces-comb-back', [-1.8, -0.35, 1.0], [1.4, -0.35, 1.0], { channel: 2, solid: s }),
+      ...[-1.8, 1.4].map((x, q) => rod(`pieces-comb-post${q}`, [x, -0.35, 1.0], [x, DRUM.c[1] - 0.6, 1.0], { channel: 2, solid: s })),
+      ...[-3.6, 3.6].map((x, q) => down(`pieces-sheet-post${q}`, [x, SHEET[1] - 0.475, 0], { channel: 1, solid: s })),
     ];
     if (i >= 0) {
       const p = PLAYED[i]; const t0 = T0 + DT * i;
@@ -127,13 +134,15 @@ const pythagoras = {
   shots: [{ at: 0.4, k: 0, dur: 2.8 }],
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const h = SIDE / 2;
-    const ring = (id, n, size, ang, solid, mat) => { const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => { const r = [x * size / 2, y * size / 2]; return X(TILE, r[0] * Math.cos(ang) - r[1] * Math.sin(ang), r[0] * Math.sin(ang) + r[1] * Math.cos(ang), 0.12 + n * 0.02); }); return c.map((a, i) => ({ id: `${id}${i}`, kind: 'bar', material: mat, channel: 2, solid, a, b: c[(i + 1) % 4], thick: 0.035, grains: 40 })); };
+    const ring = (id, n, size, ang, solid, mat) => { const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => { const r = [x * size / 2, y * size / 2]; return X(TILE, r[0] * Math.cos(ang) - r[1] * Math.sin(ang), r[0] * Math.sin(ang) + r[1] * Math.cos(ang), 0.135 + n * 0.06); }); return c.map((a, i) => ({ id: `${id}${i}`, kind: 'bar', material: mat, channel: 2, solid, a: inset(a, c[(i + 1) % 4], 0.04), b: c[(i + 1) % 4], thick: 0.035, grains: 40 })); };
     const shrink = Array.from({ length: 5 }, (_, n) => ring(`sq${n}-`, n + 1, SIDE / Math.SQRT2 ** (n + 1), ((n + 1) * Math.PI) / 4, s * fade(local, 16.6 + n * 0.8, 17.2 + n * 0.8), 'gold')).flat();
     return [
       { id: 'tile', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: TILE, size: [SIDE, SIDE, 0.16], grains: 800 },
       { id: 'diag', kind: 'bar', material: 'gold', channel: 2, solid: s, a: X(TILE, -h, -h, 0.12), b: X(TILE, h, h, 0.12), thick: 0.05, grains: 160 },
       ...shrink,
       { id: 'board', kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: BOARD, size: [4.6, 3.0, 0.1], tint: DARK, grains: 600 },
+      ...[-1.2, 1.2].map((dx, q) => down(`pythagoras-tile-leg${q}`, [TILE[0] + dx, TILE[1] - h, 0], { channel: 1, solid: s })),
+      ...[-2.15, 2.15].map((dx, q) => down(`pythagoras-board-leg${q}`, [BOARD[0] + dx, BOARD[1] - 1.5, 0], { channel: 1, solid: s })),
       ...STEPS.map((t, i) => textProp(`st${i}`, t, X(BOARD, 0, 1.1 - i * 0.55, 0.1), { height: 0.27, font: 'serif', material: i === 4 ? 'gold' : 'chalk', channel: 3, solid: s * fade(local, i ? 16.4 + i * 0.9 : 2.6, i ? 17.0 + i * 0.9 : 3.6) })),
     ];
   },
@@ -164,7 +173,14 @@ const tiles = {
     const grid = (side, at, gap = 0.13) => Array.from({ length: side * side }, (_, q) => X(at, ((q % side) - (side - 1) / 2) * gap, Math.floor(q / side) * gap + 0.12, 0));
     const left = [...grid(SQ.ways[0][0], X(pans[0], -0.62, 0, 0)), ...grid(SQ.ways[0][1], X(pans[0], 0.12, 0, 0))];
     const right = [...grid(SQ.ways[1][0], X(pans[1], -0.38, 0, 0)), ...grid(SQ.ways[1][1], X(pans[1], 0.38, 0, 0))];
-    return [...props, { id: 'beads', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: 0.055, points: [...left, ...right], grains: 700 }];
+    // each column of beads is strung on a thin wire standing in its pan (an abacus); the scale's foot stands on a thin stem
+    const cols = (side, at, pan, gap = 0.13) => Array.from({ length: side }, (_, c) => { const x = at[0] + (c - (side - 1) / 2) * gap; const dx = x - pan[0];
+      return [[x, pan[1] - 0.22 * (1 - (dx / 0.95) ** 2), 0], [x, at[1] + (side - 1) * gap + 0.12 + 0.055, 0]]; });
+    const wires = [...cols(SQ.ways[0][0], X(pans[0], -0.62, 0, 0), pans[0]), ...cols(SQ.ways[0][1], X(pans[0], 0.12, 0, 0), pans[0]),
+      ...cols(SQ.ways[1][0], X(pans[1], -0.38, 0, 0), pans[1]), ...cols(SQ.ways[1][1], X(pans[1], 0.38, 0, 0), pans[1])];
+    return [...props, down('scale-stem', [0, 1.6 - 2.68, 0], { channel: 2, solid: s }, { thick: 0.03 }),
+      ...wires.map(([a, b], q) => rod(`tiles-wire${q}`, a, b, { channel: 3, solid: s }, { thick: 0.012 })),
+      { id: 'beads', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: 0.055, points: [...left, ...right], grains: 700 }];
   },
   labels(local) {
     const n = sweepN(local); const w = waysOf(n); const a = fade(local, 12.0, 12.4, 16.8, 17.2);
@@ -200,14 +216,17 @@ const napkin = {
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const turn = (Math.floor(clicks(local)) + ease(clicks(local) % 1)) * (2 * Math.PI / 3);
     const lift = Math.sin(Math.PI * Math.min(1, Math.max(0, (local - 17.4) / 4.6))); const fl = X(NAP, 0, 1.25 + 0.6 * lift, 0.2);
-    const arms = [0, 1, 2].map((q) => { const a = turn + q * 2 * Math.PI / 3; return { id: `arm${q}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a: X(STILE, 0, 1.2, 0), b: X(STILE, 0.9 * Math.cos(a), 1.2 + 0.25 * Math.sin(a), 0.9 * Math.sin(a)), thick: 0.05, grains: 70 }; });
+    const arms = [0, 1, 2].map((q) => { const a = turn + q * 2 * Math.PI / 3; return { id: `arm${q}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a: X(STILE, 0.13 * Math.cos(a), 1.2, 0.13 * Math.sin(a)), b: X(STILE, 0.9 * Math.cos(a), 1.2 + 0.25 * Math.sin(a), 0.9 * Math.sin(a)), thick: 0.05, grains: 70 }; });
     return [
       { id: 'napkin', kind: 'slab', material: 'wax', channel: 1, solid: s, pos: NAP, size: [6.0, 1.5, 0.05], tint: '#3b3530', grains: 700 },
       ...NAP_LINES.map((t, i) => textProp(`nl${i}`, t, X(NAP, 0, 0.3 - i * 0.6, 0.14), { height: 0.32, material: 'chalk', channel: 3, solid: s })),
-      { id: 'flute', kind: 'bar', material: 'gold', channel: 2, solid: s * fade(local, 16.8, 17.4), a: X(fl, -1.6, -0.1, 0), b: X(fl, 1.6, 0.1, 0), thick: 0.07, grains: 120 },
+      floated({ id: 'flute', kind: 'bar', material: 'gold', channel: 2, solid: s * fade(local, 16.8, 17.4), a: X(fl, -1.6, -0.1, 0), b: X(fl, 1.6, 0.1, 0), thick: 0.07, grains: 120 }, 'the Crab raises and lowers his flute; he stands outside the frame'),
+      ...[-2.05, 3.15].map((x, q) => down(`napkin-leg${q}`, [x, NAP[1] - 0.75, NAP[2]], { channel: 1, solid: s })),
+      down('post-foot', STILE, { channel: 2, solid: s }, { thick: 0.03 }),
       { id: 'post', kind: 'bar', material: 'brass', channel: 2, solid: s, a: STILE, b: X(STILE, 0, 1.2, 0), thick: 0.08, grains: 90 },
       ...arms,
       ...KINDS.map(([id], i) => ({ id: `k${i}`, kind: 'slab', material: 'chalk', channel: 1, solid: s * fade(local, 28.0 + i * 0.5, 28.6 + i * 0.5), pos: [-1.4 + i * 1.3, -1.3, 0.6], size: [1.1, 0.6, 0.06], tint: i === 4 ? '#5a3a2a' : DARK, grains: 60 })),
+      ...KINDS.map((_, i) => down(`k${i}-leg`, [-1.4 + i * 1.3, -1.6, 0.6], { channel: 1, solid: s * fade(local, 28.0 + i * 0.5, 28.6 + i * 0.5) })),
     ];
   },
   labels(local) {
@@ -217,7 +236,7 @@ const napkin = {
       L('count', `every even number up to ${n.toLocaleString('en')}: yes · then? no end mark`, [NAP[0], NAP[1] - 1.05, 0.4], { tone: 'gold', size: 'xs', alpha: a * (local < 27.6 ? 1 : 0) }),
       L('clicks', `${n / 2 + 1 > 10000 ? NAPKIN.checked.toLocaleString('en') : (n / 2 + 1).toLocaleString('en')} checked`, X(STILE, 0, -0.35, 0), { tone: 'light', size: 'xs', alpha: a }),
       L('open', 'balked, or could not? left undecided', [NAP[0], NAP[1] + 2.3, 0.3], { tone: 'ember', size: 'xs', alpha: fade(local, 22.8, 23.4, 27.6, 28.2) }),
-      ...KINDS.map(([, k], i) => L(`kk${i}`, k, [-1.4 + i * 1.3, -1.3, 0.8], { tone: i === 4 ? 'ember' : 'light', size: 'xs', alpha: fade(local, 28.6 + i * 0.5, 29.2 + i * 0.5, this.dur - 0.8, this.dur) })),
+      ...KINDS.map(([, k], i) => L(`kk${i}`, k, [-1.4 + i * 1.3, i % 2 ? -0.78 : -1.3, 0.8], { tone: i === 4 ? 'ember' : 'light', size: 'xs', alpha: fade(local, 28.6 + i * 0.5, 29.2 + i * 0.5, this.dur - 0.8, this.dur) })),
     ];
   },
 };
@@ -249,7 +268,7 @@ const hill = {
       ...terraces,
       { id: 'path', kind: 'band', material: 'chalk', channel: 2, solid: s, path, width: 0.16, twist: 0, closed: false, grains: 300 },
       { id: 'house', kind: 'slab', material: 'wax', channel: 2, solid: s, pos: house, size: [0.8, 0.5, 0.6], tint: '#c79a5a', grains: 120 },
-      { id: 'roof', kind: 'bar', material: 'rust', channel: 2, solid: s, a: X(house, -0.55, 0.3, 0), b: X(house, 0.55, 0.3, 0), thick: 0.09, grains: 50 },
+      { id: 'roof', kind: 'bar', material: 'rust', channel: 2, solid: s, a: X(house, -0.55, 0.34, 0), b: X(house, 0.55, 0.34, 0), thick: 0.09, grains: 50 },
       { id: 'crab', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.13, points: [X(crabAt, 0, 0.16, 0)], tint: '#ff8a4a', grains: 40 },
       { id: 'ribbon', kind: 'band', material: 'gold', channel: 3, solid: s * 0.55, path: [[RIB.x, RIB.y0 + 0.45, -0.1], [RIB.x + 0.05, lineY(2), -0.12], [RIB.x, lineY(4) - 0.45, -0.1]], width: 3.4, twist: 0, closed: false, grains: 260 },
       ...SENSE.map((t, i) => {
@@ -262,7 +281,7 @@ const hill = {
     const pun = Math.max(0, Math.min(PUNS.length - 1, Math.floor((local - 16.8) / 2.6)));
     return [
       L('said', local < 11.4 ? 'as said: last line first' : 'in time order', [RIB.x, lineY(4) - 0.75, 0.2], { tone: 'gold', size: 'xs', alpha: fade(local, 5.8, 6.4, 15.8, 16.4) }),
-      L('pal', `a palindrome? ${SENSE.some((t) => isPalindrome(t)) ? 'yes' : 'no'}: only the order of lines turns`, [RIB.x, lineY(4) - 0.75, 0.2], { tone: 'light', size: 'xs', alpha: fade(local, 13.6, 14.2, 16.0, 16.4) }),
+      L('pal', `a palindrome? ${SENSE.some((t) => isPalindrome(t)) ? 'yes' : 'no'}: only the order of lines turns`, [RIB.x, lineY(4) - 1.32, 0.2], { tone: 'light', size: 'xs', alpha: fade(local, 13.6, 14.2, 16.0, 16.4) }),
       L('pun', PUNS[pun], [HILL[0], HILL[1] + 3.75, 0], { tone: 'thread', alpha: fade(local, 16.8, 17.4, 29.4, 30.0) }),
     ];
   },
@@ -315,9 +334,19 @@ const CAST = [
     'a ribbon reversed reverses its letters too; the Crab reverses only the order of whole lines'),
 ];
 
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = {
+  pieces: [[0, [0, 0.5, 0], 8.0]],
+  verdicts: [[0, [0.4, 0.3, 0], 7.6]],
+  pythagoras: [[0, [0.5, 0.2, 0], 9.0]],
+  tiles: [[0, [0, 0.9, 0], 7.4]],
+  napkin: [[0, [0.2, 0.5, 0.3], 9.2]],
+  hill: [[0, [-0.4, 0.5, 0], 10.2]],
+};
+
 const DIVE = makeDive({
   id: 'ep15d4', title: 'The Magnificrab: beauty, tiles and the napkin',
-  scenes: [pieces, verdicts, pythagoras, tiles, napkin, hill],
+  scenes: phoned([pieces, verdicts, pythagoras, tiles, napkin, hill], FRAMES),
   credit: { text: 'Goldbach\'s conjecture; Taxicab number; Square root of 2, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Taxicab_number', note: 'A deep dive of episode 15. Captions and the Crab\'s greeting are original; every truth, sweep and count is computed (js/core/geb/crab-cinema.js).' },
   cast: CAST, proofs: PROOFS,
 });

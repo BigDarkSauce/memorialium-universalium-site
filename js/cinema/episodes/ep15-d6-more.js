@@ -7,6 +7,7 @@
 import { solidity } from '../../core/cinema/bodies.js';
 import { miuNumber, dase, glanceTime, timingCurves, longMultiply, lowCost } from '../../core/geb/ch17-cinema.js';
 import { FRONT, fade, lerp, ease, textProp, P, L } from './ep15-kit.js';
+import { iron, legs, floated } from './ep15-stand-k.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -34,17 +35,18 @@ const tea = {
     const s = S(local, 2.6, this.dur + 0.4);
     return [
       { id: 'table', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [0, -1.5, 0], size: [8.6, 0.12, 2.0], grains: 400 },
+      ...legs('tea-table-leg', [[-4.1, -0.85], [4.1, -0.85], [-4.1, 0.85], [4.1, 0.85]].map(([x, z]) => [x, -1.565, z]), { channel: 1, solid: s }),
       ...STRENGTHS.map((t, i) => ({ id: `cup${i}`, kind: 'bowl', material: 'brass', channel: 2, solid: s, pos: CUP(i), radius: 0.62, depth: 0.42, grains: 120 })),
       ...STRENGTHS.map((t, i) => ({ id: `tea${i}`, kind: 'water', material: 'honey', channel: 2, solid: s, pos: X(CUP(i), 0, -0.12, 0), radius: 0.5, ripples: 0.2, tint: ['#e8d8a0', '#c89a50', '#9a6430', '#6a3c1c', '#3a1e0c'][i], grains: 60 })),
       textProp('mu', `MU → ${MU.number}`, [-1.8, 1.3, 0], { height: 0.4, material: 'chalk', channel: 3, solid: s * fade(local, 7.2, 7.8, 13.4, 14.0) }),
       textProp('miu', `MIU → ${MIU.number}`, [1.8, 1.3, 0], { height: 0.4, material: 'gold', channel: 3, solid: s * fade(local, 7.6, 8.2, 13.4, 14.0) }),
       ...['+', '×', '=', '<'].map((o, i) => textProp(`op${i}`, o, [-1.5 + i * 1.0, 0.3, 0.2], { height: 0.42, material: 'brass', channel: 3, solid: s * fade(local, 10.6 + i * 0.3, 11.0 + i * 0.3) })),
-      { id: 'loop', kind: 'band', material: 'gold', channel: 2, solid: s * fade(local, 11.4, 12.0), path: Array.from({ length: 25 }, (_, k) => [Math.cos((k / 24) * 6.283) * 2.4, 0.3 + Math.sin((k / 24) * 6.283) * 0.55, -0.3]), width: 0.06, twist: 0, closed: true, grains: 0 },
+      floated({ id: 'loop', kind: 'band', material: 'gold', channel: 2, solid: s * fade(local, 11.4, 12.0), path: Array.from({ length: 25 }, (_, k) => [Math.cos((k / 24) * 6.283) * 2.4, 0.3 + Math.sin((k / 24) * 6.283) * 0.55, -0.3]), width: 0.06, twist: 0, closed: true, grains: 0 }, 'a drawn loop round the four operations: a sign, not a thing on the table'),
     ];
   },
   labels(local) {
     return [
-      ...STRENGTHS.map((t, i) => L(`s${i}`, t, X(CUP(i), 0, -0.55, 0.7), { tone: 'sand', size: 'xs', alpha: fade(local, 1.0 + i * 0.3, 1.6 + i * 0.3, this.dur - 0.8, this.dur) })),
+      ...STRENGTHS.map((t, i) => L(`s${i}`, t, X(CUP(i), 0, i % 2 ? -1.05 : -0.55, 0.7), { tone: 'sand', size: 'xs', alpha: fade(local, 1.0 + i * 0.3, 1.6 + i * 0.3, this.dur - 0.8, this.dur) })),
       L('q', `MIU-number? ${MU.number}: ${MU.theorem ? 'yes' : 'no'} · ${MIU.number}: ${MIU.theorem ? 'yes' : 'no'}`, [0, 2.1, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 7.8, 8.4, 10.4, 10.8) }),
       L('seem', 'the only tools? that is the thesis', [0, 1.3, 0], { tone: 'light', size: 'xs', alpha: fade(local, 14.2, 14.8, this.dur - 0.8, this.dur) }),
     ];
@@ -54,7 +56,7 @@ const tea = {
 // ---- scene: Dase's glance ------------------------------------------------------------------------------------------------------
 const nAt = (local) => Math.max(1, Math.min(32, Math.floor((local - 7.0) * 2.4)));
 const PLOT = [0.4, -1.6]; const pX = (n) => PLOT[0] + n * 0.11; const pY = (t) => PLOT[1] + t * 0.42;
-const pebble = (k) => { const a = k * 2.399; const r = 0.22 * Math.sqrt(k + 1); return [-2.4 + r * Math.cos(a), 0.2 + r * Math.sin(a) * 0.8, 0]; };
+const pebble = (k) => { const a = k * 2.399; const r = 0.22 * Math.sqrt(k + 1); return [-2.4 + r * Math.cos(a), 0.2 + r * Math.sin(a) * 0.8, -0.12]; };
 const glance = {
   id: 'glance', dur: 21, title: 'Dase at a glance', model: 'our timing model',
   beats: [
@@ -71,11 +73,14 @@ const glance = {
     const s = S(local, 2.6, this.dur + 0.4); const n = nAt(local); const plot = fade(local, 10.6, 11.2);
     return [
       { id: 'meadow', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [-2.4, -0.2, -0.3], size: [3.2, 2.8, 0.06], tint: '#3c5a30', grains: 300 },
+      ...legs('glance-meadow-leg', [[-3.7, -1.605, -0.3], [-1.1, -1.605, -0.3]], { channel: 1, solid: s }),
       { id: 'pebbles', kind: 'spheres', material: 'stone', channel: 2, solid: s * fade(local, 7.0, 7.4), radius: 0.12, points: Array.from({ length: n }, (_, k) => pebble(k)), tint: '#e8e4dc', grains: 120 },
       textProp('digits', '100 × 100 digits', [1.8, 1.6, 0], { height: 0.34, material: 'chalk', channel: 3, solid: s * fade(local, 0.6, 1.2, 6.8, 7.2) }),
-      { id: 'axes', kind: 'tubes', material: 'brass', channel: 1, solid: s * plot, straight: true, paths: [[[PLOT[0], PLOT[1], 0], [pX(33), PLOT[1], 0]], [[PLOT[0], PLOT[1], 0], [PLOT[0], pY(9), 0]]], thick: 0.02, grains: 0 },
-      { id: 'us', kind: 'spheres', material: 'glass', channel: 2, solid: s * plot, radius: 0.05, points: Array.from({ length: n }, (_, k) => [pX(k + 1), pY(Math.min(8.2, glanceTime(k + 1, 6))), 0.1]), tint: '#9fc4ff', grains: 0 },
-      { id: 'dase', kind: 'spheres', material: 'gold', channel: 2, solid: s * plot, radius: 0.05, points: Array.from({ length: n }, (_, k) => [pX(k + 1), pY(glanceTime(k + 1, 30)), 0.1]), grains: 0 },
+      ...[
+        { id: 'axes', kind: 'tubes', material: 'brass', channel: 1, solid: s * plot, straight: true, paths: [[[PLOT[0], PLOT[1], 0], [pX(33), PLOT[1], 0]], [[PLOT[0], PLOT[1], 0], [PLOT[0], pY(9), 0]]], thick: 0.02, grains: 0 },
+        { id: 'us', kind: 'spheres', material: 'glass', channel: 2, solid: s * plot, radius: 0.05, points: Array.from({ length: n }, (_, k) => [pX(k + 1), pY(Math.min(8.2, glanceTime(k + 1, 6))), 0.1]), tint: '#9fc4ff', grains: 0 },
+        { id: 'dase', kind: 'spheres', material: 'gold', channel: 2, solid: s * plot, radius: 0.05, points: Array.from({ length: n }, (_, k) => [pX(k + 1), pY(glanceTime(k + 1, 30)), 0.1]), grains: 0 },
+      ].map((p) => floated(p, 'a graph of time against the number of things, drawn in the air')),
     ];
   },
   labels(local) {
@@ -107,11 +112,13 @@ const confounds = {
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const blur = fade(local, 7.2, 8.0, 10.2, 10.6);
     return [
+      ...[
       { id: 'axes', kind: 'tubes', material: 'brass', channel: 1, solid: s, straight: true, paths: [[[qX(0), qY(0), 0], [qX(12.6), qY(0), 0]], [[qX(0), qY(0), 0], [qX(0), qY(160), 0]]], thick: 0.025, grains: 120 },
       { id: 'school', kind: 'tubes', material: 'brass', channel: 2, solid: s, paths: [curve((n) => timingCurves(n).school)], thick: 0.04, grains: 200 },
       { id: 'blocks', kind: 'tubes', material: 'iron', channel: 2, solid: s * fade(local, 3.8, 4.4), straight: true, paths: [Array.from({ length: 24 }, (_, j) => { const n = 1 + Math.floor(j / 2); return [qX(n + (j % 2)), qY(timingCurves(n).blocks), 0.05]; })], thick: 0.035, grains: 0 },
       { id: 'linear', kind: 'tubes', material: 'chalk', channel: 2, solid: s * fade(local, 4.4, 5.0), paths: [curve((n) => timingCurves(n).linear)], thick: 0.035, grains: 0 },
       { id: 'oracle', kind: 'tubes', material: 'root', channel: 2, solid: s * fade(local, 10.6, 11.2), straight: true, paths: [[[qX(0.3), qY(8), 0.1], [qX(12.6), qY(8), 0.1]]], thick: 0.03, grains: 0 },
+      ].map((p) => floated(p, 'a graph of steps against digits, drawn in the air')),
       { id: 'haze', kind: 'cloud', material: 'sand', grains: 500, at: (j, g) => { const n = 1 + g(1) * 11; return [qX(n), qY(timingCurves(Math.ceil(n)).school) + (g(2) - 0.5) * (0.4 + n * 0.12) * blur, (g(3) - 0.5) * 0.3]; } },
     ];
   },
@@ -145,13 +152,16 @@ const mirror = {
     const s = S(local, 2.6, this.dur + 0.4); const k = Math.max(0, Math.min(3, Math.floor((local - 7.2) / 0.8)));
     const beads = Array.from({ length: 40 }, (_, i) => [-3.4 + (i % 10) * 0.18, -1.6 + Math.floor(i / 10) * 0.35, 0.1]);
     return [
-      ...MUL.steps.map((st, i) => ({ id: `plate${i}`, kind: 'slab', material: 'gold', channel: 2, solid: s * fade(local, 7.2 + i * 0.4, 7.8 + i * 0.4), pos: TOP(i), size: [1.4, 0.7, 0.08], grains: 60 })),
+      ...MUL.steps.map((st, i) => floated({ id: `plate${i}`, kind: 'slab', material: 'gold', channel: 2, solid: s * fade(local, 7.2 + i * 0.4, 7.8 + i * 0.4), pos: TOP(i), size: [1.4, 0.7, 0.08], grains: 60 }, 'the top level: the steps of the calculation, shown in the air above both machines')),
       ...MUL.steps.map((st, i) => textProp(`t${i}`, `${st.d}×${st.e}: ${st.digit} c${st.carry}`, X(TOP(i), 0, 0, 0.2), { height: 0.22, material: 'iron', channel: 3, solid: s * fade(local, 7.4 + i * 0.4, 8.0 + i * 0.4) })),
       ...[0, 1, 2, 3].map((r) => ({ id: `wire${r}`, kind: 'bar', material: 'brass', channel: 1, solid: s, a: [-3.5, -1.6 + r * 0.35, 0], b: [-1.6, -1.6 + r * 0.35, 0], thick: 0.015, grains: 30 })),
+      ...legs('mirror-abacus-post', [[-3.53, -0.52, 0], [-1.57, -0.52, 0]], { channel: 1, solid: s }),
       { id: 'beads', kind: 'spheres', material: 'stone', channel: 2, solid: s, radius: 0.08, points: beads.map((p, i) => X(p, ((i + Math.floor(local * 3)) % 7 === 0 ? 0.08 : 0), 0, 0)), tint: '#c8a070', grains: 120 },
       { id: 'chip', kind: 'grid', material: 'brass', channel: 2, solid: s, xs: [1.6, 2.0, 2.4, 2.8, 3.2, 3.6], ys: [-1.7, -1.3, -0.9, -0.5], z: 0, grains: 150 },
+      ...legs('mirror-chip-leg', [[1.6, -1.705, 0], [3.6, -1.705, 0]], { channel: 2, solid: s }),
+      iron('mirror-clock-pin', [2.8, -1.1, 0.2], [2.8, -1.1, 0.0], { channel: 2, solid: s }),
       { id: 'clock', kind: 'gear', material: 'iron', channel: 2, solid: s, pos: [2.6, -1.1, 0.2], radius: 0.3, teeth: 8, angle: local * 2, thick: 0.1, grains: 0 },
-      { id: 'threads', kind: 'tubes', material: 'thread', channel: 2, solid: s * fade(local, 10.6, 11.2), paths: [[[-2.5, -0.3, 0], TOP(k), [2.6, -0.3, 0]]], thick: 0.02, grains: 0 },
+      floated({ id: 'threads', kind: 'tubes', material: 'thread', channel: 2, solid: s * fade(local, 10.6, 11.2), paths: [[[-2.5, -0.3, 0], X(TOP(k), 0, -0.36, 0), [2.6, -0.3, 0]]], thick: 0.02, grains: 0 }, 'lines of correspondence from each machine up to the step both carry: a diagram'),
     ];
   },
   labels(local) {

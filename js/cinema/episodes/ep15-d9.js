@@ -9,6 +9,7 @@
 import { solidity } from '../../core/cinema/bodies.js';
 import { GAMES, tally, addWithDrops, whichDrops, binomialTail, zScore, respond, converse } from '../../core/geb/imitation-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, part, P, L } from './ep15-kit.js';
+import { rod, strut, stood, floated, phoned } from './ep15-stand-l.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -54,7 +55,7 @@ const rooms = {
     const wall = (r, id) => [
       { id: `${id}w0`, kind: 'slab', material: 'stone', channel: 1, solid: s, pos: X(ROOM[r], 0, 0, -0.85), size: [1.8, 0.6, 0.12], grains: 80 },
       { id: `${id}w1`, kind: 'slab', material: 'stone', channel: 1, solid: s, pos: X(ROOM[r], 0, 0, 0.85), size: [1.8, 0.6, 0.12], grains: 80 },
-      { id: `${id}w2`, kind: 'slab', material: 'stone', channel: 1, solid: s, pos: X(ROOM[r], -0.9, 0, 0), size: [0.12, 0.6, 1.8], grains: 80 },
+      { id: `${id}w2`, kind: 'slab', material: 'stone', channel: 1, solid: s, pos: X(ROOM[r], -0.9, 0, 0), size: [0.12, 0.6, 1.58], grains: 80 },
     ];
     const capsule = (from, phase) => { const u = ((local * 0.6 + phase) % 1); return along(tube(from), from === 'A' ? u : 1 - u); };
     const strokes = (col, n) => Array.from({ length: n }, (_, i) => ({ id: `t${col}${i}`, kind: 'bar', material: 'chalk', channel: 3, solid: s, a: X(BOARD, (col ? 0.4 : -1.4) + (i % 5) * 0.16 + Math.floor(i / 5) * 0.95 * 0, 0.45 - Math.floor(i / 5) * 0.5, 0.1), b: X(BOARD, (col ? 0.4 : -1.4) + (i % 5) * 0.16 + (i % 5 === 4 ? -0.64 : 0), (i % 5 === 4 ? 0.62 : 0.85) - Math.floor(i / 5) * 0.5, 0.1), thick: 0.02, grains: 0 }));
@@ -108,7 +109,7 @@ const thread = {
     ];
   },
   labels(local) {
-    return STOPS.map(([, t], i) => L(`s${i}`, t, X(stopAt(i), 0, 0.3, 0.3), { tone: 'light', size: 'xs', alpha: fade(local, 3.4 + i * 0.6, 4.0 + i * 0.6, this.dur - 0.8, this.dur) }));
+    return STOPS.map(([, t], i) => L(`s${i}`, t, X(stopAt(i), 0, 0.3 - [0, 0, 0.3, 0.2][i], 0.3), { tone: 'light', size: 'xs', alpha: fade(local, 3.4 + i * 0.6, 4.0 + i * 0.6, this.dur - 0.8, this.dur) }));
   },
 };
 
@@ -229,6 +230,52 @@ const seals = {
   },
 };
 
+// ---- what holds the sets up (ep15-stand-l.js): thin rods on the channel and solidity of what they hold -------------------------
+const byId = (ps) => new Map(ps.map((p) => [p.id, p]));
+const FLOOR_TOP = -1.5; // the rooms' floor slab
+const ROOMS = stood(rooms, (ps) => {
+  const b = byId(ps); const fl = b.get('floor'); const out = [...ps];
+  for (const x of [-3.9, 3.1]) for (const z of [-1.7, 2.1]) out.push(rod(`floor-leg${x < 0 ? 'L' : 'R'}${z < 0 ? 'B' : 'F'}`, [x, -1.6, z], fl));
+  [['A', -0.5], ['B', 0.9]].forEach(([r, z]) => out.push(rod(`tubes-post${r}`, [-0.4, -0.06, z], b.get('tubes'), { floorY: FLOOR_TOP })));
+  [['man', 'A', -1.3], ['other', 'B', -1.3], ['judge', 'C', -1.3]].forEach(([id, r, y]) => out.push(rod(`${id}-stem`, [ROOM[r][0], y, ROOM[r][2]], b.get(id), { floorY: FLOOR_TOP })));
+  out.push(rod('mech-post', [ROOM.A[0], -0.9, ROOM.A[2]], b.get('mech'), { floorY: FLOOR_TOP }));
+  for (const dx of [-1.0, 1.0]) out.push(rod(`board-leg${dx < 0 ? 'L' : 'R'}`, [BOARD[0] + dx, 0.9, BOARD[2] - 0.05 - 0.026], b.get('board'), { floorY: FLOOR_TOP }));
+  return out;
+});
+const THREAD = stood(thread, (ps) => {
+  const b = byId(ps); const rib = b.get('ribbon'); const out = [...ps];
+  [1, 14, 28].forEach((k, i) => out.push(rod(`ribbon-post${i}`, rib.path[k], rib)));
+  STOPS.forEach((_, i) => { const pl = b.get(`plate${i}`); out.push(rod(`plate${i}-post`, [pl.pos[0], pl.pos[1], pl.pos[2] - 0.05 - 0.026], pl)); });
+  return out;
+});
+const ODOMETER = stood(odometer, (ps) => {
+  const b = byId(ps); const tb = b.get('table'); const out = ps.map((p) => (p.id === 'pin' ? floated(p, 'the carry pin in flight: it hops from wheel to wheel and falls away') : p));
+  for (const x of [-4.2, 2.6]) for (const z of [-0.7, 1.1]) out.push(rod(`table-leg${x < 0 ? 'L' : 'R'}${z < 0 ? 'B' : 'F'}`, [x, -1.375, z], tb));
+  const tableTop = -1.125;
+  [WHEEL(5)[0] - 0.5, WHEEL(0)[0] + 0.5].forEach((x, i) => out.push(rod(`axle-post${i}`, [x, WHEEL(0)[1] - 0.05, WHEEL(0)[2]], b.get('axle'), { floorY: tableTop })));
+  // the slides lean back one behind another: a slanted rail behind them, one length per slide, the lowest down to the floor
+  const zAt = (y) => -0.455 - (y + 0.6) / 12; const yOf = (i) => -0.6 + i * 0.6;
+  SLIDES.forEach((_, i) => { const sl = b.get(`slide${i}`); for (const x of [2.9, 4.3]) {
+    const side = x < 3.6 ? 'L' : 'R'; const top = yOf(i) + 0.2; const bottom = i ? yOf(i - 1) + 0.26 : null;
+    out.push(i ? strut(`slide${i}-rail${side}`, [x, top, zAt(top)], [x, bottom, zAt(bottom)], sl) : rod(`slide${i}-rail${side}`, [x, top, zAt(top)], sl)); } });
+  return out;
+});
+const CARDS = stood(cards, (ps) => {
+  const b = byId(ps); const ch = b.get('chance'); const out = ps.map((p) => (p.id === 'sd' ? floated(p, 'deviation marks drawn across the heaps: a diagram of the spread, not a thing') : p));
+  for (const x of [-3.8, 3.8]) out.push(rod(`chance-post${x < 0 ? 'L' : 'R'}`, [x, hY(100) + 0.02, 0.4], ch));
+  return out;
+});
+const SEALS = stood(seals, (ps) => {
+  const b = byId(ps); const out = [...ps];
+  for (const side of [-1, 1]) {
+    const w = b.get(`wall${side}`); for (const z of [-0.9, 0.1]) out.push(rod(`wall${side < 0 ? 'L' : 'R'}-leg${z < 0 ? 'B' : 'F'}`, [w.pos[0], -1.3, z], w));
+    for (const q of [0, 1, 2]) { const sl = b.get(`seal${side}${q}`); const face = sl.pos[0] + side * 0.125;
+      out.push(strut(`seals-arm-${side < 0 ? 'L' : 'R'}${q}`, [side * 3.45, sl.pos[1], 0], [face + side * 0.01, sl.pos[1], 0], sl, { thick: 0.06 })); }
+  }
+  const st = b.get('strip'); [-2.4, 0, 2.4].forEach((x, i) => out.push(rod(`strip-leg${i}`, [x, x ? -1.59 : -1.62, 0.35 + (x ? 0 : 0.05)], st)));
+  return out;
+});
+
 // ---- rigor ---------------------------------------------------------------------------------------------------------------------
 const PROOFS = {
   'halting.d9.tally': P('over the forty scripted games the tally on the board is the count of the judge\'s wrong calls, column by column, game by game', () => {
@@ -258,9 +305,18 @@ const CAST = [
     'the keyword lever behind each seal is the part a seal picture cannot show, and the warmth comes from the person'),
 ];
 
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  rooms: [[0,[0.03,-0.81,-0.2],10.4], [6.6,[0.53,-0.63,-0.15],10.05], [14.1,[1.07,-0.09,-0.17],9.64], [24.6,[0.62,0.27,-0.01],10.28]],
+  thread: [[0,[0,-0.18,0.05],9.8], [11.8,[0.01,0.2,0.02],9.08]],
+  odometer: [[0,[-0.8,0.9,0],7.4], [17,[0.2,0.9,0],8.6]],
+  cards: [[0,[-0.05,-0.22,0.05],9.6]],
+  seals: [[0,[0.03,-0.05,-0.01],10.4], [6.8,[0,0.4,0],7.8], [12.2,[0.03,-0.05,-0.01],9.6]],
+});
+
 const DIVE = makeDive({
   id: 'ep15d9', title: 'The imitation game',
-  scenes: [rooms, thread, odometer, cards, seals],
+  scenes: phoned([ROOMS, THREAD, ODOMETER, CARDS, SEALS], FRAMES),
   credit: { text: 'Turing test; Computing Machinery and Intelligence; ELIZA, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Turing_test', note: 'A deep dive of episode 15. Captions are original; the forty games are a script, labelled so; every sum, figure and reply is computed (js/core/geb/imitation-cinema.js).' },
   cast: CAST, proofs: PROOFS,
 });

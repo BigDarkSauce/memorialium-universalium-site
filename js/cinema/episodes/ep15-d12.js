@@ -10,6 +10,7 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { halfWidth, OBJECTIONS, GROUPS, DISABILITIES, syllables, metre, SYLLABLE_CHECK, SONNET, quantize, rule30Column, periodOf, TESLER, thinkingAt } from '../../core/geb/turing18-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, textProp, part, P, L } from './ep15-kit.js';
 import { withModels } from '../dive-kit.js';
+import { rod, strut, floated, standing, phonedScenes, FLOOR } from './ep15-stand-m.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -63,8 +64,8 @@ const game = {
       { id: 'screen', kind: 'grid', material: 'iron', channel: 2, solid: s * fade(local, 7.6, 8.4), xs: [SCREEN[0] - 0.02, SCREEN[0] + 0.02], ys: [-1.5, -0.9, -0.3, 0.3, 0.9], z: 0.3, grains: 120 },
       { id: 'tokens', kind: 'spheres', material: 'glass', channel: 2, solid: s * fade(local, 7.8, 8.4, 13.0, 13.8), radius: 0.1, points: [0, 1, 2].map(token), tint: '#9fc4ff', grains: 0 },
       { id: 'typewriter', kind: 'slab', material: 'iron', channel: 2, solid: s, pos: X(DESK, 0, 0.25, 0), size: [1.1, 0.35, 0.7], grains: 200 },
-      { id: 'slips', kind: 'band', material: 'chalk', channel: 1, solid: s, path: [X(BOOTH[0], 0.8, -0.3, 0), [SCREEN[0], -0.9, 0.3], X(DESK, -0.5, 0.3, 0)], width: 0.16, twist: 0, closed: false, grains: 200 },
-      { id: 'slips2', kind: 'band', material: 'chalk', channel: 1, solid: s, path: [X(BOOTH[1], 0.8, -0.3, 0), [SCREEN[0], -0.9, 0.4], X(DESK, -0.5, 0.3, 0.1)], width: 0.16, twist: 0, closed: false, grains: 200 },
+      { id: 'slips', kind: 'band', material: 'chalk', channel: 1, solid: s, path: [X(BOOTH[0], 0.8, -0.3, 0), [SCREEN[0], -0.9, 0.3], X(DESK, -0.56, 0.3, 0)], width: 0.16, twist: 0, closed: false, grains: 200 },
+      { id: 'slips2', kind: 'band', material: 'chalk', channel: 1, solid: s, path: [X(BOOTH[1], 0.8, -0.3, 0), [SCREEN[0], -0.9, 0.4], X(DESK, -0.56, 0.3, 0.1)], width: 0.16, twist: 0, closed: false, grains: 200 },
       { id: 'judge', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.28, points: [X(DESK, 0.9, 0.2, 0)], grains: 60 },
       { id: 'axis', kind: 'bar', material: 'brass', channel: 1, solid: s * fade(local, 14.6, 15.2), a: [barX, y0, 0], b: [barX, y0 + 4, 0], thick: 0.03, grains: 60 },
       { id: 'rate', kind: 'spheres', material: 'gold', channel: 2, solid: s * fade(local, 14.8, 15.4), radius: 0.12, points: [[barX, ry, 0.1]], grains: 0 },
@@ -127,6 +128,8 @@ const word = {
 const GONG = (i) => [-4.0 + i * 1.0, 0.6, 0];
 const TINT = { source: '#d8a050', consequence: '#a0a0a0', limits: '#6fa8dc', medium: '#9fe6c0', regularity: '#c9a0dc', outlier: '#e08060' };
 const strikeAt = (i) => 3.2 + i * 2.8;
+/** Every other gong hangs a hand's breadth forward, so a struck gong swings past its neighbour instead of through it. */
+const GZ = (i) => (i % 2 ? 0.1 : 0);
 const nine = {
   id: 'nine', dur: 31.5, title: 'Nine objections, nine replies',
   beats: [
@@ -149,8 +152,8 @@ const nine = {
     const swing = (i) => { const d = local - strikeAt(i); return d > 0 && d < 2.8 ? 0.35 * Math.sin(d * 7) * Math.exp(-d * 1.2) : 0; };
     return [
       { id: 'beam', kind: 'bar', material: 'iron', channel: 1, solid: s, a: [-4.6, 1.9, -0.1], b: [4.6, 1.9, -0.1], thick: 0.08, grains: 300 },
-      ...OBJECTIONS.map((o, i) => ({ id: `cord${i}`, kind: 'bar', material: 'brass', channel: 1, solid: s, a: [GONG(i)[0], 1.9, 0], b: [GONG(i)[0] + Math.sin(swing(i)) * 0.9, 1.9 - Math.cos(swing(i)) * 0.9, 0], thick: 0.015, grains: 30 })),
-      ...OBJECTIONS.map((o, i) => ({ id: `gong${i}`, kind: 'disc', material: 'brass', channel: 2, solid: s, pos: [GONG(i)[0] + Math.sin(swing(i)) * 1.3, 1.9 - Math.cos(swing(i)) * 1.3, 0], radius: 0.42, thick: 0.06, rot: [0, 0, swing(i)], tint: TINT[o.group], grains: 120 })),
+      ...OBJECTIONS.map((o, i) => ({ id: `cord${i}`, kind: 'bar', material: 'brass', channel: 1, solid: s, a: [GONG(i)[0], 1.9, 0], b: [GONG(i)[0] + Math.sin(swing(i)) * 0.9, 1.9 - Math.cos(swing(i)) * 0.9, GZ(i)], thick: 0.015, grains: 30 })),
+      ...OBJECTIONS.map((o, i) => ({ id: `gong${i}`, kind: 'disc', material: 'brass', channel: 2, solid: s, pos: [GONG(i)[0] + Math.sin(swing(i)) * 1.3, 1.9 - Math.cos(swing(i)) * 1.3, GZ(i)], radius: 0.42, thick: 0.06, rot: [0, 0, swing(i)], tint: TINT[o.group], grains: 120 })),
       ...OBJECTIONS.map((o, i) => textProp(`num${i}`, String(o.n), [GONG(i)[0], 0.0, 0.2], { height: 0.32, material: 'gold', channel: 3, solid: s * fade(local, strikeAt(i), strikeAt(i) + 0.5) })),
       { id: 'mallet', kind: 'spheres', material: 'stone', channel: 2, solid: s * fade(local, 3.0, 3.4), radius: 0.12, points: [[GONG(Math.max(0, Math.min(8, Math.floor((local - 3.2) / 2.8))))[0] - 0.5, 0.6, 0.4]], grains: 0 },
     ];
@@ -206,6 +209,8 @@ const viva = {
 
 // ---- scene 5: the disabilities, sorted ----------------------------------------------------------------------------------------
 const BOWL = (k) => [-3.0 + k * 2.0, -1.2, 0];
+/** How high above a bowl's centre a pebble rests at dx from it: on the bowl's curved floor (radius 0.8, depth 0.25; the kit's bowl). */
+const rest = (dx) => -0.25 * Math.cos(Math.asin(Math.min(1, Math.abs(dx) / 0.8))) + 0.17;
 const kinds = {
   id: 'kinds', dur: 16, title: 'Abilities said to be beyond machines', model: 'our sorting',
   beats: [
@@ -218,7 +223,7 @@ const kinds = {
   shots: [{ at: 0.4, k: 0, dur: 2.8 }],
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const u = ease((local - 4.2) / 2.4);
-    const seen = {}; const where = DISABILITIES.map((d, i) => { const k = KINDS.indexOf(d.kind); seen[k] = (seen[k] ?? 0) + 1; const end = X(BOWL(k), (seen[k] - 2.5) * 0.3, 0.15, 0); const start = [-4.0 + i * 0.9, 1.6, 0]; return start.map((x, d2) => lerp(x, end[d2], u)); });
+    const seen = {}; const where = DISABILITIES.map((d, i) => { const k = KINDS.indexOf(d.kind); seen[k] = (seen[k] ?? 0) + 1; const end = X(BOWL(k), (seen[k] - 2.5) * 0.3, rest((seen[k] - 2.5) * 0.3), 0); const start = [-4.0 + i * 0.9, 1.6, 0]; return start.map((x, d2) => lerp(x, end[d2], u)); });
     return [
       { id: 'bench', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [0, -1.55, 0], size: [8.6, 0.14, 1.8], grains: 400 },
       { id: 'back', kind: 'slab', material: 'iron', channel: 1, solid: s, pos: [0, 0.4, -0.9], size: [8.6, 3.6, 0.08], tint: '#2c2824', grains: 300 },
@@ -350,9 +355,64 @@ const CAST = [
     'a loom only repeats its card; a program\'s surprise is about what its author can foresee, which no cloth shows'),
 ];
 
+// ---- what holds each scene up (ep15-stand-m.js): thin rods on the channel and solidity of what they hold ----------------------
+const byId = (ps) => Object.fromEntries(ps.filter((p) => p.id).map((p) => [p.id, p]));
+const top = (p) => p.pos[1] + p.size[1] / 2; const bottom = (p) => p.pos[1] - p.size[1] / 2 + 0.004;
+/** Four legs under a slab, inset from its corners, down to floorY. */
+const legs4 = (p, { inset = 0.2, floorY = FLOOR } = {}) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz], k) => rod(`${p.id}-leg${k}`, [p.pos[0] + sx * (p.size[0] / 2 - inset), bottom(p), p.pos[2] + sz * (p.size[2] / 2 - inset)], p, { floorY }));
+/** One rod under each ball of a spheres prop, down to floorY. */
+const under = (p, floorY, name = p.id) => p.points.map((q, k) => rod(`${name}-post${p.points.length > 1 ? k : ''}`, X(q, 0, -p.radius + 0.004, 0), p, { floorY }));
+/** An axle post from a gear's hub down to floorY. */
+const axle = (p, floorY) => rod(`${p.id}-post`, [p.pos[0], p.pos[1], p.pos[2]], p, { floorY });
+/** A small foot plate where a post meets a wide top (so the post stands on it, not on a point). */
+const foot = (r, floorY, radius = 0.08) => ({ id: `${r.id.replace(/-post$/, '')}-foot`, kind: 'disc', material: 'iron', tint: '#4a4440', grains: false, channel: r.channel, solid: r.solid,
+  pos: [r.b[0], floorY + 0.01, r.b[2]], radius, thick: 0.02, rot: [Math.PI / 2, 0, 0] });
+/** A lashing round the beam where a cord is tied (a thin ring about the beam's axis). */
+const knot = (id, x, beam, p) => ({ id, kind: 'ring', material: 'brass', grains: false, channel: p.channel, solid: p.solid, pos: [x, beam.a[1], beam.a[2]], radius: beam.thick + 0.015, thick: 0.012, rot: [0, Math.PI / 2, 0] });
+const FENCE_POSTS = [5, 11, 17, 23, 30]; // ring points between the stones' bearings, so no post runs through a stone
+const STAND = {
+  game: (ps) => { const q = byId(ps); const f = top(q.floor);
+    return [...ps.map((p) => (p.id === 'whisker' ? floated(p, 'the 95% band beside the rate: a range drawn as a bar, a diagram')
+      : p.id === 'tokens' ? floated(p, 'typed messages in flight from the booths to the screen') : p)),
+    ...legs4(q.floor),
+    ...[q.curtain0, q.curtain1].flatMap((c) => [-1, 1].map((sz, k) => rod(`${c.id}-post${k}`, [c.pos[0], bottom(c), c.pos[2] + sz * (c.size[2] / 2 - 0.15)], c, { floorY: f }))),
+    ...under({ ...q.woman, solid: q.woman.solid }, f, 'booth1'), ...under({ ...q.woman, points: q.man.points }, f, 'booth0'),
+    ...[-1, 1].map((sx, k) => rod(`typewriter-leg${k}`, [q.typewriter.pos[0] + sx * 0.35, bottom(q.typewriter), q.typewriter.pos[2]], q.typewriter, { floorY: f })),
+    ...under(q.judge, f)]; },
+  word: (ps) => { const q = byId(ps); const g = top(q.ground); const ring = q.fence.paths[0];
+    const post = axle(q.machine, g);
+    return [...ps, ...legs4(q.ground), ...FENCE_POSTS.map((i, k) => rod(`fence-post${k}`, X(ring[i], 0, -q.fence.thick + 0.004, 0), q.fence, { floorY: g })), post, foot(post, g)]; },
+  nine: (ps) => { const { beam, mallet } = byId(ps); const m = mallet.points[0];
+    return [...ps, ...[beam.a[0] + 0.05, beam.b[0] - 0.05].map((x, k) => rod(`beam-post${k}`, [x, beam.a[1] - beam.thick + 0.004, beam.a[2]], beam)),
+      strut('mallet-cord', [m[0], beam.a[1], beam.a[2] + 0.09], X(m, 0, mallet.radius - 0.004, 0), mallet, { thick: 0.015 }), knot('mallet-knot', m[0], beam, mallet),
+      ...ps.filter((p) => /^cord\d$/.test(p.id)).map((p) => knot(`${p.id}-knot`, p.a[0], beam, p))]; },
+  viva: (ps) => { const { rail, metronome } = byId(ps);
+    return [...ps.map((p) => (p.id === 'tickball' ? floated(p, 'the beat marker over the ten slots: a diagram of the metre') : p)),
+      ...[rail.a[0] + 0.05, rail.b[0] - 0.05].map((x, k) => rod(`rail-post${k}`, [x, rail.a[1] - rail.thick + 0.004, rail.a[2]], rail)),
+      rod('metronome-post', X(metronome.a, 0, -metronome.thick + 0.004, 0), metronome)]; },
+  kinds: (ps, local) => { const q = byId(ps); const sorting = ease((local - 4.2) / 2.4) < 1;
+    return [...ps.map((p) => (p.id === 'pebbles' && sorting ? floated(p, 'the ten disabilities laid out in a row to be read, then carried to their bowls: a diagram of the list') : p)), ...legs4(q.bench)]; },
+  revisions: (ps) => { const q = byId(ps); const d = top(q.desk1);
+    return [...ps, ...['desk0', 'desk1', 'desk2', 'desk'].flatMap((k) => legs4(q[k])),
+      ...under(q.laureate, d), axle(q.cjudge, d), ...under(q.pair, d), ...under(q.judge, d), foot(under(q.judge, d)[0], d),
+      rod('lantern-post', [q.lantern.pos[0], q.lantern.pos[1] - q.lantern.radius + 0.004, q.lantern.pos[2]], q.lantern, { floorY: q.judge.points[0][1] + q.judge.radius - 0.004 }),
+      ...['screen-1', 'screen1'].flatMap((k) => [-1, 1].map((sx, j) => rod(`${k}-leg${j}`, [q[k].pos[0] + sx * 0.6, bottom(q[k]), q[k].pos[2]], q[k])))]; },
+};
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  game: [[0,[-0.37,1.37,-0.21],10.4], [4.8,[-0.36,-0.77,0.08],10.4], [15.6,[-0.36,0.03,-0.01],10.4]],
+  word: [[0,[-0.03,0.29,-0.77],10.4], [5,[0.06,-1.21,0.3],10.4]],
+  nine: [[0,[-0.08,1.5,-0.2],10.57], [4,[-0.05,0.18,-0.02],10.4]],
+  viva: [[0,[-0.04,1.62,-0.05],10.03], [4.8,[-0.04,-0.13,0.04],10]],
+  kinds: [[0,[0,1,-0.13],8.5], [5,[0,0.03,-0.01],8.5], [8.8,[0.01,0.04,0],9.75]],
+  surprise: [[0,[0.02,1.3,-0.07],9.81], [5,[-1.65,0.03,0.03],6.5], [8.8,[1,0.03,0.03],7], [16.4,[-1.65,-0.01,0.07],6.5]],
+  revisions: [[0,[-0.05,1.49,-0.12],9.99], [5,[-0.02,-1.12,0.09],10], [15.6,[0.03,-0.67,0.08],10]],
+});
+const SCENES = phonedScenes([game, word, nine, viva, kinds, surprise, revisions].map((s) => (STAND[s.id] ? standing(s, STAND[s.id]) : s)), FRAMES);
+
 const DIVE = makeDive({
   id: 'ep15d12', title: 'Nine objections',
-  scenes: [game, word, nine, viva, kinds, surprise, revisions],
+  scenes: SCENES,
   credit: { text: 'Computing Machinery and Intelligence; Turing test; AI effect, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence', note: 'A deep dive of episode 15. Captions are original; Turing\'s objections and replies are paraphrased; the sonnet line is Shakespeare\'s (public domain); every count is computed (js/core/geb/turing18-cinema.js).' },
   cast: CAST, proofs: PROOFS,
 });

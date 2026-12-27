@@ -9,6 +9,7 @@
 import { solidity } from '../../core/cinema/bodies.js';
 import { isPrime, goldbachWays, factor, threePrimes, primePlusAlmost, sumSearch, differenceSearch, collatz } from '../../core/geb/goldbach-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, part, P, L } from './ep15-kit.js';
+import { rod, strut, floated, standing, phonedScenes, FLOOR } from './ep15-stand-m.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -188,7 +189,7 @@ const wondrous = {
     const drop = k >= C15.steps ? pts.at(-1) : vlerp(pts[k], pts[k + 1], ease(u));
     const candle = (i, h) => ({ id: `candle${i}`, kind: 'bar', material: 'wax', channel: 1, solid: s * (1 - fade(local, 5.4, 6.2)), a: [-2.4 + i * 2.4, -1.8, 0.4], b: [-2.4 + i * 2.4, -1.8 + h, 0.4], thick: 0.16, grains: 160 });
     return [
-      candle(0, 1.6), candle(1, 1.6), { id: 'seal', kind: 'disc', material: 'wax', channel: 1, solid: s * (1 - fade(local, 5.4, 6.2)), pos: [0, -0.1, 0.4], radius: 0.25, thick: 0.12, tint: '#9a2a1e', grains: 40 },
+      candle(0, 1.6), candle(1, 1.6), { id: 'seal', kind: 'disc', material: 'wax', channel: 1, solid: s * (1 - fade(local, 5.4, 6.2)), pos: [0, -0.1, 0.625], radius: 0.25, thick: 0.12, tint: '#9a2a1e', grains: 40 },
       { id: 'whirl', kind: 'water', material: 'water', channel: 1, solid: s * (1 - fade(local, 5.4, 6.2)), pos: [2.4, -1.75, 0.4], radius: 0.8, ripple: [0, 0, local % 1.6, 1], grains: 0 },
       ...pts.slice(0, -1).map((p, i) => ({ id: `ledge${i}`, kind: 'slab', material: 'stone', channel: 2, solid: s * fade(local, 6.0 + i * 0.15, 6.6 + i * 0.15), pos: X(p, FALL.dx / 2, -0.12, 0), size: [FALL.dx, 0.16, 0.7], grains: 50 })),
       { id: 'drop', kind: 'spheres', material: 'water', channel: 3, solid: s * fade(local, 11.0, 11.6), radius: 0.16, points: [X(drop, 0, 0.18, 0)], grains: 0 },
@@ -251,9 +252,39 @@ const CAST = [
     'a candle burns whether or not anything is tested; the test advances only as it looks'),
 ];
 
+// ---- what holds each scene up (ep15-stand-m.js): thin rods on the channel and solidity of what they hold ----------------------
+const byId = (ps) => Object.fromEntries(ps.filter((p) => p.id).map((p) => [p.id, p]));
+const mid = (a, b) => a.map((x, d) => (x + b[d]) / 2);
+const STAND = {
+  sums: (ps) => { const { base, whole, parts } = byId(ps);
+    return [...ps, ...[base.a[0] + 0.2, base.b[0] - 0.2].map((x, k) => rod(`base-post${k}`, [x, base.a[1] - base.thick + 0.004, base.a[2]], base)),
+      rod('whole-post', X(whole.points[0], 0, -whole.radius + 0.004, 0), whole),
+      ...parts.points.map((q, k) => rod(`parts-post${k}`, X(q, 0, -parts.radius + 0.004, 0), parts))]; },
+  nearmiss: (ps) => { const { rope, three } = byId(ps); const r = rope.paths[0];
+    return [...ps, ...[mid(r[3], r[4]), mid(r[26], r[27])].map((q, k) => rod(`rope-post${k}`, X(q, 0, -rope.thick, 0), rope)),
+      ...three.points.map((q, k) => rod(`three-post${k}`, X(q, 0, -three.radius + 0.004, 0), three))]; },
+  tape: (ps) => { const { ruler, tape: band, marks } = byId(ps); const lo = RULER.y - 0.15;
+    return [...ps,
+      ...[RULER.x0 + 0.4, RULER.x0 + RULER.w - 0.4].map((x, k) => strut(`ruler-leg${k}`, [x, lo, -0.02], [x, FLOOR, -0.42], ruler)),
+      ...[1, 10, 19, 28].map((i, k) => rod(`tape-post${k}`, X(band.path[i], 0, -0.01, 0), band)),
+      { id: 'marks-pins', kind: 'tubes', material: 'iron', tint: '#4a4440', grains: false, channel: marks.channel, solid: marks.solid, straight: true, thick: 0.008,
+        paths: marks.points.map((q) => [[q[0], q[1] - 0.28, q[2]], [q[0], q[1] - marks.radius + 0.004, q[2]]]) }]; },
+  wondrous: (ps) => [...ps.map((p) => (p.id === 'drop' ? floated(p, 'a drop in flight down the cascade, thrown up and falling between ledges') : p)),
+    ...ps.filter((p) => /^ledge\d+$/.test(p.id) && p.pos[1] - p.size[1] / 2 > FLOOR + 0.05).map((p) => rod(`${p.id}-post`, [p.pos[0], p.pos[1] - p.size[1] / 2 + 0.004, p.pos[2]], p))],
+};
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  sums: [[0,[-0.25,-0.94,0.04],8.4], [6.4,[-0.25,-1.31,0.07],8.4], [16.6,[-0.25,-0.41,0.04],8.4], [26.6,[0.8,1.8,0.04],6]],
+  nearmiss: [[0,[0.05,0.58,0.02],9.6], [6.2,[0.05,-0.04,0.04],9.6], [16.2,[-0.03,-0.53,0.04],9.6], [21.4,[0,0.3,0.04],5.6], [26.2,[0,-0.4,0.04],5.6]],
+  tape: [[0,[0.04,-0.14,-0.01],10.4], [6.4,[0.34,-0.34,0.02],10.4], [11.8,[0.3,-0.34,0.06],9.4]],
+  coincidence: [[0,[0,-0.22,0.01],9.8], [6.2,[0.27,-0.81,-0.57],9.8], [13.7,[0.45,-0.93,-1.25],9.8], [17.3,[0.32,-1.01,-1.69],9.8]],
+  wondrous: [[0,[-0.09,-1.13,0.09],10.4], [8.8,[-0.12,-0.13,0.28],10.4], [17.4,[-0.12,-0.13,0.28],9.6]],
+});
+const SCENES = phonedScenes([sums, nearmiss, tape, coincidence, wondrous].map((s) => (STAND[s.id] ? standing(s, STAND[s.id]) : s)), FRAMES);
+
 const DIVE = makeDive({
   id: 'ep15d10', title: 'Goldbach, its mirror and the wondrous path',
-  scenes: [sums, nearmiss, tape, coincidence, wondrous],
+  scenes: SCENES,
   credit: { text: 'Goldbach\'s conjecture; Collatz conjecture; Chen\'s theorem, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Goldbach%27s_conjecture', note: 'A deep dive of episode 15. Captions are original; every sum, search, check and path is computed (js/core/geb/goldbach-cinema.js).' },
   cast: CAST, proofs: PROOFS,
 });

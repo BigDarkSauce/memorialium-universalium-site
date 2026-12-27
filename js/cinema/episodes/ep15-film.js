@@ -18,11 +18,13 @@ import { makeFilm } from '../film.js';
 import { PLAY, INDEX, CREDIT } from './ep15-play.js';
 import { createForms, TAPE_Y, HEAD_Y, GEAR_R, GEAR_TEETH, RUN, LOOM_ROWS, TABLE, tableAt, C_ROW_Y, TOPS, TABLETS, SUMS, GLASS, WHIRL, TIMES, COLUMN } from './ep15-forms.js';
 import { HOLD, HOLD_CAMERA } from './ep15-hold.js';
+import { bar, post, floated } from './ep15-stand.js';
 
 /** Deep dive 1: how long the watcher watches at local time (steps), and where its cut stands. */
 export const watchAt = (local) => (local < 5.6 ? 1 : local < 11.0 ? 3 : 6);
 const VERSIONS = ['in words', 'standard', 'step for step', 'cell by cell', 'any mind'];
 const SAMPLE = '--p---q-----'; const SAMPLE_CHECK = wellFormed(SAMPLE);
+const LOOM_TOP = 1.45; // the top of the warp (ep15-forms.js warpPath)
 const RATE = 8; // one-digit products a second, the same for all three hourglasses
 
 const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
@@ -164,12 +166,25 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     }
     return out;
   }
-  const cellBodies = (solid) => Array.from({ length: F.CELLS }, (_, c) => ({ id: `cell${c}`, kind: 'slab', material: 'wax', channel: 3, solid, pos: [F.cellX(F.P_LOW + c), TAPE_Y, -0.02], size: [F.CELL_SIZE, F.CELL_SIZE, 0.12] }));
+  // the squares rest on a thin rail with a post near each end, clear of the step and halt labels under the tape
+  const RAIL_Y = TAPE_Y - F.CELL_SIZE / 2 - 0.03; const RAIL_X = [F.cellX(F.P_LOW) - 0.4, F.cellX(F.P_LOW + F.CELLS - 1) + 0.4];
+  const cellBodies = (solid) => {
+    const held = { channel: 3, solid };
+    return [...Array.from({ length: F.CELLS }, (_, c) => ({ id: `cell${c}`, kind: 'slab', material: 'wax', channel: 3, solid, pos: [F.cellX(F.P_LOW + c), TAPE_Y, -0.02], size: [F.CELL_SIZE, F.CELL_SIZE, 0.12] })),
+      bar('tape-rail', [RAIL_X[0], RAIL_Y, -0.02], [RAIL_X[1], RAIL_Y, -0.02], held, { thick: 0.03 }),
+      ...[-1, 1].map((s) => post(`tape-rail-post${s < 0 ? 'L' : 'R'}`, [s * F.cellX(5), RAIL_Y - 0.03, -0.02], held))];
+  };
+  /** The head's axle pin from the gear's hub out of its back and the post it rides on, behind the tape. */
+  const headStand = (x, solid) => {
+    const held = { channel: 2, solid }; const z = -0.32;
+    return [bar('tape-head-axle', [x, HEAD_Y, 0.05], [x, HEAD_Y, z], held, { thick: 0.04 }), post('tape-head-post', [x, HEAD_Y - 0.04, z], held)];
+  };
   function headBodies(scene, local, solid) {
     const h = headAt(scene, local);
     return [
       { id: 'gear', kind: 'gear', material: 'brass', channel: 2, solid, pos: [h.x, HEAD_Y, 0.05], radius: GEAR_R, teeth: GEAR_TEETH, thick: 0.16, angle: h.turn },
       { id: 'pointer', kind: 'bar', material: 'brass', channel: 2, solid, a: [h.x, HEAD_Y - GEAR_R + 0.05, 0.05], b: [h.x, TAPE_Y + F.CELL_SIZE / 2 + 0.06, 0.05], thick: 0.035 },
+      ...headStand(h.x, solid),
     ];
   }
 
@@ -187,11 +202,16 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       for (const side of [-1, 1]) {
         out.push({ id: `warp${side}`, kind: 'tubes', material: 'thread', channel: 1, solid: s, thick: 0.022, straight: true, paths: Array.from({ length: F.WARP }, (_, j) => F.warpPath(side, j)) });
         F.loomRows(side).forEach((len, r) => { if (len > 0) out.push({ id: `weft${side}-${r}`, kind: 'band', material: 'thread', channel: 1, solid: s, path: F.weftPath(side, r, len, true), width: 0.17, twist: 0, closed: false }); });
+        // the loom's two beams the warp is strung between, and a post at each end of them
+        const held = { channel: 1, solid: s }; const x0 = side * F.LOOM_X; const nm = `thesis-loom${side < 0 ? 'L' : 'R'}`;
+        for (const [k, y] of [['top', LOOM_TOP + 0.03], ['bottom', F.LOOM_BOTTOM - 0.03]]) out.push(bar(`${nm}-beam-${k}`, [x0 - 1.4, y, 0], [x0 + 1.4, y, 0], held, { thick: 0.03 }));
+        for (const e of [-1, 1]) out.push(post(`${nm}-post${e < 0 ? 'L' : 'R'}`, [x0 + e * 1.46, LOOM_TOP + 0.03, 0], held));
       }
     }
     if (scene.id === 'computable') {
       const s = solidity(local, 3.2, scene.dur + 0.4);
       F.abacusFrame().forEach(([a, b], i) => out.push({ id: `ab${i}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a, b, thick: i < 4 ? 0.06 : 0.018 }));
+      for (const e of [-1, 1]) out.push(post(`computable-abacus-leg${e < 0 ? 'L' : 'R'}`, [e * (F.AB.right + 0.4), F.AB.bottom - 0.06, 0], { channel: 2, solid: s }));
       const { k, u } = shotPhase(scene, local); const pass = Math.max(0, k); const prev = Math.max(0, pass - 1); const w = k >= 1 ? u : 1;
       const at = (wire, b) => { const p = F.abacusBead(wire, 3, 4, b, prev); const q = F.abacusBead(wire, 3, 4, b, pass); return p.map((x, d) => lerp(x, q[d], w)); };
       const pts = [...Array.from({ length: 7 }, (_, b) => at('out', b)), ...Array.from({ length: 4 }, (_, b) => at('bound', b))];
@@ -203,6 +223,9 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       TABLETS.forEach((t, i) => {
         out.push({ id: `tablet${i}`, kind: 'slab', material: 'chalk', channel: 3, solid: s, pos: [t.pos[0], t.pos[1], 0], size: t.size });
         out.push({ id: `tablet-text${i}`, kind: 'text', text: VERSIONS[i], font: 'serif', material: i <= lit ? 'gold' : 'iron', channel: 3, solid: s, pos: [t.pos[0], t.pos[1], t.size[2] / 2 + 0.11], height: 0.32 });
+        // each tablet stands on the one below on two short studs, where the two overlap
+        if (i > 0) { const lo = TABLETS[i - 1]; const y0 = lo.pos[1] + lo.size[1] / 2; const y1 = t.pos[1] - t.size[1] / 2; const xm = (t.pos[0] + lo.pos[0]) / 2;
+          for (const e of [-1, 1]) out.push(bar(`versions-stud${i}-${e < 0 ? 'l' : 'r'}`, [xm + e * 0.4, y0, 0], [xm + e * 0.4, y1, 0], { channel: 3, solid: s })); }
       });
     }
     if (scene.id === 'steps') {
@@ -225,13 +248,18 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     if (scene.id === 'decider' || scene.id === 'contrary') {
       const s = scene.id === 'decider' ? solidity(local, 3.2, scene.dur + 2) : solidity(local, -2, scene.dur + 0.4);
       out.push({ id: 'grid', kind: 'grid', material: 'iron', channel: 1, solid: s, xs: F.gridXs, ys: [...F.gridYs].reverse(), z: -0.1, thick: 0.02 });
+      for (const x of [F.gridXs[0], F.gridXs.at(-1)]) out.push(post(`${scene.id}-grid-leg${x < 0 ? 'L' : 'R'}`, [x, F.gridYs.at(-1) - 0.022, -0.1], { channel: 1, solid: s }));
       const pts = (v) => TABLE.flatMap((row, i) => row.flatMap((d, j) => (d === v ? [tableAt(i, j)] : [])));
-      out.push({ id: 'halts', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: 0.19, points: pts(1) });
-      out.push({ id: 'forever', kind: 'spheres', material: 'stone', channel: 3, solid: s, radius: 0.17, points: pts(0) });
+      const TABLE_WHY = 'the decider\'s answers, one bead in each cell of the table: a diagram of program by input, not a rack';
+      out.push(floated({ id: 'halts', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: 0.19, points: pts(1) }, TABLE_WHY));
+      out.push(floated({ id: 'forever', kind: 'spheres', material: 'stone', channel: 3, solid: s, radius: 0.17, points: pts(0) }, TABLE_WHY));
     }
     if (scene.id === 'knot') {
       const s = solidity(local, 3.8, scene.dur + 0.4);
       out.push({ id: 'knot', kind: 'tubes', material: 'thread', channel: 1, solid: s, thick: 0.07, paths: [F.knotPath] });
+      // two thin struts from low on the knot out to the floor, wide of the word under it
+      for (const e of [-1, 1]) { const p = F.knotAt(Math.PI + e * 0.5); const top = [p[0], p[1] - 0.07, p[2]];
+        out.push(bar(`knot-strut${e < 0 ? 'L' : 'R'}`, top, [top[0] + Math.sign(top[0]) * 0.9, -1.9, top[2]], { channel: 1, solid: s })); }
       const u = 0.55 * Math.max(0, local - 4.8); // the question runs round the knot and comes back to C
       out.push({ id: 'question', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: 0.17, points: [F.knotAt(u)] });
     }
@@ -245,12 +273,14 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     return {
       from: F.get(`tape:two:${prev}`), to: F.get(`tape:two:${k}`), fromKey: `tape:two:${prev}`, toKey: `tape:two:${k}`,
       mix: u, lift: 0.3, stagger: 0.1, jitter: 1, time, size: 6, glow: 1,
-      camera: drift(HOLD_CAMERA, time, 0.5),
+      // the phone frames the squares the head walks over (cells -4 to 0), the step count on the left and the state above
+      camera: { ...drift(HOLD_CAMERA, time, 0.5), phone: { look: [-2.2, 0.5, 0], span: 6.8, weight: 1, hold: true } },
       labels: [{ id: 'state', text: b.state === 'H' ? 'halt' : `state ${b.state}`, at: [x, HEAD_Y + GEAR_R + 0.45, 0], tone: 'gold', size: 'md', alpha: 1 },
         { id: 'step', text: `step ${k}`, at: [F.cellX(-4), TAPE_Y - 0.95, 0], tone: 'light', size: 'sm', alpha: 1 }],
       bodies: [...cellBodies(1), ...markBodies(k, u, 1),
         { id: 'gear', kind: 'gear', material: 'brass', channel: 2, solid: 1, pos: [x, HEAD_Y, 0.05], radius: GEAR_R, teeth: GEAR_TEETH, thick: 0.16, angle: ((prev + (k - prev) * e) * Math.PI * 2) / GEAR_TEETH },
-        { id: 'pointer', kind: 'bar', material: 'brass', channel: 2, solid: 1, a: [x, HEAD_Y - GEAR_R + 0.05, 0.05], b: [x, TAPE_Y + F.CELL_SIZE / 2 + 0.06, 0.05], thick: 0.035 }],
+        { id: 'pointer', kind: 'bar', material: 'brass', channel: 2, solid: 1, a: [x, HEAD_Y - GEAR_R + 0.05, 0.05], b: [x, TAPE_Y + F.CELL_SIZE / 2 + 0.06, 0.05], thick: 0.035 },
+        ...headStand(x, 1)],
     };
   }
 

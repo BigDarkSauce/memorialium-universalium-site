@@ -13,6 +13,7 @@
 import { held, effectAt, canon, cycleIn, replicate, partner } from '../../core/geb/replication-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, rowX, fadeIn, ease, tintOf } from './ep14-parts.js';
+import { rod, under, pin, stood, lowRod, backRods, standBy, phonedPlay } from './ep14-stand-d.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Stone, rope and sand',
@@ -43,12 +44,12 @@ const AR = 3.2; const AC = [0, -1.9, 0];
 const stoneAt = (i) => { const a = Math.PI - (i + 0.5) * (Math.PI / CHAIN.length); return [AC[0] + AR * Math.cos(a), AC[1] + AR * Math.sin(a), 0, a]; };
 const archSet = {
   layout: (local) => {
-    const fall = ease((local - 21.0) / 2.0);
+    const fall = ease((local - 21.0) / 2.0); const topple = ease((local - 21.0) / 0.7); // neighbours topple apart, front and back
     return [
       ...[...CHAIN].map((c, i) => {
         const [x, y, z, a] = stoneAt(i); const gone = (i === PIER && local > 12.4 && local < 18.4) || (i === KEY && local > 18.4);
         const drop = local > 18.4 && i !== KEY ? fall * (1.2 + 0.4 * Math.abs(Math.cos(a))) * (1 - Math.abs(i - KEY) / CHAIN.length) : 0;
-        return { id: `st${i}`, kind: 'slab', material: c === 'H' ? 'stone' : 'chalk', channel: 2, pos: [x, y - drop * 1.6, z], rot: [0, 0, a - Math.PI / 2 + drop * 0.4 * (i < KEY ? 1 : -1)], size: [0.46, 0.62, 0.7], g: 40, alpha: gone ? 0 : 1 };
+        return { id: `st${i}`, kind: 'slab', material: c === 'H' ? 'stone' : 'chalk', channel: 2, pos: [x, y - drop * 1.6, z + (drop > 0 ? (i % 2 ? -0.46 : 0.3) * topple : 0)], rot: [0, 0, a - Math.PI / 2 + drop * 0.4 * (i < KEY ? 1 : -1)], size: [0.46, 0.62, 0.7], g: 40, alpha: gone ? 0 : 1 };
       }),
       { id: 'grit', kind: 'cloud', material: 'sand', body: false, g: 300, from: 2, points: (j, count) => { const [x, y] = stoneAt(KEY); return [x + ((j * 0.37) % 1 - 0.5) * 0.8, y - 0.4 - 2.6 * ((j * 0.61) % 1), ((j * 0.13) % 1 - 0.5) * 0.6]; } },
       ...plate('tbl1', 'context-free sum: each part a fixed share (the game)', [0, 3.0, 0], { height: 0.2, pad: 0.12, from: 2, alpha: fadeIn(local, 24.0, 24.6) }),
@@ -62,8 +63,8 @@ const archSet = {
       ...[...CHAIN].map((c, i) => { const [x, y, , a] = stoneAt(i); return { id: `e${i}`, text: `${EFFECTS[i]}`, at: [x + 0.62 * Math.cos(a), y + 0.62 * Math.sin(a), 0.4], tone: EFFECTS[i] ? 'gold' : 'dim', lang: 'zxx', alpha: live(6.0 + i * 0.08, 18.0) }; }),
       { id: 'rule', text: 'our toy rule: a residue is held when both neighbours bind (dark stone binds, pale does not)', at: [0, 2.6, 0.3], tone: 'light', alpha: live(1.4, 11.8) },
       { id: 'num', text: 'number at each stone: how much changing it alone changes the whole', at: [0, 2.15, 0.3], tone: 'gold', alpha: live(6.4, 11.8) },
-      { id: 'pier', text: `pier stone removed: the whole changes by ${EFFECTS[PIER]}`, at: [-2.6, -2.2, 0.3], tone: 'light', size: 'md', alpha: live(12.8, 18.2) },
-      { id: 'key', text: `keystone (${AMINO[KEY % 20]} at ${KEY + 1}): changes it by ${EFFECTS[KEY]}, the most`, at: [0, 2.6, 0.3], tone: 'ember', size: 'md', alpha: live(18.8, 23.6) },
+      { id: 'pier', text: `pier stone removed: the whole changes by ${EFFECTS[PIER]}`, at: [0, -0.9, 0.3], tone: 'light', size: 'md', alpha: live(12.8, 18.2) },
+      { id: 'key', text: `keystone (${AMINO[KEY % 20]} at ${KEY + 1}): changes it by ${EFFECTS[KEY]}, the most`, at: [0, 3.45, 0.3], tone: 'ember', size: 'md', alpha: live(18.8, 23.6) },
       { id: 'brk', text: 'an arch does no chemistry and acts on nothing', at: [0, -2.3, 0.3], tone: 'dim', alpha: end(28.0) },
     ];
   },
@@ -76,10 +77,10 @@ const ropeSet = {
     const t = Math.max(0, local - 3.6);
     return [
       { id: 'spool', kind: 'disc', material: 'brass', channel: 2, pos: [-4.6, 1.8, 0], radius: 0.5, thick: 0.4, g: 160, to: 1 },
-      { id: 'master', kind: 'tubes', material: 'thread', channel: 1, straight: true, paths: [[[-4.6, 1.8, 0], [4.4, 1.8, 0]]], thick: 0.05, g: 200, to: 1 },
+      { id: 'master', kind: 'tubes', material: 'thread', channel: 1, straight: true, paths: [[[-4.1, 1.8, 0], [4.4, 1.8, 0]]], thick: 0.05, g: 200, to: 1 },
       ...[0, 1, 2, 3, 4].flatMap((p) => [
         { id: `pol${p}`, kind: 'gear', material: 'brass', channel: 2, pos: [PX(p), 1.8, 0.15], radius: 0.22, teeth: 9, angle: -t * 2, thick: 0.1, g: 70, to: 1 },
-        { id: `yarn${p}`, kind: 'tubes', material: 'thread', channel: 1, straight: true, paths: [[[PX(p), 1.6, 0], [PX(p) + 0.3, -1.9, 0]]], thick: 0.025, g: 90, to: 1 },
+        { id: `yarn${p}`, kind: 'tubes', material: 'thread', channel: 1, straight: true, paths: [[[PX(p), 1.6, -0.08], [PX(p) + 0.3, -1.9, -0.08]]], thick: 0.025, g: 90, to: 1 },
         ...[0, 1, 2, 3, 4, 5].map((r) => {
           const start = CANON[p][r]; const made = Math.max(0, Math.min(1, (t - start) / 3.0)); const base = [PX(p) + 0.05 * r, RY(r), 0];
           return { id: `cord${p}-${r}`, kind: 'bar', material: 'gold', channel: 3, a: base, b: [base[0] + 0.05 + 0.65 * made, base[1], 0.05], thick: 0.035, g: 14, to: 1 };
@@ -104,7 +105,7 @@ const ropeSet = {
       { id: 'pol', text: 'RNA polymerases, staggered', at: [0, 2.3, 0.2], tone: 'gold', alpha: live(2.0, 13.6) },
       { id: 'rib', text: 'ribosomes on each message', at: [4.6, 0.4, 0.2], tone: 'light', alpha: live(5.8, 13.6) },
       { id: 'st', text: `start times p·${2.0} + r·${0.7} s: ${CANON.flat().length} cords, all identical`, at: [0.6, 2.75, 0.2], tone: 'gold', alpha: live(8.0, 13.6) },
-      ...['primary', 'secondary: α-helix', 'tertiary: the fold', 'quaternary: chains together'].map((w, k) => ({ id: `lv${k}`, text: w, at: [[-3.3, -1.2, 1.0, 3.5][k], -0.6, 0.2], tone: 'gold', alpha: live(15.2 + k * 0.5, 21.8) })),
+      ...['primary', 'secondary: α-helix', 'tertiary: the fold', 'quaternary: chains together'].map((w, k) => ({ id: `lv${k}`, text: w, at: [[-3.3, -1.2, 1.0, 3.5][k], k % 2 ? -1.05 : -0.6, 0.2], tone: 'gold', alpha: live(15.2 + k * 0.5, 21.8) })),
       { id: 'cy', text: `cycle found: ${CYCLE.join(' → ')}`, at: [0, -1.4, 0.3], tone: 'ember', size: 'md', alpha: end(22.4) },
       { id: 'first', text: 'the first spinner: dark', at: [3.6, -1.9, 0.3], tone: 'dim', alpha: end(26.4) },
       { id: 'ext', text: 'later finding (outside the book): the ribosome\'s core is RNA, a clue to an RNA world', at: [0, 2.6, 0.3], tone: 'dim', alpha: end(28.0) },
@@ -155,9 +156,32 @@ const crewSet = {
   },
 };
 
-const SETS = { arch: archSet, ropewalk: ropeSet, crew: crewSet };
+// ---- what holds the sets up (ep14-stand-d.js): rods behind plates, under the spool, the models and the dark spinner ------
+const MOLECULE = 'a molecule in the cell\'s water: nothing holds it, it drifts';
+// the plates' rods stand just behind them, in the gap the fallen stones leave (toppled front and back)
+const archStood = stood(archSet, (ps) => standBy(ps, [[/^tbl\d-plate$/, (p) => backRods(`arch-${p.id.replace('-plate', '')}`, p)]]));
+const ropeStood = stood(ropeSet, (ps) => standBy(ps, [
+  ['spool', (p) => [rod('ropewalk-spool-post', [p.pos[0], p.pos[1] - 0.25, p.pos[2] - 0.215], p)]], // behind the spool's back face
+  [/^lv\d$/, (p) => lowRod(`ropewalk-${p.id}-rod`, p)],
+  ['dark', (p) => pin('ropewalk-dark', p)],
+  [/^cy\d-plate$/, (p) => backRods(`ropewalk-${p.id.replace('-plate', '')}`, p)],
+]));
+const crewStood = stood(crewSet, (ps) => standBy(ps, [
+  ['chan', () => 'a channel cut in a plain of sand, and the sand is grains'],
+  ['drops', () => 'drops of water running along the channel'],
+  [/^(ot|ob|nt|nb)\d$/, () => MOLECULE],
+  [/^(helicase|polymerase|ligase)$/, () => 'an enzyme in the cell\'s water, working along the ladder'],
+  [/^(sup|cas)\d-plate$/, (p) => backRods(`crew-${p.id.replace('-plate', '')}`, p)],
+]));
+const SETS = { arch: archStood, ropewalk: ropeStood, crew: crewStood };
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  arch: [[0, [0.03,1.34,-0.09],8.42], [6.4, [0.06,-0.1,0],8.53], [19.4, [-0.04,-0.47,0.05],8.85], [26.3, [-0.01,-0.07,0.04],8.54]],
+  ropewalk: [[0, [-0.35,1.23,-0.02],9.7], [6.4, [-0.35,0.04,0.02],9.7], [17.5, [-0.06,-0.5,-0.01],9.51], [22.2, [0,0.19,-0.03],8.55], [27.2, [0.31,0.02,-0.03],8.45]],
+  crew: [[0, [0.04,0.8,-0.22],9.28], [6.6, [0,-0.68,0.08],8.86], [15.4, [0.02,0.01,0.04],8.85], [23.4, [0.16,0.31,0.01],7.78]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep14d7',
   title: 'Arches, rope walks and repair crews',
   scenes: [
@@ -201,7 +225,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 12.4, dur: 2.0, lift: 0.5, stagger: 0.4 }, { at: 22.4, dur: 2.0, lift: 0.5, stagger: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('context-dependent function', 'arch', 'stone', 'arch', 'a residue\'s effect depends on its neighbours, not on itself alone', 'an arch whose keystone matters more than a pier stone', 'replication.arch',

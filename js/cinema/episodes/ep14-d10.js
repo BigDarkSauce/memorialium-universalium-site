@@ -14,6 +14,7 @@ import { withModels } from '../dive-kit.js';
 import { playCard, ringBell, autocorr, grooveLength, permutations } from '../../core/geb/replication-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, fadeIn, ease, lerp3 } from './ep14-parts.js';
+import { stood, holdUp, under, pin, rod, span, bounds, zeroLine, phonedPlay, FLOOR } from './ep14-stand-g.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Players, keys and drift',
@@ -57,7 +58,7 @@ const doorSet = {
       { id: 'table', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.3, 0], size: [9.4, 0.2, 2.2], g: 300, to: 2 },
       { id: 'rail', kind: 'bar', material: 'brass', channel: 2, a: [2.6, 1.65, 0], b: [4.2, 1.65, 0], thick: 0.05, g: 40, to: 1 },
       { id: 'box', kind: 'slab', material: 'brass', channel: 2, pos: [-2.6, -0.7, 0], size: [2.0, 1.0, 1.0], g: 200, to: 1 },
-      { id: 'drum', kind: 'disc', material: 'brass', channel: 2, pos: [-2.6, -0.1, 0.3], radius: 0.35, thick: 1.6, rot: [0, Math.PI / 2, local * 0.5], g: 160, to: 1 },
+      { id: 'drum', kind: 'disc', material: 'brass', channel: 2, pos: [-2.6, 0.15, 0.3], radius: 0.35, thick: 1.6, rot: [0, Math.PI / 2, local * 0.5], g: 160, to: 1 },
       { id: 'card', kind: 'slab', material: 'chalk', channel: 2, pos: [-2.6, 0.75, 0.5], size: [2.6, 0.4, 0.03], rot: [-0.3, 0, 0], g: 120, to: 1 },
       { id: 'holes', kind: 'spheres', material: 'gold', channel: 3, radius: 0.07, g: 60, to: 1, points: [...CARD].map((h, i) => (h === '1' ? [-3.7 + i * 0.32, 0.78, 0.56] : null)).filter(Boolean), alpha: 1 },
       { id: 'lit', kind: 'spheres', material: 'gold', channel: 3, radius: 0.12, g: 30, to: 1, points: (() => { const q = [...CARD].map((h, i) => (h === '1' && i < playing ? [-3.7 + i * 0.32, 1.35, 0.5] : null)).filter(Boolean); return q.length ? q : [[-3.7, 1.35, 0.5]]; })(), alpha: [...CARD].slice(0, playing).includes('1') ? 1 : 0 },
@@ -73,7 +74,7 @@ const doorSet = {
     const p = CARDS.filter((c) => followsPositions(playCard, c)).length; const b = CARDS.filter((c) => followsPositions(ringBell, c)).length;
     return [
       { id: 'pc', text: `${p} of 24 cards: the player follows the card hole by hole`, at: [-2.4, 2.2, 0.3], tone: 'gold', alpha: live(5.0, 11.8) },
-      { id: 'bc', text: `the bell: ${b} of 24; it plays its stored tune`, at: [3.2, 2.2, 0.3], tone: 'light', alpha: live(7.4, 11.8) },
+      { id: 'bc', text: `the bell: ${b} of 24; it plays its stored tune`, at: [3.2, 2.65, 0.3], tone: 'light', alpha: live(7.4, 11.8) },
       ...CRITERIA.map((c, r) => ({ id: `cr${r}`, text: c, at: [-2.6, 1.5 - r * 0.62, 0.6], tone: 'light', alpha: live(12.4 + r * 0.3, 19.8) })),
       ...Object.keys(TICKS).map((d, c) => ({ id: `dv${c}`, text: d, at: [0.2 + c * 1.5, 2.2, 0.6], tone: 'gold', size: 'md', alpha: live(12.2, 19.8) })),
       { id: 'mid', text: 'a third kind: output that builds the next player (DNA), half-ticked', at: [0, -1.9, 0.3], tone: 'ember', alpha: live(15.6, 19.8) },
@@ -91,7 +92,7 @@ const keySet = {
       { id: 'stone', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.4, 0], size: [5.0, 0.4, 2.0], g: 300, to: 1 },
       { id: 'bow', kind: 'disc', material: 'iron', channel: 2, pos: [-1.6, -0.6, 0.2], radius: 0.45, thick: 0.12, g: 120, to: 1 },
       { id: 'shaft', kind: 'bar', material: 'iron', channel: 2, a: [-1.15, -0.6, 0.2], b: [1.4, -0.6, 0.2], thick: 0.08, g: 100, to: 1 },
-      ...CUTS.map((h, k) => ({ id: `ward${k}`, kind: 'slab', material: 'iron', channel: 2, pos: [0.0 + k * 0.32, -0.6 - h / 2 - 0.06, 0.2], size: [0.2, h, 0.08], g: 24, to: 1 })),
+      ...CUTS.map((h, k) => ({ id: `ward${k}`, kind: 'slab', material: 'iron', channel: 2, pos: [0.0 + k * 0.32, -0.6 - h / 2 - 0.085, 0.2], size: [0.2, h, 0.08], g: 24, to: 1 })),
       ...CUTS.map((h, k) => ({ id: `pin${k}`, kind: 'bar', material: 'brass', channel: 3, a: [0.0 + k * 0.32, 0.9 - (1 - fit) * 0.6, 0.2], b: [0.0 + k * 0.32, 0.9 + 0.5 - h, 0.2], thick: 0.06, g: 30, to: 1, alpha: fit })),
       { id: 'callA', kind: 'bar', material: 'brass', channel: 3, a: [0.64 - 0.2, 0.3, 0.6], b: [0.64 - 0.2, -1.2, 0.6], thick: 0.03, g: 40, to: 1 },
       { id: 'callB', kind: 'bar', material: 'brass', channel: 3, a: [0.64 + 0.2, 0.3, 0.6], b: [0.64 + 0.2, -1.2, 0.6], thick: 0.03, g: 40, to: 1 },
@@ -150,8 +151,59 @@ const bottleSet = {
 };
 
 const SETS = { doorbell: doorSet, key: keySet, bottle: bottleSet };
+
+// What holds it all up (ep14-stand-g.js): legs under the table and the stone, posts at the rail's ends, a stem under the
+// button and the key's bow, rods between the stacked tick tiles, the spectrum's plates on posts along its line, the
+// ciphertext plates on rods, and a thin zero line behind each plotted signal; on the channel and timing of what they hold.
+const TABLE_TOP = -1.2;
+const TICK_ROWS = 4;
+const tickRules = Object.fromEntries(Object.keys(TICKS).flatMap((_, c) => Array.from({ length: TICK_ROWS }, (_, r) => [`tk${c}${r}-plate`, (p) => {
+  const { lo, c: mid } = bounds(p); const below = r + 1 < TICK_ROWS ? bounds(tickPlate(c, r + 1)).hi[1] : TABLE_TOP;
+  const foot = r + 1 < TICK_ROWS ? [] : [{ ...rod(`door-tick${c}-foot`, [mid[0] - 0.2, TABLE_TOP + 0.022, mid[2]], p), b: [mid[0] + 0.2, TABLE_TOP + 0.022, mid[2]] }];
+  return [span(`door-tick${c}${r}-rod`, mid[0], mid[2], lo[1], below, p), ...foot];
+}])));
+function tickPlate(c, r) { return plate(`tk${c}${r}`, TICKS[Object.keys(TICKS)[c]][r], [0.2 + c * 1.5, 1.5 - r * 0.62, 0.6], { height: 0.3, pad: 0.08, slab: 'chalk', ink: 'iron', from: 1, to: 2 })[0]; }
+const LINE_TOP = -0.3 + 0.04;
+const spRules = Object.fromEntries([0, 1, 2, 3, 4].map((k) => [`sp${k}-plate`, (p) => { const { lo, c } = bounds(p); return [span(`door-spectrum${k}-post`, c[0], c[2], lo[1], LINE_TOP, p)]; }]));
+const STACK = [['ct', 'lg', 1.8], ['lg', 'sh', 2.5], ['sh', null, 2.5]];
+const keyRules = Object.fromEntries(STACK.map(([a, b, x]) => [`${a}-plate`, (p) => {
+  const bottom = b ? bounds({ ...p, ...BYID.key[`${b}-plate`] }).hi[1] : FLOOR;
+  return [-x, x].map((dx, k) => span(`key-${a}-rod${k}`, dx, p.pos[2], bounds(p).lo[1], bottom, p));
+}]));
+const BYID = { key: Object.fromEntries(keySet.layout(20).filter((q) => /-plate$/.test(q.id)).map((q) => [q.id, q])) };
+const SHORE = 'stones of the shore standing in the shallows: their bed lies under the water';
+const DRIFT = 'drifts on the sea: the scene is its drift to the shore';
+const STOOD = {
+  doorbell: stood(SETS.doorbell, (ps) => holdUp(ps, {
+    table: (p) => under('door-table', p, { spread: 0.44 }),
+    rail: (p) => [2.65, 4.15].map((x, k) => rod(`door-rail-post${k}`, [x, 1.6, 0], p, { floorY: TABLE_TOP })),
+    button: (p) => pin('door-button', p, { floorY: TABLE_TOP }),
+    card: (p) => [-3.75, -1.45].map((x, k) => rod(`door-card-post${k}`, [x, 0.56, 0.56], p, { floorY: TABLE_TOP })),
+    lit: () => 'the notes sounding: a lit bead rises over each hole as the player reads it',
+    line: (p) => [-4.5, 4.5].map((x, k) => rod(`door-line-post${k}`, [x, -0.34, 0], p)),
+    ...tickRules, ...spRules,
+  })),
+  key: stood(SETS.key, (ps) => holdUp(ps, {
+    stone: (p) => under('key-stone', p, { spread: 0.4 }),
+    bow: (p) => pin('key-bow', p, { floorY: TABLE_TOP }),
+    ...Object.fromEntries(CUTS.map((_, k) => [`pin${k}`, () => 'the lock rebuilt from the wards: a drawing of its pins, with no body of its own'])),
+    ...keyRules,
+  })),
+  bottle: stood(SETS.bottle, (ps) => {
+    const out = holdUp(ps, { shore: () => SHORE, bottle: () => DRIFT, neck: () => DRIFT, disc: () => DRIFT, groove: () => DRIFT });
+    const m0 = ps.find((q) => q.id === 'm0'); if (!m0) return out;
+    return [...out, ...zeroLine('bottle-motif-zero', -4.2, 4.1, 1.0, -0.05, m0), ...zeroLine('bottle-chance-zero', -4.1, 4.0, -0.8, -0.05, ps.find((q) => q.id === 'r0'))];
+  }),
+};
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay). The
+// spectrum is wider than a legible phone frame: its left half with the first caption, its right half with the next.
+const PHONE = Object.freeze({
+  doorbell: [[0, [0.03, 1.58, -0.14], 9.6], [6.4, [0.06, -0.07, 0.01], 9.6], [21.0, [-2.3, 0.35, 0], 6.2], [26.0, [2.3, 0.35, 0], 6.2]],
+  key: [[0, [0.05, 1.17, -0.07], 9], [6.4, [0.05, -0.82, 0.09], 9.05], [11.6, [0.01, -0.32, 0.03], 9.16]],
+  bottle: [[0, [0.02, 0.99, -0.23], 9.6], [6.4, [0.04, -0.89, 0.09], 9.6], [16.4, [-0.04, 0.08, 0.04], 9.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep14d10',
   title: 'Jukeboxes, keys and a record in space',
   scenes: [
@@ -193,7 +245,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 15.4, dur: 2.2, lift: 0.5, stagger: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('revelation and triggering', 'music box', 'brass', 'doorbell', 'a player whose output follows its input versus a bell that plays what it stores', 'a card player beside a doorbell and its chime', 'replication.jukebox',
@@ -236,7 +288,7 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive placed in episode 14 until the station "the location of meaning" has its own episode. Captions are original; the devices, the cipher and its language, the signals and the groove are computed; the ticks are our reading of the chapter.',
 });
 
-const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({

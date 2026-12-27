@@ -11,6 +11,7 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { colony, shortShare, firing, NEURONS } from '../../core/geb/minds-cinema.js';
 import { multiplySteps, soup, divergence, WORLD, reach } from '../../core/geb/church-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, part, P, L } from './ep15-kit.js';
+import { rod, down, floated, phoned } from './ep15-stand-j.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -54,6 +55,8 @@ const anthill = {
       { id: 'sugar', kind: 'cloud', material: 'salt', grains: 600, glow: 1.2, at: (j, g) => { const r = 0.6 * Math.sqrt(g(1)); const an = g(2) * Math.PI; return X(FOOD, r * Math.cos(an), r * Math.sin(an) * 0.7, (g(3) - 0.5) * 0.6); } },
       { id: 'short', kind: 'band', material: 'thread', channel: 1, solid: s, path: PATH('S'), width: 0.14, twist: 0, closed: false, tint: scentHex(sum('S')), grains: 300 },
       { id: 'long', kind: 'band', material: 'thread', channel: 1, solid: s, path: PATH('L'), width: 0.14, twist: 0, closed: false, tint: scentHex(sum('L')), grains: 400 },
+      // both branches are laid on thin posts down to the floor, where the ants walk them
+      ...['S', 'L'].flatMap((br) => [0.3, 0.7].map((u, q) => down(`anthill-${br === 'S' ? 'short' : 'long'}-post${q}`, branchAt(br, u), { channel: 1, solid: s }))),
       { id: 'ants', kind: 'spheres', material: 'stone', channel: 2, solid: s * fade(local, 2.6, 3.4), radius: 0.085, points: ants.length ? ants : [NEST], tint: '#5a3a26', grains: 0 },
     ];
   },
@@ -89,13 +92,17 @@ const levels = {
     const top = ['puns', 'chess blunders', 'forgotten names'];
     return [
       ...[0, 1, 2].map((i) => ({ id: `pane${i}`, kind: 'slab', material: 'glass', channel: 1, solid: s * 0.7, pos: PANE(i), size: [4.6, 0.08, 2.2], grains: 300 })),
+      // the three panes stand one above another on thin corner posts; the gear turns on a thin post on the bottom pane
+      ...[0, 1, 2].flatMap((i) => [[-2.2, -1.0], [2.2, -1.0], [-2.2, 1.0], [2.2, 1.0]].map(([dx, dz], k) => rod(`levels-pane${i}-post${k}`,
+        X(PANE(i), dx, -0.04, dz), i ? X(PANE(i - 1), dx, 0.04, dz) : [PANE(0)[0] + dx, -1.9, dz], { channel: 1, solid: s * 0.7 }))),
+      rod('gear-post', X(PANE(0), 0, 0.5, -0.8), X(PANE(0), 0, 0.04, -0.8), { channel: 2, solid: s }),
       { id: 'gear', kind: 'gear', material: 'brass', channel: 2, solid: s, pos: X(PANE(0), 0, 0.5, -0.8), radius: 0.4, teeth: 10, angle: stepAt(local) * 0.628, thick: 0.12, grains: 200 },
       { id: 'fired', kind: 'spheres', material: 'gold', channel: 2, solid: s * (on(0).length + on(1).length ? 1 : 0), radius: 0.11, points: [...on(0).map((i) => ringAt(0, i)), ...on(1).map((i) => ringAt(1, i))].concat([]), grains: 0 },
       { id: 'quiet', kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.1, points: [...off(0).map((i) => ringAt(0, i)), ...off(1).map((i) => ringAt(1, i)), X(PANE(0), 0, -9, 0)], grains: 200 },
       ...['dog', 'broom', 'bulb'].map((w, i) => textProp(`sym${i}`, w, X(PANE(1), -1.4 + i * 1.4, 0.3, 0), { height: 0.3, font: 'serif', material: 'chalk', channel: 3, solid: s })),
       ...top.map((w, i) => textProp(`top${i}`, w, X(PANE(2), -1.75 + i * 1.75, 0.3, 0.3 - 0.3 * i), { height: 0.22, font: 'serif', material: 'gold', channel: 3, solid: s })),
       ...ULAM.map((w, i) => textProp(`ulam${i}`, w, [3.3, -1.0 + i * 0.95, 0.3], { height: 0.28, font: 'serif', material: 'chalk', channel: 3, solid: s * fade(local, 0.6 + i * 1.0, 1.4 + i * 1.0) })),
-      ...[0, 1, 2].map((i) => ({ id: `rung${i}`, kind: 'bar', material: 'root', channel: 1, solid: s, a: [2.2, -0.6 + i * 0.95, 0.2], b: [4.4, -0.6 + i * 0.95, 0.2], thick: 0.03, grains: 50 })),
+      ...[0, 1, 2].map((i) => floated({ id: `rung${i}`, kind: 'bar', material: 'root', channel: 1, solid: s, a: [2.2, -0.6 + i * 0.95, 0.2], b: [4.4, -0.6 + i * 0.95, 0.2], thick: 0.03, grains: 50 }, 'Ulam\'s wished-for ladder of levels, drawn: its rungs part the words they order')),
     ];
   },
   labels(local) {
@@ -126,9 +133,10 @@ const chain = {
     const shown = Math.max(0, Math.min(order.length, Math.floor((local - 5.4) / 1.0) + 1));
     return [
       { id: 'maze', kind: 'grid', material: 'brass', channel: 1, solid: s, xs, ys, z: 0, thick: 0.04, grains: 500 },
+      ...[xs[0], xs[4]].map((x, q) => down(`chain-maze-leg${q}`, [x, ys[0], 0], { channel: 1, solid: s })),
       ...['7', 'prime', 'two factors'].map((w, i) => textProp(`n${i}`, w, X(MAZE, -0.9 + i * 0.9, 0.9 - i * 0.9, 0.1), { height: 0.24, font: 'serif', material: 'gold', channel: 3, solid: s })),
       ...order.map((w, i) => textProp(`c${i}`, w, CHAIN[w], { height: 0.3, font: 'serif', material: 'chalk', channel: 3, solid: s * (i < shown ? fade(local, 5.4 + i, 6.0 + i) : 0) })),
-      ...WORLD.links.filter(([a]) => CHAIN[a]).map(([a, b], i) => ({ id: `link${i}`, kind: 'tubes', material: 'thread', channel: 2, solid: s * (order.indexOf(b) < shown ? fade(local, 5.4 + order.indexOf(b), 6.0 + order.indexOf(b)) : 0), paths: [[X(CHAIN[a], 0, -0.2, 0), X(vlerp(CHAIN[a], CHAIN[b], 0.5), 0.2, 0, 0.2), X(CHAIN[b], 0, 0.2, 0)]], thick: 0.025, grains: 80 })),
+      ...WORLD.links.filter(([a]) => CHAIN[a]).map(([a, b], i) => floated({ id: `link${i}`, kind: 'tubes', material: 'thread', channel: 2, solid: s * (order.indexOf(b) < shown ? fade(local, 5.4 + order.indexOf(b), 6.0 + order.indexOf(b)) : 0), paths: [[X(CHAIN[a], 0, -0.2, 0), X(vlerp(CHAIN[a], CHAIN[b], 0.5), 0.2, 0, 0.2), X(CHAIN[b], 0, 0.2, 0)]], thick: 0.025, grains: 80 }, 'a drawn chain: threads link the words of the everyday chain, which hang as words')),
     ];
   },
   labels(local) {
@@ -142,8 +150,8 @@ const chain = {
 
 // ---- scene 4: roots and a multiplication ------------------------------------------------------------------------------------
 const TREE = [-2.3, -0.55, 0];
-const ROOTS = Array.from({ length: 9 }, (_, i) => { const a = -Math.PI * (0.12 + 0.76 * (i / 8)); const r1 = 1.0 + 0.5 * ((i * 7) % 3); return [X(TREE, 0, 0, 0), X(TREE, 0.5 * Math.cos(a), 0.5 * Math.sin(a) - 0.1, 0.2 * Math.sin(i)), X(TREE, r1 * Math.cos(a), r1 * Math.sin(a) * 0.9 - 0.2, 0.3 * Math.cos(i)), X(TREE, (r1 + 0.5) * Math.cos(a + 0.2), (r1 + 0.4) * Math.sin(a) * 0.9 - 0.3, 0)]; });
-const BRANCHES = [[0.9, 0.6], [-0.8, 0.7], [0.5, 1.0], [-0.4, 1.1], [1.1, 0.2], [-1.0, 0.3]].map(([dx, dy], i) => [X(TREE, 0, 1.4 + i * 0.12, 0), X(TREE, dx * 0.6, 1.6 + dy * 0.6 + i * 0.1, 0.1), X(TREE, dx * 1.2, 1.8 + dy, 0.2 * Math.sin(i))]);
+const ROOTS = Array.from({ length: 9 }, (_, i) => { const a = -Math.PI * (0.12 + 0.76 * (i / 8)); const r1 = 1.0 + 0.5 * ((i * 7) % 3); return [X(TREE, 0, -0.06, 0), X(TREE, 0.5 * Math.cos(a), 0.5 * Math.sin(a) - 0.1, 0.2 * Math.sin(i)), X(TREE, r1 * Math.cos(a), r1 * Math.sin(a) * 0.9 - 0.2, 0.3 * Math.cos(i)), X(TREE, (r1 + 0.5) * Math.cos(a + 0.2), (r1 + 0.4) * Math.sin(a) * 0.9 - 0.3, 0)]; });
+const BRANCHES = [[0.9, 0.6], [-0.8, 0.7], [0.5, 1.0], [-0.4, 1.1], [1.1, 0.2], [-1.0, 0.3]].map(([dx, dy], i) => [i ? X(TREE, 0, Math.max(1.56, 1.4 + i * 0.12), 0) : X(TREE, 0.21, 1.4, 0), /* the low branch leaves the trunk's side, the others start above its top */ X(TREE, dx * 0.6, 1.6 + dy * 0.6 + i * 0.1, 0.1), X(TREE, dx * 1.2, 1.8 + dy, 0.2 * Math.sin(i))]);
 const AB = { x: 2.6, y: 0.9, w: 3.4 }; const DIGITS = String(MUL.total).split('').map(Number);
 const stepNow = (local) => Math.max(0, Math.min(MUL.steps.length - 1, Math.floor((local - 10.8) / 0.25)));
 const roots = {
@@ -166,7 +174,7 @@ const roots = {
       { id: 'crown', kind: 'cloud', material: 'leaf', grains: 900, glow: 0.9, at: (j, g) => { const r = 1.25 * Math.cbrt(g(1)); const a = g(2) * 6.283; const z = g(3) * 2 - 1; const q = Math.sqrt(1 - z * z); return X(TREE, r * q * Math.cos(a) * 1.2, 2.35 + r * z * 0.6, r * q * Math.sin(a) * 0.6); } },
       ...ROOTS.map((p, i) => ({ id: `root${i}`, kind: 'tubes', material: 'root', channel: 2, solid: s, paths: [p], thick: 0.04, tint: shade('#9a7650', 0.7 + 0.9 * Math.max(0, Math.sin(local * 2.2 - i * 0.7))), grains: 70 })),
       ...[0, 1].map((i) => ({ id: `abr${i}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a: [AB.x - AB.w / 2, AB.y + 0.6 - i * 2.1, 0], b: [AB.x + AB.w / 2, AB.y + 0.6 - i * 2.1, 0], thick: 0.05, grains: 80 })),
-      ...DIGITS.map((d, w) => ({ id: `wire${w}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a: [AB.x - AB.w / 2 + 0.2 + w * (AB.w - 0.4) / (DIGITS.length - 1), AB.y + 0.6, 0], b: [AB.x - AB.w / 2 + 0.2 + w * (AB.w - 0.4) / (DIGITS.length - 1), AB.y - 1.5, 0], thick: 0.012, grains: 30 })),
+      ...DIGITS.map((d, w) => ({ id: `wire${w}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a: [AB.x - AB.w / 2 + 0.2 + w * (AB.w - 0.4) / (DIGITS.length - 1), AB.y + 0.55, 0], b: [AB.x - AB.w / 2 + 0.2 + w * (AB.w - 0.4) / (DIGITS.length - 1), AB.y - 1.45, 0], thick: 0.012, grains: 30 })),
       { id: 'beads', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: 0.1, points: DIGITS.flatMap((d, w) => Array.from({ length: d }, (_, q) => [AB.x - AB.w / 2 + 0.2 + w * (AB.w - 0.4) / (DIGITS.length - 1), AB.y + 0.45 - q * 0.21, 0])), grains: 400 },
     ];
   },
@@ -174,9 +182,9 @@ const roots = {
     const k = stepNow(local);
     return [
       L('step', `step ${k + 1} of ${MUL.steps.length}: ${MUL.steps[k].text}`, [AB.x, AB.y + 1.05, 0.3], { tone: 'gold', size: 'xs', alpha: fade(local, 10.8, 11.2, this.dur - 0.8, this.dur) }),
-      L('sum', `2381 × 47059 = ${MUL.total.toLocaleString('en')}: the beads read it`, [AB.x, AB.y - 1.95, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 15.8, 16.4, this.dur - 0.8, this.dur) }),
+      L('sum', `2381 × 47059 = ${MUL.total.toLocaleString('en')}: the beads read it`, [AB.x, AB.y - 2.7, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 15.8, 16.4, this.dur - 0.8, this.dur) }),
       L('roots', `${ROOTS.length} roots, none with a name in the world`, X(TREE, 1.4, -0.35, 0.6), { tone: 'sand', size: 'xs', alpha: fade(local, 5.8, 6.4, this.dur - 0.8, this.dur) }),
-      L('later', 'later learned layered systems: outside the book', X(TREE, 1.4, -0.75, 0.6), { tone: 'dim', size: 'xs', alpha: fade(local, 21.4, 22.0, this.dur - 0.8, this.dur) }),
+      L('later', 'later learned layered systems: outside the book', X(TREE, 1.4, -0.8, 0.6), { tone: 'dim', size: 'xs', alpha: fade(local, 21.4, 22.0, this.dur - 0.8, this.dur) }),
     ];
   },
 };
@@ -205,9 +213,10 @@ const soupScene = {
     const ladle = vlerp(X(BOWL, 2.9, 1.6, 0.2), X(BOWL, 1.2, 0.4, 0.2), fade(local, 10.6, 11.6, 14.4, 15.6));
     return [
       { id: 'bowl', kind: 'bowl', material: 'brass', channel: 1, solid: s, pos: X(BOWL, 0, 0.2, 0), radius: 2.0, depth: 0.7, grains: 700 },
+      ...[-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6].map((a, q) => down(`soup-bowl-leg${q}`, X(BOWL, 1.2 * Math.cos(a), 0.2 - 0.7 * (1 - 0.36), 1.2 * Math.sin(a)), { channel: 1, solid: s })),
       { id: 'broth', kind: 'water', material: 'water', channel: 1, solid: s, pos: BOWL, radius: 1.75, grains: 500 },
-      { id: 'handle', kind: 'bar', material: 'brass', channel: 2, solid: s * fade(local, 10.4, 11.0, 15.2, 16.0), a: ladle, b: X(ladle, 1.6, 1.2, 0), thick: 0.05, grains: 80 },
-      { id: 'scoop', kind: 'bowl', material: 'brass', channel: 2, solid: s * fade(local, 10.4, 11.0, 15.2, 16.0), pos: ladle, radius: 0.32, depth: 0.16, grains: 60 },
+      floated({ id: 'handle', kind: 'bar', material: 'brass', channel: 2, solid: s * fade(local, 10.4, 11.0, 15.2, 16.0), a: ladle, b: X(ladle, 1.6, 1.2, 0), thick: 0.05, grains: 80 }, 'the ladle of organised input, dipped in and lifted out by a cook who stands outside the frame'),
+      floated({ id: 'scoop', kind: 'bowl', material: 'brass', channel: 2, solid: s * fade(local, 10.4, 11.0, 15.2, 16.0), pos: ladle, radius: 0.32, depth: 0.16, grains: 60 }, 'the ladle of organised input, dipped in and lifted out by a cook who stands outside the frame'),
       ...letters,
     ];
   },
@@ -244,8 +253,10 @@ const faith = {
       textProp('micro', 'each cell: computable to any accuracy', [0, 2.6, -0.1], { height: 0.3, font: 'serif', material: 'chalk', channel: 3, solid: s }),
       textProp('reduce', 'so every brain process is computable', [0, 2.1, -0.1], { height: 0.3, font: 'serif', material: 'gold', channel: 3, solid: s * fade(local, 16.8, 17.6) }),
       { id: 'axis', kind: 'bar', material: 'iron', channel: 1, solid: s, a: [PLOT.x0 - 0.2, PLOT.y0, 0], b: [PLOT.x0 + 20 * PLOT.dx + 0.2, PLOT.y0, 0], thick: 0.02, grains: 120 },
-      { id: 'pathA', kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.09, points: A, grains: 300 },
-      { id: 'pathB', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.07, points: B, grains: 0 },
+      ...[-4.1, 4.1].map((x, q) => down(`faith-plate-post${q}`, [x, 2.35 - 0.65, -0.2], { channel: 1, solid: s })),
+      ...[PLOT.x0 - 0.2, PLOT.x0 + 20 * PLOT.dx + 0.2].map((x, q) => down(`faith-axis-leg${q}`, [x, PLOT.y0, 0], { channel: 1, solid: s })),
+      floated({ id: 'pathA', kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.09, points: A, grains: 300 }, 'a plot: each bead is one step of a run, its height the value'),
+      floated({ id: 'pathB', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.07, points: B, grains: 0 }, 'a plot: each bead is one step of a run, its height the value'),
     ];
   },
   labels(local) {
@@ -269,12 +280,13 @@ const trophies = {
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4);
     return [
-      { id: 'shelf', kind: 'bar', material: 'root', channel: 1, solid: s, a: [-4.2, -1.4, 0], b: [4.2, -1.4, 0], thick: 0.09, grains: 200 },
+      { id: 'shelf', kind: 'bar', material: 'root', channel: 1, solid: s, a: [-4.2, -1.46, 0], b: [4.2, -1.46, 0], thick: 0.09, grains: 200 },
+      ...[-4.0, 4.0].map((x, q) => down(`shelf-leg${q}`, [x, -1.55, 0], { channel: 1, solid: s })),
       ...CUPS.flatMap((_, i) => {
         const c = cupAt(i); const grey = local > 6.2 + i * 1.3 ? '#8a8378' : null; const tint = grey ? { tint: grey } : {};
         return [
           { id: `base${i}`, kind: 'disc', material: 'gold', channel: 2, solid: s, pos: X(c, 0, -1.0, 0), radius: 0.45, thick: 0.14, rot: [Math.PI / 2, 0, 0], grains: 120, ...tint },
-          { id: `stem${i}`, kind: 'bar', material: 'gold', channel: 2, solid: s, a: X(c, 0, -1.0, 0), b: X(c, 0, 0.1, 0), thick: 0.07, grains: 80, ...tint },
+          { id: `stem${i}`, kind: 'bar', material: 'gold', channel: 2, solid: s, a: X(c, 0, -0.93, 0), b: X(c, 0, 0.1, 0), thick: 0.07, grains: 80, ...tint },
           { id: `cup${i}`, kind: 'bowl', material: 'gold', channel: 2, solid: s, pos: X(c, 0, 0.75, 0), radius: 0.65, depth: 0.65, grains: 200, ...tint },
         ];
       }),
@@ -282,7 +294,7 @@ const trophies = {
     ];
   },
   labels(local) {
-    return CUPS.map(([n, w], i) => L(`c${i}`, `${n}: ${w}`, X(cupAt(i), 0, -1.75, 0.4), { tone: local > 6.2 + i * 1.3 ? 'dim' : 'gold', size: 'xs', alpha: fade(local, 2.8, 3.4, this.dur - 0.8, this.dur) }));
+    return CUPS.map(([n, w], i) => L(`c${i}`, `${n}: ${w}`, X(cupAt(i), 0, i === 1 ? -1.82 : -1.35, 0.4), { tone: local > 6.2 + i * 1.3 ? 'dim' : 'gold', size: 'xs', alpha: fade(local, 2.8, 3.4, this.dur - 0.8, this.dur) }));
   },
 };
 
@@ -340,9 +352,20 @@ const CAST = [
     'neurons carry no letters: the soup understates the organisation meaning needs'),
 ];
 
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = {
+  anthill: [[0, [-0.3, -0.2, 0], 8.4]],
+  levels: [[0, [0.5, 0.2, 0], 8.8]],
+  chain: [[0, [0.6, 0.2, 0], 9.4]],
+  roots: [[0, [-0.2, 0.3, 0], 9.4]],
+  soup: [[0, [0.8, -0.2, 0], 7.4]],
+  faith: [[0, [0, 0.4, 0], 9.0]],
+  trophies: [[0, [0, 0.2, 0], 8.4]],
+};
+
 const DIVE = makeDive({
   id: 'ep15d5', title: 'Ants below, soup above',
-  scenes: [anthill, levels, chain, roots, soupScene, faith, trophies],
+  scenes: phoned([anthill, levels, chain, roots, soupScene, faith, trophies], FRAMES),
   credit: { text: 'Church–Turing thesis; Ant colony optimization algorithms, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Ant_colony_optimization_algorithms', note: 'A deep dive of episode 15. Captions are original; every trail, firing, sum, bowl and gap is computed (js/core/geb/church-cinema.js, minds-cinema.js).' },
   cast: CAST, proofs: PROOFS,
 });

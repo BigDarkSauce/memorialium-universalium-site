@@ -17,6 +17,7 @@ import { bondsOf, twist, pairRna, readFrame, degeneracy, overlapping, anticodon,
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { beads, plate, rowText, tag, rowX, fadeIn, ease, lerp3, tintOf } from './ep14-parts.js';
 import { GENE } from './ep14-forms.js';
+import { stood, holdBy, rod, pin, under, railUnder, strut, bounds, phonedPlay } from './ep14-stand-c.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Tapes, keys and bottles',
@@ -52,8 +53,10 @@ const ropeSet = {
     const out = [{ id: 'rails', kind: 'tubes', material: 'thread', channel: 1, paths: [rail(0), rail(1)], thick: 0.06, g: 700, to: 1 }];
     [...LADDER].forEach((b, k) => {
       const a = railAt(k, 0); const c = railAt(k, 1); const m = lerp3(a, c, 0.5); const p = PAIR[b];
-      out.push({ id: `r${k}a`, kind: 'bar', material: 'glass', channel: 2, tint: tintOf(b), tone: 'glass', a, b: m, thick: 0.08, g: 40, to: 1 });
-      out.push({ id: `r${k}b`, kind: 'bar', material: 'glass', channel: 2, tint: tintOf(p), tone: 'glass', a: m, b: c, thick: 0.08, g: 40, to: 1 });
+      // each half-rung ends at the rope's surface, not its middle (the rope is 0.06 thick, the rung 1.9 long)
+      const ta = lerp3(a, c, 0.065 / (2 * RAD)); const tc = lerp3(c, a, 0.065 / (2 * RAD));
+      out.push({ id: `r${k}a`, kind: 'bar', material: 'glass', channel: 2, tint: tintOf(b), tone: 'glass', a: ta, b: m, thick: 0.08, g: 40, to: 1 });
+      out.push({ id: `r${k}b`, kind: 'bar', material: 'glass', channel: 2, tint: tintOf(p), tone: 'glass', a: m, b: tc, thick: 0.08, g: 40, to: 1 });
       const n = bondsOf(b, p); const dir = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
       out.push({ id: `cl${k}`, kind: 'spheres', material: 'brass', channel: 3, radius: 0.055, g: 30, to: 1, points: Array.from({ length: n }, (_, j) => [m[0] + dir[0] * (j - (n - 1) / 2) * 0.07, m[1] + dir[1] * (j - (n - 1) / 2) * 0.07, m[2] + dir[2] * (j - (n - 1) / 2) * 0.07]) });
     });
@@ -81,7 +84,7 @@ const ropeSet = {
       { id: 'b3', text: 'C·G: three bonds', at: [3.4, 2.5, 0.3], tone: 'water', size: 'md', alpha: live(6.4, 11.0) },
       { id: 'tw', text: `${t.degrees}° a pair · 1000 pairs = ${t.turns} turns`, at: [0, 2.55, 0.3], tone: 'light', size: 'md', alpha: live(11.0, 11.9) },
       { id: 'p', text: 'phosphate', at: [-2.6, -0.4, 0.3], tone: 'gold', size: 'md', alpha: live(13.4, 20.8) },
-      { id: 's', text: 'deoxyribose: a sugar one oxygen short of ribose', at: [0.1, -0.55, 0.3], tone: 'light', size: 'md', alpha: live(14.4, 20.8) },
+      { id: 's', text: 'deoxyribose: a sugar one oxygen short of ribose', at: [0.1, -0.85, 0.3], tone: 'light', size: 'md', alpha: live(14.4, 20.8) },
       { id: 'bs', text: 'base', at: [2.5, -0.4, 0.3], tone: 'gold', size: 'md', alpha: live(13.8, 20.8) },
       { id: 'err', text: 'the book\'s prose says ribose: DNA\'s sugar is deoxyribose', at: [0, 1.75, 0.3], tone: 'ember', alpha: live(16.0, 20.8) },
       { id: 'meas', text: `measured: about ${MEASURED} pairs a turn, so about ${turnsMeasured} turns`, at: [0, 2.55, 0.3], tone: 'dim', alpha: live(16.6, 20.8) },
@@ -106,8 +109,8 @@ const messengerSet = {
         ...plate('cmpP', `printed   ${PRINTED}`, [0, 0.0, 0], { height: 0.3, slab: 'stone' }),
       ], 1),
       // the workshop: the doorway, the messenger passing through, the music box, a girder and a cog
-      { id: 'jambL', kind: 'bar', material: 'stone', channel: 1, a: [ARCH.x - ARCH.w / 2, -1.7, -0.3], b: [ARCH.x - ARCH.w / 2, ARCH.h - 1.7, -0.3], thick: 0.16, g: 120, from: 2 },
-      { id: 'jambR', kind: 'bar', material: 'stone', channel: 1, a: [ARCH.x + ARCH.w / 2, -1.7, -0.3], b: [ARCH.x + ARCH.w / 2, ARCH.h - 1.7, -0.3], thick: 0.16, g: 120, from: 2 },
+      { id: 'jambL', kind: 'bar', material: 'stone', channel: 1, a: [ARCH.x - ARCH.w / 2, -1.9, -0.3], b: [ARCH.x - ARCH.w / 2, ARCH.h - 1.7 - 0.18, -0.3], thick: 0.16, g: 120, from: 2 },
+      { id: 'jambR', kind: 'bar', material: 'stone', channel: 1, a: [ARCH.x + ARCH.w / 2, -1.9, -0.3], b: [ARCH.x + ARCH.w / 2, ARCH.h - 1.7 - 0.18, -0.3], thick: 0.16, g: 120, from: 2 },
       { id: 'lintel', kind: 'bar', material: 'stone', channel: 1, a: [ARCH.x - ARCH.w / 2 - 0.2, ARCH.h - 1.7, -0.3], b: [ARCH.x + ARCH.w / 2 + 0.2, ARCH.h - 1.7, -0.3], thick: 0.18, g: 100, from: 2 },
       { id: 'tape', kind: 'band', material: 'wax', channel: 2, width: 0.32, twist: 0, g: 400, from: 2, path: [[-4.6, -0.2, 0.2], [-2.6, -0.1, 0.1], [ARCH.x, -0.4, -0.2], [1.2, -0.7, 0.2], [2.3, -0.6, 0.3]] },
       { id: 'drum', kind: 'disc', material: 'brass', channel: 2, pos: [2.9, -0.55, 0.3], radius: 0.6, thick: 0.9, rot: [0, Math.PI / 2, 0], g: 300, from: 2 },
@@ -178,7 +181,7 @@ const musicSet = {
 const KC = CODONS.slice(0, 4); const KX = rowX(4, 6.0);
 const key = (id, x, y, codon) => [
   { id: `${id}bow`, kind: 'disc', material: 'brass', channel: 2, pos: [x, y + 1.25, 0], radius: 0.28, thick: 0.08, g: 90 },
-  { id: `${id}shaft`, kind: 'bar', material: 'brass', channel: 2, a: [x, y + 1.0, 0], b: [x, y + 0.05, 0], thick: 0.05, g: 60 },
+  { id: `${id}shaft`, kind: 'bar', material: 'brass', channel: 2, a: [x, y + 0.97, 0], b: [x, y + 0.05, 0], thick: 0.05, g: 60 },
   ...plate(`${id}tag`, genetic.CODE[codon], [x + 0.55, y + 1.25, 0.1], { height: 0.22, pad: 0.08 }),
   ...plate(`${id}bit`, [...anticodon(codon)].reverse().join(''), [x, y - 0.2, 0], { height: 0.26, pad: 0.08, slab: 'stone' }),
 ];
@@ -210,17 +213,62 @@ const keysSet = {
       { id: 'f1', text: 'frame 1', at: [FX(0) - 0.9, -0.8, 0.2], tone: 'light', size: 'md', alpha: live(15.2, 24.6) },
       { id: 'phi', text: 'phiX174: genes inside genes, frames one base apart (later count: 11 genes)', at: [0, -1.75, 0.3], tone: 'dim', alpha: live(20.0, 24.6) },
       { id: 'slip', text: 'our copy lists CAG as a stop: CAG codes Gln', at: [2.4, -1.65, 0.3], tone: 'ember', size: 'md', alpha: end(26.4) },
-      { id: 'bt', text: 'the note names its own language, yet needs a reader who already has it', at: [-1.2, -1.55, 0.3], tone: 'light', alpha: end(31.0) },
+      { id: 'bt', text: 'the note names its own language, yet needs a reader who already has it', at: [-1.2, -1.1, 0.3], tone: 'light', alpha: end(31.0) },
       { id: 'brk', text: 'no locksmith: nobody knows the code, the fit does it', at: [0, -2.1, 0.3], tone: 'dim', alpha: end(32.0) },
     ];
   },
 };
 
-const SETS = { rope: ropeSet, messenger: messengerSet, musicbox: musicSet, tagkeys: keysSet };
+// ---- what holds the sets up (ep14-stand-c.js): thin iron rods, rails and an axle, on the channel and timing of what they hold
+const BEADS = 'the template strand and its messenger drawn as rows of coloured beads: a diagram of base pairing';
+const ropeStood = stood(ropeSet, (ps) => holdBy(ps, [
+  [/^rails$/, (p) => [rod('rope-rails-postL', railAt(0, 1), p), rod('rope-rails-postR', railAt(LADDER.length - 1, 1), p)]],
+  [/^phos$/, (p) => pin('rope-phos', p)],
+  [/^base$/, (p) => under('rope-base', p)],
+  [/^g[lu]-/, () => 'the game\'s version: its two rows of letters drawn as beads, a diagram of the rule'],
+]));
+const messengerStood = stood(messengerSet, (ps) => holdBy(ps, [
+  [/^(tp-|rn\d)/, () => BEADS],
+  [/^cmpT-plate$/, (p) => under('messenger-cmp', p, { back: true })],
+  [/^tape$/, (p) => [rod('messenger-tape-postL', [-4.6, -0.22, 0.2], p), rod('messenger-tape-postR', [1.2, -0.72, 0.2], p)]],
+  [/^drum$/, (p) => pin('messenger-drum', p)],
+  [/^drops$/, () => 'beads of protein dropping from the music box as it plays'],
+  [/^girder$/, (p) => [rod('messenger-girder-postL', [1.5, 1.5 - 0.12, -0.4], p), rod('messenger-girder-postR', [4.3, 1.5 - 0.12, -0.4], p)]],
+  [/^cog$/, (p) => [rod('messenger-cog-post', [-3.2, 1.4, -0.33], p)]],
+]));
+const musicStood = stood(musicSet, (ps) => {
+  const cards = ps.filter((p) => /^cd\d+-plate$/.test(p.id)); const rail = railUnder('musicbox-cards', cards, [-4.7, 4.7]); const y = rail[0].a[1];
+  return [...holdBy(ps, [
+    [/^head$/, (p) => [strut('musicbox-head-arm', [p.pos[0], y, 0], [p.pos[0], p.pos[1], p.pos[2] - 0.07], p)]],
+    [/^(chain|links)$/, () => 'the amino-acid chain growing off the reader and folding as it comes: beads on a thread, in the air'],
+    [/^dg6-plate$/, (p) => under('musicbox-dg', p, { back: true })],
+    [/^h(3[01]|21)-plate$/, (p) => under(`musicbox-${p.id.replace('-plate', '')}`, p, { back: true })],
+  ]), ...rail];
+});
+const keysStood = stood(keysSet, (ps) => {
+  const f0 = ps.filter((p) => /^f0\d+-plate$/.test(p.id)); const f1 = ps.filter((p) => /^f1\d+-plate$/.test(p.id));
+  // frame 0's rail and posts stand just behind the plates, its posts in frame 1's gaps; frame 1's rail on posts at its ends
+  const rows = f0.length ? [...railUnder('tagkeys-f0', f0, [FX(1) - 0.2, FX(3 * (F0.length - 1) + 0.5)], { z: -0.08 }),
+    ...railUnder('tagkeys-f1', f1, [bounds(f1[0]).lo[0] - 0.05, bounds(f1.at(-1)).hi[0] + 0.05])] : [];
+  return [...holdBy(ps, [
+    [/^k\dbit-plate$/, (p) => under(`tagkeys-${p.id.replace('-plate', '')}`, p, { back: true })],
+    [/^bottle$/, (p) => pin('tagkeys-bottle', p)],
+    [/^note$/, () => 'the note rolled up inside the glass bottle'],
+    [/^stop0-plate$/, (p) => under('tagkeys-stop', p, { back: true })],
+  ]), ...rows];
+});
+const SETS = { rope: ropeStood, messenger: messengerStood, musicbox: musicStood, tagkeys: keysStood };
 
 // ---- screenplay ------------------------------------------------------------------------------------------------------
 const VIEW = (t, pos, look, sp = 9.4) => ({ at: t, pos, look, span: sp });
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  rope: [[0, [0, 0.5, 0], 9.6], [12.8, [0, 0.4, 0], 7.6], [21.8, [0, 0.3, 0], 9.0]],
+  messenger: [[0, [0, 0.3, 0], 9.0], [21.6, [-0.08, 0.2, 0], 9.9]],
+  musicbox: [[0, [0, 0.3, 0], 9.6], [13.8, [0, 0.8, 0], 7.2], [25.4, [0, 0.3, 0], 8.6]],
+  tagkeys: [[0, [0, 0.5, 0], 9.0], [15.2, [0, 0.3, 0], 9.0], [25.8, [0.2, 0.1, 0], 7.0]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep14d4',
   title: 'Ladder, tape and keys',
   scenes: [
@@ -279,7 +327,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 14.2, dur: 2.4, lift: 0.5, stagger: 0.4 }, { at: 25.0, dur: 2.4, lift: 0.6, stagger: 0.4 }],
     },
   ],
-});
+}, FRAMES));
 
 // ---- cast and proofs ---------------------------------------------------------------------------------------------------
 export const CAST = Object.freeze([

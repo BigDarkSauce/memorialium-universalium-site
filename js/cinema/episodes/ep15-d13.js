@@ -11,6 +11,7 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { typeTower, automaton, violations, readout, burgerNet, BONGARD, separating, phyllotaxis, neighbourGaps, FIB, liftsOf, SENTENCES, behaviour } from '../../core/geb/ch17-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, beam, part, P, L } from './ep15-kit.js';
 import { withModels } from '../dive-kit.js';
+import { rod, post, floated, phonedScenes } from './ep15-stand-n.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -50,14 +51,19 @@ const ulam = {
   shots: [{ at: 0.4, k: 0, dur: 2.8 }],
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const grow = Math.max(2, Math.min(60, Math.floor((local - 11.0) * 8)));
-    const dots = (k, n) => Array.from({ length: n }, (_, i) => [-2.0 + (i % 8) * 0.28 - (Math.min(n, 8) - 1) * 0.14 + 0.0, FLOOR_Y(k) + 0.2 + Math.floor(i / 8) * 0.22, 0.3]);
+    // each dot rests on its floor (top face at FLOOR_Y + 0.04)
+    const dots = (k, n, r) => Array.from({ length: n }, (_, i) => [-2.0 + (i % 8) * 0.28 - (Math.min(n, 8) - 1) * 0.14 + 0.0, FLOOR_Y(k) + 0.04 + r + Math.floor(i / 8) * 0.22, 0.3]);
+    const floors = [0, 1, 2, 3].map((k) => ({ id: `floor${k}`, kind: 'slab', material: 'glass', channel: 1, solid: s * fade(local, 3.8 + k * 0.5, 4.4 + k * 0.5), pos: [-2.0, FLOOR_Y(k), 0], size: [2.8 + k * 0.4, 0.08, 1.2], tint: ['#9fc4ff', '#9fe6c0', '#ffd88a', '#f0a8c8'][k], grains: 120 }));
+    const path = spiral(grow); const wander = { id: 'wander', kind: 'band', material: 'gold', channel: 2, solid: s * fade(local, 11.0, 11.6), path, width: 0.07, twist: 0, closed: false, grains: 200 };
     return [
-      ...[0, 1, 2, 3].map((k) => ({ id: `floor${k}`, kind: 'slab', material: 'glass', channel: 1, solid: s * fade(local, 3.8 + k * 0.5, 4.4 + k * 0.5), pos: [-2.0, FLOOR_Y(k), 0], size: [2.8 + k * 0.4, 0.08, 1.2], tint: ['#9fc4ff', '#9fe6c0', '#ffd88a', '#f0a8c8'][k], grains: 120 })),
-      { id: 'd0', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.1, points: dots(0, 2), grains: 40 },
-      { id: 'd1', kind: 'spheres', material: 'brass', channel: 2, solid: s * fade(local, 4.4, 5.0), radius: 0.09, points: dots(1, 4), grains: 40 },
-      { id: 'd2', kind: 'spheres', material: 'glass', channel: 2, solid: s * fade(local, 4.9, 5.5), radius: 0.08, points: dots(2, 16), grains: 80 },
+      ...floors,
+      // each floor on four thin posts at its corners, standing on the floor below (the lowest on the ground)
+      ...floors.flatMap((f, k) => [-1.2, 1.2].flatMap((dx, i) => [-0.45, 0.45].map((z, j) => (k ? rod(`ulam-post${k}${i}${j}`, [-2.0 + dx, FLOOR_Y(k - 1) + 0.04, z], [-2.0 + dx, FLOOR_Y(k) - 0.04, z], f) : post(`ulam-post${k}${i}${j}`, [-2.0 + dx, FLOOR_Y(0) - 0.04, z], f))))),
+      { id: 'd0', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.1, points: dots(0, 2, 0.1), grains: 40 },
+      { id: 'd1', kind: 'spheres', material: 'brass', channel: 2, solid: s * fade(local, 4.4, 5.0), radius: 0.09, points: dots(1, 4, 0.09), grains: 40 },
+      { id: 'd2', kind: 'spheres', material: 'glass', channel: 2, solid: s * fade(local, 4.9, 5.5), radius: 0.08, points: dots(2, 16, 0.08), grains: 80 },
       textProp('big', '65536', [-2.0, FLOOR_Y(3) + 0.35, 0.3], { height: 0.36, material: 'gold', channel: 3, solid: s * fade(local, 7.4, 8.0) }),
-      { id: 'wander', kind: 'band', material: 'gold', channel: 2, solid: s * fade(local, 11.0, 11.6), path: spiral(grow), width: 0.07, twist: 0, closed: false, grains: 200 },
+      wander, post('wander-stake', path[0], wander),
     ];
   },
   labels(local) {
@@ -65,7 +71,7 @@ const ulam = {
     return [
       ...['notions', 'symbols: every subset', 'classes of symbols', 'classes of classes'].map((t, k) => L(`f${k}`, `${t}: ${TOWER.sizes[k]}`, [0.3, FLOOR_Y(k) + 0.1, 0.4], { tone: 'sand', size: 'xs', alpha: a })),
       L('next', `next level: 2^65536, ${TOWER.nextDigits} digits`, [-2.0, 2.2, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 7.8, 8.4, this.dur - 0.8, this.dur) }),
-      L('rec', 'a pattern that grows from itself, steered by memory', [2.6, 1.3, 0], { tone: 'light', size: 'xs', alpha: fade(local, 11.4, 12.0, this.dur - 0.8, this.dur) }),
+      L('rec', 'a pattern that grows from itself, steered by memory', [2.6, 1.08, 0], { tone: 'light', size: 'xs', alpha: fade(local, 11.4, 12.0, this.dur - 0.8, this.dur) }),
     ];
   },
 };
@@ -88,11 +94,12 @@ const twolevels = {
     const s = S(local, 2.6, this.dur + 0.4); const r = rowAt(local); const live = [];
     for (let t = Math.max(0, r - 11); t <= r; t += 1) CA[t].forEach((c, i) => { if (c) live.push([-3.6 + i * 0.18, -1.7 + (r - t) * 0.12, 0.2 - (r - t) * 0.06]); });
     const yes = READ[r]; const tilt = yes ? 0.6 : -0.6;
+    const vane = { id: 'vane', kind: 'bar', material: 'gold', channel: 2, solid: s, a: [0, 0.65, 0], b: [1.2 * Math.cos(tilt + Math.PI / 2), 0.65 + 1.2 * Math.sin(tilt + Math.PI / 2), 0], thick: 0.05, grains: 60 };
     return [
       { id: 'bed', kind: 'slab', material: 'iron', channel: 1, solid: s, pos: [0, -1.85, 0], size: [7.6, 0.1, 1.8], grains: 400 },
       { id: 'cells', kind: 'spheres', material: 'brass', channel: 2, solid: s, radius: 0.07, points: live.length ? live : [[0, -1.7, 0]], grains: 300 },
       { id: 'pool', kind: 'water', material: 'water', channel: 2, solid: s, pos: [0, 0.6, 0], radius: 2.2, ripples: 0.5 + 0.5 * Math.sin(local * 2), grains: 400 },
-      { id: 'vane', kind: 'bar', material: 'gold', channel: 2, solid: s, a: [0, 0.65, 0], b: [1.2 * Math.cos(tilt + Math.PI / 2), 0.65 + 1.2 * Math.sin(tilt + Math.PI / 2), 0], thick: 0.05, grains: 60 },
+      vane, rod('vane-pivot-post', [0, 0.63, 0], [0, -1.8, 0], vane),
       ...[-1, 1].map((d) => ({ id: `stem${d}`, kind: 'bar', material: 'iron', channel: 1, solid: s * 0.7, a: [d * 3.0, -1.8, -0.4], b: [d * 2.0, 0.5, -0.4], thick: 0.03, grains: 60 })),
     ];
   },
@@ -125,12 +132,16 @@ const burgers = {
     const s = S(local, 2.6, this.dur + 0.4); const st = NET.steps[stepAt(local)];
     const diff = (st.a.reduce((x, y) => x + y, 0) - st.b.reduce((x, y) => x + y, 0)) / 24;
     const b = beam('bal', { x: 0, y: 1.2, half: 2.0, tilt: -0.35 * diff, solid: s, drop: 0.9, panR: 0.55 });
+    // each cord from the beam's underside to its pan's rim; each burger sits in its pan
+    const cord = (p) => { const i = Number(p.id.at(-2)); const q = Number(p.id.at(-1)); const end = [b.pans[i][0] + (q ? 0.55 : -0.55), b.pans[i][1], 0];
+      return { ...p, a: vlerp(p.a, end, 0.07 / Math.hypot(...end.map((x, d) => x - p.a[d]))), b: end }; };
     const on = []; const off = [];
     st.a.forEach((v, i) => (v ? on : off).push(unit(0, i))); st.b.forEach((v, i) => (v ? on : off).push(unit(1, i)));
     return [
-      ...b.props.filter((p) => !p.id.endsWith('-foot')).map((p) => (p.id.endsWith('-post') ? { ...p, a: [0, -0.4, 0] } : p)),
-      { id: 'cheese', kind: 'disc', material: 'gold', channel: 2, solid: s, pos: X(b.pans[0], 0, 0.15, 0), radius: 0.42, thick: 0.16, rot: [Math.PI / 2, 0, 0], tint: '#f2c94c', grains: 80 },
-      { id: 'pine', kind: 'disc', material: 'gold', channel: 2, solid: s, pos: X(b.pans[1], 0, 0.15, 0), radius: 0.42, thick: 0.16, rot: [Math.PI / 2, 0, 0], tint: '#e8e070', grains: 80 },
+      ...b.props.filter((p) => !p.id.endsWith('-foot')).map((p) => (p.id.endsWith('-post') ? { ...p, a: [0, -0.4, 0], b: X(p.b, 0, -0.065, 0) } : p.id.includes('-cord') ? cord(p) : p)),
+      post('bal-stem', [0, -0.41, 0], { channel: 2, solid: s }),
+      { id: 'cheese', kind: 'disc', material: 'gold', channel: 2, solid: s, pos: X(b.pans[0], 0, 0.05, 0), radius: 0.42, thick: 0.16, rot: [Math.PI / 2, 0, 0], tint: '#f2c94c', grains: 80 },
+      { id: 'pine', kind: 'disc', material: 'gold', channel: 2, solid: s, pos: X(b.pans[1], 0, 0.05, 0), radius: 0.42, thick: 0.16, rot: [Math.PI / 2, 0, 0], tint: '#e8e070', grains: 80 },
       { id: 'on', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.12, points: on.length ? on : [[0, -9, 0]], grains: 120 },
       { id: 'off', kind: 'spheres', material: 'stone', channel: 2, solid: s, radius: 0.1, points: off.length ? off : [[0, -9, 0]], tint: '#4a4440', grains: 120 },
     ];
@@ -140,7 +151,7 @@ const burgers = {
     const n = (v) => v.reduce((x, y) => x + y, 0);
     return [
       L('ga', `cheese units firing: ${n(st.a)} of 24`, [-2.3, -0.55, 0.6], { tone: 'sand', size: 'xs', alpha: a }),
-      L('gb', `pineapple units firing: ${n(st.b)} of 24`, [1.9, -0.55, 0.6], { tone: 'sand', size: 'xs', alpha: a }),
+      L('gb', `pineapple units firing: ${n(st.b)} of 24`, [1.9, -0.15, 0.6], { tone: 'sand', size: 'xs', alpha: a }),
       L('lead', `moment ${k + 1}: ${st.lead > 0 ? 'cheese leads' : st.lead < 0 ? 'pineapple leads' : 'a tie'} · changes of lead so far: ${NET.steps.slice(1, k + 1).filter((x, i) => x.lead && NET.steps[i].lead && x.lead !== NET.steps[i].lead).length}`, [0, 1.95, 0], { tone: 'gold', size: 'xs', alpha: a }),
     ];
   },
@@ -170,14 +181,18 @@ const layers = {
     const s = S(local, 2.6, this.dur + 0.4); const fig = s * fade(local, 10.1, 10.8, 22.6, 23.4); const stack = s * (1 - fade(local, 9.6, 10.2) + fade(local, 22.8, 23.6));
     const u = skim(local); const sep = ease((local - 13.6) / 1.2);
     const stackX = lerp(-2.2, 2.2, u);
+    const stackOf = [0, 1, 2, 3].map((k) => ({ id: `layer${k}`, kind: 'slab', material: k === 3 ? 'gold' : 'glass', channel: 2, solid: stack * fade(local, 3.7 + k * 0.4, 4.3 + k * 0.4), pos: [stackX, -0.9 + k * 0.55, 0], size: [2.4, 0.08, 1.2], tint: '#9fc4ff', grains: 100 }));
+    const why = 'a drawn Bongard-like problem: figures and their dividing line, a diagram on no page';
     return [
       { id: 'one', kind: 'slab', material: 'gold', channel: 2, solid: s * fade(local, 0.4, 1.0, 3.4, 4.0), pos: [0, 0.2, 0], size: [3.2, 0.12, 1.4], grains: 200 },
-      ...[0, 1, 2, 3].map((k) => ({ id: `layer${k}`, kind: 'slab', material: k === 3 ? 'gold' : 'glass', channel: 2, solid: stack * fade(local, 3.7 + k * 0.4, 4.3 + k * 0.4), pos: [stackX, -0.9 + k * 0.55, 0], size: [2.4, 0.08, 1.2], tint: '#9fc4ff', grains: 100 })),
+      ...stackOf,
+      // each layer on four thin posts at its corners, standing on the layer below (the lowest on the ground); they slide with it
+      ...stackOf.flatMap((l, k) => [-1.1, 1.1].flatMap((dx, i) => [-0.5, 0.5].map((z, j) => (k ? rod(`layers-post${k}${i}${j}`, [stackX + dx, -0.9 + (k - 1) * 0.55 + 0.04, z], [stackX + dx, -0.9 + k * 0.55 - 0.04, z], l) : post(`layers-post${k}${i}${j}`, [stackX + dx, -0.94, z], l))))),
       { id: 'roots', kind: 'tubes', material: 'root', channel: 2, solid: s * fade(local, 23.4, 24.0), paths: [0, 1, 2, 3, 4].map((k) => [[-2.2 + (k - 2) * 0.4, -1.1, 0], [-2.2 + (k - 2) * 0.7, -1.8, 0.2], [-2.2 + (k - 2) * 0.9, -2.1, 0]]), thick: 0.05, grains: 0 },
       { id: 'chip', kind: 'grid', material: 'brass', channel: 2, solid: s * fade(local, 23.4, 24.0), xs: [1.2, 1.7, 2.2, 2.7, 3.2], ys: [-1.9, -1.5, -1.1], z: 0, grains: 0 },
-      { id: 'figs', kind: 'tubes', material: 'brass', channel: 2, solid: fig, paths: BONGARD.map((g, i) => poly(X(figAt(g, i), g.side === 'left' ? -0.3 * sep : 0.3 * sep), g.corners, 0.22 + g.size * 0.18, g.turn)), thick: g0(), grains: 300 },
-      { id: 'fills', kind: 'spheres', material: 'gold', channel: 2, solid: fig, radius: 0.1, points: BONGARD.map((g, i) => [g, i]).filter(([g]) => g.filled).map(([g, i]) => X(figAt(g, i), g.side === 'left' ? -0.3 * sep : 0.3 * sep)), grains: 0 },
-      { id: 'divide', kind: 'bar', material: 'gold', channel: 2, solid: fig * fade(local, 13.6, 14.4), a: [0.55, 1.6, 0.1], b: [0.55, -0.7, 0.1], thick: 0.03, grains: 0 },
+      floated({ id: 'figs', kind: 'tubes', material: 'brass', channel: 2, solid: fig, paths: BONGARD.map((g, i) => poly(X(figAt(g, i), g.side === 'left' ? -0.3 * sep : 0.3 * sep), g.corners, 0.22 + g.size * 0.18, g.turn)), thick: g0(), grains: 300 }, why),
+      floated({ id: 'fills', kind: 'spheres', material: 'gold', channel: 2, solid: fig, radius: 0.1, points: BONGARD.map((g, i) => [g, i]).filter(([g]) => g.filled).map(([g, i]) => X(figAt(g, i), g.side === 'left' ? -0.3 * sep : 0.3 * sep)), grains: 0 }, why),
+      floated({ id: 'divide', kind: 'bar', material: 'gold', channel: 2, solid: fig * fade(local, 13.6, 14.4), a: [0.55, 1.6, 0.1], b: [0.55, -0.7, 0.1], thick: 0.03, grains: 0 }, why),
     ];
   },
   labels(local) {
@@ -187,7 +202,7 @@ const layers = {
       L('lay', 'layers that mean nothing alone', [2.4, 1.4, 0], { tone: 'light', size: 'xs', alpha: fade(local, 4.4, 5.0, 9.4, 10.0) }),
       L('flat', `split by size, fill or place: ${FLAT.length ? FLAT.join(', ') : 'none'}`, [-0.6, -1.3, 0.3], { tone: 'ember', size: 'xs', alpha: a * fade(local, 11.0, 11.6) }),
       L('re', `split by: ${SPLIT.join(', ')} (3 · 4)`, [-0.6, 1.95, 0.3], { tone: 'gold', size: 'xs', alpha: a * fade(local, 14.0, 14.6) }),
-      L('ext', 'external knowledge, not the author\'s claim', [0, -1.3, 0.3], { tone: 'dim', size: 'xs', alpha: fade(local, 20.4, 21.0, 22.6, 23.2) }),
+      L('ext', 'external knowledge, not the author\'s claim', [0, -1.8, 0.3], { tone: 'dim', size: 'xs', alpha: fade(local, 20.4, 21.0, 22.6, 23.2) }),
       L('neur', 'neural substrate', [-2.2, -1.45, 0.6], { tone: 'sand', size: 'xs', alpha: fade(local, 24.0, 24.6, this.dur - 0.8, this.dur) }),
       L('elec', 'electronic substrate', [2.2, -1.45, 0.6], { tone: 'sand', size: 'xs', alpha: fade(local, 24.0, 24.6, this.dur - 0.8, this.dur) }),
       L('deep', 'how many layers must be copied? unknown', [0, 1.6, 0], { tone: 'light', size: 'xs', alpha: fade(local, 30.3, 30.9, this.dur - 0.8, this.dur) }),
@@ -249,11 +264,15 @@ const lift = {
     const s = S(local, 2.6, this.dur + 0.4); const u = ease((local - 7.2) / 2.0); const g = fade(local, 10.6, 11.4);
     const pts = (sign) => CUBE.pts.map((p) => { const q = turnCube(p, 0.6 + local * 0.05); return [q[0] * 1.1, q[1] * 1.1 + 0.2, sign * q[2] * 1.1 * u]; });
     const edges = (P2) => CUBE.e.map(([i, j]) => [P2[i], P2[j]]);
+    const back = -0.05 - 2.0 * u; // the sheet falls back as far as the lifted depth reaches, so no line runs through it
+    const retina = { id: 'retina', kind: 'slab', material: 'glass', channel: 1, solid: s, pos: [0, 0.2, back], size: [5.0, 3.6, 0.04], tint: '#3a3040', grains: 300 };
+    const eye = { id: 'eye', kind: 'lens', material: 'glass', channel: 2, solid: s, pos: [3.4, 0.2, 1.4], radius: 0.4, thick: 0.25, rot: [0, -0.6, 0], grains: 60 };
+    const why = 'a depth reading the mind lifts out of the flat lines: no object holds it';
     return [
-      { id: 'retina', kind: 'slab', material: 'glass', channel: 1, solid: s, pos: [0, 0.2, -0.05], size: [5.0, 3.6, 0.04], tint: '#3a3040', grains: 300 },
-      { id: 'drawing', kind: 'tubes', material: 'chalk', channel: 2, solid: s, straight: true, paths: edges(pts(1)), thick: 0.04, grains: 300 },
-      { id: 'other', kind: 'tubes', material: 'brass', channel: 2, solid: s * g, straight: true, paths: edges(pts(-1)), thick: 0.025, grains: 0 },
-      { id: 'eye', kind: 'lens', material: 'glass', channel: 2, solid: s, pos: [3.4, 0.2, 1.4], radius: 0.4, thick: 0.25, rot: [0, -0.6, 0], grains: 60 },
+      retina, ...[-2.3, 2.3].map((x, i) => post(`retina-leg${i}`, [x, -1.6, back], retina)),
+      u > 0.02 ? floated({ id: 'drawing', kind: 'tubes', material: 'chalk', channel: 2, solid: s, straight: true, paths: edges(pts(1)), thick: 0.04, grains: 300 }, why) : { id: 'drawing', kind: 'tubes', material: 'chalk', channel: 2, solid: s, straight: true, paths: edges(pts(1)), thick: 0.04, grains: 300 },
+      floated({ id: 'other', kind: 'tubes', material: 'brass', channel: 2, solid: s * g, straight: true, paths: edges(pts(-1)), thick: 0.025, grains: 0 }, why),
+      eye, post('eye-stalk', [3.4, -0.2, 1.4], eye),
     ];
   },
   labels(local) {
@@ -282,8 +301,10 @@ const liar = {
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const t = tickAt(local);
     const val = (i) => LIAR[NAMES[i]][0].xs[t];
+    const shelf = { id: 'shelf', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [0, -0.7, 0], size: [8.6, 0.16, 1.2], grains: 400 };
     return [
-      { id: 'shelf', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [0, -0.7, 0], size: [8.6, 0.16, 1.2], grains: 400 },
+      shelf, ...[-4.1, 4.1].flatMap((x, i) => [-0.45, 0.45].map((z, j) => post(`shelf-leg${i}${j}`, [x, -0.78, z], shelf))),
+      ...NAMES.map((n, i) => rod(`lamp${i}-stem`, [LAMP(i)[0], -0.3, 0], [LAMP(i)[0], -0.62, 0], { channel: 2, solid: s })),
       ...NAMES.map((n, i) => ({ id: `lamp${i}`, kind: 'lens', material: 'glass', channel: 2, solid: s, pos: LAMP(i), radius: 0.5, thick: 0.5, tint: val(i) ? '#ffd88a' : '#3a3a46', grains: 120 })),
       ...NAMES.map((n, i) => ({ id: `wire${i}`, kind: 'tubes', material: 'brass', channel: 2, solid: s, paths: [[X(LAMP(i), 0.5, 0, 0), X(LAMP(i), 0.8, 0.9, 0), X(LAMP(i), -0.8, 0.9, 0), X(LAMP(i), -0.5, 0, 0)]], thick: 0.03, grains: 60 })),
     ];
@@ -297,6 +318,17 @@ const liar = {
     ];
   },
 };
+
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  ulam: [[0, [0.03, 1.52, -0.12], 10], [5.7, [0.05, -0.21, 0.01], 9]],
+  twolevels: [[0, [-0.02, 1.46, -0.08], 10], [4.6, [-0.06, 0.38, 0.01], 10]],
+  burgers: [[0, [0, 1.34, -0.12], 10], [3.0, [-0.1, -0.05, 0], 7.8]],
+  layers: [[0, [0.06, 1.4, -0.09], 10.18], [5.2, [0.05, -0.56, 0.06], 10.2], [11.1, [-0.05, 0.38, 0.01], 10.2], [24.3, [0.02, -0.61, 0.07], 10.2]],
+  roszak: [[0, [0.01, 1.32, -0.09], 9.64], [4.6, [-1.27, -0.19, -0.02], 7.15], [11.8, [0.19, 0.07, -0.01], 9.6]],
+  lift: [[0, [0.06, 1.36, -0.04], 9.6], [4.6, [0.02, -0.03, 0.04], 9.6]],
+  liar: [[0, [-0.04, 1.47, -0.1], 9.97], [3.0, [-0.05, -0.3, 0.01], 8.4]],
+});
 
 // ---- rigor -------------------------------------------------------------------------------------------------------------------
 const PROOFS = {
@@ -337,7 +369,7 @@ const CAST = [
 
 const DIVE = makeDive({
   id: 'ep15d13', title: 'Levels: from Ulam to the liar',
-  scenes: [ulam, twolevels, burgers, layers, roszak, lift, liar],
+  scenes: phonedScenes('ep15d13', 'Levels: from Ulam to the liar', [ulam, twolevels, burgers, layers, roszak, lift, liar], FRAMES),
   credit: { text: 'Stanislaw Ulam; Type theory; Rule 110; Bongard problem; Phyllotaxis; Theodore Roszak, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Bongard_problem', note: 'A deep dive of episode 15. Captions are original; every count is computed (js/core/geb/ch17-cinema.js); the toys are ours and badged so; Escher\'s print is not reproduced.' },
   cast: CAST, proofs: PROOFS,
 });

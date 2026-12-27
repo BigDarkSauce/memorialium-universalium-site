@@ -12,6 +12,7 @@ import { twoStateMachines, fate } from '../../core/geb/halting-cinema.js';
 import { CARDS, engine, squaresByDifferences, ladder } from '../../core/geb/lovelace-cinema.js';
 import { makeDive, FRONT, fade, vlerp, textProp, part, P, L } from './ep15-kit.js';
 import { withModels } from '../dive-kit.js';
+import { rod, strut, floated, standing, phonedScenes, FLOOR } from './ep15-stand-m.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -213,9 +214,54 @@ const CAST = [
     'a limit on machines carries to minds only with the premise that minds are machines'),
 ];
 
+// ---- what holds each scene up (ep15-stand-m.js): thin rods on the channel and solidity of what they hold ----------------------
+const byId = (ps) => Object.fromEntries(ps.filter((p) => p.id).map((p) => [p.id, p]));
+/** The height of a level path at x (between its two neighbouring points). */
+const yAt = (path, x) => { for (let i = 1; i < path.length; i += 1) { const [a, b] = [path[i - 1], path[i]]; if (x <= b[0] || i === path.length - 1) return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); } return path[0][1]; };
+const STAND = {
+  engineScene: (ps) => { const q = byId(ps); const { frame0, warp, mill, card0 } = q; const lo = frame0.a[1] - frame0.thick + 0.004; const top = warp.paths[0][0][1] + warp.thick + 0.022;
+    const chain = { id: 'cards-chain', kind: 'tubes', material: 'thread', grains: false, channel: card0.channel, solid: card0.solid, thick: 0.01, paths: [[...LOOP, LOOP[0]]] };
+    return [...ps,
+      ...[frame0.a[0], frame0.b[0]].map((x, k) => rod(`frame-leg${k}`, [x, lo, frame0.a[2]], frame0)),
+      strut('warp-beam', [frame0.a[0], top, -0.1], [frame0.b[0], top, -0.1], warp),
+      rod('mill-post', [mill.pos[0], mill.pos[1], mill.pos[2]], mill),
+      ...[-4.5, -3.7].map((x, k) => rod(`store-post${k}`, [LOOM[0] + x + 0.6, q.store0.a[1], -0.076], q.store0)),
+      chain, ...[30, 42].map((i, k) => rod(`cards-post${k}`, X(LOOP[i], 0, -0.01, -0.045), chain))]; },
+  lovelace: (ps) => { const { base, cloth, flowers, tine0, tine10 } = byId(ps); const lo = base.pos[1] - base.size[1] / 2 + 0.004; const top = base.pos[1] + base.size[1] / 2;
+    const comb = strut('tines-comb', X(tine0.a, -0.2, -0.04, 0), X(tine10.a, 0.2, -0.04, 0), tine0);
+    const cols = Array.from({ length: 10 }, (_, c) => flowers.points.filter((_, i) => i % 10 === c));
+    return [...ps,
+      ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz], k) => rod(`base-leg${k}`, [base.pos[0] + sx * (base.size[0] / 2 - 0.2), lo, base.pos[2] + sz * (base.size[2] / 2 - 0.2)], base)),
+      comb, ...[comb.a, comb.b].map((q, k) => rod(`tines-post${k}`, q, comb, { floorY: top })),
+      ...[-3.9, -1.3].map((x, k) => rod(`cloth-leg${k}`, [x, yAt(cloth.path, x) - 0.005, -0.7], cloth)),
+      { id: 'flowers-threads', kind: 'tubes', material: 'thread', grains: false, channel: flowers.channel, solid: flowers.solid, straight: true, thick: 0.008,
+        paths: cols.map((c) => { const x = c[0][0]; const z = c[0][2]; return [[x, yAt(cloth.path, x), z], [x, Math.min(...c.map((p) => p[1])), z]]; }) }]; },
+  metarules: (ps) => { const { rib0, rib1, rib2, cog } = byId(ps); const at = (b, i, z) => [b.path[i][0], b.path[i][1] - 0.005, z];
+    return [...ps,
+      ...[1, 22].map((i, k) => rod(`rib0-post${k}`, at(rib0, i, 0), rib0)),
+      ...[1, 22].map((i, k) => strut(`rib1-leg${k}`, at(rib1, i, -0.15), [rib1.path[i][0], FLOOR, -0.6], rib1)),
+      ...[1, 22].map((i, k) => strut(`rib2-leg${k}`, at(rib2, i, -0.12), [rib2.path[i][0], FLOOR, -0.95], rib2)),
+      rod('cog-post', [cog.pos[0], cog.pos[1], cog.pos[2]], cog)]; },
+  limit: (ps) => { const { topspindle, flute } = byId(ps); const T = 'a table of predictions drawn as dots: a diagram, not an object';
+    const fy = (x) => flute.a[1] + ((flute.b[1] - flute.a[1]) * (x - flute.a[0])) / (flute.b[0] - flute.a[0]);
+    return [...ps.map((p) => (['halts', 'runs', 'contrary'].includes(p.id) ? floated(p, T) : p)),
+      rod('top-post', X(topspindle.a, 0, -0.004, 0), topspindle),
+      ...[flute.a[0] + 0.1, flute.b[0] - 0.1].map((x, k) => rod(`flute-post${k}`, [x, fy(x) - flute.thick + 0.004, flute.a[2]], flute)),
+      ...ps.filter((p) => /^finger\d$/.test(p.id)).map((p) => strut(`${p.id}-link`, p.a, [p.a[0], fy(p.a[0]) - flute.thick + 0.004, flute.a[2]], p, { thick: 0.015 })),
+      ...ps.filter((p) => /^tablet\d$/.test(p.id)).flatMap((p) => [-1, 1].map((sx, k) => rod(`${p.id}-leg${k}`, [p.pos[0] + sx * (p.size[0] / 2 - 0.4), p.pos[1] - p.size[1] / 2 + 0.004, p.pos[2]], p)))]; },
+};
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  engine: [[0,[0.03,0.89,-0.05],10.4], [6.2,[0.05,0.35,-0.02],10.4]],
+  lovelace: [[0,[0.05,-0.67,0.08],9.8], [6.6,[0.05,0.12,0.02],9.8]],
+  metarules: [[0,[-0.01,-1.24,0.06],9.8], [12.1,[0.06,-0.08,0.04],9.8]],
+  limit: [[0,[-0.04,0.48,0.02],10.4], [11.8,[0.06,-0.97,0.07],10.4], [22.8,[-0.72,0.02,-0.05],7.8]],
+});
+const SCENES = phonedScenes([['engineScene', engineScene], ['lovelace', lovelace], ['metarules', metarules], ['limit', limit]].map(([k, s]) => standing(s, STAND[k])), FRAMES);
+
 const DIVE = makeDive({
   id: 'ep15d11', title: 'Can the loom originate?',
-  scenes: [engineScene, lovelace, metarules, limit],
+  scenes: SCENES,
   credit: { text: 'Analytical Engine; Ada Lovelace; Difference engine, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Analytical_engine', note: 'A deep dive of episode 15. Captions are original; every square, run, rule change and table is computed (js/core/geb/lovelace-cinema.js, halting-cinema.js).' },
   cast: CAST, proofs: PROOFS,
 });

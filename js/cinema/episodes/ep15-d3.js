@@ -12,6 +12,7 @@ import { solidity, settle, sway } from '../../core/cinema/bodies.js';
 import { liarWorlds } from '../../core/geb/incompleteness-cinema.js';
 import { formCheck, fragment, listedBy, searchFor, isTrue, aboutTwo, cube, flat, VERSIONS, crabVerdict, checkFantasy, EXPLOSION, explosionHolds, beliefStore, press } from '../../core/geb/church-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, rotXYZ, textProp, beam, part, P, L, textWidth } from './ep15-kit.js';
+import { bar, post, easel, floated, phonedDive, FLOOR } from './ep15-stand-i.js';
 
 // ---- computed facts the film shows ----------------------------------------------------------------------------------
 const DEPTHS = [0.45, 1, 2.2];
@@ -45,12 +46,13 @@ function library(local, { appear = 2.4, gone, lit = 0 }) {
     ...SHELF_Y.map((y, i) => ({ id: `shelf${i}`, kind: 'bar', material: 'root', channel: 1, solid: s * 0.9, a: [-5.2, y, SHELF_Z], b: [5.2, y, SHELF_Z], thick: 0.07, grains: 150 })),
     ...[-5.2, 5.2].map((x, i) => ({ id: `side${i}`, kind: 'bar', material: 'root', channel: 1, solid: s * 0.9, a: [x, SHELF_Y[0] - 0.3, SHELF_Z], b: [x, SHELF_Y.at(-1), SHELF_Z], thick: 0.08, grains: 90 })),
     ...BOOKS.map((b, i) => ({ id: `book${i}`, kind: 'slab', material: 'wax', channel: 1, solid: s, pos: [b.x, b.y, SHELF_Z], size: [b.w, b.h, 0.5], tint: i < lit ? '#e8b85a' : b.tint, grains: 26 })),
+    ...[-5.2, 5.2].map((x, i) => post(`case-side${i}-foot`, [x, SHELF_Y[0] - 0.3 - 0.004, SHELF_Z], { channel: 1, solid: s * 0.9 })), // short feet under the case
   ];
 }
-const tablet = (id, text, s, { textMat = 'gold' } = {}) => [
-  { id: `${id}-stone`, kind: 'slab', material: 'stone', channel: 1, solid: s, pos: TABLET.pos, size: TABLET.size, grains: 650 },
-  textProp(`${id}-text`, text, X(TABLET.pos, 0, 0, TABLET.size[2] / 2 + 0.1), { height: 0.55, material: textMat, channel: 3, solid: s }),
-];
+const tablet = (id, text, s, { textMat = 'gold' } = {}) => {
+  const stone = { id: `${id}-stone`, kind: 'slab', material: 'stone', channel: 1, solid: s, pos: TABLET.pos, size: TABLET.size, grains: 650 };
+  return [stone, textProp(`${id}-text`, text, X(TABLET.pos, 0, 0, TABLET.size[2] / 2 + 0.1), { height: 0.55, material: textMat, channel: 3, solid: s }), ...easel(`${id}-tablet-leg`, stone, [-1.6, 1.6])];
+};
 
 // ---- the scenes --------------------------------------------------------------------------------------------------------
 const retina = {
@@ -66,7 +68,8 @@ const retina = {
   stage(local, k) {
     const s1 = S(local, 2.6, this.dur + 0.4); const s2 = S(local, 11.4, this.dur + 0.4);
     const C = [-2.5, 0.45, -0.25]; const W = 3.6; const H = 2.8;
-    const corners = [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]].map(([x, y]) => X(C, x, y, 0.1));
+    const corners = [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]].map(([x, y]) => X(C, x, y, 0.13)); // the frame lies on the canvas's face
+    const canvas = { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, solid: s1, pos: C, size: [W, H, 0.12], grains: 900 };
     const out = [
       { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, solid: s1, pos: C, size: [W, H, 0.12], grains: 900 },
       ...corners.map((a, i) => ({ id: `frame${i}`, kind: 'bar', material: 'brass', channel: 1, solid: s1, a, b: corners[(i + 1) % 4], thick: 0.07, grains: 110 })),
@@ -75,10 +78,14 @@ const retina = {
     if (k !== 0) {
       const O = [2.4, 0.45, 0]; const mats = ['glass', 'gold', 'iron']; const rise = ease((local - 10) / 3);
       DEPTHS.forEach((d, c) => cube(lerp(0.02, d, k === null ? rise : 1)).forEach(([a, b], i) => out.push({
-        id: `cube${c}-${i}`, kind: 'bar', material: mats[c], channel: 2, solid: s2 * (c === 1 ? 1 : 0.85),
+        id: `retina-cube${c}-e${i}`, kind: 'bar', material: mats[c], channel: 2, solid: s2 * (c === 1 ? 1 : 0.85),
         a: X(O, a[0] * CUBE_S, a[1] * CUBE_S, a[2] * CUBE_S), b: X(O, b[0] * CUBE_S, b[1] * CUBE_S, b[2] * CUBE_S), thick: c === 1 ? 0.045 : 0.03, grains: 45,
       })));
+      // a post under each solid's lowest corner (the same corner of the picture, at that solid's own depth)
+      DEPTHS.forEach((d, c) => { const e = cube(lerp(0.02, d, k === null ? rise : 1)).flat().reduce((m, v) => (v[1] < m[1] ? v : m));
+        out.push(post(`retina-cube${c}-post`, X(O, e[0] * CUBE_S, e[1] * CUBE_S - (c === 1 ? 0.045 : 0.03) - 0.012, e[2] * CUBE_S), { channel: 2, solid: s2 * (c === 1 ? 1 : 0.85) })); });
     }
+    out.push(...easel('retina-canvas-leg', canvas, [-1.2, 1.2]));
     return out;
   },
   labels(local) {
@@ -86,8 +93,8 @@ const retina = {
     const O = [2.4, 0.45, 0];
     return [
       L('eye', 'what reaches the eye: flat lines', [-2.5, -1.35, 0], { tone: 'sand', alpha: a }),
-      L('one', 'three solids, one picture', [2.4, -1.35, 0], { tone: 'gold', alpha: b }),
-      ...DEPTHS.map((d, c) => { const p = cube(d)[5][1]; return L(`d${c}`, `depth ×${d}`, X(O, p[0] * CUBE_S + 0.2, p[1] * CUBE_S + 0.25, p[2] * CUBE_S), { tone: c === 1 ? 'gold' : 'light', size: 'xs', alpha: fade(local, 16.5, 17.5, this.dur - 0.8, this.dur) }); }),
+      L('one', 'three solids, one picture', [2.4, -1.8, 0], { tone: 'gold', alpha: b }),
+      ...DEPTHS.map((d, c) => { const p = cube(d)[5][1]; return L(`d${c}`, `depth ×${d}`, X(O, p[0] * CUBE_S + 0.2, p[1] * CUBE_S + 0.25 + 0.45 * (c - 1), p[2] * CUBE_S), { tone: c === 1 ? 'gold' : 'light', size: 'xs', alpha: fade(local, 16.5, 17.5, this.dur - 0.8, this.dur) }); }),
     ];
   },
 };
@@ -117,11 +124,12 @@ const scan = {
     return [
       ...library(local, { lit: Math.round(d * 3.9) }),
       ...tablet('tab', STRING, s),
-      { id: 'cursor', kind: 'bar', material: 'gold', channel: 2, solid: s * fade(local, LOOK0 - 0.6, LOOK0), a: [cx - 0.14, TABLET.pos[1] - 0.42, 0.95], b: [cx + 0.14, TABLET.pos[1] - 0.42, 0.95], thick: 0.04, grains: 60 },
-      { id: 'candle', kind: 'bar', material: 'wax', channel: 2, solid: s, a: [CANDLE.x, CANDLE.base, 0.6], b: [CANDLE.x, top, 0.6], thick: 0.17, grains: 420 },
+      { id: 'cursor', kind: 'bar', material: 'gold', channel: 2, solid: s * fade(local, LOOK0 - 0.6, LOOK0), a: [cx - 0.14, TABLET.pos[1] - 0.42, 0.8], b: [cx + 0.14, TABLET.pos[1] - 0.42, 0.8], thick: 0.04, grains: 60 },
+      { id: 'candle', kind: 'bar', material: 'wax', channel: 2, solid: s, a: [CANDLE.x, CANDLE.base + 0.04, 0.6], b: [CANDLE.x, top, 0.6], thick: 0.17, grains: 420 },
       { id: 'dish', kind: 'disc', material: 'brass', channel: 2, solid: s, pos: [CANDLE.x, CANDLE.base, 0.6], radius: 0.5, thick: 0.08, rot: [Math.PI / 2, 0, 0], grains: 150 },
       { id: 'flame', kind: 'cloud', material: 'fire', grains: 260, glow: 1.4, at: (j, g) => { const h = g(1) ** 1.6; const r = 0.13 * (1 - h) * Math.sqrt(g(2)); const a = g(3) * 6.283; return [CANDLE.x + r * Math.cos(a), top + 0.1 + 0.5 * h, 0.6 + r * Math.sin(a)]; } },
-      { id: 'lamp', kind: 'spheres', material: 'gold', channel: 2, solid: s * fade(local, 11.0, 11.8), radius: 0.16, points: [[lx, SHELF_Y[row] + 1.15, SHELF_Z + 0.55]], tint: '#ffd36b', grains: 40 },
+      floated({ id: 'lamp', kind: 'spheres', material: 'gold', channel: 2, solid: s * fade(local, 11.0, 11.8), radius: 0.16, points: [[lx, SHELF_Y[row] + 1.15, SHELF_Z + 0.55]], tint: '#ffd36b', grains: 40 },
+        'the search as a light: a marker of how far the listing has read, jumping from shelf to shelf'),
     ];
   },
   labels(local) {
@@ -130,7 +138,7 @@ const scan = {
     return [
       L('looks', `looks ${looksAt(local)} of ${FORM.looks}`, [TABLET.pos[0], TABLET.pos[1] - 0.95, 0.9], { tone: 'gold', size: 'xs', alpha: fade(local, LOOK0, LOOK0 + 0.4, this.dur - 0.8, this.dur) }),
       L('form', `well formed: ${FORM.ok ? 'yes' : 'no'} · the test stopped`, [TABLET.pos[0], TABLET.pos[1] + 0.95, 0.9], { tone: 'gold', alpha: a }),
-      L('yes', found ? `(S0+S0)=SS0: found, ${FOUND.listed} theorems in` : '(S0+S0)=SS0: searching', [0, 3.3, 0], { tone: found ? 'gold' : 'light', size: 'xs', alpha: b }),
+      L('yes', found ? `(S0+S0)=SS0: found, ${FOUND.listed} theorems in` : '(S0+S0)=SS0: searching', [0, 3.45, 0], { tone: found ? 'gold' : 'light', size: 'xs', alpha: b }),
       L('no', `0=S0: not among ${n} theorems of a toy arithmetic. Still searching`, [0, 2.85, 0], { tone: 'ember', size: 'xs', alpha: b }),
     ];
   },
@@ -139,7 +147,7 @@ const scan = {
 const LINK_SHOWN = 24;
 const linkAt = (local) => Math.max(0, Math.min(10, Math.floor((local - 9.4) / 0.9)));
 const linkPath = (i) => {
-  const b = BOOKS[(i * 7 + 3) % BOOKS.length]; const from = [TABLET.pos[0] + (((i * 5) % 9) - 4) * 0.42, TABLET.pos[1] + (i % 2 ? 0.56 : -0.56), TABLET.pos[2] - 0.1];
+  const b = BOOKS[(i * 7 + 3) % BOOKS.length]; const from = [TABLET.pos[0] + (((i * 5) % 9) - 4) * 0.42, TABLET.pos[1] + (i % 2 ? 0.56 : -0.56), TABLET.pos[2] - TABLET.size[2] / 2 - 0.03];
   const to = [b.x, b.y, SHELF_Z + 0.26];
   return [from, vlerp(from, to, 0.5).map((x, d) => x + (d === 1 ? 0.5 : 0)), to];
 };
@@ -183,15 +191,17 @@ const beauty = {
   shots: [{ at: 0.4, k: 0, dur: 2.6 }],
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const day = 0.5 + 0.5 * Math.cos(local * 0.55); const W = 4.2; const H = 3.0;
-    const corners = [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]].map(([x, y]) => X(PAINT, x, y, 0.1));
+    const corners = [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]].map(([x, y]) => X(PAINT, x, y, 0.14)); // the frame lies on the canvas's face
     const warm = (a, b) => `#${[0, 2, 4].map((i) => Math.round(lerp(parseInt(a.slice(1 + i, 3 + i), 16), parseInt(b.slice(1 + i, 3 + i), 16), day)).toString(16).padStart(2, '0')).join('')}`;
     const lampA = local * 0.55; const lamp = [PAINT[0] + 3.0 * Math.sin(lampA), PAINT[1] + 1.2, PAINT[2] + 2.4 * Math.cos(lampA)];
+    const canvas = { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: PAINT, size: [W, H, 0.12], tint: warm('#6f6a63', '#efe2c4'), grains: 900 };
     return [
-      { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: PAINT, size: [W, H, 0.12], tint: warm('#6f6a63', '#efe2c4'), grains: 900 },
+      canvas,
       ...corners.map((a, i) => ({ id: `frame${i}`, kind: 'bar', material: 'gold', channel: 1, solid: s, a, b: corners[(i + 1) % 4], thick: 0.08, grains: 110 })),
       { id: 'sun', kind: 'disc', material: 'wax', channel: 2, solid: s, pos: X(PAINT, 1.0, 0.55, 0.14), radius: 0.55, thick: 0.05, tint: warm('#5b4a3a', '#e98a3c'), grains: 260 },
-      { id: 'hill', kind: 'band', material: 'wax', channel: 2, solid: s, path: [X(PAINT, -1.9, -0.9, 0.14), X(PAINT, -0.8, -0.2, 0.14), X(PAINT, 0.4, -0.7, 0.14), X(PAINT, 1.9, -0.35, 0.14)], width: 0.5, twist: 0, closed: false, tint: warm('#3a4a3a', '#6f9e5a'), grains: 300 },
-      { id: 'lamp', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.14, points: [lamp], grains: 40 },
+      { id: 'hill', kind: 'band', material: 'wax', channel: 2, solid: s, path: [X(PAINT, -1.9, -0.9, 0.33), X(PAINT, -0.8, -0.2, 0.33), X(PAINT, 0.4, -0.7, 0.33), X(PAINT, 1.9, -0.35, 0.33)], width: 0.5, twist: 0, closed: false, tint: warm('#3a4a3a', '#6f9e5a'), grains: 300 },
+      floated({ id: 'lamp', kind: 'spheres', material: 'gold', channel: 2, solid: s, radius: 0.14, points: [lamp], grains: 40 }, 'the light of the day going round the painting, not a thing in the room'),
+      ...easel('beauty-canvas-leg', canvas, [-1.4, 1.4]),
     ];
   },
   labels(local) {
@@ -223,15 +233,19 @@ const record = {
     const R = X(REC, j, j * 0.6, 0); const rot = [TILT_REC, 0, spin]; const up = (h) => X(R, ...normal.map((x) => x * h));
     const nr = needleR(local); const needle = X(onDisc(nr, -0.55, 0.14), j, j * 0.6, 0); const pivot = onDisc(2.35, 0.25, 0.32);
     const lines = ['above: about itself', 'Tarski below: numbers', 'liar below: neurons?'];
+    const table = { id: 'table', kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: TABLE, size: [4.0, 2.4, 0.12], tint: '#2c2824', grains: 700 };
     return [
       { id: 'platter', kind: 'disc', material: 'brass', channel: 2, solid: s, pos: X(REC, 0, -0.1, 0), radius: 1.85, thick: 0.18, rot: [TILT_REC, 0, 0], grains: 700 },
       { id: 'disc', kind: 'disc', material: 'wax', channel: 1, solid: s, pos: up(0.14), radius: 1.62, thick: 0.05, rot, tint: '#1d1b22', grains: 900 },
       { id: 'label', kind: 'disc', material: 'wax', channel: 1, solid: s, pos: up(0.19), radius: 0.55, thick: 0.02, rot, tint: '#c8a256', grains: 200 },
       textProp('said', 'I am false', up(0.215), { height: 0.2, font: 'serif', material: 'iron', channel: 3, solid: s, rot }),
       { id: 'arm', kind: 'bar', material: 'brass', channel: 2, solid: s, a: pivot, b: X(needle, ...normal.map((x) => x * 0.16)), thick: 0.04, grains: 180 },
-      { id: 'pin', kind: 'bar', material: 'iron', channel: 2, solid: s, a: X(needle, ...normal.map((x) => x * 0.16)), b: needle, thick: 0.02, grains: 30 },
-      { id: 'table', kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: TABLE, size: [4.0, 2.4, 0.12], tint: '#2c2824', grains: 700 },
+      { id: 'pin', kind: 'bar', material: 'iron', channel: 2, solid: s, a: X(needle, ...normal.map((x) => x * 0.115)), b: needle, thick: 0.02, grains: 30 }, // from the arm's underside
+      table,
       { id: 'post', kind: 'bar', material: 'brass', channel: 2, solid: s, a: onDisc(2.35, 0.25, -0.1), b: pivot, thick: 0.07, grains: 60 },
+      post('record-post-foot', X(onDisc(2.35, 0.25, -0.1), 0, -0.08, 0), { channel: 2, solid: s }),
+      ...[0.9, 2.5, 4.1].map((a, i) => post(`record-platter-leg${i}`, X(REC, ...rotXYZ([1.25 * Math.cos(a), 1.25 * Math.sin(a), -0.09 - 0.012], [TILT_REC, 0, 0]).map((x, d) => x + (d === 1 ? -0.1 : 0))), { channel: 2, solid: s })),
+      ...easel('record-table-leg', table, [-1.4, 1.4]),
       ...lines.map((t, i) => textProp(`row${i}`, t, X(TABLE, 0, 0.6 - i * 0.62, 0.12), { height: 0.34, font: 'serif', material: i === 2 ? 'gold' : 'chalk', channel: 3, solid: S(local, 2.6 + i * 4.6, this.dur + 0.4) })),
     ];
   },
@@ -253,6 +267,7 @@ function tiltAt(local) {
   const tau = local - SCHEDULE[i][0] - 0.8;
   return sway(settle(prev, target, Math.max(0, tau), 2.6), tau, 0.03);
 }
+const PAN_Z = 0.2;
 const LAMP_TINT = { allowed: '#8fe0a0', forbidden: '#ff7b4a', undecided: '#e8e0c8' };
 const balance = {
   id: 'balance', dur: 30, title: 'Weighing the Crab',
@@ -271,16 +286,27 @@ const balance = {
     const s = S(local, 2.6, this.dur + 0.4); const tilt = tiltAt(local); const { props, pans } = beam('bal', { x: B.x, y: B.y, tilt, solid: s });
     const i = versionAt(local); const v = i >= 0 ? VERSIONS.find((x) => x.id === SCHEDULE[i][1]) : null;
     const weights = SCHEDULE.map(([t, id], k) => {
-      const home = [RACK.x, RACK.y0 - k * RACK.dy, 0]; const onPan = X(pans[1], 0, 0.08, 0);
-      const pos = k === i ? vlerp(home, onPan, ease((local - t) / 0.8)) : k === i - 1 ? vlerp(onPan, home, ease((local - SCHEDULE[i][0]) / 0.8)) : home;
-      return { id: `w-${id}`, kind: 'slab', material: 'stone', channel: 3, solid: s, pos, size: [0.9, 0.42, 0.34], grains: 90 };
+      const home = [RACK.x, RACK.y0 - k * RACK.dy, 0]; const onPan = X(pans[1], 0, 0.095, PAN_Z); // in front of the pan's cords
+      // a weight in flight goes over the pan's rim, not through it (an arc of 0.45 at its top)
+      const e = k === i ? ease((local - t) / 0.8) : k === i - 1 ? ease((local - SCHEDULE[i][0]) / 0.8) : 1;
+      const moving = e > 0 && e < 1; const at = k === i ? vlerp(home, onPan, e) : k === i - 1 ? vlerp(onPan, home, e) : home;
+      const pos = moving ? X(at, 0, 0.45 * Math.sin(Math.PI * e)) : at;
+      const w = { id: `w-${id}`, kind: 'slab', material: 'stone', channel: 3, solid: s, pos, size: [0.9, 0.42, 0.34], grains: 90 };
+      return moving ? floated(w, 'a weight carried between the rack and the pan') : w;
     });
     return [
       ...props,
-      { id: 'flute', kind: 'bar', material: 'gold', channel: 2, solid: s, a: X(pans[0], -0.6, 0.1, 0), b: X(pans[0], 0.6, 0.22, 0), thick: 0.07, grains: 120 },
+      { id: 'flute', kind: 'bar', material: 'gold', channel: 2, solid: s, a: X(pans[0], -0.6, -0.03, 0.15), b: X(pans[0], 0.6, 0.09, 0.15), thick: 0.07, grains: 120 },
       { id: 'verdict', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: 0.22, points: [[B.x, B.y + 0.55, 0.2]], tint: v ? LAMP_TINT[crabVerdict(v)] : '#cdeef6', grains: 60 },
       { id: 'rack', kind: 'bar', material: 'root', channel: 1, solid: s, a: [RACK.x + 0.62, RACK.y0 + 0.4, -0.3], b: [RACK.x + 0.62, RACK.y0 - 5 * RACK.dy - 0.4, -0.3], thick: 0.07, grains: 120 },
       ...weights,
+      // what holds it: feet under the balance's foot, a stem under the lamp, a foot under the rack and a peg for each weight
+      ...[0, 2.094, 4.189].map((a, q) => post(`balance-foot-leg${q}`, [B.x + 0.5 * Math.cos(a), B.y - 2.62 - 0.06 - 0.004, 0.5 * Math.sin(a)], { channel: 2, solid: s })),
+      // the kit's cords stop short of the bowls: a thin hanger from each cord's end down to the bowl
+      ...pans.flatMap((c, i) => [-0.45, 0.45].map((dx, q) => bar(`balance-pan${i}-hanger${q}`, X(c, dx * 0.7, 0.04, 0), X(c, dx * 0.7, -0.22 * Math.cos(Math.asin(0.45)) + 0.016, 0), { channel: 2, solid: s }, { thick: 0.012 }))),
+      bar('balance-verdict-stem', [B.x, B.y + 0.065, 0], [B.x, B.y + 0.55 - 0.22 - 0.005, 0.2], { channel: 3, solid: s }),
+      post('balance-rack-foot', [RACK.x + 0.62, RACK.y0 - 5 * RACK.dy - 0.4 - 0.004, -0.3], { channel: 1, solid: s }),
+      ...SCHEDULE.map(([, id], k) => { const y = RACK.y0 - k * RACK.dy - 0.21 - 0.026; return bar(`balance-rack-peg${k}`, [RACK.x + 0.62 - 0.074, y, -0.3], [RACK.x - 0.3, y, 0.05], { channel: 3, solid: s }); }),
     ];
   },
   labels(local) {
@@ -288,7 +314,7 @@ const balance = {
     SCHEDULE.forEach(([, id], k) => { if (k !== i) out.push(L(`n-${id}`, VERSIONS.find((v) => v.id === id).name, [RACK.x - 0.75, RACK.y0 - k * RACK.dy, 0.3], { tone: 'sand', size: 'xs', align: 'right', alpha: fade(local, 3.0, 3.6, this.dur - 0.8, this.dur) })); });
     if (i >= 0) {
       const v = VERSIONS.find((x) => x.id === SCHEDULE[i][1]); const a = fade(local, SCHEDULE[i][0] + 0.1, SCHEDULE[i][0] + 0.5, this.dur - 0.8, this.dur);
-      out.push(L('on', v.name, [B.x + 2.2, B.y - 0.3, 0.4], { tone: 'light', size: 'xs', alpha: a }));
+      out.push(L('on', v.name, [B.x + 1.8, B.y - 0.3, 0.4], { tone: 'light', size: 'xs', alpha: a }));
       out.push(L('v', `the Crab: ${crabVerdict(v)}`, [B.x, B.y + 1.15, 0.2], { tone: crabVerdict(v) === 'forbidden' ? 'ember' : 'gold', alpha: a }));
       out.push(L('v2', `if beauty is no brain process: ${crabVerdict(v, { beautyIsBrain: false })}`, [B.x, -2.15, 0.4], { tone: 'sand', size: 'xs', alpha: a }));
     }
@@ -299,6 +325,7 @@ const balance = {
 
 const PR = { x: -1.4, top: 2.3, bed: -0.85 };
 const strokes = [3.4, 7.4];
+const GEAR_Z = 0.22; // the gears turn in front of the crosshead
 const platenY = (local) => { let y = 0.75; for (const t of strokes) { const u = (local - t) / 1.2; if (u > 0 && u < 1) y = 0.75 - 1.15 * Math.sin(u * Math.PI); } return y; };
 const pressScene = {
   id: 'press', dur: 26, title: 'A faultless press',
@@ -315,17 +342,22 @@ const pressScene = {
     const s = S(local, 2.4, this.dur + 0.4); const py = platenY(local); const printed = strokes.filter((t) => local > t + 0.6).length;
     const sheet = (i) => [1.9 + i * 1.7, 0.55, 0];
     return [
-      ...[-1, 1].map((d) => ({ id: `post${d}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a: [PR.x + d * 1.3, PR.bed - 0.9, 0], b: [PR.x + d * 1.3, PR.top, 0], thick: 0.11, grains: 220 })),
+      // the posts stand clear of the bed's ends and stop under the crosshead
+      ...[-1, 1].map((d) => ({ id: `post${d}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a: [PR.x + d * 1.42, PR.bed - 0.9, 0], b: [PR.x + d * 1.42, PR.top - 0.13 - 0.004, 0], thick: 0.11, grains: 220 })),
       { id: 'cross', kind: 'bar', material: 'brass', channel: 2, solid: s, a: [PR.x - 1.5, PR.top, 0], b: [PR.x + 1.5, PR.top, 0], thick: 0.13, grains: 220 },
-      { id: 'screw', kind: 'bar', material: 'iron', channel: 2, solid: s, a: [PR.x, PR.top, 0], b: [PR.x, py + 0.12, 0], thick: 0.07, grains: 120 },
+      { id: 'screw', kind: 'bar', material: 'iron', channel: 2, solid: s, a: [PR.x, PR.top - 0.13 - 0.004, 0], b: [PR.x, py + 0.12, 0], thick: 0.07, grains: 120 },
       { id: 'platen', kind: 'slab', material: 'stone', channel: 2, solid: s, pos: [PR.x, py, 0], size: [2.2, 0.24, 0.8], grains: 260 },
       { id: 'bed', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [PR.x, PR.bed, 0], size: [2.6, 0.3, 1.0], grains: 300 },
-      { id: 'gear', kind: 'gear', material: 'brass', channel: 2, solid: s, pos: [PR.x + 2.0, PR.top + 0.1, 0], radius: 0.6, teeth: 12, angle: -local * 0.9, thick: 0.16, grains: 400 },
-      { id: 'gear2', kind: 'gear', material: 'brass', channel: 2, solid: s, pos: [PR.x + 2.0 - 1.02, PR.top + 0.75, -0.1], radius: 0.42, teeth: 9, angle: local * 0.9 * (12 / 9) + 0.2, thick: 0.14, grains: 260 },
+      { id: 'gear', kind: 'gear', material: 'brass', channel: 2, solid: s, pos: [PR.x + 2.0, PR.top + 0.1, GEAR_Z], radius: 0.6, teeth: 12, angle: -local * 0.9, thick: 0.16, grains: 400 },
+      { id: 'gear2', kind: 'gear', material: 'brass', channel: 2, solid: s, pos: [PR.x + 2.0 - 1.02, PR.top + 0.75, GEAR_Z - 0.1], radius: 0.42, teeth: 9, angle: local * 0.9 * (12 / 9) + 0.2, thick: 0.14, grains: 260 },
       ...[0, 1].flatMap((i) => [
         { id: `sheet${i}`, kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: sheet(i), size: [1.4, 1.7, 0.06], tint: '#2c2824', grains: 300 },
         textProp(`ink${i}`, i ? '~P' : 'P', X(sheet(i), 0, 0.05, 0.16), { height: 0.8, material: 'chalk', channel: 3, solid: s * (printed > i ? fade(local, strokes[i] + 0.6, strokes[i] + 1.2) : 0) }),
       ]),
+      ...[-1, 1].map((d, q) => post(`press-post${q}-foot`, [PR.x + d * 1.42, PR.bed - 0.9 - 0.004, 0], { channel: 2, solid: s })),
+      post('press-gear-rod', [PR.x + 2.0, PR.top + 0.1, GEAR_Z - 0.08 - 0.026], { channel: 2, solid: s }),
+      bar('press-gear2-stud', [PR.x + 2.0 - 1.02, PR.top + 0.75, GEAR_Z - 0.1 - 0.07 - 0.026], [PR.x + 2.0 - 1.02, PR.top + 0.13 + 0.004, GEAR_Z - 0.1 - 0.07 - 0.026], { channel: 2, solid: s }),
+      ...[0, 1].flatMap((i) => easel(`press-sheet${i}-leg`, { pos: sheet(i), size: [1.4, 1.7, 0.06], channel: 1, solid: s }, [-0.45, 0.45])),
       { id: 'neurons', kind: 'cloud', material: 'ember', grains: 900, glow: 1.2, at: (j, g) => [(g(1) - 0.5) * 9.5, -1.6 + g(2) * 0.25, (g(3) - 0.5) * 2.4 - 0.4] },
     ];
   },
@@ -355,17 +387,18 @@ const lucas = {
     const s = S(local, 2.6, this.dur + 0.4); const flood = Math.max(0, Math.min(QS.length, Math.floor((local - 16.4) * 6)));
     return [
       ...PANEL.map((p, i) => ({ id: `panel${i}`, kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: X(p, 0, 0, -0.1), size: [3.8, 3.2, 0.12], tint: '#2c2824', grains: 800 })),
+      ...PANEL.flatMap((p, i) => easel(`lucas-panel${i}-leg`, { pos: X(p, 0, 0, -0.1), size: [3.8, 3.2, 0.12], channel: 1, solid: s }, [-1.3, 1.3])),
       textProp('thm', '<<P∧~P>⊃Q>', X(PANEL[0], 0, 1.05, 0.1), { height: 0.4, material: 'chalk', channel: 3, solid: S(local, 10.4, this.dur + 0.4) }),
       textProp('held', 'P   ~P', X(PANEL[1], 0, 1.05, 0.1), { height: 0.4, material: 'chalk', channel: 3, solid: S(local, 2.6, this.dur + 0.4) }),
-      ...[0, 1].map((side) => ({ id: `qs${side}`, kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.15, points: QS.map((_, i) => dotAt(side, i)).filter((_, i) => side === 1 || i >= flood), grains: 400 })),
+      ...[0, 1].map((side) => ({ id: `qs${side}`, kind: 'spheres', material: 'glass', channel: 2, solid: s, radius: 0.15, points: QS.map((_, i) => dotAt(side, i)).filter((_, i) => side === 1 || i >= flood), grains: 400 })).filter((q) => q.points.length), // once all are lit, no glass dot is left
       { id: 'lit', kind: 'spheres', material: 'gold', channel: 2, solid: s * (flood > 0 ? 1 : 0), radius: 0.17, points: QS.map((_, i) => dotAt(0, i)).filter((_, i) => i < Math.max(1, flood)), tint: '#ff9a4a', grains: 0 },
     ];
   },
   labels(local) {
     const flood = Math.max(0, Math.min(QS.length, Math.floor((local - 16.4) * 6)));
     return [
-      L('l0', `strict calculus: ${EXPLOSION.length} lines checked, ${flood} of ${QS.length} sentences follow`, [PANEL[0][0], PANEL[0][1] - 2.05, 0], { tone: flood ? 'ember' : 'light', size: 'xs', alpha: fade(local, 16.2, 16.8, this.dur - 0.8, this.dur) }),
-      L('l1', `a belief store: holds P and ~P; ${STORE.length} of ${QS.length} follow`, [PANEL[1][0], PANEL[1][1] - 2.05, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 21.8, 22.4, this.dur - 0.8, this.dur) }),
+      L('l0', `strict calculus: ${EXPLOSION.length} lines checked, ${flood} of ${QS.length} sentences follow`, [PANEL[0][0], PANEL[0][1] - 1.9, 0], { tone: flood ? 'ember' : 'light', size: 'xs', alpha: fade(local, 16.2, 16.8, this.dur - 0.8, this.dur) }),
+      L('l1', `a belief store: holds P and ~P; ${STORE.length} of ${QS.length} follow`, [PANEL[1][0], PANEL[1][1] - 2.45, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 21.8, 22.4, this.dur - 0.8, this.dur) }),
       L('lv', 'Gödel binds the hardware level; the program\'s thought may lie higher', [0, 2.75, 0], { tone: 'sand', size: 'xs', alpha: fade(local, 5.6, 6.2, 10.4, 11.0) }),
     ];
   },
@@ -440,11 +473,22 @@ const CAST = [
     'gears could jam; the point is only that the error, if any, lives on a higher level'),
 ];
 
-const DIVE = makeDive({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = {
+  retina: [[0, [-2.5, 0.2, 0], 4.6], [11.2, [0.1, 0.1, 0.3], 9.4]],
+  scan: [[0, [-0.06, 0.33, -0.59], 10.6]],
+  library: [[0, [-0.03, 0.9, -1.05], 10.6], [5.8, [-0.07, 0.31, -1.11], 10.6]],
+  beauty: [[0, [0.03, 1.66, -0.06], 9.6], [5.4, [-0.04, 0.12, 0.18], 9.6]],
+  record: [[0, [2.7, 0.1, 0], 4.6], [11.8, [0.45, -0.4, 0.1], 8.6]],
+  balance: [[0, [0.35, 1.88, -0.11], 10.59], [4.8, [0.15, 0.34, 0.03], 8.7]],
+  press: [[0, [-0.05, 0.66, -0.05], 10.6]],
+  lucas: [[0, [-0.07, 0.73, 0.01], 10.8], [6.2, [0.01, 0.12, 0.05], 10.8]],
+};
+const DIVE = phonedDive(makeDive, {
   id: 'ep15d3', title: 'Form, beauty and levels of error',
   scenes: [retina, scan, libraryScene, beauty, record, balance, pressScene, lucas],
   credit: { text: 'Tarski\'s undefinability theorem; Church\'s theorem, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Tarski%27s_undefinability_theorem', note: 'A deep dive of episode 15. Captions are original; every count, verdict and checked derivation is computed (js/core/geb/church-cinema.js).' },
   cast: CAST, proofs: PROOFS,
-});
+}, FRAMES);
 export const { PLAY, INDEX, CREDIT, CAST: CAST_, PROOFS: PROOFS_, makeEpisode } = DIVE;
 export { CAST_ as CAST, PROOFS_ as PROOFS };

@@ -11,6 +11,7 @@ import { PREDICATES, byTrial, byTable, schoolSteps, karatsubaSteps, LADDER, logS
 import { makeDive, FRONT, fade, textProp, part, P, L } from './ep15-kit.js';
 import { withModels } from '../dive-kit.js';
 import { SCENES as MORE, MODELS, PROOFS as MORE_PROOFS } from './ep15-d6-more.js';
+import { leg, legs, floated, phonedScenes } from './ep15-stand-k.js';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -43,6 +44,8 @@ const looms = {
       const pts = (v) => PREDICATES.flatMap((p, r) => NUMS.filter((n) => n <= Math.max(1, w) && val(p, n) === v).map((n) => cell(side, r, n)));
       out.push({ id: `on${side}`, kind: 'spheres', material: 'gold', channel: 3, solid: s * (w ? 1 : 0), radius: 0.08, points: pts(1).length ? pts(1) : [[0, -9, 0]], grains: 300 });
       out.push({ id: `off${side}`, kind: 'spheres', material: 'stone', channel: 3, solid: s * (w ? 1 : 0), radius: 0.07, points: pts(0).length ? pts(0) : [[0, -9, 0]], grains: 300 });
+      const frame = { channel: 2, solid: s }; const lr = side < 0 ? 'L' : 'R'; const outer = side < 0 ? c.x0 - 0.37 : c.x0 + 19 * c.dx + 0.37;
+      out.push(leg(`looms-frame${lr}-upright`, [outer, c.y0 + 0.56, 0], frame), leg(`looms-frame${lr}-leg`, [side < 0 ? -2.0 : 2.2, c.y0 - 3 * c.dy - 0.57, 0], frame));
     }
     return out;
   },
@@ -78,6 +81,7 @@ const ladder = {
       ...LADDER.map((v, i) => ({ id: `plate${i}`, kind: 'slab', material: 'gold', channel: 2, solid: s * fade(local, 2.6 + i * 0.4, 3.2 + i * 0.4), pos: RUNG(i), size: [3.2, 0.5, 0.12], grains: 140 })),
       ...LADDER.map((v, i) => textProp(`name${i}`, v.name, X(RUNG(i), 0, 0, 0.2), { height: 0.28, font: 'serif', material: 'iron', channel: 3, solid: s * fade(local, 2.8 + i * 0.4, 3.4 + i * 0.4) })),
       ...['soulists', 'Roszak'].map((n, i) => ({ id: `off${i}`, kind: 'slab', material: 'stone', channel: 1, solid: s * fade(local, 16.6, 17.4), pos: [3.6, 0.6 - i * 0.9, -0.3], size: [2.2, 0.5, 0.12], rot: [0, 0, 0.12 - i * 0.24], grains: 120 })),
+      ...[[4.3, 0.75], [2.9, -0.12]].map(([x, y], i) => leg(`ladder-off${i}-post`, [x, y, -0.392], { channel: 1, solid: s * fade(local, 16.6, 17.4) })),
       ...['soulists', 'Roszak'].map((n, i) => textProp(`offn${i}`, n, [3.6, 0.6 - i * 0.9, -0.08], { height: 0.28, font: 'serif', material: 'chalk', channel: 3, solid: s * fade(local, 16.8, 17.6), rot: [0, 0, 0.12 - i * 0.24] })),
     ];
   },
@@ -106,11 +110,14 @@ const hourglasses = {
   stage(local) {
     const s = S(local, 2.6, this.dur + 0.4); const m = shownTo(local); const ns = Array.from({ length: m }, (_, i) => i + 1);
     return [
-      { id: 'xaxis', kind: 'bar', material: 'brass', channel: 1, solid: s, a: [CH.x0, CH.y0, 0], b: [CH.x0 + CH.w + 0.2, CH.y0, 0], thick: 0.03, grains: 160 },
-      { id: 'yaxis', kind: 'bar', material: 'brass', channel: 1, solid: s, a: [CH.x0, CH.y0, 0], b: [CH.x0, CH.y0 + CH.h + 0.2, 0], thick: 0.03, grains: 140 },
-      { id: 'oracle', kind: 'bar', material: 'iron', channel: 1, solid: s * fade(local, 16.6, 17.4), a: [CH.x0, py(1), 0.05], b: [CH.x0 + CH.w, py(1), 0.05], thick: 0.02, grains: 80 },
-      { id: 'school', kind: 'spheres', material: 'glass', channel: 2, solid: s * fade(local, 16.4, 17.0), radius: 0.07, points: ns.map((n) => [px(n), py(schoolSteps(n)), 0.1]), grains: 200 },
-      { id: 'clever', kind: 'spheres', material: 'gold', channel: 2, solid: s * fade(local, 22.0, 22.6), radius: 0.06, points: ns.map((n) => [px(n), py(karatsubaSteps(n)), 0.12]), grains: 150 },
+      ...[
+        { id: 'xaxis', kind: 'bar', material: 'brass', channel: 1, solid: s, a: [CH.x0, CH.y0, 0], b: [CH.x0 + CH.w + 0.2, CH.y0, 0], thick: 0.03, grains: 160 },
+        { id: 'yaxis', kind: 'bar', material: 'brass', channel: 1, solid: s, a: [CH.x0, CH.y0, 0], b: [CH.x0, CH.y0 + CH.h + 0.2, 0], thick: 0.03, grains: 140 },
+        { id: 'oracle', kind: 'bar', material: 'iron', channel: 1, solid: s * fade(local, 16.6, 17.4), a: [CH.x0, py(1), 0.05], b: [CH.x0 + CH.w, py(1), 0.05], thick: 0.02, grains: 80 },
+        { id: 'school', kind: 'spheres', material: 'glass', channel: 2, solid: s * fade(local, 16.4, 17.0), radius: 0.07, points: ns.map((n) => [px(n), py(schoolSteps(n)), 0.1]), grains: 200 },
+        { id: 'clever', kind: 'spheres', material: 'gold', channel: 2, solid: s * fade(local, 22.0, 22.6), radius: 0.06, points: ns.map((n) => [px(n), py(karatsubaSteps(n)), 0.12]), grains: 150 },
+      ].map((p) => floated(p, 'a graph of steps against digits, drawn in the air')),
+      leg('hourglasses-glass-stand', [GLASS.x, GLASS.bottom - GLASS.R - 0.005, 0], { channel: 1, solid: s * 0.85 }),
       ...['t', 'b'].map((k) => ({ id: `bulb${k}`, kind: 'lens', material: 'glass', channel: 1, solid: s * 0.85, pos: [GLASS.x, k === 't' ? GLASS.top : GLASS.bottom, 0], radius: GLASS.R, thick: GLASS.R, grains: 200 })),
       { id: 'neck', kind: 'bar', material: 'glass', channel: 1, solid: s * 0.85, a: [GLASS.x, GLASS.bottom + GLASS.R - 0.05, 0], b: [GLASS.x, GLASS.top - GLASS.R + 0.05, 0], thick: 0.05, grains: 40 },
       { id: 'sandtop', kind: 'cloud', material: 'sand', grains: 260, at: (j, g) => { const y = GLASS.top - GLASS.R * 0.8 * g(1); const r = Math.sqrt(Math.max(0, GLASS.R * GLASS.R - (y - GLASS.top) ** 2)) * 0.85 * Math.sqrt(g(2)); const a = g(3) * 6.283; return [GLASS.x + r * Math.cos(a), y, r * Math.sin(a)]; } },
@@ -126,7 +133,7 @@ const hourglasses = {
       L('x', 'digits →', [CH.x0 + CH.w, CH.y0 - 0.35, 0], { tone: 'dim', size: 'xs', alpha: fade(local, 16.6, 17.2, this.dur - 0.8, this.dur) }),
       L('sch', `schoolbook, ${m} digits: ${schoolSteps(m)} steps`, [px(m) - 0.6, py(schoolSteps(m)) + 0.35, 0.2], { tone: 'light', size: 'xs', alpha: fade(local, 17.0, 17.6, this.dur - 0.8, this.dur) }),
       L('kar', `splitting in halves: ${karatsubaSteps(m)} steps`, [px(m) - 0.2, py(karatsubaSteps(m)) + 0.3, 0.2], { tone: 'gold', size: 'xs', alpha: fade(local, 22.2, 22.8, this.dur - 0.8, this.dur) }),
-      L('orc', 'an oracle: flat', [CH.x0 + 0.9, py(1) + 0.3, 0.2], { tone: 'dim', size: 'xs', alpha: fade(local, 17.2, 17.8, this.dur - 0.8, this.dur) }),
+      L('orc', 'an oracle: flat', [CH.x0 + 0.9, py(1) - 0.3, 0.2], { tone: 'dim', size: 'xs', alpha: fade(local, 17.2, 17.8, this.dur - 0.8, this.dur) }),
     ];
   },
 };
@@ -160,6 +167,9 @@ const instruments = {
       { id: 'box', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: X(DRUM.c, 0, -0.7, 0), size: [DRUM.len + 0.6, 0.28, 1.6], grains: 300 },
       { id: 'pool', kind: 'water', material: 'water', channel: 1, solid: s, pos: X(ORGAN, 0, 0, 0), radius: 1.4, ripple: [0, 0.3, (local % 1.5), 1], grains: 300 },
       ...jets,
+      ...jets.map((p, j) => leg(`instruments-organ-rod${j}`, [p.a[0], p.a[1] - 0.005, p.a[2]], p)),
+      ...legs('instruments-box-foot', [[-4.3, -0.4], [-1.7, -0.4], [-4.3, 1.0], [-1.7, 1.0]].map(([x, z]) => [x, DRUM.c[1] - 0.845, z]), { channel: 1, solid: s }),
+      ...legs('instruments-scroll-post', [[-1.2, 1.3, -0.07], [1.2, 1.3, -0.07]], { channel: 1, solid: s }),
       { id: 'scroll', kind: 'slab', material: 'chalk', channel: 1, solid: s, pos: SCROLL, size: [6.4, 1.9, 0.08], tint: DARK, grains: 500 },
       ...window.map((t, i) => textProp(`sc-${k - window.length + 1 + i}`, t, X(SCROLL, 0, 0.55 - i * 0.55, 0.14), { height: 0.34, material: i === window.length - 1 ? 'gold' : 'chalk', channel: 3, solid: s * fade(local, 10.8 + (k - window.length + 1 + i) * 0.75, 11.2 + (k - window.length + 1 + i) * 0.75) })),
     ];
@@ -217,9 +227,11 @@ const CAST = [
     'a ladder is built to bear weight; the versions are claims, and the strong ones may simply be false'),
 ];
 
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep15-stand-k.js phonedScenes)
+const FRAMES = Object.freeze({ looms: [[0, [0.03, 0.15, -0.01], 10]], ladder: [[0, [-0.24, 0.4, 0.04], 9.1], [17.6, [0.24, 0.4, 0], 9.1]], tea: [[0, [-0.03, 1.3, -0.19], 9.79], [4.6, [0.02, -1.12, 0.13], 9.8], [8, [0.03, -0.29, 0.01], 9.8], [14.8, [0.07, -0.6, 0.12], 9.8]], hourglasses: [[0, [-0.02, 0.06, 0.03], 10.2]], glance: [[0, [0.02, 1.26, -0.11], 9.83], [4.6, [0, -0.1, -0.02], 9.8]], confounds: [[0, [0.02, 1.47, -0.04], 9.8], [4.7, [0.05, 0.42, 0.02], 9.8]], instruments: [[0, [-0.04, -0.09, 0.01], 10.4]], mirror: [[0, [-0.07, 1.47, -0.05], 10.03], [4.6, [-0.04, -1.19, 0.1], 10], [8, [-0.02, 0.03, 0.04], 7.15]] });
 const DIVE = makeDive({
   id: 'ep15d6', title: 'Looms, hourglasses and two instruments',
-  scenes: [looms, ladder, MORE[0], hourglasses, MORE[1], MORE[2], instruments, MORE[3]],
+  scenes: phonedScenes([looms, ladder, MORE[0], hourglasses, MORE[1], MORE[2], instruments, MORE[3]], FRAMES),
   credit: { text: 'Church–Turing thesis; Zacharias Dase; Karatsuba algorithm, Wikipedia, CC BY-SA 4.0', href: 'https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis', note: 'A deep dive of episode 15. Captions are original; every cloth, count of steps and line of the score is computed (js/core/geb/church-cinema.js).' },
   cast: CAST, proofs: { ...PROOFS, ...MORE_PROOFS },
 });
