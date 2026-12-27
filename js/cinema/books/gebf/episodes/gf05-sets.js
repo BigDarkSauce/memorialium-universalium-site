@@ -115,13 +115,14 @@ const RIG_X = [-4.1, -1.75, 0.6];
 const TOP = 1.75; const MOUTH = 1.4; const NECK = 0.8; const CUP_Y = -0.75;
 const srcX = (cx, m, i) => cx + (i - (m - 1) / 2) * 0.55;
 const cupX = (cx, n, j) => cx + (j - (n - 1) / 2) * 0.62;
+// a chute runs down into its cup and rests on the cup's floor, so funnel and chute stand before any bead has landed
 /** One rig: beads over funnels, chutes to their cups; bead i falls over [t0 + 0.7 i, t0 + 0.7 i + 1.8]. */
 function rig(id, cx, f, n, l, t0, o = {}) {
   const m = f.length; const us = f.map((_, i) => (l - t0 - 0.7 * i) / 1.8);
   const landed = C_counts(f.filter((_, i) => us[i] >= 1), n);
   return [
     ...f.flatMap((y, i) => funnel(`${id}f${i}`, [srcX(cx, m, i), MOUTH, 0], 0.2, { depth: MOUTH - NECK, ...o })),
-    ...f.map((y, i) => chute(`${id}c${i}`, [srcX(cx, m, i), NECK, 0], [cupX(cx, n, y), CUP_Y + 0.04, 0], o)),
+    ...f.map((y, i) => chute(`${id}c${i}`, [srcX(cx, m, i), NECK, 0], [cupX(cx, n, y), CUP_Y - 0.09, 0], o)),
     ...Array.from({ length: n }, (_, j) => cup(`${id}u${j}`, [cupX(cx, n, j), CUP_Y, 0], landed[j], o)).flat(),
     beads(`${id}b`, f.map((y, i) => beadAt([srcX(cx, m, i), TOP, 0], [srcX(cx, m, i), NECK, 0], [cupX(cx, n, y), CUP_Y, 0], us[i])), o),
   ];
@@ -159,7 +160,7 @@ function settled(id, cx, f, n, o = {}) {
   const pts = f.map((y) => { const k = fill[y]; fill[y] += 1; return [cupX(cx, n, y) + (k - (counts[y] - 1) / 2) * 0.16, CUP_Y + 0.1, 0]; });
   return [
     ...f.flatMap((y, i) => funnel(`${id}f${i}`, [srcX(cx, m, i), MOUTH, 0], 0.2, { depth: MOUTH - NECK, ...o })),
-    ...f.map((y, i) => chute(`${id}c${i}`, [srcX(cx, m, i), NECK, 0], [cupX(cx, n, y), CUP_Y + 0.04, 0], o)),
+    ...f.map((y, i) => chute(`${id}c${i}`, [srcX(cx, m, i), NECK, 0], [cupX(cx, n, y), CUP_Y - 0.09, 0], o)),
     ...Array.from({ length: n }, (_, j) => cup(`${id}u${j}`, [cupX(cx, n, j), CUP_Y, 0], counts[j], o)).flat(),
     beads(`${id}b`, pts, o),
   ];

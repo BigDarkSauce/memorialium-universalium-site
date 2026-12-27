@@ -11,6 +11,7 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
 import { RIG } from './c09-rigor.js';
 import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, key, gauge, txt, flame, standing, FLOOR_TOP } from './c09-kit.js';
+import { phoned, cuts, fr } from './c09-play.js';
 
 const { f2 } = V;
 const FY = FLOOR_Y + 0.04;
@@ -31,7 +32,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: 'No new categories, yet old ones still open: unlimited anterograde amnesia.' },
         { at: 26.6, say: 'Priming and familiar events stay normal; the first response sticks.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 10.2], [0.0, 0.2, 0], 10), cam(31, [0.4, 1.2, 10.0], [0.0, 0.2, 0], 10)],
+      camera: phoned([cam(0, [0.0, 1.0, 10.2], [0.0, 0.2, 0], 10), cam(31, [0.4, 1.2, 10.0], [0.0, 0.2, 0], 10)], cuts([[0, fr([-0.1, 0.2, 0], 7.8)], [5.3, fr([0, 2.6, 0], 6.9)], [9.7, fr([-0.1, 0.2, 0], 7.8)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 18.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our 8 letters through ART 1 at ρ 1 and ρ 0', up: 0.86 },
     },
@@ -45,7 +46,7 @@ export const PLAY = Object.freeze({
         { at: 17.8, say: 'Amyloid beta binds alpha-7 nicotinic receptors and can block acetylcholine release.' },
         { at: 22.2, say: 'Remedies: slow its breakdown; SuperAgers; jujuba in rats; perhaps novelty.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 10.0], [0.0, 0.3, 0], 9.5), cam(28, [-0.4, 1.4, 9.8], [0.0, 0.3, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.2, 10.0], [0.0, 0.3, 0], 9.5), cam(28, [-0.4, 1.4, 9.8], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([-0.15, 0.2, 0], 8.4)], [14.1, fr([-2.3, -0.3, 0], 3.9)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our toy: ρ = 0.8 × the quarter of drive left', up: 0.86 },
     },
@@ -60,7 +61,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: 'Less sleep, more amyloid; plaques in layers 3 and 5 break the cycle.' },
         { at: 26.2, say: 'A vicious circle the book proposes, not one it simulates.' },
       ],
-      camera: [cam(0, [-0.3, 1.5, 9.8], [0.0, 0.2, 0], 9.5), cam(5, [0.0, 2.8, 9.0], [0.0, -0.6, 0], 9.5), cam(30, [0.6, 3.0, 8.8], [0.2, -0.6, 0], 9.5)],
+      camera: phoned([cam(0, [-0.3, 1.5, 9.8], [0.0, 0.2, 0], 9.5), cam(5, [0.0, 2.8, 9.0], [0.0, -0.6, 0], 9.5), cam(30, [0.6, 3.0, 8.8], [0.2, -0.6, 0], 9.5)], cuts([[0, fr([0.1, -0.2, 0], 7.7)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 18.0, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our pool: inhibition normalised to a total of 1', up: 0.86 },
     },

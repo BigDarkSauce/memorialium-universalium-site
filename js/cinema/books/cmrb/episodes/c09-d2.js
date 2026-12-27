@@ -11,6 +11,7 @@ import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c09-values.js';
 import { RIG } from './c09-rigor.js';
 import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, txt, shelf, FLOOR_TOP } from './c09-kit.js';
+import { phoned, cuts, fr } from './c09-play.js';
 
 const { f2, f3 } = V;
 const FY = FLOOR_Y + 0.04;
@@ -33,7 +34,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: 'Switching plasticity off fails a lifelong learner: too early, or too late.' },
         { at: 26.6, say: 'Learning and competition are both needed; ART adds what stabilises them.' },
       ],
-      camera: [cam(0, [0.0, 0.8, 10.0], [0.0, 0.1, 0], 9.5), cam(31, [0.6, 1.0, 9.6], [0.2, 0.1, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 0.8, 10.0], [0.0, 0.1, 0], 9.5), cam(31, [0.6, 1.0, 9.6], [0.2, 0.1, 0], 9.5)], cuts([[0, fr([1.9, -0.6, 0], 7.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, ...ST.map((_, k) => ({ at: 13.6 + k, dur: 0.8, stagger: 0.2 })), { at: 19.0, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our circle: rival at −60°, inputs 20° to 100°, fast learning', up: 0.86 },
     },
@@ -49,7 +50,7 @@ export const PLAY = Object.freeze({
         { at: 26.2, say: 'The book\'s twenty letters at ρ 0.5 end in 4 categories.' },
         { at: 30.4, say: 'Prototypes grow more abstract as members join.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.5), cam(34, [0.0, 1.2, 9.8], [0.0, 0.3, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.5), cam(34, [0.0, 1.2, 9.8], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([0, 0.6, 0], 9.8)], [5.3, fr([0, 0.6, 0], 6.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 22.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our 8 letters A to H on 5 × 5, α = 0.5', up: 0.86 },
     },
@@ -64,7 +65,7 @@ export const PLAY = Object.freeze({
         { at: 21.8, say: 'Search ends in a refined familiar category, or an uncommitted one begins.' },
         { at: 26.2, say: 'These runs had no teacher; the ARTMAP benchmarks used match tracking.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.5), cam(30, [0.4, 1.2, 9.8], [0.0, 0.3, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.5), cam(30, [0.4, 1.2, 9.8], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([0, 0.6, 0], 6.9)], [18.1, fr([0, 0.6, 0], 7.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 17.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our 8 letters at ρ = 0.8, α = 0.5', up: 0.86 },
     },
@@ -79,7 +80,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: `With w ← I∧w: nodes ${V.SUPER_ON.cycles[1].nodes.join('')}, ${V.SUPER_ON.cycles[1].recodes} recodes.` },
         { at: 26.6, say: 'Top-down matching stops superset recoding after one cycle.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 10.0], [0.0, 0.2, 0], 9.5), cam(32, [0.4, 1.2, 9.8], [0.0, 0.2, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.0, 10.0], [0.0, 0.2, 0], 9.5), cam(32, [0.4, 1.2, 9.8], [0.0, 0.2, 0], 9.5)], cuts([[0, fr([0, 0.3, 0], 9.0)], [9.7, fr([-1.1, -0.3, 0], 6.6)], [22.9, fr([1.1, -0.3, 0], 6.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our chain A 11111, B 00011, C 11100, D 10000', up: 0.86 },
     },

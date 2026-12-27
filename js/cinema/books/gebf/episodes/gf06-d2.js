@@ -8,6 +8,7 @@
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { set, lab, win, floor, proof, inksFor, txt, plate, glassJar, GROUND, textWidth } from './gf06-kit.js';
 import * as V from './gf06-values.js';
+import { phoned, cuts, fr } from './gf06-play.js';
 
 export { PROOFS } from './gf06-rigor.js';
 
@@ -35,7 +36,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 29.4, say: 'a ↦ {a} fits inside, so |A| < |P(A)|: strictly bigger.' },
         { at: 33.4, say: 'Russell\'s paradox is this move with R assumed a set: gf07.' },
       ],
-      camera: [at(0, [0.0, 0.8, 9.6], [0.0, -0.3, 0], 10.5), at(37, [0.3, 0.9, 9.2], [0.1, -0.3, 0], 10.5)],
+      camera: phoned([at(0, [0.0, 0.8, 9.6], [0.0, -0.3, 0], 10.5), at(37, [0.3, 0.9, 9.2], [0.1, -0.3, 0], 10.5)], cuts([[0, fr([-2.5, 0.2, 0], 5.0)], [13.3, fr([3.0, 0.25, 0], 3.6)], [30.1, fr([-2.5, 0.2, 0], 5.0)]])),
       shots: [{ at: 0.4, ...first }, step(4.4), step(8.4), step(25.2)],
     },
     {
@@ -48,7 +49,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 16.8, say: 'The reals stand on the second step: |ℝ| = |P(ℕ)|.' },
         { at: 21.0, say: 'A step between ℕ and ℝ? The axioms leave it open.' },
       ],
-      camera: [at(0, [0.0, 1.0, 9.6], [0.0, -0.2, 0], 10.5), at(25, [0.4, 1.2, 9.2], [0.2, 0.0, 0], 10.5)],
+      camera: phoned([at(0, [0.0, 1.0, 9.6], [0.0, -0.2, 0], 10.5), at(25, [0.4, 1.2, 9.2], [0.2, 0.0, 0], 10.5)], cuts([[0, fr([-1.0, -0.6, 0], 6.9)], [13.3, fr([3.6, -0.4, 0], 4.0)], [17.5, fr([-1.0, -0.6, 0], 6.9)]])),
       shots: [{ at: 0.4, ...first }, step(4.4)],
     },
     {
@@ -62,7 +63,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.0, say: 'In general, sort points by where their backward chain stops.' },
         { at: 25.2, say: 'Comparing any two sizes at all needs the axiom of choice.' },
       ],
-      camera: [at(0, [0.0, 0.7, 9.6], [0.0, -0.1, 0], 10.5), at(29, [0.3, 0.8, 9.2], [0.1, -0.1, 0], 10.5)],
+      camera: phoned([at(0, [0.0, 0.7, 9.6], [0.0, -0.1, 0], 10.5), at(29, [0.3, 0.8, 9.2], [0.1, -0.1, 0], 10.5)], cuts([[0, fr([-1.45, -0.2, 0], 6.95)], [17.5, fr([3.85, -0.6, 0], 4.0)], [21.7, fr([-1.45, -0.2, 0], 6.95)]])),
       shots: [{ at: 0.4, ...first }, step(8.4), step(12.6)],
     },
   ],

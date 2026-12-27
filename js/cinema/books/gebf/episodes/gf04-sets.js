@@ -103,9 +103,10 @@ const transform = set('tr', (l) => {
     ...afloat(tablet('tr-t', [1.6, 0.35, 0], V.DED_ROWS, { h: 0.17, gap: 1.55, froms: (i) => groupOf(i) + 1, checked: (i) => l > 17.2, lit: (i) => litAt(l, GROUPS.map((g) => g[2])) === groupOf(i) && l < 17.2 })),
   ];
 }, (l, end) => [
-  lab('g1', 'p → p (A itself)', [6.3, 0.35 + 0.17 * 1.55 * 3, 0.3], { tone: 'gold', size: 'xs', alpha: end(5.0) }),
-  lab('g2', 'K re-engraves p → q', [6.3, 0.35 + 0.17 * 1.55 * -1, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.2) }),
-  lab('g3', 'S and two presses', [6.3, 0.35 + 0.17 * 1.55 * -4, 0.3], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
+  // the three groups' names stand above the tablet in the order of its groups (top to bottom), so a phone holds tablet and names
+  lab('g1', 'p → p (A itself)', [1.6, 3.05, 0.3], { tone: 'gold', size: 'xs', alpha: end(5.0) }),
+  lab('g2', 'K re-engraves p → q', [1.6, 2.65, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.2) }),
+  lab('g3', 'S and two presses', [1.6, 2.25, 0.3], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
   lab('gl', 'held back by the glass', [-4.0, 1.6, 0.5], { tone: 'ember', size: 'xs', alpha: end(21.4) }),
 ]);
 

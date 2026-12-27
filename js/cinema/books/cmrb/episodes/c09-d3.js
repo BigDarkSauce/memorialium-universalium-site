@@ -15,6 +15,7 @@ import * as V from './c09-values.js';
 import { RIG } from './c09-rigor.js';
 import { floor, slate, strike, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, gauge, alarm, stones, txt, hash, standing, shelf, plinth, easel, FLOOR_TOP } from './c09-kit.js';
 import { bell as castBell } from '../../../../core/cinema/props.js';
+import { phoned, cuts, fr } from './c09-play.js';
 
 const { f2, f3, sg } = V;
 const FY = FLOOR_Y + 0.04;
@@ -37,7 +38,7 @@ export const PLAY = Object.freeze({
         { at: 17.4, say: 'Resonance binds both: one state carries which category and which features.' },
         { at: 21.6, say: 'A recasting more than a proof: abstract symbols remain open.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 9.6], [0.0, 0.4, 0], 9), cam(26, [0.4, 1.2, 9.2], [0.2, 0.4, 0], 9)],
+      camera: phoned([cam(0, [0.0, 1.0, 9.6], [0.0, 0.4, 0], 9), cam(26, [0.4, 1.2, 9.2], [0.2, 0.4, 0], 9)], cuts([[0, fr([0.7, 0.3, 0], 7.3)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 17.6, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our counting cell A = B = C = 1; our mosaic face', up: 0.86 },
     },
@@ -52,7 +53,7 @@ export const PLAY = Object.freeze({
         { at: 21.6, say: 'Minimax: generalise as far as errors allow, and no further.' },
         { at: 24.8, say: 'Focusing, fast reset and long resonance keep prototypes safe.' },
       ],
-      camera: [cam(0, [0.0, 0.8, 10.0], [0.0, 0.1, 0], 9.5), cam(28.4, [0.4, 1.0, 9.8], [0.0, 0.1, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 0.8, 10.0], [0.0, 0.1, 0], 9.5), cam(28.4, [0.4, 1.0, 9.8], [0.0, 0.1, 0], 9.5)], cuts([[0, fr([-3.9, -0.6, 0], 3.8)], [13.7, fr([0.55, 0.0, 0], 7.0)], [18.1, fr([3.4, 2.2, 0], 4.0)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our 8 letters through ART 1', up: 0.86 },
     },
@@ -67,7 +68,7 @@ export const PLAY = Object.freeze({
         { at: 21.6, say: 'ARTMAP: a map field joins ARTa letters to ARTb names; neither knows the other.' },
         { at: 25.4, say: 'Faces are coded by cohorts: expression cells and identity cells.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 10.2], [0.0, 0.3, 0], 9.5), cam(28.4, [0.4, 1.4, 10.0], [0.0, 0.3, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.2, 10.2], [0.0, 0.3, 0], 9.5), cam(28.4, [0.4, 1.4, 10.0], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([0.05, 0.3, 0], 6.9)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 13.2, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our E and F; ε = 0.001', up: 0.86 },
     },
@@ -80,7 +81,7 @@ export const PLAY = Object.freeze({
         { at: 13.0, say: `At c 0.3, ${f3(V.GCM[2])}; at c 0, exactly 5/9 = ${f3(V.GCM[3])}: no discrimination.` },
         { at: 17.2, say: 'Low sensitivity acts like low vigilance; amnesics fit with lower c.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 9.6], [0.0, 0.3, 0], 9), cam(21.8, [0.4, 1.2, 9.4], [0.0, 0.3, 0], 9)],
+      camera: phoned([cam(0, [0.0, 1.0, 9.6], [0.0, 0.3, 0], 9), cam(21.8, [0.4, 1.2, 9.4], [0.0, 0.3, 0], 9)], cuts([[0, fr([-0.1, 0.4, 0], 7.0)], [5.3, fr([2.9, 2.5, 0], 4.4)], [9.5, fr([-0.1, 0.4, 0], 7.0)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'city-block distance over the four features', up: 0.86 },
     },
@@ -94,7 +95,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `The share x_A / (x_A + x_B) is ${f3(V.SHARE_A[0].share)} for every a.` },
         { at: 21.2, say: 'Normalised filters let a novel item feel all past exemplars.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 9.6], [0.0, 0.3, 0], 9), cam(24, [-0.4, 1.2, 9.4], [0.0, 0.3, 0], 9)],
+      camera: phoned([cam(0, [0.0, 1.0, 9.6], [0.0, 0.3, 0], 9), cam(24, [-0.4, 1.2, 9.4], [0.0, 0.3, 0], 9)], cuts([[0, fr([-0.1, 0.4, 0], 7.0)], [5.3, fr([-2.6, 2.4, 0], 5.2)], [13.7, fr([-0.1, 0.4, 0], 7.0)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our inputs T(A) = 2, T(B) = 1', up: 0.86 },
     },
@@ -108,7 +109,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Distinct pairs only: within ${f2(RP.within)}, ratio ${f2(RP.ratio)}.` },
         { at: 21.4, say: '2.4 counts self-pairs; 1.6 rounds 1.65 down; 1.5 divides rounded figures.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 9.8], [0.0, 0.3, 0], 9.5), cam(26, [0.2, 1.2, 9.6], [0.0, 0.3, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.0, 9.8], [0.0, 0.3, 0], 9.5), cam(26, [0.2, 1.2, 9.6], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([-1.5, 0.0, 0], 5.6)], [9.5, fr([1.4, 0.5, 0], 6.3)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 13.2, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -121,7 +122,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Learned categories read as big boxes and small ones: rules and exceptions.' },
         { at: 21.2, say: 'Self-supervised ARTMAP learns from unlabelled data without erasing its lessons.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 9.8], [0.0, 0.2, 0], 9.5), cam(24.6, [0.4, 1.2, 9.6], [0.0, 0.2, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.0, 9.8], [0.0, 0.2, 0], 9.5), cam(24.6, [0.4, 1.2, 9.6], [0.0, 0.2, 0], 9.5)], cuts([[0, fr([-1.4, -0.8, 0], 5.2)], [17.9, fr([2.7, -0.3, 0], 3.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.4, dur: 1.2, stagger: 0.3 }],
       model: { text: 'GCM at c = 1 on the old items; boxes drawn by us', up: 0.86 },
     },

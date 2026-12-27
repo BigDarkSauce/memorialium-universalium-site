@@ -12,7 +12,10 @@ import { VERSIONS, printed, ASSOC, overlap, LEVELS, PAIRS, cells, COINAGES, unif
 import { makeDive, indexOf, part, P, fail, FLOOR } from '../dive-kit.js';
 import { boxPoint } from './ep02-signs.js';
 
-const V = (at, pos, look, s = 6.0) => ({ at, pos, look, span: s });
+// phone: what a 390 px phone shows at this key ({ look, span }, docs/MAKING-OBJECTS.md "On a phone"); desktop ignores it
+const V = (at, pos, look, s = 6.0, phone = null) => ({ at, pos, look, span: s, ...(phone ? { phone } : {}) });
+const PH = (look, span) => ({ look, span });
+const PH_LOOMS = PH([0, 0.1, 0], 4.8); const PH_PONDS = PH([0, -1.5, 0], 4.2); const PH_CASTS = PH([0, -0.4, 0], 4.6); const PH_GEARS = PH([0, 0.1, 0], 4.0);
 const up = (local, a, b) => span(local, a, b);
 const lit = (local, a, b, c = Infinity, d = Infinity) => up(local, a, b) * (1 - up(local, c, d));
 const TAU = Math.PI * 2;
@@ -31,11 +34,11 @@ const rowY = (s, l) => 1.45 - s * 0.42 - l * 0.08;
 function loom(k) {
   const x = LX[k];
   return [
-    { id: `lp${k}a`, kind: 'bar', material: 'brass', channel: 1, a: [x - LW / 2 - 0.05, FLOOR, 0], b: [x - LW / 2 - 0.05, 1.75, 0], thick: 0.04, g: 60 },
-    { id: `lp${k}b`, kind: 'bar', material: 'brass', channel: 1, a: [x + LW / 2 + 0.05, FLOOR, 0], b: [x + LW / 2 + 0.05, 1.75, 0], thick: 0.04, g: 60 },
-    { id: `lt${k}`, kind: 'bar', material: 'brass', channel: 1, a: [x - LW / 2 - 0.1, 1.7, 0], b: [x + LW / 2 + 0.1, 1.7, 0], thick: 0.045, g: 50 },
-    { id: `lb${k}`, kind: 'bar', material: 'brass', channel: 1, a: [x - LW / 2 - 0.1, -1.55, 0], b: [x + LW / 2 + 0.1, -1.55, 0], thick: 0.045, g: 50 },
-    { id: `warp${k}`, kind: 'grid', material: 'root', channel: 1, tint: '#5a4630', xs: Array.from({ length: 11 }, (_, i) => x - LW / 2 + (i * LW) / 10), ys: [-1.55, 1.7], z: -0.02, thick: 0.006, g: 120 },
+    { id: `loom${k}-postA`, kind: 'bar', material: 'brass', channel: 1, a: [x - LW / 2 - 0.05, FLOOR, 0], b: [x - LW / 2 - 0.05, 1.75, 0], thick: 0.04, g: 60 },
+    { id: `loom${k}-postB`, kind: 'bar', material: 'brass', channel: 1, a: [x + LW / 2 + 0.05, FLOOR, 0], b: [x + LW / 2 + 0.05, 1.75, 0], thick: 0.04, g: 60 },
+    { id: `loom${k}-top`, kind: 'bar', material: 'brass', channel: 1, a: [x - LW / 2 - 0.1, 1.7, 0], b: [x + LW / 2 + 0.1, 1.7, 0], thick: 0.045, g: 50 },
+    { id: `loom${k}-bottom`, kind: 'bar', material: 'brass', channel: 1, a: [x - LW / 2 - 0.1, -1.55, 0], b: [x + LW / 2 + 0.1, -1.55, 0], thick: 0.045, g: 50 },
+    { id: `loom${k}-warp`, kind: 'grid', material: 'root', channel: 1, tint: '#5a4630', xs: Array.from({ length: 11 }, (_, i) => x - LW / 2 + (i * LW) / 10), ys: [-1.55, 1.7], z: -0.02, thick: 0.006, g: 120 },
   ];
 }
 const stanza = (k, s, from) => ({ id: `st${k}.${s}`, kind: 'tubes', material: 'thread', channel: 2, tint: s === 6 ? '#e8d8a0' : COLORS[k], straight: true, paths: [0, 1, 2, 3].map((l) => [[LX[k] - LW / 2, rowY(s, l), 0.02], [LX[k] + LW / 2, rowY(s, l), 0.02]]), thick: 0.028, from, g: 120 });
@@ -46,15 +49,15 @@ const PADS = (k) => { const own = ASSOC[WORDS[k]].pads; const other = ['stone', 
 const padAt = (k, i) => { const a = (i / 6) * TAU + 0.3; return [PX[k] + 0.55 * Math.cos(a), FLOOR + 0.06, PZ[k] + 0.55 * Math.sin(a)]; };
 
 // ---- casts -----------------------------------------------------------------------------------------------------------
-const figure = (id, x, material, tint, arm, from, to) => {
+const figure = (id, x, material, tint, arm, from, to, z = 0) => {
   const t = tint ? { tint } : {};
   return [
-    { id: `${id}body`, kind: 'bar', material, channel: 2, ...t, a: [x, -0.9, 0], b: [x, 0.5, 0], thick: 0.16, from, to, g: 120 },
-    { id: `${id}head`, kind: 'bar', material, channel: 2, ...t, a: [x, 0.62, 0], b: [x, 0.95, 0], thick: 0.15, from, to, g: 60 },
-    { id: `${id}legL`, kind: 'bar', material, channel: 2, ...t, a: [x - 0.08, -0.9, 0], b: [x - 0.2, -1.75, 0], thick: 0.07, from, to, g: 50 },
-    { id: `${id}legR`, kind: 'bar', material, channel: 2, ...t, a: [x + 0.08, -0.9, 0], b: [x + 0.2, -1.75, 0], thick: 0.07, from, to, g: 50 },
-    { id: `${id}armL`, kind: 'bar', material, channel: 3, ...t, a: [x - 0.12, 0.35, 0], b: [x - 0.12 - 0.45 * Math.cos(arm), 0.35 + 0.45 * Math.sin(arm), 0.05], thick: 0.06, from, to, g: 40 },
-    { id: `${id}armR`, kind: 'bar', material, channel: 3, ...t, a: [x + 0.12, 0.35, 0], b: [x + 0.12 + 0.45 * Math.cos(arm * 0.6), 0.35 - 0.45 * Math.sin(arm * 0.6), 0.05], thick: 0.06, from, to, g: 40 },
+    { id: `${id}-body`, kind: 'bar', material, channel: 2, ...t, a: [x, -0.9, z], b: [x, 0.5, z], thick: 0.16, from, to, g: 120 },
+    { id: `${id}-head`, kind: 'bar', material, channel: 2, ...t, a: [x, 0.52, z], b: [x, 0.95, z], thick: 0.15, from, to, g: 60 },
+    { id: `${id}-legL`, kind: 'bar', material, channel: 2, ...t, a: [x - 0.08, -0.9, z], b: [x - 0.2, -1.75, z], thick: 0.07, from, to, g: 50 },
+    { id: `${id}-legR`, kind: 'bar', material, channel: 2, ...t, a: [x + 0.08, -0.9, z], b: [x + 0.2, -1.75, z], thick: 0.07, from, to, g: 50 },
+    { id: `${id}-armL`, kind: 'bar', material, channel: 3, ...t, a: [x - 0.12, 0.35, z], b: [x - 0.12 - 0.45 * Math.cos(arm), 0.35 + 0.45 * Math.sin(arm), z + 0.05], thick: 0.06, from, to, g: 40 },
+    { id: `${id}-armR`, kind: 'bar', material, channel: 3, ...t, a: [x + 0.12, 0.35, z], b: [x + 0.12 + 0.45 * Math.cos(arm * 0.6), 0.35 - 0.45 * Math.sin(arm * 0.6), z + 0.05], thick: 0.06, from, to, g: 40 },
   ];
 };
 const CASTS = [['bronze', 'brass', '#9a6a3a', 0.4], ['chalk', 'chalk', null, -0.3], ['root', 'root', null, 1.0]];
@@ -73,7 +76,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Anyone can check form; only a speaker can judge effect.', concept: 'form and effect' },
         { at: 25.6, say: 'No characters speak: readers run the experiment on their own minds.' },
       ],
-      camera: [V(3, [0, 0.2, 7.8], [0, 0.0, 0], 5.0), V(18, [0.4, 0.4, 7.4], [0, 0.1, 0], 4.8), V(30, [-0.3, 0.2, 7.8], [0, 0.0, 0], 5.0)],
+      camera: [V(3, [0, 0.2, 7.8], [0, 0.0, 0], 5.0, PH_LOOMS), V(18, [0.4, 0.4, 7.4], [0, 0.1, 0], 4.8, PH_LOOMS), V(30, [-0.3, 0.2, 7.8], [0, 0.0, 0], 5.0, PH_LOOMS)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 6.0, dur: 2.0, stagger: 0.4, lift: 0.4 }, { at: 10.8, dur: 2.0, stagger: 0.4, lift: 0.4 }, { at: 14.6, dur: 1.4, lift: 0.3 }],
     },
     {
@@ -86,7 +89,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Grammar and story survive whole; each word\'s flavour is recreated, not copied.' },
         { at: 26.0, say: 'The French and German ripples here are our own proposals.' },
       ],
-      camera: [V(3, [0, 2.4, 4.6], [0, -1.5, 0], 3.8), V(14, [0.3, 2.2, 4.4], [0.1, -1.5, 0], 3.6), V(30, [0, 2.4, 4.6], [0, -1.5, 0], 3.8)],
+      camera: [V(3, [0, 2.4, 4.6], [0, -1.5, 0], 3.8, PH_PONDS), V(14, [0.3, 2.2, 4.4], [0.1, -1.5, 0], 3.6, PH_PONDS), V(30, [0, 2.4, 4.6], [0, -1.5, 0], 3.8, PH_PONDS)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 6.0, dur: 1.2, lift: 0.3 }, { at: 11.0, dur: 1.2, lift: 0.3 }, { at: 16.2, dur: 1.2, lift: 0.3 }],
     },
     {
@@ -99,7 +102,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Same plot and stanzas, rhyme close, metre approximate, words only roughly.' },
         { at: 26.0, say: 'Drop any level, and it is no longer the same poem.' },
       ],
-      camera: [V(3, [0, 0.1, 7.0], [0, -0.3, 0], 4.6), V(18, [0.6, 0.2, 6.4], [0, -0.3, 0], 4.2), V(30, [0, 0.1, 7.0], [0, -0.3, 0], 4.6)],
+      camera: [V(3, [0, 0.1, 7.0], [0, -0.3, 0], 4.6, PH_CASTS), V(18, [0.6, 0.2, 6.4], [0, -0.3, 0], 4.2, PH_CASTS), V(30, [0, 0.1, 7.0], [0, -0.3, 0], 4.6, PH_CASTS)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 15.8, dur: 1.6, lift: 0.4 }],
     },
     {
@@ -112,7 +115,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Yet readers\' networks share a rough shape, so rough equivalence works.' },
         { at: 26.0, say: 'The suite stages Chapter XII\'s question before the chapter answers it.' },
       ],
-      camera: [V(3, [0, 0.2, 7.2], [0, 0.0, 0], 4.2), V(16, [0.5, 0.2, 6.8], [0.1, -0.2, 0], 4.0), V(31, [0, 0.2, 7.2], [0, 0.0, 0], 4.2)],
+      camera: [V(3, [0, 0.2, 7.2], [0, 0.0, 0], 4.2, PH_GEARS), V(16, [0.5, 0.2, 6.8], [0.1, -0.2, 0], 4.0, PH_GEARS), V(31, [0, 0.2, 7.2], [0, 0.0, 0], 4.2, PH_GEARS)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 10.6, dur: 1.4, lift: 0.3 }],
     },
   ],
@@ -158,7 +161,7 @@ const SETS = {
     layout: () => [
       { id: 'plinth', kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR + 0.08, 0], size: [4.4, 0.16, 1.0], g: 200 },
       ...CASTS.flatMap(([n, m, tint, arm], i) => figure(`a${n}`, -1.4 + 1.4 * i, m, tint, arm, 0, 1)),
-      ...CASTS.flatMap(([n, m, tint, arm], i) => figure(`b${n}`, 0.012 * (i - 1), m, tint, arm, 1, Infinity)),
+      ...CASTS.flatMap(([n, m, tint, arm], i) => figure(`b${n}`, 0.012 * (i - 1), m, tint, arm, 1, Infinity, 0.3 - 0.35 * i)),
     ],
     labels: (local, end) => [
       ...CASTS.map(([n], i) => ({ id: `c${i}`, text: n, at: [-1.4 + 1.4 * i, -1.95, 0.6], tone: 'light', size: 'xs', alpha: lit(local, 1.6, 2.2, 15.6, 16.2) })),
@@ -172,6 +175,10 @@ const SETS = {
       const a = 0.4 * local; const out = [
         { id: 'gL', kind: 'gear', material: 'brass', channel: 2, pos: [-0.62, 1.05, 0], radius: 0.6, teeth: 10, angle: a, thick: 0.16, g: 220 },
         { id: 'gR', kind: 'gear', material: 'brass', channel: 2, pos: [0.62, 1.05, 0], radius: 0.6, teeth: 10, angle: -a + Math.PI / 10, thick: 0.16, g: 220 },
+        { id: 'gL-axle', kind: 'bar', material: 'iron', channel: 2, a: [-0.62, 1.05, -0.1], b: [-0.62, 1.05, 0.11], thick: 0.06, g: 20 },
+        { id: 'gR-axle', kind: 'bar', material: 'iron', channel: 2, a: [0.62, 1.05, -0.1], b: [0.62, 1.05, 0.11], thick: 0.06, g: 20 },
+        // a board standing on the floor: the gears turn on it, the plaque is fixed to it, the cloths hang against it
+        { id: 'board', kind: 'slab', material: 'wood', channel: 1, tint: '#3a2a1c', pos: [0, (FLOOR + 1.8) / 2, -0.16], size: [2.8, 1.8 - FLOOR, 0.12], g: 300 },
         { id: 'plq', kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.05, 0], size: [2.4, 0.4, 0.08], g: 150 },
       ];
       const k = Math.min(T30.length - 1, Math.floor(local / 1.0)); const s = T30[k];

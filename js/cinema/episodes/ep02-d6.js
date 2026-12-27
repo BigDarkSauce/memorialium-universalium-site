@@ -14,7 +14,11 @@ import { extended, chainParse, chainTrue, READINGS, agreement, crystal, sixfold,
 import { makeDive, indexOf, part, P, fail, FLOOR } from '../dive-kit.js';
 import { boxPoint } from './ep02-signs.js';
 
-const V = (at, pos, look, s = 6.0) => ({ at, pos, look, span: s });
+// phone: what a 390 px phone shows at this key ({ look, span }, docs/MAKING-OBJECTS.md "On a phone"); desktop ignores it
+const V = (at, pos, look, s = 6.0, phone = null) => ({ at, pos, look, span: s, ...(phone ? { phone } : {}) });
+const PH = (look, span) => ({ look, span });
+const PH_SAND = PH([-0.4, -1.4, 0.4], 4.8); const PH_SEAL = PH([1.0, -1.3, -1.2], 2.8); const PH_LOCK = PH([1.0, -1.0, -1.6], 3.0);
+const PH_WIRE = PH([-0.9, 0.4, -1.0], 5.2); const PH_SNOW = PH([0.3, -0.3, 0.5], 5.0); const PH_REG = PH([0.75, -0.3, 0.5], 3.9); const PH_WILD = PH([0.1, -0.5, 0.5], 5.0);
 const up = (local, a, b) => span(local, a, b);
 const lit = (local, a, b, c = Infinity, d = Infinity) => up(local, a, b) * (1 - up(local, c, d));
 
@@ -36,12 +40,19 @@ const canalWater = (level, zFar) => (j) => { const [x, y, z] = boxPoint(j, [CX0 
 // ---- wire ------------------------------------------------------------------------------------------------------------
 const turnAt = (local) => 0.35 * local;
 const wirePoints = (s, turn) => [...s].map((c, i) => { const a = i * 0.52 + turn; const r = 0.62; return { c, p: [r * Math.cos(a), -0.75 + i * 0.12, r * Math.sin(a)] }; });
-const WL = -2.0; const WB = -2.0;
+const WL = -2.0; const WB = -2.0; const TABLE_TOP = -0.88; // the turntable's top: the coil of wire stands on it
+/** A lamp on a stand: a turned foot on the floor, a post, the glowing ball on top. */
+const lampOn = (id, p, r) => [
+  { id, kind: 'spheres', material: 'brass', channel: 3, points: [p], radius: r, g: 40 },
+  { id: `${id}-post`, kind: 'bar', material: 'iron', channel: 1, a: [p[0], FLOOR, p[2]], b: [p[0], p[1] - r * 0.8, p[2]], thick: 0.04, g: 60 },
+  { id: `${id}-foot`, kind: 'lathe', material: 'iron', channel: 1, pos: [p[0], FLOOR, p[2]], profile: [[0, 0], [0.2, 0], [0.2, 0.03], [0.06, 0.08], [0, 0.08]], g: 40 },
+];
 const shadowOn = (pts, wall) => (j, cnt) => { const u = (j / cnt) * (pts.length - 1); const i = Math.floor(u); const f = u - i; const a = pts[i].p; const b = pts[Math.min(pts.length - 1, i + 1)].p; const p = a.map((v, d) => v + (b[d] - v) * f); return wall === 'left' ? [WL + 0.08, p[1] * 1.1 + 0.1, p[2] * 1.3] : [p[0] * 1.3, p[1] * 1.1 + 0.1, WB + 0.08]; };
 
 // ---- snow ------------------------------------------------------------------------------------------------------------
 const cellXY = (k, s, cx, cy, z) => { const [q, r] = k.split(',').map(Number); return [cx + s * (q + r / 2), cy + s * (r * Math.sqrt(3) / 2), z]; };
 const SUMS = [[1, 1], [2, 3], [7, 5], [9, 9]];
+const VELVET = -0.91; // flakes lie on the velvet's face (the cloth is at z -1, 0.1 thick)
 
 export const PLAY = Object.freeze({
   id: 'ep02d6',
@@ -58,7 +69,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'A designer may cut a new lock: add a rule, make a new system.' },
         { at: 31.6, say: 'Then --p--p--p--q-------- passes; and its meaning is passive again.' },
       ],
-      camera: [V(3, [0, 3.6, 6.4], [0, -1.2, 0], 6.0), V(12, [0.4, 3.2, 6.0], [0, -1.3, 0], 5.6), V(19, [1.0, 0.6, 3.6], [1.0, -1.2, -1.2], 3.4), V(30, [1.0, 1.2, 4.0], [1.0, -1.1, -1.3], 3.6), V(37, [0.2, 2.6, 6.2], [0.2, -1.2, -0.3], 5.6)],
+      camera: [V(3, [0, 3.6, 6.4], [0, -1.2, 0], 6.0, PH_SAND), V(12, [0.4, 3.2, 6.0], [0, -1.3, 0], 5.6, PH_SAND), V(19, [1.0, 0.6, 3.6], [1.0, -1.2, -1.2], 3.4, PH_SEAL), V(30, [1.0, 1.2, 4.0], [1.0, -1.1, -1.3], 3.6, PH_LOCK), V(37, [0.2, 2.6, 6.2], [0.2, -1.2, -0.3], 5.6, PH_SAND)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 5.6, dur: 1.6, lift: 0.4 }, { at: 11.0, dur: 1.4, lift: 0.3 }, { at: 27.0, dur: 1.6, lift: 0.4 }],
     },
     {
@@ -72,7 +83,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'A third lamp, "at most", lights theorems true, and some non-theorems too.' },
         { at: 31.4, say: 'Double meaning returns with Gödel: strings about numbers, and about strings.' },
       ],
-      camera: [V(3, [2.2, 0.9, 5.0], [-0.8, 0.3, -0.8], 4.6), V(14, [3.0, 1.1, 4.0], [-0.8, 0.3, -0.8], 4.6), V(25, [1.8, 1.4, 5.0], [-0.6, 0.0, -0.6], 5.0), V(36, [2.2, 0.9, 5.0], [-0.8, 0.2, -0.8], 4.8)],
+      camera: [V(3, [2.2, 0.9, 5.0], [-0.8, 0.3, -0.8], 4.6, PH_WIRE), V(14, [3.0, 1.1, 4.0], [-0.8, 0.3, -0.8], 4.6, PH_WIRE), V(25, [1.8, 1.4, 5.0], [-0.6, 0.0, -0.6], 5.0, PH_WIRE), V(36, [2.2, 0.9, 5.0], [-0.8, 0.2, -0.8], 4.8, PH_WIRE)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 11.6, dur: 1.4, lift: 0.3 }, { at: 16.6, dur: 1.4, lift: 0.3 }, { at: 26.6, dur: 1.4, lift: 0.3 }],
     },
     {
@@ -86,7 +97,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Whether nature is deterministic is open; the picture is only theoretical.' },
         { at: 31.6, say: 'In mathematics, trust a theorem\'s reading only once the match is proved.' },
       ],
-      camera: [V(3, [0, 0.4, 7.4], [0, 0.0, 0], 5.0), V(14, [0, 0.6, 5.4], [0, 0.5, 0], 3.2), V(24, [0, 0.1, 6.8], [0, -0.3, 0], 4.6), V(37, [0.3, 0.4, 7.4], [0, 0.0, 0], 5.0)],
+      camera: [V(3, [0, 0.4, 7.4], [0, 0.0, 0], 5.0, PH_SNOW), V(14, [0, 0.6, 5.4], [0, 0.5, 0], 3.2, PH_REG), V(24, [0, 0.1, 6.8], [0, -0.3, 0], 4.6, PH_WILD), V(37, [0.3, 0.4, 7.4], [0, 0.0, 0], 5.0, PH_SNOW)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 6.0, dur: 1.2, lift: 0.3 }, { at: 11.0, dur: 1.2, lift: 0.3 }, { at: 16.0, dur: 1.2, lift: 0.3 }, { at: 21.4, dur: 1.4, lift: 0.3 }],
     },
   ],
@@ -106,11 +117,11 @@ const SETS = {
       { id: 'lock0', kind: 'slab', material: 'iron', channel: 2, pos: [1.0, FLOOR + 0.3, 0.6], size: [1.15, 0.5, 0.06], g: 100 },
       { id: 'water0', kind: 'cloud', material: 'water', body: false, to: 2, g: 500, k: 1.0, points: canalWater(0.15, WALL_Z + 0.1) },
       { id: 'water1', kind: 'cloud', material: 'water', body: false, from: 2, to: 3, g: 700, k: 1.0, points: canalWater(0.45, WALL_Z + 0.1) },
-      { id: 'seal', kind: 'slab', material: 'stone', channel: 1, tint: '#6a645c', pos: [1.0, FLOOR + 0.45, WALL_Z], size: [1.6, 0.9, 0.2], to: 3, g: 240 },
+      { id: 'seal', kind: 'slab', material: 'stone', channel: 1, tint: '#6a645c', pos: [1.0, FLOOR + 0.45, WALL_Z], size: [CX1 - CX0 - 0.17, 0.9, 0.2], to: 3, g: 240 },
       { id: 'sealT', kind: 'text', text: WISH, font: 'mono', height: 0.13, material: 'chalk', channel: 3, pos: [1.0, FLOOR + 0.5, WALL_Z + 0.23], to: 3, g: 360 },
       { id: 'gate', kind: 'slab', material: 'iron', channel: 2, pos: [1.0, FLOOR + 0.25, WALL_Z], size: [1.15, 0.4, 0.06], from: 3, g: 100 },
-      { id: 'plaque', kind: 'slab', material: 'stone', channel: 1, pos: [1.0, FLOOR + 1.05, WALL_Z - 0.3], size: [2.4, 0.42, 0.1], from: 3, g: 200 },
-      { id: 'plaqueT', kind: 'text', text: PASSES, font: 'mono', height: 0.17, material: 'gold', channel: 3, pos: [1.0, FLOOR + 1.03, WALL_Z - 0.13], from: 3, g: 500 },
+      { id: 'plaque', kind: 'slab', material: 'stone', channel: 1, pos: [1.0, FLOOR + 0.63, WALL_Z - 0.6], size: [2.4, 1.26, 0.1], from: 3, g: 240 }, // a stone standing past the canal's end
+      { id: 'plaqueT', kind: 'text', text: PASSES, font: 'mono', height: 0.17, material: 'gold', channel: 3, pos: [1.0, FLOOR + 1.03, WALL_Z - 0.48], from: 3, g: 500 },
       { id: 'chisel', kind: 'bar', material: 'iron', channel: 3, a: [2.0, FLOOR + 1.4, WALL_Z + 0.4], b: [1.55, FLOOR + 0.6, WALL_Z + 0.1], thick: 0.04, from: 3, g: 60 },
       { id: 'water2', kind: 'cloud', material: 'water', body: false, from: 3, g: 800, k: 1.0, points: canalWater(0.2, -2.0) },
     ],
@@ -127,7 +138,7 @@ const SETS = {
       const piece = (s, from, to) => {
         const pts = wirePoints(s, turn);
         return [
-          { id: `wire${from}`, kind: 'tubes', material: 'iron', channel: 2, paths: [pts.map((q) => q.p)], thick: 0.018, from, to, g: 160 },
+          { id: `wire${from}`, kind: 'tubes', material: 'iron', channel: 2, paths: [[[pts[0].p[0], TABLE_TOP, pts[0].p[2]], ...pts.map((q) => q.p)]], thick: 0.018, from, to, g: 160 },
           { id: `beads${from}`, kind: 'spheres', material: 'glass', channel: 2, points: pts.filter((q) => q.c === '-').map((q) => q.p), radius: 0.07, from, to, g: 160 },
           { id: `pq${from}`, kind: 'spheres', material: 'brass', channel: 2, points: pts.filter((q) => q.c !== '-').map((q) => q.p), radius: 0.11, from, to, g: 60 },
           { id: `shL${from}`, kind: 'cloud', material: 'shadow', body: false, from, to, g: 500, k: 0.4, points: shadowOn(wirePoints(s, turnAt(5)), 'left') },
@@ -138,19 +149,22 @@ const SETS = {
         ? { id, kind: 'text', text, font: 'serif', height: 0.34, material: tone, ...(tone === 'iron' ? { tint: '#1c140e' } : {}), channel: 3, pos: [WL + 0.2, 1.3, 0], rot: [0, Math.PI / 2, 0], from, to, g: 400 }
         : { id, kind: 'text', text, font: 'serif', height: 0.34, material: tone, ...(tone === 'iron' ? { tint: '#1c140e' } : {}), channel: 3, pos: [-0.45, 1.3, WB + 0.2], from, to, g: 400 });
       return [
-        { id: 'wallL', kind: 'slab', material: 'stone', channel: 1, tint: '#5e5850', pos: [WL, 0.2, 0], size: [0.1, 3.2, 4.0], g: 400 },
-        { id: 'wallB', kind: 'slab', material: 'stone', channel: 1, tint: '#5e5850', pos: [0, 0.2, WB], size: [4.0, 3.2, 0.1], g: 400 },
+        { id: 'room-wallL', kind: 'slab', material: 'stone', channel: 1, tint: '#5e5850', pos: [WL, (FLOOR + 1.8) / 2, 0], size: [0.1, 1.8 - FLOOR, 4.0], g: 400 },
+        { id: 'room-wallB', kind: 'slab', material: 'stone', channel: 1, tint: '#5e5850', pos: [0.025, (FLOOR + 1.8) / 2, WB], size: [3.95, 1.8 - FLOOR, 0.1], g: 400 },
         { id: 'table', kind: 'disc', material: 'brass', channel: 1, tint: '#6a4a22', pos: [0, -0.92, 0], radius: 0.85, thick: 0.08, rot: [Math.PI / 2, 0, 0], g: 160 },
         { id: 'leg', kind: 'bar', material: 'brass', channel: 1, a: [0, FLOOR, 0], b: [0, -0.92, 0], thick: 0.06, g: 50 },
-        { id: 'lampA', kind: 'spheres', material: 'brass', channel: 3, points: [[2.3, 0.2, 0]], radius: 0.16, g: 40 },
-        { id: 'lampB', kind: 'spheres', material: 'brass', channel: 3, points: [[0, 0.2, 2.4]], radius: 0.16, g: 40 },
-        { id: 'glowA', kind: 'cloud', material: 'light', body: false, g: 160, k: 1.5, points: (j) => { const a = j * 2.4; const r = 0.22 * ((j * 0.618) % 1); return [2.3 + r * Math.cos(a), 0.2 + r * Math.sin(a), 0.1 * Math.sin(j)]; } },
+        ...lampOn('lampA', [1.6, 0.2, 0], 0.16), ...lampOn('lampB', [0, 0.2, 2.4], 0.16),
+        { id: 'glowA', kind: 'cloud', material: 'light', body: false, g: 160, k: 1.5, points: (j) => { const a = j * 2.4; const r = 0.22 * ((j * 0.618) % 1); return [1.6 + r * Math.cos(a), 0.2 + r * Math.sin(a), 0.1 * Math.sin(j)]; } },
         { id: 'glowB', kind: 'cloud', material: 'light', body: false, g: 160, k: 1.5, points: (j) => { const a = j * 2.4; const r = 0.22 * ((j * 0.618) % 1); return [r * Math.cos(a), 0.2 + r * Math.sin(a), 2.4 + 0.1 * Math.sin(j)]; } },
         ...piece('--p---q-----', 0, 1), ...piece('--p--q-', 1, 2), ...piece('--p---q-----', 2, Infinity),
         reading('rA0', '2 plus 3 equals 5', 'left', 'gold', 0, 1), reading('rB0', '2 equals 3 taken from 5', 'back', 'gold', 0, 1),
         reading('rA1', '2 plus 2 equals 1', 'left', 'rust', 1, 2), reading('rB1', '2 equals 2 taken from 1', 'back', 'rust', 1, 2),
         reading('rA2', '2 plus 3 equals 5', 'left', 'gold', 2, Infinity), reading('rB2', '2 equals 3 taken from 5', 'back', 'gold', 2, Infinity),
         { id: 'lampC', kind: 'spheres', material: 'brass', channel: 3, points: [[0.6, 2.3, 0.6]], radius: 0.14, from: 3, g: 40 },
+        // the third lamp hangs from an arm on its own post, clear of the turning wire and the words on the floor
+        { id: 'lampC-post', kind: 'bar', material: 'iron', channel: 1, a: [-1.0, FLOOR, 1.2], b: [-1.0, 2.42, 1.2], thick: 0.04, from: 3, g: 60 },
+        { id: 'lampC-arm', kind: 'bar', material: 'iron', channel: 1, a: [-1.0, 2.42, 1.2], b: [0.6, 2.42, 0.6], thick: 0.03, from: 3, g: 40 },
+        { id: 'lampC-foot', kind: 'lathe', material: 'iron', channel: 1, pos: [-1.0, FLOOR, 1.2], profile: [[0, 0], [0.2, 0], [0.2, 0.03], [0.06, 0.08], [0, 0.08]], from: 3, g: 40 },
         { id: 'floorT', kind: 'text', text: '2 plus 2 is at most 5', font: 'serif', height: 0.22, material: 'gold', channel: 3, pos: [0.5, FLOOR + 0.13, 1.3], rot: [-Math.PI / 2, 0, 0], from: 3, g: 400 },
       ];
     },
@@ -166,11 +180,14 @@ const SETS = {
         { id: 'snow', kind: 'cloud', material: 'snow', body: false, g: 1100, k: 1.0, points: (j) => boxPoint(j, [-2.6, 2.6], [FLOOR + 0.1, 2.4], [-0.8, 1.2]) },
         { id: 'fog', kind: 'cloud', material: 'smoke', body: false, g: 700, k: 0.35, points: (j) => boxPoint(j, [-2.8, -1.6], [-1.6, 2.2], [-0.8, 0.6]) },
         { id: 'lens', kind: 'lens', material: 'glass', channel: 3, pos: [0, 0.55, 0.85], radius: 1.0, thick: 0.12, g: 160 },
-        { id: 'box', kind: 'slab', material: 'brass', channel: 1, pos: [1.75, -1.35, 0.4], size: [1.3, 0.7, 0.6], g: 200 },
-        { id: 'wheel', kind: 'gear', material: 'brass', channel: 2, pos: [1.0, -1.35, 0.72], radius: 0.28, teeth: 10, thick: 0.08, g: 80 },
+        { id: 'lens-stand', kind: 'bar', material: 'brass', channel: 1, a: [0, FLOOR, 0.85], b: [0, -0.43, 0.85], thick: 0.05, g: 60 },
+        { id: 'lens-foot', kind: 'lathe', material: 'brass', channel: 1, pos: [0, FLOOR, 0.85], profile: [[0, 0], [0.3, 0], [0.3, 0.04], [0.08, 0.1], [0, 0.1]], g: 40 },
+        { id: 'box', kind: 'slab', material: 'brass', channel: 1, pos: [1.625, (FLOOR - 1.0) / 2, 0.4], size: [1.55, -1.0 - FLOOR, 0.6], g: 200 }, // the register stands on the floor
+        { id: 'wheel', kind: 'gear', material: 'brass', channel: 2, pos: [1.15, -1.35, 0.76], radius: 0.28, teeth: 10, thick: 0.08, g: 80 },
+        { id: 'wheel-axle', kind: 'bar', material: 'iron', channel: 2, a: [1.15, -1.35, 0.7], b: [1.15, -1.35, 0.84], thick: 0.04, g: 20 },
       ];
-      FLAKE.forEach((f, k) => out.push({ id: `flake${k}`, kind: 'spheres', material: 'ice', channel: 2, points: [...f.keys()].map((c) => cellXY(c, 0.07, 0, 0.55, 0.2)), radius: 0.04, from: k + 1, to: k + 2 < 5 ? k + 2 : Infinity, g: 600 }));
-      WILD.forEach((f, k) => out.push({ id: `wild${k}`, kind: 'spheres', material: 'ice', channel: 2, points: [...f.keys()].map((c) => cellXY(c, 0.035, -1.75 + 0.95 * k, -1.25, 0.6)), radius: 0.02, from: 4, g: 200 }));
+      FLAKE.forEach((f, k) => out.push({ id: `flake${k}`, kind: 'spheres', material: 'ice', channel: 2, points: [...f.keys()].map((c) => cellXY(c, 0.07, 0, 0.55, VELVET)), radius: 0.04, from: k + 1, to: k + 2 < 5 ? k + 2 : Infinity, g: 600 }));
+      WILD.forEach((f, k) => out.push({ id: `wild${k}`, kind: 'spheres', material: 'ice', channel: 2, points: [...f.keys()].map((c) => cellXY(c, 0.035, -1.75 + 0.95 * k, -1.25, VELVET)), radius: 0.02, from: 4, g: 200 }));
       SUMS.forEach(([a, b], k) => out.push({ id: `sum${k}`, kind: 'text', text: `${a}+${b}=${register(a, b)}`, font: 'mono', height: 0.22, material: 'iron', channel: 3, pos: [1.85, -1.28, 0.83], from: k, to: k + 1 < SUMS.length ? k + 1 : Infinity, g: 300 }));
       return out;
     },

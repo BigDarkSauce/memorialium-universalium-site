@@ -27,11 +27,16 @@ const lerp3 = (a, b, s) => a.map((x, i) => x + (b[i] - x) * s);
  * Camera keys with a phone framing: frames [[t, { look, span } | null], ...] sorted by t. A key is added at each frame time
  * (on the line between the film's keys), and every key carries the framing of the last frame at or before it (desktop ignores it).
  */
-const phoned = (keys, frames) => [...new Set([...keys.map((k) => k.at), ...frames.map(([t]) => t)])].sort((a, b) => a - b).map((t) => {
+export const phoned = (keys, frames) => [...new Set([...keys.map((k) => k.at), ...frames.map(([t]) => t)])].sort((a, b) => a - b).map((t) => {
   let k = keys.find((x) => x.at === t);
   if (!k) { const i = keys.findIndex((x) => x.at > t); const a = keys[i - 1]; const b = keys[i]; const u = (t - a.at) / (b.at - a.at); k = { at: t, pos: lerp3(a.pos, b.pos, u), look: lerp3(a.look, b.look, u), span: a.span + (b.span - a.span) * u }; }
   const fr = frames.filter(([ft]) => ft <= t).pop(); return fr?.[1] ? { ...k, phone: fr[1] } : k;
 });
+/** Phone framings that change between captions: [[t, framing], ...] -> the frames for phoned, each change eased over the
+ *  0.8 s before t (put t about 0.7 s after the caption that needs the new framing, so no caption sits halfway). */
+export const cuts = (fr) => fr.flatMap(([t, v], i) => (i ? [[Math.round((t - 0.8) * 100) / 100, fr[i - 1][1]], [t, v]] : [[t, v]]));
+export const fr = (look, span) => ({ look, span });
+const BOOK = fr([-1.9, 0.3, 0], 4.6); const PROOF = fr([3.3, -0.35, 0], 4.2);
 // phone framings of the hotel: the first seats while seat 0 comes free, the whole row and its clock for the odd and even
 const SEATS_FEW = { look: [-4.2, -0.3, 0], span: 3.8 }; const SEATS_ALL = { look: [-1.6, -0.3, 0], span: 8.4 };
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, camera: s.camera.map((c) => (c.at >= s.dur - 0.01 ? { ...c, at: s.dur - 1.6 } : c)), shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
@@ -98,7 +103,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 12.8, say: 'Repeats are harmless: skip any guest seen before.' },
         { at: 16.8, say: 'Some list exists, or a program prints it? Much stronger: gf16.' },
       ],
-      camera: [at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(21, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)],
+      camera: phoned([at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(21, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)], cuts([[0, fr([-2.2, -1.3, 0], 7.8)], [5.1, fr([3.9, -0.3, 0], 3.8)], [9.3, fr([-2.2, -1.3, 0], 7.8)], [17.5, fr([3.9, -0.3, 0], 3.8)]])),
       shots: [{ at: 0.4, ...first }, step(8.6), step(12.8)],
     },
     {
@@ -111,7 +116,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 16.6, say: `Here the diagonal is ${V.DIAG.join('')}, flipped ${V.FLIP.join('')}: no row of the list.` },
         { at: 20.8, say: `First differences: columns ${V.FIRST.join(', ')}. None later than n.` },
       ],
-      camera: [at(0, [0.0, 0.5, 9.4], [0.0, -0.1, 0], 10), at(25, [0.3, 0.5, 9.0], [0.1, -0.1, 0], 10)],
+      camera: phoned([at(0, [0.0, 0.5, 9.4], [0.0, -0.1, 0], 10), at(25, [0.3, 0.5, 9.0], [0.1, -0.1, 0], 10)], cuts([[0, fr([-1.7, 0.3, 0], 5.0)], [9.1, PROOF], [13.1, fr([-1.7, 0.3, 0], 5.0)]])),
       shots: [{ at: 0.4, ...first }, step(4.4), step(8.4), step(20.8)],
     },
     {
@@ -122,7 +127,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 8.6, say: 'An endless 0-1 row is a subset of ℕ: 1 means in.' },
         { at: 12.8, say: 'So the subsets of ℕ cannot be listed: they are uncountable.', concept: 'uncountable' },
       ],
-      camera: [at(0, [-0.1, 0.9, 10.4], [-0.1, 0.25, 0], 11), at(17, [0.2, 0.9, 10.0], [0.0, 0.25, 0], 11)],
+      camera: phoned([at(0, [-0.1, 0.9, 10.4], [-0.1, 0.25, 0], 11), at(17, [0.2, 0.9, 10.0], [0.0, 0.25, 0], 11)], cuts([[0, fr([-1.9, 0.5, 0], 4.6)], [13.5, PROOF]])),
       shots: [{ at: 0.4, ...first }, step(4.4), step(8.6)],
     },
     {
@@ -136,7 +141,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 16.8, say: 'Safe rule: write 5, or 4 on a 5. Only 4s and 5s.' },
         { at: 20.4, say: 'One expansion only: a new digit means a new number.' },
       ],
-      camera: [at(0, [-0.3, 0.9, 10.4], [-0.3, 0.25, 0], 11), at(23, [0.0, 0.9, 10.0], [-0.2, 0.25, 0], 11)],
+      camera: phoned([at(0, [-0.3, 0.9, 10.4], [-0.3, 0.25, 0], 11), at(23, [0.0, 0.9, 10.0], [-0.2, 0.25, 0], 11)], cuts([[0, fr([-2.3, 0.5, 0], 5.4)], [9.1, fr([3.3, -0.35, 0], 3.6)], [13.3, fr([-2.3, 0.5, 0], 5.4)]])),
       shots: [{ at: 0.4, ...first }, step(4.4), step(12.6), step(16.8)],
     },
     {
@@ -147,7 +152,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 8.4, say: 'The rationals are listable: their diagonal number is irrational.' },
         { at: 12.6, say: 'Cantor 1874 used nested intervals; 1891 brought the diagonal.' },
       ],
-      camera: [at(0, [0.0, 0.5, 9.4], [0.0, -0.1, 0], 10), at(17, [0.3, 0.5, 9.0], [0.1, -0.1, 0], 10)],
+      camera: phoned([at(0, [0.0, 0.5, 9.4], [0.0, -0.1, 0], 10), at(17, [0.3, 0.5, 9.0], [0.1, -0.1, 0], 10)], cuts([[0, BOOK], [5.1, PROOF]])),
       shots: [{ at: 0.4, ...first }],
     },
     {

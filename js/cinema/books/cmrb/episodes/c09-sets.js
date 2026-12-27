@@ -133,7 +133,7 @@ const dotSet = set('dp', (l) => {
     lab('T1', `T₁ = ${f3(T1)} · cos θ₁ = ${f3(cos)}`, [VX[0] - 0.8, VB + 0.6, 0.3], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
     lab('T', `T₂ = ${f2(V.CHOICE.T[1])} · T₃ = ${f2(V.CHOICE.T[2])}`, [VX[2] - 0.8, VB + 0.6, 0.3], { tone: 'light', size: 'xs', alpha: end(13.6) }),
     lab('rand', 'untuned weights: tiny inputs, chance winners', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: win(l, 26.2, 26.8, 29.0, 29.4) }),
-    lab('brk', 'real vectors have hundreds of components; a recurrent network, not the wind, chooses', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: win(l, 8.9, 9.5, 12.6, 13.0) }),
+    lab('brk', 'real vectors are long; a network picks, not wind', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: win(l, 8.9, 9.5, 12.6, 13.0) }),
     lab('drift', 'the next dive: a dune walking off its first marker', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: end(29.8) }),
   ];
 });

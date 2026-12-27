@@ -14,10 +14,12 @@ import { span } from '../../core/cinema/timeline.js';
 import { stele, byFrequency, byNames, disagreements, decode, KEY, LETTERS, scriptOf, caesar, message, headerTrials,
   periodic, prose, noise, lzPhrases, distinct, smallestPeriod, grooveMetres } from '../../core/geb/location-cinema.js';
 import { makeDive, indexOf, part, P, fail, FLOOR } from '../dive-kit.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js';
 import { signRow, signAt, oval, cursive, boxPoint } from './ep02-signs.js';
+import { board } from '../../core/cinema/props.js';
 
 const PAPER = '#f1e8d2'; const INK = '#24160c';
-const V = (at, pos, look, s = 7.0) => ({ at, pos, look, span: s });
+const V = (at, pos, look, s = 7.0, phone = null) => ({ at, pos, look, span: s, ...(phone ? { phone: { look: phone[0], span: phone[1] } } : {}) });
 const up = (local, a, b) => span(local, a, b);
 const lit = (local, a, b, c = Infinity, d = Infinity) => up(local, a, b) * (1 - up(local, c, d));
 
@@ -51,8 +53,8 @@ const lantern = (id, x, on, from = 0) => [
 ];
 const sand = (g = 1100) => ({ id: 'sand', kind: 'cloud', material: 'sand', body: false, g, k: 0.7, points: (j) => boxPoint(j, [-3.0, 3.0], [FLOOR + 0.01, FLOOR + 0.07], [-1.7, 1.6]) });
 const slip = (id, y, text, font, height, from, to, w = 2.4) => [
-  { id: `${id}s`, kind: 'slab', material: 'chalk', tint: PAPER, channel: 1, pos: [0, y, 0], size: [w, 0.5, 0.04], from, to, g: 160 },
-  { id: `${id}t`, kind: 'text', text, font, height, material: 'root', tint: INK, channel: 3, pos: [0, y - 0.02, 0.15], from, to, g: 340 },
+  { id: `nb-${id}s`, kind: 'slab', material: 'chalk', tint: PAPER, channel: 1, pos: [0, y, 0], size: [w, 0.5, 0.04], from, to, g: 160 },
+  { id: `nb-${id}t`, kind: 'text', text, font, height, material: 'root', tint: INK, channel: 3, pos: [0, y - 0.02, 0.15], from, to, g: 340 },
 ];
 
 export const PLAY = Object.freeze({
@@ -70,7 +72,7 @@ export const PLAY = Object.freeze({
         { at: 26.2, say: 'The Greek\'s inner message is the key, the outer message, for the rest.' },
         { at: 30.4, say: 'The stone is granodiorite; the book calls it basalt.' },
       ],
-      camera: [V(3, [0, 0.6, 10.2], [0, 0.5, 0], 6.4), V(12, [0.3, 1.3, 8.4], [0, 1.2, 0], 5.6), V(22, [-0.2, 0.1, 8.6], [0, -0.2, 0], 5.8), V(34, [0, 0.6, 10.0], [0, 0.5, 0], 6.4)],
+      camera: phonedAt([V(3, [0, 0.6, 10.2], [0, 0.5, 0], 6.4), V(12, [0.3, 1.3, 8.4], [0, 1.2, 0], 5.6), V(22, [-0.2, 0.1, 8.6], [0, -0.2, 0], 5.8), V(34, [0, 0.6, 10.0], [0, 0.5, 0], 6.4)], [[0, [0, 0.5, 0], 4.6], [10.8, [0, 1.3, 0], 4.2], [21.2, [0, 0.5, 0], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 10.6, dur: 1.2, lift: 0.3 }],
     },
     {
@@ -84,7 +86,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Meaning belongs to a text as far as it acts predictably on minds.' },
         { at: 31.4, say: 'On a text too short, the counters go wrong: the meaning blurs.' },
       ],
-      camera: [V(3, [0, 0.5, 10.4], [0, 0.3, 0], 6.6), V(19, [0, 0.6, 10.0], [0, 0.3, 0], 6.4), V(26, [0.4, 0.8, 8.0], [0, 0.4, 0], 4.8), V(36, [-0.3, 0.6, 8.4], [0, 0.3, 0], 5.0)],
+      camera: phonedAt([V(3, [0, 0.5, 10.4], [0, 0.3, 0], 6.6), V(19, [0, 0.6, 10.0], [0, 0.3, 0], 6.4), V(26, [0.4, 0.8, 8.0], [0, 0.4, 0], 4.8), V(36, [-0.3, 0.6, 8.4], [0, 0.3, 0], 5.0)], [[0, [0, 0.3, 0], 5.6], [21.2, [0, 0.3, 0.3], 3.9]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.8 }, { at: 20.6, dur: 1.4, lift: 0.3 }, { at: 30.6, dur: 1.0, lift: 0.2 }],
     },
     {
@@ -97,7 +99,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'A reader of Japanese takes in the inner message: a cry for help.' },
         { at: 26.4, say: 'A record and DNA show the same three layers.' },
       ],
-      camera: [V(3, [0.4, 0.2, 9.4], [0, -0.9, 0], 6.0), V(12, [0, 0.6, 10.2], [0, -0.1, 0], 6.6), V(32, [0.3, 0.7, 10.4], [0, -0.1, 0], 6.8)],
+      camera: phonedAt([V(3, [0.4, 0.2, 9.4], [0, -0.9, 0], 6.0), V(12, [0, 0.6, 10.2], [0, -0.1, 0], 6.6), V(32, [0.3, 0.7, 10.4], [0, -0.1, 0], 6.8)], [[0, [0.15, -1.2, 0.5], 3.6], [10.8, [-0.1, -0.2, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 10.2, dur: 1.6, lift: 0.4 }, { at: 20.8, dur: 1.2, lift: 0.2 }],
     },
     {
@@ -111,7 +113,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'So outer messages are triggers: static or speech, and which language?' },
         { at: 31.6, say: 'Decode fully and you grasp the sender\'s style; layers nest within layers.' },
       ],
-      camera: [V(3, [0, 0.6, 10.2], [0, 0.2, 0], 6.4), V(18, [0, 0.4, 10.2], [0, 0.1, 0], 6.4), V(26, [0.2, 0.2, 9.0], [0, -0.2, 0], 5.8), V(37, [0, 0.6, 10.4], [0, 0.1, 0], 6.6)],
+      camera: phonedAt([V(3, [0, 0.6, 10.2], [0, 0.2, 0], 6.4), V(18, [0, 0.4, 10.2], [0, 0.1, 0], 6.4), V(26, [0.2, 0.2, 9.0], [0, -0.2, 0], 5.8), V(37, [0, 0.6, 10.4], [0, 0.1, 0], 6.6)], [[0, [0, 0, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.7 }, { at: 15.6, dur: 1.4, lift: 0.3 }, { at: 21.0, dur: 1.0, lift: 0.2 }],
     },
     {
@@ -125,7 +127,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Dunes are aperiodic, and a jar of random sand most of all: no message.' },
         { at: 31.6, say: 'Aperiodic and packaged marks a frame; the author says it is not complete.' },
       ],
-      camera: [V(3, [0, -0.2, 9.0], [0, -0.8, 0], 5.6), V(14, [-1.0, -0.3, 7.0], [-1.0, -0.9, 0], 4.2), V(24, [0.4, -0.1, 8.4], [0.2, -0.8, 0], 5.2), V(37, [0.2, 0.0, 9.0], [0.1, -0.8, 0], 5.6)],
+      camera: phonedAt([V(3, [0, -0.2, 9.0], [0, -0.8, 0], 5.6), V(14, [-1.0, -0.3, 7.0], [-1.0, -0.9, 0], 4.2), V(24, [0.4, -0.1, 8.4], [0.2, -0.8, 0], 5.2), V(37, [0.2, 0.0, 9.0], [0.1, -0.8, 0], 5.6)], [[0, [0.1, -0.8, 0], 5.4]]),
       shots: [{ at: 0.4, dur: 3.2, stagger: 0.6, lift: 0.8 }, { at: 25.8, dur: 1.4, lift: 0.3 }],
     },
   ],
@@ -134,7 +136,7 @@ export const PLAY = Object.freeze({
 const SETS = {
   stele: {
     layout: () => [
-      { id: 'stone', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4c52', pos: [0, 0.35, -0.25], size: [3.5, 4.5, 0.4], g: 700 },
+      { id: 'stone', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4c52', pos: [0, 0.5, -0.25], size: [3.5, 4.2, 0.4], g: 700 },
       { id: 'base', kind: 'slab', material: 'stone', channel: 1, tint: '#3a3b40', pos: [0, -1.75, -0.25], size: [4.0, 0.3, 0.8], g: 200 },
       { id: 'signs', kind: 'tubes', material: 'chalk', channel: 2, straight: true, paths: signRow(TOP, -1.36, 2.12, 0.34, 0.26, 0), thick: 0.022, g: 520 },
       { id: 'named', kind: 'tubes', material: 'chalk', channel: 2, straight: true, paths: signRow(NAME, -1.19, 1.55, 0.34, 0.24, 0), thick: 0.022, g: 480 },
@@ -158,9 +160,13 @@ const SETS = {
   teams: {
     layout: () => {
       const out = [];
+      // Each sheet is pinned on an easel board; overlaid, the glass tracing hangs from the counters' board by two clips.
       const table = (who, cx, z, from, to, glass) => {
-        out.push({ id: `${who}sheet${from}`, kind: 'slab', material: glass ? 'glass' : 'chalk', channel: 1, pos: [cx, 0.3, z - 0.03], size: [2.5, 2.3, 0.04], from, to, g: glass ? 260 : 400 });
-        out.push({ id: `${who}signs${from}`, kind: 'tubes', material: glass ? 'brass' : 'iron', channel: 2, straight: true, paths: KEY.flatMap((_, j) => { const [x, y] = cell(cx, 0.3, j); return signAt(j, x, y + 0.12, 0.26, z + 0.01); }), thick: 0.02, from, to, g: 520 });
+        const id = `${who}board${from}`; const hung = z > 0.1;
+        if (!hung) out.push(...board(id, { pos: [cx, 0.3, z - 0.08], size: [2.5, 2.3], floorY: FLOOR, from, to }).pieces);
+        else out.push(...[-0.9, 0.9].map((dx, k) => ({ id: `${id}-clip${k}`, kind: 'bar', material: 'brass', channel: 1, a: [cx + dx, 1.465, z - 0.03], b: [cx + dx, 1.465, -0.015], thick: 0.03, from, to, g: 20 })));
+        out.push({ id: `${id}-sheet`, kind: 'slab', material: glass ? 'glass' : 'chalk', channel: 1, pos: [cx, 0.3, z - 0.03], size: [2.5, 2.3, 0.04], from, to, g: glass ? 260 : 400 });
+        out.push({ id: `${id}-signs`, kind: 'tubes', material: glass ? 'brass' : 'iron', channel: 2, straight: true, paths: KEY.flatMap((_, j) => { const [x, y] = cell(cx, 0.3, j); return signAt(j, x, y + 0.12, 0.26, z + 0.01); }), thick: 0.02, from, to, g: 520 });
       };
       const letters = (who, cx, z, key, from, to, { wrong = [], dx = 0 } = {}) => key.forEach((l, j) => {
         const [x, y] = cell(cx, 0.3, j);
@@ -186,15 +192,15 @@ const SETS = {
     layout: (local) => [
       sand(),
       { id: 'sea', kind: 'water', material: 'water', channel: 1, pos: [0, FLOOR + 0.03, -3.0], radius: 2.8, ripple: [0.6, -2.4, 4.0, 0.5], g: 300 },
-      { id: 'glass0', kind: 'bar', material: 'glass', channel: 2, a: [-0.9, -1.58, 0.5], b: [0.5, -1.58, 0.5], thick: 0.3, to: 1, g: 260 },
-      { id: 'neck0', kind: 'bar', material: 'glass', channel: 2, a: [0.5, -1.58, 0.5], b: [1.0, -1.58, 0.5], thick: 0.11, to: 1, g: 90 },
+      // the bottle lies on the sand, the rolled message on its floor
+      { id: 'bottle0', kind: 'lathe', material: 'glass', channel: 2, pos: [-0.9, -1.58, 0.5], rot: [0, 0, -Math.PI / 2], profile: [[0, 0], [0.3, 0], [0.3, 1.4], [0.22, 1.55], [0.11, 1.65], [0.11, 1.9], [0.09, 1.9], [0.09, 1.65], [0.2, 1.55], [0.28, 1.4], [0.28, 0.03], [0, 0.03]], to: 1, g: 350 },
       { id: 'cork0', kind: 'bar', material: 'wax', channel: 2, tint: '#9a7448', a: [1.0, -1.58, 0.5], b: [1.2, -1.58, 0.5], thick: 0.1, to: 1, g: 60 },
-      { id: 'roll0', kind: 'bar', material: 'chalk', channel: 1, a: [-0.7, -1.6, 0.5], b: [0.3, -1.6, 0.5], thick: 0.12, to: 1, g: 120 },
-      { id: 'glass1', kind: 'bar', material: 'glass', channel: 2, a: [-2.1, FLOOR + 0.02, 0.4], b: [-2.1, -0.5, 0.4], thick: 0.3, from: 1, g: 260 },
-      { id: 'neck1', kind: 'bar', material: 'glass', channel: 2, a: [-2.1, -0.5, 0.4], b: [-2.1, 0.0, 0.4], thick: 0.11, from: 1, g: 90 },
+      { id: 'roll0', kind: 'bar', material: 'chalk', channel: 1, a: [-0.7, -1.73, 0.5], b: [0.3, -1.73, 0.5], thick: 0.12, to: 1, g: 120 },
+      { id: 'bottle1', kind: 'lathe', material: 'glass', channel: 2, pos: [-2.1, FLOOR, 0.4], profile: [[0, 0], [0.15, 0], [0.15, 1.3], [0.12, 1.42], [0.055, 1.52], [0.055, 1.9], [0.04, 1.9], [0.04, 1.52], [0.105, 1.42], [0.135, 1.3], [0.135, 0.02], [0, 0.02]], from: 1, g: 300 },
       { id: 'cork1', kind: 'bar', material: 'wax', channel: 2, tint: '#9a7448', a: [-1.6, FLOOR + 0.06, 0.8], b: [-1.42, FLOOR + 0.06, 0.8], thick: 0.1, from: 1, g: 60 },
-      { id: 'paper', kind: 'slab', material: 'chalk', tint: PAPER, channel: 1, pos: [0, 0.35, 0], size: [2.1, 1.3, 0.04], from: 1, g: 300 },
-      { id: 'rollT', kind: 'bar', material: 'chalk', channel: 1, a: [-1.08, 1.02, 0.02], b: [1.08, 1.02, 0.02], thick: 0.07, from: 1, g: 50 },
+      ...board('paper', { pos: [0, 0.35, -0.08], size: [2.7, 1.3], floorY: FLOOR, from: 1 }).pieces,
+      { id: 'paper-sheet', kind: 'slab', material: 'chalk', tint: PAPER, channel: 1, pos: [0, 0.35, 0], size: [2.7, 1.3, 0.04], from: 1, g: 300 },
+      { id: 'paper-rollT', kind: 'bar', material: 'chalk', channel: 1, a: [-1.38, 1.02, 0.02], b: [1.38, 1.02, 0.02], thick: 0.07, from: 1, g: 50 },
       { id: 'help', kind: 'text', text: 'たすけて', font: 'serif', height: 0.6, material: 'root', tint: INK, channel: 3, pos: [0, 0.32, 0.15], from: 1, g: 900 },
       ...lantern('L', 1.95, 2, 1),
       { id: 'pour', kind: 'cloud', material: 'light', body: false, from: 2, g: 300, k: 1.0, points: (j, c) => { const u = j / c; return [1.05 + 0.9 * u, 0.3 - 0.6 * u * u, 0.1 + 0.05 * Math.sin(j * 1.3)]; }, alpha: lit(local, 20.8, 21.6) },
@@ -212,16 +218,19 @@ const SETS = {
       const s = Math.max(0, Math.min(MSG_K, Math.floor((local - 22.0) / 0.5)));
       return [
         sand(700),
+        ...board('nb', { pos: [0, 0.05, -0.08], size: [2.7, 2.6], floorY: FLOOR }).pieces,
         ...slip('jp', 1.0, 'これは日本語です', 'serif', 0.32, 0, Infinity),
         ...lantern('R', -1.9, 0, 0),
         ...lantern('X', 1.9, null, 0),
         ...slip('en', 0.3, 'THIS IS JAPANESE', 'mono', 0.2, 1, 2),
         ...slip('fr', -0.3, 'C\'EST DU JAPONAIS', 'mono', 0.2, 1, 2),
         ...slip('el', -0.9, 'ΕΙΝΑΙ ΙΑΠΩΝΙΚΑ', 'serif', 0.26, 1, 2),
-        { id: 'plate', kind: 'slab', material: 'iron', channel: 1, pos: [0, -0.15, 0], size: [2.5, 1.1, 0.06], from: 2, g: 260 },
+        { id: 'nb-plate', kind: 'slab', material: 'iron', channel: 1, pos: [0, -0.15, 0], size: [2.5, 1.1, 0.06], from: 2, g: 260 },
         { id: 'head', kind: 'text', text: MSG.header, font: 'mono', height: 0.28, material: 'chalk', channel: 3, pos: [0, 0.1, 0.16], from: 2, g: 500 },
         { id: 'try', kind: 'text', text: caesar(MSG.header, -s), font: 'mono', height: 0.28, material: s === MSG_K ? 'gold' : 'chalk', channel: 3, pos: [0, -0.4, 0.16], from: 2, grains: false },
-        { id: 'wheel', kind: 'gear', material: 'brass', channel: 2, pos: [0, -1.35, 0.1], radius: 0.36, teeth: 26, angle: (s * Math.PI * 2) / 26, thick: 0.1, from: 2, g: 200 },
+        { id: 'wheel-gear', kind: 'gear', material: 'brass', channel: 2, pos: [0, -1.35, 0.1], radius: 0.36, teeth: 26, angle: (s * Math.PI * 2) / 26, thick: 0.1, from: 2, g: 200 },
+        { id: 'wheel-axle', kind: 'bar', material: 'iron', channel: 2, a: [0, -1.35, -0.02], b: [0, -1.35, 0.19], thick: 0.05, from: 2, g: 20 },
+        { id: 'wheel-post', kind: 'bar', material: 'iron', channel: 1, a: [0, FLOOR, 0.0], b: [0, -1.33, 0.0], thick: 0.05, from: 2, g: 40 },
       ];
     },
     labels: (local, end) => {
@@ -240,19 +249,20 @@ const SETS = {
     layout: () => {
       const chain = prose(5, 26);
       return [
-        { id: 'ledge', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.6, 0.2], size: [4.6, 0.5, 1.3], g: 400 },
+        { id: 'ledge', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.6, 0.3], size: [4.6, 0.5, 1.5], g: 400 },
         { id: 'salt', kind: 'cloud', material: 'salt', body: false, g: 1000, k: 1.1, points: (j) => { const c = j % 125; const q = 0.13; return [-1.75 + (c % 5) * q + 0.008 * Math.sin(j), -1.27 + Math.floor(c / 25) * q, 0.0 + (Math.floor(c / 5) % 5) * q]; } },
-        { id: 'scroll', kind: 'slab', material: 'chalk', tint: PAPER, channel: 1, pos: [0.2, -0.55, 0.2], size: [2.0, 0.95, 0.04], g: 300 },
-        { id: 'rollT', kind: 'bar', material: 'chalk', channel: 1, a: [-0.82, -0.05, 0.24], b: [1.22, -0.05, 0.24], thick: 0.07, g: 60 },
-        { id: 'rollB', kind: 'bar', material: 'chalk', channel: 1, a: [-0.82, -1.05, 0.24], b: [1.22, -1.05, 0.24], thick: 0.07, g: 60 },
-        { id: 'ch1', kind: 'text', text: chain.slice(0, 13), font: 'mono', height: 0.22, material: 'root', tint: INK, channel: 3, pos: [0.2, -0.38, 0.36], g: 500 },
-        { id: 'ch2', kind: 'text', text: chain.slice(13, 26), font: 'mono', height: 0.22, material: 'root', tint: INK, channel: 3, pos: [0.2, -0.72, 0.36], g: 500 },
-        { id: 'record', kind: 'disc', material: 'wax', channel: 2, tint: '#3a332c', pos: [1.95, -0.62, -0.3], radius: 0.62, thick: 0.05, rot: [0, -0.5, 0], g: 260 },
-        { id: 'label', kind: 'disc', material: 'wax', channel: 2, tint: '#8a3a2a', pos: [1.95 + 0.03 * Math.sin(0.5), -0.6, -0.3 + 0.03 * Math.cos(0.5)], radius: 0.18, thick: 0.06, rot: [0, -0.5, 0], g: 60 },
+        // the scroll stands on its lower roller on the ledge; the record stands on its edge behind it
+        { id: 'scroll-sheet', kind: 'slab', material: 'chalk', tint: PAPER, channel: 1, pos: [0.2, -0.8, 0.2], size: [2.0, 0.95, 0.04], g: 300 },
+        { id: 'scroll-rollT', kind: 'bar', material: 'chalk', channel: 1, a: [-0.82, -0.3, 0.24], b: [1.22, -0.3, 0.24], thick: 0.07, g: 60 },
+        { id: 'scroll-rollB', kind: 'bar', material: 'chalk', channel: 1, a: [-0.82, -1.28, 0.24], b: [1.22, -1.28, 0.24], thick: 0.07, g: 60 },
+        { id: 'ch1', kind: 'text', text: chain.slice(0, 13), font: 'mono', height: 0.22, material: 'root', tint: INK, channel: 3, pos: [0.2, -0.63, 0.36], g: 500 },
+        { id: 'ch2', kind: 'text', text: chain.slice(13, 26), font: 'mono', height: 0.22, material: 'root', tint: INK, channel: 3, pos: [0.2, -0.97, 0.36], g: 500 },
+        { id: 'record-disc', kind: 'disc', material: 'wax', channel: 2, tint: '#3a332c', pos: [1.95, -0.72, -0.3], radius: 0.62, thick: 0.05, rot: [0, -0.5, 0], g: 260 },
+        { id: 'record-label', kind: 'disc', material: 'wax', channel: 2, tint: '#8a3a2a', pos: [1.95 + 0.03 * Math.sin(0.5), -0.7, -0.3 + 0.03 * Math.cos(0.5)], radius: 0.18, thick: 0.06, rot: [0, -0.5, 0], g: 60 },
         { id: 'dunes', kind: 'cloud', material: 'sand', body: false, g: 1400, k: 0.7, points: (j) => { const [x, , z] = boxPoint(j, [-3.2, 3.2], [0, 1], [-2.8, -1.0]); return [x, FLOOR + 0.18 + 0.16 * Math.sin(1.3 * x + 0.7 * z) + 0.1 * Math.sin(3.1 * x - 1.9 * z + 1) + 0.05 * Math.sin(7.3 * x + z), z]; } },
-        { id: 'jar', kind: 'slab', material: 'glass', channel: 2, pos: [1.25, -1.03, 0.6], size: [0.62, 0.62, 0.62], from: 1, g: 200 },
-        { id: 'lid', kind: 'slab', material: 'iron', channel: 2, pos: [1.25, -0.69, 0.6], size: [0.66, 0.06, 0.66], from: 1, g: 60 },
-        { id: 'jarsand', kind: 'cloud', material: 'sand', body: false, from: 1, g: 500, k: 0.8, points: (j) => boxPoint(j, [0.98, 1.52], [-1.32, -0.82], [0.33, 0.87]) },
+        { id: 'jar-glass', kind: 'slab', material: 'glass', channel: 2, pos: [1.6, -1.03, 0.72], size: [0.62, 0.62, 0.62], from: 1, g: 200 },
+        { id: 'jar-lid', kind: 'slab', material: 'iron', channel: 2, pos: [1.6, -0.69, 0.72], size: [0.66, 0.06, 0.66], from: 1, g: 60 },
+        { id: 'jarsand', kind: 'cloud', material: 'sand', body: false, from: 1, g: 500, k: 0.8, points: (j) => boxPoint(j, [1.33, 1.87], [-1.32, -0.82], [0.45, 0.99]) },
       ];
     },
     labels: (local, end) => [

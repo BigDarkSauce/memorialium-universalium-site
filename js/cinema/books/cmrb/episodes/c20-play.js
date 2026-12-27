@@ -22,6 +22,9 @@ const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shot
 const SH = [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }, { at: 30.0, dur: 1.0, stagger: 0.2 }];
 export const shots = (n) => SH.slice(0, n);
 const W = V.WEBER;
+/** Our parameters (V.MODEL) said in moments a phone's width holds (dive-kit withModels), changing with the captions at 8.8 and
+ *  17.2 s; extra words (under 48 characters) follow from `at`. Every number of V.MODEL is said. */
+export const modelSaid = (extra, at = 21.4) => [[0, 'our A = B = I = 1, n = 8, K = 0.3, C = 0.01'], [8.8, 'our D = 40, E = 30, 5 trials'], [17.2, 'our 60 rates, 0.08 to 6 per s'], ...(extra ? [[at, extra]] : [])];
 
 export const PLAY = Object.freeze(keyed({
   id: 'c20',
@@ -39,7 +42,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: phonedAt([cam(0, [0.0, 0.6, 9.4], [0, -0.4, 0], 9.5), cam(13, [0.0, 2.4, 8.8], [0, -0.4, 0], 10), cam(26, [0.2, 2.8, 8.6], [0.2, -0.3, 0], 10.5)], [[0, [-2.15, 0.2, 0], 5.9], [13.6, [3.0, 0.2, 0], 4.6], [21.6, [-2.15, 0.2, 0], 5.9]]),
       shots: shots(6),
-      model: { text: `${V.MODEL}; the float reads the gated signals f(x)·y`, up: 0.86 },
+      model: { text: modelSaid('our float reads the gated signals f(x)·y'), up: 0.86 },
     },
     {
       id: 'missing-plank', dur: 26, title: 'A bridge with a missing plank',
@@ -66,9 +69,9 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.6, say: `Train at 0.4 and 1.2 s: two peaks, ${f3(V.TWO_PEAKS[0][0])} and ${f3(V.TWO_PEAKS[1][0])} s.` },
         { at: 29.8, say: 'MacDonald 2011: time cells tile the delay, wider as they come later.' },
       ],
-      camera: [cam(1.6, [0.0, 0.9, 10.2], [0, 0.0, 0], 10.5), cam(17, [0.4, 1.0, 9.8], [0.2, 0.1, 0], 10.5), cam(34, [0.0, 1.0, 10.4], [0, 0.1, 0], 11)],
+      camera: phonedAt([cam(1.6, [0.0, 0.9, 10.2], [0, 0.0, 0], 10.5), cam(17, [0.4, 1.0, 9.8], [0.2, 0.1, 0], 10.5), cam(34, [0.0, 1.0, 10.4], [0, 0.1, 0], 11)], [[0, [-2.42, -1.2, 0], 5.8], [13.7, [2.7, 0.7, 0], 4.2], [17.9, [-2.2, 0.1, 0], 5.4], [22.1, [2.75, 0.6, 0], 4.2], [26.3, [-2.2, 0.1, 0], 5.4]]),
       shots: shots(8),
-      model: { text: V.MODEL, up: 0.86 },
+      model: { text: modelSaid(), up: 0.86 },
     },
     {
       id: 'watchdog', dur: 30, title: 'A watchdog on a timed leash',
@@ -83,7 +86,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(15, [0.4, 1.2, 9.2], [0.3, 0.0, 0], 10), cam(30, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.9, 0.2, 0], 4.6], [17.6, [2.6, 0.2, 0], 5.6], [21.6, [-2.9, 0.2, 0], 4.6], [25.4, [2.6, 0.2, 0], 5.6]]),
       shots: shots(7),
-      model: { text: 'our toy of START\'s balance: reset iff mismatch 1 − 10·R(t)/Rₚₑₐₖ > vigilance 0.5', up: 0.86 },
+      model: { text: [[0, 'our toy of START\'s balance: reset iff'], [8.8, 'our mismatch 1 − 10·R(t)/Rₚₑₐₖ > vigilance 0.5']], up: 0.86 },
     },
     {
       id: 'tide-gate', dur: 30, title: 'A tide that floods the gate at high water',
@@ -96,9 +99,9 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'START: inhibit orienting, sustain motivated attention, peak when the reward is due.', concept: 'START' },
         { at: 25.6, say: 'Its predicted marker is the CNV; delayed non-match needs hippocampus too.' },
       ],
-      camera: [cam(1.6, [0.0, 1.2, 9.8], [0, -0.2, 0], 10), cam(15, [0.5, 1.6, 9.2], [0.3, -0.2, 0], 10), cam(30, [0.0, 1.4, 10.0], [0, -0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.8], [0, -0.2, 0], 10), cam(15, [0.5, 1.6, 9.2], [0.3, -0.2, 0], 10), cam(30, [0.0, 1.4, 10.0], [0, -0.2, 0], 10.5)], [[0, [-2.25, -0.5, 0], 5.0], [13.7, [2.6, 0.05, 0], 4.6]]),
       shots: shots(7),
-      model: { text: V.MODEL, up: 0.86 },
+      model: { text: modelSaid(), up: 0.86 },
     },
     {
       id: 'archer', dur: 26, title: 'Aim at once, release on the count',
@@ -126,7 +129,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.0, 0], 10), cam(15, [0.4, 0.4, 9.2], [0.2, 0.0, 0], 10), cam(30, [0.0, 0.7, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.5, 0.2, 0], 5.4], [13.4, [2.75, 0.2, 0], 5.0], [17.4, [-2.5, 0.2, 0], 5.4], [21.6, [2.75, 0.2, 0], 5.0]]),
       shots: shots(7),
-      model: { text: 'our toy: Purkinje P = 1 − R(t)/Rₚₑₐₖ, nuclei 0.05·dn/dt = −n + (1 − P)', up: 0.86 },
+      model: { text: [[0, 'our toy: Purkinje P = 1 − R(t)/Rₚₑₐₖ'], [13.0, 'our toy: nuclei 0.05·dn/dt = −n + (1 − P)']], up: 0.86 },
     },
     {
       id: 'your-wheels', dur: 22, title: 'Set the delay yourself',
@@ -139,7 +142,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: phonedAt([cam(1.6, [-0.6, 0.8, 9.8], [-0.6, 0.1, 0], 10), cam(22, [-0.6, 0.8, 9.9], [-0.6, 0.1, 0], 10)], [[0, [-1.6, 0.2, 0], 7.2], [4.6, [3.15, 0.2, 0], 5.0], [10.4, [-2.3, 0.2, 0], 6.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.6, dur: 1.0, stagger: 0.2 }, { at: 13.6, dur: 1.0, stagger: 0.2 }],
-      model: { text: V.MODEL, up: 0.86 },
+      model: { text: modelSaid(), up: 0.86 },
       hold: { at: 11.2, id: 'wheels' },
     },
   ],

@@ -69,7 +69,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 18.0, say: 'Repeated relief cancels learned fear: extinction. Then exploring is free again.' },
         { at: 22.0, say: 'Preferences shift too: the peak shift dive goes deeper.', concept: 'peak shift' },
       ],
-      camera: phonedAt([at(2, [0.2, 1.3, 9.8], [0.2, 0.7, 0], 9), at(26, [0.6, 1.5, 9.6], [0.3, 0.7, 0], 9)], [[0, [0, 0.8, 0], 5.6], [18.0, [0, 0.8, 0], 7.6]]),
+      camera: phonedAt([at(2, [0.2, 1.3, 9.8], [0.2, 0.7, 0], 9), at(26, [0.6, 1.5, 9.6], [0.3, 0.7, 0], 9)], [[0, [0, 0.8, 0], 5.6], [18.7, [0, 0.8, 0], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 18.2, dur: 1.6, stagger: 0.3 }],
     },
     {
@@ -83,7 +83,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 20.2, say: `Step S from 1 to 3: T leaps to ${f3(GATE_STEP.overshoot)}, then sinks to ${f3(GATE_STEP.habituated)}.` },
         { at: 24.6, say: `Back to 1: T dips to ${f3(GATE_STEP.undershoot)}, then recovers. Overshoot, habituation, undershoot.` },
       ],
-      camera: phonedAt([at(2, [0.4, 1.6, 10.0], [0.4, 0.2, 0], 9.5), at(18, [0.4, 1.4, 9.6], [0.4, 0.2, 0], 9.5), at(30, [0.1, 1.6, 9.4], [0.3, 0.0, 0], 9)], [[0, [-2.15, 0.3, 0], 4.3], [5.0, [2.45, 1.0, 0], 4.7], [16.4, [-2.15, 0.5, 0], 4.3], [20.2, [2.45, 0.0, 0], 4.7]]),
+      camera: phonedAt([at(2, [0.4, 1.6, 10.0], [0.4, 0.2, 0], 9.5), at(18, [0.4, 1.4, 9.6], [0.4, 0.2, 0], 9.5), at(30, [0.1, 1.6, 9.4], [0.3, 0.0, 0], 9)], [[0, [-2.15, 0.3, 0], 4.3], [5.7, [2.45, 1.0, 0], 4.7], [17.1, [-2.15, 0.5, 0], 4.3], [20.9, [2.45, 0.0, 0], 4.7]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.2 }, { at: 12.8, dur: 1.2, stagger: 0.2 }, { at: 16.6, dur: 1.2, stagger: 0.2 }],
     },
     {
@@ -113,7 +113,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 18.4, say: `Its numerator gives ${f3(SLIP_PRINTED)} where the true rebound is ${f3(SLIP_TRUE)}.` },
         { at: 22.4, say: 'Checked case: A=2, B=1, I=1, J=2, ΔI=3.' },
       ],
-      camera: phonedAt([at(2, [0.2, 1.1, 10.4], [0.2, 0.3, 0], 10), at(26, [0.6, 1.0, 10.0], [0.6, 0.4, 0], 9.5)], [[0, [-0.28, 0.2, 0], 8.5], [14.0, [-0.05, 0.6, 0], 9.6]]),
+      camera: phonedAt([at(2, [0.2, 1.1, 10.4], [0.2, 0.3, 0], 10), at(26, [0.6, 1.0, 10.0], [0.6, 0.4, 0], 9.5)], [[0, [-0.28, 0.2, 0], 8.5], [14.7, [-2.6, 1.4, 0], 5.0], [23.1, [2.6, 1.4, 0], 5.0]]),
       shots: [{ at: 0.4, dur: 2.4, stagger: 0.5, lift: 0.6 }, { at: 14.2, dur: 1.4, stagger: 0.3 }, { at: 18.6, dur: 1.2, stagger: 0.2 }],
     },
     {

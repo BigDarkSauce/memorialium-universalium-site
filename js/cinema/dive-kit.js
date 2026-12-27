@@ -276,7 +276,7 @@ function withHold(film, hold, models = {}, forms = null) {
     const grains = hold.grains && forms ? { a: formOf(prev ?? state), b: formOf(state) } : null;
     const camera = drift(hold.camera ?? base.camera, time, 0.5);
     const labels = (hold.labels?.(state, prev, mix, time) ?? []).filter((l) => l && l.text).map((l) => ({ tone: 'light', size: 'sm', alpha: 1, ...l }));
-    if (m) { const { text, ...place } = typeof m === 'string' ? { text: m } : m; labels.push(modelBadge(camera, text, 1, scene.id, place)); }
+    if (m) { const { text, ...place } = typeof m === 'string' ? { text: m } : m; labels.push(modelBadge(camera, sayAt(text, t - scene.start).text, 1, scene.id, place)); }
     return {
       ...(grains ? { from: grains.a.form, to: grains.b.form, fromKey: grains.a.key, toKey: grains.b.key, mix, lift: 0.3, stagger: 0.3 }
         : { from: base.to, to: base.to, fromKey: base.toKey, toKey: base.toKey, mix: 1, lift: 0, stagger: 0 }),
@@ -292,6 +292,13 @@ function withHold(film, hold, models = {}, forms = null) {
  * fading in after the scene opens and out before it closes. A film with no models is returned as it is. A scene whose
  * own words sit where the badge goes may move it: { text, right?, up? } (fractions of the half frame, as MODEL_BADGE).
  */
+/** A badge too long for a phone (about 48 characters of the xs pill) may be said in moments: text [[t, 'our ...'], ...] by
+ *  scene time; the badge dips for 0.4 s either side of each change. */
+function sayAt(said, local) {
+  if (!Array.isArray(said)) return { text: said, dip: 1 };
+  const text = said.filter(([at]) => at <= local).at(-1)?.[1] ?? said[0][1];
+  return { text, dip: said.slice(1).reduce((d, [at]) => Math.min(d, Math.abs(local - at) / 0.4), 1) };
+}
 export function withModels(film, models) {
   const byScene = new Map(Object.entries(models ?? {}).filter(([, m]) => m));
   if (!byScene.size) return film;
@@ -300,8 +307,8 @@ export function withModels(film, models) {
     const f = film.frameAt(t); const { scene, local } = locate(film.ep, t);
     const m = byScene.get(scene.id); if (!m) return f;
     const a = span(local, 0.6, 1.4) * (1 - span(local, scene.dur - 0.8, scene.dur));
-    const { text, ...place } = typeof m === 'string' ? { text: m } : m;
-    return { ...f, labels: [...(f.labels ?? []), modelBadge(f.camera, text, a, scene.id, place)] };
+    const { text: said, ...place } = typeof m === 'string' ? { text: m } : m; const { text, dip } = sayAt(said, local);
+    return { ...f, labels: [...(f.labels ?? []), modelBadge(f.camera, text, a * dip, scene.id, place)] };
   }
   return { ...film, frameAt, models: Object.freeze(Object.fromEntries(byScene)) };
 }

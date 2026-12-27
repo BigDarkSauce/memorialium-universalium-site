@@ -11,6 +11,7 @@ import * as V from './c09-values.js';
 import { RIG } from './c09-rigor.js';
 import { floor, slate, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, gauge, alarm, stones, txt, hash, FLOOR_TOP } from './c09-kit.js';
 import { bell as castBell } from '../../../../core/cinema/props.js';
+import { phoned, cuts, fr } from './c09-play.js';
 
 const { f2, f3, sg, vec } = V;
 const FY = FLOOR_Y + 0.04;
@@ -32,7 +33,7 @@ export const PLAY = Object.freeze({
         { at: 26.6, say: 'Fuzzy ARTMAP weights read as IF-THEN boxes: explainable rules.' },
         { at: 30.6, say: 'The probability reading interprets laws that are deterministic.' },
       ],
-      camera: [cam(0, [0.0, 3.0, 8.4], [0.0, -0.8, 0], 9), cam(28, [0.6, 3.2, 8.2], [0.2, -0.8, 0], 9), cam(34, [0.0, 1.6, 10.2], [0.0, 0.5, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 3.0, 8.4], [0.0, -0.8, 0], 9), cam(28, [0.6, 3.2, 8.2], [0.2, -0.8, 0], 9), cam(34, [0.0, 1.6, 10.2], [0.0, 0.5, 0], 9.5)], cuts([[0, fr([0, -0.2, 0], 7.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.6, stagger: 0.3 }, { at: 26.8, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our shares: the inputs 0.96, 0.36, 0.64 normalised', up: 0.86 },
     },
@@ -47,7 +48,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: 'Beta rose, then fell, as rats\' place cells sharpened in a new place.' },
         { at: 26.4, say: 'Predicted: more novelty, more deep beta.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 10.4], [0.0, 0.6, 0], 10), cam(30, [0.6, 1.6, 10.0], [0.2, 0.6, 0], 10)],
+      camera: phoned([cam(0, [0.0, 1.4, 10.4], [0.0, 0.6, 0], 10), cam(30, [0.6, 1.6, 10.0], [0.2, 0.6, 0], 10)], cuts([[0, fr([0.75, 0.4, 0], 7.3)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.2, stagger: 0.3 }, { at: 18.0, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our rhythms 40 and 10 Hz; bands differ between labs', up: 0.86 },
     },
@@ -62,7 +63,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: 'Harder discriminations sharpened monkeys\' V4 cells: higher vigilance.' },
         { at: 26.2, say: 'Predicted order: P120, N200, P300, with measurable acetylcholine.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 10.0], [0.0, 0.3, 0], 9.5), cam(30, [0.4, 1.4, 9.8], [0.0, 0.3, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.2, 10.0], [0.0, 0.3, 0], 9.5), cam(30, [0.4, 1.4, 9.8], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([-0.3, 0.4, 0], 7.35)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 13.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our toy: ρ = tonic 0.80 + burst 0.03; E and F on 5 × 3', up: 0.86 },
     },

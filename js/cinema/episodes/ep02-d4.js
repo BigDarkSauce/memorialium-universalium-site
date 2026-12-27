@@ -11,14 +11,25 @@ import { span } from '../../core/cinema/timeline.js';
 import { string, axiom, isTheorem, parse, theorems } from '../../core/geb/pq.js';
 import { chains, wellFormed, allStrings, unthread, bucket } from '../../core/geb/pq-dives-cinema.js';
 import { makeDive, indexOf, part, P, fail, FLOOR } from '../dive-kit.js';
-import { beadRow, beadString, BEAD } from './ep02-beads.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js';
+import { beadRow as rowOf, beadString as stringOf, BEAD } from './ep02-beads.js';
+import { balance as scales } from '../../core/cinema/props.js';
 
-const V = (at, pos, look, s = 6.0) => ({ at, pos, look, span: s });
+// A q is one object, its post and crossbar: name them as one (scene-check groups parts by the id before the last dash).
+const oneQ = (pieces) => pieces.map((p) => { const m = /^(.*)([qx])(\d+)$/.exec(p.id); return m && p.kind === 'bar' ? { ...p, id: `${m[1]}q${m[3]}-${m[2] === 'q' ? 'post' : 'bar'}` } : p; });
+const beadString = (...a) => oneQ(stringOf(...a));
+const beadRow = (...a) => oneQ(rowOf(...a));
+
+const V = (at, pos, look, s = 6.0, phone = null) => ({ at, pos, look, span: s, ...(phone ? { phone: { look: phone[0], span: phone[1] } } : {}) });
 const up = (local, a, b) => span(local, a, b);
 const lit = (local, a, b, c = Infinity, d = Infinity) => up(local, a, b) * (1 - up(local, c, d));
 const TOP = -0.2; const X0 = -1.45;
-const table = (w = 5.0, d = 3.4) => ({ id: 'table', kind: 'slab', material: 'stone', channel: 1, tint: '#3c3a3a', pos: [0, TOP - 0.2, 0], size: [w, 0.4, d], g: 500 });
-const ABOVE = (at, z = 5.6, s = 5.4) => V(at, [0, 4.2, z], [0, -0.3, 0.2], s);
+/** A stone table top on four legs down to the floor. */
+const table = (w = 5.0, d = 3.4) => [
+  { id: 'table-top', kind: 'slab', material: 'stone', channel: 1, tint: '#3c3a3a', pos: [0, TOP - 0.2, 0], size: [w, 0.4, d], g: 500 },
+  ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, k], n) => ({ id: `table-leg${n}`, kind: 'bar', material: 'wood', channel: 1, a: [i * (w / 2 - 0.25), FLOOR, k * (d / 2 - 0.25)], b: [i * (w / 2 - 0.25), TOP - 0.4, k * (d / 2 - 0.25)], thick: 0.09, g: 40 })),
+];
+const ABOVE = (at, z = 5.6, s = 5.4, phone = null) => V(at, [0, 4.2, z], [0, -0.3, 0.2], s, phone);
 
 // ---- computed --------------------------------------------------------------------------------------------------------
 const STRINGS9 = allStrings(9); const WF9 = STRINGS9.filter(wellFormed);
@@ -41,7 +52,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Twice from --p-q---: --p--q----, then --p---q-----, by one route only.' },
         { at: 31.6, say: '--p--q- has no parent: its last group is shorter than the middle.' },
       ],
-      camera: [ABOVE(3, 5.6, 5.6), ABOVE(14, 5.2, 5.2), V(26, [0.8, 2.6, 4.2], [0.2, -0.2, 0.9], 3.8), V(36, [0.4, 3.0, 4.6], [0.2, -0.2, 0.7], 4.2)],
+      camera: phonedAt([ABOVE(3, 5.6, 5.6), ABOVE(14, 5.2, 5.2), V(26, [0.8, 2.6, 4.2], [0.2, -0.2, 0.9], 3.8), V(36, [0.4, 3.0, 4.6], [0.2, -0.2, 0.7], 4.2)], [[0, [-0.6, -0.1, -0.9], 3.6], [10.8, [-0.6, -0.2, -0.4], 3.6], [16.0, [-0.6, -0.1, 0.9], 3.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 10.6, dur: 2.2, stagger: 0.5, lift: 0.4 }, { at: 16.2, dur: 1.2, lift: 0.3 }, { at: 22.4, dur: 1.0, lift: 0.2 }, { at: 27.0, dur: 1.0, lift: 0.2 }, { at: 30.6, dur: 1.0, lift: 0.3 }],
     },
     {
@@ -54,7 +65,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Form means what marks reveal; later, form will hide from every stencil.' },
         { at: 26.4, say: 'An empty group? The rule never makes one; the author means positive sums.' },
       ],
-      camera: [ABOVE(3, 5.0, 5.0), V(18, [0.4, 3.4, 4.6], [0, -0.3, 0.2], 4.8), V(32, [0, 3.8, 5.0], [0, -0.3, 0.2], 5.0)],
+      camera: phonedAt([ABOVE(3, 5.0, 5.0), V(18, [0.4, 3.4, 4.6], [0, -0.3, 0.2], 4.8), V(32, [0, 3.8, 5.0], [0, -0.3, 0.2], 5.0)], [[0, [-0.3, -0.1, 0.3], 4.6]]),
       shots: [{ at: 0.4, dur: 2.8, stagger: 0.5, lift: 0.6 }, { at: 10.6, dur: 1.4, lift: 0.3 }, { at: 15.8, dur: 1.4, lift: 0.3 }, { at: 26.0, dur: 1.4, lift: 0.3 }],
     },
     {
@@ -66,7 +77,7 @@ export const PLAY = Object.freeze({
         { at: 16.0, say: 'The other half: from axiom a, apply the rule b minus one times.' },
         { at: 21.2, say: 'Both halves make the test exact; MIU\'s sieve needed only one.' },
       ],
-      camera: [V(4, [0, 0.8, 8.6], [0, 0.1, 0], 5.2), V(27, [-0.6, 0.9, 8.4], [0, 0.1, 0], 5.2)],
+      camera: phonedAt([V(4, [0, 0.8, 8.6], [0, 0.1, 0], 5.2), V(27, [-0.6, 0.9, 8.4], [0, 0.1, 0], 5.2)], [[0, [0, 0, 0], 4.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 10.6, dur: 1.4, lift: 0.3 }],
     },
     {
@@ -80,7 +91,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Add one shortening rule, and the stop sign starts to lie.' },
         { at: 31.6, say: 'Theorems can still be listed; non-theorems may never be certified.' },
       ],
-      camera: [V(4, [-0.2, 2.6, 6.4], [0, -0.5, 0], 5.6), V(12, [-1.0, 2.2, 5.0], [-1.0, -0.4, 0], 4.2), V(20, [1.0, 2.9, 4.2], [1.2, -0.1, 0], 4.0), V(37, [0.2, 3.0, 5.6], [0.2, -0.2, 0], 5.6)],
+      camera: phonedAt([V(4, [-0.2, 2.6, 6.4], [0, -0.5, 0], 5.6), V(12, [-1.0, 2.2, 5.0], [-1.0, -0.4, 0], 4.2), V(20, [1.0, 2.9, 4.2], [1.2, -0.1, 0], 4.0), V(37, [0.2, 3.0, 5.6], [0.2, -0.2, 0], 5.6)], [[0, [0, -0.3, 0], 5.2], [5.6, [-1.3, -0.2, -0.2], 3.2], [16.0, [1.3, 0, 0], 3.0], [26.4, [0.1, -0.2, 0.2], 5.2]]),
       shots: [{ at: 0.4, dur: 2.8, stagger: 0.5, lift: 0.6 }, { at: 7.6, dur: 1.0, lift: 0.2 }, { at: 10.4, dur: 1.0, lift: 0.2 }, { at: 16.4, dur: 1.0, lift: 0.2 }, { at: 18.4, dur: 1.0, lift: 0.2 }, { at: 20.4, dur: 1.0, lift: 0.2 }, { at: 22.4, dur: 1.0, lift: 0.2 }, { at: 26.8, dur: 1.4, lift: 0.3 }],
     },
   ],
@@ -91,10 +102,12 @@ const ROWZ = [-1.15, -0.65, -0.15, 0.35]; const DZ = 1.0;
 const yoke = (g, from, to) => {
   const [a, b, c] = g; const mid = X0 + (a + b) * BEAD; const last = X0 + (a + b + c + 1) * BEAD; const y = TOP + 0.62;
   return [
-    { id: `yoke${from}`, kind: 'bar', material: 'brass', channel: 3, a: [mid, y, DZ], b: [last, y, DZ], thick: 0.035, from, to, g: 60 },
-    { id: `yokeA${from}`, kind: 'bar', material: 'brass', channel: 3, a: [mid, y, DZ], b: [mid, y - 0.25, DZ], thick: 0.025, from, to, g: 20 },
-    { id: `yokeB${from}`, kind: 'bar', material: 'brass', channel: 3, a: [last, y, DZ], b: [last, y - 0.25, DZ], thick: 0.025, from, to, g: 20 },
-    { id: `drop${from}`, kind: 'spheres', material: 'glass', channel: 3, tint: '#f0d080', points: [[mid, y - 0.32, DZ], [last, y - 0.32, DZ]], radius: 0.06, from, to, g: 40 },
+    { id: `yoke${from}-beam`, kind: 'bar', material: 'brass', channel: 3, a: [mid, y, DZ], b: [last, y, DZ], thick: 0.035, from, to, g: 60 },
+    { id: `yoke${from}-a`, kind: 'bar', material: 'brass', channel: 3, a: [mid, y, DZ], b: [mid, y - 0.25, DZ], thick: 0.025, from, to, g: 20 },
+    { id: `yoke${from}-b`, kind: 'bar', material: 'brass', channel: 3, a: [last, y, DZ], b: [last, y - 0.25, DZ], thick: 0.025, from, to, g: 20 },
+    // the yoke stands on two legs that lean back to the table behind the cord
+    ...[mid, last].map((x, k) => ({ id: `yoke${from}-leg${k}`, kind: 'bar', material: 'brass', channel: 3, a: [x, y, DZ], b: [x, TOP, DZ - 0.3], thick: 0.022, from, to, g: 30 })),
+    { id: `yoke${from}-drops`, kind: 'spheres', material: 'glass', channel: 3, tint: '#f0d080', points: [[mid, y - 0.32, DZ], [last, y - 0.32, DZ]], radius: 0.06, from, to, g: 40 },
   ];
 };
 
@@ -105,7 +118,7 @@ const layerPoints = (k, n) => Array.from({ length: n }, (_, i) => { const a = (i
 const SETS = {
   mould: {
     layout: () => [
-      table(5.0, 4.0),
+      ...table(5.0, 4.0),
       { id: 'mould', kind: 'slab', material: 'brass', channel: 1, pos: [-0.6, TOP + 0.12, -1.75], size: [2.0, 0.24, 0.5], g: 200 },
       { id: 'mouldX', kind: 'text', text: 'xp-qx-', font: 'mono', height: 0.18, material: 'iron', channel: 3, pos: [-0.6, TOP + 0.37, -1.72], rot: [-Math.PI / 2, 0, 0], g: 200 },
       ...[1, 2, 3, 4].flatMap((x, i) => beadRow(`ax${x}`, [x, 1, x + 1], X0, ROWZ[i], TOP, { from: 1 })),
@@ -126,12 +139,13 @@ const SETS = {
   },
   stencil: {
     layout: () => {
-      const wins = [[-1.6, -0.5], [-0.32, 0.1], [0.28, 1.6]]; const zs = [-0.22, 0.22]; const y = TOP + 0.3;
-      const out = [table(5.0, 2.4)];
-      wins.forEach(([a, b], k) => out.push({ id: `win${k}`, kind: 'tubes', material: 'iron', channel: 1, straight: true, paths: [[[a, y, zs[0]], [b, y, zs[0]], [b, y, zs[1]], [a, y, zs[1]], [a, y, zs[0]]]], thick: 0.035, g: 90 }));
-      out.push({ id: 'plate', kind: 'tubes', material: 'iron', channel: 1, straight: true, paths: [[[-1.75, y, -0.4], [1.75, y, -0.4]], [[-1.75, y, 0.4], [1.75, y, 0.4]], [[-1.75, y, -0.4], [-1.75, y, 0.4]], [[1.75, y, -0.4], [1.75, y, 0.4]]], thick: 0.05, g: 120 });
-      out.push({ id: 'postP', kind: 'bar', material: 'iron', channel: 1, a: [-0.41, y, -0.4], b: [-0.41, y, 0.4], thick: 0.06, g: 40 });
-      out.push({ id: 'postQ', kind: 'bar', material: 'iron', channel: 1, a: [0.19, y, -0.4], b: [0.19, y, 0.4], thick: 0.06, g: 40 });
+      const wins = [[-1.6, -0.5], [-0.32, 0.1], [0.28, 1.6]]; const zs = [-0.22, 0.22]; const y = TOP + 0.36;
+      const out = [...table(5.0, 2.4)];
+      wins.forEach(([a, b], k) => out.push({ id: `stencil-win${k}`, kind: 'tubes', material: 'iron', channel: 1, straight: true, paths: [[[a, y, zs[0]], [b, y, zs[0]], [b, y, zs[1]], [a, y, zs[1]], [a, y, zs[0]]]], thick: 0.035, g: 90 }));
+      out.push(...[[-1.75, -0.4], [1.75, -0.4], [-1.75, 0.4], [1.75, 0.4]].map(([x, z], n) => ({ id: `stencil-leg${n}`, kind: 'bar', material: 'iron', channel: 1, a: [x, TOP, z], b: [x, y, z], thick: 0.04, g: 20 })));
+      out.push({ id: 'stencil-plate', kind: 'tubes', material: 'iron', channel: 1, straight: true, paths: [[[-1.75, y, -0.4], [1.75, y, -0.4]], [[-1.75, y, 0.4], [1.75, y, 0.4]], [[-1.75, y, -0.4], [-1.75, y, 0.4]], [[1.75, y, -0.4], [1.75, y, 0.4]]], thick: 0.05, g: 120 });
+      out.push({ id: 'stencil-postP', kind: 'bar', material: 'iron', channel: 1, a: [-0.41, y, -0.4], b: [-0.41, y, 0.4], thick: 0.06, g: 40 });
+      out.push({ id: 'stencil-postQ', kind: 'bar', material: 'iron', channel: 1, a: [0.19, y, -0.4], b: [0.19, y, 0.4], thick: 0.06, g: 40 });
       // a good string sits with p under the first post and q under the second; the jammed one cannot
       const xg = -0.41 - 2 * BEAD; out.push(...beadString('good', GOOD, xg, 0, TOP, { from: 1, to: 2 }));
       out.push(...beadString('jam', JAM, -2.3, 0.8, TOP, { from: 2, to: 3, tint: '#e06048' }));
@@ -147,23 +161,19 @@ const SETS = {
   },
   balance: {
     layout: () => {
-      const out = [{ id: 'base', kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR + 0.1, 0], size: [2.6, 0.2, 1.0], g: 200 },
-        { id: 'post', kind: 'bar', material: 'brass', channel: 1, a: [0, FLOOR + 0.2, 0], b: [0, 1.05, 0], thick: 0.06, g: 120 }];
+      const out = [];
       const pan = ([a, b, c], from, to) => {
         const tilt = Math.max(-0.28, Math.min(0.28, 0.09 * ((a + b) - c))); const L = 1.25;
-        const lp = [-L * Math.cos(tilt), 1.05 - L * Math.sin(tilt), 0]; const rp = [L * Math.cos(tilt), 1.05 + L * Math.sin(tilt), 0];
         const heap = (cx, cy, n) => Array.from({ length: n }, (_, i) => [cx - 0.24 + (i % 4) * 0.16, cy + 0.08 + Math.floor(i / 4) * 0.13, 0.04 * Math.sin(i * 2)]);
-        const ly = lp[1] - 0.95; const ry = rp[1] - 0.95;
+        const bal = scales(`bal${from}`, { pivot: [0, 1.05, 0], arm: L, tilt, floorY: FLOOR, drop: 0.95 / (L / 1.4), pan: 0.42 / (L / 1.4), from, to, channel: 2, g: 80 });
+        const lp = bal.at.left; const rp = bal.at.right;
         return [
-          { id: `beam${from}`, kind: 'bar', material: 'brass', channel: 2, a: lp, b: rp, thick: 0.05, from, to, g: 120 },
-          { id: `lpan${from}`, kind: 'bowl', material: 'brass', channel: 2, pos: [lp[0], ly, 0], radius: 0.42, depth: 0.12, from, to, g: 120 },
-          { id: `rpan${from}`, kind: 'bowl', material: 'brass', channel: 2, pos: [rp[0], ry, 0], radius: 0.42, depth: 0.12, from, to, g: 120 },
-          { id: `lc${from}`, kind: 'bar', material: 'brass', channel: 2, a: lp, b: [lp[0], ly, 0], thick: 0.012, from, to, grains: false },
-          { id: `rc${from}`, kind: 'bar', material: 'brass', channel: 2, a: rp, b: [rp[0], ry, 0], thick: 0.012, from, to, grains: false },
-          { id: `lbeads${from}`, kind: 'spheres', material: 'glass', channel: 3, points: heap(lp[0], ly, a + b), radius: 0.07, from, to, g: 160 },
-          { id: `rbeads${from}`, kind: 'spheres', material: 'glass', channel: 3, points: heap(rp[0], ry, c), radius: 0.07, from, to, g: 160 },
-          { id: `plaque${from}`, kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.25, 0.55], size: [2.4, 0.45, 0.08], from, to, g: 160 },
-          { id: `str${from}`, kind: 'text', text: string(a, b, c), font: 'mono', height: 0.28, material: 'gold', channel: 3, pos: [0, -1.27, 0.72], from, to, g: 400 },
+          ...bal.pieces,
+          { id: `lbeads${from}`, kind: 'spheres', material: 'glass', channel: 3, points: heap(lp[0], lp[1] - 0.01, a + b), radius: 0.07, from, to, g: 160 },
+          { id: `rbeads${from}`, kind: 'spheres', material: 'glass', channel: 3, points: heap(rp[0], rp[1] - 0.01, c), radius: 0.07, from, to, g: 160 },
+          // the string's plaque leans on the floor in front of the stand
+          { id: `plaque${from}`, kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR + 0.225, 0.55], size: [2.4, 0.45, 0.08], from, to, g: 160 },
+          { id: `str${from}`, kind: 'text', text: string(a, b, c), font: 'mono', height: 0.28, material: 'gold', channel: 3, pos: [0, FLOOR + 0.205, 0.72], from, to, g: 400 },
         ];
       };
       out.push(...pan([2, 3, 5], 0, 1), ...pan([2, 2, 1], 1, Infinity));
@@ -178,14 +188,15 @@ const SETS = {
   },
   bucket: {
     layout: () => {
-      const out = [table(5.4, 2.2)];
+      const out = [...table(5.4, 2.2)];
       UN.path.forEach((s, k) => out.push(...beadString(`un${k}`, s, -2.1, -0.2, TOP, { from: k, to: k + 1 < UN.path.length ? k + 1 : Infinity, ...(k === UN.path.length - 1 ? { tint: '#e06048' } : {}) })));
       out.push({ id: 'bucket', kind: 'bowl', material: 'brass', channel: 1, pos: [BX, BY, 0], radius: 0.62, depth: 0.78, g: 260 });
       B.layers.forEach((layer, k) => out.push({ id: `layer${k}`, kind: 'spheres', material: 'glass', channel: 2, tint: ['#9fd0ff', '#b0f0c0', '#f0e0a0', '#f0b0a0'][k % 4], points: layerPoints(k, layer.length), radius: 0.07, from: 3 + k, g: 50 }));
-      out.push({ id: 'stopPost', kind: 'bar', material: 'iron', channel: 3, a: [2.35, TOP, -0.3], b: [2.35, 0.75, -0.3], thick: 0.03, from: 6, to: 7, g: 40 });
+      out.push({ id: 'stopPost', kind: 'bar', material: 'iron', channel: 3, a: [2.35, TOP, -0.3], b: [2.35, 0.7, -0.3], thick: 0.03, from: 6, g: 40 });
+      out.push({ id: 'stopPost-foot', kind: 'disc', material: 'iron', channel: 3, pos: [2.35, TOP + 0.02, -0.3], radius: 0.14, thick: 0.04, rot: [-Math.PI / 2, 0, 0], from: 6, g: 30 });
       out.push({ id: 'stop', kind: 'disc', material: 'brass', channel: 3, tint: '#c04030', pos: [2.35, 0.95, -0.3], radius: 0.26, thick: 0.05, from: 6, to: 7, g: 80 });
       out.push({ id: 'stopT', kind: 'text', text: 'STOP', font: 'mono', height: 0.14, material: 'chalk', channel: 3, pos: [2.35, 0.95, -0.15], from: 6, to: 7, g: 120 });
-      out.push({ id: 'knife', kind: 'bar', material: 'iron', channel: 3, a: [2.4, 0.9, 0.2], b: [1.6, -0.2, 0.1], thick: 0.04, from: 7, g: 60 });
+      out.push({ id: 'knife', kind: 'bar', material: 'iron', channel: 3, a: [2.45, 0.9, 0.2], b: [2.0, TOP + 0.04, 0.2], thick: 0.04, from: 7, g: 60 });
       out.push({ id: 'liarStop', kind: 'disc', material: 'brass', channel: 3, tint: '#c04030', pos: [2.35, 0.95, -0.3], radius: 0.26, thick: 0.05, from: 7, alpha: 0.5, g: 80 });
       out.push(...beadString('liar', LIAR, -2.1, 0.7, TOP, { from: 7 }));
       return out;
@@ -193,7 +204,7 @@ const SETS = {
     labels: (local, end) => [
       { id: 'un', text: `${UN.path.at(-1)} is not the axiom ${axiom(parse(TARGET).x)}`, at: [-1.6, 0.55, -0.2], tone: 'ember', size: 'xs', alpha: lit(local, 11.6, 12.2, 15.8, 16.4) },
       ...B.layers.map((l, k) => ({ id: `st${k}`, text: `stage ${k + 1}: new lengths ${[...new Set(l.map((s) => s.length))].join(', ')}`, at: [BX, 1.35, 0], tone: k === B.layers.length - 1 ? 'gold' : 'light', size: 'xs', alpha: lit(local, 16.8 + 2 * k, 17.2 + 2 * k, k === B.layers.length - 1 ? 26.2 : 18.6 + 2 * k, k === B.layers.length - 1 ? 26.8 : 19.0 + 2 * k) })),
-      { id: 'tgt', text: `target ${TARGET}, length ${TARGET.length}: never coming`, at: [BX, 1.35, 0], tone: 'gold', size: 'xs', alpha: lit(local, 23.0, 23.6, 26.2, 26.8) },
+      { id: 'tgt', text: `target ${TARGET}, length ${TARGET.length}: never coming`, at: [BX, 1.75, 0], tone: 'gold', size: 'xs', alpha: lit(local, 23.0, 23.6, 26.2, 26.8) },
       { id: 'liar', text: `deleting rule: ${LIAR} rejected at stage ${BL.stage}, wrongly`, at: [0, 1.1, 0], tone: 'ember', size: 'xs', alpha: end(27.6) },
     ],
   },

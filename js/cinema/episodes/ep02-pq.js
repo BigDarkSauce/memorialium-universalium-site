@@ -14,6 +14,7 @@ import { tiltOf } from '../rigor.js';
 import { pq } from '../../core/geb/index.js';
 import { glyphPoints } from '../glyphs.js';
 import { makeFilm } from '../film.js';
+import { balance } from '../../core/cinema/props.js';
 import { PLAY, INDEX, CREDIT } from './ep02-play.js';
 import { createForms, SHORE_ROWS, FALSE_ROW } from './ep02-forms.js';
 
@@ -43,7 +44,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       const g = F.scaleGeometry(x, y, z); const a = fade(local, 4.4, 5.4, scene.dur - 0.8, scene.dur);
       L('pl', `${x} + ${y}`, [g.panL[0], g.panL[1] - 0.75, 0], { tone: 'light', size: 'md', alpha: a });
       L('pr', String(z), [g.panR[0], g.panR[1] - 0.75, 0], { tone: 'light', size: 'md', alpha: a });
-      L('verdict', pq.isTheorem(pq.string(x, y, z)) ? 'level: a theorem' : 'tipped: not a theorem', [0, -2.25, 0], { tone: pq.isTheorem(pq.string(x, y, z)) ? 'gold' : 'ember', size: 'sm', alpha: fade(local, 9.0, 10.0, scene.dur - 0.8, scene.dur) });
+      L('verdict', pq.isTheorem(pq.string(x, y, z)) ? 'level: a theorem' : 'tipped: not a theorem', [0, -2.8, 0], { tone: pq.isTheorem(pq.string(x, y, z)) ? 'gold' : 'ember', size: 'sm', alpha: fade(local, 9.0, 10.0, scene.dur - 0.8, scene.dur) });
     }
     if (scene.id === 'pool') {
       SHORE_ROWS.forEach((s, r) => {
@@ -75,22 +76,30 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     if (scene.id === 'gears') return F.WATER_LINE + (F.POOL_Y - F.WATER_LINE) * span(local, 0.6, 3.6);
     return F.POOL_Y;
   };
+  // The balance is the shared prop (js/core/cinema/props.js), sized to the formation: pivot, arm and drop are the forms'
+  // (the beam's tilt is the computed tiltOf, its sign flipped: the prop lifts its left end for a negative tilt).
+  const ARM = 3.0; const SCALE = ARM / 1.4; const DROP = 1.7;
   function balanceBodies(x, y, z, angle, solid, extraLeft = null) {
-    const g = F.scaleGeometry(x, y, z, angle); const out = [];
-    const B = (id, spec) => out.push({ id, channel: 2, solid, material: 'brass', ...spec });
-    B('beam', { kind: 'bar', a: g.L, b: g.R, thick: 0.065 });
-    B('post', { kind: 'bar', a: [0, F.PIVOT[1] - 0.35, 0], b: [0, -1.7, 0], thick: 0.075 });
-    B('base', { kind: 'bar', a: [-1.2, -1.7, 0], b: [1.2, -1.7, 0], thick: 0.08 });
-    for (const [side, end, pan] of [['l', g.L, g.panL], ['r', g.R, g.panR]]) {
-      B(`chain-${side}1`, { kind: 'bar', a: end, b: [pan[0] - 0.8, pan[1], 0], thick: 0.014 });
-      B(`chain-${side}2`, { kind: 'bar', a: end, b: [pan[0] + 0.8, pan[1], 0], thick: 0.014 });
-      B(`pan-${side}`, { kind: 'bowl', pos: [pan[0], pan[1] + 0.02, 0], radius: 0.86, depth: 0.3 });
-    }
-    const left = Array.from({ length: x + y }, (_, k) => F.pileAt(g.panL, k));
+    const g = F.scaleGeometry(x, y, z, angle);
+    const b = balance('scale', { pivot: F.PIVOT, arm: ARM, tilt: -g.tilt, floorY: F.POOL_Y, drop: DROP / SCALE, pan: 0.4, channel: 2, solid });
+    // the beads rest on each pan's floor: pileAt puts its lowest row 0.2 below the centre it is given
+    const seat = (p) => [p[0], p[1] + 0.2 + F.BEAD_R + 0.01, 0];
+    const left = Array.from({ length: x + y }, (_, k) => F.pileAt(seat(b.at.left), k));
     if (extraLeft) left.push(extraLeft);
-    const right = Array.from({ length: z }, (_, k) => F.pileAt(g.panR, k));
-    out.push({ id: 'beads-pans', kind: 'spheres', material: 'glass', channel: 3, solid, radius: F.BEAD_R * 0.95, points: [...left, ...right] });
-    return out;
+    const right = Array.from({ length: z }, (_, k) => F.pileAt(seat(b.at.right), k));
+    return [...b.pieces, { id: 'beads-pans', kind: 'spheres', material: 'glass', channel: 3, solid, radius: F.BEAD_R * 0.95, points: [...left, ...right] }];
+  }
+  /** A string of beads is strung: a brass wire through the row, held at both ends by a wooden post standing in the pool. */
+  function stringStand(id, cs, cy, s, solid, back = 0) {
+    const lo = cs[0].c[0] - 0.42 * s; const hi = cs.at(-1).c[0] + 0.42 * s; const top = cy + 0.22 * s;
+    const P = { channel: 3, solid }; // the beads' channel: the row's own grains give way to it
+    return [
+      { id: `${id}-wire`, kind: 'bar', material: 'brass', a: [lo, cy, 0], b: [hi, cy, 0], thick: 0.022 * s, g: 40, ...P },
+      ...[['L', lo], ['R', hi]].flatMap(([k, x]) => [
+        { id: `${id}-post${k}`, kind: 'bar', material: 'wood', a: [x, top, back], b: [x, F.POOL_Y, back], thick: 0.06, g: 30, ...P },
+        { id: `${id}-cap${k}`, kind: 'spheres', material: 'brass', points: [[x, top + 0.04, back]], radius: 0.075, g: 12, ...P },
+      ]),
+    ];
   }
 
   function bodiesAt(scene, local, t) {
@@ -102,8 +111,10 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       if (m) {
         const s = shotSolid(scene, local);
         const opts = key.startsWith('seal') ? { cy: 1.85, s: 0.85 } : {};
-        const pts = F.rowCentres(+m[1], +m[2], +m[3], opts).filter((c) => c.t !== 'p' && c.t !== 'q').map((c) => c.c);
+        const cs = F.rowCentres(+m[1], +m[2], +m[3], opts);
+        const pts = cs.filter((c) => c.t !== 'p' && c.t !== 'q').map((c) => c.c);
         out.push({ id: 'beads-row', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: F.BEAD_R * (opts.s ?? 1) * 0.95, points: pts });
+        out.push(...stringStand('strung', cs, opts.cy ?? 0.4, opts.s ?? 1, s));
         if (key.startsWith('seal')) out.push({ id: 'seal', kind: 'disc', material: 'wax', channel: 2, solid: solidity(local, 4.4, scene.dur + 0.05), pos: [F.SEAL_C[0], F.SEAL_C[1], -0.2], radius: F.SEAL_R, thick: 0.3 });
       }
     }
@@ -127,8 +138,14 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     if (scene.id === 'pool') {
       const s = shotSolid(scene, local);
       const pts = SHORE_ROWS.flatMap((row, r) => F.shoreBeads(row, r));
+      const rows = SHORE_ROWS.length + (local >= 10.2 ? 1 : 0);
       if (local >= 10.2) pts.push(...F.shoreBeads(FALSE_ROW, SHORE_ROWS.length));
       out.push({ id: 'beads-shore', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: F.BEAD_R * 0.55 * 0.95, points: pts });
+      // The rows are strung on the wires of one frame, an abacus whose two posts stand in the pool.
+      const X = 1.55; const top = F.shoreY(SHORE_ROWS.length) + 0.3; const P = { channel: 3, solid: s, g: 30 };
+      out.push(...[['L', -X], ['R', X]].map(([k, x]) => ({ id: `abacus-post${k}`, kind: 'bar', material: 'wood', a: [x, top, 0], b: [x, F.POOL_Y, 0], thick: 0.06, ...P })));
+      out.push({ id: 'abacus-top', kind: 'bar', material: 'wood', a: [-X - 0.06, top, 0], b: [X + 0.06, top, 0], thick: 0.05, ...P });
+      for (let r = 0; r < rows; r += 1) out.push({ id: `abacus-wire${r}`, kind: 'bar', material: 'brass', a: [-X, F.shoreY(r), 0], b: [X, F.shoreY(r), 0], thick: 0.014, ...P });
       // Their reflections, seen through the water's surface: the same beads mirrored in the waterline, dimmer (only theorems
       // reflect whole; the false string's reflection stays broken into drops).
       const mirrored = SHORE_ROWS.flatMap((row, r) => F.shoreBeads(row, r)).map((p) => [p[0], 2 * F.WATER_LINE - p[1], p[2]]);
@@ -137,8 +154,14 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     if (scene.id === 'gears') {
       const solid = solidity(local, 3.6, scene.dur + 0.05); const turn = 0.42 * Math.max(0, local - 4.2); const tooth = (Math.PI * 2) / F.TEETH;
       const [a, b] = F.GEAR_C;
-      out.push({ id: 'gear-l', kind: 'gear', material: 'brass', channel: 2, solid, pos: [a[0], a[1], 0], radius: F.GEAR_R, teeth: F.TEETH, thick: 0.3, angle: turn - 0.45 * tooth });
-      out.push({ id: 'gear-r', kind: 'gear', material: 'brass', channel: 2, solid, pos: [b[0], b[1], 0], radius: F.GEAR_R, teeth: F.TEETH, thick: 0.3, angle: -turn + tooth / 2 - 0.45 * tooth });
+      // Each gear turns on its own axle, held by a post that stands in the pool behind it (one object per gear).
+      [['gearL', a, turn - 0.45 * tooth], ['gearR', b, -turn + tooth / 2 - 0.45 * tooth]].forEach(([id, c, angle]) => {
+        const G = { material: 'brass', channel: 2, solid };
+        out.push({ id: `${id}-wheel`, kind: 'gear', pos: [c[0], c[1], 0], radius: F.GEAR_R, teeth: F.TEETH, thick: 0.3, angle, ...G });
+        out.push({ id: `${id}-hub`, kind: 'disc', pos: [c[0], c[1], 0], radius: 0.34, thick: 0.34, ...G });
+        out.push({ id: `${id}-axle`, kind: 'bar', material: 'iron', channel: 2, solid, a: [c[0], c[1], -0.42], b: [c[0], c[1], 0.24], thick: 0.05, g: 10 });
+        out.push({ id: `${id}-post`, kind: 'bar', material: 'wood', channel: 2, solid, a: [c[0], c[1] + 0.1, -0.42], b: [c[0], F.POOL_Y, -0.42], thick: 0.08, g: 30 });
+      });
       const tip = [a[0] + (F.GEAR_R + 0.4) * Math.cos(turn), a[1] + (F.GEAR_R + 0.4) * Math.sin(turn), 0.1];
       out.push({ id: 'bead-tooth', kind: 'spheres', material: 'glass', channel: 3, solid, radius: F.BEAD_R, points: [tip] });
     }

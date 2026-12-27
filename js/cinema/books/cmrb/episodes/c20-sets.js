@@ -71,7 +71,7 @@ const missingPlank = set('mp', (l) => {
     // stone piers under each bridge's first plank, and under the last plank before the trace bridge's gap
     ...pier('mp-pa', -3.9, ZD), ...pier('mp-pb', -3.9, ZT), ...pier('mp-pg', GAP[0] - 0.25, ZT),
   ];
-  const rope = l > 17.4 ? 1 : 0;
+  const rope = l > 20.0 ? 1 : 0; // the walker crosses only once the rope is solid (it forms over 17.4 to 19)
   // walkers cross in loops of 4 s; on the trace bridge they stop at the gap until the rope is there
   const u = ((l % 4) / 4); const xa = -3.9 + 6.4 * u;
   out.push(walker('mp-wa', xa, ZD));
@@ -194,7 +194,7 @@ const watchdog = set('wd', (l) => {
   out.push(...board('wd-pr', [2.6, -1.0, -0.3], V.PROBES.map((p) => `t = ${p.t} s: drive ${f3(Math.max(0, p.excess))}  ${p.what}`), { h: 0.13, from: 4, to: 6 }));
   const sl = 'printed: expected vs expected';
   out.push(...board('wd-sl', [2.6, -1.0, -0.3], [sl, 'read: expected vs unexpected non-occurrences'], { h: 0.14, inks: ['rust', 'gold'], from: 6 }));
-  out.push({ id: 'wd-x', ...strike('wd-x', [2.6, -1.0 + 0.5 * 0.14 * 1.6, -0.3 + 0.07 + 0.13], sl, 0.14, { from: 6 }) });
+  out.push({ id: 'wd-x', ...strike('wd-x', [2.6, -1.0 + 0.5 * 0.14 * 1.6, -0.3 + 0.07 - 0.034], sl, 0.14, { from: 6 }), float: 'a strike through printed words on the slate' });
   return out;
 }, (l, end) => [
   lab('early', 'an early parcel: seen and eaten', [-2.6, -0.8, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 9.0, 9.6, 12.4, 13.0) }),

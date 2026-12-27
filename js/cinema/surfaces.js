@@ -19,6 +19,8 @@
  */
 import { MATERIALS } from '../core/cinema/materials.js';
 
+/** Chalk is powder: a stroke on a slate is pale from every side, so it keeps this much of its colour unlit (wax: 0.12). */
+const CHALK_PALE = 0.5;
 const FAMILY = { brass: 'metal', iron: 'metal', gold: 'metal', rust: 'metal', stone: 'stone', glass: 'glass', ice: 'glass', water: 'water', mercury: 'water', honey: 'water', ink: 'water', wax: 'wax', root: 'bark', wood: 'wood', earth: 'earth', thread: 'fibre', chalk: 'wax', leaf: 'fibre' };
 export const familyOf = (m) => FAMILY[m] ?? null;
 
@@ -41,7 +43,7 @@ void main() {
 }`;
 
 const COMMON = `
-uniform float uTime, uOpacity; uniform vec3 uTint; uniform vec4 uRipple; uniform vec3 uAxis;
+uniform float uTime, uOpacity, uPale; uniform vec3 uTint; uniform vec4 uRipple; uniform vec3 uAxis;
 varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec3 vO; varying vec3 vOrg;
 const vec3 L = vec3(-0.4364, 0.7758, 0.4364);
 const vec3 WARM = vec3(1.0, 0.9, 0.74);
@@ -173,7 +175,7 @@ void main() {
   n = normalize(n + 0.12 * (vec3(fbm(vW * 6.0), fbm(vW * 6.0 + 5.0), fbm(vW * 6.0 + 9.0)) - 0.5));
   float wrap = pow(clamp((dot(n, L) + 0.6) / 1.6, 0.0, 1.0), 1.4) * mix(0.12, 1.0, S);
   float rim = pow(1.0 - max(dot(n, v), 0.0), 2.0);
-  vec3 col = uTint * (0.12 + 0.8 * wrap * WARM) + uTint * vec3(1.0, 0.6, 0.35) * rim * 0.35 + WARM * 0.12 * pow(max(dot(reflect(-v, n), L), 0.0), 14.0);
+  vec3 col = uTint * (uPale + 0.8 * wrap * WARM) + uTint * vec3(1.0, 0.6, 0.35) * rim * 0.35 + WARM * 0.12 * pow(max(dot(reflect(-v, n), L), 0.0), 14.0);
   gl_FragColor = vec4(finish((0.55 + 0.45 * S) * (col)), uOpacity);
 }`,
   bark: `
@@ -237,7 +239,7 @@ export function surface(THREE, material) {
   const defines = { TARNISH: material === 'rust' ? '0.9' : material === 'iron' ? '0.25' : '0.08', REFLECT: material === 'mercury' ? '0.7' : material === 'honey' ? '0.04' : '0.03' };
   const m = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: COMMON + FRAG[fam], defines,
-    uniforms: { uTime: { value: 0 }, uOpacity: { value: 1 }, uTint: { value: new THREE.Vector3(tint.r, tint.g, tint.b) }, uRipple: { value: new THREE.Vector4(0, 0, 0, 0) }, uAxis: { value: new THREE.Vector3(0, 1, 0) }, uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uShadowP: { value: new THREE.Vector3() } },
+    uniforms: { uTime: { value: 0 }, uOpacity: { value: 1 }, uPale: { value: material === 'chalk' ? CHALK_PALE : 0.12 }, uTint: { value: new THREE.Vector3(tint.r, tint.g, tint.b) }, uRipple: { value: new THREE.Vector4(0, 0, 0, 0) }, uAxis: { value: new THREE.Vector3(0, 1, 0) }, uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uShadowP: { value: new THREE.Vector3() } },
     transparent: true, side: fam === 'glass' || fam === 'water' ? THREE.DoubleSide : THREE.FrontSide,
     depthWrite: !(fam === 'glass' || fam === 'water'),
   });

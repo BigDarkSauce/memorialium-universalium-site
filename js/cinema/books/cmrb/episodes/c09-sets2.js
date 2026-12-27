@@ -147,7 +147,7 @@ const vigSet = set('vg', (l) => {
     // E and F on 5 × 3 grids
     ...standing('vg-Eb', [-3.5, 1.1, 0], { cols: 3, rows: 5, cell: 0.16, from: 4, to: 5 }), beads('vg-E', V.EF.E, [-3.5, 1.1, 0.02], { cols: 3, cell: 0.16, from: 4, to: 5 }),
     ...standing('vg-Fb', [-2.7, 1.1, 0], { cols: 3, rows: 5, cell: 0.16, from: 4, to: 5 }), beads('vg-F', V.EF.F, [-2.7, 1.1, 0.02], { cols: 3, cell: 0.16, mat: 'brass', from: 4, to: 5 }),
-    ...rowOf('vg-row', V.artRun(0.65, 8), { from: 5 }),
+    ...rowOf('vg-row', V.artRun(0.65, 8), { from: 5, y: FLOOR_TOP + 0.395 }), // the row of stencils stands on the floor
     ...slate('vg-slate', [3.6, 1.95, -0.5], [
       { text: 'net = ρ|I| − |X*|', from: 0 },
       { text: 'resonance ⇔ ρ|I| − |X*| ≤ 0', from: 1 },

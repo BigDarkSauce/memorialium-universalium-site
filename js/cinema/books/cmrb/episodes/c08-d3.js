@@ -9,11 +9,11 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { row, placed, fullCell } from '../../../../core/cmrb/c08-matching.js';
-import { set, lab, win, txt, slate, cloud, trail, cam, balanceRow } from './c08-kit.js';
+import { set, lab, win, txt, cloud, trail, cam, balanceRow, floor, FLOOR_TOP, slab, phonedAt } from './c08-kit.js';
 import { f3, P0, CASES, WEAK_ALPHA, ROW, BEST } from './c08-values.js';
 import { PROOFS as ALL } from './c08-rigor.js';
 
-const FY = -1.5;
+const FY = FLOOR_TOP;
 const VP = placed(ROW.V, BEST.shift, ROW.I.length);
 /** Noise in the gap: every feature present (broadband), and silence: none. */
 export const NOISE = row({ I: VP.map(() => 1), shift: BEST.shift });
@@ -36,7 +36,8 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Expectation alone gives (B − Cα)T: silent exactly when α ≥ B/C.' },
         { at: 25.6, say: `With α = 0.5 a prime alone reaches ${f3(WEAK_ALPHA)}: the system would hallucinate.` },
       ],
-      camera: [cam(0, [0.0, 0.8, 8.8], [0, 0.4, 0], 9.5), cam(15, [0.2, 0.7, 8.4], [0.2, 0.4, 0], 9.5), cam(30, [0.0, 0.9, 8.8], [0, 0.5, 0], 9.5)],
+      camera: phonedAt([cam(0, [0.0, 0.8, 8.8], [0, 0.4, 0], 9.5), cam(15, [0.2, 0.7, 8.4], [0.2, 0.4, 0], 9.5), cam(30, [0.0, 0.9, 8.8], [0, 0.5, 0], 9.5)],
+        [[0, [-3.0, -0.8, 0], 3.2], [4.6, [1.1, 0.5, -0.4], 5.8], [25.6, [-0.2, -0.8, 0.0], 3.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }],
       model: { text: 'A = 0.5, B = C = 1 (the chapter\'s counting values)', up: 0.86 },
     },
@@ -52,7 +53,8 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'Move the lens away and the straw is whole: resonance consumes nothing.' },
         { at: 29.8, say: 'Carpenter and Grossberg proved the rule needed for stable learning.' },
       ],
-      camera: [cam(1.6, [0.0, 5.2, 5.8], [0, -1.2, 0], 9.5), cam(17, [0.4, 3.6, 6.4], [0.3, -1.0, 0], 9), cam(34, [0.0, 5.0, 6.0], [0, -1.2, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 5.2, 5.8], [0, -1.2, 0], 9.5), cam(17, [0.4, 3.6, 6.4], [0.3, -1.0, 0], 9), cam(34, [0.0, 5.0, 6.0], [0, -1.2, 0], 9.5)],
+        [[0, [-2.6, -1.3, -0.4], 4.0], [8.8, [0.3, -0.4, -0.2], 3.8], [13.0, [-0.6, -1.0, 0], 3.8], [17.2, [0.4, -1.2, 0], 4.2], [21.4, [-0.6, -1.0, 0], 3.8], [25.6, [-0.2, -0.8, 0.0], 3.6], [30.5, [3.3, -0.55, -2.2], 3.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }],
       model: { text: 'A = 0.5, B = C = 1; each input one unit', up: 0.86 },
     },
@@ -67,7 +69,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Consciousness, Learning, Expectation, Attention, Resonance, Synchrony: one mechanism, CLEARS.', concept: 'CLEARS' },
         { at: 24.8, say: 'And consciousness lags its causes: resonance takes time to form.' },
       ],
-      camera: [cam(1.6, [0.0, 0.9, 8.8], [0, 0.4, 0], 9.5), cam(14, [0.3, 0.8, 8.4], [0.2, 0.4, 0], 9.5), cam(28, [0.0, 1.0, 9.0], [0, 0.5, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.9, 8.8], [0, 0.4, 0], 9.5), cam(14, [0.3, 0.8, 8.4], [0.2, 0.4, 0], 9.5), cam(28, [0.0, 1.0, 9.0], [0, 0.5, 0], 9.5)], [[0, [-0.45, -0.2, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.2, stagger: 0.2 }],
       model: { text: 'our eight sound features, prototype at its best place', up: 0.86 },
     },
@@ -97,17 +99,17 @@ export const PROOFS = ALL;
 // ---- sets ------------------------------------------------------------------------------------------------------------------
 const ONE = (b, t, N, x) => [{ b, t, E: b + t, N, x }];
 const derive = set('dv', (l) => [
-  { id: 'dv-floor', kind: 'slab', material: 'stone', channel: 1, tint: '#2b2724', pos: [0, FY - 0.05, 0], size: [8, 0.06, 2], g: 100, k: 0.3 },
-  ...balanceRow(ONE(1, 1, 1, l < 21.6 ? MATCH_FULL : l < 25.8 ? 0 : WEAK_ALPHA), { x0: -3.0, y: 0.1, post: 1.4, L: 0.6, id: 'dv-b' }),
-  ...slate([1.1, 0.5, -0.4], [
+  floor('dv-floor'),
+  ...balanceRow(ONE(1, 1, 1, l < 21.6 ? MATCH_FULL : l < 25.8 ? 0 : WEAK_ALPHA), { x0: -3.0, w: 1.2, y: FY + 1.0, post: 1.0, L: 0.6, id: 'dv-b' }),
+  ...slab('dv-sl', [1.1, 0.5, -0.4], [
     'dx/dt = −A·x + (B − x)·(I + T) − (C + x)·(αT + U)',
     '0 = −(A + I + T + αT + U)·x + B·(I + T) − C·(αT + U)',
     'x = [B·(I + T) − C·(αT + U)] / [A + I + T + αT + U]',
     'T alone: x ∝ (B − C·α)·T ≤ 0  ⇔  α ≥ B/C',
     `I = T = 1, α = 1: x = ${f3(MATCH_FULL)};   α = 0.5, T alone: x = ${f3(WEAK_ALPHA)}`,
-  ], { h: 0.16, froms: [1, 2, 3, 4, 5], from: 0, ink: 'gold' }).map((p, i) => ({ ...p, id: `dv-sl${i}` })),
+  ], { h: 0.16, froms: [1, 2, 3, 4, 5], ink: 'gold' }),
 ], (l, end) => [
-  lab('pans', 'right pan: I + T · left pan: αT + U', [-3.0, 1.2, 0], { tone: 'light', size: 'xs', alpha: end(1.6) }),
+  lab('pans', 'right pan: I + T · left pan: αT + U', [-3.0, 0.45, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.6, 2.2, 4.4, 4.8) }),
   lab('b', 'excitation shunts to zero at x = B; inhibition at x = −C', [1.1, 2.05, -0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 8.6, 9.0) }),
   lab('h', 'α < B/C: expectations fire alone, and learning follows them: categories drift', [1.1, -1.35, -0.4], { tone: 'ember', size: 'xs', alpha: end(26.4) }),
 ]);
@@ -118,19 +120,24 @@ const IN_WINDOW = new Set([1, 2, 3, 5, 6]); const FOCUS = 3; const OUTSIDE = 6;
 const fourCases = set('fc', (l) => {
   const stage = l < 4.8 ? 0 : l < 9.0 ? 1 : l < 13.2 ? 2 : l < 17.4 ? 3 : l < 25.8 ? 4 : 5;
   const lens = stage === 2 || stage === 3 || stage === 4; const win_ = stage === 1 || stage >= 3;
-  const lensX = STRAWS[FOCUS] + (stage === 5 ? 3 * win(l, 25.8, 27.4) : 0);
+  // moved away, the lens slides back along its arm towards the post and dims: it parks over no straw and well clear of the window
+  const back = stage === 5 ? win(l, 25.8, 27.4) : 0; const lensX = STRAWS[FOCUS] + 1.1 * back; const lensZ = -0.6 * back; const postX = STRAWS[FOCUS] + 2.2;
+  const lensA = lens ? 1 : stage === 5 ? 1 - 0.85 * back : 0.15;
   return [
-    { id: 'fc-floor', kind: 'slab', material: 'stone', channel: 1, tint: '#5a524a', pos: [0, FY - 0.05, 0], size: [8.2, 0.08, 3], g: 200, k: 0.4 },
+    { id: 'fc-floor', kind: 'slab', material: 'stone', channel: 1, tint: '#5a524a', pos: [0.3, FY - 0.04, 0], size: [9.8, 0.08, 3.2], g: 200, k: 0.4 },
     ...STRAWS.map((x, i) => ({ id: `fc-s${i}`, kind: 'tubes', material: 'root', channel: 2, tint: '#e3c46b', paths: [strawPath(x)], thick: 0.035, g: 30 })),
-    { id: 'fc-win', kind: 'slab', material: 'glass', channel: 3, tint: '#dfeeff', pos: [-4.3, -0.5, -1.2], size: [0.08, 1.2, 1.0], g: 60 },
+    { id: 'fcw-sill', kind: 'slab', material: 'wood', channel: 1, pos: [-4.3, FY + 0.04, -1.2], size: [0.3, 0.08, 1.1], g: 20 },
+    { id: 'fcw-glass', kind: 'slab', material: 'glass', channel: 3, tint: '#dfeeff', pos: [-4.3, FY + 0.68, -1.2], size: [0.08, 1.2, 1.0], g: 60 },
     { ...cloud('light', [0.0, FY + 0.15, 0], [5.0, 0.2, 1.4], { g: 600, k: 0.9, from: 1, to: 2 }), id: 'fc-day1' },
     { ...cloud('light', [0.0, FY + 0.15, 0], [5.0, 0.2, 1.4], { g: 600, k: 0.9, from: 3 }), id: 'fc-day3' },
-    { id: 'fc-arm', kind: 'bar', material: 'brass', channel: 2, a: [lensX + 2.2, 1.6, -0.8], b: [lensX, 1.0, 0], thick: 0.04, g: 30, alpha: lens || stage === 5 ? 1 : 0.15 },
-    { id: 'fc-lens', kind: 'lens', material: 'glass', pos: [lensX, 0.9, 0], radius: 0.45, thick: 0.12, rot: [Math.PI / 2, 0, 0], channel: 3, g: 120, alpha: lens || stage === 5 ? 1 : 0.15 },
+    { id: 'fcl-foot', kind: 'slab', material: 'iron', channel: 1, pos: [postX, FY + 0.03, -1.3], size: [0.5, 0.06, 0.5], g: 14 },
+    { id: 'fcl-post', kind: 'bar', material: 'iron', channel: 1, a: [postX, FY, -1.3], b: [postX, 0.95, -1.3], thick: 0.04, g: 24 },
+    { id: 'fcl-arm', kind: 'bar', material: 'brass', channel: 2, a: [postX, 0.92, -1.3], b: [lensX, 0.92, lensZ], thick: 0.04, g: 30, alpha: lens || stage === 5 ? 1 : 0.15 },
+    { id: 'fcl-lens', kind: 'lens', material: 'glass', pos: [lensX, 0.9, lensZ], radius: 0.45, thick: 0.12, rot: [Math.PI / 2, 0, 0], channel: 3, g: 120, alpha: lensA },
     { ...trail('light', [[STRAWS[FOCUS], 0.8, 0], [STRAWS[FOCUS], FY + 0.2, 0]], { g: 220, jitter: 0.08, from: 2, to: 5 }), id: 'fc-focus' },
     { ...cloud('fire', [STRAWS[FOCUS], FY + 0.35, 0.1], [0.4, 0.5, 0.4], { g: 260, k: 1.4, from: 3, to: 5 }), id: 'fc-fire' },
     { ...cloud('ember', [STRAWS[FOCUS], FY + 0.12, 0.1], [0.6, 0.1, 0.8], { g: 120, k: 1.2, from: 3, to: 5 }), id: 'fc-emb' },
-    ...slate([2.3, -0.55, -1.9], [`window alone: ${f3(CASES.bottomUp.x)}`, `lens alone: ${f3(CASES.prime.x)}`, `both: ${f3(CASES.match.x)}`, `window, outside focus: ${f3(CASES.mismatch.x)}`], { h: 0.15, froms: [1, 2, 3, 4], from: 1, ink: 'gold' }).map((p, i) => ({ ...p, id: `fc-sl${i}` })),
+    ...slab('fc-sl', [3.3, -0.55, -2.2], [`window alone: ${f3(CASES.bottomUp.x)}`, `lens alone: ${f3(CASES.prime.x)}`, `both: ${f3(CASES.match.x)}`, `window, outside focus: ${f3(CASES.mismatch.x)}`], { h: 0.15, froms: [1, 2, 3, 4], ink: 'gold' }),
     { id: 'fc-glow', kind: 'spheres', material: 'gold', channel: 3, radius: 0.07, points: [...IN_WINDOW].map((i) => [STRAWS[i] + 0.05, FY + 0.12, 0.1]), g: 30, alpha: win_ && stage !== 2 ? (stage === 1 ? 0.8 : 0.35) : 0 },
   ];
 }, (l, end) => [
@@ -138,24 +145,28 @@ const fourCases = set('fc', (l) => {
   lab('ln', 'lens: focus and a ring of shade', [STRAWS[FOCUS], 1.6, 0], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 12.8, 13.2) }),
   lab('o', 'outside the focus: shaded, held level', [STRAWS[OUTSIDE], FY + 0.5, 0.9], { tone: 'ember', size: 'xs', alpha: win(l, 17.8, 18.4, 21.0, 21.4) }),
   lab('one', 'one step: 0.286 is below 0.667; the loop amplifies, not the step', [0, FY + 0.5, 1.7], { tone: 'gold', size: 'xs', alpha: win(l, 21.8, 22.4, 25.2, 25.6) }),
-  lab('brk', 'resonance consumes nothing: the lens moves on and the straw is whole', [0, FY + 0.5, 1.7], { tone: 'dim', size: 'xs', alpha: win(l, 26.0, 26.6) }),
+  lab('brk', 'resonance consumes nothing: the lens moves on and the straw is whole', [0, FY + 0.5, 1.7], { tone: 'dim', size: 'xs', alpha: win(l, 26.0, 26.6, 29.4, 29.8) }),
 ]);
 
 const FX = (i) => -3.15 + 0.9 * i;
+const BOX = FY + 0.4;
 const fork = (i, sing, id) => {
-  const a = 0.05 * sing; const x = FX(i);
+  const a = 0.05 * sing; const x = FX(i); const o = `${id}${i}`;
   return [
-    { id: `${id}-h${i}`, kind: 'bar', material: 'brass', channel: 2, a: [x, -1.4, 0], b: [x, -0.8, 0], thick: 0.04, g: 16 },
-    { id: `${id}-l${i}`, kind: 'bar', material: 'brass', channel: 2, a: [x - 0.1, -0.8, 0], b: [x - 0.1 - a, 0.2, 0], thick: 0.03, g: 16 },
-    { id: `${id}-r${i}`, kind: 'bar', material: 'brass', channel: 2, a: [x + 0.1, -0.8, 0], b: [x + 0.1 + a, 0.2, 0], thick: 0.03, g: 16 },
+    { id: `${o}-h`, kind: 'bar', material: 'brass', channel: 2, a: [x, BOX, 0], b: [x, -0.8, 0], thick: 0.04, g: 16 },
+    { id: `${o}-s`, kind: 'slab', material: 'brass', channel: 2, pos: [x, BOX + 0.03, 0], size: [0.12, 0.06, 0.12], g: 10 },
+    { id: `${o}-y`, kind: 'bar', material: 'brass', channel: 2, a: [x - 0.12, -0.8, 0], b: [x + 0.12, -0.8, 0], thick: 0.03, g: 10 },
+    { id: `${o}-l`, kind: 'bar', material: 'brass', channel: 2, a: [x - 0.1, -0.8, 0], b: [x - 0.1 - a, 0.2, 0], thick: 0.03, g: 16 },
+    { id: `${o}-r`, kind: 'bar', material: 'brass', channel: 2, a: [x + 0.1, -0.8, 0], b: [x + 0.1 + a, 0.2, 0], thick: 0.03, g: 16 },
   ];
 };
 const clears = set('cl', (l) => {
   const r = l < 13.2 ? NOISE : SILENCE; const ring = Math.sin(40 * l);
   return [
-    { id: 'cl-floor', kind: 'slab', material: 'stone', channel: 1, tint: '#2b2724', pos: [0, FY, 0], size: [8.4, 0.06, 2], g: 100, k: 0.3 },
+    floor('cl-floor'),
+    { id: 'clb-box', kind: 'slab', material: 'wood', channel: 1, pos: [0, FY + 0.2, 0], size: [6.9, 0.4, 0.6], g: 80 },
     ...r.cells.flatMap((c, i) => fork(i, c.fires && l > 9.0 ? ring : 0, 'cl-f')),
-    ...VP.map((v, i) => (v ? { id: `cl-e${i}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.08, points: [[FX(i), 0.6, 0]], g: 20, alpha: r.cells[i].fires && l > 9.0 ? 1 : 0.3 } : null)).filter(Boolean),
+    ...VP.map((v, i) => (v ? { id: `cl-e${i}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.08, points: [[FX(i), BOX + 0.08, 0.2]], g: 20, alpha: r.cells[i].fires && l > 9.0 ? 1 : 0.3 } : null)).filter(Boolean),
     { ...cloud('smoke', [0, -0.3, 0.4], [7.2, 1.4, 0.4], { g: 500, k: 0.6, from: 1, to: 2 }), id: 'cl-noise' },
     ...['C', 'L', 'E', 'A', 'R', 'S'].map((ch, k) => ({ ...txt(ch, [-1.75 + 0.7 * k, 1.6, 0.2], { h: 0.42, font: 'serif', ink: 'gold', from: 3 }), id: `cl-t${k}` })),
   ];

@@ -14,6 +14,7 @@ import { at as cam } from '../../../episodes/ep01-parts.js';
 import { set, lab, win, txt, words, floor, strip, standingBoard, chainLinks, litAt, afloat, post, RED, FLOOR_Y } from './gf04-kit.js';
 import * as V from './gf04-values.js';
 import { PROOFS } from './gf04-rigor.js';
+import { phoned, cuts, fr } from './gf04-play.js';
 
 export { PROOFS };
 const first = { dur: 3.0, stagger: 0.6, lift: 0.8 };
@@ -36,7 +37,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Example: p₁, p₁ → p₂, p₂ → p₃, … All true satisfies every link.' },
         { at: 25.6, say: `Our chain fails on links ${coreLinks}: far apart.` },
       ],
-      camera: [cam(0, [0.0, 1.0, 11.6], [0.0, 0.4, 0], 11), cam(30.4, [0.3, 1.0, 11.2], [0.1, 0.4, 0], 11)],
+      camera: phoned([cam(0, [0.0, 1.0, 11.6], [0.0, 0.4, 0], 11), cam(30.4, [0.3, 1.0, 11.2], [0.1, 0.4, 0], 11)], cuts([[0, fr([0, 0.3, 0], 10.4)], [5.3, fr([-0.6, 0.6, 0], 6.4)]])),
       shots: [{ at: 0.4, ...first }, step(4.6), step(8.8), step(13.0), step(17.2)],
     },
     {
@@ -48,7 +49,7 @@ export const PLAY = Object.freeze({
         { at: 13.0, say: `${V.CONTRA}: all rows lit; Kalmár: ${V.CONTRA_KAL.lines} lines.` },
         { at: 17.6, say: 'Arithmetic differs: no procedure at all decides its theorems (gf11, gf16).' },
       ],
-      camera: [cam(0, [0.0, 1.1, 11.2], [0.0, 0.3, 0], 10.5), cam(22.4, [0.2, 1.1, 10.8], [0.1, 0.3, 0], 10.5)],
+      camera: phoned([cam(0, [0.0, 1.1, 11.2], [0.0, 0.3, 0], 10.5), cam(22.4, [0.2, 1.1, 10.8], [0.1, 0.3, 0], 10.5)], cuts([[0, fr([-1.17, 0.5, 0], 6.9)]])),
       shots: [{ at: 0.4, ...first }, step(8.8)],
     },
     {
@@ -63,7 +64,7 @@ export const PLAY = Object.freeze({
         { at: 26.0, say: 'Independence by a model: how gf09 frees the parallel postulate.' },
         { at: 30.0, say: 'The same reading refutes ¬¬p → p: it becomes T → p.' },
       ],
-      camera: [cam(0, [0.0, 1.1, 11.2], [0.0, 0.4, 0], 10.5), cam(32.4, [0.3, 1.1, 10.8], [0.1, 0.4, 0], 10.5)],
+      camera: phoned([cam(0, [0.0, 1.1, 11.2], [0.0, 0.4, 0], 10.5), cam(32.4, [0.3, 1.1, 10.8], [0.1, 0.4, 0], 10.5)], cuts([[0, fr([-3.7, 0.2, 0], 3.6)], [5.3, fr([1.4, 0.6, 0], 6.7)], [22.1, fr([-3.7, 0.2, 0], 3.6)], [26.7, fr([1.4, 0.6, 0], 6.7)]])),
       shots: [{ at: 0.4, ...first }, step(4.6), step(13.0), step(21.4)],
     },
     {
@@ -74,7 +75,7 @@ export const PLAY = Object.freeze({
         { at: 9.0, say: `Add p and ¬p: ex falso derives every B in ${V.EXPLODE.length} lines.` },
         { at: 13.4, say: 'The chain gives way everywhere at once: every formula is a theorem.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 11.0], [0.0, 0.3, 0], 10.5), cam(16.4, [0.2, 1.0, 10.6], [0.1, 0.3, 0], 10.5)],
+      camera: phoned([cam(0, [0.0, 1.0, 11.0], [0.0, 0.3, 0], 10.5), cam(16.4, [0.2, 1.0, 10.6], [0.1, 0.3, 0], 10.5)], cuts([[0, fr([0, 0.3, 0], 7.7)]])),
       shots: [{ at: 0.4, ...first }, step(9.0)],
     },
     {
@@ -83,7 +84,7 @@ export const PLAY = Object.freeze({
         { at: 0.4, say: 'Back to the wall of boards: finite proofs carried the infinite set.' },
         { at: 5.6, say: 'Next in this station: three keys called complete.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 10.4], [0.0, 0.2, 0], 9.5), cam(11, [0.2, 1.2, 10.8], [0.0, 0.2, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.0, 10.4], [0.0, 0.2, 0], 9.5), cam(11, [0.2, 1.2, 10.8], [0.0, 0.2, 0], 9.5)], cuts([[0, fr([0, 0, 0], 6.9)]])),
       shots: [{ at: 0.4, ...first }],
     },
   ],

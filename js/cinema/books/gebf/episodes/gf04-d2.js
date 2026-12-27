@@ -12,6 +12,7 @@ import { at as cam } from '../../../episodes/ep01-parts.js';
 import { set, lab, win, ease, txt, words, floor, standingBoard, key, door, frame, legs, post, shelf, plinth, FLOOR_Y } from './gf04-kit.js';
 import * as V from './gf04-values.js';
 import { PROOFS } from './gf04-rigor.js';
+import { phoned, cuts, fr } from './gf04-play.js';
 
 export { PROOFS };
 const first = { dur: 3.0, stagger: 0.6, lift: 0.8 };
@@ -32,7 +33,7 @@ export const PLAY = Object.freeze({
         { at: 21.6, say: 'A theory of one structure, like arithmetic, should decide everything.' },
         { at: 25.8, say: 'There, leaving a sentence undecided is news.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 11.6], [0.0, 0.6, 0], 11), cam(28.4, [0.3, 1.4, 11.2], [0.1, 0.6, 0], 11)],
+      camera: phoned([cam(0, [0.0, 1.4, 11.6], [0.0, 0.6, 0], 11), cam(28.4, [0.3, 1.4, 11.2], [0.1, 0.6, 0], 11)], cuts([[0, fr([0, 0, 0], 10.0)], [5.3, fr([-3.4, -0.3, 0], 4.4)], [9.5, fr([0.4, -0.3, 0], 4.0)]])),
       shots: [{ at: 0.4, ...first }, step(13.0)],
     },
     {
@@ -45,7 +46,7 @@ export const PLAY = Object.freeze({
         { at: 17.4, say: 'Not true in all models: its unprovability is what completeness predicts.' },
         { at: 21.6, say: 'Proved at gf10 and gf20; here only the two words are untangled.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 11.2], [0.0, 0.4, 0], 10.5), cam(24.4, [0.2, 1.2, 10.8], [0.1, 0.4, 0], 10.5)],
+      camera: phoned([cam(0, [0.0, 1.2, 11.2], [0.0, 0.4, 0], 10.5), cam(24.4, [0.2, 1.2, 10.8], [0.1, 0.4, 0], 10.5)], cuts([[0, fr([0.4, 0.4, 0], 8.6)], [13.9, fr([1.0, -0.3, 0], 8.6)]])),
       shots: [{ at: 0.4, ...first }, step(13.2)],
     },
     {
@@ -59,7 +60,7 @@ export const PLAY = Object.freeze({
         { at: 22.0, say: 'Euclid\'s first four postulates decide neither the fifth nor its negation (gf09).' },
         { at: 26.4, say: 'Same word, three mechanisms. Ask which door before turning the key.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 11.4], [0.0, 0.4, 0], 11), cam(28.4, [0.3, 1.2, 11.0], [0.1, 0.4, 0], 11)],
+      camera: phoned([cam(0, [0.0, 1.2, 11.4], [0.0, 0.4, 0], 11), cam(28.4, [0.3, 1.2, 11.0], [0.1, 0.4, 0], 11)], cuts([[0, fr([0.3, 0, 0], 9.4)], [5.3, fr([-2.15, 0.1, 0], 4.6)], [13.7, fr([3.0, 0.6, 0], 4.6)], [18.1, fr([-2.15, 0.1, 0], 4.6)], [27.1, fr([3.0, 0.6, 0], 4.6)]])),
       shots: [{ at: 0.4, ...first }, step(13.0)],
     },
     {
@@ -68,7 +69,7 @@ export const PLAY = Object.freeze({
         { at: 0.4, say: 'Back through the mill\'s door: H is complete in the first sense only.' },
         { at: 5.6, say: 'Next station: gf05, sets, functions and isomorphism.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 10.4], [0.0, 0.3, 0], 9.5), cam(11, [0.2, 1.2, 10.8], [0.0, 0.3, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.0, 10.4], [0.0, 0.3, 0], 9.5), cam(11, [0.2, 1.2, 10.8], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([0, -0.2, 0], 5.0)]])),
       shots: [{ at: 0.4, ...first }],
     },
   ],
@@ -119,7 +120,7 @@ const godel = set('go', (l) => [
 ], (l, end) => [
   lab('std', 'the standard numbers 0, 1, 2, …', [-2.4, 0.4, 0.4], { tone: 'light', size: 'xs', alpha: end(13.4) }),
   lab('ns', 'a nonstandard model: more after all of them', [0.6, -1.45, 0.4], { tone: 'light', size: 'xs', alpha: end(13.8) }),
-  lab('ext', 'external: Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems"', [0, -1.75, 0.6], { tone: 'dim', size: 'xs', alpha: end(1.2) }),
+  lab('ext', 'external: SEP, Gödel\'s Incompleteness Theorems', [0, -2.2, 0.6], { tone: 'dim', size: 'xs', alpha: end(1.2) }),
 ]);
 
 // ================================================ ring ===================================================================

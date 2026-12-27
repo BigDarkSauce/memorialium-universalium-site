@@ -27,14 +27,18 @@ const lerp3 = (a, b, s) => a.map((x, i) => x + (b[i] - x) * s);
  * Camera keys with a phone framing: frames [[t, { look, span } | null], ...] sorted by t. A key is added at each frame time
  * (on the line between the film's keys), and every key carries the framing of the last frame at or before it (desktop ignores it).
  */
-const phoned = (keys, frames) => [...new Set([...keys.map((k) => k.at), ...frames.map(([t]) => t)])].sort((a, b) => a - b).map((t) => {
+export const phoned = (keys, frames) => [...new Set([...keys.map((k) => k.at), ...frames.map(([t]) => t)])].sort((a, b) => a - b).map((t) => {
   let k = keys.find((x) => x.at === t);
   if (!k) { const i = keys.findIndex((x) => x.at > t); const a = keys[i - 1]; const b = keys[i]; const u = (t - a.at) / (b.at - a.at); k = { at: t, pos: lerp3(a.pos, b.pos, u), look: lerp3(a.look, b.look, u), span: a.span + (b.span - a.span) * u }; }
   const fr = frames.filter(([ft]) => ft <= t).pop(); return fr?.[1] ? { ...k, phone: fr[1] } : k;
 });
+/** Phone framings that change between captions: [[t, { look, span }], ...] -> frames for phoned, each change eased over the
+ *  0.8 s before t (t about 0.7 s after the caption that needs the new framing, so no caption sits halfway). */
+export const cuts = (fr) => fr.flatMap(([t, v], i) => (i ? [[Math.round((t - 0.8) * 100) / 100, fr[i - 1][1]], [t, v]] : [[t, v]]));
+export const fr = (look, span) => ({ look, span });
 // phone framings: the diving bell on its stand, the slate of cases, the tablet of eleven lines
 const BELL_BE = { look: [-3.0, 0.4, 0], span: 4.6 }; const CASES_BE = { look: [2.8, 0.6, 0], span: 5.8 };
-const BELL_TR = { look: [-4.5, 0.4, 0], span: 3.6 }; const TABLET_TR = { look: [1.6, 0.35, 0], span: 7.6 };
+const BELL_TR = { look: [-4.2, 0.4, 0], span: 3.8 }; const TABLET_TR = { look: [1.6, 0.6, 0], span: 7.3 };
 // Camera keys at a scene's very end move 1.6 s earlier, so the path glides into the next scene's first key instead of jumping.
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, camera: s.camera.map((c) => (c.at >= s.dur - 0.01 ? { ...c, at: s.dur - 1.6 } : c)), shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
 const first = { dur: 3.0, stagger: 0.6, lift: 0.8 };
@@ -107,7 +111,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: `${V.DED_ROWS.length} lines, every one checked: p → q from p → q alone.` },
         { at: 20.8, say: 'A bare p may not leave the bell: p alone is no theorem.' },
       ],
-      camera: phoned([at(0, [0.0, 1.4, 11.6], [0.0, 0.4, 0], 11.4), at(24, [0.3, 1.4, 11.2], [0.2, 0.4, 0], 11.4)], [[0, BELL_TR], [4.2, BELL_TR], [4.8, TABLET_TR], [20.4, TABLET_TR], [21.0, BELL_TR]]),
+      camera: phoned([at(0, [0.0, 1.4, 11.6], [0.0, 0.4, 0], 11.4), at(24, [0.3, 1.4, 11.2], [0.2, 0.4, 0], 11.4)], [[0, BELL_TR], [4.5, BELL_TR], [5.3, TABLET_TR], [20.7, TABLET_TR], [21.5, BELL_TR]]),
       shots: [{ at: 0.4, ...first }, step(4.6), step(8.8), step(13.0), step(20.8)],
     },
     {

@@ -106,8 +106,8 @@ const episodic = set('em', (l) => {
   pk.forEach((p, k) => { const a = -Math.PI * (0.1 + (0.8 * (Math.log(p) - lo)) / (hi - lo)); out.push({ id: `em-m${k}`, kind: 'bar', material: 'gold', channel: 3, a: [SD[0] + 0.75 * Math.cos(a), SD[1] + 0.035, SD[2] + 0.75 * Math.sin(a)], b: [SD[0] + 0.95 * Math.cos(a), SD[1] + 0.035, SD[2] + 0.95 * Math.sin(a)], thick: 0.02, g: 10, from: 1 }); });
   // the shadow sweeping the marks
   const sa = -Math.PI * (0.1 + 0.8 * clamp01((l - 2) / 20));
-  // the shadow lies flat on the dial over the engraved marks, from the gnomon's foot outward
-  out.push({ id: 'em-sh-b', kind: 'band', material: 'iron', channel: 2, path: [0.1, 0.5, 0.9].map((u) => [SD[0] + u * Math.cos(sa), SD[1] + 0.05, SD[2] + u * Math.sin(sa)]), width: 0.05, g: 20 });
+  // the shadow lies flat on the dial over the engraved marks, from just past the gnomon's foot outward (clear of its rod)
+  out.push({ id: 'em-sh-b', kind: 'band', material: 'iron', channel: 2, path: [0.2, 0.55, 0.9].map((u) => [SD[0] + u * Math.cos(sa), SD[1] + 0.05, SD[2] + u * Math.sin(sa)]), width: 0.05, g: 20 });
   // the measuring chain: links whose lengths follow the same gradient (scaled)
   let x = 0.2; const links = [];
   pk.slice().reverse().forEach((p, k) => { const len = 0.12 + 0.5 * (Math.log(p) - lo) / (hi - lo); links.push([[x, FLOOR_Y + 0.08, 0.6], [x + len, FLOOR_Y + 0.08, 0.6]]); x += len + 0.06; void k; });
@@ -170,7 +170,9 @@ const bdnf = set('bd', (l) => {
   const puff = 0.5 + 0.5 * Math.sin(l * 2.4); const grow = clamp01((l - 4.6) / 8);
   const out = [floor('bd-floor'),
     { id: 'bd-hr', kind: 'slab', material: 'stone', channel: 1, tint: '#5f574d', pos: [-1.8, FLOOR_Y + 0.35, 0], size: [1.4, 0.7, 1.0], g: 80, k: 0.45 },
-    { id: 'bd-bl-b', kind: 'slab', material: 'brass', channel: 1, pos: [-3.5, FLOOR_Y + 0.5, 0], rot: [0, 0, 0.15 * puff], size: [0.9, 0.18 + 0.16 * puff, 0.6], g: 60 },
+    // the bellows stands on a stone block and swells upward from it
+    { id: 'bd-bl-st', kind: 'slab', material: 'stone', channel: 1, tint: '#5f574d', pos: [-3.5, (FLOOR_Y + 0.03 + FLOOR_Y + 0.41) / 2, 0], size: [0.7, 0.38, 0.5], g: 30, k: 0.45 },
+    { id: 'bd-bl-b', kind: 'slab', material: 'brass', channel: 1, pos: [-3.5, FLOOR_Y + 0.41 + (0.18 + 0.16 * puff) / 2, 0], size: [0.9, 0.18 + 0.16 * puff, 0.6], g: 60 },
     { id: 'bd-pp', kind: 'tubes', material: 'iron', channel: 2, paths: [[[-3.0, FLOOR_Y + 0.5, 0], [-2.5, FLOOR_Y + 0.5, 0]], [[-1.8, FLOOR_Y + 0.8, -0.3], [-1.8, FLOOR_Y + 1.6, -0.3], [-3.5, FLOOR_Y + 1.6, -0.3], [-3.5, FLOOR_Y + 0.7, -0.3]]], thick: 0.04, g: 60, straight: true, from: 1 },
     { id: 'bd-fe', ...flame([-1.8, FLOOR_Y + 0.85, 0], { g: Math.round(160 + 140 * puff * (0.6 + 0.4 * grow)), h: 0.3 + 0.3 * puff, w: 0.3 }) },
     { id: 'bd-ir', kind: 'bar', material: 'iron', channel: 2, a: [-2.6, FLOOR_Y + 0.78, 0.25], b: [-0.6, FLOOR_Y + 0.78, 0.25], thick: 0.06, g: 30 },

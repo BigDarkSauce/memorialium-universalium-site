@@ -13,6 +13,7 @@ import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, chart, plot, marker, ticks, hourglass, glassRow, waterWheel, bucket, goldPan, FT, cloud } from './c20-kit.js';
 import * as V from './c20-values.js';
 import { phonedAt } from './c04-parts.js';
+import { modelSaid } from './c20-play.js';
 import { heldStep, sigmoid, gateSteady, zAfterPulse, peakCondition, train } from '../../../../core/cmrb/timing.js';
 import { fmt } from '../../../../core/cmrb/round.js';
 import { PROOFS as ALL } from './c20-rigor.js';
@@ -81,7 +82,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phonedAt([cam(1.6, [0.0, 0.9, 10.0], [0, 0.1, 0], 10.5), cam(13, [0.4, 1.0, 9.6], [0.3, 0.1, 0], 10.5), cam(26, [0.0, 1.0, 10.2], [0, 0.1, 0], 10.5)], [[0, [2.8, 0.2, 0], 4.7], [13.2, [-2.47, 0.2, 0], 5.9], [17.4, [2.8, 0.2, 0], 4.7]]),
       shots: shots(6),
-      model: { text: V.MODEL, up: 0.86 },
+      model: { text: modelSaid(), up: 0.86 },
     },
     {
       id: 'derivation-gated-1', dur: 26, title: 'Pans under a gold shower',
@@ -95,7 +96,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.4, 9.0], [0.2, -0.1, 0], 10), cam(26, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.45, 0.2, 0], 5.9], [13.2, [3.15, 0.2, 0], 5.8], [17.4, [-2.45, 0.2, 0], 5.9], [21.6, [3.15, 0.2, 0], 5.8]]),
       shots: shots(6),
-      model: { text: `${V.MODEL}; ISI 0.4 s`, up: 0.86 },
+      model: { text: modelSaid('our ISI 0.4 s'), up: 0.86 },
     },
     {
       id: 'derivation-gated-2', dur: 26, title: 'Every wheel tips its gold onto one tray',
@@ -109,7 +110,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.2, 0.2, 0], 5.2], [4.8, [2.75, 0.2, 0], 4.2], [9.0, [-2.2, 0.2, 0], 5.2], [21.6, [2.75, 0.2, 0], 4.2]]),
       shots: shots(6),
-      model: { text: V.MODEL, up: 0.86 },
+      model: { text: modelSaid(), up: 0.86 },
     },
     {
       id: 'derivation-gated-3', dur: 26, title: 'An arch of gold, and what fails',

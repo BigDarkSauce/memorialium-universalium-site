@@ -9,6 +9,7 @@ import { set, lab, win, floor, proof, inksFor, txt, stones, GROUND } from './gf0
 import { field, stamps, path, stoneAt, FX, FZ, unpair } from './gf06-field.js';
 import { HOLD } from './gf06-hold.js';
 import * as V from './gf06-values.js';
+import { phoned, cuts, fr } from './gf06-play.js';
 
 export { PROOFS } from './gf06-rigor.js';
 
@@ -35,7 +36,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.2, say: `Back from ${V.PAIR23}: the largest triangular number not above it is ${U.triangular}.` },
         { at: 25.4, say: `w = ${U.w}, y = ${U.y}, x = ${U.x}. Your turn: find three stones.` },
       ],
-      camera: [at(0, [0.4, 3.3, 6.8], [-0.4, -1.5, -0.6], 8), at(30, [0.6, 3.6, 6.4], [-0.6, -1.5, -0.8], 7.5)],
+      camera: phoned([at(0, [0.4, 3.3, 6.8], [-0.4, -1.5, -0.6], 8), at(30, [0.6, 3.6, 6.4], [-0.6, -1.5, -0.8], 7.5)], cuts([[0, fr([-1.1, -1.0, 0], 4.8)], [13.5, fr([2.5, -0.9, 0], 4.0)], [17.7, fr([-1.1, -1.0, 0], 4.8)]])),
       shots: [{ at: 0.4, ...first }, step(4.4), step(8.6), step(21.2)],
     },
     {
@@ -45,7 +46,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 4.6, say: 'The same walk then lists the union of all the rows.' },
         { at: 8.8, say: 'Choosing one list per row, endlessly often, quietly uses countable choice.' },
       ],
-      camera: [at(0, [0.6, 3.6, 6.4], [-0.6, -1.5, -0.8], 7.5), at(14, [0.8, 3.4, 6.8], [-0.4, -1.4, -0.6], 8)],
+      camera: phoned([at(0, [0.6, 3.6, 6.4], [-0.6, -1.5, -0.8], 7.5), at(14, [0.8, 3.4, 6.8], [-0.4, -1.4, -0.6], 8)], cuts([[0, fr([-1.45, -1.2, 0], 5.2)]])),
       shots: [{ at: 0.4, ...first }],
     },
     {
@@ -59,7 +60,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.0, say: 'First 524 288 terms: all different, all 127 with p + q ≤ 20.' },
         { at: 25.2, say: 'Dense is about order; countable is about pairing.' },
       ],
-      camera: [at(0, [0.0, 0.8, 9.6], [0.0, 0.1, 0], 10), at(29, [0.3, 0.9, 9.2], [0.1, 0.1, 0], 10)],
+      camera: phoned([at(0, [0.0, 0.8, 9.6], [0.0, 0.1, 0], 10), at(29, [0.3, 0.9, 9.2], [0.1, 0.1, 0], 10)], cuts([[0, fr([-0.45, -0.3, 0], 6.2)], [9.1, fr([3.6, -0.6, 0], 4.0)], [13.3, fr([-0.45, -0.3, 0], 6.2)], [21.7, fr([3.6, -0.6, 0], 4.0)], [25.9, fr([-0.45, -0.3, 0], 6.2)]])),
       shots: [{ at: 0.4, ...first }, step(8.4), step(12.6)],
     },
     {
@@ -72,7 +73,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 16.8, say: 'MIU theorems, TNT proofs, BlooP programs: all countable.' },
         { at: 21.0, say: 'Listing every string decides nothing about which are theorems.' },
       ],
-      camera: [at(0, [0.0, 2.4, 8.6], [0.0, -0.9, -0.6], 9.5), at(25, [0.3, 2.5, 8.3], [0.1, -0.9, -0.6], 9.5)],
+      camera: phoned([at(0, [0.0, 2.4, 8.6], [0.0, -0.9, -0.6], 9.5), at(25, [0.3, 2.5, 8.3], [0.1, -0.9, -0.6], 9.5)], cuts([[0, fr([-0.6, -1.0, 0], 5.8)], [9.1, fr([4.3, -0.7, 0], 3.8)], [17.5, fr([-0.6, -1.0, 0], 5.8)]])),
       shots: [{ at: 0.4, ...first }, step(4.4), step(12.6)],
     },
   ],
@@ -156,7 +157,7 @@ const strings = set('st', (l) => {
     ...proof('st-pf', [4.3, -0.6, -1.6], STR, { h: 0.15, froms: [0, 0, 2, 2, 2], inks: inksFor(l, [0.4, 8.4, 12.6], [1, 1, 2, 2, 2]) }),
   ];
 }, (l, end) => [
-  lab('lay', 'one layer per length: 1, 2, 4, 8 words', [-0.6, 0.0, -1.6], { tone: 'light', size: 'xs', alpha: end(1.0) }),
+  lab('lay', 'one layer per length: 1, 2, 4, 8 words', [-0.6, 0.0, -1.6], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 16.6, 17.0) }), // gives way to 'prog' at the same place
   lab('prog', 'programs and proofs are finite strings too', [-0.6, 0.0, -1.6], { tone: 'gold', size: 'xs', alpha: win(l, 17.0, 17.8) }),
 ]);
 

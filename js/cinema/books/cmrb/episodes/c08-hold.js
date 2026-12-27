@@ -6,11 +6,10 @@
  * alone tips nothing past the mark.
  */
 import { row, bestShift } from '../../../../core/cmrb/c08-matching.js';
-import { balanceRow, lab } from './c08-kit.js';
+import { balanceRow, lab, floor } from './c08-kit.js';
 import { BAL_SLATE } from './c08-sets.js';
 import { f3, ROW } from './c08-values.js';
 
-const FY = -1.5;
 const on = (v) => v >= 0.5;
 /** The row for a dial state { expect, input, shift } (dials are numbers: 0 off, 1 on). */
 export const holdRow = (s) => row({ expect: on(s.expect), input: on(s.input), shift: Math.round(s.shift) });
@@ -42,7 +41,7 @@ export const BALANCE_HOLD = Object.freeze({
     const a = holdRow(s); const b = holdRow(prev);
     const xs = a.cells.map((c, i) => b.cells[i].x + (c.x - b.cells[i].x) * mix);
     return [
-      { id: 'bl-floor', kind: 'slab', material: 'stone', channel: 1, tint: '#2b2724', pos: [0, FY - 0.08, 0], size: [8.6, 0.06, 1.8] },
+      floor('bl-floor'),
       ...balanceRow(a.cells, { xs }),
       ...BAL_SLATE(),
     ];
@@ -51,7 +50,7 @@ export const BALANCE_HOLD = Object.freeze({
     const r = holdRow(s); const k = Math.round(s.shift);
     return [
       lab('hp', `prototype over cells ${k + 1} to ${k + ROW.V.length}`, [-3.5 + k + (ROW.V.length - 1) / 2, 1.35, 0], { tone: 'light', size: 'xs', alpha: on(s.expect) ? 1 : 0 }),
-      lab('hx', `X*: ${r.attended.join(' ')}`, [0, -2.05, 0.4], { tone: 'gold', size: 'sm' }),
+      lab('hx', `X*: ${r.attended.join(' ')}`, [0, -1.6, 0.6], { tone: 'gold', size: 'sm' }),
     ];
   },
 });

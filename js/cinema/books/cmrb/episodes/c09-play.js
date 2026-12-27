@@ -22,11 +22,15 @@ const lerp3 = (a, b, s) => a.map((x, i) => x + (b[i] - x) * s);
  * Camera keys with a phone framing: frames [[t, { look, span } | null], ...] sorted by t. A key is added at each frame time
  * (on the line between the film's keys), and every key carries the framing of the last frame at or before it (desktop ignores it).
  */
-const phoned = (keys, frames) => [...new Set([...keys.map((k) => k.at), ...frames.map(([t]) => t)])].sort((a, b) => a - b).map((t) => {
+export const phoned = (keys, frames) => [...new Set([...keys.map((k) => k.at), ...frames.map(([t]) => t)])].sort((a, b) => a - b).map((t) => {
   let k = keys.find((x) => x.at === t);
   if (!k) { const i = keys.findIndex((x) => x.at > t); const a = keys[i - 1]; const b = keys[i]; const u = (t - a.at) / (b.at - a.at); k = { at: t, pos: lerp3(a.pos, b.pos, u), look: lerp3(a.look, b.look, u), span: a.span + (b.span - a.span) * u }; }
   const fr = frames.filter(([ft]) => ft <= t).pop(); return fr?.[1] ? { ...k, phone: fr[1] } : k;
 });
+/** Phone framings that change between captions: [[t, { look, span }], ...] -> frames for phoned, each change eased over the
+ *  0.8 s before t (t about 0.7 s after the caption that needs the new framing, so no caption sits halfway). */
+export const cuts = (fr) => fr.flatMap(([t, v], i) => (i ? [[Math.round((t - 0.8) * 100) / 100, fr[i - 1][1]], [t, v]] : [[t, v]]));
+export const fr = (look, span) => ({ look, span });
 const T1 = V.TUNE.map((s) => s.T);
 const BALANCE = { look: [-0.4, 0.6, 0], span: 5.0 }; const GONG = { look: [1.2, 0.3, 0], span: 6.0 }; const LETTERS = { look: [-1.0, 0.5, 0], span: 6.4 }; const TOWER = { look: [2.8, -0.1, 0], span: 3.6 };
 const VANE1 = { look: [-3.1, 0, 0], span: 3.9 }; const VANES = { look: [0.4, 0.1, 0], span: 7.4 };

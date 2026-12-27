@@ -284,6 +284,8 @@
 
 /* A label may hold line breaks (a two-line note beside a body). */
 .cine-label { white-space: pre-line; }
+/* On a phone a long label wraps inside a margin, balanced and centred, instead of filling the screen from edge to edge. */
+@media (max-width: 720px) { .cine-label { max-width: calc(100vw - 48px); text-align: center; text-wrap: balance; } .cine-label[data-size="xs"] { line-height: 1.3; border-radius: 9px; } }
 
 /* While the learner plays a hold, the chapter card steps away so it never sits over the scene. */
 .cine-film:has(.cine-hold:not([hidden])) .cine-card { display: none; }

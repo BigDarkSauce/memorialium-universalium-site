@@ -14,6 +14,7 @@ import { RIG } from './c09-rigor.js';
 import { floor, slate, FLOOR_Y, FLOOR_TOP, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, gauge, txt, easel, standing, plinth } from './c09-kit.js';
 import { bell as castBell } from '../../../../core/cinema/props.js';
 import { cistern, wheel } from './c04-parts.js';
+import { phoned, cuts, fr } from './c09-play.js';
 
 const { f2, f3, sg, vec } = V;
 const FY = FLOOR_Y + 0.04;
@@ -33,7 +34,7 @@ export const PLAY = Object.freeze({
         { at: 17.4, say: `Our X(1) is F, X(2) is E: both give Y the choice ${f3(V.T_F)}.` },
         { at: 21.6, say: 'One seal on two letters: the envelope cannot say which is inside.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 9.6], [0.0, 0.0, 0], 9), cam(26, [0.6, 1.6, 9.2], [0.2, 0.0, 0], 9)],
+      camera: phoned([cam(0, [0.0, 1.4, 9.6], [0.0, 0.0, 0], 9), cam(26, [0.6, 1.6, 9.2], [0.2, 0.0, 0], 9)], cuts([[0, fr([0.75, 0.9, 0], 7.5)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our E and F on 5 × 3; ART 1 choice, α = 0.5', up: 0.86 },
     },
@@ -47,7 +48,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Laid beside E, the read-out F matches ${nEF} of ${nE}: ${f3(V.EF_MATCH)}.` },
         { at: 21.0, say: 'Correcting errors forces learned expectations.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 9.4], [0.0, 0.1, 0], 9), cam(24, [-0.6, 1.4, 9.0], [-0.2, 0.1, 0], 9)],
+      camera: phoned([cam(0, [0.0, 1.2, 9.4], [0.0, 0.1, 0], 9), cam(24, [-0.6, 1.4, 9.0], [-0.2, 0.1, 0], 9)], cuts([[0, fr([-0.1, 0.9, 0], 6.4)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our E and F on 5 × 3', up: 0.86 },
     },
@@ -62,7 +63,7 @@ export const PLAY = Object.freeze({
         { at: 21.6, say: 'Step 6: F1 activity inhibits the arousal node; mismatch disinhibits it.' },
         { at: 25.8, say: 'That node is the orienting system: the ART cycle follows.' },
       ],
-      camera: [cam(0, [0.0, 1.6, 9.8], [0.0, 0.3, 0], 9.5), cam(28.4, [0.4, 1.6, 9.6], [0.2, 0.3, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.6, 9.8], [0.0, 0.3, 0], 9.5), cam(28.4, [0.4, 1.6, 9.6], [0.2, 0.3, 0], 9.5)], cuts([[0, fr([-0.2, 0.9, 0], 7.4)], [13.7, fr([-0.2, 0.9, 0], 6.9)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.4, stagger: 0.3 }, { at: 21.8, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our endogenous source e = 1, ρ = 0.8', up: 0.86 },
     },
@@ -76,7 +77,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Rebounds where transmitter is spent: active OFF ${f2(V.REBOUND_ACTIVE)}, idle ${f2(V.REBOUND_IDLE)}.` },
         { at: 21.4, say: 'Slow recovery holds the reset; normalisation lifts the rest.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 9.2], [0.0, -0.3, 0], 9), cam(26, [0.6, 1.3, 9.0], [0.2, -0.3, 0], 9)],
+      camera: phoned([cam(0, [0.0, 1.0, 9.2], [0.0, -0.3, 0], 9), cam(26, [0.6, 1.3, 9.0], [0.2, -0.3, 0], 9)], cuts([[0, fr([0.05, 0.3, 0], 7.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our dipoles: I = 1, J = 1, arousal +2, A = B = 1', up: 0.86 },
     },
@@ -91,7 +92,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: `Direct access: our letters searched ${V.PASSES.map((p) => p.searched).join(', ')} times in four passes.` },
         { at: 26.6, say: 'Familiar inputs then reach their best category with no search at all.' },
       ],
-      camera: [cam(0, [0.0, 1.6, 10.0], [0.0, 0.0, 0], 9.5), cam(15, [-0.6, 2.0, 9.6], [-0.2, 0.0, 0], 9.5), cam(30, [0.4, 1.6, 10.0], [0.0, 0.0, 0], 9.5)],
+      camera: phoned([cam(0, [0.0, 1.6, 10.0], [0.0, 0.0, 0], 9.5), cam(15, [-0.6, 2.0, 9.6], [-0.2, 0.0, 0], 9.5), cam(30, [0.4, 1.6, 10.0], [0.0, 0.0, 0], 9.5)], cuts([[0, fr([0.0, 0.35, 0], 7.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.4, stagger: 0.3 }, { at: 22.4, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our gates A = B = 1, tonic 1, input 1; field A = 0.4', up: 0.86 },
     },
@@ -232,7 +233,7 @@ const te1 = set('t1', (l) => [
 ], (l, end) => [
   lab('F', 'X(1) = F', [-2.4, -0.55, 0.4], { tone: 'light', size: 'sm', alpha: end(1.0) }),
   lab('E', 'X(2) = E', [-0.6, -0.55, 0.4], { tone: 'light', size: 'sm', alpha: end(1.2) }),
-  lab('new', `a new category would get only ${f3(V.FRESH_E)}`, [1.6, -0.25, 0.5], { tone: 'dim', size: 'xs', alpha: end(18.0) }),
+  lab('new', `a new category would get only ${f3(V.FRESH_E)}`, [1.6, -1.25, 0.5], { tone: 'dim', size: 'xs', alpha: end(18.0) }),
   lab('brk', 'the post office is our picture; the five forced steps are the argument', [0, 2.9, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 5.0, 5.6, 12.6, 13.0) }),
 ]);
 
@@ -268,7 +269,8 @@ const te3 = set('t3', (l) => {
     { id: 't3-frame', kind: 'bar', material: 'wood', channel: 1, a: [2.9, TABLE_Y, -0.6], b: [2.9, 2.5, -0.6], thick: 0.06, g: 40 },
     { id: 't3-arm', kind: 'bar', material: 'wood', channel: 1, a: [2.9, 2.5, -0.6], b: [2.9, 2.5, -0.3], thick: 0.06, g: 12 },
     ...castBell('t3-bell', { top: [2.9, 2.45, -0.3], height: 0.5, frame: false, swing: ring }).pieces,
-    { id: 't3-rope', kind: 'tubes', material: 'thread', channel: 2, paths: [[[2.9, 1.86, -0.3], [2.9, 0.4 - pull, -0.2], [2.2, -0.6 - pull, 0.3]]], thick: 0.03, g: 120 },
+    // the rope hangs from the swinging bell's lip
+    { id: 't3-rope', kind: 'tubes', material: 'thread', channel: 2, paths: [[[2.9 + 0.59 * Math.sin(ring), 2.45 - 0.59 * Math.cos(ring), -0.3], [2.9, 0.4 - pull, -0.2], [2.2, -0.6 - pull, 0.3]]], thick: 0.03, g: 120 },
     // every listener: a small gong on a rod standing on the table, all shivering with the same ring
     ...RINGS.flatMap((x, i) => { const y = 1.25 + 0.06 * Math.sin(l * 9 + i) * (ring ? 1 : 0); return [
       { id: `t3-r${i}`, kind: 'disc', material: 'gold', channel: 1, pos: [x, y, -0.5], radius: 0.24, thick: 0.06, g: 40 },
@@ -335,9 +337,9 @@ const mt = set('mt', (l) => {
   ];
 }, (l, end) => [
   lab('on', `ON: S = 2, y = ${f3(V.GATE_ON.y)}`, [-3.1, FY - 0.25, 0.7], { tone: 'gold', size: 'xs', alpha: end(5.0) }),
-  lab('off', `OFF: S = 1, y = ${f3(V.GATE_OFF.y)}`, [-1.7, FY - 0.25, 0.7], { tone: 'gold', size: 'xs', alpha: end(5.2) }),
+  lab('off', `OFF: S = 1, y = ${f3(V.GATE_OFF.y)}`, [-1.7, FY - 0.78, 0.7], { tone: 'gold', size: 'xs', alpha: end(5.2) }),
   lab('g', `field ${vec(l < 14.6 ? V.REALLOC.before : V.REALLOC.after)}`, [0.65, FY + 1.6, 0.3], { tone: 'gold', size: 'xs', alpha: end(14.0) }),
-  lab('p', `passes 1-4 at ρ 0.8: ${V.PASSES.map((p) => p.categories).join(', ')} categories`, [3.1, FY + 1.6, 0.3], { tone: 'light', size: 'xs', alpha: end(22.8) }),
+  lab('p', `passes 1-4 at ρ 0.8: ${V.PASSES.map((p) => p.categories).join(', ')} categories`, [3.1, FY + 2.05, 0.3], { tone: 'light', size: 'xs', alpha: end(22.8) }),
   lab('dep', 'depressing synapses: Abbott and colleagues, 1997', [-2.4, 2.9, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 1.0, 1.6, 8.6, 9.0) }),
   lab('brk', 'water conserves volume; dipoles compete by inhibition', [-2.4, 2.9, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 9.6, 10.2, 13.0, 13.4) }),
 ]);
