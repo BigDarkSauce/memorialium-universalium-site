@@ -101,8 +101,8 @@ const russell = set('ru', (l) => {
     ...smallJar('ru-j2', [-2.2, -1.28, 0], '', { r: 0.28, H: 0.6 }), ...smallJar('ru-j3', [-1.3, -1.28, 0], 'abc', { r: 0.28, H: 0.6 }),
     ...jar('ru-R', [2.4 + wob, -1.9, 0], 0.55, 1.3),
     { ...txt('R', [2.4 + wob, -1.2, 0.75], { h: 0.36, ink: 'rust' }), id: 'ru-Rl' },
-    { id: 'ru-tag', kind: 'slab', material: 'stone', channel: 1, pos: [3.75, -0.2, 0.1], size: [1.4, 0.5, 0.08], g: 40, tint: '#3a3734', from: 2, float: WORDS },
-    { ...txt('→ gf07', [3.75, -0.2, 0.26], { h: 0.2, ink: 'rust', from: 2 }), id: 'ru-tagt' },
+    { id: 'ru-tag', kind: 'slab', material: 'stone', channel: 1, pos: [3.75, -0.2, 0.1], size: [1.75, 0.5, 0.08], g: 40, tint: '#3a3734', from: 2, float: WORDS },
+    { ...txt('→ episode 7', [3.75, -0.2, 0.26], { h: 0.2, ink: 'rust', from: 2 }), id: 'ru-tagt' },
     ...S('ru-sl', [-2.3, 1.3, -0.4], RU, { h: 0.22, ink: 'chalk', froms: [0, 1, 1, 2], inks: ['gold', 'chalk', 'chalk', 'gold'] }),
   ];
 }, (l, end) => [

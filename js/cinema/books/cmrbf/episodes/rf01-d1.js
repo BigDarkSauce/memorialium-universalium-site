@@ -50,7 +50,7 @@ function ruler(id, ticks, o = {}) {
 
 // ================================================ dune ===================================================================
 const S1 = 0.95; const H1 = 1.25; const X1 = (u) => XC + u * S1; // u in units of σ
-const DUNE_L = ['G(x) = e^(−x²/2σ²)', 'G = 1/2:   x²/2σ² = ln 2', `FWHM = 2√(2 ln 2) σ = ${V.FWHM} σ`, `G″ = 0 at ±σ:   G = ${V.INFL}`, `area = √(2π) σ = ${V.AREA} σ`, 'area: external until rf03, rf14'];
+const DUNE_L = ['G(x) = e^(−x²/2σ²)', 'G = 1/2:   x²/2σ² = ln 2', `FWHM = 2√(2 ln 2) σ = ${V.FWHM} σ`, `G″ = 0 at ±σ:   G = ${V.INFL}`, `area = √(2π) σ = ${V.AREA} σ`, 'area: external until episodes 3 and 14'];
 const half = Number(V.FWHM) / 2;
 const duneSet = set('du', (l) => {
   const grow = ease((l - 0.6) / 3);
@@ -71,7 +71,7 @@ const duneSet = set('du', (l) => {
 // ================================================ pair ===================================================================
 const S2 = 1.6; const H2 = 0.75; const X2 = (u) => XC + u * S2;
 const Dat = (l) => 0.8 + 0.7 * ease((l - 8.6) / 2.6);
-const PAIR_L = ['F(x) = G(x + a) + G(x − a),  D = 2a', `D = 0.8:  one peak, F(0) = ${V.NEAR_H}`, `F″(0) = ${V.CURV_NEAR} < 0: a summit`, `D = 1.5:  peaks ±${V.FAR_X}, F = ${V.FAR_H}`, `dip  F(0) = ${V.FAR_MID}`, `D = 2σ = 1:  F″(0) = ${V.CURV_EDGE}`];
+const PAIR_L = ['F(x) = G(x + a) + G(x − a),  D = 2a', `D = 0.8:  one peak, F(0) = ${V.NEAR_H}`, `F″(0) = ${V.minus(V.CURV_NEAR)} < 0: a summit`, `D = 1.5:  peaks ±${V.FAR_X}, F = ${V.FAR_H}`, `dip  F(0) = ${V.FAR_MID}`, `D = 2σ = 1:  F″(0) = ${V.CURV_EDGE}`];
 const pair = set('pa', (l) => {
   const D = Dat(l); const grow = ease((l - 0.6) / 3);
   return [
@@ -141,7 +141,7 @@ export const PLAY = Object.freeze(keyed({
       id: 'pair', dur: 21, title: 'Two funnels, one dune or two', model: 'our widths: σ = 0.5',
       beats: [
         { at: 0.4, say: 'Two funnels 0.8 apart, each spreading σ = 0.5: one dune rises.' },
-        { at: 4.4, say: `One summit, height ${V.NEAR_H}; the middle bends down, curvature ${V.CURV_NEAR}.` },
+        { at: 4.4, say: `One summit, height ${V.NEAR_H}; the middle bends down, curvature ${V.minus(V.CURV_NEAR)}.` },
         { at: 8.4, say: `Slide them 1.5 apart: the ridge splits into crests at ±${V.FAR_X}.` },
         { at: 12.6, say: `Each crest ${V.FAR_H} high, with a dip of ${V.FAR_MID} between.` },
         { at: 16.8, say: `At D = 2σ = 1 the middle is flat: curvature ${V.CURV_EDGE}.` },

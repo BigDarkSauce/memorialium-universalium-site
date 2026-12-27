@@ -40,7 +40,7 @@ const weir = set('we', (l) => {
     ...gauge('we-g', WX - 1.35, 0.3, [{ v: V.GAMMA, say: 'Γ', ink: 'gold' }, { v: 0.9, say: '0.9' }, { v: 0.3, say: '0.3' }], SC),
     { id: 'we-mark', kind: 'bar', material: 'brass', channel: 1, a: [WX - 1.35, TOP + w * SC, 0.36], b: [WX - 1.22, TOP + w * SC, 0.36], thick: 0.02, g: 10 },
     ...tub('we-t', WX, 1.45, { r: 0.42, H: 0.5, level: clamp01(rectify(w, V.GAMMA) * 2) }),
-    ...proof('we-pf', SLATE, WEIR, { froms: [0, 0, 1, 1, 1, 2], inks: inksFor(l, [0.4, 4.4, 8.4, 12.6, 16.8], [1, 1, 2, 2, 3, 4]) }),
+    ...proof('we-pf', SLATE, WEIR, { alphas: [1, 1, win(l, 8.1, 8.5), win(l, 8.1, 8.5), win(l, 12.3, 12.7), win(l, 16.5, 16.9)], inks: inksFor(l, [0.4, 4.4, 8.4, 12.6, 16.8], [1, 1, 2, 2, 3, 4]) }),
   ];
 }, (l, end) => [
   lab('crest', 'the crest is Γ = 0.5', [WX + 0.9, -1.0, 0.7], { tone: 'gold', size: 'xs', alpha: win(l, 0.8, 1.4, 8.0, 8.4) }),

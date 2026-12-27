@@ -14,7 +14,18 @@ export { PLAY, INDEX, CREDIT, CAST } from './rf01-play.js';
 export { PROOFS } from './rf01-rigor.js';
 
 export const SETS = Object.freeze(gateLabels({ ...SETS1, ...SETS2 }, PLAY));
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, hold: HOLD, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+/** The model badge of `fates` waits for the chapter card (gone 3.8 s into a scene), so it never sits on the card's kicker. */
+const AFTER_CARD = { fates: [3.8, 4.6] };
+function badgeAfterCard(film) {
+  const span = film.ep.scenes.filter((s) => AFTER_CARD[s.id]).map((s) => ({ s, w: AFTER_CARD[s.id] }));
+  const frameAt = (t) => {
+    const f = film.frameAt(t); const hit = span.find(({ s }) => t >= s.start && t < s.start + s.dur); if (!hit) return f;
+    const u = Math.min(1, Math.max(0, (t - hit.s.start - hit.w[0]) / (hit.w[1] - hit.w[0])));
+    return u >= 1 ? f : { ...f, labels: (f.labels ?? []).map((x) => (x.id === `badge.${hit.s.id}` ? { ...x, alpha: x.alpha * u } : x)) };
+  };
+  return { ...film, frameAt };
+}
+export const makeEpisode = ({ glyph, n } = {}) => badgeAfterCard(makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, hold: HOLD, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) }));
 
 /** Deep dives: short films that branch from a scene of this film and return to it. */
 export const DEEPER = Object.freeze([

@@ -38,7 +38,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.0, say: `Every "the next is lit" ring has ${V.TELLER_RINGS[0]}: all lit or all dark.` },
         { at: 21.2, say: 'The flicker stands for no consistent lighting; nothing happens in time.' },
       ],
-      camera: phoned([at(0, [-0.3, 0.4, 8.2], [-0.3, -0.85, 0], 9), at(26, [0.0, 0.5, 7.9], [-0.2, -0.85, 0], 9)], cuts([[0, LIAR], [9.3, RINGS], [13.5, TABLE], [21.9, RINGS]])),
+      camera: phoned([at(0, [0.2, 0.4, 8.2], [0.25, -0.85, 0], 10), at(26, [0.5, 0.5, 7.9], [0.35, -0.85, 0], 10)], cuts([[0, LIAR], [9.3, RINGS], [13.5, TABLE], [21.9, RINGS]])),
       shots: [{ at: 0.4, ...first }, step(8.6), step(12.8)],
     },
     {

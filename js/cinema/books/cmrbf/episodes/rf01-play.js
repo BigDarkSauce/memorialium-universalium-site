@@ -46,7 +46,7 @@ export const OBJ = Object.freeze({
 });
 export const PAT = Object.freeze({
   canals: 'ooos', compose: 'sooso', reading: 'oso', stones: 'soos', halves: 'ssso', race: 'osoo', logs: 'ssso', powers: 'ooss',
-  weir: 'ossos', fates: 'ssooooo', gate: 'ososs', peak: 'ssoos', bucket: 'oso', shelf: 'oooo', coda: 'ooo',
+  weir: 'osoos', fates: 'ssooooo', gate: 'ososs', peak: 'ssoos', bucket: 'oso', shelf: 'oooo', coda: 'ooo',
 });
 /** The framing times of a scene: [[t, framing], ...], one entry per change. */
 export function framesOf(s, obj = OBJ[s.id], pat = PAT[s.id], slate = SLATE) {
@@ -141,7 +141,7 @@ export const PLAY = Object.freeze(keyed({
       id: 'race', dur: 17, title: 'Every exponential wins', model: 'heaps drawn at the height of ln(value)',
       beats: [
         { at: 0.4, say: 'Every exponential beats every power, eventually: eᵗ against t⁵.' },
-        { at: 4.4, say: `eᵗ wins exactly where t > 5 ln t; that gap dips to ${V.DIPMIN}.` },
+        { at: 4.4, say: `eᵗ wins exactly where t > 5 ln t; that gap dips to ${V.minus(V.DIPMIN)}.` },
         { at: 8.4, say: `Two crossings: ${V.CROSS_SHOW[0]}, then for good at ${V.CROSS_SHOW[1]}.` },
         { at: 12.6, say: 'Real heaps would collapse first: nothing real doubles forever.' },
       ],
@@ -236,7 +236,7 @@ export const PLAY = Object.freeze(keyed({
       beats: [
         { at: 0.4, say: 'Line, power, exponential, logarithm, threshold, sigmoid: shapes enough for every cell.' },
         { at: 3.0, say: 'A Gaussian: a smooth bump, one summit, no edges.', concept: 'Gaussian' },
-        { at: 5.6, say: 'A difference of Gaussians: a bump in a trench, blind to uniform light.', concept: 'difference of Gaussians' },
+        { at: 5.6, say: 'A balanced difference of Gaussians: a bump in a trench, blind to uniform light.', concept: 'difference of Gaussians' },
         { at: 8.2, say: 'Two dives: bumps and hats; which curve may be a signal.' },
       ],
       camera: [at(0, [0.0, 1.0, 10.0], [0.0, -0.3, 0]), at(13, [0.2, 1.1, 9.7], [0.1, -0.3, 0])],

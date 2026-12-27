@@ -109,7 +109,7 @@ const skyScene = set('sk', (l) => [
 ]);
 
 // ================================================ gap ====================================================================
-const GAPL = ['theorems: countable', 'true sentences: countable', 'counting: a tie', 'Gödel: a diagonal inside', '  arithmetic (gf20)', 'BlooP: a list a program', '  can produce (gf13)'];
+const GAPL = ['theorems: countable', 'true sentences: countable', 'counting: a tie', 'Gödel: a diagonal inside', '  arithmetic (episode 20)', 'BlooP: a list a program', '  can produce (episode 13)'];
 const gap = set('ga2', (l) => {
   const b = balance('bal', { pivot: [-1.6, 0.25, -0.1], arm: 1.5, tilt: 0, floorY: -1.9 });
   const pans = [b.at.left, b.at.right];
@@ -157,7 +157,7 @@ const doors = set('dr', (l) => {
 ]);
 
 // ================================================ coda ===================================================================
-const CODA = ['next: gf07  the diagonal', 'GEB ep11  BlooP and FlooP', 'GEB ep03  figure, ground', 'GEB ep13  incompleteness'];
+const CODA = ['next: episode 7, the diagonal', 'GEB episode 11  BlooP and FlooP', 'GEB episode 3  figure, ground', 'GEB episode 13  incompleteness'];
 const coda = set('cd', (l) => [
   floor('cd-floor'),
   ...[0, 1].flatMap((k) => seat(`cds${k}`, -4.4 + 0.9 * k, k, { z: -0.3 })),

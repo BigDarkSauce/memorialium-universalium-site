@@ -124,6 +124,8 @@ export const FAR = peakPair(1.5); // two peaks ±0.732
 export const FAR_X = fmt(FAR[1].x, 3); export const FAR_H = fmt(FAR[1].y, 3);
 export const FAR_MID = fmt(R.twoBumps(0, 1.5, SIGMA), 3); // 0.649
 export const NEAR = peakPair(0.8); export const NEAR_H = fmt(NEAR[0].y, 3); // one peak, 1.452
+/** A shown number with the minus sign (−), not a hyphen: the value is unchanged. */
+export const minus = (s) => String(s).replace(/^-/, '−');
 export const CURV_NEAR = fmt(midpointCurvature(0.4, SIGMA), 3); // -2.091
 export const CURV_EDGE = fmt(midpointCurvature(0.5, SIGMA), 4); // 0.0000
 /** Peaks counted on a grid for D = 0.1 .. 2.0 (an independent count, not the rule). */

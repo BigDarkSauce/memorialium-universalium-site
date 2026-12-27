@@ -117,7 +117,7 @@ const beyond = set('by', (l) => [
 ]);
 
 // ================================================ coda ===================================================================
-const CODA = ['next: gf06, the infinite', 'GEB ep02  meaning', 'GEB ep03  figure', 'GEB ep06  canons'];
+const CODA = ['next: episode 6, the infinite', 'GEB episode 2  meaning', 'GEB episode 3  figure', 'GEB episode 6  canons'];
 const coda = set('cd', (l) => [
   floor('cd-floor'),
   ...jar('cd-j', [-3.6, FLOOR_Y + 0.05, 0], 0.4, 0.9),
@@ -126,7 +126,7 @@ const coda = set('cd', (l) => [
   ...ring('cd-r', [-0.9, FLOOR_Y + 0.07, 0.1], { r: 0.32 }),
   ...S('cd-sl', [2.4, 0.4, -0.3], CODA, { h: 0.22, ink: 'chalk', inks: ['gold', 'chalk', 'chalk', 'chalk'], alphas: [win(l, 8.0, 8.6), win(l, 8.0, 8.6), win(l, 8.0, 8.6), win(l, 8.0, 8.6)] }),
 ], (l, end) => [
-  lab('m', 'cinema.html#ep02 · #ep03 · #ep06', [2.4, -0.9, 0.5], { tone: 'dim', size: 'xs', alpha: end(8.6) }),
+  lab('m', 'GEB episodes 2, 3 and 6', [2.4, -0.9, 0.5], { tone: 'dim', size: 'xs', alpha: end(8.6) }),
 ]);
 
 export const SETS2 = { seal: sealScene, parity, readings, beyond, coda };

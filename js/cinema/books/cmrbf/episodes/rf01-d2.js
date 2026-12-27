@@ -47,7 +47,7 @@ const linear = set('li', (l) => [
 
 // ================================================ faster =================================================================
 const sq = V.runOf(power(2)); const thr = V.runOf(V.thrLin);
-const FAST = ['w²:', sq.x.map((v) => F(v, 3)).join(' '), '[w − 0.1]⁺:', thr.x.map((v) => F(v, 3)).join(' '), 'one item kept, the largest', 'c17 must hold several, in order'];
+const FAST = ['w²:', sq.x.map((v) => F(v, 3)).join(' '), '[w − 0.1]⁺:', thr.x.map((v) => F(v, 3)).join(' '), 'one item kept, the largest', 'CMRB episode 17 holds several, in order'];
 const faster = set('fs', (l) => [
   floor('fs-floor'), ...shelf('fs'),
   ...jarRow('fs-a', JX, UP, JZ, V.recurrentAt(sq, tau(l))),

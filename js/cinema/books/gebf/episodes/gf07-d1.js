@@ -93,6 +93,8 @@ const seg = (p) => [[p[0] - SP * 0.4, p[1], p[2]], [p[0] + SP * 0.4, p[1], p[2]]
 /** The grid: a wooden back board on legs, glass channels, mercury where g(a)(b) = 1, drains to the valve, the channel h. */
 function grid(id, g, h, o = {}) {
   const fwd = (p) => [p[0], p[1], p[2] + 0.07]; // a bead sits in its channel, just in front of the glass wall
+  // The quicksilver beads are drawn with the polished-metal surface: the liquid surface shades a ball as if it were a pond,
+  // so its brightness wandered with the camera and a bright bead could read half dark. A value must read as one value.
   const beads = g.flatMap((row, a) => row.map((v, b) => (v ? fwd(cellAt(a, b)) : null))).filter(Boolean);
   const hb = (h ?? []).map((v, b) => (v ? fwd(hAt(b)) : null)).filter(Boolean);
   const zeros = g.flatMap((row, a) => row.map((v, b) => (v ? null : fwd(cellAt(a, b))))).filter(Boolean);
@@ -104,7 +106,7 @@ function grid(id, g, h, o = {}) {
     ...[-1, 1].map((k) => ({ id: `${id}-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'wood', channel: 1, a: [GX + 0.3 + k * (bw / 2 - 0.15), by - bh / 2 + 0.05, Z - 0.15], b: [GX + 0.3 + k * (bw / 2 - 0.08), GROUND, Z - 0.4], thick: 0.04, g: 20 })),
     ...[...g.flatMap((row, a) => row.map((_, b) => seg(cellAt(a, b)))), ...range(3).map((b) => seg(hAt(b)))].map(([p, q], k) => ({ id: `${id}-ch${k}`, kind: 'bar', material: 'glass', channel: 2, a: p, b: q, thick: 0.06, g: 30 })),
     ...[...drains, [[VALVE[0] + 0.2, VALVE[1], Z], [VALVE[0] + 0.35, VALVE[1], Z], [VALVE[0] + 0.35, H_Y, Z], [hAt(2)[0] + SP * 0.4, H_Y, Z]]].flatMap((path, k) => path.slice(1).map((q, i) => ({ id: `${id}-dr${k}${i}`, kind: 'bar', material: 'glass', channel: 2, a: path[i], b: q, thick: 0.04, g: 16 }))),
-    beads.length ? { id: `${id}-hg`, kind: 'spheres', material: 'mercury', channel: 3, tint: '#f4f8ff', k: 1.6, grains: false, points: beads, radius: 0.14, g: 40 * beads.length } : null,
+    beads.length ? { id: `${id}-hg`, kind: 'spheres', material: 'brass', channel: 3, tint: '#eef2f6', k: 1.6, grains: false, points: beads, radius: 0.14, g: 40 * beads.length } : null,
     zeros.length ? { id: `${id}-zero`, kind: 'spheres', material: 'stone', channel: 2, tint: '#1c1d22', points: zeros, radius: 0.1, g: 14 * zeros.length } : null,
     hz.length ? { id: `${id}-zeroh`, kind: 'spheres', material: 'stone', channel: 2, tint: '#1c1d22', points: hz, radius: 0.1, g: 14 * hz.length, ...(o.hFrom !== undefined ? { from: o.hFrom } : {}) } : null,
     hb.length ? { id: `${id}-hgh`, kind: 'spheres', material: 'mercury', channel: 3, tint: '#f4f8ff', k: 1.6, grains: false, points: hb, radius: 0.14, g: 40 * hb.length, ...(o.hFrom !== undefined ? { from: o.hFrom } : {}) } : null,
@@ -139,7 +141,7 @@ const cantor = set('ca', (l) => [
 ]);
 
 // ================================================ still ==================================================================
-const FWD = [`still t: row ${V.STILL_FIX.a0} = h = ${V.STILL_FIX.h.join('')}`, `fixed value: ${V.STILL_FIX.value}`, 'diagonal lemma: gf20', 'Kleene, quines: gf17', 'onto → representable', 'Gödel: + consistency'];
+const FWD = [`still t: row ${V.STILL_FIX.a0} = h = ${V.STILL_FIX.h.join('')}`, `fixed value: ${V.STILL_FIX.value}`, 'diagonal lemma: episode 20', 'Kleene, quines: episode 17', 'onto → representable', 'Gödel: + consistency'];
 const still = set('st', (l) => [
   floor('st-floor'),
   ...grid('stg', V.STILL, V.STILL_FIX.h, { tName: 't = still', hFrom: 1 }),

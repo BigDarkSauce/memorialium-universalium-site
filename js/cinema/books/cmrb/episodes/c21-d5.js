@@ -44,7 +44,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 3.0, 8.6], [0, -0.7, -0.4], 10.5), cam(13, [0.3, 3.2, 8.2], [0.2, -0.7, -0.4], 10.5), cam(26, [0.0, 3.0, 8.8], [0, -0.7, -0.4], 10.5)],
       shots: shots(6),
-      model: { text: 'our vote: weights 0.8 and 0.6, predictions 1 or ½ per branch (c21-space vote)', up: 0.86 },
+      model: { text: 'our vote: weights 0.8 and 0.6, predictions 1 or ½ per branch', up: 0.86 },
     },
     {
       id: 'toward-synthesis', dur: 26, title: 'Two rivers, two mills each',

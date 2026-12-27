@@ -68,9 +68,9 @@ const SIX_ROWS = [
   'Cantor   negation        theorem',
   'Russell  negation        paradox',
   'liar     negation        paradox',
-  'halting  loop if halts   limit: gf16',
-  'Gödel    unprovable      limit*: gf20',
-  'Kleene   none            built: gf17',
+  'halting  loop if halts  limit (ep. 16)',
+  'Gödel    unprovable     limit* (ep. 20)',
+  'Kleene   none           built (ep. 17)',
   '* if the system is consistent',
 ];
 const sixSet = set('sx', (l) => [
@@ -115,7 +115,7 @@ const doors = set('dr', (l) => {
 ]);
 
 // ================================================ coda ===================================================================
-const NEXT = ['next: gf08, predicate logic', 'GEB  cinema.html#ep16 loops', '     cinema.html#ep13', '     cinema.html#ep11 bloop', '     cinema.html#ep15'];
+const NEXT = ['next: episode 8, predicate logic', 'GEB episode 16  loops', 'GEB episode 13', 'GEB episode 11  BlooP', 'GEB episode 15'];
 const coda = set('cd', (l) => [
   floor('cd-floor'),
   ...finishedLoom('cdl'),

@@ -109,7 +109,7 @@ const coda = set('cd', (l) => [
   ...Array.from({ length: 5 }, (_, k) => domino(`cd-d${k}`, -2.6 + k * 0.62, ease((l - (2.0 + k * 0.3)) / 0.45) * (k === 4 ? 1.42 : 0.478), null)).flat(),
   ...doll('cd-doll', [1.4, FLOOR_Y + 0.03, 0], 1, 0.4 + 0.4 * Math.sin(l * 0.8) ** 2).map((p) => (/-[lh]$/.test(p.id) ? { ...p, float: 'the doll\'s lid lifted to show the doll inside' } : p)),
   ...hourglass('cd-g', [3.4, FLOOR_Y + 0.03, 0], 0.5, { s: 0.9, g: 300 }),
-  ...wordSlate('cd-sl', [0, 1.6, -0.4], [{ text: 'GEB: cinema.html#ep01  #ep05  #ep08', h: 0.22 }, { text: 'next here: gf03 truth', h: 0.22 }], { ink: 'chalk', lit: 0 }),
+  ...wordSlate('cd-sl', [0, 1.6, -0.4], [{ text: 'GEB episodes 1, 5 and 8', h: 0.22 }, { text: 'next here: episode 3, truth', h: 0.22 }], { ink: 'chalk', lit: 0 }),
 ], (l, end) => [
   lab('cf', 'Figure', [-3.0, 2.6, 0], { tone: 'gold', size: 'sm', alpha: win(l, 0.6, 1.2, 3.8, 4.2) }),
   lab('cg', 'Ground', [3.0, 2.6, 0], { tone: 'light', size: 'sm', alpha: win(l, 4.2, 4.8, 7.6, 8.0) }),

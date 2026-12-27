@@ -80,7 +80,7 @@ const reading = set('rd', (l) => {
     txt('rd-B', 'B', [-3.38, TOP + 0.06 + JH * 0.8, 0.1], { h: 0.24, ink: 'gold' }),
     ...gr.pieces,
     txt('rd-ax', 'I →', [-0.25, -1.48, 0.05], { h: 0.14 }),
-    ...proof('rd-pf', SLATE, SAT, { froms: [0, 0, 0, 1, 1, 1], inks: inksFor(l, [0.4, 4.4, 8.6], [0, 0, 0, 1, 1, 2]) }),
+    ...proof('rd-pf', SLATE, SAT, { alphas: [1, 1, 1, win(l, 4.1, 4.5), win(l, 4.1, 4.5), win(l, 8.3, 8.7)], inks: inksFor(l, [0.4, 4.4, 8.6], [0, 0, 0, 1, 1, 2]) }),
   ];
 }, (l, end) => [
   lab('rim', 'brass ring: the ceiling B', [-3.1, 0.25, 0.4], { tone: 'gold', size: 'xs', alpha: end(9.0) }),
@@ -118,7 +118,7 @@ const halves = set('ha', (l) => [
 // ================================================ race ===================================================================
 const RXS = V.RACE_T.map((_, i) => -5.45 + i * 0.72); const LS = 0.12; const ZE = -0.42; const ZP = 0.42;
 const xAtT = (t) => RXS[0] + ((t - V.RACE_T[0]) / (V.RACE_T[1] - V.RACE_T[0])) * (RXS[1] - RXS[0]);
-const RACE = ['eᵗ > t⁵  ⇔  t > 5 ln t', 'h(t) = t − 5 ln t', `h(5) = ${V.DIPMIN}, its minimum`, `crossings:  ${V.CROSS4.join(',  ')}`, `e¹⁰ = ${V.E10} < 10⁵`];
+const RACE = ['eᵗ > t⁵  ⇔  t > 5 ln t', 'h(t) = t − 5 ln t', `h(5) = ${V.minus(V.DIPMIN)}, its minimum`, `crossings:  ${V.CROSS4.join(',  ')}`, `e¹⁰ = ${V.E10} < 10⁵`];
 const race = set('ra', (l) => {
   const grow = (i) => ease((l - 0.8 - i * 0.35) / 1.2 + 0.001);
   return [

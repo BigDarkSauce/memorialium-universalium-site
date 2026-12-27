@@ -135,7 +135,7 @@ const decidable = set('de', (l) => [
   { id: 'de-ft', kind: 'text', text: `${V.WALL[0].shown}: a tautology`, pos: [-2.77, 1.7, 0.1], height: 0.22, material: 'gold', channel: 3, g: 60 },
   ...Array.from({ length: 12 }, (_, j) => j).flatMap((j) => [...miniBoard(`de-f${j}`, [1.0 + j * 0.62, 0.45, -0.2 - j * 1.1], [], [0], { s: 0.72, g: 20, alpha: Math.max(0.15, 1 - j * 0.07) }),
     post(`de-f${j}-post`, [1.0 + j * 0.62, 0.45 - 0.65 * 0.72, -0.2 - j * 1.1 - 0.02], { over: 0, alpha: Math.max(0.15, 1 - j * 0.07) })]),
-  ...wordSlate('de-sl', [0.6, 2.35, 0.0], [{ text: 'propositional: decidable (tables end)' }, { text: 'first-order: no algorithm (gf16)' }], { lit: l >= 4.8 ? 1 : 0, ink: 'chalk', h: 0.22 }),
+  ...wordSlate('de-sl', [0.6, 2.35, 0.0], [{ text: 'propositional: decidable (tables end)' }, { text: 'first-order: no algorithm (episode 16)' }], { lit: l >= 4.8 ? 1 : 0, ink: 'chalk', h: 0.22 }),
 ], (l, end) => [
   lab('d1', `${V.ROWS3.length} rows, then done`, [-2.8, -1.1, 0.5], { tone: 'gold', size: 'xs', alpha: end(1.0) }),
   lab('d2', 'no wall of any length settles every sentence', [3.6, -1.1, 0.5], { tone: 'ember', size: 'xs', alpha: end(5.4) }),

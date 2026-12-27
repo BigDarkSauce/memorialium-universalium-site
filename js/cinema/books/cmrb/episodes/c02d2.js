@@ -13,12 +13,13 @@ import { trajectory, sampleAt, step } from '../../../../core/cmrb/gate.js';
 import { syncTrace, sampleSeries, tankSeries } from '../../../../core/cmrb/c02-memory.js';
 import { D2 as PROOFS } from './c02-rigor.js';
 import { at, win, lab, set, cloud, trail, f2, slate, column } from './c02-kit.js';
+import { phonedAt } from './c04-parts.js';
 
 export { PROOFS };
 const F = -1.9;
 const HOME = { pos: [0, 1.0, 10.2], look: [0, 0.55, 0] }; // equations stand above their apparatus, so a phone frames both
 const home = (t) => at(t, HOME.pos, HOME.look, 6.4);
-const floor = (tint = '#2e2a26') => ({ kind: 'slab', material: 'stone', channel: 1, tint, pos: [0, F - 0.02, 0], size: [12, 0.06, 4], g: 200, k: 0.35 });
+const floor = (tint = '#2e2a26') => ({ id: 'c02d2-floor', kind: 'slab', material: 'stone', channel: 1, tint, pos: [0, F - 0.02, 0], size: [12, 0.06, 4], g: 200, k: 0.35 });
 
 // ---- computed --------------------------------------------------------------------------------------------------------------
 export const HEBB = hebbBounded({ rate: 0.4, max: 1 });
@@ -49,7 +50,7 @@ export const PLAY = Object.freeze({
         { at: 18.0, say: 'Gated steepest descent brings the same weight down to 0.2.' },
         { at: 22.2, say: 'Targets are bounded by the cell\'s range: a ceiling crosses every mould.' },
       ],
-      camera: [home(0), at(8, [0.2, 0.9, 9.4], [0.2, 0.3, 0], 6.4), home(26)],
+      camera: phonedAt([home(0), at(8, [0.2, 0.9, 9.4], [0.2, 0.3, 0], 6.4), home(26)], [[0, [2.8, -0.6, 0], 3.4], [9.9, [-2.6, -0.2, 0], 3.0], [18.7, [0.4, -0.6, 0], 3.0], [22.9, [3.0, -0.4, 0.2], 3.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
     },
     {
@@ -63,7 +64,7 @@ export const PLAY = Object.freeze({
         { at: 23.4, say: 'From 1.0 it sinks: 0.921, 0.874, 0.827, 0.804. One law, both ways.' },
         { at: 28.0, say: 'Singer and Levy began confirming such properties some twenty years later.' },
       ],
-      camera: [home(0), at(9, [-0.6, 0.9, 9.0], [-0.6, 0.4, 0], 6.4), at(22, [0.2, 0.9, 9.6], [0.2, 0.5, 0], 6.4), home(32)],
+      camera: phonedAt([home(0), at(9, [-0.6, 0.9, 9.0], [-0.6, 0.4, 0], 6.4), at(22, [0.2, 0.9, 9.6], [0.2, 0.5, 0], 6.4), home(32)], [[0, [0, 0.7, -0.3], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
       model: { text: 'our numbers: m = M·f = 0.5, h = 0.8', up: 0.86 },
     },
@@ -77,7 +78,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'The traces learn the relative pattern, the part that moves in step.' },
         { at: 23.4, say: 'It led to predictions of synchrony, later studied by Gray, Singer, Eckhorn.' },
       ],
-      camera: [home(0), at(10, [0.2, 1.0, 9.2], [0.2, 0.3, 0], 6.4), home(30)],
+      camera: phonedAt([home(0), at(10, [0.2, 1.0, 9.2], [0.2, 0.3, 0], 6.4), home(30)], [[0, [0, 0.0, -0.3], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
       model: { text: 'our pulse c(t) = 1 + 0.8 sin 1.7t, gate 0.6 + 0.5 cos 0.9t, θ = 0.4, 0.3, 0.2, 0.1', up: 0.86 },
     },
@@ -91,7 +92,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'Σ g·C·Z: inhibition, built the same way; I: input from outside.' },
         { at: 23.4, say: 'Its flaw: double the inflow and the level doubles. No brim holds it.' },
       ],
-      camera: [home(0), at(9, [0.6, 0.9, 9.4], [0.6, 0.5, 0], 6.4), home(28)],
+      camera: phonedAt([home(0), at(9, [0.6, 0.9, 9.4], [0.6, 0.5, 0], 6.4), home(28)], [[0, [-0.6, 0.7, -0.3], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
       model: { text: 'our tank: A = 1, inflow 1.2 then 2.4', up: 0.86 },
     },
@@ -106,7 +107,7 @@ export const PLAY = Object.freeze({
         { at: 23.4, say: 'Set C = E = 0 and the Additive Model returns, its bounds gone.' },
         { at: 28.0, say: 'Our notes once misread this gain; the print has (E·x + F).' },
       ],
-      camera: [home(0), at(10, [0.4, 0.9, 9.6], [0.4, 0.5, 0], 6.4), home(34)],
+      camera: phonedAt([home(0), at(10, [0.4, 0.9, 9.6], [0.4, 0.5, 0], 6.4), home(34)], [[0, [-0.1, 0.8, -0.3], 5.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
       model: { text: 'our cell: A = B = C = E = 1, F = 0.4, pulses of 12', up: 0.86 },
     },
@@ -121,7 +122,7 @@ export const PLAY = Object.freeze({
         { at: 23.4, say: 'Back to 1: it dips to 0.25, then recovers. That is habituation.' },
         { at: 28.0, say: 'Nested clocks: STM in milliseconds, MTM in tenths, LTM for life.' },
       ],
-      camera: [home(0), at(10, [0.2, 0.9, 9.4], [0.2, 0.4, 0], 6.4), home(32)],
+      camera: phonedAt([home(0), at(10, [0.2, 0.9, 9.4], [0.2, 0.4, 0], 6.4), home(32)], [[0, [-0.5, 0.5, -0.3], 5.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
       model: { text: 'the book\'s illustrative H = K = L = 1; film 3× slower', up: 0.86 },
     },
@@ -164,17 +165,18 @@ const gsdAt = (l) => (l < 18 ? Math.min(1, hebbAt(l)) : gsd(1, 0.2, 0.4, 1, (l -
 const MOULD = [0.9, 0.5, 0.75, 0.3, 0.6];
 const s1 = set('u1', (l) => {
   const out = [floor()];
-  out.push({ kind: 'bar', material: 'glass', channel: 1, a: [TH[0], F, 0], b: [TH[0], F + H1 + 0.3, 0], thick: 0.16, g: 80 });
-  out.push(column(TH[0], F, hebbAt(l) * H1, 0, { mat: 'gold', thick: 0.07, g: 50 }));
-  out.push({ kind: 'bar', material: 'iron', channel: 1, a: [TH[0] - 0.3, F + H1, 0], b: [TH[0] + 0.3, F + H1, 0], thick: 0.025, g: 30 });
-  out.push(column(PILE[0], F, gsdAt(l) * H1, 0, { mat: 'stone', thick: 0.3, tint: '#b49a72', g: 60 }));
-  out.push({ kind: 'bar', material: 'chalk', channel: 1, a: [PILE[0] - 0.5, F + 0.2 * H1, 0.2], b: [PILE[0] + 0.5, F + 0.2 * H1, 0.2], thick: 0.015, g: 30, alpha: win(l, 18, 19) });
+  out.push({ id: 'u1-therm-glass', kind: 'bar', material: 'glass', channel: 1, a: [TH[0], F, 0], b: [TH[0], F + H1 + 0.3, 0], thick: 0.16, g: 80 });
+  out.push({ ...column(TH[0], F, hebbAt(l) * H1, 0, { mat: 'gold', thick: 0.07, g: 50 }), id: 'u1-therm-fill' });
+  out.push({ id: 'u1-therm-cap', kind: 'bar', material: 'iron', channel: 1, a: [TH[0] - 0.3, F + H1, 0], b: [TH[0] + 0.3, F + H1, 0], thick: 0.025, g: 30 });
+  out.push({ ...column(PILE[0], F, gsdAt(l) * H1, 0, { mat: 'stone', thick: 0.3, tint: '#b49a72', g: 60 }), id: 'u1-pile-col' });
+  out.push({ id: 'u1-pile-mark', kind: 'bar', material: 'chalk', channel: 1, a: [PILE[0] - 0.5, F + 0.2 * H1, 0.2], b: [PILE[0] + 0.5, F + 0.2 * H1, 0.2], thick: 0.015, g: 30, alpha: win(l, 18, 19) });
   MOULD.forEach((m, i) => {
     const x = 1.8 + i * 0.5; const u = win(l, 5, 9);
     out.push(column(x, F, m * H1 * 0.8, -0.3, { mat: 'wax', thick: 0.32, g: 40, alpha: 0.5 }));
     out.push(column(x, F, (0.5 + (m - 0.5) * u) * H1 * 0.8, 0.1, { mat: 'stone', thick: 0.18, tint: '#b49a72', g: 40 }));
   });
-  out.push({ kind: 'bar', material: 'iron', channel: 1, a: [1.5, F + H1 * 0.8, 0.2], b: [4.1, F + H1 * 0.8, 0.2], thick: 0.02, g: 30, alpha: win(l, 22.2, 23.2) });
+  { const a = win(l, 22.2, 23.2); out.push({ id: 'u1-ceil-bar', kind: 'bar', material: 'iron', channel: 1, a: [1.5, F + H1 * 0.8, 0.2], b: [4.1, F + H1 * 0.8, 0.2], thick: 0.02, g: 30, alpha: a });
+    [1.5, 4.1].forEach((x, k) => out.push({ id: `u1-ceil-post${k}`, kind: 'bar', material: 'iron', channel: 1, a: [x, F + 0.02, 0.2], b: [x, F + H1 * 0.8 + 0.02, 0.2], thick: 0.03, g: 16, alpha: a })); }
   return out;
 }, (l, end) => [
   lab('heb', `Hebb: z = ${f2(hebbAt(l))}`, [TH[0], F + hebbAt(l) * H1 + 0.5, 0], { tone: 'light', size: 'xs', alpha: end(9.4) }),
@@ -192,15 +194,16 @@ const PX = [-0.8, 0.8]; const H2 = 2.4;
 const zP = (l, k) => gsd(k ? 1.0 : 0.2, 0.8, 0.5, 1, tau(l));
 const s2 = set('u2', (l) => {
   const out = [floor()];
-  out.push({ kind: 'grid', material: 'iron', channel: 1, pos: [0, 1.0 + (openAt(l) ? 0.2 : 0), 0], xs: [-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9], ys: [-0.2, 0, 0.2], z: 0, thick: 0.03, rot: [Math.PI / 2, 0, 0], g: 160 });
+  [-1.32, 1.32].forEach((x, k) => out.push({ id: `u2-sieve-post${k}`, kind: 'bar', material: 'iron', channel: 1, a: [x, F + 0.02, 0], b: [x, 1.5, 0], thick: 0.04, g: 16 }));
+  out.push({ id: 'u2-sieve-grid', kind: 'grid', material: 'iron', channel: 1, pos: [0, 1.0 + (openAt(l) ? 0.2 : 0), 0], xs: [-1.26, -0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9, 1.26], ys: [-0.2, 0, 0.2], z: 0, thick: 0.03, rot: [Math.PI / 2, 0, 0], g: 160 });
   PX.forEach((x, k) => {
     out.push(column(x, F, zP(l, k) * H2, 0, { mat: 'stone', thick: 0.42, tint: '#b49a72', g: 60 }));
     out.push(trail('sand', [[x, 0.9, 0], [x, F + 0.8 * H2 + 0.15, 0]], { g: 220, k: 1.1, jitter: 0.14 }));
   });
-  out.push({ kind: 'bar', material: 'wax', channel: 1, a: [-1.5, F + 0.8 * H2, 0.3], b: [1.5, F + 0.8 * H2, 0.3], thick: 0.025, g: 40 });
-  out.push(...slate([0, 2.55, -0.4], ['dz/dt = M·f·(h − z)', 'f = 0  ⇒  dz/dt = 0', 'm = M·f:  z(t) = h + (z₀ − h)·e^(−m·t)',
+  out.push({ id: 'u2-target', float: 'the target h, a level drawn behind the piles', kind: 'bar', material: 'wax', channel: 1, a: [-1.5, F + 0.8 * H2, -0.52], b: [1.5, F + 0.8 * H2, -0.52], thick: 0.025, g: 40 });
+  out.push(...slate([0, 2.55, -0.7], ['dz/dt = M·f·(h − z)', 'f = 0  ⇒  dz/dt = 0', 'm = M·f:  z(t) = h + (z₀ − h)·e^(−m·t)',
     `0.2 → ${UP.map((v) => f2(v, 3)).join(', ')}`, `1.0 → ${DOWN.map((v) => f2(v, 3)).join(', ')}`, `   at t = ${GSD_T.join(', ')}`],
-  { h: 0.17, pad: 0.4, alphas: [win(l, 0.6, 1.6), win(l, 9.8, 10.8), win(l, 14.4, 15.4), win(l, 19, 20), win(l, 23.6, 24.6), win(l, 19, 20)] }));
+  { id: 'u2-law', h: 0.17, pad: 0.4, alphas: [1, win(l, 9.8, 10.8), win(l, 14.4, 15.4), win(l, 19, 20), win(l, 23.6, 24.6), win(l, 19, 20)] }));
   return out;
 }, (l, end) => [
   lab('gate', openAt(l) ? 'gate open: f > 0' : 'gate shut: f = 0', [0, 1.45, 0], { tone: openAt(l) ? 'gold' : 'dim', size: 'xs', alpha: end(5.2) }),
@@ -218,11 +221,11 @@ const QX = (i) => -1.5 + i * 1.0;
 const s3 = set('u3', (l) => {
   const out = [floor()];
   THETA.forEach((th, i) => {
-    out.push(column(QX(i), F, th * cS(l) * H3, -0.35, { mat: 'wax', thick: 0.42, g: 50 }));
-    out.push(column(QX(i), F, zS(l, i) * H3, 0.15, { mat: 'stone', thick: 0.3, tint: '#b49a72', g: 50 }));
+    out.push({ ...column(QX(i), F, th * cS(l) * H3, -0.5, { mat: 'wax', thick: 0.42, g: 50 }), id: `u3-mould${i}` });
+    out.push({ ...column(QX(i), F, zS(l, i) * H3, 0.36, { mat: 'stone', thick: 0.3, tint: '#b49a72', g: 50 }), id: `u3-pile${i}` });
   });
-  out.push(...slate([0, 2.5, -0.4], ['z(t) = ∫₀ᵗ m(s)·h(s)·e^(−∫ₛᵗ m) ds', 'h_i = c(t)·θ_i  ⇒  z_i = θ_i·(same average)', '⇒  z_i / Σ z = θ_i'],
-    { h: 0.16, pad: 0.35, alphas: [win(l, 0.6, 1.6), win(l, 9.8, 10.8), win(l, 14.4, 15.4)] }));
+  out.push(...slate([0, 2.5, -0.8], ['z(t) = ∫₀ᵗ m(s)·h(s)·e^(−∫ₛᵗ m) ds', 'hᵢ = c(t)·θᵢ  ⇒  zᵢ = θᵢ·(same average)', '⇒  zᵢ / Σ z = θᵢ'],
+    { id: 'u3-law', h: 0.16, pad: 0.35, alphas: [1, win(l, 9.8, 10.8), win(l, 14.4, 15.4)] }));
   return out;
 }, (l, end) => {
   const z = THETA.map((_, i) => zS(l, i)); const s = z.reduce((a, b) => a + b, 0);
@@ -244,8 +247,8 @@ const a1 = set('k1', (l) => {
   out.push(cloud('water', [TANK[0] + 0.9, F + 0.05, 0.3], [0.9, 0.05, 0.8], { g: 200, k: 0.9 }));
   [[-3.6, 1.9], [-3.6, 0.9], [0.4, 1.9]].forEach(([x, y], i) => out.push({ kind: 'tubes', material: 'iron', channel: 1, paths: [[[x, y, 0], [TANK[0] + (x < 0 ? -0.5 : 0.5), y, 0], [TANK[0] + (x < 0 ? -0.5 : 0.5), F + 2.4, 0]]], thick: 0.06, g: 80, ...(i === 2 ? { tint: '#5a6a7a' } : {}) }));
   out.push({ kind: 'bar', material: 'iron', channel: 1, a: [TANK[0] + 0.7, F + 0.3, 0], b: [TANK[0] + 1.3, F + 0.1, 0], thick: 0.05, g: 30 });
-  out.push(...slate([0.9, 2.55, -0.4], ['dx_i/dt = −A_i·x_i', '  + Σ_j f_j(x_j)·B_ji·z_ji', '  − Σ_j g_j(x_j)·C_ji·Z_ji', '  + I_i'],
-    { h: 0.18, pad: 0.4, alphas: [win(l, 5, 6), win(l, 9.6, 10.6), win(l, 18.8, 19.8), win(l, 18.8, 19.8)] }));
+  out.push(...slate([0.9, 2.55, -0.4], ['dxᵢ/dt = −Aᵢ·xᵢ', '  + Σⱼ fⱼ(xⱼ)·Bⱼᵢ·zⱼᵢ', '  − Σⱼ gⱼ(xⱼ)·Cⱼᵢ·Zⱼᵢ', '  + Iᵢ'],
+    { id: 'k1-law', h: 0.18, pad: 0.4, alphas: [1, win(l, 9.6, 10.6), win(l, 18.8, 19.8), win(l, 18.8, 19.8)] }));
   return out;
 }, (l, end) => [
   lab('lvl', `level x = ${f2(addLevel(l))}`, [TANK[0], Math.min(lv(addLevel(l)), BRIM + 0.4) + 0.35, 0.6], { tone: 'light', size: 'xs', alpha: end(2) }),
@@ -261,14 +264,14 @@ const lvS = (x) => F + 0.5 + (x + 0.4) * 2.0; // −F/E = −0.4 at F + 0.5; res
 const xS = (l) => sampleSeries(SHUNT, (s) => SHUNT.x[s], Math.min(SHUNT.t.at(-1), Math.max(0, (l - S2_0) / S2_SLOW)));
 const a2 = set('k2', (l) => {
   const out = [floor()];
-  out.push({ kind: 'slab', material: 'glass', channel: 1, pos: [SX, F + 1.75, 0], size: [1.4, 3.5, 1.0], g: 160 });
+  out.push({ id: 'k2-tank-glass', kind: 'slab', material: 'glass', channel: 1, pos: [SX, F + 1.75, 0], size: [1.4, 3.5, 1.0], g: 160 });
   out.push({ kind: 'water', material: 'water', channel: 2, pos: [SX, lvS(xS(l)), 0], radius: 0.5, g: 120 });
-  out.push({ kind: 'disc', material: 'brass', channel: 2, pos: [SX + 0.3, lvS(xS(l)) + 0.06, 0.2], radius: 0.16, thick: 0.08, rot: [Math.PI / 2, 0, 0], g: 50 });
-  out.push({ kind: 'bar', material: 'brass', channel: 2, a: [SX + 0.3, lvS(xS(l)) + 0.1, 0.2], b: [SX + 0.3, lvS(1) + 0.15, 0.2], thick: 0.02, g: 20 });
+  out.push({ id: 'k2-tank-float', float: 'a float riding the water in the tank', kind: 'disc', material: 'brass', channel: 2, pos: [SX + 0.3, lvS(xS(l)) + 0.06, 0.2], radius: 0.16, thick: 0.08, rot: [Math.PI / 2, 0, 0], g: 50 });
+  out.push({ id: 'k2-tank-stem', float: 'the float\'s stem, carried by the float', kind: 'bar', material: 'brass', channel: 2, a: [SX + 0.3, lvS(xS(l)) + 0.1, 0.2], b: [SX + 0.3, lvS(1) + 0.15, 0.2], thick: 0.02, g: 20 });
   [[1, '#ffd36b'], [0, '#8f877c'], [-0.4, '#ff7438']].forEach(([x, tint]) => out.push({ kind: 'bar', material: 'chalk', channel: 1, tint, a: [SX - 0.9, lvS(x), 0.55], b: [SX + 0.9, lvS(x), 0.55], thick: 0.015, g: 30 }));
   out.push(...slate([0.4, 2.65, -0.4], ['dx/dt = −A·x + (B − C·x)·exc − (E·x + F)·inh', 'x = B/C:   dx/dt = −A·B/C − (E·B/C + F)·inh ≤ 0', 'x = −F/E:  dx/dt = A·F/E + (B + C·F/E)·exc ≥ 0',
     '−F/E ≤ x ≤ B/C, whatever the inputs', 'C = E = 0:  the Additive Model'],
-  { h: 0.15, pad: 0.35, alphas: [win(l, 0.6, 1.6), win(l, 9.8, 10.8), win(l, 14.4, 15.4), win(l, 19, 20), win(l, 23.6, 24.6)] }));
+  { id: 'k2-law', h: 0.15, pad: 0.35, alphas: [1, win(l, 9.8, 10.8), win(l, 14.4, 15.4), win(l, 19, 20), win(l, 23.6, 24.6)] }));
   return out;
 }, (l, end) => [
   lab('x', `x = ${f2(xS(l))}`, [SX - 0.75, lvS(xS(l)) + 0.25, 0.6], { tone: 'light', size: 'xs', alpha: end(3) }),
@@ -276,7 +279,7 @@ const a2 = set('k2', (l) => {
   lab('rest', 'rest 0', [SX + 1.25, lvS(0), 0.55], { tone: 'dim', size: 'xs', alpha: end(9.8) }),
   lab('lo', '−F/E = −0.40', [SX + 1.35, lvS(-0.4), 0.55], { tone: 'ember', size: 'xs', alpha: end(14.4) }),
   lab('float', 'float: (B − C·x)', [SX + 0.3, lvS(1) + 0.45, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 9.4, 10) }),
-  lab('slip', 'printed (E·x + F), once misread (E + F·x)', [0.9, -0.5, 0.2], { tone: 'ember', size: 'xs', alpha: end(28.2) }),
+  lab('slip', 'printed (E·x + F), once misread (E + F·x)', [0.6, -1.25, 0.2], { tone: 'ember', size: 'xs', alpha: end(28.2) }),
 ]);
 
 // ---- additive-shunting-3: cistern and wheel ------------------------------------------------------------------------------------
@@ -287,13 +290,13 @@ const CIS = [-2.4, F, 0];
 const wheelAngle = (l) => { let a = 0; const h = 0.1; for (let s = 0; s < l; s += h) a += 1.2 * tC(s) * h; return a; };
 const a3 = set('k3', (l) => {
   const out = [floor()];
-  out.push({ kind: 'slab', material: 'stone', channel: 1, tint: '#6b635a', pos: [CIS[0], F + 0.6, -0.55], size: [1.8, 1.2, 0.1], g: 80 });
-  out.push({ kind: 'slab', material: 'stone', channel: 1, tint: '#6b635a', pos: [CIS[0] - 0.85, F + 0.6, 0], size: [0.1, 1.2, 1.1], g: 50 }, { kind: 'slab', material: 'stone', channel: 1, tint: '#6b635a', pos: [CIS[0] + 0.85, F + 0.6, 0], size: [0.1, 1.2, 1.1], g: 50 });
+  out.push({ id: 'k3-cis-back', kind: 'slab', material: 'stone', channel: 1, tint: '#6b635a', pos: [CIS[0], F + 0.6, -0.55], size: [1.8, 1.2, 0.1], g: 80 });
+  out.push({ id: 'k3-cis-sideL', kind: 'slab', material: 'stone', channel: 1, tint: '#6b635a', pos: [CIS[0] - 0.85, F + 0.6, 0.0], size: [0.1, 1.2, 1.0], g: 50 }, { id: 'k3-cis-sideR', kind: 'slab', material: 'stone', channel: 1, tint: '#6b635a', pos: [CIS[0] + 0.85, F + 0.6, 0.0], size: [0.1, 1.2, 1.0], g: 50 });
   out.push({ kind: 'water', material: 'water', channel: 2, pos: [CIS[0], F + 0.1 + yC(l) * 1.0, 0], radius: 0.75, g: 160 });
   out.push(trail('water', [[CIS[0] + 0.85, F + 0.9, 0], [-0.6, F + 0.9, 0], [-0.4, F + 0.4, 0]], { g: 200, k: 1.0, jitter: 0.06 }));
   out.push({ kind: 'gear', material: 'brass', channel: 2, pos: [0.0, F + 0.95, 0], radius: 0.8, teeth: 12, angle: -wheelAngle(l), g: 180 });
   out.push(...slate([0.4, 2.5, -0.4], ['dy/dt = H·(K − y) − L·f·y', 'H·(K − y) = L·f·y  ⇒  y = H·K/(H + L·f)', 'f·y = H·K·f/(H + L·f)  →  H·K/L', 'STM ms · MTM 0.1 s · LTM s to life'],
-    { h: 0.15, pad: 0.35, alphas: [win(l, 0.6, 1.6), win(l, 9.8, 10.8), win(l, 14.4, 15.4), win(l, 28.2, 29.2)] }));
+    { id: 'k3-law', h: 0.15, pad: 0.35, alphas: [1, win(l, 9.8, 10.8), win(l, 14.4, 15.4), win(l, 28.2, 29.2)] }));
   return out;
 }, (l, end) => [
   lab('y', `transmitter y = ${f2(yC(l))}`, [CIS[0], F + 1.55, 0.3], { tone: 'light', size: 'xs', alpha: end(1.2) }),

@@ -160,7 +160,7 @@ const codaSet = set('cd', (l) => [
   ...arrow('cd-ar', [1.8, -0.8, 0.1], 0, 0.8, { mat: 'brass' }),
   ...slate('cd-slate', [0, 1.9, -0.6], [{ text: 'summit glides · ends decide · MST captures' }], { h: 0.18 }),
 ], (l, end) => [
-  lab('nx', 'next station: c13', [0, -1.5, 0.6], { tone: 'gold', size: 'sm', alpha: end(17.6) }),
+  lab('nx', 'next: c13', [0, -1.5, 0.6], { tone: 'gold', size: 'sm', alpha: end(17.6) }),
 ]);
 
 export const SETS_B = Object.freeze({ plaid: plaidSet, capture: capSet, 'tuning-forks': forkSet, coda: codaSet });

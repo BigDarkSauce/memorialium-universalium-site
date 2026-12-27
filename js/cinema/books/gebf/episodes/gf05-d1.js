@@ -72,7 +72,7 @@ export const PLAY = Object.freeze({
       id: 'coda', dur: 10, title: 'Back to the funnels',
       beats: [
         { at: 0.4, say: 'A function is a relation with exactly one thread per bead.' },
-        { at: 5.0, say: 'Back to the funnels; next station, gf06.' },
+        { at: 5.0, say: 'Back to the funnels; next, gf06.' },
       ],
       camera: [cam(0, [0.0, 1.0, 10.4], [0.0, 0.3, 0], 9.5), cam(9, [0.2, 1.2, 10.8], [0.0, 0.3, 0], 9.5)],
       shots: [{ at: 0.4, ...first }],

@@ -56,7 +56,7 @@ const wall = walled('wa', (l) => {
   ];
 }, (l, end) => [
   ...V.ROWS2.map((e, i) => lab(`wr${i}`, `${V.TF(e.p)}${V.TF(e.q)}`, [WX(i), WY + 0.95, 0.4], { tone: 'dim', size: 'xs', alpha: end(1.4) * win(l, 1.4, 2.0, 16.4, 16.8) })),
-  lab('ws', 'satisfiable: some board lit', [(WX(0) + WX(2)) / 2, WY - 0.98, 0.5], { tone: 'gold', size: 'xs', alpha: end(13.2) }),
+  lab('ws', 'satisfiable: some board lit', [(WX(0) + WX(2)) / 2, WY - 0.86, 0.5], { tone: 'gold', size: 'xs', alpha: end(15.2) }),
 ]);
 
 // ================================================ consequence ============================================================
@@ -134,7 +134,7 @@ const coda = walled('cd', (l) => [
   ...miniBoard('cd-b0', [-2.5, 0.3, -0.2], [true], [V.WALL[0].col[0] ? 1 : 0], { s: 1.3 }), ...miniBoard('cd-b1', [-1.2, 0.3, -0.2], [false], [V.WALL[0].col[2] ? 1 : 0], { s: 1.3 }),
   ...glowsOf('cd-g', [[boardLampAt([-2.5, 0.3, -0.2], 0, 1, 1.3), 0.32], [boardLampAt([-1.2, 0.3, -0.2], 0, 1, 1.3), 0.32]]),
   { id: 'cd-f', kind: 'text', text: V.WALL[0].shown, pos: [-1.85, 1.65, 0.1], height: 0.3, material: 'gold', channel: 3, g: 60 },
-  ...wordSlate('cd-next', [1.7, 0.6, 0.0], [{ text: 'Next: gf04, proof' }, { text: 'prepares GEB ep07, propcalc' }, { text: 'cinema.html#ep07' }], { h: 0.26, lit: 0, ink: 'chalk' }),
+  ...wordSlate('cd-next', [1.7, 0.6, 0.0], [{ text: 'Next: episode 4, proof' }, { text: 'prepares GEB episode 7,' }, { text: 'the propositional calculus' }], { h: 0.26, lit: 0, ink: 'chalk' }),
 ], (l, end) => [
   lab('cf', 'Figure and Ground', [0, -1.6, 0.6], { tone: 'dim', size: 'sm', alpha: end(0.8) }),
 ]);

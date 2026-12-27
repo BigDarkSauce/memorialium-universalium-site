@@ -139,7 +139,7 @@ const coda = set('cd', (l) => [
   floor('cd-floor'),
   ...standingMill([-3.8, 0.2, -0.6], l, { r: 0.8, id: 'cd-millp' }),
   ...words([1.4, 1.2, -0.4], ['theorems = tautologies', 'checking: easy · finding: hard'], { h: 0.26, ink: 'gold' }),
-  ...words([1.4, -0.4, -0.3], ['GEB: cinema.html#ep07  #ep08  #ep04', 'next here: gf05 sets'], { h: 0.2, ink: 'chalk', alphas: [win(l, 8.0, 8.8), win(l, 8.4, 9.2)] }),
+  ...words([1.4, -0.4, -0.3], ['GEB episodes 7, 8 and 4', 'next here: episode 5, sets'], { h: 0.2, ink: 'chalk', alphas: [win(l, 8.0, 8.8), win(l, 8.4, 9.2)] }),
 ]);
 
 export const SETS2 = { funnel: funnelScene, unprovable, muddy, fold: foldScene, jar: jarScene, beyond, coda };

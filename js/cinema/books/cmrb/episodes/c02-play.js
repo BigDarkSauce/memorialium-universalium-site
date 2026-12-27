@@ -15,6 +15,7 @@
  */
 import { indexOf, part } from '../../../dive-kit.js';
 import { at } from './c02-kit.js';
+import { phonedAt } from './c04-parts.js';
 
 export const HOME = Object.freeze({ pos: [0, 0.7, 10.2], look: [0, 0.2, 0] });
 const home = (t) => at(t, HOME.pos, HOME.look, 7.2);
@@ -33,7 +34,7 @@ const SCRIPT = {
         { at: 19.0, say: 'Lateral inhibition: each cell is dimmed by its brighter neighbours.' },
         { at: 23.4, say: 'Our network, fed a smooth ramp: a dark band below, a bright one above.' },
       ],
-      camera: [home(0), at(6, [0, 3.6, 8.6], [0, -1.2, 0], 7.2), at(13, [0, 3.2, 8.8], [0, -1.0, 0.2], 7.2), at(17, [0.3, 0.9, 9.0], [0.3, 0.6, 0], 7.2), at(26, [0, 0.8, 9.4], [0, 0.4, 0], 7.2), home(30)],
+      camera: phonedAt([home(0), at(6, [0, 3.6, 8.6], [0, -1.2, 0], 7.2), at(13, [0, 3.2, 8.8], [0, -1.0, 0.2], 7.2), at(17, [0.3, 0.9, 9.0], [0.3, 0.6, 0], 7.2), at(26, [0, 0.8, 9.4], [0, 0.4, 0], 7.2), home(30)], [[0, [0.1, -1.6, -2.2], 4.6], [5.3, [-2.5, -1.2, 0.9], 5.2], [10.1, [2.2, -1.4, 0.6], 4.4], [14.9, [0, -0.7, 0], 7.4], [19.7, [0, 0.6, 0], 7.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 14.4, dur: 2.2, stagger: 0.4, lift: 0.5 }],
     },
     {
@@ -47,7 +48,7 @@ const SCRIPT = {
         { at: 21.8, say: 'Nonlocal, nonlinear, and nonstationary as the eye retunes each season.', concept: 'nonlinear, nonlocal, nonstationary' },
         { at: 26.2, say: 'No meter divides inside us: shunting networks do it, as c03 shows.' },
       ],
-      camera: [home(0), at(9, [0.4, 0.8, 9.6], [0.4, 0.3, 0], 7.2), at(22, [0, 0.9, 9.8], [0, 0.6, 0], 7.2), home(30)],
+      camera: phonedAt([home(0), at(9, [0.4, 0.8, 9.6], [0.4, 0.3, 0], 7.2), at(22, [0, 0.9, 9.8], [0, 0.6, 0], 7.2), home(30)], [[0, [-1.8, 0.4, 0], 4.6], [9.7, [1.9, -0.7, 0], 3.4], [14.1, [1.9, 0.3, 0], 3.6], [18.1, [3.1, -0.4, 0], 3.6], [22.5, [2.4, 2.3, -0.6], 5.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 21.9, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our three cloths: reflectances 0.2, 0.5, 0.8', up: 0.86 },
     },
@@ -62,7 +63,7 @@ const SCRIPT = {
         { at: 22.2, say: 'Forty seconds on, forward B→C beats backward B→A: 0.102 against 0.080.' },
         { at: 27.0, say: 'No arrow was built in: the law weighs recent samples more.' },
       ],
-      camera: [home(0), at(6, [0.4, 1.5, 7.6], [0.4, -0.9, 0.3], 7.8), at(24, [0.6, 1.3, 7.8], [0.6, -0.6, 0.2], 7.8), home(32)],
+      camera: phonedAt([home(0), at(6, [0.4, 1.5, 7.6], [0.4, -0.9, 0.3], 7.8), at(24, [0.6, 1.3, 7.8], [0.6, -0.6, 0.2], 7.8), home(32)], [[0, [-0.6, -1.0, 0.4], 5.0], [22.9, [3.45, 0.3, 0], 3.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
       model: { text: 'our model: one pass, w = 1 s, decay 0.5/s, M = 1; film slowed 3×', up: 0.86 },
     },
@@ -77,7 +78,7 @@ const SCRIPT = {
         { at: 23.2, say: 'A mask right after the last item would make errors climb to the end.' },
         { at: 27.8, say: 'So the silence after the list, what does not happen, shapes the past.' },
       ],
-      camera: [home(0), at(8, [-0.4, 1.0, 9.6], [-0.6, 0.8, 0], 7.2), at(14, [1.4, 0.7, 8.2], [2.4, 0.4, 0], 6.8), at(26, [0.6, 0.8, 9.6], [0.6, 0.6, 0], 7.2), home(34)],
+      camera: phonedAt([home(0), at(8, [-0.4, 1.0, 9.6], [-0.6, 0.8, 0], 7.2), at(14, [1.4, 0.7, 8.2], [2.4, 0.4, 0], 6.8), at(26, [0.6, 0.8, 9.6], [0.6, 0.6, 0], 7.2), home(34)], [[0, [-2.02, 1.7, 0], 6.0], [10.1, [3.4, -0.3, 0], 4.8], [23.9, [-2.02, 1.5, 0], 6.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }, { at: 9.6, dur: 1.8, stagger: 0.3 }],
       hold: { at: 32.0, id: 'bells' },
       model: { text: 'our toy: 8 items, 12 trials, decay 0.35/s, M = 2', up: 0.86 },
@@ -92,7 +93,7 @@ const SCRIPT = {
         { at: 18.8, say: 'Of all 729 six-item lists over A, B, C, chaining fails on 696.' },
         { at: 23.4, say: 'The list so far never fails: it never repeats within a list.' },
       ],
-      camera: [home(0), at(7, [0, 3.0, 8.6], [0, -0.8, 0], 7.2), at(18, [0.4, 1.4, 9.4], [0.4, 0.2, 0], 7.2), home(28)],
+      camera: phonedAt([home(0), at(7, [0, 3.0, 8.6], [0, -0.8, 0], 7.2), at(18, [0.4, 1.4, 9.4], [0.4, 0.2, 0], 7.2), home(28)], [[0, [2.3, -1.4, 0.6], 3.6], [5.7, [-1.8, -1.4, 0.9], 4.8], [14.9, [0, 1.4, -0.6], 3.8], [19.5, [0, 1.1, -0.5], 4.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }, { at: 9.8, dur: 2.0, stagger: 0.4, lift: 0.4 }],
     },
     {
@@ -106,7 +107,7 @@ const SCRIPT = {
         { at: 22.0, say: 'New lasting memories never formed; new skills did, unremembered.' },
         { at: 26.4, say: 'Threads can also thin: a trace above its target unlearns.' },
       ],
-      camera: [home(0), at(8, [0, 1.4, 9.2], [0, 0, 0], 7.2), at(18, [0.6, 0.9, 9.6], [0.6, 0.4, 0], 7.2), home(30)],
+      camera: phonedAt([home(0), at(8, [0, 1.4, 9.2], [0, 0, 0], 7.2), at(18, [0.6, 0.9, 9.6], [0.6, 0.4, 0], 7.2), home(30)], [[0, [0, 0.6, 0], 5.9], [18.3, [0, 0.5, -0.2], 5.9], [27.1, [0, 0.4, 0], 5.9]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }, { at: 17.8, dur: 1.8, stagger: 0.3 }],
       model: { text: 'our model: items A, B, C at w = 1 s', up: 0.86 },
     },
@@ -120,7 +121,7 @@ const SCRIPT = {
         { at: 18.8, say: 'Feedback runs top-down, within a region, and out through the world.' },
         { at: 23.2, say: 'This town is a diagram, not a brain: the equation is the claim.' },
       ],
-      camera: [home(0), at(9, [0.2, 0.9, 9.4], [0.2, 0.5, 0], 7.2), at(20, [0, 1.1, 9.8], [0, 0.8, 0], 7.2), home(30)],
+      camera: phonedAt([home(0), at(9, [0.2, 0.9, 9.4], [0.2, 0.5, 0], 7.2), at(20, [0, 1.1, 9.8], [0, 0.8, 0], 7.2), home(30)], [[0, [2.6, -0.3, 0.2], 3.6], [10.3, [-1.8, -0.3, 0], 4.8], [14.9, [0.4, 2.2, -0.5], 5.0], [19.5, [-1.8, -0.3, 0], 4.8], [23.9, [0.4, 2.2, -0.5], 5.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
     },
     {
@@ -133,7 +134,7 @@ const SCRIPT = {
         { at: 16.2, say: 'Ground: Behaviour was. The brain agreed later.' },
         { at: 20.0, say: 'Next: cooperation and competition, the shunting network.' },
       ],
-      camera: [home(0), at(10, [0, 0.9, 9.6], [0, 0.5, 0], 7.2), at(24, [0, 1.0, 10.4], [0, 0.4, 0], 7.2)],
+      camera: phonedAt([home(0), at(10, [0, 0.9, 9.6], [0, 0.5, 0], 7.2), at(24, [0, 1.0, 10.4], [0, 0.4, 0], 7.2)], [[0, [0, 0.3, 0.3], 6.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.6 }],
     },
   ],

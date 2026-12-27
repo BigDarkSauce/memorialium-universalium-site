@@ -118,9 +118,9 @@ const codaScene = set('co', () => [
   ...shelf('co-sh', -1.6, 1.6, 0.7, { z: -0.05, d: 0.34, from: 0 }),
   ...standingCups('co-stem', [0, -0.75, 0], { from: 0, R: 0.85, shade: [0] }),
 ], (l, end) => [
-  lab('g1', 'GEB · the MIU game: cinema.html#ep01', [0, 2.75, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.4) }),
-  lab('g2', 'GEB · meaning and isomorphism: cinema.html#ep02', [0, 2.35, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.8) }),
-  lab('g3', 'GEB · figure and ground: cinema.html#ep03', [0, 1.95, 0.3], { tone: 'gold', size: 'xs', alpha: end(10.2) }),
+  lab('g1', 'GEB episode 1 · the MIU game', [0, 2.75, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.4) }),
+  lab('g2', 'GEB episode 2 · meaning and isomorphism', [0, 2.35, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.8) }),
+  lab('g3', 'GEB episode 3 · figure and ground', [0, 1.95, 0.3], { tone: 'gold', size: 'xs', alpha: end(10.2) }),
   lab('nx', 'next station: induction', [0, -2.15, 0.3], { tone: 'light', size: 'xs', alpha: end(6.6) }),
 ]);
 

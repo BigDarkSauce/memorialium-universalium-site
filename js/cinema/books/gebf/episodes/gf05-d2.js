@@ -72,7 +72,7 @@ export const PLAY = Object.freeze({
       id: 'coda', dur: 10, title: 'Back to the seal',
       beats: [
         { at: 0.4, say: 'The pq reading is such a map: rule to "add one".' },
-        { at: 5.0, say: 'Back to the seal; next station, gf06.' },
+        { at: 5.0, say: 'Back to the seal; next, gf06.' },
       ],
       camera: [cam(0, [0.0, 1.0, 10.4], [0.0, 0.3, 0], 9.5), cam(9, [0.2, 1.2, 10.8], [0.0, 0.3, 0], 9.5)],
       shots: [{ at: 0.4, ...first }],

@@ -177,7 +177,7 @@ const codaSet = set('cd', (l) => [
   ...lever('cd-lv', 0.7, 10, 7),
   ...slate('cd-slate', [2.9, 1.9, -0.4], [{ text: 'tonic ρ + phasic burst' }, { text: 'nucleus basalis → ACh → layer 5' }], { h: 0.18 }),
 ], (l, end) => [
-  lab('nx', 'next station: c10', [0, -1.5, 0.6], { tone: 'gold', size: 'sm', alpha: end(17.8) }),
+  lab('nx', 'next: c10', [0, -1.5, 0.6], { tone: 'gold', size: 'sm', alpha: end(17.8) }),
 ]);
 
 export const SETS_B = Object.freeze({ cycle: cycleSet, crier: crierSet, vigilance: vigSet, coda: codaSet });

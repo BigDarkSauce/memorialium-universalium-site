@@ -39,16 +39,16 @@ const identity = set('id', (l) => {
   const sway = 0.08 * Math.sin(l * 2.3);
   return [
     floor('id-floor'),
-    ...afloat([...plate('id-S', [-2.6, 2.3, -0.5], 'S', V.SCHEMAS.S, { h: 0.15, lit: cur === 0 }), ...plate('id-K', [3.3, 2.3, -0.5], 'K', V.SCHEMAS.K, { h: 0.15, lit: cur === 1 || cur === 3 })]),
+    ...afloat([...plate('id-S', [-2.6, 2.8, -0.5], 'S', V.SCHEMAS.S, { h: 0.15, lit: cur === 0 }), ...plate('id-K', [3.3, 2.8, -0.5], 'K', V.SCHEMAS.K, { h: 0.15, lit: cur === 1 || cur === 3 })]),
     ...afloat(tablet('id-t', [0.2, 0.1, 0], V.ID, { h: 0.18, froms: (i) => i + 1, checked: (i) => l > ID_T[i] + 1.4, lit: (i) => i === cur })),
     post('id-hand-post', [-4.6 + sway, 1.25, 0.6], { material: 'brass', thick: 0.03, over: 0.02, from: 6 }),
     { id: 'id-hand-arm', kind: 'bar', material: 'brass', channel: 2, a: [-4.6 + sway, 1.25, 0.6], b: [-3.6 + sway, 0.75, 0.4], thick: 0.04, g: 40, from: 6 },
     { id: 'id-hand-tip', kind: 'spheres', material: 'brass', channel: 2, points: [[-3.6 + sway, 0.75, 0.4]], radius: 0.07, g: 20, from: 6 },
   ];
 }, (l, end) => [
-  lab('sub1', `S: A = ${V.ID_SUB.S.A}, B = ${V.ID_SUB.S.B}, C = ${V.ID_SUB.S.C}`, [-2.6, 1.65, 0.3], { tone: 'gold', size: 'xs', alpha: end(4.8) * win(l, 4.8, 5.4, 8.2, 8.6) }),
-  lab('sub2', `K: A = ${V.ID_SUB.K2.A}, B = ${V.ID_SUB.K2.B}`, [3.3, 1.65, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 8.8, 9.4, 12.2, 12.6) }),
-  lab('sub4', `K: A = ${V.ID_SUB.K4.A}, B = ${V.ID_SUB.K4.B}`, [3.3, 1.65, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 16.8, 17.4, 19.8, 20.2) }),
+  lab('sub1', `S: A = ${V.ID_SUB.S.A}, B = ${V.ID_SUB.S.B}, C = ${V.ID_SUB.S.C}`, [-2.6, 2.15, 0.3], { tone: 'gold', size: 'xs', alpha: end(4.8) * win(l, 4.8, 5.4, 8.2, 8.6) }),
+  lab('sub2', `K: A = ${V.ID_SUB.K2.A}, B = ${V.ID_SUB.K2.B}`, [3.3, 2.15, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 8.8, 9.4, 12.2, 12.6) }),
+  lab('sub4', `K: A = ${V.ID_SUB.K4.A}, B = ${V.ID_SUB.K4.B}`, [3.3, 2.15, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 16.8, 17.4, 19.8, 20.2) }),
   lab('ok', `checked: ${V.ID_CHECK.ok ? 'every line' : 'faults'}`, [0.2, -1.35, 0.4], { tone: 'gold', size: 'sm', alpha: end(21.4) }),
   lab('hand', 'who chose B = p → p?', [-4.1, 1.55, 0.5], { tone: 'ember', size: 'xs', alpha: end(24.4) }),
 ]);

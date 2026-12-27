@@ -272,7 +272,7 @@ const rebounds = set('ra', (l) => {
     lab('jump', 'arousal I: 1 → 3 at once, J held at 2', [0, 1.4, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 12.6, 13.0) }),
     lab('pr', `printed: ${f3(V.SLIP.printed)}`, [-2.6, SY - 0.6, -0.2], { tone: 'ember', size: 'sm', alpha: win(l, 17.6, 18.2, 25.2, 25.6) }),
     lab('tr', `corrected: ${f3(V.SLIP.truth)}`, [2.6, SY - 0.6, -0.2], { tone: 'gold', size: 'sm', alpha: win(l, 18.0, 18.6, 25.2, 25.6) }),
-    lab('c04', 'as station c04 showed: f(I*) meets y₂, f(I*+J) meets y₁', [0, SY + 0.75, -0.3], { tone: 'light', size: 'xs', alpha: win(l, 18.4, 19.0, 25.2, 25.6) }),
+    lab('c04', 'as c04 showed: f(I*) meets y₂, f(I*+J) meets y₁', [0, SY + 0.75, -0.3], { tone: 'light', size: 'xs', alpha: win(l, 18.4, 19.0, 25.2, 25.6) }),
     lab('field', 'one arousal source, many dipoles: a dipole field', [0, SY + 0.75, -0.3], { tone: 'light', size: 'xs', alpha: win(l, 21.6, 22.2, 25.2, 25.6) }),
     lab('sq', 'before → after the burst ΔI = 2, f(w) = ([w − 1]⁺)²', [0, SY + 0.75, -0.3], { tone: 'light', size: 'xs', alpha: end(25.8) }),
     lab('brk', 'a flood rises slowly; a burst is abrupt and brief', [0, -2.2, 0.9], { tone: 'dim', size: 'xs', alpha: end(30.2) }),

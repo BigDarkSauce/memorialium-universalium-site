@@ -149,14 +149,14 @@ const ring = set('ri', (l) => [
 ], (l, end) => [
   lab('a', '{¬, →}', [-3.4, 2.05, 0.3], { tone: 'gold', size: 'sm', alpha: end(4.8) }),
   lab('b', '{∧, ∨}', [-0.9, 2.05, 0.3], { tone: 'light', size: 'sm', alpha: end(9.0) }),
-  lab('geo', 'GEB: cinema.html#ep04 (geometry)', [-2.2, -0.8, 0.5], { tone: 'gold', size: 'xs', alpha: end(17.6) }),
+  lab('geo', 'GEB episode 4 (geometry)', [-2.2, -0.8, 0.5], { tone: 'gold', size: 'xs', alpha: end(17.6) }),
   lab('euc', 'four postulates: fifth undecided (gf09)', [-2.2, -1.3, 0.5], { tone: 'dim', size: 'xs', alpha: end(22.2) }),
 ]);
 
 const coda = set('cd', (l) => [
   floor('cd-floor'),
   ...door('cd-d', [0, FLOOR_Y, -0.4], ['the mill'], 1 - win(l, 1.0, 4.0), { w: 1.6, H: 2.4 }),
-  ...words([0, -0.5, 0.6], ['complete: every tautology proved', 'next: gf05 sets'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk'] }),
+  ...words([0, -0.5, 0.6], ['complete: every tautology proved', 'next: episode 5, sets'], { h: 0.2, ink: 'chalk', inks: ['gold', 'chalk'] }),
 ]);
 
 const SETS = { keys, godel, ring, coda };
