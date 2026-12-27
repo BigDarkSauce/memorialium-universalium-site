@@ -13,7 +13,7 @@ import * as V from './c16-values.js';
 import * as M from '../../../../core/cmrb/motor.js';
 import * as T from '../../../../core/cmrb/c16-toys.js';
 import * as Au from '../../../../core/cmrb/audio.js';
-import { floor, slate, strike, FY, set, lab, win, every, clamp01, mix, txt, ease, stepOf, circle, chainCams, camAt as cam } from './c16-kit.js';
+import { floor, strike, FY, ownSet as set, lab, win, every, clamp01, mix, txt, ease, stepOf, circle, chainCams, camAt as cam, phonedAt, rod, FT, slateOn } from './c16-kit.js';
 
 const { f1, f2, f3 } = V;
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
@@ -40,7 +40,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: `Phase 3 wrote ${f1(V.PHASE3_MISDIRECTION)}°, from a setup it never recorded.` },
         { at: 33.0, say: 'Clamped elbow, blindfold, tool: right first time in the book\'s runs.' },
       ],
-      camera: [cam(0, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5), cam(18, [0.0, 5.6, 7.0], [0.2, -1.4, -0.4], 9.5), cam(36, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5)],
+      camera: phonedAt([cam(0, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5), cam(18, [0.0, 5.6, 7.0], [0.2, -1.4, -0.4], 9.5), cam(36, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5)], [[0, [-0.8, -1.2, 0.0], 4.6], [8.8, [2.6, 0.3, -2.6], 5.4], [17.2, [-0.8, -1.2, 0.0], 4.6], [25.6, [2.6, 0.3, -2.6], 5.4], [33.0, [-0.8, -1.2, 0.0], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.3, dur: 1.2, stagger: 0.3 }, { at: 29.9, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our arm: segments 0.3, 0.3, stick 0.15, the bare hand\'s inverse kinematics', up: 0.86 },
     },
@@ -55,7 +55,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'The start shapes the sound: coarticulation, speech\'s tool use.' },
         { at: 25.4, say: 'Guenther 2006: error maps in inferior parietal, velocities in motor cortex.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 9.6], [0.0, 0.2, 0], 9.5), cam(15, [0.4, 1.6, 9.4], [0.2, 0.2, 0], 9.5), cam(30, [0.0, 1.4, 9.6], [0.0, 0.2, 0], 9.5)],
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0.0, 0.2, 0], 9.5), cam(15, [0.4, 1.6, 9.4], [0.2, 0.2, 0], 9.5), cam(30, [0.0, 1.4, 9.6], [0.0, 0.2, 0], 9.5)], [[0, [-3.4, -1.0, 0.3], 3.6], [4.6, [1.8, 0.2, 0], 5.2], [17.2, [1.4, 0.9, -0.4], 5.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 8.9, dur: 1.0, stagger: 0.2 }, { at: 17.3, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our regions [0.2, 0.5], [0.4, 0.9], [0.1, 0.3]', up: 0.86 },
     },
@@ -71,7 +71,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'DIVA\'s error maps sit there too, so speech learning suffers.' },
         { at: 29.0, say: 'Lanterns suggest a spotlight map; hearing balances two opposed pans.' },
       ],
-      camera: [cam(0, [0.0, 1.6, 9.6], [0.0, 0.4, 0], 10), cam(16, [-0.4, 1.8, 9.4], [-0.2, 0.4, 0], 10), cam(32, [0.0, 1.6, 9.6], [0.0, 0.4, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.6, 9.6], [0.0, 0.4, 0], 10), cam(16, [-0.4, 1.8, 9.4], [-0.2, 0.4, 0], 10), cam(32, [0.0, 1.6, 9.6], [0.0, 0.4, 0], 10)], [[0, [0, 0.6, 0], 7.0], [17.2, [0, -0.9, 1.2], 4.4], [21.4, [0, 0.8, 0], 7.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.3, dur: 1.2, stagger: 0.3 }, { at: 29.1, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our opponent code: width 0.15 ms, left gain 0.5', up: 0.86 },
     },
@@ -103,7 +103,7 @@ function anglesOf(o) {
   return out;
 }
 /** The part of a tip path covered by fraction s, every third point (always two or more points). */
-const trail = (path, s) => { const n = Math.max(2, Math.round(s * path.length)); const pts = path.slice(0, n).filter((_, i) => i % 3 === 0 || i === n - 1).map((q) => w(q, 0.12)); return pts.length > 1 ? pts : [pts[0], pts[0].map((v, d) => v + (d === 0 ? 1e-3 : 0))]; };
+const trail = (path, s) => { const n = Math.max(2, Math.round(s * path.length)); const pts = path.slice(0, n).filter((_, i) => i % 3 === 0 || i === n - 1).map((q) => w(q, 0)); return pts.length > 1 ? pts : [pts[0], pts[0].map((v, d) => v + (d === 0 ? 1e-3 : 0))]; };
 /** A point at distance len from p along the direction toward q (arm units). */
 const ray = (p, q, len) => { const d = [q[0] - p[0], q[1] - p[1]]; const m = Math.hypot(...d) || 1; return [p[0] + (d[0] / m) * len, p[1] + (d[1] / m) * len]; };
 const TOOL_O = { ...V.ARM, tool: 0.15 }; const BARE_O = { ...V.ARM, tool: 0, target: [0.05, 0.4] };
@@ -111,7 +111,7 @@ const ANG_TOOL = anglesOf(TOOL_O); const ANG_BARE = anglesOf(BARE_O);
 const directSet = set('dm', (l) => {
   const k = stepOf(l, [0, 17.3]); const o = k === 0 ? BARE_O : TOOL_O; const ang = k === 0 ? ANG_BARE : ANG_TOOL; const path = k === 0 ? V.REACH_BARE.path : R.path;
   const s = clamp01((l - (k === 0 ? 4 : 19.5)) / 6); const idx = Math.min(ang.length - 1, Math.round(s * (ang.length - 1)));
-  const arm = armAt(ang[idx], o.tool); const lh = w(o.target);
+  const arm = armAt(ang[idx], o.tool); const lh = w(o.target); lh[2] -= 0.34; // the lighthouse stands just behind the target point
   const first = path.length > 2 ? path[Math.min(path.length - 1, 12)] : path[0];
   return [
     floor('dm-floor', { size: [12, 0.06, 7] }),
@@ -124,15 +124,15 @@ const directSet = set('dm', (l) => {
     { id: 'dm-tower', kind: 'bar', material: 'stone', channel: 1, tint: '#d8d0c0', a: lh, b: [lh[0], lh[1] + 1.4, lh[2]], thick: 0.16, g: 40 },
     { id: 'dm-light', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffd07a', radius: 0.15, points: [[lh[0], lh[1] + 1.55, lh[2]]], g: 16 },
     { id: 'dm-path', kind: 'tubes', material: 'chalk', channel: 3, paths: [trail(path, s)], thick: 0.018, g: 60 },
-    { id: 'dm-line', kind: 'tubes', material: 'chalk', channel: 2, paths: [[w(path[0], 0.13), w(ray(path[0], o.target, 0.16), 0.13)]], thick: 0.008, straight: true, g: 30, alpha: 0.6 },
-    k === 1 && { id: 'dm-dir', kind: 'tubes', material: 'brass', tint: '#ff8a5a', channel: 2, paths: [[w(path[0], 0.15), w(ray(path[0], first, 0.12), 0.15)]], thick: 0.025, straight: true, g: 20, from: 1 },
-    ...slate('dm-sl', [2.6, 0.3, -2.6], [
-      { text: 'spatial direction = T − P(delayed)' },
-      { text: `first step off by ${f2(R.firstMisdirectionDeg)}°`, from: 1 },
-      { text: `path ${f3(R.pathLength)}  vs  straight ${f3(R.straight)}`, from: 1 },
-      { text: `phase3: ${f1(V.PHASE3_MISDIRECTION)}° (setup unrecorded)`, from: 2, ink: 'rust' },
-    ], { h: 0.17 }),
-    strike('dm-x', [2.6, 0.3 - 1.5 * 0.17 * 1.55, -2.6 + 0.06 + 0.12], `phase3: ${f1(V.PHASE3_MISDIRECTION)}° (setup unrecorded)`, 0.17, { from: 2 }),
+    { id: 'dm-line', kind: 'tubes', material: 'chalk', channel: 2, paths: [[w(path[0], 0), w(ray(path[0], o.target, 0.16), 0)]], thick: 0.008, straight: true, g: 30, alpha: 0.6 },
+    k === 1 && { id: 'dm-dir', kind: 'tubes', material: 'brass', tint: '#ff8a5a', channel: 2, paths: [[w(path[0], 0), w(ray(path[0], first, 0.12), 0)]], thick: 0.025, straight: true, g: 20, from: 1 },
+    ...slateOn('dm-sl', [2.6, 0.3, -2.6], [
+      'spatial direction = T − P(delayed)',
+      `first step off by ${f2(R.firstMisdirectionDeg)}°`,
+      `path ${f3(R.pathLength)}  vs  straight ${f3(R.straight)}`,
+      `our earlier notes: ${f1(V.PHASE3_MISDIRECTION)}° (setup unrecorded)`,
+    ], { h: 0.17, from: 0, froms: [0, 1, 1, 2], inks: [undefined, undefined, undefined, 'rust'] }),
+    strike('dm-x', [2.6, 0.3 - 1.5 * 0.17 * 1.6, -2.6 + 0.07 + 0.15], `our earlier notes: ${f1(V.PHASE3_MISDIRECTION)}° (setup unrecorded)`, 0.17, { from: 2, float: 'a line struck through the slate\'s words' }),
   ];
 }, (l, end) => {
   const k = stepOf(l, [0, 17.3]);
@@ -158,20 +158,18 @@ const divaSet = set('dv', (l) => {
     { id: 'dv-gauge', kind: 'tubes', material: 'chalk', channel: 3, paths: [[[-2.7, FY + 1.2, 0.5], [-2.85, FY + 1.05, 0.5], [-2.9, FY + 0.7, 0.5], [-2.8, FY + 0.35, 0.5]]], thick: 0.015, g: 30 },
     // two articulator rulers: the same three target regions as wax bands; a gold bead realises each sound
     ...COLX.flatMap((x, c) => [
+      { id: `dv-bd${c}`, kind: 'slab', material: 'stone', channel: 1, tint: '#2a2730', pos: [x + 0.37, (RY(1) + 0.1 + FT) / 2, RZ - 0.13], size: [1.0, RY(1) + 0.1 - FT, 0.06], g: 90, k: 0.4 },
       { id: `dv-ru${c}`, kind: 'bar', material: 'chalk', channel: 1, a: [x, RY(0), RZ], b: [x, RY(1), RZ], thick: 0.02, g: 30 },
       ...V.REGIONS.map(([a, b], i) => ({ id: `dv-r${c}${i}`, kind: 'bar', material: 'wax', channel: 2, tint: ['#7aa7d8', '#d8a35a', '#8fcf8a'][i], a: [x + 0.25 + 0.22 * i, RY(a), RZ], b: [x + 0.25 + 0.22 * i, RY(b), RZ], thick: 0.07, g: 24, from: 1 })),
       { id: `dv-b${c}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: [[x, RY(c === 0 ? lo : hi), RZ + 0.08]], g: 16 },
       sv > 0.5 && { id: `dv-k${c}`, kind: 'spheres', material: 'gold', channel: 3, tint: '#ffe08a', radius: 0.07, points: (c === 0 ? V.DIVA_LOW : V.DIVA_HIGH).slice(0, Math.min(3, Math.floor(sv + 0.5))).map((v, i) => [x + 0.25 + 0.22 * i, RY(v), RZ + 0.1]), g: 20 },
     ]),
     ...COLX.map((x, c) => txt(`dv-t${c}`, c === 0 ? 'start low' : 'start high', [x + 0.3, RY(0) - 0.35, RZ], { h: 0.16 })),
-    ...slate('dv-sl', [1.1, 2.1, -1.2], [
-      { text: `low:  ${V.DIVA_LOW.map(f1).join(' → ')}`, from: 2 },
-      { text: `high: ${V.DIVA_HIGH.map(f1).join(' → ')}`, from: 2 },
-    ], { h: 0.16 }),
+    ...slateOn('dv-sl', [1.1, 2.1, -1.2], [`low:  ${V.DIVA_LOW.map(f1).join(' → ')}`, `high: ${V.DIVA_HIGH.map(f1).join(' → ')}`], { h: 0.16, from: 2 }),
   ];
 }, (l, end) => [
-  lab('rg', 'wax bands: the three sounds\' target regions', [COLX[1] + 1.4, RY(0.7), RZ], { tone: 'light', size: 'xs', alpha: end(9.2) }),
-  lab('mv', 'each bead moves only into the next band\'s nearest edge', [COLX[1] + 1.4, RY(0.5), RZ], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 21.0, 21.4) }),
+  lab('rg', 'wax bands: the three sounds\' target regions', [1.1, RY(0) - 0.7, RZ + 0.5], { tone: 'light', size: 'xs', alpha: end(9.2) }),
+  lab('mv', 'each bead moves only into the next band\'s nearest edge', [1.1, RY(0) - 1.0, RZ + 0.5], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 21.0, 21.4) }),
   lab('brk', 'speech runs 10 to 15 sounds a second; the potter is slow', [-3.4, FY - 0.25, 1.2], { tone: 'ember', size: 'xs', alpha: end(21.6) }),
 ]);
 
@@ -180,28 +178,30 @@ const BEAM_Y = 2.0; const SINGERS = [-2.0, 2.0];
 const negSet = set('ng', (l) => {
   const out = ease((l - 3.0) / 2.0); const k = stepOf(l, [0, 17.3, 29.1]);
   const rr = ((l * 0.8) % 1) * 1.4;
-  const ring = (x, a, id, tint) => ({ id, kind: 'tubes', material: 'chalk', channel: 2, ...(tint ? { tint } : {}), paths: [circle([x, 0.2, 0.3], 0.3 + rr, 36)], thick: 0.012, g: 40, alpha: a * (1 - rr / 1.4) });
+  const ring = (x, a, id, tint) => ({ id, kind: 'tubes', material: 'chalk', channel: 2, ...(tint ? { tint } : {}), paths: [circle([0, 0, 0], 0.3 + rr, 36).map(([dx, dy]) => [x + dx, 0.36, 0.3 + dy])], thick: 0.012, g: 40, alpha: a * (1 - rr / 1.4), float: 'a sound wave spreading through the air' });
   const bal = (vals, y, id, mat) => ({ id, kind: 'spheres', material: mat, channel: 3, radius: 0.08, points: vals.map((b, i) => [b * 1.6, y, 1.2]), g: 30, from: 1 });
   return [
     floor('ng-floor', { size: [12, 0.06, 5] }),
     { id: 'ng-beam', kind: 'bar', material: 'brass', channel: 1, a: [-3.2, BEAM_Y, 0], b: [3.2, BEAM_Y, 0], thick: 0.06, g: 40 },
+    ...[-3.2, 3.2].flatMap((x, i) => rod(`ng-beam-post${'LR'[i]}`, [x, BEAM_Y - 0.06, 0], { mat: 'brass' })),
     ...SINGERS.map((x, i) => ({ id: `ng-lan${i}`, kind: 'lens', material: 'glass', channel: 2, pos: [x, BEAM_Y - 0.35, 0.1], radius: 0.2, thick: 0.18, g: 40 })),
+    ...SINGERS.map((x, i) => ({ id: `ng-lan${i}-hook`, kind: 'bar', material: 'brass', channel: 1, a: [x, BEAM_Y - 0.06, 0], b: [x, BEAM_Y - 0.16, 0.06], thick: 0.02, g: 8 })),
     ...SINGERS.map((x, i) => ({ id: `ng-fl${i}`, kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.08, points: [[x, BEAM_Y - 0.35, 0.15]], g: 12, alpha: i === 0 ? 1 - out : 1 })),
     ...SINGERS.map((x, i) => ({ id: `ng-s${i}`, kind: 'bar', material: 'stone', channel: 1, tint: '#9a9286', a: [x, FY, 0.3], b: [x, 0.3, 0.3], thick: 0.14, g: 30 })),
     ring(SINGERS[0], 1 - 0.85 * out, 'ng-w0', '#8a8a8a'), ring(SINGERS[1], 1, 'ng-w1'),
     // the opponent read-out under the stage: healthy (glass) and lesioned (gold) for five source directions
     { id: 'ng-scale', kind: 'bar', material: 'chalk', channel: 1, a: [-1.7, -1.05, 1.2], b: [1.7, -1.05, 1.2], thick: 0.015, g: 30, from: 1 },
+    ...[-1.75, 1.75].flatMap((x, i) => rod(`ng-scale-post${'LR'[i]}`, [x, -1.05, 1.2], { from: 1 })),
     bal(V.NEG_HEALTHY, -0.9, 'ng-hb', 'glass'), bal(V.NEG_LESION, -1.2, 'ng-lb', 'gold'),
     { id: 'ng-pans', kind: 'bowl', material: 'brass', channel: 2, pos: [0, 0.9, 0.6], radius: 0.28, depth: 0.1, g: 30, from: 2 },
-    ...slate('ng-sl', [0, 2.8, -1.0], [
-      { text: `ahead: healthy ${f2(V.NEG_HEALTHY[2])},  left cells ×${f1(V.NEGLECT_G)}: ${f2(V.NEG_LESION[2])}`, from: 1 },
-    ], { h: 0.16, from: 1 }),
+    ...rod('ng-pans-stand', [0, 0.8, 0.6], { from: 2 }),
+    ...slateOn('ng-sl', [0, 2.8, -1.0], [`ahead: healthy ${f2(V.NEG_HEALTHY[2])},  left cells ×${f1(V.NEGLECT_G)}: ${f2(V.NEG_LESION[2])}`], { h: 0.16, from: 1 }),
   ];
 }, (l, end) => [
-  lab('lt', 'the parietal beam: a shroud of attention over each stream', [0, BEAM_Y + 0.35, 0], { tone: 'light', size: 'xs', alpha: end(1.0) }),
+  lab('lt', 'the parietal beam: a shroud of attention over each stream', [0, BEAM_Y - 0.6, 0.2], { tone: 'light', size: 'xs', alpha: end(1.0) }),
   lab('ls', 'still singing, no longer heard', [SINGERS[0], 0.75, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 5.0, 5.6, 16.8, 17.2) }),
-  lab('hb', `glass: healthy, sources at ${V.NEG_AZ.join(', ')}°`, [3.4, -0.9, 1.2], { tone: 'light', size: 'xs', alpha: end(17.6) }),
-  lab('lb', 'gold: left cells weakened, every reading pushed right', [3.4, -1.25, 1.2], { tone: 'gold', size: 'xs', alpha: end(18.0) }),
+  lab('hb', `glass: healthy, sources at ${V.NEG_AZ.join(', ')}°`, [0, -1.45, 1.3], { tone: 'light', size: 'xs', alpha: end(17.6) }),
+  lab('lb', 'gold: left cells weakened, every reading pushed right', [0, -1.75, 1.3], { tone: 'gold', size: 'xs', alpha: end(18.0) }),
   lab('brk', 'no spotlight over a map: an opponent balance', [0, 0.4, 1.0], { tone: 'ember', size: 'xs', alpha: end(29.3) }),
 ]);
 

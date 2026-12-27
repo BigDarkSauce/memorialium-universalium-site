@@ -5,9 +5,10 @@ import { A, G, C, P } from './kit.js';
 
 export default P('rf11', 'A rhythm that survives disturbance needs nonlinearity; it is born at a Hopf point and can be pulled into step.',
   'brass pendulums in honey, a metronome\'s kick and friction, a kettle\'s whistle, bonfires passing a blaze', [
-    G('Machines', A('pendulum', 'a linear oscillator losing energy'), A('metronome', 'a cycle kept by kick and friction'), A('plank', 'the shared support that couples the clocks'), A('dial', 'the strength of the kick or the coupling')),
+    G('Machines', A('pendulum', 'a linear oscillator losing energy'), A('metronome', 'a cycle kept by kick and friction'), A('plank', 'the shared support that couples the clocks'), A('dial', 'the strength of the kick or the coupling'), A('lamp', 'a population that is lit while it wins')),
     G('Fire', A('kettle', 'a steady state that begins to sing'), A('bonfire', 'one of three fires passing the blaze'), A('firefly', 'a flashing oscillator pulled into step'), A('ember', 'a fire waiting for its turn'), A('candle', 'a steady flame with no rhythm at all')),
     G('Thick liquids', A('honey', 'damping that kills a swing'), A('water', 'light damping that lets a swing ring')),
+    G('Earth', A('marble', 'a state that only ever loses energy')),
     G('Living crowds', A('flock of starlings', 'many movers falling into one rhythm')),
   ], [
     C('a damped oscillator', 'pendulum', 'honey', 'rf11:pendulums',
@@ -21,5 +22,5 @@ export default P('rf11', 'A rhythm that survives disturbance needs nonlinearity;
     C('phase locking', 'plank', 'wood', 'rf11d2:plank',
       ['phase locking', 'metronomes on a shared plank', 'rf11d2.plank', 'With Δω beyond 2K the arms never lock and a chalk "slip" mark appears every 2.81 time units.']),
     C('a synchronising crowd', 'firefly', 'light', 'rf11d2:fireflies',
-      ['a synchronising crowd', 'fireflies on one tree', 'rf11d2.fireflies', 'With Δω beyond 2K the arms never lock and a chalk "slip" mark appears every 2.81 time units.']),
+      ['a synchronising crowd', 'fireflies on one tree', 'rf11d2.fireflies', 'Real fireflies reset their phase at each neighbour\'s flash, a pulse and not the smooth sine pull of the model; and a crowd of identical flies would flash as one, so only the spread of their rates keeps r below 1.']),
   ]);

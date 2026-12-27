@@ -197,7 +197,7 @@ const race = set('rc', (l) => {
 }, (l, end) => {
   const st = raceState(l); const x = Math.max(...st.xs);
   return [
-    lab('n', `${st.n} channel${st.n > 1 ? 's' : ''}: x = ${f3(x)}`, [(RC.x0 + RC.x1) / 2, 0.95, 0.6], { tone: x > V.RACE_P.G ? 'gold' : 'light', size: 'sm', alpha: end(1.8) }),
+    lab('n', `${st.n} channel${st.n > 1 ? 's' : ''}: x = ${f3(x)}`, [RC.x0 + 0.7, 1.25, 0.6], { tone: x > V.RACE_P.G ? 'gold' : 'light', size: 'sm', alpha: end(1.8) }),
     lab('g', `spout G = ${V.RACE_P.G}`, [RC.x1 + 0.45, levelY(V.RACE_P.G / RMAX) + 0.1, 0.6], { tone: 'light', size: 'xs', alpha: end(2.2), align: 'left' }),
     lab('rk', `RK4 agrees: ${V.RACE_RK4.map(f3).join(', ')}`, [2.3, -1.55, 0], { tone: 'dim', size: 'xs', alpha: win(l, 14.6, 15.2, 17.0, 17.6) }),
     lab('st', 'the eight stall below the spout', [(RC.x0 + RC.x1) / 2, -2.35, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 18.4, 19.0, 21.2, 21.8) }),

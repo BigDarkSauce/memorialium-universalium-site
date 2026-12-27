@@ -10,8 +10,12 @@
 import { floor, slate, strike, FLOOR_Y, set, lab, win, every, clamp, clamp01, mix, hash, txt, ease, textWidth, circle } from './c09-kit.js';
 import { curve } from './c04-parts.js';
 import { at as camAt } from '../../../episodes/ep01-parts.js';
+import { easel, plinth } from './c09-kit.js';
+import { ownSet, rod, FT, phonedAt } from './c12-kit.js';
+import { slateOn } from './c14-kit.js';
 
 export { floor, slate, strike, FLOOR_Y, set, lab, win, every, clamp, clamp01, mix, hash, txt, ease, textWidth, circle, curve, camAt };
+export { easel, plinth, ownSet, rod, FT, phonedAt, slateOn };
 export const FY = FLOOR_Y + 0.04;
 export const sh = (from, to, alpha) => ({ ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}), ...(alpha !== undefined ? { alpha } : {}) });
 export const TIMBER = '#8a5a3a';
@@ -76,3 +80,20 @@ export const chainCams = (scenes) => scenes.map((s, i) => {
   if (i === 0) return s; const last = scenes[i - 1].camera.at(-1); const [first, ...rest] = s.camera;
   return { ...s, camera: [{ ...last, at: 0 }, { ...first, at: Math.max(first.at, 3.5) }, ...rest] };
 });
+
+/** The plot board standing on a wooden easel (c09) whose ledge carries its lower edge: same map, same pieces, plus the easel. */
+export function plotOn(id, c, w, h, xr, yr, o = {}) {
+  const p = plot(id, c, w, h, xr, yr, o);
+  return { map: p.map, pieces: [...p.pieces, ...easel(`${id}-ez`, { x: [c[0] - w / 2, c[0] + w / 2], y: [c[1] - h / 2, c[1] + h / 2], z: c[2] - 0.02, d: 0.08, floorY: FT, ...sh(o.from, o.to) })] };
+}
+/**
+ * A hanger for a bell (or anything hung by its top): an iron post from the floor beside it (side: x offset of the post) and an
+ * arm over its top, so the hung thing's crown rests under the arm.
+ */
+export function hanger(id, top, { side = -0.7, z = top[2], from, to } = {}) {
+  const y = top[1] + 0.035; const px = top[0] + side; const s = sh(from, to);
+  return [
+    ...rod(`${id}-post`, [px, y - 0.03, z], { from, to }),
+    { id: `${id}-arm`, kind: 'bar', material: 'iron', channel: 1, a: [px, y, z], b: [top[0] + 0.06 * Math.sign(-side || 1), y, z], thick: 0.03, g: 16, ...s },
+  ];
+}

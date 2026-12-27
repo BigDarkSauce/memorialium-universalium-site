@@ -24,7 +24,7 @@ export const YOKE_HOLD = Object.freeze({
   title: 'Your turn: one drum for three sledges',
   goal: 'Set the tracks and the GO gain so every sledge is halfway home by 0.30, no sledge runs faster than 5, and one track is at least twice another.',
   start: Object.freeze({ d1: 1, d2: 2, d3: 3, g: 4 }),
-  camera: Object.freeze({ pos: [1.3, 3.0, 9.4], look: [1.1, -0.4, -0.7] }),
+  camera: Object.freeze({ pos: [1.3, 3.0, 9.4], look: [1.1, -0.4, -0.7], phone: Object.freeze({ look: [0.4, -1.3, -0.2], span: 6.4 }) }),
   dials: Object.freeze([
     Object.freeze({ id: 'd1', label: 'track 1', min: 0.5, max: 3, step: 0.25 }),
     Object.freeze({ id: 'd2', label: 'track 2', min: 0.5, max: 3, step: 0.25 }),
@@ -55,7 +55,7 @@ export const YOKE_HOLD = Object.freeze({
     const r = holdRun(s); const tau = (time * 0.5) % 2.2;
     return [
       { id: 'ht', text: `t = ${f2(tau)} · each has covered ${f2(1 - V.left(s.g, tau))}`, at: [-1.0, FY + 1.05, 1.5], tone: 'gold', size: 'sm' },
-      { id: 'hf', text: `toy: x_i = d_i e^(−g t²/2) · halfway at √(2 ln 2/g) · peak ${V.f3(V.E_HALF)} d_i √g at 1/√g`, at: [-1.2, FY + 2.05, -1.2], tone: 'light', size: 'xs' },
+      { id: 'hf', text: `toy: xᵢ = dᵢ e^(−g t²/2) · halfway at √(2 ln 2/g) · peak ${V.f3(V.E_HALF)} dᵢ √g at 1/√g`, at: [-1.2, FY + 2.05, -1.2], tone: 'light', size: 'xs' },
       { id: 'hp', text: `peaks ${r.peaks.map(f2).join(', ')} (limit 5)`, at: [YK.DRUM[0], FY + 1.25, 0], tone: 'light', size: 'xs' },
     ];
   },

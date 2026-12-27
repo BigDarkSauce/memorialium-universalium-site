@@ -14,6 +14,7 @@
  */
 import { indexOf, part } from '../../../dive-kit.js';
 import * as V from './c16-values.js';
+import { phonedAt } from './c04-parts.js';
 
 const { f0, f1, f2, f3 } = V;
 const at = (t, pos, look, span = 10) => ({ at: t, pos, look, span });
@@ -40,7 +41,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'Each arm gets a full copy; a river would halve its water.' },
         { at: 24.8, say: 'Hearing has fewer data than seeing: sounds never stand still.' },
       ],
-      camera: [at(0, [0.0, 4.6, 7.4], [0.0, -1.0, -0.4], 10.5), at(12, [-1.2, 3.4, 8.2], [-0.8, -0.6, 0], 10.5), at(28, [1.0, 3.2, 8.4], [0.6, -0.5, 0], 10.5)],
+      camera: phonedAt([at(0, [0.0, 4.6, 7.4], [0.0, -1.0, -0.4], 10.5), at(12, [-1.2, 3.4, 8.2], [-0.8, -0.6, 0], 10.5), at(28, [1.0, 3.2, 8.4], [0.6, -0.5, 0], 10.5)], [[0, [0, -1.4, -1.0], 6.0], [4.6, [-2.9, -1.2, 0.2], 4.0], [8.8, [2.9, -0.9, 0.0], 4.0], [13.2, [0, -0.6, -3.4], 5.8], [21.4, [0, -1.4, -0.6], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.4, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -54,7 +55,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'The frame grows for years: the threads must keep re-tightening.' },
         { at: 24.8, say: 'And sound arrives in head coordinates, not on a slate.' },
       ],
-      camera: [at(0, [-0.6, 1.4, 9.6], [-0.6, 0.2, 0], 10), at(14, [0.6, 1.8, 9.4], [0.4, 0.2, 0], 10), at(28, [0.0, 1.4, 9.8], [0.0, 0.2, 0], 10)],
+      camera: phonedAt([at(0, [-0.6, 1.4, 9.6], [-0.6, 0.2, 0], 10), at(14, [0.6, 1.8, 9.4], [0.4, 0.2, 0], 10), at(28, [0.0, 1.4, 9.8], [0.0, 0.2, 0], 10)], [[0, [-2.5, 0.6, -0.2], 4.6], [13.0, [2.6, 0.5, 0], 4.4], [17.2, [-2.1, 0.4, -0.2], 4.8], [21.4, [-2.5, 0.6, -0.2], 5.0], [24.8, [2.6, 0.6, 0], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.4, stagger: 0.3 }, { at: 17.4, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -69,7 +70,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.6, say: `Eight cosine cells, movement ${V.MOVE8}°: the vote says ${f2(V.POP8.angleDeg)}°.` },
         { at: 29.8, say: 'At T = P the wire goes slack: a Where match silences.' },
       ],
-      camera: [at(0, [0.0, 1.2, 9.8], [0.0, 0.2, 0], 10), at(16, [-0.4, 1.6, 9.6], [-0.2, 0.3, 0], 10), at(34, [0.4, 1.4, 9.8], [0.2, 0.2, 0], 10)],
+      camera: phonedAt([at(0, [0.0, 1.2, 9.8], [0.0, 0.2, 0], 10), at(16, [-0.4, 1.6, 9.6], [-0.2, 0.3, 0], 10), at(34, [0.4, 1.4, 9.8], [0.2, 0.2, 0], 10)], [[0, [-0.6, -0.9, 0.8], 7.2], [4.6, [2.0, 1.25, -1.5], 4.2], [13.0, [-3.0, -0.6, 0.8], 4.4], [18.8, [-1.8, 0.9, -1.2], 3.8], [29.8, [3.0, 0.0, 0.2], 4.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.4, dur: 1.4, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -86,7 +87,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 34.0, say: 'No yoke binds the sledges: only the shared drum speed, a signal.' },
         { at: 37.6, say: 'Your turn: set the tracks and the GO signal.' },
       ],
-      camera: [at(0, [0.4, 2.6, 8.0], [0.4, -0.5, -0.6], 9.5), at(20, [0.0, 2.4, 8.3], [0.2, -0.4, -0.6], 9.5), at(42, [0.4, 2.6, 8.0], [0.4, -0.5, -0.6], 9.5)],
+      camera: phonedAt([at(0, [0.4, 2.6, 8.0], [0.4, -0.5, -0.6], 9.5), at(20, [0.0, 2.4, 8.3], [0.2, -0.4, -0.6], 9.5), at(42, [0.4, 2.6, 8.0], [0.4, -0.5, -0.6], 9.5)], [[0, [0.6, -1.6, 0], 6.4], [4.6, [0.5, 0.8, -2.7], 4.6], [21.4, [0.6, -1.6, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 0.8, stagger: 0.2 }, { at: 9.0, dur: 0.8, stagger: 0.2 }, { at: 13.2, dur: 0.8, stagger: 0.2 }, { at: 17.4, dur: 0.8, stagger: 0.2 }, { at: 21.6, dur: 0.8, stagger: 0.2 }, { at: 25.8, dur: 0.8, stagger: 0.2 }, { at: 34.2, dur: 0.8, stagger: 0.2 }],
       model: { text: `our toy: G = g t, V follows T − P at once; g = ${V.YOKE_G}`, up: 0.86 },
       hold: { at: 40.6, id: 'yoke' },
@@ -103,7 +104,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.6, say: `Noise holds the resonance ${f2(V.HOLD_N)}; silence only ${f2(V.HOLD_S)}: nothing to select.` },
         { at: 29.8, say: 'In the snow, gold is chosen from flakes: no hidden thread.' },
       ],
-      camera: [at(0, [0.0, 1.0, 10.2], [0.0, 0.1, 0], 10.5), at(17, [0.4, 1.2, 10.0], [0.2, 0.1, 0], 10.5), at(34, [0.0, 1.0, 10.2], [0.0, 0.1, 0], 10.5)],
+      camera: phonedAt([at(0, [0.0, 1.0, 10.2], [0.0, 0.1, 0], 10.5), at(17, [0.4, 1.2, 10.0], [0.2, 0.1, 0], 10.5), at(34, [0.0, 1.0, 10.2], [0.0, 0.1, 0], 10.5)], [[0, [-2.1, 0.4, 0.1], 5.6], [17.2, [2.85, 0.35, -0.4], 4.4], [29.8, [-2.0, 0.9, 0.1], 4.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.4, dur: 1.2, stagger: 0.3 }, { at: 30.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our toy: dr/dt = −4r + b(1 − r)(1 + 30r²), θ = 0.5', up: 0.86 },
     },
@@ -119,7 +120,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.6, say: `Shift by 20 Hz: 1020, 1120, 1220 give ${f1(V.DEBOER.pitch)} Hz; our sieve ${f1(V.SIEVE_SHIFT.pitch)}.` },
         { at: 29.8, say: 'Real sieves are fixed; pitch sieves are learned, then held by ART.' },
       ],
-      camera: [at(0, [0.0, 2.2, 9.6], [0.0, 0.0, 0], 10.5), at(17, [0.4, 2.0, 9.6], [0.2, 0.1, 0], 10.5), at(34, [0.0, 2.2, 9.6], [0.0, 0.0, 0], 10.5)],
+      camera: phonedAt([at(0, [0.0, 2.2, 9.6], [0.0, 0.0, 0], 10.5), at(17, [0.4, 2.0, 9.6], [0.2, 0.1, 0], 10.5), at(34, [0.0, 2.2, 9.6], [0.0, 0.0, 0], 10.5)], [[0, [0.2, 0.0, 0], 9.8], [4.6, [0, 2.25, -1.4], 5.4], [8.8, [-0.6, -0.4, 0], 5.4], [17.2, [1.2, 0.1, 0], 7.6], [21.4, [0.4, 0.0, 0], 6.0], [25.6, [1.0, 0.1, 0], 7.0], [29.8, [0.3, 0.3, 0], 9.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 21.6, dur: 1.2, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }, { at: 30.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our sieve: tolerance 0.03 octave, weights n^(−1/2)', up: 0.86 },
     },
@@ -135,7 +136,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.6, say: 'It synchronises with the pitch-and-timbre resonance: heard and recognised together.' },
         { at: 29.6, say: 'Lose the What resonance: heard, not recognised. Auditory agnosia.' },
       ],
-      camera: [at(0, [0.0, 3.6, 8.6], [0.0, -0.3, -0.6], 10.5), at(16, [0.5, 3.3, 8.8], [0.2, -0.3, -0.6], 10.5), at(33, [0.0, 3.6, 8.6], [0.0, -0.3, -0.6], 10.5)],
+      camera: phonedAt([at(0, [0.0, 3.6, 8.6], [0.0, -0.3, -0.6], 10.5), at(16, [0.5, 3.3, 8.8], [0.2, -0.3, -0.6], 10.5), at(33, [0.0, 3.6, 8.6], [0.0, -0.3, -0.6], 10.5)], [[0, [0, -0.9, 0], 6.4], [4.6, [0, 0.2, -2.6], 6.0], [13.0, [0, -1.0, -0.4], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 17.4, dur: 1.2, stagger: 0.3 }],
       model: { text: `our opponent code: width ${V.ITD_S} ms; Woodworth's head`, up: 0.86 },
     },
@@ -148,7 +149,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 13.0, say: 'Ground: babble first, then imitate. The dives go deeper.' },
         { at: 16.6, say: 'Next: c17, working memory, numbers and chunks.' },
       ],
-      camera: [at(0, [0.0, 1.6, 10.4], [0.0, 0.2, 0], 10), at(20, [0.0, 1.2, 11.0], [0.0, 0.3, 0], 10)],
+      camera: phonedAt([at(0, [0.0, 1.6, 10.4], [0.0, 0.2, 0], 10), at(20, [0.0, 1.2, 11.0], [0.0, 0.3, 0], 10)], [[0, [0, 0.5, -0.2], 7.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],

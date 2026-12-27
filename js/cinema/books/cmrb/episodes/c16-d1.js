@@ -13,7 +13,7 @@ import { A, G } from '../palettes/kit.js';
 import * as V from './c16-values.js';
 import * as M from '../../../../core/cmrb/motor.js';
 import * as T from '../../../../core/cmrb/c16-toys.js';
-import { floor, slate, FY, set, lab, win, every, clamp01, mix, hash, ease, plot, polyline, speedPts, stepOf, camAt as cam } from './c16-kit.js';
+import { floor, FY, ownSet as set, lab, win, every, clamp01, mix, hash, ease, plotOn as plot, polyline, speedPts, stepOf, camAt as cam, phonedAt, rod, FT, slateOn, easel, plinth } from './c16-kit.js';
 
 const { f1, f2, f3 } = V;
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
@@ -41,7 +41,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'The book\'s Figure 12.5 reads near 69 and 208: about three.' },
         { at: 29.8, say: 'Honey obeys gravity; the arm obeys dP/dt = G[V]+. Trust the chalk.' },
       ],
-      camera: [cam(0, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10), cam(17, [0.5, 1.3, 9.6], [0.2, 0.05, 0], 10), cam(34, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10), cam(17, [0.5, 1.3, 9.6], [0.2, 0.05, 0], 10), cam(34, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10)], [[0, [-2.4, 0.3, 0.4], 4.4], [4.6, [-2.4, 0.9, -0.6], 4.6], [17.2, [2.5, 0.75, -0.6], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 8.9, dur: 0.8, stagger: 0.2 }, { at: 13.1, dur: 0.8, stagger: 0.2 }, { at: 21.5, dur: 1.0, stagger: 0.2 }, { at: 29.9, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our runs: α = 30, G = 20 t', up: 0.86 },
     },
@@ -58,7 +58,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: `At g = 320 the arm overshoots to ${f3(V.SR_RUNS[3].final[0])}; the opponent channel pulls back.` },
         { at: 33.0, say: 'A ladle cannot show the lag: the curves are laid over it.' },
       ],
-      camera: [cam(0, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10), cam(18, [-0.4, 1.1, 9.6], [-0.2, 0.15, 0], 10), cam(36, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10), cam(18, [-0.4, 1.1, 9.6], [-0.2, 0.15, 0], 10), cam(36, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10)], [[0, [2.1, 0.75, -0.6], 4.8], [8.8, [-2.8, -0.75, 1.4], 4.0], [25.6, [2.1, 0.75, -0.6], 4.8], [33.0, [-2.4, 1.2, 0.6], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 8.9, dur: 0.8, stagger: 0.2 }, { at: 17.3, dur: 0.8, stagger: 0.2 }, { at: 25.7, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our runs: α = 30, G = g t; the toy: α → ∞', up: 0.86 },
     },
@@ -74,7 +74,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'Minimal jerk fixes the whole path first; a switch needs a new plan.' },
         { at: 29.0, say: 'And nothing in its cost says why the second leg runs faster.' },
       ],
-      camera: [cam(0, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10), cam(16, [0.4, 1.3, 9.6], [0.2, 0.05, 0], 10), cam(32, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10), cam(16, [0.4, 1.3, 9.6], [0.2, 0.05, 0], 10), cam(32, [0.0, 1.1, 10.0], [0.0, 0.05, 0], 10)], [[0, [-2.5, 0.0, 0.4], 4.2], [13.0, [2.4, 0.7, -0.6], 4.6], [21.4, [-2.4, 1.0, -0.6], 4.8], [25.6, [2.4, 0.7, -0.6], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.1, dur: 1.0, stagger: 0.2 }, { at: 17.3, dur: 1.0, stagger: 0.2 }, { at: 25.7, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our runs: α = 30, G = 20 t, unit distance; 2.3 read off the book\'s Fig 12.7', up: 0.86 },
     },
@@ -90,7 +90,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'No teacher: the circuit sets its own test and knows the answer.' },
         { at: 29.0, say: 'Later the will replaces the random generator as the GO signal.' },
       ],
-      camera: [cam(0, [0.0, 0.9, 9.8], [0.0, 0.05, 0], 10), cam(16, [0.5, 1.1, 9.6], [0.2, 0.05, 0], 10), cam(32, [0.0, 0.9, 9.8], [0.0, 0.05, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 0.9, 9.8], [0.0, 0.05, 0], 10), cam(16, [0.5, 1.1, 9.6], [0.2, 0.05, 0], 10), cam(32, [0.0, 0.9, 9.8], [0.0, 0.05, 0], 10)], [[0, [-1.4, 0.3, 0.2], 4.2], [13.0, [2.5, 1.0, -0.8], 4.4], [25.6, [-1.4, 0.3, 0.2], 4.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.1, dur: 0.8, stagger: 0.2 }, { at: 21.5, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our law and step ε = 0.5: the book prints no equation', up: 0.86 },
     },
@@ -106,7 +106,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: `A load of ${f1(V.LOAD)} sags it ${f2(-V.SAG_SOFT)}, or only ${f2(-V.SAG_STIFF)}: L/K.` },
         { at: 29.8, say: 'A cerebellum learns the corrections; models state necessary conditions.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 10.0], [0.0, 0.05, 0], 10), cam(17, [-0.4, 1.2, 9.6], [-0.2, 0.05, 0], 10), cam(34, [0.0, 1.0, 10.0], [0.0, 0.05, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.0, 10.0], [0.0, 0.05, 0], 10), cam(17, [-0.4, 1.2, 9.6], [-0.2, 0.05, 0], 10), cam(34, [0.0, 1.0, 10.0], [0.0, 0.05, 0], 10)], [[0, [-2.4, 1.0, 0.3], 4.0], [13.0, [1.9, 0.9, -0.3], 5.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.1, dur: 1.0, stagger: 0.2 }, { at: 21.5, dur: 1.0, stagger: 0.2 }, { at: 25.7, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our springs: K = 2 and 6, load 1.2', up: 0.86 },
     },
@@ -127,6 +127,8 @@ function ladle(id, pos, tilt, o = {}) {
   return [
     { id: `${id}-b`, kind: 'bowl', material: 'brass', channel: 1, pos, radius: 0.3, depth: 0.16, rot: [0, 0, -tilt], g: 40, ...o },
     { id: `${id}-h`, kind: 'bar', material: 'brass', channel: 1, a: [pos[0] - 0.25 * Math.cos(tilt), pos[1] + 0.25 * Math.sin(tilt), pos[2]], b: h, thick: 0.03, g: 20, ...o },
+    // the post whose top carries the handle's end, so the ladle is held, not floating
+    ...rod(`${id}-stand`, [h[0], h[1] - 0.03, pos[2] - 0.05], { mat: 'wood', ...o }),
   ];
 }
 /** A brass cup on the floor filled with honey to fraction c. */
@@ -139,7 +141,7 @@ function honeyCup(id, x, z, c, o = {}) {
 /** A stream of amber drops from a ladle lip to a cup (glass beads tinted honey), thicker with speed v (0..1). */
 function stream(id, a, b, v, o = {}) {
   const n = Math.max(2, Math.round(3 + 9 * clamp01(v)));
-  return { id, kind: 'spheres', material: 'glass', channel: 3, tint: HONEY, radius: 0.025 + 0.035 * clamp01(v), points: Array.from({ length: n }, (_, i) => [mix(a[0], b[0], i / (n - 1)), mix(a[1], b[1], (i / (n - 1)) ** 1.6), a[2]]), g: 30, ...o };
+  return { id, kind: 'spheres', material: 'glass', channel: 3, tint: HONEY, radius: 0.025 + 0.035 * clamp01(v), float: 'a falling stream of honey', points: Array.from({ length: n }, (_, i) => [mix(a[0], b[0], i / (n - 1)), mix(a[1], b[1], (i / (n - 1)) ** 1.6), a[2]]), g: 30, ...o };
 }
 
 // =============================================== velocity profiles 1 ========================================================
@@ -158,11 +160,11 @@ const vp1Set = set('v1', (l) => {
     ...pl.pieces,
     cur('v1-k1', S1, 1, 'chalk'), cur('v1-k2', S2, 1, 'brass', '#ffcf4a', { from: 3 }),
     cur('v1-k3', S1, 2, 'iron', '#c0584a', { from: 4, thick: 0.012 }),
-    ...slate('v1-sl', [-2.6, 2.05, -1.6], [
-      { text: 'dV/dt = α(−V + T − P),  dP/dt = G [V]+' },
-      { text: '(x, V) → (k x, k V):  α(−kV + kx) = k α(−V + x)', from: 1 },
-      { text: '[kV]+ = k [V]+   for every k > 0', from: 2 },
-    ], { h: 0.13 }),
+    ...slateOn('v1-sl', [-2.6, 2.05, -1.6], [
+      'dV/dt = α(−V + T − P),  dP/dt = G [V]+',
+      '(x, V) → (k x, k V):  α(−kV + kx) = k α(−V + x)',
+      '[kV]+ = k [V]+   for every k > 0',
+    ], { h: 0.13, from: 0, froms: [0, 1, 2] }),
   ];
 }, (l, end) => [
   lab('d1', 'distance 1', [-3.2, FY + 1.25, 0.6], { tone: 'light', size: 'xs', alpha: end(1.0) }),
@@ -184,19 +186,19 @@ const vp2Set = set('v2', (l) => {
   const tilt = (k) => 0.3 + 0.9 * ((Math.sin(l * (0.6 + 0.5 * k)) + 1) / 2);
   return [
     floor('v2-floor', { size: [12, 0.06, 5] }),
-    ...[0, 1, 2, 3].flatMap((k) => ladle(`v2-l${k}`, [-4.0 + k * 0.9, 1.6 - k * 0.0, 0.8], tilt(k))),
-    ...honeyCup('v2-c', -2.6, 0.8, 0.5 + 0.2 * Math.sin(l * 0.5)),
+    ...[0, 1, 2, 3].flatMap((k) => ladle(`v2-l${k}`, [-4.3 + k * 1.15, 1.6, 0.8], tilt(k))),
+    ...honeyCup('v2-c', 0.1, 0.8, 0.5 + 0.2 * Math.sin(l * 0.5)),
     ...pl.pieces,
     polyline('v2-toy', pl.map, toyPts, { material: 'chalk', from: 1, thick: 0.03 }),
     ...CURV2.map((run, i) => polyline(`v2-c${i}`, pl.map, norm(run, i), { material: i === 2 ? 'brass' : i === 3 ? 'iron' : 'chalk', tint: TINTS[i], from: 3, thick: 0.016 })),
     { id: 'v2-sr', kind: 'spheres', material: 'gold', channel: 3, radius: 0.05, from: 3, points: V.SR_RUNS.map((r, i) => pl.map(r.SR, 0.08 + 0.05 * i)), g: 30 },
     { id: 'v2-half', kind: 'tubes', material: 'chalk', channel: 2, paths: [[pl.map(0.5, 0), pl.map(0.5, 1.05)]], thick: 0.008, straight: true, g: 30 },
-    ...slate('v2-sl', [-2.8, -0.75, 0.4], [
-      { text: 'SR = t(half) / t(98%)' },
-      { text: 'toy:  x = D0 e^(−g t²/2),  v = g t x', from: 1 },
-      { text: `toy SR = √(ln 2 / ln 50) = ${f3(V.TOY_SR)}`, from: 2 },
-      { text: `full: ${SR_TXT.join(', ')}`, from: 3 },
-    ], { h: 0.13 }),
+    ...slateOn('v2-sl', [-2.8, -0.75, 1.4], [
+      'SR = t(half) / t(98%)',
+      'toy:  x = D₀ e^(−g t²/2),  v = g t x',
+      `toy SR = √(ln 2 / ln 50) = ${f3(V.TOY_SR)}`,
+      `full: ${SR_TXT.join(', ')}`,
+    ], { h: 0.13, from: 0, froms: [0, 1, 2, 3] }),
   ];
 }, (l, end) => [
   lab('ax', 'speed / peak against t / t(98%)', [C2.c[0], C2.c[1] + C2.h / 2 + 0.25, C2.c[2]], { tone: 'light', size: 'xs', alpha: end(1.2) }),
@@ -222,11 +224,11 @@ const vp3Set = set('v3', (l) => {
     polyline('v3-base', pl.map, speedPts(BASE, 0.8), { material: 'chalk', thick: 0.026 }),
     ...SW.map((run, i) => polyline(`v3-s${i}`, pl.map, speedPts(run, 0.8), { material: 'brass', tint: '#ffcf4a', from: 1, thick: 0.012 })),
     polyline('v3-book', pl.map, speedPts(BOOKRUN, 0.8), { material: 'iron', tint: '#ff8a5a', from: 2, thick: 0.022 }),
-    ...slate('v3-sl', [-2.7, 2.15, -1.6], [
-      { text: `peak ratios: ${V.SWITCH.map((s) => f2(s.gain)).join(', ')}` },
-      { text: `book Fig 12.7: 2.3  →  our onset ${f2(V.BOOK_SWITCH.onset)}`, from: 2 },
-      { text: 'minimal jerk: one optimum for the whole path', from: 3 },
-    ], { h: 0.13 }),
+    ...slateOn('v3-sl', [-2.7, 2.15, -1.6], [
+      `peak ratios: ${V.SWITCH.map((s) => f2(s.gain)).join(', ')}`,
+      `book Fig 12.7: 2.3  →  our onset ${f2(V.BOOK_SWITCH.onset)}`,
+      'minimal jerk: one optimum for the whole path',
+    ], { h: 0.13, from: 0, froms: [0, 2, 3] }),
   ];
 }, (l, end) => [
   lab('ax', 'speed against time from the second target: chalk G from zero', [C3.c[0], C3.c[1] + C3.h / 2 + 0.25, C3.c[2]], { tone: 'light', size: 'xs', alpha: end(1.2) }),
@@ -241,7 +243,7 @@ const trialAt = (l) => Math.min(V.VAM1.D.length - 1, Math.max(0, Math.floor((l -
 const vamSet = set('vm', (l) => {
   const k = trialAt(l); const D = l < 9 ? 0 : V.VAM1.D[k]; const tilt = Math.min(0.35, 0.9 * D);
   const le = [PIV[0] - ARM * Math.cos(tilt), PIV[1] + ARM * Math.sin(tilt), PIV[2]]; const re = [PIV[0] + ARM * Math.cos(tilt), PIV[1] - ARM * Math.sin(tilt), PIV[2]];
-  const stroke = Math.sin(l * 6) * 0.15 * (l > 13 && l < 21 ? 1 : 0);
+  const stroke = Math.sin(l * 6) * 0.15 * (l > 13 && l < 21 ? 1 : 0); const cwTop = le[1] + 0.07 + (0.08 + 0.4 * Math.max(0, D)) / 2;
   return [
     floor('vm-floor', { size: [12, 0.06, 5] }),
     { id: 'vm-bench', kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [PIV[0], FY + 0.3, PIV[2]], size: [3.6, 0.6, 1.0], g: 100 },
@@ -249,17 +251,19 @@ const vamSet = set('vm', (l) => {
     { id: 'vm-beam', kind: 'bar', material: 'brass', channel: 1, a: le, b: re, thick: 0.04, g: 40 },
     { id: 'vm-pl', kind: 'bowl', material: 'brass', channel: 2, pos: [le[0], le[1] - 0.35, le[2]], radius: 0.32, depth: 0.1, g: 40 },
     { id: 'vm-pr', kind: 'bowl', material: 'brass', channel: 2, pos: [re[0], re[1] - 0.35, re[2]], radius: 0.32, depth: 0.1, g: 40 },
+    { id: 'vm-pl-cords', kind: 'tubes', material: 'thread', channel: 2, paths: [-1, 1].map((sx) => [[le[0], le[1] - 0.05, le[2]], [le[0] + 0.28 * sx, le[1] - 0.35, le[2]]]), thick: 0.008, straight: true, g: 20 },
+    { id: 'vm-pr-cords', kind: 'tubes', material: 'thread', channel: 2, paths: [-1, 1].map((sx) => [[re[0], re[1] - 0.05, re[2]], [re[0] + 0.28 * sx, re[1] - 0.35, re[2]]]), thick: 0.008, straight: true, g: 20 },
     { id: 'vm-stones', kind: 'spheres', material: 'stone', channel: 2, tint: '#9a9286', radius: 0.08, points: [[le[0], le[1] - 0.28, le[2]], [re[0], re[1] - 0.28, re[2]]], g: 30 },
     { id: 'vm-cw', kind: 'slab', material: 'iron', channel: 2, pos: [le[0] + 0.25, le[1] + 0.07, le[2]], size: [0.12, 0.08 + 0.4 * Math.max(0, D), 0.12], g: 20 },
-    { id: 'vm-file', kind: 'bar', material: 'iron', channel: 3, a: [le[0] + 0.05 + stroke, le[1] + 0.35, le[2] + 0.1], b: [le[0] + 0.55 + stroke, le[1] + 0.25, le[2] + 0.1], thick: 0.03, g: 20, from: 1 },
+    { id: 'vm-file', kind: 'bar', material: 'iron', channel: 3, a: [le[0] + 0.0 + stroke, cwTop + 0.03, le[2]], b: [le[0] + 0.5 + stroke, cwTop + 0.03, le[2]], thick: 0.03, g: 20, from: 1 },
     { id: 'vm-dust', kind: 'cloud', material: 'sand', body: false, g: 120, k: 1, from: 1, points: (j) => [le[0] + 0.2 + (hash(j, 3) - 0.5) * 0.5, FY + 0.62, le[2] + (hash(j, 5) - 0.5) * 0.4] },
-    ...slate('vm-sl', [2.5, 1.0, -0.8], [
-      { text: 'D = z T − k P,   T = P after Now Print' },
-      { text: 'dz/dt = −ε T D  (ours, ε = 0.5)', from: 1 },
-      { text: `z: ${V.VAM1.z.slice(0, 5).map((z) => V.fmtTrim(z)).join(', ')}`, from: 1 },
-      { text: `D: ${V.VAM1.D.slice(0, 5).map((d) => V.fmtTrim(d)).join(', ')}`, from: 1 },
-      { text: `5 postures, k = 0.8:  z → ${f3(V.VAM5.z.at(-1))}`, from: 2 },
-    ], { h: 0.15 }),
+    ...slateOn('vm-sl', [2.5, 1.0, -0.8], [
+      'D = z T − k P,   T = P after Now Print',
+      'dz/dt = −ε T D  (ours, ε = 0.5)',
+      `z: ${V.VAM1.z.slice(0, 5).map((z) => V.fmtTrim(z)).join(', ')}`,
+      `D: ${V.VAM1.D.slice(0, 5).map((d) => V.fmtTrim(d)).join(', ')}`,
+      `5 postures, k = 0.8:  z → ${f3(V.VAM5.z.at(-1))}`,
+    ], { h: 0.15, from: 0, froms: [0, 1, 1, 1, 2] }),
   ];
 }, (l, end) => {
   const k = trialAt(l);
@@ -283,28 +287,33 @@ const platSet = set('pl', (l) => {
   return [
     floor('pl-floor', { size: [12, 0.06, 5] }),
     // the puppet: iron plan rod above, timber arm below on two brass pulleys, a stone in the way, a tell-tale thread
+    ...rod('pl-frame-post', [SH[0] - 0.06, 2.13, SH[2]], { mat: 'wood' }),
+    { id: 'pl-frame-beam', kind: 'bar', material: 'wood', channel: 1, a: [SH[0] - 0.06, 2.1, SH[2] - 0.1], b: [-2.2, 2.1, SH[2] - 0.1], thick: 0.035, g: 20 },
+    { id: 'pl-frame-drop', kind: 'bar', material: 'wood', channel: 1, a: [-2.2, 2.1, SH[2] - 0.1], b: [-2.2, SH[1] + 0.4, SH[2] - 0.1], thick: 0.025, g: 16 },
     { id: 'pl-rod', kind: 'bar', material: 'iron', channel: 1, a: [SH[0], SH[1] + 1.0, SH[2]], b: [planX, SH[1] + 1.0, SH[2]], thick: 0.04, g: 30 },
     { id: 'pl-arm', kind: 'slab', material: 'wax', channel: 1, tint: '#8a5a3a', pos: [(SH[0] + handX) / 2, SH[1] - 0.2, SH[2]], size: [Math.max(0.2, handX - SH[0]), 0.16, 0.16], g: 60 },
     ...[SH[0] + 0.2, -2.2].map((x, i) => ({ id: `pl-pul${i}`, kind: 'gear', material: 'brass', channel: 2, pos: [x, SH[1] + 0.4, SH[2]], radius: 0.18, teeth: 8, angle: planX * 3, thick: 0.08, g: 40 })),
-    { id: 'pl-ropes', kind: 'tubes', material: 'thread', channel: 2, paths: [[[planX, SH[1] + 1.0, SH[2]], [-2.2, SH[1] + 0.55, SH[2]], [handX, SH[1] - 0.12, SH[2]]]], thick: 0.012, straight: true, g: 40 },
+    { id: 'pl-ropes', kind: 'tubes', material: 'thread', channel: 2, paths: [[[planX, SH[1] + 0.95, SH[2]], [-2.2, SH[1] + 0.55, SH[2]], [handX, SH[1] - 0.12, SH[2]]]], thick: 0.012, straight: true, g: 40 },
     { id: 'pl-stone', kind: 'slab', material: 'stone', channel: 1, tint: '#8d8679', pos: [STONE_X, SH[1] - 0.25, SH[2]], size: [0.3, 0.7, 0.5], g: 60 },
+    ...plinth('pl-stone-plinth', STONE_X, SH[2], SH[1] - 0.6, { radius: 0.14, floorY: FT }),
     { id: 'pl-tell', kind: 'tubes', material: 'thread', channel: 3, tint: '#e8c25a', paths: [[[handX, SH[1] - 0.12, SH[2] + 0.1], [handX, SH[1] + 1.4, SH[2] + 0.1]]], thick: 0.01, straight: true, g: 30, from: 0 },
     // FLETE: a joint held between two springs
-    { id: 'pl-wl', kind: 'bar', material: 'iron', channel: 1, a: [JX - SPAN - 0.1, JY - 0.4, 0.3], b: [JX - SPAN - 0.1, JY + 0.4, 0.3], thick: 0.06, g: 20, from: 1 },
-    { id: 'pl-wr', kind: 'bar', material: 'iron', channel: 1, a: [JX + SPAN + 0.1, JY - 0.4, 0.3], b: [JX + SPAN + 0.1, JY + 0.4, 0.3], thick: 0.06, g: 20, from: 1 },
-    spring('pl-sa', [JX + SPAN + 0.1, JY, 0.3], [jx, JY, 0.3], K, { from: 1 }), spring('pl-sb', [JX - SPAN - 0.1, JY, 0.3], [jx, JY, 0.3], K, { from: 1 }),
+    { id: 'pl-wl', kind: 'bar', material: 'iron', channel: 1, a: [JX - SPAN - 0.1, FT, 0.3], b: [JX - SPAN - 0.1, JY + 0.4, 0.3], thick: 0.06, g: 20, from: 1 },
+    { id: 'pl-wr', kind: 'bar', material: 'iron', channel: 1, a: [JX + SPAN + 0.1, FT, 0.3], b: [JX + SPAN + 0.1, JY + 0.4, 0.3], thick: 0.06, g: 20, from: 1 },
+    spring('pl-sa', [JX + SPAN + 0.03, JY, 0.3], [jx, JY, 0.3], K, { from: 1 }), spring('pl-sb', [JX - SPAN - 0.03, JY, 0.3], [jx, JY, 0.3], K, { from: 1 }),
     { id: 'pl-j', kind: 'spheres', material: 'brass', channel: 3, radius: 0.12, points: [[jx, JY, 0.3]], g: 20, from: 1 },
+    { id: 'pl-load-cord', kind: 'tubes', material: 'thread', channel: 2, paths: [[[jx, JY - 0.1, 0.3], [jx, JY - 0.42, 0.3]]], thick: 0.008, straight: true, g: 16, from: 3 },
     { id: 'pl-load', kind: 'spheres', material: 'stone', channel: 3, tint: '#9a9286', radius: 0.14, points: [[jx, JY - 0.55, 0.3]], g: 20, from: 3 },
-    ...slate('pl-sl', [1.9, 1.85, -0.9], [
-      { text: 'x = (a − b)/(a + b),   K = a + b' },
-      { text: `x = ${f1(V.FLETE_X)}:  (${f2(V.FLETE_SOFT.a)}, ${f2(V.FLETE_SOFT.b)}) or (${f2(V.FLETE_STIFF.a)}, ${f2(V.FLETE_STIFF.b)})`, from: 2 },
-      { text: `load ${f1(V.LOAD)}:  sag ${f2(-V.SAG_SOFT)} or ${f2(-V.SAG_STIFF)}  (L/K)`, from: 3 },
-    ], { h: 0.15, from: 1 }),
+    ...slateOn('pl-sl', [1.9, 1.85, -0.9], [
+      'x = (a − b)/(a + b),   K = a + b',
+      `x = ${f1(V.FLETE_X)}:  (${f2(V.FLETE_SOFT.a)}, ${f2(V.FLETE_SOFT.b)}) or (${f2(V.FLETE_STIFF.a)}, ${f2(V.FLETE_STIFF.b)})`,
+      `load ${f1(V.LOAD)}:  sag ${f2(-V.SAG_SOFT)} or ${f2(-V.SAG_STIFF)}  (L/K)`,
+    ], { h: 0.15, from: 1, froms: [1, 2, 3] }),
   ];
 }, (l, end) => {
   const { planX, handX } = pp(l);
   return [
-    lab('opv', 'OPV: the plan, area 4', [planX, SH[1] + 1.3, SH[2]], { tone: 'gold', size: 'xs', alpha: end(1.0) }),
+    lab('opv', 'OPV: the plan, area 4', [planX, SH[1] + 1.3, SH[2]], { tone: 'gold', size: 'xs', alpha: win(l, 1.0, 1.6, 12.6, 13.0) }),
     lab('ppv', planX > handX + 0.05 ? 'PPV: where the hand really is, area 5' : 'hand on the plan', [handX, SH[1] - 0.55, SH[2] + 0.4], { tone: 'light', size: 'xs', alpha: end(5.0) }),
     lab('st', 'the same planned path at any speed and load', [2.3, FY + 0.6, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 13.4, 14.0, 17.0, 17.4) }),
     lab('brk', 'no wax mould learns here: a cerebellum would retune the ropes', [-1.6, FY + 0.6, 1.2], { tone: 'ember', size: 'xs', alpha: end(30.0) }),
