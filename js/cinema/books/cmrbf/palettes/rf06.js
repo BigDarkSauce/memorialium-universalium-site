@@ -19,9 +19,9 @@ export default P('rf06', 'A list of numbers is an arrow, and comparing arrows by
     C('normalisation and the shunting bound', 'mercury', 'mercury', 'rf06:tray',
       ['normalisation and the shunting bound', 'mercury shared among jars on one tray', 'rf06.tray', 'An empty pour: with all inputs zero the shares are undefined, and the jars stay empty while the formula 0/0 is crossed out; the network simply rests at zero.']),
     C('the fuzzy AND', 'stencil', 'light', 'rf06d2:stencils',
-      ['the fuzzy AND', 'two brass stencils over a lamp', 'rf06d2.stencils', 'An empty pour: with all inputs zero the shares are undefined, and the jars stay empty while the formula 0/0 is crossed out; the network simply rests at zero.']),
+      ['the fuzzy AND', 'two brass stencils over a lamp', 'rf06d2.stencils', 'Brass stencils pass or block light in steps, but the fuzzy AND takes the smaller of two graded values; a stencil cannot hold a half-open hole as a number can.']),
     C('projection and the population vector', 'thread', 'thread', 'rf06d1:ring',
       ['projection and the population vector', 'ropes from eight posts pulling a brass ring', 'rf06d1.ring', 'One rope is cut on one side (clustered preferences) and the ring drifts off 30 degrees: the readout is biased when the posts are uneven.']),
     C('the aperture problem', 'slit', 'shadow', 'rf06d1:slit',
-      ['the aperture problem', 'a slit over a striped pole', 'rf06d1.slit', 'One rope is cut on one side (clustered preferences) and the ring drifts off 30 degrees: the readout is biased when the posts are uneven.']),
+      ['the aperture problem', 'a slit over a striped pole', 'rf06d1.slit', 'A slit hides motion along the line, but a real eye also tracks the ends of the stripes, which the slit hides here; the true velocity needs a second edge or an end.']),
   ]);

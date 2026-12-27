@@ -8,7 +8,7 @@
  * Rebounds use the COVERAGE set, milliseconds the STUDY set of js/core/cmrb/persistence.js; both are named on screen.
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
-import { set, lab, win, ease, txt, slate, floor, FLOOR_Y, cistern, millraces, stopwatch, plot, flame, cloud, trail, cam } from './c11-kit.js';
+import { set, lab, win, ease, txt, slateOn, floor, FLOOR_Y, FT, cistern, millraces, stopwatch, plot, flame, cloud, trail, cam, phonedAt, chalkBoard, shelf } from './c11-kit.js';
 import * as V from './c11-values.js';
 import { PROOFS as ALL } from './c11-rigor.js';
 
@@ -31,7 +31,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: `Bigger rebound, faster cut: our persistence falls ${f1(V.REAL_DUR[0])} → ${f1(V.REAL_DUR[4])} ms.` },
         { at: 25.6, say: 'The curves flatten: once the gate has settled, longer adds nothing.' },
       ],
-      camera: [cam(0, [0.2, 1.0, 11.6], [0.2, 0.2, 0], 11.5), cam(15, [0.4, 0.9, 11.2], [0.4, 0.2, 0], 11.5), cam(30, [0.2, 1.0, 11.6], [0.2, 0.3, 0], 11.5)],
+      camera: phonedAt([cam(0, [0.2, 1.0, 11.6], [0.2, 0.2, 0], 11.5), cam(15, [0.4, 0.9, 11.2], [0.4, 0.2, 0], 11.5), cam(30, [0.2, 1.0, 11.6], [0.2, 0.3, 0], 11.5)], [[0, [-3.75, -0.6, 0], 4.2], [9.6, [-3.6, 1.15, -0.4], 6.2], [13.6, [3.0, 0.15, -0.4], 5.2], [22.4, [0.65, 2.1, 0], 3.9], [25.8, [3.15, 2.1, 0], 3.9]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'rebounds: set COVERAGE · ms: set STUDY (our model, directions only)', up: 0.86 },
     },
@@ -46,7 +46,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: `So illusory persistence rises, then falls: peak ${f1(V.PEAK.T)} ms at ${f0(V.PEAK.duration)} ms.`, concept: 'rise then fall' },
         { at: 25.6, say: 'Rise is building, fall is habituation; real contours show only the fall.' },
       ],
-      camera: [cam(1.6, [0.0, 1.2, 12.0], [0, 0.0, 0], 12), cam(16, [0.0, 1.0, 11.6], [0, 0.0, 0], 12), cam(32, [0.0, 1.0, 12.0], [0, -0.2, 0], 12)],
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 12.0], [0, 0.0, 0], 12), cam(16, [0.0, 1.0, 11.6], [0, 0.0, 0], 12), cam(32, [0.0, 1.0, 12.0], [0, -0.2, 0], 12)], [[0, [-2.75, 0.3, 0], 5.2], [4.8, [3.05, 0.3, 0], 5.8], [17.8, [3.6, -1.3, -0.3], 4.2], [21.8, [0.05, -1.0, 0.5], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'set STUDY; illusory: 4 of 20 sites, building time 10 ms (our model)', up: 0.86 },
     },
@@ -61,7 +61,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Simple fatigue would shorten after same, but never lengthen after perpendicular.' },
         { at: 25.6, say: 'Gates in both channels, perpendicular opponents, and rebound size setting reset speed.' },
       ],
-      camera: [cam(1.6, [0.0, 1.8, 13.4], [0, 0.4, 0], 13), cam(15, [0.0, 1.6, 13.0], [0, 0.4, 0], 13), cam(30, [0.0, 1.8, 13.4], [0, 0.5, 0], 13)],
+      camera: phonedAt([cam(1.6, [0.0, 1.8, 13.4], [0, 0.4, 0], 13), cam(15, [0.0, 1.6, 13.0], [0, 0.4, 0], 13), cam(30, [0.0, 1.8, 13.4], [0, 0.5, 0], 13)], [[0, [-3.3, 0.0, 0], 4.6], [9.2, [-2.6, 0.2, 0], 5.6], [13.4, [0, 2.75, -0.9], 5.6], [17.6, [4.0, 2.9, -0.4], 4.4], [21.6, [-4.0, 2.4, -0.6], 3.6], [25.8, [0, 0.6, 0], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'gauges: set STUDY, adapter 500 ms, blank 30 ms; z_OFF 0.45, 0.40 illustrative', up: 0.86 },
     },
@@ -76,7 +76,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Speech too: a longer silence turns gray chip into great chip.' },
         { at: 25.6, say: 'Parametric data test each mechanism and their order; the BCS survived.' },
       ],
-      camera: [cam(1.6, [0.0, 1.4, 9.6], [0, 0.0, 0], 10), cam(15, [0.3, 1.2, 9.2], [0.2, 0.0, 0], 10), cam(30, [0.0, 1.4, 9.8], [0, 0.1, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, 0.0, 0], 10), cam(15, [0.3, 1.2, 9.2], [0.2, 0.0, 0], 10), cam(30, [0.0, 1.4, 9.8], [0, 0.1, 0], 10)], [[0, [-0.3, 0.2, 0], 5.0], [13.4, [2.2, 0.9, -0.3], 5.6], [17.6, [-0.3, 0.2, 0], 5.0], [21.6, [0.4, 0.6, 0], 4.8], [26.2, [0.65, 1.1, -0.2], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }],
       model: { text: 'set STUDY; flank competition 0.6, width 1 (our model)', up: 0.86 },
     },
@@ -115,23 +115,25 @@ const realLevel = (l) => {
 const realContours = set('rc', (l) => [
   floor('rc-floor'),
   ...cistern('rc-h', GH, realLevel(l)), ...cistern('rc-v', GV, V.COV.y2),
-  ...slate([-3.6, 1.15, -0.4], [
+  ...slateOn('rc-d', [-3.6, 1.15, -0.4], [
     'z(D) = z* + (z0 − z*)·e^(−(A+I+J)·D)',
     `z0 = AB/(A+I) = ${f3(V.COV.y2)}   z* = AB/(A+I+J) = ${f3(V.COV.y1)}`,
     'rebound = I·(z_OFF − z(D))',
-  ], { h: 0.16, froms: [2, 2, 2], from: 2 }).map((p, i) => ({ ...p, id: `rc-d${i}` })),
-  ...slate([3.0, 0.15, -0.4], [
+  ], { h: 0.16, froms: [2, 2, 2], from: 2 }),
+  ...slateOn('rc-t', [3.0, 0.15, -0.4], [
     ...V.COV_DUR.map((r) => `D = ${r.duration}:  z ${f3(r.yOn)}  rebound ${f3(r.rebound)}`),
     `J = 1, 2, 4:  rebound ${V.COV_J.map((d) => f3(d.rebound)).join(', ')}`,
-  ], { h: 0.15, froms: [3, 3, 3, 3, 3, 4], from: 3 }).map((p, i) => ({ ...p, id: `rc-t${i}` })),
+  ], { h: 0.15, froms: [3, 3, 3, 3, 3, 4], from: 3 }),
+  // the stopwatches stand on one wooden shelf above the tables
+  ...shelf('rc-ws', { x: [-1.0, 5.3], ys: [WY - 0.345], z: 0, d: 0.08, top: WY - 0.3, from: 5 }),
   ...V.DURS.flatMap((D, i) => [
     ...stopwatch(`rc-w${i}`, [WX(i), WY, 0], V.REAL_DUR[i] / 400, { r: 0.34, from: 5 }),
     { id: `rc-wl${i}`, ...txt(`${D} ms: ${f1(V.REAL_DUR[i])}`, [WX(i), WY - 0.55, 0.1], { h: 0.12, ink: 'gold', from: 5 }) },
   ]),
-  { id: 'rc-jp', kind: 'tubes', material: 'brass', channel: 1, paths: [[[GH[0] - 1.0, 0.5, 0.2], [GH[0] - 0.4, 0.5, 0.2], [GH[0] - 0.3, -0.2, 0.2]]], thick: 0.04 + 0.03 * (l >= 17.4 && l < 21.6 ? clamp(Math.floor((l - 17.4) / 1.4), 0, 2) : 0), g: 30, alpha: win(l, 9.0, 9.6, 21.6, 22.2) },
+  { id: 'rc-jp-pipe', kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: [[[GH[0] - 1.0, FT, 0.2], [GH[0] - 1.0, 0.5, 0.2], [GH[0] - 0.4, 0.5, 0.2], [GH[0] - 0.3, -0.2, 0.2]]], thick: 0.04 + 0.03 * (l >= 17.4 && l < 21.6 ? clamp(Math.floor((l - 17.4) / 1.4), 0, 2) : 0), g: 30, alpha: win(l, 9.0, 9.6, 21.6, 22.2) },
 ], (l, end) => [
   lab('h', 'horizontal: flashed', [GH[0], 0.0, 0.6], { tone: 'ember', size: 'xs', alpha: end(1.4) }),
-  lab('v', 'vertical: tonic only', [GV[0], 0.0, 0.6], { tone: 'light', size: 'xs', alpha: end(1.6) }),
+  lab('v', 'vertical: tonic only', [GV[0], -0.35, 0.6], { tone: 'light', size: 'xs', alpha: end(1.6) }),
   lab('dur', l >= 13.2 && l < 17.4 ? `flash D = ${DUR_LABELS[clamp(Math.floor((l - 13.2) / 0.84), 0, 4)]}` : '', [GH[0], 0.35, 0.6], { tone: 'gold', size: 'sm', alpha: win(l, 13.4, 13.8, 17.0, 17.4) }),
   lab('slip', `the study map printed 0.130 for D = 0.5; computed: ${f3(V.COV_DUR[1].rebound)}`, [3.0, -1.5, -0.2], { tone: 'ember', size: 'xs', alpha: win(l, 14.4, 15.0, 21.2, 21.8) }),
   lab('wl', 'stopwatches: persistence after flashes of 10 to 200 ms (our ms)', [WX(2), WY + 0.6, 0], { tone: 'light', size: 'xs', alpha: end(22.6) }),
@@ -148,30 +150,34 @@ function ropeRow(side, alive, l, t0) {
     const drop = on ? 0 : 1.1 * ease((l - t0[i]) / 0.8); const a = on ? 1 : 1 - ease((l - t0[i] - 0.4) / 0.6);
     if (a <= 0.01) return [];
     const x = PX(side, i); const y = BY - drop;
-    return [{ id: `ic-${side}${i}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[x - SP / 2 + 0.02, y, 0], [x, y - 0.05, 0], [x + SP / 2 - 0.02, y, 0]]], thick: 0.03, g: 24, alpha: a }];
+    return [{ id: `ic-${side}-rope${i}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[x - SP / 2 + 0.02, y, 0], [x, y - 0.05, 0], [x + SP / 2 - 0.02, y, 0]]], thick: 0.03, g: 24, alpha: a, ...(drop > 0.001 ? { float: 'a rope segment falling as its bipole is cut' } : side === 'ill' && l >= 9.2 ? { float: 'the illusory contour\'s middle, still held by bipoles that see both flanks' } : {}) }];
   });
 }
 const lostAt = (() => { const t = Array(N9).fill(Infinity); V.EROSION.lost.forEach((ids, s) => ids.forEach((i) => { t[i] = 9.2 + 1.5 * s; })); return t; })();
 const illusory = set('ic', (l) => {
   const s = stepAt(l); const ill = s < 0 ? Array(N9).fill(1) : V.EROSION.steps[s].map((v, i) => (v || lostAt[i] > l ? v : 0));
   const real = Array(N9).fill(l < 9.2 ? 1 : 0);
-  const posts = (side, id) => [0, N9].map((k, j) => ({ id: `ic-${id}p${j}`, kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [PX(side, k) - SP / 2, BY - 0.5, 0], size: [0.3, 1.6, 0.3], g: 40 }));
-  const blades = (side, xs, id) => xs.map((x, j) => ({ id: `ic-${id}b${j}`, kind: 'slab', material: 'iron', channel: 1, pos: [x, BY + 0.05 + 0.3 * win(l, 8.8, 9.4), 0.15], rot: [0, 0, (1 - win(l, 8.8, 9.4)) * Math.PI / 2], size: [0.05, 0.55, 0.3], g: 16 }));
+  // posts from the floor to the rope; each blade on its own iron rod from the floor (all parts of one bridge)
+  const posts = (side) => [0, N9].map((k, j) => ({ id: `ic-${side}-post${j}`, kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [PX(side, k) - SP / 2, (FT + BY + 0.3) / 2, 0], size: [0.3, BY + 0.3 - FT, 0.3], g: 40 }));
+  const blades = (side, xs) => xs.flatMap((x, j) => { const y = BY + 0.05 + 0.3 * win(l, 8.8, 9.4); return [
+    { id: `ic-${side}-blade${j}`, kind: 'slab', material: 'iron', channel: 1, pos: [x, y, 0.15], rot: [0, 0, (1 - win(l, 8.8, 9.4)) * Math.PI / 2], size: [0.05, 0.55, 0.3], g: 16 },
+    { id: `ic-${side}-rod${j}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FT, 0.15], b: [x, y, 0.15], thick: 0.02, g: 12 }]; });
   return [
     floor('ic-floor'),
-    ...posts('real', 'r'), ...posts('ill', 'i'),
+    ...posts('real'), ...posts('ill'),
     ...ropeRow('real', real, l, Array(N9).fill(9.2)),
     ...ropeRow('ill', ill, l, lostAt),
-    ...blades('real', Array.from({ length: N9 }, (_, i) => PX('real', i)), 'r'),
-    ...blades('ill', [PX('ill', 0), PX('ill', N9 - 1)], 'i'),
-    ...plot('ic-pi', [-1.6, -1.75, 0.3], { w: 3.2, h: 1.0, data: V.ILL.map((r) => [r.duration, r.illusory]), xr: [0, 200], yr: [0, 300], from: 5 }),
-    ...plot('ic-pr', [-1.6, -1.75, 0.3], { w: 3.2, h: 1.0, data: V.ILL.map((r) => [r.duration, r.real]), xr: [0, 200], yr: [0, 300], mat: 'iron', beads: false, from: 5 }).slice(1),
-    { id: 'ic-pk', ...txt(`peak ${f1(V.PEAK.T)} ms at ${f0(V.PEAK.duration)} ms`, [0.0, -0.45, 0.35], { h: 0.15, from: 5 }) },
-    ...slate([3.6, -1.3, -0.3], V.FORM.map((v, k) => `${[10, 20, 50][k]} ms: strength ${f3(v)}`), { h: 0.14, from: 4 }).map((p, i) => ({ ...p, id: `ic-f${i}` })),
+    ...blades('real', Array.from({ length: N9 }, (_, i) => PX('real', i))),
+    ...blades('ill', [PX('ill', 0), PX('ill', N9 - 1)]),
+    ...chalkBoard('ic-pb', [0.05, -1.15, 0.5], [3.7, 1.3], { from: 5 }),
+    ...plot('ic-pi', [-1.6, -1.75, 0.57], { w: 3.2, h: 1.0, data: V.ILL.map((r) => [r.duration, r.illusory]), xr: [0, 200], yr: [0, 300], from: 5 }),
+    ...plot('ic-pr', [-1.6, -1.75, 0.57], { w: 3.2, h: 1.0, data: V.ILL.map((r) => [r.duration, r.real]), xr: [0, 200], yr: [0, 300], mat: 'iron', beads: false, from: 5 }).slice(1),
+    { id: 'ic-pk', ...txt(`peak ${f1(V.PEAK.T)} ms at ${f0(V.PEAK.duration)} ms`, [0.0, -0.25, 0.62], { h: 0.15, from: 5 }) },
+    ...slateOn('ic-f', [3.6, -1.3, -0.3], V.FORM.map((v, k) => `${[10, 20, 50][k]} ms: strength ${f3(v)}`), { h: 0.14, from: 4 }),
   ];
 }, (l, end) => [
-  lab('r', `real: rebound at all ${V.SITES.real} sites`, [PX('real', 4), BY + 1.0, 0], { tone: 'light', size: 'xs', alpha: end(1.6) }),
-  lab('i', `illusory: only ${V.SITES.illusory}, at the inducers`, [PX('ill', 4), BY + 1.0, 0], { tone: 'gold', size: 'xs', alpha: end(2.0) }),
+  lab('r', `real: rebound at all ${V.SITES.real} sites`, [PX('real', 4), BY + 1.0, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.6, 2.4, 16.8, 17.2) }),
+  lab('i', `illusory: only ${V.SITES.illusory}, at the inducers`, [PX('ill', 4), BY + 1.0, 0], { tone: 'gold', size: 'xs', alpha: win(l, 2.0, 2.8, 16.8, 17.2) }),
   lab('in', 'unravelling from both ends to the middle', [PX('ill', 4), BY - 0.75, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 10.0, 10.6, 16.6, 17.2) }),
   lab('b', 'building inward from the inducers takes time', [3.6, -0.55, -0.3], { tone: 'light', size: 'xs', alpha: win(l, 18.2, 18.8, 25.2, 25.8) }),
   lab('pl', 'gold: illusory · iron: real (our ms against inducer ms)', [0, -2.25, 0.4], { tone: 'light', size: 'xs', alpha: end(22.4) }),
@@ -187,13 +193,15 @@ const after = set('pa', (l) => {
   return [
     floor('pa-floor'),
     ...millraces('pa', { yH: g.yOn, yV: g.yOff, net: 3 * net, falls: true }),
-    { id: 'pa-ad', kind: 'tubes', material: 'brass', channel: 1, paths: [[[0, 1.9, 0.3], [side * 1.8, 1.5, 0.3], [side * 3.4, 0.4, 0.3]]], thick: 0.05, g: 40, alpha: side ? 1 : 0.2 },
-    ...slate([0, 2.75, -0.4], [
+    // the adapter's feed branches off the tonic pipe (its run at y 0.55, z -0.5) and leans over the reservoir it drains
+    { id: 'pa-ad-pipe', kind: 'tubes', material: 'brass', channel: 1, paths: [[[side * 2.4, 0.61, -0.5], [side * 2.4, 0.95, -0.2], [side * 3.4, 0.4, 0.3]]], thick: 0.05, g: 40, alpha: side ? 1 : 0.2 },
+    ...slateOn('pa-sl', [0, 2.75, -0.9], [
       `z_ON = ${f3(V.PRE_ZON)} at offset (COVERAGE)`,
       ...V.PRE.map((p) => `z_OFF ${f3(p.zOff)}  →  rebound ${f3(p.rebound)}`),
-    ], { h: 0.15, from: 2 }).map((p, i) => ({ ...p, id: `pa-sl${i}` })),
+    ], { h: 0.15, from: 2 }),
+    ...chalkBoard('pa-gb', [-4.0, 2.4, -0.62], [1.6, 1.1], { from: 3 }),
     ...BARS.flatMap(([name, ms], i) => [
-      { id: `pa-b${i}`, kind: 'slab', material: i === 2 ? 'gold' : 'iron', channel: 3, pos: [-4.6 + 0.6 * i, 2.0 + ms / 120 / 2, -0.4], size: [0.4, ms / 120, 0.3], g: 30, from: 3 },
+      { id: `pa-gb-bar${i}`, kind: 'slab', material: i === 2 ? 'gold' : 'iron', channel: 3, pos: [-4.6 + 0.6 * i, 2.0 + ms / 120 / 2, -0.45], size: [0.4, ms / 120, 0.2], g: 30, from: 3 },
       { id: `pa-bt${i}`, ...txt(`${name}: ${f1(ms)} ms`, [3.6, 3.2 - 0.32 * i, -0.4], { h: 0.16, ink: 'gold', from: 3 }) },
     ]),
   ];
@@ -212,11 +220,11 @@ const glowOf = (ms) => clamp(ms / 70, 0.1, 1);
 const spatial = set('ps', (l) => {
   const out = [
     floor('ps-floor'),
-    { id: 'ps-table', kind: 'slab', material: 'stone', channel: 1, tint: '#4a3a2c', pos: [0, TABLE_Y - 0.06, 0], size: [8.0, 0.12, 2.0], g: 160, k: 0.45 },
+    { id: 'ps-table-top', kind: 'slab', material: 'stone', channel: 1, tint: '#4a3a2c', pos: [0, (TABLE_Y + FT) / 2, 0], size: [8.0, TABLE_Y - FT, 2.0], g: 160, k: 0.45 },
     { id: 'ps-candle', kind: 'bar', material: 'wax', channel: 1, a: [CANDLE[0], TABLE_Y, 0], b: [CANDLE[0], CANDLE[1] + 0.55, 0], thick: 0.14, g: 60 },
     { id: 'ps-flame0', ...flame([CANDLE[0], CANDLE[1] + 0.62, 0], { g: 320, h: 0.6, to: 1 }) },
-    { id: 'ps-sw', kind: 'slab', material: 'brass', channel: 1, pos: [3.6, TABLE_Y + 0.12, 0.6], rot: [0, 0, l >= 13.2 && l < 17.4 ? -0.5 : 0.5], size: [0.1, 0.4, 0.1], g: 16 },
-    { id: 'ps-swb', kind: 'slab', material: 'stone', channel: 1, tint: '#2e2b28', pos: [3.6, TABLE_Y + 0.02, 0.6], size: [0.5, 0.1, 0.3], g: 20 },
+    { id: 'ps-sw-lever', kind: 'slab', material: 'brass', channel: 1, pos: [3.6, TABLE_Y + 0.28, 0.6], rot: [0, 0, l >= 13.2 && l < 17.4 ? -0.5 : 0.5], size: [0.1, 0.4, 0.1], g: 16 },
+    { id: 'ps-sw-base', kind: 'slab', material: 'stone', channel: 1, tint: '#2e2b28', pos: [3.6, TABLE_Y + 0.05, 0.6], size: [0.5, 0.1, 0.3], g: 20 },
   ];
   [1, 2, 3, 4].forEach((k) => {
     const di = SHOW[k]; const ms = k === 3 ? V.FLANK_OFF[di] : V.FLANK[di]; const x = flankX(V.FLANK_D[di]);
@@ -225,12 +233,12 @@ const spatial = set('ps', (l) => {
     out.push({ id: `ps-lm${k}`, kind: 'bar', material: 'brass', channel: 1, a: [x, TABLE_Y, 0], b: [x, CANDLE[1] + 0.55, 0], thick: 0.06, g: 20, from: k, to: k + 1 });
     out.push({ id: `ps-t${k}`, ...txt(k === 4 ? 'flank arrives late: the fading wick goes out at once' : `flank at ${V.FLANK_D[di]}: ${f1(ms)} ms${k === 3 ? ' (competition off)' : ''}`, [0.4, 1.0, 0], { h: 0.18, ink: 'gold', from: k, to: k + 1 }) });
   });
-  out.push(...slate([2.2, 1.85, -0.6], [
+  out.push(...slateOn('ps-sl', [2.2, 1.85, -0.6], [
     `on:  ${V.FLANK.map((v) => f1(v)).join(' · ')} ms`,
     `off: ${V.FLANK_OFF.map((v) => f1(v)).join(' · ')} ms`,
-  ], { h: 0.15, from: 3, to: 5 }).map((p, i) => ({ ...p, id: `ps-sl${i}` })));
+  ], { h: 0.15, from: 3, to: 5, floorY: TABLE_Y }));
   out.push({ id: 'ps-sp', ...txt('gray · silence · chip  →  great chip', [0.4, 1.0, 0], { h: 0.2, ink: 'chalk', from: 5, to: 6 }) });
-  out.push(...slate([0.4, 1.1, -0.2], ['duration, luminance: habituation', 'adapters: opponent channels', 'flank distance: spatial competition', 'inducer kind: bipole completion'], { h: 0.16, from: 6 }).map((p, i) => ({ ...p, id: `ps-ls${i}` })));
+  out.push(...slateOn('ps-ls', [0.65, 1.1, -0.2], ['duration, luminance: habituation', 'adapters: opponent channels', 'flank distance: spatial competition', 'inducer kind: bipole completion'], { h: 0.16, from: 6, floorY: TABLE_Y }));
   return out;
 }, (l, end) => [
   lab('c', 'the test boundary: a candle', [CANDLE[0], CANDLE[1] - 0.45, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.2) }),

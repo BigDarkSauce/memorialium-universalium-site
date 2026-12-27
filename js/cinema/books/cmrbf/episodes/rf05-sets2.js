@@ -83,8 +83,8 @@ export function holdLayout(state) {
   const m = readings(state); const xe = R.iterates(O.stepEuler, V.A, m.e, NS); const xr = R.iterates(O.stepRK4, V.A, m.r, NS);
   const one = (id, pos, xs, name, dt, f, st) => [
     ...graph(id, pos, GS, [0, NS], [-1.6, 1.6], [{ fn: curveOf(xs) }, { fn: () => 0 }], { dots: xs.map((x, k) => ({ x: k, y: x })) }).pieces,
-    txt(`${id}-n`, `${name}, dt ${F(dt, 2)}`, [pos[0] - 0.8, pos[1] + GS[1] / 2 + 0.68, pos[2] + 0.08], { h: 0.16, align: 'left' }),
-    txt(`${id}-f`, `× ${F(f, 3)}: ${fate(st, f)}`, [pos[0] - 0.8, pos[1] + GS[1] / 2 + 0.4, pos[2] + 0.08], { h: 0.16, ink: 'gold', align: 'left' }),
+    txt(`${id}-n`, `${name}, dt ${F(dt, 2)}`, [pos[0] - 0.8, pos[1] + GS[1] / 2 + 0.86, pos[2] + 0.08], { h: 0.16, align: 'left' }),
+    txt(`${id}-f`, `× ${F(f, 3)}: ${fate(st, f)}`, [pos[0] - 0.8, pos[1] + GS[1] / 2 + 0.58, pos[2] + 0.08], { h: 0.16, ink: 'gold', align: 'left' }),
   ];
   return [floor('dl-floor'), ...one('dl-e', GE, xe, 'Euler', m.e, m.fe, m.se), ...one('dl-r', GR, xr, 'RK4', m.r, m.fr, m.sr)];
 }

@@ -3,7 +3,7 @@
  * kit derives grains and solid bodies). The millraces move by the dipole run of the COVERAGE set (js/core/cmrb/dipole.js
  * simulate), the gauges by its steady values, and every printed number comes from ./c11-values.js.
  */
-import { set, lab, win, ease, txt, slate, trail, cloud, floor, FLOOR_Y, millraces, cistern, bridge, torch } from './c11-kit.js';
+import { set, lab, win, ease, txt, slateOn, trail, cloud, floor, FLOOR_Y, FT, millraces, cistern, bridgeOn, torch, pedestal, easel, shelf } from './c11-kit.js';
 import { integral, at } from './c04-parts.js';
 import * as V from './c11-values.js';
 
@@ -17,17 +17,22 @@ const TY = -0.75; const FLAME_Y = TY + 0.9;
 const STILL = [4.3, TY, 0];
 const ring = (c, r, n = 14) => Array.from({ length: n }, (_, i) => [c[0] + r * Math.cos((2 * Math.PI * i) / n), c[1] + r * Math.sin((2 * Math.PI * i) / n), c[2] + 0.05]);
 const sketch = (c, r, n = 18) => [Array.from({ length: n + 1 }, (_, i) => [c[0] + r * Math.cos((2 * Math.PI * i) / n), c[1] + 0.8 * r * Math.sin((2 * Math.PI * i) / n), c[2]])];
-const SKETCH = [-2.4, FLAME_Y + 0.2, 0.08];
+const TZ = -0.6; // torches burn in iron brackets on the wall (its face at z -0.85); the sketch is chalked on the wall itself
+const SKETCH = [-2.4, FLAME_Y + 0.2, -0.84];
+const sconce = (p, x, o = {}) => [
+  ...torch(p, [x, TY, TZ], o),
+  { id: `${p}-arm`, kind: 'bar', material: 'iron', channel: 1, a: [x, TY + 0.35, TZ], b: [x, TY + 0.35, -0.85], thick: 0.035, g: 12, ...(o.from !== undefined ? { from: o.from } : {}), ...(o.to !== undefined ? { to: o.to } : {}) },
+];
 
 const cometTail = set('ct', () => [
   floor('ct-floor'),
   { id: 'ct-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#2c2833', pos: [0, 0.3, -0.9], size: [12, 4.4, 0.1], g: 260, k: 0.35 },
-  ...TORCH_X.flatMap((x, k) => torch(`ct-t${k}`, [x, TY, 0], { from: k, to: k + 1 })),
-  ...torch('ct-still', STILL),
-  { id: 'ct-ring', kind: 'spheres', material: 'gold', channel: 3, radius: 0.045, points: ring([STILL[0], FLAME_Y + 0.2, 0], 0.5), g: 60 },
-  ...[1, 2, 3].map((k) => ({ id: `ct-emb${k}`, ...trail('ember', [[TORCH_X[0], FLAME_Y + 0.15, 0.05], [TORCH_X[k] - 0.25, FLAME_Y + 0.15, 0.05]], { g: 520, jitter: 0.5, from: k, to: k + 1 }) })),
-  { id: 'ct-ash', ...trail('ash', [[TORCH_X[0], FLAME_Y + 0.1, 0.05], [TORCH_X[3], FLAME_Y + 0.1, 0.05]], { g: 420, jitter: 0.45, from: 4 }) },
-  { id: 'ct-wind', ...cloud('smoke', [TORCH_X[4] - 1.4, FLAME_Y + 0.2, 0.2], [2.0, 0.9, 0.6], { g: 300, from: 4, to: 5 }) },
+  ...TORCH_X.flatMap((x, k) => sconce(`ct-t${k}`, x, { from: k, to: k + 1 })),
+  ...sconce('ct-still', STILL[0]),
+  { id: 'ct-ring', kind: 'spheres', material: 'gold', channel: 3, radius: 0.045, points: ring([STILL[0], FLAME_Y + 0.2, TZ], 0.5), g: 60, float: 'the outline the still torch holds, drawn in light round its flame' },
+  ...[1, 2, 3].map((k) => ({ id: `ct-emb${k}`, ...trail('ember', [[TORCH_X[0], FLAME_Y + 0.15, TZ + 0.05], [TORCH_X[k] - 0.25, FLAME_Y + 0.15, TZ + 0.05]], { g: 520, jitter: 0.5, from: k, to: k + 1 }) })),
+  { id: 'ct-ash', ...trail('ash', [[TORCH_X[0], FLAME_Y + 0.1, TZ + 0.05], [TORCH_X[3], FLAME_Y + 0.1, TZ + 0.05]], { g: 420, jitter: 0.45, from: 4 }) },
+  { id: 'ct-wind', ...cloud('smoke', [TORCH_X[4] - 1.4, FLAME_Y + 0.2, TZ + 0.2], [2.0, 0.9, 0.6], { g: 300, from: 4, to: 5 }) },
   { id: 'ct-sk3', kind: 'tubes', material: 'chalk', channel: 2, paths: sketch(SKETCH, 0.42), thick: 0.02, g: 50, from: 3, to: 4, alpha: 0.25 },
   { id: 'ct-sk5', kind: 'tubes', material: 'chalk', channel: 2, paths: sketch(SKETCH, 0.42), thick: 0.025, g: 70, from: 5 },
 ], (l, end) => [
@@ -46,28 +51,31 @@ const MAG = [-2.7, -0.5, 0];
 const magnetPath = [[-0.8, 1.2, 0], [-0.8, 0.0, 0], [-0.55, -0.6, 0], [0, -0.8, 0], [0.55, -0.6, 0], [0.8, 0.0, 0], [0.8, 1.2, 0]];
 const filings = (j, n) => {
   const arc = j % 5; const u = (Math.floor(j / 5) + 0.5) / Math.ceil(n / 5); const hgt = 0.25 + 0.22 * arc;
-  return [MAG[0] - 0.8 + 1.6 * u, MAG[1] + 1.3 + hgt * Math.sin(Math.PI * u), 0.05 * Math.sin(j)];
+  return [MAG[0] - 0.8 + 1.6 * u, MAG[1] + 1.3 + hgt * Math.sin(Math.PI * u), -0.09 + 0.02 * Math.sin(j)];
 };
-const BAR_Y = -1.15; const BAR_X = 0.3; const MS = 1 / 110;
+const BAR_Y = -1.15; const BAR_X = 0.3; const MS = 1 / 110; const MZ = 0.12; // the magnet stands in front of the card on a rising jack
 
 const feedbackKeeps = set('fk', (l) => {
   const lift = 0.9 * ease((l - 5.0) / 1.6);
   return [
     floor('fk-floor'),
-    { id: 'fk-mag', kind: 'tubes', material: 'iron', channel: 1, paths: [magnetPath], pos: [MAG[0], MAG[1] + lift, MAG[2]], thick: 0.14, g: 160 },
-    { id: 'fk-capL', kind: 'slab', material: 'iron', channel: 2, tint: '#8a2f2a', pos: [MAG[0] - 0.8, MAG[1] + 1.2 + lift, 0], size: [0.32, 0.18, 0.32], g: 50 },
-    { id: 'fk-capR', kind: 'slab', material: 'iron', channel: 2, pos: [MAG[0] + 0.8, MAG[1] + 1.2 + lift, 0], size: [0.32, 0.18, 0.32], g: 50 },
-    { id: 'fk-card', kind: 'slab', material: 'stone', channel: 1, tint: '#d8cfbd', pos: [MAG[0], MAG[1] + 1.3, -0.15], size: [2.4, 1.6, 0.04], g: 100, k: 0.5 },
+    { id: 'fk-mag-body', kind: 'tubes', material: 'iron', channel: 1, paths: [magnetPath], pos: [MAG[0], MAG[1] + lift, MZ], thick: 0.14, g: 160 },
+    { id: 'fk-mag-capL', kind: 'slab', material: 'iron', channel: 2, tint: '#8a2f2a', pos: [MAG[0] - 0.8, MAG[1] + 1.2 + lift, MZ], size: [0.32, 0.18, 0.32], g: 50 },
+    { id: 'fk-mag-capR', kind: 'slab', material: 'iron', channel: 2, pos: [MAG[0] + 0.8, MAG[1] + 1.2 + lift, MZ], size: [0.32, 0.18, 0.32], g: 50 },
+    ...pedestal('fk-jack', MAG[0], MZ, MAG[1] - 0.8 - 0.145 + lift, { radius: 0.1 }),
+    { id: 'fk-card-sheet', kind: 'slab', material: 'stone', channel: 1, tint: '#d8cfbd', pos: [MAG[0], MAG[1] + 1.3, -0.15], size: [2.4, 1.6, 0.04], g: 100, k: 0.5 },
+    ...easel('fk-card-ez', { x: [MAG[0] - 1.2, MAG[0] + 1.2], y: [MAG[1] + 0.5, MAG[1] + 2.1], z: -0.15, d: 0.04 }),
     { id: 'fk-fil', kind: 'cloud', material: 'ash', body: false, g: 420, k: 0.9, points: filings },
-    ...slate([2.3, 1.0, -0.3], [
+    ...slateOn('fk-sl', [2.3, 1.0, -0.3], [
       `left alone:   ${f2(V.HYST)} ms`,
       `rebound reset:  ${f2(V.REAL50.T)} ms`,
       'gate: z → AB/(A + S); held steady,',
       'a gate is a fixed weight: old results stand',
       'form V1 → V2 → V4 · motion V1 → MT → MST',
-    ], { h: 0.19, froms: [2, 2, 3, 3, 4], from: 2 }).map((p, i) => ({ ...p, id: `fk-sl${i}` })),
-    { id: 'fk-bh', kind: 'slab', material: 'iron', channel: 2, pos: [BAR_X + (V.HYST * MS) / 2, BAR_Y, 0.2], size: [V.HYST * MS, 0.2, 0.22], g: 60, from: 2 },
-    { id: 'fk-br', kind: 'slab', material: 'gold', channel: 2, pos: [BAR_X + (V.REAL50.T * MS) / 2, BAR_Y - 0.4, 0.2], size: [V.REAL50.T * MS, 0.2, 0.22], g: 40, from: 2 },
+    ], { h: 0.19, froms: [2, 2, 3, 3, 4], from: 2 }),
+    ...shelf('fk-bars', { x: [BAR_X - 0.15, BAR_X + 3.3], ys: [BAR_Y - 0.1, BAR_Y - 0.5], z: 0.2, d: 0.22, top: BAR_Y - 0.05, from: 2 }),
+    { id: 'fk-bars-held', kind: 'slab', material: 'iron', channel: 2, pos: [BAR_X + (V.HYST * MS) / 2, BAR_Y, 0.2], size: [V.HYST * MS, 0.2, 0.22], g: 60, from: 2 },
+    { id: 'fk-bars-cut', kind: 'slab', material: 'gold', channel: 2, pos: [BAR_X + (V.REAL50.T * MS) / 2, BAR_Y - 0.4, 0.2], size: [V.REAL50.T * MS, 0.2, 0.22], g: 40, from: 2 },
   ];
 }, (l, end) => [
   lab('loop', 'positive feedback: choose the strongest, then keep it', [MAG[0], 2.55, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 9.0, 9.6) }),
@@ -89,20 +97,20 @@ export const millracesAt = (prefix, t, o = {}) => millraces(prefix, {
 const crosswise = set('cw', (l) => [
   floor('cw-floor'),
   ...millracesAt('cw', simT(l)),
-  ...slate([0, 2.35, -0.4], [
+  ...slateOn('cw-sl', [0, 2.35, -0.9], [
     '1  tonic arousal (end-cut cells)',
     '2  habituative gates',
     '3  perpendicular opponents',
     '4  rectified outputs',
-  ], { h: 0.28, froms: [1, 2, 3, 5], from: 1 }).map((p, i) => ({ ...p, id: `cw-sl${i}` })),
+  ], { h: 0.28, froms: [1, 2, 3, 5], from: 1 }),
 ], (l, end) => {
   const t = simT(l); const net = at(RUN, 'net', t);
   return [
-    lab('h', `horizontal: z = ${f3(at(RUN, 'y1', t))}`, [-3.7, 1.4, 0], { tone: 'ember', size: 'sm', alpha: end(2.0) }),
-    lab('v', `vertical: z = ${f3(at(RUN, 'y2', t))}`, [3.7, 2.1, 0], { tone: 'light', size: 'sm', alpha: end(2.4) }),
+    lab('h', `horizontal: z = ${f3(at(RUN, 'y1', t))}`, [-4.4, 0.3, 0.3], { tone: 'ember', size: 'sm', alpha: end(2.0) }),
+    lab('v', `vertical: z = ${f3(at(RUN, 'y2', t))}`, [4.4, 0.3, 0.3], { tone: 'light', size: 'sm', alpha: end(2.4) }),
     lab('net', `net ${f3(net)}  ${net > 0.005 ? '(horizontal wins)' : net < -0.005 ? '(vertical rebounds)' : '(balanced)'}`, [0, 0.12, 0.3], { tone: net < -0.005 ? 'light' : 'gold', size: 'sm', alpha: end(3.0) }),
     lab('J', at(RUN, 'J', t) > 0 ? 'extra stream J: the horizontal edge' : 'J shut: the edge has moved on', [-4.9, -2.15, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 3.6, 4.2, 29.0, 29.6) }),
-    lab('brk', 'synapses gate by multiplying; channels inhibit; no water is pushed', [0, -2.2, 0.8], { tone: 'dim', size: 'xs', alpha: end(27.4) }),
+    lab('brk', 'synapses gate by multiplying; channels inhibit; no water is pushed', [0, -1.75, 0.8], { tone: 'dim', size: 'xs', alpha: end(27.4) }),
   ];
 });
 
@@ -117,9 +125,10 @@ const reboundLaw = set('rl', (l) => {
   return [
     floor('rl-floor'),
     ...cistern('rl-h', GH, hLv), ...cistern('rl-v', GV, C.y2),
-    ...V.COV_J.map((d, k) => ({ id: `rl-m${k}`, kind: 'bar', material: 'brass', channel: 1, a: [GH[0] - 0.75, levelY(d.y1), 0.56], b: [GH[0] - 0.45, levelY(d.y1), 0.56], thick: 0.02, g: 12, from: 6 })),
-    { id: 'rl-jp', kind: 'tubes', material: 'brass', channel: 1, paths: [[[GH[0] - 1.2, 0.6, 0.2], [GH[0] - 0.4, 0.6, 0.2], [GH[0] - 0.3, -0.2, 0.2]]], thick: 0.05, g: 40, alpha: win(l, 13.2, 13.8, 21.6, 22.2) },
-    ...slate([2.35, 0.55, -0.3], [
+    // brass marks pinned to the horizontal cistern's left wall (its face at GH - 0.7), one per drained level
+    ...V.COV_J.map((d, k) => ({ id: `rl-h-m${k}`, kind: 'bar', material: 'brass', channel: 1, a: [GH[0] - 1.0, levelY(d.y1), 0.4], b: [GH[0] - 0.71, levelY(d.y1), 0.4], thick: 0.02, g: 12, from: 6 })),
+    { id: 'rl-jp-pipe', kind: 'tubes', material: 'brass', channel: 1, paths: [[[GH[0] - 1.25, FT, 0.2], [GH[0] - 1.25, 0.6, 0.2], [GH[0] - 0.4, 0.6, 0.2], [GH[0] - 0.3, -0.2, 0.2]]], thick: 0.05, g: 50, straight: true, alpha: win(l, 13.2, 13.8, 21.6, 22.2) },
+    ...slateOn('rl-sl', [2.35, 0.55, -0.3], [
       'dz/dt = A(B − z) − S·z',
       'rest: 0 = AB − (A + S)·z  ⇒  z = AB/(A + S)',
       `vertical, S = I = ${I}:  z = ${f3(C.y2)}`,
@@ -127,7 +136,7 @@ const reboundLaw = set('rl', (l) => {
       `J on:  ${IJ} × ${f3(C.y1)} = ${f3(C.T1)}  >  ${I} × ${f3(C.y2)} = ${f3(C.T2)}`,
       `J off:  ${I} × ${f3(C.y1)} = ${f3(I * C.y1)}  <  ${f3(I * C.y2)}:  rebound ${f3(C.rebound)}`,
       `J = 2: ${f3(V.COV_J[1].rebound)}   J = 4: ${f3(V.COV_J[2].rebound)}`,
-    ], { h: 0.165, froms: [0, 1, 2, 3, 4, 5, 6], from: 0 }).map((p, i) => ({ ...p, id: `rl-sl${i}` })),
+    ], { h: 0.165, froms: [0, 1, 2, 3, 4, 5, 6], from: 0 }),
   ];
 }, (l, end) => [
   lab('h', 'horizontal', [GH[0], 0.0, 0.6], { tone: 'ember', size: 'xs', alpha: end(1.6) }),
@@ -145,11 +154,9 @@ const resetBlade = set('rb', (l) => {
   const back = win(l, 26.4, 27.8);
   const load = 1 - win(l, 9.4, 10.6) + back; const raise = win(l, 13.8, 15.4) * (1 - back); const cut = win(l, 18.2, 20.2) * (1 - back);
   return [
-    { id: 'rb-floor', kind: 'slab', material: 'stone', channel: 1, tint: '#1f1c22', pos: [0, FLOOR_Y - 0.4, -0.6], size: [11, 0.06, 4.6], g: 160, k: 0.3 },
-    { id: 'rb-bankL', kind: 'slab', material: 'stone', channel: 1, tint: '#5a524a', pos: [-5.0, -1.0, -0.6], size: [1.0, 1.2, 4.0], g: 120, k: 0.4 },
-    { id: 'rb-bankR', kind: 'slab', material: 'stone', channel: 1, tint: '#5a524a', pos: [5.0, -1.0, -0.6], size: [1.0, 1.2, 4.0], g: 120, k: 0.4 },
-    ...bridge('rb-1', { ...B1, load: clamp(load, 0, 1), raise, cut, blades: BLADES }),
-    ...bridge('rb-2', { ...B2, load: 1 }),
+    floor('rb-floor'),
+    ...bridgeOn('rb-1', { ...B1, load: clamp(load, 0, 1), raise, cut, blades: BLADES }),
+    ...bridgeOn('rb-2', { ...B2, load: 1 }),
   ];
 }, (l, end) => [
   lab('b1', 'bridge one: a horizontal boundary', [B1.x0 + 0.4, 1.0, B1.z], { tone: 'gold', size: 'xs', alpha: win(l, 1.6, 2.2, 9.0, 9.6) }),

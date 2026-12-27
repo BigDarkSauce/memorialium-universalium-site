@@ -8,7 +8,7 @@
  */
 import { contour, gatesAt, boundaryAt } from '../../../../core/cmrb/c11-reset.js';
 import { STUDY } from '../../../../core/cmrb/persistence.js';
-import { millraces, bridge, stopwatch, txt, floor, clamp01 } from './c11-kit.js';
+import { millraces, bridgeOn, stopwatch, txt, floor, clamp01, FT } from './c11-kit.js';
 import { f2, f3, f0, PEAK, GRID } from './c11-values.js';
 
 export const START = Object.freeze({ D: 50, J: 1, kind: 0, adapter: 0 });
@@ -20,7 +20,8 @@ export function contourOf(s) {
   const c = contour(paramsOf(s)); if (cache.size > 128) cache.delete(cache.keys().next().value); cache.set(key, c); return c;
 }
 
-const BR = { x0: -2.6, x1: 2.6, y: 2.45, z: -0.7 }; const BLADES = [-1.6, -0.55, 0.55, 1.6];
+// behind the tonic pipe (z -0.5): the posts rise from the floor clear of it
+const BR = { x0: -2.6, x1: 2.6, y: 2.45, z: -1.0 }; const BLADES = [-1.6, -0.55, 0.55, 1.6];
 const WATCH = [-4.6, 2.6, 0.2];
 const RISE = 0.1; // rebound that raises a blade fully (picture scale)
 
@@ -40,12 +41,13 @@ export function apparatus(prefix, s, phase, { ys, spin = 0 } = {}) {
   return [
     floor(`${prefix}-floor`),
     ...millraces(prefix, { yH: yOn, yV: yOff, net: 3 * net, aH: -spin * S1 * yOn, aV: spin * STUDY.I * yOff, jOn }),
-    ...bridge(`${prefix}-br`, { ...BR, strength, cut, raise, blades: ill ? [BLADES[0], BLADES.at(-1)] : BLADES, load: jOn, alpha: built > 0.02 || cut > 0 ? Math.max(0.15, built) : 0.15 }),
-    { id: `${prefix}-fill`, kind: 'slab', material: 'gold', channel: 2, pos: [0, BR.y + 0.22, BR.z - 0.05], size: [4.6, 0.36, 0.04], g: 60, alpha: Math.max(0, built * (1 - cut)) },
-    ...stopwatch(`${prefix}-sw`, WATCH, turn),
-    { id: `${prefix}-tT`, ...txt(`persistence ${f2(c.T)} ms`, [WATCH[0], WATCH[1] - 0.8, WATCH[2] + 0.1], { h: 0.24, ink: 'gold' }) },
-    { id: `${prefix}-tS`, ...txt(`${c.kind} · ${f0(c.duration)} ms · J ${f2(c.J)}`, [WATCH[0], WATCH[1] + 0.85, WATCH[2] + 0.1], { h: 0.19, ink: 'chalk' }) },
-    { id: `${prefix}-tA`, ...txt(c.adapter ? `adapter: ${c.adapter}` : 'no adapter', [WATCH[0], WATCH[1] - 1.15, WATCH[2] + 0.1], { h: 0.19, ink: 'chalk' }) },
+    ...bridgeOn(`${prefix}-br`, { ...BR, strength, cut, raise, blades: ill ? [BLADES[0], BLADES.at(-1)] : BLADES, load: jOn, alpha: built > 0.02 || cut > 0 ? Math.max(0.15, built) : 0.15 }),
+    // the filled-in colour: a gold sheet hung just behind the posts, across the span
+    { id: `${prefix}-fill-sheet`, kind: 'slab', material: 'gold', channel: 2, pos: [0, BR.y + 0.22, BR.z - 0.25], size: [5.6, 0.36, 0.04], g: 60, alpha: Math.max(0, built * (1 - cut)) },
+    ...stopwatch(`${prefix}-sw`, WATCH, turn, { stand: FT }),
+    { id: `${prefix}-tT`, ...txt(`persistence ${f2(c.T)} ms`, [WATCH[0] - 0.75, WATCH[1] - 0.8, WATCH[2] + 0.1], { h: 0.2, ink: 'gold', align: 'left' }) },
+    { id: `${prefix}-tS`, ...txt(`${c.kind} · ${f0(c.duration)} ms · J ${f2(c.J)}`, [WATCH[0] - 0.75, WATCH[1] + 0.85, WATCH[2] + 0.1], { h: 0.19, ink: 'chalk', align: 'left' }) },
+    { id: `${prefix}-tA`, ...txt(c.adapter ? `adapter: ${c.adapter}` : 'no adapter', [WATCH[0] - 0.75, WATCH[1] - 1.15, WATCH[2] + 0.1], { h: 0.19, ink: 'chalk', align: 'left' }) },
   ];
 }
 
@@ -88,5 +90,5 @@ export const HOLD = Object.freeze({
     const say = ph.rest ? 'waiting for the flash' : ph.flash !== undefined ? 'flash on: the horizontal reservoir drains' : ph.after < contourOf(s).T ? 'flash off: the vertical race rebounds, blades rise' : 'the bridge has fallen: persistence is over';
     return [{ id: 'hd-ph', text: say, at: [0, 3.35, -0.7], tone: ph.flash !== undefined ? 'ember' : 'light', size: 'xs' }];
   },
-  camera: Object.freeze({ pos: [1.3, 1.5, 15.4], look: [1.3, 0.7, 0], span: 14 }),
+  camera: Object.freeze({ pos: [1.3, 1.5, 15.4], look: [1.3, 0.7, 0], span: 14, phone: Object.freeze({ look: [-3.6, 2.75, 0], span: 5.0 }) }),
 });

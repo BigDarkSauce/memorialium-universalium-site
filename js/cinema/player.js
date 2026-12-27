@@ -52,6 +52,8 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
   let deepShown = '';
   /** The cards and the model note stay below the object names, however many lines these take (0 while the player is hidden). */
   const measureNames = () => { const h = anchor.textContent ? anchor.offsetHeight : 0; deep.style.setProperty('--cine-names-h', `${h}px`); onNames(h); };
+  // Their height is known only once the player shows, and changes when a font arrives late or the phone turns: the browser tells.
+  const namesWatch = new ResizeObserver(measureNames); namesWatch.observe(anchor);
   words.append(card, anchor, deep, math, caption, heldNote);
 
   // ---- the bar ------------------------------------------------------------------------------------------------
@@ -188,6 +190,6 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
     tick, seek, toggle, play, pause, release, speed, refresh,
     state: () => c,
     show(on) { root.hidden = !on; if (on) measureNames(); },
-    dispose() { document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', swallowSpace); root.replaceChildren(); },
+    dispose() { namesWatch.disconnect(); document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', swallowSpace); root.replaceChildren(); },
   };
 }

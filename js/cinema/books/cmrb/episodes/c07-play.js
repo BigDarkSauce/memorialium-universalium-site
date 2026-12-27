@@ -68,7 +68,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: phonedAt([at(1.5, [0.0, 0.6, 10.0], [0.0, 0.4, 0], 10), at(16, [0.6, 0.6, 9.2], [0.6, 0.4, 0], 9.5), at(30, [0.0, 0.8, 9.8], [0.0, 0.4, 0], 10)], [[0, [-1.95, 0.1, 0], 4.2], [9.6, [1.95, 0.1, 0], 4.2], [18.8, [0, 0.2, 0], 8], [23.2, [1.95, -0.2, 0], 4.2], [27, [1.45, -0.6, 0], 5]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.8, dur: 1.6, stagger: 0.3 }, { at: 23.4, dur: 1.4, stagger: 0.3 }],
-      model: { text: 'our cells: lobes 3 long, 0.5 wide, Γ = 0.2', up: 0.86 },
+      model: { text: 'our cells: lobes 3 long, 0.5 wide, Γ = 0.2', up: 0.76 },
     },
     {
       id: 'end-cuts', dur: 34, title: 'Seesaws at the line end',

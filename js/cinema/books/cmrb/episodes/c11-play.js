@@ -15,7 +15,7 @@
  *   coda            Figure and Ground; next station
  */
 import { indexOf, part } from '../../../dive-kit.js';
-import { cam } from './c11-kit.js';
+import { cam, phonedAt } from './c11-kit.js';
 import { f2, f3, COV, COV_J, ABL, UNRECT, HYST, REAL50, SET_COVERAGE, SET_STUDY, COVERAGE } from './c11-values.js';
 
 /** The tonic input of the COVERAGE set (shown products I · z). */
@@ -38,7 +38,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 23.2, say: 'The eyes\' small jiggles already make such transients in still scenes.' },
         { at: 26.8, say: 'Embers cool by themselves; boundaries are held, and must be cut.' },
       ],
-      camera: [cam(0, [-2.6, 0.9, 8.2], [-2.6, 0.2, 0], 8.5), cam(10, [-0.6, 0.9, 8.4], [-0.6, 0.2, 0], 8.5), cam(20, [0.6, 1.0, 9.0], [0.4, 0.2, 0], 9.5), cam(30, [0.2, 1.0, 9.6], [0.2, 0.2, 0], 10)],
+      camera: phonedAt([cam(0, [-2.6, 0.9, 8.2], [-2.6, 0.2, 0], 8.5), cam(10, [-0.6, 0.9, 8.4], [-0.6, 0.2, 0], 8.5), cam(20, [0.6, 1.0, 9.0], [0.4, 0.2, 0], 9.5), cam(30, [0.2, 1.0, 9.6], [0.2, 0.2, 0], 10)], [[0, [-3.4, -0.1, 0], 4.2], [5.4, [-3.0, 0.0, 0], 4.6], [9.8, [-1.7, 0.1, 0], 5.6], [14.4, [-1.6, 0.2, 0], 5.0], [19.4, [2.4, 0.1, 0], 5.4], [23.8, [-1.6, 0.2, 0], 5.0], [27.0, [0.2, 0.3, 0], 7.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.0, dur: 1.6, stagger: 0.3 }, { at: 9.6, dur: 1.6, stagger: 0.3 }, { at: 14.2, dur: 1.2, stagger: 0.2 }, { at: 18.8, dur: 2.0, stagger: 0.4 }, { at: 23.4, dur: 1.2, stagger: 0.2 }],
     },
     {
@@ -52,7 +52,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'A boundary system blind to motion would break the Embedding Constraint.' },
         { at: 25.4, say: 'Form and motion streams part ways at the next station.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 8.8], [0, 0.2, 0], 9.5), cam(14, [0.4, 0.9, 8.4], [0.3, 0.2, 0], 9.5), cam(28, [0.2, 1.0, 9.0], [0.1, 0.2, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 8.8], [0, 0.2, 0], 9.5), cam(14, [0.4, 0.9, 8.4], [0.3, 0.2, 0], 9.5), cam(28, [0.2, 1.0, 9.0], [0.1, 0.2, 0], 9.5)], [[0, [-2.7, 0.3, 0], 4.2], [10.6, [2.3, 0.1, -0.2], 6.4], [22.8, [0.8, -1.2, 0], 6.0], [25.6, [2.3, 1.0, -0.3], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.0, dur: 1.4, stagger: 0.3 }, { at: 9.4, dur: 1.2, stagger: 0.2 }, { at: 13.8, dur: 1.2, stagger: 0.2 }, { at: 22.6, dur: 1.2, stagger: 0.2 }],
       model: { text: SET_STUDY, up: 0.86 },
     },
@@ -67,7 +67,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'A wheel counts only past its stop: rectified outputs.' },
         { at: 26.6, say: 'Four ingredients already in the BCS make it a field of gated dipoles.' },
       ],
-      camera: [cam(1.6, [0.0, 2.6, 13.0], [0, -0.1, 0], 12.5), cam(16, [0.0, 2.2, 12.6], [0, -0.2, 0], 12.5), cam(32, [0.0, 2.4, 13.0], [0, 0.0, 0], 12.5)],
+      camera: phonedAt([cam(1.6, [0.0, 2.6, 13.0], [0, -0.1, 0], 12.5), cam(16, [0.0, 2.2, 12.6], [0, -0.2, 0], 12.5), cam(32, [0.0, 2.4, 13.0], [0, 0.0, 0], 12.5)], [[0, [-3.4, -0.4, 0], 4.4], [5.2, [0, -0.2, -0.3], 9.4], [9.4, [-3.4, -0.4, 0], 4.4], [13.8, [0, 0.6, -0.4], 6.6], [18.2, [2.2, -0.2, 0], 6.2], [22.6, [0, 0.6, -0.4], 6.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 9.4, dur: 1.2, stagger: 0.2 }, { at: 13.8, dur: 1.2, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.2, stagger: 0.2 }],
       model: { text: SET_COVERAGE, up: 0.86 },
     },
@@ -82,7 +82,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: `J stops: both carry I, ${f3(COVERAGE_I * COV.y1)} against ${f3(COVERAGE_I * COV.y2)}: rebound ${f3(COV.rebound)}.` },
         { at: 25.6, say: `Stronger input drains deeper: J = 2 rebounds ${f3(COV_J[1].rebound)}, J = 4 ${f3(COV_J[2].rebound)}.` },
       ],
-      camera: [cam(1.6, [0.0, 0.9, 9.0], [0, 0.0, 0], 9.5), cam(15, [0.2, 0.8, 8.6], [0.1, 0.0, 0], 9.5), cam(30, [0.0, 0.9, 9.0], [0, 0.1, 0], 9.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.9, 9.0], [0, 0.0, 0], 9.5), cam(15, [0.2, 0.8, 8.6], [0.1, 0.0, 0], 9.5), cam(30, [0.0, 0.9, 9.0], [0, 0.1, 0], 9.5)], [[0, [2.35, 0.55, -0.3], 6.6], [9.0, [-2.7, -0.9, 0], 4.6], [17.4, [2.35, 0.55, -0.3], 6.6], [26.0, [-2.7, -0.9, 0], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }],
       model: { text: SET_COVERAGE, up: 0.86 },
     },
@@ -97,7 +97,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'The loaded bridge beside it is untouched: reset is form-sensitive.' },
         { at: 26.0, say: 'One circuit forms boundaries and resets them; ropes re-form when input returns.' },
       ],
-      camera: [cam(1.6, [0.0, 1.8, 10.6], [0, 0.0, -0.6], 11), cam(15, [0.6, 1.6, 10.0], [0.3, 0.0, -0.6], 11), cam(30, [0.2, 1.8, 10.8], [0.1, 0.1, -0.6], 11)],
+      camera: phonedAt([cam(1.6, [0.0, 1.8, 10.6], [0, 0.0, -0.6], 11), cam(15, [0.6, 1.6, 10.0], [0.3, 0.0, -0.6], 11), cam(30, [0.2, 1.8, 10.8], [0.1, 0.1, -0.6], 11)], [[0, [-1.0, 0.1, 0.4], 5.6], [22.6, [1.1, 0.5, -1.6], 5.8], [26.2, [0.1, 0.2, -0.6], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.4, dur: 1.2, stagger: 0.2 }, { at: 13.8, dur: 1.2, stagger: 0.2 }, { at: 18.2, dur: 1.4, stagger: 0.3 }, { at: 22.6, dur: 1.0, stagger: 0.2 }, { at: 26.2, dur: 1.0, stagger: 0.2 }],
     },
     {
@@ -111,7 +111,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'Every ingredient is needed: the rebound emerges; no part makes it alone.' },
         { at: 24.8, say: 'And without the bipole loop, no completed illusory contours either.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(14, [0.2, 1.0, 9.2], [0.1, 0.0, 0], 10), cam(28, [0.0, 1.1, 9.6], [0, 0.1, 0], 10)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(14, [0.2, 1.0, 9.2], [0.1, 0.0, 0], 10), cam(28, [0.0, 1.1, 9.6], [0, 0.1, 0], 10)], [[0, [3.9, -0.1, 0], 3.8], [4.8, [-0.9, -0.4, 0], 7.8], [17.4, [4.0, -0.4, 0], 3.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }],
       model: { text: SET_COVERAGE, up: 0.86 },
     },
@@ -126,7 +126,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'Illusory contours outlast real ones, rising then falling with inducer time.', concept: 'persistence of real and illusory contours' },
         { at: 26.8, say: 'A fading trace predicts the opposite: longer, brighter, longer-lasting. Wrong.' },
       ],
-      camera: [cam(1.6, [0.0, 0.6, 12.4], [0.0, 0.1, 0], 11.5), cam(11.6, [-0.8, 0.8, 10.6], [-0.8, 0.5, 0], 10), cam(20.4, [0.8, 0.2, 10.6], [0.8, -0.3, 0], 10), cam(28.6, [1.0, 0.6, 12.8], [1.0, 0.1, 0], 12.5), cam(32, [1.0, 0.7, 13.0], [1.0, 0.1, 0], 12.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 12.4], [0.0, 0.1, 0], 11.5), cam(11.6, [-0.8, 0.8, 10.6], [-0.8, 0.5, 0], 10), cam(20.4, [0.8, 0.2, 10.6], [0.8, -0.3, 0], 10), cam(28.6, [1.0, 0.6, 12.8], [1.0, 0.1, 0], 12.5), cam(32, [1.0, 0.7, 13.0], [1.0, 0.1, 0], 12.5)], [[0, [0, 0.3, 0], 7.8], [9.8, [-2.2, 1.0, 0], 5.2], [14.0, [2.2, 1.0, 0], 5.2], [18.4, [-2.2, -1.05, 0], 5.2], [22.8, [2.2, -1.05, 0], 5.2], [27.2, [5.55, 1.2, -0.8], 2.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.4, dur: 1.2, stagger: 0.2 }, { at: 13.8, dur: 1.2, stagger: 0.2 }, { at: 18.2, dur: 1.2, stagger: 0.2 }, { at: 22.6, dur: 1.2, stagger: 0.2 }, { at: 27.0, dur: 1.2, stagger: 0.2 }],
       model: { text: SET_STUDY, up: 0.86 },
     },
@@ -141,7 +141,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'Illusory contours exist only after cortical grouping: persistence is decided there.' },
         { at: 25.8, say: 'Your turn: time the reset yourself.' },
       ],
-      camera: [cam(1.6, [-0.6, 1.4, 13.4], [-0.6, 0.5, 0], 12.5), cam(15, [-0.6, 1.3, 13.0], [-0.6, 0.5, 0], 12.5), cam(30, [-0.4, 1.4, 13.4], [-0.4, 0.5, 0], 12.5)],
+      camera: phonedAt([cam(1.6, [-0.6, 1.4, 13.4], [-0.6, 0.5, 0], 12.5), cam(15, [-0.6, 1.3, 13.0], [-0.6, 0.5, 0], 12.5), cam(30, [-0.4, 1.4, 13.4], [-0.4, 0.5, 0], 12.5)], [[0, [0, 2.0, -1.0], 6.4], [5.0, [-3.6, -0.2, 0], 4.2], [9.6, [1.6, 0.8, -0.5], 6.0], [13.8, [-4.3, 2.1, 0], 4.2], [18.2, [0, 2.4, -1.0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 18.2, dur: 1.2, stagger: 0.2 }, { at: 22.6, dur: 1.2, stagger: 0.2 }],
       model: { text: SET_STUDY, up: 0.86 },
       hold: { at: 27.6, id: 'reset' },
@@ -154,7 +154,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 7.4, say: 'Figure: and the harder the flash, the sooner it lets go.' },
         { at: 10.8, say: 'Next: c12, motion computed from changes.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 10.4], [0, 0.2, 0], 10), cam(14, [0.0, 1.4, 11.4], [0, 0.3, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 10.4], [0, 0.2, 0], 10), cam(14, [0.0, 1.4, 11.4], [0, 0.3, 0], 10.5)], [[0, [0, 1.4, -0.5], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],

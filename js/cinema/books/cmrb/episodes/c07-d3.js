@@ -44,8 +44,8 @@ export const PLAY = Object.freeze({
         { at: 32.6, say: 'Every line has two sides: lines are thick.' },
       ],
       camera: phonedAt([cam(0, [0.0, 0.7, 9.2], [0.0, 0.2, 0], 9), cam(18, [0.4, 0.6, 9.0], [0.2, 0.0, 0], 9), cam(36, [0.0, 0.7, 9.2], [0.0, 0.1, 0], 9)], [[0, [-2.2, 0.4, 0], 3.8], [22, [1.8, 0, 0], 3.8], [32.6, [0, 0.3, 0], 7.6]]),
-      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 10.0, dur: 1.4, stagger: 0.3 }, { at: 19.2, dur: 2.0, stagger: 0.4, lift: 0.4 }, { at: 28.6, dur: 1.4, stagger: 0.3 }],
-      model: { text: 'our toys: poles capped at 1, tonic 1, inhibition 0.8', up: 0.86 },
+      shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 10.0, dur: 1.4, stagger: 0.3 }, { at: 19.2, dur: 0.8, stagger: 0.3, lift: 0.3 }, { at: 28.6, dur: 1.4, stagger: 0.3 }],
+      model: { text: 'our toys: poles capped at 1, tonic 1, inhibition 0.8', up: 0.76 },
     },
     {
       id: 'closed-open', dur: 34, title: 'Panes along the line of sight',
@@ -213,8 +213,8 @@ const tSet = set('tj', (l) => {
     { id: 'tj-vpole', kind: 'tubes', material: 'iron', channel: 2, paths: [[[TX + 0.3, TY + 0.9, 0.1], [TX + 0.3, TY - 1.2, 0.1]]], thick: 0.015, straight: true, g: 40 },
     { id: 'tj-lamps', kind: 'spheres', material: 'glass', channel: 3, tint: '#ffd36b', radius: 0.07, points: [[TX - 1.1, TY + 0.25, 0.1], [TX + 1.1, TY + 0.25, 0.1]], g: 30 },
     // tissue contrast (from shot 2): the red ring, the gray disk, the tissue, the lantern seesaws
-    { id: 'tj-disk', kind: 'disc', material: 'stone', channel: 1, tint: green > 0.5 ? '#6fb070' : '#8c8c8c', pos: DISK, radius: RIM - 0.25, thick: 0.05, g: 120, from: 2 },
-    { id: 'tj-ring', kind: 'band', material: 'glass', channel: 1, tint: '#d8443c', path: ringPath(DISK, RIM), width: 0.4, closed: true, g: 120, from: 2 },
+    { id: 'tj-disk', kind: 'disc', material: 'stone', channel: 1, tint: green > 0.5 ? '#6fb070' : '#8c8c8c', pos: DISK, radius: RIM - 0.25, thick: 0.05, g: 120, from: 2, delay: 0.1 },
+    { id: 'tj-ring', kind: 'band', material: 'glass', channel: 1, tint: '#d8443c', path: ringPath(DISK, RIM), width: 0.4, closed: true, g: 120, from: 2, delay: 0.1 },
     { id: 'tj-tissue', kind: 'slab', material: 'glass', channel: 3, pos: [DISK[0], DISK[1], 0.13], size: [2.7, 2.7, 0.02], g: 60, from: 2, alpha: 0.35 },
     { id: 'tj-ribbon', kind: 'band', material: 'iron', channel: 2, tint: '#141416', path: ringPath(DISK, RIM - 0.22).map((p) => [p[0], p[1], p[2] + 0.05]), width: 0.06, closed: true, g: 80, from: 3 },
   ];

@@ -198,7 +198,7 @@ const stage2 = (l) => win(l, 18.6, 19.8);
 
 const endCutsSet = set('ec', (l) => {
   const lineOn = l >= 4.8; const s2 = stage2(l); const cut = V.CUT_LINE;
-  const out = [floor('ec-floor'), { id: 'ec-wall', kind: 'slab', material: 'chalk', channel: 1, tint: '#b8b0a2', pos: [0, 0.2, -0.6], size: [9, 4.6, 0.1], g: 200, k: 0.35 }];
+  const out = [floor('ec-floor'), { id: 'ec-wall', kind: 'slab', material: 'chalk', channel: 1, tint: '#b8b0a2', pos: [0.35, 0.2, -0.6], size: [9.7, 4.6, 0.1], g: 200, k: 0.35 }];
   out.push({ id: 'ec-ink', kind: 'slab', material: 'stone', channel: 1, tint: '#141418', pos: [-2.4, (Y0 + 0.2 + END_Y) / 2, -0.4], size: [0.22, Y0 + 0.2 - END_Y, 0.06], g: 60, from: 1 });
   for (let i = 0; i < N_CUT; i++) {
     const y = yOf(i); const a = s2 * 0.32 * (Math.min(cut.yv[i], 1) - cut.yh[i]);
@@ -221,7 +221,7 @@ const endCutsSet = set('ec', (l) => {
     { text: 'stage 2: yₕ = [wₕ − wᵥ]⁺', from: 2 },
     { text: `T = 1: wᵥ = 1 − 0.8 = ${f2(V.CUT.wv)}`, from: 2 },
     { text: `yₕ = 1 − ${f2(V.CUT.wv)} = ${f2(V.CUT.yh)}`, from: 2 },
-  ], { h: 0.2, from: 1 }));
+  ], { h: 0.2, from: 1 }).map((p) => (/-l[123]$/.test(p.id) ? { ...p, delay: -0.9 } : p)));
   return out;
 }, (l, end) => {
   const cut = V.CUT_LINE; const k = V.CUT_LINE_P.to;

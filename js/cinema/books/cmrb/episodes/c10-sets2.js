@@ -84,7 +84,7 @@ const resetLid = set('rl', (l) => {
   lab('held', 'held by the cloth\'s thread', [0.6, 0.9, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 14.2, 14.8, 17.8, 18.2) }),
   lab('burst', 'one burst: the box is cleared', [BOX[0], BOX[1] + 2.2, 0.1], { tone: 'ember', size: 'sm', alpha: win(l, SLIDE[1], SLIDE[1] + 0.4, 21.6, 22.0) }),
   lab('chiu', 'Chiu and Yantis (2009): a transient medial parietal signal at each shift', [0, FY - 0.35, 1.4], { tone: 'light', size: 'xs', alpha: win(l, 26.8, 27.4) }),
-  lab('brk', 'the analogy breaks: Category Reset is a population with many inhibitory inputs and outputs, not one hammer', [0, 2.75, -1.4], { tone: 'dim', size: 'xs', alpha: end(23.0) }),
+  lab('brk', 'the analogy breaks: Category Reset is a population with many inhibitory inputs and outputs, not one hammer', [0, 2.75, -1.4], { tone: 'dim', size: 'xs', alpha: win(l, 18.8, 19.4, 22.2, 22.6) }),
 ]);
 
 // =============================================== two-towers =================================================================
