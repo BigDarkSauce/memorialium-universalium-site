@@ -68,7 +68,9 @@ export function createBodies(THREE, scene) {
     const tint = new THREE.Color(MATERIALS[spec.material].color);
     const mat = new THREE.ShaderMaterial({
       uniforms: { uMap: { value: tex }, uOpacity: { value: 1 }, uTint: { value: new THREE.Vector3(tint.r, tint.g, tint.b) }, uTime: { value: 0 }, uRipple: { value: new THREE.Vector4() } },
-      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      // A slab's bevel puts its front 0.05 beyond size/2, so letters set on it can lie in its face or just under it and flicker away in
+      // patches. Their depth (not their place on the screen) is taken 0.06 nearer the viewer: letters on a face always show.
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; vec4 v = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * v; vec4 n = projectionMatrix * vec4(v.xy, v.z + 0.06, 1.0); if (n.w > 0.1) gl_Position.z = n.z / n.w * gl_Position.w; }',
       fragmentShader: 'uniform sampler2D uMap; uniform float uOpacity; uniform vec3 uTint; varying vec2 vUv; void main() { float a = texture2D(uMap, vUv).a; if (a < 0.02) discard; vec3 col = uTint * 0.92 + vec3(0.05) + uTint * 0.16 * (1.0 - vUv.y); gl_FragColor = vec4(1.055 * pow(clamp(col, 0.0031308, 1.0), vec3(1.0 / 2.4)) - 0.055, a * uOpacity); }',
       transparent: true, depthWrite: false, side: THREE.DoubleSide,
     });

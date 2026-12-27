@@ -11,11 +11,14 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { glyphPoints } from '../glyphs.js';
 import { makeKit, fade, g01 } from './ep10-kit.js';
+import { post, backLegs, bar, floated, phonedPlay } from './ep10-stand-b.js';
 import { kindle, kindleShare, KINDLING, rill, RILL, gas, castes, GRID, signal, TRACK } from '../../core/geb/castes-cinema.js';
 
 const FLOOR = -1.4;
 // kindling on the floor
-const stickAt = (i) => { const { W } = KINDLING; const x = i % W; const y = Math.floor(i / W); return [(x - (W - 1) / 2) * 0.62, FLOOR, (y - (KINDLING.H - 1) / 2) * 0.62 + 0.2]; };
+/** The kindling lies on the hearth stone (its top 0.24 below FLOOR). */
+const STICK_Y = FLOOR - 0.27;
+const stickAt = (i) => { const { W } = KINDLING; const x = i % W; const y = Math.floor(i / W); return [(x - (W - 1) / 2) * 0.62, STICK_Y, (y - (KINDLING.H - 1) / 2) * 0.62 + 0.2]; };
 const STICKS = Object.freeze(Array.from({ length: KINDLING.W * KINDLING.H }, (_, i) => { const c = stickAt(i); const a = g01(i, 3) * Math.PI; const d = [0.24 * Math.cos(a), 0, 0.24 * Math.sin(a)]; return Object.freeze([[c[0] - d[0], c[1] + 0.05, c[2] - d[2]], [c[0] + d[0], c[1] + 0.08, c[2] + d[2]]]); }));
 export const SHARE = Object.freeze([1, 2, 3, 4, 5].map((k) => Object.freeze({ sparks: k, caught: kindleShare(k) })));
 const RUNS = { 1: kindle({ seed: 1, sparks: 1 }), 3: kindle({ seed: 1, sparks: 3 }) };
@@ -35,7 +38,14 @@ export const SIGNALS = Object.freeze((() => { const s = Array.from({ length: 20 
 
 const cam = (at, pos, look, span = 9.8) => ({ at, pos, look, span });
 const sh = (key, at, dur = 0.8) => ({ at, key, dur, stagger: 0.2, lift: 0.1 });
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  sparks: [[0, [0.03, -0.78, -0.32], 9.6], [11.8, [0, -1.18, -0.19], 9.6], [18.8, [-0.06, -1.72, 0.22], 9.6]],
+  rill: [[0, [0.07, 2.36, 0.04], 10.4], [6.4, [0.02, 0.2, -0.08], 10.4]],
+  filings: [[0, [0.03, 1.81, -0.06], 9.6], [17.7, [-0.04, 0.49, 0.04], 9.6]],
+  beads: [[0, [0.48, 0.99, -0.23], 10.6], [6.6, [0.48, -0.78, 0.05], 10.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d5',
   title: 'Castes, signals and purpose',
   scenes: [
@@ -85,7 +95,7 @@ export const PLAY = Object.freeze({
       camera: [cam(2, [0, 1.4, 9.6], [0, -0.2, 0], 9.8), cam(36, [0.5, 1.2, 9.4], [0.4, -0.2, 0], 9.8)],
       shots: [{ at: 0.4, key: 'beads:0', dur: 3.0, stagger: 0.5, lift: 0.6 }, sh('beads:8', 7.0, 1.4), sh('beads:16', 9.6, 1.4), sh('beads:24', 12.2, 1.4), sh(`beads:${SIG.path.length - 1}`, 14.8, 1.4)] },
   ],
-});
+}, PHONE));
 
 const P = (says, run, exhaustive = null) => Object.freeze({ says, run, ...(exhaustive ? { exhaustive: Object.freeze(exhaustive) } : {}) });
 export const PROOFS = Object.freeze({
@@ -208,17 +218,28 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     if (sid === 'sparks') {
       const shot = scene.shots.filter((x) => x.at <= local).at(-1) ?? scene.shots[0]; const [, a, b] = shot.key.split(':'); const fr = RUNS[a].frames[Number(b)];
       out.push({ id: `sticks-${a}-${b}`, kind: 'tubes', material: 'root', channel: 2, solid: solidity(local, Math.max(3.6, shot.at + shot.dur), Infinity) * (1 - fade(local, scene.dur - 0.8, scene.dur)), paths: STICKS.filter((_, i) => fr[i] !== -1), thick: 0.035, straight: true });
-      out.push({ id: 'hearth', kind: 'slab', material: 'stone', channel: 3, solid: all(2.5) * 0.6, pos: [0, FLOOR - 0.3, 0.2], size: [9.6, 5.8, 0.12], rot: [-Math.PI / 2, 0, 0] });
+      const hearth = { id: 'hearth', kind: 'slab', material: 'stone', channel: 3, solid: all(2.5) * 0.6, pos: [0, FLOOR - 0.3, 0.2], size: [9.6, 5.8, 0.12], rot: [-Math.PI / 2, 0, 0] };
+      // the hearth stone on four short feet
+      out.push(hearth, ...[[-4.5, -2.5], [4.5, -2.5], [-4.5, 2.9], [4.5, 2.9]].map(([x, z], k) => post(`sparks-hearth-foot${k}`, [x, FLOOR - 0.36, z], hearth, { thick: 0.03 })));
     }
     if (sid === 'rill') {
-      for (const sgn of [-1, 1]) out.push({ id: `bank${sgn}`, kind: 'bar', material: 'stone', channel: 2, solid: all(), a: [RILL_AT.x + sgn * (RILL_AT.w + 0.1), RILL_AT.top, 0], b: [RILL_AT.x + sgn * (RILL_AT.w + 0.1), RILL_AT.bottom, 0], thick: 0.1 });
+      for (const sgn of [-1, 1]) { const xb = RILL_AT.x + sgn * (RILL_AT.w + 0.1); const bank = { id: `bank${sgn}`, kind: 'bar', material: 'stone', channel: 2, solid: all(), a: [xb, RILL_AT.top, 0], b: [xb, RILL_AT.bottom, 0], thick: 0.1 };
+        out.push(bank, post(`rill-bank${sgn}-post`, [xb, RILL_AT.bottom + 0.4, 0.126], bank)); }
       out.push({ id: 'pool', kind: 'water', material: 'water', channel: 3, solid: all(3.0), pos: [RILL_AT.x, -1.35, 0.9], radius: 1.6, ripple: [RILL_AT.x, 0.9, t - local + 4, 0.4] });
-      { const h = GAS_BOX.s / 2; out.push({ id: 'box', kind: 'grid', material: 'iron', channel: 1, solid: all(), xs: [GAS_BOX.c[0] - h, GAS_BOX.c[0] + h], ys: [GAS_BOX.c[1] - h, GAS_BOX.c[1] + h], z: 0.3, thick: 0.035 }); }
-      if (local >= 5.6) RILL_RUN.hist[120].forEach((v, k) => { const x = RILL_AT.x - RILL_AT.w + (k + 0.5) * (2 * RILL_AT.w / RILL.BINS); out.push({ id: `h${k}`, kind: 'bar', material: 'wax', channel: 3, solid: solidity(local, 9.2, scene.dur + 0.05), a: [x, RILL_AT.bottom - 0.2, 0.2], b: [x, RILL_AT.bottom - 0.2 - v * 6, 0.2], thick: 0.1 }); });
+      { const h = GAS_BOX.s / 2; const box = { id: 'box', kind: 'grid', material: 'iron', channel: 1, solid: all(), xs: [GAS_BOX.c[0] - h, GAS_BOX.c[0] + h], ys: [GAS_BOX.c[1] - h, GAS_BOX.c[1] + h], z: 0.3, thick: 0.035 };
+        out.push(box, post('rill-box-legL', [GAS_BOX.c[0] - h, GAS_BOX.c[1] - h, 0.3], box), post('rill-box-legR', [GAS_BOX.c[0] + h, GAS_BOX.c[1] - h, 0.3], box)); }
+      if (local >= 5.6) {
+        const held = { channel: 3, solid: solidity(local, 9.2, scene.dur + 0.05) };
+        RILL_RUN.hist[120].forEach((v, k) => { const x = RILL_AT.x - RILL_AT.w + (k + 0.5) * (2 * RILL_AT.w / RILL.BINS); out.push({ id: `h${k}`, kind: 'bar', material: 'wax', channel: 3, ...held, a: [x, RILL_AT.bottom - 0.2, 0.2], b: [x, RILL_AT.bottom - 0.2 - v * 6, 0.2], thick: 0.1 }); });
+        // the bars hang from a thin rail between the two bank posts
+        out.push(bar('rill-rail-bar', [RILL_AT.x - RILL_AT.w - 0.1, RILL_AT.bottom - 0.165, 0.12], [RILL_AT.x + RILL_AT.w + 0.1, RILL_AT.bottom - 0.165, 0.12], held, { thick: 0.03 }));
+      }
     }
     if (sid === 'filings') {
-      out.push({ id: 'pane', kind: 'slab', material: 'glass', channel: 1, solid: all() * 0.5, pos: [0, 0.75, -0.2], size: [7.3, 4.7, 0.08] });
+      const pane = { id: 'pane', kind: 'slab', material: 'glass', channel: 1, solid: all() * 0.5, pos: [0, 0.75, -0.2], size: [7.3, 4.7, 0.08] };
+      out.push(pane, ...backLegs('filings-pane', pane));
       const m = solidity(local, 17.0, scene.dur + 0.05); const p = cellXY(INTRUDER);
+      out.push(post('filings-magnet-post', [p[0], p[1] - 0.14, 0.45], { channel: 3, solid: m }));
       out.push({ id: 'magnet', kind: 'bar', material: 'iron', channel: 3, solid: m, a: [p[0] - 0.45, p[1], 0.45], b: [p[0] + 0.45, p[1], 0.45], thick: 0.14 });
       out.push({ id: 'magnet-n', kind: 'bar', material: 'rust', channel: 3, solid: m, a: [p[0] + 0.3, p[1], 0.45], b: [p[0] + 0.5, p[1], 0.45], thick: 0.15 });
     }
@@ -226,8 +247,10 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
       const shot = scene.shots.filter((x) => x.at <= local).at(-1) ?? scene.shots[0]; const tt = Math.min(Number(shot.key.split(':')[1]), SIG.path.length - 1); const c = trackAt(SIG.path[tt].cell);
       const s = solidity(local, shot.at + shot.dur + 0.1, (scene.shots.find((x) => x.at > shot.at)?.at ?? scene.dur) + 0.05);
       out.push({ id: `bead${tt}`, kind: 'spheres', material: 'mercury', channel: 1, solid: s, points: [[c[0], c[1] + 0.42, c[2]]], radius: 0.4 });
-      out.push({ id: 'groove', kind: 'bar', material: 'stone', channel: 2, solid: all(), a: trackAt(0), b: trackAt(TRACK.L - 1), thick: 0.14 });
-      out.push({ id: 'dimple', kind: 'bowl', material: 'iron', channel: 3, solid: all(), pos: [trackAt(TRACK.NEED)[0], -0.05, 0], radius: 0.45, depth: 0.2 });
+      // the groove and the dimple sunk in it are one object; the groove stands on two legs near its ends
+      const groove = { id: 'beads-groove-bar', kind: 'bar', material: 'stone', channel: 2, solid: all(), a: trackAt(0), b: trackAt(TRACK.L - 1), thick: 0.14 };
+      out.push(groove, ...[trackAt(0)[0] + 0.3, trackAt(TRACK.L - 1)[0] - 0.3].map((x, k) => post(`beads-leg${k}`, [x, -0.2 - 0.14, 0], groove)));
+      out.push({ id: 'beads-groove-dimple', kind: 'bowl', material: 'iron', channel: 3, solid: all(), pos: [trackAt(TRACK.NEED)[0], -0.05, 0], radius: 0.45, depth: 0.2 });
     }
     return out;
   }

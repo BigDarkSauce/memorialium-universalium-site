@@ -17,6 +17,7 @@ import {
   createForms, BULB, FRAME_BARS, LUMPS, MUL, CANDLE_X, CANDLE_BASE, CANDLE_R, CANDLE_STEPS, LADDER_IN, candleNow, candleHeight,
   STAIRS, STAIR_VALUES, SHELF_AT, EVENS, GOLD, GOLD_N, RATCHET, WONDER, WONDER_N, FALLS, fallAt, FREE_TABLE, FREE_K, SNOWBALLS, POOL, LOOM_K, CELL, cellAt, TABLE, DIAG_PLUS,
 } from './ep11-forms.js';
+import { post, posts } from './ep11-stand.js';
 
 const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -27,6 +28,11 @@ export const SELF_K = 3;
 const SNOW_TEXT = Object.freeze([[1, 1, 0.8, 5.0], [2, 2, 5.8, 8.0], [3, 3, 8.2, 10.6], [4, 2, 11.8, 0]]);
 /** Short names of the free-loop rows (FREE_ROWS in js/core/geb/bloop-cinema.js says them in full). */
 const FREE_NAMES = Object.freeze(['m² ≥ n', '2m odd', 'n → 1', 'prime > n']);
+/** The hourglass frame as bodies: the two uprights stop at the faces of the top and bottom bars they join (one object, hourglass). */
+const frameBodies = (s) => FRAME_BARS.map(([a, b], q) => ({ id: `hourglass-frame${q}`, kind: 'bar', material: 'brass', channel: 2, solid: s,
+  a: q < 2 ? a : [a[0], a[1] - 0.065, a[2]], b: q < 2 ? b : [b[0], b[1] + 0.065, b[2]], thick: q < 2 ? 0.07 : 0.05 }));
+/** The loom's two uprights, the threads strung between them (x of the rows' ends), down past the new row to the floor. */
+const LOOM_POSTS = Object.freeze([CELL.x0 - 0.6, CELL.x0 + (LOOM_K - 1) * CELL.dx + 0.6]);
 export const SQUARE = search('square', 50); export const NEVER = search('odd-double', 0, { limit: 40 });
 
 /** Steps fallen or burnt by local time, continuous, landing on k exactly when shot k has settled. */
@@ -98,7 +104,8 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
     if (sid === 'loom' && scene.variant === 'self') {
       const k = SELF_K; const c = cellAt(k, k);
       L('self', `as row ${k}, at n = ${k}: ${TABLE[k][k]} and ${DIAG_PLUS[k]} at once`, [0, CELL.y0 + 1.1, 0], { tone: 'ember', size: 'md', lang: 'zxx', alpha: end(13.4, 14.2) });
-      L('selfmark', '◆', [c[0], c[1] + 0.32, 0.1], { tone: 'ember', size: 'md', alpha: end(13.4, 14.2) });
+      L('selfmark', '◆', [c[0] + 0.45, c[1], 0.1], // beside the value it marks, clear of the rows above and below on a phone
+         { tone: 'ember', size: 'md', alpha: end(13.4, 14.2) });
     }
     if (sid === 'loom') {
       const a = end(4.0, 5.0);
@@ -119,7 +126,7 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
   }))));
   const HOLE_PATHS = Object.freeze(Array.from({ length: FREE_K }, (_, i) => Array.from({ length: LOOM_K }, (_, c) => c)).flatMap((cols, i) => cols.filter((c) => FREE_TABLE[i][c] !== null).map((c) => { const a = cellAt(i, c); return [[a[0] - CELL.dx / 2, a[1] - 0.2, 0], [a[0] + CELL.dx / 2, a[1] - 0.2, 0]]; })));
   const NEW_PATH = Object.freeze(ROW_PATHS[0].map((p) => [p[0], cellAt(LOOM_K, 0)[1] - 0.45, p[2]]));
-  const DIAG_PATH = Object.freeze(Array.from({ length: LOOM_K }, (_, i) => { const c = cellAt(i, i); return [c[0], c[1] - 0.2, 0.12]; }));
+  const DIAG_PATH = Object.freeze(Array.from({ length: LOOM_K }, (_, i) => { const c = cellAt(i, i); return [c[0], c[1] - 0.2, 0.07]; })); // laid on the rows
 
   function bodiesAt(scene, local, t) {
     const sid = scene.as ?? scene.id;
@@ -127,7 +134,7 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
     if (sid === 'door' || sid === 'mul' || sid === 'bound') {
       const s = sid === 'door' ? solidity(local, 4.6) : sid === 'bound' ? solidity(local, 2.7, scene.dur + 0.05) : solidity(local, -2, scene.dur + 0.05);
       out.push({ id: 'bulbs', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: BULB.r, points: [BULB.top, BULB.bottom] });
-      FRAME_BARS.forEach(([a, b], q) => out.push({ id: `frame${q}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a, b, thick: q < 2 ? 0.07 : 0.05 }));
+      out.push(...frameBodies(s));
     }
     if (sid === 'ladder') {
       const s = solidity(local, 4.2, scene.dur + 0.05); const burnt = progress(TIMING.burn, local, 0.45, 21);
@@ -154,12 +161,16 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
     if (sid === 'evens') EVENS.forEach((e, k) => out.push({ id: `even${k}`, kind: 'text', material: 'brass', channel: 2, solid: solidity(local, 3.6 + 0.12 * k, scene.dur + 0.05), text: `${e.n} = ${e.p} + ${e.q}`, font: 'mono', pos: [e.at[0], e.at[1], 0.02], height: 0.34 }));
     if (sid === 'tests') {
       const turns = progress({ at: 6.4, every: 1.0 }, local, 0.0, GOLD.turns);
-      out.push({ id: 'ratchet', kind: 'gear', material: 'brass', channel: 2, solid: solidity(local, 4.2, scene.dur + 0.05), pos: RATCHET.c, radius: RATCHET.r, teeth: RATCHET.teeth, thick: 0.3, angle: -turns * (2 * Math.PI / RATCHET.teeth) });
+      const s = solidity(local, 4.2, scene.dur + 0.05);
+      out.push({ id: 'ratchet', kind: 'gear', material: 'brass', channel: 2, solid: s, pos: RATCHET.c, radius: RATCHET.r, teeth: RATCHET.teeth, thick: 0.3, angle: -turns * (2 * Math.PI / RATCHET.teeth) });
+      out.push(post('ratchet-axle', [RATCHET.c[0], RATCHET.c[1], RATCHET.c[2] - 0.15 - 0.026], s, { thick: 0.03 })); // the gear turns on a thin post behind it
     }
     if (sid === 'wondrous') out.push({ id: 'pool', kind: 'water', material: 'water', channel: 1, solid: solidity(local, 1.0, scene.dur + 0.05), pos: [0, FALLS.y0 - 0.2, -4], radius: 9, ripple: [FALLS.x1, -0.3, t - local + 7.6, 0.8] });
-    if (sid === 'holes') out.push({ id: 'free-rows', kind: 'tubes', material: 'thread', channel: 2, solid: solidity(local, 4.2, scene.dur + 0.05), paths: HOLE_PATHS, thick: 0.03, straight: true });
+    if (sid === 'holes') { const s = solidity(local, 4.2, scene.dur + 0.05);
+      out.push({ id: 'free-rows', kind: 'tubes', material: 'thread', channel: 2, solid: s, paths: HOLE_PATHS, thick: 0.03, straight: true }, ...posts('free-post', LOOM_POSTS, cellAt(0, 0)[1] - 0.12, s)); }
     if (sid === 'loom') {
-      out.push({ id: 'rows', kind: 'tubes', material: 'thread', channel: 2, solid: solidity(local, 4.6, scene.dur + 0.05), paths: ROW_PATHS, thick: 0.03 });
+      const s = solidity(local, 4.6, scene.dur + 0.05);
+      out.push({ id: 'rows', kind: 'tubes', material: 'thread', channel: 2, solid: s, paths: ROW_PATHS, thick: 0.03 }, ...posts('loom-post', LOOM_POSTS, cellAt(0, 0)[1] - 0.12, s, { floorY: NEW_PATH[0][1] - 0.05 }));
       out.push({ id: 'diag', kind: 'tubes', material: 'brass', channel: 3, solid: solidity(local, 8.0, scene.dur + 0.05), paths: [DIAG_PATH], thick: 0.04 });
       out.push({ id: 'newrow', kind: 'tubes', material: 'thread', channel: 2, solid: solidity(local, 13.6, scene.dur + 0.05), paths: [NEW_PATH], thick: 0.034 });
     }
@@ -170,7 +181,8 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
   if (play !== PLAY) return film;
   const boundScene = film.ep.scenes.find((x) => x.id === 'bound');
   const glassBodies = () => [{ id: 'bulbs', kind: 'spheres', material: 'glass', channel: 3, solid: 1, radius: BULB.r, points: [BULB.top, BULB.bottom] },
-    ...FRAME_BARS.map(([a, b], q) => ({ id: `frame${q}`, kind: 'bar', material: 'brass', channel: 2, solid: 1, a, b, thick: q < 2 ? 0.07 : 0.05 }))];
+    ...frameBodies(1)];
+  const HOLD_CAMERA = Object.freeze({ pos: [0, 0.4, 10], look: [0.6, -0.6, 0], fov: 42, span: 8.5, phone: Object.freeze({ look: [0, 0.4, 0], span: 4.6 }) });
   const keyOf = (b) => (b ? `bound:${b}` : 'glass:0');
   /** The hold: the learner sets the bound b; the hourglass holds b lumps, all of them spent on tries; the answer is computed. */
   function holdFrame(b, prev, mix, time) {
@@ -178,7 +190,7 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
     if (b) labels.push({ id: 'bound-out', text: r.found ? `bound ${b}: found ${r.value}, since ${r.value}² = ${r.value * r.value} ≥ 50` : `bound ${b}: spent, no answer`, at: [0, 2.75, 0], tone: r.found ? 'gold' : 'ember', size: 'md', lang: 'zxx', alpha: Math.min(1, mix * 2) });
     return {
       from: F.get(keyOf(prev)), to: F.get(keyOf(b)), fromKey: keyOf(prev), toKey: keyOf(b), mix, lift: 0.4, stagger: 0.2, jitter: 1, time, size: 6, glow: 1,
-      camera: drift({ pos: [0, 0.4, 10], look: [0.6, -0.6, 0], fov: 42, span: 8.5 }, time, 0.6), labels, bodies: glassBodies(),
+      camera: { ...drift(HOLD_CAMERA, time, 0.6), phone: { ...HOLD_CAMERA.phone, weight: 1, hold: true } }, labels, bodies: glassBodies(),
     };
   }
   return { ...film, holdFrame, hold: Object.freeze({ id: 'bound', start: 0, t: boundScene.start + 1.0, target: 50, bounds: Object.freeze([3, 5, 7, 9, 11, 13]) }) };

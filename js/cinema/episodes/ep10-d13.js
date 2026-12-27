@@ -13,6 +13,7 @@
 import { build as pile, COLS_X, SPIDER, automorphisms, sphex, skid, chunk, CHUNKS, MU } from '../../core/geb/lift-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, live, VIEW, ease, lerp3 } from './ep10-parts.js';
+import { stood, holdUp, corners, under, rod, phonedPlay } from './ep10-stand-d.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Builders and bells',
@@ -76,7 +77,7 @@ const bellsSet = {
     { id: 'beam', kind: 'bar', material: 'iron', channel: 2, a: [-3.4, 2.1, -0.4], b: [3.4, 2.1, -0.4], thick: 0.06, g: 120 },
     { id: 'bells', kind: 'spheres', material: 'brass', channel: 3, radius: 0.27, points: BELL, g: 400, from: 1 },
     { id: 'ropes', kind: 'tubes', material: 'thread', channel: 2, straight: true, thick: 0.02, paths: SPIDER.edges.map(([a, b]) => [BELL[a], BELL[b]]), g: 200, from: 1 },
-    { id: 'hang', kind: 'tubes', material: 'iron', channel: 2, straight: true, thick: 0.008, paths: BELL.map((p) => [[p[0], 2.1, -0.4], [p[0], p[1] + 0.27, 0]]), g: 100, from: 1 },
+    { id: 'hang', kind: 'tubes', material: 'iron', channel: 2, straight: true, thick: 0.008, paths: BELL.map((p) => [[p[0], 2.1 - 0.066, -0.4], [p[0], p[1] + 0.27, 0]]), g: 100, from: 1 },
     ...BELL.map((p, i) => ({ id: `sg${i}`, kind: 'text', text: sig(i), pos: [p[0], p[1] - 0.52, 0.1], height: 0.26, font: 'mono', material: 'gold', channel: 3, from: 1 })),
   ],
   labels: (local, end) => {
@@ -112,7 +113,7 @@ const waspSet = {
     return [
       { id: 'clay', kind: 'slab', material: 'stone', tint: '#9b6b45', channel: 1, pos: [0, -1.1, 0], size: [4.8, 0.2, 2.2], g: 320 },
       { id: 'hole', kind: 'disc', material: 'stone', tint: '#1b1510', channel: 2, pos: [HOLE[0], -0.99, HOLE[2]], radius: 0.32, thick: 0.02, rot: [Math.PI / 2, 0, 0], g: 80 },
-      { id: 'rim', kind: 'tubes', material: 'root', channel: 2, thick: 0.05, paths: [Array.from({ length: 25 }, (_, i) => [HOLE[0] + 0.36 * Math.cos((i / 24) * 6.283), -0.97, HOLE[2] + 0.36 * Math.sin((i / 24) * 6.283)])], g: 100 },
+      { id: 'rim', kind: 'tubes', material: 'root', channel: 2, thick: 0.05, paths: [Array.from({ length: 25 }, (_, i) => [HOLE[0] + 0.36 * Math.cos((i / 24) * 6.283), -0.945, HOLE[2] + 0.36 * Math.sin((i / 24) * 6.283)])], g: 100 },
       { id: 'cricket', kind: 'spheres', material: 'stone', tint: '#6f7a3a', channel: 3, radius: 0.15, points: [0, 1, 2].map((i) => [c[0] - 0.24 * i, c[1], c[2]]), grains: false },
       { id: 'wasp', kind: 'spheres', material: 'gold', channel: 3, radius: 0.12, points: [w, [w[0] - 0.2, w[1] + 0.01, w[2]], [w[0] + 0.18, w[1] + 0.02, w[2]]], grains: false },
       { id: 'wings', kind: 'lens', material: 'glass', channel: 2, pos: [w[0] - 0.05, w[1] + 0.18, w[2]], radius: 0.24, thick: 0.02, rot: [Math.PI / 2, 0, 0.3], grains: false },
@@ -151,7 +152,7 @@ const roadSet = {
       { id: 'sand', kind: 'cloud', material: 'sand', body: false, g: 1400, points: (j) => [-3.4 + 6.8 * ((j * 0.618) % 1), -0.92 + 0.03 * ((j * 0.37) % 1), -1.25 + 2.5 * ((j * 0.4142) % 1)] },
       { id: 'mould', kind: 'slab', material: 'brass', channel: 2, pos: [0, 0.6 - 1.4 * press + 1.4 * ease((local - 5.2) / 1.0), 0], size: [1.4, 0.18, 0.5], rot: [0, 0.45, 0], grains: false, to: 2 },
       { id: 'road', kind: 'band', material: 'wax', tint: wet ? '#3f3a33' : '#a8987a', channel: 2, path: ROAD, width: 0.5, g: 260, from: 1, to: 3 },
-      { id: 'bank', kind: 'slab', material: 'stone', channel: 2, pos: [0.4, -0.95 + 0.2 * bank, -1.0], size: [2.2, 0.08 + 0.4 * bank, 0.3], rot: [0, 0.45, 0], grains: false, from: 1, to: 3 },
+      { id: 'bank', kind: 'slab', material: 'stone', channel: 2, pos: [0.4, -0.91 + 0.2 * bank, -1.0], size: [2.2, 0.08 + 0.4 * bank, 0.3], rot: [0, 0.45, 0], grains: false, from: 1, to: 3 },
       ...carPieces('car', car, -0.45 + 1.1 * slide, { from: 1, to: 3 }),
       ...carPieces('ca', [-2.4 + 4.6 * cross, -0.86, 0.1], 0, { from: 3 }),
       ...carPieces('cb', [2.2 - 4.6 * cross, -0.86, 0.1], Math.PI, { from: 3 }),
@@ -170,8 +171,36 @@ const roadSet = {
   },
 };
 
-const SETS = { arch: archSet, bells: bellsSet, wasp: waspSet, 'sand-road': roadSet };
-export const PLAY = Object.freeze({
+// What holds it all up (ep10-stand-d.js): thin iron rods under each slab and plate, two posts for the bell beam, a thread for
+// the lone bell; the wasp, her wings and the nudging stick say why they float.
+const archStood = stood(archSet, (ps) => holdUp(ps, {
+  ground: (p) => corners('arch-ground', p),
+  'f1-plate': (p) => under('arch-f1', p, { back: true, floorY: BASE_Y }),
+  'f2-plate': (p) => under('arch-f2', p, { back: true, floorY: BASE_Y }),
+}));
+const bellsStood = stood(bellsSet, (ps) => holdUp(ps, {
+  beam: (p) => [rod('bells-beam-postL', [-3.25, 2.1 - 0.062, -0.4], p, { thick: 0.03 }), rod('bells-beam-postR', [3.25, 2.1 - 0.062, -0.4], p, { thick: 0.03 })],
+  lone: (p) => [{ id: 'bells-lone-hang', kind: 'tubes', material: 'iron', channel: 2, straight: true, thick: 0.008, grains: false, paths: [[[0, 2.1 - 0.066, -0.4], [0, 0.3 + 0.32, 0]]], to: p.to }],
+}));
+const waspStood = stood(waspSet, (ps) => holdUp(ps, {
+  clay: (p) => corners('wasp-clay', p),
+  wasp: () => 'the wasp in flight, to and from her burrow',
+  wings: () => 'the wasp\'s wings, beating as she flies',
+  stick: () => 'the nudging stick, held by an unseen hand',
+}));
+const roadStood = stood(roadSet, (ps) => holdUp(ps, {
+  frame: (p) => corners('road-frame', p),
+  mould: () => 'the mould, lowered by hand into the sand and lifted out',
+}));
+const SETS = { arch: archStood, bells: bellsStood, wasp: waspStood, 'sand-road': roadStood };
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  arch: [[0, [0.03, 1.23, -0.19], 7.8], [5.2, [0.04, -0.92, 0.17], 7.8], [9.8, [0.06, -0.3, 0.07], 7.8], [14.4, [-0.03, 0.12, 0.01], 7.8]],
+  bells: [[0, [0.07, 1.48, -0.06], 7.79], [5.8, [0.13, 0.14, 0.04], 7.74]],
+  wasp: [[0, [0.09, 0.89, -0.17], 6.79], [4.8, [0.1, -0.75, 0.13], 5.6]],
+  'sand-road': [[0, [-0.03, 0.42, -0.33], 7.19], [5.4, [-0.04, -0.82, 0.09], 7.4], [19.7, [-0.23, -0.2, -0.16], 7.15], [24.6, [0.02, -1.24, 0.35], 7.4]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d13',
   title: 'Lifting the pattern: arch, wasp and imagined road',
   scenes: [
@@ -220,7 +249,7 @@ export const PLAY = Object.freeze({
       camera: [VIEW(0, [0, 1.4, 7.2], [0, -0.1, 0], 7.0), VIEW(6, [0, 2.8, 6.0], [0, -0.7, 0], 7.4), VIEW(32, [0.3, 2.4, 6.6], [0, -0.3, 0], 7.4)],
       shots: [{ at: 0.4, dur: 2.4, lift: 0.8, stagger: 0.5 }, { at: 2.6, dur: 1.0, lift: 0.3, stagger: 0.3 }, { at: 17.6, dur: 1.2, lift: 0.3, stagger: 0.3 }, { at: 22.6, dur: 1.0, lift: 0.3, stagger: 0.3 }] },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('a plan with no planner', 'termite mound', 'brass', 'arch', 'a pattern lifted out of its hardware', 'an earthen arch built by a scent rule, standing again in brass', 'lift.arch',

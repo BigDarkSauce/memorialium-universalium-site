@@ -12,6 +12,7 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { glyphPoints } from '../glyphs.js';
 import { makeKit, fade, textBody } from './ep10-kit.js';
+import { phonedPlay, rodDown, peg, legsUnder } from './ep10-stand-c.js';
 import { SITES, MEMORY, recall, lesionCurve, AMOUNTS, STATIONS, CORDS, CALL, COPIES, route, routes, copies, compare, centre, toBlock, cells, barCounts, ANGLES, PREFERRED } from '../../core/geb/memory-cinema.js';
 
 const rngPick = (k, seed) => { let s = seed; const a = Array.from({ length: SITES }, (_, i) => i); for (let i = a.length - 1; i > 0; i -= 1) { s = (s * 1103515245 + 12345) >>> 0; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return new Set(a.slice(0, k)); };
@@ -35,7 +36,14 @@ const BARS_N = barCounts();
 const ANG = (a) => (a / ANGLES) * Math.PI;
 
 const cam = (at, pos, look, span = 9.8) => ({ at, pos, look, span });
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  lashley: [[0, [0.2, 0.9, 0], 9.4]],
+  exchange: [[0, [-1.0, 0.8, 0], 7.2]],
+  stencils: [[0, [-0.1, 0.9, 0], 7.8]],
+  bars: [[0, [0.2, 0.8, 0], 8.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d9',
   title: 'Where is a memory, and how does a picture reach it?',
   scenes: [
@@ -89,7 +97,7 @@ export const PLAY = Object.freeze({
       camera: [cam(2, [0, 0.8, 10.0], [0, 0.7, 0], 9.8), cam(37, [0.4, 0.7, 9.6], [0, 0.7, 0], 9.8)],
       shots: [{ at: 0.4, key: 'bar:0', dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 10.6, key: 'bar:1', dur: 1.2, stagger: 0.2, lift: 0.1 }, { at: 16.0, key: 'bar:2', dur: 1.2, stagger: 0.2, lift: 0.1 }] },
   ],
-});
+}, PHONE));
 
 const P = (says, run, exhaustive = null) => Object.freeze({ says, run, ...(exhaustive ? { exhaustive: Object.freeze(exhaustive) } : {}) });
 export const PROOFS = Object.freeze({
@@ -185,14 +193,14 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
       const sh = scene.shots.filter((x) => x.at <= local).at(-1) ?? scene.shots[0]; const arg = sh.key.split(':')[1];
       const what = { '0': 'whole store, noisy cue', r30: '30 sites cut at random', q30: 'one region of 30 cut', cue: 'ten sites shown, the rest blank' }[arg];
       L(out, 'state', `${what}: ${Math.round(100 * STATES[arg].error)}% of sites wrong`, [-2.1, 3.3, 0.3], { tone: STATES[arg].error < 0.1 ? 'gold' : 'ember', alpha: end(3.8, 4.6) });
-      AMOUNTS.forEach((a, k) => L(out, `a${k}`, `${a}`, [BAR(k)[0], BAR(k)[1] - 0.3, 0.3], { tone: 'light', size: 'xs', alpha: end(6.0 + k * 0.15, 6.8 + k * 0.15) }));
+      AMOUNTS.forEach((a, k) => L(out, `a${k}`, `${a}`, [BAR(k)[0], BAR(k)[1] - 0.3 - (k % 2) * 0.28, 0.3], { tone: 'light', size: 'xs', alpha: end(6.0 + k * 0.15, 6.8 + k * 0.15) }));
       L(out, 'curve', 'error by number of sites cut (200 lesions)', [2.6, 2.8, 0.3], { tone: 'light', size: 'xs', alpha: end(6.0, 6.8) });
       L(out, 'model', 'a toy store, not Lashley\'s data', [-2.1, -1.55, 0.3], { tone: 'light', size: 'xs', alpha: end(11.4, 12.2) });
     }
     if (sid === 'exchange') {
       L(out, 'a', 'caller', [ST(CALL.from)[0], ST(CALL.from)[1] + 0.5, 0.3], { tone: 'light', size: 'xs', alpha: end(3.8, 4.6) });
       L(out, 'b', 'called', [ST(CALL.to)[0] + 0.7, ST(CALL.to)[1] - 0.2, 0.3], { tone: 'light', size: 'xs', alpha: end(3.8, 4.6) });
-      L(out, 'copies', 'gold: stations that hold a copy', [-1.0, 3.25, 0.3], { tone: 'gold', size: 'xs', alpha: end(4.6, 5.4) });
+      L(out, 'copies', 'gold: stations that hold a copy', [-1.0, 3.34, 0.3], { tone: 'gold', size: 'xs', alpha: end(4.6, 5.4) });
       const sh = scene.shots.filter((x) => x.at <= local).at(-1) ?? scene.shots[0]; const arg = sh.key.split(':')[1]; const r = route(NETS[arg]);
       L(out, 'route', r ? `call goes through ${r.join(' → ')}` : 'no route: the call fails, two copies survive', [-1.0, 3.7, 0.3], { tone: r ? 'gold' : 'ember', alpha: end(5.8, 6.6) });
     }
@@ -205,7 +213,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     if (sid === 'bars') {
       const pos = [3, 8, 13][Math.max(0, scene.shots.filter((x) => x.at <= local).length - 1)];
       const c = cells({ angle: PREFERRED.angle, position: pos, length: 'short' });
-      ['simple', 'complex', 'hyper'].forEach((k, i) => L(out, k, `${k === 'hyper' ? 'end-stopped' : k}: ${c[k] ? 'fires' : 'quiet'}`, [-3.2 + i * 2.4, 2.75, 0.3], { tone: c[k] ? 'gold' : 'light', size: 'xs', alpha: end(3.8, 4.6) }));
+      ['simple', 'complex', 'hyper'].forEach((k, i) => L(out, k, `${k === 'hyper' ? 'end-stopped' : k}: ${c[k] ? 'fires' : 'quiet'}`, [-3.2 + i * 2.4 + (i === 2 ? 0.15 : 0), 2.75, 0.3], { tone: c[k] ? 'gold' : 'light', size: 'xs', alpha: end(3.8, 4.6) }));
       L(out, 'dated', 'the book (1979): simple cells see spots. Dated:\nthey already want a tilted edge at one place', [-0.8, 3.5, 0.3], { tone: 'ember', alpha: end(5.4, 6.2) });
       L(out, 'endstop', '"hypercomplex" = end-stopped simple or complex cells', [-0.8, 0.5, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 16.4, 17.2, 26.4, 27.0) });
       L(out, 'face', 'a face? nothing lights', [3.6, -1.7, 0.3], { tone: 'ember', size: 'xs', alpha: end(27.0, 27.8) });
@@ -217,8 +225,13 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     const out = []; const sid = scene.id; const all = (a = 3.8) => solidity(local, a, scene.dur + 0.05);
     if (sid === 'lashley') {
       out.push({ id: 'mesh', kind: 'grid', material: 'root', channel: 1, solid: all(), xs: GRIDX, ys: GRIDY, z: -0.1, thick: 0.02 });
+      out.push(rodDown('mesh-legL', [GRIDX[0], GRIDY[0] - 0.02, -0.1], { channel: 1, solid: all() }), rodDown('mesh-legR', [GRIDX.at(-1), GRIDY[0] - 0.02, -0.1], { channel: 1, solid: all() }));
+      // the bars of the curve stand on one thin rail on two legs
+      const railEnd = BAR(AMOUNTS.length - 1)[0] + 0.3; const held = { channel: 2, solid: all(4.4) };
+      out.push(peg('lashley-rail', [BAR(0)[0] - 0.3, -1.03, 0], [railEnd, -1.03, 0], held, { thick: 0.03 }), rodDown('lashley-rail-legL', [BAR(0)[0] - 0.25, -1.06, 0], held), rodDown('lashley-rail-legR', [railEnd - 0.05, -1.06, 0], held));
       AMOUNTS.forEach((a, k) => out.push({ id: `err${k}`, kind: 'bar', material: 'wax', channel: 2, solid: all(4.4), a: BAR(k), b: [BAR(k)[0], BAR(k)[1] + Math.max(0.02, CURVE.byAmount[k] * 12), 0], thick: 0.16 }));
-      if (local > 28.6) out.push({ id: 'pin', kind: 'bar', material: 'iron', channel: 3, solid: solidity(local, 28.7, scene.dur + 0.05), a: [SITE(44)[0], SITE(44)[1], 0.1], b: [SITE(44)[0] + 0.6, SITE(44)[1] + 1.6, 1.2], thick: 0.03 });
+      if (local > 28.6) out.push({ id: 'pin', kind: 'bar', material: 'iron', channel: 3, solid: solidity(local, 28.7, scene.dur + 0.05), a: [SITE(44)[0], SITE(44)[1], 0.1], b: [SITE(44)[0] + 0.6, SITE(44)[1] + 1.6, 1.2], thick: 0.03 },
+        { id: 'pin-tip', kind: 'bar', material: 'iron', channel: 3, solid: solidity(local, 28.7, scene.dur + 0.05), a: [SITE(44)[0], SITE(44)[1], -0.1], b: [SITE(44)[0], SITE(44)[1], 0.1], thick: 0.03 });
     }
     if (sid === 'exchange') {
       const sh = scene.shots.filter((x) => x.at <= local).at(-1) ?? scene.shots[0]; const arg = sh.key.split(':')[1]; const cut = NETS[arg];
@@ -226,16 +239,21 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
       out.push({ id: `cords${arg}`, kind: 'tubes', material: 'thread', channel: 2, solid: s, paths: CORDS.filter(([a, b]) => !cut.has(a) && !cut.has(b)).map(([a, b]) => [ST(a), ST(b)]), thick: 0.035, straight: true });
       out.push({ id: `st${arg}`, kind: 'spheres', material: 'mercury', channel: 1, solid: s, points: Array.from({ length: STATIONS }, (_, k) => k).filter((k) => !cut.has(k) && !COPIES.includes(k)).map(ST), radius: 0.26 });
       out.push({ id: `cp${arg}`, kind: 'spheres', material: 'gold', channel: 1, solid: s, points: COPIES.filter((k) => !cut.has(k)).map(ST), radius: 0.32 });
-      out.push({ id: 'board', kind: 'slab', material: 'stone', channel: 3, solid: all() * 0.85, pos: [-1.0, 0.8, -0.55], size: [6.2, 4.6, 0.12] });
+      const board = { id: 'board', kind: 'slab', material: 'stone', channel: 3, solid: all() * 0.85, pos: [-1.0, 0.8, -0.55], size: [6.2, 4.6, 0.12] };
+      out.push(board, ...legsUnder('board', board, { spread: 0.4 }));
+      // each station is pinned to the board by a thin peg behind it
+      for (let k = 0; k < STATIONS; k += 1) if (!cut.has(k)) { const p = ST(k); const r = COPIES.includes(k) ? 0.32 : 0.26; out.push(peg(`exchange-st${arg}-peg${k}`, [p[0], p[1], -(r - 0.01)], [p[0], p[1], -0.49], { channel: 1, solid: s })); }
     }
     if (sid === 'stencils') {
-      out.push({ id: 'plate', kind: 'disc', material: 'brass', channel: 3, solid: all(), pos: [2.2, 2.0, -0.3], radius: 0.9, thick: 0.08 });
-      out.push({ id: 'holes', kind: 'spheres', material: 'stone', channel: 3, solid: all(), points: [[2.2, 2.0, -0.2], ...Array.from({ length: 8 }, (_, k) => [2.2 + 0.6 * Math.cos(k * Math.PI / 4), 2.0 + 0.6 * Math.sin(k * Math.PI / 4), -0.2])], radius: 0.1 });
-      if (local >= 15.8) out.push({ id: 'block', kind: 'slab', material: 'glass', channel: 1, solid: solidity(local, 18.6, scene.dur + 0.05) * 0.95, pos: [2.3, 0.9, -0.7], size: [2.2, 2.2, 1.9] });
+      // the stencil plate stands on a post, just in front of where the glass block forms (not inside it)
+      out.push({ id: 'plate', kind: 'disc', material: 'brass', channel: 3, solid: all(), pos: [2.2, 2.0, 0.3], radius: 0.9, thick: 0.08 }, rodDown('plate-post', [2.2, 1.104, 0.3], { channel: 3, solid: all() }));
+      out.push({ id: 'holes', kind: 'spheres', material: 'stone', channel: 3, solid: all(), points: [[2.2, 2.0, 0.4], ...Array.from({ length: 8 }, (_, k) => [2.2 + 0.6 * Math.cos(k * Math.PI / 4), 2.0 + 0.6 * Math.sin(k * Math.PI / 4), 0.4])], radius: 0.1 });
+      if (local >= 15.8) { const block = { id: 'block', kind: 'slab', material: 'glass', channel: 1, solid: solidity(local, 18.6, scene.dur + 0.05) * 0.95, pos: [2.3, 0.9, -0.7], size: [2.2, 2.2, 1.9] }; out.push(block, ...legsUnder('block', block, { spread: 0.4 })); }
     }
     if (sid === 'bars') {
-      [0, 1, 2].forEach((k) => { const a = PREFERRED.angle; const c = [-3.2 + k * 2.4, 1.6, -0.05]; out.push({ id: `dial${k}`, kind: 'disc', material: 'brass', channel: 3, solid: all(), pos: c, radius: 0.8, thick: 0.08 }); const len = k === 2 ? 0.32 : 0.65; const d = [len * Math.cos(ANG(a)), len * Math.sin(ANG(a))]; out.push({ id: `slit${k}`, kind: 'bar', material: 'gold', channel: 3, solid: all(), a: [c[0] - d[0], c[1] - d[1], 0.06], b: [c[0] + d[0], c[1] + d[1], 0.06], thick: 0.05 }); });
+      [0, 1, 2].forEach((k) => { const a = PREFERRED.angle; const c = [-3.2 + k * 2.4, 1.6, -0.05]; out.push({ id: `dial${k}`, kind: 'disc', material: 'brass', channel: 3, solid: all(), pos: c, radius: 0.8, thick: 0.08 }, rodDown(`dial${k}-post`, [c[0], c[1] - 0.796, c[2]], { channel: 3, solid: all() })); const len = k === 2 ? 0.32 : 0.65; const d = [len * Math.cos(ANG(a)), len * Math.sin(ANG(a))]; out.push({ id: `slit${k}`, kind: 'bar', material: 'gold', channel: 3, solid: all(), a: [c[0] - d[0], c[1] - d[1], 0.06], b: [c[0] + d[0], c[1] + d[1], 0.06], thick: 0.05 }); });
       const h = 0.8; out.push({ id: 'frame', kind: 'grid', material: 'iron', channel: 2, solid: all(), xs: [3.6 - h, 3.6 + h], ys: [-0.6 - h, -0.6 + h], z: 0.05, thick: 0.04 });
+      out.push(rodDown('frame-legL', [3.6 - h, -0.6 - h - 0.03, 0.05], { channel: 2, solid: all() }), rodDown('frame-legR', [3.6 + h, -0.6 - h - 0.03, 0.05], { channel: 2, solid: all() }));
     }
     return out;
   }

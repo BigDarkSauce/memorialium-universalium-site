@@ -38,6 +38,12 @@ export const NEEDLES = Object.freeze(Array.from({ length: 150 }, (_, k) => {
   const e = (s) => { const x = c[0] + s * len * Math.cos(b); const z = c[2] + s * len * Math.sin(b); return [x, dome(Math.hypot(x, z)) + 0.01, z]; };
   return Object.freeze([e(-0.5), e(0), e(0.5)]);
 }));
+/** Twigs at the mound's foot: they run down its flank and into the floor, so the heap rests on the ground (scene check). */
+export const FOOT_TWIGS = Object.freeze(Array.from({ length: 12 }, (_, k) => {
+  const a = (k / 12) * Math.PI * 2 + 0.3; const dome = (q) => 0.72 * Math.sqrt(Math.max(0, 1 - (q / 0.9) ** 2));
+  const at = (r, y = dome(r) + 0.01) => [r * Math.cos(a), y, r * Math.sin(a)];
+  return Object.freeze([at(0.5), at(0.68), at(0.84), at(0.97, -0.24)]);
+}));
 
 export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CREDIT } = {}) {
   const F = createForms({ n });
@@ -58,7 +64,7 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
     if (sid === 'signal' && tick !== null) {
       const ant = RUNS.main().frames[tick].ants[TRACK]; const p = ant.node === 0 && ant.br !== 'B' ? NEST : nodeAt(ant.br, ant.node);
       L('one-ant', 'one ant: a signal', up(p, 0.45), { tone: 'gold', size: 'xs', alpha: end(0.8, 1.6) * (ant.br === 'S' && ant.node > 0 ? 1 : 0.35) });
-      L('the-trail', `the trail: a symbol, lit ${tick - litSince(tick)} ticks`, up(nodeAt('S', 3.6), 0.8), { tone: 'light', alpha: end(11.8, 12.6) });
+      L('the-trail', `the trail: a symbol, lit ${tick - litSince(tick)} ticks`, up(nodeAt('S', 3.6), 1.2), { tone: 'light', alpha: end(11.8, 12.6) });
     }
     if (sid === 'threshold' && tick !== null) {
       const sc = runOf('few').frames[tick].scent; const top = Math.max(...sc.S, ...sc.L);
@@ -120,6 +126,7 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
   const ground = (g) => [
     { id: 'floor', kind: 'slab', material: 'stone', channel: 2, solid: g, pos: [0, GROUND - 0.14, -1.5], size: [34, 26, 0.2], rot: [-Math.PI / 2, 0, 0] },
     { id: 'hill', kind: 'tubes', material: 'root', channel: 3, solid: g, pos: NEST, paths: NEEDLES, thick: 0.028 },
+    { id: 'hill-foot', kind: 'tubes', material: 'root', channel: 3, solid: g, pos: NEST, paths: FOOT_TWIGS, thick: 0.028 },
   ];
   const CURTAIN_PATH = Object.freeze(Array.from({ length: 13 }, (_, k) => { const p = nodeAt('S', (k / 12) * PARAMS.LS); return [p[0], GROUND + 3.0 + 0.3 * Math.sin(k * 0.9), p[2] - 0.6 + 0.45 * Math.sin(p[0] * 0.7)]; }));
   function bodiesAt(scene, local, t) {
@@ -127,9 +134,9 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
     const out = []; const g = GROUNDED[sid]?.(local) ?? 0;
     if (g > 0) out.push(...ground(g));
     if (sid === 'whole') out.push({ id: 'curtain', kind: 'band', material: 'glass', channel: 1, solid: 0.55 * solidity(local, 7.4, scene.dur + 0.05), path: CURTAIN_PATH, width: 2.4, twist: 0, closed: false });
-    if (sid === 'sweep') SWEEP.forEach((b, k) => out.push({ id: `comb${k}`, kind: 'bar', material: 'wax', channel: 2, solid: solidity(local, 3.8, scene.dur + 0.05), a: [b.x, SWEEP_BASE, 0], b: [b.x, SWEEP_BASE + b.h, 0], thick: 0.3 }));
-    if (sid === 'net') out.push({ id: 'net-nerves', kind: 'tubes', material: 'thread', channel: 2, solid: solidity(local, 4.0, scene.dur + 0.05), paths: NET_NERVES, thick: 0.02, straight: true });
-    if (sid === 'brain') out.push({ id: 'nerves', kind: 'tubes', material: 'thread', channel: 2, solid: solidity(local, 4.0, scene.dur + 0.05), paths: NERVES, thick: 0.022, straight: true });
+    if (sid === 'sweep') SWEEP.forEach((b, k) => out.push({ id: `comb${k}`, kind: 'bar', material: 'wax', channel: 2, solid: solidity(local, 3.8, scene.dur + 0.05), a: [b.x, SWEEP_BASE, 0], b: [b.x, SWEEP_BASE + b.h, 0], thick: 0.3, float: 'a bar chart: how many of ten computed colonies of each size keep a trail lit' }));
+    if (sid === 'net') out.push({ id: 'net-nerves', kind: 'tubes', material: 'thread', channel: 2, solid: solidity(local, 4.0, scene.dur + 0.05), paths: NET_NERVES, thick: 0.02, straight: true, float: 'a wiring diagram of four groups of neurons, drawn in the air' });
+    if (sid === 'brain') out.push({ id: 'nerves', kind: 'tubes', material: 'thread', channel: 2, solid: solidity(local, 4.0, scene.dur + 0.05), paths: NERVES, thick: 0.022, straight: true, float: 'a wiring diagram of two groups of neurons, drawn in the air' });
     if (sid === 'eddy') out.push({ id: 'pool', kind: 'water', material: 'water', channel: 1, solid: solidity(local, 3.0, 10.45), pos: POOL, radius: 3.6, ripple: [POOL[0], POOL[2], t - local + 3.6, 0.6] });
     return out;
   }
@@ -138,6 +145,8 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
   if (play !== PLAY) return film;
   const dropScene = film.ep.scenes.find((x) => x.id === 'drop');
   /** The hold: the learner drops sugar at a spot; the frame is the computed colony, 120 ticks after the sugar fell there. */
+  // the phone keeps the whole clearing in view: both ways and every spot the learner may choose
+  const HOLD_CAMERA = Object.freeze({ pos: [0, 7.4, 8.6], look: [0, -1.7, -0.9], fov: 42, span: 11.5, phone: Object.freeze({ look: [0.04, -1.42, -1.17], span: 11.5 }) });
   const keyOf = (state) => (state === 'none' ? 'colony:main:290' : `colony:spot-${state}:${TICKS}`);
   function holdFrame(state, prev, mix, time) {
     const labels = [];
@@ -147,7 +156,7 @@ export function makeEpisode({ n = 12000, play = PLAY, index = INDEX, credit = CR
     }
     return {
       from: F.get(keyOf(prev)), to: F.get(keyOf(state)), fromKey: keyOf(prev), toKey: keyOf(state), mix, lift: 0.3, stagger: 0.3, jitter: 1, time, size: 6, glow: 1,
-      camera: drift({ pos: [0, 7.4, 8.6], look: [0, -1.7, -0.9], fov: 42, span: 11.5 }, time, 0.6), labels, bodies: ground(1),
+      camera: { ...drift(HOLD_CAMERA, time, 0.6), phone: { ...HOLD_CAMERA.phone, weight: 1, hold: true } }, labels, bodies: ground(1),
     };
   }
   return { ...film, holdFrame, hold: Object.freeze({ id: 'drop', start: 'none', t: dropScene.start + 1.2, spots: SPOTS.map((x) => Object.freeze({ id: x.id, says: x.says, lit: sideLit(`spot-${x.id}`) })) }) };

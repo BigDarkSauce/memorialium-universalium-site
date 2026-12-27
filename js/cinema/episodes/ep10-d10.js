@@ -11,6 +11,7 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { glyphPoints } from '../glyphs.js';
 import { makeKit, fade, textBody, g01 } from './ep10-kit.js';
+import { phonedPlay, rodDown, peg, legsUnder, floated } from './ep10-stand-c.js';
 import { UNITS, LOCAL, CHORDS, lose, SCENES, AMBIGUOUS, grow, DISH, modules, sameNeighbourShare, SIDE, BELLS, TABLE, ringTrace, neuronTrace, fan, STROKES_LIST, oneStroke } from '../../core/geb/symbols-cinema.js';
 
 const BELL_AT = (k) => [-3.2 + (k % 5) * 1.6, 2.4 - Math.floor(k / 5) * 1.05, 0];
@@ -40,7 +41,15 @@ const ITEMS = Object.freeze([...STROKES_LIST.filter(oneStroke).slice(0, 5), ...S
 const itemAt = (it, k) => [oneStroke(it) ? -2.6 : 2.4, 2.4 - (k % 5) * 0.55, 0];
 
 const cam = (at, pos, look, span = 9.8) => ({ at, pos, look, span });
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  'one-bell': [[0, [0, 0.8, 0], 8.4]],
+  brine: [[0, [0, -0.2, 0], 8.8]],
+  pancakes: [[0, [0, 0.4, 0], 8.0]],
+  bells: [[0, [0, 0.9, 0], 8.8]],
+  sizes: [[0, [0, 1.2, 0], 8.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d10',
   title: 'From signature to symbol',
   scenes: [
@@ -98,7 +107,7 @@ export const PLAY = Object.freeze({
       camera: [cam(2, [0, 0.8, 10.2], [0, 0.6, 0], 10.0), cam(30, [0.4, 0.7, 9.8], [0, 0.6, 0], 10.0)],
       shots: [{ at: 0.4, key: 'fan', dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 16.2, key: 'strokes', dur: 2.6, stagger: 0.5, lift: 0.4 }] },
   ],
-});
+}, PHONE));
 
 const P = (says, run, exhaustive = null) => Object.freeze({ says, run, ...(exhaustive ? { exhaustive: Object.freeze(exhaustive) } : {}) });
 export const PROOFS = Object.freeze({
@@ -219,19 +228,25 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     const out = []; const sid = scene.id; const all = (a = 3.8) => solidity(local, a, scene.dur + 0.05);
     if (sid === 'one-bell') {
       const broken = local >= 6.6; const s = broken ? solidity(local, 8.4, scene.dur + 0.05) : solidity(local, 3.6, 6.65);
-      out.push({ id: `wall${broken}`, kind: 'spheres', material: 'glass', channel: 1, solid: s, points: Array.from({ length: UNITS }, (_, k) => k).filter((k) => !(broken && k === LOST)).map(BELL_AT), radius: 0.36 });
+      const units = Array.from({ length: UNITS }, (_, k) => k).filter((k) => !(broken && k === LOST));
+      out.push({ id: `wall${broken}`, kind: 'spheres', material: 'glass', channel: 1, solid: s, points: units.map(BELL_AT), radius: 0.36 });
+      // each unit is pinned to the back slab by a thin peg behind it
+      units.forEach((k) => { const b = BELL_AT(k); out.push(peg(`one-bell-unit${broken}${k}-peg`, [b[0], b[1], -0.35], [b[0], b[1], -0.69], { channel: 1, solid: s })); });
       out.push({ id: 'back', kind: 'slab', material: 'stone', channel: 3, solid: all() * 0.8, pos: [0, 0.6, -0.75], size: [8.6, 4.8, 0.12] });
       if (local >= 10.6) out.push({ id: 'chords', kind: 'spheres', material: 'gold', channel: 1, solid: solidity(local, 11.0, scene.dur + 0.05) * 0.95, points: CHORD_SHOWN.flat().filter((k) => !(local >= 15.8 && k === LOST)).map((k) => { const b = BELL_AT(k); return [b[0], b[1], 0.38]; }), radius: 0.12 });
     }
     if (sid === 'brine') DISHES.forEach((d, k) => out.push({ id: `dish${k}`, kind: 'water', material: 'water', channel: 1, solid: all(3.0), pos: d, radius: 0.95 }));
     if (sid === 'pancakes') {
-      out.push({ id: 'webA', kind: 'tubes', material: 'thread', channel: 1, solid: all(), paths: WEB.A, thick: 0.018, straight: true, tint: '#ffd36b' });
-      out.push({ id: 'webB', kind: 'tubes', material: 'thread', channel: 2, solid: all(), paths: WEB.B, thick: 0.018, straight: true });
+      out.push(floated({ id: 'webA', kind: 'tubes', material: 'thread', channel: 1, solid: all(), paths: WEB.A, thick: 0.018, straight: true, tint: '#ffd36b' }, 'a diagram: the links of one module of firing cells, drawn through the other'));
+      out.push(floated({ id: 'webB', kind: 'tubes', material: 'thread', channel: 2, solid: all(), paths: WEB.B, thick: 0.018, straight: true }, 'a diagram: the links of the second module, drawn through the first'));
     }
     if (sid === 'bells') {
       const sh = scene.shots.filter((x) => x.at <= local).at(-1) ?? scene.shots[0]; const arg = sh.key.split(':')[1]; const woke = arg === 'none' ? [] : TRACES[arg];
       const next = scene.shots.find((x) => x.at > sh.at); const s = solidity(local, sh.at + sh.dur + 0.1, (next ? next.at : scene.dur) + 0.05);
-      out.push({ id: 'tower', kind: 'slab', material: 'stone', channel: 3, solid: all(), pos: [0, 0.9, -0.75], size: [8.2, 4.4, 0.14] });
+      const tower = { id: 'tower', kind: 'slab', material: 'stone', channel: 3, solid: all(), pos: [0, 0.9, -0.75], size: [8.2, 4.4, 0.14] };
+      out.push(tower, ...legsUnder('tower', tower, { spread: 0.4 }));
+      // each bell hangs on a thin peg from the tower; the ropes run between the pegs
+      BELLS.forEach((_, k) => { const p = TOWER_AT(k); out.push(peg(`bells-bell${k}-peg`, [p[0], p[1], -0.3], [p[0], p[1], -0.68], { channel: 3, solid: all() })); });
       out.push({ id: `bells${arg}`, kind: 'spheres', material: 'brass', channel: 1, solid: s, points: BELLS.map((_, k) => TOWER_AT(k)), radius: 0.4 });
       BELLS.forEach((b, k) => out.push(textBody(`bn${arg}${k}`, b, [TOWER_AT(k)[0], TOWER_AT(k)[1] - 0.68, 0.1], 0.26, woke.includes(b) ? 'gold' : 'chalk', 2, s)));
       const wires = []; for (const b of BELLS) for (const c of TABLE[b]) wires.push([TOWER_AT(BELLS.indexOf(b)), TOWER_AT(BELLS.indexOf(c))].map((q) => [q[0], q[1], -0.3]));
@@ -239,7 +254,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     }
     if (sid === 'sizes') {
       const fanS = solidity(local, 3.6, 16.25);
-      out.push({ id: 'axon', kind: 'bar', material: 'gold', channel: 1, solid: fanS, a: [-3.8, 1.4, 0], b: [-1.2, 1.4, 0], thick: 0.05 });
+      out.push({ id: 'axon', kind: 'bar', material: 'gold', channel: 1, solid: fanS, a: [-3.8, 1.4, 0], b: [-1.2, 1.4, 0], thick: 0.05 }, rodDown('axon-post', [-2.5, 1.35, 0], { channel: 1, solid: fanS }));
       out.push({ id: 'fan', kind: 'tubes', material: 'brass', channel: 2, solid: fanS, paths: Array.from({ length: FAN_K }, (_, k) => [[0.2, 0.9, 0], [3.6, 2.6 - k * 0.5, 0]]), thick: 0.035, straight: true });
       out.push({ id: 'ends', kind: 'spheres', material: 'brass', channel: 3, solid: fanS, points: [[-1.0, 1.4, 0], ...Array.from({ length: FAN_K }, (_, k) => [3.6, 2.6 - k * 0.5, 0])], radius: 0.14 });
       const sv = solidity(local, 18.8, scene.dur + 0.05);

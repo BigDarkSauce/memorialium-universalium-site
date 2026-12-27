@@ -12,7 +12,8 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { glyphPoints } from '../glyphs.js';
 import { makeKit, fade, textBody, g01 } from './ep10-kit.js';
-import { NEEDLES } from './ep10-film.js';
+import { NEEDLES, FOOT_TWIGS } from './ep10-film.js';
+import { post, backLegs, bar, floated, phonedPlay } from './ep10-stand-b.js';
 import { placed, readLevel, contained, strokeLength } from '../../core/geb/strokes-cinema.js';
 import { picture, SURGERY, TRAIL, trail, LOOP, cycleOf, share, ORGAN, organAt } from '../../core/geb/hillary-cinema.js';
 
@@ -86,7 +87,16 @@ const BIN = (k) => [-3.6 + k * 0.8, -1.0, 0.6];
 // ---- the screenplay ---------------------------------------------------------------------------------------------
 const cam = (at, pos, look, span = 9.8) => ({ at, pos, look, span });
 const S = SURGERY(); const at = (q) => S.find((x) => Math.abs(x.q - q) < 1e-9);
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  beach: [[0, [0.03, 1.55, -0.05], 10.13], [6.4, [0.06, 1.44, -0.05], 8.63], [17.8, [-0.06, 0.87, 0], 7.88]],
+  quarrel: [[0, [0.07, 2.08, -0.02], 10.6], [6.2, [0.01, 0, 0.03], 10.6]],
+  orchard: [[0, [0.05, 1.5, -0.22], 10.4], [6.4, [0.04, 0, 0.04], 10.4]],
+  surgery: [[0, [0.06, 1.65, -0.04], 10.6], [6.4, [0.02, 0.1, -0.02], 10.6]],
+  seeds: [[0, [0.07, 1.62, -0.03], 10.4], [6.4, [-0.02, -0.7, 0.06], 10.4], [11.8, [-0.06, 0.19, 0], 10.18]],
+  estate: [[0, [0.02, 1.77, -0.07], 10.4], [6.2, [0, 0.3, 0.01], 10.4]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d4',
   title: 'Aunt Hillary and the picture of MU',
   scenes: [
@@ -157,7 +167,7 @@ export const PLAY = Object.freeze({
       camera: [cam(2, [0, 0.8, 10.4], [0, 0.4, 0], 10.4), cam(24, [0.4, 0.7, 10.0], [0, 0.4, 0], 10.4)],
       shots: [{ at: 0.4, key: 'estate:before', dur: 3.2, stagger: 0.5, lift: 0.6 }, { at: 8.0, key: 'estate:after', dur: 2.6, stagger: 0.4, lift: 0.3 }] },
   ],
-});
+}, PHONE));
 
 // ---- rigor ------------------------------------------------------------------------------------------------------
 const P = (says, run, exhaustive = null) => Object.freeze({ says, run, ...(exhaustive ? { exhaustive: Object.freeze(exhaustive) } : {}) });
@@ -280,21 +290,21 @@ function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
   function labelsAt(scene, local) {
     const out = []; const end = (a, b) => fade(local, a, b, scene.dur - 0.8, scene.dur); const sid = scene.id;
     if (sid === 'beach') {
-      L(out, 'r0', `from the cliff: ${READING.far}`, [0, 3.45, 0.3], { tone: 'gold', size: 'md', alpha: fade(local, 3.6, 4.4, 9.6, 10.4) });
+      L(out, 'r0', `from the cliff: ${READING.far}`, [0, 3.9, 0.3], { tone: 'gold', size: 'md', alpha: fade(local, 3.6, 4.4, 9.6, 10.4) });
       L(out, 'r1', 'closer: HOLISM ×4 · REDUCTIONISM', [0, 3.45, 0.3], { tone: 'gold', size: 'md', alpha: fade(local, 6.4, 7.2, 11.4, 12.0) });
       L(out, 'r2', `under a lens: ${squeeze(READING.inside)}`, [0, 3.95, 0.3], { tone: 'gold', size: 'md', alpha: fade(local, 14.6, 15.4, 20.8, 21.4) });
       L(out, 'r3', `stronger: ${squeeze(READING.grain)}`, [0, 3.95, 0.3], { tone: 'gold', size: 'md', alpha: end(24.0, 24.8) });
     }
-    if (sid === 'quarrel') CARDS.forEach((c, i) => L(out, `c${i}`, c.says, [c.pos[0], c.pos[1] - 1.25, 0.3], { tone: 'light', size: 'xs', alpha: end([1.2, 6.2, 21.0][i], [2.0, 7.0, 21.8][i]) }));
+    if (sid === 'quarrel') CARDS.forEach((c, i) => L(out, `c${i}`, c.says, [c.pos[0], c.pos[1] - (i === 1 ? 1.85 : 1.25), 0.3], { tone: 'light', size: 'xs', alpha: end([1.2, 6.2, 21.0][i], [2.0, 7.0, 21.8][i]) }));
     if (sid === 'orchard') {
       L(out, 'ant', 'one ant: no idea of the talk', [HILL[0] - 1.3, FLOOR + 0.45, HILL[2] + 1.0], { tone: 'ember', size: 'xs', alpha: fade(local, 6.0, 6.8, 10.2, 10.8) });
-      L(out, 'stick', 'drawn with a stick', [SAND_TALK.stick[8][0], FLOOR + 0.4, SAND_TALK.stick[8][2]], { tone: 'light', size: 'xs', alpha: end(13.2, 14.0) });
+      L(out, 'stick', 'drawn with a stick', [SAND_TALK.stick[8][0] - 0.8, FLOOR + 0.4, SAND_TALK.stick[8][2]], { tone: 'light', size: 'xs', alpha: end(13.2, 14.0) });
       L(out, 'reply', 'answered in ants', [SAND_TALK.ants[8][0], FLOOR + 0.4, SAND_TALK.ants[8][2]], { tone: 'ember', size: 'xs', alpha: end(14.0, 14.8) });
     }
     if (sid === 'surgery') {
       const sh = scene.shots.filter((x) => x.at <= local).at(-1) ?? scene.shots[0]; const q = Number(sh.key.split(':')[1]); const x = at(q);
       L(out, 'ring', `${x.ants} ants · ${Math.round(x.delivered)} delivered per 100 ticks · ${x.lit ? 'trail lit' : 'trail dark'}`, [RING.c[0], RING.c[1], 0.3], { tone: x.lit ? 'gold' : 'ember', alpha: end(4.0, 4.8) });
-      S.forEach((y, k) => L(out, `bar${k}`, `−${Math.round(100 * y.q)}%`, [BARS.x0 + k * BARS.dx, BARS.base - 0.35, 0.3], { tone: y.lit ? 'gold' : 'ember', size: 'xs', alpha: end(5.0 + k * 0.2, 5.8 + k * 0.2) }));
+      S.forEach((y, k) => L(out, `bar${k}`, `−${Math.round(100 * y.q)}%`, [BARS.x0 + k * BARS.dx, BARS.base - (k % 2 ? 0.75 : 0.35), 0.3], { tone: y.lit ? 'gold' : 'ember', size: 'xs', alpha: end(5.0 + k * 0.2, 5.8 + k * 0.2) }));
       L(out, 'bars', 'delivered, mean of 20 runs', [BARS.x0 + 2.5 * BARS.dx, BARS.base + 3.4, 0.3], { tone: 'light', size: 'xs', alpha: end(5.0, 5.8) });
     }
     if (sid === 'seeds') {
@@ -317,36 +327,50 @@ function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
     }
     if (sid === 'quarrel') CARDS.forEach((c, i) => {
       const w = c.w; const deep = i === 2 ? Math.min(1, Math.max(0, (local - 25.6) / 2.0)) * -0.9 : 0;
-      out.push({ id: `card${i}`, kind: 'slab', material: 'stone', channel: 3, solid: all(), pos: [c.pos[0], c.pos[1] + deep, -0.35], size: [w, 1.7, 0.16] });
+      const card = { id: `card${i}`, kind: 'slab', material: 'stone', channel: 3, solid: all(), pos: [c.pos[0], c.pos[1] + deep, -0.35], size: [w, 1.7, 0.16] };
+      out.push(card, ...backLegs(`quarrel-card${i}`, card, card, { spread: 0.4 }));
       out.push(textBody(`word${i}`, c.word, [c.pos[0], c.pos[1] + 0.12 + deep, -0.22], i === 1 ? 0.5 : 0.62, 'chalk', 2, all()));
     });
     if (sid === 'orchard') {
       const talk = local >= 10.6; const s = talk ? solidity(local, 13.0, scene.dur + 0.05) : solidity(local, 3.8, 10.65);
       out.push({ id: talk ? 'tree-p' : 'tree', kind: 'tubes', material: 'root', channel: 2, solid: s, paths: kept(talk).map((b) => b.path), thick: 0.05 });
       out.push({ id: 'hill', kind: 'tubes', material: 'root', channel: 2, solid: s, pos: HILL, paths: NEEDLES, thick: 0.028 });
-      out.push({ id: 'plaque', kind: 'slab', material: 'stone', channel: 1, solid: all(), pos: [HILL[0], 1.55, -0.1], size: [3.4, 0.7, 0.12] });
+      // the tree's taproot and the mound's foot twigs run on into the ground (the twigs as in episode 10's own mound)
+      out.push({ id: 'orchard-tree-root', kind: 'bar', material: 'root', channel: 2, solid: s, a: TREE[0].path[0], b: [TREE[0].path[0][0], -1.9, TREE[0].path[0][2]], thick: 0.05 });
+      out.push({ id: 'orchard-hill-foot', kind: 'tubes', material: 'root', channel: 2, solid: s, pos: [HILL[0], HILL[1] - 0.06, HILL[2]], paths: FOOT_TWIGS, thick: 0.028 });
+      const plaque = { id: 'plaque', kind: 'slab', material: 'stone', channel: 1, solid: all(), pos: [HILL[0], 1.55, -0.1], size: [3.4, 0.7, 0.12] };
+      out.push(plaque, ...backLegs('orchard-plaque', plaque));
       out.push(textBody('name', 'AUNT HILLARY', [HILL[0], 1.55, 0.02], 0.42, 'gold', 3, all()));
-      if (talk) out.push({ id: 'shears', kind: 'bar', material: 'iron', channel: 1, solid: solidity(local, 13.0, 16.4), a: [-4.6, 1.2, 0.4], b: [-3.6, 2.2, 0.4], thick: 0.05 }, { id: 'shears2', kind: 'bar', material: 'iron', channel: 1, solid: solidity(local, 13.0, 16.4), a: [-4.6, 2.2, 0.4], b: [-3.6, 1.2, 0.4], thick: 0.05 });
+      // the shears on a pole (a pole pruner): two blades crossed at their pivot, the pole from the pivot to the ground
+      if (talk) { const sh = { channel: 1, solid: solidity(local, 13.0, 16.4) };
+        out.push({ id: 'orchard-shears-a', kind: 'bar', material: 'iron', ...sh, a: [-4.6, 1.2, 0.4], b: [-3.6, 2.2, 0.4], thick: 0.05 }, { id: 'orchard-shears-b', kind: 'bar', material: 'iron', ...sh, a: [-4.6, 2.2, 0.4], b: [-3.6, 1.2, 0.4], thick: 0.05 },
+          post('orchard-shears-pole', [-4.1, 1.7, 0.4], sh)); }
     }
     if (sid === 'surgery') {
       out.push({ id: 'ring', kind: 'tubes', material: 'chalk', channel: 2, solid: all(), paths: [RING_PATH], thick: 0.045 });
       S.forEach((x, k) => out.push({ id: `bar${k}`, kind: 'bar', material: 'wax', channel: 1, solid: all(4.2), a: [BARS.x0 + k * BARS.dx, BARS.base, 0], b: [BARS.x0 + k * BARS.dx, BARS.base + x.delivered * BARS.scale, 0], thick: 0.2, ...(x.lit ? {} : { tint: '#8a6a52' }) }));
+      // the bars stand on a rack of two thin rails under their rims, with a leg at each end of each rail
+      { const held = { channel: 1, solid: all(4.2) }; const x0 = BARS.x0 - 0.36; const x1 = BARS.x0 + (S.length - 1) * BARS.dx + 0.36; const y = BARS.base - 0.03;
+        for (const [side, z] of [['front', 0.17], ['back', -0.17]]) out.push(bar(`surgery-rail${side}-bar`, [x0, y, z], [x1, y, z], held, { thick: 0.03 }), post(`surgery-rail${side}-legL`, [x0, y, z], held), post(`surgery-rail${side}-legR`, [x1, y, z], held)); }
     }
     if (sid === 'seeds') {
-      out.push({ id: 'bowl', kind: 'bowl', material: 'brass', channel: 3, solid: all(), pos: [BOWL[0], BOWL[1] + 0.35, 0], radius: 0.95, depth: 0.45 });
+      const bowl = { id: 'bowl', kind: 'bowl', material: 'brass', channel: 3, solid: all(), pos: [BOWL[0], BOWL[1] + 0.35, 0], radius: 0.95, depth: 0.45 };
+      out.push(bowl, post('seeds-bowl-stem', [BOWL[0], BOWL[1] + 0.35 - 0.45 + 0.004, 0], bowl, { floorY: -1.88 }));
       out.push({ id: 'organ', kind: 'bar', material: 'brass', channel: 3, solid: all(), a: [-4.8, -1.95, 0], b: [4.8, -1.95, 0], thick: 0.06 });
       if (local >= 11.0) {
         const s = solidity(local, 13.4, scene.dur + 0.05);
-        out.push({ id: 'loop', kind: 'tubes', material: 'thread', channel: 1, solid: s, paths: LOOP_PATHS, thick: 0.03 });
+        out.push(floated({ id: 'loop', kind: 'tubes', material: 'thread', channel: 1, solid: s, paths: LOOP_PATHS, thick: 0.03 }, 'a diagram: the loop of who makes and who reads, drawn in thread'));
         LOOP.nodes.forEach((nd, i) => out.push(textBody(`n${i}`, nd, LOOP_AT[i], 0.3, 'chalk', 2, s)));
-        out.push({ id: 'pulse', kind: 'spheres', material: 'gold', channel: 2, solid: s, points: [pulseAt(local - 13.4)], radius: 0.14 });
+        out.push(floated({ id: 'pulse', kind: 'spheres', material: 'gold', channel: 2, solid: s, points: [pulseAt(local - 13.4)], radius: 0.14 }, 'a bead running round the diagram of the loop'));
       }
     }
     if (sid === 'estate') {
-      out.push({ id: 'wall', kind: 'slab', material: 'stone', channel: 2, solid: all(), pos: [0, 1.6, -0.7], size: [7.4, 2.0, 0.2] });
+      const wall = { id: 'wall', kind: 'slab', material: 'stone', channel: 2, solid: all(), pos: [0, 1.6, -0.7], size: [7.4, 2.0, 0.2] };
+      out.push(wall, ...backLegs('estate-wall', wall));
       out.push(textBody('estate', 'AUNT HILLARY', [0, 1.75, -0.5], 0.62, 'gold', 3, all()));
       COLUMNS.forEach((x, k) => out.push({ id: `col${k}`, kind: 'bar', material: 'stone', channel: 2, solid: all(), a: [x, 0.6, -0.35], b: [x, 2.6, -0.35], thick: 0.13 }));
-      for (let k = 0; k < 10; k += 1) { const b = BIN(k); out.push({ id: `bin${k}`, kind: 'bowl', material: 'brass', channel: 1, solid: all(), pos: [b[0], b[1] + 0.3, b[2]], radius: 0.34, depth: 0.28 }); }
+      for (let k = 0; k < 10; k += 1) { const b = BIN(k); const bin = { id: `bin${k}`, kind: 'bowl', material: 'brass', channel: 1, solid: all(), pos: [b[0], b[1] + 0.3, b[2]], radius: 0.34, depth: 0.28 };
+        out.push(bin, post(`estate-bin${k}-stem`, [b[0], b[1] + 0.3 - 0.28 + 0.004, b[2]], bin)); }
     }
     return out;
   }

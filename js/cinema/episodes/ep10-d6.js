@@ -12,6 +12,7 @@ import { solidity, settle } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { glyphPoints } from '../glyphs.js';
 import { makeKit, fade, textBody, g01 } from './ep10-kit.js';
+import { post, backLegs, floated, phonedPlay } from './ep10-stand-b.js';
 import { SAMPLE, letterPurity, LETTERS, wordKind, LEVELS, describe, predict, TRIGGERS, selfDepth, beads, degrees, SHAPES, powerSums, remainderOne } from '../../core/geb/fermant-cinema.js';
 
 // ---- what is shown ----------------------------------------------------------------------------------------------
@@ -37,7 +38,14 @@ const SOLS2 = powerSums(2); const NONE = Array.from({ length: 10 }, (_, k) => po
 
 // ---- the screenplay ---------------------------------------------------------------------------------------------
 const cam = (at, pos, look, span = 9.8) => ({ at, pos, look, span });
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  mantel: [[0, [0.03, 1.98, -0.06], 10.4], [6.6, [0.08, 0.59, -0.03], 9.93]],
+  pool: [[0, [0.04, 1.73, -0.15], 10.2], [6.4, [0.23, -0.61, 0.14], 9.75]],
+  thaw: [[0, [-0.02, -0.81, 0.06], 9.6], [17.2, [0.02, 0.16, 0.01], 9.6]],
+  fourmi: [[0, [0.01, 1.94, -0.05], 10.4], [6.4, [-0.06, 0.16, -0.01], 10.4]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d6',
   title: 'Symbols, the self, and Fermant',
   scenes: [
@@ -88,7 +96,7 @@ export const PLAY = Object.freeze({
       camera: [cam(2, [0, 0.8, 10.4], [0, 0.6, 0], 10.4), cam(36, [-0.4, 0.7, 10.0], [0, 0.6, 0], 10.4)],
       shots: [{ at: 0.4, key: 'fourmi:2', dur: 3.2, stagger: 0.6, lift: 0.6 }, { at: 10.8, key: 'fourmi:3', dur: 2.6, stagger: 0.5, lift: 0.4 }, { at: 30.6, key: 'fourmi:end', dur: 2.4, stagger: 0.5, lift: 0.4 }] },
   ],
-});
+}, PHONE));
 
 // ---- rigor ------------------------------------------------------------------------------------------------------
 const P = (says, run, exhaustive = null) => Object.freeze({ says, run, ...(exhaustive ? { exhaustive: Object.freeze(exhaustive) } : {}) });
@@ -190,10 +198,10 @@ function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
       L(out, 'brain', 'a brain', [2.2, 3.45, 0.3], { tone: 'light', size: 'xs', alpha: end(27.2, 28.0) });
     }
     if (sid === 'pool') {
-      L(out, 'low', `low: ${D.low.join('')}`, [0, 1.75, 0.6], { tone: 'light', size: 'xs', alpha: fade(local, 1.0, 1.8, 10.2, 10.8) });
-      L(out, 'team', `teams: ${Object.entries(D.team).map(([g, v]) => `${g} ${v}`).join(' · ')}`, [0, 1.35, 0.6], { tone: 'light', alpha: fade(local, 6.0, 6.8, 15.6, 16.2) });
-      L(out, 'sym', `symbols awake: ${Object.entries(D.symbol).filter(([, v]) => v).map(([g]) => g).join(', ') || 'none'}`, [0, 0.95, 0.6], { tone: 'gold', size: 'md', alpha: end(11.2, 12.0) });
-      L(out, 'pred', 'predicted from the table: right in 81 of 81', [0, 0.55, 0.6], { tone: 'gold', alpha: end(16.4, 17.2) });
+      L(out, 'low', `low: ${D.low.join('')}`, [0, 1.9, 0.6], { tone: 'light', size: 'xs', alpha: fade(local, 1.0, 1.8, 10.2, 10.8) });
+      L(out, 'team', `teams: ${Object.entries(D.team).map(([g, v]) => `${g} ${v}`).join(' · ')}`, [0, 1.42, 0.6], { tone: 'light', alpha: fade(local, 6.0, 6.8, 15.6, 16.2) });
+      L(out, 'sym', `symbols awake: ${Object.entries(D.symbol).filter(([, v]) => v).map(([g]) => g).join(', ') || 'none'}`, [0, 0.94, 0.6], { tone: 'gold', size: 'md', alpha: end(11.2, 12.0) });
+      L(out, 'pred', 'predicted from the table: right in 81 of 81', [0, 0.46, 0.6], { tone: 'gold', alpha: end(16.4, 17.2) });
       L(out, 'deep', `${DEPTH} images, each 0.4 of the last`, [1.6, -0.6, 2.4], { tone: 'light', size: 'xs', alpha: end(27.0, 27.8) });
     }
     if (sid === 'thaw') {
@@ -211,25 +219,29 @@ function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
   function bodiesAt(scene, local, t) {
     const out = []; const sid = scene.id; const all = (a = 3.8) => solidity(local, a, scene.dur + 0.05);
     if (sid === 'mantel') {
-      out.push({ id: 'mantel', kind: 'slab', material: 'stone', channel: 3, solid: all(), pos: [0, 2.75, -0.42], size: [7.2, 0.9, 0.2] });
+      const mantel = { id: 'mantel', kind: 'slab', material: 'stone', channel: 3, solid: all(), pos: [0, 2.75, -0.42], size: [7.2, 0.9, 0.2] };
+      out.push(mantel, ...backLegs('mantel-shelf', mantel));
       out.push(textBody('carve', 'ANTEATER', [0, 2.75, -0.14], 0.6, 'chalk', 3, all()));
       const page = local < 25.8; const s = page ? solidity(local, 3.8, 25.85) : solidity(local, 28.6, scene.dur + 0.05);
-      if (page) { out.push({ id: 'page', kind: 'slab', material: 'wax', channel: 2, solid: s, pos: [0.9, 0.6, -0.15], size: [5.6, 2.4, 0.1] }); PAGE.forEach((r, i) => out.push(textBody(`w${i}`, r.text, r.pos, 0.3, 'chalk', 1, s))); }
+      if (page) { const pg = { id: 'page', kind: 'slab', material: 'wax', channel: 2, solid: s, pos: [0.9, 0.6, -0.15], size: [5.6, 2.4, 0.1] }; out.push(pg, ...backLegs('mantel-page', pg)); PAGE.forEach((r, i) => out.push(textBody(`w${i}`, r.text, r.pos, 0.3, 'chalk', 1, s))); }
       else {
         LEVELS.forEach((r, i) => { out.push(textBody(`lc${i}`, r.colony, [-2.0, LEVEL_ROW(i)[1], 0.1], 0.4, r.match ? 'gold' : 'chalk', 1, s)); out.push(textBody(`lb${i}`, r.brain, [2.2, LEVEL_ROW(i)[1], 0.1], 0.4, r.match ? 'gold' : 'chalk', 1, s)); });
-        out.push({ id: 'band', kind: 'bar', material: 'gold', channel: 1, solid: solidity(local, 29.0, scene.dur + 0.05), a: [-3.6, LEVEL_ROW(3)[1] - 0.32, 0.1], b: [3.8, LEVEL_ROW(3)[1] - 0.32, 0.1], thick: 0.03 });
+        out.push(floated({ id: 'band', kind: 'bar', material: 'gold', channel: 1, solid: solidity(local, 29.0, scene.dur + 0.05), a: [-3.6, LEVEL_ROW(3)[1] - 0.32, 0.1], b: [3.8, LEVEL_ROW(3)[1] - 0.32, 0.1], thick: 0.03 }, 'a rule drawn under the rows of a table of words, where colony and brain begin to match'));
       }
     }
     if (sid === 'pool') {
       out.push({ id: 'pool', kind: 'water', material: 'water', channel: 1, solid: all(3.0), pos: POOL, radius: 3.0, ripple: [POOL[0] - 1.5, POOL[2], t - local + 6, 0.5] });
       TRIGGERS.forEach((tx, i) => out.push(textBody(`tr${i}`, tx, [2.2, 3.0 - i * 0.48, 0], 0.3, 'gold', 2, all())));
       out.push(textBody('name', 'AUNT HILLARY', [-2.6, 2.9, 0], 0.42, 'gold', 2, solidity(local, 21.6, scene.dur + 0.05)));
-      MIRRORS.forEach((r, k) => out.push({ id: `m${k}`, kind: 'lens', material: 'glass', channel: 1, solid: solidity(local, 26.8 + k * 0.5, scene.dur + 0.05), pos: [POOL[0] + 1.6, POOL[1] + 0.06 + k * 0.03, POOL[2] + 0.9], radius: r, thick: 0.04, rot: [-Math.PI / 2, 0, 0] }));
+      MIRRORS.forEach((r, k) => out.push(floated({ id: `m${k}`, kind: 'lens', material: 'glass', channel: 1, solid: solidity(local, 26.8 + k * 0.5, scene.dur + 0.05), pos: [POOL[0] + 1.6, POOL[1] + 0.06 + k * 0.03, POOL[2] + 0.9], radius: r, thick: 0.04, rot: [-Math.PI / 2, 0, 0] }, 'images on the calm water of the pool, each mirrored in the last (the water is not a body)')));
     }
     if (sid === 'thaw') {
       const s1 = solidity(local, 3.8, 6.25); const s2 = solidity(local, 14.4, scene.dur + 0.05);
-      if (s1 > 0) edges(FIG.F).forEach((e, k) => out.push({ id: `jf${k}`, kind: 'bar', material: 'glass', channel: 1, solid: s1, a: e[0], b: e[1], thick: 0.035 }));
-      if (s2 > 0) edges(FIG.H).forEach((e, k) => out.push({ id: `jh${k}`, kind: 'bar', material: 'glass', channel: 1, solid: s2, a: e[0], b: e[1], thick: 0.035 }));
+      // each figure is one object (its joins meet at the beads) and stands on thin posts under its lowest beads
+      const stand = (fig, name, s) => { const lo = Math.min(...fig.map((q) => q[1])); edges(fig).forEach((e, k) => out.push({ id: `thaw-${name}-j${k}`, kind: 'bar', material: 'glass', channel: 1, solid: s, a: e[0], b: e[1], thick: 0.035 }));
+        fig.filter((q) => q[1] < lo + 0.05).forEach((q, k) => out.push(post(`thaw-${name}-post${k}`, [q[0], q[1] - 0.15, 0], { channel: 1, solid: s }))); };
+      if (s1 > 0) stand(FIG.F, 'fermant', s1);
+      if (s2 > 0) stand(FIG.H, 'hillary', s2);
       if (s1 > 0) out.push({ id: 'fermant', kind: 'spheres', material: 'ice', channel: 1, solid: s1, points: FIG.F.map((q) => [q[0], q[1], 0]), radius: 0.15 });
       if (s2 > 0) out.push({ id: 'hillary', kind: 'spheres', material: 'ice', channel: 1, solid: s2, points: FIG.H.map((q) => [q[0], q[1], 0]), radius: 0.15 });
       out.push({ id: 'ground', kind: 'slab', material: 'stone', channel: 2, solid: all(2.0) * 0.8, pos: [0, -1.65, 0], size: [8, 3, 0.12], rot: [-Math.PI / 2, 0, 0] });
@@ -237,12 +249,14 @@ function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
     }
     if (sid === 'fourmi') {
       const s = (a, b) => solidity(local, a, b);
-      out.push({ id: 'tablet', kind: 'slab', material: 'stone', channel: 3, solid: all(), pos: [0, -0.6, -0.42], size: [8.6, 1.4, 0.16] });
+      const tablet = { id: 'tablet', kind: 'slab', material: 'stone', channel: 3, solid: all(), pos: [0, -0.6, -0.42], size: [8.6, 1.4, 0.16] };
+      out.push(tablet, ...backLegs('fourmi-tablet', tablet));
       const eq = local < 16.0 ? '2^a + 2^b = 2^c' : local < 21.0 ? 'n^a + n^b = n^a (1 + n^k)' : '(1 + n^k) mod n = 1';
       out.push(textBody(`eq-${eq}`, eq, [0, -0.6, -0.2], 0.46, 'gold', 3, all()));
       if (local < 30.6) (SIGNS[local < 10.8 ? 2 : 3]).forEach(([g, at], k) => out.push(textBody(`sg${local < 10.8 ? 2 : 3}${k}`, g, [at[0], at[1], 0.1], 0.5, 'gold', 3, local < 10.8 ? s(3.8, 10.85) : s(13.4, 30.65))));
-      if (local < 10.8) out.push({ id: 'b2', kind: 'spheres', material: 'glass', channel: 1, solid: s(3.8, 10.85), points: [...ROW(0, 4, 2.0, -1.6), ...ROW(0, 4, 2.0, 1.6), ...ROW(0, 8, 0.9)], radius: 0.16 });
-      else if (local < 30.6) out.push({ id: 'b3', kind: 'spheres', material: 'glass', channel: 1, solid: s(13.4, 30.65), points: [...SQUARE(9, [-2.2, 1.7]), ...SQUARE(9, [0, 1.7]), ...CUBE([2.6, 1.7])], radius: 0.14 });
+      const SUM = 'counting beads set out in the air as a worked sum over the tablet, a diagram';
+      if (local < 10.8) out.push(floated({ id: 'b2', kind: 'spheres', material: 'glass', channel: 1, solid: s(3.8, 10.85), points: [...ROW(0, 4, 2.0, -1.6), ...ROW(0, 4, 2.0, 1.6), ...ROW(0, 8, 0.9)], radius: 0.16 }, SUM));
+      else if (local < 30.6) out.push(floated({ id: 'b3', kind: 'spheres', material: 'glass', channel: 1, solid: s(13.4, 30.65), points: [...SQUARE(9, [-2.2, 1.7]), ...SQUARE(9, [0, 1.7]), ...CUBE([2.6, 1.7])], radius: 0.14 }, SUM));
       else {
         const e = s(33.0, scene.dur + 0.05);
         out.push(textBody('h1', 'HOLISMIONSIM', [-2.2, 1.6, 0], 0.5, 'chalk', 2, e), textBody('h2', 'REDUCTHOLISM', [2.2, 1.6, 0], 0.5, 'chalk', 2, e), textBody('mu', 'MU', [0, 0.4 + settle(0.3, 0, local - 33.0), 0], 0.9, 'gold', 3, e));

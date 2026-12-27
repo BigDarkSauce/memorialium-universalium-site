@@ -7,16 +7,19 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep11-film.js';
-import { PLAY as EPISODE, CAST as ALL } from './ep11-play.js';
+import { RAW as EPISODE, FRAMES, CAST as ALL } from './ep11-play.js';
 import { PROOFS as RIGOR } from './ep11-rigor.js';
+import { phonedPlay } from './ep11-stand.js';
 
-/** A scene of the episode, borrowed with its set, timing and camera, told with new words. */
+/** A scene of the episode, borrowed with its set, timing and camera, told with new words (its phone frames: ep11-play.js FRAMES). */
 export const borrow = (id, beats, extra = {}) => {
   const s = EPISODE.scenes.find((x) => x.id === id);
   return Object.freeze({ ...s, beats, hold: undefined, ...extra });
 };
 
-export const PLAY = Object.freeze({
+// phone frames: [arrives at, look, span]; borrowed scenes take the episode's, on this film's own camera path
+const PHONE = Object.freeze({ ...FRAMES, evens: [[0, [0.02, 2.02, -0.01], 10.5], [6.8, [0, 0.65, 0.02], 10.5]] });
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep11d1',
   title: 'Tests, bounded and free',
   scenes: [
@@ -51,7 +54,7 @@ export const PLAY = Object.freeze({
       { at: 16.4, say: 'A question whose test has no known bound needs FlooP, not BlooP.' },
     ]),
   ],
-});
+}, PHONE));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

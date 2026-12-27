@@ -12,6 +12,7 @@
  */
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, live, VIEW, ease, lerp3 } from './ep10-parts.js';
+import { stood, legs, corners, floated, phonedPlay } from './ep10-stand-e.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Shelves, wires and pipes',
@@ -45,9 +46,9 @@ const almanacSet = {
   layout: (local) => {
     const written = Math.max(0, Math.min(SHOWN.length, Math.floor((local - 9.0) / 1.4)));
     return [
-      { id: 'shelf', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.25, 0], size: [7.4, 0.24, 1.6], g: 300 },
+      { id: 'shelf', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.27, 0], size: [7.4, 0.24, 1.6], g: 300 },
       { id: 'book', kind: 'slab', material: 'wax', tint: '#4a2e1c', channel: 2, pos: [-2.4, -0.4, 0], size: [2.4, 1.5, 0.3], g: 300 },
-      { id: 'spine', kind: 'bar', material: 'brass', channel: 2, a: [-3.5, -1.15, 0.16], b: [-3.5, 0.35, 0.16], thick: 0.06, g: 60 },
+      { id: 'spine', kind: 'bar', material: 'brass', channel: 2, a: [-3.5, -1.15, 0.21], b: [-3.5, 0.35, 0.21], thick: 0.06, g: 60 },
       ...['octopus', '8 tentacles', 'read it back'].map((t, k) => ({ id: `al${k}`, kind: 'text', text: t, pos: [-2.4, 0.0 - k * 0.38, 0.2], height: 0.24, font: 'mono', material: k === 2 ? 'chalk' : 'gold', channel: 3 })),
       ...plate('card', RULES.join('\n'), [1.6, 0.25, 0], { height: 0.2, pad: 0.18 }),
       ...SHOWN.slice(0, written).map((t, k) => ({ id: `s${k}`, kind: 'text', text: t, pos: [1.6, -0.85, 0.8], height: 0.22, font: 'mono', material: 'chalk', channel: 3, grains: false, alpha: k === written - 1 ? 1 : 0 })),
@@ -56,8 +57,8 @@ const almanacSet = {
   labels: (local, end) => {
     const L = live(local); const found = SELF_WORDS.filter((w) => ruleWords.includes(w));
     return [
-      { id: 'd', text: 'declarative: stored so the system itself can read it, like an almanac', at: [-2.0, 1.75, 0], tone: 'light', alpha: L(1.0, 8.4) },
-      { id: 'p', text: 'procedural: a program that does it, with no description of what it does', at: [1.6, 1.75, 0], tone: 'gold', alpha: L(4.4, 8.4) },
+      { id: 'd', text: 'declarative: stored so the system itself can read it, like an almanac', at: [-2.0, 1.95, 0], tone: 'light', alpha: L(1.0, 8.4) },
+      { id: 'p', text: 'procedural: a program that does it, with no description of what it does', at: [1.6, 1.5, 0], tone: 'gold', alpha: L(4.4, 8.4) },
       { id: 'n', text: `six rules write all ${SENTENCES.length} of their sentences; words "English", "sentence", "write" in the rules: ${found.length}`, at: [0, 2.0, 0], tone: 'gold', alpha: L(9.0, 27.4) },
       { id: 'e', text: 'the knowledge lives in the working of the whole: an epiphenomenon', at: [0, 1.4, 0], tone: 'light', alpha: L(14.0, 27.4) },
       { id: 'b', text: 'real procedural knowledge shows no hands at work; skills and facts use partly separate brain systems', at: [0, 2.65, 0], tone: 'dim', alpha: end(20.0) },
@@ -146,7 +147,7 @@ const faucetSet = {
     return [
       { id: 'pipe', kind: 'tubes', material: 'brass', tint: '#c87a4a', channel: 2, thick: 0.09, paths: [PIPE], g: 300 },
       { id: 'tap', kind: 'gear', material: 'brass', channel: 2, pos: [tap[0], tap[1] + 0.32, 0], radius: 0.24, teeth: 6, angle: local * 0.4, thick: 0.1, grains: false },
-      { id: 'stem', kind: 'bar', material: 'brass', channel: 2, a: [tap[0], tap[1], 0], b: [tap[0], tap[1] + 0.3, 0], thick: 0.04, grains: false },
+      { id: 'stem', kind: 'bar', material: 'brass', channel: 2, a: [tap[0], tap[1], -0.09], b: [tap[0], tap[1] + 0.32, -0.09], thick: 0.04, grains: false },
       { id: 'orange', kind: 'spheres', material: 'glass', tint: '#f08a24', channel: 3, radius: 0.32, points: [[3.0, -1.2, 0.3]], g: 120, alpha: 0.35 + 0.65 * tu },
       ...plate('cx', 'cortex', [-3.0, 1.6, 0], { height: 0.24, slab: 'stone' }),
       ...plate('hd', 'hand', [3.0, 0.2, 0], { height: 0.24, slab: 'stone' }),
@@ -164,8 +165,44 @@ const faucetSet = {
   },
 };
 
-const SETS = { almanac: almanacSet, melody: melodySet, chairs: chairsSet, faucet: faucetSet };
-export const PLAY = Object.freeze({
+// What holds it all up (ep10-stand-e.js): thin iron legs on the channel and timing of what they hold.
+const SHELF_TOP = -1.27 + 0.12; const FLOOR_TOP = -1.35 + 0.1;
+const fix = (rules) => (ps) => { const out = []; const extra = [];
+  for (const p of ps) { const r = rules[p.id]; if (!r) { out.push(p); continue; } const s = r(p); if (typeof s === 'string') out.push(floated(p, s)); else { out.push(p); extra.push(...s); } }
+  return [...out, ...extra]; };
+const almanacStood = stood(almanacSet, fix({
+  shelf: (p) => legs('almanac-shelf', p, { spread: 0.42 }),
+  'card-plate': (p) => legs('almanac-card', p, { back: true, spread: 0.36, floorY: SHELF_TOP }),
+}));
+const melodyStood = stood(melodySet, fix({
+  bench: (p) => legs('melody-bench', p, { spread: 0.42 }),
+  wire: () => 'a diagram: the tune drawn as a filament, each note as high as its pitch',
+  notes: () => 'a diagram: the notes of the tune, each as high as its pitch',
+}));
+const chairsStood = stood(chairsSet, fix({
+  floor: (p) => legs('chairs-floor', p, { spread: 0.42 }),
+  'q1-plate': (p) => legs('chairs-q1', p, { back: true, spread: 0.34, floorY: -0.5 + 0.6 }),
+  'q2-plate': (p) => legs('chairs-q2', p, { back: true, spread: 0.34, floorY: FLOOR_TOP }),
+  book: (p) => legs('chairs-book', p, { back: true, spread: 0.4, floorY: FLOOR_TOP }),
+  ...Object.fromEntries(Array.from({ length: CHAIRS }, (_, k) => [`seat${k}`, (p) => corners(`seat${k}`, p, { floorY: FLOOR_TOP })])),
+  hand: () => 'the counting hand: a pointer moving from chair to chair',
+  rail: (p) => legs('chairs-rail', p, { spread: 0.4 }),
+}));
+const faucetStood = stood(faucetSet, fix({
+  pipe: () => [[-2.4, 1.0], [0.0, 0.1], [2.4, -0.4]].map(([x, y], k) => ({ id: `faucet-pipe-leg${k}`, kind: 'bar', material: 'iron', tint: '#4a4440', channel: 2, grains: false, a: [x, y - 0.06, -0.1], b: [x, -1.9, -0.1], thick: 0.022 })),
+  orange: () => 'the imagined orange: an image that firms up as the tap moves down, not a thing',
+  'cx-plate': (p) => legs('faucet-cx', p, { back: true, spread: 0.34, z: -0.13 }),
+  'hd-plate': (p) => legs('faucet-hd', p, { back: true, spread: 0.34, z: -0.13 }),
+}));
+const SETS = { almanac: almanacStood, melody: melodyStood, chairs: chairsStood, faucet: faucetStood };
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  almanac: [[0, [0, 0.3, 0], 7.6]],
+  melody: [[0, [0, 0.4, 0], 7.6]],
+  chairs: [[0, [0, 0.3, 0], 7.6]],
+  faucet: [[0, [0, 0.2, 0], 7.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d14',
   title: 'Knowing how and knowing that',
   scenes: [
@@ -212,7 +249,7 @@ export const PLAY = Object.freeze({
       camera: [VIEW(0, [0, 1.0, 7.6], [0, 0.2, 0], 7.6), VIEW(22, [0.3, 0.9, 7.4], [0, 0.3, 0], 7.4)],
       shots: [{ at: 0.4, dur: 2.4, lift: 0.8, stagger: 0.5 }, { at: 14.4, dur: 1.2, lift: 0.2, stagger: 0.2 }] },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('declarative knowledge', 'parchment', 'chalk', 'almanac', 'a fact stored so the system itself can read it', 'an almanac on a stone shelf', 'know.grammar',

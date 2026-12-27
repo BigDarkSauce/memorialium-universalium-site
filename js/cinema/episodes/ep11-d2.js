@@ -7,11 +7,13 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep11-film.js';
-import { CAST as ALL } from './ep11-play.js';
+import { CAST as ALL, FRAMES } from './ep11-play.js';
+import { phonedPlay } from './ep11-stand.js';
 import { PROOFS as RIGOR } from './ep11-rigor.js';
 import { borrow } from './ep11-d1.js';
 
-export const PLAY = Object.freeze({
+// phone frames: [arrives at, look, span]; borrowed scenes take the episode's (the supposed row, the loom's), on this film's camera path
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep11d2',
   title: 'The diagonal, worked through',
   scenes: [
@@ -45,7 +47,7 @@ export const PLAY = Object.freeze({
       { at: 16.0, say: 'FlooP reaches further than BlooP, at the price of loops that may not end.' },
     ]),
   ],
-});
+}, { ...FRAMES, self: FRAMES.loom }));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

@@ -13,6 +13,7 @@ import { timeline } from '../../core/cinema/index.js';
 import { potential, threeBody, wave, level, clipped, firstRise } from '../../core/geb/count-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, live, VIEW, ease, lerp3 } from './ep10-parts.js';
+import { stood, holdUp, corners, phonedPlay } from './ep10-stand-d.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Drops, orbits and ponds',
@@ -66,8 +67,8 @@ const mercurySet = {
     const L = live(local);
     return [
       ...KINDS.map((k, i) => ({ id: `k${i}`, text: k, at: [-3.4, 2.3 - i * 0.36, 0], tone: i === 1 ? 'gold' : 'light', alpha: L(8.4 + i * 0.4, 14.8) })),
-      { id: 'seam', text: 'piano sonata: two symbols that fire together become one unit', at: [0, 1.9, 0], tone: 'gold', alpha: L(16.6, 22.6) },
-      { id: 'pot', text: `waiting in 20 symbols: ${POT.pairs} pairs · ${POT.triples.toLocaleString('en')} triples · ${POT.quads.toLocaleString('en')} quadruples`, at: [0, 1.6, 0], tone: 'light', alpha: L(18.6, 22.6) },
+      { id: 'seam', text: 'piano sonata: two symbols that fire together become one unit', at: [0, 2.05, 0], tone: 'gold', alpha: L(16.6, 22.6) },
+      { id: 'pot', text: `waiting in 20 symbols: ${POT.pairs} pairs · ${POT.triples.toLocaleString('en')} triples · ${POT.quads.toLocaleString('en')} quadruples`, at: [0, 1.5, 0], tone: 'light', alpha: L(18.6, 22.6) },
       { id: 'brk', text: 'merged mercury loses its parts; piano and sonata stay available apart', at: [0, 1.7, 0], tone: 'ember', alpha: end(23.6) },
     ];
   },
@@ -137,8 +138,28 @@ const pondSet = {
   },
 };
 
-const SETS = { mercury: mercurySet, 'three-body': threeSet, pond: pondSet };
-export const PLAY = Object.freeze({
+// What holds it all up (ep10-stand-d.js): thin iron rods under the glass plate and the stone base; the sky and the pond say why they float.
+const SKY = 'a sun, a planet and its moon moving in open space: an orbit, held by nothing';
+const mercuryStood = stood(mercurySet, (ps) => holdUp(ps, { plate: (p) => corners('mercury-plate', p) }));
+const threeStood = stood(threeSet, (ps) => holdUp(ps, {
+  sun: () => SKY, planet: () => SKY, moon: () => SKY,
+  path: () => 'the planet\'s orbit drawn as a chalk line in space: a diagram',
+  cluster: () => 'a brass ring drawn round planet and moon to mark the cluster: a diagram',
+  base: (p) => corners('three-base', p),
+}));
+const pondStood = stood(pondSet, (ps) => holdUp(ps, {
+  ...Object.fromEntries(PADS.map((_, k) => [`pad${k}`, () => 'a lily pad floating on the pond\'s water'])),
+  pa: () => 'a pebble falling into the pond', pb: () => 'a pebble falling into the pond',
+  fa: () => 'a pebble falling into the pond', fb: () => 'a pebble falling into the pond',
+}));
+const SETS = { mercury: mercuryStood, 'three-body': threeStood, pond: pondStood };
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  mercury: [[0, [0.07, 1.12, -0.22], 7.6], [7.2, [0.25, -0.78, 0.15], 7.6], [18.4, [0.1, -0.78, 0.15], 6.6]],
+  'three-body': [[0, [0.06, 0.13, -0.58], 7.2], [6.2, [0.03, -0.6, 0.03], 7.35], [17, [-0.07, 0.31, -0.15], 7.8], [22.4, [-0.04, -0.48, 0.01], 7.8]],
+  pond: [[0, [0.03, 0, -0.56], 7.6], [6.2, [0.07, -0.94, 0.09], 7.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d12',
   title: 'How many symbols are in there?',
   scenes: [
@@ -177,7 +198,7 @@ export const PLAY = Object.freeze({
       camera: [VIEW(0, [0.3, 1.2, 7.6], [0, -0.2, 0], 7.8), VIEW(3.5, [0, 3.6, 6.4], [0, -0.8, 0], 7.6), VIEW(30, [0.3, 3.2, 6.8], [0, -0.6, 0], 7.6)],
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 3.6, dur: 0.6, lift: 0.2, stagger: 0.2 }, { at: 17.6, dur: 0.8, lift: 0.2, stagger: 0.2 }] },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('symbols that fuse and are counted', 'mercury', 'mercury', 'mercury', 'symbols woken together that may fuse into one', 'mercury beads on glass that merge with a seam', 'count.potential',

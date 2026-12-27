@@ -7,7 +7,8 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep10-film.js';
-import { PLAY as EPISODE, CAST as ALL } from './ep10-play.js';
+import { RAW as EPISODE, CAST as ALL } from './ep10-play.js';
+import { phonedPlay } from './ep07-stand.js';
 import { PROOFS as RIGOR } from './ep10-rigor.js';
 import { SWEEP } from './ep10-forms.js';
 
@@ -15,7 +16,15 @@ import { SWEEP } from './ep10-forms.js';
 export const borrow = (id, beats, extra = {}) => Object.freeze({ ...EPISODE.scenes.find((x) => x.id === id), beats, hold: undefined, ...extra });
 const at = (M) => SWEEP.find((b) => b.M === M).lit;
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+export const PHONE = Object.freeze({
+  choice: [[0, [0.02, -1.42, -1.18], 11.5]],
+  threshold: [[0, [-0.05, -1.43, -1.17], 11.5]],
+  sweep: [[0, [0.01, 0.2, 0], 8.6]],
+  signal: [[0, [-0.71, -0.41, -0.23], 7.0], [6.8, [-0.51, -0.98, -0.9], 8.7], [12.4, [0.0, -1.38, -1.15], 9.0]],
+  brain: [[0, [-0.04, 1.63, -0.01], 9], [6.4, [-0.03, 0.69, 0.13], 9]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d1',
   title: 'Critical mass',
   scenes: [
@@ -51,7 +60,7 @@ export const PLAY = Object.freeze({
       { at: 16.4, say: 'Below the threshold, nothing lasts; above it, something does.' },
     ]),
   ],
-});
+}, PHONE));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

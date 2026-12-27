@@ -14,6 +14,7 @@ import { rng } from '../../core/geb/atlas-cinema.js';
 import { automorphisms } from '../../core/geb/lift-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, live, VIEW, ease, lerp3 } from './ep10-parts.js';
+import { stood, legs, stems, rod, floated, phonedPlay } from './ep10-stand-e.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Webs and ponds',
@@ -118,7 +119,7 @@ const villonSet = {
     const slab = lerp3([-3.4, -0.4, 0], [-1.3, -0.4, 0], u);
     return [
       { id: 'time', kind: 'bar', material: 'brass', channel: 2, a: [-3.6, -1.35, 0], b: [-0.4, -1.35, 0], thick: 0.03, g: 80 },
-      ...[0, 1, 2, 3, 4, 5].map((k) => ({ id: `tk${k}`, kind: 'bar', material: 'brass', channel: 2, a: [-3.4 + k * 0.42, -1.35, 0], b: [-3.4 + k * 0.42, -1.15, 0], thick: 0.02, g: 10 })),
+      ...[0, 1, 2, 3, 4, 5].map((k) => ({ id: `tk${k}`, kind: 'bar', material: 'brass', channel: 2, a: [-3.4 + k * 0.42, -1.32, 0], b: [-3.4 + k * 0.42, -1.15, 0], thick: 0.02, g: 10 })),
       { id: 'stone', kind: 'slab', material: 'stone', channel: 2, pos: slab, size: [1.5, 1.0, 0.16], grains: false },
       { id: 'year', kind: 'text', text: `${year}`, pos: [slab[0], slab[1] + 0.15, 0.24], height: 0.3, font: 'mono', material: 'gold', channel: 3, grains: false },
       { id: 'who', kind: 'text', text: 'Villon', pos: [slab[0], slab[1] - 0.25, 0.24], height: 0.22, font: 'mono', material: 'chalk', channel: 3, grains: false },
@@ -198,8 +199,40 @@ const pondsSet = {
   },
 };
 
-const SETS = { webs: websSet, villon: villonSet, 'ant-hawk': hawkSet, 'same-node': pondsSet };
-export const PLAY = Object.freeze({
+// What holds it all up (ep10-stand-e.js): thin iron stems and legs on the channel and timing of what they hold.
+const fix = (rules) => (ps) => { const out = []; const extra = [];
+  for (const p of ps) { const r = rules[p.id]; if (!r) { out.push(p); continue; } const s = r(p); if (typeof s === 'string') out.push(floated(p, s)); else { out.push(p); extra.push(...s); } }
+  return [...out, ...extra]; };
+const SIX = 'a diagram: six junctions picked from the web above, with the threads between them';
+const websStood = stood(websSet, fix({
+  ar: (p) => stems('webs-a', p.paths, p), br: (p) => stems('webs-b', p.paths, p),
+  a6: () => SIX, a6e: () => SIX, b6: () => SIX, b6e: () => SIX,
+  'co-plate': (p) => legs('webs-co', p, { back: true, spread: 0.06 }),
+}));
+const NET = 'a diagram: the writer\'s web of 40 symbols drawn as a ring of nodes and links';
+const villonStood = stood(villonSet, fix({
+  time: (p) => legs('villon-time', p, { spread: 0.4 }),
+  stone: (p) => [rod('villon-stone-pin', [p.pos[0], p.pos[1] - 0.5, -0.06], p, { floorY: -1.32 })],
+  links: () => NET, all: () => NET, lit: () => NET, dark: () => NET, on: () => NET, off: () => NET,
+}));
+const hawkStood = stood(hawkSet, fix({
+  ...Object.fromEntries(ROW.map((_, k) => [`r${k}`, (p) => stems(`ant-hawk-web${k}`, p.paths, p).slice(0, 1)])),
+  hawk: () => 'the hawk\'s eye: a lens circling over the webs, a point of view rather than a thing',
+}));
+const pondsStood = stood(pondsSet, fix({
+  ...Object.fromEntries(PX.map((_, k) => [`l${k}-plate`, (p) => legs(`same-node-l${k}`, p, { back: true, spread: 0.3 })])),
+  'sl-plate': (p) => legs('same-node-sl', p, { back: true, spread: 0.136 }),
+  tense: () => 'a pebble falling into the pond',
+}));
+const SETS = { webs: websStood, villon: villonStood, 'ant-hawk': hawkStood, 'same-node': pondsStood };
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  webs: [[0, [0, 0.2, 0], 7.4]],
+  villon: [[0, [-0.2, 0.2, 0], 8.2]],
+  'ant-hawk': [[0, [0, 0.3, 0], 7.6]],
+  'same-node': [[0, [0, 0.6, 0], 7.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d15',
   title: 'Two minds, two webs',
   scenes: [
@@ -246,7 +279,7 @@ export const PLAY = Object.freeze({
       camera: [VIEW(0, [0, 0.6, 7.6], [0, 0.4, 0], 7.6), VIEW(6, [0, 1.6, 7.6], [0, 0.0, 0], 7.6), VIEW(30, [0.2, 1.4, 7.6], [0, 0.2, 0], 7.6)],
       shots: [{ at: 0.4, dur: 2.4, lift: 0.8, stagger: 0.5 }, { at: 9.4, dur: 1.4, lift: 0.4, stagger: 0.3 }, { at: 19.0, dur: 0.8, lift: 0.2, stagger: 0.2 }] },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('two minds as webs', 'spider web', 'thread', 'webs', 'two symbol networks compared by their links', 'two webs of one species, no junction map keeping every thread', 'webs.iso',

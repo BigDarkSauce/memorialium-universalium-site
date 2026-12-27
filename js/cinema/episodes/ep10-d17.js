@@ -15,6 +15,7 @@
 import { rng } from '../../core/geb/atlas-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, live, VIEW, ease, lerp3 } from './ep10-parts.js';
+import { legs, strut, stood, floated, phonedPlay } from './ep10-stand-f.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Channels, knots and armatures',
@@ -102,7 +103,7 @@ const threadsSet = {
   layout: (local) => {
     const shown = Math.max(0, Math.min(24, Math.floor((local - 5.0) / 0.25)));
     const beadY = (k) => -0.3 + (LINES[k].voice === 'F' ? 1 : -1) * 0.55 * Math.tanh(TX(k) * 0.9) * (k < 12 ? 1 : 1);
-    const pts = (v) => LINES.slice(0, shown).map((l, k) => (l.voice === v ? [TX(k), beadY(k), 0.12] : null)).filter(Boolean);
+    const pts = (v) => LINES.slice(0, shown).map((l, k) => (l.voice === v ? [TX(k), beadY(k), v === 'F' ? 0.12 : -0.08] : null)).filter(Boolean);
     const pair = ease((local - 19.0) / 2.0);
     return [
       { id: 'cloth', kind: 'slab', material: 'wax', tint: '#1d1820', channel: 1, pos: [0, -0.3, -0.3], size: [7.6, 2.6, 0.1], g: 300 },
@@ -138,8 +139,8 @@ const armSet = {
     const demiK = Math.max(0, Math.min(DEMI.length - 1, Math.floor((local - 17.0) / 0.9)));
     return [
       { id: 'plinth', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.25, 0], size: [3.2, 0.4, 1.6], g: 280 },
-      { id: 'rodA', kind: 'bar', material: 'iron', channel: 2, a: [-1.1, -1.05, 0], b: [1.1, 0.9, 0], thick: 0.07, g: 100, to: 1 },
-      { id: 'rodB', kind: 'bar', material: 'iron', channel: 2, a: [1.1, -1.05, 0], b: [-1.1, 0.9, 0], thick: 0.07, g: 100, to: 1 },
+      { id: 'rodA', kind: 'bar', material: 'iron', channel: 2, a: [-1.1, -1.05, 0.08], b: [1.1, 0.9, 0.08], thick: 0.07, g: 100, to: 1 },
+      { id: 'rodB', kind: 'bar', material: 'iron', channel: 2, a: [1.1, -1.05, -0.08], b: [-1.1, 0.9, -0.08], thick: 0.07, g: 100, to: 1 },
       { id: 'knot', kind: 'spheres', material: 'brass', channel: 3, radius: 0.14, points: [[0, -0.07, 0]], g: 50, to: 1 },
       { id: 'skin', kind: 'slab', material: 'wax', tint: ok ? '#c47a4a' : '#6a5a50', channel: 2, pos: [0, ok ? -0.07 : -0.07 + 1.4 * (1 - slide) * 0 + 0.0, ok ? 0.2 : 0.2 + 1.6 * (1 - slide)], size: [1.6, 1.3, 0.06], grains: false, to: 1, alpha: ok ? slide : 0.6 * (1 - slide) },
       { id: 'name', kind: 'text', text: c[0], pos: [0, 1.4, 0.3], height: 0.26, font: 'mono', material: ok ? 'gold' : 'chalk', channel: 3, grains: false, to: 1 },
@@ -171,7 +172,7 @@ const doorsSet = {
       ...plate('fn', `function: spare tire ${FN[0][1].toFixed(2)}`, [1.4, 0.7, 0], { height: 0.24, to: 1 }),
       ...plate('sh', `shape: spare tire ${SH[0][1].toFixed(2)} (a joke)`, [1.4, -0.2, 0], { height: 0.24, slab: 'stone', to: 1 }),
       { id: 'house', kind: 'slab', material: 'stone', channel: 1, pos: [0, -0.4, -0.2], size: [4.6, 1.8, 0.6], g: 400, from: 1 },
-      { id: 'roof', kind: 'bar', material: 'stone', channel: 2, a: [-2.4, 0.6, -0.2], b: [2.4, 0.6, -0.2], thick: 0.12, g: 60, from: 1 },
+      { id: 'roof', kind: 'bar', material: 'stone', channel: 2, a: [-2.4, 0.62, -0.2], b: [2.4, 0.62, -0.2], thick: 0.12, g: 60, from: 1 },
       ...HANDLES.map((_, k) => ({ id: `door${k}`, kind: 'slab', material: 'wax', tint: k === open && local > 14 ? '#f0c060' : '#4a3020', channel: 2, pos: [DOOR_X(k), -0.75, 0.12], size: [0.46, 0.9, 0.06], grains: false, from: 1 })),
       ...HANDLES.map((h, k) => ({ id: `hl${k}`, kind: 'text', text: `${k + 1}`, pos: [DOOR_X(k), 0.05, 0.3], height: 0.28, font: 'mono', material: 'gold', channel: 3, from: 1 })),
     ];
@@ -189,8 +190,45 @@ const doorsSet = {
   },
 };
 
-const SETS = { stream: streamSet, threads: threadsSet, armature: armSet, doors: doorsSet };
-export const PLAY = Object.freeze({
+// What holds it all up (ep10-stand-f.js): thin iron legs, struts and pins on the channel of what they hold.
+const byId = (ps) => Object.fromEntries(ps.map((p) => [p.id, p]));
+const CH_TOP = -1.05 + 0.175; const BENCH_TOP = -1.25;
+const streamStood = stood(streamSet, (ps) => { const q = byId(ps); return [
+  ...ps.map((p) => (p.id === 'long' ? floated(p, 'the long folded message drifting along the stream, carried by the flow') : p)),
+  ...legs('stream-bench', q.bench),
+  ...POCKETS.map((x, k) => strut(`stream-pk${k}-stem`, [x, -0.35 - 0.33, -0.2], [x, CH_TOP, -0.2], q[`pk${k}`])),
+  strut('stream-dial-strut', [3.0, BENCH_TOP, -0.62], [3.0, 0.75, -0.062], q.dial),
+  ...(q.copies ? [strut('stream-copies-rail', [-3.4, 0.958, 0], [-0.85, 0.958, 0], q.copies, { channel: 2 }),
+    strut('stream-copies-strutL', [-3.4, 0.94, -0.022], [-3.4, BENCH_TOP, -0.62], q.copies, { channel: 2 }),
+    strut('stream-copies-strutR', [-0.85, 0.94, -0.022], [-0.85, BENCH_TOP, -0.62], q.copies, { channel: 2 })] : []),
+]; });
+const PIN_Z = -0.25;
+const threadsStood = stood(threadsSet, (ps) => { const q = byId(ps); const ends = (path, p, name) => [path[0], path.at(-1)].map((e, k) => strut(`threads-${name}-pin${k}`, [e[0], e[1], e[2]], [e[0], e[1], PIN_Z], p));
+  return [
+    ...ps.map((p) => (p.id === 'box' ? floated(p, 'a chalk outline drawn round the four stage names: a diagram of the forced match')
+      : p.id === 'pairs' ? floated(p, 'pairing marks drawn between the base letters, a diagram') : p)),
+    ...legs('threads-cloth', q.cloth),
+    ...ends(threadPath(1), q.ember, 'ember'), ...ends(threadPath(-1), q.ice, 'ice'),
+  ]; });
+const armStood = stood(armSet, (ps) => { const q = byId(ps); return [
+  ...ps.map((p) => (p.id === 'skin' && p.material === 'wax' && p.tint === '#6a5a50' ? floated(p, 'a clay skin that does not fit, sliding off the armature as it fades') : p)),
+  ...legs('armature-plinth', q.plinth),
+  ...[-1.0, 1.0].map((x, k) => strut(`armature-rodC-leg${k}`, [x, -0.6 - 0.07, 0], [x, -1.05, 0], q.rodC)),
+]; });
+const doorsStood = stood(doorsSet, (ps) => { const q = byId(ps); return [
+  ...ps, ...legs('doors-tire', q.tire, { spread: 0.12 }),
+  ...legs('doors-fn', q['fn-plate'], { back: true }), ...legs('doors-sh', q['sh-plate'], { back: true }),
+  ...legs('doors-house', q.house),
+]; });
+const SETS = { stream: streamStood, threads: threadsStood, armature: armStood, doors: doorsStood };
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  stream: [[0, [0, 0.3, 0], 8.2], [5.0, [0, -0.3, 0], 8.2], [13.0, [0.1, 0.3, 0], 8.2]],
+  threads: [[0, [0, 0.2, 0], 7.8]],
+  armature: [[0, [0, 0.1, 0], 5.0]],
+  doors: [[0, [0.42, 0.2, 0], 7.4], [11.4, [0, 0, 0], 5.4]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d17',
   title: 'Messages, fusions and skeletons',
   scenes: [
@@ -237,7 +275,7 @@ export const PLAY = Object.freeze({
       camera: [VIEW(0, [0.4, 0.4, 7.0], [0, 0.3, 0], 6.8), VIEW(10, [0, 0.4, 7.4], [0, 0.2, 0], 7.0), VIEW(28, [0.3, 0.6, 7.0], [0, 0.0, 0], 6.6)],
       shots: [{ at: 0.4, dur: 2.4, lift: 0.8, stagger: 0.5 }, { at: 11.0, dur: 2.0, lift: 0.5, stagger: 0.4 }] },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('actors and enzymes', 'brook', 'brass', 'stream', 'symbols as actors waiting for messages', 'brass pockets anchored in a running channel', 'msg.wait',

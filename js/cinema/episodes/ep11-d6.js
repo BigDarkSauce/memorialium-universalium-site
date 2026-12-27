@@ -18,6 +18,7 @@ import { tortoisePair, tortoise, miuDecode, miuWellFormed, miuProofPair, miuTheo
 import { pqTheorems, pqString, pqTruth } from '../../core/geb/power-cinema.js';
 import { successors } from '../../core/geb/miu.js';
 import { set, plate, tile, words, floor, cloud, flame, every, at, lab, win, ease } from './ep11-parts.js';
+import { stood, holdUp, rodsAt, legsAt, phonedPlay } from './ep11-stand-i.js';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const G10 = call('GOLDBACH?', [10]);
@@ -92,7 +93,7 @@ function seven(l) {
     floor(4.6, 2.0, -1.55),
     ...plate([0, 1.35, -0.1], SEVEN.map(([q, a], i) => `${i + 1} ${q.padEnd(23)} ${a}`), { h: 0.15, gap: 1.5, pad: 0.35, g: 220, mat: 'stone', live: true, inks: SEVEN.map(([, , b]) => (b ? 'gold' : 'chalk')) }),
     ...SEVEN.flatMap(([, , bounded], i) => [
-      { kind: 'bar', material: 'wax', channel: 2, a: [SX(i), -1.42, 0], b: [SX(i), -0.3 - (i === 6 ? 0.35 : 0), 0], thick: 0.085, g: 36 },
+      { kind: 'bar', material: 'wax', channel: 2, a: [SX(i), -1.4, 0], b: [SX(i), -0.3 - (i === 6 ? 0.35 : 0), 0], thick: 0.085, g: 36 },
       ...(bounded ? [flame([SX(i), -0.28, 0], { g: 80, h: 0.28, w: 0.06 })] : []),
       words(String(i + 1), [SX(i), -1.55, 1.05], { h: 0.16, font: 'mono', ink: bounded ? 'gold' : 'chalk' }),
     ]),
@@ -107,19 +108,20 @@ function gates(l) {
   SIGNS.forEach(([x, y, z], i) => {
     const thm = PQ.has(pqString(x, y, z)); const open = thm ? ease((l - 9.4 - i * 0.4) / 1.6) : 0;
     out.push({ kind: 'grid', material: 'iron', channel: 2, pos: [GXL(i), -0.85, 0], rot: [0, -1.25 * open, 0], z: 0, xs: Array.from({ length: 5 }, (_, k) => k * (GW / 4)), ys: Array.from({ length: 6 }, (_, k) => -0.9 + k * 0.36), thick: 0.025, g: 120 });
-    out.push(...plate([GXL(i) + GW / 2, 0.6, 0], [`${x}+${y}=${z}`], { h: 0.17, pad: 0.16, mat: 'stone', ink: 'chalk', g: 50 }));
+    out.push(...plate([GXL(i) + GW / 2, 0.6, 0], [`${x}+${y}=${z}`], { h: 0.17, pad: 0.16, w: 0.9, mat: 'stone', ink: 'chalk', g: 50 }));
     out.push(words(pqString(x, y, z), [GXL(i) + GW / 2, 0.98, 0], { h: 0.09, font: 'mono', ink: 'chalk', from: 2 }));
     if (thm) out.push({ kind: 'bar', material: 'brass', channel: 2, a: [GXL(i) + GW / 2, -0.75, 0.25], b: [GXL(i) + GW / 2 + 0.3, -0.75, 0.25], thick: 0.035, g: 20, from: 1 });
     else out.push({ kind: 'disc', material: 'gold', channel: 2, pos: [GXL(i) + GW / 2, -0.85, 0.12], radius: 0.16, thick: 0.05, g: 30, from: 1 });
   });
   // the gate with a sign and no key
   out.push({ kind: 'grid', material: 'iron', channel: 2, pos: [-0.4, 1.35, -0.8], z: 0, xs: Array.from({ length: 5 }, (_, k) => k * 0.2), ys: Array.from({ length: 4 }, (_, k) => -0.3 + k * 0.2), thick: 0.02, g: 70, from: 3 });
-  out.push(...plate([0.95, 1.45, -0.8], ['b is a', 'Tortoise number'], { h: 0.14, pad: 0.2, mat: 'stone', ink: 'gold', g: 60, from: 3 }));
+  out.push(...plate([1.2, 1.45, -0.8], ['b is a', 'Tortoise number'], { h: 0.14, pad: 0.2, mat: 'stone', ink: 'gold', g: 60, from: 3 }));
   return out;
 }
 
 // ---- scene 5: the ring of keys ------------------------------------------------------------------------------------------------------
 const KEYS = 9;
+const KEY_WHY = 'keys circling the gate for ever: the picture of a search with no bound, drawn in the air';
 function nokey(l) {
   const out = [
     { kind: 'grid', material: 'iron', channel: 2, pos: [-0.5, -1.3, 0], z: 0, xs: Array.from({ length: 6 }, (_, k) => k * 0.2), ys: Array.from({ length: 8 }, (_, k) => k * 0.2), thick: 0.03, g: 140 },
@@ -127,14 +129,22 @@ function nokey(l) {
   ];
   for (let k = 0; k < KEYS; k += 1) {
     const a = (k / KEYS) * Math.PI * 2 + l * 0.35; const c = [Math.cos(a) * 1.45, -0.6 + Math.sin(a) * 0.35, Math.sin(a) * 1.1];
-    out.push({ kind: 'bar', material: 'brass', channel: 1, a: c, b: [c[0] + 0.4 * Math.cos(a + 1.5), c[1], c[2] + 0.4 * Math.sin(a + 1.5)], thick: 0.045, g: 16 });
-    out.push({ kind: 'disc', material: 'brass', channel: 1, pos: c, radius: 0.09, thick: 0.03, g: 10 });
+    out.push({ id: `nokey-key${k}-shaft`, float: KEY_WHY, kind: 'bar', material: 'brass', channel: 1, a: c, b: [c[0] + 0.4 * Math.cos(a + 1.5), c[1], c[2] + 0.4 * Math.sin(a + 1.5)], thick: 0.045, g: 16 });
+    out.push({ id: `nokey-key${k}-bow`, float: KEY_WHY, kind: 'disc', material: 'brass', channel: 1, pos: c, radius: 0.09, thick: 0.03, g: 10 });
   }
   out.push(...plate([0, 1.55, 0], ['proof-pair: represented', 'theoremhood: expressed only'], { h: 0.17, pad: 0.3, g: 110, from: 1, inks: ['gold', 'chalk'] }));
   return out;
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  goldbach: [[0, [0, 0.3, 0], 4.8]],
+  rack: [[0, [0, 0.2, 0], 5.0]],
+  seven: [[0, [0, 0.3, 0], 4.8]],
+  gates: [[0, [0, 0.2, 0], 5.0], [13.0, [0, 0.0, 0], 3.75]],
+  nokey: [[0, [0, 0.2, 0], 4.8]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep11d6',
   title: 'Which candles can be cut, and saying against proving',
   scenes: [
@@ -204,7 +214,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.2, lift: 0.5, stagger: 0.3 }, { at: 21.0, dur: 1.4, lift: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   goldbach: set('goldbach', goldbach, (l) => [
@@ -228,6 +238,40 @@ const SETS = {
   nokey: set('nokey', nokey, (l) => [
     lab('brk', 'that TNT represents all of them is assumed here, not proved', [0, 2.45, 0.2], { tone: 'dim', alpha: win(l, 9, 9.8, 16.6, 17.2) }),
   ]),
+};
+
+// What holds it all up (ep11-stand-i.js): thin iron rods behind the plates and tiles, under the shelves, the floor, the gates,
+// their keys and seals, on the channel of what they hold. Gate i's posts stand at its hinge and its latch.
+const FLOOR_TOP = { seven: -1.4, gates: -1.8 };
+const STOOD = {
+  goldbach: stood(SETS.goldbach, (ps) => holdUp(ps, {
+    goldbach0: (p) => rodsAt('goldbach-top', p, [-1.05, 1.05]),
+    goldbach4: (p) => rodsAt('goldbach-tile2', p, [-0.45]), goldbach7: (p) => rodsAt('goldbach-tile8', p, [0.55]),
+    goldbach11: (p) => rodsAt('goldbach-tile3', p, [-0.25]), goldbach14: (p) => rodsAt('goldbach-tile7', p, [0.75]),
+    goldbach17: (p) => rodsAt('goldbach-out', p, [-0.85, 0.85]),
+  })),
+  rack: stood(SETS.rack, (ps) => holdUp(ps, {
+    rack0: (p) => rodsAt('rack-upper', p, [-2.15, 2.15]),
+    rack1: (p) => rodsAt('rack-lower', p, [-1.9, 1.9]),
+  })),
+  seven: stood(SETS.seven, (ps) => holdUp(ps, {
+    seven0: (p) => legsAt('seven-floor', p, [[-2.1, -0.85], [2.1, -0.85], [-2.1, 0.85], [2.1, 0.85]]),
+    seven1: (p) => rodsAt('seven-plate', p, [-1.3, 1.3], { floorY: FLOOR_TOP.seven }),
+  })),
+  gates: stood(SETS.gates, (ps) => holdUp(ps, {
+    ...Object.fromEntries(SIGNS.flatMap((_, i) => [
+      [`gates${2 + 5 * i}`, (p) => rodsAt(`gates-sign${i}`, p, [GXL(i) + 0.02, GXL(i) + GW - 0.02], { floorY: FLOOR_TOP.gates })],
+      [`gates${5 + 5 * i}`, (p) => (p.kind === 'bar' ? legsAt(`gates-key${i}`, p, [[GXL(i) + GW / 2 + 0.28, 0.25]], { floorY: FLOOR_TOP.gates })
+        : legsAt(`gates-seal${i}`, p, [[GXL(i) + GW / 2, 0.12]], { floorY: FLOOR_TOP.gates }))],
+    ])),
+    gates21: (p) => legsAt('gates-nokey', p, [[-0.38, -0.8], [0.38, -0.8]], { floorY: FLOOR_TOP.gates }),
+    gates22: (p) => rodsAt('gates-tortoise', p, [0.7, 1.7], { floorY: FLOOR_TOP.gates }),
+  })),
+  nokey: stood(SETS.nokey, (ps) => holdUp(ps, {
+    nokey0: (p) => legsAt('nokey-gate', p, [[-0.48, 0], [0.48, 0]]),
+    nokey1: (p) => rodsAt('nokey-sign', p, [-0.8, 0.8]),
+    nokey21: (p) => rodsAt('nokey-plate', p, [-1.04, 1.04]),
+  })),
 };
 
 // ---- cast and proofs ------------------------------------------------------------------------------------------------------
@@ -309,4 +353,4 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 11. Captions are original; GOLDBACH? and the rack run in js/core/geb/bloopi-cinema.js as the chapter gives them (with its PRIME?), the meta-tests in meta-cinema.js; the verification bound for Goldbach and the results of Wiles and Tarski are stated from Wikipedia.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX });

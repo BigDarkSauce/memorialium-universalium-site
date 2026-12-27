@@ -10,10 +10,19 @@ import { makeEpisode as filmOver } from './ep10-film.js';
 import { CAST as ALL } from './ep10-play.js';
 import { PROOFS as RIGOR } from './ep10-rigor.js';
 import { borrow } from './ep10-d1.js';
+import { phonedPlay } from './ep07-stand.js';
 
 const steps = (a, c, from, at, every, n) => Array.from({ length: n }, (_, k) => ({ at: Math.round((at + k * every) * 100) / 100, key: `net:${a}:${c}:${from + k}`, dur: 0.6, stagger: 0.1 }));
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  brain: [[0, [0.03, 1.6, -0.09], 9], [6.4, [0.06, 0.7, -0.04], 9]],
+  net: [[0, [-0.24, 1.4, -0.02], 9.5], [6.6, [-0.19, 0.2, 0.06], 9.5]],
+  eddy: [[0, [-0.05, -1.04, -1.25], 10], [6.8, [-0.03, -1.62, -0.65], 10], [12.7, [0.01, -1.32, -1.02], 10.4]],
+  wake: [[0, [0.04, -1.4, -1.13], 11.5], [6.4, [0.04, -1.17, -0.9], 10.3], [11.8, [0.11, -0.99, -0.75], 9.0], [17.2, [0.03, -1.26, -1.01], 10.8]],
+  whole: [[0, [0.05, -1.41, -1.13], 12.0], [6.4, [0.05, -1.38, -0.65], 12.7], [11.6, [0.01, -0.92, -0.81], 13]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d2',
   title: 'Symbols that wake symbols',
   scenes: [
@@ -51,7 +60,7 @@ export const PLAY = Object.freeze({
       { at: 16.0, say: 'Both tellings are true; they answer different questions.' },
     ]),
   ],
-});
+}, PHONE));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

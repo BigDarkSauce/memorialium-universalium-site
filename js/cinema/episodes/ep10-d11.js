@@ -13,6 +13,7 @@
 import { country, fill, overlapByBand, freeways, path, drive, positionMatch } from '../../core/geb/atlas-cinema.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, relief, flat, live, VIEW, ease, lerp3, LAND_Y } from './ep10-parts.js';
+import { stood, holdUp, corners, under, rod, phonedPlay } from './ep10-stand-d.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Maps and wells',
@@ -106,7 +107,7 @@ const tourSet = {
     { id: 'land', kind: 'spheres', material: 'ice', channel: 3, radius: 0.09, points: B.towns.map((t) => flat(t.x, t.z, LAND_Y + 0.06)), g: 200, to: 2 },
     { id: 'roads', kind: 'tubes', material: 'chalk', channel: 2, straight: true, thick: 0.018, paths: roadPaths(B.towns, B.roads, LAND_Y), g: 200, to: 2 },
     { id: 'free', kind: 'tubes', material: 'brass', channel: 2, straight: true, thick: 0.035, paths: FREE.map(([i, j]) => [flat(CORE[i].x, CORE[i].z, LAND_Y + 0.05), flat(CORE[j].x, CORE[j].z, LAND_Y + 0.05)]), g: 240, to: 2 },
-    { id: 'atlas', kind: 'tubes', material: 'thread', tint: '#e0503a', channel: 2, straight: true, thick: 0.03, paths: [BACK.map((p) => [p[0], p[1] + 0.06, p[2]])], g: 120, from: 1, to: 2 },
+    { id: 'atlas', kind: 'tubes', material: 'thread', tint: '#e0503a', channel: 2, straight: true, thick: 0.03, paths: [BACK.map((p) => [p[0], p[1] - 0.07, p[2]])], g: 120, from: 1, to: 2 },
     { id: 'ghost', kind: 'cloud', material: 'ember', body: false, g: 260, from: 1, to: 2, points: (j, n) => { const e = BACK.at(-1); const a = j * 2.399; const r = 0.22 * Math.sqrt(j / n); return [e[0] + r * Math.cos(a), e[1] + 0.25 + 0.5 * (j / n), e[2] + r * Math.sin(a)]; } },
     ...car(carAt(local), { to: 2 }),
     ...relief('o', 'other', { from: 2 }),
@@ -118,7 +119,7 @@ const tourSet = {
     return [
       { id: 'ok', text: `freeways: ${ok} of ${CORE_ROUTES.length} routes between the 10 core cities work in both`, at: [0, 1.3, 0], tone: 'gold', alpha: L(5.0, 13.6) },
       { id: 'back', text: 'Figure\'s atlas (red thread) names a town; Ground\'s land has none there', at: [0, 1.3, 0], tone: 'ember', alpha: L(16.0, 23.4) },
-      { id: 'fail', text: `trips to edge or invented towns that fail, 30 pairs: ${pct(OUTER_FAIL)}`, at: [0, 0.9, 0], tone: 'light', alpha: L(17.6, 23.4) },
+      { id: 'fail', text: `trips to edge or invented towns that fail, 30 pairs: ${pct(OUTER_FAIL)}`, at: [0, 0.8, 0], tone: 'light', alpha: L(17.6, 23.4) },
       { id: 'where', text: 'a stranger\'s town is placed by its nearest shared big city', at: [0, -2.0, 1.5], tone: 'dim', alpha: L(18.8, 23.4) },
       { id: 'fr', text: `unlike terrain: core cities that land near one of the other's, 20 maps: at most ${Math.max(...UNLIKE)} of 10, by chance`, at: [0, 1.4, 0], tone: 'light', alpha: end(24.6) },
     ];
@@ -133,7 +134,7 @@ const wellsSet = {
     { id: 'aquifer', kind: 'water', material: 'water', channel: 1, pos: [0, -1.55, 0], radius: 4.4, g: 420, to: 2 },
     ...WX.flatMap((x, k) => [
       { id: `well${k}`, kind: 'disc', material: 'stone', channel: 2, pos: [x, -0.75, 0], radius: 0.5, thick: 0.55, rot: [Math.PI / 2, 0, 0], g: 200, to: 1 },
-      { id: `shaft${k}`, kind: 'bar', material: 'glass', channel: 2, a: [x, -1.0, 0], b: [x, -1.55, 0], thick: 0.16, g: 60, to: 1 },
+      { id: `shaft${k}`, kind: 'bar', material: 'glass', channel: 2, a: [x, -1.03, 0], b: [x, -1.55, 0], thick: 0.16, g: 60, to: 1 },
       { id: `cup${k}`, kind: 'bar', material: 'glass', tint: TINT[k], channel: 3, a: [x + 0.75, -1.0, 0.35], b: [x + 0.75, -0.55, 0.35], thick: 0.13, g: 60, to: 1 },
       ...plate(`v${k}`, ['English', 'French', 'Hebrew'][k], [x, 0.0, 0], { height: 0.3, to: 1 }),
     ]),
@@ -148,14 +149,40 @@ const wellsSet = {
       { id: 'aq', text: 'one aquifer: the shared world; the minerals: each culture; the shaft: the language', at: [0, 1.0, 0], tone: 'light', alpha: L(1.0, 9.6) },
       { id: 'heb', text: 'fluent modern Hebrew draws on the Hebrew Bible\'s phrases', at: [0, -2.15, 0.8], tone: 'dim', alpha: L(5.0, 9.6) },
       { id: 'srt', text: 'learners overuse once-common words; vocabulary follows what matters to people', at: [0, 2.3, 0], tone: 'light', alpha: L(11.0, 19.6) },
-      { id: 'sh', text: `held by all three of three atlases, 20 triples: core ${pct(mean3('core'))} · middle ${pct(mean3('middle'))} · edge ${pct(mean3('outer'))}`, at: [0, 1.9, 0], tone: 'gold', size: 'md', alpha: L(20.6, 29.4) },
-      { id: 'brk', text: 'the chapter rejects strong shaping by language but does not test it; later studies find modest effects (Russian blues)', at: [0, 1.4, 0], tone: 'dim', alpha: end(24.2) },
+      { id: 'sh', text: `held by all three of three atlases, 20 triples: core ${pct(mean3('core'))} · middle ${pct(mean3('middle'))} · edge ${pct(mean3('outer'))}`, at: [0, 2.15, 0], tone: 'gold', size: 'md', alpha: L(20.6, 29.4) },
+      { id: 'brk', text: 'the chapter rejects strong shaping by language but does not test it; later studies find modest effects (Russian blues)', at: [0, 1.35, 0], tone: 'dim', alpha: end(24.2) },
     ];
   },
 };
 
-const SETS = { asu: asuSet, tour: tourSet, wells: wellsSet };
-export const PLAY = Object.freeze({
+// What holds it all up (ep10-stand-d.js): thin iron rods under each land, base, well, cup and plate, on the channel of what they hold.
+const WELL_TOP = -0.75 + 0.55 / 2;
+const asuStood = stood(asuSet, (ps) => holdUp(ps, { aland: (p) => corners('asu-land', p) }));
+const tourStood = stood(tourSet, (ps) => holdUp(ps, {
+  tland: (p) => corners('tour-land', p),
+  oland: (p) => corners('tour-other', p),
+  aCore: () => 'Figure\'s core cities held over the unlike land to compare positions: a diagram',
+}));
+const wellsStood = stood(wellsSet, (ps) => holdUp(ps, {
+  ...Object.fromEntries(WX.flatMap((x, k) => [
+    [`well${k}`, (p) => under(`wells-well${k}`, p, { spread: 0.32 })],
+    [`cup${k}`, (p) => [rod(`wells-cup${k}-pin`, [x + 0.75, -0.7, 0.35 - 0.155], p)]],
+    [`v${k}-plate`, (p) => under(`wells-v${k}`, p, { spread: 0.18, floorY: WELL_TOP })],
+  ])),
+  ...Object.fromEntries([0, 1, 2].flatMap((k) => [
+    [`c${k}-plate`, (p) => under(`wells-c${k}`, p, { back: true })],
+    [`b${k}-plate`, (p) => under(`wells-b${k}`, p)],
+  ])),
+  base: (p) => corners('wells-base', p),
+}));
+const SETS = { asu: asuStood, tour: tourStood, wells: wellsStood };
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  asu: [[0, [0.02, -0.02, -0.7], 8.6], [7.6, [0.07, -1.12, 0.27], 8.6]],
+  tour: [[0, [0.17, -0.17, -0.7], 8.12], [5.8, [0.39, -1.13, 0.19], 7.82], [20.4, [0.03, -1.12, 0.31], 8.16]],
+  wells: [[0, [0.06, 0.38, -0.35], 8.37], [6.2, [0, -1.26, 0.18], 7.67], [11.4, [0, -0.77, 0.09], 7.9], [21.2, [-0.02, 0.55, 0], 7.06], [26.2, [0.07, -0.64, 0.03], 7.01]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d11',
   title: 'The atlas in your head',
   scenes: [
@@ -193,7 +220,7 @@ export const PLAY = Object.freeze({
       camera: [VIEW(0, [-0.3, 3.9, 6.9], [0, -0.5, 0], 8.3), VIEW(5, [0, 1.6, 8.6], [0, -0.6, 0], 8.4), VIEW(11, [0, 0.9, 8.4], [0, 0.4, 0], 7.2), VIEW(30, [0.4, 0.6, 8.4], [0, 0.1, 0], 7.0)],
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 10.4, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 20.2, dur: 2.2, lift: 0.5, stagger: 0.4 }] },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('one person\'s symbol network', 'map', 'stone', 'asu', 'cities as symbols, roads as triggering paths, filled in from memory', 'a wordless relief map filled with cities and roads, some invented', 'atlas.overlap',

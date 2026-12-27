@@ -11,6 +11,7 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { glyphPoints } from '../glyphs.js';
 import { makeKit, fade, textBody, shotOf } from './ep10-kit.js';
+import { rod, phonedPlay } from './ep07-stand.js';
 import { ROUND, roundAt, consonance, randomLine, validLine, FUGUE, voiceAt, checkFugue, ENTRY_ORDER, SUBJECT } from '../../core/geb/fugue-cinema.js';
 
 // ---- what the film draws ------------------------------------------------------------------------------------------
@@ -40,7 +41,14 @@ const pc = (x) => Math.round(100 * x);
 
 // ---- the screenplay ---------------------------------------------------------------------------------------------
 const cam = (at, pos, look, span = 9.6) => ({ at, pos, look, span });
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  rope: [[0, [-2.28, 1.9, -0.07], 4.5], [6.4, [0, 0.6, 0], 11.6], [22.2, [0, -0.9, 0], 8.4]],
+  round: [[0, [0.07, 1.56, 0], 11], [6.6, [0.02, 0.11, 0.02], 11]],
+  streams: [[0, [0.05, 2.04, -0.84], 10.8], [6.6, [-0.04, -1.04, -0.4], 10.8], [19.4, [-0.04, -0.16, -0.51], 10.8]],
+  braid: [[0, [0.01, 1.27, -0.01], 10.2], [6.6, [0.06, 0.16, 0.06], 10.2], [22.6, [0.31, 0.67, 0], 10.2], [27.8, [0.2, 0.29, 0.01], 10.2]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d3',
   title: 'Four voices about to enter',
   scenes: [
@@ -92,7 +100,7 @@ export const PLAY = Object.freeze({
       camera: [cam(2, [0, 0.2, 10.6], [0, 0.0, 0], 10.2), cam(20, [0.6, 0.4, 9.8], [0.3, 0.0, 0], 10.2), cam(38, [0.2, 0.3, 10.4], [0, 0.0, 0], 10.2)],
       shots: [{ at: 0.4, key: 'braid', dur: 3.4, stagger: 0.6, lift: 0.7 }] },
   ],
-});
+}, PHONE));
 
 // ---- rigor ------------------------------------------------------------------------------------------------------
 const P = (says, run, exhaustive = null) => Object.freeze({ says, run, ...(exhaustive ? { exhaustive: Object.freeze(exhaustive) } : {}) });
@@ -199,7 +207,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
       L(out, 'oct', 'voice 4: an octave lower', [0, TABLE.pos[1] - TABLE.size[1] / 2 - 0.35, 0.3], { tone: 'light', size: 'xs', alpha: end(19.0, 19.8) });
     }
     if (scene.id === 'braid') {
-      FUGUE.entries.forEach((e, i) => { const p = voiceAt(e.voice, e.at); L(out, `e${i}`, `${i + 1}: ${e.says}`, [-4.4 + e.at * 0.119 + 0.2, -0.1 + (p - 64) * 0.085 + 0.4, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 3.8 + i * 1.6, 4.6 + i * 1.6, 15.8, 16.6) }); });
+      FUGUE.entries.forEach((e, i) => { const p = voiceAt(e.voice, e.at); L(out, `e${i}`, `${i + 1}: ${e.says}`, [-4.4 + e.at * 0.119 + 0.2, -0.1 + (p - 64) * 0.085 + (i === 2 ? 0.3 : 0.4), 0.3], { tone: 'light', size: 'xs', alpha: fade(local, 3.8 + i * 1.6, 4.6 + i * 1.6, 15.8, 16.6) }); });
       L(out, 'sub', `subject: ${SUBJECT.length} beats, the same in every entry`, [-1.0, -2.6, 0.3], { tone: 'gold', alpha: fade(local, 6.0, 6.8, 15.8, 16.6) });
     }
     return out;
@@ -210,6 +218,10 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     if (sid === 'rope') {
       const s = solidity(local, 3.8, scene.dur + 0.05);
       for (let k = 0; k < 4; k += 1) out.push({ id: `strand${k}`, kind: 'tubes', material: 'thread', channel: 1, solid: s, paths: [strand(k, 96)], thick: 0.085, tint: VOICE[k] });
+      // the rope rests on two thin stands, a saddle bar under its last turns and a post down to the floor
+      [-1, 1].forEach((sd, j) => { const x0 = sd * 2.6; const x1 = sd * 5.0; const px = sd * 4.4; const y = 1.25 - 0.24 - 0.085 - 0.04;
+        out.push({ id: `rope-stand${j}-saddle`, kind: 'bar', material: 'iron', channel: 1, solid: s, a: [x0, y, 0], b: [x1, y, 0], thick: 0.03 },
+          rod(`rope-stand${j}-post`, [px, y - 0.03, 0], {}, { channel: 1, solid: s, thick: 0.025 })); });
       out.push({ id: 'panel', kind: 'slab', material: 'gold', channel: 2, solid: s * 0.92, pos: [0, -1.25, -0.42], size: [7.6, 1.5, 0.16] });
       const sunk = local > 21.4 && Math.floor((local - 21.4) / 2.6) % 2 === 1; const z = sunk ? -0.6 : -0.12;
       out.push({ id: 'domes', kind: 'spheres', material: 'brass', channel: 3, solid: s, points: DOMES.map((c) => [c[0], c[1], z]), radius: 0.3 });
@@ -217,22 +229,25 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     }
     if (sid === 'round') {
       const staff = local >= 10.6; const s = staff ? solidity(local, 13.2, scene.dur + 0.05) : solidity(local, 3.8, 10.65);
-      for (let v = 0; v < 4; v += 1) out.push({ id: `v${v}${staff ? 's' : 'l'}`, kind: 'tubes', material: 'thread', channel: 1, solid: s, paths: [roundPath(v, !staff)], thick: 0.045, straight: true, tint: VOICE[v] });
-      out.push({ id: 'board', kind: 'slab', material: 'wax', channel: 2, solid: solidity(local, 3.8, scene.dur + 0.05) * 0.9, pos: [0, staff ? 0.4 : 0.1, -0.62], size: [10.0, staff ? 2.6 : 5.4, 0.12] });
+      for (let v = 0; v < 4; v += 1) out.push({ id: `v${v}${staff ? 's' : 'l'}`, kind: 'tubes', material: 'thread', channel: 1, solid: s, paths: [roundPath(v, !staff)], thick: 0.045, straight: true, tint: VOICE[v], float: 'a graph of each voice\'s pitch against time, drawn in front of its board' });
+      const bs = solidity(local, 3.8, scene.dur + 0.05) * 0.9; const by = staff ? 0.4 - 1.3 : 0.1 - 2.7;
+      out.push({ id: 'board', kind: 'slab', material: 'wax', channel: 2, solid: bs, pos: [0, staff ? 0.4 : 0.1, -0.62], size: [10.0, staff ? 2.6 : 5.4, 0.12] });
+      if (by > -1.85) [-1, 1].forEach((sd, j) => out.push(rod(`board-leg${j}`, [sd * 3.4, by + 0.004, -0.62], {}, { channel: 2, solid: bs, thick: 0.025 })));
     }
     if (sid === 'streams') {
       out.push({ id: 'pool', kind: 'water', material: 'water', channel: 1, solid: solidity(local, 3.6, scene.dur + 0.05), pos: [POOL[0], POOL[1], POOL[2] + 0.4], radius: 2.6, ripple: [0, 0.2, t - local + 2.0, 0.5] });
       const s = solidity(local, 18.8, scene.dur + 0.05);
       out.push(textBody('t-pre', 'Prelude . . .', [-2.1, 3.35, 0], 0.52, 'gold', 2, s), textBody('t-ant', '. . . Ant Fugue', [2.55, 3.35, 0], 0.52, 'gold', 2, s));
       out.push({ id: 'tablet', kind: 'slab', material: 'stone', channel: 3, solid: s, pos: TABLE.pos, size: TABLE.size });
+      [-1, 1].forEach((sd, j) => out.push(rod(`tablet-leg${j}`, [sd * TABLE.size[0] * 0.34, TABLE.pos[1] - TABLE.size[1] * 0.3, TABLE.pos[2] - TABLE.size[2] / 2 - 0.026], {}, { channel: 3, solid: s, thick: 0.022 })));
       ENTRY_ORDER.forEach((e, i) => out.push({ ...textBody(`t-e${i}`, `${e.voice}  ${e.word}`, [rowAt(i)[0], rowAt(i)[1], 0.16], 0.42, 'chalk', 2, s), tint: VOICE[i] }));
     }
     if (sid === 'braid') {
       const s = solidity(local, 3.8, scene.dur + 0.05);
-      for (let v = 0; v < 4; v += 1) out.push({ id: `b${v}`, kind: 'tubes', material: 'thread', channel: 1, solid: s, paths: [braidPath(v)], thick: 0.05, straight: true, tint: VOICE[v] });
+      for (let v = 0; v < 4; v += 1) out.push({ id: `b${v}`, kind: 'tubes', material: 'thread', channel: 1, solid: s, paths: [braidPath(v)], thick: 0.05, straight: true, tint: VOICE[v], float: 'a graph of each voice\'s pitch against the beat' });
       WORDS.forEach((w, i) => out.push(textBody(`w${i}`, w.text, w.pos, 0.34, 'gold', 2, s * fade(local, [16.6, 21.8, 27.0][i], [17.4, 22.6, 27.8][i]))));
       const marks = [[FUGUE.stretto[0].at, FUGUE.stretto[3].at + SUBJECT.length], [FUGUE.fermata.at, FUGUE.fermata.at + FUGUE.fermata.len], [FUGUE.organ.from, FUGUE.organ.to]];
-      marks.forEach(([a, b], i) => { const y = WORDS[i].pos[1] + (i === 2 ? 0.36 : -0.34); out.push({ id: `m${i}`, kind: 'bar', material: 'gold', channel: 2, solid: s * fade(local, [16.6, 21.8, 27.0][i], [17.4, 22.6, 27.8][i]), a: [-4.4 + a * 0.119, y, 0.2], b: [-4.4 + b * 0.119, y, 0.2], thick: 0.03 }); });
+      marks.forEach(([a, b], i) => { const y = WORDS[i].pos[1] + (i === 2 ? 0.36 : -0.34); out.push({ id: `m${i}`, kind: 'bar', material: 'gold', channel: 2, solid: s * fade(local, [16.6, 21.8, 27.0][i], [17.4, 22.6, 27.8][i]), a: [-4.4 + a * 0.119, y, 0.2], b: [-4.4 + b * 0.119, y, 0.2], thick: 0.03, float: 'a mark on the graph: the beats a device spans' }); });
     }
     return out;
   }

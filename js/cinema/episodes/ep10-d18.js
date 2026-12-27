@@ -10,6 +10,7 @@
  */
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, live, VIEW, ease, lerp3 } from './ep10-parts.js';
+import { legs, strut, hoist, stood, floated, phonedPlay, FLOOR } from './ep10-stand-f.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Keys, bolts and lanterns',
@@ -57,12 +58,12 @@ const keysSet = {
   layout: (local) => {
     const ch = chordAt(local);
     return [
-      { id: 'frame', kind: 'slab', material: 'brass', channel: 1, pos: [0, -0.5, -0.1], size: [6.8, 0.2, 1.8], g: 260, to: 2 },
+      { id: 'frame', kind: 'slab', material: 'brass', channel: 1, pos: [0, -0.545, -0.1], size: [6.8, 0.2, 1.8], g: 260, to: 2 },
       { id: 'trough', kind: 'water', material: 'water', channel: 1, pos: [0, -1.3, 1.6], radius: 2.6, g: 260, to: 2 },
       ...WHITE.map((s) => ({ id: `w${s}`, kind: 'slab', material: ch.includes(s) ? 'gold' : 'stone', tint: ch.includes(s) ? undefined : '#d8d0c0', channel: 2, pos: [KX(s), -0.3 - (ch.includes(s) ? 0.06 : 0), 0.05], size: [0.64, 0.16, 1.4], grains: false, to: 2 })),
-      ...BLACK.map((s) => ({ id: `b${s}`, kind: 'slab', material: ch.includes(s) ? 'gold' : 'iron', channel: 2, pos: [KX(s), -0.1 - (ch.includes(s) ? 0.06 : 0), -0.25], size: [0.38, 0.18, 0.8], grains: false, to: 2 })),
+      ...BLACK.map((s) => ({ id: `b${s}`, kind: 'slab', material: ch.includes(s) ? 'gold' : 'iron', channel: 2, pos: [KX(s), -0.065 - (ch.includes(s) ? 0.06 : 0), -0.25], size: [0.38, 0.18, 0.8], grains: false, to: 2 })),
       { id: 'ripples', kind: 'cloud', material: 'light', body: false, g: 500, from: 1, to: 2, points: (j, n) => { const a = j * 2.399; const r = 0.3 + 2.0 * ((j * 0.37) % 1); const c = j % 2 ? -1.2 : 1.0; return [c + r * Math.cos(a) * 0.6, -1.28, 1.6 + r * Math.sin(a) * 0.4]; } },
-      ...plate('pi', `π/4 = 0.${DIGITS.slice(0, 20)}`, [0, 1.4, 0], { height: 0.26, from: 2 }),
+      ...plate('pi', `π/4 = 0.${DIGITS.slice(0, 20)}`, [0, 1.44, 0], { height: 0.26, from: 2 }),
       ...plate('pi2', `${DIGITS.slice(20, 40)}…`, [0, 0.85, 0], { height: 0.26, slab: 'stone', from: 2 }),
       { id: 'heap', kind: 'cloud', material: 'sand', body: false, g: 1200, from: 2, points: (j, n) => { const a = j * 2.399; const r = 1.4 * Math.sqrt(j / n); return [r * Math.cos(a), -1.3 + 0.7 * (1 - r / 1.4) * ((j * 0.29) % 1), 0.3 + 0.6 * r * Math.sin(a)]; } },
     ];
@@ -80,16 +81,18 @@ const keysSet = {
 };
 
 // ---- scene 2: bolts, an adding machine, an iceberg ---------------------------------------------------------------------------
+/** The top of a nut's teeth (gear radius 0.36 at y -0.75): the wax bolt is pushed down to it, its end hidden in the nut as before. */
+const NUT_TOP = -0.75 + 0.36 + 0.6 * 0.072;
 const boltsSet = {
   layout: (local) => {
     const ironTurn = Math.min(1.2, local * 0.4); const wax = ease((local - 5.0) / 2.0);
     const printed = Math.max(0, Math.min(6, Math.floor((local - 11.0) / 0.6)));
     return [
-      { id: 'bench', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.25, 0], size: [7.2, 0.3, 1.8], g: 260, to: 2 },
+      { id: 'bench', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.31, 0], size: [7.2, 0.3, 1.8], g: 260, to: 2 },
       { id: 'nutA', kind: 'gear', material: 'iron', channel: 2, pos: [-2.2, -0.75, 0], radius: 0.36, teeth: 6, angle: 0, thick: 0.25, g: 120, to: 2 },
       { id: 'boltA', kind: 'bar', material: 'iron', channel: 2, a: [-2.2, -0.75 + 0.9 - 0.25 * ironTurn, 0], b: [-2.2, -0.75 + 2.0 - 0.25 * ironTurn, 0], thick: 0.12, grains: false, to: 2 },
       { id: 'nutB', kind: 'gear', material: 'iron', channel: 2, pos: [-0.6, -0.75, 0], radius: 0.36, teeth: 6, angle: 0, thick: 0.25, g: 120, to: 2 },
-      { id: 'boltB', kind: 'bar', material: 'wax', tint: '#d8b070', channel: 2, a: [-0.6, -0.75 + 1.1 * (1 - wax), 0], b: [-0.6, -0.75 + 1.1 * (1 - wax) + 1.1, 0], thick: 0.16 - 0.06 * wax, grains: false, to: 2 },
+      { id: 'boltB', kind: 'bar', material: 'wax', tint: '#d8b070', channel: 2, a: [-0.6, Math.max(-0.75 + 1.1 * (1 - wax), NUT_TOP + 0.005), 0], b: [-0.6, -0.75 + 1.1 * (1 - wax) + 1.1, 0], thick: 0.16 - 0.06 * wax, grains: false, to: 2 },
       { id: 'machine', kind: 'slab', material: 'brass', channel: 2, pos: [1.9, -0.7, 0], size: [1.4, 0.8, 0.9], g: 200, to: 2 },
       ...Array.from({ length: printed }, (_, k) => ({ id: `p${k}`, kind: 'text', text: k >= 3 ? '4   again?' : '4', pos: [1.9, 1.35 - k * 0.3, 0.3], height: 0.24, font: 'mono', material: k >= 3 ? 'gold' : 'chalk', channel: 3, grains: false, to: 2 })),
       { id: 'sea', kind: 'water', material: 'ink', channel: 1, pos: [0, 0.2, 0], radius: 4.5, g: 300, from: 2 },
@@ -104,7 +107,7 @@ const boltsSet = {
     return [
       { id: 'b', text: 'a program treats words like machined bolts; people, like wax', at: [0, 1.6, 0], tone: 'light', alpha: L(1.0, 9.6) },
       { id: 'w', text: 'soft language is not shapeless: frames steer what fits', at: [0, 2.05, 0], tone: 'dim', alpha: L(6.0, 9.6) },
-      { id: 'a', text: `the same command 50 times: the plain reader answers 4 all ${plain(COMMANDS).filter((x) => x === '4').length} times; one with memory says "again?" from the 4th`, at: [0, 1.6, 0], tone: 'gold', alpha: L(10.6, 17.6) },
+      { id: 'a', text: `the same command 50 times: the plain reader answers 4 all ${plain(COMMANDS).filter((x) => x === '4').length} times; one with memory says "again?" from the 4th`, at: [0, 1.88, 0], tone: 'gold', alpha: L(10.6, 17.6) },
       { id: 'i', text: `the tip is one sentence; below it ${INFERENCES.length} unspoken facts; drop any one and the tears are unexplained`, at: [0, 2.2, 0], tone: 'gold', alpha: end(19.0) },
       { id: 'z', text: 'Weizenbaum: no grasp of grief without having cried; the author: premature', at: [0, 2.75, 0], tone: 'dim', alpha: end(23.4) },
     ];
@@ -138,8 +141,25 @@ const pondSet = {
   },
 };
 
-const SETS = { keyboard: keysSet, bolts: boltsSet, pond: pondSet };
-export const PLAY = Object.freeze({
+// What holds it all up (ep10-stand-f.js): thin iron legs, posts under the black keys, a hoist behind the bench for each bolt.
+const byId = (ps) => Object.fromEntries(ps.map((p) => [p.id, p]));
+const FRAME_TOP = -0.545 + 0.1;
+const keysStood = stood(keysSet, (ps) => { const q = byId(ps); return [
+  ...ps, ...legs('keyboard-frame', q.frame),
+  ...BLACK.map((s) => strut(`keyboard-b${s}-post`, [KX(s), q[`b${s}`].pos[1] - 0.09, -0.6], [KX(s), FRAME_TOP, -0.6], q[`b${s}`])),
+  ...(q['pi-plate'] ? [...legs('keyboard-pi', q['pi-plate'], { back: true }), ...legs('keyboard-pi2', q['pi2-plate'], { back: true })] : []),
+]; });
+const boltsStood = stood(boltsSet, (ps) => { const q = byId(ps); const lift = (id, p) => hoist(id, [p.a[0], -0.95], FLOOR, 1.5, [p.a[0], p.b[1] - 0.05, -p.thick], p);
+  return [...ps, ...legs('bolts-bench', q.bench), ...lift('bolts-iron-hoist', q.boltA), ...lift('bolts-wax-hoist', q.boltB)]; });
+const pondStood = stood(pondSet, (ps) => ps.map((p) => (p.id === 'on' || p.id === 'off' ? floated(p, 'lanterns floating on the surface of the pond') : p)));
+const SETS = { keyboard: keysStood, bolts: boltsStood, pond: pondStood };
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  keyboard: [[0, [0, 0, 0.3], 7.2], [25.0, [0, 1.0, 0], 5.6]],
+  bolts: [[0, [0, 0.1, 0], 7.4], [19.6, [0, 0.2, 0], 6.0]],
+  pond: [[0, [0, 0, 0], 6.8], [21.0, [0, -3.9, 0], 5.9], [25.4, [0, -2.9, 0], 6.6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d18',
   title: 'The pond and its bottom',
   scenes: [
@@ -177,7 +197,7 @@ export const PLAY = Object.freeze({
       camera: [VIEW(0, [0, 0.1, 8.1], [0, -0.7, 0], 7.1), VIEW(4, [0, 3.6, 6.4], [0, -0.2, 0], 7.6), VIEW(17, [0, 2.8, 6.8], [0, -0.6, 0], 7.6), VIEW(23, [0, -2.0, 6.2], [0, -3.6, 0], 6.6), VIEW(30, [0, -1.4, 6.6], [0, -2.8, 0], 6.8)],
       shots: [{ at: 0.4, dur: 2.6, lift: 0.8, stagger: 0.5 }, { at: 18.6, dur: 1.6, lift: 0.4, stagger: 0.3 }] },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('analogies as chords', 'tuning fork', 'stone', 'keyboard', 'how deeply related ideas lie far apart and resonate', 'stone keys pressed as cluster, triad and ninth', 'pond.chords',

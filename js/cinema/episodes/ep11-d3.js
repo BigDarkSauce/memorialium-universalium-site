@@ -19,6 +19,7 @@ import {
   fracDigits, CANTOR_ROWS, diagonal, bookRule, safeRule, newRow, inRows, GREATS, diagonalLetters, shiftBack, sampleTable, insertRounds,
 } from '../../core/geb/bluecat-cinema.js';
 import { set, plate, tile, words, floor, cloud, trail, flame, every, at, lab, win, ease, lerp3 } from './ep11-parts.js';
+import { pieceRod, pieceUnder, bounds, stood, floated, phonedPlay, FLOOR } from './ep11-stand.js';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const lin = (p) => { const b = runMini(p, 0).out; const a = runMini(p, 1).out - b; return a === 0 ? `${b}` : `${a === 1 ? '' : a}n${b ? `+${b}` : ''}`; };
@@ -85,7 +86,7 @@ const cx = (n) => COL0 + n * CELL; const ry = (k) => ROW0 - k * CELL;
 function loom(l) {
   const up = ease((l - 20.5) / 2.2); const newY = ry(6.6) + (ry(4) - ry(6.6)) * up;
   const out = [
-    { kind: 'tubes', material: 'thread', channel: 2, paths: Array.from({ length: 6 }, (_, k) => [[-2.3, ry(k), -0.2], [2.3, ry(k), -0.2]]), thick: 0.025, g: 300 },
+    { kind: 'tubes', material: 'thread', channel: 2, paths: Array.from({ length: 6 }, (_, k) => [[-2.3, ry(k), -0.12], [2.3, ry(k), -0.12]]), thick: 0.025, g: 300 }, // each row's tiles hang on its thread
     { kind: 'bar', material: 'brass', channel: 2, a: [-2.35, ROW0 + 0.45, -0.2], b: [-2.35, ry(7.3), -0.2], thick: 0.06, g: 70 },
     { kind: 'bar', material: 'brass', channel: 2, a: [2.35, ROW0 + 0.45, -0.2], b: [2.35, ry(7.3), -0.2], thick: 0.06, g: 70 },
     { kind: 'tubes', material: 'thread', channel: 2, paths: [[[cx(0) - 0.3, ry(0) + 0.3, -0.12], [cx(5) + 0.3, ry(5) - 0.3, -0.12]]], thick: 0.05, g: 160, from: 1 },
@@ -101,7 +102,7 @@ function loom(l) {
     });
   });
   out.push(words('new', [cx(0) - 0.62, newY, 0.3], { h: 0.2, ink: 'gold', from: 2 }));
-  NEW6.forEach((v, n) => out.push(...tile([cx(n), newY, 0.12], String(v), { size: 0.46, mat: 'iron', ink: 'gold', from: 2, g: 24 })));
+  NEW6.forEach((v, n) => out.push(...tile([cx(n), newY, 0.12], String(v), { size: 0.46, mat: 'iron', ink: 'gold', from: 2, g: 24 }).map((p) => floated(p, 'the new row, the diagonal plus one, shown under the loom and raised into it: a row of the argument, not hung on a thread'))));
   out.push(words('≠', [cx(3), (ry(3) + ry(4)) / 2, 0.45], { h: 0.32, ink: 'chalk', from: 3 }));
   return out;
 }
@@ -112,11 +113,11 @@ function candles(l) {
   const out = [floor(5, 2.4, -1.45)];
   DIAG8.forEach((v, k) => {
     const top = BASE + 0.2 + v * UNIT;
-    out.push({ kind: 'bar', material: 'wax', channel: 1, a: [CAND_X(k), BASE, 0], b: [CAND_X(k), top, 0], thick: 0.11, g: 60 });
+    out.push({ id: `steps-candle${k}-wax`, kind: 'bar', material: 'wax', channel: 1, a: [CAND_X(k), BASE, 0], b: [CAND_X(k), top, 0], thick: 0.11, g: 60 });
     out.push(flame([CAND_X(k), top + 0.02, 0], { g: 110, h: 0.32, w: 0.07, from: 1 }));
-    out.push({ kind: 'disc', material: 'brass', channel: 2, pos: [CAND_X(k), BASE + 0.2 + COLLAR8[k] * UNIT, 0], rot: [Math.PI / 2, 0, 0], radius: 0.2, thick: 0.05, g: 60, from: 2 });
+    out.push({ id: `steps-candle${k}-collar`, kind: 'disc', material: 'brass', channel: 2, pos: [CAND_X(k), BASE + 0.2 + COLLAR8[k] * UNIT, 0], rot: [Math.PI / 2, 0, 0], radius: 0.2, thick: 0.05, g: 60, from: 2 });
     out.push(words(String(v), [CAND_X(k), top + 0.55, 0], { h: 0.22, font: 'mono', ink: 'gold' }));
-    out.push(words(String(k), [CAND_X(k), BASE - 0.05, 1.05], { h: 0.2, font: 'mono', ink: 'chalk' }));
+    out.push(words(String(k), [CAND_X(k), BASE + 0.1, 0.95], { h: 0.2, font: 'mono', ink: 'chalk' }));
   });
   return out;
 }
@@ -138,7 +139,8 @@ function wall(l, rows, { names = ROW_NAMES, diagFrom = 1, newFrom = 2, walkA = 9
   const u = Math.min(rows.length - 1, Math.max(0, (l - walkA) / (walkB - walkA) * (rows.length - 1)));
   const k = Math.floor(u); const f = u - k; const p = lerp3([WX(k), WY(k), 0.5], [WX(Math.min(k + 1, rows.length - 1)), WY(Math.min(k + 1, rows.length - 1)), 0.5], f);
   const off = ease((l - walkB - 0.3) / 1.2) * 0.62;
-  out.push({ kind: 'spheres', material: 'brass', channel: 2, points: [[p[0] + off, p[1] + 0.12 * Math.abs(Math.sin(f * Math.PI)), p[2]]], radius: 0.13, g: 60, from: diagFrom });
+  out.push({ kind: 'spheres', material: 'brass', channel: 2, points: [[p[0] + off, p[1] + 0.12 * Math.abs(Math.sin(f * Math.PI)), p[2]]], radius: 0.13, g: 60, from: diagFrom,
+    float: 'the walker: a brass pointer hopping in front of the digit being read' });
   const dy = WY(newAt) - 0.18;
   out.push(words(newName, [WX(0) - 0.55, dy, 0.1], { h: 0.24, ink: 'gold', align: 'right', from: newFrom }));
   out.push(words('.', [WX(0) - 0.33, dy - 0.04, 0.1], { h: 0.3, font: 'mono', ink: 'gold', from: newFrom }));
@@ -175,7 +177,17 @@ function again(l) {
   ] });
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  sieves: [[0, [0.03, 1.68, -0.09], 5], [5.4, [0.04, 0.22, 0.05], 5]],
+  library: [[0, [-0.03, 0.39, 0.01], 5.59], [5.6, [0.04, -0.82, 0.04], 5.51], [15.2, [0.02, -0.07, 0.01], 5.4]],
+  bluediag: [[0, [0.02, 1.35, -0.06], 5.4], [5.4, [0.03, 0.4, 0], 5.4]],
+  steps: [[0, [0.05, 1.14, -0.03], 5], [5.4, [0.05, 0.2, 0], 5]],
+  reals: [[0, [0.21, 1.62, -0.03], 5.2], [5.4, [0.19, 0.33, 0.05], 5.18]],
+  goldbox: [[0, [-0.02, 1.25, -0.05], 5], [5.4, [0.03, 0.19, -0.01], 5]],
+  again: [[0, [0.08, 1.25, -0.01], 5.2], [6.3, [0.12, 0.4, 0.04], 5.2]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep11d3',
   title: 'The blue catalogue and the diagonal',
   scenes: [
@@ -276,9 +288,27 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.3 }, { at: 4.4, dur: 1.0, lift: 0.1 }, { at: 12.8, dur: 1.0, lift: 0.2 }, { at: 16.6, dur: 1.4, lift: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
-const SETS = {
+// ---- what holds it all up (ep11-stand.js): thin iron rods on the channel and timing of what they hold ---------------------------
+const kindOf = (ps, kind) => ps.filter((p) => p.kind === kind);
+const sieveStand = (ps) => { const pan = kindOf(ps, 'bowl')[0];
+  return [...ps, ...[-1, 1].map((s, i) => pieceRod(`sieves-stand-leg${'LR'[i]}`, [s * 1.29, SIEVE_Y[0] + 0.05, 0], { channel: 2 })), ...pieceUnder('sieves-pan', pan, { spread: 0.12 })]; };
+const libraryStand = (ps) => { const slabs = kindOf(ps, 'slab'); const shelfP = slabs[0]; const plates = slabs.filter((p) => p.pos[1] > 0.3);
+  const BOOK_TOP = SHELF_Y + 1.1 + 0.012; // the plates are propped on the tops of two volumes (x -0.77 and 0.85)
+  return [...ps, ...pieceUnder('library-shelf', shelfP, { spread: 0.44 }),
+    ...plates.flatMap((p, i) => { const b = bounds(p); return [-0.77, 0.85].map((x, k) => pieceRod(`library-plate${i}-leg${k}`, [x, b.lo[1] + 0.25, b.lo[2] - 0.026], p, { floorY: BOOK_TOP })); })]; };
+const loomStand = (ps) => [...ps, ...kindOf(ps, 'bar').filter((p) => p.material === 'brass' && Math.abs(p.a[0]) > 2).map((p, i) => pieceRod(`bluediag-post${i}-foot`, [p.a[0], p.b[1] + 0.01, p.a[2]], p, { thick: 0.03 }))];
+const candleStand = (ps) => [...pieceUnder('steps-floor', ps[0], { spread: 0.44 }), ...ps]; // the floor's two legs, then the floor and what stands on it
+/** Two rods behind the wall's first and last columns; two more behind the new row, which hangs below the others. */
+const wallStand = (name) => (ps) => { const tiles = kindOf(ps, 'slab'); const top = tiles.reduce((m, p) => Math.max(m, p.pos[1]), -9);
+  const back = tiles.filter((p) => p.pos[2] > 0.05); const bot = back.reduce((m, p) => Math.min(m, p.pos[1]), 9);
+  return [...ps, ...[WX(0), WX(6)].map((x, k) => pieceRod(`${name}-wall-leg${k}`, [x, top + 0.1, -0.07 - 0.026], { channel: 1 })),
+    ...[back[0], back.at(-1)].map((p, k) => pieceRod(`${name}-newrow-leg${k}`, [p.pos[0], bot, p.pos[2] - 0.07 - 0.026], p))]; };
+const boxStand = (ps) => { const [lid] = kindOf(ps, 'slab'); const xs = [-1.4, -1.4 + 5 * 0.56];
+  return [...ps, ...pieceUnder('goldbox-lid', lid, { back: true, spread: 0.4 }), ...xs.map((x, k) => pieceRod(`goldbox-tiles-leg${k}`, [x, -1.2 - 0.25 + 0.004, 0.2], { channel: 1, from: 1 }))]; };
+
+const BARE = {
   sieves: set('sieves', sieves, (l, end) => [
     lab('inf', 'Blue Programs, still infinite: for every k, one returning k', [0, 3.45, 0.4], { tone: 'gold', alpha: win(l, 21.2, 22, 25, 26) }),
   ]),
@@ -286,7 +316,7 @@ const SETS = {
     lab('vol', `Volume k: at most 56^k strings · in the model, ${volumeSize(1)}, ${volumeSize(2)}, ${volumeSize(3)}…`, [0, 2.7, 0.4], { alpha: win(l, 17.6, 18.4, 25, 25.6) }),
     lab('len', `${blueLength()} characters with single blanks; the book counts 56`, [0, 2.7, 0.4], { tone: 'gold', alpha: win(l, 13.4, 14.2, 17.2, 17.8) }),
     lab('ill', 'the book\'s #12 = 2N and #5000 = N³ are illustrative', [0, 2.7, 0.4], { tone: 'dim', alpha: win(l, 26.4, 27.2) }),
-    lab('brk', 'the catalogue is defined, never printed', [0, 2.7, 0.4], { tone: 'dim', alpha: win(l, 21.8, 22.6, 24.6, 25.2) }),
+    lab('brk', 'the catalogue is defined, never printed', [0, 2.3, 0.4], { tone: 'dim', alpha: win(l, 21.8, 22.6, 24.6, 25.2) }),
   ]),
   bluediag: set('bluediag', loom, (l) => [
     lab('book', `#12 = 2N: 1 + 2×12 = ${BOOK12} · #5000 = N³: 1 + 5000³ = ${fmt(BOOK5000)}`, [0, 3.0, 0.3], { tone: 'gold', alpha: win(l, 13.2, 14, 20.6, 21.2) }),
@@ -309,6 +339,8 @@ const SETS = {
     lab('brk', 'countably many rounds still miss rows', [0.2, 3.05, 0.3], { tone: 'dim', alpha: win(l, 21.8, 22.4) }),
   ]),
 };
+const FIX = { sieves: sieveStand, library: libraryStand, bluediag: loomStand, steps: candleStand, reals: wallStand('reals'), goldbox: boxStand, again: wallStand('again') };
+const SETS = Object.fromEntries(Object.entries(BARE).map(([k, st]) => [k, stood(st, FIX[k])]));
 
 // ---- cast and proofs ------------------------------------------------------------------------------------------------------
 export const ANCHORS = Object.freeze({ domain: 'The catalogue', anchors: Object.freeze([

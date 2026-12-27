@@ -9,12 +9,14 @@
  * Shot keys (ep11-forms.js): scatter, glass:k, candles:s, stairs, snow:k, pool:k, loom, loom:diag, loom:new.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedPlay } from './ep11-stand.js';
 
 const FRONT = (z = 10, y = 0.6, ly = 0.2, span = 9, x = 0) => ({ pos: [x, y, z], look: [0, ly, 0], span });
 const seq = (prefix, from, to, at, every, dur = 0.6) => Array.from({ length: to - from + 1 }, (_, k) => ({ at: Math.round((at + k * every) * 1000) / 1000, key: `${prefix}:${from + k}`, dur, stagger: 0.1 }));
 export const TIMING = Object.freeze({ fall: { at: 3.0, every: 0.95 }, burn: { at: 5.0, every: 0.75 }, tries: { at: 5.6, every: 1.1 }, never: { at: 0.6, every: 0.9 } });
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added. */
+export const RAW = Object.freeze({
   id: 'ep11',
   title: 'BlooP and FlooP',
   scenes: [
@@ -159,6 +161,28 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/**
+ * What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay).
+ * The loom and its holes are framed a little closer so the column and row names stand apart. Deep dives that borrow a
+ * scene keep its frames (ep11-d1.js borrow).
+ */
+export const FRAMES = Object.freeze({
+  door: [[0, [0.03, 1.52, -0.14], 10.56], [6.2, [0.05, 0, -0.04], 8.96], [11.2, [0.03, -0.01, -0.07], 7.65]],
+  mul: [[0, [-0.05, -0.01, -0.06], 7.5]],
+  ladder: [[0, [0.05, -0.21, -0.12], 6.8], [6.4, [0.01, -0.67, -0.07], 6.8], [11.4, [-0.03, -1.15, -0.01], 6.8], [17, [-0.07, -1.63, 0.06], 6.8]],
+  stairs: [[0, [0.02, 0.66, -0.21], 10], [6.6, [0.03, -0.48, -0.03], 10]],
+  tests: [[0, [-0.04, 1.27, -0.07], 9.5], [6.6, [-0.04, 0.19, 0.02], 9.5]],
+  avalanche: [[0, [0.05, -0.47, -0.04], 10.01], [6.4, [0.01, -0.46, -0.02], 11.34], [12.5, [-0.03, 0.67, -0.12], 12]],
+  free: [[0, [0.01, -0.64, -1.16], 9.5], [6.4, [0.04, -1.78, -0.53], 9.5]],
+  bound: [[0, [-0.05, 0.25, -0.05], 7.5]],
+  never: [[0, [0.01, -1.64, -0.39], 9.5]],
+  wondrous: [[0, [0, -1.57, 0.07], 11.5]],
+  loom: [[0, [-0.75, 1.35, 0], 8.0], [6.6, [-0.75, 0.2, 0], 8.0]],
+  holes: [[0, [-0.7, 1.6, 0], 8.0], [6.4, [-0.7, 0.4, 0], 8.0]],
+  coda: [[0, [-0.04, 1.42, -0.07], 9.93]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 

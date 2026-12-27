@@ -14,6 +14,7 @@
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { pqTheorems, pqString, pqTruth, SYSTEMS, orchardRows, leibniz, correctDecimals, hofstadterQ } from '../../core/geb/power-cinema.js';
 import { set, plate, words, floor, cloud, trail, every, at, lab, win, ease } from './ep11-parts.js';
+import { stood, holdUp, under, rod, bounds, strut, named, phonedPlay } from './ep11-stand-h.js';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const PQ = pqTheorems(40);
@@ -33,16 +34,16 @@ function fridge(l) {
     floor(5.2, 2.4),
     { kind: 'slab', material: 'iron', channel: 1, pos: [FX, -0.75, 0], size: [1.15, 2.3, 0.95], g: 300 },
     { kind: 'bar', material: 'brass', channel: 2, a: [FX + 0.42, -0.2, 0.52], b: [FX + 0.42, 0.25, 0.52], thick: 0.035, g: 30 },
-    { kind: 'disc', material: 'iron', channel: 2, pos: [FX, 0.62, 0], rot: [Math.PI / 2 - 0.55, 0, 0], radius: 0.46, thick: 0.03, g: 90 },
+    { kind: 'disc', material: 'iron', channel: 2, pos: [FX, 0.65, 0], rot: [Math.PI / 2 - 0.55, 0, 0], radius: 0.46, thick: 0.03, g: 90 },
     { kind: 'slab', material: 'brass', channel: 1, pos: [PX + jit(1), -1.7, 0], size: [1.4, 0.4, 1.0], g: 120 },
     { kind: 'disc', material: 'brass', channel: 2, pos: [PX + jit(2), -1.46 + fly * 0.3, jit(3)], rot: [Math.PI / 2 + fly * 0.6, 0, 0], radius: 0.55, thick: 0.05, g: 90 },
     { kind: 'disc', material: 'iron', channel: 2, pos: [PX + jit(4) - fly * 0.4, -1.41 + fly * 0.8, jit(5)], rot: [Math.PI / 2 - fly * 1.1, fly * 0.6, 0], radius: 0.48, thick: 0.03, g: 90 },
     { kind: 'bar', material: 'brass', channel: 2, a: [PX + 0.55 + jit(6), -1.45, -0.3], b: [PX + 0.75 + jit(7) + fly * 0.3, -0.75 + fly * 0.2, -0.3], thick: 0.05, g: 40 },
-    { kind: 'bowl', material: 'brass', channel: 2, pos: [PX + 0.75 + jit(8) + fly * 0.2, -0.35 + fly * 0.3, -0.2], rot: [0.3 + fly * 0.9, 0, -1.2 - fly * 0.8], radius: 0.6, depth: 0.7, g: 160 },
+    { kind: 'bowl', material: 'brass', channel: 2, pos: [PX + 0.75 + jit(8) + fly * 0.3, -0.35 + fly * 0.2, -0.2], rot: [0.3 + fly * 0.9, 0, -1.2 - fly * 0.8], radius: 0.6, depth: 0.7, g: 160 },
     cloud('light', [PX + 0.9, 0.2, 0.2], [1.4, 1.2, 0.6], { g: 260, from: 1, k: 0.9 }),
     cloud('ash', [PX, -1.5, 0.3], [1.8, 0.3, 1.0], { g: 200, from: 2, seed: 4, k: 0.5 }),
-    ...plate([FX, 1.15, 0.2], ['pq-system', '2 + 3 = 5  yes', '2 × 3 = 6  ?'], { h: 0.17, pad: 0.24, g: 130, from: 2, inks: ['chalk', 'gold', 'gold'] }),
-    ...plate([PX, 1.15, 0.2], ['TNT', 'every sum,', 'every product'], { h: 0.17, pad: 0.24, g: 130, from: 2, inks: ['chalk', 'gold', 'gold'] }),
+    ...plate([FX, 1.3, 0.2], ['pq-system', '2 + 3 = 5  yes', '2 × 3 = 6  ?'], { h: 0.17, pad: 0.24, g: 130, from: 2, inks: ['chalk', 'gold', 'gold'] }),
+    ...plate([PX, 1.3, 0.2], ['TNT', 'every sum,', 'every product'], { h: 0.17, pad: 0.24, g: 130, from: 2, inks: ['chalk', 'gold', 'gold'] }),
   ];
 }
 
@@ -88,7 +89,7 @@ const SP = 0.62; const TREES = []; for (let i = 0; i < N; i += 1) for (let j = 0
 function orchard() {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.25, 0], size: [4.6, 0.2, 4.6], g: 260 },
-    ...TREES.map(([x, z]) => ({ kind: 'bar', material: 'root', channel: 2, a: [x, -1.15, z], b: [x, -0.35, z], thick: 0.06, g: 22 })),
+    ...TREES.map(([x, z]) => ({ kind: 'bar', material: 'root', channel: 2, a: [x, -1.17, z], b: [x, -0.35, z], thick: 0.06, g: 22 })),
     { kind: 'cloud', material: 'leaf', body: false, g: 1500, k: 0.8,
       points: (j) => { const [x, z] = TREES[j % TREES.length]; const u = ((j * 0.618034) % 1) * Math.PI * 2; const v = (j * 0.7548777) % 1; const r = 0.2 * Math.sqrt(v); return [x + r * Math.cos(u), -0.25 + ((j * 0.5698403) % 1) * 0.3, z + r * Math.sin(u)]; } },
   ];
@@ -114,7 +115,15 @@ function series(l) {
   ];
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  fridge: [[0, [0.15, 0.51, -0.06], 5.2], [5.4, [0.15, -0.7, 0], 5.2], [18.2, [0.3, -0.21, 0], 5.6]],
+  ax: [[0, [-0.03, 0.83, 0.02], 5], [5.2, [0.04, 0.28, 0.03], 5]],
+  million: [[0, [-0.07, -0.34, -0.12], 4.8], [5.2, [-0.02, -1.59, 0.06], 4.8]],
+  orchard: [[0, [-0.06, 0.07, -0.05], 5], [5.4, [-0.03, -1.03, 0.06], 5]],
+  series: [[0, [0.01, 1.06, -0.04], 4.8], [5, [-0.03, 1.65, -0.06], 4.8], [13.2, [-0.02, 0.91, -0.02], 4.8], [17.2, [0.02, 0.15, 0.02], 4.8]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep11d4',
   title: 'Why strength is the trap, and the filter that finds order',
   scenes: [
@@ -188,7 +197,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.2, lift: 0.5, stagger: 0.3 }, { at: 8.0, dur: 1.2, lift: 0.2 }, { at: 12.2, dur: 1.8, lift: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   fridge: set('fridge', fridge, (l) => [
@@ -212,6 +221,25 @@ const SETS = {
     lab('n', `${termsAt(l).toLocaleString('en')} terms`, [1.4, -1.6, 0.3], { tone: 'gold', alpha: win(l, 12.8, 13.6) }),
     lab('brk', 'knowing the law is not the same as reading digits from it', [0, 2.45, 0.2], { tone: 'dim', alpha: win(l, 21, 21.8) }),
   ]),
+};
+
+// What holds it all up (ep11-stand-h.js): thin iron rods under the plates and the orchard's ground, on the channel and timing
+// of what they hold; the needle's dial arc and its gold mark are one object, so they share a name.
+const renamed = (ps, names) => ps.map((p) => (names[p.id] ? named(p, names[p.id]) : p));
+const FRIDGE_TOP = -0.75 + 2.3 / 2 + 0.004;
+const STOOD = {
+  fridge: stood(SETS.fridge, (ps) => holdUp(ps, {
+    fridge11: (p) => under('fridge-pq', p, { back: true, floorY: FRIDGE_TOP }),
+    fridge15: (p) => [rod('fridge-tnt-post', [bounds(p).lo[0] - 0.02, p.pos[1], bounds(p).lo[2] - 0.026], p)],
+  })),
+  ax: SETS.ax,
+  million: SETS.million,
+  orchard: stood(SETS.orchard, (ps) => holdUp(renamed(ps, Object.fromEntries([['orchard0', 'orchard-ground-slab'], ...TREES.map((_, k) => [`orchard${k + 1}`, `orchard-ground-tree${k}`])])), {
+    'orchard-ground-slab': (p) => [[-2.1, -2.1], [2.1, -2.1], [-2.1, 2.1], [2.1, 2.1]].map(([x, z], k) => rod(`orchard-ground-leg${k}`, [x, bounds(p).lo[1] + 0.004, z], p, { thick: 0.03 })),
+  })),
+  series: stood(SETS.series, (ps) => holdUp(renamed(ps, { series12: 'series-dial-arc', series13: 'series-dial-mark' }), {
+    series3: (p) => under('series-table', p, { back: true }),
+  })),
 };
 
 // ---- cast and proofs ------------------------------------------------------------------------------------------------------
@@ -267,4 +295,4 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 11. Captions are original; the refrigerator, rails, boxes, orchard and needle are our own pictures; sums, lanes and pq theorems are computed (js/core/geb/power-cinema.js); which theories are caught is stated from the sources.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX });

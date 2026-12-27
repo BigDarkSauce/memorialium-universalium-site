@@ -12,6 +12,7 @@
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { rng } from '../../core/geb/atlas-cinema.js';
 import { plate, live, VIEW, ease, lerp3 } from './ep10-parts.js';
+import { stood, legs, rod, floated, phonedPlay } from './ep10-stand-e.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Paths, gates and gardens',
@@ -130,7 +131,7 @@ const gardenSet = {
     return [
       { id: 'ground', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.25, -0.6], size: [7.2, 0.2, 2.6], g: 300 },
       { id: 'gate', kind: 'grid', material: 'iron', channel: 2, xs: [-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9], ys: [-1.15, -0.4, 0.3], z: 0.3, thick: 0.035, g: 200, to: 2 },
-      { id: 'post', kind: 'bar', material: 'iron', channel: 2, a: [-1.4, -1.15, 0.4], b: [-1.4, 1.1, 0.4], thick: 0.05, g: 60, to: 2 },
+      { id: 'post', kind: 'bar', material: 'iron', channel: 2, a: [-1.4, -1.15, 0.4], b: [-1.4, 1.02, 0.4], thick: 0.05, g: 60, to: 2 },
       { id: 'sign', kind: 'slab', material: 'iron', channel: 2, pos: [-1.4, 1.25, 0.45], size: [2.9, 0.46, 0.08], g: 120, to: 2 },
       { id: 'signt', kind: 'text', text: SIGNS[k].text, pos: [-1.4, 1.25, 0.58], height: 0.28, font: 'mono', material: 'gold', channel: 3, grains: false, to: 2 },
       { id: 'birch', kind: 'tubes', material: 'chalk', channel: 2, straight: true, thick: 0.05, paths: [[[1.8, -1.15, -1.2], [1.9, 1.0, -1.2]], [[2.6, -1.15, -1.0], [2.5, 0.8, -1.0]], [[-2.8, -1.15, -1.3], [-2.7, 0.9, -1.3]]], g: 120, to: 1, alpha: 1 - eng },
@@ -156,8 +157,24 @@ const gardenSet = {
   },
 };
 
-const SETS = { meadow: meadowSet, dream: dreamSet, garden: gardenSet };
-export const PLAY = Object.freeze({
+// What holds it all up (ep10-stand-e.js): thin iron legs on the channel and timing of what they hold.
+const fix = (rules) => (ps) => { const out = []; const extra = [];
+  for (const p of ps) { const r = rules[p.id]; if (!r) { out.push(p); continue; } const s = r(p); if (typeof s === 'string') out.push(floated(p, s)); else { out.push(p); extra.push(...s); } }
+  return [...out, ...extra]; };
+const meadowStood = stood(meadowSet, fix({ meadow: (p) => legs('meadow-ground', p, { spread: 0.42 }) }));
+const dreamStood = stood(dreamSet, fix({ meadow: (p) => legs('dream-ground', p, { spread: 0.42 }) }));
+const gardenStood = stood(gardenSet, fix({
+  ground: (p) => legs('garden-ground', p, { spread: 0.42 }),
+  wheel: (p) => [rod('garden-wheel-stand', [p.pos[0], p.pos[1], p.pos[2] - p.thick / 2 - 0.035], p, { floorY: -1.25 + 0.1 })],
+}));
+const SETS = { meadow: meadowStood, dream: dreamStood, garden: gardenStood };
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  meadow: [[0, [0, -0.6, -0.3], 7.4]],
+  dream: [[0, [0, -0.6, -0.3], 7.4]],
+  garden: [[0, [0, 0.2, 0], 7.4]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d16',
   title: 'Trips and translations',
   scenes: [
@@ -194,7 +211,7 @@ export const PLAY = Object.freeze({
       camera: [VIEW(0, [-0.3, 2.2, 6.8], [0, -0.3, -0.2], 7.4), VIEW(5, [0, 0.8, 7.6], [0, 0.2, 0], 7.4), VIEW(30, [0.3, 0.7, 7.4], [0, 0.3, 0], 7.4)],
       shots: [{ at: 0.4, dur: 2.4, lift: 0.8, stagger: 0.5 }, { at: 10.0, dur: 0.8, lift: 0.2, stagger: 0.2 }, { at: 16.4, dur: 1.4, lift: 0.4, stagger: 0.3 }] },
   ],
-});
+}, PHONE));
 
 export const CAST = Object.freeze([
   part('knowledge, belief and fancy', 'path', 'chalk', 'meadow', 'routes through symbols, sorted by how reliably they are travelled', 'paths worn deep or faint across a meadow', 'trips.classes',

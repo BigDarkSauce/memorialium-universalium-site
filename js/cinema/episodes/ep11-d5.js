@@ -15,6 +15,7 @@ import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail, textWidth } from '../dive-kit.js';
 import { call, truth, towerBig, primeExit, quitOrAbort, ceilingRun } from '../../core/geb/bloopi-cinema.js';
 import { set, plate, tile, words, floor, cloud, trail, flame, every, at, lab, win, ease } from './ep11-parts.js';
+import { stood, holdUp, under, rod, pin, bounds, strut, named, phonedPlay } from './ep11-stand-h.js';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const TOWER2 = call('TWO-TO-THE-THREE-TO-THE', [2]);
@@ -113,7 +114,7 @@ function chunks(l) {
     out.push(...plate([x + (i === 2 ? -1.05 : 0.15), y - (i === 2 ? 0.2 : r + 0.22), 0.25], [name], { h: 0.17, pad: 0.24, g: 70 }));
   });
   out.push(trail('water', [[-2.1, 2.45, 0.2], [-1.25, 1.7, 0.25], [0, 0.6, 0.25], [1.2, -0.55, 0.25], [2.0, -1.3, 0.2]], { g: 300, k: 0.9 }));
-  out.push(...plate([-1.0, -0.9, 0.25], ['a call = one step'], { h: 0.16, pad: 0.24, mat: 'stone', ink: 'chalk', g: 70, from: 1 }));
+  out.push(...plate([-1.0, -1.15, 0.25], ['a call = one step'], { h: 0.16, pad: 0.24, mat: 'stone', ink: 'chalk', g: 70, from: 1 }));
   return out;
 }
 
@@ -127,12 +128,12 @@ function primes(l) {
   // N = 9: gates 2..8, closed at 3
   for (let d = 2; d <= 8; d += 1) {
     const shut = d === primeExit(9);
-    out.push({ kind: 'slab', material: shut ? 'brass' : 'iron', channel: 2, pos: [GX(d), CH_Y + (shut ? 0.05 : 0.55), 0], size: [0.07, 0.5, 0.72], g: 26, to: 1 });
+    out.push({ kind: 'slab', material: shut ? 'brass' : 'iron', channel: 2, pos: [GX(d), CH_Y + (shut ? 0.05 : 0.5), 0], size: [0.07, 0.5, 0.72], g: 26, to: 1 });
     out.push(words(String(d), [GX(d), CH_Y + 1.05, 0], { h: 0.18, font: 'mono', ink: shut ? 'gold' : 'chalk', to: 1 }));
   }
   // N = 7: gates 2..6, none closed
   for (let d = 2; d <= 6; d += 1) {
-    out.push({ kind: 'slab', material: 'iron', channel: 2, pos: [GX(d), CH_Y + 0.55, 0], size: [0.07, 0.5, 0.72], g: 26, from: 1, to: 3 });
+    out.push({ kind: 'slab', material: 'iron', channel: 2, pos: [GX(d), CH_Y + 0.5, 0], size: [0.07, 0.5, 0.72], g: 26, from: 1, to: 3 });
     out.push(words(String(d), [GX(d), CH_Y + 1.05, 0], { h: 0.18, font: 'mono', ink: 'chalk', from: 1, to: 3 }));
   }
   out.push({ kind: 'cloud', material: 'water', body: false, g: 300, k: 0.9, to: 1, points: (j) => [-2.0 + ((j * 0.618) % 1) * (GX(3) + 1.9), CH_Y - 0.08 + ((j * 0.7548) % 1) * 0.12, ((j * 0.5698) % 1 - 0.5) * 0.5] });
@@ -150,7 +151,15 @@ function primes(l) {
   return out;
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  cells: [[0, [0.03, 0.68, -0.07], 5], [5.2, [0.04, 0.13, -0.03], 5]],
+  tower: [[0, [0.02, 0.35, -0.01], 5], [5.4, [0.07, -1.12, 0.08], 5], [21.8, [-0.07, -0.09, -0.02], 5]],
+  mills: [[0, [0.02, 0.81, -0.05], 5], [6.5, [0.03, -0.12, -0.01], 5], [18, [-0.04, -0.48, 0.05], 5]],
+  chunks: [[0, [-0.04, 0.87, -0.01], 5], [5.4, [-0.01, 0.25, 0.01], 5]],
+  primes: [[0, [-0.02, 0.84, -0.06], 5], [5.2, [-0.08, -0.17, 0.01], 5], [22.2, [0.07, 0.31, 0.01], 5], [26.4, [0.02, -0.43, 0.04], 5]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep11d5',
   title: 'BlooP, line by line',
   scenes: [
@@ -223,7 +232,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.3 }, { at: 8.6, dur: 1.6, lift: 0.3 }, { at: 17.0, dur: 1.0, lift: 0.2 }, { at: 21.2, dur: 1.8, lift: 0.4 }, { at: 24.4, dur: 1.0, lift: 0.2 }],
     },
   ],
-});
+}, PHONE));
 
 const CEIL_CASES = []; for (let c = 0; c <= 30; c += 1) for (let k = 0; k <= 30; k += 1) CEIL_CASES.push([c, k]);
 const SETS = {
@@ -244,6 +253,58 @@ const SETS = {
     lab('all', 'PRIME? for N = 0 to 200 agrees with primality except at N = 1', [0, 2.3, 0.2], { tone: 'gold', alpha: win(l, 17.6, 18.4, 21, 21.4) }),
     lab('brk', 'the ceiling is generous; a sharper one exists and is not needed', [0, 2.3, 0.2], { tone: 'dim', alpha: win(l, 13.2, 14, 16.8, 17.2) }),
   ]),
+};
+
+// What holds it all up (ep11-stand-h.js): thin iron rods under the plates and registers, two shelves of rail and post under the
+// tiles of the mill, axle pins from the hill's stone into each mill wheel and plate, legs under the sluice and its shelf, all on
+// the channel and timing of what they hold. A candle's notches and a sluice's gates are parts of one object and share a name.
+const renamed = (ps, names) => ps.map((p) => (names[p.id] ? named(p, names[p.id]) : p));
+const FLOOR_TOP = -1.95 + 0.15 - 0.01;
+const back = (p) => bounds(p).lo[2] - 0.026;
+const plateRods = (id, p, xs) => xs.map((x, k) => rod(`${id}-leg${k}`, [x, bounds(p).lo[1] + 0.3, back(p)], p, { floorY: FLOOR_TOP }));
+const tilePins = (scene, ps, ids) => Object.fromEntries(ids.map((id) => [id, (p) => pin(`${scene}-reg-${id}`, p, { floorY: FLOOR_TOP })]));
+const candleNames = (scene, wax, notches) => Object.fromEntries([[`${scene}${wax}`, `${scene}-candle${wax}-wax`], ...notches.map((k) => [`${scene}${k}`, `${scene}-candle${wax}-notch${k}`])]);
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, k) => a + k);
+/** A shelf: a rail just under a row of tiles and a post at each end, down to the floor. */
+const shelf = (id, y, x0, x1, p, floorY = -1.9) => [
+  strut(`${id}-rail`, [x0 + 0.024, y, 0], [x1 - 0.024, y, 0], p),
+  strut(`${id}-postL`, [x0, y + 0.022, 0], [x0, floorY, 0], p), strut(`${id}-postR`, [x1, y + 0.022, 0], [x1, floorY, 0], p),
+];
+const axle = (id, p, x, y, z0, z1, thick = 0.022) => strut(id, [x, y, z0], [x, y, z1], p, { thick });
+const STOOD = {
+  cells: stood(SETS.cells, (ps) => holdUp(renamed(ps, candleNames('cells', 10, range(11, 17))), {
+    cells1: (p) => plateRods('cells-program', p, [-0.8, 1.2]),
+    ...tilePins('cells', ps, ['cells20', 'cells23', 'cells26']),
+  })),
+  tower: stood(SETS.tower, (ps) => holdUp(renamed(ps, { ...candleNames('tower', 1, [2, 3]), ...candleNames('tower', 6, range(7, 15)) }), {
+    tower26: (p) => plateRods('tower-table', p, [-0.45, 1.3]),
+    ...tilePins('tower', ps, ['tower18', 'tower21', 'tower24']),
+  })),
+  mills: stood(SETS.mills, (ps) => {
+    const out = holdUp(ps, {
+      mills0: (p) => [axle('mills-wheel-axle', p, p.pos[0], p.pos[1], -0.11, -0.16), rod('mills-wheel-post', [p.pos[0], p.pos[1], -0.16 - 0.022], p)],
+      mills2: (p) => under('mills-try', p, { back: true }),
+      mills5: (p) => under('mills-quit', p, { back: true }),
+    });
+    const tries = { from: 1, to: 4, channel: 1 }; const rows = { from: 4, channel: 1 };
+    return [...out, ...shelf('mills-tryshelf', 0.23 - 0.023, -0.35, 2.25, tries),
+      ...shelf('mills-rowrack', -0.11 - 0.023, -1.27, 1.27, rows), strut('mills-rowrack-rail2', [-1.246, -1.22 - 0.023, 0], [1.246, -1.22 - 0.023, 0], rows)];
+  }),
+  chunks: stood(SETS.chunks, (ps) => {
+    const WALL = -0.3; const pinned = (p) => [bounds(p).c[0], bounds(p).c[1]];
+    return holdUp(ps, {
+      ...Object.fromEntries(['chunks1', 'chunks4', 'chunks7'].map((id) => [id, (p) => [axle(`chunks-${id}-axle`, p, p.pos[0], p.pos[1], 0.1, WALL, 0.04)]])),
+      ...Object.fromEntries(['chunks2', 'chunks5', 'chunks8', 'chunks11'].map((id) => [id, (p) => [axle(`chunks-${id}-pin`, p, ...pinned(p), bounds(p).lo[2], WALL)]])),
+    });
+  }),
+  primes: stood(SETS.primes, (ps) => holdUp(renamed(ps, {
+    primes0: 'primes-sluice-floor', primes1: 'primes-sluice-wall',
+    ...Object.fromEntries([...range(0, 6).map((k) => [`primes${2 + 2 * k}`, `primes-sluice-gate9d${k + 2}`]), ...range(0, 4).map((k) => [`primes${16 + 2 * k}`, `primes-sluice-gate7d${k + 2}`])]),
+  }), {
+    'primes-sluice-floor': (p) => under('primes-sluice', p),
+    ...Object.fromEntries(['primes28', 'primes31', 'primes34', 'primes44'].map((id) => [id, (p) => under(`primes-${id}`, p)])),
+    primes43: (p) => under('primes-shelf', p, { spread: 0.38 }),
+  })),
 };
 
 // ---- cast and proofs ------------------------------------------------------------------------------------------------------
@@ -307,7 +368,7 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 11. Captions are original; the procedures are transcribed in their logic, not the book\'s text, and run by js/core/geb/bloopi-cinema.js; REMAINDER is our own bounded version of the chapter\'s exercise.',
 });
 
-const filmOf = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });
+const filmOf = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX });
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({

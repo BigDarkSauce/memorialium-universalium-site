@@ -11,6 +11,7 @@ import { solidity, sway } from '../../core/cinema/bodies.js';
 import { makeFilm } from '../film.js';
 import { glyphPoints } from '../glyphs.js';
 import { makeKit, fade, textBody } from './ep10-kit.js';
+import { phonedPlay, rodDown, peg, legsUnder } from './ep10-stand-c.js';
 import { GAUGE, sumOf, fires, BRANCHES, arrivals, maxRate, outputs, COUNTS, veinTree, overlay, WORM, LEAF, DEPTH, eyes, eyeConfusions } from '../../core/geb/neuron-cinema.js';
 
 // ---- the bucket ---------------------------------------------------------------------------------------------------
@@ -38,7 +39,14 @@ const eyePaths = (m) => { const mx = MERGE_X[m]; const mid = [mx, 0.4, 0]; retur
 const CONF = { early: eyeConfusions('early'), late: eyeConfusions('late') };
 
 const cam = (at, pos, look, span = 9.8) => ({ at, pos, look, span });
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  gauge: [[0, [0.1, 0.6, 0], 8.6]],
+  glia: [[0, [-0.3, 0.5, 0], 8.4]],
+  leaves: [[0, [0, 0.6, 0], 9.0]],
+  eyes: [[0, [0.1, 0.4, 0], 8.8]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep10d8',
   title: 'The neuron, and the grain at which brains match',
   scenes: [
@@ -87,7 +95,7 @@ export const PLAY = Object.freeze({
       camera: [cam(2, [0, 0.8, 10.0], [0, 0.4, 0], 9.6), cam(32, [0.4, 0.7, 9.6], [0, 0.4, 0], 9.6)],
       shots: [{ at: 0.4, key: 'eyes:early', dur: 3.2, stagger: 0.5, lift: 0.6 }, { at: 11.0, key: 'eyes:late', dur: 2.4, stagger: 0.4, lift: 0.3 }] },
   ],
-});
+}, PHONE));
 
 const P = (says, run, exhaustive = null) => Object.freeze({ says, run, ...(exhaustive ? { exhaustive: Object.freeze(exhaustive) } : {}) });
 export const PROOFS = Object.freeze({
@@ -198,13 +206,19 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     if (sid === 'gauge') {
       const firing = local >= 10.8; const tip = firing ? sway(-0.75, local - 12.4) : 0;
       out.push({ id: 'bucket', kind: 'bowl', material: 'brass', channel: 1, solid: all(), pos: [BUCKET[0], BUCKET[1] + 0.45, 0], radius: 0.65, depth: 0.7, rot: [0, 0, local >= 12.4 ? tip : 0] });
-      for (let k = 0; k < 8; k += 1) { const g = GUTTER(k); out.push({ id: `g${k}`, kind: 'bar', material: GAUGE.EXC.includes(k) ? 'brass' : 'iron', channel: 2, solid: all(), a: g[0], b: g[1], thick: 0.05 }); }
+      // the bucket tips about its rim's front-to-back line; one thin post behind holds that line
+      out.push(rodDown('bucket-post', [BUCKET[0], BUCKET[1] + 0.5, -0.69], { channel: 1, solid: all() }));
+      for (let k = 0; k < 8; k += 1) { const g = GUTTER(k); out.push({ id: `g${k}`, kind: 'bar', material: GAUGE.EXC.includes(k) ? 'brass' : 'iron', channel: 2, solid: all(), a: g[0], b: g[1], thick: 0.05 }, rodDown(`g${k}-post`, [g[0][0], g[0][1], -0.07], { channel: 2, solid: all() })); }
       if (local >= 21.2) out.push({ id: 'pipes', kind: 'tubes', material: 'brass', channel: 3, solid: solidity(local, 23.0, scene.dur + 0.05), paths: [0, 1, 2].map(PIPE), thick: 0.05 });
-      if (local >= 21.2) for (let k = 0; k < 3; k += 1) out.push({ id: `cup${k}`, kind: 'bowl', material: 'brass', channel: 3, solid: solidity(local, 23.0, scene.dur + 0.05), pos: [CUP(k)[0], CUP(k)[1] + 0.25, 0], radius: 0.32, depth: 0.25 });
+      if (local >= 21.2) for (let k = 0; k < 3; k += 1) out.push({ id: `cup${k}`, kind: 'bowl', material: 'brass', channel: 3, solid: solidity(local, 23.0, scene.dur + 0.05), pos: [CUP(k)[0], CUP(k)[1] + 0.25, 0], radius: 0.32, depth: 0.25 }, rodDown(`cup${k}-leg`, [CUP(k)[0], CUP(k)[1] - 0.01, 0], { channel: 3, solid: solidity(local, 23.0, scene.dur + 0.05) }));
     }
     if (sid === 'glia') {
-      out.push({ id: 'wall', kind: 'slab', material: 'stone', channel: 3, solid: all() * 0.9, pos: [-0.3, 0.5, -0.45], size: [8.0, 4.4, 0.2] });
-      out.push({ id: 'cells', kind: 'spheres', material: 'brass', channel: 1, solid: all(), points: [...CELLS.in, CELLS.c1, CELLS.c2, CELLS.out], radius: 0.22 });
+      const wall = { id: 'wall', kind: 'slab', material: 'stone', channel: 3, solid: all() * 0.9, pos: [-0.3, 0.5, -0.45], size: [8.0, 4.4, 0.2] };
+      out.push(wall, ...legsUnder('wall', wall, { spread: 0.4 }));
+      const cells = [...CELLS.in, CELLS.c1, CELLS.c2, CELLS.out];
+      out.push({ id: 'cells', kind: 'spheres', material: 'brass', channel: 1, solid: all(), points: cells, radius: 0.22 });
+      // each cell is pinned to the wall by a thin peg behind it
+      cells.forEach((c, k) => out.push(peg(`glia-cell${k}-peg`, [c[0], c[1], c[2] - 0.2], [c[0], c[1], -0.35], { channel: 1, solid: all() })));
       out.push({ id: 'wires', kind: 'tubes', material: 'brass', channel: 2, solid: all(), paths: WIRES, thick: 0.03, straight: true });
     }
     if (sid === 'leaves') {
@@ -212,14 +226,17 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
       out.push({ id: `ta${worm}`, kind: 'tubes', material: 'leaf', channel: 1, solid: s, paths: segsOf(a), thick: 0.035, straight: true });
       out.push({ id: `tb${worm}`, kind: 'tubes', material: 'root', channel: 2, solid: s, paths: segsOf(b).map((q) => q.map((v) => [v[0], v[1], v[2] + 0.08])), thick: 0.028, straight: true });
       out.push({ id: 'plate', kind: 'slab', material: 'glass', channel: 3, solid: all() * 0.5, pos: [0, 0.6, -0.4], size: [8.4, 4.8, 0.06] });
+      // both vein trees are pinned to the glass plate at their roots
+      const ra = TREE_AT(a.segs[0].a); const rb = TREE_AT(b.segs[0].a);
+      out.push(peg(`ta${worm}-pin`, [ra[0], ra[1], 0], [ra[0], ra[1], -0.37], { channel: 1, solid: s }), peg(`tb${worm}-pin`, [rb[0], rb[1], 0.08], [rb[0], rb[1], -0.37], { channel: 2, solid: s }));
       const lensY = 2.2 - Math.min(1, Math.max(0, ((local % 11) - 5.6) / 5)) * 2.8;
       out.push({ id: 'lens', kind: 'lens', material: 'glass', channel: 3, solid: all(5.0) * 0.9, pos: [0.6, lensY, 0.6], radius: 0.6, thick: 0.18 });
     }
     if (sid === 'eyes') {
       const late = local >= 11; const s = late ? solidity(local, 13.4, scene.dur + 0.05) : solidity(local, 3.8, 11.05);
-      out.push({ id: 'eyeballs', kind: 'spheres', material: 'glass', channel: 1, solid: all(), points: EYE, radius: 0.5 });
+      out.push({ id: 'eyeballs', kind: 'spheres', material: 'glass', channel: 1, solid: all(), points: EYE, radius: 0.5 }, rodDown('eyeballs-post', [EYE[1][0], EYE[1][1] - 0.49, 0], { channel: 1, solid: all() }));
       out.push({ id: `nerves${late}`, kind: 'tubes', material: 'thread', channel: 2, solid: s, paths: eyePaths(late ? 'late' : 'early'), thick: 0.045 });
-      out.push({ id: 'cortex', kind: 'spheres', material: 'gold', channel: 3, solid: all(), points: [[3.9, 0.4, 0]], radius: 0.35 });
+      out.push({ id: 'cortex', kind: 'spheres', material: 'gold', channel: 3, solid: all(), points: [[3.9, 0.4, 0]], radius: 0.35 }, rodDown('cortex-post', [3.9, 0.06, 0], { channel: 3, solid: all() }));
       out.push({ id: 'knot', kind: 'spheres', material: 'brass', channel: 2, solid: s, points: [[MERGE_X[late ? 'late' : 'early'], 0.4, 0]], radius: 0.14 });
     }
     return out;

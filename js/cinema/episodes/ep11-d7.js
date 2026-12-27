@@ -16,6 +16,7 @@ import { wondrousTest, machines2, FIRST_CODE, greenCatalogue, redCatalogue, runG
 import { FIRST_BLUE } from '../../core/geb/bluecat-cinema.js';
 import { ackermann } from '../../core/geb/loops.js';
 import { set, plate, tile, words, floor, cloud, trail, every, at, lab, win, ease } from './ep11-parts.js';
+import { stood, holdUp, rodsAt, legsAt, rod, bounds, phonedPlay } from './ep11-stand-i.js';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const W27 = wondrousTest(27); const W5 = wondrousTest(5, '3n-1'); const UP1000 = Array.from({ length: 1000 }, (_, i) => wondrousTest(i + 1));
@@ -77,6 +78,7 @@ function code(l) {
 }
 
 // ---- scene 4: green to red ----------------------------------------------------------------------------------------------------
+const SIEVE_Y = -1.3;
 const C = 0.36; const CX = (n) => -1.1 + n * (C + 0.04); const CY = (k, y0) => y0 - k * (C + 0.04);
 function red(l) {
   const out = [];
@@ -87,7 +89,7 @@ function red(l) {
       out.push(...tile([CX(n), CY(k, 1.9), 0], v === null ? ' ' : String(v), { size: C, ink: isD ? 'gold' : 'leaf', mat: v === null ? 'glass' : 'stone', g: 10, to: 1, alpha: v === null ? 0.35 : 1 }));
     }
   });
-  out.push({ kind: 'grid', material: 'brass', channel: 2, pos: [0.3, -1.05, 0], rot: [-Math.PI / 2 + 0.6, 0, 0], z: 0, xs: Array.from({ length: 11 }, (_, k) => -1.4 + k * 0.28), ys: Array.from({ length: 4 }, (_, k) => -0.42 + k * 0.28), thick: 0.025, g: 160, to: 2 });
+  out.push({ kind: 'grid', material: 'brass', channel: 2, pos: [0.3, SIEVE_Y, 0], rot: [-Math.PI / 2 + 0.6, 0, 0], z: 0, xs: Array.from({ length: 11 }, (_, k) => -1.4 + k * 0.28), ys: Array.from({ length: 4 }, (_, k) => -0.42 + k * 0.28), thick: 0.025, g: 160, to: 2 });
   RED6.forEach((p, k) => {
     out.push(words(p, [CX(0) - 0.45, CY(k, 1.6), 0.1], { h: 0.15, font: 'mono', ink: 'rust', from: 1 }));
     for (let n = 0; n < 6; n += 1) {
@@ -113,16 +115,24 @@ function rivers(l) {
   });
   out.push({ kind: 'tubes', material: 'brass', channel: 2, paths: [[[1.9, -1.45, 0.3], [2.1, 0.1, 0.1], [1.6, 0.4, 0.1], [1.2, -0.3, 0.2], [0.8, -1.45, 0.3]]], thick: 0.04, g: 80, from: 1 });
   // three tide marks on a pillar
-  out.push({ kind: 'bar', material: 'stone', channel: 1, a: [-2.0, -1.55, 0.6], b: [-2.0, 0.3, 0.6], thick: 0.12, g: 50, from: 2 });
+  out.push({ id: 'rivers-pillar-post', kind: 'bar', material: 'stone', channel: 1, a: [-2.0, -1.55, 0.6], b: [-2.0, 0.3, 0.6], thick: 0.12, g: 50, from: 2 });
   [['1', -1.2], ['2', -0.75], ['3', -0.3]].forEach(([n, y]) => {
-    out.push({ kind: 'bar', material: 'chalk', channel: 2, a: [-2.18, y, 0.62], b: [-1.82, y, 0.62], thick: 0.02, g: 12, from: 2 });
+    out.push({ id: `rivers-pillar-mark${n}`, kind: 'bar', material: 'chalk', channel: 2, a: [-2.18, y, 0.62], b: [-1.82, y, 0.62], thick: 0.02, g: 12, from: 2 });
     out.push(words(n, [-1.7, y, 0.7], { h: 0.16, font: 'mono', ink: 'chalk', from: 2 }));
   });
   out.push(...plate([0.2, 1.3, 0.2], ['primitive recursive  n + 1', `general  A(2, 2) = ${ackermann(2, 2)}`, 'partial  TORTOISE?'], { h: 0.15, pad: 0.3, g: 110, mat: 'stone', ink: 'chalk', live: true, from: 3, inks: ['gold', 'chalk', 'chalk'] }));
   return out;
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  mu: [[0, [0, 0.2, 0], 4.8]],
+  centrifuge: [[0, [0, 0.2, 0], 4.8]],
+  code: [[0, [0, 0.2, 0], 4.6]],
+  red: [[0, [0, 0.4, 0], 4.6]],
+  rivers: [[0, [0, 0.3, 0], 5.0]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep11d7',
   title: 'FlooP, the stopping test and GlooP',
   scenes: [
@@ -191,7 +201,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.3 }, { at: 8.6, dur: 1.0, lift: 0.2 }, { at: 12.8, dur: 1.2, lift: 0.2 }, { at: 21.6, dur: 1.2, lift: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   mu: set('mu', mu, (l) => [
@@ -216,6 +226,45 @@ const SETS = {
     lab('tides', '1 human → machine · 2 machine → FlooP · 3 human → FlooP', [0, 2.55, 0.2], { tone: 'light', alpha: win(l, 13.4, 14.2, 21.2, 21.6) }),
     lab('brk', 'sea level is a belief; Turing\'s argument needs no such belief', [0, 2.55, 0.2], { tone: 'dim', alpha: win(l, 22, 22.8) }),
   ]),
+};
+
+// What holds it all up (ep11-stand-i.js): thin iron rods behind the plates, under the drain, the sieve, the peaks, the pillar and
+// the brass loop, and two wires that hang the dowsing rod from the plate above it, on the channel of what they hold.
+// a peak is a 0.9 x 0.5 slab turned 45 degrees: its lowest corner lies 0.14 left of its middle
+const PEAK_LOW = -0.707 * (0.45 - 0.25);
+const RIDES = 'a drop riding the whirlpool: the water carries it (the scene check leaves liquids out)';
+const TABLE = 'a cell of the catalogue\'s table of outputs: a diagram of values, not a built thing';
+const STOOD = {
+  mu: stood(SETS.mu, (ps) => holdUp(ps, {
+    mu1: (p) => legsAt('mu-drain', p, [[0, 0]]),
+    mu3: () => RIDES, mu5: () => RIDES,
+    mu7: () => 'the sealed NO a climbing path carries: it rides the water, then rises with the climb, a picture of it',
+    mu9: (p) => rodsAt('mu-plate', p, [-1.2, 1.2]),
+  })),
+  centrifuge: stood(SETS.centrifuge, (ps) => {
+    const hang = ps.find((p) => p.id === 'centrifuge24'); const top = hang ? bounds(hang).lo[1] : 1.03;
+    return holdUp(ps, {
+      centrifuge18: (p) => rodsAt('centrifuge-plate', p, [-1.45, 1.45]),
+      centrifuge24: (p) => rodsAt('centrifuge-tester', p, [-1.45, 1.45]),
+      centrifuge21: (p) => [-0.9, 0.9].map((x, k) => rod(`centrifuge-dowse-wire${k}`, [x, top, 0], p, { floorY: 0.3, thick: 0.012 })),
+    });
+  }),
+  code: stood(SETS.code, (ps) => holdUp(ps, {
+    code0: (p) => rodsAt('code-blue', p, [-1.25, 1.25]),
+    code4: (p) => rodsAt('code-number', p, [-1.06, 1.06]),
+    code9: () => 'the feed: a brass arrow from the number into the tester, a diagram of the input',
+    code10: (p) => rodsAt('code-tester', p, [-0.62, 0.62]),
+  })),
+  red: stood(SETS.red, (ps) => ps.map((p) => (p.kind === 'slab' ? { ...p, float: TABLE } : p.kind === 'tubes' ? { ...p, float: 'the red diagonal of the table, drawn as a thread' } : p))
+    .concat(ps.filter((p) => p.kind === 'grid').flatMap((p) => [-0.9, 1.5].map((x, k) => rod(`red-sieve-leg${k}`, [x, SIEVE_Y, 0], p))))),
+  rivers: stood(SETS.rivers, (ps) => holdUp(ps, {
+    rivers1: (p) => legsAt('rivers-peak0', p, [[PEAKS[0][0] + PEAK_LOW, -0.6]]),
+    rivers3: (p) => legsAt('rivers-peak1', p, [[PEAKS[1][0] + PEAK_LOW, -0.6]]),
+    rivers5: (p) => legsAt('rivers-peak2', p, [[PEAKS[2][0] + PEAK_LOW, -0.6]]),
+    rivers7: (p) => legsAt('rivers-loop', p, [[1.9, 0.3], [0.8, 0.3]]),
+    'rivers-pillar-post': (p) => legsAt('rivers-pillar-base', p, [[-2.0, 0.6]], { thick: 0.05 }),
+    rivers15: (p) => rodsAt('rivers-plate', p, [-0.59, 0.99]),
+  })),
 };
 
 // ---- cast and proofs ------------------------------------------------------------------------------------------------------
@@ -275,4 +324,4 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 11. Captions are original; paths, machines, codons and the green toy are computed (js/core/geb/floop-cinema.js); the green language is our own toy, in which halting happens to be decidable; the Collatz bound is stated from Wikipedia.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: STOOD, credit: CREDIT, index: INDEX });

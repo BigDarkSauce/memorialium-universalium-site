@@ -9,6 +9,7 @@
  * Shot keys (ep10-forms.js): scatter, colony:<run>:<tick>[:gold], eddy, eddy:still, aurora.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedPlay } from './ep07-stand.js'; // a phone frame per caption, on the film's own camera path
 
 const OVER = (x = 0, y = 7.4, z = 8.6, span = 11.5) => ({ pos: [x, y, z], look: [0, -1.7, -0.9], span });
 /** The colony walking: ticks from..to by step, one shot every `every` seconds from `at`. */
@@ -18,7 +19,8 @@ export const walk = (run, from, to, step, at, every, gold = false) => {
   return out;
 };
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added (deep dives 1 and 2 borrow its scenes). */
+export const RAW = Object.freeze({
   id: 'ep10',
   title: 'Minds and symbols',
   scenes: [
@@ -152,6 +154,26 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/**
+ * What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay).
+ * Deep dives that borrow a scene pass their screenplay through phonedPlay with these frames too.
+ */
+export const FRAMES = Object.freeze({
+  hill: [[0, [0.03, 0.78, -0.64], 11.9], [6.2, [0.05, -1.16, -0.42], 11.7], [11.2, [0.05, -1.35, -0.98], 11.5]],
+  paths: [[0, [-0.04, -1.43, -1.18], 11.5]],
+  choice: [[0, [0.05, -1.4, -1.16], 11.5]],
+  threshold: [[0, [-0.05, -1.45, -1.19], 11.5]],
+  signal: [[0, [-0.79, -0.33, -0.07], 7.0], [6.8, [-0.64, -0.66, -0.36], 8.7], [12.4, [0.0, -1.22, -0.93], 9.0]],
+  state: [[0, [0.06, -1.44, -1.18], 11.5]],
+  eddy: [[0, [-0.02, -0.9, -1.15], 10], [6.8, [0.02, -1.56, -0.57], 10], [12.7, [0.03, -1.28, -0.98], 10.4]],
+  wake: [[0, [-0.05, -1.42, -1.14], 11.5], [6.4, [0.04, -1.2, -0.93], 10.3], [11.8, [0.1, -1.02, -0.79], 9.0], [17.2, [0.11, -1.27, -1.02], 10.8]],
+  drop: [[0, [0.04, -1.42, -1.17], 11.5]],
+  whole: [[0, [-0.07, -1.4, -1.12], 12.0], [6.4, [-0.03, -1.36, -0.61], 12.7], [11.6, [0.01, -0.94, -0.78], 13]],
+  brain: [[0, [0.06, 1.61, -0.05], 9], [6.4, [-0.03, 0.7, 0.15], 9]],
+  coda: [[0, [0.04, -0.17, -1.6], 11.1], [10, [0.02, 0.75, -0.6], 12.0]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 
