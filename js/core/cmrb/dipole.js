@@ -107,7 +107,8 @@ export function jump({ before, after, f = identity, A, B }) {
 /**
  * The OFF rebound to a sudden arousal increment ΔI with J unchanged (corrected Figure 13.33), for any signal f.
  * @param {DipoleParams & {dI: number}} p
- * @returns {number} f(I*) y2 - f(I* + J) y1 (negative: no rebound, the ON channel is boosted)
+ * @returns {number} f(I*) y2 - f(I* + J) y1 (negative: no rebound; ON still wins, though weaker than before the step,
+ *   since y1 < y2 makes any rise of arousal lower the net ON output)
  */
 export function arousalStep({ I, J, dI, f = identity, A, B }) {
   check('ΔI', dI);

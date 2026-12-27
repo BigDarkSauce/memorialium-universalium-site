@@ -20,5 +20,5 @@ export default P('gf08', 'A first-order sentence is a route through a domain, ch
     C('quantifier order', 'lock', 'iron', 'gf08:corridor',
       ['quantifier order', 'a corridor of locks and keys chosen in order', 'gf08.corridor', 'A plaque: "the corridor is any relation"; the locks fade to bare dots and arrows while the verdicts stay the same.']),
     C('the limits of expression', 'net', 'thread', 'gf08d1:net',
-      ['the limits of expression', 'a net that cannot catch only the finite structures', 'gf08d1.net', 'A card beside the net: "why the shoal gets in is proved in station gf10 (compactness)"; the net freezes until then.']),
+      ['the limits of expression', 'a net that cannot catch only the finite structures', 'gf08d1.net', 'A card beside the net: "why the shoal gets in is proved later in the palace, by compactness"; the net freezes until then.']),
   ]);
