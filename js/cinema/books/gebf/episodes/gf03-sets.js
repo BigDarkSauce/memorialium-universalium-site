@@ -4,7 +4,8 @@
  * ./gf03-values.js (js/core/gebf/normal.js, gf03-cinema.js, js/core/geb/logic.js).
  */
 import { set, lab, win } from '../../../episodes/ep01-parts.js';
-import { floor, slate, strike, sorts, typeCase, treeParts, switchboard, lamp, glow, pad, litAt, ease, clamp01, lineY } from './gf03-kit.js';
+import { floor, slate, wordSlate, afloat, TREE_WHY, backWall, strike, sorts, typeCase, treeParts, switchboard, lamp, glow, pad, litAt, ease, clamp01, lineY, FLOOR_Y } from './gf03-kit.js';
+import { legs, plinth } from './gf04-kit.js';
 import * as V from './gf03-values.js';
 
 const RULE = { 1: 'rule 1: atom', 2: 'rule 2', 3: 'rule 3' };
@@ -22,9 +23,11 @@ const formulas = set('fo', (l) => {
   return [
     floor('fo-floor'),
     ...typeCase('fo-case', [-2.3, 0.15, -0.3], ['p', 'q', 'r', '¬', '∧', '∨', '→', '(', ')'], { cell: 0.5 }),
-    ...slate('fo-sl', [0, 2.2, -0.4], F_LINES.map((text, i) => ({ text, alpha: win(l, F_TIMES[i] - 0.1, F_TIMES[i] + 0.5) })), { lit: line, ink: 'chalk', h: 0.22 }),
+    ...legs('fo-cleg', [-2.3, 0.15, -0.38], 1.7, 1.7, { d: 0.1 }),
+    plinth('fo-pl', 0, -1.4, { w: 1.6, d: 0.3, z: 0.2 }),
+    ...wordSlate('fo-sl', [0, 2.2, -0.4], F_LINES.map((text, i) => ({ text, alpha: win(l, F_TIMES[i] - 0.1, F_TIMES[i] + 0.5) })), { lit: line, ink: 'chalk', h: 0.22 }),
     ...STICK.slice(1).flatMap((txt, k) => sorts(`fo-st${k}`, [0, -1.12, 0.2], txt, { size: 0.36, from: k + 1, to: k + 2 })),
-    ...treeParts('fo-tr', F_TREE, [1.9, 0.75, -0.2], { dx: 0.6, dy: 0.55, from: 1, shown: (i) => (nodeLine[i] >= 0 ? win(l, F_TIMES[nodeLine[i]] - 0.1, F_TIMES[nodeLine[i]] + 0.5) : 0) }),
+    ...afloat(treeParts('fo-tr', F_TREE, [1.9, 0.75, -0.2], { dx: 0.6, dy: 0.55, from: 1, shown: (i) => (nodeLine[i] >= 0 ? win(l, F_TIMES[nodeLine[i]] - 0.1, F_TIMES[nodeLine[i]] + 0.5) : 0) }), TREE_WHY),
   ];
 }, (l, end) => [
   lab('fc', 'atoms, connectives, brackets', [-2.3, -0.75, 0.4], { tone: 'gold', size: 'xs', alpha: end(1.2) }),
@@ -49,9 +52,12 @@ const ONE_LINES = pad([grid4(V.ONE_CONN_SHOWN.slice(0, 4)), grid4(V.ONE_CONN_SHO
   `${N_OPS} × ${N_ATOMS * N_ATOMS} + ${N_ATOMS} = ${V.ONE_CONN.length}`, `with ↔: ${N_OPS + 1} × ${N_ATOMS * N_ATOMS} + ${N_ATOMS} = ${V.ONE_CONN_IFF.length}`]);
 const brackets = set('br', (l) => [
   floor('br-floor'),
-  ...sorts('br-st', [0, 2.45, 0.1], V.BAD_SHOWN, { size: 0.46, tints: ['#3a3f47', '#6b3a2a', '#3a3f47'] }),
-  ...slate('br-sl', [0, 0.45, -0.4], BR_LINES.map((text, i) => ({ text, alpha: win(l, BR_TIMES[i] - 0.1, BR_TIMES[i] + 0.5) })), { lit: litAt(l, BR_TIMES), ink: 'chalk', h: 0.2, from: 1, to: 2 }),
-  ...slate('br-one', [0, 0.35, -0.4], ONE_LINES.map((text, i) => ({ text, alpha: i < 5 ? 1 : win(l, 19.3, 19.9) })), { lit: l >= 19.4 ? 5 : 4, ink: 'chalk', h: 0.22, from: 2 }),
+  ...sorts('br-st', [0, 2.45, 0.1], V.BAD_SHOWN, { size: 0.46, tints: ['#3a3f47', '#6b3a2a', '#3a3f47'], rail: false }),
+  // the composing stick: a long brass rail on two wooden posts, clear of the slates below
+  ...[{ a: [-2.75, 2.45 - 0.46 * 0.62, 0.1], b: [2.75, 2.45 - 0.46 * 0.62, 0.1] }, { a: [-2.7, FLOOR_Y, 0.1], b: [-2.7, 2.45 - 0.46 * 0.62 + 0.03, 0.1] }, { a: [2.7, FLOOR_Y, 0.1], b: [2.7, 2.45 - 0.46 * 0.62 + 0.03, 0.1] }]
+    .map((e, k) => ({ id: `br-rack-${k}`, kind: 'bar', material: k ? 'wood' : 'brass', channel: 1, ...e, thick: k ? 0.06 : 0.05, g: 40 })),
+  ...wordSlate('br-sl', [0, 0.45, -0.4], BR_LINES.map((text, i) => ({ text, alpha: win(l, BR_TIMES[i] - 0.1, BR_TIMES[i] + 0.5) })), { lit: litAt(l, BR_TIMES), ink: 'chalk', h: 0.2, from: 1, to: 2 }),
+  ...wordSlate('br-one', [0, 0.35, -0.4], ONE_LINES.map((text, i) => ({ text, alpha: i < 5 ? 1 : win(l, 19.3, 19.9) })), { lit: l >= 19.4 ? 5 : 4, ink: 'chalk', h: 0.22, from: 2 }),
 ], (l, end) => [
   lab('b1', 'one ( and no )', [0, 1.85, 0.6], { tone: 'ember', size: 'xs', alpha: end(1.4) }),
   lab('b2', 'by structural induction (gf02)', [0, -0.85, 0.5], { tone: 'dim', size: 'xs', alpha: end(8.8) * win(l, 8.8, 9.4, 15.4, 15.8) }),
@@ -63,10 +69,10 @@ const [RA, RB] = V.RESTORE;
 const PR_LINES = pad(['¬ binds tightest, then ∧, then ∨, then →', `${RA.shown}    means  ${RA.full}`, `${RB.shown}   means  ${RB.full}`]);
 const precedence = set('pr', (l) => [
   floor('pr-floor'),
-  ...slate('pr-sl', [0, 2.2, -0.4], PR_LINES.map((text, i) => ({ text, alpha: win(l, [0.3, 8.5, 12.7][i], [0.9, 9.1, 13.3][i]) })), { lit: litAt(l, [0.4, 8.6, 12.8]), ink: 'chalk', h: 0.22 }),
-  ...treeParts('pr-ta', RA.tree, [0, 1.05, -0.2], { dx: 0.7, dy: 0.6, from: 1, to: 2 }),
-  ...treeParts('pr-tb', RB.tree, [0, 1.05, -0.2], { dx: 0.7, dy: 0.6, from: 2 }),
-  ...slate('pr-fn', [0, -1.45, -0.4], [{ text: 'one string in, one reading: a function' }], { from: 3, h: 0.2 }),
+  ...wordSlate('pr-sl', [0, 2.2, -0.4], PR_LINES.map((text, i) => ({ text, alpha: win(l, [0.3, 8.5, 12.7][i], [0.9, 9.1, 13.3][i]) })), { lit: litAt(l, [0.4, 8.6, 12.8]), ink: 'chalk', h: 0.22 }),
+  ...afloat(treeParts('pr-ta', RA.tree, [0, 1.05, -0.2], { dx: 0.7, dy: 0.6, from: 1, to: 2 }), TREE_WHY),
+  ...afloat(treeParts('pr-tb', RB.tree, [0, 1.05, -0.2], { dx: 0.7, dy: 0.6, from: 2 }), TREE_WHY),
+  ...wordSlate('pr-fn', [0, -1.45, -0.4], [{ text: 'one string in, one reading: a function' }], { from: 3, h: 0.2 }),
 ], (l, end) => [
   lab('pa', 'the last arrow is applied first: it is the root', [2.6, 1.05, 0.4], { tone: 'dim', size: 'xs', alpha: end(9.4) * win(l, 9.4, 10.0, 12.4, 12.8) }),
   lab('pb', '∨ is applied last: the root', [2.2, 1.05, 0.4], { tone: 'gold', size: 'xs', alpha: end(13.6) }),
@@ -76,14 +82,14 @@ const precedence = set('pr', (l) => [
 const EN_TABLE = pad(['p q   p ∨ q   xor', ...V.ROWS2.map((e, i) => `${V.TF(e.p)} ${V.TF(e.q)}     ${V.TF(V.OR_COL[i])}       ${V.TF(V.XOR_COL[i])}`)]);
 const english = set('en', (l) => [
   floor('en-floor'),
-  ...slate('en-say', [0, 2.3, -0.4], [{ text: '“she fell and broke her leg”' }, { text: '“she broke her leg and fell”' }], { ink: 'chalk', h: 0.22, serif: true }),
-  { id: 'en-arrow', kind: 'bar', material: 'chalk', channel: 2, a: [-1.9, 1.3, 0.1], b: [1.9, 1.3, 0.1], thick: 0.035, g: 80 },
-  { id: 'en-head', kind: 'bar', material: 'chalk', channel: 2, a: [1.9, 1.3, 0.1], b: [1.68, 1.45, 0.1], thick: 0.035, g: 30 },
+  ...wordSlate('en-say', [0, 2.3, -0.4], [{ text: '“she fell and broke her leg”' }, { text: '“she broke her leg and fell”' }], { ink: 'chalk', h: 0.22, serif: true }),
+  { id: 'en-arrow', float: 'the arrow of time drawn under the two sentences', kind: 'bar', material: 'chalk', channel: 2, a: [-1.9, 1.3, 0.1], b: [1.9, 1.3, 0.1], thick: 0.035, g: 80 },
+  { id: 'en-head', float: 'the arrow of time drawn under the two sentences', kind: 'bar', material: 'chalk', channel: 2, a: [1.9, 1.3, 0.1], b: [1.68, 1.45, 0.1], thick: 0.035, g: 30 },
   { id: 'en-time', kind: 'text', text: 'time', pos: [-1.4, 1.0, 0.2], height: 0.24, material: 'chalk', channel: 3, g: 40 },
-  { id: 'en-x1', kind: 'bar', material: 'rust', channel: 2, a: [-0.45, 1.7, 0.25], b: [0.45, 0.9, 0.25], thick: 0.05, g: 60, from: 1 },
-  { id: 'en-x2', kind: 'bar', material: 'rust', channel: 2, a: [-0.45, 0.9, 0.25], b: [0.45, 1.7, 0.25], thick: 0.05, g: 60, from: 1 },
-  ...slate('en-and', [0, 0.2, -0.4], [{ text: `p ∧ q, q ∧ p: ${V.AND_COMMUTES ? 'same on every row' : 'differ'}` }], { from: 1, to: 2, h: 0.2 }),
-  ...slate('en-or', [0, -0.55, -0.4], [...EN_TABLE, `xor = ${V.S(V.XOR)}`].map((text) => ({ text })), { from: 2, ink: 'chalk', lit: 0, h: 0.2 }),
+  { id: 'en-x1', float: 'a cross over the order of events, part of the caption', kind: 'bar', material: 'rust', channel: 2, a: [-0.45, 1.7, 0.25], b: [0.45, 0.9, 0.25], thick: 0.05, g: 60, from: 1 },
+  { id: 'en-x2', float: 'a cross over the order of events, part of the caption', kind: 'bar', material: 'rust', channel: 2, a: [-0.45, 0.9, 0.25], b: [0.45, 1.7, 0.25], thick: 0.05, g: 60, from: 1 },
+  ...wordSlate('en-and', [0, 0.2, -0.4], [{ text: `p ∧ q, q ∧ p: ${V.AND_COMMUTES ? 'same on every row' : 'differ'}` }], { from: 1, to: 2, h: 0.2 }),
+  ...wordSlate('en-or', [0, -0.55, -0.4], [...EN_TABLE, `xor = ${V.S(V.XOR)}`].map((text) => ({ text })), { from: 2, ink: 'chalk', lit: 0, h: 0.2 }),
 ], (l, end) => [
   lab('e1', 'an order and a cause: English says more', [0, 3.0, 0.4], { tone: 'dim', size: 'xs', alpha: end(1.2) * win(l, 1.2, 1.8, 12.6, 13.0) }),
   lab('e2', 'truth-functional: only the parts\' values count', [0, 3.0, 0.6], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
@@ -106,8 +112,9 @@ const switchboardScene = set('sb', (l) => {
   return [
     floor('sb-floor'),
     ...switchboard('sb-b', [0, 1.65, -0.3], b.atoms, b.lamps, { w: 4.4, h: 2.0 }),
-    ...slate('sb-cl', [-1.55, -0.85, -0.4], CLAUSES.map((text, i) => ({ text, alpha: win(l, [4.7, 5.7, 6.7, 9.1][i], [5.3, 6.3, 7.3, 9.7][i]) })), { lit: l >= 9.2 && l < 13.6 ? 3 : -1, ink: 'chalk', h: 0.2 }),
-    ...slate('sb-led', [2.05, -0.85, -0.4], LEDGER.map((text, i) => ({ text, alpha: i === 0 ? 1 : win(l, SB_T0 + (i - 1) * SB_ROW + 0.3, SB_T0 + (i - 1) * SB_ROW + 0.8) })), { lit: l >= SB_T0 ? 1 + rowAt(l) : 0, ink: 'chalk', h: 0.2, from: 1 }),
+    ...legs('sb-leg', [0, 1.65, -0.3], 4.4, 2.0, { d: 0.12, thick: 0.05 }),
+    ...wordSlate('sb-cl', [-1.55, -0.85, 0.0], CLAUSES.map((text, i) => ({ text, alpha: win(l, [4.7, 5.7, 6.7, 9.1][i], [5.3, 6.3, 7.3, 9.7][i]) })), { lit: l >= 9.2 && l < 13.6 ? 3 : -1, ink: 'chalk', h: 0.2 }),
+    ...wordSlate('sb-led', [2.05, -0.85, 0.0], LEDGER.map((text, i) => ({ text, alpha: i === 0 ? 1 : win(l, SB_T0 + (i - 1) * SB_ROW + 0.3, SB_T0 + (i - 1) * SB_ROW + 0.8) })), { lit: l >= SB_T0 ? 1 + rowAt(l) : 0, ink: 'chalk', h: 0.2, from: 1 }),
   ];
 }, (l, end) => [
   lab('s1', 'switches: one valuation', [0, 3.0, 0.5], { tone: 'gold', size: 'xs', alpha: end(1.2) * win(l, 1.2, 1.8, 17.8, 18.4) }),
@@ -130,10 +137,11 @@ const rows = set('ro', (l) => {
   V.CONNS.forEach((c, k) => [...c.pattern].forEach((v, m) => (v === 'T' ? on : off).push([CELL(k)[0] - 0.7 + m * 0.17, CELL(k)[1], CELL(k)[2] + 0.12])));
   return [
     floor('ro-floor'),
-    ...slate('ro-sl', [0, 2.35, -0.4], COUNTS.map((text, i) => ({ text, alpha: win(l, [0.3, 0.3, 4.5, 17.5][i], [0.9, 0.9, 5.1, 18.1][i]) })), { lit: litAt(l, [0.4, 4.6, 99, 17.6]) === 0 ? 1 : litAt(l, [0.4, 4.6, 99, 17.6]) === 1 ? 2 : 3, ink: 'chalk', h: 0.2 }),
+    ...wordSlate('ro-sl', [0, 2.35, -0.4], COUNTS.map((text, i) => ({ text, alpha: win(l, [0.3, 0.3, 4.5, 17.5][i], [0.9, 0.9, 5.1, 18.1][i]) })), { lit: litAt(l, [0.4, 4.6, 99, 17.6]) === 0 ? 1 : litAt(l, [0.4, 4.6, 99, 17.6]) === 1 ? 2 : 3, ink: 'chalk', h: 0.2 }),
+    ...backWall('ro-wall', V.CONNS.map((c, k) => ({ id: `ro-p${k}`, kind: 'slab', pos: CELL(k), size: [1.75, 0.54, 0.12] })), { isPanel: () => true, from: 1 }),
     ...V.CONNS.flatMap((c, k) => [
       { id: `ro-p${k}`, kind: 'slab', material: 'iron', channel: 1, tint: '#262a30', pos: CELL(k), size: [1.75, 0.54, 0.12], g: 30, k: 0.4, from: 1 },
-      { id: `ro-n${k}`, kind: 'text', text: c.name, pos: [CELL(k)[0] - 0.05, CELL(k)[1], CELL(k)[2] + 0.18], height: 0.15, material: hl && NAMED.has(c.name) ? 'gold' : 'chalk', channel: 3, align: 'left', g: 20, from: 1 },
+      { id: `ro-n${k}`, kind: 'text', text: c.name, pos: [CELL(k)[0] - 0.05, CELL(k)[1], CELL(k)[2] + 0.18], height: 0.18, material: hl && NAMED.has(c.name) ? 'gold' : 'chalk', channel: 3, align: 'left', g: 20, from: 1 },
     ]),
     { id: 'ro-on', kind: 'spheres', material: 'gold', channel: 2, points: on, radius: 0.06, g: 200, from: 1 },
     { id: 'ro-off', kind: 'spheres', material: 'glass', channel: 2, points: off, radius: 0.06, g: 200, from: 1 },

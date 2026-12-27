@@ -38,7 +38,10 @@ export const cuts = (fr) => fr.flatMap(([t, v], i) => (i ? [[Math.round((t - 0.8
 export const fr = (look, span) => ({ look, span });
 const BOOK = fr([-1.9, 0.3, 0], 4.6); const PROOF = fr([3.3, -0.35, 0], 4.2);
 // phone framings of the hotel: the first seats while seat 0 comes free, the whole row and its clock for the odd and even
-const SEATS_FEW = { look: [-4.2, -0.3, 0], span: 3.8 }; const SEATS_ALL = { look: [-1.6, -0.3, 0], span: 8.4 };
+const SEATS_FEW = { look: [-4.37, -0.3, 0], span: 2.66 }; const SEATS_ODD = { look: [-3.46, -0.3, 0], span: 4.4 };
+// legible on a phone (letters >= 9 px): seats 0-4 or the slate, the left or right heaps, tags or slate, one door at a time
+const SEATS5 = fr([-3.46, -1.1, 0], 4.4); const GSEATS = fr([-3.84, -1.1, 0], 3.95); const SLATE = (x) => fr([x, -0.35, 0], 3.9);
+const HEAPS_L = fr([-3.0, -0.9, 0], 4.6); const HEAPS_R = fr([1.05, -0.9, 0], 4.6); const TAGS = fr([-2.2, 0.9, 0], 4.8);
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, camera: s.camera.map((c) => (c.at >= s.dur - 0.01 ? { ...c, at: s.dur - 1.6 } : c)), shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
 const first = { dur: 3.0, stagger: 0.6, lift: 0.8 };
 const step = (t) => ({ at: t, dur: 1.0, stagger: 0.2 });
@@ -58,7 +61,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 15.6, say: 'Undo a pairing to go back; chain two to go further.' },
         { at: 19.0, say: 'Sizes compared with no numbers at all.' },
       ],
-      camera: [at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(22, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)],
+      camera: phoned([at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(22, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)], cuts([[0, SEATS5], [12.7, fr([3.75, -0.35, 0], 4.2)], [19.7, SEATS5]])),
       shots: [{ at: 0.4, ...first }, step(12.0)],
     },
     {
@@ -69,7 +72,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 8.6, say: `Yet among 1 to 100 only ${V.SQ100} are squares.` },
         { at: 12.8, say: 'Pairing says as many; density says few. Both are true.' },
       ],
-      camera: [at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(17, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)],
+      camera: phoned([at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(17, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)], cuts([[0, GSEATS], [9.3, fr([3.95, -0.35, 0], 3.7)]])),
       shots: [{ at: 0.4, ...first }, step(4.4)],
     },
     {
@@ -79,7 +82,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 4.8, say: 'The heaps shrink toward nothing; the pairing never misses a number.' },
         { at: 9.2, say: 'Density measures a share. Size measures pairing.' },
       ],
-      camera: [at(0, [0.0, 1.5, 8.8], [0.0, -0.9, 0], 9), at(13, [0.3, 1.6, 8.5], [0.1, -0.9, 0], 9)],
+      camera: phoned([at(0, [0.0, 1.5, 8.8], [0.0, -0.9, 0], 9), at(13, [0.3, 1.6, 8.5], [0.1, -0.9, 0], 9)], cuts([[0, HEAPS_L], [5.5, HEAPS_R]])),
       shots: [{ at: 0.4, ...first }],
     },
     {
@@ -91,7 +94,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 12.8, say: 'An endless coach: n ↦ 2n. Every odd seat comes free.' },
         { at: 17.0, say: 'A whole the size of its part: impossible when finite.' },
       ],
-      camera: phoned([at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(21, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)], [[0, null], [4.0, null], [4.6, SEATS_FEW], [12.4, SEATS_FEW], [13.0, SEATS_ALL]]),
+      camera: phoned([at(0, [0.0, 0.7, 10.4], [0.2, -0.4, 0], 11.5), at(21, [0.3, 0.8, 10.0], [0.3, -0.4, 0], 11.5)], [[0, null], [4.0, null], [4.6, SEATS_FEW], [12.4, SEATS_FEW], [13.0, SEATS_ODD]]),
       shots: [{ at: 0.4, ...first }, step(4.4), step(12.8)],
     },
     {
@@ -165,7 +168,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 16.6, say: 'Diagonalise the named ones: Richard\'s paradox, untied at gf07.' },
         { at: 20.4, say: 'Almost all means size, not a percentage.' },
       ],
-      camera: [at(0, [0.0, 0.6, 9.4], [0.0, 0.0, 0], 10), at(23, [0.3, 0.8, 9.0], [0.1, 0.1, 0], 10)],
+      camera: phoned([at(0, [0.0, 0.6, 9.4], [0.0, 0.0, 0], 10), at(23, [0.3, 0.8, 9.0], [0.1, 0.1, 0], 10)], cuts([[0, TAGS], [5.1, fr([3.25, -0.4, 0], 4.9)], [9.1, TAGS]])),
       shots: [{ at: 0.4, ...first }, step(16.6)],
     },
     {
@@ -176,7 +179,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 8.4, say: 'Counting cannot part two countable sets: Gödel needs a sharper diagonal.' },
         { at: 12.6, say: 'BlooP\'s diagonal needs a list a program can produce.' },
       ],
-      camera: [at(0, [0.0, 0.5, 9.0], [0.0, -0.4, 0], 9.5), at(17, [0.3, 0.6, 8.7], [0.1, -0.4, 0], 9.5)],
+      camera: phoned([at(0, [0.0, 0.5, 9.0], [0.0, -0.4, 0], 9.5), at(17, [0.3, 0.6, 8.7], [0.1, -0.4, 0], 9.5)], cuts([[0, fr([-1.4, -0.6, 0], 5.0)], [5.1, SLATE(3.4)], [9.1, fr([-1.4, -0.6, 0], 5.0)], [13.3, SLATE(3.4)]])),
       shots: [{ at: 0.4, ...first }],
     },
     {
@@ -187,7 +190,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 8.4, say: 'Cohen, 1963: a model of the axioms where it fails.' },
         { at: 12.6, say: 'Independent: true in some models, false in others, as at gf09.' },
       ],
-      camera: [at(0, [0.0, 0.5, 9.2], [0.0, -0.3, 0], 9.5), at(17, [0.3, 0.6, 8.9], [0.1, -0.3, 0], 9.5)],
+      camera: phoned([at(0, [0.0, 0.5, 9.2], [0.0, -0.3, 0], 9.5), at(17, [0.3, 0.6, 8.9], [0.1, -0.3, 0], 9.5)], [[0, fr([-2.1, -1.0, 0], 4.6)]]),
       shots: [{ at: 0.4, ...first }, step(4.4), step(8.4)],
     },
     {
@@ -201,7 +204,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 12.9, say: 'Two injections, one each way, make a bijection.', concept: 'Schröder-Bernstein' },
         { at: 15.4, say: 'Two dives: the path of stones, and the jar nobody names.' },
       ],
-      camera: [at(0, [0.0, 0.6, 9.4], [0.0, -0.2, 0], 10), at(19, [0.2, 0.7, 9.1], [0.0, -0.2, 0], 10)],
+      camera: phoned([at(0, [0.0, 0.6, 9.4], [0.0, -0.2, 0], 10), at(19, [0.2, 0.7, 9.1], [0.0, -0.2, 0], 10)], cuts([[0, fr([-2.64, 0, 0], 3.9)], [8.5, fr([2.56, 0, 0], 3.9)]])),
       shots: [{ at: 0.4, ...first }],
     },
     {

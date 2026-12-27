@@ -91,7 +91,7 @@ const halfTruth = (x, y, z) => READINGS.half.truth(x, y, z);
 // the score labels stand beside the tablet, clear of the film's title at the top of the frame
 const SCORE_AT = [2.35, 1.95, -0.3];
 const overlay = (k, from, to, read, tone, delay = 0.3, tint) => [
-  { id: `ov${k}`, kind: 'slab', material: 'glass', channel: 2, pos: [-0.2, 0.85, -0.48], size: [2.8, 2.4, 0.04], from, to, delay, g: 220 },
+  { id: `ov${k}`, kind: 'slab', material: 'glass', channel: 2, pos: [-0.2, 0.75, -0.48], size: [2.8, 2.6, 0.04], from, to, delay, g: 220 },
   ...LINES.map((s, i) => { const { x, y, z } = parse(s); return { id: `ov${k}r${i}`, kind: 'text', text: read(x, y, z), font: 'serif', height: 0.2, material: tone(x, y, z), channel: 3, pos: [-0.2, LY[i] - 0.3, -0.1], from, to, delay, ...(tint ? { tint } : {}), g: 220 }; }),
 ];
 // ---- the vanes -------------------------------------------------------------------------------------------------------

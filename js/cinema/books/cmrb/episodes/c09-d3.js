@@ -277,9 +277,9 @@ const sgSet = set('sg', (l) => {
   ];
 }, (l, end) => [
   lab('g', `prime ${f2(V.CASES.prime.x)} · input ${f2(V.CASES.bottomUp.x)} · match ${f2(V.CASES.match.x)}`, [2.3, FY - 0.25, 0.6], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
-  lab('gm', 'a grandmother cell cannot tell a grandmother from a house', [MOS[0], 2.55, 0], { tone: 'dim', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.0) }),
+  lab('gm', 'a grandmother cell: grandmother or house?', [MOS[0], 2.55, 0], { tone: 'dim', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.0) }),
   lab('bs', 'the bound state: what and which together', [MOS[0], 2.55, 0], { tone: 'gold', size: 'xs', alpha: win(l, 18.0, 18.6, 21.2, 21.6) }),
-  lab('brk', 'the name above was carved by learning, the search cycle', [MOS[0], 2.55, 0], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'the name was carved by learning, the search', [MOS[0], 2.55, 0], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // =============================================== exemplars and prototypes ==================================================
@@ -300,8 +300,8 @@ const exSet = set('ex', (l) => [
 ], (l, end) => [
   ...DIE_ROWS.map(([run, name, y], r) => lab(`r${r}`, `${name}: ${run.categories.length} dies`, [-3.1, y + 0.5, 0.3], { tone: 'gold', size: 'xs', alpha: end(13.6 + 0.3 * r) })),
   lab('drawer', 'exemplars: a drawer that only grows', [-3.9, -1.55, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 8.8) }),
-  lab('world', 'one die for everything: a world category that cannot tell a face from a word', [0.6, -2.0, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 21.8, 22.4, 24.4, 24.8) }),
-  lab('brk', 'dies wear by erosion; ART prunes fast, and only in resonance', [0.6, -2.0, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 17.6, 18.2, 21.2, 21.6) }),
+  lab('world', 'one die for all: a world category, face = word', [0.6, -2.0, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 21.8, 22.4, 24.4, 24.8) }),
+  lab('brk', 'dies erode; ART prunes fast, only in resonance', [0.6, -2.0, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 17.6, 18.2, 21.2, 21.6) }),
 ]);
 
 // =============================================== match tracking ===========================================================
@@ -326,7 +326,7 @@ const mtSet = set('mt', (l) => {
   lab('b', 'ARTb (names)', [2.1, -0.05, 0.4], { tone: 'light', size: 'sm', alpha: end(1.2) }),
   lab('m', 'map field', [0, 1.25, 0.4], { tone: 'thread', size: 'xs', alpha: end(1.6) }),
   lab('kid', 'low baseline ρ: children\'s overgeneralisation', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: win(l, 17.6, 18.2, 21.2, 21.6) }),
-  lab('brk', 'no hand moves the fulcrum: the map field raises the orienting gain', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'no hand: the map field raises the orienting gain', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // =============================================== GCM: bells, threads and one rope =========================================
@@ -357,7 +357,7 @@ const g1Set = set('g1', (l) => { const c = cAt(l); const pA = V.A.gcm(V.TEST_ITE
   lab('A', 'A: 1110 1010 1011 1101 0111', [-2.6, FY - 0.25, 0.7], { tone: 'light', size: 'xs', alpha: end(1.4) }),
   lab('B', 'B: 1100 0110 0001 0000', [2.5, FY - 0.25, 0.7], { tone: 'light', size: 'xs', alpha: end(1.6) }),
   lab('t', 'test 1110', [0, FY - 0.25, 1.1], { tone: 'gold', size: 'xs', alpha: end(1.8) }),
-  lab('brk', 'in ART the threads merge into one learned prototype', [0, 3.1, 0], { tone: 'dim', size: 'xs', alpha: end(17.6) }),
+  lab('brk', 'in ART threads merge into one learned prototype', [0, 3.1, 0], { tone: 'dim', size: 'xs', alpha: end(17.6) }),
 ]; });
 
 const aAt = (l) => (l < 13.0 ? 1 : l < 15.4 ? mix(1, 0.1, (l - 13.4) / 1.4) : mix(0.1, 0.001, (l - 15.6) / 1.2));
@@ -368,7 +368,7 @@ const g2Set = set('g2', (l) => { const a = aAt(l); const r = V.A.shuntingShare(2
   ...slate('g2-slate', [-2.6, 2.4, -0.5], [{ text: 'bottom-up: items → A;  top-down: A → items' }, { text: 'x(A) = T(A) / (a + T(A) + T(B))', from: 1 }, { text: 'x(A) / (x(A) + x(B)) = T(A) / (T(A) + T(B))', from: 1 }], { h: 0.16 }),
 ]; }, (l, end) => { const a = aAt(l); const r = V.A.shuntingShare(2, 1, a); return [
   lab('v', `a = ${f3(a)}: x(A) ${f3(r.xA)} · x(B) ${f3(r.xB)} · share ${f3(r.share)}`, [3.1, FY + 1.95, 0.4], { tone: 'gold', size: 'xs', alpha: end(9.2) }),
-  lab('brk', 'a rope keeps its length exactly; shunting only bounds the total', [0, 3.15, 0], { tone: 'dim', size: 'xs', alpha: end(21.4) }),
+  lab('brk', 'a rope keeps its length; shunting bounds a total', [0, 3.15, 0], { tone: 'dim', size: 'xs', alpha: end(21.4) }),
 ]; });
 
 // =============================================== the 5-4 structure ========================================================
@@ -390,7 +390,7 @@ const g3Set = set('g3', (l) => [
 ], (l, end) => [
   lab('a', 'category A', [-4.2, 1.5, 0.2], { tone: 'gold', size: 'xs', alpha: end(1.0) }),
   lab('b', 'category B', [-4.2, 0.55, 0.2], { tone: 'gold', size: 'xs', alpha: end(1.2) }),
-  lab('p', 'experimenters\' prototypes 1111 and 0000 are imposed, not learned', [-1.5, -0.75, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
+  lab('p', 'prototypes 1111 and 0000: imposed, not learned', [-1.5, -0.75, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
   lab('h', 'either way far below 3: a hard task', [-2.6, -0.75, 0.4], { tone: 'light', size: 'xs', alpha: end(21.6) }),
 ]);
 
@@ -407,7 +407,7 @@ const g4Set = set('g4', (l) => [
 ], (l, end) => [
   ...V.OLD.map((o, i) => lab(`k${i}`, o.k, [-3.4 + i * 0.5, FY - 0.2, 0.5], { tone: 'light', size: 'xs', alpha: end(1.0 + 0.1 * i) })),
   lab('one', 'perfect recall: 1', [-1.4, FY + 2.45, 0.3], { tone: 'dim', size: 'xs', alpha: end(9.0) }),
-  lab('box', 'IF the features lie in this box THEN A · a small box: an exception', [2.6, 1.95, 0.3], { tone: 'gold', size: 'xs', alpha: end(17.6) }),
+  lab('box', 'IF in this box THEN A · small box: an exception', [2.6, 1.95, 0.3], { tone: 'gold', size: 'xs', alpha: end(17.6) }),
 ]);
 
 const SETS = Object.freeze({ 'symbol-grounding': sgSet, 'exemplars-prototypes': exSet, 'match-tracking': mtSet, 'algebraic-exemplar-1': g1Set, 'algebraic-exemplar-2': g2Set, 'algebraic-exemplar-3': g3Set, 'algebraic-exemplar-4': g4Set });

@@ -9,7 +9,8 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { set, lab, win, at as cam } from '../../../episodes/ep01-parts.js';
-import { floor, slate, miniBoard, boardLampAt, glow, lamp, pad, litAt, ease, FLOOR_Y } from './gf03-kit.js';
+import { floor, slate, wordSlate, afloat, backWall, miniBoard, boardLampAt, glow, lamp, pad, litAt, ease, FLOOR_Y } from './gf03-kit.js';
+import { plinth, post } from './gf04-kit.js';
 import * as V from './gf03-values.js';
 import { PROOFS } from './gf03-rigor.js';
 
@@ -19,18 +20,21 @@ const step = (t) => ({ at: t, dur: 1.0, stagger: 0.2 });
 const BX = (i) => -3.08 + i * 0.88; const BY = 1.25; const BS = 0.8;
 const parityBoards = (id, lit, o = {}) => V.ROWS3.flatMap((e, i) => miniBoard(`${id}${i}`, [BX(i), BY, -0.2], [e.p, e.q, e.r], [lit ? (lit[i] ? 1 : 0) : 0], { s: BS, ...o }));
 const PAR = V.XOR3_ROWS.map((r) => r.on);
+/** A scene whose boards hang on one stone wall standing behind them. */
+const PANEL = (p) => p.kind === 'slab' && /-p\d*$/.test(p.id);
+const walled = (name, layout, labels) => set(name, (l) => { const ps = layout(l).filter(Boolean); return [...ps, ...backWall(`${name}-wall`, ps, { isPanel: PANEL })]; }, labels);
 
 // ================================================ dnf ====================================================================
 const DNF_LINES = pad(['literal: an atom p or its negation ¬p', 'row term: ∧ of literals true there only', 'DNF: ∨ of lit rows\' terms (none: p ∧ ¬p)']);
 const FORM_LINES = pad(['DNF: ∨ of            CNF: ∧ of', ...V.DNF_TERMS.map((t, i) => `${t.padEnd(14)}     ${V.CNF_TERMS[i]}`)]);
 const DNF_T = [0.4, 8.0, 12.4, 16.6, 20.8];
-const dnf = set('dn', (l) => [
+const dnf = walled('dn', (l) => [
   floor('dn-floor'),
   ...parityBoards('dn-b', null, { to: 1 }),
   ...parityBoards('dn-p', PAR, { from: 1 }),
   ...V.XOR3_ROWS.map((r, i) => (r.on ? glow(`dn-g${i}`, boardLampAt([BX(i), BY, -0.2], 0, 1, BS), 0.3, { from: 1 }) : null)),
-  ...slate('dn-sl', [0, -0.6, -0.4], DNF_LINES.map((text, i) => ({ text, alpha: win(l, DNF_T[i] - 0.1, DNF_T[i] + 0.5) })), { lit: litAt(l, DNF_T), ink: 'chalk', h: 0.19, to: 2 }),
-  ...slate('dn-fm', [0, -0.75, -0.4], FORM_LINES.map((text, i) => ({ text, alpha: i === 0 ? 1 : win(l, 16.5 + i * 0.6, 17.1 + i * 0.6) })), { lit: 0, ink: 'chalk', h: 0.19, from: 2 }),
+  ...wordSlate('dn-sl', [0, -0.6, 0.0], DNF_LINES.map((text, i) => ({ text, alpha: win(l, DNF_T[i] - 0.1, DNF_T[i] + 0.5) })), { lit: litAt(l, DNF_T), ink: 'chalk', h: 0.19, to: 2 }),
+  ...wordSlate('dn-fm', [0, -0.75, 0.0], FORM_LINES.map((text, i) => ({ text, alpha: i === 0 ? 1 : win(l, 16.5 + i * 0.6, 17.1 + i * 0.6) })), { lit: 0, ink: 'chalk', h: 0.19, from: 2 }),
 ], (l, end) => [
   ...V.ROWS3.map((e, i) => lab(`dr${i}`, `${V.TF(e.p)}${V.TF(e.q)}${V.TF(e.r)}`, [BX(i), BY + 0.85, 0.3], { tone: PAR[i] ? 'gold' : 'dim', size: 'xs', alpha: end(1.4) })),
   lab('dc', `odd parity of p, q, r: ${V.DNF_COUNT} lit rows, ${V.CNF_COUNT} dark`, [0, 0.35, 0.5], { tone: 'gold', size: 'xs', alpha: end(16.8) }),
@@ -44,16 +48,16 @@ export const PARITY_OMIT = omitRows;
 const PAR_LINES = pad([`${V.S(OMIT)} omits r: lights ${omitRows.map((r) => r.name).join(', ')}`, `${omitRows.map((r) => `${r.name} ${r.odd ? 'odd' : 'even'}`).join(', ')}: a wrong board`, 'so each term names every atom',
   `terms, n = 1..5:  ${V.PARITY_TERMS.join(' ')}`]);
 const PAR_T = [0.4, 4.6, 8.8, 13.0];
-const parity = set('pa', (l) => {
+const parity = walled('pa', (l) => {
   const wrong = V.ROWS3.findIndex((e, i) => omitOn[i] && !PAR[i]);
   return [
     floor('pa-floor'),
     ...parityBoards('pa-b', omitOn, { to: 2 }),
     ...V.ROWS3.map((e, i) => (omitOn[i] && PAR[i] ? glow(`pa-g${i}`, boardLampAt([BX(i), BY, -0.2], 0, 1, BS), 0.32, { g: 160, to: 2 }) : null)),
-    { id: 'pa-x', kind: 'bar', material: 'rust', channel: 2, a: [BX(wrong) - 0.45, BY - 0.75, 0.1], b: [BX(wrong) + 0.45, BY - 0.75, 0.1], thick: 0.04, g: 60, from: 1, to: 2 },
+    { id: 'pa-x', float: 'a strike under the wrong board, part of the caption', kind: 'bar', material: 'rust', channel: 2, a: [BX(wrong) - 0.45, BY - 0.75, 0.1], b: [BX(wrong) + 0.45, BY - 0.75, 0.1], thick: 0.04, g: 60, from: 1, to: 2 },
     ...parityBoards('pa-c', PAR, { from: 2 }),
     ...V.ROWS3.map((e, i) => (PAR[i] ? glow(`pa-h${i}`, boardLampAt([BX(i), BY, -0.2], 0, 1, BS), 0.32, { g: 160, from: 2 }) : null)),
-    ...slate('pa-sl', [0, -0.7, -0.4], PAR_LINES.map((text, i) => ({ text, alpha: win(l, PAR_T[i] - 0.1, PAR_T[i] + 0.5) })), { lit: litAt(l, PAR_T), ink: 'chalk', h: 0.2 }),
+    ...wordSlate('pa-sl', [0, -0.7, 0.0], PAR_LINES.map((text, i) => ({ text, alpha: win(l, PAR_T[i] - 0.1, PAR_T[i] + 0.5) })), { lit: litAt(l, PAR_T), ink: 'chalk', h: 0.2 }),
   ];
 }, (l, end) => [
   ...V.ROWS3.map((e, i) => lab(`pr${i}`, `${V.TF(e.p)}${V.TF(e.q)}${V.TF(e.r)}`, [BX(i), BY + 0.85, 0.3], { tone: PAR[i] ? 'gold' : 'dim', size: 'xs', alpha: end(1.4) })),
@@ -75,22 +79,24 @@ const NOTG = [-1.0, 0.15, 0]; const A1 = [-0.9, -1.05, 0]; const A2 = [0.7, -1.0
 const NAND_LINES = pad(['1 {¬, ∧, ∨} builds all      (DNF)', '2 A ∨ B ≡ ¬(¬A ∧ ¬B) (De Morgan)', '3 ¬A ≡ A ↑ A', '4 A ∧ B ≡ (A ↑ B) ↑ (A ↑ B)', '5 so ↑ builds ¬, ∧: every table', `  ${V.NAND_SAMPLE_OK} of ${V.NAND_SAMPLE.length} formulas match in NAND`]);
 const NAND_T = [4.4, 8.6, 12.8, 17.0, 20.0, 23.0];
 const crateGates = [[1.8, -0.15], [2.35, -0.15], [2.9, -0.15]];
+const CIRCUIT = 'a circuit drawn on the page: gates and the wires between them';
 const nand = set('na', (l) => {
   const pn = pins(NOTG); const p1 = pins(A1); const p2 = pins(A2);
   return [
     floor('na-floor'),
     { id: 'na-crate', kind: 'slab', material: 'wood', channel: 1, pos: [2.35, -0.15, -0.3], size: [1.9, 0.75, 0.8], g: 120, k: 0.5 },
-    ...crateGates.flatMap(([x, y], k) => gate(`na-c${k}`, [x, y + 0.42, 0.1], { s: 0.55 })),
-    ...gate('na-n', NOTG, { from: 1 }),
-    { id: 'na-nw', kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: [[[NOTG[0] - 1.1, NOTG[1], 0], [NOTG[0] - 0.6, NOTG[1], 0], [NOTG[0] - 0.6, pn.in1[1], 0], [pn.in1[0], pn.in1[1], 0]], [[NOTG[0] - 0.6, NOTG[1], 0], [NOTG[0] - 0.6, pn.in2[1], 0], [pn.in2[0], pn.in2[1], 0]], [pn.out, [NOTG[0] + 0.9, NOTG[1], 0]]], thick: 0.025, g: 80, from: 1 },
+    plinth('na-pl', 2.35, -0.525, { w: 1.7, d: 0.7, z: -0.3 }),
+    ...crateGates.flatMap(([x, y], k) => gate(`na-c${k}`, [x, y + 0.546, -0.1], { s: 0.55 })),
+    ...afloat(gate('na-n', NOTG, { from: 1 }), CIRCUIT),
+    { id: 'na-nw', float: CIRCUIT, kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: [[[NOTG[0] - 1.1, NOTG[1], 0], [NOTG[0] - 0.6, NOTG[1], 0], [NOTG[0] - 0.6, pn.in1[1], 0], [pn.in1[0], pn.in1[1], 0]], [[NOTG[0] - 0.6, NOTG[1], 0], [NOTG[0] - 0.6, pn.in2[1], 0], [pn.in2[0], pn.in2[1], 0]], [pn.out, [NOTG[0] + 0.9, NOTG[1], 0]]], thick: 0.025, g: 80, from: 1 },
     { id: 'na-np', kind: 'text', text: 'p', pos: [NOTG[0] - 1.3, NOTG[1], 0.15], height: 0.3, material: 'gold', channel: 3, g: 20, from: 1 },
     { id: 'na-no', kind: 'text', text: '¬p', pos: [NOTG[0] + 1.22, NOTG[1], 0.15], height: 0.3, material: 'gold', channel: 3, g: 30, from: 1 },
-    ...gate('na-a1', A1, { from: 2 }), ...gate('na-a2', A2, { from: 2 }),
-    { id: 'na-aw', kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: [[[A1[0] - 0.7, p1.in1[1], 0], p1.in1], [[A1[0] - 0.7, p1.in2[1], 0], p1.in2], [p1.out, [MIDX, A1[1], 0], [MIDX, p2.in1[1], 0], p2.in1], [[MIDX, A1[1], 0], [MIDX, p2.in2[1], 0], p2.in2], [p2.out, [A2[0] + 0.7, A2[1], 0]]], thick: 0.025, g: 100, from: 2 },
+    ...afloat([...gate('na-a1', A1, { from: 2 }), ...gate('na-a2', A2, { from: 2 })], CIRCUIT),
+    { id: 'na-aw', float: CIRCUIT, kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: [[[A1[0] - 0.7, p1.in1[1], 0], p1.in1], [[A1[0] - 0.7, p1.in2[1], 0], p1.in2], [p1.out, [MIDX, A1[1], 0], [MIDX, p2.in1[1], 0], p2.in1], [[MIDX, A1[1], 0], [MIDX, p2.in2[1], 0], p2.in2], [p2.out, [A2[0] + 0.7, A2[1], 0]]], thick: 0.025, g: 100, from: 2 },
     { id: 'na-ap', kind: 'text', text: 'p', pos: [A1[0] - 0.9, p1.in1[1] + 0.12, 0.15], height: 0.24, material: 'gold', channel: 3, g: 20, from: 2 },
     { id: 'na-aq', kind: 'text', text: 'q', pos: [A1[0] - 0.9, p1.in2[1] - 0.12, 0.15], height: 0.24, material: 'gold', channel: 3, g: 20, from: 2 },
     { id: 'na-ao', kind: 'text', text: 'p ∧ q', pos: [A2[0] + 1.25, A2[1], 0.15], height: 0.24, material: 'gold', channel: 3, g: 40, from: 2 },
-    ...slate('na-sl', [0.3, 2.05, -0.4], NAND_LINES.map((text, i) => ({ text, alpha: win(l, NAND_T[i] - 0.1, NAND_T[i] + 0.5) })), { lit: litAt(l, NAND_T), ink: 'chalk', h: 0.18 }),
+    ...wordSlate('na-sl', [0.3, 2.05, -0.4], NAND_LINES.map((text, i) => ({ text, alpha: win(l, NAND_T[i] - 0.1, NAND_T[i] + 0.5) })), { lit: litAt(l, NAND_T), ink: 'chalk', h: 0.18 }),
   ];
 }, (l, end) => [
   lab('nc', 'a crate of identical gates', [2.35, 0.65, 0.6], { tone: 'dim', size: 'xs', alpha: end(13.2) }),
@@ -105,8 +111,8 @@ const vRow = (l) => (l < V_T0 ? 0 : Math.floor((l - V_T0) / V_ROW) % 4);
 function valve(id, c, open) {
   const a = (1 - open) * Math.PI / 2;
   return [
-    { id: `${id}-w`, kind: 'disc', material: 'brass', channel: 1, pos: [c[0], c[1], c[2] + 0.06], radius: 0.2, thick: 0.08, g: 30 },
-    { id: `${id}-h`, kind: 'bar', material: 'iron', channel: 1, a: [c[0] - 0.24 * Math.sin(a), c[1] - 0.24 * Math.cos(a), c[2] + 0.14], b: [c[0] + 0.24 * Math.sin(a), c[1] + 0.24 * Math.cos(a), c[2] + 0.14], thick: 0.035, g: 20 },
+    { id: `${id}w`, kind: 'disc', material: 'brass', channel: 1, pos: [c[0], c[1], c[2] + 0.06], radius: 0.2, thick: 0.08, g: 30 },
+    { id: `${id}h`, kind: 'bar', material: 'iron', channel: 1, a: [c[0] - 0.24 * Math.sin(a), c[1] - 0.24 * Math.cos(a), c[2] + 0.14], b: [c[0] + 0.24 * Math.sin(a), c[1] + 0.24 * Math.cos(a), c[2] + 0.14], thick: 0.035, g: 20 },
   ];
 }
 function basin(id, c, full) {
@@ -130,7 +136,9 @@ const valves = set('va', (l) => {
       [[AND_X, TOP, 0], [AND_X, BOT + 0.3, 0]],
       [[OR_X - 0.4, TOP, 0], [OR_X - 0.4, BOT + 0.6, 0], [OR_X, BOT + 0.6, 0], [OR_X, BOT + 0.3, 0]], [[OR_X + 0.4, TOP, 0], [OR_X + 0.4, BOT + 0.6, 0], [OR_X, BOT + 0.6, 0]],
     ], thick: 0.07, g: 160 },
-    { id: 'va-tanks', kind: 'slab', material: 'brass', channel: 1, tint: '#8a6a3a', pos: [(AND_X + OR_X) / 2, TOP + 0.2, -0.1], size: [3.2, 0.2, 0.4], g: 80 },
+    { id: 'va-tanks', kind: 'slab', material: 'brass', channel: 1, tint: '#8a6a3a', pos: [(AND_X + OR_X) / 2, TOP + 0.2, -0.1], size: [3.8, 0.2, 0.4], g: 80 },
+    ...[AND_X - 0.75, OR_X + 0.75].map((x, k) => post(`va-tankpost${k}`, [x, TOP + 0.1, -0.1], { over: 0 })),
+    ...[AND_X, OR_X].map((x, k) => plinth(`va-bpl${k}`, x, BOT - 0.33, { w: 0.6, d: 0.6 })),
     ...valve('va-ap', [AND_X, 0.65, 0], pv), ...valve('va-aq', [AND_X, -0.05, 0], qv),
     ...valve('va-op', [OR_X - 0.4, 0.3, 0], pv), ...valve('va-oq', [OR_X + 0.4, 0.3, 0], qv),
     ...basin('va-ab', [AND_X, BOT, 0], andF), ...basin('va-ob', [OR_X, BOT, 0], orF),
@@ -138,8 +146,8 @@ const valves = set('va', (l) => {
     { id: 'va-ot', kind: 'text', text: 'p ∨ q', pos: [OR_X, BOT - 0.6, 0.3], height: 0.26, material: 'gold', channel: 3, g: 30 },
     ...[[AND_X, 0.65, 'p'], [AND_X, -0.05, 'q'], [OR_X - 0.4, 0.3, 'p'], [OR_X + 0.4, 0.3, 'q']].map(([x, y, t], k) => ({ id: `va-vl${k}`, kind: 'text', text: t, pos: [x - 0.42, y, 0.2], height: 0.22, material: 'chalk', channel: 3, g: 14 })),
     { id: 'va-row', kind: 'text', text: `p = ${V.TF(e.p)}, q = ${V.TF(e.q)}`, pos: [(AND_X + OR_X) / 2, TOP + 0.7, 0.2], height: 0.24, material: 'chalk', channel: 3, g: 40 },
-    ...slate('va-pr', [1.85, 0.95, -0.4], PROOF_LINES.map((text, i) => ({ text, alpha: win(l, PR_T[i] - 0.1, PR_T[i] + 0.5) })), { lit: litAt(l, PR_T), ink: 'chalk', h: 0.15, from: 1 }),
-    ...slate('va-mo', [1.85, -0.95, -0.4], MONO_LINES.map((text, i) => ({ text, alpha: win(l, [17.7, 22.3][i], [18.3, 22.9][i]) })), { lit: litAt(l, [17.8, 22.4]), ink: 'chalk', h: 0.15, from: 2 }),
+    ...wordSlate('va-pr', [1.85, 0.95, -0.4], PROOF_LINES.map((text, i) => ({ text, alpha: win(l, PR_T[i] - 0.1, PR_T[i] + 0.5) })), { lit: litAt(l, PR_T), ink: 'chalk', h: 0.15, from: 1 }),
+    ...wordSlate('va-mo', [1.85, -0.95, -0.4], MONO_LINES.map((text, i) => ({ text, alpha: win(l, [17.7, 22.3][i], [18.3, 22.9][i]) })), { lit: litAt(l, [17.8, 22.4]), ink: 'chalk', h: 0.15, from: 2 }),
   ];
 }, (l, end) => [
   lab('vs', 'a valve lets water through or holds it back', [-0.6, 2.6, 0.4], { tone: 'dim', size: 'xs', alpha: end(1.2) }),

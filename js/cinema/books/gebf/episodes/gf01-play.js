@@ -17,6 +17,7 @@
  *   coda        Figure and Ground; next station and the GEB stations prepared
  */
 import { indexOf, part } from '../../../dive-kit.js';
+import { phonedAt } from '../../cmrb/episodes/c04-parts.js';
 import { MIU, layers, countStrings, countStringsBetween } from '../../../../core/gebf/formal.js';
 import { ruleEffects, effectText, fifthVerdict, readPq } from '../../../../core/gebf/gf01-cinema.js';
 
@@ -44,7 +45,7 @@ const SCREENPLAY = {
         { at: 22.6, say: 'MAU is no string here: the case has no A.' },
         { at: 25.4, say: 'The empty string ε is real, though no sort can show it.' },
       ],
-      camera: [{ at: 0, pos: [0, 0.4, 11.4], look: [0, 0.3, 0], span: 10.6 }, { at: 28.4, pos: [0.4, 0.8, 10.8], look: [0.2, 0.2, 0], span: 10.4 }],
+      camera: phonedAt([{ at: 0, pos: [0, 0.4, 11.4], look: [0, 0.3, 0], span: 10.6 }, { at: 28.4, pos: [0.4, 0.8, 10.8], look: [0.2, 0.2, 0], span: 10.4 }], [[0, [-2.7, 0.3, 0], 4.8], [12.5, [2.6, 0.1, 0], 5.0]]),
       shots: [{ at: 0.4, dur: 3.2, lift: 0.8, stagger: 0.5 }, { at: 8.0, dur: 1.4, stagger: 0.3 }, { at: 16.0, dur: 1.4, stagger: 0.3 }, { at: 22.6, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -58,7 +59,7 @@ const SCREENPLAY = {
         { at: 19.2, say: '"Double anything that looks long" is refused: no letter test decides it.' },
         { at: 22.6, say: 'Rules see shapes only, never meanings.' },
       ],
-      camera: [{ at: 0, pos: [-0.3, 0.5, 11.2], look: [-0.2, 0.2, 0], span: 10.4 }, { at: 26, pos: [0.3, 0.7, 10.8], look: [0, 0.1, 0], span: 10.2 }],
+      camera: phonedAt([{ at: 0, pos: [-0.3, 0.5, 11.2], look: [-0.2, 0.2, 0], span: 10.4 }, { at: 26, pos: [0.3, 0.7, 10.8], look: [0, 0.1, 0], span: 10.2 }], [[0, [-3.1, 0.3, 0], 4.4], [8.7, [1.4, 0.2, 0], 4.4], [19.9, [-3.1, -0.3, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.7, stagger: 0.4 }, { at: 8.0, dur: 1.2, stagger: 0.3 }, { at: 11.8, dur: 1.4, stagger: 0.3 }, { at: 19.2, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -73,7 +74,7 @@ const SCREENPLAY = {
         { at: 21.0, say: 'Not a derivation: MI then MIII. No single rule makes that step.' },
         { at: 24.4, say: 'Yes needs one strip; no means ruling out every possible strip.' },
       ],
-      camera: [{ at: 0, pos: [-0.6, 0.6, 11.0], look: [-0.6, 0.2, 0], span: 10.2 }, { at: 28, pos: [0.0, 0.9, 10.6], look: [-0.2, 0.1, 0], span: 10 }],
+      camera: phonedAt([{ at: 0, pos: [-0.6, 0.6, 11.0], look: [-0.6, 0.2, 0], span: 10.2 }, { at: 28, pos: [0.0, 0.9, 10.6], look: [-0.2, 0.1, 0], span: 10 }], [[0, [-0.8, 0.2, 0], 7.8]]),
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 7.0, dur: 1.0, stagger: 0.2 }, { at: 10.6, dur: 1.0, stagger: 0.2 }, { at: 14.2, dur: 1.0, stagger: 0.2 }, { at: 21.0, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -88,7 +89,7 @@ const SCREENPLAY = {
         { at: 20.6, say: '"MU is not a theorem" is no string: it hangs outside the mill.' },
         { at: 23.4, say: 'The search can say yes; alone, it can never say no.' },
       ],
-      camera: [{ at: 0, pos: [0.2, 0.6, 11.4], look: [0.2, 0.2, 0], span: 10.8 }, { at: 26, pos: [0.4, 0.4, 11.0], look: [0.3, 0.0, 0], span: 10.6 }],
+      camera: phonedAt([{ at: 0, pos: [0.2, 0.6, 11.4], look: [0.2, 0.2, 0], span: 10.8 }, { at: 26, pos: [0.4, 0.4, 11.0], look: [0.3, 0.0, 0], span: 10.6 }], [[0, [-1.2, 0.2, 0], 7.0], [8.7, [4.05, 0.2, 0], 3.2], [12.3, [-1.2, 0.2, 0], 7.0], [18.5, [4.05, 0.0, 0], 3.2], [20.4, [-1.2, -0.2, 0], 7.0]]),
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 8.0, dur: 1.2, stagger: 0.3 }, { at: 14.4, dur: 1.2, stagger: 0.3 }, { at: 20.6, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -103,7 +104,7 @@ const SCREENPLAY = {
         { at: 22.2, say: 'An invariant: the axiom has it, and every rule preserves it.', concept: 'invariant' },
         { at: 25.4, say: 'The pebble starts in cup 1, since MI has one I.' },
       ],
-      camera: [{ at: 0, pos: [0.2, 0.8, 11.2], look: [0.2, 0.2, 0], span: 10.4 }, { at: 28.4, pos: [0.6, 1.2, 10.6], look: [0.4, 0.2, 0], span: 10.2 }],
+      camera: phonedAt([{ at: 0, pos: [0.2, 0.8, 11.2], look: [0.2, 0.2, 0], span: 10.4 }, { at: 28.4, pos: [0.6, 1.2, 10.6], look: [0.4, 0.2, 0], span: 10.2 }], [[0, [-2.7, 0.5, 0], 3.4], [8.3, [0.5, 0.2, 0], 3.8], [19.1, [2.1, 0.2, 0], 6.0], [26.1, [0.5, 0.2, 0], 3.8]]),
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 7.6, dur: 1.4, stagger: 0.3 }, { at: 18.4, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -120,7 +121,7 @@ const SCREENPLAY = {
         { at: 28.8, say: 'All 25 strings within four steps agree: an illustration, not the proof.' },
         { at: 31.4, say: 'The proof is about every derivation at once.' },
       ],
-      camera: [{ at: 0, pos: [0.4, 0.6, 11.4], look: [0.4, 0.3, 0], span: 10.8 }, { at: 34, pos: [0.6, 0.8, 11.0], look: [0.5, 0.2, 0], span: 10.6 }],
+      camera: phonedAt([{ at: 0, pos: [0.4, 0.6, 11.4], look: [0.4, 0.3, 0], span: 10.8 }, { at: 34, pos: [0.6, 0.8, 11.0], look: [0.5, 0.2, 0], span: 10.6 }], [[0, [-1.5, 0.3, 0], 7.4], [29.5, [3.7, -0.2, 0], 4.2]]),
       shots: [{ at: 0.4, dur: 2.6, lift: 0.7, stagger: 0.4 }, { at: 3.6, dur: 0.8, stagger: 0.2 }, { at: 7.2, dur: 0.8, stagger: 0.2 }, { at: 10.8, dur: 0.8, stagger: 0.2 },
         { at: 14.4, dur: 0.8, stagger: 0.2 }, { at: 18.0, dur: 0.8, stagger: 0.2 }, { at: 21.6, dur: 0.8, stagger: 0.2 }, { at: 28.8, dur: 1.0, stagger: 0.2 }],
     },
@@ -135,7 +136,7 @@ const SCREENPLAY = {
         { at: 18.6, say: 'Only "#I mod 3 is not 0" is kept, and MU lacks it.' },
         { at: 22.2, say: 'A failed candidate settles nothing; it is just not the reason.' },
       ],
-      camera: [{ at: 0, pos: [0.2, 0.5, 11.4], look: [0.2, 0.2, 0], span: 10.8 }, { at: 26, pos: [0.0, 0.7, 11.0], look: [0.1, 0.1, 0], span: 10.6 }],
+      camera: phonedAt([{ at: 0, pos: [0.2, 0.5, 11.4], look: [0.2, 0.2, 0], span: 10.8 }, { at: 26, pos: [0.0, 0.7, 11.0], look: [0.1, 0.1, 0], span: 10.6 }], [[0, [-1.0, 0.1, 0], 7.0]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.7, stagger: 0.4 }, { at: 3.8, dur: 0.8, stagger: 0.2 }, { at: 7.6, dur: 0.8, stagger: 0.2 }, { at: 11.4, dur: 0.8, stagger: 0.2 }, { at: 15.2, dur: 0.8, stagger: 0.2 }, { at: 18.6, dur: 0.8, stagger: 0.2 }],
     },
     {
@@ -149,7 +150,7 @@ const SCREENPLAY = {
         { at: 18.6, say: 'The invariant belongs to the axiom and the rules, not to the string.' },
         { at: 22.2, say: 'Your turn: one fifth rule that keeps MU out, one that lets it in.' },
       ],
-      camera: [{ at: 0, pos: [0.2, 0.7, 11.2], look: [0.2, 0.2, 0], span: 10.4 }, { at: 26, pos: [0.4, 1.0, 11.0], look: [0.3, 0.2, 0], span: 10.4 }],
+      camera: phonedAt([{ at: 0, pos: [0.2, 0.7, 11.2], look: [0.2, 0.2, 0], span: 10.4 }, { at: 26, pos: [0.4, 1.0, 11.0], look: [0.3, 0.2, 0], span: 10.4 }], [[0, [-2.4, 0.7, 0], 4.6], [11.9, [3.55, 0.3, 0], 3.9], [15.7, [-2.4, -0.3, 0], 4.6], [19.3, [3.55, 0.3, 0], 3.9]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.7, stagger: 0.4 }, { at: 7.6, dur: 1.0, stagger: 0.3 }, { at: 15.0, dur: 1.0, stagger: 0.3 }],
       hold: { at: 23.8, id: 'fifth' },
       model: 'our fifth rules: not part of MIU',
@@ -165,7 +166,7 @@ const SCREENPLAY = {
         { at: 18.4, say: `An interpretation: p plus, q equals; -p--q--- reads ${SUM.text}.`, concept: 'interpretation' },
         { at: 22.0, say: 'If every theorem then reads true, the reading is sound.', concept: 'soundness' },
       ],
-      camera: [{ at: 0, pos: [-0.4, 0.6, 11.4], look: [-0.2, 0.2, 0], span: 10.6 }, { at: 26, pos: [0.2, 0.8, 11.0], look: [0.1, 0.2, 0], span: 10.4 }],
+      camera: phonedAt([{ at: 0, pos: [-0.4, 0.6, 11.4], look: [-0.2, 0.2, 0], span: 10.6 }, { at: 26, pos: [0.2, 0.8, 11.0], look: [0.1, 0.2, 0], span: 10.4 }], [[0, [-3.5, 0.2, 0], 3.8], [8.3, [1.9, 0.0, 0], 5.8]]),
       shots: [{ at: 0.4, dur: 2.6, lift: 0.7, stagger: 0.4 }, { at: 7.6, dur: 1.0, stagger: 0.3 }, { at: 14.8, dur: 1.0, stagger: 0.3 }, { at: 18.4, dur: 1.0, stagger: 0.3 }],
     },
     {
@@ -176,7 +177,7 @@ const SCREENPLAY = {
         { at: 6.4, say: 'Next: induction, the row of dominoes behind every proof here.' },
         { at: 9.2, say: 'In GEB: the MIU game (ep01), meaning (ep02), figure and ground (ep03).' },
       ],
-      camera: [{ at: 0, pos: [0, 0.8, 11.0], look: [0, 0.2, 0], span: 10 }, { at: 12, pos: [0, 1.8, 12.4], look: [0, 0.2, 0], span: 10.6 }],
+      camera: phonedAt([{ at: 0, pos: [0, 0.8, 11.0], look: [0, 0.2, 0], span: 10 }, { at: 12, pos: [0, 1.8, 12.4], look: [0, 0.2, 0], span: 10.6 }], [[0, [0, 0.3, 0], 4.4]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.6, stagger: 0.5 }],
     },
   ],

@@ -66,9 +66,9 @@ const tideGate = set('tg', (l) => {
   return out;
 }, (l, end) => [
   lab('moor', 'boats stay moored the whole wait: no orienting', [-2.6, 0.75, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
-  lab('high', 'only at high water does the gate open: the response', [-0.6, 1.2, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 8.4, 9.0, 12.0, 12.6) }),
+  lab('high', 'only at high water does the gate open: response', [-0.6, 1.2, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 8.4, 9.0, 12.0, 12.6) }),
   lab('broad', 'a later tide: a longer, broader swell', [-2.6, 0.75, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 17.8, 18.4, 21.0, 21.6) }),
-  lab('brk', 'tides are periodic and global; this one is triggered by each cue', [0.8, 2.6, 0.2], { tone: 'dim', size: 'xs', alpha: end(26.0) }),
+  lab('brk', 'tides are periodic; this one each cue triggers', [0.8, 2.6, 0.2], { tone: 'dim', size: 'xs', alpha: end(26.0) }),
 ]);
 
 // =============================================== archer ====================================================================
@@ -118,7 +118,7 @@ const archer = set('ar', (l) => {
   lab('eye', 'fast attention: the eye snaps to the target', [-4.0, 1.0, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
   lab('pre', 'value complete: it could loose now, too early', [-2.6, -0.6, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 12.6, 13.2) }),
   lab('cnt', 'released on the learned count', [0.4, 0.4, -0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.6, 14.2, 16.8, 17.4) }),
-  lab('brk', 'there is no archer: three circuits working together', [0.0, -1.2, 0.8], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'no archer: three circuits working together', [0.0, -1.2, 0.8], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // =============================================== sluice-blocks ==============================================================
@@ -155,7 +155,7 @@ const sluice = set('sb', (l) => {
   out.push(plot('sb-a', ch.map, upto(APTS, cut ? tt : 0), { mat: 'chalk', from: 4 }));
   out.push(marker('sb-isi', ch.map, V.CB_ISI, 1.05, { from: 3 }));
   out.push(...ticks('sb-tk', ch.map, [0, 0.5, 1, 1.5], { from: 3, fmt: (t) => `${t} s` }));
-  out.push(word('sb-cn', 'deep nuclei after training at 0.5 s: intact (brass), cortex cut (chalk)', [2.6, 1.95, -0.48], { h: 0.11, ink: 'chalk', from: 3 }));
+  out.push(word('sb-cn', 'deep nuclei, trained at 0.5 s: intact (brass), cortex cut (chalk)', [2.6, 1.95, -0.48], { h: 0.11, ink: 'chalk', from: 3 }));
   out.push(...board('sb-nm', [2.6, -1.35, -0.4], [
     `intact: onset ${f3(V.CB.onset)} s, peak ${f3(V.CB.peak)} s`,
     `cut: onset ${f3(V.CB_ABL.onset)} s (Perrett et al. 1993)`,
@@ -172,9 +172,9 @@ const sluice = set('sb', (l) => {
   return out;
 }, (l, end) => [
   lab('hold', 'Purkinje cells: a dam holding the nuclei back', [-2.2, 1.05, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 0.8, 1.4, 4.2, 4.8) }),
-  lab('ltd', 'worn where swollen at the teaching stream (LTD); others restored (LTP)', [-2.2, 1.35, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 9.4, 10.0, 12.6, 13.2) }),
+  lab('ltd', 'worn where swollen at the US (LTD); rest LTP', [-2.2, 1.35, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 9.4, 10.0, 12.6, 13.2) }),
   lab('cut', 'face cut: water at once, a premature response', [-2.2, 1.35, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 17.8, 18.4, 21.0, 21.6) }),
-  lab('brk', 'blocks do not swell by calcium, and LTP restores the unused', [0.8, 2.6, 0.2], { tone: 'dim', size: 'xs', alpha: end(26.0) }),
+  lab('brk', 'blocks do not swell by calcium; LTP restores', [0.8, 2.6, 0.2], { tone: 'dim', size: 'xs', alpha: end(26.0) }),
 ]);
 
 // =============================================== your-wheels =================================================================

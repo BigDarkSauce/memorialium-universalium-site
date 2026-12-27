@@ -14,8 +14,11 @@ import { MIU, PQ, layers, checkDerivation, search } from '../../../../core/gebf/
 import { isTheorem, derivation, string as pqString } from '../../../../core/geb/pq.js';
 import * as miu from '../../../../core/geb/miu.js';
 import { readPq, allStrings, countI } from '../../../../core/gebf/gf01-cinema.js';
-import { set, lab, txt, slate, frame, mill } from './gf01-kit.js';
+import { set, lab, win, txt, slate, frame, mill } from './gf01-kit.js';
 import { ANCHORS as BASE } from './gf01-play.js';
+import { words, afloat, legs, one, standingMill } from './gf01-sets.js';
+import { FLOOR_Y } from './gf02-kit.js';
+import { phonedAt } from '../../cmrb/episodes/c04-parts.js';
 
 export const ANCHORS = Object.freeze({ domain: BASE.domain, anchors: Object.freeze([...BASE.anchors, Object.freeze({ noun: 'puddle', shares: 'where a mark that reads false falls and sinks' })]) });
 
@@ -42,7 +45,7 @@ const SCREENPLAY = {
         { at: 22.0, say: 'The marks never look like stones: meaning is alignment, not likeness.' },
         { at: 25.6, say: 'The rules mirror arithmetic: a press adds one to both sides.' },
       ],
-      camera: [{ at: 0, pos: [0, 1.6, 11.0], look: [0, -0.1, 0], span: 10.4 }, { at: 30, pos: [0.3, 1.9, 10.6], look: [0.1, -0.1, 0], span: 10.2 }],
+      camera: phonedAt([{ at: 0, pos: [0, 1.6, 11.0], look: [0, -0.1, 0], span: 10.4 }, { at: 30, pos: [0.3, 1.9, 10.6], look: [0.1, -0.1, 0], span: 10.2 }], [[0, [0.2, -0.2, 0], 8.2]]),
       shots: [{ at: 0.4, dur: 2.8, lift: 0.8, stagger: 0.5 }, { at: 7.6, dur: 1.6, stagger: 0.3 }, { at: 18.4, dur: 1.0, stagger: 0.3 }],
     },
     {
@@ -55,7 +58,7 @@ const SCREENPLAY = {
         { at: 14.8, say: 'Which is the real meaning? Neither; both share one isomorphism.' },
         { at: 18.4, say: 'Meaning lives in correspondences that respect the rules.' },
       ],
-      camera: [{ at: 0, pos: [0.2, 1.6, 11.0], look: [0.1, -0.1, 0], span: 10.4 }, { at: 24, pos: [-0.2, 1.8, 10.8], look: [0, -0.1, 0], span: 10.2 }],
+      camera: phonedAt([{ at: 0, pos: [0.2, 1.6, 11.0], look: [0.1, -0.1, 0], span: 10.4 }, { at: 24, pos: [-0.2, 1.8, 10.8], look: [0, -0.1, 0], span: 10.2 }], [[0, [0.2, -0.2, 0], 8.2]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.7, stagger: 0.4 }, { at: 7.6, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -68,7 +71,7 @@ const SCREENPLAY = {
         { at: 14.8, say: 'A reading is sound only if every theorem comes out true.' },
         { at: 18.4, say: 'One false theorem is enough to reject it.' },
       ],
-      camera: [{ at: 0, pos: [0, 1.6, 11.0], look: [0, -0.1, 0], span: 10.4 }, { at: 7, pos: [0, 2.8, 10.6], look: [0, -0.4, 0], span: 10.4 }, { at: 24, pos: [0.3, 3.0, 10.4], look: [0.1, -0.4, 0], span: 10.2 }],
+      camera: phonedAt([{ at: 0, pos: [0, 1.6, 11.0], look: [0, -0.1, 0], span: 10.4 }, { at: 7, pos: [0, 2.8, 10.6], look: [0, -0.4, 0], span: 10.4 }, { at: 24, pos: [0.3, 3.0, 10.4], look: [0.1, -0.4, 0], span: 10.2 }], [[0, [0.2, -0.2, 0], 8.2]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.7, stagger: 0.4 }, { at: 7.6, dur: 1.2, stagger: 0.3 }, { at: 11.2, dur: 1.0, stagger: 0.3 }],
     },
     {
@@ -82,7 +85,7 @@ const SCREENPLAY = {
         { at: 18.4, say: 'Each formalised outside makes a new outside: the regress never ends.' },
         { at: 22.0, say: 'Models make this precise at gf09; Gödel turns it inward at gf20.' },
       ],
-      camera: [{ at: 0, pos: [0.3, 1.8, 10.8], look: [0.1, -0.1, 0], span: 10.4 }, { at: 5, pos: [0, 0.7, 11.4], look: [0, 0.2, 0], span: 10.8 }, { at: 28, pos: [0, 0.9, 12.4], look: [0, 0.2, 0], span: 11.4 }],
+      camera: phonedAt([{ at: 0, pos: [0.3, 1.8, 10.8], look: [0.1, -0.1, 0], span: 10.4 }, { at: 5, pos: [0, 0.7, 11.4], look: [0, 0.2, 0], span: 10.8 }, { at: 28, pos: [0, 0.9, 12.4], look: [0, 0.2, 0], span: 11.4 }], [[0, [-0.9, 0.0, 0], 4.4], [8.3, [3.0, 0.4, 0], 3.0], [11.9, [0.6, 0.3, 0], 8.0]]),
       shots: [{ at: 0.4, dur: 2.6, lift: 0.7, stagger: 0.4 }, { at: 7.6, dur: 1.2, stagger: 0.3 }, { at: 14.8, dur: 1.2, stagger: 0.3 }],
     },
   ],
@@ -106,22 +109,25 @@ export function pebbleRow(s, r) {
   for (let i = 0; i < z; i += 1) pts.push([SX + (x + y + 2.6 + i) * STEP, y0, 0.12]);
   return pts;
 }
-const MAP = (tint, from, to) => ({ kind: 'slab', material: 'chalk', channel: 1, tint, pos: [0.2, 0.0, -0.15], size: [7.4, 3.4, 0.1], g: 260, k: 0.4, from, ...(to !== undefined ? { to } : {}) });
+const MAP = (tint, from, to) => [
+  { id: 'map', kind: 'slab', material: 'chalk', channel: 1, tint, pos: [0.2, 0.0, 0.0], size: [7.4, 3.4, 0.1], g: 260, k: 0.4, from, ...(to !== undefined ? { to } : {}) },
+  ...legs('mapleg', [0.2, 0.0, 0.0], 7.4, 3.4, { d: 0.1, from, ...(to !== undefined ? { to } : {}) }),
+];
 /** The tracing paper: a thin glass pane with the strings in gold, and light grains on its sheen. */
 function tracing(from, dy = 0) {
   return [
-    { kind: 'slab', material: 'glass', channel: 2, pos: [-2.4, dy, 0.25], size: [3.2, 3.3, 0.02], g: 120, from },
-    { kind: 'cloud', material: 'light', body: false, g: 260, k: 0.45, from, points: (j) => [-2.4 + ((((j * 0.618034) % 1) - 0.5) * 3.1), dy + ((((j * 0.7548777) % 1) - 0.5) * 3.2), 0.28] },
-    ...MARKS.map((s, r) => txt(s, [-2.4, ROWS[r] + dy, 0.62], { h: 0.24, from })),
+    { id: 'paper', kind: 'slab', material: 'glass', channel: 2, pos: [-2.1, dy, 0.25], size: [3.2, 3.3, 0.02], g: 120, from, ...(dy > 0.01 ? { float: 'the tracing paper sliding down onto the map' } : {}) },
+    { kind: 'cloud', material: 'light', body: false, g: 260, k: 0.45, from, points: (j) => [-2.1 + ((((j * 0.618034) % 1) - 0.5) * 3.1), dy + ((((j * 0.7548777) % 1) - 0.5) * 3.2), 0.28] },
+    ...MARKS.map((s, r) => txt(s, [-2.1, ROWS[r] + dy, 0.62], { h: 0.24, from })),
   ];
 }
 const pebblesOf = (r, from, tint) => ({ kind: 'spheres', material: 'stone', channel: 2, radius: 0.085, points: pebbleRow(MARKS[r], r), g: 90, from, ...(tint ? { tint } : {}) });
 
 const tracingSet = set('tr', (l) => [
-  MAP('#d9cfbd', 0),
+  ...MAP('#d9cfbd', 0),
   ...ROWS.map((_, r) => pebblesOf(r, 0)),
   ...tracing(1, Math.max(0, 1 - (l - 7.6) / 1.4) * 2.2),
-  ...slate([0.6, -2.05, 0.1], [`${THEOREMS.length} / ${THEOREMS.length} theorems read true · sums up to 12`], { h: 0.18, from: 2 }),
+  ...words([0.2, -2.15, 0.4], [`${THEOREMS.length} / ${THEOREMS.length} theorems read true`, 'sums up to 12'], { h: 0.2, from: 2 }),
 ], (l, end) => MARKS.map((s, r) => lab(`r${r}`, `${readPq(s).text}  true`, [1.7, ROWS[r] + 0.4, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.6 + r * 0.4) })));
 
 /** The second map: z pebbles, of which the last y are taken (dark), leaving x. */
@@ -130,34 +136,37 @@ function takenRow(s, r) {
   return { keep: Array.from({ length: x }, (_, i) => [SX + i * STEP, y0, 0.12]), gone: Array.from({ length: z - x }, (_, i) => [SX + (x + i) * STEP, y0, 0.12]) };
 }
 const takenSet = set('ta', () => [
-  MAP('#c3cdb8', 0),
+  ...MAP('#c3cdb8', 0),
   ...MARKS.flatMap((s, r) => { const t = takenRow(s, r); return [
     { kind: 'spheres', material: 'stone', channel: 2, radius: 0.085, points: t.keep, g: 60, from: 0 },
-    { kind: 'spheres', material: 'glass', channel: 2, radius: 0.085, points: t.gone.map(([x, y, z]) => [x, y + 0.22, z + 0.1]), g: 60, from: 0 },
+    { kind: 'spheres', material: 'glass', channel: 2, radius: 0.085, points: t.gone.map(([x, y, z]) => [x, y + 0.22, z + 0.1]), g: 60, from: 0, float: 'the taken pebbles, lifted off the map' },
   ]; }),
   ...tracing(0),
 ], (l, end) => MARKS.map((s, r) => lab(`t${r}`, `${readPq(s, 'taken').text}  true`, [1.7, ROWS[r] + 0.4, 0.3], { tone: 'gold', size: 'xs', alpha: end(8.0 + r * 0.4) })));
 
 /** The third map: x rows of y pebbles beside z pebbles; the false mark's row lies over a puddle that smokes. */
 const timesSet = set('ti', (l) => [
-  MAP('#bfb7c9', 0),
+  ...MAP('#bfb7c9', 0),
   ...MARKS.map((s, r) => { const { x, y } = readPq(s); const pts = []; for (let i = 0; i < x; i += 1) for (let j = 0; j < y; j += 1) pts.push([SX + j * STEP, ROWS[r] + (i - (x - 1) / 2) * 0.17, 0.12]); return { kind: 'spheres', material: 'stone', channel: 2, radius: 0.07, points: pts, g: 60, from: 0 }; }),
-  { kind: 'water', material: 'water', channel: 3, pos: [-2.4, -1.75, 0.9], radius: 0.9, ripples: 4, g: 360, from: 1 },
+  { kind: 'water', material: 'water', channel: 3, pos: [-2.1, -1.75, 0.9], radius: 0.9, ripples: 4, g: 360, from: 1 },
   ...tracing(0, -0.0).map((p) => (p.kind === 'text' && p.text === FALSE_MARK ? { ...p, pos: [p.pos[0], p.pos[1] - 1.55 * Math.min(1, Math.max(0, (l - 7.8) / 1.2)), p.pos[2] + 0.3 * Math.min(1, Math.max(0, (l - 7.8) / 1.2))], material: 'rust' } : p)),
-  cloud('smoke', [-2.4, -1.25, 0.9], [1.0, 0.7, 0.4], { g: 200, from: 1 }),
-  ...slate([2.2, -2.05, 0.1], [`times: ${TIMES_TRUE.length} of ${THEOREMS.length} theorems true (${TIMES_TRUE.join(', ')})`], { h: 0.17, ink: 'rust', from: 2 }),
+  cloud('smoke', [-2.1, -1.25, 0.9], [1.0, 0.7, 0.4], { g: 200, from: 1 }),
+  ...words([2.0, -2.15, 0.4], [`times: ${TIMES_TRUE.length} of ${THEOREMS.length} theorems true`, `(${TIMES_TRUE.join(', ')})`], { h: 0.2, ink: 'rust', from: 2 }),
 ], (l, end) => MARKS.map((s, r) => lab(`x${r}`, `${readPq(s, 'times').text}  ${readPq(s, 'times').true ? 'true' : 'false'}`, [1.7, ROWS[r] + 0.4, 0.3], { tone: readPq(s, 'times').true ? 'gold' : 'ember', size: 'xs', alpha: end(4.4 + r * 0.4) })));
 
 const insideSet = set('is', (l) => [
-  ...mill([-0.9, 0.3, -0.8], l, { from: 0, r: 0.8 }),
-  { kind: 'slab', material: 'glass', channel: 2, pos: [-0.9, 0.3, 0.5], size: [2.8, 2.6, 0.03], g: 100, from: 0 },
-  ...frame([-0.9, 0.3, 0.5], 2.9, 2.7, { mat: 'wood', thick: 0.07, from: 0 }),
-  ...slate([-0.9, -1.55, 0.5], ['inside:  MI → MII → MIIII → …'], { h: 0.19, from: 0 }),
-  ...slate([3.4, 0.9, 0.5], ['outside:', 'every theorem has', '#I mod 3 ≠ 0'], { h: 0.2, from: 1 }),
-  ...frame([0.6, 0.3, 1.0], 8.4, 4.6, { mat: 'wood', thick: 0.06, from: 2 }),
-  ...slate([3.4, -1.0, 0.9], ['a bigger system', 'has its own outside'], { h: 0.18, ink: 'chalk', from: 2 }),
+  ...one('is-mill', standingMill([-0.9, 0.3, -0.8], l, { from: 0, r: 0.8 })),
+  ...one('is-win', [
+    { kind: 'slab', material: 'glass', channel: 2, pos: [-0.9, 0.3, 0.5], size: [2.8, 2.6, 0.03], g: 100, from: 0 },
+    ...frame([-0.9, 0.3, 0.5], 2.9, 2.7, { mat: 'wood', thick: 0.07, from: 0 }),
+    ...[-2.25, 0.45].map((x) => ({ kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_Y, 0.35], b: [x, -1.0, 0.35], thick: 0.07, g: 24, from: 0 })),
+  ]),
+  ...words([-0.9, -1.55, 0.5], ['inside:  MI → MII → MIIII → …'], { h: 0.19, from: 0 }),
+  ...words([3.0, 0.9, 0.5], ['outside:', 'every theorem has', '#I mod 3 ≠ 0'], { h: 0.2, from: 1 }),
+  ...one('is-big', frame([0.6, 0.3, 1.0], 7.6, 4.6, { mat: 'wood', thick: 0.06, from: 2 })),
+  ...words([2.8, -1.0, 0.9], ['a bigger system', 'has its own outside'], { h: 0.2, ink: 'chalk', from: 2 }),
 ], (l, end) => [
-  lab('mu', `MU: #I = ${countI('MU')}: no MIU string says "impossible"`, [-0.9, 1.95, 0.6], { tone: 'light', size: 'xs', alpha: end(4.4) }),
+  lab('mu', `MU: #I = ${countI('MU')}: no MIU string says "impossible"`, [-0.9, 1.95, 0.6], { tone: 'light', size: 'xs', alpha: Math.max(win(l, 4.4, 5.0, 7.8, 8.3), win(l, 11.9, 12.5, 27, 28)) }),
   lab('g9', 'models: gf09 · Gödel: gf20', [0.6, -2.35, 1.0], { tone: 'gold', size: 'xs', alpha: end(22.4) }),
 ]);
 

@@ -36,7 +36,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phoned([cam(0, [0.0, 0.8, 10.0], [0.0, 0.1, 0], 9.5), cam(31, [0.6, 1.0, 9.6], [0.2, 0.1, 0], 9.5)], cuts([[0, fr([1.9, -0.6, 0], 7.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, ...ST.map((_, k) => ({ at: 13.6 + k, dur: 0.8, stagger: 0.2 })), { at: 19.0, dur: 1.0, stagger: 0.2 }],
-      model: { text: 'our circle: rival at −60°, inputs 20° to 100°, fast learning', up: 0.86 },
+      model: { text: [[0, 'our circle: rival at −60°, inputs 20° to 100°'], [9, 'our circle: fast learning']], up: 0.86 },
     },
     {
       id: 'art-1-1', dur: 34, title: 'Stencils trimmed by letters',
@@ -65,7 +65,7 @@ export const PLAY = Object.freeze({
         { at: 21.8, say: 'Search ends in a refined familiar category, or an uncommitted one begins.' },
         { at: 26.2, say: 'These runs had no teacher; the ARTMAP benchmarks used match tracking.' },
       ],
-      camera: phoned([cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.5), cam(30, [0.4, 1.2, 9.8], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([0, 0.6, 0], 6.9)], [18.1, fr([0, 0.6, 0], 7.6)]])),
+      camera: phoned([cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.5), cam(30, [0.4, 1.2, 9.8], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([0, 0.6, 0], 6.9)], [18.1, fr([0, 0.6, 0], 7.1)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 17.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our 8 letters at ρ = 0.8, α = 0.5', up: 0.86 },
     },
@@ -196,9 +196,9 @@ const compSet = set('cl', (l) => [
 ], (l, end) => [
   lab('m', 'markers: inputs at 0°, 20°, … 100°', [CC[0] + 0.6, CC[1] + R + 0.4, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 12.8, 13.2) }),
   lab('r', 'the rival dune at −60°', [onArc(-60)[0] + 0.6, onArc(-60)[1], 0.4], { tone: 'dim', size: 'xs', alpha: end(1.4) }),
-  lab('sp', 'sparse: few clusters per category; stable, error-minimising', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.0, 5.6, 8.6, 9.0) }),
+  lab('sp', 'sparse: few clusters per category; stable', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.0, 5.6, 8.6, 9.0) }),
   lab('rc', 'marker 0° now belongs to the rival', [onArc(0)[0] + 0.4, onArc(0)[1] - 0.5, 0.5], { tone: 'ember', size: 'sm', alpha: end(19.4) }),
-  lab('brk', 'dunes move by wind; only one moves here because the others lose', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: end(22.6) }),
+  lab('brk', 'dunes move by wind; here only the winner moves', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: end(22.6) }),
 ]);
 
 // =============================================== ART 1 on letters (shared) ================================================
@@ -219,15 +219,15 @@ const rowsShelf = (id) => shelf(id, { x: [-4.5, 4.5], ys: [LY - 0.435, CY - 0.5]
 const art11 = set('a1', (l) => { const n = fed(l, 6.0); return [floor('a1-floor', { size: [12, 0.06, 5] }), ...rowsShelf('a1-sh'), ...lettersRow('a1-L', n), ...stencils('a1-st', V.artRun(0.5, n)),
   ...slate('a1-slate', [0, 2.75, -0.6], [{ text: 'Tⱼ = |I ∧ wⱼ|/(α + |wⱼ|) · match = |I ∧ wⱼ|/|I| · w ← I ∧ w', from: 0 }], { h: 0.16 })]; },
 (l, end) => { const n = fed(l, 6.0); const s = V.RUN05.trace[n - 1]; return [
-  lab('now', `${s.id}: ${s.resets.length ? `reset at ${s.resets.map((r) => f3(r.match)).join(', ')}, ` : ''}${s.isNew ? 'new stencil' : `joins at ${f3(s.match)}`}`, [0, 0.55, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 6.4, 7.0, 29.8, 30.2) }),
-  lab('book', 'book: 20 letters, ρ 0.5 → 4 categories; ρ 0.8 → 9', [0, -2.15, 0.6], { tone: 'light', size: 'xs', alpha: end(26.4) }),
-  lab('brk', 'letters go in raw for clarity; a brain would feed boundaries and surfaces', [0, -2.15, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 8.8) }),
+  lab('now', `${s.id}: ${s.resets.length ? `resets ${s.resets.map((r) => f3(r.match)).join(', ')} → ` : ''}${s.isNew ? (s.resets.length ? 'new' : 'new stencil') : `joins at ${f3(s.match)}`}`, [0, 0.55, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 6.4, 7.0, 29.8, 30.2) }),
+  lab('book', 'book, 20 letters: ρ 0.5 → 4 categories, 0.8 → 9', [0, -2.15, 0.6], { tone: 'light', size: 'xs', alpha: end(26.4) }),
+  lab('brk', 'raw letters for clarity; a brain feeds surfaces', [0, -2.15, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 8.8) }),
 ]; });
 const art12 = set('a2', (l) => { const n = fed(l, 3.0); return [floor('a2-floor', { size: [12, 0.06, 5] }), ...rowsShelf('a2-sh'), ...lettersRow('a2-L', n), ...stencils('a2-st', V.artRun(0.8, n)),
   ...slate('a2-slate', [0, 2.75, -0.6], [{ text: 'search: reset while |I ∧ w|/|I| < ρ = 0.8', from: 0 }], { h: 0.16 })]; },
 (l, end) => { const n = fed(l, 3.0); const s = V.RUN08.trace[n - 1]; return [
-  lab('now', `${s.id}: ${s.resets.length ? `reset at ${s.resets.map((r) => f3(r.match)).join(', ')}, ` : ''}${s.isNew ? 'new stencil' : `joins at ${f3(s.match)}`}`, [0, 0.55, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 3.4, 4.0, 25.8, 26.2) }),
-  lab('cnt', `ρ 0.8: ${V.RUN08.categories.length} categories (ours) · 9 (the book's twenty letters)`, [0, -2.15, 0.6], { tone: 'light', size: 'xs', alpha: end(17.8) }),
+  lab('now', `${s.id}: ${s.resets.length ? `resets ${s.resets.map((r) => f3(r.match)).join(', ')} → ` : ''}${s.isNew ? (s.resets.length ? 'new' : 'new stencil') : `joins at ${f3(s.match)}`}`, [0, 0.55, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 3.4, 4.0, 25.8, 26.2) }),
+  lab('cnt', `ρ 0.8: ${V.RUN08.categories.length} categories ours · 9 the book's 20`, [0, -2.15, 0.6], { tone: 'light', size: 'xs', alpha: end(17.8) }),
 ]; });
 
 // =============================================== superset recoding ========================================================
@@ -254,7 +254,7 @@ const art13 = set('a3', (l) => { const s = stepAt(l); return [floor('a3-floor', 
   lab('cy', `cycle ${Math.floor(s / 5) + 1}`, [0, 0.45, 0.3], { tone: 'gold', size: 'sm', alpha: end(9.6) }),
   lab('off', 'no matching rule', [-2.4, -2.05, 0.5], { tone: 'ember', size: 'xs', alpha: end(9.8) }),
   lab('on', 'matching rule', [2.4, -2.05, 0.5], { tone: 'gold', size: 'xs', alpha: end(10.0) }),
-  lab('brk', 'our chain is one of infinitely many that recode without matching', [0, 3.1, 0], { tone: 'dim', size: 'xs', alpha: end(27.0) }),
+  lab('brk', 'one of infinitely many chains that recode', [0, 3.1, 0], { tone: 'dim', size: 'xs', alpha: end(27.0) }),
 ]; });
 
 const SETS = Object.freeze({ 'competitive-learning': compSet, 'art-1-1': art11, 'art-1-2': art12, 'art-1-3': art13 });

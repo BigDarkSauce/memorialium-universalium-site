@@ -18,6 +18,7 @@
  */
 import { indexOf, part } from '../../../dive-kit.js';
 import * as V from './gf02-values.js';
+import { phonedAt } from '../../cmrb/episodes/c04-parts.js';
 
 const at = (t, pos, look, span = 10) => ({ at: t, pos, look, span });
 // Camera keys at a scene's very end move 1.6 s earlier, so the path glides into the next scene's first key instead of jumping.
@@ -75,7 +76,8 @@ export const PLAY = Object.freeze(keyed({
         { at: 14.0, say: 'The row runs past the horizon: no domino ever needs to fall.' },
         { at: 18.4, say: 'Induction is a proof, not a process: it holds at once for all.' },
       ],
-      camera: [at(0, [1.6, 1.6, 10.2], [0.0, -0.2, 0], 11), at(11, [2.4, 1.4, 9.6], [0.6, -0.3, 0], 11), at(22, [3.0, 1.6, 9.8], [1.2, -0.2, 0], 11.5)],
+      // phone: the first five and the push, then the middle of the row, then its end and the horizon; the slate stays above the frame
+      camera: phonedAt([at(0, [1.6, 1.6, 10.2], [0.0, -0.2, 0], 11), at(11, [2.4, 1.4, 9.6], [0.6, -0.3, 0], 11), at(22, [3.0, 1.6, 9.8], [1.2, -0.2, 0], 11.5)], [[0, [-4.1, -1.95, 0], 3.3], [10.3, [-0.35, -2.03, 0], 3.3], [14.7, [4.0, -3.5, 0], 4.8]]),
       shots: [{ at: 0.4, ...first }, step(14.0)],
     },
     {
@@ -172,7 +174,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 4.0, say: 'Ground: base and step, if the step truly reaches every next case.' },
         { at: 7.8, say: 'Next: gf03, truth. This prepares GEB ep01 MIU, ep05 recursion, ep08 TNT.' },
       ],
-      camera: [at(0, [0.0, 1.0, 10.4], [0.0, 0.0, 0], 10), at(14, [0.0, 1.3, 11.2], [0.0, 0.2, 0], 10.5)],
+      camera: phonedAt([at(0, [0.0, 1.0, 10.4], [0.0, 0.0, 0], 10), at(14, [0.0, 1.3, 11.2], [0.0, 0.2, 0], 10.5)], [[0, [-0.2, 0.2, 0], 9.0]]),
       shots: [{ at: 0.4, ...first }],
     },
   ],

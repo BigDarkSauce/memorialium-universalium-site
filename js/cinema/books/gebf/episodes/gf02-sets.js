@@ -4,7 +4,7 @@
  * tree, the dominoes fall as far as the computed chain, the pebbles are lit by primality: all from ./gf02-values.js.
  */
 import { set, lab, win } from '../../../episodes/ep01-parts.js';
-import { floor, slate, strike, stone, stoneAt, STONE_R, FLOOR_Y, domino, restAngle, ease, dominoRow } from './gf02-kit.js';
+import { floor, slate, wordSlate, strike, stone, stoneAt, STONE_R, FLOOR_Y, domino, restAngle, ease, dominoRow } from './gf02-kit.js';
 import * as V from './gf02-values.js';
 
 const pad = (lines) => { const w = Math.max(...lines.map((s) => s.length)); return lines.map((s) => s.padEnd(w)); };
@@ -14,10 +14,10 @@ const litAt = (l, times) => times.reduce((k, t, i) => (l >= t ? i : k), -1);
 const numerals = set('nu', (l) => [
   floor('nu-floor'),
   ...[0, 1, 2].map((i) => stone(`nu-s${i}`, stoneAt(-1.2, i), { alpha: win(l, 5.4 + i * 1.4, 6.0 + i * 1.4) })),
-  ...slate('nu-sl', [0, 1.6, -0.3], pad(['0       zero', 'S0      one', 'SS0     two', `${V.NUM3}    three`]).map((text, i) => ({ text, alpha: win(l, 1.6 + i * 1.8, 2.2 + i * 1.8) })), { lit: l > 9.4 ? 3 : -1, ink: 'chalk' }),
+  ...wordSlate('nu-sl', [0, 1.6, -0.3], pad(['0       zero', 'S0      one', 'SS0     two', `${V.NUM3}    three`]).map((text, i) => ({ text, alpha: win(l, 1.6 + i * 1.8, 2.2 + i * 1.8) })), { lit: l > 9.4 ? 3 : -1, ink: 'chalk' }),
   { id: 'nu-ghost', kind: 'spheres', material: 'glass', channel: 2, points: [[1.0, FLOOR_Y - 0.02, 0.4]], radius: STONE_R, g: 80, from: 1 },
   { id: 'nu-minus', kind: 'text', text: '−1', pos: [1.0, FLOOR_Y + 0.75, 0.4], height: 0.42, material: 'chalk', channel: 3, from: 1 },
-  strike('nu-x', [1.0, FLOOR_Y + 0.75, 0.4], '−1', 0.42, { from: 1 }),
+  strike('nu-x', [1.0, FLOOR_Y + 0.75, 0.4], '−1', 0.42, { from: 1, float: 'a strike through a numeral that does not exist' }),
 ], (l, end) => [
   lab('g0', 'bare ground: 0', [-1.2, FLOOR_Y - 0.35, 0.6], { tone: 'gold', size: 'sm', alpha: end(1.2) * win(l, 1.2, 1.8, 13.4, 13.8) }),
   ...[0, 1, 2].map((i) => lab(`gs${i}`, 'S', stoneAt(-0.6, i), { tone: 'gold', size: 'sm', alpha: end(6.0 + i * 1.4) })),
@@ -44,9 +44,9 @@ const cairns = set('ca', (l) => {
   const ruleUsed = lit === 1 || lit === 2 ? 1 : lit === 3 ? 0 : -1;
   return [
     floor('ca-floor'),
-    ...st.map((p, i) => stone(`ca-s${i}`, p, { tint: i >= 2 ? '#a99a86' : undefined })),
-    ...slate('ca-rules', [0, 2.6, -0.5], [{ text: 'a + 0  = a        (1)' }, { text: 'a + Sb = S(a + b)  (2)' }], { lit: ruleUsed, ink: 'chalk', w: 4.6 }),
-    ...slate('ca-tr', [0, 1.0, -0.5], pad([V.ADD22[0], `= ${V.ADD22[1]}`, `= ${V.ADD22[2]}`, `= ${V.ADD22[3]}`, `${V.MUL23[0]} → … → ${V.MUL23.at(-1)}`]).map((text, i) => ({ text, alpha: i < 4 ? (l >= ADD_TIMES[i] - 0.1 ? 1 : 0) : 1, ...(i === 4 ? { from: 2 } : {}) })), { lit: l >= 21.6 ? 4 : lit, ink: 'chalk', from: 1, w: 4.6, h: 0.22 }),
+    ...st.map((p, i) => ({ ...stone(`ca-s${i}`, p, { tint: i >= 2 ? '#a99a86' : undefined }), ...(i >= 2 && p[1] > stoneAt(A_X, i)[1] + 0.02 && Math.abs(p[0] - B_X) > 0.12 ? { float: 'a stone carried from the right cairn to the left' } : {}) })),
+    ...wordSlate('ca-rules', [0, 2.6, -0.5], [{ text: 'a + 0  = a        (1)' }, { text: 'a + Sb = S(a + b)  (2)' }], { lit: ruleUsed, ink: 'chalk', w: 4.6 }),
+    ...wordSlate('ca-tr', [0, 0.92, -0.5], pad([V.ADD22[0], `= ${V.ADD22[1]}`, `= ${V.ADD22[2]}`, `= ${V.ADD22[3]}`, `${V.MUL23[0]} → … → ${V.MUL23.at(-1)}`]).map((text, i) => ({ text, alpha: i < 4 ? (l >= ADD_TIMES[i] - 0.1 ? 1 : 0) : 1, ...(i === 4 ? { from: 2 } : {}) })), { lit: l >= 21.6 ? 4 : lit, ink: 'chalk', from: 1, w: 4.6, h: 0.22 }),
   ];
 }, (l, end) => [
   lab('la', 'a = SS0', [A_X - 0.75, FLOOR_Y + 0.35, 0.4], { tone: 'light', size: 'sm', alpha: end(1.2) }),
@@ -68,7 +68,7 @@ const fibonacci = set('fi', (l) => {
     { id: 'fi-edges', kind: 'tubes', material: 'root', channel: 2, paths: nodes.filter((nd) => nd.parent >= 0).map((nd) => [nodePos(nodes[nd.parent]), nodePos(nd)]), thick: 0.025, g: 200 },
     { id: 'fi-calls', kind: 'spheres', material: 'stone', channel: 2, points: nodes.filter((nd) => nd.n >= 2).map(nodePos), radius: 0.17, g: 120 },
     { id: 'fi-base', kind: 'spheres', material: 'gold', channel: 1, points: nodes.filter((nd) => nd.n < 2).map(nodePos), radius: 0.17, g: 120, alpha: shown(nodes.length) },
-    ...slate('fi-sl', [0, 2.05, -0.6], pad(['F(0) = 0     F(1) = 1', 'F(n) = F(n−1) + F(n−2)', FIB_LINE, `naive F(5): ${V.F5_CALLS} calls = 2F(6) − 1`, `two values kept: ${V.F5_ITER} steps`, fLine])
+    ...wordSlate('fi-sl', [0, 2.05, -0.6], pad(['F(0) = 0     F(1) = 1', 'F(n) = F(n−1) + F(n−2)', FIB_LINE, `naive F(5): ${V.F5_CALLS} calls = 2F(6) − 1`, `two values kept: ${V.F5_ITER} steps`, fLine])
       .map((text, i) => ({ text, from: [0, 0, 1, 2, 2, 3][i], h: 0.2 })), { lit: [-1, 2, 3, 5][Math.max(0, lit)], ink: 'chalk', h: 0.2 }),
     strike('fi-x', [0, 2.05 - 2.5 * 0.2 * 1.55, -0.6 + 0.18 + 0.06], fLine, 0.2, { from: 3 }),
   ];
@@ -87,12 +87,13 @@ const dominoes = set('do', (l) => {
   const hand = D0 - 1.3 + 1.2 * ease((l - 5.2) / 0.8) - 1.0 * ease((l - 6.4) / 0.8);
   return [
     floor('do-floor'), ...row,
-    { id: 'do-push', kind: 'bar', material: 'brass', channel: 2, a: [hand - 0.8, FLOOR_Y + 0.85, 0], b: [hand, FLOOR_Y + 0.85, 0], thick: 0.04, g: 90, alpha: win(l, 4.6, 5.0, 7.2, 7.8) },
+    { id: 'do-push', float: 'the push that starts the row: a rod pressed against the first domino', kind: 'bar', material: 'brass', channel: 2, a: [hand - 0.8, FLOOR_Y + 0.85, 0], b: [hand, FLOOR_Y + 0.85, 0], thick: 0.04, g: 90, alpha: win(l, 4.6, 5.0, 7.2, 7.8) },
     { id: 'do-dots', kind: 'spheres', material: 'glass', channel: 2, points: Array.from({ length: 18 }, (_, j) => horizon(j)), radius: 0.06, g: 120, from: 1 },
-    ...slate('do-sl', [0.4, 1.95, -0.6], pad(['base:  P(0)', 'step:  P(n) ⇒ P(n+1), for any n', 'so:    P(n) for every n']).map((text, i) => ({ text, alpha: win(l, 1.0 + i * 1.6, 1.6 + i * 1.6) })), { lit: l > 18.4 ? 2 : l > 5 ? 1 : 0, ink: 'chalk' }),
+    ...wordSlate('do-sl', [0.4, 1.95, -0.6], pad(['base:  P(0)', 'step:  P(n) ⇒ P(n+1), for any n', 'so:    P(n) for every n']).map((text, i) => ({ text, alpha: win(l, 1.0 + i * 1.6, 1.6 + i * 1.6) })), { lit: l > 18.4 ? 2 : l > 5 ? 1 : 0, ink: 'chalk' }),
   ];
 }, (l, end) => [
-  ...Array.from({ length: DN }, (_, k) => lab(`k${k}`, String(k), [D0 + k * DSTEP, FLOOR_Y - 0.3, 0.6], { tone: k === 0 ? 'gold' : 'dim', size: 'xs', alpha: end(2.0 + k * 0.1) })),
+  ...Array.from({ length: DN }, (_, k) => lab(`k${k}`, String(k), [D0 + k * DSTEP, FLOOR_Y - 0.3, 0.6], { tone: k === 0 ? 'gold' : 'dim', size: 'xs', alpha: k < 5 ? end(2.0 + k * 0.1) * (1 - win(l, 9.6, 10.0)) : k < 11 ? win(l, 10.2, 10.7, 13.8, 14.2) : end(14.6) })),
+  // the numbers travel with the wave in three groups, as a phone follows it (gf02-play.js dominoes): 0-4, 5-10, 11-13
   lab('pu', 'the base: push domino 0', [D0, FLOOR_Y + 1.5, 0.3], { tone: 'gold', size: 'sm', alpha: win(l, 5.2, 5.8, 9.4, 9.8) }),
   lab('hz', 'and on past every row we could set up', [D0 + DN * DSTEP + 1.4, FLOOR_Y + 1.0, 0], { tone: 'light', size: 'xs', alpha: end(14.6) }),
 ]);
@@ -107,7 +108,7 @@ const sum = set('su', (l) => [
   floor('su-floor'),
   { id: 'su-old', kind: 'spheres', material: 'stone', channel: 2, points: [1, 2, 3, 4].flatMap(colStones), radius: SR, g: 200 },
   { id: 'su-new', kind: 'spheres', material: 'gold', channel: 1, points: colStones(5), radius: SR, g: 120, from: 2 },
-  ...slate('su-sl', [0, 1.75, -0.5], SUM_LINES.map((text, i) => ({ text, from: i })), { lit: litAt(l, SUM_TIMES), ink: 'chalk', h: 0.22 }),
+  ...wordSlate('su-sl', [0, 1.75, -0.5], SUM_LINES.map((text, i) => ({ text, from: i })), { lit: litAt(l, SUM_TIMES), ink: 'chalk', h: 0.22 }),
 ], (l, end) => [
   lab('s4', `1 + 2 + 3 + 4 = ${N4[0]} = 4·5/2`, [-1.6, -0.45, 0.4], { tone: 'light', size: 'sm', alpha: end(1.6) }),
   lab('s5', `+ 5 = ${N5[0]} = 5·6/2`, [1.5, 0.15, 0.3], { tone: 'gold', size: 'sm', alpha: end(9.6) }),
@@ -118,14 +119,15 @@ const sum = set('su', (l) => [
 const PEB = (n) => [-3.2 + n * 0.16, -1.05 + 0.25 * Math.sin((n / 40) * Math.PI), 0];
 const POW_LINES = pad(['2^0 = 1 > 0', '2^(n+1) = 2^n + 2^n', '        > n + 2^n   (hypothesis)', '        ≥ n + 1     (2^n ≥ 1)']);
 const value = (n) => n * n + n + 41;
+const BEADS = 'a chart: one bead per n, gold where n² + n + 41 is prime';
 const warnings = set('wa', (l) => {
   const ns = Array.from({ length: V.EULER_FAIL + 1 }, (_, n) => n);
   return [
     floor('wa-floor'),
-    ...slate('wa-pow', [0, 1.1, -0.3], POW_LINES.map((text) => ({ text })), { lit: litAt(l, [0.4, 4.6, 6.4, 8.2]), ink: 'chalk', to: 1 }),
-    ...slate('wa-eu', [0, 1.55, -0.3], pad(['n² + n + 41', `n = 0..${V.EULER_FAIL - 1}: prime, all ${V.EULER_FAIL}`, `n = ${V.EULER_FAIL}: ${V.EULER_VALUE} = ${V.EULER_ROOT} × ${V.EULER_ROOT}`]).map((text, i) => ({ text, alpha: win(l, 13.6 + i * 2.0, 14.2 + i * 2.0) })), { from: 1, lit: l > 17.4 ? 2 : -1, ink: 'chalk' }),
-    { id: 'wa-prime', kind: 'spheres', material: 'gold', channel: 1, points: ns.filter((n) => V.I.isPrime(value(n))).map(PEB), radius: 0.07, g: 200, from: 1 },
-    { id: 'wa-comp', kind: 'spheres', material: 'stone', channel: 2, tint: '#8a3a2a', points: ns.filter((n) => !V.I.isPrime(value(n))).map(PEB), radius: 0.1, g: 60, from: 1 },
+    ...wordSlate('wa-pow', [0, 1.1, -0.3], POW_LINES.map((text) => ({ text })), { lit: litAt(l, [0.4, 4.6, 6.4, 8.2]), ink: 'chalk', to: 1 }),
+    ...wordSlate('wa-eu', [0, 1.55, -0.3], pad(['n² + n + 41', `n = 0..${V.EULER_FAIL - 1}: prime, all ${V.EULER_FAIL}`, `n = ${V.EULER_FAIL}: ${V.EULER_VALUE} = ${V.EULER_ROOT} × ${V.EULER_ROOT}`]).map((text, i) => ({ text, alpha: win(l, 13.6 + i * 2.0, 14.2 + i * 2.0) })), { from: 1, lit: l > 17.4 ? 2 : -1, ink: 'chalk' }),
+    { id: 'wa-prime', kind: 'spheres', material: 'gold', channel: 1, points: ns.filter((n) => V.I.isPrime(value(n))).map(PEB), radius: 0.07, g: 200, from: 1, float: BEADS },
+    { id: 'wa-comp', kind: 'spheres', material: 'stone', channel: 2, tint: '#8a3a2a', points: ns.filter((n) => !V.I.isPrime(value(n))).map(PEB), radius: 0.1, g: 60, from: 1, float: BEADS },
   ];
 }, (l, end) => [
   lab('p0', `0: ${value(0)}`, PEB(0).map((v, d) => v + [0, -0.4, 0.3][d]), { tone: 'gold', size: 'xs', alpha: end(14.0) }),

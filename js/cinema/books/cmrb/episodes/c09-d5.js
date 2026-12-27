@@ -32,7 +32,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: 'No new categories, yet old ones still open: unlimited anterograde amnesia.' },
         { at: 26.6, say: 'Priming and familiar events stay normal; the first response sticks.' },
       ],
-      camera: phoned([cam(0, [0.0, 1.0, 10.2], [0.0, 0.2, 0], 10), cam(31, [0.4, 1.2, 10.0], [0.0, 0.2, 0], 10)], cuts([[0, fr([-0.1, 0.2, 0], 7.8)], [5.3, fr([0, 2.6, 0], 6.9)], [9.7, fr([-0.1, 0.2, 0], 7.8)]])),
+      camera: phoned([cam(0, [0.0, 1.0, 10.2], [0.0, 0.2, 0], 10), cam(31, [0.4, 1.2, 10.0], [0.0, 0.2, 0], 10)], cuts([[0, fr([-0.1, 0.2, 0], 7.8)], [5.3, fr([0, 0.2, 0], 7.5)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 18.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our 8 letters through ART 1 at ρ 1 and ρ 0', up: 0.86 },
     },
@@ -174,13 +174,13 @@ const vdSet = set('vd', (l) => [
   ...keysOf('vd-kA', V.RUN1, DOORS[0], 1),
   ...keysOf('vd-kB', V.RUN0, DOORS[1], 2),
   ...V.RUN0.categories.map((c, j) => beads(`vd-w${j}`, c.w, [DOORS[1] - 0.4 + j * 0.9, 1.2, -0.3], { cell: 0.12, mat: 'brass', from: 2 })),
-  ...slate('vd-slate', [0, 2.6, -0.6], [{ text: 'ρ → 1: one key per variant  ·  no orienting system: ρ → 0, no search', from: 0 }], { h: 0.16 }),
+  ...slate('vd-slate', [0, 2.6, -0.6], [{ text: 'ρ → 1: one key per variant  ·  no orienting system: ρ → 0, no search', from: 0 }], { h: 0.168 }),
 ], (l, end) => [
   lab('a', `welded high (ρ 1): ${memb(V.RUN1)}`, [DOORS[0], -1.85, 0.6], { tone: 'gold', size: 'xs', alpha: end(9.4) }),
   lab('b', `no alarm (ρ 0): ${memb(V.RUN0)}`, [DOORS[1], -1.85, 0.6], { tone: 'gold', size: 'xs', alpha: end(18.2) }),
-  lab('data', 'tested by Vladusich and colleagues and Church and colleagues, 2010', [0, 3.15, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.0, 5.6, 8.6, 9.0) }),
-  lab('ks', 'Knowlton and Squire: amnesics sort large categories without item memory', [0, 3.15, 0], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 26.2, 26.6) }),
-  lab('brk', 'each syndrome has many parts; the jams show only vigilance', [0, 3.15, 0], { tone: 'dim', size: 'xs', alpha: end(27.0) }),
+  lab('data', 'tested: Vladusich et al., Church et al., 2010', [0, 3.15, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.0, 5.6, 8.6, 9.0) }),
+  lab('ks', 'Knowlton, Squire: amnesics sort, no item memory', [0, 3.15, 0], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 26.2, 26.6) }),
+  lab('brk', 'syndromes have many parts; jams show vigilance', [0, 3.15, 0], { tone: 'dim', size: 'xs', alpha: end(27.0) }),
 ]);
 
 // =============================================== Alzheimer's ==============================================================
@@ -201,7 +201,7 @@ const adSet = set('ad', (l) => { const s = sAt(l); return [
   lab('l5', 'layer 5', [3.95, 0.0, 0], { tone: 'dim', size: 'xs', alpha: end(5.0) }),
   lab('s', `drive left: ${V.pc(sAt(l))}%`, [-2.4, 2.55, 0.2], { tone: 'gold', size: 'xs', alpha: end(9.2) }),
   lab('cat', `ρ ${f2(V.RHO_AD)}: ${memb(V.RUN_AD)}`, [1.55, -1.85, 0.6], { tone: 'gold', size: 'xs', alpha: end(13.8) }),
-  lab('st', 'treatments: clinical practice; the others animal or correlational findings', [0, 3.1, 0], { tone: 'dim', size: 'xs', alpha: end(22.6) }),
+  lab('st', 'treatments: clinic; others animal, correlational', [0, 3.1, 0], { tone: 'dim', size: 'xs', alpha: end(22.6) }),
 ]);
 
 // =============================================== courtyard ================================================================
@@ -226,8 +226,8 @@ const cySet = set('yd', (l) => {
   ];
 }, (l, end) => [
   lab('n', `torches ${cyState(l) === 'up' ? 2 : cyState(l)} · net ${f2(V.IND[(cyState(l) === 'up' ? 2 : cyState(l)) - 1].net)}`, [3.8, FY + 1.6, 1.0], { tone: 'gold', size: 'sm', alpha: end(5.0) }),
-  lab('att', 'layer 6 → 4: modulatory on-centre; the LGN needs its direct path', [0, 2.75, -1.4], { tone: 'dim', size: 'xs', alpha: win(l, 13.6, 14.2, 17.4, 17.8) }),
-  lab('sleep', 'slow waves under 1 Hz; habituative gates may set how long Down lasts', [0, 2.75, -1.4], { tone: 'dim', size: 'xs', alpha: win(l, 18.2, 18.8, 21.8, 22.2) }),
+  lab('att', 'layer 6 → 4: modulatory; LGN needs direct input', [0, 2.75, -1.4], { tone: 'dim', size: 'xs', alpha: win(l, 13.6, 14.2, 17.4, 17.8) }),
+  lab('sleep', 'slow waves under 1 Hz; gates may time each Down', [0, 2.75, -1.4], { tone: 'dim', size: 'xs', alpha: win(l, 18.2, 18.8, 21.8, 22.2) }),
   lab('brk', 'guards stand for a property of shunting dynamics', [0, 2.75, -1.4], { tone: 'dim', size: 'xs', alpha: end(26.4) }),
 ]);
 

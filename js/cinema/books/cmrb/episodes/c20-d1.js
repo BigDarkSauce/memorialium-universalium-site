@@ -52,9 +52,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Rate 1: x reaches ${f3(X25)} at 0.25 s and ${f3(X50)} at 0.5 s.` },
         { at: 21.4, say: 'Same height, different speeds: that alone orders the spectrum.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 0.8, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.0, 9.2], [0.2, 0.0, 0], 10), cam(26, [0.0, 0.9, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.42, 0.2, 0], 5.4], [4.8, [2.75, 0.2, 0], 5.0], [9.0, [-2.42, 0.2, 0], 5.4], [17.4, [2.75, 0.2, 0], 5.0]]),
+      camera: phonedAt([cam(0, [0.0, 0.8, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.0, 9.2], [0.2, 0.0, 0], 10), cam(26, [0.0, 0.9, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.42, 0.2, 0], 5.4], [5.3, [2.75, 0.2, 0], 5.0], [9.5, [-2.42, 0.2, 0], 5.4], [17.9, [2.75, 0.2, 0], 5.0]]),
       shots: shots(6),
-      model: { text: 'the book\'s law (Fig 15.7); our A = B = I = 1, rates 0.08 to 6 per s', up: 0.86 },
+      model: { text: [[0, 'the book\'s law (Fig 15.7); our A = B = I = 1'], [8.8, 'our rates 0.08 to 6 per s']], up: 0.86 },
     },
     {
       id: 'derivation-step-2', dur: 26, title: 'A lip and a leaking bucket',
@@ -66,9 +66,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Rate 1: the gated signal peaks at ${f3(S1.amp)} at ${f3(S1.peak)} s, then sinks.` },
         { at: 21.4, say: 'Overshoot, then habituation: a big signal through a still-full gate.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.6], [0, 0.0, 0], 10), cam(13, [0.4, 1.0, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 0.9, 9.8], [0, 0.0, 0], 10.5)], [[0, [-3.4, 0.2, 0], 3.8], [5.2, [1.4, 0.2, 0], 5.6], [21.6, [-3.4, 0.2, 0], 3.8]]),
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.6], [0, 0.0, 0], 10), cam(13, [0.4, 1.0, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 0.9, 9.8], [0, 0.0, 0], 10.5)], [[0, [-3.4, 0.2, 0], 3.8], [5.2, [1.42, 0.2, 0], 5.15], [22.1, [-3.4, 0.2, 0], 3.8]]),
       shots: shots(6),
-      model: { text: 'the book\'s laws (Figs 15.9, 15.11); our n = 8, K = 0.3, C = 0.01, D = 40', up: 0.86 },
+      model: { text: [[0, 'the book\'s laws (Figs 15.9, 15.11)'], [8.8, 'our n = 8, K = 0.3, C = 0.01, D = 40']], up: 0.86 },
     },
     {
       id: 'derivation-step-3', dur: 26, title: 'Where a gated signal peaks',
@@ -80,7 +80,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Exact Weber needs D/r fixed; it grows for slow sites, so only roughly.' },
         { at: 21.4, say: `Peaks ${f3(FAST.peak)} to ${f3(SLOW.peak)} s; ratios ${f2(FAST.ratio)} down to ${f2(SLOW.ratio)}.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 0.9, 10.0], [0, 0.1, 0], 10.5), cam(13, [0.4, 1.0, 9.6], [0.3, 0.1, 0], 10.5), cam(26, [0.0, 1.0, 10.2], [0, 0.1, 0], 10.5)], [[0, [2.8, 0.2, 0], 4.7], [13.2, [-2.47, 0.2, 0], 5.9], [17.4, [2.8, 0.2, 0], 4.7]]),
+      camera: phonedAt([cam(1.6, [0.0, 0.9, 10.0], [0, 0.1, 0], 10.5), cam(13, [0.4, 1.0, 9.6], [0.3, 0.1, 0], 10.5), cam(26, [0.0, 1.0, 10.2], [0, 0.1, 0], 10.5)], [[0, [2.8, 0.2, 0], 4.7], [13.7, [-2.47, 0.2, 0], 5.9], [17.9, [2.8, 0.2, 0], 4.7]]),
       shots: shots(6),
       model: { text: modelSaid(), up: 0.86 },
     },
@@ -94,7 +94,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Wheels spinning hardest at the shower collect the most gold.' },
         { at: 21.4, say: `Remove habituation and sampling never stops: the trace is erased, R = ${f4(D0)}.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.4, 9.0], [0.2, -0.1, 0], 10), cam(26, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.45, 0.2, 0], 5.9], [13.2, [3.15, 0.2, 0], 5.8], [17.4, [-2.45, 0.2, 0], 5.9], [21.6, [3.15, 0.2, 0], 5.8]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.4, 9.0], [0.2, -0.1, 0], 10), cam(26, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.45, 0.2, 0], 5.9], [13.7, [3.15, 0.2, 0], 5.8], [17.9, [-2.45, 0.2, 0], 5.9], [22.1, [3.15, 0.2, 0], 5.8]]),
       shots: shots(6),
       model: { text: modelSaid('our ISI 0.4 s'), up: 0.86 },
     },
@@ -108,7 +108,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'A later ISI selects slower, broader sites: the sum widens in proportion.' },
         { at: 21.4, say: `Two ISIs train two peaks: ${f3(V.TWO_PEAKS[0][0])} s and ${f3(V.TWO_PEAKS[1][0])} s.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.2, 0.2, 0], 5.2], [4.8, [2.75, 0.2, 0], 4.2], [9.0, [-2.2, 0.2, 0], 5.2], [21.6, [2.75, 0.2, 0], 4.2]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.2, 0.2, 0], 5.2], [5.3, [2.75, 0.2, 0], 4.2], [9.5, [-2.2, 0.2, 0], 5.2], [22.1, [2.75, 0.2, 0], 4.2]]),
       shots: shots(6),
       model: { text: modelSaid(), up: 0.86 },
     },
@@ -122,9 +122,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `n = 2 follows 0.8 s partway (peak ${f3(N2A.peak)}) but not 1.6 s (${f3(N2B.peak)}).` },
         { at: 21.4, say: `Weak habituation: peak ${f3(WEAK.peak)} s, width ${f2(WEAK.fwhm / WEAK.peak)} times it; two ISIs merge.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.2, 0.2, 0], 5.2], [21.6, [2.75, 0.2, 0], 4.6]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.22, 0.2, 0], 4.9], [22.1, [2.75, 0.2, 0], 4.6]]),
       shots: shots(6),
-      model: { text: 'our runs; the book\'s Fig 15.3d falls far more gently at long ISIs', up: 0.86 },
+      model: { text: [[0, 'our runs'], [8.8, 'the book\'s Fig 15.3d: gentler at long ISIs']], up: 0.86 },
     },
   ],
 });
@@ -173,8 +173,8 @@ const step1 = set('d1', (l) => {
   ], { h: 0.15, froms: [0, 1, 3, 3, 4, 5], inks: ['gold', 'gold', 'gold', 'gold', 'gold', 'rust'], from: 0 }));
   return out;
 }, (l, end) => [
-  lab('dec', '−A x: decay; (1 − B x) I: excitation that stalls at the ceiling', [-2.3, 2.45, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.2) }),
-  lab('brk', 'wheels have inertia, the equations none: the chart is the truth', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('dec', '−A x: decay; (1 − B x) I: capped excitation', [-2.3, 2.45, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.2) }),
+  lab('brk', 'wheels have inertia; the equations none', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // ---- derivation-step-2: one site's f, y and f·y -------------------------------------------------------------------------------
@@ -205,7 +205,7 @@ const step2 = set('d2', (l) => {
 }, (l, end) => [
   lab('sw', 'the lip delays and sharpens the onset', [-4.2, 1.7, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 1.6, 2.2, 4.2, 4.8) }),
   lab('ov', 'overshoot: a full gate meets a sudden signal', [-2.9, 1.0, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 21.6, 22.2) }),
-  lab('brk', 'a bucket holds water; the gate is a fraction from 0 to 1', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
+  lab('brk', 'a bucket holds water; a gate is a fraction, 0-1', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
 ]);
 
 // ---- derivation-step-3: the peak condition -----------------------------------------------------------------------------------
@@ -231,7 +231,7 @@ const step3 = set('d3', (l) => {
   return out;
 }, (l, end) => [
   lab('st', 'the same curve, stretched by 1/r', [-2.2, 1.0, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 16.6, 17.2) }),
-  lab('brk', 'hourglasses scale exactly; the spectrum only roughly, since D/r varies', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(17.8) }),
+  lab('brk', 'hourglasses scale exactly; spectra roughly (D/r)', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(17.8) }),
 ]);
 
 // ---- derivation-gated-1: gold shower over the wheels ----------------------------------------------------------------------------
@@ -257,8 +257,8 @@ const gated1 = set('g1', (l) => {
   ], { h: 0.14, froms: [0, 1, 2, 3, 5], inks: ['gold', 'gold', 'gold', 'gold', 'rust'], from: 0 }));
   return out;
 }, (l, end) => [
-  lab('pan', 'pans fill only under wheels spinning at the shower', [-2.0, 1.35, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 17.4, 18.0, 20.8, 21.4) }),
-  lab('brk', 'gold is not conserved: z approaches I(US) and decays if sampling outlasts the shower', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('pan', 'pans fill under wheels spinning at the shower', [-2.0, 1.35, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 17.4, 18.0, 20.8, 21.4) }),
+  lab('brk', 'gold is not conserved: z nears I(US), decays', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 // ---- derivation-gated-2: the sum on one tray ------------------------------------------------------------------------------------
@@ -285,7 +285,7 @@ const gated2 = set('g2', (l) => {
   return out;
 }, (l, end) => [
   lab('none', 'no single profile peaks at 0.4 s', [-2.8, 1.5, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.2) }),
-  lab('brk', 'a tray pools what it is given; R is recomputed at every moment', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'a tray pools; R is recomputed at every moment', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // ---- derivation-gated-3: the gold arch and the ablations --------------------------------------------------------------------------
@@ -314,9 +314,9 @@ const gated3 = set('g3', (l) => {
   ], { h: 0.14, froms: [2, 2, 3, 4, 5, 5], from: 2 }));
   return out;
 }, (l, end) => [
-  lab('arch', 'a gold arch: little at both ends, most near 0.1 s', [-2.2, 1.85, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.4, 13.0) }),
-  lab('lip', 'the lip\'s steepness sets which delays can be learned', [-2.2, 1.85, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
-  lab('brk', 'our parameters steepen the fall; the shape, not the slope, is the claim', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('arch', 'a gold arch: little at the ends, most near 0.1 s', [-2.2, 1.85, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.4, 13.0) }),
+  lab('lip', 'the lip\'s steepness sets which delays learn', [-2.2, 1.85, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
+  lab('brk', 'our values steepen the fall; we claim the shape', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 export function makeEpisode({ glyph, n } = {}) {

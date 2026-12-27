@@ -7,9 +7,11 @@
  *   decidable   tables always finish; first-order validity has no algorithm at all (proved at gf16)
  * Every number is computed (js/core/gebf/normal.js, gf03-cinema.js, ./gf03-values.js).
  */
+import { phonedAt } from '../../cmrb/episodes/c04-parts.js';
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { set, lab, win, at as cam } from '../../../episodes/ep01-parts.js';
-import { floor, slate, strike, miniBoard, glow, lamp, pad, litAt, ease, boardLampAt } from './gf03-kit.js';
+import { floor, slate, wordSlate, afloat, backWall, strike, miniBoard, glow, lamp, pad, litAt, ease, boardLampAt, FLOOR_Y } from './gf03-kit.js';
+import { plinth, post } from './gf04-kit.js';
 import * as V from './gf03-values.js';
 import { PROOFS } from './gf03-rigor.js';
 
@@ -35,6 +37,7 @@ const dpll = set('dp', (l) => {
   const pieces = [
     floor('dp-floor'),
     { id: 'dp-body', kind: 'slab', material: 'iron', channel: 1, tint: '#30353c', pos: LOCK, size: [3.0, 2.2, 0.5], g: 220, k: 0.45 },
+    plinth('dp-pl', LOCK[0], LOCK[1] - 1.1, { w: 2.4, d: 0.45, z: LOCK[2] - 0.0 }),
     { id: 'dp-shackle', kind: 'tubes', material: 'brass', channel: 2, paths: [[[LOCK[0] - 0.9, LOCK[1] + 1.1, LOCK[2]], [LOCK[0] - 0.9, LOCK[1] + 1.9 + 0.5 * open, LOCK[2]], [LOCK[0] - 0.45, LOCK[1] + 2.3 + 0.5 * open, LOCK[2]], [LOCK[0] + 0.45, LOCK[1] + 2.3 + 0.5 * open, LOCK[2]], [LOCK[0] + 0.9, LOCK[1] + 1.9 + 0.5 * open, LOCK[2]], [LOCK[0] + 0.9, LOCK[1] + 1.1 + 0.5 * open, LOCK[2]]]], thick: 0.09, g: 160 },
     ...TUMB.flatMap((a, i) => {
       const x = LOCK[0] - 0.95 + i * 0.95; const y = LOCK[1] + 0.15; const z = LOCK[2] + 0.25; const v = as[a];
@@ -46,7 +49,7 @@ const dpll = set('dp', (l) => {
         { id: `dp-v${i}`, kind: 'text', text: v === undefined ? '?' : V.TF(v), pos: [x, y - 0.65, z + 0.12], height: 0.28, material: v === undefined ? 'chalk' : 'gold', channel: 3, g: 20 },
       ];
     }),
-    ...slate('dp-cl', [CL_X, CL_Y, -0.4], clauseLines.map((text, i) => {
+    ...wordSlate('dp-cl', [CL_X, CL_Y, -0.4], clauseLines.map((text, i) => {
       const c = V.CLAUSES[i]; const done = c.some((x) => litState(x, as) === true);
       return { text, ink: done ? 'gold' : 'chalk' };
     }), { h: CL_H, gap: CL_GAP, w: 3.2 }),
@@ -56,13 +59,13 @@ const dpll = set('dp', (l) => {
       const x0 = CL_X - (txt.length * em) / 2; let at = 3;
       return c.map((x, j) => {
         const w = V.lit(x).length; const cx = x0 + (at + w / 2) * em; at += w + 3;
-        return litState(x, as) === false ? strike(`dp-x${i}${j}`, [cx, y, -0.4 + 0.06 + 0.12], V.lit(x), CL_H) : null;
+        return litState(x, as) === false ? { ...strike(`dp-x${i}${j}`, [cx, y, -0.4 + 0.06 + 0.12], V.lit(x), CL_H), float: 'a stroke through a literal made false, on the slate' } : null;
       });
     }),
-    ...slate('dp-st', [1.7, -1.2, -0.4], pad(['unit ¬r       →  r = F', 'clause 2: ¬p  →  p = F', 'clause 1: q   →  q = T', `${V.MODELS.length} of ${2 ** 3} rows: p = F, q = T, r = F`]).map((text, i) => ({ text, alpha: win(l, [9.0, 12.6, 16.2, 20.0][i] - 0.1, [9.0, 12.6, 16.2, 20.0][i] + 0.5) })), { lit: litAt(l, [9.0, 12.6, 16.2, 20.0]), ink: 'chalk', h: 0.19, from: 1 }),
-    { id: 'dp-key-b', kind: 'bar', material: 'gold', channel: 2, a: [LOCK[0] - 0.35, LOCK[1] - 1.55, 0.3], b: [LOCK[0] + 0.45, LOCK[1] - 1.55, 0.3], thick: 0.06, g: 60, from: 4 },
-    { id: 'dp-key-h', kind: 'disc', material: 'gold', channel: 2, pos: [LOCK[0] - 0.5, LOCK[1] - 1.55, 0.3], radius: 0.2, thick: 0.08, g: 60, from: 4 },
-    { id: 'dp-key-t', kind: 'bar', material: 'gold', channel: 2, a: [LOCK[0] + 0.3, LOCK[1] - 1.55, 0.3], b: [LOCK[0] + 0.3, LOCK[1] - 1.75, 0.3], thick: 0.05, g: 20, from: 4 },
+    ...wordSlate('dp-st', [1.7, -1.2, -0.4], pad(['unit ¬r       →  r = F', 'clause 2: ¬p  →  p = F', 'clause 1: q   →  q = T', `${V.MODELS.length} of ${2 ** 3} rows: p = F, q = T, r = F`]).map((text, i) => ({ text, alpha: win(l, [9.0, 12.6, 16.2, 20.0][i] - 0.1, [9.0, 12.6, 16.2, 20.0][i] + 0.5) })), { lit: litAt(l, [9.0, 12.6, 16.2, 20.0]), ink: 'chalk', h: 0.19, from: 1 }),
+    { id: 'dp-key-b', float: 'the key, held up below the lock', kind: 'bar', material: 'gold', channel: 2, a: [LOCK[0] - 0.35, LOCK[1] - 1.55, 0.3], b: [LOCK[0] + 0.45, LOCK[1] - 1.55, 0.3], thick: 0.06, g: 60, from: 4 },
+    { id: 'dp-key-h', float: 'the key, held up below the lock', kind: 'disc', material: 'gold', channel: 2, pos: [LOCK[0] - 0.5, LOCK[1] - 1.55, 0.3], radius: 0.2, thick: 0.08, g: 60, from: 4 },
+    { id: 'dp-key-t', float: 'the key, held up below the lock', kind: 'bar', material: 'gold', channel: 2, a: [LOCK[0] + 0.3, LOCK[1] - 1.55, 0.3], b: [LOCK[0] + 0.3, LOCK[1] - 1.75, 0.3], thick: 0.05, g: 20, from: 4 },
   ];
   return pieces;
 }, (l, end) => [
@@ -83,13 +86,14 @@ const [R1, R2] = V.REFUTE.steps;
 const resolution = set('rs', (l) => [
   floor('rs-floor'),
   { id: 'rs-rail', kind: 'bar', material: 'wood', channel: 1, a: [-3.3, 2.35, -0.2], b: [3.3, 2.35, -0.2], thick: 0.08, g: 80 },
+  ...[-3.25, 3.25].map((x, k) => post(`rs-railpost${k}`, [x, 2.35, -0.2], { thick: 0.07, over: 0.04 })),
   { id: 'rs-hang', kind: 'tubes', material: 'thread', channel: 2, paths: TAGS.map(([x, y]) => [[x, 2.35, -0.2], [x, y + 0.28, -0.1]]), thick: 0.02, g: 60 },
   ...V.REFUTE_SET.flatMap((c, i) => tag(`rs-c${i}`, TAGS[i], V.clauseText(c))),
   cord('rs-k1', TAGS[R1.from[0]], TAGS[R1.from[1]], STEP1, { from: 1 }),
   ...tag('rs-r1', STEP1, V.clauseText(R1.resolvent), { sh: { from: 1 } }),
   cord('rs-k2', STEP1, TAGS[2], STEP2, { from: 2 }),
   ...tag('rs-r2', STEP2, V.clauseText(R2.resolvent), { tint: '#4a2a22', sh: { from: 2 } }),
-  ...slate('rs-pr', [-1.9, -1.05, -0.4], SOUND.map((text, i) => ({ text, alpha: win(l, [17.3, 18.6, 19.9][i], [17.9, 19.2, 20.5][i]) })), { lit: litAt(l, [17.4, 18.7, 20.0]), ink: 'chalk', h: 0.17, from: 3 }),
+  ...wordSlate('rs-pr', [-1.9, -1.05, -0.4], SOUND.map((text, i) => ({ text, alpha: win(l, [17.3, 18.6, 19.9][i], [17.9, 19.2, 20.5][i]) })), { lit: litAt(l, [17.4, 18.7, 20.0]), ink: 'chalk', h: 0.17, from: 3 }),
 ], (l, end) => [
   lab('r1', `cut on ${R1.on}`, [STEP1[0] + 1.0, STEP1[1] + 0.7, 0.4], { tone: 'gold', size: 'xs', alpha: end(5.4) }),
   lab('r2', `cut on ${R2.on}: nothing left`, [STEP2[0] + 1.3, STEP2[1] + 0.7, 0.4], { tone: 'ember', size: 'xs', alpha: end(9.6) }),
@@ -98,6 +102,7 @@ const resolution = set('rs', (l) => [
 ]);
 
 // ================================================ colours ================================================================
+const GRAPH = 'a graph drawn as lamps and edges: vertices and the pairs that may not share a colour';
 const TRI = { a: [-2.5, 1.5, 0], b: [-3.4, 0.0, 0], c: [-1.6, 0.0, 0] };
 const EDGES = [['a', 'b'], ['b', 'c'], ['c', 'a']];
 const COLOURINGS = V.C.rowsOf(['a', 'b', 'c']);
@@ -108,13 +113,13 @@ const colours = set('cl', (l) => {
   const bad = COLOURINGS.map((e) => EDGES.filter(([x, y]) => e[x] === e[y]));
   return [
     floor('cl-floor'),
-    { id: 'cl-edges', kind: 'tubes', material: 'brass', channel: 1, paths: EDGES.map(([x, y]) => [TRI[x], TRI[y]]), thick: 0.05, g: 120 },
-    ...Object.entries(TRI).flatMap(([v, p]) => [...lamp(`cl-L${v}`, p, 0, { r: 0.32 }), { id: `cl-n${v}`, kind: 'text', text: v, pos: [p[0] + (v === 'a' ? 0.55 : v === 'b' ? -0.55 : 0.55), p[1] + (v === 'a' ? 0.1 : -0.35), 0.2], height: 0.3, material: 'gold', channel: 3, g: 20 }]),
-    ...slate('cl-sl', [1.5, 1.8, -0.4], TRI_LINES.map((text, i) => ({ text, alpha: win(l, [8.7, 9.6, 10.5, 12.9][i], [9.3, 10.2, 11.1, 13.5][i]) })), { lit: litAt(l, [8.8, 9.7, 10.6, 13.0]), ink: 'chalk', h: 0.19, from: 1 }),
-    { id: 'cl-red', kind: 'spheres', material: 'gold', channel: 2, points: COLOURINGS.flatMap((e, k) => ['a', 'b', 'c'].filter((v) => e[v]).map((v) => miniPt(k, v))), radius: 0.1, g: 120, from: 2 },
-    { id: 'cl-blue', kind: 'spheres', material: 'glass', channel: 2, points: COLOURINGS.flatMap((e, k) => ['a', 'b', 'c'].filter((v) => !e[v]).map((v) => miniPt(k, v))), radius: 0.1, g: 120, from: 2 },
-    { id: 'cl-bad', kind: 'tubes', material: 'iron', channel: 1, paths: COLOURINGS.flatMap((e, k) => bad[k].map(([x, y]) => [miniPt(k, x), miniPt(k, y)])), thick: 0.035, g: 100, from: 2 },
-    { id: 'cl-ok', kind: 'tubes', material: 'chalk', channel: 1, paths: COLOURINGS.flatMap((e, k) => EDGES.filter(([x, y]) => e[x] !== e[y]).map(([x, y]) => [miniPt(k, x), miniPt(k, y)])), thick: 0.012, g: 60, from: 2 },
+    { id: 'cl-edges', float: GRAPH, kind: 'tubes', material: 'brass', channel: 1, paths: EDGES.map(([x, y]) => [TRI[x], TRI[y]]), thick: 0.05, g: 120 },
+    ...Object.entries(TRI).flatMap(([v, p]) => [...afloat(lamp(`cl-L${v}`, p, 0, { r: 0.32 }), GRAPH), { id: `cl-n${v}`, kind: 'text', text: v, pos: [p[0] + (v === 'a' ? 0.55 : v === 'b' ? -0.55 : 0.55), p[1] + (v === 'a' ? 0.1 : -0.35), 0.2], height: 0.3, material: 'gold', channel: 3, g: 20 }]),
+    ...wordSlate('cl-sl', [1.5, 1.8, -0.4], TRI_LINES.map((text, i) => ({ text, alpha: win(l, [8.7, 9.6, 10.5, 12.9][i], [9.3, 10.2, 11.1, 13.5][i]) })), { lit: litAt(l, [8.8, 9.7, 10.6, 13.0]), ink: 'chalk', h: 0.19, from: 1 }),
+    { id: 'cl-red', float: GRAPH, kind: 'spheres', material: 'gold', channel: 2, points: COLOURINGS.flatMap((e, k) => ['a', 'b', 'c'].filter((v) => e[v]).map((v) => miniPt(k, v))), radius: 0.1, g: 120, from: 2 },
+    { id: 'cl-blue', float: GRAPH, kind: 'spheres', material: 'glass', channel: 2, points: COLOURINGS.flatMap((e, k) => ['a', 'b', 'c'].filter((v) => !e[v]).map((v) => miniPt(k, v))), radius: 0.1, g: 120, from: 2 },
+    { id: 'cl-bad', float: GRAPH, kind: 'tubes', material: 'iron', channel: 1, paths: COLOURINGS.flatMap((e, k) => bad[k].map(([x, y]) => [miniPt(k, x), miniPt(k, y)])), thick: 0.035, g: 100, from: 2 },
+    { id: 'cl-ok', float: GRAPH, kind: 'tubes', material: 'chalk', channel: 1, paths: COLOURINGS.flatMap((e, k) => EDGES.filter(([x, y]) => e[x] !== e[y]).map(([x, y]) => [miniPt(k, x), miniPt(k, y)])), thick: 0.012, g: 60, from: 2 },
   ];
 }, (l, end) => [
   lab('c1', 'gold red · glass blue · thick edge: one colour', [1.5, -2.05, 0.6], { tone: 'dim', size: 'xs', alpha: end(13.4) }),
@@ -125,10 +130,12 @@ const colours = set('cl', (l) => {
 // ================================================ decidable ==============================================================
 const decidable = set('de', (l) => [
   floor('de-floor'),
+  ...backWall('de-wall', V.ROWS3.map((e, i) => ({ id: `de-b${i}-p`, kind: 'slab', pos: [-4.0 + (i % 4) * 0.82, i < 4 ? 1.05 : -0.15, -0.2], size: [0.95 * 0.72, 1.3 * 0.72, 0.12] })), { isPanel: () => true }),
   ...V.ROWS3.flatMap((e, i) => miniBoard(`de-b${i}`, [-4.0 + (i % 4) * 0.82, i < 4 ? 1.05 : -0.15, -0.2], [e.p, e.q, e.r], [V.logic.evaluate(V.WALL[0].f, e) ? 1 : 0], { s: 0.72 })),
   { id: 'de-ft', kind: 'text', text: `${V.WALL[0].shown}: a tautology`, pos: [-2.77, 1.7, 0.1], height: 0.22, material: 'gold', channel: 3, g: 60 },
-  ...Array.from({ length: 12 }, (_, j) => j).flatMap((j) => miniBoard(`de-f${j}`, [1.0 + j * 0.62, 0.45, -0.2 - j * 1.1], [], [0], { s: 0.72, g: 20, alpha: Math.max(0.15, 1 - j * 0.07) })),
-  ...slate('de-sl', [0.6, 2.35, -0.4], [{ text: 'propositional: decidable (tables end)' }, { text: 'first-order: no algorithm (gf16)' }], { lit: l >= 4.8 ? 1 : 0, ink: 'chalk', h: 0.2 }),
+  ...Array.from({ length: 12 }, (_, j) => j).flatMap((j) => [...miniBoard(`de-f${j}`, [1.0 + j * 0.62, 0.45, -0.2 - j * 1.1], [], [0], { s: 0.72, g: 20, alpha: Math.max(0.15, 1 - j * 0.07) }),
+    post(`de-f${j}-post`, [1.0 + j * 0.62, 0.45 - 0.65 * 0.72, -0.2 - j * 1.1 - 0.02], { over: 0, alpha: Math.max(0.15, 1 - j * 0.07) })]),
+  ...wordSlate('de-sl', [0.6, 2.35, 0.0], [{ text: 'propositional: decidable (tables end)' }, { text: 'first-order: no algorithm (gf16)' }], { lit: l >= 4.8 ? 1 : 0, ink: 'chalk', h: 0.22 }),
 ], (l, end) => [
   lab('d1', `${V.ROWS3.length} rows, then done`, [-2.8, -1.1, 0.5], { tone: 'gold', size: 'xs', alpha: end(1.0) }),
   lab('d2', 'no wall of any length settles every sentence', [3.6, -1.1, 0.5], { tone: 'ember', size: 'xs', alpha: end(5.4) }),
@@ -149,7 +156,7 @@ export const PLAY = Object.freeze({
         { at: 20.0, say: `Every move was forced: of ${2 ** 3} rows, exactly ${V.MODELS.length} opens the lock.` },
         { at: 24.0, say: 'With no unit left, DPLL guesses T, and backtracks to F on a conflict.' },
       ],
-      camera: [cam(0, [0.0, 1.1, 10.4], [0.0, 0.6, 0], 8.0), cam(27.4, [0.2, 1.1, 10.1], [0.1, 0.6, 0], 8.0)],
+      camera: phonedAt([cam(0, [0.0, 1.1, 10.4], [0.0, 0.6, 0], 8.0), cam(27.4, [0.2, 1.1, 10.1], [0.1, 0.6, 0], 8.0)], [[0, [0.4, 0.5, 0], 8.0]]),
       shots: [{ at: 0.4, ...first }, step(9.0), step(12.6), step(16.2), step(20.0)],
     },
     {
@@ -186,7 +193,7 @@ export const PLAY = Object.freeze({
         { at: 9.2, say: 'Slowness can be bought off with better machines; impossibility cannot.' },
         { at: 13.6, say: 'Back to the wall, where this search began.' },
       ],
-      camera: [cam(0, [0.0, 0.9, 11.0], [0.0, 0.5, -1.0], 10.4), cam(16.4, [0.4, 1.0, 10.6], [0.4, 0.5, -1.4], 10.4)],
+      camera: phonedAt([cam(0, [0.0, 0.9, 11.0], [0.0, 0.5, -1.0], 10.4), cam(16.4, [0.4, 1.0, 10.6], [0.4, 0.5, -1.4], 10.4)], [[0, [-0.2, 0.5, -0.5], 9.0]]),
       shots: [{ at: 0.4, ...first }],
     },
   ],

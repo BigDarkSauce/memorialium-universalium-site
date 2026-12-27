@@ -31,6 +31,18 @@ export function slate(id, pos, lines, o = {}) {
   ];
 }
 
+/** Why a slate of words may hang in the air: it is the scene's caption of formulas, not furniture in the room. */
+export const WORDS_WHY = 'a board of words: the formulas the scene is about, not furniture';
+/**
+ * A slate of words that hangs on purpose (tools/scene-check.mjs lets it be) and enters with its first line: the slab takes
+ * the first line's window when the slate has none of its own, so it is never empty in view.
+ */
+export function wordSlate(id, pos, lines, o = {}) {
+  const ps = slate(id, pos, lines, o); const l0 = lines[0] ?? {};
+  const own = { ...(o.from === undefined && l0.from !== undefined ? { from: l0.from } : {}), ...(o.alpha === undefined && l0.alpha !== undefined ? { alpha: l0.alpha } : {}) };
+  return ps.map((p, i) => ({ ...p, ...(i === 0 ? own : {}), float: WORDS_WHY }));
+}
+
 /** A rust bar struck through text of height h centred at pos. */
 export const strike = (id, pos, text, h, o = {}) => { const half = textWidth(text, h) / 2 + 0.1; return { id, kind: 'bar', material: 'rust', channel: 2, a: [pos[0] - half, pos[1] + 0.06, pos[2] + 0.05], b: [pos[0] + half, pos[1] - 0.06, pos[2] + 0.05], thick: 0.02, g: 80, ...o }; };
 

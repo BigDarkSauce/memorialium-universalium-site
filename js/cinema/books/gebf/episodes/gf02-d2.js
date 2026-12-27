@@ -10,8 +10,9 @@
  * facts (OEIS A005206; Wikipedia, Hofstadter sequence and Collatz conjecture), labelled so.
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
+import { phonedAt } from '../../cmrb/episodes/c04-parts.js';
 import { set, lab, win, at as cam } from '../../../episodes/ep01-parts.js';
-import { floor, slate, FLOOR_Y, hourglass, walker, clamp01 } from './gf02-kit.js';
+import { floor, slate, wordSlate, FLOOR_Y, hourglass, walker, clamp01 } from './gf02-kit.js';
 import { G20, Q20, GOLDEN_AGREES, EUCLID, COLLATZ27, ORBIT27, I } from './gf02-values.js';
 import { PROOFS } from './gf02-rigor.js';
 
@@ -40,7 +41,7 @@ export const PLAY = Object.freeze({
         { at: 26.8, say: `G(n) = ⌊(n+1)/φ⌋ agrees for all ${GOLDEN_AGREES} values n = 0..1000.` },
         { at: 31.2, say: 'GEB\'s recursion station draws G as a growing tree.' },
       ],
-      camera: [cam(0, [0.0, 1.1, 11.0], [0.0, 0.3, 0], 11), cam(34.4, [0.3, 1.0, 10.6], [0.2, 0.3, 0], 11)],
+      camera: phonedAt([cam(0, [0.0, 1.1, 11.0], [0.0, 0.3, 0], 11), cam(34.4, [0.3, 1.0, 10.6], [0.2, 0.3, 0], 11)], [[0, [0.15, 0.6, 0], 7.8]]),
       shots: [{ at: 0.4, ...first }, step(9.2), step(13.6), step(18.0), step(26.8)],
     },
     {
@@ -53,7 +54,7 @@ export const PLAY = Object.freeze({
         { at: 18.2, say: 'Whether Q is defined for every n is an open problem.' },
         { at: 22.4, say: 'The spring flows as far as anyone has looked.' },
       ],
-      camera: [cam(0, [0.0, 1.0, 10.8], [0.0, 0.2, 0], 10.6), cam(24.4, [0.2, 1.0, 10.4], [0.2, 0.2, 0], 10.6)],
+      camera: phonedAt([cam(0, [0.0, 1.0, 10.8], [0.0, 0.2, 0], 10.6), cam(24.4, [0.2, 1.0, 10.4], [0.2, 0.2, 0], 10.6)], [[0, [0.05, 0.5, 0], 7.8]]),
       shots: [{ at: 0.4, ...first }, step(9.4)],
     },
     {
@@ -104,16 +105,16 @@ const gseq = set('gs', (l) => {
     ...hourglass('gs-g', [-3.1, FLOOR_Y + 0.03, 0.2], fill, { s: 1.0, g: 600 }),
     ...G20.map((g, i) => ({ id: `gs-b${i}`, kind: 'bar', material: 'brass', channel: 2, a: [BX(i + 1), FLOOR_Y + 0.03, 0.3], b: [BX(i + 1), FLOOR_Y + 0.03 + g * BH, 0.3], thick: 0.07, g: 40, alpha: win(l, 5.0 + i * 0.12, 5.4 + i * 0.12) })),
     { id: 'gs-line', kind: 'tubes', material: 'chalk', channel: 2, paths: [[[BX(1), FLOOR_Y + 0.03 + 2 * PHI_INV * BH, 0.32], [BX(20), FLOOR_Y + 0.03 + 21 * PHI_INV * BH, 0.32]]], thick: 0.015, g: 80, from: 4 },
-    ...slate('gs-v', [0.6, 2.2, -0.4], [{ text: 'G(0) = 0    G(n) = n − G(G(n−1))' }, { text: `G(1..20): ${G20.join(' ')}`, h: 0.18 }], { ink: 'chalk', h: 0.2, lit: l > 4.8 ? 1 : 0, to: 1 }),
-    ...slate('gs-p', [0.6, 1.95, -0.4], pad(['assume 0 ≤ G(m) ≤ m for every m < n', 'G(n−1) ≤ n − 1', 'G(G(n−1)) ≤ G(n−1) ≤ n − 1: defined', 'G(n) = n − G(G(n−1)) ∈ [1, n]   ∎']).map((text, i) => ({ text, from: Math.min(3, i + 1) })), { ink: 'chalk', h: 0.2, lit: litAt(l, [9.2, 13.6, 18.0, 22.4]), from: 1, to: 4 }),
-    ...slate('gs-gold', [0.6, 2.2, -0.4], [{ text: `G(n) = ⌊(n+1)/φ⌋: ${GOLDEN_AGREES} of n = 0..1000 agree` }], { ink: 'gold', h: 0.2, from: 4 }),
+    ...wordSlate('gs-v', [0.6, 2.2, -0.4], [{ text: 'G(0) = 0    G(n) = n − G(G(n−1))' }, { text: `G(1..20): ${G20.join(' ')}`, h: 0.18 }], { ink: 'chalk', h: 0.2, lit: l > 4.8 ? 1 : 0, to: 1 }),
+    ...wordSlate('gs-p', [0.6, 1.95, -0.4], pad(['assume 0 ≤ G(m) ≤ m for every m < n', 'G(n−1) ≤ n − 1', 'G(G(n−1)) ≤ G(n−1) ≤ n − 1: defined', 'G(n) = n − G(G(n−1)) ∈ [1, n]   ∎']).map((text, i) => ({ text, from: Math.min(3, i + 1) })), { ink: 'chalk', h: 0.2, lit: litAt(l, [9.2, 13.6, 18.0, 22.4]), from: 1, to: 4 }),
+    ...wordSlate('gs-gold', [0.6, 2.2, -0.4], [{ text: `G(n) = ⌊(n+1)/φ⌋: ${GOLDEN_AGREES} of n = 0..1000 agree` }], { ink: 'gold', h: 0.2, from: 4 }),
   ];
 }, (l, end) => [
   lab('g1', 'G(1)', [BX(1), FLOOR_Y - 0.3, 0.6], { tone: 'dim', size: 'xs', alpha: end(5.4) }),
   lab('g20', `G(20) = ${G20[19]}`, [BX(20), FLOOR_Y - 0.3, 0.6], { tone: 'dim', size: 'xs', alpha: end(7.6) }),
   lab('gl', 'chalk: (n+1)/φ', [BX(20) + 0.3, FLOOR_Y + 0.03 + 21 * PHI_INV * BH + 0.3, 0.3], { tone: 'light', size: 'xs', alpha: end(27.6) }),
   lab('gx', 'closed form: OEIS A005206 (external); agreement computed', [0.6, 2.95, 0], { tone: 'dim', size: 'xs', alpha: end(28.0) }),
-  lab('gh', 'sand: the argument falls at every inner call', [-3.1, 0.2, 0.4], { tone: 'gold', size: 'xs', alpha: end(10.0) }),
+  lab('gh', 'sand: the argument falls at every inner call', [0.2, 0.72, 0.4], { tone: 'gold', size: 'xs', alpha: end(10.0) }),
 ]);
 
 // ---- qseq -----------------------------------------------------------------------------------------------------------------
@@ -122,8 +123,8 @@ const qseq = set('qs', (l) => [
   { id: 'qs-basin', kind: 'disc', material: 'stone', channel: 1, tint: '#6d655c', pos: [-3.0, FLOOR_Y + 0.12, 0.2], radius: 0.75, thick: 0.22, rot: [Math.PI / 2, 0, 0], g: 120 },
   { id: 'qs-pool', kind: 'water', material: 'water', channel: 2, pos: [-3.0, FLOOR_Y + 0.25, 0.2], radius: 0.64, ripples: 3, g: 200, k: 0.9 },
   ...Q20.map((q, i) => ({ id: `qs-b${i}`, kind: 'bar', material: i === 15 || i === 14 ? 'gold' : 'brass', channel: 1, a: [BX(i + 1), FLOOR_Y + 0.03, 0.3], b: [BX(i + 1), FLOOR_Y + 0.03 + q * BH, 0.3], thick: 0.07, g: 40, alpha: win(l, 4.0 + i * 0.12, 4.4 + i * 0.12) })),
-  ...slate('qs-v', [0.6, 2.2, -0.4], [{ text: 'Q(n) = Q(n − Q(n−1)) + Q(n − Q(n−2))' }, { text: `Q(1..20): ${Q20.join(' ')}`, h: 0.18 }], { ink: 'chalk', h: 0.2, lit: l > 5.0 ? 1 : 0 }),
-  ...slate('qs-open', [0.6, 0.85, -0.4], pad([`indices in range to n = ${Q_IN_RANGE}`, 'no bound proved: open']).map((text) => ({ text })), { ink: 'chalk', h: 0.22, lit: l > 18.2 ? 1 : 0, from: 1 }),
+  ...wordSlate('qs-v', [0.6, 2.2, -0.4], [{ text: 'Q(n) = Q(n − Q(n−1)) + Q(n − Q(n−2))' }, { text: `Q(1..20): ${Q20.join(' ')}`, h: 0.18 }], { ink: 'chalk', h: 0.2, lit: l > 5.0 ? 1 : 0 }),
+  ...wordSlate('qs-open', [0.6, 0.85, -0.4], pad([`indices in range to n = ${Q_IN_RANGE}`, 'no bound proved: open']).map((text) => ({ text })), { ink: 'chalk', h: 0.22, lit: l > 18.2 ? 1 : 0, from: 1 }),
 ], (l, end) => [
   lab('q15', `Q(15) = ${Q20[14]}, Q(16) = ${Q20[15]}`, [BX(15.5), FLOOR_Y + 0.03 + 10 * BH + 0.4, 0.3], { tone: 'gold', size: 'xs', alpha: end(5.4) }),
   lab('qx', 'open problem: Wikipedia, Hofstadter sequence (external)', [0.6, 2.95, 0], { tone: 'dim', size: 'xs', alpha: end(18.6) }),
@@ -137,7 +138,7 @@ const euclid = set('eu', (l) => {
     floor('eu-floor'),
     ...EUCLID.steps.map(([a, b], i) => ({ id: `eu-c${i}`, kind: 'bar', material: 'brass', channel: 2, a: [-1.2 + i * 1.2, FLOOR_Y + 0.03, 0.2], b: [-1.2 + i * 1.2, FLOOR_Y + 0.03 + Math.max(0.04, b * EH), 0.2], thick: 0.16, g: 70, from: 1, alpha: i <= k ? 1 : 0.15 })),
     ...EUCLID.steps.map(([a, b], i) => ({ id: `eu-t${i}`, kind: 'text', text: `(${a}, ${b})`, pos: [-1.2 + i * 1.2, FLOOR_Y + 0.4 + Math.max(0.04, b * EH), 0.3], height: 0.24, material: 'gold', channel: 3, g: 50, from: 1, alpha: i <= k ? 1 : 0.15 })),
-    ...slate('eu-sl', [0, 2.05, -0.8], pad(['m(s0) > m(s1) > m(s2) > …', 'naturals: at most m(s0) + 1 terms', 'so finitely many steps  ∎', '(a, b) → (b, a mod b)']).map((text, i) => ({ text, from: i < 3 ? 0 : 1 })), { ink: 'chalk', h: 0.22, lit: litAt(l, [0.4, 4.8, 6.6, 9.2]) }),
+    ...wordSlate('eu-sl', [0, 2.05, -0.8], pad(['m(s0) > m(s1) > m(s2) > …', 'naturals: at most m(s0) + 1 terms', 'so finitely many steps  ∎', '(a, b) → (b, a mod b)']).map((text, i) => ({ text, from: i < 3 ? 0 : 1 })), { ink: 'chalk', h: 0.22, lit: litAt(l, [0.4, 4.8, 6.6, 9.2]) }),
   ];
 }, (l, end) => [
   lab('em', 'brass: the second number, the measure', [-0.6, -2.3, 0.8], { tone: 'gold', size: 'xs', alpha: end(14.0) }),
@@ -153,8 +154,9 @@ const collatz = set('cz', (l) => {
   return [
     floor('cz-floor'),
     ...ORBIT27.map((v, k) => ({ id: `cz-s${k}`, kind: 'slab', material: 'stone', channel: 1, tint: k === PEAK_I ? '#e0b84e' : '#c2b5a2', pos: [cx(k), FLOOR_Y + chgt(v) / 2, 0], size: [CW * 0.92, chgt(v), 0.6], g: 30, k: 0.5 })),
-    ...walker('cz-w', [cx(i), FLOOR_Y + chgt(ORBIT27[i]), 0.1], { h: 0.5 }),
-    ...slate('cz-sl', [0, 2.9, -0.8], [{ text: `${ORBIT27.slice(0, 6).join(' → ')} → …` }, { text: `${COLLATZ27.steps} steps, peak ${COLLATZ27.peak}` }], { ink: 'chalk', h: 0.2, lit: l > 4.8 ? 1 : 0 }),
+    // a slim walker: its body no wider than one column, so it never cuts into the taller neighbours
+    ...walker('cz-w', [cx(i), FLOOR_Y + chgt(ORBIT27[i]), 0.1], { h: 0.5 }).map((p) => (p.kind === 'bar' ? { ...p, thick: 0.02 } : { ...p, radius: 0.05 })),
+    ...wordSlate('cz-sl', [0, 2.9, -0.8], [{ text: `${ORBIT27.slice(0, 6).join(' → ')} → …` }, { text: `${COLLATZ27.steps} steps, peak ${COLLATZ27.peak}` }], { ink: 'chalk', h: 0.2, lit: l > 4.8 ? 1 : 0 }),
   ];
 }, (l, end) => [
   lab('cp', `peak ${COLLATZ27.peak}`, [cx(PEAK_I), FLOOR_Y + chgt(COLLATZ27.peak) + 0.35, 0.3], { tone: 'gold', size: 'sm', alpha: end(5.2) }),
@@ -166,7 +168,7 @@ const collatz = set('cz', (l) => {
 const coda = set('cd', (l) => [
   floor('cd-floor'),
   ...hourglass('cd-g', [0, FLOOR_Y + 0.03, 0], 0.3, { s: 0.9, g: 500 }),
-  ...slate('cd-sl', [0, 1.3, -0.6], [{ text: 'G, Euclid: a measure, proved' }, { text: 'Q, Collatz: open' }], { ink: 'chalk', lit: 1, h: 0.24 }),
+  ...wordSlate('cd-sl', [0, 1.3, -0.6], [{ text: 'G, Euclid: a measure, proved' }, { text: 'Q, Collatz: open' }], { ink: 'chalk', lit: 1, h: 0.24 }),
 ]);
 
 const SETS = { gseq, qseq, euclid, collatz, coda };

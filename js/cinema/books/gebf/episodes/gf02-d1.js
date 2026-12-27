@@ -9,8 +9,9 @@
  * Every number is computed (js/core/gebf/induction.js, gf02-cinema.js).
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
+import { phonedAt } from '../../cmrb/episodes/c04-parts.js';
 import { set, lab, win, at as cam } from '../../../episodes/ep01-parts.js';
-import { floor, slate, strike, FLOOR_Y, staircase, walker, ease, clamp01 } from './gf02-kit.js';
+import { floor, slate, wordSlate, strike, FLOOR_Y, staircase, walker, ease, clamp01 } from './gf02-kit.js';
 import { FACT84, C, I } from './gf02-values.js';
 import { PROOFS } from './gf02-rigor.js';
 
@@ -61,7 +62,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Positive fractions have none either: below every q lies q/2.' },
         { at: 26.8, say: 'The floor exists only for the natural numbers.' },
       ],
-      camera: [cam(0, [0.0, 1.2, 10.8], [0.0, 0.0, 0], 10.5), cam(17, [0.4, 1.0, 10.4], [0.6, -0.2, 0], 10.5), cam(30.4, [0.8, 1.0, 10.4], [0.9, -0.2, 0], 10.5)],
+      camera: phonedAt([cam(0, [0.0, 1.2, 10.8], [0.0, 0.0, 0], 10.5), cam(17, [0.4, 1.0, 10.4], [0.6, -0.2, 0], 10.5), cam(30.4, [0.8, 1.0, 10.4], [0.9, -0.2, 0], 10.5)], [[0, [-0.6, 0.2, 0], 7.6]]),
       shots: [{ at: 0.4, ...first }, step(9.2), step(18.0)],
     },
     {
@@ -101,8 +102,8 @@ const strong = set('sg', (l) => {
   const n = Math.min(6, Math.floor(clamp01((l - 14.0) / 10) * 7));
   return [
     floor('sg-floor'), ...UP.pieces,
-    { id: 'sg-q', kind: 'bar', material: 'brass', channel: 2, a: [tread(0)[0] + 0.25, tread(0)[1] + 0.08, 0.62], b: [tread(n)[0] - 0.25 + 0.0001, tread(n)[1] + 0.08, 0.62], thick: 0.05, g: 90 },
-    ...slate('sg-sl', [0.3, 2.15, -0.8], STRONG.map((text, i) => ({ text, from: [0, 1, 2, 3, 3][i] })), { ink: 'chalk', lit: litAt(l, [0.4, 9.4, 13.8, 18.2, 20.4]), h: 0.22 }),
+    { id: 'sg-q', kind: 'bar', material: 'brass', channel: 2, a: [tread(0)[0] + 0.25, tread(0)[1] + 0.08, 0.68], b: [tread(n)[0] - 0.25 + 0.0001, tread(n)[1] + 0.08, 0.68], thick: 0.05, g: 90 },
+    ...wordSlate('sg-sl', [0.3, 2.15, -0.8], STRONG.map((text, i) => ({ text, from: [0, 1, 2, 3, 3][i] })), { ink: 'chalk', lit: litAt(l, [0.4, 9.4, 13.8, 18.2, 20.4]), h: 0.22 }),
   ];
 }, (l, end) => [
   ...Array.from({ length: 7 }, (_, k) => lab(`k${k}`, String(k), tread(k).map((v, d) => v + [0, 0.25, 0.7][d]), { tone: 'dim', size: 'xs', alpha: end(1.6 + 0.15 * k) })),
@@ -125,10 +126,10 @@ const TREE = (() => {
 const fpos = (nd) => [(nd.x - (TREE.leaves - 1) / 2) * 1.1, 2.7 - nd.depth * 0.72, 0];
 const factor = set('fc', (l) => [
   floor('fc-floor'),
-  { id: 'fc-roots', kind: 'tubes', material: 'root', channel: 2, paths: TREE.nodes.filter((nd) => nd.parent >= 0).map((nd) => [fpos(TREE.nodes[nd.parent]).map((v, d) => v - [0, 0.2, 0][d]), fpos(nd).map((v, d) => v + [0, 0.25, 0][d])]), thick: 0.04, g: 220 },
+  { id: 'fc-roots', float: 'a call tree: each branch a call to a smaller argument', kind: 'tubes', material: 'root', channel: 2, paths: TREE.nodes.filter((nd) => nd.parent >= 0).map((nd) => [fpos(TREE.nodes[nd.parent]).map((v, d) => v - [0, 0.2, 0][d]), fpos(nd).map((v, d) => v + [0, 0.25, 0][d])]), thick: 0.04, g: 220 },
   ...TREE.nodes.map((nd, i) => ({ id: `fc-n${i}`, kind: 'text', text: String(nd.m), pos: fpos(nd), height: 0.34, material: I.isPrime(nd.m) ? 'gold' : 'chalk', channel: 3, g: 120, alpha: win(l, 1.0 + nd.depth * 3.4, 1.6 + nd.depth * 3.4) })),
-  ...slate('fc-sl', [0, -0.95, -0.4], pad(['n prime: n is its own factor', 'n = ab, 1 < a, b < n', 'a has a prime factor p', 'p | a and a | n, so p | n']).map((text, i) => ({ text, alpha: win(l, 0.8 + i * 2.4, 1.4 + i * 2.4) })), { ink: 'chalk', h: 0.22, lit: l > 9.2 ? 2 : -1, to: 1 }),
-  ...slate('fc-sl2', [0, -0.95, -0.4], pad([...FACT84.steps.filter((x) => x.includes('=')).map((x) => x.replace(/ x /g, ' × ')), `84 = ${FACT84.factors.join(' × ')}`]).map((text) => ({ text })), { ink: 'chalk', h: 0.2, lit: 3, from: 1 }),
+  ...wordSlate('fc-sl', [0, -0.95, -0.4], pad(['n prime: n is its own factor', 'n = ab, 1 < a, b < n', 'a has a prime factor p', 'p | a and a | n, so p | n']).map((text, i) => ({ text, alpha: win(l, 0.8 + i * 2.4, 1.4 + i * 2.4) })), { ink: 'chalk', h: 0.22, lit: l > 9.2 ? 2 : -1, to: 1 }),
+  ...wordSlate('fc-sl2', [0, -0.95, -0.4], pad([...FACT84.steps.filter((x) => x.includes('=')).map((x) => x.replace(/ x /g, ' × ')), `84 = ${FACT84.factors.join(' × ')}`]).map((text) => ({ text })), { ink: 'chalk', h: 0.2, lit: 3, from: 1 }),
 ], (l, end) => [
   lab('fg', 'gold: primes, where the recursion stops', [1.8, 2.75, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.6) }),
 ]);
@@ -143,14 +144,14 @@ const floorSet = set('fl', (l) => {
   return [
     { id: 'fl-floorL', kind: 'slab', material: 'stone', channel: 1, tint: '#3a3632', pos: [-1.6, FLOOR_Y, 0], size: [5.0, 0.06, 4], g: 160, k: 0.35 },
     { id: 'fl-floorR', kind: 'slab', material: 'stone', channel: 1, tint: '#3a3632', pos: [4.2, FLOOR_Y, 0], size: [3.0, 0.06, 4], g: 80, k: 0.35 },
-    ...DOWN.pieces, ...walker('fl-w', foot),
+    ...DOWN.pieces, ...walker('fl-w', foot).map((p) => (v > 0.02 && v < 0.98 ? { ...p, float: 'the walker mid-stride, between two treads' } : p)),
     // the well: a stone rim round a shaft whose water lies far below
     { id: 'fl-rimL', kind: 'slab', material: 'stone', channel: 1, tint: '#6d655c', pos: [WELL[0] - 0.85, FLOOR_Y + 0.2, 0], size: [0.18, 0.46, 1.6], g: 60 },
     { id: 'fl-rimR', kind: 'slab', material: 'stone', channel: 1, tint: '#6d655c', pos: [WELL[0] + 0.85, FLOOR_Y + 0.2, 0], size: [0.18, 0.46, 1.6], g: 60 },
     { id: 'fl-rope', kind: 'tubes', material: 'thread', channel: 2, paths: [[[WELL[0], FLOOR_Y + 1.6, 0], [WELL[0], FLOOR_Y - 1.3, 0]]], thick: 0.02, g: 80 },
     { id: 'fl-water', kind: 'water', material: 'water', channel: 2, pos: [WELL[0], FLOOR_Y - 1.25, 0], radius: 0.62, ripples: 2, g: 160, k: 0.9 },
-    ...slate('fl-sl', [0, 2.0, -0.8], pad(['A ≠ ∅, no least ⇒ no n ∈ A', 'least counterexample m = k + 1', 'P(k), step ⇒ P(m): contradiction']).map((text, i) => ({ text, from: [0, 0, 1][i] })), { ink: 'chalk', lit: litAt(l, [0.4, 4.8, 9.2]), h: 0.22, to: 2 }),
-    ...slate('fl-plaque', [0.4, 2.0, -0.8], [{ text: 'integers: no least element' }, { text: 'below n lies n − 1' }, { text: 'below q > 0 lies q/2' }], { ink: 'chalk', lit: l > 22.4 ? 2 : 1, from: 2, h: 0.22 }),
+    ...wordSlate('fl-sl', [0, 2.0, -0.8], pad(['A ≠ ∅, no least ⇒ no n ∈ A', 'least counterexample m = k + 1', 'P(k), step ⇒ P(m): contradiction']).map((text, i) => ({ text, from: [0, 0, 1][i] })), { ink: 'chalk', lit: litAt(l, [0.4, 4.8, 9.2]), h: 0.22, to: 2 }),
+    ...wordSlate('fl-plaque', [0.4, 2.0, -0.8], [{ text: 'integers: no least element' }, { text: 'below n lies n − 1' }, { text: 'below q > 0 lies q/2' }], { ink: 'chalk', lit: l > 22.4 ? 2 : 1, from: 2, h: 0.22 }),
     // integers sink down the shaft for ever: a window of five, the top one lower every 1.2 s, none ever the last
     ...[0, 1, 2, 3, 4].map((k) => { const sh = Math.max(0, l - 18.0) / 1.2; const top = 2 - Math.floor(sh); const n = top - k; const y = FLOOR_Y + 1.1 - (k + (sh % 1)) * 0.5;
       return { id: `fl-z${k}`, kind: 'text', text: String(n), pos: [WELL[0] + 0.34, y, 0.4], height: 0.28, material: n < 0 ? 'rust' : 'chalk', channel: 3, g: 60, from: 2, alpha: Math.min(1, Math.max(0, (y - (FLOOR_Y - 0.9)) / 0.4)) }; }),
@@ -170,10 +171,10 @@ const descent = set('de', (l) => {
   return [
     floor('de-floor'), ...DS.pieces,
     ...walker('de-w', [p[0], p[1], 0.1]),
-    ...slate('de-sl', [0.4, 2.15, -0.8], SQ2.map((text, i) => ({ text, from: Math.min(i, 3) })), { ink: 'chalk', lit: litAt(l, [0.4, 4.8, 9.0, 13.2, 17.6]), h: 0.22, to: 4 }),
-    ...slate('de-four', [0.4, 2.15, -0.8], pad(['√4: a² = 4b², a = 2c', 'c² = b²: b need not be even', `${DESC.map((x) => x.join('/')).join(' → ')}: stops`]).map((text) => ({ text })), { ink: 'chalk', lit: l > 26.4 ? 2 : 1, h: 0.22, from: 4 }),
+    ...wordSlate('de-sl', [0.4, 2.15, -0.8], SQ2.map((text, i) => ({ text, from: Math.min(i, 3) })), { ink: 'chalk', lit: litAt(l, [0.4, 4.8, 9.0, 13.2, 17.6]), h: 0.22, to: 4 }),
+    ...wordSlate('de-four', [0.4, 2.15, -0.8], pad(['√4: a² = 4b², a = 2c', 'c² = b²: b need not be even', `${DESC.map((x) => x.join('/')).join(' → ')}: stops`]).map((text) => ({ text })), { ink: 'chalk', lit: l > 26.4 ? 2 : 1, h: 0.22, from: 4 }),
     { id: 'de-ab', kind: 'text', text: pairNow ? pairNow.join('/') : ['a/b', 'a/b', 'c/b', 'a/2 / b/2', 'a/4 / b/4'][k], pos: [p[0], p[1] + 1.05, 0.2], height: 0.3, material: 'gold', channel: 3, g: 80 },
-    ...(l >= 17.6 && l < 22.0 ? [strike('de-x', [p[0], p[1] + 1.05, 0.2], 'a/4 / b/4', 0.3)] : []),
+    ...(l >= 17.6 && l < 22.0 ? [strike('de-x', [p[0], p[1] + 1.05, 0.2], 'a/4 / b/4', 0.3, { float: 'a strike through a pair that cannot exist' })] : []),
   ];
 }, (l, end) => [
   lab('dsr', 'search b ≤ 3000: no pair a² = 2b²', [0, -2.3, 0.8], { tone: 'dim', size: 'xs', alpha: end(30.8) }),
@@ -181,7 +182,7 @@ const descent = set('de', (l) => {
 
 const coda = set('cd', (l) => [
   floor('cd-floor'), ...DOWN.pieces, ...walker('cd-w', DOWN.treads.at(-1)),
-  ...slate('cd-sl', [0.2, 1.7, -0.6], [{ text: 'least element ⇔ induction' }, { text: 'next: gf02d2, bottoming out' }], { ink: 'chalk', lit: 0, h: 0.24 }),
+  ...wordSlate('cd-sl', [0.2, 1.7, -0.6], [{ text: 'least element ⇔ induction' }, { text: 'next: gf02d2, bottoming out' }], { ink: 'chalk', lit: 0, h: 0.24 }),
 ]);
 
 const SETS = { strong, factor, floor: floorSet, descent, coda };

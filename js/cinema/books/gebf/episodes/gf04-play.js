@@ -73,7 +73,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 20.0, say: 'Line 5: the press joins 4 to 3, and stamps p → p.' },
         { at: 23.8, say: 'Someone chose B = p → p. Checking is easy; finding is not.' },
       ],
-      camera: [at(0, [0.0, 1.2, 11.0], [0.0, 0.4, 0], 10.5), at(28, [0.3, 1.2, 10.6], [0.1, 0.4, 0], 10.5)],
+      camera: phoned([at(0, [0.0, 1.2, 11.0], [0.0, 0.4, 0], 10.5), at(28, [0.3, 1.2, 10.6], [0.1, 0.4, 0], 10.5)], cuts([[0, fr([-2.6, 1.0, 0], 4.7)], [5.1, fr([0.2, 0.6, 0], 7.6)]])),
       shots: [{ at: 0.4, ...first }, step(4.4), step(8.4), step(12.4), step(16.4), step(20.0), step(23.8)],
     },
     {
@@ -123,7 +123,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 12.8, say: `Natural deduction builds the rule in: ${V.ND_STEPS.length} short steps.` },
         { at: 16.6, say: 'Both prove exactly the same theorems: the tautologies.' },
       ],
-      camera: [at(0, [0.4, 1.2, 11.2], [0.4, 0.3, 0], 11), at(20, [0.6, 1.2, 11.0], [0.5, 0.3, 0], 11)],
+      camera: phoned([at(0, [0.4, 1.2, 11.2], [0.4, 0.3, 0], 11), at(20, [0.6, 1.2, 11.0], [0.5, 0.3, 0], 11)], [[0, fr([-2.25, 0.3, 0], 6.1)]]),
       shots: [{ at: 0.4, ...first }, step(8.6), step(12.8)],
     },
     {
@@ -145,7 +145,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 4.4, say: 'So, by soundness, no derivation ends in it, however long.' },
         { at: 8.6, say: 'Consistency: H never proves both A and ¬A; one is false on each row.', concept: 'consistency' },
       ],
-      camera: [at(0, [0.0, 1.2, 10.4], [0.0, 0.4, 0], 9.5), at(14, [0.2, 1.2, 10.2], [0.1, 0.4, 0], 9.5)],
+      camera: phoned([at(0, [0.0, 1.2, 10.4], [0.0, 0.4, 0], 9.5), at(14, [0.2, 1.2, 10.2], [0.1, 0.4, 0], 9.5)], cuts([[0, fr([1.12, 0.3, 0], 6.75)], [9.3, fr([0, -0.3, 0], 4.85)]])),
       shots: [{ at: 0.4, ...first }],
     },
     {
@@ -171,7 +171,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.0, say: 'Fold on q: boards differing only in q merge, by the cases lemma.' },
         { at: 21.0, say: `Fold on p: one strip, from no assumptions, ${V.KAL.lines} lines.` },
       ],
-      camera: [at(0, [0.0, 1.3, 11.4], [0.0, 0.4, 0], 11), at(26, [0.2, 1.3, 11.0], [0.0, 0.4, 0], 11)],
+      camera: phoned([at(0, [0.0, 1.3, 11.4], [0.0, 0.4, 0], 11), at(26, [0.2, 1.3, 11.0], [0.0, 0.4, 0], 11)], cuts([[0, fr([0, 0.6, 0], 5.0)], [17.7, fr([0, 0.2, 0], 6.4)]])),
       shots: [{ at: 0.4, ...first }, { at: 17.0, dur: 2.2, stagger: 0.3, lift: 0.4 }, { at: 21.0, dur: 2.0, stagger: 0.3, lift: 0.4 }],
     },
     {

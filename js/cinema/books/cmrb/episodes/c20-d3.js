@@ -45,9 +45,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `First pairing, our toy: burst ${f3(TRAIN[0].burst)}, net excitation ${f4(TRAIN[0].net)}.` },
         { at: 21.4, say: 'Z grows when its gated signal meets a burst, and shrinks at a dip.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.6, 9.0], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.5, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.27, 0.2, 0], 5.6], [13.2, [2.77, 0.2, 0], 4.4]]),
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.6, 9.0], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.5, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.27, 0.2, 0], 5.3], [13.7, [2.77, 0.2, 0], 4.4]]),
       shots: shots(6),
-      model: { text: 'our toy (the book prints no equations): d = US − Σ gⱼ Zⱼ, dZⱼ/dt = 60·gⱼ·d, reward 0.05 s at 0.5 s', up: 0.86 },
+      model: { text: [[0, 'our toy (the book prints no equations)'], [4.6, 'our d = US − Σ gⱼ Zⱼ, dZⱼ/dt = 60·gⱼ·d'], [13, 'our reward 0.05 s at 0.5 s']], up: 0.86 },
     },
     {
       id: 'snc-reward-2', dur: 26, title: 'Bursts teach, dips unteach',
@@ -59,9 +59,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Lower it to 0.5: a net dip, ${f4(DOWN[0].net)}, learned back to ${f4(DOWN[39].net)}.` },
         { at: 21.4, say: 'Negative feedback in timing and size: the Now Print ends itself.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.33, 0.2, 0], 5.6], [13.2, [2.77, 0.2, 0], 4.4]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.33, 0.2, 0], 5.3], [13.7, [2.77, 0.2, 0], 4.4]]),
       shots: shots(6),
-      model: { text: 'our toy SNc filter on the 60-site spectrum; net = ∫ d over the reward window', up: 0.86 },
+      model: { text: [[0, 'our toy SNc filter on the 60-site spectrum'], [8.8, 'our net = ∫ d over the reward window']], up: 0.86 },
     },
     {
       id: 'snc-reward-3', dur: 26, title: 'Bursts, silences and dips',
@@ -73,9 +73,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'An early reward: a burst and no dip; the cue leaves working memory.' },
         { at: 21.4, say: 'Random timing spreads the inhibition: a Mexican hat around the spike.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.27, 0.2, 0], 5.6], [13.2, [2.77, 0.2, 0], 4.4]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.27, 0.2, 0], 5.3], [13.7, [2.77, 0.2, 0], 4.4]]),
       shots: shots(6),
-      model: { text: 'our toy SNc filter after 40 pairings; probes do not learn', up: 0.86 },
+      model: { text: [[0, 'our toy SNc filter after 40 pairings'], [8.8, 'our toy: probes do not learn']], up: 0.86 },
     },
     {
       id: 'ancient-calcium', dur: 26, title: 'A fuse of popping clusters',
@@ -87,9 +87,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Puffs in frog oocytes, sparks in heart muscle: local quantal release.' },
         { at: 21.4, say: 'None of them learns. How evolution added weights is still open.' },
       ],
-      camera: phonedAt([cam(1.6, [-0.4, 0.8, 9.0], [-0.4, -0.3, 0], 10), cam(13, [0.6, 1.0, 9.2], [0.4, -0.2, 0], 10), cam(26, [0.0, 1.0, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.6, 0.2, 0], 5.0], [9.0, [2.6, 0.2, 0], 4.8], [13.2, [-2.6, 0.2, 0], 5.0], [17.4, [2.6, 0.2, 0], 4.8]]),
+      camera: phonedAt([cam(1.6, [-0.4, 0.8, 9.0], [-0.4, -0.3, 0], 10), cam(13, [0.6, 1.0, 9.2], [0.4, -0.2, 0], 10), cam(26, [0.0, 1.0, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.6, 0.2, 0], 5.0], [9.5, [2.6, 0.2, 0], 4.8], [13.7, [-2.6, 0.2, 0], 5.0], [17.9, [2.6, 0.2, 0], 4.8]]),
       shots: shots(6),
-      model: { text: 'our toy: unit pulse (t/τ)·exp(1 − t/τ), τ = 0.15 s, units 0.1 s apart', up: 0.86 },
+      model: { text: [[0, 'our toy: unit pulse (t/τ)·exp(1 − t/τ)'], [8.8, 'our τ = 0.15 s, units 0.1 s apart']], up: 0.86 },
     },
     {
       id: 'basal-ganglia', dur: 26, title: 'A sluice over a tipping bucket',
@@ -101,9 +101,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Our tipping bucket: a held input of 2 gives ${SC.count} saccades in 1.2 s.` },
         { at: 21.4, say: 'A gate left open repeats the saccade: a staircase, as Schiller and Stryker saw.' },
       ],
-      camera: [cam(1.6, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.2], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.2, 9.8], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.2], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.2, 9.8], [0, 0.0, 0], 10.5)], [[0, [-3.0, 0.2, 0], 4.0], [17.8, [2.6, 0.2, 0], 4.8]]),
       shots: shots(6),
-      model: { text: 'our toy: dL/dt = u − 2L, burst at L = 0.5 for 0.05 s, 10 degrees, then reset', up: 0.86 },
+      model: { text: [[0, 'our toy: dL/dt = u − 2L'], [8.8, 'our burst at L = 0.5 for 0.05 s'], [17.2, 'our burst: 10 degrees, then reset']], up: 0.86 },
     },
   ],
 });
@@ -162,7 +162,7 @@ const snc1 = set('s1', (l) => {
   return out;
 }, (l, end) => [
   lab('now', 'a surprise: the spout overflows (a burst)', [0.1, 1.1, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.2, 8.8) }),
-  lab('brk', 'water integrates, spikes do not: the spout stands for a firing rate', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'water integrates, spikes do not: spout = a rate', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 const NETS = TRAIN.map((t, k) => [k + 1, t.net]);
@@ -180,7 +180,7 @@ const snc2 = set('s2', (l) => {
   return out;
 }, (l, end) => [
   lab('weir', 'the weir learns to open as the boat is due', [-0.6, 0.7, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.2) }),
-  lab('brk', 'a weir is set by hand; these weights are set by the bursts and dips', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'a weir is set by hand; these by bursts and dips', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 const snc3 = set('s3', (l) => {
@@ -200,7 +200,7 @@ const snc3 = set('s3', (l) => {
   ], { h: 0.13, froms: [3, 3, 3, 4, 5], from: 3 }));
   return out;
 }, (l, end) => [
-  lab('omit', 'nothing arrives: the open weir drains the canal (a dip)', [-1.4, 0.7, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.2) }),
+  lab('omit', 'nothing arrives: the open weir drains it (a dip)', [-1.4, 0.7, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.2) }),
   lab('brk', 'water integrates, spikes do not', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
@@ -233,9 +233,9 @@ const calcium = set('ca', (l) => {
   ], { h: 0.13, from: 4 }));
   return out;
 }, (l, end) => [
-  lab('wave', 'each cluster pops alone; their glow travels as one wave', [-2.6, 0.6, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
+  lab('wave', 'each cluster pops alone; the glow travels as one', [-2.6, 0.6, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
   lab('fewer', 'fewer clusters lit: a dimmer flash', [-2.6, 0.6, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 16.6, 17.2) }),
-  lab('brk', 'stores refill and nothing burns away; and these cells do not learn', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'stores refill, nothing burns; these do not learn', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // ---- basal-ganglia ----------------------------------------------------------------------------------------------------------
@@ -273,8 +273,8 @@ const basal = set('bg', (l) => {
   return out;
 }, (l, end) => [
   lab('sl', 'the sluice (SNr gate) only permits', [-2.6, 2.6, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.2, 4.8) }),
-  lab('ar', 'open it wider and the bucket cycles: rhythm from a steady network', [-2.6, 2.6, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
-  lab('brk', 'the sluice permits; the rhythm lives in the bucket', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('ar', 'wider: the bucket cycles; a steady net, a rhythm', [-2.6, 2.6, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
+  lab('brk', 'the sluice permits; the rhythm is in the bucket', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 export function makeEpisode({ glyph, n } = {}) {

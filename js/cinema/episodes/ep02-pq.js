@@ -44,7 +44,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       const g = F.scaleGeometry(x, y, z); const a = fade(local, 4.4, 5.4, scene.dur - 0.8, scene.dur);
       L('pl', `${x} + ${y}`, [g.panL[0], g.panL[1] - 0.75, 0], { tone: 'light', size: 'md', alpha: a });
       L('pr', String(z), [g.panR[0], g.panR[1] - 0.75, 0], { tone: 'light', size: 'md', alpha: a });
-      L('verdict', pq.isTheorem(pq.string(x, y, z)) ? 'level: a theorem' : 'tipped: not a theorem', [0, -2.8, 0], { tone: pq.isTheorem(pq.string(x, y, z)) ? 'gold' : 'ember', size: 'sm', alpha: fade(local, 9.0, 10.0, scene.dur - 0.8, scene.dur) });
+      L('verdict', pq.isTheorem(pq.string(x, y, z)) ? 'level: a theorem' : 'tipped: not a theorem', [1.75, -2.0, 0], { tone: pq.isTheorem(pq.string(x, y, z)) ? 'gold' : 'ember', size: 'sm', alpha: fade(local, 9.0, 10.0, scene.dur - 0.8, scene.dur) });
     }
     if (scene.id === 'pool') {
       SHORE_ROWS.forEach((s, r) => {

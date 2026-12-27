@@ -52,7 +52,7 @@ const ripples = set('rp', (l) => {
 }, (l, end) => [
   lab('cell', 'one cell: a brief ripple', [PC[0] - 1.4, 0.4, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.2, 8.8) }),
   lab('pop', 'the population: a long, staggered trace', [PC[0], 0.9, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 9.4, 10.0, 12.6, 13.2) }),
-  lab('brk', 'ripples add by physics; in the brain each cell\'s weight is learned', [PC[0], 1.0, 0.6], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'ripples add by physics; brain weights learn', [PC[0], 1.0, 0.6], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // =============================================== missing-plank ============================================================
@@ -101,9 +101,9 @@ const missingPlank = set('mp', (l) => {
   ], { h: 0.15, from: 5 }));
   return out;
 }, (l, end) => [
-  lab('gap', 'the trace interval: nothing outside holds the resonance', [0.0, -0.6, ZT + 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
+  lab('gap', 'the trace interval: nothing holds the resonance', [0.0, -0.6, ZT + 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
   lab('post', 'a timed hippocampal loop', [0.0, PY + 1.35, ZT - 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 18.0, 18.6, 21.0, 21.6) }),
-  lab('brk', 'the rope is a timed signal, not a memory of the episode', [0.8, 2.6, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.4) }),
+  lab('brk', 'the rope is a timed signal, not the episode', [0.8, 2.6, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.4) }),
 ]);
 
 // =============================================== graded-hourglasses ========================================================
@@ -154,9 +154,9 @@ const hourglasses = set('hg', (l) => {
   return out;
 }, (l, end) => [
   lab('soft', 'large glasses end late, with a soft, spread end', [-3.6, 1.0, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
-  lab('nb', 'faster cells: earlier and higher (Nowak and Berger 1992)', [-2.2, 1.0, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.6, 14.2, 16.6, 17.2) }),
-  lab('mac', 'time cells tile the delay, wider as they peak later (MacDonald 2011)', [-2.2, 2.45, 0.2], { tone: 'gold', size: 'xs', alpha: end(30.2) }),
-  lab('brk', 'real cells rise and fall; an hourglass shows only timing and spread', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 26.2, 26.8, 29.6, 30.0) }),
+  lab('nb', 'faster: earlier and higher (Nowak, Berger 1992)', [-2.2, 1.0, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.6, 14.2, 16.6, 17.2) }),
+  lab('mac', 'time cells tile the delay (MacDonald 2011)', [-2.2, 2.45, 0.2], { tone: 'gold', size: 'xs', alpha: end(30.2) }),
+  lab('brk', 'cells rise and fall; hourglasses show timing', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 26.2, 26.8, 29.6, 30.0) }),
 ]);
 
 // =============================================== watchdog ==================================================================
@@ -198,9 +198,9 @@ const watchdog = set('wd', (l) => {
   return out;
 }, (l, end) => [
   lab('early', 'an early parcel: seen and eaten', [-2.6, -0.8, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 9.0, 9.6, 12.4, 13.0) }),
-  lab('loose', 'a mismatch loosens the leash; the timed weight draws it tight', [-2.6, 1.6, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 13.6, 14.2, 16.8, 17.4) }),
-  lab('due', 'nothing when due: the leash goes slack, the dog barks', [-2.6, 1.6, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 21.8, 22.4, 25.0, 25.6) }),
-  lab('brk', 'no dog in the brain: the orienting system\'s net input is the curve', [0.8, 2.6, 0.2], { tone: 'dim', size: 'xs', alpha: end(26.2) }),
+  lab('loose', 'a mismatch loosens; the timed weight tightens', [-2.6, 1.6, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 13.6, 14.2, 16.8, 17.4) }),
+  lab('due', 'nothing when due: leash slack, the dog barks', [-2.6, 1.6, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 21.8, 22.4, 25.0, 25.6) }),
+  lab('brk', 'no dog: the curve is the orienting net input', [0.8, 2.6, 0.2], { tone: 'dim', size: 'xs', alpha: end(26.2) }),
 ]);
 
 export const SETS1 = Object.freeze({ ripples, 'missing-plank': missingPlank, 'graded-hourglasses': hourglasses, watchdog });

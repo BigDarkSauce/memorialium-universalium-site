@@ -58,7 +58,7 @@ const TESTS = ['1  is it one of the hypotheses?', '2  an instance of K, S or N?'
 const checker = set('ck', (l) => [
   floor('ck-floor'),
   ...words([0, 1.75, -0.4], TESTS, { h: 0.22, ink: 'chalk', inks: TESTS.map((_, i) => (l > 0.6 + i * 1.2 && l < 8.8 ? 'gold' : 'chalk')), align: 'left', w: 6.0 }),
-  ...afloat([...tablet('ck-f', [0, -0.45, 0], V.FAKE, { h: 0.24, from: 1, checked: (i) => i < 2, bad: (i) => i === 2 && l > 12.4 }), strike('ck-x', [-0.2, -0.45 - 0.24 * 1.62, 0.2], '3  p    MP 1,2', 0.24, { from: 1, alpha: win(l, 12.6, 13.2) })]),
+  ...afloat([...tablet('ck-f', [0, -0.45, 0], V.FAKE.map((r, i) => ({ ...r, n: i + 1 })), { h: 0.24, from: 1, checked: (i) => i < 2, bad: (i) => i === 2 && l > 12.4 }), strike('ck-x', [-0.2, -0.45 - 0.24 * 1.62, 0.2], '3  p    MP 1,2', 0.24, { from: 1, alpha: win(l, 12.6, 13.2) })]),
 ], (l, end) => [
   lab('dec', 'each test finite: checking is decidable', [0, 0.6, 0.4], { tone: 'light', size: 'xs', alpha: end(4.8) * win(l, 4.8, 5.4, 8.4, 8.8) }),
   lab('why', 'no earlier line ends in "→ p"', [3.2, -0.85, 0.4], { tone: 'ember', size: 'sm', alpha: end(13.4) }),

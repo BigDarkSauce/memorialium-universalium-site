@@ -94,7 +94,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phoned([cam(0, [0.0, 1.6, 10.0], [0.0, 0.0, 0], 9.5), cam(15, [-0.6, 2.0, 9.6], [-0.2, 0.0, 0], 9.5), cam(30, [0.4, 1.6, 10.0], [0.0, 0.0, 0], 9.5)], cuts([[0, fr([0.0, 0.35, 0], 7.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.4, stagger: 0.3 }, { at: 22.4, dur: 1.4, stagger: 0.3 }],
-      model: { text: 'our gates A = B = 1, tonic 1, input 1; field A = 0.4', up: 0.86 },
+      model: { text: [[0, 'our gates A = B = 1, tonic 1, input 1'], [9, 'our field A = 0.4']], up: 0.86 },
     },
   ],
 });
@@ -234,7 +234,7 @@ const te1 = set('t1', (l) => [
   lab('F', 'X(1) = F', [-2.4, -0.55, 0.4], { tone: 'light', size: 'sm', alpha: end(1.0) }),
   lab('E', 'X(2) = E', [-0.6, -0.55, 0.4], { tone: 'light', size: 'sm', alpha: end(1.2) }),
   lab('new', `a new category would get only ${f3(V.FRESH_E)}`, [1.6, -1.25, 0.5], { tone: 'dim', size: 'xs', alpha: end(18.0) }),
-  lab('brk', 'the post office is our picture; the five forced steps are the argument', [0, 2.9, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 5.0, 5.6, 12.6, 13.0) }),
+  lab('brk', 'our picture; the five forced steps argue it', [0, 2.9, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 5.0, 5.6, 12.6, 13.0) }),
 ]);
 
 const te2 = set('t2', (l) => {
@@ -257,7 +257,7 @@ const te2 = set('t2', (l) => {
 }, (l, end) => [
   lab('ring', 'Y reads out the F it learned', [-1.5, -0.6, 0.4], { tone: 'gold', size: 'sm', alpha: end(13.8) }),
   lab('miss', `${nE - nEF} features of E unconfirmed`, [2.4, -0.6, 0.4], { tone: 'ember', size: 'sm', alpha: end(15.0) }),
-  lab('sym', 'a symbol stands for its contents, it does not hold them', [0, 2.95, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
+  lab('sym', 'a symbol stands for what it does not hold', [0, 2.95, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
 ]);
 
 const RINGS = [-2.4, -1.2, 0, 1.2];
@@ -284,9 +284,9 @@ const te3 = set('t3', (l) => {
   ];
 }, (l, end) => [
   lab('rings', 'every ring hears the bell alike', [-0.6, 1.75, -0.4], { tone: 'gold', size: 'xs', alpha: win(l, 9.2, 9.8, 12.6, 13.0) }),
-  lab('nonsp', 'F1 cannot say which symbol erred, so the signal is nonspecific', [-0.6, 0.55, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 8.8) }),
-  lab('mm', 'Moruzzi and Magoun, 1949; Hebb, 1955: each cue also arouses', [-0.6, 0.55, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 18.0, 18.6, 21.2, 21.6) }),
-  lab('brk', 'no rope is pulled: input excites the arousal node, F1 inhibits it', [-0.6, 0.55, 0.4], { tone: 'dim', size: 'xs', alpha: end(22.4) }),
+  lab('nonsp', 'F1 cannot say which symbol erred: nonspecific', [-0.6, 0.55, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 8.8) }),
+  lab('mm', 'Moruzzi & Magoun 1949; Hebb 1955: cues arouse', [-0.6, 0.55, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 18.0, 18.6, 21.2, 21.6) }),
+  lab('brk', 'no rope: input excites arousal, F1 inhibits it', [-0.6, 0.55, 0.4], { tone: 'dim', size: 'xs', alpha: end(22.4) }),
 ]);
 
 const SX = [-3.0, -1.5, 0, 1.5]; const ACT = 1;
@@ -309,10 +309,10 @@ const te4 = set('t4', (l) => {
     ], { h: 0.18 }),
   ];
 }, (l, end) => [
-  lab('q', 'three questions: selectivity, persistence, reallocation', [-0.6, 0.35, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 12.6, 13.0) }),
+  lab('q', 'three: selectivity, persistence, reallocation', [-0.6, 0.35, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 12.6, 13.0) }),
   lab('act', 'the active dipole', [SX[ACT], FY + 1.45, 0.2], { tone: 'gold', size: 'xs', alpha: end(1.4) }),
   lab('g', `field ${vec(l < 22.4 ? V.REALLOC.before : V.REALLOC.after)}`, [3.25, FY + 1.6, 0.3], { tone: 'gold', size: 'xs', alpha: end(13.8) }),
-  lab('brk', 'seesaws flip by weight; dipoles by spent transmitter', [-0.6, 0.35, 0.3], { tone: 'dim', size: 'xs', alpha: end(13.4) }),
+  lab('brk', 'seesaws tip by weight, dipoles by transmitter', [-0.6, 0.35, 0.3], { tone: 'dim', size: 'xs', alpha: end(13.4) }),
 ]);
 
 const mt = set('mt', (l) => {
@@ -341,7 +341,7 @@ const mt = set('mt', (l) => {
   lab('g', `field ${vec(l < 14.6 ? V.REALLOC.before : V.REALLOC.after)}`, [0.65, FY + 1.6, 0.3], { tone: 'gold', size: 'xs', alpha: end(14.0) }),
   lab('p', `passes 1-4 at ρ 0.8: ${V.PASSES.map((p) => p.categories).join(', ')} categories`, [3.1, FY + 2.05, 0.3], { tone: 'light', size: 'xs', alpha: end(22.8) }),
   lab('dep', 'depressing synapses: Abbott and colleagues, 1997', [-2.4, 2.9, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 1.0, 1.6, 8.6, 9.0) }),
-  lab('brk', 'water conserves volume; dipoles compete by inhibition', [-2.4, 2.9, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 9.6, 10.2, 13.0, 13.4) }),
+  lab('brk', 'water keeps volume; dipoles inhibit each other', [-2.4, 2.9, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 9.6, 10.2, 13.0, 13.4) }),
 ]);
 
 const SETS = Object.freeze({ 'thought-experiment-1': te1, 'thought-experiment-2': te2, 'thought-experiment-3': te3, 'thought-experiment-4': te4, 'medium-term': mt });

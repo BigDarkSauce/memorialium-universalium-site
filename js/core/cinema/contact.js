@@ -30,9 +30,10 @@ function near(a, b) {
 
 export function floating(pieces, { sample, floorY = -1.9 }) {
   const c = clouds(pieces, sample); const up = new Set(); const queue = [];
-  c.forEach((k, i) => { if (k.lo[1] <= floorY + 0.12 || k.p.float || HUNG.test(k.id)) { up.add(i); if (k.lo[1] <= floorY + 0.12) queue.push(i); } });
+  c.forEach((k, i) => { if (k.lo[1] <= floorY + 0.12) { up.add(i); queue.push(i); } });
   while (queue.length) { const i = queue.pop(); c.forEach((k, j) => { if (!up.has(j) && near(c[i], k)) { up.add(j); queue.push(j); } }); }
-  return c.filter((_, i) => !up.has(i)).map((k) => k.id);
+  // Excused pieces are not faults themselves; they hold others up only when they stand on something (a slate on its easel).
+  return c.filter((k, i) => !up.has(i) && !k.p.float && !HUNG.test(k.id)).map((k) => k.id);
 }
 
 /** Built objects are named `${object}-${part}`; two objects clash when points of one lie inside a solid part of the other. */

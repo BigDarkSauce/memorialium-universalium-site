@@ -35,7 +35,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phoned([cam(0, [0.0, 3.0, 8.4], [0.0, -0.8, 0], 9), cam(28, [0.6, 3.2, 8.2], [0.2, -0.8, 0], 9), cam(34, [0.0, 1.6, 10.2], [0.0, 0.5, 0], 9.5)], cuts([[0, fr([0, -0.2, 0], 7.6)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.6, stagger: 0.3 }, { at: 26.8, dur: 1.2, stagger: 0.3 }],
-      model: { text: 'our shares: the inputs 0.96, 0.36, 0.64 normalised', up: 0.86 },
+      model: { text: 'our shares: inputs 0.96, 0.36, 0.64 normalised', up: 0.86 },
     },
     {
       id: 'gamma-beta', dur: 30, title: 'Bell ringers in a tower',
@@ -50,7 +50,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phoned([cam(0, [0.0, 1.4, 10.4], [0.0, 0.6, 0], 10), cam(30, [0.6, 1.6, 10.0], [0.2, 0.6, 0], 10)], cuts([[0, fr([0.75, 0.4, 0], 7.3)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.2, stagger: 0.3 }, { at: 18.0, dur: 1.4, stagger: 0.3 }],
-      model: { text: 'our rhythms 40 and 10 Hz; bands differ between labs', up: 0.86 },
+      model: { text: [[0, 'our rhythms 40 and 10 Hz'], [9, 'our bands: they differ between labs']], up: 0.86 },
     },
     {
       id: 'cholinergic-vigilance', dur: 30, title: 'A valve over stiff springs',
@@ -65,7 +65,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phoned([cam(0, [0.0, 1.2, 10.0], [0.0, 0.3, 0], 9.5), cam(30, [0.4, 1.4, 9.8], [0.0, 0.3, 0], 9.5)], cuts([[0, fr([-0.3, 0.4, 0], 7.35)]])),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.2, dur: 1.2, stagger: 0.3 }, { at: 13.6, dur: 1.2, stagger: 0.3 }],
-      model: { text: 'our toy: ρ = tonic 0.80 + burst 0.03; E and F on 5 × 3', up: 0.86 },
+      model: { text: [[0, 'our toy: ρ = tonic 0.80 + burst 0.03'], [9, 'our toy: E and F on 5 × 3']], up: 0.86 },
     },
   ],
 });
@@ -180,9 +180,9 @@ const htSet = set('ht', (l) => [
 ], (l, end) => [
   ...PORTS.map((c, j) => lab(`p${j}`, `port ${j + 1}: ${f3(l < 9.4 ? V.SHARES[j] : V.COND[j])}`, [c[0], -0.55, c[2] - 0.6], { tone: 'gold', size: 'sm', alpha: end(1.2 + 0.3 * j) })),
   lab('look', 'lookout: port 1 does not match the coast', [0, 2.2, -1.6], { tone: 'ember', size: 'xs', alpha: win(l, 9.2, 9.8, 13.0, 13.4) }),
-  lab('mean', 'Theory of Embedding Fields (1964); the method of minimal anatomies', [0, 2.2, -1.6], { tone: 'dim', size: 'xs', alpha: win(l, 18.0, 18.6, 21.8, 22.2) }),
-  lab('cap', 'the best category for an input, not a proof the whole code is optimal', [0, 2.2, -1.6], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 26.2, 26.6) }),
-  lab('brk', 'sand is conserved and pushed by hand; the field is deterministic', [0, 2.2, -1.6], { tone: 'dim', size: 'xs', alpha: end(30.8) }),
+  lab('mean', 'Embedding Fields (1964); minimal anatomies', [0, 2.2, -1.6], { tone: 'dim', size: 'xs', alpha: win(l, 18.0, 18.6, 21.8, 22.2) }),
+  lab('cap', 'best category for an input; not an optimal code', [0, 2.2, -1.6], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 26.2, 26.6) }),
+  lab('brk', 'sand is pushed by hand; the field is determined', [0, 2.2, -1.6], { tone: 'dim', size: 'xs', alpha: end(30.8) }),
 ]);
 
 // =============================================== gamma and beta ===========================================================
@@ -204,9 +204,9 @@ const gbSet = set('gb', (l) => {
   ];
 }, (l, end) => [
   ...FLOORS.map((y, i) => lab(`n${i}`, i === 1 ? '' : `layer ${NAMES[i]}`, [-3.2, y - 0.1, 0.4], { tone: 'dim', size: 'xs', alpha: end(1.0) })),
-  lab('w', 'STDP window 20 ms · gamma period · beta period (half scale)', [2.9, FY - 0.25, 0.6], { tone: 'light', size: 'xs', alpha: end(9.2) }),
-  lab('data', 'Buffalo and colleagues 2011: gamma above, slower rhythms below', [-1.0, 3.0, 0], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 26.0, 26.4) }),
-  lab('brk', 'rhythms emerge from dynamics, they are not scheduled', [-1.0, 3.0, 0], { tone: 'dim', size: 'xs', alpha: end(26.6) }),
+  lab('w', 'STDP 20 ms · gamma · beta periods (half scale)', [2.9, FY - 0.25, 0.6], { tone: 'light', size: 'xs', alpha: end(9.2) }),
+  lab('data', 'Buffalo et al. 2011: gamma above, slower below', [-1.0, 3.0, 0], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 26.0, 26.4) }),
+  lab('brk', 'rhythms emerge from dynamics, not a schedule', [-1.0, 3.0, 0], { tone: 'dim', size: 'xs', alpha: end(26.6) }),
 ]);
 
 // =============================================== cholinergic vigilance ====================================================
@@ -233,8 +233,8 @@ const chSet = set('ch', (l) => {
   lab('nb', 'nucleus basalis', [-1.8, 2.6, 0.2], { tone: 'gold', size: 'xs', alpha: end(1.0) }),
   lab('sp', 'layer 5 cells, braked by an AHP current', [-1.8, -2.15, 0.5], { tone: 'light', size: 'xs', alpha: end(4.8) }),
   lab('r', `ρ = ${f2(V.C.achVigilance(V.ACH.rho0, burstAt(l)))}`, [2.1, 1.5, 0.3], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
-  lab('qt', 'acetylcholine also sets the quenching threshold (Palma and colleagues, 2012)', [0, 3.05, 0], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.6, 9.0) }),
-  lab('brk', 'acetylcholine blocks a potassium current; oil is only a picture', [0, 3.05, 0], { tone: 'dim', size: 'xs', alpha: end(18.0) }),
+  lab('qt', 'ACh also sets the quench threshold (Palma 2012)', [0, 3.05, 0], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.6, 9.0) }),
+  lab('brk', 'ACh blocks a potassium current; oil is a picture', [0, 3.05, 0], { tone: 'dim', size: 'xs', alpha: end(18.0) }),
 ]);
 
 const SETS = Object.freeze({ 'hypothesis-testing': htSet, 'gamma-beta': gbSet, 'cholinergic-vigilance': chSet });

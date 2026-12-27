@@ -36,7 +36,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `The same sixty rates, ${f2(V.RATES[0])} to ${f2(V.RATES[59])} per s, mark hours or links.` },
         { at: 21.4, say: 'How where and when bind into an episode is left open.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.6, 9.4], [0, -0.3, 0], 10), cam(13, [0.6, 1.8, 8.8], [0.4, -0.3, 0], 10), cam(26, [0.0, 1.7, 9.6], [0, -0.3, 0], 10.5)], [[0, [-2.2, 0.2, 0], 3.6], [13.2, [0.4, 0.2, 0], 8.4]]),
+      camera: phonedAt([cam(0, [0.0, 1.6, 9.4], [0, -0.3, 0], 10), cam(13, [0.6, 1.8, 8.8], [0.4, -0.3, 0], 10), cam(26, [0.0, 1.7, 9.6], [0, -0.3, 0], 10.5)], [[0, [-2.2, 0.2, 0], 3.6], [13.6, [-2.6, 0.2, 0], 4.0], [17.8, [2.0, 0.2, 0], 5.6]]),
       shots: shots(6),
     },
     {
@@ -49,9 +49,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Our toy: cut at 12 h, w ${f3(EARLY.w)}: lost. Safe after ${f1(CRIT)} h.` },
         { at: 21.4, say: 'Recent: hippocampus with cerebellum. Remote: medial prefrontal with cerebellum.' },
       ],
-      camera: [cam(1.6, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(13, [0.5, 1.4, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.3, 9.8], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(13, [0.5, 1.4, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.3, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.4, 0.2, 0], 4.0], [13.6, [2.6, 0.2, 0], 4.5]]),
       shots: shots(6),
-      model: { text: 'our toy: h(t) = (t/24)·exp(1 − t/24), dw/dt = 0.02·b·h·(1 − w), w₀ = 0.2, threshold 0.6', up: 0.86 },
+      model: { text: [[0, 'our toy: h(t) = (t/24)·exp(1 − t/24)'], [8.8, 'our dw/dt = 0.02·b·h·(1 − w)'], [17.2, 'our w₀ = 0.2, threshold 0.6']], up: 0.86 },
     },
     {
       id: 'bdnf-endogenous', dur: 26, title: 'A bellows that feeds its own forge',
@@ -63,9 +63,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Our toy: BDNF 0.5 never consolidates (w ${f3(LOW.wFinal)}); level 2 by ${f1(HIGH.critical)} h.` },
         { at: 21.4, say: 'Two consolidations: timed support across gaps, and ART search for categories.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.4], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.1, 9.6], [0, 0.0, 0], 10.5)], [[0, [-2.3, 0.2, 0], 4.4], [9.0, [2.6, 0.2, 0], 4.8], [13.2, [-2.3, 0.2, 0], 4.4], [21.6, [2.6, 0.2, 0], 4.8]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.4], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.1, 9.6], [0, 0.0, 0], 10.5)], [[0, [-2.3, 0.2, 0], 4.4], [9.5, [2.6, 0.2, 0], 4.6], [13.7, [-2.3, 0.2, 0], 4.4], [22.1, [2.6, 0.2, 0], 4.6]]),
       shots: shots(6),
-      model: { text: 'our toy: BDNF level b scales consolidation; 1 is our baseline', up: 0.86 },
+      model: { text: [[0, 'our toy: BDNF level b scales consolidation'], [8.8, 'our toy: b = 1 is our baseline']], up: 0.86 },
     },
   ],
 });
@@ -107,7 +107,7 @@ const episodic = set('em', (l) => {
   // the shadow sweeping the marks
   const sa = -Math.PI * (0.1 + 0.8 * clamp01((l - 2) / 20));
   // the shadow lies flat on the dial over the engraved marks, from just past the gnomon's foot outward (clear of its rod)
-  out.push({ id: 'em-sh-b', kind: 'band', material: 'iron', channel: 2, path: [0.2, 0.55, 0.9].map((u) => [SD[0] + u * Math.cos(sa), SD[1] + 0.05, SD[2] + u * Math.sin(sa)]), width: 0.05, g: 20 });
+  out.push({ id: 'em-sh-b', kind: 'band', material: 'iron', channel: 2, path: [0.45, 0.7, 0.95].map((u) => [SD[0] + u * Math.cos(sa), SD[1] + 0.05, SD[2] + u * Math.sin(sa)]), width: 0.05, g: 20 });
   // the measuring chain: links whose lengths follow the same gradient (scaled)
   let x = 0.2; const links = [];
   pk.slice().reverse().forEach((p, k) => { const len = 0.12 + 0.5 * (Math.log(p) - lo) / (hi - lo); links.push([[x, FLOOR_Y + 0.08, 0.6], [x + len, FLOOR_Y + 0.08, 0.6]]); x += len + 0.06; void k; });
@@ -128,7 +128,7 @@ const episodic = set('em', (l) => {
 }, (l, end) => [
   lab('feel', 'the resonance itself makes the emotion conscious', [-2.6, 1.0, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
   lab('sync', 'seeing, knowing and feeling, synchronized', [-2.6, 1.0, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.6, 13.2) }),
-  lab('brk', 'the brain makes its own timing; the sundial borrows the sun', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'the brain makes its timing; a sundial borrows it', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // ---- nstart-memory ----------------------------------------------------------------------------------------------------------
@@ -151,7 +151,7 @@ const nstart = set('ns', (l) => {
   out.push({ id: 'ns-th', kind: 'bar', material: 'rust', channel: 2, a: ch.map(0, 0.6), b: ch.map(336, 0.6), thick: 0.012, g: 20, from: 3 });
   out.push(marker('ns-cr', ch.map, CRIT, 1.0, { from: 4 }));
   out.push(...ticks('ns-tk', ch.map, [0, 48, 168, 336], { from: 2, fmt: (t) => (t === 0 ? '0' : `${t / 24} d`) }));
-  out.push(word('ns-cn', 'hippocampal activity h (chalk), cortical weight w (gold), threshold 0.6', [2.6, 1.98, -0.48], { h: 0.11, ink: 'chalk', from: 2 }));
+  out.push(word('ns-cn', 'hippocampus h (chalk), cortex weight w (gold), threshold 0.6', [2.6, 1.98, -0.48], { h: 0.11, ink: 'chalk', from: 2 }));
   out.push(...board('ns-bd', [2.6, -1.3, -0.4], [
     `h peaks at 24 h (${f3(H24)}); at 14 d ${f3(H14)}`,
     `critical lesion time ${f1(CRIT)} h; final w ${f3(LATE.wFinal)}`,
@@ -160,7 +160,7 @@ const nstart = set('ns', (l) => {
 }, (l, end) => [
   lab('pull', 'scaffold pulled early: the arch falls', [-2.4, 1.0, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.6, 10.2, 12.0, 12.6) }),
   lab('stand', 'pulled late: it stands on its own', [-2.4, 1.0, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 20.0, 20.6) }),
-  lab('brk', 'the hippocampus works meanwhile, bursting with BDNF; a scaffold only stands', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 13.4, 14.0, 16.6, 17.2) }),
+  lab('brk', 'hippocampus bursts with BDNF; a scaffold stands', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 13.4, 14.0, 16.6, 17.2) }),
 ]);
 
 // ---- bdnf-endogenous --------------------------------------------------------------------------------------------------------
@@ -196,10 +196,10 @@ const bdnf = set('bd', (l) => {
   ], { h: 0.14, from: 5 }));
   return out;
 }, (l, end) => [
-  lab('back', 'hot air returns: the next puff is stronger (retrograde BDNF)', [-2.6, 1.2, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
-  lab('alone', 'the smith walks away; the puffs go on (endogenous bursting)', [-2.6, 1.2, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 16.6, 17.2) }),
-  lab('iu', 'too much or too little BDNF disrupts ocular dominance columns', [-2.6, 1.55, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
-  lab('brk', 'BDNF also prunes old connections, which the fire hides', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('back', 'hot air returns: stronger puff, retrograde BDNF', [-2.6, 1.2, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
+  lab('alone', 'the smith leaves; puffs go on (endogenous)', [-2.6, 1.2, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 16.6, 17.2) }),
+  lab('iu', 'too much or little BDNF disrupts ocular columns', [-2.6, 1.55, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
+  lab('brk', 'BDNF also prunes old links; the fire hides it', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 export function makeEpisode({ glyph, n } = {}) {

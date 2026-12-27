@@ -37,6 +37,30 @@ export function slate(id, pos, lines, o = {}) {
     })).filter(Boolean),
   ];
 }
+/** Why a slate of words may hang in the air: it is the scene's caption of formulas, not furniture in the room. */
+export const WORDS_WHY = 'a board of words: the formulas the scene is about, not furniture';
+/** Mark pieces as hanging on purpose, with the reason (tools/scene-check.mjs lets them be). */
+export const afloat = (pieces, why = WORDS_WHY) => pieces.map((p) => ({ ...p, float: why }));
+/** A slate of words that hangs on purpose and enters with its first line (the slab takes that line's window). */
+export function wordSlate(id, pos, lines, o = {}) {
+  const ps = slate(id, pos, lines, o); const l0 = lines[0] ?? {};
+  const own = { ...(o.from === undefined && l0.from !== undefined ? { from: l0.from } : {}), ...(o.alpha === undefined && l0.alpha !== undefined ? { alpha: clamp01(l0.alpha) } : {}) };
+  return ps.map((p, i) => ({ ...p, ...(i === 0 ? own : {}), float: WORDS_WHY }));
+}
+/** Why a parse tree may hang: it is a drawing of a formula's structure, not a thing. */
+export const TREE_WHY = 'a parse tree: a drawing of the formula\'s structure';
+/**
+ * A stone wall standing on the floor behind a group of panels (pieces whose id passes `isPanel`): the panels' backs touch its
+ * face, so the boards hang on it. It spans the panels with a margin and rises `over` above the highest.
+ */
+export function backWall(id, pieces, o = {}) {
+  const isPanel = o.isPanel ?? ((p) => p.kind === 'slab' && /-p(anel)?$/.test(p.id));
+  const ps = pieces.filter(isPanel); if (!ps.length) return [];
+  const lo = Math.min(...ps.map((p) => p.pos[0] - p.size[0] / 2)); const hi = Math.max(...ps.map((p) => p.pos[0] + p.size[0] / 2));
+  const top = Math.max(...ps.map((p) => p.pos[1] + p.size[1] / 2)) + (o.over ?? 0.25); const back = Math.min(...ps.map((p) => p.pos[2] - p.size[2] / 2));
+  const d = o.d ?? 0.14; const m = o.margin ?? 0.25;
+  return [{ id, kind: 'slab', material: 'stone', channel: 1, tint: o.tint ?? '#3a3632', pos: [(lo + hi) / 2, (top + FLOOR_Y) / 2, back - 0.004 - d / 2], size: [hi - lo + 2 * m, top - FLOOR_Y, d], g: o.g ?? 220, k: 0.4, ...sh(o) }];
+}
 /** The y of line i of a slate centred at y with n lines. */
 export const lineY = (y, n, i, h = 0.24, gap = 1.55) => y + ((n - 1) / 2) * h * gap - i * h * gap;
 

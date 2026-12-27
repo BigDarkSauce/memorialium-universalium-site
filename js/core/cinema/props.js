@@ -121,6 +121,7 @@ export function jar(id, { foot, height = 1.2, radius = 0.34, level = 0.5, liquid
   ] };
 }
 
+/** The legs stand behind the slate all the way down, so they never cross what is written on it. */
 export function board(id, { pos, size = [2.6, 1.2], floorY = null, ...t }) {
   const [w, h] = size; const f = 0.06; const m = { channel: 1, ...t }; const [x, y, z] = pos;
   const rail = (n, p, s) => ({ id: `${id}-${n}`, kind: 'slab', material: 'wood', pos: p, size: s, g: 18, ...m });
@@ -128,7 +129,7 @@ export function board(id, { pos, size = [2.6, 1.2], floorY = null, ...t }) {
     { id: `${id}-slate`, kind: 'slab', material: 'stone', tint: '#23272e', pos: [x, y, z], size: [w, h, 0.04], g: 60, ...m },
     rail('t', [x, y + h / 2 + f / 2, z], [w + f * 2, f, 0.09]), rail('b', [x, y - h / 2 - f / 2, z], [w + f * 2, f, 0.09]),
     rail('l', [x - w / 2 - f / 2, y, z], [f, h, 0.09]), rail('r', [x + w / 2 + f / 2, y, z], [f, h, 0.09]),
-    ...(floorY === null ? [] : [-1, 1].map((k) => ({ id: `${id}-leg${k < 0 ? "L" : "R"}`, kind: 'bar', material: 'wood', a: [x + k * w * 0.36, y + h / 2, z - 0.06], b: [x + k * w * 0.46, floorY, z - 0.06 + 0.2], thick: 0.035, g: 16, ...m }))),
+    ...(floorY === null ? [] : [-1, 1].map((k) => ({ id: `${id}-leg${k < 0 ? "L" : "R"}`, kind: 'bar', material: 'wood', a: [x + k * w * 0.36, y + h / 2, z - 0.06], b: [x + k * w * 0.46, floorY, z - 0.2], thick: 0.035, g: 16, ...m }))),
   ] };
 }
 

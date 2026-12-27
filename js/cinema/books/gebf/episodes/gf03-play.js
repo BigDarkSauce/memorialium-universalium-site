@@ -16,6 +16,7 @@
  *   limits       the wall doubles past reading; previews of both dives; the hold "Light every lamp"         (bridge)
  *   coda         Figure and Ground; next station; the GEB station this prepares
  */
+import { phonedAt } from '../../cmrb/episodes/c04-parts.js';
 import { indexOf, part } from '../../../dive-kit.js';
 import * as V from './gf03-values.js';
 
@@ -100,7 +101,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 13.4, say: 'Among them ∧, ∨, →, ↔, exclusive or, and NAND: not both.' },
         { at: 17.6, say: `Fifty atoms: ${V.ROWS50} rows. Tables are hopeless at scale.` },
       ],
-      camera: [at(0, [0.0, 1.1, 10.4], [0.0, 0.6, 0], 8.6), at(22, [0.25, 1.1, 10.1], [0.1, 0.6, 0], 8.6)],
+      camera: phonedAt([at(0, [0.0, 1.1, 10.4], [0.0, 0.6, 0], 8.6), at(22, [0.25, 1.1, 10.1], [0.1, 0.6, 0], 8.6)], [[0, [0, 0.8, 0], 7.8]]),
       shots: [{ at: 0.4, ...first }, step(9.0)],
     },
     {
