@@ -9,6 +9,7 @@
  */
 import { seriesSum, regressLengths, readerActs, referenceGraph, hasCycle, wheelAngle, fittedRule } from '../../core/geb/propcalc-cinema.js';
 import { makeDive, P, every, at, part, indexOf, board, set, cloud } from './ep07-kit.js';
+import { stood, under, rod, pin, floated , phonedPlay } from './ep07-stand.js';
 import { checkGEB, detachOf } from './ep07-rigor.js';
 import { logic } from '../../core/geb/index.js';
 
@@ -37,7 +38,7 @@ function stones() {
     { kind: 'tubes', material: 'chalk', channel: 2, paths: [[[1.4, -0.2, 0], [3.4, -0.2, 0], [2.4, 1.5, 0], [1.4, -0.2, 0]]], thick: 0.03, g: 160, from: 1 },
     ...board([-2.4, 1.3, 0], ['A: things equal to one thing', 'are equal to each other', 'B: two sides equal one thing', 'Z: those two sides are equal'], { h: 0.25, font: 'serif', ink: 'chalk', pad: 0.6, g: 360, from: 1 }),
     ...board([-2.4, -0.4, 0.4], ['reader 1: grants if A and B then Z; doubts A, B'], { h: 0.22, font: 'serif', ink: 'chalk', pad: 0.4, g: 200, from: 1 }),
-    ...board([-2.4, -0.95, 0.4], ['reader 2: grants A and B; refuses the if-then'], { h: 0.22, font: 'serif', ink: 'chalk', pad: 0.4, g: 200, from: 1 }),
+    ...board([-2.4, -1.05, 0.4], ['reader 2: grants A and B; refuses the if-then'], { h: 0.22, font: 'serif', ink: 'chalk', pad: 0.4, g: 200, from: 1 }),
   ];
 }
 
@@ -68,7 +69,7 @@ function door(l) {
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0.5], size: [9, 0.3, 3], g: 300 },
     { kind: 'slab', material: 'stone', channel: 1, pos: [-2.6, 0.2, -0.6], size: [1.4, 4.2, 0.5], g: 220 },
     { kind: 'slab', material: 'stone', channel: 1, pos: [2.6, 0.2, -0.6], size: [1.4, 4.2, 0.5], g: 220 },
-    { kind: 'slab', material: 'stone', channel: 1, pos: [-1.9 + 1.9 * Math.cos(swing), 0.2, -0.6 - 1.9 * Math.sin(swing)], size: [3.8, 4.2, 0.3], rot: [0, swing, 0], g: 400 },
+    { kind: 'slab', material: 'stone', channel: 1, pos: [-1.9 + 1.9 * Math.cos(swing) + 0.15 * Math.sin(swing), 0.2, -0.75 - 1.9 * Math.sin(swing) + 0.15 * Math.cos(swing)], size: [3.8, 4.2, 0.3], rot: [0, swing, 0], g: 400 },
     { kind: 'slab', material: 'iron', channel: 2, pos: [1.2, 0.0, -0.3], size: [0.6, 0.8, 0.2], g: 120, to: 1 },
     { kind: 'bar', material: 'iron', channel: 2, a: [1.2, 0.0, -0.2], b: [1.2 + 0.6 * Math.cos(turn * 1.57), 0.6 * Math.sin(turn * 1.57), 0.1], thick: 0.06, g: 60, to: 1 },
     ...Array.from({ length: 18 }, (_, k) => ({ kind: 'slab', material: 'wax', channel: 2, pos: paper(k), size: [0.6, 0.02, 0.8], rot: [0, k * 0.7, 0], g: 20, alpha: k < heap ? 1 : 0 })),
@@ -105,13 +106,15 @@ function wheel(l) {
     { kind: 'bar', material: 'iron', channel: 2, a: [-1.2, -0.6, 0.2], b: [-1.2, -0.6, 1.0], thick: 0.08, g: 40 },
     { kind: 'slab', material: 'stone', channel: 1, pos: [2.6, -1.6, 0.6], size: [2.4, 0.8, 1.6], g: 200 },
     { kind: 'slab', material: 'wax', channel: 2, pos: [2.6, -1.15, 0.6], size: [1.2, 0.06, 0.8], rot: [0, 0, 0.05 * Math.sin(l * 2)], g: 100 },
-    { kind: 'spheres', material: 'stone', channel: 1, points: [[3.9, -0.8, 0.4]], radius: 0.32, g: 80 },
+    { kind: 'spheres', material: 'stone', channel: 1, points: [[3.6, -0.88, 0.4]], radius: 0.32, g: 80 },
     ...board([2.4, 1.4, 0], [`ticks 0–40: wheel = rule (${fittedRule(40)}°)`, `altered, tick ${WHEEL_AT}: wheel ${wheelAngle(WHEEL_AT, true)}°, rule ${fittedRule(WHEEL_AT)}°`], { h: 0.26, ink: 'gold', pad: 0.5, g: 300, from: 1 }),
   ];
 }
 
 // ---- the screenplay -----------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({stones: [[0,[-0.95,0.96,-0.3],10.41], [6.4,[0.54,-1.84,0.29],11.5], [11.8,[-0.44,-1.85,0.27],9.5]],jokes: [[0,[0.48,0.81,-0.1],9.58], [6.4,[0.01,-0.11,0],8.36], [18.3,[0,-0.05,0],9.01]],door: [[0,[0.05,1.44,-0.07],10], [8.6,[0,0.36,-0.02],7.8], [18.5,[-0.29,0.43,0.02],8.45]],stair: [[0,[0.01,1.77,-0.1],9.5], [6.4,[1.29,0.16,-0.46],7.8], [11.8,[1.29,0.15,-0.94],7.8], [23.7,[0.79,0.59,-0.2],8.72]],wheel: [[0,[0.42,1.06,-0.12],10], [6.4,[0.44,-1.85,0.16],10], [13.2,[1.67,-1.53,0.16],8.45]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep07d10',
   title: 'What the Tortoise said',
   scenes: [
@@ -179,25 +182,53 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.6, lift: 0.6, stagger: 0.5 }, { at: 10.6, dur: 1.6, lift: 0.3, stagger: 0.3 }],
     },
   ],
-});
+}, PHONE));
+
+// What holds the dive up (ep07-stand.js): boards on thin rods behind them, the Z sign on a short pin on its bank, each step of
+// the stair on a thin post, the machine's gear on an axle post; the chalk triangle and outlines are drawings; the lock and
+// its key are one object, as are the helmet and its notebook, and the gear and its arm.
+const zb = (b) => b.pos[2] - b.size[2] / 2 - 0.026;
+const at2 = (ps, name, i) => ps.find((p) => p.id === `${name}${i}`);
+const legsAt = (id, b, xs, floorY = -1.9) => (b ? xs.map((x, j) => rod(`${id}-leg${'LR'[j]}`, [x, b.pos[1], zb(b)], b, { floorY })) : []);
+const DRAWN = (what) => `a drawing in chalk: ${what}`;
+function fixStones(ps) {
+  const out = ps.map((p) => (p.id === 'stones9' ? floated(p, DRAWN('the triangle of A, B and Z')) : p));
+  const z = at2(ps, 'stones', 4); const opt = (i, f) => (at2(ps, 'stones', i) ? f(at2(ps, 'stones', i)) : []);
+  return [...out, ...under('stones-z', z, { floorY: -1.55, spread: 0.2 }), ...opt(6, (b) => under('stones-sums', b, { back: true })),
+    ...opt(10, (b) => under('stones-premises', b, { back: true })), ...opt(17, (b) => under('stones-readers', b, { back: true }))];
+}
+function fixJokes(ps) {
+  const out = ps.map((p) => (p.id === 'jokes1' ? { ...p, id: 'jokes-helmet-bowl' } : p.id === 'jokes2' ? { ...p, id: 'jokes-helmet-notebook' }
+    : p.id === 'jokes3' ? floated(p, DRAWN('outlines of things not yet invented')) : p));
+  return [...out, ...(at2(ps, 'jokes', 4) ? under('jokes-puns', at2(ps, 'jokes', 4), { back: true, floorY: -1.8 }) : []), ...legsAt('jokes-rule', at2(ps, 'jokes', 6), [-0.4, 1.26], -1.8)];
+}
+function fixDoor(ps) {
+  const out = ps.map((p) => (p.id === 'door4' ? { ...p, id: 'door-lock-case' } : p.id === 'door5' ? { ...p, id: 'door-lock-key' }
+    : p.id === 'door26' ? { ...p, id: 'door-machine-gear' } : p.id === 'door27' ? { ...p, id: 'door-machine-arm' } : p));
+  const g = at2(ps, 'door', 26);
+  return [...out, ...legsAt('door-lengths', at2(ps, 'door', 24), [-2.4, 2.0]), ...legsAt('door-counts', at2(ps, 'door', 28), [-3.3, 0.9]),
+    ...(g ? [rod('door-machine-axle', [g.pos[0], g.pos[1], g.pos[2] - g.thick / 2 - 0.026], g, { thick: 0.03 })] : [])];
+}
+const fixStair = (ps) => [...ps, ...ps.filter((p) => p.kind === 'slab').map((p, k) => pin(`stair-step${k}`, p, { thick: 0.03 })).slice(1)];
+const fixWheel = (ps) => [...ps, ...legsAt('wheel-ticks', at2(ps, 'wheel', 7), [1.6, 3.6], -1.2)];
 
 const SETS = {
-  stones: set('stones', () => stones(), (l, end) => [
+  stones: stood('stones', () => stones(), (l, end) => [
     lab('row', `the if-then fails in ${BREAKS.length} of ${ROWS_ABZ.length} rows`, [1.6, 2.4, 0], { tone: 'gold', alpha: end(26.4) }),
     lab('brk', 'the gaps stand for growing premises; each new one asks for the same step again', [0, 3.0, 0], { tone: 'dim', alpha: fade2(l, 6.0, 10.4) }),
-  ]),
-  jokes: set('jokes', (l) => jokes(l), (l, end) => [
+  ], fixStones),
+  jokes: stood('jokes', (l) => jokes(l), (l, end) => [
     lab('brk', 'a pun carries colour, not argument: the rows of A, B, Z are unchanged', [0, 2.6, 0], { tone: 'dim', alpha: end(21.0) }),
-  ]),
-  door: set('door', (l) => door(l), (l, end) => [
+  ], fixJokes),
+  door: stood('door', (l) => door(l), (l, end) => [
     lab('brk', 'a key turns on a lock; nothing can turn a mind that will not walk through', [0, -2.75, 0.8], { tone: 'dim', alpha: end(22.0) }),
-  ]),
-  stair: set('stair', () => stair(), (l, end) => [
+  ], fixDoor),
+  stair: stood('stair', () => stair(), (l, end) => [
     lab('brk', 'the stair is the author\'s picture; logicians dispute whether each premise is a higher level', [0, -2.6, 0.6], { tone: 'dim', alpha: end(16.8) }),
-  ]),
-  wheel: set('wheel', (l) => wheel(l), (l, end) => [
+  ], fixStair),
+  wheel: stood('wheel', (l) => wheel(l), (l, end) => [
     lab('brk', 'a wheel neither accepts nor refuses; whether a mind is like it, the book goes on to ask', [0, 2.9, 0], { tone: 'dim', alpha: end(22.0) }),
-  ]),
+  ], fixWheel),
 };
 
 // ---- cast and proofs ----------------------------------------------------------------------------------------------------------

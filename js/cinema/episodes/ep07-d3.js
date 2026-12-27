@@ -11,6 +11,7 @@ import {
   regressLengths, readerActs, TOY, toyStep, BODIES, springReading, beamLevel, RULES, fitCount, extend, FIB9, LUCAS,
 } from '../../core/geb/propcalc-cinema.js';
 import { makeDive, P, every, at, part, indexOf, board, balance, cloud, set } from './ep07-kit.js';
+import { stood, under, floated , phonedPlay } from './ep07-stand.js';
 
 // ---- the numbers the film shows -------------------------------------------------------------------------------------
 const EARTH = BODIES.find((b) => b.name === 'Earth'); const MARS = BODIES.find((b) => b.name === 'Mars');
@@ -65,7 +66,7 @@ function station(x, g, world) {
 }
 const METEOR = { from: [-1.5, 4.8, -3], to: [3.3, -1.75, 0.3] };
 const meteor = [
-  { kind: 'disc', material: 'gold', channel: 2, pos: [3.3, -1.86, 0.45], radius: 0.6, thick: 0.05, rot: [-Math.PI / 2, 0, 0], from: 1 },
+  { kind: 'disc', material: 'gold', channel: 2, pos: [3.3, -1.86, 0.62], radius: 0.6, thick: 0.05, rot: [-Math.PI / 2, 0, 0], from: 1 },
   { kind: 'cloud', material: 'ember', body: false, g: 700, k: 1.3, from: 1, points: (j, n) => { const u = j / n; const w = (((j * 0.618034) % 1) - 0.5) * 0.14 * (1 - u); return [0, 1, 2].map((d) => METEOR.from[d] + (METEOR.to[d] - METEOR.from[d]) * u + w); } },
   { kind: 'spheres', material: 'stone', channel: 1, points: [[3.55, -2.7, 0.55]], radius: 0.16, g: 80, from: 1 },
   cloud('ash', [3.3, -2.3, 0.45], [0.8, 0.6, 0.6], { g: 200, from: 1 }),
@@ -109,7 +110,9 @@ const cage = [
 ];
 
 // ---- the screenplay -------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({walker: [[0,[-2.39,1.79,-2.95],8.32], [6.4,[0.12,0.37,-5.98],9.38], [14,[0.13,-1.38,1.88],9], [17.4,[0.35,-1.47,1.29],9], [22.4,[0,0.23,-0.14],10.83], [27.4,[-0.01,-0.99,0.03],10.49]],balances: [[0,[-0.28,1.68,-0.03],11.61], [5.6,[-0.59,0.32,-0.29],11.25], [16,[-0.33,0.32,-0.04],10.75], [29.4,[-0.33,0.04,-0.43],10.75]],plaques: [[0,[-1.03,1.61,0.01],9.51], [6,[0.49,0.05,0.02],9.11], [12.4,[0.17,-0.31,0.02],9.35], [22.5,[-0.1,-0.76,0.01],10]],cage: [[0,[0.04,1.4,-0.05],9.6], [6,[0.02,0,-0.03],8.5], [18.3,[-0.05,0.09,0.01],10]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep07d3',
   title: 'Who decides what a message means?',
   scenes: [
@@ -167,39 +170,60 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 3.6, lift: 0.8, stagger: 0.5 }, { at: 15.4, dur: 2.0, lift: 0.4, stagger: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- the sets: pieces and labels ------------------------------------------------------------------------------------
 const lab = (id, text, pos, o = {}) => ({ id, text, at: pos, ...o });
+const num = (p, name) => Number(p.id.slice(name.length));
+// Each tablet stands on two thin rods behind it; a jukebox's glass is set in its case (one object).
+function fixWalker(ps) {
+  const out = ps.map((p) => { const i = num(p, 'walker'); const j = [20, 23, 26, 29].indexOf(i); const g = [21, 24, 27, 30].indexOf(i);
+    return j >= 0 ? { ...p, id: `walker-juke${j}-case` } : g >= 0 ? { ...p, id: `walker-juke${g}-glass` } : p; });
+  return [...out, ...ps.filter((p) => p.kind === 'slab' && num(p, 'walker') <= 12).flatMap((p) => under(`walker-tab${num(p, 'walker') / 2}`, p, { back: true }))];
+}
+// Each balance is one object (post, beam, cords, pans); its foot is set into the bench, so it is named as part of the bench.
+// The reading plate stands on two short rods; the world's name board on two rods behind it, clear of the beam.
+const BAL = ['post', 'foot', 'beam', 'cords', 'panL', 'panR'];
+function fixBalances(ps) {
+  const out = ps.map((p) => { const i = num(p, 'balances'); const s = i >= 16 ? 1 : 0; const k = i - 16 * s - 6;
+    if (i < 32 && k >= 0 && k < 6) return { ...p, id: k === 1 ? `balances-bench${s}-foot` : `balances-bal${s}-${BAL[k]}` };
+    if (i === 16 * s) return { ...p, id: `balances-bench${s}-top` };
+    return p; });
+  const at = (i) => ps.find((p) => p.id === `balances${i}`);
+  return [...out, ...[0, 1].flatMap((s) => [...under(`balances-plate${s}`, at(16 * s + 4)), ...under(`balances-sign${s}`, at(16 * s + 14), { back: true, spread: 0.34 })])];
+}
+const fixPlaques = (ps) => [...ps, ...under('plaques-pebbles', ps.find((p) => p.id === 'plaques0'), { back: true })];
+const DNA = 'a model of the molecule: DNA\'s double helix drawn large in the air';
+const fixCage = (ps) => ps.map((p) => (['cage10', 'cage11'].includes(p.id) ? floated(p, DNA) : p));
 const SETS = {
-  walker: set('walker', (l) => [...tablets, ...toy(l), ...juke],
+  walker: stood('walker', (l) => [...tablets, ...toy(l), ...juke],
     (l, end) => [
       lab('len', `written out in full: ${regressLengths(5).join(', ')} … symbols`, [-1.6, 2.6, -3], { tone: 'dim', lang: 'zxx', alpha: fade2(l, 6.4, 10.4) }),
       lab('built', 'its table: every leg phase, wound or not, has its next move', [0, 0.4, 1.6], { alpha: fade2(l, 13.6, 20.6) }),
       lab('song', 'the same song on every world', [0, 1.35, 0], { tone: 'gold', size: 'md', alpha: end(27.2) }),
       lab('brk', 'assumed: the decoders are natural and alike. Chauvinism? Next.', [0, -3.05, 0], { tone: 'dim', alpha: end(28.6) }),
-    ]),
-  balances: set('balances', () => [...station(-2.7, EARTH.g, 'Earth'), ...station(2.7, MARS.g, 'Mars'), ...meteor],
+    ], fixWalker),
+  balances: stood('balances', () => [...station(-2.7, EARTH.g, 'Earth'), ...station(2.7, MARS.g, 'Mars'), ...meteor],
     (l, end) => [
       lab('lvl', 'level: 1 kg against 1 kg', [0, 1.35, 0], { tone: 'gold', alpha: fade2(l, 10.6, 22.6) }),
       lab('wm', `${BODIES.length} worlds: the spring changes, the beam stays level`, [0, 3.35, 0], { alpha: fade2(l, 15.6, 22.6) }),
       lab('hole', 'a hole where a decoder should be', [3.3, -1.2, 0.6], { tone: 'ember', alpha: end(25.4) }),
       lab('brk', 'for meaning there is no beam balance yet: no independent test of intelligence', [0, 3.2, 0], { tone: 'dim', alpha: end(29.0) }),
-    ]),
-  plaques: set('plaques', () => plaques,
+    ], fixBalances),
+  plaques: stood('plaques', () => plaques,
     (l, end) => [
       lab('geno', 'genotype (1, 1)', [-3.6, 1.85, 0.2], { alpha: fade2(l, 2.0, 19.4) }),
       lab('pheno', 'phenotype: the rows', [1.4, 2.4, 0.2], { alpha: fade2(l, 6.0, 19.4) }),
       lab('fit', `rules that fit: 2 rows ${FIT2} · 3 rows ${FIT3} · 9 rows ${FIT9}`, [1.4, -2.75, 0.3], { tone: 'gold', alpha: fade2(l, 15.4, 19.4) }),
       lab('brk', 'the finder must count and add as we do', [0.8, 2.35, 0.2], { tone: 'dim', alpha: end(25.8) }),
-    ]),
-  cage: set('cage', () => cage,
+    ], fixPlaques),
+  cage: stood('cage', () => cage,
     (l, end) => [
       lab('ctx', 'a pattern a mind can find · a revolt that needs its history', [0, 2.75, 0.3], { alpha: fade2(l, 5.6, 14.6) }),
       lab('mol', 'as a molecule: a frame a chemist could study', [0, 2.65, 0.3], { alpha: fade2(l, 16.4, 20.4) }),
       lab('brk', 'as letters: no decoder for them travels with them', [0, 0.1, 0.3], { tone: 'ember', alpha: end(21.6) }),
       lab('neutral', 'the author raises the question without taking a side', [0, 2.75, 0.3], { tone: 'dim', alpha: end(26.6) }),
-    ]),
+    ], fixCage),
 };
 function fade2(l, a, c) { return Math.max(0, Math.min(1, (l - a) / 0.8, (c + 0.5 - l) / 0.5)); }
 

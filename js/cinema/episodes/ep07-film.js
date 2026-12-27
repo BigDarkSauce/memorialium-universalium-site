@@ -23,6 +23,7 @@ import {
   treeLayout, NEST, STONES, STONE, FLOOD, ANYTHING, TABLETS, TABLET_SIZE, REGRESS, DOMINO3,
 } from './ep07-forms.js';
 import { ROWS, LANES, gateOpen, flows, tiltOf, trueCount, FANTASY, NESTED, CHAIN, lastLine, SYLLOGISM, schemaOf, SCHEMA_XS, theoremsOf, caseCount } from './ep07-rigor.js';
+import { rod, legs } from './ep05-legs.js';
 
 const sq = (u) => Math.min(1, Math.max(0, u)) ** 2;
 const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
@@ -37,7 +38,8 @@ function follow(rows, local, value) {
   if (k === 0) return target;
   return settle(value(rows[k - 1].env), target, local - rows[k].at, 4);
 }
-const HOLD_CAMERA = Object.freeze({ pos: [1.8, 2.6, 9.4], look: [1.8, 2.0, 0], fov: 42, span: 8.4 });
+// the phone frames the derivation's last line and the goal above it
+const HOLD_CAMERA = Object.freeze({ pos: [1.8, 2.6, 9.4], look: [1.8, 2.0, 0], fov: 42, span: 8.4, phone: Object.freeze({ look: [0.6, 1.6, 0], span: 7.4 }) });
 const CHAIN_LINES = CHAIN.filter((l, k) => l.f && k >= 4).map((l) => l.f); // the four theorems stepped across
 const CHAIN_RULES = ['fantasy rule', 'contrapositive', 'double tilde', 'switcheroo'];
 const STEP_AT = (k) => 10.8 + k * 1.3;
@@ -59,15 +61,41 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
   const TREE = treeLayout();
 
   const bowl = (id, c, solid, b = BASIN, material = 'iron') => ({ id, kind: 'bowl', material, channel: 2, solid, pos: [c[0], c[1], c[2]], radius: b.r, depth: b.d });
+  /** Every basin stands on one thin iron post from the bottom of its bowl down to the floor of the scene. */
+  const stand = (id, c, solid, b = BASIN) => rod(`${id}-post`, [c[0], c[1] - b.d, c[2]], { solid });
+  const GAP = 0.035; // a pipe leaves a slot for the thin gate that drops across it
+  /** A lane's glass pipes, each cut where a gate stands across it, and two thin rods just behind the lane to the floor. */
+  function laneBodies(name, s) {
+    const gates = LANES[name].edges.map((e, k) => gateAt(name, k));
+    const out = [];
+    channelsOf(name).forEach(([[ax, ay], [bx, by]], k) => {
+      const cuts = ay === by ? gates.filter(([gx, gy]) => Math.abs(gy - ay) < 1e-6 && gx > Math.min(ax, bx) && gx < Math.max(ax, bx)).map(([gx]) => gx).sort((p, q) => p - q) : [];
+      const xs = [Math.min(ax, bx), ...cuts.flatMap((x) => [x - GAP, x + GAP]), Math.max(ax, bx)];
+      if (!cuts.length) { out.push(pipe(`ch-${name}-${k}`, [ax, ay, 0], [bx, by, 0], s, 0.09)); return; }
+      for (let j = 0; j < xs.length; j += 2) out.push(pipe(`ch-${name}-${k}${'abc'[j / 2]}`, [xs[j], ay, 0], [xs[j + 1], ay, 0], s, 0.09));
+    });
+    const y = channelsOf(name)[0][0][1];
+    LANE_POSTS[name].forEach((x, k) => out.push(rod(`ch-${name}-post${'LMR'[k * (3 - LANE_POSTS[name].length) + k]}`, [x, y, -0.115], { solid: s })));
+    return out;
+  }
+  const LANE_POSTS = { and: [-3.5, 0.4, 2.95], or: [-3.2, 2.65], not: [-2.9, 2.35] };
+  /** Each gate slides on a thin iron guide just behind it, from the floor to above its raised top; the gates of the or
+   *  and not lanes share one (they stand in one line). */
+  const guides = (s) => [-1.1, 0, 1.1].flatMap((x, i) => { const top = (x === 0 ? gateAt('or', 0)[1] : LANE_Y.and) + GATE.h / 2 + GATE.lift + 0.08;
+    const z = -(GATE.w / 2 + 0.04); return [{ id: `gate-guide${i}`, kind: 'bar', material: 'iron', channel: 2, tint: '#4a4440', solid: s, a: [x, -1.9, z], b: [x, top, z], thick: 0.016 }]; });
   const water = (id, c, level, solid, b = BASIN) => ({ id, kind: 'water', material: 'water', channel: 1, solid: solid * Math.min(1, level * 5), pos: waterIn(c, level, b), radius: b.r * (0.55 + 0.4 * level) });
   const pipe = (id, a, b, solid, thick = 0.1) => ({ id, kind: 'bar', material: 'glass', channel: 2, solid, a, b, thick });
   const pool = () => ({ id: 'pool', kind: 'water', material: 'water', channel: 1, solid: 1, pos: [0, POOL_Y, -1.5], radius: 26 });
 
   function basinBodies(local, s) {
-    return [bowl('bP', BASINS.P, s), bowl('bQ', BASINS.Q, s),
+    return [bowl('bP', BASINS.P, s), bowl('bQ', BASINS.Q, s), stand('bP', BASINS.P, s), stand('bQ', BASINS.Q, s),
       water('wP', BASINS.P, follow(BASIN_ROWS, local, (e) => (e.P ? 1 : 0)), s), water('wQ', BASINS.Q, follow(BASIN_ROWS, local, (e) => (e.Q ? 1 : 0)), s)];
   }
   const matchBody = (id, m, solid) => ({ id, kind: 'bar', material: 'root', channel: 2, solid, a: m.a, b: m.b, thick: 0.06 });
+  /** A match is held up by a thin iron rod under its foot. */
+  const matchRod = (id, m, solid) => rod(`${id}-rod`, [m.a[0], m.a[1] - 0.06, m.a[2]], { solid });
+  /** A stone tablet stands on two thin rods behind it. */
+  const tablet = (id, c, size, solid) => [{ id, kind: 'slab', material: 'stone', channel: 3, solid, pos: c, size }, ...legs(id, { pos: c, size }, { back: true, solid })];
 
   function bodiesAt(scene, local) {
     const out = [pool()];
@@ -76,37 +104,39 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       case 'basins': out.push(...basinBodies(local, solidity(local, 4.9, end))); break;
       case 'coda': out.push(...basinBodies(-1, solidity(local, 4.0, 14.65))); break;
       case 'gates': {
-        const s = solidity(local, 4.9, end);
+        const s = solidity(local, 4.9, end); out.push(...guides(s));
         for (const name of Object.keys(LANES)) {
-          channelsOf(name).forEach(([[ax, ay], [bx, by]], k) => out.push(pipe(`ch-${name}${k}`, [ax, ay, 0], [bx, by, 0], s, 0.09)));
+          out.push(...laneBodies(name, s));
           LANES[name].edges.forEach((e, k) => {
             const [gx, gy] = gateAt(name, k); const up = follow(GATE_ROWS, local, (env) => (gateOpen(e, env) ? GATE.lift : 0));
             out.push({ id: `g-${name}${k}`, kind: 'grid', material: 'iron', channel: 2, solid: s, xs: [0, 0.1, 0.2, 0.3, 0.4, 0.5], ys: [0, 0.125, 0.25, 0.375, 0.5], z: 0, pos: [gx, gy - 0.25 + up, GATE.w / 2], rot: [0, Math.PI / 2, 0], thick: 0.022 });
           });
           const oc = [OUTLET_X, LANE_Y[name] + 0.1, 0];
-          out.push(bowl(`o-${name}`, oc, s, OUTLET), water(`ow-${name}`, oc, follow(GATE_ROWS, local, (env) => (flows(LANES[name], env) ? 1 : 0)), s, OUTLET));
+          out.push(bowl(`o-${name}`, oc, s, OUTLET), stand(`o-${name}`, oc, s, OUTLET), water(`ow-${name}`, oc, follow(GATE_ROWS, local, (env) => (flows(LANES[name], env) ? 1 : 0)), s, OUTLET));
         }
         break;
       }
-      case 'wff': out.push({ id: 'tree', kind: 'tubes', material: 'chalk', channel: 2, solid: solidity(local, 4.4, end), paths: TREE.edges.map(([a, b]) => [[a[0], a[1] - 0.22, 0], [b[0], b[1] + 0.22, 0]]), thick: 0.035, straight: true }); break;
-      case 'strings': { const tb = STRING_TABLET; out.push({ id: 'tablet', kind: 'slab', material: 'stone', channel: 3, solid: solidity(local, 3.9, end), pos: tb.c, size: tb.size }); break; }
+      case 'wff': out.push({ id: 'tree', kind: 'tubes', material: 'chalk', channel: 2, solid: solidity(local, 4.4, end), paths: TREE.edges.map(([a, b]) => [[a[0], a[1] - 0.22, 0], [b[0], b[1] + 0.22, 0]]), thick: 0.035, straight: true, float: 'a diagram: the form tree of the sentence, drawn in chalk in the air' }); break;
+      case 'strings': { const tb = STRING_TABLET; out.push(...tablet('tablet', tb.c, tb.size, solidity(local, 3.9, end))); break; }
       case 'detach': {
         const s = solidity(local, 4.4, end); const [a, b] = detachChannel();
-        out.push(bowl('bP', DETACH.P, s), bowl('bQ', DETACH.Q, s), pipe('channel', a, b, s, 0.12));
+        out.push(bowl('bP', DETACH.P, s), bowl('bQ', DETACH.Q, s), stand('bP', DETACH.P, s), stand('bQ', DETACH.Q, s), pipe('channel', a, b, s, 0.12));
         out.push(water('wP', DETACH.P, 1, s), water('wQ', DETACH.Q, span(local, 9.2, 12.2), s));
         break;
       }
       case 'fantasy':
-        out.push(matchBody('stick', MATCH, solidity(local, 4.4, end)));
-        out.push({ id: 'tablet', kind: 'slab', material: 'stone', channel: 3, solid: solidity(local, 14.9, end), pos: TABLET.c, size: TABLET.size });
+        out.push(matchBody('stick', MATCH, solidity(local, 4.4, end)), matchRod('stick', MATCH, solidity(local, 4.4, end)));
+        out.push(...tablet('tablet', TABLET.c, TABLET.size, solidity(local, 14.9, end)));
         break;
       case 'nested':
         out.push(matchBody('stick1', NEST.outer.match, solidity(local, 4.4, end)), matchBody('stick2', NEST.inner.match, solidity(local, 4.4, end)));
-        out.push({ id: 'tablet', kind: 'slab', material: 'stone', channel: 3, solid: solidity(local, 16.8, end), pos: NEST.tablet.c, size: NEST.tablet.size });
+        out.push(matchRod('stick1', NEST.outer.match, solidity(local, 4.4, end)), matchRod('stick2', NEST.inner.match, solidity(local, 4.4, end)));
+        out.push(...tablet('tablet', NEST.tablet.c, NEST.tablet.size, solidity(local, 16.8, end)));
         break;
       case 'contra': {
         const s = solidity(local, 2.0, end);
-        out.push({ id: 'base', kind: 'slab', material: 'stone', channel: 2, solid: s, pos: [-0.1, DOMINO.floor - 0.12, 0], size: [5.2, 0.2, 1.8] });
+        const base = { id: 'base', kind: 'slab', material: 'stone', channel: 2, solid: s, pos: [-0.1, DOMINO.floor - 0.12, 0], size: [5.2, 0.2, 1.8] };
+        out.push(base, ...legs('base', base, { solid: s }));
         const [p, q] = dominoAngles(local); const pips = [];
         DOMINO.x.forEach((x, k) => {
           const th = k ? q : p; const pose = dominoPose(x, th); out.push({ id: `d${k}`, kind: 'slab', material: 'stone', channel: 3, solid: s, pos: pose.pos, rot: pose.rot, size: [DOMINO.w, DOMINO.h, DOMINO.d] });
@@ -122,27 +152,30 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         const k = Math.max(0, Math.min(3, Math.floor((local - STEP_AT(0)) / 1.3))); const u = (local - STEP_AT(k)) / 1.3;
         const from = STONES[Math.max(0, k - 1)]; const to = STONES[k]; const e = k === 0 ? 1 : sq(Math.min(1, u * 1.6));
         const hop = [from[0] + (to[0] - from[0]) * e, from[1] + 0.4 + Math.sin(Math.PI * Math.min(1, u * 1.6)) * (k ? 0.7 : 0), from[2]];
-        out.push({ id: 'walker', kind: 'spheres', material: 'gold', channel: 3, solid: s * span(local, STEP_AT(0) - 0.6, STEP_AT(0)), radius: 0.16, points: [hop] });
+        out.push({ id: 'walker', kind: 'spheres', material: 'gold', channel: 3, solid: s * span(local, STEP_AT(0) - 0.6, STEP_AT(0)), radius: 0.16, points: [hop], float: 'a marker: the gold bead hops from stone to stone' });
         break;
       }
       case 'weigh': out.push(...balanceBodies(local, solidity(local, 4.4, end))); break;
       case 'weighreg': out.push(...balanceStatic(REGRESS[1], solidity(local, 4.4, end))); break;
       case 'regress': {
         const s = solidity(local, 4.4, end);
-        out.push({ id: 'base', kind: 'slab', material: 'stone', channel: 2, solid: s, pos: [0, DOMINO.floor - 0.12, 0], size: [8.4, 0.2, 1.6] });
+        const base = { id: 'base', kind: 'slab', material: 'stone', channel: 2, solid: s, pos: [0, DOMINO.floor - 0.12, 0], size: [8.4, 0.2, 1.6] };
+        out.push(base, ...legs('base', base, { solid: s }));
         TABLETS.forEach((c, k) => out.push({ id: `tab${k}`, kind: 'slab', material: 'stone', channel: 3, solid: s * span(local, 4.4 + k * 1.6, 5.0 + k * 1.6), pos: c, size: TABLET_SIZE }));
         break;
       }
       case 'syllogism': {
         const s = solidity(local, 2.0, end);
-        out.push({ id: 'base', kind: 'slab', material: 'stone', channel: 2, solid: s, pos: [-0.1, DOMINO.floor - 0.12, 0], size: [6.0, 0.2, 1.8] });
+        const base = { id: 'base', kind: 'slab', material: 'stone', channel: 2, solid: s, pos: [-0.1, DOMINO.floor - 0.12, 0], size: [6.0, 0.2, 1.8] };
+        out.push(base, ...legs('base', base, { solid: s }));
         chain3(local).forEach((th, k) => { const pose = dominoPose(DOMINO3[k], th); out.push({ id: `d${k}`, kind: 'slab', material: 'stone', channel: 3, solid: s, pos: pose.pos, rot: pose.rot, size: [DOMINO.w, DOMINO.h, DOMINO.d] }); });
         break;
       }
       case 'explode': {
         const s = solidity(local, 4.4, end); const fill = span(local, 8.4, 11.0);
-        out.push(bowl('top', FLOOD.top, s), water('wtop', FLOOD.top, 1, s));
-        FLOOD.below.forEach((c, k) => { out.push(bowl(`b${k}`, c, s, OUTLET), water(`w${k}`, c, fill, s, OUTLET), pipe(`p${k}`, [FLOOD.top[0] + Math.sign(c[0]) * 0.5, FLOOD.top[1] - 0.3, 0], [c[0], c[1] + 0.05, 0], s, 0.08)); });
+        out.push(bowl('top', FLOOD.top, s), stand('top', FLOOD.top, s), water('wtop', FLOOD.top, 1, s));
+        // the four pipes leave the top basin from two spouts: one piece of pipework
+        FLOOD.below.forEach((c, k) => { out.push(bowl(`b${k}`, c, s, OUTLET), stand(`b${k}`, c, s, OUTLET), water(`w${k}`, c, fill, s, OUTLET), pipe(`spout-pipe-${k}`, [FLOOD.top[0] + Math.sign(c[0]) * 0.5, FLOOD.top[1] - 0.3, 0], [c[0], c[1] + 0.05, 0], s, 0.08)); });
         break;
       }
       default: break;
@@ -171,6 +204,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     const g = scaleGeometry(tiltOf(str)); const out = [];
     const B = (id, spec) => out.push({ id, channel: 2, solid, material: 'brass', ...spec });
     B('beam', { kind: 'bar', a: g.L, b: g.R, thick: 0.06 }); B('post', { kind: 'bar', a: [0, PIVOT[1] - 0.3, 0], b: [0, -1.6, 0], thick: 0.07 });
+    out.push(rod('post-foot', [0, -1.6, 0], { solid })); B('post-pin', { kind: 'bar', a: [0, PIVOT[1] - 0.3, 0], b: [0, PIVOT[1] - 0.06, 0], thick: 0.022 }); // a thin rod carries the post on to the floor
     for (const [side, endp, pan] of [['l', g.L, g.panL], ['r', g.R, g.panR]]) { B(`c${side}`, { kind: 'bar', a: endp, b: [pan[0], pan[1] + 0.3, 0], thick: 0.013 }); B(`pan${side}`, { kind: 'bowl', pos: [pan[0], pan[1] + 0.02, 0], radius: 0.75, depth: 0.28 }); }
     out.push({ id: 'pebbles', kind: 'spheres', material: 'stone', channel: 3, solid, radius: PEBBLE_R, points: [...Array.from({ length: trueCount(str) }, (_, k) => pebbleAt(g.panL, k)), ...Array.from({ length: caseCount(str) }, (_, k) => pebbleAt(g.panR, k))] });
     return out;
@@ -188,7 +222,9 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     const B = (id, spec) => out.push({ id, channel: 2, solid, material: 'brass', ...spec });
     B('beam', { kind: 'bar', a: g.L, b: g.R, thick: 0.06 });
     B('post', { kind: 'bar', a: [0, PIVOT[1] - 0.3, 0], b: [0, -1.6, 0], thick: 0.07 });
+    B('post-pin', { kind: 'bar', a: [0, PIVOT[1] - 0.3, 0], b: [0, PIVOT[1] - 0.06, 0], thick: 0.022 }); // the pivot pin the beam turns on
     B('base', { kind: 'bar', a: [-1.1, -1.6, 0], b: [1.1, -1.6, 0], thick: 0.08 });
+    out.push(...[-1, 1].map((k) => rod(`base-foot${k < 0 ? 'L' : 'R'}`, [k, -1.68, 0], { solid }))); // two thin feet to the floor
     for (const [side, endp, pan] of [['l', g.L, g.panL], ['r', g.R, g.panR]]) {
       B(`c${side}1`, { kind: 'bar', a: endp, b: [pan[0] - 0.7, pan[1], 0], thick: 0.013 });
       B(`c${side}2`, { kind: 'bar', a: endp, b: [pan[0] + 0.7, pan[1], 0], thick: 0.013 });
@@ -265,7 +301,8 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       });
     }
     if (scene.id === 'regress') {
-      REGRESS.forEach((j, k) => L(`j${k}`, k < 2 ? j : `${j.length} symbols`, [TABLETS[k][0], TABLETS[k][1] - 1.15 - (k % 2) * 0.35, 0.2], { lang: 'zxx', size: 'xs', tone: k ? 'light' : 'gold', alpha: end(5.0 + k * 1.6, 5.6 + k * 1.6) }));
+      // neighbouring names are written high and low in turn, far enough apart that on a phone they never touch
+      REGRESS.forEach((j, k) => L(`j${k}`, k < 2 ? j : `${j.length} symbols`, [TABLETS[k][0], TABLETS[k][1] - 1.15 - (k % 2) * 0.45, 0.2], { lang: 'zxx', size: 'xs', tone: k ? 'light' : 'gold', alpha: end(5.0 + k * 1.6, 5.6 + k * 1.6) }));
     }
     if (scene.id === 'weighreg') {
       L('formula', REGRESS[1], [0, 2.75, 0], { lang: 'zxx', size: 'md', tone: 'gold', alpha: end(1.0, 1.8) });
@@ -278,9 +315,10 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       L('pr', theoremsOf(SYLLOGISM)[0], [0, -1.55, 0], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: end(11.0, 11.8) });
     }
     if (scene.id === 'schema') {
+      // as in regress: neighbouring lines alternate high and low
       const k = Math.min(SCHEMA_XS.length - 1, Math.floor(local / (scene.dur / SCHEMA_XS.length))); const x = SCHEMA_XS[k]; const t0 = k * (scene.dur / SCHEMA_XS.length);
       const lines = schemaOf(x).filter((l, j) => l.f && j >= 4).map((l) => l.f);
-      lines.forEach((f, j) => L(`s${j}`, f, [STONES[j][0], STONES[j][1] + 0.75 + (j % 2) * 0.3, STONES[j][2]], { lang: 'zxx', size: 'xs', tone: j === 3 ? 'gold' : 'light', alpha: fade(local, t0 + 0.3 + j * 0.3, t0 + 0.8 + j * 0.3, t0 + scene.dur / SCHEMA_XS.length - 0.4, t0 + scene.dur / SCHEMA_XS.length) }));
+      lines.forEach((f, j) => L(`s${j}`, f, [STONES[j][0], STONES[j][1] + 0.75 + (j % 2) * 0.45, STONES[j][2]], { lang: 'zxx', size: 'xs', tone: j === 3 ? 'gold' : 'light', alpha: fade(local, t0 + 0.3 + j * 0.3, t0 + 0.8 + j * 0.3, t0 + scene.dur / SCHEMA_XS.length - 0.4, t0 + scene.dur / SCHEMA_XS.length) }));
       L('x', `x = ${x}`, [0, 1.6, 0], { lang: 'zxx', size: 'md', tone: 'gold', alpha: fade(local, t0 + 0.2, t0 + 0.6, t0 + scene.dur / SCHEMA_XS.length - 0.4, t0 + scene.dur / SCHEMA_XS.length) });
     }
     if (scene.id === 'weigh') {
@@ -305,7 +343,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     return {
       from: F.get(key(prev)), to: F.get(key(s)), fromKey: key(prev), toKey: key(s),
       mix, lift: 0.6, stagger: 0.3, jitter: 1.2, time, size: 6, glow: 1,
-      camera: drift(HOLD_CAMERA, time, 0.5),
+      camera: { ...drift(HOLD_CAMERA, time, 0.5), phone: { ...HOLD_CAMERA.phone, weight: 1, hold: true } },
       labels: [{ id: 'goal', text: `goal: ${HOLD.goal}`, at: [0, 2.1, 0], tone: 'gold', size: 'sm', lang: 'zxx', alpha: 1 }],
       bodies: [pool(), ...textBodies(key(s), Math.min(1, Math.max(0, (mix - 0.85) / 0.15)))],
     };

@@ -8,6 +8,7 @@
  * (ep07-rigor.js checkGEB) and is weighed by truth table. Built with the shared kit (js/cinema/dive-kit.js).
  */
 import { makeDive, P, every, at, part, indexOf, board, balance, set, tautology, GANTO, GANTO_PRINTED, derivationText } from './ep07-kit.js';
+import { stood, under, rod, floated , phonedPlay } from './ep07-stand.js';
 import { checkGEB, theoremsOf, CHAIN, ROWS, truth, tiltOf, interchanges, isWellFormed } from './ep07-rigor.js';
 import { logic } from '../../core/geb/index.js';
 
@@ -19,7 +20,7 @@ const env3 = logic.assignments(['P', 'Q', 'R']);
 const PAIRS = [['<x⊃y>', '<~y⊃~x>', 'contrapositive'], ['<~x∧~y>', '~<x∨y>', 'De Morgan'], ['<x∨y>', '<~x⊃y>', 'switcheroo']];
 const CHAIN_LINES = CHAIN.filter((l) => l.f && !['premise', 'double-tilde'].includes(l.by) || (l.by === 'double-tilde' && CHAIN.indexOf(l) > 4));
 const RULE_OF = { fantasy: 'fantasy', contrapositive: 'contrapositive', 'double-tilde': 'double tilde', switcheroo: 'switcheroo' };
-const domino = (x, tilt, from, to) => ({ kind: 'slab', material: 'stone', channel: 1, pos: [x + 0.55 * Math.sin(tilt), -1.35 + 0.55 * (Math.cos(tilt) - 1), 0.8], size: [0.22, 1.1, 0.6], rot: [0, 0, -tilt], g: 120, from, to });
+const domino = (x, tilt, from, to) => ({ kind: 'slab', material: 'stone', channel: 1, pos: [x + 0.55 * Math.sin(tilt), -1.35 + 0.55 * (Math.cos(tilt) - 1) + 0.11 * Math.abs(Math.sin(tilt)), 0.8], size: [0.22, 1.1, 0.6], rot: [0, 0, -tilt], g: 120, from, to });
 const latchRow = (cx, y, from, to) => [
   { kind: 'tubes', material: 'iron', channel: 2, paths: [[[cx - 1.5, y, 0], [cx + 1.5, y, 0]]], thick: 0.04, g: 80, from, to },
 ];
@@ -101,7 +102,9 @@ function monks(l) {
 }
 
 // ---- the screenplay -----------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({rewire: [[0,[0.02,0.06,-0.01],8.94], [28.5,[-0.01,-0.25,0.04],9.88]],level: [[0,[-0.58,1.72,0.02],10], [6.4,[-1.14,0.38,0.03],8.63]],axe: [[0,[-0.24,0.99,0],9.4], [6.8,[-1.85,0.31,0.02],8.64], [14,[-0.36,0.3,0.04],11.75], [24.7,[-0.24,0.31,0.02],11.25]],monks: [[0,[0.01,-0.08,-0.69],9.5], [6.4,[-0.05,-0.49,-0.13],9.91], [16.8,[0.01,-0.38,-0.37],9.23], [22.2,[0.04,-0.35,-0.55],8.53]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep07d7',
   title: 'Rewiring the gates and Ganto\'s axe',
   scenes: [
@@ -158,27 +161,61 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.6, lift: 0.6, stagger: 0.5 }, { at: 9.6, dur: 1.4, lift: 0.2, stagger: 0.2 }],
     },
   ],
-});
+}, PHONE));
+
+// What holds the dive up (ep07-stand.js). Each wiring (wire, latches, gates) is one object on two thin posts; the boards
+// stand on rods behind them, down to the bench or to the wire below.
+const num = (p, name) => Number(p.id.slice(name.length));
+const zb = (b) => b.pos[2] - b.size[2] / 2 - 0.026;
+const WIRES = { 11: 'rewire-wireL-wire', lat0: 'rewire-wireL-latch0', lat1: 'rewire-wireL-latch1', 12: 'rewire-wireR-wire', 17: 'rewire-wireR-branches', 18: 'rewire-wireR-gateP', 20: 'rewire-wireR-gateQ', 22: 'rewire-wireR-or' };
+function fixRewire(ps) {
+  const out = ps.map((p) => { const k = WIRES[p.id] ?? WIRES[num(p, 'rewire')]; return k ? { ...p, id: k } : p; });
+  const at = (i) => ps.find((p) => p.id === `rewire${i}`); const add = [];
+  const w11 = at(11); if (w11) add.push(...[-4.05, -1.15, 1.15, 4.05].map((x, j) => rod(`rewire-wire${j < 2 ? 'L' : 'R'}-post${'LR'[j % 2]}`, [x, 0.6 - 0.04, 0], w11)));
+  const sign = (i, name, xs) => { const b = at(i); if (b) add.push(...xs.map(([x, y], j) => rod(`rewire-${name}-leg${'LR'[j]}`, [x, b.pos[1] - 0.2, zb(b)], b, { floorY: y }))); };
+  sign(24, 'and-sign', [[-3.26, 0.63], [-1.94, 0.63]]); sign(26, 'or-sign', [[1.94, 1.23], [3.26, 0.63]]);
+  const b5 = at(5); if (b5) add.push(...under('rewire-names', b5, { back: true }));
+  const b28 = at(28); if (b28) add.push(...under('rewire-chain', b28, { back: true }));
+  return [...out, ...add];
+}
+// Each balance is one object; its cords run down into its pans; the formula board rests on a rod on the post, the cards on two rods.
+const BAL = ['post', 'foot', 'beam', 'cords', 'panL', 'panR'];
+function fixLevel(ps) {
+  const pans = (k) => [4, 5].map((j) => ps.find((p) => p.id === `level${16 * k + j}`));
+  const out = ps.map((p) => { const i = num(p, 'level'); const k = Math.floor(i / 16); const j = i % 16;
+    if (j < 6) { const q = { ...p, id: `level-bal${k}-${BAL[j]}` };
+      if (j === 3) { const [l, r] = pans(k); return { ...q, paths: p.paths.map((path, s) => { const pan = s ? r : l; return [path[0], [path[1][0], pan.pos[1] - pan.depth + 0.02, path[1][2]]]; }) }; }
+      return q; }
+    return p; });
+  const add = [];
+  for (const k of [0, 1, 2]) {
+    const b = ps.find((p) => p.id === `level${16 * k + 6}`); if (b) add.push(rod(`level-sign${k}-pin`, [b.pos[0], b.pos[1] - b.size[1] / 2 + 0.004, zb(b)], b, { floorY: 0.7 }));
+    const c = ps.find((p) => p.id === `level${16 * k + 8}`); if (c) add.push(...[-0.5, 0.5].map((dx, j) => rod(`level-cards${k}-leg${'LR'[j]}`, [c.pos[0] + dx, c.pos[1], zb(c)], c)));
+  }
+  return [...out, ...add];
+}
+const AXE = 'the raised axe of the koan, held over both paths of the fork (its holder is left out of the picture)';
+const fixMonks = (ps) => ps.map((p) => (p.id === 'monks3' ? floated({ ...p, id: 'monks-axe-handle' }, AXE) : p.id === 'monks4' ? floated({ ...p, id: 'monks-axe-head' }, AXE) : p));
 
 const SETS = {
-  rewire: set('rewire', (l) => rewire(l), (l, end) => [
+  rewire: stood('rewire', (l) => rewire(l), (l, end) => [
     lab('dom', 'the second still standing: the first never fell', [-3.1, 0.2, 0.8], { alpha: fade2(l, 6.6, 10.2) }),
     lab('dm', 'equal in all 4 rows', [0, 2.75, 0], { tone: 'gold', alpha: fade2(l, 12.0, 25.4) }),
     lab('flag', 'our copy glosses P as "the flag is not moving"; the reading needs "the flag is moving"', [0, -1.25, 0.6], { tone: 'ember', alpha: fade2(l, 21.8, 25.6) }),
     lab('brk', 'a few readings illustrate; the four rows of the truth table check every case', [0, 2.6, 0], { tone: 'dim', alpha: end(27.6) }),
-  ]),
-  level: set('level', (l) => level(l), (l, end) => [
+  ], fixRewire),
+  level: stood('level', (l) => level(l), (l, end) => [
     lab('rain', '<P∨Q> read "it rains, or it does not" is true for one reading only', [0.8, -2.2, 0.6], { tone: 'dim', alpha: fade2(l, 6.0, 10.4) }),
     lab('brk', '"universally true" is a count over every completion, not a weight', [0.8, 3.0, 0], { tone: 'dim', alpha: end(21.4) }),
-  ]),
+  ], fixLevel),
   axe: set('axe', () => axeWall(), (l, end) => [
     lab('chk', `all ${GANTO.length} lines pass the rule checker; each true wherever its suppositions are`, [0, 3.65, 0], { tone: 'gold', alpha: end(32.8) }),
   ]),
-  monks: set('monks', (l) => monks(l), (l, end) => [
+  monks: stood('monks', (l) => monks(l), (l, end) => [
     lab('two', 'speak ⊃ heads off · silent ⊃ heads off', [0, 2.4, -0.6], { tone: 'light', alpha: fade2(l, 1.0, 9.4) }),
     lab('thm', 'in reality: <<<P⊃Q>∧<~P⊃Q>>⊃Q>', [0, 2.4, -0.6], { tone: 'gold', lang: 'zxx', alpha: fade2(l, 11.4, 15.6) }),
     lab('tok', 'Tokusan: "how is it on their side?" (the koan leaves Ganto\'s reply open)', [0, 2.4, -0.6], { tone: 'dim', alpha: end(17.0) }),
-  ]),
+  ], fixMonks),
 };
 
 // ---- cast and proofs ----------------------------------------------------------------------------------------------------

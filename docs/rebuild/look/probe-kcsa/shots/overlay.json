@@ -1,0 +1,34 @@
+{
+ "note": "orthographic views over the exact layout; masks = pixels not paper; diagram without marks, tags or membrane. atoms: diagram vs every heavy atom. drawing: the 2D proof (A and C) vs the 3D textbook with B and D hidden",
+ "atoms": {
+  "side": {
+   "diagramPx": 166046,
+   "atomPx": 221176,
+   "diagramOnAtoms": 0.976,
+   "atomsCoveredByDiagram": 0.733,
+   "iou": 0.72
+  },
+  "top": {
+   "diagramPx": 139943,
+   "atomPx": 184367,
+   "diagramOnAtoms": 0.942,
+   "atomsCoveredByDiagram": 0.715,
+   "iou": 0.685
+  },
+  "cut": {
+   "diagramPx": 143179,
+   "atomPx": 188673,
+   "diagramOnAtoms": 0.962,
+   "atomsCoveredByDiagram": 0.73,
+   "iou": 0.71
+  }
+ },
+ "drawing": {
+  "drawingPx": 120675,
+  "threeDPx": 143179,
+  "iou": 0.843,
+  "drawingCoveredBy3D": 1,
+  "threeDOnDrawing": 0.843,
+  "meanColourDistance": 28.8
+ }
+}

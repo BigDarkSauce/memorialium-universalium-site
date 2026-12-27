@@ -6,10 +6,10 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep06-film.js';
-import { sceneOf, castOf } from './ep06-play.js';
+import { sceneOf, castOf, phoned } from './ep06-play.js';
 import { PROOFS as ALL } from './ep06-rigor.js';
 
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep06d2',
   title: 'Copies that lose nothing',
   scenes: [
@@ -44,7 +44,7 @@ export const PLAY = Object.freeze({
       { at: 16.2, say: 'Back to the episode: now to the fugue.' },
     ]),
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

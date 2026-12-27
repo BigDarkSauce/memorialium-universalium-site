@@ -9,10 +9,12 @@
  *   contra, chain, weigh:0..2, explode:0|1.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phoned } from './ep06-play.js'; // a phone frame per scene, on the film's own camera path
 
 const FRONT = (z = 10.4, y = 1.6, x = 0, look = 0.5) => ({ pos: [x, y, z], look: [0, look, 0] });
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added (deep dives take their scenes from it). */
+export const RAW = Object.freeze({
   id: 'ep07',
   title: 'The propositional calculus',
   scenes: [
@@ -24,6 +26,7 @@ export const PLAY = Object.freeze({
         { at: 10.6, say: 'Two basins can be filled in four ways.' },
       ],
       camera: [{ at: 0, pos: [0, 6.5, 13], look: [0, -1.2, 0], span: 8.5 }, { at: 6, ...FRONT(9.0, 2.6, 0, 0.3), span: 7 }, { at: 16, ...FRONT(8.6, 2.8, 0.4, 0.3), span: 7 }],
+      phone: [[0, [0, 0.6, 0], 6.4]],
       shots: [{ at: 0, key: 'pool', dur: 0 }, { at: 0.4, key: 'basins', dur: 4.5, stagger: 0.6, lift: 1.2 }],
     },
     {
@@ -35,6 +38,7 @@ export const PLAY = Object.freeze({
         { at: 16.0, say: 'Not: a latch that drops exactly when P is up.' },
       ],
       camera: [{ at: 3, pos: [-2.2, 3.2, 9.4], look: [0.0, 0.4, 0], span: 9.0 }, { at: 22, pos: [-1.8, 3.6, 9.0], look: [0.0, 0.4, 0], span: 9.0 }],
+      phone: [[0, [0.1, 0.7, 0], 8.6]],
       shots: [{ at: 0.4, key: 'gates:0', dur: 4.5, stagger: 0.6, lift: 0.9 }, { at: 7.6, key: 'gates:1', dur: 1.4, stagger: 0.2 }, { at: 11.0, key: 'gates:2', dur: 1.4, stagger: 0.2 }, { at: 14.2, key: 'gates:3', dur: 1.4, stagger: 0.2 }],
     },
     {
@@ -46,6 +50,7 @@ export const PLAY = Object.freeze({
         { at: 16.0, say: 'So <P> and <P∧Q∧R> are not strings of the system.' },
       ],
       camera: [{ at: 3, ...FRONT(9.4, 1.4, 0, 0.9), span: 7.6 }, { at: 20, ...FRONT(9.0, 1.6, 0.3, 0.9), span: 7.6 }],
+      phone: [[0, [0, 0.8, 0], 6.4]],
       shots: [{ at: 0.4, key: 'wff', dur: 4, stagger: 0.5, lift: 0.8 }],
     },
     {
@@ -57,6 +62,7 @@ export const PLAY = Object.freeze({
         { at: 15.2, say: 'Strings with rules like these make the propositional calculus.', concept: 'propositional calculus' },
       ],
       camera: [{ at: 3, ...FRONT(9.6, 1.2, 0, 0.8), span: 8 }, { at: 20, ...FRONT(9.2, 1.0, -0.3, 0.8), span: 8 }],
+      phone: [[0, [0, 1.0, 0], 7.6]],
       shots: [{ at: 0.4, key: 'strings:0', dur: 3.5, stagger: 0.5, lift: 0.8 }, { at: 5.4, key: 'strings:1', dur: 2.2, stagger: 0.3, lift: 0.6 }, { at: 9.8, key: 'strings:2', dur: 2.2, stagger: 0.3, lift: 0.6 }],
     },
     {
@@ -68,6 +74,7 @@ export const PLAY = Object.freeze({
         { at: 17.0, say: 'Suppose, derive, step back out: the fantasy rule.', concept: 'fantasy rule' },
       ],
       camera: [{ at: 3, ...FRONT(9.8, 1.4, -0.4, 0.6), span: 9 }, { at: 22, ...FRONT(9.4, 1.3, 0.2, 0.6), span: 9 }],
+      phone: [[0, [0, 0.6, 0], 7.8]],
       shots: [{ at: 0.4, key: 'fantasy', dur: 4, stagger: 0.5, lift: 0.8 }, { at: 12.4, key: 'fantasy:out', dur: 2.5, stagger: 0.5, lift: -0.3 }],
     },
     {
@@ -79,6 +86,7 @@ export const PLAY = Object.freeze({
         { at: 16.8, say: 'Then the outer one closes: <P⊃<Q⊃<P∧Q>>>.' },
       ],
       camera: [{ at: 3, ...FRONT(9.8, 1.4, -0.4, 0.5), span: 9.2 }, { at: 22, ...FRONT(9.4, 1.5, 0.3, 0.5), span: 9.2 }],
+      phone: [[0, [-0.6, 0.8, 0], 7.8]],
       shots: [{ at: 0.4, key: 'nested', dur: 4, stagger: 0.5, lift: 0.8 }, { at: 14.4, key: 'nested:out', dur: 2.4, stagger: 0.5, lift: -0.3 }],
     },
     {
@@ -91,6 +99,7 @@ export const PLAY = Object.freeze({
       ],
       math: { at: 10.4, text: 'P ,  <P⊃Q>   ⟶   Q' },
       camera: [{ at: 3, ...FRONT(9.8, 2.0, 0, 0.3), span: 9.4 }, { at: 18, ...FRONT(9.4, 2.2, 0.5, 0.3), span: 9.4 }],
+      phone: [[0, [-0.1, 0.5, 0], 7.4]],
       shots: [{ at: 0.4, key: 'detach:0', dur: 4, stagger: 0.5, lift: 0.8 }, { at: 7.8, key: 'detach:1', dur: 2.6, stagger: 0.9, lift: 0.2 }],
     },
     {
@@ -103,6 +112,7 @@ export const PLAY = Object.freeze({
       ],
       math: { at: 11.0, text: '<P⊃Q>   ⟶   <~Q⊃~P>' },
       camera: [{ at: 1, pos: [4.4, 1.9, 6.4], look: [-0.1, 0.0, 0], span: 6.2 }, { at: 20, pos: [3.8, 2.2, 6.8], look: [-0.1, 0.0, 0], span: 6.2 }],
+      phone: [[0, [-0.1, 0.4, 0], 6.0]],
       shots: [{ at: 0.4, key: 'contra', dur: 1.6, stagger: 0.3, lift: 0.5 }],
     },
     {
@@ -116,6 +126,7 @@ export const PLAY = Object.freeze({
       ],
       hold: { at: 4.6, id: 'derive' },
       camera: [{ at: 2, pos: [0, 1.6, 9.4], look: [0, -1.2, 0], span: 9.2 }, { at: 26, pos: [0.6, 2.0, 9.0], look: [0, -1.2, 0], span: 9.2 }],
+      phone: [[0, [0, -1.7, 0], 8.6]],
       shots: [{ at: 0.4, key: 'chain', dur: 3.6, stagger: 0.5, lift: 0.6 }],
     },
     {
@@ -129,6 +140,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'Weighing decides any string: the theorems are the tautologies.' },
       ],
       camera: [{ at: 3, pos: [0, 1.4, 10.0], look: [0, 0.2, 0], span: 8 }, { at: 26, pos: [-0.8, 1.6, 9.6], look: [0, 0.2, 0], span: 8 }],
+      phone: [[0, [0, 0.6, 0], 7.0]],
       shots: [{ at: 0.4, key: 'weigh:0', dur: 4, stagger: 0.5, lift: 0.7 }, { at: 13.4, key: 'weigh:1', dur: 0 }, { at: 18.6, key: 'weigh:2', dur: 0 }],
     },
     {
@@ -141,6 +153,7 @@ export const PLAY = Object.freeze({
       ],
       math: { at: 10.8, text: '<<P∧~P>⊃Q>' },
       camera: [{ at: 3, ...FRONT(9.6, 1.8, 0, 0.3), span: 8.6 }, { at: 20, ...FRONT(9.2, 2.0, 0.3, 0.3), span: 8.6 }],
+      phone: [[0, [0, 0.5, 0], 7.6]],
       shots: [{ at: 0.4, key: 'explode:0', dur: 4, stagger: 0.5, lift: 0.8 }, { at: 7.0, key: 'explode:1', dur: 2.6, stagger: 0.8, lift: 0.2 }],
     },
     {
@@ -151,10 +164,13 @@ export const PLAY = Object.freeze({
         { at: 11.4, say: 'Next: numbers written as strings, with rules of their own.' },
       ],
       camera: [{ at: 3, ...FRONT(9.0, 2.4, 0, 0.3), span: 7.5 }, { at: 18, pos: [0, 6.5, 13], look: [0, -1.2, 0], span: 9 }],
+      phone: [[0, [0, 0.6, 0], 6.4]],
       shots: [{ at: 0.4, key: 'basins', dur: 3.6, stagger: 0.5, lift: 0.8 }, { at: 14.6, key: 'pool', dur: 3.0, stagger: 0.6, lift: -0.4 }],
     },
   ],
 });
+
+export const PLAY = Object.freeze(phoned(RAW));
 
 /** The interactive beat: the learner derives <P∨~P> (ep07-hold.js); states are derivations as JSON. */
 export const HOLD = Object.freeze({ id: 'derive', start: '', goal: '<P∨~P>', maxMoves: 14 });
@@ -189,7 +205,7 @@ export const CAST = Object.freeze([
  * episode's own, so its bodies and labels do too; a dive never stops for the episode's interactive beat or its formula.
  */
 export function sceneOf(id, beats, extra = {}) {
-  const s = PLAY.scenes.find((x) => x.id === id);
+  const s = RAW.scenes.find((x) => x.id === id);
   if (!s) throw new RangeError(`no scene "${id}"`);
   const { hold, math, ...rest } = s; void hold; void math;
   return Object.freeze({ ...rest, beats, ...extra });

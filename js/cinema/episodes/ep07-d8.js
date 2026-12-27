@@ -9,6 +9,7 @@
  * checked (ep07-rigor.js, ep07-kit.js). Built with the shared kit (js/cinema/dive-kit.js).
  */
 import { makeDive, P, every, at, part, indexOf, board, balance, cloud, set, tautology, deMorgan2Of, searchSmall, GANTO } from './ep07-kit.js';
+import { stood, under, rod, floated , phonedPlay } from './ep07-stand.js';
 import { checkGEB, theoremsOf, CHAIN, SYLLOGISM, tiltOf, tildeVariants, interchanges, regress, schemaOf, isWellFormed } from './ep07-rigor.js';
 import { logic } from '../../core/geb/index.js';
 import { rowsFor } from '../../core/geb/propcalc-cinema.js';
@@ -47,7 +48,7 @@ const box = (s, mat, from, label) => {
     { kind: 'slab', material: mat, channel: 2, pos: [-s / 2, y, 0], size: [t, h, s], g: 70, from },
     { kind: 'slab', material: mat, channel: 2, pos: [s / 2, y, 0], size: [t, h, s], g: 70, from },
     { kind: 'slab', material: mat, channel: 2, pos: [0, y - h * 0.2, s / 2], size: [s, h * 0.6, t], g: 90, from },
-    { kind: 'text', text: label, pos: [0, y - h * 0.2, s / 2 + 0.05], height: 0.2, font: 'serif', material: mat === 'stone' ? 'chalk' : 'iron', channel: 3, from },
+    { kind: 'text', text: label, pos: [0, y - h * 0.2, s / 2 + 0.05], height: 0.23, font: 'serif', material: mat === 'stone' ? 'chalk' : 'iron', channel: 3, from },
   ];
 };
 const CARROLL = regress(5);
@@ -84,7 +85,9 @@ function mould() {
 }
 
 // ---- the screenplay -----------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({rows: [[0,[-0.56,1.78,-0.03],10.4], [6.4,[-0.69,0.3,-0.02],8.54], [13.6,[0.19,0.46,-0.02],9.19]],egg: [[0,[0.07,1.34,-0.02],9.5], [6.4,[-0.33,-0.14,0],9.25], [18.7,[0,-1.01,0.04],7.48], [29.1,[0,0.36,0],10]],cast: [[0,[0.04,1.61,-0.01],10.4], [6.4,[0,0.04,0.02],9.38], [18.7,[-1.4,0.27,0.03],7.5]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep07d8',
   title: 'Tables, proofs of consistency and shortcuts',
   scenes: [
@@ -128,20 +131,62 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.6, lift: 0.6, stagger: 0.5 }, { at: 15.8, dur: 2.0, lift: 0.3, stagger: 0.3 }],
     },
   ],
-});
+}, PHONE));
+
+// What holds the dive up (ep07-stand.js): boards and columns of cards on thin rods behind them, the balance as one object
+// with its cords running down into its pans, the scroll machine's gear on an axle post, nested boxes resting one inside
+// another, the ladder one object (its rungs set in its rails).
+const num = (p, name) => Number(p.id.slice(name.length));
+const zb = (b) => b.pos[2] - b.size[2] / 2 - 0.026;
+const at2 = (ps, name, i) => ps.find((p) => p.id === `${name}${i}`);
+const column = (id, top, dxs) => dxs.map((dx, j) => rod(`${id}-leg${'LR'[j]}`, [top.pos[0] + dx, top.pos[1], zb(top)], top));
+const BAL = ['post', 'foot', 'beam', 'cords', 'panL', 'panR'];
+function fixRows(ps) {
+  const [pl, pr] = [4, 5].map((j) => at2(ps, 'rows', j));
+  const out = ps.map((p) => { const i = num(p, 'rows');
+    if (i < 6) { const q = { ...p, id: `rows-bal-${BAL[i]}` }; return i !== 3 ? q : { ...q, paths: p.paths.map((path, s) => { const pan = s ? pr : pl; return [path[0], [path[1][0], pan.pos[1] - pan.depth + 0.02, path[1][2]]]; }) }; }
+    if (i === 31) return { ...p, id: 'rows-machine-gear' };
+    if (i === 32) return floated({ ...p, id: 'rows-machine-scroll' }, 'the list of theorems unrolling from the machine as a strip of wax paper');
+    if (i === 33) return { ...p, id: 'rows-machine-plate' };
+    return p; });
+  const add = []; const f = at2(ps, 'rows', 6); if (f) add.push(rod('rows-sign-pin', [f.pos[0], f.pos[1] - f.size[1] / 2 + 0.004, zb(f)], f, { floorY: 0.6 }));
+  for (const [i, k] of [[8, 0], [10, 1]]) { const c = at2(ps, 'rows', i); if (c) add.push(...column(`rows-cards${k}`, c, [-0.4, 0.4])); }
+  const g = at2(ps, 'rows', 31); if (g) add.push(rod('rows-machine-axle', [g.pos[0], g.pos[1], -0.15], g, { thick: 0.03 }));
+  const kp = at2(ps, 'rows', 33); if (kp) add.push(...under('rows-machine-plate', kp));
+  const n = at2(ps, 'rows', 24); if (n) add.push(...under('rows-counts', n, { back: true }));
+  const r = at2(ps, 'rows', 35); if (r) add.push(...under('rows-listed', r, { back: true }));
+  return [...out, ...add];
+}
+const BOX = ['bottom', 'back', 'left', 'right', 'front'];
+const LEVEL = { wax: 0.12, stone: 0.06, glass: 0 };
+const up = (p, dy) => ({ ...p, pos: [p.pos[0], p.pos[1] + dy, p.pos[2]] });
+function fixEgg(ps) {
+  const out = ps.map((p) => { const i = num(p, 'egg'); if (i < 10 || i > 27) return p; const b = Math.floor((i - 10) / 6); const j = (i - 10) % 6; const mat = ['wax', 'stone', 'glass'][b];
+    const q = up(p, LEVEL[mat]); return j < 5 ? { ...q, id: `egg-${mat}box-${BOX[j]}` } : q; });
+  const add = []; for (const [i, k] of [[2, 'imprudence'], [6, 'prudence']]) { const b = at2(ps, 'egg', i); if (b) add.push(...under(`egg-${k}`, b, { back: true })); }
+  const c = at2(ps, 'egg', 28); if (c) add.push(...[-1.8, 1.8].map((x, j) => rod(`egg-regress-leg${'LR'[j]}`, [x, c.pos[1], zb(c)], c)));
+  return [...out, ...add];
+}
+function fixCast(ps) {
+  const out = ps.map((p) => { const i = num(p, 'cast'); return i >= 25 && i <= 30 ? { ...p, id: `cast-ladder-rung${i - 25}` } : i === 31 ? { ...p, id: 'cast-ladder-rails' } : p; });
+  const add = []; const c1 = at2(ps, 'cast', 1); if (c1) add.push(...under('cast-chain', c1, { back: true }));
+  const c10 = at2(ps, 'cast', 10); if (c10) add.push(...column('cast-casts', c10, [-0.5, 0.5]));
+  const c18 = at2(ps, 'cast', 18); if (c18) add.push(...[-2.2, -0.6].map((x, j) => rod(`cast-rules-leg${'LR'[j]}`, [x, c18.pos[1], zb(c18)], c18)));
+  return [...out, ...add];
+}
 
 const SETS = {
-  rows: set('rows', (l) => rows(l), (l, end) => [
+  rows: stood('rows', (l) => rows(l), (l, end) => [
     lab('brk', 'that every tautology is also a theorem (completeness) is not proved in the chapter', [0, 3.25, 0], { tone: 'dim', alpha: end(22.2) }),
-  ]),
-  egg: set('egg', (l) => egg(l), (l, end) => [
+  ], fixRows),
+  egg: stood('egg', (l) => egg(l), (l, end) => [
     lab('mi', 'MI and MIU together: no clash · x and ~x: a clash, if ~ means not', [0, 2.9, 0], { tone: 'dim', alpha: fade2(l, 11.4, 15.4) }),
     lab('brk', 'a long, odd or machine-made proof is when people stop to ask', [0, 0.6, 0.6], { tone: 'dim', alpha: fade2(l, 22.0, 26.0) }),
-  ]),
-  cast: set('cast', () => mould(), (l, end) => [
+  ], fixEgg),
+  cast: stood('cast', () => mould(), (l, end) => [
     lab('two', 'the ∨ inside a string is not the "or" of English about strings', [-1.4, -1.7, 0.6], { tone: 'ember', alpha: end(22.2) }),
     lab('brk', 'formalizing the metatheory moves the outside one level up', [2.6, 3.35, 0], { tone: 'dim', alpha: end(27.2) }),
-  ]),
+  ], fixCast),
 };
 
 // ---- cast and proofs ----------------------------------------------------------------------------------------------------------

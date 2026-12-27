@@ -23,9 +23,16 @@ import {
   meetings, meetingRod, tally, risingKeys, helixAt, KEY_NAMES, RISING, RIDDLE, chordAt, MIDDLE,
 } from './ep06-rigor.js';
 import { describe } from './ep06-hold.js';
+import { rod, legs } from './ep05-legs.js';
 
 const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
-const HOLD_CAMERA = Object.freeze({ pos: [1.3, 1.3, 10.8], look: [1.3, 0.6, 0], fov: 42, span: 10.4 });
+// the phone frames the leader and the ghost the learner's rule makes
+const HOLD_CAMERA = Object.freeze({ pos: [1.3, 1.3, 10.8], look: [1.3, 0.6, 0], fov: 42, span: 10.4, phone: Object.freeze({ look: [0.2, 1.0, 0], span: 9.6 }) });
+// The notes, strands, helix and meetings are a diagram (time across, pitch up) drawn in the air over the pool; the glass,
+// the gears and the mirrors stand on thin iron rods to the floor of the scene. Cursors run just in front of the roll.
+const ROLL = 'a diagram: a piano roll, each note drawn at its time and pitch over the pool';
+const DRAWN = 'a diagram drawn in the air: where the voices meet, weave or climb';
+const CURSOR_Z = 0.1; const PANE_FACE = 0.1;
 
 /** A dive (ep0Nd*.js) passes its own play, index and credit; its scenes reuse this film's scenes by id. */
 export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index = INDEX, credit = CREDIT } = {}) {
@@ -49,14 +56,16 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     return solidity(local, appear, Math.min(moving[0] ? moving[0].at + 0.05 : Infinity, scene.dur + 0.05));
   }
   const bars = (prefix, line, L, material, solid, map = (p) => p, thick = 0.07) => sounding(line).map((x, k) => {
-    const { a, b } = noteBar(x, L); return { id: `${prefix}${k}`, kind: 'bar', material, channel: 3, solid, a: map(a), b: map(b), thick };
+    const { a, b } = noteBar(x, L); return { id: `${prefix}${k}`, kind: 'bar', material, channel: 3, solid, a: map(a), b: map(b), thick, float: ROLL };
   });
   const beads = (id, line, L, material, solid) => {
     const pts = [];
     for (const x of sounding(line)) { const { a, b } = noteBar(x, L); const m = Math.max(1, Math.round((b[0] - a[0]) / 0.06)); for (let j = 0; j <= m; j += 1) pts.push([a[0] + ((b[0] - a[0]) * j) / m, a[1], a[2]]); }
-    return { id, kind: 'spheres', material, channel: 3, solid, radius: 0.036, points: pts };
+    return { id, kind: 'spheres', material, channel: 3, solid, radius: 0.036, points: pts, float: ROLL };
   };
-  const playhead = (id, x, y0, y1, solid) => ({ id, kind: 'bar', material: 'iron', channel: 2, solid, a: [x, y0, 0.05], b: [x, y1, 0.05], thick: 0.022 });
+  const playhead = (id, x, y0, y1, solid) => ({ id, kind: 'bar', material: 'iron', channel: 2, solid, a: [x, y0, CURSOR_Z], b: [x, y1, CURSOR_Z], thick: 0.022, float: 'a diagram: the cursor marking the beat on the roll' });
+  /** A gear turns on a thin iron post just behind it, down to the floor. */
+  const gearPost = (id, g, solid) => rod(`${id}-post`, [g.c[0], g.c[1], g.c[2] - 0.13 - 0.027], { solid });
   const water = () => ({ id: 'pool', kind: 'water', material: 'water', channel: 1, solid: 1, pos: [0, POOL_Y, -1.5], radius: 26 });
 
   function bodiesAt(scene, local, t) {
@@ -78,6 +87,8 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         const L = LAYOUTS.mirror;
         out.push(...bars('t', THEME, L, 'brass', s), ...bars('f', INVERTED, L, 'glass', s));
         out.push({ id: 'mirror', kind: 'slab', material: 'glass', channel: 2, solid: s, pos: [0, F.mirrorHeight(), 0], size: [9.6, 0.03, 2.0] });
+        // four thin rods at its corners, clear of the notes in the middle
+        for (const [i, x] of [-4.6, 4.6].entries()) for (const [j, z] of [-0.9, 0.9].entries()) out.push(rod(`mirror-leg${i}${j}`, [x, F.mirrorHeight() - 0.015, z], { solid: s }));
         break;
       }
       case 'augment': {
@@ -85,15 +96,22 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         const beat = Math.min(20, Math.max(0, (local - AUG_START) * AUG_TEMPO)); const g = gearState(beat); const gl = gearState(Math.min(beat, 10));
         out.push({ id: 'gear-s', kind: 'gear', material: 'brass', channel: 2, solid: s, pos: GEARS.small.c, radius: GEARS.small.r, teeth: GEARS.small.teeth, thick: 0.26, angle: g.small - 0.45 * (2 * Math.PI / GEARS.small.teeth) });
         out.push({ id: 'gear-b', kind: 'gear', material: 'brass', channel: 2, solid: s, pos: GEARS.big.c, radius: GEARS.big.r, teeth: GEARS.big.teeth, thick: 0.26, angle: g.big + Math.PI - 0.95 * (2 * Math.PI / GEARS.big.teeth) });
+        out.push(gearPost('gear-s', GEARS.small, s), gearPost('gear-b', GEARS.big, s));
         out.push(playhead('cur-l', gl.leadX, LAYOUTS.lead.y0 - 0.7, LAYOUTS.lead.y0 + 0.7, s), playhead('cur-a', g.augX, LAYOUTS.aug.y0 - 0.7, LAYOUTS.aug.y0 + 0.7, s));
         break;
       }
       case 'pane': {
         const L = LAYOUTS.pane; const cx = beatX(canon.totalBeats(THEME) / 2, L);
         const th = Math.PI * span(local, TURN[0], TURN[1]); const turn = (p) => paneTurn(p, cx, th);
+        // the notes are painted on the face of the pane that looks at the viewer: on its front at the start and, once it has
+        // turned, on the face now in front (the paint stays on the glass as it turns, so the notes never sink behind it)
+        const onFace = (p) => turn([p[0], p[1], p[2] + PANE_FACE * Math.cos(th)]);
         const solid = solidity(local, 4.4, scene.dur + 0.05);
-        out.push(...bars('t', THEME, L, 'brass', solid, turn));
+        out.push(...bars('t', THEME, L, 'brass', solid, onFace));
         out.push({ id: 'pane', kind: 'slab', material: 'glass', channel: 2, solid, pos: [cx, F.PANE.c[1], 0], size: F.PANE.size, rot: [0, th, 0] });
+        // two thin rods under its lower edge, turning with it
+        const foot = F.PANE.c[1] - F.PANE.size[1] / 2;
+        [-0.36, 0.36].forEach((f, k) => out.push(rod(`pane-leg${'LR'[k]}`, turn([cx + f * F.PANE.size[0], foot, 0]), { solid })));
         break;
       }
       case 'crab': {
@@ -108,16 +126,20 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         out.push(beads('v1', LINE, LAYOUTS.crab1, 'brass', sh), beads('v2', RETRO, LAYOUTS.crab2, 'glass', sh));
         const grow = scene.id === 'fold' ? 1 : span(local, 5.6, 9.6);
         const rods = (ok) => MEET.filter((m) => m.consonant === ok).map(meetingRod).map(([a, b]) => [a, [a[0], a[1] + (b[1] - a[1]) * Math.max(0.02, grow), 0]]);
-        out.push({ id: 'meet-yes', kind: 'tubes', material: 'brass', channel: 2, solid: sh, paths: rods(true), thick: 0.014, straight: true });
-        out.push({ id: 'meet-no', kind: 'tubes', material: 'iron', channel: 2, solid: sh, paths: rods(false), thick: 0.01, straight: true });
-        if (scene.id === 'fold') out.push({ id: 'fold-mirror', kind: 'slab', material: 'glass', channel: 2, solid: solidity(local, 3.0, scene.dur + 0.05), pos: [beatX(MIDDLE, LAYOUTS.crab1), 0.7, 0], size: [0.04, 3.9, 1.6] });
+        out.push({ id: 'meet-yes', kind: 'tubes', material: 'brass', channel: 2, solid: sh, paths: rods(true), thick: 0.014, straight: true, float: DRAWN });
+        out.push({ id: 'meet-no', kind: 'tubes', material: 'iron', channel: 2, solid: sh, paths: rods(false), thick: 0.01, straight: true, float: DRAWN });
+        if (scene.id === 'fold') {
+          const fm = { id: 'fold-mirror', kind: 'slab', material: 'glass', channel: 2, solid: solidity(local, 3.0, scene.dur + 0.05), pos: [beatX(MIDDLE, LAYOUTS.crab1), 0.7, 0], size: [0.04, 3.9, 1.6] };
+          // two thin rods under the upright mirror, at its front and back edges, clear of the beads
+          out.push(fm, ...[-0.7, 0.7].map((z, k) => rod(`fold-mirror-leg${'FB'[k]}`, [fm.pos[0], fm.pos[1] - fm.size[1] / 2, z], { solid: fm.solid })));
+        }
         break;
       }
-      case 'fugue': F.strands().forEach((p, k) => out.push({ id: `strand${k}`, kind: 'tubes', material: STRAND_MATERIALS[k], channel: 2, solid: s, paths: [p], thick: 0.05 })); break;
+      case 'fugue': F.strands().forEach((p, k) => out.push({ id: `strand${k}`, kind: 'tubes', material: STRAND_MATERIALS[k], channel: 2, solid: s, paths: [p], thick: 0.05, float: DRAWN })); break;
       case 'rising': {
         const steps = 240; const path = Array.from({ length: steps + 1 }, (_, j) => helixAt((12 * j) / steps));
-        out.push({ id: 'helix', kind: 'band', material: 'brass', channel: 2, solid: s, path, width: 0.24, twist: 0, closed: false });
-        out.push({ id: 'keys', kind: 'spheres', material: 'gold', channel: 3, solid: s, radius: 0.17, points: risingKeys().map(helixAt) });
+        out.push({ id: 'helix', kind: 'band', material: 'brass', channel: 2, solid: s, path, width: 0.24, twist: 0, closed: false, float: DRAWN });
+        out.push({ id: 'keys', kind: 'spheres', material: 'gold', channel: 3, solid: s, radius: 0.17, points: risingKeys().map(helixAt), float: DRAWN });
         break;
       }
       case 'twist': {
@@ -161,7 +183,8 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       L('last', 'last note, now first', [beatX(3, LAYOUTS.pane), pitchY(57.5, LAYOUTS.pane), 0], { alpha: end(TURN[1] + 0.3, TURN[1] + 1.2), tone: 'gold' });
     }
     if (scene.id === 'fold') {
-      for (const [k, t] of [[0, 12.125], [1, 2 * MIDDLE - 12.125]]) L(`pair${k}`, `beat ${Math.round(t)}: ${chordAt(t) ?? '–'} semitones`, [beatX(t, LAYOUTS.crab1), 3.35, 0], { size: 'xs', tone: 'gold', alpha: end(6.2 + k * 0.6, 6.8 + k * 0.6) });
+      // the chords are named above the violins' names, so on a phone the two never touch
+      for (const [k, t] of [[0, 12.125], [1, 2 * MIDDLE - 12.125]]) L(`pair${k}`, `beat ${Math.round(t)}: ${chordAt(t) ?? '–'} semitones`, [beatX(t, LAYOUTS.crab1), 3.8, 0], { size: 'xs', tone: 'gold', alpha: end(6.2 + k * 0.6, 6.8 + k * 0.6) });
       L('mid', 'the middle, beat 36', [beatX(MIDDLE, LAYOUTS.crab1), -1.75, 0], { size: 'xs', alpha: end(3.4, 4.0) });
     }
     if (scene.id === 'crab' || scene.id === 'harmony' || scene.id === 'fold') {
@@ -177,7 +200,8 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       L('cs', 'countersubject', [beatX(27, LAYOUTS.fugue), pitchY(70, LAYOUTS.fugue), 0], { alpha: end(7.2, 8.0), tone: 'gold', size: 'xs' });
     }
     if (scene.id === 'rising') {
-      risingKeys().forEach((st, k) => { const p = helixAt(st); L(`k${k}`, `${KEY_NAMES[st % 12]}${k === RISING.rounds ? ' again' : ''}`, [p[0] * 1.22 + (k === RISING.rounds ? 0.6 : 0), p[1] + 0.3, p[2] * 1.22], { alpha: end(6.0 + k * 0.6, 6.6 + k * 0.6), tone: k === 0 || k === RISING.rounds ? 'gold' : 'light' }); });
+      // A# sits a little higher than the rest, so on a phone it never covers G# in front of it
+      risingKeys().forEach((st, k) => { const p = helixAt(st); L(`k${k}`, `${KEY_NAMES[st % 12]}${k === RISING.rounds ? ' again' : ''}`, [p[0] * 1.22 + (k === RISING.rounds ? 0.6 : 0), p[1] + 0.3 + (k === 5 ? 0.25 : 0), p[2] * 1.22], { alpha: end(6.0 + k * 0.6, 6.6 + k * 0.6), tone: k === 0 || k === RISING.rounds ? 'gold' : 'light' }); });
     }
     if (scene.id === 'twist') {
       L('lead', 'leader', [F.TWIST.leader.x0 - 0.7, F.TWIST.leader.y0, 0], { alpha: a, tone: 'gold' });
@@ -199,7 +223,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     return {
       from: F.get(key(prev)), to: F.get(key(s)), fromKey: key(prev), toKey: key(s),
       mix, lift: 0.6, stagger: 0.3, jitter: 1.2, time, size: 6, glow: 1,
-      camera: drift(HOLD_CAMERA, time, 0.5),
+      camera: { ...drift(HOLD_CAMERA, time, 0.5), phone: { ...HOLD_CAMERA.phone, weight: 1, hold: true } },
       labels: [{ id: 'rule', text: describe(s), at: [0.6, 0.55, 0], tone: 'light', size: 'sm', alpha: 1 }, { id: 'lead', text: 'leader', at: [LAYOUTS.riddle.x0 - 0.2, LAYOUTS.riddle.y0 + 0.75, 0], tone: 'gold', size: 'sm', alpha: 1 }],
       bodies: [water(), ...bars('t', RIDDLE.leader, LAYOUTS.riddle, 'brass', 1)],
     };

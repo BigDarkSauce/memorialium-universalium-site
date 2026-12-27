@@ -6,10 +6,10 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep06-film.js';
-import { sceneOf, castOf } from './ep06-play.js';
+import { sceneOf, castOf, phoned } from './ep06-play.js';
 import { PROOFS as ALL } from './ep06-rigor.js';
 
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep06d1',
   title: 'The crab canon in full',
   scenes: [
@@ -40,6 +40,7 @@ export const PLAY = Object.freeze({
         { at: 15.6, say: 'Notes, chords, the whole piece: a palindrome.' },
       ],
       camera: [{ at: 3, pos: [0, 1.3, 10.4], look: [0, 0.8, 0], span: 9.6 }, { at: 20, pos: [1.6, 2.2, 9.6], look: [0, 0.8, 0], span: 9.6 }],
+      phone: [[0, [0, 0.8, 0], 9.4]],
       shots: [{ at: 0.2, key: 'harmony', dur: 0 }],
     },
     sceneOf('pane', [
@@ -49,7 +50,7 @@ export const PLAY = Object.freeze({
       { at: 16.2, say: 'Back to the episode: more twists than this one.' },
     ]),
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

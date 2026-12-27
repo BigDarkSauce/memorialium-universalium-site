@@ -8,6 +8,7 @@
  * checkGEB) and every theorem weighed by truth table. Built with the shared kit (js/cinema/dive-kit.js).
  */
 import { makeDive, P, every, at, part, indexOf, board, flame, set, tautology, exportOf, searchSmall } from './ep07-kit.js';
+import { stood, under, rod, pin, floated , phonedPlay } from './ep07-stand.js';
 import { checkGEB, theoremsOf, FANTASY, NESTED, ROWS, truth } from './ep07-rigor.js';
 
 const fade2 = (l, a, c) => Math.max(0, Math.min(1, (l - a) / 0.8, (c + 0.5 - l) / 0.5));
@@ -91,7 +92,7 @@ function basinsScene(l) {
     ...basin(BP, true, { to: 2 }), ...basin(BQ, false, { to: 1 }), ...basin(BQ, true, { from: 1, to: 2 }),
     { kind: 'bar', material: 'iron', channel: 2, a: [BP[0] + 0.7, BP[1] - 0.3, 0.3], b: [BQ[0] - 0.7, BQ[1] + 0.1, 0.3], thick: 0.12, g: 160, from: 1, to: 2 },
     { kind: 'cloud', material: 'water', body: false, g: 300, k: 1.1, from: 1, to: 2, points: (j, n) => { const u = j / n; return [BP[0] + 0.7 + (BQ[0] - BP[0] - 1.4) * u, BP[1] - 0.1 + (BQ[1] - BP[1] + 0.4) * u + 0.1, 0.3 + (((j * 0.618) % 1) - 0.5) * 0.08]; } },
-    ...board([BP[0], BP[1] + 1.0, 0], ['P'], { h: 0.4, ink: 'gold', pad: 0.4, g: 80, to: 2 }),
+    ...board([BP[0], BP[1] + 0.75, 0], ['P'], { h: 0.4, ink: 'gold', pad: 0.4, g: 80, to: 2 }),
     ...board([BQ[0] + 1.5, BQ[1] + 0.9, 0], ['Q'], { h: 0.4, ink: 'gold', pad: 0.4, g: 80, from: 1, to: 2 }),
     ...board([-0.4, 2.6, 0], ['∧ and   ∨ or (vel)   ~ not   ⊃ if-then'], { h: 0.3, font: 'serif', ink: 'chalk', pad: 0.6, g: 240, from: 1, to: 2 }),
     // the creek
@@ -103,7 +104,9 @@ function basinsScene(l) {
 }
 
 // ---- the screenplay -----------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({match: [[0,[-0.42,1.08,-0.02],10.75], [6.8,[0.39,0.39,-0.03],10.5], [13.9,[0.02,0.38,-0.03],10]],window: [[0,[0.36,1.65,0.02],10.5], [6.7,[0.42,0.39,-0.03],10.75], [13.6,[-0.01,0.39,-0.01],10]],basins: [[0,[-0.35,1.24,-0.08],10.02], [8.2,[-0.37,0.42,0],10.14], [22.4,[0.07,-1.56,0.13],10.4], [27.8,[0.26,-1.91,0.2],10.4]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep07d6',
   title: 'Inside and outside a supposition',
   scenes: [
@@ -147,24 +150,54 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }, { at: 5.6, dur: 1.6, lift: 0.2, stagger: 0.3 }, { at: 21.6, dur: 2.0, lift: 0.4, stagger: 0.3 }],
     },
   ],
-});
+}, PHONE));
+
+// What holds the dive up. The chamber (wall, floor, the alcove's back and glass) is one built object; each match stands on
+// a thin iron pin; a board in front of the wall is held to it by two short pins.
+const num = (p, name) => Number(p.id.slice(name.length));
+const IRON = { kind: 'bar', material: 'iron', channel: 1, tint: '#4a4440', grains: false, thick: 0.02 };
+const toWall = (id, b) => { const zb = b.pos[2] - b.size[2] / 2; return [-0.3, 0.3].map((f, j) => ({ ...IRON, id: `${id}-pin${'LR'[j]}`, a: [b.pos[0] + f * b.size[0], b.pos[1], zb + 0.004], b: [b.pos[0] + f * b.size[0], b.pos[1], WALL_Z + 0.15], ...(b.from !== undefined ? { from: b.from } : {}), ...(b.to !== undefined ? { to: b.to } : {}) })); };
+const matches = (ps, name) => ps.filter((p) => p.kind === 'bar' && p.material === 'root').map((p, k) => pin(`${name}-match${k}`, { ...p, kind: 'bar' }, { thick: 0.02 }));
+function fixMatch(ps) {
+  const out = ps.map((p) => (p.id === 'match0' ? { ...p, id: 'match-chamber-wall' } : p.id === 'match1' ? { ...p, id: 'match-chamber-floor' } : p));
+  return [...out, ...matches(ps, 'match')];
+}
+const CHAMBER = ['wall', 'floor', 'alcove', 'glass'];
+function fixWindow(ps) {
+  const out = ps.map((p) => { const i = num(p, 'window'); return i < 4 ? { ...p, id: `window-chamber-${CHAMBER[i]}` } : p; });
+  const b = ps.find((p) => p.id === 'window15');
+  return [...out, ...matches(ps, 'window'), ...(b ? toWall('window-refused', b) : [])];
+}
+// The hill, its two basins and the pipe between them are one built object; the boards stand on rods (the P board on the
+// basin's rim, the legend on the hill), the walker is caught mid-hop.
+const HILL = { 0: 'slope', 1: 'ringP', 2: 'blockP', 4: 'ringQ0', 5: 'blockQ0', 6: 'ringQ1', 7: 'blockQ1', 9: 'pipe' };
+const hillTop = (x) => -0.4 - Math.tan(0.45) * (x + 0.6) + 0.125 / Math.cos(0.45);
+function fixBasins(ps) {
+  const out = ps.map((p) => { const i = num(p, 'basins'); return HILL[i] ? { ...p, id: `basins-hill-${HILL[i]}` } : i === 19 ? floated(p, 'a walker caught mid-hop from stone to stone') : p; });
+  const at = (i) => ps.find((p) => p.id === `basins${i}`); const zb = (b) => b.pos[2] - b.size[2] / 2 - 0.026; const add = [];
+  const bp = at(11); if (bp) add.push(...under('basins-boardP', bp, { spread: 0.47, floorY: BP[1] + 0.07 }));
+  const bq = at(13); if (bq) add.push(...under('basins-boardQ', bq, { spread: 0.2 }));
+  const lg = at(15); if (lg) add.push(...[-1.4, 0.4].map((x, j) => rod(`basins-legend-leg${'LR'[j]}`, [x, lg.pos[1] - 0.2, zb(lg)], lg, { floorY: hillTop(x) })));
+  const th = at(20); if (th) add.push(...under('basins-theorems', th, { back: true, spread: 0.25 }));
+  return [...out, ...add];
+}
 
 const XOR_DIFF = ROWS.filter((e) => truth('<P∨Q>', e) !== (e.P !== e.Q)).length;
 const SETS = {
-  match: set('match', (l) => fantasyScene(l), (l, end) => [
+  match: stood('match', (l) => fantasyScene(l), (l, end) => [
     lab('in', 'inside: suppositions only', [-1.2, 2.75, 0], { tone: 'dim', alpha: fade2(l, 2.4, 9.0) }),
     lab('brk', 'these were never theorems; only what is engraved is', [0, 3.2, 0], { tone: 'dim', alpha: end(18.6) }),
-  ]),
-  window: set('window', (l) => alcoveScene(l), (l, end) => [
+  ], fixMatch),
+  window: stood('window', (l) => alcoveScene(l), (l, end) => [
     lab('carry', 'carried in, one level at a time', [-0.6, 1.95, 0.4], { alpha: fade2(l, 6.0, 10.6) }),
     lab('bad', `if lines could leave: all ${XS.length} strings tried become theorems, ${EXPORT_BAD} of them not tautologies`, [0, 3.25, 0], { tone: 'ember', alpha: end(22.4) }),
     lab('good', `without that: all ${SEARCH.length} derivations of up to six lines give only tautologies`, [0, -2.65, 0.6], { tone: 'gold', alpha: end(24.6) }),
-  ]),
-  basins: set('basins', (l) => basinsScene(l), (l, end) => [
+  ], fixWindow),
+  basins: stood('basins', (l) => basinsScene(l), (l, end) => [
     lab('rows', 'in all 4 rows: never x true, <x⊃y> true and y false', [0, 3.2, 0], { alpha: fade2(l, 6.4, 20.6) }),
     lab('xor', `inclusive and exclusive or differ in ${XOR_DIFF} row: P and Q both true`, [0, 2.35, 0], { tone: 'gold', alpha: end(22.2) }),
     lab('brk', 'water runs by gravity; detachment is a step the system must take', [0, -2.75, 0.8], { tone: 'dim', alpha: fade2(l, 11.4, 20.6) }),
-  ]),
+  ], fixBasins),
 };
 
 // ---- cast and proofs ----------------------------------------------------------------------------------------------------

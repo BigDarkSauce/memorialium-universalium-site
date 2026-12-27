@@ -10,10 +10,36 @@
  * The coda is itself a crab: its four lines return in reverse order, each spoken by the other voice.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { path } from '../camera.js';
+
+/**
+ * What a phone shows (js/core/cinema/phone.js): a scene's `phone` lists [local time, look, span] frames (the pattern of
+ * ep05-play.js). Every camera key gets the active frame; a key is added 0.2 s before each later frame's time and 0.8 s
+ * after it, so the phone moves between captions and arrives once its subject is there, and one at the scene's start.
+ * Added keys lie on the film's own camera path, so the desktop view is unchanged. Deep dives built on these scenes
+ * (sceneOf) carry the frames and pass their screenplay through phoned too; episode 7 uses the same function.
+ */
+const r3 = (v) => v.map((x) => Math.round(x * 1000) / 1000);
+export function phoned(raw) {
+  const scenes = raw.scenes.map(({ phone, ...sc }) => sc);
+  const starts = build({ ...raw, scenes }).scenes.map((sc) => sc.start);
+  const cam = path(scenes.flatMap((sc, i) => sc.camera.map((k) => ({ ...k, t: starts[i] + k.at }))));
+  return { ...raw, scenes: raw.scenes.map(({ phone: frames, ...sc }, i) => {
+    if (!frames) return sc;
+    const times = new Set(sc.camera.map((k) => k.at)); if (sc.camera[0].at > 0.3) times.add(0);
+    frames.forEach(([t], k) => { if (!k) return; times.add(Math.round((t - 0.2) * 100) / 100); times.add(Math.round((t + 0.8) * 100) / 100); });
+    const active = (t) => frames.filter(([f], k) => !k || f + 0.8 <= t + 1e-9).at(-1);
+    return { ...sc, camera: [...times].sort((a, b) => a - b).map((t) => {
+      const own = sc.camera.find((k) => k.at === t); const c = cam(starts[i] + t); const [, look, span] = active(t);
+      return { ...(own ?? { at: t, pos: r3(c.pos), look: r3(c.look), span: Math.round(c.span * 100) / 100 }), phone: { look, span } };
+    }) };
+  }) };
+}
 
 const FRONT = (z = 10, y = 1.0, x = 0, look = 0.6) => ({ pos: [x, y, z], look: [0, look, 0] });
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added (deep dives take their scenes from it). */
+export const RAW = Object.freeze({
   id: 'ep06',
   title: 'Canons and fugues',
   scenes: [
@@ -25,6 +51,7 @@ export const PLAY = Object.freeze({
         { at: 11.8, say: 'Longer notes stretch longer, like slots in a piano roll.' },
       ],
       camera: [{ at: 0, pos: [0, 6.5, 13], look: [0, -1.2, 0], span: 11 }, { at: 7, ...FRONT(10.2, 1.2, 0, 0.7), span: 9.6 }, { at: 18, ...FRONT(9.8, 1.0, -0.3, 0.7), span: 9.6 }],
+      phone: [[0, [0, 0.85, 0], 9.6]],
       shots: [{ at: 0, key: 'pool', dur: 0 }, { at: 0.5, key: 'theme', dur: 5, stagger: 0.7, lift: 1.4, size: 5.5 }],
     },
     {
@@ -36,6 +63,7 @@ export const PLAY = Object.freeze({
         { at: 17.0, say: 'A tune imitated by its own delayed copy is a canon.', concept: 'canon' },
       ],
       camera: [{ at: 3, ...FRONT(10.4, 1.4, 0, 0.7), span: 9.8 }, { at: 22, ...FRONT(10.0, 1.6, 0.4, 0.7), span: 9.8 }],
+      phone: [[0, [0, 0.9, 0], 9.6]],
       shots: [{ at: 0.5, key: 'canon', dur: 4, stagger: 0.5, lift: 0.9 }],
     },
     {
@@ -47,6 +75,7 @@ export const PLAY = Object.freeze({
         { at: 15.8, say: 'The mirror lies just below the lowest note.' },
       ],
       camera: [{ at: 3, pos: [0, 2.6, 10.2], look: [0, 0.3, 0], span: 9.6 }, { at: 20, pos: [-0.8, 2.9, 9.8], look: [0, 0.3, 0], span: 9.6 }],
+      phone: [[0, [0, 0.2, 0], 10.0]],
       shots: [{ at: 0.4, key: 'mirror', dur: 4, stagger: 0.5, lift: 0.8 }],
     },
     {
@@ -59,6 +88,7 @@ export const PLAY = Object.freeze({
         { at: 18.6, say: 'Twice as fast instead would be diminution.' },
       ],
       camera: [{ at: 3, ...FRONT(10.2, 1.2, 0, 0.8), span: 9.4 }, { at: 22, ...FRONT(9.8, 1.4, 0.4, 0.8), span: 9.4 }],
+      phone: [[0, [0, 1.0, 0], 9.2]],
       shots: [{ at: 0.4, key: 'gears', dur: 4, stagger: 0.5, lift: 0.8 }],
     },
     {
@@ -70,6 +100,7 @@ export const PLAY = Object.freeze({
         { at: 16.2, say: 'Set against the forward tune, this is a crab canon.' },
       ],
       camera: [{ at: 3, ...FRONT(10.2, 1.4, 0, 1.0), span: 10 }, { at: 22, ...FRONT(9.8, 1.2, -0.4, 1.0), span: 10 }],
+      phone: [[0, [0, 1.15, 0], 9.8]],
       shots: [{ at: 0.4, key: 'pane', dur: 4, stagger: 0.5, lift: 0.8 }, { at: 10.7, key: 'pane:back', dur: 0 }],
     },
     {
@@ -81,6 +112,7 @@ export const PLAY = Object.freeze({
         { at: 16.4, say: 'Turned end to end, the whole piece is itself again.' },
       ],
       camera: [{ at: 3, ...FRONT(10.4, 1.3, 0, 0.8), span: 9.6 }, { at: 22, ...FRONT(10.0, 1.1, 0.4, 0.8), span: 9.6 }],
+      phone: [[0, [0, 0.7, 0], 9.2]],
       shots: [{ at: 0.4, key: 'crab', dur: 4.5, stagger: 0.6, lift: 0.9 }],
     },
     {
@@ -92,6 +124,7 @@ export const PLAY = Object.freeze({
         { at: 15.2, say: 'A plain copy of the theme manages 10 of 22.' },
       ],
       camera: [{ at: 3, ...FRONT(10.4, 1.3, 0, 0.8), span: 9.6 }, { at: 20, ...FRONT(10.6, 1.6, -0.4, 0.8), span: 9.6 }],
+      phone: [[0, [0, 0.7, 0], 9.2]],
       shots: [{ at: 0.2, key: 'harmony', dur: 3.0, stagger: 0.4, lift: 0.3 }],
     },
     {
@@ -104,6 +137,7 @@ export const PLAY = Object.freeze({
         { at: 21.0, say: 'One subject woven through several voices is a fugue.', concept: 'fugue' },
       ],
       camera: [{ at: 3, pos: [0, 1.4, 10.0], look: [0, 0.5, 0], span: 9.6 }, { at: 26, pos: [1.6, 2.0, 9.4], look: [0, 0.5, 0], span: 9.6 }],
+      phone: [[0, [0, 0.7, 0], 9.2]],
       shots: [{ at: 0.4, key: 'fugue', dur: 4.5, stagger: 0.6, lift: 0.9 }],
     },
     {
@@ -116,6 +150,7 @@ export const PLAY = Object.freeze({
         { at: 21.0, say: 'Rising, and arriving where you began: a strange loop.' },
       ],
       camera: [{ at: 2, pos: [0, 0.4, 10.4], look: [0, 0.4, 0], span: 7 }, { at: 13, pos: [3.2, 1.6, 9.6], look: [0, 0.4, 0], span: 7 }, { at: 20, pos: [0.3, 10.6, 0.9], look: [0, 0.4, 0], span: 7 }, { at: 26, pos: [0.2, 10.8, 0.8], look: [0, 0.4, 0], span: 7 }],
+      phone: [[0, [0, 0.4, 0], 7.2]],
       shots: [{ at: 0.4, key: 'rising', dur: 4.5, stagger: 0.6, lift: 1.0 }],
     },
     {
@@ -127,6 +162,7 @@ export const PLAY = Object.freeze({
         { at: 16.8, say: 'Every canon is a copy with a twist.', concept: 'copy with a twist' },
       ],
       camera: [{ at: 3, ...FRONT(10.0, 1.4, 0, 0.7), span: 8.4 }, { at: 22, ...FRONT(9.8, 1.3, 0, 0.7), span: 8.4 }],
+      phone: [[0, [0.1, 0.7, 0], 8.0]],
       shots: [{ at: 0.4, key: 'twist', dur: 4, stagger: 0.5, lift: 0.8 }],
     },
     {
@@ -139,6 +175,7 @@ export const PLAY = Object.freeze({
       ],
       hold: { at: 9.0, id: 'quaerendo' },
       camera: [{ at: 3, ...FRONT(9.8, 1.2, 0, 0.8), span: 9.2 }, { at: 20, ...FRONT(9.6, 1.1, 0.3, 0.8), span: 9.2 }],
+      phone: [[0, [0.2, 1.0, 0], 9.6]],
       shots: [{ at: 0.4, key: 'riddle:---', dur: 4, stagger: 0.5, lift: 0.8 }, { at: 11.0, key: 'riddle:ia-', dur: 2.2, stagger: 0.4, lift: 0.5 }],
     },
     {
@@ -151,10 +188,13 @@ export const PLAY = Object.freeze({
         { at: 17.4, say: 'Next: symbols for and, or and not, obeying rules.' },
       ],
       camera: [{ at: 3, ...FRONT(10.4, 1.2, 0, 0.7), span: 9.8 }, { at: 22, pos: [0, 6.5, 13], look: [0, -1.2, 0], span: 11 }],
+      phone: [[0, [0, 0.9, 0], 9.6]],
       shots: [{ at: 0.4, key: 'canon', dur: 3.6, stagger: 0.5, lift: 0.8 }, { at: 18.0, key: 'pool', dur: 3.6, stagger: 0.6, lift: -0.4 }],
     },
   ],
 });
+
+export const PLAY = Object.freeze(phoned(RAW));
 
 /** The interactive beat: the learner names the rule that makes the ghost from the leader (ep06-hold.js). */
 export const HOLD = Object.freeze({ id: 'quaerendo', start: '---', goal: 'ia-', maxMoves: 12 });
@@ -190,7 +230,7 @@ export const CAST = Object.freeze([
  * episode's own, so its bodies and labels do too; a dive never stops for the episode's interactive beat or its formula.
  */
 export function sceneOf(id, beats, extra = {}) {
-  const s = PLAY.scenes.find((x) => x.id === id);
+  const s = RAW.scenes.find((x) => x.id === id);
   if (!s) throw new RangeError(`no scene "${id}"`);
   const { hold, math, ...rest } = s; void hold; void math;
   return Object.freeze({ ...rest, beats, ...extra });

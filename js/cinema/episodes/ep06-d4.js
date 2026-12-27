@@ -9,6 +9,7 @@
 import { withModels } from '../dive-kit.js';
 import { BACH_PITCHES, bachOrders, stepsOf, retrogradeOf, inversionOf, ROWS, SENTENCE, rowInitials, chanceWords } from '../../core/geb/canons-cinema.js';
 import { makeDive, part, P, indexOf, every, at, set, lab, win, board, span } from './ep06-dives.js';
+import { legs, boardLegs, phonedAt, opened } from './ep06-stand-b.js';
 
 const NOTE = { 9: 'A', 10: 'B♭ (B)', 11: 'B♮ (H)', 12: 'C' };
 const sgn = (xs) => xs.map((x) => (x > 0 ? `+${x}` : `${x}`)).join(', ');
@@ -35,6 +36,10 @@ function goblet(l) {
     { kind: 'text', text: 'B-A-C-H', pos: [GOB[0], GOB[1] + 0.62, GOB[2] + 0.56], height: 0.24, font: 'serif', material: 'gold', channel: 3, alpha: whole, to: 1 },
     { kind: 'cloud', material: 'glass', body: false, g: 700, k: 1.2, from: 1, points: (j) => { const u = (j * 0.618034) % 1; const v = (j * 0.7548777) % 1; const q = (j * 0.5698403) % 1; return [GOB[0] + (u - 0.5) * 2.2, GOB[1] + 0.4 + (v - 0.5) * 1.8 - 0.6 * q, GOB[2] + (q - 0.5) * 1.2]; } },
     ...HALVES.flatMap((h, i) => board([-2.45, 1.35 - i * 2.05, 0], [h.name, ...SLOTS.map((s) => `${s}: ${h[s]}`)], { h: 0.22, gap: 1.45, font: 'serif', ink: i ? 'gold' : 'chalk', pad: 0.5, w: 4.4 })),
+    // what holds things up, appended so every piece keeps its id: two rods under the plinth, two behind each board (no grains of
+    // their own, so the goblet and the boards keep all theirs)
+    ...legs('gift-plinth', { pos: [GOB[0], -1.55, 0.1], size: [2.6, 0.22, 1.2] }, { grains: false }),
+    ...HALVES.flatMap((h, i) => boardLegs(`gift-board${i}`, board([-2.45, 1.35 - i * 2.05, 0], [h.name, ...SLOTS.map((s) => `${s}: ${h[s]}`)], { h: 0.22, gap: 1.45, font: 'serif', ink: i ? 'gold' : 'chalk', pad: 0.5, w: 4.4 }), { grains: false })),
   ];
 }
 const giftLabels = (l, end) => [
@@ -63,13 +68,15 @@ function bells(l) {
   const frame = [[-2.1, -1.5], [2.1, -1.5], [2.1, 1.5], [-2.1, 1.5], [-2.1, -1.5]];
   const { a, b, c } = ang(l);
   const rot = (x, y) => { let X = x; let Y = y; let Z = 0; [X, Z] = [X * Math.cos(a), X * Math.sin(a)]; [Y, Z] = [Y * Math.cos(b), Z + Y * Math.sin(b)]; [X, Y] = [X * Math.cos(c) - Y * Math.sin(c), X * Math.sin(c) + Y * Math.cos(c)]; return [BC[0] + X, BC[1] + Y, BC[2] + Z]; };
+  const AIR = 'a diagram: the four pitches as bells on a frame, height for pitch, turned in the air to show the two turns';
   return [
-    ...frame.slice(0, 4).map(([x, y], i) => ({ kind: 'bar', material: 'brass', channel: 2, a: rot(x, y), b: rot(...frame[i + 1]), thick: 0.06, g: 80 })),
-    { kind: 'tubes', material: 'brass', channel: 2, paths: BX.map((x, i) => [rot(x, 1.5), ps[i]]), thick: 0.02, g: 120 },
-    { kind: 'spheres', material: 'ice', channel: 1, points: BX.map((x, i) => [BC[0] + x, BC[1] + (BACH_PITCHES[i] - MID) * DY, 0]), radius: 0.12, g: 100, alpha: 0.5 },
-    { kind: 'spheres', material: 'glass', channel: 2, points: ps, radius: 0.26, g: 320 },
+    ...frame.slice(0, 4).map(([x, y], i) => ({ id: `bells-frame-bar${i}`, kind: 'bar', material: 'brass', channel: 2, a: rot(x, y), b: rot(...frame[i + 1]), thick: 0.06, g: 80, float: AIR })),
+    { id: 'bells-frame-cords', kind: 'tubes', material: 'brass', channel: 2, paths: BX.map((x, i) => [rot(x, 1.5), ps[i]]), thick: 0.02, g: 120, float: AIR },
+    { kind: 'spheres', material: 'ice', channel: 1, points: BX.map((x, i) => [BC[0] + x, BC[1] + (BACH_PITCHES[i] - MID) * DY, 0]), radius: 0.12, g: 100, alpha: 0.5, float: 'a diagram: where the bells hung before the turn' },
+    { kind: 'spheres', material: 'glass', channel: 2, points: ps, radius: 0.26, g: 320, float: AIR },
     ...BX.map((x, i) => ({ kind: 'text', text: ['B', 'A', 'C', 'H'][i], pos: [BC[0] + x, -1.45, 0.3], height: 0.42, font: 'serif', material: 'gold', channel: 3 })),
     ...board([3.15, 0.55, 0], ['B-A-C-H  -1 +3 -1', 'backwards  +1 -3 +1', 'upside down  +1 -3 +1', 'both  -1 +3 -1'], { h: 0.22, font: 'mono', ink: 'gold', pad: 0.4 }),
+    ...boardLegs('bells-board', board([3.15, 0.55, 0], ['B-A-C-H  -1 +3 -1', 'backwards  +1 -3 +1', 'upside down  +1 -3 +1', 'both  -1 +3 -1'], { h: 0.22, font: 'mono', ink: 'gold', pad: 0.4 })),
   ];
 }
 const bellsLabels = (l, end) => {
@@ -97,8 +104,8 @@ function cloth(l, faint = 0) {
   ];
 }
 const selvageLabels = (l, end) => [
-  lab('fwd', `down the beads: ${SENTENCE}`, [-0.4, 3.05, 0.3], { tone: 'gold', size: 'md', alpha: win(l, 11.2, 15.8) }),
-  lab('back', `from the end: ${[...rowInitials()].reverse().join('').slice(0, 6).replace(/^(.)(.)(.*)$/, '$1 $2 $3')} …`, [-0.4, 3.05, 0.3], { tone: 'gold', size: 'md', alpha: win(l, 16.4, 20.8) }),
+  lab('fwd', `down the beads: ${SENTENCE}`, [-0.4, -2.75, 0.3], { tone: 'gold', size: 'md', alpha: win(l, 11.2, 15.8) }),
+  lab('back', `from the end: ${[...rowInitials()].reverse().join('').slice(0, 6).replace(/^(.)(.)(.*)$/, '$1 $2 $3')} …`, [-0.4, -2.75, 0.3], { tone: 'gold', size: 'md', alpha: win(l, 16.4, 20.8) }),
   lab('dlg', 'the dialogue: the first letters of its speeches spell a sentence naming its author', [0, -2.75, 0.3], { tone: 'light', alpha: win(l, 21.6, 25.8) }),
   lab('dd', 'that sentence\'s word initials, read back from J, spell J S BACH: a double-decker', [0, -2.75, 0.3], { tone: 'gold', alpha: end(26.6) }),
 ];
@@ -113,8 +120,8 @@ function hidden(l) {
     { kind: 'text', text: 'ACROSTIC', pos: [-1.6 + 1.0 * span(l, 1.0, 4.0), 3.15, 0.3], height: 0.42, font: 'serif', material: 'gold', channel: 3, to: 1 },
     { kind: 'text', text: 'CONTRAPUNCTUS', pos: [1.6 - 1.0 * span(l, 1.0, 4.0), 2.65, 0.3], height: 0.42, font: 'serif', material: 'gold', channel: 3, to: 1 },
     { kind: 'text', text: 'CONTRACROSTIPUNCTUS', pos: [0, 2.9, 0.3], height: 0.46, font: 'serif', material: 'gold', channel: 3, from: 1 },
-    { kind: 'bar', material: 'brass', channel: 2, a: GAUGE.a, b: GAUGE.b, thick: 0.05, g: 160, from: 1 },
-    ...[0, 6, 12, 18, 24].map((k) => ({ kind: 'bar', material: 'brass', channel: 2, a: [gx(k), -2.42, 0.35], b: [gx(k), -2.18, 0.35], thick: 0.025, g: 20, from: 1 })),
+    { id: 'hidden-gauge-bar', kind: 'bar', material: 'brass', channel: 2, a: GAUGE.a, b: GAUGE.b, thick: 0.05, g: 160, from: 1 },
+    ...[0, 6, 12, 18, 24].map((k) => ({ id: `hidden-gauge-tick${k}`, kind: 'bar', material: 'brass', channel: 2, a: [gx(k), -2.42, 0.35], b: [gx(k), -2.18, 0.35], thick: 0.025, g: 20, from: 1 })),
     { kind: 'spheres', material: 'gold', channel: 2, points: [[gx(24), -2.3, 0.4]], radius: 0.15, g: 50, from: 1 },
     { kind: 'spheres', material: 'stone', channel: 1, points: [[gx(CMAX * span(l, 21.4, 23.4)), -2.3, 0.4]], radius: 0.14, g: 50, from: 1 },
   ];
@@ -125,11 +132,11 @@ const hiddenLabels = (l, end) => [
   lab('hist', `1000 shuffles of these rows · longest word chance spells: 1 letter ${hist(1)}, 2 ${hist(2)}, 3 ${hist(3)}, 4 ${hist(4)}, 5 ${hist(5)}`, [0, -1.85, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 22.0, 31.4) }),
   lab('cmax', `chance: at most ${CMAX}`, [gx(CMAX), -2.72, 0.4], { tone: 'ember', alpha: win(l, 23.4, 31.4) }),
   lab('plant', 'planted: 24', [gx(24) - 0.4, -2.72, 0.4], { tone: 'gold', alpha: win(l, 23.4, 31.4) }),
-  lab('brk', 'a long, apt pattern is evidence of design; the count alone does not prove intent', [0, -2.95, 0.3], { tone: 'dim', alpha: end(27.0) }),
+  lab('brk', 'a long, apt pattern is evidence of design; the count alone does not prove intent', [0, -3.3, 0.3], { tone: 'dim', alpha: end(27.0) }),
 ];
 
 // ---- the screenplay -------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(opened({
   id: 'ep06d4',
   title: 'B-A-C-H and the hidden weave',
   scenes: [
@@ -144,7 +151,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Bach\'s last fugue breaks off where his name enters, says the legend.' },
         { at: 31.4, say: 'Glass breaks at its own pitch; the name is the self-reference.' },
       ],
-      camera: [at(0, [-2.4, 0.6, 8.6], [-2.4, 0.4, 0], 6.4), at(9, [0, 0.4, 10.4], [0, 0.0, 0]), at(16, [2.8, 0.1, 5.6], [2.8, -0.3, 0], 5.4), at(26, [0.6, 0.4, 9.6], [0.6, 0.0, 0]), at(34, [0, 0.4, 10.4], [0, 0.0, 0])],
+      camera: phonedAt([at(0, [-2.4, 0.6, 8.6], [-2.4, 0.4, 0], 6.4), at(9, [0, 0.4, 10.4], [0, 0.0, 0]), at(16, [2.8, 0.1, 5.6], [2.8, -0.3, 0], 5.4), at(26, [0.6, 0.4, 9.6], [0.6, 0.0, 0]), at(34, [0, 0.4, 10.4], [0, 0.0, 0])], [[0, [-2.45, 0.4, 0], 5.0], [6.2, [2.55, -0.2, 0.2], 3.4], [11.4, [-2.45, 0.3, 0], 5.0], [16.6, [2.55, 0.0, 0.2], 3.6], [27.0, [-0.8, 0.0, 0], 8.4]]),
       shots: [{ at: 0.3, dur: 3.2, lift: 0.7, stagger: 0.5 }, { at: BURST - 0.2, dur: 0.8, lift: 0.4, stagger: 0.1 }],
     },
     {
@@ -157,7 +164,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Backwards and upside down together: every bell lands on a bell.' },
         { at: 26.6, say: 'Of the 24 orders of these notes, just eight have this symmetry.' },
       ],
-      camera: [at(2.5, [0, 0.6, 10.2], [0.2, 0.4, 0]), at(14, [-0.4, 1.6, 9.4], [-0.4, 0.5, 0]), at(32, [0.4, 0.4, 10.2], [0.2, 0.3, 0])],
+      camera: phonedAt([at(2.5, [0, 0.6, 10.2], [0.2, 0.4, 0]), at(14, [-0.4, 1.6, 9.4], [-0.4, 0.5, 0]), at(32, [0.4, 0.4, 10.2], [0.2, 0.3, 0])], [[0, [-1.0, 0.5, 0], 5.0], [6.2, [0.8, 0.4, 0], 8.4]]),
       shots: [{ at: 0.3, dur: 2.8, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -170,7 +177,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'The dialogue does it too: its speeches\' first letters make a sentence.' },
         { at: 26.4, say: 'Read that sentence backwards by word initials, and Bach appears.' },
       ],
-      camera: [at(2.5, [-1.0, 1.8, 6.4], [-0.8, 1.6, 0], 6), at(9, [0.2, 0.2, 10.4], [0.2, 0.2, 0]), at(14, [-5.4, 0.3, 7.6], [-2.6, 0.2, 0], 8.4), at(20, [-5.4, 0.3, 7.6], [-2.6, 0.2, 0], 8.4), at(26, [0.2, 0.2, 10.4], [0.2, 0.2, 0]), at(32, [0.4, 0.0, 10.4], [0.2, 0.2, 0])],
+      camera: phonedAt([at(2.5, [-1.0, 1.8, 6.4], [-0.8, 1.6, 0], 6), at(9, [0.2, 0.2, 10.4], [0.2, 0.2, 0]), at(14, [-5.4, 0.3, 7.6], [-2.6, 0.2, 0], 8.4), at(20, [-5.4, 0.3, 7.6], [-2.6, 0.2, 0], 8.4), at(26, [0.2, 0.2, 10.4], [0.2, 0.2, 0]), at(32, [0.4, 0.0, 10.4], [0.2, 0.2, 0])], [[0, [-2.0, 0.6, 0], 5.8]]),
       shots: [{ at: 0.3, dur: 3.4, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -183,11 +190,11 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Shuffle these rows a thousand times: chance spells five letters at most.' },
         { at: 26.4, say: 'Twenty-four apt letters are far beyond chance; one short word is not.' },
       ],
-      camera: [at(2.5, [0, 2.0, 8.8], [0, 2.0, 0], 8), at(10, [0.4, 0.4, 10.6], [0.2, 0.2, 0]), at(20, [0.2, -0.6, 9.6], [0, -1.2, 0]), at(32, [0, 0.2, 10.6], [0, 0.0, 0])],
+      camera: phonedAt([at(2.5, [0, 2.0, 8.8], [0, 2.0, 0], 8), at(10, [0.4, 0.4, 10.6], [0.2, 0.2, 0]), at(20, [0.2, -0.6, 9.6], [0, -1.2, 0]), at(32, [0, 0.2, 10.6], [0, 0.0, 0])], [[0, [-0.05, 1.3, 0], 7.4], [6.2, [-0.55, 1.3, 0], 6.5], [11.4, [-0.95, 1.3, 0], 7.1], [16.6, [-0.2, 0.9, 0], 8.1]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }, { at: 16.0, dur: 1.6, lift: 0.3, stagger: 0.3 }],
     },
   ],
-});
+}));
 
 const SETS = {
   gift: set('gift', goblet, giftLabels),

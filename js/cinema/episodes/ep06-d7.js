@@ -9,17 +9,21 @@
 import { withModels } from '../dive-kit.js';
 import { GROUND, INTERVAL_NAMES, variation, goldbergCanons, record, BOOKS, makeBook, findSeam, seamFound, LID, diagonal, backOne, diagonalWord } from '../../core/geb/canons-cinema.js';
 import { makeDive, part, P, indexOf, every, at, set, lab, win, board, span } from './ep06-dives.js';
+import { rod, legs, rail } from './ep05-legs.js';
+import { phoneKeys } from './ep06-stand-c.js'; // a phone frame on every camera key the scene already has
 
 const CANONS = goldbergCanons();
 
 // ---- scene 1: thirty sheets over one ground ----------------------------------------------------------------------
 const SX = (v) => -4.35 + (v - 1) * 0.3;
 const sheetY = 0.65;
+const BASE_TOP = -1.675; // the top of the stone base the sheets and rails stand on
+const GROUND_FLOAT = 'a diagram: the ground\'s eight notes drawn by pitch over the line they sit on';
 function bass(l) {
   const out = [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.85, -0.2], size: [9.8, 0.35, 1.6], g: 260, k: 0.4 },
-    { kind: 'bar', material: 'brass', channel: 2, a: [-4.7, -1.35, 0.2], b: [4.7, -1.35, 0.2], thick: 0.05, g: 120 },
-    ...GROUND.map((m, i) => ({ kind: 'bar', material: 'brass', channel: 2, a: [-4.4 + i * 1.12, -1.1 + (m - 31) * 0.04, 0.25], b: [-3.5 + i * 1.12, -1.1 + (m - 31) * 0.04, 0.25], thick: 0.06, g: 40 })),
+    { kind: 'bar', material: 'brass', channel: 2, a: [-4.7, -1.35, 0.2], b: [4.7, -1.35, 0.2], thick: 0.05, g: 120, float: GROUND_FLOAT },
+    ...GROUND.map((m, i) => ({ kind: 'bar', material: 'brass', channel: 2, a: [-4.4 + i * 1.12, -1.1 + (m - 31) * 0.04, 0.25], b: [-3.5 + i * 1.12, -1.1 + (m - 31) * 0.04, 0.25], thick: 0.06, g: 40, float: GROUND_FLOAT })),
   ];
   for (let v = 1; v <= 30; v += 1) {
     const x = variation(v); const shown = span(l, 1.0 + v * 0.12, 1.6 + v * 0.12);
@@ -30,6 +34,8 @@ function bass(l) {
       out.push({ kind: 'text', text: String(k + 1), pos: [SX(v), 2.15, 0.1], height: 0.26, font: 'serif', material: 'gold', channel: 3, alpha: span(l, 21.2 + k * 0.4, 21.8 + k * 0.4) });
     }
   }
+  // the thirty sheets stand on one thin iron rail along their feet
+  out.push(...rail('bass-sheets', SX(1) - 0.2, SX(30) + 0.2, sheetY - 1.2, 0, { floorY: BASE_TOP }));
   return out;
 }
 const bassLabels = (l, end) => [
@@ -41,6 +47,7 @@ const bassLabels = (l, end) => [
 
 // ---- scene 2: fourteen more, and a jar -----------------------------------------------------------------------------
 const JAR = [2.9, -0.4, 0.2];
+const FOURTEEN_BOARD = board([2.9, 1.65, 0], ['30 + 14 = 44', 'g = ?'], { h: 0.32, font: 'mono', ink: 'gold', pad: 0.5 });
 function fourteen(l) {
   const slide = span(l, 1.0, 6.0);
   return [
@@ -48,8 +55,13 @@ function fourteen(l) {
     ...Array.from({ length: 30 }, (_, i) => ({ kind: 'slab', material: variation(i + 1).canon ? 'gold' : 'chalk', channel: 1, pos: [-4.4 + i * 0.12, 0.3, -0.2 + i * 0.01], size: [0.08, 2.0, 0.6], g: 14 })),
     ...Array.from({ length: 14 }, (_, i) => ({ kind: 'slab', material: 'wax', channel: 1, pos: [-0.6 + i * 0.12 * slide - 0.9 * (1 - slide), 0.3, -0.2], size: [0.08, 2.0, 0.6], g: 14 })),
     { kind: 'spheres', material: 'glass', channel: 2, points: [JAR], radius: 1.05, g: 300 },
-    { kind: 'spheres', material: 'gold', channel: 2, points: Array.from({ length: 23 }, (_, i) => [JAR[0] + ((i * 0.618) % 1 - 0.5) * 1.1, JAR[1] - 0.6 + Math.floor(i / 6) * 0.22, JAR[2] + ((i * 0.381) % 1 - 0.5) * 0.9]), radius: 0.1, g: 120 },
-    ...board([2.9, 1.65, 0], ['30 + 14 = 44', 'g = ?'], { h: 0.32, font: 'mono', ink: 'gold', pad: 0.5 }),
+    { kind: 'spheres', material: 'gold', channel: 2, points: Array.from({ length: 23 }, (_, i) => [JAR[0] + ((i * 0.618) % 1 - 0.5) * 1.1, JAR[1] - 0.6 + Math.floor(i / 6) * 0.22, JAR[2] + ((i * 0.381) % 1 - 0.5) * 0.9]), radius: 0.1, g: 120, float: 'a count: the jar\'s beads, drawn loose inside the glass that holds them' },
+    ...FOURTEEN_BOARD,
+    // the sheets stand on a thin rail, the jar on a short pin with a seat, the board on two thin rods behind it
+    ...rail('fourteen-sheets', -4.55, 1.15, -0.7, -0.05, { floorY: BASE_TOP }),
+    { id: 'fourteen-jar-seat', kind: 'disc', material: 'iron', channel: 1, tint: '#4a4440', pos: [JAR[0], JAR[1] - 1.02, JAR[2]], radius: 0.28, thick: 0.02, rot: [Math.PI / 2, 0, 0] },
+    rod('fourteen-jar-post', [JAR[0], JAR[1] - 1.03, JAR[2]], { floorY: BASE_TOP, thick: 0.03 }),
+    ...legs('fourteen-board', FOURTEEN_BOARD[0], { back: true, spread: 0.45, floorY: BASE_TOP }),
   ];
 }
 const fourteenLabels = (l, end) => [
@@ -62,6 +74,9 @@ const fourteenLabels = (l, end) => [
 const SHOW = BOOKS[14]; const SHOWN = makeBook(SHOW.seed, SHOW.seam, SHOW.alpha); const SHOWF = findSeam(SHOWN);
 const HARD = BOOKS[1]; const HARDN = makeBook(HARD.seed, HARD.seam, HARD.alpha); const HARDF = findSeam(HARDN);
 const PX = (b) => -4.3 + b * 0.22;
+const BOOK_BASE = Object.freeze({ pos: [0, -1.5, -0.3], size: [9.6, 0.3, 1.6] }); const BOOK_TOP = -1.35;
+// the title board stands on two thin rods that run down between two blocks of text
+const TITLE_RODS = Object.freeze([12, 26].map((b, i) => rod(`book-title-post${'LR'[i]}`, [PX(b) + 0.11, 2.4, -0.096], { floorY: BOOK_TOP, to: 1 })));
 const lensAt = (l, f) => { const u = span(l, 21.2, 25.0); return [PX(Math.round(u * f.at)), 1.6, 0.6]; };
 function book(l) {
   const hard = l >= 26.0; const blocks = hard ? HARDN : SHOWN; const f = hard ? HARDF : SHOWF;
@@ -71,8 +86,10 @@ function book(l) {
     ...blocks.map((e, b) => ({ kind: 'slab', material: (hard ? b < HARD.seam : b < SHOW.seam) ? 'wax' : 'chalk', channel: 1, pos: [PX(b), -1.3 + e * 10, 0], size: [0.16, e * 20, 0.5], g: 20 })),
     { kind: 'lens', material: 'glass', channel: 2, pos: lens, radius: 0.42, thick: 0.1, g: 120, from: 1 },
     { kind: 'bar', material: 'brass', channel: 2, a: [lens[0], lens[1] - 0.42, lens[2]], b: [lens[0] + 0.3, lens[1] - 1.1, lens[2]], thick: 0.05, g: 30, from: 1 },
-    { kind: 'bar', material: 'gold', channel: 2, a: [PX(f.at) - 0.11, -1.4, 0.4], b: [PX(f.at) - 0.11, 1.1, 0.4], thick: 0.025, g: 40, alpha: span(l, 24.4, 25.0), from: 1 },
+    { kind: 'bar', material: 'gold', channel: 2, a: [PX(f.at) - 0.11, -1.4, 0.4], b: [PX(f.at) - 0.11, 1.1, 0.4], thick: 0.025, g: 40, alpha: span(l, 24.4, 25.0), from: 1, float: 'a marker: the seam the glass found, drawn as a gold line' },
     ...board([0, 2.55, 0], ['Copper, Silver, Gold'], { h: 0.36, ink: 'gold', pad: 0.6, to: 1 }),
+    // the base on two short legs; the reading glass on a thin stand under its handle
+    ...legs('book-base', BOOK_BASE), ...TITLE_RODS, rod('book-lens-stand', [lens[0] + 0.3, lens[1] - 1.1, lens[2]], { from: 1 }),
   ];
 }
 const bookLabels = (l, end) => [
@@ -80,7 +97,7 @@ const bookLabels = (l, end) => [
   lab('axis', 'each bar: one block of text, its height the share of the letter e', [0, -2.1, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 16.4, 33.4) }),
   lab('found', `story then padding: the glass marks the seam at block ${SHOWF.at} (true ${SHOW.seam})`, [0, 2.6, 0.3], { tone: 'gold', alpha: win(l, 25.0, 25.9) }),
   lab('miss', `padding close to the story: the glass guesses ${HARDF.at}, the seam is at ${HARD.seam}`, [0, 2.6, 0.3], { tone: 'ember', alpha: win(l, 26.4, 33.4) }),
-  lab('all', `20 books: found in ${BOOKS.filter(seamFound).length}; every padding far from the story is caught, every near copy slips by`, [0, -2.55, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 27.4, 33.4) }),
+  lab('all', `20 books: found in ${BOOKS.filter(seamFound).length}; every padding far from the story is caught, every near copy slips by`, [0, -2.65, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 27.4, 33.4) }),
 ];
 
 // ---- scene 4: the lid --------------------------------------------------------------------------------------------
@@ -122,7 +139,8 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'The dialogue\'s teller says ten. Count them: three to twenty-seven, nine.' },
         { at: 31.0, say: 'The thirtieth breaks the pattern: a medley of two popular songs.' },
       ],
-      camera: [at(0, [-3.0, 0.6, 6.2], [-3.0, 0.3, 0], 5.6), at(10, [0, 0.4, 10.6], [0, 0.2, 0]), at(34, [0.6, 0.8, 10.4], [0, 0.3, 0])],
+      camera: phoneKeys([at(0, [-3.0, 0.6, 6.2], [-3.0, 0.3, 0], 5.6), at(10, [0, 0.4, 10.6], [0, 0.2, 0]), at(34, [0.6, 0.8, 10.4], [0, 0.3, 0])],
+        [[0, [-3.0, 0.3, 0], 5.6], [10, [0, 0.4, 0], 9.8]]),
       shots: [{ at: 0.3, dur: 3.2, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -135,7 +153,8 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'No count of sheets seen so far tells you the last has come.' },
         { at: 26.0, say: 'The same shape returns later, as a search with no known end.' },
       ],
-      camera: [at(2.5, [-1.0, 0.6, 9.6], [-0.6, 0.2, 0]), at(16, [2.0, 0.4, 7.4], [2.4, -0.2, 0], 6.4), at(30, [0.4, 0.6, 10.2], [0, 0.0, 0])],
+      camera: phoneKeys([at(2.5, [-1.0, 0.6, 9.6], [-0.6, 0.2, 0]), at(16, [2.0, 0.4, 7.4], [2.4, -0.2, 0], 6.4), at(30, [0.4, 0.6, 10.2], [0, 0.0, 0])],
+        [[0, [0, 0.2, 0], 9.8]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -149,7 +168,8 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Padding close enough to the story hides its seam from this test.' },
         { at: 30.4, say: 'The dialogue pads itself too: its odd ending is the medley.' },
       ],
-      camera: [at(2.5, [0, 1.6, 9.0], [0, 1.6, 0], 8), at(12, [0, 0.4, 10.4], [0, 0.0, 0]), at(33, [0.4, 0.6, 10.2], [0, 0.0, 0])],
+      camera: phoneKeys([at(2.5, [0, 1.6, 9.0], [0, 1.6, 0], 8), at(12, [0, 0.4, 10.4], [0, 0.0, 0]), at(33, [0.4, 0.6, 10.2], [0, 0.0, 0])],
+        [[0, [0, 0.5, 0], 9.8]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }, { at: 16.2, dur: 1.4, lift: 0.3, stagger: 0.3 }],
     },
     {
@@ -162,7 +182,8 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'That word differs from every name on the lid, each at its own place.' },
         { at: 26.4, say: 'So the list misses Cantor, or he is no great mathematician. Not both.' },
       ],
-      camera: [at(2.5, [0, 0.4, 10.0], [0, 0.0, 0]), at(11, [-1.2, 0.8, 7.2], [-1.4, 0.6, 0], 6), at(20, [0.6, 0.0, 8.6], [0.4, -0.2, 0], 7.6), at(32, [0, 0.4, 10.0], [0, 0.0, 0])],
+      camera: phoneKeys([at(2.5, [0, 0.4, 10.0], [0, 0.0, 0]), at(11, [-1.2, 0.8, 7.2], [-1.4, 0.6, 0], 6), at(20, [0.6, 0.0, 8.6], [0.4, -0.2, 0], 7.6), at(32, [0, 0.4, 10.0], [0, 0.0, 0])],
+        [[0, [0, 0.2, 0], 7.8]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }, { at: 18.2, dur: 1.2, lift: 0.3, stagger: 0.2 }],
     },
   ],

@@ -10,6 +10,8 @@
 import { VERBAL, NEGATE, slowSaid, quickSaid, overtakeBeat, zenoGap, carrollGap, SPEAKERS, assignments } from '../../core/geb/canons-cinema.js';
 import { LINE } from './ep06-rigor.js';
 import { makeDive, part, P, indexOf, every, at, set, lab, win, board, span } from './ep06-dives.js';
+import { rod, legs } from './ep05-legs.js';
+import { phoneKeys } from './ep06-stand-c.js'; // a phone frame on every camera key the scene already has
 
 const NOTES = Object.freeze(LINE.filter((n) => !n.rest).slice(0, 25).map((n) => n.midi));
 const STEPS = NOTES.slice(1).map((p, i) => p - NOTES[i]);
@@ -21,20 +23,24 @@ const AXIS = 62.5; const WY = -0.35;
 const stoneAt = (i) => [-4.4 + i * 0.37, WY + 0.25 + (NOTES[i] - AXIS + 6) * 0.07, 0.2];
 const imageAt = (i) => [-4.4 + i * 0.37, WY - 0.25 - (NOTES[i] - AXIS + 6) * 0.07, 0.2];
 const PUN = [16.0, 21.2];
+const BANK = Object.freeze({ pos: [0, WY + 0.05, -1.0], size: [10.0, 0.3, 1.2] });
+const STONES_FLOAT = 'a diagram: the line\'s notes as stones by pitch over the water, their image under it';
 function pool(l) {
   const set0 = (i) => span(l, 0.8 + i * 0.25, 1.2 + i * 0.25);
   return [
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, WY + 0.05, -1.0], size: [10.0, 0.3, 1.2], g: 200, k: 0.4 },
+    { kind: 'slab', material: 'stone', channel: 1, ...BANK, g: 200, k: 0.4 },
     { kind: 'water', material: 'water', channel: 1, pos: [0, WY - 0.05, 0.6], radius: 5.2, ripple: [0.0, 0.6, l > PUN[0] ? PUN[0] : 999, 0.4], g: 600 },
-    { kind: 'spheres', material: 'stone', channel: 2, points: NOTES.map((_, i) => stoneAt(i)), radius: 0.15, g: 500 },
-    { kind: 'spheres', material: 'glass', channel: 2, points: NOTES.map((_, i) => imageAt(i)), radius: 0.13, g: 400, alpha: 0.85 * Math.min(1, set0(24) + 0.2) },
+    { kind: 'spheres', material: 'stone', channel: 2, points: NOTES.map((_, i) => stoneAt(i)), radius: 0.15, g: 500, float: STONES_FLOAT },
+    { kind: 'spheres', material: 'glass', channel: 2, points: NOTES.map((_, i) => imageAt(i)), radius: 0.13, g: 400, alpha: 0.85 * Math.min(1, set0(24) + 0.2), float: STONES_FLOAT },
+    // the bank stands on two thin rods down through the water
+    ...legs('pool-bank', BANK),
   ];
 }
 const pick = (k) => VERBAL.find((v) => v.kind === k);
 const poolLabels = (l, end) => [
   lab('steps', `${STEPS.length} steps of Bach's line; turned over, each becomes its negative; turned twice, all ${STEPS.length} come back`, [0, 2.6, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 6.0, 15.6) }),
   lab('neg', `${pick('negation').a}  →  ${pick('negation').b}`, [0, -2.0, 0.3], { tone: 'light', alpha: win(l, 16.2, 20.6) }),
-  lab('ant', `${pick('antonym').a}  →  ${pick('antonym').b}`, [0, -2.4, 0.3], { tone: 'light', alpha: win(l, 17.0, 20.6) }),
+  lab('ant', `${pick('antonym').a}  →  ${pick('antonym').b}`, [0, -2.5, 0.3], { tone: 'light', alpha: win(l, 17.0, 20.6) }),
   lab('pun', `${pick('sense change').a}  →  ${pick('sense change').b}`, [0, -2.0, 0.3], { tone: 'ember', alpha: win(l, 21.4, 25.8) }),
   lab('tally', `our 12 pairs: negation ${KIND('negation')} · antonym ${KIND('antonym')} · both ${KIND('antonym and negation')} · change of sense ${KIND('sense change')}`, [0, 2.6, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 21.6, 25.8) }),
   lab('brk', 'the pool reflects by itself; every inverted sentence was chosen', [0, 2.6, 0.3], { tone: 'dim', alpha: end(26.6) }),
@@ -48,10 +54,10 @@ function prints(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.75, 0], size: [10, 0.2, 3.4], g: 260, k: 0.3 },
     { kind: 'cloud', material: 'sand', body: false, g: 1600, k: 0.7, points: (j) => [(((j * 0.618034) % 1) - 0.5) * 9.8, -1.62, (((j * 0.7548777) % 1) - 0.5) * 3.2] },
-    ...Array.from({ length: s }, (_, k) => ({ kind: 'disc', material: 'wax', channel: 2, pos: [TX(k + 1) * 0.92 + 0.2, -1.6, -0.7], radius: 0.2, thick: 0.05, rot: [-Math.PI / 2, 0, 0], g: 30 })),
-    ...Array.from({ length: q }, (_, k) => ({ kind: 'disc', material: 'wax', channel: 2, pos: [TX(k + 1) * 0.92 + 0.2, -1.6, 0.7], radius: 0.13, thick: 0.05, rot: [-Math.PI / 2, 0, 0], tint: '#7fe0cf', g: 20 })),
-    { kind: 'spheres', material: 'stone', channel: 2, points: Array.from({ length: 11 }, (_, k) => [TX(k + 1) * 0.92 + 0.2, -1.5, 0]), radius: 0.07, g: 120 },
-    ...Array.from({ length: 11 }, (_, k) => ({ kind: 'text', text: String(k + 1), pos: [TX(k + 1) * 0.92 + 0.2, -1.62, 0.02], rot: [-Math.PI / 2, 0, 0], height: 0.2, font: 'mono', material: 'chalk', channel: 3 })),
+    ...Array.from({ length: s }, (_, k) => ({ id: `footprints-slow-${k}`, kind: 'disc', material: 'wax', channel: 2, pos: [TX(k + 1) * 0.92 + 0.2, -1.6, -0.7], radius: 0.2, thick: 0.05, rot: [-Math.PI / 2, 0, 0], g: 30 })),
+    ...Array.from({ length: q }, (_, k) => ({ id: `footprints-quick-${k}`, kind: 'disc', material: 'wax', channel: 2, pos: [TX(k + 1) * 0.92 + 0.2, -1.6, 0.7], radius: 0.13, thick: 0.05, rot: [-Math.PI / 2, 0, 0], tint: '#7fe0cf', g: 20 })),
+    { id: 'footprints-stones', kind: 'spheres', material: 'stone', channel: 2, points: Array.from({ length: 11 }, (_, k) => [TX(k + 1) * 0.92 + 0.2, -1.5, 0]), radius: 0.07, g: 120 },
+    ...Array.from({ length: 11 }, (_, k) => ({ id: `footprints-line-${k + 1}`, kind: 'text', text: String(k + 1), pos: [TX(k + 1) * 0.92 + 0.2, -1.62, 0.02], rot: [-Math.PI / 2, 0, 0], height: 0.2, font: 'mono', material: 'chalk', channel: 3 })),
   ];
 }
 const printsLabels = (l, end) => {
@@ -75,7 +81,7 @@ function staves(l) {
     ...WHO.map((w, i) => ({ kind: 'spheres', material: 'stone', channel: 2, points: [[w[0], w[1] + 0.85, w[2]]], radius: 0.22, g: 60 })),
     ...WHO.map((w) => ({ kind: 'bar', material: 'stone', channel: 2, a: [w[0], w[1] - 0.2, w[2]], b: [w[0], w[1] + 0.62, w[2]], thick: 0.14, g: 40 })),
     ...WHO.map((w, i) => ({ kind: 'tubes', material: 'chalk', channel: 2, paths: [[[w[0], w[1] + 1.1, w[2]], [w[0] + (-3.6 - w[0]) * lock, w[1] + 1.1 + (SY[i] - w[1] - 1.1) * lock, w[2] + (-0.3 - w[2]) * lock]]], thick: 0.02, g: 30, alpha: span(l, 20.8, 21.6) })),
-    { kind: 'spheres', material: 'gold', channel: 2, points: [[-0.2 + 1.2 * Math.sin(l * 0.5), 2.9, 1.4]], radius: 0.12, g: 40 },
+    { kind: 'spheres', material: 'gold', channel: 2, points: [[-0.2 + 1.2 * Math.sin(l * 0.5), 2.9, 1.4]], radius: 0.12, g: 40, float: 'a moving light: a gold spark swinging over the staves' },
   ];
 }
 const stavesLabels = (l, end) => [
@@ -89,12 +95,15 @@ const stavesLabels = (l, end) => [
 const ROWS = 10; const RYF = (r) => 1.9 - r * 0.2; const RYB = (r) => -1.2 + r * 0.2 - 0.05;
 const FIG = (r, i) => Math.abs(i - 7) + Math.abs(r - 4.5) < 4.5;
 const slack = (l) => span(l, 10.8, 12.0) * (1 - span(l, 15.0, 16.0));
+const POSTS = [-3.9, 0.6]; const POST_R = 0.08;
 function weave(l) {
   const sag = slack(l);
-  const row = (r, y, tint, sg) => ({ kind: 'band', material: 'thread', channel: 1, path: Array.from({ length: 9 }, (_, i) => [-3.6 + i * 0.5, y - (r === 5 ? sg * 0.35 * Math.sin((i / 8) * Math.PI) : 0), 0.0]), width: 0.17, tint, g: 50 });
+  // each row is tied to both posts: it runs into the face of one and of the other
+  const row = (r, y, tint, sg) => ({ kind: 'band', material: 'thread', channel: 1, path: [[POSTS[0] + POST_R - 0.03, y, 0.0], ...Array.from({ length: 9 }, (_, i) => [-3.6 + i * 0.5, y - (r === 5 ? sg * 0.35 * Math.sin((i / 8) * Math.PI) : 0), 0.0]), [POSTS[1] - POST_R + 0.03, y, 0.0]], width: 0.17, tint, g: 50 });
   const out = [
     ...[-3.9, 0.6].map((x) => ({ kind: 'bar', material: 'root', channel: 1, a: [x, -1.4, 0], b: [x, 2.3, 0], thick: 0.08, g: 60 })),
-    { kind: 'slab', material: 'glass', channel: 2, pos: [-1.6, -0.15, 0.2], size: [4.8, 0.05, 1.4], g: 160 },
+    // the glass runs between the posts and rests against them
+    { kind: 'slab', material: 'glass', channel: 2, pos: [(POSTS[0] + POSTS[1]) / 2, -0.15, 0.2], size: [POSTS[1] - POSTS[0] - 2 * POST_R, 0.05, 1.4], g: 160 },
   ];
   for (let r = 0; r < ROWS; r += 1) {
     out.push(row(r, RYF(r), r % 2 ? '#b07a3e' : '#5a7cb4', sag));
@@ -103,6 +112,8 @@ function weave(l) {
   out.push({ kind: 'spheres', material: 'gold', channel: 2, points: Array.from({ length: ROWS * 15 }, (_, k) => [Math.floor(k / ROWS), k % ROWS]).filter(([i, r]) => FIG(r, i)).map(([i, r]) => [-3.5 + i * 0.27, RYF(r), 0.08]), radius: 0.05, g: 160 });
   out.push({ kind: 'gear', material: 'brass', channel: 2, pos: [2.4, 1.2, 0], radius: 0.55, teeth: 12, angle: l * 1.2, g: 160 });
   out.push({ kind: 'band', material: 'brass', channel: 2, path: [[2.4, 0.6, 0], [2.4, -0.6, 0.1], [3.6, -1.4, 0.3]], width: 0.5, g: 120 });
+  // the posts stand on thin iron feet to the floor; the device's gear turns on a thin axle post behind it
+  out.push(...POSTS.map((x, i) => rod(`weave-post${'LR'[i]}-foot`, [x, -1.4, 0], { thick: 0.03 })), rod('weave-device-axle', [2.4, 1.2, -0.165], { thick: 0.025 }));
   return out;
 }
 const weaveLabels = (l, end) => [
@@ -128,7 +139,8 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'The best pairs turn on a second sense: up and down, out and in.' },
         { at: 26.4, say: 'A piano with its treble on the left plays every tune upside down.' },
       ],
-      camera: [at(0, [-2.6, 0.6, 6.0], [-2.6, -0.2, 0], 5.6), at(10, [0, 0.8, 10.2], [0, -0.2, 0]), at(31, [0.4, 0.4, 10.4], [0, -0.3, 0])],
+      camera: phoneKeys([at(0, [-2.6, 0.6, 6.0], [-2.6, -0.2, 0], 5.6), at(10, [0, 0.8, 10.2], [0, -0.2, 0]), at(31, [0.4, 0.4, 10.4], [0, -0.3, 0])],
+        [[0, [-2.6, -0.2, 0], 5.8], [10, [0, -0.2, 0], 9.8]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -141,7 +153,9 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Its lines spent, it says goodbye; the slow voice finishes alone.' },
         { at: 26.4, say: 'Two races told inside: a gap that shrinks, and one that grows.' },
       ],
-      camera: [at(2.5, [0, 3.2, 7.8], [0, -1.3, 0]), at(16, [0.6, 2.6, 7.2], [0.4, -1.4, 0]), at(32, [0, 3.2, 7.8], [0, -1.3, 0])],
+      // the phone holds lines 3 to 7, close enough to read their numbers, the overtaking between 6 and 7 among them
+      camera: phoneKeys([at(2.5, [0, 3.2, 7.8], [0, -1.3, 0]), at(16, [0.6, 2.6, 7.2], [0.4, -1.4, 0]), at(32, [0, 3.2, 7.8], [0, -1.3, 0])],
+        [[0, [-0.25, -1.5, 0], 3.6]]),
       shots: [{ at: 0.3, dur: 2.6, lift: 0.6, stagger: 0.4 }],
     },
     {
@@ -154,7 +168,8 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'The score they discuss names the voices discussing it.' },
         { at: 26.4, say: 'Indirect, as Gödel\'s sentence is: about itself only through a code.' },
       ],
-      camera: [at(2.5, [0.4, 0.6, 9.0], [0.2, 0.6, 0]), at(12, [0, 0.0, 10.4], [0, -0.2, 0.6]), at(22, [-1.6, 0.8, 8.4], [-1.6, 0.4, 0]), at(31, [0.2, 0.4, 10.4], [0.2, 0.2, 0])],
+      camera: phoneKeys([at(2.5, [0.4, 0.6, 9.0], [0.2, 0.6, 0]), at(12, [0, 0.0, 10.4], [0, -0.2, 0.6]), at(22, [-1.6, 0.8, 8.4], [-1.6, 0.4, 0]), at(31, [0.2, 0.4, 10.4], [0.2, 0.2, 0])],
+        [[0, [0.3, 0.5, 0], 9.6]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -167,7 +182,8 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'On our sentences, a negating rule keeps half its outputs sensible.' },
         { at: 26.4, say: 'The rest needs knowing what words mean where: no rule supplies it.' },
       ],
-      camera: [at(2.5, [-1.4, 0.4, 8.6], [-1.4, 0.3, 0], 7.4), at(16, [0.4, 0.6, 10.0], [0.2, 0.2, 0]), at(31, [0.6, 1.2, 9.8], [0.2, 0.2, 0])],
+      camera: phoneKeys([at(2.5, [-1.4, 0.4, 8.6], [-1.4, 0.3, 0], 7.4), at(16, [0.4, 0.6, 10.0], [0.2, 0.2, 0]), at(31, [0.6, 1.2, 9.8], [0.2, 0.2, 0])],
+        [[0, [-1.6, 0.3, 0], 5.6], [16, [0.2, 0.2, 0], 8.6]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
   ],

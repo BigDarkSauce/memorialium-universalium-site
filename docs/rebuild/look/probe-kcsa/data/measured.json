@@ -1,0 +1,268 @@
+{
+ "generated": "build.mjs",
+ "entry": "1BL8",
+ "licence": "CC0 1.0 (PDB archive data)",
+ "state": "closed (no conduction is possible in this conformation)",
+ "atoms": {
+  "drawn": 2824,
+  "fileHeavyAtoms": 2824,
+  "equal": true,
+  "protein": 2820,
+  "ions": 3,
+  "water": 1,
+  "perChain": [
+   705,
+   705,
+   705,
+   705
+  ]
+ },
+ "residuesModelled": [
+  23,
+  119
+ ],
+ "helicesChainA": [
+  {
+   "name": "outer helix",
+   "from": 27,
+   "to": 51,
+   "a": [
+    1.53,
+    -1.12,
+    0.11
+   ],
+   "b": [
+    1.85,
+    1.81,
+    -1.07
+   ],
+   "tiltDeg": 22.65
+  },
+  {
+   "name": "pore helix",
+   "from": 62,
+   "to": 74,
+   "a": [
+    1.88,
+    1.65,
+    -0.09
+   ],
+   "b": [
+    0.85,
+    0.77,
+    -0.05
+   ],
+   "tiltDeg": 49.59
+  },
+  {
+   "name": "inner helix",
+   "from": 86,
+   "to": 112,
+   "a": [
+    1.17,
+    1.46,
+    -1.45
+   ],
+   "b": [
+    0.52,
+    -1.42,
+    0.36
+   ],
+   "tiltDeg": 33.75
+  }
+ ],
+ "membrane": {
+  "assumedThicknessNm": 3.48,
+  "assumedFrom": "OPM database, entry 1bl8 (Lomize et al. 2012, Nucleic Acids Res. 40:D370)",
+  "note": "2026-11-15 from the OPM web service; OPM licence not verified, value cited for comparison only",
+  "estimatedSlab": {
+   "thicknessNm": 3.61,
+   "midOffsetNm": -0.45,
+   "plateau": {
+    "mid": 0.54,
+    "thickness": 1.1
+   },
+   "agreesWithPublished": true
+  }
+ },
+ "fourfold": [
+  {
+   "chain": "A",
+   "onto": "B",
+   "rmsNm": 0.009
+  },
+  {
+   "chain": "B",
+   "onto": "C",
+   "rmsNm": 0.015
+  },
+  {
+   "chain": "C",
+   "onto": "D",
+   "rmsNm": 0.016
+  },
+  {
+   "chain": "D",
+   "onto": "A",
+   "rmsNm": 0.006
+  }
+ ],
+ "planes": {
+  "A": {
+   "phiDeg": 0,
+   "azimuth10to90Deg": [
+    -33.98,
+    60.59
+   ],
+   "centroidAzDeg": -13.31,
+   "t10to90": [
+    -1.23,
+    0.57
+   ]
+  },
+  "B": {
+   "phiDeg": 90.31,
+   "azimuth10to90Deg": [
+    -33.9,
+    60.64
+   ],
+   "centroidAzDeg": 76.95,
+   "t10to90": [
+    -1.23,
+    0.57
+   ]
+  },
+  "C": {
+   "phiDeg": -179.33,
+   "azimuth10to90Deg": [
+    -33.85,
+    61.46
+   ],
+   "centroidAzDeg": 166.87,
+   "t10to90": [
+    -1.24,
+    0.56
+   ]
+  },
+  "D": {
+   "phiDeg": -90.07,
+   "azimuth10to90Deg": [
+    -34.04,
+    60.57
+   ],
+   "centroidAzDeg": -103.34,
+   "t10to90": [
+    -1.22,
+    0.56
+   ]
+  }
+ },
+ "halfDepthNm": 0.899,
+ "wedgeDeg": 42,
+ "pore": {
+  "filterY": [
+   0.7,
+   1.78
+  ],
+  "narrowestInFilter": {
+   "y": 1.4,
+   "radius": 0.065
+  },
+  "cavityWidest": {
+   "y": -0.2,
+   "radius": 0.462
+  },
+  "narrowestBelowCavity": {
+   "y": -0.85,
+   "radius": 0.11
+  },
+  "note": "radius of the largest axis-centred sphere touching no protein atom (van der Waals surface), tools/parts/pore.mjs"
+ },
+ "ions": [
+  {
+   "k": "K",
+   "chain": "A",
+   "seq": 401,
+   "y": 1.63,
+   "r": 0.01
+  },
+  {
+   "k": "K",
+   "chain": "A",
+   "seq": 402,
+   "y": 0.9,
+   "r": 0
+  },
+  {
+   "k": "K",
+   "chain": "A",
+   "seq": 403,
+   "y": 0.57,
+   "r": 0.01
+  },
+  {
+   "k": "HOH",
+   "chain": "B",
+   "seq": 500,
+   "y": 1.29,
+   "r": 0.01
+  }
+ ],
+ "filterOxygensChainA": [
+  {
+   "atom": "THR75 O",
+   "y": 0.7,
+   "r": 0.28
+  },
+  {
+   "atom": "THR75 OG1",
+   "y": 0.6,
+   "r": 0.31
+  },
+  {
+   "atom": "VAL76 O",
+   "y": 1.15,
+   "r": 0.24
+  },
+  {
+   "atom": "GLY77 O",
+   "y": 1.4,
+   "r": 0.22
+  },
+  {
+   "atom": "TYR78 O",
+   "y": 1.72,
+   "r": 0.3
+  }
+ ],
+ "pulled": {
+  "pushNm": 0.7,
+  "cellNm": 0.6
+ },
+ "sitsOnAtoms": {
+  "A": {
+   "bodyVerticesWithin06nm": 0.919,
+   "bodyVerticesWithin04nm": 0.783,
+   "linesWithin06nm": 0.93,
+   "sampled": 5120
+  },
+  "B": {
+   "bodyVerticesWithin06nm": 0.918,
+   "bodyVerticesWithin04nm": 0.784,
+   "linesWithin06nm": 0.93,
+   "sampled": 5120
+  },
+  "C": {
+   "bodyVerticesWithin06nm": 0.922,
+   "bodyVerticesWithin04nm": 0.788,
+   "linesWithin06nm": 0.93,
+   "sampled": 5120
+  },
+  "D": {
+   "bodyVerticesWithin06nm": 0.92,
+   "bodyVerticesWithin04nm": 0.788,
+   "linesWithin06nm": 0.93,
+   "sampled": 5120
+  }
+ }
+}

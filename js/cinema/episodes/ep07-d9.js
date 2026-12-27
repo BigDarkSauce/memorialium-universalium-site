@@ -9,6 +9,7 @@
  * the shared kit (js/cinema/dive-kit.js).
  */
 import { makeDive, P, every, at, part, indexOf, board, set, tautology, chainOf, restsOn, derivationText, cloud } from './ep07-kit.js';
+import { stood, under, rod, floated , phonedPlay } from './ep07-stand.js';
 import { checkGEB, theoremsOf, FANTASY, explodeOf, EXPLODE } from './ep07-rigor.js';
 import { grandi, cesaro, sharesAtom } from '../../core/geb/propcalc-cinema.js';
 
@@ -58,7 +59,7 @@ function dropScene() {
     BENCH, ...glassOf(GX[0], false, { to: 1 }), ...glassOf(GX[0], true, { from: 1 }), ...glassOf(GX[1], false), ...glassOf(GX[2], false),
     drop(GX[0], 1, 2), stain(GX[0], { from: 1 }),
     { kind: 'cloud', material: 'ink', body: false, g: 120, k: 1.4, to: 1, points: (j) => [GX[0] + (((j * 0.618) % 1) - 0.5) * 0.08, 0.3 + (((j * 0.7548) % 1)) * 0.2, 0.6] },
-    ...board([-3.0, 0.55, 0], derivationText(EXPLODE), { h: 0.22, ink: 'gold', align: 'left', pad: 0.5, g: 420, gap: 1.45 }),
+    ...board([-3.0, 0.84, 0], derivationText(EXPLODE), { h: 0.22, ink: 'gold', align: 'left', pad: 0.5, g: 420, gap: 1.45 }),
     ...board([2.6, 1.4, 0], [`Q replaced by ${XS.length} strings:`, 'every one a theorem'], { h: 0.27, font: 'serif', ink: 'chalk', pad: 0.5, g: 220, from: 1 }),
   ];
 }
@@ -78,7 +79,9 @@ function mendScene(l) {
 }
 
 // ---- the screenplay -----------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({footsteps: [[0,[-0.63,0.64,-0.34],9.43], [6.4,[0.28,-0.01,-0.14],8.91], [13.6,[0.21,-0.12,-0.11],9.6]],drop: [[0,[-1.41,1.61,0.05],7.5], [6.4,[-0.98,0.67,0.01],7.15], [18.5,[0.03,0.65,-0.05],9.15]],mend: [[0,[0.21,1.05,-0.09],11], [6.4,[-0.83,-0.17,-0.01],9.1]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep07d9',
   title: 'One drop of ink',
   scenes: [
@@ -121,19 +124,37 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.6, lift: 0.6, stagger: 0.5 }, { at: 16.0, dur: 1.6, lift: 0.2, stagger: 0.2 }],
     },
   ],
-});
+}, PHONE));
+
+// What holds the dive up (ep07-stand.js): every board on two thin rods behind it, down to the floor, the map or the bench;
+// the mesh is held inside its glass (one object); the spoon is lifted by the mind that mends, left out of the picture.
+const zb = (b) => b.pos[2] - b.size[2] / 2 - 0.026;
+const at2 = (ps, name, i) => ps.find((p) => p.id === `${name}${i}`);
+const legsAt = (id, b, xs, floorY = -1.9) => (b ? xs.map((x, j) => rod(`${id}-leg${'LR'[j]}`, [x, b.pos[1], zb(b)], b, { floorY })) : []);
+function fixFootsteps(ps) {
+  const b46 = at2(ps, 'footsteps', 46); const b62 = at2(ps, 'footsteps', 62);
+  return [...ps, ...legsAt('footsteps-order', b46, [-3.4, -1.4], -1.86), ...(at2(ps, 'footsteps', 49) ? under('footsteps-fantasy', at2(ps, 'footsteps', 49), { back: true }) : []),
+    ...legsAt('footsteps-counts', at2(ps, 'footsteps', 57), [1.05, 4.6]), ...legsAt('footsteps-gentzen', b62, [-3.4, -1.4], -1.86)];
+}
+const fixDrop = (ps) => [...ps, ...(at2(ps, 'drop', 29) ? under('drop-replaced', at2(ps, 'drop', 29), { back: true }) : [])];
+const SPOON = 'a spoon lifting the drop out, held by the mind that mends (left out of the picture)';
+function fixMend(ps) {
+  const out = ps.map((p) => (p.id === 'mend4' ? { ...p, id: 'mend-glass1-cup' } : p.id === 'mend8' ? { ...p, id: 'mend-glass1-mesh' }
+    : p.id === 'mend10' ? floated({ ...p, id: 'mend-spoon-handle' }, SPOON) : p.id === 'mend11' ? floated({ ...p, id: 'mend-spoon-bowl' }, SPOON) : p));
+  return [...out, ...[[13, 'grandi'], [17, 'irrelevant'], [22, 'line10']].flatMap(([i, k]) => (at2(ps, 'mend', i) ? under(`mend-${k}`, at2(ps, 'mend', i), { back: true }) : []))];
+}
 
 const SETS = {
-  footsteps: set('footsteps', () => steps(), (l, end) => [
+  footsteps: stood('footsteps', () => steps(), (l, end) => [
     lab('brk', 'the line rests on the reader\'s language, the footsteps on counting; neither is how we think', [0, 2.9, 0], { tone: 'dim', alpha: end(17.0) }),
-  ]),
-  drop: set('drop', () => dropScene(), (l, end) => [
+  ], fixFootsteps),
+  drop: stood('drop', () => dropScene(), (l, end) => [
     lab('brk', 'real ink dilutes slowly; here nothing dilutes: every string at once', [1.4, -2.7, 0.8], { tone: 'dim', alpha: end(22.0) }),
-  ]),
-  mend: set('mend', (l) => mendScene(l), (l, end) => [
+  ], fixDrop),
+  mend: stood('mend', (l) => mendScene(l), (l, end) => [
     lab('date', 'the book places the dispute in the Middle Ages; open sources date it to about 1700', [0, 2.75, 0], { tone: 'dim', alpha: fade2(l, 6.0, 15.4) }),
     lab('mis', `our copy prints ${MISPRINT}: false when P is true and Q false; read <P⊃<Q∨~Q>>`, [0, 2.75, 0], { tone: 'ember', lang: 'zxx', alpha: end(17.0) }),
-  ]),
+  ], fixMend),
 };
 
 // ---- cast and proofs ----------------------------------------------------------------------------------------------------------

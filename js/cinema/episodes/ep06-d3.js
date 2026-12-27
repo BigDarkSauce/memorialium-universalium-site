@@ -12,6 +12,7 @@ import {
 } from '../../core/geb/canons-cinema.js';
 import { THEME } from './ep06-rigor.js';
 import { makeDive, part, P, indexOf, every, at, set, lab, win, board, noteBars, helix, span } from './ep06-dives.js';
+import { rod, backLegs, boardLegs, phonedAt, opened } from './ep06-stand-b.js';
 
 // ---- the theme and its numbers -----------------------------------------------------------------------------------
 const KING = Object.freeze(THEME.filter((n) => !n.rest).map((n) => Object.freeze({ at: n.at, beats: n.beats, midi: n.midi })));
@@ -32,20 +33,21 @@ const WARP = Array.from({ length: 14 }, (_, i) => -3.4 + i * 0.3);
 const themeWire = KING.map((n) => [-1.45 + (n.midi - 63) * 0.06, 2.6 - n.at * 0.12, 0.06]);
 const ROWS = 22; const rowY = (r) => 2.35 - r * 0.17;
 const shuttleAt = (i, l) => {
-  const enter = 3.6 + i * 1.7; if (l < enter) return [1.35, 2.2 - i * 0.36, 0.25];
+  const enter = 3.6 + i * 1.7; if (l < enter) return [1.35, 2.2 - i * 0.36, 0.17];
   const u = l - enter; const hesitate = i === 5 && l > 30.4; const x = hesitate ? -1.6 + 0.12 * Math.sin(l * 9) : -1.45 + 2.05 * Math.cos(u * 1.1);
-  return [x, rowY(Math.min(ROWS - 1, 2 + i * 3 + Math.floor(u / 2.9) % 3)), 0.25];
+  return [x, rowY(Math.min(ROWS - 1, 2 + i * 3 + Math.floor(u / 2.9) % 3)), 0.17]; // its back runs on the warp
 };
 const LETTERS = [...initials(INSCRIPTION)];
 function loom(l) {
   const out = [
-    ...[-3.8, 0.9].map((x) => ({ kind: 'bar', material: 'root', channel: 1, a: [x, -2.0, 0], b: [x, 3.0, 0], thick: 0.11, g: 120 })),
-    { kind: 'bar', material: 'brass', channel: 2, a: [-3.95, 2.75, 0], b: [1.05, 2.75, 0], thick: 0.08, g: 120 },
-    { kind: 'bar', material: 'brass', channel: 2, a: [-3.95, -1.75, 0], b: [1.05, -1.75, 0], thick: 0.08, g: 120 },
+    // the frame is one object: two posts and two beams jointed through them
+    ...[-3.8, 0.9].map((x, i) => ({ id: `loom-frame-post${'LR'[i]}`, kind: 'bar', material: 'root', channel: 1, a: [x, -2.0, 0], b: [x, 3.0, 0], thick: 0.11, g: 120 })),
+    { id: 'loom-frame-beamT', kind: 'bar', material: 'brass', channel: 2, a: [-3.95, 2.75, 0], b: [1.05, 2.75, 0], thick: 0.08, g: 120 },
+    { id: 'loom-frame-beamB', kind: 'bar', material: 'brass', channel: 2, a: [-3.95, -1.75, 0], b: [1.05, -1.75, 0], thick: 0.08, g: 120 },
     { kind: 'tubes', material: 'thread', channel: 1, paths: WARP.map((x) => [[x, 2.7, 0], [x, -1.7, 0]]), thick: 0.012, g: 500, tint: '#d8cbb0' },
     { kind: 'tubes', material: 'brass', channel: 2, paths: [themeWire], thick: 0.03, g: 260 },
     ...Array.from({ length: ROWS }, (_, r) => ({ kind: 'band', material: 'thread', channel: 1, path: [[-3.5, rowY(r), 0.03], [0.55, rowY(r), 0.03]], width: 0.13, tint: VOICE[r % 6], g: 60, alpha: span(l, 4.0 + r * 0.55, 4.6 + r * 0.55) })),
-    ...VOICE.map((c, i) => ({ kind: 'slab', material: 'brass', channel: 2, pos: shuttleAt(i, l), size: [0.42, 0.12, 0.16], tint: c, g: 40 })),
+    ...VOICE.map((c, i) => ({ id: `loom-shuttle${i}`, kind: 'slab', material: 'brass', channel: 2, pos: shuttleAt(i, l), size: [0.42, 0.12, 0.16], tint: c, g: 40 })),
     { kind: 'spheres', material: 'glass', channel: 2, points: LETTERS.map((_, j) => [-4.05, 2.25 - j * 0.42, 0.1]), radius: 0.09, g: 160, from: 1 },
     ...LETTERS.map((ch, j) => ({ kind: 'text', text: ch, pos: [-4.42, 2.25 - j * 0.42, 0.12], height: 0.34, font: 'serif', material: 'gold', channel: 3, from: 1 })),
     { kind: 'slab', material: 'stone', channel: 1, pos: [3.05, 0.55, 0], size: [3.0, 3.9, 0.14], g: 240, k: 0.5, from: 1 },
@@ -54,6 +56,8 @@ function loom(l) {
       { kind: 'text', text: w.slice(1), pos: [1.85 + 0.2, 2.15 - j * 0.45, 0.2], height: 0.34, font: 'serif', material: 'chalk', channel: 3, align: 'left', from: 1 },
     ]),
   ];
+  // what holds things up, appended so every piece keeps its id: a thin rack rod behind the waiting shuttles, rods behind the stone
+  out.push(rod('loom-rack-rod', [1.35, 2.3, 0.064], { thick: 0.02 }), ...backLegs('loom-board', out.find((p) => p.kind === 'slab' && p.material === 'stone')));
   return out;
 }
 const loomLabels = (l, end) => [
@@ -86,8 +90,8 @@ function stamp(l) {
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.3, -0.25], size: [9.9, 5.6, 0.2], g: 300, k: 0.4 },
     ...COPIES.map((_, r) => ({ kind: 'slab', material: 'wax', channel: 1, pos: [0, SROW(r), -0.1], size: [9.4, 0.58, 0.1], g: 160, alpha: r === 0 ? 1 : 0.35 + 0.65 * span(l, PRESS[r], PRESS[r] + 0.8) })),
     ...COPIES.flatMap((ns, r) => noteBars(ns, { x0: SX0, dx: SDX, y0: SROW(r), m0: 65, dy: 0.032, z: 0.0, mat: r === 6 ? 'iron' : 'brass', thick: 0.05, g: 26, alpha: span(l, PRESS[r] + 0.5, PRESS[r] + 1.1) })),
-    { kind: 'slab', material: 'brass', channel: 2, pos: s.pos, size: [0.75, 0.3, 0.4], g: 120 },
-    { kind: 'bar', material: 'brass', channel: 2, a: [s.pos[0], s.pos[1] + 0.15, 0.3], b: [s.pos[0], s.pos[1] + 0.8, 0.3], thick: 0.06, g: 50 },
+    { id: 'stamp-die-head', kind: 'slab', material: 'brass', channel: 2, pos: s.pos, size: [0.75, 0.3, 0.4], g: 120, float: 'the stamp in the hand: lifted to press, then pressed down' },
+    { id: 'stamp-die-handle', kind: 'bar', material: 'brass', channel: 2, a: [s.pos[0], s.pos[1] + 0.15, 0.3], b: [s.pos[0], s.pos[1] + 0.8, 0.3], thick: 0.06, g: 50, float: 'the stamp in the hand: lifted to press, then pressed down' },
   ];
 }
 const stampLabels = (l, end) => [
@@ -110,8 +114,9 @@ function roles(l) {
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.45, -0.3], size: [9.8, 4.4, 0.2], g: 260, k: 0.4 },
     ...RY.map((y) => ({ kind: 'slab', material: 'wax', channel: 1, pos: [0, y, -0.15], size: [9.3, 0.95, 0.1], g: 200 })),
     ...[0, k, 2 * k].flatMap((e, v) => noteBars(voiceNotes(e), { x0: RX0, dx: RDX, y0: RY[v], m0: 62, dy: 0.04, mat: 'brass', thick: 0.045, g: 14 })),
-    { kind: 'spheres', material: 'brass', channel: 2, points: [[RX0 + k * RDX, RY[1] + 0.62, 0.05], [RX0 + 2 * k * RDX, RY[2] + 0.62, 0.05]], radius: 0.1, g: 80 },
+    { kind: 'spheres', material: 'brass', channel: 2, points: [[RX0 + k * RDX, RY[1] + 0.62, -0.05], [RX0 + 2 * k * RDX, RY[2] + 0.62, -0.05]], radius: 0.1, g: 80 },
     { kind: 'bar', material: 'gold', channel: 2, a: [RX0 + (HIT + 0.5) * RDX, RY[2] - 0.55, 0.12], b: [RX0 + (HIT + 0.5) * RDX, RY[0] + 0.55, 0.12], thick: 0.03, g: 60, alpha: win(l, 5.6, 10.2) },
+    ...backLegs('roles-board', { pos: [0, 0.45, -0.3], size: [9.8, 4.4, 0.2] }),
   ];
 }
 const R8 = rolesOf(HIT, 8, 0); const P8 = [0, 8, 16].map((e) => roundPitch(HIT, e));
@@ -137,8 +142,8 @@ function screw(l) {
   const bead = lerp3(notchAt(i), notchAt(Math.min(12, i + 1)), u); const shade = lerp3(floorAt(i), floorAt(i + 1), u);
   return [
     { kind: 'disc', material: 'stone', channel: 1, pos: [AX[0], -2.0, AX[2]], radius: 1.9, thick: 0.12, rot: [-Math.PI / 2, 0, 0], g: 400, k: 0.4 },
-    { kind: 'bar', material: 'brass', channel: 2, a: [AX[0], -1.95, AX[2]], b: [AX[0], 2.0, AX[2]], thick: 0.34, g: 200 },
-    { kind: 'tubes', material: 'brass', channel: 2, paths: [helix(AX, HR, Y0, RISE, 2.15, 30)], thick: 0.07, g: 500 },
+    { id: 'screw-shaft-axle', kind: 'bar', material: 'brass', channel: 2, a: [AX[0], -1.95, AX[2]], b: [AX[0], 2.0, AX[2]], thick: 0.34, g: 200 },
+    { id: 'screw-shaft-thread', kind: 'tubes', material: 'brass', channel: 2, paths: [helix(AX, HR, Y0, RISE, 2.15, 30)], thick: 0.07, g: 500 },
     { kind: 'spheres', material: 'brass', channel: 2, points: Array.from({ length: 13 }, (_, k) => notchAt(k)), radius: 0.07, g: 160 },
     { kind: 'spheres', material: 'glass', channel: 2, points: [bead], radius: 0.13, g: 60 },
     { kind: 'spheres', material: 'gold', channel: 2, points: [shade], radius: 0.11, g: 40 },
@@ -146,8 +151,12 @@ function screw(l) {
     { kind: 'tubes', material: 'chalk', channel: 1, paths: [Array.from({ length: 7 }, (_, k) => floorAt(k).map((x, d) => (d === 1 ? -1.9 : x)))], thick: 0.025, g: 200 },
     { kind: 'cloud', material: 'light', body: false, g: 140, k: 1.1, points: (j) => [AX[0] + 1.6 + (((j * 0.618) % 1) - 0.5) * 0.18, 3.3 + (((j * 0.7548) % 1) - 0.5) * 0.12, AX[2] + (((j * 0.5698) % 1) - 0.5) * 0.18] },
     ...board([2.55, 0.6, 0], ['C D E F# G# A# C', 'each step +2', '6 × 2 = 12: an octave'], { h: 0.25, font: 'mono', ink: 'gold', pad: 0.5 }),
+    ...SPOKES, ...boardLegs('screw-board', board([2.55, 0.6, 0], ['C D E F# G# A# C', 'each step +2', '6 × 2 = 12: an octave'], { h: 0.25, font: 'mono', ink: 'gold', pad: 0.5 })),
   ];
 }
+/** The thread is held to the shaft by thin brass spokes every half turn, part of the one screw. */
+const SPOKES = Object.freeze([0, 15, 30, 45, 60].map((i) => { const p = helix(AX, HR, Y0, RISE, 2.15, 30)[i]; const d = [p[0] - AX[0], 0, p[2] - AX[2]].map((x) => x / HR);
+  return Object.freeze({ id: `screw-shaft-spoke${i / 15}`, kind: 'bar', material: 'brass', channel: 2, a: [AX[0] + d[0] * 0.1, p[1], AX[2] + d[2] * 0.1], b: [p[0] - d[0] * 0.04, p[1], p[2] - d[2] * 0.04], thick: 0.022, g: 20 }); }));
 const screwLabels = (l) => {
   const n = Math.floor(passAt(l)); const p = perTonos(n);
   return [
@@ -159,7 +168,7 @@ const screwLabels = (l) => {
 };
 
 // ---- the screenplay -------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(opened({
   id: 'ep06d3',
   title: 'The king gives a theme',
   scenes: [
@@ -174,7 +183,7 @@ export const PLAY = Object.freeze({
         { at: 26.6, say: 'Even six voices is rare: the tellers later swelled it to eight.' },
         { at: 31.0, say: 'A loom never chooses; an improviser chooses at every step.' },
       ],
-      camera: [at(0, [-1.4, 1.9, 4.6], [-1.45, 1.4, 0], 4.5), at(10, [-0.6, 0.6, 10.2], [-0.4, 0.4, 0]), at(17, [0.2, 0.4, 10.6], [0, 0.4, 0]), at(26, [-1.6, 0.8, 9.4], [-1.4, 0.4, 0]), at(35, [-0.4, 0.5, 10.6], [0, 0.4, 0])],
+      camera: phonedAt([at(0, [-1.4, 1.9, 4.6], [-1.45, 1.4, 0], 4.5), at(10, [-0.6, 0.6, 10.2], [-0.4, 0.4, 0]), at(17, [0.2, 0.4, 10.6], [0, 0.4, 0]), at(26, [-1.6, 0.8, 9.4], [-1.4, 0.4, 0]), at(35, [-0.4, 0.5, 10.6], [0, 0.4, 0])], [[0, [-1.45, 1.6, 0], 4.5], [6.2, [-1.2, 0.5, 0], 6.2], [17.0, [0.2, 0.5, 0], 9.6]]),
       shots: [{ at: 0.3, dur: 3.4, lift: 0.8, stagger: 0.5 }, { at: 15.6, dur: 1.8, lift: 0.3, stagger: 0.3 }],
     },
     {
@@ -188,7 +197,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Flatten every pitch to one, and nothing can seat: a lossy copy.' },
         { at: 31.4, say: 'A copy that loses nothing, the book calls an isomorphism.', concept: 'isomorphism' },
       ],
-      camera: [at(2.5, [-2.6, 2.4, 6.0], [-2.6, 2.0, 0], 6), at(9, [0, 1.0, 10.4], [0, 0.6, 0]), at(24, [0.4, 0.6, 10.6], [0, 0.3, 0]), at(34.5, [0.8, -0.2, 9.8], [0.4, 0.0, 0])],
+      camera: phonedAt([at(2.5, [-2.6, 2.4, 6.0], [-2.6, 2.0, 0], 6), at(9, [0, 1.0, 10.4], [0, 0.6, 0]), at(24, [0.4, 0.6, 10.6], [0, 0.3, 0]), at(34.5, [0.8, -0.2, 9.8], [0.4, 0.0, 0])], [[0, [-2.6, 2.1, 0], 5.2], [6.2, [0, 0.6, 0], 9.6], [16.6, [-1.9, 0.6, 0], 8.2]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -202,7 +211,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Count every beat, and passing notes always clash somewhere.' },
         { at: 31.0, say: 'A fugue is freer: after its entries no rule says what comes.' },
       ],
-      camera: [at(2.5, [-1.0, 1.4, 8.4], [-1.0, 0.8, 0], 8), at(10, [0, 0.6, 10.6], [0, 0.4, 0]), at(34, [0.6, 0.3, 10.4], [0.2, 0.2, 0])],
+      camera: phonedAt([at(2.5, [-1.0, 1.4, 8.4], [-1.0, 0.8, 0], 8), at(10, [0, 0.6, 10.6], [0, 0.4, 0]), at(34, [0.6, 0.3, 10.4], [0.2, 0.2, 0])], [[0, [0, 0.4, 0], 9.8]]),
       shots: [{ at: 0.3, dur: 3.2, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -216,11 +225,11 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Bach wished the king\'s glory to rise with the modulation.' },
         { at: 31.0, say: 'A true return matches every note; a likeness, only a few.' },
       ],
-      camera: [at(0, [0.2, 0.4, 10.4], [0, 0.2, 0]), at(12, [-0.6, 0.6, 9.6], [-0.8, 0.0, 0]), at(15, [-1.7, 7.4, 2.4], [-1.7, -1.8, 0.2], 6), at(20, [-1.7, 7.4, 2.4], [-1.7, -1.8, 0.2], 6), at(24, [0.4, 0.6, 10.4], [0, 0.2, 0]), at(34, [1.2, 1.6, 9.8], [0.3, 0.0, 0])],
+      camera: phonedAt([at(0, [0.2, 0.4, 10.4], [0, 0.2, 0]), at(12, [-0.6, 0.6, 9.6], [-0.8, 0.0, 0]), at(15, [-1.7, 7.4, 2.4], [-1.7, -1.8, 0.2], 6), at(20, [-1.7, 7.4, 2.4], [-1.7, -1.8, 0.2], 6), at(24, [0.4, 0.6, 10.4], [0, 0.2, 0]), at(34, [1.2, 1.6, 9.8], [0.3, 0.0, 0])], [[0, [-1.7, 1.0, 0.2], 4.4], [16.6, [-1.7, -1.8, 0.2], 4.4], [21.8, [-1.7, 1.0, 0.2], 4.4]]),
       shots: [{ at: 0.3, dur: 2.6, lift: 0.7, stagger: 0.4 }],
     },
   ],
-});
+}));
 
 const SETS = {
   loom: set('loom', loom, loomLabels),

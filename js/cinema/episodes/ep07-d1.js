@@ -7,11 +7,12 @@
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep07-film.js';
 import { sceneOf, castOf } from './ep07-play.js';
+import { phoned } from './ep06-play.js';
 import { PROOFS as ALL } from './ep07-rigor.js';
 
 const FRONT = (z = 9.6, y = 1.6, x = 0, look = 0.4) => ({ pos: [x, y, z], look: [0, look, 0] });
 
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep07d1',
   title: 'The Tortoise\'s regress',
   scenes: [
@@ -31,6 +32,7 @@ export const PLAY = Object.freeze({
         { at: 21.6, say: 'No pile of tablets ever gives R by itself.', concept: 'regress of rules' },
       ],
       camera: [{ at: 3, ...FRONT(10.6, 1.6, 0, 0.0), span: 9.6 }, { at: 26, ...FRONT(10.0, 2.0, 0.6, 0.0), span: 9.6 }],
+      phone: [[0, [0, -0.2, 0], 8.8]],
       shots: [{ at: 0.4, key: 'regress', dur: 4.0, stagger: 0.5, lift: 0.8 }],
     },
     {
@@ -41,6 +43,7 @@ export const PLAY = Object.freeze({
         { at: 11.0, say: 'Rules of inference are not strings: they are what we do to strings.' },
       ],
       camera: [{ at: 3, pos: [0, 1.4, 10.0], look: [0, 0.2, 0], span: 8 }, { at: 18, pos: [-0.8, 1.6, 9.6], look: [0, 0.2, 0], span: 8 }],
+      phone: [[0, [0, 0.6, 0], 7.0]],
       shots: [{ at: 0.4, key: 'weigh:J', dur: 4.0, stagger: 0.5, lift: 0.7 }],
     },
     sceneOf('fantasy', [
@@ -50,7 +53,7 @@ export const PLAY = Object.freeze({
       { at: 17.0, say: 'Back to the episode: the contrapositive.' },
     ]),
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

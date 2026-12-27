@@ -7,6 +7,7 @@
  */
 import { SLIP, frame, allWords, readings, stretches, stretch, shrink, tune, spell, factorSearch, PLAYERS, CARDS, tuneOf } from '../../core/geb/canons-cinema.js';
 import { makeDive, part, P, indexOf, every, at, set, lab, win, board, span } from './ep06-dives.js';
+import { rod, legs, backLegs, withIds, phonedAt, opened } from './ep06-stand-b.js';
 
 const sgn = (xs) => xs.map((x) => (x > 0 ? `+${x}` : `${x}`)).join(', ');
 const CHAIN = stretches(6);
@@ -18,14 +19,16 @@ const BX = (i) => -4.2 + i * 0.6;
 const shiftAt = (l) => span(l, 10.8, 12.2) + span(l, 16.0, 17.4) - span(l, 21.2, 22.6);
 function comb(l) {
   const s = shiftAt(l);
-  const teeth = []; for (let k = 0; k < 6; k += 1) { const c = 3 * k + s; if (c > 0.05 && c < 14.95) teeth.push(c); }
+  const teeth = []; for (let k = 0; k < 6; k += 1) { const c = 3 * k + s; if (c > 0.05 && c < 14.95) teeth.push([c, k]); }
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -0.35, -0.2], size: [9.8, 1.5, 0.3], g: 300, k: 0.45 },
     { kind: 'spheres', material: 'glass', channel: 2, points: [...SLIP].map((_, i) => [BX(i), -0.35, 0.1]), radius: 0.24, g: 600 },
     ...[...SLIP].map((ch, i) => ({ kind: 'text', text: ch, pos: [BX(i), -0.35, 0.42], height: 0.36, font: 'serif', material: 'gold', channel: 3 })),
-    { kind: 'bar', material: 'brass', channel: 2, a: [-4.7, 0.95, 0.15], b: [4.7, 0.95, 0.15], thick: 0.07, g: 160 },
-    ...teeth.map((c) => ({ kind: 'bar', material: 'brass', channel: 2, a: [BX(c - 0.5), 0.95, 0.15], b: [BX(c - 0.5), -0.75, 0.15], thick: 0.035, g: 40 })),
-    ...board([0, -2.05, 0], ['5 of 17 syllables survive'], { h: 0.28, ink: 'chalk', mat: 'stone', pad: 0.5, from: 0 }),
+    // the comb is one object, its back and the teeth set in it (each tooth keeps its own id as the comb slides)
+    { id: 'comb-comb-back', kind: 'bar', material: 'brass', channel: 2, a: [-4.7, 0.95, 0.15], b: [4.7, 0.95, 0.15], thick: 0.07, g: 160 },
+    ...teeth.map(([c, k]) => ({ id: `comb-comb-tooth${k}`, kind: 'bar', material: 'brass', channel: 2, a: [BX(c - 0.5), 0.95, 0.15], b: [BX(c - 0.5), -0.75, 0.15], thick: 0.035, g: 40 })),
+    ...withIds('comb-note', board([0, -2.05, 0], ['5 of 17 syllables survive'], { h: 0.28, ink: 'chalk', mat: 'stone', pad: 0.5, from: 0 })),
+    ...backLegs('comb-stone', { pos: [0, -0.35, -0.2], size: [9.8, 1.5, 0.3] }),
   ];
 }
 const combLabels = (l, end) => {
@@ -43,23 +46,26 @@ const combLabels = (l, end) => {
 const BOXX = [-3.1, 0, 3.1];
 const TUNES = PLAYERS.map((p) => tuneOf(p, CARDS[0]));
 const ny = (p) => 0.55 + p * 0.062;
-const cardAt = (l) => { const k = l < 10.8 ? -1 : l < 16 ? 0 : l < 21.2 ? 1 : 2; return k < 0 ? [-4.6, -0.9, 0.5] : [BOXX[k], -0.5, 0.5]; };
+// fed, the card stands in the box's slot against its front face
+const cardAt = (l) => { const k = l < 10.8 ? -1 : l < 16 ? 0 : l < 21.2 ? 1 : 2; return k < 0 ? [-4.6, -0.9, 0.5] : [BOXX[k], -0.5, 0.75]; };
 const playing = (l) => (l < 10.8 ? -1 : l < 16 ? 0 : l < 21.2 ? 1 : l < 26.4 ? 2 : -1);
 function boxes(l) {
   const pl = playing(l);
   return [
-    { kind: 'bar', material: 'iron', channel: 2, a: [-4.8, -1.25, 0.3], b: [4.8, -1.25, 0.3], thick: 0.05, g: 120 },
+    { id: 'boxes-rail-bar', kind: 'bar', material: 'iron', channel: 2, a: [-4.8, -1.25, 0.3], b: [4.8, -1.25, 0.3], thick: 0.05, g: 120 },
     ...BOXX.flatMap((x, k) => [
-      { kind: 'slab', material: 'brass', channel: 2, pos: [x, -0.75, 0], size: [1.7, 0.85, 0.9], g: 200 },
-      { kind: 'gear', material: 'brass', channel: 2, pos: [x + 0.95, -0.7, 0], radius: 0.3, teeth: 10, rot: [0, Math.PI / 2, 0], angle: pl === k ? l * 4 : 0, g: 80 },
+      { id: `boxes-box${k}-case`, kind: 'slab', material: 'brass', channel: 2, pos: [x, -0.75, 0], size: [1.7, 0.85, 0.9], g: 200 },
+      { id: `boxes-box${k}-crank`, kind: 'gear', material: 'brass', channel: 2, pos: [x + 0.95, -0.7, 0], radius: 0.3, teeth: 10, rot: [0, Math.PI / 2, 0], angle: pl === k ? l * 4 : 0, g: 80 },
       { kind: 'text', text: PLAYERS[k].id, pos: [x, -0.75, 0.48], height: 0.3, font: 'mono', material: 'chalk', channel: 3 },
-      { kind: 'spheres', material: 'gold', channel: 2, points: TUNES[k].map((p, i) => [x - 0.6 + i * 0.4, ny(p), 0]), radius: 0.09, g: 120 },
-      { kind: 'tubes', material: 'chalk', channel: 1, paths: [TUNES[k].map((p, i) => [x - 0.6 + i * 0.4, ny(p), -0.02])], thick: 0.018, straight: true, g: 120 },
+      { kind: 'spheres', material: 'gold', channel: 2, points: TUNES[k].map((p, i) => [x - 0.6 + i * 0.4, ny(p), 0]), radius: 0.09, g: 120, float: TUNE_AIR },
+      { kind: 'tubes', material: 'chalk', channel: 1, paths: [TUNES[k].map((p, i) => [x - 0.6 + i * 0.4, ny(p), -0.02])], thick: 0.018, straight: true, g: 120, float: TUNE_AIR },
       ...spell(TUNES[k]).map((n, i) => ({ kind: 'text', text: n, pos: [x - 0.6 + i * 0.4, ny(TUNES[k][i]) + (i % 2 ? -0.32 : 0.3), 0.05], height: 0.24, font: 'serif', material: 'gold', channel: 3 })),
     ]),
-    { kind: 'slab', material: 'wax', channel: 1, pos: cardAt(l), size: [0.9, 0.12, 0.6], g: 80 },
+    { id: 'boxes-card', kind: 'slab', material: 'wax', channel: 1, pos: cardAt(l), size: [0.9, 0.12, 0.6], g: 80, ...(l < 10.8 ? { float: 'the card held out, before it is fed to a box' } : {}) },
+    ...[-4.6, 4.6].map((x, i) => rod(`boxes-rail-leg${'LR'[i]}`, [x, -1.3, 0.3], { thick: 0.02 })),
   ];
 }
+const TUNE_AIR = 'a diagram: the tune the box plays, each note drawn at the height of its pitch';
 const boxLabels = (l, end) => [
   ...BOXX.map((x, k) => lab(`st${k}`, `steps ${sgn(stretches(3)[k])}`, [x, 0.1, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 10.8 + k * 5.2, 33.4) })),
   lab('misprint', `the text once calls this third player\nB-1 again: a misprint;\nthe button pressed was ${PLAYERS[2].id}`, [0, 3.1, 0.3], { tone: 'ember', alpha: win(l, 21.6, 26.0) }),
@@ -99,16 +105,18 @@ function silent(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.55, 0], size: [9.4, 0.25, 3.0], g: 300, k: 0.4 },
     ...[-1.7, 1.7].flatMap((x, k) => [
-      { kind: 'slab', material: 'brass', channel: 2, pos: [x, -0.95, 0], size: [1.8, 0.95, 1.0], g: 200 },
-      { kind: 'gear', material: 'brass', channel: 2, pos: [x + 1.0, -0.9, 0], radius: 0.3, teeth: 10, rot: [0, Math.PI / 2, 0], angle: l * 3, g: 80 },
+      { id: `silent-box${k}-case`, kind: 'slab', material: 'brass', channel: 2, pos: [x, -0.95, 0], size: [1.8, 0.95, 1.0], g: 200 },
+      { id: `silent-box${k}-crank`, kind: 'gear', material: 'brass', channel: 2, pos: [x + 1.0, -0.9, 0], radius: 0.3, teeth: 10, rot: [0, Math.PI / 2, 0], angle: l * 3, g: 80 },
       { kind: 'slab', material: 'wax', channel: 1, pos: [x, -0.4, 0.1], size: [1.2, 0.06, 0.8], g: 80 },
     ]),
     { kind: 'spheres', material: 'brass', channel: 2, points: [[-1.95, -0.33, -0.1], [-1.65, -0.33, 0.25], [-1.35, -0.33, -0.15], [-1.85, -0.33, 0.35]], radius: 0.05, g: 60 },
-    ...[[-3.9, -1.3, 0.7], [3.8, -1.3, -0.6], [-3.6, -1.3, -0.9], [3.6, -1.3, 0.9]].flatMap((c, i) => [
+    // the bowls sit on the table top (their rims 0.22 above it)
+    ...[[-3.9, -1.2, 0.7], [3.8, -1.2, -0.6], [-3.6, -1.2, -0.9], [3.6, -1.2, 0.9]].flatMap((c, i) => [
       { kind: 'bowl', material: 'brass', channel: 2, pos: c, radius: 0.32, depth: 0.22, g: 60 },
       { kind: 'bar', material: 'iron', channel: 2, a: [c[0] + 0.25, -1.38, c[2] + 0.3], b: [c[0] + 0.75, -1.38, c[2] + 0.1 * (i - 1.5)], thick: 0.025, g: 20 },
     ]),
     { kind: 'cloud', material: 'light', body: false, g: 700, k: 0.9, points: (j) => { const u = (j * 0.618034) % 1; const v = (j * 0.7548777) % 1; const q = (j * 0.5698403) % 1; return [1.7 + (u - 0.5) * 2.6 * (0.4 + v), -0.4 + v * 2.6, (q - 0.5) * 1.4 * (0.4 + v)]; } },
+    ...[-1.1, 1.1].flatMap((z, i) => legs(`silent-table${'FB'[i]}`, { pos: [0, -1.55, z], size: [9.4, 0.25, 0.1] }, { spread: 0.46 })),
   ];
 }
 const silentLabels = (l, end) => [
@@ -121,7 +129,7 @@ const silentLabels = (l, end) => [
 ];
 
 // ---- the screenplay -------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(opened({
   id: 'ep06d5',
   title: 'The fortune, the jukebox and the stretched theme',
   scenes: [
@@ -136,7 +144,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Genes are read in triplets too, and a one-letter slip garbles all.' },
         { at: 31.0, say: 'One friend counts its syllables; the other only reads its sense.' },
       ],
-      camera: [at(0, [-2.6, 0.4, 5.6], [-2.6, 0.0, 0], 5), at(9, [0, 0.4, 10.2], [0, 0.0, 0]), at(34, [0.4, 0.6, 10.2], [0, 0.0, 0])],
+      camera: phonedAt([at(0, [-2.6, 0.4, 5.6], [-2.6, 0.0, 0], 5), at(9, [0, 0.4, 10.2], [0, 0.0, 0]), at(34, [0.4, 0.6, 10.2], [0, 0.0, 0])], [[0, [0, -0.2, 0], 9.4]]),
       shots: [{ at: 0.3, dur: 3.2, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -150,7 +158,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Same shape each time: is the song in the card, or the box?' },
         { at: 31.0, say: 'The dialogue leaves it open; Chapter VI asks what each adds.' },
       ],
-      camera: [at(2.5, [-3.0, 0.6, 6.4], [-2.6, 0.3, 0], 6), at(10, [0, 0.8, 10.4], [0, 0.6, 0]), at(34, [0.4, 1.0, 10.4], [0, 0.6, 0])],
+      camera: phonedAt([at(2.5, [-3.0, 0.6, 6.4], [-2.6, 0.3, 0], 6), at(10, [0, 0.8, 10.4], [0, 0.6, 0]), at(34, [0.4, 1.0, 10.4], [0, 0.6, 0])], [[0, [0, 0.2, 0], 9.4]]),
       shots: [{ at: 0.3, dur: 3.2, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -164,7 +172,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Yet an octave becomes forty semitones: keys and chords are not kept.' },
         { at: 31.0, say: 'Stretch on, and the name never returns. It came back once, by luck.' },
       ],
-      camera: [at(2.5, [-2.6, -0.6, 6.2], [-2.6, -0.9, 0], 5.6), at(12, [0, 0.2, 10.4], [0, 0.0, 0]), at(34, [0.4, 0.4, 10.2], [0, 0.1, 0])],
+      camera: phonedAt([at(2.5, [-2.6, -0.6, 6.2], [-2.6, -0.9, 0], 5.6), at(12, [0, 0.2, 10.4], [0, 0.0, 0]), at(34, [0.4, 0.4, 10.2], [0, 0.1, 0])], [[0, [-2.6, -0.4, 0], 4.6], [6.4, [0.05, 0.1, 0], 8.8]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }, { at: 5.8, dur: 1.4, lift: 0.3, stagger: 0.2 }, { at: 11.0, dur: 1.4, lift: 0.3, stagger: 0.2 }],
     },
     {
@@ -177,11 +185,11 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'That is Cage\'s silent piece: the hall\'s own sound, nothing played.' },
         { at: 26.4, say: 'The dialogue never decides; Chapter VI measures what a mechanism adds.' },
       ],
-      camera: [at(2.5, [0, 0.8, 10.2], [0, 0.0, 0]), at(16, [1.4, 0.9, 7.6], [1.4, -0.2, 0], 6), at(26, [0.4, 1.0, 10.2], [0, 0.2, 0]), at(32, [0, 0.8, 10.4], [0, 0.2, 0])],
+      camera: phonedAt([at(2.5, [0, 0.8, 10.2], [0, 0.0, 0]), at(16, [1.4, 0.9, 7.6], [1.4, -0.2, 0], 6), at(26, [0.4, 1.0, 10.2], [0, 0.2, 0]), at(32, [0, 0.8, 10.4], [0, 0.2, 0])], [[0, [0, -0.3, 0], 8.6]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
   ],
-});
+}));
 
 const SETS = {
   comb: set('comb', comb, combLabels),

@@ -7,9 +7,10 @@
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep07-film.js';
 import { sceneOf, castOf } from './ep07-play.js';
+import { phoned } from './ep06-play.js';
 import { PROOFS as ALL } from './ep07-rigor.js';
 
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(phoned({
   id: 'ep07d2',
   title: 'Derived rules',
   scenes: [
@@ -28,6 +29,7 @@ export const PLAY = Object.freeze({
         { at: 16.4, say: 'Any three strings would do: the same moves, every time.', concept: 'derived rule' },
       ],
       camera: [{ at: 3, pos: [4.6, 2.0, 7.0], look: [-0.1, 0.0, 0], span: 7 }, { at: 22, pos: [4.0, 2.4, 7.4], look: [-0.1, 0.0, 0], span: 7 }],
+      phone: [[0, [-0.1, 0.4, 0], 6.4]],
       shots: [{ at: 0.4, key: 'contra3', dur: 1.6, stagger: 0.3, lift: 0.5 }],
     },
     sceneOf('fantasy', [
@@ -45,6 +47,7 @@ export const PLAY = Object.freeze({
         { at: 15.2, say: 'One derivation, a whole family: a theorem schema.' },
       ],
       camera: [{ at: 3, pos: [0, 1.6, 9.4], look: [0, -1.2, 0], span: 9.2 }, { at: 20, pos: [0.6, 2.0, 9.0], look: [0, -1.2, 0], span: 9.2 }],
+      phone: [[0, [0, -1.7, 0], 8.6]],
       shots: [{ at: 0.2, key: 'chain', dur: 3.0, stagger: 0.4, lift: 0.5 }],
     },
     sceneOf('weigh', [
@@ -56,7 +59,7 @@ export const PLAY = Object.freeze({
       { at: 22.6, say: 'Back to the episode.' },
     ]),
   ],
-});
+}));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

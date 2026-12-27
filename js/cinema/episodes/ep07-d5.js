@@ -8,6 +8,7 @@
  * decompose, tildeVariants, truth) and checked below. Built with the shared kit (js/cinema/dive-kit.js).
  */
 import { makeDive, P, every, at, part, indexOf, board, flame, set, tautology } from './ep07-kit.js';
+import { stood, under, rod, pin, floated , phonedPlay } from './ep07-stand.js';
 import { ROWS, truth, isWellFormed, decompose, parseG, showG, tildeVariants } from './ep07-rigor.js';
 
 const fade2 = (l, a, c) => Math.max(0, Math.min(1, (l - a) / 0.8, (c + 0.5 - l) / 0.5));
@@ -80,7 +81,7 @@ const TREE = treeLayout(decompose(LONG));
 const TX = (x) => -3.6 + x * (7.2 / Math.max(1, TREE.leaves - 1)); const TY = (d) => 2.5 - d * 0.85;
 const tree = [
   ...TREE.nodes.flatMap((n) => board([TX(n.x), TY(n.d), 0], [n.s], { h: 0.24, ink: n.kids.length ? 'gold' : 'chalk', pad: 0.3, g: 90, depth: 0.1, from: 2 })),
-  { kind: 'tubes', material: 'brass', channel: 2, paths: TREE.nodes.flatMap((n) => n.kids.map((k) => [[TX(n.x), TY(n.d) - 0.25, -0.05], [TX(k.x), TY(k.d) + 0.25, -0.05]])), thick: 0.025, g: 260, from: 2 },
+  { kind: 'tubes', material: 'brass', channel: 2, paths: TREE.nodes.flatMap((n) => n.kids.map((k) => [[TX(n.x), TY(n.d) - 0.25, -0.08], [TX(k.x), TY(k.d) + 0.25, -0.08]])), thick: 0.025, g: 260, from: 2 },
 ];
 
 // ---- scene 3: the forge -------------------------------------------------------------------------------------------------
@@ -109,7 +110,9 @@ function forge(l) {
 }
 
 // ---- the screenplay -----------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({sluice: [[0,[0.03,2.34,-0.06],12.4], [6.4,[0.06,0.78,-0.03],11]],rings: [[0,[-0.86,1.5,0.02],9.19], [6.4,[-0.46,0.12,0.02],9.1], [12.6,[0.6,-0.04,0],9.1], [24.3,[0.08,0.37,-0.03],9]],forge: [[0,[0.04,1.24,0.02],9.6], [6.4,[0.01,0.29,0.02],9.1], [24.1,[-0.39,0.07,0],9.6]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep07d5',
   title: 'From words to well-formed strings',
   scenes: [
@@ -154,21 +157,51 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 3.6, lift: 0.8, stagger: 0.5 }, { at: 21.4, dur: 1.8, lift: 0.3, stagger: 0.3 }],
     },
   ],
-});
+}, PHONE));
+
+// What holds the dive up. Each outlet bowl stands on a thin pin, and its lane's channel runs on into it by a short drain, so
+// the spring bowl, the channel and its gates hang together; the formula and row boards stand on rods behind them.
+const laneOf = (x) => LX.reduce((b, v, i) => (Math.abs(v - x) < Math.abs(LX[b] - x) ? i : b), 0);
+function fixSluice(ps) {
+  const add = [];
+  for (const p of ps) {
+    if (p.kind === 'bowl' && p.pos[1] === BOT) { const li = laneOf(p.pos[0]); const k = p.from;
+      add.push(pin(`sluice-r${k}l${li}-outlet`, p, { thick: 0.03 }), rod(`sluice-r${k}l${li}-drain`, [p.pos[0], BOT + 0.2, 0], p, { floorY: BOT - 0.2, thick: 0.035 })); }
+    if (p.kind === 'slab' && p.pos[1] === 2.35) add.push(...under(`sluice-formula${laneOf(p.pos[0])}`, p, { back: true }));
+    if (p.kind === 'slab' && p.pos[1] === 3.45) add.push(...under(`sluice-row${p.from}`, p, { back: true, spread: 0.13 }));
+  }
+  return [...ps, ...add];
+}
+// The two columns of test strings stand on two rods behind each; the tree of the long string is a diagram.
+function fixRings(ps) {
+  const col = (left) => { const bs = ps.filter((p) => p.kind === 'slab' && p.from === 1 && p.to === 2 && (p.pos[0] < 0) === left); const top = bs.reduce((a, b) => (b.pos[1] > a.pos[1] ? b : a));
+    return [-0.5, 0.5].map((dx, j) => rod(`rings-col${left ? 'L' : 'R'}-leg${'LR'[j]}`, [top.pos[0] + dx, top.pos[1], top.pos[2] - top.size[2] / 2 - 0.026], top)); };
+  return [...ps, ...col(true), ...col(false)];
+}
+// The hammers are caught mid-stroke (each one object, handle and head); the name boards and the rules board stand on rods.
+const MIDAIR = 'a hammer caught mid-stroke: a rule striking the empty anvil, held by nothing but the rule';
+function fixForge(ps) {
+  const out = ps.map((p) => { const i = Number(p.id.slice(5)); const h = Math.floor((i - 3) / 4); const r = (i - 3) % 4;
+    if (i >= 3 && i <= 14 && r < 2) return floated({ ...p, id: `forge-hammer${h}-${r ? 'head' : 'handle'}` }, MIDAIR);
+    return p; });
+  const at = (i) => ps.find((p) => p.id === `forge${i}`); const b19 = at(19); const zb = (b) => b.pos[2] - b.size[2] / 2 - 0.026;
+  return [...out, ...under('forge-name0', at(5), { back: true }), ...under('forge-name1', at(9), { back: true, floorY: -0.9 }), ...under('forge-name2', at(13), { back: true }),
+    ...(b19 ? [rod('forge-rules-legL', [-1.6, b19.pos[1] - 0.6, zb(b19)], b19, { floorY: -2.0 }), rod('forge-rules-legR', [0, b19.pos[1] - 0.6, zb(b19)], b19, { floorY: -0.9 })] : [])];
+}
 
 const SETS = {
-  sluice: set('sluice', () => sluice, (l, end) => [
+  sluice: stood('sluice', () => sluice, (l, end) => [
     lab('outside', 'outside the calculus: all, some, because, and then', [0, 4.15, 0], { tone: 'dim', alpha: fade2(l, 21.6, 31.0) }),
     lab('brk', 'gates compute truth; the calculus proves by rules: their agreement is shown later', [0, 4.15, 0], { tone: 'dim', alpha: end(31.0) }),
-  ]),
-  rings: set('rings', () => [...build, ...tests, ...tree], (l, end) => [
+  ], fixSluice),
+  rings: stood('rings', () => [...build, ...tests, ...tree], (l, end) => [
     lab('fib', `ill-formed: ${TESTS.map((_, i) => i + 1).filter((i) => !isWellFormed(TESTS[i - 1])).join(', ')} — all Fibonacci`, [0, 2.6, 0.3], { tone: 'gold', alpha: fade2(l, 16.6, 21.0) }),
     lab('brk', 'well formed is about form only: <P∧~P> passes', [0, -1.75, 0.3], { tone: 'dim', alpha: end(32.0) }),
-  ]),
-  forge: set('forge', (l) => forge(l), (l, end) => [
+  ], fixRings),
+  forge: stood('forge', (l) => forge(l), (l, end) => [
     lab('empty', 'theorems reachable with these three rules and no start: 0', [0, 1.3, 0.3], { tone: 'ember', alpha: fade2(l, 16.8, 21.0) }),
     lab('brk', 'unlike MIU and pq, no starting string: something else supplies the first theorem', [0, 3.1, 0.3], { tone: 'dim', alpha: end(27.0) }),
-  ]),
+  ], fixForge),
 };
 
 // ---- proofs ---------------------------------------------------------------------------------------------------------------

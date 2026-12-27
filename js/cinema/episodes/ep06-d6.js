@@ -12,6 +12,7 @@ import {
 } from '../../core/geb/canons-cinema.js';
 import { chordAt } from './ep06-rigor.js';
 import { makeDive, part, P, indexOf, every, at, set, lab, win, board, span } from './ep06-dives.js';
+import { rod, legs, boardLegs, phonedAt, opened } from './ep06-stand-b.js';
 
 const TINT = { F: '#ffd36b', G: '#7fe0cf', P: '#f4efe6' };
 const FOLD = foldExchange();
@@ -35,6 +36,9 @@ function beads(l) {
     ...['F', 'G'].map((w) => ({ kind: 'spheres', material: 'glass', channel: 2, points: by(w), radius: 0.2, tint: TINT[w], g: 360 })),
     { kind: 'spheres', material: 'stone', channel: 1, points: [ps[M]], radius: 0.34, g: 120 },
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.55, -0.6], size: [10, 0.2, 2.6], g: 220, k: 0.35 },
+    // the rope hangs over a thin iron post under its knot; the table stands on rods
+    rod('beads-knot-post', [KNOT[0], base(M)[1] - 0.33, 0], { floorY: -1.45, thick: 0.022 }),
+    ...[-1.6, 0.4].flatMap((z, i) => legs(`beads-table${'BF'[i]}`, { pos: [0, -1.55, z], size: [10, 0.2, 0.1] }, { spread: 0.46 })),
   ];
 }
 const pairText = (n) => { const a = EXCHANGE.find((e) => e.n === n); const b = EXCHANGE.find((e) => e.n === -n); return `${n}  ${a.who}: ${a.say}  ↔  ${b.who}: ${b.say}`; };
@@ -60,6 +64,7 @@ function centre(l) {
     ...[-1, 1].flatMap((s) => [0, 1, 2].map((k) => ({ kind: 'bar', material: 'stone', channel: 2, a: [c[0] + s * 0.25, -1.32, c[2] - 0.2 + k * 0.2], b: [c[0] + s * 0.65, -1.62, c[2] - 0.3 + k * 0.3], thick: 0.04, g: 20 }))),
     { kind: 'text', text: 'lute', pos: [-3.4, 0.6, 0], height: 0.5, font: 'serif', material: 'chalk', channel: 3, from: 1 },
     { kind: 'text', text: 'Pole', pos: [3.4, 0.6, 0], height: 0.5, font: 'serif', material: 'chalk', channel: 3, from: 1 },
+    ...[0, 1, 2].map((k) => { const a = Math.PI / 2 + (k * 2 * Math.PI) / 3; return rod(`centre-ring-leg${k}`, [2.6 * Math.cos(a), -1.76, 2.6 * Math.sin(a)], { thick: 0.03 }); }),
   ];
 }
 const centreLabels = (l, end) => [
@@ -72,25 +77,28 @@ const centreLabels = (l, end) => [
 
 // ---- scene 3: frets, a fiddle and a comma -------------------------------------------------------------------------
 function instrument(x, frets, scale = 1) {
-  const neck = [x, 0.2, 0];
+  const neck = [x, 0.2, 0]; const id = `frets-${frets ? 'guitar' : 'fiddle'}`;
   return [
-    { kind: 'disc', material: 'wax', channel: 1, pos: [x, -1.0, 0], radius: 0.85 * scale, thick: 0.3, g: 200 },
-    { kind: 'disc', material: 'wax', channel: 1, pos: [x, -0.15, 0], radius: 0.62 * scale, thick: 0.3, g: 140 },
-    { kind: 'slab', material: 'wax', channel: 1, pos: [neck[0], 1.0, 0.05], size: [0.26, 1.9, 0.12], g: 100 },
-    ...(frets ? Array.from({ length: 9 }, (_, k) => ({ kind: 'bar', material: 'brass', channel: 2, a: [x - 0.16, 1.85 - k * 0.19, 0.15], b: [x + 0.16, 1.85 - k * 0.19, 0.15], thick: 0.03, g: 12 })) : []),
-    { kind: 'tubes', material: 'thread', channel: 2, paths: [-0.07, 0, 0.07].map((d) => [[x + d, 1.95, 0.16], [x + d * 1.6, -1.2, 0.18]]), thick: 0.006, g: 90, tint: '#efe6d2' },
+    { id: `${id}-body`, kind: 'disc', material: 'wax', channel: 1, pos: [x, -1.0, 0], radius: 0.85 * scale, thick: 0.3, g: 200 },
+    { id: `${id}-upper`, kind: 'disc', material: 'wax', channel: 1, pos: [x, -0.15, 0], radius: 0.62 * scale, thick: 0.3, g: 140 },
+    { id: `${id}-neck`, kind: 'slab', material: 'wax', channel: 1, pos: [neck[0], 1.0, 0.05], size: [0.26, 1.9, 0.12], g: 100 },
+    ...(frets ? Array.from({ length: 9 }, (_, k) => ({ id: `${id}-fret${k}`, kind: 'bar', material: 'brass', channel: 2, a: [x - 0.16, 1.85 - k * 0.19, 0.15], b: [x + 0.16, 1.85 - k * 0.19, 0.15], thick: 0.03, g: 12 })) : []),
+    { id: `${id}-strings`, kind: 'tubes', material: 'thread', channel: 2, paths: [-0.07, 0, 0.07].map((d) => [[x + d, 1.95, 0.16], [x + d * 1.6, -1.2, 0.18]]), thick: 0.006, g: 90, tint: '#efe6d2' },
   ];
 }
 function frets(l) {
   return [
     ...instrument(-2.6, true), ...instrument(2.6, false, 0.8),
     ...board([0, 2.3, 0], [COMMA[0], COMMA[1]], { h: 0.3, ink: 'chalk', pad: 0.5, from: 0 }),
-    ...board([0, -2.15, 0], [LATIN.join(' '), [...LATIN].reverse().join(' ')], { h: 0.26, ink: 'gold', pad: 0.5 }),
+    // the lower stone stands just behind the instruments (its letters where they were), so the bodies do not run into it
+    ...board([0, -2.15, 0], [LATIN.join(' '), [...LATIN].reverse().join(' ')], { h: 0.26, ink: 'gold', pad: 0.5 }).map((p) => (p.kind === 'slab' ? { ...p, pos: [p.pos[0], p.pos[1], -0.25] } : p)),
+    ...boardLegs('frets-comma', board([0, 2.3, 0], [COMMA[0], COMMA[1]], { h: 0.3, ink: 'chalk', pad: 0.5, from: 0 })),
+    ...legs('frets-fiddle-stand', { pos: [2.6, -1.0, 0], size: [1.36, 1.36, 0.3] }, { spread: 0.08 }),
   ];
 }
 const fretsLabels = (l, end) => [
   lab('fret', 'frets: worries, and the ridges on a guitar', [-2.6, 0.9, 0.5], { tone: 'gold', alpha: win(l, 5.6, 15.6) }),
-  lab('fid', 'fiddle: a curse, and a violin, which has no frets', [2.6, 0.9, 0.5], { tone: 'gold', alpha: win(l, 10.8, 15.6) }),
+  lab('fid', 'fiddle: a curse, and a violin, which has no frets', [2.6, 0.5, 0.5], { tone: 'gold', alpha: win(l, 10.8, 15.6) }),
   lab('comma', `same ${sameWords(COMMA[0], COMMA[1]) ? 'words' : '?'}; with the comma he is the joker, without it someone else is`, [0, 1.55, 0.4], { tone: 'light', alpha: win(l, 16.4, 20.6) }),
   lab('latin', 'no disputing taste: Latin keeps its sense with its five words reversed', [0, -1.4, 0.4], { tone: 'light', alpha: win(l, 21.6, 25.8) }),
   lab('brk', 'the instruments only carry the puns; the shift of sense rides on marks no object acts out', [0, -2.85, 0.3], { tone: 'dim', alpha: end(26.4) }),
@@ -99,16 +107,17 @@ const fretsLabels = (l, end) => [
 // ---- scene 4: a ladder of two strands -------------------------------------------------------------------------------
 const BASECOL = { A: '#e9a23b', T: '#5fb0d8', C: '#d86a5f', G: '#8fcf6a' };
 const LX = (i) => -4.3 + i * 0.45;
+const GENE_AIR = 'a diagram: the two strands of a gene drawn as a ladder, turned end over end in the air';
 function ladder(l) {
   const c = Math.PI * span(l, 10.8, 14.0); const top = STRAND; const bot = complement(STRAND);
   const R = ([x, y, z]) => [x * Math.cos(c) - y * Math.sin(c), x * Math.sin(c) + y * Math.cos(c), z];
   const pt = (i, s) => R([LX(i), s ? -0.55 : 0.55, 0]);
   const knots = (b) => [...top].flatMap((ch, i) => [[ch, pt(i, 0)], [bot[i], pt(i, 1)]]).filter(([ch]) => ch === b).map(([, p]) => p);
   return [
-    { kind: 'tubes', material: 'thread', channel: 1, paths: [[...top].map((_, i) => pt(i, 0)), [...bot].map((_, i) => pt(i, 1))], thick: 0.035, g: 360, tint: '#d8cbb0', straight: true },
-    { kind: 'bar', material: 'chalk', channel: 1, a: pt(0, 0), b: pt(0, 1), thick: 0.02, g: 20 },
-    ...[...top].map((_, i) => ({ kind: 'bar', material: 'chalk', channel: 1, a: pt(i, 0), b: pt(i, 1), thick: 0.018, g: 14 })),
-    ...'ATCG'.split('').map((b) => ({ kind: 'spheres', material: 'glass', channel: 2, points: knots(b), radius: 0.15, tint: BASECOL[b], g: 120 })),
+    { kind: 'tubes', material: 'thread', channel: 1, paths: [[...top].map((_, i) => pt(i, 0)), [...bot].map((_, i) => pt(i, 1))], thick: 0.035, g: 360, tint: '#d8cbb0', straight: true, float: GENE_AIR },
+    { kind: 'bar', material: 'chalk', channel: 1, a: pt(0, 0), b: pt(0, 1), thick: 0.02, g: 20, float: GENE_AIR },
+    ...[...top].map((_, i) => ({ kind: 'bar', material: 'chalk', channel: 1, a: pt(i, 0), b: pt(i, 1), thick: 0.018, g: 14, float: GENE_AIR })),
+    ...'ATCG'.split('').map((b) => ({ kind: 'spheres', material: 'glass', channel: 2, points: knots(b), radius: 0.15, tint: BASECOL[b], g: 120, float: GENE_AIR })),
     ...[...top].map((ch, i) => ({ kind: 'text', text: ch, pos: [LX(i), 1.05, 0.1], height: 0.3, font: 'mono', material: 'gold', channel: 3, to: 1 })),
     ...[...bot].map((ch, i) => ({ kind: 'text', text: ch, pos: [LX(i), -1.05, 0.1], height: 0.3, font: 'mono', material: 'gold', channel: 3, to: 1 })),
     ...board([0, -2.0, 0], ['G A A T T C', 'C T T A A G'], { h: 0.3, font: 'mono', ink: 'gold', pad: 0.5, from: 1 }),
@@ -137,8 +146,8 @@ function panes(l) {
   PX.forEach((x, k) => {
     const a = turnAt(l, k);
     const R = k === 1 ? ([px, py, pz]) => [x + px * Math.cos(a) - py * Math.sin(a), 0.4 + px * Math.sin(a) + py * Math.cos(a), pz] : ([px, py, pz]) => [x + px * Math.cos(a) + pz * Math.sin(a), 0.4 + py, -px * Math.sin(a) + pz * Math.cos(a)];
-    out.push({ kind: 'slab', material: 'glass', channel: 1, pos: [x, 0.4, 0], size: [2.7, 2.0, 0.05], rot: k === 1 ? [0, 0, a] : [0, a, 0], g: 200 });
-    out.push({ kind: 'bar', material: 'iron', channel: 2, a: [x - 0.9, -2.0, -0.7], b: [x, 1.6, -0.35], thick: 0.04, g: 30 }, { kind: 'bar', material: 'iron', channel: 2, a: [x + 0.9, -2.0, -0.7], b: [x, 1.6, -0.35], thick: 0.04, g: 30 });
+    out.push({ id: `panes-easel${k}-pane`, kind: 'slab', material: 'glass', channel: 1, pos: [x, 0.4, 0], size: [2.7, 2.0, 0.05], rot: k === 1 ? [0, 0, a] : [0, a, 0], g: 200 });
+    out.push({ id: `panes-easel${k}-legL`, kind: 'bar', material: 'iron', channel: 2, a: [x - 0.9, -2.0, -0.7], b: [x, 1.6, -0.35], thick: 0.04, g: 30 }, { id: `panes-easel${k}-legR`, kind: 'bar', material: 'iron', channel: 2, a: [x + 0.9, -2.0, -0.7], b: [x, 1.6, -0.35], thick: 0.04, g: 30 });
     if (k === 0) out.push({ kind: 'spheres', material: 'gold', channel: 2, points: STAVE.map((c, i) => R([-1.15 + i * 0.1, -0.8 + (c ?? 0) * 0.13, 0.06])), radius: 0.045, g: 120 });
     if (k === 1) out.push({ kind: 'spheres', material: 'gold', channel: 2, points: TILE.map((c, i) => (c === 'x' ? R([-0.75 + (i % 6) * 0.3, 0.75 - Math.floor(i / 6) * 0.3, 0.06]) : null)).filter(Boolean), radius: 0.09, g: 160 });
     if (k === 2) {
@@ -146,6 +155,13 @@ function panes(l) {
       for (const w of ['F', 'G', 'P']) out.push({ kind: 'spheres', material: 'glass', channel: 2, points: EXCHANGE.map((e, i) => (e.who === w ? R([-1.2 + i * 0.1, 0, 0.06]) : null)).filter(Boolean), radius: 0.045, tint: TINT[w === 'P' ? 'P' : swapped ? (w === 'F' ? 'G' : 'F') : w], g: 40 });
     }
   });
+  // each pane turns on its own axis, held by the easel: the two upright panes hang from the apex on a thin hook down to the
+  // middle of their top edge (their turning axis, through a hole in the glass); the middle pane turns on a pin from a crossbar into its centre
+  PX.forEach((x, k) => out.push(...(k === 1
+    ? [{ id: `panes-easel${k}-bar`, kind: 'bar', material: 'iron', channel: 2, a: [x - 0.3, 0.4, -0.467], b: [x + 0.3, 0.4, -0.467], thick: 0.022, g: 12 },
+      { id: `panes-easel${k}-pin`, kind: 'bar', material: 'iron', channel: 2, a: [x, 0.4, -0.467], b: [x, 0.4, -0.026], thick: 0.022, g: 12 }]
+    : [{ id: `panes-easel${k}-arm`, kind: 'bar', material: 'iron', channel: 2, a: [x, 1.6, -0.35], b: [x, 1.6, 0], thick: 0.02, g: 12 },
+      { id: `panes-easel${k}-hook`, kind: 'bar', material: 'iron', channel: 2, a: [x, 1.6, 0], b: [x, 1.36, 0], thick: 0.02, g: 8 }])));
   return out;
 }
 const SAMPLES = Object.freeze(Array.from({ length: 24 }, (_, s) => Array.from({ length: 6 + (s % 5) }, (_, i) => 'ACGTFG'[(s * 7 + i * 5 + (i * i) % 3) % 6]).join('')));
@@ -165,7 +181,7 @@ const panesLabels = (l, end) => [
 ];
 
 // ---- the screenplay -------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+export const PLAY = Object.freeze(opened({
   id: 'ep06d6',
   title: 'The crab dialogue: words, genes and glass',
   scenes: [
@@ -179,7 +195,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'The unit reversed is the speech, not the letter, as in music.' },
         { at: 26.4, say: 'Who speaks swaps too: what one voice opened, the other closes.' },
       ],
-      camera: [at(0, [0, 1.2, 10.4], [0, 0.4, 0]), at(12, [2.4, 2.2, 8.6], [0.6, 0.2, 0]), at(20, [1.6, 3.6, 7.6], [1.6, 0.3, 0]), at(31, [1.4, 3.4, 8.0], [1.4, 0.2, 0])],
+      camera: phonedAt([at(0, [0, 1.2, 10.4], [0, 0.4, 0]), at(12, [2.4, 2.2, 8.6], [0.6, 0.2, 0]), at(20, [1.6, 3.6, 7.6], [1.6, 0.3, 0]), at(31, [1.4, 3.4, 8.0], [1.4, 0.2, 0])], [[0, [0, 0.3, 0], 9.0], [16.6, [2.0, 0.0, 0], 5.8]]),
       shots: [{ at: 0.3, dur: 3.2, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -192,7 +208,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Only a canon with an odd number of lines has such a centre.' },
         { at: 26.4, say: 'A third voice, free, placed exactly where the two turn round.' },
       ],
-      camera: [at(2.5, [0, 3.6, 7.4], [0, -1.2, 0]), at(16, [0, 1.8, 9.8], [0, -0.2, 0]), at(31, [0.6, 2.4, 9.0], [0, -0.6, 0])],
+      camera: phonedAt([at(2.5, [0, 3.6, 7.4], [0, -1.2, 0]), at(16, [0, 1.8, 9.8], [0, -0.2, 0]), at(31, [0.6, 2.4, 9.0], [0, -0.6, 0])], [[0, [0, -0.6, 0], 7.0], [16.6, [0, -0.4, 0], 8.4]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }, { at: 15.8, dur: 1.4, lift: 0.3, stagger: 0.2 }],
     },
     {
@@ -205,7 +221,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'The Latin proverb on taste survives its words reversed.' },
         { at: 26.4, say: 'Read both ways, a text keeps its form but not its message.' },
       ],
-      camera: [at(2.5, [0, 0.4, 10.6], [0, 0.2, 0]), at(8, [-2.2, 0.6, 6.4], [-2.4, 0.6, 0], 6), at(12.5, [2.2, 0.6, 6.4], [2.4, 0.6, 0], 6), at(17, [0, 1.6, 8.6], [0, 1.6, 0], 8), at(23, [0, -1.2, 8.6], [0, -1.6, 0], 8), at(31, [0, 0.4, 10.6], [0, 0.2, 0])],
+      camera: phonedAt([at(2.5, [0, 0.4, 10.6], [0, 0.2, 0]), at(8, [-2.2, 0.6, 6.4], [-2.4, 0.6, 0], 6), at(12.5, [2.2, 0.6, 6.4], [2.4, 0.6, 0], 6), at(17, [0, 1.6, 8.6], [0, 1.6, 0], 8), at(23, [0, -1.2, 8.6], [0, -1.6, 0], 8), at(31, [0, 0.4, 10.6], [0, 0.2, 0])], [[0, [0, 0.2, 0], 7.4]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -218,7 +234,7 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Among six-letter strands, one in sixty-four does this; among five, none.' },
         { at: 26.4, say: 'Real cells use such sites; this gene\'s message is the author\'s joke.' },
       ],
-      camera: [at(2.5, [0, 0.4, 10.4], [0, 0.0, 0]), at(12, [0.4, 1.8, 9.6], [0, 0.0, 0]), at(31, [0.2, 0.2, 10.4], [0, -0.3, 0])],
+      camera: phonedAt([at(2.5, [0, 0.4, 10.4], [0, 0.0, 0]), at(12, [0.4, 1.8, 9.6], [0, 0.0, 0]), at(31, [0.2, 0.2, 10.4], [0, -0.3, 0])], [[0, [0, 0, 0], 9.2]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }, { at: 20.8, dur: 1.4, lift: 0.3, stagger: 0.2 }],
     },
     {
@@ -232,11 +248,11 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'And the strand: reversed and complemented. Four forms, four turns.' },
         { at: 31.0, say: 'One abstract shape: a sequence that meshes with its own reversal.' },
       ],
-      camera: [at(2.5, [0, 0.6, 10.6], [0, 0.2, 0]), at(10, [-2.0, 0.6, 7.6], [-2.6, 0.3, 0], 6.4), at(16, [0, 0.6, 7.6], [0, 0.3, 0], 6.4), at(21, [2.0, 0.6, 7.6], [2.6, 0.3, 0], 6.4), at(27, [0, 0.8, 10.6], [0, 0.2, 0]), at(34, [0.4, 1.0, 10.4], [0, 0.2, 0])],
+      camera: phonedAt([at(2.5, [0, 0.6, 10.6], [0, 0.2, 0]), at(10, [-2.0, 0.6, 7.6], [-2.6, 0.3, 0], 6.4), at(16, [0, 0.6, 7.6], [0, 0.3, 0], 6.4), at(21, [2.0, 0.6, 7.6], [2.6, 0.3, 0], 6.4), at(27, [0, 0.8, 10.6], [0, 0.2, 0]), at(34, [0.4, 1.0, 10.4], [0, 0.2, 0])], [[0, [0, 0.4, 0], 9.4], [11.4, [-1.6, 0.4, 0], 6.0], [16.6, [-0.9, 0.4, 0], 6.0], [21.8, [0.6, 0.4, 0], 8.0]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
   ],
-});
+}));
 
 const SETS = {
   beads: set('beads', beads, beadsLabels),

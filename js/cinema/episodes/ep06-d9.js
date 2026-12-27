@@ -9,6 +9,8 @@
 import { PROGRAM_SENSES, GROUNDS_SENSES, ACROSTICS, wordInitials, lettersToNotes, EVENINGS, recurrence } from '../../core/geb/canons-cinema.js';
 import { SUBJECT, THEME } from './ep06-rigor.js';
 import { makeDive, part, P, indexOf, every, at, set, lab, win, board, span, textWidth } from './ep06-dives.js';
+import { rod, legs } from './ep05-legs.js';
+import { phoneKeys } from './ep06-stand-c.js'; // a phone frame on every camera key the scene already has
 import { pairings, KNIGHT_THEME, knightLegal, chessFugue, ROUND, PRONOUNS, roundLines, roundSquare, reversed, contracts, abbreviates, ORIGINAL, TITLES, SENSES, titleInitials, run, DULL, PI, PI_SHOWN } from '../../core/geb/ricercar-cinema.js';
 
 const SUB = Object.freeze(SUBJECT.filter((n) => !n.rest));
@@ -36,7 +38,7 @@ function braid(l) {
     const dim = v % 2 === 1 ? 1 - 0.75 * thin : 1;
     out.push({ kind: 'tubes', material: 'thread', channel: 2, paths: [lane(v)], thick: 0.035, tint: VOICE[v], g: 260, alpha: span(l, ENTER(v), ENTER(v) + 0.8) * dim });
     const sx = Math.min(4.3, EX(v) + Math.max(0, l - ENTER(v)) * 0.6);
-    out.push({ kind: 'slab', material: 'brass', channel: 2, pos: [l < ENTER(v) ? -4.45 : sx, LY(v) + 0.3, 0.2], size: [0.36, 0.1, 0.14], tint: VOICE[v], g: 30 });
+    out.push({ kind: 'slab', material: 'brass', channel: 2, pos: [l < ENTER(v) ? -4.45 : sx, LY(v) + 0.3, 0.2], size: [0.36, 0.1, 0.14], tint: VOICE[v], g: 30, float: 'a marker: the shuttle shows how far its voice has entered' });
   }
   out.push({ kind: 'spheres', material: 'gold', channel: 2, points: [0, 1, 2, 3, 4].flatMap((v) => [0, 1, 2].map((j) => [1.1 + v * 0.18 + j * 0.12, LY(v) + 0.18 + (j === 1 ? 0.08 : 0), 0.12])), radius: 0.05, g: 120, alpha: span(l, 16.0, 17.6) });
   out.push({ kind: 'tubes', material: 'brass', channel: 2, paths: [SUB.map((n) => [2.5 + n.at * DX, LY(5) - 0.38 - (n.midi - 63) * DY, 0.12])], thick: 0.03, g: 120, alpha: span(l, 31.0, 31.8) });
@@ -72,14 +74,18 @@ function knightAt(v, l) {
 const corner = (a, b) => (Math.abs(b[0] - a[0]) === 2 ? [b[0], a[1]] : [a[0], b[1]]);
 const trail = (v, l) => { const n = Math.max(0, Math.min(v.squares.length - 1, Math.floor((l - BEAT0) / BEAT) - v.entry)); return v.squares.slice(0, n + 1).flatMap((s, i) => (i ? [sqPos(v.board, corner(v.squares[i - 1], s), 0.04), sqPos(v.board, s, 0.04)] : [sqPos(v.board, s, 0.04)])); };
 const FCOL = { first: VOICE[0], second: VOICE[1], third: VOICE[2] };
+const STONE_Z = 0.25;
+const ROUND_FLOAT = 'a diagram: the round drawn as a ring, its three speakers on it and the line passing round';
+const BOARD_SPEC = (b) => ({ pos: [BOARD[b][0], BOARD[b][1], -0.08], size: [8 * CELL + 0.2, 8 * CELL + 0.2, 0.12] });
 function three(l) {
   const ring = Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * Math.PI * 2; return [RC[0] + RR * Math.cos(a) * 1.25, RC[1] + RR * Math.sin(a) * 0.82, -0.05]; });
   const ba = Math.PI / 2 + ((l - 2) / 4.2) * Math.PI * 2;
   const out = [
-    { kind: 'band', material: 'brass', channel: 1, path: ring, closed: true, width: 0.1, g: 300, to: 1 },
-    ...[0, 1, 2].map((k) => ({ kind: 'slab', material: 'stone', channel: 1, pos: RPOS(k), size: [0.9, 0.5, 0.4], g: 120, to: 1 })),
-    { kind: 'spheres', material: 'gold', channel: 2, points: [[RC[0] + RR * Math.cos(ba) * 1.25, RC[1] + RR * Math.sin(ba) * 0.82, 0.12]], radius: 0.12, g: 60, to: 1 },
-    ...[0, 1, 2].map((k) => ({ kind: 'text', text: ROUND.speakers[k], pos: [RPOS(k)[0], RPOS(k)[1] - 0.06, 0.34], height: 0.24, font: 'serif', material: 'chalk', channel: 3, to: 1 })),
+    { kind: 'band', material: 'brass', channel: 1, path: ring, closed: true, width: 0.1, g: 300, to: 1, float: ROUND_FLOAT },
+    // each speaker's stone sits just in front of the ring, its back on the brass
+    ...[0, 1, 2].map((k) => ({ kind: 'slab', material: 'stone', channel: 1, pos: [RPOS(k)[0], RPOS(k)[1], STONE_Z], size: [0.9, 0.5, 0.4], g: 120, to: 1, float: ROUND_FLOAT })),
+    { kind: 'spheres', material: 'gold', channel: 2, points: [[RC[0] + RR * Math.cos(ba) * 1.25, RC[1] + RR * Math.sin(ba) * 0.82, 0.12]], radius: 0.12, g: 60, to: 1, float: ROUND_FLOAT },
+    ...[0, 1, 2].map((k) => ({ kind: 'text', text: ROUND.speakers[k], pos: [RPOS(k)[0], RPOS(k)[1] - 0.06, STONE_Z + 0.34], height: 0.24, font: 'serif', material: 'chalk', channel: 3, to: 1 })),
   ];
   for (const b of ['inner', 'outer']) {
     const [cx, cy] = BOARD[b]; const xs = Array.from({ length: 9 }, (_, i) => cx - 4 * CELL + i * CELL); const ys = Array.from({ length: 9 }, (_, i) => cy - 4 * CELL + i * CELL);
@@ -89,15 +95,17 @@ function three(l) {
   }
   out.push({ kind: 'spheres', material: 'stone', channel: 2, points: [sqPos('outer', HOST_SQ)], radius: 0.13, g: 50, from: 1 });
   for (const v of FUGUE) {
-    out.push({ kind: 'spheres', material: 'gold', channel: 2, tint: FCOL[v.id], points: [knightAt(v, l)], radius: 0.12, g: 50, from: 1 });
+    out.push({ kind: 'spheres', material: 'gold', channel: 2, tint: FCOL[v.id], points: [knightAt(v, l)], radius: 0.12, g: 50, from: 1, float: 'a knight hopping its L over the upright board' });
     const tr = trail(v, l); if (tr.length > 1) out.push({ kind: 'tubes', material: 'thread', channel: 2, tint: FCOL[v.id], paths: [tr], straight: true, thick: 0.02, g: 120, grains: false, from: 1 });
   }
+  // each upright board stands on two thin rods behind it
+  out.push(...['inner', 'outer'].flatMap((b) => legs(`three-board${b}`, BOARD_SPEC(b), { back: true, from: 1 })));
   return out;
 }
 const PAIRS = pairings(['first', 'second', 'third', 'host']);
 const threeLabels = (l, end) => [
   lab('aside', 'the Author shows the host his book; the other three are silent', [0, 2.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 4.0) }),
-  ...LINES.map((r, k) => lab(`line${k}`, r.text, [RPOS(k)[0] * (k === 0 ? 1 : 0.92), RPOS(k)[1] + (k === 0 ? 0.55 : -0.55), 0.3], { tone: 'gold', size: 'xs', alpha: win(l, LINE_AT(k), 15.0) })),
+  ...LINES.map((r, k) => lab(`line${k}`, r.text, [RPOS(k)[0] * (k === 0 ? 1 : 0.92), RPOS(k)[1] + [0.55, -0.55, -1.0][k], 0.3], { tone: 'gold', size: 'xs', alpha: win(l, LINE_AT(k), 15.0) })),
   lab('square', `who is named\n${SQUARE.map((r) => `${r[0]}: doer ${r[1]}, knower ${r[2]}`).join('\n')}`, [0, 0.15, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 8.6, 15.0) }),
   lab('inner', 'inner: two subprograms', [BOARD.inner[0], 1.55, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 16.6, 31.2) }),
   lab('outer', 'outer: one against the host', [BOARD.outer[0], 1.55, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 16.6, 31.2) }),
@@ -108,19 +116,23 @@ const threeLabels = (l, end) => [
 // ---- scene 4: names set backwards, and two retitlings -------------------------------------------------------------
 const NAME = 'MADSTOP'; const BX = (i) => -2.1 + i * 0.7; const NY = 1.45;
 const slideAt = (l) => { const u = span(l, 3.2, 6.4); return u * u * (3 - 2 * u); };
+// while the type is set backwards each sort takes its own depth, so no two pass through each other
+const laneZ = (i, s) => (i - 3) * 0.34 * Math.min(1, 5 * Math.sin(Math.PI * s));
+const SORTS_FLOAT = 'type sorts lifted and set backwards by hand';
 const TY2 = { orig: 1.35, letters: 0.15, meaning: -1.35 }; const WX = (i) => -4.12 + i * 1.65;
 function names(l) {
   const out = [];
   const s = slideAt(l);
   [...NAME].forEach((ch, i) => {
     const x = BX(i) + (BX(NAME.length - 1 - i) - BX(i)) * s; const y = NY + 0.45 * Math.sin(Math.PI * s) * (i % 2 ? 1 : -1);
-    out.push({ kind: 'slab', material: 'iron', channel: 2, pos: [x, y, 0], size: [0.6, 0.66, 0.3], g: 60, to: 1 });
-    out.push({ kind: 'text', text: ch, pos: [x, y - 0.17, 0.28], height: 0.5, font: 'serif', material: 'gold', channel: 3, to: 1 });
+    const z = laneZ(i, s);
+    out.push({ kind: 'slab', material: 'iron', channel: 2, pos: [x, y, z], size: [0.6, 0.66, 0.3], g: 60, to: 1, float: SORTS_FLOAT });
+    out.push({ kind: 'text', text: ch, pos: [x, y - 0.17, z + 0.28], height: 0.5, font: 'serif', material: 'gold', channel: 3, to: 1 });
   });
-  out.push(...board([-2.2, -0.6, 0], ['Ba. Ch.'], { h: 0.42, mat: 'iron', ink: 'gold', to: 1 }));
+  const abbr = board([-2.2, -0.6, 0], ['Ba. Ch.'], { h: 0.42, mat: 'iron', ink: 'gold', to: 1 }); out.push(...abbr);
   out.push({ kind: 'text', text: 'Bach', pos: [1.6, -0.15, 0.1], height: 0.4, font: 'serif', material: 'chalk', channel: 3, to: 1, alpha: span(l, 9.6, 10.4) });
   out.push({ kind: 'text', text: 'Babbage, Charles', pos: [1.6, -1.05, 0.1], height: 0.4, font: 'serif', material: 'chalk', channel: 3, to: 1, alpha: span(l, 10.6, 11.4) });
-  out.push({ kind: 'tubes', material: 'thread', channel: 2, paths: [[[-1.0, -0.5, 0.1], [0.5, -0.05, 0.1]], [[-1.0, -0.7, 0.1], [0.0, -0.95, 0.1]]], thick: 0.02, g: 80, to: 1, alpha: span(l, 9.6, 10.4) });
+  out.push({ kind: 'tubes', material: 'thread', channel: 2, paths: [[[-1.0, -0.5, 0.1], [0.5, -0.05, 0.1]], [[-1.0, -0.7, 0.1], [0.0, -0.95, 0.1]]], thick: 0.02, g: 80, to: 1, alpha: span(l, 9.6, 10.4), float: 'a diagram: threads from the abbreviation to its two readings' });
   const H = 0.27; const EM = H * 0.6;
   const word = (w, i, y, ink, first, alpha) => { const x0 = WX(i) - ([...w].length * EM) / 2;
     out.push({ kind: 'text', text: w[0], pos: [x0 + EM / 2, y, 0.1], height: H, font: 'mono', material: first, channel: 3, from: 1, alpha });
@@ -128,7 +140,9 @@ function names(l) {
   ORIGINAL.forEach((w, i) => word(w, i, TY2.orig, 'gold', 'gold', 1));
   TITLES.letters.forEach((w, i) => word(w, i, TY2.letters, 'chalk', 'gold', span(l, 19.4, 20.2)));
   TITLES.meaning.forEach((w, i) => word(w, i, TY2.meaning, 'chalk', 'rust', span(l, 24.0, 24.8)));
-  out.push({ kind: 'tubes', material: 'thread', channel: 2, tint: '#ffd36b', paths: ORIGINAL.map((_, i) => [[WX(i) - 0.7, TY2.meaning + 0.32, -0.2], [WX(i) - 0.85, TY2.letters, -0.25], [WX(i) - 0.7, TY2.orig - 0.1, -0.2]]), thick: 0.012, g: 200, from: 1, alpha: span(l, 25.0, 26.0) });
+  out.push({ kind: 'tubes', material: 'thread', channel: 2, tint: '#ffd36b', paths: ORIGINAL.map((_, i) => [[WX(i) - 0.7, TY2.meaning + 0.32, -0.2], [WX(i) - 0.85, TY2.letters, -0.25], [WX(i) - 0.7, TY2.orig - 0.1, -0.2]]), thick: 0.012, g: 200, from: 1, alpha: span(l, 25.0, 26.0), float: 'a diagram: threads joining each word to its two retitlings' });
+  // the board stands on two thin rods behind it
+  out.push(...legs('names-board', abbr[0], { back: true, to: 1 }));
   return out;
 }
 const namesLabels = (l, end) => [
@@ -146,7 +160,7 @@ const feed = (l, a, b, n) => Math.max(0, Math.min(n, Math.floor(((l - a) / (b - 
 function machine(l) {
   const out = [
     { kind: 'slab', material: 'iron', channel: 1, pos: MX, size: [3.0, 1.9, 1.0], g: 400, k: 0.45 },
-    ...[[-0.7, 0.9], [0.1, 1.05], [0.85, 0.85]].map(([x, y], i) => ({ kind: 'gear', material: 'brass', channel: 2, pos: [MX[0] + x, MX[1] + y - 0.5, 0.56], radius: 0.36 - i * 0.04, teeth: 10 + i * 2, angle: (i % 2 ? -1 : 1) * l * (l > 13 ? 1.6 : 0.8), g: 120 })),
+    ...[[-0.7, 0.9], [0.1, 1.05], [0.85, 0.85]].map(([x, y], i) => ({ kind: 'gear', material: 'brass', channel: 2, pos: [MX[0] + x, MX[1] + y - 0.5, 0.645], radius: 0.36 - i * 0.04, teeth: 10 + i * 2, angle: (i % 2 ? -1 : 1) * l * (l > 13 ? 1.6 : 0.8), g: 120 })),
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.95, -0.1], size: [9.4, 0.7, 0.08], g: 200, k: 0.3 },
   ];
   const deck = (cards, x0, a, b) => { const fed = feed(l, a, b, cards.length); const shown = Math.min(cards.length, 10);
@@ -154,17 +168,22 @@ function machine(l) {
       const gone = c < fed * (shown / cards.length); const y = 0.1 + c * 0.13;
       out.push({ kind: 'slab', material: 'wax', channel: 2, grains: c < 4, pos: gone ? [MX[0] + Math.sign(x0) * 1.2, MX[1] + 0.95, 0] : [x0, y, 0.0], size: [1.4, 0.06, 0.8], g: 40, alpha: gone ? 0 : 1 });
     }
-    out.push({ kind: 'spheres', material: 'stone', channel: 2, points: cards.slice(0, 8).flatMap((card, i) => [[x0 - 0.5 + i * 0.14, 0.1 + Math.min(9, shown - 1) * 0.13 + 0.05, 0.25 + (String(card[0]).length % 3) * 0.08]]), radius: 0.035, g: 40 });
+    // the punch marks lie on the top card and go with it
+    const topGone = shown - 1 < fed * (shown / cards.length);
+    out.push({ kind: 'spheres', material: 'stone', channel: 2, alpha: topGone ? 0 : 1, points: cards.slice(0, 8).flatMap((card, i) => [[x0 - 0.5 + i * 0.14, 0.1 + Math.min(9, shown - 1) * 0.13 + 0.05, 0.25 + (String(card[0]).length % 3) * 0.08]]), radius: 0.035, g: 40 });
   };
   deck(DULL, -3.4, 2.0, 9.0); deck(PI, 3.4, 13.0, 18.0);
   DULL_OUT.slice(0, 12).forEach((d, i) => out.push({ kind: 'text', text: String(d), pos: [DIGX(i), -2.1, 0.1], height: 0.36, font: 'mono', material: 'chalk', channel: 3, grains: false, alpha: span(l, 4.4 + i * 0.3, 4.8 + i * 0.3) * (1 - span(l, 12.0, 12.8)) }));
   PI_OUT.forEach((d, i) => out.push({ kind: 'text', text: i === 0 ? '3.' : String(d), pos: [DIGX(i), -2.1, 0.12], height: 0.36, font: 'mono', material: 'gold', channel: 3, grains: false, alpha: span(l, 16.6 + i * 0.4, 17.0 + i * 0.4) }));
+  // the machine stands on two thin legs; each deck sits between two thin guide rods, as cards in a hopper
+  out.push(...legs('machine-body', { pos: MX, size: [3.0, 1.9, 1.0] }));
+  out.push(...[-3.4, 3.4].flatMap((x0, d) => [-1, 1].map((s, i) => rod(`machine-deck${d}-guide${'LR'[i]}`, [x0 + s * 0.72, 0.1 + 9 * 0.13 + 0.08, 0], { thick: 0.02 }))));
   return out;
 }
 const machineLabels = (l, end) => [
   lab('dull', `dull deck: ${DULL.length} cards → ${DULL_OUT.slice(0, 8).join(' ')} …`, [-3.2, -0.85, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 4.6, 12.4) }),
   lab('pi', `clever deck: ${PI.length} cards → 24 digits in ${run(PI, 24).steps} steps`, [3.2, -0.85, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 13.2, 26.2) }),
-  lab('same', 'one machine, the same 8 kinds of card for both decks', [0, -0.85, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 8.8, 12.6) }),
+  lab('same', 'one machine, the same 8 kinds of card for both decks', [0, -1.35, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 8.8, 12.6) }),
   lab('check', `digits printed = digits on the dialogue's screen: ${PI_OUT.join('') === PI_SHOWN ? 'all 24 agree' : 'they differ'}`, [0, -1.45, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 26.6, 31.2) }),
 ];
 
@@ -174,19 +193,23 @@ const TY = (i) => 1.75 - i * 1.15;
 const STAFF = (k) => -1.95 + k * 0.16; const NOTEY = (pc) => STAFF(0) + (pc <= 11 ? pc : pc) * 0.055;
 const THEME_PCS = lettersToNotes('CEGAB', [1, 3]);
 const KING5 = THEME.filter((n) => !n.rest).slice(0, 5).map((n) => n.midi % 12);
+const TRAY = Object.freeze({ pos: [0, 0.55, -0.2], size: [9.8, 3.8, 0.2] });
+const STAFF_FLOAT = 'a diagram: a staff and its notes drawn in front of the tray';
 function tray(l) {
   const out = [
-    { kind: 'slab', material: 'iron', channel: 1, pos: [0, 0.55, -0.2], size: [9.8, 3.8, 0.2], g: 300, k: 0.4 },
+    { kind: 'slab', material: 'iron', channel: 1, ...TRAY, g: 300, k: 0.4 },
   ];
   SHOWN.forEach((k, i) => {
     const a = ACROSTICS[k];
     out.push({ kind: 'text', text: a.s, pos: [-4.5, TY(i), -0.02], height: 0.26, font: 'serif', material: 'chalk', channel: 3, align: 'left' });
     out.push({ kind: 'text', text: [...wordInitials(a.s)].join(' '), pos: [-4.5, TY(i) - 0.45, 0.0], height: 0.34, font: 'mono', material: 'gold', channel: 3, align: 'left', alpha: span(l, [5.6, 10.8, 16.0][i], [6.4, 11.6, 16.8][i]) });
   });
-  out.push(...[0, 1, 2, 3, 4].map((k) => ({ kind: 'bar', material: 'iron', channel: 2, a: [0.6, STAFF(k), 0.1], b: [4.6, STAFF(k), 0.1], thick: 0.012, g: 30, from: 0 })));
+  out.push(...[0, 1, 2, 3, 4].map((k) => ({ kind: 'bar', material: 'iron', channel: 2, a: [0.6, STAFF(k), 0.1], b: [4.6, STAFF(k), 0.1], thick: 0.012, g: 30, from: 0, float: STAFF_FLOAT })));
   const drop = span(l, 21.2, 22.4);
-  out.push({ kind: 'spheres', material: 'gold', channel: 2, points: THEME_PCS.map((pc, i) => [1.0 + i * 0.5, NOTEY(pc) + (1 - drop) * 1.2, 0.15]), radius: 0.08, g: 120, alpha: span(l, 21.2, 21.6) });
-  out.push({ kind: 'spheres', material: 'brass', channel: 2, points: lettersToNotes('BAB').map((pc, i) => [3.7 + i * 0.28, NOTEY(pc) + (1 - drop) * 1.2, 0.15]), radius: 0.06, g: 60, alpha: span(l, 21.6, 22.0) });
+  out.push({ kind: 'spheres', material: 'gold', channel: 2, points: THEME_PCS.map((pc, i) => [1.0 + i * 0.5, NOTEY(pc) + (1 - drop) * 1.2, 0.15]), radius: 0.08, g: 120, alpha: span(l, 21.2, 21.6), float: STAFF_FLOAT });
+  out.push({ kind: 'spheres', material: 'brass', channel: 2, points: lettersToNotes('BAB').map((pc, i) => [3.7 + i * 0.28, NOTEY(pc) + (1 - drop) * 1.2, 0.15]), radius: 0.06, g: 60, alpha: span(l, 21.6, 22.0), float: STAFF_FLOAT });
+  // the tray stands on two thin rods behind it
+  out.push(...legs('type-tray', TRAY, { back: true }));
   return out;
 }
 const NN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
@@ -204,7 +227,8 @@ const LIT = (i) => 5.6 + i * 2.6;
 function tapestry(l) {
   const out = [
     ...[-4.4, -0.4, 0.4, 4.4].map((x) => ({ kind: 'bar', material: 'root', channel: 1, a: [x, -2.2, 0], b: [x, 2.3, 0], thick: 0.06, g: 40 })),
-    { kind: 'tubes', material: 'thread', channel: 1, paths: EVENINGS.map((_, i) => [[-4.4, WY(i), 0.02], [4.4, WY(i), 0.02]]), thick: 0.012, g: 300, tint: '#bfae8c' },
+    // the weft runs from post to post: each line is tied at the face of every post it meets
+    { kind: 'tubes', material: 'thread', channel: 1, paths: EVENINGS.flatMap((_, i) => [[-4.4, -0.4], [-0.4, 0.4], [0.4, 4.4]].map(([a, b]) => [[a + 0.06, WY(i), 0.02], [b - 0.06, WY(i), 0.02]])), thick: 0.012, g: 300, tint: '#bfae8c' },
     ...[-1, 1].flatMap((s) => Array.from({ length: 13 }, (_, j) => ({ kind: 'band', material: 'thread', channel: 1, path: [[s * (0.6 + j * 0.29), 2.1, 0], [s * (0.6 + j * 0.29), -2.05, 0]], width: 0.22, tint: (j + (s > 0 ? 1 : 0)) % 2 ? '#a8743e' : '#5a7cb4', g: 30 }))),
     { kind: 'text', text: 'Potsdam, 1747', pos: [-2.4, 2.65, 0.1], height: 0.38, font: 'serif', material: 'gold', channel: 3 },
     { kind: 'text', text: 'Madstop', pos: [2.4, 2.65, 0.1], height: 0.38, font: 'serif', material: 'gold', channel: 3 },
@@ -237,7 +261,8 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'For a while only three speak, as Bach\'s ricercar thins to three voices.' },
         { at: 31.0, say: 'At the close the first theme returns inverted: without becomes with.' },
       ],
-      camera: [at(0, [-3.4, 1.8, 6.0], [-3.2, 1.4, 0], 5.6), at(10, [0, 0.4, 10.6], [0, 0.2, 0]), at(24, [0.4, 1.4, 9.8], [0.2, 0.4, 0]), at(34, [0.2, 0.6, 10.6], [0, 0.2, 0])],
+      camera: phoneKeys([at(0, [-3.4, 1.8, 6.0], [-3.2, 1.4, 0], 5.6), at(10, [0, 0.4, 10.6], [0, 0.2, 0]), at(24, [0.4, 1.4, 9.8], [0.2, 0.4, 0]), at(34, [0.2, 0.6, 10.6], [0, 0.2, 0])],
+        [[0, [-3.0, 1.4, 0], 5.6], [10, [0, 0.3, 0], 9.8]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -252,7 +277,8 @@ export const PLAY = Object.freeze({
         { at: 24.0, say: 'Every way to pair four players leaves one inner game, one outer.' },
         { at: 28.0, say: 'Three knights enter one theme of moves in turn: a three-part chess fugue.' },
       ],
-      camera: [at(2.5, [0, 0.6, 10.4], [0, 0.2, 0], 7.6), at(14, [0, 0.4, 9.6], [0, 0.1, 0], 7.6), at(18, [0, 0.4, 10.6], [0, -0.1, 0], 9.6), at(32, [0.3, 0.8, 10.4], [0, -0.1, 0], 9.6)],
+      camera: phoneKeys([at(2.5, [0, 0.6, 10.4], [0, 0.2, 0], 7.6), at(14, [0, 0.4, 9.6], [0, 0.1, 0], 7.6), at(18, [0, 0.4, 10.6], [0, -0.1, 0], 9.6), at(32, [0.3, 0.8, 10.4], [0, -0.1, 0], 9.6)],
+        [[0, [0, 0.15, 0], 6.6], [18, [0, -0.15, 0], 8.6]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }, { at: 15.6, dur: 1.6, lift: 0.4, stagger: 0.3 }],
     },
     {
@@ -265,7 +291,8 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'Flatten two: the king\'s first five notes. B-A-B is a mordent.' },
         { at: 26.4, say: 'The pun works only in English note names; in German it falls apart.' },
       ],
-      camera: [at(2.5, [-1.6, 1.4, 7.6], [-1.4, 1.0, 0], 7), at(16, [0.4, 0.2, 10.2], [0.4, 0.2, 0]), at(22, [2.4, -0.6, 7.2], [2.6, -1.4, 0], 5.4), at(32, [0.4, 0.2, 11.0], [0.2, 0.0, 0])],
+      camera: phoneKeys([at(2.5, [-1.6, 1.4, 7.6], [-1.4, 1.0, 0], 7), at(16, [0.4, 0.2, 10.2], [0.4, 0.2, 0]), at(22, [2.4, -0.6, 7.2], [2.6, -1.4, 0], 5.4), at(32, [0.4, 0.2, 11.0], [0.2, 0.0, 0])],
+        [[0, [0, 0.5, 0], 10.2]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -279,7 +306,8 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Granite, Ebony, Basalt keeps the initials, G E B, and loses the sense.' },
         { at: 25.4, say: 'Logician, Printmaker, Organist keeps the sense and changes every initial.' },
       ],
-      camera: [at(2.5, [0, 1.0, 9.6], [0, 0.6, 0], 7.6), at(15, [0, 0.4, 9.8], [0, 0.0, 0], 8), at(18, [0, 0.4, 10.8], [0, 0.0, 0], 9.8), at(30, [0.2, 0.6, 10.8], [0, 0.0, 0], 9.8)],
+      camera: phoneKeys([at(2.5, [0, 1.0, 9.6], [0, 0.6, 0], 7.6), at(15, [0, 0.4, 9.8], [0, 0.0, 0], 8), at(18, [0, 0.4, 10.8], [0, 0.0, 0], 9.8), at(30, [0.2, 0.6, 10.8], [0, 0.0, 0], 9.8)],
+        [[0, [0, 0.3, 0], 9.8]]),
       shots: [{ at: 0.3, dur: 2.6, lift: 0.6, stagger: 0.4 }, { at: 16.8, dur: 1.8, lift: 0.4, stagger: 0.3 }],
     },
     {
@@ -292,7 +320,8 @@ export const PLAY = Object.freeze({
         { at: 21.2, say: 'He vows to work the theme out and offer it in the next century.' },
         { at: 26.4, say: 'One thread has no partner in 1747: a program that answers like a person.' },
       ],
-      camera: [at(2.5, [0, 0.6, 10.4], [0, 0.2, 0]), at(14, [-1.6, 0.6, 8.6], [-0.8, 0.3, 0], 8), at(26, [1.6, 0.4, 8.6], [1.0, -0.6, 0], 8), at(31, [0.2, 0.4, 10.4], [0, 0.0, 0])],
+      camera: phoneKeys([at(2.5, [0, 0.6, 10.4], [0, 0.2, 0]), at(14, [-1.6, 0.6, 8.6], [-0.8, 0.3, 0], 8), at(26, [1.6, 0.4, 8.6], [1.0, -0.6, 0], 8), at(31, [0.2, 0.4, 10.4], [0, 0.0, 0])],
+        [[0, [0, 0.2, 0], 9.6]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }],
     },
     {
@@ -307,7 +336,8 @@ export const PLAY = Object.freeze({
         { at: 24.5, say: 'The guest credits the machine alone: he only saw what it could do.' },
         { at: 28.5, say: 'Few cared for such machines then; within a decade they were everywhere.' },
       ],
-      camera: [at(2.5, [-1.2, 0.8, 9.0], [-1.0, 0.3, 0], 7.6), at(12, [0, 0.4, 10.4], [0, 0.0, 0], 9.6), at(16, [1.0, 0.6, 9.4], [0.6, -0.2, 0], 8.6), at(32, [0, 0.4, 10.6], [0, -0.2, 0], 9.8)],
+      camera: phoneKeys([at(2.5, [-1.2, 0.8, 9.0], [-1.0, 0.3, 0], 7.6), at(12, [0, 0.4, 10.4], [0, 0.0, 0], 9.6), at(16, [1.0, 0.6, 9.4], [0.6, -0.2, 0], 8.6), at(32, [0, 0.4, 10.6], [0, -0.2, 0], 9.8)],
+        [[0, [0, 0.0, 0], 9.8]]),
       shots: [{ at: 0.3, dur: 2.6, lift: 0.6, stagger: 0.4 }],
     },
   ],
