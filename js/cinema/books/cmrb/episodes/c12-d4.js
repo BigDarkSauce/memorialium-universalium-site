@@ -10,11 +10,11 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c12-values.js';
-import { floor, slate, FY, set, lab, win, every, grid, clamp01, mix, hash, arrow, arrows, gauge, curve } from './c12-kit.js';
+import { floor, FY, FT, ownSet as set, slateUp, rod, plinth, cam, phonedAt, lab, win, every, grid, clamp01, mix, hash, arrow, gauge, curve } from './c12-kit.js';
+import { balance, board } from '../../../../core/cinema/props.js';
 
 const { f1, f2, f3 } = V;
 const M = V.M;
-const at = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
 const MODEL = { up: 0.86 };
 const D = V.MAE; const Ly = V.LAYERS; const CH = V.CHOP;
 const deg = (a) => `${f1(a)}°`;
@@ -35,7 +35,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'Between the corners both ends ride horizontal edges: horizontal motion.' },
         { at: 29.8, say: 'An informal observation: two accounts, two testable curves.' },
       ],
-      camera: [at(0, [0.0, 0.9, 9.8], [0.0, 0.1, 0]), at(34, [0.4, 1.0, 10.0], [0.2, 0.1, 0])],
+      camera: phonedAt([cam(0, [0.0, 0.9, 9.8], [0.0, 0.1, 0]), cam(34, [0.4, 1.0, 10.0], [0.2, 0.1, 0])], [[0, [-2.2, 0.4, 0], 4.2], [9.0, [-0.6, 1.2, 0], 6.0], [13.0, [2.3, 0.1, 0.3], 5.8], [25.8, [-2.2, 0.6, 0], 4.4], [29.8, [0.4, 0.4, 0], 7.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our corner: tie band ±3° about 45°; weights sin φ, cos φ', ...MODEL },
     },
@@ -44,7 +44,7 @@ export const PLAY = Object.freeze({
       beats: [
         { at: 0.4, say: 'Two sheets of dots slide through each other: we see two layers.' },
         { at: 4.6, say: 'Opposite directions compete through habituative gates: a gated dipole.' },
-        { at: 8.8, say: `With A=B=1, J=1, I=2: z_on = ${f2(D.zOn)}, z_off = ${f2(D.zOff)}.` },
+        { at: 8.8, say: `With A=B=1, J=1, I=2: gates z on ${f2(D.zOn)}, z off ${f2(D.zOff)}.` },
         { at: 13.0, say: `Outputs ${f2(D.on)} and ${f2(D.off)}: net ON ${f2(D.net)}.` },
         { at: 17.2, say: `Input off, gates unchanged: OFF ${f2(D.reboundOff)} beats ON ${f2(D.reboundOn)}. Rebound ${f2(D.rebound)}.` },
         { at: 21.4, say: 'Within each direction, near scales inhibit far scales.' },
@@ -52,7 +52,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: `Far right ${f3(Ly.smallRight)}, far left ${f3(Ly.smallLeft)}: near goes right, far left.` },
         { at: 34.0, say: 'Attention on one direction and scale spreads by MT–MSTv feedback.' },
       ],
-      camera: [at(0, [1.0, 1.6, 9.8], [0.0, 0.0, 0], 9), at(6, [1.4, 2.0, 8.2], [0.0, 0.0, 0], 8.5), at(34, [-1.2, 1.9, 8.4], [0.0, 0.0, 0], 8.5), at(40, [-0.8, 1.6, 9.6], [0.0, 0.0, 0], 9)],
+      camera: phonedAt([cam(0, [1.0, 1.6, 9.8], [0.0, 0.0, 0], 9), cam(6, [1.4, 2.0, 8.2], [0.0, 0.0, 0], 8.5), cam(34, [-1.2, 1.9, 8.4], [0.0, 0.0, 0], 8.5), cam(40, [-0.8, 1.6, 9.6], [0.0, 0.0, 0], 9)], [[0, [-0.8, -0.1, 0.4], 6.0], [4.6, [3.45, -1.0, 0.6], 3.6], [21.6, [-0.8, -0.1, 0.4], 6.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our weights: opponent 0.8, near-to-far 0.5, bias 5%', ...MODEL },
     },
@@ -68,7 +68,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'V2 completes A through the crossing; B\'s boundary gains end gaps.' },
         { at: 29.8, say: `A near, sliding ${CH.onA.dirA}; B far, sliding ${CH.onA.dirB}. Bias B: the reverse.` },
       ],
-      camera: [at(0, [0.0, 0.8, 9.6], [0.0, 0.1, 0]), at(26, [2.4, 1.0, 9.0], [0.0, 0.1, 0]), at(36, [3.2, 1.2, 8.4], [0.0, 0.1, 0])],
+      camera: phonedAt([cam(0, [0.0, 0.8, 9.6], [0.0, 0.1, 0]), cam(26, [2.4, 1.0, 9.0], [0.0, 0.1, 0]), cam(36, [3.2, 1.2, 8.4], [0.0, 0.1, 0])], [[0, [0, 0.2, 0.2], 4.2], [13.2, [0, 0.35, -0.8], 7.8], [25.8, [0, 0.2, 0.2], 4.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our votes: crossing 1, ends 0.2 or 1, bias 0.05', ...MODEL },
     },
@@ -184,32 +184,35 @@ export const PROOFS = Object.freeze({
 });
 
 // =============================================== barberpole motion =======================================================
-const AP = { cx: -2.2, cy: 0.4, w: 2.0, h: 1.6 }; const BAL = [1.0, 1.1, 0.3]; const PLOT = { x0: 2.0, y0: -1.4, sx: 0.06, sy: 0.022 };
+const AP = { cx: -2.2, cy: 0.4, w: 2.0, h: 1.6 }; const BAL = [1.0, 1.1, 0.5]; const PLOT = { x0: 2.5, y0: -1.4, sx: 0.06, sy: 0.022 };
 const phiAt = (l) => mix(30, 60, clamp01((l - 9.0) / 16));
 const bpSet = set('bm', (l) => {
   const phi = phiAt(l); const s = Math.sin((phi * Math.PI) / 180); const c = Math.cos((phi * Math.PI) / 180);
   const cancel = M.cornerDirection(phi, 3); const avg = V.C.averagingCorner(phi); const tilt = Math.max(-0.35, Math.min(0.35, (s - c) * 1.2));
-  const ptr = (dirDeg, len) => [BAL[0] + len * Math.cos((dirDeg * Math.PI) / 180), BAL[1] - 0.25 + len * Math.sin((dirDeg * Math.PI) / 180), BAL[2] + 0.1];
-  const L = 0.9; const lp = [AP.cx + 0.2, AP.cy - 0.05, 0.05];
+  const ptr = (dirDeg, len) => [BAL[0] + len * Math.cos((dirDeg * Math.PI) / 180), BAL[1] + len * Math.sin((dirDeg * Math.PI) / 180), BAL[2] + 0.2];
+  const L = 0.85; const lp = [AP.cx + 0.2, AP.cy - 0.05, 0.05];
+  const bal = balance('bm-bal', { pivot: BAL, arm: 0.9, tilt: -tilt, floorY: FT });
   return [
     floor('bm-floor', { size: [12, 0.06, 5] }),
-    ...[[0, AP.h / 2], [0, -AP.h / 2]].map(([dx, dy], i) => ({ id: `bm-h${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5f574e', pos: [AP.cx + dx, AP.cy + dy + (dy > 0 ? 0.1 : -0.1), 0], size: [AP.w + 0.4, 0.2, 0.3], g: 80 })),
-    ...[[AP.w / 2, 0], [-AP.w / 2, 0]].map(([dx], i) => ({ id: `bm-v${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5f574e', pos: [AP.cx + dx + (dx > 0 ? 0.1 : -0.1), AP.cy, 0], size: [0.2, AP.h, 0.3], g: 80 })),
-    { id: 'bm-line', kind: 'bar', material: 'chalk', channel: 2, a: [lp[0] - L * Math.cos((phi * Math.PI) / 180), lp[1] - L * Math.sin((phi * Math.PI) / 180), 0.05], b: [lp[0] + 0.6 * Math.cos((phi * Math.PI) / 180), lp[1] + 0.6 * Math.sin((phi * Math.PI) / 180), 0.05], thick: 0.035, g: 40 },
-    // the corner balance: a brass beam tilted by the weights, salt in each pan, a glass pointer (cancellation) and a ghost (averaging)
-    { id: 'bm-post', kind: 'bar', material: 'brass', channel: 1, a: [BAL[0], FY, BAL[2]], b: [BAL[0], BAL[1] - 0.1, BAL[2]], thick: 0.04, g: 30 },
-    { id: 'bm-beam', kind: 'bar', material: 'brass', channel: 1, a: [BAL[0] - 0.9 * Math.cos(tilt), BAL[1] + 0.9 * Math.sin(tilt), BAL[2]], b: [BAL[0] + 0.9 * Math.cos(tilt), BAL[1] - 0.9 * Math.sin(tilt), BAL[2]], thick: 0.03, g: 30 },
-    { id: 'bm-panL', kind: 'bowl', material: 'brass', channel: 2, pos: [BAL[0] - 0.9 * Math.cos(tilt), BAL[1] + 0.9 * Math.sin(tilt) - 0.3, BAL[2]], radius: 0.25, depth: 0.08, g: 40 },
-    { id: 'bm-panR', kind: 'bowl', material: 'brass', channel: 2, pos: [BAL[0] + 0.9 * Math.cos(tilt), BAL[1] - 0.9 * Math.sin(tilt) - 0.3, BAL[2]], radius: 0.25, depth: 0.08, g: 40 },
-    { id: 'bm-saltL', kind: 'cloud', material: 'salt', body: false, g: 260, k: 1.1, points: (j) => [BAL[0] - 0.9 + (hash(j, 3) - 0.5) * 0.35, BAL[1] - 0.25 + hash(j, 5) * 0.12, BAL[2] + (hash(j, 7) - 0.5) * 0.2] },
-    { id: 'bm-saltR', kind: 'cloud', material: 'salt', body: false, g: 260, k: 1.1, points: (j) => [BAL[0] + 0.9 + (hash(j, 3) - 0.5) * 0.35, BAL[1] - 0.25 + hash(j, 5) * 0.12, BAL[2] + (hash(j, 7) - 0.5) * 0.2] },
-    { id: 'bm-ptr', kind: 'bar', material: 'glass', channel: 3, a: [BAL[0], BAL[1] - 0.25, BAL[2] + 0.1], b: ptr(cancel, 0.75), thick: 0.035, g: 30 },
-    { id: 'bm-ghost', kind: 'bar', material: 'chalk', channel: 3, a: [BAL[0], BAL[1] - 0.25, BAL[2] + 0.14], b: ptr(avg, 0.7), thick: 0.012, g: 20, from: 1 },
-    // the two curves: direction against φ (averaging smooth, cancellation a step)
-    curve('bm-avg', (p) => V.C.averagingCorner(p), { x0: 30, x1: 60, n: 31, map: (p, d) => [PLOT.x0 + (p - 30) * PLOT.sx, PLOT.y0 + (d - 260) * PLOT.sy, 0.2], material: 'chalk', thick: 0.015, from: 1 }),
-    curve('bm-can', (p) => M.cornerDirection(p, 3) || 360, { x0: 30, x1: 60, n: 121, map: (p, d) => [PLOT.x0 + (p - 30) * PLOT.sx, PLOT.y0 + (d - 260) * PLOT.sy, 0.22], material: 'brass', thick: 0.02, from: 2 }),
-    { id: 'bm-now', kind: 'bar', material: 'iron', channel: 2, a: [PLOT.x0 + (phi - 30) * PLOT.sx, PLOT.y0 - 0.1, 0.2], b: [PLOT.x0 + (phi - 30) * PLOT.sx, PLOT.y0 + 2.4, 0.2], thick: 0.008, g: 20, from: 1 },
-    ...slate('bm-slate', [-1.4, 2.35, -0.8], [
+    // the aperture: a stone window round a dark panel, on two iron rods; the chalk line slides just in front of the panel
+    ...[[0, AP.h / 2], [0, -AP.h / 2]].map(([dx, dy], i) => ({ id: `bm-win-h${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5f574e', pos: [AP.cx + dx, AP.cy + dy + (dy > 0 ? 0.1 : -0.1), 0], size: [AP.w + 0.4, 0.2, 0.3], g: 80 })),
+    ...[[AP.w / 2, 0], [-AP.w / 2, 0]].map(([dx], i) => ({ id: `bm-win-v${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5f574e', pos: [AP.cx + dx + (dx > 0 ? 0.1 : -0.1), AP.cy, 0], size: [0.2, AP.h, 0.3], g: 80 })),
+    { id: 'bm-win-back', kind: 'slab', material: 'stone', channel: 1, tint: '#1c1a1f', pos: [AP.cx, AP.cy, 0], size: [AP.w, AP.h, 0.24], g: 60 },
+    ...rod('bm-winL', [AP.cx - 0.9, AP.cy - AP.h / 2 - 0.2, 0]), ...rod('bm-winR', [AP.cx + 0.9, AP.cy - AP.h / 2 - 0.2, 0]),
+    { id: 'bm-line-bar', kind: 'bar', material: 'chalk', channel: 2, a: [lp[0] - L * Math.cos((phi * Math.PI) / 180), lp[1] - L * Math.sin((phi * Math.PI) / 180), 0.2], b: [lp[0] + 0.6 * Math.cos((phi * Math.PI) / 180), lp[1] + 0.6 * Math.sin((phi * Math.PI) / 180), 0.2], thick: 0.035, g: 40 },
+    // the corner balance (props): its beam tilted by the weights, salt in each pan, a glass pointer (cancellation) and a ghost (averaging)
+    ...bal.pieces,
+    { id: 'bm-saltL', kind: 'cloud', material: 'salt', body: false, g: 260, k: 1.1, points: (j) => [bal.at.left[0] + (hash(j, 3) - 0.5) * 0.3, bal.at.left[1] + 0.03 + hash(j, 5) * 0.08, bal.at.left[2] + (hash(j, 7) - 0.5) * 0.25] },
+    { id: 'bm-saltR', kind: 'cloud', material: 'salt', body: false, g: 260, k: 1.1, points: (j) => [bal.at.right[0] + (hash(j, 3) - 0.5) * 0.3, bal.at.right[1] + 0.03 + hash(j, 5) * 0.08, bal.at.right[2] + (hash(j, 7) - 0.5) * 0.25] },
+    { id: 'bm-ptr-hub', kind: 'disc', material: 'brass', channel: 1, pos: [BAL[0], BAL[1], BAL[2] + 0.15], radius: 0.06, thick: 0.05, g: 16 },
+    { id: 'bm-ptr-bar', kind: 'bar', material: 'glass', channel: 3, a: [BAL[0], BAL[1], BAL[2] + 0.2], b: ptr(cancel, 0.75), thick: 0.035, g: 30 },
+    { id: 'bm-ghost-bar', kind: 'bar', material: 'chalk', channel: 3, a: [BAL[0], BAL[1], BAL[2] + 0.27], b: [ptr(avg, 0.7)[0], ptr(avg, 0.7)[1], BAL[2] + 0.27], thick: 0.012, g: 20, from: 1 },
+    // the two curves on a slate on its easel: direction against φ (averaging smooth, cancellation a step)
+    ...board('bm-plot', { pos: [PLOT.x0 + 0.9, -0.25, 0.12], size: [2.3, 2.6], floorY: FT, from: 1 }).pieces,
+    curve('bm-avg-curve', (p) => V.C.averagingCorner(p), { x0: 30, x1: 60, n: 31, map: (p, d) => [PLOT.x0 + (p - 30) * PLOT.sx, PLOT.y0 + (d - 260) * PLOT.sy, 0.2], material: 'chalk', thick: 0.015, from: 1 }),
+    curve('bm-can-curve', (p) => M.cornerDirection(p, 3) || 360, { x0: 30, x1: 60, n: 121, map: (p, d) => [PLOT.x0 + (p - 30) * PLOT.sx, PLOT.y0 + (d - 260) * PLOT.sy, 0.22], material: 'brass', thick: 0.02, from: 2 }),
+    { id: 'bm-now-bar', kind: 'bar', material: 'iron', channel: 2, a: [PLOT.x0 + (phi - 30) * PLOT.sx, PLOT.y0 - 0.1, 0.2], b: [PLOT.x0 + (phi - 30) * PLOT.sx, PLOT.y0 + 2.4, 0.2], thick: 0.008, g: 20, from: 1 },
+    ...slateUp('bm-slate', [-1.4, 2.35, -0.8], [
       { text: 'averaging: atan2(−cos φ, sin φ)', from: 1 },
       { text: `φ = 30, 45, 60:  ${[0, 2, 4].map((i) => f1(V.CORNER_AVG[i])).join(', ')}°`, from: 1 },
       { text: `cancellation: ${[0, 2, 4].map((i) => f1(V.CORNER_CANCEL[i])).join(', ')}°`, from: 2 },
@@ -218,10 +221,10 @@ const bpSet = set('bm', (l) => {
 }, (l, end) => {
   const phi = phiAt(l);
   return [
-    lab('phi', `φ = ${f1(phi)}° · cancellation ${f1(M.cornerDirection(phi, 3))}° · averaging ${f1(V.C.averagingCorner(phi))}°`, [0, -1.6, 0.8], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
+    lab('phi', `φ = ${f1(phi)}° · cancellation ${f1(M.cornerDirection(phi, 3))}° · averaging ${f1(V.C.averagingCorner(phi))}°`, [-0.2, -1.75, 1.6], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
     lab('pl', 'direction against tilt φ', [PLOT.x0 + 0.9, PLOT.y0 + 2.6, 0.3], { tone: 'light', size: 'xs', alpha: end(9.6) }),
     lab('mid', 'middle region: both ends on horizontal edges → horizontal', [AP.cx, AP.cy + 1.25, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 25.8, 26.4, 29.4, 29.8) }),
-    lab('brk', 'the ghost pointer swings smoothly: the averaging prediction', [AP.cx, AP.cy + 1.25, 0.3], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
+    lab('brk', 'the ghost pointer swings smoothly: the averaging prediction', [-0.1, 1.6, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 9.4, 10.0, 12.6, 13.0) }),
   ];
 });
 
@@ -233,24 +236,30 @@ const transSet = set('mt', (l) => {
   const nR = mix(1, Ly.bigRight, split); const nL = mix(1, Ly.bigLeft, split); const fR = mix(1, Ly.smallRight, split); const fL = mix(1, Ly.smallLeft, split);
   return [
     floor('mt-floor', { size: [12, 0.06, 5] }),
-    { id: 'mt-near', kind: 'slab', material: 'ice', channel: 1, pos: NEAR.c, size: [NEAR.w, 0.06, NEAR.d], g: 160, k: 0.5 },
-    { id: 'mt-far', kind: 'slab', material: 'ice', channel: 1, pos: FAR.c, size: [FAR.w, 0.06, FAR.d], g: 140, k: 0.5 },
+    // the near pane on four iron rods, the far pane on two stone plinths
+    { id: 'mt-near-pane', kind: 'slab', material: 'ice', channel: 1, pos: NEAR.c, size: [NEAR.w, 0.06, NEAR.d], g: 160, k: 0.5 },
+    ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].flatMap(([sx, sz], i) => rod(`mt-near-leg${i}`, [NEAR.c[0] + sx * (NEAR.w / 2 - 0.15), NEAR.c[1] - 0.03, NEAR.c[2] + sz * (NEAR.d / 2 - 0.15)])),
+    { id: 'mt-far-pane', kind: 'slab', material: 'ice', channel: 1, pos: FAR.c, size: [FAR.w, 0.06, FAR.d], g: 140, k: 0.5 },
+    ...[-1, 1].flatMap((sx, i) => plinth(`mt-far-st${i}`, FAR.c[0] + sx * (FAR.w / 2 - 0.4), FAR.c[2], FAR.c[1] - 0.03, { radius: 0.14, floorY: FT })),
     { id: 'mt-dN', kind: 'cloud', material: 'sand', body: false, g: 500, k: 1, points: (j) => [NEAR.c[0] + (hash(j, 3) - 0.5) * NEAR.w * 0.9, NEAR.c[1] + 0.06 + hash(j, 5) * 0.06, NEAR.c[2] + (hash(j, 7) - 0.5) * NEAR.d * 0.8] },
     { id: 'mt-dF', kind: 'cloud', material: 'sand', body: false, g: 400, k: 1, points: (j) => [FAR.c[0] + (hash(j, 3) - 0.5) * FAR.w * 0.9, FAR.c[1] + 0.06 + hash(j, 5) * 0.06, FAR.c[2] + (hash(j, 7) - 0.5) * FAR.d * 0.8] },
-    ...arrow('mt-nR', [NEAR.c[0] + 0.2, NEAR.c[1] + 0.25, NEAR.c[2] + 0.3], 0, 1.2 * nR, { mat: 'brass', from: 2, thick: 0.05, bead: 0.09 }),
-    ...arrow('mt-nL', [NEAR.c[0] - 0.2, NEAR.c[1] + 0.25, NEAR.c[2] - 0.3], 180, 1.2 * nL, { mat: 'chalk', from: 2, thick: 0.05, bead: 0.09 }),
-    ...arrow('mt-fR', [FAR.c[0] + 0.2, FAR.c[1] + 0.25, FAR.c[2] + 0.2], 0, 1.2 * fR, { mat: 'brass', from: 2, thick: 0.05, bead: 0.09 }),
-    ...arrow('mt-fL', [FAR.c[0] - 0.2, FAR.c[1] + 0.25, FAR.c[2] - 0.2], 180, 1.2 * Math.max(0.02, fL), { mat: 'chalk', from: 2, thick: 0.05, bead: 0.09 }),
+    ...arrow('mt-nR', [NEAR.c[0] + 0.2, NEAR.c[1] + 0.09, NEAR.c[2] + 0.3], 0, 1.2 * nR, { mat: 'brass', from: 2, thick: 0.05, bead: 0.09 }),
+    ...arrow('mt-nL', [NEAR.c[0] - 0.2, NEAR.c[1] + 0.09, NEAR.c[2] - 0.3], 180, 1.2 * nL, { mat: 'chalk', from: 2, thick: 0.05, bead: 0.09 }),
+    ...arrow('mt-fR', [FAR.c[0] + 0.2, FAR.c[1] + 0.09, FAR.c[2] + 0.2], 0, 1.2 * fR, { mat: 'brass', from: 2, thick: 0.05, bead: 0.09 }),
+    ...arrow('mt-fL', [FAR.c[0] - 0.2, FAR.c[1] + 0.09, FAR.c[2] - 0.2], 180, 1.2 * Math.max(0.02, fL), { mat: 'chalk', from: 2, thick: 0.05, bead: 0.09 }),
     // the dipole's wax gates (height = transmitter z) and output gauges (on, then the rebound)
     { id: 'mt-gOn', kind: 'slab', material: 'wax', channel: 2, tint: '#e8d6b0', pos: [3.2, FY + zOn * 1.6 / 2, 0.4], size: [0.3, Math.max(0.03, zOn * 1.6), 0.3], g: 60, to: 2 },
     { id: 'mt-gOff', kind: 'slab', material: 'wax', channel: 2, tint: '#e8d6b0', pos: [3.7, FY + zOff * 1.6 / 2, 0.4], size: [0.3, Math.max(0.03, zOff * 1.6), 0.3], g: 60, to: 2 },
     gauge('mt-oOn', [3.2, FY, 1.0], off ? D.reboundOn : D.on, { scale: 1.6, mat: 'gold', thick: 0.1, from: 1, to: 2 }),
     gauge('mt-oOff', [3.7, FY, 1.0], off ? D.reboundOff : D.off, { scale: 1.6, mat: 'iron', thick: 0.1, from: 1, to: 2 }),
-    ...slate('mt-slate', [-2.6, 2.4, -1.0], [
-      { text: 'z = A / (A + B S)', from: 0, to: 2 },
-      { text: `on ${f2(D.on)}, off ${f2(D.off)}; rebound ${f2(D.rebound)}`, from: 1, to: 2 },
+    // two slates in turn on one spot: the gates first, then the layers (no empty rows while either is read)
+    ...slateUp('mt-slate', [-1.9, 1.75, -1.5], [
+      { text: 'z = A / (A + B S)', from: 0 },
+      { text: `on ${f2(D.on)}, off ${f2(D.off)}; rebound ${f2(D.rebound)}`, from: 1 },
+    ], { h: 0.14, to: 2 }),
+    ...slateUp('mt-slate2', [-1.9, 1.75, -1.5], [
       { text: 'near: R = 1.05 − 0.8 L,  L = 1 − 0.8 R', from: 2 },
-      { text: 'far:  R = 1 − 0.8 L − 0.5 R_near, ...', from: 2 },
+      { text: 'far:  R = 1 − 0.8 L − 0.5 R(near), …', from: 2 },
       { text: `near ${f3(Ly.bigRight)} / ${f3(Ly.bigLeft)};  far ${f3(Ly.smallRight)} / ${f3(Ly.smallLeft)}`, from: 2 },
     ], { h: 0.14 }),
   ];
@@ -262,7 +271,7 @@ const transSet = set('mt', (l) => {
 ]);
 
 // =============================================== chopsticks ==============================================================
-const X0 = [0, 0.2, 0]; const STN = [[0, 2.0], [2.2, 0.2], [0, -1.6], [-2.2, 0.2]]; const STN_NAMES = ['MST', 'MT', 'V1', 'V2'];
+const X0 = [0, 0.2, 0]; const STN = [[0, 2.0], [2.2, 0.2], [0, -1.3], [-2.2, 0.2]]; const STN_NAMES = ['MST', 'MT', 'V1', 'V2']; const SX = 1.15;
 const chopSet = set('cs', (l) => {
   const visible = l < 13.0; const apart = l >= 25.6; const st = visible ? CH.visible : apart ? CH.onA : CH.tie;
   const u = (l % 3) / 3; const up = visible ? 0.6 * Math.sin(u * 2 * Math.PI) : 0; const slide = apart ? 0.8 * Math.sin(u * 2 * Math.PI) : st.state === 'unstable' ? 0.08 * Math.sin(l * 9) : 0;
@@ -270,13 +279,27 @@ const chopSet = set('cs', (l) => {
   const ring = clamp01((l - 21.4) / 4); const k = Math.min(3, Math.floor(ring * 4)); const e = STN[k];
   return [
     floor('cs-floor', { size: [12, 0.06, 5] }),
-    { id: 'cs-A', kind: 'bar', material: 'glass', channel: 2, a: [X0[0] - 1.4 - slide, X0[1] - 0.6 + up, zA], b: [X0[0] + 1.4 - slide, X0[1] + 0.6 + up, zA], thick: 0.06, g: 80 },
-    { id: 'cs-B', kind: 'bar', material: 'glass', channel: 2, tint: '#b8d4e6', a: [X0[0] - 1.4 + slide, X0[1] + 0.6 + up, zB], b: [X0[0] + 1.4 + slide, X0[1] - 0.6 + up, zB], thick: 0.06, g: 80 },
-    ...[[-1.5, 1], [1.5, 1], [-1.5, -1], [1.5, -1]].map(([x, y], i) => ({ id: `cs-occ${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [x, X0[1] + y * 0.65, 0.3], size: [0.5, 0.5, 0.2], g: 60, alpha: visible ? 1 : 0.02 })),
-    ...STN.map(([x, y], i) => ({ id: `cs-st${i}`, kind: 'disc', material: 'stone', channel: 1, tint: '#5a524a', pos: [x * 1.4, y, -0.8], radius: 0.32, thick: 0.1, g: 60, from: 1 })),
-    { id: 'cs-ember', kind: 'spheres', material: 'gold', channel: 3, tint: '#ff8a3a', radius: 0.1, points: [[e[0] * 1.4, e[1], -0.65]], g: 20, from: 1, alpha: l >= 21.4 && l < 25.8 ? 1 : 0.02 },
-    { id: 'cs-glow', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffd27a', radius: 0.06, points: STN.map(([x, y]) => [x * 1.4, y, -0.65]), g: 20, from: 2, alpha: apart ? 0.6 : 0.02 },
-    ...slate('cs-slate', [3.4, 2.1, -1.0], [
+    { id: 'cs-A-rod', kind: 'bar', material: 'glass', channel: 2, a: [X0[0] - 1.4 - slide, X0[1] - 0.6 + up, zA + 0.07], b: [X0[0] + 1.4 - slide, X0[1] + 0.6 + up, zA + 0.07], thick: 0.06, g: 80, float: 'the display\'s bar, drawn at the depth it is seen' },
+    { id: 'cs-B-rod', kind: 'bar', material: 'glass', channel: 2, tint: '#b8d4e6', a: [X0[0] - 1.4 + slide, X0[1] + 0.6 + up, zB - 0.07], b: [X0[0] + 1.4 + slide, X0[1] - 0.6 + up, zB - 0.07], thick: 0.06, g: 80, float: 'the display\'s bar, drawn at the depth it is seen' },
+    // the occluders: two stone blocks stacked on iron posts at each side, in front of the bars' ends
+    ...[-1.5, 1.5].flatMap((x, i) => {
+      const a = visible ? 1 : 0.02; const lo = X0[1] - 0.65; const hi = X0[1] + 0.65;
+      return [
+        ...rod(`cs-occ${i}-low`, [x, lo - 0.25, 0.3], { alpha: a }),
+        { id: `cs-occ${i}-blockB`, kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [x, lo, 0.3], size: [0.5, 0.5, 0.2], g: 60, alpha: a },
+        { id: `cs-occ${i}-up`, kind: 'bar', material: 'iron', channel: 1, a: [x, lo + 0.25, 0.3], b: [x, hi - 0.25, 0.3], thick: 0.03, g: 20, alpha: a },
+        { id: `cs-occ${i}-blockT`, kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [x, hi, 0.3], size: [0.5, 0.5, 0.2], g: 60, alpha: a },
+      ];
+    }),
+    // the four stations, each a stone disc on its own iron post
+    ...STN.flatMap(([x, y], i) => [
+      { id: `cs-st${i}-disc`, kind: 'disc', material: 'stone', channel: 1, tint: '#5a524a', pos: [x * SX, y, -0.8], radius: 0.32, thick: 0.1, g: 60, from: 1 },
+      // V1 hangs on the post that carries MST above it
+      ...(i === 2 ? [] : rod(`cs-st${i}-post`, [x * SX, y, -0.92], { from: 1 })),
+    ]),
+    { id: 'cs-ember', kind: 'spheres', material: 'gold', channel: 3, tint: '#ff8a3a', radius: 0.1, points: [[e[0] * SX, e[1], -0.65]], g: 20, from: 1, alpha: l >= 21.4 && l < 25.8 ? 1 : 0.02 },
+    { id: 'cs-glow', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffd27a', radius: 0.06, points: STN.map(([x, y]) => [x * SX, y, -0.65]), g: 20, from: 2, alpha: apart ? 0.6 : 0.02 },
+    ...slateUp('cs-slate', [3.4, 2.1, -1.0], [
       { text: `visible occluders: ${CH.visible.state}`, from: 0 },
       { text: `hidden, no bias: ${CH.tie.state}`, from: 1 },
       { text: `bias A: A ${CH.onA.near === 'A' ? 'near' : 'far'}, ${CH.onA.dirA}`, from: 2 },
@@ -284,7 +307,7 @@ const chopSet = set('cs', (l) => {
     ], { h: 0.15 }),
   ];
 }, (l, end) => [
-  ...STN.map(([x, y], i) => lab(`n${i}`, STN_NAMES[i], [x * 1.4, y + 0.5, -0.6], { tone: 'light', size: 'xs', alpha: end(13.6 + 0.2 * i) })),
+  ...STN.map(([x, y], i) => lab(`n${i}`, STN_NAMES[i], [x * SX, y + 0.5, -0.6], { tone: 'light', size: 'xs', alpha: end(13.6 + 0.2 * i) })),
   lab('occ', 'occluders: the ends are not the bars\' own', [0, -1.55, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 12.6, 13.0) }),
   lab('brk', 'all four areas work at once; the passing ember is a cartoon', [0, -1.55, 0.8], { tone: 'dim', size: 'xs', alpha: end(29.9) }),
 ]);

@@ -91,11 +91,11 @@ function readings(state) {
 }
 export function judge(state) {
   const m = readings(state); const keeps = m.live && m.c1 >= 0.99 && m.c1000 >= 0.99;
-  if (keeps && m.k === m.first) return { won: true, say: `Done: the pattern holds at cosine ${F(m.c1, 3)} at ×1 and at ×1000, and ×${m.k} is the first brightness whose total, ${F(m.now.e.total, 3)}, passes 0.95.` };
+  if (keeps && m.k === m.first) return { won: true, say: `Done: cosine ${F(m.c1, 3)} at ×1 and ×1000; ×${m.k} is the first brightness past 0.95 (total ${F(m.now.e.total, 3)}).` };
   if (!keeps) return { won: false, say: m.live ? `Cosine ${F(m.c1, 3)}: set the inputs closer to that pattern.` : 'All inputs are zero: nothing to share.' };
   return { won: false, say: m.now.e.total > 0.95 ? `The total ${F(m.now.e.total, 3)} is past 0.95: try a smaller brightness.` : `The total ${F(m.now.e.total, 3)} is below 0.95: try a larger brightness.` };
 }
-export const readout = (state) => { const m = readings(state); return `shares ${m.now.e.theta.map((x) => F(x, 2)).join(', ')}; total ${F(m.now.e.total, 4)} of B; cosine ${F(m.c1, 3)} at ×1, ${F(m.c1000, 3)} at ×1000.`; };
+export const readout = (state) => { const m = readings(state); return `shares ${m.now.e.theta.map((x) => F(x, 2)).join(', ')}; total ${F(m.now.e.total, 4)} of B`; };
 /** The parts the dials move: three columns at the shunting equilibrium of k I and the total jar, with their readings. */
 export function holdLayout(state) {
   const m = readings(state); const e = m.now.e;

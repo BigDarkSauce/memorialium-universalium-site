@@ -25,7 +25,7 @@ export const DUNE_HOLD = Object.freeze({
   title: 'Your turn: two dunes',
   goal: 'Scrub the time with the dunes close, then push them past twice their width and watch the summit leap.',
   start: Object.freeze({ L: 1.5, K: 1, t: 40 }),
-  camera: Object.freeze({ pos: [0.6, 1.4, 9.4], look: [0.6, -0.6, 0] }),
+  camera: Object.freeze({ pos: [0.6, 1.4, 9.4], look: [0.6, -0.6, 0], phone: Object.freeze({ look: [0.5, -0.6, 0.2], span: 6.2 }) }),
   dials: Object.freeze([
     Object.freeze({ id: 'L', label: 'flash separation L', min: 0.5, max: 3, step: 0.1 }),
     Object.freeze({ id: 'K', label: 'kernel width K', min: 0.5, max: 1.5, step: 0.1 }),

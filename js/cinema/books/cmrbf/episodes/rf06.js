@@ -16,7 +16,7 @@ export { judge, readout, holdLayout };
 /** The hold "Keep the pattern, change the light": three input dials and a brightness dial on the shunting tray. */
 export const HOLD = Object.freeze({
   id: 'light', start: START, dials: DIALS, title: 'Keep the pattern, change the light', grains: true,
-  goal: 'Set the three inputs so the columns keep the pattern (2, 1, 3), a cosine of 0.99 or more at ×1 and at ×1000; then turn the brightness to the first whole value whose total passes 0.95 B.',
+  goal: 'Keep (2, 1, 3) to cosine 0.99, then pass 0.95 B.',
   judge, readout, layout: (state) => holdLayout(state),
   camera: Object.freeze({ pos: [-2.6, 0.5, 7.6], look: [-3.3, -0.6, 0], span: 5, phone: Object.freeze({ look: [-3.7, -0.5, 0.2], span: 4.3 }) }),
 });

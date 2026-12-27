@@ -44,7 +44,7 @@ const stonesSet = set('st', (l) => {
 ]);
 
 // ================================================ scale: longer, not turned ====================================================
-const SILL = { x0: -0.45, z: 1.05 };
+const SILL = { x0: -1.4, z: 1.95 };
 /** Patterns as bars on a stone sill at the pond's corner: groups of three brass rods, height 0.06 a unit. */
 function bars(id, groups, o = {}) {
   const w = 0.13; const gx = (g) => SILL.x0 + g * 1.0; const n = groups.length; const x1 = gx(n - 1) + 2 * w;
@@ -58,7 +58,7 @@ function bars(id, groups, o = {}) {
 }
 const scaleSet = set('sc', (l) => {
   const fade = l >= 20.8 ? 1 - 0.75 * run(l, 20.8, 22.0) : 1;
-  const words = l < 8.4 || l >= 16.8 ? fade : 0.001; // the pond's legend steps aside while the bars are framed
+  const words = l < 8.4 || l >= 20.8 ? fade : 0.001; // the pond's legend steps aside while the bars are framed
   return [
     pondFloor('sc-floor'), ...pond('sc-pd', { alpha: fade }), stoneAt('sc-s0', 0, 0, { alpha: fade }),
     ...vecArrow('sc-u', V.U, 0, 0, { alpha: fade }), legend('sc-wu', `u, length ${V.LEN_U}`, 0, 0, { alpha: words, ink: 'chalk' }),

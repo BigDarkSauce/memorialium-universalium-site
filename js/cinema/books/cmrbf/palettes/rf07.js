@@ -19,7 +19,7 @@ export default P('rf07', 'A matrix is a way of moving the whole plane that keeps
     C('eigenvectors', 'compass needle', 'brass', 'rf07:needles',
       ['eigenvectors', 'needles pinned on the stretched sheet', 'rf07.needles', 'Under the shear only one needle stays; the second special needle is drawn dotted and crossed: a repeated eigenvalue need not give two directions.']),
     C('powers and diagonalisation', 'loom', 'thread', 'rf07d1:powers',
-      ['powers and diagonalisation', 'one frame run five times', 'rf07d1.powers', 'Two pure turns are composed in both orders and agree: commuting happens, but only for special pairs, and the chalk notes "rotations only".']),
+      ['powers and diagonalisation', 'one frame run five times', 'rf07d1.powers', 'The arrow is drawn at a third of the scale each step only so it stays on the board; the real arrow grows about threefold, and the length printed beside it is the true one.']),
     C('network modes', 'lever', 'mercury', 'rf07d2:levers',
       ['network modes', 'jars on a tray with push-and-pull levers', 'rf07d2.levers', 'The side jars dip below the tray: a chalk mark notes that cells cannot go negative, which is why CMRB uses shunting rather than this linear matrix.']),
   ]);

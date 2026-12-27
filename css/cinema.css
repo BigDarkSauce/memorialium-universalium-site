@@ -131,7 +131,7 @@
 .cine-dials { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 12px; }
 .cine-dial { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
 .cine-dial__name { font: 700 12px/1.2 var(--mu-font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--mu-cine-thread); }
-.cine-dial__value { font: 500 16px/1 var(--mu-font-mono); color: var(--mu-cine-sand); text-align: right; }
+.cine-dial__value { grid-row: 1; grid-column: 2; font: 500 16px/1 var(--mu-font-mono); color: var(--mu-cine-sand); text-align: right; }
 .cine-dial__input { grid-column: 1 / -1; width: 100%; min-height: 32px; accent-color: var(--mu-cine-gold); }
 .cine-dials__readout { font-size: clamp(16px, 1.4vw, 20px); }
 

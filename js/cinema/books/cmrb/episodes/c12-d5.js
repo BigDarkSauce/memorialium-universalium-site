@@ -11,7 +11,8 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c12-values.js';
-import { floor, slate, FY, set, lab, win, every, grid, clamp01, mix, hash, arrow, arrows, gauge, curve } from './c12-kit.js';
+import { floor, FY, lab, win, every, grid, clamp01, mix, hash, arrow, arrows, gauge, curve, ownSet as set, slateUp as slate, rod, easel, FT, cam, phonedAt } from './c12-kit.js';
+import { balance } from '../../../../core/cinema/props.js';
 
 const { f1, f2, f3, vec } = V;
 const M = V.M;
@@ -20,10 +21,19 @@ const MODEL = { up: 0.86 };
 const SH = V.SHIFTS; const J = V.JOHANSSON; const DK = V.DUNCKER; const RT = V.RT; const B = V.BAYES;
 const pct = (c) => `${f1(100 * c)}%`;
 
+// Phone frames [arrives at, look, span]: the ribbon board, the slate, the ring of wells, the gate and eye, the balance.
+// (labels of parts out of frame are pinned at the edge by the stage, so frames keep the labelled parts in, or keep them clear)
+const ALL_F = [-1.6, 0.2, 0.1]; const SLATE_F = [-2.4, 2.45, -0.8]; const WELL_F = [0.6, -0.6, 0]; const GATE_F = [2.2, 0.0, 0];
+const ACT_PHONE = {
+  1: [[0, ALL_F, 7.0], [9.6, SLATE_F, 5.0], [13.0, WELL_F, 4.2], [25.6, GATE_F, 5.6]],
+  2: [[0, ALL_F, 7.0], [4.6, WELL_F, 4.2], [9.6, SLATE_F, 5.0], [17.2, WELL_F, 4.2]],
+  3: [[0, ALL_F, 7.0], [9.6, SLATE_F, 5.0], [13.0, WELL_F, 4.2], [17.2, GATE_F, 5.6], [21.4, ALL_F, 7.0]],
+  4: [[0, WELL_F, 4.2], [9.6, SLATE_F, 5.0], [13.0, ALL_F, 7.0], [17.6, SLATE_F, 5.0], [21.4, ALL_F, 7.0]],
+};
 /** One step of the MODE scene (the set is shared). */
 const actScene = (k, title, beats, model) => ({
   id: `motion-action-${k}`, dur: k === 3 ? 28 : 30, title, beats,
-  camera: [at(0, [0.0, 1.2, 10.2], [0.0, 0.1, 0], 10), at(k === 3 ? 28 : 30, [0.4, 1.3, 10.4], [0.2, 0.1, 0], 10)],
+  camera: phonedAt([cam(0, [0.0, 1.2, 10.2], [0.0, 0.1, 0], 10), cam(k === 3 ? 28 : 30, [0.4, 1.3, 10.4], [0.2, 0.1, 0], 10)], ACT_PHONE[k]),
   shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 17.4, dur: 1.2, stagger: 0.3 }],
   model: { text: model, ...MODEL },
 });
@@ -44,7 +54,8 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'The exact vector answer is 135°: subtraction alone shifts only part way.' },
         { at: 29.0, say: 'Recurrent shunting competition sharpens the shifted peak.' },
       ],
-      camera: [at(0, [0.0, 3.4, 8.6], [0.2, -0.9, 0], 9.5), at(26, [0.6, 3.2, 8.8], [0.3, -0.9, 0], 9.5), at(32, [0.4, 1.8, 9.2], [0.2, -0.1, 0], 9)],
+      camera: phonedAt([cam(0, [0.0, 3.4, 8.6], [0.2, -0.9, 0], 9.5), cam(26, [0.6, 3.2, 8.8], [0.3, -0.9, 0], 9.5), cam(32, [0.4, 1.8, 9.2], [0.2, -0.1, 0], 9)],
+        [[0, [-3.6, -1.1, 0], 3.4], [13.4, [0.4, -0.9, -0.2], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our bells: σ = 30, 45, 60 / 40; B = 0.6 or 1', ...MODEL },
     },
@@ -60,7 +71,8 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'Add a light at the hub: the rim light now circles it, clockwise.' },
         { at: 29.8, say: `A quarter turn: rim ${vec(DK.rimVel, 0)}, hub ${vec(DK.hubVel, 0)}, relative ${vec(DK.relVel, 0)}.` },
       ],
-      camera: [at(0, [0.0, 1.0, 9.6], [0.0, 0.1, 0]), at(20, [1.4, 1.6, 9.2], [0.0, 0.1, 0]), at(34, [0.0, 1.2, 9.8], [0.6, 0.1, 0])],
+      camera: phonedAt([cam(0, [0.0, 1.0, 9.6], [0.0, 0.1, 0]), cam(20, [1.4, 1.6, 9.2], [0.0, 0.1, 0]), cam(34, [0.0, 1.2, 9.8], [0.6, 0.1, 0])],
+        [[0, [-1.4, 0.4, 0.3], 3.6], [21.8, [2.75, -0.7, 0.25], 3.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our dots: amplitude 1, unit speeds; wheel radius 1', ...MODEL },
     },
@@ -220,19 +232,23 @@ const refSet = set('or', (l) => {
   const f = (d) => (s ? Math.max(0, M.directionalPeakShift({ thetaP: 180, thetaC: 225, A: s.A, sigmaE: s.sigmaE, B: s.B * scoop, sigmaI: s.sigmaI }).f(d)) : Math.exp(-0.5 * (((d - 180 + 540) % 360 - 180) / 30) ** 2));
   const peak = s ? M.directionalPeakShift({ thetaP: 180, thetaC: 225, A: s.A, sigmaE: s.sigmaE, B: s.B * scoop, sigmaI: s.sigmaI }).peak : 180;
   const pk = toXZ(peak, RR + 0.6); const ex = toXZ(135, RR + 0.6); const sc = toXZ(225, RR + 0.2);
-  const hand = [-3.6, 1.2 + 0.3 * Math.sin(l * 3), 0];
+  const carX = -3.6 + 0.2 * ((l * 0.5) % 2); const roof = FT + 0.6; const hand = [carX, roof + 0.45 + 0.25 * Math.sin(l * 3), 0];
   return [
     floor('or-floor', { size: [12, 0.06, 5] }),
     ...Array.from({ length: NB }, (_, i) => { const [x, z] = toXZ(binDeg(i), RR); const h = Math.max(0.03, f(binDeg(i)) * 1.4); return [
-      { id: `or-b${i}`, kind: 'slab', material: 'glass', channel: 1, pos: [x, RING[1] + 0.75, z], size: [0.3, 1.5, 0.3], g: 40, k: 0.3 },
-      { id: `or-s${i}`, kind: 'bar', material: 'gold', channel: 2, a: [x, RING[1] + 0.02, z], b: [x, RING[1] + h, z], thick: 0.12, g: 30 },
+      { id: `or-bin${i}-glass`, kind: 'slab', material: 'glass', channel: 1, pos: [x, RING[1] + 0.75, z], size: [0.3, 1.5, 0.3], g: 40, k: 0.3 },
+      { id: `or-bin${i}-sand`, kind: 'bar', material: 'gold', channel: 2, a: [x, RING[1] + 0.02, z], b: [x, RING[1] + h, z], thick: 0.12, g: 30 },
     ]; }).flat(),
-    { id: 'or-scoop', kind: 'bowl', material: 'brass', channel: 2, pos: [sc[0], RING[1] + 2.0 - 0.6 * scoop, sc[1]], radius: 0.35, depth: 0.15, g: 60, from: 1 },
+    { id: 'or-scoop', kind: 'bowl', material: 'brass', channel: 2, pos: [sc[0], RING[1] + 2.0 - 0.36 * scoop, sc[1]], radius: 0.35, depth: 0.15, g: 60, from: 1 },
+    // the pointer turns on a brass post at the ring's centre
+    ...rod('or-post', [RING[0], RING[1] + 1.6, RING[2]], { mat: 'brass', thick: 0.035, from: 1 }),
     { id: 'or-arrow', kind: 'bar', material: 'gold', channel: 3, a: [RING[0], RING[1] + 1.6, RING[2]], b: [pk[0], RING[1] + 1.6, pk[1]], thick: 0.04, g: 40, from: 1 },
     { id: 'or-exact', kind: 'bar', material: 'chalk', channel: 3, a: [RING[0], RING[1] + 1.55, RING[2]], b: [ex[0], RING[1] + 1.55, ex[1]], thick: 0.015, g: 30, from: 2 },
     // the car and the waving hand
-    { id: 'or-car', kind: 'slab', material: 'iron', channel: 1, tint: '#4a4f5a', pos: [-3.6 + 0.2 * ((l * 0.5) % 2), 0.6, 0], size: [1.0, 0.4, 0.4], g: 60, to: 1 },
-    { id: 'or-hand', kind: 'spheres', material: 'gold', channel: 2, radius: 0.1, points: [hand], g: 16, to: 1 },
+    { id: 'or-car-body', kind: 'slab', material: 'iron', channel: 1, tint: '#4a4f5a', pos: [carX, roof - 0.2, 0], size: [1.0, 0.4, 0.4], g: 60, to: 1 },
+    ...[-0.32, 0.32].map((dx, i) => ({ id: `or-car-wheel${i}`, kind: 'disc', material: 'iron', channel: 1, tint: '#222228', pos: [carX + dx, FT + 0.12, 0.23], radius: 0.12, thick: 0.05, g: 20, to: 1 })),
+    { id: 'or-hand-arm', kind: 'bar', material: 'wood', channel: 1, a: [carX, roof, 0], b: hand, thick: 0.03, g: 12, to: 1 },
+    { id: 'or-hand-palm', kind: 'spheres', material: 'gold', channel: 2, radius: 0.1, points: [hand], g: 16, to: 1 },
     ...slate('or-slate', [3.2, 2.2, -1.2], [
       { text: 'retina − frame = (0, Aω cos ωt)', from: 0 },
       { text: 'f = A G(θ − 180) − B G(θ − 225)', from: 1 },
@@ -258,7 +274,9 @@ const jdSet = set('jd', (l) => {
   return [
     floor('jd-floor', { size: [12, 0.06, 5] }),
     { id: 'jd-up', kind: 'slab', material: 'glass', channel: 1, pos: UPL, size: [2.8, 2.0, 0.04], g: 120, k: 0.3 },
+    ...easel('jd-up-ez', { x: [UPL[0] - 1.4, UPL[0] + 1.4], y: [UPL[1] - 1.0, UPL[1] + 1.0], z: UPL[2], d: 0.04, floorY: FT }),
     { id: 'jd-lo', kind: 'slab', material: 'glass', channel: 1, pos: LOL, size: [2.0, 1.4, 0.04], g: 100, k: 0.3, from: 1 },
+    ...easel('jd-lo-ez', { x: [LOL[0] - 1.0, LOL[0] + 1.0], y: [LOL[1] - 0.7, LOL[1] + 0.7], z: LOL[2], d: 0.04, floorY: FT, from: 1 }),
     { id: 'jd-e1', kind: 'cloud', material: 'ember', body: false, g: 260, k: 1.3, points: (j) => [UPL[0] - 0.5 + (hash(j, 3) - 0.5) * 0.12, UPL[1] + (hash(j, 5) - 0.5) * 1.6, UPL[2] + 0.04] },
     { id: 'jd-e2', kind: 'cloud', material: 'ember', body: false, g: 260, k: 1.3, points: (j) => [UPL[0] + (hash(j, 3) - 0.5) * 1.6, UPL[1] - 0.5 + (hash(j, 5) - 0.5) * 0.12, UPL[2] + 0.04] },
     { id: 'jd-d', kind: 'spheres', material: 'gold', channel: 2, tint: '#ff9a4a', radius: 0.09, points: [[UPL[0] - 0.5 + d1[0], UPL[1] + d1[1], UPL[2] + 0.08], [UPL[0] + d2[0], UPL[1] - 0.5 + d2[1], UPL[2] + 0.08]], g: 30 },
@@ -267,6 +285,12 @@ const jdSet = set('jd', (l) => {
     { id: 'jd-rel', kind: 'spheres', material: 'gold', channel: 2, tint: '#ffcf6a', radius: 0.07, points: [[LOL[0] - 0.25 + d1[0] - c[0], LOL[1] + 0.25 + d1[1] - c[1], LOL[2] + 0.06], [LOL[0] + 0.25 + d2[0] - c[0], LOL[1] - 0.25 + d2[1] - c[1], LOL[2] + 0.06]], g: 20, from: 1 },
     // Duncker's wheel: the rim's cycloid, the hub light when it is added
     curve('jd-cyc', (u) => 1 - Math.cos(u), { x0: 0, x1: 4 * Math.PI, n: 80, map: (u, y) => [WH.x0 + (u - Math.sin(u)) * WH.r * 0.4, WH.y + y * WH.r * 0.4 * 2, 0.2], material: 'chalk', thick: 0.01, from: 2 }),
+    // the wheel rolls on a stone bench: rim, four spokes turning with it, an iron hub
+    { id: 'jd-bench-top', kind: 'slab', material: 'stone', channel: 1, tint: '#4a443d', pos: [2.75, (WH.y + FT) / 2, 0.25], size: [3.7, WH.y - FT, 0.7], g: 120, k: 0.4 },
+    { id: 'jd-wheel-rim', kind: 'tubes', material: 'brass', channel: 1, paths: [Array.from({ length: 33 }, (_, k) => [ox + WH.r * Math.cos((k / 32) * 2 * Math.PI), WH.y + WH.r + WH.r * Math.sin((k / 32) * 2 * Math.PI), 0.25])], thick: 0.025, g: 60, from: 2 },
+    ...[0, 1].map((k) => { const a = Math.atan2(dk.rim[1] - dk.hub[1], dk.rim[0] - dk.hub[0]) + (k * Math.PI) / 2; const u = [WH.r * Math.cos(a), WH.r * Math.sin(a)];
+      return { id: `jd-wheel-spoke${k}`, kind: 'bar', material: 'brass', channel: 1, a: [ox - u[0], WH.y + WH.r - u[1], 0.22], b: [ox + u[0], WH.y + WH.r + u[1], 0.22], thick: 0.015, g: 16, from: 2 }; }),
+    { id: 'jd-wheel-hub', kind: 'disc', material: 'iron', channel: 1, pos: [ox, WH.y + WH.r, 0.22], radius: 0.06, thick: 0.05, g: 12, from: 2 },
     { id: 'jd-rim', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffd27a', radius: 0.07, points: [[ox + (dk.rim[0] - dk.hub[0]) * WH.r, WH.y + dk.rim[1] * WH.r, 0.25]], g: 16, from: 2 },
     { id: 'jd-hub', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffd27a', radius: 0.07, points: [[ox, WH.y + WH.r, 0.25]], g: 16, from: 2, alpha: hubOn ? 1 : 0.02 },
     ...slate('jd-slate', [2.4, 1.8, -0.8], [
@@ -276,9 +300,9 @@ const jdSet = set('jd', (l) => {
     ], { h: 0.15 }),
   ];
 }, (l, end) => [
-  lab('up', 'upper layer: the common motion (big scale)', [UPL[0], UPL[1] + 1.2, UPL[2]], { tone: 'light', size: 'xs', alpha: end(1.0) }),
-  lab('lo', 'lower layer: what remains, relative', [LOL[0], LOL[1] - 0.9, LOL[2]], { tone: 'light', size: 'xs', alpha: end(9.4) }),
-  lab('wh', l >= 25.6 ? 'with the hub light: a circle' : 'rim light alone: a cycloid', [WH.x0 + 1.0, WH.y - 0.45, 0.4], { tone: 'gold', size: 'xs', alpha: end(21.8) }),
+  lab('up', 'upper layer: the common motion (big scale)', [UPL[0], UPL[1] + 1.2, UPL[2]], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 21.0, 21.6) }),
+  lab('lo', 'lower layer: what remains, relative', [LOL[0], LOL[1] - 0.9, LOL[2]], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 21.0, 21.6) }),
+  lab('wh', l >= 25.6 ? 'with the hub light: a circle' : 'rim light alone: a cycloid', [2.75, 0.05, 0.4], { tone: 'gold', size: 'xs', alpha: end(21.8) }),
   lab('brk', 'the layers almost coincide: a hairline depth difference is predicted', [-1.4, -1.75, 0.8], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
 ]);
 
@@ -295,22 +319,27 @@ const actSet = (step) => set(`ma${step}`, (l) => {
     floor(`ma${step}-floor`, { size: [12, 0.06, 5] }),
     // the ribbon of sand arrows: coherent ones point right, the rest anywhere
     { id: `ma${step}-rib`, kind: 'band', material: 'chalk', channel: 1, tint: '#e9e1cf', path: [[-4.4, 0.9, 0], [-1.6, 0.9, 0]], width: 1.0, g: 120 },
+    ...easel(`ma${step}-rib-ez`, { x: [-4.4, -1.6], y: [0.4, 1.4], z: 0, d: 0.02, floorY: FT }),
     ...arrows(`ma${step}-co`, Array.from({ length: Math.min(16, nCoh) }, (_, i) => ({ p: [-4.2 + (i % 8) * 0.34, 0.75 + Math.floor(i / 8) * 0.3, 0.05], deg: 0, len: 0.22 })), { mat: 'brass', g: 40 }),
     ...arrows(`ma${step}-rn`, Array.from({ length: 16 - Math.min(16, nCoh) }, (_, i) => ({ p: [-4.1 + (i % 8) * 0.34, 1.05 - Math.floor(i / 8) * 0.3, 0.05], deg: (i * 137 + Math.floor(l * 3) * 61) % 360, len: 0.2 })), { mat: 'chalk', tint: '#9a9080', g: 40 }),
     // the ring of mercury wells: each a column of beads as tall as its activity
     ...x.map((v, i) => { const a = (i / 8) * Math.PI * 2; const cx = WELL[0] + WR * Math.cos(a); const cz = WELL[2] + WR * Math.sin(a) * 0.6; const n = Math.max(1, Math.round(v * 12));
       return { id: `ma${step}-w${i}`, kind: 'spheres', material: 'mercury', channel: 2, radius: 0.07, points: Array.from({ length: n }, (_, k) => [cx, WELL[1] + 0.08 + k * 0.12, cz]), g: 30 }; }),
+    // the wells stand on a round stone table: a top and a turned pillar
+    { id: `ma${step}-table-top`, kind: 'slab', material: 'stone', channel: 1, tint: '#4a443d', pos: [WELL[0], WELL[1] - 0.04, WELL[2]], size: [2.5, 0.06, 1.5], g: 90, k: 0.4 },
+    ...rod(`ma${step}-table`, [WELL[0], WELL[1] - 0.07, WELL[2]], { mat: 'stone', thick: 0.14 }),
     { id: `ma${step}-rim`, kind: 'tubes', material: 'iron', channel: 1, paths: [Array.from({ length: 33 }, (_, k) => [WELL[0] + (WR + 0.2) * Math.cos((k / 32) * 2 * Math.PI), WELL[1], WELL[2] + (WR + 0.2) * Math.sin((k / 32) * 2 * Math.PI) * 0.6])], thick: 0.02, g: 60 },
-    { id: `ma${step}-gate`, kind: 'slab', material: 'iron', channel: 1, tint: '#3f4248', pos: [GATE[0], GATE[1] + (open ? 1.1 : 0), GATE[2]], size: [0.12, 1.4, 0.8], g: 120 },
+    { id: `ma${step}-gate-door`, kind: 'slab', material: 'iron', channel: 1, tint: '#3f4248', pos: [GATE[0], GATE[1] + (open ? 1.1 : 0), GATE[2]], size: [0.12, 1.4, 0.8], g: 120 },
+    ...[-1, 1].map((sd, i) => ({ id: `ma${step}-gate-post${'BF'[i]}`, kind: 'bar', material: 'iron', channel: 1, a: [GATE[0], FT, sd * 0.46], b: [GATE[0], 2.25, sd * 0.46], thick: 0.04, g: 20 })),
+    { id: `ma${step}-gate-lintel`, kind: 'bar', material: 'iron', channel: 1, a: [GATE[0], 2.25, -0.5], b: [GATE[0], 2.25, 0.5], thick: 0.04, g: 12 },
     { id: `ma${step}-eye`, kind: 'spheres', material: 'glass', channel: 2, radius: 0.35, points: [EYE], g: 40 },
+    ...rod(`ma${step}-eyestand`, [EYE[0], EYE[1] - 0.34, EYE[2]], { thick: 0.03 }),
     { id: `ma${step}-pupil`, kind: 'disc', material: 'iron', channel: 2, tint: '#101014', pos: [EYE[0] + (open ? 0.12 : 0), EYE[1], EYE[2] + 0.33], radius: 0.12, thick: 0.03, g: 20 },
-    ...(step === 4 ? [
-      { id: 'ma4-beam', kind: 'bar', material: 'brass', channel: 3, a: [0.6 - 1.0 * Math.cos(tilt), 1.9 + 1.0 * Math.sin(tilt), 0.3], b: [0.6 + 1.0 * Math.cos(tilt), 1.9 - 1.0 * Math.sin(tilt), 0.3], thick: 0.03, g: 30, from: 1 },
-      { id: 'ma4-post', kind: 'bar', material: 'brass', channel: 3, a: [0.6, 1.0, 0.3], b: [0.6, 1.85, 0.3], thick: 0.03, g: 20, from: 1 },
-    ] : []),
+    // a brass balance under the ribbon: the heavier posterior (state 1, left pan) goes down
+    ...(step === 4 ? balance('ma4-bal', { pivot: [-3.0, -0.2, 0.4], arm: 1.0, tilt: tilt, floorY: FT, from: 1 }).pieces : []),
     ...slate(`ma${step}-slate`, [-2.4, 2.45, -0.8], step === 1 ? [
-      { text: 'dx_i/dt = −A x_i + (B − x_i)(f(x_i) + I_i)', from: 1 },
-      { text: '        − x_i Σ_k≠i (f(x_k) + I_k)', from: 1 },
+      { text: 'dxᵢ/dt = −A xᵢ + (B − xᵢ)(f(xᵢ) + Iᵢ)', from: 1 },
+      { text: '        − xᵢ Σₖ≠ᵢ (f(xₖ) + Iₖ)', from: 1 },
       { text: `stored: ${V.MODE_STORED[0].slice(0, 3).map(f2).join(', ')}, …`, from: 2 },
     ] : step === 2 ? [
       { text: 't* = −(1/a) ln(1 − aθ/(k c))', from: 1 },
@@ -328,10 +357,10 @@ const actSet = (step) => set(`ma${step}`, (l) => {
 }, (l, end) => {
   const c = cohOf(step, l); const tm = step === 4 ? V.MODE.T : (step === 2 ? 2.0 * clamp01(((l - 4.6) % 8.6) / 7) : tmOf(l)); const x = V.modeAt(c, tm);
   return [
-    lab('c', `coherence ${pct(c)} · model t = ${f1(tm)} · tallest ${f2(Math.max(...x))}`, [WELL[0], WELL[1] - 0.6, 0.9], { tone: 'gold', size: 'sm', alpha: end(4.8) }),
+    lab('c', `coherence ${pct(c)} · model t = ${f1(tm)} · tallest ${f2(Math.max(...x))}`, [WELL[0] + 0.6, -1.72, 1.5], { tone: 'gold', size: 'sm', alpha: end(4.8) }),
     lab('lip', 'LIP: eight direction wells', [WELL[0], WELL[1] + 1.65, 0.3], { tone: 'light', size: 'xs', alpha: end(1.2) }),
     lab('bg', 'basal ganglia (SNr): the gate', [GATE[0], GATE[1] + 1.05, 0.3], { tone: 'light', size: 'xs', alpha: end(1.6) }),
-    lab('brk', step === 4 ? 'the balance never asks where its weights came from' : 'the real field bounds its total; it does not conserve it', [0, -1.75, 0.9], { tone: 'dim', size: 'xs', alpha: end(step === 4 ? 17.4 : 25.8) }),
+    lab('brk', step === 4 ? 'the balance never asks where its weights came from' : 'the real field bounds its total; it does not conserve it', [1.8, 1.75, 0.6], { tone: 'dim', size: 'xs', alpha: end(step === 4 ? 17.4 : 25.8) }),
   ];
 });
 

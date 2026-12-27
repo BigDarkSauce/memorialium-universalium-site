@@ -11,19 +11,27 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c12-values.js';
-import { floor, slate, FY, set, lab, win, every, grid, clamp01, mix, hash, arrows, gauge, curve } from './c12-kit.js';
+import { floor, FY, ownSet as set, slateUp, rod, FT, cam, phonedAt, lab, win, every, grid, clamp01, mix, hash, arrows, curve } from './c12-kit.js';
+import { board, hourglass } from '../../../../core/cinema/props.js';
 
 const { f0, f1, f2, f3, ms } = V;
 const M = V.M;
-const at = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
 const MODEL = { up: 0.86 };
 const RUNS = V.SCALE_RUNS; const WINNERS = RUNS.map((r) => V.WIDTHS[r.winner]);
 const FR = V.FRONTS; const F20 = FR[2]; const F8 = FR[0];
 
 /** One step of the slow-time scene: its beats (the set is shared). */
+// Phone frames (look, span): the whole stand, the ribbons, the slate (legible: 0.15 x 390 / 5.6 > 9 px), the hourglass, the pen.
+const SLOW_ALL = [[-0.25, 0.4, 0], 9.6]; const SLOW_RIB = [[-0.7, 0.2, 0], 8.4]; const SLOW_SLATE = [[-1.0, 2.5, 0], 5.6];
+const SLOW_HG = [[3.6, -0.6, 0], 3.6]; const SLOW_PEN = [[-1.6, -1.4, 0], 5.0];
+const SLOW_FRAMES = {
+  1: [[0, ...SLOW_ALL], [9.6, ...SLOW_SLATE], [13.0, ...SLOW_RIB], [17.8, ...SLOW_SLATE], [21.4, ...SLOW_RIB], [25.6, ...SLOW_HG]],
+  2: [[0, ...SLOW_ALL], [9.6, ...SLOW_SLATE], [13.0, ...SLOW_PEN], [17.8, ...SLOW_SLATE], [21.4, ...SLOW_ALL], [25.6, ...SLOW_PEN]],
+  3: [[0, ...SLOW_ALL], [9.6, ...SLOW_SLATE], [13.0, ...SLOW_RIB], [17.8, ...SLOW_SLATE], [21.4, ...SLOW_RIB], [25.6, ...SLOW_ALL]],
+};
 const slowScene = (k, title, beats) => ({
   id: `slow-time-${k}`, dur: 30, title, beats,
-  camera: [at(0, [0.0, 1.0, 10.2], [0.0, 0.0, 0], 10), at(30, [0.4, 1.1, 10.2], [0.2, 0.0, 0], 10)],
+  camera: phonedAt([cam(0, [0.0, 1.0, 10.2], [0.0, 0.0, 0], 10), cam(30, [0.4, 1.1, 10.2], [0.2, 0.0, 0], 10)], SLOW_FRAMES[k]),
   shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 17.4, dur: 1.2, stagger: 0.3 }],
   model: { text: `our toy: r = ${V.FRONT.r} unit per end per cycle, τ = ${ms(V.FRONT.tau, 0)} ms`, ...MODEL },
 });
@@ -44,7 +52,8 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: `Speeds ${V.SPEEDS.join(', ')}: winners ${WINNERS.join(', ')} wide.` },
         { at: 30.0, say: 'MT is binocular and speed-tuned: the long-range filter\'s earliest home.' },
       ],
-      camera: [at(0, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 10), at(36, [0.4, 1.2, 10.2], [0.2, 0.0, 0], 10)],
+      // phone: the gauges with the slate above them (0.17 x 390 / 7.0 > 9 px), then the two lenses
+      camera: phonedAt([cam(0, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 10), cam(36, [0.4, 1.2, 10.2], [0.2, 0.0, 0], 10)], [[0, [-0.05, 0.6, 0], 7.0], [30.8, [3.75, 0.9, 0], 3.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }, { at: 30.2, dur: 1.2, stagger: 0.3 }],
       model: { text: `our scales: widths ${V.WIDTHS.join(', ')}, trail p = ${V.TRAIL}`, ...MODEL },
     },
@@ -60,7 +69,9 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: `Induced motion: 1.5 × 0 = ${f1(V.INDUCED[0])}, but 1.5 × 0.4 = ${f1(V.INDUCED[1])}.` },
         { at: 30.0, say: 'Attention can lift a dot, never paint the empty space beside it.' },
       ],
-      camera: [at(0, [0.0, 0.8, 9.6], [0.0, -0.1, 0]), at(36, [0.5, 0.9, 9.8], [0.3, -0.1, 0])],
+      // phone: the rack; the slate (0.14 x 390 / 5.4 > 9 px) when its lines arrive; the beads near the cue; the whole set
+      camera: phonedAt([cam(0, [0.0, 0.8, 9.6], [0.0, -0.1, 0]), cam(36, [0.5, 0.9, 9.8], [0.3, -0.1, 0])],
+        [[0, [-0.2, 0.0, 0], 7.6], [9.6, [0.6, 1.85, 0], 5.4], [13.0, [-1.4, 0.0, 0], 5.0], [17.8, [0.6, 1.85, 0], 5.4], [21.4, [-0.2, 0.0, 0], 7.6], [26.4, [0.6, 1.85, 0], 5.4], [30.0, [0.8, 0.2, 0], 9.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our toy: L = 0.6, a = 0.5 e^(−x²/2), threshold 0.8', ...MODEL },
     },
@@ -206,30 +217,33 @@ const scalesSet = set('ms', (l) => {
   const { v, h } = levels(l); const sq = ((l * 0.6 * Math.max(1, v / 4)) % 9) - 4.5;
   return [
     floor('ms-floor', { size: [12, 0.06, 5] }),
-    { id: 'ms-ledge', kind: 'slab', material: 'stone', channel: 1, tint: '#6a6158', pos: [-0.5, GB + 0.06, 0], size: [7.0, 0.12, 1.2], g: 120 },
+    { id: 'ms-ledge', kind: 'slab', material: 'stone', channel: 1, tint: '#6a6158', pos: [-0.45, GB + 0.06, 0], size: [6.2, 0.12, 1.2], g: 120 },
+    // each gauge is one object: its glass, the water it holds and its brass funnel cap
     ...GXS.flatMap((x, i) => [
-      { id: `ms-gl${i}`, kind: 'slab', material: 'glass', channel: 1, pos: [x, GB + 0.12 + GH / 2, 0], size: [GW[i], GH, 0.5], g: 80, k: 0.4 },
-      { id: `ms-w${i}`, kind: 'slab', material: 'ice', channel: 2, tint: '#7fb6d8', pos: [x, GB + 0.12 + Math.max(0.03, clamp01(h[i]) * GH) / 2, 0], size: [GW[i] - 0.06, Math.max(0.03, clamp01(h[i]) * GH), 0.44], g: 60 },
-      { id: `ms-cap${i}`, kind: 'bowl', material: 'brass', channel: 3, pos: [x, GB + GH + 0.45, 0], radius: GW[i] / 2 + 0.08, depth: 0.25, g: 60, from: 1 },
+      { id: `ms-g${i}-glass`, kind: 'slab', material: 'glass', channel: 1, pos: [x, GB + 0.12 + GH / 2, 0], size: [GW[i], GH, 0.5], g: 80, k: 0.4 },
+      { id: `ms-g${i}-water`, kind: 'slab', material: 'ice', channel: 2, tint: '#7fb6d8', pos: [x, GB + 0.12 + Math.max(0.03, clamp01(h[i]) * GH) / 2, 0], size: [GW[i] - 0.06, Math.max(0.03, clamp01(h[i]) * GH), 0.44], g: 60 },
+      { id: `ms-g${i}-cap`, kind: 'bowl', material: 'brass', channel: 3, pos: [x, GB + GH + 0.45, 0], radius: GW[i] / 2 + 0.08, depth: 0.25, g: 60, from: 1 },
     ]),
-    { id: 'ms-squall', kind: 'cloud', material: 'smoke', body: false, g: 500, k: 0.7, points: (j) => [-1.0 + (hash(j, 3) - 0.5) * 2.4, 2.4 + hash(j, 5) * 0.5, (hash(j, 7) - 0.5) * 0.8] },
-    { id: 'ms-rain', kind: 'tubes', material: 'thread', channel: 2, tint: '#9bc7e6', paths: Array.from({ length: 8 }, (_, k) => [[sq + k * 0.2 - 0.7, 2.3, 0.2], [sq + k * 0.2 - 0.8, GB + GH + 0.6, 0.2]]), thick: 0.008, g: 60 },
-    // the twin lenses: dichoptic apparent motion in one binocular chamber
-    { id: 'ms-lensL', kind: 'lens', material: 'glass', channel: 1, pos: [3.4, 1.0, 0], radius: 0.3, thick: 0.08, g: 60, from: 3 },
-    { id: 'ms-lensR', kind: 'lens', material: 'glass', channel: 1, pos: [4.1, 1.0, 0], radius: 0.3, thick: 0.08, g: 60, from: 3 },
-    { id: 'ms-glow', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffd27a', radius: 0.07, points: [[mix(3.4, 4.1, (l * 0.7) % 1), 0.3, 0.1]], g: 20, from: 3 },
-    ...slate('ms-slate', [1.6, 2.35, -0.8], [
-      { text: 'k_s = min(n_s, v p)', from: 0 },
-      { text: 'a_s = k_s / n_s   (equal total weight)', from: 1 },
-      { text: 'out_s = [a_s − a_(s+1)]+,  prefers v = n_s / p', from: 2 },
-    ], { h: 0.15 }),
+    { id: 'ms-squall', kind: 'cloud', material: 'smoke', body: false, g: 500, k: 0.7, points: (j) => [-2.3 + (hash(j, 3) - 0.5) * 2.4, 2.4 + hash(j, 5) * 0.5, (hash(j, 7) - 0.5) * 0.8] },
+    { id: 'ms-rain', kind: 'tubes', material: 'thread', channel: 2, tint: '#9bc7e6', paths: Array.from({ length: 8 }, (_, k) => [[sq + k * 0.2 - 0.7, 2.3, 0.2], [sq + k * 0.2 - 0.8, GB + GH + 0.6, 0.2]]), thick: 0.008, g: 60, float: 'rain falling from the squall' },
+    // the twin lenses (dichoptic apparent motion), each on its iron rod
+    { id: 'ms-eyeL-lens', kind: 'lens', material: 'glass', channel: 1, pos: [3.4, 1.0, 0], radius: 0.3, thick: 0.08, g: 60, from: 3 },
+    ...rod('ms-eyeL', [3.4, 0.71, -0.02], { from: 3 }),
+    { id: 'ms-eyeR-lens', kind: 'lens', material: 'glass', channel: 1, pos: [4.1, 1.0, 0], radius: 0.3, thick: 0.08, g: 60, from: 3 },
+    ...rod('ms-eyeR', [4.1, 0.71, -0.02], { from: 3 }),
+    { id: 'ms-glow', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffd27a', radius: 0.07, points: [[mix(3.4, 4.1, (l * 0.7) % 1), 1.0, 0.12]], g: 20, from: 3, float: 'the motion seen between the two eyes\' views: a percept, not a thing' },
+    ...slateUp('ms-slate', [1.0, 2.35, -0.8], [
+      { text: 'kₛ = min(nₛ, v p)', from: 0 },
+      { text: 'aₛ = kₛ / nₛ   (equal total weight)', from: 1 },
+      { text: 'outₛ = [aₛ − aₛ₊₁]⁺,  prefers v = nₛ / p', from: 2 },
+    ], { h: 0.17 }),
   ];
 }, (l, end) => {
   const { v, h } = levels(l);
   return [
-    ...GXS.map((x, i) => lab(`n${i}`, `n = ${V.WIDTHS[i]}: ${f2(l < 13 ? h[i] * 8 : l < 21.4 ? h[i] : h[i] / 1.6)}`, [x, GB - 0.3, 0.6], { tone: 'light', size: 'xs', alpha: end(1.0 + 0.2 * i) })),
-    lab('v', `squall speed v = ${v} · ${l < 13 ? 'unweighted' : l < 21.4 ? 'capped (1/n)' : 'capped and competing'}`, [-0.5, 3.1, 0], { tone: 'gold', size: 'sm', alpha: end(8.8) }),
-    lab('brk', 'gauges keep what they catch; cells leak and compete', [-0.5, -1.55, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
+    ...GXS.map((x, i) => lab(`n${i}`, `n = ${V.WIDTHS[i]}: ${f2(l < 13 ? h[i] * 8 : l < 21.4 ? h[i] : h[i] / 1.6)}`, [x, GB + 0.12 + GH + 0.75 + 0.38 * (i % 2), 0.3], { tone: 'light', size: 'xs', alpha: end(1.0 + 0.2 * i) })),
+    lab('v', `squall speed v = ${v} · ${l < 13 ? 'unweighted' : l < 21.4 ? 'capped (1/n)' : 'capped and competing'}`, [-0.5, 3.3, 0], { tone: 'gold', size: 'sm', alpha: end(8.8) }),
+    lab('brk', 'gauges keep what they catch; cells leak and compete', [-0.5, GB - 0.3, 0.8], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
     lab('mt', 'Gengerelli 1948: one eye, then the other: motion between them', [3.75, 1.6, 0.3], { tone: 'dim', size: 'xs', alpha: end(30.4) }),
   ];
 });
@@ -237,27 +251,38 @@ const scalesSet = set('ms', (l) => {
 // =============================================== line motion =============================================================
 const CX = -3.2; const XS = 1.6; // 1 cm = 1.6 world units from the candle
 const BEADS = Array.from({ length: 16 }, (_, i) => i * 0.25);
+const RACK0 = CX - 0.12; const RACK1 = CX + 4 * XS + 0.12; const FRX = 4.1; // the rack's posts; the sliding frame's centre
 const lineSet = set('lm', (l) => {
   const tt = 3.2 * clamp01((l - 13.0) / 8); const spread = clamp01((l - 21.6) / 3.5);
   return [
     floor('lm-floor', { size: [12, 0.06, 5] }),
     { id: 'lm-candle', kind: 'bar', material: 'wax', channel: 2, tint: '#efe2c4', a: [CX - 0.5, FY, 0], b: [CX - 0.5, FY + 1.2, 0], thick: 0.1, g: 60 },
     { id: 'lm-fl', kind: 'cloud', material: 'fire', body: false, g: 200, k: 1.2, points: (j) => [CX - 0.5 + (hash(j, 3) - 0.5) * 0.1, FY + 1.25 + hash(j, 5) * 0.3, (hash(j, 7) - 0.5) * 0.1] },
-    { id: 'lm-thread', kind: 'tubes', material: 'thread', channel: 1, paths: [[[CX, 0.2, 0], [CX + 4.0 * XS, 0.2, 0]]], thick: 0.012, g: 60 },
+    // a wooden rack: two posts carry the thread of beads and, below it, the ruler with its ticks
+    ...[RACK0, RACK1].flatMap((x, i) => [
+      { id: `lm-rack-post${'LR'[i]}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FT, -0.08], b: [x, 0.32, -0.08], thick: 0.035, g: 18 },
+      { id: `lm-rack-foot${'LR'[i]}`, kind: 'slab', material: 'wood', channel: 1, pos: [x, FT + 0.025, -0.02], size: [0.1, 0.05, 0.5], g: 12 },
+    ]),
+    { id: 'lm-rack-thread', kind: 'tubes', material: 'thread', channel: 1, paths: [[[RACK0, 0.2, 0], [RACK1, 0.2, 0]]], thick: 0.012, g: 60 },
     ...BEADS.map((x, i) => {
       const t = M.lineMotion().time(x); const melted = Number.isFinite(t) ? tt >= t : spread * 4 >= x;
-      return { id: `lm-b${i}`, kind: 'disc', material: 'wax', channel: 2, tint: melted ? '#f2c54a' : '#d8cbb0', pos: [CX + x * XS, 0.2, 0.02], radius: melted ? 0.1 : 0.07, thick: 0.06, g: 30 };
+      return { id: `lm-b${i}`, kind: 'disc', material: 'wax', channel: 2, tint: melted ? '#f2c54a' : '#d8cbb0', pos: [CX + x * XS, 0.2, 0.06], radius: melted ? 0.1 : 0.07, thick: 0.06, g: 30 };
     }),
     { id: 'lm-stall', kind: 'bar', material: 'rust', channel: 3, a: [CX + V.LINE.reach * XS, -0.2, 0.05], b: [CX + V.LINE.reach * XS, 0.6, 0.05], thick: 0.015, g: 20, from: 1 },
-    { id: 'lm-ruler', kind: 'bar', material: 'chalk', channel: 1, a: [CX, -0.45, 0], b: [CX + 4 * XS, -0.45, 0], thick: 0.02, g: 40 },
-    ...[0, 1, 2, 3, 4].map((c) => ({ id: `lm-t${c}`, kind: 'bar', material: 'chalk', channel: 1, a: [CX + c * XS, -0.55, 0], b: [CX + c * XS, -0.35, 0], thick: 0.012, g: 8 })),
-    curve('lm-a', (x) => 0.6 + 0.5 * Math.exp(-(x * x) / 2), { x0: 0, x1: 4, n: 40, map: (x, y) => [CX + x * XS, FY + 0.2 + y * 1.0, -0.3], material: 'brass', thick: 0.02, from: 1 }),
-    { id: 'lm-th', kind: 'bar', material: 'chalk', channel: 2, a: [CX, FY + 0.2 + 0.8, -0.3], b: [CX + 4 * XS, FY + 0.2 + 0.8, -0.3], thick: 0.01, g: 30, from: 1 },
-    // induced motion: a dot on a sliding frame; the gain multiplies the dot and leaves the paper blank
-    { id: 'lm-frame', kind: 'slab', material: 'stone', channel: 1, tint: '#cfc8b8', pos: [2.9 + 0.3 * Math.sin(l), 1.65, -0.4], size: [1.4, 0.9, 0.04], g: 60, from: 3 },
-    { id: 'lm-dot', kind: 'cloud', material: 'salt', body: false, g: 160, k: 1.2, from: 3, points: (j) => [2.9 + (hash(j, 3) - 0.5) * 0.1, 1.65 + (hash(j, 5) - 0.5) * 0.1, -0.3] },
-    ...slate('lm-slate', [0.6, 1.85, -0.8], [
-      { text: 'dv/dt = −v + 0.6 + 0.5 e^(−x²/2);  θ = 0.8', from: 1 },
+    { id: 'lm-rack-ruler', kind: 'bar', material: 'chalk', channel: 1, a: [RACK0, -0.45, 0], b: [RACK1, -0.45, 0], thick: 0.02, g: 40 },
+    ...[0, 1, 2, 3, 4].map((c) => ({ id: `lm-rack-t${c}`, kind: 'bar', material: 'chalk', channel: 1, a: [CX + c * XS, -0.55, 0.01], b: [CX + c * XS, -0.35, 0.01], thick: 0.012, g: 8 })),
+    { ...curve('lm-a', (x) => 0.6 + 0.5 * Math.exp(-(x * x) / 2), { x0: 0, x1: 4, n: 40, map: (x, y) => [CX + x * XS, FY + y * 1.0, -0.3], material: 'brass', thick: 0.02, from: 1 }), float: 'a plotted profile: attention against distance from the cue' },
+    { id: 'lm-th', kind: 'bar', material: 'chalk', channel: 2, a: [CX, FY + 0.8, -0.3], b: [CX + 4 * XS, FY + 0.8, -0.3], thick: 0.01, g: 30, from: 1, float: 'the threshold line of the plotted profile' },
+    // induced motion: a dot on a frame sliding along a rail on two posts; the gain multiplies the dot and leaves the paper blank
+    { id: 'lm-frame', kind: 'slab', material: 'stone', channel: 1, tint: '#cfc8b8', pos: [FRX + 0.3 * Math.sin(l), 1.65, -0.4], size: [1.4, 0.9, 0.04], g: 60, from: 3 },
+    { id: 'lm-rail-bar', kind: 'bar', material: 'wood', channel: 1, a: [FRX - 0.95, 1.175, -0.4], b: [FRX + 0.95, 1.175, -0.4], thick: 0.025, g: 20, from: 3 },
+    ...[FRX - 0.95, FRX + 0.95].flatMap((x, i) => [
+      { id: `lm-rail-post${'LR'[i]}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FT, -0.46], b: [x, 1.2, -0.46], thick: 0.035, g: 18, from: 3 },
+      { id: `lm-rail-foot${'LR'[i]}`, kind: 'slab', material: 'wood', channel: 1, pos: [x, FT + 0.025, -0.4], size: [0.1, 0.05, 0.4], g: 12, from: 3 },
+    ]),
+    { id: 'lm-dot', kind: 'cloud', material: 'salt', body: false, g: 160, k: 1.2, from: 3, points: (j) => [FRX + 0.3 * Math.sin(l) + (hash(j, 3) - 0.5) * 0.1, 1.65 + (hash(j, 5) - 0.5) * 0.1, -0.33] },
+    ...slateUp('lm-slate', [0.6, 1.85, -0.8], [
+      { text: 'dv/dt = −v + 0.6 + 0.5 exp(−x²/2);  θ = 0.8', from: 1 },
       { text: `reach √(2 ln 2.5) = ${f3(V.LINE.reach)} cm`, from: 1 },
       { text: `t = ${V.LINE_T.slice(0, 3).map(f3).join(', ')}, never  (x = 0, 0.5, 1, 1.5)`, from: 1 },
       { text: `gain × activity: 1.5 × 0 = ${f1(V.INDUCED[0])};  1.5 × 0.4 = ${f1(V.INDUCED[1])}`, from: 3 },
@@ -265,13 +290,14 @@ const lineSet = set('lm', (l) => {
   ];
 }, (l, end) => [
   lab('cue', 'cue dot', [CX - 0.5, FY + 1.8, 0.3], { tone: 'light', size: 'xs', alpha: end(1.0) }),
-  lab('st', `the spotlight stalls at ${f3(V.LINE.reach)} cm`, [CX + V.LINE.reach * XS, 0.8, 0.3], { tone: 'ember', size: 'xs', alpha: end(13.4) }),
-  lab('ru', '0 · 1 · 2 · 3 · 4 cm', [CX + 2 * XS, -0.8, 0.4], { tone: 'dim', size: 'xs', alpha: end(1.4) }),
-  lab('gr', 'grouping spreads along the bar', [CX + 3 * XS, 0.55, 0.3], { tone: 'gold', size: 'xs', alpha: end(21.8) }),
+  lab('st', `the spotlight stalls at ${f3(V.LINE.reach)} cm`, [CX + V.LINE.reach * XS, 0.9, 0.3], { tone: 'ember', size: 'xs', alpha: end(13.4) }),
+  lab('ru', '0 · 1 · 2 · 3 · 4 cm', [CX + 2 * XS, -0.78, 0.4], { tone: 'dim', size: 'xs', alpha: end(1.4) }),
+  lab('gr', 'grouping spreads along the bar', [CX + 3 * XS, 0.5, 0.3], { tone: 'gold', size: 'xs', alpha: end(21.8) }),
   lab('brk', 'a candle would warm bare thread too; attention only multiplies', [0.6, -1.55, 1.0], { tone: 'dim', size: 'xs', alpha: end(30.2) }),
 ]);
 
 // =============================================== slow time (three steps share one set) ==================================
+const HGX = 3.6; const HGH = 2.2; // the hourglass's foot and height
 const LENS = [8, 14, 20]; const RYS = [1.1, 0.2, -0.7]; const UX = 0.3; // world units per line unit
 const tSlow = (l) => 0.167 * clamp01((l - 9.0) / 9.0);
 function ribbons(id, t, { capturedTint = '#f2c54a' } = {}) {
@@ -289,14 +315,16 @@ const slowSet = (step) => set(`st${step}`, (l) => {
   const t = tSlow(l); const shut = t >= 0.167 - 1e-9;
   return [
     floor(`st${step}-floor`, { size: [12, 0.06, 5] }),
+    // the ribbons are pinned to a framed board on its own legs
+    ...board(`st${step}-rib`, { pos: [-0.6, 0.2, -0.1], size: [6.6, 2.5], floorY: FT }).pieces,
     ...ribbons(`st${step}`, t),
-    // the hourglass: two glass lenses and the sand between them
-    { id: `st${step}-hgT`, kind: 'lens', material: 'glass', channel: 1, pos: [3.4, 0.9, 0], radius: 0.38, thick: 0.4, rot: [Math.PI / 2, 0, 0], g: 60 },
-    { id: `st${step}-hgB`, kind: 'lens', material: 'glass', channel: 1, pos: [3.4, -0.1, 0], radius: 0.38, thick: 0.4, rot: [Math.PI / 2, 0, 0], g: 60 },
-    { id: `st${step}-sand`, kind: 'cloud', material: 'sand', body: false, g: 400, k: 1, points: (j) => { const u = hash(j, 3); return u < 0.5 ? [3.4 + (hash(j, 5) - 0.5) * 0.4, 0.8 + hash(j, 7) * 0.2, (hash(j, 9) - 0.5) * 0.3] : u < 0.6 ? [3.4, 0.4 + hash(j, 11) * 0.3, 0] : [3.4 + (hash(j, 5) - 0.5) * 0.5, -0.25 + hash(j, 7) * 0.15, (hash(j, 9) - 0.5) * 0.3]; } },
-    { id: `st${step}-shut`, kind: 'slab', material: 'iron', channel: 3, pos: [-1.0, shut ? 2.0 : 3.0, 0.35], size: [7.4, 0.08, 0.06], g: 60, from: 1 },
+    // the hourglass (props): the share of the 167 ms that has run is the share of its sand that has fallen
+    ...hourglass(`st${step}-hg`, { foot: [HGX, FT, 0], height: HGH, done: t / 0.167 }).pieces,
+    // the shutter that closes the view at 167 ms: an iron bar sliding down between two posts
+    { id: `st${step}-gate-bar`, kind: 'slab', material: 'iron', channel: 3, pos: [-1.0, shut ? 2.0 : 3.0, 0.35], size: [7.4, 0.08, 0.06], g: 60, from: 1 },
+    ...[-4.75, 2.75].map((x, i) => ({ id: `st${step}-gate-post${'LR'[i]}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FT, 0.35], b: [x, 3.15, 0.35], thick: 0.035, g: 20, from: 1 })),
     ...(step === 2 ? [curve('st2-pen', (x) => 0.4 * Math.exp(-x / 0.06) * Math.sin(x * 40) - 0.3 * Math.exp(-x / 0.08), { x0: 0, x1: 0.3, n: 40, map: (x, y) => [-3.6 + x * 12, -1.5 + y, 0.2], material: 'iron', thick: 0.015, from: 1 })] : []),
-    ...slate(`st${step}-slate`, [-1.0, 2.55, -0.8], step === 1 ? [
+    ...slateUp(`st${step}-slate`, [-1.0, 2.55, -0.8], step === 1 ? [
       { text: `per end: min(L/2, r t/τ);  at 167 ms: ${f2(F20.perEnd)}`, from: 1 },
       { text: `uncaptured at 167 ms: ${FR.map((f) => f1(f.uncaptured)).join(', ')}  (L = ${LENS.join(', ')})`, from: 2 },
     ] : step === 2 ? [
@@ -310,8 +338,8 @@ const slowSet = (step) => set(`st${step}`, (l) => {
 }, (l, end) => {
   const t = tSlow(l);
   return [
-    lab('t', `t = ${ms(t, 0)} ms`, [3.4, 1.55, 0.3], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
-    ...LENS.map((L, k) => lab(`L${k}`, `L = ${L}`, [-L * UX / 2 - 1.1, RYS[k], 0.3], { tone: 'light', size: 'xs', alpha: end(1.0 + 0.2 * k) })),
+    lab('t', `t = ${ms(t, 0)} ms`, [HGX, FT + HGH + 0.3, 0.3], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
+    ...LENS.map((L, k) => lab(`L${k}`, `L = ${L}`, [-L * UX / 2 - 1.3, RYS[k], 0.3], { tone: 'light', size: 'xs', alpha: end(1.0 + 0.2 * k) })),
     lab('brk', step === 1 ? 'pinches are counted; the loop runs continuously' : step === 2 ? 'a pen trace: early pursuit (our sketch of the stated finding)' : 'larger fields, larger r; slower cycles, larger τ', [-1.0, -1.45, 1.0], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
   ];
 });

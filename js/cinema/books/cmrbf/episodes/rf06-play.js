@@ -26,7 +26,7 @@ const at = (t, pos, look, span = 11.5) => ({ at: t, pos, look, span });
 /** A phone framing arrives this long after its caption starts: once the thing it frames has gathered and settled. */
 export const ARRIVE = 1.2;
 /** What a phone frames at each caption: o (the object), p (a second object) or s (the slate), one letter per beat. */
-const PD = fr([-3.05, -1.8, 0.55], 5.2); const LOOPS = fr([0.45, -1.55, 0.95], 3.4); const SILL = fr([0.65, -1.3, 1.1], 3.4);
+const PD = fr([-3.05, -1.8, 0.55], 5.2); const LOOPS = fr([0.45, -1.55, 0.95], 3.4); const SILL = fr([-0.3, -1.3, 2.0], 3.2);
 const BENCH = fr([-3.1, -0.55, 0.3], 4.6); const TRAY = fr([-3.85, -0.85, 0.2], 3.8); const RING = fr([-3.0, -1.6, -0.2], 4.9);
 export const OBJ = Object.freeze({
   stones: { o: PD }, scale: { o: PD, p: SILL }, chain: { o: PD }, axioms: { o: PD, p: LOOPS }, triangle: { o: PD },

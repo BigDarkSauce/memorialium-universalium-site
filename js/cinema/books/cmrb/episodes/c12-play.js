@@ -14,6 +14,7 @@
  */
 import { indexOf, part } from '../../../dive-kit.js';
 import * as V from './c12-values.js';
+import { phonedAt } from './c12-kit.js';
 
 const { f1, f2, f3, vec, ms } = V;
 const at = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
@@ -37,7 +38,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 24.4, say: 'Opponents: an orientation against its perpendicular, a direction against its reverse.' },
         { at: 28.0, say: `Our dipole: input on, net ${f2(V.MAE.net)}; off, rebound ${f2(V.MAE.rebound)}.` },
       ],
-      camera: [at(0, [0.0, 2.4, 11.0], [0.0, 0.0, 0], 10.5), at(16, [0.6, 1.6, 10.4], [0.4, -0.1, 0], 10), at(32, [-0.6, 0.9, 10.4], [-0.6, 0.1, 0], 10)],
+      camera: phonedAt([at(0, [0.0, 2.4, 11.0], [0.0, 0.0, 0], 10.5), at(16, [0.6, 1.6, 10.4], [0.4, -0.1, 0], 10), at(32, [-0.6, 0.9, 10.4], [-0.6, 0.1, 0], 10)], [[0, [-2.2, 0.0, 0], 4.6], [5.2, [0.3, 1.2, -0.4], 6.6], [13.2, [3.4, -0.3, 0.3], 3.8], [17.2, [0.3, -0.15, 0.3], 4.4], [25.2, [-1.15, -1.0, 1.1], 3.6], [28.8, [0.3, 1.6, -0.8], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 16.6, dur: 1.2, stagger: 0.3 }, { at: 24.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our dipole: A = B = 1, tonic J = 1, input I = 2', up: 0.86 },
     },
@@ -53,7 +54,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.6, say: `Our 3 : 1 pole: its long sides carry ${f1(V.POLE_RATIO)} times the terminators.` },
         { at: 29.2, say: 'The stripes take the long axis: most ends capture them.' },
       ],
-      camera: [at(0, [-1.4, 0.7, 9.8], [-1.4, 0.3, 0], 9.5), at(14, [0.0, 0.7, 10.8], [0.0, 0.3, 0], 10), at(32, [0.8, 0.7, 10.6], [0.6, 0.3, 0], 10)],
+      camera: phonedAt([at(0, [-1.4, 0.7, 9.8], [-1.4, 0.3, 0], 9.5), at(14, [0.0, 0.7, 10.8], [0.0, 0.3, 0], 10), at(32, [0.8, 0.7, 10.6], [0.6, 0.3, 0], 10)], [[0, [-3.0, 0.6, 0], 3.6], [5.4, [-0.1, 1.85, -0.8], 6.2], [13.8, [-2.7, -0.8, 0.05], 3.4], [18.0, [-0.1, 1.85, -0.8], 6.2], [22.2, [2.9, 0.1, 0], 4.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our pole: 1 wide, 3 tall, stripes at 45°', up: 0.86 },
     },
@@ -70,7 +71,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 29.8, say: `Our G-wave reaches the midpoint at ${ms(V.T_HALF)} ms, whatever the distance.`, concept: 'G-wave' },
         { at: 34.0, say: 'Your turn: push the dunes apart, and widen them.' },
       ],
-      camera: [at(0, [0.4, 1.2, 10.0], [0.2, -0.2, 0], 9.5), at(6, [0.0, 1.8, 9.6], [0.0, -0.6, 0], 9.5), at(28, [0.0, 1.6, 9.8], [0.0, -0.5, 0], 9.5), at(38, [0.4, 1.4, 9.8], [0.4, -0.5, 0], 9.5)],
+      camera: phonedAt([at(0, [0.4, 1.2, 10.0], [0.2, -0.2, 0], 9.5), at(6, [0.0, 1.8, 9.6], [0.0, -0.6, 0], 9.5), at(28, [0.0, 1.6, 9.8], [0.0, -0.5, 0], 9.5), at(38, [0.4, 1.4, 9.8], [0.4, -0.5, 0], 9.5)], [[0, [0.0, -1.0, 0], 3.8], [18.0, [3.9, 0.4, -0.7], 5.0], [22.2, [0.0, -1.0, 0], 3.8], [30.6, [-0.6, -1.0, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.4, dur: 1.2, stagger: 0.3 }, { at: 30.0, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our G-wave: K = 1, toy weights with τ = 100 ms', up: 0.86 },
       hold: { at: 37.0, id: 'two-dunes' },
@@ -86,7 +87,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: `A shift of ${f1(V.SQUARE_SHIFT)} K, under 2K: one summit glides. A double illusion.` },
         { at: 25.6, say: 'Korte\'s laws and Ternus displays fall to the same machinery.', concept: 'Korte\'s laws and Ternus displays' },
       ],
-      camera: [at(0, [-0.6, 1.1, 9.6], [-0.6, 0.0, 0], 9), at(5, [-1.4, 1.0, 9.0], [-1.4, 0.4, 0], 9), at(13, [0.0, 1.0, 10.2], [0.0, 0.0, 0], 10), at(30, [0.6, 0.8, 9.8], [0.4, -0.2, 0], 10)],
+      camera: phonedAt([at(0, [-0.6, 1.1, 9.6], [-0.6, 0.0, 0], 9), at(5, [-1.4, 1.0, 9.0], [-1.4, 0.4, 0], 9), at(13, [0.0, 1.0, 10.2], [0.0, 0.0, 0], 10), at(30, [0.6, 0.8, 9.8], [0.4, -0.2, 0], 10)], [[0, [-2.25, 0.9, 0], 4.6], [5.4, [-2.2, -0.2, 0.3], 5.0], [14.2, [1.6, 0.2, 0], 4.4], [22.2, [1.4, -0.9, 0.3], 4.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.4, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our frames: four discs, eight lines; shift 1.5 K', up: 0.86 },
     },
@@ -102,7 +103,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.2, say: `Ends and middle weighed equally at 45°: ${f3(V.TILT_SPEED[2])} v.` },
         { at: 29.4, say: 'Longer lines capture slower, so a brief view looks slower.' },
       ],
-      camera: [at(0, [-0.6, 0.8, 9.6], [-0.6, 0.2, 0], 9.5), at(5, [-1.4, 0.8, 9.4], [-1.4, 0.2, 0], 9.5), at(19, [0.0, 0.8, 10.2], [0.0, 0.2, 0], 10), at(29, [1.4, 0.8, 9.6], [1.4, 0.1, 0], 9.5), at(34, [0.8, 0.8, 9.8], [0.6, 0.1, 0], 9.5)],
+      camera: phonedAt([at(0, [-0.6, 0.8, 9.6], [-0.6, 0.2, 0], 9.5), at(5, [-1.4, 0.8, 9.4], [-1.4, 0.2, 0], 9.5), at(19, [0.0, 0.8, 10.2], [0.0, 0.2, 0], 10), at(29, [1.4, 0.8, 9.6], [1.4, 0.1, 0], 9.5), at(34, [0.8, 0.8, 9.8], [0.6, 0.1, 0], 9.5)], [[0, [-2.6, 0.2, 0], 3.6], [9.2, [0.2, 2.2, -0.6], 6.0], [13.4, [-2.4, -1.0, 0.3], 3.8], [17.6, [-2.6, 0.2, 0], 3.6], [22.4, [0.9, 0.6, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 8.6, dur: 1.2, stagger: 0.3 }, { at: 21.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our plaid: normals ±45°, speeds 1; equal weights', up: 0.86 },
     },
@@ -118,7 +119,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 24.4, say: 'Each true arrow keeps its speed label: feedback chooses, never repaints.' },
         { at: 28.4, say: `Empty ribbon stays empty: 1.5 × 0 = ${f1(V.M.modulate(1.5, 0))}.` },
       ],
-      camera: [at(0, [0.0, 0.6, 9.0], [0.0, 0.0, 0], 10), at(16, [0.0, 1.4, 9.8], [0.0, 0.0, 0], 10), at(32, [0.0, 1.8, 10.4], [0.0, 0.0, 0], 10.5)],
+      camera: phonedAt([at(0, [0.0, 0.6, 9.0], [0.0, 0.0, 0], 10), at(16, [0.0, 1.4, 9.8], [0.0, 0.0, 0], 10), at(32, [0.0, 1.8, 10.4], [0.0, 0.0, 0], 10.5)], [[0, [0.0, -0.2, 0], 9.6], [5.2, [0.0, 1.95, -0.6], 5.6], [13.2, [0.0, -0.2, 0], 9.6], [21.2, [3.0, -0.6, 0.3], 4.2], [25.2, [0.0, -0.2, 0], 9.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 12.6, dur: 1.0, stagger: 0.3 }, { at: 24.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our loop: 20 positions, gain 1.5, margin 0.25', up: 0.86 },
     },
@@ -134,7 +135,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 24.4, say: 'MST feeds LIP, which chooses an eye movement: MODE.', concept: 'MODE decisions' },
         { at: 28.4, say: 'Seeing motion consciously needs this resonance, V1 feedback, and more.' },
       ],
-      camera: [at(0, [0.0, 1.2, 10.2], [0.0, 0.2, 0], 10), at(16, [0.8, 1.4, 10.4], [0.2, 0.2, 0], 10), at(32, [0.0, 1.6, 11.0], [0.0, 0.3, 0], 10.5)],
+      camera: phonedAt([at(0, [0.0, 1.2, 10.2], [0.0, 0.2, 0], 10), at(16, [0.8, 1.4, 10.4], [0.2, 0.2, 0], 10), at(32, [0.0, 1.6, 11.0], [0.0, 0.3, 0], 10.5)], [[0, [0.0, 0.5, -0.3], 5.8], [21.4, [-3.0, 1.0, -0.6], 3.6], [25.2, [3.0, 1.0, -0.4], 3.6], [29.2, [0.0, 0.5, -0.3], 5.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 12.6, dur: 1.2, stagger: 0.3 }, { at: 20.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our rule: a = b (1 + 0.5 t) / (1 + c)', up: 0.86 },
     },
@@ -147,7 +148,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 13.0, say: 'Ground: the ends, then MST\'s choice, spread cycle by cycle.' },
         { at: 17.4, say: 'Next: c13, tracking, heading and steering.' },
       ],
-      camera: [at(0, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 9.5), at(22, [0.0, 1.4, 11.0], [0.0, 0.2, 0], 10)],
+      camera: phonedAt([at(0, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 9.5), at(22, [0.0, 1.4, 11.0], [0.0, 0.2, 0], 10)], [[0, [0.0, 0.3, 0], 5.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],

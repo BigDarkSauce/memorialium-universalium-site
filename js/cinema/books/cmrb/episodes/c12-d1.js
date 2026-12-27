@@ -11,12 +11,19 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c12-values.js';
-import { floor, slate, strike, FY, set, lab, win, every, grid, clamp01, mix, dune, ridge, gw, needle, arrow, curve, trace, gauge } from './c12-kit.js';
+import { floor, strike, FY, ownSet as set, lab, win, every, grid, clamp01, mix, dune, ridge, gw, needle, arrow, curve, trace, gauge, slateUp as slate, easel, rod, cam, phonedAt, FT } from './c12-kit.js';
 import { kernel } from '../../../../core/cmrb/gwave.js';
 
 const { f1, f2, f3, ms } = V;
 const W = V.W;
-const at = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
+/** A dark chalk board on a wooden easel (a plotted figure is drawn on its face): centre (cx, cy), size w × h, face at z. */
+const chalkBoard = (id, cx, cy, w, h, z, { from, to } = {}) => {
+  const t = { ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) };
+  return [
+    { id: `${id}-face`, kind: 'slab', material: 'stone', channel: 1, tint: '#24222a', pos: [cx, cy, z], size: [w, h, 0.05], g: 140, k: 0.4, ...t },
+    ...easel(`${id}-ez`, { x: [cx - w / 2, cx + w / 2], y: [cy - h / 2, cy + h / 2], z, d: 0.05, floorY: FT, from, to }),
+  ];
+};
 const PK = V.PEAKS_15; const R = V.SCALE_ROWS;
 const MODEL = { up: 0.86 };
 
@@ -36,7 +43,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'Part two: each cell spreads its activity as a Gaussian, g(w).' },
         { at: 29.0, say: 'Part three: a competition picks the summit of the sum.' },
       ],
-      camera: [at(0, [0.0, 0.9, 9.8], [0.0, 0.1, 0]), at(32, [0.4, 1.0, 9.6], [0.3, 0.1, 0])],
+      camera: phonedAt([cam(0, [0.0, 0.9, 9.8], [0.0, 0.1, 0]), cam(32, [0.4, 1.0, 9.6], [0.3, 0.1, 0])], [[0, [-1.9, -0.2, 0], 4.8], [4.6, [2.6, 0.75, -0.6], 4.8], [8.8, [-1.9, -0.2, 0], 4.8], [21.4, [2.6, 0.75, -0.6], 4.8], [25.6, [2.6, 0.2, -0.2], 4.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.0, stagger: 0.3 }, { at: 13.2, dur: 1.0, stagger: 0.3 }, { at: 21.6, dur: 1.0, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our cell: A = 10/s, I = 1, flash T = 50 ms', ...MODEL },
     },
@@ -50,7 +57,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'A single flash sends out no wave.' },
         { at: 20.6, say: 'No sand is carried: grains rise and settle in place.' },
       ],
-      camera: [at(0, [0.0, 0.6, 9.2], [0.0, -0.4, 0], 9), at(24, [0.6, 0.8, 9.4], [0.3, -0.4, 0], 9)],
+      camera: phonedAt([cam(0, [0.0, 0.6, 9.2], [0.0, -0.4, 0], 9), cam(24, [0.6, 0.8, 9.4], [0.3, -0.4, 0], 9)], [[0, [-1.0, -0.6, 0], 5.4], [4.6, [2.9, 0.9, -0.6], 4.6], [8.8, [-1.0, -0.6, 0], 5.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.0, stagger: 0.3 }, { at: 17.4, dur: 1.0, stagger: 0.3 }],
       model: { text: 'our cell: A = 10/s, I = 1, T = 50 ms; K = 1', ...MODEL },
     },
@@ -65,7 +72,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: `Then ${f2(PK[4])}, ${f2(PK[5])}, ${f2(PK[6])} by 90, 120, 200 ms: a glide.` },
         { at: 25.6, say: 'The kernel never travels; only the two weights change.' },
       ],
-      camera: [at(0, [0.0, 0.6, 9.2], [0.0, -0.4, 0], 9), at(30, [0.5, 0.8, 9.4], [0.4, -0.4, 0], 9)],
+      camera: phonedAt([cam(0, [0.0, 0.6, 9.2], [0.0, -0.4, 0], 9), cam(30, [0.5, 0.8, 9.4], [0.4, -0.4, 0], 9)], [[0, [-0.2, -0.9, 0], 5.4], [4.6, [0.6, 1.95, -0.7], 4.6], [13.0, [0.4, -0.5, 0], 6.6], [25.6, [-0.2, -0.9, 0], 5.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.0, stagger: 0.3 }, { at: 13.2, dur: 1.0, stagger: 0.3 }],
       model: { text: 'our weights: τ = 100 ms; L = 1.5, K = 1', ...MODEL },
     },
@@ -83,7 +90,7 @@ export const PLAY = Object.freeze({
         { at: 34.0, say: `At equal heights the summit leaps from ${f2(V.LEAP.from)} to ${f2(V.LEAP.to)}.` },
         { at: 38.2, say: 'The book says larger K narrows the kernel; K is its width.' },
       ],
-      camera: [at(0, [0.0, 0.9, 10.2], [0.0, 0.1, 0], 10), at(25, [0.0, 0.7, 10.0], [0.0, -0.1, 0], 10), at(44, [0.3, 0.8, 10.2], [0.2, 0.0, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 0.9, 10.2], [0.0, 0.1, 0], 10), cam(25, [0.0, 0.7, 10.0], [0.0, -0.1, 0], 10), cam(44, [0.3, 0.8, 10.2], [0.2, 0.0, 0], 10)], [[0, [0.9, 1.75, -0.7], 5.6], [21.4, [2.3, -0.8, 0], 4.2], [25.6, [-2.6, -1.0, 0], 4.8], [38.2, [0.9, 1.75, -0.7], 5.6]]),
       shots: [
         { at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 },
         { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }, { at: 34.2, dur: 1.0, stagger: 0.2 }, { at: 38.4, dur: 1.0, stagger: 0.2 },
@@ -103,7 +110,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: `Midpoint speeds ${V.MID_SPEED.map(f1).join(', ')} per second, for L = 0.5 to 1.9.` },
         { at: 34.0, say: 'Farther flashes, faster summit, same time: the speed half of Motion ESP.' },
       ],
-      camera: [at(0, [0.0, 0.8, 10.4], [0.0, 0.0, 0], 10), at(38, [0.4, 0.9, 10.4], [0.2, 0.0, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 0.8, 10.4], [0.0, 0.0, 0], 10), cam(38, [0.4, 0.9, 10.4], [0.2, 0.0, 0], 10)], [[0, [2.2, 0.85, -0.7], 4.6], [4.6, [-2.3, 0.2, 0], 5.4], [13.0, [2.2, 0.85, -0.7], 4.6], [34.0, [-2.3, 0.2, 0], 5.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }, { at: 30.0, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our flash cell: A = 10/s, T = 50 ms; τ = 100 ms', ...MODEL },
     },
@@ -118,7 +125,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'The book says they stay superimposed; they meet only at 0, L/2 and L.' },
         { at: 25.6, say: 'Meeting at the midpoint still keeps every scale in step there.' },
       ],
-      camera: [at(0, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 10), at(30, [0.3, 1.1, 10.2], [0.2, 0.0, 0], 10)],
+      camera: phonedAt([cam(0, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 10), cam(30, [0.3, 1.1, 10.2], [0.2, 0.0, 0], 10)], [[0, [-1.2, -1.0, 0], 6.4], [8.8, [2.9, 1.7, -0.8], 4.6], [13.0, [-1.2, -1.0, 0], 6.4], [17.2, [2.9, 1.7, -0.8], 4.6], [25.6, [-1.2, -1.0, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }],
       model: { text: `our widths ${V.SCALES.join(', ')}; L = ${f1(V.SCALE_L)}; τ = 100 ms`, ...MODEL },
     },
@@ -247,6 +254,7 @@ const sm1Set = set('s1', (l) => {
   const tm = tmOf(l); const x = V.C.flashCell(tm, V.FLASH); const lit = tm > 0 && tm < V.FLASH.T;
   return [
     floor('s1-floor', { size: [12, 0.06, 5] }),
+    ...chalkBoard('s1-board', PL.x0 + 1.55, PL.y0 + 1.0, 3.8, 2.6, -0.06),
     { id: 's1-axis', kind: 'bar', material: 'chalk', channel: 1, a: [PL.x0, PL.y0, 0], b: [PL.x0 + 3.2, PL.y0, 0], thick: 0.015, g: 40 },
     { id: 's1-yax', kind: 'bar', material: 'chalk', channel: 1, a: [PL.x0, PL.y0, 0], b: [PL.x0, PL.y0 + 2.4, 0], thick: 0.015, g: 30 },
     { id: 's1-flash', kind: 'bar', material: 'gold', channel: 2, tint: '#ffb04a', a: [PL.x0, PL.y0 - 0.2, 0], b: [PL.x0 + V.FLASH.T * PL.sx, PL.y0 - 0.2, 0], thick: 0.05, g: 30 },
@@ -254,7 +262,7 @@ const sm1Set = set('s1', (l) => {
     // the wax column: its height is x(t)
     { id: 's1-dish', kind: 'disc', material: 'brass', channel: 1, pos: [0.0, FY + 0.03, 0.3], rot: [Math.PI / 2, 0, 0], radius: 0.3, thick: 0.05, g: 40 },
     { id: 's1-wax', kind: 'bar', material: 'wax', channel: 2, tint: '#e8d6b0', a: [0.0, FY + 0.06, 0.3], b: [0.0, FY + 0.06 + Math.max(0.03, x * PL.sy), 0.3], thick: 0.16, g: 80 },
-    { id: 's1-glow', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.09, points: [[0.0, FY + 0.2 + x * PL.sy, 0.3]], g: 20, alpha: lit ? 1 : 0.03 },
+    { id: 's1-glow', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.09, points: [[0.0, FY + 0.06 + Math.max(0.03, x * PL.sy) + 0.03, 0.3]], g: 20, alpha: lit ? 1 : 0.03 },
     // the printed timing struck through, the reading the theorem needs
     ...slate('s1-slate', [2.6, 0.75, -0.6], [
       { text: 'dx/dt = −A x + I', from: 0 },
@@ -264,14 +272,14 @@ const sm1Set = set('s1', (l) => {
       { text: 'needed:  flash 2 starts at T + ISI', from: 3 },
       { text: 'g(w) = exp(−w² / 2K²)', from: 4 },
     ], { h: 0.17 }),
-    strike('s1-strike', [2.6, 0.75 + (2.5 - 3) * 0.17 * 1.55, -0.6 + 0.06 + 0.12], 'printed: flash 2 starts at I', 0.17, { from: 3 }),
+    strike('s1-slate-strike', [2.6, 0.75 + (2.5 - 3) * 0.17 * 1.55, -0.6 + 0.06 + 0.12], 'printed: flash 2 starts at I', 0.17, { from: 3 }),
     dune('s1-dune', 2.6, 0.5, 0.5, { s: 1, y0: FY + 0.05, z: 0.6, g: 300, from: 4 }),
   ];
 }, (l, end) => {
   const tm = tmOf(l); const x = V.C.flashCell(tm, V.FLASH);
   return [
-    lab('t', `model t = ${ms(tm, 0)} ms · x = ${f3(x)}`, [-2.2, 1.35, 0.3], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
-    lab('fl', 'the flash: 50 ms', [PL.x0 + 0.3, PL.y0 - 0.45, 0.3], { tone: 'light', size: 'xs', alpha: end(1.2) }),
+    lab('t', `model t = ${ms(tm, 0)} ms · x = ${f3(x)}`, [-2.2, 1.35, 0.3], { tone: 'gold', size: 'sm', alpha: win(l, 9.2, 9.8, 21.0, 21.4) }),
+    lab('fl', 'the flash: 50 ms', [PL.x0 + 1.4, PL.y0 - 0.2, 0.3], { tone: 'light', size: 'xs', alpha: Math.max(win(l, 1.2, 1.8, 4.2, 4.6), win(l, 9.0, 9.6, 21.0, 21.4)) }),
     lab('in', 'Anstis and Ramachandran 1987: inertia up to about 0.5 s', [-0.6, 2.25, 0], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
     lab('brk', 'wax does not drain exponentially; the membrane leaks at rate A', [-0.6, 2.25, 0], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
   ];
@@ -287,8 +295,8 @@ const sm2Set = set('s2', (l) => {
     ridge('s2-ridge', (w) => x * kernel(w, 1), { w0: -2.6, w1: 2.6, x0: DX, s: DS, y0: DY, scale: 2.4, z: 0.2, from: 1, thick: 0.035 }),
     ...needle('s2-n', DX, { x0: DX - 3.6, x1: DX + 3.6, z: 0.6 }),
     // wind arrows, struck through: nothing is carried
-    ...arrow('s2-wind', [DX - 2.6, DY + 1.6, 0.3], 0, 1.2, { mat: 'brass', from: 2 }),
-    { id: 's2-x', kind: 'bar', material: 'rust', channel: 3, a: [DX - 2.7, DY + 1.85, 0.36], b: [DX - 1.2, DY + 1.35, 0.36], thick: 0.025, g: 30, from: 2 },
+    ...arrow('s2-wind', [DX - 2.6, DY + 1.6, 0.3], 0, 1.2, { mat: 'brass', from: 2 }).map((p) => ({ ...p, float: 'a drawn wind arrow, struck through: a sign that nothing is carried' })),
+    { id: 's2-x', kind: 'bar', material: 'rust', channel: 3, a: [DX - 2.7, DY + 1.85, 0.36], b: [DX - 1.2, DY + 1.35, 0.36], thick: 0.025, g: 30, from: 2, float: 'the strike through the drawn wind arrow' },
     ...slate('s2-slate', [2.9, 0.9, -0.6], [
       { text: 'field = x(t) g(w)', from: 0 },
       { text: 'argmax over w:  w = 0  for every t', from: 1 },
@@ -326,8 +334,8 @@ const sm3Set = set('s3', (l) => {
 }, (l, end) => {
   const tm = tm3(l); const { x0, xL } = W.toyWeights(Math.max(1e-4, tm), V.TAU); const p = W.peak(L15, 1, xL / x0);
   return [
-    lab('t', `t = ${ms(tm, 0)} ms · x0 = ${f2(x0)}, xL = ${f2(xL)} · summit w = ${f2(p.w)}`, [0.4, DY + 1.35, 0.4], { tone: 'gold', size: 'sm', alpha: end(13.2) }),
-    lab('g', 'x0 · xL', [3.6, FY + 1.5, 0.4], { tone: 'light', size: 'xs', alpha: end(9.2) }),
+    lab('t', `t = ${ms(tm, 0)} ms · x0 = ${f2(x0)}, xL = ${f2(xL)} · summit w = ${f2(p.w)}`, [0.4, DY + 1.75, 0.4], { tone: 'gold', size: 'sm', alpha: end(13.2) }),
+    lab('g', 'x0 · xL', [3.6, FY + 1.45, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 13.2, 13.8, 25.2, 25.6) }),
     lab('brk', 'the kernel does not travel; only the weights change', [0.4, DY - 0.35, 1.0], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
   ];
 });
@@ -340,7 +348,7 @@ const sepAt = (l) => (l < 25.6 ? 1.5 : l < 28.2 ? 1.5 : l < 29.8 ? mix(1.5, 2.5,
 const ratioAt = (l) => (l >= 34.2 && l < 38.0 ? Math.exp(mix(-0.7, 0.7, clamp01((l - 34.4) / 3.2))) : 1);
 const g1Set = set('g1', (l) => {
   const L = sepAt(l); const q = ratioAt(l); const x0 = 1 / (1 + q); const xL = q / (1 + q); const p = W.peak(L, 1, q);
-  const hx = (w, Lh) => [HX + (w / Lh) * 2.4 * HS, HY + Math.max(-1.0, Math.min(1.0, W.h(w, Lh, 1) * 0.28)), 0.05];
+  const hx = (w, Lh) => [HX + (w / Lh) * 2.4 * HS, HY + Math.max(-0.8, Math.min(0.8, W.h(w, Lh, 1) * 0.28)), 0.05];
   return [
     floor('g1-floor', { size: [12, 0.06, 5] }),
     // the dunes and the ridge (equal weights unless the leap is shown), the stone notch at a saddle
@@ -349,10 +357,11 @@ const g1Set = set('g1', (l) => {
     ...needle('g1-n', -3.6 + p.w * 0.8, { x0: -3.6 - 1.3, x1: -3.6 + 4.1 * 0.8, z: 0.55, h: 0.4, from: 5 }),
     { id: 'g1-pier', kind: 'slab', material: 'stone', channel: 1, tint: '#7a6f62', pos: [-3.6 + (L / 2) * 0.8, DY + 0.15, -0.2], size: [0.2, 0.3, 0.2], g: 60, from: 5 },
     ...(p.saddle !== null ? [{ id: 'g1-notch', kind: 'slab', material: 'stone', channel: 3, pos: [-3.6 + p.saddle * 0.8, DY + W.Gw(p.saddle, x0 * 2, xL * 2, L, 1) * 0.7 - 0.04, 0.25], rot: [0, 0, Math.PI / 4], size: [0.12, 0.12, 0.12], g: 30, from: 5 }] : []),
-    // the plotter: h(w) for L = 1, 1.5, 2, 2.5 as chalk and glass rods
+    // the plotter: h(w) for L = 1, 1.5, 2, 2.5 as chalk and glass rods, drawn on a board
+    ...chalkBoard('g1-board', HX + 1.2 * HS, -0.85, 2.4 * HS + 0.8, 1.9, -0.06, { from: 3 }),
     { id: 'g1-hax', kind: 'bar', material: 'chalk', channel: 1, a: [HX - 0.2, HY, 0], b: [HX + 2.4 * HS + 0.2, HY, 0], thick: 0.012, g: 30, from: 3 },
     ...LS.map((Lh, i) => curve(`g1-h${i}`, (w) => W.h(w, Lh, 1), { x0: Lh * 0.02, x1: Lh * 0.98, n: 50, map: (w) => hx(w, Lh), material: Lh === L || (Lh === 2.5 && L > 2.4) ? 'brass' : 'chalk', thick: Lh === 2.5 ? 0.022 : 0.012, from: 3 })),
-    ...slate('g1-slate', [0.9, 1.55, -0.7], [
+    ...slate('g1-slate', [0.9, 1.75, -0.7], [
       { text: 'dG/dw = 0', from: 0 },
       { text: 'x0 w e^(−w²/2K²) = xL (L − w) e^(−(w−L)²/2K²)', from: 1 },
       { text: 'ln(xL/x0) = h(w) = ln(w/(L − w)) + L(L − 2w)/2K²', from: 2 },
@@ -363,12 +372,12 @@ const g1Set = set('g1', (l) => {
       { text: 'printed (p. 329): larger K, narrower kernel', from: 7 },
       { text: 'kernel exp(−(j − i)²/2K²): K is the width', from: 7, ink: 'chalk' },
     ], { h: 0.135 }),
-    strike('g1-strike', [0.9, 1.55 + (8 / 2 - 7) * 0.135 * 1.55, -0.7 + 0.06 + 0.12], 'printed (p. 329): larger K, narrower kernel', 0.135, { from: 7 }),
+    strike('g1-slate-strike', [0.9, 1.75 + (8 / 2 - 7) * 0.135 * 1.55, -0.7 + 0.06 + 0.12], 'printed (p. 329): larger K, narrower kernel', 0.135, { from: 7 }),
   ];
 }, (l, end) => {
   const L = sepAt(l);
   return [
-    lab('hl', `h(w) for L = ${LS.join(', ')} (K = 1): the L = 2.5 rod dips`, [HX + 1.1, HY - 0.35, 0.4], { tone: 'light', size: 'xs', alpha: end(17.6) }),
+    lab('hl', `h(w) for L = ${LS.join(', ')} (K = 1): the L = 2.5 rod dips`, [HX + 1.1, 0.3, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 25.2, 25.6) }),
     lab('sep', `L = ${f2(L)} · slope at the midpoint ${f2(W.hPrimeMid(L, 1))}`, [-2.6, DY + 1.25, 0.4], { tone: 'gold', size: 'sm', alpha: end(26.0) }),
     lab('brk', 'past the leap the brain may show no motion, or an attention jump', [-2.6, DY - 0.35, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 34.4, 35.0, 37.8, 38.2) }),
   ];
@@ -381,6 +390,7 @@ const g2Set = set('g2', (l) => {
   const tm = tm5(l); const { x0, xL } = W.toyWeights(Math.max(1e-4, tm), V.TAU);
   return [
     floor('g2-floor', { size: [12, 0.06, 5] }),
+    ...chalkBoard('g2-board', RX + 1.45, 0.2, 4.1, 3.5, 0.03),
     ...ROWS.flatMap((L, i) => {
       const p = W.peak(L, 1, xL / x0);
       return [
@@ -400,14 +410,14 @@ const g2Set = set('g2', (l) => {
       { text: `I as onset: ${ms(V.HALF_ONSET)} ms; as ISI with T: ${ms(V.HALF50)} ms`, from: 3, ink: 'chalk' },
       { text: `speed = (2/τ)/(4/L − L/K²): ${V.MID_SPEED.map(f1).join(', ')}`, from: 4 },
     ], { h: 0.13 }),
-    strike('g2-strike', [2.2, 0.85 + (7 / 2 - 0.5 - 4) * 0.13 * 1.55, -0.7 + 0.06 + 0.12], 'printed: t½ = t + (1/A) ln[...]', 0.13, { from: 3 }),
+    strike('g2-slate-strike', [2.2, 0.85 + (7 / 2 - 0.5 - 4) * 0.13 * 1.55, -0.7 + 0.06 + 0.12], 'printed: t½ = t + (1/A) ln[...]', 0.13, { from: 3 }),
   ];
 }, (l, end) => {
   const tm = tm5(l);
   return [
-    lab('t', `model t = ${ms(tm, 0)} ms · midpoints at ${ms(V.T_HALF)} ms`, [-2.6, 0.75, 0.4], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
-    ...ROWS.map((L, i) => lab(`L${i}`, `L = ${f1(L)}`, [RX - 0.5, RY[i] + 0.25, 0.3], { tone: 'light', size: 'xs', alpha: end(1.0 + 0.3 * i) })),
-    lab('brk', 'the summit speeds up and slows down along its path', [-2.6, -2.15, 0.9], { tone: 'dim', size: 'xs', alpha: end(30.0) }),
+    lab('t', `model t = ${ms(tm, 0)} ms · midpoints at ${ms(V.T_HALF)} ms`, [-2.6, 0.75, 0.4], { tone: 'gold', size: 'sm', alpha: Math.max(win(l, 9.2, 9.8, 12.6, 13.0), win(l, 34.0, 34.6, 40, 41)) }),
+    ...ROWS.map((L, i) => lab(`L${i}`, `L = ${f1(L)}`, [RX - 0.5, RY[i] + 0.25, 0.3], { tone: 'light', size: 'xs', alpha: Math.max(win(l, 4.8 + 0.3 * i, 5.4 + 0.3 * i, 12.6, 13.0), win(l, 34.0, 34.6, 40, 41)) })),
+    lab('brk', 'the summit speeds up and slows down along its path', [2.2, -0.5, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 30.0, 30.6, 33.6, 34.0) }),
   ];
 });
 
@@ -424,6 +434,8 @@ const g3Set = set('g3', (l) => {
         ridge(`g3-r${i}`, gw(x0, xL, L, K), { w0: -1.6, w1: L + 1.6, x0: NX, s: NS, y0: DY, scale: 1.0, z: NZ[i], mat: NMAT[i], thick: i === 1 ? 0.02 : 0.03 }),
         { id: `g3-n${i}`, kind: 'bar', material: 'brass', channel: 2, a: [NX + p.w * NS, DY, NZ[i] + 0.05], b: [NX + p.w * NS, DY + 0.25 + 0.15 * i, NZ[i] + 0.05], thick: 0.025, g: 20 },
         { id: `g3-bead${i}`, kind: 'spheres', material: 'glass', channel: 3, radius: 0.09, points: [[NX + p.w * NS, DY + W.Gw(p.w, x0, xL, L, K) + 0.08, NZ[i]]], g: 30 },
+        // a wide dune's ends stand clear of the floor: a thin brass post holds each up
+        ...[-1.6, L + 1.6].flatMap((w, e) => { const y = W.Gw(w, x0, xL, L, K); return y > 0.04 ? rod(`g3-r${i}-post${e}`, [NX + w * NS, DY + y, NZ[i]], { mat: 'brass', thick: 0.018 }) : []; }),
       ];
     }),
     { id: 'g3-mid', kind: 'bar', material: 'gold', channel: 3, a: [NX + (V.SCALE_L / 2) * NS, DY, 0.6], b: [NX + (V.SCALE_L / 2) * NS, DY + 1.6, 0.6], thick: 0.012, g: 30 },
@@ -434,14 +446,14 @@ const g3Set = set('g3', (l) => {
       { text: 'printed: they stay superimposed', from: 2 },
       { text: 'computed: they meet at 0, L/2 and L', from: 2, ink: 'chalk' },
     ], { h: 0.15 }),
-    strike('g3-strike', [2.9, 1.7 + (5 / 2 - 0.5 - 3) * 0.15 * 1.55, -0.8 + 0.06 + 0.12], 'printed: they stay superimposed', 0.15, { from: 2 }),
+    strike('g3-slate-strike', [2.9, 1.7 + (5 / 2 - 0.5 - 3) * 0.15 * 1.55, -0.8 + 0.06 + 0.12], 'printed: they stay superimposed', 0.15, { from: 2 }),
   ];
 }, (l, end) => {
   const tm = l < 21.4 ? tm6(l) : V.T_HALF;
   return [
-    lab('t', `model t = ${ms(tm, 0)} ms`, [-1.2, DY + 1.85, 0.4], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
-    lab('k', `K = ${NK.join(' · ')} (back to front)`, [-1.2, DY - 0.35, 1.0], { tone: 'light', size: 'xs', alpha: end(1.2) }),
-    lab('brk', 'rigid glass is a picture; the waves are activities', [2.9, -0.2, 0.4], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
+    lab('t', `model t = ${ms(tm, 0)} ms`, [-1.2, DY + 1.85, 0.4], { tone: 'gold', size: 'sm', alpha: Math.max(win(l, 13.0, 13.6, 16.8, 17.2), win(l, 25.6, 26.2, 31, 32)) }),
+    lab('k', `K = ${NK.join(' · ')} (back to front)`, [-1.2, DY - 0.35, 1.0], { tone: 'light', size: 'xs', alpha: Math.max(win(l, 1.2, 1.8, 8.4, 8.8), win(l, 13.0, 13.6, 16.8, 17.2), win(l, 25.6, 26.2, 31, 32)) }),
+    lab('brk', 'rigid glass is a picture; the waves are activities', [-1.2, DY + 1.5, 0.4], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
   ];
 });
 

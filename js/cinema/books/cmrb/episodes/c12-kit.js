@@ -89,3 +89,34 @@ export function dial(id, c, angle, { r = 0.42, from, to, alpha } = {}) {
 
 /** A stone tablet (for a table of short rows), its lines as text bodies 0.12 in front. */
 export const table = (id, pos, rows, o = {}) => slate(id, pos, rows, o);
+
+// ---- standing pieces (added for the repair: every object stands on the floor or on something that does) --------------------
+import { easel, shelf, plinth } from './c09-kit.js';
+import { phonedAt } from './c04-parts.js';
+export { easel, shelf, plinth, phonedAt };
+/** The floor slab's upper face (station c04's floor, 0.06 thick at FLOOR_Y). */
+export const FT = FLOOR_Y + 0.03;
+/** A piece named `scene-thing` becomes `scene-thing-body`, so the contact check sees it as an object of its own (c11-kit). */
+const own = (p) => (/^[^-]+-[^-]+$/.test(p.id ?? '') ? { ...p, id: `${p.id}-body` } : p);
+/** The kit's set, every two-part id its own object. */
+export const ownSet = (name, layout, labels) => set(name, (l) => layout(l).filter(Boolean).map(own), labels);
+/** A camera key (for phonedAt). */
+export const cam = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
+/**
+ * A slate (c04) whose slab enters with its first line, on a wooden easel standing on the floor (stand: false for none).
+ * Lines are { text, from }, as for slate.
+ */
+export function slateUp(id, pos, lines, o = {}) {
+  const first = o.from ?? Math.min(...lines.map((l) => l.from ?? 0));
+  const parts = slate(id, pos, lines, { ...o, from: first }); const [w, hgt, d] = parts[0].size;
+  if (o.stand === false) return parts;
+  return [...parts, ...easel(`${id}-ez`, { x: [pos[0] - w / 2, pos[0] + w / 2], y: [pos[1] - hgt / 2, pos[1] + hgt / 2], z: pos[2], d, floorY: FT, ...sh(first, o.to) })];
+}
+/** An iron rod from the floor up to top, on a flat foot: what holds a dial, a ring or a panel from behind or below. */
+export function rod(id, top, { floorY = FT, thick = 0.03, mat = 'iron', from, to, alpha } = {}) {
+  const [x, y, z] = top; const s = sh(from, to, alpha);
+  return [
+    { id: `${id}-rod`, kind: 'bar', material: mat, channel: 1, a: [x, floorY, z], b: [x, y, z], thick, g: 20, ...s },
+    { id: `${id}-foot`, kind: 'slab', material: mat, channel: 1, pos: [x, floorY + 0.02, z], size: [0.3, 0.04, 0.3], g: 12, ...s },
+  ];
+}

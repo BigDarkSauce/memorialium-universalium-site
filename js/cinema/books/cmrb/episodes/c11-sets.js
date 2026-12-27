@@ -108,7 +108,7 @@ const crosswise = set('cw', (l) => [
   return [
     lab('h', `horizontal: z = ${f3(at(RUN, 'y1', t))}`, [-4.4, 0.3, 0.3], { tone: 'ember', size: 'sm', alpha: end(2.0) }),
     lab('v', `vertical: z = ${f3(at(RUN, 'y2', t))}`, [4.4, 0.3, 0.3], { tone: 'light', size: 'sm', alpha: end(2.4) }),
-    lab('net', `net ${f3(net)}  ${net > 0.005 ? '(horizontal wins)' : net < -0.005 ? '(vertical rebounds)' : '(balanced)'}`, [0, 0.12, 0.3], { tone: net < -0.005 ? 'light' : 'gold', size: 'sm', alpha: end(3.0) }),
+    lab('net', `net ${f3(net)}  ${net > 0.005 ? '(horizontal wins)' : net < -0.005 ? '(vertical rebounds)' : '(balanced)'}`, [0, 0.85, 0.3], { tone: net < -0.005 ? 'light' : 'gold', size: 'sm', alpha: end(3.0) }),
     lab('J', at(RUN, 'J', t) > 0 ? 'extra stream J: the horizontal edge' : 'J shut: the edge has moved on', [-4.9, -2.15, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 3.6, 4.2, 29.0, 29.6) }),
     lab('brk', 'synapses gate by multiplying; channels inhibit; no water is pushed', [0, -1.75, 0.8], { tone: 'dim', size: 'xs', alpha: end(27.4) }),
   ];

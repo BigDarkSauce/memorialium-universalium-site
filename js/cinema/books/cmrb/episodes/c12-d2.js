@@ -10,11 +10,12 @@
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import * as V from './c12-values.js';
-import { floor, slate, FY, set, lab, win, every, grid, clamp01, mix, hash, arrow, arrows, gauge, dial, field } from './c12-kit.js';
+import { floor, FY, FT, ownSet as set, slateUp as slate, rod, shelf, plinth, cam, phonedAt, lab, win, every, grid, clamp01, mix, hash, arrow, arrows, gauge, dial } from './c12-kit.js';
+import { funnel } from '../../../../core/cinema/props.js';
 
 const { f1, f2, f3, ms } = V;
 const M = V.M;
-const at = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
+const at = cam;
 const MODEL = { up: 0.86 };
 const TS = V.TERNUS_SHORT; const TL = V.TERNUS_LONG;
 const dirWord = (d) => (d < 0 ? 'leftward' : 'rightward');
@@ -35,7 +36,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'Short-range amplification, then competition, then long-range capture.' },
         { at: 30.0, say: 'Nothing predicts: the cell only sums what falls in its field.' },
       ],
-      camera: [at(0, [0.0, 0.9, 9.6], [0.0, 0.0, 0]), at(36, [0.5, 1.0, 9.8], [0.3, 0.0, 0])],
+      camera: phonedAt([at(0, [0.0, 0.9, 9.6], [0.0, 0.0, 0]), at(36, [0.5, 1.0, 9.8], [0.3, 0.0, 0])], [[0, [-1.2, -0.2, 0], 4.8], [10.0, [2.65, -0.55, 0], 3.6], [21.4, [-1.6, -0.2, 0], 4.4], [25.6, [-1.2, 1.6, -0.8], 5.2], [30.0, [-1.6, -0.2, 0], 4.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our cell: A = 10/s, I = 1, field 1° × 0.2°, v = 5°/s', ...MODEL },
     },
@@ -52,7 +53,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: 'Korte: the longest ISI that gives motion shrinks as flashes separate.' },
         { at: 34.0, say: 'Passive decay is far too fast; V2 persistence feeds MT instead.' },
       ],
-      camera: [at(0, [0.0, 1.2, 10.2], [0.0, 0.0, 0], 10), at(40, [0.6, 1.3, 10.4], [0.4, 0.0, 0], 10)],
+      camera: phonedAt([at(0, [0.0, 1.2, 10.2], [0.0, 0.0, 0], 10), at(40, [0.6, 1.3, 10.4], [0.4, 0.0, 0], 10)], [[0, [-3.1, -0.8, 0.4], 3.8], [9.8, [-0.3, 0.9, 0], 5.0], [13.0, [-1.2, -0.4, 0.2], 6.2], [21.8, [3.6, -0.2, 0], 3.0], [29.8, [-0.3, 1.6, -0.8], 5.4], [34.0, [3.5, 2.0, -0.8], 3.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }, { at: 30.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our count: 6 orientations; Korte\'s figures as stated', ...MODEL },
     },
@@ -69,7 +70,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: 'Reverse the contrast and every lamp signals: group motion at any ISI.' },
         { at: 34.0, say: 'Attention shifts take equal times over different distances, like the half-time.' },
       ],
-      camera: [at(0, [0.0, 1.0, 9.8], [0.0, -0.1, 0]), at(40, [0.4, 1.2, 10.0], [0.2, -0.1, 0])],
+      camera: phonedAt([at(0, [0.0, 1.0, 9.8], [0.0, -0.1, 0]), at(40, [0.4, 1.2, 10.0], [0.2, -0.1, 0])], [[0, [0.0, -0.4, 0], 6.6], [17.2, [0.0, 2.35, -0.8], 5.6], [21.4, [0.0, -0.4, 0], 6.6], [25.6, [0.0, 2.35, -0.8], 5.6], [29.8, [0.0, -0.4, 0], 6.6], [34.0, [0.0, 2.35, -0.8], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }, { at: 34.2, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our display: A = 5/s, threshold 0.3, K = 1.6 spacings', ...MODEL },
     },
@@ -175,10 +176,12 @@ export const PROOFS = Object.freeze({
 });
 
 // =============================================== motion forest ===========================================================
-const LEO = (l) => [-1.6 + 0.12 * Math.sin(l * 1.6), -0.2, 0]; // the leopard walks on the spot; the shadows slide past
+const LX = -1.6; const LY = FT + 0.45; // the leopard stands on the floor: its outline's lowest point touches it
+const LEO = (l) => [LX + 0.12 * Math.sin(l * 1.6), LY, 0]; // the leopard walks on the spot; the shadows slide past
+const SIGNAL = 'local motion signals: arrows drawn over the leopard, not things';
 /** The leopard's outline: an ellipse with a head bump, as points about c. */
 const outline = (c) => Array.from({ length: 41 }, (_, i) => { const a = (i / 40) * Math.PI * 2; const r = 1 + 0.25 * Math.max(0, Math.cos(a)) ** 6; return [c[0] + 0.9 * r * Math.cos(a), c[1] + 0.42 * r * Math.sin(a), c[2] + 0.05]; });
-const FA = [1.2, 1.3, 0]; const FC = [3.0, 1.3, 0];
+const FA = [1.5, 0.5, 0]; const FC = [3.1, 0.5, 0]; // below the slate, so the panes and their labels stay clear of it
 const tmF = (l) => 0.2 * clamp01((l - 13.0) / 7);
 const forestSet = set('mf', (l) => {
   const c = LEO(l); const tm = tmF(l);
@@ -186,14 +189,17 @@ const forestSet = set('mf', (l) => {
   const win2 = clamp01((l - 21.6) / 2);
   return [
     floor('mf-floor', { size: [12, 0.06, 5] }),
-    { id: 'mf-leo', kind: 'cloud', material: 'ember', body: false, g: 700, k: 1.3, points: (j) => { const a = hash(j, 3) * Math.PI * 2; const r = Math.sqrt(hash(j, 5)); const spot = Math.floor(hash(j, 7) * 18); const sa = (spot / 18) * Math.PI * 2; const sr = 0.25 + 0.5 * hash(spot, 9); return [-1.6 + 0.9 * sr * Math.cos(sa) + 0.12 * r * Math.cos(a), -0.2 + 0.42 * sr * Math.sin(sa) + 0.12 * r * Math.sin(a), 0]; } },
+    { id: 'mf-leo', kind: 'cloud', material: 'ember', body: false, g: 700, k: 1.3, points: (j) => { const a = hash(j, 3) * Math.PI * 2; const r = Math.sqrt(hash(j, 5)); const spot = Math.floor(hash(j, 7) * 18); const sa = (spot / 18) * Math.PI * 2; const sr = 0.25 + 0.5 * hash(spot, 9); return [LX + 0.9 * sr * Math.cos(sa) + 0.12 * r * Math.cos(a), LY + 0.42 * sr * Math.sin(sa) + 0.12 * r * Math.sin(a), 0]; } },
     { id: 'mf-shade', kind: 'cloud', material: 'shadow', body: false, g: 500, k: 0.6, points: (j) => [-4 + hash(j, 11) * 8, 1.4 + hash(j, 13) * 1.2, -0.8 + hash(j, 17) * 0.4] },
     { id: 'mf-line', kind: 'tubes', material: 'brass', channel: 2, paths: [outline(c)], thick: 0.025, g: 160 },
-    ...arrows('mf-flick', Array.from({ length: 10 }, (_, i) => ({ p: [c[0] - 0.6 + 0.13 * i, c[1] - 0.15 + 0.3 * ((i * 7) % 3) / 2, 0.12], deg: mix((i * 97 + Math.floor(l * 2) * 53) % 360, 0, win2), len: 0.22 })), { mat: 'chalk', g: 80 }),
+    ...arrows('mf-flick', Array.from({ length: 10 }, (_, i) => ({ p: [c[0] - 0.6 + 0.13 * i, c[1] - 0.15 + 0.3 * ((i * 7) % 3) / 2, 0.12], deg: mix((i * 97 + Math.floor(l * 2) * 53) % 360, 0, win2), len: 0.22 })), { mat: 'chalk', g: 80 }).map((p) => ({ ...p, float: SIGNAL })),
     ...arrow('mf-true', [c[0] + 1.1, c[1], 0.12], 0, 0.5, { mat: 'gold' }),
     // two receptive fields: one along the motion, one across; a contour bar passes through each
     { id: 'mf-fa', kind: 'slab', material: 'glass', channel: 1, pos: FA, size: [1.0, 0.2, 0.04], g: 80, from: 1 },
     { id: 'mf-fc', kind: 'slab', material: 'glass', channel: 1, pos: FC, size: [0.2, 1.0, 0.04], g: 80, from: 1 },
+    // each field is a glass pane on an iron rod
+    ...rod('mf-standA', [FA[0], FA[1] - 0.06, -0.06], { from: 1 }),
+    ...rod('mf-standC', [FC[0], FC[1] - 0.45, -0.06], { from: 1 }),
     gauge('mf-ga', [FA[0], FY, 0.3], xa, { scale: 14, mat: 'gold', thick: 0.12, from: 1 }),
     gauge('mf-gc', [FC[0], FY, 0.3], xc, { scale: 14, mat: 'iron', thick: 0.12, from: 1 }),
     ...slate('mf-slate', [-1.2, 2.0, -0.8], [
@@ -207,11 +213,17 @@ const forestSet = set('mf', (l) => {
   lab('fa', 'field along the motion', [FA[0], FA[1] + 0.4, 0.3], { tone: 'light', size: 'xs', alpha: end(9.4) }),
   lab('fc', 'field across it', [FC[0], FC[1] + 0.7, 0.3], { tone: 'light', size: 'xs', alpha: end(9.8) }),
   lab('pk', `peaks ${f3(V.C.flashCell(Math.min(tmF(l), 0.2), { A: 10, J: 1, T: 0.2 }))} · ${f3(V.C.flashCell(Math.min(tmF(l), 0.04), { A: 10, J: 1, T: 0.04 }))}`, [(FA[0] + FC[0]) / 2, FY + 1.55, 0.4], { tone: 'gold', size: 'sm', alpha: end(13.2) }),
-  lab('brk', 'no arrow ahead of the spark: nothing predicts', [-1.6, -1.2, 0.6], { tone: 'dim', size: 'xs', alpha: end(30.2) }),
+  lab('brk', 'no arrow ahead of the spark: nothing predicts', [LX, LY + 0.85, 0.6], { tone: 'dim', size: 'xs', alpha: end(30.2) }),
 ]);
 
 // =============================================== Korte's laws ============================================================
-const POND = [-3.2, -0.2, 0]; const RACE = [-3.2, -1.3, 0]; const GX = [-1.4, -0.5, 0.4, 1.3]; const GY = 0.4;
+const POND = [-3.2, -0.2, 0]; const RACE = [-3.0, -1.3, 1.05];
+/** A stone basin on a column holding water whose surface is at c (r its radius). */
+const basin = (id, c, r, { from } = {}) => [
+  ...plinth(`${id}-col`, c[0], c[2], c[1] - 0.1, { floorY: FT, ...(from !== undefined ? { from } : {}) }),
+  { id: `${id}-dish`, kind: 'lathe', material: 'stone', channel: 1, tint: '#6d655c', pos: [c[0], c[1] - 0.1, c[2]], profile: [[0, 0], [r + 0.06, 0], [r + 0.1, 0.15], [r + 0.04, 0.15], [r, 0.06], [0, 0.06]], g: 120, ...(from !== undefined ? { from } : {}) },
+];
+const FUN = [3.3, 0.15, 0]; const UPW = [3.3, 2.3, -1.3]; const GX = [-1.4, -0.5, 0.4, 1.3]; const GY = 0.4;
 const GEARS = [{ pol: 1, tr: 'ON' }, { pol: 1, tr: 'OFF' }, { pol: -1, tr: 'ON' }, { pol: -1, tr: 'OFF' }];
 const korteSet = set('kl', (l) => {
   const rev = l >= 17.2 && l < 21.4; const e = rev ? V.EDGE_REV : V.EDGE; const act = l >= 13.0 && l < 29.8;
@@ -219,14 +231,26 @@ const korteSet = set('kl', (l) => {
   const late = l >= 30.0; const trickle = late ? 1 : 0;
   return [
     floor('kl-floor', { size: [12, 0.06, 5] }),
+    ...basin('kl-pondBasin', POND, 0.7), ...basin('kl-raceBasin', RACE, 0.55),
     { id: 'kl-pond', kind: 'water', material: 'water', channel: 2, pos: POND, radius: 0.7, ripples: 1, g: 160 },
     { id: 'kl-race', kind: 'water', material: 'water', channel: 2, pos: RACE, radius: 0.55, ripples: 3, g: 160 },
-    { id: 'kl-edge', kind: 'slab', material: 'stone', channel: 1, tint: rev ? '#e8e2d4' : '#1c1a1e', pos: [POND[0] - 0.35 + 0.7 * ((l * 0.25) % 1) * -1 + 0.35, POND[1] + 0.35, -0.2], size: [0.7, 0.5, 0.04], g: 40, from: 1 },
+    // the moving edge: a card of two tones carried behind the pond on its own rod
+    { id: 'kl-edge', kind: 'slab', material: 'stone', channel: 1, tint: rev ? '#e8e2d4' : '#1c1a1e', pos: [POND[0] - 0.7 * ((l * 0.25) % 1), POND[1] + 0.35, -1.0], size: [0.7, 0.5, 0.04], g: 40, from: 1 },
+    ...rod('kl-edgeRod', [POND[0] - 0.7 * ((l * 0.25) % 1), POND[1] + 0.2, -1.05], { from: 1 }),
+    // the gears hang on axles from a wooden beam on two posts
+    { id: 'kl-mill-beam', kind: 'bar', material: 'wood', channel: 1, a: [GX[0] - 0.45, GY + 0.55, -0.16], b: [GX[3] + 0.45, GY + 0.55, -0.16], thick: 0.05, g: 30 },
+    ...[GX[0] - 0.45, GX[3] + 0.45].map((x, i) => ({ id: `kl-mill-post${'LR'[i]}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FT, -0.16], b: [x, GY + 0.55, -0.16], thick: 0.05, g: 30 })),
+    ...[GX[0] - 0.45, GX[3] + 0.45].map((x, i) => ({ id: `kl-mill-foot${'LR'[i]}`, kind: 'slab', material: 'wood', channel: 1, pos: [x, FT + 0.025, -0.16], size: [0.14, 0.05, 0.5], g: 12 })),
+    ...GX.map((x, i) => ({ id: `kl-mill-axle${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, GY + 0.55, -0.16], b: [x, GY, -0.16], thick: 0.03, g: 12 })),
     ...GEARS.map((g, i) => ({ id: `kl-g${i}`, kind: 'gear', material: 'brass', channel: 2, pos: [GX[i], GY, 0], radius: 0.36, teeth: 10, angle: act && i === live ? l * 2.4 : 0, thick: 0.18, g: 160 })),
-    { id: 'kl-fun', kind: 'bowl', material: 'iron', channel: 1, pos: [2.6, 0.9, 0], radius: 0.8, depth: 0.6, rot: [Math.PI, 0, 0], g: 160, from: 2 },
-    { id: 'kl-wheel', kind: 'gear', material: 'iron', channel: 2, pos: [2.6, -0.6, 0], radius: 0.65, teeth: 14, angle: act || late ? l * 1.2 : 0, thick: 0.22, g: 220, from: 2 },
-    { id: 'kl-up', kind: 'water', material: 'water', channel: 3, pos: [2.6, 2.3, -0.6], radius: 0.5, ripples: 1, g: 80, from: 3 },
-    { id: 'kl-ch', kind: 'tubes', material: 'thread', channel: 3, paths: [[[2.6, 2.25, -0.4], [2.6, 1.5, 0]]], thick: 0.03, g: 40, from: 3, alpha: Math.max(0.05, trickle) },
+    // the iron funnel on a tripod pours into the great wheel, which turns on a post behind it
+    ...funnel('kl-fun', { foot: FUN, height: 1.2, radius: 0.75, spout: 0.08, spoutH: 0.3, material: 'iron', from: 2 }).pieces,
+    ...[0, Math.PI, 1.5 * Math.PI].map((a, i) => ({ id: `kl-tripod-leg${i}`, kind: 'bar', material: 'iron', channel: 1, a: [FUN[0] + 0.5 * Math.cos(a), FUN[1] + 0.8, FUN[2] + 0.5 * Math.sin(a)], b: [FUN[0] + (i < 2 ? 1.1 : 0.9) * Math.cos(a), FT, FUN[2] + (i < 2 ? 1.1 : 0.9) * Math.sin(a)], thick: 0.025, g: 24, from: 2 })),
+    { id: 'kl-wheel', kind: 'gear', material: 'iron', channel: 2, pos: [FUN[0], -0.6, 0], radius: 0.65, teeth: 14, angle: act || late ? l * 1.2 : 0, thick: 0.22, g: 220, from: 2 },
+    ...rod('kl-wheelPost', [FUN[0], -0.6, -0.16], { from: 2 }),
+    ...basin('kl-upBasin', UPW, 0.5, { from: 3 }),
+    { id: 'kl-up', kind: 'water', material: 'water', channel: 3, pos: UPW, radius: 0.5, ripples: 1, g: 80, from: 3 },
+    { id: 'kl-ch', kind: 'tubes', material: 'thread', channel: 3, paths: [[[UPW[0], UPW[1] + 0.02, UPW[2] + 0.45], [UPW[0], 1.9, -0.6], [FUN[0], FUN[1] + 1.25, -0.25]]], thick: 0.03, g: 40, from: 3, alpha: Math.max(0.05, trickle), float: 'a trickle of water poured from the basin into the funnel' },
     ...slate('kl-slate', [-0.3, 2.1, -0.8], [
       { text: 'L4:  D = S(θ, polarity) × T(ON | OFF)', from: 1 },
       { text: `L5:  4n = ${V.L5} channels (n = 6)`, from: 2 },
@@ -238,11 +262,11 @@ const korteSet = set('kl', (l) => {
   const rev = l >= 17.2 && l < 21.4; const e = rev ? V.EDGE_REV : V.EDGE;
   return [
     lab('pond', 'pond: sustained cells', [POND[0], POND[1] + 0.85, 0.3], { tone: 'light', size: 'xs', alpha: end(1.0) }),
-    lab('race', 'race: ON fills, OFF drains', [RACE[0], RACE[1] - 0.4, 0.6], { tone: 'light', size: 'xs', alpha: end(4.8) }),
+    lab('race', 'race: ON fills, OFF drains', [RACE[0] - 1.0, RACE[1] - 0.15, RACE[2] + 0.4], { tone: 'light', size: 'xs', alpha: end(4.8) }),
     ...GEARS.map((g, i) => lab(`g${i}`, `${g.pol > 0 ? 'DL' : 'LD'} ${g.tr}`, [GX[i], GY - 0.55 - 0.18 * (i % 2), 0.5], { tone: 'dim', size: 'xs', alpha: end(9.2 + 0.2 * i) })),
-    lab('e', `${rev ? 'light-dark' : 'dark-light'} edge moving left: ${e.transient} → ${dirWord(e.direction)}`, [0, -1.55, 0.8], { tone: 'gold', size: 'sm', alpha: win(l, 13.2, 13.8, 21.0, 21.4) }),
-    lab('w', 'one great wheel per direction', [2.6, -1.45, 0.5], { tone: 'light', size: 'xs', alpha: end(21.8) }),
-    lab('v2', 'V2 boundary persistence keeps the wheel turning', [2.6, 2.95, -0.6], { tone: 'gold', size: 'xs', alpha: end(34.2) }),
+    lab('e', `${rev ? 'light-dark' : 'dark-light'} edge moving left: ${e.transient} → ${dirWord(e.direction)}`, [-0.2, -0.95, 0.8], { tone: 'gold', size: 'sm', alpha: win(l, 13.2, 13.8, 21.0, 21.4) }),
+    lab('w', 'one great wheel per direction', [FUN[0], -1.45, 0.5], { tone: 'light', size: 'xs', alpha: end(21.8) }),
+    lab('v2', 'V2 boundary persistence keeps the wheel turning', [UPW[0], UPW[1] + 0.55, UPW[2]], { tone: 'gold', size: 'xs', alpha: end(34.2) }),
     lab('brk', 'cells time-average and compete; the upstream pond is a boundary signal, not water', [0, -1.95, 0.8], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
   ];
 });
@@ -256,13 +280,14 @@ const ternusSet = set('tx', (l) => {
   const u = clamp01((ph - 0.45) / 0.4); const wpos = mix(r.start, r.end, u * u * (3 - 2 * u));
   return [
     floor('tx-floor', { size: [12, 0.06, 5] }),
-    { id: 'tx-shelf', kind: 'slab', material: 'stone', channel: 1, tint: '#7b7066', pos: [SX(1.5), SHELF - 0.25, 0], size: [5.0, 0.12, 0.6], g: 120 },
+    ...shelf('tx-shelf', { x: [SX(1.5) - 2.5, SX(1.5) + 2.5], ys: [SHELF - 0.22], z: 0, d: 0.5, top: SHELF + 0.1, floorY: FT }),
     ...[0, 1, 2, 3].map((p) => ({ id: `tx-l${p}`, kind: 'bowl', material: 'brass', channel: 1, pos: [SX(p), SHELF - 0.08, 0], radius: 0.22, depth: 0.14, g: 60 })),
-    { id: 'tx-flame', kind: 'spheres', material: 'gold', channel: 2, tint: rev ? '#3a3640' : '#ffcf6a', radius: 0.12, points: (lit.length ? lit : [0]).map((p) => [SX(p), SHELF + 0.12, 0]), g: 40, alpha: lit.length ? 1 : 0.02 },
+    { id: 'tx-flame', kind: 'spheres', material: 'gold', channel: 2, tint: rev ? '#3a3640' : '#ffcf6a', radius: 0.12, points: (lit.length ? lit : [0]).map((p) => [SX(p), SHELF - 0.03, 0]), g: 40, alpha: lit.length ? 1 : 0.02 },
     { id: 'tx-smoke', kind: 'cloud', material: 'smoke', body: false, g: 900, k: 0.7, points: (j) => [SX(-0.4) + hash(j, 3) * 4.8 * 1.0, SMOKE - 0.25 + hash(j, 5) * 0.5, -0.3 + hash(j, 7) * 0.6] },
-    { id: 'tx-src', kind: 'spheres', material: 'gold', channel: 3, tint: '#ff9a4a', radius: 0.08, points: [...r.from.map((p) => [SX(p), SMOKE, 0.3]), ...r.to.map((p) => [SX(p), SMOKE - 0.05, 0.36])], g: 30, from: 1 },
-    { id: 'tx-glow', kind: 'spheres', material: 'brass', channel: 3, radius: 0.15, points: [[SX(wpos), SMOKE + 0.05, 0.45]], g: 30, from: 1 },
-    ...dial('tx-dial', [3.4, -1.0, 0.0], isi < 0.05 ? -0.8 : 0.8, { r: 0.36 }),
+    { id: 'tx-src', kind: 'spheres', material: 'gold', channel: 3, tint: '#ff9a4a', radius: 0.08, float: 'transient signals: glows in the smoke, not objects', points: [...r.from.map((p) => [SX(p), SMOKE, 0.3]), ...r.to.map((p) => [SX(p), SMOKE - 0.05, 0.36])], g: 30, from: 1 },
+    { id: 'tx-glow', kind: 'spheres', material: 'brass', channel: 3, radius: 0.15, float: 'the G-wave summit: a glow carried through the smoke', points: [[SX(wpos), SMOKE + 0.05, 0.45]], g: 30, from: 1 },
+    ...dial('tx-dial', [2.4, -1.0, 0.0], isi < 0.05 ? -0.8 : 0.8, { r: 0.36 }),
+    ...rod('tx-dialPost', [2.4, -1.0, -0.08]),
     ...slate('tx-slate', [0.0, 2.35, -0.8], [
       { text: 'ON = [dI/dt]+,  OFF = [−dI/dt]+', from: 1 },
       { text: `ISI 10 ms: shared dim ${f3(TS.delta)} < 0.3  →  0 to 3`, from: 1 },
@@ -274,10 +299,10 @@ const ternusSet = set('tx', (l) => {
 }, (l, end) => {
   const isi = isiAt(l); const rev = l >= 29.8 && l < 34.0; const r = M.ternus({ ISI: isi, reverse: rev });
   return [
-    lab('isi', `ISI ${ms(isi, 0)} ms${rev ? ', reversed contrast' : ''}: ${r.kind} motion`, [3.4, -0.45, 0.3], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
+    lab('isi', `ISI ${ms(isi, 0)} ms${rev ? ', reversed contrast' : ''}: ${r.kind} motion`, [1.0, -1.65, 0.6], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
     lab('sh', 'stone shelf: the display', [SX(-0.6), SHELF + 0.2, 0.3], { tone: 'light', size: 'xs', alpha: end(1.2) }),
     lab('sm', 'smoke: transient cells, glowing only at change', [SX(1.5), SMOKE - 0.55, 0.6], { tone: 'light', size: 'xs', alpha: end(13.4) }),
-    lab('brk', 'no operator sets the speed; too far, and the beam blinks across', [0, -1.75, 0.8], { tone: 'dim', size: 'xs', alpha: end(34.4) }),
+    lab('brk', 'no operator sets the speed; too far, and the beam blinks across', [0, -2.1, 0.8], { tone: 'dim', size: 'xs', alpha: end(34.4) }),
   ];
 });
 
