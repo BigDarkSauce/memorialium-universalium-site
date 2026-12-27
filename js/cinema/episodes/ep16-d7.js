@@ -10,6 +10,7 @@
 import { withModels } from '../dive-kit.js';
 import { crossings, titleShape, scheme, LIMERICKS, CLAY, hiddenAfter, REFERENTS, ceci } from '../../core/geb/smoker-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { butt, strut, rod, under as legs, floated, phonedPlay } from './ep16-stand-c.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 8.6) => ({ pos, look, span });
@@ -17,16 +18,20 @@ const lerp = (a, b, u) => a.map((x, d) => x + (b[d] - x) * u);
 
 // ---- the gallery and the pipe that leaves it -------------------------------------------------------------------------
 const FR = { c: [-0.6, 0.7, -1.0], w: 3.4, h: 2.4 };
-const frame = (id, f, thick = 0.09) => { const { c, w, h } = f; const k = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]; return k.map((p, i) => ({ id: `${id}${i}`, kind: 'bar', material: 'gold', channel: 2, a: [c[0] + p[0], c[1] + p[1], c[2]], b: [c[0] + k[(i + 1) % 4][0], c[1] + k[(i + 1) % 4][1], c[2]], thick, g: 70 })); };
+const frame = (id, f, thick = 0.09) => { const { c, w, h } = f; const k = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]; return butt(k.map((p, i) => ({ id: `${id}${i}`, kind: 'bar', material: 'gold', channel: 2, a: [c[0] + p[0], c[1] + p[1], c[2]], b: [c[0] + k[(i + 1) % 4][0], c[1] + k[(i + 1) % 4][1], c[2]], thick, g: 70 }))); };
 const IN = [FR.c[0] + 0.4, FR.c[1] - 0.3, FR.c[2] + 0.12]; const OUT = [1.9, 0.6, 1.4]; const BACK_IN = [FR.c[0] + 0.9, FR.c[1] - 0.55, FR.c[2] + 0.12];
 const MOVES = ['out', 'in']; // lifted out at 6 s, laid back into the painting at 20 s
 const pipeAt = (local) => (local < 6 ? IN : local < 9 ? lerp(IN, OUT, fadeIn(local, 6, 9)) : local < 19 ? [OUT[0] + 0.1 * Math.sin(local), OUT[1] + 0.06 * Math.sin(local * 1.7), OUT[2]] : lerp(OUT, BACK_IN, fadeIn(local, 19, 22)));
 const levelAt = (local) => (local < 7.5 ? 'painted' : local < 21.5 ? crossings(MOVES)[0] : crossings(MOVES)[1]);
 const pipe = (id, at, ch = 3, scale = 1) => [
-  { id: `${id}-stem`, kind: 'bar', material: 'root', channel: ch, a: [at[0] - 0.75 * scale, at[1] + 0.12 * scale, at[2]], b: [at[0], at[1], at[2]], thick: 0.045 * scale, g: 90 },
+  // the stem stops at the bowl's wall and the copper lining sits on its rim, so no part runs inside another
+  { id: `${id}-stem`, kind: 'bar', material: 'root', channel: ch, a: [at[0] - 0.75 * scale, at[1] + 0.12 * scale, at[2]], b: [at[0] - 0.06 * scale, at[1] + 0.0096 * scale, at[2]], thick: 0.045 * scale, g: 90 },
   { id: `${id}-bowl`, kind: 'bar', material: 'root', channel: ch, a: [at[0] + 0.05 * scale, at[1] - 0.1 * scale, at[2]], b: [at[0] + 0.12 * scale, at[1] + 0.32 * scale, at[2]], thick: 0.13 * scale, g: 90 },
-  { id: `${id}-lining`, kind: 'disc', material: 'brass', tint: '#c07040', channel: ch, pos: [at[0] + 0.12 * scale, at[1] + 0.33 * scale, at[2]], radius: 0.1 * scale, thick: 0.03, rot: [Math.PI / 2, 0, 0], g: 40 },
+  { id: `${id}-lining`, kind: 'disc', material: 'brass', tint: '#c07040', channel: ch, pos: [at[0] + 0.12 * scale, at[1] + 0.355 * scale, at[2]], radius: 0.1 * scale, thick: 0.03, rot: [Math.PI / 2, 0, 0], g: 40 },
 ];
+const PIPE_WHY = 'in the unseen Crab\'s hand: lifted out of the painting, smoked and laid back';
+const SHELF = { id: 'shelf', kind: 'slab', material: 'stone', channel: 1, pos: [2.6, -1.3, 0.2], size: [2.4, 0.16, 1.2], g: 200 };
+const SET = { id: 'set', kind: 'slab', material: 'stone', channel: 1, pos: [0.6, -0.6, -0.6], size: [2.0, 1.5, 1.2], g: 260 };
 const TITLE = 'Copper, Silver, Gold: an Indestructible Metallic Alloy';
 const OURS = 'Gödel, Escher, Bach: an Eternal Golden Braid';
 const SHAPE_SAME = JSON.stringify(titleShape(TITLE)) === JSON.stringify(titleShape(OURS));
@@ -44,7 +49,14 @@ const MIRROR = (k) => { const a = Math.PI * (1.15 + k * 0.17); return { pos: [3.
 const CF = { c: [0, 0.4, 0], w: 4.2, h: 3.0 };
 const lineFor = (local) => (local < 11 ? 'drawing' : local < 17 ? 'painting' : 'real');
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  smoke: [[0, [0.23, 1.37, -0.11], 8], [6.8, [0.28, 0.49, -0.04], 8]],
+  ladder: [[0, [0.06, 1.01, -0.08], 8.4], [6.4, [0.02, 0.12, -0.01], 8.4]],
+  mirrors: [[0, [0.46, 1.05, -0.27], 8.4], [8.1, [0.41, -0.59, 0.2], 8.42]],
+  ceci: [[0, [0.01, 1.55, -0.04], 8], [6.2, [-0.08, 0.4, -0.03], 8]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d7',
   title: 'Pictures that leave their frames',
   scenes: [
@@ -100,27 +112,27 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
-});
+}, FRAMES));
 
 const SETS = {
   smoke: {
     layout: (local) => [
-      { id: 'wall', kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.6, -1.25], size: [9.0, 4.6, 0.2], g: 700 },
+      { id: 'wall', kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.5, -1.25], size: [9.0, 4.8, 0.2], g: 700 },
       ...frame('frame', FR),
-      { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, pos: [FR.c[0], FR.c[1], FR.c[2] - 0.02], size: [FR.w - 0.1, FR.h - 0.1, 0.04], g: 300 },
-      { id: 'trunk', kind: 'bar', material: 'root', channel: 1, a: [FR.c[0] - 0.6, FR.c[1] - 1.1, FR.c[2] + 0.08], b: [FR.c[0] - 0.6, FR.c[1] + 0.4, FR.c[2] + 0.08], thick: 0.1, g: 100 },
+      { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, pos: [FR.c[0], FR.c[1], FR.c[2] - 0.02], size: [FR.w - 0.18, FR.h - 0.18, 0.04], g: 300 },
+      { id: 'trunk', kind: 'bar', material: 'root', channel: 1, a: [FR.c[0] - 0.6, FR.c[1] - 1.1, FR.c[2] + 0.09], b: [FR.c[0] - 0.6, FR.c[1] + 0.23, FR.c[2] + 0.09], thick: 0.1, g: 100 },
       { id: 'crown', kind: 'tubes', material: 'leaf', channel: 1, paths: [0, 1, 2, 3, 4].map((k) => { const a = 0.4 + k * 0.6; return [[FR.c[0] - 0.6, FR.c[1] + 0.3, FR.c[2] + 0.1], [FR.c[0] - 0.6 + 0.7 * Math.cos(a), FR.c[1] + 0.35 + 0.6 * Math.sin(a), FR.c[2] + 0.1]]; }), thick: 0.06, g: 200 },
-      ...pipe('pipe', pipeAt(local), 3),
+      ...pipe('pipe', pipeAt(local), 3).map((p) => floated(p, PIPE_WHY)),
       { id: 'silver', kind: 'spheres', material: 'mercury', channel: 2, points: [[FR.c[0] + FR.w / 2, FR.c[1] + FR.h / 2, FR.c[2] + 0.05], [FR.c[0] - FR.w / 2, FR.c[1] - FR.h / 2, FR.c[2] + 0.05]], radius: 0.12, g: 60 },
-      { id: 'shelf', kind: 'slab', material: 'stone', channel: 1, pos: [2.6, -1.3, 0.2], size: [2.4, 0.16, 1.2], g: 200 },
+      SHELF, ...legs('smoke-shelf', SHELF),
       { id: 'book', kind: 'slab', material: 'chalk', tint: '#b9a37a', channel: 2, pos: [2.6, -1.0, 0.0], size: [1.9, 0.44, 0.6], g: 160 },
       { id: 'smoke', kind: 'cloud', material: 'smoke', body: false, g: 400, points: (j, count) => { const u = j / count; const a = u * 14; return [OUT[0] + 0.12 + 0.25 * u * Math.sin(a), OUT[1] + 0.4 + u * 1.6, OUT[2] + 0.2 * Math.cos(a)]; } },
     ],
     labels: (local, end) => [
       { id: 'lvl', text: `level: ${levelAt(local)}`, at: [pipeAt(local)[0], pipeAt(local)[1] + 0.65, pipeAt(local)[2]], tone: levelAt(local) === 'real' ? 'gold' : 'light', size: 'xs', alpha: end(1.0) },
       { id: 'cu', text: 'copper: the bowl', at: [OUT[0], OUT[1] - 0.45, OUT[2]], tone: 'ember', size: 'xs', alpha: fadeIn(local, 16.8, 17.4) * (1 - fadeIn(local, 21.8, 22.2)) },
-      { id: 'au', text: 'gold: the frame', at: [FR.c[0], FR.c[1] + FR.h / 2 + 0.3, FR.c[2]], tone: 'gold', size: 'xs', alpha: fadeIn(local, 17.4, 18.0) * end(0) },
-      { id: 'ag', text: 'silver: a lining', at: [FR.c[0] + FR.w / 2, FR.c[1] + FR.h / 2 + 0.3, FR.c[2]], tone: 'light', size: 'xs', alpha: fadeIn(local, 18.0, 18.6) * end(0) },
+      { id: 'au', text: 'gold: the frame', at: [FR.c[0] - 0.5, FR.c[1] + FR.h / 2 + 0.3, FR.c[2]], tone: 'gold', size: 'xs', alpha: fadeIn(local, 17.4, 18.0) * end(0) },
+      { id: 'ag', text: 'silver: a lining', at: [FR.c[0] + FR.w / 2 + 0.25, FR.c[1] + FR.h / 2 + 0.3, FR.c[2]], tone: 'light', size: 'xs', alpha: fadeIn(local, 18.0, 18.6) * end(0) },
       { id: 'title', text: 'Copper, Silver, Gold: an Indestructible Metallic Alloy', at: [2.6, -0.45, 0.4], tone: 'light', size: 'xs', alpha: fadeIn(local, 22.4, 23.0) * end(0) },
       { id: 'shape', text: `same shape as this book's title: ${SHAPE_SAME ? 'yes' : 'no'}`, at: [2.6, -0.05, 0.4], tone: 'gold', size: 'xs', alpha: fadeIn(local, 23.6, 24.2) * end(0) },
     ],
@@ -130,11 +142,14 @@ const SETS = {
       const b = burnt(local); const tip = [-2.0 + 1.4 * (1 - b * 0.6), -0.2, 0];
       const out = [
         { id: 'table', kind: 'slab', material: 'stone', channel: 1, pos: [-1.6, -1.7, 0], size: [3.6, 0.24, 1.8], g: 400 },
-        { id: 'clay-stem', kind: 'bar', material: 'chalk', channel: 2, a: [-3.2, -0.5, 0], b: tip, thick: 0.05, g: 120 },
+        // the stem starts at the bowl's wall; the bowl rests on one thin rod standing on the table
+        { id: 'clay-stem', kind: 'bar', material: 'chalk', channel: 2, a: [-3.05, -0.5 + (0.3 * 0.15) / (tip[0] + 3.2), 0], b: tip, thick: 0.05, g: 120 },
+        rod('ladder-clay-rest', [-3.2, -0.555, 0], { channel: 2 }, { floorY: -1.565 }),
+        { id: 'ladder-clay-foot', kind: 'disc', material: 'iron', tint: '#4a4440', grains: false, channel: 2, pos: [-3.2, -1.57, 0], radius: 0.1, thick: 0.02, rot: [Math.PI / 2, 0, 0] },
         { id: 'clay-bowl', kind: 'bar', material: 'chalk', channel: 2, a: [-3.2, -0.55, 0], b: [-3.15, 0.0, 0], thick: 0.15, g: 120 },
         { id: 'rail-l', kind: 'bar', material: 'root', channel: 1, a: [1.2, -1.9, 0], b: [1.2, 2.2, 0], thick: 0.07, g: 160 },
         { id: 'rail-r', kind: 'bar', material: 'root', channel: 1, a: [2.8, -1.9, 0], b: [2.8, 2.2, 0], thick: 0.07, g: 160 },
-        ...[0, 1, 2, 3, 4, 5].map((k) => ({ id: `rung${k}`, kind: 'bar', material: 'root', channel: 1, a: [1.2, RUNG(k)[1] - 0.18, 0], b: [2.8, RUNG(k)[1] - 0.18, 0], thick: 0.045, g: 60 })),
+        ...[0, 1, 2, 3, 4, 5].map((k) => ({ id: `rung${k}`, kind: 'bar', material: 'root', channel: 1, a: [1.27, RUNG(k)[1] - 0.18, 0], b: [2.73, RUNG(k)[1] - 0.18, 0], thick: 0.045, g: 60 })),
         { id: 'ember', kind: 'cloud', material: 'ember', body: false, g: 220, points: (j, count) => { const a = (j / count) * Math.PI * 2 * 7; const r = 0.12 * ((j * 31) % 17) / 17; return [-3.15 + r * Math.cos(a), 0.05 + 0.06 * Math.sin(a * 3), r * Math.sin(a)]; } },
         { id: 'ash', kind: 'cloud', material: 'ash', body: false, g: 260, points: (j, count) => { const u = j / count; return [-3.4 + 1.1 * ((j * 7919) % 97) / 97, -1.55, 0.6 * (((j * 104729) % 89) / 89 - 0.5) + 0.0 * u]; } },
       ];
@@ -156,11 +171,11 @@ const SETS = {
     layout: (local) => {
       const m = mirrorsAt(local); const out = [
         { id: 'floor', kind: 'slab', material: 'stone', channel: 1, pos: [0.4, -1.95, 0.4], size: [8.4, 0.12, 5.0], g: 400 },
-        { id: 'set', kind: 'slab', material: 'stone', channel: 1, pos: [0.6, -0.6, -0.6], size: [2.0, 1.5, 1.2], g: 260 },
+        SET, ...legs('mirrors-set', SET),
         { id: 'screen', kind: 'slab', material: 'glass', channel: 2, pos: [0.6, -0.55, 0.05], size: [1.6, 1.1, 0.05], g: 160 },
-        { id: 'tripod', kind: 'tubes', material: 'iron', channel: 1, paths: [[[0.6, -1.9, 2.4], [0.6, -0.6, 2.0]], [[0.2, -1.9, 1.8], [0.6, -0.6, 2.0]], [[1.0, -1.9, 1.8], [0.6, -0.6, 2.0]]], thick: 0.03, g: 120 },
+        { id: 'tripod', kind: 'tubes', material: 'iron', channel: 1, paths: [[[0.6, -1.9, 2.4], [0.6, -0.635, 2.0]], [[0.2, -1.9, 1.8], [0.6, -0.635, 2.0]], [[1.0, -1.9, 1.8], [0.6, -0.635, 2.0]]], thick: 0.03, g: 120 },
         { id: 'camera', kind: 'slab', material: 'glass', tint: '#3a3f48', channel: 2, pos: [0.6, -0.45, 2.0], size: [0.5, 0.35, 0.6], g: 100 },
-        { id: 'eye', kind: 'lens', material: 'glass', channel: 2, pos: [0.6, -0.45, 1.68], radius: 0.13, thick: 0.06, g: 60 },
+        { id: 'eye', kind: 'lens', material: 'glass', channel: 2, pos: [0.6, -0.45, 1.655], radius: 0.13, thick: 0.06, g: 60 },
         { id: 'nest', kind: 'cloud', material: 'light', body: false, g: 360, points: (j, count) => { const k = j % 4; const s = 0.7 ** (k + 1); const u = (j / count) * 4 % 1; const p = u < 0.25 ? [u * 4, 0] : u < 0.5 ? [1, (u - 0.25) * 4] : u < 0.75 ? [1 - (u - 0.5) * 4, 1] : [0, 1 - (u - 0.75) * 4]; return [0.6 + (p[0] - 0.5) * 1.5 * s, -0.55 + (p[1] - 0.5) * 1.0 * s, 0.1]; } },
       ];
       for (let k = 0; k < NM; k += 1) {
@@ -186,11 +201,13 @@ const SETS = {
       return [
         { id: 'wall', kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.4, -0.3], size: [8.0, 4.6, 0.2], g: 600 },
         ...frame('cf', { ...CF, c: [CF.c[0], CF.c[1], 0] }, 0.1),
-        { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, pos: [0, CF.c[1], -0.06], size: [CF.w - 0.1, CF.h - 0.1, 0.04], g: 300 },
-        ...pipe('painted', [0.3, 0.75, 0.06], 2, 1.6),
+        { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, pos: [0, CF.c[1], -0.06], size: [CF.w - 0.2, CF.h - 0.2, 0.04], g: 300 },
+        ...pipe('painted', [0.3, 0.75, 0.18], 2, 1.6),
         { id: 'words', kind: 'text', text: 'Ceci n\'est pas une pipe', font: 'serif', material: 'iron', channel: 2, pos: [0, -0.75, 0.08], height: 0.34, g: 600 },
-        { id: 'underline', kind: 'bar', material: 'iron', channel: 3, ...under, thick: 0.03, g: 60 },
+        floated({ id: 'underline', kind: 'bar', material: 'iron', channel: 3, ...under, thick: 0.03, g: 60 }, 'a pointer under what "this" names: a diagram of the reading, not a thing'),
         ...pipe('real', [0.3, 2.3, 0.6], 3, 1.2).map((p) => ({ ...p, alpha: fadeIn(local, 17.2, 18.4) })),
+        // the real pipe rests on a thin peg from the wall, under its bowl
+        strut('ceci-real-peg', [0.36, 2.154, -0.2], [0.36, 2.154, 0.62], { channel: 3, alpha: fadeIn(local, 17.2, 18.4) }),
       ];
     },
     labels: (local, end) => {

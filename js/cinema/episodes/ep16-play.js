@@ -11,6 +11,7 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { stair } from '../../core/geb/strange-cinema.js';
+import { phonedPlay } from './ep15-stand.js';
 
 /** The staircase of the first scenes; EYE is the one place from which its top hides its foot. */
 export const STAIR = stair({ steps: 16, rise: 0.2, half: 1.6, shear: 3.6, base: -1.3 });
@@ -21,7 +22,8 @@ export const HOP0 = 1.8; export const HOP = 0.6; // the marble's first hop, and 
 const FRONT = (z = 11, y = 1.0, x = 0, span = 9.5) => ({ pos: [x, y, z], look: [0, 0.3, 0], span });
 const AT_STAIR = (pos, span = 8.5) => ({ pos, look: [...STAIR_LOOK], span });
 
-export const PLAY = Object.freeze({
+/** The screenplay before phone frames (deep dives 1 and 2 reuse its scenes and frame them for their own captions). */
+export const RAW = Object.freeze({
   id: 'ep16',
   title: 'Strange loops',
   scenes: [
@@ -157,6 +159,23 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+/** What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay). */
+export const FRAMES = Object.freeze({
+  climb: [[0,[-0.15,0.78,0.54],9.64], [7.7,[0.27,-0.3,1.42],9]],
+  round: [[0,[0.17,-0.69,1.78],9], [7.2,[-0.01,-0.95,2.19],9]],
+  seam: [[0,[0.15,-0.88,2.13],9], [7.2,[0.16,-0.6,1.61],9]],
+  canon: [[0,[-0.06,1.21,0.14],7.3], [5.6,[0.02,0.24,-0.17],7]],
+  levels: [[0,[-0.05,1.55,-0.05],9.4], [6.6,[-0.03,-0.35,0.07],9.5]],
+  tangle: [[0,[0.06,1.51,-0.1],9.5], [6.8,[0.03,-0.33,0.04],9.5]],
+  game: [[0,[-0.07,1.37,-0.12],8.04], [6.8,[0.01,0.5,-0.01],8]],
+  cross: [[0,[-0.05,1.5,-0.04],9.46], [6.8,[-0.04,-0.06,0],9.5]],
+  twist: [[0,[0.04,0.74,-0.32],5.89], [6.8,[0.01,-0.3,0.13],5.8]],
+  self: [[0,[-0.01,0.36,-0.06],5.98], [5.8,[0.01,-1.15,0.05],6]],
+  palace: [[0,[-0.04,1.49,-0.29],8.5], [6.8,[-0.07,0.74,-0.07],8.5], [18.2,[0.01,0.35,-0.24],8.5]],
+  coda: [[0,[-0.21,1.44,1.01],10], [5.6,[-0.19,1.05,0.91],10], [10.4,[-0.06,0.65,0.54],10]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 

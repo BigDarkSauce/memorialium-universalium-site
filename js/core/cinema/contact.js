@@ -26,19 +26,32 @@ function offRod(q, { a, b, thick = 0.05 }) {
   const u = Math.min(1, Math.max(0, d.reduce((s, x, i) => s + x * (q[i] - a[i]), 0) / L2));
   return Math.hypot(...q.map((x, i) => x - a[i] - u * d[i])) - thick;
 }
+/** A point in a slab's own frame: its turns undone in reverse order. */
+function inFrame(q, { pos = [0, 0, 0], rot = [0, 0, 0] }) {
+  const [a, b, c] = rot.map((r) => -r); const [x, y, z] = q.map((v, d) => v - pos[d]);
+  const y1 = y * Math.cos(a) - z * Math.sin(a); const z1 = y * Math.sin(a) + z * Math.cos(a);
+  const x2 = x * Math.cos(b) + z1 * Math.sin(b); const z2 = -x * Math.sin(b) + z1 * Math.cos(b);
+  return [x2 * Math.cos(c) - y1 * Math.sin(c), x2 * Math.sin(c) + y1 * Math.cos(c), z2];
+}
+/** How far a point is from a slab (0 inside it): a big slab is sampled too thinly to tell resting on it from hovering over it. */
+const offSlab = (q, p) => Math.hypot(...inFrame(q, p).map((v, d) => Math.max(0, Math.abs(v) - p.size[d] / 2)));
+const endsOf = (k) => (k.p.kind === 'bar' ? [k.p.a, k.p.b, ...k.pts] : k.pts);
 /** Inside a box-like or round piece: exact for the kinds that hold other things' ends (a slab's body, a ball, a bar). */
-function near(a, b) {
+function near(a, b, exact = false) {
   const g = Math.min(0.35, Math.max(a.gap, b.gap)); if (!boxesNear(a, b, g)) return false;
   if ([[a, b], [b, a]].some(([rod, k]) => rod.p.kind === 'bar' && k.pts.some((q) => offRod(q, rod.p) <= TOUCH))) return true;
+  if ([[a, b], [b, a]].some(([slab, k]) => slab.p.kind === 'slab' && endsOf(k).some((q) => offSlab(q, slab.p) <= TOUCH))) return true;
+  if (exact && [a, b].some((k) => k.p.kind === 'slab' && k.gap > TOUCH) && ![a, b].every((k) => k.p.kind === 'slab')) return false;
   const grid = new Set(); for (const q of a.pts) for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) for (const dz of [-1, 0, 1]) grid.add(cell([q[0] + dx * g, q[1] + dy * g, q[2] + dz * g], g));
   for (const q of b.pts) if (grid.has(cell(q, g)) && a.pts.some((r) => Math.hypot(r[0] - q[0], r[1] - q[1], r[2] - q[2]) <= g)) return true;
   return false;
 }
 
-export function floating(pieces, { sample, floorY = -1.9 }) {
+/** `exact` also names what only hovers over a big slab, closer than the thin sampling can tell (up to 0.35): for looking at. */
+export function floating(pieces, { sample, floorY = -1.9, exact = false }) {
   const c = clouds(pieces, sample); const up = new Set(); const queue = [];
   c.forEach((k, i) => { if (k.lo[1] <= floorY + 0.12) { up.add(i); queue.push(i); } });
-  while (queue.length) { const i = queue.pop(); c.forEach((k, j) => { if (!up.has(j) && near(c[i], k)) { up.add(j); queue.push(j); } }); }
+  while (queue.length) { const i = queue.pop(); c.forEach((k, j) => { if (!up.has(j) && near(c[i], k, exact)) { up.add(j); queue.push(j); } }); }
   // Excused pieces are not faults themselves; they hold others up only when they stand on something (a slate on its easel).
   return c.filter((k, i) => !up.has(i) && !k.p.float && !HUNG.test(k.id)).map((k) => k.id);
 }
@@ -63,11 +76,7 @@ function inHollow(q, { pos = [0, 0, 0], profile }) {
 
 /** Is a point inside a turned slab? Asked in the slab's own frame (its turns undone in reverse order), so a slope is a slope. */
 function inTurned(q, { pos = [0, 0, 0], size, rot }) {
-  const [a, b, c] = rot.map((r) => -r); const [x, y, z] = q.map((v, d) => v - pos[d]);
-  const y1 = y * Math.cos(a) - z * Math.sin(a); const z1 = y * Math.sin(a) + z * Math.cos(a);
-  const x2 = x * Math.cos(b) + z1 * Math.sin(b); const z2 = -x * Math.sin(b) + z1 * Math.cos(b);
-  const local = [x2 * Math.cos(c) - y1 * Math.sin(c), x2 * Math.sin(c) + y1 * Math.cos(c), z2];
-  return local.every((v, d) => Math.abs(v) < size[d] / 2 - MEET);
+  return inFrame(q, { pos, rot }).every((v, d) => Math.abs(v) < size[d] / 2 - MEET);
 }
 
 /** Built objects are named `${object}-${part}`; two objects clash when points of one lie inside a solid part of the other. */

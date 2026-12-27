@@ -7,6 +7,7 @@
  */
 import { unwatched, recall, interleave, MEMORIES, tile, tiles, CANDIDATES, matched, machine, withOwnOutput, godelOf } from '../../core/geb/self-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { legs, rod, bracket, floated, phonedPlay } from './ep16-stand-b.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 8.6) => ({ pos, look, span });
@@ -28,12 +29,14 @@ const candle = (x = 0, ch = 2) => ({ id: `candle${x}`, kind: 'bar', material: 'w
 const HORN = Array.from({ length: 60 }, (_, i) => { const u = i / 59; const a = u * Math.PI * 5; return [0.55 * Math.cos(a) * (1 - 0.3 * u), 0.3 + 0.55 * Math.sin(a) * (1 - 0.3 * u), 0.25 * u - 0.1]; });
 const ME = [-3.0, 0.0, 0]; const FRIEND = [3.0, 0.0, 0];
 const cluster = (c, n, seed) => Array.from({ length: n }, (_, i) => { const a = i * 2.4 + seed; const r = 0.25 + 0.55 * ((i * 37) % 11) / 11; return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a) * 0.9, c[2] + 0.2 * Math.sin(i)]; });
+const CONSTELLATION = 'a constellation of symbols inside a mind, not a thing on the stage';
 const CALLS = [{ caller: 'me', symbol: 'mountain' }, { caller: 'friend', symbol: 'mountain' }];
 const ANSWERS = interleave(CALLS);
 const callerAt = (local) => (local < 13 ? null : Math.floor((local - 13) / 2.2) % 2 === 0 ? 'me' : 'friend');
 
 // ---- tiles that seem to choose their shapes --------------------------------------------------------------------------
 const TS = 0.95; const T0 = [-3.6, -1.7, -0.6];
+const SKETCH = 'a sketch of the tiling drawn in the air, a diagram';
 const ACCEPTED = CANDIDATES.filter(matched); const REJECTED = CANDIDATES.filter((c) => !matched(c));
 const SHOW_OK = ACCEPTED[1]; const SHOW_BAD = REJECTED[0];
 /** A tile outline at a place in the vertical picture plane (x right, y up), scaled. */
@@ -45,7 +48,14 @@ const PARTS0 = 3; const partsAt = (local) => PARTS0 + Math.max(0, Math.min(6, Ma
 const gearAt = (i) => [-3.4 + i * 0.72, -0.2 + (i % 2) * 0.3, 0];
 const TOPICS = Object.freeze([['Carroll\'s regress', 'Two-Part Invention'], ['Gödel', 'Chapter XIV'], ['Lucas answered', 'Chapter XV'], ['Church, Turing', 'Chapter XVII'], ['AI', 'Chapters XVIII–XIX']]);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  watcher: [[0, [0.03, 0.75, -0.91], 7.4], [6.7, [0.05, -0.63, -0.49], 7.4]],
+  horn: [[0, [0.07, 1.38, -0.11], 9], [6, [0.01, -0.49, 0.15], 9]],
+  tiles: [[0, [0.26, 0.97, -0.21], 9.2], [6, [0.28, -0.55, 0.09], 9.2], [12, [0.29, -0.06, 0.01], 9.2]],
+  machine: [[0, [0.03, 1.23, -0.14], 9], [6.4, [-0.03, -0.77, 0.06], 9], [11, [0.1, -0.3, 0.05], 7.8], [29.8, [0.2, 0.9, 0], 7.4]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d5',
   title: 'The self-symbol, borrowed code and Lucas',
   scenes: [
@@ -104,7 +114,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
-});
+}, FRAMES));
 
 const SETS = {
   watcher: {
@@ -113,9 +123,15 @@ const SETS = {
         { id: 'floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.95, -0.6], size: [7.0, 0.14, 4.0], g: 500 },
         candle(0), flame(),
       ];
-      for (let k = 0; k < NM; k += 1) out.push({ id: `pane${k}`, kind: 'slab', material: 'glass', channel: 3, pos: mirrorAt(k), size: [0.9, 1.4, 0.05], rot: [0, facing(k), 0], alpha: k < n ? 1 : 0, g: 140 });
+      for (let k = 0; k < NM; k += 1) {
+        const pane = { id: `pane${k}`, kind: 'slab', material: 'glass', channel: 3, pos: mirrorAt(k), size: [0.9, 1.4, 0.05], rot: [0, facing(k), 0], alpha: k < n ? 1 : 0, g: 140 };
+        // each watcher's pane stands on a thin post; once the ring closes, a short bracket ties its top to the ring
+        const [px, py, pz] = pane.pos; const a = Math.PI * (0.95 + (k / (NM - 1)) * 1.1);
+        out.push(pane, rod(`watcher-pane${k}-post`, [px, py - 0.7, pz], pane, { floorY: -1.88 }));
+        out.push(bracket(`watcher-pane${k}-bracket`, [px, py + 0.7, pz], [MR * 1.06 * Math.cos(a), 0.95 - 0.02, MR * 1.06 * Math.sin(a) * 0.8], { channel: 2, alpha: fadeIn(local, CLOSE, CLOSE + 1.4) }));
+      }
       out.push({ id: 'ring', kind: 'band', material: 'gold', channel: 2, path: Array.from({ length: 36 }, (_, i) => { const a = (i / 36) * Math.PI * 2; return [MR * 1.06 * Math.cos(a), 0.95, MR * 1.06 * Math.sin(a) * 0.8]; }), width: 0.08, twist: 0, closed: true, alpha: fadeIn(local, CLOSE, CLOSE + 1.4), g: 200 });
-      out.push({ id: 'self', kind: 'spheres', material: 'gold', channel: 2, points: [[0, 0.95, 0]], radius: 0.16, alpha: fadeIn(local, CLOSE, CLOSE + 1.4), g: 60 });
+      out.push(floated({ id: 'self', kind: 'spheres', material: 'gold', channel: 2, points: [[0, 0.95, 0]], radius: 0.16, alpha: fadeIn(local, CLOSE, CLOSE + 1.4), g: 60 }, 'the self-symbol: a symbol shown above the flame it models, not a thing'));
       return out;
     },
     labels: (local, end) => {
@@ -134,10 +150,13 @@ const SETS = {
       return [
         { id: 'stage', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.7, 0], size: [8.6, 0.2, 2.4], g: 500 },
         { id: 'horn', kind: 'tubes', material: 'brass', channel: 2, paths: [HORN], thick: 0.07, g: 420 },
-        { id: 'bell', kind: 'bowl', material: 'brass', channel: 2, pos: [HORN.at(-1)[0] + 0.05, HORN.at(-1)[1], HORN.at(-1)[2] + 0.35], radius: 0.38, depth: 0.3, rot: [-Math.PI / 2, 0, 0], g: 160 },
+        // the bell sits on the horn's end and opens out of it (it hung a little in front, turned the other way)
+        { id: 'bell', kind: 'bowl', material: 'brass', channel: 2, pos: [HORN.at(-1)[0], HORN.at(-1)[1], HORN.at(-1)[2] + 0.07 + 0.3], radius: 0.38, depth: 0.3, rot: [Math.PI / 2, 0, 0], g: 160 },
         { id: 'stand', kind: 'bar', material: 'iron', channel: 1, a: [0, -1.6, 0], b: [0, -0.3, 0], thick: 0.05, g: 60 },
-        { id: 'me', kind: 'spheres', material: 'glass', channel: 3, points: cluster(ME, 9, 0.3), radius: 0.17, g: 300 },
-        { id: 'friend', kind: 'spheres', material: 'gold', channel: 3, points: cluster(FRIEND, 9, 1.1), radius: 0.17, g: 300 },
+        // a thin iron foot plate spreads the stand on the stage
+        { id: 'horn-stand-foot', kind: 'disc', material: 'iron', tint: '#4a4440', channel: 1, grains: false, pos: [0, -1.585, 0], radius: 0.3, thick: 0.03, rot: [Math.PI / 2, 0, 0] },
+        floated({ id: 'me', kind: 'spheres', material: 'glass', channel: 3, points: cluster(ME, 9, 0.3), radius: 0.17, g: 300 }, CONSTELLATION),
+        floated({ id: 'friend', kind: 'spheres', material: 'gold', channel: 3, points: cluster(FRIEND, 9, 1.1), radius: 0.17, g: 300 }, CONSTELLATION),
         { id: 'cord-me', kind: 'tubes', material: 'thread', channel: 1, paths: [[[-0.5, 0.2, 0], [-1.6, 0.7, 0.2], [ME[0] + 0.7, ME[1] + 0.2, 0]]], thick: 0.03, alpha: who === 'me' ? 1 : who ? 0.15 : 0, g: 80 },
         { id: 'cord-fr', kind: 'tubes', material: 'thread', channel: 1, paths: [[[0.5, 0.2, 0], [1.6, 0.7, 0.2], [FRIEND[0] - 0.7, FRIEND[1] + 0.2, 0]]], thick: 0.03, alpha: who === 'friend' ? 1 : who ? 0.15 : 0, g: 80 },
         { id: 'notes', kind: 'cloud', material: 'light', body: false, g: 300, points: (j, count) => { const u = j / count; const a = u * 9; return [Math.sin(a) * 0.3 * u + (u - 0.5) * 6.4, 1.6 + 0.25 * Math.sin(a * 1.7), 0.3]; } },
@@ -158,16 +177,20 @@ const SETS = {
     layout: (local) => {
       const out = [];
       for (let i = 0; i < 8; i += 1) for (let j = 0; j < 3; j += 1) out.push({ id: `t${i}-${j}`, kind: 'slab', material: 'stone', channel: 1, pos: [T0[0] + i * TS, T0[1], T0[2] + j * TS * 0.9], size: [TS * 0.94, 0.1, TS * 0.84], alpha: i === 1 && j === 2 ? 1 - fadeIn(local, 4.6, 5.4) : 1, g: 30 });
+      // four short feet under the corner tiles carry the tile floor (the tiles touch edge to edge)
+      for (const [i, j] of [[0, 0], [7, 0], [0, 2], [7, 2]]) out.push(rod(`tiles-foot${i}${j}`, [T0[0] + i * TS, T0[1] - 0.05, T0[2] + j * TS * 0.9], { channel: 1 }));
       const c = crawlAt(local);
       const bend = fadeIn(local, 6.0, 10.0);
       const live = { bottom: SHOW_OK.bottom * bend, top: SHOW_OK.top * bend, left: SHOW_OK.left * bend, right: SHOW_OK.right * bend };
-      out.push({ id: 'creature', kind: 'tubes', material: 'root', channel: 2, paths: [outline(live, c, 0.8, 0.25)], thick: 0.05, straight: true, g: 200 });
+      out.push(floated({ id: 'creature', kind: 'tubes', material: 'root', channel: 2, paths: [outline(live, c, 0.8, 0.25)], thick: 0.05, straight: true, g: 200 }, 'the tile creature crawling out of the floor, mid-leap'));
       // the accepted shape fills a patch; the rejected one leaves a gap
       const patch = []; for (let i = 0; i < 3; i += 1) for (let j = 0; j < 2; j += 1) patch.push(outline(SHOW_OK, [0.7 + i * 0.8, 0.1 + j * 0.8], 0.8));
-      out.push({ id: 'patch', kind: 'tubes', material: 'chalk', channel: 1, paths: patch, thick: 0.03, straight: true, alpha: fadeIn(local, 10.6, 11.6), g: 400 });
+      out.push(floated({ id: 'patch', kind: 'tubes', material: 'chalk', channel: 1, paths: patch, thick: 0.03, straight: true, alpha: fadeIn(local, 10.6, 11.6), g: 400 }, SKETCH));
       const bad = []; for (let i = 0; i < 2; i += 1) for (let j = 0; j < 2; j += 1) bad.push(outline(SHOW_BAD, [-3.2 + i * 0.8, 0.5 + j * 0.8], 0.8));
-      out.push({ id: 'bad', kind: 'tubes', material: 'thread', channel: 1, tint: '#c0644a', paths: bad, thick: 0.03, straight: true, alpha: fadeIn(local, 11.4, 12.4), g: 300 });
-      out.push({ id: 'judge', kind: 'grid', material: 'iron', channel: 2, xs: [0.5, 1.3, 2.1, 2.9, 3.7], ys: [2.05, 0.0], z: 0.35, thick: 0.035, alpha: fadeIn(local, 16.0, 17.0), g: 200 });
+      out.push(floated({ id: 'bad', kind: 'tubes', material: 'thread', channel: 1, tint: '#c0644a', paths: bad, thick: 0.03, straight: true, alpha: fadeIn(local, 11.4, 12.4), g: 300 }, SKETCH));
+      const judge = { id: 'judge', kind: 'grid', material: 'iron', channel: 2, xs: [0.5, 1.3, 2.1, 2.9, 3.7], ys: [2.05, 0.0], z: 0.35, thick: 0.035, alpha: fadeIn(local, 16.0, 17.0), g: 200 };
+      // the frame stands on two posts: on the tile floor where it lies over it, else on the ground
+      out.push(judge, ...[0.5, 3.7].map((x, k) => rod(`tiles-judge-post${k}`, [x, -0.035, 0.35], judge, { floorY: x < T0[0] + 7 * TS + TS * 0.47 ? T0[1] + 0.05 : -1.9 })));
       return out;
     },
     labels: (local, end) => [
@@ -179,11 +202,15 @@ const SETS = {
   },
   machine: {
     layout: (local) => {
-      const n = partsAt(local); const out = [
-        { id: 'base', kind: 'slab', material: 'stone', channel: 1, pos: [-0.6, -1.4, 0], size: [6.6, 0.4, 1.6], g: 500 },
+      const n = partsAt(local); const base = { id: 'base', kind: 'slab', material: 'stone', channel: 1, pos: [-0.6, -1.4, 0], size: [6.6, 0.4, 1.6], g: 500 }; const out = [
+        base, ...legs('machine-base', base, { inset: 0.4 }),
         candle(3.7, 1), { ...flame(), points: (j, count) => { const s = (j / count) ** 0.8; const r = 0.22 * Math.sin(Math.PI * Math.min(1, 0.15 + s)) ** 0.6 * (1 - s) ** 0.5; const a = j * 2.399; return [3.7 + r * Math.cos(a), WICK[1] + 0.1 + s * 0.85, r * Math.sin(a) * 0.8]; } },
       ];
-      for (let i = 0; i < PARTS0 + 6; i += 1) out.push({ id: `gear${i}`, kind: 'gear', material: i < PARTS0 ? 'brass' : 'gold', channel: 2, pos: gearAt(i), radius: 0.42, teeth: 8, angle: (i % 2 ? -1 : 1) * local * 0.7 + (i % 2) * 0.39, thick: 0.18, alpha: i < n ? fadeIn(local, i < PARTS0 ? 0 : 9.4 + (i - PARTS0) * 2.6, i < PARTS0 ? 0.01 : 10.2 + (i - PARTS0) * 2.6) : 0, g: 140 });
+      for (let i = 0; i < PARTS0 + 6; i += 1) {
+        const gear = { id: `gear${i}`, kind: 'gear', material: i < PARTS0 ? 'brass' : 'gold', channel: 2, pos: gearAt(i), radius: 0.42, teeth: 8, angle: (i % 2 ? -1 : 1) * local * 0.7 + (i % 2) * 0.39, thick: 0.18, alpha: i < n ? fadeIn(local, i < PARTS0 ? 0 : 9.4 + (i - PARTS0) * 2.6, i < PARTS0 ? 0.01 : 10.2 + (i - PARTS0) * 2.6) : 0, g: 140 };
+        // each gear turns on an axle post behind it, down to the base
+        out.push(gear, rod(`machine-gear${i}-axle`, [gear.pos[0], gear.pos[1], -0.09 - 0.026], gear, { floorY: -1.2 }));
+      }
       return out;
     },
     labels: (local, end) => {

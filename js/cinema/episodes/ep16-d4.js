@@ -9,6 +9,7 @@
 import { penrose, LOOP_STEPS, loopRises, canonRound, hasTop, LETTERS, solidOf, shadowsOf, sameShadows, leaner } from '../../core/geb/escher-cinema.js';
 import { project } from '../../core/geb/strange-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { legs, rod, floated, phonedPlay } from './ep16-stand-b.js';
 
 // ---- the bars --------------------------------------------------------------------------------------------------------
 const PEN = penrose(2.6, [-1.6, -1.3, -1.0]);
@@ -27,6 +28,7 @@ const helixPath = (li) => Array.from({ length: 49 }, (_, i) => helixAt(li, (i / 
 const BEAD_MAT = ['stone', 'glass', 'gold', 'brass'];
 
 // ---- the globe -------------------------------------------------------------------------------------------------------
+const DESK = Object.freeze({ id: 'desk', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.65, 0], size: [5.2, 0.2, 2.6], g: 600 });
 const G = [0, -0.35, 0]; const GR = [1.15, 0.6, 0.32, 0.17];
 
 // ---- the wheel and the climb -----------------------------------------------------------------------------------------
@@ -49,11 +51,26 @@ function shadowTiles(img, plane) {
   }));
   return out;
 }
-const braid = (k) => Array.from({ length: 41 }, (_, i) => { const u = i / 40; const a = u * Math.PI * 4 + (k * Math.PI * 2) / 3; return [-4.6 + u * 9.2, -0.9 + 0.3 * Math.sin(a), 1.6 + 0.3 * Math.cos(a)]; });
+// the braid starts just inside the left wall (it ran through it), keeping its far end and its two turns
+const BRAID_X0 = WALL_LEFT + 0.15; const BRAID_LEN = 4.6 - BRAID_X0;
+const braid = (k) => Array.from({ length: 41 }, (_, i) => { const u = i / 40; const a = u * Math.PI * 4 + (k * Math.PI * 2) / 3; return [BRAID_X0 + u * BRAID_LEN, -0.9 + 0.3 * Math.sin(a), 1.6 + 0.3 * Math.cos(a)]; });
+/** Where strand k is lowest (a = 3π/2 + 2πm): rods from there to the floor pass no other strand. */
+const braidFeet = (k) => [0, 1].map((m) => { const u = (1.5 * Math.PI - (k * Math.PI * 2) / 3 + 2 * Math.PI * m) / (4 * Math.PI); return [BRAID_X0 + u * BRAID_LEN, -1.2, 1.6]; });
+/** The glass bars stop short of the gold joints, which hide their ends, so no bar runs into the next. */
+const JOINT = 0.22;
+const toward = (a, b, d) => { const L = Math.hypot(...b.map((x, i) => x - a[i])); return a.map((x, i) => x + ((b[i] - x) * d) / L); };
 
 const VIEW = (pos, look, span = 8.6) => ({ pos, look, span });
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  bars: [[0, [-0.39, 0.41, -0.15], 7.6], [6.4, [0.46, -1.18, 0.72], 7.6], [22.8, [0.53, -1.22, 0.41], 7.6]],
+  rank: [[0, [0.05, 0.98, -0.28], 9.4], [6.4, [-1.6, 0.5, 0], 7], [11.6, [-0.6, 0.5, 0], 7], [16.6, [0.4, 0.5, 0], 7], [21.8, [1.0, 0.5, 0], 7], [26.8, [-0.1, 0.5, 0], 7.2]],
+  globe: [[0, [0.02, 0.45, -0.17], 6.18], [6.4, [-0.43, -0.59, 0.07], 4.42], [11.6, [0.5, 0.0, 0.1], 5.6], [17, [-0.05, -0.57, 0.09], 5.93]],
+  wheel: [[0, [0.01, 1.18, -0.07], 7.6], [6.2, [0.08, 0.16, 0.02], 7.6]],
+  solid: [[0, [-0.54, 1.26, -0.85], 8.4], [6.4, [-0.4, 0.14, -0.65], 8.4]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d4',
   title: 'Loops you can walk around',
   scenes: [
@@ -121,7 +138,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.4, stagger: 0.6, lift: 0.9 }, { at: 16.6, dur: 2.0, stagger: 0.4, lift: 0.5 }],
     },
   ],
-});
+}, FRAMES));
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 
@@ -129,9 +146,10 @@ const SETS = {
   bars: {
     layout: (local) => [
       { id: 'table', kind: 'disc', material: 'stone', channel: 1, pos: [CENTRE[0], P0[1] - 0.35, CENTRE[2]], radius: 2.6, thick: 0.22, rot: [Math.PI / 2, 0, 0], g: 600 },
-      { id: 'bar-x', kind: 'bar', material: 'glass', channel: 2, a: P0, b: P1, thick: 0.2, g: 500 },
-      { id: 'bar-z', kind: 'bar', material: 'glass', channel: 2, a: P1, b: P2, thick: 0.2, g: 500 },
-      { id: 'bar-y', kind: 'bar', material: 'glass', channel: 2, a: P2, b: P3, thick: 0.2, g: 500 },
+      ...[0, 1, 2].map((k) => { const a = (k / 3) * Math.PI * 2 + 0.5; return rod(`bars-table-leg${k}`, [CENTRE[0] + 1.9 * Math.cos(a), P0[1] - 0.35 - 0.11, CENTRE[2] + 1.9 * Math.sin(a)], { channel: 1 }); }),
+      { id: 'bar-x', kind: 'bar', material: 'glass', channel: 2, a: P0, b: toward(P1, P0, JOINT), thick: 0.2, g: 500 },
+      { id: 'bar-z', kind: 'bar', material: 'glass', channel: 2, a: toward(P1, P2, JOINT), b: toward(P2, P1, JOINT), thick: 0.2, g: 500 },
+      { id: 'bar-y', kind: 'bar', material: 'glass', channel: 2, a: toward(P2, P3, JOINT), b: P3, thick: 0.2, g: 500 },
       { id: 'post', kind: 'bar', material: 'stone', channel: 1, a: [P0[0], P0[1] - 0.35, P0[2]], b: [P0[0], P0[1] - 0.2, P0[2]], thick: 0.25, g: 60 },
       { id: 'joints', kind: 'spheres', material: 'gold', channel: 3, points: [P1, P2], radius: 0.24, g: 120 },
       { id: 'drops', kind: 'spheres', material: 'water', channel: 3, points: drops(local), radius: 0.12, g: 60 },
@@ -145,8 +163,11 @@ const SETS = {
   },
   rank: {
     layout: () => {
-      const out = [{ id: 'floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, RANK_Y - 0.35, 0], size: [9.6, 0.16, 2.6], g: 500 }];
+      const floor = { id: 'floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, RANK_Y - 0.35, 0], size: [9.6, 0.16, 2.6], g: 500 };
+      const out = [floor, ...legs('rank-floor', floor, { inset: 0.5 })];
       LOOP_STEPS.forEach((l, li) => {
+        // two rods from the plinth hold each coil: under its foot and under the point half a turn on
+        for (const [nm, s] of [['foot', 0], ['half', l.steps / 2]]) { const q = helixAt(li, s); out.push(rod(`rank-coil${li}-${nm}`, [q[0], q[1] - 0.024, q[2]], { channel: 2 }, { floorY: RANK_Y - 0.35 + 0.08 })); }
         const pts = Array.from({ length: l.steps }, (_, s) => helixAt(li, s));
         out.push({ id: `beads${li}`, kind: 'spheres', material: BEAD_MAT[li], channel: li === 0 ? 1 : 3, points: pts, radius: li === 0 ? 0.07 : 0.15, g: li === 0 ? 450 : 120 });
         out.push({ id: `cord${li}`, kind: 'tubes', material: 'thread', channel: 2, paths: [helixPath(li)], thick: 0.025, g: 200 });
@@ -165,8 +186,8 @@ const SETS = {
   },
   globe: {
     layout: (local) => [
-      { id: 'desk', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.65, 0], size: [5.2, 0.2, 2.6], g: 600 },
-      ...GR.map((r, k) => ({ id: `globe${k}`, kind: 'spheres', material: 'glass', channel: 2, points: [[G[0], G[1], G[2]]], radius: r, g: [700, 300, 180, 120][k] })),
+      DESK, ...legs('globe-desk', DESK, { inset: 0.4 }),
+      ...GR.map((r, k) => { const g = { id: `globe${k}`, kind: 'spheres', material: 'glass', channel: 2, points: [[G[0], G[1], G[2]]], radius: r, g: [700, 300, 180, 120][k] }; return k ? floated(g, 'a picture inside the glass globe, seen through it') : g; }),
       { id: 'stand', kind: 'bar', material: 'brass', channel: 3, a: [0, -1.55, 0], b: [0, G[1] - GR[0] + 0.05, 0], thick: 0.16, g: 100 },
       ...['1', '2', '3', '4'].map((n, k) => ({ id: `num${k}`, kind: 'text', text: n, font: 'serif', material: 'chalk', channel: 3, pos: [-2.1 + k * 0.5, -1.3, 1.0], rot: [-0.35, 0, 0], height: 0.34, g: 300 })),
       { id: 'close', kind: 'tubes', material: 'thread', channel: 3, paths: [[[0.1, G[1], 0.1], [0.9, G[1] + 0.9, 0.5], [2.0, -0.2, 0.6], [2.2, -1.2, 0.4], [1.0, -1.5, 0.6]]], thick: 0.03, alpha: fadeIn(local, 16.4, 17.4), g: 160 },
@@ -207,13 +228,19 @@ const SETS = {
       const sh = shadowsOf(VOX);
       const wall = (id, pos, size) => ({ id, kind: 'slab', material: 'chalk', channel: 1, pos, size, g: 500 });
       return [
-        wall('back', [0, 0.4, WALL_BACK], [6.0, 4.2, 0.12]), wall('left', [WALL_LEFT, 0.4, 0], [0.12, 4.2, 6.0]), wall('floor', [0, FLOOR_SOLID, 0], [6.0, 0.12, 6.0]),
+        // the back wall starts at the left wall's face instead of running into it
+        wall('back', [0.03, 0.4, WALL_BACK], [5.94, 4.2, 0.12]), wall('left', [WALL_LEFT, 0.4, 0], [0.12, 4.2, 6.0]), wall('floor', [0, FLOOR_SOLID, 0], [6.0, 0.12, 6.0]),
+        ...legs('solid-floor', { pos: [0, FLOOR_SOLID, 0], size: [6.0, 0.12, 6.0], channel: 1 }, { inset: 0.4 }),
         { id: 'blank', kind: 'slab', material: 'chalk', channel: 1, pos: [ROOM + 0.4, 0.4, -0.6], size: [0.12, 2.6, 2.6], rot: [0, -0.5, 0], g: 200 },
+        // two legs under the blank wall's lower edge: to the room's floor where it lies over it, else to the ground
+        ...[-0.9, 0.9].map((w, k) => { const x = ROOM + 0.4 + w * Math.sin(-0.5); const z = -0.6 + w * Math.cos(-0.5); const over = Math.abs(x) < ROOM && Math.abs(z) < ROOM;
+          return rod(`solid-blank-leg${k}`, [x, 0.4 - 1.3, z], { channel: 1 }, { floorY: over ? FLOOR_SOLID + 0.06 : -1.9 }); }),
         { id: 'tiles-back', kind: 'spheres', material: 'stone', channel: 3, points: shadowTiles(sh.front, 'back'), radius: C * 0.42, g: 420 },
         { id: 'tiles-left', kind: 'spheres', material: 'stone', channel: 3, points: shadowTiles(sh.side, 'left'), radius: C * 0.42, g: 300 },
         { id: 'tiles-floor', kind: 'spheres', material: 'stone', channel: 3, points: shadowTiles(sh.top, 'floor'), radius: C * 0.42, g: 420 },
         ...VOX.map((v, i) => ({ id: `vox${i}`, kind: 'slab', material: 'glass', channel: 2, pos: voxAt(v), size: [C * 0.94, C * 0.94, C * 0.94], to: LEAN.some((w) => w.join() === v.join()) ? Infinity : 1, alpha: flick, g: 40 })),
         ...[0, 1, 2].map((k) => ({ id: `braid${k}`, kind: 'tubes', material: 'thread', channel: 1, paths: [braid(k)], thick: 0.035, g: 160 })),
+        ...[0, 1, 2].flatMap((k) => braidFeet(k).map((q, m) => rod(`solid-braid${k}-rod${m}`, [q[0], q[1] - 0.034, q[2]], { channel: 1 }, { floorY: Math.abs(q[0]) < ROOM ? FLOOR_SOLID + 0.06 : -1.9 }))),
         { id: 'dialogues', kind: 'spheres', material: 'gold', channel: 1, points: [0, 2, 4, 6].map((i) => braid(i % 3)[4 + i * 5]), radius: 0.11, g: 60 },
         { id: 'chapters', kind: 'spheres', material: 'glass', channel: 1, points: [1, 3, 5, 7].map((i) => braid(i % 3)[4 + i * 5]), radius: 0.11, g: 60 },
       ];
@@ -222,7 +249,7 @@ const SETS = {
       { id: 'u', text: 'front: U', at: [0, 2.15, WALL_BACK + 0.2], tone: 'gold', size: 'xs', alpha: fadeIn(local, 5.8, 6.4) * end(0) },
       { id: 'i', text: 'side: I', at: [WALL_LEFT + 0.2, 2.15, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 6.6, 7.2) * end(0) },
       { id: 'm', text: 'above: M', at: [1.6, FLOOR_SOLID + 0.2, 1.4], tone: 'gold', size: 'xs', alpha: fadeIn(local, 7.4, 8.0) * end(0) },
-      { id: 'count', text: local < 16.6 ? `${VOX.length} glass cubes` : `${LEAN.length} cubes: the same three shadows`, at: [0, 2.6, 0], tone: local < 16.6 ? 'light' : 'ember', size: 'sm', alpha: end(1.0) },
+      { id: 'count', text: local < 16.6 ? `${VOX.length} glass cubes` : `${LEAN.length} cubes: the same three shadows`, at: [0, 3.1, 0], tone: local < 16.6 ? 'light' : 'ember', size: 'sm', alpha: end(1.0) },
       { id: 'model', text: 'the solid is a reconstruction from its shadows', at: [0, -2.15, 1.2], tone: 'dim', size: 'xs', alpha: fadeIn(local, 19.0, 19.6) * end(0) },
       { id: 'bd', text: 'gold: a dialogue · glass: a chapter', at: [-3.0, -0.35, 1.6], tone: 'gold', size: 'xs', alpha: fadeIn(local, 23.0, 23.6) * end(0) },
       { id: 'blankw', text: 'no counterpart: blank', at: [ROOM + 0.4, 1.95, -0.6], tone: 'dim', size: 'xs', alpha: fadeIn(local, 28.2, 28.8) * end(0) },

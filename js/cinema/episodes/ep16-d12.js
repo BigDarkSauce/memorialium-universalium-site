@@ -10,6 +10,7 @@
 import { withModels } from '../dive-kit.js';
 import { sourceOf, runToy, ASSIGN, VERDICTS, host, byQuote, byCode, readQuote, readCode, encode } from '../../core/geb/vortex-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { glassCase, under, strut, bracket, phonedPlay } from './ep16-stand-e.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 7.0) => ({ pos, look, span });
@@ -18,14 +19,18 @@ const lerp3 = (a, b, u) => a.map((x, d) => x + (b[d] - x) * u);
 // ---- the winders -----------------------------------------------------------------------------------------------------
 const IN = [-1.35, -1.0, -0.2]; const OUT = [1.35, -1.0, -0.2];
 const swap = (local) => fadeIn(local, 22.4, 25.0);
-const posOf = (who, local) => (who === 'Turing' ? lerp3(IN, OUT, swap(local)) : lerp3(OUT, IN, swap(local)));
+// while they swap, Turing passes in front and Babbage behind, so the two never run through each other
+const ARC = 0.3; const arc = (local) => ARC * Math.sin(Math.PI * swap(local));
+const posOf = (who, local) => { const u = swap(local); const p = who === 'Turing' ? lerp3(IN, OUT, u) : lerp3(OUT, IN, u); p[2] += (who === 'Turing' ? 1 : -1) * arc(local); return p; };
+const doorOpen = (local) => fadeIn(local, 21.6, 22.4) * (1 - fadeIn(local, 25.2, 26.0));
 const automaton = (id, p, local, face) => [
   { id: `${id}-legs`, kind: 'bar', material: 'brass', channel: 2, a: [p[0], p[1] - 0.85, p[2]], b: [p[0], p[1] - 0.1, p[2]], thick: 0.08, g: 30 },
   { id: `${id}-body`, kind: 'slab', material: 'brass', channel: 2, pos: [p[0], p[1] + 0.25, p[2]], size: [0.5, 0.7, 0.32], g: 80 },
   { id: `${id}-head`, kind: 'spheres', material: 'brass', channel: 2, points: [[p[0], p[1] + 0.82, p[2]]], radius: 0.2, g: 40 },
-  { id: `${id}-key`, kind: 'gear', material: 'brass', channel: 3, pos: [p[0] - face * 0.32, p[1] + 0.3, p[2]], radius: 0.18, teeth: 6, angle: local * 2.2, rot: [0, Math.PI / 2, 0], g: 40 },
+  { id: `${id}-key`, kind: 'gear', material: 'brass', channel: 3, pos: [p[0] - face * 0.4, p[1] + 0.3, p[2]], radius: 0.18, teeth: 6, angle: local * 2.2, rot: [0, Math.PI / 2, 0], g: 40 },
   { id: `${id}-arm`, kind: 'bar', material: 'brass', channel: 2, a: [p[0] + face * 0.25, p[1] + 0.45, p[2]], b: [p[0] + face * 0.75, p[1] + 0.3, p[2] + 0.1], thick: 0.05, g: 20 },
 ];
+const DESK = { id: 'desk', kind: 'slab', material: 'iron', channel: 1, pos: [0, -1.5, 0.9], size: [0.9, 0.18, 0.6], g: 80 };
 const ROUNDS = Array.from({ length: 20 }, (_, i) => i).reduce((acc) => [...acc, runToy(acc.at(-1))], [sourceOf('Turing')]);
 const ROUND_OK = ROUNDS.every((s, i) => s === sourceOf(i % 2 ? 'Babbage' : 'Turing'));
 const roundAt = (local) => Math.max(0, Math.min(20, Math.floor((local - 6.0) / 0.25)));
@@ -45,7 +50,14 @@ const TWENTY = ['yields falsehood', 'is a sentence', 'this', 'Achilles', 'a rice
 const SAME20 = TWENTY.every((s) => JSON.stringify(readQuote(byQuote(s))) === JSON.stringify(readCode(byCode(s))));
 const camSpiral = (t) => { const a = 0.6 + t * 0.12; return { pos: [7.0 * Math.cos(a), -0.2 + t * 0.08, 7.0 * Math.sin(a)], look: [0, -0.9 + t * 0.07, 0], span: 6.2 }; };
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay); the typed
+// line is read close at the desk while the judges speak, then the frame opens to show the two swap
+const FRAMES = Object.freeze({
+  winders: [[0, [0.03, 0.33, -0.13], 6.2], [6.6, [0.06, -0.61, 0], 6.2], [17.4, [0, -0.61, 0.03], 3.1], [22.4, [0.06, -0.61, 0], 6.2]],
+  sandcastles: [[0, [0.08, -0.39, -0.17], 5], [6.6, [0.12, -0.78, -0.34], 5], [12, [0.22, -1.61, -0.42], 6.4], [17.4, [0.49, -0.92, -0.98], 6.4], [22.6, [1.64, -1.09, -1.99], 6.12], [27.8, [2.92, -0.13, -3.22], 5.66]],
+  spiral: [[0, [-0.13, -0.16, 0.09], 6.2], [6.6, [-0.17, 0.29, 0.11], 6.2]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d12',
   title: 'Characters, Author and the return',
   scenes: [
@@ -89,7 +101,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
-});
+}, FRAMES));
 
 const SETS = {
   winders: {
@@ -97,9 +109,10 @@ const SETS = {
       const t = posOf('Turing', local); const b = posOf('Babbage', local);
       return [
         { id: 'floor', kind: 'slab', material: 'stone', tint: '#5a4a3a', channel: 1, pos: [0, -1.95, 0], size: [6.4, 0.1, 3.6], g: 300 },
-        { id: 'case', kind: 'slab', material: 'glass', tint: '#d8e6f0', channel: 1, pos: [IN[0], -0.55, IN[2]], size: [1.5, 2.7, 1.3], g: 220 },
+        // the case: four thin panes and a lid, its door sliding back along the side while the two swap
+        ...glassCase('case', [IN[0], -0.55, IN[2]], [1.6, 2.7, 1.3], doorOpen(local), { material: 'glass', tint: '#d8e6f0', channel: 1, g: 220 }),
         ...automaton('turing', t, local, 1), ...automaton('babbage', b, local, -1),
-        { id: 'desk', kind: 'slab', material: 'iron', channel: 1, pos: [0, -1.5, 0.9], size: [0.9, 0.18, 0.6], g: 80 },
+        DESK, ...under('desk', DESK),
         { id: 'paper', kind: 'slab', material: 'chalk', channel: 1, pos: [0, -1.2, 0.75], size: [0.6, 0.42, 0.03], rot: [-0.25, 0, 0], g: 60 },
         { id: 'line', kind: 'text', text: typed(local), font: 'mono', material: 'iron', channel: 2, pos: [0, -1.12, 0.86], height: 0.07, rot: [-0.25, 0, 0], alpha: typed(local) ? 1 : 0, grains: false },
       ];
@@ -107,7 +120,7 @@ const SETS = {
     labels: (local, end) => {
       const r = roundAt(local);
       return [
-        { id: 't', text: 'Turing', at: [posOf('Turing', local)[0], 0.25, -0.2], tone: 'gold', size: 'xs', alpha: end(1.0) },
+        { id: 't', text: 'Turing', at: [posOf('Turing', local)[0], 0.25 + 0.4 * Math.sin(Math.PI * swap(local)), -0.2], tone: 'gold', size: 'xs', alpha: end(1.0) },
         { id: 'b', text: 'Babbage', at: [posOf('Babbage', local)[0], 0.25, -0.2], tone: 'gold', size: 'xs', alpha: end(1.0) },
         { id: 'q', text: r ? `round ${r}: each program printed the other, byte for byte: ${ROUND_OK ? 'yes' : 'no'}` : '', at: [0, 1.15, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 6.2, 6.8) * (1 - fadeIn(local, 16.2, 16.6)) },
         { id: 'v', text: `${ASSIGN.length} who-is-where pairs · Crab: ${VERDICTS[0].says} · Tortoise: ${VERDICTS[1].says}`, at: [0, 1.15, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 17.0, 17.6) * (1 - fadeIn(local, 21.6, 22.0)) },
@@ -118,12 +131,15 @@ const SETS = {
   },
   sandcastles: {
     layout: (local) => {
+      const upper = Array.from({ length: 6 }, (_, k) => ({ id: `upper${k}`, kind: 'slab', material: 'stone', channel: 1, pos: [STAIR(9 + k)[0] + 0.6, STAIR(9 + k)[1] + 0.1, STAIR(9 + k)[2] - 0.3], size: [0.9, 0.22, 0.5], alpha: fadeIn(local, 26.6, 28.0), g: 30, from: 1 }));
       const out = [
         { id: 'beach', kind: 'slab', material: 'stone', tint: '#b89c70', channel: 1, pos: [0, -1.95, 0], size: [7.0, 0.1, 4.0], g: 260 },
         { id: 'sea', kind: 'water', material: 'water', channel: 3, pos: [waveX(local), -1.82, 0.3], radius: 2.2, alpha: fadeIn(local, 10.4, 11.0) * (1 - fadeIn(local, 14.0, 15.0)), grains: false },
         ...Array.from({ length: 8 }, (_, k) => ({ id: `stair${k}`, kind: 'slab', material: 'stone', channel: 1, pos: STAIR(k), size: [0.9, 0.22, 0.5], g: 40 })),
         { id: 'landing', kind: 'slab', material: 'stone', tint: '#9a9080', channel: 1, pos: [STAIR(8)[0] + 0.3, STAIR(8)[1], STAIR(8)[2]], size: [1.4, 0.22, 0.9], g: 60 },
-        ...Array.from({ length: 6 }, (_, k) => ({ id: `upper${k}`, kind: 'slab', material: 'stone', channel: 1, pos: [STAIR(9 + k)[0] + 0.6, STAIR(9 + k)[1] + 0.1, STAIR(9 + k)[2] - 0.3], size: [0.9, 0.22, 0.5], alpha: fadeIn(local, 26.6, 28.0), g: 30, from: 1 })),
+        ...upper,
+        // the flight above stands on the landing on one short iron post
+        strut('upper-post', [4.3, STAIR(8)[1] + 0.11, -3.27], [4.3, upper[0].pos[1] - 0.11, -3.27], upper[0]),
         { id: 'castles', kind: 'cloud', material: 'sand', body: false, to: 1, g: 3000, points: (j) => { const i = j % 5; const u = ((j * 7919) % 1000) / 1000; const v = ((j * 104729) % 997) / 997; const h = 0.9 * u; const r = 0.42 * (1 - u * 0.75); const a = v * Math.PI * 2; const tower = (j % 3 === 0) ? 0.25 : 0; return [castleX(i) + r * Math.cos(a) + (tower ? 0.25 * Math.cos(j) : 0), -1.88 + h + tower * u, 0.4 + r * Math.sin(a)]; } },
         { id: 'flat', kind: 'cloud', material: 'sand', body: false, from: 1, g: 3000, points: (j) => [-2.6 + 5.2 * ((j * 7919) % 1000) / 1000, -1.88 + 0.03 * ((j * 13) % 7) / 7, 0.4 + 0.9 * (((j * 104729) % 997) / 997 - 0.5)] },
       ];
@@ -145,7 +161,9 @@ const SETS = {
       ];
       for (let k = 0; k < NS; k += 1) {
         const p = stepAt(k); const a = (k / 12) * Math.PI * 2;
-        out.push({ id: `step${k}`, kind: 'slab', material: 'stone', ...(k % 12 === 0 ? { tint: '#d8cbb0' } : {}), channel: 1, pos: p, size: [1.1, 0.12, 0.42], rot: [0, -a, 0], g: 30 });
+        const step = { id: `step${k}`, kind: 'slab', material: 'stone', ...(k % 12 === 0 ? { tint: '#d8cbb0' } : {}), channel: 1, pos: p, size: [1.1, 0.12, 0.42], rot: [0, -a, 0], g: 30 };
+        // each tread is held out from the column by a thin iron bracket under its inner end
+        out.push(step, bracket(`step${k}-bracket`, 0.28, step));
       }
       [0, 12].forEach((k, i) => { const p = stepAt(k); out.push({ id: `mark${i}`, kind: 'text', text: 'C', font: 'serif', material: 'gold', channel: 2, pos: [p[0] + 0.2, p[1] + 0.14, p[2]], height: 0.3, rot: [-Math.PI / 2, 0, -(k / 12) * Math.PI * 2 - Math.PI / 2], g: 300 }); });
       out.push({ id: 'twoways', kind: 'text', text: byQuote('MU'), font: 'mono', material: 'gold', channel: 3, pos: [0, 0.2, 1.7], height: 0.3, alpha: fadeIn(local, 11.4, 12.4) * (1 - fadeIn(local, 21.4, 21.8)), grains: false });
@@ -160,7 +178,7 @@ const SETS = {
         { id: 'limit', text: 'an analogy, not a theorem', at: [0, 1.1, 1.7], tone: 'ember', size: 'xs', alpha: fadeIn(local, 17.0, 17.6) * (1 - fadeIn(local, 21.4, 21.8)) },
         { id: 'land', text: LANDINGS[land], at: [stepAt(1 + land * 2)[0], stepAt(1 + land * 2)[1] + 0.5, stepAt(1 + land * 2)[2]], tone: 'gold', size: 'xs', alpha: fadeIn(local, 22.2, 22.8) * (1 - fadeIn(local, 27.0, 27.4)) },
         { id: 'oct', text: `step 12: C again, ${Math.floor(12 / 12)} octave above step 0`, at: [stepAt(12)[0], stepAt(12)[1] + 0.5, stepAt(12)[2]], tone: 'gold', size: 'xs', alpha: fadeIn(local, 27.6, 28.2) * end(0) },
-        { id: 'under', text: 'the stair returns in space; the book, in understanding', at: [0, 2.5, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 29.0, 29.6) * end(0) },
+        { id: 'under', text: 'the stair returns in space; the book, in understanding', at: [0, 2.85, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 29.0, 29.6) * end(0) },
       ];
     },
   },
@@ -219,6 +237,6 @@ const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit:
 export const MODELS = Object.freeze({
   winders: "our toy language for the mutual quine",
   sandcastles: "our toy host and its guests",
-  spiral: "our two toy codings",
+  spiral: { text: "our two toy codings", up: 0.86 },
 });
 export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

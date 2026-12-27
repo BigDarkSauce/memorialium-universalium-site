@@ -10,6 +10,7 @@
  */
 import { G, NOT_G, decode, proves, instance, count, bits, readWord, excite, riseRule, trajectory, WORDS, hill, chessGame, selfModel, sqrt2Digits, turnsOf, predictors, contrarian } from '../../core/geb/vortex-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { strut, rod, under as legs, floated, easelRods, phonedPlay } from './ep16-stand-c.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 8.0) => ({ pos, look, span });
@@ -57,7 +58,15 @@ const turnAt = (local) => Math.max(0, Math.min(12, Math.floor((local - 15.0) / 0
 const POOL5 = [0, -1.25, 0]; const DEPTHS = selfModel(64);
 const PRED = predictors(2).map((p) => contrarian(p, 20).right); const ALL_WRONG = PRED.every((r) => r === 0);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  whirlpool: [[0, [0.25, 0.97, -0.32], 7.6], [6.6, [0.33, -0.52, 0.12], 7.5], [17.4, [0.43, -0.04, 0.05], 7.34]],
+  causes: [[0, [0.05, 1.3, -0.04], 6.8], [6.6, [-0.06, -0.09, 0.05], 6.8]],
+  hill: [[0, [-0.18, 0.69, -0.52], 7.6], [6.4, [-0.04, -0.28, -0.16], 7.6]],
+  ladder: [[0, [-0.18, 1.03, -0.08], 6.6], [6.4, [0.25, -0.01, -0.01], 6.6]],
+  vortex: [[0, [-0.03, -0.3, -0.55], 7.2], [6.6, [-0.04, -0.98, -0.1], 7.18], [23.4, [0.08, -1.17, 0.15], 7.03]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d8',
   title: 'Choice, and the self that cannot see itself',
   scenes: [
@@ -126,10 +135,16 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
-});
+}, FRAMES));
 
 const chalk = (id, text, y, local, a, b, extra = {}) => ({ id, kind: 'text', text, font: 'mono', material: 'chalk', channel: 2, pos: [SL.pos[0], y, SZ], height: 0.3, alpha: fadeIn(local, a, b), ...extra });
 
+const SLATE = { id: 'slate', kind: 'slab', material: 'stone', tint: '#2b3036', channel: 1, ...SL, g: 420 };
+const ARROW_WHY = 'an arrow that says which way the cause is told, a diagram beside the bench';
+const BENCH = { id: 'bench', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.55, 0.3], size: [4.8, 0.4, 1.4], g: 360 };
+const PANEL = { id: 'panel', kind: 'slab', material: 'iron', channel: 1, pos: [1.0, 1.45, -0.3], size: [4.2, 0.8, 0.1], g: 260 };
+/** A thin rod from the floor up to a crossing of a tilted chess board's lattice (local x, y on the board), on its channel and fade. */
+const boardLeg = (id, pos, alpha) => { const r = -1.2; const lx = 0.3; const ly = 0.3; return rod(id, [pos[0] + lx, pos[1] + ly * Math.cos(r) - 0.015, pos[2] + ly * Math.sin(r)], { channel: 2, alpha }); };
 const SETS = {
   whirlpool: {
     layout: (local) => {
@@ -138,15 +153,15 @@ const SETS = {
       return [
         ...basin('pool', POOL, 1.4),
         tracers('trace', POOL, 1.3),
-        { id: 'twig', kind: 'bar', material: 'root', channel: 1, a: twigB, b: [twig[0] + 0.3 * Math.cos(local), twig[1], twig[2] + 0.3 * Math.sin(local)], thick: 0.04, g: 40 },
-        { id: 'slate', kind: 'slab', material: 'stone', tint: '#2b3036', channel: 1, ...SL, g: 420 },
+        floated({ id: 'twig', kind: 'bar', material: 'root', channel: 1, a: twigB, b: [twig[0] + 0.3 * Math.cos(local), twig[1], twig[2] + 0.3 * Math.sin(local)], thick: 0.04, g: 40 }, 'a twig floating on the turning water'),
+        SLATE, ...easelRods('whirlpool-slate-rod', SLATE, [-1.2, 1.2]),
         chalk('neg', '~S0=0  theorem', 1.25, local, 1.0, 2.0),
         chalk('pos', 'S0=0   not one', 0.8, local, 5.8, 6.6, { grains: false }),
-        chalk('inst', `P(${Math.max(0, instAt(local) - 1)})   true`, 0.15, local, 11.2, 11.8, { grains: false }),
-        chalk('gee', 'G      not one', 0.05, local, 16.6, 17.4, { from: 1 }),
-        chalk('ngee', '~G     not one', -0.4, local, 17.4, 18.2, { from: 1, grains: false }),
+        chalk('inst', `P(${Math.max(0, instAt(local) - 1)})   true`, 0.35, local, 11.2, 11.8, { grains: false }),
+        chalk('gee', 'G      not one', -0.1, local, 16.6, 17.4, { from: 1 }),
+        chalk('ngee', '~G     not one', -0.55, local, 17.4, 18.2, { from: 1, grains: false }),
         { id: 'wheel', kind: 'gear', material: 'brass', channel: 2, pos: WHEEL, radius: 0.55, teeth: 14, angle: local * 0.6, from: 1, g: 200 },
-        { id: 'arrow', kind: 'tubes', material: 'chalk', channel: 2, paths: [[[SL.pos[0] + 1.25, 0.05, SZ], [SL.pos[0] + 1.85, 0.6, SZ], [WHEEL[0] + 0.6, WHEEL[1], WHEEL[2] + 0.2], [WHEEL[0] - 0.7, WHEEL[1] + 0.1, WHEEL[2] + 0.2], [SL.pos[0] - 1.3, 1.6, SZ], [SL.pos[0] - 1.45, 0.15, SZ]]], thick: 0.025, alpha: fadeIn(local, 22.2, 23.4), from: 1, g: 160 },
+        { id: 'arrow', kind: 'tubes', material: 'chalk', channel: 2, paths: [[[SL.pos[0] + 1.25, -0.1, SZ], [SL.pos[0] + 1.85, 0.6, SZ], [WHEEL[0] + 0.6, WHEEL[1], WHEEL[2] + 0.2], [WHEEL[0] - 0.7, WHEEL[1] + 0.1, WHEEL[2] + 0.2], [SL.pos[0] - 1.3, 1.6, SZ], [SL.pos[0] - 1.45, -0.1, SZ]]], thick: 0.025, alpha: fadeIn(local, 22.2, 23.4), from: 1, g: 160 },
       ];
     },
     labels: (local, end) => {
@@ -166,11 +181,13 @@ const SETS = {
     layout: (local) => {
       const k = stepAt(local); const x = RUN[k]; const b = bits(x);
       const out = [
-        { id: 'bench', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.55, 0.3], size: [4.8, 0.4, 1.4], g: 360 },
+        BENCH, ...legs('causes-bench', BENCH),
         ...Array.from({ length: 6 }, (_, i) => ({ id: `hole${i}`, kind: 'disc', material: 'stone', tint: '#5a5550', channel: 1, pos: [HOLE(i)[0], -1.34, 0.4], radius: 0.24, thick: 0.04, rot: [Math.PI / 2, 0, 0], g: 40 })),
         { id: 'wheel', kind: 'gear', material: 'brass', channel: 2, pos: [0, 0.35, 0], radius: 0.7, teeth: 16, angle: k * 0.4 + 0.2 * Math.sin(local), g: 220 },
-        { id: 'up', kind: 'tubes', material: 'brass', channel: 2, paths: [[[-2.6, -0.9, 0.3], [-2.6, 1.4, 0.3]], [[-2.6, 1.4, 0.3], [-2.75, 1.15, 0.3]], [[-2.6, 1.4, 0.3], [-2.45, 1.15, 0.3]]], thick: 0.03, g: 60 },
-        { id: 'down', kind: 'tubes', material: 'iron', channel: 2, paths: [[[2.6, 1.4, 0.3], [2.6, -0.9, 0.3]], [[2.6, -0.9, 0.3], [2.45, -0.65, 0.3]], [[2.6, -0.9, 0.3], [2.75, -0.65, 0.3]]], thick: 0.03, g: 60 },
+        // the code wheel turns on a post behind its hub, standing on the bench
+        rod('causes-wheel-post', [0, 0.35, -0.16], { channel: 2 }, { floorY: -1.35 }),
+        floated({ id: 'up', kind: 'tubes', material: 'brass', channel: 2, paths: [[[-2.6, -0.9, 0.3], [-2.6, 1.4, 0.3]], [[-2.6, 1.4, 0.3], [-2.75, 1.15, 0.3]], [[-2.6, 1.4, 0.3], [-2.45, 1.15, 0.3]]], thick: 0.03, g: 60 }, ARROW_WHY),
+        floated({ id: 'down', kind: 'tubes', material: 'iron', channel: 2, paths: [[[2.6, 1.4, 0.3], [2.6, -0.9, 0.3]], [[2.6, -0.9, 0.3], [2.45, -0.65, 0.3]], [[2.6, -0.9, 0.3], [2.75, -0.65, 0.3]]], thick: 0.03, g: 60 }, ARROW_WHY),
         { id: 'word', kind: 'text', text: readWord(x), font: 'serif', material: 'gold', channel: 2, pos: [0, 1.55, 0.2], height: 0.62, grains: false },
         { id: 'wordg', kind: 'text', text: 'still', font: 'serif', material: 'gold', channel: 2, pos: [0, 1.55, 0.2], height: 0.62, alpha: 0, g: 600 },
       ];
@@ -198,7 +215,7 @@ const SETS = {
       const out = [
         { id: 'slope', kind: 'slab', material: 'stone', channel: 1, pos: [0, -0.34, -0.4], size: [3.8, 0.3, 5.6], rot: [0.56, 0, 0], g: 500 },
         ...Array.from({ length: BUMPS }, (_, k) => ({ id: `bump${k}`, kind: 'spheres', material: 'stone', channel: 1, points: [onHill(0.25, k), onHill(0.75, k)].map((p) => [p[0], p[1] - 0.1, p[2]]), radius: 0.1, g: 16 })),
-        { id: 'stem', kind: 'bar', material: 'stone', channel: 1, a: [0, -1.65, 2.1], b: [0, -1.65, 2.9], thick: 0.14, g: 60 },
+        { id: 'stem', kind: 'bar', material: 'stone', channel: 1, a: [0, -1.65, 2.1], b: [0, -1.65, 2.81], thick: 0.14, g: 60 },
         { id: 'arms', kind: 'bar', material: 'stone', channel: 1, a: [-1.8, -1.65, 2.95], b: [1.8, -1.65, 2.95], thick: 0.14, g: 80 },
         { id: 'marble', kind: 'spheres', material: 'glass', channel: 3, points: [marbleAt(A, local)], radius: 0.17, g: 60 },
         { id: 'twin', kind: 'spheres', material: 'glass', tint: '#e0b070', channel: 3, points: [marbleAt(B, local, 11.4)], radius: 0.15, alpha: fadeIn(local, 11.2, 11.8), grains: false },
@@ -208,7 +225,7 @@ const SETS = {
     },
     labels: (local, end) => [
       { id: 'first', text: `run 1: ${A.turn} · run 2 from the same start: ${A2.turn}`, at: [0, 2.3, -2.8], tone: 'light', size: 'xs', alpha: fadeIn(local, 6.0, 6.6) * end(0) },
-      { id: 'twin', text: `a twin 2⁻¹⁷ away turns ${B.turn}`, at: [0, 1.95, -2.8], tone: 'ember', size: 'xs', alpha: fadeIn(local, 12.0, 12.6) * end(0) },
+      { id: 'twin', text: `a twin 2⁻¹⁷ away turns ${B.turn}`, at: [0, 1.8, -2.8], tone: 'ember', size: 'xs', alpha: fadeIn(local, 12.0, 12.6) * end(0) },
       { id: 'ghost', text: 'the paths we picture', at: [1.9, 0.4, 0.2], tone: 'light', size: 'xs', alpha: fadeIn(local, 17.0, 17.6) * (1 - fadeIn(local, 22.0, 22.4)) },
       { id: 'law', text: 'one path: no choice, only law', at: [0, -1.25, 3.0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 22.8, 23.4) * end(0) },
     ],
@@ -219,15 +236,17 @@ const SETS = {
       const out = [
         { id: 'rail-l', kind: 'bar', material: 'root', channel: 1, a: [-2.5, -1.9, 0], b: [-2.5, 2.0, 0], thick: 0.06, g: 120 },
         { id: 'rail-r', kind: 'bar', material: 'root', channel: 1, a: [-1.3, -1.9, 0], b: [-1.3, 2.0, 0], thick: 0.06, g: 120 },
-        ...RUNGS.map((_, i) => ({ id: `rung${i}`, kind: 'bar', material: 'root', channel: 1, a: [-2.5, -1.5 + i * 0.8, 0], b: [-1.3, -1.5 + i * 0.8, 0], thick: 0.04, g: 40 })),
-        { id: 'panel', kind: 'slab', material: 'iron', channel: 1, pos: [1.0, 1.45, -0.3], size: [4.2, 0.8, 0.1], g: 260 },
+        ...RUNGS.map((_, i) => ({ id: `rung${i}`, kind: 'bar', material: 'root', channel: 1, a: [-2.44, -1.5 + i * 0.8, 0], b: [-1.36, -1.5 + i * 0.8, 0], thick: 0.04, g: 40 })),
+        PANEL, ...easelRods('ladder-panel-rod', PANEL, [-1.7, 1.75]),
         { id: 'digits', kind: 'text', text: '√2 = 1.414213562373', font: 'mono', material: 'gold', channel: 2, pos: [1.0, 1.45, -0.15], height: 0.36, g: 900 },
-        { id: 'stem', kind: 'bar', material: 'stone', channel: 1, a: [1.0, -1.7, 1.2], b: [1.0, -1.7, -0.2], thick: 0.16, g: 60 },
+        { id: 'stem', kind: 'bar', material: 'stone', channel: 1, a: [1.0, -1.7, 1.2], b: [1.0, -1.7, -0.14], thick: 0.16, g: 60 },
         { id: 'arms', kind: 'bar', material: 'stone', channel: 1, a: [-0.4, -1.7, -0.3], b: [2.4, -1.7, -0.3], thick: 0.16, g: 70 },
         { id: 'robot', kind: 'spheres', material: 'brass', channel: 3, points: [k ? [TURNS[k - 1] === 'L' ? -0.1 : 2.1, -1.45, -0.3] : [1.0, -1.45, 0.9]], radius: 0.2, grains: false },
         { id: 'robotg', kind: 'spheres', material: 'brass', channel: 3, points: [[1.0, -1.45, 0.9]], radius: 0.2, alpha: 0, g: 60 },
       ];
       TURNS.forEach((t, i) => out.push({ id: `turn${i}`, kind: 'text', text: t, font: 'mono', material: t === 'L' ? 'gold' : 'iron', channel: 2, pos: [-0.65 + i * 0.3, 0.6, 0.1], height: 0.32, alpha: i < k ? 1 : 0, grains: false }));
+      const boards = fadeIn(local, 5.6, 6.4) * (1 - fadeIn(local, 14.6, 15.2));
+      out.push(boardLeg('ladder-board1-leg', [-0.6, -0.55, 0.6], boards), boardLeg('ladder-board2-leg', [1.9, -0.55, 0.6], boards));
       out.push({ id: 'board1', kind: 'grid', material: 'iron', channel: 2, pos: [-0.6, -0.55, 0.6], xs: [0, 0.15, 0.3, 0.45, 0.6, 0.75], ys: [0, 0.15, 0.3, 0.45, 0.6, 0.75], thick: 0.012, rot: [-1.2, 0, 0], alpha: fadeIn(local, 5.6, 6.4) * (1 - fadeIn(local, 14.6, 15.2)), grains: false });
       out.push({ id: 'board2', kind: 'grid', material: 'iron', channel: 2, pos: [1.9, -0.55, 0.6], xs: [0, 0.15, 0.3, 0.45, 0.6, 0.75], ys: [0, 0.15, 0.3, 0.45, 0.6, 0.75], thick: 0.012, rot: [-1.2, 0, 0], alpha: fadeIn(local, 5.6, 6.4) * (1 - fadeIn(local, 14.6, 15.2)), grains: false });
       return out;
@@ -237,9 +256,9 @@ const SETS = {
       return [
         ...RUNGS.map((r, i) => ({ id: `r${i}`, text: r, at: [-1.9, -1.25 + i * 0.8, 0.2], tone: i === 4 ? 'gold' : 'light', size: 'xs', alpha: fadeIn(local, 0.8 + i * 0.5, 1.4 + i * 0.5) * end(0) })),
         { id: 'g1', text: m ? `game 1: ${GAME1.slice(0, Math.min(m, 6)).join(' ')}…` : '', at: [-0.3, -0.05, 0.6], tone: 'light', size: 'xs', alpha: fadeIn(local, 6.4, 7.0) * (1 - fadeIn(local, 14.6, 15.2)) },
-        { id: 'g2', text: m ? `after reset: ${SAME ? 'the same' : 'different'} ${Math.min(m, 20)} of 20 moves` : '', at: [1.9, -0.05, 0.6], tone: 'gold', size: 'xs', alpha: fadeIn(local, 8.4, 9.0) * (1 - fadeIn(local, 14.6, 15.2)) },
+        { id: 'g2', text: m ? `after reset: ${SAME ? 'the same' : 'different'} ${Math.min(m, 20)} of 20 moves` : '', at: [1.9, 0.3, 0.6], tone: 'gold', size: 'xs', alpha: fadeIn(local, 8.4, 9.0) * (1 - fadeIn(local, 14.6, 15.2)) },
         { id: 'rule', text: 'even digit: L · odd digit: R', at: [1.0, 0.15, 0.1], tone: 'light', size: 'xs', alpha: fadeIn(local, 15.6, 16.2) * end(0) },
-        { id: 'box', text: 'to the robot, its decider is a black box', at: [1.0, -0.4, 0.4], tone: 'ember', size: 'xs', alpha: fadeIn(local, 22.4, 23.0) * (1 - fadeIn(local, 27.2, 27.6)) },
+        { id: 'box', text: 'to the robot, its decider is a black box', at: [1.0, -0.8, 0.4], tone: 'ember', size: 'xs', alpha: fadeIn(local, 22.4, 23.0) * (1 - fadeIn(local, 27.2, 27.6)) },
         { id: 'meaning', text: 'deterministic or not: irrelevant', at: [1.0, -0.4, 0.4], tone: 'gold', size: 'xs', alpha: fadeIn(local, 28.0, 28.6) * end(0) },
       ];
     },
@@ -251,8 +270,8 @@ const SETS = {
       const out = [
         ...basin('pool', POOL5, 2.2),
         tracers('trace', POOL5, 2.1, 'salt', 600),
-        { id: 'self', kind: 'spheres', material: 'glass', channel: 2, points: [[0, -0.75, 0]], radius: 0.48, g: 160 },
-        { id: 'mirror', kind: 'lens', material: 'glass', tint: '#cfd8e2', channel: 2, pos: [0, -0.75, 0], radius: 0.3, thick: 0.03, rot: [0, local * 0.5, 0], g: 80 },
+        floated({ id: 'self', kind: 'spheres', material: 'glass', channel: 2, points: [[0, -0.75, 0]], radius: 0.48, g: 160 }, 'the self-symbol rides the vortex like a glass float on the turning water'),
+        floated({ id: 'mirror', kind: 'lens', material: 'glass', tint: '#cfd8e2', channel: 2, pos: [0, -0.75, 0], radius: 0.3, thick: 0.03, rot: [0, local * 0.5, 0], g: 80 }, 'the self\'s mirror, turning inside the glass float that holds it'),
         { id: 'sugg', kind: 'text', text: 'L', font: 'serif', material: 'gold', channel: 3, pos: [L[0], -0.85 + 0.3 * (1 - u), L[2]], height: 0.5, alpha: 1 - fadeIn(local, 14.6, 15.4), grains: false },
         { id: 'out', kind: 'text', text: 'L', font: 'serif', material: 'gold', channel: 3, pos: [0, 0.0 + 0.25 * fadeIn(local, 17.0, 19.0), 0], height: 0.7, alpha: fadeIn(local, 17.0, 17.8), grains: false },
         { id: 'berg', kind: 'slab', material: 'ice', channel: 1, pos: [1.9, -1.75, -2.5], size: [1.1, 1.7, 1.0], rot: [0.1, 0.5, 0.2], g: 160 },

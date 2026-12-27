@@ -10,6 +10,7 @@ import { withModels } from '../dive-kit.js';
 import { tables, russellRow, russellFits, ADJECTIVES, autological, sortAdjectives, heterologicalHorns, chainFits, levelsOf, hasCycle } from '../../core/geb/paradox-cinema.js';
 import { sidesAfterLap } from '../../core/geb/strange-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { legs, lathePair, bracket, rod, pin, floated, phonedPlay } from './ep16-stand-b.js';
 
 // ---- computed facts shown on screen -------------------------------------------------------------------------------
 const TABLE_COUNT = tables(3).length; // 512
@@ -26,15 +27,15 @@ const R_ROW = russellRow(GRID);
 // ---- geometry -----------------------------------------------------------------------------------------------------
 const SHELF_TOP = -0.86;
 const shelf = (w = 8.6) => ({ id: 'shelf', kind: 'slab', material: 'stone', channel: 1, pos: [0, SHELF_TOP - 0.14, 0], size: [w, 0.28, 1.5], g: 700 });
-function jar(id, x, { h = 1.36, r = 0.48, channel = 2 } = {}) {
-  return [
-    { id: `${id}-glass`, kind: 'bar', material: 'glass', channel, a: [x, SHELF_TOP, 0], b: [x, SHELF_TOP + h, 0], thick: r, g: 520 },
-    { id: `${id}-lid`, kind: 'disc', material: 'brass', channel: 3, pos: [x, SHELF_TOP + h + 0.06, 0], radius: r + 0.03, thick: 0.12, rot: [Math.PI / 2, 0, 0], g: 120 },
-  ];
-}
+// a jar is hollow glass with a floor (ep16-stand-b.js lathePair), so its slips lie on that floor
+const jar = (id, x, { h = 1.36, r = 0.48, channel = 2 } = {}) => lathePair(id, x, SHELF_TOP, r, h, { channel });
 const slip = (id, pos, material = 'chalk', tilt = 0) => ({ id, kind: 'slab', material, channel: 3, pos, size: [0.3, 0.42, 0.03], rot: [0, 0, tilt], g: 60 });
+/** A slip lying on its jar's floor: its lowest corner just on the glass floor. */
+const lying = (id, x, z, material, tilt) => slip(id, [x, SHELF_TOP + 0.052 + 0.21 * Math.cos(tilt) + 0.15 * Math.abs(Math.sin(tilt)), z], material, tilt);
 const label = (id, text, x, y = SHELF_TOP - 0.14, h = 0.2) => ({ id, kind: 'text', text, font: 'serif', material: 'chalk', channel: 3, pos: [x, y, 0.87], height: h, g: 40 * text.replace(/\s/g, '').length });
 const JX = [-2.7, 0, 2.7];
+const R_SHELF_X = -1.9; // jar R's shelf, centred under R so the table beside it stays clear
+const R_SHELF = { ...shelf(4.2), pos: [R_SHELF_X, SHELF_TOP - 0.14, 0] };
 
 const TOP = (z = 11, y = 1.2, x = 0, ly = 0.1, span = 9.2) => ({ pos: [x, y, z], look: [0, ly, 0], span });
 
@@ -51,7 +52,14 @@ function tower(withCubes = true) {
   const out = [];
   for (let i = 0; i < 5; i += 1) out.push({ id: `floor${i}`, kind: 'slab', material: 'stone', channel: 1, pos: [TX, FLOOR_Y(i), 0], size: [TW, 0.14, TD], g: 300 });
   for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) out.push({ id: `col${dx}${dz}`, kind: 'bar', material: 'stone', channel: 1, a: [TX + dx * (TW / 2 - 0.1), FLOOR_Y(0), dz * (TD / 2 - 0.1)], b: [TX + dx * (TW / 2 - 0.1), FLOOR_Y(4), dz * (TD / 2 - 0.1)], thick: 0.08, g: 90 });
-  for (let i = 1; i < 5; i += 1) out.push({ id: `pane${i}`, kind: 'slab', material: 'glass', channel: 2, pos: [TX - TW / 2 - 0.05, FLOOR_Y(i) - 0.45, 0], size: [0.04, 0.55, 1.3], rot: [0, 0, -0.35], g: 90 });
+  // short iron feet carry the ground floor, one under each column
+  for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) out.push(rod(`tower-foot${dx}${dz}`, [TX + dx * (TW / 2 - 0.1), FLOOR_Y(0) - 0.07, dz * (TD / 2 - 0.1)], { channel: 1 }));
+  for (let i = 1; i < 5; i += 1) {
+    out.push({ id: `pane${i}`, kind: 'slab', material: 'glass', channel: 2, pos: [TX - TW / 2 - 0.05, FLOOR_Y(i) - 0.45, 0], size: [0.04, 0.55, 1.3], rot: [0, 0, -0.35], g: 90 });
+    // each pane hangs from the edge of the floor above it on a short bracket (its top edge, turned with it)
+    const top = [TX - TW / 2 - 0.05 + 0.275 * Math.sin(0.35), FLOOR_Y(i) - 0.45 + 0.275 * Math.cos(0.35), 0];
+    out.push(bracket(`pane${i}-bracket`, top, [TX - TW / 2 + 0.06, FLOOR_Y(i) - 0.07, 0], { channel: 2 }));
+  }
   if (withCubes) {
     // objects on the ground floor; on each floor above, a glass cube for a set holding only things below it
     out.push({ id: 'objects', kind: 'spheres', material: 'stone', channel: 1, points: [[TX - 1.0, FLOOR_Y(0) + 0.2, 0.3], [TX - 0.4, FLOOR_Y(0) + 0.2, -0.2], [TX + 0.3, FLOOR_Y(0) + 0.2, 0.4]], radius: 0.13, g: 90 });
@@ -65,6 +73,8 @@ const beams = () => ({
 });
 
 // ring of signposts tied by a ribbon
+const CHART_WHY = 'a chart of all thirty short loops, drawn in the air beside the tower';
+const TABLE_WHY = 'marks in a drawn table: a filled cell, not a thing on a shelf';
 const RING = (c, r, n) => Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + (i / n) * Math.PI * 2; return [c[0] + r * Math.cos(a), 0, c[2] + r * Math.sin(a)]; });
 const bandPath = (c, r) => Array.from({ length: 48 }, (_, i) => { const a = -Math.PI / 2 + (i / 48) * Math.PI * 2; return [c[0] + r * Math.cos(a), 0.05, c[2] + r * Math.sin(a)]; });
 const LC = [-2.5, 0, 0]; const RC = [2.5, 0, 0]; const LR = 1.0; const RR = 1.4;
@@ -80,7 +90,16 @@ function posts(c, r, claims) {
 const walk = (claims, start = true) => claims.reduce((acc, c) => [...acc, c ? acc.at(-1) : !acc.at(-1)], [start]);
 const beadOn = (c, r, u) => { const a = -Math.PI / 2 + u * Math.PI * 2; return [c[0] + r * Math.cos(a), 0.24, c[2] + r * Math.sin(a)]; };
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  pantry: [[0, [0.03, 1.32, -0.17], 9.2], [6.2, [-0.02, -0.61, 0.05], 8.2]],
+  jarR: [[0, [-0.02, 1.6, -0.1], 9.21], [6.2, [-0.81, 0.07, 0.07], 7.68], [17.5, [-0.47, 0.05, 0.06], 7.68]],
+  trays: [[0, [0.02, 1.37, -0.13], 9.4], [8.2, [0.04, 0.23, -0.01], 9.4]],
+  posts: [[0, [0.02, 1.2, -0.47], 8.6], [7, [0.09, -0.53, 0.36], 8.6]],
+  tower: [[0, [-0.63, 0.26, 0], 7.6], [11.2, [-0.63, 1.6, 0], 7.6], [16.6, [-0.76, 2.66, -0.15], 7.6], [21.8, [-0.7, 1.0, 0], 7.0]],
+  plaque: [[0, [0.15, 3.47, -0.2], 9.4], [6, [0.41, 1.33, 0.18], 7.15], [11.2, [0.31, 1.39, 0.26], 6.5], [16.8, [0.9, 1.8, 0.1], 8.0]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d3',
   title: 'Jars that hold their own labels',
   scenes: [
@@ -161,17 +180,17 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
-});
+}, FRAMES));
 
 // ---- the sets: pieces at a moment ----------------------------------------------------------------------------------
 const SETS = {
   pantry: {
     layout: () => [
-      shelf(),
+      shelf(), ...legs('pantry-shelf', shelf(), { inset: 0.5 }),
       ...jar('walrus', JX[0]), ...jar('all', JX[1]), ...jar('lamp', JX[2]),
-      { id: 'walruses', kind: 'spheres', material: 'stone', channel: 1, points: [[JX[0] - 0.2, SHELF_TOP + 0.16, 0.1], [JX[0] + 0.18, SHELF_TOP + 0.16, -0.1], [JX[0], SHELF_TOP + 0.42, 0]], radius: 0.16, g: 120 },
-      slip('all-own', [JX[1] - 0.12, SHELF_TOP + 0.4, 0.05], 'gold', 0.08), slip('all-w', [JX[1] + 0.17, SHELF_TOP + 0.36, -0.08], 'chalk', -0.1), slip('all-l', [JX[1] + 0.02, SHELF_TOP + 0.78, -0.12], 'chalk', 0.2),
-      slip('lamp-own', [JX[2] + 0.1, SHELF_TOP + 0.4, 0.05], 'gold', -0.1), slip('lamp-w', [JX[2] - 0.16, SHELF_TOP + 0.36, -0.1], 'chalk', 0.12),
+      { id: 'walruses', kind: 'spheres', material: 'stone', channel: 1, points: [[JX[0] - 0.2, SHELF_TOP + 0.21, 0.1], [JX[0] + 0.18, SHELF_TOP + 0.21, -0.1], [JX[0], SHELF_TOP + 0.47, 0]], radius: 0.16, g: 120 },
+      lying('all-own', JX[1] - 0.12, 0.05, 'gold', 0.08), lying('all-w', JX[1] + 0.17, -0.08, 'chalk', -0.1), lying('all-l', JX[1] + 0.02, -0.12, 'chalk', 0.2),
+      lying('lamp-own', JX[2] + 0.1, 0.05, 'gold', -0.1), lying('lamp-w', JX[2] - 0.16, -0.1, 'chalk', 0.12),
       label('l-walrus', 'walruses', JX[0]), label('l-all', 'all jars', JX[1]), label('l-lamp', 'all but the lamp', JX[2]),
     ],
     labels: (local, end) => [
@@ -190,15 +209,16 @@ const SETS = {
       for (let i = 0; i < 3; i += 1) for (let j = 0; j < 3; j += 1) if (GRID[i][j]) cells.push(cellAt(i, j));
       R_ROW.forEach((v, j) => { if (v) rbeads.push(cellAt(3.25, j)); });
       return [
-        shelf(4.2), ...jar('R', R_X, { h: R_H, r: 0.7 }),
-        { id: 'r-slip', kind: 'slab', material: 'gold', channel: 2, pos: [R_X + 0.05, slipY(local), 0.1], size: [0.4, 0.55, 0.03], rot: [0, 0, 0.15 * Math.sin(local * 1.3)], g: 80 },
+        R_SHELF, ...legs('jarR-shelf', R_SHELF, { inset: 0.5 }), ...jar('R', R_X, { h: R_H, r: 0.7 }),
+        floated({ id: 'r-slip', kind: 'slab', material: 'gold', channel: 2, pos: [R_X + 0.05, slipY(local), 0.1], size: [0.4, 0.55, 0.03], rot: [0, 0, 0.15 * Math.sin(local * 1.3)], g: 80 }, 'the slip is dropped in and pushed out by the argument, caught mid-move'),
         { ...label('l-R', 'R', R_X, SHELF_TOP - 0.14, 0.22) },
         { id: 'rule', kind: 'text', text: 'any rule makes a jar', font: 'serif', material: 'chalk', channel: 2, pos: [R_X, 2.05, 0], height: 0.3, g: 640 },
-        { id: 'strike', kind: 'bar', material: 'rust', channel: 1, a: [R_X - 1.6, 2.06, 0.1], b: [R_X + 1.6, 2.04, 0.1], thick: 0.035, alpha: span01(local, 26.6, 27.6), g: 60 },
+        floated({ id: 'strike', kind: 'bar', material: 'rust', channel: 1, a: [R_X - 1.6, 2.06, 0.1], b: [R_X + 1.6, 2.04, 0.1], thick: 0.035, alpha: span01(local, 26.6, 27.6), g: 60 }, 'a line struck through the words, not a thing'),
         { id: 'grid', kind: 'grid', material: 'brass', channel: 3, xs: [0, 1, 2, 3].map((k) => GX + k * GC), ys: [0, 1, 2, 3].map((k) => GY - k * GC), z: 0, thick: 0.02, from: 1, g: 300 },
-        { id: 'holds', kind: 'spheres', material: 'glass', channel: 3, points: cells, radius: 0.16, from: 1, g: 160 },
-        { id: 'r-row', kind: 'spheres', material: 'gold', channel: 3, points: rbeads, radius: 0.16, from: 1, g: 80 },
+        floated({ id: 'holds', kind: 'spheres', material: 'glass', channel: 3, points: cells, radius: 0.16, from: 1, g: 160 }, TABLE_WHY),
+        floated({ id: 'r-row', kind: 'spheres', material: 'gold', channel: 3, points: rbeads, radius: 0.16, from: 1, g: 80 }, TABLE_WHY),
         { id: 'r-frame', kind: 'grid', material: 'brass', channel: 3, xs: [0, 1, 2, 3].map((k) => GX + k * GC), ys: [GY - 3.25 * GC + GC / 2, GY - 3.25 * GC - GC / 2], z: 0, thick: 0.02, from: 1, g: 120 },
+        ...[GX, GX + 3 * GC].map((x, k) => rod(`jarR-table-leg${k}`, [x, GY - 3.25 * GC - GC / 2 - 0.02, -0.045], { channel: 3, from: 1 }, { thick: 0.022 })),
       ];
     },
     labels: (local, end) => {
@@ -221,11 +241,19 @@ const SETS = {
   },
   trays: {
     layout: (local) => {
-      const out = [
+      const bowls = [
         { id: 'bowl-auto', kind: 'bowl', material: 'gold', channel: 1, pos: [-2.4, -0.95, 0], radius: 1.25, depth: 0.55, g: 500 },
         { id: 'bowl-het', kind: 'bowl', material: 'iron', channel: 1, pos: [2.4, -0.95, 0], radius: 1.25, depth: 0.55, g: 500 },
+      ];
+      const hoppers = [
         { id: 'hopper-l', kind: 'bar', material: 'brass', channel: 3, a: [-0.8, 2.6, 0], b: [-0.2, 1.9, 0], thick: 0.06, g: 120 },
         { id: 'hopper-r', kind: 'bar', material: 'brass', channel: 3, a: [0.8, 2.6, 0], b: [0.2, 1.9, 0], thick: 0.06, g: 120 },
+      ];
+      const out = [
+        ...bowls, ...bowls.flatMap((b) => pin(`trays-${b.id}-stem`, b, { up: 0.002 })),
+        // the hopper stands on two thin posts behind its arms, out of the words' way
+        ...hoppers, ...hoppers.map((h) => rod(`trays-${h.id}-post`, [h.a[0], h.a[1], -0.085], h)),
+        bracket('trays-chute-bracket', [-0.14, 1.95, -0.1], [-0.17, 1.92, -0.085], { channel: 2 }),
       ];
       const counts = { auto: 0, het: 0 };
       SHOWN.forEach((a, i) => {
@@ -270,8 +298,8 @@ const SETS = {
       const tell = (c, r, claims, side) => {
         RING(c, r, claims.length).forEach((p, i) => out.push({ id: `${side}c${i}`, text: claims[i] ? 'next: true' : 'next: false', at: [p[0], 0.98, p[2]], tone: claims[i] ? 'light' : 'ember', size: 'xs', alpha: end(1.0) }));
         const u = lap(local); const n = claims.length; const k = Math.min(n, Math.floor(u * n + 1e-9)); const vals = walk(claims);
-        if (local > 11.4) out.push({ id: `${side}v`, text: k >= n ? `back: ${vals[n] ? 'true, fits' : 'false, clash'}` : `carrying: ${vals[k] ? 'true' : 'false'}`, at: [c[0], 1.75, c[2]], tone: k >= n && !vals[n] ? 'ember' : 'gold', size: 'xs', alpha: end(11.6) });
-        out.push({ id: `${side}f`, text: `${n} posts, ${claims.filter((x) => !x).length} false: ${chainFits(claims)} fit`, at: [c[0], 2.25, c[2]], tone: chainFits(claims) ? 'gold' : 'ember', size: 'xs', alpha: end(16.8) });
+        if (local > 11.4) out.push({ id: `${side}v`, text: k >= n ? `back: ${vals[n] ? 'true, fits' : 'false, clash'}` : `carrying: ${vals[k] ? 'true' : 'false'}`, at: [c[0], 2.0, c[2]], tone: k >= n && !vals[n] ? 'ember' : 'gold', size: 'xs', alpha: end(11.6) });
+        out.push({ id: `${side}f`, text: `${n} posts, ${claims.filter((x) => !x).length} false: ${chainFits(claims)} fit`, at: [c[0], 2.5, c[2]], tone: chainFits(claims) ? 'gold' : 'ember', size: 'xs', alpha: end(16.8) });
       };
       tell(LC, LR, PAIR, 'L'); tell(RC, RR, FOUR, 'R');
       return out;
@@ -280,7 +308,7 @@ const SETS = {
   tower: {
     layout: (local) => [
       ...tower(), beams(),
-      { id: 'R', kind: 'slab', material: 'gold', channel: 3, pos: [TX + 0.9, rY(local), 0.5], size: [0.45, 0.45, 0.45], rot: [0.3, local * 0.6, 0.2], g: 90 },
+      floated({ id: 'R', kind: 'slab', material: 'gold', channel: 3, pos: [TX + 0.9, rY(local), 0.5], size: [0.45, 0.45, 0.45], rot: [0.3, local * 0.6, 0.2], g: 90 }, 'R is the set no floor can hold: it rises through the tower on purpose'),
       { id: 'card-a', kind: 'slab', material: 'chalk', channel: 3, pos: [TX + 1.2, FLOOR_Y(1) + 0.28, -0.4], size: [0.36, 0.42, 0.03], g: 60 },
       { id: 'card-b', kind: 'slab', material: 'wax', channel: 3, pos: [TX + 1.2, FLOOR_Y(2) + 0.28, -0.4], size: [0.36, 0.42, 0.03], g: 60 },
       { id: 'scatter', kind: 'cloud', material: 'ember', body: false, g: 260, points: (j, count) => { const a = (j / count) * Math.PI * 2; const r = 0.1 + 0.4 * (((j * 7919) % 101) / 101); return [TX + 1.2 + r * Math.cos(a), FLOOR_Y(2) - 0.12 - 0.15 * Math.abs(Math.sin(a)), -0.4 + r * Math.sin(a) * 0.6]; } },
@@ -301,13 +329,13 @@ const SETS = {
     layout: (local) => [
       ...tower(false).filter((p) => !p.id.startsWith('pane')),
       ...[-0.25, 0.25].flatMap((z) => archPath(z).slice(1).map((b, i) => ({ id: `arch${z}-${i}`, kind: 'bar', material: 'stone', channel: 1, a: archPath(z)[i], b, thick: 0.08, g: 20 }))),
-      { id: 'plaque', kind: 'slab', material: 'chalk', channel: 2, pos: plaqueAt(local), size: [4.6, 0.7, 0.06], g: 300 },
+      floated({ id: 'plaque', kind: 'slab', material: 'chalk', channel: 2, pos: plaqueAt(local), size: [4.6, 0.7, 0.06], g: 300 }, 'it speaks of every floor, so no floor can hold it: the idea of the scene'),
       { id: 'pl-ban', kind: 'text', text: 'no sentence may speak of its own level', font: 'serif', material: 'iron', channel: 2, pos: add3(plaqueAt(local), [0, 0, 0.12]), height: 0.22, grains: false, alpha: 1 - fadeIn(local, 9.8, 10.4) },
       { id: 'pl-book', kind: 'text', text: 'In this book I criticise the theory of types', font: 'serif', material: 'iron', channel: 2, pos: add3(plaqueAt(local), [0, 0, 0.12]), height: 0.2, grains: false, alpha: fadeIn(local, 10.4, 11.0) * (1 - fadeIn(local, 15.6, 16.2)) },
       { id: 'pl-tower', kind: 'text', text: 'a theory of all levels stands on none', font: 'serif', material: 'iron', channel: 2, pos: add3(plaqueAt(local), [0, 0, 0.12]), height: 0.22, grains: false, alpha: fadeIn(local, 16.2, 16.8) },
-      { id: 'loops-ok', kind: 'spheres', material: 'ice', channel: 3, points: LOOPS.map((c, i) => [c, i]).filter(([c]) => chainFits(c) > 0).map(([c, i]) => loopBead(c, i)), radius: 0.09, g: 150 },
-      { id: 'loops-bad', kind: 'spheres', material: 'gold', channel: 3, points: LOOPS.map((c, i) => [c, i]).filter(([c]) => chainFits(c) === 0).map(([c, i]) => loopBead(c, i)), radius: 0.09, g: 150 },
-      { id: 'ban', kind: 'bar', material: 'rust', channel: 1, a: [BX - 2.0, BY + 0.25, 0.25], b: [BX + 2.0, BY - 1.45, 0.25], thick: 0.04, alpha: span01(local, 21.6, 22.4), g: 60 },
+      floated({ id: 'loops-ok', kind: 'spheres', material: 'ice', channel: 3, points: LOOPS.map((c, i) => [c, i]).filter(([c]) => chainFits(c) > 0).map(([c, i]) => loopBead(c, i)), radius: 0.09, g: 150 }, CHART_WHY),
+      floated({ id: 'loops-bad', kind: 'spheres', material: 'gold', channel: 3, points: LOOPS.map((c, i) => [c, i]).filter(([c]) => chainFits(c) === 0).map(([c, i]) => loopBead(c, i)), radius: 0.09, g: 150 }, CHART_WHY),
+      floated({ id: 'ban', kind: 'bar', material: 'rust', channel: 1, a: [BX - 2.0, BY + 0.25, 0.25], b: [BX + 2.0, BY - 1.45, 0.25], thick: 0.04, alpha: span01(local, 21.6, 22.4), g: 60 }, 'a line struck through the chart, not a thing'),
     ],
     labels: (local, end) => {
       const p = plaqueAt(local);

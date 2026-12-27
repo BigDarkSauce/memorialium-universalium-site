@@ -10,6 +10,7 @@
 import { withModels } from '../dive-kit.js';
 import { regress, playAll, PROGRAMS, hashText, INTERPRETER_TEXT, KNIGHT_SEQ, oneChange, changesOf, collapsed } from '../../core/geb/vortex-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { rod, strut, backPin, phonedPlay, FLOOR } from './ep16-stand-d.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 7.4) => ({ pos, look, span });
@@ -20,6 +21,8 @@ const TAB = regress(20); const WC = [-1.1, -0.95, 0.5]; const MILL = [1.0, -0.95
 const HANDS = 6; const handY = (i) => 0.55 + i * 0.5;
 const levelAt = (local) => Math.max(1, Math.min(20, Math.floor((local - 11.0) / 0.5) + 1));
 const CHAIN = ['A', 'if A, then B', 'so: B'];
+const AXLE_Z = 0.2; // the shaft runs behind the paddles (they reach back to z = 0.29) into the mill's side
+const SPINE = [WC[0] - 0.2, 0.22]; // x, z of the iron spine behind the tower of hands, clear of the paddles
 
 // ---- the piano -------------------------------------------------------------------------------------------------------
 const STR = 12; const strX = (i) => -1.65 + i * 0.3;
@@ -36,7 +39,13 @@ const seqAt = (local) => Math.max(0, Math.min(KNIGHT_SEQ.length - 1, Math.floor(
 const MOVES = collapsed(20); const moveAt = (local) => Math.max(0, Math.min(20, Math.floor((local - 25.4) / 0.32)));
 const ALL_CHANGES = Array.from({ length: 36 }, (_, k) => changesOf([Math.floor(k / 6), k % 6]).length).reduce((a, b) => a + b, 0);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  wheel: [[0, [0.02, 1.59, -0.12], 7.4], [6.4, [0.06, -0.63, 0.07], 8.04], [11.4, [0.06, -0.63, 0.07], 6.79], [17.8, [0.4, -0.63, 0.07], 6.79], [23, [0.63, -0.34, 0.09], 6.5], [28.8, [0.63, -0.84, 0.09], 7.25]],
+  piano: [[0, [0.04, 0.18, -0.13], 5.6], [6.6, [0.02, -1.13, 0.34], 5.95]],
+  boards: [[0, [-0.07, 0.49, -0.29], 6.6], [6.4, [-0.02, -0.49, 0.05], 6.47], [11.8, [-0.02, -0.49, 0.05], 5.22], [17.2, [-0.02, -0.49, 0.05], 6.47], [25, [0.08, -1.15, 0.16], 6.08], [33.2, [0.03, -1.43, 0.03], 6.58]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d9',
   title: 'Who licenses the rule',
   scenes: [
@@ -81,22 +90,27 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 28.6, dur: 1.6, stagger: 0.3, lift: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   wheel: {
     layout: (local) => {
       const ang = local * 0.9; const turn = Math.floor(local * 1.4) % HANDS;
+      const hands = Array.from({ length: HANDS }, (_, i) => { const y = handY(i) - (i === HANDS - 1 - turn ? 0.08 : 0); return { y, hand: { id: `hand${i}`, kind: 'slab', material: 'wax', channel: 2, pos: [WC[0], y, WC[2]], size: [0.62, 0.1, 0.36], rot: [0, 0.2 * (i % 2 ? 1 : -1), 0], g: 50 } }; });
       const out = [
         { id: 'stream', kind: 'water', material: 'water', channel: 3, pos: [0, -1.75, 0.6], radius: 2.6, g: 360 },
-        { id: 'wheel', kind: 'disc', material: 'stone', channel: 1, pos: WC, radius: 0.55, thick: 0.3, g: 160 },
-        ...Array.from({ length: 8 }, (_, k) => { const a = ang + (k / 8) * Math.PI * 2; return { id: `paddle${k}`, kind: 'slab', material: 'stone', channel: 1, pos: [WC[0] + 0.78 * Math.cos(a), WC[1] + 0.78 * Math.sin(a), WC[2]], size: [0.5, 0.1, 0.42], rot: [0, 0, a], g: 30 }; }),
-        { id: 'axle', kind: 'bar', material: 'iron', channel: 1, a: [WC[0], WC[1], WC[2]], b: MILL, thick: 0.06, g: 60 },
+        { id: 'wheel', kind: 'disc', material: 'stone', channel: 1, pos: WC, radius: 0.55, thick: 0.3, rot: [0, 0, ang], g: 160 },
+        ...Array.from({ length: 8 }, (_, k) => { const a = ang + (k / 8) * Math.PI * 2; return { id: `paddle${k}`, kind: 'slab', material: 'stone', channel: 1, pos: [WC[0] + 0.8 * Math.cos(a), WC[1] + 0.8 * Math.sin(a), WC[2]], size: [0.5, 0.1, 0.42], rot: [0, 0, a], g: 30 }; }),
+        { id: 'wheel-axle-stub', kind: 'bar', material: 'iron', channel: 1, a: [WC[0], WC[1], AXLE_Z + 0.146], b: [WC[0], WC[1], AXLE_Z - 0.03], thick: 0.06, g: 20 },
+        { id: 'axle', kind: 'bar', material: 'iron', channel: 1, a: [WC[0] + 0.064, WC[1], AXLE_Z], b: [MILL[0] - 0.354, MILL[1], AXLE_Z], thick: 0.06, g: 60 },
         { id: 'mill', kind: 'slab', material: 'stone', tint: '#7a6e60', channel: 1, pos: MILL, size: [0.7, 0.8, 0.7], g: 120 },
-        ...Array.from({ length: HANDS }, (_, i) => { const y = handY(i) - (i === HANDS - 1 - turn ? 0.08 : 0); return { id: `hand${i}`, kind: 'slab', material: 'wax', channel: 2, pos: [WC[0], y, WC[2]], size: [0.62, 0.1, 0.36], rot: [0, 0.2 * (i % 2 ? 1 : -1), 0], g: 50 }; }),
-        ...Array.from({ length: HANDS }, (_, i) => ({ id: `finger${i}`, kind: 'bar', material: 'wax', channel: 2, a: [WC[0] - 0.12, handY(i) - 0.05, WC[2] + 0.1], b: [WC[0] - 0.12, handY(i) - 0.3, WC[2] + 0.1], thick: 0.05, g: 16 })),
+        ...hands.map((h) => h.hand),
+        ...hands.map((h, i) => ({ id: `finger${i}`, kind: 'bar', material: 'wax', channel: 2, a: [WC[0] - 0.12, h.y - 0.05, WC[2] + 0.1], b: [WC[0] - 0.12, h.y - 0.3, WC[2] + 0.1], thick: 0.05, g: 16 })),
+        ...hands.map((h, i) => backPin(`wheel-hand${i}-pin`, h.hand, SPINE[0], SPINE[1] + 0.026)),
+        rod('wheel-hands-spine', [SPINE[0], handY(HANDS - 1), SPINE[1]], hands[0].hand, { floorY: FLOOR }),
         ...[[-0.55, 0.3], [0.55, 0.3], [-0.55, 3.4], [0.55, 3.4]].flatMap(([dx, y], i) => (i < 2 ? [{ id: `post${i}`, kind: 'bar', material: 'brass', channel: 3, a: [WC[0] + dx, 0.3, WC[2] + 0.3], b: [WC[0] + dx, 3.3, WC[2] + 0.3], thick: 0.025, from: 1, g: 40 }] : [])),
-        ...Array.from({ length: 6 }, (_, k) => ({ id: `rung${k}`, kind: 'bar', material: 'brass', channel: 3, a: [WC[0] - 0.55, 0.55 + k * 0.55, WC[2] + 0.3], b: [WC[0] + 0.55, 0.55 + k * 0.55, WC[2] + 0.3], thick: 0.02, from: 1, g: 20 })),
+        ...[-0.55, 0.55].map((dx, i) => rod(`wheel-post${i}-rod`, [WC[0] + dx, 0.3, WC[2] + 0.3], { channel: 3, from: 1 })),
+        ...Array.from({ length: 6 }, (_, k) => ({ id: `rung${k}`, kind: 'bar', material: 'brass', channel: 3, a: [WC[0] - 0.52, 0.55 + k * 0.55, WC[2] + 0.3], b: [WC[0] + 0.52, 0.55 + k * 0.55, WC[2] + 0.3], thick: 0.02, from: 1, g: 20 })),
       ];
       CHAIN.forEach((t, i) => out.push({ id: `chain${i}`, kind: 'text', text: t, font: 'serif', material: 'gold', channel: 2, pos: [MILL[0] + 0.5, 0.75 - i * 0.48, MILL[2]], align: 'left', height: 0.36, alpha: fadeIn(local, 17.0 + i * 1.2, 17.8 + i * 1.2), grains: false }));
       return out;
@@ -122,7 +136,7 @@ const SETS = {
         { id: 'case', kind: 'slab', material: 'stone', tint: '#2a2220', channel: 1, pos: [0, -1.2, 0], size: [4.2, 0.9, 2.5], g: 200 },
         ...Array.from({ length: STR }, (_, i) => ({ id: `string${i}`, kind: 'bar', material: 'brass', channel: 2, a: [strX(i), -0.52, -1.0], b: [strX(i), -0.52, 0.95], thick: 0.018, g: 40 })),
         ...Array.from({ length: STR }, (_, i) => ({ id: `pin${i}`, kind: 'spheres', material: 'brass', channel: 2, points: [[strX(i), -0.5, -1.05]], radius: 0.045, g: 12 })),
-        ...Array.from({ length: STR }, (_, i) => ({ id: `key${i}`, kind: 'slab', material: 'chalk', channel: 1, pos: [strX(i), -0.6 - (hit.includes(i) && (local * 6) % 1 < 0.5 ? 0.04 : 0), 1.45], size: [0.26, 0.1, 0.7], g: 30 })),
+        ...Array.from({ length: STR }, (_, i) => ({ id: `key${i}`, kind: 'slab', material: 'chalk', channel: 1, pos: [strX(i), -0.6 - (hit.includes(i) && (local * 6) % 1 < 0.5 ? 0.04 : 0), 1.5], size: [0.26, 0.1, 0.7], g: 30 })),
         { id: 'tones', kind: 'spheres', material: 'gold', channel: 3, points: hit.length ? hit.map((i) => [strX(i), -0.44, 0.2 + 0.5 * Math.sin(local * 5 + i)]) : [[0, -10, 0]], radius: 0.07, alpha: hit.length ? 1 : 0, grains: false },
         { id: 'wrench', kind: 'bar', material: 'iron', channel: 3, a: [strX(5), -0.45, -1.05], b: [strX(5) + 0.6 * wrench, 0.0, -1.3], thick: 0.04, alpha: wrench, from: 1, g: 40 },
       ];
@@ -135,7 +149,7 @@ const SETS = {
         { id: 'rw', text: REWROTE ? 'piece 8 rewrote piece 9: rules on rules' : '', at: [0, 1.1, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 15.0, 15.6) * end(0) },
         { id: 'will', text: 'willed pitch: unchanged', at: [0, 0.4, 1.4], tone: 'ember', size: 'xs', alpha: fadeIn(local, 17.2, 17.8) * (1 - fadeIn(local, 21.8, 22.2)) },
         { id: 'hash', text: `the player's interpreter: ${HASH0} before, ${HASH1} after`, at: [0, 1.45, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 19.0, 19.6) * end(0) },
-        { id: 'tune', text: 'a tuner can change the strings: inviolate only relative to the music', at: [0, 0.4, -1.3], tone: 'gold', size: 'xs', alpha: fadeIn(local, 23.6, 24.2) * end(0) },
+        { id: 'tune', text: 'a tuner can change the strings: inviolate only relative to the music', at: [0, 0.1, -1.3], tone: 'gold', size: 'xs', alpha: fadeIn(local, 23.6, 24.2) * end(0) },
       ];
     },
   },
@@ -147,6 +161,9 @@ const SETS = {
         { id: 'law1', kind: 'text', text: 'read boards as rules', font: 'serif', material: 'gold', channel: 2, pos: [0, -1.22, 1.39], height: 0.25, g: 600 },
         { id: 'law2', kind: 'text', text: 'one board a turn', font: 'serif', material: 'gold', channel: 2, pos: [0, -1.5, 1.39], height: 0.25, g: 500 },
         { id: 'slab2', kind: 'slab', material: 'stone', tint: '#8a8074', channel: 1, pos: [0, -1.82, 0], size: [3.4, 0.36, 2.9], from: 1, g: 300 },
+        ...[-1, 1].flatMap((sx) => [-1, 1].map((sz) => strut(`boards-table-leg${sx < 0 ? 'L' : 'R'}${sz < 0 ? 'b' : 'f'}`, [sx * 1.504, -1.45, sz * 0.9], [sx * 2.1, FLOOR, sz * 0.9], { channel: 1 }))),
+        ...[-1, 1].map((sz) => strut(`boards-stand-rail${sz < 0 ? 'b' : 'f'}`, [-1.109, -1.074, sz * 1.135], [1.109, -1.074, sz * 1.135], { channel: 1 })),
+        ...[-1, 1].flatMap((sx) => [-1, 1].map((sz) => strut(`boards-stand-post${sx < 0 ? 'L' : 'R'}${sz < 0 ? 'b' : 'f'}`, [sx * 1.135, -1.096, sz * 1.135], [sx * 1.135, boardY(2, local) + 0.03, sz * 1.135], { channel: 1 }))),
       ];
       for (let k = 0; k < 3; k += 1) {
         const y = boardY(k, local); const show = k === 0 || !merged;

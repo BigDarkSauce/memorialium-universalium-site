@@ -11,6 +11,7 @@ import { withModels } from '../dive-kit.js';
 import { quote, unquote, QUOTED, SMOKE_READINGS, smokeConsistent, CRATE, hashText, insideLoop, copyRadius, KEYS } from '../../core/geb/vortex-cinema.js';
 import { shepard } from '../../core/geb/strange-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { strut, floated, phonedPlay } from './ep16-stand-e.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 7.0) => ({ pos, look, span });
@@ -49,7 +50,14 @@ const OCT = 6; const SPEC0 = JSON.stringify(shepard(0).map((p) => p.weight.toFix
 const SPEC12 = JSON.stringify(shepard(12).map((p) => p.weight.toFixed(9)));
 const bellAt = (k) => { const a = -Math.PI / 2 + (k / 12) * Math.PI * 2; return [2.1 * Math.cos(a), 2.1 * Math.sin(a)]; };
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  vitrine: [[0, [0.02, 0.45, -0.14], 6.4], [17.4, [-0.3, 0.34, -0.14], 5.91]],
+  smoke: [[0, [0.07, 1.31, -0.02], 6.58], [6.6, [-0.29, 0.36, 0.03], 5.07], [12, [-0.25, 0.36, 0.01], 4.42], [17.4, [0.54, 0.34, -0.15], 6.01], [28.2, [0.31, 0.26, -0.02], 6.75]],
+  basin: [[0, [0.02, -1.15, 0.07], 4.8], [22.8, [0.02, -0.55, 0.11], 5.45], [28.2, [0.1, 0.6, 0.1], 4.69]],
+  bells: [[0, [0.03, 1.07, -0.13], 6.2], [6.6, [0.01, 0.25, 0.01], 6.2]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d11',
   title: 'Pipes, cages and a dry stone',
   scenes: [
@@ -107,7 +115,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
   ],
-});
+}, FRAMES));
 
 const SETS = {
   vitrine: {
@@ -118,7 +126,9 @@ const SETS = {
         { id: 'word', kind: 'text', text: w, font: 'serif', material: 'gold', channel: 2, pos: lerp3([-2.6, 1.4, 0.8], [CASE[0], -0.45, 0], float), height: 0.34, alpha: fadeIn(local, 21.6, 22.2), grains: false },
         { id: 'easel-l', kind: 'bar', material: 'root', channel: 1, a: [1.2, -1.9, 0.4], b: [1.6, 0.4, 0.0], thick: 0.04, g: 40 },
         { id: 'easel-r', kind: 'bar', material: 'root', channel: 1, a: [2.4, -1.9, 0.4], b: [2.0, 0.4, 0.0], thick: 0.04, g: 40 },
-        { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, pos: [1.8, -0.35, 0.12], size: [1.5, 1.1, 0.05], rot: [-0.12, 0, 0], g: 200 },
+        { id: 'canvas', kind: 'slab', material: 'chalk', channel: 1, pos: [1.8, -0.35, 0.24], size: [1.5, 1.1, 0.05], rot: [-0.12, 0, 0], g: 200 },
+        // the canvas rests on a thin iron ledge laid across the front of the legs
+        strut('easel-ledge', [1.25, -0.92, 0.292], [2.35, -0.92, 0.292], { channel: 1 }),
         { id: 'dish', kind: 'disc', material: 'brass', channel: 2, pos: [1.8, 0.3, 0.1], radius: 0.38, thick: 0.06, rot: [Math.PI / 2, 0, 0], alpha: fadeIn(local, 16.6, 17.6), g: 60 },
         { id: 'fruit', kind: 'spheres', material: 'gold', tint: '#d94a2a', channel: 3, points: [[1.65, 0.45, 0.1], [1.9, 0.47, 0.15], [1.8, 0.62, 0.05]], radius: 0.13, alpha: fadeIn(local, 16.8, 17.8), g: 60 },
         { id: 'flame', kind: 'cloud', material: 'fire', body: false, g: 400, points: (j, n) => { const u = (j / n); const a = u * 40; return [-2.6 + 0.4 * Math.sin(a) * (1 - u), -1.6 + u * 1.2, -1.2 + 0.3 * Math.cos(a)]; } },
@@ -140,8 +150,8 @@ const SETS = {
       const out = [
         ...gallery(),
         { id: 'canvas', kind: 'slab', material: 'chalk', tint: '#efe8da', channel: 1, pos: [-1.0, 0.5, -1.86], size: [3.0, 2.2, 0.05], g: 200 },
-        { id: 'stem', kind: 'bar', material: 'root', channel: 2, a: [-2.0, -0.2, -1.76], b: [-1.3, -0.1, -1.76], thick: 0.05, g: 40 },
-        { id: 'bowl', kind: 'bar', material: 'root', channel: 2, a: [-1.28, -0.25, -1.76], b: [-1.22, 0.1, -1.76], thick: 0.11, g: 40 },
+        { id: 'stem', kind: 'bar', material: 'root', channel: 2, a: [-2.0, -0.2, -1.785], b: [-1.39, -0.113, -1.785], thick: 0.05, g: 40 },
+        { id: 'bowl', kind: 'bar', material: 'root', channel: 2, a: [-1.28, -0.25, -1.725], b: [-1.22, 0.1, -1.725], thick: 0.11, g: 40 },
         { id: 'words', kind: 'text', text: SMOKE_TEXT, font: 'serif', material: 'smoke', body: false, pos: [-0.85, 0.95, -1.6], height: 0.36, to: 1, g: 3900 },
         { id: 'smudge', kind: 'cloud', material: 'smoke', body: false, from: 1, g: 2200, points: (j) => [-0.85 + 2.2 * (((j * 7919) % 1000) / 1000 - 0.5), 0.95 + 0.4 * (((j * 104729) % 997) / 997 - 0.5), -1.6 + 0.1 * ((j * 31) % 7) / 7] },
         { id: 'crate', kind: 'slab', material: 'chalk', tint: '#9a7a50', channel: 2, pos: [c[0], c[1], c[2]], size: CRATE.size, g: 160 },
@@ -173,17 +183,17 @@ const SETS = {
       ];
       for (let i = 0; i < 6; i += 1) { const p = MARK(i, m); out.push({ id: `mark${i}`, kind: 'bar', material: 'stone', tint: '#9a8f80', channel: 1, a: [p[0], B[1] - 0.2, p[2]], b: [p[0], B[1] + 0.75, p[2]], thick: 0.11, alpha: i < m ? 1 : 0, grains: i < 3 }); }
       const leaves = Array.from({ length: 5 }, (_, i) => { const a = local * 0.7 + (i / 5) * Math.PI * 2; const r = 1.15 + 0.08 * Math.sin(local + i); return [B[0] + r * Math.cos(a), B[1] + 0.02, B[2] + r * Math.sin(a)]; });
-      out.push({ id: 'leaves', kind: 'spheres', material: 'gold', tint: '#6f9a3a', channel: 3, points: leaves, radius: 0.07, grains: false });
+      out.push(floated({ id: 'leaves', kind: 'spheres', material: 'gold', tint: '#6f9a3a', channel: 3, points: leaves, radius: 0.07, grains: false }, 'leaves afloat on the water, carried round by the whirl'));
       return out;
     },
     labels: (local, end) => {
       const m = markersAt(local); const L = LOOPS[[3, 2, 1, 6].indexOf(m)];
       return [
         { id: 'loop', text: L ? `${m} step${m === 1 ? '' : 's'}: ${L.steps.map((s) => s.from).join(' in ')} … back: ${L.back ? 'yes' : 'no'}` : '', at: [0, 0.75, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 1.0, 1.6) * (1 - fadeIn(local, 21.6, 22.0)) },
-        { id: 'kinds', text: 'in: includes · depicts · represents', at: [0, 1.1, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 6.0, 6.6) * (1 - fadeIn(local, 21.6, 22.0)) },
+        { id: 'kinds', text: 'in: includes · depicts · represents', at: [0, 1.1, -0.3], tone: 'light', size: 'xs', alpha: fadeIn(local, 6.0, 6.6) * (1 - fadeIn(local, 21.6, 22.0)) },
         { id: 'dry', text: `copy 24 of the centre: ${R24.toExponential(1)} of the first, never 0`, at: [0, 0.75, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 22.2, 22.8) * end(0) },
-        { id: 'placed', text: 'here the stone is only placed; in the print, the rules force the blank', at: [0, 1.1, 0], tone: 'ember', size: 'xs', alpha: fadeIn(local, 23.4, 24.0) * end(0) },
-        { id: 'ls', text: 'the hole belongs to finite drawing, not to the structure', at: [0, 1.45, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 27.8, 28.4) * end(0) },
+        { id: 'placed', text: 'here the stone is only placed; in the print, the rules force the blank', at: [0, 1.1, -0.3], tone: 'ember', size: 'xs', alpha: fadeIn(local, 23.4, 24.0) * end(0) },
+        { id: 'ls', text: 'the hole belongs to finite drawing, not to the structure', at: [0, 1.45, -0.6], tone: 'gold', size: 'xs', alpha: fadeIn(local, 27.8, 28.4) * end(0) },
       ];
     },
   },
@@ -193,11 +203,14 @@ const SETS = {
       const out = [
         { id: 'base', kind: 'disc', material: 'stone', channel: 1, pos: [0, -1.85, 0], radius: 2.6, thick: 0.16, rot: [Math.PI / 2, 0, 0], g: 300 },
         { id: 'frame', kind: 'bar', material: 'iron', channel: 1, a: [0, -1.8, -0.4], b: [0, 1.9, -0.4], thick: 0.05, g: 60 },
-        ...Array.from({ length: 12 }, (_, i) => { const [x, z] = bellAt(i); return { id: `peg${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x * 0.9, -1.75, z * 0.6], b: [x * 0.9, -1.45, z * 0.6], thick: 0.03, g: 10 }; }),
+        ...Array.from({ length: 12 }, (_, i) => { const [x, z] = bellAt(i); return { id: `peg${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x * 0.9, -1.8, z * 0.6], b: [x * 0.9, -1.45, z * 0.6], thick: 0.03, g: 10 }; }),
       ];
       for (const p of spec) {
         const y = -1.3 + p.x * 0.55; const r = 0.42 - p.x * 0.05;
-        out.push({ id: `bell${p.o}`, kind: 'bowl', material: 'brass', channel: 2, pos: [0, y + r * 0.6, 0], radius: r, depth: r * 0.9, rot: [Math.PI, 0, 0], alpha: Math.max(0.02, p.weight), grains: false });
+        const bell = { id: `bell${p.o}`, kind: 'bowl', material: 'brass', channel: 2, pos: [0, y + r * 0.6, 0], radius: r, depth: r * 0.9, rot: [Math.PI, 0, 0], alpha: Math.max(0.02, p.weight), grains: false };
+        // each bell hangs from the post on a short iron hook over its crown
+        const top = y + r * 1.5 + 0.022;
+        out.push(bell, strut(`bell${p.o}-hook`, [0, top, -0.352], [0, top, 0], bell));
       }
       out.push({ id: 'smoke', kind: 'cloud', material: 'smoke', body: false, g: 500, points: (j, n) => { const u = j / n; return [0.35 * Math.sin(u * 30), 1.55 + u * 0.5, 0.35 * Math.cos(u * 30)]; } });
       out.push({ id: 'marker', kind: 'spheres', material: 'gold', channel: 3, points: [[bellAt(k % 12)[0] * 0.9, -1.4, bellAt(k % 12)[1] * 0.6]], radius: 0.1, grains: false });
@@ -270,7 +283,7 @@ const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit:
 export const MODELS = Object.freeze({
   vitrine: "our own case, not a painting",
   smoke: "our own crate, not a painting",
-  basin: "our basin, not Escher's print",
+  basin: { text: "our basin, not Escher's print", up: 0.86 },
   bells: "our own bells",
 });
 export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

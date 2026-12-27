@@ -11,6 +11,7 @@
 import { withModels } from '../dive-kit.js';
 import { allAuthorships, graphCounts, climb, pressure, confidence, evidenceChain, selfImage, classify } from '../../core/geb/vortex-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
+import { rod, floated, phonedPlay } from './ep16-stand-d.js';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 7.0) => ({ pos, look, span });
@@ -20,6 +21,8 @@ const lerp3 = (a, b, u) => a.map((x, d) => x + (b[d] - x) * u);
 const SHEET_Y = -1.14; const SPOT = { Z: [-0.85, SHEET_Y, 0.45], T: [0.85, SHEET_Y, 0.45], E: [0, SHEET_Y, -0.6] };
 const STAMP = [['Z', 'T', 3.0], ['T', 'E', 6.0], ['E', 'Z', 9.0]]; // ring, portrait it stamps, time
 const HAND = [1.9, 0.2, 0.3];
+const RING_WHY = 'a signet in mid-stamp, moved by the author it stands for: no hand holds the ring, which is the loop the scene is about';
+const PALM_WHY = 'a hand reaching in from out of the picture: the one who judges by eye';
 const AUTH = allAuthorships(); const OK = AUTH.filter((a) => a.ok);
 const ringAt = (r, local) => {
   const [, onto, t] = STAMP.find((s) => s[0] === r); const spot = SPOT[onto];
@@ -31,7 +34,7 @@ const ringAt = (r, local) => {
 // ---- vines ---------------------------------------------------------------------------------------------------------
 const COUNTS = graphCounts();
 const vine = (x0, phase, h = 2.6) => Array.from({ length: 14 }, (_, i) => { const u = i / 13; return [x0 + 0.35 * Math.sin(u * 9 + phase) * u, -1.2 + u * (h + 0.6), 0.2 * Math.cos(u * 7 + phase)]; });
-const FOLD = [[0.4, -1.2, 0], [0.5, 0.4, 0.1], [0.9, 1.2, 0], [1.3, 1.5, 0], [1.5, 1.1, 0], [1.2, 0.7, 0.1], [0.85, 0.85, 0.1], [0.9, 1.2, 0]];
+const FOLD = [[0.465, -1.49, 0.07], [0.4, -1.2, 0], [0.5, 0.4, 0.1], [0.9, 1.2, 0], [1.3, 1.5, 0], [1.5, 1.1, 0], [1.2, 0.7, 0.1], [0.85, 0.85, 0.1], [0.9, 1.2, 0]];
 const ROOTS = Array.from({ length: 12 }, (_, k) => Array.from({ length: 8 }, (_, i) => [-2.2 + k * 0.4 + 0.3 * Math.sin(i * 1.7 + k), -1.25 - i * 0.08, 0.35 * Math.cos(i * 2.1 + k * 0.7)]));
 
 // ---- river ---------------------------------------------------------------------------------------------------------
@@ -45,7 +48,14 @@ const NR = 20; const rulerZ = (k) => 1.3 - k * 0.5;
 const linkAt = (local) => Math.max(0, Math.min(NR, Math.floor((local - 3.0) / 0.4)));
 const CONF = confidence(NR); const EYE = evidenceChain(NR, 'equal'); const SELF_A = selfImage(0.2).at(-1); const SELF_B = selfImage(0.7).at(-1);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  signets: [[0, [0.02, -0.86, -0.58], 4.6], [6.4, [0.24, -1.04, 0.2], 5.01], [11.8, [0.46, -0.99, 0.27], 5.55]],
+  vines: [[0, [0.03, 1.09, -0.02], 7.6], [6.4, [0, 0.11, 0.01], 6.32], [16.6, [0, 0.61, 0.01], 5], [22.6, [0, 0.11, 0.01], 7.32]],
+  river: [[0, [-0.02, -0.55, -1.21], 7], [6.4, [0.06, -1.49, -0.41], 7.21], [11.2, [-0.19, -1.74, -0.41], 5.46], [17.2, [-0.06, -1.77, -0.12], 6.51], [22.6, [0.02, -1.92, 0.24], 6.66], [27.8, [1.02, -1.67, 0.24], 5.66]],
+  rulers: [[0, [0.03, -0.35, -3.13], 6.2], [8, [-1.22, 0.15, -3.13], 6.2], [11.8, [0.03, -0.01, 0.48], 5], [22.6, [-0.12, -0.49, -0.21], 5.42], [27.8, [-0.7, 0.5, -0.68], 4.92]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d10',
   title: 'Drawn hands, vines and courts',
   scenes: [
@@ -102,7 +112,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }],
     },
   ],
-});
+}, PHONE));
 
 const SETS = {
   signets: {
@@ -115,7 +125,7 @@ const SETS = {
       ];
       for (const [r, onto, t] of STAMP) {
         const p = ringAt(r, local); const spot = SPOT[onto]; const made = fadeIn(local, t, t + 0.4);
-        out.push({ id: `ring${r}`, kind: 'disc', material: 'gold', channel: 2, pos: p, radius: 0.3, thick: 0.14, rot: [Math.PI / 2, 0, 0], g: 120 });
+        out.push(floated({ id: `ring${r}`, kind: 'disc', material: 'gold', channel: 2, pos: p, radius: 0.3, thick: 0.14, rot: [Math.PI / 2, 0, 0], g: 120 }, RING_WHY));
         out.push({ id: `rl${r}`, kind: 'text', text: r, font: 'serif', material: 'iron', tint: '#3a2a10', channel: 2, pos: [p[0], p[1] + 0.16, p[2]], height: 0.36, rot: [-Math.PI / 2, 0, 0], grains: false });
         out.push({ id: `imp${onto}`, kind: 'disc', material: 'wax', tint: '#8c2f26', channel: 1, pos: [spot[0], SHEET_Y + 0.01, spot[2]], radius: 0.3, thick: 0.03, rot: [Math.PI / 2, 0, 0], alpha: made, grains: false });
         out.push({ id: `il${onto}`, kind: 'text', text: onto, font: 'serif', material: 'gold', channel: 2, pos: [spot[0], SHEET_Y + 0.1, spot[2]], height: 0.4, rot: [-Math.PI / 2, 0, 0], alpha: made, grains: false });
@@ -124,7 +134,7 @@ const SETS = {
     },
     labels: (local, end) => [
       { id: 'tri', text: 'ring Z stamps T · T stamps E · E stamps Z', at: [0, -0.2, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 9.6, 10.2) * (1 - fadeIn(local, 15.0, 15.4)) },
-      { id: 'count', text: `real or fictional, with or without H: ${OK.length} of ${AUTH.length} ways hold`, at: [0, -0.2, 0], tone: 'ember', size: 'xs', alpha: fadeIn(local, 11.4, 12.0) * (1 - fadeIn(local, 15.0, 15.4)) },
+      { id: 'count', text: `real or fictional, with or without H: ${OK.length} of ${AUTH.length} ways hold`, at: [0, 0.4, -0.2], tone: 'ember', size: 'xs', alpha: fadeIn(local, 11.4, 12.0) * (1 - fadeIn(local, 15.0, 15.4)) },
       { id: 'h', text: 'H: off the page', at: [HAND[0], HAND[1] + 0.55, HAND[2]], tone: 'light', size: 'xs', alpha: fadeIn(local, 17.0, 17.6) * end(0) },
       { id: 'out', text: 'draw H, and he is on a page: the author is one further out', at: [0.8, 0.95, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 18.4, 19.0) * (1 - fadeIn(local, 26.8, 27.2)) },
       { id: 'lisp', text: 'seen from below: data, edited by an unchanged interpreter', at: [0.8, 0.95, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 27.6, 28.2) * end(0) },
@@ -139,12 +149,12 @@ const SETS = {
       { id: 'vines', kind: 'tubes', material: 'leaf', channel: 2, paths: [vine(-1.6, 0), vine(-0.8, 1.3), vine(-0.1, 2.2, 2.2), vine(1.7, 0.6, 2.4)], thick: 0.05, g: 500 },
       { id: 'fold', kind: 'tubes', material: 'leaf', channel: 2, paths: [FOLD], thick: 0.06, g: 200 },
       { id: 'leaf', kind: 'band', material: 'gold', channel: 3, path: [[0.75, 1.15, 0], [0.9, 1.25, 0.02], [1.15, 1.22, 0]], width: 0.22, g: 80 },
-      ...[-1.6, -0.8, -0.1, 1.7].map((x, i) => ({ id: `lf${i}`, kind: 'band', material: 'leaf', channel: 2, path: [[x, 1.3 + i * 0.1, 0.1], [x + 0.2, 1.4 + i * 0.1, 0.1], [x + 0.4, 1.35 + i * 0.1, 0.1]], width: 0.18, g: 40 })),
+      ...[[-1.6, 0.1], [-0.8, 0.1], [-0.42, -0.17], [1.7, 0.1]].map(([x, z], i) => ({ id: `lf${i}`, kind: 'band', material: 'leaf', channel: 2, path: [[x, 1.3 + i * 0.1, z], [x + 0.2, 1.4 + i * 0.1, z], [x + 0.4, 1.35 + i * 0.1, z]], width: 0.18, g: 40 })),
     ],
     labels: (local, end) => [
       { id: 'n', text: 'neurons: about 86 billion, one axon each · synapses: 10¹⁴ to 10¹⁵', at: [0, -2.15, 0.6], tone: 'light', size: 'xs', alpha: fadeIn(local, 6.2, 6.8) * (1 - fadeIn(local, 21.4, 21.8)) },
       { id: 'book', text: 'the book says hundreds of billions of axons: a slip', at: [0, -2.5, 0.6], tone: 'ember', size: 'xs', alpha: fadeIn(local, 7.4, 8.0) * (1 - fadeIn(local, 21.4, 21.8)) },
-      { id: 'fold', text: 'the strange fold', at: [1.2, 1.9, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 11.2, 11.8) * end(0) },
+      { id: 'fold', text: 'the strange fold', at: [1.1, 1.75, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 11.2, 11.8) * end(0) },
       { id: 'g', text: `64 graphs: ${COUNTS.levelled} levelled · ${COUNTS.feedback} feedback · ${COUNTS.violating} folded`, at: [0, 2.45, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 12.4, 13.0) * end(0) },
       { id: 'arms', text: 'two arms washing each other: no levels, no strangeness', at: [-1.2, 2.05, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 16.6, 17.2) * (1 - fadeIn(local, 21.2, 21.6)) },
       { id: 'shield', text: 'the roots are always there, shielded from view', at: [0, -1.95, 0.6], tone: 'gold', size: 'xs', alpha: fadeIn(local, 22.4, 23.0) * end(0) },
@@ -160,14 +170,14 @@ const SETS = {
         { id: 'bankS', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.65, 1.65], size: [4.6, 0.36, 0.3], g: 160 },
         ...[-1.6, 0, 1.6].flatMap((x, i) => [
           { id: `post${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, -1.5, 1.85], b: [x, -0.6, 1.85], thick: 0.04, g: 30 },
-          { id: `dial${i}`, kind: 'disc', material: 'brass', channel: 2, pos: [x, -0.55, 1.88], radius: 0.2, thick: 0.04, g: 40 },
-          { id: `needle${i}`, kind: 'bar', material: 'iron', channel: 2, a: [x, -0.55, 1.93], b: [x + 0.17 * Math.sin(spin + i), -0.55 + 0.17 * Math.cos(spin + i), 1.93], thick: 0.015, g: 10 },
+          { id: `dial${i}`, kind: 'disc', material: 'brass', channel: 2, pos: [x, -0.55, 1.914], radius: 0.2, thick: 0.04, g: 40 },
+          { id: `needle${i}`, kind: 'bar', material: 'iron', channel: 2, a: [x, -0.55, 1.953], b: [x + 0.17 * Math.sin(spin + i), -0.55 + 0.17 * Math.cos(spin + i), 1.953], thick: 0.015, g: 10 },
         ]),
         { id: 'rise', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.55, -2.1], size: [3.0, 0.6, 1.6], g: 200 },
-        { id: 'court', kind: 'slab', material: 'stone', tint: '#cfc6b6', channel: 1, pos: [0, -0.75, -2.3], size: [1.6, 1.0, 0.9], g: 220 },
+        { id: 'court', kind: 'slab', material: 'stone', tint: '#cfc6b6', channel: 1, pos: [0, -0.75, -2.5], size: [1.6, 1.0, 0.9], g: 220 },
         ...[0, 1, 2].map((k) => ({ id: `step${k}`, kind: 'slab', material: 'stone', tint: '#cfc6b6', channel: 1, pos: [0, -1.2 + k * 0.1, -1.7 - k * 0.12], size: [1.2, 0.1, 0.2], g: 30 })),
-        { id: 'loop', kind: 'tubes', material: 'brass', channel: 2, paths: [[[0, -1.0, -1.65], [0.6, -0.6, -1.5], [0.7, 0.0, -1.9], [0.3, 0.1, -2.3], [0, -0.5, -2.0], [0, -0.95, -1.8]]], thick: 0.03, g: 120 },
-        { id: 'exit', kind: 'tubes', material: 'brass', channel: 2, paths: [0, 1, 2, 3, 4].map((k) => [[1.0 + k * 0.3, -1.25 - k * 0.12, -1.6 + k * 0.05], [1.15 + k * 0.3, -1.31 - k * 0.12, -1.58 + k * 0.05]]), thick: 0.025, alpha: fadeIn(local, 16.4, 17.4), g: 60 },
+        { id: 'loop', kind: 'tubes', material: 'brass', channel: 2, paths: [[[0, -1.0, -1.65], [0.6, -0.6, -1.5], [0.7, 0.0, -1.9], [0.3, 0.1, -2.05], [0, -0.5, -2.0], [0, -0.95, -1.8]]], thick: 0.03, g: 120 },
+        { id: 'exit', kind: 'tubes', material: 'brass', channel: 2, paths: [0, 1, 2, 3, 4].map((k) => [[1.5 + k * 0.3, -1.25 - k * 0.12, -1.6 + k * 0.05], [1.65 + k * 0.3, -1.31 - k * 0.12, -1.58 + k * 0.05]]), thick: 0.025, alpha: fadeIn(local, 16.4, 17.4), g: 60 },
         { id: 'crowd', kind: 'cloud', material: 'sand', body: false, g: 500, points: (j) => [2.9 + 0.6 * (((j * 7919) % 97) / 97 - 0.5), -1.95 + 0.25 * ((j * 31) % 13) / 13, -1.2 + 0.8 * (((j * 104729) % 89) / 89 - 0.5)] },
       ];
     },
@@ -189,11 +199,15 @@ const SETS = {
         { id: 'bench', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.55, -3.2], size: [1.3, 0.4, 10.6], g: 500 },
         { id: 'sticks', kind: 'bar', material: 'root', channel: 1, a: [0.42, -1.3, 1.6], b: [0.42, -1.3, 0.7], thick: 0.045, g: 40 },
         { id: 'stick2', kind: 'bar', material: 'root', channel: 1, a: [0.55, -1.3, 1.6], b: [0.55, -1.3, 0.7], thick: 0.045, g: 40 },
-        { id: 'palm', kind: 'slab', material: 'wax', tint: '#d8b49a', channel: 2, pos: [1.25, -1.0, 1.95], size: [0.32, 0.08, 0.26], rot: [0.3, -0.3, 0.2], g: 40 },
+        floated({ id: 'palm', kind: 'slab', material: 'wax', tint: '#d8b49a', channel: 2, pos: [1.25, -1.0, 1.95], size: [0.32, 0.08, 0.26], rot: [0.3, -0.3, 0.2], g: 40 }, PALM_WHY),
         { id: 'swirl', kind: 'water', material: 'water', channel: 3, pos: [-1.6, -1.3, 0.6], radius: 0.7, ripple: [-1.6, 0.6, 27, 0.5], alpha: fadeIn(local, 27, 28), g: 120, from: 0 },
         { id: 'basin', kind: 'disc', material: 'stone', channel: 1, pos: [-1.6, -1.4, 0.6], radius: 0.8, thick: 0.12, rot: [Math.PI / 2, 0, 0], g: 80 },
         { id: 'refuse', kind: 'slab', material: 'iron', tint: '#8a3a20', channel: 2, pos: [0, -1.3, rulerZ(NR) - 0.2], size: [0.22, 0.05, 0.45], rot: [0, wob, 0], alpha: fadeIn(local, 21.8, 22.6), grains: false },
       ];
+      const bench = out[0]; const basin = out.find((q) => q.id === 'basin'); const red = out.find((q) => q.id === 'refuse');
+      for (const [x, z] of [[-0.5, 1.8], [0.5, 1.8], [-0.5, -8.2], [0.5, -8.2]]) out.push(rod(`rulers-bench-leg${x < 0 ? 'L' : 'R'}${z > 0 ? 'f' : 'b'}`, [x, -1.754, z], bench));
+      for (let q = 0; q < 3; q += 1) { const a = Math.PI / 2 + (q * 2 * Math.PI) / 3; out.push(rod(`rulers-basin-leg${q}`, [-1.6 + 0.6 * Math.cos(a), -1.464, 0.6 + 0.6 * Math.sin(a)], basin)); }
+      out.push(rod('rulers-refuse-rod', [0, -1.329, red.pos[2]], red));
       for (let i = 0; i < NR; i += 1) out.push({ id: `ruler${i}`, kind: 'slab', material: 'brass', channel: 2, pos: [0, -1.31 + (i < k ? 0 : 0.0), rulerZ(i)], size: [0.2, 0.04, 0.46], rot: [0, (i % 2 ? 0.04 : -0.04) + (local > 22 ? wob * 0.3 * (i / NR) : 0), 0], alpha: i < Math.max(1, k) ? 1 : 0, g: 20 });
       return out;
     },

@@ -6,12 +6,20 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep16-film.js';
-import { PLAY as EP } from './ep16-play.js';
+import { RAW as EP } from './ep16-play.js';
+import { phonedPlay } from './ep16-stand.js';
 import { PROOFS as ALL } from './ep16-rigor.js';
 
 const scene = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  twine: [[0,[0.03,1.29,-0.17],8.2], [6.4,[0.05,-0.65,0.11],8.2]],
+  levels: [[0,[-0.03,1.49,-0.05],9.45], [6.6,[0,-0.36,-0.09],9.5]],
+  seam: [[0,[0.15,-0.88,2.13],8.2], [7.2,[0.16,-0.6,1.61],9]],
+  tangle: [[0,[-0.01,1.5,-0.08],9.49], [6.8,[0.02,-0.34,-0.13],9.5]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d2',
   title: 'Strange loop or plain feedback?',
   scenes: [
@@ -43,7 +51,7 @@ export const PLAY = Object.freeze({
       { at: 16.4, say: 'In the plait, no strand stays on top for good.' },
     ]),
   ],
-});
+}, FRAMES));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

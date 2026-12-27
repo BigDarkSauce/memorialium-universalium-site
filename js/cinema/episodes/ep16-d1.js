@@ -8,13 +8,21 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep16-film.js';
-import { PLAY as EP } from './ep16-play.js';
+import { RAW as EP } from './ep16-play.js';
+import { phonedPlay } from './ep16-stand.js';
 import { PROOFS as ALL } from './ep16-rigor.js';
 
 const scene = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
 const TREE = (z = 11.4, y = 0.8, x = 0) => ({ pos: [x, y, z], look: [0, 0.6, 0], span: 9.6 });
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const FRAMES = Object.freeze({
+  fork: [[0,[0.03,1.88,-0.05],9.6], [6.4,[0.06,0.37,-0.02],9.6]],
+  mind: [[0,[-0.04,1.81,-0.02],9.6], [6.4,[-0.01,0.38,0.06],9.6]],
+  vortex: [[0,[-0.01,-0.12,-1.28],8.5], [6.4,[-0.07,-1.29,-0.7],8.5]],
+  self: [[0,[0.05,0.26,-0.2],6.31], [5.8,[0.05,-1.15,0.09],6]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep16d1',
   title: 'Choosing at a fork',
   scenes: [
@@ -59,7 +67,7 @@ export const PLAY = Object.freeze({
       { at: 20.0, say: 'What stays is the loop, not the stuff.' },
     ]),
   ],
-});
+}, FRAMES));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));
