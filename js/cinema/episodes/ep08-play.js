@@ -8,10 +8,12 @@
  * Shot keys (ep08-forms.js): floor, numeral:0..3, wheel, open, squares, stamp, row, fence, fence:far, dominoes, rope.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedPlay } from './ep07-stand.js'; // a phone frame per caption, on the film's own camera path
 
 const FRONT = (z = 9.6, y = 1.4, x = 0, look = 0.2) => ({ pos: [x, y, z], look: [0, look, 0] });
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added (deep dives take their scenes from it through sceneOf). */
+export const RAW = Object.freeze({
   id: 'ep08',
   title: 'Typographical number theory',
   scenes: [
@@ -154,6 +156,26 @@ export const PLAY = Object.freeze({
   ],
 });
 
+/**
+ * What a phone shows at each caption: [arrives at, look, span] per scene (js/core/cinema/phone.js; ep07-stand.js phonedPlay).
+ * Deep dives that borrow a scene (sceneOf) pass their screenplay through phonedPlay with these frames too.
+ */
+export const FRAMES = Object.freeze({
+  numerals: [[0, [0, 0.3, 0], 4.6]],
+  successor: [[0, [0.3, 0.4, 0], 4.8]],
+  open: [[0, [0, -0.3, 0], 7.7]],
+  translate: [[0, [-0.1, -0.5, 0], 8.4]],
+  derive: [[0, [0.1, 0.9, 0], 7.4]],
+  quantifier: [[0, [-0.2, -0.4, 0], 9.8]],
+  fence: [[0, [0, 0.2, 0], 11.0]],
+  supernatural: [[0, [1.6, -0.2, 0], 10], [6.8, [5.0, -0.1, 0], 8.6]],
+  induction: [[0, [-3.4, 0, 0], 5.6], [6.2, [-2.6, 0, 0], 6.6], [11.4, [-0.4, -0.5, 0], 10.5]],
+  rope: [[0, [0, 0.2, 0], 9.4]],
+  beyond: [[0, [1.6, -0.2, 0], 10], [5.8, [5.0, -0.1, 0], 8.6]],
+  coda: [[0, [0, 0.3, 0], 4.6]],
+});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
+
 /** The interactive beat: the learner presses axioms 2 and 3 to turn (SS0+SSS0) into a numeral (ep08-hold.js). */
 export const HOLD = Object.freeze({ id: 'press', start: '(SS0+SSS0)', goal: 'SSSSS0', maxMoves: 10 });
 
@@ -189,7 +211,7 @@ export const CAST = Object.freeze([
  * episode's own, so its bodies and labels do too; a dive never stops for the episode's interactive beat or its formula.
  */
 export function sceneOf(id, beats, extra = {}) {
-  const s = PLAY.scenes.find((x) => x.id === id);
+  const s = RAW.scenes.find((x) => x.id === id);
   if (!s) throw new RangeError(`no scene "${id}"`);
   const { hold, math, ...rest } = s; void hold; void math;
   return Object.freeze({ ...rest, beats, ...extra });

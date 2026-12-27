@@ -8,10 +8,14 @@
 import { tnt, miu } from '../../core/geb/index.js';
 import { checkDerivation, cascade, ZERO_PLUS, induct, topLevel, PEANO4, NOT_ALL_SUCC } from '../../core/geb/tnt-derive.js';
 import { axiomsHold, plus, times, S as succ, ALPHA, BETA, DOMAIN, trueIn } from '../../core/geb/tnt-model.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
 import { sceneOf, castOf } from './ep08-play.js';
-import { PROOFS as ALL, ONE_PLUS_ONE, ROW, postX, DOMINOES, fallAngle, fallStart, CONTACT } from './ep08-rigor.js';
+import { PROOFS as ALL, ONE_PLUS_ONE, ROW, postX, DOMINOES, dominoX, fallAngle, fallStart, CONTACT } from './ep08-rigor.js';
 import { FENCE, dominoPose } from './ep08-forms.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import { stand, legs, pin, rod, rail, byId } from './ep08-stand-b.js';
+import { leanLimit } from './ep08-stand.js';
 
 const FRONT = (z, y, x, look, span, lx = 0) => ({ pos: [x, y, z], look: [lx, look, 0], span });
 export const STAMPED = (k) => 6.0 + 0.85 * k;
@@ -43,7 +47,10 @@ export function meaningKept(k = 12) {
 }
 export const miuKept = () => miu.layers('MI', 9, { maxLength: 9 }).flat();
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay); the scene
+// borrowed from the episode takes the episode's own frames (ep08-play.js FRAMES)
+const PHONE = Object.freeze({posts: [[0,[-0.03,1.86,-0.07],11.8], [6.2,[-2.6,0.01,0.05],5.6], [11.4,[0.05,0.01,0.05],11.5], [16.6,[0.45,0.01,0.05],11.3], [21.8,[0.05,-0.09,0.05],11.6]],fog: [[0,[0.84,2.84,-0.04],10], [6.4,[0.97,0.49,0.03],8.4], [17,[0.97,0.49,0.03],7.7]],sound: [[0,[0.02,2,-0.09],8.4], [5.4,[-0.05,0.47,-0.03],6.9], [22,[-0.05,1.07,-0.03],6.7], [25.9,[0.05,-0.31,0.07],8.2]],step: [[0,[-0.43,1.58,-0.16],10.8], [5.4,[-0.36,0.3,-0.02],8.77], [9.6,[-0.36,0.3,-0.02],7.5], [18.2,[-0.36,0.3,-0.02],8.77], [28.6,[0.01,0.3,0.03],8.78], [34.4,[-0.63,-0.05,0.06],10.4], [44,[1.17,-0.05,0.06],9.3]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d4',
   title: 'Every post, and not the fence',
   scenes: [
@@ -117,7 +124,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, key: 'dv:d4:dominoes', dur: 3.0, stagger: 0.5, lift: 0.7 }, { at: 32.4, key: 'dv:d4:fantasy', dur: 1.4, stagger: 0.4, lift: 0.6 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- props ---------------------------------------------------------------------------------------------------------
 const POSTS = ROW.count;
@@ -125,10 +132,10 @@ const posts = {
   props(local) {
     const out = [];
     for (let k = 0; k < POSTS; k += 1) out.push({ id: `p${k}`, kind: 'bar', material: 'wood', ch: 1, a: [postX(k), FENCE.y0, 0], b: [postX(k), FENCE.y1, 0], thick: 0.07, g: 110 });
-    FENCE.rails.forEach((y, r) => out.push({ id: `r${r}`, kind: 'bar', material: 'wood', ch: 1, a: [postX(0) - 0.3, y, 0.08], b: [postX(POSTS - 1) + 0.3, y, 0.08], thick: 0.04, g: 280 }));
+    FENCE.rails.forEach((y, r) => out.push({ id: `r${r}`, kind: 'bar', material: 'wood', ch: 1, a: [postX(0) - 0.3, y, 0.11], b: [postX(POSTS - 1) + 0.3, y, 0.11], thick: 0.04, g: 280 }));
     out.push({ id: 'boardA', kind: 'slab', material: 'wax', ch: 2, pos: [-2.4, 1.75, -0.1], size: [3.4, 0.8, 0.12], g: 260 });
     out.push({ id: 'boardB', kind: 'slab', material: 'wax', ch: 2, pos: [2.4, 1.75, -0.1], size: [3.4, 0.8, 0.12], g: 260 });
-    for (let k = 0; k < POSTS; k += 1) out.push({ id: `s${k}`, kind: 'disc', material: 'brass', ch: 2, pos: [postX(k), 0.0, 0.12], radius: 0.15, thick: 0.08, on: STAMPED(k), g: 30 });
+    for (let k = 0; k < POSTS; k += 1) out.push({ id: `s${k}`, kind: 'disc', material: 'brass', ch: 2, pos: [postX(k), 0.0, 0.2], radius: 0.15, thick: 0.08, on: STAMPED(k), g: 30 });
     out.push({ id: 'tA', kind: 'text', text: '∀a:(0+a)=a', pos: [-2.4, 1.75, 0.06], height: 0.36, material: 'iron', ch: 3, on: 21.0 });
     out.push({ id: 'tB', kind: 'text', text: '~∀a:(0+a)=a', pos: [2.4, 1.75, 0.06], height: 0.36, material: 'iron', ch: 3, on: 21.0 });
     out.push({ id: 'ghost', kind: 'dust', material: 'shadow', paths: upto(POSTS - 1).map((k) => [[postX(k) + 0.45, FENCE.y0 + 0.1, -2.6], [postX(k) + 0.45, FENCE.y1 + 0.3, -2.6]]), thick: 0.05, g: 500 });
@@ -137,17 +144,18 @@ const posts = {
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
     for (let k = 0; k < POSTS; k += 1) L(`n${k}`, String(cascade(k).length), [postX(k), FENCE.y1 + 0.32, 0], { size: 'xs', tone: 'gold', alpha: fade(local, STAMPED(k) + 0.2, STAMPED(k) + 0.6, end, scene.dur) });
-    L('lines', 'lines in its derivation', [postX(0) + 1.4, FENCE.y1 + 0.75, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 6.6, 7.2, 20.4, 21.0) });
-    for (let k = 0; k < 3; k += 1) L(`i${k}`, `(0+${tnt.numeral(k)})=${tnt.numeral(k)}`, [postX(k), FENCE.y0 - 0.15, 0.3], { lang: 'zxx', size: 'xs', alpha: fade(local, STAMPED(k) + 0.3, STAMPED(k) + 0.8, 15.4, 15.8) });
+    L('lines', 'lines in its derivation', [postX(0) + 1.4, FENCE.y1 + 0.95, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 6.6, 7.2, 15.4, 15.8) });
+    for (let k = 0; k < 3; k += 1) L(`i${k}`, `(0+${tnt.numeral(k)})=${tnt.numeral(k)}`, [postX(k), FENCE.y0 - (k === 1 ? 0.45 : 0.15), 0.3], { lang: 'zxx', size: 'xs', alpha: fade(local, STAMPED(k) + 0.3, STAMPED(k) + 0.8, 10.2, 10.6) });
     const pat = cascade(2).slice(7, 10);
-    pat.forEach((l, j) => L(`pat${j}`, `${l.f}   ${l.by}`, [postX(5), -0.55 + j * 0.32, 0.4], { lang: 'zxx', size: 'xs', tone: 'light', alpha: fade(local, 5.8 + j * 0.4, 6.4 + j * 0.4, 15.4, 15.8) }));
-    L('all', 'Rule of All: waits for the last post', [postX(POSTS - 1) - 0.8, FENCE.y1 + 0.75, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 16.0, 16.8, 20.8, 21.2) });
-    L('qa', 'not a theorem', [-2.4, 1.15, 0.2], { size: 'xs', tone: 'ember', alpha: fade(local, 22.0, 22.6, end, scene.dur) });
-    L('qb', 'not a theorem either', [2.4, 1.15, 0.2], { size: 'xs', tone: 'ember', alpha: fade(local, 22.6, 23.2, end, scene.dur) });
+    pat.forEach((l, j) => L(`pat${j}`, `${l.f}   ${l.by}`, [postX(5), -0.55 + j * 0.32, 0.4], { lang: 'zxx', size: 'xs', tone: 'light', alpha: fade(local, 5.8 + j * 0.4, 6.4 + j * 0.4, 10.2, 10.6) }));
+    L('all', 'Rule of All: waits for the last post', [postX(POSTS - 1) - 0.8, FENCE.y1 + 0.95, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 16.0, 16.8, 20.8, 21.2) });
+    L('qa', 'not a theorem', [-2.4, 1.27, 0.2], { size: 'xs', tone: 'ember', alpha: fade(local, 22.0, 22.6, end, scene.dur) });
+    L('qb', 'not a theorem either', [2.4, 1.27, 0.2], { size: 'xs', tone: 'ember', alpha: fade(local, 22.6, 23.2, end, scene.dur) });
     L('pq', 'shadow: pq never had to prove all sums; geometry left the fifth postulate open', [0, -1.75, -2.6], { size: 'xs', tone: 'dim', alpha: fade(local, 31.4, 32.2, end, scene.dur) });
   },
 };
 
+const RUNG_IN = 0.08; // a rung ends at the faces of its rails, not inside them
 const rails = (side) => { const d = side ? 0.95 : 0; return [[-1.7 + d, -1.45, 0], [-1.7 + d + 2.1 * 0.98, -1.45 + 5.2 * 0.98, 0]]; };
 const fog = {
   props() {
@@ -155,7 +163,7 @@ const fog = {
       { id: 'railL', kind: 'bar', material: 'iron', ch: 1, a: rails(0)[0], b: ladderAt(0.74), thick: 0.06, g: 300 },
       { id: 'railR', kind: 'bar', material: 'iron', ch: 1, a: rails(1)[0], b: [ladderAt(0.74)[0] + 0.95, ladderAt(0.74)[1], 0], thick: 0.06, g: 300 },
     ];
-    for (let k = 0; k < 8; k += 1) { const p = ladderAt(RUNG_U(k)); out.push({ id: `rung${k}`, kind: 'bar', material: 'iron', ch: 1, a: p, b: [p[0] + 0.95, p[1], 0], thick: 0.045, g: 70 }); }
+    for (let k = 0; k < 8; k += 1) { const p = ladderAt(RUNG_U(k)); out.push({ id: `rung${k}`, kind: 'bar', material: 'iron', ch: 1, a: [p[0] + RUNG_IN, p[1], 0], b: [p[0] + 0.95 - RUNG_IN, p[1], 0], thick: 0.045, g: 70 }); }
     const ghost = [0.86, 0.95].map((u) => { const p = ladderAt(u); return [[p[0], p[1], 0], [p[0] + 0.95, p[1], 0]]; });
     out.push({ id: 'ghostrails', kind: 'dust', material: 'light', paths: [[ladderAt(0.78), ladderAt(1.0)], [[ladderAt(0.78)[0] + 0.95, ladderAt(0.78)[1], 0], [ladderAt(1.0)[0] + 0.95, ladderAt(1.0)[1], 0]], ...ghost], thick: 0.06, g: 700 });
     out.push({ id: 'fog', kind: 'cloud', material: 'smoke', pos: [0.6, 3.6, -0.4], size: [5.5, 1.4, 1.6], g: 1400 });
@@ -181,7 +189,9 @@ const stepBase = {
     const ruler = { id: 'ruler', kind: 'bar', material: 'brass', ch: 2, a: [-5.2, DY + 0.08, 0.6], b: [4.4, DY + 0.08, 0.6], thick: 0.07, g: 400 };
     if (key.endsWith('dominoes')) {
       const out = [];
-      for (let k = 0; k < DOMINOES.count; k += 1) { const p = dominoPose(k, fallAngle(k, local, FALL_START)); out.push({ id: `d${k}`, kind: 'slab', material: 'stone', ch: 1, pos: p.pos, rot: p.rot, size: [DOMINOES.w, DOMINOES.h, 0.7], g: 150 }); }
+      // the shown lean is capped where the next domino stops it (as in the episode); fallAngle itself is unchanged
+      const th = Array.from({ length: DOMINOES.count }, (_, k) => fallAngle(k, local, FALL_START));
+      for (let k = 0; k < DOMINOES.count; k += 1) { const lean = k < DOMINOES.count - 1 ? Math.min(th[k], leanLimit(dominoX(k), dominoX(k + 1), th[k + 1], DOMINOES.w, DOMINOES.h)) : th[k]; const p = dominoPose(k, lean); out.push({ id: `d${k}`, kind: 'slab', material: 'stone', ch: 1, pos: p.pos, rot: p.rot, size: [DOMINOES.w, DOMINOES.h, 0.7], g: 150 }); }
       out.push(ruler);
       out.push({ id: 'placard', kind: 'slab', material: 'stone', ch: 2, pos: [-1.4, 1.95, -0.2], size: [5.0, 1.55, 0.12], g: 300 });
       const X = '(0+a)=a'; const r = induct(X, 'a');
@@ -227,7 +237,7 @@ const LINK_DY = 0.27;
 const sound = {
   props(local, key) {
     if (key.endsWith('chains')) {
-      const out = [{ id: 'beam', kind: 'bar', material: 'brass', ch: 1, a: [-4.8, 2.7, 0], b: [4.8, 2.7, 0], thick: 0.08, g: 400 }];
+      const out = [{ id: 'beam', kind: 'bar', material: 'brass', ch: 1, a: [-4.8, 2.73, 0], b: [4.8, 2.73, 0], thick: 0.08, g: 400 }];
       soundness().forEach((s, k) => {
         const good = []; const badL = [];
         s.rows.forEach((r, j) => (r.ok ? good : badL).push(linkPath(CHAIN_X(k), 2.5 - j * LINK_DY, j)));
@@ -246,12 +256,12 @@ const sound = {
     const end = scene.dur - 0.8; const sets = soundness();
     sets.forEach((s, k) => {
       const okN = s.rows.filter((r) => r.ok).length; const first = s.rows.find((r) => !r.ok);
-      L(`sn${k}`, s.name, [CHAIN_X(k), 2.98, 0], { size: 'xs', tone: 'light', alpha: fade(local, 1.0 + 0.3 * k, 1.6 + 0.3 * k, 24.4, 24.8) });
-      L(`sv${k}`, first ? `false from line ${first.n}` : `${okN}/${s.rows.length} true`, [CHAIN_X(k), -1.25, 0], { size: 'xs', tone: first ? 'ember' : 'gold', alpha: fade(local, (first ? 21.4 : 13.2) + 0.3 * k, (first ? 22.0 : 13.8) + 0.3 * k, 24.4, 24.8) });
+      L(`sn${k}`, s.name, [CHAIN_X(k), k % 2 ? 3.38 : 2.98, 0], { size: 'xs', tone: 'light', alpha: fade(local, 1.0 + 0.3 * k, 1.6 + 0.3 * k, 24.4, 24.8) });
+      L(`sv${k}`, first ? `false from line ${first.n}` : `${okN}/${s.rows.length} true`, [CHAIN_X(k), k % 2 ? -1.7 : -1.25, 0], { size: 'xs', tone: first ? 'ember' : 'gold', alpha: fade(local, (first ? 21.4 : 13.2) + 0.3 * k, (first ? 22.0 : 13.8) + 0.3 * k, 24.4, 24.8) });
     });
-    L('ax', `axioms true in the model: ${axiomsHold(DOMAIN(6)).ok ? '✓' : '✗'}`, [0, 3.35, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 4.8, 5.4, 24.4, 24.8) });
-    L('lemma', 'lemma: true in, true out, for every rule but induction', [0, -1.65, 0], { size: 'xs', tone: 'light', alpha: fade(local, 5.4, 6.0, 24.4, 24.8) });
-    L('gl', '∀a:(0+a)=a is false here: no theorem without induction', [0, -2.0, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 17.4, 18.0, 24.4, 24.8) });
+    L('ax', `axioms true in the model: ${axiomsHold(DOMAIN(6)).ok ? '✓' : '✗'}`, [0, 3.85, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 4.8, 5.4, 24.4, 24.8) });
+    L('lemma', 'lemma: true in, true out, for every rule but induction', [0, -2.05, 0], { size: 'xs', tone: 'light', alpha: fade(local, 5.4, 6.0, 24.4, 24.8) });
+    L('gl', '∀a:(0+a)=a is false here: no theorem without induction', [0, -2.45, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 17.4, 18.0, 24.4, 24.8) });
     const mk = meaningKept();
     upto(4).forEach((n) => L(`tn${n}`, tnt.numeral(n), [-4.2 + n * 1.0, -1.6, 0.2], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 25.6 + 0.2 * n, 26.1 + 0.2 * n, end, scene.dur) }));
     L('nonum', 'no numeral reaches them', [2.6, 0.3, 0.3], { size: 'xs', tone: 'ember', alpha: fade(local, 26.0, 26.6, end, scene.dur) });
@@ -314,4 +324,23 @@ export const PROOFS = Object.freeze({
   }),
 });
 export const INDEX = indexOf(PLAY);
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { posts, fog, sound, step } });
+// ---- what holds them up (ep08-stand-b.js): iron spikes under the posts, rods behind boards, a gallows for the chains -------
+const postsStood = stand(posts, (ps) => { const m = byId(ps); const out = [];
+  for (let k = 0; k < POSTS; k += 1) out.push(pin(`posts-p${k}`, m.get(`p${k}`)));
+  for (const b of ['boardA', 'boardB']) out.push(...legs(`posts-${b}`, m.get(b), { back: true, spread: 0.36 }));
+  return out; });
+const fogStood = stand(fog, (ps) => { const m = byId(ps); return [pin('fog-railL', m.get('railL'), { x: rails(0)[0][0] }), pin('fog-railR', m.get('railR'), { x: rails(1)[0][0] }), ...legs('fog-plusTag', m.get('plusTag'), { back: true, spread: 0.3 })]; });
+const soundStood = stand(sound, (ps, local, key) => { const m = byId(ps);
+  if (key.endsWith('chains')) { const b = m.get('beam'); return [rod('sound-beam-postL', [b.a[0] + 0.12, b.a[1] - b.thick + 0.004, 0], b), rod('sound-beam-postR', [b.b[0] - 0.12, b.b[1] - b.thick + 0.004, 0], b)]; }
+  return upto(4).map((n) => pin(`sound-ts${n}`, m.get(`ts${n}`))); });
+// the dominoes stand on a thin iron rail at the foot of the row, the ruler and boards on rods
+const stepStood = stand(step, (ps, local, key) => { const m = byId(ps); const ruler = m.get('ruler'); const out = [{ ...pin('step-ruler', ruler, { x: ruler.a[0] + 0.3 }), id: 'step-ruler-pinL' }, { ...pin('step-ruler', ruler, { x: ruler.b[0] - 0.3 }), id: 'step-ruler-pinR' }];
+  if (key.endsWith('dominoes')) {
+    // under each domino's tipping edge a short tie across the row (just under the sand), the ties on one rail, the rail on rods
+    const d0 = m.get('d0'); const x0 = DOMINOES.x0 - 0.3; const x1 = DOMINOES.x0 + (DOMINOES.count - 1) * DOMINOES.gap + 0.6; const yt = DY - 0.02; const y = yt - 0.02 - 0.026;
+    for (let k = 0; k < DOMINOES.count; k += 1) { const x = DOMINOES.x0 + k * DOMINOES.gap + DOMINOES.w / 2; out.push(rail(`step-row-tie${k}`, [x, yt, -0.34], [x, yt, 0.34], d0)); }
+    out.push(rail('step-row-rail', [x0, y, 0], [x1, y, 0], d0, { thick: 0.025 }), ...[x0 + 0.1, (x0 + x1) / 2, x1 - 0.1].map((x, i) => rod(`step-row-rod${i}`, [x, y - 0.025, 0], d0)));
+    out.push(...legs('step-placard', m.get('placard'), { back: true, spread: 0.36 }));
+  } else out.push(...legs('step-box', m.get('box0'), { spread: 0.36 }));
+  return out; });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { posts: postsStood, fog: fogStood, sound: soundStood, step: stepStood } });

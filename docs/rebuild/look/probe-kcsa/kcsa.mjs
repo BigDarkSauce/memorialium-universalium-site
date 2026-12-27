@@ -9,7 +9,7 @@
 
 /** Sizes of the authored vocabulary, nm. pad: the 2D proof's helix padding of a membrane body; clear: how far a body stops short of
  * the measured pore wall (the pore radius is to the van der Waals surface; atom centres lie about 0.15 nm further out). */
-export const RECIPE = Object.freeze({ pad: 0.4, step: 0.05, clear: 0.12, maxHalfDepth: 0.9, wedgeDeg: 42, rho: 0.12, squiggleSw: 1.8, filterW: 0.13, faceLift: 0.03 });
+export const RECIPE = Object.freeze({ pad: 0.4, step: 0.05, clear: 0, ionClear: 0.02, maxHalfDepth: 0.9, wedgeDeg: 42, rho: 0.12, squiggleSw: 1.8, filterW: 0.13, faceLift: 0.03 });
 export const U = 20; // drawing units per nm, as probe-real/diagram.js
 
 // ---- colour (the 2D proof's rules: outline = fill darkened 50 % towards ink, squiggles = fill lightened 55 %) ----------------------
@@ -52,22 +52,25 @@ function span(poly, y) {
   }
   return lo <= hi ? [lo, hi] : null;
 }
-/** The pore wall as a function of height: the measured radius (largest axis-centred sphere touching no atom) plus `clear`,
- * taking the widest of each station and its two neighbours so a body never pokes between two stations. */
-export function wallOf(profile, clear) {
-  const at = (y) => {
+/**
+ * The pore wall as a function of height: the measured radius (the largest axis-centred sphere touching no protein atom, to the atoms' van
+ * der Waals surface), unsmoothed here (bookOf smooths it without widening a pinch). Where the file's ions sit
+ * (`ions`: { y0, y1, r }) the wall is widened to r, so the K+ marks are not cut: the filter's oxygens hold the ions directly, and the
+ * measured radius there (0.065 nm) is narrower than an ion's.
+ */
+export function wallOf(profile, clear = 0, ions = null) {
+  return (y) => {
     let best = null; let bd = Infinity; for (const q of profile) { const d = Math.abs(q.y - y); if (d < bd) { bd = d; best = q; } }
     if (!best || bd > 0.06) return 0;
-    const i = profile.indexOf(best); const near = profile.slice(Math.max(0, i - 1), i + 2).map((q) => q.radius);
-    return Math.max(...near) + clear;
+    const w = best.radius + clear;
+    return ions && y >= ions.y0 && y <= ions.y1 ? Math.max(w, ions.r) : w;
   };
-  return at;
 }
 
 /**
  * The textbook drawing of one subunit in its radial plane. `m`: { chain, phi, halfDepth, helices: [{ name, from, to, a: [r, y], b: [r, y] }],
  * filter: [[r, y]], fill }; `wall(y)` the pore wall. The body is the hull of the three helix axes' ends and the filter's ends, grown by
- * the 2D proof's helix padding, round-cornered, and kept outside the measured pore wall; it is cut into rows 0.05 nm apart.
+ * the 2D proof's helix padding, round-cornered; its inner edge is the measured pore wall (widened only where the ions sit); rows 0.05 nm apart.
  */
 export function bookOf(m, wall, f = RECIPE) {
   const keys = [...m.helices.flatMap((h) => [h.a, h.b]), m.filter[0], m.filter[m.filter.length - 1]];
@@ -76,29 +79,37 @@ export function bookOf(m, wall, f = RECIPE) {
   const rows = [];
   for (let y = Math.ceil(y0 / f.step) * f.step; y <= y1 + 1e-9; y += f.step) {
     const s = span(poly, y); if (!s) continue;
-    const r0 = Math.max(s[0], wall(y)); const r1 = s[1];
-    if (r1 - r0 >= 0.05) rows.push({ y, r0, r1, hull: s[0] });
+    // the inner edge IS the pore wall at every height the body spans (inside or outside the hull), so the drawn lumen is the measured one
+    const r0 = wall(y); const r1 = s[1];
+    if (r1 - r0 >= 0.05) rows.push({ y, r0, r1 });
   }
-  // the inner edge follows the wall without its station-to-station jitter: the widest of each row and its neighbours, then a mean of five
-  const wide = rows.map((q, i) => Math.max(...rows.slice(Math.max(0, i - 1), i + 2).map((x) => x.r0)));
-  rows.forEach((q, i) => { const w = wide.slice(Math.max(0, i - 2), i + 3); q.r0 = Math.max(q.hull, w.reduce((a, b) => a + b, 0) / w.length); });
+  // smoothing that keeps the minima: a row's edge is the smaller of its own and the median of five, so a lone spike is trimmed but the
+  // gate's pinch (a minimum) stays exactly as measured and the cavity's broad widening stays as wide
+  const raw = rows.map((q) => q.r0);
+  rows.forEach((q, i) => { const w = raw.slice(Math.max(0, i - 2), i + 3).sort((a, b) => a - b); q.r0 = Math.min(raw[i], w[Math.floor(w.length / 2)]); });
   const kept = rows.filter((q) => q.r1 - q.r0 >= 0.05).map((q) => ({ y: round(q.y), r0: round(q.r0), r1: round(q.r1) }));
   // an end row that leaps off the wall (above the filter the pore opens to the cap of the scan) is dropped, not drawn as a ledge
   while (kept.length > 2 && Math.abs(kept[kept.length - 1].r0 - kept[kept.length - 2].r0) > 0.2) kept.pop();
   while (kept.length > 2 && Math.abs(kept[0].r0 - kept[1].r0) > 0.2) kept.shift();
   rows.length = 0; rows.push(...kept);
   return {
-    chain: m.chain, phi: round(m.phi, 4), halfDepth: round(m.halfDepth), tc: round(m.tc ?? 0), tanWedge: round(Math.tan((f.wedgeDeg * Math.PI) / 180), 4),
+    chain: m.chain, phi: round(m.phi, 4), halfDepth: round(m.halfDepth), tc: round(m.tc ?? 0), depth: (m.depth ?? []).map((d) => ({ r: round(d.r), lo: round(d.lo), hi: round(d.hi) })), tanWedge: round(Math.tan((f.wedgeDeg * Math.PI) / 180), 4), wedgeDeg: f.wedgeDeg,
     rows, squiggles: m.helices.map((h) => ({ name: h.name, from: h.from, to: h.to, a: h.a.map((v) => round(v)), b: h.b.map((v) => round(v)) })),
     filter: m.filter.map((p) => p.map((v) => round(v))), fill: m.fill, stroke: darken(m.fill, 0.5), line: lighten(m.fill, 0.55), filterInk: darken(m.fill, 0.62),
   };
 }
 const round = (v, k = 3) => Math.round(v * 10 ** k) / 10 ** k;
-/** The body's face at radius r on one side (+1 front, -1 back) across the plane: the measured depth range (centre tc, half depth),
- * narrowed near the axis to a wedge of the sector (|t| <= r tan 42 degrees, so four never meet). */
+/** The body's face at plane radius r on one side (+1 front, -1 back) across the plane: book.depth, the measured width of the subunit's
+ * atoms kept inside its 84 degree window about the axis (build.mjs depthBands), interpolated. Without it: the whole subunit's range. */
 export const faceAt = (book, r, side) => {
-  const w = Math.max(0.02, Math.max(0, r) * book.tanWedge); const tc = book.tc ?? 0;
-  return side > 0 ? Math.max(-w + 0.02, Math.min(tc + book.halfDepth, w)) : Math.min(w - 0.02, Math.max(tc - book.halfDepth, -w));
+  const d = book.depth ?? [];
+  let lo = (book.tc ?? 0) - book.halfDepth; let hi = (book.tc ?? 0) + book.halfDepth;
+  if (d.length) {
+    if (r <= d[0].r) { lo = d[0].lo; hi = d[0].hi; } else if (r >= d[d.length - 1].r) { lo = d[d.length - 1].lo; hi = d[d.length - 1].hi; } else {
+      let i = 0; while (d[i + 1].r < r) i += 1; const u = (r - d[i].r) / (d[i + 1].r - d[i].r); lo = d[i].lo + (d[i + 1].lo - d[i].lo) * u; hi = d[i].hi + (d[i + 1].hi - d[i].hi) * u;
+    }
+  }
+  return side > 0 ? hi : lo;
 };
 /** The body's outline in its plane, counter-clockwise from the bottom: inner edge up, outer edge down. */
 export const outlineOf = (book) => [...book.rows.map((q) => [q.r0, q.y]), ...[...book.rows].reverse().map((q) => [q.r1, q.y])];
@@ -163,7 +174,8 @@ export function svgOf(o) {
   if (!o.bodyOnly) {
     for (const q of o.oxygens) if (q.chain === A.chain || q.chain === C.chain) parts.push(el('circle', { cx: X(q.p[0]), cy: Y(q.p[1]), r: 2.2, fill: TOKEN.madder, stroke: darken(TOKEN.madder, 0.45), 'stroke-width': 0.8 }));
     for (const q of o.ions) {
-      if (q.k === 'K') parts.push(el('circle', { cx: X(q.p[0]), cy: Y(q.p[1]), r: f2(0.138 * U), fill: TOKEN.ochre, stroke: darken(TOKEN.ochre, 0.5), 'stroke-width': 1.2 }));
+      if (q.k === 'K' && q.role === 'alt') parts.push(el('circle', { cx: X(q.p[0]), cy: Y(q.p[1]), r: f2(0.138 * U), fill: 'none', stroke: darken(TOKEN.ochre, 0.4), 'stroke-width': 1.1, 'stroke-dasharray': '2.2 1.8' }));
+      else if (q.k === 'K') parts.push(el('circle', { cx: X(q.p[0]), cy: Y(q.p[1]), r: f2(0.138 * U), fill: TOKEN.ochre, stroke: darken(TOKEN.ochre, 0.5), 'stroke-width': 1.2 }));
       else parts.push(el('circle', { cx: X(q.p[0]), cy: Y(q.p[1]), r: f2(0.1 * U), fill: TOKEN.water, stroke: darken(TOKEN.water, 0.5), 'stroke-width': 1 }));
     }
   }
@@ -174,8 +186,9 @@ export function svgOf(o) {
     const tm1 = mid(sq('outer helix')); const tm2 = mid(sq('inner helix')); const ph = mid(sq('pore helix')); const fl = A.filter[2];
     parts.push(tg('outer helix (TM1)', rMax + 0.6, tm1[1] - 0.6, tm1[0], tm1[1]), tg('inner helix (TM2)', rMax + 0.6, tm2[1] - 0.9, tm2[0], tm2[1]), tg('pore helix', rMax + 0.6, ph[1] + 0.9, ph[0], ph[1]));
     parts.push(tg('selectivity filter (TVGYG)', rMax + 0.6, 2.9, fl[0], fl[1]));
-    const k = o.ions.filter((q) => q.k === 'K'); if (k.length) parts.push(tg(`K⁺ (${k.length} in the file)`, -rMax - 0.6, 2.9, k[0].p[0], k[0].p[1], 'end'));
-    const w = o.ions.find((q) => q.k === 'HOH'); if (w) parts.push(tg('water (1 in the file)', -rMax - 0.6, 2.35, w.p[0], w.p[1], 'end'));
+    const ion = (role) => o.ions.find((q) => q.role === role);
+    const ty = [2.9, 2.35, 1.8, 1.25]; let n = 0;
+    for (const [role, t] of [['outer', 'outer K⁺'], ['water', 'water'], ['inner', 'inner K⁺'], ['alt', 'the inner ion\'s other position']]) { const q = ion(role); if (q) { parts.push(tg(t, -rMax - 0.6, ty[n], q.p[0], q.p[1], 'end')); n += 1; } }
     parts.push(el('text', { x: X(x0) + 8, y: Y(y0) - 8, 'font-size': 11, fill: TOKEN.ink3 }, 'two of four subunits (front and back left out) · membrane slab assumed'));
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X(x0)} ${Y(y1)} ${f2((x1 - x0) * U)} ${f2((y1 - y0) * U)}" width="${Math.round((x1 - x0) * U * 2)}" height="${Math.round((y1 - y0) * U * 2)}" font-family="sans-serif">${parts.join('')}</svg>`;

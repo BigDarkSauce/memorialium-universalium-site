@@ -13,6 +13,7 @@ import { litCount, crestX, crestSpeed, groupX, groupSpeed, reach, parcel, weave,
 import { glyphPoints } from '../glyphs.js';
 import { makeFilm } from '../film.js';
 import { PLAY, INDEX, CREDIT, GUSTS } from './ep09-play.js';
+import { post } from './ep09-stand.js';
 import { createForms, knotAt, duneCells, TRACKED, ROWS, DX, DUNE_H, LAYER_H, DUNE_Y, SEA_Y, SEA_Z, FLOATS, KNOTS, BEAM_AT, CHESS, FLIP, squareAt, CODE, PANELS, GAS, gasOf, gasLength, molAt, GAS_EDGES } from './ep09-forms.js';
 
 const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
@@ -116,17 +117,29 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     const sid = scene.as ?? scene.id;
     const out = [];
     const beam = BEAM_SOLID[sid]?.(local) ?? 0;
-    if (beam > 0) out.push({ id: 'beam', kind: 'bar', material: 'root', channel: 2, solid: beam, a: BEAM_AT.a, b: BEAM_AT.b, thick: 0.09 });
+    if (beam > 0) {
+      out.push({ id: 'beam', kind: 'bar', material: 'root', channel: 2, solid: beam, a: BEAM_AT.a, b: BEAM_AT.b, thick: 0.09 });
+      // the loom's two thin uprights, just past the widest row of the weave, holding the beam from the floor
+      [-1, 1].forEach((s, k) => out.push(post(`loom-post-${k ? 'R' : 'L'}`, [s * 5.75, BEAM_AT.a[1] - 0.088, 0], { channel: 2, solid: beam, thick: 0.03 })));
+    }
     if (sid === 'microscope') {
       const s = solidity(local, 3.4, scene.dur + 0.05);
       out.push({ id: 'lens', kind: 'lens', material: 'glass', channel: 3, solid: s, pos: F.LENS.c, radius: F.LENS.r, thick: 0.28 });
+      // a thin iron arm from the lens's rim back over the beam, hooked on it by a short saddle
+      const hookY = BEAM_AT.a[1] + 0.09 + 0.018;
+      out.push({ id: 'lens-arm', kind: 'bar', material: 'iron', tint: '#4a4440', channel: 3, solid: s, a: [0, F.LENS.c[1] + F.LENS.r - 0.01, F.LENS.c[2]], b: [0, hookY, 0], thick: 0.018 });
+      out.push({ id: 'lens-hook', kind: 'bar', material: 'iron', tint: '#4a4440', channel: 3, solid: s, a: [-0.3, hookY, 0], b: [0.3, hookY, 0], thick: 0.018 });
     }
     if (sid === 'chess') {
       const lines = (c, q) => Array.from({ length: 9 }, (_, k) => [c[0] + (k - 4) * q, c[1] + (k - 4) * q]);
       const grid = (id, c, q, solid) => { const l = lines(c, q); return { id, kind: 'grid', material: 'root', channel: 2, solid, xs: l.map((v) => v[0]), ys: l.map((v) => v[1]), z: c[2] - 0.06, thick: 0.018 }; };
       const one = Math.max(solidity(local, 3.6, 10.45), solidity(local, 16.2, 19.45)); const two = Math.max(solidity(local, 12.6, 15.05), solidity(local, 21.2, scene.dur + 0.05));
       if (one > 0) out.push(grid('board', CHESS.centre, CHESS.q, one));
-      if (two > 0) { out.push(grid('board-l', CHESS.left, CHESS.q2, two)); out.push(grid('board-r', CHESS.right, CHESS.q2, two)); }
+      if (two > 0) {
+        out.push(grid('board-l', CHESS.left, CHESS.q2, two)); out.push(grid('board-r', CHESS.right, CHESS.q2, two));
+        // each small board on two thin legs behind it, down to the floor
+        [['l', CHESS.left], ['r', CHESS.right]].forEach(([s, c]) => [-1, 1].forEach((d, k) => out.push(post(`chess-board${s}-leg${k ? 'R' : 'L'}`, [c[0] + d * 2.6 * CHESS.q2, c[1] - 3.3 * CHESS.q2, c[2] - 0.06 - 0.042], { channel: 2, solid: two }))));
+      }
       // the pieces: letters cut in chalk (white) and iron (black); a chunk the master sees is gilded
       const letters = (tag, pos, c, q, solid, gild = null) => { if (solid > 0) pos.forEach(([p, f, r], k) => out.push({ id: `pc-${tag}-${k}`, kind: 'text', channel: 3, solid, font: 'serif', text: p.toUpperCase(),
         material: gild?.(k) ? 'gold' : p === p.toUpperCase() ? 'chalk' : 'iron', pos: [...squareAt(c, q, f, r).slice(0, 2), c[2] + 0.04], height: q * 0.8 })); };
@@ -141,12 +154,17 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       const stage = stageOf(scene, local); const shown = { source: 1, asm: 2, machine: 3, run: 3 }[stage];
       const cur = scene.shots.filter((x) => x.at <= local).at(-1) ?? scene.shots[0]; const s = solidity(local, cur.at + cur.dur, scene.dur + 0.05);
       PANELS.forEach((p, k) => { if (k < shown) out.push({ id: `panel${k}`, kind: 'slab', material: k === 2 ? 'stone' : 'glass', channel: 2, solid: k < shown - 1 ? Math.max(s, solidity(local, -2, scene.dur + 0.05)) : s, pos: p.c, size: [p.w, p.h, 0.06] }); });
+      // the short first panel stands on two thin legs behind it (the taller two reach the floor)
+      const p0 = PANELS[0]; const s0 = shown > 1 ? Math.max(s, solidity(local, -2, scene.dur + 0.05)) : s;
+      [-1, 1].forEach((d, k) => out.push(post(`code-panel0-leg${k ? 'R' : 'L'}`, [p0.c[0] + d * 0.34 * p0.w, p0.c[1] - p0.h / 2 + 0.3, p0.c[2] - 0.03 - 0.028], { channel: 2, solid: s0 })));
       CODE.forEach((l, k) => { if (l.panel < shown) out.push({ id: `code${k}`, kind: 'text', channel: 3, solid: l.panel < shown - 1 ? Math.max(s, solidity(local, -2, scene.dur + 0.05)) : s, text: l.text, font: 'mono', pos: l.at, height: l.h, material: l.panel === 0 ? 'gold' : 'chalk' }); });
     }
     if (sid === 'gas') {
       const v = gasVariant(scene); const mols = gasOf(v); const Lx = gasLength(v); const s = solidity(local, 3.8, scene.dur + 0.05); const tau = Math.max(0, local - 4);
-      out.push({ id: 'molecules', kind: 'spheres', material: 'water', channel: 1, solid: s, radius: 0.08, points: mols.map((m) => molAt(m, gasAt(m, tau, Lx))) });
+      out.push({ id: 'molecules', kind: 'spheres', material: 'water', channel: 1, solid: s, radius: 0.08, points: mols.map((m) => molAt(m, gasAt(m, tau, Lx))), float: 'molecules of a gas in free flight inside the box: their flight between blows is the model' });
       GAS_EDGES(Lx).forEach(([a, b], k) => out.push({ id: `box${k}`, kind: 'bar', material: 'glass', channel: 2, solid: s, a, b, thick: 0.025 }));
+      // the box on four thin legs under its bottom corners
+      [GAS.x0, GAS.x0 + Lx].forEach((x, i) => [-GAS.d / 2, GAS.d / 2].forEach((z, j) => out.push(post(`gas-box-leg${2 * i + j}`, [x, GAS.y0 - 0.028, z], { channel: 2, solid: s }))));
     }
     if (sid === 'chunk') {
       out.push({ id: 'chunks', kind: 'tubes', material: 'thread', channel: 2, solid: solidity(local, 4.4, scene.dur + 0.05), paths: CHUNK_PATHS, thick: 0.045 });

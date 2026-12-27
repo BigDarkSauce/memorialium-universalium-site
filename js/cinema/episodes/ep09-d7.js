@@ -15,6 +15,7 @@
 import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
+import { phonedPlay, stood, holdUp, under, rod, bounds } from './ep09-stand-e.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Clocks and waters',
@@ -189,7 +190,7 @@ const deltaOf = (sea) => (local) => [
 const deltaSet = {
   layout: deltaOf(false),
   labels: (local, end) => [
-    { id: 'n200', text: '200 circumstances of rain and tide', at: [-1.6, FY + 1.6, -2.6], tone: 'light', alpha: window(local, 5.0, 5.8, 13.6, 14.2) },
+    { id: 'n200', text: '200 circumstances of rain and tide', at: [-1.6, FY + 1.6, -3.6], tone: 'light', alpha: window(local, 5.0, 5.8, 13.6, 14.2) },
     { id: 'both', text: `north and south both taken: ${pc(SHARE[0] + SHARE[1])} and ${pc(SHARE[2] + SHARE[3])}`, at: [0.6, FY + 1.6, -2.6], tone: 'gold', size: 'md', alpha: window(local, 10.0, 10.8, 26.4, 27.0) },
   ],
 };
@@ -201,7 +202,14 @@ const seaLabels = (local, end) => [
 // ---- screenplay ------------------------------------------------------------------------------------------------------------------
 const V = (at, z, y = 0.5, x = 0, ly = 0.3, sp = 10.0) => VIEW(at, [x, y, z], [x * 0.3, ly, 0], sp);
 const ABOVE = (at, h = 8.0, x = 0.6, z = 5.4, sp = 12.4) => VIEW(at, [x, h, z], [x + 0.6, FY, 0], sp);
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  clocks: [[0, [0.1, 0.5, 0], 8.8], [16.8, [-0.6, 0, 0], 8.0]],
+  neuroneater: [[0, [0.1, 0.2, 0], 9.3]],
+  delta: [[0, [0.2, -1.1, -0.3], 7.9]],
+  'open-sea': [[0, [0.2, -1.1, -0.3], 7.5], [26.2, [6.0, -1.1, -0.3], 4.0]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d7',
   title: 'Reading a program, reading a brain',
   scenes: [
@@ -258,7 +266,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, lift: 0.6, stagger: 0.5 }],
     },
   ],
-});
+}, PHONE));
 
 const seaSet = { layout: deltaOf(true), labels: seaLabels };
 
@@ -313,7 +321,35 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9. Captions are original; the two machines, the dump and its upward reading, the ten-symbol net and the delta of resistances are our own models, computed.',
 });
 
-const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { clocks: clocksSet, neuroneater: eaterSet, delta: deltaSet, 'open-sea': seaSet }, credit: CREDIT, index: INDEX, glyph, n });
+// What holds it all up (ep09-stand-e.js): a thin post behind the pendulum clock with an arbor to its face and its pendulum, short
+// legs from the water clock's face and upper vessel to what is below, rods behind the plates, on the channel of what they hold.
+const bar = (id, a, b, p, thick = 0.022) => ({ id, kind: 'bar', material: 'iron', tint: '#4a4440', channel: p.channel, grains: false, a, b, thick, ...(p.from !== undefined ? { from: p.from, to: p.to } : {}) });
+const POST_Z = -0.09;
+const clocksStood = stood(clocksSet, (ps) => holdUp(ps, {
+  face1: (p) => [bar('clocks-left-arbor', [-2.6, 1.3, 0.16], [-2.6, 1.3, POST_Z], p), rod('clocks-left-post', [-2.6, 1.3, POST_Z], p)],
+  rod: (p) => [bar('clocks-left-pivot', [-2.6, 0.2, 0.14], [-2.6, 0.2, POST_Z], p)],
+  face2: (p) => [-1, 1].map((s) => rod(`clocks-right-leg${s < 0 ? 'L' : 'R'}`, [2.6 + s * 0.2, 0.46, 0.2], p, { floorY: -0.1 + 0.35 + 0.004 })),
+  drop: () => 'a drop of water falling from the upper vessel to the lower',
+  vesselA: (p) => under('clocks-vessel', p, { spread: 0.34, floorY: -1.45 + 0.35 + 0.004 }),
+  's-plate': (p) => under('clocks-s', p, { back: true }),
+  'r-plate': (p) => under('clocks-r', p, { back: true }),
+  slab: (p) => under('clocks-dump', p, { back: true }),
+}));
+const eaterStood = stood(eaterSet, (ps) => holdUp(ps, {
+  lens: () => 'the reader\'s magnifying glass sweeping over the net of symbols',
+  'now-plate': (p) => under('eater-now', p, { back: true, spread: 0.4 }),
+  'next-plate': (p) => under('eater-next', p, { back: true, spread: 0.3 }),
+}));
+const ON_SAND = 'cut into the sand bed of the delta, and the sand is grains';
+const deltaFix = (ps) => holdUp(ps, {
+  ...Object.fromEntries(ROUTES.flatMap((_, k) => [[`ch${k}`, () => ON_SAND], [`p${k}-plate`, (p) => under(`delta-tag${k}`, p, { back: true, spread: 0.3 })]])),
+  fan: () => ON_SAND,
+  'q-plate': (p) => under('sea-ask', p, { back: true, spread: 0.3 }),
+});
+const deltaStood = stood(deltaSet, deltaFix);
+const seaStood = stood(seaSet, deltaFix);
+
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { clocks: clocksStood, neuroneater: eaterStood, delta: deltaStood, 'open-sea': seaStood }, credit: CREDIT, index: INDEX, glyph, n });
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({

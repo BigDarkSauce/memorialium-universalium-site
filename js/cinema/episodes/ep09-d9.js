@@ -17,6 +17,7 @@
  */
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
+import { phonedPlay, stood, holdUp, under, rod, bounds } from './ep09-stand-e.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Gallery and workshop',
@@ -229,7 +230,7 @@ const mouldSet = {
         { id: 'tokIn', kind: 'spheres', material: 'glass', channel: 3, tint: '#ffd36b', points: (three ? tokens(s.inside, SLOT_X[1]) : tokens([...s.inside, ...s.outside], SLOT_X[1])).concat([[-6, -3, -2]]), radius: 0.11, g: 40 },
         { id: 'tokOut', kind: 'spheres', material: 'glass', channel: 3, tint: '#e0a070', points: (three ? tokens(s.outside, SLOT_X[2]) : []).concat([[-6, -3, -2]]), radius: 0.11, g: 40 },
         { id: 'sam', kind: 'spheres', material: 'brass', channel: 3, points: [[-4.2 + 8.4 * bead, -0.35 + 0.08 * Math.abs(Math.sin(local * 6)), 0.5]], radius: 0.15, g: 40 },
-        ...Object.keys(NODES).map((n) => words(`n-${n}`, n, [NODES[n][0], NODES[n][1] + 0.24, -0.1], 0.17, 'chalk')),
+        ...Object.keys(NODES).map((n) => words(`n-${n}`, n, [NODES[n][0], NODES[n][1] + 0.27, -0.1], 0.23, 'chalk')),
       ], 0, Infinity),
     ];
   },
@@ -237,8 +238,8 @@ const mouldSet = {
     const k = boxAt(local); const s = SLOTS[k];
     return [
       { id: 'box', text: `box ${LABEL(k)}: ${s.curve} · inside ${s.inside.join(', ') || 'nothing'} · outside ${s.outside.join(', ') || 'nothing'}`, at: [0, 0.35, 0.5], tone: 'light', alpha: window(local, 8.2, 8.8, 25.0, 25.6) },
-      ...FINDINGS.map((f, j) => ({ id: `f${j}`, text: `Sam: ${f.says}: ${f.I} of 6 left, ${f.II} of 6 right`, at: [0, 0.5 - j * 0.42, 0.6], tone: j === 2 ? 'gold' : 'light', size: j === 2 ? 'md' : 'sm', alpha: window(local, 26.0 + j * 1.6, 26.8 + j * 1.6, 37.4, 38.0) })),
-      { id: 'll', text: 'a link between links', at: [2.6, 0.75, 0.2], tone: 'thread', size: 'xs', alpha: window(local, 19.0, 19.8, 25.0, 25.6) },
+      ...FINDINGS.map((f, j) => ({ id: `f${j}`, text: `Sam: ${f.says}: ${f.I} of 6 left, ${f.II} of 6 right`, at: [0, 0.5 - j * 0.46, 0.6], tone: j === 2 ? 'gold' : 'light', size: j === 2 ? 'md' : 'sm', alpha: window(local, 26.0 + j * 1.6, 26.8 + j * 1.6, 37.4, 38.0) })),
+      { id: 'll', text: 'a link between links', at: [2.6, 0.85, 0.2], tone: 'thread', size: 'xs', alpha: window(local, 19.0, 19.8, 25.0, 25.6) },
     ];
   },
 };
@@ -291,7 +292,7 @@ const sandSet = {
       { id: 'funnel', kind: 'bowl', material: 'brass', channel: 3, pos: [-2.4, 2.7, 0], radius: 0.45, depth: 0.35, g: 100 },
       { id: 'stoneTable', kind: 'slab', material: 'stone', channel: 2, pos: [0, -1.9, 0], size: [10, 0.25, 2.2], g: 300 },
       ...BINS.map((b, k) => ({ id: `bar${k}`, kind: 'bar', material: 'gold', channel: 1, a: [HX(k), -1.62, 0.2], b: [HX(k), Math.max(-1.55, HY(b.n)), 0.2], thick: 0.11, g: 50 })),
-      ...BINS.map((b, k) => words(`bn${k}`, String(b.n), [HX(k), Math.max(-1.55, HY(b.n)) + 0.22, 0.3], 0.16, 'gold')),
+      ...BINS.map((b, k) => words(`bn${k}`, String(b.n), [HX(k), Math.max(-1.55, HY(b.n)) + 0.25, 0.3], 0.24, 'gold')),
       ...plate('hist', 'slide sizes, 2,000 drops (our model)', [2.8, 2.5, 0], { height: 0.24 }),
     ], 0, Infinity),
   ],
@@ -306,7 +307,15 @@ const sandSet = {
 
 // ---- screenplay -------------------------------------------------------------------------------------------------------------------
 const V = (at, z, y = 0.5, x = 0, ly = 0.3, sp = 10.0) => VIEW(at, [x, y, z], [x * 0.3, ly, 0], sp);
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  panes: [[0, [0, -0.12, 0], 9.75]],
+  describe: [[0, [0.4, 0.3, 0], 9.8], [18.4, [0.25, 0.25, 0], 9.6]],
+  mould: [[0, [0.3, 0.6, 0], 9.6]],
+  lamp: [[0, [-0.4, 0.6, 0], 8.6], [20.6, [0, 0.3, 0], 9.6]],
+  sandpile: [[0, [0.6, 0.4, 0], 10.2]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d9',
   title: 'Twelve boxes',
   scenes: [
@@ -381,7 +390,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.2, lift: 0.6, stagger: 0.5 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- cast and proofs ------------------------------------------------------------------------------------------------------------
 export const CAST = Object.freeze([
@@ -448,4 +457,54 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9. Captions are original; the twelve boxes are a problem of our own (Bongard\'s drawings are not reproduced); the scoring, slots, net, rods, meta-descriptions and sandpile are computed by our own code.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { panes: panesSet, describe: describeSet, mould: mouldSet, lamp: lampSet, sandpile: sandSet }, credit: CREDIT, index: INDEX, glyph, n });
+// What holds it all up (ep09-stand-e.js): rods behind the panes and plates, legs under the mould, a pin under each rod figure,
+// the lamp's arm on a post with the tinted glass hung from it, the funnel on a post, a foot under each bar of the histogram, all
+// on the channel of what they hold. The concept net, Sam in his hops, the drawn cycle and drawings hang on purpose. The mould's
+// slots are cut into it (one object: mould-tray), and each rod figure's rods are one object (lamp-figK), so their joints are joints.
+const describeStood = stood(describeSet, (ps) => holdUp(ps, {
+  bigpane: (p) => under('describe-pane', p, { back: true }),
+  bigpane2: (p) => under('describe-pane2', p, { back: true }),
+  'rule-plate': (p) => under('describe-rule', p, { back: true }),
+  ...Object.fromEntries(CYCLE.map((_, k) => [`c${k}-plate`, (p) => under(`describe-cycle${k}`, p, { back: true })])),
+  arrows: () => 'the arrows of a drawn cycle of steps',
+}));
+const NETWORK = 'the concept net: a diagram of links between ideas';
+const mouldStood = stood(mouldSet, (ps) => holdUp(ps.map((p) => (p && p.id === 'mould' ? { ...p, id: 'mould-tray-body' } : p && /^slot\d$/.test(p.id) ? { ...p, id: `mould-tray-${p.id}` } : p)), {
+  'mould-tray-body': (p) => under('mould-tray', p, { spread: 0.42 }),
+  pins: () => NETWORK, threads: () => NETWORK, taut: () => NETWORK, linklink: () => NETWORK,
+  sam: () => 'Sam, the brass bead, hopping along the mould',
+}));
+const LAMP_TABLE = -1.75 + 0.15 + 0.004;
+/** A thin iron rail lying on a table top from x0 to x1 at depth z, for feet to stand on (a long rail meets the table for sure). */
+const rail = (id, x0, x1, y, z, p) => ({ id, kind: 'bar', material: 'iron', tint: '#4a4440', channel: p.channel, grains: false, a: [x0, y + 0.022, z], b: [x1, y + 0.022, z], thick: 0.022, ...(p.from !== undefined ? { from: p.from, to: p.to } : {}) });
+const figureOf = (() => { const ends = SHOWN.map((s) => s.map((q) => q.join())); const fig = SHOWN.map((_, i) => i);
+  const root = (i) => (fig[i] === i ? i : root(fig[i]));
+  ends.forEach((e, i) => ends.forEach((f, j) => { if (j < i && e.some((q) => f.includes(q))) fig[root(i)] = root(j); }));
+  const roots = [...new Set(SHOWN.map((_, i) => root(i)))]; return SHOWN.map((_, i) => roots.indexOf(root(i))); })();
+const ROD_IDS = SHOWN.map((_, k) => (k ? `rod${k}` : 'rods'));
+const lampStood = stood(lampSet, (ps) => {
+  const named = ps.map((p) => { const k = p ? ROD_IDS.indexOf(p.id) : -1; return k < 0 ? p : { ...p, id: `lamp-fig${figureOf[k]}-rod${k}` }; });
+  const feet = [...new Set(figureOf)].map((f) => { const k = figureOf.indexOf(f); const p = named.find((q) => q && q.id === `lamp-fig${f}-rod${k}`); if (!p) return [];
+    const low = SHOWN.filter((_, i) => figureOf[i] === f).flat().reduce((a, q) => (q[1] < a[1] ? q : a)); const at = rodPt(low);
+    return [rod(`lamp-fig${f}-foot`, [at[0], at[1] - 0.05, at[2]], p, { floorY: LAMP_TABLE + 0.044 })]; }).flat();
+  const r0 = named.find((q) => q && /^lamp-fig/.test(q.id)); if (r0) feet.push(rail('lamp-figures-rail', -4.7, 1.2, LAMP_TABLE - 0.004, 0.1, r0));
+  const arm = named.find((p) => p && p.id === 'arm');
+  return [...holdUp(named, {
+    'count-plate': (p) => under('lamp-count', p, { back: true, floorY: LAMP_TABLE }),
+    arm: (p) => [rod('lamp-arm-post', [p.a[0], p.a[1] + 0.04, p.a[2]], p, { floorY: LAMP_TABLE + 0.044, thick: 0.03 }), rail('lamp-arm-rail', p.a[0] - 0.5, p.a[0] + 0.5, LAMP_TABLE - 0.004, p.a[2], p)],
+    tinted: (p) => [{ id: 'lamp-glass-hanger', kind: 'bar', material: 'iron', tint: '#4a4440', channel: p.channel, grains: false, a: arm ? arm.b : [1.6, 2.6, 0.4], b: [p.pos[0], p.pos[1] + 0.55, p.pos[2]], thick: 0.015, from: p.from, to: p.to, alpha: p.alpha }],
+    mirror: (p) => under('lamp-mirror', p, { back: true, spread: 0.4 }),
+    'stark0-plate': (p) => under('lamp-stark0', p, { back: true }),
+    'stark1-plate': (p) => under('lamp-stark1', p, { back: true }),
+    starkchalk: () => 'chalk drawings of the two starkest boxes, drawn in the air',
+  }), ...feet];
+});
+const SAND_TABLE = -1.9 + 0.125 + 0.004;
+const sandStood = stood(sandSet, (ps) => holdUp(ps, {
+  funnel: (p) => { const b = bounds(p); return [rod('sandpile-funnel-post', [b.c[0], b.hi[1] - 0.03, b.lo[2] - 0.026], p, { floorY: SAND_TABLE })]; },
+  ...Object.fromEntries(BINS.map((_, k) => [`bar${k}`, (p) => [rod(`sandpile-bar${k}-foot`, [p.a[0], p.a[1], p.a[2]], p, { floorY: SAND_TABLE + 0.044, thick: 0.04 }),
+    ...(k ? [] : [rail('sandpile-bars-rail', HX(0) - 0.3, HX(BINS.length - 1) + 0.3, SAND_TABLE - 0.004, p.a[2], p)])]])),
+  'hist-plate': (p) => under('sandpile-hist', p, { back: true, spread: 0.3, floorY: SAND_TABLE }),
+}));
+
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { panes: panesSet, describe: describeStood, mould: mouldStood, lamp: lampStood, sandpile: sandStood }, credit: CREDIT, index: INDEX, glyph, n });

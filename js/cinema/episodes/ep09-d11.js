@@ -19,6 +19,8 @@ import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { DEMI, walk, antipodeOf, REPLAYS, range, G_EARTH, G_MOON, WORLD, derive, METRICS, rankAround, isPow2, direction } from '../../core/geb/analogy-cinema.js';
 import { plate, words, window, fadeIn, VIEW } from './ep09-parts.js';
 import { lab, set, cloud, trail, flame, every } from './ep01-parts.js';
+import { stood, legs, rod, pin, floated } from './ep09-stand-f.js';
+import { phonedPlay } from './ep07-stand.js';
 
 const FLOOR = -1.9;
 const r1 = (x) => Math.round(x);
@@ -33,7 +35,7 @@ function recast(l) {
     flame([FURNACE[0], FURNACE[1] - 0.1, 0], { g: 400, h: 0.9, w: 0.3, to: 1 }),
     ...shown.flatMap((d, k) => {
       const t = (l - PASS(k)) / 3; const x = Math.max(-3.8, Math.min(3.8, -3.6 + (t + 0.95) * 3.7)); const after = x > 0; const n = after ? d.slipped : d.real;
-      return [0, 1].map((u) => ({ id: `w${k}-${u}`, kind: 'slab', material: 'wax', channel: 2, pos: [x + (u - 0.5) * 0.3, -1.6 + Math.floor(k / 4) * 0 , 0.4 + (k % 4) * 0.0], size: [0.24, 0.42, 0.24], tint: after ? '#d9a64a' : '#c48a3a', alpha: (u < n ? 1 : 0) * (Math.abs(x) < 3.7 ? 1 : 0), grains: false, g: 20, to: 1 }));
+      return [0, 1].map((u) => ({ id: `w${k}-${u}`, kind: 'slab', material: 'wax', channel: 2, pos: [x + (u - 0.5) * 0.3, -1.6 + Math.floor(k / 4) * 0 , 0.72 + (k % 4) * 0.0], size: [0.24, 0.42, 0.24], tint: after ? '#d9a64a' : '#c48a3a', alpha: (u < n ? 1 : 0) * (Math.abs(x) < 3.7 ? 1 : 0), grains: false, g: 20, to: 1 }));
     }),
     // the plated Möbius strip, cracked; the globe and its great circles
     { kind: 'band', material: 'brass', channel: 2, path: Array.from({ length: 33 }, (_, q) => { const a = (q / 32) * Math.PI * 2; return [-2.2 + 0.8 * Math.cos(a), 0.3 + 0.5 * Math.sin(a), 0]; }), width: 0.22, twist: 1, closed: true, g: 200, from: 1 },
@@ -68,12 +70,12 @@ function rulers(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.25, 0], size: [8.4, 0.25, 2.6], g: 240 },
     { kind: 'slab', material: 'brass', channel: 1, pos: [0, -1.05, 0.7], size: [6.2, 0.12, 0.4], g: 120 },
-    ...[120, 124, 128, 132, 136].map((n) => words(`n${n}`, String(n), [NX(n), -0.92, 0.95], 0.16, 'iron', { rot: [-Math.PI / 2.6, 0, 0] })),
+    ...[120, 124, 128, 132, 136].map((n) => words(`n${n}`, String(n), [NX(n), -0.92, 0.95], 0.2, 'iron', { rot: [-Math.PI / 2.6, 0, 0] })),
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.05, -0.3], size: [6.2, 0.12, 0.4], g: 120 },
     { kind: 'spheres', material: 'gold', channel: 2, points: [64, 128, 256].map((n) => [SX(n), -0.92, -0.3]), radius: 0.09, g: 60 },
     // tokens: 128 and 129 on the number ruler; 129 falls from the studs; 256 on the next stud
     { kind: 'disc', material: 'gold', channel: 2, pos: [NX(128), -0.75, 0.75], radius: 0.16, thick: 0.05, g: 40 },
-    { kind: 'disc', material: 'brass', channel: 2, pos: [NX(129), -0.75, 0.75], radius: 0.16, thick: 0.05, g: 40 },
+    { kind: 'disc', material: 'brass', channel: 2, pos: [NX(129), -0.75, 0.81], radius: 0.16, thick: 0.05, g: 40 },
     { id: 'fall', kind: 'disc', material: 'brass', channel: 2, pos: [SX(129) + 0.2 * fall, -0.75 - 1.0 * fall * fall, -0.3 + 0.6 * fall], radius: 0.16, thick: 0.05, g: 40 },
     { kind: 'disc', material: 'iron', channel: 2, pos: [SX(256), -0.75, -0.3], radius: 0.16, thick: 0.05, g: 40 },
     { id: 'logruler', kind: 'slab', material: 'glass', channel: 2, pos: [-6 + 6 * logIn, -1.05, -1.0], size: [6.2, 0.1, 0.35], g: 120 },
@@ -103,7 +105,9 @@ function lantern(l) {
   ];
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({recast: [[0, [0.03, -1.1, 0.03], 8.2], [7.4, [0.04, -1.51, 0.09], 8.2], [17.5, [-0.02, -0.43, 0.01], 8.17]], lake: [[0, [0.24, 0.18, -0.04], 8], [5.8, [0.23, -0.46, -0.01], 8], [26.9, [0.6, -0.46, -0.05], 8]], rulers: [[0, [-0.2, -0.36, -0.33], 6.66], [5.8, [-0.01, -1.1, 0.1], 5.25], [23.0, [0, -1.0, 0.2], 3.8], [27.4, [0, -1.0, 0.2], 3.3]], lantern: [[0, [-0.25, 0.55, -0.11], 8], [5.6, [-0.25, -0.53, -0.01], 8]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d11',
   title: 'What slips',
   scenes: [
@@ -161,9 +165,28 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.0, lift: 0.4, stagger: 0.3 }, { at: 14.0, dur: 1.6, lift: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
-const SETS = {
+// ---- what holds it up (ep09-stand-f.js): legs under the furnace, a stand under the strip and the globe, legs under the rulers'
+// table, the lantern and its screen, a guide post the card slides down
+const FLOOR_TOP = -1.785;
+const byId = (ps) => new Map(ps.map((p) => [p.id, p]));
+const fixRecast = (ps) => { const m = byId(ps); const out = [...ps];
+  if (m.has('recast1')) out.push(...legs('recast-furnace', m.get('recast1'), { spread: 0.3, floorY: FLOOR_TOP, thick: 0.03 }));
+  if (m.has('recast19')) out.push(pin('recast-strip', m.get('recast19'), { x: -2.2, z: 0, floorY: FLOOR_TOP, thick: 0.025 }));
+  if (m.has('recast20')) out.push(pin('recast-globe', m.get('recast20'), { floorY: FLOOR_TOP, thick: 0.03, up: 0.03 }));
+  return out; };
+const fixRulers = (ps, l) => { const m = byId(ps); const fall = (l - 8) / 1.2;
+  const out = ps.map((p) => (p.id === 'fall' && fall > 0 && fall < 1 ? floated(p, 'the 129 token falling off the ruler of powers of two') : p));
+  if (m.has('rulers0')) out.push(...legs('rulers-table', m.get('rulers0'), { spread: 0.42, thick: 0.035 }));
+  return out; };
+const fixLantern = (ps) => { const m = byId(ps); const out = [...ps];
+  if (m.has('lantern1')) out.push(...legs('lantern-body', m.get('lantern1'), { spread: 0.36, thick: 0.03 }));
+  if (m.has('lantern5')) out.push(...legs('lantern-screen', m.get('lantern5'), { back: true, spread: 0.36 }));
+  if (m.has('lantern11')) out.push(rod('lantern-card-guide', [-2.0, 0.6, -0.33], m.get('lantern11'), { thick: 0.02 }));
+  return out; };
+
+const SETS0 = {
   recast: set('recast', recast, (l, end) => {
     const k = Math.max(0, Math.min(7, Math.floor((l - PASS(0) - 1.0) / 1.3))); const d = DEMI[k];
     return [
@@ -251,4 +274,5 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive planned for an analogy station that has no episode, hosted on episode 9 and branching from "All levels at once". The dialogue is retold, not quoted; the furnace, lake, rulers and lantern are our own pictures; every count, distance, range and parity is computed.',
 });
 
+const SETS = { ...SETS0, recast: stood(SETS0.recast, fixRecast), rulers: stood(SETS0.rulers, fixRulers), lantern: stood(SETS0.lantern, fixLantern) };
 export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });

@@ -44,7 +44,7 @@ await mkdir(OUT, { recursive: true });
 await takeLock();
 const kill = setTimeout(() => { console.log('HARD TIMEOUT'); rmdir(LOCK).catch(() => {}).finally(() => process.exit(2)); }, HARD);
 
-const RESET = `(() => { const m = window.__mu3d; const A = m.A; const S = m.S; m.instant(true); m.ortho(null); m.ghostLevel(0.12);
+const RESET = `(() => { const m = window.__mu3d; const A = m.A; const S = m.S; m.instant(true); m.ortho(null); m.ghostLevel(null);
   A.select(null); S.isolate = false; S.diagram = 'textbook'; A.setReal(A.allSubs(), 0); A.cx.memReal.value = 0; S.show.labels = true; S.show.marks = true; S.show.slab = true;
   if (S.explodeOn) A.setExplodeOn(false); if (S.layout !== 'exact') A.setLayout('exact'); A.returnToSetup(); S.section.on = false; S.section.auto = false; A.updateSection(); A.refreshVisibility(); A.notes(); })()`;
 const theme = (t) => `window.__mu3d.setTheme('${t}');`;
@@ -54,6 +54,10 @@ const JOBS = {
   'top-light': `${RESET}; ${theme('day')} window.__mu3d.view('top');`,
   'cut-light': `${RESET}; ${theme('day')} window.__mu3d.view('cut');`,
   'filter-light': `${RESET}; ${theme('day')} window.__mu3d.view('filter');`,
+  'debug-filter-noink': `${RESET}; ${theme('day')} { const m = window.__mu3d; m.S.show.labels = false; m.S.show.marks = false; m.A.refreshVisibility(); m.view('filter'); m.inkOn(false); }`,
+  'debug-filter-ink': `${RESET}; ${theme('day')} { const m = window.__mu3d; m.S.show.labels = false; m.S.show.marks = false; m.S.show.slab = false; m.A.refreshVisibility(); m.view('filter'); m.inkOn(true); }`,
+  'debug-top-noink': `${RESET}; ${theme('day')} { const m = window.__mu3d; m.S.show.labels = false; m.S.show.marks = false; m.A.refreshVisibility(); m.view('top'); m.inkOn(false); }`,
+  'debug-top-nolines': `${RESET}; ${theme('day')} { const m = window.__mu3d; m.S.show.labels = false; m.S.show.marks = false; m.A.refreshVisibility(); m.view('top'); m.inkOn(true); m.linesOn(false); }`,
   'filter-night': `${RESET}; ${theme('night')} window.__mu3d.view('filter');`,
   'filter-real-light': `${RESET}; ${theme('day')} { const m = window.__mu3d; m.view('filter'); m.A.setReal([m.sub('A'), m.sub('C'), m.sub('ions')], 1); }`,
   'filter-half-light': `${RESET}; ${theme('day')} { const m = window.__mu3d; m.view('filter'); m.A.setReal([m.sub('A'), m.sub('C')], 0.5); }`,
@@ -97,6 +101,15 @@ try {
     const t0 = Date.now(); await page.evaluate(code); await page.evaluate(() => window.__mu3d.flush()); await page.waitForTimeout(400);
     await page.screenshot({ path: join(OUT, `${name}.png`) });
     console.log(`${name} ${Date.now() - t0} ms`);
+  }
+  if (want('bench')) {
+    report.bench = {};
+    for (const [name, code] of Object.entries({ 'whole-textbook': `${RESET}; ${theme('day')} window.__mu3d.view('whole');`, 'whole-real': `${RESET}; ${theme('day')} { const m = window.__mu3d; m.A.setReal(m.A.allSubs(), 1); m.view('whole'); }`, 'filter-real': `${RESET}; ${theme('day')} { const m = window.__mu3d; m.view('filter'); m.A.setReal(m.A.allSubs(), 1); }` })) {
+      await page.evaluate(code); await page.evaluate(() => window.__mu3d.flush()); await page.waitForTimeout(300);
+      report.bench[name] = await page.evaluate(() => window.__mu3d.bench(90, 3));
+      console.log('bench', name, JSON.stringify(report.bench[name]));
+    }
+    await writeFile(join(OUT, `bench${GPU ? '-gpu' : ''}.json`), JSON.stringify(report.bench, null, 1));
   }
   const cb = await page.locator('#gl').boundingBox(); const aspect = cb.width / cb.height;
   const boxOf = (R, yc = 0) => [-R * aspect, R * aspect, yc - R, yc + R];
@@ -155,7 +168,7 @@ try {
       await real.evaluate(([fid, d]) => { const m = window.__mu3d; m.instant(true); m.setTheme('day'); m.A.setFocus(fid); m.A.select(null); m.S.diagram = 'textbook'; m.A.setReal(m.A.allSubs(), 0); m.A.refreshVisibility(); m.home(d); }, [id, dir]);
       await real.evaluate(() => window.__mu3d.flush()); await real.waitForTimeout(500);
       const left = await real.locator('#gl').screenshot();
-      await page.evaluate(`${RESET}; ${theme('day')} window.__mu3d.view('${dir === 'side' ? 'cut' : 'whole'}'); ${dir === 'side' ? "window.__mu3d.S.view = 'whole'; window.__mu3d.A.refreshGhost(); window.__mu3d.A.goDir(window.__mu3d.A.VIEWS.side, 0);" : ''}`);
+      await page.evaluate(`${RESET}; ${theme('day')} window.__mu3d.view('${dir === 'side' ? 'cut' : 'whole'}');`);
       await page.evaluate(() => window.__mu3d.flush()); await page.waitForTimeout(400);
       const right = await page.locator('#gl').screenshot();
       const png = await page.evaluate(async ([a, b, la, lb]) => {
@@ -163,11 +176,57 @@ try {
         const A = await load(a); const B = await load(b); const w = 760; const h = Math.round((A.height / A.width) * w); const c = document.createElement('canvas'); c.width = w * 2 + 12; c.height = h + 30; const g = c.getContext('2d');
         g.fillStyle = '#f1e7d3'; g.fillRect(0, 0, c.width, c.height); g.drawImage(A, 0, 30, w, h); g.drawImage(B, w + 12, 30, w, h);
         g.fillStyle = '#1d1a26'; g.font = 'bold 15px sans-serif'; g.fillText(la, 10, 20); g.fillText(lb, w + 22, 20); return c.toDataURL('image/png').split(',')[1];
-      }, [left.toString('base64'), right.toString('base64'), `approved: probe-real ${id}, textbook, ${dir === 'side' ? 'side' : 'default'} view`, `probe-kcsa: KcsA, textbook, ${dir === 'side' ? 'side' : 'default'} view`]);
+      }, [left.toString('base64'), right.toString('base64'), `approved: probe-real ${id}, textbook, ${dir === 'side' ? 'side' : 'default'} view`, `probe-kcsa: KcsA, textbook, ${dir === 'side' ? 'side view (cut-away: front and back subunits hidden)' : 'default view'}`]);
       await writeFile(join(OUT, `compare-${id}-${dir}.png`), Buffer.from(png, 'base64'));
       console.log('compare', id, dir);
     }
     await real.close();
+  }
+  if (want('embed')) {
+    // the embed contract, as a lesson room or a film's panel uses it: a same-origin parent holds the frame; the probe boots, takes its view,
+    // sets embedReady, its tags stay inside the frame and do not overlap, it speaks the asked language, and Escape posts { close: true }.
+    // At 390 (a phone, touch) one finger drags across the picture and the camera must have turned.
+    report.embed = [];
+    for (const [w, h, touch] of [[1440, 900, false], [390, 844, true]]) for (const lang of ['en', 'ru']) for (const view of ['cut', 'filter', 'whole', 'top']) {
+      if (lang === 'ru' && w === 1440 && view !== 'cut') continue;
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch });
+      const pg = await ctx.newPage(); const perr = []; pg.on('pageerror', (e) => perr.push(String(e).slice(0, 200)));
+      const src = `/docs/rebuild/look/probe-kcsa/index.html?embed=1&view=${view}&lang=${lang}&theme=day&dpr=1`;
+      await pg.route('**/__kcsa-harness.html', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0"><iframe id="f" src="${src}" style="border:0;width:${w}px;height:${h}px"></iframe><script>window.got=[];addEventListener('message',(e)=>window.got.push(e.data));</script></body></html>` }));
+      await pg.goto('http://127.0.0.1:8374/__kcsa-harness.html');
+      const fr = await (await pg.waitForSelector('#f')).contentFrame();
+      const res = { size: w, lang, view };
+      try {
+        await fr.waitForFunction(() => window.__ready === true && document.body.dataset.embedReady === '1', null, { timeout: 90000 });
+        await fr.evaluate(() => window.__mu3d.flush()); await pg.waitForTimeout(700);
+        Object.assign(res, await fr.evaluate(() => {
+          const tags = [...document.querySelectorAll('.labels .tag')].filter((e) => e.style.display !== 'none').map((e) => e.getBoundingClientRect());
+          const W = innerWidth; const H = innerHeight; const inside = tags.every((r) => r.left >= 0 && r.right <= W + 0.5 && r.top >= 0 && r.bottom <= H + 0.5);
+          let overlap = 0; for (let i = 0; i < tags.length; i += 1) for (let j = i + 1; j < tags.length; j += 1) { const a = tags[i]; const b = tags[j]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) overlap += 1; }
+          const cv = document.getElementById('gl').getBoundingClientRect();
+          return { lang: document.documentElement.lang, tags: tags.length, tagsInside: inside, tagOverlaps: overlap, bar: !!document.querySelector('.ebar'), viewButtons: [...document.querySelectorAll('.ebar__view')].map((b) => b.textContent), canvas: `${Math.round(cv.width)}x${Math.round(cv.height)}` };
+        }));
+        await pg.screenshot({ path: join(OUT, `embed-${w}-${lang}-${view}.png`) });
+        if (touch && view === 'cut') {
+          const before = await fr.evaluate(() => window.__mu3d.cameraState());
+          const cdp = await ctx.newCDPSession(pg); const x0 = w / 2; const y0 = h * 0.55;
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0 }] });
+          for (let k = 1; k <= 12; k += 1) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + k * 10, y: y0 + k * 2 }] }); await pg.waitForTimeout(16); }
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await pg.waitForTimeout(600);
+          const after = await fr.evaluate(() => window.__mu3d.cameraState());
+          const moved = Math.hypot(...after.p.map((v, i) => v - before.p[i])); const targetMoved = Math.hypot(...after.t.map((v, i) => v - before.t[i]));
+          res.touchOrbit = { cameraMovedNm: +moved.toFixed(2), targetMovedNm: +targetMoved.toFixed(3), orbited: moved > 0.5 && targetMoved < 0.05 };
+          await pg.screenshot({ path: join(OUT, `embed-${w}-${lang}-touch.png`) });
+        }
+        await fr.focus('#gl'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+        res.escapeCloses = (await pg.evaluate(() => window.got)).some((m) => m && m.type === 'mu-structure' && m.probe === 'kcsa' && m.close === true);
+      } catch (e) { res.error = String(e).slice(0, 200); }
+      res.pageErrors = perr;
+      report.embed.push(res); console.log('embed', JSON.stringify(res));
+      await ctx.close();
+    }
+    await writeFile(join(OUT, 'embed.json'), JSON.stringify(report.embed, null, 1));
   }
   console.log(errs.length ? `ERR ${errs.slice(0, 6).join(' | ')}` : 'no console errors');
   await page.close();

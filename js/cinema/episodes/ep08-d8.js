@@ -10,6 +10,9 @@ import { checkDerivation, COMMUTE, CADENCES } from '../../core/geb/tnt-derive.js
 import { sceneOf } from './ep08-play.js';
 import { BANKS, BANK } from './ep08-forms.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
+import { rod, legs, foot } from './ep08-stand-c.js';
 
 const FRONT = (z, y, x, look, span, lx = 0) => ({ pos: [x, y, z], look: [lx, look, 0], span });
 const N = tnt.numeral;
@@ -62,7 +65,9 @@ export const PROP_RULES = Object.freeze(['joining', 'separation', 'double tilde'
 export const TNT_RULES = Object.freeze([...PROP_RULES, 'specification', 'generalization', 'interchange', 'existence', 'symmetry', 'transitivity', 'add S', 'drop S', 'induction']);
 export const miuTheorems = () => miu.layers('MI', 9, { maxLength: 9 }).flat();
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({chain: [[0,[-0.03,1.41,-0.11],11.2], [6.2,[0,0.35,0],10.4]],mill: [[0,[0.05,1.94,-0.05],10.4], [4.4,[0.2,0.5,0],8.6], [16.6,[0.5,1.0,0],6.0]],gorge: [[0,[0.01,1.65,-0.14],10.6], [6.4,[-0.03,0.22,-0.02],10.6]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d8',
   title: 'The long proof and the thin rope',
   scenes: [
@@ -116,17 +121,18 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, key: 'dv:d8:gorge', dur: 3.4, stagger: 0.5, lift: 0.8 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- props ---------------------------------------------------------------------------------------------------------
 const chain = {
   props() {
-    const out = PIER.map((x, j) => ({ id: `pier${j}`, kind: 'slab', material: 'stone', ch: 1, pos: [x, -0.4, -0.1], size: [0.55, 2.3, 0.7], g: 220 }));
+    const out = PIER.map((x, j) => ({ id: `chain-span-pier${j}`, kind: 'slab', material: 'stone', ch: 1, pos: [x, -0.4, -0.1], size: [0.55, 2.3, 0.7], g: 220 }));
+    out.push(...out.flatMap((p, j) => foot(`chain-foot-${j}`, p)));
     const links = upto(COMMUTE.length, 1).filter((k) => !GOLD.includes(k));
-    out.push({ id: 'linksL', kind: 'tubes', material: 'iron', ch: 1, paths: links.filter((k) => k <= CADENCES.lemma).map(linkPath), thick: 0.018, g: 1300 });
-    out.push({ id: 'linksR', kind: 'tubes', material: 'iron', ch: 2, paths: links.filter((k) => k > CADENCES.lemma).map(linkPath), thick: 0.018, g: 800, on: 15.6 });
-    out.push({ id: 'goldL', kind: 'tubes', material: 'brass', ch: 1, paths: GOLD.filter((k) => k <= CADENCES.lemma).map(linkPath), thick: 0.028, g: 120 });
-    out.push({ id: 'goldR', kind: 'tubes', material: 'brass', ch: 2, paths: GOLD.filter((k) => k > CADENCES.lemma).map(linkPath), thick: 0.028, g: 180, on: 15.6 });
+    out.push({ id: 'chain-span-linksL', kind: 'tubes', material: 'iron', ch: 1, paths: links.filter((k) => k <= CADENCES.lemma).map(linkPath), thick: 0.018, g: 1300 });
+    out.push({ id: 'chain-span-linksR', kind: 'tubes', material: 'iron', ch: 2, paths: links.filter((k) => k > CADENCES.lemma).map(linkPath), thick: 0.018, g: 800, on: 15.6 });
+    out.push({ id: 'chain-span-goldL', kind: 'tubes', material: 'brass', ch: 1, paths: GOLD.filter((k) => k <= CADENCES.lemma).map(linkPath), thick: 0.028, g: 120 });
+    out.push({ id: 'chain-span-goldR', kind: 'tubes', material: 'brass', ch: 2, paths: GOLD.filter((k) => k > CADENCES.lemma).map(linkPath), thick: 0.028, g: 180, on: 15.6 });
     return out;
   },
   labels(local, L, scene) {
@@ -134,12 +140,12 @@ const chain = {
     const at = { zero: 5.6, lemma: 10.8, base: 16.2, step: 21.6, end: 26.8 };
     for (const [name, k] of Object.entries(CADENCES)) {
       const p = linkAt(k); const above = name === 'lemma' || name === 'end';
-      L(`k${name}`, `${k}  ${COMMUTE[k - 1].f}`, [p[0], p[1] + (above ? 0.75 : -0.45) + (name === 'step' ? -0.4 : 0), 0.2], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, at[name], at[name] + 0.6, end, scene.dur) });
+      L(`k${name}`, `${k}  ${COMMUTE[k - 1].f}`, [p[0], p[1] + (above ? 0.75 : -0.45) + (name === 'step' ? -1.0 : 0), 0.2], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, at[name], at[name] + 0.6, end, scene.dur) });
     }
     L('ok', FAULTS.length ? `${FAULTS.length} faults` : `${COMMUTE.length} lines, each follows by its rule`, [0, 2.2, 0], { size: 'sm', tone: FAULTS.length ? 'ember' : 'gold', alpha: fade(local, 1.2, 1.8, end, scene.dur) });
     const slips = checkDerivation(planted());
-    slips.filter((f) => /^line (20|23)\b/.test(f)).forEach((f, j) => L(`slip${j}`, `✗ ${f}`, [0, -1.2 - j * 0.35, 0.4], { size: 'xs', tone: 'ember', alpha: fade(local, 32.0 + j * 0.6, 32.6 + j * 0.6, end, scene.dur) }));
-    L('aabb', 'two spans, two inductions: a piece in two halves', [0, 1.75, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 26.8, 27.4, 31.4, 31.8) });
+    slips.filter((f) => /^line (20|23)\b/.test(f)).forEach((f, j) => L(`slip${j}`, `✗ ${f}`, [0, -1.45 - j * 0.5, 0.4], { size: 'xs', tone: 'ember', alpha: fade(local, 32.0 + j * 0.6, 32.6 + j * 0.6, end, scene.dur) }));
+    L('aabb', 'two spans, two inductions: a piece in two halves', [0, 2.75, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 26.8, 27.4, 31.4, 31.8) });
   },
 };
 
@@ -150,9 +156,12 @@ const millP = {
   props(local) {
     const out = [
       { id: 'wheel', kind: 'gear', material: 'brass', ch: 1, pos: GEAR, radius: 1.05, teeth: 14, thick: 0.3, angle: -local * 0.55, g: 700 },
+      rod('mill-axle-wheel', [GEAR[0], GEAR[1], -0.182], { ch: 1 }),
       { id: 'belt', kind: 'bar', material: 'root', ch: 1, a: [-2.3, -0.55, 0], b: [4.9, -0.55, 0], thick: 0.06, g: 300 },
+      rod('mill-belt-legL', [-2.15, -0.61, 0], { ch: 1 }), rod('mill-belt-legR', [4.75, -0.61, 0], { ch: 1 }),
       { id: 'cardX', kind: 'slab', material: 'iron', ch: 2, pos: [2.3, 2.3, -0.1], size: [2.0, 0.6, 0.1], g: 150 },
       { id: 'cardN', kind: 'slab', material: 'iron', ch: 2, pos: [2.3, 1.5, -0.1], size: [2.0, 0.6, 0.1], g: 150 },
+      ...legs('mill-cards', { id: 'cardX', kind: 'slab', ch: 2, pos: [2.3, 2.3, -0.1], size: [2.0, 0.6, 0.1] }, { back: true, spread: 0.4 }),
       { id: 'tx', kind: 'text', text: QUESTIONS[5], pos: [2.3, 2.3, 0.06], height: 0.24, material: 'gold', ch: 3 },
       { id: 'tn', kind: 'text', text: `~${QUESTIONS[5]}`, pos: [2.3, 1.5, 0.06], height: 0.24, material: 'gold', ch: 3 },
     ];
@@ -162,13 +171,13 @@ const millP = {
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
     for (let j = 0; j < SLIPS; j += 1) { const k = Math.floor(local * 0.35 + j) % T1.length; L(`s${j}`, T1[(k * 3 + j) % T1.length], [slipX(j, local), -0.25, 0.2], { lang: 'zxx', size: 'xs', tone: 'dim', alpha: fade(local, 4.0, 4.6, end, scene.dur) }); }
-    ['1  translate X into a string x', '2  complete: x or ~x is a theorem', '3  turn out the theorems in order', '4  wait for x or ~x'].forEach((s, j) => L(`arg${j}`, s, [-0.6, 2.75 - j * 0.36, 0], { size: 'xs', tone: j === 1 ? 'gold' : 'light', alpha: fade(local, 15.8 + j * 0.6, 16.4 + j * 0.6, end, scene.dur) }));
+    ['1  translate X into a string x', '2  complete: x or ~x is a theorem', '3  turn out the theorems in order', '4  wait for x or ~x'].forEach((s, j) => L(`arg${j}`, s, [-0.6, 3.25 - j * 0.45, 0], { size: 'xs', tone: j === 1 ? 'gold' : 'light', alpha: fade(local, 15.8 + j * 0.6, 16.4 + j * 0.6, end, scene.dur) }));
     const waits = QUESTIONS.map((q) => waitFor(T1, q)); const answered = waits.filter((w) => w !== null).length;
-    L('t1', `complete toy: ${answered} of ${QUESTIONS.length} answered, none waits past ${Math.max(...waits)} theorems`, [1.2, 0.55, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 21.4, 22.0, end, scene.dur) });
+    L('t1', `complete toy: ${answered} of ${QUESTIONS.length} answered, none waits past ${Math.max(...waits)} theorems`, [-0.3, 0.95, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 21.4, 22.0, end, scene.dur) });
     const left = QUESTIONS.filter((q) => waitFor(T2, q) === null).length;
-    L('t2', `without its negation rules: ${left} questions wait forever (all ${T2.length} theorems listed)`, [1.2, 0.15, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 26.4, 27.0, end, scene.dur) });
-    L('d', `derived rule: S⁴⁰0 in ${steps(40, true)} steps, not ${steps(40, false)}; same theorems`, [1.2, -1.05, 0.3], { size: 'xs', tone: 'light', alpha: fade(local, 31.4, 32.0, end, scene.dur) });
-    L('mass', 'every theorem of a number theory text, in principle', [0, 2.0, 0.6], { size: 'xs', tone: 'dim', alpha: fade(local, 1.0, 1.6, 10.2, 10.6) });
+    L('t2', `without its negation rules: ${left} questions wait forever (all ${T2.length} theorems listed)`, [-0.3, -1.55, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 26.4, 27.0, end, scene.dur) });
+    L('d', `derived rule: S⁴⁰0 in ${steps(40, true)} steps, not ${steps(40, false)}; same theorems`, [1.2, -1.0, 0.3], { size: 'xs', tone: 'light', alpha: fade(local, 31.4, 32.0, end, scene.dur) });
+    L('mass', 'every theorem of a number theory text, in principle', [-0.6, 0.95, 0.6], { size: 'xs', tone: 'dim', alpha: fade(local, 1.0, 1.6, 10.2, 10.6) });
   },
 };
 
@@ -182,13 +191,18 @@ function thread(local) {
 }
 const gorge = {
   props(local) {
-    const out = BANKS.map((c, k) => ({ id: `bank${k}`, kind: 'slab', material: 'stone', ch: 1, pos: c, size: BANK, g: 500 }));
+    const out = BANKS.map((c, k) => ({ id: `gorge-rock-bank${k}`, kind: 'slab', material: 'stone', ch: 1, pos: c, size: BANK, g: 500 }));
+    out.push(...out.flatMap((p, k) => foot(`gorge-foot-${k}`, p)));
     out.push({ id: 'thread', kind: 'tubes', material: 'thread', ch: 2, paths: thread(local), thick: 0.025, g: 300 });
+    // the thin line is tied to a short iron stake on each bank's top
+    out.push(...BANKS.map((c, k) => rod(`gorge-stake-${k}`, [c[0] + (k ? -1 : 1) * (BANK[0] / 2 - 0.05), 1.32, 0], { ch: 2 }, { floorY: c[1] + BANK[1] / 2 })));
     const a = BANKS[0][0] + BANK[0] / 2; const b = BANKS[1][0] - BANK[0] / 2;
-    out.push({ id: 'cable', kind: 'tubes', material: 'iron', ch: 1, paths: [upto(16).map((k) => { const u = k / 16; return [a + (b - a) * u, 0.2 - 0.4 * 4 * u * (1 - u), 0]; })], thick: 0.11, g: 400 });
+    out.push({ id: 'gorge-rock-cable', kind: 'tubes', material: 'iron', ch: 1, paths: [upto(16).map((k) => { const u = k / 16; return [a + (b - a) * u, 0.2 - 0.4 * 4 * u * (1 - u), 0]; })], thick: 0.11, g: 400 });
     out.push({ id: 'plank', kind: 'tubes', material: 'wood', ch: 1, paths: upto(6).map((j) => [[-0.9 + j * 0.3, -1.05, 1.4], [-0.9 + j * 0.3, -1.05, 1.9]]), thick: 0.05, g: 220 });
-    const I = 7; out.push({ id: 'tally', kind: 'bar', material: 'wood', ch: 2, a: [-1.3, 2.4, 0], b: [1.3, 2.4, 0], thick: 0.09, g: 160 });
-    out.push({ id: 'notch', kind: 'tubes', material: 'iron', ch: 2, paths: upto(I - 1).map((j) => { const x = -1.0 + j * 0.3 + Math.floor(j / 3) * 0.12; return [[x, 2.22, 0.06], [x, 2.58, 0.06]]; }), thick: 0.02, g: 140 });
+    out.push(...legs('gorge-plank', out.at(-1), { spread: 0.45 }));
+    const I = 7; out.push({ id: 'gorge-tally-wood', kind: 'bar', material: 'wood', ch: 2, a: [-1.3, 2.4, 0], b: [1.3, 2.4, 0], thick: 0.09, g: 160 });
+    out.push(...legs('gorge-tally', out.at(-1), { spread: 0.42, back: true, z: -0.135 }));
+    out.push({ id: 'gorge-tally-notch', kind: 'tubes', material: 'iron', ch: 2, paths: upto(I - 1).map((j) => { const x = -1.0 + j * 0.3 + Math.floor(j / 3) * 0.12; return [[x, 2.22, 0.06], [x, 2.58, 0.06]]; }), thick: 0.02, g: 140 });
     return out;
   },
   labels(local, L, scene) {

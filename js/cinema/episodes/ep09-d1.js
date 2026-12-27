@@ -6,7 +6,8 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep09-film.js';
-import { PLAY as EPISODE, CAST as ALL } from './ep09-play.js';
+import { RAW as EPISODE, FRAMES as EPISODE_FRAMES, CAST as ALL } from './ep09-play.js';
+import { phonedPlay } from './ep09-stand.js';
 import { PROOFS as RIGOR } from './ep09-rigor.js';
 
 /** A scene of the episode, borrowed with its set, timing and camera, told with new words. */
@@ -15,7 +16,8 @@ const PANEL_CAM = (x = 0) => ({ pos: [x, 0.4, 11.2], look: [-0.3, 0.2, 0], span:
 const code = (id, title, key, dur, beats, cam = [PANEL_CAM(-0.3), PANEL_CAM(0.3)]) => Object.freeze({
   id, as: 'code', title, dur, beats, camera: [{ at: 3, ...cam[0] }, { at: dur, ...cam[1] }], shots: [{ at: 0.4, key, dur: 3.2, stagger: 0.4, lift: 0.4 }] });
 
-export const PLAY = Object.freeze({
+const PHONE = Object.freeze({source: [[0,[-4.3,0.4,0],3.4]], compile: [[0,[-0.5,0.3,0],4.8]], assemble: [[0,[3.6,0.3,0],3.0]], run: [[0,[0.9,0.5,0],7.4], [6.8,[-0.5,0.6,0],5.2]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d1',
   title: 'One computation, three levels',
   scenes: [
@@ -54,7 +56,7 @@ export const PLAY = Object.freeze({
       { at: 20.0, say: 'Back to the weave, and its levels.' },
     ]),
   ],
-});
+}, { microscope: EPISODE_FRAMES.microscope, chunk: EPISODE_FRAMES.chunk, ...PHONE }));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

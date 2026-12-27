@@ -9,6 +9,9 @@ import { tnt } from '../../core/geb/index.js';
 import { sceneOf, castOf } from './ep08-play.js';
 import { PROOFS as ALL } from './ep08-rigor.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
+import { rod, legs, pin } from './ep08-stand-c.js';
 
 const FRONT = (z, y, x, look, span, lx = 0) => ({ pos: [x, y, z], look: [lx, look, 0], span });
 
@@ -48,7 +51,9 @@ export function steps(n) {
 const STEP_RUNS = upto(21, 2).map((n) => steps(n));
 const TABLE = upto(10, 3).map((k) => ({ k, m: euclid(k), p: smallestPrime(euclid(k)) }));
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({stones: [[0,[-0.04,1.19,-0.22],9.6], [6.2,[-0.04,0.02,0],9.6]],mist: [[0,[-0.07,1.81,-0.07],9.2], [6.2,[-0.03,0.14,-0.02],9.2], [16.6,[0.04,2.31,-0.04],9.2], [21.8,[0.06,-0.39,0.07],9.2]],wheels: [[0,[-0.05,1.77,-0.06],10.4], [5.4,[-0.8,0.3,0],9.6]],every: [[0,[-0.07,1.77,-0.08],9.6], [6.2,[0.01,0.01,0.04],9.6]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d10',
   title: 'Numbers that hold still',
   scenes: [
@@ -111,7 +116,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, key: 'dv:d10:every', dur: 3.2, stagger: 0.5, lift: 0.8 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- props ---------------------------------------------------------------------------------------------------------
 const ROWN = 9; const STONE_X = (k) => -3.2 + k * 0.62; const FLOOR = -1.45;
@@ -127,8 +132,10 @@ const stones = {
     return [
       { id: 'row', kind: 'spheres', material: 'stone', ch: 1, points: upto(ROWN - 1).map((k) => [STONE_X(k), FLOOR + 0.16, 0.6]), radius: 0.16, g: 360 },
       { id: 'block', kind: 'spheres', material: 'stone', ch: 2, points: pts, radius: 0.09, g: 600 },
-      { id: 'stick', kind: 'bar', material: 'wood', ch: 1, a: [-3.5, 1.9, 0], b: [2.0, 1.9, 0], thick: 0.09, g: 220 },
-      { id: 'notches', kind: 'tubes', material: 'iron', ch: 1, paths: upto(ROWN - 1).map((k) => [[STONE_X(k), 1.72, 0.06], [STONE_X(k), 2.08, 0.06]]), thick: 0.02, g: 180 },
+      rod('stones-row-bed', [STONE_X(0), FLOOR + 0.004, 0.6], { ch: 1 }), rod('stones-block-bed', [pts[0][0], pts[0][1] - 0.086, pts[0][2]], { ch: 2 }),
+      { id: 'stones-stick-wood', kind: 'bar', material: 'wood', ch: 1, a: [-3.5, 1.9, 0], b: [2.0, 1.9, 0], thick: 0.09, g: 220 },
+      ...legs('stones-stick', { kind: 'bar', ch: 1, a: [-3.5, 1.9, 0], b: [2.0, 1.9, 0], thick: 0.09 }, { spread: 0.42, back: true, z: -0.135 }),
+      { id: 'stones-stick-notches', kind: 'tubes', material: 'iron', ch: 1, paths: upto(ROWN - 1).map((k) => [[STONE_X(k), 1.72, 0.06], [STONE_X(k), 2.08, 0.06]]), thick: 0.02, g: 180 },
     ];
   },
   labels(local, L, scene) {
@@ -152,13 +159,18 @@ const mist = {
       return [
         { id: 'pane', kind: 'slab', material: 'glass', ch: 1, pos: [-0.6, 1.5, -0.8], size: [4.0, 1.6, 0.06], g: 400 },
         { id: 'drops', kind: 'spheres', material: 'water', ch: 2, points: [[-2.0 + 0.5 * ease, 2.0 - 0.5 * ease, -0.7], [-1.0 - 0.5 * ease, 2.0 - 0.5 * ease, -0.7], [0.6, 1.9, -0.7]], radius: 0.24, g: 240 },
+        ...legs('mist-pane', { kind: 'slab', ch: 1, pos: [-0.6, 1.5, -0.8], size: [4.0, 1.6, 0.06] }, { back: true, spread: 0.4 }),
         { id: 'tiles', kind: 'spheres', material: 'ice', ch: 2, points: upto(9).map((k) => [-3.6 + k * 0.8, -0.6, 0.2]), radius: 0.18, g: 300 },
+        // the ice tiles rest on a thin iron rail on two rods
+        { id: 'mist-rail-bar', kind: 'bar', material: 'iron', tint: '#4a4440', ch: 2, g: 0, a: [-3.8, -0.8, 0.2], b: [3.8, -0.8, 0.2], thick: 0.02 },
+        rod('mist-rail-legL', [-3.75, -0.82, 0.2], { ch: 2 }), rod('mist-rail-legR', [3.75, -0.82, 0.2], { ch: 2 }),
         { id: 'cloud', kind: 'cloud', material: 'smoke', pos: [1.6, 1.9, -0.5], size: [1.6, 0.6, 0.4], g: 500 },
       ];
     }
     const out = [];
     upto(9).forEach((k) => { const lift = Math.min(1, Math.max(0, (local - 17 - k * 0.2) / 6)); out.push({ id: `bird${k}`, kind: 'dust', material: 'light', paths: [birdPath(-3.6 + k * 0.8 + lift * Math.sin(k) * 0.8, -0.6 + lift * (2.2 + (k % 3) * 0.7), 0.3 + 0.25 * lift)], thick: 0.05, g: 160 }); });
     out.push({ id: 'shore', kind: 'bar', material: 'stone', ch: 1, a: [-4.2, FLOOR + 0.05, 1.4], b: [4.2, FLOOR + 0.05, 1.4], thick: 0.08, g: 300 });
+    out.push(rod('mist-shore-bedL', [-3.8, FLOOR - 0.026, 1.4], { ch: 1 }), rod('mist-shore-bedR', [3.8, FLOOR - 0.026, 1.4], { ch: 1 }));
     return out;
   },
   labels(local, L, scene) {
@@ -183,6 +195,7 @@ const wheels = {
     ks.forEach((k) => {
       const cx = WHEEL_X[k]; const links = wrap(k, m, cx, cy); const left = m % k;
       out.push({ id: `w${n}-${k}`, kind: 'gear', material: 'brass', ch: 1, pos: [cx, cy, 0], radius: wheelR(k), teeth: k, thick: 0.2, angle: 0, g: 200 });
+      out.push(rod(`wheels-axle-w${n}k${k}`, [cx, cy, -0.132], { ch: 1 }));
       out.push({ id: `c${n}-${k}`, kind: 'tubes', material: 'iron', ch: 2, paths: links.slice(0, m - left).map(linkAround), thick: 0.012, g: Math.min(700, 18 * (m - left)) });
       if (left) out.push({ id: `x${n}-${k}`, kind: 'tubes', material: 'brass', ch: 2, paths: links.slice(m - left).map(linkAround), thick: 0.02, g: 40 });
     });
@@ -191,7 +204,7 @@ const wheels = {
   labels(local, L, scene) {
     const end = scene.dur - 0.8; const n = local < 20.6 ? 4 : 5; const m = euclid(n);
     const ks = n === 4 ? [2, 3, 4, 5] : [11];
-    ks.forEach((k) => L(`k${n}${k}`, `${k} teeth: ${m} = ${m / BigInt(k)}·${k} + ${m % BigInt(k)}`, [WHEEL_X[k], -1.05, 0], { size: 'xs', tone: m % BigInt(k) === 1n ? 'ember' : 'gold', alpha: fade(local, n === 4 ? 5.6 + (k - 2) * 0.6 : 21.4, n === 4 ? 6.2 + (k - 2) * 0.6 : 22.0, n === 4 ? 20.2 : end, n === 4 ? 20.6 : scene.dur) }));
+    ks.forEach((k) => L(`k${n}${k}`, `${k} teeth: ${m} = ${m / BigInt(k)}·${k} + ${m % BigInt(k)}`, [WHEEL_X[k], k === 3 || k === 5 ? -1.55 : -1.05, 0], { size: 'xs', tone: m % BigInt(k) === 1n ? 'ember' : 'gold', alpha: fade(local, n === 4 ? 5.6 + (k - 2) * 0.6 : 21.4, n === 4 ? 6.2 + (k - 2) * 0.6 : 22.0, n === 4 ? 20.2 : end, n === 4 ? 20.6 : scene.dur) }));
     L('m', `${n}! + 1 = ${m}`, [0, 2.3, 0], { size: 'md', tone: 'light', alpha: n === 4 ? fade(local, 1.0, 1.6, 20.2, 20.6) : fade(local, 21.2, 21.8, end, scene.dur) });
     const table = TABLE.map(({ k, m: x, p }) => `${k}!+1 = ${x}, least prime ${p}`);
     L('tab', table.slice(0, 4).join('   '), [0, -1.55, 0.5], { size: 'xs', tone: 'dim', alpha: fade(local, 26.6, 27.2, end, scene.dur) });
@@ -203,14 +216,15 @@ const every_ = {
     const out = [
       { id: 'wN', kind: 'gear', material: 'brass', ch: 1, pos: [-3.4, 0.9, 0], radius: 1.0, teeth: 16, thick: 0.25, angle: -0.08 * local, g: 600 },
       { id: 'wNt', kind: 'text', text: 'N', pos: [-3.4, 0.9, 0.2], height: 0.8, material: 'iron', ch: 3 },
+      rod('every-axle-wN', [-3.4, 0.9, -0.157], { ch: 1 }),
     ];
-    steps(4).forEach((_, j) => out.push({ id: `st${j}`, kind: 'disc', material: 'brass', ch: 2, pos: [-1.6 + j * 1.15, -0.5, 0.1], radius: 0.36, thick: 0.2, on: 16.0 + j * 0.6, g: 80 }));
+    steps(4).forEach((_, j) => { out.push({ id: `st${j}`, kind: 'disc', material: 'brass', ch: 2, pos: [-1.6 + j * 1.15, -0.5, 0.1], radius: 0.36, thick: 0.2, on: 16.0 + j * 0.6, g: 80 }); out.push(pin(`every-step${j}`, out.at(-1))); });
     steps(4).forEach((_, j) => out.push({ id: `sn${j}`, kind: 'text', text: String(j + 1), pos: [-1.6 + j * 1.15, -0.5, 0.25], height: 0.36, material: 'iron', ch: 3 }));
     return out;
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
-    steps(4).forEach((s, j) => L(`r${j}`, s.rule, [-1.6 + j * 1.15, -1.1, 0.2], { size: 'xs', tone: 'light', alpha: fade(local, 16.4 + j * 0.6, 17.0 + j * 0.6, end, scene.dur) }));
+    steps(4).forEach((s, j) => L(`r${j}`, s.rule, [-1.6 + j * 1.15, j === 5 ? 0.1 : j % 2 ? -1.55 : -1.1, 0.2], { size: 'xs', tone: 'light', alpha: fade(local, 16.4 + j * 0.6, 17.0 + j * 0.6, end, scene.dur) }));
     const runs = STEP_RUNS; const same = runs.every((r) => r.length === runs[0].length && r.every((s) => s.ok));
     L('runs', same ? `N = 2 … 21: ${runs[0].length} steps each time, every one true` : 'a step failed', [1.2, 1.9, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 21.4, 22.0, end, scene.dur) });
     L('gen', 'any N  ⟶  every N', [1.2, 1.2, 0], { size: 'md', tone: 'gold', alpha: fade(local, 11.0, 11.6, 15.4, 15.8) });

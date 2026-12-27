@@ -42,7 +42,8 @@ export function dominoPose(k, th) {
 export function netPaths(drop) {
   const lift = 3.2 * (1 - drop);
   const top = (x) => STACK_Y + 2 * PEBBLE_R * 0.98 * Math.max(0, Math.min(ROW.count - 1, (x - ROW.x0) / ROW.step)) + PEBBLE_R;
-  const ys = (x, z) => top(x) + 0.12 - 0.35 * (z / 0.8) ** 2 + lift;
+  // the middle thread lies on the top pebbles; the edges droop to the sand, never into it
+  const ys = (x, z) => Math.max(FLOOR_Y + 0.03, top(x) - PEBBLE_R + 0.02 - 0.35 * (z / 0.8) ** 2) + lift;
   const zs = Array.from({ length: NET.rows }, (_, r) => -0.8 + (1.6 * r) / (NET.rows - 1));
   const xs = Array.from({ length: NET.cols }, (_, c) => NET.x0 + ((NET.x1 - NET.x0) * c) / (NET.cols - 1));
   return [...zs.map((z) => xs.map((x) => [x, ys(x, z), z])), ...xs.map((x) => zs.map((z) => [x, ys(x, z), z]))];

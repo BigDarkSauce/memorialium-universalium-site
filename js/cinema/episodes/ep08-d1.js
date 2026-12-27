@@ -6,12 +6,15 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep08-film.js';
-import { sceneOf, castOf } from './ep08-play.js';
+import { sceneOf, castOf, FRAMES } from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
 import { PROOFS as ALL } from './ep08-rigor.js';
 
 const cam = (x = 0) => [{ at: 3, pos: [-7.0 + x, 2.0, 9.2], look: [0.8, -0.6, 0], span: 10 }, { at: 22, pos: [-6.2 + x, 2.4, 9.6], look: [1.0, -0.6, 0], span: 10 }];
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: the episode's frames for its scenes, and these for the dive's own
+const PHONE = Object.freeze({ ...FRAMES, lemma: [[0, [-0.4, -0.3, 0], 10.5]], comm: [[0, [-0.4, -0.3, 0], 10.5]] });
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d1',
   title: 'Addition commutes',
   scenes: [
@@ -55,7 +58,7 @@ export const PLAY = Object.freeze({
       { at: 15.4, say: 'Back to the episode.' },
     ]),
   ],
-});
+}, PHONE));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

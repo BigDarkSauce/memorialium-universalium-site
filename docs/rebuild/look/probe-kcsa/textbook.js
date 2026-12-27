@@ -23,12 +23,9 @@ export function place(book, r, y, t) {
 
 /** The rounded cross-section of one row across the plane, M points counter-clockwise in (r, t), starting at the front middle. */
 export function sectionOf(book, q, M = 32, f = RECIPE) {
-  const rl = q.r0; const rr = q.r1; const tc = book.tc ?? 0; const H = book.halfDepth; const tw = book.tanWedge;
-  const lo = (r) => faceAt(book, r, -1); const hi = (r) => faceAt(book, r, 1);
-  // the wedge's kinks are always vertices (clamped inside the row), so every row has the same corners and the loft has no seams
-  const clampK = (k) => Math.min(rr - 0.002, Math.max(rl + 0.002, k));
-  const kLo = clampK((H - tc) / tw); const kHi = clampK((H + tc) / tw);
-  const v = [[rl, lo(rl)], [kLo, lo(kLo)], [rr, lo(rr)], [rr, hi(rr)], [kHi, hi(kHi)], [rl, hi(rl)]];
+  const rl = q.r0; const rr = q.r1; const K = 10; // the same K samples along the back face and back along the front, in every row
+  const rs = Array.from({ length: K + 1 }, (_, i) => rl + ((rr - rl) * i) / K);
+  const v = [...rs.map((r) => [r, faceAt(book, r, -1)]), ...[...rs].reverse().map((r) => [r, faceAt(book, r, 1)])];
   // round the corners by corner cutting (Chaikin, each cut at most rho, then rho / 2, rho / 4): it varies smoothly as a kink nears an end
   // of its row, so neighbouring rows round alike and the loft shows no seams
   let loop = v;
@@ -36,7 +33,7 @@ export function sectionOf(book, q, M = 32, f = RECIPE) {
     const next = [];
     for (let i = 0; i < loop.length; i += 1) {
       const p = loop[i]; const q2 = loop[(i + 1) % loop.length]; const L = Math.hypot(q2[0] - p[0], q2[1] - p[1]); if (L < 1e-9) { next.push(p); continue; }
-      const d = Math.min(0.25 * L, f.rho * k) / L;
+      const d = Math.min(0.25 * L, f.rho * k) / L; // short sample edges cut little, long ones at most rho
       next.push([p[0] + (q2[0] - p[0]) * d, p[1] + (q2[1] - p[1]) * d], [q2[0] - (q2[0] - p[0]) * d, q2[1] - (q2[1] - p[1]) * d]);
     }
     loop = next;
@@ -52,9 +49,12 @@ export function sectionOf(book, q, M = 32, f = RECIPE) {
   return out;
 }
 
-function pushTri(sink, a, b, c, na, nb, nc, rgb, out) {
-  // wind each triangle so its face looks outwards (out: a point inside the body near it)
-  const fn = cross3(sub3(b, a), sub3(c, a)); const flip = dot3(fn, sub3(a, out)) < 0;
+function pushTri(sink, a, b, c, na, nb, nc, rgb, ref = null) {
+  // wind each triangle so its face looks outwards: along `ref` (the section's own outward direction) when given, else its vertex normals
+  // its vertex normals decide (the hull ink is pushed out along them, so face and normals must agree); only where they are nearly
+  // edge-on to the face does the section's own outward direction decide
+  const fn = cross3(sub3(b, a), sub3(c, a)); const ns = [na[0] + nb[0] + nc[0], na[1] + nb[1] + nc[1], na[2] + nb[2] + nc[2]];
+  const dn = dot3(norm3(fn), norm3(ns)); const flip = (Math.abs(dn) < 0.2 && ref ? dot3(fn, ref) : dn) < 0;
   const T = flip ? [[a, na], [c, nc], [b, nb]] : [[a, na], [b, nb], [c, nc]];
   for (const [p, nn] of T) { sink.p.push(p[0], p[1], p[2]); sink.n.push(nn[0], nn[1], nn[2]); sink.c.push(rgb[0], rgb[1], rgb[2]); }
 }
@@ -62,22 +62,40 @@ function pushTri(sink, a, b, c, na, nb, nc, rgb, out) {
 /** The body of one subunit: its rows lofted into one closed, round-edged solid. */
 export function bodyOf(book, sink, rgb, M = 32) {
   const rows = book.rows; if (rows.length < 2) return;
-  const rings = rows.map((q) => sectionOf(book, q, M).map(([r, t]) => place(book, r, q.y, t)));
-  const centres = rows.map((q) => { const m = (q.r0 + q.r1) / 2; return place(book, m, q.y, (faceAt(book, m, 1) + faceAt(book, m, -1)) / 2); });
+  // the rows, then at each end four more rings: the end section drawn in towards its middle in four steps (a quarter-round 0.065 nm
+  // high), so the body closes in a low round dome instead of a flat cap whose fan could fold over a skewed section
+  const base = rows.map((q) => ({ sec: sectionOf(book, q, M), y: q.y, q }));
+  // drawn in towards the section's own mid-line (not its centroid): r towards the row's middle, t towards the middle of the body at that
+  // r, so a skewed section shrinks without folding and the crown's fan never turns over
+  const mid = (r) => (faceAt(book, r, 1) + faceAt(book, r, -1)) / 2; const halfAt = (r) => Math.max(1e-3, (faceAt(book, r, 1) - faceAt(book, r, -1)) / 2);
+  const drawIn = (e, k, dy) => {
+    const rc = (e.q.r0 + e.q.r1) / 2;
+    return { q: e.q, y: e.y + dy, sec: e.sec.map(([r, t]) => { const rq = Math.min(e.q.r1, Math.max(e.q.r0, r)); const sgn = Math.max(-1, Math.min(1, (t - mid(rq)) / halfAt(rq))); const r2 = rc + (r - rc) * k; return [r2, mid(r2) + sgn * halfAt(r2) * k]; }) };
+  };
+  const first = base[0]; const last = base[base.length - 1];
+  const DOME = [[0.9, 0.025], [0.7, 0.045], [0.45, 0.058], [0.15, 0.064]]; // a quarter-round of height 0.065 nm over the end section
+  const all = [...[...DOME].reverse().map(([k, dy]) => drawIn(first, k, -dy)), ...base, ...DOME.map(([k, dy]) => drawIn(last, k, dy))];
+  const secs = all.map((e) => e.sec);
+  const rings = all.map((e) => e.sec.map(([r, t]) => place(book, r, e.y, t)));
+  // the section's own outward normal (its loop runs counter-clockwise in (r, t)), carried into the frame: it decides which way is out
+  const c = Math.cos(book.phi); const s = Math.sin(book.phi);
+  const out2 = (sec, k) => { const a = sec[(k - 1 + M) % M]; const b = sec[(k + 1) % M]; const nr = b[1] - a[1]; const nt = -(b[0] - a[0]); return [nr * c - nt * s, 0, nr * s + nt * c]; };
   const J = rings.length;
   const normalAt = (j, k) => {
-    const P = rings[j][k]; const tr = sub3(rings[j][(k + 1) % M], rings[j][(k - 1 + M) % M]); const tc = sub3(rings[Math.min(J - 1, j + 1)][k], rings[Math.max(0, j - 1)][k]);
-    let nn = norm3(cross3(tr, tc)); if (dot3(nn, sub3(P, centres[j])) < 0) nn = nn.map((x) => -x); return nn;
+    const tr = sub3(rings[j][(k + 1) % M], rings[j][(k - 1 + M) % M]); const tc = sub3(rings[Math.min(J - 1, j + 1)][k], rings[Math.max(0, j - 1)][k]);
+    let nn = norm3(cross3(tr, tc)); if (dot3(nn, out2(secs[j], k)) < 0) nn = nn.map((x) => -x);
+    if (j === 0 || j === J - 1) nn = norm3([nn[0] * 0.3, j === 0 ? -1 : 1, nn[2] * 0.3]); // the dome's crown looks up (or down)
+    return nn;
   };
   const N = rings.map((ring, j) => ring.map((_, k) => normalAt(j, k)));
   for (let j = 0; j < J - 1; j += 1) for (let k = 0; k < M; k += 1) {
-    const k1 = (k + 1) % M; const a = rings[j][k]; const b = rings[j][k1]; const c = rings[j + 1][k]; const d = rings[j + 1][k1];
-    const inside = centres[j].map((v, i) => (v + centres[j + 1][i]) / 2);
-    pushTri(sink, a, b, c, N[j][k], N[j][k1], N[j + 1][k], rgb, inside); pushTri(sink, b, d, c, N[j][k1], N[j + 1][k1], N[j + 1][k], rgb, inside);
+    const k1 = (k + 1) % M; const a = rings[j][k]; const b = rings[j][k1]; const cc = rings[j + 1][k]; const d = rings[j + 1][k1];
+    const o = out2(secs[j], k); const lift = j < DOME.length ? -3 : j >= J - 1 - DOME.length ? 3 : 0; const ref = [o[0], lift * Math.hypot(o[0], o[2]), o[2]];
+    pushTri(sink, a, b, cc, N[j][k], N[j][k1], N[j + 1][k], rgb, ref); pushTri(sink, b, d, cc, N[j][k1], N[j + 1][k1], N[j + 1][k], rgb, ref);
   }
   for (const [j, sgn] of [[0, -1], [J - 1, 1]]) { // flat caps on the first and last rows (tiny: the drawing's corners are round there)
-    const c = centres[j]; const nn = [0, sgn, 0]; const inside = [c[0], c[1] - sgn * 0.05, c[2]];
-    for (let k = 0; k < M; k += 1) pushTri(sink, c, rings[j][k], rings[j][(k + 1) % M], nn, nn, nn, rgb, inside);
+    const ring = rings[j]; const e = all[j]; const rc = (e.q.r0 + e.q.r1) / 2; const ctr = place(book, rc, e.y, mid(rc)); const nn = [0, sgn, 0];
+    for (let k = 0; k < M; k += 1) pushTri(sink, ctr, ring[k], ring[(k + 1) % M], nn, nn, nn, rgb);
   }
 }
 

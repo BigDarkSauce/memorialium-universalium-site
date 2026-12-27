@@ -9,6 +9,9 @@ import { tnt } from '../../core/geb/index.js';
 import { compile } from '../../core/geb/tnt-cinema.js';
 import { sceneOf } from './ep08-play.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
+import { rod, legs, foot } from './ep08-stand-c.js';
 
 const FRONT = (z, y, x, look, span, lx = 0) => ({ pos: [x, y, z], look: [lx, look, 0], span });
 const truth = (f, top = 20) => compile(f)({}, () => top);
@@ -44,7 +47,9 @@ export const POSTULATE = '∀a:~Sa=0';
 export const rectangle = (n) => { for (let r = 2; r * r <= n; r += 1) if (n % r === 0) return [r, n / r]; return null; };
 export const EDITS = Object.freeze([[1, 14], [1, 17], [1, 19], [2, 14], [2, 17]]);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({entrance: [[0,[-3.8,1.0,0],5.0], [11.6,[0.2,0.8,0],9.8]],assay: [[0,[-0.05,1.75,-0.1],9], [4.8,[0,1.6,0],8.6]],flute: [[0,[-0.04,1.84,-0.03],9.4], [6.2,[0,0.28,0.02],9.4]],edits: [[0,[-0.01,1.85,-0.06],9.4], [6.9,[0.02,-0.02,0.05],9.4], [23.4,[-0.04,-0.93,0.08],9.4]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d11',
   title: 'The Magnificrab I: coins and flute',
   scenes: [
@@ -107,7 +112,7 @@ export const PLAY = Object.freeze({
       shots: [...EDITS.map((_, k) => ({ at: k === 0 ? 0.4 : 2.0 + k * 3.6, key: `dv:d11:edit:${k}`, dur: k ? 0.6 : 3.0, stagger: k ? 0.2 : 0.5, lift: k ? 0.3 : 0.8 })), { at: 21.2, key: 'dv:d11:rhythm', dur: 1.6, stagger: 0.4, lift: 0.6 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- props ---------------------------------------------------------------------------------------------------------
 const B = 0.5;
@@ -119,14 +124,20 @@ const entrance = {
   props(local, key) {
     const v = key.split(':').at(-1);
     const ladder = [
-      { id: 'rl', kind: 'bar', material: 'iron', ch: 1, a: [-4.6, -1.45, -0.3], b: [-4.0, 3.4, -0.3], thick: 0.05, g: 220 },
-      { id: 'rr', kind: 'bar', material: 'iron', ch: 1, a: [-3.6, -1.45, -0.3], b: [-3.0, 3.4, -0.3], thick: 0.05, g: 220 },
-      { id: 'rungs', kind: 'tubes', material: 'iron', ch: 1, paths: upto(18).map((k) => { const u = (k + 1) / 20; return [[-4.6 + 0.6 * u, -1.45 + 4.85 * u, -0.3], [-3.6 + 0.6 * u, -1.45 + 4.85 * u, -0.3]]; }), thick: 0.025, g: 360 },
+      { id: 'entrance-ladder-rl', kind: 'bar', material: 'iron', ch: 1, a: [-4.6, -1.45, -0.3], b: [-4.0, 3.4, -0.3], thick: 0.05, g: 220 },
+      { id: 'entrance-ladder-rr', kind: 'bar', material: 'iron', ch: 1, a: [-3.6, -1.45, -0.3], b: [-3.0, 3.4, -0.3], thick: 0.05, g: 220 },
+      rod('entrance-ladder-footL', [-4.6, -1.47, -0.3], { ch: 1 }), rod('entrance-ladder-footR', [-3.6, -1.47, -0.3], { ch: 1 }),
+      { id: 'entrance-ladder-rungs', kind: 'tubes', material: 'iron', ch: 1, paths: upto(18).map((k) => { const u = (k + 1) / 20; return [[-4.6 + 0.6 * u, -1.45 + 4.85 * u, -0.3], [-3.6 + 0.6 * u, -1.45 + 4.85 * u, -0.3]]; }), thick: 0.025, g: 360 },
     ];
-    if (v === 'name') return [...ladder, ...typeLetters(NAME, 1.2)];
-    if (v === 'reversed') return [...ladder, ...typeLetters(NAME, 1.2, upto(NAME.length - 1).map((j) => NAME.length - 1 - j))];
+    // the row of type stands on two thin rods behind its end letters
+    const typeRods = [-1, 1].map((s) => rod(`entrance-type-rod${s < 0 ? 'L' : 'R'}`, [s * ((NAME.length - 1) / 2) * B, 1.14, -0.146], { ch: 2 }));
+    if (v === 'name') return [...ladder, ...typeLetters(NAME, 1.2), ...typeRods];
+    if (v === 'reversed') return [...ladder, ...typeLetters(NAME, 1.2, upto(NAME.length - 1).map((j) => NAME.length - 1 - j)), ...typeRods];
     return [...ladder,
       { id: 'plate', kind: 'slab', material: 'iron', ch: 2, pos: [0.6, 1.2, -0.1], size: [3.0, 1.0, 0.1], g: 300 },
+      ...legs('entrance-plate', { kind: 'slab', ch: 2, pos: [0.6, 1.2, -0.1], size: [3.0, 1.0, 0.1] }, { back: true }),
+      ...foot('entrance-cubesA', { kind: 'slab', ch: 1, pos: [2.9, -1.45 + 0.5, 0], size: [1.0, 1.0, 1.0] }),
+      ...foot('entrance-cubesB', { kind: 'slab', ch: 1, pos: [4.0, -1.45 + 0.45, 0], size: [0.9, 0.9, 0.9] }),
       { id: 'plateT', kind: 'text', text: String(TAXI3.n), pos: [0.6, 1.2, 0.06], height: 0.7, material: 'gold', ch: 3 },
       { id: 'cubesA', kind: 'slab', material: 'stone', ch: 1, pos: [2.9, -1.45 + 0.5, 0], size: [1.0, 1.0, 1.0], g: 200 },
       { id: 'cubesB', kind: 'slab', material: 'stone', ch: 1, pos: [4.0, -1.45 + 0.45, 0], size: [0.9, 0.9, 0.9], g: 200 }];
@@ -148,19 +159,24 @@ const assay = {
     const dy = 1.6 * Math.sin(tilt);
     return [
       { id: 'post', kind: 'bar', material: 'brass', ch: 1, a: [0, -1.45, -0.1], b: [0, 1.9, -0.1], thick: 0.07, g: 220 },
+      rod('assay-post-foot', [0, -1.47, -0.1], { ch: 1 }),
+      // each pan hangs from its end of the beam on two thin cords
+      ...[[-1.6, 1.9 + dy, PANS[0][1] + dy], [1.6, 1.9 - dy, PANS[1][1] - dy]].flatMap(([x, top, rim], i) => [-1, 1].map((s) => ({ id: `assay-cord-${i ? 'R' : 'L'}${s < 0 ? 0 : 1}`, kind: 'bar', material: 'iron', tint: '#4a4440', ch: 1, g: 0, a: [x, top - 0.04, 0], b: [x + s * 0.72, rim + 0.01, 0], thick: 0.012 }))),
       { id: 'beam', kind: 'bar', material: 'brass', ch: 1, a: [-1.6, 1.9 + dy, 0], b: [1.6, 1.9 - dy, 0], thick: 0.05, g: 220 },
       { id: 'panL', kind: 'bowl', material: 'brass', ch: 1, pos: [PANS[0][0], PANS[0][1] + dy, 0], radius: 0.75, depth: 0.22, g: 260 },
       { id: 'panR', kind: 'bowl', material: 'brass', ch: 1, pos: [PANS[1][0], PANS[1][1] - dy, 0], radius: 0.75, depth: 0.22, g: 260 },
-      { id: 'coins', kind: 'disc', material: 'gold', ch: 2, pos: [PANS[0][0], PANS[0][1] + dy + 0.05, 0], rot: [-Math.PI / 2, 0, 0], radius: 0.38, thick: 0.12, g: 180 },
+      { id: 'coins', kind: 'disc', material: 'gold', ch: 2, pos: [PANS[0][0], PANS[0][1] + dy - 0.12, 0], rot: [-Math.PI / 2, 0, 0], radius: 0.38, thick: 0.12, g: 180 },
       ...COINS.map((c, j) => ({ id: `coin${j}`, kind: 'disc', material: 'gold', ch: 2, pos: [-3.6 + j * 3.6, 2.75, 0.2], radius: 0.42, thick: 0.1, on: 4.8 + j * 5.2, g: 120 })),
+      // each coin stands on a thin rod behind it (the middle one on the balance's post)
+      ...COINS.map((c, j) => rod(`assay-coinrod-${j}`, [-3.6 + j * 3.6, 2.6, j === 1 ? 0.1 : 0.128], { ch: 2, on: 4.8 + j * 5.2 }, j === 1 ? { floorY: 1.9 } : {})),
     ];
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
     COINS.forEach((c, j) => {
       L(`cr${j}`, c.crest, [-3.6 + j * 3.6, 2.75, 0.4], { size: 'xs', tone: 'dim', alpha: fade(local, 5.2 + j * 5.2, 5.8 + j * 5.2, end, scene.dur) });
-      L(`cl${j}`, c.claim, [-3.6 + j * 3.6, 2.1, 0.4], { size: 'xs', tone: 'light', alpha: fade(local, 5.6 + j * 5.2, 6.2 + j * 5.2, end, scene.dur) });
-      L(`ck${j}`, `✓ ${c.check}`, [-3.6 + j * 3.6, 1.7, 0.4], { size: 'xs', tone: 'gold', alpha: fade(local, 6.4 + j * 5.2, 7.0 + j * 5.2, end, scene.dur) });
+      L(`cl${j}`, c.claim, [-3.6 + j * 3.6, j === 1 ? 1.25 : 2.1, 0.4], { size: 'xs', tone: 'light', alpha: fade(local, 5.6 + j * 5.2, 6.2 + j * 5.2, end, scene.dur) });
+      L(`ck${j}`, `✓ ${c.check}`, [-3.6 + j * 3.6, j === 1 ? 0.85 : 1.7, 0.4], { size: 'xs', tone: 'gold', alpha: fade(local, 6.4 + j * 5.2, 7.0 + j * 5.2, end, scene.dur) });
     });
     L('odds', `odds 1 : 10,000 charlatans vs 1 : 1,000,000 geniuses; a charlatan right every time 1 in 1,000: genius ${posteriorGenius()} to 1`, [0, -1.75, 0.5], { size: 'xs', tone: 'gold', alpha: fade(local, 25.8, 26.4, end, scene.dur) });
   },
@@ -175,13 +191,17 @@ const flute = {
     const n = v === 'p14' ? 14 : 13;
     const out = [
       { id: 'flute', kind: 'bar', material: 'brass', ch: 1, a: [-4.0, 2.55, -0.2], b: [4.0, 2.35, -0.2], thick: 0.11, g: 400 },
+      ...legs('flute-flute', { kind: 'bar', ch: 1, a: [-4.0, 2.55, -0.2], b: [4.0, 2.35, -0.2], thick: 0.11 }, { back: true, spread: 0.42 }),
       { id: 'card', kind: 'slab', material: 'chalk', ch: 2, pos: [0, 1.6, -0.2], size: [7.4, 0.8, 0.06], g: 350 },
+      ...legs('flute-card', { kind: 'slab', ch: 2, pos: [0, 1.6, -0.2], size: [7.4, 0.8, 0.06] }, { back: true, spread: 0.36 }),
       { id: `s-${v}`, kind: 'text', text: str, pos: [0, 1.6, -0.08], height: str.length > 20 ? 0.32 : 0.5, material: 'iron', ch: 3 },
     ];
     if (v !== 'sheet') {
-      out.push({ id: `tally${n}`, kind: 'bar', material: 'wood', ch: 1, a: [-3.6, 0.55, 0], b: [-3.6 + 0.25 * n + 0.3, 0.55, 0], thick: 0.08, g: 200 });
-      out.push({ id: `notch${n}`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(n - 1).map((k) => [[-3.4 + k * 0.25, 0.38, 0.06], [-3.4 + k * 0.25, 0.72, 0.06]]), thick: 0.018, g: 260 });
+      out.push({ id: `flute-tally${n}-wood`, kind: 'bar', material: 'wood', ch: 1, a: [-3.6, 0.55, 0], b: [-3.6 + 0.25 * n + 0.3, 0.55, 0], thick: 0.08, g: 200 });
+      out.push(...legs(`flute-tally${n}`, out.at(-1), { back: true, spread: 0.4 }));
+      out.push({ id: `flute-tally${n}-notch`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(n - 1).map((k) => [[-3.4 + k * 0.25, 0.38, 0.06], [-3.4 + k * 0.25, 0.72, 0.06]]), thick: 0.018, g: 260 });
       out.push({ id: `peb${n}`, kind: 'spheres', material: 'stone', ch: 2, points: pebbles(n), radius: PEB, g: 420 });
+      const p0 = pebbles(n)[0]; out.push(rod(`flute-peb${n}-bed`, [p0[0], p0[1] - PEB + 0.004, p0[2]], { ch: 2 }));
       if (n === 13) out.push({ id: 'motes', kind: 'cloud', material: 'pollen', pos: [0, 0.2, 0.6], size: [7, 1.6, 0.4], g: 300 });
     }
     return out;
@@ -204,15 +224,18 @@ const editProps = {
       const sq = (n, cx) => upto(n * n - 1).map((k) => [cx + ((k % n) - (n - 1) / 2) * 0.32, -1.25 + Math.floor(k / n) * 0.32, 0]);
       return [{ id: 'r3', kind: 'spheres', material: 'stone', ch: 1, points: sq(3, -3.2), radius: 0.13, g: 200 },
         { id: 'r4', kind: 'spheres', material: 'stone', ch: 1, points: sq(4, -0.9), radius: 0.13, g: 300 },
-        { id: 'r5', kind: 'spheres', material: 'gold', ch: 2, points: sq(5, 2.3), radius: 0.13, g: 400 }];
+        { id: 'r5', kind: 'spheres', material: 'gold', ch: 2, points: sq(5, 2.3), radius: 0.13, g: 400 },
+        ...[[3, -3.2, 1], [4, -0.9, 1], [5, 2.3, 2]].map(([n, cx, ch]) => rod(`edits-r${n}-bed`, [sq(n, cx)[0][0], -1.25 - 0.06, 0], { ch }))];
     }
     const k = Number(v); const [t, n] = EDITS[k]; const s = piece(t, n); const ok = truth(s);
     const fall = 1 - Math.min(1, Math.max(0, (local - (k === 0 ? 3.4 : 2.0 + k * 3.6 + 0.6)) / 0.8));
     const th = ok ? 0 : (Math.PI / 2 - 0.12) * (1 - fall * 0);
     const c = Math.cos(th); const sn = Math.sin(th);
+    const dom = { id: `dom${ok ? 'u' : 'f'}`, kind: 'slab', material: 'stone', ch: 2, pos: [DOM.x + (DOM.h / 2) * sn, -1.45 + (DOM.h / 2) * c + (DOM.w / 2) * sn, 0], rot: [0, 0, -th], size: [DOM.w, DOM.h, 0.7], g: 200 };
     return [
       { id: 'card', kind: 'slab', material: 'chalk', ch: 1, pos: [-0.8, 1.6, -0.2], size: [7.0, 0.8, 0.06], g: 350 },
-      { id: `dom${ok ? 'u' : 'f'}`, kind: 'slab', material: 'stone', ch: 2, pos: [DOM.x + (DOM.h / 2) * sn, -1.45 + (DOM.h / 2) * c + (DOM.w / 2) * sn, 0], rot: [0, 0, -th], size: [DOM.w, DOM.h, 0.7], g: 200 },
+      ...legs('edits-card', { kind: 'slab', ch: 1, pos: [-0.8, 1.6, -0.2], size: [7.0, 0.8, 0.06] }, { back: true, spread: 0.36 }),
+      dom, ...foot(`edits-${dom.id}`, dom),
     ];
   },
   labels(local, L, scene) {

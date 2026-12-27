@@ -4,6 +4,7 @@
  * asks tick(dt) each animation frame and redraws the stage when the time moved.
  *
  *   createPlayer(root, { episode, cast?, deeper?, onDeeper(d), onHold(id), onEnd(), onChange(), onNames(height) }) ->
+ *   structures: the film's real structures ([{ scene, probe, view, title }], ../core/cinema/structures.js); an "In 3D" chip calls onStructure(s).
  *   deeper: the episode's deep dives ([{ id, title, scene }]); while a scene that has one plays, a "Go deeper" chip offers it.
  *   cast: the station's metaphor cast (js/cinema/palettes.js); a scene that plays a part shows a quiet tag naming the
  *   anchor and what it stands for ("granite · the axiom MI"), so the analogy is said once, plainly, then acted.
@@ -13,6 +14,7 @@
  */
 import { clock, timeline } from '../core/cinema/index.js';
 import { span } from '../core/cinema/timeline.js';
+import { structuresByScene } from '../core/cinema/structures.js';
 
 export const SPEEDS = Object.freeze([0.25, 0.5, 0.75, 1, 1.25, 1.5, 2]);
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI'];
@@ -27,7 +29,7 @@ function el(tag, cls, attrs = {}) {
 
 const typing = (t) => t instanceof HTMLElement && (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['range', 'button', 'checkbox'].includes(t.type)));
 
-export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper = () => {}, onHold = () => {}, onEnd = () => {}, onChange = () => {}, onNames = () => {}, read = (t) => t }) {
+export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper = () => {}, structures = [], onStructure = () => {}, onHold = () => {}, onEnd = () => {}, onChange = () => {}, onNames = () => {}, read = (t) => t }) {
   const ep = episode.ep;
   let cardShown = 0; // how far the chapter card is up (0 to 1): a model note waits under it
   let c = clock.start(); let lastHeld = null; let ended = false;
@@ -49,6 +51,9 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
   const deep = el('div', 'cine-deeper', { role: 'group', 'aria-label': 'Go deeper' });
   const deepOf = new Map();
   for (const d of deeper) deepOf.set(d.scene, [...(deepOf.get(d.scene) ?? []), d]);
+  const real3d = structuresByScene(structures, ep.scenes.map((s) => s.id));
+  /** One chip of the scene: a dive ("Go deeper") or a real structure ("In 3D"). */
+  const chip = (kick, name, tipText, go, cls = '') => { const b = el('button', `cine-deeper__btn${cls}`, { type: 'button', title: tipText }); b.append(el('span', 'cine-deeper__k', { text: kick }), el('span', 'cine-deeper__t', { text: name })); b.addEventListener('click', go); return b; };
   let deepShown = '';
   /** The cards and the model note stay below the object names, however many lines these take (0 while the player is hidden). */
   const measureNames = () => { const h = anchor.textContent ? anchor.offsetHeight : 0; deep.style.setProperty('--cine-names-h', `${h}px`); onNames(h); };
@@ -105,7 +110,7 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
   scrub.addEventListener('input', () => seek(Number(scrub.value)));
 
   function onKey(e) {
-    if (root.hidden || typing(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (root.hidden || root.closest('[inert]') || typing(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target instanceof Element && e.target.closest('.cine-hold, .cine-panel')) return;
     const k = e.key; let done = true;
     if (k === ' ') toggle();
@@ -151,13 +156,14 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
       if (anchor.textContent !== txt) anchor.textContent = txt;
       anchor.style.opacity = String(span(local, 1.0, 2.0) * (1 - span(local, scene.dur - 1.0, scene.dur)));
     } else { anchor.style.opacity = '0'; anchor.textContent = ''; }
-    const dives = deepOf.get(scene.id) ?? [];
+    const dives = deepOf.get(scene.id) ?? []; const solids = real3d.get(scene.id) ?? []; const chips = dives.length + solids.length;
     if (deepShown !== scene.id) {
       measureNames();
       deepShown = scene.id; deep.replaceChildren();
-      for (const d of dives) { const b = el('button', 'cine-deeper__btn', { type: 'button', title: d.blurb ?? d.title }); b.append(el('span', 'cine-deeper__k', { text: 'Go deeper' }), el('span', 'cine-deeper__t', { text: d.title })); b.addEventListener('click', () => onDeeper(d)); deep.append(b); }
+      for (const d of dives) deep.append(chip('Go deeper', d.title, d.blurb ?? d.title, () => onDeeper(d)));
+      for (const s of solids) deep.append(chip('In 3D', s.title, `${s.title}: the real structure, to turn and take apart`, () => onStructure(s), ' cine-deeper__btn--3d'));
     }
-    deep.hidden = !dives.length; deep.style.opacity = String(dives.length ? span(local, 1.2, 2.2) : 0);
+    deep.hidden = !chips; deep.style.opacity = String(chips ? span(local, 1.2, 2.2) : 0);
     title.textContent = scene.title;
     card.style.opacity = String(ca); card.hidden = ca < 0.01; cardShown = ca;
     heldNote.hidden = !c.held;

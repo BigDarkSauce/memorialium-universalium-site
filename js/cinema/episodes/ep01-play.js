@@ -122,7 +122,7 @@ export const PLAY = Object.freeze({
         { at: 18.6, say: 'Ring after ring: 2 strings, then 3, then 5, then 14.' },
         { at: 22.6, say: 'MU is not among them. Not yet, at least.' },
       ],
-      camera: phonedAt([{ at: 3.2, pos: [0, 4.6, 8.8], look: [0, 0, 2.4], span: 6 }, { at: 8.5, pos: [1.0, 5.4, 8.8], look: [0, 0, 1.6], span: 7.5 }, { at: 13.5, pos: [-1.6, 8.2, 11.2], look: [0, 0, -0.2], span: 13 }, { at: 19, pos: [0.4, 10.4, 12.8], look: [0, 0, -1.0], span: 12.5 }, { at: 26, pos: [2.4, 11.4, 14.0], look: [0, 0, -1.0], span: 13 }], [[0, [-0.9, 0, 2.2], 3.9], [7.4, [-1.7, 0, 1.6], 5.6], [14.4, [0, 0, 0.4], 13.2]]),
+      camera: phonedAt([{ at: 3.2, pos: [0, 4.6, 8.8], look: [0, 0, 2.4], span: 6 }, { at: 8.5, pos: [1.0, 5.4, 8.8], look: [0, 0, 1.6], span: 7.5 }, { at: 13.5, pos: [-1.6, 8.2, 11.2], look: [0, 0, -0.2], span: 13 }, { at: 19, pos: [0.4, 10.4, 12.8], look: [0, 0, -1.0], span: 12.5 }, { at: 26, pos: [2.4, 11.4, 14.0], look: [0, 0, -1.0], span: 13 }], [[0, [-0.9, 0, 2.2], 3.9], [7.4, [-1.7, 0, 1.6], 5.6], [14.4, [-0.5, 0, 0.7], 14]]),
       shots: [{ at: 0.5, key: 'tree:0', dur: 2.6, lift: 0.6, stagger: 0.3, size: 9 }, { at: 3.6, key: 'tree:1', dur: 2.6, stagger: 0.25 }, { at: 8.2, key: 'tree:2', dur: 2.8, stagger: 0.25 }, { at: 13.2, key: 'tree:3', dur: 2.8, stagger: 0.25 }, { at: 18.4, key: 'tree:4', dur: 3.2, stagger: 0.3, size: 9 }],
     },
     {

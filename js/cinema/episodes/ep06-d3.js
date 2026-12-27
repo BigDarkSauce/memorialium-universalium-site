@@ -147,7 +147,8 @@ function screw(l) {
     { kind: 'spheres', material: 'brass', channel: 2, points: Array.from({ length: 13 }, (_, k) => notchAt(k)), radius: 0.07, g: 160 },
     { kind: 'spheres', material: 'glass', channel: 2, points: [bead], radius: 0.13, g: 60 },
     { kind: 'spheres', material: 'gold', channel: 2, points: [shade], radius: 0.11, g: 40 },
-    ...Array.from({ length: 6 }, (_, k) => ({ kind: 'text', text: perTonos(k).key, pos: lerp3(floorAt(k), [AX[0], -1.86, AX[2]], -0.3), rot: [-Math.PI / 2, 0, 0], height: 0.32, font: 'serif', material: 'gold', channel: 3 })),
+    // the key names, in gold, lean up from the floor half way to upright, so they read from the side and from above
+    ...Array.from({ length: 6 }, (_, k) => ({ kind: 'text', text: perTonos(k).key, pos: lerp3(floorAt(k), [AX[0], -1.86, AX[2]], -0.3).map((x, d) => (d === 1 ? -1.92 + 0.16 * Math.SQRT1_2 : x)), rot: [-Math.PI * 0.25, 0, 0], height: 0.32, font: 'serif', material: 'gold', channel: 3 })),
     { kind: 'tubes', material: 'chalk', channel: 1, paths: [Array.from({ length: 7 }, (_, k) => floorAt(k).map((x, d) => (d === 1 ? -1.9 : x)))], thick: 0.025, g: 200 },
     { kind: 'cloud', material: 'light', body: false, g: 140, k: 1.1, points: (j) => [AX[0] + 1.6 + (((j * 0.618) % 1) - 0.5) * 0.18, 3.3 + (((j * 0.7548) % 1) - 0.5) * 0.12, AX[2] + (((j * 0.5698) % 1) - 0.5) * 0.18] },
     ...board([2.55, 0.6, 0], ['C D E F# G# A# C', 'each step +2', '6 × 2 = 12: an octave'], { h: 0.25, font: 'mono', ink: 'gold', pad: 0.5 }),
@@ -225,7 +226,7 @@ export const PLAY = Object.freeze(opened({
         { at: 26.4, say: 'Bach wished the king\'s glory to rise with the modulation.' },
         { at: 31.0, say: 'A true return matches every note; a likeness, only a few.' },
       ],
-      camera: phonedAt([at(0, [0.2, 0.4, 10.4], [0, 0.2, 0]), at(12, [-0.6, 0.6, 9.6], [-0.8, 0.0, 0]), at(15, [-1.7, 7.4, 2.4], [-1.7, -1.8, 0.2], 6), at(20, [-1.7, 7.4, 2.4], [-1.7, -1.8, 0.2], 6), at(24, [0.4, 0.6, 10.4], [0, 0.2, 0]), at(34, [1.2, 1.6, 9.8], [0.3, 0.0, 0])], [[0, [-1.7, 1.0, 0.2], 4.4], [16.6, [-1.7, -1.8, 0.2], 4.4], [21.8, [-1.7, 1.0, 0.2], 4.4]]),
+      camera: phonedAt([at(0, [0.2, 0.4, 10.4], [0, 0.2, 0]), at(12, [-0.6, 0.6, 9.6], [-0.8, 0.0, 0]), at(15, [-1.7, 7.4, 2.4], [-1.7, -1.8, 0.2], 6), at(20, [-1.7, 7.4, 2.4], [-1.7, -1.8, 0.2], 6), at(24, [0.4, 0.6, 10.4], [0, 0.2, 0]), at(34, [1.2, 1.6, 9.8], [0.3, 0.0, 0])], [[0, [-1.7, 0.6, 0.2], 4.4], [16.6, [-1.7, -1.8, 0.2], 4.4], [21.8, [-1.7, 0.6, 0.2], 4.4]]),
       shots: [{ at: 0.3, dur: 2.6, lift: 0.7, stagger: 0.4 }],
     },
   ],

@@ -116,7 +116,7 @@ const gx = (k) => GAUGE.a[0] + (GAUGE.b[0] - GAUGE.a[0]) * (k / 24);
 function hidden(l) {
   const found = span(l, 10.8, 13.0);
   return [
-    ...cloth(l, 0.15 + 0.85 * found).map((p) => (p.kind === 'text' && p.font === 'serif' && p.height < 0.17 ? { ...p, to: 1 } : p)),
+    ...cloth(l, 0.15 + 0.85 * found).map((p) => (p.kind === 'text' && p.font === 'serif' && p.height < 0.17 ? { ...p, to: 1, height: 0.16 } : p)), // rows a little taller here, to read on a phone
     { kind: 'text', text: 'ACROSTIC', pos: [-1.6 + 1.0 * span(l, 1.0, 4.0), 3.15, 0.3], height: 0.42, font: 'serif', material: 'gold', channel: 3, to: 1 },
     { kind: 'text', text: 'CONTRAPUNCTUS', pos: [1.6 - 1.0 * span(l, 1.0, 4.0), 2.65, 0.3], height: 0.42, font: 'serif', material: 'gold', channel: 3, to: 1 },
     { kind: 'text', text: 'CONTRACROSTIPUNCTUS', pos: [0, 2.9, 0.3], height: 0.46, font: 'serif', material: 'gold', channel: 3, from: 1 },
@@ -190,7 +190,7 @@ export const PLAY = Object.freeze(opened({
         { at: 21.2, say: 'Shuffle these rows a thousand times: chance spells five letters at most.' },
         { at: 26.4, say: 'Twenty-four apt letters are far beyond chance; one short word is not.' },
       ],
-      camera: phonedAt([at(2.5, [0, 2.0, 8.8], [0, 2.0, 0], 8), at(10, [0.4, 0.4, 10.6], [0.2, 0.2, 0]), at(20, [0.2, -0.6, 9.6], [0, -1.2, 0]), at(32, [0, 0.2, 10.6], [0, 0.0, 0])], [[0, [-0.05, 1.3, 0], 7.4], [6.2, [-0.55, 1.3, 0], 6.5], [11.4, [-0.95, 1.3, 0], 7.1], [16.6, [-0.2, 0.9, 0], 8.1]]),
+      camera: phonedAt([at(2.5, [0, 2.0, 8.8], [0, 2.0, 0], 8), at(10, [0.4, 0.4, 10.6], [0.2, 0.2, 0]), at(20, [0.2, -0.6, 9.6], [0, -1.2, 0]), at(32, [0, 0.2, 10.6], [0, 0.0, 0])], [[0, [-0.05, 1.3, 0], 6.9], [6.2, [-0.55, 1.3, 0], 6.5], [11.4, [-0.95, 1.3, 0], 6.8], [16.6, [-0.2, 0.9, 0], 8.1]]),
       shots: [{ at: 0.3, dur: 3.0, lift: 0.7, stagger: 0.5 }, { at: 16.0, dur: 1.6, lift: 0.3, stagger: 0.3 }],
     },
   ],

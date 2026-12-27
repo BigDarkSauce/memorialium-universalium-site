@@ -12,6 +12,7 @@
  */
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
+import { phonedPlay, stood, holdUp, under, bounds } from './ep09-stand-e.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Shore and workshop',
@@ -127,7 +128,7 @@ const waterSet = {
     { id: 'ord', text: `dates checked in order: ${HISTORY.map((h) => h.year).join(', ')}`, at: [0, BY + 3.0, 0.2], tone: 'light', alpha: window(local, 3.0, 3.8, 9.4, 10.0) },
     { id: 'tes', text: 'Tesler: AI is whatever has not been done yet', at: [0, BY + 3.0, 0.2], tone: 'gold', size: 'md', alpha: window(local, 10.4, 11.2, 17.0, 17.6) },
     { id: 'tr', text: `word by word: "${SENTENCES[5].fr}" → "${direct(SENTENCES[5].fr)}"; ${RIGHT.length} of ${SENTENCES.length} come out right`, at: [0, BY + 3.0, 0.2], tone: 'ember', alpha: window(local, 17.8, 18.6, 24.6, 25.2) },
-    { id: 'map', text: 'domains of AI: some running, some silted', at: [0, BY + 2.4, 0.2], tone: 'light', alpha: end(28.0) },
+    { id: 'map', text: 'domains of AI: some running, some silted', at: [-0.5, BY + 2.4, 0.2], tone: 'light', alpha: end(28.0) },
   ],
 };
 
@@ -205,7 +206,13 @@ const flipSet = {
 
 // ---- screenplay --------------------------------------------------------------------------------------------------------------
 const V = (at, z, y = 0.5, x = 0, ly = 0.3, sp = 10.0) => VIEW(at, [x, y, z], [x * 0.3, ly, 0], sp);
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  waterline: [[0, [-0.16, 0.96, -0.27], 10.4], [8.3, [0.01, -1.51, 0.19], 10], [16.4, [0.63, -1.57, 0.1], 10.5], [26.2, [2.45, -1.4, 0], 6.2], [30.8, [-3.6, -1.4, 0], 5.9]],
+  channels: [[0, [0, 0.04, 0], 9.75], [16.2, [-0.37, 0.2, 0], 8.07]],
+  flip: [[0, [-0.49, 0.01, 0], 9.75], [21.6, [0, -0.02, 0], 8.64], [31.2, [0, 0.4, 0], 8.78]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d8',
   title: 'A frontier that moves',
   scenes: [
@@ -252,7 +259,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 2.6, lift: 0.6, stagger: 0.5 }, { at: 19.2, dur: 2.4, lift: 0.5, stagger: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- cast and proofs -------------------------------------------------------------------------------------------------------------
 export const CAST = Object.freeze([
@@ -299,4 +306,33 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9. Captions are original; the translations, trees, filing, triangles and the two marches (our own tunes, not the historic ones) are computed by our own code.',
 });
 
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { waterline: waterSet, channels: channelsSet, flip: flipSet }, credit: CREDIT, index: INDEX, glyph, n });
+// What holds it all up (ep09-stand-e.js): legs under the vice, the plinth and the music box's cylinder, rods behind the plates, on
+// the channel of what they hold. Things on the beach rest on its sand, which is grains; the drawn plots and outlines hang on purpose.
+const ON_BEACH = 'rests on the sand of the beach, and the sand is grains';
+const waterStood = stood(waterSet, (ps) => holdUp(ps, {
+  ...Object.fromEntries(OBJECTS.map((_, k) => [`o${k}`, () => ON_BEACH])),
+  hand: () => 'the waterline marker, a pole stuck in the sand of the beach (grains)',
+  ...Object.fromEntries(DELTA.map((_, k) => [`dl${k}`, () => 'a channel cut into the sand bed (grains) of the map of AI'])),
+}));
+const PLUG_TOP = NODE(3, 0)[1] - 0.1 + 0.2 + 0.004;
+const channelsStood = stood(channelsSet, (ps) => holdUp(ps.map((p) => (p && p.id === 'grooves' ? { ...p, paths: p.paths.map(([a, b]) => (b[1] < PLUG_TOP ? [a, [b[0], PLUG_TOP, b[2]]] : [a, b])) } : p.id === 'vice' ? { ...p, a: [p.a[0], -0.1, p.a[2]], b: [p.b[0], -0.1, p.b[2]] } : p)), {
+  vice: (p) => under('channels-vice', p, { spread: 0.4 }),
+  'w-plate': (p) => under('channels-w', p, { back: true, floorY: 0.6 + 0.6 + 0.004 }),
+  gaps: () => 'a drawn plot of the gap |S − D| game by game',
+  axis: () => 'the axis of the drawn plot of the gap',
+}));
+const flipStood = stood(flipSet, (ps) => {
+  const keys = ps.find((p) => p.id === 'keys-plate');
+  return holdUp(ps, {
+    plinth: (p) => under('flip-plinth', p, { spread: 0.4 }),
+    outline: () => 'the chalk outline the triangle will land on, drawn in the air',
+    tri: () => 'the glass triangle turning over in the air about the axis through A',
+    'sss-plate': (p) => under('flip-sss', p, { back: true }),
+    cylA: (p) => under('flip-cylinder', p, { spread: 0.42 }),
+    'notes-plate': (p) => under('flip-notes', p, { back: true, spread: 0.45 }),
+    'keys-plate': (p) => under('flip-keys', p, { back: true, spread: 0.44 }),
+    'wash-plate': (p) => under('flip-wash', p, { back: true, floorY: bounds(keys).hi[1] + 0.004 }),
+  });
+});
+
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { waterline: waterStood, channels: channelsStood, flip: flipStood }, credit: CREDIT, index: INDEX, glyph, n });

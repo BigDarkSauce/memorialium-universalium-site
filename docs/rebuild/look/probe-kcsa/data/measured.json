@@ -181,6 +181,7 @@
  "ions": [
   {
    "k": "K",
+   "role": "outer",
    "chain": "A",
    "seq": 401,
    "y": 1.63,
@@ -188,6 +189,7 @@
   },
   {
    "k": "K",
+   "role": "inner",
    "chain": "A",
    "seq": 402,
    "y": 0.9,
@@ -195,6 +197,7 @@
   },
   {
    "k": "K",
+   "role": "alt",
    "chain": "A",
    "seq": 403,
    "y": 0.57,
@@ -202,12 +205,18 @@
   },
   {
    "k": "HOH",
+   "role": "water",
    "chain": "B",
    "seq": 500,
    "y": 1.29,
    "r": 0.01
   }
  ],
+ "ionSpacingNm": {
+  "401-402": 0.73,
+  "401-403": 1.06,
+  "402-403": 0.33
+ },
  "filterOxygensChainA": [
   {
    "atom": "THR75 O",
@@ -235,34 +244,57 @@
    "r": 0.3
   }
  ],
+ "lumenCheck": {
+  "gate": {
+   "y": -0.85,
+   "measuredRadiusNm": 0.11,
+   "drawnHalfGapNm": 0.11,
+   "differenceNm": 0
+  },
+  "cavity": {
+   "y": -0.2,
+   "measuredRadiusNm": 0.462,
+   "drawnHalfGapNm": 0.443,
+   "differenceNm": -0.019
+  },
+  "filter": {
+   "y": [
+    0.43,
+    1.77
+   ],
+   "measuredNarrowestNm": 0.065,
+   "drawnHalfGapNm": 0.158,
+   "note": "widened to the K+ ionic radius plus 0.02 nm so the ions show"
+  }
+ },
  "pulled": {
   "pushNm": 0.7,
   "cellNm": 0.6
  },
  "sitsOnAtoms": {
   "A": {
-   "bodyVerticesWithin06nm": 0.919,
-   "bodyVerticesWithin04nm": 0.783,
-   "linesWithin06nm": 0.93,
-   "sampled": 5120
+   "bodyVerticesWithin06nm": 0.915,
+   "bodyVerticesWithin04nm": 0.805,
+   "linesWithin06nm": 0.928,
+   "sampled": 5696
   },
   "B": {
-   "bodyVerticesWithin06nm": 0.918,
-   "bodyVerticesWithin04nm": 0.784,
-   "linesWithin06nm": 0.93,
-   "sampled": 5120
+   "bodyVerticesWithin06nm": 0.915,
+   "bodyVerticesWithin04nm": 0.802,
+   "linesWithin06nm": 0.926,
+   "sampled": 5696
   },
   "C": {
-   "bodyVerticesWithin06nm": 0.922,
-   "bodyVerticesWithin04nm": 0.788,
-   "linesWithin06nm": 0.93,
-   "sampled": 5120
+   "bodyVerticesWithin06nm": 0.92,
+   "bodyVerticesWithin04nm": 0.809,
+   "linesWithin06nm": 0.926,
+   "sampled": 5696
   },
   "D": {
-   "bodyVerticesWithin06nm": 0.92,
-   "bodyVerticesWithin04nm": 0.788,
-   "linesWithin06nm": 0.93,
-   "sampled": 5120
+   "bodyVerticesWithin06nm": 0.917,
+   "bodyVerticesWithin04nm": 0.804,
+   "linesWithin06nm": 0.926,
+   "sampled": 5696
   }
  }
 }

@@ -11,6 +11,9 @@ import { holds } from '../../core/geb/tnt-cinema.js';
 import { sceneOf, castOf } from './ep08-play.js';
 import { PROOFS as ALL, ONE_PLUS_ONE } from './ep08-rigor.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
+import { rod, foot } from './ep08-stand-c.js';
 
 const FRONT = (z, y, x, look, span, lx = 0) => ({ pos: [x, y, z], look: [lx, look, 0], span });
 
@@ -72,7 +75,9 @@ export const DISASTER = Object.freeze([
 /** The line numbers a checker refuses (from its faults). */
 const refusedLines = (faults) => faults.map((f) => Number(/line (\d+)/.exec(f)?.[1])).filter(Boolean);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({net: [[0,[0.01,1.77,-0.16],10], [7.3,[0.07,-1.2,0.3],10], [36.6,[0.07,0.6,0],9.2]],wheels: [[0,[0.06,1.8,-0.05],10], [4.4,[0,0.9,0],8.6]],dam: [[0,[-0.07,1.84,-0.1],10.2], [6.4,[0.7,-0.98,0.11],8.77]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d7',
   title: 'The rules at work',
   scenes: [
@@ -130,7 +135,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, key: 'dv:d7:dam:short', dur: 3.0, stagger: 0.5, lift: 0.8 }, { at: 11.6, key: 'dv:d7:dam:route', dur: 1.2, stagger: 0.4, lift: 0.5 }, { at: 26.6, key: 'dv:d7:dam:capture', dur: 1.2, stagger: 0.4, lift: 0.5 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- props ---------------------------------------------------------------------------------------------------------
 const WATER_Y = -1.35;
@@ -141,15 +146,19 @@ const NETS = (lift, tear) => {
   return [...zs.map((z) => xs.filter((x) => !cut(x, z)).map((x) => [x, y(x, z), z])), ...xs.map((x) => zs.filter((z) => !cut(x, z)).map((z) => [x, y(x, z), z]))].filter((p) => p.length > 1);
 };
 const LIFTS = [0, 1.6, 1.6, 0, 0, 0.5, 0.9];
+/** The net's four corners, where thin stakes hold it (the same height formula as NETS). */
+const corners = (lift) => [[-4.5, -1.6], [4.5, -1.6], [-4.5, 1.6], [4.5, 1.6]].map(([x, z]) => [x, WATER_Y + 0.12 + lift * (1 - (x / 4.8) ** 2 * 0.3) + 0.08 * Math.sin(x * 1.7 + z), z]);
 const net = {
   props(local, key) {
     const k = Number(key.split(':').at(-1));
     const line = k < NET_LINES.length ? NET_LINES[k].f : CAPTURE[1].f;
+    const mesh = { id: `net${k}`, kind: 'tubes', material: 'thread', ch: 2, paths: NETS(LIFTS[k], k === 6), thick: 0.02, g: 900 };
     return [
       { id: 'water', kind: 'water', material: 'water', ch: 1, pos: [0, WATER_Y, 0], radius: 6.5, ripples: 2, g: 900 },
       { id: 'slate', kind: 'slab', material: 'stone', ch: 2, pos: [0, 2.5, -0.6], size: [6.4, 1.1, 0.14], g: 400 },
-      { id: `net${k}`, kind: 'tubes', material: 'thread', ch: 2, paths: NETS(LIFTS[k], k === 6), thick: 0.02, g: 900 },
+      mesh,
       { id: `l${k}`, kind: 'text', text: line, pos: [0, 2.5, -0.46], height: 0.48, material: k === 6 ? 'rust' : 'chalk', ch: 3 },
+      ...corners(LIFTS[k]).map((c, j) => rod(`net-stake${k}-c${j}`, c, mesh, { thick: 0.018 })),
     ];
   },
   labels(local, L, scene) {
@@ -186,6 +195,7 @@ const wheels = {
       { id: 'wr', kind: 'gear', material: 'brass', ch: 1, pos: WHEEL.R, radius: WHEEL.r, teeth: WHEEL.teeth, thick: 0.28, angle: -b * tooth, g: 600 },
       { id: 'pl', kind: 'bar', material: 'iron', ch: 1, a: [WHEEL.L[0], WHEEL.L[1] + WHEEL.r + 0.5, 0.1], b: [WHEEL.L[0], WHEEL.L[1] + WHEEL.r - 0.05, 0.1], thick: 0.04, g: 60 },
       { id: 'pr', kind: 'bar', material: 'iron', ch: 1, a: [WHEEL.R[0], WHEEL.R[1] + WHEEL.r + 0.5, 0.1], b: [WHEEL.R[0], WHEEL.R[1] + WHEEL.r - 0.05, 0.1], thick: 0.04, g: 60 },
+      ...[['L', WHEEL.L], ['R', WHEEL.R]].map(([s, c]) => rod(`wheels-axle-${s}`, [c[0], c[1], -0.172], { ch: 1 })),
       { id: 'eq', kind: 'text', text: '=', pos: [(WHEEL.L[0] + WHEEL.R[0]) / 2, WHEEL.L[1], 0.1], height: 0.7, material: 'chalk', ch: 3 },
     ];
   },
@@ -203,7 +213,7 @@ const wheels = {
     }
     L('title', k < ONE_PLUS.length ? 'deriving (S0+S0)=SS0' : 'deriving (S0·S0)=S0', [2.75, 2.85, 0], { size: 'sm', tone: 'light', alpha: fade(local, 3.8, 4.4, end, scene.dur) });
     L('first', `first line not an axiom's instance: ${firstNotInstance(ONE_TIMES_ONE)}`, [2.75, -0.75, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 22.0, 22.6, 31.4, 31.8) });
-    L('p4', '∀a:∀b:<~a=b⊃~Sa=Sb>', [-2.1, 2.5, 0], { lang: 'zxx', size: 'md', tone: 'gold', alpha: fade(local, 36.4, 37.0, end, scene.dur) });
+    L('p4', '∀a:∀b:<~a=b⊃~Sa=Sb>', [-2.1, 2.95, 0], { lang: 'zxx', size: 'md', tone: 'gold', alpha: fade(local, 36.4, 37.0, end, scene.dur) });
   },
 };
 
@@ -214,11 +224,14 @@ const dam = {
     const lines = v === 'short' ? SHORTCUT : v === 'route' ? ROUTE : DISASTER;
     const bad = refusedLines(v === 'capture' ? checkDerivation(DISASTER, { known: ['∀a:a=a'] }) : checkDerivation(lines));
     const out = [{ id: 'water', kind: 'water', material: 'water', ch: 1, pos: [2.6, -1.4, -2.2], radius: 4.2, ripples: v === 'capture' ? 3 : 1, g: 700 }];
-    upto(4).forEach((j) => out.push({ id: `post${j}`, kind: 'bar', material: 'wood', ch: 1, a: [-3.4 + j * 0.9, 1.95, -0.3], b: [-3.4 + j * 0.9, 2.7, -0.3], thick: 0.06, g: 70 }));
-    out.push({ id: 'rail', kind: 'bar', material: 'wood', ch: 1, a: [-3.6, 2.5, -0.25], b: [0.4, 2.5, -0.25], thick: 0.04, g: 160 });
+    upto(4).forEach((j) => out.push({ id: `dam-fence-post${j}`, kind: 'bar', material: 'wood', ch: 1, a: [-3.4 + j * 0.9, 1.95, -0.3], b: [-3.4 + j * 0.9, 2.7, -0.3], thick: 0.06, g: 70 }));
+    out.push({ id: 'dam-fence-rail', kind: 'bar', material: 'wood', ch: 1, a: [-3.6, 2.5, -0.25], b: [0.4, 2.5, -0.25], thick: 0.04, g: 160 });
+    // the fence's end posts stand on thin iron rods beside the dam, which grows under it line by line
+    [0, 4].forEach((j) => out.push(rod(`dam-fencerod-${j}`, [-3.4 + j * 0.9, 1.95, -0.3], { ch: 1 })));
     lines.forEach((l, j) => {
       const refused = bad.includes(j + 1); const p = BLOCK(j);
       out.push({ id: `b${v}${j}`, kind: 'slab', material: 'stone', ch: 2, pos: [p[0], p[1], -0.1], size: [3.2, 0.5, 0.3], g: 130 });
+      if (!j) out.push(...foot(`dam-foot-${v}`, out.at(-1)));
       out.push({ id: `t${v}${j}`, kind: 'text', text: l.f, pos: [p[0], p[1], 0.17], height: 0.27, material: refused ? 'rust' : 'chalk', ch: 3 });
     });
     return out;

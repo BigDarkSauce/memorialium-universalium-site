@@ -8,9 +8,12 @@
  */
 import { tnt } from '../../core/geb/index.js';
 import { holds, wellFormed, POW2, NAIVE10, atB, powerOf, axiomSteps } from '../../core/geb/tnt-cinema.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
 import { sceneOf, castOf } from './ep08-play.js';
 import { PROOFS as ALL, AXIOMS } from './ep08-rigor.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import { stand, legs, rail, floated, byId, bounds } from './ep08-stand-b.js';
 
 // ---- the six formulas, read from the inside out ---------------------------------------------------------------------
 export const ATOM = '(SS0·b)=c';
@@ -57,7 +60,10 @@ export const PEANO = Object.freeze([
 
 const FRONT = (z, y, x, look, span) => ({ pos: [x, y, z], look: [x * 0.4, look, 0], span });
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay); the scene
+// borrowed from the episode takes the episode's own frames (ep08-play.js FRAMES)
+const PHONE = Object.freeze({rings: [[0,[-0.04,1.74,-0.02],9.4], [5.8,[0.05,0.3,0.02],8.6], [20.8,[0.05,0.3,0.02],8.6], [30.8,[1.37,0.32,-0.02],6]],powers: [[0,[-0.28,1.66,-0.06],8.2], [6.2,[-0.33,-0.26,0.02],8.2], [16.8,[-0.15,-0.02,0.05],9.6]],type: [[0,[-0.04,0.77,0],9], [8,[0.07,-0.85,0.07],9], [16.6,[0.1,0.31,-0.02],9], [27.6,[0.04,-0.08,0.02],9]],stamps: [[0,[0.02,1.43,-0.18],11], [5.8,[0.06,0.91,0],9.94], [12.3,[-3.6,-1.45,0.04],8.75], [16.4,[2.69,-0.2,0.02],7], [21.6,[2.83,0.55,0.01],7.25], [26.8,[0.18,0.3,0.01],9]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d3',
   title: 'Reading and growing a formula',
   scenes: [
@@ -127,7 +133,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, key: 'dv:d3:stamps:all', dur: 3.2, stagger: 0.6, lift: 0.8 }, { at: 9.6, key: 'dv:d3:stamps:five', dur: 2.0, stagger: 0.4, lift: 0.6 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- scenes as props ----------------------------------------------------------------------------------------------
 const LOG = Object.freeze([-2.4, 0.55, 0]); const RADII = Object.freeze([1.15, 1.45, 1.75]);
@@ -167,13 +173,13 @@ const powers = {
     if (!ten) {
       const p2 = pow2Upto(32);
       return [bar,
-        { id: 'ticks2', kind: 'tubes', material: 'brass', ch: 1, paths: upto(32, 1).map((n) => [[tickX(n), RULER.y + 0.06, 0.03], [tickX(n), RULER.y + (p2.includes(n) ? 0.34 : 0.18), 0.03]]), thick: 0.018, g: 500 },
+        { id: 'ticks2', kind: 'tubes', material: 'brass', ch: 1, paths: upto(32, 1).map((n) => [[tickX(n), RULER.y + 0.14, 0.03], [tickX(n), RULER.y + (p2.includes(n) ? 0.34 : 0.18), 0.03]]), thick: 0.018, g: 500 },
         { id: 'gold2', kind: 'spheres', material: 'gold', ch: 2, points: p2.map((n) => [tickX(n), RULER.y + 0.55, 0]), radius: 0.13, g: 360 },
         { id: 'pow2', kind: 'text', text: POW2, pos: [0, 1.35, 0.05], height: 0.25, material: 'chalk', ch: 3 }];
     }
     const real = upto(100, 1).filter((n) => n % 10 === 0 && powerOf(n, 10)); const fake = naive10Upto(100).filter((n) => !powerOf(n, 10));
     return [bar,
-      { id: 'ticks10', kind: 'tubes', material: 'brass', ch: 1, paths: upto(10, 1).map((j) => [[tickX10(10 * j), RULER.y + 0.06, 0.03], [tickX10(10 * j), RULER.y + 0.3, 0.03]]), thick: 0.025, g: 300 },
+      { id: 'ticks10', kind: 'tubes', material: 'brass', ch: 1, paths: upto(10, 1).map((j) => [[tickX10(10 * j), RULER.y + 0.14, 0.03], [tickX10(10 * j), RULER.y + 0.3, 0.03]]), thick: 0.025, g: 300 },
       { id: 'gold10', kind: 'spheres', material: 'gold', ch: 2, points: real.map((n) => [tickX10(n), RULER.y + 0.55, 0]), radius: 0.2, g: 160 },
       { id: 'rust10', kind: 'spheres', material: 'stone', ch: 2, points: fake.map((n) => [tickX10(n), RULER.y + 0.55, 0]), radius: 0.2, g: 320 },
       { id: 'naive', kind: 'text', text: '10 divides b, and every divisor', pos: [0, 1.75, 0.05], height: 0.38, material: 'chalk', ch: 3, font: 'serif' },
@@ -181,7 +187,7 @@ const powers = {
   },
   labels(local, L, scene) {
     const a = fade(local, 4.0, 4.6, 14.2, 14.8);
-    pow2Upto(32).forEach((n) => L(`n${n}`, String(n), [tickX(n), RULER.y - 0.32, 0], { size: 'xs', tone: 'gold', alpha: a }));
+    pow2Upto(32).forEach((n) => L(`n${n}`, String(n), [tickX(n), RULER.y - (n === 1 ? 0.77 : 0.32), 0], { size: 'xs', tone: 'gold', alpha: a }));
     L('one', '1 = 2⁰', [tickX(1), RULER.y + 0.85, 0], { size: 'xs', tone: 'dim', alpha: a });
     L('count', `${pow2Upto(200).length} of 200 pass: 1, 2, 4 … 128`, [0, 0.75, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 10.8, 11.6, 14.2, 14.8) });
     const b = fade(local, 16.4, 17.0, scene.dur - 0.8, scene.dur);
@@ -228,6 +234,8 @@ const typeProps = {
 };
 
 const ROWY = (k) => 2.15 - k * 0.72;
+// the axiom names sit under their slabs, toward the stamp end, so a phone framing the wax still holds them
+const NM_X = -1.45;
 const pressAt = (k) => 12.0 + k * 1.6;
 const stamps = {
   props(local, key) {
@@ -246,10 +254,10 @@ const stamps = {
     return out;
   },
   labels(local, L, scene) {
-    AXIOMS.forEach((_, k) => L(`nm${k}`, NAMES[k], [-2.5, ROWY(k) - 0.42, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 11.4, 12.0, 25.4, 26.0) }));
+    AXIOMS.forEach((_, k) => L(`nm${k}`, NAMES[k], [NM_X, ROWY(k) - 0.42, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 11.4, 12.0, 25.4, 26.0) }));
     const add = axiomSteps('(SSS0+SS0)'); const mul = axiomSteps('(SS0·SSS0)');
-    L('add', `(SSS0+SS0) ⟶ ${add.at(-1)} in ${add.length - 1} steps`, [2.75, -1.35, 0], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 20.6, 21.2, 25.4, 26.0) });
-    L('mul', `(SS0·SSS0) ⟶ ${mul.at(-1)} in ${mul.length - 1} steps`, [2.75, -1.7, 0], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 21.2, 21.8, 25.4, 26.0) });
+    L('add', `(SSS0+SS0) ⟶ ${add.at(-1)} in ${add.length - 1} steps`, [2.75, -1.5, 0], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 20.6, 21.2, 25.4, 26.0) });
+    L('mul', `(SS0·SSS0) ⟶ ${mul.at(-1)} in ${mul.length - 1} steps`, [2.75, -1.92, 0], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 21.2, 21.8, 25.4, 26.0) });
     PEANO.forEach(([p, t], k) => L(`pe${k}`, `${p}  →  ${t}`, [2.75, ROWY(k), 0.3], { size: 'xs', tone: k === 2 ? 'gold' : 'light', alpha: fade(local, 26.4 + k * 0.4, 27.0 + k * 0.4, scene.dur - 0.8, scene.dur) }));
     L('nolist', 'no one can list them, so no one can check a proof', [0, -1.2, 0.4], { size: 'sm', tone: 'ember', alpha: fade(local, 5.4, 6.2, 9.0, 9.6) });
   },
@@ -307,5 +315,21 @@ export const PROOFS = Object.freeze({
     return r2.ok ? { ok: true, cases: r1.cases + r2.cases } : r2;
   }),
 });
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { rings, powers, type: typeProps, stamps } });
+// ---- what holds them up (ep08-stand-b.js): thin iron legs, rods behind boards, guide rails for the stamps ----------------
+const RING_WHY = 'growth rings drawn on the cut face of the log, inside its bark: one end-on section';
+const BOB_WHY = 'a refused block bobbing above the stick: the rules do not let it be set';
+// the log's section stands on two short legs from its bark, each starting where the bark's lowest ring passes over it
+const barkLegs = (ps) => legs('rings-bark', byId(ps).get('bark'), { spread: 0.18, z: 0 }).map((r) => ({ ...r, a: [r.a[0], LOG[1] - Math.sqrt(2.02 ** 2 - (r.a[0] - LOG[0]) ** 2) + 0.02, 0] }));
+const ringsStood = { ...rings, props: (local, key) => stand(rings, barkLegs).props(local, key).map((p) => (p.id === 'growth' || p.id === 'layers' ? floated(p, RING_WHY) : p)) };
+const powersStood = stand(powers, (ps) => legs('powers-ruler', byId(ps).get('ruler'), { spread: 0.4 }));
+const typeStood = { ...typeProps, props: (local, key) => stand(typeProps, (ps) => { const m = byId(ps); const s = m.get('stick') ?? m.get('shelf'); return legs(`type-${s.id}`, s, { spread: 0.4 }); })
+  .props(local, key).map((p) => (/^r[12]/.test(p.id) && p.kind === 'slab' ? floated(p, BOB_WHY) : p)) };
+const stampsStood = stand(stamps, (ps, local, key) => {
+  const m = byId(ps); if (key.endsWith(':all')) return ps.filter((p) => /^far\d/.test(p.id)).flatMap((p) => legs(`stamps-${p.id}`, p, { spread: 0.3 }));
+  const out = [...legs('stamps-wax', m.get('wax'), { back: true, spread: 0.36 }), ...legs('stamps-slabs', m.get('slab0'), { back: true, spread: 0.36, up: 0.25 })];
+  // each stamp slides on a guide from its axiom's slab to the wax, just behind its face
+  AXIOMS.forEach((_, k) => { const s = bounds(m.get(`slab${k}`)); const w = bounds(m.get('wax')); out.push(rail(`stamps-st${k}-guide`, [s.hi[0] - 0.01, ROWY(k), 0.028], [w.lo[0] + 0.01, ROWY(k), 0.028], m.get(`st${k}`))); });
+  return out;
+});
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { rings: ringsStood, powers: powersStood, type: typeStood, stamps: stampsStood } });
 export const INDEX = indexOf(PLAY);

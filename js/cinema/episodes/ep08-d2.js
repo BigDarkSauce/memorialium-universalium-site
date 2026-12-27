@@ -6,12 +6,15 @@
  */
 import { build } from '../../core/cinema/timeline.js';
 import { makeEpisode as filmOver } from './ep08-film.js';
-import { sceneOf, castOf } from './ep08-play.js';
+import { sceneOf, castOf, FRAMES } from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
 import { PROOFS as ALL } from './ep08-rigor.js';
 
 const FRONT = (z = 9.2, y = 1.0, x = 0, look = 0.6) => ({ pos: [x, y, z], look: [0, look, 0] });
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: the episode's frames for its scenes, and these for the dive's own
+const PHONE = Object.freeze({ ...FRAMES, disaster: [[0, [-0.3, 0.6, 0], 6.2]], clash: [[0, [0, 0.3, 0], 5.6]], guard: [[0, [-0.3, 0.6, 0], 6.2]] });
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d2',
   title: 'Why the rules have fences',
   scenes: [
@@ -62,7 +65,7 @@ export const PLAY = Object.freeze({
       { at: 15.4, say: 'Back to the episode.' },
     ]),
   ],
-});
+}, PHONE));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

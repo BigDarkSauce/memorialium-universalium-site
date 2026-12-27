@@ -57,7 +57,7 @@ export function buildPanel(A) {
   check(teach, 'Loops between helices (fold)', S.show.loops, (v) => { S.show.loops = v; A.refreshVisibility(); });
   check(teach, 'Faint real skin over the diagram', S.show.skin, (v) => { S.show.skin = v; A.refreshVisibility(); });
   check(teach, 'Ions, water and filter oxygens', S.show.marks, (v) => { S.show.marks = v; A.refreshVisibility(); A.notes(); });
-  check(teach, 'Marks show through the structure', S.show.xray, (v) => { S.show.xray = v; A.refreshVisibility(); });
+  check(teach, 'Marks show through bodies (cut-away and filter views)', S.show.xray, (v) => { S.show.xray = v; A.refreshVisibility(); });
   check(teach, 'Enlarge marks ×1.5', S.show.bigMarks, (v) => { S.show.bigMarks = v; cx.markScale = v ? 1.5 : 1; for (const s of cx.subs) A.buildMarks(cx, s, cx.markScale); A.refreshVisibility(); }, 'At 1 the ions are drawn at the K+ ionic radius, 0.138 nm');
   check(teach, 'Ions and water in the real layer', S.show.hetero, (v) => { S.show.hetero = v; A.refreshVisibility(); });
   check(teach, 'Name tags', S.show.labels, (v) => { S.show.labels = v; A.request(); });

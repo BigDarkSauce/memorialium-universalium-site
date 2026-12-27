@@ -17,7 +17,7 @@ export default P('rf19', 'A positive feedback that is switched off by a slower n
     C('threshold and refractoriness', 'mousetrap', 'iron', 'rf19:traps',
       ['threshold and refractoriness', 'mousetraps re-set by a slow hand', 'rf19.traps', 'A slow, gentle push on a trap fails where a sharp one of the same size springs it; a chalk note: a membrane\'s threshold depends on how the input arrives, a trap\'s does not.']),
     C('firing rate', 'tipping bucket', 'wood', 'rf19:bucket',
-      ['firing rate', 'a tipping bucket with a stop', 'rf19.bucket', 'At the far right of the graph the HH curve falls to zero while the bucket keeps tipping: a chalk cross marks depolarisation block, which the bucket cannot show.']),
+      ['firing rate', 'a tipping bucket with a stop', 'rf19.bucket', 'At strong currents the bucket keeps tipping while the cell\'s swings stay below 0 mV, shrink and die near 155 μA/cm²: depolarisation block, which a bucket cannot show.']),
     C('the two-variable neuron', 'marble', 'sand', 'rf19d2:fold',
       ['the two-variable neuron', 'a glass marble on an S-folded sand slope', 'rf19d2.fold', 'A dotted fourth and fifth axis rise from the table: the real neuron has four variables, and the loop only resembles its spike in shape, a chalk note says so.']),
   ]);

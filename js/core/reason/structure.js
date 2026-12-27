@@ -12,6 +12,9 @@ export const STRUCTURE_PROBES = Object.freeze({
   rubisco: freeze({ path: 'docs/rebuild/look/probe-rubisco/index.html', views: ['whole', 'top', 'site'] }),
   // [Rh((R,R)-DIPAMP)(MAC)]+ (COD 4069008): the whole cation, the coordination at Rh, the bound face of the C=C.
   rh: freeze({ path: 'docs/rebuild/look/probe-rh/index.html', views: ['whole', 'coord', 'face'] }),
+  // KcsA potassium channel (PDB 1BL8, bacterial, crystallised closed; stands for the K+ channel family, no voltage sensor): the tetramer in
+  // the membrane, along its fourfold axis, the cut-away (front and back subunits hidden), the selectivity filter close up.
+  kcsa: freeze({ path: 'docs/rebuild/look/probe-kcsa/index.html', views: ['whole', 'top', 'cut', 'filter'] }),
 });
 
 const LANGS = ['en', 'ru'];

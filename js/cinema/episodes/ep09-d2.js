@@ -10,12 +10,15 @@ import { makeEpisode as filmOver } from './ep09-film.js';
 import { CAST as ALL } from './ep09-play.js';
 import { PROOFS as RIGOR } from './ep09-rigor.js';
 import { borrow } from './ep09-d1.js';
+import { FRAMES as EPISODE_FRAMES } from './ep09-play.js';
+import { phonedPlay } from './ep09-stand.js';
 
 const BOX_CAM = [{ pos: [0, 1.2, 8.6], look: [0, 0.4, 0], span: 7.5 }, { pos: [0.5, 1.3, 8.4], look: [0, 0.4, 0], span: 7.5 }];
 const box = (id, variant, title, dur, beats) => Object.freeze({ id, as: 'gas', variant, title, dur, beats, camera: [{ at: 3, ...BOX_CAM[0] }, { at: dur, ...BOX_CAM[1] }],
   shots: [{ at: 0.4, key: `gas:${variant}`, dur: 3.2, stagger: 0.4, lift: 0.4 }] });
 
-export const PLAY = Object.freeze({
+const PHONE = Object.freeze({box: [[0,[0,0.4,0],7.6]], squeeze: [[0,[-0.8,0.4,0],6]], heat: [[0,[0,0.4,0],7.6]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d2',
   title: 'A law with words of its own',
   scenes: [
@@ -50,7 +53,7 @@ export const PLAY = Object.freeze({
       { at: 20.4, say: 'Two kinds of system: amplifying, and cancelling.' },
     ]),
   ],
-});
+}, { chunk: EPISODE_FRAMES.chunk, dune: EPISODE_FRAMES.dune, ...PHONE }));
 
 const BUILT = build(PLAY);
 export const INDEX = Object.freeze(BUILT.scenes.flatMap((s) => s.beats.filter((b) => b.concept).map((b) => Object.freeze({ concept: b.concept, t: Math.round((s.start + b.at) * 100) / 100, scene: s.id }))));

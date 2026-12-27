@@ -17,6 +17,7 @@
 import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, fadeIn, window, VIEW, seeded } from './ep09-parts.js';
+import { legs, backLegs, plated, pinned, floated, phonedPlay } from './ep09-stand.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'The tea table',
@@ -138,17 +139,22 @@ const scalesSet = {
   layout: (local) => {
     const b = beamAt(local); const pl = panAt(b.L[1]); const pr = panAt(b.R[1]);
     const scroll = -2.5 - (TAPE_W - 8) * fadeIn(local, 26.0, 33.0);
+    const fall = (p) => (b.snap > 0 ? floated(p, 'the snapped beam and its pans caught mid-fall: a balance cannot tip both ways, so it breaks') : p);
+    const page = { id: 'page', kind: 'slab', material: 'stone', channel: 2, pos: [-2.6, 0.4, -0.1], size: [4.6, 4.2, 0.12], g: 420 };
+    const search = [3, 4, 5, 6].flatMap((n, k) => plate(`s${n}`, `n = ${n}   ${SEARCH[n - 1].hits} of ${PAIRS}`, [3.0, 1.6 - k * 0.78, 0], { height: 0.3, w: 3.9 }));
+    const tape = { id: 'tape', kind: 'band', material: 'chalk', channel: 1, path: [[-6.5, 0.6, -0.06], [6.5, 0.6, -0.06]], width: 0.62, twist: 0, g: 300 };
+    const slot = { id: 'slot', kind: 'slab', material: 'wax', channel: 1, pos: [3.4, -1.0, 0], size: [1.2, 1.0, 0.2], g: 160 };
     return [
       // shot 0: the balance
       ...tag([
         { id: 'post', kind: 'bar', material: 'brass', channel: 2, a: [0, -1.85, 0], b: PIVOT, thick: 0.07, g: 160 },
         { id: 'foot', kind: 'disc', material: 'brass', channel: 2, pos: [0, -1.85, 0], radius: 0.7, thick: 0.1, rot: [Math.PI / 2, 0, 0], g: 140 },
-        { id: 'armL', kind: 'bar', material: 'brass', channel: 2, a: b.L[0], b: b.L[1], thick: 0.06, g: 140 },
-        { id: 'armR', kind: 'bar', material: 'brass', channel: 2, a: b.R[0], b: b.R[1], thick: 0.06, g: 140 },
-        { id: 'hangL', kind: 'bar', material: 'brass', channel: 2, a: b.L[1], b: [pl[0], pl[1] + 0.05, 0], thick: 0.012, g: 50 },
-        { id: 'hangR', kind: 'bar', material: 'brass', channel: 2, a: b.R[1], b: [pr[0], pr[1] + 0.05, 0], thick: 0.012, g: 50 },
-        { id: 'panL', kind: 'bowl', material: 'brass', channel: 1, pos: pl, radius: 0.75, depth: 0.28, g: 180 },
-        { id: 'panR', kind: 'bowl', material: 'brass', channel: 1, pos: pr, radius: 0.75, depth: 0.28, g: 180 },
+        fall({ id: 'armL', kind: 'bar', material: 'brass', channel: 2, a: b.L[0], b: b.L[1], thick: 0.06, g: 140 }),
+        fall({ id: 'armR', kind: 'bar', material: 'brass', channel: 2, a: b.R[0], b: b.R[1], thick: 0.06, g: 140 }),
+        fall({ id: 'hangL', kind: 'bar', material: 'brass', channel: 2, a: b.L[1], b: [pl[0], pl[1] - 0.27, 0], thick: 0.012, g: 50 }),
+        fall({ id: 'hangR', kind: 'bar', material: 'brass', channel: 2, a: b.R[1], b: [pr[0], pr[1] - 0.27, 0], thick: 0.012, g: 50 }),
+        fall({ id: 'panL', kind: 'bowl', material: 'brass', channel: 1, pos: pl, radius: 0.75, depth: 0.28, g: 180 }),
+        fall({ id: 'panR', kind: 'bowl', material: 'brass', channel: 1, pos: pr, radius: 0.75, depth: 0.28, g: 180 }),
         words('wL', 'a solution', [pl[0], pl[1] + 0.5, 0.9], 0.3, 'gold'),
         words('wR', 'no solution', [pr[0], pr[1] + 0.5, 0.9], 0.3, 'gold'),
       ], 0, 2),
@@ -158,21 +164,21 @@ const scalesSet = {
       ], 1),
       // shot 1: the margin and the search
       ...tag([
-        { id: 'page', kind: 'slab', material: 'stone', channel: 2, pos: [-2.6, 0.4, -0.1], size: [4.6, 4.2, 0.12], g: 420 },
+        page, ...legs('scales-page', page, { spread: 0.38 }),
         words('eq', 'aⁿ + bⁿ = cⁿ', [-2.6, 1.7, 0.1], 0.5, 'gold'),
         words('m1', 'n > 2: no', [-2.6, 0.8, 0.1], 0.36, 'chalk'),
         words('m2', 'solution. A proof', [-2.6, 0.25, 0.1], 0.36, 'chalk'),
         words('m3', 'too long for this ma', [-2.0, -0.3, 0.1], 0.36, 'chalk'),
-        ...[3, 4, 5, 6].flatMap((n, k) => plate(`s${n}`, `n = ${n}   ${SEARCH[n - 1].hits} of ${PAIRS}`, [3.0, 1.6 - k * 0.78, 0], { height: 0.3, w: 3.9 })),
-        { id: 'sieve', kind: 'grid', material: 'iron', channel: 1, xs: [1.05, 1.45, 1.85, 2.25, 2.65, 3.05, 3.45, 3.85, 4.25, 4.65, 4.95], ys: [-2.15, -1.85, -1.55, -1.25, -0.95], z: 0, g: 260 },
+        ...search, ...backLegs('scales-search', search[0], { spread: 0.36 }),
+        { id: 'sieve', kind: 'grid', material: 'iron', channel: 1, xs: [1.05, 1.45, 1.85, 2.25, 2.65, 3.05, 3.45, 3.85, 4.25, 4.65, 4.95], ys: [-2.27, -1.97, -1.67, -1.37, -1.07], z: 0, g: 260 },
       ], 2),
       // shot 2: the tape
       ...tag([
-        { id: 'tape', kind: 'band', material: 'chalk', channel: 1, path: [[-6.5, 0.6, -0.06], [6.5, 0.6, -0.06]], width: 0.62, twist: 0, g: 300 },
+        tape, ...legs('scales-tape', tape, { spread: 0.45, z: -0.3 }),
         words('terms', TAPE_TXT, [scroll + TAPE_W / 2, 0.6, 0.05], TAPE_H, 'iron', { g: 900 }),
-        ...plate('seen', `${TERMS.length.toLocaleString('en-US')} terms: every integer 1 to ${smallestAbsent(TERMS) - 1} occurs`, [0, 2.2, 0], { height: 0.3 }),
-        ...plate('miss', `smallest not yet seen: ${smallestAbsent(TERMS)}`, [-1.2, -1.0, 0], { height: 0.34 }),
-        { id: 'slot', kind: 'slab', material: 'wax', channel: 1, pos: [3.4, -1.0, 0], size: [1.2, 1.0, 0.2], g: 160 },
+        ...plated('scales-seen', plate('seen', `${TERMS.length.toLocaleString('en-US')} terms: every integer 1 to ${smallestAbsent(TERMS) - 1} occurs`, [0, 2.2, 0], { height: 0.3 }), { floorY: 0.604 }),
+        ...plated('scales-miss', plate('miss', `smallest not yet seen: ${smallestAbsent(TERMS)}`, [-1.2, -1.0, 0], { height: 0.34 })),
+        slot, ...legs('scales-slot', slot),
         words('q', '?', [3.4, -1.0, 0.2], 0.6, 'gold'),
       ], 3, Infinity),
     ];
@@ -203,8 +209,8 @@ const ripplesSet = {
     return [
       ...tag([
         { id: 'lake', kind: 'water', material: 'water', channel: 1, pos: [0, LAKE_Y, 0], radius: 4.6, g: 600 },
-        { id: 'stone', kind: 'spheres', material: 'stone', channel: 2, points: [[0, stoneY, 0]], radius: 0.24, g: 80, alpha: local > 2.6 && local < 22.8 ? 0 : 1 },
-        ...[1, 0.72, 0.45].map((f, k) => ({ id: `ring${k}`, kind: 'band', material: 'glass', channel: 3, closed: true, path: ring(Math.max(0.05, r * f), LAKE_Y + 0.04), width: 0.06, twist: 0, g: 120, alpha: r > 0.12 ? 1 : 0 })),
+        { id: 'stone', kind: 'spheres', material: 'stone', channel: 2, points: [[0, stoneY, 0]], radius: 0.24, g: 80, alpha: local > 2.6 && local < 22.8 ? 0 : 1, float: 'a stone in flight into the lake, and run backward, out of it' },
+        ...[1, 0.72, 0.45].map((f, k) => ({ id: `ring${k}`, kind: 'band', material: 'glass', channel: 3, closed: true, path: ring(Math.max(0.05, r * f), LAKE_Y + 0.04), width: 0.06, twist: 0, g: 120, alpha: r > 0.12 ? 1 : 0, float: 'ripples on the lake: the water carries them' })),
       ], 0),
       ...tag([
         { id: 'pond', kind: 'water', material: 'water', channel: 1, pos: [0, LAKE_Y, 0], radius: 4.6, g: 400 },
@@ -212,8 +218,9 @@ const ripplesSet = {
           { id: `glass${k}`, kind: 'slab', material: 'glass', channel: 2, pos: [x, 0.5, 0], size: [0.8, 1.2, 0.8], g: 200 },
           { id: `cap${k}`, kind: 'slab', material: 'brass', channel: 3, pos: [x, 1.2, 0], size: [1.0, 0.18, 1.0], g: 90 },
           { id: `base${k}`, kind: 'slab', material: 'brass', channel: 3, pos: [x, -0.18, 0], size: [1.0, 0.16, 1.0], g: 90 },
+          ...legs(`ripples-lantern${k}`, { id: `base${k}`, kind: 'slab', channel: 3, pos: [x, -0.18, 0], size: [1.0, 0.16, 1.0] }, { spread: 0.3 }),
           ...(k < 2 ? [{ id: `fire${k}`, kind: 'cloud', material: 'fire', body: false, g: 600, points: flame(x) }] : []),
-          ...plate(`lp${k}`, t, [x, -0.85, 0.3], { height: 0.26 }),
+          ...plated(`ripples-lp${k}`, plate(`lp${k}`, t, [x, -0.85, 0.3], { height: 0.26 })),
         ]),
       ], 1, Infinity),
     ];
@@ -236,7 +243,8 @@ const emberSet = {
   layout: (local) => [
     ...tag([
       { id: 'case', kind: 'slab', material: 'iron', channel: 2, pos: [-2.2, -0.6, 0], size: [3.6, 0.9, 1.6], g: 360 },
-      { id: 'lid', kind: 'slab', material: 'iron', channel: 2, pos: [-2.2, 0.35, -0.55], size: [3.6, 1.5, 0.06], rot: [-0.35, 0, 0], g: 200 },
+      ...legs('ember-case', { id: 'case', kind: 'slab', channel: 2, pos: [-2.2, -0.6, 0], size: [3.6, 0.9, 1.6] }, { spread: 0.4 }),
+      { id: 'lid', kind: 'slab', material: 'iron', channel: 2, pos: [-2.2, 0.56, -0.55], size: [3.6, 1.5, 0.06], rot: [-0.35, 0, 0], g: 200 },
       { id: 'keys', kind: 'grid', material: 'brass', channel: 3, xs: Array.from({ length: 15 }, (_, k) => -3.8 + k * 0.23), ys: [-0.12, 0.05], z: 0.6, g: 200 },
       { id: 'hearth', kind: 'slab', material: 'stone', channel: 2, pos: [2.2, -1.75, 0], size: [3.0, 0.25, 1.6], g: 220 },
       { id: 'ash', kind: 'cloud', material: 'ash', body: false, g: 900, points: ash },
@@ -245,13 +253,15 @@ const emberSet = {
     ...tag([{ id: 'flare', kind: 'cloud', material: 'ember', body: false, g: 700, points: glow }], 1, 2),
     ...tag([
       { id: 'rec1', kind: 'disc', material: 'iron', channel: 1, pos: DISC(-2.4), radius: 1.0, thick: 0.06, g: 220 },
+      pinned('ember-rec1', { id: 'rec1', kind: 'disc', channel: 1, pos: DISC(-2.4), radius: 1.0, thick: 0.06 }),
       { id: 'rec2', kind: 'disc', material: 'iron', channel: 1, pos: DISC(2.4), radius: 1.0, thick: 0.06, g: 220 },
+      pinned('ember-rec2', { id: 'rec2', kind: 'disc', channel: 1, pos: DISC(2.4), radius: 1.0, thick: 0.06 }),
       { id: 'lab1', kind: 'disc', material: 'gold', channel: 3, pos: [-2.4, 0.9, 0.05], radius: 0.3, thick: 0.04, g: 70 },
       { id: 'lab2', kind: 'disc', material: 'gold', channel: 3, pos: [2.4, 0.9, 0.05], radius: 0.3, thick: 0.04, g: 70 },
       { id: 'f1', kind: 'cloud', material: 'fire', body: false, g: 720, points: flames24(-2.4) },
       { id: 'f2', kind: 'cloud', material: 'fire', body: false, g: 720, points: flames24(2.4) },
-      ...plate('b1', 'Book I: 24 keys', [-2.4, -0.75, 0.1], { height: 0.28 }),
-      ...plate('b2', 'Book II: 24 keys', [2.4, -0.75, 0.1], { height: 0.28 }),
+      ...plated('ember-b1', plate('b1', 'Book I: 24 keys', [-2.4, -0.75, 0.1], { height: 0.28 })),
+      ...plated('ember-b2', plate('b2', 'Book II: 24 keys', [2.4, -0.75, 0.1], { height: 0.28 })),
       ...plate('frag', `prelude: ${PRELUDE_C.map(name).join(' ')}\nfugue:   ${FUGUE_C.map(name).join(' ')}`, [0, -1.9, 0.2], { height: 0.3, slab: 'stone', ink: 'gold' }),
     ], 2, Infinity),
   ],
@@ -265,7 +275,8 @@ const emberSet = {
 
 // ---- screenplay ----------------------------------------------------------------------------------------------------------
 const V = (at, z, y = 0.5, x = 0, ly = 0.2, sp = 9.8) => VIEW(at, [x, y, z], [x * 0.3, ly, 0], sp);
-export const PLAY = Object.freeze({
+const PHONE = Object.freeze({scales: [[0,[0,0.2,0],8.8], [13.4,[0,0.3,0],10.6], [25.4,[0,0.6,0],8.8]], ripples: [[0,[0,0.6,0],9.6], [6.0,[0,-1.0,0],9.8], [27.2,[0,0.2,0],8.8]], ember: [[0,[0,-0.3,0],8.6], [15.2,[1.0,-0.3,0],8], [23.4,[0,0.4,0],8.6]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d3',
   title: 'Prelude: the gift',
   scenes: [
@@ -312,7 +323,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 2.8, lift: 0.6, stagger: 0.4 }, { at: 13.8, dur: 1.4, lift: 0.4, stagger: 0.2 }, { at: 22.4, dur: 2.6, lift: 0.6, stagger: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- cast and proofs -------------------------------------------------------------------------------------------------------
 export const CAST = Object.freeze([

@@ -17,6 +17,7 @@ import { fit, bezier3 } from './camera.js';
 import { phoneView, phoneHoldView, underCard } from '../core/cinema/phone.js';
 import { createFreeCam } from './freecam.js';
 import { createNotes } from './notes.js';
+import { createStructure } from './structure.js';
 import { locate } from '../core/cinema/timeline.js';
 import { smooth } from '../core/cinema/ease.js';
 
@@ -123,6 +124,12 @@ async function boot() {
   const notes = createNotes(filmEl, { base: `./${meta.notes}` });
   const syncNotes = () => { notesBtn.setAttribute('aria-pressed', String(notes.isOpen())); if (!notes.isOpen() || !film) return; const { scene } = locate(film.episode.ep, film.player.state().t); notes.show(film.id, scene.id, scene.title); };
   const toggleNotes = () => { notes.toggle(); syncNotes(); };
+  // A real structure in 3D over the film: the film pauses under it and goes on as it was (js/cinema/structure.js).
+  let wasPlaying = false;
+  const structure = createStructure(filmEl, {
+    onOpen: () => { wasPlaying = film.player.state().playing; film.player.pause(); },
+    onClose: () => { if (wasPlaying && !film.player.state().playing) film.player.toggle(); dirty = true; },
+  });
   ui.append(filmEl);
 
   function renderAbout(f) {
@@ -169,6 +176,7 @@ async function boot() {
     f.player = createPlayer(root, {
       onNames: stage.names, read,
       episode, cast: mod.CAST ?? castOf(entry.station), deeper: entry.deep ? [] : mod.DEEPER ?? [], onDeeper: (d) => openDeeper(d),
+      structures: mod.STRUCTURES ?? [], onStructure: (s) => structure.open(s),
       onHold: () => openHold(f),
       onEnd: () => { markWatched(f.station); watched = readWatched(); palace.refresh(); },
       onChange: () => { dirty = true; if (!f.player.state().held) f.holdPanel?.close(); updateHash(); },
@@ -294,6 +302,7 @@ async function boot() {
 
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range')) return;
+    if (structure.isOpen()) { if (e.key === 'Escape') structure.close(); return; }
     if (e.key === 'Escape') { if (palace.indexOpen()) palace.closePanels(); else if (!about.hidden) toggleAbout(false); else if (mode === 'board') palace.select(null); return; }
     if ((e.key === 'b' || e.key === 'B') && mode === 'episode') { e.preventDefault(); backToBoard(); }
     if ((e.key === 'f' || e.key === 'F') && mode === 'episode') { e.preventDefault(); toggleFree(); }
@@ -322,7 +331,7 @@ async function boot() {
       if (f.u >= 1) { const then = flight.then; flight = null; delete page.dataset.moving; then(); dirty = true; }
     } else if (mode === 'board') {
       if (now - lastBoardDraw > 1 / 30 || dirty || palace.busy()) { draw(palace.frame(now, aspect())); palace.place(stage.project); lastBoardDraw = now; dirty = false; }
-    } else if (mode === 'episode' && film) {
+    } else if (mode === 'episode' && film && !structure.isOpen()) { // under the 3D panel the film rests: one WebGL picture at a time
       const moved = film.player.tick(dt);
       if (notes.isOpen()) syncNotes();
       const c = film.player.state();

@@ -15,6 +15,8 @@
 import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
+import { stood, legs, rod, bar, floated } from './ep09-stand-f.js';
+import { phonedPlay } from './ep07-stand.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Pipes, sluices and a stage',
@@ -125,8 +127,8 @@ const mainsSet = {
         { id: 'drop', kind: 'spheres', material: 'water', channel: 2, points: [[-0.2, 0.95 - ((local * 0.9) % 1) * 0.5, 0]], radius: 0.06, g: 30 },
         { id: 'street', kind: 'slab', material: 'stone', channel: 3, pos: [0, -2.0, -0.4], size: [10, 0.3, 1.4], g: 300 },
         { id: 'burst', kind: 'cloud', material: 'water', body: false, g: 300, points: SPRAY },
-        ...plate('r1', `valve ${FAULT.address}`, [-2.6, 2.75, 0], { height: 0.22, w: 4.4 }),
-        ...plate('r2', `instruction ${FAULT.instruction}`, [2.6, 2.75, 0], { height: 0.22, w: 4.4 }),
+        ...plate('r1', `valve ${FAULT.address}`, [-2.35, 2.75, 0], { height: 0.22, w: 4.2 }),
+        ...plate('r2', `instruction ${FAULT.instruction}`, [2.35, 2.75, 0], { height: 0.22, w: 4.2 }),
         ...plate('r3', `expression ${FAULT.expression}: Z is 0`, [0.4, 1.95, 0.3], { height: 0.26, alpha: fadeIn(local, 7.6, 8.4) }),
       ], 0),
       ...tag([
@@ -144,7 +146,7 @@ const mainsSet = {
     return [
       { id: 'one', text: 'one event, three reports', at: [0, -2.45, 0.4], tone: 'gold', alpha: window(local, 4.0, 4.8, 10.6, 11.2) },
       { id: 'gene', text: 'a mutation shows only at the top: in the phenotype', at: [0, -2.45, 0.4], tone: 'light', alpha: window(local, 11.4, 12.2, 15.6, 16.2) },
-      { id: 'tick', text: `tick ${Math.max(1, Math.min(TRACE.length, tick + 1))} of ${TRACE.length}: ${QUANTUM} at most, then the next`, at: [1.2, 3.15, 0.3], tone: 'light', alpha: window(local, TICK0, TICK0 + 0.5, 32.2, 32.8) },
+      { id: 'tick', text: `tick ${Math.max(1, Math.min(TRACE.length, tick + 1))} of ${TRACE.length}: ${QUANTUM} at most, then the next`, at: [-1.9, 3.15, 0.3], tone: 'light', alpha: window(local, TICK0, TICK0 + 0.5, 32.2, 32.8) },
     ];
   },
 };
@@ -192,8 +194,8 @@ const screenSet = {
     ...tag([
       ...plate('h1', `puppet, then system: ${historyOne(OVERWRITE).slice(14, 28)}`, [0, 2.3, 0], { height: 0.24, w: 7.6 }),
       ...plate('h2', `system, then puppet: ${historyTwo(OVERWRITE).slice(14, 28)}`, [0, 1.55, 0], { height: 0.24, w: 7.6 }),
-      { id: 'wire', kind: 'tubes', material: 'brass', channel: 1, paths: [[[-4.2, -0.6, 0], [-1.0, -0.2, 0], [1.0, -0.2, 0], [4.2, -0.6, 0]]], thick: 0.025, g: 160 },
-      { id: 'score', kind: 'slab', material: 'chalk', channel: 2, pos: [-3.4 + 6.8 * fadeIn(local, 22.0, 26.0), 0.1, 0.1], size: [0.6, 0.45, 0.04], g: 60 },
+      { id: 'wire', kind: 'tubes', material: 'brass', channel: 1, paths: [[[-2.88, -0.45, 0], [-1.0, -0.2, 0], [1.0, -0.2, 0], [4.2, -0.6, 0]]], thick: 0.025, g: 160 },
+      { id: 'score', kind: 'slab', material: 'chalk', channel: 2, pos: [-2.55 + 5.95 * fadeIn(local, 22.0, 26.0), 0.1, 0.1], size: [0.6, 0.45, 0.04], g: 60 },
       { id: 'piano', kind: 'slab', material: 'iron', channel: 3, pos: [-3.6, -0.3, 0], size: [1.4, 0.7, 0.8], g: 140 },
       ...plate('test', `${THINGS.filter(sendable).length} of ${THINGS.length} things could go over a wire;\n${THINGS.filter((t) => t.note).length} of those blur the line`, [1.4, -1.55, 0], { height: 0.24 }),
     ], 1, Infinity),
@@ -208,7 +210,9 @@ const screenSet = {
 // ---- screenplay ---------------------------------------------------------------------------------------------------------------------
 const V = (at, z, y = 0.5, x = 0, ly = 0.3, sp = 10.0) => VIEW(at, [x, y, z], [x * 0.3, ly, 0], sp);
 const ABOVE = (at, h = 8.2, x = 0.4, z = 5.8, sp = 12.0) => VIEW(at, [x, h, z], [x + 0.2, FY, 0.2], sp);
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({mains: [[0, [0.03, 1.73, -0.05], 10], [5.4, [0, 0.47, -0.03], 9.1], [17.9, [3.0, 0.4, 0.3], 6.0], [22.6, [-1.9, 1.5, 0.2], 4.4]], delta: [[0, [0.69, -0.38, -1.12], 12], [5.6, [0.52, -1.01, -0.49], 8.2]], screen: [[0, [0.03, 1.81, 0.01], 10], [6.2, [0, 0.13, -0.06], 8.45], [17, [0.02, 1.22, 0.02], 9.27], [22.4, [0.25, 0.23, 0.02], 8.4]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d10',
   title: 'When the levels leak',
   scenes: [
@@ -252,7 +256,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, lift: 0.6, stagger: 0.5 }, { at: 16.0, dur: 2.4, lift: 0.5, stagger: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- cast and proofs ------------------------------------------------------------------------------------------------------------------
 export const CAST = Object.freeze([
@@ -318,7 +322,36 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9 (planned to branch from deep dive 1). Captions are original; the fault report, emulation, scheduler, translators, two languages and the two writers of one screen are our own models, computed.',
 });
 
-const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { mains: mainsSet, delta: deltaSet, screen: screenSet }, credit: CREDIT, index: INDEX, glyph, n });
+// ---- what holds it up (ep09-stand-f.js): posts under the pipes down to the street, rods behind the plates and the board, legs under
+// the piano and the screen; the delta lies on its sand bed, which is grains
+const STREET_TOP = -1.84;
+const byId = (ps) => new Map(ps.map((p) => [p.id, p]));
+const BED = 'rests on the sand bed of the delta, which is grains (a map seen from above)';
+const POSTS = [-4.2, -2.6, 0.5, 3.6];
+const mainsStood = stood(mainsSet, (ps) => {
+  const m = byId(ps); const out = ps.map((p) => (p.id === 'drop' ? floated(p, 'a drop falling from the tap') : p));
+  for (const id of ['pipes', 'pipes2']) if (m.has(id)) out.push(...POSTS.map((x, k) => rod(`mains-${id}-post${k}`, [x, -1.32, 0], m.get(id), { floorY: STREET_TOP, thick: 0.03 })));
+  for (const [id, z, floorY] of [['r1-plate', -0.16, STREET_TOP], ['r2-plate', -0.16, STREET_TOP], ['r3-plate', 0.22, STREET_TOP], ['emu-plate', 0.42, -1.9], ['board', -0.16, STREET_TOP]]) {
+    if (!m.has(id)) continue; const L = legs(`mains-${id.replace('-plate', '')}`, m.get(id), { back: true, z, floorY }); out.push(...L);
+    // the plates over the pipes stand clear of them: a short pin from each plate's back to its rod
+    if (z === -0.16 && id !== 'board') out.push(...L.map((r) => bar(`${r.id}-pin`, [r.a[0], r.a[1], m.get(id).pos[2] - 0.05], [r.a[0], r.a[1], z], m.get(id))));
+  }
+  return out;
+});
+const deltaStood = stood(deltaSet, (ps) => {
+  const out = ps.map((p) => (/^sl\d$/.test(p.id) ? floated({ ...p, pos: [p.pos[0], p.pos[1] + 0.035, p.pos[2]] }, BED) : /^ch\d$/.test(p.id) || p.id === 'pebble' ? floated(p, BED) : p));
+  const m = byId(ps);
+  [['t0-plate', 0.42], ['t1-plate', 0.38], ['t2-plate', 0.34]].forEach(([id, spread]) => { if (m.has(id)) out.push(...legs(`delta-${id.replace('-plate', '')}`, m.get(id), { back: true, spread })); });
+  return out;
+});
+const screenStood = stood(screenSet, (ps) => {
+  const m = byId(ps); const out = ps.map((p) => (p.id === 'score' ? floated(p, 'the score travelling down the wire') : p));
+  if (m.has('screen')) out.push(...legs('screen-cloth', m.get('screen'), { back: true, spread: 0.34 }));
+  if (m.has('piano')) out.push(...legs('screen-piano', m.get('piano'), { spread: 0.34 }));
+  [['h1-plate', 0.29], ['h2-plate', 0.184]].forEach(([id, spread]) => { if (m.has(id)) out.push(...legs(`screen-${id.replace('-plate', '')}`, m.get(id), { back: true, spread })); });
+  return out;
+});
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { mains: mainsStood, delta: deltaStood, screen: screenStood }, credit: CREDIT, index: INDEX, glyph, n });
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({

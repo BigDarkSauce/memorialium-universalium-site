@@ -8,6 +8,7 @@
  * Shot keys (ep09-forms.js): drift, weave:R, slide, chunks, dune:s, dune:s:air, sea.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedPlay } from './ep09-stand.js';
 
 const CAM = (z, y, ly, span, x = 0) => ({ pos: [x, y, z], look: [0, ly, 0], span });
 /** Gusts on the dune: shift s leaps at `at` (grains in the air) and lands 0.6 s later. */
@@ -17,7 +18,8 @@ const gusts = (from, every, count) => Array.from({ length: count }, (_, s) => [
 ]).flat();
 export const GUSTS = Object.freeze({ from: 5.4, every: 1.6, count: 9 });
 
-export const PLAY = Object.freeze({
+/** The screenplay before its phone keys are added (deep dives 1 and 2 borrow its scenes). */
+export const RAW = Object.freeze({
   id: 'ep09',
   title: 'Levels of description',
   scenes: [
@@ -158,6 +160,10 @@ export const PLAY = Object.freeze({
     },
   ],
 });
+
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+export const FRAMES = Object.freeze({loom: [[0,[0,1.6,0],11], [6.2,[0,2.8,0],5]], rule: [[0,[0,2.6,0],5], [6.8,[0,2.3,0],4.6], [12.2,[0,1.5,0],7]], picture: [[0,[0,0.3,0],11.4]], microscope: [[0,[0,0.3,0],11.4], [6.6,[0,2.75,0.4],3], [11.4,[0.4,2.2,0.2],5.5], [15.0,[0,0.3,0],11.4]], laws: [[0,[0,0.3,0],11.4]], chunk: [[0,[-0.3,0.3,0],11.8]], chess: [[0,[0,0.6,0],6], [12.6,[0,0.4,0],9.2], [16.2,[0,0.6,0],6], [21.2,[0,0.4,0],9.2]], kinds: [[0,[0,0.3,0],11.4]], dune: [[0,[0.04,-0.02,-0.25],10], [16.8,[0.51,-0.14,-0.19],10]], swell: [[0,[0.03,0.74,-0.2],11], [6.2,[0,1.54,-0.34],11]], levels: [[0,[0,0.3,0],11.4]], coda: [[0,[0,1.2,0],12]]});
+export const PLAY = Object.freeze(phonedPlay(RAW, FRAMES));
 
 const BUILT = build(PLAY);
 

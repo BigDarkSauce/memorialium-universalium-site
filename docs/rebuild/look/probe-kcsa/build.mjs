@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parsePdb } from '../../../../tools/parts/pdb.mjs';
-import { mean, sub, add, scale, dot, planeNormal, frameFrom } from '../../../../tools/parts/geom.mjs';
+import { mean, sub, add, scale, dot, length, planeNormal, frameFrom } from '../../../../tools/parts/geom.mjs';
 import { hydrophobicSlab } from '../../../../tools/parts/belt.mjs';
 import { poreAlong } from '../../../../tools/parts/pore.mjs';
 import { cartoonOf } from '../../../../tools/parts/secondary.mjs';
@@ -76,11 +76,36 @@ writeFileSync(`${OUT}kcsa.bin`, buf);
 const protein = atoms.filter((a) => !a.het).map((a) => ({ p: a.f, el: a.el.toUpperCase() }));
 const Y0 = -3.2; const Y1 = 3.2;
 const profile = poreAlong(protein, { from: [0, Y0, 0], to: [0, Y1, 0] }, { step: 0.05 }).map((q) => ({ y: r2(Y0 + q.s), radius: r3(q.radius) }));
-const wall = wallOf(profile, RECIPE.clear);
+// the ions' band: from the lowest to the highest K+ of the file, plus one ionic radius; there the wall is widened to the ionic radius and a
+// hair, so the marks are not cut (the measured filter radius is narrower than an ion: its oxygens hold the ion directly)
+const KY = struct.hetero.filter((a) => a.res === 'K').map((a) => toFrame(a.p)[1]);
+const ionBand = { y0: Math.min(...KY) - 0.138, y1: Math.max(...KY) + 0.138, r: 0.138 + RECIPE.ionClear };
+const wall = wallOf(profile, RECIPE.clear, ionBand);
 
 // ---- per chain: plane, helices, filter, drawing (book), fold --------------------------------------------------------------------------
 const tm = source.transmembrane;
 const helixName = (h) => (h.from === tm[0][0] ? 'outer helix' : h.from === tm[1][0] ? 'inner helix' : h.to === f0 - 1 ? 'pore helix' : null);
+/**
+ * A subunit's measured width across its plane, as a table by r (the plane's radial coordinate, 0.05 nm steps): the 5th to 95th percentile
+ * of t among the subunit's atoms within 0.25 nm of r (at least 12), smoothed over five steps, then kept inside the subunit's quarter:
+ * |t| <= r tan 42 degrees, an 84 degree wedge about the axis centred on its drawing plane (which is the middle of its atoms' azimuths).
+ * The four planes are 90 degrees apart, so the four wedges never overlap: neighbours come within 6 degrees and never meet. Never thinner
+ * than 0.3 nm, or 80 % of the wedge near the axis (a sliver lets the ink of its far side show through).
+ */
+function depthBands(pts, phi) {
+  const tw = Math.tan((RECIPE.wedgeDeg * Math.PI) / 180); const er = [Math.cos(phi), 0, Math.sin(phi)]; const et = [-Math.sin(phi), 0, Math.cos(phi)];
+  const rt = pts.map((p) => [dot(p, er), dot(p, et)]); let raw = [];
+  for (let r = 0.05; r <= 2.9 + 1e-9; r += 0.05) {
+    const ts = rt.filter((q) => Math.abs(q[0] - r) <= 0.25).map((q) => q[1]).sort((a, b) => a - b);
+    if (ts.length >= 12) raw.push({ r, lo: pct(ts, 0.05), hi: pct(ts, 0.95) });
+  }
+  raw = raw.map((q, i) => { const w = raw.slice(Math.max(0, i - 4), i + 5); return { r: q.r, lo: w.reduce((a, x) => a + x.lo, 0) / w.length, hi: w.reduce((a, x) => a + x.hi, 0) / w.length }; });
+  return raw.map((q) => {
+    const w = q.r * tw; let lo = Math.max(q.lo, -w); let hi = Math.min(q.hi, w); const need = Math.min(0.3, 0.8 * 2 * w);
+    if (!(hi - lo >= need)) { const c = Math.max(-w + need / 2, Math.min(w - need / 2, (lo + hi) / 2)); lo = c - need / 2; hi = c + need / 2; }
+    return { r: r2(q.r), lo, hi };
+  });
+}
 const subs = CHAINS.map((chain, i) => {
   const mine = atoms.filter((a) => a.s === i); const pts = mine.map((a) => a.f);
   const pl = planeOf(pts); const er = [Math.cos(pl.phi), 0, Math.sin(pl.phi)]; const et = [-Math.sin(pl.phi), 0, Math.cos(pl.phi)];
@@ -93,7 +118,7 @@ const subs = CHAINS.map((chain, i) => {
   });
   if (helices.some((h) => !h.name) || helices.length !== 3) throw new Error(`chain ${chain}: helices ${JSON.stringify(helices.map((h) => [h.from, h.to]))}`);
   const filter = cas.filter((a) => a.seq >= f0 && a.seq <= f1).map((a) => ry(a.f));
-  const book = bookOf({ chain, phi: pl.phi, halfDepth: Math.min(RECIPE.maxHalfDepth, (pct(ts, 0.9) - pct(ts, 0.1)) / 2), tc: (pct(ts, 0.9) + pct(ts, 0.1)) / 2, helices, filter, fill: FILL[chain] }, wall);
+  const book = bookOf({ chain, phi: pl.phi, halfDepth: Math.min(RECIPE.maxHalfDepth, (pct(ts, 0.9) - pct(ts, 0.1)) / 2), tc: (pct(ts, 0.9) + pct(ts, 0.1)) / 2, depth: depthBands(pts, pl.phi), helices, filter, fill: FILL[chain] }, wall);
   const { segments } = cartoonOf(struct.atoms.filter((a) => a.chain === chain), struct.helices, struct.sheets, chain, toFrame);
   const seqs = mine.filter((a) => !a.het).map((a) => a.seq);
   return {
@@ -110,7 +135,17 @@ subs.push({ i: 4, chain: 'ions', group: 'ions', label: 'ions and water', molecul
 
 // ---- marks: the ions and the water at their file positions; the filter's carbonyl oxygens (O of 75-78) and the Thr75 side-chain oxygen ---
 const marks = {
-  ions: ionAtoms.map((a) => ({ k: a.res, s: 4, chain: a.chain, seq: a.seq, p: v2(a.f) })),
+  ions: (() => {
+    // Two K+ at a time in the filter, about 0.75 nm apart (Doyle et al. 1998): the outer ion is the highest; the inner one is the K+ whose
+    // distance from it is nearest 0.75 nm; a K+ closer than 0.4 nm to the inner one is that ion's other position (two cations cannot sit
+    // 0.33 nm apart). Every atom stays in the real layer; only the marks tell them apart.
+    const ks = ionAtoms.filter((a) => a.res === 'K').sort((a, b) => b.f[1] - a.f[1]);
+    const role = new Map(); const outer = ks[0]; role.set(outer, 'outer');
+    const rest = ks.slice(1).sort((a, b) => Math.abs(length(sub(a.f, outer.f)) - 0.75) - Math.abs(length(sub(b.f, outer.f)) - 0.75));
+    if (rest[0]) role.set(rest[0], 'inner');
+    for (const a of rest.slice(1)) role.set(a, length(sub(a.f, rest[0].f)) < 0.4 ? 'alt' : 'other');
+    return ionAtoms.map((a) => ({ k: a.res, s: 4, chain: a.chain, seq: a.seq, p: v2(a.f), role: a.res === 'K' ? role.get(a) : 'water' }));
+  })(),
   oxygens: atoms.filter((a) => !a.het && a.seq >= f0 && a.seq <= f1 - 1 && (a.name === 'O' || (a.seq === f0 && a.name === 'OG1'))).map((a) => ({ s: a.s, chain: a.chain, seq: a.seq, res: a.res, name: a.name, p: v2(a.f) })),
 };
 
@@ -145,6 +180,16 @@ const quarter = (a, b, sgn) => {
   let ss = 0; let k = 0; for (const [seq, p] of A) { const q = B.get(seq); if (!q) continue; const th = (sgn * Math.PI) / 2; const r = [p[0] * Math.cos(th) - p[2] * Math.sin(th), p[1], p[0] * Math.sin(th) + p[2] * Math.cos(th)]; ss += (r[0] - q[0]) ** 2 + (r[1] - q[1]) ** 2 + (r[2] - q[2]) ** 2; k += 1; }
   return r3(Math.sqrt(ss / k));
 };
+// ---- check: the drawn lumen is the measured one. The drawn half-gap at a height is the body's inner edge there (every subunit's plane holds
+// the axis, so in the cut-away the gap between A and C is twice it); compared with the measured radius at the gate and in the cavity.
+const drawnHalfGap = (y) => { const rows = subs[0].book.rows; const q = rows.reduce((b, x) => (Math.abs(x.y - y) < Math.abs(b.y - y) ? x : b), rows[0]); return r3(q.r0); };
+const radiusAt = (y) => profile.reduce((b, q) => (Math.abs(q.y - y) < Math.abs(b.y - y) ? q : b), profile[0]).radius;
+const lumenCheck = Object.fromEntries([['gate', profile.filter((q) => q.y >= -2 && q.y <= -0.6).reduce((b, q) => (q.radius < b.radius ? q : b))], ['cavity', profile.filter((q) => q.y >= -0.6 && q.y <= 0.5).reduce((b, q) => (q.radius > b.radius ? q : b))]].map(([k, q]) => {
+  const drawn = drawnHalfGap(q.y); const measured = radiusAt(q.y); const diff = r3(drawn - measured);
+  if (Math.abs(diff) > 0.03) throw new Error(`the drawn ${k} (half-gap ${drawn} nm at y ${q.y}) differs from the measured radius ${measured} nm by more than 0.03 nm`);
+  return [k, { y: q.y, measuredRadiusNm: measured, drawnHalfGapNm: drawn, differenceNm: diff }];
+}));
+lumenCheck.filter = { y: [r2(ionBand.y0), r2(ionBand.y1)], measuredNarrowestNm: profile.filter((q) => q.y >= ionBand.y0 && q.y <= ionBand.y1).reduce((b, q) => Math.min(b, q.radius), 9), drawnHalfGapNm: r3(ionBand.r), note: 'widened to the K+ ionic radius plus 0.02 nm so the ions show' };
 const fourfold = CHAINS.map((c, i) => { const nb = CHAINS[(i + 1) % 4]; return { chain: c, onto: nb, rmsNm: Math.min(quarter(c, nb, 1), quarter(c, nb, -1)) }; });
 
 // ---- out ------------------------------------------------------------------------------------------------------------------------------
@@ -168,12 +213,13 @@ const measured = {
   fourfold,
   planes: Object.fromEntries(subs.slice(0, 4).map((s) => [s.chain, s.plane])), halfDepthNm: A.book.halfDepth, wedgeDeg: RECIPE.wedgeDeg,
   pore: { filterY: out.filterY, narrowestInFilter: narrowestIn(out.filterY[0], out.filterY[1]), cavityWidest: widestIn(-0.6, 0.5), narrowestBelowCavity: narrowestIn(-2, -0.6), note: 'radius of the largest axis-centred sphere touching no protein atom (van der Waals surface), tools/parts/pore.mjs' },
-  ions: marks.ions.map((q) => ({ k: q.k, chain: q.chain, seq: q.seq, y: q.p[1], r: r2(Math.hypot(q.p[0], q.p[2])) })),
+  ions: marks.ions.map((q) => ({ k: q.k, role: q.role, chain: q.chain, seq: q.seq, y: q.p[1], r: r2(Math.hypot(q.p[0], q.p[2])) })),
+  ionSpacingNm: (() => { const k = marks.ions.filter((q) => q.k === 'K'); const out = {}; for (let i = 0; i < k.length; i += 1) for (let j = i + 1; j < k.length; j += 1) out[`${k[i].seq}-${k[j].seq}`] = r3(length(sub(k[i].p, k[j].p))); return out; })(),
   filterOxygensChainA: marks.oxygens.filter((q) => q.chain === 'A').map((q) => ({ atom: `${q.res}${q.seq} ${q.name}`, y: q.p[1], r: r2(Math.hypot(q.p[0], q.p[2])) })),
-  pulled: out.pulledRule, sitsOnAtoms: Object.fromEntries(subs.slice(0, 4).map((s) => [s.chain, onAtoms(s)])),
+  lumenCheck, pulled: out.pulledRule, sitsOnAtoms: Object.fromEntries(subs.slice(0, 4).map((s) => [s.chain, onAtoms(s)])),
 };
 writeFileSync(`${OUT}measured.json`, JSON.stringify(measured, null, 1));
 writeFileSync(`${HERE}drawing.svg`, svgOf({ books: subs.slice(0, 4).map((s) => s.book), half: HALF, ions: marks.ions, oxygens: marks.oxygens.map((q) => { const s = subs[q.s]; return { chain: q.chain, p: [Math.sign(Math.cos(s.book.phi)) * Math.hypot(q.p[0], q.p[2]), q.p[1]] }; }), tags: true }));
 console.log('kcsa', n, 'atoms (file heavy atoms', fileHeavy, ')', 'push', r2(push), 'fourfold', JSON.stringify(fourfold));
-console.log('pore', JSON.stringify(measured.pore), 'sits on atoms', JSON.stringify(measured.sitsOnAtoms.A));
+console.log('lumen', JSON.stringify(lumenCheck)); console.log('pore', JSON.stringify(measured.pore), 'sits on atoms', JSON.stringify(measured.sitsOnAtoms.A));
 console.log('planes', JSON.stringify(measured.planes.A), 'rows', A.book.rows.length, 'halfDepth', A.book.halfDepth, 'slab', JSON.stringify(measured.membrane.estimatedSlab));

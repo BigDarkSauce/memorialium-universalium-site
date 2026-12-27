@@ -13,6 +13,10 @@ import { codeOf, codonsOf, addSArith, austerize } from '../../core/geb/tnt-codes
 import { sceneOf, castOf } from './ep08-play.js';
 import { PROOFS as ALL, ONE_PLUS_ONE } from './ep08-rigor.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
+import { rod, legs, foot } from './ep08-stand-c.js';
+import { fmt } from '../../core/cmrb/round.js';
 
 const FRONT = (z, y, x, look, span, lx = 0) => ({ pos: [x, y, z], look: [lx, look, 0], span });
 const faultLines = (faults) => new Set(faults.map((f) => Number(/line (\d+)/.exec(f)?.[1])).filter(Boolean));
@@ -96,7 +100,9 @@ const TRUTH = Object.freeze(TRANSLATIONS.map((t) => holds(t.s, {}, { base: 40 })
 const WF = Object.freeze(TRANSLATIONS.map((t) => wellFormed(t.s).ok)); const LETTERS = Object.freeze(TRANSLATIONS.map((t) => lettersOf(t.s)));
 const AUS = austerize('<S0=0⊃∀a:∃b:a=S(SS0·b)>'); const SQUARES = upto(40).filter((n) => n === n * n).join(' and ');
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({general: [[0,[0,0.4,0],9.0], [13.8,[0.07,0.41,0.04],10.2], [22.8,[-0.07,0.84,-0.04],10.2], [31.4,[-0.69,0.23,0.02],8.77]],exists: [[0,[0.05,1.8,-0.08],10.2], [5.8,[0.05,0.39,0.02],10.2], [11,[0.63,0.18,0.06],8.77], [24.6,[-0.73,0.68,-0.02],8.77], [33.8,[-0.67,0.22,-0.02],8.77]],successor: [[0,[-0.01,1.8,-0.09],9.4], [5.8,[-0.07,-0.34,0.03],9.4], [15.9,[0.63,0.22,0.02],8.77], [20.4,[0.04,-0.33,0.07],9.4], [34.5,[-0.04,0.4,0.01],9.4]],exercises: [[0,[-0.05,1.91,-0.08],10], [5.8,[0,-0.12,0.01],8.45]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d12',
   title: 'The chapter\'s exercises, worked',
   scenes: [
@@ -174,22 +180,23 @@ export const PLAY = Object.freeze({
         { at: 13.8, key: 'dv:d12:x2', dur: 1.2, stagger: 0.4, lift: 0.5 }, { at: 27.6, key: 'dv:d12:x3', dur: 1.2, stagger: 0.4, lift: 0.5 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- shared pieces ----------------------------------------------------------------------------------------------------
 const SLAB_Y = (k, n) => 2.1 - k * (n > 5 ? 0.56 : 0.66);
 /** Lines of a derivation as stone blocks with chalk (or rust, if refused) letters, the left column of a shot. */
-const blocks = (id, rows, x = -1.4, w = 3.6) => rows.filter(Boolean).flatMap((r, k, all) => [
-  { id: `${id}b${k}`, kind: 'slab', material: 'stone', ch: 2, pos: [x, SLAB_Y(k, all.length), -0.1], size: [w, 0.48, 0.28], g: 120 },
-  { id: `${id}t${k}`, kind: 'text', text: r.f, pos: [x, SLAB_Y(k, all.length), 0.16], height: 0.27, material: r.ok ? 'chalk' : 'rust', ch: 3 },
-]);
+const blocks = (id, rows, x = -1.4, w = 3.6, { dy = 0, sfx = '' } = {}) => { const all = rows.filter(Boolean); return [...all.flatMap((r, k) => [
+  { id: `${id}b${k}${sfx}`, kind: 'slab', material: 'stone', ch: 2, pos: [x, SLAB_Y(k, all.length) + dy, -0.1], size: [w, 0.48, 0.28], g: 120 },
+  { id: `${id}t${k}${sfx}`, kind: 'text', text: r.f, pos: [x, SLAB_Y(k, all.length) + dy, 0.16], height: 0.27, material: r.ok ? 'chalk' : 'rust', ch: 3 },
+]), ...[-1, 1].map((s) => rod(`blocks-${id}${sfx}-rod${s < 0 ? 'L' : 'R'}`, [x + s * w * 0.34, SLAB_Y(0, all.length) + dy - 0.04, -0.266], { ch: 2 }))]; };
 const ticks = (L, local, id, rows, t0, dt, stop, x = 1.0) => rows.filter(Boolean).forEach((r, k, all) => {
   const when = t0 + k * dt;
   L(`${id}${k}`, r.ok ? `✓ ${r.by}` : `✗ ${r.why}`, [x, SLAB_Y(k, all.length), 0.3], { size: 'xs', tone: r.ok ? 'gold' : 'ember', alpha: fade(local, when, when + 0.5, stop - 0.4, stop) });
 });
 const stick = (id, n, x, y0) => [
-  { id: `${id}w`, kind: 'bar', material: 'wood', ch: 1, a: [x, y0, 0], b: [x, y0 + 0.5 + n * 0.22, 0], thick: 0.07, g: 90 },
-  ...(n ? [{ id: `${id}n`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(n - 1).map((k) => [[x - 0.13, y0 + 0.3 + k * 0.22, 0.05], [x + 0.13, y0 + 0.3 + k * 0.22, 0.05]]), thick: 0.02, g: 30 * n }] : []),
+  { id: `${id}-wood`, kind: 'bar', material: 'wood', ch: 1, a: [x, y0, 0], b: [x, y0 + 0.5 + n * 0.22, 0], thick: 0.07, g: 90 },
+  rod(`${id}-foot`, [x, y0 + 0.05, 0], { ch: 1 }),
+  ...(n ? [{ id: `${id}-notch`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(n - 1).map((k) => [[x - 0.13, y0 + 0.3 + k * 0.22, 0.05], [x + 0.13, y0 + 0.3 + k * 0.22, 0.05]]), thick: 0.02, g: 30 * n }] : []),
 ];
 const netPaths = (lift, y0, x0, x1, hole = false) => {
   const xs = upto(10).map((j) => x0 + (j * (x1 - x0)) / 10); const zs = upto(4).map((j) => -1.0 + j * 0.5);
@@ -206,8 +213,9 @@ const general = {
     if (v === 'open') {
       const lift = 1.4 * (1 - Math.min(1, Math.max(0, (local - 1.2) / 2.4)));
       return [
-        ...upto(5).flatMap((c) => stick(`p${c}`, c, POST_X(c), -1.4)),
+        ...upto(5).flatMap((c) => stick(`general-p${c}`, c, POST_X(c), -1.4)),
         { id: 'net', kind: 'tubes', material: 'thread', ch: 2, paths: netPaths(lift, 0.25, -3.5, 3.5), thick: 0.02, g: 800 },
+        ...stakes('general-net', lift, 0.25, -3.5, 3.5),
         { id: 'slate', kind: 'slab', material: 'stone', ch: 2, pos: [0, 2.55, -0.4], size: [5.2, 0.8, 0.14], g: 300 },
         { id: 'line', kind: 'text', text: OPEN_GEN[2].f, pos: [0, 2.55, -0.26], height: 0.42, material: 'chalk', ch: 3 },
       ];
@@ -216,6 +224,8 @@ const general = {
       const box = [[-3.6, -0.3], [1.0, -0.3], [1.0, 2.2], [-3.6, 2.2]];
       return [
         ...box.map((p, j) => { const q = box[(j + 1) % 4]; return { id: `fb${j}`, kind: 'bar', material: 'chalk', ch: 1, a: [p[0], p[1], 0], b: [q[0], q[1], 0], thick: 0.035, g: 150 }; }),
+        rod('general-fence-legL', [-3.4, -0.33, -0.04], { ch: 1 }), rod('general-fence-legR', [0.8, -0.33, -0.04], { ch: 1 }),
+        ...stakes('general-tear', 0, 3.2, -3.2, 0.6),
         { id: 'prem', kind: 'text', text: 'a=0', pos: [-1.3, 1.6, 0.05], height: 0.4, material: 'chalk', ch: 3 },
         { id: 'gen', kind: 'text', text: '∀a:a=0', pos: [-1.3, 0.5, 0.05], height: 0.4, material: 'rust', ch: 3 },
         { id: 'tear', kind: 'tubes', material: 'thread', ch: 2, paths: netPaths(0, 3.2, -3.2, 0.6, true), thick: 0.02, g: 500 },
@@ -223,8 +233,11 @@ const general = {
     }
     if (v === 'euclid') {
       return EUCLID.flatMap((e, k) => [
-        { id: `eu${k}`, kind: 'slab', material: 'stone', ch: 1, pos: [-3.6 + k * 1.2, -0.9 + 0.35 * k, 0], size: [1.0, 0.7 + 0.35 * k, 0.4], g: 100 },
+        { id: `general-eu${k}-block`, kind: 'slab', material: 'stone', ch: 1, pos: [-3.6 + k * 1.2, -0.9 + 0.35 * k, 0], size: [1.0, 0.7 + 0.35 * k, 0.4], g: 100 },
         { id: `ep${k}`, kind: 'disc', material: 'gold', ch: 2, pos: [-3.6 + k * 1.2, -0.45 + 0.7 * k, 0.25], radius: 0.16, thick: 0.08, g: 30 },
+        ...foot(`general-eu${k}-foot`, { kind: 'slab', ch: 1, pos: [-3.6 + k * 1.2, -0.9 + 0.35 * k, 0], size: [1.0, 0.7 + 0.35 * k, 0.4] }),
+        // each gold prime stands on a short pin on its block (the first already rests on its own)
+        ...(k ? [rod(`general-eu${k}-pin`, [-3.6 + k * 1.2, -0.45 + 0.7 * k - 0.155, 0.19], { ch: 2 }, { floorY: -0.6 + 0.525 * k })] : []),
       ]);
     }
     return blocks('rt', V_REFL);
@@ -232,13 +245,13 @@ const general = {
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
     upto(5).forEach((c) => L(`pc${c}`, `c=${c}: ${POST_OK[c] ? '✓' : '✗'}`, [POST_X(c), -1.75, 0.2], { size: 'xs', tone: 'gold', alpha: fade(local, 1.0 + 0.2 * c, 1.5 + 0.2 * c, 12.0, 12.6) }));
-    V_OPEN.forEach((r, k) => L(`o${k}`, `${k + 1}  ${r.f}   ${r.by} ${r.ok ? '✓' : '✗'}`, [0, 1.85 - k * 0.36, 0.3], { lang: 'zxx', size: 'xs', tone: k === 2 ? 'gold' : 'light', alpha: fade(local, 4.8 + k * 0.5, 5.3 + k * 0.5, 12.0, 12.6) }));
+    V_OPEN.forEach((r, k) => L(`o${k}`, `${k + 1}  ${r.f}   ${r.by} ${r.ok ? '✓' : '✗'}`, [0, 1.85 - k * 0.45, 0.3], { lang: 'zxx', size: 'xs', tone: k === 2 ? 'gold' : 'light', alpha: fade(local, 4.8 + k * 0.5, 5.3 + k * 0.5, 12.0, 12.6) }));
     L('arb', 'c free, no premise about it: arbitrary', [0, -2.2, 0.2], { size: 'xs', tone: 'dim', alpha: fade(local, 9.0, 9.6, 12.0, 12.6) });
     L('fz', 'fantasy: premise a=0', [-1.3, 2.45, 0.1], { size: 'xs', tone: 'light', alpha: fade(local, 13.2, 13.8, 20.6, 21.0) });
     L('fr', `✗ line 3: ${V_FENCE[2].why}`, [2.9, 0.5, 0.1], { size: 'xs', tone: 'ember', alpha: fade(local, 17.4, 18.0, 20.6, 21.0) });
     EUCLID.forEach((e, k) => {
-      L(`en${k}`, `${e.n}!+1 = ${e.m}`, [-3.6 + k * 1.2, -1.6, 0.3], { lang: 'zxx', size: 'xs', tone: 'light', alpha: fade(local, 22.0 + k * 0.3, 22.5 + k * 0.3, 29.2, 29.6) });
-      L(`ef${k}`, `prime ${e.p} > ${e.n}`, [-3.6 + k * 1.2, 0.0 + 0.7 * k, 0.3], { lang: 'zxx', size: 'xs', tone: e.ok ? 'gold' : 'ember', alpha: fade(local, 26.0 + k * 0.3, 26.5 + k * 0.3, 29.2, 29.6) });
+      L(`en${k}`, `${e.n}!+1 = ${e.m}`, [-3.6 + k * 1.2, k % 2 ? -2.1 : -1.6, 0.3], { lang: 'zxx', size: 'xs', tone: 'light', alpha: fade(local, 22.0 + k * 0.3, 22.5 + k * 0.3, 29.2, 29.6) });
+      L(`ef${k}`, `prime ${e.p} > ${e.n}`, [-3.6 + k * 1.2, 0.0 + 0.7 * k + (k === 4 ? -0.2 : k === 5 ? 0.1 : 0), 0.3], { lang: 'zxx', size: 'xs', tone: e.ok ? 'gold' : 'ember', alpha: fade(local, 26.0 + k * 0.3, 26.5 + k * 0.3, 29.2, 29.6) });
     });
     L('eu', 'Chapter II: for an arbitrary N, a prime above N; so for every N', [0, 3.1, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 21.6, 22.2, 29.2, 29.6) });
     ticks(L, local, 'rf', V_REFL, 30.4, 0.5, scene.dur);
@@ -247,10 +260,16 @@ const general = {
 };
 
 // ---- scene: exists ----------------------------------------------------------------------------------------------------
-const stamp = (id, x, y, press) => [
-  { id: `${id}h`, kind: 'bar', material: 'brass', ch: 1, a: [x, y + 0.55 + press, 0.3], b: [x, y + 1.3 + press, 0.3], thick: 0.06, g: 80 },
-  { id: `${id}f`, kind: 'disc', material: 'brass', ch: 1, pos: [x, y + 0.4 + press, 0.3], radius: 0.32, thick: 0.14, g: 120 },
+/** A hand stamp hanging on a thin rod from a short rail above it, the rail on two posts (as the episode's own stamp hangs). */
+const stamp = (id, x, y, press, railY) => [
+  { id: `${id}-handle`, kind: 'bar', material: 'brass', ch: 1, a: [x, y + 0.55 + press, 0.3], b: [x, y + 1.3 + press, 0.3], thick: 0.06, g: 80 },
+  { id: `${id}-face`, kind: 'disc', material: 'brass', ch: 1, pos: [x, y + 0.4 + press, 0.3], radius: 0.32, thick: 0.14, g: 120 },
+  { id: `${id}-hanger`, kind: 'bar', material: 'iron', tint: '#4a4440', ch: 1, g: 0, a: [x, railY - 0.02, 0.3], b: [x, y + 1.3 + press - 0.01, 0.3], thick: 0.016 },
+  { id: `${id}-hoistrail`, kind: 'bar', material: 'iron', tint: '#4a4440', ch: 1, g: 0, a: [x - 0.55, railY, 0.3], b: [x + 0.55, railY, 0.3], thick: 0.022 },
+  rod(`${id}-hoistpostL`, [x - 0.53, railY - 0.02, 0.3], { ch: 1 }), rod(`${id}-hoistpostR`, [x + 0.53, railY - 0.02, 0.3], { ch: 1 }),
 ];
+/** Four thin stakes at the corners of a net made by netPaths (the same height formula). */
+const stakes = (id, lift, y0, x0, x1) => [[x0, -1.0], [x1, -1.0], [x0, 1.0], [x1, 1.0]].map(([x, z], j) => rod(`${id}-stake${j}`, [x, y0 + lift + 0.06 * Math.sin(x * 1.9 + z), z], { ch: 2 }, { thick: 0.018 }));
 const pressAt = (local, t) => 0.5 * (1 - Math.min(1, Math.max(0, Math.abs(local - t) / 0.6)));
 const exists = {
   props(local, key) {
@@ -259,15 +278,16 @@ const exists = {
       return [
         { id: 'sa', kind: 'slab', material: 'stone', ch: 2, pos: [-2.4, 1.4, -0.1], size: [3.6, 0.8, 0.28], g: 200 },
         { id: 'sb', kind: 'slab', material: 'stone', ch: 2, pos: [2.4, 1.4, -0.1], size: [3.6, 0.8, 0.28], g: 200 },
+        ...[-2.4, 2.4].flatMap((x, j) => legs(`exists-s${j ? 'b' : 'a'}`, { kind: 'slab', ch: 2, pos: [x, 1.4, -0.1], size: [3.6, 0.8, 0.28] }, { back: true })),
         { id: 'ta', kind: 'text', text: AXIOMS[0], pos: [-2.4, 1.4, 0.16], height: 0.4, material: 'chalk', ch: 3 },
         { id: 'tb', kind: 'text', text: NOT_ALL_SUCC[1].f, pos: [2.4, 1.4, 0.16], height: 0.4, material: 'chalk', ch: 3 },
-        ...stamp('st', 0, 1.0, -0.5 + 0.5 * (1 - pressAt(local, 3.0) * 2)),
+        ...stamp('exists-st', 0, 1.0, -0.5 + 0.5 * (1 - pressAt(local, 3.0) * 2), 2.75),
       ];
     }
-    if (v === 'even') return [...blocks('ev', V_EVEN.slice(6), -1.4), ...blocks('nf', [V_FRESH[8]], 3.0, 3.2).map((b) => ({ ...b, id: `${b.id}x`, pos: [b.pos[0], b.pos[1] - 2.0, b.pos[2]] }))];
+    if (v === 'even') return [...blocks('ev', V_EVEN.slice(6), -1.4), ...blocks('nf', [V_FRESH[8]], 3.0, 3.2, { dy: -2.0, sfx: 'x' })];
     if (v === 'six') {
       const k = Math.min(5, Math.max(0, Math.floor((local - 23.4) / 0.8)));
-      return [...blocks('sx', V_SIX, -1.0, 3.8), ...stamp('st6', -3.6, SLAB_Y(k, 6) - 0.4, pressAt(local, 23.6 + k * 0.8) * -0.6)];
+      return [...blocks('sx', V_SIX, -1.0, 3.8), ...stamp('exists-st6', -3.6, SLAB_Y(k, 6) - 0.4, pressAt(local, 23.6 + k * 0.8) * -0.6, 3.3)];
     }
     return [
       ...blocks('nv', [{ f: NAIVE.from, ok: true }, { f: NAIVE.to, ok: false }], -1.0, 3.6),
@@ -284,7 +304,7 @@ const exists = {
     ticks(L, local, 'sx', V_SIX, 23.6, 0.8, 31.6, 1.6);
     L('sxe', `the end, true over 0..40: ${SIX_TRUE ? 'yes (0 is no successor)' : 'no'}`, [-1.0, -1.45, 0.3], { size: 'xs', tone: 'gold', alpha: fade(local, 28.6, 29.2, 31.6, 32.0) });
     L('nv', `naive rule: put SSS0 for a  ·  true over 0..40: ${NAIVE_TRUE ? 'yes' : 'no'}`, [-1.0, 0.6, 0.3], { size: 'xs', tone: 'ember', alpha: fade(local, 36.6, 37.2, end, scene.dur) });
-    L('nn', 'no rule of TNT does this', [-1.0, 0.25, 0.3], { size: 'xs', tone: 'dim', alpha: fade(local, 33.0, 33.6, end, scene.dur) });
+    L('nn', 'no rule of TNT does this', [-1.0, 0.1, 0.3], { size: 'xs', tone: 'dim', alpha: fade(local, 33.0, 33.6, end, scene.dur) });
   },
 };
 
@@ -303,6 +323,7 @@ const successor = {
     const wheels = (a, b) => [
       { id: 'wl', kind: 'gear', material: 'brass', ch: 1, pos: WHEEL.L, radius: WHEEL.r, teeth: WHEEL.teeth, thick: 0.28, angle: -a * tooth, g: 600 },
       { id: 'wr', kind: 'gear', material: 'brass', ch: 1, pos: WHEEL.R, radius: WHEEL.r, teeth: WHEEL.teeth, thick: 0.28, angle: -b * tooth, g: 600 },
+      ...[['L', WHEEL.L], ['R', WHEEL.R]].map(([s, c]) => rod(`successor-axle-${s}`, [c[0], c[1], -0.172], { ch: 1 })),
     ];
     if (v === 'join') return [...wheels(2, 2), { id: 'eq', kind: 'text', text: '=', pos: [-2.15, 0.4, 0.1], height: 0.7, material: 'chalk', ch: 3 }];
     if (v === 'refl') return blocks('rf', V_REFL.slice(0, 4), 1.2, 3.2);
@@ -311,6 +332,7 @@ const successor = {
       { id: 'c1', kind: 'text', text: ADD_S.from, pos: [0, 2.1, 0.05], height: 0.42, material: 'chalk', ch: 3 },
       { id: 'c2', kind: 'text', text: ADD_S.to, pos: [0, 0.0, 0.05], height: 0.42, material: 'gold', ch: 3 },
       { id: 'cs', kind: 'slab', material: 'stone', ch: 1, pos: [0, 1.05, -0.2], size: [8.6, 3.4, 0.12], g: 500 },
+      ...legs('successor-cs', { kind: 'slab', ch: 1, pos: [0, 1.05, -0.2], size: [8.6, 3.4, 0.12] }, { back: true, spread: 0.4 }),
     ];
   },
   labels(local, L, scene) {
@@ -320,14 +342,14 @@ const successor = {
     L('open', 'stated for terms r, s, t: (a+0) as well as SS0', [2.4, -0.65, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 10.0, 10.6, 13.6, 14.0) });
     ticks(L, local, 'rf', V_REFL.slice(0, 4), 14.8, 0.6, 18.4, 4.2);
     const p = pairNow(local);
-    L('pa', `a=${p.a}`, [WHEEL.L[0], WHEEL.L[1] - WHEEL.r - 0.35, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 19.4, 20.0, 32.2, 32.6) });
-    L('pb', `a′=${p.b}`, [WHEEL.R[0], WHEEL.R[1] - WHEEL.r - 0.35, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 19.4, 20.0, 32.2, 32.6) });
+    L('pa', `a=${fmt(p.a, 0)}`, [WHEEL.L[0], WHEEL.L[1] - WHEEL.r - 0.35, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 19.4, 20.0, 32.2, 32.6) });
+    L('pb', `a′=${fmt(p.b, 0)}`, [WHEEL.R[0], WHEEL.R[1] - WHEEL.r - 0.8, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 19.4, 20.0, 32.2, 32.6) });
     L('pn', p.click > 0.5 ? 'one click each: still different' : 'different numbers', [-2.15, 1.75, 0], { size: 'xs', tone: 'light', alpha: fade(local, 19.4, 20.0, 32.2, 32.6) });
-    V_P4.forEach((r, k) => { if (!r) return; const when = 23.8 + k * 0.6; L(`p4${k}`, `${k + 1}  ${r.f}   ${r.by} ${r.ok ? '✓' : '✗'}`, [2.6, 2.4 - k * 0.38, 0], { lang: 'zxx', size: 'xs', tone: r.by === 'contrapositive' ? 'gold' : 'light', alpha: fade(local, when, when + 0.4, 32.2, 32.6) }); });
-    L('box', 'lines 1 to 4: the fantasy', [2.6, -0.85, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 28.4, 29.0, 32.2, 32.6) });
+    V_P4.forEach((r, k) => { if (!r) return; const when = 23.8 + k * 0.6; L(`p4${k}`, `${k + 1}  ${r.f}   ${r.by} ${r.ok ? '✓' : '✗'}`, [2.6, 2.4 - k * 0.45, 0], { lang: 'zxx', size: 'xs', tone: r.by === 'contrapositive' ? 'gold' : 'light', alpha: fade(local, when, when + 0.4, 32.2, 32.6) }); });
+    L('box', 'lines 1 to 4: the fantasy', [2.6, -1.75, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 28.4, 29.0, 32.2, 32.6) });
     L('g1', groups(ADD_S.from), [0, 1.55, 0.1], { lang: 'zxx', size: 'xs', tone: 'light', alpha: fade(local, 33.4, 34.0, end, scene.dur) });
     L('g2', groups(ADD_S.to), [0, -0.55, 0.1], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 34.4, 35.0, end, scene.dur) });
-    L('g3', `102 is our code for S, put before each side by arithmetic ${ADD_S_OK ? '✓' : '✗'}  (our table, not the book's)`, [0, -1.0, 0.1], { size: 'xs', tone: 'dim', alpha: fade(local, 35.4, 36.0, end, scene.dur) });
+    L('g3', `102 is our code for S, put before each side by arithmetic ${ADD_S_OK ? '✓' : '✗'}  (our table, not the book's)`, [0, -1.1, 0.1], { size: 'xs', tone: 'dim', alpha: fade(local, 35.4, 36.0, end, scene.dur) });
   },
 };
 
@@ -339,7 +361,8 @@ const typeRow = (s, y, id) => { const cs = [...s]; return cs.flatMap((ch, j) => 
 const exercises = {
   props(local, key) {
     const k = Number(key.split(':').at(-1).slice(1));
-    return typeRow(TRANSLATIONS[k].s, 1.2, `x${k}-`);
+    const n = [...TRANSLATIONS[k].s].length;
+    return [...typeRow(TRANSLATIONS[k].s, 1.2, `x${k}-`), ...[-1, 1].map((s) => rod(`exercises-type${k}-rod${s < 0 ? 'L' : 'R'}`, [s * ((n - 1) / 2) * TB, 1.16, -0.136], { ch: 1 }))];
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
@@ -348,10 +371,10 @@ const exercises = {
     const t = TRANSLATIONS[k]; const letters = LETTERS[k];
     L('says', `“${t.says}”`, [0, 2.3, 0], { size: 'sm', tone: 'light', alpha: fade(local, start + 1.0, start + 1.6, stop - 0.4, stop) });
     L('wf', `well formed: ${WF[k] ? '✓' : '✗'}   true over 0..40: ${TRUTH[k] ? 'yes' : 'no'}`, [0, 0.45, 0], { size: 'xs', tone: TRUTH[k] ? 'gold' : 'ember', alpha: fade(local, start + 2.0, start + 2.6, stop - 0.4, stop) });
-    L('lt', `letters: ${letters.join(', ')}  (${letters.length})${letters.includes('a′') ? '  · needs a′' : ''}`, [0, 0.05, 0], { size: 'xs', tone: 'light', alpha: fade(local, start + 2.6, start + 3.2, stop - 0.4, stop) });
-    if (k === 1) L('sq', `a=(a·a) holds for a = ${SQUARES}`, [0, -0.4, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 10.4, 11.0, stop - 0.4, stop) });
-    if (k === 2) L('odd', `S0=0 is false, so the whole ⊃ is true; odd: a=S(SS0·a′)`, [0, -0.4, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 15.0, 15.6, stop - 0.4, stop) });
-    if (k === 2) L('aus', `with five letters it could be b; austere: ${AUS}`, [0, -0.85, 0], { lang: 'zxx', size: 'xs', tone: 'dim', alpha: fade(local, 23.6, 24.2, stop - 0.4, stop) });
+    L('lt', `letters: ${letters.join(', ')}  (${letters.length})${letters.includes('a′') ? '  · needs a′' : ''}`, [0, -0.02, 0], { size: 'xs', tone: 'light', alpha: fade(local, start + 2.6, start + 3.2, stop - 0.4, stop) });
+    if (k === 1) L('sq', `a=(a·a) holds for a = ${SQUARES}`, [0, -0.55, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 10.4, 11.0, stop - 0.4, stop) });
+    if (k === 2) L('odd', `S0=0 is false, so the whole ⊃ is true; odd: a=S(SS0·a′)`, [0, -0.55, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 15.0, 15.6, stop - 0.4, stop) });
+    if (k === 2) L('aus', `with five letters it could be b; austere: ${AUS}`, [0, -1.05, 0], { lang: 'zxx', size: 'xs', tone: 'dim', alpha: fade(local, 23.6, 24.2, stop - 0.4, stop) });
     L('cnt', `letters needed: ${LETTERS.map((x) => x.length).join(', ')}`, [0, -1.3, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 28.4, 29.0, end, scene.dur) });
   },
 };

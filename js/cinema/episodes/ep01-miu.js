@@ -22,6 +22,25 @@ const HOLD_CAMERA = Object.freeze({ pos: [0, 1.0, 11.6], look: [0, 0.2, 0], fov:
 const holdPhone = (w) => ({ look: [0, 0.35, 0], span: Math.max(5.2, w + 3.2), weight: 1, hold: true });
 
 const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
+/**
+ * Where the tree's labels sit, by node, so that on a phone (the whole tree in 390 px) no string covers another or a rule
+ * number: a string beside its star (s: below it towards the viewer 'z', beyond it along its thread 'out', back along it 'in',
+ * to one side 'L'/'R', at distance d, raised y), a rule number on its own thread (f of the way from the parent, o to the side,
+ * at height ry). Found by a search over the phone and desktop views of the threads scene; nodes not listed keep the defaults.
+ */
+const SPOT = Object.freeze({ 1: { f: 0.52, o: 0.5 }, 2: { s: 'R', d: 1, y: -0.35, f: 0.3, o: -0.15 }, 3: { y: -0.35, f: 0.3, o: 0.34 },
+  4: { s: 'in', d: 0.8, y: 0.7, f: 0.3, o: 0.15 }, 5: { s: 'L', d: 1.3 }, 6: { s: 'in', d: 1.3, f: 0.6, o: 0.34, ry: 0.6 },
+  7: { s: 'out', d: 1.3, y: 0.7, ry: 0 }, 8: { s: 'in', f: 0.52, o: 0.5, ry: 0.6 }, 9: { s: 'back', d: 1 }, 10: { s: 'L' } });
+/** While only the first rings show (close up), rule numbers 2 and 5 sit on the other side of their threads, clear of their strings. */
+const EARLY = Object.freeze({ 2: -0.5, 5: -0.5 });
+const blendSpot = (o, w, i) => (EARLY[i] === undefined ? { ...o, w } : { ...o, w, o: EARLY[i] + ((o.o ?? 0.34) - EARLY[i]) * w });
+function stringSpot(p, ux, uz, { s = 'z', d = 0.6, y = 0, w = 1 }) {
+  const z = [p[0], p[1], p[2] + 0.62]; const at = spotOf(p, ux, uz, s, d); return at.map((v, k) => z[k] + (v + (k === 1 ? y : 0) - z[k]) * w);
+}
+function spotOf(p, ux, uz, s, d) {
+  return s === 'out' ? [p[0] + ux * d, 0, p[2] + uz * d] : s === 'in' ? [p[0] - ux * d, 0, p[2] - uz * d] : s === 'back' ? [p[0], 0, p[2] - d]
+    : s === 'L' ? [p[0] - d * 1.4, 0, p[2]] : s === 'R' ? [p[0] + d * 1.4, 0, p[2]] : [p[0], p[1], p[2] + 0.62];
+}
 
 export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
   const F = createForms({ glyph, n });
@@ -59,12 +78,13 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
         if (x.depth > 3) return;
         const away = scene.id === 'endless' ? 1 - span(local, 0.2, 1.0) : 1;
         const a = span(local, reveal[x.depth] + 1.2, reveal[x.depth] + 2.4) * (i === 0 ? 1 : away);
-        const p = tree.flat[i];
-        L(`s-${i}`, x.s, [p[0], p[1], p[2] + 0.62], { tone: i === 0 ? 'gold' : x.s === 'MUI' ? 'thread' : 'light', size: x.depth >= 3 ? 'sm' : 'md', alpha: a, lang: 'zxx' });
+        // the spread layout glides in as the third ring arrives and the camera rises to show the whole tree
+        const w = scene.id === 'threads' ? span(local, 13.0, 14.0) : 1; const o = blendSpot(SPOT[i] ?? {}, w, i); const p = tree.flat[i];
+        const q = i > 0 ? tree.flat[x.parent] : p; const dx = p[0] - q[0]; const dz = p[2] - q[2]; const len = Math.hypot(dx, dz) || 1;
+        L(`s-${i}`, x.s, stringSpot(p, dx / len, dz / len, o), { tone: i === 0 ? 'gold' : x.s === 'MUI' ? 'thread' : 'light', size: x.depth >= 3 ? 'sm' : 'md', alpha: a, lang: 'zxx' });
         if (i > 0) {
-          const q = tree.flat[x.parent];
-          const dx = p[0] - q[0]; const dz = p[2] - q[2]; const len = Math.hypot(dx, dz) || 1;
-          L(`r-${i}`, String(x.rule), [q[0] + dx * 0.45 - (dz / len) * 0.34, 0.3, q[2] + dz * 0.45 + (dx / len) * 0.34], { tone: 'thread', size: 'xs', alpha: a * 0.9 });
+          const f = o.f ?? 0.45; const side = o.o ?? 0.34;
+          L(`r-${i}`, String(x.rule), [q[0] + dx * f - (dz / len) * side, o.ry ?? 0.3, q[2] + dz * f + (dx / len) * side], { tone: 'thread', size: 'xs', alpha: a * 0.9 });
         }
       });
     }

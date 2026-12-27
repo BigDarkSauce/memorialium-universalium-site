@@ -2,33 +2,33 @@
  "note": "orthographic views over the exact layout; masks = pixels not paper; diagram without marks, tags or membrane. atoms: diagram vs every heavy atom. drawing: the 2D proof (A and C) vs the 3D textbook with B and D hidden",
  "atoms": {
   "side": {
-   "diagramPx": 166046,
-   "atomPx": 221176,
-   "diagramOnAtoms": 0.976,
-   "atomsCoveredByDiagram": 0.733,
-   "iou": 0.72
+   "diagramPx": 163850,
+   "atomPx": 208573,
+   "diagramOnAtoms": 0.978,
+   "atomsCoveredByDiagram": 0.768,
+   "iou": 0.755
   },
   "top": {
-   "diagramPx": 139943,
-   "atomPx": 184367,
-   "diagramOnAtoms": 0.942,
+   "diagramPx": 124345,
+   "atomPx": 173793,
+   "diagramOnAtoms": 1,
    "atomsCoveredByDiagram": 0.715,
-   "iou": 0.685
+   "iou": 0.715
   },
   "cut": {
-   "diagramPx": 143179,
-   "atomPx": 188673,
-   "diagramOnAtoms": 0.962,
-   "atomsCoveredByDiagram": 0.73,
-   "iou": 0.71
+   "diagramPx": 154175,
+   "atomPx": 177284,
+   "diagramOnAtoms": 0.933,
+   "atomsCoveredByDiagram": 0.811,
+   "iou": 0.766
   }
  },
  "drawing": {
-  "drawingPx": 120675,
-  "threeDPx": 143179,
-  "iou": 0.843,
+  "drawingPx": 133150,
+  "threeDPx": 154175,
+  "iou": 0.864,
   "drawingCoveredBy3D": 1,
-  "threeDOnDrawing": 0.843,
-  "meanColourDistance": 28.8
+  "threeDOnDrawing": 0.864,
+  "meanColourDistance": 20
  }
 }

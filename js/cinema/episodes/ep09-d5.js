@@ -15,6 +15,7 @@
 import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded, lerp3 } from './ep09-parts.js';
+import { phonedPlay, stood, holdUp, under, rod } from './ep09-stand-e.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Street and forge',
@@ -123,8 +124,8 @@ const streetSet = {
       ...tag([
         ...MEMORY.flatMap((_, i) => [
           { id: `box${i}`, kind: 'slab', material: 'iron', channel: 2, pos: BOX(i), size: [1.02, 0.62, 0.5], g: 110 },
-          words(`n${i}`, String(i), [BOX(i)[0] - 0.38, BOX(i)[1] + 0.2, 0.42], 0.14, 'brass'),
-          words(`c${i}`, cardOf(i, mem[i]), [BOX(i)[0] + 0.04, BOX(i)[1] - 0.06, 0.42], 0.2, 'gold', { g: 120 }),
+          words(`n${i}`, String(i), [BOX(i)[0] - 0.36, BOX(i)[1] + 0.18, 0.42], 0.22, 'brass'),
+          words(`c${i}`, cardOf(i, mem[i]), [BOX(i)[0] + 0.02, BOX(i)[1] - 0.08, 0.42], 0.215, 'gold', { g: 120 }),
         ]),
         { id: 'street', kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.12, -0.4], size: [9.6, 0.5, 0.3], g: 200 },
         { id: 'man', kind: 'spheres', material: 'brass', channel: 1, points: [man], radius: 0.13, g: 60 },
@@ -144,7 +145,7 @@ const streetSet = {
     return [
       { id: 'pc', text: `step ${k + 1} of ${RUN.steps.length} · box ${st.pc}: ${show(st.mem[st.pc])} · acc ${st.acc}`, at: [0, 2.1, 0.4], tone: 'gold', size: 'md', alpha: window(local, STEP0, STEP0 + 0.6, 23.4, 23.9) },
       { id: 'self', text: 'card 0 rewritten: LOAD 11, then 12, then 13', at: [0, -1.75, 0.4], tone: 'ember', alpha: window(local, 11.0, 11.8, 23.4, 23.9) },
-      { id: 'sum', text: `halts: box 15 holds ${RUN.mem[15]} (7 + 5)`, at: [0, -1.75, 0.4], tone: 'light', size: 'md', alpha: window(local, 22.6, 23.0, 23.6, 24.0) },
+      { id: 'sum', text: `halts: box 15 holds ${RUN.mem[15]} (7 + 5)`, at: [0, -2.2, 0.4], tone: 'light', size: 'md', alpha: window(local, 22.6, 23.0, 23.6, 24.0) },
       { id: 'crash', text: `jump into box 8 by mistake: ${STRAY.fault}`, at: [-0.8, -0.75, 0.4], tone: 'ember', alpha: window(local, 29.6, 30.4, 33.4, 34.0) },
       { id: 'st', text: `one word of 36 bits: ${CAPACITY.states.toLocaleString('en-US')} settings`, at: [0, -2.3, 0.4], tone: 'light', alpha: end(33.0) },
     ];
@@ -183,9 +184,9 @@ const punchSet = {
 
 // tongs: three stages of the compiler as ever better tongs, then the interpreter's path
 const tongs = (id, x, s, n) => [
-  { id: `${id}a`, kind: 'bar', material: 'iron', channel: 2, a: [x - 0.5 * s, -1.6, 0], b: [x + 0.35 * s, 1.1 * s - 0.6, 0.05], thick: 0.05 + 0.02 * n, g: 120 },
-  { id: `${id}b`, kind: 'bar', material: 'iron', channel: 2, a: [x + 0.5 * s, -1.6, 0], b: [x - 0.35 * s, 1.1 * s - 0.6, -0.05], thick: 0.05 + 0.02 * n, g: 120 },
-  { id: `${id}p`, kind: 'spheres', material: 'brass', channel: 3, points: [[x, -1.6 + 0.62 * (1.1 * s + 1.0), 0]], radius: 0.06 + 0.02 * n, g: 40 },
+  { id: `${id}-arm-a`, kind: 'bar', material: 'iron', channel: 2, a: [x - 0.5 * s, -1.6, 0], b: [x + 0.35 * s, 1.1 * s - 0.6, 0.05], thick: 0.05 + 0.02 * n, g: 120 },
+  { id: `${id}-arm-b`, kind: 'bar', material: 'iron', channel: 2, a: [x + 0.5 * s, -1.6, 0], b: [x - 0.35 * s, 1.1 * s - 0.6, -0.05], thick: 0.05 + 0.02 * n, g: 120 },
+  { id: `${id}-arm-pin`, kind: 'spheres', material: 'brass', channel: 3, points: [[x, -1.6 + 0.62 * (1.1 * s + 1.0), 0]], radius: 0.06 + 0.02 * n, g: 40 },
 ];
 const DEMO = Object.freeze(['POLY']); const DEMO_X = 3;
 const PATH = interpret(DEMO, DEMO_X).path;
@@ -205,7 +206,7 @@ const tongsSet = {
       ...tag([
         { id: 'tree', kind: 'tubes', material: 'root', channel: 2, straight: true, paths: treePaths(), thick: 0.025, g: 300 },
         { id: 'lit', kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: treePaths().slice(0, Math.max(1, lit - 1)), thick: 0.045, g: 200 },
-        ...PATH.map((p, k) => words(`w${k}`, p.replace(/^\.*/, ''), [node(k)[0], node(k)[1] - 0.28, 0.1], 0.16, k < lit ? 'gold' : 'chalk', { g: 50 })),
+        ...PATH.map((p, k) => words(`w${k}`, p.replace(/^\.*/, ''), [node(k)[0], node(k)[1] - 0.3, 0.1], 0.21, k < lit ? 'gold' : 'chalk', { g: 50 })),
         ...plate('poly', `POLY on ${DEMO_X}: compiled ${compiled(DEMO, DEMO_X)} · interpreted ${interpret(DEMO, DEMO_X).value}`, [0, 2.55, 0], { height: 0.26 }),
       ], 1, Infinity),
     ];
@@ -219,7 +220,13 @@ const tongsSet = {
 
 // ---- screenplay ------------------------------------------------------------------------------------------------------------
 const V = (at, z, y = 0.5, x = 0, ly = 0.3, sp = 10.0) => VIEW(at, [x, y, z], [x * 0.3, ly, 0], sp);
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  street: [[0, [0.08, 0.15, 0], 9.3], [25.6, [0.1, 0.4, 0], 9.0]],
+  punches: [[0, [-0.4, 0.3, 0], 8.0], [24.2, [0.32, 0.1, 0], 9.3]],
+  tongs: [[0, [0, 0.5, 0], 8.8], [21.8, [0, 0.8, 0], 8.8]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d5',
   title: 'Down in the machine',
   scenes: [
@@ -266,7 +273,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, lift: 0.6, stagger: 0.4 }, { at: 19.4, dur: 2.2, lift: 0.5, stagger: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- cast and proofs ---------------------------------------------------------------------------------------------------------
 export const CAST = Object.freeze([
@@ -321,7 +328,34 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9. Captions are original; the 16-word street, the assembler, the stack language with its compiler, interpreter and bootstrap are our own models, computed.',
 });
 
-const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { street: streetSet, punches: punchSet, tongs: tongsSet }, credit: CREDIT, index: INDEX, glyph, n });
+// What holds it all up (ep09-stand-e.js): thin iron rods behind each box, plate and the street, on the channel of what they hold.
+const STREET_TOP = 0.12 + 0.25 + 0.004;
+const streetStood = stood(streetSet, (ps) => holdUp(ps, {
+  ...Object.fromEntries(MEMORY.map((_, i) => [`box${i}`, (p) => (p.size[0] > 1.2 ? under('street-box8big', p, { back: true })
+    : under(`street-box${i}`, p, { back: true, floorY: i < 8 ? STREET_TOP : undefined }))])),
+  street: (p) => under('street-band', p, { back: true }),
+  man: () => 'the pointer: a brass marker hovering over the box being read, moving door to door',
+  'num-plate': (p) => under('street-num', p, { back: true, spread: 0.4 }),
+  'txt-plate': (p) => under('street-txt', p, { back: true, spread: 0.34 }),
+  'ins-plate': (p) => under('street-ins', p, { back: true, spread: 0.28 }),
+}));
+const punchStood = stood(punchSet, (ps) => holdUp(ps, {
+  ...Object.fromEntries(ARPEGGIO.map((_, k) => [`note${k}`, (p) => [rod(`punches-note${k}-pin`, [p.pos[0], p.pos[1], -0.07], p)]])),
+  'arp-plate': (p) => under('punches-arp', p, { back: true }),
+  'r1-plate': (p) => under('punches-r1', p, { back: true, spread: 0.4 }),
+  'r2-plate': (p) => under('punches-r2', p, { back: true, spread: 0.3 }),
+}));
+const ANVIL_TOP = -1.85 + 0.175 + 0.004;
+const tongsStood = stood(tongsSet, (ps) => holdUp(ps, {
+  's0-plate': (p) => under('tongs-s0', p, { back: true, floorY: ANVIL_TOP }),
+  's1-plate': (p) => under('tongs-s1', p, { back: true, floorY: ANVIL_TOP }),
+  's2-plate': (p) => under('tongs-s2', p, { back: true, spread: 0.4, floorY: ANVIL_TOP }),
+  tree: () => 'the interpreter\'s path drawn as a diagram of branches, not a thing that stands',
+  lit: () => 'the lit part of the same diagram of the interpreter\'s path',
+  'poly-plate': (p) => under('tongs-poly', p, { back: true }),
+}));
+
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { street: streetStood, punches: punchStood, tongs: tongsStood }, credit: CREDIT, index: INDEX, glyph, n });
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({

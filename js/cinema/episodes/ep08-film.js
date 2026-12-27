@@ -15,8 +15,9 @@ import { glyphPoints } from '../glyphs.js';
 import { makeFilm } from '../film.js';
 import { drift } from '../camera.js';
 import { PLAY, INDEX, CREDIT, HOLD } from './ep08-play.js';
-import { textsOf, createForms, STICK_Y, STICK_T, stickAt, pebblesOf, PEBBLE_R, STACK_Y, FENCE, dominoPose, netPaths, OPEN_X, openPebbles, SQUARE_AT, squarePebbles, WAX, lineAt, STAMP, BANKS, BANK, ropePath } from './ep08-forms.js';
-import { stickOf, ODOMETER, wheelAngle, ROW, postX, DOMINOES, fallAngle, FENCE_CLAIM, openRow, ONE_PLUS_ONE, LEMMA, COMM, DISASTER1, checkTNT2 } from './ep08-rigor.js';
+import { FLOOR_Y, textsOf, createForms, STICK_Y, STICK_T, stickAt, pebblesOf, PEBBLE_R, STACK_Y, FENCE, dominoPose, netPaths, OPEN_X, openPebbles, SQUARE_AT, squarePebbles, WAX, lineAt, STAMP, BANKS, BANK, ropePath } from './ep08-forms.js';
+import { rod, legsUnder, leanLimit } from './ep08-stand.js';
+import { stickOf, ODOMETER, wheelAngle, ROW, postX, DOMINOES, dominoX, fallAngle, FENCE_CLAIM, openRow, ONE_PLUS_ONE, LEMMA, COMM, DISASTER1, checkTNT2 } from './ep08-rigor.js';
 
 const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
 const CLICK = Object.freeze({ start: 5.4, every: 0.9, count: 9 });
@@ -24,7 +25,7 @@ const CLICK = Object.freeze({ start: 5.4, every: 0.9, count: 9 });
 const clicks = (local) => { const u = (local - CLICK.start) / CLICK.every; if (u <= 0) return 0; const k = Math.min(CLICK.count, Math.floor(u)); return Math.min(CLICK.count, k + span(u - k, 0, 0.35)); };
 const NET_DROP = [5.6, 8.2];
 const PRESS = (k) => 14.8 + k * 0.62; // when line k of the derivation is stamped
-const HOLD_CAMERA = Object.freeze({ pos: [1.6, 2.6, 9.0], look: [1.6, 2.0, 0], fov: 42, span: 8 });
+const HOLD_CAMERA = Object.freeze({ pos: [1.6, 2.6, 9.0], look: [1.6, 2.0, 0], fov: 42, span: 8, phone: Object.freeze({ look: [0, 2.8, 0], span: 5 }) });
 
 /** The readable strings of a formation as crisp text bodies on their faces (grains of the same channel hand over to them). */
 const textBodies = (key, solid) => textsOf(key).map((t, k) => ({ id: `tx${k}-${t.s}`, kind: 'text', text: t.s, pos: [t.c[0], t.c[1], t.c[2] + 0.03], height: t.h, font: 'mono', material: 'chalk', channel: t.ch, solid }));
@@ -54,12 +55,26 @@ export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
     const s = x0 === null ? stickAt(numeral, cx) : stickOf(numeral, x0);
     const from = s.notches.length ? s.notches[0] - 0.35 : cx - s.length / 2;
     return [{ id: `${id}-wood`, kind: 'bar', material: 'wood', channel: 2, solid, a: [from, STICK_Y, 0], b: [from + s.length, STICK_Y, 0], thick: STICK_T },
-      ...s.notches.map((x, k) => ({ id: `${id}-n${k}`, kind: 'bar', material: 'iron', channel: 2, solid, a: [x, STICK_Y - 0.2, 0.06], b: [x, STICK_Y + 0.2, 0.06], thick: 0.025 }))];
+      ...s.notches.map((x, k) => ({ id: `${id}-n${k}`, kind: 'bar', material: 'iron', channel: 2, solid, a: [x, STICK_Y - 0.2, STICK_T + 0.027], b: [x, STICK_Y + 0.2, STICK_T + 0.027], thick: 0.025 })),
+      ...legsUnder(`${id}-wood`, from, from + s.length, 0, STICK_Y - STICK_T, solid, 2)];
   }
+  /** The wax tablet stands on two thin rods behind it. */
+  const waxStand = (solid) => [-1, 1].map((k) => rod(`derive-wax-leg${k < 0 ? 'L' : 'R'}`, [WAX.c[0] + k * WAX.size[0] * 0.32, WAX.c[1] - WAX.size[1] / 2 + 0.3, WAX.c[2] - WAX.size[2] / 2 - 0.028], solid, 3));
+  /** The stamp hangs on a thin rod from a short rail just above the tablet, over the stamp's travel only; the rail rests on
+   *  the tablet's top edge on two short brackets. */
+  const TOP = WAX.c[1] + WAX.size[1] / 2;
+  const HOIST = Object.freeze({ y: TOP + 0.4, x0: -2.5, x1: 3.4, z: 0.6 });
+  const hoist = (at, solid) => [
+    { id: 'derive-hoist-rail', kind: 'bar', material: 'iron', channel: 2, solid, a: [HOIST.x0, HOIST.y, HOIST.z], b: [HOIST.x1, HOIST.y, HOIST.z], thick: 0.018 },
+    ...[['L', HOIST.x0 + 0.08], ['R', HOIST.x1 - 0.08]].map(([s, x]) => ({ id: `derive-hoist-bracket${s}`, kind: 'bar', material: 'iron', channel: 2, solid, a: [x, HOIST.y - 0.02, HOIST.z], b: [x, TOP + 0.004, WAX.c[2]], thick: 0.016 })),
+    { id: 'stamp-hanger', kind: 'bar', material: 'iron', channel: 2, solid, a: [at[0], HOIST.y - 0.03, HOIST.z], b: [at[0], at[1] + STAMP.r + 0.006, at[2]], thick: 0.018 },
+  ];
+  /** A domino tips on a thin iron hinge under its right edge (in the sand), on a pin to the floor. */
+  const pivot = (id, x, solid) => [{ id: `${id}-hinge`, kind: 'bar', material: 'iron', channel: 3, solid, a: [x, FLOOR_Y - 0.02, -0.33], b: [x, FLOOR_Y - 0.02, 0.33], thick: 0.016 }, rod(`${id}-pin`, [x, FLOOR_Y - 0.04, 0], solid, 3, { thick: 0.016 })];
   function fenceBodies(solid) {
     const out = [];
-    for (let k = 0; k < ROW.count; k += 1) out.push({ id: `post${k}`, kind: 'bar', material: 'wood', channel: 2, solid, a: [postX(k), FENCE.y0, 0], b: [postX(k), FENCE.y1, 0], thick: 0.07 });
-    FENCE.rails.forEach((y, r) => out.push({ id: `rail${r}`, kind: 'bar', material: 'wood', channel: 2, solid, a: [postX(0) - 0.3, y, 0.08], b: [postX(ROW.count - 1) + 0.3, y, 0.08], thick: 0.04 }));
+    for (let k = 0; k < ROW.count; k += 1) out.push({ id: `post${k}`, kind: 'bar', material: 'wood', channel: 2, solid, a: [postX(k), FENCE.y0, 0], b: [postX(k), FENCE.y1, 0], thick: 0.07 }, rod(`fence-post${k}-pin`, [postX(k), FENCE.y0 - 0.004, 0], solid, 2));
+    FENCE.rails.forEach((y, r) => out.push({ id: `rail${r}`, kind: 'bar', material: 'wood', channel: 2, solid, a: [postX(0) - 0.3, y, 0.113], b: [postX(ROW.count - 1) + 0.3, y, 0.113], thick: 0.04 }));
     return out;
   }
   function bodiesAt(scene, local) {
@@ -73,10 +88,17 @@ export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
         out.push({ id: 'wheel', kind: 'gear', material: 'brass', channel: 2, solid: s, pos: c, radius: ODOMETER.r, teeth: ODOMETER.teeth, thick: 0.3, angle: -0.45 * (2 * Math.PI / ODOMETER.teeth) + wheelAngle(clicks(local)) });
         const kick = Math.max(0, Math.sin(Math.PI * Math.min(1, (((local - CLICK.start) / CLICK.every) % 1) / 0.35))) * (local > CLICK.start && clicks(local) < CLICK.count ? 1 : 0);
         out.push({ id: 'pawl', kind: 'bar', material: 'iron', channel: 2, solid: s, a: [c[0] + ODOMETER.r + 0.75, c[1] + 0.9, 0.1], b: [c[0] + ODOMETER.r + 0.1 + 0.08 * kick, c[1] + 0.25 + 0.12 * kick, 0.1], thick: 0.05 });
+        out.push(rod('successor-wheel-axle', [c[0], c[1], -0.15 - 0.026], s, 2), rod('successor-pawl-post', [c[0] + ODOMETER.r + 0.75, c[1] + 0.9 - 0.05, 0.1 - 0.072], s, 2));
         break;
       }
-      case 'open': out.push({ id: 'pebbles', kind: 'spheres', material: 'stone', channel: 3, solid: solidity(local, 4.0, end), radius: PEBBLE_R, points: openRow().flatMap(({ b }) => openPebbles(b)) }); break;
-      case 'translate': out.push({ id: 'squares', kind: 'spheres', material: 'stone', channel: 3, solid: solidity(local, 4.0, end), radius: 0.15, points: SQUARE_AT.flatMap(([b, cx]) => squarePebbles(b, cx)) }); break;
+      case 'open': { const s = solidity(local, 4.0, end);
+        out.push({ id: 'pebbles', kind: 'spheres', material: 'stone', channel: 3, solid: s, radius: PEBBLE_R, points: openRow().flatMap(({ b }) => openPebbles(b)) });
+        openRow().forEach(({ b }) => { if (b) out.push(rod(`open-stack${b}-pin`, [OPEN_X(b), STACK_Y - 0.004, 0], s, 3)); }); break; }
+      case 'translate': { const s = solidity(local, 4.0, end);
+        out.push({ id: 'squares', kind: 'spheres', material: 'stone', channel: 3, solid: s, radius: 0.15, points: SQUARE_AT.flatMap(([b, cx]) => squarePebbles(b, cx)) });
+        // a thin pin under the outer pebbles of each square's bottom row
+        SQUARE_AT.forEach(([b, cx], k) => { const row = squarePebbles(b, cx).filter((p) => p[1] < -0.89); const xs = [...new Set([row[0][0], row.at(-1)[0]])];
+          xs.forEach((x, i) => out.push(rod(`translate-square${k}-pin${i}`, [x, row[0][1] - 0.15 - 0.004, 0], s, 3))); }); break; }
       case 'derive': {
         const s = solidity(local, 4.0, end);
         out.push({ id: 'wax', kind: 'slab', material: 'wax', channel: 3, solid: s, pos: WAX.c, size: WAX.size });
@@ -88,13 +110,15 @@ export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
         const slide = u < 0 ? 0 : Math.min(1, u / 0.4); const pressIn = u < 0.4 ? 0 : Math.sin(Math.PI * Math.min(1, (u - 0.4) / 0.6));
         const base = u < 0 || local > PRESS(ONE_PLUS_ONE.length - 1) + 0.8 ? rest : prev.map((v, d) => v + (spot[d] - v) * slide);
         out.push({ id: 'stamp', kind: 'disc', material: 'brass', channel: 2, solid: s, pos: [base[0], base[1], 0.6 - 0.35 * pressIn], radius: STAMP.r, thick: STAMP.thick });
+        out.push(...waxStand(s), ...hoist([base[0], base[1], 0.6 - 0.35 * pressIn], s));
         break;
       }
       case 'rope': {
         const s = solidity(local, 4.0, end); const sag = 0.25 + span(local, 11.6, 13.8) * 0.5; const snap = span(local, 13.8, 15.2);
-        BANKS.forEach((c, k) => out.push({ id: `bank${k}`, kind: 'slab', material: 'stone', channel: 3, solid: s, pos: c, size: BANK }));
+        BANKS.forEach((c, k) => out.push({ id: `bank${k}`, kind: 'slab', material: 'stone', channel: 3, solid: s, pos: c, size: BANK }, ...legsUnder(`rope-bank${k}`, c[0] - BANK[0] / 2, c[0] + BANK[0] / 2, c[2], c[1] - BANK[1] / 2, s, 3)));
         out.push({ id: 'thin', kind: 'tubes', material: 'thread', channel: 2, solid: s, paths: ropePath(1.0, sag, snap), thick: 0.03 });
-        out.push({ id: 'thick', kind: 'tubes', material: 'root', channel: 2, solid: s, paths: ropePath(0.1, 0.35), thick: 0.11 });
+        const thick = ropePath(0.1, 0.35)[0].map((p, i, a) => (i === 0 ? [p[0] + 0.11, p[1], p[2]] : i === a.length - 1 ? [p[0] - 0.11, p[1], p[2]] : p));
+        out.push({ id: 'thick', kind: 'tubes', material: 'root', channel: 2, solid: s, paths: [thick], thick: 0.11 });
         break;
       }
       case 'supernatural': out.push(...fenceBodies(solidity(local, 4.0, end))); break;
@@ -104,12 +128,15 @@ export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
         const s = solidity(local, 4.0, end);
         out.push({ id: 'wax', kind: 'slab', material: 'wax', channel: 3, solid: s, pos: WAX.c, size: WAX.size });
         out.push({ id: 'stamp', kind: 'disc', material: 'brass', channel: 2, solid: s, pos: [3.0, 1.2, 0.6], radius: STAMP.r, thick: STAMP.thick });
+        out.push(...waxStand(s), ...hoist([3.0, 1.2, 0.6], s));
         break;
       }
       case 'quantifier': {
         const s = solidity(local, 4.4, end);
         out.push({ id: 'pebbles', kind: 'spheres', material: 'stone', channel: 3, solid: s, radius: PEBBLE_R, points: Array.from({ length: ROW.count }, (_, k) => pebblesOf(k)).flat() });
-        out.push({ id: 'net', kind: 'tubes', material: 'thread', channel: 2, solid: s, paths: netPaths(span(local, NET_DROP[0], NET_DROP[1])), thick: 0.018 });
+        for (let k = 1; k < ROW.count; k += 1) out.push(rod(`quantifier-stack${k}-pin`, [postX(k), STACK_Y - 0.004, 0], s, 3));
+        const drop = span(local, NET_DROP[0], NET_DROP[1]);
+        out.push({ id: 'net', kind: 'tubes', material: 'thread', channel: 2, solid: s, paths: netPaths(drop), thick: 0.018, ...(drop < 1 ? { float: 'thrown: the net in the air until it lands on the row' } : {}) });
         break;
       }
       case 'fence': out.push(...fenceBodies(solidity(local, 4.4, end))); break;
@@ -118,7 +145,11 @@ export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
       case 'comm':
       case 'induction': {
         const s = solidity(local, 3.4, end); const start = scene.id === 'induction' ? DOMINOES.start : 8.0;
-        for (let k = 0; k < DOMINOES.count; k += 1) { const p = dominoPose(k, fallAngle(k, local, start)); out.push({ id: `d${k}`, kind: 'slab', material: 'stone', channel: 3, solid: s, pos: p.pos, rot: p.rot, size: [DOMINOES.w, DOMINOES.h, 0.7] }); }
+        const th = Array.from({ length: DOMINOES.count }, (_, k) => fallAngle(k, local, start));
+        for (let k = 0; k < DOMINOES.count; k += 1) {
+          const lean = k < DOMINOES.count - 1 ? Math.min(th[k], leanLimit(dominoX(k), dominoX(k + 1), th[k + 1], DOMINOES.w, DOMINOES.h)) : th[k];
+          const p = dominoPose(k, lean); out.push({ id: `d${k}`, kind: 'slab', material: 'stone', channel: 3, solid: s, pos: p.pos, rot: p.rot, size: [DOMINOES.w, DOMINOES.h, 0.7] }, ...pivot(`domino-d${k}`, dominoX(k) + DOMINOES.w, s));
+        }
         break;
       }
       default: break;
@@ -143,7 +174,7 @@ export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
     }
     if (scene.id === 'open') {
       openRow().forEach(({ b, holds }) => L(`o${b}`, holds ? '✓' : '✗', [OPEN_X(b), STACK_Y + 0.35 + b * 0.19, 0], { tone: holds ? 'gold' : 'dim', size: 'md', alpha: end(6.8 + b * 0.3, 7.4 + b * 0.3) }));
-      for (let b = 0; b < 4; b += 1) L(`n${b}`, `b=${tnt.numeral(b)}`, [OPEN_X(b), STACK_Y - 0.4, 0], { lang: 'zxx', size: 'md', alpha: end(4.6 + b * 0.2, 5.2 + b * 0.2) });
+      for (let b = 0; b < 4; b += 1) L(`n${b}`, `b=${tnt.numeral(b)}`, [OPEN_X(b), STACK_Y - 0.4 - (b % 2) * 0.22, 0], { lang: 'zxx', size: 'md', alpha: end(4.6 + b * 0.2, 5.2 + b * 0.2) });
       L('ex', '∃b: true', [OPEN_X(1), 1.6, 0], { lang: 'zxx', size: 'md', tone: 'gold', alpha: end(11.4, 12.2) });
       L('all', '∀b: false', [OPEN_X(5), 1.6, 0], { lang: 'zxx', size: 'md', tone: 'ember', alpha: end(16.8, 17.6) });
     }
@@ -159,7 +190,7 @@ export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
       const claim = scene.id === 'lemma' ? LEMMA : COMM;
       L('claim', claim, [-1.0, 1.6, 0], { lang: 'zxx', size: 'md', tone: 'gold', alpha: end(1.0, 1.8) });
       L('base', scene.id === 'lemma' ? 'base: (d+S0)=(Sd+0)' : 'base: (c+0)=(0+c)', [-2.0, 1.15, 0], { lang: 'zxx', size: 'xs', alpha: end(4.4, 5.0) });
-      L('step', scene.id === 'lemma' ? 'step: c ⟶ Sc' : 'step: d ⟶ Sd, using the lemma', [0.6, 0.9, 0], { lang: 'zxx', size: 'xs', alpha: end(6.4, 7.0) });
+      L('step', scene.id === 'lemma' ? 'step: c ⟶ Sc' : 'step: d ⟶ Sd, using the lemma', [0.6, 0.4, 0], { lang: 'zxx', size: 'xs', alpha: end(6.4, 7.0) });
     }
     if (scene.id === 'clash') L('neq', '≠', [0, 1.15, 0], { size: 'xl', tone: 'ember', alpha: end(5.0, 5.8) });
     if (scene.id === 'disaster' || scene.id === 'guard') {
@@ -181,7 +212,7 @@ export function filmParts({ glyph = glyphPoints, n = 12000 } = {}) {
     if (scene.id === 'fence') {
       const inst = tnt.instances(FENCE_CLAIM, [0, ROW.count - 1]);
       inst.forEach((row, k) => L(`ok${k}`, '✓', [postX(k), FENCE.y1 + 0.3, 0], { tone: 'gold', size: 'md', alpha: row.holds ? end(6.2 + k * 0.45, 6.6 + k * 0.45) : 0 }));
-      inst.slice(0, 3).forEach((row, k) => L(`i${k}`, row.instance, [postX(k) + 0.4, FENCE.y1 + 0.85 + k * 0.42, 0], { lang: 'zxx', size: 'md', alpha: end(6.2 + k * 0.45, 6.8 + k * 0.45) }));
+      inst.slice(0, 3).forEach((row, k) => L(`i${k}`, row.instance, [postX(k) + 0.4, FENCE.y1 + 0.85 + k * 0.52, 0], { lang: 'zxx', size: 'md', alpha: end(6.2 + k * 0.45, 6.8 + k * 0.45) }));
       L('u', `${FENCE_CLAIM}  ?`, [2.4, 2.4, 0], { lang: 'zxx', size: 'md', tone: 'ember', alpha: end(16.6, 17.4) });
     }
     if (scene.id === 'induction') {
@@ -205,7 +236,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     return {
       from: F.get(`term:${prev}`), to: F.get(`term:${s}`), fromKey: `term:${prev}`, toKey: `term:${s}`,
       mix, lift: 0.6, stagger: 0.3, jitter: 1.2, time, size: 6, glow: 1,
-      camera: drift(HOLD_CAMERA, time, 0.5),
+      camera: { ...drift(HOLD_CAMERA, time, 0.5), phone: { ...HOLD_CAMERA.phone, weight: 1, hold: true } },
       labels: [{ id: 'val', text: `names ${tnt.value(s)}`, at: [0, 2.2, 0], tone: 'gold', size: 'sm', alpha: 1 }],
       bodies: textBodies(`term:${s}`, Math.min(1, Math.max(0, (mix - 0.85) / 0.15))),
     };

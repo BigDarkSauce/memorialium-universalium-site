@@ -9,14 +9,18 @@ import { shared, makeProgressive, progressiveStep } from '../probe-real/3d/gl.js
 import { createGizmo, scaleBar } from '../probe-real/3d/extras.js';
 import { kcsaArrays, place } from './textbook.js';
 import { faceAt } from './kcsa.mjs';
-import { kcsaMarks } from './marks.js';
+import { kcsaMarks, MARK } from './marks.js';
+import { lipidPatch, meetsBody } from './lipids.js';
 import { createLabels } from './labels.js';
 import { buildPanel } from './panel.js';
 import { embedOf, prepareEmbed, startEmbed } from '../probe-embed/embed.js';
+import { probeWords } from './words.js';
 
 const FOV = 32; const MOVE_MS = 600; const FILTER_DIST = 7.5;
 const q = new URLSearchParams(location.search);
-const E = embedOf(q); prepareEmbed(E);
+const E = embedOf(q); prepareEmbed(E); // ?embed=1: a lesson room's or a film's 3D panel (probe-embed/embed.js); otherwise nothing changes
+const T = probeWords(E.lang);
+const dec = (v) => { const t = String(v); return E.lang === 'ru' ? t.replace('.', ',') : t; };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
 
@@ -78,17 +82,26 @@ function refreshBase() { for (const s of cx.subs) s.base.set(...s.meta.pulled).m
 // ---- realism, ghost, highlight, membrane -----------------------------------------------------------------------------------------------------
 function refreshVisibility() {
   for (const s of cx.subs) {
-    for (const m of s.markMeshes) m.visible = S.show.marks && (!m.userData.xray || S.show.xray);
+    // marks show through bodies only where nothing stands in front of the pore (the cut-away and the filter close-up); elsewhere a body hides them
+    for (const m of s.markMeshes) m.visible = S.show.marks && (!m.userData.xray || (S.show.xray && (S.view === 'cut' || S.view === 'filter')));
     for (const m of s.bodyMeshes) { let on = s.real.value < 0.999 && (!m.userData.mode || m.userData.mode === S.diagram); if (m.userData.loop) on = on && S.show.loops; m.visible = on; }
   }
   for (const m of cx.skins) m.visible = S.show.skin;
   // the diagram's membrane is drawn lipids (as in the 2D proof); the plain slab stands in where lipids cannot follow (a section, an explode, pulled apart)
   const drawn = S.show.slab && cx.memReal.value < 0.5 && !S.section.on && !S.explodeOn && S.pt < 0.01;
-  cx.bilayer.visible = drawn;
-  cx.slab.visible = S.show.slab && cx.memReal.value < 0.999;
+  // seen along the axis a single row reads as a strip: there the lipids stand all round the channel (lipids.js)
+  const top = S.view === 'top';
+  cx.bilayer.visible = drawn && !top; cx.patch.visible = drawn && top;
+  cx.slab.visible = S.show.slab && cx.memReal.value < 0.999 && !(drawn && top);
   cx.slabEdges.visible = cx.slab.visible && !drawn;
+  // in the cut-away and filter views the pale band stands behind the whole complex: in front of the hidden subunits' place it would tint the bodies near the pore
   const sb = drawn ? cx.slabBand : cx.slabFull; cx.slab.scale.set(...sb.scale); cx.slab.position.set(...sb.pos);
-  cx.slabMat.uniforms.uOpacity.value = 0.3 * (1 - cx.memReal.value); cx.slabEdges.material.opacity = 1 - cx.memReal.value; cx.slabEdges.material.transparent = true;
+  // drawn band: an opaque backdrop, the paper mixed with the slab tone as the translucent band shows it; the plain slab stays translucent
+  if (cx.slabMat.transparent === drawn) { cx.slabMat.transparent = !drawn; cx.slabMat.needsUpdate = true; }
+  cx.slab.renderOrder = drawn ? -10 : 8;
+  cx.slabMat.uniforms.uColor.value.set(drawn ? new THREE.Color(theme.paper).lerp(new THREE.Color(theme.slab), 0.22) : new THREE.Color(theme.slab));
+  // (as a backdrop its alpha must be 1: some drawing buffers keep an alpha channel even without blending, and the page would show through)
+  cx.slabMat.uniforms.uOpacity.value = drawn ? 3 : 0.3 * (1 - cx.memReal.value); cx.slabEdges.material.opacity = 1 - cx.memReal.value; cx.slabEdges.material.transparent = true;
   cx.atomMat.uniforms.uHetOn.value = S.show.hetero ? 1 : 0; cx.texDirty = true; request();
 }
 /** The parts kept at full strength: in the cut-away and filter views the two subunits in the picture plane (A and C) and the ions. */
@@ -97,8 +110,8 @@ function keptSet() {
   if (S.isolate && S.sel) return new Set([S.sel]);
   return null;
 }
-let ghostLevel = 0.12;
-function refreshGhost() { const keep = keptSet(); for (const s of cx.subs) s.ghost.value = keep && !keep.has(s) ? ghostLevel : 1; refreshVisibility(); }
+let ghostLevel = null; // null: by view (hidden in the cut-away and filter views, faded when isolating); a number: the test's
+function refreshGhost() { const keep = keptSet(); const lvl = ghostLevel ?? (S.view === 'cut' || S.view === 'filter' ? 0 : 0.12); for (const s of cx.subs) s.ghost.value = keep && !keep.has(s) ? lvl : 1; refreshVisibility(); }
 function refreshHi() { for (const s of cx.subs) { s.hi.value = s === S.sel ? 1 : s === S.hover ? 0.55 : 0; s.ink.value.set(s === S.sel ? theme.accent : inkOf(s.color)); } cx.texDirty = true; request(); }
 function setReal(subs, v) { for (const s of subs) s.real.value = v; refreshVisibility(); A.syncSliders?.(); }
 const allSubs = () => cx.subs;
@@ -110,7 +123,7 @@ function applyTheme() {
   theme = readTheme();
   shared.uInk.value.set(theme.night ? '#0b0910' : theme.ink); shared.uCap.value.set(theme.a); shared.uHiColor.value.set(theme.accent); shared.uNight.value = theme.night ? 1 : 0;
   renderer.setClearColor(new THREE.Color(theme.paper), 1);
-  if (cx) { cx.slabMat.uniforms.uColor.value.set(theme.slab); cx.slabEdges.material.color.set(theme.ink3); }
+  if (cx) { cx.slabEdges.material.color.set(theme.ink3); refreshVisibility(); }
   if (cx && cx.night !== theme.night) {
     cx.night = theme.night;
     for (const s of cx.subs) {
@@ -128,7 +141,8 @@ function applyTheme() {
 const AXIS = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
 function updateSection() {
   const sec = S.section; shared.uSection.value = sec.on ? 1 : 0;
-  for (const s of cx.subs) for (const m of [...s.bodyMeshes, ...s.markMeshes]) if (!m.userData.hull) m.material.side = sec.on ? THREE.DoubleSide : THREE.FrontSide;
+  // the textbook bodies are drawn from both sides always: a sliver the loft winds the wrong way at a skewed row then still shows its fill, never the paper
+  for (const s of cx.subs) for (const m of [...s.bodyMeshes, ...s.markMeshes]) if (!m.userData.hull) m.material.side = sec.on || (m.userData.mode === 'textbook' && m.userData.tone === 'body') ? THREE.DoubleSide : THREE.FrontSide;
   if (!sec.on) { cx.slabEdges.material.clippingPlanes = []; return; }
   const e = extentNow(); const k = { x: 0, y: 1, z: 2 }[sec.axis]; const pos = e.lo[k] - 0.3 + sec.pos * (e.hi[k] - e.lo[k] + 0.6);
   const n = AXIS[sec.axis].clone().multiplyScalar(sec.flip ? -1 : 1); const w = sec.flip ? -pos : pos;
@@ -139,10 +153,12 @@ function updateSection() {
 }
 
 // ---- camera and standard views ------------------------------------------------------------------------------------------------------------
-function fitFor(dir, pad = 1) {
+/** A narrow embed frame (a phone's lesson room or film panel): the structure fills the width and its tags stand above and below it. */
+const narrow = () => E.on && camera.aspect < 0.8;
+function fitFor(dir, pad = narrow() ? 0.15 : 1) {
   const e = extentNow(); const sx = e.hi[0] - e.lo[0] + 2 * pad; const sy = e.hi[1] - e.lo[1] + pad; const sz = e.hi[2] - e.lo[2] + 2 * pad;
   const up = Math.abs(dir.y) > 0.9; const w = up ? sx : sx * Math.abs(dir.z) + sz * Math.abs(dir.x) + 0.5; const hgt = up ? sz : sy + 0.5 * Math.abs(dir.y) * sz; const depth = up ? sy : sz;
-  const t = Math.tan((FOV * Math.PI) / 360); const d = Math.max(hgt / 2 / t, w / 2 / (t * camera.aspect)) * 1.12 + depth / 2;
+  const t = Math.tan((FOV * Math.PI) / 360); const d = Math.max(hgt / 2 / t, w / 2 / (t * camera.aspect)) * (narrow() ? 1.02 : 1.12) + depth / 2;
   return { target: new THREE.Vector3((e.lo[0] + e.hi[0]) / 2, (e.lo[1] + e.hi[1]) / 2, (e.lo[2] + e.hi[2]) / 2), dist: d };
 }
 function camTo(p1, target, dur = 550) {
@@ -150,14 +166,16 @@ function camTo(p1, target, dur = 550) {
   tween('cam', dur, (u) => { const e = ease(u); camera.position.lerpVectors(p0, p1, e); controls.target.lerpVectors(t0, target, e); camera.lookAt(controls.target); });
 }
 function goDir(dir, dur = 550) { dir = dir.clone().normalize(); const f = fitFor(dir); camTo(f.target.clone().addScaledVector(dir, f.dist), f.target, dur); }
-const VIEWS = { whole: new THREE.Vector3(0.45, 0.42, 1), top: new THREE.Vector3(0, 1, 0.06), cut: new THREE.Vector3(0, 0, 1), side: new THREE.Vector3(0, 0, 1) };
+// whole and side look between two subunits' planes, so two bodies face the viewer with their helices; the cut-away looks along one plane's normal
+const VIEWS = { whole: new THREE.Vector3(1, 0.62, 1), top: new THREE.Vector3(0, 1, 0.06), cut: new THREE.Vector3(0, 0, 1), side: new THREE.Vector3(1, 0, 1) };
 /** Standard views. whole: oblique, all four in the membrane; top: along the fourfold axis from outside the cell; cut: side view with the
  * front and back subunits faded (the textbook cut-away); filter: the cut-away close up on the selectivity filter. */
 function goView(v, dur = 600) {
+  resize(); // the frame's own size first: an embed frame may not have reported it yet
   S.view = v; refreshGhost(); A.onView?.(); refreshNotes();
   if (v === 'filter') {
-    const y = (cx.data.filterY[0] + cx.data.filterY[1]) / 2 - 0.15; const target = new THREE.Vector3(0.35, y, 0);
-    camTo(target.clone().add(new THREE.Vector3(0.15, 0.1, 1).normalize().multiplyScalar(FILTER_DIST * (E.on && camera.aspect < 1 ? 1.5 : 1))), target, dur); return;
+    const y = (cx.data.filterY[0] + cx.data.filterY[1]) / 2 - 0.15; const target = new THREE.Vector3(narrow() ? 0 : 0.35, y, 0);
+    camTo(target.clone().add(new THREE.Vector3(0.15, 0.1, 1).normalize().multiplyScalar(FILTER_DIST * (narrow() ? 1.25 : 1))), target, dur); return;
   }
   goDir(VIEWS[v] ?? VIEWS.whole, dur);
 }
@@ -239,20 +257,19 @@ canvas.addEventListener('keydown', (ev) => {
 
 // ---- notes and banner -----------------------------------------------------------------------------------------------------------------------
 function refreshNotes() {
-  const d = cx.data; const m = d.measured; const L = [];
-  L.push(`A bacterial channel: KcsA of Streptomyces lividans, PDB ${d.entry} (X-ray, 3.2 Å, ${d.licence}), crystallised in the closed state. It stands here for the potassium-channel family; it is not a neuron's own channel. The file models residues ${m.residuesModelled[0]} to ${m.residuesModelled[1]} of each of four identical chains (an engineered construct).`);
-  if (S.diagram === 'fold') L.push('Diagram, fold: each chain drawn from its own HELIX records at true scale: helices as cylinders on their measured axes, loops on the C-alpha trace.');
-  else L.push(`Diagram, textbook: authored shapes placed and sized from the structure. Each subunit is drawn in its own plane through the pore axis: one rounded membrane body around its three helices (outer TM1, the short pore helix, inner TM2) and its filter, grown ${0.4} nm past their measured axis ends and stopped short of the measured pore wall; each helix a squiggle along its own measured axis; the filter (Thr75 to Gly79) a dark stroke. The 3D body is that drawing given depth across its plane: the subunit's measured depth, narrowed near the axis to a wedge of its quarter. Schematic, not the outline of the atoms.`);
-  L.push(`Real layer: every heavy atom of the file, ${d.atoms.toLocaleString('en')} (protein ${m.atoms.protein.toLocaleString('en')}, ${m.atoms.ions} K⁺ ions, ${m.atoms.water} water). Only ions and water that are in the file are shown; the file places them in chains A and B, here they ride with no subunit.`);
-  if (S.show.slab) L.push(`Membrane: assumed, not in the file. A slab ${m.membrane.assumedThicknessNm} nm thick, the hydrophobic thickness published by OPM for 1bl8 (Lomize et al. 2012; ${m.membrane.note}). Its mid-plane is our own estimate (lipid-facing residues, tools/parts/belt.mjs: ${m.membrane.estimatedSlab.thicknessNm} nm, agreeing with OPM within 0.3 nm). The lipids are drawn, as in the textbook.`);
-  if (S.show.marks) L.push(`Marks at the file's atom positions: K⁺ as spheres of the ionic radius (0.138 nm), the water smaller, the oxygens lining the filter (backbone O of Thr75 to Tyr78 and the Thr75 side-chain O) as small dots. They show through the structure. The pore radius (narrowest ${m.pore.narrowestInFilter.radius} nm in the filter, widest ${m.pore.cavityWidest.radius} nm in the cavity, ${m.pore.narrowestBelowCavity.radius} nm at the closed gate) is measured here to the atoms' van der Waals surface.`);
-  L.push('Colour tells subunits apart and carries no chemistry: opposite subunits share a tone of indigo; ochre marks the ions, madder the filter oxygens.');
-  if (S.view === 'cut' || S.view === 'filter') L.push('Cut-away: the front and back subunits (B and D) are faded so the pore shows, as textbooks draw it; all four are identical.');
-  if (S.pt > 0.01) L.push(`Pulled apart is a textbook layout: each subunit pushed ${d.pulledRule.pushNm} nm straight out from the axis, the least that leaves no two subunits in one ${d.pulledRule.cellNm} nm cell; the ions stay on the axis. It is not the arrangement in the protein.`);
-  if (S.ex > 0.01) L.push('Exploded: subunits move radially from the axis. Distances are for viewing, not measured.');
-  if (S.section.on) L.push('Section: a clipping plane. Atoms are cut through their spheres; the cut face is hatched.');
+  const d = cx.data; const m = d.measured; const L = []; const n = (v) => Number(v).toLocaleString(E.lang === 'ru' ? 'ru' : 'en');
+  L.push(T('note.what', { entry: d.entry, licence: d.licence, from: m.residuesModelled[0], to: m.residuesModelled[1] }));
+  L.push(S.diagram === 'fold' ? T('note.fold') : T('note.textbook', { pad: dec(0.4) }));
+  L.push(T('note.real', { atoms: n(d.atoms), protein: n(m.atoms.protein), ions: m.atoms.ions, water: m.atoms.water, d12: dec(m.ionSpacingNm['401-402']), d23: dec(m.ionSpacingNm['402-403']) }));
+  if (S.show.slab) L.push(T('note.membrane', { t: dec(m.membrane.assumedThicknessNm), est: dec(m.membrane.estimatedSlab.thicknessNm) }));
+  if (S.show.marks) L.push(T('note.marks', { rf: dec(m.pore.narrowestInFilter.radius), rc: dec(m.pore.cavityWidest.radius), rg: dec(m.pore.narrowestBelowCavity.radius) }));
+  L.push(T('note.colour'));
+  if (S.view === 'cut' || S.view === 'filter') L.push(T('note.cut'));
+  if (S.pt > 0.01) L.push(T('note.pulled', { push: dec(d.pulledRule.pushNm), cell: dec(d.pulledRule.cellNm) }));
+  if (S.ex > 0.01) L.push(T('note.exploded'));
+  if (S.section.on) L.push(T('note.section'));
   $('notes-list').replaceChildren(...L.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
-  const parts = []; if (S.pt > 0.5) parts.push('Pulled apart: schematic layout, not the real arrangement'); if (S.ex > 0.05) parts.push('Exploded: distances are not measured');
+  const parts = []; if (S.pt > 0.5) parts.push(T('banner.pulled')); if (S.ex > 0.05) parts.push(T('banner.exploded'));
   $('banner').textContent = parts.join(' · '); $('banner').classList.toggle('on', parts.length > 0);
 }
 
@@ -261,44 +278,45 @@ const labels = createLabels($('labels'));
 function tagsNow() {
   if (!S.show.labels || overlayCam) return [];
   const W = (s, p) => new THREE.Vector3(...p).applyMatrix4(s.M).add(cx.group.position);
-  const subA = cx.subByChain.get(S.view === 'whole' ? 'D' : 'A'); const bk = subA.meta.book; const ions = cx.subByChain.get('ions');
+  const subA = cx.subByChain.get('A'); const bk = subA.meta.book; const ions = cx.subByChain.get('ions');
   const onFront = (r, y) => place(bk, r, y, faceAt(bk, r, 1));
   const sq = (name) => { const s = bk.squiggles.find((x) => x.name === name); return onFront((s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2); };
   const col = subA.color; const t = [];
   const ionList = cx.data.marks.ions;
   if (S.view === 'top') {
-    for (const s of cx.subs.filter((x) => x.meta.group === 'subunit')) { const c = s.meta.centroid; t.push({ key: `sub-${s.meta.chain}`, text: `subunit ${s.meta.chain}`, world: W(s, [c[0] * 1.3, 1.8, c[2] * 1.3]), colour: s.color }); }
-    t.push({ key: 'pore', text: 'pore: the fourfold axis', world: W(ions, [0, 2.6, 0]), note: true });
+    for (const s of cx.subs.filter((x) => x.meta.group === 'subunit')) { const c = s.meta.centroid; t.push({ key: `sub-${s.meta.chain}`, text: T('tag.sub', { c: s.meta.chain }), world: W(s, [c[0] * 1.3, 1.8, c[2] * 1.3]), colour: s.color }); }
+    t.push({ key: 'pore', text: T('tag.pore'), world: W(ions, [0, 2.6, 0]), note: true });
     return t;
   }
   if (S.view === 'filter') {
     const ox = cx.data.marks.oxygens.filter((o) => o.chain === 'A' && o.name === 'O');
-    t.push({ key: 'ox', text: 'backbone oxygens of Thr75–Tyr78', world: W(subA, ox[ox.length - 1].p), side: 1 });
-    t.push({ key: 'filter', text: 'selectivity filter (TVGYG)', world: W(subA, onFront(bk.filter[3][0], bk.filter[3][1])), colour: col, side: 1 });
-    t.push({ key: 'ph', text: 'pore helix', world: W(subA, sq('pore helix')), colour: col, side: 1 });
-    ionList.forEach((q, i) => t.push({ key: `ion-${i}`, text: q.k === 'K' ? `K⁺ (${q.chain} ${q.seq} in the file)` : 'water (in the file)', world: W(ions, q.p), side: -1 }));
-    t.push({ key: 'cavity', text: `cavity: widest pore radius ${cx.data.measured.pore.cavityWidest.radius} nm`, world: W(ions, [0, cx.data.measured.pore.cavityWidest.y, 0]), note: true, side: -1 });
+    t.push({ key: 'ox', text: T('tag.ox'), world: W(subA, ox[ox.length - 1].p), side: 1 });
+    t.push({ key: 'filter', text: T('tag.filterFull'), world: W(subA, onFront(bk.filter[3][0], bk.filter[3][1])), colour: col, side: 1 });
+    t.push({ key: 'ph', text: T('tag.ph'), world: W(subA, sq('pore helix')), colour: col, side: 1 });
+    const name = { outer: T('ion.outer'), inner: T('ion.inner'), alt: T('ion.alt'), water: T('ion.water') };
+    ionList.forEach((q, i) => t.push({ key: `ion-${i}`, text: T('tag.ion', { name: name[q.role] ?? q.k, id: `${q.k === 'HOH' ? 'HOH' : 'K'} ${q.chain}${q.seq}` }), world: W(ions, q.p), note: q.role === 'alt', side: -1 }));
+    t.push({ key: 'cavity', text: T('tag.cavity', { r: dec(cx.data.measured.pore.cavityWidest.radius) }), world: W(ions, [0, cx.data.measured.pore.cavityWidest.y, 0]), note: true, side: -1 });
     return t;
   }
-  t.push({ key: 'tm1', text: 'outer helix (TM1)', world: W(subA, sq('outer helix')), colour: col });
-  t.push({ key: 'tm2', text: 'inner helix (TM2)', world: W(subA, sq('inner helix')), colour: col });
-  t.push({ key: 'ph', text: 'pore helix', world: W(subA, sq('pore helix')), colour: col });
-  t.push({ key: 'filter', text: 'selectivity filter', world: W(subA, onFront(bk.filter[4][0], bk.filter[4][1])), colour: col });
+  t.push({ key: 'tm1', text: T('tag.tm1'), world: W(subA, sq('outer helix')), colour: col });
+  t.push({ key: 'tm2', text: T('tag.tm2'), world: W(subA, sq('inner helix')), colour: col });
+  t.push({ key: 'ph', text: T('tag.ph'), world: W(subA, sq('pore helix')), colour: col });
+  if (S.view !== 'whole') t.push({ key: 'filter', text: T('tag.filter'), world: W(subA, onFront(bk.filter[4][0], bk.filter[4][1])), colour: col }); // from outside the filter is hidden inside the bodies
   if (S.view === 'cut') {
-    t.push({ key: 'k', text: `K⁺ ions (${ionList.filter((q) => q.k === 'K').length} in the file)`, world: W(ions, ionList[0].p), side: -1 });
-    t.push({ key: 'gate', text: `closed gate: pore radius ${cx.data.measured.pore.narrowestBelowCavity.radius} nm`, world: W(ions, [0, cx.data.measured.pore.narrowestBelowCavity.y, 0]), note: true, side: -1 });
+    t.push({ key: 'k', text: T('tag.k'), world: W(ions, ionList.find((q) => q.role === 'outer').p), side: -1 });
+    t.push({ key: 'gate', text: T('tag.gate', { r: dec(cx.data.measured.pore.narrowestBelowCavity.radius) }), world: W(ions, [0, cx.data.measured.pore.narrowestBelowCavity.y, 0]), note: true, side: -1 });
   }
-  if (S.show.slab && S.pt < 0.01 && !S.explodeOn) t.push({ key: 'mem', text: `membrane (assumed, ${cx.data.measured.membrane.assumedThicknessNm} nm)`, world: new THREE.Vector3(cx.slabBox.x[0] - 3 + 0.9 * 2, cx.data.halfSlab + 0.3, cx.data.centre[2]).add(cx.group.position), note: true, side: -1 });
+  if (S.show.slab && S.pt < 0.01 && !S.explodeOn) t.push({ key: 'mem', text: T('tag.mem', { t: dec(cx.data.measured.membrane.assumedThicknessNm) }), world: (narrow() || !cx.memAnchor ? new THREE.Vector3(cx.data.extent.exact.lo[0] + 0.1, cx.data.halfSlab - 0.3, cx.data.centre[2]) : cx.memAnchor.clone()).add(cx.group.position), note: true, side: -1 });
   return t;
 }
 function screenBox() {
-  const e = extentNow(); let x0 = Infinity; let x1 = -Infinity; const w = view.clientWidth;
-  for (const i of [0, 1]) for (const j of [0, 1]) for (const l of [0, 1]) { const v = new THREE.Vector3(i ? e.hi[0] : e.lo[0], j ? e.hi[1] : e.lo[1], l ? e.hi[2] : e.lo[2]).add(cx.group.position).project(camera); const x = (v.x * 0.5 + 0.5) * w; x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
-  return S.view === 'filter' ? null : { x0, x1 };
+  const e = extentNow(); let x0 = Infinity; let x1 = -Infinity; let y0 = Infinity; let y1 = -Infinity; const w = view.clientWidth; const h = view.clientHeight;
+  for (const i of [0, 1]) for (const j of [0, 1]) for (const l of [0, 1]) { const v = new THREE.Vector3(i ? e.hi[0] : e.lo[0], j ? e.hi[1] : e.lo[1], l ? e.hi[2] : e.lo[2]).add(cx.group.position).project(camera); const x = (v.x * 0.5 + 0.5) * w; const y = (-v.y * 0.5 + 0.5) * h; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  return S.view === 'filter' ? null : { x0, x1, y0, y1 };
 }
 
 // ---- frame -------------------------------------------------------------------------------------------------------------------------------------
-let autoT0 = 0;
+let autoT0 = 0; let altRing = null;
 function resize() { const w = view.clientWidth; const h = view.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); request(); }
 new ResizeObserver(resize).observe(view);
 function frame(now) {
@@ -312,10 +330,11 @@ function frame(now) {
   shared.uPxK.value = (2 * Math.tan((FOV * Math.PI) / 360)) / renderer.domElement.height;
   updateSection();
   if (cx.texDirty) syncTexture(cx, theme.night);
+  if (altRing) { const ions = cx.subByChain.get('ions'); altRing.visible = S.show.marks && !overlayCam; altRing.position.copy(altRing.userData.p).applyMatrix4(ions.M).add(cx.group.position); altRing.quaternion.copy((overlayCam ?? camera).quaternion); altRing.scale.setScalar(cx.markScale); }
   if (S.sel && S.explodeOn) { gizmo.group.visible = true; gizmo.update(centreOf(S.sel), dist * 0.11); } else gizmo.group.visible = false;
   const still = !tweens.length && !moving && !(S.section.on && S.section.auto);
   if (overlayCam) { prog.k = 0; renderer.render(scene, overlayCam); } else if (still && renderer.capabilities.isWebGL2 && blendActive()) { if (progressiveStep(prog, renderer, scene, camera, AA ? 4 : 0)) requestNext(); } else { prog.k = 0; renderer.render(scene, camera); }
-  labels.update({ camera, w: view.clientWidth, h: view.clientHeight, enabled: S.show.labels && !overlayCam, night: theme.night, tags: tagsNow(), box: screenBox() });
+  labels.update({ camera, w: view.clientWidth, h: view.clientHeight, enabled: S.show.labels && !overlayCam, night: theme.night, tags: tagsNow(), box: screenBox(), stack: narrow() });
   $('scale').hidden = !S.show.scale || !!overlayCam; if (S.show.scale) scaleBar($('scale-bar'), $('scale-label'), camera, dist, view.clientHeight);
   if (tweens.length || moving || (S.section.on && S.section.auto)) request();
   window.__ready = true;
@@ -328,6 +347,33 @@ async function boot() {
   theme = readTheme(); renderer.setClearColor(new THREE.Color(theme.paper), 1);
   cx = buildComplex('kcsa', data, bin, theme, { colorOf, textbook: (s) => kcsaArrays(s.book, colorOf(s, theme.night)), marks: kcsaMarks });
   cx.markScale = 1; for (const s of cx.subs) buildMarks(cx, s, cx.markScale);
+  const books = data.subunits.filter((x) => x.book).map((x) => x.book);
+  cx.patch = lipidPatch(cx, data.halfSlab, books); cx.group.add(cx.patch);
+  // the side views' lipid row (probe-real's, built for atoms): a head that would poke through a drawn body is taken out, with its tails
+  {
+    const [heads, rims, tails] = cx.bilayer.children; const m = new THREE.Matrix4(); const p = new THREE.Vector3(); const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+    for (let k = 0; k < heads.count; k += 1) {
+      heads.getMatrixAt(k, m); p.setFromMatrixPosition(m);
+      if (!meetsBody(books, p.x, p.y, p.z, 0.37 * 1.1)) continue;
+      heads.setMatrixAt(k, zero); rims.setMatrixAt(k, zero); const site = Math.floor(k / 2); const j = k % 2; tails.setMatrixAt(site * 4 + j * 2, zero); tails.setMatrixAt(site * 4 + j * 2 + 1, zero);
+    }
+    for (const me of [heads, rims, tails]) me.instanceMatrix.needsUpdate = true;
+    // the membrane tag points at a real head: the drawn upper head nearest the complex on its left
+    let best = null; for (let k = 0; k < heads.count; k += 1) { heads.getMatrixAt(k, m); const sc = new THREE.Vector3().setFromMatrixScale(m); p.setFromMatrixPosition(m); if (sc.x < 0.5 || p.y < 0 || p.x > data.extent.exact.lo[0]) continue; if (!best || p.x > best.x) best = p.clone(); }
+    cx.memAnchor = best;
+  }
+  // the 2D proof's pale core band stands behind the drawing: here only its back half (z <= 0), so it never tints a body's front face
+  // the 2D proof's pale core band: a sheet in the plane of the cut (z = 0), the assumed slab's full thickness, as long as the lipid row; drawn
+  // first as an opaque backdrop that writes no depth, so every body, lipid and atom stands in front of it and it never tints a face
+  cx.slabBand = { scale: [cx.slabBand.scale[0], cx.slabBand.scale[1], 0.02], pos: [cx.slabBand.pos[0], 0, data.centre[2]] };
+  // the inner ion's other position (the file's K A403): one flat dashed circle of the ionic radius, empty inside, turned to face the viewer
+  // every frame; ordinary depth, so a body in front hides it
+  const alt = data.marks.ions.find((q) => q.role === 'alt');
+  if (alt) {
+    altRing = new THREE.Group(); altRing.userData.p = new THREE.Vector3(...alt.p); const mat = new THREE.MeshBasicMaterial({ color: MARK.alt });
+    const N = 12; for (let k = 0; k < N; k += 1) { const arc = new THREE.Mesh(new THREE.TorusGeometry(0.138, 0.014, 6, 10, ((2 * Math.PI) / N) * 0.55), mat); arc.rotation.z = (2 * Math.PI * k) / N; altRing.add(arc); }
+    altRing.renderOrder = 6; root.add(altRing);
+  }
   cx.night = theme.night; root.add(cx.group); applyTransforms(cx); keepMarks();
   gizmo = createGizmo(root, [theme.a, theme.b, theme.d]);
   renderer.localClippingEnabled = true;
@@ -338,7 +384,7 @@ async function boot() {
   const v = ['whole', 'top', 'cut', 'filter'].includes(q.get('view')) ? q.get('view') : 'whole';
   S.instant = true; goView(v, 0); S.instant = false;
   refreshNotes(); request();
-  if (E.on) startEmbed({ probe: 'kcsa', E, S, views: [['whole', 'Whole'], ['top', 'From above'], ['filter', 'Filter']], view: () => S.view, setView: (vv, dur) => goView(vv, dur),
+  if (E.on) startEmbed({ probe: 'kcsa', E, S, views: ['whole', 'top', 'cut', 'filter'].map((v) => [v, T(`view.${v}`)]), view: () => S.view, setView: (vv, dur) => goView(vv, dur),
     real: () => cx.subs.reduce((a, s) => a + s.real.value, 0) / cx.subs.length, setReal: (x) => setReal(allSubs(), x), setTheme: (mode) => window.__mu3d.setTheme(mode) });
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (S.themeMode === 'auto') applyTheme(); });
@@ -349,10 +395,23 @@ window.__mu3d = {
   instant(v = true) { S.instant = v; },
   sub: (chain) => cx.subByChain.get(chain),
   view(v) { goView(v, 0); },
+  /** Test only: where the camera stands and looks (touch-orbit check). */
+  cameraState() { return { p: camera.position.toArray(), t: controls.target.toArray() }; },
   camera(pos, target) { camera.position.set(...pos); controls.target.set(...target); camera.lookAt(controls.target); request(); },
   setTheme(mode) { document.documentElement.dataset.theme = mode; S.themeMode = mode; applyTheme(); },
   /** Test only: the faded subunits fully hidden (0) or faded (0.12). */
   ghostLevel(v) { ghostLevel = v; refreshGhost(); },
+  /** Test only: the textbook's ink outlines (inverted hulls) on or off, to see what draws what. */
+  /** Test only: the textbook's lines (squiggles, filter stroke) on or off. */
+  linesOn(v) { for (const s of cx.subs) for (const m of s.bodyMeshes) if (m.userData.tone === 'helix') m.material.visible = v; request(); },
+  inkOn(v) { for (const s of cx.subs) for (const m of s.bodyMeshes) if (m.userData.hull) m.material.visible = v; request(); },
+  /** Frame time: n frames, the camera turning degPerFrame about the axis each, each frame finished (readPixels) before the clock stops. */
+  bench(n = 60, degPerFrame = 3) {
+    const gl = renderer.getContext(); const px = new Uint8Array(4); const times = []; controls.enableDamping = false;
+    for (let i = 0; i < n; i += 1) { orbitBy((degPerFrame * Math.PI) / 180, 0); camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); updateSection(); if (cx.texDirty) syncTexture(cx, theme.night); const t0 = performance.now(); renderer.render(scene, camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); times.push(performance.now() - t0); }
+    controls.enableDamping = !reduced; const s = [...times].sort((a, b) => a - b); const mean = times.reduce((a, b) => a + b, 0) / n; const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    return { frames: n, meanMs: +mean.toFixed(2), p50Ms: +s[Math.floor(n / 2)].toFixed(2), p95Ms: +s[Math.floor(n * 0.95)].toFixed(2), maxMs: +s[n - 1].toFixed(2), dpr: DPR, canvas: `${renderer.domElement.width}x${renderer.domElement.height}`, renderer: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER) };
+  },
   /** Test only: an orthographic view along `dir` over the window [x0, x1] x [y0, y1] nm of the picture plane (side: along +z, up y); null ends it. */
   ortho(dir, box) {
     if (!dir) { overlayCam = null; request(); return; }

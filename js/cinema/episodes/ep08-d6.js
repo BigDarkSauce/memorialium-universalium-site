@@ -7,8 +7,11 @@
  */
 import { tnt } from '../../core/geb/index.js';
 import { compile, holds, wellFormed } from '../../core/geb/tnt-cinema.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
 import { sceneOf } from './ep08-play.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import { stand, legs, pin, rod, rail, floated, byId } from './ep08-stand-b.js';
 
 const FRONT = (z, y, x, look, span, lx = 0) => ({ pos: [x, y, z], look: [lx, look, 0], span });
 const N1729 = tnt.numeral(1729);
@@ -41,7 +44,10 @@ export const NOSQ = Object.freeze(['~∃b:(b·b)=SS0', '∀b:~(b·b)=SS0']);
 export const cubePairs = (n, top = 12) => upto(top, 1).flatMap((b) => upto(top, b).filter((c) => b ** 3 + c ** 3 === n).map((c) => [b, c]));
 export const LAYERS = Object.freeze(['(SSa·SSb)=c', '~∃a:∃b:(SSa·SSb)=c', '<∃e:(d+Se)=c∧~∃a:∃b:(SSa·SSb)=c>', '∃c:<∃e:(d+Se)=c∧~∃a:∃b:(SSa·SSb)=c>', '∀d:∃c:<∃e:(d+Se)=c∧~∃a:∃b:(SSa·SSb)=c>']);
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay); the scene
+// borrowed from the episode takes the episode's own frames (ep08-play.js FRAMES)
+const PHONE = Object.freeze({punches: [[0,[-0.04,1.91,-0.04],9.55], [4.8,[-0.04,0.55,0.03],9.6], [13,[-0.04,0.55,0.03],7.4], [17.2,[-0.04,0.55,0.03],9.6], [38.6,[-0.04,0.55,0.03],6.2]],pour: [[0,[0.03,1.41,-0.11],8], [6.2,[0.06,2.14,0.01],6.6], [11.4,[0.06,0.14,0.01],7.2], [16.4,[0.06,1.64,0.01],6.5], [21.4,[0.06,1.44,0.01],6.5], [26.6,[0.06,0.14,0.01],9.6]],keys: [[0,[0.02,1.79,-0.07],9.4], [6.2,[-0.31,0.32,-0.02],8.77], [11.2,[-0.31,0.32,-0.02],8.2], [16.6,[-0.03,-0.94,0.07],9.4], [27.4,[0,-0.44,0.08],8.78], [31,[0,0.64,0.03],8.77]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d6',
   title: 'Seven punches for all of arithmetic',
   scenes: [
@@ -98,7 +104,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, key: 'dv:d6:keys:even', dur: 3.2, stagger: 0.5, lift: 0.8 }, { at: 14.6, key: 'dv:d6:keys:cubes', dur: 1.4, stagger: 0.4, lift: 0.6 }, { at: 24.6, key: 'dv:d6:keys:prime', dur: 1.4, stagger: 0.4, lift: 0.6 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- props ---------------------------------------------------------------------------------------------------------
 const PLATE_Y = 0.75;
@@ -158,7 +164,7 @@ const pour = {
     for (let b = 0; b < 8; b += 1) {
       out.push({ id: `m${b}`, kind: 'slab', material: 'wax', ch: 1, pos: [moldX(b), -1.1, 0], size: [0.9, 0.55, 0.5], g: 80 });
       const ok = v === 'comm' ? true : tnt.evaluate(tnt.substitute(OPEN, 'b', tnt.numeral(b)), {}, [0, 1]);
-      out.push({ id: `cast${b}-${v === 'comm' ? 'c' : 'o'}`, kind: 'spheres', material: ok ? 'gold' : 'stone', ch: 2, points: [[moldX(b), -0.62, 0.05]], radius: ok ? 0.2 : 0.12, on: (v === 'b' ? 4.0 + b * 0.25 : 0), g: 30 });
+      out.push({ id: `cast${b}-${v === 'comm' ? 'c' : 'o'}`, kind: 'spheres', material: ok ? 'gold' : 'stone', ch: 2, points: [[moldX(b), ok ? -0.62 : -0.7, 0.05]], radius: ok ? 0.2 : 0.12, on: (v === 'b' ? 4.0 + b * 0.25 : 0), g: 30 });
     }
     const text = v === 'b' ? OPEN : v === 'c' ? '(c+S0)=SS0' : COMM_B;
     out.push({ id: `f-${v}`, kind: 'text', text, pos: [0, 2.2, 0], height: 0.5, material: 'chalk', ch: 3 });
@@ -168,7 +174,7 @@ const pour = {
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
-    for (let b = 0; b < 8; b += 1) L(`n${b}`, tnt.numeral(b), [moldX(b), -1.55, 0.3], { lang: 'zxx', size: 'xs', alpha: fade(local, 3.8 + b * 0.2, 4.3 + b * 0.2, 25.0, 25.4) });
+    for (let b = 0; b < 8; b += 1) L(`n${b}`, tnt.numeral(b), [moldX(b), b % 2 ? -1.97 : -1.55, 0.3], { lang: 'zxx', size: 'xs', alpha: fade(local, 3.8 + b * 0.2, 4.3 + b * 0.2, 25.0, 25.4) });
     const ex = holds(`∃b:${OPEN}`, {}, { base: 30 }); const all = holds(`∀b:${OPEN}`, {}, { base: 30 });
     L('ex', `∃b:${OPEN}  ${ex ? 'true' : 'false'}`, [-2.2, 1.35, 0], { lang: 'zxx', size: 'sm', tone: ex ? 'gold' : 'ember', alpha: fade(local, 10.8, 11.6, 25.0, 25.4) });
     L('all', `∀b:${OPEN}  ${all ? 'true' : 'false'}`, [2.2, 1.35, 0], { lang: 'zxx', size: 'sm', tone: all ? 'gold' : 'ember', alpha: fade(local, 15.8, 16.6, 25.0, 25.4) });
@@ -269,4 +275,21 @@ export const PROOFS = Object.freeze({
   }),
 });
 export const INDEX = indexOf(PLAY);
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { punches, pour, keys } });
+// ---- what holds them up (ep08-stand-b.js): a rack behind the punches, rods behind the plate and the type, an axle post ---
+const BACK = 0.026; // a rod's axis this far behind the back face of what it holds
+const punchesStood = stand(punches, (ps) => { const m = byId(ps); const pu = m.get('pu0'); const z = -0.15 - BACK; const x0 = punchX(0) - 0.35; const x1 = punchX(PUNCHES.length - 1) + 0.35;
+  // the punches slide on one rack rod behind their heads; the rack stands on two rods beyond the plate's ends
+  const out = [rail('punches-rack-rail', [x0, 2.55, z], [x1, 2.55, z], pu), rod('punches-rack-rodL', [x0 + 0.03, 2.55 - 0.02, z], pu), rod('punches-rack-rodR', [x1 - 0.03, 2.55 - 0.02, z], pu),
+    ...legs('punches-plate', m.get('plate'), { back: true, spread: 0.36 })];
+  const gear = m.get('gear'); const pawl = m.get('pawl');
+  if (gear) out.push(rod('punches-gear-post', [gear.pos[0], gear.pos[1], gear.pos[2] - gear.thick / 2 - BACK], gear));
+  if (pawl) out.push(rod('punches-pawl-post', [pawl.a[0], pawl.a[1] - pawl.thick + 0.004, pawl.a[2]], pawl));
+  return out; });
+const NET_WHY = 'the net in its throw over the row: the quantifier ranging over every casting at once';
+const pourStood = { ...pour, props: (local, key) => stand(pour, (ps) => ps.filter((p) => /^m\d$/.test(p.id)).map((p) => pin(`pour-${p.id}`, p)))
+  .props(local, key).map((p) => (p.id === 'net' ? floated(p, NET_WHY) : p)) };
+const keysStood = stand(keys, (ps, local, key) => { const m = byId(ps); const v = key.split(':').at(-1);
+  if (v === 'even') { const top = m.get('e0-0'); return [-2.1, 0.9].map((x, i) => rod(`keys-type-rod${'LR'[i]}`, [x, top.pos[1] - 0.1, -0.11 - BACK], top)); }
+  if (v === 'cubes') return ['c10', 'c9', 'c12', 'c1'].map((id) => pin(`keys-${id}`, m.get(id)));
+  return []; });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { punches: punchesStood, pour: pourStood, keys: keysStood } });

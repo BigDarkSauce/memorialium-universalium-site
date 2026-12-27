@@ -13,6 +13,7 @@
  */
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
+import { legs, backLegs, plated, rodsAt, phonedPlay } from './ep09-stand.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'A ship at night',
@@ -140,9 +141,10 @@ const tapestrySet = {
       { id: 'ground', kind: 'tubes', material: 'thread', channel: 2, straight: true, paths: GROUND, thick: 0.07, tint: '#e8d8b0', g: 1600 },
       { id: 'warp', kind: 'tubes', material: 'thread', channel: 3, straight: true, paths: WARP, thick: 0.02, g: 160 },
     ], 0, Infinity),
-    ...tag(CARDS.flatMap(([who, sees], k) => plate(`card${k}`, `${who}:\n${sees}`, [3.3, 1.6 - k * 1.45, 0.1], { height: 0.3, w: 3.4, alpha: fadeIn(local, 19.6 + k * 1.2, 20.4 + k * 1.2) })), 1),
+    ...tag((() => { const cards = CARDS.flatMap(([who, sees], k) => plate(`card${k}`, `${who}:\n${sees}`, [3.3, 1.6 - k * 1.45, 0.1], { height: 0.3, w: 3.4, alpha: fadeIn(local, 19.6 + k * 1.2, 20.4 + k * 1.2) }));
+      return [...cards, ...backLegs('tapestry-cards', cards[0])]; })(), 1),
     ...tag([
-      ...plate('g', 'G: a statement about numbers\n...and about itself', [2.75, 1.2, 0.1], { height: 0.26 }),
+      ...plated('tapestry-g', plate('g', 'G: a statement about numbers\n...and about itself', [2.75, 1.2, 0.1], { height: 0.26 })),
       ...plate('fugue', 'a fugue: four voices\n...and one texture', [2.75, -0.6, 0.1], { height: 0.26 }),
     ], 2, Infinity),
   ],
@@ -175,20 +177,20 @@ const skySet = {
       { id: 'deck', kind: 'grid', material: 'iron', channel: 3, xs: Array.from({ length: 9 }, (_, k) => BX(k - 0.5)), ys: Array.from({ length: 9 }, (_, k) => BY(k - 0.5)), z: -0.1, g: 260 },
       { id: 'stars', kind: 'cloud', material: 'starlight', body: false, g: 1600, points: starsOf(REAL.board, local > 5.0 ? SLIP : null) },
       { id: 'groups', kind: 'tubes', material: 'brass', channel: 1, paths: linesOf(SEEN), thick: 0.025, g: 300 },
-      ...plate('m', `master: ${recall(REAL.board, true).pieces} of ${REAL.board.size}`, [3.1, 1.3, 0], { height: 0.3, w: 3.4 }),
+      ...plated('sky-m', plate('m', `master: ${recall(REAL.board, true).pieces} of ${REAL.board.size}`, [3.1, 1.3, 0], { height: 0.3, w: 3.4 })),
       ...plate('n', `novice: ${recall(REAL.board, false).pieces} of ${REAL.board.size}`, [3.1, 0.3, 0], { height: 0.3, w: 3.4 }),
     ], 0),
     ...tag([
       { id: 'deck2', kind: 'grid', material: 'iron', channel: 3, xs: Array.from({ length: 9 }, (_, k) => BX(k - 0.5)), ys: Array.from({ length: 9 }, (_, k) => BY(k - 0.5)), z: -0.1, g: 260 },
       { id: 'scatter', kind: 'cloud', material: 'starlight', body: false, g: 1600, points: starsOf(RAND.board) },
-      ...plate('m2', `master: ${recall(RAND.board, true).pieces} of ${RAND.board.size}`, [3.1, 1.3, 0], { height: 0.3, w: 3.4 }),
+      ...plated('sky-m2', plate('m2', `master: ${recall(RAND.board, true).pieces} of ${RAND.board.size}`, [3.1, 1.3, 0], { height: 0.3, w: 3.4 })),
       ...plate('n2', `novice: ${recall(RAND.board, false).pieces} of ${RAND.board.size}`, [3.1, 0.3, 0], { height: 0.3, w: 3.4 }),
     ], 1),
     ...tag([
       { id: 'brute', kind: 'tubes', material: 'iron', channel: 1, straight: true, paths: BRUTE, thick: 0.006, g: 900 },
       { id: 'lit', kind: 'tubes', material: 'root', channel: 2, straight: true, paths: MASTER, thick: 0.03, tint: '#f2c45a', g: 500 },
-      ...plate('b', `35 a move, 8 deep:\n${big(35 ** 8)}`, [-2.6, 2.6, 0], { height: 0.26, w: 3.9 }),
-      ...plate('f', `5 a move, 8 deep:\n${big(5 ** 8)}`, [2.6, 2.6, 0], { height: 0.26, w: 3.9 }),
+      ...plated('sky-b', plate('b', `35 a move, 8 deep:\n${big(35 ** 8)}`, [-2.6, 2.6, 0], { height: 0.26, w: 3.9 })),
+      ...plated('sky-f', plate('f', `5 a move, 8 deep:\n${big(5 ** 8)}`, [2.6, 2.6, 0], { height: 0.26, w: 3.9 })),
     ], 2, Infinity),
   ],
   labels: (local, end) => [
@@ -206,19 +208,24 @@ const doll = (id, x, s, tint, material = 'glass') => [
 ];
 const APART = ['#d9b25a', '#7fe0cf', '#ff9a4a', '#8fc8ff'];
 const DX = (set, k) => (set ? 1.1 : -4.3) + k * 1.05;
+/** Where a thin rod passes between two dolls of a set (first and second gap, second and third), and the shelf's top. */
+const DOLL_GAPS = [0, 1].map((set) => [0, 2].map((k) => (DX(set, k) + 0.5 * SIZES[k] + DX(set, k + 1) - 0.5 * SIZES[k + 1]) / 2));
+const SHELF_TOP = -1.22;
 const dollsSet = {
   layout: (local) => [
     ...tag([
       ...SIZES.flatMap((s, k) => doll(`a${k}`, DX(0, k), s, '#c9a24a')),
       ...SIZES.flatMap((s, k) => doll(`p${k}`, DX(1, k), s, APART[k])),
       { id: 'shelf', kind: 'slab', material: 'stone', channel: 2, pos: [0, -1.32, 0], size: [9.6, 0.2, 1.2], g: 300 },
-      ...plate('ma', `same words:\n${misfiled(true)} of 20 fit two levels`, [-2.7, 1.5, 0.1], { height: 0.26 }),
-      ...plate('mp', `own words:\n${misfiled(false)} of 20 fit two levels`, [2.7, 1.5, 0.1], { height: 0.26 }),
+      ...legs('dolls-shelf', { id: 'shelf', kind: 'slab', channel: 2, pos: [0, -1.32, 0], size: [9.6, 0.2, 1.2] }, { spread: 0.36 }),
+      // the plates stand on thin rods down to the shelf, in the gaps between the dolls
+      ...(() => { const p = plate('ma', `same words:\n${misfiled(true)} of 20 fit two levels`, [-2.7, 1.5, 0.1], { height: 0.26 }); return [...p, ...rodsAt('dolls-ma', p[0], DOLL_GAPS[0], { floorY: SHELF_TOP })]; })(),
+      ...(() => { const p = plate('mp', `own words:\n${misfiled(false)} of 20 fit two levels`, [2.7, 1.5, 0.1], { height: 0.26 }); return [...p, ...rodsAt('dolls-mp', p[0], DOLL_GAPS[1], { floorY: SHELF_TOP })]; })(),
     ], 0, Infinity),
     ...tag([
-      ...['machine', 'assembly', 'source'].map((l, k) => words(`lv${k}`, l, [DX(1, k + 1), -1.72, 0.7], 0.2, 'gold')),
-      { id: 'acts', kind: 'tubes', material: 'brass', channel: 3, paths: [[[DX(1, 1), 0.3, 0.3], [DX(1, 1) + 0.52, 0.55, 0.35], [DX(1, 2), 0.0, 0.3]], [[DX(1, 2), 0.0, 0.3], [DX(1, 2) + 0.52, 0.3, 0.35], [DX(1, 3), -0.2, 0.3]], [[DX(1, 3), -0.35, 0.45], [DX(1, 2) + 0.2, 0.75, 0.5], [DX(1, 1) - 0.1, 0.45, 0.45]]], thick: 0.03, g: 200 },
-      ...plate('chunk', 'a chunk: an inside\nand an outside', [-2.7, 2.75, 0], { height: 0.26, w: 3.6 }),
+      ...['machine', 'assembly', 'source'].map((l, k) => words(`lv${k}`, l, [DX(1, k + 1), -1.72, 0.7], 0.22, 'gold')),
+      { id: 'acts', kind: 'tubes', material: 'brass', channel: 3, float: 'arrows of action between levels: a diagram drawn over the dolls, not a thing on the shelf', paths: [[[DX(1, 1), 0.3, 0.3], [DX(1, 1) + 0.52, 0.55, 0.35], [DX(1, 2), 0.0, 0.3]], [[DX(1, 2), 0.0, 0.3], [DX(1, 2) + 0.52, 0.3, 0.35], [DX(1, 3), -0.2, 0.3]], [[DX(1, 3), -0.35, 0.45], [DX(1, 2) + 0.2, 0.75, 0.5], [DX(1, 1) - 0.1, 0.45, 0.45]]], thick: 0.03, g: 200 },
+      ...(() => { const p = plate('chunk', 'a chunk: an inside\nand an outside', [-2.7, 2.75, 0], { height: 0.26, w: 3.6 }); return [...p, ...rodsAt('dolls-chunk', p[0], DOLL_GAPS[0].map((x) => x - 0.06), { floorY: SHELF_TOP })]; })(),
     ], 1, Infinity),
   ],
   labels: (local, end) => {
@@ -232,7 +239,8 @@ const dollsSet = {
 };
 
 // ---- screenplay -----------------------------------------------------------------------------------------------------------
-export const PLAY = Object.freeze({
+const PHONE = Object.freeze({tapestry: [[0,[-2.2,1.5,0],4], [6.6,[-2.0,0.3,0],6.2], [20.4,[0.25,0.3,0],10.6]], sky: [[0,[0,0.5,0],10.2]], dolls: [[0,[0,0.5,0],10], [17.0,[2.2,0.2,0],5.6], [27.4,[0.1,0.5,0],9.3]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d4',
   title: 'Descriptions that do and do not meet',
   scenes: [
@@ -278,7 +286,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, lift: 0.6, stagger: 0.5 }, { at: 16.2, dur: 2.2, lift: 0.4, stagger: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- cast and proofs ---------------------------------------------------------------------------------------------------------
 export const CAST = Object.freeze([

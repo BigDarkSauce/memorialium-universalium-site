@@ -9,9 +9,12 @@ import { tnt } from '../../core/geb/index.js';
 import { wellFormed, holds } from '../../core/geb/tnt-cinema.js';
 import { checkDerivation, AXIOMS } from '../../core/geb/tnt-derive.js';
 import { codonsOf, codeOf, isVariableCode, isNumeralCode, austerize, FULL_SYMBOLS, AUSTERE_SYMBOLS } from '../../core/geb/tnt-codes.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
 import { sceneOf, castOf } from './ep08-play.js';
 import { PROOFS as ALL, ONE_PLUS_ONE } from './ep08-rigor.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import { stand, legs, pin, rod, rail, floated, byId, bounds } from './ep08-stand-b.js';
 
 const FRONT = (z, y, x, look, span, lx = 0) => ({ pos: [x, y, z], look: [lx, look, 0], span });
 
@@ -57,7 +60,10 @@ export const LEDGER = Object.freeze([
 ].map(Object.freeze));
 export const verdict = (row) => { const w = wellFormed(row.s).ok; return { wf: w, true: w && holds(row.s, {}, { base: 40 }), theorem: Boolean(row.proof) && !checkDerivation(row.proof).length && row.proof.at(-1).f === row.s }; };
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay); the scene
+// borrowed from the episode takes the episode's own frames (ep08-play.js FRAMES)
+const PHONE = Object.freeze({form: [[0,[-0.05,2,-0.03],10.2], [6.2,[-0.01,0.26,0.03],9.73], [11.4,[0.05,0.26,0.03],10.1], [16.6,[-0.01,0.26,0.03],9.5], [21.6,[0.05,0.26,0.03],10.1], [26.8,[-0.01,0.26,0.03],9.73]],tally: [[0,[-0.05,1.88,-0.08],10], [6.4,[0.02,0.17,-0.01],10], [16.6,[0.02,0.17,-0.01],9.2], [22.6,[-0.03,-0.22,0.06],10], [31.6,[0.07,-0.22,0.06],7.6]],austere: [[0,[0.01,1.89,-0.04],10], [5.6,[-0.39,0.25,0.01],7.4], [10,[-0.39,0.25,0.01],9.1], [14.4,[-0.39,0.25,0.01],7.4], [23.8,[0.01,0.39,0],9.1], [27.2,[0.01,0.39,0],7.4]],ledger: [[0,[0.42,1.92,-0.05],10.4], [6.2,[0.21,0.31,0.04],9.75], [11.4,[2.9,0.31,0.04],6]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d5',
   title: 'Strings first, meanings later',
   scenes: [
@@ -124,7 +130,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, key: 'dv:d5:ledger', dur: 3.4, stagger: 0.5, lift: 0.8 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- props ---------------------------------------------------------------------------------------------------------
 const B = 0.36;
@@ -151,7 +157,7 @@ const form = {
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
     L('tnt', 'TNT: strings, set by rules', [-2.7, 3.0, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 10.8, 11.6, 24.4, 24.8) });
-    L('n', 'N: natural numbers, as we know them', [2.9, 3.0, 0], { size: 'sm', tone: 'light', alpha: fade(local, 11.2, 12.0, 24.4, 24.8) });
+    L('n', 'N: natural numbers, as we know them', [2.9, 3.5, 0], { size: 'sm', tone: 'light', alpha: fade(local, 11.2, 12.0, 24.4, 24.8) });
     L('interp', 'interpretation?', [0.6, 2.5, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 21.0, 21.6, 24.4, 24.8) });
     TNT_SIDE.forEach((s, k) => L(`v${k}`, holds(s) ? 'true' : 'false', [0.6, ROWY(k) - 0.35, 0], { size: 'xs', tone: holds(s) ? 'gold' : 'ember', alpha: fade(local, 21.8 + k * 0.4, 22.4 + k * 0.4, 24.4, 24.8) }));
     const s = TNT_SIDE[1]; const a = truthAs(s, false); const b = truthAs(s, true);
@@ -164,8 +170,8 @@ const form = {
 const STICK_Y = (k) => 2.2 - k * 0.68; const NOTCH = 0.3;
 const stick = (id, n, x0, y, ch = 1) => {
   const len = 0.6 + Math.max(0, n - 1) * NOTCH + 0.4;
-  return [{ id: `${id}w`, kind: 'bar', material: 'wood', ch, a: [x0, y, 0], b: [x0 + len, y, 0], thick: 0.1, g: 140 },
-    ...(n ? [{ id: `${id}n`, kind: 'tubes', material: 'iron', ch, paths: upto(n - 1).map((k) => [[x0 + 0.3 + k * NOTCH, y - 0.17, 0.06], [x0 + 0.3 + k * NOTCH, y + 0.17, 0.06]]), thick: 0.022, g: 40 * n }] : [])];
+  return [{ id: `tally-${id}-wood`, kind: 'bar', material: 'wood', ch, a: [x0, y, 0], b: [x0 + len, y, 0], thick: 0.1, g: 140 },
+    ...(n ? [{ id: `tally-${id}-notch`, kind: 'tubes', material: 'iron', ch, paths: upto(n - 1).map((k) => [[x0 + 0.3 + k * NOTCH, y - 0.17, 0.06], [x0 + 0.3 + k * NOTCH, y + 0.17, 0.06]]), thick: 0.022, g: 40 * n }] : [])];
 };
 const tally = {
   props(local, key) {
@@ -180,8 +186,8 @@ const tally = {
       };
       return [...row(1.6, 'L', true), ...row(-0.3, 'R', false)];
     }
-    const out = [{ id: 'long', kind: 'bar', material: 'wood', ch: 1, a: [-4.6, 1.3, 0], b: [60, 1.3, 0], thick: 0.1, g: 500 },
-      { id: 'longn', kind: 'tubes', material: 'iron', ch: 1, paths: upto(40).map((k) => [[-4.3 + k * 0.25, 1.15, 0.06], [-4.3 + k * 0.25, 1.45, 0.06]]), thick: 0.018, g: 600 }];
+    const out = [{ id: 'tally-long-wood', kind: 'bar', material: 'wood', ch: 1, a: [-4.6, 1.3, 0], b: [60, 1.3, 0], thick: 0.1, g: 500 },
+      { id: 'tally-long-notch', kind: 'tubes', material: 'iron', ch: 1, paths: upto(40).map((k) => [[-4.3 + k * 0.25, 1.15, 0.06], [-4.3 + k * 0.25, 1.45, 0.06]]), thick: 0.018, g: 600 }];
     upto(4).forEach((k) => out.push({ id: `v${k}`, kind: 'text', text: austere(k), pos: [-3.6 + k * 1.6, -0.3, 0.05], height: 0.42, material: 'chalk', ch: 3 }));
     return out;
   },
@@ -199,8 +205,8 @@ const tally = {
 
 const aStick = (id, k, x, y) => [
   ...typeRow('a', x - 0.5, y, `${id}a`),
-  { id: `${id}w`, kind: 'bar', material: 'wood', ch: 1, a: [x - 0.25, y, 0], b: [x + 0.4 + k * 0.3, y, 0], thick: 0.09, g: 100 },
-  ...(k ? [{ id: `${id}n`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(k - 1).map((j) => [[x + 0.2 + j * 0.3, y - 0.17, 0.06], [x + 0.2 + j * 0.3, y + 0.17, 0.06]]), thick: 0.022, g: 40 * k }] : []),
+  { id: `austere-${id}-wood`, kind: 'bar', material: 'wood', ch: 1, a: [x - 0.25, y, 0], b: [x + 0.4 + k * 0.3, y, 0], thick: 0.09, g: 100 },
+  ...(k ? [{ id: `austere-${id}-notch`, kind: 'tubes', material: 'iron', ch: 1, paths: upto(k - 1).map((j) => [[x + 0.2 + j * 0.3, y - 0.17, 0.06], [x + 0.2 + j * 0.3, y + 0.17, 0.06]]), thick: 0.022, g: 40 * k }] : []),
 ];
 const austereScene = {
   props(local, key) {
@@ -212,8 +218,8 @@ const austereScene = {
     }
     return [{ id: 'tab', kind: 'slab', material: 'stone', ch: 2, pos: [0, 0.9, -0.35], size: [4.6, 3.6, 0.14], g: 500 },
       ...aStick('cv', 3, -0.5, 2.1),
-      { id: 'cnw', kind: 'bar', material: 'wood', ch: 1, a: [-1.15, 0.6, 0], b: [0.65, 0.6, 0], thick: 0.09, g: 100 },
-      { id: 'cnn', kind: 'tubes', material: 'iron', ch: 1, paths: upto(2).map((j) => [[-0.8 + j * 0.3, 0.43, 0.06], [-0.8 + j * 0.3, 0.77, 0.06]]), thick: 0.022, g: 120 },
+      { id: 'austere-cn-wood', kind: 'bar', material: 'wood', ch: 1, a: [-1.15, 0.6, 0], b: [0.65, 0.6, 0], thick: 0.09, g: 100 },
+      { id: 'austere-cn-notch', kind: 'tubes', material: 'iron', ch: 1, paths: upto(2).map((j) => [[-0.8 + j * 0.3, 0.43, 0.06], [-0.8 + j * 0.3, 0.77, 0.06]]), thick: 0.022, g: 120 },
       ...typeRow('0', 1.0, 0.6, 'cz')];
   },
   labels(local, L, scene) {
@@ -246,7 +252,7 @@ const ledger = {
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
-    ['well formed', 'true', 'theorem'].forEach((h, c) => L(`h${c}`, h, [COLS[c], 2.6, 0], { size: 'xs', tone: 'light', alpha: fade(local, 10.8 + c * 2.2, 11.4 + c * 2.2, end, scene.dur) }));
+    ['well formed', 'true', 'theorem'].forEach((h, c) => L(`h${c}`, h, [COLS[c], 2.6 + 0.32 * c, 0], { size: 'xs', tone: 'light', alpha: fade(local, 10.8 + c * 2.2, 11.4 + c * 2.2, end, scene.dur) }));
     LEDGER.forEach((row, k) => { if (row.proof) L(`c${k}`, `${row.proof.length} lines`, [2.85 + row.proof.length * 0.24 + 0.4, LROW(k), 0], { size: 'xs', tone: 'dim', alpha: fade(local, 21.4, 22.0, end, scene.dur) }); });
     L('none', 'true, and no chain yet: it waits for induction', [2.4, LROW(4), 0], { size: 'xs', tone: 'ember', alpha: fade(local, 26.4, 27.0, end, scene.dur) });
     L('atom', 'atom: term = term', [-2.2, 2.75, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 1.0, 1.6, 10.4, 10.8) });
@@ -304,4 +310,30 @@ export const PROOFS = Object.freeze({
   }),
 });
 export const INDEX = indexOf(PLAY);
-export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { form, tally, austere: austereScene, ledger } });
+// ---- what holds them up (ep08-stand-b.js): thin iron rods behind rows of type and sticks, pegs into the tablet ---------
+const BACK = 0.026; // a rod's axis this far behind the back face of what it holds
+/** Two rods behind a column of pieces, from a little up the top one down to the floor (they touch every piece in front). */
+const backRods = (id, top, xs, zBack, o = {}) => { const b = bounds(top); return xs.map((x, i) => rod(`${id}-rod${'LR'[i] ?? i}`, [x, b.lo[1] + Math.min(0.3, (b.hi[1] - b.lo[1]) * 0.4), zBack - BACK], top, o)); };
+const BRACKET_WHY = 'a thread loop drawn round the sticks it groups, as a bracket groups a sum';
+const formStood = stand(form, (ps, local, key) => { const m = byId(ps);
+  if (key.endsWith(':form')) { const t0 = ps.filter((p) => p.id.startsWith('t0-') && p.kind === 'slab'); const xs = [t0[0].pos[0], t0.at(-1).pos[0]];
+    return [...legs('form-pane', m.get('pane'), { back: true, spread: 0.36 }), ...backRods('form-type', t0[0], xs, -0.12)]; }
+  const row = ps.filter((p) => p.id.startsWith('two-') && p.kind === 'slab');
+  return [pin('form-two-a', row[1]), pin('form-two-b', row.at(-2)), ...legs('form-paneA', m.get('paneA'), { back: true, spread: 0.36 }), ...legs('form-paneB', m.get('paneB'), { back: true, spread: 0.36 })]; });
+const tallyStood = { ...tally, props: (local, key) => stand(tally, (ps) => { const m = byId(ps);
+  if (key.endsWith(':sticks')) return backRods('tally-sticks', m.get('tally-s0-wood'), [-1.35, -0.85], -0.1);
+  if (key.endsWith(':brackets')) return ['1', '2', '3'].map((k) => { const w = m.get(`tally-L${k}-wood`); return rod(`tally-L${k}-rod`, [(w.a[0] + w.b[0]) / 2, w.a[1], -0.1 - BACK], w); });
+  const w = m.get('tally-long-wood'); return [rod('tally-long-rodL', [-3.9, w.a[1], -0.1 - BACK], w), rod('tally-long-rodR', [3.4, w.a[1], -0.1 - BACK], w)]; })
+  .props(local, key).map((p) => (/^[LR]tw$/.test(p.id) ? floated(p, BRACKET_WHY) : p)) };
+const austereStood = stand(austereScene, (ps, local, key) => { const m = byId(ps);
+  if (key.endsWith(':letters')) return [...backRods('austere-letters', m.get('L00'), [-3.5, -3.3], -0.12), ...backRods('austere-sticks', m.get('austere-v0-wood'), [0.65, 0.95], -0.09), ...backRods('austere-type', m.get('v0a0'), [0.1], -0.12)];
+  // the tablet stands on rods behind it; each stick and the 0 hang on a short peg from its face
+  const tab = m.get('tab'); const face = tab.pos[2] + tab.size[2] / 2 - 0.01;
+  const peg = (id, x, y, back, holder) => rail(`austere-${id}-peg`, [x, y, face], [x, y, back], holder);
+  return [...legs('austere-tab', tab, { back: true, spread: 0.36 }), peg('cv', 0.0, 2.1, -0.09, m.get('austere-cv-wood')), peg('cn', -0.25, 0.6, -0.09, m.get('austere-cn-wood')), peg('cz', 1.0, 0.6, -0.12, m.get('cz0'))]; });
+// a rod behind each column of lamps, and one behind the first link of the chains
+const ledgerStood = stand(ledger, (ps) => { const lamps = ps.filter((p) => p.id.startsWith('lamp')); const out = [];
+  COLS.forEach((x, c) => { const top = lamps.find((p) => p.id === `lamp0${c}`); out.push(rod(`ledger-col${c}-rod`, [x, LROW(0) + 0.1, -0.13 - BACK], top)); });
+  const chains = ps.filter((p) => p.id.startsWith('chain')); if (chains.length) out.push(rod('ledger-chains-rod', [2.85, LROW(Number(chains[0].id.slice(5))) + 0.05, -0.05], chains[0]));
+  return out; });
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, credit: CREDIT, own: { form: formStood, tally: tallyStood, austere: austereStood, ledger: ledgerStood } });

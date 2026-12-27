@@ -1,0 +1,246 @@
+[
+ {
+  "size": 1440,
+  "lang": "en",
+  "view": "cut",
+  "tags": 7,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Whole",
+   "From above",
+   "Cut-away",
+   "Filter"
+  ],
+  "canvas": "1440x861",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 1440,
+  "lang": "en",
+  "view": "filter",
+  "tags": 8,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Whole",
+   "From above",
+   "Cut-away",
+   "Filter"
+  ],
+  "canvas": "1440x861",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 1440,
+  "lang": "en",
+  "view": "whole",
+  "tags": 4,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Whole",
+   "From above",
+   "Cut-away",
+   "Filter"
+  ],
+  "canvas": "1440x861",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 1440,
+  "lang": "en",
+  "view": "top",
+  "tags": 5,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Whole",
+   "From above",
+   "Cut-away",
+   "Filter"
+  ],
+  "canvas": "1440x861",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 1440,
+  "lang": "ru",
+  "view": "cut",
+  "tags": 7,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Целиком",
+   "Сверху",
+   "В разрезе",
+   "Фильтр"
+  ],
+  "canvas": "1440x861",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 390,
+  "lang": "en",
+  "view": "cut",
+  "tags": 7,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Whole",
+   "From above",
+   "Cut-away",
+   "Filter"
+  ],
+  "canvas": "390x773",
+  "touchOrbit": {
+   "cameraMovedNm": 17.38,
+   "targetMovedNm": 0,
+   "orbited": true
+  },
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 390,
+  "lang": "en",
+  "view": "filter",
+  "tags": 8,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Whole",
+   "From above",
+   "Cut-away",
+   "Filter"
+  ],
+  "canvas": "390x773",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 390,
+  "lang": "en",
+  "view": "whole",
+  "tags": 4,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Whole",
+   "From above",
+   "Cut-away",
+   "Filter"
+  ],
+  "canvas": "390x773",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 390,
+  "lang": "en",
+  "view": "top",
+  "tags": 5,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Whole",
+   "From above",
+   "Cut-away",
+   "Filter"
+  ],
+  "canvas": "390x773",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 390,
+  "lang": "ru",
+  "view": "cut",
+  "tags": 7,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Целиком",
+   "Сверху",
+   "В разрезе",
+   "Фильтр"
+  ],
+  "canvas": "390x773",
+  "touchOrbit": {
+   "cameraMovedNm": 17.37,
+   "targetMovedNm": 0,
+   "orbited": true
+  },
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 390,
+  "lang": "ru",
+  "view": "filter",
+  "tags": 8,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Целиком",
+   "Сверху",
+   "В разрезе",
+   "Фильтр"
+  ],
+  "canvas": "390x773",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 390,
+  "lang": "ru",
+  "view": "whole",
+  "tags": 4,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Целиком",
+   "Сверху",
+   "В разрезе",
+   "Фильтр"
+  ],
+  "canvas": "390x773",
+  "escapeCloses": true,
+  "pageErrors": []
+ },
+ {
+  "size": 390,
+  "lang": "ru",
+  "view": "top",
+  "tags": 5,
+  "tagsInside": true,
+  "tagOverlaps": 0,
+  "bar": true,
+  "viewButtons": [
+   "Целиком",
+   "Сверху",
+   "В разрезе",
+   "Фильтр"
+  ],
+  "canvas": "390x773",
+  "escapeCloses": true,
+  "pageErrors": []
+ }
+]

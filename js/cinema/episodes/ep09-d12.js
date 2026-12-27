@@ -18,6 +18,8 @@ import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { HISTORY, byChanges, byEarliest, disagreements, popcount, firstChange, cloth, sameUpToShift, FRAMES, fill, governs, LADDERS } from '../../core/geb/analogy-cinema.js';
 import { plate, words, window, fadeIn, VIEW } from './ep09-parts.js';
 import { lab, set, cloud, trail, every } from './ep01-parts.js';
+import { stood, legs, pin, bar, floated } from './ep09-stand-f.js';
+import { phonedPlay } from './ep07-stand.js';
 
 const FLOOR = -1.9;
 // ---- the numbers ------------------------------------------------------------------------------------------------------
@@ -70,13 +72,13 @@ function loom(l) {
     { kind: 'bar', material: 'iron', channel: 1, a: [1.85, FLOOR, 0], b: [1.85, 1.6, 0], thick: 0.09, g: 60 },
     { kind: 'bar', material: 'iron', channel: 1, a: [-1.9, 1.6, 0], b: [1.85, 1.6, 0], thick: 0.09, g: 60 },
     { kind: 'bar', material: 'iron', channel: 1, a: [-1.9, -1.55, 0], b: [1.85, -1.55, 0], thick: 0.07, g: 50 },
-    { kind: 'tubes', material: 'thread', channel: 2, paths: Array.from({ length: CW }, (_, x) => [[cellAt(x, 0)[0], -1.5, 0], [cellAt(x, 0)[0], 1.55, 0]]), thick: 0.012, g: 200 },
+    { kind: 'tubes', material: 'thread', channel: 2, paths: Array.from({ length: CW }, (_, x) => [[cellAt(x, 0)[0], -1.47, 0], [cellAt(x, 0)[0], 1.52, 0]]), thick: 0.012, g: 200 },
     ...pts.map((pp, k) => ({ id: `cloth${k}`, kind: 'spheres', material: PAL[k], channel: 2, points: pp.length ? pp : [cellAt(0, 0)], alpha: pp.length ? 1 : 0, radius: 0.15, grains: false })),
     { id: 'shuttle', kind: 'slab', material: 'brass', channel: 2, pos: [sx, -1.3 + rows * TILE, 0.25], size: [0.5, 0.12, 0.16], g: 30 },
-    { kind: 'tubes', material: 'thread', channel: 2, from: 1, thick: 0.015, g: 300, paths: Array.from({ length: 6 }, (_, k) => Array.from({ length: 12 }, (_, i) => [0.3 + 0.5 * Math.sin(i * 1.7 + k), 0.4 + 0.35 * Math.cos(i * 2.3 + k * 0.7), 0.3 + 0.1 * Math.sin(i + k)])) },
+    { kind: 'tubes', material: 'thread', channel: 2, from: 1, thick: 0.015, g: 300, paths: Array.from({ length: 6 }, (_, k) => Array.from({ length: 12 }, (_, i) => [0.3 + 0.5 * Math.sin(i * 1.7 + k), 0.4 + 0.35 * Math.cos(i * 2.3 + k * 0.7), 0.05 + 0.1 * Math.sin(i + k)])) },
     // the second, small loom
-    { kind: 'bar', material: 'iron', channel: 1, a: [2.9, FLOOR, 0], b: [2.9, -0.4, 0], thick: 0.06, g: 30 },
-    { kind: 'bar', material: 'iron', channel: 1, a: [3.7, FLOOR, 0], b: [3.7, -0.4, 0], thick: 0.06, g: 30 },
+    { kind: 'bar', material: 'iron', channel: 1, a: [2.9, FLOOR, 0], b: [2.9, -0.46, 0], thick: 0.06, g: 30 },
+    { kind: 'bar', material: 'iron', channel: 1, a: [3.7, FLOOR, 0], b: [3.7, -0.46, 0], thick: 0.06, g: 30 },
     { kind: 'bar', material: 'iron', channel: 1, a: [2.9, -0.4, 0], b: [3.7, -0.4, 0], thick: 0.06, g: 30 },
   ];
 }
@@ -88,11 +90,11 @@ function chests(l) {
   const out = [{ kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 200 }];
   CHESTS.forEach((c, k) => {
     const slots = Object.keys(FRAMES[c.name]); const isPerson = c.name === 'person';
-    const x = isPerson ? -2.3 * push : c.x; const y = isPerson ? -0.5 + 0.9 * push : -0.5; const sq = isPerson ? 1 - 0.55 * push : 1;
-    out.push({ id: `chest${k}`, kind: 'slab', material: 'wax', channel: 1, pos: [x, y, isPerson ? 0.6 * push : 0], size: [1.7 * sq, 2.1 * sq, 1.0 * sq], tint: '#c9a46a', g: 260 });
+    const pz = isPerson ? 1.02 * Math.min(1, push * 3) : 0; const x = isPerson ? -2.3 * push : c.x; const y = isPerson ? -0.5 + 0.9 * push : -0.5; const sq = isPerson ? 1 - 0.55 * push : 1;
+    out.push({ id: `chest${k}`, kind: 'slab', material: 'wax', channel: 1, pos: [x, y, pz], size: [1.7 * sq, 2.1 * sq, 1.0 * sq], tint: '#c9a46a', g: 260 });
     slots.forEach((s, i) => {
       const open = c.name === 'river bank' && s === 'merry-go-round' ? fadeIn(l, 13, 14.5) : 0;
-      out.push({ id: `dr${k}-${i}`, kind: 'slab', material: 'wax', channel: 2, pos: [x, y + (0.7 - i * 0.46) * sq, (0.52 + 0.5 * open) * sq + (isPerson ? 0.6 * push : 0)], size: [1.4 * sq, 0.36 * sq, 0.12], tint: '#e8cf9a', g: 40 });
+      out.push({ id: `dr${k}-${i}`, kind: 'slab', material: 'wax', channel: 2, pos: [x, y + (0.7 - i * 0.46) * sq, (0.5 + 0.5 * open) * sq + 0.05 + pz], size: [1.4 * sq, 0.36 * sq, 0.12], tint: '#e8cf9a', g: 40 });
     });
   });
   // the drawer two ladders push both ways: it cracks
@@ -101,7 +103,9 @@ function chests(l) {
   return out;
 }
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({river: [[0, [0.06, -1.32, -0.7], 8.45], [6.2, [0.34, -2.08, 0.31], 7.58], [10.8, [0.59, -2.02, 0.3], 6.64], [21.3, [0.37, -1.83, -0.09], 7.22], [25.4, [0.18, -1.85, -0.14], 8.08]], loom: [[0, [0.1, 0.27, 0.01], 6.8], [6, [0.1, -0.27, -0.04], 6.8], [24.4, [0.79, -0.26, -0.03], 7.34]], chests: [[0, [-0.06, 0.74, -0.09], 8], [5.6, [-0.04, -0.4, 0.06], 6.6], [20.9, [0.14, -0.34, 0.06], 7.68]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d12',
   title: 'Almost',
   scenes: [
@@ -146,9 +150,22 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.3, dur: 2.0, lift: 0.4, stagger: 0.3 }, { at: 18.6, dur: 1.4, lift: 0.3 }],
     },
   ],
-});
+}, PHONE));
 
-const SETS = {
+// ---- what holds it up (ep09-stand-f.js): the thrown shuttle flies; legs under the chests (the person's lengthen as it rises);
+// a thin post under each half of the cracked drawer
+const byId = (ps) => new Map(ps.map((p) => [p.id, p]));
+const fixLoom = (ps) => ps.map((p) => (p.id === 'shuttle' ? floated(p, 'the shuttle thrown across the warp') : p));
+const fixChests = (ps) => { const m = byId(ps); const out = [...ps];
+  [0, 1, 2].forEach((k) => { const c = m.get(`chest${k}`); if (c) out.push(...legs(`chests-chest${k}`, c, { spread: 0.36, thick: 0.03 })); });
+  for (const id of ['crackA', 'crackB']) if (m.has(id)) out.push(pin(`chests-${id}`, m.get(id), { thick: 0.02, up: 0.02 }));
+  // a drawer pulled out runs on two thin rails from its chest's face
+  for (const d of ps) { const q = /^dr(\d)-\d$/.exec(d.id ?? ''); const c = q && m.get(`chest${q[1]}`); if (!c) continue;
+    const face = c.pos[2] + c.size[2] / 2; const back = d.pos[2] - d.size[2] / 2; if (back - face < 0.03) continue;
+    const y = d.pos[1] - d.size[1] / 2 - 0.016; out.push(...[-1, 1].map((s) => bar(`chests-${d.id}-rail${s < 0 ? 'L' : 'R'}`, [d.pos[0] + s * d.size[0] * 0.4, y, face], [d.pos[0] + s * d.size[0] * 0.4, y, back], d, { thick: 0.016 }))); }
+  return out; };
+
+const SETS0 = {
   river: set('river', river, (l, end) => [
     lab('n1', 'window open', [at(0.45)[0], -1.4, at(0.45)[2] + 0.55], { tone: 'light', size: 'sm', alpha: window(l, 10.2, 11, 18.4, 18.8) }),
     lab('n2', 'five seconds earlier', [at(0.5)[0], -1.4, at(0.5)[2] - 0.55], { tone: 'light', size: 'sm', alpha: window(l, 11, 11.8, 18.4, 18.8) }),
@@ -161,10 +178,10 @@ const SETS = {
     lab('two', 'a second loom: here the ball\'s shape is shuttle', [2.4, -2.3, 1.0], { tone: 'dim', size: 'xs', alpha: end(23.8) }),
   ]),
   chests: set('chests', chests, (l, end) => [
-    ...CHESTS.map((c, k) => lab(`c${k}`, c.name, [k === 1 ? -2.3 * fadeIn(l, 6, 9) : c.x, 0.85, 0.6], { tone: 'light', size: 'sm', alpha: end(1) * (k === 1 ? 1 - fadeIn(l, 8, 9) : 1) })),
-    lab('player', 'a player: numbered, padded, a role', [-2.3, 1.15, 0.9], { tone: 'gold', size: 'sm', alpha: window(l, 9.8, 10.6, 18.0, 18.4) }),
+    ...CHESTS.map((c, k) => lab(`c${k}`, c.name, [k === 1 ? -2.3 * fadeIn(l, 6, 9) : c.x, 0.85 + (k === 1 ? 0.9 * fadeIn(l, 6, 9) : 0), 0.6], { tone: 'light', size: 'sm', alpha: end(1) * (k === 1 ? 1 - fadeIn(l, 8, 9) : 1) })),
+    lab('player', 'a player: numbered, padded, a role', [-2.3, 1.2, 0.9], { tone: 'gold', size: 'sm', alpha: window(l, 9.8, 10.6, 18.0, 18.4) }),
     lab('depth', `drawers opened by depth: ${fill('football game', 3).counts.join(' · ')}`, [0, -2.3, 1.0], { tone: 'light', size: 'xs', alpha: window(l, 5, 5.8, 18.0, 18.4) }),
-    lab('mgr', 'merry-go-round: a default no one had in mind', [2.3, 1.15, 0.9], { tone: 'gold', size: 'sm', alpha: window(l, 14, 14.8, 18.0, 18.4) }),
+    lab('mgr', 'merry-go-round: a default no one had in mind', [2.3, 1.2, 0.9], { tone: 'gold', size: 'sm', alpha: window(l, 14, 14.8, 18.0, 18.4) }),
     lab('lad', `ball shape: ${Object.entries(LADDERS).map(([k, v]) => `${v['ball shape']} on ${k.split(' ')[0]}`).join(', ')} → ${governs('ball shape') ?? 'unresolved'}`, [0.36, 1.85, 0.3], { tone: 'ember', size: 'sm', alpha: end(19.6) }),
   ]),
 };
@@ -221,4 +238,5 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive planned for an analogy station that has no episode, hosted on episode 9 and branching from "A law for each level". The history, weave and chests are our own models; every ranking, family and drawer count is computed; how frame conflicts are settled is left open, as in the chapter.',
 });
 
+const SETS = { ...SETS0, loom: stood(SETS0.loom, fixLoom), chests: stood(SETS0.chests, fixChests) };
 export const makeEpisode = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SETS, credit: CREDIT, index: INDEX });

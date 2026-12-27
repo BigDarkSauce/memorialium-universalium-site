@@ -17,6 +17,7 @@
 import { withModels } from '../dive-kit.js';
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
+import { phonedPlay, stood, holdUp, under, rod, bounds } from './ep09-stand-e.js';
 
 export const ANCHORS = Object.freeze({
   domain: 'Land and water',
@@ -154,7 +155,7 @@ const dustSet = {
   ],
   labels: (local, end) => [
     { id: 'team', text: 'a team: each keeps its colour', at: [-3.6, -1.6, 0.4], tone: 'light', alpha: end(17.0) },
-    { id: 'nuc', text: 'a nucleus: parts swallowed', at: [0, -1.6, 0.4], tone: 'light', alpha: end(19.0) },
+    { id: 'nuc', text: 'a nucleus: parts swallowed', at: [0, -2.0, 0.4], tone: 'light', alpha: end(19.0) },
     { id: 'qk', text: 'quarks: never pulled out', at: [3.35, -1.6, 0.4], tone: 'light', alpha: end(21.0) },
   ],
 };
@@ -182,7 +183,7 @@ const terracesSet = {
     ];
   },
   labels: (local, end) => [
-    ...LEVELS.map((l, k) => ({ id: `l${k}`, text: l, at: [STEP(k)[0], STEP(k)[1] - 0.55, 0.8], tone: 'light', size: 'xs', alpha: window(local, 1.4, 2.0, 21.2, 21.8) })),
+    ...LEVELS.map((l, k) => ({ id: `l${k}`, text: l, at: [STEP(k)[0] + (k % 2 ? 0.45 : 0), STEP(k)[1] - (k % 2 ? 0.8 : 0.55), 0.8], tone: 'light', size: 'xs', alpha: window(local, 1.4, 2.0, 21.2, 21.8) })),
     { id: 'mean', text: `averaged upward: a bottom flip moves the top by ${LEAK[7].toExponential(1)} (4^-7)`, at: [-1.0, 2.4, 0.4], tone: 'gold', alpha: window(local, 4.0, 4.8, 11.4, 11.8) },
     { id: 'par', text: 'passed up by parity: the top flips every time', at: [-1.0, 2.4, 0.4], tone: 'ember', size: 'md', alpha: window(local, 12.6, 13.4, 21.2, 21.8) },
   ],
@@ -256,7 +257,14 @@ const standingSet = {
 
 // ---- screenplay ----------------------------------------------------------------------------------------------------------
 const V = (at, z, y = 0.5, x = 0, ly = 0.3, sp = 10.0) => VIEW(at, [x, y, z], [x * 0.3, ly, 0], sp);
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({
+  dust: [[0, [0, 0.41, 0], 9.1], [12.4, [-0.1, 0.5, 0], 8.5]],
+  terraces: [[0, [0.06, -0.06, 0], 9.8], [23.6, [0, 0.2, 0], 9.6]],
+  cone: [[0, [-0.29, 0.46, 0], 9.35], [19.6, [0, -0.2, 0], 8.95]],
+  standing: [[0, [0.05, 0.36, 0], 9.8], [6.2, [0.2, -1.27, 0.14], 8.45], [12.4, [0, 0.4, 0], 8.8], [22.8, [0, 0.4, 0], 9.0]],
+});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep09d6',
   title: 'Levels in nature, and what floats on them',
   scenes: [
@@ -316,7 +324,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, dur: 3.0, lift: 0.6, stagger: 0.5 }, { at: 10.2, dur: 2.4, lift: 0.5, stagger: 0.4 }, { at: 20.8, dur: 2.2, lift: 0.5, stagger: 0.4 }],
     },
   ],
-});
+}, PHONE));
 
 // ---- cast and proofs ---------------------------------------------------------------------------------------------------------
 export const CAST = Object.freeze([
@@ -372,7 +380,52 @@ export const CREDIT = Object.freeze({
   note: 'A deep dive of episode 9. Captions are original; the coupled oscillators, the eight-level stack, the sandpile, the chaotic grain, the user queue and the Go search are our own models, computed; the correction of the book\'s account of superconductivity follows BCS theory.',
 });
 
-const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { dust: dustSet, terraces: terracesSet, cone: coneSet, standing: standingSet }, credit: CREDIT, index: INDEX, glyph, n });
+// What holds it all up (ep09-stand-e.js): thin iron rods behind the plates, legs under the steps and the funnel's post, on the
+// channel of what they hold; particles, drops in flight and the drawn graph hang on purpose.
+const PARTICLE = 'a particle in a diagram of bound parts: nothing at that scale rests on the ground';
+const plateTop = (p) => bounds(p).hi[1] + 0.004;
+const dustStood = stood(dustSet, (ps) => {
+  const k2 = ps.find((p) => p.id === 'k2-plate');
+  return holdUp(ps, {
+    'season-plate': (p) => under('dust-season', p, { back: true, floorY: -1.95 + 0.1 + 0.004 }),
+    ...Object.fromEntries(TEAM.map((_, k) => [`team${k}`, () => PARTICLE])),
+    nucleus: () => PARTICLE, q0: () => PARTICLE, q1: () => PARTICLE, q2: () => PARTICLE,
+    glue: () => 'the bonds between quarks, drawn as rods of a diagram',
+    'k1-plate': (p) => under('dust-k1', p, { back: true, spread: 0.2, floorY: plateTop(k2) }),
+    'k2-plate': (p) => under('dust-k2', p, { back: true, spread: 0.26 }),
+  });
+});
+const DROP = 'a drop of water tossed up by the flip below it, in flight';
+const terracesStood = stood(terracesSet, (ps) => holdUp(ps, {
+  ...Object.fromEntries(LEVELS.flatMap((_, k) => ['m', 'p'].flatMap((m) => [
+    [`${m}s${k}`, (p) => (k ? under(`terraces-${m}step${k}`, p) : [])], [`${m}d${k}`, () => DROP]]))),
+  pegs: () => 'the ions of a metal lattice, drawn as a diagram',
+  pair: () => 'an electron pair gliding through the lattice',
+  'book-plate': (p) => under('terraces-book', p, { back: true }),
+}));
+const TABLE_TOP = -1.95 + 0.1 + 0.004;
+const coneStood = stood(coneSet, (ps) => holdUp(ps, {
+  funnel: (p) => { const b = bounds(p); return [rod('cone-funnel-post', [b.c[0], b.hi[1] - 0.03, b.lo[2] - 0.026], p, { floorY: TABLE_TOP })]; },
+  'p20-plate': (p) => under('cone-p20', p, { back: true, floorY: TABLE_TOP }),
+  'fall-plate': (p) => under('cone-fall', p, { back: true, floorY: TABLE_TOP }),
+  tape: (p) => under('cone-tape', p, { back: true, spread: 0.45 }),
+  'prog-plate': (p) => under('cone-prog', p, { back: true, spread: 0.3 }),
+}));
+const GRAPH = 'a drawn graph of response time against users';
+const goLegs = (id, p) => [-1, 1].map((s) => rod(`${id}-leg${s < 0 ? 'L' : 'R'}`, [p.xs[2] + s * 1.2, -0.5, -0.28], p));
+const standingStood = stood(standingSet, (ps) => holdUp(ps, {
+  rock: (p) => [rod('standing-rock-pin', [-0.6, -1.6, 0.4], p)],
+  wave: () => 'the standing wave\'s profile drawn over the water',
+  ruler: (p) => [rod('standing-ruler-foot', [1.0, -1.3, 0.6], p, { thick: 0.03 })],
+  'h-plate': (p) => under('standing-h', p, { back: true }),
+  axes: () => GRAPH, curve: () => GRAPH, kneeMark: () => GRAPH,
+  'params-plate': (p) => under('standing-params', p, { back: true, spread: 0.25 }),
+  twog: (p) => goLegs('standing-twoboard', p), oneg: (p) => goLegs('standing-oneboard', p),
+  'live-plate': (p) => [-1, 1].map((s) => rod(`standing-live-leg${s < 0 ? 'L' : 'R'}`, [p.pos[0] + s * 0.4, bounds(p).lo[1] + 0.25, -0.076], p)),
+  'die-plate': (p) => [-1, 1].map((s) => rod(`standing-die-leg${s < 0 ? 'L' : 'R'}`, [p.pos[0] + s * 0.4, bounds(p).lo[1] + 0.25, -0.076], p)),
+}));
+
+const filmOf = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: { dust: dustStood, terraces: terracesStood, cone: coneStood, standing: standingStood }, credit: CREDIT, index: INDEX, glyph, n });
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({

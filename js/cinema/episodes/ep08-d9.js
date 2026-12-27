@@ -10,6 +10,9 @@ import { checkDerivation, cascade } from '../../core/geb/tnt-derive.js';
 import { checkTNT, ONE_PLUS_ONE } from './ep08-rigor.js';
 import { sceneOf } from './ep08-play.js';
 import { makeDive, fade, C, P, every, upto, indexOf } from './ep08-dive.js';
+import * as EP8 from './ep08-play.js';
+import { phonedPlay } from './ep07-stand.js';
+import { rod, foot, floated } from './ep08-stand-c.js';
 
 const FRONT = (z, y, x, look, span, lx = 0) => ({ pos: [x, y, z], look: [lx, look, 0], span });
 
@@ -77,7 +80,9 @@ let holes = null;
 /** The unsettled sentence of each mended theory, k = 0..20 (computed once). */
 export const HOLES = () => { holes ??= upto(20).map(unsettled); return holes; };
 
-export const PLAY = Object.freeze({
+// what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
+const PHONE = Object.freeze({stone: [[0,[-0.03,1.77,-0.04],10.8], [6.2,[0,-1.19,0.09],10.8], [17.6,[-0.01,0.15,0.03],10.8]],lake: [[0,[-0.05,0.99,-0.34],10.4], [6.4,[0.02,-1.25,0.19],10.4]],seals: [[0,[0.05,1.8,-0.07],9.4], [6.4,[0.04,0.43,-0.01],9.4]]});
+export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d9',
   title: 'The net cast for all of arithmetic',
   scenes: [
@@ -129,7 +134,7 @@ export const PLAY = Object.freeze({
       shots: [{ at: 0.4, key: 'dv:d9:seals', dur: 3.2, stagger: 0.5, lift: 0.8 }],
     },
   ],
-});
+}, { ...(EP8.FRAMES ?? {}), ...PHONE }));
 
 // ---- props ---------------------------------------------------------------------------------------------------------
 const TAB = (k) => [-3.75 + (k % 8) * 1.07, 1.8 - Math.floor(k / 8) * 1.15, 0];
@@ -137,8 +142,11 @@ const stone = {
   props(local, key) {
     const gauges = [{ id: 'gA', kind: 'disc', material: 'brass', ch: 2, pos: [-4.9, -1.0, 0.1], radius: 0.42, thick: 0.25, g: 160 }, { id: 'gB', kind: 'disc', material: 'brass', ch: 2, pos: [4.9, -1.0, 0.1], radius: 0.42, thick: 0.25, g: 160 },
       { id: 'gAt', kind: 'text', text: 'A', pos: [-4.9, -1.0, 0.3], height: 0.42, material: 'iron', ch: 3 }, { id: 'gBt', kind: 'text', text: 'B', pos: [4.9, -1.0, 0.3], height: 0.42, material: 'iron', ch: 3 }];
-    if (key.endsWith(':ink')) return [{ id: 'ink', kind: 'cloud', material: 'ink', pos: [0, 0.9, 0], size: [7.5, 2.6, 0.6], g: 2600 }, ...gauges];
-    const out = [...gauges];
+    const feet = gauges.filter((p) => p.kind === 'disc').flatMap((p) => foot(`stone-foot-${p.id}`, p));
+    if (key.endsWith(':ink')) return [{ id: 'ink', kind: 'cloud', material: 'ink', pos: [0, 0.9, 0], size: [7.5, 2.6, 0.6], g: 2600 }, ...gauges, ...feet];
+    const out = [...gauges, ...feet];
+    // each column of tablets stands on one thin iron post behind it
+    upto(7).forEach((c) => { const p = TAB(c); out.push(rod(`stone-post-c${c}`, [p[0], p[1] - 0.15, -0.116], { ch: 1 })); });
     JUDGED().forEach(({ a, b }, k) => {
       const p = TAB(k);
       out.push({ id: `tab${k}`, kind: 'slab', material: 'stone', ch: 1, pos: p, size: [0.9, 0.9, 0.18], g: 110 });
@@ -151,8 +159,8 @@ const stone = {
     const end = scene.dur - 0.8;
     JUDGED().forEach(({ len, sound }, k) => { const p = TAB(k); L(`n${k}`, `${len}`, [p[0], p[1] + 0.18, 0.2], { size: 'xs', tone: sound ? 'light' : 'ember', alpha: fade(local, 17.4 + k * 0.05, 17.8 + k * 0.05, end, scene.dur) }); });
     const ts = JUDGED(); const agree = ts.filter(({ a, b }) => a === b).length; const caught = ts.filter(({ a, b, sound }) => !sound && !a && !b).length;
-    L('agree', `A and B agree on ${agree} of ${ts.length}; planted slips caught: ${caught} of 6`, [0, -1.25, 0.3], { size: 'sm', tone: 'gold', alpha: fade(local, 22.6, 23.2, end, scene.dur) });
-    L('ab', 'two checkers, written separately', [0, -0.85, 0.3], { size: 'xs', tone: 'dim', alpha: fade(local, 21.0, 21.6, end, scene.dur) });
+    L('agree', `A and B agree on ${agree} of ${ts.length}; planted slips caught: ${caught} of 6`, [0, -1.42, 0.3], { size: 'sm', tone: 'gold', alpha: fade(local, 22.6, 23.2, end, scene.dur) });
+    L('ab', 'two checkers, written separately', [0, -0.86, 0.3], { size: 'xs', tone: 'dim', alpha: fade(local, 21.0, 21.6, end, scene.dur) });
     L('ink', 'ink: a proof in words, read two ways', [0, 2.6, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 10.8, 11.4, 14.8, 15.2) });
   },
 };
@@ -167,20 +175,23 @@ const lake = {
     return [
       { id: 'water', kind: 'water', material: 'water', ch: 1, pos: [0, WATER_Y, 0], radius: 7, ripples: 3, g: 1000 },
       { id: 'stones', kind: 'spheres', material: 'stone', ch: 1, points: STONES.map((_, k) => [-4.4 + k * 0.8, WATER_Y + 0.04, 1.6 + 0.3 * Math.sin(k * 2.1)]), radius: 0.16, g: 300 },
-      { id: 'fish', kind: 'spheres', material: 'mercury', ch: 2, points: FISH.map((_, k) => leap(k, local)), radius: 0.09, g: 280 },
+      rod('lake-stones-bed', [-4.4, WATER_Y + 0.04 - 0.156, 1.6], { ch: 1 }),
+      floated({ id: 'fish', kind: 'spheres', material: 'mercury', ch: 2, points: FISH.map((_, k) => leap(k, local)), radius: 0.09, g: 280 }, 'fish in mid-leap: beads arcing out of the water and back'),
       { id: 'net', kind: 'tubes', material: 'thread', ch: 2, paths: netPath(local), thick: 0.02, g: 700 },
+      // the net is drawn up on four thin stakes at its corners (the same height formula as netPath)
+      ...[[-3.6, -0.4], [3.6, -0.4], [-3.6, 0.4], [3.6, 0.4]].map(([x, z], j) => { const lift = 0.35 + 0.6 * Math.max(0, Math.sin((local - 6) * 0.35)); return rod(`lake-stake-c${j}`, [x, WATER_Y + lift - 0.25 * Math.cos(x * 0.45) - 0.1 * z * z, z], { ch: 2 }, { thick: 0.018 }); }),
     ];
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
     TOYS.forEach((t, j) => {
       const T = theorems(t); const c = consistent(T); const k = complete(T);
-      L(`toy${j}`, `${t.name}: ${c ? 'consistent' : 'inconsistent'}, ${k ? 'complete' : 'incomplete'}`, [0, 2.6 - j * 0.42, 0], { size: 'xs', tone: c ? (k ? 'gold' : 'light') : 'ember', alpha: fade(local, 21.8 + j * 0.6, 22.4 + j * 0.6, end, scene.dur) });
+      L(`toy${j}`, `${t.name}: ${c ? 'consistent' : 'inconsistent'}, ${k ? 'complete' : 'incomplete'}`, [0, 2.6 - j * 0.5, 0], { size: 'xs', tone: c ? (k ? 'gold' : 'light') : 'ember', alpha: fade(local, 21.8 + j * 0.6, 22.4 + j * 0.6, end, scene.dur) });
     });
     L('fish', `fish: true sentences (${SENTENCES.filter(TRUE_HERE).length} of ${SENTENCES.length})`, [-3.2, -0.2, 0.3], { size: 'xs', tone: 'light', alpha: fade(local, 6.0, 6.6, 21.0, 21.4) });
     L('st', 'stones: false ones', [-3.2, WATER_Y + 0.5, 1.6], { size: 'xs', tone: 'dim', alpha: fade(local, 6.4, 7.0, 21.0, 21.4) });
     const T3 = theorems(TOYS[2]); L('flood', `one stone, ~P with P: the net lands all ${T3.size} sentences`, [0, 1.2, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 16.4, 17.0, 21.0, 21.4) });
-    L('boot', 'a net lifting itself: circular', [0, 1.2, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 27.4, 28.0, 31.8, 32.2) });
+    L('boot', 'a net lifting itself: circular', [0, 0.55, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 27.4, 28.0, 31.8, 32.2) });
   },
 };
 
@@ -189,18 +200,20 @@ const SEALS = Object.freeze(['a hole', 'every mending, a new hole', 'no proof of
 const seals = {
   props(local) {
     const out = [
-      { id: 'lectern', kind: 'slab', material: 'stone', ch: 1, pos: [-1.4, -0.85, -0.2], size: [2.6, 1.2, 1.0], g: 300 },
+      { id: 'seals-lectern-stone', kind: 'slab', material: 'stone', ch: 1, pos: [-1.4, -0.85, -0.2], size: [2.6, 1.2, 1.0], g: 300 },
+      ...foot('seals-lectern-foot', { kind: 'slab', ch: 1, pos: [-1.4, -0.85, -0.2], size: [2.6, 1.2, 1.0] }),
       { id: 'book', kind: 'slab', material: 'gold', ch: 1, pos: [-1.4, 0.0, 0.0], size: [2.4, 0.5, 1.6], g: 300 },
     ];
-    SEAL_T.forEach((t, j) => { const u = Math.min(1, Math.max(0, (local - t) / 0.6)); out.push({ id: `seal${j}`, kind: 'disc', material: 'wax', ch: 2, pos: [-2.1 + j * 0.7, 0.33 + 2.2 * (1 - u * u), 0.5], rot: [-Math.PI / 2, 0, 0], radius: 0.24, thick: 0.08, on: t - 0.2, g: 60 }); });
-    out.push({ id: 'railL', kind: 'bar', material: 'iron', ch: 1, a: [2.0, -1.45, -0.4], b: [2.4, 2.8, -0.4], thick: 0.05, g: 200 });
-    out.push({ id: 'railR', kind: 'bar', material: 'iron', ch: 1, a: [3.2, -1.45, -0.4], b: [3.6, 2.8, -0.4], thick: 0.05, g: 200 });
-    out.push({ id: 'rungs', kind: 'tubes', material: 'iron', ch: 1, paths: upto(19).map((k) => { const u = (k + 0.5) / 20; return [[2.0 + 0.4 * u, -1.45 + 4.25 * u, -0.4], [3.2 + 0.4 * u, -1.45 + 4.25 * u, -0.4]]; }), thick: 0.025, g: 400 });
+    SEAL_T.forEach((t, j) => { const u = Math.min(1, Math.max(0, (local - t) / 0.6)); const seal = { id: `seal${j}`, kind: 'disc', material: 'wax', ch: 2, pos: [-2.1 + j * 0.7, 0.33 + 2.2 * (1 - u * u), 0.5], rot: [-Math.PI / 2, 0, 0], radius: 0.24, thick: 0.08, on: t - 0.2, g: 60 }; out.push(u < 1 ? floated(seal, 'a seal falling onto the book') : seal); });
+    out.push({ id: 'seals-ladder-railL', kind: 'bar', material: 'iron', ch: 1, a: [2.0, -1.45, -0.4], b: [2.4, 2.8, -0.4], thick: 0.05, g: 200 });
+    out.push({ id: 'seals-ladder-railR', kind: 'bar', material: 'iron', ch: 1, a: [3.2, -1.45, -0.4], b: [3.6, 2.8, -0.4], thick: 0.05, g: 200 });
+    out.push(rod('seals-ladder-footL', [2.0, -1.47, -0.4], { ch: 1 }), rod('seals-ladder-footR', [3.2, -1.47, -0.4], { ch: 1 }));
+    out.push({ id: 'seals-ladder-rungs', kind: 'tubes', material: 'iron', ch: 1, paths: upto(19).map((k) => { const u = (k + 0.5) / 20; return [[2.0 + 0.4 * u, -1.45 + 4.25 * u, -0.4], [3.2 + 0.4 * u, -1.45 + 4.25 * u, -0.4]]; }), thick: 0.025, g: 400 });
     return out;
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
-    SEAL_T.forEach((t, j) => L(`s${j}`, `${j + 1}: ${SEALS[j]}`, [-1.4, 1.7 - j * 0.38, 0.5], { size: 'xs', tone: 'ember', alpha: fade(local, t + 0.6, t + 1.1, end, scene.dur) }));
+    SEAL_T.forEach((t, j) => L(`s${j}`, `${j + 1}: ${SEALS[j]}`, [-1.4, 1.7 - j * 0.45, 0.5], { size: 'xs', tone: 'ember', alpha: fade(local, t + 0.6, t + 1.1, end, scene.dur) }));
     const allOpen = HOLES().every((h, k) => h === `A${k + 1}`);
     L('ladder', allOpen ? 'a toy, mended 20 times: each rung leaves the next atom unsettled' : 'mending closed a hole', [2.8, 3.1, -0.4], { size: 'xs', tone: 'light', alpha: fade(local, 11.4, 12.0, end, scene.dur) });
     L('toyNote', 'Gödel\'s hole is not the next atom: it is built from the system\'s own description', [0.6, -1.75, 0.6], { size: 'xs', tone: 'dim', alpha: fade(local, 26.8, 27.4, end, scene.dur) });
