@@ -16,12 +16,18 @@ import { cake, stoneStep, jar as wjar, FLAT } from './c17-kit.js';
 import { lantern, bell, balance, twin, seal, candle, plaque, dial } from './c18-kit.js';
 import { hourglass, waterWheel, board, word, chart, plot } from './c20-kit.js';
 import { win, lab, set, clamp01, ease, cloud, trail, flame } from '../../../episodes/ep01-parts.js';
+import { easel, shelf, plinth, FLOOR_TOP } from './c09-kit.js';
+import { bell as bellProp, chain } from '../../../../core/cinema/props.js';
+import { phonedAt } from './c04-parts.js';
 
 export {
   slate3, txt, column, mjar, curve, floor, FLOOR_Y, cistern, wheel, strike, plate, beads, stencil, bridge, dune, ember, loom,
   cake, stoneStep, wjar, FLAT, lantern, bell, balance, twin, seal, candle, plaque, dial, hourglass, waterWheel, board, word,
-  chart, plot, win, lab, set, clamp01, ease, cloud, trail, flame,
+  chart, plot, win, lab, set, clamp01, ease, cloud, trail, flame, easel, shelf, plinth, FLOOR_TOP, bellProp, chain, phonedAt,
 };
+
+/** A wooden stand (c09-kit easel) under an upright panel of size [w, h, d] centred at pos: a ledge under it, posts behind. */
+export const standFor = (id, pos, size, o = {}) => easel(id, { x: [pos[0] - size[0] / 2, pos[0] + size[0] / 2], y: [pos[1] - size[1] / 2, pos[1] + size[1] / 2], z: pos[2], d: size[2], ...o });
 
 export const sh = (from, to, alpha) => ({ ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}), ...(alpha !== undefined ? { alpha } : {}) });
 export const cam = (t, pos, look, span = 9.5) => ({ at: t, pos, look, span });
@@ -52,16 +58,18 @@ export const shadowThread = (id, pts, { g = 260, ph = 0, from, to, amp = 0.03 } 
 /** A map of a valley on a slab at c (w by h): ink contour lines (the survey) or watercolour washes (the impression). */
 export function valleyMap(p, c, w, h, { style = 'ink', from, to, alpha } = {}) {
   const s = sh(from, to, alpha); const [x, y, z] = c;
-  const contour = (k) => Array.from({ length: 25 }, (_, i) => { const u = i / 24; return [x - w / 2 + 0.2 + u * (w - 0.4), y - h / 2 + 0.4 + k * 0.3 + 0.2 * Math.sin(u * 5 + k) - 0.6 * Math.exp(-((u - 0.5) ** 2) / 0.03) * (k < 3 ? 1 : 0), z + 0.19]; });
-  const out = [{ id: `${p}-sl`, kind: 'slab', material: style === 'ink' ? 'chalk' : 'stone', channel: 1, tint: style === 'ink' ? '#d9d2c2' : '#3a3b45', pos: c, size: [w, h, 0.1], g: 160, k: 0.45, ...s }];
+  const contour = (k) => Array.from({ length: 25 }, (_, i) => { const u = i / 24; return [x - w / 2 + 0.2 + u * (w - 0.4), y - h / 2 + 0.58 + k * 0.3 + 0.2 * Math.sin(u * 5 + k) - 0.35 * Math.exp(-((u - 0.5) ** 2) / 0.03) * (k < 3 ? 1 : 0), z + 0.1]; });
+  const out = [{ id: `${p}-sl`, kind: 'slab', material: style === 'ink' ? 'chalk' : 'stone', channel: 1, tint: style === 'ink' ? '#d9d2c2' : '#3a3b45', pos: c, size: [w, h, 0.1], g: 160, k: 0.45, ...s },
+    ...standFor(`${p}-ez`, c, [w, h, 0.1], { from, to })];
   if (style === 'ink') {
     out.push({ id: `${p}-ct`, kind: 'tubes', material: 'iron', channel: 2, tint: '#26305e', paths: [0, 1, 2, 3, 4].map(contour), thick: 0.028, g: 150, ...s });
-    out.push({ id: `${p}-wl`, kind: 'bowl', material: 'iron', channel: 1, pos: [x + w / 2 - 0.35, y - h / 2 + 0.02, z + 0.45], radius: 0.24, depth: 0.16, g: 30, ...s });
-    out.push({ id: `${p}-ik`, kind: 'water', material: 'ink', channel: 2, pos: [x + w / 2 - 0.35, y - h / 2 + 0.0, z + 0.45], radius: 0.2, ripples: 1, g: 60, ...s });
+    // the ink well stands on the floor at the foot of the map's stand
+    out.push({ id: `${p}-wl`, kind: 'bowl', material: 'iron', channel: 1, pos: [x + w / 2 - 0.35, FLOOR_Y + 0.05, z + 0.55], radius: 0.24, depth: 0.16, g: 30, ...s });
+    out.push({ id: `${p}-ik`, kind: 'water', material: 'ink', channel: 2, pos: [x + w / 2 - 0.35, FLOOR_Y + 0.03, z + 0.55], radius: 0.2, ripples: 1, g: 60, ...s });
   }
   else {
     const wash = [['#e0a040', -0.3, 0.25, 0.42], ['#d9673a', -0.05, 0.3, 0.3], ['#62bcdc', 0.0, -0.25, 0.5], ['#86b86f', 0.3, 0.1, 0.36], ['#b0302a', 0.24, -0.2, 0.2]];
-    wash.forEach(([tint, u, v, r], i) => out.push({ id: `${p}-w${i}`, kind: 'disc', material: 'wax', channel: 2, tint, pos: [x + u * w, y + v * h, z + 0.16 + 0.01 * i], radius: r, thick: 0.02, g: 40, ...s }));
+    wash.forEach(([tint, u, v, r], i) => out.push({ id: `${p}-w${i}`, kind: 'disc', material: 'wax', channel: 2, tint, pos: [x + u * w, y + v * h, z + 0.07 + 0.01 * i], radius: r, thick: 0.02, g: 40, ...s }));
   }
   return out;
 }

@@ -48,7 +48,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 1.8, 9.2], [0, -0.3, -0.4], 10.5), cam(13, [0.3, 2.0, 8.8], [0.2, -0.3, -0.4], 10.5), cam(26, [0.0, 2.0, 9.4], [0, -0.3, -0.4], 10.5)],
       shots: shots(6),
-      model: { text: 'our leak toy: grid.js cellWindow at μ = 1 with A = 1 and 1.5; the book\'s run gave g 1.13 → −0.46', up: 0.86 },
+      model: { text: 'our leak toy: the window of one cell at μ = 1 with A = 1 and 1.5; the book\'s run gave g 1.13 → −0.46', up: 0.86 },
     },
     {
       id: 'kinds-grid', dur: 24, title: 'Three looms, one cloth',
@@ -75,7 +75,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 1.6, 9.2], [0, -0.3, -0.4], 10.5), cam(13, [0.3, 1.8, 8.8], [0.2, -0.3, -0.4], 10.5), cam(26, [0.0, 1.8, 9.4], [0, -0.3, -0.4], 10.5)],
       shots: shots(6),
-      model: { text: 'our cell: A = B = 1, Γ = 0.3 (grid.js precessionTime)', up: 0.86 },
+      model: { text: 'our cell: A = B = 1, Γ = 0.3, timing its phase', up: 0.86 },
     },
   ],
 });

@@ -3,7 +3,7 @@
  * coda). The template and its quotation are quine.construction and quine.precede; the labellings are gf07-cinema.labellings;
  * Berry's count is gf07-cinema.phraseBound.
  */
-import { set, lab, win, ease, floor, strike, proof, inksFor, txt, plate, litAt, GROUND, loom, weft, tint3, bench, stick, press, sheet, regress, wall, tagLine, tag, RAIL_Y, lamp } from './gf07-kit.js';
+import { set, lab, win, ease, floor, strike, proof, inksFor, txt, plate, litAt, GROUND, loom, weft, tint3, bench, stick, press, sheet, regress, wall, tagLine, tag, RAIL_Y, lamp, PRESS_BED } from './gf07-kit.js';
 import { LF } from './gf07-sets.js';
 import * as V from './gf07-values.js';
 
@@ -17,6 +17,16 @@ const finishedLoom = (id, F = LF) => [
 // ================================================ press ==================================================================
 const BENCH_Y = GROUND + 0.9; const STICK_X = -3.6; const PRESS_X = 0.4; const SHEET = [3.9, -0.25, 0.1];
 const PRINT = [`"${V.TEMPLATE_LINES[0]}`, `${V.TEMPLATE_LINES[1]}"`, V.TEMPLATE_LINES[0], V.TEMPLATE_LINES[1]];
+/** The freshly printed sheet lying back on the press bed, tilted toward the viewer so its lines read. */
+const TILT = 0.97; const UP = [0, Math.cos(TILT), -Math.sin(TILT)]; const NRM = [0, Math.sin(TILT), Math.cos(TILT)];
+const onSheet = (c, u, n) => [c[0], c[1] + UP[1] * u + NRM[1] * n, c[2] + UP[2] * u + NRM[2] * n];
+function bedSheet() {
+  const c = [PRESS_X, PRESS_BED + 0.012 + UP[1] * 0.26, 0.28 + UP[2] * 0.26];
+  return [
+    { id: 'psp-paper', kind: 'slab', material: 'stone', channel: 1, tint: '#5e5444', pos: c, size: [1.75, 0.52, 0.024], rot: [-TILT, 0, 0], g: 30, from: 2 },
+    ...PRINT.map((t, i) => ({ ...txt(`psp-pl${i}`, t, onSheet([PRESS_X - 0.8, c[1], c[2]], (1.5 - i) * 0.11, 0.13), { h: 0.085, align: 'left', ink: i < 2 ? 'chalk' : 'gold', from: 2 }), rot: [-TILT, 0, 0] })),
+  ];
+}
 const pressSet = set('ps', (l) => {
   const down = ease((l - 8.8) / 1.2) * (1 - ease((l - 11.2) / 1.0));
   return [
@@ -24,6 +34,7 @@ const pressSet = set('ps', (l) => {
     ...bench('psb', STICK_X - 1.8, STICK_X + 1.8, BENCH_Y),
     ...stick('pss', STICK_X, BENCH_Y, 0.05, V.TEMPLATE_LINES, { froms: [0, 0] }),
     ...press('psp', PRESS_X, -0.1, down),
+    ...(l >= 11.2 ? bedSheet() : []),
     ...sheet('psh', SHEET, PRINT, { from: 1, froms: [1, 1, 1, 1], inks: PRINT.map((_, i) => (i < 2 ? 'chalk' : 'gold')) }),
     ...plate('ps-q', 0.4, ['Q(E) = "E" E', `describes itself: ${V.SELF ? 'yes' : 'no'}`], { z: 0.95, h: 0.14, from: 2, inks: ['chalk', 'gold'] }),
   ];
@@ -58,13 +69,14 @@ const SIX_ROWS = [
   'Russell  negation        paradox',
   'liar     negation        paradox',
   'halting  loop if halts   limit: gf16',
-  'Gödel    unprovable      limit: gf20',
+  'Gödel    unprovable      limit*: gf20',
   'Kleene   none            built: gf17',
+  '* if the system is consistent',
 ];
 const sixSet = set('sx', (l) => [
   floor('sx-floor'),
   ...finishedLoom('sxl', { ...LF, x: -3.8, cellAt: (r, j) => { const p = LF.cellAt(r, j); return [p[0] - 1.6, p[1], p[2]]; } }),
-  ...wall('sxw', [1.6, 1.15, -0.4], SIX_ROWS, { h: 0.16, froms: [0, 0, 0, 0, 1, 2, 3], inks: inksFor(l, [0.4, 4.4, 8.6, 12.8], [1, 4, 5, 6]).map((k, i) => (i <= 3 && l < 4.4 ? 'gold' : i === 0 ? 'chalk' : k)) }),
+  ...wall('sxw', [1.6, 1.15, -0.4], SIX_ROWS, { h: 0.16, froms: [0, 0, 0, 0, 1, 2, 3, 2], inks: inksFor(l, [0.4, 4.4, 8.6, 12.8], [1, 4, 5, 6, 5]).map((k, i) => (i <= 3 && l < 4.4 ? 'gold' : i === 0 ? 'chalk' : k)) }),
 ], (l, end) => [
   lab('stated', 'stated here, proved there', [1.6, 1.6, 0.3], { tone: 'gold', size: 'xs', alpha: end(16.8) }),
 ]);

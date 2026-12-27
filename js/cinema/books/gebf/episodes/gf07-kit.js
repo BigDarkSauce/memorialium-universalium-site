@@ -83,8 +83,8 @@ export function jarShelf(id, xs, y, o = {}) {
 export function slip(id, x, y, z, words, o = {}) {
   const h = o.h ?? 0.17; const w = textWidth(words, h) + 0.24;
   return [
-    { id: `${id}-slip`, kind: 'slab', material: 'wood', channel: 1, tint: '#4a3524', pos: [x, y + 0.15, z], size: [w, 0.3, 0.04], g: 20, ...sh(o) },
-    txt(`${id}-w`, words, [x, y + 0.15, z + 0.02 + 0.13], { h, ink: o.ink ?? 'chalk', ...sh(o) }),
+    { id: `${id}-slip`, kind: 'slab', material: 'wood', channel: 1, tint: '#4a3524', pos: [x, y + (o.dy ?? 0.15), z], size: [w, 0.3, 0.04], g: 20, ...sh(o) },
+    txt(`${id}-w`, words, [x, y + (o.dy ?? 0.15), z + 0.02 + 0.13], { h, ink: o.ink ?? 'chalk', ...sh(o) }),
   ];
 }
 

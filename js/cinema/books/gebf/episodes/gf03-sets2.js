@@ -56,7 +56,7 @@ const wall = walled('wa', (l) => {
   ];
 }, (l, end) => [
   ...V.ROWS2.map((e, i) => lab(`wr${i}`, `${V.TF(e.p)}${V.TF(e.q)}`, [WX(i), WY + 0.95, 0.4], { tone: 'dim', size: 'xs', alpha: end(1.4) * win(l, 1.4, 2.0, 16.4, 16.8) })),
-  lab('ws', 'satisfiable: some board lit', [0, -0.15, 0.5], { tone: 'gold', size: 'xs', alpha: end(13.2) }),
+  lab('ws', 'satisfiable: some board lit', [(WX(0) + WX(2)) / 2, WY - 0.98, 0.5], { tone: 'gold', size: 'xs', alpha: end(13.2) }),
 ]);
 
 // ================================================ consequence ============================================================

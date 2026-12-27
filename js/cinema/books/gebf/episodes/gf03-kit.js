@@ -123,7 +123,7 @@ export const treeNodeAt = (tr, i, origin, dx = 0.7, dy = 0.62) => { const nd = t
 export function lamp(id, p, on, o = {}) {
   const r = o.r ?? 0.17; const a = o.alpha ?? 1; const u = clamp01(on);
   return [
-    { id: `${id}-g`, kind: 'spheres', material: 'glass', channel: 2, points: [p], radius: r, g: 40, ...sh({ ...o, alpha: a * (1 - 0.85 * u) }) },
+    { id: `${id}-g`, kind: 'spheres', material: 'glass', channel: 2, ...(u < 0.5 ? { tint: '#3a3f46' } : {}), points: [p], radius: r, g: u < 0.5 ? 16 : 40, ...(u < 0.5 ? { k: 0.1 } : {}), ...sh({ ...o, alpha: a * (1 - 0.85 * u) }) },
     { id: `${id}-c`, kind: 'spheres', material: 'gold', channel: 2, points: [p], radius: r * 1.04, grains: false, ...sh({ ...o, alpha: a * u }) },
   ];
 }

@@ -146,8 +146,8 @@ const doors = set('dr', (l) => {
   const j = glassJar('djar', { foot: [2.6, GROUND, 1.0], height: 0.8, radius: 0.28, level: 0 });
   return [
     floor('dr-floor'),
-    ...proof('dv1', [-2.6, 0.0, -0.4], ['dive 1', 'a path through every', 'pair, fraction and word'], { h: 0.19, inks: ['gold', 'chalk', 'chalk'] }),
-    ...proof('dv2', [2.6, 0.0, -0.4], ['dive 2', 'the jar nobody names,', 'the ladder, two shelves'], { h: 0.19, inks: ['gold', 'chalk', 'chalk'] }),
+    ...proof('dv1', [-2.6, 0.0, -0.4], ['dive 1', 'pairs: a path of stones', 'fractions: a tree', 'words: shortlex'], { h: 0.19, inks: inksFor(l, [0.4, 2.9, 5.4, 7.9], [-1, 0, 1, 2]).map((k, i) => (i === 0 ? 'gold' : k)) }),
+    ...proof('dv2', [2.6, 0.0, -0.4], ['dive 2', 'the jar nobody names', 'a ladder with no top', 'two injections: one map'], { h: 0.19, inks: inksFor(l, [7.9, 10.4, 12.9, 15.4], [-1, 0, 1, 2]).map((k, i) => (i === 0 ? 'gold' : k)) }),
     stones('dr-st', range(6).map((k) => [-4.0 + 0.55 * k, GROUND + 0.12, 0.9 + (k % 2) * 0.25]), { r: 0.12 }),
     ...j.pieces,
   ];

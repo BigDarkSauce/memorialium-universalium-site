@@ -92,8 +92,11 @@ const hAt = (b) => [GX - SP + b * SP, H_Y, Z];
 const seg = (p) => [[p[0] - SP * 0.4, p[1], p[2]], [p[0] + SP * 0.4, p[1], p[2]]];
 /** The grid: a wooden back board on legs, glass channels, mercury where g(a)(b) = 1, drains to the valve, the channel h. */
 function grid(id, g, h, o = {}) {
-  const beads = g.flatMap((row, a) => row.map((v, b) => (v ? cellAt(a, b) : null))).filter(Boolean);
-  const hb = (h ?? []).map((v, b) => (v ? hAt(b) : null)).filter(Boolean);
+  const fwd = (p) => [p[0], p[1], p[2] + 0.07]; // a bead sits in its channel, just in front of the glass wall
+  const beads = g.flatMap((row, a) => row.map((v, b) => (v ? fwd(cellAt(a, b)) : null))).filter(Boolean);
+  const hb = (h ?? []).map((v, b) => (v ? fwd(hAt(b)) : null)).filter(Boolean);
+  const zeros = g.flatMap((row, a) => row.map((v, b) => (v ? null : fwd(cellAt(a, b))))).filter(Boolean);
+  const hz = (h ?? []).map((v, b) => (v ? null : fwd(hAt(b)))).filter(Boolean);
   const drains = range(3).map((a) => { const p = cellAt(a, a); return [[p[0] + SP * 0.4, p[1], p[2]], [p[0] + SP * 0.4, p[1] - 0.14, p[2]], [VALVE[0] - 0.2, VALVE[1] + 0.05 * (1 - a), p[2]]]; });
   const bw = 3 * SP + 2.0; const bh = GY - H_Y + 1.0; const by = (GY + H_Y) / 2;
   return [
@@ -101,14 +104,16 @@ function grid(id, g, h, o = {}) {
     ...[-1, 1].map((k) => ({ id: `${id}-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'wood', channel: 1, a: [GX + 0.3 + k * (bw / 2 - 0.15), by - bh / 2 + 0.05, Z - 0.15], b: [GX + 0.3 + k * (bw / 2 - 0.08), GROUND, Z - 0.4], thick: 0.04, g: 20 })),
     ...[...g.flatMap((row, a) => row.map((_, b) => seg(cellAt(a, b)))), ...range(3).map((b) => seg(hAt(b)))].map(([p, q], k) => ({ id: `${id}-ch${k}`, kind: 'bar', material: 'glass', channel: 2, a: p, b: q, thick: 0.06, g: 30 })),
     ...[...drains, [[VALVE[0] + 0.2, VALVE[1], Z], [VALVE[0] + 0.35, VALVE[1], Z], [VALVE[0] + 0.35, H_Y, Z], [hAt(2)[0] + SP * 0.4, H_Y, Z]]].flatMap((path, k) => path.slice(1).map((q, i) => ({ id: `${id}-dr${k}${i}`, kind: 'bar', material: 'glass', channel: 2, a: path[i], b: q, thick: 0.04, g: 16 }))),
-    beads.length ? { id: `${id}-hg`, kind: 'spheres', material: 'mercury', channel: 3, points: beads, radius: 0.13, g: 30 * beads.length } : null,
-    hb.length ? { id: `${id}-hgh`, kind: 'spheres', material: 'mercury', channel: 3, points: hb, radius: 0.13, g: 30 * hb.length, ...(o.hFrom !== undefined ? { from: o.hFrom } : {}) } : null,
+    beads.length ? { id: `${id}-hg`, kind: 'spheres', material: 'mercury', channel: 3, tint: '#f4f8ff', k: 1.6, grains: false, points: beads, radius: 0.14, g: 40 * beads.length } : null,
+    zeros.length ? { id: `${id}-zero`, kind: 'spheres', material: 'stone', channel: 2, tint: '#1c1d22', points: zeros, radius: 0.1, g: 14 * zeros.length } : null,
+    hz.length ? { id: `${id}-zeroh`, kind: 'spheres', material: 'stone', channel: 2, tint: '#1c1d22', points: hz, radius: 0.1, g: 14 * hz.length, ...(o.hFrom !== undefined ? { from: o.hFrom } : {}) } : null,
+    hb.length ? { id: `${id}-hgh`, kind: 'spheres', material: 'mercury', channel: 3, tint: '#f4f8ff', k: 1.6, grains: false, points: hb, radius: 0.14, g: 40 * hb.length, ...(o.hFrom !== undefined ? { from: o.hFrom } : {}) } : null,
     { id: `${id}v-wheel`, kind: 'ring', material: 'brass', channel: 1, pos: [VALVE[0], VALVE[1] + 0.06, VALVE[2] + 0.12], radius: 0.24, thick: 0.04, g: 40 },
     { id: `${id}v-body`, kind: 'disc', material: 'brass', channel: 1, pos: [VALVE[0], VALVE[1], VALVE[2] + 0.04], radius: 0.16, thick: 0.1, g: 40 },
-    ...range(3).map((a) => txt(`${id}-r${a}`, `g(${a})`, [GX - SP * 2 - 0.2, GY - a * SP, Z + 0.1], { h: 0.16, ink: 'chalk' })),
+    ...range(3).map((a) => txt(`${id}-r${a}`, `g(${a})`, [GX - SP - 0.6, GY - a * SP, Z + 0.1], { h: 0.16, ink: 'chalk' })),
     ...range(3).map((b) => txt(`${id}-c${b}`, String(b), [GX - SP + b * SP, GY + 0.36, Z + 0.1], { h: 0.15, ink: 'chalk' })),
-    txt(`${id}-h`, 'h', [GX - SP * 2 - 0.2, H_Y, Z + 0.1], { h: 0.18, ink: 'gold' }),
-    txt(`${id}-t`, o.tName ?? 't', [VALVE[0], VALVE[1] - 0.42, Z + 0.1], { h: 0.16, ink: 'gold' }),
+    txt(`${id}-h`, 'h', [GX - SP - 0.6, H_Y, Z + 0.1], { h: 0.18, ink: 'gold' }),
+    txt(`${id}-t`, o.tName ?? 't', [VALVE[0] + 0.62, VALVE[1] + 0.42, Z + 0.1], { h: 0.16, ink: 'gold' }),
   ].filter(Boolean);
 }
 

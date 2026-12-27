@@ -46,7 +46,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 1.6, 9.2], [0, -0.4, 0], 10.5), cam(13, [0.3, 1.8, 8.8], [0.2, -0.4, 0], 10.5), cam(26, [0.0, 1.8, 9.4], [0, -0.4, 0], 10.5)],
       shots: shots(6),
-      model: { text: 'our target T = 10, start P = 0 (grid.js goApproach)', up: 0.86 },
+      model: { text: 'our target T = 10, start P = 0, approached by a GO signal', up: 0.86 },
     },
     {
       id: 'grid-place', dur: 26, title: 'Moulds pressed by stamps',

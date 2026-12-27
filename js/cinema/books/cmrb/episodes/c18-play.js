@@ -141,7 +141,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [cam(1.6, [0.6, 0.8, 11.0], [0.6, 0.3, 0], 11), cam(29, [0.6, 0.9, 11.4], [0.6, 0.3, 0], 11)],
       shots: shots(5),
-      model: { text: 'our toys: cogem.js pairing; dipole.js with I = 1, A = B = 1', up: 0.86 },
+      model: { text: 'our toys: a pairing net; a gated dipole with I = 1, A = B = 1', up: 0.86 },
       hold: { at: 3.4, id: 'hearth' },
     },
   ],

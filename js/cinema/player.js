@@ -3,7 +3,7 @@
  * (a chapter card at the start of each scene, one caption line, one equation line). It draws nothing itself: the page
  * asks tick(dt) each animation frame and redraws the stage when the time moved.
  *
- *   createPlayer(root, { episode, cast?, deeper?, onDeeper(d), onHold(id), onEnd(), onChange() }) ->
+ *   createPlayer(root, { episode, cast?, deeper?, onDeeper(d), onHold(id), onEnd(), onChange(), onNames(height) }) ->
  *   deeper: the episode's deep dives ([{ id, title, scene }]); while a scene that has one plays, a "Go deeper" chip offers it.
  *   cast: the station's metaphor cast (js/cinema/palettes.js); a scene that plays a part shows a quiet tag naming the
  *   anchor and what it stands for ("granite · the axiom MI"), so the analogy is said once, plainly, then acted.
@@ -27,7 +27,7 @@ function el(tag, cls, attrs = {}) {
 
 const typing = (t) => t instanceof HTMLElement && (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['range', 'button', 'checkbox'].includes(t.type)));
 
-export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper = () => {}, onHold = () => {}, onEnd = () => {}, onChange = () => {} }) {
+export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper = () => {}, onHold = () => {}, onEnd = () => {}, onChange = () => {}, onNames = () => {} }) {
   const ep = episode.ep;
   let c = clock.start(); let lastHeld = null; let ended = false;
   const chapters = timeline.chapters(ep);
@@ -49,6 +49,8 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
   const deepOf = new Map();
   for (const d of deeper) deepOf.set(d.scene, [...(deepOf.get(d.scene) ?? []), d]);
   let deepShown = '';
+  /** The cards and the model note stay below the object names, however many lines these take (0 while the player is hidden). */
+  const measureNames = () => { const h = anchor.textContent ? anchor.offsetHeight : 0; deep.style.setProperty('--cine-names-h', `${h}px`); onNames(h); };
   words.append(card, anchor, deep, math, caption, heldNote);
 
   // ---- the bar ------------------------------------------------------------------------------------------------
@@ -145,9 +147,10 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
       const txt = parts.map((p) => `${p.anchor} · ${p.stands}`).join('\n');
       if (anchor.textContent !== txt) anchor.textContent = txt;
       anchor.style.opacity = String(span(local, 1.0, 2.0) * (1 - span(local, scene.dur - 1.0, scene.dur)));
-    } else anchor.style.opacity = '0';
+    } else { anchor.style.opacity = '0'; anchor.textContent = ''; }
     const dives = deepOf.get(scene.id) ?? [];
     if (deepShown !== scene.id) {
+      measureNames();
       deepShown = scene.id; deep.replaceChildren();
       for (const d of dives) { const b = el('button', 'cine-deeper__btn', { type: 'button', title: d.blurb ?? d.title }); b.append(el('span', 'cine-deeper__k', { text: 'Go deeper' }), el('span', 'cine-deeper__t', { text: d.title })); b.addEventListener('click', () => onDeeper(d)); deep.append(b); }
     }
@@ -182,7 +185,7 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
   return {
     tick, seek, toggle, play, pause, release, speed, refresh,
     state: () => c,
-    show(on) { root.hidden = !on; },
+    show(on) { root.hidden = !on; if (on) measureNames(); },
     dispose() { document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', swallowSpace); root.replaceChildren(); },
   };
 }

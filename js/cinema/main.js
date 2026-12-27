@@ -167,6 +167,7 @@ async function boot() {
     const root = el('div', 'cine-player', { hidden: '' }); playerHost.append(root);
     const f = { id, station: entry.station, episode, root, player: null, holdPanel: null, deep: entry.deep ?? null };
     f.player = createPlayer(root, {
+      onNames: stage.names,
       episode, cast: mod.CAST ?? castOf(entry.station), deeper: entry.deep ? [] : mod.DEEPER ?? [], onDeeper: (d) => openDeeper(d),
       onHold: () => openHold(f),
       onEnd: () => { markWatched(f.station); watched = readWatched(); palace.refresh(); },

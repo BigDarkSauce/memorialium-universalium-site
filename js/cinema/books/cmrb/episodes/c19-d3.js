@@ -54,7 +54,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 1.0, 9.0], [0, 0.4, 0], 10), cam(15, [0.8, 1.6, 8.6], [0.2, 0.6, 0], 10), cam(30, [0.0, 1.2, 9.2], [0, 0.5, 0], 10)],
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6)],
-      model: { text: 'laminar.js on-centre: E_t = 1, J_t = 0.9, threshold 0.1 (our numbers)', up: 0.86 },
+      model: { text: 'our on-centre: Eₜ = 1, Jₜ = 0.9, threshold 0.1', up: 0.86 },
     },
     {
       id: 'dog-eats-dog', dur: 24, title: 'DOG and DOG EATS DOG',

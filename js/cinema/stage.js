@@ -2,7 +2,7 @@
  * The cinema stage: a WebGL canvas with the particle cloud, a camera, and a layer of DOM labels pinned to 3D points.
  * It draws one frame description at a time and renders only when asked (weak GPU first: DPR at most 1.5, no post pass).
  *
- *   createStage(host, THREE, { n }) -> { draw(frame), resize(), render(), project([x,y,z]) -> [px, py, visible], dispose() }
+ *   createStage(host, THREE, { n }) -> { draw(frame), names(height), resize(), render(), project([x,y,z]) -> [px, py, visible], dispose() }
  *   frame: { from, to, fromKey?, toKey?, mix, lift, jitter, time, size?, glow?, stagger?,
  *            camera: { pos: [x,y,z], look: [x,y,z], fov? }, labels?: [{ id, text, at: [x,y,z], tone?, size?, alpha?, lang? }],
  *            bodies?: [body spec] }  (solid objects, js/cinema/bodies.js; the grains of a body's channel fade as it solidifies)
@@ -10,6 +10,7 @@
 import { createCloud } from './particles.js';
 import { createBodies } from './bodies.js';
 import { createShadow } from './shadow.js';
+import { badgeSpot } from '../core/cinema/phone.js';
 
 const MAX_DPR = 1.5;
 
@@ -46,6 +47,7 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c' } =
     return [(v.x * 0.5 + 0.5) * w, (-v.y * 0.5 + 0.5) * h, v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2];
   }
 
+  let namesHeight = 0; // of the object names at the top left, told by the player
   function placeLabels(labels = []) {
     const seen = new Set();
     for (const l of labels) {
@@ -55,12 +57,12 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c' } =
       if (el.textContent !== l.text) { el.textContent = l.text; el.muWidth = 0; }
       el.dataset.tone = l.tone ?? 'sand';
       el.dataset.size = l.size ?? 'md';
-      el.toggleAttribute('data-badge', String(l.id).startsWith('badge.')); // a model badge: the phone keeps it clear of the top bar (css/cinema.css)
       if (l.lang) el.lang = l.lang; else el.removeAttribute('lang');
-      const [px, y, ok] = project(l.at);
+      const spot = project(l.at); const ok = spot[2];
       el.hidden = !ok || (l.alpha ?? 1) < 0.02;
       // A label stays whole on the screen: near an edge it moves in by what would be cut (its width is measured once per text).
-      if (!el.hidden && (!el.muWidth || el.muHost !== host.clientWidth)) { el.muWidth = el.offsetWidth; el.muHost = host.clientWidth; }
+      if (!el.hidden && (!el.muWidth || el.muHost !== host.clientWidth)) { el.muWidth = el.offsetWidth; el.muHeight = el.offsetHeight; el.muHost = host.clientWidth; }
+      const [px, y] = String(l.id).startsWith('badge.') ? badgeSpot(host.clientWidth, el.muHeight ?? 0, spot[0], spot[1], namesHeight) : spot;
       const room = Math.min(host.clientWidth, (el.muWidth ?? 0) + 12) / 2; const x = Math.max(room, Math.min(host.clientWidth - room, px));
       el.style.opacity = String(Math.max(0, Math.min(1, l.alpha ?? 1)));
       el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -50%)`;
@@ -85,5 +87,5 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c' } =
   }
 
   resize();
-  return { draw, resize, project, render: () => renderer.render(scene, camera), canvas: renderer.domElement, dispose() { cloud.dispose(); back.geometry.dispose(); back.material.dispose(); bodies.dispose(); shadow.dispose(); renderer.dispose(); } };
+  return { draw, names: (h) => { namesHeight = h; }, resize, project, render: () => renderer.render(scene, camera), canvas: renderer.domElement, dispose() { cloud.dispose(); back.geometry.dispose(); back.material.dispose(); bodies.dispose(); shadow.dispose(); renderer.dispose(); } };
 }

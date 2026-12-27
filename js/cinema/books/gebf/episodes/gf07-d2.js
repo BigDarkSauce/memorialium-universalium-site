@@ -20,7 +20,7 @@ const step = (t) => ({ at: t, dur: 1.0, stagger: 0.2 });
 const wide = (d, look = [0, -0.3, 0], span = 10.5) => [at(0, [0.0, 1.4, 10.0], look, span), at(d, [0.3, 1.5, 9.6], [look[0] + 0.1, look[1], 0], span)];
 const L = (xs) => xs.join(', ');
 const range = (n) => Array.from({ length: n }, (_, i) => i);
-const LIAR = fr([-3.9, -0.9, 0], 3.4); const RINGS = fr([-0.6, -0.9, 0], 4.4); const TABLE = fr([3.6, -0.3, 0], 4.0);
+const LIAR = fr([-3.6, -0.8, 0], 3.6); const RINGS = fr([-0.45, -0.8, 0], 4.8); const TABLE = fr([2.3, -0.8, 0], 5.8);
 const COLS = fr([-0.4, -0.1, 0], 6.6); const TAGS = fr([-1.6, 0.6, 0], 5.2); const BPL = fr([3.6, -0.5, 0], 4.2);
 const ROW8 = fr([0, -1.0, 0], 10.6); const HOLDV = fr([0, -0.9, 0], 5.0);
 
@@ -38,7 +38,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.0, say: `Every "the next is lit" ring has ${V.TELLER_RINGS[0]}: all lit or all dark.` },
         { at: 21.2, say: 'The flicker stands for no consistent lighting; nothing happens in time.' },
       ],
-      camera: phoned(wide(26), cuts([[0, LIAR], [9.3, RINGS], [13.5, TABLE], [21.9, RINGS]])),
+      camera: phoned([at(0, [-0.3, 0.4, 8.2], [-0.3, -0.85, 0], 9), at(26, [0.0, 0.5, 7.9], [-0.2, -0.85, 0], 9)], cuts([[0, LIAR], [9.3, RINGS], [13.5, TABLE], [21.9, RINGS]])),
       shots: [{ at: 0.4, ...first }, step(8.6), step(12.8)],
     },
     {
@@ -62,7 +62,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 12.8, say: 'Richard: list every definable real, flip the diagonal: defined, yet unlisted.', concept: 'Richard\'s paradox' },
         { at: 17.0, say: 'Fix one formal language: "definable in it" is not definable in it.' },
         { at: 21.2, say: 'Tarski at gf20; description length is uncomputable at gf25.' },
-        { at: 24.6, say: 'Gödel swaps "false" for "unprovable": a limit, not a contradiction.' },
+        { at: 24.6, say: 'Gödel swaps "false" for "unprovable": in a consistent system, a limit.' },
       ],
       camera: phoned(wide(28, [0, 0.2, 0]), cuts([[0, TAGS], [9.3, fr([-0.4, 0.6, 0], 5.4)], [13.5, BPL]])),
       shots: [{ at: 0.4, ...first }, step(8.6), step(12.8)],
@@ -94,7 +94,7 @@ export const CREDIT = Object.freeze({
 const blink = (l, k) => (Math.sin(l * 2.4 + k * 1.9) > 0);
 /** A ring of full oil lanterns (props.lantern) with wires; `lit` per lantern; a lone lantern's wire loops back to itself. */
 function lampRing(id, c, R, links, lit) {
-  const n = links.length; const feet = range(n).map((k) => ringAt(c, R, n, k)); const lamps = feet.map((f, k) => lamp(`${id}${k}`, f, lit[k], { height: 0.8, fire: 90 }));
+  const n = links.length; const feet = range(n).map((k) => ringAt(c, R, n, k)); const lamps = feet.map((f, k) => lamp(`${id}${k}`, f, lit[k], { height: 1.15, fire: 110 }));
   const top = (k) => lamps[k].at.top; const wire = (k) => { const a = top(k); const b = top((k + 1) % n); if (n === 1) return range(13).map((i) => { const t = (i / 12) * 2 * Math.PI; return [a[0] + 0.3 * Math.sin(t), a[1] + 0.3 - 0.3 * Math.cos(t), a[2] + 0.02]; }); return [a, [(a[0] + b[0]) / 2, a[1] + 0.3, (a[2] + b[2]) / 2], b]; };
   return [
     ...lamps.flatMap((x) => x.pieces),
@@ -106,17 +106,17 @@ const lanterns = set('la', (l) => {
   const two = V.lightingOf([false, false]);
   return [
     floor('la-floor'),
-    ...lampRing('lal', [-3.9, 0, 0.2], 0, [false], [blink(l, 0)]),
-    ...lampRing('la2', [-1.6, 0, 0.2], 0.55, [false, false], two),
-    ...(l >= 8.6 ? lampRing('la3', [0.6, 0, 0.2], 0.6, [false, false, false], [blink(l, 1), blink(l, 2), blink(l, 3)]) : []),
-    txt('la-n1', 'liar', [-3.9, GROUND + 1.45, 0.3], { h: 0.18, ink: 'chalk' }),
-    txt('la-n2', 'two: settles', [-1.6, GROUND + 1.45, 0.3], { h: 0.18, ink: 'chalk', from: 1 }),
-    l >= 8.6 ? txt('la-n3', 'three: flickers', [0.6, GROUND + 1.45, 0.3], { h: 0.18, ink: 'rust', from: 1 }) : null,
-    ...plate('la-tb', 3.6, TBL, { z: 0.6, h: 0.14, from: 2, inks: ['chalk', 'gold', l >= 17.0 ? 'gold' : 'chalk'] }),
+    ...lampRing('lal', [-3.6, 0, 0.2], 0, [false], [blink(l, 0)]),
+    ...lampRing('la2', [-1.5, 0, 0.2], 0.7, [false, false], two),
+    ...(l >= 8.6 ? lampRing('la3', [0.75, 0, 0.2], 0.8, [false, false, false], [blink(l, 1), blink(l, 2), blink(l, 3)]) : []),
+    txt('la-n1', 'liar', [-3.6, GROUND + 1.95, 0.3], { h: 0.18, ink: 'chalk' }),
+    txt('la-n2', 'two: settles', [-1.5, GROUND + 1.95, 0.3], { h: 0.18, ink: 'chalk', from: 1 }),
+    l >= 8.6 ? txt('la-n3', 'three: flickers', [0.75, GROUND + 1.95, 0.3], { h: 0.18, ink: 'rust', from: 1 }) : null,
+    ...plate('la-tb', 3.3, TBL, { z: 0.6, h: 0.14, from: 2, inks: ['chalk', 'gold', l >= 17.0 ? 'gold' : 'chalk'] }),
   ];
 }, (l, end) => [
-  lab('wire', 'a rust wire: "the next is dark"', [-1.6, GROUND + 1.95, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 12.8) }),
-  lab('time', 'flicker means: no consistent labelling exists', [0.6, GROUND + 1.95, 0.3], { tone: 'ember', size: 'xs', alpha: end(21.4) }),
+  lab('wire', 'a rust wire: "the next is dark"', [-1.5, GROUND + 2.45, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 12.8) }),
+  lab('time', 'flicker means: no consistent labelling exists', [0.75, GROUND + 2.45, 0.3], { tone: 'ember', size: 'xs', alpha: end(21.4) }),
 ]);
 
 // ================================================ adjectives =============================================================

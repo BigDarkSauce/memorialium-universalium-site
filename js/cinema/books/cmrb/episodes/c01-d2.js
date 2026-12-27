@@ -8,7 +8,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, shots, shadowThread, cloud, chart, plot, FLAT } from './c01-kit.js';
+import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, shots, shadowThread, cloud, chart, plot, FLAT, standFor, phonedAt } from './c01-kit.js';
 import { f3 } from './c01-values.js';
 import { PROOFS as ALL } from './c01-rigor.js';
 import { bipole } from '../../../../core/cmrb/boundary.js';
@@ -38,9 +38,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'In one picture the cross is behind near the lines, in front elsewhere.' },
         { at: 21.4, say: 'Seeing and recognising disagree; V2 and V4 settle the conflict.' },
       ],
-      camera: [cam(0, [1.6, 1.6, 9.0], [0, -0.2, 0], 10.5), cam(13, [-1.2, 1.8, 9.0], [0, -0.2, 0], 10.5), cam(26, [1.0, 1.6, 9.2], [0, -0.2, 0], 10.5)],
+      camera: phonedAt([cam(0, [1.6, 1.6, 9.0], [0, -0.2, 0], 10.5), cam(13, [-1.2, 1.8, 9.0], [0, -0.2, 0], 10.5), cam(26, [1.0, 1.6, 9.2], [0, -0.2, 0], 10.5)], [[0, [2.4, 1.25, -0.8], 3.4], [4.6, [-2.0, -0.6, 0.3], 4.2], [8.8, [-2.0, -0.2, 0.3], 4.2], [13.0, [2.4, -0.5, 0.2], 3.4]]),
       shots: shots(6),
-      model: { text: `our toy bipole: w = v = 1, a = 0.1, threshold ${BIP.theta} (boundary.js)`, up: 0.86 },
+      model: { text: `our toy bipole: w = v = 1, a = 0.1, threshold ${BIP.theta}`, up: 0.86 },
     },
     {
       id: 'transparency', dur: 22, title: 'Panes turned glassy or opaque by their greys',
@@ -51,7 +51,7 @@ export const PLAY = Object.freeze({
         { at: 13.0, say: 'Kept across one border only: that square floats in front.' },
         { at: 17.2, say: 'Reversed on both: no glass at all, just four flat patches.' },
       ],
-      camera: [cam(1.6, [0.0, 0.6, 9.6], [0, 0.3, 0], 10.5), cam(11, [0.0, 0.8, 9.0], [0, 0.3, 0], 10), cam(22, [0.0, 0.6, 9.6], [0, 0.3, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.6], [0, 0.3, 0], 10.5), cam(11, [0.0, 0.8, 9.0], [0, 0.3, 0], 10), cam(22, [0.0, 0.6, 9.6], [0, 0.3, 0], 10.5)], [[0, [0, 0.4, -0.5], 10], [8.8, [-3.2, 0.1, -0.5], 3.4], [13.0, [0, 0.4, -0.5], 3.6], [17.2, [3.2, 0.1, -0.5], 3.4]]),
       shots: shots(5),
       model: { text: 'Adelson and Anandan\'s X-junction rule, read as our toy', up: 0.86 },
     },
@@ -65,9 +65,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'One six-layered design for development, learning, grouping and attention.' },
         { at: 21.4, say: `Laminar computing: from above, layer 4 is primed to ${f3(PRIMED)}, never fired.` },
       ],
-      camera: [cam(1.6, [0.0, 0.8, 9.6], [0, 0.2, 0], 10.5), cam(13, [0.6, 1.0, 9.0], [0.4, 0.2, 0], 10.5), cam(26, [0.0, 0.8, 9.6], [0, 0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.6], [0, 0.2, 0], 10.5), cam(13, [0.6, 1.0, 9.0], [0.4, 0.2, 0], 10.5), cam(26, [0.0, 0.8, 9.6], [0, 0.2, 0], 10.5)], [[0, [-1.7, 0.7, -0.2], 6.6], [8.8, [-1.8, -0.6, 0.3], 4.6], [13.0, [2.6, 1.4, -0.8], 3.6], [17.2, [3.0, 0.4, 0.2], 4.0]]),
       shots: shots(6),
-      model: { text: 'our toys: filling-in on 20 cells, decay 0.05; layer 4 with A = B = C = 1, E_t = J_t = 1', up: 0.86 },
+      model: { text: 'our toys: filling-in on 20 cells, decay 0.05; layer 4 with A = B = C = 1, Eₜ = Jₜ = 1', up: 0.86 },
     },
   ],
 });
@@ -93,32 +93,40 @@ export const CAST = Object.freeze([
 ]);
 export const PROOFS = ALL;
 
+const PY = 1.25; // the print hangs above the cross-and-square stand
 // ---- pictures-seen ------------------------------------------------------------------------------------------------------------
 const pictures = set('ps', (l) => {
   const rise = ease((l - 4.8) / 2.0); const swap = l > 13.0 ? (Math.floor((l - 13.0) / 2.4) % 2) : 0;
   const out = [floor('ps-floor'),
     { id: 'ps-box', kind: 'slab', material: 'glass', channel: 1, tint: '#f4f1e6', pos: [-2.0, FLOOR_Y + 0.25, 0.3], size: [3.6, 0.5, 2.4], g: 120 },
     { ...cloud('light', [-2.0, FLOOR_Y + 0.55, 0.3], [3.2, 0.05, 2.0], { g: 200, k: 0.7 }), id: 'ps-glow' },
-    { id: 'ps-print', kind: 'slab', material: 'chalk', channel: 1, tint: '#efeae0', pos: [2.4, 0.9, -0.8], size: [2.4, 1.6, 0.05], g: 80 },
-    { id: 'ps-pr1', kind: 'slab', material: 'stone', channel: 2, tint: '#3d3a40', pos: [2.4, 0.9, -0.76], size: [1.8, 0.35, 0.02], g: 30 },
-    { id: 'ps-pr2', kind: 'slab', material: 'stone', channel: 2, tint: '#7a7680', pos: [2.4, 1.38, -0.75], size: [0.35, 0.62, 0.02], g: 30 },
+    { id: 'ps-print', kind: 'slab', material: 'chalk', channel: 1, tint: '#efeae0', pos: [2.4, PY, -0.8], size: [2.4, 1.6, 0.05], g: 80 },
+    ...standFor('ps-pe', [2.4, PY, -0.8], [2.4, 1.6, 0.05]),
+    { id: 'ps-pr1', kind: 'slab', material: 'stone', channel: 2, tint: '#3d3a40', pos: [2.4, PY, -0.76], size: [1.8, 0.35, 0.02], g: 30 },
+    { id: 'ps-pr2', kind: 'slab', material: 'stone', channel: 2, tint: '#7a7680', pos: [2.4, PY + 0.48, -0.75], size: [0.35, 0.62, 0.02], g: 30 },
   ];
   const y0 = FLOOR_Y + 0.55;
   out.push({ id: 'ps-back', kind: 'slab', material: 'chalk', channel: 1, tint: '#a8a3ae', pos: [-2.0, y0 + 0.05 + 0.3 * rise, 0.3], rot: FLAT, size: [0.5, 2.0, 0.02], g: 50 });
   out.push({ id: 'ps-front', kind: 'slab', material: 'chalk', channel: 1, tint: '#6a6570', pos: [-2.0, y0 + 0.08 + 0.75 * rise, 0.6], rot: FLAT, size: [2.2, 0.5, 0.02], g: 50 });
+  // each cut-out rises on two brass wires from the lightbox's top
+  const boxTop = FLOOR_Y + 0.5; const yb = y0 + 0.05 + 0.3 * rise - 0.01; const yf = y0 + 0.08 + 0.75 * rise - 0.01;
+  [[-2.0, -0.45, yb], [-2.0, 1.05, yb], [-2.9, 0.6, yf], [-1.1, 0.6, yf]].forEach(([x, z, y], k) => out.push({ id: `ps-w${k}`, kind: 'bar', material: 'brass', channel: 1, a: [x, boxTop, z], b: [x, y, z], thick: 0.02, g: 8 }));
   out.push({ ...shadowThread('ps-am', [[-2.0, y0 + 0.12 + 0.3 * rise, 0.3], [-2.0, y0 + 0.12 + 0.3 * rise, 0.9]], { g: 200, ph: l, from: 2 }), id: 'ps-am' });
   out.push(word('ps-b', `both ends: ${f3(TWO.u)} > ${BIP.theta}`, [-2.0, 1.35, 0.4], { h: 0.14, ink: 'gold', from: 2 }));
   out.push(word('ps-o', `one end: ${f3(ONE.u)}, silent`, [-2.0, 1.05, 0.4], { h: 0.13, ink: 'chalk', from: 2 }));
   // the stratification cross and square: their order swaps every few seconds
-  const cz = swap ? 0.0 : 0.25;
-  out.push({ id: 'ps-sq', kind: 'slab', material: 'chalk', channel: 1, tint: '#d9d2c2', pos: [2.4, -0.9, 0.1 + (swap ? 0.25 : 0)], size: [1.0, 1.0, 0.03], g: 40, from: 3 });
-  out.push({ id: 'ps-cx', kind: 'slab', material: 'chalk', channel: 2, tint: '#b0302a', pos: [2.4, -0.9, 0.1 + cz], size: [1.8, 0.22, 0.03], g: 30, from: 3 });
-  out.push({ id: 'ps-cy', kind: 'slab', material: 'chalk', channel: 2, tint: '#b0302a', pos: [2.4, -0.9, 0.1 + cz], size: [0.22, 1.8, 0.03], g: 30, from: 3 });
-  out.push(word('ps-sw', swap ? 'square in front' : 'cross in front', [2.4, 0.15, 0.4], { h: 0.13, ink: 'chalk', from: 3 }));
+  // on a stand: the cross rests on the ledge, the square on two pegs, each at its own depth
+  const cz = swap ? 0.0 : 0.25; const sz = 0.1 + (swap ? 0.25 : 0); const CY = -0.4;
+  out.push(...standFor('ps-ce', [2.4, CY, 0.22], [1.8, 1.8, 0.3], { from: 3 }));
+  out.push({ id: 'ps-sq', kind: 'slab', material: 'chalk', channel: 1, tint: '#d9d2c2', pos: [2.4, CY, sz], size: [1.0, 1.0, 0.03], g: 40, from: 3 });
+  [2.0, 2.8].forEach((x, k) => out.push({ id: `ps-sp${k}`, kind: 'bar', material: 'brass', channel: 1, a: [x, CY - 0.9, sz], b: [x, CY - 0.5, sz], thick: 0.025, g: 8, from: 3 }));
+  out.push({ id: 'ps-cx', kind: 'slab', material: 'chalk', channel: 2, tint: '#b0302a', pos: [2.4, CY, 0.1 + cz], size: [1.8, 0.22, 0.03], g: 30, from: 3 });
+  out.push({ id: 'ps-cy', kind: 'slab', material: 'chalk', channel: 2, tint: '#b0302a', pos: [2.4, CY, 0.1 + cz], size: [0.22, 1.8, 0.03], g: 30, from: 3 });
+  out.push(word('ps-sw', swap ? 'square in front' : 'cross in front', [2.4, -1.6, 0.5], { h: 0.13, ink: 'chalk', from: 3 }));
   return out;
 }, (l, end) => [
-  lab('flat', 'the print: flat paper', [2.4, 1.85, -0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 9.0) }),
-  lab('brk', 'only the print exists on the page; the depth is the brain\'s', [0, 2.4, 0], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('flat', 'the print: flat paper', [2.4, PY + 0.95, -0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.0, 4.6) }),
+  lab('brk', 'only the print exists on the page; the depth is the brain\'s', [2.4, 2.45, 0], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // ---- transparency -------------------------------------------------------------------------------------------------------------
@@ -127,18 +135,19 @@ const trans = set('tr', (l) => {
   const out = [floor('tr-floor')];
   PANELS.forEach((pn, i) => {
     const x = -3.2 + i * 3.2; const y = 0.55; const { g } = pn;
-    out.push({ id: `tr-bg${i}`, kind: 'slab', material: 'chalk', channel: 1, tint: tone(g.bg), pos: [x, y, -0.5], size: [2.6, 2.6, 0.06], g: 60 });
+    out.push({ id: `tr-bg${i}`, kind: 'slab', material: 'chalk', channel: 1, tint: tone(g.bg), pos: [x, y, -0.5], size: [2.6, 2.6, 0.06], g: 60 }, ...standFor(`tr-e${i}`, [x, y, -0.5], [2.6, 2.6, 0.06]));
+    out.push(word(`tr-pn${i}`, 'P', [x - 1.12, y + 0.95, -0.4], { h: 0.16, ink: 'iron', from: 1 }), word(`tr-qn${i}`, 'Q', [x + 1.12, y - 0.95, -0.4], { h: 0.16, ink: 'iron', from: 1 }));
     out.push({ id: `tr-p${i}`, kind: 'slab', material: 'chalk', channel: 2, tint: tone(g.p), pos: [x - 0.3, y + 0.3, -0.44], size: [1.3, 1.3, 0.02], g: 30 });
     out.push({ id: `tr-q${i}`, kind: 'slab', material: 'chalk', channel: 2, tint: tone(g.q), pos: [x + 0.3, y - 0.3, -0.43], size: [1.3, 1.3, 0.02], g: 30 });
     out.push({ id: `tr-o${i}`, kind: 'slab', material: 'glass', channel: 3, tint: tone(g.pq), pos: [x, y, -0.41], size: [0.7, 0.7, 0.02], g: 20 });
     out.push(word(`tr-k${i}`, SAY(pn), [x, -1.05, 0.0], { h: 0.14, ink: 'gold', from: 1 }));
     out.push(word(`tr-g${i}`, `greys ${g.bg} ${g.p} ${g.q} ${g.pq}`, [x, -1.35, 0.0], { h: 0.11, ink: 'chalk', from: 1 }));
   });
-  out.push(...board('tr-b1', [0, 2.35, -0.8], ['kept on both borders: bistable', 'on one: that square in front · on none: opaque'], { h: 0.13, from: 2 }));
+  out.push(...board('tr-b1', [0, 2.35, -0.8], ['kept on both borders: bistable', 'on one: Q in front · on none: opaque'], { h: 0.13, from: 2 }));
   return out;
 }, (l, end) => [
   lab('geo', 'one outline, three greys', [0, -1.75, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.2, 4.8) }),
-  lab('brk', 'no glass here: the greys are paint, the glass is a reading', [0, -1.75, 0.6], { tone: 'dim', size: 'xs', alpha: end(18.4) }),
+  lab('brk', 'no glass here: the greys are paint, the glass is a reading', [3.2, -1.75, 0.6], { tone: 'dim', size: 'xs', alpha: end(18.4) }),
 ]);
 
 // ---- complementary-computing --------------------------------------------------------------------------------------------------
@@ -146,6 +155,7 @@ const OUTLINE = [[-0.9, -0.6], [0.9, -0.6], [0.9, 0.6], [-0.9, 0.6], [-0.9, -0.6
 const comp = set('cc', (l) => {
   const slide = ease((l - 9.0) / 3.0); const fog = 1 - clamp01((l - 13.2) / 3);
   const out = [floor('cc-floor'),
+    ...standFor('cc-ez', [-1.8, 0.9, -0.45], [5.6, 1.6, 0.14]),
     { id: 'cc-pa', kind: 'slab', material: 'glass', channel: 1, tint: '#dfe8ee', pos: [-3.4 + 1.6 * slide, 0.9, -0.4], size: [2.2, 1.6, 0.04], g: 60 },
     { id: 'cc-ol', kind: 'tubes', material: 'thread', tint: '#1f2a5c', channel: 2, paths: [OUTLINE.map(([x, y]) => [-3.4 + 1.6 * slide + x * 0.8, 0.9 + y * 0.8, -0.36])], thick: 0.025, g: 60, straight: true },
     { id: 'cc-pb', kind: 'slab', material: 'glass', channel: 1, tint: '#efe4d0', pos: [-0.2 - 1.6 * slide, 0.9, -0.5], size: [2.2, 1.6, 0.04], g: 60 },
@@ -169,7 +179,7 @@ const comp = set('cc', (l) => {
   return out;
 }, (l, end) => [
   lab('two', 'outline pane · colour pane', [-1.8, 1.95, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 9.0) }),
-  lab('brk', 'not an overlay: boundaries decide where colour may spread', [-1.8, 1.95, 0], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'not an overlay: boundaries decide where colour may spread', [3.0, 2.55, 0], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 export function makeEpisode({ glyph, n } = {}) {

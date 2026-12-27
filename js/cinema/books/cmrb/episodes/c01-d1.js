@@ -9,7 +9,8 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, shots, balance, chart, plot, dune, cloud, trail, hash, FLAT, TAU } from './c01-kit.js';
+import { set, lab, win, ease, clamp01, floor, FLOOR_Y, board, word, cam, shots, chart, plot, dune, cloud, trail, hash, FLAT, TAU, FLOOR_TOP, plinth, phonedAt } from './c01-kit.js';
+import { balance } from '../../../../core/cinema/props.js';
 import { f3 } from './c01-values.js';
 import { PROOFS as ALL } from './c01-rigor.js';
 import { equilibrium } from '../../../../core/cmrb/shunting.js';
@@ -39,7 +40,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Modal architectures: narrower than a computer, broader than one algorithm.' },
         { at: 21.4, say: 'A model must link mechanism and function at several levels at once.' },
       ],
-      camera: [cam(0, [0.0, 1.4, 9.6], [0, 0.0, 0], 10.5), cam(13, [0.4, 1.8, 9.0], [0.2, -0.1, 0], 10.5), cam(26, [0.0, 1.5, 9.6], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0, 0.0, 0], 10.5), cam(13, [0.4, 1.8, 9.0], [0.2, -0.1, 0], 10.5), cam(26, [0.0, 1.5, 9.6], [0, 0.0, 0], 10.5)], [[0, [0, 0, 0], 10.4], [4.6, [-3.05, -0.3, 0.2], 3.2], [8.8, [0.2, -0.35, 0.1], 3.6], [13.0, [-1.2, 0.9, -0.3], 4.2], [17.2, [3.35, 0.2, 0], 3.6], [21.4, [-1.2, 1.55, -0.6], 5.2]]),
       shots: shots(6),
       model: { text: 'shunting A = B = 1 for the lights; a = 0.5 for the choice of 3 against 1', up: 0.86 },
     },
@@ -53,9 +54,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Clinical data constrain mechanisms, but rarely suffice to find them.' },
         { at: 21.4, say: 'Adaptive processes together can choose irrationally in some uncertain worlds.' },
       ],
-      camera: [cam(1.6, [0.0, 0.8, 9.6], [0, 0.2, 0], 10.5), cam(13, [0.5, 0.9, 9.2], [0.4, 0.2, 0], 10.5), cam(26, [0.0, 0.8, 9.6], [0, 0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.6], [0, 0.2, 0], 10.5), cam(13, [0.5, 0.9, 9.2], [0.4, 0.2, 0], 10.5), cam(26, [0.0, 0.8, 9.6], [0, 0.2, 0], 10.5)], [[0, [-2.4, -0.2, 0], 4.0], [8.8, [2.4, 0.6, -0.5], 4.6], [13.0, [2.4, 0.2, -0.3], 4.6], [21.4, [-2.4, -0.2, 0], 4.0]]),
       shots: shots(6),
-      model: { text: 'the ch01.O case: threshold Γ = 0.5 inside the signal, J = 0.5, A = B = 1', up: 0.86 },
+      model: { text: 'our case: threshold Γ = 0.5 inside the signal, J = 0.5, A = B = 1', up: 0.86 },
     },
     {
       id: 'brains-technology', dur: 26, title: 'A sand sculpture and a stone mosaic',
@@ -67,7 +68,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'ART has steered machines in many fields, from medicine to remote sensing.' },
         { at: 21.4, say: 'Laminar chips: spikes, tolerance of noise, layers packed in silicon.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10.5), cam(13, [-0.4, 1.2, 9.2], [-0.3, 0.0, 0], 10.5), cam(26, [0.2, 1.0, 9.6], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10.5), cam(13, [-0.4, 1.2, 9.2], [-0.3, 0.0, 0], 10.5), cam(26, [0.2, 1.0, 9.6], [0, 0.0, 0], 10.5)], [[0, [-2.6, 0.2, 0], 4.0], [4.6, [-2.6, 0.6, -0.3], 4.0], [8.8, [2.25, 0.3, -0.3], 4.0], [13.0, [0, 0.3, 0], 9.0], [21.4, [-2.0, 0.4, -0.3], 4.6]]),
       shots: shots(6),
       model: { text: `our toy: a 2-8-1 network, seed ${FG.params.seed}, ${FG.params.epochs} epochs; an ART-like categoriser`, up: 0.86 },
     },
@@ -81,9 +82,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'The method: how does each brain adapt alone, without a teacher?' },
         { at: 21.4, say: 'The same mechanisms return in every chapter: watch for them.' },
       ],
-      camera: [cam(1.6, [0.0, 2.0, 9.4], [0, -0.4, 0], 10.5), cam(13, [0.4, 2.4, 8.8], [0.2, -0.5, 0], 10.5), cam(26, [0.0, 2.0, 9.4], [0, -0.4, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 2.0, 9.4], [0, -0.4, 0], 10.5), cam(13, [0.4, 2.4, 8.8], [0.2, -0.5, 0], 10.5), cam(26, [0.0, 2.0, 9.4], [0, -0.4, 0], 10.5)], [[0, [0, -0.2, 0], 7.0], [13.0, [2.0, 0.2, -0.5], 5.6], [17.2, [-2.6, 1.9, -1.2], 4.2], [21.4, [0, 0.4, -0.5], 10]]),
       shots: shots(6),
-      model: { text: 'the ch01.M dipole: I = 0.5, J = 1, A = B = 1, linear signal', up: 0.86 },
+      model: { text: 'our dipole: I = 0.5, J = 1, A = B = 1, linear signal', up: 0.86 },
     },
   ],
 });
@@ -115,7 +116,10 @@ const KNOTS = ['shunting', 'dipole', 'matching', 'instar', 'spectrum'];
 const GARMENTS = ['vision', 'hearing', 'emotion'];
 const knotRing = (c, r = 0.16) => Array.from({ length: 17 }, (_, j) => [c[0] + r * Math.cos((TAU * j) / 16), c[1] + r * Math.sin((TAU * j) / 16), c[2] + 0.05 * Math.sin((2 * TAU * j) / 16)]);
 const bag = set('bt', (l) => {
-  const out = [floor('bt-floor'), { id: 'bt-tb', kind: 'slab', material: 'stone', channel: 1, tint: '#4a3f35', pos: [0, -0.9, -0.2], size: [9.6, 0.14, 2.2], g: 120, k: 0.45 }];
+  const out = [floor('bt-floor'), { id: 'bt-tb', kind: 'slab', material: 'stone', channel: 1, tint: '#4a3f35', pos: [0, -0.9, -0.2], size: [9.6, 0.14, 2.2], g: 120, k: 0.45 },
+    // the workbench's four legs, and an upright board the knots are tied on
+    ...[[-4.6, -1.15], [4.6, -1.15], [-4.6, 0.75], [4.6, 0.75]].map(([x, z], k) => ({ id: `bt-lg${k}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_TOP, z], b: [x, -0.97, z], thick: 0.09, g: 16 })),
+    { id: 'bt-kb', kind: 'slab', material: 'wood', channel: 1, tint: '#5a4a3a', pos: [0.2, -0.45, 0.0], size: [2.8, 0.75, 0.06], g: 50, from: 2 }];
   SPOOLS.forEach(([name, tint], i) => {
     const x = -4.0 + i * 0.95;
     out.push({ id: `bt-sp${i}`, kind: 'disc', material: 'wax', channel: 2, tint, pos: [x, -0.5, 0.2], radius: 0.3, thick: 0.45, g: 60 });
@@ -148,7 +152,10 @@ const bag = set('bt', (l) => {
 const mobile = set('md', (l) => {
   const I = 0.15 + 0.85 * clamp01((l - 8.8) / 10); const v = invertedU(IU, I); const peak = IU_AT[1];
   const tilt = (I < 0.5 ? -1 : 1) * 2.2 * (peak - v);
-  const out = [floor('md-floor'), ...balance('md-bal', -2.4, tilt, { L: 1.3, top: 0.75, weight: 1, wRight: I >= 0.5 })];
+  // a beam balance (props): positive tilt here lowers the right pan, so the prop takes its negative
+  const bal = balance('md-bal', { pivot: [-2.4, 0.75, 0], arm: 1.3, tilt: -Math.max(-0.5, Math.min(0.5, tilt)), floorY: FLOOR_TOP });
+  const pan = I >= 0.5 ? bal.at.right : bal.at.left;
+  const out = [floor('md-floor'), ...bal.pieces, { id: 'md-wt', kind: 'slab', material: 'iron', channel: 2, pos: [pan[0], pan[1] + 0.18, pan[2]], size: [0.28, 0.22, 0.28], g: 60 }];
   out.push(word('md-ul', 'under-aroused', [-3.7, -1.35, 0.5], { h: 0.13, ink: 'chalk' }), word('md-ol', 'over-aroused', [-1.1, -1.35, 0.5], { h: 0.13, ink: 'chalk' }));
   const ch = chart('md-ch', [2.4, 0.6, -0.5], 4.0, 2.4, { T: 1.25, vmax: 0.36, from: 2 });
   out.push(...ch.pieces, plot('md-iu', ch.map, IU_PTS, { mat: 'gold', from: 2 }));
@@ -174,7 +181,9 @@ const tech = set('br', (l) => {
   out.push(...board('br-b1', [-2.6, 1.85, -0.6], [`back propagation: task A ${FG.backprop.afterA.A}% → ${FG.backprop.afterB.A}%`, `after task B: task B ${FG.backprop.afterB.B}%`], { h: 0.13, from: 1, to: 3 }));
   out.push(...board('br-b2', [2.25, 1.85, -0.6], [`ART-like: A ${FG.art.afterB.A}% · B ${FG.art.afterB.B}%`, `categories ${FG.art.categoriesAfterA} → ${FG.art.categoriesAfterB}`], { h: 0.13, from: 2 }));
   out.push(...board('br-b3', [-2.6, 1.85, -0.6], ['laminar chips: spikes, noise,', 'layers stacked in glass'], { h: 0.13, from: 5 }));
-  out.push(...[0, 1, 2].map((j) => ({ id: `br-gl${j}`, kind: 'slab', material: 'glass', channel: 2, pos: [-0.3, -1.2 + j * 0.22, -0.4], size: [0.9, 0.06, 0.6], g: 20, from: 5 })));
+  // three glass layers stacked on a stone plinth: the laminar chip
+  out.push(...plinth('br-pl', -0.3, -0.4, -1.3, { from: 5 }));
+  out.push(...[0, 1, 2].map((j) => ({ id: `br-gl${j}`, kind: 'slab', material: 'glass', channel: 2, pos: [-0.3, -1.3 + 0.03 + j * 0.065, -0.4], size: [0.9, 0.06, 0.6], g: 20, from: 5 })));
   return out;
 }, (l, end) => [
   lab('pour', 'each pour: a new task', [-2.6, -1.4, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
@@ -188,14 +197,16 @@ const river = set('ci', (l) => {
   const out = [floor('ci-floor'),
     { id: 'ci-w', kind: 'water', material: 'water', channel: 2, pos: [0, FLOOR_Y + 0.15, 0.2], radius: 2.6, ripples: 2 + Math.round(3 * sw), g: 360, k: 0.9 },
     { id: 'ci-br', kind: 'slab', material: 'stone', channel: 1, tint: '#7a7166', pos: [0, 0.9, -1.4], size: [6.0, 0.25, 0.6], g: 90 },
+    ...plinth('ci-pl', -2.8, -1.4, 0.775), ...plinth('ci-pr', 2.8, -1.4, 0.775),
+    { id: 'ci-mb', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4540', pos: [3.2, (FLOOR_TOP + 0.2) / 2, -0.95], size: [1.2, 0.2 - FLOOR_TOP, 0.4], g: 60, from: 3 },
     { id: 'ci-lv', kind: 'spheres', material: 'stone', tint: '#86b86f', channel: 3, radius: 0.08, points: LEAVES.map(([x, z], j) => { const a = sw * (1.4 + 0.4 * j) * Math.sin(l * 0.8 + j); return [x * (1 - 0.15 * sw) + 0.4 * sw * Math.cos(a), FLOOR_Y + 0.2, z - 0.5 + 0.4 * sw * Math.sin(a)]; }), g: 110 },
   ];
-  if (l > drop - 0.6) out.push({ id: 'ci-st', kind: 'spheres', material: 'stone', channel: 1, radius: 0.18, points: [[0.4, Math.max(FLOOR_Y + 0.15, 0.8 - 6 * (l - drop + 0.6)), 0.3]], g: 20 });
+  if (l > drop - 0.6) out.push({ id: 'ci-st', kind: 'spheres', material: 'stone', channel: 1, radius: 0.18, points: [[0.4, Math.max(FLOOR_Y + 0.15, 0.8 - 6 * (l - drop + 0.6)), 0.3]], g: 20, float: 'a stone in mid-fall, then resting in the river' });
   if (sw > 0) out.push({ id: 'ci-dye', ...cloud('ink', [0.4, FLOOR_Y + 0.22, 0.3], [0.4 + 2.2 * sw, 0.05, 0.3 + 1.2 * sw], { g: 200, k: 0.9 }) });
   // the engineer's wire model: two channels, ON lit while the input runs, OFF rebounding after the stone
   const off = l > drop + 1; const T1 = off ? 0.5 * DIP.y1 : DIP.T1; const T2 = DIP.T2;
-  [T1, T2].forEach((T, k) => out.push({ id: `ci-m${k}`, kind: 'bar', material: 'brass', channel: 3, a: [2.9 + k * 0.6, 0.2, -1.2], b: [2.9 + k * 0.6, 0.2 + 1.6 * T, -1.2], thick: 0.08, g: 20, from: 3 }));
-  out.push(word('ci-ml', off ? `ON ${f3(T1)} · OFF ${f3(T2)}: rebound ${f3(DIP.rebound)}` : `ON ${f3(DIP.T1)} · OFF ${f3(DIP.T2)}: net ${f3(DIP.on)}`, [3.2, 1.45, -1.1], { h: 0.13, ink: 'gold', from: 3 }));
+  [T1, T2].forEach((T, k) => out.push({ id: `ci-m${k}`, kind: 'bar', material: 'brass', channel: 3, a: [2.9 + k * 0.6, 0.2, -0.95], b: [2.9 + k * 0.6, 0.2 + 1.6 * T, -0.95], thick: 0.08, g: 20, from: 3 }));
+  out.push(word('ci-ml', off ? `ON ${f3(T1)} · OFF ${f3(T2)}: rebound ${f3(DIP.rebound)}` : `ON ${f3(DIP.T1)} · OFF ${f3(DIP.T2)}: net ${f3(DIP.on)}`, [3.2, 1.45, -0.85], { h: 0.13, ink: 'gold', from: 3 }));
   out.push(...board('ci-b1', [-2.6, 1.9, -1.2], ['the method: thought experiments', 'learning without a teacher, from yes/no'], { h: 0.13, from: 4 }));
   return out;
 }, (l, end) => [

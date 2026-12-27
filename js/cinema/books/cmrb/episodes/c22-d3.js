@@ -47,7 +47,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0, 0.5, 10.2], [0, 0.2, 0], 10.5), cam(26, [0.3, 0.6, 10.4], [0.1, 0.2, 0], 10.5)],
       shots: shots(6),
-      model: { text: 'reach: motor.js viteRun, α = 30, GO g = 1, target (1, 0.5) (our toy)', up: 0.86 },
+      model: { text: 'our reach: a VITE run, α = 30, GO g = 1, target (1, 0.5)', up: 0.86 },
     },
     {
       id: 'waves-particles', dur: 30, title: 'Ripples that collapse to a point',

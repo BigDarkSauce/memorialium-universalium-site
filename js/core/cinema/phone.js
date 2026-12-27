@@ -89,6 +89,10 @@ function framed(camera, { look, span }, { aspect, rise }) {
   return { ...camera, look: at, pos: at.map((x, d) => x - f[d] * dist), span: 0 };
 }
 
+/** On a phone (up to 720 px wide) a model badge sits in the middle, its top edge under the object names (which start at NAMES_TOP, css .cine-anchor) however many lines they take. */
+export const NAMES_TOP = 74;
+export const badgeSpot = (width, height, x, y, names = 0) => (width > 720 ? [x, y] : [width / 2, Math.max(y + 56, NAMES_TOP + names + 6 + height / 2)]);
+
 export function phoneView(camera, bodies = [], opts = {}) {
   const auto = autoView(camera, bodies, opts); const p = camera.phone;
   if (!p || !(opts.aspect < 1) || opts.whole || !(p.weight > 0)) return auto;

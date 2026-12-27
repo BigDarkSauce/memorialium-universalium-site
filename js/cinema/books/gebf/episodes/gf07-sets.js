@@ -11,7 +11,7 @@ const range = (n) => Array.from({ length: n }, (_, i) => i);
 const cellsOf = (rows) => rows.flatMap((r, i) => r.map((v, j) => [i, j, v]));
 /** Row labels to the left of the loom and column numbers above it. */
 function loomWords(id, F, names, o = {}) {
-  const left = F.cellAt(0, 0)[0] - F.c * 0.5 - 0.42;
+  const left = F.x - F.w / 2 - 0.45;
   return [
     ...names.map((s, r) => txt(`${id}-r${r}`, s, [left - (o.dx ?? 0), F.cellAt(r, 0)[1], F.z + 0.1], { h: 0.17, ink: r === F.n ? (o.newInk ?? 'gold') : 'chalk', ...(r === F.n && o.newFrom !== undefined ? { from: o.newFrom } : {}) })),
     ...range(F.m).map((j) => txt(`${id}-c${j}`, String(j), [F.cellAt(0, j)[0], F.top + 0.22, F.z + 0.1], { h: 0.16, ink: 'chalk' })),
@@ -37,7 +37,7 @@ const loomSet = set('lm', (l) => {
     ...proof('lm-pf', [3.25, -0.3, -0.2], SCHEME, { h: 0.16, froms: [0, 0, 1, 2], inks: inksFor(l, [4.4, 8.2, 12.0, 15.8], [0, 1, 2, 3]) }),
   ];
 }, (l, end) => [
-  lab('diag', 'thick weft: crossing n of row n', [LF.x + 1.6, LF.cellAt(1, 3)[1] + 0.3, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 8.8, 9.4, 15.4, 15.8) }),
+  lab('diag', 'thick weft: crossing n of row n', [LF.x + LF.w / 2 + 1.25, LF.cellAt(0, 3)[1] + 0.45, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 8.8, 9.4, 15.4, 15.8) }),
   lab('miss', 'the new thread differs from each row on the diagonal', [LF.x, LF.bottom - 0.35, 0.3], { tone: 'gold', size: 'xs', alpha: end(19.8) }),
 ]);
 
@@ -109,7 +109,16 @@ const fails = set('fa', (l) => {
 
 // ================================================ jars ===================================================================
 const SHELF_Y = GROUND + 1.0; const JX = [-4.6, -3.35, -2.1]; const RX = -0.7;
-const slips = (id, l, o = {}) => range(3).flatMap((i) => slip(`${id}${i}`, JX[i], SHELF_Y, 0.4, `${'abc'[i]}: ${V.showSlips(V.HOLDS[i])}`, { h: 0.15, ...o }));
+const slips = (id, l, o = {}) => range(3).flatMap((i) => slip(`${id}${i}`, JX[i], SHELF_Y, 0.34, `${'abc'[i]}: ${V.showSlips(V.HOLDS[i])}`, { h: 0.15, dy: -0.2, ...o }));
+/** Lettered stone tokens inside each jar: jar i holds a token for every jar j it holds (the relation taught). */
+const tokens = (id, holds = V.HOLDS) => holds.flatMap((row, i) => {
+  const js = row.map((v, j) => (v ? j : -1)).filter((j) => j >= 0); if (!js.length) return [];
+  const pts = js.map((j, k) => [JX[i] + (k - (js.length - 1) / 2) * 0.2, SHELF_Y + 0.13, 0.0]);
+  return [
+    { id: `${id}${i}`, kind: 'spheres', material: 'stone', channel: 2, tint: '#e2d8c4', points: pts, radius: 0.09, g: 14 * pts.length },
+    ...js.map((j, k) => txt(`${id}${i}l${k}`, 'abc'[j], [pts[k][0], pts[k][1] + 0.01, 0.15], { h: 0.13, ink: 'gold' })),
+  ];
+});
 const jarNames = (id) => range(3).map((i) => txt(`${id}${i}`, 'abc'[i], [JX[i], SHELF_Y + 0.98, 0], { h: 0.22, ink: 'gold' }));
 const memb = (b) => (b ? 1 : 0);
 const TBL = ['holds   a b c', ...range(3).map((i) => `${'abc'[i]}       ${V.HOLDS[i].map(memb).join(' ')}`), `R       ${V.R_ROW.map(memb).join(' ')}`, "R differs from every row"];
@@ -122,10 +131,11 @@ const jars = set('ja', (l) => [
   floor('ja-floor'),
   ...jarShelf('jash', JX, SHELF_Y),
   ...slips('jas', l),
+  ...tokens('jak'),
   ...jarNames('jan'),
   ...rJar('jar', RX),
   txt('ja-rn', 'R', [RX, SHELF_Y + 1.08, 0], { h: 0.24, ink: 'gold' }),
-  ...slip('jars', RX, SHELF_Y, 0.4, `R: ${V.showSlips(V.R_ROW)}`, { h: 0.15, ink: l >= 8.6 ? 'gold' : 'chalk', from: 1 }),
+  ...slip('jars', RX, SHELF_Y, 0.34, `R: ${V.showSlips(V.R_ROW)}`, { h: 0.15, dy: -0.2, ink: l >= 8.6 ? 'gold' : 'chalk', from: 1 }),
   ...proof('ja-pf', [1.7, -0.3, -0.2], TBL, { h: 0.16, froms: [0, 0, 0, 0, 1, 1], inks: TBL.map((_, i) => (i === 4 && l >= 8.6 ? 'gold' : 'chalk')) }),
   ...plate('ja-tl', 4.4, TALLY, { z: 0.6, h: 0.14, from: 2, inks: ['chalk', 'chalk', 'chalk', 'gold'] }),
 ], (l, end) => [
@@ -142,6 +152,7 @@ const separation = set('se', (l) => {
     floor('se-floor'),
     ...jarShelf('sesh', JX, SHELF_Y),
     ...jarNames('sen'),
+    ...tokens('sek'),
     txt('se-A', 'shelf A', [JX[0] - 0.75, SHELF_Y - 0.35, 0.4], { h: 0.18, ink: 'chalk' }),
     ...rJar('ser', RX + out * 0.35),
     txt('se-rn', 'Rₐ', [RX + out * 0.35, SHELF_Y + 1.08, 0], { h: 0.22, ink: 'gold' }),

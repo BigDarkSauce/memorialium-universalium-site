@@ -190,7 +190,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 8.4, say: 'Cohen, 1963: a model of the axioms where it fails.' },
         { at: 12.6, say: 'Independent: true in some models, false in others, as at gf09.' },
       ],
-      camera: phoned([at(0, [0.0, 0.5, 9.2], [0.0, -0.3, 0], 9.5), at(17, [0.3, 0.6, 8.9], [0.1, -0.3, 0], 9.5)], [[0, fr([-2.1, -1.0, 0], 4.6)]]),
+      camera: phoned([at(0, [0.0, 0.5, 9.2], [0.0, -0.3, 0], 9.5), at(17, [0.3, 0.6, 8.9], [0.1, -0.3, 0], 9.5)], cuts([[0, fr([3.05, 0.03, 0], 3.0)], [5.1, fr([-3.4, -0.85, 0], 3.2)], [9.1, fr([-0.8, -0.85, 0], 3.2)], [13.3, fr([3.0, -0.86, 0], 3.0)]])),
       shots: [{ at: 0.4, ...first }, step(4.4), step(8.4)],
     },
     {
@@ -204,7 +204,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 12.9, say: 'Two injections, one each way, make a bijection.', concept: 'Schröder-Bernstein' },
         { at: 15.4, say: 'Two dives: the path of stones, and the jar nobody names.' },
       ],
-      camera: phoned([at(0, [0.0, 0.6, 9.4], [0.0, -0.2, 0], 10), at(19, [0.2, 0.7, 9.1], [0.0, -0.2, 0], 10)], cuts([[0, fr([-2.64, 0, 0], 3.9)], [8.5, fr([2.56, 0, 0], 3.9)]])),
+      camera: phoned([at(0, [0.0, 0.6, 9.4], [0.0, -0.2, 0], 10), at(19, [0.2, 0.7, 9.1], [0.0, -0.2, 0], 10)], cuts([[0, fr([-2.6, -0.1, 0], 3.6)], [8.6, fr([2.6, -0.1, 0], 3.6)]])),
       shots: [{ at: 0.4, ...first }],
     },
     {

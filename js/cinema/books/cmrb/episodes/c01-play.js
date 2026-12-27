@@ -14,7 +14,7 @@
  *   your-lanterns  the hold: slide the expectation over the embers; Figure and Ground
  */
 import { indexOf, part } from '../../../dive-kit.js';
-import { cam, shots } from './c01-kit.js';
+import { cam, shots, phonedAt } from './c01-kit.js';
 import * as V from './c01-values.js';
 
 const { f3 } = V;
@@ -35,7 +35,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: `Shunting cells keep ratios ${f3(R[0].ratios[0])}, ${f3(R[0].ratios[1])}, 1 in dim and bright light.` },
         { at: 21.4, say: 'The missing paradigm: autonomous adaptive intelligence. No teacher but the world.', concept: 'autonomous adaptive intelligence' },
       ],
-      camera: [cam(0, [0.0, 0.6, 9.6], [0, 0.1, 0], 10.5), cam(13, [-0.6, 0.4, 9.2], [-0.3, -0.2, 0], 10.5), cam(26, [0.4, 0.6, 9.6], [0.2, 0.1, 0], 10.5)],
+      camera: phonedAt([cam(0, [0.0, 0.6, 9.6], [0, 0.1, 0], 10.5), cam(13, [-0.6, 0.4, 9.2], [-0.3, -0.2, 0], 10.5), cam(26, [0.4, 0.6, 9.6], [0.2, 0.1, 0], 10.5)], [[0, [-2.75, 1.05, -0.6], 4.4], [4.6, [0, 0.8, -0.5], 9.4], [8.8, [-1.5, -0.9, 0.2], 5.8], [17.2, [0, -0.55, 0.5], 4.8]]),
       shots: shots(6),
       model: { text: 'our reflectances 0.2, 0.4, 0.8; shunting A = B = 1; switch threshold 0.5', up: 0.86 },
     },
@@ -49,9 +49,9 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: `Bipoles fire only between ends: rows ${V.THREAD.spans[0][0] + 1} to ${V.THREAD.spans[0][1] + 1}, never beyond.` },
         { at: 21.4, say: 'The Dalmatian appears as invisible boundaries join splotches in the snow.' },
       ],
-      camera: [cam(1.6, [0.0, 0.5, 9.8], [0, 0.2, 0], 11), cam(13, [-0.8, 0.4, 9.0], [-0.8, 0.2, 0], 10.5), cam(26, [0.8, 0.5, 9.4], [0.6, 0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.5, 9.8], [0, 0.2, 0], 11), cam(13, [-0.8, 0.4, 9.0], [-0.8, 0.2, 0], 10.5), cam(26, [0.8, 0.5, 9.4], [0.6, 0.2, 0], 10.5)], [[0, [0, 0.5, -0.5], 10], [8.8, [-3.3, 0.55, -0.5], 4.0], [13.0, [-1.7, 0.7, -0.5], 6.2], [17.2, [-3.3, 0.35, -0.5], 4.2], [21.4, [3.3, 0.6, -0.5], 4.0]]),
       shots: shots(6),
-      model: { text: 'our toy bipoles: each flank reaches one row (boundary.js AND rule)', up: 0.86 },
+      model: { text: 'our toy bipoles: each flank reaches one row (it fires only when both flanks see the edge)', up: 0.86 },
     },
     {
       id: 'clay', dur: 26, title: 'Clay pressed only where it matches',
@@ -63,7 +63,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'Expectations focus attention; mismatched features are suppressed, not learned.' },
         { at: 21.4, say: 'A surprise must still capture attention: the bell swings us round.' },
       ],
-      camera: [cam(1.6, [0.0, 0.6, 9.6], [0, 0.1, 0], 10.5), cam(13, [0.6, 0.5, 9.0], [0.4, 0.0, 0], 10), cam(26, [0.0, 0.7, 9.8], [0, 0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.6], [0, 0.1, 0], 10.5), cam(13, [0.6, 0.5, 9.0], [0.4, 0.0, 0], 10), cam(26, [0.0, 0.7, 9.8], [0, 0.2, 0], 10.5)], [[0, [0.6, 0.4, -0.6], 10.5], [8.8, [-3.6, 0.3, -0.6], 3.6], [13.0, [2.0, 0.0, -0.6], 5.0], [21.4, [2.9, 0.0, -0.4], 5.4]]),
       shots: shots(6),
       model: { text: `our toy: ART 1 on our letters A–H, vigilance ${V.RHO}, three epochs`, up: 0.86 },
     },
@@ -77,7 +77,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'Two against one: a prime cannot fire a cell; a match can.' },
         { at: 21.4, say: 'Some lanterns glow in a sealed cellar: resonant, yet unconscious.' },
       ],
-      camera: [cam(1.6, [0.0, 0.4, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.0, 0.8, 9.2], [0, 0.1, 0], 10.5), cam(26, [0.6, 0.5, 9.6], [0.4, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.4, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.0, 0.8, 9.2], [0, 0.1, 0], 10.5), cam(26, [0.6, 0.5, 9.6], [0.4, 0.0, 0], 10.5)], [[0, [-0.3, 0.2, 0], 8.4], [13.0, [0, 1.9, -0.4], 4.8], [17.2, [-0.3, 0.2, 0], 8.4], [21.4, [0.2, 0.0, 0], 10.4]]),
       shots: shots(6),
       model: { text: 'the chapter\'s counting values A = 0.5, B = C = 1; x at the first instant', up: 0.86 },
     },
@@ -91,7 +91,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'Complementary computing: What and Where, form and motion, where and how fast.', concept: 'complementary computing' },
         { at: 21.4, say: 'Laminar computing: six layers weave feedforward, feedback, bottom-up, top-down.' },
       ],
-      camera: [cam(1.6, [0.0, 0.8, 9.8], [0, 0.1, 0], 10.5), cam(13, [-0.6, 0.6, 9.2], [-0.4, 0.0, 0], 10.5), cam(26, [0.6, 0.8, 9.6], [0.5, 0.2, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.8], [0, 0.1, 0], 10.5), cam(13, [-0.6, 0.6, 9.2], [-0.4, 0.0, 0], 10.5), cam(26, [0.6, 0.8, 9.6], [0.5, 0.2, 0], 10.5)], [[0, [-2.1, 0.4, -0.3], 5.4], [8.8, [1.45, -0.1, -0.4], 3.8], [17.2, [1.8, -0.8, 0], 4.6], [21.4, [4.5, 0.1, -0.9], 3.4]]),
       shots: shots(6),
       model: { text: `our toy edge: contrast ±0.6, threshold ${V.GAMMA}`, up: 0.86 },
     },
@@ -105,7 +105,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: `Motor maps subtract: at a match T − P = ${V.VAM_MATCH.join(', ')}. Nothing resonates.` },
         { at: 21.4, say: 'The Hard Problem: why anything is felt. The book proposes resonance.', concept: 'the Hard Problem' },
       ],
-      camera: [cam(1.6, [0.0, 0.6, 9.8], [0, 0.2, 0], 11), cam(13, [0.4, 0.2, 9.4], [0.2, -0.2, 0], 10.5), cam(26, [0.0, 0.6, 9.8], [0, 0.2, 0], 11)],
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.2, 0], 11), cam(13, [0.4, 0.2, 9.4], [0.2, -0.2, 0], 10.5), cam(26, [0.0, 0.6, 9.8], [0, 0.2, 0], 11)], [[0, [0, 1.1, -0.3], 5.6], [4.6, [-0.95, 1.4, -0.3], 3.6], [8.8, [0, 0.9, -0.3], 5.6], [13.0, [0, -1.1, -0.3], 4.0], [17.2, [-2.3, 1.0, 0], 5.2]]),
       shots: shots(6),
     },
     {
@@ -118,9 +118,9 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'Laws make modules; modules make a modal architecture for each sense.' },
         { at: 21.4, say: 'The method: from behaviour to mechanism, then embed it in larger models.' },
       ],
-      camera: [cam(1.6, [0.0, 0.6, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 0.7, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 0.7, 9.8], [0, 0.1, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 0.7, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 0.7, 9.8], [0, 0.1, 0], 10.5)], [[0, [0, 0.2, 0], 10], [4.6, [-3.75, -0.7, 0], 3.4], [8.8, [-0.15, -0.8, 0], 3.6], [13.0, [3.5, -0.5, -0.2], 3.4], [17.2, [0, 2.15, -0.7], 4.6], [21.4, [0, 2.15, -0.7], 4.8]]),
       shots: shots(6),
-      model: { text: 'STM A = B = 1, inputs 2, 4, 8; MTM the ch01.M case I = 0.5, J = 1; LTM rate 1 for 2 units', up: 0.86 },
+      model: { text: 'STM A = B = 1, inputs 2, 4, 8; MTM our case I = 0.5, J = 1; LTM rate 1 for 2 units', up: 0.86 },
     },
     {
       id: 'staircase', dur: 30, title: 'A staircase through the palace',
@@ -133,7 +133,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'Action, speech and feeling: bells, rung from below and above.' },
         { at: 25.6, say: 'Prefrontal, timing, maps, the code: graded hourglasses. Then back to the world.' },
       ],
-      camera: [cam(1.6, [0.0, 1.0, 11.2], [0, 0.4, 0], 12), cam(15, [0.6, 1.4, 10.6], [0.4, 0.6, 0], 12), cam(30, [0.0, 1.2, 11.2], [0, 0.5, 0], 12)],
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 11.2], [0, 0.4, 0], 12), cam(15, [0.6, 1.4, 10.6], [0.4, 0.6, 0], 12), cam(30, [0.0, 1.2, 11.2], [0, 0.5, 0], 12)], [[0, [0, 0.2, 0], 11], [4.6, [-3.94, -0.94, -0.2], 3.6], [8.8, [-2.40, -0.72, -0.2], 3.6], [13.0, [-1.08, -0.49, -0.2], 3.6], [17.2, [0.68, -0.12, -0.2], 3.6], [21.4, [2.44, 0.10, -0.2], 3.6], [25.6, [3.98, 0.40, -0.2], 3.6]]),
       shots: shots(7),
     },
     {
@@ -145,7 +145,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 13.4, say: 'Figure: so a lit lantern is a seen thing, and a fact?' },
         { at: 16.8, say: 'Ground: lit by meeting, true only when it meets the world. Next: c02.' },
       ],
-      camera: [cam(1.6, [0.0, 0.5, 9.8], [0, 0.0, 0], 10.5), cam(9.6, [1.7, 0.5, 10.4], [1.7, 0.0, 0], 11.5), cam(14, [1.7, 0.5, 10.4], [1.7, 0.0, 0], 11.5), cam(22, [0.0, 0.5, 9.9], [0, 0.0, 0], 10.5)],
+      camera: phonedAt([cam(1.6, [0.0, 0.5, 9.8], [0, 0.0, 0], 10.5), cam(9.6, [1.7, 0.5, 10.4], [1.7, 0.0, 0], 11.5), cam(14, [1.7, 0.5, 10.4], [1.7, 0.0, 0], 11.5), cam(22, [0.0, 0.5, 9.9], [0, 0.0, 0], 10.5)], [[0, [-0.3, 0.3, 0], 8.4], [4.4, [0, 2.0, -0.6], 4.8], [8.4, [-0.3, 0.3, 0], 8.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.6, dur: 1.0, stagger: 0.2 }, { at: 13.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'the chapter\'s counting values A = 0.5, B = C = 1; our row of eight embers', up: 0.86 },
       hold: { at: 11.2, id: 'lanterns' },

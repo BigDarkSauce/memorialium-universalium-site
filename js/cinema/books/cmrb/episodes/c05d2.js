@@ -77,7 +77,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(2, [0.3, 0.6, 8.4], [0.0, 0.3, 0], 8), cam(26, [-0.3, 0.8, 8.0], [0.0, 0.3, 0], 8)],
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.6, dur: 1.6, stagger: 0.3 }, { at: 14.0, dur: 1.6, stagger: 0.3 }, { at: 18.4, dur: 1.6, stagger: 0.3 }],
-      model: { text: 'our square-law loop (boundary.js ccLoop)', up: 0.86 },
+      model: { text: 'our square-law loop: each pass squares and renormalises', up: 0.86 },
     },
     {
       id: 'invisible-groupings', dur: 30, title: 'Snow leopard spots joined by frost threads',

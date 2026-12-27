@@ -87,13 +87,13 @@ const dominoes = set('do', (l) => {
   const hand = D0 - 1.3 + 1.2 * ease((l - 5.2) / 0.8) - 1.0 * ease((l - 6.4) / 0.8);
   return [
     floor('do-floor'), ...row,
+    // every domino numbered on the floor just in front of its foot (text bodies: a phone frames the group the caption follows)
+    ...Array.from({ length: DN }, (_, k) => ({ id: `do-n${k}`, kind: 'text', text: String(k), pos: [D0 + k * DSTEP, FLOOR_Y + 0.15, 0.25 + 0.15], height: 0.2, font: 'mono', material: k === 0 ? 'gold' : 'chalk', channel: 3, g: 30 })),
     { id: 'do-push', float: 'the push that starts the row: a rod pressed against the first domino', kind: 'bar', material: 'brass', channel: 2, a: [hand - 0.8, FLOOR_Y + 0.85, 0], b: [hand, FLOOR_Y + 0.85, 0], thick: 0.04, g: 90, alpha: win(l, 4.6, 5.0, 7.2, 7.8) },
     { id: 'do-dots', kind: 'spheres', material: 'glass', channel: 2, points: Array.from({ length: 18 }, (_, j) => horizon(j)), radius: 0.06, g: 120, from: 1 },
     ...wordSlate('do-sl', [0.4, 1.95, -0.6], pad(['base:  P(0)', 'step:  P(n) ⇒ P(n+1), for any n', 'so:    P(n) for every n']).map((text, i) => ({ text, alpha: win(l, 1.0 + i * 1.6, 1.6 + i * 1.6) })), { lit: l > 18.4 ? 2 : l > 5 ? 1 : 0, ink: 'chalk' }),
   ];
 }, (l, end) => [
-  ...Array.from({ length: DN }, (_, k) => lab(`k${k}`, String(k), [D0 + k * DSTEP, FLOOR_Y - 0.3, 0.6], { tone: k === 0 ? 'gold' : 'dim', size: 'xs', alpha: k < 5 ? end(2.0 + k * 0.1) * (1 - win(l, 9.6, 10.0)) : k < 11 ? win(l, 10.2, 10.7, 13.8, 14.2) : end(14.6) })),
-  // the numbers travel with the wave in three groups, as a phone follows it (gf02-play.js dominoes): 0-4, 5-10, 11-13
   lab('pu', 'the base: push domino 0', [D0, FLOOR_Y + 1.5, 0.3], { tone: 'gold', size: 'sm', alpha: win(l, 5.2, 5.8, 9.4, 9.8) }),
   lab('hz', 'and on past every row we could set up', [D0 + DN * DSTEP + 1.4, FLOOR_Y + 1.0, 0], { tone: 'light', size: 'xs', alpha: end(14.6) }),
 ]);
