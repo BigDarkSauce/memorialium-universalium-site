@@ -3,7 +3,7 @@
  * derives grains and solid bodies). Heights, levels and shares move by js/core/cmrb (wm, c17-wm); every printed number comes
  * from ./c17-values.js.
  */
-import { set, lab, win, ease, txt, floor, FLOOR_Y, candle, bell, jar, cake, stoneStep, board, strike, clamp01, ids, wickY } from './c17-kit.js';
+import { ownSet as set, lab, win, ease, txt, floor, FLOOR_Y, candle, bellFramed as bell, jarHollow as jar, cakeOn as cake, stoneStep, boardUp as board, strike, clamp01, ids, wickY, rod, FT } from './c17-kit.js';
 import * as V from './c17-values.js';
 
 const { f3, f4, list } = V;
@@ -31,11 +31,11 @@ const candles = set('cd', (l) => {
     out.push({ id: `cd-rs${k}`, ...txt(`stored ${f3(V.RO_STORED[k])}`, [cx, FLOOR_Y + 0.2, 0.45], { h: 0.14, ink: 'chalk', from: 4 }) });
     out.push({ id: `cd-rl${k}`, ...txt(`read ${f3(V.RO.levels[k])}`, [cx, wickY(V.RO_STORED[k], 3) + 0.75, 0.3], { h: 0.16, ink: 'gold', from: 5 }) });
   });
-  out.push(...bell('cd-bell', [-2.2, 2.25, -0.4], { y1: 1.5, swing: Math.sin(l * 9) * (RING.reduce((s, r) => s + win(l, r, r + 0.2, r + 0.6, r + 1.0), 0)), from: 4 }));
+  out.push(...bell('cd-bell', [-2.2, 2.35, -1.0], { swing: Math.sin(l * 9) * (RING.reduce((s, r) => s + win(l, r, r + 0.2, r + 0.6, r + 1.0), 0)), from: 4 }));
   out.push(...board('cd-eq', [3.0, 0.9, -0.4], [
-    'dx_i/dt = −A·x_i',
-    '  + (B − x_i)(I_i + f(x_i))',
-    '  − x_i · Σ_k≠i (I_k + f(x_k))',
+    'dxᵢ/dt = −A·xᵢ',
+    '  + (B − xᵢ)(Iᵢ + f(xᵢ))',
+    '  − xᵢ · Σ(k≠i) (Iₖ + f(xₖ))',
     'decay · excitation capped at B',
     'shunting off-surround: divides',
   ], { h: 0.19, froms: [2, 2, 2, 2, 2], from: 2, to: 3 }));
@@ -75,7 +75,8 @@ const LETTERS = ['M', 'Y', 'S', 'E', 'L', 'F'];
 const jars = set('jr', (l) => {
   const sh = ease((l - 13.6) / 2.0); const lv = lerpA(V.MY_BEFORE, V.MY_AFTER, sh);
   const out = [floor('jr-floor'),
-    { id: 'jr-tray', kind: 'slab', material: 'brass', channel: 1, tint: '#7a5a2a', pos: [-2.05, TRAY_Y - 0.06, 0], size: [5.4, 0.1, 1.2], g: 120 }];
+    { id: 'jr-tray', kind: 'slab', material: 'brass', channel: 1, tint: '#7a5a2a', pos: [-2.05, TRAY_Y - 0.05, 0], size: [5.4, 0.1, 1.2], g: 120 },
+    ...[-4.4, 0.3].map((x, i) => ({ id: `jr-trestle-${'LR'[i]}`, kind: 'slab', material: 'wood', channel: 1, pos: [x, (TRAY_Y - 0.1 + FT) / 2, 0], size: [0.3, TRAY_Y - 0.1 - FT, 1.0], g: 40 }))];
   for (let i = 0; i < 6; i += 1) {
     const on = i < 2 ? 1 : clamp01((l - 13.4) / 1.0);
     out.push(...jar(`jr-j${i}`, JX(i), TRAY_Y, LEV(lv[i]), { H: 1.6, alpha: on, ...(i < 2 ? {} : { from: 3 }) }));
@@ -87,25 +88,27 @@ const jars = set('jr', (l) => {
   const T = (k) => V.T_BEFORE[k] + (V.T_AFTER[k] - V.T_BEFORE[k]) * sh;
   ['MY', 'SELF', 'MYSELF'].forEach((k, i) => {
     const x = -3.6 + i * 1.6;
-    out.push({ id: `jr-c${i}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.08 + 0.5 * T(k), points: [[x, 1.7, -0.4]], g: 40, from: 1 });
-    out.push({ id: `jr-cn${i}`, ...txt(k, [x, 1.0, 0.0], { h: 0.18, ink: 'chalk', from: 1 }) });
+    const r = 0.08 + 0.5 * T(k);
+    out.push({ id: `jr-lamp${i}-ball`, kind: 'spheres', material: 'gold', channel: 3, radius: r, points: [[x, 1.7, -1.0]], g: 40, from: 1 });
+    out.push(...rod(`jr-lamp${i}`, [x, 1.7 - r, -1.0], { from: 1 }));
+    out.push({ id: `jr-cn${i}`, ...txt(k, [x + 0.12, 0.95, -0.9], { h: 0.18, ink: 'chalk', align: 'left', from: 1 }) });
   });
-  out.push(...board('jr-fl', [2.75, 0.7, -0.3], [
-    'chunk input  T_j = Σ x_i · z_ij',
-    'shunt every x_i → w·x_i',
-    '⇒  T_j → w · T_j  (w comes out)',
-    '⇒  T_j / T_k unchanged',
+  out.push(...board('jr-fl', [3.1, 0.7, -0.3], [
+    'chunk input  Tⱼ = Σ xᵢ · zᵢⱼ',
+    'shunt every xᵢ → w·xᵢ',
+    '⇒  Tⱼ → w · Tⱼ  (w comes out)',
+    '⇒  Tⱼ / Tₖ unchanged',
   ], { h: 0.18, froms: [3, 3, 3, 3], from: 3, to: 4 }));
-  out.push(...board('jr-ra', [2.75, 0.7, -0.3], [
-    `T_A/T_B = ${f3(V.TA)}/${f3(V.TB)} = ${f4(V.TA / V.TB)}`,
+  out.push(...board('jr-ra', [3.1, 0.7, -0.3], [
+    `T(A)/T(B) = ${f3(V.TA)}/${f3(V.TB)} = ${f4(V.TA / V.TB)}`,
     `halved:  ${f3(V.TA2)}/${f3(V.TB2)} = ${f4(V.TA2 / V.TB2)}`,
   ], { h: 0.18, from: 4, to: 5 }));
-  out.push(...board('jr-tb', [2.75, 0.7, -0.3], [
+  out.push(...board('jr-tb', [3.1, 0.7, -0.3], [
     `before: MY ${f3(V.T_BEFORE.MY)}  SELF ${f3(V.T_BEFORE.SELF)}  MYSELF ${f3(V.T_BEFORE.MYSELF)}`,
     `after:  MY ${f3(V.T_AFTER.MY)}  SELF ${f3(V.T_AFTER.SELF)}  MYSELF ${f3(V.T_AFTER.MYSELF)}`,
     'M : Y stays 3 : 2; MY\'s weights never move',
   ], { h: 0.16, from: 5, to: 6 }));
-  out.push(...board('jr-nm', [2.75, 0.7, -0.3], [
+  out.push(...board('jr-nm', [3.1, 0.7, -0.3], [
     'normalization: the total stays bounded',
     'one circuit has both (1973):',
     'recurrent shunting on-centre off-surround',
@@ -114,12 +117,12 @@ const jars = set('jr', (l) => {
 }, (l, end) => [
   lab('my', 'MY: learned; it drives its chunk', [-3.7, 0.9, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 9.0) }),
   lab('rule', 'smaller, but in the same proportions', [-2.0, 0.95, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 15.6, 16.2, 20.8, 21.4) }),
-  lab('pupil', 'the pupil widens with load (Kahneman and Beatty 1966)', [-2.0, 2.75, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 25.2, 25.8) }),
+  lab('pupil', 'the pupil widens with load (Kahneman and Beatty 1966)', [-2.0, 3.05, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 25.2, 25.8) }),
   lab('brk', 'water flows between jars; activities are divided by inhibition', [-2.0, 2.55, 0.2], { tone: 'dim', size: 'xs', alpha: end(25.6) }),
 ]);
 
 // =============================================== cake =====================================================================
-const CC = [-2.3, -0.9, 0];
+const CC = [-2.6, -0.9, 0];
 /** Guests seated at local time l: 1 until 5.0, then 2, 3 by 7.4, 4, and 5 from 9.4. */
 const guests = (l) => (l < 5.2 ? 1 : l < 6.4 ? 2 : l < 7.6 ? 3 : l < 9.0 ? 4 : 5);
 const cakeScene = set('ck', (l) => {
@@ -128,34 +131,38 @@ const cakeScene = set('ck', (l) => {
   const out = [floor('ck-floor'), ...pieces];
   if (n === 5) mids.forEach((m, i) => out.push({ id: `ck-v${i}`, ...txt(f4(shares[i]), [m[0], m[1] + 0.06, m[2] + 0.1], { h: 0.2, ink: 'chalk', from: 5 }) }));
   mids.forEach((m, i) => out.push({ id: `ck-g${i}`, ...txt(String(i + 1), [m[0] * 1 + (m[0] - CC[0]) * 0.75, CC[1] - 0.3, m[2] + (m[2] - CC[2]) * 0.75 + 0.2], { h: 0.18, ink: 'chalk', from: 1 }) }));
-  out.push(...board('ck-tb', [2.6, 0.0, -0.4], [
+  out.push(...board('ck-tb', [3.15, 0.0, -0.4], [
     'guest 1:  1',
-    'guest 2:  w,  1 − w',
-    'guest 3:  w²,  w(1 − w),  1 − w',
-    'guest 4:  w³,  w²(1 − w),  w(1 − w),  1 − w',
-    'guest n:  x₁ = w^(n−1),  x_i = w^(n−i)(1 − w)',
+    'guest 2: w, 1 − w',
+    'guest 3: w², w(1 − w), 1 − w',
+    'guest 4: w³, w²(1 − w), w(1 − w), 1 − w',
+    'guest n: x₁ = wⁿ⁻¹, xᵢ = wⁿ⁻ⁱ(1 − w)',
   ], { h: 0.17, froms: [1, 1, 1, 1, 2], from: 1, to: 3 }));
-  out.push(...board('ck-pr', [2.6, 0.0, -0.4], [
-    'two:   x₁ > x₂  ⇔  w > 1 − w  ⇔  w > 1/2',
-    'three: w² > w(1 − w)  ⇔  w > 1 − w   (÷ w)',
-    '       w(1 − w) < 1 − w  ⇔  w < 1   (÷ (1 − w))',
-    'so  x₁ > x₂ < x₃ < … < x_n : a bow, lowest at 2',
-  ], { h: 0.17, froms: [3, 4, 4, 4], from: 3, to: 5 }));
-  out.push(...board('ck-nv', [2.6, 0.0, -0.4], [
-    `w = 0.6, n = 5:  ${list(V.CAKE, f4)}`,
-    `sum ${f4(V.CAKE.reduce((a, b) => a + b, 0))}`,
-    `recall, largest first:  ${V.CAKE_ORDER.join(', ')}`,
-    `w = 0.4: ${list(V.RECENCY, f4)} (recency)`,
-  ], { h: 0.16, froms: [5, 5, 6, 6], from: 5, to: 7 }));
+  out.push(...board('ck-pr', [3.15, 0.0, -0.4], [
+    'two: x₁ > x₂ ⇔ w > 1 − w ⇔ w > 1/2',
+    'three: w² > w(1 − w) ⇔ w > 1 − w (÷ w)',
+    '  w(1 − w) < 1 − w ⇔ w < 1 (÷ (1 − w))',
+    'so x₁ > x₂ < x₃ < … < xₙ:',
+    'a bow, lowest at 2',
+  ], { h: 0.17, froms: [3, 4, 4, 4, 4], from: 3, to: 5 }));
+  out.push(...board('ck-nv', [3.15, 0.0, -0.4], [
+    'w = 0.6, n = 5:',
+    `${list(V.CAKE.slice(0, 3), f4)},`,
+    `${list(V.CAKE.slice(3), f4)}; sum ${f4(V.CAKE.reduce((a, b) => a + b, 0))}`,
+    'recall, largest first:',
+    `${V.CAKE_ORDER.join(', ')}`,
+    'w = 0.4 (recency):',
+    `${list(V.RECENCY, f4)}`,
+  ], { h: 0.16, froms: [5, 5, 5, 6, 6, 6, 6], from: 5, to: 7 }));
   const sl = `printed: (1−w)²(1−w)w = ${f4(V.ROW4.printed[1])}`;
-  out.push(...board('ck-sl', [2.6, 0.0, -0.4], [
+  out.push(...board('ck-sl', [3.15, 0.0, -0.4], [
     sl,
     `corrected: w²(1−w) = ${f4(V.ROW4.corrected[1])}`,
     `row sums: ${f4(V.ROW4.printedSum)} against ${f4(V.ROW4.correctedSum)}`,
-    `Fig 12.40: denominator S_(k−1); printed θ_k`,
+    `Fig 12.40: denominator Sₖ₋₁; printed θₖ`,
     `gives total ${f3(V.F40_PRINTED.total)} for path ${f3(V.F40.path)}`,
   ], { h: 0.16, inks: ['rust', 'gold', 'gold', 'chalk', 'chalk'], from: 7 }));
-  out.push({ id: 'ck-x', ...strike('ck-x', [2.6, 0.0 + 2 * 0.16 * 1.6, -0.4 + 0.07 + 0.13], sl, 0.16, { from: 7 }) });
+  out.push({ id: 'ck-strike-bar', ...strike('ck-x', [3.15, 0.0 + 2 * 0.16 * 1.6, -0.4 + 0.07 - 0.034], sl, 0.16, { from: 7 }) });
   return out;
 }, (l, end) => [
   lab('w', 'each seated share × w', [CC[0], 1.35, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.4, 6.0, 8.6, 9.2) }),
@@ -182,22 +189,22 @@ const spans = set('sp', (l) => {
     ...stonesOf('sp-d', V.G9, { from: 4, to: 5 }),
     ...stonesOf('sp-e', V.RESTORFF, { from: 5, caps: V.RESTORFF.map((_, i) => (i === 4 ? 1 : 0)) }),
   ];
-  out.push(...board('sp-nb', [2.8, 0.5, -0.3], [
-    'neighbours: x_i / x_(i+1) = u_i·w_(i+1) / u_(i+1)',
+  out.push(...board('sp-nb', [3.2, 0.5, -0.3], [
+    'neighbours: xᵢ / xᵢ₊₁ = uᵢ·wᵢ₊₁ / uᵢ₊₁',
     ...V.NB.map((p) => `${p.i},${p.i + 1}:  ${f4(p.left)} ${p.primacy ? '>' : '<'} ${f4(p.right)}  ${p.primacy ? 'primacy' : 'recency'}`),
   ], { h: 0.16, from: 2, to: 3 }));
-  out.push(...board('sp-sp', [2.8, 0.5, -0.3], [
+  out.push(...board('sp-sp', [3.2, 0.5, -0.3], [
     `transient span (bottom-up): ${V.TMS}`,
     `immediate span (with a chunk's support): ${V.IMS}`,
     `totals at 7: ${f3(V.TOT_TD)} with support, ${f3(V.TOT_BU)} without`,
     `the eighth breaks it: … ${list(V.G8_TD.slice(6))}`,
   ], { h: 0.16, from: 3, to: 4 }));
-  out.push(...board('sp-rs', [2.8, 0.5, -0.3], [
+  out.push(...board('sp-rs', [3.2, 0.5, -0.3], [
     'item 5 given 1.5× attention:',
     `stored ${f3(V.RESTORFF[4])} among ${f3(V.RESTORFF[3])} and ${f3(V.RESTORFF[5])}`,
     'a local peak: recalled early and well',
   ], { h: 0.16, from: 5, to: 6 }));
-  out.push(...board('sp-nm', [2.8, 0.5, -0.3], [
+  out.push(...board('sp-nm', [3.2, 0.5, -0.3], [
     'rank cells, repeats, number:',
     'a parietal number line',
     '(go deeper)',

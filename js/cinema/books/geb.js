@@ -4,3 +4,4 @@ export { BOARDS, STATIONS, stationById, conceptIndex } from '../catalog.js';
 export { EPISODES, episodeIdOf } from '../episodes/index.js';
 export { castOf } from '../casts.js';
 export { PALETTES, paletteOf } from '../palettes.js';
+export { PALACE } from '../../core/cinema/palaces/braid.js';

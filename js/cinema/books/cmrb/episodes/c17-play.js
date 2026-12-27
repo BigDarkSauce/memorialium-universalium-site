@@ -13,11 +13,25 @@
  *   your-cake  the hold: slice the cake yourself; Figure and Ground
  */
 import { indexOf, part } from '../../../dive-kit.js';
-import { cam } from './c17-kit.js';
+import { cam, phoned } from './c17-kit.js';
 import * as V from './c17-values.js';
 
 const { f3, f4, list, heardText } = V;
-const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
+const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => phoned({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) }, PHONE[s.id])) });
+/**
+ * What a phone shows, caption by caption: 'o' the scene's objects (O), 's' its slate (S), each whole and legible at 390 px
+ * (slate letters at least 9 px: height x 390 / span). O and S are [look, span] in world units.
+ */
+const PHONE = {
+  candles: { O: [[-2.2, 0.2, 0], 5.7], S: [[3.0, 0.9, -0.4], 4.7], plan: ['o', 'o', 's', 'o', 'o', 's', 'o'] },
+  jars: { O: [[-2.05, 0.0, 0], 5.9], S: [[3.1, 0.7, -0.3], 4.9], plan: ['o', 'o', 'o', 'o', 'o', 's', 'o'] },
+  cake: { O: [[-2.6, -0.8, 0], 6.0], S: [[3.15, 0.0, -0.4], 5.0], plan: ['o', 'o', 's', 's', 'o', 'o', 'o', 's'] },
+  spans: { O: [[-1.9, -0.8, 0], 6.0], S: [[3.2, 0.5, -0.3], 5.6], plan: ['o', 'o', 's', 'o', 'o', 'o', 'o'] },
+  bowls: { O: [[-1.75, 0.3, 0], 6.1], S: [[3.8, 0.5, -0.4], 4.9], plan: ['o', 's', 's', 'o', 'o', 'o', 'o'] },
+  stencil: { O: [[-1.4, 0.0, 0], 5.7], S: [[3.4, 0.5, -0.4], 4.8], plan: ['o', 'o', 'o', 'o', 'o', 'o'] },
+  runner: { O: [[-1.3, -0.6, 0], 6.2], S: [[3.8, 0.6, -0.4], 4.2], plan: ['o', 'o', 'o', 'o', 's', 'o'] },
+  'your-cake': { O: [[-2.6, 0.0, -0.8], 6.6], S: [[-2.6, 0.0, -0.8], 6.6], plan: ['o', 'o', 'o', 'o', 'o'] },
+};
 const SH = [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }, { at: 30.0, dur: 1.0, stagger: 0.2 }];
 export const shots = (n) => SH.slice(0, n);
 
@@ -46,21 +60,21 @@ export const PLAY = Object.freeze(keyed({
         { at: 0.4, say: 'Storing a list is pointless unless its chunks can be learned stably.', concept: 'LTM Invariance Principle' },
         { at: 4.6, say: 'MY is already learned. MYSELF arrives: must S, E, L, F erode MY?' },
         { at: 8.8, say: 'The rule: new items may shrink old activities, never change their ratios.' },
-        { at: 13.0, say: 'Chunk input T_j = Σ x_i·z_ij; a common shunt w gives w·T_j.' },
-        { at: 17.2, say: `Ratios survive: T_A/T_B = ${f4(V.TA / V.TB)} before, ${f4(V.TA2 / V.TB2)} after halving.` },
+        { at: 13.0, say: 'Chunk input Tⱼ = Σ xᵢ·zᵢⱼ; a common shunt w gives w·Tⱼ.' },
+        { at: 17.2, say: `Ratios survive: T(A)/T(B) = ${f4(V.TA / V.TB)} before, ${f4(V.TA2 / V.TB2)} after halving.` },
         { at: 21.4, say: `After SELF: MY ${f3(V.T_BEFORE.MY)} → ${f3(V.T_AFTER.MY)}, MYSELF holds ${f3(V.T_AFTER.MYSELF)}: longer chunks can win.` },
         { at: 25.0, say: 'Normalization: a bounded total, so each new item takes a share.' },
       ],
       camera: [cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(14, [0.3, 1.2, 9.2], [0.2, 0.0, 0], 10), cam(28, [0.0, 1.2, 9.8], [0, 0.0, 0], 10)],
       shots: shots(7),
-      model: { text: 'our toy: weights z_A = (0.7, 0.3), z_B = (0.2, 0.8); a common shunt w = 0.5', up: 0.86 },
+      model: { text: 'our toy: weights z(A) = (0.7, 0.3), z(B) = (0.2, 0.8); a common shunt w = 0.5', up: 0.86 },
     },
     {
       id: 'cake', dur: 34, title: 'A cake re-sliced for each guest',
       beats: [
         { at: 0.4, say: 'Shunt, then normalize: each arrival keeps w of every seated share.', concept: 'primacy, recency and bowed gradients' },
         { at: 4.6, say: 'First guest: 1. Second: w, 1−w. Third: w², w(1−w), 1−w.' },
-        { at: 8.8, say: 'After n guests: x₁ = w^(n−1), x_i = w^(n−i)(1 − w).' },
+        { at: 8.8, say: 'After n guests: x₁ = wⁿ⁻¹, xᵢ = wⁿ⁻ⁱ(1 − w).' },
         { at: 13.0, say: 'Two guests are in primacy order iff w > 1−w: w > 1/2.' },
         { at: 17.2, say: 'Three: w² > w(1−w), but w(1−w) < 1−w. A bow, lowest at 2.' },
         { at: 21.4, say: `w = 0.6, five guests: ${list(V.CAKE, f4)}. Sum exactly 1.` },
@@ -76,7 +90,7 @@ export const PLAY = Object.freeze(keyed({
       beats: [
         { at: 0.4, say: 'Immediate span, Miller 1956: about seven items, plus or minus two.', concept: 'transient and immediate memory spans' },
         { at: 4.6, say: `Bottom-up alone, our worked case keeps primacy for ${V.TMS} items: the transient span.` },
-        { at: 8.8, say: 'u_i·w_(i+1) > u_(i+1) settles each pair once; later items never reverse it.' },
+        { at: 8.8, say: 'uᵢ·wᵢ₊₁ > uᵢ₊₁ settles each pair once; later items never reverse it.' },
         { at: 13.0, say: `A list chunk's support (γ = 0.25) stretches primacy to ${V.IMS}. Cowan: four.` },
         { at: 17.2, say: `Mid-list heights differ by thousandths (${list(V.G9.slice(2, 6))}): noise swaps them.` },
         { at: 21.4, say: 'Raise one item\'s attention and it stands out: the von Restorff effect.' },
@@ -84,7 +98,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [cam(1.6, [0.0, 0.8, 10.4], [0, 0.0, 0], 10.5), cam(14, [0.4, 1.0, 10.0], [0.3, 0.0, 0], 10.5), cam(28, [0.0, 1.0, 10.6], [0, 0.0, 0], 11)],
       shots: shots(7),
-      model: { text: 'our worked case: u₁ = 1, u∞ = 0.2, φ = 0.8, M = 3, θ_i = 0.6^(i−1), γ = 0.25', up: 0.86 },
+      model: { text: 'our worked case: u₁ = 1, u∞ = 0.2, φ = 0.8, M = 3, θᵢ = 0.6ⁱ⁻¹, γ = 0.25', up: 0.86 },
     },
     {
       id: 'bowls', dur: 28, title: 'Bowls of every size',
@@ -140,7 +154,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [cam(1.6, [0.0, 3.4, 8.6], [0, -0.3, 0], 10), cam(22, [0.0, 3.4, 8.8], [0, -0.3, 0], 10)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.6, dur: 1.0, stagger: 0.2 }, { at: 13.6, dur: 1.0, stagger: 0.2 }],
-      model: { text: 'the algebraic model: x₁ = w^(n−1), x_i = w^(n−i)(1 − w)', up: 0.86 },
+      model: { text: 'the algebraic model: x₁ = wⁿ⁻¹, xᵢ = wⁿ⁻ⁱ(1 − w)', up: 0.86 },
       hold: { at: 11.2, id: 'cake' },
     },
   ],

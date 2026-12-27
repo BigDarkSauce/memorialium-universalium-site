@@ -8,14 +8,21 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, ease, txt, floor, FLOOR_Y, board, cam, clamp01, candle } from './c17-kit.js';
+import { ownSet as set, lab, win, ease, txt, floor, FLOOR_Y, boardUp as board, cam, phonedPlay, clamp01, candle, rod, FT } from './c17-kit.js';
 import * as V from './c17-values.js';
 import { PROOFS as ALL } from './c17-rigor.js';
 import { shots } from './c17-play.js';
 
 const { f2, f3, list } = V;
 
-export const PLAY = Object.freeze({
+/** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects, 's' the slate, each whole; slate letters at least 9 px. */
+const PHONE = {
+  'evidence-item': { O: [[-2.3, 0.0, 0], 5.4], S: [[3.0, 0.6, -0.4], 4.3], plan: ['o', 'o', 'o', 's', 'o', 'o'] },
+  'item-order': { O: [[-2.1, -0.6, 0], 5.6], S: [[3.4, 0.4, -0.4], 4.1], plan: ['o', 'o', 's', 's', 's', 'o'] },
+  'listelos-telos': { O: [[-1.3, -0.4, 0], 6.4], S: [[3.9, 0.5, -0.4], 3.7], plan: ['o', 'o', 'o', 's', 'o', 'o'] },
+};
+
+export const PLAY = phonedPlay(PHONE, {
   id: 'c17d2',
   title: 'Evidence, ranks and eye-movement plans',
   scenes: [
@@ -45,7 +52,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 0.8, 9.8], [0, 0.1, 0], 10), cam(13, [0.3, 0.8, 9.4], [0.2, 0.1, 0], 10), cam(26, [0.0, 0.9, 10.0], [0, 0.1, 0], 10.5)],
       shots: shots(6),
-      model: { text: 'heights: our store, f(x) = 4x, attention 0.1 + 0.9·0.4^(i−1)', up: 0.86 },
+      model: { text: 'heights: our store, f(x) = 4x, attention 0.1 + 0.9·0.4ⁱ⁻¹', up: 0.86 },
     },
     {
       id: 'listelos-telos', dur: 26, title: 'Three gates, one rusted',
@@ -89,16 +96,17 @@ export const PROOFS = ALL;
 const RX = (k) => -3.9 + k * 1.05; const BEAM_Y = 2.0; const RING = [17.6, 18.6, 19.6, 20.6];
 const evidence = set('ev', (l) => {
   const out = [floor('ev-floor'),
-    { id: 'ev-beam', kind: 'bar', material: 'iron', channel: 1, a: [RX(0) - 0.6, BEAM_Y, -0.2], b: [RX(3) + 0.6, BEAM_Y, -0.2], thick: 0.08, g: 60 }];
+    { id: 'ev-beam-bar', kind: 'bar', material: 'iron', channel: 1, a: [RX(0) - 0.6, BEAM_Y, 0], b: [RX(3) + 0.6, BEAM_Y, 0], thick: 0.08, g: 60 },
+    ...[RX(0) - 0.6, RX(3) + 0.6].flatMap((x, i) => rod(`ev-beam-post${'LR'[i]}`, [x, BEAM_Y, 0], { thick: 0.05 }))];
   V.RO_STORED.forEach((x, k) => {
     const pulled = l > RING[k]; const sw = pulled ? Math.sin((l - RING[k]) * 6) * Math.exp(-(l - RING[k]) * 0.6) * (0.15 + 0.6 * V.RO.levels[k]) : 0;
     const bottom = [RX(k) + sw, BEAM_Y - 1.2 - 2.0 * x, 0];
-    out.push({ id: `ev-r${k}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[RX(k), BEAM_Y, 0], bottom]], thick: 0.03, g: 50, straight: true });
+    out.push({ id: `ev-r${k}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[RX(k), BEAM_Y - 0.085, 0], bottom]], thick: 0.03, g: 50, straight: true });
     out.push({ id: `ev-w${k}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.08 + 0.3 * x, points: [bottom], g: 30, alpha: pulled ? 0.4 : 1 });
     out.push({ id: `ev-s${k}`, ...txt(f3(x), [RX(k), FLOOR_Y + 0.2, 0.6], { h: 0.16, ink: 'chalk', from: 1 }) });
     out.push({ id: `ev-l${k}`, ...txt(`read ${f3(V.RO.levels[k])}`, [RX(k), BEAM_Y - 1.75 - 2.0 * x, 0.3], { h: 0.15, ink: 'gold', from: 4 }) });
   });
-  out.push({ id: 'ev-x', kind: 'tubes', material: 'brass', channel: 1, paths: [0, 1, 2].map((k) => [[RX(k), BEAM_Y - 0.9, 0.1], [RX(k + 1), BEAM_Y - 0.9, 0.1]]), thick: 0.015, g: 40, straight: true, from: 2 });
+  out.push({ id: 'ev-links-x', kind: 'tubes', material: 'brass', channel: 1, paths: [0, 1, 2].map((k) => [[RX(k), BEAM_Y - 0.9, 0], [RX(k + 1), BEAM_Y - 0.9, 0]]), thick: 0.015, g: 40, straight: true, from: 2 });
   out.push(...board('ev-sh', [3.0, 0.6, -0.4], [
     'triangle, square, trapezoid,',
     'inverted triangle: one cell',
@@ -112,28 +120,30 @@ const evidence = set('ev', (l) => {
   ], { h: 0.17, from: 5 }));
   return out;
 }, (l, end) => [
-  lab('x', 'cross-links: each rope drags on the others (the off-surround)', [-2.3, 1.45, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 16.6, 17.2) }),
+  lab('x', 'cross-links: each rope drags on the others (the off-surround)', [-2.3, 1.45, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 12.6, 13.2) }),
   lab('brk', 'ropes do not inhibit one another, and a hand, not feedback, sets their tension', [-1.0, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 // ---- item-order ---------------------------------------------------------------------------------------------------------------
-const CABS = ['A', 'B', 'C', 'D']; const CXr = (c) => -4.0 + c * 1.25; const DY = (r) => -1.55 + (r - 1) * 0.45;
+const CABS = ['A', 'B', 'C', 'D']; const CXr = (c) => -4.0 + c * 1.25; const DY = (r) => -1.55 + (r - 1) * 0.45; const CAB_TOP = 0.45;
 const itemOrder = set('io', (l) => {
   const list6 = l < 13.0 ? V.ABACBD : V.ABAC; const out = [floor('io-floor')];
   CABS.forEach((c, ci) => {
-    out.push({ id: `io-cb${ci}`, kind: 'slab', material: 'brass', channel: 1, tint: '#8a6a3c', pos: [CXr(ci), -0.85, -0.3], size: [1.05, 1.95, 0.4], g: 90 });
-    out.push({ id: `io-nm${ci}`, ...txt(c, [CXr(ci), 0.4, 0.0], { h: 0.26, ink: 'gold' }) });
+    out.push({ id: `io-cab${ci}-body`, kind: 'slab', material: 'brass', channel: 1, tint: '#8a6a3c', pos: [CXr(ci), (CAB_TOP + FT) / 2, -0.3], size: [1.05, CAB_TOP - FT, 0.4], g: 90 });
+    out.push({ id: `io-nm${ci}`, ...txt(c, [CXr(ci), 0.17, 0.0], { h: 0.26, ink: 'gold' }) });
     for (let r = 1; r <= 4; r += 1) {
       const used = list6.some((e) => e.item === c && e.rank === r);
-      out.push({ id: `io-d${ci}${r}`, kind: 'slab', material: used ? 'gold' : 'stone', channel: 2, pos: [CXr(ci), DY(r), 0.0], size: [0.85, 0.34, 0.12], g: 24 });
+      out.push({ id: `io-d${ci}${r}`, kind: 'slab', material: used ? 'gold' : 'stone', channel: 2, pos: [CXr(ci), DY(r), -0.04], size: [0.85, 0.34, 0.12], g: 24 });
       out.push({ id: `io-r${ci}${r}`, ...txt(String(r), [CXr(ci) - 0.3, DY(r) - 0.06, 0.2], { h: 0.14, ink: 'chalk', from: 2 }) });
     }
   });
   // order by height: candles above the occupied drawers, heights from our falling-attention store
   const levels = V.FALL[list6.length - 1];
+  // candles stand on their cabinet's top, side by side when an item repeats (left to right in list order)
   list6.forEach((e, k) => {
-    const ci = CABS.indexOf(e.item); const x = CXr(ci) - 0.3 + 0.2 * (e.rank - 1);
-    out.push(...candle(`io-c${k}`, x, 0.15 + levels[k] * 0.9, { scale: 1.2, fl: 0.5, from: 3 }).map((p) => (p.kind === 'disc' ? { ...p, pos: [p.pos[0], 0.62, -0.1] } : p.kind === 'bar' ? { ...p, a: [p.a[0], 0.64, -0.1], b: [p.b[0], 0.64 + (p.b[1] - p.a[1]), -0.1] } : null)).filter(Boolean));
+    const ci = CABS.indexOf(e.item); const mine = list6.filter((q) => q.item === e.item); const j = list6.slice(0, k).filter((q) => q.item === e.item).length;
+    const x = CXr(ci) + (mine.length > 1 ? -0.25 + (0.5 * j) / (mine.length - 1) : 0);
+    out.push(...candle(`io-c${k}`, x, 0.15 + levels[k] * 0.9, { scale: 1.2, fl: 0.5, from: 3 }).map((p) => (p.kind === 'disc' ? { ...p, radius: 0.15, pos: [p.pos[0], CAB_TOP + 0.025, -0.3] } : p.kind === 'bar' ? { ...p, thick: 0.08, a: [p.a[0], CAB_TOP + 0.05, -0.3], b: [p.b[0], CAB_TOP + 0.05 + (p.b[1] - p.a[1]), -0.3] } : null)).filter(Boolean));
   });
   out.push(...board('io-ls', [3.4, 0.4, -0.4], [
     `ABACBD: ${V.ABACBD.map((e) => `${e.item}${e.rank}`).join(' ')}`,
@@ -154,7 +164,10 @@ const telos = set('lt', (l) => {
   const lab3 = ['working memory → SEF', 'FEF plan → output', 'colliculus out'];
   GX.forEach((x, k) => {
     const rust = stim && k === 0;
-    out.push({ id: `lt-g${k}`, kind: 'slab', material: 'iron', ...(rust ? { tint: '#b8592e' } : {}), channel: 1, pos: [x, FLOOR_Y + 0.55 + 0.6 * clamp01((l - 9.0 - k) / 1.0), 0], size: [0.12, 1.0, 1.1], g: 50 });
+    const GT = FLOOR_Y + 1.8;
+    out.push(...[-1, 1].map((sd) => ({ id: `lt-gate${k}-guide${sd < 0 ? 'B' : 'F'}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FT, 0.6 * sd], b: [x, GT, 0.6 * sd], thick: 0.05, g: 16 })));
+    out.push({ id: `lt-gate${k}-lintel`, kind: 'bar', material: 'iron', channel: 1, a: [x, GT, -0.6], b: [x, GT, 0.6], thick: 0.05, g: 16 });
+    out.push({ id: `lt-gate${k}-door`, kind: 'slab', material: 'iron', ...(rust ? { tint: '#b8592e' } : {}), channel: 1, pos: [x, FLOOR_Y + 0.55 + 0.6 * clamp01((l - 9.0 - k) / 1.0), 0], size: [0.12, 1.0, 1.1], g: 50 });
     out.push({ id: `lt-n${k}`, ...txt(lab3[k], [x, 1.35 - 0.4 * (k % 2), 0.1], { h: 0.15, ink: 'chalk', from: 1 }) });
   });
   // three ships (targets) leaving in the computed order
@@ -162,16 +175,17 @@ const telos = set('lt', (l) => {
   const t0 = stim ? 21.6 : 13.2;
   [1, 2, 3].forEach((tg) => {
     const k = order.indexOf(tg); const u = ease((l - t0 - 1.0 * k) / 1.2);
-    const pos = [-4.4 + 0.25 * tg + (4.8 + 0.4 * tg) * u, FLOOR_Y + 0.25, 0.3 - 0.25 * tg];
+    const pos = [-4.4 + 0.25 * tg + (4.6 + 0.2 * tg) * u, FLOOR_Y + 0.25, 0.3 - 0.25 * tg];
     out.push({ id: `lt-s${tg}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.1 + 0.25 * V.MS_STORED[tg - 1], points: [pos], g: 30, from: 3 });
     out.push({ id: `lt-st${tg}`, ...txt(String(tg), [pos[0], pos[1] + 0.45, pos[2] + 0.1], { h: 0.2, ink: 'gold', from: 3 }) });
   });
-  out.push(...board('lt-ms', [3.2, 0.5, -0.4], [
+  out.push(...board('lt-ms', [3.9, 0.5, -0.4], [
     `stored:  ${list(V.MS_STORED, f2)}`,
     `gates:   ${list(V.MS_GATES, f2)}`,
     `outputs: ${list(V.MS.outputs, f2)}`,
-    `order ${V.MS.order.join(', ')}; targets unchanged`,
-  ], { h: 0.17, froms: [3, 4, 4, 5], from: 3 }));
+    `order ${V.MS.order.join(', ')};`,
+    'targets unchanged',
+  ], { h: 0.17, froms: [3, 4, 4, 5, 5], from: 3 }));
   return out;
 }, (l, end) => [
   lab('wait', 'a planned ship holds the flare back', [-1.6, 1.85, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 9.0) }),

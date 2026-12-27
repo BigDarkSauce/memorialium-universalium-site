@@ -6,6 +6,7 @@
  * REG is null until the film is made, then { episode, load, told }; a made station names its episode and shows its film.
  */
 import { makeBook } from './kit.js';
+import { PALACE as SHAPE } from '../../core/cinema/palaces/drum.js';
 import { PALETTES as PAL } from './cmrb/palettes.js';
 import { REG as Rc01 } from './cmrb/reg/c01.js';
 import { REG as Rc02 } from './cmrb/reg/c02.js';
@@ -74,8 +75,8 @@ const told = Object.fromEntries(made.map(([id, r]) => [id, r.told ?? []]));
 // A film is numbered by its station (c04 is episode 4), whichever films are made so far.
 const episodes = Object.fromEntries(made.map(([id, r]) => [r.episode, { station: id, load: r.load, number: Number(id.slice(1)) }]));
 
-const book = makeBook({ boards: BOARD_DEFS, stations, told, episodes, casts: {}, palettes: PAL });
-export const { BOARDS, STATIONS, EPISODES, PALETTES, stationById, conceptIndex, episodeIdOf, castOf, paletteOf } = book;
+const book = makeBook({ boards: BOARD_DEFS, stations, told, episodes, casts: {}, palace: SHAPE, palettes: PAL });
+export const { BOARDS, STATIONS, EPISODES, PALETTES, PALACE, stationById, conceptIndex, episodeIdOf, castOf, paletteOf } = book;
 /** Said on a board where no station stands yet (every board has its stations now, so the palace card is not shown). */
 export const BUILDING = Object.freeze({
   lead: 'This palace is being built.',

@@ -8,11 +8,11 @@
  */
 import { algebraic, primacyPair, minimumAt } from '../../../../core/cmrb/wm.js';
 import { recallOrder } from '../../../../core/cmrb/c17-wm.js';
-import { cake, board, txt, floor } from './c17-kit.js';
+import { cakeOn as cake, boardUp as board, txt, floor } from './c17-kit.js';
 import { f2, f3, list } from './c17-values.js';
 
 export const START = Object.freeze({ w: 0.4, n: 2 });
-export const CC = Object.freeze([-2.3, -0.9, 0]);
+export const CC = Object.freeze([-2.6, -0.9, 0]);
 const nOf = (s) => Math.max(1, Math.round(s.n));
 export const sharesOf = (s) => (nOf(s) === 1 ? [1] : algebraic(nOf(s), s.w));
 export const verdict = (s) => {
@@ -30,7 +30,7 @@ export function cakeFor(prefix, s, { prev = s, mix = 1 } = {}) {
   const { pieces, mids } = cake(`${prefix}-c`, CC, shares, { R: 1.7 });
   const out = [floor(`${prefix}-floor`), ...pieces];
   mids.forEach((m, i) => out.push({ id: `${prefix}-v${i}`, ...txt(f3(x[i]), [m[0], m[1] + 0.06, m[2] + 0.1], { h: x.length > 5 ? 0.16 : 0.2, ink: 'chalk' }) }));
-  out.push(...board(`${prefix}-sl`, [-1.2, 1.75, -1.6], [
+  out.push(...board(`${prefix}-sl`, [-1.2, 1.15, -3.1], [
     `w = ${f2(s.w)},  n = ${nOf(s)}`,
     `shares: ${list(x)}`,
     `recall, largest first: ${order.join(', ')}`,
@@ -61,5 +61,5 @@ export const HOLD = Object.freeze({
     { id: 'hd-a', text: verdict(s), at: [CC[0] + 2.6, -1.4, 0.6], tone: 'gold', size: 'xs' },
     { id: 'hd-b', text: 'each arrival: seated shares × w, newcomer 1 − w', at: [CC[0], 2.75, 0.2], tone: 'light', size: 'xs' },
   ],
-  camera: Object.freeze({ pos: [0.0, 3.4, 8.8], look: [0, -0.3, 0], span: 10 }),
+  camera: Object.freeze({ pos: [0.0, 3.4, 8.8], look: [0, -0.3, 0], span: 10, phone: Object.freeze({ look: [-2.6, -0.2, -0.8], span: 6.6 }) }),
 });

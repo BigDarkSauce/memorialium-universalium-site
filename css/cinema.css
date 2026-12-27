@@ -167,6 +167,7 @@
 .cine-tabs[data-many] .cine-tab[data-tone="light"][aria-selected="true"] { border-bottom-color: var(--mu-cine-light); }
 .cine-pins { position: absolute; inset: 0; pointer-events: none; }
 .cine-pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--mu-cine-text); pointer-events: auto; cursor: pointer; white-space: nowrap; }
+.cine-pin[data-side="left"] { flex-direction: row-reverse; }
 .cine-pin__n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 600 14px/1 var(--mu-font-sans); color: var(--mu-cine-night); background: var(--mu-cine-dim); }
 .cine-pin__t { font: italic 400 17px/1 var(--mu-font-serif); text-shadow: 0 0 8px var(--mu-cine-night), 0 0 3px var(--mu-cine-night); }
 .cine-pin[data-state="live"] .cine-pin__n, .cine-pin[data-state="watched"] .cine-pin__n { background: var(--mu-cine-gold); box-shadow: 0 0 14px var(--mu-cine-gold); }

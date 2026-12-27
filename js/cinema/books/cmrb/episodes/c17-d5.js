@@ -8,14 +8,22 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, ease, txt, floor, FLOOR_Y, board, cam, clamp01, cloud } from './c17-kit.js';
+import { ownSet as set, lab, win, ease, txt, floor, FLOOR_Y, boardUp as board, cam, phonedPlay, clamp01, cloud, rod, FT } from './c17-kit.js';
+import { plinth, shelf } from './c09-kit.js';
 import * as V from './c17-values.js';
 import { PROOFS as ALL } from './c17-rigor.js';
 import { shots } from './c17-play.js';
 
 const { f3 } = V;
 
-export const PLAY = Object.freeze({
+/** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects, 's' the slate, each whole; slate letters at least 9 px. */
+const PHONE = {
+  'conscious-present': { O: [[-1.2, -0.3, 0], 6.3], S: [[2.3, 0.0, 0], 5.8], plan: ['o', 'o', 'o', 's', 's', 's'] },
+  'item-chunks': { O: [[-1.33, -0.2, 0], 5.6], S: [[3.5, 0.4, -0.4], 3.6], plan: ['o', 'o', 'o', 's', 's', 'o'] },
+  'three-levels': { O: [[-1.8, -0.2, 0], 5.7], S: [[3.2, 0.4, -0.4], 4.1], plan: ['o', 's', 'o', 'o', 'o', 'o'] },
+};
+
+export const PLAY = phonedPlay(PHONE, {
   id: 'c17d5',
   title: 'Restoration and list chunks, first look',
   scenes: [
@@ -92,7 +100,8 @@ const present = set('cp', (l) => {
   const hrd = { none: [], full: V.HEARD_NOISE, thin: V.SPECTRUM_THIN, silent: [] }[ph];
   const out = [floor('cp-floor'),
     { id: 'cp-blk', kind: 'slab', material: 'stone', channel: 1, tint: '#d8d2c6', pos: [-3.0, -0.8, 0], size: [1.6 - 0.4 * carve, 2.2, 1.2], g: 220, k: 0.6 },
-    { id: 'cp-ch', kind: 'bar', material: 'iron', channel: 2, a: [-1.9, 0.6 - 0.2 * carve, 0.4], b: [-1.5, 1.2, 0.4], thick: 0.05, g: 30 },
+    // the chisel leans on the block's right face
+    { id: 'cp-chisel-bar', kind: 'bar', material: 'iron', channel: 2, a: [-3.0 + (1.6 - 0.4 * carve) / 2 + 0.05, 0.1 - 0.2 * carve, 0.4], b: [-3.0 + (1.6 - 0.4 * carve) / 2 + 0.55, 0.8, 0.4], thick: 0.05, g: 30 },
   ];
   out.push({ id: 'cp-wd', ...txt(l < 9.0 ? '#eel was on the …' : 'heel  (… shoe)', [-3.0, 1.0, 0.6], { h: 0.24, ink: 'gold', font: 'serif' }) });
   if (l >= 4.6 && l < 13.0) ['wagon → wheel', 'shoe → heel', 'orange → peel'].forEach((w, i) => out.push({ id: `cp-o${i}`, ...txt(w, [0.9, 1.3 - 0.45 * i, 0.3], { h: 0.2, ink: i === 1 ? 'gold' : 'chalk', from: 1, to: 3 }) }));
@@ -110,7 +119,7 @@ const present = set('cp', (l) => {
   return out;
 }, (l, end) => [
   lab('lag', 'the percept waits for later context', [-3.0, 1.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 9.0) }),
-  lab('brk', 'a sculptor removes stone for good; the brain can only select from what is there', [-1.0, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('brk', 'a sculptor removes stone for good; the brain can only select from what is there', [1.2, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 // ---- item-chunks ---------------------------------------------------------------------------------------------------------------
@@ -119,22 +128,27 @@ const itemChunks = set('ic', (l) => {
   const out = [floor('ic-floor')];
   ['x', 'y', 'z'].forEach((c, i) => {
     const stored = i < 2 || z;
-    out.push({ id: `ic-i${i}`, kind: 'spheres', material: stored ? 'gold' : 'glass', channel: 3, radius: 0.18, points: [[-3.8 + i * 0.8, -1.2, 0.2]], g: 30 });
-    out.push({ id: `ic-l${i}`, ...txt(c, [-3.8 + i * 0.8, -1.75, 0.5], { h: 0.24, ink: stored ? 'gold' : 'chalk' }) });
+    out.push({ id: `ic-item${i}-ball`, kind: 'spheres', material: stored ? 'gold' : 'glass', channel: 3, radius: 0.18, points: [[-3.8 + i * 0.8, -1.2, 0.45]], g: 30 });
+    out.push(...plinth(`ic-item${i}-stand`, -3.8 + i * 0.8, 0.45, -1.38, { radius: 0.08, floorY: FT }));
+    out.push({ id: `ic-l${i}`, ...txt(c, [-3.8 + i * 0.8 + 0.2, -1.7, 0.75], { h: 0.24, ink: stored ? 'gold' : 'chalk', align: 'left' }) });
   });
   [['xy', 2, -2.6], ['xyz', 3, 0.0]].forEach(([nm, len, x], j) => {
     const bitLen = 0.45 * len;
-    out.push({ id: `ic-k${j}`, kind: 'bar', material: 'brass', channel: 1, a: [x - 0.9, 0.6, 0], b: [x - 0.9 + bitLen + 0.6, 0.6, 0], thick: 0.06, g: 40 });
-    out.push({ id: `ic-bw${j}`, kind: 'disc', material: 'brass', channel: 1, pos: [x - 1.1, 0.6, 0], radius: 0.25, thick: 0.06, g: 40 });
-    for (let p = 0; p < len; p += 1) out.push({ id: `ic-p${j}${p}`, kind: 'bar', material: 'brass', channel: 1, a: [x - 0.3 + 0.45 * p, 0.6, 0], b: [x - 0.3 + 0.45 * p, 0.35, 0], thick: 0.04, g: 12 });
-    out.push({ id: `ic-a${j}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.06 + 0.35 * act[j], points: [[x, 1.5, -0.2]], g: 30, from: 1 });
-    out.push({ id: `ic-v${j}`, ...txt(`${nm}  ${f3(act[j])}`, [x, 1.0 - 0.0, 0.3], { h: 0.2, ink: 'gold', from: 1 }) });
+    out.push(...rod(`ic-key${j}-rack`, [x - 0.6, 0.6 - 0.06, 0]));
+    out.push({ id: `ic-key${j}-shaft`, kind: 'bar', material: 'brass', channel: 1, a: [x - 0.9, 0.6, 0], b: [x - 0.9 + bitLen + 0.6, 0.6, 0], thick: 0.06, g: 40 });
+    out.push({ id: `ic-key${j}-bow`, kind: 'disc', material: 'brass', channel: 1, pos: [x - 1.1, 0.6, 0], radius: 0.25, thick: 0.06, g: 40 });
+    for (let p = 0; p < len; p += 1) out.push({ id: `ic-key${j}-bit${p}`, kind: 'bar', material: 'brass', channel: 1, a: [x - 0.3 + 0.45 * p, 0.6, 0], b: [x - 0.3 + 0.45 * p, 0.35, 0], thick: 0.04, g: 12 });
+    const ar = 0.06 + 0.35 * act[j];
+    out.push({ id: `ic-act${j}-ball`, kind: 'spheres', material: 'gold', channel: 3, radius: ar, points: [[x, 1.5, -0.2]], g: 30, from: 1 });
+    out.push(...rod(`ic-act${j}`, [x, 1.5 - ar, -0.2], { from: 1 }));
+    out.push({ id: `ic-v${j}`, ...txt(`${nm}  ${f3(act[j])}`, [x + 0.12, 1.0, 0.3], { h: 0.2, ink: 'gold', align: 'left', from: 1 }) });
   });
-  out.push(...board('ic-ex', [3.0, 0.4, -0.4], [
-    'longer chunk: more input when full,',
-    'and more inhibition of others',
-    'partial: the shorter chunk leads',
-    'full: the longer chunk wins',
+  out.push(...board('ic-ex', [3.5, 0.4, -0.4], [
+    'longer chunk: more input',
+    'when full, more inhibition',
+    'of the others',
+    'partial: the shorter leads',
+    'full: the longer wins',
   ], { h: 0.16, from: 2 }));
   return out;
 }, (l, end) => [
@@ -143,20 +157,18 @@ const itemChunks = set('ic', (l) => {
 ]);
 
 // ---- three-levels ------------------------------------------------------------------------------------------------------------
-const LV = [{ name: 'items: d · o · g · e · a · t · s', y: -1.4 }, { name: 'words: DOG, EATS', y: -0.1 }, { name: 'sequences of words', y: 1.2 }];
+const LV = [{ name: 'items: d · o · g · e · a · t · s', y: -1.45 }, { name: 'words: DOG, EATS', y: -0.15 }, { name: 'sequences of words', y: 1.15 }]; // y: the ledge's upper face
 const three = set('tl', (l) => {
-  const out = [floor('tl-floor')];
-  LV.forEach((lv, i) => {
-    out.push({ id: `tl-sh${i}`, kind: 'slab', material: 'brass', channel: 1, tint: '#8a6a3c', pos: [-1.8, lv.y - 0.35, -0.3], size: [5.0, 0.1, 0.9], g: 90, alpha: clamp01((l - 0.6 - 1.4 * i) / 1.0) });
-    out.push({ id: `tl-n${i}`, ...txt(lv.name, [-1.8, lv.y - 0.18, 0.3], { h: 0.18, ink: 'chalk', from: i === 0 ? 0 : 3 }) });
-  });
+  const out = [floor('tl-floor'), ...shelf('tl-shelf', { x: [-4.3, 0.7], ys: LV.map((lv) => lv.y), z: -0.3, d: 0.8, top: 1.5, floorY: FT }).map((p) => ({ ...p, material: 'brass', tint: '#8a6a3c' }))]; // the spice rack, in brass
+  // each level's name under the front of its ledge
+  LV.forEach((lv, i) => out.push({ id: `tl-n${i}`, ...txt(lv.name, [-1.8, lv.y - 0.2, 0.3], { h: 0.18, ink: 'chalk', from: i === 0 ? 0 : 3 }) }));
   V.DOG.forEach((e, k) => {
     const x = -3.6 + k * 1.3;
-    out.push({ id: `tl-d${k}`, kind: 'slab', material: 'stone', tint: '#5a524a', channel: 2, pos: [x, -0.1 + 0.18, 0.1], size: [1.1, 0.3, 0.3], g: 30, from: 2 });
-    out.push({ id: `tl-t${k}`, ...txt(`${e.item} ${e.rank}`, [x, -0.1 + 0.18, 0.4], { h: 0.18, ink: 'gold', from: 2 }) });
+    out.push({ id: `tl-d${k}`, kind: 'slab', material: 'stone', tint: '#5a524a', channel: 2, pos: [x, LV[1].y + 0.15, 0.1], size: [1.1, 0.3, 0.3], g: 30, from: 2 });
+    out.push({ id: `tl-t${k}`, ...txt(`${e.item} ${e.rank}`, [x, LV[1].y + 0.15, 0.4], { h: 0.18, ink: 'gold', from: 2 }) });
   });
-  out.push({ id: 'tl-s', kind: 'bar', material: 'gold', channel: 2, a: [-3.6, 1.45, 0.1], b: [-1.0, 1.45, 0.1], thick: 0.06, g: 30, from: 3 });
-  out.push({ id: 'tl-st', ...txt('DOG EATS DOG', [-2.3, 1.75, 0.2], { h: 0.22, ink: 'gold', from: 3 }) });
+  out.push({ id: 'tl-seq-bar', kind: 'bar', material: 'gold', channel: 2, a: [-3.6, LV[2].y + 0.06, 0.1], b: [-1.0, LV[2].y + 0.06, 0.1], thick: 0.06, g: 30, from: 3 });
+  out.push({ id: 'tl-st', ...txt('DOG EATS DOG', [-2.3, LV[2].y + 0.35, 0.2], { h: 0.22, ink: 'gold', from: 3 }) });
   out.push(...board('tl-rk', [3.2, 0.4, -0.4], [
     `ABACBD: ${V.ABACBD.map((e) => `${e.item}${e.rank}`).join(' ')}`,
     'each level: adaptive filter up,',

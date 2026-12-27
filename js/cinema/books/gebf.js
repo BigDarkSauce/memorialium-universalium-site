@@ -9,6 +9,7 @@
  * (formal, induction, ...), the name the plan's prerequisites and GEB's foundations links use.
  */
 import { makeBook } from './kit.js';
+import { PALACE as SHAPE } from '../../core/cinema/palaces/tree.js';
 import { PALETTES as PAL } from './gebf/palettes.js';
 import { REG as Rgf01 } from './gebf/reg/gf01.js';
 import { REG as Rgf02 } from './gebf/reg/gf02.js';
@@ -85,8 +86,8 @@ const told = Object.fromEntries(made.map(([id, r]) => [id, r.told ?? []]));
 // A film is numbered by its station (gf04 is episode 4), whichever films are made so far.
 const episodes = Object.fromEntries(made.map(([id, r]) => [r.episode, { station: id, load: r.load, number: Number(id.slice(2)) }]));
 
-const book = makeBook({ boards: BOARD_DEFS, stations, told, episodes, casts: {}, palettes: PAL });
-export const { BOARDS, STATIONS, EPISODES, PALETTES, stationById, conceptIndex, episodeIdOf, castOf, paletteOf } = book;
+const book = makeBook({ boards: BOARD_DEFS, stations, told, episodes, casts: {}, palace: SHAPE, palettes: PAL });
+export const { BOARDS, STATIONS, EPISODES, PALETTES, PALACE, stationById, conceptIndex, episodeIdOf, castOf, paletteOf } = book;
 /** Said on a board where no station's film stands yet. */
 export const BUILDING = Object.freeze({
   lead: 'This palace is being built.',

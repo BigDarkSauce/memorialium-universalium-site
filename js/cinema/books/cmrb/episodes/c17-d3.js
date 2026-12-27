@@ -8,7 +8,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, ease, txt, floor, FLOOR_Y, board, cam, clamp01, flame, cloud, trail, jar } from './c17-kit.js';
+import { ownSet as set, lab, win, ease, txt, floor, FLOOR_Y, boardUp as board, cam, phonedPlay, clamp01, flame, cloud, trail, jarHollow as jar, rod } from './c17-kit.js';
 import * as V from './c17-values.js';
 import { PROOFS as ALL } from './c17-rigor.js';
 import { shots } from './c17-play.js';
@@ -16,7 +16,14 @@ import { shots } from './c17-play.js';
 const { f3, f0, list } = V;
 const R = V.RACE;
 
-export const PLAY = Object.freeze({
+/** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects, 's' the slate, each whole; slate letters at least 9 px. */
+const PHONE = {
+  'gray-chip': { O: [[-2.0, 0.0, 0], 5.2], S: [[3.1, 0.6, -0.4], 4.6], plan: ['o', 'o', 'o', 's', 's', 's', 'o'] },
+  'sustained-transient': { O: [[-2.1, 0.0, 0], 4.8], S: [[3.2, 0.6, -0.4], 5.4], plan: ['o', 'o', 'o', 's', 's', 'o'] },
+  'artphone-rate': { O: [[-2.0, -0.4, 0], 4.4], S: [[3.9, 1.6, -0.6], 3.6], O2: [[-0.5, -0.6, 0], 5.0], plan: ['o', 'o', 'o', 's', 'O2', 'O2', 'O2'] },
+};
+
+export const PLAY = phonedPlay(PHONE, {
   id: 'c17d3',
   title: 'Gray chip, great ship',
   scenes: [
@@ -33,7 +40,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(0, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(15, [0.3, 1.0, 9.2], [0.2, 0.0, 0], 10), cam(30, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)],
       shots: shots(7),
-      model: { text: 'our toy: items e^(−s/300), GRAY gates 0.4 + 0.6e^(−s/150), GREAT 0.75m + 0.15 while m > 0.5', up: 0.86 },
+      model: { text: 'our toy: items exp(−s/300), GRAY gates 0.4 + 0.6·exp(−s/150), GREAT 0.75m + 0.15 while m > 0.5', up: 0.86 },
     },
     {
       id: 'sustained-transient', dur: 26, title: 'A water wheel and the gusts',
@@ -104,11 +111,11 @@ const grayChip = set('gc', (l) => {
     out.push({ id: `gc-v${i}`, ...txt(f3(sup[i]), [fr.x, 1.55, 0.2], { h: 0.2, ink: 'gold', from: 3 }) });
   });
   if (l >= 13.0) out.push({ id: 'gc-s', ...txt(`silence ${r.s} ms`, [-2.0, 2.1, 0.0], { h: 0.2, ink: 'chalk', from: 3 }) });
-  out.push(...board('gc-ph', [2.8, 0.6, -0.4], [
+  out.push(...board('gc-ph', [3.1, 0.6, -0.4], [
     'gray ship → gray chip → great chip',
     'longer fricative: great ship',
   ], { h: 0.17, from: 1, to: 3 }));
-  out.push(...board('gc-tb', [2.8, 0.6, -0.4], [
+  out.push(...board('gc-tb', [3.1, 0.6, -0.4], [
     'silence   GRAY    GREAT   winner',
     ...R.map((x) => `${String(x.s).padEnd(8)}  ${f3(x.gray)}   ${x.great === null ? '  —  ' : f3(x.great)}   ${x.winner}`),
     `GREAT wins: ${f0(V.WINDOW[0])} to ${f0(V.WINDOW[1])} ms`,
@@ -124,7 +131,10 @@ const grayChip = set('gc', (l) => {
 const DXS = [-3.6, -2.1, -0.6];
 const sustained = set('st', (l) => {
   const fixed = l >= 17.2; const out = [floor('st-floor')];
-  out.push({ id: 'st-wh', kind: 'gear', material: 'iron', channel: 2, pos: [-2.1, 1.3, -0.3], radius: 0.7, teeth: 12, angle: l * 1.4, thick: 0.25, g: 220 });
+  out.push({ id: 'st-wheel-gear', kind: 'gear', material: 'iron', channel: 2, pos: [-2.1, 1.3, -0.3], radius: 0.7, teeth: 12, angle: l * 1.4, thick: 0.25, g: 220 });
+  // the wheel turns on an axle carried by an iron post behind it
+  out.push({ id: 'st-wheel-axle', kind: 'bar', material: 'iron', channel: 1, a: [-2.1, 1.3, -0.6], b: [-2.1, 1.3, -0.3], thick: 0.04, g: 10 });
+  out.push(...rod('st-wheel-post', [-2.1, 1.3, -0.6], { thick: 0.04 }));
   V.PH.forEach((p, i) => {
     const s = fixed ? V.PH_FIXED[i].s : p.s; const fill = clamp01(ease((l - 13.0 - 0.3 * i) / 1.6)) * s;
     out.push(...jar(`st-b${i}`, DXS[i], FLOOR_Y + 0.02, fill, { H: 1.4, w: 0.7, from: 1 }));
@@ -134,12 +144,12 @@ const sustained = set('st', (l) => {
     out.push({ id: `st-w${i}`, ...trail('water', [[-2.1 + 0.4 * (i - 1), 0.6, 0], [DXS[i], FLOOR_Y + 1.2, 0]], { g: Math.round(30 + 80 * (fixed ? 0.01 : p.gain) / 0.04), jitter: 0.04, from: 2 }) });
   });
   out.push({ id: 'st-gust', ...cloud('smoke', [-2.1 + 0.6 * Math.sin(l * 2), 2.3, 0.2], [1.2, 0.25, 0.3], { g: 120, seed: 9, from: 1 }) });
-  out.push(...board('st-dv', [2.8, 0.6, -0.4], [
+  out.push(...board('st-dv', [3.2, 0.6, -0.4], [
     's = g · I · d   (gain, input, duration)',
     'g = k / d       (transients per unit time)',
     's = (k/d) · I · d = k · I',
   ], { h: 0.17, froms: [2, 2, 3], from: 2, to: 4 }));
-  out.push(...board('st-fx', [2.8, 0.6, -0.4], [
+  out.push(...board('st-fx', [3.2, 0.6, -0.4], [
     'fixed gain 0.01:',
     `s = ${list(V.PH_FIXED.map((p) => p.s), V.f2)}`,
     `T/S = ${list(V.PH_FIXED.map((p) => p.ratio), f0)}`,
@@ -156,25 +166,27 @@ const TOP = [-2.0, -0.6, 0];
 const artphone = set('ap', (l) => {
   const knocked = l >= 4.8 && l < 9.0; const tilt = knocked ? 1.2 * ease((l - 5.0) / 0.6) : 0.12 * Math.sin(l * 3) * (l > 21.4 ? ease((l - 21.4) / 4) * 4 : 1);
   const out = [floor('ap-floor'),
-    { id: 'ap-top', kind: 'gear', material: 'brass', channel: 2, pos: [TOP[0], TOP[1] + (knocked ? -0.6 * ease((l - 5.0) / 0.6) : 0), TOP[2]], radius: 0.8, teeth: 16, angle: knocked ? 0 : l * 6, thick: 0.3, g: 260 },
-    { id: 'ap-sp', kind: 'bar', material: 'brass', channel: 1, a: [TOP[0] + Math.sin(tilt) * 1.1, TOP[1] - 0.05, 0], b: [TOP[0], FLOOR_Y + 0.05, 0], thick: 0.05, g: 30 },
+    { id: 'ap-top-disc', kind: 'gear', material: 'brass', channel: 2, pos: [TOP[0], TOP[1] + (knocked ? -0.6 * ease((l - 5.0) / 0.6) : 0), TOP[2]], radius: 0.8, teeth: 16, angle: knocked ? 0 : l * 6, thick: 0.3, g: 260 },
+    { id: 'ap-top-spindle', kind: 'bar', material: 'brass', channel: 1, a: [TOP[0] + Math.sin(tilt) * 1.1, TOP[1] - 0.05, 0], b: [TOP[0], FLOOR_Y + 0.05, 0], thick: 0.05, g: 30 },
   ];
   out.push({ id: 'ap-tap', ...txt(l < 4.8 ? '[ib]' : l < 9.0 ? '/g/ : reset' : '/b/ : fused', [TOP[0], 1.2, 0.2], { h: 0.24, ink: l < 9.0 && l >= 4.8 ? 'brass' : 'gold' }) });
   V.HAB.forEach((h, i) => {
-    const x = 0.6 + i * 0.7; const on = l >= 17.2 ? 1 : 0.2;
+    const x = -0.1 + i * 0.55; const on = l >= 17.2 ? 1 : 0.2;
     out.push({ id: `ap-y${i}`, kind: 'bar', material: 'gold', channel: 3, a: [x, FLOOR_Y + 0.05, 0.3], b: [x, FLOOR_Y + 0.05 + 1.6 * h.y, 0.3], thick: 0.09, g: 30, from: 4, alpha: on });
     out.push({ id: `ap-t${i}`, kind: 'bar', material: 'brass', channel: 3, a: [x + 0.2, FLOOR_Y + 0.05, 0.3], b: [x + 0.2, FLOOR_Y + 0.05 + 1.6 * Math.max(0.02, h.T), 0.3], thick: 0.06, g: 24, from: 4, alpha: on });
     out.push({ id: `ap-s${i}`, ...txt(`S ${h.S}`, [x + 0.1, FLOOR_Y + 0.2, 0.7], { h: 0.15, ink: 'chalk', from: 4 }) });
   });
-  out.push(...board('ap-eq', [2.4, 1.6, -0.6], [
+  out.push(...board('ap-eq', [3.9, 1.6, -0.6], [
     'dy/dt = A(B − y) − S·y',
-    'rest: (A + S) y = AB,  y = AB/(A + S)',
-    'output S·y = ABS/(A + S): rises as y falls',
-  ], { h: 0.16, froms: [3, 3, 4], from: 3 }));
+    'rest: (A + S) y = AB,',
+    '  y = AB/(A + S)',
+    'output S·y = ABS/(A + S):',
+    '  rises as y falls',
+  ], { h: 0.16, froms: [3, 3, 3, 4, 4], from: 3 }));
   return out;
 }, (l, end) => [
   lab('g', 'mismatch: knocked over at once', [TOP[0], 1.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
-  lab('hab', 'gold: the gate y; brass: its output S·y', [1.6, -0.4, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2) }),
+  lab('hab', 'gold: the gate y; brass: its output S·y', [0.9, -0.4, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2) }),
   lab('brk', 'a top spins by inertia; a resonance by feedback through transmitters that run down', [-1.0, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 22.0, 22.6) }),
 ]);
 

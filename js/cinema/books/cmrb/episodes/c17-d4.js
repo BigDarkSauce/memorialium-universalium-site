@@ -8,7 +8,8 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, ease, txt, floor, FLOOR_Y, board, cam, clamp01, jar, trail, tube } from './c17-kit.js';
+import { ownSet as set, lab, win, ease, txt, floor, FLOOR_Y, boardUp as board, cam, phonedPlay, clamp01, jarHollow as jar, trail, tube, rod, FT } from './c17-kit.js';
+import { plinth } from './c09-kit.js';
 import * as V from './c17-values.js';
 import { PROOFS as ALL } from './c17-rigor.js';
 import { shots } from './c17-play.js';
@@ -16,7 +17,14 @@ import { shots } from './c17-play.js';
 const { f2, f3, f4, list } = V;
 const PR = V.PRIMES;
 
-export const PLAY = Object.freeze({
+/** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects, 's' the slate, each whole; slate letters at least 9 px. */
+const PHONE = {
+  'lexical-decision': { O: [[-2.0, -0.2, 0], 6.0], S: [[3.2, 0.6, -0.4], 4.6], plan: ['o', 'o', 'o', 's', 'o', 'o', 'o'] },
+  'list-parse': { O: [[-2.3, 0.2, 0], 5.0], S: [[2.9, 0.7, -0.4], 4.7], plan: ['o', 's', 'o', 'o', 's', 's', 'o'] },
+  'factorization-order': { O: [[-2.05, -0.3, 0], 5.9], S: [[3.3, 0.6, -0.4], 4.5], plan: ['o', 'o', 's', 's', 's', 'o'] },
+};
+
+export const PLAY = phonedPlay(PHONE, {
   id: 'c17d4',
   title: 'Word frequency, timing and song',
   scenes: [
@@ -96,15 +104,17 @@ const lexical = set('ld', (l) => {
   KINDS.forEach((kd, i) => {
     out.push({ id: `ld-d${i}`, kind: 'slab', material: 'iron', channel: 1, pos: [kd.x, -0.5, -0.4 + 0.3 * (1 - slam)], rot: [0, 0.9 * (1 - slam), 0], size: [1.1, 2.6, 0.08], g: 70 });
     out.push({ id: `ld-n${i}`, ...txt(kd.k, [kd.x, 1.25, -0.3], { h: 0.26, ink: 'gold' }) });
-    out.push({ id: `ld-c${i}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.08 + 0.35 * PR[kd.k].target, points: [[kd.x, -0.4, 0.35]], g: 30, from: 3 });
+    const cr = 0.08 + 0.35 * PR[kd.k].target;
+    out.push({ id: `ld-chunk${i}-ball`, kind: 'spheres', material: 'gold', channel: 3, radius: cr, points: [[kd.x, -0.4, 0.35]], g: 30, from: 3 });
+    out.push(...plinth(`ld-chunk${i}-stand`, kd.x, 0.35, -0.4 - cr, { radius: 0.1, floorY: FT, from: 3 }));
     out.push({ id: `ld-v${i}`, ...txt(f3(PR[kd.k].target), [kd.x, 0.35, 0.4], { h: 0.18, ink: 'gold', from: 3 }) });
   });
-  out.push(...board('ld-tm', [2.8, 0.6, -0.4], [
+  out.push(...board('ld-tm', [3.2, 0.6, -0.4], [
     'prime 750 ms · blank 500 ms',
     'target ~33 ms, then ####',
     'non-word: one inner letter changed',
   ], { h: 0.17, from: 1, to: 3 }));
-  out.push(...board('ld-tb', [2.8, 0.6, -0.4], [
+  out.push(...board('ld-tb', [3.2, 0.6, -0.4], [
     'target chunk (our toy):',
     `R ${f3(PR.R.target)}   N ${f3(PR.N.target)}   U ${f3(PR.U.target)}`,
     `U's rival chunk: ${f3(PR.U.other)}`,
@@ -125,16 +135,22 @@ const listParse = set('lp', (l) => {
   const T = 8; const tNow = clamp01((l - 9.0) / 12) * 1.25 * T; const out = [floor('lp-floor')];
   // the tap's flow and two buckets: fast A (big leak) and slow B
   const flow = vel(tNow, T);
-  out.push({ id: 'lp-tap', kind: 'bar', material: 'brass', channel: 1, a: [-1.4, 2.4, 0], b: [-1.4, 1.9, 0], thick: 0.08, g: 30 });
+  out.push({ id: 'lp-tap-spout', kind: 'bar', material: 'brass', channel: 1, a: [-1.4, 2.4, 0], b: [-1.4, 1.9, 0], thick: 0.08, g: 30 });
+  out.push({ id: 'lp-tap-pipe', kind: 'bar', material: 'brass', channel: 1, a: [-1.4, 2.4, -0.7], b: [-1.4, 2.4, 0], thick: 0.06, g: 20 });
+  out.push(...rod('lp-tap-post', [-1.4, 2.4, -0.7], { mat: 'brass', thick: 0.05 }));
+  // the two buckets stand on stone blocks; the lever rides on a post between them
+  out.push(...[-2.2, -0.6].map((x, i) => ({ id: `lp-stand-${'AB'[i]}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5a524a', pos: [x, (-0.2 + FT) / 2, 0], size: [0.8, -0.2 - FT, 0.8], g: 40, k: 0.45 })));
   out.push({ id: 'lp-w', ...trail('water', [[-1.4, 1.85, 0], [-1.4, 0.4, 0]], { g: Math.round(30 + 400 * flow), jitter: 0.03 + 0.2 * flow }) });
   const k = Math.min(V.PAIR8.t.length - 1, Math.round(tNow / 0.02)); const LV = (x) => clamp01(0.08 + x / 0.28);
   out.push(...jar('lp-A', -2.2, -0.2, LV(V.PAIR8.A[k]), { H: 1.3, w: 0.7 }));
   out.push(...jar('lp-B', -0.6, -0.2, LV(V.PAIR8.B[k]), { H: 1.3, w: 0.7 }));
-  out.push({ id: 'lp-gate', kind: 'slab', material: 'iron', channel: 1, ...(V.PAIR8.B[k] > V.PAIR8.A[k] && tNow > 1 ? { tint: '#d8b45a' } : {}), pos: [-1.4, -0.05 + (V.PAIR8.B[k] > V.PAIR8.A[k] && tNow > 1 ? 0.35 : 0), 0.5], size: [0.5, 0.08, 0.3], g: 20 });
+  const gy = -0.05 + (V.PAIR8.B[k] > V.PAIR8.A[k] && tNow > 1 ? 0.35 : 0);
+  out.push({ id: 'lp-gate-lever', kind: 'slab', material: 'iron', channel: 1, ...(V.PAIR8.B[k] > V.PAIR8.A[k] && tNow > 1 ? { tint: '#d8b45a' } : {}), pos: [-1.4, gy, 0.5], size: [0.5, 0.08, 0.3], g: 20 });
+  out.push(...rod('lp-gate-post', [-1.4, gy - 0.04, 0.5], { thick: 0.03 }));
   out.push({ id: 'lp-An', ...txt('A (fast)', [-2.2, -0.45, 0.6], { h: 0.16, ink: 'chalk' }) });
   out.push({ id: 'lp-Bn', ...txt('B (slow)', [-0.6, -0.45, 0.6], { h: 0.16, ink: 'chalk' }) });
   // velocity curve and the opening moment, on a stone plate
-  const pts = Array.from({ length: 41 }, (_, i) => { const t = (i / 40) * 1.25 * T; return [PX(t * 0.5), PY(vel(t, T) * 4) - 0.2, 0.2]; });
+  const pts = Array.from({ length: 41 }, (_, i) => { const t = (i / 40) * 1.25 * T; return [PX(t * 0.5), PY(vel(t, T) * 4) - 0.2, 0.5]; });
   out.push({ id: 'lp-v', ...tube(pts, { mat: 'chalk', thick: 0.025, from: 4 }) });
   out.push({ id: 'lp-o', kind: 'bar', material: 'gold', channel: 3, a: [PX(gate8.openAt * 0.5), PY(0) - 0.25, 0.25], b: [PX(gate8.openAt * 0.5), PY(0.6), 0.25], thick: 0.03, g: 30, from: 4 });
   out.push({ id: 'lp-ol', ...txt(`opens ${f3(gate8.openAt)}`, [PX(gate8.openAt * 0.5), PY(0.6) + 0.2, 0.3], { h: 0.16, ink: 'gold', from: 4 }) });
@@ -153,32 +169,36 @@ const listParse = set('lp', (l) => {
   return out;
 }, (l, end) => [
   lab('pk', 'after the peak the slow bucket remembers more flow', [-1.4, 2.75, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 13.4, 14.0, 16.8, 17.4) }),
-  lab('pic', 'levels: our RK4 run of A and B for T = 8; the lever lifts when B passes A', [-1.4, -0.85, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 9.2, 9.8, 16.8, 17.4) }),
+  lab('pic', 'our RK4 run (T = 8): the lever lifts when B passes A', [-1.4, -0.85, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 9.2, 9.8, 16.8, 17.4) }),
   lab('brk', 'buckets integrate volume; cells integrate signals', [-1.4, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(26.0) }),
 ]);
 
 // ---- factorization-order ----------------------------------------------------------------------------------------------------
-const MX = (t) => -4.2 + t * 1.2;
+const MX = (t) => -4.2 + t * 1.2; const BOX_TOP = -0.95; const STRIP_TOP = 0.04;
 const factor = set('fo', (l) => {
   const swap = l >= 8.8 && l < 13.0 ? win(l, 10.6, 11.2) : 0; const fast = l >= 13.0;
   const song = fast ? V.SONG_FAST : swap > 0.5 ? V.SONG_B : V.SONG_A;
   const out = [floor('fo-floor'),
-    { id: 'fo-box', kind: 'slab', material: 'brass', channel: 1, tint: '#8a6a3c', pos: [-2.1, -1.4, -0.2], size: [5.2, 0.9, 1.4], g: 160 },
-    { id: 'fo-cyl', kind: 'gear', material: 'brass', channel: 2, pos: [-2.1, -0.75, 0.2], rot: [0, Math.PI / 2, 0], radius: 0.3, teeth: 20, angle: l * 2, thick: 4.4, g: 160 },
-    { id: 'fo-crank', kind: 'gear', material: 'iron', channel: 2, pos: [0.7, -1.2, 0.6], radius: 0.25, teeth: 6, angle: l * (fast ? 4 : 2), thick: 0.1, g: 40 },
+    { id: 'fo-box', kind: 'slab', material: 'brass', channel: 1, tint: '#8a6a3c', pos: [-2.1, (BOX_TOP + FT) / 2, -0.2], size: [5.2, BOX_TOP - FT, 1.4], g: 160 },
+    // the rhythm strip: a wooden board on two uprights standing on the box, behind the pinned cylinder
+    { id: 'fo-strip-board', kind: 'slab', material: 'wood', channel: 1, pos: [-2.45, STRIP_TOP - 0.03, -0.075], size: [3.9, 0.06, 1.05], g: 40 },
+    ...[-4.2, -0.8].map((x, i) => ({ id: `fo-strip-up${'LR'[i]}`, kind: 'bar', material: 'wood', channel: 1, a: [x, BOX_TOP, -0.45], b: [x, STRIP_TOP - 0.06, -0.45], thick: 0.04, g: 14 })),
+    { id: 'fo-cyl', kind: 'gear', material: 'brass', channel: 2, pos: [-2.1, BOX_TOP + 0.36, 0.2], rot: [0, Math.PI / 2, 0], radius: 0.3, teeth: 20, angle: l * 2, thick: 4.4, g: 160 },
+    { id: 'fo-crank', kind: 'gear', material: 'iron', channel: 2, pos: [0.55, -1.3, 0.0], rot: [0, Math.PI / 2, 0], radius: 0.25, teeth: 6, angle: l * (fast ? 4 : 2), thick: 0.1, g: 40 },
   ];
   V.WORDS.forEach((w, k) => {
     const on = song.onsets[k]; const x = MX(on);
     out.push({ id: `fo-w${k}`, ...txt(`${k + 1}. ${w}`, [-3.9 + k * 1.25, 1.2, 0.3], { h: 0.24, ink: 'gold', font: 'serif' }) });
-    out.push({ id: `fo-b${k}`, kind: 'bar', material: 'gold', channel: 3, a: [x, 0.15, 0.3], b: [x + 1.2 * song.durations[k] - 0.08, 0.15, 0.3], thick: 0.06 + 0.04 * (song.durations[k] / Math.max(...song.durations)), g: 30 });
+    const th = 0.06 + 0.04 * (song.durations[k] / Math.max(...song.durations));
+    out.push({ id: `fo-note${k}-bar`, kind: 'bar', material: 'gold', channel: 3, a: [x, STRIP_TOP + th, 0.3], b: [x + 1.2 * song.durations[k] - 0.08, STRIP_TOP + th, 0.3], thick: th, g: 30 });
   });
-  out.push(...board('fo-tb', [3.0, 0.6, -0.4], [
+  out.push(...board('fo-tb', [3.3, 0.6, -0.4], [
     `order store: ${list(V.SONG_LEVELS, f2)}`,
     `rhythm A: ${V.RHYTHM_A.join(' ')}   B: ${V.RHYTHM_B.join(' ')}`,
     `onsets A: ${list(V.SONG_A.onsets, f2)}`,
     `onsets B: ${list(V.SONG_B.onsets, f2)}`,
   ], { h: 0.16, froms: [1, 1, 2, 2], from: 1, to: 4 }));
-  out.push(...board('fo-sg', [3.0, 0.6, -0.4], [
+  out.push(...board('fo-sg', [3.3, 0.6, -0.4], [
     'lyrics: the order store',
     'melody: pitch and timbre store',
     'rhythm: its own store',

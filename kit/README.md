@@ -117,6 +117,17 @@ Fix the worst one. Look again. Three rounds is usually enough. Stop when a round
 
 ---
 
+## More than one film: give the book a place of its own
+
+When you make several films from one book, the page that leads to them is a place to remember, so it needs a form.
+
+- Say the book's central idea in one sentence. Find one concrete thing that behaves like it (a brain that knows by resonating: a drum;
+  a book of proofs from axioms: a tree). That thing is the base shape. Never use the same one for two books.
+- Give every section of the book its own variation: the same thing, doing what that section is about (the drum ringing in another way).
+- Compute the form by a rule, draw it with few bold lines, and stand the films where the form means something (crests, branches, valleys).
+
+**Check:** cover the titles. Can you tell which book it is, and which section?
+
 ## Common failures and their real cause
 | You see | The cause | The fix |
 |---|---|---|
