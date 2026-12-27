@@ -10,7 +10,9 @@
  * named only; the smoke, slats and ribbons are our own studies of the principle, not copies.
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
-import { floor, set, lab, win, cam, every, hash, FLOOR_Y } from './c05-parts.js';
+import { floor, set, lab, win, cam, every, hash, FLOOR_Y, FLOOR_TOP } from './c05-parts.js';
+import { easel } from './c09-kit.js';
+import { phonedAt } from './c04-parts.js';
 import { A, G } from '../palettes/kit.js';
 import { boundaryContrast } from '../../../../core/cmrb/boundary.js';
 import * as C from '../../../../core/cmrb/c05-surface.js';
@@ -62,7 +64,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'A grouped band is a larger unit: larger scales respond, and it looks nearer.' },
         { at: 23.4, say: 'A shroud of attention covers the group: a surface-shroud resonance.' },
       ],
-      camera: [cam(0, [0.0, 0.8, 9.4], [0.0, 0.2, 0], 9.5), cam(30, [0.6, 0.6, 9.0], [0.3, 0.2, 0], 9)],
+      camera: phonedAt([cam(0, [0.0, 0.8, 9.4], [0.0, 0.2, 0], 9.5), cam(30, [0.6, 0.6, 9.0], [0.3, 0.2, 0], 9)], [[0, [-2.6, 0.3, -0.4], 4.4], [9.6, [3.0, 0.3, -0.4], 5.6]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 19.0, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our studies of the principle, not the paintings', up: 0.86 },
     },
@@ -76,7 +78,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'A shroud follows one arc, tires and lets go: attention moves on.' },
         { at: 23.4, say: `Our habituating shroud holds ${f2(DWELL[1].dwell)} time units at strength 2, then jumps.` },
       ],
-      camera: [cam(2, [0.0, 1.0, 8.8], [0.0, 0.0, 0], 8.5), cam(30, [1.2, 1.4, 8.2], [0.0, 0.0, 0], 8.5)],
+      camera: phonedAt([cam(2, [0.0, 1.0, 8.8], [0.0, 0.0, 0], 8.5), cam(30, [1.2, 1.4, 8.2], [0.0, 0.0, 0], 8.5)], [[0, [0, 0.0, 0], 7.6], [5.0, [-2.9, 1.0, -0.5], 3.2], [14.2, [0, 0.1, 0], 7.9]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.2, dur: 1.4, stagger: 0.3 }, { at: 19.0, dur: 1.2, stagger: 0.3 }, { at: 23.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our weave and shroud: A = B = 1, threshold 1.2', up: 0.86 },
     },
@@ -90,7 +92,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'In Rouen, strokes within a form are near equiluminant; forms differ more.' },
         { at: 23.4, say: 'Full sun adds sharp webs and T-junctions: more depth than at sunset.' },
       ],
-      camera: [cam(2, [0.0, 3.8, 7.6], [0.0, -0.6, 0], 9.5), cam(20, [0.0, 1.2, 9.2], [0.0, 0.2, 0], 9.5), cam(30, [0.3, 1.0, 9.2], [0.0, 0.2, 0], 9.5)],
+      camera: phonedAt([cam(2, [0.0, 3.8, 7.6], [0.0, -0.6, 0], 9.5), cam(20, [0.0, 1.2, 9.2], [0.0, 0.2, 0], 9.5), cam(30, [0.3, 1.0, 9.2], [0.0, 0.2, 0], 9.5)], [[0, [0, 0.3, -0.4], 4.6], [18.8, [0.1, -0.1, -0.4], 7.4]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.2, dur: 1.6, stagger: 0.3 }, { at: 14.4, dur: 1.4, stagger: 0.3 }, { at: 19.0, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our facade: 16 × 16 shades, throws of 2 × 2', up: 0.86 },
     },
@@ -102,46 +104,46 @@ const ROOM = [-2.6, 0.3, -0.4]; const SLAT0 = 0.9; const SW = 0.42;
 const SLATS = [...STRIPES.close, ...STRIPES.isolated];
 const fields = set('cf', (l) => {
   const out = [floor('cf-floor')];
-  [[0, 0, -0.9, 3.2, 3.0, 0.04], [-1.6, 0, 0, 0.04, 3.0, 1.8], [1.6, 0, 0, 0.04, 3.0, 1.8]].forEach(([dx, dy, dz, w, h, d], i) => out.push({ id: `cf-wall${i}`, kind: 'slab', material: 'glass', channel: 3, pos: [ROOM[0] + dx, ROOM[1] + dy, ROOM[2] + dz], size: [w, h, d], g: 60, k: 0.4 }));
+  [[0, -0.9, 3.2, 0.04], [-1.6, 0, 0.04, 1.8], [1.6, 0, 0.04, 1.8]].forEach(([dx, dz, w, d], i) => out.push({ id: `cf-wall${i}`, kind: 'slab', material: 'glass', channel: 3, pos: [ROOM[0] + dx, (FLOOR_TOP + ROOM[1] + 1.5) / 2, ROOM[2] + dz], size: [w, ROOM[1] + 1.5 - FLOOR_TOP, d], g: 60, k: 0.4 }));
   ['smoke', 'pollen', 'ash'].forEach((mat, k) => out.push({ id: `cf-${mat}`, kind: 'cloud', material: mat, body: false, g: 500, k: 0.9, points: (j) => [ROOM[0] + (hash(j, k) - 0.5) * 3.0, ROOM[1] + (hash(j, k + 3) - 0.5) * 2.6, ROOM[2] + (hash(j, k + 6) - 0.5) * 1.6] }));
   const pick = l >= 19.0 ? win(l, 19.0, 21.0) : 0;
   SLATS.forEach((c, i) => {
     const grouped = i >= 1 && i <= 4; const x = SLAT0 + i * SW;
-    out.push({ id: `cf-slat${i}`, kind: 'slab', material: 'chalk', channel: 1, tint: hex(c), pos: [x, 0.3, -0.4 + (grouped ? 0.35 * pick : 0)], size: [SW - 0.02, 2.8, 0.04], g: 40, from: 1 });
+    out.push({ id: `cf-slat${i}`, kind: 'slab', material: 'chalk', channel: 1, tint: hex(c), pos: [x, (FLOOR_TOP + 1.7) / 2, -0.4 + (grouped ? 0.35 * pick : 0)], size: [SW - 0.02, 1.7 - FLOOR_TOP, 0.04], g: 40, from: 1 });
   });
   out.push({ id: 'cf-shroud', kind: 'cloud', material: 'light', body: false, g: 500, k: 0.8, from: 2, points: (j) => { const u = hash(j, 1); const y = 2.4 - 2.2 * hash(j, 2); return [SLAT0 + SW * 0.6 + u * SW * 3.8 * (0.5 + 0.5 * (2.4 - y) / 2.2), y, 0.3]; } });
   return out;
 }, (l, end) => [
-  lab('ol', 'sprayed colour: no closed contour, no depth plane', [ROOM[0], 2.25, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 29.2, 30) }),
-  lab('cl', `close stripes: neighbour contrasts ${stripeContrasts(STRIPES.close).map((x) => f2(x)).join(' ')}`, [SLAT0 + 2.4, 2.25, 0], { tone: 'gold', size: 'xs', alpha: win(l, 10.4, 11.0, 29.2, 30) }),
-  lab('is', `isolated bright stripes: ${stripeContrasts(STRIPES.isolated).map((x) => f2(x)).join(' ')}`, [SLAT0 + 2.4, -1.45, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 11.4, 12.0, 29.2, 30) }),
-  lab('nb', 'Black Popcorn: weak boundaries · Flamingo: less stable layers', [0, -1.85, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 15.0, 15.6, 29.2, 30) }),
-  lab('brk', 'smoke and steps are stand-ins; the beam is attention, not light', [ROOM[0], -1.45, 0.3], { tone: 'dim', size: 'xs', alpha: end(19.4) }),
+  lab('ol', 'sprayed colour: no closed contour, no depth plane', [ROOM[0], 2.25, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 9.2, 9.6) }),
+  lab('cl', `close stripes: neighbour contrasts ${stripeContrasts(STRIPES.close).map((x) => f2(x)).join(' ')}`, [SLAT0 + 2.4, 2.6, 0], { tone: 'gold', size: 'xs', alpha: win(l, 10.4, 11.0, 29.2, 30) }),
+  lab('is', `isolated bright stripes: ${stripeContrasts(STRIPES.isolated).map((x) => f2(x)).join(' ')}`, [SLAT0 + 2.4, 2.15, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 11.4, 12.0, 29.2, 30) }),
+  lab('nb', 'Black Popcorn: weak boundaries · Flamingo: less stable layers', [SLAT0 + 2.4, -2.55, 1.2], { tone: 'dim', size: 'xs', alpha: win(l, 15.0, 15.6, 18.8, 19.2) }),
+  lab('brk', 'smoke and steps are stand-ins; the beam is attention, not light', [SLAT0 + 2.4, -2.55, 1.2], { tone: 'dim', size: 'xs', alpha: end(19.4) }),
 ]);
 
 // =============================================== perspective-t =============================================================
 const arcPath = (c, r, a0, a1, z0, z1, n = 30) => Array.from({ length: n }, (_, i) => { const u = i / (n - 1); const a = a0 + (a1 - a0) * u; return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), z0 + (z1 - z0) * Math.sin(Math.PI * u)]; });
 const RIB = [
-  { c: [-1.0, -1.2, 0], r: 2.0, a0: 0.15, a1: Math.PI - 0.15, mat: 'brass' },
-  { c: [1.0, -1.2, 0], r: 2.0, a0: 0.15, a1: Math.PI - 0.15, mat: 'rust' },
-  { c: [0.0, -1.2, 0], r: 2.9, a0: 0.25, a1: Math.PI - 0.25, mat: 'gold' },
+  { c: [-1.0, -1.2, 0], r: 2.0, a0: -0.33, a1: Math.PI + 0.33, mat: 'brass' },
+  { c: [1.0, -1.2, 0], r: 2.0, a0: -0.33, a1: Math.PI + 0.33, mat: 'rust' },
+  { c: [0.0, -1.2, 0], r: 2.9, a0: -0.23, a1: Math.PI + 0.23, mat: 'gold' },
 ];
 const weave = set('pt', (l) => {
   const out = [floor('pt-floor'), { id: 'pt-ground', kind: 'slab', material: 'stone', channel: 1, tint: '#1c1b20', pos: [0, 0.2, -0.6], size: [7.6, 3.8, 0.04], g: 120 }];
   RIB.forEach((rb, k) => out.push({ id: `pt-rib${k}`, kind: 'band', material: rb.mat === 'rust' ? 'brass' : rb.mat, channel: 2, ...(rb.mat === 'rust' ? { tint: '#b8592e' } : {}), path: arcPath(rb.c, rb.r, rb.a0, rb.a1, -0.2 + 0.2 * k, 0.25 - 0.15 * k), width: 0.22, twist: 0, g: 120 }));
   // a T on the left: top bar strong, the stem broken near the junction once competition acts (shot 1)
-  out.push({ id: 'pt-top', kind: 'bar', material: 'chalk', channel: 1, a: [-3.6, 1.5, 0.1], b: [-2.2, 1.5, 0.1], thick: 0.06, g: 40 });
-  out.push({ id: 'pt-stem0', kind: 'bar', material: 'chalk', channel: 1, a: [-2.9, 1.47, 0.1], b: [-2.9, 0.5, 0.1], thick: 0.035, g: 40, to: 1 });
-  out.push({ id: 'pt-stem1', kind: 'bar', material: 'chalk', channel: 1, a: [-2.9, 1.25, 0.1], b: [-2.9, 0.5, 0.1], thick: 0.035, g: 40, from: 1 });
+  out.push({ id: 'pt-top', kind: 'bar', material: 'chalk', channel: 1, a: [-3.6, 1.5, -0.55], b: [-2.2, 1.5, -0.55], thick: 0.06, g: 40 });
+  out.push({ id: 'pt-stem0', kind: 'bar', material: 'chalk', channel: 1, a: [-2.9, 1.47, -0.55], b: [-2.9, 0.5, -0.55], thick: 0.035, g: 40, to: 1 });
+  out.push({ id: 'pt-stem1', kind: 'bar', material: 'chalk', channel: 1, a: [-2.9, 1.25, -0.55], b: [-2.9, 0.5, -0.55], thick: 0.035, g: 40, from: 1 });
   // the lantern of attention: on ribbon 0 until the shroud tires, then on ribbon 2
-  const onTwo = l >= 23.6; const rb = RIB[onTwo ? 2 : 0]; const u = 0.2 + 0.6 * ((l * 0.08) % 1);
-  const a = rb.a0 + (rb.a1 - rb.a0) * u; const p = [rb.c[0] + rb.r * Math.cos(a), rb.c[1] + rb.r * Math.sin(a), 0.5];
+  const onTwo = l >= 23.6; const k = onTwo ? 2 : 0; const rb = RIB[k]; const u = 0.2 + 0.6 * ((l * 0.08) % 1);
+  const a = rb.a0 + (rb.a1 - rb.a0) * u; const rr = rb.r + 0.12; const p = [rb.c[0] + rr * Math.cos(a), rb.c[1] + rr * Math.sin(a), -0.2 + 0.2 * k + (0.25 - 0.15 * k - (-0.2 + 0.2 * k)) * Math.sin(Math.PI * u)];
   out.push({ id: 'pt-lamp', kind: 'spheres', material: 'glass', channel: 3, tint: '#fff2c8', radius: 0.16, points: [p], g: 60, from: 2 });
   out.push({ id: 'pt-glow', kind: 'cloud', material: 'light', body: false, g: 300, k: 1.0, from: 2, points: (j) => { const rb2 = RIB[j % 2 ? 0 : 2]; const aa = rb2.a0 + (rb2.a1 - rb2.a0) * hash(j, 1); return [rb2.c[0] + rb2.r * Math.cos(aa), rb2.c[1] + rb2.r * Math.sin(aa), 0.4]; } });
   return out;
 }, (l, end) => [
-  lab('t', `stem ${f2(TJUNC.weak)} · top ${f2(TJUNC.strong)}: an end gap`, [-2.9, 1.9, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 10.0, 10.6, 29.2, 30) }),
-  lab('pers', 'Mona Lisa: perspective, T-junctions, chiaroscuro', [1.8, 2.2, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 13.8, 14.2) }),
+  lab('t', `stem ${f2(TJUNC.weak)} · top ${f2(TJUNC.strong)}: an end gap`, [-2.9, 1.9, -0.4], { tone: 'gold', size: 'xs', alpha: win(l, 10.0, 10.6, 13.8, 14.2) }),
+  lab('pers', 'Mona Lisa: perspective, T-junctions, chiaroscuro', [1.8, 2.2, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 4.6, 5.0) }),
   lab('stella', 'Firuzabad, Khurasan Gate Variation I: no arc on top of all', [1.8, 2.2, 0], { tone: 'light', size: 'xs', alpha: win(l, 14.6, 15.2, 18.4, 18.8) }),
   lab('dw', `shroud dwell: ${DWELL.map((d) => `S ${f2(d.S)} → ${f2(d.dwell)}`).join(' · ')}`, [1.8, 2.2, 0], { tone: 'gold', size: 'xs', alpha: win(l, 19.4, 20.0, 29.2, 30) }),
   lab('brk', 'the painting is flat: depth from end gaps, motion from attention', [0, -2.0, 0.6], { tone: 'dim', size: 'xs', alpha: end(24.4) }),
@@ -158,20 +160,21 @@ const sandOf = (img, k, from, to) => ({ id: `mg-sand${k}`, kind: 'cloud', materi
 } });
 const NOON = gist(1, 1).full; const DUSK = gist(1, 0.15).full;
 const gistSet = set('mg', (l) => {
-  const out = [floor('mg-floor'), { id: 'mg-board', kind: 'slab', material: 'stone', channel: 1, tint: '#3a332c', pos: [GC[0], GC[1], GC[2] - 0.06], size: [GW * GS + 0.3, GH * GS + 0.3, 0.06], g: 120, to: 3 }];
+  const out = [floor('mg-floor'), { id: 'mg-board', kind: 'slab', material: 'stone', channel: 1, tint: '#3a332c', pos: [GC[0], GC[1], GC[2] - 0.06], size: [GW * GS + 0.3, GH * GS + 0.3, 0.06], g: 120, to: 3 }, ...easel('mg-ez', { x: [GC[0] - (GW * GS + 0.3) / 2, GC[0] + (GW * GS + 0.3) / 2], y: [GC[1] - (GH * GS + 0.3) / 2, GC[1] + (GH * GS + 0.3) / 2], z: GC[2] - 0.06, d: 0.06, floorY: FLOOR_TOP, to: 3 })];
+  [-2.0, 2.0].forEach((dx, k) => out.push({ id: `mg-wall${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [dx + 0.1, (FLOOR_TOP + 1.6) / 2, -0.45], size: [2.7, 1.6 - FLOOR_TOP, 0.04], g: 60, from: 3 }));
   out.push(sandOf(GIST.coarse, 0, 0, 2), sandOf(GIST.full, 1, 2, 3));
   // two facades: noon (stone tiles in deep relief) and sunset (flatter)
   [[NOON, -2.0, 0.12], [DUSK, 2.0, 0.03]].forEach(([img, dx, relief], k) => img.forEach((v, i) => {
     if (i % 2 === 1 || Math.floor(i / GW) % 2 === 1) return; // a 8 x 8 relief of 2 x 2 blocks
-    const p = cellAt(i); out.push({ id: `mg-f${k}-${i}`, kind: 'slab', material: 'stone', channel: 1, tint: toneOf(v), pos: [p[0] * 0.75 + dx + 0.1, p[1] * 0.75 + 0.1, -0.4 + relief * v * 3], size: [0.3, 0.3, 0.06 + relief * v * 3], g: 10, from: 3 });
+    const p = cellAt(i); out.push({ id: `mg-f${k}-${i}`, kind: 'slab', material: 'stone', channel: 1, tint: toneOf(v), pos: [p[0] * 0.75 + dx + 0.1, p[1] * 0.75 + 0.1, -0.43 + (0.06 + 1.5 * relief * v * 3) / 2], size: [0.3, 0.3, 0.06 + 1.5 * relief * v * 3], g: 10, from: 3 });
   }));
   return out;
 }, (l, end) => [
   lab('perry', 'Perry 1927: once painted, strokes an inch apart; twice, the subject emerges', [0, 2.25, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 9.2, 9.6) }),
   lab('r', `coarse 2 × 2 throws against full: r = ${f2(GIST.r)}`, [0, 2.25, 0], { tone: 'gold', size: 'sm', alpha: win(l, 10.0, 10.6, 18.4, 18.8) }),
-  lab('noon', 'noon: sharp webs, deep relief', [-2.0, -1.45, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 20.2, 20.8, 29.2, 30) }),
-  lab('dusk', 'sunset: near equiluminant, flatter', [2.0, -1.45, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 20.6, 21.2, 29.2, 30) }),
-  lab('rouen', 'Rouen Cathedral, over thirty canvases in the 1890s', [0, 2.25, 0], { tone: 'dim', size: 'xs', alpha: win(l, 19.4, 20.0, 29.2, 30) }),
+  lab('noon', 'noon: sharp webs, deep relief', [-2.0, 1.85, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 20.2, 20.8, 29.2, 30) }),
+  lab('dusk', 'sunset: near equiluminant, flatter', [2.0, 2.2, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 20.6, 21.2, 29.2, 30) }),
+  lab('rouen', 'Rouen Cathedral, over thirty canvases in the 1890s', [0, 2.6, 0], { tone: 'dim', size: 'xs', alpha: win(l, 19.4, 20.0, 29.2, 30) }),
   lab('brk', 'the brain does not paint: gist is a fast coarse classification', [0, -1.95, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 14.6, 15.2, 18.4, 18.8) }),
 ]);
 

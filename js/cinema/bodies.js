@@ -211,7 +211,7 @@ export function createBodies(THREE, scene) {
       const key = keyOf(s);
       if (!e || e.key !== key) {
         if (e) { scene.remove(e.obj); disposeObj(e.obj); }
-        let mat = s.kind === 'text' ? null : surface(THREE, s.material).clone();
+        let mat = s.kind === 'text' ? null : surface(THREE, s.material, s.kind).clone();
         const obj = build(s, mat); if (!mat) mat = obj.userData.ownMaterial; obj.renderOrder = mat.depthWrite ? 0 : 1;
         obj.traverse?.((o) => { o.renderOrder = obj.renderOrder; });
         scene.add(obj); e = { key, obj, mat }; live.set(s.id, e);
@@ -222,7 +222,7 @@ export function createBodies(THREE, scene) {
       e.mat.uniforms.uTime.value = time; e.mat.uniforms.uOpacity.value = s.solid;
       // tint: an optional colour over the material's own (a glass bead that carries a base's colour); a hex string.
       if (s.tint) { if (e.tint !== s.tint) { const c = new THREE.Color(s.tint); e.mat.uniforms.uTint.value.set(c.r, c.g, c.b); e.tint = s.tint; } }
-      else if (e.tint) { e.mat.uniforms.uTint.value.copy(surface(THREE, s.material).uniforms.uTint.value); e.tint = null; }
+      else if (e.tint) { e.mat.uniforms.uTint.value.copy(surface(THREE, s.material, s.kind).uniforms.uTint.value); e.tint = null; }
       if (s.ripple) e.mat.uniforms.uRipple.value.set(s.ripple[0], s.ripple[1], s.ripple[2], s.ripple[3]); else e.mat.uniforms.uRipple.value.set(0, 0, 0, 0);
       if (e.mat.userData.family !== 'glass' && e.mat.userData.family !== 'water') e.mat.depthWrite = s.solid > 0.6;
     }

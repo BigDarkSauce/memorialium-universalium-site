@@ -10,7 +10,10 @@
  * named, never copied: the meadow is our rendering of the principle.
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
-import { floor, set, lab, win, cam, every, hash, FLOOR_Y } from './c05-parts.js';
+import { floor, set, lab, win, cam, every, hash, FLOOR_Y, FLOOR_TOP } from './c05-parts.js';
+import { easel } from './c09-kit.js';
+import { phonedAt } from './c04-parts.js';
+import { column } from '../../../../core/cinema/props.js';
 import { A, G } from '../palettes/kit.js';
 import { anchor, steady, diffuse, line20, compartmentMean } from '../../../../core/cmrb/filling.js';
 import { fmt } from '../../../../core/cmrb/round.js';
@@ -35,7 +38,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'Weak boundaries wander with attention, and the poppies seem to sway.' },
         { at: 23.4, say: 'Fuzzy grouping links his loose strokes; many scales show strokes and scene.' },
       ],
-      camera: [cam(0, [0.0, 0.6, 9.2], [0.0, 0.3, 0], 9), cam(14, [0.0, 1.6, 8.6], [0.0, -0.4, 0], 9), cam(30, [0.6, 2.0, 8.2], [0.2, -0.6, 0], 9)],
+      camera: phonedAt([cam(0, [0.0, 0.6, 9.2], [0.0, 0.3, 0], 9), cam(14, [0.0, 1.6, 8.6], [0.0, -0.4, 0], 9), cam(30, [0.6, 2.0, 8.2], [0.2, -0.6, 0], 9)], [[0, [0, 0.6, -0.4], 5.8], [5.0, [0, 0.3, -0.2], 6.0], [14.2, [0, -1.2, 0], 8.2]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 14.4, dur: 1.8, stagger: 0.4, lift: 0.4 }],
       model: { text: 'our meadow, not the painting · relative luminance, BT.709', up: 0.86 },
     },
@@ -49,7 +52,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'One graded highlight makes a whole matte vase look glossy.' },
         { at: 23.4, say: 'Make it abrupt or turn it: the gloss vanishes, the webs no longer join.' },
       ],
-      camera: [cam(2, [0.0, 0.8, 9.0], [0.0, 0.0, 0], 9), cam(30, [0.6, 0.6, 8.4], [0.4, 0.0, 0], 8.5)],
+      camera: phonedAt([cam(2, [0.0, 0.8, 9.0], [0.0, 0.0, 0], 9), cam(30, [0.6, 0.6, 8.4], [0.4, 0.0, 0], 8.5)], [[0, [-1.0, 0.9, -0.5], 6.8], [18.8, [-0.6, 0.3, -0.3], 8.8]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.2, dur: 1.4, stagger: 0.3 }, { at: 19.0, dur: 1.4, stagger: 0.3 }, { at: 23.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our tiles: equal centres, ramps of four steepnesses', up: 0.86 },
     },
@@ -63,7 +66,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: `As wide as the kernel: blurred peak ${f2(ANCHOR.wide.anchor)}, lightness ${f2(ANCHOR.wide.lightness[6])}: exactly white.` },
         { at: 23.4, say: 'HLAW calls both white. Bleckner\'s glowing points add contrast and webs.' },
       ],
-      camera: [cam(2, [0.2, 0.6, 9.0], [0.2, -0.3, 0], 9), cam(30, [0.0, 0.8, 8.6], [0.0, -0.3, 0], 9)],
+      camera: phonedAt([cam(2, [0.2, 0.6, 9.0], [0.2, -0.3, 0], 9), cam(30, [0.0, 0.8, 8.6], [0.0, -0.3, 0], 9)], [[0, [0, -0.6, 0], 8.6], [14.2, [-2.2, -1.0, 0.2], 4.4], [18.8, [2.2, -1.0, 0.2], 4.4], [23.4, [0, -0.7, 0], 8.6]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.8, dur: 1.6, stagger: 0.3 }, { at: 14.4, dur: 1.4, stagger: 0.3 }],
       model: { text: 'the synthesis\'s example: box kernel of width 4', up: 0.86 },
     },
@@ -76,10 +79,11 @@ const POPPIES = Array.from({ length: 40 }, (_, i) => [-3.6 + 7.2 * hash(i, 1), F
 const plein = set('pa', (l) => {
   const g = gAt(l); const c = Math.abs(dimmer(g));
   const wob = 0.06 * Math.max(0, 1 - c / 0.15) * Math.sin(5.1 * l);
-  const out = [floor('pa-floor')];
+  const out = [floor('pa-floor'), { id: 'pa-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#2c2a30', pos: [0, (FLOOR_TOP + 1.9) / 2, -0.48], size: [5.8, 1.9 - FLOOR_TOP, 0.04], g: 120, to: 1 }];
   out.push({ id: 'pa-red', kind: 'slab', material: 'chalk', channel: 1, tint: hex(RED), pos: [-1.3 + wob / 2, 0.6, -0.4], size: [2.6 + wob, 2.2, 0.04], g: 120, to: 1 });
   out.push({ id: 'pa-green', kind: 'slab', material: 'chalk', channel: 1, tint: hex(GREEN.map((v) => v * g)), pos: [1.3 + wob / 2, 0.6, -0.4], size: [2.6 - wob, 2.2, 0.04], g: 120, to: 1 });
   out.push({ id: 'pa-beamR', kind: 'cloud', material: 'light', body: false, g: 260, k: 0.9, to: 1, points: (j) => [-1.3 + (hash(j, 1) - 0.5) * 2.2, 2.4 - 1.6 * hash(j, 2), 0.2] });
+  out.push(...column('pa-stand', { foot: [0, FLOOR_TOP, 0.1], height: -1.6 - FLOOR_TOP, radius: 0.1, to: 1 }).pieces);
   out.push({ id: 'pa-dial', kind: 'disc', material: 'brass', channel: 2, pos: [0, -1.2, 0.1], radius: 0.4, thick: 0.08, g: 80, to: 1 });
   const ang = Math.PI * (0.5 - (g - BALANCE) / 2.2);
   out.push({ id: 'pa-needle', kind: 'bar', material: 'iron', channel: 2, a: [0, -1.2, 0.18], b: [0.35 * Math.cos(ang), -1.2 + 0.35 * Math.sin(ang), 0.18], thick: 0.02, g: 20, to: 1 });
@@ -87,7 +91,7 @@ const plein = set('pa', (l) => {
   out.push({ id: 'pa-field', kind: 'slab', material: 'stone', channel: 1, tint: hex(GREEN), pos: [0, FLOOR_Y + 0.05, 0], size: [8, 0.04, 3.2], g: 160, from: 1 });
   const sway = 0.05 * Math.max(0, 1 - Math.abs(LUM.rg) / 0.15);
   out.push({ id: 'pa-poppies', kind: 'spheres', material: 'glass', channel: 2, tint: hex(RED), radius: 0.1, points: POPPIES.map(([x, y, z], i) => [x + sway * Math.sin(1.3 * l + i), y, z + sway * Math.cos(1.1 * l + 2 * i)]), g: 260, from: 1 });
-  const gz = [2.6 * Math.sin(0.37 * l), FLOOR_Y + 0.4, 1.0 * Math.cos(0.53 * l)];
+  const gz = [2.6 * Math.sin(0.37 * l), FLOOR_Y + 0.15, 1.0 * Math.cos(0.53 * l)];
   out.push({ id: 'pa-gaze', kind: 'spheres', material: 'gold', channel: 3, radius: 0.08, points: [gz], g: 40, from: 1 });
   return out;
 }, (l, end) => {
@@ -97,7 +101,7 @@ const plein = set('pa', (l) => {
     lab('rw', `red against white: ${f3(LUM.rw)}`, [-1.3, -0.95, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 10.2, 10.8, 13.8, 14.2) }),
     lab('y', 'Y = 0.2126 R + 0.7152 G + 0.0722 B', [0, -1.85, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 6.0, 6.6, 13.8, 14.2) }),
     lab('poppy', `red ${f3(LUM.red)} · green ${f3(LUM.green)} · contrast ${f3(LUM.rg)}`, [0, -0.4, -1.6], { tone: 'gold', size: 'sm', alpha: win(l, 14.8, 15.4, 29.2, 30) }),
-    lab('repro', 'reproductions that break equiluminance lose the sway', [0, -0.75, -1.6], { tone: 'light', size: 'xs', alpha: win(l, 19.4, 20.0, 29.2, 30) }),
+    lab('repro', 'reproductions that break equiluminance lose the sway', [0, -1.05, -1.6], { tone: 'light', size: 'xs', alpha: win(l, 19.4, 20.0, 29.2, 30) }),
     lab('brk', 'the sway is ours: in the painting only the boundary is weak', [0, FLOOR_Y + 0.3, 2.0], { tone: 'dim', size: 'xs', alpha: end(24.0) }),
   ];
 });
@@ -107,7 +111,7 @@ const TILE = 0.85; const TX = (k) => -3.6 + k * 1.75; const TY = 0.9;
 const ramp = (k, r) => (k === 0 ? 0.15 : 0.15 + (TILE - 0.15) * Math.max(0, 1 - r * (4 - k) / 3)); // ash shade at ring r (0 nearest) of tile k
 const gray = (v) => { const c = Math.round(v * 255).toString(16).padStart(2, '0'); return `#${c}${c}${c}`; };
 const webs = set('bw', (l) => {
-  const out = [floor('bw-floor'), { id: 'bw-ground', kind: 'slab', material: 'stone', channel: 1, tint: '#1a181c', pos: [-1.0, TY, -0.5], size: [7.6, 1.9, 0.04], g: 120 }];
+  const out = [floor('bw-floor'), { id: 'bw-ground', kind: 'slab', material: 'stone', channel: 1, tint: '#1a181c', pos: [-1.0, TY, -0.5], size: [7.6, 1.9, 0.04], g: 120 }, ...easel('bw-ez', { x: [-4.8, 2.8], y: [TY - 0.95, TY + 0.95], z: -0.5, d: 0.04, floorY: FLOOR_TOP })];
   for (let k = 0; k < 4; k += 1) {
     for (let r = 3; r >= 0; r -= 1) out.push({ id: `bw-ash${k}-${r}`, kind: 'slab', material: 'stone', channel: 1, tint: gray(ramp(k, r)), pos: [TX(k), TY, -0.46 + (3 - r) * 0.01], size: [0.7 + 0.22 * (r + 1), 0.7 + 0.22 * (r + 1), 0.01], g: 14 });
     out.push({ id: `bw-tile${k}`, kind: 'slab', material: 'chalk', channel: 1, tint: gray(TILE), pos: [TX(k), TY, -0.4], size: [0.6, 0.6, 0.02], g: 30 });
@@ -138,20 +142,22 @@ const rake = set('la', (l) => {
     out.push({ id: `la-trough-${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5a4a3a', pos: [x0, BASE - 0.05, 0], size: [3.9, 0.1, 0.7], g: 80 });
     out.push({ id: `la-sand-${k}`, kind: 'cloud', material: 'sand', body: false, g: 1300, k: 1.0, points: heap(L, x0) });
     const B = blurOf(L);
-    out.push({ id: `la-smooth-${k}`, kind: 'tubes', material: 'chalk', channel: 2, paths: [B.map((v, i) => [x0 + CX(i) * 0.45, BASE + 0.05 + v * HS, 0.4])], thick: 0.02, g: 80, from: 1 });
+    out.push({ id: `la-smooth-${k}`, float: 'the blurred profile, a plotted curve drawn over its heap', kind: 'tubes', material: 'chalk', channel: 2, paths: [B.map((v, i) => [x0 + CX(i) * 0.45, BASE + 0.05 + v * HS, 0.4])], thick: 0.02, g: 80, from: 1 });
     const top = ANCHOR[k].anchor;
-    out.push({ id: `la-white-${k}`, kind: 'bar', material: 'gold', channel: 3, a: [x0 - 1.8, BASE + 0.05 + top * HS, 0.42], b: [x0 + 1.8, BASE + 0.05 + top * HS, 0.42], thick: 0.015, g: 60, from: 1 });
+    out.push({ id: `la-white-${k}`, float: 'the level anchored as white, a drawn line', kind: 'bar', material: 'gold', channel: 3, a: [x0 - 1.8, BASE + 0.05 + top * HS, 0.42], b: [x0 + 1.8, BASE + 0.05 + top * HS, 0.42], thick: 0.015, g: 60, from: 1 });
   });
   const rx = -4.2 + 8.4 * win(l, 9.8, 13.6);
-  out.push({ id: 'la-rake', kind: 'bar', material: 'brass', channel: 2, a: [rx, BASE + 1.4, 0.5], b: [rx, BASE + 0.1, 0.5], thick: 0.04, g: 40, from: 1, alpha: 1 - win(l, 13.6, 14.4) });
+  out.push({ id: 'la-rail-beam', kind: 'bar', material: 'wood', channel: 1, a: [-4.5, BASE + 1.44, 0.5], b: [4.5, BASE + 1.44, 0.5], thick: 0.05, g: 30, from: 1, to: 2 });
+  [-4.5, 4.5].forEach((x, k) => out.push({ id: `la-rail-post${'LR'[k]}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_TOP, 0.5], b: [x, BASE + 1.46, 0.5], thick: 0.05, g: 20, from: 1, to: 2 }));
+  out.push({ id: 'la-rake', kind: 'bar', material: 'brass', channel: 2, a: [rx, BASE + 1.42, 0.5], b: [rx, BASE + 0.1, 0.5], thick: 0.04, g: 40, from: 1, alpha: 1 - win(l, 13.6, 14.4) });
   out.push({ id: 'la-glow', kind: 'cloud', material: 'ember', body: false, g: 300, k: 1.3, from: 2, points: (j) => [-2.2 + CX(6) * 0.45 + (hash(j, 1) - 0.5) * 0.25, BASE + 0.05 + 10 * HS * hash(j, 2), 0] });
   out.push({ id: 'la-chalk', kind: 'slab', material: 'chalk', channel: 1, pos: [2.2 + (CX(6) + CX(9)) / 2 * 0.45, BASE + 0.05 + 5 * HS, 0], size: [4 * 0.5 * 0.45, 10 * HS, 0.4], g: 160, from: 2 });
   return out;
 }, (l, end) => [
   lab('hl', 'HLAW: white = the highest luminance (10 here)', [0, 0.9, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 9.2, 9.6) }),
-  lab('fail', 'Gelb: a black paper in a spotlight looks white, till whiter paper joins it', [0, 0.55, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.4, 6.0, 9.2, 9.6) }),
+  lab('fail', 'Gelb: a black paper in a spotlight looks white, till whiter paper joins it', [0, 0.35, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.4, 6.0, 9.2, 9.6) }),
   lab('n', `blurred peak ${f2(ANCHOR.narrow.anchor)} → lightness ${f2(ANCHOR.narrow.lightness[6])}`, [-2.2, BASE + 1.6, 0.4], { tone: 'ember', size: 'sm', alpha: win(l, 14.6, 15.2, 29.2, 30) }),
-  lab('w', `blurred peak ${f2(ANCHOR.wide.anchor)} → lightness ${f2(ANCHOR.wide.lightness[6])}`, [2.2, BASE + 1.6, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 19.2, 19.8, 29.2, 30) }),
+  lab('w', `blurred peak ${f2(ANCHOR.wide.anchor)} → lightness ${f2(ANCHOR.wide.lightness[6])}`, [2.2, BASE + 2.05, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 19.2, 19.8, 29.2, 30) }),
   lab('hlaw', `HLAW: ${f2(ANCHOR.narrow.hlaw[6])} and ${f2(ANCHOR.wide.hlaw[6])}, both white`, [0, 0.9, 0], { tone: 'light', size: 'xs', alpha: win(l, 23.8, 24.4, 29.2, 30) }),
   lab('brk', 'the rake only sets where white is anchored; the heaps keep their heights', [0, -2.3, 0.6], { tone: 'dim', size: 'xs', alpha: end(15.6) }),
 ]);

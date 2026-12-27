@@ -29,6 +29,7 @@ const typing = (t) => t instanceof HTMLElement && (t.isContentEditable || t.tagN
 
 export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper = () => {}, onHold = () => {}, onEnd = () => {}, onChange = () => {}, onNames = () => {}, read = (t) => t }) {
   const ep = episode.ep;
+  let cardShown = 0; // how far the chapter card is up (0 to 1): a model note waits under it
   let c = clock.start(); let lastHeld = null; let ended = false;
   const chapters = timeline.chapters(ep);
 
@@ -156,7 +157,7 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
     }
     deep.hidden = !dives.length; deep.style.opacity = String(dives.length ? span(local, 1.2, 2.2) : 0);
     title.textContent = scene.title;
-    card.style.opacity = String(ca); card.hidden = ca < 0.01;
+    card.style.opacity = String(ca); card.hidden = ca < 0.01; cardShown = ca;
     heldNote.hidden = !c.held;
     scrub.value = String(c.t);
     fill.style.width = `${(c.t / ep.total) * 100}%`;
@@ -183,6 +184,7 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
 
   refresh();
   return {
+    cardShown: () => cardShown,
     tick, seek, toggle, play, pause, release, speed, refresh,
     state: () => c,
     show(on) { root.hidden = !on; if (on) measureNames(); },

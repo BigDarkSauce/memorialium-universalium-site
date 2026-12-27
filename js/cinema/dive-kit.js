@@ -67,6 +67,18 @@ function polyAt(pts, s) { // s in 0..1 by arc length
   const u = (want - len[i - 1]) / Math.max(1e-9, len[i] - len[i - 1]); return lerp(pts[i - 1], pts[i], Math.min(1, Math.max(0, u)));
 }
 
+// A text piece's characters and its non-blank ones, worked out once per piece rather than once per grain (a long slate line
+// split into cells for each of its thousands of grains made a formation cost 20 ms).
+const TEXT_CELLS = new WeakMap();
+function textCells(p) {
+  let c = TEXT_CELLS.get(p);
+  if (!c || c.text !== p.text) {
+    const chars = cells(p.text); c = { text: p.text, chars, live: chars.map((ch, i) => (ch.trim() ? i : -1)).filter((i) => i >= 0) };
+    TEXT_CELLS.set(p, c);
+  }
+  return c;
+}
+
 /** Point j of count on a piece's shape (where its grain gathers). */
 export function sample(p, j, count, at, letter) {
   const r1 = grain(at + j, 301); const r2 = grain(at + j, 302); const r3 = grain(at + j, 303); const r4 = grain(at + j, 304);
@@ -138,12 +150,13 @@ export function sample(p, j, count, at, letter) {
       return add(pos, rotate([rr * Math.cos(a), -p.depth * Math.cos((u * Math.PI) / 2), rr * Math.sin(a)], p.rot));
     }
     case 'text': {
-      const chars = cells(p.text); const live = chars.map((ch, i) => (ch.trim() ? i : -1)).filter((i) => i >= 0);
+      const { chars, live } = textCells(p);
       if (!live.length) return pos;
       const per = Math.max(1, Math.floor(count / live.length)); const ci = live[Math.min(live.length - 1, Math.floor(j / per))]; const jj = j % per;
       const h = p.height ?? 0.6; const em = h * cellWidth(p.font); const w = chars.length * em;
       const x0 = p.align === 'left' ? 0 : p.align === 'right' ? -w : -w / 2;
-      const pts = letter(chars[ci], per, h * 0.72, 7 + ci);
+      const tc = TEXT_CELLS.get(p); if (tc.per !== per || tc.h !== h || tc.letter !== letter) { tc.per = per; tc.h = h; tc.letter = letter; tc.pts = new Map(); }
+      let pts = tc.pts.get(ci); if (!pts) { pts = letter(chars[ci], per, h * 0.72, 7 + ci); tc.pts.set(ci, pts); }
       const s = [x0 + (ci + 0.5) * em + pts[jj * 3], pts[jj * 3 + 1], pts[jj * 3 + 2] * 0.2];
       return add(pos, rotate(s, p.rot));
     }
@@ -274,7 +287,9 @@ function withHold(film, hold, models = {}, forms = null) {
   }
   function holdFrame(state, prev, mix, time) {
     const grains = hold.grains && forms ? { a: formOf(prev ?? state), b: formOf(state) } : null;
-    const camera = drift(hold.camera ?? base.camera, time, 0.5);
+    // On a phone the hold is framed whole, or by its own hold.camera.phone { look, span }; the film's frame names one part only.
+    const phone = hold.camera?.phone ? { ...hold.camera.phone, weight: 1, hold: true } : undefined;
+    const camera = { ...drift(hold.camera ?? base.camera, time, 0.5), phone };
     const labels = (hold.labels?.(state, prev, mix, time) ?? []).filter((l) => l && l.text).map((l) => ({ tone: 'light', size: 'sm', alpha: 1, ...l }));
     if (m) { const { text, ...place } = typeof m === 'string' ? { text: m } : m; labels.push(modelBadge(camera, sayAt(text, t - scene.start).text, 1, scene.id, place)); }
     return {

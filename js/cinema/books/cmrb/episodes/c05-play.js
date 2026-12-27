@@ -15,6 +15,7 @@
  *   coda             Figure and Ground; next station
  */
 import { indexOf, part } from '../../../dive-kit.js';
+import { phonedAt } from './c04-parts.js';
 import { f3, f2, EHR, EHR_FIRST, EHR_FULL, LINE, NEON_GAP, WEBS, KAN } from './c05-values.js';
 
 const at = (t, pos, look, span = 9) => ({ at: t, pos, look, span });
@@ -34,7 +35,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.8, say: 'Yet a photometer reads the same light inside and out.' },
         { at: 21.8, say: 'Why so many illusions? Perhaps much of the real is built so.' },
       ],
-      camera: [at(0, [0.2, 0.5, 9.2], [0.3, 0.2, 0], 8.5), at(14, [-0.2, 0.4, 8.4], [0.0, 0.2, 0], 8), at(26, [0.3, 0.6, 8.8], [0.3, 0.2, 0], 8.5)],
+      camera: phonedAt([at(0, [0.2, 0.5, 9.2], [0.3, 0.2, 0], 8.5), at(14, [-0.2, 0.4, 8.4], [0.0, 0.2, 0], 8), at(26, [0.3, 0.6, 8.8], [0.3, 0.2, 0], 8.5)], [[0, [-1.3, 0.25, 0], 4.2], [5.3, [0.2, 0.7, 0], 6.4], [14.1, [-1.3, 0.4, 0], 4.6], [18.5, [0.6, 0.0, 0], 6.6], [22.5, [-0.4, 0.4, 0], 6.6]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 4.8, dur: 1.4, stagger: 0.3 }, { at: 9.2, dur: 1.6, stagger: 0.3, lift: 0.4 }, { at: 17.8, dur: 1.2, stagger: 0.2 }],
       model: { text: 'our grid model: a bright contour at each line end', up: 0.86 },
     },
@@ -47,7 +48,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 13.6, say: 'A probe reads the same slate on both sides: known, not seen.' },
         { at: 18.0, say: 'So consciousness is not only qualia; seeing must serve action.' },
       ],
-      camera: [at(2, [0.0, 0.6, 9.0], [0.0, 0.3, 0], 8.5), at(24, [0.6, 0.4, 8.4], [0.2, 0.3, 0], 8)],
+      camera: phonedAt([at(2, [0.0, 0.6, 9.0], [0.0, 0.3, 0], 8.5), at(24, [0.6, 0.4, 8.4], [0.2, 0.3, 0], 8)], [[0, [0.2, 0.5, 0], 4.4], [14.3, [0.1, 0.1, 0], 5.6], [18.7, [0.2, 0.6, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 6.6, dur: 1.2, stagger: 0.2 }, { at: 13.8, dur: 1.2, stagger: 0.2 }],
     },
     {
@@ -60,7 +61,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 18.4, say: 'One closed boundary, but the sign is gone: it carries no lightness.' },
         { at: 23.0, say: 'All boundaries are invisible: the price of outlining objects on any ground.' },
       ],
-      camera: [at(2, [0.0, 7.6, 6.2], [0.0, -1.7, -0.3], 10), at(14, [0.6, 7.2, 6.8], [0.0, -1.7, -0.3], 10), at(28, [-0.4, 6.8, 7.2], [0.0, -1.6, -0.3], 10)],
+      camera: phonedAt([at(2, [0.0, 7.6, 6.2], [0.0, -1.7, -0.3], 10), at(14, [0.6, 7.2, 6.8], [0.0, -1.7, -0.3], 10), at(28, [-0.4, 6.8, 7.2], [0.0, -1.6, -0.3], 10)], [[0, [0, -1.8, -0.2], 5.4], [14.5, [3.0, -1.2, -1.6], 4.6], [19.1, [0, -1.8, -0.2], 5.4]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.6, dur: 1.4, stagger: 0.3 }, { at: 14.0, dur: 1.4, stagger: 0.3 }, { at: 18.6, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our numbers: contrast 0.5 on every arc', up: 0.86 },
     },
@@ -74,7 +75,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.6, say: 'One post sending ropes outward would clutter the field with lines.' },
         { at: 21.8, say: 'So every line we see is partly built, and looks just as real.' },
       ],
-      camera: [at(2, [0.0, 0.8, 9.6], [0.0, 0.0, 0], 9.5), at(26, [0.4, 0.6, 9.2], [0.2, 0.0, 0], 9)],
+      camera: phonedAt([at(2, [0.0, 0.8, 9.6], [0.0, 0.0, 0], 9.5), at(26, [0.4, 0.6, 9.2], [0.2, 0.0, 0], 9)], [[0, [0, 0.6, 0], 8.8], [5.5, [-3.0, -0.9, 0], 3.6], [14.1, [3.0, -0.9, 0], 3.6], [18.3, [0, -0.9, 0], 3.6], [22.5, [0, 0.6, 0], 8.8]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.0, dur: 1.4, stagger: 0.3 }, { at: 9.4, dur: 1.4, stagger: 0.3 }, { at: 17.8, dur: 1.2, stagger: 0.3 }, { at: 21.9, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our rope: tuning band 40°, AND threshold 1.5', up: 0.86 },
     },
@@ -91,7 +92,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 28.4, say: `Open the wall: ${f3(LINE.open.inside.mean)}; leaky: ${f2(LINE.leaky.inside.mean)}. The two sides converge.` },
         { at: 32.4, say: 'A dam shows an invisible boundary by holding two levels.' },
       ],
-      camera: [at(2, [-0.4, 0.6, 9.4], [-0.2, 0.2, 0], 9), at(18, [0.2, 0.5, 9.6], [0.2, 0.1, 0], 9.5), at(36, [0.0, 0.2, 9.4], [0.0, -0.3, 0], 9.5)],
+      camera: phonedAt([at(2, [-0.4, 0.6, 9.4], [-0.2, 0.2, 0], 9), at(18, [0.2, 0.5, 9.6], [0.2, 0.1, 0], 9.5), at(36, [0.0, 0.2, 9.4], [0.0, -0.3, 0], 9.5)], [[0, [-2.7, 0.9, 0], 3.8], [5.7, [1.75, 1.3, 0], 5.8], [24.7, [0, -1.2, 0], 6.4]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.6, dur: 1.0, stagger: 0.2 }, { at: 13.0, dur: 1.0, stagger: 0.2 }, { at: 16.4, dur: 1.0, stagger: 0.2 }, { at: 20.2, dur: 1.0, stagger: 0.2 }, { at: 24.2, dur: 1.4, stagger: 0.3 }],
       model: { text: `published law, our notation · Kanizsa on our grid: ${f3(KAN.plain.contrast)} brighter`, up: 0.86 },
     },
@@ -105,7 +106,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 18.0, say: 'One percept from opposites: complementary consistency, kept by feedback.', concept: 'complementary consistency' },
         { at: 22.4, say: 'Groupings emerge from many inducers: a dive maps that new geometry.', concept: 'emergent groupings' },
       ],
-      camera: [at(2, [0.0, 5.8, 6.6], [0.0, -1.2, 0], 9.5), at(28, [0.5, 5.2, 7.2], [0.2, -1.0, 0], 9.5)],
+      camera: phonedAt([at(2, [0.0, 5.8, 6.6], [0.0, -1.2, 0], 9.5), at(28, [0.5, 5.2, 7.2], [0.2, -1.0, 0], 9.5)], [[0, [3.2, -0.4, -2.0], 4.6], [9.9, [-0.9, -1.6, 0], 6.2], [23.1, [0, -1.4, -0.4], 7.5]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.4, dur: 1.4, stagger: 0.3 }, { at: 18.2, dur: 1.4, stagger: 0.3 }],
     },
     {
@@ -118,7 +119,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.4, say: `Lower the black contrast below ${f2(NEON_GAP.threshold)}: the gaps close, spreading stops.` },
         { at: 21.6, say: 'Outward, unoriented, colour-sensitive: neon shows filling-in\'s properties at once.' },
       ],
-      camera: [at(2, [0.0, 4.6, 3.8], [0.0, -1.8, 0.0], 6.5), at(13, [0.3, 4.9, 3.4], [0.0, -1.8, 0.0], 6.5), at(26, [-0.3, 4.4, 4.0], [0.0, -1.8, 0.0], 6.5)],
+      camera: phonedAt([at(2, [0.0, 4.6, 3.8], [0.0, -1.8, 0.0], 6.5), at(13, [0.3, 4.9, 3.4], [0.0, -1.8, 0.0], 6.5), at(26, [-0.3, 4.4, 4.0], [0.0, -1.8, 0.0], 6.5)], [[0, [0, -1.8, 0], 7.2], [5.3, [0, -1.8, -0.6], 4.6], [22.3, [0, -1.8, 0], 6.0]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.0, dur: 1.6, stagger: 0.3 }, { at: 17.6, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our grid model: blue contrast 0.3, k = 0.5', up: 0.86 },
     },
@@ -133,7 +134,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'We see the webs only through what they trap: they are invisible.' },
         { at: 26.4, say: 'And white must be anchored: the painters\' dives go deeper.', concept: 'lightness anchoring' },
       ],
-      camera: [at(2, [0.4, 1.0, 9.4], [0.2, 0.0, 0], 9), at(14, [0.2, 4.6, 7.8], [0.4, -0.4, 0], 9), at(30, [0.0, 3.0, 8.8], [0.2, -0.2, 0], 9)],
+      camera: phonedAt([at(2, [0.4, 1.0, 9.4], [0.2, 0.0, 0], 9), at(14, [0.2, 4.6, 7.8], [0.4, -0.4, 0], 9), at(30, [0.0, 3.0, 8.8], [0.2, -0.2, 0], 9)], [[0, [-2.8, 0.3, 0], 3.6], [5.5, [1.8, -0.2, 0], 4.6], [27.1, [-0.6, 0, 0], 7.6]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.4, dur: 1.6, stagger: 0.3 }, { at: 13.8, dur: 1.4, stagger: 0.3 }, { at: 18.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our toy: five scales, web threshold 0.06', up: 0.86 },
     },
@@ -146,7 +147,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 9.6, say: 'Figure: and painters found these rules by trial, long before us.' },
         { at: 13.0, say: 'Next: c06, brightness and filling-in.' },
       ],
-      camera: [at(2, [0.0, 0.9, 9.6], [0.0, 0.0, 0], 9), at(16, [0.0, 1.3, 10.6], [0.0, 0.2, 0], 9.5)],
+      camera: phonedAt([at(2, [0.0, 0.9, 9.6], [0.0, 0.0, 0], 9), at(16, [0.0, 1.3, 10.6], [0.0, 0.2, 0], 9.5)], [[0, [0, 0.2, 0.3], 6.4]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }],
     },
   ],

@@ -66,9 +66,9 @@ const delta = set('dl', (l) => {
   lab('phys', 'physics: banks of ready maths', [-2.6, -0.3, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 4.6, 5.2, 13.2, 14) }),
   lab('psy', 'psychology: a marsh of data', [2.4, -0.9, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10, 13.2, 14) }),
   lab('boat', 'Helmholtz', boatAt(l).map((x, i) => x + [0, 0.3, 0][i]), { tone: 'dim', size: 'xs', alpha: win(l, 1.4, 2.0, 12.6, 13.2) }),
-  lab('ramp', 'the light: a smooth ramp', [WALLX(9), 0.2, 0.3], { tone: 'light', size: 'xs', alpha: end(16.4) }),
+  lab('ramp', 'the light: a smooth ramp', [WALLX(6), 0.2, 0.3], { tone: 'light', size: 'xs', alpha: end(16.4) }),
   lab('resp', 'our network\'s response', [WALLX(12), 1.6, 0], { tone: 'gold', size: 'xs', alpha: end(17.4) }),
-  lab('dark', `dark band ${f2(MACH_E.min, 3)}`, [WALLX(MACH_E.argmin), 1.25 + MACH_E.min * 30 - 0.35, 0.1], { tone: 'light', size: 'xs', alpha: end(19.4) }),
+  lab('dark', `dark band ${f2(MACH_E.min, 3)}`, [WALLX(MACH_E.argmin) + 1.2, 1.25 + MACH_E.min * 30 - 0.15, 0.1], { tone: 'light', size: 'xs', alpha: end(19.4) }),
   lab('bright', `bright band +${f2(MACH_E.max, 3)}`, [WALLX(MACH_E.argmax), 1.25 + MACH_E.max * 30 + 0.3, 0.1], { tone: 'gold', size: 'xs', alpha: end(19.8) }),
 ]);
 
@@ -106,15 +106,16 @@ const simT = (l) => { const slow = Math.max(0, (Math.min(l, 21) - SIM0) / SLOW);
 const PRINT = [[-2.6, F + 0.02, 0.6], [-0.6, F + 0.02, 0.1], [1.4, F + 0.02, 0.6]];
 const xAt = (l, i) => sampleSeries(SERIAL, (s) => SERIAL.x[s][i], simT(l));
 const zAt = (l, j, k) => sampleSeries(SERIAL, (s) => SERIAL.z[s][j][k], simT(l));
-const foot = (c, seed) => cloud('sand', [c[0], c[1] + 0.03, c[2]], [0.5, 0.04, 1.0], { g: 420, k: 1.5, seed });
+const SOLE = Array.from({ length: 28 }, (_, k) => { const a = (k / 28) * 2 * Math.PI; const y = 0.46 * Math.sin(a); const w = 0.2 * (1 - 0.3 * Math.exp(-(((y + 0.05) / 0.16) ** 2))) * (y > 0 ? 1.15 : 0.95); return [w * Math.cos(a), y]; });
+const foot = (c, i) => ({ id: `ar-print${'ABC'[i]}`, kind: 'extrude', material: 'stone', channel: 1, tint: '#2b241c', pos: [c[0], F + 0.005, c[2]], rot: [-Math.PI / 2, 0, 0], outline: SOLE, depth: 0.045, bevel: 0.01, g: 40 });
 const GAUGE = [3.1, 3.8];
 const arrow = set('ar', (l) => {
   const out = [floor(12, 4, '#3a3127'), cloud('sand', [0, F + 0.02, 0.4], [9, 0.04, 2.6], { g: 900, k: 0.7 })];
   PRINT.forEach((p, i) => {
-    out.push(foot(p, 11 * i + 3));
+    out.push(foot(p, i));
     const x = xAt(l, i);
     out.push(column(p[0], F + 0.05, x * 3.2, p[2], { mat: 'glass', thick: 0.14, g: 40, alpha: 0.35 + 0.65 * Math.min(1, x * 1.3 + (l > SIM0 + i * SLOW ? 0.2 : 0)) }));
-    out.push({ kind: 'water', material: 'water', channel: 2, pos: [p[0], F + 0.04, p[2]], radius: 0.24, g: 30, alpha: 1 - Math.min(1, x * 1.4) });
+    out.push({ kind: 'water', material: 'water', channel: 2, pos: [p[0], F + 0.055, p[2]], radius: 0.24, g: 30, alpha: 1 - Math.min(1, x * 1.4) });
   });
   out.push(line([[PRINT[1][0] + 0.2, F + 0.3, 0.2], [PRINT[2][0] - 0.2, F + 0.3, 0.5]], { mat: 'thread', tint: '#ffd36b', g: 80 }));
   out.push(line([[PRINT[1][0] - 0.2, F + 0.22, 0.2], [PRINT[0][0] + 0.2, F + 0.22, 0.5]], { mat: 'thread', tint: '#7fe0cf', g: 80 }));
@@ -122,7 +123,7 @@ const arrow = set('ar', (l) => {
   out.push(...slate([3.45, 0.85, -0.6], ['dz/dt = M·x(B)·(x(C) − z)'], { id: 'ar-law', h: 0.16, pad: 0.3, g: 80 }));
   return out;
 }, (l, end) => [
-  ...['A', 'B', 'C'].map((n, i) => lab(`p${n}`, n, [PRINT[i][0], F + 0.2 + xAt(l, i) * 3.2 + 0.25, PRINT[i][2]], { tone: 'gold', size: 'sm', alpha: end(1.6) })),
+  ...['A', 'B', 'C'].map((n, i) => lab(`p${n}`, n, [PRINT[i][0], F + 0.2 + xAt(l, i) * 3.2 + 0.25, PRINT[i][2]], { tone: 'gold', size: 'lg', alpha: end(1.6) })),
   lab('zbc', `B→C ${f2(zAt(l, 1, 2), 3)}`, [GAUGE[0] - 0.2, F + zAt(l, 1, 2) * 12 + 0.35, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.4) }),
   lab('zba', `B→A ${f2(zAt(l, 1, 0), 3)}`, [GAUGE[1] + 0.3, F + zAt(l, 1, 0) * 12 + 0.35, 0.3], { tone: 'light', size: 'xs', alpha: end(9.4) }),
   lab('t', `model time ${f2(simT(l), 1)} s${l > 21 && l < 22 ? ' · fast-forward' : ''}`, [-2.6, 1.6, 0], { tone: 'dim', size: 'xs', alpha: end(2.2) }),

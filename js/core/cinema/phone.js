@@ -89,6 +89,9 @@ function framed(camera, { look, span }, { aspect, rise }) {
   return { ...camera, look: at, pos: at.map((x, d) => x - f[d] * dist), span: 0 };
 }
 
+/** The labels of a frame while the chapter card is up by `card` (0 to 1): a model badge waits until the card has gone. */
+export const underCard = (labels = [], card = 0) => (card > 0 ? labels.map((l) => (String(l.id).startsWith('badge.') ? { ...l, alpha: (l.alpha ?? 1) * Math.max(0, 1 - 2 * card) } : l)) : labels);
+
 /** On a phone (up to 720 px wide) a model badge sits in the middle, its top edge under the object names (which start at NAMES_TOP, css .cine-anchor) however many lines they take. */
 export const NAMES_TOP = 74;
 export const badgeSpot = (width, height, x, y, names = 0) => (width > 720 ? [x, y] : [width / 2, Math.max(y + 56, NAMES_TOP + names + 6 + height / 2)]);
@@ -150,13 +153,16 @@ function autoView(camera, bodies, { aspect, width, ...o }) {
  * top bar above, the sheet below), and then shown in that band: the camera backs off by 1 / (bottom - top) and its look
  * moves so the framed centre sits in the middle of the band. No rise: a hold hides the caption. A landscape screen keeps
  * phoneView as it is (the desktop panel stands beside the scene, not over it).
+ * A hold whose camera says its own phone frame (dive-kit: hold.camera.phone, passed on as phone.hold) is framed by it: `span`
+ * units across, look in the middle of the band. A film's own frame is never used here: it may leave out what the dials move.
  *   phoneHoldView(camera, bodies, { aspect, width, band: [top, bottom], ...phoneView options }) -> camera (span 0)
  */
 export function phoneHoldView(camera, bodies = [], { aspect, width, band = [0, 1], ...o } = {}) {
   if (!(aspect < 1)) return phoneView(camera, bodies, { aspect, width, ...o });
   const top = clamp(band[0], 0, 0.8); const k = clamp(band[1] - top, 0.2, 1 - top);
   // force: the band may be wider than tall, yet it is still a phone: frame onto the text as a phone does.
-  const v = phoneView(camera, bodies, { aspect: aspect / k, width, ...o, rise: 0, maxRise: 1, force: true, whole: true });
+  const v = camera.phone?.hold ? framed(camera, camera.phone, { aspect: aspect / k, rise: 0 })
+    : phoneView(camera, bodies, { aspect: aspect / k, width, ...o, rise: 0, maxRise: 1, force: true, whole: true });
   const f = norm(sub(v.look, v.pos)); const r = norm(cross(f, [0, 1, 0])); const u = cross(r, f);
   const dist = Math.hypot(...sub(v.look, v.pos)) / k; const half = dist * Math.tan(((v.fov ?? 42) * Math.PI) / 360);
   const yc = 1 - (2 * top + k); // the band's middle in normalised device height (+1 is the top of the screen)

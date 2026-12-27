@@ -10,7 +10,9 @@
  * Every number is computed (js/core/cmrb/c05-surface.js through ./c05-values.js) and rounded half up.
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
-import { floor, paper, pacman, fieldGrains, set, lab, win, cam, every, PAPER } from './c05-parts.js';
+import { floor, standPaper, pacman, fieldGrains, set, lab, win, cam, every, PAPER, FLOOR_TOP } from './c05-parts.js';
+import { phonedAt } from './c04-parts.js';
+import { easel } from './c09-kit.js';
 import { A, G } from '../palettes/kit.js';
 import * as C from '../../../../core/cmrb/c05-surface.js';
 import { f2, f3, FRAGS, FRAGS_MOVED, VEINS, EDGE, MEND, mendTotal, KAN } from './c05-values.js';
@@ -33,7 +35,7 @@ export const PLAY = Object.freeze({
         { at: 18.4, say: 'Jiggle a light beside the eye: moving shadows refresh, and veins appear.' },
         { at: 23.0, say: 'Later stages complete the boundary and fill the gaps: deficits compensated.' },
       ],
-      camera: [cam(0, [0.0, 0.5, 9.2], [0.0, 0.2, 0], 9), cam(28, [0.6, 0.4, 8.6], [0.1, 0.2, 0], 8.5)],
+      camera: phonedAt([cam(0, [0.0, 0.5, 9.2], [0.0, 0.2, 0], 9), cam(28, [0.6, 0.4, 8.6], [0.1, 0.2, 0], 8.5)], [[0, [-0.6, 0.5, 0], 5.6], [9.6, [0, 0.0, -0.6], 7.6], [18.4, [-1.6, 0.6, 0], 5.6], [23.0, [0, 0.0, -0.6], 7.6]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 18.6, dur: 1.2, stagger: 0.3 }, { at: 23.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our vein positions; the pieces are computed', up: 0.86 },
     },
@@ -47,7 +49,7 @@ export const PLAY = Object.freeze({
         { at: 18.6, say: 'An illusion: a pairing of boundary and surface that looks unfamiliar.' },
         { at: 23.2, say: 'Tentative, says the author: how familiarity is computed stays open.' },
       ],
-      camera: [cam(2, [0.0, 1.6, 8.8], [0.0, -0.2, 0], 9), cam(28, [0.4, 1.2, 8.8], [0.0, -0.3, 0], 9)],
+      camera: phonedAt([cam(2, [0.0, 1.6, 8.8], [0.0, -0.2, 0], 9), cam(28, [0.4, 1.2, 8.8], [0.0, -0.3, 0], 9)], [[0, [0, 0.7, 0], 7.0], [9.6, [0, -0.6, 0.3], 8.0], [18.6, [0, 0.2, 0], 8.0]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.2, dur: 1.2, stagger: 0.3 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 14.4, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -60,7 +62,7 @@ export const PLAY = Object.freeze({
         { at: 19.0, say: 'Reverse contrast: the square is recognised, but no brighter at all.' },
         { at: 23.6, say: 'Brighter looks nearer though the paper is equal: proximity-contrast covariance.' },
       ],
-      camera: [cam(2, [2.6, 1.0, 8.6], [0.0, 0.3, 0], 8.5), cam(30, [3.2, 1.2, 8.2], [0.0, 0.3, 0], 8.5)],
+      camera: phonedAt([cam(2, [2.6, 1.0, 8.6], [0.0, 0.3, 0], 8.5), cam(30, [3.2, 1.2, 8.2], [0.0, 0.3, 0], 8.5)], [[0, [1.4, 0.0, -0.3], 6.8], [9.8, [1.4, 0.0, -0.3], 6.8], [19.0, [1.4, 0.0, -0.3], 6.8]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.2, dur: 1.4, stagger: 0.3 }, { at: 10.0, dur: 1.4, stagger: 0.3 }, { at: 19.2, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our grid model of each variant', up: 0.86 },
     },
@@ -71,6 +73,9 @@ export const PLAY = Object.freeze({
 const EY = 0.2; const blind = VEINS[1];
 const retina = set('nr', (l) => {
   const out = [floor('nr-floor')];
+  // the straight edge stands on a low dark plinth behind the window; the window stands on an easel
+  out.push({ id: 'nr-plinth', kind: 'slab', material: 'stone', channel: 1, tint: '#3a3632', pos: [0, (FLOOR_TOP + EY - 0.15) / 2, -1.22], size: [EDGE[1] - EDGE[0] - 0.2, EY - 0.15 - FLOOR_TOP, 0.08], g: 60 });
+  out.push(...easel('nr-ez', { x: [-4.0, 4.0], y: [-1.4, 2.2], z: 0, d: 0.06, floorY: FLOOR_TOP }));
   out.push({ id: 'nr-edge', kind: 'slab', material: 'stone', channel: 1, tint: '#f1ece2', pos: [0, EY, -1.2], size: [EDGE[1] - EDGE[0], 0.3, 0.12], g: 120, to: 1 });
   FRAGS.forEach(([a, b], i) => out.push({ id: `nr-frag${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#f1ece2', pos: [(a + b) / 2, EY, -1.2], size: [b - a, 0.3, 0.12], g: 50, from: 1, to: 3 }));
   out.push({ id: 'nr-whole', kind: 'slab', material: 'stone', channel: 1, tint: '#f1ece2', pos: [0, EY, -1.2], size: [EDGE[1] - EDGE[0], 0.3, 0.12], g: 150, from: 3 });
@@ -80,9 +85,10 @@ const retina = set('nr', (l) => {
   VEINS.forEach(([a, b], i) => {
     if (i === 1) return;
     const x = (a + b) / 2; const w = (b - a) / 2;
-    [0, 2].forEach((sh) => out.push({ id: `nr-vein${i}-${sh}`, kind: 'tubes', material: 'iron', channel: 2, tint: '#3c2f2a', paths: [[[x - 0.5 + tr, 1.9, 0.06], [x - w * 0.2 + tr, 1.0, 0.06], [x + tr, EY, 0.06], [x + w * 0.4 + tr, -0.6, 0.06], [x + 0.3 + tr, -1.4, 0.06]]], thick: Math.max(0.05, w), g: 50, from: sh, to: sh === 0 ? 1 : 3 }));
+    const th = Math.max(0.05, w); const vz = 0.03 + th + 0.005;
+    [0, 2].forEach((sh) => out.push({ id: `nr-vein${i}-${sh}`, kind: 'tubes', material: 'iron', channel: 2, tint: '#3c2f2a', paths: [[[x - 0.5 + tr, 1.9, vz], [x - w * 0.2 + tr, 1.0, vz], [x + tr, EY, vz], [x + w * 0.4 + tr, -0.6, vz], [x + 0.3 + tr, -1.3, vz]]], thick: th, g: 50, from: sh, to: sh === 0 ? 1 : 3 }));
   });
-  [0, 2].forEach((sh) => out.push({ id: `nr-hole-${sh}`, kind: 'disc', material: 'stone', channel: 2, tint: '#0b0a0d', pos: [(blind[0] + blind[1]) / 2 + tr, EY, 0.08], radius: (blind[1] - blind[0]) / 2, thick: 0.02, g: 60, from: sh, to: sh === 0 ? 1 : 3 }));
+  [0, 2].forEach((sh) => out.push({ id: `nr-hole-${sh}`, kind: 'disc', material: 'stone', channel: 2, tint: '#0b0a0d', pos: [(blind[0] + blind[1]) / 2 + tr, EY, 0.07], radius: (blind[1] - blind[0]) / 2, thick: 0.02, g: 60, from: sh, to: sh === 0 ? 1 : 3 }));
   out.push({ id: 'nr-torch', kind: 'cloud', material: 'light', body: false, g: 500, k: 1.2, from: 2, to: 3, points: (j) => { const u = (j * 0.618034) % 1; const v = (j * 0.7548777) % 1; return [-4.6 + 3.2 * u, 1.6 - 1.4 * u + (v - 0.5) * u * 1.6, 0.4 - 0.3 * u]; } });
   return out;
 }, (l, end) => [
@@ -100,28 +106,32 @@ const seams = (c, lens) => { let x = -0.7; return lens.map((L, i) => { const a =
 const LINE_Y = -1.15;
 const realSet = set('ri', (l) => {
   const out = [floor('ri-floor'), { id: 'ri-shelf', kind: 'slab', material: 'stone', channel: 1, tint: '#5d5650', pos: [0, -0.3, -0.2], size: [7.6, 0.14, 1.4], g: 120 }];
+  [-3.5, 3.5].forEach((x, k) => out.push({ id: `ri-shelf-leg${'LR'[k]}`, kind: 'slab', material: 'stone', channel: 1, tint: '#4a4440', pos: [x, (FLOOR_TOP - 0.37) / 2, -0.45], size: [0.3, -0.37 - FLOOR_TOP, 0.6], g: 30 }));
   BOWL.forEach((c, i) => out.push({ id: `ri-bowl${i}`, kind: 'lens', material: 'glass', channel: 3, tint: '#f4f2ee', pos: c, rot: [0.35, 0, 0], radius: 0.95, thick: 0.45, g: 180 }));
   seams(BOWL[1], MEND.gold).forEach((path, i) => out.push({ id: `ri-gold${i}`, kind: 'band', material: 'gold', channel: 2, path, width: 0.05, twist: 0, g: 40 }));
   out.push({ id: 'ri-glaze', kind: 'tubes', material: 'chalk', channel: 2, tint: '#cfe9ff', paths: seams(BOWL[0], MEND.glaze), thick: 0.02, g: 90, from: 1, alpha: win(l, 5.4, 6.4, 9.4, 10.4) });
   out.push({ id: 'ri-uv', kind: 'cloud', material: 'light', body: false, g: 400, k: 1.0, from: 1, to: 2, points: (j) => { const u = (j * 0.618034) % 1; const v = (j * 0.7548777) % 1; return [-3.6 + 7.2 * u, 0.6 + (v - 0.5) * 1.6, 0.7]; } });
   // the line on a scroll: real parts (gold) and built parts (chalk) for two eye positions
   const moved = l >= 14.4 ? 1 : 0;
-  out.push({ id: 'ri-scroll', kind: 'slab', material: 'chalk', channel: 1, tint: '#e8dfc8', pos: [0, LINE_Y, 0.3], size: [7.4, 0.5, 0.04], g: 120, from: 2 });
+  out.push({ id: 'ri-scroll-sheet', kind: 'slab', material: 'chalk', channel: 1, tint: '#e8dfc8', pos: [0, LINE_Y, 0.3], size: [7.4, 0.5, 0.04], g: 120, from: 2 });
+  [-3.4, 3.4].forEach((x, k) => out.push({ id: `ri-scroll-post${'LR'[k]}`, kind: 'bar', material: 'wood', channel: 1, a: [x, FLOOR_TOP, 0.26], b: [x, LINE_Y + 0.2, 0.26], thick: 0.04, g: 16, from: 2 }));
   [2, 3].forEach((k) => {
     const fr = k === 2 ? FRAGS : FRAGS_MOVED; const oc = k === 2 ? VEINS : VEINS.map(([a, b]) => [a + 0.7, b + 0.7]);
     fr.forEach(([a, b], i) => out.push({ id: `ri-real${k}-${i}`, kind: 'bar', material: 'gold', channel: 2, a: [a, LINE_Y, 0.36], b: [b, LINE_Y, 0.36], thick: 0.04, g: 24, from: k, to: k + 1 }));
     oc.forEach(([a, b], i) => out.push({ id: `ri-built${k}-${i}`, kind: 'bar', material: 'iron', channel: 2, a: [Math.max(EDGE[0], a), LINE_Y, 0.36], b: [Math.min(EDGE[1], b), LINE_Y, 0.36], thick: 0.04, g: 16, from: k, to: k + 1 }));
   });
-  out.push({ id: 'ri-lens', kind: 'lens', material: 'glass', channel: 3, pos: [-1 + 2 * moved + 0.6 * Math.sin(0.5 * l), LINE_Y + 0.05, 0.6], radius: 0.4, thick: 0.08, g: 60, from: 2 });
+  const lx = -1 + 2 * moved + 0.6 * Math.sin(0.5 * l); // a reading glass on a stand, slid along the line with the eye
+  out.push({ id: 'ri-mag-glass', kind: 'lens', material: 'glass', channel: 3, pos: [lx, LINE_Y + 0.05, 0.6], radius: 0.4, thick: 0.08, g: 60, from: 2 });
+  out.push({ id: 'ri-mag-stem', kind: 'bar', material: 'brass', channel: 1, a: [lx, FLOOR_TOP, 0.6], b: [lx, LINE_Y + 0.05 - 0.36, 0.6], thick: 0.025, g: 14, from: 2 }, { id: 'ri-mag-foot', kind: 'disc', material: 'brass', channel: 1, pos: [lx, FLOOR_TOP + 0.015, 0.6], radius: 0.14, thick: 0.03, rot: [Math.PI / 2, 0, 0], g: 14, from: 2 });
   return out;
 }, (l, end) => [
   lab('g0', 'invisible glaze: looks whole', [BOWL[0][0], 1.85, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 27.2, 28) }),
   lab('g1', 'gold seams: looks repaired', [BOWL[1][0], 1.85, 0], { tone: 'gold', size: 'xs', alpha: win(l, 1.8, 2.4, 27.2, 28) }),
   lab('uv', `lamp: ${f2(mendTotal(MEND.glaze))} of mending on each`, [0, 2.3, 0], { tone: 'gold', size: 'sm', alpha: win(l, 6.0, 6.6, 9.4, 9.8) }),
   lab('key', 'gold: signalled by the retina · iron: built by completion', [0, -1.75, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 10.6, 11.2, 27.2, 28) }),
-  lab('real', `built length ${f2(FRAGS.reduce((s, [a, b]) => s - (b - a), EDGE[1] - EDGE[0]))} → ${f2(FRAGS_MOVED.reduce((s, [a, b]) => s - (b - a), EDGE[1] - EDGE[0]))} after the eye moves`, [0, -0.6, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 15.0, 15.6, 18.4, 18.8) }),
+  lab('real', `built length ${f2(FRAGS.reduce((s, [a, b]) => s - (b - a), EDGE[1] - EDGE[0]))} → ${f2(FRAGS_MOVED.reduce((s, [a, b]) => s - (b - a), EDGE[1] - EDGE[0]))} after the eye moves`, [0, 2.3, 0], { tone: 'gold', size: 'xs', alpha: win(l, 15.0, 15.6, 18.4, 18.8) }),
   lab('def', 'grating seam: unfamiliar → illusion · blind-spot edge: familiar → real', [0, 2.3, 0], { tone: 'gold', size: 'xs', alpha: win(l, 19.2, 19.8, 27.2, 28) }),
-  lab('brk', 'a repair is done once; construction is continual and moves with the eyes', [0, -0.6, 0.6], { tone: 'dim', size: 'xs', alpha: end(23.6) }),
+  lab('brk', 'a repair is done once; construction is continual and moves with the eyes', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: end(23.6) }),
 ]);
 
 // =============================================== kanizsa-squares ===========================================================
@@ -136,7 +146,7 @@ const sheetZ = (c) => KC[2] + 0.25 + 0.45 * c;
 const kanSet = set('ks', (l) => {
   const out = [floor('ks-floor')];
   const rev = l >= 19.2;
-  out.push(paper('ks-paper', [KC[0], KC[1], KC[2] - 0.04], [KN * KCELL + 0.3, KN * KCELL + 0.3], { tint: rev ? GRAY : PAPER }));
+  out.push(...standPaper('ks-paper', [KC[0], KC[1], KC[2] - 0.04], [KN * KCELL + 0.3, KN * KCELL + 0.3], { tint: rev ? GRAY : PAPER }));
   [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy], i) => {
     out.push(...pacman(`ks-p${i}`, [KC[0] + sx * KS, KC[1] + sy * KS, KC[2]], KR, [-sx, -sy], { to: 3 }));
     out.push(...pacman(`ks-r${i}`, [KC[0] + sx * KS, KC[1] + sy * KS, KC[2]], KR, [-sx, -sy], { from: 3, tint: sy > 0 ? '#f6f2ea' : '#141317', material: sy > 0 ? 'chalk' : 'iron' }));
@@ -147,16 +157,16 @@ const kanSet = set('ks', (l) => {
   // the sheet of the square at its perceived depth: nearer with more contrast; behind the paper when crossed
   const c = l < 5.2 ? KAN_D.plain.contrast : l < 10.0 ? KAN_D.lines.contrast : 0;
   const z = l < 10.0 ? sheetZ(c) : KC[2] - 0.35;
-  out.push({ id: 'ks-sheet', kind: 'slab', material: 'glass', channel: 3, tint: '#fff6dc', pos: [KC[0], KC[1], z], size: [2 * KS, 2 * KS, 0.02], g: 90, to: 3, alpha: l < 19.2 ? 0.9 : 0 });
-  out.push({ id: 'ks-coin', kind: 'lens', material: 'glass', channel: 3, tint: '#fff6dc', pos: [KC[0], KC[1], KC[2] + 0.55], radius: 3 * KCELL, thick: 0.03, g: 80, from: 2, to: 3 });
-  out.push({ id: 'ks-meter', kind: 'slab', material: 'brass', channel: 1, pos: [2.9, -1.1, 0], size: [1.2, 0.7, 0.18], g: 80 });
+  out.push({ id: 'ks-sheet', kind: 'slab', material: 'glass', channel: 3, tint: '#fff6dc', pos: [KC[0], KC[1], z], size: [2 * KS, 2 * KS, 0.02], g: 90, to: 3, float: 'the luminous square is a percept, drawn at the depth it is seen', alpha: l < 19.2 ? 0.9 : 0 });
+  out.push({ id: 'ks-coin', kind: 'lens', material: 'glass', channel: 3, tint: '#fff6dc', pos: [KC[0], KC[1], KC[2] + 0.55], radius: 3 * KCELL, thick: 0.03, g: 80, from: 2, to: 3, float: 'the small bright disk is a percept, drawn at the depth it is seen' });
+  out.push({ id: 'ks-meter', kind: 'slab', material: 'brass', channel: 1, pos: [3.4, FLOOR_TOP + 0.35, -0.8], size: [1.2, 0.7, 0.18], g: 80 });
   return out;
 }, (l, end) => {
   const v = l < 5.2 ? ['pac-men alone', KAN_D.plain] : l < 10.0 ? ['with line ends', KAN_D.lines] : l < 19.2 ? null : ['reverse contrast', KAN_D.reverse];
   return [
     v ? lab('val', `${v[0]}: square ${f3(v[1].contrast)} brighter than outside`, [KC[0], KC[1] + 2.25, 0], { tone: 'gold', size: 'sm', alpha: win(l, 1.4, 2.0, 29.2, 30) }) : null,
-    lab('meter', `meter: paper ${f2(KAN_D.plain.lumInside)} inside, ${f2(KAN_D.plain.lumOutside)} outside`, [2.9, -0.5, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 2.4, 3.0, 18.8, 19.2) }),
-    lab('meterR', `meter: paper ${f2(KAN_D.reverse.lumInside)} inside, ${f2(KAN_D.reverse.lumOutside)} outside`, [2.9, -0.5, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 19.8, 20.4, 29.2, 30) }),
+    lab('meter', `in ${f2(KAN_D.plain.lumInside)} · out ${f2(KAN_D.plain.lumOutside)}`, [3.4, FLOOR_TOP + 0.95, -0.8], { tone: 'gold', size: 'xs', alpha: win(l, 2.4, 3.0, 18.8, 19.2) }),
+    lab('meterR', `in ${f2(KAN_D.reverse.lumInside)} · out ${f2(KAN_D.reverse.lumOutside)}`, [3.4, FLOOR_TOP + 0.95, -0.8], { tone: 'gold', size: 'xs', alpha: win(l, 19.8, 20.4, 29.2, 30) }),
     lab('cross', 'crossed: no square in this plane, completed behind', [KC[0], KC[1] + 2.25, 0], { tone: 'light', size: 'xs', alpha: win(l, 10.6, 11.2, 14.2, 14.6) }),
     lab('planes', 'disk in front · lines · square behind', [KC[0], KC[1] + 2.25, 0], { tone: 'gold', size: 'xs', alpha: win(l, 14.8, 15.4, 18.8, 19.2) }),
     lab('brk', 'the glow and the height belong to the percept', [KC[0], KC[1] - 1.95, 0.3], { tone: 'dim', size: 'xs', alpha: end(24.2) }),

@@ -16,6 +16,7 @@
  *   primacy   working memory as a primacy gradient, read out by a rehearsal wave
  */
 import { indexOf } from '../../../dive-kit.js';
+import { phonedAt } from './c04-parts.js';
 
 const SCREENPLAY = {
   id: 'c03',
@@ -33,7 +34,7 @@ const SCREENPLAY = {
         { at: 22.2, say: 'Balance recalls Yin and Yang; Bohr\'s complementarity shares the word, not the mechanism.' },
         { at: 26.0, say: 'Neither is good alone: out of balance, seizures and disorders follow.' },
       ],
-      camera: [{ at: 0, pos: [0.4, 0.5, 11.2], look: [0.4, -0.1, 0], span: 10 }, { at: 30, pos: [1.0, 0.9, 10.4], look: [0.6, 0, 0], span: 9.6 }],
+      camera: phonedAt([{ at: 0, pos: [0.4, 0.5, 11.2], look: [0.4, -0.1, 0], span: 10 }, { at: 30, pos: [1.0, 0.9, 10.4], look: [0.6, 0, 0], span: 9.6 }], [[0, [0.1, 0.5, 0], 7.8]]),
       shots: [{ at: 0.4, dur: 3.2, lift: 0.8, stagger: 0.5 }, { at: 7.6, dur: 1.4, stagger: 0.3 }, { at: 11.2, dur: 1.2, stagger: 0.3 }, { at: 18.4, dur: 1.6, stagger: 0.3 }],
       model: 'our pattern on twelve cells, A = B = 1',
     },
@@ -47,7 +48,7 @@ const SCREENPLAY = {
         { at: 15.6, say: 'On a darker ring its share grows, 0.556 to 0.714: contrast.' },
         { at: 19.6, say: 'Light the disk alone and its share rises too. Cells must compute this.' },
       ],
-      camera: [{ at: 2.5, pos: [-0.6, 2.6, 9.6], look: [-0.4, -0.4, 0], span: 9.4 }, { at: 11, pos: [0.4, 1.8, 10.2], look: [0.6, -0.2, 0], span: 9.8 }, { at: 24, pos: [0.6, 1.4, 10.4], look: [0.8, 0, 0], span: 9.8 }],
+      camera: phonedAt([{ at: 2.5, pos: [-0.6, 2.6, 9.6], look: [-0.4, -0.4, 0], span: 9.4 }, { at: 11, pos: [0.4, 1.8, 10.2], look: [0.6, -0.2, 0], span: 9.8 }, { at: 24, pos: [0.6, 1.4, 10.4], look: [0.8, 0, 0], span: 9.8 }], [[0, [-2.6, 0.5, 0], 4.8], [12.5, [2.6, 0.4, 0], 5.2]]),
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 11.8, dur: 2.0, lift: 0.5, stagger: 0.4 }, { at: 19.6, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -61,7 +62,7 @@ const SCREENPLAY = {
         { at: 19.6, say: 'Every row fills toward B: the shares 0.5, 0.3, 0.2 are lost.' },
         { at: 23.6, say: 'Each row sees only its own door, so it cannot know the total.' },
       ],
-      camera: [{ at: 2.5, pos: [0.3, 0.6, 11.4], look: [0.3, 0, 0], span: 10.6 }, { at: 28, pos: [0.6, 0.9, 11.0], look: [0.4, 0, 0], span: 10.6 }],
+      camera: phonedAt([{ at: 2.5, pos: [0.3, 0.6, 11.4], look: [0.3, 0, 0], span: 10.6 }, { at: 28, pos: [0.6, 0.9, 11.0], look: [0.4, 0, 0], span: 10.6 }], [[0, [-2.7, -0.4, -0.45], 5.6], [12.5, [2.7, 0.15, 0], 5.4], [20.3, [-2.7, -0.4, -0.45], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 11.8, dur: 1.4, stagger: 0.3 }, { at: 15.6, dur: 1.2, stagger: 0.3 }],
       model: 'A = B = 1, θ = (0.5, 0.3, 0.2)',
     },
@@ -75,7 +76,7 @@ const SCREENPLAY = {
         { at: 14.8, say: 'Excite your own row, inhibit all others: on-centre, off-surround.' },
         { at: 18.6, say: 'These signs are necessary. Does this wiring suffice? Next step.' },
       ],
-      camera: [{ at: 2.5, pos: [0.4, 0.8, 11.2], look: [0.3, 0, 0], span: 10.6 }, { at: 22, pos: [0.0, 0.6, 11.4], look: [0.2, 0, 0], span: 10.6 }],
+      camera: phonedAt([{ at: 2.5, pos: [0.4, 0.8, 11.2], look: [0.3, 0, 0], span: 10.6 }, { at: 22, pos: [0.0, 0.6, 11.4], look: [0.2, 0, 0], span: 10.6 }], [[0, [-2.7, -0.4, -0.45], 5.6], [4.7, [2.7, 0.15, 0], 5.4], [15.5, [-2.7, -0.4, -0.45], 5.6]]),
       shots: [{ at: 0.4, dur: 1.6, stagger: 0.3 }, { at: 7.6, dur: 1.4, stagger: 0.3 }, { at: 11.2, dur: 1.4, stagger: 0.3 }, { at: 14.8, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -90,7 +91,7 @@ const SCREENPLAY = {
         { at: 23.4, say: 'Shares kept at every intensity: the dilemma is solved.' },
         { at: 26.8, say: 'Bigger crowds also settle faster: the approach rate is A + I.' },
       ],
-      camera: [{ at: 2.5, pos: [-0.2, 0.7, 11.4], look: [0.2, 0, 0], span: 10.8 }, { at: 30, pos: [0.4, 1.0, 11.2], look: [0.4, 0, 0], span: 10.8 }],
+      camera: phonedAt([{ at: 2.5, pos: [-0.2, 0.7, 11.4], look: [0.2, 0, 0], span: 10.8 }, { at: 30, pos: [0.4, 1.0, 11.2], look: [0.4, 0, 0], span: 10.8 }], [[0, [-2.7, -0.4, -0.45], 5.6], [4.9, [2.7, 0.15, 0], 5.4], [20.3, [-2.7, -0.4, -0.45], 5.6]]),
       shots: [{ at: 0.4, dur: 1.6, stagger: 0.3 }, { at: 8.0, dur: 1.2, stagger: 0.3 }, { at: 11.8, dur: 1.2, stagger: 0.3 }, { at: 15.6, dur: 1.2, stagger: 0.3 }],
       model: 'A = B = 1, θ = (0.5, 0.3, 0.2)',
     },
@@ -105,7 +106,7 @@ const SCREENPLAY = {
         { at: 19.6, say: 'Now a neuron\'s membrane equation, term by term.' },
         { at: 23.6, say: 'Set V = x, V+ = B, the others zero: the very same network.' },
       ],
-      camera: [{ at: 2.5, pos: [-0.6, 0.6, 10.6], look: [-0.6, 0, 0], span: 9.8 }, { at: 18, pos: [0.4, 0.6, 10.8], look: [0.4, 0, 0], span: 10.4 }, { at: 28, pos: [0.8, 0.7, 10.8], look: [0.8, 0, 0], span: 10.4 }],
+      camera: phonedAt([{ at: 2.5, pos: [-0.6, 0.6, 10.6], look: [-0.6, 0, 0], span: 9.8 }, { at: 18, pos: [0.4, 0.6, 10.8], look: [0.4, 0, 0], span: 10.4 }, { at: 28, pos: [0.8, 0.7, 10.8], look: [0.8, 0, 0], span: 10.4 }], [[0, [-2.3, 0.0, 0], 4.6], [20.3, [3.5, 0.4, -0.2], 7.2]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.6, stagger: 0.4 }, { at: 19.6, dur: 1.4, stagger: 0.3 }, { at: 23.6, dur: 1.2, stagger: 0.3 }],
       hold: { at: 18.8, id: 'brightness' },
       model: 'A = B = 1',
@@ -122,7 +123,7 @@ const SCREENPLAY = {
         { at: 23.4, say: 'Photoreceptors adapt in time: a transmitter gate divides by recent light.' },
         { at: 27.6, say: 'A step from 10 to 20 flashes double, then settles.' },
       ],
-      camera: [{ at: 2.5, pos: [0.0, 0.8, 11.0], look: [0.0, 0.1, 0], span: 10.4 }, { at: 22, pos: [0.2, 0.9, 11.0], look: [0.2, 0.2, 0], span: 10.4 }, { at: 32, pos: [0.4, 1.0, 10.8], look: [0.4, 0.3, 0], span: 10.4 }],
+      camera: phonedAt([{ at: 2.5, pos: [0.0, 0.8, 11.0], look: [0.0, 0.1, 0], span: 10.4 }, { at: 22, pos: [0.2, 0.9, 11.0], look: [0.2, 0.2, 0], span: 10.4 }, { at: 32, pos: [0.4, 1.0, 10.8], look: [0.4, 0.3, 0], span: 10.4 }], [[0, [0, 0.3, 0], 9.0]]),
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 11.8, dur: 1.2, stagger: 0.3 }, { at: 19.4, dur: 1.4, stagger: 0.3 }, { at: 23.4, dur: 1.6, stagger: 0.3 }],
       model: 'our parameters: A = B = 1, J = 1 and 9; gate A = B = 1',
     },
@@ -141,7 +142,7 @@ const SCREENPLAY = {
         { at: 36.2, say: 'Unlike a garden, memory can be cleared and replanted.' },
         { at: 40.2, say: 'One shared level keeps such competition stable: the ABC theorem.', concept: 'ABC theorem' },
       ],
-      camera: [{ at: 2.5, pos: [0, 3.0, 11.0], look: [0, -0.1, 0], span: 10.4 }, { at: 16, pos: [0.4, 2.6, 10.6], look: [0.2, -0.3, 0], span: 10.2 }, { at: 30, pos: [-0.3, 2.8, 10.8], look: [0, -0.2, 0], span: 10.2 }, { at: 44, pos: [0, 3.2, 11.0], look: [0, 0.1, 0], span: 10.4 }],
+      camera: phonedAt([{ at: 2.5, pos: [0, 3.0, 11.0], look: [0, -0.1, 0], span: 10.4 }, { at: 16, pos: [0.4, 2.6, 10.6], look: [0.2, -0.3, 0], span: 10.2 }, { at: 30, pos: [-0.3, 2.8, 10.8], look: [0, -0.2, 0], span: 10.2 }, { at: 44, pos: [0, 3.2, 11.0], look: [0, 0.1, 0], span: 10.4 }], [[0, [0, 0, -0.4], 9.6], [8.9, [-2.3, -0.7, 0], 4.8], [16.9, [2.3, -0.7, 0], 4.8], [24.9, [0, 0, -0.4], 9.6]]),
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }, { at: 16.6, dur: 1.2, stagger: 0.3 }, { at: 24.2, dur: 1.2, stagger: 0.3 }, { at: 36.2, dur: 1.4, stagger: 0.3 }],
       model: 'our gardens: A = 0.1, B = 1, start (0.30, 0.25, 0.20, 0.05, 0.02)',
     },
@@ -156,7 +157,7 @@ const SCREENPLAY = {
         { at: 18.2, say: 'The tallest touches first, is performed, then clicks down.' },
         { at: 21.4, say: 'Size alone gives the order: 1, 2, 3, 4.' },
       ],
-      camera: [{ at: 2.5, pos: [0.2, 0.9, 10.0], look: [0, -0.2, 0], span: 8.6 }, { at: 24, pos: [0.6, 1.6, 9.6], look: [0, -0.2, 0], span: 8.6 }],
+      camera: phonedAt([{ at: 2.5, pos: [0.2, 0.9, 10.0], look: [0, -0.2, 0], span: 8.6 }, { at: 24, pos: [0.6, 1.6, 9.6], look: [0, -0.2, 0], span: 8.6 }], [[0, [0, 0.1, 0], 5.8]]),
       shots: [{ at: 0.4, dur: 2.6, lift: 0.7, stagger: 0.5 }, { at: 4.2, dur: 0.8, stagger: 0.2 }, { at: 5.4, dur: 0.8, stagger: 0.2 }, { at: 6.6, dur: 0.8, stagger: 0.2 }, { at: 7.8, dur: 0.8, stagger: 0.2 }, { at: 14.8, dur: 1.0, stagger: 0.2 }],
       model: 'our toy gradient (0.5, 0.4, 0.3, 0.2), threshold 0.6',
     },
@@ -167,7 +168,7 @@ const SCREENPLAY = {
         { at: 3.0, who: 'Ground', say: 'Here it is how every cell keeps its share.' },
         { at: 5.6, say: 'Next: feeling\'s first circuits, conditioning and the gated dipole.' },
       ],
-      camera: [{ at: 1.5, pos: [0, 1.2, 10.4], look: [0, 0, 0], span: 9 }, { at: 8, pos: [0, 2.6, 12.4], look: [0, 0, 0], span: 10 }],
+      camera: phonedAt([{ at: 1.5, pos: [0, 1.2, 10.4], look: [0, 0, 0], span: 9 }, { at: 8, pos: [0, 2.6, 12.4], look: [0, 0, 0], span: 10 }], [[0, [0, 0, 0], 4.8]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.6, stagger: 0.5 }],
     },
   ],

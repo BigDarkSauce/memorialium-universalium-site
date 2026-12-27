@@ -4,13 +4,20 @@
  * the jars by polarity pooling, the ropes by the bipole AND rule, the neon flood by typeTwoGap and the grid solver, the
  * honey trays by the depth-web toy (all through ./c05-values.js). Labels print the same numbers.
  */
-import { floor, paper, ring, fieldGrains, inkWell, pacman, slate, strike, set, lab, win, clamp, FLOOR_Y } from './c05-parts.js';
+import { floor, standPaper, ring, fieldGrains, inkWell, pacman, slate as bareSlate, strike, set, lab, win, clamp, FLOOR_Y, FLOOR_TOP } from './c05-parts.js';
+import { easel } from './c09-kit.js';
+import { column as propColumn } from '../../../../core/cinema/props.js';
 import { figure } from '../../../episodes/ep05-kit.js';
 import * as V from './c05-values.js';
 
 const { f3, f2, f1 } = V;
 const cloudOf = (pts) => (j) => pts[j % pts.length];
 const DEG = Math.PI / 180;
+/** A slate of algebra on station c09's easel (two posts to the floor, a ledge under its lower edge), so it stands. */
+const slate = (id, pos, lines, o = {}) => {
+  const p = bareSlate(id, pos, lines, o); const [w, h, d] = p[0].size; const t = { ...(p[0].from !== undefined ? { from: p[0].from } : {}), ...(o.to !== undefined ? { to: o.to } : {}) };
+  return [...p, ...easel(`${id}-ez`, { x: [pos[0] - w / 2, pos[0] + w / 2], y: [pos[1] - h / 2, pos[1] + h / 2], z: pos[2], d, floorY: o.floorY ?? FLOOR_TOP, ...t })];
+};
 
 // =============================================== ehrenstein ================================================================
 const EC = [-1.3, 0.25, -0.2]; const ECELL = 0.12; const EN = V.EHR_FULL.n;
@@ -32,6 +39,7 @@ const ehrSet = set('eh', (l) => {
   out.push({ id: 'eh-hoop', kind: 'band', material: 'glass', channel: 3, path: ring([EC[0], EC[1], EC[2] + 0.02], 6.5 * ECELL, 40), closed: true, width: 0.05, twist: 0, g: 120, from: 2 });
   const sw = 0.12 * Math.sin(1.7 * l) * win(l, 18.0, 19.0, 22.0, 23.0);
   out.push({ id: 'eh-meter', kind: 'slab', material: 'brass', channel: 1, pos: [2.9, -0.9, 0], size: [1.4, 0.9, 0.2], g: 90, from: 3 });
+  out.push(...propColumn('eh-stand', { foot: [2.9, FLOOR_TOP, 0], height: -1.35 - FLOOR_TOP, radius: 0.16, from: 3 }).pieces);
   out.push({ id: 'eh-needle', kind: 'bar', material: 'iron', channel: 2, a: [2.9, -1.25, 0.14], b: [2.9 + 0.55 * Math.sin(sw), -1.25 + 0.55 * Math.cos(sw), 0.14], thick: 0.02, g: 20, from: 3 });
   out.push({ id: 'eh-probe', kind: 'tubes', material: 'iron', channel: 1, paths: [[[2.2, -0.9, 0.1], [0.6, -0.2, 0.2], [EC[0] + 0.1, EC[1], 0.1]]], thick: 0.02, g: 60, from: 3 });
   return out;
@@ -39,8 +47,8 @@ const ehrSet = set('eh', (l) => {
   const c = l < 4.8 ? 4 : l < 9.2 ? 4 : l < 9.4 ? V.EHR_FIRST : 12;
   return [
     lab('n4', `4 lines: largest gap ${f1(V.C.largestGap(eAt(4).angles))}°, ring open · disk ${f3(eAt(4).contrast)}`, [2.6, 1.9, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.6, 6.2, 9.0, 9.4) }),
-    lab('n8', `${V.EHR_FIRST} lines: largest gap ${f1(V.C.largestGap(eAt(V.EHR_FIRST).angles))}°, the ring closes · disk ${f3(eAt(V.EHR_FIRST).contrast)}`, [2.6, 1.6, 0], { tone: 'gold', size: 'xs', alpha: win(l, 9.8, 10.4, 17.4, 17.8) }),
-    lab('n12', `12 lines · disk ${f3(eAt(12).contrast)} brighter than outside`, [2.6, 1.3, 0], { tone: 'gold', size: 'xs', alpha: win(l, 11.4, 12.0, 17.4, 17.8) }),
+    lab('n8', `${V.EHR_FIRST} lines: largest gap ${f1(V.C.largestGap(eAt(V.EHR_FIRST).angles))}°, the ring closes · disk ${f3(eAt(V.EHR_FIRST).contrast)}`, [2.6, 1.6, 0], { tone: 'gold', size: 'xs', alpha: win(l, 9.8, 10.4, 13.2, 13.6) }),
+    lab('n12', `12 lines · disk ${f3(eAt(12).contrast)} brighter than outside`, [2.6, 1.2, 0], { tone: 'gold', size: 'xs', alpha: win(l, 11.4, 12.0, 13.2, 13.6) }),
     lab('circ', 'recognised: a circle through the ends', [EC[0], EC[1] + 1.95, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 13.6, 14.2, 25.2, 26) }),
     lab('seen', 'seen: a brighter disk', [EC[0], EC[1] - 0.15, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 14.4, 15.0, 17.4, 17.8) }),
     lab('ph', `photometer: inside ${f2(V.EHR_FULL.lumInside)}, outside ${f2(V.EHR_FULL.lumOutside)}`, [2.9, -0.2, 0.3], { tone: 'gold', size: 'sm', alpha: end(19.4) }),
@@ -52,7 +60,7 @@ const ehrSet = set('eh', (l) => {
 // =============================================== amodal ====================================================================
 const SEAM_X = 0.2;
 const amodalSet = set('am', (l) => {
-  const out = [floor('am-floor'), { id: 'am-slate', kind: 'slab', material: 'stone', channel: 1, tint: '#2c3133', pos: [0, 0.45, -0.2], size: [7.6, 2.8, 0.12], g: 260, k: 0.35 }];
+  const out = [floor('am-floor'), { id: 'am-slate', kind: 'slab', material: 'stone', channel: 1, tint: '#2c3133', pos: [0, 0.45, -0.2], size: [7.6, 2.8, 0.12], g: 260, k: 0.35 }, ...easel('am-ez', { x: [-3.8, 3.8], y: [-0.95, 1.85], z: -0.2, d: 0.12, floorY: FLOOR_TOP })];
   // left grating ends at the seam, right grating starts there; sliding the right one half a spacing breaks the alignment
   const shift = win(l, 5.0, 6.6) * 0.11;
   for (let j = 0; j < 10; j += 1) {
@@ -64,6 +72,7 @@ const amodalSet = set('am', (l) => {
   const px = -2.4 + 4.8 * win(l, 14.2, 18.0);
   out.push({ id: 'am-probe', kind: 'spheres', material: 'brass', channel: 3, radius: 0.09, points: [[px, -1.15, 0.1]], g: 30, from: 2 });
   out.push({ id: 'am-rail', kind: 'bar', material: 'iron', channel: 1, a: [-2.6, -1.3, 0.05], b: [2.6, -1.3, 0.05], thick: 0.02, g: 30, from: 2 });
+  [-2.6, 2.6].forEach((x, i) => out.push({ id: `am-railpost-${'LR'[i]}`, kind: 'bar', material: 'iron', channel: 1, a: [x, FLOOR_TOP, 0.05], b: [x, -1.3, 0.05], thick: 0.03, g: 16, from: 2 }));
   return out;
 }, (l, end) => [
   lab('aligned', 'aligned: the lines simply run across', [0, 2.15, 0], { tone: 'dim', size: 'xs', alpha: win(l, 1.6, 2.2, 4.8, 5.2) }),
@@ -92,15 +101,15 @@ const invSet = set('iv', (l) => {
     out.push({ id: `iv-w2-${i}`, kind: 'water', material: 'water', channel: 2, pos: [jx, FLOOR_Y + 0.14 + level2 * 0.9, jz], radius: 0.1, ripples: 1, g: 14, from: 2 });
   }
   out.push({ id: 'iv-ring', kind: 'band', material: 'glass', channel: 3, path: ring([0, FLOOR_Y + 0.2, 0], RIM_R + 0.06, 48, { flat: true }), closed: true, width: 0.08, twist: 0, g: 160, from: 3 });
-  out.push(...slate('iv-s', [3.3, -0.9, -2.4], [{ text: 's⁺ = max(s, 0)', from: 2 }, { text: 's⁻ = max(−s, 0)', from: 2 }, { text: 'b = s⁺ + s⁻ = |s|', from: 2 }], { h: 0.24, from: 2 }));
+  out.push(...slate('iv-s', [3.3, -0.9, -2.4], [{ text: 's⁺ = max(s, 0)', from: 2 }, { text: 's⁻ = max(−s, 0)', from: 2 }, { text: 'b = s⁺ + s⁻ = |s|', from: 2 }], { h: 0.24, from: 2, floorY: FLOOR_Y + 0.09 }));
   return out;
 }, (l, end) => [
   lab('w', 'white: light to dark, s > 0', [-2.6, FLOOR_Y + 0.4, -2.6], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 9.2, 9.6) }),
   lab('b', 'black: dark to light, s < 0', [2.6, FLOOR_Y + 0.4, -2.6], { tone: 'light', size: 'xs', alpha: win(l, 5.6, 6.2, 9.2, 9.6) }),
   lab('one', `one polarity: ${V.RIM_RUNS.plus} pieces (the other ${V.RIM_RUNS.minus})`, [0, FLOOR_Y + 0.6, -3.0], { tone: 'ember', size: 'sm', alpha: win(l, 10.4, 11.0, 13.6, 14.0) }),
   lab('pool', `pooled: ${V.RIM_RUNS.pooled} closed ring, b = ${f2(V.RIM_POOL.pooled[0])} on all eight arcs`, [0, FLOOR_Y + 0.6, -3.0], { tone: 'gold', size: 'sm', alpha: win(l, 15.0, 15.6, 27.2, 28) }),
-  lab('sign', 'white-to-gray and black-to-gray give the same b', [-3.0, FLOOR_Y + 0.4, 2.2], { tone: 'light', size: 'xs', alpha: win(l, 18.8, 19.4, 27.2, 28) }),
-  lab('brk', 'real cells carry no water, only a contrast size', [3.0, FLOOR_Y + 0.4, 2.2], { tone: 'dim', size: 'xs', alpha: win(l, 23.4, 24.0, 27.2, 28) }),
+  lab('sign', 'white-to-gray and black-to-gray give the same b', [0, FLOOR_Y + 0.4, 2.5], { tone: 'light', size: 'xs', alpha: win(l, 18.8, 19.4, 27.2, 28) }),
+  lab('brk', 'real cells carry no water, only a contrast size', [0, FLOOR_Y + 0.4, 3.0], { tone: 'dim', size: 'xs', alpha: win(l, 23.4, 24.0, 27.2, 28) }),
 ]);
 
 // =============================================== completion ================================================================
@@ -108,8 +117,8 @@ const EDGE_Y = 1.2; const VEIN_X = [-2.6, -0.9, 0.7, 2.3];
 const DEMO = [{ x: -3.0, l: 'white', r: 'black', tiltR: 0 }, { x: 0.0, l: 'white', r: null, tiltR: 0 }, { x: 3.0, l: 'white', r: 'white', tiltR: 30 }];
 const POST = { white: '#ece6da', black: '#1f1d22' };
 const complSet = set('cp', (l) => {
-  const out = [floor('cp-floor')];
-  // the edge in pieces over dark veins
+  const out = [floor('cp-floor'), { id: 'cp-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#1e1c22', pos: [0, (FLOOR_TOP + 2.4) / 2, -0.3], size: [8.8, 2.4 - FLOOR_TOP, 0.1], g: 220, k: 0.35 }];
+  // the edge in pieces over dark veins, on a dark wall
   const pieces = [[-4.2, -2.85], [-2.35, -1.15], [-0.65, 0.45], [0.95, 2.05], [2.55, 4.2]];
   pieces.forEach(([a, b], i) => out.push({ id: `cp-frag${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#ece6da', pos: [(a + b) / 2, EDGE_Y, 0], size: [b - a, 0.22, 0.2], g: 50, to: 4 }));
   VEIN_X.forEach((x, i) => out.push({ id: `cp-vein${i}`, kind: 'bar', material: 'iron', channel: 1, tint: '#3a2a2a', a: [x - 0.1, EDGE_Y + 0.9, -0.15], b: [x + 0.1, EDGE_Y - 0.9, -0.15], thick: 0.07, g: 30 }));
@@ -119,7 +128,7 @@ const complSet = set('cp', (l) => {
   });
   out.push({ id: 'cp-whole', kind: 'slab', material: 'stone', channel: 1, tint: '#ece6da', pos: [0, EDGE_Y, 0], size: [8.4, 0.22, 0.2], g: 200, from: 4 });
   // three demonstrations on a pale bank: posts facing each other across a gap
-  out.push({ id: 'cp-bank', kind: 'slab', material: 'stone', channel: 1, tint: '#8f887c', pos: [0, -1.62, -0.3], size: [8.8, 0.9, 0.1], g: 120, from: 2 });
+  out.push({ id: 'cp-bank', kind: 'slab', material: 'stone', channel: 1, tint: '#8f887c', pos: [0, -1.62, -0.1], size: [8.8, 0.9, 0.1], g: 120, from: 2 });
   DEMO.forEach((d, i) => {
     const y = -1.4; const xl = d.x - 0.9; const xr = d.x + 0.9;
     out.push({ id: `cp-pl${i}`, kind: 'bar', material: 'stone', channel: 1, tint: POST[d.l], a: [xl - 0.5, y, 0], b: [xl, y, 0], thick: 0.09, g: 24, from: 2 });
@@ -136,10 +145,10 @@ const complSet = set('cp', (l) => {
   const sum = (r) => `${f2(r.poles[0])} + ${f2(r.poles[1])} = ${f2(r.sum)}`;
   return [
     lab('veins', 'veins and the blind spot cut the edge', [0, EDGE_Y + 1.1, 0], { tone: 'dim', size: 'xs', alpha: win(l, 1.6, 2.2, 4.8, 5.2) }),
-    lab('in', 'ropes only between facing pieces: inward', [0, EDGE_Y + 1.1, 0], { tone: 'thread', size: 'sm', alpha: win(l, 6.2, 6.8, 21.4, 21.8) }),
-    lab('d0', `white–black: ${sum(V.ROPES.mixed)} > 1.5, holds`, [DEMO[0].x, -0.75, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 10.4, 11.0, 21.4, 21.8) }),
-    lab('d2', `tilted 30°: ${sum(V.ROPES.tilted)}, no rope`, [DEMO[2].x, -0.75, 0.3], { tone: 'ember', size: 'xs', alpha: win(l, 13.8, 14.4, 21.4, 21.8) }),
-    lab('d1', `one post: ${sum(V.ROPES.lone)}, no rope · outward, every speck would send lines`, [DEMO[1].x, -0.45, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 18.0, 18.6, 21.4, 21.8) }),
+    lab('in', 'ropes only between facing pieces: inward', [DEMO[0].x, -0.25, 0.3], { tone: 'thread', size: 'sm', alpha: win(l, 6.2, 6.8, 9.0, 9.4) }),
+    lab('d0', `white–black: ${sum(V.ROPES.mixed)} > 1.5, holds`, [DEMO[0].x, -0.75, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 10.4, 11.0, 13.2, 13.6) }),
+    lab('d2', `tilted 30°: ${sum(V.ROPES.tilted)}, no rope`, [DEMO[2].x, -0.75, 0.3], { tone: 'ember', size: 'xs', alpha: win(l, 13.8, 14.4, 17.4, 17.8) }),
+    lab('d1', `one post: ${sum(V.ROPES.lone)}, no rope\noutward, every speck would send lines`, [DEMO[1].x, -0.45, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 18.0, 18.6, 21.4, 21.8) }),
     lab('whole', 'the completed edge: built pieces look as real as signalled ones', [0, EDGE_Y + 1.1, 0], { tone: 'gold', size: 'sm', alpha: end(23.0) }),
     lab('brk', 'nobody strings it: cells with two-sided fields do', [0, -2.35, 0.6], { tone: 'dim', size: 'xs', alpha: end(23.6) }),
   ];
@@ -153,7 +162,7 @@ const lineAt = (l) => (l < 28.6 ? V.LINE.walled : l < 30.8 ? V.LINE.open : V.LIN
 const KS = 7 * KCELL; const KR = 4 * KCELL;
 const fillSet = set('fi', (l) => {
   const k = V.KAN.plain;
-  const out = [floor('fi-floor'), paper('fi-paper', [KC[0], KC[1], KC[2] - 0.05], [KN * KCELL + 0.2, KN * KCELL + 0.2])];
+  const out = [floor('fi-floor'), ...standPaper('fi-paper', [KC[0], KC[1], KC[2] - 0.05], [KN * KCELL + 0.2, KN * KCELL + 0.2])];
   [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy], i) => out.push(...pacman(`fi-pac${i}`, [KC[0] + sx * KS, KC[1] + sy * KS, KC[2]], KR, [-sx, -sy])));
   const sq = [[-KS, -KS], [KS, -KS], [KS, KS], [-KS, KS]];
   sq.forEach(([x0, y0], i) => { const [x1, y1] = sq[(i + 1) % 4]; out.push({ id: `fi-wax${i}`, kind: 'bar', material: 'wax', channel: 2, a: [KC[0] + x0, KC[1] + y0, KC[2] + 0.1], b: [KC[0] + x1, KC[1] + y1, KC[2] + 0.1], thick: 0.012, g: 24 }); });
@@ -172,10 +181,10 @@ const fillSet = set('fi', (l) => {
 }, (l, end) => {
   const L = lineAt(l); const kind = l < 28.6 ? 'walled' : l < 30.8 ? 'open' : 'leaky';
   return [
-    lab('src', 'sources X: bright contours just inside the mouths', [KC[0], KC[1] + 1.85, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 1.6, 2.2, 9.0, 9.4) }),
-    lab('kan', `inside ${f2(V.KAN.plain.insideMean)} · outside ${f2(V.KAN.plain.outsideMean)}: the square fills brighter`, [KC[0], KC[1] - 1.85, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 4.0, 4.6, 23.6, 24.0) }),
+    lab('src', 'sources X: bright contours just inside the mouths', [KC[0], KC[1] + 1.85, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.6, 5.0) }),
+    lab('kan', `inside ${f2(V.KAN.plain.insideMean)} · outside ${f2(V.KAN.plain.outsideMean)}: the square fills brighter`, [KC[0], KC[1] - 1.85, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 2.0, 2.6, 4.8, 5.2) }),
     lab('terms', 'decay · flow from neighbours · source; P = δ / (1 + ε(zᵢ + zⱼ))', [1.75, 2.35, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.4, 6.0, 9.2, 9.6) }),
-    lab('rev', `reverse contrast: ${f3(V.KAN.reverse.contrast)}: recognised, not seen`, [KC[0], KC[1] - 2.15, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 6.6, 7.2, 23.6, 24.0) }),
+    lab('rev', `reverse contrast: ${f3(V.KAN.reverse.contrast)}: recognised, not seen`, [KC[0], KC[1] - 2.15, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 2.8, 3.4, 4.8, 5.2) }),
     lab('wells', `20 cells · δ = 1, D = 0.01 · sources 1, 1 inside, −0.5 outside`, [3.0, -2.15, 0.6], { tone: 'dim', size: 'xs', alpha: end(24.8) }),
     lab('in', `${kind}: inside ${f3(L.inside.mean)}${kind === 'walled' ? ` (${f2(L.inside.min)} to ${f2(L.inside.max)})` : ''} · outside ${f3(L.outside.mean)}`, [0.0, -0.5, 0.4], { tone: kind === 'walled' ? 'gold' : 'light', size: 'sm', alpha: end(25.4) }),
     lab('pred', `predicted 2 / (0.01 × 10) = ${f3(L.predicted.inside)}`, [1.75, 0.0, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 25.0, 25.6, 28.4, 28.8) }),
@@ -200,11 +209,11 @@ const banksSet = set('bf', (l) => {
     { text: 'inward      outward' },
     { text: 'oriented    unoriented' },
     { text: 'sign-blind  sign-sensitive' },
-  ], { h: 0.22, gap: 1.7 }));
+  ], { h: 0.22, gap: 1.7, floorY: FLOOR_Y + 0.075 }));
   return out;
 }, (l, end) => [
   lab('w', `walled: inside ${f3(V.LINE.walled.inside.mean)}, outside ${f3(V.LINE.walled.outside.mean)}`, [-2.0, FLOOR_Y + 0.8, 1.8], { tone: 'gold', size: 'sm', alpha: win(l, 10.0, 10.6, 27.2, 28) }),
-  lab('o', `no levee: inside ${f3(V.LINE.open.inside.mean)}, outside ${f3(V.LINE.open.outside.mean)}`, [1.8, FLOOR_Y + 0.8, 1.8], { tone: 'light', size: 'xs', alpha: win(l, 11.0, 11.6, 18.0, 18.4) }),
+  lab('o', `no levee: inside ${f3(V.LINE.open.inside.mean)}, outside ${f3(V.LINE.open.outside.mean)}`, [1.8, FLOOR_Y + 0.8, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 11.0, 11.6, 18.0, 18.4) }),
   lab('tx', `one polarity on a checkerboard: ${V.RIM_RUNS.plus} broken pieces`, [-1.6, FLOOR_Y + 0.8, -2.6], { tone: 'ember', size: 'xs', alpha: win(l, 14.0, 14.6, 18.0, 18.4) }),
   lab('fb', 'feedback: levees that held water thicken, useless ones sink', [-1.6, FLOOR_Y + 0.8, -2.6], { tone: 'light', size: 'xs', alpha: win(l, 19.0, 19.6, 27.2, 28) }),
   lab('brk', 'no engineer: filled surfaces signal back to their boundaries', [3.2, -1.45, -2.0], { tone: 'dim', size: 'xs', alpha: end(22.8) }),
@@ -216,20 +225,20 @@ const neonSet = set('ne', (l) => {
   const out = [floor('ne-floor', { size: [13, 0.06, 7] }), { id: 'ne-paper', kind: 'slab', material: 'chalk', channel: 1, tint: '#fffaf0', pos: [0, FLOOR_Y + 0.06, 0], size: [NNe * NCELL, 0.004, NNe * NCELL], g: 200, k: 0.5 }];
   const half = (NNe * NCELL) / 2; const y = FLOOR_Y + 0.14;
   const weak = l >= 17.6;
-  for (const [ax, az] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-    out.push({ id: `ne-blue${ax}${az}`, kind: 'bar', material: 'glass', channel: 2, tint: '#3d7bff', a: [0, y, 0], b: [ax * NS, y, az * NS], thick: 0.05, g: 40 });
-    out.push({ id: `ne-black${ax}${az}`, kind: 'bar', material: 'iron', channel: 2, tint: weak ? '#8a8790' : '#151418', a: [ax * NS, y, az * NS], b: [ax * half, y, az * half], thick: 0.055, g: 50 });
+  for (const [ax, az, nm] of [[1, 0, 'E'], [-1, 0, 'W'], [0, 1, 'S'], [0, -1, 'N']]) {
+    out.push({ id: `ne-blue${nm}`, kind: 'bar', material: 'glass', channel: 2, tint: '#3d7bff', a: [0, y, 0], b: [ax * NS, y, az * NS], thick: 0.05, g: 40 });
+    out.push({ id: `ne-black${nm}`, kind: 'bar', material: 'iron', channel: 2, tint: weak ? '#8a8790' : '#151418', a: [ax * NS, y, az * NS], b: [ax * half, y, az * half], thick: 0.055, g: 50 });
   }
   out.push(fieldGrains('ne-ink', V.NEON.strong.S, NNe, [0, FLOOR_Y + 0.1, 0], NCELL, { material: 'water', base: 0.5, g: 900, cells: V.NEON.strong.circle, flat: true, lift: 0.06, from: 1, to: 2 }));
   out.push({ id: 'ne-pool', kind: 'water', material: 'water', channel: 2, tint: '#4d7dff', pos: [0, FLOOR_Y + 0.12, 0], radius: NS - 0.06, ripples: 1, g: 160, from: 1, to: 2 });
   out.push({ id: 'ne-rim', kind: 'band', material: 'glass', channel: 3, path: ring([0, FLOOR_Y + 0.16, 0], NS + 0.03, 48, { flat: true }), closed: true, width: 0.05, twist: 0, g: 140, from: 1 });
   return out;
 }, (l, end) => [
-  lab('gap', `end gaps: blue boundary ${f2(V.NEON_GAP.red)} after competition (black ${f2(V.NEON_GAP.black)})`, [-2.4, FLOOR_Y + 0.5, -1.9], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 17.2, 17.6) }),
-  lab('lvl', `blue inside the circle: ${f2(V.NEON.strong.circleMean)}`, [2.4, FLOOR_Y + 0.5, -1.9], { tone: 'gold', size: 'sm', alpha: win(l, 10.0, 10.6, 17.2, 17.6) }),
-  lab('weak', `black 0.50 < ${f2(V.NEON_GAP.threshold)}: no gap · blue inside ${f2(V.NEON.weak.circleMean)}`, [2.4, FLOOR_Y + 0.5, -1.9], { tone: 'ember', size: 'sm', alpha: win(l, 18.4, 19.0, 25.2, 26) }),
-  lab('brk', 'no crack: a stronger signal inhibits a weaker one', [-2.4, FLOOR_Y + 0.5, 1.6], { tone: 'dim', size: 'xs', alpha: win(l, 13.4, 14.0, 17.2, 17.6) }),
-  lab('props', 'outward · unoriented · colour-sensitive', [-2.4, FLOOR_Y + 0.5, 1.6], { tone: 'light', size: 'sm', alpha: end(22.0) }),
+  lab('gap', `end gaps: blue boundary ${f2(V.NEON_GAP.red)} after competition (black ${f2(V.NEON_GAP.black)})`, [-1.6, FLOOR_Y + 0.5, -1.9], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 17.2, 17.6) }),
+  lab('lvl', `blue inside the circle: ${f2(V.NEON.strong.circleMean)}`, [1.6, FLOOR_Y + 0.5, -2.7], { tone: 'gold', size: 'xs', alpha: win(l, 10.0, 10.6, 17.2, 17.6) }),
+  lab('weak', `black 0.50 < ${f2(V.NEON_GAP.threshold)}: no gap · blue inside ${f2(V.NEON.weak.circleMean)}`, [1.6, FLOOR_Y + 0.5, -2.7], { tone: 'ember', size: 'xs', alpha: win(l, 18.4, 19.0, 25.2, 26) }),
+  lab('brk', 'no crack: a stronger signal inhibits a weaker one', [-1.6, FLOOR_Y + 0.5, 1.6], { tone: 'dim', size: 'xs', alpha: win(l, 13.4, 14.0, 17.2, 17.6) }),
+  lab('props', 'outward · unoriented · colour-sensitive', [-1.6, FLOOR_Y + 0.5, 1.6], { tone: 'light', size: 'sm', alpha: end(22.0) }),
 ]);
 
 // =============================================== depth webs ================================================================
@@ -237,7 +246,7 @@ const DC = [-2.8, 0.1, 0]; const TRAYS = 5; const TRAY_Y = (k) => -1.55 + (TRAYS
 const TX = 1.6; const TRAY_R = 1.5;
 const websSet = set('dw', (l) => {
   const out = [floor('dw-floor')];
-  out.push(paper('dw-paper', [DC[0], DC[1], -0.3], [2.6, 2.6], { tint: '#2a2830' }));
+  out.push(...standPaper('dw-paper', [DC[0], DC[1], -0.3], [2.6, 2.6], { tint: '#2a2830' }));
   out.push({ id: 'dw-shade', kind: 'cloud', material: 'light', body: false, g: 1200, k: 1.0, points: (j) => {
     // a shaded disk: grain density follows L(r) = sqrt(1 - r^2)
     let u = (j * 0.618034) % 1; const v = (j * 0.7548777) % 1; const w = (j * 0.5698403) % 1;
@@ -254,16 +263,17 @@ const websSet = set('dw', (l) => {
     const i = Math.floor(((j * 0.618034) % 1) * V.WEBS.r.length); const r = V.WEBS.r[i] * TRAY_R; const a = ((j * 0.7548777) % 1) * Math.PI * 2; const k = V.WEBS.tray[i];
     return [TX + r * Math.cos(a), TRAY_Y(k) + 0.06, r * Math.sin(a)];
   } });
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz], i) => out.push({ id: `dw-rod${i}`, kind: 'bar', material: 'brass', channel: 1, a: [TX + sx * (TRAY_R + 0.04), TRAY_Y(TRAYS - 1), sz * (TRAY_R + 0.04)], b: [TX + sx * (TRAY_R + 0.04), TRAY_Y(0) + 0.12, sz * (TRAY_R + 0.04)], thick: 0.03, g: 20, to: 3 }));
   out.push({ id: 'dw-plinth', kind: 'slab', material: 'stone', channel: 1, tint: '#3a3632', pos: [TX, TRAY_Y(TRAYS - 1) - 0.55, 0], size: [2 * TRAY_R + 0.4, 1.06, 2 * TRAY_R + 0.4], g: 160 });
   out.push({ id: 'dw-dome', kind: 'lens', material: 'glass', channel: 3, tint: '#f0a530', pos: [TX, TRAY_Y(TRAYS - 1), 0], rot: [-Math.PI / 2, 0, 0], radius: TRAY_R, thick: TRAY_Y(0) - TRAY_Y(TRAYS - 1), g: 300, from: 2, to: 3 });
   out.push({ id: 'dw-flat-tray', kind: 'slab', material: 'glass', channel: 3, pos: [TX, TRAY_Y(4), 0], size: [2 * TRAY_R + 0.2, 0.04, 2 * TRAY_R + 0.2], g: 60, from: 3 });
   out.push({ id: 'dw-flat', kind: 'water', material: 'honey', channel: 2, pos: [TX, TRAY_Y(4) + 0.04 + V.WEBS.flat * 0.5, 0], radius: TRAY_R, ripples: 1, g: 200, from: 3 });
   return out;
 }, (l, end) => [
-  lab('pic', 'a flat drawing: light centre, dark rim', [DC[0], DC[1] + 1.65, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 25.6, 26.2) }),
+  lab('pic', 'a flat drawing: light centre, dark rim', [DC[0], DC[1] + 1.65, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.4, 4.8) }),
   lab('scales', `scales ${V.WEBS.scales.join(', ')}: coarse highest`, [TX + 2.0, TRAY_Y(0) + 0.3, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.2, 5.8, 17.8, 18.2) }),
   lab('cap', 'gray is captured only where its scale formed a web', [TX, -2.25, 1.4], { tone: 'gold', size: 'xs', alpha: win(l, 10.0, 10.6, 17.8, 18.2) }),
-  lab('dome', 'the trays together: a dome', [TX, TRAY_Y(0) + 0.5, 0], { tone: 'gold', size: 'sm', alpha: win(l, 14.8, 15.4, 17.8, 18.2) }),
+  lab('dome', 'the trays together: a dome', [TX, TRAY_Y(0) + 0.8, 0], { tone: 'gold', size: 'sm', alpha: win(l, 14.8, 15.4, 17.8, 18.2) }),
   lab('flat', `only the outer rim: flat at ${f3(V.WEBS.flat)}`, [TX, TRAY_Y(4) + 0.9, 0], { tone: 'ember', size: 'sm', alpha: win(l, 18.8, 19.4, 25.6, 26.2) }),
   lab('brk', 'capture by aligned boundaries, not gravity; the depth is perceived', [TX, -2.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(22.8) }),
 ]);
@@ -273,7 +283,7 @@ const codaSet = set('cd', (l) => {
   const k = V.KAN.plain;
   return [
     floor('cd-floor'),
-    paper('cd-paper', [0, 0.7, -0.4], [KN * KCELL + 0.2, KN * KCELL + 0.2]),
+    ...standPaper('cd-paper', [0, 0.7, -0.4], [KN * KCELL + 0.2, KN * KCELL + 0.2]),
     ...[[-1, 1], [1, 1], [-1, -1], [1, -1]].flatMap(([sx, sy], i) => pacman(`cd-pac${i}`, [sx * KS, 0.7 + sy * KS, -0.35], KR, [-sx, -sy])),
     fieldGrains('cd-glow', k.S, KN, [0, 0.7, -0.35], KCELL, { material: 'light', base: k.outsideMean, g: 600, cells: k.inside, lift: 0.12 }),
     { id: 'cd-ground', kind: 'cloud', material: 'salt', body: false, g: 380, k: 1.2, points: cloudOf(figure([-2.2, FLOOR_Y, 1.0], 1.0, 380, 3)) },

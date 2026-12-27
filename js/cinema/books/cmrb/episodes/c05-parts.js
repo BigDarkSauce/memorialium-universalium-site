@@ -6,6 +6,7 @@
  */
 import { slate, strike, curve, trace } from './c04-parts.js';
 import { set, lab, win, at as cam, every, clamp01, ease } from '../../../episodes/ep01-parts.js';
+import { easel } from './c09-kit.js';
 
 export { slate, strike, curve, trace, set, lab, win, cam, every, clamp01, ease };
 
@@ -19,6 +20,14 @@ const sh = (o) => Object.fromEntries(['from', 'to', 'alpha'].filter((k) => o[k] 
 /** A sheet of paper standing upright, facing the camera (a pale chalk slab). */
 export const PAPER = '#f3eee2';
 export const paper = (id, pos, size, o = {}) => ({ id, kind: 'slab', material: 'chalk', channel: 1, tint: o.tint ?? PAPER, pos, size: [size[0], size[1], 0.004], g: o.g ?? 220, k: 0.5, ...sh(o) });
+
+/** The floor's upper face: what easels, posts and feet stand on. */
+export const FLOOR_TOP = FLOOR_Y + 0.03;
+/**
+ * An upright sheet on an easel (station c09's: two wooden posts behind it on flat feet, a ledge its lower edge rests on), so it
+ * stands instead of hanging in the air. Same arguments as paper; returns [sheet, ...easel].
+ */
+export const standPaper = (id, pos, size, o = {}) => [paper(id, pos, size, o), ...easel(`${id}-ez`, { x: [pos[0] - size[0] / 2, pos[0] + size[0] / 2], y: [pos[1] - size[1] / 2, pos[1] + size[1] / 2], z: pos[2], d: 0.004, floorY: FLOOR_TOP, ...sh(o) })];
 
 /** Points round a circle (in the xy plane at depth z, or on the floor when flat). */
 export const ring = (c, r, n = 48, { flat = false, a0 = 0, a1 = Math.PI * 2 } = {}) => Array.from({ length: n }, (_, i) => {

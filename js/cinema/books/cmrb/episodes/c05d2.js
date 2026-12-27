@@ -10,7 +10,9 @@
  * Every number is computed (js/core/cmrb/boundary.js, c05-surface.js) and rounded half up.
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
-import { floor, ring, set, lab, win, cam, every, hash } from './c05-parts.js';
+import { floor, ring, set, lab, win, cam, every, hash, FLOOR_TOP } from './c05-parts.js';
+import { phonedAt } from './c04-parts.js';
+import { easel } from './c09-kit.js';
 import { A, G } from '../palettes/kit.js';
 import { ccLoop } from '../../../../core/cmrb/boundary.js';
 import * as C from '../../../../core/cmrb/c05-surface.js';
@@ -35,7 +37,7 @@ export const PLAY = Object.freeze({
         { at: 19.0, say: 'Splits cascade: What and Where; form and motion; tracking and navigating.' },
         { at: 23.6, say: 'How genes and development drive the cascade is not yet understood.' },
       ],
-      camera: [cam(0, [0.0, 6.8, 5.6], [0.0, -1.6, -0.3], 10), cam(28, [0.4, 6.0, 6.4], [0.2, -1.6, -0.3], 10)],
+      camera: phonedAt([cam(0, [0.0, 6.8, 5.6], [0.0, -1.6, -0.3], 10), cam(28, [0.4, 6.0, 6.4], [0.2, -1.6, -0.3], 10)], [[0, [0, -1.8, 0], 9.8], [5.0, [0.8, -1.8, -0.3], 6.4], [9.8, [0.4, -1.8, -0.8], 6.4], [19.0, [0, -1.8, 0], 9.8]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.2, dur: 1.4, stagger: 0.3 }, { at: 19.2, dur: 1.4, stagger: 0.3 }],
     },
     {
@@ -48,7 +50,7 @@ export const PLAY = Object.freeze({
         { at: 18.4, say: 'So cells multiplex, and the pattern across many cells fixes meaning.' },
         { at: 22.8, say: 'The architecture is the algorithm: wider than AI, narrower than a computer.' },
       ],
-      camera: [cam(2, [0.4, 0.6, 3.6], [0.4, 0.6, 0], 4), cam(9, [0.2, 0.5, 9.6], [0.2, 0.4, 0], 9.5), cam(28, [0.0, 0.4, 9.4], [0.0, 0.4, 0], 9.5)],
+      camera: phonedAt([cam(2, [0.4, 0.6, 3.6], [0.4, 0.6, 0], 4), cam(9, [0.2, 1.2, 11.2], [0.2, 1.0, 0], 9.5), cam(28, [0.0, 1.2, 11.0], [0.0, 1.0, 0], 9.5)], [[0, [0.4, 0.6, 1.2], 3.4], [4.8, [0, 1.2, 0], 4.6]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.0, dur: 1.4, stagger: 0.3 }, { at: 9.6, dur: 1.2, stagger: 0.3 }],
     },
     {
@@ -61,7 +63,7 @@ export const PLAY = Object.freeze({
         { at: 18.2, say: 'A boundary is an emergent grouping: orientation matters, not only position.', concept: 'emergent groupings' },
         { at: 22.6, say: 'Groupings may even pick orientations no single inducer prefers, for the best whole.' },
       ],
-      camera: [cam(2, [0.0, 6.0, 4.6], [0.0, -1.6, 0.0], 8), cam(28, [0.5, 6.4, 4.2], [0.0, -1.6, 0.0], 8)],
+      camera: phonedAt([cam(2, [0.0, 6.0, 4.6], [0.0, -1.6, 0.0], 8), cam(28, [0.5, 6.4, 4.2], [0.0, -1.6, 0.0], 8)], [[0, [0, -1.84, 0], 5.4]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.0, dur: 1.6, stagger: 0.3 }, { at: 9.6, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our tuning: support falls to 0 at 40°', up: 0.86 },
     },
@@ -75,7 +77,7 @@ export const PLAY = Object.freeze({
         { at: 18.2, say: `Shares 0.400, 0.350, 0.250 become ${f3(CC.cycles[3][0])}, ${f3(CC.cycles[3][1])}, ${f3(CC.cycles[3][2])} in three cycles.` },
         { at: 22.4, say: 'Fuzzy to sharp: a second resolution of uncertainty, within milliseconds.' },
       ],
-      camera: [cam(2, [0.3, 0.6, 8.4], [0.0, 0.3, 0], 8), cam(26, [-0.3, 0.8, 8.0], [0.0, 0.3, 0], 8)],
+      camera: phonedAt([cam(2, [0.3, 0.6, 8.4], [0.0, 0.3, 0], 8), cam(26, [-0.3, 0.8, 8.0], [0.0, 0.3, 0], 8)], [[0, [0, 0.5, 0], 5.6]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.6, dur: 1.6, stagger: 0.3 }, { at: 14.0, dur: 1.6, stagger: 0.3 }, { at: 18.4, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our square-law loop: each pass squares and renormalises', up: 0.86 },
     },
@@ -89,7 +91,7 @@ export const PLAY = Object.freeze({
         { at: 19.2, say: 'Only vertical pieces, yet four layouts group vertically, both ways, horizontally, diagonally.' },
         { at: 24.4, say: 'Our proximity links reproduce all four from positions alone.' },
       ],
-      camera: [cam(2, [0.0, 3.6, 8.0], [0.0, -1.0, 0], 9.5), cam(30, [0.3, 4.2, 7.4], [0.0, -1.2, 0], 9.5)],
+      camera: phonedAt([cam(2, [0.0, 3.6, 8.0], [0.0, -1.0, 0], 9.5), cam(30, [0.3, 4.2, 7.4], [0.0, -1.2, 0], 9.5)], [[0, [-2.4, -1.6, 0.2], 4.8], [9.6, [2.1, -1.6, -0.1], 5.6]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.2, dur: 1.4, stagger: 0.3 }, { at: 19.4, dur: 1.6, stagger: 0.3 }],
       model: { text: 'our proximity toy: links within 5% of the nearest spacing', up: 0.86 },
     },
@@ -119,15 +121,16 @@ const streams = set('cs', (l) => {
   out.push(flow(CH.where, 'water', { from: 2, g: 160 }));
   return out;
 }, (l, end) => [
-  lab('lgn', 'LGN', [-4.7, W + 0.5, 0], { tone: 'light', size: 'sm', alpha: end(1.2) }),
-  lab('v4', 'V4', [4.5, W + 0.5, -0.5], { tone: 'light', size: 'sm', alpha: end(1.6) }),
+  lab('lgn', 'LGN', [-4.7, W + 0.5, 0], { tone: 'light', size: 'sm', alpha: win(l, 1.2, 1.8, 4.6, 5.0) }),
+  lab('v4', 'V4', [4.5, W + 0.5, -0.5], { tone: 'light', size: 'sm', alpha: win(l, 1.6, 2.2, 4.6, 5.0) }),
   lab('bd', 'boundary: V1 interblob → V2 pale stripe', [0.6, W + 0.4, -1.8], { tone: 'light', size: 'xs', alpha: end(5.8) }),
   lab('sf', 'surface: V1 blob → V2 thin stripe', [0.6, W + 0.4, 1.0], { tone: 'gold', size: 'xs', alpha: end(6.4) }),
   lab('co', 'blobs: dense cytochrome oxidase (Wong-Riley 1979)', [0, W + 0.4, -2.5], { tone: 'dim', size: 'xs', alpha: win(l, 10.2, 10.8, 18.8, 19.2) }),
-  lab('test', 'the decisive recordings over empty places have not been made', [0, W + 0.4, -2.5], { tone: 'dim', size: 'xs', alpha: win(l, 15.0, 15.6, 18.8, 19.2) }),
+  lab('test', 'decisive recordings over empty places: not yet made', [0, W + 0.4, -3.1], { tone: 'dim', size: 'xs', alpha: win(l, 15.0, 15.6, 18.8, 19.2) }),
   lab('where', 'Where (spatial action)', [0.6, W + 0.4, 2.4], { tone: 'light', size: 'xs', alpha: end(19.8) }),
-  lab('casc', 'What/Where · V2 form / MT motion · MT− tracking / MT+ navigation', [0, W + 0.4, -2.5], { tone: 'gold', size: 'xs', alpha: end(20.4) }),
-  lab('brk', 'cortical streams trade signals all along, not only at the mouth', [2.6, W + 0.4, 1.6], { tone: 'dim', size: 'xs', alpha: end(24.2) }),
+  lab('casc', 'What / Where · V2 form / MT motion', [0, W + 0.4, -2.5], { tone: 'gold', size: 'xs', alpha: end(20.4) }),
+  lab('casc2', 'MT− tracking / MT+ navigation', [0, W + 0.4, -3.6], { tone: 'gold', size: 'xs', alpha: end(20.8) }),
+  lab('brk', 'streams trade signals all along, not only at the mouth', [2.6, W + 0.4, 1.6], { tone: 'dim', size: 'xs', alpha: end(24.2) }),
 ]);
 
 // =============================================== special-purpose ===========================================================
@@ -157,14 +160,15 @@ const mosaic = set('sp', (l) => {
   const slide = win(l, 5.0, 7.0) * 4.5;
   const kh = [MC[0] + 0.4 + slide, MC[1] + 0.1, 1.2];
   [[-1.4, 0, 2.2, 3.6], [1.4, 0, 2.2, 3.6], [0, 1.25, 0.6, 1.1], [0, -1.25, 0.6, 1.1]].forEach(([dx, dy, w, h], i) => out.push({ id: `sp-plate${i}`, kind: 'slab', material: 'brass', channel: 2, pos: [kh[0] + dx, kh[1] + dy, kh[2]], size: [w, h, 0.06], g: 40, to: 2 }));
+  [-1.4, 1.4].forEach((dx, i) => out.push({ id: `sp-leg${i}`, kind: 'bar', material: 'brass', channel: 1, a: [kh[0] + dx, FLOOR_TOP, kh[2]], b: [kh[0] + dx, kh[1] - 1.8 + 0.02, kh[2]], thick: 0.06, g: 16, to: 2 }, { id: `sp-foot${i}`, kind: 'slab', material: 'brass', channel: 1, pos: [kh[0] + dx, FLOOR_TOP + 0.02, kh[2]], size: [0.5, 0.04, 0.5], g: 12, to: 2 }));
   if (SAME) [SAME.edge, SAME.inner].forEach(([x, y], i) => out.push({ id: `sp-ring${i}`, kind: 'band', material: 'gold', channel: 3, path: ring([tileAt(x, y)[0], tileAt(x, y)[1], MC[2] + 0.08], 0.19, 24), closed: true, width: 0.03, twist: 0, g: 40, from: 2 }));
   return out;
 }, (l, end) => [
   lab('jumble', 'through the keyhole: loose stones', [MC[0] + 0.4, MC[1] + 0.9, 1.3], { tone: 'light', size: 'xs', alpha: win(l, 1.6, 2.2, 4.6, 5.0) }),
-  SAME ? lab('same', `the same shade ${SAME.shade} of 5: an edge here, an interior there`, [MC[0] + 3.2, MC[1] + 1.4, 0], { tone: 'gold', size: 'xs', alpha: end(10.2) }) : null,
-  lab('mod', 'modules need a sorter that would already have solved the problem', [MC[0] + 3.2, MC[1] + 0.8, 0], { tone: 'light', size: 'xs', alpha: win(l, 14.4, 15.0, 27.2, 28) }),
-  lab('modal', 'modal: one modality whole · not any program', [MC[0] - 3.2, MC[1] + 1.4, 0], { tone: 'gold', size: 'xs', alpha: end(23.2) }),
-  lab('brk', 'cells are not static tiles; context is computed, no one steps back', [MC[0] - 3.2, MC[1] + 0.8, 0], { tone: 'dim', size: 'xs', alpha: end(19.0) }),
+  SAME ? lab('same', `shade ${SAME.shade} of 5: an edge here, an interior there`, [MC[0], MC[1] + 2.45, 0], { tone: 'gold', size: 'xs', alpha: end(10.2) }) : null,
+  lab('mod', 'a sorter for modules would already solve it', [MC[0], MC[1] + 2.8, 0], { tone: 'light', size: 'xs', alpha: win(l, 14.4, 15.0, 27.2, 28) }),
+  lab('modal', 'modal: one modality whole · not any program', [MC[0], MC[1] + 3.5, 0], { tone: 'gold', size: 'xs', alpha: end(23.2) }),
+  lab('brk', 'cells are not tiles: context is computed', [MC[0], MC[1] + 3.15, 0], { tone: 'dim', size: 'xs', alpha: end(19.0) }),
 ].filter(Boolean));
 
 // =============================================== new-geometry ==============================================================
@@ -192,7 +196,7 @@ const magnets = set('ng', (l) => {
     lab('pts', 'a line as points: each free, no coherence', [0, -1.2, -2.6], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 4.6, 5.0) }),
     lab('tilt', `tilt ${f2(t)}° · support ${f2(C.tuning(t, 40))}`, [0, -1.2, -2.6], { tone: 'gold', size: 'sm', alpha: win(l, 5.6, 6.2, 27.2, 28) }),
     lab('ends', 'endpoints moved: 0.00', [2.2, -1.5, 1.6], { tone: 'gold', size: 'xs', alpha: win(l, 14.0, 14.6, 27.2, 28) }),
-    lab('brk', 'a magnet acts outward alone; grouping needs inducers on both sides', [0, -1.5, 2.6], { tone: 'dim', size: 'xs', alpha: win(l, 18.6, 19.2, 27.2, 28) }),
+    lab('brk', 'a magnet acts alone; grouping needs both sides', [0, -1.5, 2.6], { tone: 'dim', size: 'xs', alpha: win(l, 18.6, 19.2, 27.2, 28) }),
   ];
 });
 
@@ -200,21 +204,21 @@ const magnets = set('ng', (l) => {
 const NAIL = [[-2.4, 0.3, 0.1], [2.4, 0.3, 0.1]];
 const PATHS = [0.0, 0.42, -0.4]; // three candidate paths between the nails (offsets in y)
 const fog = set('fs', (l) => {
-  const out = [floor('fs-floor'), { id: 'fs-pane', kind: 'slab', material: 'glass', channel: 3, pos: [0, 0.3, -0.1], size: [6.4, 2.8, 0.05], g: 200, k: 0.4 }];
-  NAIL.forEach((p, i) => out.push({ id: `fs-nail${i}`, kind: 'bar', material: 'iron', channel: 2, a: [p[0], p[1] + 0.25, 0.1], b: [p[0], p[1] - 0.25, 0.1], thick: 0.06, g: 30 }));
+  const out = [floor('fs-floor'), { id: 'fs-pane', kind: 'slab', material: 'glass', channel: 3, pos: [0, 0.3, -0.1], size: [6.4, 2.8, 0.05], g: 200, k: 0.4 }, ...easel('fs-ez', { x: [-3.2, 3.2], y: [-1.1, 1.7], z: -0.1, d: 0.05, floorY: FLOOR_TOP })];
+  NAIL.forEach((p, i) => out.push({ id: `fs-nail${i}`, kind: 'bar', material: 'iron', channel: 2, a: [p[0], p[1] + 0.25, -0.04], b: [p[0], p[1] - 0.25, -0.04], thick: 0.06, g: 30 }));
   const band = (k, widths) => ({ id: `fs-fog${k}`, kind: 'cloud', material: 'smoke', body: false, g: 1200, k: 1.0, from: k, to: k + 1, points: (j) => {
     const p = Math.floor(hash(j, 5) * 3); const w = widths[p]; const u = hash(j, 1);
     return [-2.3 + 4.6 * u, 0.3 + PATHS[p] * Math.sin(Math.PI * u) + (hash(j, 2) - 0.5) * w, 0.05];
   } });
   const shares = CC.cycles;
   out.push(band(0, [0.9, 0.9, 0.9]), band(1, shares[1].map((s) => 0.9 * s / shares[1][0])), band(2, shares[2].map((s) => 0.5 * (s / shares[2][0]) ** 2)));
-  out.push({ id: 'fs-frost', kind: 'slab', material: 'ice', channel: 1, pos: [0, 0.3, 0.06], size: [4.6, 0.04, 0.04], g: 160, from: 3 });
+  out.push({ id: 'fs-frost', kind: 'slab', material: 'ice', channel: 1, pos: [0, 0.3, -0.05], size: [4.6, 0.04, 0.04], g: 160, from: 3 });
   return out;
 }, (l, end) => [
-  lab('al', `alignment: ±5° of ±10°: ${f2(ALIGN.fuzzy1)} (one), ${f2(ALIGN.fuzzy2)} (two), sharp ${f2(ALIGN.sharp)}`, [0, 2.15, 0], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 13.6, 14.0) }),
+  lab('al', `±5° of ±10°: ${f2(ALIGN.fuzzy1)} one, ${f2(ALIGN.fuzzy2)} two, sharp ${f2(ALIGN.sharp)}`, [0, 2.15, 0], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 13.6, 14.0) }),
   ...CC.cycles.map((c, k) => lab(`cy${k}`, `cycle ${k}: ${c.map((x) => f3(x)).join(' · ')}`, [0, 2.15 - 0.0, 0], { tone: k === 3 ? 'gold' : 'light', size: 'xs', alpha: win(l, 14.2 + 2.2 * k, 14.6 + 2.2 * k, 16.2 + 2.2 * k + (k === 3 ? 10 : 0), 16.4 + 2.2 * k + (k === 3 ? 10 : 0)) })),
   lab('rat', `leading ratio ${CC.ratios.map((x) => f2(x)).join(' → ')}: squared each cycle`, [0, -1.4, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 18.8, 19.4, 25.2, 26) }),
-  lab('brk', 'cells compete; droplets do not choose · one or two cycles, tens of ms', [0, 1.85, 0], { tone: 'dim', size: 'xs', alpha: end(22.8) }),
+  lab('brk', 'cells compete, droplets do not · tens of ms', [0, 1.85, 0], { tone: 'dim', size: 'xs', alpha: end(22.8) }),
 ]);
 
 // =============================================== invisible-groupings =======================================================
@@ -233,11 +237,11 @@ const leopard = set('ig', (l) => {
   });
   return out;
 }, (l, end) => [
-  lab('rec', 'recognised: a leopard · seen: only spots', [-2.4, -0.8, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 6.0, 6.6, 19.0, 19.4) }),
-  lab('beck', 'Beck 1966: grouping by relative orientation, probably in V2', [0, 0.6, -2.4], { tone: 'light', size: 'xs', alpha: win(l, 10.0, 10.6, 14.2, 14.6) }),
-  lab('bsi', 'Beck, Sutter and Ivry 1987: proximity makes rows; diagonals emerge', [0, 0.6, -2.4], { tone: 'light', size: 'xs', alpha: win(l, 14.8, 15.4, 19.0, 19.4) }),
-  ...ARRAYS.map((a, k) => lab(`a${k}`, `${a.g.orientations.map((o) => ({ 0: 'horizontal', 45: 'diagonal', 90: 'vertical', 135: 'diagonal' })[o]).filter((x, i, xs) => xs.indexOf(x) === i).join(' + ')}`, [AX(k), -1.3, AZ(k) - 0.75], { tone: 'gold', size: 'xs', alpha: end(20.2 + 0.4 * k) })),
-  lab('brk', 'the threads are drawn for us; real boundaries have no colour', [2.1, -1.3, 2.4], { tone: 'dim', size: 'xs', alpha: end(25.0) }),
+  lab('rec', 'recognised: a leopard · seen: only spots', [-2.4, -0.8, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 6.0, 6.6, 9.2, 9.6) }),
+  lab('beck', 'Beck 1966: grouping by orientation, probably V2', [0, 0.6, -2.4], { tone: 'light', size: 'xs', alpha: win(l, 10.0, 10.6, 14.2, 14.6) }),
+  lab('bsi', 'Beck et al. 1987: proximity rows, diagonals emerge', [0, 0.6, -2.4], { tone: 'light', size: 'xs', alpha: win(l, 14.8, 15.4, 19.0, 19.4) }),
+  ...ARRAYS.map((a, k) => lab(`a${k}`, `${a.g.orientations.map((o) => ({ 0: 'horizontal', 45: 'diagonal', 90: 'vertical', 135: 'diagonal' })[o]).filter((x, i, xs) => xs.indexOf(x) === i).join(' + ')}`, [AX(k), -1.3, AZ(k) - 0.95], { tone: 'gold', size: 'xs', alpha: end(20.2 + 0.4 * k) })),
+  lab('brk', 'threads drawn for us: real boundaries have no colour', [2.1, -1.3, 2.4], { tone: 'dim', size: 'xs', alpha: end(25.0) }),
 ]);
 
 const SETS = Object.freeze({ 'complementary-streams': streams, 'special-purpose': mosaic, 'new-geometry': magnets, 'fuzzy-sharp': fog, 'invisible-groupings': leopard });

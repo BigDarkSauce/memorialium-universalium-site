@@ -14,7 +14,7 @@ import { createPlayer } from './player.js';
 import { createPalace } from './palace.js';
 import { books, bookById, bookIdOf, filmPattern, parentOf, filmHref, inWords } from './books/index.js';
 import { fit, bezier3 } from './camera.js';
-import { phoneView, phoneHoldView } from '../core/cinema/phone.js';
+import { phoneView, phoneHoldView, underCard } from '../core/cinema/phone.js';
 import { createFreeCam } from './freecam.js';
 import { createNotes } from './notes.js';
 import { locate } from '../core/cinema/timeline.js';
@@ -99,7 +99,7 @@ async function boot() {
     eased = { pos: eased.pos.map((x, i) => x + (v.pos[i] - x) * k), look: eased.look.map((x, i) => x + (v.look[i] - x) * k), t: f.time ?? 0, at: now };
     return { ...v, pos: eased.pos, look: eased.look };
   }
-  const draw = (f) => { current = f; stage.draw({ ...f, camera: free.camera(mode === 'episode' ? easedView(f) : view(f), seconds()) }); };
+  const draw = (f) => { current = f; stage.draw({ ...f, labels: underCard(f.labels, mode === 'episode' ? film?.player.cardShown() : 0), camera: free.camera(mode === 'episode' ? easedView(f) : view(f), seconds()) }); };
 
   // ---- the film's own chrome (shared by every episode) --------------------------------------------------------
   const filmEl = el('div', 'cine-film', { hidden: '' });

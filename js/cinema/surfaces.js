@@ -158,14 +158,23 @@ void main() {
   float S = lit();
   vec3 v = normalize(cameraPosition - vW);
   vec2 p = vW.xz; float e = 0.03;
+#ifdef BEAD
+  // A drop or a bead is round: its own normal, a whole outline, no pool's ripples.
+  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
+#else
   vec3 n = normalize(vec3(-(h(p + vec2(e, 0.0)) - h(p - vec2(e, 0.0))) / (2.0 * e), 1.0, -(h(p + vec2(0.0, e)) - h(p - vec2(0.0, e))) / (2.0 * e)));
+#endif
   float f = REFLECT + (1.0 - REFLECT) * pow(1.0 - max(dot(n, v), 0.0), 5.0);
   vec3 r = reflect(-v, n);
   float glint = pow(max(dot(r, L), 0.0), 220.0) * 4.0 + pow(max(dot(r, vec3(0.3, 0.35, 0.9) / 1.0124), 0.0), 300.0) * 2.0;
   // Deep colour, lifted a little so water never reads as a black hole from afar; plus a faint sky sheen on every crest.
   vec3 deep = uTint * (0.2 + 0.12 * fbm(vec3(p * 0.7, uTime * 0.1))) + vec3(0.03, 0.04, 0.06);
   vec3 col = mix(deep, env(r) * 1.5, f) + WARM * glint;
+#ifdef BEAD
+  float edge = 1.0; col += uTint * (0.26 + 0.45 * max(dot(n, L), 0.0) * S);
+#else
   float edge = smoothstep(0.5, 0.3, length(vUv - 0.5)) * smoothstep(80.0, 30.0, length(vW - cameraPosition));
+#endif
   gl_FragColor = vec4(finish((0.55 + 0.45 * S) * (col)), uOpacity * edge * clamp(0.6 + 0.4 * f + glint, 0.0, 1.0));
 }`,
   wax: `
@@ -231,12 +240,13 @@ void main() {
 
 const cache = new Map();
 
-export function surface(THREE, material) {
-  if (cache.has(material)) return cache.get(material);
-  const fam = familyOf(material);
+/** The shader of a material. A liquid body of any kind but a pool (kind 'water') is a bead: shaded round, with a whole edge. */
+export function surface(THREE, material, kind = 'water') {
+  const fam = familyOf(material); const bead = fam === 'water' && kind !== 'water'; const key = bead ? `${material}:bead` : material;
+  if (cache.has(key)) return cache.get(key);
   if (!fam) throw new RangeError(`no surface for ${material}`);
   const tint = new THREE.Color(MATERIALS[material].color);
-  const defines = { TARNISH: material === 'rust' ? '0.9' : material === 'iron' ? '0.25' : '0.08', REFLECT: material === 'mercury' ? '0.7' : material === 'honey' ? '0.04' : '0.03' };
+  const defines = { TARNISH: material === 'rust' ? '0.9' : material === 'iron' ? '0.25' : '0.08', REFLECT: material === 'mercury' ? '0.7' : material === 'honey' ? '0.04' : '0.03', ...(bead ? { BEAD: '1' } : {}) };
   const m = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: COMMON + FRAG[fam], defines,
     uniforms: { uTime: { value: 0 }, uOpacity: { value: 1 }, uPale: { value: material === 'chalk' ? CHALK_PALE : 0.12 }, uTint: { value: new THREE.Vector3(tint.r, tint.g, tint.b) }, uRipple: { value: new THREE.Vector4(0, 0, 0, 0) }, uAxis: { value: new THREE.Vector3(0, 1, 0) }, uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uShadowP: { value: new THREE.Vector3() } },
@@ -244,6 +254,6 @@ export function surface(THREE, material) {
     depthWrite: !(fam === 'glass' || fam === 'water'),
   });
   m.userData.family = fam;
-  cache.set(material, m);
+  cache.set(key, m);
   return m;
 }

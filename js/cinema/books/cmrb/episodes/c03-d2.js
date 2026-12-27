@@ -9,7 +9,8 @@
 import { abcMarket, mayLeonard, recurrentAt } from '../../../../core/cmrb/signal.js';
 import { makeDive, indexOf, part, P as proof } from '../../../dive-kit.js';
 import { every } from '../../../episodes/ep01-parts.js';
-import { set, lab, win, f, txt, slate, column, clamp01 } from './c03-kit.js';
+import { phonedAt } from './c04-parts.js';
+import { set, lab, win, f, txt, standSlate as slate, column, clamp01, floor, chalkBoard, FLOOR_TOP } from './c03-kit.js';
 
 // ---- computed --------------------------------------------------------------------------------------------------------------
 export const MKT = Object.freeze({ base: [1, 1.5, 3], slope: 0.5, demand: 4, dt: 0.01, T: 60, sampleDt: 0.1 });
@@ -27,16 +28,17 @@ const market = set('mk', (l) => {
   const x = at(run(), mktTau(l)); const pts = [];
   x.forEach((v, i) => pts.push(...column(SX[i], SY + 0.05, v * 1.4, 0.1, 8, 0.13)));
   return [
-    ...SX.map((sx) => ({ kind: 'slab', material: 'stone', channel: 1, pos: [sx, SY - 0.35, 0], size: [1.5, 0.7, 0.8], g: 90, k: 0.45 })),
-    { kind: 'spheres', material: 'stone', channel: 2, tint: '#c79a5a', radius: 0.13, points: pts, g: 300 },
-    { kind: 'slab', material: 'chalk', channel: 1, tint: '#3a3d3a', pos: [0, 1.75, -0.6], size: [5.6, 1.6, 0.1], g: 200 },
-    ...['dx_i/dt = a_i(x) · [b_i(x_i) − c(x)]', 'firm i:  dx_i/dt = x_i · (P − u_i)', 'P = 4 − Σx,   u_i = c_i + 0.5·x_i'].map((t, i) => txt(t, [0, 2.2 - i * 0.42, -0.42], { h: 0.21 })),
+    floor('mk'),
+    ...SX.map((sx, i) => ({ id: `mk-stall${i}`, kind: 'slab', material: 'stone', channel: 1, pos: [sx, SY - 0.35, 0], size: [1.5, 0.7, 0.8], g: 90, k: 0.45 })),
+    { id: 'mk-goods', kind: 'spheres', material: 'stone', channel: 2, tint: '#c79a5a', radius: 0.13, points: pts, g: 300 },
+    ...chalkBoard('mk-price', [0, 1.75, -0.6], [5.6, 1.6], { chalk: true }),
+    ...['dxᵢ/dt = aᵢ(x) · [bᵢ(xᵢ) − c(x)]', 'firm i:  dxᵢ/dt = xᵢ · (P − uᵢ)', 'P = 4 − Σx,   uᵢ = cᵢ + 0.5·xᵢ'].map((t, i) => ({ id: `mk-price-w${i}`, ...txt(t, [0, 2.2 - i * 0.42, -0.42], { h: 0.21 }) })),
   ];
 }, (l, end) => {
   const x = at(run(), mktTau(l)); const P = priceOf(x);
   return [
     lab('P', `price ${f(P, 2)}`, [0, 0.6, 0.2], { tone: 'gold', size: 'md', alpha: end(1.0) }),
-    ...x.map((v, i) => lab(`s${i}`, `stall ${i + 1}: cost ${f(MKT.base[i] + MKT.slope * v, 2)}, output ${f(v, 2)}`, [SX[i], SY - 0.35, 0.5], { tone: P > MKT.base[i] + MKT.slope * v + 1e-3 ? 'gold' : 'ember', size: 'xs', alpha: end(1.6) })),
+    ...x.map((v, i) => lab(`s${i}`, `stall ${i + 1}: cost ${f(MKT.base[i] + MKT.slope * v, 2)}, output ${f(v, 2)}`, [SX[i], SY - 0.7 - 0.3 * (i % 2), 0.6], { tone: P > MKT.base[i] + MKT.slope * v + 1e-3 ? 'gold' : 'ember', size: 'xs', alpha: end(1.6) })),
     lab('fair', 'stable, not fair', [SX[2], SY + 0.7, 0.3], { tone: 'ember', size: 'sm', alpha: end(21.0) }),
   ];
 });
@@ -51,12 +53,17 @@ const theorem = set('th', (l) => {
   const bob = [PIV[0] + 1.8 * Math.sin(ang), PIV[1] - 1.8 * Math.cos(ang), PIV[2]];
   const rest = run().x;
   return [
-    { kind: 'slab', material: 'chalk', channel: 1, tint: '#3a3d3a', pos: [-1.6, 0.1, -0.2], size: [5.2, 4.0, 0.08], g: 200 },
-    { kind: 'tubes', material: 'chalk', channel: 1, paths: [[[PX(0), PY(0), 0], [PX(3), PY(0), 0]], [[PX(0), PY(0), 0], [PX(0), PY(2.2), 0]]], thick: 0.015, g: 60 },
-    { kind: 'tubes', material: 'thread', channel: 1, paths: PATHS, thick: 0.02, g: 360 },
-    { kind: 'spheres', material: 'gold', channel: 2, radius: 0.09, points: [[PX(rest[0]), PY(rest[1]), 0.05]], g: 50 },
-    { kind: 'bar', material: 'brass', channel: 2, a: PIV, b: bob, thick: 0.025, g: 50 },
-    { kind: 'spheres', material: 'brass', channel: 2, radius: 0.2, points: [bob], g: 60 },
+    floor('th'),
+    ...chalkBoard('th-board', [-1.6, 0.1, -0.2], [5.2, 3.8], { chalk: true }),
+    { id: 'th-axes', kind: 'tubes', material: 'chalk', channel: 1, paths: [[[PX(0), PY(0), -0.1], [PX(3), PY(0), -0.1]], [[PX(0), PY(0), -0.1], [PX(0), PY(2.2), -0.1]]], thick: 0.015, g: 60 },
+    { id: 'th-paths', kind: 'tubes', material: 'thread', channel: 1, paths: PATHS.map((pth) => pth.map(([x, y]) => [x, y, -0.1])), thick: 0.02, g: 360 },
+    { id: 'th-rest', kind: 'spheres', material: 'gold', channel: 2, radius: 0.09, points: [[PX(rest[0]), PY(rest[1]), -0.07]], g: 50 },
+    // the pendulum hangs from a gallows: a post on the floor and an arm to the pivot
+    { id: 'th-gal-post', kind: 'bar', material: 'wood', channel: 1, a: [4.7, FLOOR_TOP, PIV[2]], b: [4.7, PIV[1] + 0.08, PIV[2]], thick: 0.05, g: 30 },
+    { id: 'th-gal-foot', kind: 'slab', material: 'wood', channel: 1, pos: [4.7, FLOOR_TOP + 0.03, PIV[2]], size: [0.4, 0.06, 0.4], g: 12 },
+    { id: 'th-gal-arm', kind: 'bar', material: 'wood', channel: 1, a: [4.7, PIV[1] + 0.05, PIV[2]], b: [PIV[0] - 0.05, PIV[1] + 0.05, PIV[2]], thick: 0.04, g: 24 },
+    { id: 'th-pend-rod', kind: 'bar', material: 'brass', channel: 2, a: PIV, b: bob, thick: 0.025, g: 50 },
+    { id: 'th-pend-bob', kind: 'spheres', material: 'brass', channel: 2, radius: 0.2, points: [bob], g: 60 },
   ];
 }, (l, end) => {
   const rest = run().x;
@@ -75,10 +82,11 @@ const mlTau = (l) => ML.T * clamp01((l - 4.0) / 22) ** 1.6;
 const smale = set('sm', (l) => {
   const x = at(cycle(), mlTau(l));
   return [
-    ...QX.map((qx) => ({ kind: 'slab', material: 'glass', channel: 1, pos: [qx, QY + 0.95, 0], size: [1.4, 1.9, 1.3], g: 120, k: 0.5 })),
-    ...QX.map((qx) => ({ kind: 'slab', material: 'stone', channel: 1, pos: [qx, QY - 0.1, 0], size: [1.6, 0.2, 1.1], g: 60, k: 0.4 })),
-    ...x.map((v, i) => ({ kind: 'water', material: 'water', channel: 2, pos: [QX[i], QY + 0.05 + 1.8 * v, 0], radius: 0.62, g: 140 })),
-    ...slate([0, 2.3, 0], ['dx_i/dt = x_i·(1 − x_i − 0.8·x_(i+1) − 1.3·x_(i+2))'], { h: 0.21 }),
+    floor('sm'),
+    ...QX.map((qx, i) => ({ id: `sm-pool${i}-tank`, kind: 'slab', material: 'glass', channel: 1, pos: [qx, QY + 0.95, 0], size: [1.4, 1.9, 1.3], g: 120, k: 0.5 })),
+    ...QX.map((qx, i) => ({ id: `sm-pool${i}-base`, kind: 'slab', material: 'stone', channel: 1, pos: [qx, (QY + FLOOR_TOP) / 2, 0], size: [1.6, QY - FLOOR_TOP, 1.1], g: 60, k: 0.4 })),
+    ...x.map((v, i) => ({ id: `sm-pool${i}-water`, kind: 'water', material: 'water', channel: 2, pos: [QX[i], QY + 0.05 + 1.8 * v, 0], radius: 0.62, g: 140 })),
+    ...slate('sm', [0, 2.3, -0.9], ['dxᵢ/dt = xᵢ·(1 − xᵢ − 0.8·xᵢ₊₁ − 1.3·xᵢ₊₂)'], { h: 0.21 }),
   ];
 }, (l, end) => {
   const r = cycle(); const tau = mlTau(l); const x = at(r, tau);
@@ -106,7 +114,7 @@ export const PLAY = Object.freeze({
         { at: 20.4, say: 'The third firm\'s lowest cost, 3, exceeds the price: it leaves.' },
         { at: 24.4, say: 'Stable, not fair: the theorem never says who survives.' },
       ],
-      camera: [{ at: 0, pos: [0, 1.0, 10.4], look: [0, 0.2, 0], span: 9.2 }, { at: 30, pos: [0.4, 1.4, 10.0], look: [0.2, 0.2, 0], span: 9.2 }],
+      camera: phonedAt([{ at: 0, pos: [0, 1.0, 10.4], look: [0, 0.2, 0], span: 9.2 }, { at: 30, pos: [0.4, 1.4, 10.0], look: [0.2, 0.2, 0], span: 9.2 }], [[0, [0, 0.1, 0], 7.4]]),
       shots: [{ at: 0.4, dur: 3.0, lift: 0.8, stagger: 0.5 }],
       model: 'our market: costs 1, 1.5, 3 plus 0.5·x; price 4 − Σx',
     },
@@ -121,7 +129,7 @@ export const PLAY = Object.freeze({
         { at: 20.4, say: 'A model omits much: it is no advice for policy.' },
         { at: 24.2, say: 'Einstein\'s remark on comprehensibility is an ornament, not an argument.' },
       ],
-      camera: [{ at: 2.5, pos: [0.2, 0.8, 10.2], look: [0.0, 0.2, 0], span: 9.2 }, { at: 28, pos: [-0.2, 1.0, 10.0], look: [0, 0.2, 0], span: 9.2 }],
+      camera: phonedAt([{ at: 2.5, pos: [0.2, 0.8, 10.2], look: [0.0, 0.2, 0], span: 9.2 }, { at: 28, pos: [-0.2, 1.0, 10.0], look: [0, 0.2, 0], span: 9.2 }], [[0, [-1.6, 0.1, 0], 5.8]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.6, stagger: 0.4 }],
       model: 'our market, five starting outputs',
     },
@@ -136,7 +144,7 @@ export const PLAY = Object.freeze({
         { at: 20.4, say: 'Stability needs structure, like one shared level.' },
         { at: 24.2, say: 'Competition alone is no invisible hand.' },
       ],
-      camera: [{ at: 2.5, pos: [0, 0.9, 10.0], look: [0, 0.1, 0], span: 8.8 }, { at: 28, pos: [0.3, 1.2, 9.6], look: [0, 0.1, 0], span: 8.8 }],
+      camera: phonedAt([{ at: 2.5, pos: [0, 0.9, 10.0], look: [0, 0.1, 0], span: 8.8 }, { at: 28, pos: [0.3, 1.2, 9.6], look: [0, 0.1, 0], span: 8.8 }], [[0, [0, 0.4, 0], 7.0]]),
       shots: [{ at: 0.4, dur: 2.6, lift: 0.7, stagger: 0.5 }],
       model: 'May and Leonard (1975): α = 0.8, β = 1.3, start (0.5, 0.3, 0.2)',
     },

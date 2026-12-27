@@ -9,7 +9,9 @@
  * shapes stand in for the paintings, which are named, never reproduced.
  */
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
-import { floor, slate, set, lab, win, cam, every, hash, FLOOR_Y } from './c05-parts.js';
+import { floor, slate, set, lab, win, cam, every, hash, FLOOR_Y, FLOOR_TOP } from './c05-parts.js';
+import { easel } from './c09-kit.js';
+import { phonedAt } from './c04-parts.js';
 import { A, G } from '../palettes/kit.js';
 import { equilibrium } from '../../../../core/cmrb/shunting.js';
 import { boundaryContrast } from '../../../../core/cmrb/boundary.js';
@@ -35,7 +37,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: `(1, 2, 1) gives ${SHUNT_A.x.map(f3).join(', ')}; a hundred times stronger, ${SHUNT_B.x.map(f3).join(', ')}.` },
         { at: 23.6, say: 'Then boundaries form and fill in: posts beside a road, trees, shadows.' },
       ],
-      camera: [cam(0, [0.0, 0.6, 9.6], [0.0, 0.2, 0], 9.5), cam(30, [0.4, 0.5, 9.0], [0.2, 0.1, 0], 9)],
+      camera: phonedAt([cam(0, [0.0, 0.6, 9.6], [0.0, 0.2, 0], 9.5), cam(30, [0.4, 0.5, 9.0], [0.2, 0.1, 0], 9)], [[0, [0.4, 0.8, -0.6], 6.0], [5.0, [0, -1.0, 0], 8.6], [14.2, [2.9, 0.9, 0.3], 4.2], [23.6, [0.45, -0.2, -0.3], 9.0]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.2, dur: 1.4, stagger: 0.3 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 14.4, dur: 1.2, stagger: 0.2 }, { at: 23.8, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our radar line: 26 returns, window of 5', up: 0.86 },
     },
@@ -49,7 +51,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'Open Window joins patches and continuous regions; their webs must not leak.' },
         { at: 23.4, say: 'Both streams fire on the same stroke, so boundary and surface look like one.' },
       ],
-      camera: [cam(2, [0.0, 0.6, 9.0], [0.0, 0.4, 0], 9), cam(28, [0.3, 0.5, 8.6], [0.0, 0.4, 0], 8.5)],
+      camera: phonedAt([cam(2, [0.0, 0.6, 9.0], [0.0, 0.4, 0], 9), cam(28, [0.3, 0.5, 8.6], [0.0, 0.4, 0], 8.5)], [[0, [-0.3, 0.4, -0.3], 7.0]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 5.2, dur: 1.4, stagger: 0.3 }, { at: 14.4, dur: 1.4, stagger: 0.3 }],
       model: { text: 'our study shapes, not the paintings · our toy: N = 10, D = 0.01', up: 0.86 },
     },
@@ -63,7 +65,7 @@ export const PLAY = Object.freeze({
         { at: 18.8, say: 'The stepped strengths act like sampled shading, so the region bulges.' },
         { at: 23.6, say: 'Leonardo, Rembrandt, trompe l\'oeil and Jo Baer\'s bands found this by eye.' },
       ],
-      camera: [cam(2, [0.0, 4.2, 7.6], [0.0, -1.0, 0], 9.5), cam(30, [0.5, 3.6, 8.0], [0.2, -0.9, 0], 9.5)],
+      camera: phonedAt([cam(2, [0.0, 4.2, 7.6], [0.0, -1.0, 0], 9.5), cam(30, [0.5, 3.6, 8.0], [0.2, -0.9, 0], 9.5)], [[0, [-1.3, -1.8, 0], 6.0], [5.0, [3.0, -1.3, -0.4], 3.6], [14.2, [0, -1.6, 0.3], 8.4]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.6 }, { at: 9.8, dur: 1.4, stagger: 0.3 }, { at: 14.4, dur: 1.6, stagger: 0.3 }, { at: 19.0, dur: 1.4, stagger: 0.3 }],
       model: { text: 'toy of the synthesis: strong 1, weak 0.4, k = 0.5', up: 0.86 },
     },
@@ -77,19 +79,22 @@ const seurat = set('ss', (l) => {
   out.push({ id: 'ss-lantern', kind: 'cloud', material: 'fire', body: false, g: 400, k: 1.4, points: (j) => { const a = hash(j, 1) * Math.PI * 2; const r = 0.25 * Math.sqrt(hash(j, 2)); return [2.6 + r * Math.cos(a), 1.6 + r * Math.sin(a), -1.4]; }, to: 1 });
   out.push({ id: 'ss-stars', kind: 'cloud', material: 'starlight', body: false, g: 300, k: 1.0, points: (j) => [-4.5 + 9 * hash(j, 3), 1.2 + 1.4 * hash(j, 4), -2.0], to: 1 });
   [-3.0, -1.6, -0.2, 1.2].forEach((x, i) => out.push({ id: `ss-post${i}`, kind: 'bar', material: 'stone', channel: 1, a: [x, -1.9, -1.0], b: [x, -0.9, -1.0], thick: 0.06, g: 30, alpha: win(l, 3.0, 4.0) * 0.35 + 0.15, to: 1 }));
-  out.push({ id: 'ss-smoked', kind: 'slab', material: 'glass', channel: 3, tint: '#6b6250', pos: [-6 + 6 * win(l, 2.0, 4.0), 0.4, -0.3], size: [9.2, 3.4, 0.04], g: 160, to: 1 });
+  const gx = -6 + 6 * win(l, 2.0, 4.0);
+  out.push({ id: 'ss-smoked-pane', kind: 'slab', material: 'glass', channel: 3, tint: '#6b6250', pos: [gx, 0.4, -0.3], size: [9.2, 3.4, 0.04], g: 160, to: 1 });
+  [-4.62, 4.62].forEach((dx, k) => out.push({ id: `ss-smoked-post${'LR'[k]}`, kind: 'bar', material: 'wood', channel: 1, a: [gx + dx, FLOOR_TOP, -0.3], b: [gx + dx, 2.12, -0.3], thick: 0.05, g: 18, to: 1 }, { id: `ss-smoked-foot${'LR'[k]}`, kind: 'slab', material: 'wood', channel: 1, pos: [gx + dx, FLOOR_TOP + 0.025, -0.3], size: [0.1, 0.05, 0.6], g: 12, to: 1 }));
   // radar: linear heights, then normalised heights
   RADAR.forEach((v, i) => {
     out.push({ id: `ss-lin${i}`, kind: 'bar', material: 'iron', channel: 2, a: [BX(i), BY, 0], b: [BX(i), BY + 0.02 + BH * (v / RADAR_MAX), 0], thick: 0.06, g: 14, from: 1, to: 2 });
     out.push({ id: `ss-nrm${i}`, kind: 'bar', material: 'gold', channel: 2, a: [BX(i), BY, 0], b: [BX(i), BY + 0.02 + BH * RADAR_NORM[i], 0], thick: 0.06, g: 14, from: 2 });
   });
-  out.push(...slate('ss-s', [2.9, 0.9, -0.3], [{ text: 'xᵢ = B·Iᵢ / (A + Σ I)', from: 3 }, { text: 'Σ x = B·I / (A + I) < B', from: 3 }], { h: 0.22, from: 3 }));
+  const ss = slate('ss-s', [2.9, 0.9, 0.3], [{ text: 'xᵢ = B·Iᵢ / (A + Σ I)', from: 3 }, { text: 'Σ x = B·I / (A + I) < B', from: 3 }], { h: 0.22, from: 3 });
+  const sz = ss[0].size; out.push(...ss, ...easel('ss-ez', { x: [2.9 - sz[0] / 2, 2.9 + sz[0] / 2], y: [0.9 - sz[1] / 2, 0.9 + sz[1] / 2], z: 0.3, d: sz[2], floorY: FLOOR_TOP, from: 3 }));
   out.push({ id: 'ss-trees', kind: 'cloud', material: 'leaf', body: false, g: 500, k: 0.9, from: 4, points: (j) => { const t = Math.floor(hash(j, 5) * 3); const a = hash(j, 6) * Math.PI * 2; const r = 0.4 * Math.sqrt(hash(j, 7)); return [-3.4 + t * 1.6 + r * Math.cos(a), 1.2 + r * Math.sin(a) * 1.3, -1.2]; } });
   return out;
 }, (l, end) => [
   lab('seu', 'dabs and figures: two scales at once', [0, 2.6, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.8, 5.2) }),
   lab('lin', `linear print: brightest return ${RADAR_MAX} sets the scale`, [BX(12), BY + BH + 0.5, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 6.0, 6.6, 9.6, 10.0) }),
-  lab('nrm', `normalised (A = B = 1, window 5): ${RADAR_SEEN.normal} of ${RADAR_SEEN.total} above 0.15`, [BX(12), BY + BH + 0.5, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 10.4, 11.0, 23.4, 23.8) }),
+  lab('nrm', `normalised (A = B = 1, window 5): ${RADAR_SEEN.normal} of ${RADAR_SEEN.total} above 0.15`, [BX(12), BY + BH + 0.5, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 10.4, 11.0, 13.8, 14.2) }),
   lab('hist', 'Mingolla, Ross; MIT Lincoln Laboratory; the DARPA study, 1987–88', [0, 2.6, 0], { tone: 'dim', size: 'xs', alpha: end(24.4) }),
   lab('brk', 'glass divides by local light; the network competes, keeping edges', [BX(12), BY + BH + 0.5, 0.2], { tone: 'dim', size: 'xs', alpha: end(25.0) }),
   lab('comp', 'working machines show competence, not that brains use them', [0, -2.35, 0.6], { tone: 'light', size: 'xs', alpha: end(26.0) }),
@@ -103,7 +108,7 @@ const SHAPES = [
 const dull = (hex, u) => { const n = parseInt(hex.slice(1), 16); const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * (1 - u))); return `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`; };
 const DULL = 0.5 * (1 - ASSIM.outlined / ASSIM.bare);
 const matisse = set('md', (l) => {
-  const out = [floor('md-floor'), { id: 'md-wall', kind: 'slab', material: 'chalk', channel: 1, tint: '#f4efe4', pos: [0, 0.3, -0.4], size: [7.4, 3.6, 0.06], g: 160 }];
+  const out = [floor('md-floor'), { id: 'md-wall', kind: 'slab', material: 'chalk', channel: 1, tint: '#f4efe4', pos: [0, (FLOOR_TOP + 2.1) / 2, -0.4], size: [7.4, 2.1 - FLOOR_TOP, 0.06], g: 160 }];
   const outlined = l >= 5.2 && l < 14.4;
   SHAPES.forEach(([id, [x, y], [w, h], tint]) => {
     out.push({ id: `md-${id}`, kind: 'slab', material: 'chalk', channel: 1, tint: outlined ? dull(tint, DULL) : tint, pos: [x, y, -0.32], size: [w, h, 0.02], g: 50 });
@@ -138,7 +143,7 @@ const water = set('bc', (l) => {
   return [
     lab('s', `dark/white: ${f2(after ? WATER.strong : 1)}`, [DK[0][0], FLOOR_Y + 1.9, -0.4], { tone: 'gold', size: 'xs', alpha: end(5.6) }),
     lab('w', `light-blue/white: ${f2(after ? WATER.weak : 0.4)}`, [DK[1][0], FLOOR_Y + 1.2, -0.4], { tone: after ? 'ember' : 'light', size: 'xs', alpha: end(6.0) }),
-    lab('rule', 'b′weak = max(0, bweak − k·bstrong)', [3.1, 0.9, -0.4], { tone: 'light', size: 'xs', alpha: win(l, 10.2, 10.8, 29.2, 30) }),
+    lab('rule', 'weak′ = max(0, weak − k·strong)', [3.1, 0.9, -0.4], { tone: 'light', size: 'xs', alpha: win(l, 10.2, 10.8, 29.2, 30) }),
     lab('flow', 'light blue tints the white field', [-1.3, FLOOR_Y + 0.6, 1.9], { tone: 'light', size: 'xs', alpha: win(l, 15.0, 15.6, 18.6, 19.0) }),
     lab('bulge', 'a gradient of boundary strengths: webs at several depths', [-1.3, FLOOR_Y + 0.6, 1.9], { tone: 'gold', size: 'xs', alpha: win(l, 19.6, 20.2, 29.2, 30) }),
     lab('brk', 'inhibited, not eroded; the dome is perceived depth', [-1.3, 1.0, -2.4], { tone: 'dim', size: 'xs', alpha: end(24.0) }),
