@@ -114,7 +114,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 31.2, say: 'Your turn: move a pin, and choose the scale.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 1.6, 9.6], [0, 0.0, 0], 10), cam(18, [0.0, 1.2, 9.2], [0, 0.1, 0], 10), cam(36, [0.0, 1.8, 9.8], [0, 0.2, 0], 10.5)],
-        [[0, [-2.7, -0.6, 0], 4.6], [5.4, [0, 1.75, -0.7], 5.0], [18.0, [-2.7, -0.5, 0], 4.6], [27.4, [2.9, -0.4, 0], 4.8]]),
+        [[0, [-2.7, -0.6, 0], 4.6], [5.4, [0, 1.75, -0.7], 5.0], [18.0, [-2.7, -0.5, 0], 4.6], [23.2, [0, 1.75, -0.7], 5.0], [27.4, [2.9, -0.4, 0], 4.8]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'standard calculus; sand stands for Gaussian profiles', up: 0.86 },
       hold: { at: 33.6, id: 'lanterns' },

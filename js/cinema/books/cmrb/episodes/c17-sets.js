@@ -38,7 +38,7 @@ const candles = set('cd', (l) => {
     '  − xᵢ · Σ(k≠i) (Iₖ + f(xₖ))',
     'decay · excitation capped at B',
     'shunting off-surround: divides',
-  ], { h: 0.19, froms: [2, 2, 2, 2, 2], from: 2, to: 3 }));
+  ], { h: 0.19, froms: [2, 2, 2, 2, 2], from: 2, to: 3 }).map((p) => ({ ...p, alpha: 1 - clamp01((l - 12.3) / 0.5) })));
   out.push(...board('cd-st', [3.0, 0.9, -0.4], [
     `c = 2, six items:`,
     list(V.STRONG[5]),
@@ -46,7 +46,7 @@ const candles = set('cd', (l) => {
     `the total never reaches B = ${f3(V.STORE_P.B)}`,
     `x₁/x₂ after 2, 3, 4 items: ${list(V.RATIOS)}`,
     `c = 1: ${list(V.WEAK[5])}`,
-  ], { h: 0.16, from: 3, to: 4 }));
+  ], { h: 0.16, from: 3, to: 4 }).map((p) => ({ ...p, delay: -1.8 }))); // solid as its caption starts (the slate before it has gone)
   out.push(...board('cd-wm', [3.0, 0.9, -0.4], [
     'working memory =',
     'this store',
@@ -57,15 +57,15 @@ const candles = set('cd', (l) => {
     'no snuffing: the winner',
     'stays largest and repeats',
     '(perseveration)',
-  ], { h: 0.19, from: 6 }));
+  ], { h: 0.19, from: 6 }).map((p) => ({ ...p, delay: -1.2 }))); // the last slate: solid soon after its shot starts, before the scene ends
   return out;
 }, (l, end) => [
   lab('stm', 'a phone number: activity, wiped by a distraction', [-1.8, 2.3, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.2, 4.8) }),
   lab('ltm', 'your own name: learned weights, not activity', [-1.8, 1.9, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 2.0, 2.6, 4.2, 4.8) }),
   lab('pers', 'one event held = persistence; a sequence held = working memory', [-1.8, 2.3, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
   lab('bow', 'a bow: the second item lowest', [-2.0, 0.6, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.6, 14.2, 16.6, 17.2) }),
-  lab('wave', 'the rehearsal wave opens every gate', [-2.2, 2.75, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
-  lab('brk', 'candles burn down; stored activity is held up by its own excitation', [-2.2, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
+  lab('wave', 'the rehearsal wave opens every gate', [0.2, 2.75, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
+  lab('brk', 'candles burn down; stored activity is held up by its own excitation', [0.2, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
 ]);
 const RO_X = [-4.2, -2.85, -1.5, -0.15];
 
@@ -112,7 +112,7 @@ const jars = set('jr', (l) => {
     'normalization: the total stays bounded',
     'one circuit has both (1973):',
     'recurrent shunting on-centre off-surround',
-  ], { h: 0.17, from: 6 }));
+  ], { h: 0.17, from: 6 }).map((p) => ({ ...p, delay: -1.2 }))); // the last slate: solid soon after its shot starts, before the scene ends
   return out;
 }, (l, end) => [
   lab('my', 'MY: learned; it drives its chunk', [-3.7, 0.9, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 9.0) }),
@@ -208,7 +208,7 @@ const spans = set('sp', (l) => {
     'rank cells, repeats, number:',
     'a parietal number line',
     '(go deeper)',
-  ], { h: 0.18, from: 6 }));
+  ], { h: 0.18, from: 6 }).map((p) => ({ ...p, delay: -1.2 }))); // the last slate: solid soon after its shot starts, before the scene ends
   return out;
 }, (l, end) => [
   lab('four', 'four stones, each lower: walkable in order', [-3.4, 1.0, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 1.6, 2.2, 4.2, 4.8) }),

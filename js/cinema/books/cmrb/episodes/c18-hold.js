@@ -6,7 +6,7 @@
  * noveltyRebound). All through js/core/cmrb/c18-feeling.js hearth(). Pure: every piece is a function of the state.
  */
 import { hearth } from '../../../../core/cmrb/c18-feeling.js';
-import { house, HX, bell, slate, clamp01 } from './c18-kit.js';
+import { house, HX, bellIn as bell, slate, clamp01 } from './c18-kit.js';
 import { f3, f2 } from './c18-values.js';
 
 export const START = Object.freeze({ trials: 0, D: 1, J: 0, dI: 0 });
@@ -22,7 +22,9 @@ export function hearthPieces(prefix, s, { prev = s, mix = 1 } = {}) {
   return [
     ...house(`${prefix}-h`, { loaf: 0, glow: 0.12 + 0.88 * glow, level: lerp(prev.D, s.D, mix), set: c.table ? 1 : 0, door }),
     ...bell(`${prefix}-bl`, [HX.window, 1.75, -0.3], { r: 0.3, swing: s.trials > 0 ? 0.25 : 0 }),
-    ...slate(`${prefix}-sl`, [-0.6, 2.55, 0.3], [
+    // the bell hangs from an iron bracket out of the back wall; the slate hangs on the wall above the hearth
+    { id: `${prefix}-bl-arm`, kind: 'bar', material: 'iron', channel: 1, a: [HX.window, 1.905, -0.83], b: [HX.window, 1.905, -0.24], thick: 0.03, g: 16 },
+    ...slate(`${prefix}-sl`, [-0.6, 2.3, -0.76], [
       { text: `pairings ${Math.round(s.trials)} · hunger D = ${f2(s.D)}`, ink: 'gold' },
       { text: `bell alone: hearth ${f3(c.value)}, table ${f3(c.ov)} ${c.table ? '≥' : '<'} 1.2`, ink: ink(c.table) },
       { text: s.J > 0 ? `shock ${f2(s.J)}: fear ${f3(c.fear)} · off: relief ${f3(c.relief)}` : 'no shock: the fear side rests', ink: ink(s.J > 0) },
@@ -60,5 +62,5 @@ export const HOLD = Object.freeze({
       { id: 'yh-c', text: `hunger ${f2(s.D)}`, at: [HX.hearth - 1.2, -1.3, 0.6], tone: 'light', size: 'xs' },
     ];
   },
-  camera: Object.freeze({ pos: [2.6, 0.9, 12.6], look: [2.6, 0.4, 0], span: 12 }),
+  camera: Object.freeze({ pos: [2.6, 0.9, 12.6], look: [2.6, 0.4, 0], span: 12, phone: Object.freeze({ look: [-0.6, 0.6, 0], span: 6.2 }) }),
 });

@@ -13,7 +13,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, floor, FLOOR_Y, slate, camera, bell, press, plaque, cistern, cam, shots, clamp, clamp01, flame, txt } from './c18-kit.js';
+import { ownSet as set, lab, win, floor, FLOOR_Y, slateUp as slate, cameraOn as camera, bellHung as bell, press, plaque, plaqueOn, cistern, cam, shots, clamp, clamp01, flame, txt, rod, FT, phonedPlay } from './c18-kit.js';
 import { outstar, STREAM } from '../../../../core/cmrb/cogem.js';
 import * as V from './c18-values.js';
 import { PROOFS as ALL } from './c18-rigor.js';
@@ -21,7 +21,18 @@ import { PROOFS as ALL } from './c18-rigor.js';
 const { f3 } = V;
 const pat = (z) => z.map(f3).join(', ');
 
-export const PLAY = Object.freeze({
+/** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects (O), 's' the slate (S), or a named frame; each [look, span]
+ *  in world units, the slate letters at least 9 px high at 390 px (height x 390 / span). */
+const PHONE = {
+  'gedanken-experiment-1': { O: [[-0.6, -0.3, 0], 7.2], S: [[-1.4, 2.25, -0.4], 6.0], plan: ['o', 'o', 's', 'o', 's', 'o'] },
+  'gedanken-experiment-2': { O: [[-1.4, 0.3, 0], 6.4], S: [[4.2, -0.6, 0.4], 3.8], plan: ['o', 'o', 's', 'o', 'o', 's'] },
+  'gedanken-experiment-3': { O: [[0.07, 0.3, 0], 8.6], S: [[0.07, 0.3, 0], 8.6], plan: ['o', 'o', 'o', 'o', 'o'] },
+  'gedanken-experimentx-1': { O: [[-1.4, 0.2, 0], 6.0], S: [[3.9, 0.5, -0.3], 5.4], plan: ['o', 'o', 's', 'o', 'o'] },
+  'gedanken-experimentx-2': { O: [[0, 0.2, 0], 9.4], S: [[0, 0.2, 0], 9.4], plan: ['o', 'A', 'B', 'C', 'D', 'E'], A: [[-4, 0.2, 0], 2.0], B: [[-2, 0.2, 0], 2.0], C: [[0.95, 0.2, 0], 4.0], D: [[2, 0.2, 0], 2.0], E: [[4, 0.2, 0], 2.0] },
+  'gedanken-experimentx-3': { O: [[0, 0.4, -0.3], 7.0], S: [[0, 0.4, -0.3], 7.0], plan: ['o', 'o', 'o', 'o', 'o', 'o'] },
+  'avalanches-smallest': { O: [[0, -0.2, 0], 9.6], S: [[0, 2.6, -0.6], 6.6], plan: ['o', 'o', 'o', 's', 's', 'o', 'o'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c18d1',
   title: 'The thought experiment: outstars, drives and avalanches',
   scenes: [
@@ -149,7 +160,7 @@ export const CAST = Object.freeze([
 export const PROOFS = ALL;
 
 // ---- gedanken-experiment-1: the camera and the plate --------------------------------------------------------------------
-const BX = [1.0, 1.7, 2.4]; const BY = -1.6; const BH = 2.2;
+const BX = [1.0, 1.7, 2.4]; const BY = FT; const BH = 2.2;
 const bars = (p, vals, dx, mat, o = {}) => vals.map((v, i) => ({ id: `${p}${i}`, kind: 'slab', material: mat, channel: 1, pos: [BX[i] + dx, BY + (BH * Math.max(0.02, v)) / 2, 0], size: [0.22, BH * Math.max(0.02, v), 0.22], g: 40, ...o }));
 const ged1 = set('g1', (l) => {
   const open = l > 9 ? 1 : 0; const t = clamp((l - 9) * 0.25, 0, 3);
@@ -157,7 +168,7 @@ const ged1 = set('g1', (l) => {
   return [
     floor('g1-floor'),
     ...camera('g1-cam', [-3.2, 0.2, 0], open),
-    { id: 'g1-ray', kind: 'tubes', material: 'brass', channel: 1, paths: BX.map((x) => [[-2.7, 0.2, 0], [x + 0.18, BY + 0.2, 0]]), thick: 0.012, g: 60, straight: true, from: 1 },
+    { id: 'g1-ray', kind: 'tubes', material: 'brass', channel: 1, paths: BX.map((x) => [[-2.7, 0.2, 0], [x + 0.18, BY + 0.2, 0.2]]), thick: 0.012, g: 60, straight: true, from: 1 },
     ...bars('g1-x', STREAM.us, 0, 'gold'),
     ...bars('g1-z', z, 0.3, 'iron', { from: 1 }),
     ...slate('g1-sl', [-1.4, 2.25, -0.4], [
@@ -185,15 +196,16 @@ const ged2 = set('g2', (l) => {
   const ring = win(l, 17.4, 17.8) * (0.3 * Math.sin(6 * l));
   return [
     floor('g2-floor'),
-    { id: 'g2-stage', kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: STAGE, size: [2.2, 0.16, 1.0], g: 50 },
+    { id: 'g2-stage', kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: [STAGE[0], (STAGE[1] + 0.08 + FT) / 2, 0], size: [2.2, STAGE[1] + 0.08 - FT, 1.0], g: 50 },
     { id: 'g2-act', kind: 'spheres', material: 'glass', channel: 3, radius: 0.16, points: shown.map((v, i) => [STAGE[0] - 0.7 + 0.7 * i, STAGE[1] + 0.2 + 1.4 * v, 0]), g: 40 },
-    ...camera('g2-c1', [-3.4, 0.9, 0], win(l, 4.8, 5.2) * 0.8),
+    { id: 'g2-act-rods', kind: 'tubes', material: 'iron', channel: 1, paths: shown.map((v, i) => [[STAGE[0] - 0.7 + 0.7 * i, STAGE[1] + 0.08, 0], [STAGE[0] - 0.7 + 0.7 * i, STAGE[1] + 0.06 + 1.4 * v, 0]]), thick: 0.015, straight: true, g: 30 },
+    ...camera('g2-c1', [-3.4, 0.9, 0], win(l, 4.8, 5.2) * 0.8, { floorY: -0.4 }),
     ...camera('g2-c2', [-3.4, -0.7, 0], timed),
     ...bell('g2-bell', [-1.6, 2.2, 0], { r: 0.3, swing: ring, from: 4 }),
-    ...[0, 1, 2].map((i) => ({ id: `g2-f${i}`, kind: 'slab', material: 'brass', channel: 1, pos: [3.2 + 0.36 * i, -1.6 + 0.9 * Math.max(0.03, V.SAMPLING.fixed[i] * learned), 0.4], size: [0.22, Math.max(0.05, 1.8 * V.SAMPLING.fixed[i] * learned), 0.22], g: 30, from: 2 })),
-    ...[0, 1, 2].map((i) => ({ id: `g2-t${i}`, kind: 'slab', material: 'gold', channel: 1, pos: [4.6 + 0.36 * i, -1.6 + 0.9 * Math.max(0.03, V.SAMPLING.timed[i] * timed), 0.4], size: [0.22, Math.max(0.05, 1.8 * V.SAMPLING.timed[i] * timed), 0.22], g: 30, from: 5 })),
-    ...plaque('g2-pf', [3.56, 0.6, 0.4], 'fixed delay', { h: 0.17, from: 2 }),
-    ...plaque('g2-pt', [4.96, 0.6, 0.4], 'US-timed', { h: 0.17, from: 5 }),
+    ...[0, 1, 2].map((i) => ({ id: `g2-f${i}`, kind: 'slab', material: 'brass', channel: 1, pos: [3.2 + 0.36 * i, FT + 0.9 * Math.max(0.03, V.SAMPLING.fixed[i] * learned), 0.4], size: [0.22, Math.max(0.05, 1.8 * V.SAMPLING.fixed[i] * learned), 0.22], g: 30, from: 2 })),
+    ...[0, 1, 2].map((i) => ({ id: `g2-t${i}`, kind: 'slab', material: 'gold', channel: 1, pos: [4.6 + 0.36 * i, FT + 0.9 * Math.max(0.03, V.SAMPLING.timed[i] * timed), 0.4], size: [0.22, Math.max(0.05, 1.8 * V.SAMPLING.timed[i] * timed), 0.22], g: 30, from: 5 })),
+    ...plaqueOn('g2-pf', [3.56, 0.6, 0.4], 'fixed delay', { h: 0.17, from: 2, w: 1.6, rods: 'ends' }),
+    ...plaqueOn('g2-pt', [4.96, 0.6, 0.4], 'US-timed', { h: 0.17, from: 5, w: 1.4, rods: 'ends' }),
   ];
 }, (l, end) => [
   lab('st', 'patterns crossing the border, one each moment', [STAGE[0], 0.85, 0.3], { tone: 'light', size: 'xs', alpha: end(1.0) }),
@@ -211,8 +223,8 @@ const ged3 = set('g3', (l) => {
     floor('g3-floor'),
     ...bell('g3-bell', [0, 2.3, -0.6], { r: 0.38, swing: sw }),
     ...ARC.flatMap((x, i) => camera(`g3-c${i}`, [x, -1.2, 0.3 * Math.abs(x) - 0.4], 0.35 * ring + (i === 3 ? 0.65 * ring : 0))),
-    { id: 'g3-waves', kind: 'tubes', material: 'brass', channel: 1, paths: ARC.map((x) => [[0, 1.75, -0.6], [x * 0.5, 0.4, -0.2], [x, -0.75, 0.3 * Math.abs(x) - 0.4]]), thick: 0.01, g: 60, from: 1, alpha: ring },
-    ...plaque('g3-p', [0, -0.15, -1.2], 'nonspecific arousal', { h: 0.2, from: 1 }),
+    { id: 'g3-waves', kind: 'tubes', material: 'brass', channel: 1, paths: ARC.map((x) => [[0, 1.75, -0.6], [x * 0.5, 0.4, -0.2], [x, -0.75, 0.3 * Math.abs(x) - 0.4]]), thick: 0.01, g: 60, from: 1, alpha: ring, float: 'the sound of the bell reaching every camera' },
+    ...plaqueOn('g3-p', [0, -0.15, -1.2], 'nonspecific arousal', { h: 0.2, from: 1 }),
   ];
 }, (l, end) => [
   lab('one', 'only the camera whose subject is present opens fully', [1.8, -0.35, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 5.6, 6.2, 12.4, 12.8) }),
@@ -228,10 +240,10 @@ const gedx1 = set('x1', (l) => {
     floor('x1-floor'),
     ...camera('x1-cam', [-3.0, -0.4, 0], l > 13 ? 1 : 0.2),
     ...bell('x1-bell', [0.4, 1.9, 0], { r: 0.34, swing: ring }),
-    { id: 'x1-rope', kind: 'tubes', material: 'thread', channel: 2, tint: '#ffd36b', paths: [[[-2.6, -0.1, 0], [-1.2, 1.0, 0], [0.4, 1.4, 0]]], thick: 0.01 + 0.05 * w, g: 80, from: 1 },
+    { id: 'x1-rope', kind: 'tubes', material: 'thread', channel: 2, tint: '#ffd36b', paths: [[[-3.0, -0.03, -0.28], [-1.2, 1.0, -0.1], [0.4, 1.53, 0]]], thick: 0.01 + 0.05 * w, g: 80, from: 1 },
     ...cistern('x1-drive', [0.4, FLOOR_Y + 0.02, 0], 0.7, { w: 1.1, h: 1.1, d: 0.8 }),
-    ...plaque('x1-pd', [0.4, -0.45, 0.6], 'drive representation', { h: 0.17, from: 3 }),
-    ...slate('x1-sl', [3.1, 0.5, -0.3], [
+    ...plaqueOn('x1-pd', [0.4, -0.45, 0.6], 'drive representation', { h: 0.17, from: 3 }),
+    ...slate('x1-sl', [3.9, 0.5, -0.3], [
       { text: `pairings ${n}` },
       { text: `cue → bell  w = ${f3(w)}` },
       { text: 'pattern at the border, learned too' },
@@ -254,8 +266,8 @@ const gedx2 = set('x2', (l) => {
     const ang = -1.1 * open; const hinge = [x - 0.4, -0.75, 0];
     out.push({ id: `x2-f${i}`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[x - 0.48, FLOOR_Y + 0.04, 0], [x - 0.48, 0.45, 0], [x + 0.48, 0.45, 0], [x + 0.48, FLOOR_Y + 0.04, 0]]], thick: 0.06, straight: true, g: 50 });
     out.push({ id: `x2-d${i}`, kind: 'slab', material: 'iron', channel: 2, pos: [hinge[0] + 0.4 * Math.cos(ang), hinge[1], hinge[2] - 0.4 * Math.sin(ang)], rot: [0, ang, 0], size: [0.8, 2.3, 0.07], g: 70 });
-    out.push(...plaque(`x2-n${i}`, [x, 0.85, 0], `(${k})`, { h: 0.24 }));
-    out.push(...plaque(`x2-r${i}`, [x, 1.45, 0], k === 'e' ? 'stored, no US' : k === 'd' ? 'recall + trace' : `recall ${ok ? 'yes' : 'no'}`, { h: 0.15, from: [1, 2, 3, 3, 5][i], ink: ok ? 'gold' : 'chalk' }));
+    out.push(...plaque(`x2-n${i}`, [x, 0.74, 0], `(${k})`, { h: 0.24 }));
+    out.push(...plaque(`x2-r${i}`, [x, 1.155, 0], k === 'e' ? 'stored, no US' : k === 'd' ? 'recall + trace' : `recall ${ok ? 'yes' : 'no'}`, { h: 0.15, from: [1, 2, 3, 3, 5][i], ink: ok ? 'gold' : 'chalk' }));
   });
   return out;
 }, (l, end) => [
@@ -275,9 +287,9 @@ const gedx3 = set('x3', (l) => {
     { id: 'x3-ts', kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [2.4, -0.62, 0], size: [1.5, 0.12, 0.9], g: 40 },
     { id: 'x3-hf', ...flame([-2.4, -0.55, 0], { g: Math.round(80 + 260 * V.VETO.product[0] * (l < 4.6 ? 2.5 : 1)), h: 0.2 + 0.6 * (l < 4.6 ? 1 : V.VETO.product[0]), w: 0.2 }) },
     { id: 'x3-tf', ...flame([2.4, -0.55, 0], { g: 340, h: 0.8, w: 0.22 }) },
-    ...plaque('x3-ph', [-2.4, 0.6, 0], 'vivid cue · sated drive', { h: 0.16 }),
-    ...plaque('x3-pt', [2.4, 0.6, 0], 'plain cue · strong drive', { h: 0.16 }),
-    ...slate('x3-sl', [0, 2.1, -0.4], [
+    ...plaqueOn('x3-ph', [-1.9, 0.6, -0.6], 'vivid cue · sated drive', { h: 0.17 }),
+    ...plaqueOn('x3-pt', [1.9, 0.6, -0.6], 'plain cue · strong drive', { h: 0.17 }),
+    ...slate('x3-sl', [0, 2.1, -0.9], [
       { text: `R × D:  2 × 0.2 = ${f3(V.VETO.product[0])}   1 × 1 = ${f3(V.VETO.product[1])}`, from: 2 },
       { text: `R + D:  2 + 0.2 = ${f3(V.VETO.sum[0])}   1 + 1 = ${f3(V.VETO.sum[1])}`, from: 2 },
       { text: 'drive cell: internal need AND conditioned cue', from: 4 },
@@ -303,10 +315,10 @@ const avalanche = set('av', (l) => {
   const pure = l < 12.8;
   return [
     floor('av-floor'),
-    { id: 'av-fuse', kind: 'tubes', material: 'thread', channel: 2, tint: '#9a7650', paths: [PX.map((x) => [x, -0.75, 0.55])], thick: 0.025, g: 120 },
-    ...PX.flatMap((x, i) => press(`av-p${i}`, x, Math.abs(pos - i) < 0.5 ? 1 - 2 * Math.abs(pos - i) : 0, { done: b > i })),
-    ...(b > 0 && b < 7.99 ? [{ id: 'av-fire', ...flame([fx, -0.7, 0.55], { g: 260, h: 0.45, w: 0.14 }) }] : []),
-    ...(!pure ? [{ id: 'av-ar', kind: 'tubes', material: 'brass', channel: 1, paths: [[[PX[0] - 0.4, 1.9, -0.4], [PX[7] + 0.4, 1.9, -0.4]]], thick: 0.04 + (l > 21.2 ? 0.04 : 0), g: 60, alpha: l > 21.2 && l > 24.4 ? 0.2 : 1, from: 3 }] : []),
+    { id: 'av-fuse', kind: 'tubes', material: 'thread', channel: 2, tint: '#9a7650', paths: [PX.map((x) => [x, FT + 0.03, 0.55])], thick: 0.025, g: 120 },
+    ...PX.flatMap((x, i) => press(`av-p${i}`, x, Math.abs(pos - i) < 0.5 ? 1 - 2 * Math.abs(pos - i) : 0, { done: b > i, stand: true })),
+    ...(b > 0 && b < 7.99 ? [{ id: 'av-fire', ...flame([fx, FT + 0.08, 0.55], { g: 260, h: 0.45, w: 0.14 }) }] : []),
+    ...(!pure ? [{ id: 'av-ar', kind: 'tubes', material: 'brass', channel: 1, paths: [[[PX[0] - 0.65, 1.9, -0.4], [PX[7] + 0.65, 1.9, -0.4]]], thick: 0.04 + (l > 21.2 ? 0.04 : 0), g: 60, alpha: l > 21.2 && l > 24.4 ? 0.2 : 1, from: 3 }, ...[PX[0] - 0.6, PX[7] + 0.6].flatMap((x, i) => rod(`av-ar-${'lr'[i]}`, [x, 1.9 - 0.04 - (l > 21.2 ? 0.04 : 0), -0.4], { from: 3, alpha: l > 21.2 && l > 24.4 ? 0.2 : 1 }))] : []),
     ...slate('av-sl', [0, 2.6, -0.6], [
       { text: `arousal 1:  τ = −ln(1 − 1.5/2) = ${f3(V.AVA.go.tau)}`, from: 3 },
       { text: `arousal 2:  τ = ${f3(V.AVA.fast.tau)}   ·   arousal 0: never`, from: 4 },

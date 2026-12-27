@@ -11,14 +11,23 @@
  */
 import { makeDive, indexOf, part, textWidth } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, floor, FLOOR_Y, cistern, wheel, slate, strike, trace, twin, integral, at, cam, shots, clamp, plaque, cloud } from './c18-kit.js';
+import { ownSet as set, lab, win, floor, FLOOR_Y, cistern, wheel, slateUp as slate, strike, trace, twinOn as twin, integral, at, cam, shots, clamp, plaque, cloud, rod, boardBehind, FT, phonedPlay } from './c18-kit.js';
 import { sampleAt } from '../../../../core/cmrb/gate.js';
 import * as V from './c18-values.js';
 import { PROOFS as ALL } from './c18-rigor.js';
 
 const { f3 } = V;
 
-export const PLAY = Object.freeze({
+/** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects (O), 's' the slate (S), or a named frame; each [look, span]
+ *  in world units, the slate letters at least 9 px high at 390 px (height x 390 / span). */
+const PHONE = {
+  'deriving-habituative-1': { O: [[-2.6, 0.0, 0], 5.2], S: [[2.6, 0.75, -0.3], 5.4], plan: ['o', 's', 's', 'o', 's', 'o', 'o'] },
+  'deriving-habituative-2': { O: [[-2.6, 0.0, 0], 5.2], S: [[2.5, 0.85, -0.3], 5.0], plan: ['o', 's', 's', 's', 's', 'o', 'o'] },
+  'deriving-habituative-3': { O: [[-2.6, 0.0, 0], 5.2], S: [[2.8, 2.25, -0.4], 5.0], plan: ['o', 's', 'B', 's', 's', 'B', 'o'], B: [[2.8, -0.5, 0], 5.2] },
+  'gated-dipole': { O: [[-0.4, -0.6, 0], 7.6], S: [[0, 1.95, -0.9], 6.6], plan: ['o', 's', 's', 's', 'o', 's', 'o', 'o'] },
+  'rebounds-arousal': { O: [[0, -0.2, 0.4], 7.6], S: [[0, 2.05, -0.9], 6.0], plan: ['o', 's', 's', 'o', 'P', 'T', 'U', 'o'], P: [[-2.6, 2.05, -0.9], 4.4], T: [[2.6, 2.05, -0.9], 4.4], U: [[0, 2.05, -0.9], 4.0] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c18d2',
   title: 'Deriving the transmitter and the gated dipole',
   scenes: [
@@ -129,9 +138,11 @@ const CX = -3.0; const WX = -0.9;
 const tapWheel = (p, l, y, S, ang) => [
   ...cistern(`${p}-c`, [CX, FLOOR_Y + 0.02, 0], y, { w: 1.5, h: 1.8, d: 1.0 }),
   { id: `${p}-spring`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[-5.0, 1.6, 0], [-4.0, 1.6, 0], [-3.4, 1.0, 0], [-3.3, 0.1, 0]]], thick: 0.06, g: 70 },
+  ...rod(`${p}-spring`, [-4.0, 1.54, 0], { thick: 0.035 }),
   { id: `${p}-fall`, kind: 'cloud', material: 'water', body: false, g: 140, k: 1.1, points: (j, n) => { const u = (j + 0.5) / n; return [-3.3 + 0.04 * Math.sin(j), 0.1 - u * 0.9, 0.03 * Math.cos(j * 1.7)]; } },
-  { id: `${p}-out`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[CX + 0.75, -1.55, 0.2], [CX + 1.3, -1.55, 0.2], [CX + 1.5, -0.4, 0.2], [WX - 0.2, -0.45, 0.2]]], thick: 0.06, g: 70 },
+  { id: `${p}-out`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[CX + 0.87, -1.55, 0.2], [CX + 1.3, -1.55, 0.2], [CX + 1.5, -0.4, 0.2], [WX - 0.2, -0.45, 0.2]]], thick: 0.06, g: 70 },
   { id: `${p}-gate`, kind: 'slab', material: 'iron', channel: 1, pos: [CX + 1.05, -1.25 + 0.25 * clamp(S / 3, 0, 1), 0.2], size: [0.08, 0.5, 0.5], g: 40 },
+  { id: `${p}-gate-guide`, kind: 'bar', material: 'iron', channel: 1, a: [CX + 1.05, FT, -0.07], b: [CX + 1.05, -0.6, -0.07], thick: 0.02, g: 12 },
   wheel(`${p}-w`, [WX, -0.95, 0], ang, { radius: 0.62 }),
 ];
 const habit1 = set('h1', (l) => [
@@ -183,13 +194,14 @@ const habit2 = set('h2', (l) => {
 const tOf3 = (l) => clamp(0.595 * (l - 1.44), 0, 12);
 const GCUM = integral(V.GATE_RUN, 'T');
 const G0 = [0.6, -1.5]; const GW = 4.4; const GH = 1.2;
-const mapG = (t, T) => [G0[0] + (t / 12) * GW, G0[1] + T * GH, 0.15];
+const mapG = (t, T) => [G0[0] + (t / 12) * GW, G0[1] + T * GH, 0.12];
 const habit3 = set('h3', (l) => {
   const t = tOf3(l); const y = sampleAt(V.GATE_RUN, 'y', t); const S = sampleAt(V.GATE_RUN, 'S', t);
   return [
     floor('h3-floor'),
     ...tapWheel('h3', l, y, S, -1.4 * at(GCUM, 'cum', t)),
     { id: 'h3-ax', kind: 'tubes', material: 'iron', channel: 1, paths: [[[G0[0], G0[1] + 2.0, 0.1], [G0[0], G0[1], 0.1], [G0[0] + GW, G0[1], 0.1]]], thick: 0.02, straight: true, g: 40 },
+    ...boardBehind('h3-pb', { x: [0.4, 5.2], y: [-1.65, 0.65], z: 0.0 }),
     trace('h3-tr', (x) => sampleAt(V.GATE_RUN, 'T', x), { x0: 0, x1: 12, xNow: t, n: 70, map: mapG, radius: 0.035 }),
     ...slate('h3-sl', [2.8, 2.25, -0.4], [
       { text: `overshoot  S₁·AB/(A + S₀) = ${f3(V.GATE_STEP.overshoot)}`, from: 1 },
@@ -216,13 +228,13 @@ const dipole = set('gd', (l) => {
   return [
     floor('gd-floor'),
     ...twin('gd', { y1: sampleAt(V.DIP_RUN, 'y1', t), y2: sampleAt(V.DIP_RUN, 'y2', t), net: sampleAt(V.DIP_RUN, 'net', t), a1: -1.6 * at(D1, 'cum', t), a2: 1.6 * at(D2, 'cum', t), jOn }),
-    ...slate('gd-a', [0, 1.95, -0.4], [
+    ...slate('gd-a', [0, 1.95, -0.9], [
       { text: 'T₁ − T₂ = AB[S₁/(A+S₁) − S₂/(A+S₂)]', from: 1 },
       { text: '= AB[S₁(A+S₂) − S₂(A+S₁)] / ((A+S₁)(A+S₂))', from: 2 },
       { text: 'S₁A + S₁S₂ − S₂A − S₂S₁ = A(S₁ − S₂)', from: 2 },
       { text: 'ON = A²B[f(I+J) − f(I)] / ((A+f(I))(A+f(I+J)))', from: 3 },
     ], { h: 0.19, from: 1, to: 4 }),
-    ...slate('gd-b', [0, 1.95, -0.4], [
+    ...slate('gd-b', [0, 1.95, -0.9], [
       { text: 'J off:  OFF = f(I)·(y₂ − y₁)', from: 4 },
       { text: '= ABf(I)[f(I+J) − f(I)] / ((A+f(I))(A+f(I+J)))', from: 4 },
       { text: 'OFF / ON = f(I) / A', from: 5 },
@@ -231,7 +243,7 @@ const dipole = set('gd', (l) => {
 }, (l, end) => {
   const t = tOf4(l); const net = sampleAt(V.DIP_RUN, 'net', t);
   return [
-    lab('net', `net ${f3(net)} ${net > 0.005 ? '(ON)' : net < -0.005 ? '(OFF rebound)' : ''}`, [0, -0.25, 0.4], { tone: net < -0.005 ? 'light' : 'gold', size: 'sm', alpha: end(1.0) }),
+    lab('net', `net ${f3(net)} ${net > 0.005 ? '(ON)' : net < -0.005 ? '(OFF rebound)' : ''}`, [0, -0.55, 0.6], { tone: net < -0.005 ? 'light' : 'gold', size: 'sm', alpha: end(1.0) }),
     lab('ion', 'ON: I + J', [-2.4, 0.0, 0.6], { tone: 'ember', size: 'xs', alpha: end(1.6) }),
     lab('ioff', 'OFF: I alone', [2.4, 0.0, 0.6], { tone: 'light', size: 'xs', alpha: end(2.0) }),
     lab('w', `the Weber denominator: y₁ = ${f3(V.DIP_STEADY.y1)}, y₂ = ${f3(V.DIP_STEADY.y2)}`, [0, 0.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 17.0, 17.4) }),
@@ -246,33 +258,34 @@ const tOf5 = (l) => clamp(l < 13 ? 0.32 * l : 4.2 + 0.2 * (l - 13), 0, 9); // th
 const N1 = integral(V.NOVEL_RUN, 'T1'); const N2 = integral(V.NOVEL_RUN, 'T2');
 const PRINTED = ['AB(f(I*) − f(I*+J))', '− B(f(I*)f(I+J) − f(I)f(I*+J))'];
 const TRUE = ['A²B(f(I*) − f(I*+J))', '+ AB(f(I*)f(I+J) − f(I)f(I*+J))'];
-const SY = 2.05; const SH = 0.18;
+const SY = 2.05; const SH = 0.18; const SZ = -0.9;
 const rebounds = set('ra', (l) => {
   const t = tOf5(l); const flood = sampleAt(V.NOVEL_RUN, 'I', t) > 1 ? 1 : 0; const net = sampleAt(V.NOVEL_RUN, 'net', t);
   const tilt = clamp(-0.5 * net, -0.35, 0.35);
   return [
     floor('ra-floor'),
     ...twin('ra', { y1: sampleAt(V.NOVEL_RUN, 'y1', t), y2: sampleAt(V.NOVEL_RUN, 'y2', t), net, a1: -1.6 * at(N1, 'cum', t), a2: 1.6 * at(N2, 'cum', t), jOn: 1, flood }),
-    { id: 'ra-ss', kind: 'bar', material: 'brass', channel: 1, a: [-1.1, 0.95 + 1.1 * Math.sin(tilt), 0.3], b: [1.1, 0.95 - 1.1 * Math.sin(tilt), 0.3], thick: 0.07, g: 60 },
-    { id: 'ra-fc', kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: [0, 0.72, 0.3], rot: [0, 0, Math.PI / 4], size: [0.32, 0.32, 0.3], g: 30 },
-    ...slate('ra-a', [0, SY, -0.4], [
+    { id: 'ra-ss', kind: 'bar', material: 'brass', channel: 1, a: [-1.1, 0.95 + 1.1 * Math.sin(tilt), 0.95], b: [1.1, 0.95 - 1.1 * Math.sin(tilt), 0.95], thick: 0.07, g: 60 },
+    { id: 'ra-fc', kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: [0, 0.65, 0.95], rot: [0, 0, Math.PI / 4], size: [0.32, 0.32, 0.3], g: 30 },
+    ...rod('ra-fc', [0, 0.424, 0.95], { thick: 0.04 }),
+    ...slate('ra-a', [0, SY, SZ], [
       { text: 'OFF = f(I*)·y₂ − f(I*+J)·y₁', from: 1 },
       { text: 'f = C·w:  numerator ABCJ(CΔI − A)', from: 2 },
       { text: 'OFF = ABCJ(CΔI − A) / ((A+CI)(A+C(I+J)))', from: 2 },
     ], { h: 0.2, from: 1, to: 4 }),
-    ...slate('ra-p', [-2.6, SY, -0.4], PRINTED.map((text) => ({ text, ink: 'chalk' })), { h: SH, from: 4, to: 6, w: Math.max(...PRINTED.map((x) => textWidth(x, SH))) + 0.6 }),
-    ...PRINTED.map((text, i) => strike(`ra-x${i}`, [-2.6, SY + (0.5 - i) * SH * 1.55 + 0.01, -0.4 + 0.06 + 0.12], text, SH, { from: 4, to: 6, thick: 0.006, tint: '#d0643a' })),
-    ...slate('ra-t', [2.6, SY, -0.4], TRUE.map((text) => ({ text })), { h: SH, from: 4, to: 6 }),
-    ...slate('ra-u', [0, SY, -0.4], V.UNBLOCK_SQ.filter((_, i) => i !== 1).map((r) => ({ text: `J = ${String(r.J).padEnd(3)}  ${f3(r.before).padStart(6)} → ${f3(r.after).padStart(6)}` })), { h: 0.19, from: 6 }),
+    ...slate('ra-p', [-2.6, SY, SZ], PRINTED.map((text) => ({ text, ink: 'chalk' })), { h: SH, from: 4, to: 6, w: Math.max(...PRINTED.map((x) => textWidth(x, SH))) + 0.6 }),
+    ...PRINTED.map((text, i) => strike(`ra-x${i}`, [-2.6, SY + (0.5 - i) * SH * 1.55 + 0.01, SZ + 0.06 + 0.035], text, SH, { from: 4, to: 6, thick: 0.006, tint: '#d0643a' })),
+    ...slate('ra-t', [2.6, SY, SZ], TRUE.map((text) => ({ text })), { h: SH, from: 4, to: 6 }),
+    ...slate('ra-u', [0, SY, SZ], V.UNBLOCK_SQ.filter((_, i) => i !== 1).map((r) => ({ text: `J = ${String(r.J).padEnd(3)}  ${f3(r.before).padStart(6)} → ${f3(r.after).padStart(6)}` })), { h: 0.19, from: 6 }),
   ];
 }, (l, end) => {
   const t = tOf5(l); const net = sampleAt(V.NOVEL_RUN, 'net', t);
   return [
     lab('net', `net ${f3(net)} ${net > 0.005 ? '(ON)' : net < -0.005 ? '(OFF rebound)' : ''}`, [0, -0.25, 0.4], { tone: net < -0.005 ? 'light' : 'gold', size: 'sm', alpha: end(1.0) }),
     lab('jump', 'arousal I: 1 → 3 at once, J held at 2', [0, 1.4, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 12.6, 13.0) }),
-    lab('pr', `printed: ${f3(V.SLIP.printed)}`, [-2.6, SY - 0.6, -0.2], { tone: 'ember', size: 'sm', alpha: win(l, 17.6, 18.2, 25.2, 25.6) }),
-    lab('tr', `corrected: ${f3(V.SLIP.truth)}`, [2.6, SY - 0.6, -0.2], { tone: 'gold', size: 'sm', alpha: win(l, 18.0, 18.6, 25.2, 25.6) }),
-    lab('c04', 'as c04 showed: f(I*) meets y₂, f(I*+J) meets y₁', [0, SY + 0.75, -0.3], { tone: 'light', size: 'xs', alpha: win(l, 18.4, 19.0, 25.2, 25.6) }),
+    lab('pr', `printed: ${f3(V.SLIP.printed)}`, [-2.6, SY - 0.6, SZ + 0.2], { tone: 'ember', size: 'sm', alpha: win(l, 17.6, 18.2, 25.2, 25.6) }),
+    lab('tr', `corrected: ${f3(V.SLIP.truth)}`, [2.6, SY - 0.6, SZ + 0.2], { tone: 'gold', size: 'sm', alpha: win(l, 18.0, 18.6, 25.2, 25.6) }),
+    lab('c04', 'as station four showed: f(I*) meets y₂, f(I*+J) meets y₁', [0, SY + 0.75, -0.3], { tone: 'light', size: 'xs', alpha: win(l, 18.4, 19.0, 25.2, 25.6) }),
     lab('field', 'one arousal source, many dipoles: a dipole field', [0, SY + 0.75, -0.3], { tone: 'light', size: 'xs', alpha: win(l, 21.6, 22.2, 25.2, 25.6) }),
     lab('sq', 'before → after the burst ΔI = 2, f(w) = ([w − 1]⁺)²', [0, SY + 0.75, -0.3], { tone: 'light', size: 'xs', alpha: end(25.8) }),
     lab('brk', 'a flood rises slowly; a burst is abrupt and brief', [0, -2.2, 0.9], { tone: 'dim', size: 'xs', alpha: end(30.2) }),

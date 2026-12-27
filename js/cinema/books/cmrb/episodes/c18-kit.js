@@ -45,14 +45,14 @@ export function house(p, { loaf = 1, glow = 0, level = 0.6, set: laid = 0, door 
   // window
   const wx = HX.window; const wy = 0.5;
   out.push({ id: `${p}-wgl`, kind: 'slab', material: 'glass', channel: 3, pos: [wx, wy, -0.7], size: [1.5, 1.4, 0.04], g: 60, k: 0.4, ...s });
-  [[[-0.78, -0.73], [0.78, -0.73]], [[-0.78, 0.73], [0.78, 0.73]], [[-0.78, -0.73], [-0.78, 0.73]], [[0.78, -0.73], [0.78, 0.73]], [[0, -0.73], [0, 0.73]]].forEach(([a, b], i) => out.push({ id: `${p}-wf${i}`, kind: 'bar', material: 'iron', channel: 1, a: [wx + a[0], wy + a[1], -0.62], b: [wx + b[0], wy + b[1], -0.62], thick: 0.045, g: 24, ...s }));
+  [[[-0.78, -0.73], [0.78, -0.73]], [[-0.78, 0.73], [0.78, 0.73]], [[-0.78, -0.73], [-0.78, 0.73]], [[0.78, -0.73], [0.78, 0.73]], [[0, -0.68], [0, 0.68]]].forEach(([a, b], i) => out.push({ id: `${p}-wf${i}`, kind: 'bar', material: 'iron', channel: 1, a: [wx + a[0], wy + a[1], -0.62], b: [wx + b[0], wy + b[1], -0.62], thick: 0.045, g: 24, ...s }));
   if (loaf > 0.02) out.push({ id: `${p}-loaf`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.13 + 0.09 * clamp01(loaf), points: [[wx - 0.18, wy - 0.25, -0.45], [wx + 0.05, wy - 0.22, -0.45], [wx + 0.27, wy - 0.26, -0.45]], g: 40, ...s });
   // hearth over its cistern
   const hx = HX.hearth;
   out.push(...cistern(`${p}-cs`, [hx, FLOOR_Y + 0.02, -0.2], level, { w: 1.4, h: 1.15, d: 0.9, from, to, alpha }));
   out.push({ id: `${p}-hb`, kind: 'slab', material: 'stone', channel: 1, tint: '#6a625a', pos: [hx, -0.7, -0.2], size: [1.6, 0.12, 1.0], g: 50, ...s });
-  out.push({ id: `${p}-hl`, kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [hx - 0.72, 0.05, -0.3], size: [0.18, 1.5, 0.8], g: 50, ...s });
-  out.push({ id: `${p}-hr`, kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [hx + 0.72, 0.05, -0.3], size: [0.18, 1.5, 0.8], g: 50, ...s });
+  out.push({ id: `${p}-hl`, kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [hx - 0.72, 0.065, -0.3], size: [0.18, 1.41, 0.8], g: 50, ...s });
+  out.push({ id: `${p}-hr`, kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [hx + 0.72, 0.065, -0.3], size: [0.18, 1.41, 0.8], g: 50, ...s });
   out.push({ id: `${p}-hm`, kind: 'slab', material: 'stone', channel: 1, tint: '#857d74', pos: [hx, 0.85, -0.25], size: [1.85, 0.16, 0.95], g: 50, ...s });
   if (glow > 0.02) out.push({ id: `${p}-fire`, ...flame([hx, -0.62, -0.2], { g: Math.round(140 + 360 * glow), h: 0.25 + 0.8 * glow, w: 0.16 + 0.24 * glow, from, to }) });
   // table
@@ -151,11 +151,14 @@ export function camera(p, pos, open, { from, to, alpha } = {}) {
 }
 
 /** A stamp press over a stone plate at x: its iron head down by `press` 0..1. */
-export function press(p, x, pressK, { y0 = -1.2, from, to, alpha, done = false } = {}) {
+export function press(p, x, pressK, { y0 = -1.2, from, to, alpha, done = false, stand = false } = {}) {
+  // stand: the plate on a stone block from the floor and an iron upright behind it from the floor (the c18 standing repair)
   const s = sh(from, to, alpha); const hy = y0 + 1.25 - 0.85 * clamp01(pressK);
   return [
-    { id: `${p}-pl`, kind: 'slab', material: 'stone', channel: 1, tint: done ? '#b89a5a' : '#5a524a', pos: [x, y0, 0], size: [0.6, 0.12, 0.6], g: 30, ...s },
-    { id: `${p}-cl`, kind: 'bar', material: 'iron', channel: 1, a: [x, y0 + 2.0, -0.25], b: [x, hy + 0.15, -0.25], thick: 0.04, g: 16, ...s },
+    ...(stand ? [{ id: `${p}-pl`, kind: 'slab', material: 'stone', channel: 1, tint: done ? '#b89a5a' : '#5a524a', pos: [x, (y0 + 0.06 + FT) / 2, 0], size: [0.6, y0 + 0.06 - FT, 0.6], g: 30, ...s },
+      { id: `${p}-cl`, kind: 'bar', material: 'iron', channel: 1, a: [x, FT, -0.35], b: [x, y0 + 2.0, -0.35], thick: 0.04, g: 16, ...s }] : [
+      { id: `${p}-pl`, kind: 'slab', material: 'stone', channel: 1, tint: done ? '#b89a5a' : '#5a524a', pos: [x, y0, 0], size: [0.6, 0.12, 0.6], g: 30, ...s },
+      { id: `${p}-cl`, kind: 'bar', material: 'iron', channel: 1, a: [x, y0 + 2.0, -0.25], b: [x, hy + 0.15, -0.25], thick: 0.04, g: 16, ...s }]),
     { id: `${p}-hd`, kind: 'slab', material: 'iron', channel: 2, pos: [x, hy, 0], size: [0.5, 0.3, 0.5], g: 40, ...s },
   ];
 }
@@ -166,7 +169,7 @@ export function lock(p, pos, k1, k2, { from, to, alpha } = {}) {
   const key = (i, k) => { const kx = x + (i ? 0.32 : -0.32); const a = (Math.PI / 2) * clamp01(k); return { id: `${p}-k${i}`, kind: 'bar', material: 'brass', channel: 3, a: [kx, y - 0.2, z + 0.25], b: [kx + 0.32 * Math.sin(a) * (i ? 1 : -1), y - 0.2 + 0.32 * Math.cos(a), z + 0.4], thick: 0.045, g: 24, ...s }; };
   return [
     { id: `${p}-body`, kind: 'slab', material: 'iron', channel: 1, pos: [x, y, z], size: [1.3, 1.0, 0.45], g: 90, ...s },
-    { id: `${p}-shk`, kind: 'tubes', material: 'iron', channel: 2, paths: [[[x - 0.38, y + 0.45 + up, z], [x - 0.38, y + 1.0 + up, z], [x - 0.2, y + 1.25 + up, z], [x + 0.2, y + 1.25 + up, z], [x + 0.38, y + 1.0 + up, z], [x + 0.38, y + 0.5 + (up > 0.2 ? up : 0), z]]], thick: 0.08, g: 70, ...s },
+    { id: `${p}-shk`, kind: 'tubes', material: 'iron', channel: 2, paths: [[[x - 0.38, y + 0.45, z], [x - 0.38, y + 1.0 + up, z], [x - 0.2, y + 1.25 + up, z], [x + 0.2, y + 1.25 + up, z], [x + 0.38, y + 1.0 + up, z], [x + 0.38, y + 0.5 + (up > 0.2 ? up : 0), z]]], thick: 0.08, g: 70, ...s },
     key(0, k1), key(1, k2),
   ];
 }
@@ -202,3 +205,80 @@ export function seedling(p, x, h, { leaf = 1, pot = true, from, to, alpha, y0 = 
 
 /** Clay tablet: a stone slab at pos with lines of text (gold letters 0.12 in front of its face). */
 export function tablet(p, pos, lines, o = {}) { return slate(p, pos, lines.map((t) => (typeof t === 'string' ? { text: t } : t)), { h: 0.2, ...o }); }
+
+// ---- standing pieces (added for the standing repair of c18, 2026-12-27) ---------------------------------------------------
+import { ownSet, slateUp, rod, FT, plinth, phonedAt } from './c12-kit.js';
+import { hanger } from './c16-kit.js';
+import { phoned, phonedPlay } from './c17-kit.js';
+import { easel } from './c09-kit.js';
+/** ownSet (c12-kit): every two-part id becomes its own object, so scene-check sees each thing. slateUp: a slate on an easel. */
+export { ownSet, slateUp, rod, FT, plinth, phonedAt, hanger, phoned, phonedPlay, easel };
+
+/** A plaque on an iron rod from the floor: the rod's top meets the plaque's lower edge (stand: false for the plaque alone). */
+export function plaqueOn(id, pos, text, o = {}) {
+  const parts = plaque(id, pos, text, o); const [w, hgt] = parts[0].size; const s = { from: o.from, to: o.to, alpha: o.alpha };
+  // ends: two rods under the plaque's ends (when something stands under its middle)
+  if (o.rods === 'ends') return [...parts, ...[-1, 1].flatMap((k, i) => rod(`${id}-${'lr'[i]}`, [pos[0] + k * (w / 2 - 0.1), pos[1] - hgt / 2, pos[2] - 0.02], s))];
+  return [...parts, ...rod(id, [pos[0], pos[1] - hgt / 2, pos[2] - 0.02], s)];
+}
+/** The camera on an iron rod from the floor (or from floorY: the top of what it stands on) to the middle of its box's underside. */
+export const cameraOn = (p, pos, open, o = {}) => [...camera(p, pos, open, o), ...rod(p, [pos[0], pos[1] - 0.3, pos[2]], { floorY: o.floorY ?? FT, from: o.from, to: o.to, alpha: o.alpha }),
+  // the shutter slides up an iron guide beside it
+  { id: `${p}-gd`, kind: 'bar', material: 'iron', channel: 1, a: [pos[0] + 0.52, pos[1] - 0.3, pos[2] - 0.255], b: [pos[0] + 0.52, pos[1] + 0.8, pos[2] - 0.255], thick: 0.02, g: 12, ...sh(o.from, o.to, o.alpha) }];
+
+/** The bell (as bell) with its clapper inside the mouth, where it can strike. */
+export const bellIn = (p, pos, o = {}) => bell(p, pos, o).flatMap((q) => {
+  if (q.id !== `${p}-cl`) return [q];
+  const c = q.points[0]; const k = [c[0], c[1] + 0.15, c[2]];
+  return [{ ...q, points: [k] }, { id: `${p}-cr`, kind: 'bar', material: 'iron', channel: 1, a: [pos[0], pos[1] + 0.08, pos[2]], b: [k[0], k[1] + 0.06, k[2]], thick: 0.014, g: 10, ...sh(o.from, o.to, o.alpha) }];
+});
+/** The bell (bellIn) hung from an iron hanger (c16): a post from the floor beside it and an arm resting on its yoke. */
+export function bellHung(p, pos, o = {}) {
+  const { side = -0.8, ...rest } = o;
+  return [...bellIn(p, pos, rest), ...hanger(`${p}-hg`, [pos[0], pos[1] + 0.12, pos[2]], { side, from: o.from, to: o.to })];
+}
+/** The balance (as balance) at depth z, each pan hung by three cords to its rim, the weight lying on its pan's floor. */
+export function balanceHung(p, x, tilt, { L = 1.5, top = 0.55, z = 0, from, to, alpha, weight = 0, wRight = true } = {}) {
+  const s = sh(from, to, alpha); const t = clamp(tilt, -0.5, 0.5);
+  const l = [x - L * Math.cos(t), top + L * Math.sin(t), z]; const r = [x + L * Math.cos(t), top - L * Math.sin(t), z];
+  const pan = (e, k) => [
+    { id: `${p}-c${k}`, kind: 'tubes', material: 'brass', channel: 1, paths: [0.5, 2.6, 4.7].map((a) => [e, [e[0] + 0.52 * Math.cos(a), e[1] - 0.75, z + 0.52 * Math.sin(a)]]), thick: 0.012, straight: true, g: 30, ...s },
+    { id: `${p}-p${k}`, kind: 'bowl', material: 'brass', channel: 1, pos: [e[0], e[1] - 0.75, z], radius: 0.55, depth: 0.16, g: 60, ...s },
+  ];
+  const out = [
+    { id: `${p}-base`, kind: 'slab', material: 'stone', channel: 1, tint: '#4a4540', pos: [x, FLOOR_Y + 0.08, z], size: [1.2, 0.16, 0.7], g: 40, ...s },
+    { id: `${p}-post`, kind: 'bar', material: 'brass', channel: 1, a: [x, FLOOR_Y + 0.16, z], b: [x, top - 0.065, z], thick: 0.07, g: 30, ...s },
+    { id: `${p}-beam`, kind: 'bar', material: 'brass', channel: 1, a: l, b: r, thick: 0.06, g: 40, ...s },
+    ...pan(l, 0), ...pan(r, 1),
+  ];
+  if (weight > 0.02) { const e = wRight ? r : l; out.push({ id: `${p}-w`, kind: 'slab', material: 'iron', channel: 2, pos: [e[0], e[1] - 0.75 - 0.16 + 0.17, z], size: [0.42, 0.32, 0.42], g: 90, alpha: (alpha ?? 1) * clamp01(weight), ...sh(from, to) }); }
+  return out;
+}
+/** A dark board on a wooden easel behind a drawing (axes, curves): x, y its extent, z its centre. The slab is `${id}-slate`. */
+export function boardBehind(id, { x, y, z, d = 0.06, tint = '#232229', from, to, alpha }) {
+  return [
+    { id: `${id}-slate`, kind: 'slab', material: 'stone', channel: 1, tint, pos: [(x[0] + x[1]) / 2, (y[0] + y[1]) / 2, z], size: [x[1] - x[0], y[1] - y[0], d], g: 120, k: 0.4, ...sh(from, to, alpha) },
+    ...easel(`${id}-ez`, { x, y, z, d, floorY: FT, from, to }),
+  ];
+}
+/**
+ * The twin cisterns (as twin) standing whole: the beam slides in front of the wheels on a stone block, its needle stands on it,
+ * the shared pipe rests on an iron rod, the phasic pipe on a rod of its own, the flood pipe drops onto the shared pipe.
+ */
+export function twinOn(p, { y1, y2, net, a1 = 0, a2 = 0, jOn = 1, flood = 0, x0 = 0, gap = 2.4, from, to, alpha } = {}) {
+  const s = sh(from, to, alpha); const dx = clamp(1.4 * net, -0.8, 0.8); const yb = FLOOR_Y + 0.02; const zb = 0.45; const ja = (alpha ?? 1) * clamp01(jOn);
+  return [
+    ...cistern(`${p}-on`, [x0 - gap, yb, 0], y1, { w: 1.2, h: 1.5, d: 0.9, from, to, alpha }),
+    ...cistern(`${p}-off`, [x0 + gap, yb, 0], y2, { w: 1.2, h: 1.5, d: 0.9, from, to, alpha }),
+    wheel(`${p}-w1`, [x0 - gap + 1.15, -1.05, 0.1], a1, { radius: 0.42, from, to, alpha }),
+    wheel(`${p}-w2`, [x0 + gap - 1.15, -1.05, 0.1], a2, { radius: 0.42, from, to, alpha }),
+    { id: `${p}-beam`, kind: 'bar', material: 'brass', channel: 1, a: [x0 - 0.75 + dx, -1.05, zb], b: [x0 + 0.75 + dx, -1.05, zb], thick: 0.06, g: 40, ...s },
+    { id: `${p}-ndl`, kind: 'bar', material: 'brass', channel: 1, a: [x0 + dx, -0.985, zb], b: [x0 + dx, -0.45, zb], thick: 0.022, g: 16, ...s },
+    { id: `${p}-bk`, kind: 'slab', material: 'stone', channel: 1, tint: '#4a4540', pos: [x0, (-1.115 + FT) / 2, zb], size: [0.3, -1.115 - FT, 0.3], g: 30, ...s },
+    { id: `${p}-pipe`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[x0 - gap, -0.32, 0], [x0 - gap, 0.2, 0], [x0 + gap, 0.2, 0], [x0 + gap, -0.32, 0]]], thick: 0.05, g: 80, straight: true, ...s },
+    ...rod(`${p}-pr`, [x0, 0.15, 0], { from, to, alpha }),
+    { id: `${p}-jp`, kind: 'tubes', material: 'brass', channel: 1, paths: [[[x0 - gap - 1.5, 0.55, 0.2], [x0 - gap - 0.6, 0.55, 0.2], [x0 - gap - 0.4, -0.3, 0.2]]], thick: 0.05, g: 50, alpha: ja, ...sh(from, to) },
+    ...(ja > 0.02 ? rod(`${p}-jr`, [x0 - gap - 1.5, 0.5, 0.2], { from, to, alpha: ja }) : []),
+    ...(flood > 0.02 ? [{ id: `${p}-fl`, kind: 'tubes', material: 'brass', channel: 1, paths: [[[x0, 0.9, 0], [x0, 0.26, 0]]], thick: 0.11, g: 30, alpha: (alpha ?? 1) * clamp01(flood), ...sh(from, to) }] : []),
+  ];
+}

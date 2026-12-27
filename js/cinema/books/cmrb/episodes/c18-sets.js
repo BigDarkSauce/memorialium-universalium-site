@@ -3,7 +3,7 @@
  * derives grains and solid bodies): the hearth house, the two worn paths, the lantern carried back, the village bell. Levels,
  * paths and lights move by js/core/cmrb (cogem, c18-feeling); every printed number comes from ./c18-values.js.
  */
-import { set, lab, win, floor, FLOOR_Y, house, HX, plaque, lantern, bell, slate, curve, ids, clamp, clamp01, flame, cloud, txt, balance } from './c18-kit.js';
+import { ownSet as set, lab, win, floor, FLOOR_Y, house, HX, plaque, plaqueOn, lantern, bellIn as bell, slateUp as slate, curve, ids, clamp, clamp01, flame, cloud, txt, balanceHung as balance, boardBehind, FT } from './c18-kit.js';
 import { sampleAt } from '../../../../core/cmrb/gate.js';
 import * as V from './c18-values.js';
 
@@ -39,13 +39,13 @@ const hearthHouse = set('hh', (l) => {
 const GY = FLOOR_Y + 0.08;
 const ROOM = Object.freeze({ window: [-3.2, GY, 0.9], hearth: [0, GY, -0.9], table: [3.2, GY, 0.9], other: [3.2, GY, -1.6] });
 const trialsAt = (l) => (l < 9 ? 0 : clamp(Math.floor((l - 9) / 1.5) + 1, 1, 6));
-const band = (id, a, b, w, o = {}) => ({ id, kind: 'band', material: 'chalk', channel: 2, path: [[a[0], GY + 0.06, a[2]], [(a[0] + b[0]) / 2, GY + 0.06, (a[2] + b[2]) / 2 + 0.25], [b[0], GY + 0.06, b[2]]], width: Math.max(0.05, w), g: 90, ...o });
+const band = (id, a, b, w, o = {}) => ({ id, kind: 'band', material: 'chalk', channel: 2, path: [[a[0], GY + 0.1, a[2]], [(a[0] + b[0]) / 2, GY + 0.1, (a[2] + b[2]) / 2 + 0.25], [b[0], GY + 0.1, b[2]]], width: Math.max(0.05, w), g: 90, ...o });
 const twoBridges = set('tb', (l) => {
   const n = trialsAt(l); const p = V.PAIR_STEPS[n]; const recall = l > 21.4;
   const lit = (k) => ({ window: l > 0.6 ? 1 : 0, hearth: (l > 9 && l < 21) || (recall && p.after.v > 0.3) || l > 25.6 ? 1 : 0, table: (l > 13.2 && l < 21) || (recall && p.fires[0]) ? 1 : 0 })[k];
   const room = (k, label) => [
     { id: `tb-${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: ROOM[k], size: [1.6, 0.16, 1.1], g: 50 },
-    ...plaque(`tb-p${k}`, [ROOM[k][0], GY + 0.55, ROOM[k][2] - 0.75], label, { h: 0.2 }),
+    ...plaqueOn(`tb-p${k}`, [ROOM[k][0], GY + 0.55, ROOM[k][2] - 0.75], label, { h: 0.2 }),
   ];
   return [
     floor('tb-floor', { size: [12, 0.06, 6], pos: [0, FLOOR_Y, 0] }),
@@ -72,21 +72,23 @@ const twoBridges = set('tb', (l) => {
 ]);
 
 // =============================================== lantern-back ============================================================
-const WIN = [-3.2, 0.3, 0]; const TBX = -0.2; const RUN_T = (l) => clamp((l - 4.8) * 1.6, 0, 40);
+const WIN = [-3.2, 0.3, 0]; const TBX = -0.2; const SILL_Y = WIN[1] - 0.98 + 0.03; const SILL_X = (WIN[0] - 1.17 - 1.55) / 2; const SILL_W = -1.55 - (WIN[0] - 1.17); const RUN_T = (l) => clamp((l - 4.8) * 1.6, 0, 40);
 const lanternBack = set('lb', (l) => {
   const t = RUN_T(l); const x1 = sampleAt(V.BLOCK_RUN, 'x1', t); const x2 = sampleAt(V.BLOCK_RUN, 'x2', t);
-  const carry = clamp01((l - 0.6) / 3.4); const lx = TBX + (WIN[0] + 1.3 - TBX) * carry; const ly = -0.75 + 1.1 * Math.sin(Math.PI * carry);
+  const carry = clamp01((l - 0.6) / 3.4); const lx = TBX + (WIN[0] + 1.25 - TBX) * carry; const ly = -0.94 + (SILL_Y + 0.94) * carry + 1.1 * Math.sin(Math.PI * carry);
   const empty = win(l, 30.2, 31.2);
   const mapX = (u) => 1.5 + (u / 40) * 3.4; const mapY = (y) => -0.55 + 2.0 * y;
   return [
     floor('lb-floor'),
     { id: 'lb-wgl', kind: 'slab', material: 'glass', channel: 3, pos: [WIN[0], WIN[1], -0.3], size: [2.2, 1.9, 0.04], g: 60, k: 0.4 },
-    ...[[[-1.12, -0.98], [1.12, -0.98]], [[-1.12, 0.98], [1.12, 0.98]], [[-1.12, -0.98], [-1.12, 0.98]], [[1.12, -0.98], [1.12, 0.98]]].map(([a, b], i) => ({ id: `lb-wf${i}`, kind: 'bar', material: 'iron', channel: 1, a: [WIN[0] + a[0], WIN[1] + a[1], -0.22], b: [WIN[0] + b[0], WIN[1] + b[1], -0.22], thick: 0.05, g: 24 })),
-    { id: 'lb-loaf', kind: 'spheres', material: 'gold', channel: 3, radius: 0.08 + 0.4 * x1, points: [[WIN[0] - 0.5, WIN[1], -0.05]], g: 40, alpha: 1 - empty },
-    { id: 'lb-rival', kind: 'spheres', material: 'glass', channel: 3, radius: 0.08 + 0.4 * x2, points: [[WIN[0] + 0.5, WIN[1], -0.05]], g: 40, alpha: 1 - empty },
+    ...[[[-1.12, -0.98], [1.12, -0.98]], [[-1.12, 0.98], [1.12, 0.98]], [[-1.12, FT - WIN[1]], [-1.12, 0.98]], [[1.12, FT - WIN[1]], [1.12, 0.98]]].map(([a, b], i) => ({ id: `lb-wf${i}`, kind: 'bar', material: 'iron', channel: 1, a: [WIN[0] + a[0], WIN[1] + a[1], -0.22], b: [WIN[0] + b[0], WIN[1] + b[1], -0.22], thick: 0.05, g: 24 })),
+    { id: 'lb-sill', kind: 'slab', material: 'stone', channel: 1, tint: '#6a625a', pos: [SILL_X, SILL_Y - 0.03, 0.15], size: [SILL_W, 0.06, 0.64], g: 40 },
+    { id: 'lb-loaf', kind: 'spheres', material: 'gold', channel: 3, radius: 0.08 + 0.4 * x1, points: [[WIN[0] - 0.5, SILL_Y + 0.08 + 0.4 * x1, 0.1]], g: 40, alpha: 1 - empty },
+    { id: 'lb-rival', kind: 'spheres', material: 'glass', channel: 3, radius: 0.08 + 0.4 * x2, points: [[WIN[0] + 0.5, SILL_Y + 0.08 + 0.4 * x2, 0.1]], g: 40, alpha: 1 - empty },
     { id: 'lb-table', kind: 'slab', material: 'stone', channel: 1, tint: '#8a7a64', pos: [TBX, -1.0, 0.3], size: [1.6, 0.12, 0.8], g: 50 },
     ...[[-0.7, 0], [0.7, 0]].map(([dx], i) => ({ id: `lb-tl${i}`, kind: 'bar', material: 'iron', channel: 1, a: [TBX + dx, -1.05, 0.3], b: [TBX + dx, FLOOR_Y + 0.04, 0.3], thick: 0.04, g: 12 })),
-    ...lantern('lb-ln', [lx, ly, 0.3], { fl: 1 }),
+    ...lantern('lb-ln', [lx, ly, 0.3], { fl: 1 }).map((q) => (carry > 0 && carry < 1 ? { ...q, float: 'the lantern carried in an arc from the table to the window sill' } : q)),
+    ...boardBehind('lb-pb', { x: [1.25, 5.15], y: [-0.8, 1.05], z: 0.02, from: 1 }),
     { id: 'lb-ax', kind: 'tubes', material: 'iron', channel: 1, paths: [[[mapX(0), mapY(0.7), 0.1], [mapX(0), mapY(0), 0.1], [mapX(40), mapY(0), 0.1]]], thick: 0.02, straight: true, g: 40, from: 1 },
     curve('lb-c1', (u) => sampleAt(V.BLOCK_RUN, 'x1', u), { x0: 0, x1: Math.max(0.05, t), n: 40, map: (u, y) => [mapX(u), mapY(y), 0.12], material: 'brass', thick: 0.03, from: 1 }),
     curve('lb-c2', (u) => sampleAt(V.BLOCK_RUN, 'x2', u), { x0: 0, x1: Math.max(0.05, t), n: 40, map: (u, y) => [mapX(u), mapY(y), 0.12], material: 'chalk', thick: 0.03, from: 1 }),
@@ -102,7 +104,7 @@ const lanternBack = set('lb', (l) => {
   const t = RUN_T(l);
   return [
     lab('x1', `valued cue ${f3(sampleAt(V.BLOCK_RUN, 'x1', t))}`, [WIN[0] - 0.55, WIN[1] + 0.75, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 30.0, 30.4) }),
-    lab('x2', `rival cue ${f3(sampleAt(V.BLOCK_RUN, 'x2', t))}`, [WIN[0] + 0.55, WIN[1] - 0.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 30.0, 30.4) }),
+    lab('x2', `rival cue ${f3(sampleAt(V.BLOCK_RUN, 'x2', t))}`, [WIN[0] + 0.5, SILL_Y - 0.35, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 30.0, 30.4) }),
     lab('eq', 'equal at first: the loop has not yet closed', [3.2, 1.25, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.6, 6.2, 8.6, 9.0) }),
     lab('th', 'sampling threshold 0.25', [4.2, -0.25, 0.3], { tone: 'ember', size: 'xs', alpha: win(l, 17.4, 18.0, 25.2, 25.6) }),
     lab('nf', `no loop: ${f3(V.BLOCK0.x1)} and ${f3(V.BLOCK0.x2)}, both above 0.25`, [3.2, 1.25, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 21.6, 22.2, 25.2, 25.6) }),
@@ -120,25 +122,25 @@ const villageBell = set('vb', (l) => {
   HOUSES.forEach((x, i) => {
     out.push({ id: `vb-h${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#4a4540', pos: [x, -1.2, -0.6], size: [1.4, 1.4, 1.0], g: 60 });
     out.push({ id: `vb-r${i}`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[x - 0.8, -0.5, -0.1], [x, 0.15, -0.1], [x + 0.8, -0.5, -0.1]]], thick: 0.05, straight: true, g: 30 });
-    out.push({ id: `vb-s${i}`, kind: 'slab', material: 'iron', channel: 2, pos: [x - 0.25 - 0.12 * open, -1.05, -0.08 + 0.12 * open], rot: [0, -1.2 * open, 0], size: [0.32, 0.45, 0.04], g: 24 });
+    out.push({ id: `vb-s${i}`, kind: 'slab', material: 'iron', channel: 2, pos: [x - 0.25 - 0.12 * open, -1.05, -0.08 + 0.2 * open], rot: [0, -1.2 * open, 0], size: [0.32, 0.45, 0.04], g: 24 });
     out.push({ id: `vb-g${i}`, kind: 'slab', material: 'gold', channel: 3, pos: [x - 0.25, -1.05, -0.1], size: [0.28, 0.4, 0.02], g: 20, alpha: open });
   });
   out.push({ id: 'vb-tower', kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: [0, -0.4, -0.8], size: [1.0, 3.0, 0.9], g: 90 });
-  out.push(...[-0.42, 0.42].map((dx, i) => ({ id: `vb-post${i}`, kind: 'bar', material: 'iron', channel: 1, a: [dx, 1.1, -0.4], b: [dx, 2.3, -0.4], thick: 0.05, g: 20 })));
+  out.push(...[-0.47, 0.47].map((dx, i) => ({ id: `vb-post${i}`, kind: 'bar', material: 'iron', channel: 1, a: [dx, 1.1, -0.4], b: [dx, 2.3, -0.4], thick: 0.05, g: 20 })));
   out.push({ id: 'vb-cap', kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: [0, 2.4, -0.6], size: [1.2, 0.18, 0.9], g: 40 });
   out.push(...bell('vb-bell', [0, 2.15, -0.4], { r: 0.36, swing: sw }));
   out.push({ id: 'vb-cart', kind: 'slab', material: 'stone', channel: 1, tint: '#8a7a64', pos: [-6 + 4.6 * cart, -1.45, 1.2], size: [1.2, 0.5, 0.7], g: 40 });
   out.push({ id: 'vb-wh', kind: 'gear', material: 'iron', channel: 2, pos: [-6.4 + 4.6 * cart, -1.75, 1.6], radius: 0.3, teeth: 12, angle: -6 * cart, thick: 0.08, g: 60 });
-  out.push(...slate('vb-sl', [0, 3.3, -1.0], [
+  out.push(...slate('vb-sl', [0, 3.3, -1.35], [
     { text: `shock 2 → 3:  net ${f3(V.UNBLOCK.up)}   more fear`, from: 1 },
     { text: `shock 2 → 1:  net ${f3(V.UNBLOCK.down)}   relief`, from: 1 },
     { text: 'equal novelty, opposite sign', from: 2 },
   ], { h: 0.21, from: 1, to: 3 }));
-  out.push(...slate('vb-s2', [0, 3.3, -1.0], [
+  out.push(...slate('vb-s2', [0, 3.3, -1.35], [
     { text: 'expectation mismatched → arousal to all', from: 3 },
     { text: 'every recent cue searched, then relearned', from: 4 },
   ], { h: 0.21, from: 3 }));
-  if (scale > 0.02) out.push(...balance('vb-bal', 2.0, 0.35 * scale, { L: 0.6, top: -0.9, from: 5 }));
+  if (scale > 0.02) out.push(...balance('vb-bal', 2.0, 0.35 * scale, { L: 0.6, top: -0.9, z: 0.85, from: 5 }));
   return out;
 }, (l, end) => [
   lab('us2', 'the cart: a changed shock (US2)', [-2.4, -0.75, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 3.6, 4.2, 12.6, 13.0) }),

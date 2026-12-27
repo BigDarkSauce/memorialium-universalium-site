@@ -9,7 +9,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, floor, FLOOR_Y, slate, plaque, seal, candle, bell, lantern, strike, cam, shots, clamp, clamp01, flame, txt } from './c18-kit.js';
+import { ownSet as set, lab, win, floor, FLOOR_Y, slateUp as slate, plaque, plaqueOn, seal, candle, bellHung as bell, hanger, lantern, strike, easel, cam, shots, clamp, clamp01, flame, txt, FT, phonedPlay } from './c18-kit.js';
 import { noveltyRebound } from '../../../../core/cmrb/dipole.js';
 import * as V from './c18-values.js';
 import { PROOFS as ALL } from './c18-rigor.js';
@@ -17,7 +17,14 @@ import { PROOFS as ALL } from './c18-rigor.js';
 const { f3 } = V;
 const at = (arr, k) => arr[Math.min(arr.length - 1, k)];
 
-export const PLAY = Object.freeze({
+/** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects (O), 's' the slate (S), or a named frame; each [look, span]
+ *  in world units, the slate letters at least 9 px high at 390 px (height x 390 / span). */
+const PHONE = {
+  'reconsolidation-post': { O: [[-1.8, -0.4, 0], 4.6], S: [[2.7, 0.75, -0.3], 5.0], plan: ['o', 's', 's', 's', 'o', 'o', 'o'] },
+  'reconsolidation-trauma': { O: [[0.2, -0.5, 0], 6.0], S: [[0.2, 2.3, -0.9], 6.4], plan: ['o', 'o', 's', 's', 'o'] },
+  'conditioned-excitors': { O: [[0, 0.3, 0], 7.3], S: [[0, 0.1, -0.3], 7.3], plan: ['o', 'o', 'o', 'o', 's', 's', 'o', 's'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c18d5',
   title: 'Reconsolidation, trauma and why inhibitors do not extinguish',
   scenes: [
@@ -102,10 +109,11 @@ const post = set('rp', (l) => {
   return [
     floor('rp-floor'),
     ...seal('rp-seal', [-2.4, 0.4, 0], { soft, mark: c === 'drug' ? clamp01(cyc / 6) : 0 }),
-    ...candle('rp-cdl', [-0.8, -1.3, 0.2], { fl: r.open ? 1 : 0.15 }),
-    { id: 'rp-line', kind: 'bar', material: 'brass', channel: 1, a: [H(0), -1.55, 0.6], b: [H(8), -1.55, 0.6], thick: 0.03, g: 50 },
-    { id: 'rp-win', kind: 'slab', material: 'wax', channel: 1, tint: '#d9875f', pos: [(H(0) + H(4)) / 2, -1.55, 0.6], size: [H(4) - H(0), 0.1, 0.12], g: 40 },
-    { id: 'rp-ev', kind: 'spheres', material: 'gold', channel: 3, radius: 0.1, points: [[H(c === 'late' ? 6 : 1), -1.4, 0.6]], g: 20 },
+    ...easel('rp-seal-ez', { x: [-3.4, -1.4], y: [-0.25, 1.05], z: -0.08, d: 0.05, floorY: FT }),
+    ...candle('rp-cdl', [0.2, FT, 0.2], { fl: r.open ? 1 : 0.15 }),
+    { id: 'rp-line', kind: 'bar', material: 'brass', channel: 1, a: [H(0), FT + 0.03, 0.6], b: [H(8), FT + 0.03, 0.6], thick: 0.03, g: 50 },
+    { id: 'rp-win', kind: 'slab', material: 'wax', channel: 1, tint: '#d9875f', pos: [(H(0) + H(4)) / 2, FT + 0.11, 0.6], size: [H(4) - H(0), 0.1, 0.12], g: 40 },
+    { id: 'rp-ev', kind: 'spheres', material: 'gold', channel: 3, radius: 0.1, points: [[H(c === 'late' ? 6 : 1), FT + (c === 'late' ? 0.16 : 0.26), 0.6]], g: 20 },
     ...slate('rp-sl', [2.7, 0.75, -0.3], [
       { text: `case: ${c === 'recall' ? 'recalled, nothing new' : c === 'drug' ? 'opened + drug at 1 h' : c === 'late' ? 'opened + drug at 6 h' : 'opened + extinction at 1 h'}` },
       { text: `fear   ${f3(w[0])}` },
@@ -133,9 +141,9 @@ const trauma = set('rt', (l) => {
     { id: 'rt-fire', ...flame([-1.6, -1.05, 0], { g: Math.round(160 + 300 * e.x1), h: 0.3 + 1.2 * e.x1, w: 0.25 }) },
     ...lantern('rt-l1', [1.4, -1.9, 0.2], { fl: clamp01((e.x2 - 0.05) * 4) }),
     ...lantern('rt-l2', [2.4, -1.9, 0.2], { fl: clamp01((e.x2 - 0.05) * 4) }),
-    ...plaque('rt-pf', [-1.6, 0.9, 0], `fear ${f3(e.x1)}`, { h: 0.2 }),
-    ...plaque('rt-pl', [1.9, 0.0, 0], `other thoughts ${f3(e.x2)}`, { h: 0.18 }),
-    ...slate('rt-sl', [0.2, 2.3, -0.5], [
+    ...plaqueOn('rt-pf', [-1.6, 0.9, -0.6], `fear ${f3(e.x1)}`, { h: 0.2 }),
+    ...plaqueOn('rt-pl', [1.9, 0.0, 0], `other thoughts ${f3(e.x2)}`, { h: 0.18 }),
+    ...slate('rt-sl', [0.2, 2.3, -0.9], [
       { text: `gain 4: rival ${f3(V.TRAUMA[0].x2)}   gain 8: ${f3(V.TRAUMA[1].x2)}`, from: 2 },
       { text: `extinguished, w = 0.1: rival ${f3(V.TRAUMA_EXT.x2)} > 0.25`, from: 3 },
     ], { h: 0.2, from: 2 }),
@@ -152,20 +160,21 @@ const excitors = set('ce', (l) => {
   const k = trialAt(l); const ex = at(V.EXT, k); const inh = at(V.INH, k); const gong = l > 17.2 && l < 25.6 ? Math.max(0, ex.rebound * 6) : 0;
   return [
     floor('ce-floor'),
-    ...bell('ce-be', [EX, 1.6, 0], { r: 0.38, swing: 0.15 * Math.sin(5 * l) }),
-    ...bell('ce-bi', [IN, 1.6, 0], { r: 0.38, swing: 0.15 * Math.sin(5 * l + 1), from: 2 }),
+    ...bell('ce-be', [EX, 1.6, 0], { r: 0.38, swing: 0.15 * Math.sin(5 * l), side: -0.8 }),
+    ...bell('ce-bi', [IN, 1.6, 0], { r: 0.38, swing: 0.15 * Math.sin(5 * l + 1), from: 2, side: 0.8 }),
     ...plaque('ce-ce', [EX, 0.55, 0.1], 'forecast: storm', { h: 0.18 }),
     ...plaque('ce-ci', [IN, 0.55, 0.1], 'forecast: calm', { h: 0.18, from: 2 }),
     { id: 'ce-gong', kind: 'disc', material: 'iron', channel: 2, pos: [0, 1.0 + 0.06 * Math.sin(20 * l) * clamp01(gong), -0.3], radius: 0.55, thick: 0.08, g: 90, from: 4 },
-    { id: 'ce-ff', kind: 'slab', material: 'gold', channel: 1, pos: [EX - 0.45, -1.8 + 0.6 * ex.fear, 0.4], size: [0.4, Math.max(0.04, 1.2 * ex.fear), 0.3], g: 40, from: 1 },
-    { id: 'ce-fr', kind: 'slab', material: 'glass', channel: 3, pos: [EX + 0.45, -1.8 + 0.6 * Math.min(1, ex.relief * 4), 0.4], size: [0.4, Math.max(0.04, 1.2 * Math.min(1, ex.relief * 4)), 0.3], g: 40, from: 1 },
-    { id: 'ce-ir', kind: 'slab', material: 'glass', channel: 3, pos: [IN, -1.8 + 0.6 * inh.relief, 0.4], size: [0.4, Math.max(0.04, 1.2 * inh.relief), 0.3], g: 40, from: 2 },
+    ...hanger('ce-gong-hg', [0, 1.58, -0.3], { side: 0.8, from: 4 }),
+    { id: 'ce-ff', kind: 'slab', material: 'gold', channel: 1, pos: [EX - 0.45, FT + 0.6 * ex.fear, 0.4], size: [0.4, Math.max(0.04, 1.2 * ex.fear), 0.3], g: 40, from: 1 },
+    { id: 'ce-fr', kind: 'slab', material: 'glass', channel: 3, pos: [EX + 0.45, FT + 0.6 * Math.min(1, ex.relief * 4), 0.4], size: [0.4, Math.max(0.04, 1.2 * Math.min(1, ex.relief * 4)), 0.3], g: 40, from: 1 },
+    { id: 'ce-ir', kind: 'slab', material: 'glass', channel: 3, pos: [IN, FT + 0.6 * inh.relief, 0.4], size: [0.4, Math.max(0.04, 1.2 * inh.relief), 0.3], g: 40, from: 2 },
     ...slate('ce-sl', [0, -0.1, -0.6], [
       { text: `trial ${k}:  excitor fear ${f3(ex.fear)}  relief ${f3(ex.relief)}` },
       { text: `inhibitor relief ${f3(inh.relief)}  ·  rebound ${f3(ex.rebound)}` },
     ], { h: 0.17, from: 4, to: 7 }),
     ...slate('ce-sk', [0, -0.1, -0.6], [{ text: 'printed: "the flashing light"', ink: 'chalk' }, { text: 'read: the bell (CS2)' }], { h: 0.18, from: 7 }),
-    strike('ce-x', [0, -0.1 + 0.14 + 0.01, -0.6 + 0.06 + 0.12], 'printed: "the flashing light"', 0.18, { from: 7, thick: 0.006, tint: '#d0643a' }),
+    strike('ce-x', [0, -0.1 + 0.14 + 0.01, -0.6 + 0.06 + 0.035], 'printed: "the flashing light"', 0.18, { from: 7, thick: 0.006, tint: '#d0643a' }),
   ];
 }, (l, end) => [
   lab('r3', 'reinforcer · remembered level (STM-LTM) · discriminative cue', [0, 2.75, 0], { tone: 'light', size: 'xs', alpha: win(l, 0.8, 1.4, 4.2, 4.6) }),

@@ -8,13 +8,22 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, floor, FLOOR_Y, slate, plaque, bell, cistern, wheel, tablet, cam, shots, clamp, clamp01, flame, trail } from './c18-kit.js';
+import { ownSet as set, lab, win, floor, FLOOR_Y, slateUp as slate, plaque, bellIn as bell, hanger, cistern, wheel, rod, boardBehind, cam, shots, clamp, clamp01, flame, trail, FT, phonedPlay } from './c18-kit.js';
+/** A clay tablet (c18-kit tablet) standing on an easel. */
+const tablet = (p, pos, lines, o = {}) => slate(p, pos, lines.map((t) => (typeof t === 'string' ? { text: t } : t)), { h: 0.2, ...o });
 import * as V from './c18-values.js';
 import { PROOFS as ALL } from './c18-rigor.js';
 
 const { f3 } = V;
 
-export const PLAY = Object.freeze({
+/** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects (O), 's' the slate (S), or a named frame; each [look, span]
+ *  in world units, the slate letters at least 9 px high at 390 px (height x 390 / span). */
+const PHONE = {
+  'synchronization-persistence': { O: [[0, 0.3, 0], 8.6], S: [[0.28, 2.75, -0.6], 8.2], plan: ['o', 'L', 'R', 'o', 's', 's', 'o'], L: [[-3.2, 0.3, 0], 3.6], R: [[3.2, 0.8, 0], 3.8] },
+  'read-circuit': { O: [[0.4, -0.6, 0], 8.0], S: [[0, 2.3, -1.0], 6.8], plan: ['o', 'o', 's', 's', 's', 'o', 'o'] },
+  'lifelong-affective': { O: [[0, -0.3, 0], 8.0], S: [[0, 2.0, -0.6], 7.8], plan: ['o', 's', 'o', 's', 's', 'o', 'o'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c18d4',
   title: 'Synchronisation, READ and lifelong learning',
   scenes: [
@@ -100,18 +109,23 @@ const sync = set('sp', (l) => {
   const glance = ff ? (Math.sin(3 * l) > 0 ? 1 : 0) : 1;
   return [
     floor('sp-floor'),
+    ...boardBehind('sp-cb', { x: [-4.15, -2.75], y: [-1.5, 2.05], z: -0.6 }),
     { id: 'sp-face', kind: 'spheres', material: 'gold', channel: 3, radius: 0.12 + 0.5 * xF, points: [FACE], g: 40 },
+    { id: 'sp-face-pin', kind: 'bar', material: 'iron', channel: 1, a: [FACE[0], FACE[1], -0.57], b: FACE, thick: 0.02, g: 10 },
     { id: 'sp-turkey', kind: 'spheres', material: 'brass', channel: 3, radius: 0.12 + 0.5 * xT, points: [TURKEY], g: 40 },
+    { id: 'sp-turkey-pin', kind: 'bar', material: 'iron', channel: 1, a: [TURKEY[0], TURKEY[1], -0.57], b: TURKEY, thick: 0.02, g: 10 },
     ...bell('sp-ba', BA, { r: 0.36, swing: 0.2 * Math.sin(4 * l) * glance }),
+    ...hanger('sp-ba-hg', [BA[0], BA[1] + 0.12, BA[2]], { side: 1.15 }),
     ...bell('sp-be', BE, { r: 0.36, swing: 0.2 * Math.sin(4 * l + 1) * (fb ? 0 : 1 - glance) }),
-    rope('sp-r1', [FACE[0] + 0.5, FACE[1], 0], [BA[0] - 0.4, BA[1] - 0.4, 0], xF / 0.64),
-    rope('sp-r2', [TURKEY[0] + 0.5, TURKEY[1], 0], [BE[0] - 0.4, BE[1] - 0.4, 0], xT / 0.64, { from: 0 }),
-    rope('sp-x1', [FACE[0] + 0.5, FACE[1], 0], [BE[0] - 0.4, BE[1] - 0.4, 0.1], fb ? 0 : xF / 0.64, { from: 3, to: 5 }),
-    rope('sp-x2', [TURKEY[0] + 0.5, TURKEY[1], 0], [BA[0] - 0.4, BA[1] - 0.4, 0.1], fb ? 0 : xT / 0.64, { from: 3, to: 5 }),
-    ...plaque('sp-pf', [FACE[0], FACE[1] + 0.85, 0], 'face', { h: 0.18 }),
-    ...plaque('sp-pt', [TURKEY[0], TURKEY[1] + 0.75, 0], 'turkey', { h: 0.18 }),
-    ...plaque('sp-pa', [BA[0] + 1.2, BA[1] - 0.3, 0], 'affection', { h: 0.18 }),
-    ...plaque('sp-pe', [BE[0] + 1.2, BE[1] - 0.3, 0], 'eating', { h: 0.18 }),
+    ...hanger('sp-be-hg', [BE[0], BE[1] + 0.12, BE[2]], { side: 0.8 }),
+    rope('sp-r1', [FACE[0] + 0.5, FACE[1], 0], [BA[0] - 0.3, BA[1] - 0.38, 0], xF / 0.64),
+    rope('sp-r2', [TURKEY[0] + 0.5, TURKEY[1], 0], [BE[0] - 0.3, BE[1] - 0.38, 0], xT / 0.64, { from: 0 }),
+    rope('sp-x1', [FACE[0] + 0.5, FACE[1], 0], [BE[0] - 0.3, BE[1] - 0.38, 0.1], fb ? 0 : xF / 0.64, { from: 3, to: 5 }),
+    rope('sp-x2', [TURKEY[0] + 0.5, TURKEY[1], 0], [BA[0] - 0.3, BA[1] - 0.38, 0.1], fb ? 0 : xT / 0.64, { from: 3, to: 5 }),
+    ...plaque('sp-pf', [FACE[0], FACE[1] + 0.85, -0.5], 'face', { h: 0.18 }),
+    ...plaque('sp-pt', [TURKEY[0], TURKEY[1] + 0.75, -0.5], 'turkey', { h: 0.18 }),
+    ...plaque('sp-pa', [BA[0] + 1.15, BA[1] - 0.5, 0.08], 'affection', { h: 0.16 }),
+    ...plaque('sp-pe', [BE[0] + 0.8, BE[1] - 0.5, 0.08], 'eating', { h: 0.18 }),
     ...slate('sp-sl', [0, 2.75, -0.6], [
       { text: `no loop:   face ${f3(V.BLOCK0.x1)}  turkey ${f3(V.BLOCK0.x2)}`, from: 4 },
       { text: `with loop: face ${f3(V.BLOCK.x1)}  turkey ${f3(V.BLOCK.x2)} < 0.25`, from: 5 },
@@ -119,7 +133,7 @@ const sync = set('sp', (l) => {
   ];
 }, (l, end) => [
   lab('syn', 'a rustle precedes the attack by a different time each night', [0, -1.6, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
-  lab('tang', 'feedforward: every rope pulls both bells', [0, -1.6, 0.8], { tone: 'ember', size: 'xs', alpha: win(l, 13.4, 14.0, 21.0, 21.4) }),
+  lab('tang', 'feedforward: every rope pulls both bells', [0, -1.15, 0.8], { tone: 'ember', size: 'xs', alpha: win(l, 13.4, 14.0, 21.0, 21.4) }),
   lab('dl', 'deep learning without such feedback needs curated data, and forgets', [0, -1.6, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.4) }),
   lab('brk', 'ropes tangle mechanically; synapses change by correlated activity', [0, -1.6, 0.8], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
 ]);
@@ -137,16 +151,18 @@ const read = set('rc', (l) => {
     ...cistern('rc-c2', [2.6, FLOOR_Y + 0.02, 0], 0.15 + 0.8 * x2, { w: 1.2, h: 1.4, d: 0.9 }),
     wheel('rc-w1', [-1.2, -0.9, 0.1], -3 * l * x1, { radius: 0.45 }),
     wheel('rc-w2', [1.2, -0.9, 0.1], 3 * l * x2, { radius: 0.45 }),
-    { id: 'rc-ret1', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-1.2, -0.4, -0.3], [-1.2, 0.6, -0.3], [-2.6, 0.6, -0.3], [-2.6, -0.4, -0.3]]], thick: 0.05, g: 60, straight: true, from: 0 },
-    { id: 'rc-ret2', kind: 'tubes', material: 'iron', channel: 1, paths: [[[1.2, -0.4, -0.3], [1.2, 0.6, -0.3], [2.6, 0.6, -0.3], [2.6, -0.4, -0.3]]], thick: 0.05, g: 60, straight: true, from: 0 },
-    { id: 'rc-cross', kind: 'tubes', material: 'brass', channel: 1, paths: [[[-0.8, -0.9, 0.3], [0, -0.6, 0.3], [0.8, -0.9, 0.3]]], thick: 0.035, g: 40 },
+    ...[-1.2, 1.2].flatMap((x, i) => rod(`rc-axle${i}`, [x, -0.9, -0.06])),
+    { id: 'rc-ret1', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-1.2, FT, -0.3], [-1.2, 0.6, -0.3], [-2.6, 0.6, -0.3], [-2.6, -0.4, -0.3]]], thick: 0.05, g: 60, straight: true, from: 0 },
+    { id: 'rc-ret2', kind: 'tubes', material: 'iron', channel: 1, paths: [[[1.2, FT, -0.3], [1.2, 0.6, -0.3], [2.6, 0.6, -0.3], [2.6, -0.4, -0.3]]], thick: 0.05, g: 60, straight: true, from: 0 },
+    { id: 'rc-cross', kind: 'tubes', material: 'brass', channel: 1, paths: [[[-0.78, -0.9, 0.25], [0, -0.6, 0.25], [0.78, -0.9, 0.25]]], thick: 0.035, g: 40 },
     { id: 'rc-dis', kind: 'tubes', material: 'brass', channel: 1, paths: [[[4.4, 1.2, 0.2], [3.4, 1.2, 0.2], [3.0, 0.0, 0.2]]], thick: 0.03 + (l > 21.4 ? 0.07 : 0.02), g: 40, alpha: dist ? 1 : 0.15 },
-    ...slate('rc-sl', [0, 2.3, -0.6], [
+    ...rod('rc-dis', [4.4, 1.2 - 0.03 - (l > 21.4 ? 0.07 : 0.02), 0.2]),
+    ...slate('rc-sl', [0, 2.3, -1.0], [
       { text: 'CS₁ before the gates (its offset leaves a rebound)', from: 2 },
       { text: 'CS₂ after the gates (it samples the rebound)', from: 2 },
       { text: 'swap the cues: each needs both → recurrence', from: 3 },
     ], { h: 0.19, from: 2, to: 4 }),
-    ...slate('rc-s2', [0, 2.3, -0.6], [
+    ...slate('rc-s2', [0, 2.3, -1.0], [
       { text: `stored: ${f3(run.stored[0])} vs ${f3(run.stored[1])}` },
       { text: `distraction 0.25 → ${f3(V.HYST_SMALL.final[0])} vs ${f3(V.HYST_SMALL.final[1])}` },
       { text: `distraction 2 → ${f3(V.HYST_BIG.final[0])} vs ${f3(V.HYST_BIG.final[1])}`, from: 5 },
@@ -157,8 +173,8 @@ const read = set('rc', (l) => {
   return [
     lab('on', `ON ${f3(sampleRun(run, 'x1', t))}`, [-2.6, 0.95, 0.5], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
     lab('off', `OFF ${f3(sampleRun(run, 'x2', t))}`, [2.6, 0.95, 0.5], { tone: 'light', size: 'sm', alpha: end(1.4) }),
-    lab('ret', 'outflow returns upstream: x₇ → x₁, x₈ → x₂', [0, 0.95, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 8.8) }),
-    lab('tr', 'traces w on the late cells, sampled while S is on', [0, 0.95, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
+    lab('ret', 'outflow returns upstream: x₇ → x₁, x₈ → x₂', [0, 0.35, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 8.4, 8.8) }),
+    lab('tr', 'traces w on the late cells, sampled while S is on', [0, -0.15, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
     lab('top', 'toppled by: an arousal burst, a mismatch reset, a stronger cue-drive pair', [0, -1.6, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 25.8, 26.4, 29.4, 30) }),
     lab('brk', 'water is conserved; recurrence is signalling that spends only transmitter', [0, -1.6, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 13.4, 14.0, 16.8, 17.2) }),
   ];
@@ -173,10 +189,10 @@ const lifelong = set('ll', (l) => {
     floor('ll-floor'),
     ...tablet('ll-tf', [-2.6, 0.2, -0.2], [`fear tally`, `${f3(fear)}`], { h: 0.26 }),
     ...tablet('ll-tr', [2.6, 0.2, -0.2], [`relief tally`, `${f3(relief)}`], { h: 0.26 }),
-    { id: 'll-cf', kind: 'slab', material: 'gold', channel: 1, pos: [-2.6, -1.7 + 0.45 * fear, 0.3], size: [0.5, Math.max(0.04, 0.9 * fear), 0.3], g: 40 },
-    { id: 'll-cr', kind: 'slab', material: 'gold', channel: 1, pos: [2.6, -1.7 + 0.45 * relief, 0.3], size: [0.5, Math.max(0.04, 0.9 * relief), 0.3], g: 40 },
-    { id: 'll-ceil', kind: 'bar', material: 'rust', channel: 1, a: [-3.4, -0.8, 0.3], b: [3.4, -0.8, 0.3], thick: 0.012, g: 40, to: 3 },
-    { id: 'll-dend', kind: 'tubes', material: 'thread', channel: 2, tint: '#d9c08a', paths: [[[-1.6, -1.2, 0.2], [0, -0.2, 0.2], [1.6, -1.2, 0.2]]], thick: 0.03, g: 60, from: 3 },
+    { id: 'll-cf', kind: 'slab', material: 'gold', channel: 1, pos: [-2.6, FT + 0.45 * fear, 0.3], size: [0.5, Math.max(0.04, 0.9 * fear), 0.3], g: 40 },
+    { id: 'll-cr', kind: 'slab', material: 'gold', channel: 1, pos: [2.6, FT + 0.45 * relief, 0.3], size: [0.5, Math.max(0.04, 0.9 * relief), 0.3], g: 40 },
+    { id: 'll-ceil', kind: 'bar', material: 'rust', channel: 1, a: [-3.4, -0.8, 0.3], b: [3.4, -0.8, 0.3], thick: 0.012, g: 40, to: 3, float: 'the ceiling every synapse has, drawn as a line across both tallies' },
+    { id: 'll-dend', kind: 'tubes', material: 'thread', channel: 2, tint: '#d9c08a', paths: [[[-1.6, -1.2, 0.2], [0, -0.2, 0.2], [1.6, -1.2, 0.2]]], thick: 0.03, g: 60, from: 3, float: 'a dendrite drawn between the tallies, where the read-in spike runs' },
     ...(spike > 0.02 ? [{ id: 'll-sp', ...trail('light', [[0, -0.2, 0.25], [0, 1.2 * spike - 0.2, 0.25]], { g: 80 }) }] : []),
     ...slate('ll-sl', [0, 2.35, -0.6], [
       { text: `raw: ${f3(V.SAT.fear)} and ${f3(V.SAT.relief)}, room ${f3(V.SAT.room)}`, from: 1, to: 3 },

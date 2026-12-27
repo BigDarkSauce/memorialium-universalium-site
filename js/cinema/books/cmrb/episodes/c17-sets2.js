@@ -59,7 +59,7 @@ const bowls = set('bw', (l) => {
     'span counts chunks, not letters',
     'top-down to items: excitatory, larger',
     'for longer words (word length effect)',
-  ], { h: 0.16, from: 6 }));
+  ], { h: 0.16, from: 6 }).map((p) => ({ ...p, delay: -1.2 }))); // the last slate: solid soon after its shot starts, before the scene ends
   return out;
 }, (l, end) => [
   lab('tcp', 'if known chunks always won, no longer word could be learned', [-1.6, 2.95, 0.0], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 4.2, 4.8) }),
@@ -151,7 +151,7 @@ const runner = set('rn', (l) => {
     'item working memory',
     'item chunks',
     'acoustic features',
-  ], { h: 0.19, from: 1, to: 3 }));
+  ], { h: 0.19, from: 1, to: 3 }).map((p) => ({ ...p, delay: -1.2 }))); // readable for most of its caption
   out.push(...board('rn-ch', [3.8, 0.6, -0.4], [
     'learned lists: 123 and 145',
     `/1/ noise /3/: ${V.heardText(V.CW.noise3.heard)}`,

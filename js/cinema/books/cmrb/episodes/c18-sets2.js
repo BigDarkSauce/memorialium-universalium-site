@@ -3,7 +3,7 @@
  * simulate), twin cisterns under a tonic dial (dipole.js invertedU), the house seen from four doorways, and the hearth house the
  * hold continues (./c18-hold.js). Every printed number comes from ./c18-values.js.
  */
-import { set, lab, win, floor, FLOOR_Y, house, HX, plaque, balance, twin, dial, slate, curve, trace, clamp, clamp01, flame, integral, at } from './c18-kit.js';
+import { ownSet as set, lab, win, floor, FLOOR_Y, house, HX, plaque, plaqueOn, balanceHung as balance, twinOn as twin, dial, slateUp as slate, boardBehind, curve, trace, clamp, clamp01, flame, integral, at } from './c18-kit.js';
 import { threshold } from '../../../../core/cmrb/dipole.js';
 import { hearthPieces } from './c18-hold.js';
 import * as V from './c18-values.js';
@@ -18,8 +18,8 @@ const fearRelief = set('fr', (l) => {
   return [
     floor('fr-floor'),
     ...balance('fr-bal', 0, -0.9 * net, { L: 1.8, top: 0.4, weight: J > 0 ? 1 : 0, wRight: false }),
-    ...plaque('fr-pf', [-1.8, -1.55, 0.6], 'fear', { h: 0.22 }),
-    ...plaque('fr-pr', [1.8, -1.55, 0.6], 'relief', { h: 0.22 }),
+    ...plaqueOn('fr-pf', [-1.8, -1.55, 0.75], 'fear', { h: 0.22 }),
+    ...plaqueOn('fr-pr', [1.8, -1.55, 0.75], 'relief', { h: 0.22 }),
     ...slate('fr-sl', [0, 2.0, -0.7], [
       { text: `shock on:  fear ON = ${f3(V.DIP_STEADY.on)}`, from: 1 },
       { text: `shock off: relief rebound ${f3(V.DIP_STEADY.rebound)}`, from: 1 },
@@ -55,11 +55,12 @@ const tonicDial = set('td', (l) => {
   return [
     floor('td-floor'),
     ...twin('td', { y1: g.y1, y2: g.y2, net: on, a1: -2 * l * on, a2: 0 }),
-    ...dial('td-dial', [0, 0.72, 0.2], (I - 2) / 2, { r: 0.42 }),
-    { id: 'td-ax', kind: 'tubes', material: 'iron', channel: 1, paths: [[[mapI(0), mapON(0.85), -0.4], [mapI(0), mapON(0), -0.4], [mapI(4), mapON(0), -0.4]]], thick: 0.02, straight: true, g: 40, to: 3 },
-    curve('td-c', (x) => V.IU_CURVE(x, 1), { x0: 0, x1: 4, n: 60, map: (x, y) => [mapI(x), mapON(y), -0.38], material: 'brass', thick: 0.03, from: 1, to: 3 }),
-    { id: 'td-dot', kind: 'spheres', material: 'gold', channel: 3, radius: 0.08, points: V.IU_I.map((x, i) => [mapI(x), mapON(V.IU[i]), -0.3]), g: 30, from: 1, to: 3 },
-    ...slate('td-sl', [0, 2.05, -0.5], [
+    ...dial('td-dial', [0, 0.72, 0.1], (I - 2) / 2, { r: 0.42 }),
+    ...boardBehind('td-pb', { x: [-2.45, 2.45], y: [1.0, 2.75], z: -0.9, to: 3 }),
+    { id: 'td-ax', kind: 'tubes', material: 'iron', channel: 1, paths: [[[mapI(0), mapON(0.85), -0.82], [mapI(0), mapON(0), -0.82], [mapI(4), mapON(0), -0.82]]], thick: 0.02, straight: true, g: 40, to: 3 },
+    curve('td-c', (x) => V.IU_CURVE(x, 1), { x0: 0, x1: 4, n: 60, map: (x, y) => [mapI(x), mapON(y), -0.81], material: 'brass', thick: 0.03, from: 1, to: 3 }),
+    { id: 'td-dot', kind: 'spheres', material: 'gold', channel: 3, radius: 0.08, points: V.IU_I.map((x, i) => [mapI(x), mapON(V.IU[i]), -0.73]), g: 30, from: 1, to: 3 },
+    ...slate('td-sl', [0, 2.05, -0.9], [
       { text: `J =      ${V.IU_J.map((x) => String(x).padEnd(5)).join(' ')}` },
       ...V.IU_ROWS.map((r) => ({ text: `I = ${String(r.I).padEnd(4)} ${r.on.map(f3).join(' ')}` })),
     ], { h: 0.2, from: 3 }),
@@ -70,7 +71,7 @@ const tonicDial = set('td', (l) => {
   return [
     lab('I', `tonic I = ${V.f2(I)}  ·  phasic J = ${J}`, [0, 0.0, 0.6], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
     lab('on', `ON ${f3(V.IU_CURVE(I, J))}`, [-2.4, 0.45, 0.6], { tone: 'ember', size: 'sm', alpha: end(1.4) }),
-    lab('pk', 'peak at the threshold, I = 1', [mapI(1), mapON(0.58), -0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.6, 13.0) }),
+    lab('pk', 'peak at the threshold, I = 1', [mapI(1), mapON(0.58), -0.7], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.6, 13.0) }),
     lab('ur', 'underaroused: silent for small J, then outruns the rest', [0, -1.95, 1.4], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 16.8, 17.2) }),
     lab('cl', 'autism (Grossberg and Seidman 2006) · schizophrenia (Grossberg 2000)', [0, -1.95, 1.4], { tone: 'light', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
     lab('brk', 'one dial is not a disorder; water is kept, transmitter is made and lost', [0, -1.95, 1.4], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
@@ -80,7 +81,7 @@ const tonicDial = set('td', (l) => {
 // =============================================== four-doorways ===========================================================
 const DOORS = Object.freeze([
   { x: -5.4, z: 1.4, name: 'Damasio 1999' }, { x: 5.4, z: 1.4, name: 'Pessoa 2009' },
-  { x: -5.4, z: -1.0, name: 'LeDoux 2012' }, { x: 5.4, z: -1.0, name: 'MAVIN 1991' },
+  { x: -5.4, z: -1.3, name: 'LeDoux 2012' }, { x: 5.4, z: -1.3, name: 'MAVIN 1991' },
 ]);
 const fourDoorways = set('fd', (l) => {
   const flick = win(l, 17.4, 17.8, 18.4, 19.2);
@@ -108,7 +109,7 @@ const yourHearth = set('yh', (l) => [
   ...hearthPieces('yh', HOLD_STATE_AT(l)),
 ], (l, end) => [
   lab('fg', 'Figure and Ground', [0, 3.1, 0], { tone: 'gold', size: 'xs', alpha: win(l, 21.6, 22.2, 28.0, 28.6) }),
-  lab('next', 'next: c19, how prefrontal cortex works', [0, 2.6, 0.6], { tone: 'light', size: 'xs', alpha: end(25.8) }),
+  lab('next', 'next: how prefrontal cortex works, film nineteen', [0, 2.6, 0.6], { tone: 'light', size: 'xs', alpha: end(25.8) }),
 ]);
 
 export const SETS2 = Object.freeze({ 'fear-relief': fearRelief, 'tonic-dial': tonicDial, 'four-doorways': fourDoorways, 'your-hearth': yourHearth });

@@ -126,6 +126,8 @@ export function peakCells(x, level) {
   return out;
 }
 
+/** A run whose highest and lowest cells differ by no more than this part of x* is flat: its bumps are rounding or fading scatter. */
+const FLAT = 0.005;
 const gmCache = new Map();
 /**
  * Gierer-Meinhardt on n cells with no-flux ends (corrected inhibitor decay), from the flat state with seeded scatter
@@ -152,8 +154,9 @@ export function gmSimulate(o) {
     };
     const s = rk4(deriv, s0, dt, Math.round(T / dt));
     const x = s.slice(0, n); const y = s.slice(n);
-    const pk = peakCells(x, xs);
-    return Object.freeze({ x, y, peaks: pk, count: pk.length, max: Math.max(...x), min: Math.min(...x) });
+    const max = Math.max(...x); const min = Math.min(...x);
+    const pk = max - min > FLAT * xs ? peakCells(x, xs) : [];
+    return Object.freeze({ x, y, peaks: pk, count: pk.length, max, min });
   });
 }
 

@@ -9,7 +9,7 @@
  */
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { G, A } from '../palettes/kit.js';
-import { set, lab, win, floor, FLOOR_Y, slate, plaque, lantern, lock, seedling, curve, trace, cam, shots, clamp, clamp01, flame, cloud, trail } from './c18-kit.js';
+import { ownSet as set, lab, win, floor, FLOOR_Y, slateUp as slate, plaque, plaqueOn, lantern, lock, seedling, curve, trace, cam, shots, clamp, clamp01, flame, cloud, trail, boardBehind, hanger, FT, phonedPlay } from './c18-kit.js';
 import { sampleAt } from '../../../../core/cmrb/gate.js';
 import * as V from './c18-values.js';
 import { PROOFS as ALL } from './c18-rigor.js';
@@ -17,7 +17,15 @@ import { PROOFS as ALL } from './c18-rigor.js';
 const { f3 } = V;
 const INCENTIVE_ALONE = V.PAIR.z[0] * V.PAIR.after.v;
 
-export const PLAY = Object.freeze({
+/** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects (O), 's' the slate (S), or a named frame; each [look, span]
+ *  in world units, the slate letters at least 9 px high at 390 px (height x 390 / span). */
+const PHONE = {
+  'classical-conditioning': { O: [[2.8, -0.2, 0], 5.4], S: [[2.8, 0.6, -0.4], 5.4], plan: ['o', 'o', 'L', 's', 'o', 'o', 'L'], L: [[-2.6, -0.5, 0], 5.0] },
+  'secondary-conditioning': { O: [[-2.2, -0.2, 0], 5.4], S: [[3.0, 0.6, -0.3], 5.2], plan: ['o', 's', 's', 'o', 's', 'o', 'o'] },
+  'cogem-produces': { O: [[-2.8, 0.1, 0], 4.6], S: [[2.6, 1.85, -0.3], 4.8], plan: ['s', 'o', 'B', 'B', 'o', 'o', 'o'], B: [[2.8, -0.5, 0], 4.8] },
+  'polyvalent-orbitofrontal': { O: [[-2.4, -0.4, 0], 4.2], S: [[2.4, 1.0, -0.3], 5.8], plan: ['o', 'o', 's', 'o', 'o', 's', 'o'] },
+};
+export const PLAY = phonedPlay(PHONE, {
   id: 'c18d3',
   title: 'Conditioning data: timing, blocking, minimal prediction and Aplysia',
   scenes: [
@@ -121,19 +129,21 @@ const classical = set('cc', (l) => {
   const tNow = sweep * T; const usAt = isi;
   return [
     floor('cc-floor'),
-    { id: 'cc-ax', kind: 'tubes', material: 'iron', channel: 1, paths: [[[GX0, GY0 + GYH, 0], [GX0, GY0, 0], [GX0 + GXW, GY0, 0]]], thick: 0.02, straight: true, g: 40, from: 2 },
+    ...boardBehind('cc-gb', { x: [GX0 - 0.2, GX0 + GXW + 0.2], y: [GY0, GY0 + GYH + 0.15], z: -0.15, from: 2 }),
+    ...boardBehind('cc-tb', { x: [TX0 - 0.2, TX0 + TXW + 0.2], y: [TY0 - 0.3, TY0 + TYH + 0.1], z: 0.0 }),
+    { id: 'cc-ax', kind: 'tubes', material: 'iron', channel: 1, paths: [[[GX0, GY0 + GYH, -0.1], [GX0, GY0 + 0.025, -0.1], [GX0 + GXW, GY0 + 0.025, -0.1]]], thick: 0.02, straight: true, g: 40, from: 2 },
     ...V.ISI_X.map((x, i) => ({ id: `cc-b${i}`, kind: 'slab', material: 'brass', channel: 1, pos: [mapI(x, 0)[0], GY0 + (GYH * Math.max(0.02, V.ISI_Y[i])) / 2, 0], size: [0.18, GYH * Math.max(0.02, V.ISI_Y[i]), 0.16], g: 20, from: 2 })),
-    ...plaque('cc-xl', [GX0 + GXW / 2, GY0 - 0.25, 0.5], 'interval 0 · 0.25 · … · 1 · … · 6', { h: 0.13, from: 2 }),
+    ...plaqueOn('cc-xl', [GX0 + GXW / 2, GY0 - 0.25, 0.5], 'interval 0 · 0.25 · … · 1 · … · 6', { h: 0.13, from: 2 }),
     { id: 'cc-tax', kind: 'tubes', material: 'iron', channel: 1, paths: [[[TX0, TY0 + TYH * 0.95, 0.1], [TX0, TY0, 0.1], [TX0 + TXW, TY0, 0.1]]], thick: 0.02, straight: true, g: 40 },
     curve('cc-xc', (t) => sampleAt(run, 'xc', t), { x0: 0, x1: T, n: 60, map: mapT, material: 'brass', thick: 0.03 }),
     curve('cc-xu', (t) => sampleAt(run, 'xu', t), { x0: 0, x1: T, n: 60, map: mapT, material: 'chalk', thick: 0.03 }),
     { id: 'cc-trail', ...trail('sand', [mapT(0, -0.12), mapT(T, -0.12)], { g: 160, jitter: 0.04 }) },
     { id: 'cc-spark', ...flame(mapT(Math.min(tNow, 0.3), -0.1), { g: 220, h: 0.25, w: 0.07 }) },
     ...(tNow > usAt ? [{ id: 'cc-flash', ...flame(mapT(usAt, -0.1), { g: 220, h: 0.5, w: 0.18 }) }] : []),
-    ...slate('cc-sl', [0.4, 2.2, -0.4], [
+    ...slate('cc-sl', [2.8, 1.75, -0.5], [
       { text: `interval  0     0.5   1     2     4     6` },
       { text: `learning  ${[0, 2, 4, 7, 10, 12].map((i) => f3(V.ISI_Y[i])).join(' ')}` },
-    ], { h: 0.2, from: 3 }),
+    ], { h: 0.16, from: 3 }),
   ];
 }, (l, end) => {
   const [name, isi, run] = runOf(l);
@@ -148,12 +158,12 @@ const classical = set('cc', (l) => {
 
 // ---- secondary-conditioning: the city gate ------------------------------------------------------------------------------
 const GATE_X = -1.1;
-const msg = (id, x, z, r, mat, o = {}) => ({ id, kind: 'spheres', material: mat, channel: 3, radius: r, points: [[x, -1.6 + r, z]], g: 30, ...o });
+const msg = (id, x, z, r, mat, o = {}) => ({ id, kind: 'spheres', material: mat, channel: 3, radius: r, points: [[x, FT + r, z]], g: 30, ...o });
 const secondary = set('sc', (l) => {
   const phase = l < 4.6 ? 0 : l < 8.8 ? 1 : l < 13 ? 2 : l < 21.4 ? 3 : 4;
   const out = [
     floor('sc-floor'),
-    ...[-1.1, 1.1].map((x, i) => ({ id: `sc-pl${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#6a625a', pos: [GATE_X + x, -0.4, -0.4], size: [0.6, 3.0, 0.7], g: 70 })),
+    ...[-1.1, 1.1].map((x, i) => ({ id: `sc-pl${i}`, kind: 'slab', material: 'stone', channel: 1, tint: '#6a625a', pos: [GATE_X + x, -0.45, -0.4], size: [0.6, 2.9, 0.7], g: 70 })),
     { id: 'sc-lin', kind: 'slab', material: 'stone', channel: 1, tint: '#77706a', pos: [GATE_X, 1.2, -0.4], size: [2.9, 0.4, 0.75], g: 50 },
     { id: 'sc-grid', kind: 'grid', material: 'iron', channel: 2, pos: [GATE_X, -0.45, -0.4], xs: [-0.75, -0.45, -0.15, 0.15, 0.45, 0.75], ys: [-1.3, -0.6, 0.1, 0.8], thick: 0.035, g: 80, alpha: phase === 3 ? 1 : 0.35 },
   ];
@@ -186,14 +196,17 @@ const produces = set('cp', (l) => {
   return [
     floor('cp-floor'),
     { id: 'cp-pot', kind: 'bowl', material: 'iron', channel: 1, pos: [-2.6, -1.25, 0], radius: 1.0, depth: 0.6, g: 80 },
+    { id: 'cp-soil', kind: 'disc', material: 'stone', channel: 1, tint: '#3b2c22', pos: [-2.6, -1.43, 0], rot: [Math.PI / 2, 0, 0], radius: 0.86, thick: 0.06, g: 60 },
     ...seedling('cp-s1', -3.0, h1, { leaf: h1 / 1.2, pot: false, y0: -1.3 }),
     ...seedling('cp-s2', -2.2, h2, { leaf: h2 / 1.2, pot: false, y0: -1.3 }),
     ...lantern('cp-lamp', [-3.0, 1.5, 0.2], { fl: timing ? 0.6 : clamp01(d * 1.6) }),
+    ...hanger('cp-lamp-hg', [-3.0, 2.235, 0.2], { side: -1.0 }),
+    ...boardBehind('cp-pb', { x: [MX0 - 0.2, MX0 + MW + 0.2], y: [MY0 - 0.2, MY0 + MH * 0.75 + 0.1], z: 0.0, to: 5 }),
     { id: 'cp-ax', kind: 'tubes', material: 'iron', channel: 1, paths: [[[MX0, MY0 + MH * 0.75, 0.1], [MX0, MY0, 0.1], [MX0 + MW, MY0, 0.1]]], thick: 0.02, straight: true, g: 40, to: 5 },
     curve('cp-c1', (u) => sampleAt(V.BLOCK_RUN, 'x1', u), { x0: 0, x1: Math.max(0.05, t), n: 50, map: mapB, material: 'leaf', thick: 0.03, to: 5 }),
     curve('cp-c2', (u) => sampleAt(V.BLOCK_RUN, 'x2', u), { x0: 0, x1: Math.max(0.05, t), n: 50, map: mapB, material: 'chalk', thick: 0.03, to: 5 }),
     { id: 'cp-th', kind: 'bar', material: 'rust', channel: 1, a: mapB(0, V.BLOCK_THETA), b: mapB(12, V.BLOCK_THETA), thick: 0.012, g: 30, to: 5 },
-    ...slate('cp-sl', [2.8, 1.85, -0.3], [
+    ...slate('cp-sl', [2.6, 1.85, -0.3], [
       { text: '1. capacity shared (normalised)' },
       { text: '2. reinforcer amplifies itself' },
       { text: '3. so the other is pushed down' },
@@ -217,8 +230,9 @@ const polyvalentSet = set('po', (l) => {
   const out = [
     floor('po-floor'),
     ...lock('po-lk', [-2.4, -0.6, 0], both ? k1 : k1 * (l < 11 ? 1 : 0), both ? k2 : k2),
-    ...plaque('po-pk1', [-3.3, -1.6, 0.6], 'object', { h: 0.16, from: 2 }),
-    ...plaque('po-pk2', [-1.5, -1.6, 0.6], 'incentive', { h: 0.16, from: 2 }),
+    { id: 'po-lk-stand', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4540', pos: [-2.4, (-1.1 + FT) / 2, 0], size: [1.0, -1.1 - FT, 0.4], g: 40 },
+    ...plaqueOn('po-pk1', [-3.3, -1.6, 0.6], 'object', { h: 0.16, from: 2 }),
+    ...plaqueOn('po-pk2', [-1.5, -1.6, 0.6], 'incentive', { h: 0.16, from: 2 }),
     ...slate('po-sl', [2.4, 1.0, -0.3], [
       { text: `object alone:     ${f3(V.LOCK_CASES.object)} < 1.2`, from: 2 },
       { text: `incentive alone:  ${f3(INCENTIVE_ALONE)} < 1.2`, from: 2 },
