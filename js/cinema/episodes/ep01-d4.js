@@ -13,9 +13,11 @@
  * Built with the shared kit (js/cinema/dive-kit.js) and episode 1's parts (ep01-parts.js).
  */
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 import { miu } from '../../core/geb/index.js';
 import { allStrings, lengthsAfter, parents } from '../../core/geb/miu-dives-cinema.js';
-import { at, lab, set, board, tiles, cloud, trail, flame, win, every, ease } from './ep01-parts.js';
+import { at, lab, board, tiles, cloud, trail, flame, win, every, ease } from './ep01-parts.js';
+import { up, ledge, standSet as set } from './ep01-stand.js';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const UP5 = allStrings(5); const OWNED5 = UP5.filter((s) => miu.derivable(s)).length;
@@ -31,7 +33,7 @@ const tileX = (cx, n, i) => cx - ((n - 1) * STEP) / 2 + i * STEP;
 /** A brass frame around tiles i..j of a row of n tiles centred at c. */
 const frame = (c, n, i, j, { mat = 'brass', from, to, size = SIZE } = {}) => {
   const st = size + 0.06; const x0 = c[0] - ((n - 1) * st) / 2 + i * st - size / 2 - 0.07; const x1 = c[0] - ((n - 1) * st) / 2 + j * st + size / 2 + 0.07;
-  const y0 = c[1] - size / 2 - 0.08; const y1 = c[1] + size / 2 + 0.08; const z = c[2] + 0.18;
+  const y0 = c[1] - size / 2 - 0.08; const y1 = c[1] + size / 2 + 0.08; const z = c[2] + 0.11; // laid on the tiles' face
   return { kind: 'tubes', material: mat, channel: 2, paths: [[[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]]], thick: 0.035, g: 120, ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) };
 };
 const TABLE = { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [7.2, 0.3, 3.0], g: 260 };
@@ -41,13 +43,14 @@ function tileScene(l) {
   const push = l < 14 ? 0 : Math.sin(Math.PI * ease((l - 14.5) / 4)) * 1.3; // slides in, is pushed back out
   return [
     TABLE,
-    ...tiles([-1.5, 1.0, 0], 'MI'), ...tiles([1.5, 1.0, 0], 'IM'),
-    ...tiles([0, -0.5, 0], 'MU', { alpha: 0.55 }),
+    ...ledge(tiles([-1.5, 1.0, 0], 'MI')), ...ledge(tiles([1.5, 1.0, 0], 'IM')),
+    ...ledge(tiles([0, -0.5, 0], 'MU', { alpha: 0.55 })),
     frame([2.7, 2.3, -0.4], 1, 0, 0, { size: 0.5 }),
-    { kind: 'bar', material: 'iron', channel: 2, a: [2.7, 2.62, -0.4], b: [2.7, 2.95, -0.4], thick: 0.03, g: 20 },
+    // the frame called x stands on its own iron post
+    { id: 'tiles-xpost-rod', kind: 'bar', material: 'iron', channel: 2, a: [2.7, 1.97, -0.29], b: [2.7, -1.9, -0.29], thick: 0.03, g: 40 },
     { kind: 'text', text: 'x', pos: [2.7, 2.3, -0.15], height: 0.36, material: 'brass', channel: 3 },
-    ...tiles([3.6 - push, -0.5, 0.7], 'MIII', { size: 0.4, from: 1 }),
-    ...board([0, -1.45, 0.9], [`${fmt(UP5.length)} strings up to 5 letters · ${OWNED5} owned`], { h: 0.24, ink: 'gold', pad: 0.4, g: 160, from: 1 }),
+    ...ledge(tiles([3.6 - push, -0.5, 0.7], 'MIII', { size: 0.4, from: 1 })),
+    ...up(board([0, -1.45, 0.9], [`${fmt(UP5.length)} strings up to 5 letters · ${OWNED5} owned`], { h: 0.24, ink: 'gold', pad: 0.4, g: 160, from: 1 })),
   ];
 }
 
@@ -56,41 +59,42 @@ function frameScene() {
   return [
     TABLE,
     // shot 0: MIU, x = IU, gives MIUIU
-    ...tiles([0, 1.4, 0], 'MIU', { to: 1 }), frame([0, 1.4, 0], 3, 1, 2, { to: 1 }),
-    ...tiles([0, 0.1, 0], 'MIUIU', { to: 1 }), frame([0, 0.1, 0], 5, 1, 2, { to: 1 }), frame([0, 0.1, 0], 5, 3, 4, { to: 1 }),
+    ...ledge(tiles([0, 1.4, 0], 'MIU', { to: 1 })), frame([0, 1.4, 0], 3, 1, 2, { to: 1 }),
+    ...ledge(tiles([0, 0.1, 0], 'MIUIU', { to: 1 })), frame([0, 0.1, 0], 5, 1, 2, { to: 1 }), frame([0, 0.1, 0], 5, 3, 4, { to: 1 }),
     // shot 1: MII, x = II, gives MIIII
-    ...tiles([0, 1.4, 0], 'MII', { from: 1, to: 2 }), frame([0, 1.4, 0], 3, 1, 2, { from: 1, to: 2 }),
-    ...tiles([0, 0.1, 0], 'MIIII', { from: 1, to: 2 }), frame([0, 0.1, 0], 5, 1, 2, { from: 1, to: 2 }), frame([0, 0.1, 0], 5, 3, 4, { from: 1, to: 2 }),
+    ...ledge(tiles([0, 1.4, 0], 'MII', { from: 1, to: 2 })), frame([0, 1.4, 0], 3, 1, 2, { from: 1, to: 2 }),
+    ...ledge(tiles([0, 0.1, 0], 'MIIII', { from: 1, to: 2 })), frame([0, 0.1, 0], 5, 1, 2, { from: 1, to: 2 }), frame([0, 0.1, 0], 5, 3, 4, { from: 1, to: 2 }),
     // shot 2: a pane that quotes, and x refused as a tile
-    { kind: 'slab', material: 'glass', channel: 2, pos: [-1.3, 0.9, 0.0], size: [1.7, 1.1, 0.12], g: 160, from: 2 },
-    ...tiles([-1.3, 0.9, 0.3], 'MU', { from: 2 }),
-    ...board([1.5, 0.9, 0], ['M x I'], { h: 0.4, ink: 'chalk', pad: 0.4, g: 120, from: 2 }),
-    { kind: 'bar', material: 'chalk', channel: 2, a: [0.7, 0.5, 0.25], b: [2.3, 1.3, 0.25], thick: 0.03, g: 40, from: 2 },
+    ...up([{ kind: 'slab', material: 'glass', channel: 2, pos: [-1.3, 0.9, 0.0], size: [1.7, 1.1, 0.12], g: 160, from: 2 }]),
+    ...tiles([-1.3, 0.9, 0.15], 'MU', { from: 2 }),
+    ...up(board([1.5, 0.9, 0], ['M x I'], { h: 0.4, ink: 'chalk', pad: 0.4, g: 120, from: 2 })),
+    { kind: 'bar', material: 'chalk', channel: 2, a: [0.7, 0.5, 0.1], b: [2.3, 1.3, 0.1], thick: 0.03, g: 40, from: 2 },
   ];
 }
 
 // ---- scene 3: four acts -------------------------------------------------------------------------------------------------------
 const ST = { I: [-1.55, 0.95], II: [1.55, 0.95], III: [-1.55, -0.95], IV: [1.55, -0.95] };
 function acts() {
-  const res = (key, text, o = {}) => board([ST[key][0], ST[key][1] - 0.5, 0.6], [text], { h: 0.26, ink: 'gold', pad: 0.3, g: 100, ...o });
+  const res = (key, text, o = {}) => up(board([ST[key][0], ST[key][1] - 0.5, 0.6], [text], { h: 0.26, ink: 'gold', pad: 0.3, g: 100, ...o }));
+  const top = ST.I[1] - 0.5 + 0.285; // the face of a result plaque's top edge: what stands at a station rests on it
   return [
     TABLE,
-    ...tiles([0, 2.3, 0], 'MIIII', { size: 0.42, to: 1 }),
-    ...board([0, 2.3, 0], ['MU: rule I refuses · MUM → MUMUM · MU → MUU', 'UUU → U · MUUUIII → MUIII'], { h: 0.22, ink: 'gold', pad: 0.4, g: 200, from: 1 }),
+    ...ledge(tiles([0, 2.3, 0], 'MIIII', { size: 0.42, to: 1 })),
+    ...up(board([0, 2.3, 0], ['MU: rule I refuses · MUM → MUMUM · MU → MUU', 'UUU → U · MUUUIII → MUIII'], { h: 0.22, ink: 'gold', pad: 0.4, g: 200, from: 1 })),
     // rule I: a pebble bowl
-    { kind: 'bowl', material: 'brass', channel: 2, pos: [ST.I[0], ST.I[1] + 0.25, 0], radius: 0.45, depth: 0.25, g: 120 },
-    { kind: 'spheres', material: 'stone', channel: 1, points: [[ST.I[0], ST.I[1] + 0.12, 0]], radius: 0.14, g: 30 },
+    { kind: 'bowl', material: 'brass', channel: 2, pos: [ST.I[0], top + 0.25, 0.6], radius: 0.45, depth: 0.25, g: 120 },
+    { kind: 'spheres', material: 'stone', channel: 1, points: [[ST.I[0], top + 0.12, 0.6]], radius: 0.14, g: 30 },
     ...res('I', 'MIIIIU'),
     // rule II: a pane
-    { kind: 'slab', material: 'glass', channel: 2, pos: [ST.II[0], ST.II[1] + 0.25, 0], size: [1.0, 0.6, 0.08], g: 120 },
+    { kind: 'slab', material: 'glass', channel: 2, pos: [ST.II[0], top + 0.3, 0.6], size: [1.0, 0.6, 0.08], g: 120 },
     ...res('II', 'MIIIIIIII'),
     // rule III: a forge
-    { kind: 'disc', material: 'iron', channel: 2, pos: [ST.III[0], ST.III[1] + 0.05, 0], radius: 0.35, thick: 0.1, rot: [Math.PI / 2, 0, 0], g: 80 },
-    flame([ST.III[0], ST.III[1] + 0.1, 0], { g: 260, h: 0.5, w: 0.22 }),
+    { kind: 'disc', material: 'iron', channel: 2, pos: [ST.III[0], ST.III[1] - 0.5 + 0.285 + 0.05, 0.6], radius: 0.35, thick: 0.1, rot: [Math.PI / 2, 0, 0], g: 80 },
+    flame([ST.III[0], ST.III[1] - 0.5 + 0.285 + 0.1, 0.6], { g: 260, h: 0.5, w: 0.22 }),
     ...res('III', 'MUI · MIU'),
     // rule IV: an ash tray
-    { kind: 'bowl', material: 'iron', channel: 2, pos: [ST.IV[0], ST.IV[1] + 0.25, 0], radius: 0.45, depth: 0.2, g: 120 },
-    cloud('ash', [ST.IV[0], ST.IV[1] + 0.12, 0], [0.6, 0.08, 0.5], { g: 160 }),
+    { kind: 'bowl', material: 'iron', channel: 2, pos: [ST.IV[0], ST.IV[1] - 0.5 + 0.285 + 0.2, 0.6], radius: 0.45, depth: 0.2, g: 120 },
+    cloud('ash', [ST.IV[0], ST.IV[1] - 0.5 + 0.285 + 0.07, 0.6], [0.6, 0.08, 0.5], { g: 160 }),
     ...res('IV', 'no UU: nothing', { ink: 'chalk' }),
   ];
 }
@@ -102,15 +106,15 @@ function oneway(l) {
     TABLE,
     { kind: 'disc', material: 'iron', channel: 2, pos: [0, -1.82, 0], radius: 0.5, thick: 0.12, rot: [Math.PI / 2, 0, 0], g: 80, to: 2 },
     flame([0, -1.75, 0], { g: 320, h: 0.7, w: 0.3, to: 2 }),
-    ...tiles([1.8 - 1.8 * into, -1.2 + 0.0 * into, 0.1], 'U', { size: 0.45, to: 1, alpha: 1 - win(l, 4.2, 5.2) }),
-    ...board([0, 1.2, 0], ['MU  →  MIII ?'], { h: 0.4, ink: 'chalk', pad: 0.5, g: 140, from: 1, to: 2 }),
+    ...ledge(tiles([1.8 - 1.8 * into, -1.2 + 0.0 * into, 0.1], 'U', { size: 0.45, to: 1, alpha: 1 - win(l, 4.2, 5.2) })),
+    ...up(board([0, 1.2, 0], ['MU  →  MIII ?'], { h: 0.4, ink: 'chalk', pad: 0.5, g: 140, from: 1, to: 2 })),
     // the fan of successors of MIIII, and two windows that merge
-    ...tiles([-2.2, 0.9, 0], 'MIIII', { size: 0.34, from: 2 }),
+    ...ledge(tiles([-2.2, 0.9, 0], 'MIIII', { size: 0.34, from: 2 })),
     ...SUCC.flatMap((s, i) => [
       trail('light', [[-1.3, 0.9, 0], [0.1, 1.9 - i * 0.62, 0]], { g: 90, from: 2 }),
       { kind: 'text', text: s, pos: [0.25, 1.9 - i * 0.62, 0.1], height: 0.3, align: 'left', material: 'gold', channel: 3, from: 2 },
     ]),
-    ...board([0, -1.2, 0.4], ['MUUUIII: two windows', 'for rule IV, one MUIII'], { h: 0.24, ink: 'gold', pad: 0.4, g: 160, from: 2 }),
+    ...up(board([0, -1.2, 0.4], ['MUUUIII: two windows', 'for rule IV, one MUIII'], { h: 0.24, ink: 'gold', pad: 0.4, g: 160, from: 2 })),
   ];
 }
 
@@ -129,7 +133,7 @@ export const PLAY = Object.freeze({
         { at: 22.0, say: 'Running rule III backward, to make MIII from MU, is cheating.' },
         { at: 26.8, say: 'Where several rules apply, nothing chooses for you: play is an art.' },
       ],
-      camera: [at(1, [0, 1.0, 9.0], [0, 0.2, 0], 7.0), at(32, [0.3, 1.2, 9.2], [0.2, 0.1, 0], 7.2)],
+      camera: phonedAt([at(1, [0, 1.0, 9.0], [0, 0.2, 0], 7.0), at(32, [0.3, 1.2, 9.2], [0.2, 0.1, 0], 7.2)], [[0,[0.04,0.16,-0.02],7.01],[14.4,[0.2,0.14,-0.02],7.0]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.4 }, { at: 13.0, dur: 1.4, lift: 0.3 }],
     },
     {
@@ -143,7 +147,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'Quotation is a pane: it mentions a string without using it.' },
         { at: 26.6, say: 'x and quotes belong to our talk about the system.' },
       ],
-      camera: [at(1, [0, 0.9, 8.6], [0, 0.6, 0], 6.4), at(30, [0, 1.0, 8.8], [0, 0.6, 0], 6.6)],
+      camera: phonedAt([at(1, [0, 0.9, 8.6], [0, 0.6, 0], 6.4), at(30, [0, 1.0, 8.8], [0, 0.6, 0], 6.6)], [[0,[0.05,-0.2,0.05],6.41]]),
       shots: [{ at: 0.3, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 9.0, dur: 1.4, lift: 0.4 }, { at: 18.0, dur: 1.6, lift: 0.4 }],
     },
     {
@@ -157,7 +161,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'UUU gives U whichever pair goes; MUUUIII gives MUIII.' },
         { at: 27.0, say: 'Rule II reads the whole string; the others look through a window.' },
       ],
-      camera: [at(1, [0, 0.9, 9.0], [0, 0.5, 0], 6.8), at(32, [0, 1.0, 9.2], [0, 0.5, 0], 7.0)],
+      camera: phonedAt([at(1, [0, 0.9, 9.0], [0, 0.5, 0], 6.8), at(32, [0, 1.0, 9.2], [0, 0.5, 0], 7.0)], [[0,[0.04,0.22,0],6.81],[14.8,[-0.05,-0.43,0.08],6.91],[19.2,[-0.04,0.23,0.05],6.95]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.4 }, { at: 17.8, dur: 1.4, lift: 0.3 }],
     },
     {
@@ -171,7 +175,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'Windows that leave the same row merge into one string.' },
         { at: 27.0, say: 'Past two letters, length L allows at most L − 1 successors.' },
       ],
-      camera: [at(1, [0, 0.4, 8.0], [0, -0.6, 0], 6.0), at(16, [0, 0.8, 8.6], [0, 0.4, 0], 6.6), at(32, [0, 0.8, 8.8], [-0.2, 0.3, 0], 6.8)],
+      camera: phonedAt([at(1, [0, 0.4, 8.0], [0, -0.6, 0], 6.0), at(16, [0, 0.8, 8.6], [0, 0.4, 0], 6.6), at(32, [0, 0.8, 8.8], [-0.2, 0.3, 0], 6.8)], [[0,[0.05,-1.57,0.09],6.08],[6,[0.03,-1.24,0.06],6.32],[10.4,[0,-0.32,0.01],6.55],[14.8,[-0.09,-0.68,0.04],6.61],[19.2,[-0.11,-0.13,0.03],6.67]]),
       shots: [{ at: 0.3, dur: 2.0, lift: 0.4, stagger: 0.3 }, { at: 9.0, dur: 1.4, lift: 0.3 }, { at: 17.8, dur: 1.8, lift: 0.4, stagger: 0.3 }],
     },
   ],

@@ -18,6 +18,8 @@ import { createForms } from './ep01-forms.js';
 const DEFAULT_SIZE = 6;
 const HOLD = Object.freeze({ id: 'play', start: 'MI', goal: 'MUI', maxMoves: 10 });
 const HOLD_CAMERA = Object.freeze({ pos: [0, 1.0, 11.6], look: [0, 0.2, 0], fov: 42 });
+/** The hold's phone frame: the learner's string, whole, with room on both sides (js/core/cinema/phone.js phoneHoldView). */
+const holdPhone = (w) => ({ look: [0, 0.35, 0], span: Math.max(5.2, w + 3.2), weight: 1, hold: true });
 
 const fade = (local, a, b, c = Infinity, d = Infinity) => span(local, a, b) * (1 - span(local, c, d));
 
@@ -94,10 +96,13 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     if (scene.id === 'axiom') {
       const s = F.slabOf('MI'); const solid = solidity(local, 4.0, scene.dur + 0.05);
       out.push({ id: 'tablet', kind: 'slab', material: 'stone', channel: 2, solid, pos: s.pos, size: s.size });
+      // the tablet stands on two granite posts near its ends, set into the sand; the middle stays clear for the axiom's line
+      const foot = s.pos[1] - s.size[1] / 2; const FLOOR_Y = -1.9;
+      for (const k of [-1, 1]) out.push({ id: `tablet-post${k < 0 ? 'L' : 'R'}`, kind: 'slab', material: 'stone', channel: 2, solid, pos: [k * s.size[0] * 0.38, (FLOOR_Y + foot) / 2, s.pos[2]], size: [s.size[0] * 0.12, foot - FLOOR_Y, s.size[2] * 1.4] });
       // The axiom cut in gold into the granite: the letters' grains settle, then the cut letters read crisp.
       out.push({ id: 'axiom-text', kind: 'text', material: 'gold', channel: 2, solid, text: 'MI', font: 'serif', pos: [0, F.LETTER_Y, -0.24], height: F.HEIGHT * 0.95 });
     }
-    if (scene.id === 'threads') out.push({ id: 'roots', kind: 'tubes', material: 'root', channel: 3, solid: solidity(local, 21.6, scene.dur + 0.4), paths: F.rootPaths(4), thick: 0.035 });
+    if (scene.id === 'threads') out.push({ id: 'roots', kind: 'tubes', material: 'root', channel: 3, solid: solidity(local, 21.6, scene.dur + 0.4), paths: F.rootPaths(4), thick: 0.035, float: 'the derivation tree drawn as roots in the air: a diagram of moves, not a plant in soil' });
     if (scene.id === 'embers') out.push({ id: 'sieve', kind: 'grid', material: 'iron', channel: 2, solid: solidity(local, 3.4, scene.dur - 0.6), xs: F.SIEVE_XS, ys: F.SIEVE_YS, z: -0.45, thick: 0.035 });
     return out;
   }
@@ -123,7 +128,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     return {
       from: F.get(F.stringKey(prevS)), to: F.get(F.stringKey(s)), fromKey: F.stringKey(prevS), toKey: F.stringKey(s),
       mix, lift: 0.9, stagger: 0.3, jitter: 1, time, size: DEFAULT_SIZE, glow: 1,
-      camera: { ...drift(HOLD_CAMERA, time, 0.6), span: Math.max(10.5, w + 2.5) },
+      camera: { ...drift(HOLD_CAMERA, time, 0.6), span: Math.max(10.5, w + 2.5), phone: holdPhone(w) },
       labels: [],
     };
   }

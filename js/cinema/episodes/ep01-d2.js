@@ -17,6 +17,22 @@ import { makeDive, P, part, indexOf } from '../dive-kit.js';
 import { miu, pq } from '../../core/geb/index.js';
 import { walk, CANDIDATES, invariantChecks, survivors, allStrings, firstLetter, sieveOfThrees, sieveStats, pqBackward, ancestorLayers } from '../../core/geb/miu-dives-cinema.js';
 import { at, lab, set, board, tiles, cloud, trail, win, every } from './ep01-parts.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js';
+
+// ---- standing pieces --------------------------------------------------------------------------------------------------------
+const FLOOR_Y = -1.9;
+/** A board (ep01-parts) with its own ids: `${id}-face` and `${id}-line${i}`. */
+const named = (id, pieces) => { let k = 0; return pieces.map((p) => ({ ...p, id: p.kind === 'text' ? `${id}-line${k++}` : `${id}-face` })); };
+/** Two wooden legs behind a board, from its middle down to the floor, splayed back as an easel's: what holds a hanging board up. */
+function legs(id, face, { floorY = FLOOR_Y, spread = 0.36, rake = 0.22 } = {}) {
+  const { pos, size } = face; const back = pos[2] - size[2] / 2 - 0.035; const t = {};
+  for (const k of ['from', 'to', 'alpha']) if (face[k] !== undefined) t[k] = face[k];
+  return [-1, 1].map((k) => ({ id: `${id}-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'wood', channel: 1, a: [pos[0] + k * size[0] * spread, pos[1], back], b: [pos[0] + k * size[0] * (spread + 0.05), floorY, back - rake], thick: 0.035, g: 16, ...t }));
+}
+/** A board standing on an easel's legs. */
+const easel = (id, pos, lines, o = {}) => { const b = named(id, board(pos, lines, o)); return [...b, ...legs(id, b[0], o)]; };
+/** Camera keys with a phone frame per caption ([[t, look, span], ...]), the frame arriving when its subject has appeared. */
+const cam = (keys, frames) => phonedAt(keys, frames);
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const WALK = walk(7, 1000);
@@ -39,19 +55,21 @@ function dial(l) {
   const v = miu.countI(WALK[stepAt(l)]) % 3; const a = ANG[v]; const r = 0.78;
   const onPos = (k, rr) => [DIAL[0] + rr * Math.cos(ANG[k]), DIAL[1] + rr * Math.sin(ANG[k]), 0.2];
   return [
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [7.6, 0.3, 2.6], g: 260 },
+    { id: 'dial-floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [7.6, 0.3, 2.6], g: 260 },
     // the glass case of strings, its strings on a stone shelf inside
-    { kind: 'slab', material: 'glass', channel: 2, pos: [-1.75, 0.05, -0.1], size: [2.4, 3.6, 1.0], g: 260 },
+    { id: 'dial-case-glass', kind: 'slab', material: 'glass', channel: 2, pos: [-1.75, 0.05, -0.1], size: [2.4, 3.6, 1.0], g: 260 },
     ...['MI', 'MII', 'MIIII', 'MUI', 'MUIU'].map((s, i) => ({ kind: 'text', text: s, pos: [-1.75, 1.3 - i * 0.58, 0.48], height: 0.34, material: 'gold', channel: 3 })),
-    // the dial: a brass face, three positions, a pointer, lamps
-    { kind: 'disc', material: 'iron', channel: 2, pos: DIAL, radius: 1.12, thick: 0.18, g: 300 },
-    { kind: 'disc', material: 'brass', channel: 2, pos: [DIAL[0], DIAL[1], -0.1], radius: 1.26, thick: 0.12, g: 140 },
+    // the dial: a brass face, three positions, a pointer; it is held up by an iron post behind it, clear of the second case
+    { id: 'dial-meter-face', kind: 'disc', material: 'iron', channel: 2, pos: DIAL, radius: 1.12, thick: 0.18, g: 300 },
+    { id: 'dial-meter-back', kind: 'disc', material: 'brass', channel: 2, pos: [DIAL[0], DIAL[1], -0.1], radius: 1.26, thick: 0.12, g: 140 },
     ...[0, 1, 2].map((k) => ({ kind: 'text', text: String(k), pos: onPos(k, 0.8), height: 0.38, material: k === 0 ? 'stone' : 'gold', channel: 3 })),
-    { kind: 'bar', material: 'brass', channel: 2, a: [DIAL[0], DIAL[1], 0.16], b: [DIAL[0] + r * 0.72 * Math.cos(a), DIAL[1] + r * 0.72 * Math.sin(a), 0.16], thick: 0.05, g: 60 },
-    { kind: 'spheres', material: 'brass', channel: 2, points: [[DIAL[0], DIAL[1], 0.16]], radius: 0.1, g: 30 },
+    { id: 'dial-meter-hand', kind: 'bar', material: 'brass', channel: 2, a: [DIAL[0], DIAL[1], 0.16], b: [DIAL[0] + r * 0.72 * Math.cos(a), DIAL[1] + r * 0.72 * Math.sin(a), 0.16], thick: 0.05, g: 60 },
+    { id: 'dial-meter-hub', kind: 'spheres', material: 'brass', channel: 2, points: [[DIAL[0], DIAL[1], 0.16]], radius: 0.1, g: 30 },
+    { id: 'dial-meter-post', kind: 'bar', material: 'iron', channel: 1, a: [DIAL[0], FLOOR_Y, -0.66], b: [DIAL[0], DIAL[1], -0.66], thick: 0.06, g: 50 },
+    { id: 'dial-meter-arm', kind: 'bar', material: 'iron', channel: 1, a: [DIAL[0], DIAL[1], -0.66], b: [DIAL[0], DIAL[1], -0.16], thick: 0.06, g: 20 },
     // the second case: a statement about strings, held as a string of another system
-    ...board([1.7, -1.25, 0.1], ['count of I', 'mod 3 is never 0'], { h: 0.24, mat: 'stone', ink: 'chalk', pad: 0.4, g: 160, from: 1 }),
-    { kind: 'slab', material: 'glass', channel: 2, pos: [1.7, -1.25, -0.05], size: [2.6, 1.15, 0.8], g: 140, from: 1 },
+    ...named('dial-case2', board([1.7, -1.25, 0.1], ['count of I', 'mod 3 is never 0'], { h: 0.24, mat: 'stone', ink: 'chalk', pad: 0.4, g: 160, from: 1 })),
+    { id: 'dial-case2-glass', kind: 'slab', material: 'glass', channel: 2, pos: [1.7, -1.25, -0.05], size: [2.6, 1.15, 0.8], g: 140, from: 1 },
   ];
 }
 
@@ -71,7 +89,7 @@ function sieve(l) {
   const shown = Math.max(0, Math.min(LISTED.length, Math.floor((l - 2) / 1.4)));
   const muY = l < 22 ? drop(13.5, 2.3, SIEVE_AT[1] + 0.05, 0.8) : drop(22.5, SIEVE_AT[1] + 0.05, -0.95, 0.7);
   return [
-    { kind: 'slab', material: 'stone', channel: 1, pos: [1.6, -2.05, 0], size: [3.6, 0.3, 2.6], g: 200 },
+    { id: 'sieve-floor', kind: 'slab', material: 'stone', channel: 1, pos: [1.6, -2.05, 0], size: [3.6, 0.3, 2.6], g: 200 },
     { kind: 'water', material: 'water', channel: 2, pos: [-1.9, -1.9, 0.3], radius: 1.6, g: 360 },
     { kind: 'tubes', material: 'thread', channel: 2, paths: NET, thick: 0.025, g: 300 },
     ...LISTED.map((s, i) => ({ kind: 'text', text: s, pos: [-1.9, -0.25 + i * 0.42, 0.35], height: 0.32, material: 'gold', channel: 3, to: 2, alpha: i < shown ? 1 : 0 })),
@@ -79,11 +97,11 @@ function sieve(l) {
     { kind: 'bowl', material: 'iron', channel: 2, pos: SIEVE_AT, radius: 0.95, depth: 0.45, g: 260 },
     { kind: 'bar', material: 'iron', channel: 2, a: [SIEVE_AT[0] - 0.85, SIEVE_AT[1] - 0.2, 0], b: [SIEVE_AT[0] - 0.85, -1.9, 0], thick: 0.05, g: 40 },
     { kind: 'bar', material: 'iron', channel: 2, a: [SIEVE_AT[0] + 0.85, SIEVE_AT[1] - 0.2, 0], b: [SIEVE_AT[0] + 0.85, -1.9, 0], thick: 0.05, g: 40 },
-    ...board([0.95, -1.5, 0.7], ['yes'], { h: 0.26, mat: 'stone', ink: 'gold', pad: 0.3, g: 80 }),
-    ...board([2.3, -1.5, 0.7], ['no'], { h: 0.26, mat: 'stone', ink: 'chalk', pad: 0.3, g: 80 }),
+    ...named('sieve-yes-tray', board([0.88, -1.5, 0.7], ['yes'], { h: 0.26, mat: 'stone', ink: 'gold', pad: 0.3, g: 80 })),
+    ...named('sieve-no-tray', board([2.4, -1.5, 0.7], ['no'], { h: 0.26, mat: 'stone', ink: 'chalk', pad: 0.3, g: 80 })),
     { kind: 'text', text: 'MU', pos: [l < 22 ? -1.9 + 3.5 * Math.min(1, Math.max(0, (l - 13) / 0.5)) : 2.0, muY, 0.9], height: 0.34, material: 'gold', channel: 3, from: 1 },
     { kind: 'text', text: 'UIM', pos: [2.7, drop(14.5, 2.3, -1.0, 0.9), 0.9], height: 0.3, material: 'chalk', channel: 3, from: 1 },
-    ...board([0, 2.4, 0], [`${fmt(SIEVE.total)} strings up to 7 letters`, `first letter: ${fmt(SIEVE.maybeNonTheorems)} non-theorems pass`, `threes: ${SIEVE.theorems} yes, 0 wrong`], { h: 0.24, ink: 'gold', pad: 0.4, g: 260, from: 2 }),
+    ...easel('sieve-tally', [0, 2.4, 0], [`${fmt(SIEVE.total)} strings up to 7 letters`, `first letter: ${fmt(SIEVE.maybeNonTheorems)} non-theorems pass`, `threes: ${SIEVE.theorems} yes, 0 wrong`], { h: 0.24, ink: 'gold', pad: 0.4, g: 260, from: 2 }),
   ];
 }
 
@@ -92,17 +110,20 @@ function gate(l) {
   const pass = Math.min(1, Math.max(0, (l - 2.5) / 2.5));
   const pqLines = ['--p---q-----', '--p--q----', '--p-q---'];
   return [
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [7.6, 0.3, 2.6], g: 240 },
+    { id: 'axioms-floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [7.6, 0.3, 2.6], g: 240 },
     // the gate: two posts and a lintel
-    { kind: 'bar', material: 'iron', channel: 2, a: [-0.9, -1.9, 0], b: [-0.9, 1.0, 0], thick: 0.09, g: 60, to: 1 },
-    { kind: 'bar', material: 'iron', channel: 2, a: [0.9, -1.9, 0], b: [0.9, 1.0, 0], thick: 0.09, g: 60, to: 1 },
-    { kind: 'bar', material: 'iron', channel: 2, a: [-1.0, 1.0, 0], b: [1.0, 1.0, 0], thick: 0.09, g: 60, to: 1 },
-    ...tiles([-2.8 + 2.8 * pass, -0.6, 0.3], 'MI', { size: 0.5, to: 1 }),
-    ...tiles([-2.6, 0.5, 0.3], 'MU', { size: 0.42, to: 1, alpha: 1 - win(l, 7.5, 8.5) }),
-    ...board([0, 2.1, 0], ['first line: is it an axiom?', 'MI: yes   ·   MU: no'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, to: 1 }),
-    // backward: pq shrinks to a verdict, MIU spreads
-    ...pqLines.flatMap((s, i) => board([-1.75, 1.3 - i * 0.95, 0], [s], { h: 0.28, mat: i === 2 ? 'iron' : 'stone', ink: 'gold', pad: 0.3, w: 3.0 - i * 0.35, g: 120, from: 1 })),
-    ...ANC.map((a, i) => ({ kind: 'slab', material: 'iron', channel: 2, pos: [1.75, -1.6 + i * 0.62, 0], size: [0.5 + Math.log10(a.count) * 0.75, 0.42, 0.4], g: 80, from: 1 })),
+    { id: 'axioms-gate-postL', kind: 'bar', material: 'iron', channel: 2, a: [-0.9, -1.9, 0], b: [-0.9, 1.0, 0], thick: 0.09, g: 60, to: 1 },
+    { id: 'axioms-gate-postR', kind: 'bar', material: 'iron', channel: 2, a: [0.9, -1.9, 0], b: [0.9, 1.0, 0], thick: 0.09, g: 60, to: 1 },
+    { id: 'axioms-gate-lintel', kind: 'bar', material: 'iron', channel: 2, a: [-1.0, 1.0, 0], b: [1.0, 1.0, 0], thick: 0.09, g: 60, to: 1 },
+    // the strings walk on the floor: MI through the gate, MU waiting beside it
+    ...tiles([-2.8 + 2.8 * pass, FLOOR_Y + 0.25, 0.3], 'MI', { size: 0.5, to: 1 }).map((p, i) => ({ ...p, id: `axioms-mi-tile${i}` })),
+    ...tiles([-2.6, FLOOR_Y + 0.21, 0.3], 'MU', { size: 0.42, to: 1, alpha: 1 - win(l, 7.5, 8.5) }).map((p, i) => ({ ...p, id: `axioms-mu-tile${i}` })),
+    ...easel('axioms-test', [0, 2.1, 0], ['first line: is it an axiom?', 'MI: yes   ·   MU: no'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, to: 1 }),
+    // backward: pq shrinks to a verdict, MIU spreads; the three pq boards hang on one easel, the ancestor bars on a spindle
+    ...pqLines.flatMap((s, i) => named(`axioms-pq${i}`, board([-1.75, 1.3 - i * 0.95, 0], [s], { h: 0.28, mat: i === 2 ? 'iron' : 'stone', ink: 'gold', pad: 0.3, w: 3.0 - i * 0.35, g: 120, from: 1 }))),
+    ...legs('axioms-pq', { pos: [-1.75, 1.3, 0], size: [2.6, 0.6, 0.14], from: 1 }, { rake: 0 }),
+    ...ANC.map((a, i) => ({ id: `axioms-anc-bar${i}`, kind: 'slab', material: 'iron', channel: 2, pos: [1.75, -1.6 + i * 0.62, 0], size: [0.5 + Math.log10(a.count) * 0.75, 0.42, 0.4], g: 80, from: 1 })),
+    { id: 'axioms-anc-spindle', kind: 'bar', material: 'wood', channel: 1, a: [1.75, FLOOR_Y, -0.235], b: [1.75, -1.6 + (ANC.length - 1) * 0.62, -0.235], thick: 0.035, g: 30, from: 1 },
     ...ANC.map((a, i) => ({ kind: 'text', text: `${fmt(a.count)} · ${a.longest}`, pos: [1.75, -1.6 + i * 0.62, 0.3], height: 0.24, material: 'gold', channel: 3, from: 1 })),
   ];
 }
@@ -124,7 +145,7 @@ function stones(l) {
   return [
     { kind: 'water', material: 'water', channel: 2, pos: [0, -1.9, 0.6], radius: 4.4, g: 420 },
     ...route, ...hops, ...two, ...sunk,
-    ...board([0.8, 0.6, -2.0], ['MUUIU: 8 steps,', 'through 9-letter strings'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, from: 2, alpha: win(l, 22, 23) }),
+    ...easel('stones-note', [0.8, 0.6, -2.0], ['MUUIU: 8 steps,', 'through 9-letter strings'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, from: 2, alpha: win(l, 22, 23) }),
   ];
 }
 
@@ -145,7 +166,7 @@ export const PLAY = Object.freeze({
         { at: 27.6, say: 'The dial is no string: it stands outside the case.' },
         { at: 31.0, say: 'Another system, about strings, could hold it as a theorem.' },
       ],
-      camera: [at(1, [0, 0.5, 9.6], [0, 0.1, 0], 7.0), at(17, [0.5, 0.5, 9.0], [0.6, 0.3, 0], 7.0), at(34, [0, 0.3, 9.6], [0, -0.1, 0], 7.0)],
+      camera: cam([at(1, [0, 0.5, 9.6], [0, 0.1, 0], 7.0), at(17, [0.5, 0.5, 9.0], [0.6, 0.3, 0], 7.0), at(34, [0, 0.3, 9.6], [0, -0.1, 0], 7.0)], [[0, [-1.75, 0.1, 0], 3.6], [4.6, [1.7, 0.6, 0], 3.8], [18.0, [0, 0.3, 0], 6.8]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.6, stagger: 0.4 }, { at: 26.8, dur: 1.4, lift: 0.3, stagger: 0.3 }],
     },
     {
@@ -159,7 +180,7 @@ export const PLAY = Object.freeze({
         { at: 24.0, say: 'Listing a set is weaker than deciding it.' },
         { at: 27.6, say: 'Rules define theorems implicitly; a sieve makes that concrete.' },
       ],
-      camera: [at(1, [-0.4, 0.6, 9.6], [-0.4, 0.2, 0], 7.4), at(14, [0.6, 0.6, 9.2], [0.8, 0.2, 0], 7.4), at(32, [0, 0.9, 9.8], [0, 0.6, 0], 7.4)],
+      camera: cam([at(1, [-0.4, 0.6, 9.6], [-0.4, 0.2, 0], 7.4), at(14, [0.6, 0.6, 9.2], [0.8, 0.2, 0], 7.4), at(32, [0, 0.9, 9.8], [0, 0.6, 0], 7.4)], [[0, [-2.1, 0.3, 0.3], 4.2], [10.4, [0.2, 0.2, 0.3], 6.6], [19.4, [0, 0.5, 0.2], 6.6]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.6, stagger: 0.4 }, { at: 12.6, dur: 0.8, lift: 0.2 }, { at: 19.0, dur: 1.4, lift: 0.3 }],
     },
     {
@@ -173,7 +194,7 @@ export const PLAY = Object.freeze({
         { at: 23.4, say: `MIU rules also shorten: backward from MUIU, ${fmt(ANC.at(-1).count)} ancestors in five steps.` },
         { at: 28.0, say: 'Mixed rules alone do not forbid a test: the count still decides.' },
       ],
-      camera: [at(1, [0, 0.4, 9.4], [0, 0.0, 0], 7.2), at(14, [0, 0.4, 9.4], [0, 0.0, 0], 7.2), at(32, [0.3, 0.5, 9.8], [0.2, 0.0, 0], 7.2)],
+      camera: cam([at(1, [0, 0.4, 9.4], [0, 0.0, 0], 7.2), at(14, [0, 0.4, 9.4], [0, 0.0, 0], 7.2), at(32, [0.3, 0.5, 9.8], [0.2, 0.0, 0], 7.2)], [[0, [-0.3, 0.2, 0.2], 5.8], [14.0, [0, 0.2, 0], 7.2]]),
       shots: [{ at: 0.3, dur: 2.2, lift: 0.6, stagger: 0.4 }, { at: 13.6, dur: 1.8, lift: 0.4, stagger: 0.3 }],
     },
     {
@@ -187,7 +208,7 @@ export const PLAY = Object.freeze({
         { at: 24.6, say: 'MU passes both; only the count of I sinks it.' },
         { at: 28.4, say: 'And MUUIU needs eight steps through longer strings.' },
       ],
-      camera: [at(1, [0, 2.6, 8.4], [0, -1.0, 0.2], 6.4), at(16, [-0.8, 3.0, 8.0], [-0.6, -1.0, -0.2], 6.4), at(32, [0.4, 3.2, 8.6], [0.2, -0.8, 0.6], 6.4)],
+      camera: cam([at(1, [0, 2.6, 8.4], [0, -1.0, 0.2], 6.4), at(16, [-0.8, 3.0, 8.0], [-0.6, -1.0, -0.2], 6.4), at(32, [0.4, 3.2, 8.6], [0.2, -0.8, 0.6], 6.4)], [[0, [0, -0.9, -0.2], 7.0]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.6, stagger: 0.4 }, { at: 10.2, dur: 1.4, lift: 0.3 }, { at: 19.6, dur: 1.6, lift: 0.3 }],
     },
   ],

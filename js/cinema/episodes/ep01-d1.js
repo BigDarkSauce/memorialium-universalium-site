@@ -13,6 +13,8 @@ import { PALETTES } from '../palettes.js';
 import { PROOFS as ALL } from '../rigor.js';
 
 const FRONT = (z = 9.6, y = 0.9, x = 0) => ({ pos: [x, y, z], look: [0, 0.3, 0] });
+/** What a phone (390 px) shows at each key (js/core/cinema/phone.js): the key's own centre, at most `cap` world units across. */
+const ph = (keys, cap = 9) => keys.map((k) => ({ ...k, phone: { look: k.look, span: Math.min(k.span, cap) } }));
 // Strings the search reaches, each with a count of I that leaves 1 or 2 (computed below, shown with its move count).
 const REACHED = Object.freeze(['MUI', 'MIIUII', 'MUUIIII', 'MIUUIU']);
 
@@ -27,7 +29,7 @@ export const PLAY = Object.freeze({
         { at: 5.6, say: 'But is every other string a theorem?' },
         { at: 10.4, say: 'If so, the count would decide every case.' },
       ],
-      camera: [{ at: 0, pos: [1.0, 10.5, 21.5], look: [0, 1.2, 0], span: 28 }, { at: 16, pos: [-3.5, 9.5, 23], look: [0, 1.0, 0], span: 28 }],
+      camera: ph([{ at: 0, pos: [1.0, 10.5, 21.5], look: [0, 1.2, 0], span: 28 }, { at: 16, pos: [-3.5, 9.5, 23], look: [0, 1.0, 0], span: 28 }], 30),
       shots: [{ at: 0, key: 'field:6', dur: 0, size: 12 }, { at: 0.2, key: 'field:6', dur: 0.1, size: 12 }],
     },
     {
@@ -38,7 +40,7 @@ export const PLAY = Object.freeze({
         { at: 13.0, say: 'Every such string up to seven letters: all 84 reached.' },
         { at: 20.6, say: 'And not one string whose count leaves nothing.' },
       ],
-      camera: [{ at: 3, ...FRONT(10.4), span: 10 }, { at: 28, ...FRONT(10.8, 1.0, 0.4), span: 10.5 }],
+      camera: ph([{ at: 3, ...FRONT(10.4), span: 10 }, { at: 28, ...FRONT(10.8, 1.0, 0.4), span: 10.5 }]),
       shots: REACHED.map((s, i) => ({ at: 0.6 + i * 6.4, key: `str:${s}`, dur: 2.6, lift: 0.9, stagger: 0.45, size: 6 })),
     },
     {
@@ -48,7 +50,7 @@ export const PLAY = Object.freeze({
         { at: 6.0, say: 'Remainder one or two: a theorem. Remainder zero: never.' },
         { at: 12.0, say: 'A test that always ends and is right is a decision procedure.', concept: 'decision procedure' },
       ],
-      camera: [{ at: 4, pos: [0.4, 2.2, 13.5], look: [-0.3, 0.7, 0], span: 9 }, { at: 18, pos: [-0.6, 1.6, 12.4], look: [-0.3, 0.6, 0], span: 9 }],
+      camera: ph([{ at: 4, pos: [0.4, 2.2, 13.5], look: [-0.3, 0.7, 0], span: 9 }, { at: 18, pos: [-0.6, 1.6, 12.4], look: [-0.3, 0.6, 0], span: 9 }]),
       shots: [{ at: 0.6, key: 'ember:5', dur: 2.6, stagger: 0.5, lift: 1.2, size: 6 }, { at: 8.0, key: 'ember:7', dur: 2.0, lift: 1.0 }],
     },
     {
@@ -58,7 +60,7 @@ export const PLAY = Object.freeze({
         { at: 5.0, say: 'Not because nobody searched long enough: the count forbids it.' },
         { at: 9.6, who: 'Ground', say: 'Outside the game, one number settles what no game can.' },
       ],
-      camera: [{ at: 3, ...FRONT(9.0, 0.6), span: 6 }, { at: 14, pos: [-0.6, 0.5, 8.2], look: [0, 0.3, 0], span: 6 }],
+      camera: ph([{ at: 3, ...FRONT(9.0, 0.6), span: 6 }, { at: 14, pos: [-0.6, 0.5, 8.2], look: [0, 0.3, 0], span: 6 }]),
       shots: [{ at: 0.6, key: 'shadow', dur: 2.8, lift: 0.8, stagger: 0.45 }],
     },
   ],

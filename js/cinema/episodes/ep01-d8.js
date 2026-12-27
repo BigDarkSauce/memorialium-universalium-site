@@ -16,9 +16,11 @@
  * Built with the shared kit (js/cinema/dive-kit.js) and episode 1's parts (ep01-parts.js).
  */
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 import { catchPoint, legs, runners, halfway, left, FIGURES, EDGES, sameLevel, levelOf, TURNS, line, imitation, bestOffset } from '../../core/geb/zeno-cinema.js';
 import { miu } from '../../core/geb/index.js';
-import { at, lab, set, board, tiles, cloud, trail, flame, win, every } from './ep01-parts.js';
+import { at, lab, board, tiles, cloud, trail, flame, win, every } from './ep01-parts.js';
+import { up, ledge, standSet as set } from './ep01-stand.js';
 
 const FLOOR = -1.9;
 // ---- the numbers ------------------------------------------------------------------------------------------------------
@@ -31,21 +33,23 @@ const BEST = bestOffset(2, 3);
 
 // ---- scene 1: the runway ---------------------------------------------------------------------------------------------------
 const RX = (rod) => -3.6 + rod * 0.6;
+const TOP = -1.49; // the runway's face; it is built up from the floor
+const RUNWAY = (x, w) => ({ kind: 'slab', material: 'stone', channel: 1, pos: [x, (TOP + FLOOR) / 2, 0], size: [w, TOP - FLOOR, 1.2], g: 300 });
 const tAt = (l) => Math.max(0, (l - 3) * 0.12); // race time in units: the slow runner's rods
 function runway(l) {
   const t = Math.min(tAt(l), 1.6); const p = runners(R, H, t);
   return [
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0.3, -1.6, 0], size: [8.4, 0.22, 1.2], g: 300 },
+    RUNWAY(0.3, 8.4),
     ...LEGS.map(([a, b], i) => ({ kind: 'bar', material: 'chalk', channel: 2, a: [RX(Number(a) / Number(b)), -1.47, -0.5], b: [RX(Number(a) / Number(b)), -1.47, 0.5], thick: 0.025 * (1 - i * 0.15), g: 30 })),
     { kind: 'bar', material: 'iron', channel: 2, a: [RX(MEET), -1.5, -0.55], b: [RX(MEET), -0.3, -0.55], thick: 0.03, g: 30 },
-    { kind: 'slab', material: 'wax', tint: '#b23a2a', channel: 2, pos: [RX(MEET) + 0.25, -0.5, -0.55], size: [0.5, 0.32, 0.03], g: 30 },
+    { kind: 'slab', material: 'wax', tint: '#b23a2a', channel: 2, pos: [RX(MEET) + 0.285, -0.5, -0.55], size: [0.5, 0.32, 0.03], g: 30 },
     cloud('sand', [0.3, -1.47, 0.2], [8.0, 0.02, 0.15], { g: 500, k: 0.6 }),
-    { id: 'fast', kind: 'spheres', material: 'gold', channel: 2, points: [[RX(Math.min(p.fast, 12.5)), -1.3, 0.2]], radius: 0.15, g: 40 },
+    { id: 'fast', kind: 'spheres', material: 'gold', channel: 2, points: [[RX(Math.min(p.fast, 12.5)), TOP + 0.13, 0.2]], radius: 0.15, g: 40 },
     { id: 'slow', kind: 'disc', material: 'stone', channel: 2, pos: [RX(Math.min(p.slow, 12.5)), -1.38, -0.2], radius: 0.16, thick: 0.1, rot: [Math.PI / 2, 0, 0], g: 40 },
-    ...board([0, 1.35, 0], ['the proof: never'], { h: 0.22, mat: 'stone', ink: 'chalk', pad: 0.4, g: 140, from: 1 }),
-    ...board([0, 0.7, 0], ['the prints: passed at 100/9'], { h: 0.22, mat: 'iron', ink: 'gold', pad: 0.4, g: 140, from: 1 }),
-    ...tiles([-0.9, -0.2, 0.3], 'MIII', { size: 0.36, mat: 'stone', ink: 'chalk', from: 1, alpha: win(l, 26, 27) }),
-    ...tiles([1.0, -0.2, 0.3], 'MU', { size: 0.36, mat: 'stone', ink: 'gold', from: 1, alpha: win(l, 26.6, 27.6) }),
+    ...up(board([0, 1.35, 0], ['the proof: never'], { h: 0.22, mat: 'stone', ink: 'chalk', pad: 0.4, g: 140, from: 1 }), { floorY: TOP }),
+    ...up(board([0, 0.7, 0], ['the prints: passed at 100/9'], { h: 0.22, mat: 'iron', ink: 'gold', pad: 0.4, g: 140, from: 1 }), { floorY: TOP }),
+    ...ledge(tiles([-0.9, -0.2, 0.3], 'MIII', { size: 0.36, mat: 'stone', ink: 'chalk', from: 1, alpha: win(l, 26, 27) }), { floorY: TOP }),
+    ...ledge(tiles([1.0, -0.2, 0.3], 'MU', { size: 0.36, mat: 'stone', ink: 'gold', from: 1, alpha: win(l, 26.6, 27.6) }), { floorY: TOP }),
   ];
 }
 
@@ -54,13 +58,13 @@ const HX = (u) => -3.3 + u * 6.6;
 function notches(l) {
   const drawn = Array.from({ length: 12 }, (_, i) => i + 1);
   return [
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.6, 0], size: [7.6, 0.22, 1.2], g: 300 },
-    ...drawn.map((n) => { const [a, b] = halfway(n); const u = Number(a) / Number(b); return { kind: 'bar', material: 'chalk', channel: 2, a: [HX(u), -1.47, -0.5], b: [HX(u), -1.47, 0.5], thick: Math.max(0.008, 0.05 * 0.8 ** n), g: n < 7 ? 24 : 8 }; }),
+    RUNWAY(0, 7.6),
+    ...drawn.map((n) => { const [a, b] = halfway(n); const u = Number(a) / Number(b); const th = Math.max(0.008, 0.05 * 0.8 ** n); return { kind: 'bar', material: 'chalk', channel: 2, a: [HX(u), TOP + th, -0.5], b: [HX(u), TOP + th, 0.5], thick: th, g: n < 7 ? 24 : 8 }; }),
     { kind: 'text', text: 'Elea', pos: [HX(0.5), -1.2, 0.62], height: 0.3, font: 'serif', material: 'chalk', channel: 3, rot: [-0.6, 0, 0] },
     { kind: 'text', text: 'A', pos: [HX(0), -1.2, 0.62], height: 0.3, material: 'gold', channel: 3, rot: [-0.6, 0, 0] },
     { kind: 'text', text: 'B', pos: [HX(1), -1.2, 0.62], height: 0.3, material: 'gold', channel: 3, rot: [-0.6, 0, 0] },
     { kind: 'bar', material: 'brass', channel: 2, a: [HX(0) - 0.3, -1.4, -0.4], b: [HX(0) - 0.6, -0.9, -0.4], thick: 0.06, g: 30 },
-    { kind: 'bowl', material: 'brass', channel: 2, pos: [HX(0) - 0.62, -0.86, -0.4], radius: 0.18, depth: 0.12, rot: [0, 0, -0.6], g: 30 },
+    { kind: 'bowl', material: 'brass', channel: 2, pos: [HX(0) - 0.547, -0.775, -0.4], radius: 0.18, depth: 0.12, rot: [0, 0, -0.6], g: 30 }, // the bell's foot on the tube's end
     { kind: 'spheres', material: 'gold', channel: 2, points: [[HX(0), -1.36, 0.0]], radius: 0.1, g: 20, from: 1 },
     { kind: 'spheres', material: 'stone', channel: 2, points: [[HX(0), -1.36, 0.3]], radius: 0.1, g: 20, from: 1 },
     { kind: 'spheres', material: 'brass', channel: 2, points: [[HX(0), -1.36, -0.3]], radius: 0.1, g: 20, from: 1 },
@@ -77,7 +81,7 @@ const shadowOf = (cx, cy, kind) => (j, n) => {
   return [cx + (u - 0.5) * 0.35, cy + v * 1.2, SCREEN_Z + 0.06];
 };
 function puppets(l) {
-  const w = walkIn(l); const ang = -Math.PI / 2 + w * Math.PI; const fig = [2.6 * Math.cos(ang) * (1 - w) + 0.9 * w, -1.0, -1.3 + 1.3 * Math.sin(ang) * (1 - w) - 1.0 * w];
+  const w = walkIn(l); const ang = -Math.PI / 2 + w * Math.PI; const fig = [2.6 * Math.cos(ang) * (1 - w) + 0.9 * w, FLOOR + 0.45, -1.3 + 1.3 * Math.sin(ang) * (1 - w) - 1.0 * w];
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, -0.8], size: [8.4, 0.3, 4.0], g: 200 },
     { kind: 'slab', material: 'chalk', channel: 1, pos: [0, 0.2, SCREEN_Z], size: [4.6, 2.6, 0.04], g: 300 },
@@ -88,20 +92,27 @@ function puppets(l) {
     { kind: 'cloud', material: 'shadow', body: false, g: 600, k: 1.4, points: shadowOf(0.6, -0.8, 'tortoise') },
     { kind: 'cloud', material: 'shadow', body: false, g: 500, k: 1.4, from: 1, points: shadowOf(1.6, -0.9, 'zeno') },
     // the shadows as dark shapes on the cloth
-    { kind: 'bar', material: 'wax', tint: '#17110c', channel: 2, a: [-1.2, -0.7, SCREEN_Z + 0.05], b: [-1.2, 0.2, SCREEN_Z + 0.05], thick: 0.12, g: 30 },
-    { kind: 'bar', material: 'wax', tint: '#17110c', channel: 2, a: [-1.15, -0.1, SCREEN_Z + 0.05], b: [-0.6, 0.0, SCREEN_Z + 0.05], thick: 0.04, g: 20 },
-    { kind: 'disc', material: 'wax', tint: '#17110c', channel: 2, pos: [-1.2, 0.38, SCREEN_Z + 0.05], radius: 0.15, thick: 0.02, g: 20 },
-    { kind: 'disc', material: 'wax', tint: '#17110c', channel: 2, pos: [0.6, -0.8, SCREEN_Z + 0.05], radius: 0.5, thick: 0.02, g: 30 },
-    { id: 'zshade', kind: 'bar', material: 'wax', tint: '#17110c', channel: 3, a: [1.6, -0.9, SCREEN_Z + 0.05], b: [1.6, 0.3, SCREEN_Z + 0.05], thick: 0.2, alpha: walkIn(l) > 0.9 ? 1 : 0, grains: false },
-    // the puppets behind the screen and the threads to the hand
+    { id: 'puppets-warrior-body', kind: 'bar', material: 'wax', tint: '#17110c', channel: 2, a: [-1.2, -0.7, SCREEN_Z + 0.145], b: [-1.2, 0.2, SCREEN_Z + 0.145], thick: 0.12, g: 30 },
+    { id: 'puppets-warrior-spear', kind: 'bar', material: 'wax', tint: '#17110c', channel: 2, a: [-1.15, -0.1, SCREEN_Z + 0.065], b: [-0.6, 0.0, SCREEN_Z + 0.065], thick: 0.04, g: 20 },
+    { id: 'puppets-warrior-head', kind: 'disc', material: 'wax', tint: '#17110c', channel: 2, pos: [-1.2, 0.38, SCREEN_Z + 0.05], radius: 0.15, thick: 0.02, g: 20 },
+    { id: 'puppets-tortoise-shade', kind: 'disc', material: 'wax', tint: '#17110c', channel: 2, pos: [0.6, -0.8, SCREEN_Z + 0.05], radius: 0.5, thick: 0.02, g: 30 },
+    { id: 'zshade', kind: 'bar', material: 'wax', tint: '#17110c', channel: 3, a: [1.6, -0.9, SCREEN_Z + 0.225], b: [1.6, 0.3, SCREEN_Z + 0.225], thick: 0.2, alpha: walkIn(l) > 0.9 ? 1 : 0, grains: false },
+    // the puppets behind the screen, the threads to the hand, and the puppeteer's bridge the hand rests on
+    { id: 'puppets-bridge-rail', kind: 'bar', material: 'wood', channel: 1, a: [-2.35, 2.0, -1.05], b: [2.35, 2.0, -1.05], thick: 0.05, g: 40 },
+    { id: 'puppets-bridge-postL', kind: 'bar', material: 'wood', channel: 1, a: [-2.4, FLOOR, -1.05], b: [-2.4, 2.05, -1.05], thick: 0.05, g: 40 },
+    { id: 'puppets-bridge-postR', kind: 'bar', material: 'wood', channel: 1, a: [2.4, FLOOR, -1.05], b: [2.4, 2.05, -1.05], thick: 0.05, g: 40 },
     { kind: 'slab', material: 'wax', tint: '#6b4a2c', channel: 2, pos: [-1.0, -0.6, -0.9], size: [0.2, 0.7, 0.05], g: 30 },
     { kind: 'disc', material: 'wax', tint: '#6b4a2c', channel: 2, pos: [0.5, -0.7, -0.9], radius: 0.25, thick: 0.05, g: 30 },
+    // each puppet also stands on its own stick, as shadow puppets are held from below
+    { id: 'puppets-warrior-stick', kind: 'bar', material: 'wood', channel: 1, a: [-1.0, -0.95, -0.9], b: [-1.0, FLOOR, -0.9], thick: 0.02, g: 20 },
+    { id: 'puppets-tortoise-stick', kind: 'bar', material: 'wood', channel: 1, a: [0.5, -0.95, -0.9], b: [0.5, FLOOR, -0.9], thick: 0.02, g: 20 },
     { kind: 'tubes', material: 'thread', channel: 2, paths: [[[-1.0, -0.25, -0.9], [-0.3, 2.0, -0.9]], [[0.5, -0.45, -0.9], [-0.1, 2.0, -0.9]]], thick: 0.01, g: 160, to: 1 },
-    { kind: 'slab', material: 'wax', tint: '#d9b48a', channel: 2, pos: [-0.2, 2.1, -0.9], size: [0.6, 0.15, 0.3], g: 30, to: 1 },
+    { kind: 'slab', material: 'wax', tint: '#d9b48a', channel: 2, pos: [-0.2, 2.125, -0.9], size: [0.6, 0.15, 0.3], g: 30, to: 1 },
     { id: 'inventor', kind: 'slab', material: 'wax', tint: '#d9b48a', channel: 3, pos: fig, size: [0.3, 0.9, 0.3], grains: false },
-    ...board([0, 2.55, 0.2], ['Zeno, c. 450 BC'], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 }),
-    ...board([0, 2.1, 0.2], ['Carroll, 1895'], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 }),
-    ...board([0, 1.65, 0.2], ['this course, 2026'], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 }),
+    // dated cards stacked on the screen's top edge
+    ...board([0, 2.63, 0], ['Zeno, c. 450 BC'], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 }),
+    ...board([0, 2.18, 0], ['Carroll, 1895'], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 }),
+    ...board([0, 1.73, 0], ['this course, 2026'], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 }),
   ];
 }
 
@@ -114,10 +125,14 @@ function voices(l) {
   const hits = A.map((m, k) => (m && B[k + o] === m ? k : -1)).filter((k) => k >= 0);
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.7, 0], size: [7.8, 0.2, 3.4], g: 240 },
-    { kind: 'tubes', material: 'thread', channel: 1, paths: [1, 2, 3].map((v) => [[TX(-0.5), VY[v], 0], [TX(23.5), VY[v], 0]]), thick: 0.012, g: 200 },
+    // the roll's frame: two uprights behind the ends of the fixed first and third voices
+    ...[-1, 1].map((k) => ({ id: `voices-frame-post${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'wood', channel: 1, a: [k < 0 ? TX(-0.5) : TX(23.5), -1.6, -0.06], b: [k < 0 ? TX(-0.5) : TX(23.5), 1.15, -0.06], thick: 0.04, g: 30 })),
+    { id: 'voices-lines', kind: 'tubes', material: 'thread', channel: 1, paths: [1, 3].map((v) => [[TX(-0.5), VY[v], 0], [TX(23.5), VY[v], 0]]), thick: 0.012, g: 140 },
+    // the second voice's line slides with the slider that holds its end
+    { id: 'voices-line2', kind: 'tubes', material: 'thread', channel: 1, paths: [[[TX(0) - 0.4 - o * 0.29, VY[2], 0], [TX(23.5) - 0.1 - o * 0.29, VY[2], 0]]], thick: 0.012, g: 70 },
     ...TURNS.map((t, k) => ({ id: `turn${k}`, kind: 'slab', material: MOTIF_MAT[t.motif], channel: 2, pos: [TX(k) - (t.voice === 2 ? o * 0.29 : 0), VY[t.voice], 0.05], size: [0.24, 0.2, 0.1], g: 14 })),
-    { id: 'slider', kind: 'slab', material: 'brass', channel: 3, pos: [TX(0) - 0.4 - o * 0.29, VY[2], 0.25], size: [0.12, 0.5, 0.12], grains: false },
-    { id: 'hits', kind: 'spheres', material: 'gold', channel: 3, points: hits.length ? hits.map((k) => [TX(k) - o * 0.29, (VY[2] + VY[3]) / 2, 0.2]) : [[0, 0, 0]], alpha: hits.length && o === BEST.offset ? 1 : 0, radius: 0.08, grains: false },
+    { id: 'slider', kind: 'slab', material: 'brass', channel: 3, pos: [TX(0) - 0.4 - o * 0.29, (VY[2] + 0.25 - 1.6) / 2, 0.075], size: [0.12, VY[2] + 0.25 + 1.6, 0.12], grains: false }, // a brass post sliding on the table
+    { id: 'hits', kind: 'spheres', material: 'gold', channel: 3, points: hits.length ? hits.map((k) => [TX(k) - o * 0.29, (VY[2] + VY[3]) / 2, 0.2]) : [[0, 0, 0]], alpha: hits.length && o === BEST.offset ? 1 : 0, radius: 0.08, grains: false, float: 'gold marks between two voices: where a motif returns' },
   ];
 }
 
@@ -135,7 +150,7 @@ export const PLAY = Object.freeze({
         { at: 19.4, say: 'The false one: endlessly many steps need endless time.' },
         { at: 24.2, say: 'Motion Is Inherently Impossible: MIII. One step gives MU; MIII is no theorem.' },
       ],
-      camera: [at(1, [0.4, 2.6, 6.4], [0.3, -1.4, 0], 7.6), at(12, [2.8, -0.9, 2.4], [-1.0, -1.4, 0], 4.6), at(16, [0.4, 1.0, 8.0], [0.2, -0.2, 0], 8.0), at(30, [0.4, 1.0, 8.2], [0.2, -0.2, 0], 8.0)],
+      camera: phonedAt([at(1, [0.4, 2.6, 6.4], [0.3, -1.4, 0], 7.6), at(12, [2.8, -0.9, 2.4], [-1.0, -1.4, 0], 4.6), at(16, [0.4, 1.0, 8.0], [0.2, -0.2, 0], 8.0), at(30, [0.4, 1.0, 8.2], [0.2, -0.2, 0], 8.0)], [[0,[0.3,-1.4,0],8.6],[5.6,[1.2,-1.35,0],6.0],[10.6,[2.0,-1.35,0],4.4],[15.6,[0,-0.1,0.1],5.6]]),
       shots: [{ at: 0.3, dur: 2.0, lift: 0.4, stagger: 0.3 }, { at: 14.2, dur: 1.6, lift: 0.4, stagger: 0.3 }],
     },
     {
@@ -147,7 +162,7 @@ export const PLAY = Object.freeze({
         { at: 15.0, say: 'The notches merge into a band thinner than a grain; the drawing stops.' },
         { at: 20.0, say: 'The start horn holds; the dialogue ends at the signal.' },
       ],
-      camera: [at(1, [0, 1.6, 6.6], [0, -1.3, 0], 7.6), at(12, [2.6, -1.0, 2.2], [3.3, -1.4, 0], 2.6), at(16, [2.0, -0.8, 3.4], [2.6, -1.4, 0], 3.6), at(26, [0, 1.4, 6.8], [-0.6, -1.2, 0], 7.6)],
+      camera: phonedAt([at(1, [0, 1.6, 6.6], [0, -1.3, 0], 7.6), at(12, [2.6, -1.0, 2.2], [3.3, -1.4, 0], 2.6), at(16, [2.0, -0.8, 3.4], [2.6, -1.4, 0], 3.6), at(26, [0, 1.4, 6.8], [-0.6, -1.2, 0], 7.6)], [[0,[0,-1.35,0],7.8],[6,[1.6,-1.45,0],4.4],[11,[3.0,-1.45,0],2.6],[16,[2.6,-1.4,0],3.6],[21,[-0.3,-1.3,0],7.8]]),
       shots: [{ at: 0.3, dur: 2.0, lift: 0.4, stagger: 0.3 }, { at: 19.6, dur: 1.2, lift: 0.3 }],
     },
     {
@@ -160,7 +175,7 @@ export const PLAY = Object.freeze({
         { at: 20.6, say: 'Of every link of who made whom, only this crossing stays in one level.' },
         { at: 25.6, say: 'A level-crossing, the raw stuff of strange loops; not yet a loop.' },
       ],
-      camera: [at(1, [0, 0.2, 6.8], [0, -0.1, 0], 6.4), at(10, [0.2, 0.3, 6.4], [0, -0.1, -0.4], 6.4), at(17, [-4.6, 0.8, -4.2], [0, -0.3, -0.8], 6.8), at(24, [-1.6, 1.0, 6.4], [0, 0.2, 0], 6.8), at(30, [0, 0.8, 7.0], [0, 0.4, 0], 6.8)],
+      camera: phonedAt([at(1, [0, 0.2, 6.8], [0, -0.1, 0], 6.4), at(10, [0.2, 0.3, 6.4], [0, -0.1, -0.4], 6.4), at(17, [-4.6, 0.8, -4.2], [0, -0.3, -0.8], 6.8), at(24, [-1.6, 1.0, 6.4], [0, 0.2, 0], 6.8), at(30, [0, 0.8, 7.0], [0, 0.4, 0], 6.8)], [[0,[0.1,0.01,-0.19],6.4],[11.8,[0.04,-0.37,-0.77],6.73],[16.6,[-0.05,-0.12,-0.8],5.85],[21.6,[-0.16,0.26,0.06],5.85]]),
       shots: [{ at: 0.3, dur: 2.0, lift: 0.4, stagger: 0.3 }, { at: 15.0, dur: 1.4, lift: 0.3 }],
     },
     {
@@ -172,7 +187,7 @@ export const PLAY = Object.freeze({
         { at: 15.6, say: 'Imitation passed between voices is what makes an invention.' },
         { at: 20.6, say: 'But a score cannot say whether the musical label is structure or decoration.' },
       ],
-      camera: [at(1, [0, 4.2, 3.6], [0, -0.4, 0], 7.8), at(14, [0.2, 4.4, 3.4], [0, -0.4, 0], 7.8), at(28, [0, 4.6, 3.8], [0, -0.4, 0], 8.0)],
+      camera: phonedAt([at(1, [0, 4.2, 3.6], [0, -0.4, 0], 7.8), at(14, [0.2, 4.4, 3.4], [0, -0.4, 0], 7.8), at(28, [0, 4.6, 3.8], [0, -0.4, 0], 8.0)], [[0,[-0.6,-0.6,0.3],8.4]]),
       shots: [{ at: 0.3, dur: 2.0, lift: 0.4, stagger: 0.3 }],
     },
   ],
@@ -192,8 +207,8 @@ const SETS = {
   notches: set('notches', notches, (l, end) => {
     const n = Math.max(1, Math.min(30, Math.floor((l - 5) / 0.3)));
     return [
-      lab('n', `after ${n} halvings: ${fr(halfway(n))} covered, ${fr(left(n))} left`, [0, -0.4, 0.5], { tone: 'gold', size: 'sm', alpha: win(l, 5.2, 6.0, 19.0, 19.4) }),
-      lab('brk', 'a caption, not a drawing: the sum is finite, the drawing of every notch is not', [0, -2.3, 1.0], { tone: 'dim', size: 'xs', alpha: end(15.2) }),
+      lab('n', `after ${n} halvings: ${fr(halfway(n))} covered, ${fr(left(n))} left`, [2.6, -0.5, 0.5], { tone: 'gold', size: 'sm', alpha: win(l, 5.2, 6.0, 19.0, 19.4) }),
+      lab('brk', 'a caption, not a drawing: the sum is finite, the drawing of every notch is not', [2.2, -2.3, 1.0], { tone: 'dim', size: 'xs', alpha: end(15.2) }),
     ];
   }),
   puppets: set('puppets', puppets, (l, end) => [

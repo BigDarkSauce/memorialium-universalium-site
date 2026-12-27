@@ -14,6 +14,22 @@ import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { miu } from '../../core/geb/index.js';
 import { strip, initials, halves, tenths } from '../../core/geb/miu-dives-cinema.js';
 import { at, lab, set, board, tiles, cloud, trail, flame, win, every } from './ep01-parts.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js';
+
+// ---- standing pieces --------------------------------------------------------------------------------------------------------
+const FLOOR_Y = -1.9;
+/** A board (ep01-parts) with its own ids: `${id}-face` and `${id}-line${i}`. */
+const named = (id, pieces) => { let k = 0; return pieces.map((p) => ({ ...p, id: p.kind === 'text' ? `${id}-line${k++}` : `${id}-face` })); };
+/** Two wooden legs behind a board, from its middle down to the floor, splayed back as an easel's: what holds a hanging board up. */
+function legs(id, face, { floorY = FLOOR_Y, spread = 0.36, rake = 0.22 } = {}) {
+  const { pos, size } = face; const back = pos[2] - size[2] / 2 - 0.035; const t = {};
+  for (const k of ['from', 'to', 'alpha']) if (face[k] !== undefined) t[k] = face[k];
+  return [-1, 1].map((k) => ({ id: `${id}-leg${k < 0 ? 'L' : 'R'}`, kind: 'bar', material: 'wood', channel: 1, a: [pos[0] + k * size[0] * spread, pos[1], back], b: [pos[0] + k * size[0] * (spread + 0.05), floorY, back - rake], thick: 0.035, g: 16, ...t }));
+}
+/** A board standing on an easel's legs. */
+const easel = (id, pos, lines, o = {}) => { const b = named(id, board(pos, lines, o)); return [...b, ...legs(id, b[0], o)]; };
+/** Camera keys with a phone frame per caption ([[t, look, span], ...]), the frame arriving when its subject has appeared. */
+const cam = (keys, frames) => phonedAt(keys, frames);
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const ODD_ONE = Array.from({ length: 21 }, (_, h) => h).every((h) => (strip(h).sides === 1) === (h % 2 === 1));
@@ -39,40 +55,46 @@ const FLAG = (() => {
   }
   return out;
 })();
-const MOBIUS = Array.from({ length: 49 }, (_, k) => { const a = (k / 48) * Math.PI * 2; return [2.1 + 0.75 * Math.cos(a), -0.95 + 0.35 * Math.sin(a), 0.5 + 0.75 * Math.sin(a) * 0.6]; });
+const MOBIUS = Array.from({ length: 49 }, (_, k) => { const a = (k / 48) * Math.PI * 2; return [2.1 + 0.75 * Math.cos(a), -1.36 + 0.35 * Math.sin(a), 0.5 + 0.75 * Math.sin(a) * 0.6]; }); // the ribbon stands on its edge in the sand
 function flag(l) {
   const glyph = 0.5 + 0.5 * Math.cos(((l - 6) / 2.4) * Math.PI);
   return [
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, -1], size: [7.4, 0.3, 4.5], g: 260 },
+    { id: 'flag-floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, -1], size: [7.4, 0.3, 4.5], g: 260 },
     cloud('sand', [0, -1.8, 0.2], [6.5, 0.15, 3.5], { g: 500, k: 0.5 }),
-    { kind: 'bar', material: 'stone', channel: 1, a: [-2.0, -1.9, 0], b: [-2.0, 2.45, 0], thick: 0.07, g: 80 },
-    { kind: 'tubes', material: 'thread', channel: 2, paths: FLAG, thick: 0.06, g: 800 },
+    // the silk is tied to its pole: one object
+    { id: 'flag-banner-pole', kind: 'bar', material: 'stone', channel: 1, a: [-2.0, -1.9, 0], b: [-2.0, 2.45, 0], thick: 0.07, g: 80 },
+    { id: 'flag-banner-cloth', kind: 'tubes', material: 'thread', channel: 2, paths: FLAG, thick: 0.06, g: 800 },
     cloud('light', [RING[0], RING[1], -0.7], [1.6, 1.6, 0.1], { g: 260, k: 0.8 }),
     { kind: 'text', text: '0', pos: [RING[0], RING[1] - 0.02, 0.32], height: 1.5, font: 'serif', material: 'chalk', channel: 3, alpha: l < 22 ? glyph : 0 },
-    { kind: 'band', material: 'thread', channel: 2, path: MOBIUS, width: 0.34, twist: 1, closed: true, g: 300, from: 1 },
+    { id: 'flag-ribbon', kind: 'band', material: 'thread', channel: 2, path: MOBIUS, width: 0.34, twist: 1, closed: true, g: 300, from: 1 },
   ];
 }
 
 // ---- scene 2: capital essences ----------------------------------------------------------------------------------------------
 function essences() {
   return [
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.2, -0.6], size: [6.4, 4.6, 0.3], g: 400 },
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [6.8, 0.3, 2.4], g: 200 },
+    { id: 'essences-wall', kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.2, -0.6], size: [6.4, 4.6, 0.3], g: 400 },
+    { id: 'essences-floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [6.8, 0.3, 2.4], g: 200 },
     { kind: 'text', text: 'beauty', pos: [0, 1.4, -0.35], height: 0.4, font: 'serif', material: 'chalk', channel: 3, to: 1 },
     { kind: 'text', text: 'the purpose of life', pos: [0, 0.3, -0.35], height: 0.4, font: 'serif', material: 'chalk', channel: 3, to: 1 },
     { kind: 'text', text: 'BEAUTY', pos: [0, 1.4, 0.4], height: 0.8, font: 'serif', material: 'gold', channel: 3, from: 1, to: 2 },
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.75, 0.3], size: [3.6, 0.18, 0.8], g: 80, from: 1, to: 2 },
+    { id: 'essences-ledge-top', kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.75, 0.125], size: [3.6, 0.18, 1.15], g: 80, from: 1, to: 2 }, // ledges jut from the wall
     { kind: 'text', text: 'The Purpose of Life', pos: [0, 0.15, 0.4], height: 0.48, font: 'serif', material: 'gold', channel: 3, from: 1, to: 2 },
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, -0.35, 0.3], size: [5.6, 0.18, 0.8], g: 80, from: 1, to: 2 },
+    { id: 'essences-ledge-low', kind: 'slab', material: 'stone', channel: 1, pos: [0, -0.35, 0.125], size: [5.6, 0.18, 1.15], g: 80, from: 1, to: 2 },
     { kind: 'text', text: 'to run a footrace', pos: [0, 0.5, -0.35], height: 0.4, font: 'serif', material: 'chalk', channel: 3, from: 2 },
-    ...board([0, -1.1, 0.1], ['Theorem: argued, true or false', 'theorem: produced by rules'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, from: 2 }),
+    ...easel('essences-note', [0, -1.1, 0.1], ['Theorem: argued, true or false', 'theorem: produced by rules'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, from: 2 }),
   ];
 }
 
 // ---- scene 3: the koan and the hidden derivation ----------------------------------------------------------------------------
 function koan(l) {
-  const wall = { kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.4, -0.6], size: [6.4, 4.8, 0.3], g: 400 };
-  const floor = { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [6.8, 0.3, 2.4], g: 200 };
+  const wall = { id: 'koan-wall', kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.4, -0.6], size: [6.4, 4.8, 0.3], g: 400 };
+  const floor = { id: 'koan-floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [6.8, 0.3, 2.4], g: 200 };
+  // an iron grate jutting from the wall, two arms and two rails: the tiles rest on it and the forge burns below
+  const grate = (from) => [
+    ...[-1.3, 1.3].map((x, i) => ({ id: `koan-grate-arm${i}`, kind: 'bar', material: 'iron', channel: 1, a: [x, -0.37, -0.45], b: [x, -0.37, 0.36], thick: 0.03, g: 20, from })),
+    ...[0.15, 0.25].map((z, i) => ({ id: `koan-grate-rail${i}`, kind: 'bar', material: 'iron', channel: 1, a: [-1.36, -0.34, z], b: [1.36, -0.34, z], thick: 0.03, g: 20, from })),
+  ];
   return [
     wall, floor,
     ...['the flag moves', 'the wind moves', 'the mind moves'].map((t, i) => ({ kind: 'text', text: t, pos: [0, 1.9 - i * 0.7, -0.35], height: 0.4, font: 'serif', material: 'chalk', channel: 3, to: 2 })),
@@ -80,10 +102,11 @@ function koan(l) {
     { kind: 'text', text: 'Motion Is Inherently Impossible', pos: [0, 1.8, -0.35], height: 0.3, font: 'serif', material: 'chalk', channel: 3, from: 2, to: 3 },
     { kind: 'text', text: 'Motion Unexists', pos: [0, 1.1, -0.35], height: 0.3, font: 'serif', material: 'chalk', channel: 3, from: 2, to: 3 },
     cloud('ash', [0, 1.45, -0.2], [4.6, 1.2, 0.3], { g: 400, from: 3, k: 0.5 }),
-    ...tiles([0, 0.0, 0.2], 'MIII', { size: 0.62, from: 3, to: 4 }),
+    ...grate(3),
+    ...tiles([0, 0.0, 0.2], 'MIII', { size: 0.62, from: 3, to: 4 }).map((p, i) => ({ ...p, id: `koan-miii-tile${i}` })),
     flame([0.33, -0.7, 0.3], { g: 360, h: 0.6, w: 0.5, from: 3, to: 4 }),
-    ...tiles([0, 0.0, 0.2], 'MU', { size: 0.62, from: 4 }),
-    ...board([0, -1.2, 0.2], ['MIII: 3 I, a multiple of 3', 'so MIII is no theorem'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, from: 4, alpha: win(l, 26, 27) }),
+    ...tiles([0, 0.0, 0.2], 'MU', { size: 0.62, from: 4 }).map((p, i) => ({ ...p, id: `koan-mu-tile${i}` })),
+    ...easel('koan-note', [0, -1.2, 0.2], ['MIII: 3 I, a multiple of 3', 'so MIII is no theorem'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, from: 4, alpha: win(l, 26, 27) }),
   ];
 }
 
@@ -98,7 +121,7 @@ function glasses(k) {
     { kind: 'bar', material: 'chalk', channel: 2, a: [x - 0.72, BASE + GLASS_H, 0.52], b: [x + 0.72, BASE + GLASS_H, 0.52], thick: 0.025, g: 40 },
   ];
   return [
-    { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [6.2, 0.3, 2.4], g: 200 },
+    { id: 'series-floor', kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [6.2, 0.3, 2.4], g: 200 },
     ...vessel(-1.3), ...vessel(1.3),
     cloud('sand', [-1.3, BASE + la / 2, 0], [1.1, la, 0.8], { g: 300 + Math.round(1500 * a), k: 0.8 }),
     cloud('sand', [1.3, BASE + lb / 2, 0], [1.1, lb, 0.8], { g: 300 + Math.round(1500 * (b / 11.2)), seed: 7, k: 0.8 }),
@@ -133,7 +156,7 @@ export const PLAY = Object.freeze({
         { at: 27.0, say: 'A one-sided ribbon breaks front and back; a hole, thing and surround.' },
         { at: 31.0, say: 'When the wind lifts, the hole waves: its edge goes with the cloth.' },
       ],
-      camera: [at(1, [0.2, 0.1, 9.0], [0, 0.6, 0], 6.8), at(20, [-0.4, 0.4, 8.4], [-0.3, 1.0, 0], 6.4), at(34, [0.6, 0.2, 9.0], [0.3, 0.4, 0], 7.0)],
+      camera: cam([at(1, [0.2, 0.1, 9.0], [0, 0.6, 0], 6.8), at(20, [-0.4, 0.4, 8.4], [-0.3, 1.0, 0], 6.4), at(34, [0.6, 0.2, 9.0], [0.3, 0.4, 0], 7.0)], [[0, [-0.4, 0.5, 0], 4.6], [27.0, [0.3, 0.0, 0.2], 6.0]]),
       shots: [{ at: 0.3, dur: 2.6, lift: 0.6, stagger: 0.4 }, { at: 26.4, dur: 1.4, lift: 0.3 }],
     },
     {
@@ -145,7 +168,7 @@ export const PLAY = Object.freeze({
         { at: 13.6, say: 'Plainly: Zeno invented them, to run a footrace.' },
         { at: 17.4, say: 'Chapter I keeps the habit: Theorem argued, theorem merely produced.' },
       ],
-      camera: [at(1, [0, 0.2, 8.6], [0, 0.4, 0], 6.8), at(24, [0, 0.0, 8.8], [0, 0.2, 0], 6.8)],
+      camera: cam([at(1, [0, 0.2, 8.6], [0, 0.4, 0], 6.8), at(24, [0, 0.0, 8.8], [0, 0.2, 0], 6.8)], [[0, [0, 0.4, 0], 6.2]]),
       shots: [{ at: 0.3, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 4.6, dur: 1.6, lift: 0.4 }, { at: 13.2, dur: 1.6, lift: 0.4 }],
     },
     {
@@ -160,7 +183,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'But MIII has three I, a multiple of three: no theorem.' },
         { at: 30.6, say: 'A valid step, and a useless proof.' },
       ],
-      camera: [at(1, [0, 0.4, 8.8], [0, 0.6, 0], 6.8), at(18, [0, 0.2, 7.6], [0, 0.2, 0], 6.2), at(34, [0, 0.0, 8.6], [0, -0.1, 0], 6.8)],
+      camera: cam([at(1, [0, 0.4, 8.8], [0, 0.6, 0], 6.8), at(18, [0, 0.2, 7.6], [0, 0.2, 0], 6.2), at(34, [0, 0.0, 8.6], [0, -0.1, 0], 6.8)], [[0, [0, 0.8, 0], 5.0], [13.8, [0, 0.9, 0], 6.4], [18.4, [0, -0.3, 0.2], 4.8], [26.4, [0.2, -0.6, 0.2], 5.8]]),
       shots: [{ at: 0.3, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 9.0, dur: 1.2, lift: 0.3 }, { at: 13.4, dur: 1.6, lift: 0.4 }, { at: 18.0, dur: 1.6, lift: 0.6, stagger: 0.3 }, { at: 22.4, dur: 1.4, lift: 0.4 }],
     },
     {
@@ -174,7 +197,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'One Great Idea: a finite task cut into infinitely many.' },
         { at: 26.6, say: 'The sums are finite; whether endless tasks finish is still argued.' },
       ],
-      camera: [at(1, [0, 0.4, 8.6], [0, 0.2, 0], 6.4), at(30, [0, 0.6, 9.0], [0, 0.3, 0], 6.6)],
+      camera: cam([at(1, [0, 0.4, 8.6], [0, 0.2, 0], 6.4), at(30, [0, 0.6, 9.0], [0, 0.3, 0], 6.6)], [[0, [0, 0, 0.3], 5.0]]),
       shots: SERIES_SHOTS.map((t) => ({ at: t, dur: 1.4, lift: 0.2, stagger: 0.2 })),
     },
   ],

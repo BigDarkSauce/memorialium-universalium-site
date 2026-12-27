@@ -12,9 +12,15 @@
  * Built with the shared kit (js/cinema/dive-kit.js) and episode 1's parts (ep01-parts.js).
  */
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 import { miu } from '../../core/geb/index.js';
 import { halves, backchain, YARD, pathDistance, straightDistance, walkPositions, primes, goldbach } from '../../core/geb/miu-dives-cinema.js';
-import { at, lab, set, board, cloud, trail, win, every } from './ep01-parts.js';
+import { at, lab, board, cloud, trail, win, every } from './ep01-parts.js';
+import { up, standSet as set } from './ep01-stand.js';
+
+/** A wax tablet pierced at its middle, lying flat: the spike runs through its hole. */
+const HOLE = Array.from({ length: 12 }, (_, k) => [0.07 * Math.cos((-k / 12) * Math.PI * 2), 0.07 * Math.sin((-k / 12) * Math.PI * 2)]);
+const tablet = (pos, t, o) => ({ kind: 'extrude', material: 'wax', channel: 2, pos, rot: [Math.PI / 2, 0, 0], outline: [[-0.75, -0.45], [0.75, -0.45], [0.75, 0.45], [-0.75, 0.45]], holes: [HOLE], depth: t, bevel: Math.min(0.01, t * 0.2), g: 50, ...o });
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const SYSTEMS = ['TNT', 'Peano arithmetic', 'Principia Mathematica', 'the pq-system', 'the MIU-system', 'ZF set theory', 'Robinson arithmetic', 'the propositional calculus', 'Presburger arithmetic', 'chess'];
@@ -39,16 +45,16 @@ function spike(l) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [7, 0.3, 2.6], g: 220 },
     { kind: 'bar', material: 'iron', channel: 2, a: [SPIKE_X, -1.9, 0], b: [SPIKE_X, 1.2, 0], thick: 0.05, g: 60, to: 2 },
-    ...tabs.map(({ t, y }) => ({ kind: 'slab', material: 'wax', channel: 2, pos: [SPIKE_X, y, 0], size: [1.5, t, 0.9], g: 50, to: 2 })),
+    ...tabs.map(({ t, y }) => tablet([SPIKE_X, y, 0], t, { to: 2 })),
     cloud('sand', [(ROAD[0] + ROAD[1]) / 2, -1.85, 0.7], [L + 0.4, 0.05, 0.4], { g: 400, to: 2 }),
     { kind: 'text', text: 'A', pos: [ROAD[0], -1.4, 0.7], height: 0.32, material: 'stone', channel: 3, to: 2 },
     { kind: 'text', text: 'B', pos: [ROAD[1], -1.4, 0.7], height: 0.32, material: 'stone', channel: 3, to: 2 },
-    ...segs.map(({ a, b, i }) => ({ kind: 'bar', material: i % 2 ? 'gold' : 'brass', channel: 2, a: [a + 0.01, -1.62, 0.7], b: [b - 0.01, -1.62, 0.7], thick: 0.04, g: 30, from: 1, to: 2 })),
+    ...segs.map(({ a, b, i }) => ({ kind: 'bar', material: i % 2 ? 'gold' : 'brass', channel: 2, a: [a + 0.01, -1.86, 0.7], b: [b - 0.01, -1.86, 0.7], thick: 0.04, g: 30, from: 1, to: 2 })),
     { kind: 'spheres', material: 'stone', channel: 1, points: [[walker, -1.7, 0.95]], radius: 0.14, g: 40, to: 2 },
     // the query: a goal, its subgoal, a fact
-    ...board([0, 1.5, 0], ['goal: is Principia incomplete?'], { h: 0.24, mat: 'stone', ink: 'gold', pad: 0.4, g: 120, from: 2 }),
-    ...board([0, 0.35, 0], ['subgoal: is it a formal arithmetic?'], { h: 0.24, mat: 'stone', ink: 'gold', pad: 0.4, g: 120, from: 2 }),
-    ...board([0, -0.85, 0], ['fact: all formal arithmetics', 'are incomplete'], { h: 0.24, mat: 'iron', ink: 'gold', pad: 0.4, g: 140, from: 2 }),
+    ...up(board([0, 1.5, 0], ['goal: is Principia incomplete?'], { h: 0.24, mat: 'stone', ink: 'gold', pad: 0.4, g: 120, from: 2 })),
+    ...up(board([0, 0.35, 0], ['subgoal: is it a formal arithmetic?'], { h: 0.24, mat: 'stone', ink: 'gold', pad: 0.4, g: 120, from: 2 })),
+    ...up(board([0, -0.85, 0], ['fact: all formal arithmetics', 'are incomplete'], { h: 0.24, mat: 'iron', ink: 'gold', pad: 0.4, g: 140, from: 2 })),
     { kind: 'text', text: 'unknown', pos: [0, -1.65, 0.4], height: 0.36, font: 'serif', material: 'chalk', channel: 3, from: 2, alpha: win(l, 31, 31.8) },
   ];
 }
@@ -94,8 +100,8 @@ function islands(l) {
     isl('a', 0.55), isl('b', 0.5),
     { kind: 'bar', material: 'stone', channel: 1, a: [ISL.a[0] + 0.4, -1.72, ISL.a[1]], b: [ISL.b[0] - 0.35, -1.72, ISL.b[1]], thick: 0.06, g: 40 },
     isl('c', 0.55), isl('d', 0.55),
-    { kind: 'slab', material: 'glass', channel: 2, pos: [ISL.c[0], -1.2, ISL.c[1]], size: [0.25, 1.2, 0.25], g: 60 },
-    { kind: 'slab', material: 'glass', channel: 2, pos: [ISL.d[0], -1.2, ISL.d[1]], size: [0.25, 1.2, 0.25], g: 60 },
+    { kind: 'slab', material: 'glass', channel: 2, pos: [ISL.c[0], -1.15, ISL.c[1]], size: [0.25, 1.2, 0.25], g: 60 },
+    { kind: 'slab', material: 'glass', channel: 2, pos: [ISL.d[0], -1.15, ISL.d[1]], size: [0.25, 1.2, 0.25], g: 60 },
     trail('light', [[ISL.c[0], -0.55, ISL.c[1]], [(ISL.c[0] + ISL.d[0]) / 2 + 0.3, 0.0, (ISL.c[1] + ISL.d[1]) / 2], [ISL.d[0], -0.55, ISL.d[1]]], { g: 200, from: 1 }),
     // the slope of simpler forms and its marble
     { kind: 'slab', material: 'stone', channel: 1, pos: [ISL.slope[0], -1.55, ISL.slope[1]], size: [1.8, 0.12, 0.9], rot: [0, 0, -0.32], g: 120 },
@@ -105,7 +111,7 @@ function islands(l) {
     { kind: 'cloud', material: 'salt', body: false, g: 500, k: 1.0, from: 2, points: (j, n) => { const u = (j * 0.618034) % 1; const v = (j * 0.7548777) % 1; const r = 0.12 + 0.36 * crystal * Math.sqrt(u); const a = v * Math.PI * 2; const q = Math.round(a / (Math.PI / 3)) * (Math.PI / 3); return [ISL.salt[0] + r * Math.cos(q + (a - q) * 0.4), -1.7 + 0.1 * ((j * 0.5698) % 1), ISL.salt[1] + r * Math.sin(q + (a - q) * 0.4)]; } },
     { kind: 'tubes', material: 'chalk', channel: 2, paths: [Array.from({ length: 25 }, (_, k) => { const a = (k / 24) * Math.PI * 2; return [ISL.salt[0] + 0.55 * Math.cos(a), -1.72, ISL.salt[1] + 0.55 * Math.sin(a)]; })], thick: 0.015, g: 60, from: 2 },
     cloud('smoke', [0.6, -1.3, -2.6], [3.6, 0.6, 1.0], { g: 300, k: 0.5 }),
-    ...board([0, -0.6, -2.6], [`even 4 to 200: ${EVENS.length} of ${EVENS.length}`, 'are sums of two primes'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, from: 2 }),
+    ...up(board([0, -0.6, -2.6], [`even 4 to 200: ${EVENS.length} of ${EVENS.length}`, 'are sums of two primes'], { h: 0.26, ink: 'gold', pad: 0.4, g: 200, from: 2 })),
   ];
 }
 
@@ -125,7 +131,7 @@ export const PLAY = Object.freeze({
         { at: 27.4, say: 'Backward chaining: Principia is incomplete if it is a formal arithmetic.' },
         { at: 31.6, say: 'Without that fact, the honest answer is unknown, never no.' },
       ],
-      camera: [at(1, [0.4, 0.3, 8.4], [0.4, -0.6, 0], 6.8), at(20, [0.8, 0.2, 8.0], [0.8, -0.8, 0.3], 6.6), at(36, [0, 0.4, 8.6], [0, 0.0, 0], 6.6)],
+      camera: phonedAt([at(1, [0.4, 0.3, 8.4], [0.4, -0.6, 0], 6.8), at(20, [0.8, 0.2, 8.0], [0.8, -0.8, 0.3], 6.6), at(36, [0, 0.4, 8.6], [0, 0.0, 0], 6.6)], [[0,[0.47,-0.58,0],6.78],[10.4,[0.75,-0.57,0.17],6.66],[23.8,[0.48,-1.51,0.25],6.6],[28.4,[0.25,-0.23,0.14],6.6]]),
       shots: [{ at: 0.3, dur: 2.2, lift: 0.4, stagger: 0.3 }, { at: 12.6, dur: 1.6, lift: 0.4 }, { at: 26.8, dur: 1.8, lift: 0.4, stagger: 0.3 }],
     },
     {
@@ -140,7 +146,7 @@ export const PLAY = Object.freeze({
         { at: 27.6, say: 'Choosing a representation is choosing what counts as closer.' },
         { at: 32.0, say: 'The MU puzzle has no yard: its new space was the count of I.' },
       ],
-      camera: [at(1, [0.2, 5.6, 3.6], [0.2, -1.9, -0.1], 5.6), at(18, [0.4, 5.4, 3.8], [0.3, -1.9, 0], 5.8), at(36, [0.2, 5.8, 3.4], [0.2, -1.9, -0.1], 5.8)],
+      camera: phonedAt([at(1, [0.2, 5.6, 3.6], [0.2, -1.9, -0.1], 5.6), at(18, [0.4, 5.4, 3.8], [0.3, -1.9, 0], 5.8), at(36, [0.2, 5.8, 3.4], [0.2, -1.9, -0.1], 5.8)], [[0,[0.26,-1.83,-0.81],5.62],[14.6,[0.23,-1.53,-0.77],5.8]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.4, stagger: 0.4 }, { at: 13.2, dur: 2.4, lift: 0.4, stagger: 0.5 }],
     },
     {
@@ -155,7 +161,7 @@ export const PLAY = Object.freeze({
         { at: 27.0, say: 'Then it ran out of steam: it could not revise what interested it.' },
         { at: 31.6, say: 'That needs rules that change rules, a level harder.' },
       ],
-      camera: [at(1, [0, 4.4, 5.6], [0, -1.6, -0.2], 6.4), at(18, [-0.4, 4.0, 5.4], [-0.4, -1.5, 0.2], 6.2), at(36, [0.2, 4.6, 5.8], [0, -1.4, -0.4], 6.6)],
+      camera: phonedAt([at(1, [0, 4.4, 5.6], [0, -1.6, -0.2], 6.4), at(18, [-0.4, 4.0, 5.4], [-0.4, -1.5, 0.2], 6.2), at(36, [0.2, 4.6, 5.8], [0, -1.4, -0.4], 6.6)], [[0,[-0.15,-1.79,0.16],6.38],[10,[-0.39,-1.63,0.31],6.25],[28,[-0.05,-1.85,0.09],6.53]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.4, stagger: 0.4 }, { at: 8.6, dur: 1.4, lift: 0.3 }, { at: 17.4, dur: 1.8, lift: 0.4 }],
     },
   ],
@@ -179,7 +185,7 @@ const SETS = {
     ];
   }),
   islands: set('islands', islands, (l, end) => [
-    lab('a', 'infinitely many primes', [ISL.a[0], -1.45, ISL.a[1] + 0.5], { tone: 'light', size: 'sm', alpha: end(5.0) }),
+    lab('a', 'infinitely many primes', [ISL.a[0], -1.45, ISL.a[1] - 0.55], { tone: 'light', size: 'sm', alpha: end(5.0) }),
     lab('b', 'primes past any bound', [ISL.b[0] + 0.3, -1.45, ISL.b[1] + 0.6], { tone: 'light', size: 'sm', alpha: end(5.4) }),
     lab('c', 'log a + log b', [ISL.c[0], -0.3, ISL.c[1]], { tone: 'gold', size: 'sm', alpha: end(9.2) }),
     lab('d', 'a × b', [ISL.d[0], -0.3, ISL.d[1]], { tone: 'gold', size: 'sm', alpha: end(9.2) }),

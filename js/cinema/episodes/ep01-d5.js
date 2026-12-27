@@ -11,9 +11,11 @@
  * Built with the shared kit (js/cinema/dive-kit.js) and episode 1's parts (ep01-parts.js).
  */
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame per caption on every camera key
 import { miu } from '../../core/geb/index.js';
 import { BOOK_MUIIU, reachedFrom, levelStats, blindSearch, guidedCost } from '../../core/geb/miu-dives-cinema.js';
-import { at, lab, set, board, cloud, trail, win, every } from './ep01-parts.js';
+import { at, lab, board, cloud, trail, win, every } from './ep01-parts.js';
+import { up, standSet as set } from './ep01-stand.js';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const R0 = reachedFrom([], 4).length; const R1 = reachedFrom(['MI'], 4).length; const R3 = reachedFrom(['MI', 'MU', 'MIII'], 4).length;
@@ -32,11 +34,11 @@ const RING = (c, rx, ry) => Array.from({ length: 33 }, (_, k) => { const a = (k 
 function axiom() {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [7, 0.3, 2.6], g: 220 },
-    ...board([-1.55, 1.5, 0], ['Theorem', 'proved by', 'argument'], { h: 0.28, mat: 'iron', ink: 'gold', font: 'serif', pad: 0.4, g: 160, to: 1 }),
-    ...board([1.55, 1.5, 0], ['theorem', 'produced', 'by rules'], { h: 0.28, ink: 'chalk', font: 'serif', pad: 0.4, g: 160, to: 1 }),
-    ...board([0, -0.4, 0.3], ['MI'], { h: 0.5, ink: 'gold', pad: 0.4, g: 100 }),
+    ...up(board([-1.55, 1.5, 0], ['Theorem', 'proved by', 'argument'], { h: 0.28, mat: 'iron', ink: 'gold', font: 'serif', pad: 0.4, g: 160, to: 1 })),
+    ...up(board([1.55, 1.5, 0], ['theorem', 'produced', 'by rules'], { h: 0.28, ink: 'chalk', font: 'serif', pad: 0.4, g: 160, to: 1 })),
+    ...up(board([0, -0.4, 0.3], ['MI'], { h: 0.5, ink: 'gold', pad: 0.4, g: 100 })),
     { kind: 'band', material: 'gold', channel: 2, path: RING([0, -0.4, 0.42], 0.95, 0.62), width: 0.12, closed: true, g: 160 },
-    ...board([0, 1.75, 0], [`no axiom: ${R0} theorems`, `MI: ${R1} within 4 steps`, `MI, MU, MIII: ${R3} within 4 steps`], { h: 0.26, ink: 'gold', pad: 0.4, g: 220, from: 1 }),
+    ...up(board([0, 1.75, 0], [`no axiom: ${R0} theorems`, `MI: ${R1} within 4 steps`, `MI, MU, MIII: ${R3} within 4 steps`], { h: 0.26, ink: 'gold', pad: 0.4, g: 220, from: 1 })),
   ];
 }
 
@@ -45,7 +47,8 @@ const ROW = 0.66;
 function chain(x, strs, rules, { from, to, fixed } = {}) {
   const top = 2.2; const sh = { ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) };
   return strs.flatMap((s, i) => [
-    ...board([x, top - i * ROW, 0], [s], { h: 0.28, ink: fixed === i ? 'chalk' : 'gold', pad: 0.3, w: 2.3, g: 70, ...sh }),
+    // the plaques of a chain rest on one another; the lowest stands on rods
+    ...(i === strs.length - 1 ? up : (x) => x)(board([x, top - i * ROW, 0], [s], { h: 0.28, ink: fixed === i ? 'chalk' : 'gold', pad: 0.3, w: 2.3, g: 70, ...sh })),
     ...(i > 0 ? [
       { kind: 'band', material: 'iron', channel: 2, path: RING([x - 1.0, top - (i - 0.5) * ROW, 0.12], 0.1, 0.2), width: 0.05, closed: true, g: 40, ...sh },
       { kind: 'text', text: ['I', 'II', 'III', 'IV'][rules[i - 1] - 1], pos: [x - 1.42, top - (i - 0.5) * ROW, 0.12], height: 0.2, material: 'chalk', channel: 3, ...sh },
@@ -84,11 +87,11 @@ const FROST = (() => {
 })();
 function frost() {
   return [
-    { kind: 'slab', material: 'iron', channel: 1, pos: [0, 0.7, -0.5], size: [6.6, 4.6, 0.1], g: 300 },
+    ...up([{ kind: 'slab', material: 'iron', channel: 1, pos: [0, 0.7, -0.5], size: [6.6, 4.6, 0.1], g: 300 }], { spread: 0.4 }),
     ...FROST.flatMap((f) => [
       { kind: 'text', text: f.s, pos: [f.p[0], f.p[1] + 0.1, 0.1], height: f.ring === 0 ? 0.42 : 0.26, material: 'ice', channel: 3, from: f.ring, ...(f.dup ? { alpha: 0.55 } : {}) },
       ...(f.ring ? [trail('snow', [[f.pp[0], f.pp[1] - 0.05, 0], [(f.pp[0] + f.p[0]) / 2 + 0.1, (f.pp[1] + f.p[1]) / 2, 0.05], [f.p[0], f.p[1] - 0.12, 0]], { g: 110, from: f.ring, k: 1.0, jitter: 0.08 })] : []),
-      ...(f.dup ? [{ kind: 'bar', material: 'chalk', channel: 2, a: [f.p[0] - 0.4, f.p[1] - 0.05, 0.2], b: [f.p[0] + 0.4, f.p[1] + 0.25, 0.2], thick: 0.025, g: 30, from: 3 }] : []),
+      ...(f.dup ? [{ kind: 'bar', material: 'chalk', channel: 2, a: [f.p[0] - 0.4, f.p[1] - 0.05, 0.2], b: [f.p[0] + 0.4, f.p[1] + 0.25, 0.2], thick: 0.025, g: 30, from: 3, float: 'a chalk strike through a word of the frost diagram' }] : []),
     ]),
     cloud('snow', [0, 0.3, 0.05], [6.2, 0.12, 0.1], { g: 200, k: 0.5 }),
   ].map((p) => (p.kind === 'text' || p.kind === 'cloud' ? p : p));
@@ -99,14 +102,14 @@ function growth() {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [7, 0.3, 2.6], g: 200 },
     ...STATS.flatMap((s, i) => [
-      { kind: 'slab', material: 'stone', channel: 1, pos: [-1.5, -1.7 + i * 0.46, 0], size: [0.4 + Math.log10(s.fresh) * 0.62, 0.36, 0.6], g: 60 },
+      { kind: 'slab', material: 'stone', channel: 1, pos: [-1.5, -1.7 + i * 0.46, 0], size: [0.4 + Math.log10(s.fresh) * 0.62, 0.4, 0.6], g: 60 }, // stacked: each rests on the one below
       { kind: 'text', text: `${i + 1}: ${fmt(s.fresh)}`, pos: [-1.5, -1.7 + i * 0.46, 0.5], height: 0.24, material: 'gold', channel: 3 },
     ]),
     // the lantern of the count, and the blind net of strings
     { kind: 'bar', material: 'iron', channel: 2, a: [1.9, -1.9, 0], b: [1.9, 0.6, 0], thick: 0.05, g: 40, from: 1 },
     { kind: 'lens', material: 'glass', channel: 2, pos: [1.9, 0.95, 0], radius: 0.32, thick: 0.4, g: 80, from: 1 },
     cloud('light', [1.9, 0.95, 0], [0.4, 0.5, 0.4], { g: 400, k: 1.3, from: 1 }),
-    ...board([1.4, 2.45, 0], [`blind, for MU: ${BLIND_MU.expanded} strings,`, 'capped at 12 letters', 'guided: 0'], { h: 0.24, ink: 'gold', pad: 0.4, g: 220, from: 1 }),
+    ...up(board([1.4, 2.45, 0], [`blind, for MU: ${BLIND_MU.expanded} strings,`, 'capped at 12 letters', 'guided: 0'], { h: 0.24, ink: 'gold', pad: 0.4, g: 220, from: 1 })),
   ];
 }
 
@@ -126,7 +129,7 @@ export const PLAY = Object.freeze({
         { at: 27.0, say: 'Axioms may number none, several, or infinitely many, given by a pattern.' },
         { at: 31.0, say: 'But checking an axiom must always end.' },
       ],
-      camera: [at(1, [0, 0.6, 8.8], [0, 0.6, 0], 6.8), at(34, [0, 0.8, 9.0], [0, 0.6, 0], 7.0)],
+      camera: phonedAt([at(1, [0, 0.6, 8.8], [0, 0.6, 0], 6.8), at(34, [0, 0.8, 9.0], [0, 0.6, 0], 7.0)], [[0,[0.03,0.05,-0.02],6.81],[14.8,[-0.03,-0.59,0],6.9],[19.2,[-0.01,0.12,0.01],6.94]]),
       shots: [{ at: 0.3, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 17.8, dur: 1.6, lift: 0.4 }],
     },
     {
@@ -141,7 +144,7 @@ export const PLAY = Object.freeze({
         { at: 27.4, say: 'But no pile of chains can show that MU is never reached.' },
         { at: 31.0, say: 'That needs an argument about all chains, from outside.' },
       ],
-      camera: [at(1, [0, 0.6, 8.6], [-0.2, 0.4, 0], 6.6), at(17, [0.4, 0.6, 8.6], [0.2, 0.4, 0], 6.6), at(34, [0, 0.4, 9.0], [0, 0.0, 0], 6.8)],
+      camera: phonedAt([at(1, [0, 0.6, 8.6], [-0.2, 0.4, 0], 6.6), at(17, [0.4, 0.6, 8.6], [0.2, 0.4, 0], 6.6), at(34, [0, 0.4, 9.0], [0, 0.0, 0], 6.8)], [[0,[-0.1,0.09,0.03],6.6]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.4 }, { at: 13.6, dur: 1.8, lift: 0.4, stagger: 0.3 }, { at: 27.0, dur: 1.2, lift: 0.3 }],
     },
     {
@@ -155,7 +158,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'But waiting for MU to appear is no test: how long to wait?' },
         { at: 26.8, say: 'A test must answer in finite time, either way.', concept: 'decision procedure' },
       ],
-      camera: [at(1, [0, 0.5, 8.8], [0, 0.4, 0], 7.0), at(30, [0, 0.5, 9.0], [0, 0.4, 0], 7.2)],
+      camera: phonedAt([at(1, [0, 0.5, 8.8], [0, 0.4, 0], 7.0), at(30, [0, 0.5, 9.0], [0, 0.4, 0], 7.2)], [[0,[0.05,0.51,0.01],7.01]]),
       shots: [{ at: 0.3, dur: 2.2, lift: 0.5, stagger: 0.4 }, { at: 4.6, dur: 1.6, lift: 0.4 }, { at: 9.0, dur: 1.6, lift: 0.4 }, { at: 13.4, dur: 1.6, lift: 0.4 }],
     },
     {
@@ -169,7 +172,7 @@ export const PLAY = Object.freeze({
         { at: 22.6, say: 'On theorems it searches as before. Insight, not speed, is the gain.' },
         { at: 26.8, say: 'The insight is an invariant: what no rule can change.' },
       ],
-      camera: [at(1, [0, 0.4, 8.6], [-0.4, 0.2, 0], 6.6), at(30, [0.3, 0.6, 9.0], [0.2, 0.3, 0], 6.8)],
+      camera: phonedAt([at(1, [0, 0.4, 8.6], [-0.4, 0.2, 0], 6.6), at(30, [0.3, 0.6, 9.0], [0.2, 0.3, 0], 6.8)], [[0,[-0.34,-0.23,-0.02],6.61],[14.8,[0.33,0.43,-0.02],6.72]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.4 }, { at: 13.4, dur: 1.6, lift: 0.4 }],
     },
   ],

@@ -70,7 +70,7 @@ const balanceSet = set('bl', (l) => {
 }, (l, end) => [
   lab('pl', 'Planck\'s law: one spectrum whatever the material', [-3.2, 3.0, 0], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.4) }),
   lab('few', 'near the quantum limit: a few photons, sounds near thermal noise', [-3.2, 3.0, 0], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 17.0, 17.4) }),
-  lab('brk', 'analogies to quantum physics are the author\'s open questions, not established links', [-3.2, 3.0, 0], { tone: 'dim', size: 'xs', alpha: win(l, 21.6, 22.2, 25.4, 25.8) }),
+  lab('brk', 'analogies to quantum physics are the author\'s open questions, not established links', [-0.9, 2.6, 0], { tone: 'dim', size: 'xs', alpha: win(l, 21.6, 22.2, 25.4, 25.8) }),
   lab('col', 'lesion and stimulation perturb brains too: the contrast is relative', [-3.2, 3.0, 0], { tone: 'light', size: 'xs', alpha: end(25.9) }),
 ]);
 

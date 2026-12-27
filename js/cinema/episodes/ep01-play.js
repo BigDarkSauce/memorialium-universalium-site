@@ -9,8 +9,11 @@
  * smoothly (js/cinema/camera.js); `span` is the width of world the shot must keep in view on a narrow screen.
  */
 import { build } from '../../core/cinema/timeline.js';
+import { phonedAt } from '../books/cmrb/episodes/c04-parts.js';
 
 const FRONT = (z = 9.6, x = 0, y = 0.9) => ({ pos: [x, y, z], look: [0, 0.3, 0] });
+/** What a phone (390 px) shows at each key (js/core/cinema/phone.js): the key's own centre, at most `cap` world units across. */
+const ph = (keys, cap = 9, fixed = null) => keys.map((k) => ({ ...k, phone: { look: k.look, span: fixed ?? Math.min(k.span, cap) } }));
 
 export const PLAY = Object.freeze({
   id: 'ep01',
@@ -23,7 +26,7 @@ export const PLAY = Object.freeze({
         { at: 5.6, say: 'Grains without meaning settle into a heap.' },
         { at: 9.8, say: 'Every game begins with something to play with.' },
       ],
-      camera: [{ at: 0, pos: [0, 8.5, 16], look: [0, 6, 0], span: 14 }, { at: 7, pos: [0.6, 3.2, 14], look: [0, -0.2, 0], span: 14 }, { at: 14, pos: [1.2, 1.5, 12], look: [0, -0.9, 0], span: 13 }],
+      camera: ph([{ at: 0, pos: [0, 8.5, 16], look: [0, 6, 0], span: 14 }, { at: 7, pos: [0.6, 3.2, 14], look: [0, -0.2, 0], span: 14 }, { at: 14, pos: [1.2, 1.5, 12], look: [0, -0.9, 0], span: 13 }], 12),
       shots: [{ at: 0, key: 'sky', dur: 0 }, { at: 0.2, key: 'heap', dur: 11.5, stagger: 0.86, lift: -0.3, size: 6.5 }],
     },
     {
@@ -33,7 +36,7 @@ export const PLAY = Object.freeze({
         { at: 6.0, say: 'They are letters, and yet they mean nothing at all.' },
         { at: 10.2, say: 'Think of them as pieces, waiting for rules.' },
       ],
-      camera: [{ at: 4, pos: [0.7, 1.0, 10.6], look: [0, 0, 0], span: 7 }, { at: 14, pos: [-0.5, 0.8, 9.2], look: [0, 0.3, 0], span: 7 }],
+      camera: ph([{ at: 4, pos: [0.7, 1.0, 10.6], look: [0, 0, 0], span: 7 }, { at: 14, pos: [-0.5, 0.8, 9.2], look: [0, 0.3, 0], span: 7 }]),
       shots: [{ at: 1.2, key: 'str:MIU', dur: 5, lift: 1.8, stagger: 0.6, size: 6 }],
     },
     {
@@ -44,7 +47,7 @@ export const PLAY = Object.freeze({
         { at: 6.6, say: 'It is the axiom, the string where play begins.', concept: 'axiom' },
       ],
       math: { at: 4.6, text: 'axiom:  MI' },
-      camera: [{ at: 10, ...FRONT(8.6, 0.4, 0.8), span: 5.5 }],
+      camera: ph([{ at: 10, ...FRONT(8.6, 0.4, 0.8), span: 5.5 }]),
       shots: [{ at: 0.6, key: 'gold:MI', dur: 3.2, lift: 0.7, stagger: 0.4 }],
     },
     {
@@ -56,7 +59,7 @@ export const PLAY = Object.freeze({
       ],
       math: { at: 2.4, text: 'xI  →  xIU' },
       derives: ['MI', 1, 'MIU'],
-      camera: [{ at: 7, pos: [-0.3, 0.7, 8.4], look: [0.2, 0.3, 0], span: 6 }, { at: 14, pos: [-0.9, 0.6, 8.6], look: [0.3, 0.3, 0], span: 6.5 }],
+      camera: ph([{ at: 7, pos: [-0.3, 0.7, 8.4], look: [0.2, 0.3, 0], span: 6 }, { at: 14, pos: [-0.9, 0.6, 8.6], look: [0.3, 0.3, 0], span: 6.5 }]),
       shots: [{ at: 0.4, key: 'str:MI', dur: 1.6 }, { at: 3.4, key: 'rule1', dur: 3.2, lift: 2.2, stagger: 0.5 }],
     },
     {
@@ -68,7 +71,7 @@ export const PLAY = Object.freeze({
       ],
       math: { at: 2.2, text: 'Mx  →  Mxx' },
       derives: ['MIU', 2, 'MIUIU'],
-      camera: [{ at: 4, pos: [-0.6, 0.6, 8.6], look: [0.2, 0.3, 0], span: 7 }, { at: 9, pos: [0, 0.8, 10.2], look: [0, 0.3, 0], span: 10.5 }, { at: 14, pos: [0.6, 0.9, 10.4], look: [0, 0.3, 0], span: 10.5 }],
+      camera: ph([{ at: 4, pos: [-0.6, 0.6, 8.6], look: [0.2, 0.3, 0], span: 7 }, { at: 9, pos: [0, 0.8, 10.2], look: [0, 0.3, 0], span: 10.5 }, { at: 14, pos: [0.6, 0.9, 10.4], look: [0, 0.3, 0], span: 10.5 }]),
       shots: [{ at: 0.3, key: 'str:MIU', dur: 1.4 }, { at: 3.0, key: 'rule2:ghost', dur: 1.4, stagger: 0.2 }, { at: 5.2, key: 'rule2', dur: 3.0, lift: 0.9, stagger: 0.3 }],
     },
     {
@@ -81,7 +84,7 @@ export const PLAY = Object.freeze({
       ],
       math: { at: 3.2, text: 'III  →  U' },
       derives: ['MIIII', 3, 'MUI'],
-      camera: [{ at: 3, pos: [0.4, 0.8, 9.6], look: [0, 0.3, 0], span: 8 }, { at: 7.2, pos: [-0.2, 0.5, 7.4], look: [-0.3, 0.4, 0], span: 7 }, { at: 14, pos: [0.2, 0.8, 8.8], look: [0, 0.3, 0], span: 6 }],
+      camera: ph([{ at: 3, pos: [0.4, 0.8, 9.6], look: [0, 0.3, 0], span: 8 }, { at: 7.2, pos: [-0.2, 0.5, 7.4], look: [-0.3, 0.4, 0], span: 7 }, { at: 14, pos: [0.2, 0.8, 8.8], look: [0, 0.3, 0], span: 6 }]),
       shots: [{ at: 0.3, key: 'str:MIIII', dur: 2.6, lift: 0.8, stagger: 0.4 }, { at: 4.4, key: 'rule3:hot', dur: 1.4 }, { at: 7.0, key: 'rule3:melt', dur: 1.8, stagger: 0.25 }, { at: 8.9, key: 'rule3', dur: 1.8, lift: 0.5, stagger: 0.25 }],
     },
     {
@@ -93,7 +96,7 @@ export const PLAY = Object.freeze({
       ],
       math: { at: 2.6, text: 'UU  →  (nothing)' },
       derives: ['MIUU', 4, 'MI'],
-      camera: [{ at: 3, pos: [0, 0.8, 9.0], look: [0, 0.3, 0], span: 7 }, { at: 12, pos: [0.5, 1.0, 9.4], look: [0, 0.2, 0], span: 7 }],
+      camera: ph([{ at: 3, pos: [0, 0.8, 9.0], look: [0, 0.3, 0], span: 7 }, { at: 12, pos: [0.5, 1.0, 9.4], look: [0, 0.2, 0], span: 7 }]),
       shots: [{ at: 0.3, key: 'str:MIUU', dur: 2.2, lift: 0.6, stagger: 0.35 }, { at: 3.6, key: 'rule4:dark', dur: 1.4 }, { at: 6.2, key: 'str:MI', dur: 2.6, lift: -1.2, stagger: 0.55 }],
     },
     {
@@ -105,7 +108,7 @@ export const PLAY = Object.freeze({
         { at: 9.4, say: 'Keep that question. Let the sand search for us.' },
       ],
       hold: { at: 8.4, id: 'play' },
-      camera: [{ at: 2.5, pos: [0, 0.9, 11.2], look: [0, 0.2, 0], span: 10.5 }, { at: 8.4, pos: [0, 1.0, 11.6], look: [0, 0.2, 0], span: 10.5 }, { at: 12, pos: [0, 2.6, 11.4], look: [0, 0, 0], span: 10.5 }],
+      camera: ph([{ at: 2.5, pos: [0, 0.9, 11.2], look: [0, 0.2, 0], span: 10.5 }, { at: 8.4, pos: [0, 1.0, 11.6], look: [0, 0.2, 0], span: 10.5 }, { at: 12, pos: [0, 2.6, 11.4], look: [0, 0, 0], span: 10.5 }]),
       shots: [{ at: 0.4, key: 'question', dur: 2.6, lift: 1.0, stagger: 0.4 }],
     },
     {
@@ -119,7 +122,7 @@ export const PLAY = Object.freeze({
         { at: 18.6, say: 'Ring after ring: 2 strings, then 3, then 5, then 14.' },
         { at: 22.6, say: 'MU is not among them. Not yet, at least.' },
       ],
-      camera: [{ at: 3.2, pos: [0, 4.6, 8.8], look: [0, 0, 2.4], span: 6 }, { at: 8.5, pos: [1.0, 5.4, 8.8], look: [0, 0, 1.6], span: 7.5 }, { at: 13.5, pos: [-1.6, 8.2, 11.2], look: [0, 0, -0.2], span: 13 }, { at: 19, pos: [0.4, 10.4, 12.8], look: [0, 0, -1.0], span: 12.5 }, { at: 26, pos: [2.4, 11.4, 14.0], look: [0, 0, -1.0], span: 13 }],
+      camera: phonedAt([{ at: 3.2, pos: [0, 4.6, 8.8], look: [0, 0, 2.4], span: 6 }, { at: 8.5, pos: [1.0, 5.4, 8.8], look: [0, 0, 1.6], span: 7.5 }, { at: 13.5, pos: [-1.6, 8.2, 11.2], look: [0, 0, -0.2], span: 13 }, { at: 19, pos: [0.4, 10.4, 12.8], look: [0, 0, -1.0], span: 12.5 }, { at: 26, pos: [2.4, 11.4, 14.0], look: [0, 0, -1.0], span: 13 }], [[0, [-0.9, 0, 2.2], 3.9], [7.4, [-1.7, 0, 1.6], 5.6], [14.4, [0, 0, 0.4], 13.2]]),
       shots: [{ at: 0.5, key: 'tree:0', dur: 2.6, lift: 0.6, stagger: 0.3, size: 9 }, { at: 3.6, key: 'tree:1', dur: 2.6, stagger: 0.25 }, { at: 8.2, key: 'tree:2', dur: 2.8, stagger: 0.25 }, { at: 13.2, key: 'tree:3', dur: 2.8, stagger: 0.25 }, { at: 18.4, key: 'tree:4', dur: 3.2, stagger: 0.3, size: 9 }],
     },
     {
@@ -130,7 +133,7 @@ export const PLAY = Object.freeze({
         { at: 8.4, say: 'Every one a theorem. Not one of them is MU.' },
         { at: 12.2, say: 'A search inside the game would never end.' },
       ],
-      camera: [{ at: 5, pos: [1.0, 10.5, 21.5], look: [0, 1.2, 0], span: 28 }, { at: 11, pos: [-5.8, 8.2, 25.5], look: [0, 1.2, 0], span: 30 }, { at: 16, pos: [-7.5, 11.5, 25.5], look: [0, 0.6, 0], span: 30 }],
+      camera: ph([{ at: 5, pos: [1.0, 10.5, 21.5], look: [0, 1.2, 0], span: 28 }, { at: 11, pos: [-5.8, 8.2, 25.5], look: [0, 1.2, 0], span: 30 }, { at: 16, pos: [-7.5, 11.5, 25.5], look: [0, 0.6, 0], span: 30 }], 30),
       shots: [{ at: 0.5, key: 'field:5', dur: 3.2, stagger: 0.4, size: 11 }, { at: 4.4, key: 'field:6', dur: 4.6, stagger: 0.65, size: 12 }],
     },
     {
@@ -142,7 +145,7 @@ export const PLAY = Object.freeze({
         { at: 13.4, say: 'The colour for none left over never appears.' },
       ],
       math: { at: 7.4, text: '#I mod 3  ∈  {1, 2}' },
-      camera: [{ at: 5.5, pos: [-2.5, 26, 16], look: [0, 0, 1.5], span: 30 }, { at: 11, pos: [0, 40, 5.5], look: [0, 0, 2.4], span: 30 }, { at: 18, pos: [0.8, 41, 5.0], look: [0, 0, 2.4], span: 30 }],
+      camera: ph([{ at: 5.5, pos: [-2.5, 26, 16], look: [0, 0, 1.5], span: 30 }, { at: 11, pos: [0, 40, 5.5], look: [0, 0, 2.4], span: 30 }, { at: 18, pos: [0.8, 41, 5.0], look: [0, 0, 2.4], span: 30 }], 30, 38),
       shots: [{ at: 1.0, key: 'map:flat', dur: 4.2, stagger: 0.3, size: 15 }, { at: 6.2, key: 'map:mod', dur: 3.4, stagger: 0.7 }],
     },
     {
@@ -156,7 +159,7 @@ export const PLAY = Object.freeze({
         { at: 18.2, say: 'What no rule can change is an invariant.', concept: 'invariant' },
       ],
       derives: ['MI', 2, 'MII', 2, 'MIIII', 2, 'MIIIIIIII', 3, 'MUIIIII', 2, 'MUIIIIIUIIIII', 3, 'MUIIIIIUUII'],
-      camera: [{ at: 4.6, pos: [0.4, 2.2, 13.5], look: [-0.3, 0.7, 0], span: 9 }, { at: 12, pos: [-0.9, 1.4, 12.0], look: [-0.3, 0.6, 0], span: 9 }, { at: 22, pos: [0.1, 1.2, 11.6], look: [-0.3, 0.6, 0], span: 9 }],
+      camera: ph([{ at: 4.6, pos: [0.4, 2.2, 13.5], look: [-0.3, 0.7, 0], span: 9 }, { at: 12, pos: [-0.9, 1.4, 12.0], look: [-0.3, 0.6, 0], span: 9 }, { at: 22, pos: [0.1, 1.2, 11.6], look: [-0.3, 0.6, 0], span: 9 }]),
       shots: [
         { at: 0.6, key: 'ember:1', dur: 2.6, stagger: 0.5, lift: 1.2, size: 6 }, { at: 4.2, key: 'ember:2', dur: 1.4, lift: 0.6 }, { at: 5.8, key: 'ember:4', dur: 1.4, lift: 0.6 },
         { at: 7.4, key: 'ember:8', dur: 1.5, lift: 0.6 }, { at: 9.8, key: 'ember:5', dur: 2.0, lift: 1.4 }, { at: 12.6, key: 'ember:10', dur: 1.6, lift: 0.6 },
@@ -171,7 +174,7 @@ export const PLAY = Object.freeze({
         { at: 7.0, say: 'MU is not a theorem. Playing longer could never show it.' },
         { at: 10.4, say: 'A test that always finishes and answers is a decision procedure.', concept: 'decision procedure' },
       ],
-      camera: [{ at: 3, ...FRONT(9.0, 0, 0.6), span: 6 }, { at: 14, pos: [-0.6, 0.5, 8.2], look: [0, 0.3, 0], span: 6 }],
+      camera: ph([{ at: 3, ...FRONT(9.0, 0, 0.6), span: 6 }, { at: 14, pos: [-0.6, 0.5, 8.2], look: [0, 0.3, 0], span: 6 }]),
       shots: [{ at: 0.6, key: 'shadow', dur: 2.8, lift: 0.8, stagger: 0.45 }],
     },
     {
@@ -181,7 +184,7 @@ export const PLAY = Object.freeze({
         { at: 3.8, who: 'Ground', say: 'They only move shapes. The meaning came from us.' },
         { at: 7.6, say: 'Next: what gives meaningless symbols a meaning?' },
       ],
-      camera: [{ at: 4, ...FRONT(11.2, 0, 0.9), span: 10.5 }, { at: 12, pos: [0, 3.2, 15], look: [0, -1, 0], span: 13 }],
+      camera: ph([{ at: 4, ...FRONT(11.2, 0, 0.9), span: 10.5 }, { at: 12, pos: [0, 3.2, 15], look: [0, -1, 0], span: 13 }], 11),
       shots: [{ at: 0.3, key: 'question', dur: 2.6, lift: 0.8, stagger: 0.4 }, { at: 5.6, key: 'heap', dur: 5.6, stagger: 0.75, lift: 0.6 }],
     },
   ],
