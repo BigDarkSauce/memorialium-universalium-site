@@ -67,7 +67,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 1.4, 8.6], [0, 0.0, 0], 9.5), cam(12, [0.6, 1.2, 8.2], [0.2, 0.0, 0], 9.5), cam(24, [0.0, 1.6, 9.0], [0, 0.1, 0], 9.5)],
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2)],
-      model: { text: 'our Masking Field toy (wm.js): word chunks of one and three words', up: 0.86 },
+      model: { text: 'our Masking Field toy: word chunks of one and three words', up: 0.86 },
     },
   ],
 });

@@ -20,6 +20,8 @@ import * as V from './c01-values.js';
 const { f3 } = V;
 const keyed = (play) => ({ ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) });
 const R = V.READS;
+/** The first n standard shots with shot k 1.5 s early, so its object is solid when its caption names it. */
+const early = (n, k) => shots(n).map((sh, i) => (i === k ? { ...sh, at: sh.at - 1.5 } : sh));
 
 export const PLAY = Object.freeze(keyed({
   id: 'c01',
@@ -35,7 +37,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: `Shunting cells keep ratios ${f3(R[0].ratios[0])}, ${f3(R[0].ratios[1])}, 1 in dim and bright light.` },
         { at: 21.4, say: 'The missing paradigm: autonomous adaptive intelligence. No teacher but the world.', concept: 'autonomous adaptive intelligence' },
       ],
-      camera: phonedAt([cam(0, [0.0, 0.6, 9.6], [0, 0.1, 0], 10.5), cam(13, [-0.6, 0.4, 9.2], [-0.3, -0.2, 0], 10.5), cam(26, [0.4, 0.6, 9.6], [0.2, 0.1, 0], 10.5)], [[0, [-2.75, 1.05, -0.6], 4.4], [4.6, [0, 0.8, -0.5], 9.4], [8.8, [-1.5, -0.9, 0.2], 5.8], [17.2, [0, -0.55, 0.5], 4.8]]),
+      camera: phonedAt([cam(0, [0.0, 0.6, 9.6], [0, 0.1, 0], 10.5), cam(13, [-0.6, 0.4, 9.2], [-0.3, -0.2, 0], 10.5), cam(26, [0.4, 0.6, 9.6], [0.2, 0.1, 0], 10.5)], [[0, [-2.75, 1.05, -0.6], 4.4], [4.6, [0, 0.8, -0.5], 9.4], [8.8, [-1.5, -0.5, 0.2], 5.8], [17.2, [2.85, 0.25, -0.2], 4.0], [21.4, [-1.1, -0.55, 0.5], 4.8]]),
       shots: shots(6),
       model: { text: 'our reflectances 0.2, 0.4, 0.8; shunting A = B = 1; switch threshold 0.5', up: 0.86 },
     },
@@ -64,13 +66,13 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'A surprise must still capture attention: the bell swings us round.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 0.6, 9.6], [0, 0.1, 0], 10.5), cam(13, [0.6, 0.5, 9.0], [0.4, 0.0, 0], 10), cam(26, [0.0, 0.7, 9.8], [0, 0.2, 0], 10.5)], [[0, [0.6, 0.4, -0.6], 10.5], [8.8, [-3.6, 0.3, -0.6], 3.6], [13.0, [2.0, 0.0, -0.6], 5.0], [21.4, [2.9, 0.0, -0.4], 5.4]]),
-      shots: shots(6),
+      shots: early(6, 3),
       model: { text: `our toy: ART 1 on our letters A–H, vigilance ${V.RHO}, three epochs`, up: 0.86 },
     },
     {
       id: 'lanterns', dur: 26, title: 'Lanterns lit where two flames meet',
       beats: [
-        { at: 0.4, say: 'All conscious states are resonant states: the promise in the title.' },
+        { at: 0.4, say: 'The book\'s claim: all conscious states are resonant states.' },
         { at: 4.6, say: 'A flame from below, the input; a flame from above, the expectation.' },
         { at: 8.8, say: 'Where both meet, the lantern lights and holds: adaptive resonance.', concept: 'adaptive resonance' },
         { at: 13.0, say: `Counting rule: input alone ${f3(V.CASES.bottomUp.x)}, prime alone ${f3(V.CASES.prime.x)}, both ${f3(V.CASES.match.x)}.` },
@@ -91,7 +93,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: 'Complementary computing: What and Where, form and motion, where and how fast.', concept: 'complementary computing' },
         { at: 21.4, say: 'Laminar computing: six layers weave feedforward, feedback, bottom-up, top-down.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.8], [0, 0.1, 0], 10.5), cam(13, [-0.6, 0.6, 9.2], [-0.4, 0.0, 0], 10.5), cam(26, [0.6, 0.8, 9.6], [0.5, 0.2, 0], 10.5)], [[0, [-2.1, 0.4, -0.3], 5.4], [8.8, [1.45, -0.1, -0.4], 3.8], [17.2, [1.8, -0.8, 0], 4.6], [21.4, [4.5, 0.1, -0.9], 3.4]]),
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.8], [0, 0.1, 0], 10.5), cam(13, [-0.6, 0.6, 9.2], [-0.4, 0.0, 0], 10.5), cam(26, [0.6, 0.8, 9.6], [0.5, 0.2, 0], 10.5)], [[0, [-2.1, 0.4, -0.3], 5.4], [8.8, [2.35, -0.1, -0.4], 3.4], [17.2, [1.8, -0.8, 0], 4.6], [21.4, [4.5, 0.1, -0.9], 3.4]]),
       shots: shots(6),
       model: { text: `our toy edge: contrast ±0.6, threshold ${V.GAMMA}`, up: 0.86 },
     },
@@ -105,7 +107,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.2, say: `Motor maps subtract: at a match T − P = ${V.VAM_MATCH.join(', ')}. Nothing resonates.` },
         { at: 21.4, say: 'The Hard Problem: why anything is felt. The book proposes resonance.', concept: 'the Hard Problem' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.2, 0], 11), cam(13, [0.4, 0.2, 9.4], [0.2, -0.2, 0], 10.5), cam(26, [0.0, 0.6, 9.8], [0, 0.2, 0], 11)], [[0, [0, 1.1, -0.3], 5.6], [4.6, [-0.95, 1.4, -0.3], 3.6], [8.8, [0, 0.9, -0.3], 5.6], [13.0, [0, -1.1, -0.3], 4.0], [17.2, [-2.3, 1.0, 0], 5.2]]),
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.2, 0], 11), cam(13, [0.4, 0.2, 9.4], [0.2, -0.2, 0], 10.5), cam(26, [0.0, 0.6, 9.8], [0, 0.2, 0], 11)], [[0, [0, 1.1, -0.3], 5.6], [4.6, [-0.95, 1.4, -0.3], 3.6], [8.8, [0, 0.9, -0.3], 6.0], [17.2, [-2.7, 1.0, 0], 5.2]]),
       shots: shots(6),
     },
     {
@@ -119,7 +121,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'The method: from behaviour to mechanism, then embed it in larger models.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 0.7, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 0.7, 9.8], [0, 0.1, 0], 10.5)], [[0, [0, 0.2, 0], 10], [4.6, [-3.75, -0.7, 0], 3.4], [8.8, [-0.15, -0.8, 0], 3.6], [13.0, [3.5, -0.5, -0.2], 3.4], [17.2, [0, 2.15, -0.7], 4.6], [21.4, [0, 2.15, -0.7], 4.8]]),
-      shots: shots(6),
+      shots: early(6, 3),
       model: { text: 'STM A = B = 1, inputs 2, 4, 8; MTM our case I = 0.5, J = 1; LTM rate 1 for 2 units', up: 0.86 },
     },
     {

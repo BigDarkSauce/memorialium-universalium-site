@@ -17,6 +17,9 @@ const { f3 } = V;
 // ================================================ surveyors ===============================================================
 // Two surveyors on a hill path: a brass theodolite (angles, no distances) and a brass chain (distances, no angles); their
 // half-maps merge into one engraved plate. An edge and its reverse read by the boundary cell (same) and the surface (sign).
+const MAP_Y = 1.6;
+// the edge boards stand right of the half-maps, so a phone can show them and their readings without cutting a map
+const EX = 0.7;
 const STAKES = [[-4.4, -0.2], [-3.2, 0.25], [-2.0, -0.1], [-0.8, 0.3]];
 const surveyors = set('sv', (l) => {
   const walk = clamp01(l / 20);
@@ -34,20 +37,20 @@ const surveyors = set('sv', (l) => {
   // the half-maps and the merged plate
   const merge = ease((l - 13.2) / 2.0);
   // the half-maps rest on one long wooden stand; the edge tiles on a two-ledge shelf
-  out.push(...standFor('sv-mz', [-1.3, 1.6, -0.72], [3.7, 1.1, 0.1]));
-  out.push({ id: 'sv-ma', kind: 'slab', material: 'brass', channel: 1, tint: '#b88a46', pos: [-2.2 + 0.85 * merge, 1.6, -0.7], size: [1.7, 1.1, 0.06], g: 60 });
-  out.push({ id: 'sv-mb', kind: 'slab', material: 'brass', channel: 1, tint: '#d8a95c', pos: [-0.4 - 0.85 * merge, 1.6, -0.75], size: [1.7, 1.1, 0.06], g: 60 });
-  out.push({ id: 'sv-ang', kind: 'tubes', material: 'brass', channel: 3, paths: [[[-2.9 + 0.85 * merge, 1.3, -0.62], [-2.2 + 0.85 * merge, 1.9, -0.62], [-1.5 + 0.85 * merge, 1.4, -0.62]]], thick: 0.02, g: 30, straight: true });
-  out.push({ id: 'sv-dst', kind: 'tubes', material: 'chalk', channel: 3, paths: [[[-1.1 - 0.85 * merge, 1.3, -0.67], [0.3 - 0.85 * merge, 1.3, -0.67]]], thick: 0.02, g: 20, straight: true });
-  out.push(word('sv-mw', merge > 0.5 ? 'one map: angles and distances' : 'angles only · distances only', [-1.3, 2.35, -0.6], { h: 0.15, ink: 'chalk' }));
+  out.push(...standFor('sv-mz', [-1.3, MAP_Y, -0.72], [3.7, 1.1, 0.1]));
+  out.push({ id: 'sv-ma', kind: 'slab', material: 'brass', channel: 1, tint: '#b88a46', pos: [-2.2 + 0.85 * merge, MAP_Y, -0.7], size: [1.7, 1.1, 0.06], g: 60 });
+  out.push({ id: 'sv-mb', kind: 'slab', material: 'brass', channel: 1, tint: '#d8a95c', pos: [-0.4 - 0.85 * merge, MAP_Y, -0.75], size: [1.7, 1.1, 0.06], g: 60 });
+  out.push({ id: 'sv-ang', kind: 'tubes', material: 'brass', channel: 3, paths: [[[-2.9 + 0.85 * merge, MAP_Y - 0.3, -0.62], [-2.2 + 0.85 * merge, MAP_Y + 0.3, -0.62], [-1.5 + 0.85 * merge, MAP_Y - 0.2, -0.62]]], thick: 0.02, g: 30, straight: true });
+  out.push({ id: 'sv-dst', kind: 'tubes', material: 'chalk', channel: 3, paths: [[[-1.1 - 0.85 * merge, MAP_Y - 0.3, -0.67], [0.3 - 0.85 * merge, MAP_Y - 0.3, -0.67]]], thick: 0.02, g: 20, straight: true });
+  out.push(word('sv-mw', merge > 0.5 ? 'one map: angles and distances' : 'angles only · distances only', [-1.3, MAP_Y + 0.75, -0.6], { h: 0.15, ink: 'chalk' }));
   // the edge and its reverse, read by both surveyors
-  out.push(...shelf('sv-es', { x: [-0.1, 1.5], ys: [0.15, -1.1], z: -0.4, d: 0.08, top: 0.95, from: 2 }));
+  out.push(...shelf('sv-es', { x: [-0.1 + EX, 1.5 + EX], ys: [0.15, -1.1], z: -0.4, d: 0.08, top: 0.95, from: 2 }));
   [0, 1].forEach((k) => {
     const y = 0.55 - k * 1.25; const e = V.EDGE[k]; const lightLeft = e.lighter < 0;
-    out.push({ id: `sv-el${k}`, kind: 'slab', material: 'chalk', channel: 1, tint: lightLeft ? '#e9e3d6' : '#4a4743', pos: [0.3, y, -0.4], size: [0.8, 0.8, 0.08], g: 40, from: 2 });
-    out.push({ id: `sv-er${k}`, kind: 'slab', material: 'chalk', channel: 1, tint: lightLeft ? '#4a4743' : '#e9e3d6', pos: [1.1, y, -0.4], size: [0.8, 0.8, 0.08], g: 40, from: 2 });
-    out.push(word(`sv-eb${k}`, `boundary ${f3(e.boundary)}`, [2.4, y + 0.15, -0.3], { h: 0.14, ink: 'gold', from: 2 }));
-    out.push(word(`sv-es${k}`, `lighter: ${e.lighter > 0 ? 'right' : 'left'}`, [2.4, y - 0.15, -0.3], { h: 0.14, ink: 'chalk', from: 3 }));
+    out.push({ id: `sv-el${k}`, kind: 'slab', material: 'chalk', channel: 1, tint: lightLeft ? '#e9e3d6' : '#4a4743', pos: [0.3 + EX, y, -0.4], size: [0.8, 0.8, 0.08], g: 40, from: 2 });
+    out.push({ id: `sv-er${k}`, kind: 'slab', material: 'chalk', channel: 1, tint: lightLeft ? '#4a4743' : '#e9e3d6', pos: [1.1 + EX, y, -0.4], size: [0.8, 0.8, 0.08], g: 40, from: 2 });
+    out.push(word(`sv-eb${k}`, `boundary ${f3(e.boundary)}`, [2.4 + EX, y + 0.15, -0.3], { h: 0.14, ink: 'gold', from: 2 }));
+    out.push(word(`sv-es${k}`, `lighter: ${e.lighter > 0 ? 'right' : 'left'}`, [2.4 + EX, y - 0.15, -0.3], { h: 0.14, ink: 'chalk', from: 3 }));
   });
   out.push(...board('sv-tb', [1.8, -1.55, 0.4], ['boundary/surface · boundary/motion', 'What/Where · track/heading · where/how fast'], { h: 0.13, from: 4, to: 5 }));
   out.push(...loom('sv-lm', { x0: 4.5, y0: 1.75, w: 1.3, z: -0.9, path: false, from: 5 }));
@@ -81,15 +84,15 @@ const bells = set('bl', (l) => {
   [1.9, 0.75].forEach((by, k) => out.push({ id: `bl-bm${k}`, kind: 'slab', material: 'wood', channel: 1, pos: [0, by + 0.14, -0.3], size: [5.7, 0.08, 0.3], g: 60 }));
   BELLS.forEach((name, i) => {
     out.push(...bellProp(`bl-b${i}`, { top: [BX(i), BY(i) + 0.1, -0.3], height: 0.55, swing: ringAt(l, i), frame: false }).pieces);
-    out.push(word(`bl-n${i}`, name, [BX(i), BY(i) - 0.62, 0.05], { h: 0.14, ink: 'gold' }));
-    out.push(word(`bl-k${i}`, KINDS[i], [BX(i), BY(i) - 0.86, 0.05], { h: 0.13, ink: 'chalk', from: 1 }));
+    out.push(word(`bl-n${i}`, name, [BX(i), BY(i) - 0.68, 0.05], { h: 0.14, ink: 'gold' }));
+    out.push(word(`bl-k${i}`, KINDS[i], [BX(i), BY(i) - 0.89, 0.05], { h: 0.14, ink: 'chalk', from: 1 }));
   });
   // the cellar: two bells, sound rings stopping at its walls
   out.push({ id: 'bl-cw', kind: 'slab', material: 'stone', channel: 1, tint: '#3a3632', pos: [0, FLOOR_Y + 0.7, -0.75], size: [6.0, 1.4, 0.1], g: 80, from: 3 });
   ['volition gate', 'grid and place'].forEach((name, i) => {
     const x = -1.2 + i * 2.4;
-    out.push(...bellProp(`bl-c${i}`, { top: [x, -0.51, -0.3], height: 0.45, swing: l > 13.2 ? 0.3 * Math.sin((l - 13.2) * 3 + i) : 0, frame: false, from: 3 }).pieces);
-    out.push(word(`bl-cn${i}`, name, [x, -1.62, 0.0], { h: 0.13, ink: 'chalk', from: 3 }));
+    out.push(...bellProp(`bl-c${i}`, { top: [x, -0.51, -0.3], height: 0.45, swing: l > 13.2 ? 0.3 * Math.sin((l - 13.2) * 3 + i) : 0, frame: false, material: 'gold', from: 3 }).pieces); // gold reads against the dark cellar wall
+    out.push(word(`bl-cn${i}`, name, [x, -1.62, 0.0], { h: 0.14, ink: 'chalk', from: 3 }));
   });
   // the rope room: ropes and no bells
   out.push({ id: 'bl-rb', kind: 'slab', material: 'wood', channel: 1, pos: [3.95, 2.25, -0.2], size: [1.6, 0.08, 0.12], g: 30, from: 4 },

@@ -32,23 +32,23 @@ export function registerBook(meta) {
 }
 
 registerBook({
-  id: 'geb', title: 'Gödel, Escher, Bach', author: 'Douglas R. Hofstadter', prefix: 'ep',
+  id: 'geb', short: 'GEB', title: 'Gödel, Escher, Bach', author: 'Douglas R. Hofstadter', prefix: 'ep',
   study: 'docs/rebuild/geb-study', notes: 'js/cinema/notes', lessons: 'examples/corpus/geb/compiled/lessons', status: 'made',
   load: () => import('./geb.js'),
 });
 registerBook({
-  id: 'cmrb', title: 'Conscious Mind, Resonant Brain', subtitle: 'How each brain makes a mind', author: 'Stephen Grossberg', prefix: 'c',
+  id: 'cmrb', short: 'CMRB', title: 'Conscious Mind, Resonant Brain', subtitle: 'How each brain makes a mind', author: 'Stephen Grossberg', prefix: 'c',
   study: 'docs/rebuild/cmrb-study', notes: 'js/cinema/books/cmrb/notes', lessons: 'examples/corpus/cmrb/compiled/lessons', status: 'made',
   load: () => import('./cmrb.js'),
 });
 registerBook({
-  id: 'gebf', title: 'Foundations of Gödel, Escher, Bach', subtitle: 'Logic, sets, machines and self-reference from the ground up',
+  id: 'gebf', short: 'GEB foundations', title: 'Foundations of Gödel, Escher, Bach', subtitle: 'Logic, sets, machines and self-reference from the ground up',
   author: 'Our own course', prefix: 'gf',
   study: 'docs/rebuild/gebf-study', notes: 'js/cinema/books/gebf/notes', lessons: 'examples/corpus/gebf/compiled/lessons', status: 'building',
   load: () => import('./gebf.js'),
 });
 registerBook({
-  id: 'cmrbf', title: 'Foundations of Conscious Mind, Resonant Brain', subtitle: 'Change, dynamics, chance, neurons and senses from the ground up',
+  id: 'cmrbf', short: 'CMRB foundations', title: 'Foundations of Conscious Mind, Resonant Brain', subtitle: 'Change, dynamics, chance, neurons and senses from the ground up',
   author: 'Our own course', prefix: 'rf',
   study: 'docs/rebuild/cmrbf-study', notes: 'js/cinema/books/cmrbf/notes', lessons: 'examples/corpus/cmrbf/compiled/lessons', status: 'building',
   load: () => import('./cmrbf.js'),
@@ -68,6 +68,17 @@ export function bookIdOf(search = '') {
 export const filmPattern = (book) => new RegExp(`^(${book.prefix}\\d\\d(?:d\\d+)?)(?:@(\\d+(?:\\.\\d+)?))?$`);
 /** The episode a deep dive branches from: c01d3 -> c01, ep05d10 -> ep05; an episode is its own parent. */
 export const parentOf = (filmId) => filmId.replace(/d\d+$/, '');
+/** A caption as a viewer reads it: the film ids its author wrote (gf09, c03) become the episode numbers the screen shows,
+ *  with the book's short name when the film belongs to another book and the caption has not named it. */
+export function inWords(text, bookId) {
+  const all = books(); const id = `(?:${all.map((b) => b.prefix).join('|')})\\d\\d`;
+  return text.replace(new RegExp(`\\b${id}(?:(?:, | and )${id})*\\b`, 'g'), (run) => {
+    const ids = run.match(new RegExp(id, 'g')); const of = (x) => all.find((b) => x.replace(/\d+$/, '') === b.prefix);
+    const book = of(ids[0]); if (ids.some((x) => of(x) !== book)) return run;
+    const name = book.id === bookId || !book.short || text.includes(book.short) ? '' : `${book.short} `;
+    return `${name}episode${ids.length > 1 ? 's' : ''} ${run.replace(new RegExp(id, 'g'), (x) => String(Number(x.slice(-2))))}`;
+  });
+}
 /** The address of a book's palace, or of one of its films at a moment. The default book keeps its plain addresses. */
 export function filmHref(bookId, filmId = null, t = null) {
   const q = bookId === DEFAULT_BOOK ? '' : `?book=${encodeURIComponent(bookId)}`;

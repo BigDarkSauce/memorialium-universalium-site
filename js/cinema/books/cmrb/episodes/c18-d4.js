@@ -61,7 +61,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0, 0.6, 10.0], [0, 0.3, 0], 10), cam(30, [0.2, 0.7, 10.2], [0.1, 0.3, 0], 10)],
       shots: shots(7),
-      model: { text: 'our toys: ceiling learning rate 0.3, ten trials each; READ rate 0.5 (cogem.js readCycle)', up: 0.86 },
+      model: { text: 'our toys: ceiling learning rate 0.3, ten trials each; READ rate 0.5', up: 0.86 },
     },
   ],
 });

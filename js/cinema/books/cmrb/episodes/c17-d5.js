@@ -45,7 +45,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 0.8, 9.4], [0, 0.1, 0], 10), cam(13, [0.3, 0.8, 9.0], [0.2, 0.1, 0], 10), cam(26, [0.0, 0.9, 9.6], [0, 0.1, 0], 10)],
       shots: shots(6),
-      model: { text: 'our toy: inputs 1/n per item, the masking field of wm.js with sizes 2 and 3', up: 0.86 },
+      model: { text: 'our toy: inputs 1/n per item, a masking field with sizes 2 and 3', up: 0.86 },
     },
     {
       id: 'three-levels', dur: 24, title: 'Three shelves for a sentence',

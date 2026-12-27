@@ -99,7 +99,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [cam(1.6, [-0.2, 1.4, 10.0], [0.0, 0.1, 0], 11), cam(20, [0.2, 1.6, 9.8], [0.1, 0.2, 0], 11), cam(40, [0.0, 1.4, 10.0], [0.1, 0.1, 0], 11)],
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0), shot(31.4), shot(35.8)],
-      model: { text: 'dopamine: our toy (the book prints no equation for the SNc filter); dipole: the book\'s ch13 laws, our numbers', up: 0.86 },
+      model: { text: 'dopamine: our toy (the book prints no equation for the SNc filter); dipole: the book\'s chapter 13 laws, our numbers', up: 0.86 },
     },
     {
       id: 'bead-strings', dur: 32, title: 'Combs over a thread of beads',
@@ -114,7 +114,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [cam(1.6, [-0.4, 1.6, 8.6], [-0.6, 0.0, 0], 10), cam(16, [-0.8, 1.4, 8.0], [-0.8, 0.0, 0], 10), cam(32, [0.0, 1.8, 8.8], [-0.2, 0.2, -0.2], 10)],
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
-      model: { text: 'our Masking Field toy (wm.js) and reward gain', up: 0.86 },
+      model: { text: 'our Masking Field toy and reward gain', up: 0.86 },
     },
     {
       id: 'sluice-sieve', dur: 32, title: 'A sieve and a sluice at a reservoir',

@@ -27,7 +27,7 @@ function el(tag, cls, attrs = {}) {
 
 const typing = (t) => t instanceof HTMLElement && (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['range', 'button', 'checkbox'].includes(t.type)));
 
-export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper = () => {}, onHold = () => {}, onEnd = () => {}, onChange = () => {}, onNames = () => {} }) {
+export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper = () => {}, onHold = () => {}, onEnd = () => {}, onChange = () => {}, onNames = () => {}, read = (t) => t }) {
   const ep = episode.ep;
   let c = clock.start(); let lastHeld = null; let ended = false;
   const chapters = timeline.chapters(ep);
@@ -131,7 +131,7 @@ export function createPlayer(root, { episode, cast = [], deeper = [], onDeeper =
       const next = scene.beats.find((b) => b.at > beat.at);
       const until = next ? next.at : scene.dur;
       const a = span(local, beat.at, beat.at + 0.7) * (1 - span(local, until - 0.45, until));
-      if (say.textContent !== beat.say) { say.textContent = beat.say; who.textContent = beat.who ? `${beat.who}` : ''; who.hidden = !beat.who; caption.dataset.who = beat.who ?? ''; }
+      if (say.muText !== beat.say) { say.muText = beat.say; say.textContent = read(beat.say); who.textContent = beat.who ? `${beat.who}` : ''; who.hidden = !beat.who; caption.dataset.who = beat.who ?? ''; }
       caption.style.opacity = String(c.held ? 1 : a);
       caption.style.transform = `translateY(${((1 - (c.held ? 1 : a)) * 10).toFixed(1)}px)`;
     } else { caption.style.opacity = '0'; }

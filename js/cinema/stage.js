@@ -14,7 +14,7 @@ import { badgeSpot } from '../core/cinema/phone.js';
 
 const MAX_DPR = 1.5;
 
-export function createStage(host, THREE, { n = 12000, background = '#06070c' } = {}) {
+export function createStage(host, THREE, { n = 12000, background = '#06070c', read = (t) => t } = {}) {
   const pr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
   renderer.setPixelRatio(pr);
@@ -54,7 +54,7 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c' } =
       seen.add(l.id);
       let el = pool.get(l.id);
       if (!el) { el = document.createElement('span'); el.className = 'cine-label'; layer.appendChild(el); pool.set(l.id, el); }
-      if (el.textContent !== l.text) { el.textContent = l.text; el.muWidth = 0; }
+      if (el.muText !== l.text) { el.muText = l.text; el.textContent = read(l.text); el.muWidth = 0; }
       el.dataset.tone = l.tone ?? 'sand';
       el.dataset.size = l.size ?? 'md';
       if (l.lang) el.lang = l.lang; else el.removeAttribute('lang');

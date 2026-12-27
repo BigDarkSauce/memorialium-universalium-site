@@ -31,7 +31,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(0, [0, 0.6, 10.4], [0, 0.1, 0], 10.5), cam(15, [0.4, 0.7, 10.0], [0.2, 0.1, 0], 10.5), cam(30, [0, 0.7, 10.6], [0, 0.1, 0], 10.5)],
       shots: shots(7),
-      model: { text: 'extinction: cogem.js, our toy (I = 0.5, A = 0.1, ρ = 12, η = 0.5, β = 0.3)', up: 0.86 },
+      model: { text: 'extinction: our toy (I = 0.5, A = 0.1, ρ = 12, η = 0.5, β = 0.3)', up: 0.86 },
     },
     {
       id: 'dark-side', dur: 30, title: 'Two rooms, each dark and light',
@@ -46,7 +46,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0, 3.6, 9.4], [0, -0.8, 0], 10.5), cam(15, [0.3, 3.2, 9.6], [0.2, -0.7, 0], 10.5), cam(30, [0, 3.4, 9.8], [0, -0.7, 0], 10.5)],
       shots: shots(7),
-      model: { text: `${V.SHUTTLE_MODEL}; runway: dipole.js rebound, I = 1, J = 1, 2, 4`, up: 0.86 },
+      model: { text: `${V.SHUTTLE_MODEL}; runway: dipole rebound, I = 1, J = 1, 2, 4`, up: 0.86 },
     },
     {
       id: 'adaptive-resonance', dur: 26, title: 'A wide net before finer nets',

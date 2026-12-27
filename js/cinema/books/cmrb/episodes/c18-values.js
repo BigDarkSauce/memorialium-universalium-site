@@ -21,7 +21,7 @@ export const PAIR0 = pairing({ trials: 0 });
 export const PAIR = pairing({ trials: 6 });
 export const PAIR_SATED = pairing({ trials: 6, D: 0 });
 export const PAIR_STEPS = Object.freeze([0, 1, 2, 3, 4, 5, 6].map((t) => pairing({ trials: t })));
-export const PAIR_MODEL = 'our toy: threshold 1.2, learning rate 0.5, initial incentive 0.3 (cogem.js pairing)';
+export const PAIR_MODEL = 'our toy: threshold 1.2, learning rate 0.5, initial incentive 0.3';
 
 // ---- blocking by limited capacity plus feedback (ch13.C, G): (1 + sqrt 17)/8 ---------------------------------------------
 export const BLOCK = blockingEquilibrium({ c: 4, w: 1 });
@@ -100,12 +100,12 @@ export const RECON = Object.freeze({
   shut: reconsolidate({ reactivated: false, event: 'anisomycin' }),
   recall: reconsolidate({ at: 1, event: 'none' }),
 });
-export const RECON_MODEL = 'our toy: window 4 h, read-in rate 0.5, six cycles (READ teaching, cogem.js readTeach)';
+export const RECON_MODEL = 'our toy: window 4 h, read-in rate 0.5, six cycles (READ teaching)';
 export const TRAUMA = Object.freeze([4, 8].map((c) => blockingEquilibrium({ c })));
 export const TRAUMA_EXT = blockingEquilibrium({ c: 8, w: 0.1 });
 export const EXT = extinction({ kind: 'excitor' });
 export const INH = extinction({ kind: 'inhibitor' });
-export const EXT_MODEL = 'our toy: I = 0.5, A = 0.1, rebound gain 12, rates 0.5 and 0.3 (cogem.js extinction)';
+export const EXT_MODEL = 'our toy: I = 0.5, A = 0.1, rebound gain 12, rates 0.5 and 0.3';
 
 // ---- dive 2 runs: the dipole equilibrated to J = 2, then J shut off at model time 6 ---------------------------------------
 export const DIP_RUN = simulate({ I: [[0, 1]], J: [[0, 2], [6, 0]] }, { A: 1, B: 1, dt: 0.01, T: 12 });

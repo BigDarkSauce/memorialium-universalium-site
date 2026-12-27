@@ -63,7 +63,7 @@ export function createBodies(THREE, scene) {
     const w = Math.max(8, Math.ceil(wide) + px * 0.4); c.width = w; c.height = Math.ceil(px * 1.35);
     g.font = font; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillStyle = '#fff';
     if (!mono) g.fillText(spec.text, w / 2, c.height / 2);
-    else for (const { ch, x, squeeze } of setInCells(spec.text, (s) => g.measureText(s).width / px)) { g.setTransform(squeeze, 0, 0, 1, (w - wide) / 2 + x * px, c.height / 2); g.fillText(ch, 0, 0); }
+    else for (const { draw, size, rise, x, squeeze } of setInCells(spec.text, (s) => g.measureText(s).width / px)) { g.setTransform(squeeze * size, 0, 0, size, (w - wide) / 2 + x * px, c.height / 2 - rise * px); g.fillText(draw, 0, 0); }
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const tint = new THREE.Color(MATERIALS[spec.material].color);
     const mat = new THREE.ShaderMaterial({

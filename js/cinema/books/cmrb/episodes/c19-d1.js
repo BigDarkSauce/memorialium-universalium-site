@@ -159,7 +159,7 @@ const motivator = set('ma', (l) => {
   lab('surp', 'a ship nobody expected: the bell rings', [1.6, FY + 2.75, 0], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
   lab('tide', 'the tide clock silences the bell for ships due at their hour', [2.6, FY + 1.8, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
   lab('comp', 'complementary: one follows expectations, the other learns from their failures', [0, FY + 2.75, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 27.2, 27.8, 30.2, 30.6) }),
-  lab('brk', 'the analogy breaks: the bell is graded firing, and the clock a population of timed cells (ch15)', [0, FY - 0.25, 1.6], { tone: 'dim', size: 'xs', alpha: end(31.0) }),
+  lab('brk', 'the analogy breaks: the bell is graded firing, and the clock a population of timed cells (chapter 15)', [0, FY - 0.25, 1.6], { tone: 'dim', size: 'xs', alpha: end(31.0) }),
 ]);
 
 // =============================================== learning-value ==============================================================
@@ -222,7 +222,7 @@ export const CAST = Object.freeze([
   part('selective satiation', 'orchard', 'leaf', 'desirability-selective', `food-specific drives fall; the sated food's value dims and choice shifts (${f1(V.SAT.score)} points in our toy), unless OFC or amygdala is lesioned`, 'two orchards and a signpost at the fork that swings to the food still wanted',
     'c19d1.desirability-selective', 'The stomach lamp stands for many drive signals; real satiety acts on hypothalamic cells, not one lamp.'),
   part('the SNc reward expectation filter', 'bell', 'brass', 'motivator-amygdala', 'dopamine bursts for unexpected reward, falls silent for predicted reward and dips for omitted reward; our toy, since the book prints no equation', 'a harbour bell that rings only for unexpected ships, silenced by a tide clock for ships due at their hour',
-    'c19d1.motivator-amygdala', 'The bell is graded firing, and the tide clock a population of timed cells (ch15), not one clock.'),
+    'c19d1.motivator-amygdala', 'The bell is graded firing, and the tide clock a population of timed cells (chapter 15), not one clock.'),
   part('taste-drive cells', 'spice rack', 'glass', 'learning-value', 'each taste multiplied by its drive; value sums them, so a sated taste counts for little', 'a rack of tinted jars, each under a lamp as bright as its hunger',
     'c19d1.learning-value', 'Light adds; the cells multiply, and real tastes are many receptor signals, not four jars.'),
   part('learned value categories', 'mould', 'wax', 'learning-value', 'a value category learns, by the instar law, the taste-drive pattern that won it, and is protected by top-down matching', 'wax moulds that fill for the pattern of light they were shaped by',

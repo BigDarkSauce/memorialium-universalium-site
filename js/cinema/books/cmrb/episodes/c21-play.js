@@ -38,7 +38,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [TOPCAM(0, 0.6), TOPCAM(13), TOPCAM(26, 0.4)],
       shots: shots(6),
-      model: { text: 'our loop of five points (cm); turns and runs from grid.js routeMoves', up: 0.86 },
+      model: { text: 'our loop of five points (cm); turns and runs computed from it', up: 0.86 },
     },
     {
       id: 'lanterns-field', dur: 26, title: 'Lanterns over a dark field',
@@ -66,7 +66,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [TOPCAM(1.6, 0.6), TOPCAM(14), TOPCAM(28, 0.3)],
       shots: shots(6),
-      model: { text: 'lattices of stripe spacing 20 and 35 cm (grid.js hexLattice); the phases are ours', up: 0.86 },
+      model: { text: 'lattices of stripe spacing 20 and 35 cm; the phases are ours', up: 0.86 },
     },
     {
       id: 'ring-track', dur: 30, title: 'A bead on a ring',
@@ -127,7 +127,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [cam(1.6, [0.0, 3.0, 8.6], [0, -0.6, -0.4], 10.5), cam(15, [0.3, 3.2, 8.2], [0.2, -0.6, -0.4], 10.5), cam(30, [0.0, 3.0, 8.8], [0, -0.5, -0.4], 10.5)],
       shots: shots(7),
-      model: { text: 'our twelve stakes and vigilance ρ = 0.7 (art.js art1)', up: 0.86 },
+      model: { text: 'our twelve stakes and vigilance ρ = 0.7', up: 0.86 },
     },
     {
       id: 'your-fences', dur: 22, title: 'Turn the fence yourself',

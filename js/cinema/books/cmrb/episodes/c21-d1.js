@@ -32,7 +32,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(0, [0.0, 4.2, 7.8], [0, -1.0, -0.6], 10.5), cam(13, [0.3, 4.0, 7.6], [0.2, -1.0, -0.6], 10.5), cam(26, [0.0, 4.2, 7.9], [0, -1.0, -0.6], 10.5)],
       shots: shots(6),
-      model: { text: 'our voyage of five points (cm), grid.js routeMoves; rhythm bands as the book states', up: 0.86 },
+      model: { text: 'our voyage of five points (cm); rhythm bands as the book states', up: 0.86 },
     },
     {
       id: 'looking-reaching', dur: 26, title: 'A reel between two buoys',
@@ -60,7 +60,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 2.2, 9.0], [0, -0.4, -0.2], 10.5), cam(13, [0.3, 2.4, 8.6], [0.2, -0.4, -0.2], 10.5), cam(26, [0.0, 2.4, 9.2], [0, -0.4, -0.2], 10.5)],
       shots: shots(6),
-      model: { text: 'our mould: four weights, ε = 1, input (0.1, 0.6, 0.2, 0.1) (learn.js gsd)', up: 0.86 },
+      model: { text: 'our mould: four weights, ε = 1, input (0.1, 0.6, 0.2, 0.1)', up: 0.86 },
     },
   ],
 });

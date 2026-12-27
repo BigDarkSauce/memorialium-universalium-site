@@ -83,7 +83,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [cam(1.6, [0, 2.2, 11.6], [0, 0.2, 0], 11.5), cam(13, [0.6, 3.2, 11.0], [0.4, 0.2, 0], 11.5), cam(26, [0, 3.6, 11.4], [0, 0.4, 0], 11.5)],
       shots: shots(6),
-      model: { text: 'our toy: tonic arousal 2, shock 2 changed to 3 or 1, A = B = 1 (dipole.js jump)', up: 0.86 },
+      model: { text: 'our toy: tonic arousal 2, shock 2 changed to 3 or 1, A = B = 1', up: 0.86 },
     },
     {
       id: 'fear-relief', dur: 29, title: 'Fear and relief on one balance',

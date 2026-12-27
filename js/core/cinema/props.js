@@ -116,8 +116,8 @@ export function column(id, { foot, height = 2, radius = 0.2, material = 'stone',
 export function jar(id, { foot, height = 1.2, radius = 0.34, level = 0.5, liquid = 'water', tint, ...t }) {
   const r = radius; const h = height; const k = Math.max(0, Math.min(1, level)); const m = { channel: 2, ...t }; const top = h * 0.05 + k * h * 0.8;
   return { at: { surface: V(foot, [0, top, 0]), rim: V(foot, [0, h, 0]) }, pieces: [
-    turned(`${id}-glass`, 'glass', foot, [[0, 0], [r * 0.92, 0], [r, 0.04 * h], [r, 0.84 * h], [r * 0.9, 0.92 * h], [r * 0.9, 0.96 * h], [r * 0.97, 0.98 * h], [r * 0.97, h], [r * 0.84, h], [r * 0.84, 0.92 * h], [r * 0.94, 0.84 * h], [r * 0.94, 0.06 * h], [0, 0.04 * h]], { ...m, g: 90 }),
-    ...(k > 0 ? [turned(`${id}-fill`, liquid === 'mercury' ? 'iron' : 'glass', V(foot, [0, h * 0.05, 0]), [[0, 0], [r * 0.92, 0], [r * 0.92, k * h * 0.8], [0, k * h * 0.8]], { ...m, channel: 3, tint: tint ?? (liquid === 'mercury' ? '#c9d2dc' : '#2f7fb5'), g: 90 })] : []),
+    turned(`${id}-glass`, 'glass', foot, [[0, 0], [r * 0.92, 0], [r, 0.04 * h], [r, 0.84 * h], [r * 0.9, 0.92 * h], [r * 0.9, 0.96 * h], [r * 0.97, 0.98 * h], [r * 0.97, h], [r * 0.84, h], [r * 0.84, 0.92 * h], [r * 0.94, 0.84 * h], [r * 0.94, 0.06 * h], [0, 0.04 * h]], { tint: '#7d95a0', ...m, g: 90 }), // dull glass, so the level of the liquid is what one sees
+    ...(k > 0 ? [turned(`${id}-fill`, liquid === 'mercury' ? 'iron' : 'glass', V(foot, [0, h * 0.05, 0]), [[0, 0], [r * 0.92, 0], [r * 0.92, k * h * 0.8], [0, k * h * 0.8]], { ...m, channel: 3, tint: tint ?? (liquid === 'mercury' ? '#c9d2dc' : '#7ccaff'), g: 90 })] : []),
   ] };
 }
 

@@ -60,7 +60,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 2.6, 8.8], [0, -0.5, -0.4], 10.5), cam(13, [0.3, 2.8, 8.4], [0.2, -0.5, -0.4], 10.5), cam(26, [0.0, 2.8, 9.0], [0, -0.5, -0.4], 10.5)],
       shots: shots(6),
-      model: { text: 'learned spacings and scores are the book\'s; 2s/√3 from grid.js moduleCheck', up: 0.86 },
+      model: { text: 'learned spacings and scores are the book\'s; 2s/√3 is our check', up: 0.86 },
     },
   ],
 });

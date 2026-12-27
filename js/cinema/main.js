@@ -12,7 +12,7 @@ import * as THREE from '../../vendor/three/three.module.js';
 import { createStage } from './stage.js';
 import { createPlayer } from './player.js';
 import { createPalace } from './palace.js';
-import { books, bookById, bookIdOf, filmPattern, parentOf, filmHref } from './books/index.js';
+import { books, bookById, bookIdOf, filmPattern, parentOf, filmHref, inWords } from './books/index.js';
 import { fit, bezier3 } from './camera.js';
 import { phoneView, phoneHoldView } from '../core/cinema/phone.js';
 import { createFreeCam } from './freecam.js';
@@ -55,14 +55,14 @@ async function boot() {
   const which = bookIdOf(location.search);
   if (!which.known) page.dataset.bookError = `no book "${which.asked}"`;
   const meta = bookById(which.id); const book = await meta.load();
-  const { EPISODES, stationById, castOf } = book;
+  const { EPISODES, stationById, castOf } = book; const read = (text) => inWords(text, meta.id);
   const episodeOfStation = (sid) => { const st = stationById(sid); return st?.episode && EPISODES[st.episode] ? st.episode : null; };
   page.dataset.book = meta.id;
   watchedKey = meta.id === 'geb' ? WATCHED_KEY : `${WATCHED_KEY}.${meta.id}`;
   document.title = `${meta.title} · Cinema · Memorialium Universalium`;
   await Promise.all([document.fonts.load('600 80px "EB Garamond"'), document.fonts.load('400 20px "EB Garamond"'), document.fonts.load('400 16px "Alegreya Sans"'), document.fonts.load('400 16px "IBM Plex Mono"')]).catch(() => {});
   const stageHost = document.querySelector('[data-stage]'); const ui = document.querySelector('[data-ui]');
-  const stage = createStage(stageHost, THREE, { n: N });
+  const stage = createStage(stageHost, THREE, { n: N, read });
   let watched = readWatched();
   let mode = 'board'; let flight = null; let hold = null; let bridge = null; let dirty = true; let last = null; let lastBoardDraw = 0; let flightId = 0;
   let current = null; // the last frame drawn
@@ -167,7 +167,7 @@ async function boot() {
     const root = el('div', 'cine-player', { hidden: '' }); playerHost.append(root);
     const f = { id, station: entry.station, episode, root, player: null, holdPanel: null, deep: entry.deep ?? null };
     f.player = createPlayer(root, {
-      onNames: stage.names,
+      onNames: stage.names, read,
       episode, cast: mod.CAST ?? castOf(entry.station), deeper: entry.deep ? [] : mod.DEEPER ?? [], onDeeper: (d) => openDeeper(d),
       onHold: () => openHold(f),
       onEnd: () => { markWatched(f.station); watched = readWatched(); palace.refresh(); },

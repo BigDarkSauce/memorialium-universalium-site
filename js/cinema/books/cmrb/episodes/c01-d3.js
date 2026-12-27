@@ -66,8 +66,9 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Shannon needs fixed states; a learning brain makes new ones: ${CATS} categories here.` },
         { at: 21.4, say: 'Dennett erred on filling-in; Damasio comes closest, without a mechanism.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.2, 0], 11), cam(13, [0.4, 0.8, 9.4], [0.2, 0.2, 0], 11), cam(26, [0.0, 0.6, 9.8], [0, 0.2, 0], 11)], [[0, [0, 1.4, -0.8], 4.8], [13.0, [-1.6, -0.6, 0.3], 3.6], [17.2, [0, 1.4, -0.8], 4.8], [21.4, [3.2, -0.6, 0.3], 3.6]]),
-      shots: shots(6),
+      camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.2, 0], 11), cam(13, [0.4, 0.8, 9.4], [0.2, 0.2, 0], 11), cam(26, [0.0, 0.6, 9.8], [0, 0.2, 0], 11)], [[0, [0, 1.4, -0.8], 4.8], [13.0, [-1.6, -2.05, 0.3], 3.6], [17.2, [0, 1.4, -0.8], 4.8], [21.4, [3.2, -0.6, 0.3], 3.6]]),
+      // shot 3 (used only to clear the challenges slate) comes at 11.8, so it is gone before the phone turns to the lamps
+      shots: shots(6).map((sh, i) => (i === 3 ? { ...sh, at: 11.8 } : sh)),
     },
   ],
 });
@@ -154,13 +155,13 @@ const RIVALS = [['Crick and Koch', 'no linking hypothesis'], ['Dehaene', 'which 
 const rivals = set('rv', (l) => {
   const out = [floor('rv-floor')];
   RIVALS.forEach(([who, verdict], k) => {
-    const x = -4.0 + k * 1.6; const on = l > 8.8 + k * 1.6 ? 1 : 0.2;
+    const x = -4.0 + k * 1.6; const on = l > 8.8 + k * 1.6 ? 0.6 : 0.2; // a modest flame, clear of the names above it
     out.push(...candle(`rv-c${k}`, [x, FLOOR_Y + 0.02, 0.2], { fl: on, h: 0.6 }));
-    out.push(word(`rv-w${k}`, who, [x, -0.2, 0.3], { h: 0.13, ink: 'gold', from: 2 }));
-    out.push(word(`rv-v${k}`, verdict, [x, -0.45, 0.3], { h: 0.1, ink: 'chalk', from: 2 }));
+    out.push(word(`rv-w${k}`, who, [x, 0.5, 0.3], { h: 0.13, ink: 'gold', from: 2 }));
+    out.push(word(`rv-v${k}`, verdict, [x, 0.25, 0.3], { h: 0.1, ink: 'chalk', from: 2 }));
   });
   out.push(...board('rv-b1', [0, 1.4, -0.8], ['attention needed: Ahissar, Ito, Lu, Gao, Krupa', 'synchrony: Engel, Fries, Singer · Buschman, Miller'], { h: 0.13, to: 2 }));
-  out.push(...board('rv-b2', [0, 1.4, -0.8], ['Watanabe: learning without attention (Chapter 10)', 'Koch and Tsuchiya: surface-shroud (Chapter 6)'], { h: 0.13, from: 2, to: 4 }));
+  out.push(...board('rv-b2', [0, 1.4, -0.8], ['Watanabe: learning without attention (Chapter 10)', 'Koch and Tsuchiya: surface-shroud (Chapter 6)'], { h: 0.13, from: 2, to: 3 }));
   out.push(...board('rv-b3', [0, 1.4, -0.8], [`ART keeps making states: ${CATS} categories, not fixed`, 'information needs a theory of its states'], { h: 0.13, from: 4 }));
   return out;
 }, (l, end) => [

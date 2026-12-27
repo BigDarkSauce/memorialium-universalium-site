@@ -52,7 +52,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 0.6, 10.4], [0, 0.1, 0], 10.5), cam(13, [0.3, 0.5, 10.0], [0.2, 0.1, 0], 10.5), cam(26, [0.0, 0.6, 10.4], [0, 0.1, 0], 10.5)],
       shots: shots(6),
-      model: { text: 'our toy: A = B = 1; the shunting law is printed (ch02 Fig 2.23)', up: 0.86 },
+      model: { text: 'our toy: A = B = 1; the shunting law is printed (chapter 2, Fig. 2.23)', up: 0.86 },
     },
     {
       id: 'bottom-paths-2', dur: 26, title: 'A switch and a dimmer',

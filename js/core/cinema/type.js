@@ -9,5 +9,15 @@ const JOINS = /[\p{M}\p{Emoji_Modifier}\p{Regional_Indicator}\u200d]/u;
 export const cells = (text) => (JOINS.test(text ?? '') ? [...seg.segment(text)].map((s) => s.segment) : [...(text ?? '')]);
 export const cellWidth = (font) => (font === 'serif' ? CELL.serif : CELL.mono);
 export const textWidth = (text, height, font = 'mono') => cells(text).length * height * cellWidth(font);
-/** Where a mono line's characters go, in ems from its left edge: { ch, x (cell centre), squeeze (horizontal scale, 1 or less) }. */
-export const setInCells = (text, measure) => cells(text).map((ch, i) => ({ ch, x: (i + 0.5) * CELL.mono, squeeze: Math.min(1, CELL.mono / Math.max(1e-6, measure(ch))) }));
+// Raised and lowered characters come from whatever fallback font a computer has, often so small that a raised n reads as a
+// quotation mark. They are drawn instead from the slate's own letters, smaller and moved up or down.
+const RAISED = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷˣʸᶻᴬᴮᴰᴱᴺᴿᵀ'; const RAISED_AS = '0123456789+−=()niabcdefghjklmoprstuvwxyzABDENRT';
+const LOWERED = '₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ'; const LOWERED_AS = '0123456789+−=()aeoxhklmnpstijruv';
+export const SCRIPT = Object.freeze({ size: 0.68, up: 0.24, down: -0.2, tuck: 0.05 });
+const scripts = new Map([...[...RAISED].map((c, i) => [c, { draw: RAISED_AS[i], rise: SCRIPT.up }]), ...[...LOWERED].map((c, i) => [c, { draw: LOWERED_AS[i], rise: SCRIPT.down }])]);
+/** Where a mono line's characters go, in ems from its left edge: { ch, x (centre), squeeze (horizontal scale, 1 or less),
+ *  draw (the letter to draw), size (its scale), rise (up, in ems) }. A raised or lowered letter leans toward what it belongs to. */
+export const setInCells = (text, measure) => cells(text).map((ch, i) => {
+  const s = scripts.get(ch); const draw = s?.draw ?? ch; const size = s ? SCRIPT.size : 1;
+  return { ch, draw, size, rise: s?.rise ?? 0, x: (i + 0.5) * CELL.mono - (s ? SCRIPT.tuck : 0), squeeze: Math.min(1, CELL.mono / Math.max(1e-6, measure(draw) * size)) };
+});

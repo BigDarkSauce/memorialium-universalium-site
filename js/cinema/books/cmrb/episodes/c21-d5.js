@@ -30,7 +30,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(0, [0.0, 4.2, 7.8], [0, -1.0, -0.6], 10.5), cam(12, [0.3, 4.0, 7.6], [0.2, -1.0, -0.6], 10.5), cam(24, [0.0, 4.2, 8.0], [0, -1.0, -0.6], 10.5)],
       shots: shots(5),
-      model: { text: 'our maze (cm) and worked DV (grid.js routeMoves, pathIntegrate, reactiveDV)', up: 0.86 },
+      model: { text: 'our maze (cm) and worked DV', up: 0.86 },
     },
     {
       id: 'sovereign-vote', dur: 26, title: 'Pebbles at a fork',
@@ -58,7 +58,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 4.0, 7.8], [0, -1.0, -0.6], 10.5), cam(13, [0.3, 3.8, 7.6], [0.2, -1.0, -0.6], 10.5), cam(26, [0.0, 4.0, 8.0], [0, -1.0, -0.6], 10.5)],
       shots: shots(6),
-      model: { text: 'pathways are the book\'s; the rate law check is grid.js spectralStep', up: 0.86 },
+      model: { text: 'pathways are the book\'s; the rate law is checked by our own run', up: 0.86 },
     },
   ],
 });

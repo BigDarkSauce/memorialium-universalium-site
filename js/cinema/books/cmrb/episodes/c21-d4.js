@@ -34,7 +34,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(0, [0.0, 4.2, 7.8], [0, -1.0, -0.6], 10.5), cam(13, [0.3, 4.0, 7.6], [0.2, -1.0, -0.6], 10.5), cam(26, [0.0, 4.2, 8.0], [0, -1.0, -0.6], 10.5)],
       shots: shots(6),
-      model: { text: 'our toy: phase noise 0.5 period, tonic inhibition 0.4, 12 visits a bin (grid.js inactivation)', up: 0.86 },
+      model: { text: 'our toy: phase noise 0.5 period, tonic inhibition 0.4, 12 visits a bin', up: 0.86 },
     },
     {
       id: 'medial-septum', dur: 26, title: 'When the oiler stops',
@@ -61,7 +61,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 1.8, 9.2], [0, -0.4, -0.4], 10.5), cam(12, [0.3, 2.0, 8.8], [0.2, -0.4, -0.4], 10.5), cam(24, [0.0, 2.0, 9.4], [0, -0.4, -0.4], 10.5)],
       shots: shots(5),
-      model: { text: 'our coincidence maps (grid.js gridMap, gridScore); the comparisons are the book\'s', up: 0.86 },
+      model: { text: 'our coincidence maps; the comparisons are the book\'s', up: 0.86 },
     },
     {
       id: 'intrinsic-theta', dur: 26, title: 'A press that inks, then prints',

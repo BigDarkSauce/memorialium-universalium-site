@@ -31,7 +31,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(0, [0.0, 4.4, 7.6], [0, -1.0, -0.6], 10.5), cam(13, [0.3, 4.2, 7.4], [0.2, -1.0, -0.6], 10.5), cam(26, [0.0, 4.4, 7.8], [0, -1.0, -0.6], 10.5)],
       shots: shots(6),
-      model: { text: 'our coincidence maps (grid.js gridMap, gridScore): fixed families, not the learned SOM', up: 0.86 },
+      model: { text: 'our coincidence maps: fixed families, not the learned SOM', up: 0.86 },
     },
     {
       id: 'most-frequent', dur: 28, title: 'Two spouts or three',
@@ -45,7 +45,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0.0, 4.4, 7.6], [0, -1.0, -0.6], 10.5), cam(14, [0.3, 4.2, 7.4], [0.2, -1.0, -0.6], 10.5), cam(28, [0.0, 4.4, 7.8], [0, -1.0, -0.6], 10.5)],
       shots: shots(6),
-      model: { text: 'box [0, 100) cm, stripe spacing 20 cm, as the book counts (grid.js coactivationEnergy)', up: 0.86 },
+      model: { text: 'box [0, 100) cm, stripe spacing 20 cm, as the book counts', up: 0.86 },
     },
     {
       id: 'grid-cells', dur: 26, title: 'Leaving the nest',

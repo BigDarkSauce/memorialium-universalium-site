@@ -89,7 +89,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0, 0.6, 11.0], [0, 0.1, 0], 11), cam(26, [0, 0.7, 11.2], [0, 0.1, 0], 11)],
       shots: shots(6),
-      model: { text: 'our reading of Fig. 13.18 as logic in moments (cogem.js gedanken): the book prints no equations here', up: 0.86 },
+      model: { text: 'our reading of Fig. 13.18 as logic in moments: the book prints no equations here', up: 0.86 },
     },
     {
       id: 'gedanken-experimentx-3', dur: 26, title: 'Drives that need two keys',
@@ -103,7 +103,7 @@ export const PLAY = Object.freeze({
       ],
       camera: [cam(1.6, [0, 0.5, 9.8], [0, 0.1, 0], 10), cam(26, [0.2, 0.6, 10.0], [0.1, 0.1, 0], 10)],
       shots: shots(6),
-      model: { text: 'our toy: cue strength R and drive D, V = R × D against V = R + D (cogem.js polyvalent)', up: 0.86 },
+      model: { text: 'our toy: cue strength R and drive D, V = R × D against V = R + D', up: 0.86 },
     },
     {
       id: 'avalanches-smallest', dur: 30, title: 'A fuse along the stamp presses',

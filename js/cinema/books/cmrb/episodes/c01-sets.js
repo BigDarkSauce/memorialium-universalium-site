@@ -14,15 +14,19 @@ const { f3 } = V;
 // Two maps of one valley; a few threads pinned between them; below, a switchboard against mercury columns under two lights.
 const PINS = [[-0.9, 1.6], [-0.3, 1.2], [0.3, 0.7], [0.9, 0.35], [-0.6, 0.15], [0.0, 1.85], [0.6, 1.4]];
 const LINKED = [1, 3];
-const SW_X = (i) => -4.0 + i * 0.6; const JAR_X = (i) => 2.6 + i * 0.6; const JY = FLOOR_Y + 0.02; const JH = 1.6; const JS = 2.6;
+const SW_X = (i) => -4.3 + i * 0.6; const JAR_X = (i) => 2.6 + i * 0.6; const JY = FLOOR_Y + 0.02; const JH = 1.6; const JS = 2.6;
+const SLATE_X = -1.1; // the slates stand left of centre, clear of a phone framing the cells and the watercolour map
 const lightAt = (l) => (l < 13.0 ? 0 : clamp01((l - 13.0) / 1.2));
 const gap = set('gp', (l) => {
   const k = lightAt(l); const sw = k > 0.5 ? V.SWITCH[1] : V.SWITCH[0];
   const out = [floor('gp-floor'),
     ...valleyMap('gp-ink', [-2.75, 1.0, -0.6], 3.3, 2.0, { style: 'ink' }),
     ...valleyMap('gp-wc', [2.75, 1.0, -0.6], 3.3, 2.0, { style: 'wc' }),
-    word('gp-t1', 'ink: cells, axons, voltages', [-2.75, 2.2, -0.45], { h: 0.15, ink: 'chalk' }),
-    word('gp-t2', 'watercolour: colour, music, pain', [2.75, 2.2, -0.45], { h: 0.15, ink: 'chalk' }),
+    // each title in two lines, large enough to read when a phone shows both maps (0.24 x 390 / 9.4 = 10 px)
+    word('gp-t1', 'ink:', [-2.75, 2.5, -0.45], { h: 0.24, ink: 'chalk' }),
+    word('gp-t1b', 'cells, axons, voltages', [-2.75, 2.22, -0.45], { h: 0.24, ink: 'chalk' }),
+    word('gp-t2', 'watercolour:', [2.75, 2.5, -0.45], { h: 0.24, ink: 'chalk' }),
+    word('gp-t2b', 'colour, music, pain', [2.75, 2.22, -0.45], { h: 0.24, ink: 'chalk' }),
     { id: 'gp-pins', kind: 'spheres', material: 'gold', channel: 3, radius: 0.06, points: PINS.map(([x, y]) => [x, y, -0.4]), g: 40, from: 1 }, // pins come with the threads they hold
   ];
   LINKED.forEach((i, j) => {
@@ -43,16 +47,16 @@ const gap = set('gp', (l) => {
     out.push({ id: `gp-jr${i}`, ...mjar(JAR_X(i), JY, JH, 0.3, { w: 0.34, from: 2 }) });
     out.push({ id: `gp-hg${i}`, kind: 'spheres', material: 'mercury', channel: 3, radius: 0.1, points: column(JAR_X(i), JY, Math.max(0.12, x * JS), 0.3, 7, 0.1), g: 50, from: 2 });
   });
-  out.push(word('gp-sw', `switches ${sw.join(' ')}`, [SW_X(1), FLOOR_Y + 1.35, 0.4], { h: 0.16, ink: 'chalk', from: 2 }));
-  out.push(word('gp-mx', `cells ${V.READS[k > 0.5 ? 1 : 0].x.map(f3).join(' ')}`, [JAR_X(1), FLOOR_Y + 1.9, 0.4], { h: 0.14, ink: 'chalk', from: 2 }));
-  out.push(...board('gp-b1', [0, -0.55, 0.5], [`light ${V.LIGHTS[0]}: inputs 0.2 0.4 0.8`, `light ${V.LIGHTS[1]}: inputs 20 40 80`], { h: 0.14, from: 2, to: 4 }));
-  out.push(...board('gp-b2', [0, -0.55, 0.5], [`ratios ${f3(V.READS[1].ratios[0])} : ${f3(V.READS[1].ratios[1])} : 1 in both lights`, `total ${f3(V.READS[0].total)} → ${f3(V.READS[1].total)}, below B = 1`], { h: 0.14, from: 4, to: 5 }));
-  out.push(...board('gp-b3', [0, -0.55, 0.5], ['autonomous adaptive intelligence', 'emblem: learn fast, forget nothing old'], { h: 0.15, from: 5 }));
+  out.push(word('gp-sw', `switches ${sw.join(' ')}`, [SW_X(1) - 0.25, FLOOR_Y + 1.35, 0.4], { h: 0.16, ink: 'chalk', from: 2 }));
+  out.push(word('gp-mx', `cells ${V.READS[k > 0.5 ? 1 : 0].x.map(f3).join(' ')}`, [JAR_X(1), FLOOR_Y + 1.76, 0.4], { h: 0.14, ink: 'chalk', from: 2 }));
+  out.push(...board('gp-b1', [SLATE_X, -0.55, 0.5], [`light ${V.LIGHTS[0]}: inputs 0.2 0.4 0.8`, `light ${V.LIGHTS[1]}: inputs 20 40 80`], { h: 0.14, from: 2, to: 4 }));
+  out.push(...board('gp-b2', [SLATE_X, -0.55, 0.5], [`ratios ${f3(V.READS[1].ratios[0])} : ${f3(V.READS[1].ratios[1])} : 1 in both lights`, `total ${f3(V.READS[0].total)} → ${f3(V.READS[1].total)}, below B = 1`], { h: 0.14, from: 4, to: 5 }));
+  out.push(...board('gp-b3', [SLATE_X, -0.55, 0.5], ['autonomous adaptive intelligence', 'emblem: learn fast, forget nothing old'], { h: 0.15, from: 5 }));
   return out;
 }, (l, end) => [
-  lab('pin', 'a theory supplies threads, not a third map', [0, 2.3, -0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
-  lab('lt', lightAt(l) > 0.5 ? `light ${V.LIGHTS[1]}` : `light ${V.LIGHTS[0]}`, [0, 0.35, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 21.0, 21.6) }),
-  lab('brk', 'the book says the circuit makes the experience: no third valley', [0, 2.7, -0.2], { tone: 'dim', size: 'xs', alpha: end(22.4) }),
+  lab('pin', 'a theory supplies threads, not a third map', [0, -0.75, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
+  lab('lt', lightAt(l) > 0.5 ? `light ${V.LIGHTS[1]}` : `light ${V.LIGHTS[0]}`, [0, 0.35, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 16.6, 17.2) }),
+  lab('brk', 'the book says the circuit makes the experience: no third valley', [0, 2.95, -0.2], { tone: 'dim', size: 'xs', alpha: end(22.4) }),
 ]);
 
 // ================================================ illusion ================================================================
