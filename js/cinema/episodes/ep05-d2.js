@@ -13,7 +13,8 @@ import { PROOFS as ALL } from './ep05-rigor.js';
 const from = (id, beats) => ({ ...EP.scenes.find((s) => s.id === id), beats });
 // phone: the score line, the bowls and their keys whole
 const PH_KEYS = [[3.6, 0.4, 0], 6.6];
-const KEYCAM = (x = 1.6, z = 11.6, y = 1.0) => ({ pos: [x + 2.0, y, z - 2.6], look: [3.5, 0.3, 0], span: 7.5 });
+// pulled back a tenth from the look point (2026-12-28) so the stack's lowest key stays above the caption
+const KEYCAM = (x = 1.6, z = 11.6, y = 1.0, k = 1.1) => ({ pos: [3.5 + k * (x - 1.5), 0.3 + k * (y - 0.3), k * (z - 2.6)], look: [3.5, 0.3, 0], span: 7.5 });
 
 export const PLAY = Object.freeze(phoned({
   id: 'ep05d2',

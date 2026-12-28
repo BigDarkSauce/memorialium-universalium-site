@@ -37,7 +37,7 @@ export const PLAY = phonedPlay(PHONE, {
       ],
       camera: [cam(0, [0.0, 4.4, 7.6], [0, -1.0, -0.6], 10.5), cam(13, [0.3, 4.2, 7.4], [0.2, -1.0, -0.6], 10.5), cam(26, [0.0, 4.4, 7.8], [0, -1.0, -0.6], 10.5)],
       shots: shots(6),
-      model: { text: 'our coincidence maps: fixed families, not the learned SOM', up: 0.86 },
+      model: { text: 'our coincidence maps: fixed families, not the learned SOM', right: -0.65, up: 0.86 },
     },
     {
       id: 'most-frequent', dur: 28, title: 'Two spouts or three',

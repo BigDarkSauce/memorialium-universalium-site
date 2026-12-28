@@ -70,7 +70,7 @@ const branchSet = [
   { id: 'mist', kind: 'grains', material: 'smoke', n: 900, k: 0.35, pts: (j, g) => [(g(77) - 0.5) * 10, -2.4 + g(78) * 1.2, (g(79) - 0.5) * 3] },
   ...['yes', 'no'].flatMap((w, i) => [
     { id: `card${i}`, float: 'an answer shown as a card, falling away; not a thing in the room', kind: 'slab', material: 'chalk', pos: [-0.8 + 1.6 * i, 0.4, 0.4], size: [0.9, 0.6, 0.04], n: 160, live: (l) => { const u = span(l, 6 + i * 2, 9 + i * 2); return { pos: [-0.8 + 1.6 * i + 0.4 * Math.sin(u * 5) * u, 0.4 - 3.0 * u * u, 0.4], rot: [0, 0, u * (i ? -2 : 2)] }; } },
-    { id: `cardt${i}`, kind: 'text', text: w, pos: [-0.8 + 1.6 * i, 0.4, 0.5], height: 0.3, font: 'serif', material: 'rust', channel: 3, n: 120, live: (l) => { const u = span(l, 6 + i * 2, 9 + i * 2); return { pos: [-0.8 + 1.6 * i + 0.4 * Math.sin(u * 5) * u, 0.4 - 3.0 * u * u, 0.5], rot: [0, 0, u * (i ? -2 : 2)] }; } },
+    { id: `cardt${i}`, kind: 'text', overlaps: 'the answer cards fall away below the branch, as the caption says', text: w, pos: [-0.8 + 1.6 * i, 0.4, 0.5], height: 0.3, font: 'serif', material: 'rust', channel: 3, n: 120, live: (l) => { const u = span(l, 6 + i * 2, 9 + i * 2); return { pos: [-0.8 + 1.6 * i + 0.4 * Math.sin(u * 5) * u, 0.4 - 3.0 * u * u, 0.5], rot: [0, 0, u * (i ? -2 : 2)] }; } },
   ]),
   { id: 'slate', kind: 'slab', material: 'stone', pos: [3.1, -0.3, 0], size: [2.4, 1.6, 0.12], n: 400 },
   ...[-1, 1].map((sd, k) => post(`branch-slate-leg${k ? 'R' : 'L'}`, [3.1 + 0.816 * sd, -0.8, -0.086])),
@@ -206,6 +206,6 @@ const filmOf = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SET
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({
   knot: "our toy: a cord that makes its twin",
-  dogma: "our toy decision table",
+  dogma: { text: 'our toy decision table', up: 0.9 },   // on a phone the badge sits above the three words, not on them
 });
 export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

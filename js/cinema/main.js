@@ -63,7 +63,7 @@ async function boot() {
   document.title = `${meta.title} · Cinema · Memorialium Universalium`;
   await Promise.all([document.fonts.load('600 80px "EB Garamond"'), document.fonts.load('400 20px "EB Garamond"'), document.fonts.load('400 16px "Alegreya Sans"'), document.fonts.load('400 16px "IBM Plex Mono"')]).catch(() => {});
   const stageHost = document.querySelector('[data-stage]'); const ui = document.querySelector('[data-ui]');
-  const stage = createStage(stageHost, THREE, { n: N, read });
+  const stage = createStage(stageHost, THREE, { n: N, read, bands: true });
   let watched = readWatched();
   let mode = 'board'; let flight = null; let hold = null; let bridge = null; let dirty = true; let last = null; let lastBoardDraw = 0; let flightId = 0;
   let current = null; // the last frame drawn

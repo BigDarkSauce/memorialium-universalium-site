@@ -207,7 +207,7 @@ const SETS0 = {
   rulers: set('rulers', rulers, (l, end) => [
     lab('d', `difference: 129 is ${METRICS.difference(129, 128)}, 256 is ${METRICS.difference(256, 128)}`, [0, -0.2, 0.8], { tone: 'gold', size: 'sm', alpha: window(l, 5.2, 6.0, 21.6, 22.0) }),
     lab('p', `powers of two: 256 is ${METRICS.adjacency(256, 128)} stud away; 129 has no stud`, [0, -0.2, -0.3], { tone: 'gold', size: 'sm', alpha: window(l, 9.6, 10.4, 21.6, 22.0) }),
-    lab('g', `log₂: 129 is ${METRICS.log2(129, 128).toFixed(3)} away, 256 is ${METRICS.log2(256, 128)}`, [0, -1.6, -1.0], { tone: 'light', size: 'sm', alpha: window(l, 14, 14.8, 21.6, 22.0) }),
+    lab('g', `log₂: 129 is ${METRICS.log2(129, 128).toFixed(3)} away, 256 is ${METRICS.log2(256, 128)}`, [0, -1.3, -1], { tone: 'light', size: 'sm', alpha: window(l, 14, 14.8, 21.6, 22.0) }),
     ...['the game', 'the broadcast', 'the afternoon', 'the dialogue'].map((t, k) => lab(`f${k}`, t, [0, [1.4, 2.2, 3.1, 4.2][k] * 0.7 + 0.15, -0.2], { tone: 'light', size: 'xs', alpha: window(l, 23 + k * 0.8, 23.6 + k * 0.8) * end(0) })),
     lab('brk', 'nearness is our metric projected onto worlds', [0, -3.3, -0.2], { tone: 'dim', size: 'xs', alpha: end(27) }),
   ]),

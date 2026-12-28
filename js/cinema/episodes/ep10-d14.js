@@ -160,8 +160,8 @@ const faucetSet = {
     const L = live(local);
     return [
       { id: 's', text: 'the chapter\'s speculation, not a finding', at: [0, 2.35, 0], tone: 'ember', alpha: L(0.8, 21.4) },
-      { id: 'c', text: 'imagine an orange: commands to grasp it set off down the usual channels', at: [0, 1.9, 0], tone: 'light', alpha: L(2.4, 10.6) },
-      { id: 'v', text: 'the further down the tap, the more vivid the image (the orange firms up)', at: [0, 1.9, 0], tone: 'gold', alpha: L(11.4, 21.4) },
+      { id: 'c', text: 'imagine an orange: commands to grasp it set off down the usual channels', at: [0, 2.2, 0], tone: 'light', alpha: L(2.4, 10.6) },
+      { id: 'v', text: 'the further down the tap, the more vivid the image (the orange firms up)', at: [0, 2.2, 0], tone: 'gold', alpha: L(11.4, 21.4) },
       { id: 'e', text: 'later: imagined actions do engage motor areas; visual images rely mostly on visual cortex; some people have none (aphantasia)', at: [0, -1.85, 0.6], tone: 'dim', alpha: end(15.4) },
     ];
   },

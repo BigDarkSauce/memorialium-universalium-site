@@ -303,7 +303,7 @@ const sandSet = {
     { id: 'bins', text: 'size 1 · 2-3 · 4-7 · ... · 256 and up', at: [2.8, 1.85, 0.4], tone: 'light', size: 'xs', alpha: window(local, 4.0, 4.8, 30.0, 30.6) },
     { id: 's1', text: 'small slide: a slot moved', at: [-2.4, 1.2, 0.5], tone: 'light', alpha: window(local, 8.0, 8.8, 11.6, 12.2) },
     { id: 's2', text: 'medium: pointy slips to acute', at: [-2.4, 1.2, 0.5], tone: 'light', alpha: window(local, 12.4, 13.2, 16.0, 16.6) },
-    { id: 's3', text: `large (up to ${BIGGEST} topples): two problems seen as one`, at: [-2.4, 1.2, 0.5], tone: 'gold', alpha: window(local, 16.8, 17.6, 21.8, 22.4) },
+    { id: 's3', text: `large (up to ${BIGGEST} topples): two problems seen as one`, at: [-2.4, 1.5, 0.5], tone: 'gold', alpha: window(local, 16.8, 17.6, 21.8, 22.4) },
     { id: 's4', text: 'a solver chooses where to look; a pile is right about scale, wrong about cause', at: [0, -2.4, 0.4], tone: 'ember', alpha: end(26.4) },
   ],
 };

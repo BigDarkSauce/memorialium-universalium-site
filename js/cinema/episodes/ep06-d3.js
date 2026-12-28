@@ -148,7 +148,7 @@ function screw(l) {
     { kind: 'spheres', material: 'glass', channel: 2, points: [bead], radius: 0.13, g: 60 },
     { kind: 'spheres', material: 'gold', channel: 2, points: [shade], radius: 0.11, g: 40 },
     // the key names, in gold, lean up from the floor half way to upright, so they read from the side and from above
-    ...Array.from({ length: 6 }, (_, k) => ({ kind: 'text', text: perTonos(k).key, pos: lerp3(floorAt(k), [AX[0], -1.86, AX[2]], -0.3).map((x, d) => (d === 1 ? -1.92 + 0.16 * Math.SQRT1_2 : x)), rot: [-Math.PI * 0.25, 0, 0], height: 0.32, font: 'serif', material: 'gold', channel: 3 })),
+    ...Array.from({ length: 6 }, (_, k) => ({ kind: 'text', overlaps: 'the note letters pass under the caption while the camera turns', text: perTonos(k).key, pos: lerp3(floorAt(k), [AX[0], -1.86, AX[2]], -0.3).map((x, d) => (d === 1 ? -1.92 + 0.16 * Math.SQRT1_2 : x)), rot: [-Math.PI * 0.25, 0, 0], height: 0.32, font: 'serif', material: 'gold', channel: 3 })),
     { kind: 'tubes', material: 'chalk', channel: 1, paths: [Array.from({ length: 7 }, (_, k) => floorAt(k).map((x, d) => (d === 1 ? -1.9 : x)))], thick: 0.025, g: 200 },
     { kind: 'cloud', material: 'light', body: false, g: 140, k: 1.1, points: (j) => [AX[0] + 1.6 + (((j * 0.618) % 1) - 0.5) * 0.18, 3.3 + (((j * 0.7548) % 1) - 0.5) * 0.12, AX[2] + (((j * 0.5698) % 1) - 0.5) * 0.18] },
     ...board([2.55, 0.6, 0], ['C D E F# G# A# C', 'each step +2', '6 × 2 = 12: an octave'], { h: 0.25, font: 'mono', ink: 'gold', pad: 0.5 }),

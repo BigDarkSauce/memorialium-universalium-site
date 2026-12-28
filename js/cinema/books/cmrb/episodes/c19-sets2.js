@@ -56,7 +56,7 @@ const twoSeesaws = set('ts', (l) => {
 }, (l, end) => [
   lab('now', 'bursts and dips: Now Print signals, broadcast widely; the book prints no equation for this filter', [-3.1, FY + 2.85, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 8.6, 9.0) }),
   lab('one', 'one gust for all: the orienting system knows only that something failed', [0.9, FY + 2.0, 1.0], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
-  lab('pail', 'each pail drains while its end is pushed down and refills slowly: the transmitter', [0.9, FY - 0.0, 1.4], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 26.6, 27.0) }),
+  lab('pail', 'each pail drains while its end is pushed down and refills slowly: the transmitter', ([0.9, FY - 0.0, 1.4]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 26.6, 27.0) }),
   lab('tip', 'the gust tips each active seesaw toward its fuller pail: reset, hardest where J was largest', [0.9, FY + 2.0, 1.0], { tone: 'gold', size: 'xs', alpha: win(l, 27.4, 28.0, 35.2, 35.6) }),
   lab('relief', 'J off: the rebound is relief after shock, frustration when food fails to come', [0.9, FY + 2.0, 1.0], { tone: 'ember', size: 'xs', alpha: end(36.2) }),
   lab('brk', 'the analogy breaks: seesaws swing with inertia; the dipole has none, its rebound fades as e^(−(A + f(I))t)', [0.9, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: win(l, 31.6, 32.2, 35.4, 35.8) }),
@@ -99,9 +99,9 @@ const beadStrings = set('bs', (l) => {
   ], { h: 0.15, froms: [1, 1, 6], w: 7.0 }));
   return out;
 }, (l, end) => [
-  lab('mask', 'longer combs mask their own parts: the longest that fits wins', [BXs(1.5), FY + 2.3, -0.5], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
-  lab('gold', 'reward glues gold leaf on the active comb: amplified by area 12o and perirhinal feedback', [BXs(1.5), BY + 0.9, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
-  lab('dip', 'a miss: frustration rebound and dopamine dip flake the gold; gains and losses add over trials', [BXs(1.5), BY + 0.9, 0.4], { tone: 'ember', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
+  lab('mask', 'longer combs mask their own parts: the longest that fits wins', ([BXs(1.5), FY + 2.3, -0.5]).map((v, i) => v + [0, 1.2, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
+  lab('gold', 'reward glues gold leaf on the active comb: amplified by area 12o and perirhinal feedback', ([BXs(1.5), BY + 0.9, 0.4]).map((v, i) => v + [0, -1.2, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
+  lab('dip', 'a miss: frustration rebound and dopamine dip flake the gold; gains and losses add over trials', ([BXs(1.5), BY + 0.9, 0.4]).map((v, i) => v + [0, -1.2, 0][i]), { tone: 'ember', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
   lab('det', 'a deterministic schedule needs no history: VLPFC is not needed', [0.6, FY + 2.15, -1.2], { tone: 'light', size: 'xs', alpha: end(28.6) }),
   lab('brk', 'the analogy breaks: combs are fixed shapes; real chunks are learned weights', [-0.6, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: win(l, 27.2, 27.8, 31.2, 31.6) }),
 ]);
@@ -157,9 +157,9 @@ const sluiceSieve = set('ss', (l) => {
 }, (l, end) => [
   lab('pass', 'only red pebbles pass the sieve: task-relevant feature combinations', [SIEVE_X, RY + 1.75, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 10.0, 10.6, 13.2, 13.6) }),
   lab('faint', 'a faint distractor slips past; a salient one is blacklisted (Tsushima, Seitz, Watanabe)', [SIEVE_X, RY + 1.75, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 13.8, 14.4, 17.6, 18.0) }),
-  lab('flush', 'a new task: the sluice drops and the whole list is flushed at once', [SLOT_X(1), RY + 1.4, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
-  lab('telos', 'TELOS and lisTELOS: SNr gates load and clear plans the same way', [SLOT_X(1), RY + 1.4, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 27.0, 27.6, 31.2, 31.6) }),
-  lab('brk', 'the analogy breaks: order is kept by activity gradients, not by slots', [-0.6, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
+  lab('flush', 'a new task: the sluice drops and the whole list is flushed at once', ([SLOT_X(1), RY + 1.4, 0.6]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'ember', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
+  lab('telos', 'TELOS and lisTELOS: SNr gates load and clear plans the same way', ([SLOT_X(1), RY + 1.4, 0.6]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 27.0, 27.6, 31.2, 31.6) }),
+  lab('brk', 'the analogy breaks: order is kept by activity gradients, not by slots', ([-0.6, FY - 0.25, 1.4]).map((v, i) => v + [0, 2.5, 0][i]), { tone: 'dim', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
 ]);
 
 // =============================================== coda =======================================================================

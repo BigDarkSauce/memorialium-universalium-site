@@ -154,7 +154,7 @@ const SETS = {
     return [
       lab('F', 'F: composites', [1.5, SAND_Y + 0.8, -1.3], { tone: 'gold', size: 'sm', alpha: up(l, 1.0, 1.6) * down(l, 9.8, 10.4) }),
       lab('G', 'G: 1 and the primes', [-1.5, SAND_Y + 0.8, 1.3], { tone: 'light', size: 'sm', alpha: up(l, 1.4, 2.0) * down(l, 9.8, 10.4) }),
-      lab('wait13', l < t13 ? '13: waiting' : `13: printed by G at ${t13.toFixed(1)} s · decided`, [cellPos(13)[0], SAND_Y + 0.55, cellPos(13)[2]], { tone: l < t13 ? 'light' : 'gold', size: 'sm', alpha: up(l, 11.0, 11.6) * down(l, 15.8, 16.4) }),
+      lab('wait13', l < t13 ? '13: waiting' : `13: printed by G at ${t13.toFixed(1)} s · decided`, ([cellPos(13)[0], SAND_Y + 0.55, cellPos(13)[2]]).map((v, i) => v + [-0.8, 0.3, 0][i]), { tone: l < t13 ? 'light' : 'gold', size: 'sm', alpha: up(l, 11.0, 11.6) * down(l, 15.8, 16.4) }),
       lab('miu', `MIU strings up to length 7: ${GROUND7.length} of ${miuStrings(7).length} refused by the test, listed as G`, [0, SAND_Y + 0.7, -1.5], { tone: 'gold', size: 'xs', alpha: up(l, 21.6, 22.2) * down(l, 26.2, 26.8) }),
       lab('dove', `${MACHINES} toy machines run in turns: yes answers only (${YES.join(', ')}); no never comes`, [0, SAND_Y + 0.7, -1.5], { tone: 'light', size: 'xs', alpha: up(l, 26.8, 27.4) * end(0) }),
     ];

@@ -256,7 +256,7 @@ const ledger = {
     LEDGER.forEach((row, k) => { if (row.proof) L(`c${k}`, `${row.proof.length} lines`, [2.85 + row.proof.length * 0.24 + 0.4, LROW(k), 0], { size: 'xs', tone: 'dim', alpha: fade(local, 21.4, 22.0, end, scene.dur) }); });
     L('none', 'true, and no chain yet: it waits for induction', [2.4, LROW(4), 0], { size: 'xs', tone: 'ember', alpha: fade(local, 26.4, 27.0, end, scene.dur) });
     L('atom', 'atom: term = term', [-2.2, 2.75, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 1.0, 1.6, 10.4, 10.8) });
-    L('conn', 'kept: ~ ∧ ∨ ⊃ and the fantasy rule   dropped: P, Q, R', [0.6, -1.65, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 5.8, 6.4, 10.4, 10.8) });
+    L('conn', 'kept: ~ ∧ ∨ ⊃ and the fantasy rule   dropped: P, Q, R', [0.6, -1.95, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 5.8, 6.4, 10.4, 10.8) });
     L('point', 'POINT, LINE: capitals against habit', [0.6, -1.65, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 31.4, 32.0, end, scene.dur) });
   },
 };

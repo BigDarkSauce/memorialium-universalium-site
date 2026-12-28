@@ -211,11 +211,11 @@ const keysSet = {
     return [
       { id: 'tr', text: 'tRNA: anticodon below (read right to left), amino acid on its tag', at: [0, 2.35, 0.3], tone: 'light', size: 'md', alpha: live(1.4, 13.6) },
       { id: 'syn', text: 'the loading is done by enzymes (synthetases), which hold the code too', at: [0, -1.85, 0.3], tone: 'dim', alpha: live(7.0, 13.6) },
-      { id: 'f0', text: 'frame 0', at: [FX(0) - 0.9, 1.2, 0.2], tone: 'gold', size: 'md', alpha: live(14.6, 24.6) },
+      { id: 'f0', text: 'frame 0', at: ([FX(0) - 0.9, 1.2, 0.2]).map((v, i) => v + [0, 0.3, 0][i]), tone: 'gold', size: 'md', alpha: live(14.6, 24.6) },
       { id: 'f1', text: 'frame 1', at: [FX(0) - 0.9, -0.8, 0.2], tone: 'light', size: 'md', alpha: live(15.2, 24.6) },
       { id: 'phi', text: 'phiX174: genes inside genes, frames one base apart (later count: 11 genes)', at: [0, -1.75, 0.3], tone: 'dim', alpha: live(20.0, 24.6) },
       { id: 'slip', text: 'our copy lists CAG as a stop: CAG codes Gln', at: [2.4, -1.65, 0.3], tone: 'ember', size: 'md', alpha: end(26.4) },
-      { id: 'bt', text: 'the note names its own language, yet needs a reader who already has it', at: [-1.2, -1.1, 0.3], tone: 'light', alpha: end(31.0) },
+      { id: 'bt', text: 'the note names its own language, yet needs a reader who already has it', at: [-1.2, -1.7, 0.3], tone: 'light', alpha: end(31.0) },
       { id: 'brk', text: 'no locksmith: nobody knows the code, the fit does it', at: [0, -2.1, 0.3], tone: 'dim', alpha: end(32.0) },
     ];
   },

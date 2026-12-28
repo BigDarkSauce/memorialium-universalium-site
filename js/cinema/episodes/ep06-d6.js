@@ -91,7 +91,7 @@ function frets(l) {
     ...instrument(-2.6, true), ...instrument(2.6, false, 0.8),
     ...board([0, 2.3, 0], [COMMA[0], COMMA[1]], { h: 0.3, ink: 'chalk', pad: 0.5, from: 0 }),
     // the lower stone stands just behind the instruments (its letters where they were), so the bodies do not run into it
-    ...board([0, -2.15, 0], [LATIN.join(' '), [...LATIN].reverse().join(' ')], { h: 0.26, ink: 'gold', pad: 0.5 }).map((p) => (p.kind === 'slab' ? { ...p, pos: [p.pos[0], p.pos[1], -0.25] } : p)),
+    ...board([0, -2.15, 0], [LATIN.join(' '), [...LATIN].reverse().join(' ')], { h: 0.26, ink: 'gold', pad: 0.5 }).map((p) => (p.kind === 'slab' ? { ...p, pos: [p.pos[0], p.pos[1], -0.25] } : { ...p, overlaps: 'the Latin lines wait below until the camera moves down to them' })),
     ...boardLegs('frets-comma', board([0, 2.3, 0], [COMMA[0], COMMA[1]], { h: 0.3, ink: 'chalk', pad: 0.5, from: 0 })),
     ...legs('frets-fiddle-stand', { pos: [2.6, -1.0, 0], size: [1.36, 1.36, 0.3] }, { spread: 0.08 }),
   ];

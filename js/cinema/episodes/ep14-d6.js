@@ -162,7 +162,7 @@ const starterSet = {
       { id: 'kim', text: 'Kim\'s trick: an error message typed in comes back unchanged', at: [0, 2.2, 0.3], tone: 'gold', size: 'md', alpha: live(12.0, 21.0) },
       { id: 'eq', text: `input = output: ${compile(MSG) === MSG}`, at: [0, -0.8, 0.4], tone: 'ember', size: 'md', alpha: live(14.0, 21.0) },
       ...Object.keys(RELATIONS).map((rel, q) => ({ id: `t${q}`, text: `${rel}: ${tick[q]}`, at: [3.0, 1.0 - q * 0.45, 0.3], tone: q === 0 ? 'light' : 'gold', size: 'md', lang: 'zxx', alpha: end(23.0 + q * 0.4) })),
-      { id: 'th', text: 'columns: exact · mirror · translation · parameter', at: [3.0, 1.5, 0.3], tone: 'dim', alpha: end(22.8) },
+      { id: 'th', text: 'columns: exact · mirror · translation · parameter', at: [3, 0.9, 0.3], tone: 'dim', alpha: end(22.8) },
       { id: 'brk', text: 'where a family ends is chosen, not found', at: [0, -1.4, 0.3], tone: 'dim', alpha: end(27.0) },
     ];
   },

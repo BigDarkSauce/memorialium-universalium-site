@@ -112,7 +112,7 @@ const doors = {
       L('list', n ? `listed: ${LISTED[n - 1]} (${n} of 20)` : 'the lister starts', X(IRON, 0, -2.25, 0.3), { tone: 'gold', size: 'xs', alpha: fade(local, 5.8, 6.2, 11.0, 11.4) }),
       L('never', 'asked about 0=S0: no answer, ever', X(IRON, 0, -2.25, 0.3), { tone: 'ember', size: 'xs', alpha: fade(local, 11.4, 11.8, 16.4, 16.8) }),
       L('gl', 'G: true, not a theorem', [-0.5, -1.0, 0.6], { tone: 'gold', size: 'xs', alpha: fade(local, 12.0, 12.6, this.dur - 0.8, this.dur) }),
-      L('comp', `a rough test for primes: right on ${COMPASS_RIGHT} of 100 numbers (100–199)`, X(COMP, -0.9, 1.1, 0.3), { tone: 'light', size: 'xs', alpha: fade(local, 16.8, 17.4, this.dur - 0.8, this.dur) }),
+      L('comp', `a rough test for primes: right on ${COMPASS_RIGHT} of 100 numbers (100–199)`, (X(COMP, -0.9, 1.1, 0.3)).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'light', size: 'xs', alpha: fade(local, 16.8, 17.4, this.dur - 0.8, this.dur) }),
     ];
   },
 };

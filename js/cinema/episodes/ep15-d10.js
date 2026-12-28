@@ -132,7 +132,7 @@ const tape = {
   labels(local) {
     const s1 = sumSearch(1742); const d1 = differenceSearch(1742);
     return [
-      L('sum', `1742 as a sum: found after ${s1.looks} looks (${s1.p} + ${s1.q}); never more than 1742/4`, [RULER.x0 + RULER.w / 2, RULER.y + 1.1, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 1.0, 1.6, this.dur - 0.8, this.dur) }),
+      L('sum', `1742 as a sum: found after ${s1.looks} looks (${s1.p} + ${s1.q}); never more than 1742/4`, ([RULER.x0 + RULER.w / 2, RULER.y + 1.1, 0]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: fade(local, 1.0, 1.6, this.dur - 0.8, this.dur) }),
       L('diff', `1742 as a difference: ${d1.q} − ${d1.p}, after ${d1.looks} look${d1.looks === 1 ? '' : 's'}`, [0.8, TAPE.y - 0.5, 0.2], { tone: 'light', size: 'xs', alpha: fade(local, 6.0, 6.6, this.dur - 0.8, this.dur) }),
       L('worst', `evens 2 to 1,000: every one found; the farthest smaller prime needed: ${WORST.p} (for ${WORST.n})`, [0.8, TAPE.y - 0.95, 0.2], { tone: 'light', size: 'xs', alpha: fade(local, 11.2, 11.8, this.dur - 0.8, this.dur) }),
     ];
@@ -162,7 +162,7 @@ const coincidence = {
   labels(local) {
     return [
       L('chk', `checked: 7 + p for all ${ODD.length} odd primes p up to 10,000 — never prime`, [-2.3, -2.1, 0.5], { tone: 'light', size: 'xs', alpha: fade(local, 2.8, 3.4, this.dur - 0.8, this.dur) }),
-      L('post', 'each post: "not this pair", without end (a picture, not a proof)', [2.2, 0.0, -2], { tone: 'sand', size: 'xs', alpha: fade(local, 11.4, 12.0, this.dur - 0.8, this.dur) }),
+      L('post', 'each post: "not this pair", without end (a picture, not a proof)', [2.6, -0.3, -2], { tone: 'sand', size: 'xs', alpha: fade(local, 11.4, 12.0, this.dur - 0.8, this.dur) }),
     ];
   },
 };

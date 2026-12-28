@@ -42,7 +42,7 @@ const bassLabels = (l, end) => [
   lab('ground', 'the ground: G F♯ E D B C D G, under all thirty', [0, -2.45, 0.3], { tone: 'gold', alpha: win(l, 6.0, 15.6) }),
   lab('wider', CANONS.map((c) => c.interval).join(' · '), [0, 2.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 16.4, 25.8) }),
   lab('nine', `canons at variations ${CANONS.map((c) => c.v).join(', ')}: ${CANONS.length}, not ten`, [0, -2.45, 0.3], { tone: 'gold', size: 'md', alpha: win(l, 26.8, 30.6) }),
-  lab('quod', '30: a quodlibet, two popular songs over the ground', [SX(30) - 0.8, 2.3, 0.3], { tone: 'light', alpha: end(31.4) }),
+  lab('quod', '30: a quodlibet, two popular songs over the ground', ([SX(30) - 0.8, 2.3, 0.3]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'light', alpha: end(31.4) }),
 ];
 
 // ---- scene 2: fourteen more, and a jar -----------------------------------------------------------------------------
@@ -65,7 +65,7 @@ function fourteen(l) {
   ];
 }
 const fourteenLabels = (l, end) => [
-  lab('bwv', 'the 14 canons (BWV 1087), found in 1974, on the first 8 notes of the ground', [-1.6, 1.75, 0.3], { tone: 'light', alpha: win(l, 6.0, 15.6) }),
+  lab('bwv', 'the 14 canons (BWV 1087), found in 1974, on the first 8 notes of the ground', [-1.6, 0.85, 0.3], { tone: 'light', alpha: win(l, 6.0, 15.6) }),
   lab('rec', `a stack of g sheets, all drawn, shows the same record as a stack of g + 1 after g draws: checked for g = 30 to 49`, [0, -2.45, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 21.6, 25.6) }),
   lab('brk', 'a jar can be broken open; some finite unknowns cannot', [0, -2.45, 0.3], { tone: 'dim', alpha: end(26.4) }),
 ];

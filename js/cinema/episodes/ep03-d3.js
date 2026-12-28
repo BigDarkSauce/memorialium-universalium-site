@@ -133,7 +133,7 @@ export const PLAY = Object.freeze(phoned({
         { at: 16.6, say: 'A detail counts when it ties to the puzzle, the print or the music.' },
         { at: 21.8, say: 'Left: planted. Right: plain talk, or lost with the unheard voice.' },
       ],
-      camera: [at(3, [0, 0.3, 6.6], [0, 0.1, 0], 6.6), at(10, [0.4, 0.2, 6.4], [0.4, 0.1, 0], 6.6), at(16, [0, 0.6, 7.0], [0, 0.4, 0], 7.0), at(26, [-0.3, 0.6, 7.0], [0, 0.4, 0], 7.0)],
+      camera: [at(3, [0, 0.3, 6.6], [0, 0.1, 0], 6.6), at(10, [0.4, 0.2, 6.4], [0.4, 0.1, 0], 6.6), at(16, [0, 0.3, 7.0], [0, 0.1, 0], 7.0), at(26, [-0.3, 0.3, 7.0], [0, 0.1, 0], 7.0)],
       shots: [{ at: 0.4, dur: 2.8, stagger: 0.6, lift: 0.5 }, { at: 11.0, dur: 2.6, stagger: 0.5, lift: 0.5 }],
       phone: [[0, [0.15, 0.15, 0], 6.0], [11.2, [0, 0.1, 0], 5.6]],
     },
@@ -268,7 +268,7 @@ const SETS = {
     lab('wd', 'the same frame around ADAC', [1.65, -0.6, 0.2], { tone: 'gold', size: 'sm', alpha: up(l, 8.4, 9.0) * down(l, 10.4, 10.9) }),
     lab('pl', 'planted', [-1.6, 2.15, 0.2], { tone: 'gold', size: 'sm', alpha: up(l, 20.4, 21.0) * end(0) }),
     lab('pn', 'plain', [1.6, 2.15, 0.2], { tone: 'light', size: 'sm', alpha: up(l, 20.4, 21.0) * end(0) }),
-    ...PAIRS.map((p, i) => lab(`w${i}`, p.why, [(linked(p) ? -1 : 1) * 0.8, ROW_Y(i) - ROW / 2, 0.3], { tone: 'dim', size: 'xs', alpha: up(l, 22.4 + i * 0.3, 23.0 + i * 0.3) * end(0) })),
+    ...PAIRS.map((p, i) => lab(`w${i}`, p.why, [(linked(p) ? -1 : 1) * 0.8, ROW_Y(i) - ROW / 2 + (i === 4 ? 0.6 : 0), 0.3], { tone: 'dim', size: 'xs', alpha: up(l, 22.4 + i * 0.3, 23.0 + i * 0.3) * end(0) })),
   ]),
 };
 

@@ -136,12 +136,12 @@ const realContours = set('rc', (l) => [
   ]),
   { id: 'rc-jp-pipe', kind: 'tubes', material: 'brass', channel: 1, straight: true, paths: [[[GH[0] - 1.0, FT, 0.2], [GH[0] - 1.0, 0.5, 0.2], [GH[0] - 0.4, 0.5, 0.2], [GH[0] - 0.3, -0.2, 0.2]]], thick: 0.04 + 0.03 * (l >= 17.4 && l < 21.6 ? clamp(Math.floor((l - 17.4) / 1.4), 0, 2) : 0), g: 30, alpha: win(l, 9.0, 9.6, 21.6, 22.2) },
 ], (l, end) => [
-  lab('h', 'horizontal: flashed', [GH[0], 0.0, 0.6], { tone: 'ember', size: 'xs', alpha: end(1.4) }),
-  lab('v', 'vertical: tonic only', [GV[0], -0.35, 0.6], { tone: 'light', size: 'xs', alpha: end(1.6) }),
+  lab('h', 'horizontal: flashed', ([GH[0], 0.0, 0.6]).map((v, i) => v + [-0.4, 1.5, 0][i]), { tone: 'ember', size: 'xs', alpha: end(1.4) }),
+  lab('v', 'vertical: tonic only', ([GV[0], -0.35, 0.6]).map((v, i) => v + [2.5, 1.5, 0][i]), { tone: 'light', size: 'xs', alpha: end(1.6) }),
   lab('dur', l >= 13.2 && l < 17.4 ? `flash D = ${DUR_LABELS[clamp(Math.floor((l - 13.2) / 0.84), 0, 4)]}` : '', [GH[0], 0.35, 0.6], { tone: 'gold', size: 'sm', alpha: win(l, 13.4, 13.8, 17.0, 17.4) }),
   lab('slip', `the study map printed 0.130 for D = 0.5; computed: ${f3(V.COV_DUR[1].rebound)}`, [3.0, -1.5, -0.2], { tone: 'ember', size: 'xs', alpha: win(l, 14.4, 15.0, 21.2, 21.8) }),
   lab('wl', 'stopwatches: persistence after flashes of 10 to 200 ms (our ms)', [WX(2), WY + 0.6, 0], { tone: 'light', size: 'xs', alpha: end(22.6) }),
-  lab('brk', 'illustration with arbitrary constants; the book\'s simulation is qualitative', [0, -2.25, 0.6], { tone: 'dim', size: 'xs', alpha: end(26.2) }),
+  lab('brk', 'illustration with arbitrary constants; the book\'s simulation is qualitative', [0, 1.25, 0.6], { tone: 'dim', size: 'xs', alpha: end(26.2) }),
 ]);
 
 // ---- illusory-contours -----------------------------------------------------------------------------------------------------

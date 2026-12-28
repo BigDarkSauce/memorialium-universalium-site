@@ -55,7 +55,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phonedAt([cam(0, [0.0, 2.4, 9.6], [0.0, -0.3, 0], 10), cam(33, [0.6, 2.0, 9.8], [0.3, -0.3, 0], 10)], [[0, [-1.8, -1.2, 0.5], 4.6], [9.0, [0.6, 1.95, -0.8], 5.0], [13.4, [2.7, 0.3, 0.2], 3.8], [22.2, [-1.4, -1.0, 0.5], 5.0], [26.6, [0.6, 1.95, -0.8], 5.0], [29.8, [-1.8, -1.2, 0.5], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.2, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }, { at: 26.6, dur: 1.0, stagger: 0.2 }],
-      model: { text: 'our arithmetic: target 10°/s; our copy gain 0.9', up: 0.86 },
+      model: { text: 'our arithmetic: target 10°/s; our copy gain 0.9', right: 0.1, up: 0.92 },
     },
     {
       id: 'headings-aperture', dur: 33, title: 'Filings under a stencil',
@@ -71,7 +71,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phonedAt([cam(0, [0.4, 2.2, 9.7], [0.2, -0.3, 0], 10), cam(6, [0.0, 3.2, 9.0], [0.0, -0.4, 0], 10), cam(33, [0.5, 2.8, 9.4], [0.2, -0.4, 0], 10)], [[0, [-1.2, -1.6, 0.4], 5.0], [4.6, [1.6, 2.2, -1.4], 4.8], [9.0, [3.6, 0.0, 0], 4.2], [17.8, [-1.2, -1.0, 0.4], 5.0], [22.4, [3.3, -1.3, -0.7], 3.8], [29.8, [-1.2, -1.4, 0.4], 5.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.3 }, { at: 18.0, dur: 1.4, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }],
-      model: { text: 'our rates ε = 0.1, λ = 1; our four-cell template', up: 0.86 },
+      model: { text: 'our rates ε = 0.1, λ = 1; our four-cell template', right: 0.1, up: 0.6 },
     },
   ],
 });

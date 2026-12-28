@@ -78,7 +78,7 @@ const violin = (encased) => [
     ...legs('violin-case', { pos: [CASE.c[0], CASE.c[1] - CS[1] / 2 + CT / 2, 0], size: [CS[0] - 2 * CT, CT, CS[2] - 2 * CT] }),
     down('violin-body-pin', [VI[0], VI[1] - 1.22, 0], {}, { floorY: CASE_FLOOR }),
     { id: 'plaque', kind: 'slab', material: 'stone', pos: [VI[0], VI[1] - 2.05, 0.4], size: [2.0, 0.5, 0.1], n: 300 },
-    { id: 'plaquet', kind: 'text', text: '"violin"', pos: [VI[0], VI[1] - 2.05, 0.55], height: 0.32, font: 'serif', material: 'gold', channel: 3, n: 300 },
+    { id: 'plaquet', kind: 'text', overlaps: 'the label leaves as the next shot gathers', text: '"violin"', pos: [VI[0], VI[1] - 2.05, 0.55], height: 0.32, font: 'serif', material: 'gold', channel: 3, n: 300 },
   ] : [
     { id: 'bow', kind: 'bar', material: 'root', a: [VI[0] - 1.4, VI[1] + 0.1, BOW_Z], b: [VI[0] + 1.4, VI[1] + 0.6, BOW_Z], thick: 0.035, n: 200, live: (l) => { const d = 0.6 * Math.sin(l * 2.2); return { a: [VI[0] - 1.4 + d, VI[1] + 0.1 + d * 0.18, BOW_Z], b: [VI[0] + 1.4 + d, VI[1] + 0.6 + d * 0.18, BOW_Z] }; } },
     floated({ id: 'fly', kind: 'spheres', material: 'stone', channel: 3, points: [[1.0, 1.6, 0.3]], radius: 0.07, n: 40, live: (l) => ({ points: [[1.0 + 0.5 * Math.sin(l * 3.1), 1.6 + 0.3 * Math.sin(l * 4.3) - 2.2 * span(l, 9.2, 10.0) ** 2, 0.3]] }) }, 'a fly in the air'),
@@ -439,11 +439,11 @@ const filmOf = ({ glyph, n } = {}) => makeDive({ glyph, n, play: PLAY, sets: SET
 
 // Our own models, said in the frame by the kit's model badge (docs/rebuild/geb-study/phase4/audit.md, section 7).
 export const MODELS = Object.freeze({
-  stair: "our example phrases",
+  stair: { text: 'our example phrases', right: 0.62, up: 0.55 },   // the badge stands below and right of the phrase it would cover
   jokes: "our example phrases",
   fixed: "our predicate; every count computed",
   violin: "our example phrases",
   strips: "our example phrases",
-  press: "our example phrases",
+  press: { text: 'our example phrases', right: 0.62 },
 });
 export const makeEpisode = (o) => withModels(filmOf(o), MODELS);

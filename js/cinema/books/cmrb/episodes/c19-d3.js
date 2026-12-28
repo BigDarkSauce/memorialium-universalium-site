@@ -46,7 +46,7 @@ export const PLAY = phonedPlay(PHONE, {
       ],
       camera: [cam(0, [0.0, 2.4, 8.4], [0, -0.2, 0], 10), cam(17, [1.2, 2.8, 7.6], [0.2, -0.3, 0], 10), cam(34, [0.0, 2.4, 8.4], [0, -0.2, 0], 10)],
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0), shot(30.8)],
-      model: { text: 'our toy VPA cells: on-centre 1/0.8, surround 1, weak extrafoveal input 0.05', up: 0.86 },
+      model: { text: 'our toy VPA cells: on-centre 1/0.8, surround 1, weak extrafoveal input 0.05', right: -0.8, up: 0.86 },
     },
     {
       id: 'synchronized-feature', dur: 30, title: 'A stack of sieves primed from the top',
@@ -74,7 +74,7 @@ export const PLAY = phonedPlay(PHONE, {
       ],
       camera: [cam(1.6, [0.0, 1.4, 8.6], [0, 0.0, 0], 9.5), cam(12, [0.6, 1.2, 8.2], [0.2, 0.0, 0], 9.5), cam(24, [0.0, 1.6, 9.0], [0, 0.1, 0], 9.5)],
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2)],
-      model: { text: 'our Masking Field toy: word chunks of one and three words', up: 0.86 },
+      model: { text: 'our Masking Field toy: word chunks of one and three words', right: 0.1, up: 0.6 },
     },
   ],
 });
@@ -120,7 +120,7 @@ const searchVps = set('sv', (l) => {
 }, (l, end) => [
   lab('task', 'fixate a cue, hold it over a delay, find it among eight, hold the gaze 800 ms', [0, FY + 2.3, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 4.4, 4.8) }),
   lab('dark', 'every other pane darkens: the off-surround', [0, FY + 2.3, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
-  lab('learn', 'pane-to-mount wiring set by use: a learned map, as in the McCollough effect', [0, FY + 2.3, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 27.2, 27.8, 30.2, 30.6) }),
+  lab('learn', 'pane-to-mount wiring set by use: a learned map, as in the McCollough effect', ([0, FY + 2.3, 0.6]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 27.2, 27.8, 30.2, 30.6) }),
   lab('brk', 'the analogy breaks: no reader at the lectern; the template is a pattern of activity in VLPFC', [0, FY - 0.25, 1.6], { tone: 'dim', size: 'xs', alpha: end(31.0) }),
 ]);
 

@@ -216,7 +216,7 @@ const NN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭'
 const trayLabels = (l, end) => [
   lab('fwd', `initials: ${wordInitials(ACROSTICS[0].s)}`, [3.4, TY(0) - 0.45, 0.3], { tone: 'gold', alpha: win(l, 6.4, 15.6) }),
   lab('bwd', `${wordInitials(ACROSTICS[2].s)}: RICERCAR backwards`, [3.4, TY(1) - 0.45, 0.3], { tone: 'gold', alpha: win(l, 11.6, 20.6) }),
-  lab('notes', `with two flats: ${THEME_PCS.map((p) => NN[p]).join(' ')} = the king's first five (${KING5.map((p) => NN[p]).join(' ')})`, [2.6, -0.55, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 22.4, 33.4) }),
+  lab('notes', `with two flats: ${THEME_PCS.map((p) => NN[p]).join(' ')} = the king's first five (${KING5.map((p) => NN[p]).join(' ')})`, [2.6, -1.75, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 22.4, 33.4) }),
   lab('mord', 'B, A, B: a mordent', [3.9, -1.3, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 22.8, 33.4) }),
   lab('brk', 'in German names (B = B flat, H = B natural) the letters miss the theme; the pun is English', [0, -2.55, 0.3], { tone: 'dim', alpha: end(26.6) }),
 ];

@@ -162,8 +162,8 @@ const eaterSet = {
     ];
   },
   labels: (local, end) => [
-    { id: 'all', text: `all ${2 ** NSYM} states checked: chunks predict chunks`, at: [3.0, -0.8, 0.4], tone: 'gold', alpha: window(local, 14.6, 15.4, 22.6, 23.2) },
-    { id: 'big', text: 'a brain\'s catalogue: astronomically larger', at: [3.0, -0.8, 0.4], tone: 'ember', alpha: end(23.6) },
+    { id: 'all', text: `all ${2 ** NSYM} states checked: chunks predict chunks`, at: [3, -1.1, 0.4], tone: 'gold', alpha: window(local, 14.6, 15.4, 22.6, 23.2) },
+    { id: 'big', text: 'a brain\'s catalogue: astronomically larger', at: [3, -1.1, 0.4], tone: 'ember', alpha: end(23.6) },
   ],
 };
 
@@ -236,7 +236,7 @@ export const PLAY = Object.freeze(phonedPlay({
         { at: 19.4, say: 'So a chunked description of a brain exists, in principle.' },
         { at: 23.8, say: 'In practice it would be astronomically large.' },
       ],
-      camera: [VIEW(0, [0.4, 0.5, 10.4], [0.4, 0.3, 0], 10.0), VIEW(14, [0.6, 0.5, 10.2], [0.4, 0.3, 0], 10.0), VIEW(28, [0.4, 0.5, 10.4], [0.4, 0.3, 0], 10.0)],
+      camera: [VIEW(0, [0.4, 0.1, 10.4], [0.4, -0.1, 0], 10.0), VIEW(14, [0.6, 0.1, 10.2], [0.4, -0.1, 0], 10.0), VIEW(28, [0.4, 0.1, 10.4], [0.4, -0.1, 0], 10.0)],
       shots: [{ at: 0.4, dur: 3.0, lift: 0.6, stagger: 0.5 }],
     },
     {

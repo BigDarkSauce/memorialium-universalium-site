@@ -195,7 +195,7 @@ const staircase = set('sc', (l) => {
 
 // ================================================ your-lanterns (the hold) ================================================
 const yours = set('yl', (l) => [floor('yl-floor'), ...HOLD.layout(START, START, 1, 0), ...(l > 13.4 ? [] : [])], (l, end) => [
-  lab('dr', 'drag the beam of expectation: slide, hold, take away', [0, -1.45, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 10.6, 11.2) }),
+  lab('dr', 'drag the beam of expectation: slide, hold, take away', [0, -0.25, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 10.6, 11.2) }),
   lab('fg', 'Figure and Ground', [0, 2.65, 0], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
 ]);
 

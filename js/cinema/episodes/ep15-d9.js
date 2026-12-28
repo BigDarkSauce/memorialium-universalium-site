@@ -111,7 +111,7 @@ const thread = {
     ];
   },
   labels(local) {
-    return STOPS.map(([, t], i) => L(`s${i}`, t, X(stopAt(i), 0, 0.3 - [0, 0, 0.3, 0.2][i], 0.3), { tone: 'light', size: 'xs', alpha: fade(local, 3.4 + i * 0.6, 4.0 + i * 0.6, this.dur - 0.8, this.dur) }));
+    return STOPS.map(([, t], i) => L(`s${i}`, t, X(stopAt(i), 0, 0.3 - [0, 0.3, 0.3, 0.2][i], 0.3), { tone: 'light', size: 'xs', alpha: fade(local, 3.4 + i * 0.6, 4.0 + i * 0.6, this.dur - 0.8, this.dur) }));
   },
 };
 
@@ -154,7 +154,7 @@ const odometer = {
       L('true', `true sum: ${TRUE_SUM} · shown: ${SHOWN}`, [-0.8, 1.45, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 6.0, 6.6, this.dur - 0.8, this.dur) }),
       L('ways', `dropped carries tried: ${DROPS.tried}; giving ${SHOWN}: ${DROPS.giving.length} (the tens into the hundreds)`, [-0.8, 1.05, 0.6], { tone: 'light', size: 'xs', alpha: fade(local, 11.4, 12.0, this.dur - 0.8, this.dur) }),
       ...SLIDES.map((t, i) => L(`sl${i}`, t, [3.6, -0.6 + i * 0.6, 0.0], { tone: i === 4 ? 'ember' : 'sand', size: 'xs', alpha: fade(local, 17.0 + i * 0.8, 17.6 + i * 0.8, this.dur - 0.8, this.dur) })),
-      L('self', 'a joke: no wheel can show an intention', [3.6, 2.6, 0], { tone: 'ember', size: 'xs', alpha: fade(local, 21.6, 22.2, this.dur - 0.8, this.dur) }),
+      L('self', 'a joke: no wheel can show an intention', [3.2, 2.9, 0], { tone: 'ember', size: 'xs', alpha: fade(local, 21.6, 22.2, this.dur - 0.8, this.dur) }),
     ];
   },
 };

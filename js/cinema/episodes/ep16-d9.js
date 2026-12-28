@@ -86,7 +86,7 @@ export const PLAY = Object.freeze(phonedPlay({
         { at: 27.6, say: 'Still the conventions stand outside: the I-level over the T-level.' },
         { at: 32.4, say: 'Supertangle those too, and a new agreement becomes the next inviolate level.' },
       ],
-      camera: [{ at: 3, ...VIEW([2.4, 2.2, 5.8], [0, -0.3, 0], 6.6) }, { at: 22, ...VIEW([0.6, 4.6, 3.6], [0, -0.9, 0], 6.0) }, { at: 36, ...VIEW([1.2, 0.6, 6.6], [0, -1.2, 0], 6.6) }],
+      camera: [{ at: 3, ...VIEW([2.9, 2.26, 7.0], [0, -0.74, 0], 6.6) }, { at: 22, ...VIEW([0.6, 4.6, 3.6], [0, -0.9, 0], 6.0) }, { at: 36, ...VIEW([1.2, 0.6, 6.6], [0, -1.2, 0], 6.6) }],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 28.6, dur: 1.6, stagger: 0.3, lift: 0.4 }],
     },
   ],

@@ -110,7 +110,7 @@ const yourHearth = set('yh', (l) => [
   ...hearthPieces('yh', HOLD_STATE_AT(l)),
 ], (l, end) => [
   lab('fg', 'Figure and Ground', [0, 3.1, 0], { tone: 'gold', size: 'xs', alpha: win(l, 21.6, 22.2, 28.0, 28.6) }),
-  lab('next', 'next: how prefrontal cortex works, film nineteen', [0, 2.6, 0.6], { tone: 'light', size: 'xs', alpha: end(25.8) }),
+  lab('next', 'next: how prefrontal cortex works, film nineteen', [0, 2.9, 0.6], { tone: 'light', size: 'xs', alpha: end(25.8) }),
 ]);
 
 export const SETS2 = Object.freeze({ 'fear-relief': fearRelief, 'tonic-dial': tonicDial, 'four-doorways': fourDoorways, 'your-hearth': yourHearth });

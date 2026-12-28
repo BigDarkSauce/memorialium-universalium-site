@@ -147,8 +147,8 @@ const selfSimilar = set('sm', (l) => {
   return [
     lab('io', 'LGN → V1 4, 6 · V1 2/3 → V2 4, 6', [0, 2.0, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.4, 9.0) }),
     lab('gap', `half-gap ${d}: V1 ${f3(gapNet(d, { lambda: 1 }).u)}, V2 ${f3(gapNet(d, { lambda: 3 }).u)}`, [3.0, 0.0, 1.3], { tone: 'gold', size: 'xs', alpha: k >= 3 && k < 6 ? end(13.6) : 0 }),
-    lab('dat', 'Grosof, Shapley, Hawken 1993 · von der Heydt 1984 · simulated with Ross and Mingolla 1997', [0, -2.1, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 22.0, 22.6, 25.4, 26.0) }),
-    lab('brk', 'an oblique pair bridges on neither sieve: grouping is orientation-specific and recurrent', [0, -2.1, 1.0], { tone: 'dim', size: 'xs', alpha: end(26.0) }),
+    lab('dat', 'Grosof, Shapley, Hawken 1993 · von der Heydt 1984 · simulated with Ross and Mingolla 1997', [0, -0.9, 1], { tone: 'dim', size: 'xs', alpha: win(l, 22.0, 22.6, 25.4, 26.0) }),
+    lab('brk', 'an oblique pair bridges on neither sieve: grouping is orientation-specific and recurrent', [0, -0.9, 1], { tone: 'dim', size: 'xs', alpha: end(26.0) }),
   ];
 });
 
@@ -233,7 +233,7 @@ const manyData = set('md', (l) => {
   lab('m', 'mask: inhibits the target', [MK[0], -0.6, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 8.4, 9.0) }),
   lab('dw', 'faint targets gain most: the same sign rule as the flankers', [-0.4, 1.3, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 13.6, 14.2, 16.8, 17.4) }),
   lab('kv', 'like orientations compete most (6-to-4 and the horizontal pool)', [2.7, 1.55, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 18.0, 18.6, 21.0, 21.6) }),
-  lab('brk', 'a lantern adds light; attention adds a slight bias and removes inhibition', [0, -2.2, 0.8], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
+  lab('brk', 'a lantern adds light; attention adds a slight bias and removes inhibition', [0, -0.2, 0.8], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 
 // ---- learning-attention ------------------------------------------------------------------------------------------------
@@ -265,7 +265,7 @@ const learning = set('la', (l) => {
   return out;
 }, (l, end) => [
   lab('ls', 'the attended letters: V and D among distractors', [0, 0.95, 0], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.4, 9.0) }),
-  lab('co', '5% coherent, 95% random', [RIM_R, -0.4, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.6, 13.2) }),
+  lab('co', '5% coherent, 95% random', ([RIM_R, -0.4, 0.6]).map((v, i) => v + [0.4, -0.9, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.6, 13.2) }),
   lab('ws', 'What: the letters · Where: the motion, outside the off-surround', [0, 0.95, 0], { tone: 'light', size: 'xs', alpha: win(l, 9.4, 10.0, 12.8, 13.4) }),
   lab('fs', 'fast, stable, conscious: top-down attention · slow, unconscious: the area\'s own resonance', [0, -2.2, 2.2], { tone: 'gold', size: 'xs', alpha: win(l, 22.0, 22.6, 25.2, 25.8) }),
   lab('brk', 'stone wears passively; here only the coherent direction is selected, by a resonant gate', [0, -2.2, 2.2], { tone: 'dim', size: 'xs', alpha: end(26.0) }),

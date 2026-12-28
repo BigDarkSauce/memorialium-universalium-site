@@ -199,7 +199,7 @@ const piano = {
 // ---- scene 5: a rhythm every such string shares -------------------------------------------------------------------------------
 const SQ = (n, ox) => Array.from({ length: n * n }, (_, k) => [ox + (k % n) * 0.24, -1.6 + Math.floor(k / n) * 0.24, 0]);
 const rhythms = {
-  id: 'rhythms', dur: 22, title: 'Strange rhythms', model: 'our count of strings',
+  id: 'rhythms', dur: 22, title: 'Strange rhythms', model: { text: 'our count of strings', up: 0.92 },
   beats: [
     { at: 0.4, say: 'Achilles composes (3·3)+(4·4)=(5·5): 9 plus 16 is 25, true.' },
     { at: 3.8, say: 'The Crab hears rhythms shifting from 3/3 to 4/4 to 5/5.' },
@@ -317,7 +317,7 @@ const monochordScene = {
       ...RATIOS.map(([t, f], i) => L(`r${i}`, t, [SX(f) + [-0.75, -0.4, 0.5][i], -1.75, 0.5], { tone: 'light', size: 'xs', alpha: fade(local, 20.0 + i * 0.6, 20.6 + i * 0.6, this.dur - 0.8, this.dur) })),
       L('rt', `1/√2 = ${MC.root.toFixed(4)}: no whole-number ratio`, [SX(MC.root), 0.5, 0.4], { tone: 'ember', size: 'xs', alpha: fade(local, 23.0, 23.6, this.dur - 0.8, this.dur) }),
       L('ms', MISS.slice(2, 5).map((m) => `${m.a}²−2·${m.b}² = ${m.miss}`).join(' · '), [-1.2, 1.25, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 13.4, 14.0, this.dur - 0.8, this.dur) }),
-      L('ds', 'a = 2c, then b² = 2c²: a smaller pair, without end', [2.4, 2.25, 0], { tone: 'sand', size: 'xs', alpha: fade(local, 10.2, 10.8, 19.2, 19.6) }),
+      L('ds', 'a = 2c, then b² = 2c²: a smaller pair, without end', [2.4, 2.85, 0], { tone: 'sand', size: 'xs', alpha: fade(local, 10.2, 10.8, 19.2, 19.6) }),
       L('zero', 'a = b = 0 solves it: hence "a = 0", not "no solution"', [-1.2, 1.7, 0], { tone: 'light', size: 'xs', alpha: fade(local, 7.0, 7.6, 12.8, 13.2) }),
     ];
   },

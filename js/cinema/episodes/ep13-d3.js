@@ -250,7 +250,7 @@ export const PLAY = Object.freeze(phonedPlay({
         { at: 20.6, say: 'So the liar fits no value, while G is true and unproved.' },
         { at: 25.6, say: 'Programs for formulas, running forever for no proof: Turing\'s version.' },
       ],
-      camera: [at(2.5, [0, 1.0, 12.5], [0, 0.0, 0], 8), at(7, [0.2, 0.8, 7.6], [0, 0.6, 0], 7.8), at(12, [0.2, -0.4, 7.6], [0, -0.6, 0], 7.8), at(16, [0, 2.6, 6.8], [0, 2.0, 0], 7.8), at(22, [0, 1.0, 11.6], [0, 0.3, 0], 8), at(30, [0.6, 0.6, 12], [0, 0, 0], 8)],
+      camera: [at(2.5, [0, 1.0, 12.5], [0, 0.0, 0], 8), at(7, [0.2, 0.3, 10.4], [0, 0.0, 0], 7.8), at(12, [0.2, -0.4, 7.6], [0, -0.6, 0], 7.8), at(16, [0, 0.8, 10.4], [0, 0.2, 0], 7.8), at(22, [0, 1.0, 11.6], [0, 0.3, 0], 8), at(30, [0.6, 0.6, 12], [0, 0, 0], 8)],
       shots: [{ at: 0.3, key: 'cab:rows', dur: 4.0, lift: 0.8, stagger: 0.6 }],
     },
   ],

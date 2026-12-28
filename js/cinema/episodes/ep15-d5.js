@@ -113,7 +113,7 @@ const levels = {
     return [
       L('fire', `step ${stepAt(local)}: ${n} of 16 neurons fire, each by threshold ${NEURONS.THRESHOLD}`, X(PANE(0), 0, -0.55, 1.2), { tone: 'gold', size: 'xs', alpha: fade(local, 3.2, 3.8, this.dur - 0.8, this.dur) }),
       L('formal', 'formal, hidden: Gödel applies here', X(PANE(0), -2.6, 0.2, 1.0), { tone: 'ember', size: 'xs', alpha: fade(local, 11.4, 12.0, this.dur - 0.8, this.dur) }),
-      L('informal', 'informal, overt', X(PANE(2), -2.6, 0.3, 1.0), { tone: 'gold', size: 'xs', alpha: fade(local, 11.4, 12.0, this.dur - 0.8, this.dur) }),
+      L('informal', 'informal, overt', (X(PANE(2), -2.6, 0.3, 1.0)).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: fade(local, 11.4, 12.0, this.dur - 0.8, this.dur) }),
     ];
   },
 };

@@ -118,7 +118,7 @@ function hidden(l) {
   return [
     ...cloth(l, 0.15 + 0.85 * found).map((p) => (p.kind === 'text' && p.font === 'serif' && p.height < 0.17 ? { ...p, to: 1, height: 0.16 } : p)), // rows a little taller here, to read on a phone
     { kind: 'text', text: 'ACROSTIC', pos: [-1.6 + 1.0 * span(l, 1.0, 4.0), 3.4, 0.3], height: 0.42, font: 'serif', material: 'gold', channel: 3, to: 1 },
-    { kind: 'text', text: 'CONTRAPUNCTUS', pos: [1.6 - 1.0 * span(l, 1.0, 4.0), 2.95, 0.3], height: 0.42, font: 'serif', material: 'gold', channel: 3, to: 1 },
+    { kind: 'text', text: 'CONTRAPUNCTUS', overlaps: 'the title passes under the badge as the camera drops to the gauge', pos: [1.6 - 1.0 * span(l, 1.0, 4.0), 2.95, 0.3], height: 0.42, font: 'serif', material: 'gold', channel: 3, to: 1 },
     { kind: 'text', text: 'CONTRACROSTIPUNCTUS', pos: [0, 3.2, 0.3], height: 0.46, font: 'serif', material: 'gold', channel: 3, from: 1 },
     { id: 'hidden-gauge-bar', kind: 'bar', material: 'brass', channel: 2, a: GAUGE.a, b: GAUGE.b, thick: 0.05, g: 160, from: 1 },
     ...[0, 6, 12, 18, 24].map((k) => ({ id: `hidden-gauge-tick${k}`, kind: 'bar', material: 'brass', channel: 2, a: [gx(k), -2.42, 0.35], b: [gx(k), -2.18, 0.35], thick: 0.025, g: 20, from: 1 })),
@@ -127,9 +127,9 @@ function hidden(l) {
   ];
 }
 const hiddenLabels = (l, end) => [
-  lab('voices', 'two voices: the record half and the goblet half, one subject', [0.4, 2.2, 0.3], { tone: 'light', alpha: win(l, 6.0, 10.4) }),
-  lab('found', 'an unmarked thread through J, S, B, A, C, H: there only for the one who looks', [-0.6, -1.3, 0.4], { tone: 'gold', alpha: win(l, 12.0, 16.0) }),
-  lab('hist', `1000 shuffles of these rows · longest word chance spells: 1 letter ${hist(1)}, 2 ${hist(2)}, 3 ${hist(3)}, 4 ${hist(4)}, 5 ${hist(5)}`, [0, -1.85, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 22.0, 31.4) }),
+  lab('voices', 'two voices: the record half and the goblet half, one subject', [0.4, 4.2, 0.3], { tone: 'light', alpha: win(l, 6.0, 10.4) }),
+  lab('found', 'an unmarked thread through J, S, B, A, C, H: there only for the one who looks', [-0.6, -2.5, 0.4], { tone: 'gold', alpha: win(l, 12.0, 16.0) }),
+  lab('hist', `1000 shuffles of these rows · longest word chance spells: 1 letter ${hist(1)}, 2 ${hist(2)}, 3 ${hist(3)}, 4 ${hist(4)}, 5 ${hist(5)}`, [0.4, -1.85, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 22.0, 31.4) }),
   lab('cmax', `chance: at most ${CMAX}`, [gx(CMAX), -2.72, 0.4], { tone: 'ember', alpha: win(l, 23.4, 31.4) }),
   lab('plant', 'planted: 24', [gx(24) - 0.4, -2.72, 0.4], { tone: 'gold', alpha: win(l, 23.4, 31.4) }),
   lab('brk', 'a long, apt pattern is evidence of design; the count alone does not prove intent', [0, -3.3, 0.3], { tone: 'dim', alpha: end(27.0) }),
@@ -177,7 +177,7 @@ export const PLAY = Object.freeze(opened({
         { at: 21.2, say: 'The dialogue does it too: its speeches\' first letters make a sentence.' },
         { at: 26.4, say: 'Read that sentence backwards by word initials, and Bach appears.' },
       ],
-      camera: phonedAt([at(2.5, [-1.0, 1.8, 6.4], [-0.8, 1.6, 0], 6), at(9, [0.2, 0.2, 10.4], [0.2, 0.2, 0]), at(14, [-5.4, 0.3, 7.6], [-2.6, 0.2, 0], 8.4), at(20, [-5.4, 0.3, 7.6], [-2.6, 0.2, 0], 8.4), at(26, [0.2, 0.2, 10.4], [0.2, 0.2, 0]), at(32, [0.4, 0.0, 10.4], [0.2, 0.2, 0])], [[0, [-2.0, 0.6, 0], 5.8]]),
+      camera: phonedAt([at(2.5, [-1.0, 1.8, 6.4], [-0.8, 1.6, 0], 6), at(9, [0.2, 0.2, 10.4], [0.2, 0.2, 0]), at(14, [-6.25, 0.05, 10.4], [-2.6, -0.16, 0], 8.4), at(20, [-6.25, 0.05, 10.4], [-2.6, -0.16, 0], 8.4), at(26, [0.2, -0.25, 11.2], [0.2, -0.25, 0]), at(32, [0.4, -0.45, 11.2], [0.2, -0.25, 0])], [[0, [-2.0, 0.6, 0], 5.8]]),
       shots: [{ at: 0.3, dur: 3.4, lift: 0.7, stagger: 0.5 }],
     },
     {

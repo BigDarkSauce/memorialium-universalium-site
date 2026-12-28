@@ -62,7 +62,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     if (key === 'gene') {
       L('stop', 'stop', [F.codonX(tr.codons.length - 1), F.PROT_Y, 0], { tone: 'ember', alpha: end(8.0, 8.8) });
     }
-    if (key === 'gene' && scene.id === 'codons') L('anti', 'tRNA anticodons', [-3.0, F.RNA_Y - 0.36, 0], { tone: 'thread', size: 'sm', alpha: end(10.0, 10.8) });
+    if (key === 'gene' && scene.id === 'codons') L('anti', 'tRNA anticodons', [-3.0, F.RNA_Y - 0.66, 0], { tone: 'thread', size: 'sm', alpha: end(10.0, 10.8) });
     if (key === 'fold') L('grip', 'folded, it grips the strand', [0, -0.2, 0.4], { tone: 'gold', lang: undefined, alpha: end(5.8, 6.6) });
     if (key.startsWith('typo:')) {
       const low = key === 'typo:fold' ? -1.4 : F.LOW_Y;

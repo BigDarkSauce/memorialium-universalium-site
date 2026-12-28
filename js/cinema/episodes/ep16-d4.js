@@ -110,7 +110,7 @@ export const PLAY = Object.freeze(phonedPlay({
         { at: 16.2, say: 'Now close the chain: the smallest picture shows the room again.' },
         { at: 21.6, say: 'A closed chain has no top level. Which one is real?' },
       ],
-      camera: [{ at: 3, ...VIEW([0, 1.4, 8.4], [0, -0.3, 0], 6.2) }, { at: 13, ...VIEW([0.4, 0.4, 4.6], [0, -0.35, 0], 3.2) }, { at: 20, ...VIEW([0.2, 1.2, 7.6], [0, -0.3, 0], 6.0) }, { at: 28, ...VIEW([-0.4, 1.4, 8.2], [0, -0.3, 0], 6.2) }],
+      camera: [{ at: 3, ...VIEW([0, 1.4, 8.4], [0, -0.3, 0], 6.2) }, { at: 13, ...VIEW([0.42, 0.1, 4.8], [0, -0.64, 0], 3.2) }, { at: 20, ...VIEW([0.2, 1.65, 7.6], [0, 0.15, 0], 6.0) }, { at: 28, ...VIEW([-0.4, 1.4, 8.2], [0, -0.3, 0], 6.2) }],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }],
     },
     {

@@ -163,7 +163,7 @@ const roadSet = {
     const L = live(local); const pct = (x) => `${Math.round(100 * x)}%`;
     return [
       { id: 'm', text: 'a mould presses the general road; then its settings are filled in', at: [0, 1.6, 0], tone: 'light', alpha: L(3.0, 9.0) },
-      { id: 'f', text: `fine law: skids when v² > μgR (wet μ ${MU.wet}, R 40 m: above ${VSTAR.toFixed(1)} m/s); ${FINE_WET} of 100 speeds skid`, at: [0, 0.75, 0], tone: 'light', alpha: L(18.4, 22.8) },
+      { id: 'f', text: `fine law: skids when v² > μgR (wet μ ${MU.wet}, R 40 m: above ${VSTAR.toFixed(1)} m/s); ${FINE_WET} of 100 speeds skid`, at: [0, 0.45, 0], tone: 'light', alpha: L(18.4, 22.8) },
       { id: 'c', text: `chunked rule, wet: slow ${pct(WET.slow)} · brisk ${pct(WET.brisk)} · fast ${pct(WET.fast)} chance of a skid (dry brisk: ${pct(DRY.brisk)})`, at: [0, 0.35, 0], tone: 'gold', alpha: L(19.2, 22.8) },
       { id: 'x', text: 'switch the law off: the cars pass through each other', at: [0, 1.6, 0], tone: 'ember', alpha: end(23.6) },
       { id: 'b', text: 'moulds are rigid; symbols are set by parameters', at: [0, 2.0, 0], tone: 'dim', alpha: end(26.4) },

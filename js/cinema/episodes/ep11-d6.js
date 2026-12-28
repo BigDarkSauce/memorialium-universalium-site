@@ -227,7 +227,7 @@ const SETS = {
     lab('brk', 'hesitation means no bound known to us, not no bound', [0, 2.35, 0.2], { tone: 'dim', alpha: win(l, 17.4, 18.2) }),
   ]),
   seven: set('seven', seven, (l) => [
-    lab('lit', 'lit: a bound is known · unlit: a search with no bound', [0, -2.45, 0.6], { tone: 'gold', alpha: win(l, 4.8, 5.6, 16.8, 17.4) }),
+    lab('lit', 'lit: a bound is known · unlit: a search with no bound', [0, -1.25, 0.6], { tone: 'gold', alpha: win(l, 4.8, 5.6, 16.8, 17.4) }),
     lab('brk', 'FALSE? is listed like the others; Tarski\'s theorem says no formula expresses truth', [0, 2.6, 0.2], { tone: 'dim', alpha: win(l, 21.6, 22.4) }),
   ]),
   gates: set('gates', gates, (l) => [

@@ -221,8 +221,8 @@ const SETS = {
     lab('brk', 'the dial rules MU out; reaching every 1 or 2 needs a construction', [0, 3.2, 0], { tone: 'dim', alpha: win(l, 23.4, 24.2, 26.6, 27.4) }),
   ]),
   sieve: set('sieve', sieve, (l, end) => [
-    lab('wait', 'MU waits over the net…', [-1.9, 2.0, 0.4], { tone: 'dim', alpha: win(l, 6, 7, 12.6, 13.2) }),
-    lab('brk', 'this sieve needs an invariant; some systems have none (Ch. III)', [0, -2.6, 0.8], { tone: 'dim', alpha: end(24.4) }),
+    lab('wait', 'MU waits over the net…', [-1.9, 2.3, 0.4], { tone: 'dim', alpha: win(l, 6, 7, 12.6, 13.2) }),
+    lab('brk', 'this sieve needs an invariant; some systems have none (Ch. III)', [-1.2, -2.6, 0.8], { tone: 'dim', alpha: end(24.4) }),
   ]),
   axioms: set('axioms', gate, (l, end) => [
     lab('pq', 'pq: backward, shorter each step', [-1.75, -1.6, 0.4], { tone: 'light', alpha: end(14.4) }),

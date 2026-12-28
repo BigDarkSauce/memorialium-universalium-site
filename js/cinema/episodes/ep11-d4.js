@@ -81,7 +81,7 @@ function ax(l) {
     ...plate([-1.1, -1.25, 0.15], ['too weak:', 'a truth missing'], { h: 0.15, pad: 0.2, g: 90 }),
     ...plate([1.1, -1.25, 0.15], ['strong:', 'Gödel\'s sentence'], { h: 0.15, pad: 0.2, g: 90 }),
     words('incomplete', [0, 2.38, 0], { h: 0.26, font: 'serif', ink: 'gold' }),
-    ...plate([1.35, -2.25, 0.2], ['+ only: complete'], { h: 0.15, pad: 0.2, mat: 'stone', ink: 'chalk', g: 70, from: 2 }),
+    ...plate([1.35, -2.25, 0.2], ['+ only: complete'], { h: 0.15, pad: 0.2, mat: 'stone', ink: 'chalk', g: 70, from: 2 }).map((p) => (p.kind === 'text' ? { ...p, overlaps: 'the line fades out as the next shot gathers' } : p)),
   ];
 }
 

@@ -126,9 +126,9 @@ const stripSet = set('sm', (l) => {
   ];
 }, (l, end) => [
   lab('mx', `seven tones: ${V.MIX.join(', ')} Hz`, [0.3, FY + 2.4, -1.6], { tone: 'gold', size: 'xs', alpha: end(1.0) }),
-  lab('as', 'strip 1 inhibits 2 and 3; strip 2 inhibits 3', [-3.6, FY + 0.2, 1.6], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.0) }),
+  lab('as', 'strip 1 inhibits 2 and 3; strip 2 inhibits 3', ([-3.6, FY + 0.2, 1.6]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.0) }),
   lab('rel', 'released: what strip 1\'s off-surround turned away', [0.3, FY + 1.7, -0.4], { tone: 'light', size: 'xs', alpha: win(l, 17.4, 18.0, 25.2, 25.6) }),
-  lab('brk', 'inhibition, not gravity; allocation is not always exclusive', [0.3, FY - 0.15, 1.6], { tone: 'ember', size: 'xs', alpha: end(30.1) }),
+  lab('brk', 'inhibition, not gravity; allocation is not always exclusive', ([0.3, FY - 0.15, 1.6]).map((v, i) => v + [0, 0.9, 0][i]), { tone: 'ember', size: 'xs', alpha: end(30.1) }),
 ]);
 
 // =============================================== pitch categories =========================================================

@@ -112,7 +112,7 @@ const beadsSet = {
     { id: 'ca', text: 'the strand is used up: no ACA remains', at: [0, -1.85, 0.3], tone: 'dim', alpha: fadeIn(local, 11.0, 11.8) * (1 - fadeIn(local, 13.2, 13.6)) },
     { id: 'two', text: `from ACA: ${ACA_L.length && run(ACA.enzyme, ACA.strand, { at: 0 }).strands} or ${run(ACA.enzyme, ACA.strand, { at: 2 }).strands}`, at: [0, -1.85, 0.3], tone: 'gold', size: 'md', lang: 'zxx', alpha: fadeIn(local, 17.6, 18.4) * (1 - fadeIn(local, 20.0, 20.4)) },
     ...FAMILIES.map((f, r) => ({ id: `fam${r}`, text: f.name, at: [-4.0, 2.5 - r * 1.15, 0], tone: 'light', size: 'md', alpha: end(22.0 + r * 0.4) })),
-    { id: 'chk', text: `each effect checked at every unit of all 64 three-letter strands (${COMMANDS.length * 64 * 3} runs)`, at: [3.2, -0.95, 0], tone: 'dim', alpha: end(27.0) },
+    { id: 'chk', text: `each effect checked at every unit of all 64 three-letter strands (${COMMANDS.length * 64 * 3} runs)`, at: [3.2, -1.85, 0], tone: 'dim', alpha: end(27.0) },
   ],
 };
 

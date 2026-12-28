@@ -160,7 +160,7 @@ const blind = set('vb', (l) => {
   return out;
 }, (l, end) => [
   lab('six', 'they coincide every 6 units: fused at fixation', [VX(6), TOPL + 0.55, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
-  lab('bias', 'rust: very near and very far pairings, wiped by the fixation plane', [VX(5), TOPR - 0.55, 0.2], { tone: 'ember', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
+  lab('bias', 'rust: very near and very far pairings, wiped by the fixation plane', ([VX(5), TOPR - 0.55, 0.2]).map((v, i) => v + [0, -0.6, 0][i]), { tone: 'ember', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
   lab('ramp', 'fixation, near, then a step back to far: stepped glass slats', [VX(5), RAMP_Y - 0.75, 0.6], { tone: 'gold', size: 'xs', alpha: end(23.0) }),
   lab('brk', 'the analogy breaks: the slats show the percept, not the eyes\' images', [0, FLOOR_Y - 0.25, 1.2], { tone: 'dim', size: 'xs', alpha: end(27.0) }),
 ]);
@@ -201,8 +201,8 @@ const craik = set('ck', (l) => {
 }, (l, end) => [
   lab('none', 'one sheet alone: no edge, no square', [SHEET_L, SH_Y - 0.95, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
   lab('rise', 'the square rises on its pane: V1 matches black-white and white-black edges', [LIFT_X, LIFT_Y + 0.95, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 26.4, 26.8) }),
-  lab('occ', 'an occluded bar: large bipoles bridge behind the occluder, small ones ring the dots', [0, -1.95, 0.8], { tone: 'light', size: 'xs', alpha: end(27.2) }),
-  lab('brk', 'the analogy breaks: take the glass away and the grains stay where they were; the surface exists only in the pairing', [0, FLOOR_Y - 0.25, 1.2], { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
+  lab('occ', 'an occluded bar: large bipoles bridge behind the occluder, small ones ring the dots', [0, -1.05, 0.8], { tone: 'light', size: 'xs', alpha: end(27.2) }),
+  lab('brk', 'the analogy breaks: take the glass away and the grains stay where they were; the surface exists only in the pairing', ([0, FLOOR_Y - 0.25, 1.2]).map((v, i) => v + [0, 1.2, 0][i]), { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
 ]);
 
 // =============================================== cast and proofs ============================================================

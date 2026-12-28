@@ -168,7 +168,7 @@ const SETS = {
         // each tread is held out from the column by a thin iron bracket under its inner end
         out.push(step, { ...bracket(`step${k}-bracket`, 0.28, step), ...(k >= 1 && k <= 4 ? { covers: CIRCLE } : {}) });
       }
-      [0, 12].forEach((k, i) => { const p = stepAt(k); out.push({ id: `mark${i}`, kind: 'text', text: 'C', font: 'serif', material: 'gold', channel: 2, pos: [p[0] + 0.2, p[1] + 0.16, p[2]], height: 0.3, rot: [-Math.PI / 2, 0, -(k / 12) * Math.PI * 2 - Math.PI / 2], g: 300 }); });
+      [0, 12].forEach((k, i) => { const p = stepAt(k); out.push({ id: `mark${i}`, kind: 'text', ...(i === 0 ? { overlaps: 'the first C drops below as the camera climbs the spiral' } : {}), text: 'C', font: 'serif', material: 'gold', channel: 2, pos: [p[0] + 0.2, p[1] + 0.16, p[2]], height: 0.3, rot: [-Math.PI / 2, 0, -(k / 12) * Math.PI * 2 - Math.PI / 2], g: 300 }); });
       out.push({ id: 'twoways', kind: 'text', text: byQuote('MU'), font: 'mono', material: 'gold', channel: 3, pos: [0, 0.2, 1.7], height: 0.3, alpha: fadeIn(local, 11.4, 12.4) * (1 - fadeIn(local, 21.4, 21.8)), grains: false });
       out.push({ id: 'twoways2', kind: 'text', text: `MU ${encode('MU')}`, font: 'mono', material: 'gold', channel: 3, pos: [0, -0.2, 1.7], height: 0.3, alpha: fadeIn(local, 12.4, 13.4) * (1 - fadeIn(local, 21.4, 21.8)), grains: false });
       return out;

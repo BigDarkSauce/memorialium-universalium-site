@@ -62,7 +62,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Designers start from a meaning, so the match is no accident; still, prove it.' },
         { at: 31.6, say: 'Finite checks never cover infinite theorems; for pq, induction does.' },
       ],
-      camera: [V(3, [-0.2, 0.7, 7.4], [-0.2, 0.5, -0.6], 4.6, PH_TAB), V(13, [-0.2, 0.7, 7.0], [-0.2, 0.5, -0.6], 4.4, PH_TAB), V(19, [0.3, 1.2, 5.6], [0.2, -1.0, 0.6], 4.6, PH_FOG), V(24, [0.2, 1.2, 6.0], [0.1, -0.6, 0.4], 4.8, PH_FOG), V(37, [-0.1, 0.8, 7.6], [-0.1, 0.1, -0.2], 5.0, PH_TAB)],
+      camera: [V(3, [-0.2, 0.7, 7.4], [-0.2, 0.5, -0.6], 4.6, PH_TAB), V(13, [-0.2, 0.7, 7.0], [-0.2, 0.5, -0.6], 4.4, PH_TAB), V(19, [0.3, 1.05, 5.6], [0.2, -1.2, 0.6], 4.6, PH_FOG), V(24, [0.2, 1.1, 6.8], [0.1, -0.85, 0.4], 4.8, PH_FOG), V(37, [-0.1, 0.45, 8.6], [-0.1, -0.3, -0.2], 5.0, PH_TAB)],
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.5, lift: 0.6 }, { at: 10.6, dur: 1.0, lift: 0.3 }, { at: 13.4, dur: 1.0, lift: 0.3 }, { at: 16.0, dur: 1.2, lift: 0.3 }, { at: 21.0, dur: 1.2, lift: 0.3 }],
     },
     {
@@ -92,7 +92,7 @@ const halfTruth = (x, y, z) => READINGS.half.truth(x, y, z);
 const SCORE_AT = [2.35, 1.95, -0.3];
 const overlay = (k, from, to, read, tone, delay = 0.3, tint) => [
   { id: `ov${k}`, kind: 'slab', material: 'glass', channel: 2, pos: [-0.2, 0.75, -0.48], size: [2.8, 2.6, 0.04], from, to, delay, g: 220 },
-  ...LINES.map((s, i) => { const { x, y, z } = parse(s); return { id: `ov${k}r${i}`, kind: 'text', text: read(x, y, z), font: 'serif', height: 0.2, material: tone(x, y, z), channel: 3, pos: [-0.2, LY[i] - 0.3, -0.1], from, to, delay, ...(tint ? { tint } : {}), g: 220 }; }),
+  ...LINES.map((s, i) => { const { x, y, z } = parse(s); return { id: `ov${k}r${i}`, kind: 'text', overlaps: 'the tablet\'s top lines pass under the badge during the fog close-up', text: read(x, y, z), font: 'serif', height: 0.2, material: tone(x, y, z), channel: 3, pos: [-0.2, LY[i] - 0.3, -0.1], from, to, delay, ...(tint ? { tint } : {}), g: 220 }; }),
 ];
 // ---- the vanes -------------------------------------------------------------------------------------------------------
 const WIND = [0.3, 1.6, 2.6, -0.8]; const WIND_AT = [0.4, 10.6, 16.0, 26.0];
@@ -155,8 +155,8 @@ const SETS = {
     layout: () => [
       { id: 'base', kind: 'slab', material: 'stone', channel: 1, tint: '#4a4640', pos: [-0.2, -1.25, -0.6], size: [3.3, 1.3, 0.6], g: 200 },
       { id: 'tablet', kind: 'slab', material: 'stone', channel: 1, tint: '#57524a', pos: [-0.2, 0.85, -0.6], size: [3.0, 2.8, 0.2], g: 500 },
-      ...LINES.map((s, i) => ({ id: `line${i}`, kind: 'text', text: s, font: 'mono', height: 0.3, material: 'chalk', channel: 3, pos: [-0.2, LY[i], -0.38], g: 60 * s.length })),
-      ...FOG.map((s, i) => ({ id: `fog${i}`, kind: 'text', text: s, font: 'mono', height: 0.2, material: 'chalk', channel: 3, pos: [-0.2, FLOOR + 0.04, FOGZ[i]], rot: [-Math.PI / 2, 0, 0], g: 50 * s.length })),
+      ...LINES.map((s, i) => ({ id: `line${i}`, kind: 'text', overlaps: 'the tablet\'s top lines pass under the badge during the fog close-up', text: s, font: 'mono', height: 0.3, material: 'chalk', channel: 3, pos: [-0.2, LY[i], -0.38], g: 60 * s.length })),
+      ...FOG.map((s, i) => ({ id: `fog${i}`, kind: 'text', overlaps: 'the fog lines lie off frame below the tablet until the reading moves out to them', text: s, font: 'mono', height: 0.2, material: 'chalk', channel: 3, pos: [-0.2, FLOOR + 0.04, FOGZ[i]], rot: [-Math.PI / 2, 0, 0], g: 50 * s.length })),
       { id: 'mist', kind: 'cloud', material: 'smoke', body: false, g: 900, k: 0.45, points: (j) => { const u = (j * 0.618034) % 1; const v = (j * 0.754878) % 1; const w = (j * 0.56984) % 1; return [-2.4 + 4.4 * u, FLOOR + 0.05 + 0.6 * v * v, 0.25 + 1.7 * w]; } },
       ...overlay('A', 1, 2, (x, y, z) => readAs(NONSENSE, x, y, z), () => 'chalk'),
       ...overlay('B', 2, 3, (x, y, z) => readAs(WRONG, x, y, z), () => 'rust', -1.2, '#f2895a'), // the false reading in a light rust, solid early in its caption
@@ -170,7 +170,7 @@ const SETS = {
         { id: 'sB', text: `"${WRONG.p}, ${WRONG.q}": ${SCORE.find((s) => s.a === WRONG).true} of 200 true`, at: SCORE_AT, tone: 'ember', size: 'xs', alpha: lit(local, 14.2, 14.8, 15.8, 16.2) },
         ...fogRead('half', lit(local, 17.4, 18.0, 20.8, 21.2)),
         ...fogRead('plus', lit(local, 22.2, 22.8, 26.0, 26.6)),
-        { id: 'six', text: `all 6 word pairs on 200 theorems: ${SCORE.filter((s) => s.true === 200).length} fit every line`, at: SCORE_AT, tone: 'gold', size: 'xs', alpha: lit(local, 22.4, 23.0, 31.2, 31.8) },
+        { id: 'six', overlaps: 'the count stands over the tablet\'s top line during the fog close-up', text: `all 6 word pairs on 200 theorems: ${SCORE.filter((s) => s.true === 200).length} fit every line`, at: SCORE_AT, tone: 'gold', size: 'xs', alpha: lit(local, 22.4, 23.0, 31.2, 31.8) },
         { id: 'ind', text: 'axioms true; a + b = c gives a + (b+1) = c + 1', at: SCORE_AT, tone: 'gold', size: 'xs', alpha: end(32.0) },
       ];
     },

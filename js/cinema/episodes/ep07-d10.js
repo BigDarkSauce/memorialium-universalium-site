@@ -165,7 +165,7 @@ export const PLAY = Object.freeze(phonedPlay({
         { at: 16.4, say: 'Grant every level, as types would: the climb still never ends.' },
         { at: 21.6, say: 'To close the stair into a loop, a premise would have to mention itself.' },
       ],
-      camera: [at(2, [0, 0.8, 10.2], [0, 0.4, 0], 10.4), at(16, [0.8, 1.6, 9.6], [0.8, 0.8, -1], 10), at(28, [0, 1.0, 10.2], [0, 0.6, 0], 10.4)],
+      camera: [at(2, [0, 0.55, 10.2], [0, 0.15, 0], 10.4), at(16, [0.8, 1.0, 9.6], [0.8, 0.2, -1], 10), at(28, [0, 0.75, 10.2], [0, 0.35, 0], 10.4)],
       shots: [{ at: 0.3, dur: 2.6, lift: 0.6, stagger: 0.5 }, { at: 21.2, dur: 1.6, lift: 0.3, stagger: 0.3 }],
     },
     {

@@ -68,7 +68,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phonedAt([cam(1.6, [0.0, 1.4, 9.0], [0, 0.0, 0], 9.5), cam(15, [2.4, 2.4, 8.0], [0, -0.2, 0], 9.5), cam(30, [-1.6, 2.0, 8.6], [0, -0.1, 0], 9.5)], [[0, [0.6, 0.3, -0.8], 7.8]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
-      model: { text: 'our terraced scene and matcher stand beside the book\'s benchmark', up: 0.86 },
+      model: { text: 'our terraced scene and matcher stand beside the book\'s benchmark', right: 0.1, up: 0.5 },
     },
   ],
 });
@@ -112,7 +112,7 @@ const stim = set('sr', (l) => {
   return out;
 }, (l, end) => [
   lab('res', 'reservoirs: the habituative gates of the two groupings', [-0.6, FLOOR_Y - 0.1, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),
-  lab('eye', 'eye-swap and stimulus-change experiments (Blake and colleagues) favour eye rivalry; V4 binocular cells (Leopold and Logothetis) favour stimulus rivalry', [0, FLOOR_Y + 1.7, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
+  lab('eye', 'eye-swap and stimulus-change experiments (Blake and colleagues) favour eye rivalry; V4 binocular cells (Leopold and Logothetis) favour stimulus rivalry', ([0, FLOOR_Y + 1.7, 0.6]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
   lab('bars', 'bars: dominance phases of our toy; ticks: swaps', [0, 2.2, -0.2], { tone: 'gold', size: 'xs', alpha: win(l, 27.2, 27.8, 33.4, 33.8) }),
   lab('brk', 'the analogy breaks: the model also needs binocular grouping and feedback to V1; mills alone would give eye rivalry only', [0, FLOOR_Y - 0.25, 1.2], { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
 ]);

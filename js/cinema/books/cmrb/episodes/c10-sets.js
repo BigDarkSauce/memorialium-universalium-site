@@ -43,7 +43,7 @@ const sealMap = set('sm', (l) => {
   lab('noloc', 'it names, but cannot say where', [SEAL_X, FY + 1.6, 0.9], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
   lab('map', 'the map locates every coin, names none', [MAP_X, FY + 1.2, 0.9], { tone: 'light', size: 'xs', alpha: win(l, 18.6, 19.2, 22.0, 22.4) }),
   lab('it', 'ITp: view categories · ITa: invariant categories', [0, 2.15, -1.4], { tone: 'light', size: 'xs', alpha: end(25.6) }),
-  lab('brk', 'the analogy breaks: the streams are pathways in graded two-way contact, and the seal\'s invariance is learned while scanning', [0, FY - 0.35, 1.6], { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 27.2, 27.8) }),
+  lab('brk', 'the analogy breaks: the streams are pathways in graded two-way contact, and the seal\'s invariance is learned while scanning', ([0, FY - 0.35, 1.6]).map((v, i) => v + [0, 2, 0][i]), { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 27.2, 27.8) }),
 ]);
 
 // =============================================== three-attentions ===========================================================

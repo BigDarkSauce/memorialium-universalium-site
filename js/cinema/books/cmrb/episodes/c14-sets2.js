@@ -159,7 +159,7 @@ const aqueduct = set('aq', (l) => {
   lab('ss', 'every basin: the same six storeys, larger up the stair', [-1.2, 2.55, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 9.6, 10.2, 12.8, 13.4) }),
   lab('hu', 'V2 feedback modulates V1, never creates (Hupé 1997)', [-2.4, -1.2, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 14.2, 14.8, 17.0, 17.6) }),
   lab('ri', 'river from below: bottom-up input', [2.2, -1.55, 1.4], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 21.2, 21.8) }),
-  lab('dr', 'Drevets 1995: attending to fingers dims the face area', [-2.4, -1.2, 0.8], { tone: 'dim', size: 'xs', alpha: win(l, 19.0, 19.6, 21.2, 21.8) }),
+  lab('dr', 'Drevets 1995: attending to fingers dims the face area', [-2.4, -1.5, 0.8], { tone: 'dim', size: 'xs', alpha: win(l, 19.0, 19.6, 21.2, 21.8) }),
   lab('brk', 'how priming fades over many steps is open: levels shown dropping, with a question', [0, -2.35, 1.0], { tone: 'dim', size: 'xs', alpha: end(22.2) }),
 ]);
 
@@ -210,7 +210,7 @@ const yourLoom = set('yl', (l) => {
   return column(`yl${k}`, YL_STATES[k]).map((p) => ({ ...p, from: k, ...(k < 2 ? { to: k + 1 } : {}) }));
 }, (l, end) => [
   lab('a', 'attention: V2 6 → 1 → 5 → 6 → 4', [-0.5, 2.75, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 11.0, 11.6) }),
-  lab('g', 'one flank: the shared pool cancels it', [-1.7, 1.2, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 6.0, 6.6, 11.0, 11.6) }),
+  lab('g', 'one flank: the shared pool cancels it', [-1.7, 1.8, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 6.0, 6.6, 11.0, 11.6) }),
 ]);
 
 export const SETS2 = Object.freeze({ balance: balanceScene, pedestals, aqueduct, 'stepping-stones': stepping, 'your-loom': yourLoom });

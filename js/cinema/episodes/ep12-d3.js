@@ -150,7 +150,7 @@ const SETS = {
       const out = DERIVATION.map((s, i) => ({ id: `s${i}`, text: s, at: [BAR(i)[0], BAR(i)[1] + 0.55, BAR(i)[2]], tone: 'light', size: 'xs', alpha: pourAt(local, i) * end(0) }));
       RULES.forEach((r, i) => out.push({ id: `r${i}`, text: `rule ${r}`, at: [(BAR(i)[0] + BAR(i + 1)[0]) / 2, BAR(i)[1] + 1.05, 0.4], tone: 'gold', size: 'xs', alpha: pourAt(local, i + 1) * end(0) }));
       out.push({ id: 'x10', text: '301 → 3010: append 0 = ×10', at: [BAR(4)[0], BAR(4)[1] + 1.5, 0.4], tone: 'gold', size: 'xs', alpha: fadeIn(local, 11.2, 11.8) * (1 - fadeIn(local, 16.2, 16.6)) });
-      out.push({ id: 'both', text: `every line checked as a string and as arithmetic: ${DERIVATION.every(arithMatches) ? 'agree' : 'disagree'}`, at: [0, 2.3, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 22.4, 23.0) * end(0) });
+      out.push({ id: 'both', text: `every line checked as a string and as arithmetic: ${DERIVATION.every(arithMatches) ? 'agree' : 'disagree'}`, at: [0, 2.6, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 22.4, 23.0) * end(0) });
       return out;
     },
   },

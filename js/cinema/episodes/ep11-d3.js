@@ -217,7 +217,7 @@ export const PLAY = Object.freeze(phonedPlay({
         { at: 25.6, say: 'In our three-letter model, 2n appears at #3 and again at #5.' },
         { at: 29.4, say: 'So one function has many indices.' },
       ],
-      camera: [at(1, [0.2, 0.0, 8.2], [0, -0.3, 0], 5.6), at(14, [0, 0.4, 7.6], [0, 0.4, 0], 5.4), at(32, [-0.2, 0.6, 7.8], [0, 0.6, 0], 5.4)],
+      camera: [at(1, [0.2, 0.0, 8.2], [0, -0.3, 0], 5.6), at(14, [0, 0.25, 8.4], [0, 0.25, 0], 5.4), at(32, [-0.2, 0.4, 8.6], [0, 0.4, 0], 5.4)],
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.3 }, { at: 12.6, dur: 1.6, lift: 0.3 }, { at: 25.2, dur: 1.6, lift: 0.3 }],
     },
     {
@@ -232,7 +232,7 @@ export const PLAY = Object.freeze(phonedPlay({
         { at: 25.4, say: 'At N = X it must equal its own value plus one.' },
         { at: 28.8, say: 'Impossible. The supposition goes; the catalogue was built, not assumed.' },
       ],
-      camera: [at(1, [0, 1.2, 8.4], [0, 0.7, 0], 5.4), at(20, [0.2, 1.0, 8.2], [0, 0.5, 0], 5.4), at(32, [0, 0.9, 8.2], [0, 0.4, 0], 5.4)],
+      camera: [at(1, [0, 1.12, 8.75], [0, 0.62, 0], 5.4), at(20, [0.2, 0.92, 8.55], [0, 0.42, 0], 5.4), at(32, [0, 0.82, 8.55], [0, 0.32, 0], 5.4)],
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.3 }, { at: 4.8, dur: 1.4, lift: 0.2 }, { at: 9.0, dur: 1.6, lift: 0.3 }, { at: 25.6, dur: 1.0, lift: 0.2 }],
     },
     {
@@ -245,7 +245,7 @@ export const PLAY = Object.freeze(phonedPlay({
         { at: 17.0, say: 'An infinite conspiracy: each fact checkable, no single bound behind them.' },
         { at: 21.2, say: 'So not every function runs in steps predictable in advance.' },
       ],
-      camera: [at(1, [0, 0.9, 8.2], [0, 0.5, 0], 5.0), at(25, [0.3, 1.0, 7.8], [0, 0.6, 0], 5.0)],
+      camera: [at(1, [0, 0.65, 8.2], [0, 0.25, 0], 5.0), at(25, [0.3, 0.75, 7.8], [0, 0.35, 0], 5.0)],
       shots: [{ at: 0.3, dur: 2.2, lift: 0.5, stagger: 0.3 }, { at: 4.8, dur: 1.2, lift: 0.2 }, { at: 12.6, dur: 1.4, lift: 0.2 }],
     },
     {

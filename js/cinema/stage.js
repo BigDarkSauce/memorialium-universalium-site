@@ -11,10 +11,12 @@ import { createCloud } from './particles.js';
 import { createBodies } from './bodies.js';
 import { createShadow } from './shadow.js';
 import { badgeSpot } from '../core/cinema/phone.js';
+import { labelBands, clearLabels } from '../core/cinema/label-bands.js';
 
 const MAX_DPR = 1.5;
 
-export function createStage(host, THREE, { n = 12000, background = '#06070c', read = (t) => t } = {}) {
+// bands: true on the film page, whose title, caption and player bar lie over the stage (js/core/cinema/label-bands.js)
+export function createStage(host, THREE, { n = 12000, background = '#06070c', read = (t) => t, bands = false } = {}) {
   const pr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
   renderer.setPixelRatio(pr);
@@ -49,7 +51,7 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c', re
 
   let namesHeight = 0; // of the object names at the top left, told by the player
   function placeLabels(labels = []) {
-    const seen = new Set();
+    const seen = new Set(); const shown = [];
     for (const l of labels) {
       seen.add(l.id);
       let el = pool.get(l.id);
@@ -64,9 +66,13 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c', re
       if (!el.hidden && (!el.muWidth || el.muHost !== host.clientWidth)) { el.muWidth = el.offsetWidth; el.muHeight = el.offsetHeight; el.muHost = host.clientWidth; }
       const [px, y] = String(l.id).startsWith('badge.') ? badgeSpot(host.clientWidth, el.muHeight ?? 0, spot[0], spot[1], namesHeight) : spot;
       const room = Math.min(host.clientWidth, (el.muWidth ?? 0) + 12) / 2; const x = Math.max(room, Math.min(host.clientWidth - room, px));
-      el.style.opacity = String(Math.max(0, Math.min(1, l.alpha ?? 1)));
-      el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -50%)`;
+      if (!el.hidden) shown.push({ el, x, y, w: el.muWidth, h: el.muHeight, alpha: Math.max(0, Math.min(1, l.alpha ?? 1)) });
     }
+    const spots = bands ? clearLabels(shown, labelBands(host.clientWidth, host.clientHeight)) : shown;
+    shown.forEach(({ el, x }, i) => {
+      el.style.opacity = String(spots[i].alpha);
+      el.style.transform = `translate(${Math.round(x)}px, ${Math.round(spots[i].y)}px) translate(-50%, -50%)`;
+    });
     for (const [id, el] of pool) if (!seen.has(id)) el.hidden = true;
   }
 

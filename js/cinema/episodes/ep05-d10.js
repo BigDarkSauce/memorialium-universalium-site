@@ -429,9 +429,9 @@ function labelsAt(scene, local) {
     L('mod', `one modern count: ${[...MODERN].join(' ')} · same place: ${same} of 12`, [-3.6, -1.55, 0.3], { tone: 'gold', alpha: fade(local, 5.4, 6.2, 17.4, 17.8) });
     const red = refer(TABLE, FIT.red); const blue = refer(TABLE, FIT.bluePyrOnBlock);
     L('the1', `"the red block": ${red.count} fit (${red.ids.join(', ')}), not unique`, [SHX, 1.3, 0], { tone: 'ember', alpha: fade(local, 9.8, 10.6, 13.4, 13.8) });
-    L('the2', `"the blue pyramid on a block": ${blue.count} fit, so regroup the phrase`, [SHX, 1.3, 0], { tone: 'ember', alpha: fade(local, 14.0, 14.8, 17.6, 18.0) });
-    L('count', `understood: ${NUMWORDS.map((w) => countWord(w)).join(' ')} · "12": ${countWord('12') ?? 'not understood'}`, [SHX, 1.3, 0], { tone: 'gold', alpha: fade(local, 18.4, 19.2, 21.6, 22.0) });
-    L('five', 'commonest nouns, by the book\'s source (unchecked): time, people, way, water, words', [SHX, 1.3, 0], { tone: 'light', alpha: end(22.6, 23.4) });
+    L('the2', `"the blue pyramid on a block": ${blue.count} fit, so regroup the phrase`, ([SHX, 1.3, 0]).map((v, i) => v + [0, 1.2, 0][i]), { tone: 'ember', alpha: fade(local, 14.0, 14.8, 17.6, 18.0) });
+    L('count', `understood: ${NUMWORDS.map((w) => countWord(w)).join(' ')} · "12": ${countWord('12') ?? 'not understood'}`, ([SHX, 1.3, 0]).map((v, i) => v + [0, 1.2, 0][i]), { tone: 'gold', alpha: fade(local, 18.4, 19.2, 21.6, 22.0) });
+    L('five', 'commonest nouns, by the book\'s source (unchecked): time, people, way, water, words', ([SHX, 1.3, 0]).map((v, i) => v + [0, 1.2, 0][i]), { tone: 'light', alpha: end(22.6, 23.4) });
   }
   if (scene.id === 'chambers') {
     GOALS.forEach((g, i) => L(`g${i}`, g, [CH_X(i), CH_Y + 0.75 + (i % 2) * 0.45, 0], { tone: 'light', alpha: end(1.0 + i * 0.3, 1.8 + i * 0.3) }));

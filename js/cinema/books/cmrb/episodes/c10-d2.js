@@ -175,7 +175,7 @@ const magSet = set('mg', (l) => {
   lab('fov', 'fovea: fine', [XE(0), FY + 0.6, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 6.8, 7.4, 12.8, 13.2) }),
   lab('per', 'periphery: coarse', [XE(12), FY + 0.6, 0.9], { tone: 'light', size: 'xs', alpha: win(l, 6.8, 7.4, 12.8, 13.2) }),
   lab('cur', 'u(E): millimetres of cortex from the fovea', [XE(10), 1.65, -0.8], { tone: 'light', size: 'xs', alpha: end(18.8) }),
-  lab('brk', 'the analogy breaks: magnification is cortex per degree, not paper texture; receptive fields grow with it', [0, FY - 0.35, 1.2], { tone: 'dim', size: 'xs', alpha: end(25.6) }),
+  lab('brk', 'the analogy breaks: magnification is cortex per degree, not paper texture; receptive fields grow with it', ([0, FY - 0.35, 1.2]).map((v, i) => v + [0, 0.9, 0][i]), { tone: 'dim', size: 'xs', alpha: end(25.6) }),
 ]);
 
 const ROWX = (e) => -3.2 + 0.32 * e;

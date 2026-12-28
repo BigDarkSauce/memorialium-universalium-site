@@ -223,9 +223,9 @@ const typeProps = {
     const k = Math.max(0, [0.4, 3.4, 6.4, 10.6, 12.8, 99].findIndex((t) => t > local) - 1);
     if (local < 15.4) { const st = STAGES[k]; const w = wellFormed(st.s); L('rule', `${st.rule} · ${w.ok ? 'a formula' : 'a name, not a formula'}`, [1.0, -1.25, 0], { size: 'sm', tone: w.ok ? 'gold' : 'dim', alpha: fade(local, 2.8, 3.4, 15.0, 15.4) }); }
     const r = REFUSED.map((s) => wellFormed(s));
-    L('x1', `✗ ${r[0].why}`, [-0.4, 0.75, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 16.8, 17.4, 25.0, 25.4) });
-    L('x2', `✗ ${r[1].why}`, [-0.4, 1.55, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 21.0, 21.6, 25.0, 25.4) });
-    L('x3', `✗ ${r[2].why}`, [-1.2, 2.05, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 22.6, 23.2, 25.0, 25.4) });
+    L('x1', `✗ ${r[0].why}`, [-0.4, 0.15, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 16.8, 17.4, 25.0, 25.4) });
+    L('x2', `✗ ${r[1].why}`, [-0.4, 3.05, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 21.0, 21.6, 25.0, 25.4) });
+    L('x3', `✗ ${r[2].why}`, [-1.2, 2.95, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 22.6, 23.2, 25.0, 25.4) });
     EXAMPLES.forEach((e, j) => {
       const w = wellFormed(e); const truth = w.free.length ? '' : holds(e) ? ' · true' : ' · false';
       L(`c${j}`, w.free.length ? `open: ${w.free.join(', ')} free` : `closed${truth}`, [-2.6 + (j % 2) * 4.6, 1.0 - Math.floor(j / 2) * 1.5, 0], { size: 'xs', tone: w.free.length ? 'light' : 'gold', alpha: fade(local, 27.0 + j * 0.5, 27.6 + j * 0.5, scene.dur - 0.8, scene.dur) });
@@ -258,7 +258,7 @@ const stamps = {
     const add = axiomSteps('(SSS0+SS0)'); const mul = axiomSteps('(SS0·SSS0)');
     L('add', `(SSS0+SS0) ⟶ ${add.at(-1)} in ${add.length - 1} steps`, [2.75, -1.5, 0], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 20.6, 21.2, 25.4, 26.0) });
     L('mul', `(SS0·SSS0) ⟶ ${mul.at(-1)} in ${mul.length - 1} steps`, [2.75, -1.92, 0], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 21.2, 21.8, 25.4, 26.0) });
-    PEANO.forEach(([p, t], k) => L(`pe${k}`, `${p}  →  ${t}`, [2.75, ROWY(k), 0.3], { size: 'xs', tone: k === 2 ? 'gold' : 'light', alpha: fade(local, 26.4 + k * 0.4, 27.0 + k * 0.4, scene.dur - 0.8, scene.dur) }));
+    PEANO.forEach(([p, t], k) => L(`pe${k}`, `${p}  →  ${t}`, [2.75, ROWY(k) + ({ 1: 0.3, 3: -1.2 }[k] ?? 0), 0.3], { size: 'xs', tone: k === 2 ? 'gold' : 'light', alpha: fade(local, 26.4 + k * 0.4, 27.0 + k * 0.4, scene.dur - 0.8, scene.dur) }));
     L('nolist', 'no one can list them, so no one can check a proof', [0, -1.2, 0.4], { size: 'sm', tone: 'ember', alpha: fade(local, 5.4, 6.2, 9.0, 9.6) });
   },
 };

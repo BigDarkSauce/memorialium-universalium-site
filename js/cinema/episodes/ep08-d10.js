@@ -228,7 +228,7 @@ const every_ = {
     const runs = STEP_RUNS; const same = runs.every((r) => r.length === runs[0].length && r.every((s) => s.ok));
     L('runs', same ? `N = 2 … 21: ${runs[0].length} steps each time, every one true` : 'a step failed', [1.2, 1.9, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 21.4, 22.0, end, scene.dur) });
     L('gen', 'any N  ⟶  every N', [1.2, 1.2, 0], { size: 'md', tone: 'gold', alpha: fade(local, 11.0, 11.6, 15.4, 15.8) });
-    L('readers', 'two readers, the same stamps: agreement without counting', [1.2, 0.55, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 22.6, 23.2, end, scene.dur) });
+    L('readers', 'two readers, the same stamps: agreement without counting', [1.2, 0.25, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 22.6, 23.2, end, scene.dur) });
   },
 };
 

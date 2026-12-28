@@ -248,7 +248,7 @@ const general = {
     V_OPEN.forEach((r, k) => L(`o${k}`, `${k + 1}  ${r.f}   ${r.by} ${r.ok ? '✓' : '✗'}`, [0, 1.85 - k * 0.45, 0.3], { lang: 'zxx', size: 'xs', tone: k === 2 ? 'gold' : 'light', alpha: fade(local, 4.8 + k * 0.5, 5.3 + k * 0.5, 12.0, 12.6) }));
     L('arb', 'c free, no premise about it: arbitrary', [0, -2.2, 0.2], { size: 'xs', tone: 'dim', alpha: fade(local, 9.0, 9.6, 12.0, 12.6) });
     L('fz', 'fantasy: premise a=0', [-1.3, 2.45, 0.1], { size: 'xs', tone: 'light', alpha: fade(local, 13.2, 13.8, 20.6, 21.0) });
-    L('fr', `✗ line 3: ${V_FENCE[2].why}`, [2.9, 0.5, 0.1], { size: 'xs', tone: 'ember', alpha: fade(local, 17.4, 18.0, 20.6, 21.0) });
+    L('fr', `✗ line 3: ${V_FENCE[2].why}`, [2.9, 1.1, 0.1], { size: 'xs', tone: 'ember', alpha: fade(local, 17.4, 18.0, 20.6, 21.0) });
     EUCLID.forEach((e, k) => {
       L(`en${k}`, `${e.n}!+1 = ${e.m}`, [-3.6 + k * 1.2, k % 2 ? -2.1 : -1.6, 0.3], { lang: 'zxx', size: 'xs', tone: 'light', alpha: fade(local, 22.0 + k * 0.3, 22.5 + k * 0.3, 29.2, 29.6) });
       L(`ef${k}`, `prime ${e.p} > ${e.n}`, [-3.6 + k * 1.2, 0.0 + 0.7 * k + (k === 4 ? -0.2 : k === 5 ? 0.1 : 0), 0.3], { lang: 'zxx', size: 'xs', tone: e.ok ? 'gold' : 'ember', alpha: fade(local, 26.0 + k * 0.3, 26.5 + k * 0.3, 29.2, 29.6) });

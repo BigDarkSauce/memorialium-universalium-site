@@ -266,7 +266,7 @@ const sound = {
     upto(4).forEach((n) => L(`tn${n}`, tnt.numeral(n), [-4.2 + n * 1.0, -1.6, 0.2], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 25.6 + 0.2 * n, 26.1 + 0.2 * n, end, scene.dur) }));
     L('nonum', 'no numeral reaches them', [2.6, 0.3, 0.3], { size: 'xs', tone: 'ember', alpha: fade(local, 26.0, 26.6, end, scene.dur) });
     L('god', 'GOD: a djinn above every djinn', [2.6, 2.3, 0.3], { size: 'xs', tone: 'light', alpha: fade(local, 30.0, 30.6, end, scene.dur) });
-    L('kept', `S, +, · on numerals as in N: ${mk.ok ? '✓' : '✗'} (${mk.cases} checks)   ∀ now ranges over α, β too`, [-1.6, 1.4, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 34.0, 34.6, end, scene.dur) });
+    L('kept', `S, +, · on numerals as in N: ${mk.ok ? '✓' : '✗'} (${mk.cases} checks)   ∀ now ranges over α, β too`, [-1.6, 2, 0], { size: 'xs', tone: 'gold', alpha: fade(local, 34.0, 34.6, end, scene.dur) });
     L('xiv', 'Chapter XIV: add ~G, read it with supernatural numbers', [0, 3.2, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 37.4, 38.0, end, scene.dur) });
   },
 };

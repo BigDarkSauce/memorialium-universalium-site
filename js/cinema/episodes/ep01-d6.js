@@ -132,7 +132,7 @@ export const PLAY = Object.freeze({
         { at: 27.4, say: 'Working inside and reflecting are not exclusive; people do both at once.' },
         { at: 32.0, say: 'Where the last outside is, the book leaves open.' },
       ],
-      camera: phonedAt([at(1, [0, 0.2, 8.6], [0, 0.0, 0], 6.8), at(17, [0.2, 1.4, 9.0], [0, 1.4, 0], 7.0), at(36, [0.2, 2.0, 9.4], [0, 2.0, 0], 7.2)], [[0,[0.08,0.03,0.03],6.82],[19,[0.02,0.94,-0.03],7.04]]),
+      camera: phonedAt([at(1, [0, 0.2, 8.6], [0, 0.0, 0], 6.8), at(17, [0.2, 0.45, 9.0], [0, 0.45, 0], 7.0), at(36, [0.2, 1.2, 10.8], [0, 1.2, 0], 7.2)], [[0,[0.08,0.03,0.03],6.82],[19,[0.02,0.94,-0.03],7.04]]),
       shots: [{ at: 0.3, dur: 2.0, lift: 0.4, stagger: 0.3 }, { at: 17.6, dur: 2.0, lift: 0.4, stagger: 0.4 }],
     },
     {
@@ -171,7 +171,7 @@ const SETS = {
   ]),
   ladders: set('ladders', ladders, (l, end) => [
     lab('dig', `listed ${Math.min(LIST.listed, Math.max(0, Math.floor((l - 2) * 120)))} · no U`, [1.5, -0.75, 0.4], { tone: 'gold', alpha: win(l, 2, 2.8, 16.8, 17.4) }),
-    lab('w', 'a watcher of the count: 20 non-theorems refused at once', [0.4, 0.95, 0.4], { tone: 'light', size: 'sm', alpha: win(l, 14, 14.8, 17, 17.6) }),
+    lab('w', 'a watcher of the count: 20 non-theorems refused at once', [0.4, 1.25, 0.4], { tone: 'light', size: 'sm', alpha: win(l, 14, 14.8, 17, 17.6) }),
     lab('brk', 'one surface here; outsides may never end', [0.8, 4.1, 0.6], { tone: 'dim', alpha: end(32.4) }),
   ]),
   slates: set('slates', slates, (l, end) => [

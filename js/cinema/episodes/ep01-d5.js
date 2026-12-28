@@ -144,7 +144,7 @@ export const PLAY = Object.freeze({
         { at: 27.4, say: 'But no pile of chains can show that MU is never reached.' },
         { at: 31.0, say: 'That needs an argument about all chains, from outside.' },
       ],
-      camera: phonedAt([at(1, [0, 0.6, 8.6], [-0.2, 0.4, 0], 6.6), at(17, [0.4, 0.6, 8.6], [0.2, 0.4, 0], 6.6), at(34, [0, 0.4, 9.0], [0, 0.0, 0], 6.8)], [[0,[-0.1,0.09,0.03],6.6]]),
+      camera: phonedAt([at(1, [0, 0.36, 9.2], [-0.2, 0.16, 0], 6.6), at(17, [0.4, 0.36, 9.2], [0.2, 0.16, 0], 6.6), at(34, [0, 0.4, 9.0], [0, 0.0, 0], 6.8)], [[0,[-0.1,0.09,0.03],6.6]]),
       shots: [{ at: 0.3, dur: 2.4, lift: 0.5, stagger: 0.4 }, { at: 13.6, dur: 1.8, lift: 0.4, stagger: 0.3 }, { at: 27.0, dur: 1.2, lift: 0.3 }],
     },
     {

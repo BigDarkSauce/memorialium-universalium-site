@@ -66,7 +66,7 @@ const echo = set('ec', (l) => {
   lab('ca', 'ART learns X = I ∧ w', [HALL[0], -0.5, 1.2], { tone: 'gold', size: 'xs', alpha: win(l, 14.6, 15.2, 17.6, 18.0) }),
   lab('cs', 'explaining away learns X = I − w', [HALL[1], -0.5, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 18.2, 18.8, 22.0, 22.4) }),
   lab('n', 'rust: the unexpected feature', [l < 18 ? HALL[0] : HALL[1], -2.05, 1.2], { tone: 'ember', size: 'xs', alpha: win(l, 15.4, 16.0, 22.0, 22.4) }),
-  lab('gen', 'the normalisation form is generic (Reynolds and Heeger, 2009), not the book\'s equation; dARTEX reduces to it at rest', [0, -2.1, 1.2], { tone: 'dim', size: 'xs', alpha: win(l, 23.2, 23.8, 26.2, 26.6) }),
+  lab('gen', 'the normalisation form is generic (Reynolds and Heeger, 2009), not the book\'s equation; dARTEX reduces to it at rest', [0, -0.1, 1.2], { tone: 'dim', size: 'xs', alpha: win(l, 23.2, 23.8, 26.2, 26.6) }),
   lab('brk', 'ART suppresses the unexpected too: the quarrel is only over matched features', [0, -2.1, 1.2], { tone: 'dim', size: 'xs', alpha: win(l, 26.8, 27.4) }),
 ]);
 

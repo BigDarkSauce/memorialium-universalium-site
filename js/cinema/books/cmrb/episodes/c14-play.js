@@ -119,7 +119,7 @@ export const PLAY = Object.freeze(keyed({
       camera: phonedAt([cam(1.6, [0.0, 0.8, 10.6], [0, 0.0, 0], 11), cam(15, [0.3, 1.2, 10.2], [0.2, 0.0, 0], 11), cam(28, [0.0, 2.2, 10.0], [0, -0.2, 0], 11)],
         [[0, [0, 0.6, 0], 6.8], [4.8, [0, 2.9, -0.8], 6.6], [9.2, [0, -0.2, 0.5], 7.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.2, dur: 1.0, stagger: 0.2 }],
-      model: { text: 'our model: w = v = 1, a = 0.1, threshold 0.3', up: 0.86 },
+      model: { text: 'our model: w = v = 1, a = 0.1, threshold 0.3', right: 0.1, up: 0.6 },
     },
     {
       id: 'balance', dur: 18, title: 'Learning the counterweight',
@@ -148,7 +148,7 @@ export const PLAY = Object.freeze(keyed({
       camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.0, 0], 10), cam(15, [0.4, 0.6, 9.2], [0.3, 0.0, 0], 10), cam(28, [0.0, 0.7, 9.8], [0, 0.0, 0], 10)],
         [[0, [-0.6, 0.3, 0], 8.2], [13.4, [0, 1.3, -0.4], 7.6], [17.6, [0, 1.2, -0.4], 7.4], [21.8, [0, 2.75, -0.8], 7.3], [25.6, [-0.6, 0.3, 0], 8.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.4, dur: 1.0, stagger: 0.2 }],
-      model: { text: 'our toy: a square-law signal per cycle; winner level E/(1 + E)', up: 0.86 },
+      model: { text: 'our toy: a square-law signal per cycle; winner level E/(1 + E)', right: 0.1, up: 0.1 },
     },
     {
       id: 'aqueduct', dur: 26, title: 'Locks that wait for the river',
@@ -178,7 +178,7 @@ export const PLAY = Object.freeze(keyed({
       camera: phonedAt([cam(1.6, [0.0, 3.2, 8.8], [0, -0.8, 0], 10), cam(13, [0.4, 2.6, 8.2], [0.3, -0.8, 0], 10), cam(24, [0.0, 3.0, 8.8], [0, -0.8, 0], 10)],
         [[0, [0, -0.8, 0.3], 7.6], [5.0, [0, 1.25, -1.6], 6.4], [9.2, [0.4, -0.7, 0.9], 4.0], [13.4, [0, 0.2, -0.6], 7.4], [21.2, [0, -0.6, 0.5], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.2, dur: 1.0, stagger: 0.2 }],
-      model: { text: 'our toy: E_t = 1, J_t = 0.9, surround 0.5, learning rate 1, lantern bias 0.3', up: 0.86 },
+      model: { text: 'our toy: E_t = 1, J_t = 0.9, surround 0.5, learning rate 1, lantern bias 0.3', right: 0.1, up: 0.92 },
     },
     {
       id: 'your-loom', dur: 22, title: 'Your turn at the loom',

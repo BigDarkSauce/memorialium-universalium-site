@@ -65,7 +65,7 @@ const twoBridges = set('tb', (l) => {
     ], { h: 0.22 }),
   ];
 }, (l, end) => [
-  lab('cr', 'conditioned reinforcer path', [-1.7, GY + 0.35, 0.4], { tone: 'gold', size: 'xs', alpha: end(9.4) }),
+  lab('cr', 'conditioned reinforcer path', ([-1.7, GY + 0.35, 0.4]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: end(9.4) }),
   lab('in', 'incentive path', [1.8, GY + 0.35, 0.4], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
   lab('un', 'unused table: its path fades', [3.2, GY + 0.35, -1.95], { tone: 'light', size: 'xs', alpha: end(17.4) }),
   lab('set', 'emotional set: hunger alone primes every table it has learned', [0, GY + 0.4, 1.9], { tone: 'light', size: 'xs', alpha: end(25.8) }),

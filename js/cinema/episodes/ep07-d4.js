@@ -185,7 +185,7 @@ const SETS = {
   net: stood('net', (l) => net(l), (l, end) => [
     lab('nofugue', 'hardly any likeness to the piece except the title', [-1.2, 3.0, 0], { tone: 'dim', alpha: fade2(l, 6.2, 10.8) }),
     lab('free', `drop his own rule, and ${ACH_FREE} row fits again`, [-1.0, 0.55, 0.3], { tone: 'light', alpha: fade2(l, 19.0, 25.6) }),
-    lab('brk', 'every view has its own outside', [2.4, 1.9, 0.3], { tone: 'dim', alpha: end(22.4) }),
+    lab('brk', 'every view has its own outside', [2.4, 1.6, 0.3], { tone: 'dim', alpha: end(22.4) }),
   ], fixNet),
 };
 

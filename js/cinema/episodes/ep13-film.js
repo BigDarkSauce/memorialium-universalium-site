@@ -62,7 +62,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       const codes = [...'a=S0'].map((c) => godel.TNT_CODES[c]);
       codes.forEach((c, i) => L(`c${i}`, String(c), [F.slotX(i), 0.6 - F.SLOT_R - 0.32, 0], { tone: 'gold', alpha: fade(local, 5.6 + i * 0.3, 6.4 + i * 0.3, 10.4, 11.0) }));
       const cp = F.chainPoints();
-      L('chain', `${group(AQ.g)} S's`, cp[14], { tone: 'light', alpha: end(13.4, 14.2) });
+      L('chain', `${group(AQ.g)} S's`, (cp[14]).map((v, i) => v + [0, -0.6, 0][i]), { tone: 'light', alpha: end(13.4, 14.2) });
       L('says', `${group(AQ.g)} = 1 : ${AQ.value ? 'true' : 'false'}`, [0.9, -0.5, 0], { tone: AQ.value ? 'gold' : 'ember', alpha: end(15.2, 16.0) });
       L('neg', `~a=S0 → not ${group(AQN.g)} = 1 : ${AQN.value ? 'true' : 'false'}`, [0.9, -1.1, 0], { tone: AQN.value ? 'gold' : 'ember', size: 'sm', alpha: end(17.0, 17.8) });
     }

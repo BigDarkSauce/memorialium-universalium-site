@@ -1,5 +1,7 @@
 /**
- * Registration of station rf23 (owned by its film builder; see ../../cmrbf.js): Visual pathways, maps and the laminar cortex. Null until the film is made,
- * then { episode: 'rf23', load: () => import('../episodes/rf23.js'), told: INDEX } (INDEX from ../episodes/rf23-play.js).
+ * Registration of station rf23 (owned by its film builder; see ../../cmrbf.js): Visual pathways, maps and the laminar cortex.
+ * The film is ../episodes/rf23.js; INDEX (concept times) comes from its screenplay.
  */
-export const REG = null;
+import { INDEX } from '../episodes/rf23-play.js';
+
+export const REG = { episode: 'rf23', load: () => import('../episodes/rf23.js'), told: INDEX };

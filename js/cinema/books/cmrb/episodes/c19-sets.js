@@ -68,8 +68,8 @@ const trenches = set('tr', (l) => {
   ], { h: 0.15, froms: [0, 0, 5, 5, 5] }));
   return out;
 }, (l, end) => [
-  lab('pass', 'fibres of passage: axons crossing on their way elsewhere', [-DX + 0.5, FY + 0.25, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
-  lab('cells', 'cells die; passing fibres survive', [-DX, FY + 1.6, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 11.6, 12.2, 17.6, 18.0) }),
+  lab('pass', 'fibres of passage: axons crossing on their way elsewhere', ([-DX + 0.5, FY + 0.25, 0.5]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
+  lab('cells', 'cells die; passing fibres survive', ([-DX, FY + 1.6, 0.6]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 11.6, 12.2, 17.6, 18.0) }),
   lab('cuts', 'the scoop severs the fibres beneath: a field downstream dries', [DX + 0.6, FY - 0.1, 1.5], { tone: 'ember', size: 'xs', alpha: win(l, 15.8, 16.4, 21.8, 22.2) }),
   lab('brk', 'the analogy breaks: lesions are not water; the point is only which structures are destroyed', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(23.0) }),
 ]);
@@ -124,10 +124,10 @@ const railway = set('rw', (l) => {
   out.push(...sl, strikeLine(sl, 'caption: "dorsolateral hippocampal cortex"', 'rw-sl-slate-strike', { from: 4 }));
   return out;
 }, (l, end) => [
-  lab('liv', 'red: cognitive-emotional · green: working memory · pale (black in the book): perception and space', [-0.6, MY + 0.2, 1.45], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 13.2, 13.6) }),
-  lab('flex', 'adaptive rails thicken as trains pass: learning', [-0.6, MY + 0.2, 1.45], { tone: 'gold', size: 'xs', alpha: win(l, 13.8, 14.4, 17.6, 18.0) }),
-  lab('two', 'two-way rails: a confirmed signal returns, and both ends glow: resonance', [-0.6, MY + 0.2, 1.45], { tone: 'gold', size: 'xs', alpha: win(l, 18.2, 18.8, 22.0, 22.4) }),
-  lab('ghost', 'ghosts: basal ganglia gating and motor outputs, left off the map', [1.9, MY + 0.3, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 23.0, 23.6, 29.0, 29.6) }),
+  lab('liv', 'red: cognitive-emotional · green: working memory · pale (black in the book): perception and space', ([-0.6, MY + 0.2, 1.45]).map((v, i) => v + [0, -0.6, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 13.2, 13.6) }),
+  lab('flex', 'adaptive rails thicken as trains pass: learning', ([-0.6, MY + 0.2, 1.45]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 13.8, 14.4, 17.6, 18.0) }),
+  lab('two', 'two-way rails: a confirmed signal returns, and both ends glow: resonance', ([-0.6, MY + 0.2, 1.45]).map((v, i) => v + [0, -0.6, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 18.2, 18.8, 22.0, 22.4) }),
+  lab('ghost', 'ghosts: basal ganglia gating and motor outputs, left off the map', ([1.9, MY + 0.3, 0.2]).map((v, i) => v + [1, -1.6, 0][i]), { tone: 'dim', size: 'xs', alpha: win(l, 23.0, 23.6, 29.0, 29.6) }),
   lab('brk', 'the analogy breaks: trains carry no messages; activity is graded and continuous', [-0.6, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(26.6) }),
 ]);
 
@@ -170,9 +170,9 @@ const kitchen = set('kt', (l) => {
   return out;
 }, (l, end) => [
   lab('cr', 'sensory cortex → amygdala: conditioned reinforcer learning', [-1.3, FY + 1.5, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
-  lab('im', 'amygdala → OFC: incentive motivational learning', [1.3, FY + 0.95, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 6.0, 6.6, 9.0, 9.4) }),
-  lab('res', 'the loop hums: cognitive-emotional resonance, a feeling', [0, FY + 2.2, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
-  lab('pl', 'a small blue pilot light: the hippocampus holds the loop until dinner', [1.2, FY + 2.2, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 23.0, 23.6, 26.6, 27.0) }),
+  lab('im', 'amygdala → OFC: incentive motivational learning', ([1.3, FY + 0.95, 0.3]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 6.0, 6.6, 9.0, 9.4) }),
+  lab('res', 'the loop hums: cognitive-emotional resonance, a feeling', ([0, FY + 2.2, 0.3]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
+  lab('pl', 'a small blue pilot light: the hippocampus holds the loop until dinner', ([1.2, FY + 2.2, 0.3]).map((v, i) => v + [-1.6, -0.6, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 23.0, 23.6, 26.6, 27.0) }),
   lab('brk', 'the analogy breaks: categories are distributed cell patterns, not rooms', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(26.8) }),
 ]);
 
@@ -201,7 +201,7 @@ const lotteryLock = set('ll', (l) => {
   out.push(...column('ll-c0', [-3.9, FY + 0.1, 0.2], V1, 2.2, 'value 1', { h: 1.4 }), ...column('ll-c1', [-3.3, FY + 0.1, 0.2], V2, 2.2, 'value 2', { h: 1.4 }));
   return out;
 }, (l, end) => [
-  lab('keys', 'object key: from the object category · value key: from the amygdala', [0, FY + 1.9, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
+  lab('keys', 'object key: from the object category · value key: from the amygdala', ([0, FY + 1.9, 0.4]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
   lab('bend', 'satiety bends food 1\'s value key: its box opens only a crack', [BX[0], FY + 0.0, 0.9], { tone: 'ember', size: 'xs', alpha: win(l, 10.4, 11.0, 17.6, 18.0) }),
   lab('vivid', 'a vivid display of the sated food: R₁ = 2', [BX[0], FY + 0.0, 0.9], { tone: 'light', size: 'xs', alpha: win(l, 18.6, 19.2, 22.0, 22.4) }),
   lab('ring', 'the widest box wins the competition and rings the bell: act', [BX[1], FY + 2.0, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 23.0, 23.6, 26.4, 26.8) }),

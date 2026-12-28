@@ -117,10 +117,10 @@ const desirability = set('ds', (l) => {
   ], { h: 0.15, froms: [2, 4], w: 7.2 }));
   return out;
 }, (l, end) => [
-  lab('lamp', 'the stomach lamp dims for food 1 only: selective satiety', [-0.9, FY + 1.35, 1.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.6, 6.2, 12.8, 13.2) }),
+  lab('lamp', 'the stomach lamp dims for food 1 only: selective satiety', ([-0.9, FY + 1.35, 1.2]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 5.6, 6.2, 12.8, 13.2) }),
   lab('sign', 'the signpost swings toward food 2', [0, FY + 1.6, 1.2], { tone: 'gold', size: 'xs', alpha: win(l, 14.2, 14.8, 17.6, 18.0) }),
-  lab('fef', 'choice read where the eyes are sent: the frontal eye field', [0, FY + 1.6, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
-  lab('shut', 'the office is shuttered: the signpost stays where it was', [0, FY + 1.6, 1.2], { tone: 'ember', size: 'xs', alpha: end(27.4) }),
+  lab('fef', 'choice read where the eyes are sent: the frontal eye field', ([0, FY + 1.6, 1.2]).map((v, i) => v + [0, 1.2, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
+  lab('shut', 'the office is shuttered: the signpost stays where it was', ([0, FY + 1.6, 1.2]).map((v, i) => v + [0, 1.2, 0][i]), { tone: 'ember', size: 'xs', alpha: end(27.4) }),
   lab('brk', 'the analogy breaks: the lamp stands for many drive signals on hypothalamic cells, not one light', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
 ]);
 
@@ -167,7 +167,7 @@ const motivator = set('ma', (l) => {
   lab('surp', 'a ship nobody expected: the bell rings', [1.6, FY + 2.75, 0], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
   lab('tide', 'the tide clock silences the bell for ships due at their hour', [2.6, FY + 1.8, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
   lab('comp', 'complementary: one follows expectations, the other learns from their failures', [0, FY + 2.75, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 27.2, 27.8, 30.2, 30.6) }),
-  lab('brk', 'the analogy breaks: the bell is graded firing, and the clock a population of timed cells (chapter 15)', [0, FY - 0.25, 1.6], { tone: 'dim', size: 'xs', alpha: end(31.0) }),
+  lab('brk', 'the analogy breaks: the bell is graded firing, and the clock a population of timed cells (chapter 15)', ([0, FY - 0.25, 1.6]).map((v, i) => v + [-0.4, 0.6, 0][i]), { tone: 'dim', size: 'xs', alpha: end(31.0) }),
 ]);
 
 // =============================================== learning-value ==============================================================
@@ -213,7 +213,7 @@ const learning = set('lv', (l) => {
   lab('glu', 'real cells: glucose-sensitive neurons in LH are excited by low glucose and by its taste', [-1.3, JY + 1.25, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),
   lab('mould', 'the best-fitting mould fills: a value category learned by competitive learning', [0, FY + 1.75, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
   lab('art', 'it shines back up to the jars it matched: top-down expectation, stabilising what was learned', [0, FY + 1.75, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
-  lab('brk', 'the analogy breaks: light adds; the cells multiply, and the mould shape stands for adaptive weights', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(31.0) }),
+  lab('brk', 'the analogy breaks: light adds; the cells multiply, and the mould shape stands for adaptive weights', ([0, FY - 0.25, 1.4]).map((v, i) => v + [0, 0.9, 0][i]), { tone: 'dim', size: 'xs', alpha: end(31.0) }),
 ]);
 
 // =============================================== cast and proofs =============================================================

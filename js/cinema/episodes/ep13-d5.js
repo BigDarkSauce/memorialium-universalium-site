@@ -170,13 +170,13 @@ function labelsAt(scene, local, L) {
     const lists = soundLists();
     L('worlds', `sound lists of the five sentences: ${lists.length}\nholding D: ${lists.filter((x) => x.includes('D')).length} · holding ~D: ${lists.filter((x) => x.includes('~D')).length}`, [2.6, 2.4, 0.3], { tone: 'gold', alpha: fade(local, 12.0, 12.8, 20.0, 20.6) });
     L('lem', `"G or ~G": on every sound list (${lists.filter((x) => x.includes('D∨~D')).length} of ${lists.length})`, [2.6, 1.3, 0.3], { tone: 'gold', alpha: fade(local, 17.4, 18.2, 22.0, 22.4) });
-    L('rows', 'sound (this film): G, ~G both unprovable\nω-consistent (Gödel, 1931): the same\nconsistent (Rosser, 1936): a sharper sentence', [2.2, 1.9, 0.3], { tone: 'light', alpha: end(22.8, 23.6) });
+    L('rows', 'sound (this film): G, ~G both unprovable\nω-consistent (Gödel, 1931): the same\nconsistent (Rosser, 1936): a sharper sentence', [2.2, 1.3, 0.3], { tone: 'light', alpha: end(22.8, 23.6) });
     L('brk', 'G\'s truth is judged from outside, assuming soundness', [DOOR[0], -2.25, 0.5], { tone: 'dim', size: 'sm', alpha: end(13.0, 13.8) });
   }
   if (scene.id === 'oath') {
     L('code', `~0=0 in our code: ${group3(CON)}`, [SCROLL[0], -1.0, 0.2], { tone: 'light', alpha: fade(local, 2.4, 3.2, 10.6, 11.0) });
     const ok = FORMULAS.filter((f) => explodes(f)).length;
-    L('boom', `from p and ~p: ${ok} of ${FORMULAS.length} formulas derived\n(p∨q by addition, then q since ~p)`, [0.3, 1.15, 0.6], { tone: 'gold', alpha: fade(local, 12.4, 13.2, 26.0, 26.6) });
+    L('boom', `from p and ~p: ${ok} of ${FORMULAS.length} formulas derived\n(p∨q by addition, then q since ~p)`, [0.3, 2.65, 0.6], { tone: 'gold', alpha: fade(local, 12.4, 13.2, 26.0, 26.6) });
     const w = secondWorlds();
     L('second', `worlds where TNT proves its consistency: ${w.filter((x) => x.provCon).length}`, [0.3, 2.85, 0.3], { tone: 'ember', alpha: fade(local, 21.8, 22.6, 26.0, 26.6) });
     L('express', 'strong in saying, weak in proving', [0.1, -1.95, 0.3], { tone: 'light', alpha: end(27.6, 28.4) });

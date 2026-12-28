@@ -188,7 +188,7 @@ const SETS = {
       ];
       FLAKE.forEach((f, k) => out.push({ id: `flake${k}`, kind: 'spheres', material: 'ice', channel: 2, points: [...f.keys()].map((c) => cellXY(c, 0.07, 0, 0.55, VELVET)), radius: 0.04, from: k + 1, to: k + 2 < 5 ? k + 2 : Infinity, g: 600 }));
       WILD.forEach((f, k) => out.push({ id: `wild${k}`, kind: 'spheres', material: 'ice', channel: 2, points: [...f.keys()].map((c) => cellXY(c, 0.035, -1.75 + 0.95 * k, -1.25, VELVET)), radius: 0.02, from: 4, g: 200 }));
-      SUMS.forEach(([a, b], k) => out.push({ id: `sum${k}`, kind: 'text', text: `${a}+${b}=${register(a, b)}`, font: 'mono', height: 0.22, material: 'iron', channel: 3, pos: [1.85, -1.28, 0.83], from: k, to: k + 1 < SUMS.length ? k + 1 : Infinity, g: 300 }));
+      SUMS.forEach(([a, b], k) => out.push({ id: `sum${k}`, kind: 'text', overlaps: 'each sum fades out as the next one is written', text: `${a}+${b}=${register(a, b)}`, font: 'mono', height: 0.22, material: 'iron', channel: 3, pos: [1.85, -1.28, 0.83], from: k, to: k + 1 < SUMS.length ? k + 1 : Infinity, g: 300 }));
       return out;
     },
     labels: (local, end) => [

@@ -207,7 +207,7 @@ const SETS = {
     (l, end) => [
       lab('lvl', 'level: 1 kg against 1 kg', [0, 1.35, 0], { tone: 'gold', alpha: fade2(l, 10.6, 22.6) }),
       lab('wm', `${BODIES.length} worlds: the spring changes, the beam stays level`, [0, 3.35, 0], { alpha: fade2(l, 15.6, 22.6) }),
-      lab('hole', 'a hole where a decoder should be', [3.3, -1.2, 0.6], { tone: 'ember', alpha: end(25.4) }),
+      lab('hole', 'a hole where a decoder should be', [3.3, -0.6, 0.6], { tone: 'ember', alpha: end(25.4) }),
       lab('brk', 'for meaning there is no beam balance yet: no independent test of intelligence', [0, 3.2, 0], { tone: 'dim', alpha: end(29.0) }),
     ], fixBalances),
   plaques: stood('plaques', () => plaques,

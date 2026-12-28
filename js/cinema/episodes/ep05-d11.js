@@ -268,7 +268,7 @@ const SETS = {
       lab('kept', `kept: ${DIFF.kept.map((k) => BEFORE_CRASH[k]).join(', ')}`, [0, 2.7, 0], { tone: 'gold', size: 'xs', alpha: win(l, 27.4, 28.0, 29.6, 30.0) }), // the restore's verdict gives way to the moved line
       lab('chg', `changed: ${DIFF.changed.map((k) => `${BEFORE_CRASH[k]} → ${AFTER_CRASH[k]}`).join(', ')}`, [0, 2.2, 0], { tone: 'ember', size: 'xs', alpha: win(l, 27.8, 28.4, 29.6, 30.0) }),
       lab('lost', `lost: ${DIFF.lost.map((k) => BEFORE_CRASH[k]).join(', ')}`, [0, -2.3, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 28.2, 28.8, 34.0, 34.4) }),
-      lab('moved', 'readers\' line, now inside the story', [0, footY(l) + 0.35, 0.4], { tone: 'ember', size: 'xs', alpha: win(l, 30.6, 31.2, 34.0, 34.4) }),
+      lab('moved', 'readers\' line, now inside the story', ([0, footY(l) + 0.35, 0.4]).map((v, i) => v + [0.8, 0, 0][i]), { tone: 'ember', size: 'xs', alpha: win(l, 30.6, 31.2, 34.0, 34.4) }),
       lab('noTop', 'each rung doubted again: no top', [-1.0, 1.55, 0.4], { tone: 'light', size: 'xs', alpha: end(36.0) }),
       lab('gaunt', `our model: 8 halving strokes = ${gauntlet(8).toFixed(4)} < 1`, [2.6, 0.6, 0], { tone: 'gold', size: 'xs', alpha: end(39.6) }),
     ];

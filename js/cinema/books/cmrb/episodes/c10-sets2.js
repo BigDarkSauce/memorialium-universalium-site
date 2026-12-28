@@ -115,7 +115,7 @@ const towers = set('tw', (l) => {
     ...slate('tw-sl', [0, 1.95, -1.75], [`in step: φ* = asin(4/6) = ${f3(V.SYNC.phiStar)}`, `weak coupling: ${V.SLIP.slips} turns slip`, `IT lesion: knows ${yes(V.RES.agnosia.knows)}, sees ${yes(V.RES.agnosia.sees)}, reaches ${yes(V.RES.agnosia.reaches)}`, `PPC lesion: knows ${yes(V.RES.neglect.knows)}, sees ${yes(V.RES.neglect.sees)}`], { h: 0.16, from: 2, froms: [2, 2, 3, 4], ink: 'gold' }),
   ];
 }, (l, end) => [
-  lab('step', 'ringing in step, often in the gamma band', [0, 1.0, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 9.8, 10.4, 13.2, 13.6) }),
+  lab('step', 'ringing in step, often in the gamma band', [0, 1.3, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 9.8, 10.4, 13.2, 13.6) }),
   lab('df', 'agnosia: DF reaches accurately (Goodale and Milner, 1992)', [TW[1] - 1.0, -0.4, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 18.6, 19.2, 22.0, 22.4) }),
   lab('ng', 'neglect: identity still processed, unseen', [-1.2, 0.4, -0.4], { tone: 'light', size: 'xs', alpha: win(l, 23.0, 23.6, 26.2, 26.6) }),
   lab('brk', 'the analogy breaks: each resonance spans many areas; towers are places', [0, FY - 0.35, 1.5], { tone: 'dim', size: 'xs', alpha: end(27.0) }),

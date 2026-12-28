@@ -129,7 +129,7 @@ const taxis = {
     const shownAt = [7.2, 3.8, 10.6, 10.6];
     return [
       L('w2', `${T2.n} = ${T2.ways.map((w) => w.map((x) => `${x}³`).join('+')).join(' = ')}`, [0, -1.45, 0.4], { tone: 'gold', size: 'xs', alpha: fade(local, 1.0, 1.6, this.dur - 0.8, this.dur) }),
-      ...ROADS.map(([t], i) => L(`r${i}`, t, X(LEAF(i), 0, 0.45, 0), { tone: 'sand', size: 'xs', alpha: fade(local, shownAt[i] + 0.3, shownAt[i] + 0.9, this.dur - 0.8, this.dur) })),
+      ...ROADS.map(([t], i) => L(`r${i}`, t, X(LEAF(i), 0, i === 0 ? 1.05 : 0.45, 0), { tone: 'sand', size: 'xs', alpha: fade(local, shownAt[i] + 0.3, shownAt[i] + 0.9, this.dur - 0.8, this.dur) })),
       L('ext', `${T3W.n}: Leech, 1957 (Wikipedia, Taxicab number)`, [0, 2.65, 0], { tone: 'dim', size: 'xs', alpha: fade(local, 11.0, 11.6, 13.8, 14.2) }),
       L('h', 'Hardy\'s choice', X(LEAF(1), 0, 1.0, 0), { tone: 'gold', size: 'xs', alpha: fade(local, 14.4, 15.0, this.dur - 0.8, this.dur) }),
     ];

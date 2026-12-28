@@ -191,11 +191,11 @@ const SETS = {
   window: stood('window', (l) => alcoveScene(l), (l, end) => [
     lab('carry', 'carried in, one level at a time', [-0.6, 1.95, 0.4], { alpha: fade2(l, 6.0, 10.6) }),
     lab('bad', `if lines could leave: all ${XS.length} strings tried become theorems, ${EXPORT_BAD} of them not tautologies`, [0, 3.25, 0], { tone: 'ember', alpha: end(22.4) }),
-    lab('good', `without that: all ${SEARCH.length} derivations of up to six lines give only tautologies`, [0, -2.65, 0.6], { tone: 'gold', alpha: end(24.6) }),
+    lab('good', `without that: all ${SEARCH.length} derivations of up to six lines give only tautologies`, [2, -2.65, 0.6], { tone: 'gold', alpha: end(24.6) }),
   ], fixWindow),
   basins: stood('basins', (l) => basinsScene(l), (l, end) => [
     lab('rows', 'in all 4 rows: never x true, <x⊃y> true and y false', [0, 3.2, 0], { alpha: fade2(l, 6.4, 20.6) }),
-    lab('xor', `inclusive and exclusive or differ in ${XOR_DIFF} row: P and Q both true`, [0, 2.35, 0], { tone: 'gold', alpha: end(22.2) }),
+    lab('xor', `inclusive and exclusive or differ in ${XOR_DIFF} row: P and Q both true`, [0, 2.65, 0], { tone: 'gold', alpha: end(22.2) }),
     lab('brk', 'water runs by gravity; detachment is a step the system must take', [0, -2.75, 0.8], { tone: 'dim', alpha: fade2(l, 11.4, 20.6) }),
   ], fixBasins),
 };

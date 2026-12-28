@@ -201,7 +201,7 @@ const fixMonks = (ps) => ps.map((p) => (p.id === 'monks3' ? floated({ ...p, id: 
 
 const SETS = {
   rewire: stood('rewire', (l) => rewire(l), (l, end) => [
-    lab('dom', 'the second still standing: the first never fell', [-3.1, 0.2, 0.8], { alpha: fade2(l, 6.6, 10.2) }),
+    lab('dom', 'the second still standing: the first never fell', [-3.1, 0.5, 0.8], { alpha: fade2(l, 6.6, 10.2) }),
     lab('dm', 'equal in all 4 rows', [0, 2.75, 0], { tone: 'gold', alpha: fade2(l, 12.0, 25.4) }),
     lab('flag', 'our copy glosses P as "the flag is not moving"; the reading needs "the flag is moving"', [0, -1.25, 0.6], { tone: 'ember', alpha: fade2(l, 21.8, 25.6) }),
     lab('brk', 'a few readings illustrate; the four rows of the truth table check every case', [0, 2.6, 0], { tone: 'dim', alpha: end(27.6) }),

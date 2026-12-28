@@ -159,7 +159,7 @@ const SETS = {
       lab('all', `${tried} of 1331 tried`, [0, 0.9, 1.9], { tone: 'light', size: 'xs', alpha: up(l, 12.4, 13.0) * (1 - up(l, 16.8, 17.4)) }),
       lab('all2', `all three true: ${COUNTS[3]} · one: ${COUNTS[1]} · two: ${COUNTS[2]}`, [0, 0.9, 2.35], { tone: 'light', size: 'xs', alpha: up(l, 12.4, 13.0) * (1 - up(l, 16.8, 17.4)) }),
       lab('chess', 'b = always beats at chess: all three can hold', [0, 0.9, -1.9], { tone: 'gold', size: 'xs', alpha: up(l, 17.6, 18.2) * (1 - up(l, 28.0, 28.6)) }),
-      lab('true', 'internally consistent · none true of the real T, Z, E', [0, 0.9, 1.9], { tone: 'light', size: 'xs', alpha: up(l, 23.0, 23.6) * (1 - up(l, 28.0, 28.6)) }),
+      lab('true', 'internally consistent · none true of the real T, Z, E', [0, 1.5, 1.9], { tone: 'light', size: 'xs', alpha: up(l, 23.0, 23.6) * (1 - up(l, 28.0, 28.6)) }),
       lab('inv', 'b = was invented by: each would exist before itself', [0, 0.9, -1.9], { tone: 'ember', size: 'xs', alpha: up(l, 28.6, 29.2) * end(0) }),
     ];
   }),

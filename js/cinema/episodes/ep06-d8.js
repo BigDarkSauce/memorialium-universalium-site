@@ -86,7 +86,7 @@ function staves(l) {
 }
 const stavesLabels = (l, end) => [
   lab('guess', 'S, A, T: soprano, alto, tenor? the usual guess', [0.4, 2.9, 0.3], { tone: 'light', alpha: win(l, 5.6, 10.4) }),
-  ...WHO.map((w, i) => lab(`w${i}`, SPEAKERS[i], [w[0], w[1] + 1.5, w[2]], { tone: 'gold', alpha: win(l, 11.0, 33.4) })),
+  ...WHO.map((w, i) => lab(`w${i}`, SPEAKERS[i], [w[0] + (i === 0 ? 0.4 : 0), w[1] + 1.5, w[2]], { tone: 'gold', alpha: win(l, 11.0, 33.4) })),
   lab('fit', `of the ${assignments().length} ways to give S, A, T to the three speakers, ${assignments().filter((x) => x.fits).length} fits`, [0.4, 2.9, 0.3], { tone: 'gold', alpha: win(l, 16.4, 20.6) }),
   lab('brk', 'no line says the letters name the speakers: the link is made only by a reader', [0.4, 2.9, 0.3], { tone: 'dim', alpha: end(26.6) }),
 ];

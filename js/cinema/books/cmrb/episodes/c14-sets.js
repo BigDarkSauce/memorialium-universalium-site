@@ -51,8 +51,8 @@ const loomScene = set('lm', (l) => {
 }, (l, end) => [
   lab('l1', '1: apical dendrites of layer 5 cells', [-2.2, LY + 0.05, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.6, 6.2, 12.4, 13.0) }),
   lab('l23', '2/3: grouping cells, long horizontal axons', [-2.4, LY - 0.83, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 6.0, 6.6, 12.4, 13.0) }),
-  lab('l4', '4: simple cells, driven from the LGN', [-2.2, LY - 1.65, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 6.4, 7.0, 12.4, 13.0) }),
-  lab('l6', '6: feeds 4 by on-centre, off-surround', [-2.2, LY - 2.75, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 6.8, 7.4, 12.4, 13.0) }),
+  lab('l4', '4: simple cells, driven from the LGN', ([-2.2, LY - 1.65, 0.4]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 6.4, 7.0, 12.4, 13.0) }),
+  lab('l6', '6: feeds 4 by on-centre, off-surround', ([-2.2, LY - 2.75, 0.4]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 6.8, 7.4, 12.4, 13.0) }),
   lab('fold', 'the shuttle folds back: 6 → 4', [2.1, LY - 2.3, 0.4], { tone: 'gold', size: 'sm', alpha: win(l, 9.4, 10.0, 12.6, 13.2) }),
   lab('same', 'one path, the same on every frame', [0, 2.2, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 14.4, 15.0, 17.0, 17.6) }),
   lab('brk', 'no weaver re-strings this frame: cortex tunes its own wiring by learning', [0, -2.65, 0.6], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
@@ -165,7 +165,7 @@ const troughScene = set('tr', (l) => {
 }, (l, end) => [
   lab('st', 'one stream: a bounded total', [(TR.x0 + TR.x1) / 2 + 1.4, 1.8, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.6, 2.2, 8.4, 9.0) }),
   lab('tot1', `total ${f3(V.NORM1.total)}`, [(TR.x0 + TR.x1) / 2, 1.0, 0.6], { tone: 'gold', size: 'sm', alpha: win(l, 9.8, 10.4, 13.2, 13.8) }),
-  lab('tot2', `ten times the light: total ${f3(V.NORM10.total)}, still < 1; middle still twice its neighbours`, [(TR.x0 + TR.x1) / 2, 1.0, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 14.6, 15.2, 20.6, 21.2) }),
+  lab('tot2', `ten times the light: total ${f3(V.NORM10.total)}, still < 1; middle still twice its neighbours`, ([(TR.x0 + TR.x1) / 2, 1.0, 0.6]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 14.6, 15.2, 20.6, 21.2) }),
   lab('brk', 'drains under each channel: the −A·x decay; a closed trough would keep its water', [(TR.x0 + TR.x1) / 2, -2.45, 0.6], { tone: 'dim', size: 'xs', alpha: end(21.6) }),
 ]);
 

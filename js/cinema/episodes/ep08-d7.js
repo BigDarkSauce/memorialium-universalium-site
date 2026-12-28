@@ -244,7 +244,7 @@ const dam = {
     lines.forEach((l, j) => {
       const f = faults.find((x) => x.startsWith(`line ${j + 1}:`) || x.startsWith(`line ${j + 1} `));
       const when = v === 'capture' && j === lines.length - 1 ? 33.0 : start + 2.0 + j * 0.5 + (v === 'short' && j > 0 ? 3.4 : 0);
-      L(`r${v}${j}`, f ? `✗ ${f.replace(/^line \d+:? ?/, '')}` : `✓ ${l.by}`, [0.35, BLOCK(j)[1], 0.3], { size: 'xs', tone: f ? 'ember' : 'gold', alpha: fade(local, when, when + 0.5, stop - 0.4, stop) });
+      L(`r${v}${j}`, f ? `✗ ${f.replace(/^line \d+:? ?/, '')}` : `✓ ${l.by}`, [0.35, BLOCK(j)[1] + ((v === 'short' && (j === 1 || j === 2)) || (v === 'capture' && j === 4) ? 0.3 : 0), 0.3], { size: 'xs', tone: f ? 'ember' : 'gold', alpha: fade(local, when, when + 0.5, stop - 0.4, stop) });
     });
     const lie = !holds('∃b:b=Sb', {}, { base: 50 });
     L('lie', lie ? 'unguarded, this line is accepted, and it is false for b = 0 … 50' : '', [2.2, 2.4, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 37.0, 37.6, scene.dur - 0.8, scene.dur) });

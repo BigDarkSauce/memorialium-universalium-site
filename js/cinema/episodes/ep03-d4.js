@@ -206,7 +206,7 @@ const SETS = {
     const k = printedBy(l); const last = k ? SCHED[k - 1] : null; const ab = k ? schedFactor(k - 1) : null;
     return [
       lab('print', last ? `print ${k}: C${'-'.repeat(Math.min(last, 12))}${last > 12 ? '…' : ''} = ${ab[0]} × ${ab[1]} = ${last}` : '', [-0.5, SAND_Y + 0.9, -1.45], { tone: 'gold', size: 'sm', alpha: up(l, 4.2, 4.6) * down(l, 25.8, 26.4) }),
-      lab('wait', `${[9, 15].filter((n) => PRINT_T(SEEN.get(n)) > l).join(' and ')} still waiting`, [cellPos(9)[0], SAND_Y + 0.6, cellPos(9)[2] - 0.2], { tone: 'ember', size: 'sm', alpha: (PRINT_T(SEEN.get(15)) > l ? 1 : 0) * up(l, 10.8, 11.4) }),
+      lab('wait', `${[9, 15].filter((n) => PRINT_T(SEEN.get(n)) > l).join(' and ')} still waiting`, ([cellPos(9)[0], SAND_Y + 0.6, cellPos(9)[2] - 0.2]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'ember', size: 'sm', alpha: (PRINT_T(SEEN.get(15)) > l ? 1 : 0) * up(l, 10.8, 11.4) }),
       lab('holes', `holes up to 20: 1, ${Array.from({ length: 20 }, (_, i) => i + 1).filter(isPrime).join(', ')}`, [-0.5, SAND_Y + 0.6, 1.35], { tone: 'gold', size: 'sm', alpha: up(l, 22.4, 23.0) * down(l, 31.0, 31.6) }),
       lab('one', 'C- : one hyphen, no theorem, not prime', [cellPos(1)[0] + 0.6, SAND_Y + 0.5, -1.35], { tone: 'ember', size: 'xs', alpha: up(l, 27.0, 27.6) * down(l, 31.0, 31.6) }),
       lab('junk', 'ill-formed: outside the universe of C x strings', [1.75, SAND_Y + 0.75, -0.4], { tone: 'light', size: 'xs', alpha: up(l, 32.0, 32.6) * end(0) }),
