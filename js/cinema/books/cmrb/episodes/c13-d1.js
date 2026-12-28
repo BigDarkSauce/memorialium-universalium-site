@@ -94,11 +94,11 @@ const svSet = ownSet('sv', (l) => {
     floor('sv-floor', { size: [12, 0.06, 5] }),
     ...SIGMAS.flatMap((s, i) => [
       { id: `sv-post${i}`, kind: 'bar', material: 'brass', channel: 1, a: [LX(i) - 1.0, FY, 1.2], b: [LX(i) - 1.0, LY, 1.2], thick: 0.03, g: 20 },
-      { id: `sv-gl${i}`, kind: 'lens', material: 'glass', channel: 2, pos: [LX(i) - 1.0, LY + 0.2, 1.2], radius: 0.2, thick: 0.04 + 0.002 * s, g: 40 },
+      { id: `sv-gl${i}`, kind: 'lens', material: 'glass', channel: 2, pos: [LX(i) - 1.0, LY + 0.2, 1.2], radius: 0.2, thick: 0.04 + 0.002 * s, g: 40, behindGlass: 'a clear glass lens on its post; the chart numbers behind it read through' },
     ]),
     // the hand: a gold bead sliding along a brass rail laid across the tops of the glasses
     { id: 'sv-rail-bar', kind: 'bar', material: 'brass', channel: 1, a: [LX(0) - 1.1, LY + 0.42, 1.2], b: [LX(5) - 0.9, LY + 0.42, 1.2], thick: 0.02, g: 30, from: 1 },
-    { id: 'sv-rail-hand', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.09, points: [[LX(0) - 1.0 + hand * 0.95, LY + 0.53, 1.2]], g: 16, from: 1 },
+    { id: 'sv-rail-hand', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.09, points: [[LX(0) - 1.0 + hand * 0.95, LY + 0.53, 1.2]], g: 16, from: 1, covers: 'the sliding hand passes in front of a tick for a moment only' },
     { id: 'sv-wall', kind: 'slab', material: 'stone', channel: 1, tint: '#2b2a30', pos: WALL, size: [WW, WH, 0.12], g: 200, k: 0.45 },
     ...easel('sv-wall-ez', { x: [WALL[0] - WW / 2, WALL[0] + WW / 2], y: [WALL[1] - WH / 2, WALL[1] + WH / 2], z: WALL[2], d: 0.12, floorY: FT }),
     { id: 'sv-axes', kind: 'tubes', material: 'chalk', channel: 2, paths: [[[lsx(10), lsy(180), WALL[2] + 0.1], [lsx(10), lsy(40), WALL[2] + 0.1], [lsx(200), lsy(40), WALL[2] + 0.1]], [[lsx(38), lsy(40), WALL[2] + 0.1], [lsx(38), lsy(61), WALL[2] + 0.1], [lsx(10), lsy(61), WALL[2] + 0.1]]], thick: 0.025, straight: true, g: 80 },

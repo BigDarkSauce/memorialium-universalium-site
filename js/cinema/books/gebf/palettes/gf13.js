@@ -12,13 +12,13 @@ export default P('gf13', 'Computation whose every loop is counted before it star
     G('Numbers', A('abacus', 'counting with base functions only'), A('tally stick', 'a successor step cut as one notch'), A('bead', 'one strand position in the code')),
   ], [
     C('primitive recursion', 'water wheel', 'water', 'gf13:mills',
-      ['primitive recursion', 'mills driving mills', 'gf13.mills', 'For 3 ∸ 5 the heap cannot go below empty: a caption "monus stops at 0, real subtraction would not".']),
+      ['primitive recursion', 'mills driving mills', 'gf13.mills', 'The slate ends in rust: a turn of the wheel takes time, while h(x, y) is a timeless value; the turns counted on the kerb are steps of an unfolding, not seconds.']),
     C('bounded search', 'sieve', 'iron', 'gf13:sieve',
       ['bounded search', 'a fenced field and a sieve', 'gf13.sieve', 'Beside it a field with no fence fades into fog: caption "no fence: the search may never end (next station)".']),
     C('coding a list', 'knotted cord', 'thread', 'gf13d1:quipu',
       ['coding a list', 'a knotted cord with prime strands', 'gf13d1.quipu', 'Caption: "the cord shows its list; the number 18000 shows nothing until factored"; the cords fade to a bare number.']),
     C('a bounded loop', 'hourglass', 'sand', 'gf13:hourglass',
-      ['a bounded loop', 'hourglasses turned n times', 'gf13.hourglass', 'A glass whose turn count is erased and rewritten while running cracks: caption "changing the count while running leaves BlooP".']),
+      ['a bounded loop', 'hourglasses turned n times', 'gf13.hourglass', 'A cracked glass with the plaque "count rewritten: a while loop": in BlooP the count is read once on entry, so adding to it inside the loop only doubles it (3 becomes 6); a count the body could rewrite would make a while loop.']),
     C('the diagonal escape', 'ledger', 'ink', 'gf13d2:ledger',
       ['the diagonal escape', 'the endless ledger with a diagonal stripe', 'gf13d2.ledger', 'Caption: "the interpreter that writes this ledger is not in it"; a small brass reading head beside the ledger carries no row.']),
   ]);

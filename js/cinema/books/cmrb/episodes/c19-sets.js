@@ -109,7 +109,7 @@ const railway = set('rw', (l) => {
   if (solid) out.push({ id: 'rw-gold', kind: 'tubes', material: 'brass', channel: 3, tint: '#ffd36b', paths: seg([...RED, ...GREEN], 0.02), thick: 0.022, g: 120, from: 5 });
   if (l >= 9.4) {
     const u = ((l - 9.4) / 6) % 1;
-    out.push({ id: 'rw-trains', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: [trainAt(RED_LOOP, u), trainAt(GREEN_LOOP, (u + 0.33) % 1), trainAt(PALE_LOOP, (u + 0.66) % 1)], g: 30, from: 2 });
+    out.push({ id: 'rw-trains', kind: 'spheres', material: 'gold', channel: 3, radius: 0.09, points: [trainAt(RED_LOOP, u), trainAt(GREEN_LOOP, (u + 0.33) % 1), trainAt(PALE_LOOP, (u + 0.66) % 1)], g: 30, from: 2, covers: 'a train passes over a station name for a moment on each loop' });
   }
   // station names large enough to read when the phone shows the whole map (span about 7.4)
   for (const n of Object.keys(ST)) out.push({ ...txt(n, [ST[n][0], MY + 0.16, ST[n][1] - 0.8 + 0.3], { h: 0.24, ink: ['AMGY', 'LH', 'OFC', 'BG'].includes(n) ? 'rust' : ['VLPFC', 'DLPFC', 'VPS', 'VPA', 'PHC', 'PRC'].includes(n) ? 'leaf' : 'chalk' }), id: `rw-n-${n}` });

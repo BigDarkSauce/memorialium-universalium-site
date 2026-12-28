@@ -162,7 +162,7 @@ const step1 = set('d1', (l) => {
   });
   out.push({ id: 'd1-lv', kind: 'bar', material: 'gold', channel: 3, a: [CX(0) - 0.25, CH_Y + 0.05 + (CH_H - 0.12) * 0.5, 0.2], b: [CX(9) + 0.25, CH_Y + 0.05 + (CH_H - 0.12) * 0.5, 0.2], thick: 0.015, g: 30, from: 3 });
   out.push(word('d1-lw', 'x∞ = I/(A + BI) = 1/2', [CX(4.5), CH_Y + CH_H + 0.3, 0.25], { h: 0.15, ink: 'gold', from: 3 }));
-  out.push(word('d1-rl', `rates ${f2(V.RATES[0])} (left) … ${f2(V.RATES[54])} per s (right)`, [CX(4.5), FLOOR_Y + 0.02, 0.8], { h: 0.13, ink: 'chalk', from: 1 }));
+  out.push(word('d1-rl', `rates ${f2(V.RATES[0])} (left) … ${f2(V.RATES[54])} per s (right)`, [CX(4.5), FLOOR_Y + 0.12, 0.8], { h: 0.13, ink: 'chalk', from: 1 }));
   out.push(...board('d1-dv', [2.75, 0.6, -0.4], [
     'dxᵢ/dt = rᵢ [ −A xᵢ + (1 − B xᵢ) I ]',
     '       = rᵢ [ I − (A + B I) xᵢ ]',

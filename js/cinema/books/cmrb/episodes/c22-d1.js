@@ -148,12 +148,13 @@ const darkSide = set('ds', (l) => {
     { id: 'ds-hut-walls', kind: 'slab', material: 'stone', channel: 1, tint: '#6b5b49', pos: [3.9, FLOOR_Y + 0.5, 1.2], size: [1.0, 1.0, 1.0], g: 60, from: 4 },
     ...lantern('ds-lt', [3.9, FLOOR_Y + 1.02, 1.2], { fl: Jk ? V.REBOUND[Jk] * 3 : 0.3, s: 0.8, from: 4 }),
     ...(Jk ? [{ id: 'ds-shock', ...cloud('ember', [-1.4, FLOOR_Y + 0.4, 1.3], [3.0, 0.5, 0.4], { g: 60 + 50 * Jk, from: 5 }) }] : []),
-    ...board('ds-s3', [0, 1.4, 0.5], [`runway shock J = ${[0, 1, 2, 4][Jk]}: relief at the hut ${f3(V.REBOUND[Jk])}`], { h: 0.23, from: 5 }),
+    // the runway's board stands high enough that its ledge clears the two room boards' first lines behind it
+    ...board('ds-s3', [0, 1.8, 0.5], [`runway shock J = ${[0, 1, 2, 4][Jk]}: relief at the hut ${f3(V.REBOUND[Jk])}`], { h: 0.23, from: 5 }),
   ];
 }, (l, end) => [
   lab('ms', 'Maier and Seligman 1976: escape fails, the shock is accepted', [-2.4, 1.2, -1.6], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 17.0, 17.4) }),
-  lab('tk', 'the Turkey-Lover Fiasco: attention misdirected; hypofrontality', [0, 2.1, 0], { tone: 'light', size: 'xs', alpha: end(25.8) }),
-  lab('brk', 'mechanisms, not a judgement of people', [0, 2.6, 0], { tone: 'dim', size: 'xs', alpha: end(26.4) }),
+  lab('tk', 'the Turkey-Lover Fiasco: attention misdirected; hypofrontality', [0, 2.85, 0], { tone: 'light', size: 'xs', alpha: end(25.8) }),
+  lab('brk', 'mechanisms, not a judgement of people', [0, 3.25, 0], { tone: 'dim', size: 'xs', alpha: end(26.4) }),
 ]);
 
 // ---- adaptive-resonance -------------------------------------------------------------------------------------------------

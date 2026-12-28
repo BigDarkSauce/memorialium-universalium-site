@@ -130,7 +130,8 @@ const cakeScene = set('ck', (l) => {
   const { pieces, mids } = cake('ck-c', CC, shares, { R: 1.7 });
   const out = [floor('ck-floor'), ...pieces];
   if (n === 5) mids.forEach((m, i) => out.push({ id: `ck-v${i}`, ...txt(f4(shares[i]), [m[0], m[1] + 0.06, m[2] + 0.1], { h: 0.2, ink: 'chalk', from: 5 }) }));
-  mids.forEach((m, i) => out.push({ id: `ck-g${i}`, ...txt(String(i + 1), [m[0] * 1 + (m[0] - CC[0]) * 0.75, CC[1] - 0.3, m[2] + (m[2] - CC[2]) * 0.75 + 0.2], { h: 0.18, ink: 'chalk', from: 1 }) }));
+  // a guest's number beside the cake's side; behind the cake it stands just above the rim, where the sponge does not hide it
+  mids.forEach((m, i) => out.push({ id: `ck-g${i}`, ...txt(String(i + 1), [m[0] * 1 + (m[0] - CC[0]) * 0.75, m[2] < CC[2] ? CC[1] + 0.2 : CC[1] - 0.3, m[2] + (m[2] - CC[2]) * 0.75 + 0.2], { h: 0.18, ink: 'chalk', from: 1 }) }));
   out.push(...board('ck-tb', [3.15, 0.0, -0.4], [
     'guest 1:  1',
     'guest 2: w, 1 − w',

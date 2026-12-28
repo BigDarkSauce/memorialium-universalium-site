@@ -126,7 +126,8 @@ const LETTERS = [-0.5, 0, 0.5];
 const coda = set('cd', (l) => [
   table('cd-table', [0, 0], 6.0, 2.4, { tint: '#262226' }),
   ...LETTERS.map((x, i) => ({ ...txt('TXT'[i], [x, FY + 0.3, 0.3], { h: 0.4, ink: 'gold', font: 'serif' }), id: `cd-l${i}` })),
-  ...cloth('cd-cloth', [{ c: [0, 0.3], w: 1.6, d: 0.6, top: FY + 0.5 }], [win(l, 4.4, 6.0)], { Y: 0.7 }),
+  ...cloth('cd-cloth', [{ c: [0, 0.3], w: 1.6, d: 0.6, top: FY + 0.5 }], [win(l, 4.4, 6.0)], { Y: 0.7 })
+    .map((b) => ({ ...b, covers: 'one thin thread cloth laid over the three letters on purpose; they read through its weave' })),
   ...slate('cd-sl', [0, 1.4, -1.6], ['five dives: why V4 · crowding · saccades', 'swaps · What and Where'], { h: 0.16, ink: 'gold' }),
   { ...txt('next: episode 11', [0, 0.55, -1.4], { h: 0.24, ink: 'gold', font: 'serif' }), id: 'cd-next' },
 ], (l) => [

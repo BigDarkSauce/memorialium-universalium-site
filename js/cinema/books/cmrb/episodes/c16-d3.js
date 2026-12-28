@@ -120,7 +120,7 @@ const stripSet = set('sm', (l) => {
     { id: 'sm-ch', kind: 'tubes', material: 'chalk', channel: 2, paths: V.MIX.map((f) => TER.flatMap((t) => [[fx(f), FY + 0.98 + t.y, t.z - 0.5], [fx(f), FY + 0.98 + t.y, t.z + 0.6]])), thick: 0.012, straight: true, g: 80 },
     { id: 'sm-w1', kind: 'spheres', material: 'glass', tint: '#6fc3ff', channel: 3, radius: 0.13, points: S1.members.map((f) => [fx(f), FY + 0.48 + TER[0].y + 0.6, TER[0].z]), g: 40, from: 1 },
     { id: 'sm-w2', kind: 'spheres', material: 'glass', tint: '#6fc3ff', channel: 3, radius: 0.13, points: S2.members.map((f) => [fx(f), FY + 0.48 + TER[1].y + 0.6, TER[1].z]), g: 40, from: 2 },
-    ...V.MIX.map((f) => txt(`sm-f${f}`, String(f), [fx(f), FY + 0.22 + TER[2].y + 0.6 - (owner(f) === 1 ? 0.25 : 0), TER[2].z + 0.75 + (owner(f) === 1 ? 0.3 : 0)], { h: 0.13, ink: owner(f) === 1 ? 'gold' : 'chalk' })),
+    ...V.MIX.map((f) => txt(`sm-f${f}`, String(f), [fx(f), FY + 0.22 + TER[2].y + 0.6 - (owner(f) === 1 ? 0.12 : 0), TER[2].z + 0.75 + (owner(f) === 1 ? 0.3 : 0)], { h: 0.13, ink: owner(f) === 1 ? 'gold' : 'chalk' })),
     txt('sm-p1', `strip 1: ${f0(S1.pitch)} Hz`, [-4.6, FY + 0.75 + TER[0].y + 0.6, TER[0].z], { h: 0.15, align: 'left', from: 1 }),
     txt('sm-p2', `strip 2: ${f0(S2.pitch)} Hz`, [-4.6, FY + 0.75 + TER[1].y + 0.6, TER[1].z], { h: 0.15, align: 'left', from: 2 }),
   ];

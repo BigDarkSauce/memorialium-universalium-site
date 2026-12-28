@@ -43,9 +43,10 @@ const band = (id, a, b, w, o = {}) => ({ id, kind: 'band', material: 'chalk', ch
 const twoBridges = set('tb', (l) => {
   const n = trialsAt(l); const p = V.PAIR_STEPS[n]; const recall = l > 21.4;
   const lit = (k) => ({ window: l > 0.6 ? 1 : 0, hearth: (l > 9 && l < 21) || (recall && p.after.v > 0.3) || l > 25.6 ? 1 : 0, table: (l > 13.2 && l < 21) || (recall && p.fires[0]) ? 1 : 0 })[k];
+  // seen from above, a stand's foot under the letters is drawn over them: the plaque stands on two rods outside its words
   const room = (k, label) => [
     { id: `tb-${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#5f5852', pos: ROOM[k], size: [1.6, 0.16, 1.1], g: 50 },
-    ...plaqueOn(`tb-p${k}`, [ROOM[k][0], GY + 0.55, ROOM[k][2] - 0.75], label, { h: 0.2 }),
+    ...plaqueOn(`tb-p${k}`, [ROOM[k][0], GY + 0.55, ROOM[k][2] - 0.75], label, { h: 0.2, rods: 'ends', w: 1.75 }),
   ];
   return [
     floor('tb-floor', { size: [12, 0.06, 6], pos: [0, FLOOR_Y, 0] }),

@@ -50,8 +50,10 @@ const facadesSet = set('fa', (l) => {
     const x = (FRONT_X[i] + FRONT_X[i + 1]) / 2;
     out.push({ id: `fa-bags${i}`, kind: 'cloud', material: 'sand', body: false, g: 160, k: 1, from: 1, points: cloudOf((j) => [x + (hash(j, i) - 0.5) * 0.36, FLOOR_Y + 0.05 + hash(j, i + 7) * 0.32 * (1 - Math.abs(hash(j, i) - 0.5)), 0.25 + (hash(j, i + 3) - 0.5) * 0.3]) });
   }
-  // the sign: FACADE spelled out
-  out.push(...slate('fa-sign', [0, TOP + 0.95, 0], [{ text: 'FACADE: Form-And-Color-And-DEpth' }], { h: 0.24, from: 1 }));
+  // the sign: FACADE spelled out; while the camera walks behind the fronts (it crosses the sign's plane at about 14.2 s and 20.6 s)
+  // the words are read from the sign's back face, so they always face the viewer
+  out.push(...slate('fa-sign', [0, TOP + 0.95, 0], [{ text: 'FACADE: Form-And-Color-And-DEpth' }], { h: 0.24, from: 1 })
+    .map((b) => (b.kind === 'text' && l > 14.2 && l < 20.6 ? { ...b, pos: [b.pos[0], b.pos[1], -b.pos[2]], rot: [0, Math.PI, 0] } : b)));
   // the sign stands on two masts set on the backs of the middle fronts
   for (const x of [FRONT_X[1], FRONT_X[2]]) out.push({ id: `fa-mast${x > 0 ? 'R' : 'L'}`, kind: 'bar', material: 'wood', channel: 1, a: [x, TOP - 0.4, -0.1], b: [x, TOP + 0.95, -0.1], thick: 0.05, g: 20, from: 1 });
   return out;

@@ -177,7 +177,8 @@ const telos = set('lt', (l) => {
     const k = order.indexOf(tg); const u = ease((l - t0 - 1.0 * k) / 1.2);
     const pos = [-4.4 + 0.25 * tg + (4.6 + 0.2 * tg) * u, FLOOR_Y + 0.25, 0.3 - 0.25 * tg];
     out.push({ id: `lt-s${tg}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.1 + 0.25 * V.MS_STORED[tg - 1], points: [pos], g: 30, from: 3 });
-    out.push({ id: `lt-st${tg}`, ...txt(String(tg), [pos[0], pos[1] + 0.45, pos[2] + 0.1], { h: 0.2, ink: 'gold', from: 3 }) });
+    // the number rides over the near side of its ship, in front of the open first gate's door
+    out.push({ id: `lt-st${tg}`, ...txt(String(tg), [pos[0], pos[1] + 0.45, pos[2] + 1.0], { h: 0.2, ink: 'gold', from: 3 }), covered: 'a sailing ship\'s number passes behind a gate post for a moment' });
   });
   out.push(...board('lt-ms', [3.9, 0.5, -0.4], [
     `stored:  ${list(V.MS_STORED, f2)}`,

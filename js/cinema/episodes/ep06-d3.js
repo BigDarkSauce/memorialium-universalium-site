@@ -143,7 +143,7 @@ function screw(l) {
   return [
     { kind: 'disc', material: 'stone', channel: 1, pos: [AX[0], -2.0, AX[2]], radius: 1.9, thick: 0.12, rot: [-Math.PI / 2, 0, 0], g: 400, k: 0.4 },
     { id: 'screw-shaft-axle', kind: 'bar', material: 'brass', channel: 2, a: [AX[0], -1.95, AX[2]], b: [AX[0], 2.0, AX[2]], thick: 0.34, g: 200 },
-    { id: 'screw-shaft-thread', kind: 'tubes', material: 'brass', channel: 2, paths: [helix(AX, HR, Y0, RISE, 2.15, 30)], thick: 0.07, g: 500 },
+    { id: 'screw-shaft-thread', kind: 'tubes', material: 'brass', channel: 2, paths: [helix(AX, HR, Y0, RISE, 2.15, 30)], thick: 0.07, g: 500, covers: 'as the camera passes overhead the climbing thread hides the far key names for a few seconds; they read the rest of the scene' },
     { kind: 'spheres', material: 'brass', channel: 2, points: Array.from({ length: 13 }, (_, k) => notchAt(k)), radius: 0.07, g: 160 },
     { kind: 'spheres', material: 'glass', channel: 2, points: [bead], radius: 0.13, g: 60 },
     { kind: 'spheres', material: 'gold', channel: 2, points: [shade], radius: 0.11, g: 40 },

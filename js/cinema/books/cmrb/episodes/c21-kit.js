@@ -99,7 +99,7 @@ export function ringTrack(p, c, R, phi, { lamps = 8, lit = -1, from, to, alpha, 
   const S = sh(from, to, alpha); const [x, y, z] = c;
   const at = (f) => [x + R * Math.sin(2 * Math.PI * f), y + R * Math.cos(2 * Math.PI * f), z];
   const out = [
-    { id: `${p}-t`, kind: 'band', material: 'glass', channel: 1, path: Array.from({ length: 49 }, (_, j) => at(j / 48)), width: 0.08, closed: true, g: 90, ...S },
+    { id: `${p}-t`, kind: 'band', material: 'glass', channel: 1, path: Array.from({ length: 49 }, (_, j) => at(j / 48)), width: 0.08, closed: true, g: 90, behindGlass: 'a thin clear glass track; words behind its rim read through it', ...S },
     { id: `${p}-bd`, kind: 'spheres', material: 'glass', channel: 2, radius: 0.15, points: [at(phi)], g: 90, ...S },
   ];
   for (let k = 0; k < lamps; k += 1) {

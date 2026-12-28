@@ -55,7 +55,7 @@ export function slate(id, pos, lines, { h = 0.22, gap = 1.55, font = 'mono', ink
 }
 
 /** A rust bar struck through a line of text centred at pos. */
-export const strike = (id, pos, text, h, o = {}) => { const half = textWidth(text, h) / 2 + 0.1; return { id, kind: 'bar', material: 'rust', channel: 2, a: [pos[0] - half, pos[1] + 0.05, pos[2] + 0.04], b: [pos[0] + half, pos[1] - 0.05, pos[2] + 0.04], thick: 0.012, g: 40, ...o }; };
+export const strike = (id, pos, text, h, o = {}) => { const half = textWidth(text, h) / 2 + 0.1; return { id, kind: 'bar', material: 'rust', channel: 2, a: [pos[0] - half, pos[1] + 0.05, pos[2] + 0.04], b: [pos[0] + half, pos[1] - 0.05, pos[2] + 0.04], thick: 0.012, g: 40, strikes: 'a thin rust line strikes the printed claim out; its words stay readable under it', ...o }; };
 
 /** A run's series integrated over time (for a wheel's angle: it turns by its gated output). */
 export function integral(run, key) {

@@ -81,14 +81,15 @@ const tonicDial = set('td', (l) => {
 // =============================================== four-doorways ===========================================================
 const DOORS = Object.freeze([
   { x: -5.4, z: 1.4, name: 'Damasio 1999' }, { x: 5.4, z: 1.4, name: 'Pessoa 2009' },
-  { x: -5.4, z: -1.3, name: 'LeDoux 2012' }, { x: 5.4, z: -1.3, name: 'MAVIN 1991' },
+  { x: -5.7, z: -1.3, name: 'LeDoux 2012', top: 1.0 }, { x: 5.7, z: -1.3, name: 'MAVIN 1991', top: 1.0 },
 ]);
 const fourDoorways = set('fd', (l) => {
   const flick = win(l, 17.4, 17.8, 18.4, 19.2);
   const out = [floor('fd-floor', { size: [13, 0.06, 6] }), ...house('fd', { loaf: 1, glow: l > 17.2 ? 0.15 + 0.85 * flick : 0.85, level: 0.6, set: l > 17.2 ? 0 : 1, door: l > 17.2 ? 0 : 0.7, plates: true })];
   DOORS.forEach((d, i) => {
-    out.push({ id: `fd-d${i}`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[d.x - 0.5, FLOOR_Y + 0.04, d.z], [d.x - 0.5, 0.4, d.z], [d.x + 0.5, 0.4, d.z], [d.x + 0.5, FLOOR_Y + 0.04, d.z]]], thick: 0.07, straight: true, g: 60, from: i < 2 ? 0 : 2 });
-    out.push(...plaque(`fd-n${i}`, [d.x, 0.75, d.z], d.name, { h: 0.2, from: i < 2 ? 0 : 2 }));
+    out.push({ id: `fd-d${i}`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[d.x - 0.5, FLOOR_Y + 0.04, d.z], [d.x - 0.5, d.top ?? 0.4, d.z], [d.x + 0.5, d.top ?? 0.4, d.z], [d.x + 0.5, FLOOR_Y + 0.04, d.z]]], thick: 0.07, straight: true, g: 60, from: i < 2 ? 0 : 2 });
+    // the far doors stand taller and a little outward, so their plaques show over the near plaques and past the wall's end
+    out.push(...plaque(`fd-n${i}`, [d.x, (d.top ?? 0.4) + 0.35, d.z], d.name, { h: 0.2, from: i < 2 ? 0 : 2 }));
   });
   out.push(...plaque('fd-m0', [HX.window, 2.15, -0.7], 'map of object X', { h: 0.17, from: 0 }));
   out.push(...plaque('fd-m1', [HX.hearth, 2.15, -0.7], 'proto-self', { h: 0.17, from: 0 }));

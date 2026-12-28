@@ -108,7 +108,7 @@ const present = set('cp', (l) => {
   for (let b = 1; b <= 10; b += 1) {
     const on = hrd.includes(b);
     out.push({ id: `cp-b${b}`, kind: 'bar', material: on ? 'gold' : 'chalk', channel: 2, a: [BX(b), FLOOR_Y + 0.1, 0.3], b: [BX(b), FLOOR_Y + 0.1 + (on ? 1.6 : 0.3), 0.3], thick: on ? 0.08 : 0.015, g: 24, from: 3 });
-    out.push({ id: `cp-n${b}`, ...txt(String(b), [BX(b), FLOOR_Y - 0.05, 0.6], { h: 0.14, ink: 'chalk', from: 3 }) });
+    out.push({ id: `cp-n${b}`, ...txt(String(b), [BX(b), FLOOR_Y + 0.12, 0.6], { h: 0.14, ink: 'chalk', from: 3 }) });
     if (noise.includes(b) && !on) out.push({ id: `cp-d${b}`, ...cloud('ash', [BX(b), FLOOR_Y + 0.8, 0.3], [0.1, 0.6, 0.05], { g: 60, from: 3, seed: b }) });
   }
   out.push(...board('cp-rl', [3.3, 1.5, -0.6], [

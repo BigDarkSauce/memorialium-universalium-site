@@ -103,7 +103,7 @@ const availability = set('av', (l) => {
   bars.forEach(([name, v], i) => {
     out.push(...gauge(`av-g${i}`, [2.7 + 0.55 * i, FY + 0.1, -0.2], v, { h: 1.3, mat: 'gold', from: 4 }));
     out.push({ ...txt(pc(v), [2.7 + 0.55 * i, FY + 1.55, -0.1], { h: 0.11, ink: 'gold', from: 4 }), id: `av-gv${i}` });
-    out.push({ ...txt(name, [2.7 + 0.55 * i, FY - 0.05 - 0.13 * (i % 2), 0.0], { h: 0.1, ink: 'chalk', from: 4 }), id: `av-gn${i}` });
+    out.push({ ...txt(name, [2.7 + 0.55 * i, FY + 0.21 - 0.13 * (i % 2), 0.3], { h: 0.1, ink: 'chalk', from: 4 }), id: `av-gn${i}` });
   });
   out.push(...slateFit('av-sl', [-1.2, 1.3, -1.9], [
     `win-stay lose-shift (no history): stays where p is high, π ∝ 1/(1 − p)`,

@@ -114,7 +114,7 @@ const episodic = set('em', (l) => {
   out.push({ id: 'em-ch', kind: 'tubes', material: 'iron', channel: 2, paths: links, thick: 0.035, g: 120, straight: true, from: 1 });
   links.forEach((ln, k) => out.push({ id: `em-cg${k}`, kind: 'spheres', material: 'gold', channel: 3, radius: 0.04, points: [ln[1]], g: 8, from: 2 }));
   out.push(word('em-t1', 'time: lateral entorhinal', [SD[0], FLOOR_Y + 0.3, 1.35], { h: 0.14, ink: 'chalk', from: 3 }));
-  out.push(word('em-t2', 'space: medial entorhinal', [x / 2 + 0.1, FLOOR_Y + 0.3, 1.0], { h: 0.14, ink: 'chalk', from: 3 }));
+  out.push(word('em-t2', 'space: medial entorhinal', [x / 2 + 0.1, FLOOR_Y + 0.2, 1.45], { h: 0.14, ink: 'chalk', from: 3 }));
   out.push(...board('em-bd', [1.9, 1.7, -1.0], [
     'needed: a bridge across the trace interval',
     'not needed: recall of the episode',

@@ -109,7 +109,7 @@ const desirability = set('ds', (l) => {
   if (lesioned) out.push({ id: 'ds-office', kind: 'slab', material: 'iron', channel: 1, pos: [0.0, FY + 0.45, 0.55], size: [0.7, 0.7, 0.08], g: 40, from: 6 });
   // the difference score: two columns, before and after
   out.push(...gauge('ds-b', [3.7, FY + 0.1, 0.6], V.SAT.before, { h: 1.4, mat: 'gold', from: 2 }), ...gauge('ds-a', [4.2, FY + 0.1, 0.6], p, { h: 1.4, mat: 'gold', from: 3 }));
-  out.push({ ...txt('before  after', [3.95, FY - 0.05, 0.75], { h: 0.12, ink: 'chalk', from: 2 }), id: 'ds-ba' });
+  out.push({ ...txt('before  after', [3.95, FY + 0.1, 0.75], { h: 0.12, ink: 'chalk', from: 2 }), id: 'ds-ba' });
   out.push({ ...txt(lesioned ? `lesion: ${f1(V.SAT_OFC.score)} points` : `${f1(100 * V.SAT.before)}% − ${f1(100 * p)}% = ${f1(100 * (V.SAT.before - p))}`, [3.95, FY + 1.75, 0.75], { h: 0.14, ink: lesioned ? 'rust' : 'gold', from: 3 }), id: `ds-sc${lesioned ? 'L' : ''}` });
   out.push(...slateFit('ds-sl', [0, 1.25, -2.2], [
     'difference score = % before − % after (choices of the sated food\'s object)',
@@ -186,7 +186,7 @@ const learning = set('lv', (l) => {
     const lit = drives[k];
     out.push({ id: `lv-j${k}`, kind: 'slab', material: 'glass', channel: 2, tint, pos: [JX(k), JY - 0.08, -0.3], size: [0.42, 0.6, 0.42], g: 60 });
     out.push({ ...cloud('light', [JX(k), JY + 0.55, -0.3], [0.3, 0.2, 0.2], { g: Math.round(20 + 160 * lit), k: 0.4 + lit }), id: `lv-lamp${k}` });
-    out.push({ ...txt(name, [JX(k), JY - 0.62, -0.05], { h: 0.13, ink: 'gold', font: 'serif' }), id: `lv-n${k}` });
+    out.push({ ...txt(name, [JX(k), JY + 1.05, -0.25], { h: 0.13, ink: 'gold', font: 'serif' }), id: `lv-n${k}` });
     out.push({ ...txt(`×${f2(lit)}`, [JX(k), JY + 0.85, -0.25], { h: 0.12, ink: 'chalk', from: 1 }), id: `lv-d${k}` });
   });
   // beams to the two moulds, weighted by taste × drive

@@ -153,7 +153,7 @@ const listParse = set('lp', (l) => {
   const pts = Array.from({ length: 41 }, (_, i) => { const t = (i / 40) * 1.25 * T; return [PX(t * 0.5), PY(vel(t, T) * 4) - 0.2, 0.5]; });
   out.push({ id: 'lp-v', ...tube(pts, { mat: 'chalk', thick: 0.025, from: 4 }) });
   out.push({ id: 'lp-o', kind: 'bar', material: 'gold', channel: 3, a: [PX(gate8.openAt * 0.5), PY(0) - 0.25, 0.25], b: [PX(gate8.openAt * 0.5), PY(0.6), 0.25], thick: 0.03, g: 30, from: 4 });
-  out.push({ id: 'lp-ol', ...txt(`opens ${f3(gate8.openAt)}`, [PX(gate8.openAt * 0.5), PY(0.6) + 0.2, 0.3], { h: 0.16, ink: 'gold', from: 4 }) });
+  out.push({ id: 'lp-ol', ...txt(`opens ${f3(gate8.openAt)}`, [PX(gate8.openAt * 0.5), PY(0.6) + 0.2, 0.65], { h: 0.16, ink: 'gold', from: 4 }) });
   out.push(...board('lp-dv', [2.9, 0.7, -0.4], [
     'dA/dt = a(−A + v),  dB/dt = b(−B + v)',
     'A ≈ v − v′/a + v″/a²',
