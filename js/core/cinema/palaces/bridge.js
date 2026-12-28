@@ -3,6 +3,7 @@
  * Where the likeness ends: a rope rots whether it is used or not, while under a gated law a silent link does not; and a
  * bridge is walked both ways, while a link has a direction.
  */
+import { contest as compete } from '../../gw/competition.js';
 import { lerp, mix3, station, trace } from './kit.js';
 
 const DEG = Math.PI / 180;
@@ -65,7 +66,36 @@ function fields(count) {
   };
 }
 
+/** Five bridges side by side, hung from equal posts. */
+const GORGE = Object.freeze({ half: 5, post: 1.6, apart: 2.2, bridges: 5, wide: 0.28, planks: 20 });
+/** Where the five cells begin (nearly equal, the middle one a little ahead) and how long they compete: an early hour, while the losers still differ. */
+const START = Object.freeze([0.36, 0.42, 0.46, 0.41, 0.35].map((v) => v / 2.2)); const HOUR = 8;
+/** How far each bridge hangs: the more of the field its cell holds, the tauter. The root is there as in sags: spare length goes with the square of the sag. */
+export function slack() { const x = compete(START, HOUR); const top = Math.max(...x); return x.map((v) => 0.25 + 2.65 * Math.sqrt(1 - v / top)); }
+
+function contest(count) {
+  const n = Math.max(1, count); const sag = slack(); const taut = sag.indexOf(Math.min(...sag));
+  const zs = Array.from({ length: GORGE.bridges }, (_, i) => (i - (GORGE.bridges - 1) / 2) * GORGE.apart);
+  const stations = Array.from({ length: n }, (_, k) => station([k % 2 ? GORGE.half : -GORGE.half, GORGE.post + 0.55, zs[Math.min(GORGE.bridges - 1, Math.floor(k / 2))]]));
+  const line = (pen, f, size, density, role, k) => trace(pen, f, Math.round(size * density), role, k, 0.025);
+  return {
+    form: 'the one taut span', says: 'Five bridges share one length of rope, and one of them is drawn taut.', stations,
+    draw(pen) {
+      const reach = zs.at(-1) + 0.6;
+      for (const x of [-GORGE.half, GORGE.half]) {
+        for (const y of [FOOT, GORGE.post]) line(pen, (u) => [x, y, lerp(-reach, reach, u)], 2 * reach, 18, 'step', 0.6);
+        for (const z of zs) for (const e of [-0.1, 0.1]) line(pen, (u) => [x + e, lerp(FOOT, GORGE.post, u), z], GORGE.post - FOOT, 14, 'strand0', 0.9);
+      }
+      zs.forEach((z, i) => {
+        const won = i === taut; const at = rope([-GORGE.half, GORGE.post, z], [GORGE.half, GORGE.post, z], sag[i]);
+        for (const e of [-GORGE.wide, GORGE.wide]) line(pen, (u) => { const p = at(u); return [p[0], p[1], p[2] + e]; }, 2 * GORGE.half, won ? 60 : 30, won ? 'gold' : 'strand1', won ? 0.95 : 0.6);
+        for (let h = 1; h <= GORGE.planks; h += 1) { const p = at(h / (GORGE.planks + 1)); trace(pen, (u) => [p[0], p[1], p[2] + lerp(-GORGE.wide, GORGE.wide, u)], won ? 16 : 9, won ? 'core' : 'step', won ? 0.9 : 0.7, 0.02); }
+      });
+    },
+  };
+}
+
 export const PALACE = Object.freeze({
   base: 'bridge', says: 'Links between places, laid by use and kept up by use: every section is another bridge.',
-  boards: Object.freeze({ fields }),
+  boards: Object.freeze({ fields, contest }),
 });

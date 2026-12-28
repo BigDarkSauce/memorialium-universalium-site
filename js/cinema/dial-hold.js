@@ -14,7 +14,9 @@ function el(tag, cls, attrs = {}) {
   return e;
 }
 
-const fmt = (v, step) => { const d = Math.max(0, Math.min(4, Math.ceil(-Math.log10(step || 1) - 1e-9))); return Number(v).toFixed(d); };
+/** The digits after the point that every value of a dial needs, so that a step of 0.25 or a start at -0.75 is shown exactly (at most four). */
+const digits = (v) => (String(v).split('.')[1] ?? '').length;
+export const dialText = (v, { min = 0, step = 0.01 } = {}) => Number(v).toFixed(Math.min(4, Math.max(digits(step), digits(min))));
 
 export function createDialHold(host, { hold, onMove = () => {}, onContinue = () => {} }) {
   const hid = `cine-hold-h-${hold.id}`;
@@ -45,7 +47,7 @@ export function createDialHold(host, { hold, onMove = () => {}, onContinue = () 
   function render() {
     for (const { d, input, value } of inputs) {
       if (Number(input.value) !== s[d.id]) input.value = String(s[d.id]);
-      value.textContent = `${fmt(s[d.id], d.step ?? 0.01)}${d.unit ? ` ${d.unit}` : ''}`;
+      value.textContent = `${dialText(s[d.id], d)}${d.unit ? ` ${d.unit}` : ''}`;
       input.setAttribute('aria-valuetext', value.textContent);
     }
     now.textContent = hold.readout ? hold.readout(s) : '';
