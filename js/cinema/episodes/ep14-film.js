@@ -119,7 +119,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
         B({ id: 'sheet', kind: 'slab', material: 'chalk', channel: 3, pos: [F.SHEET[0], F.SHEET[1], F.SHEET[2] - 0.05], size: [F.SHEET_S[0], F.SHEET_S[1], 0.04] });
         // what the press printed, in ink-dark rust on the sheet: the instruction quoted, then bare: the program itself
         const half = (t) => { const w = t.split(' '); const k = Math.ceil(w.length / 2); return [w.slice(0, k).join(' '), w.slice(k).join(' ')]; };
-        [half(`“${said}”`), half(said)].forEach((pair, q) => pair.forEach((text, r) => B({ id: `print${q}${r}`, kind: 'text', text, pos: [F.SHEET[0], F.SHEET[1] + (q ? -0.3 : 0.55) - r * 0.3, F.SHEET[2] + 0.12], height: 0.25, font: 'serif', material: 'gold', channel: 3, solid: s * span(local, 13.0 + q * 0.6, 13.6 + q * 0.6) })));
+        [half(`“${said}”`), half(said)].forEach((pair, q) => pair.forEach((text, r) => B({ id: `print${q}${r}`, kind: 'text', text, pos: [F.SHEET[0], F.SHEET[1] + (q ? -0.3 : 0.55) - r * 0.3, F.SHEET[2] + 0.12], height: 0.25, font: 'serif', material: 'gold', tint: '#2a1a10', channel: 3, solid: s * span(local, 13.0 + q * 0.6, 13.6 + q * 0.6) })));
       }
     }
     if (key === 'helix') {

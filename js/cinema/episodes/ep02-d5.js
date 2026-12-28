@@ -15,7 +15,7 @@ import { makeDive, indexOf, part, P, fail, FLOOR } from '../dive-kit.js';
 // phone: what a 390 px phone shows at this key ({ look, span }, docs/MAKING-OBJECTS.md "On a phone"); desktop ignores it
 const V = (at, pos, look, s = 6.0, phone = null) => ({ at, pos, look, span: s, ...(phone ? { phone } : {}) });
 const PH = (look, span) => ({ look, span });
-const PH_GEARS = PH([0, 0.5, 0], 4.4); const PH_TAB = PH([-0.2, 0.95, -0.5], 3.9); const PH_FOG = PH([-0.1, 0.3, 0.2], 4.4); const PH_BARN = PH([0, 0.2, 0], 5.2);
+const PH_GEARS = PH([0, 0.5, 0], 4.4); const PH_TAB = PH([-0.2, -0.25, -0.5], 3.9); const PH_FOG = PH([-0.1, 0.3, 0.2], 4.4); const PH_BARN = PH([0, 0.2, 0], 5.2);
 const up = (local, a, b) => span(local, a, b);
 const lit = (local, a, b, c = Infinity, d = Infinity) => up(local, a, b) * (1 - up(local, c, d));
 const TAU = Math.PI * 2;

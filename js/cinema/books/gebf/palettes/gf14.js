@@ -12,13 +12,13 @@ export default P('gf14', 'Unbounded search, and a function that outgrows every b
     G('Tools', A('ratchet', 'a lexicographic measure that only moves down')),
   ], [
     C('Ackermann\'s rows', 'windmill', 'sand', 'gf14:towers',
-      ['Ackermann\'s rows', 'terraced sand mills, each row driving the next', 'gf14.towers', 'A call counter runs beside: 2432 calls for a value of 61, captioned "the work is far larger than the answer"; dolls inset show the stack depth.']),
+      ['Ackermann\'s rows', 'terraced sand mills, each row driving the next', 'gf14.towers', 'Sand piles up smoothly while the values are whole numbers, and from row 4 on they are too large to pile at all: A(4, 1) leaves the frame; the work, 2432 calls for a value of 61, is counted beside in pebbles and a stack of plates.']),
     C('domination', 'flood', 'water', 'gf14:flood',
       ['domination', 'a flood rising over marker posts', 'gf14.flood', 'Caption: "a table of 44 cells is a check, not the proof"; the induction steps write themselves on a slate beside.']),
     C('the mu-operator', 'lantern', 'fire', 'gf14:cave',
       ['the mu-operator', 'a lantern carried into a cave', 'gf14.cave', 'A caption over the dark: "we stop filming at 1000; the search does not stop".']),
     C('Collatz', 'hail', 'ice', 'gf14d1:hail',
-      ['Collatz', 'hailstones rising and falling in a cloud', 'gf14d1.hail', 'Caption at 871: "checked starts prove nothing about all starts"; the scale above 10^20 is drawn as fog.']),
+      ['Collatz', 'hailstones rising and falling in a cloud', 'gf14d1.hail', 'Real hail always falls once the updraft cannot hold it, and its layers come from drifting, not counted rises; whether every start comes down is the open question, and the starts nobody checked are drawn as fog.']),
     C('the normal form', 'film strip', 'light', 'gf14d2:filmstrip',
       ['the normal form', 'film strips checked on a light table', 'gf14d2.filmstrip', 'Caption: "checking a strip is bounded work; finding the strip is the search"; a pile of rejected strips grows.']),
   ]);

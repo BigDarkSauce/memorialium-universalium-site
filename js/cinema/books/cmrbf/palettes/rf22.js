@@ -5,9 +5,9 @@ import { A, G, C, P } from './kit.js';
 
 export default P('rf22', 'The eye samples a broken, moving image and sends contrast, not a picture.',
   'light grains through glass settle on wax and tile', [
-    G('Optics', A('camera obscura', 'the eyeball throwing an image'), A('lens', 'the cornea and lens bending light'), A('screen', 'the retina receiving the image'), A('stained glass window', 'an image broken by veins and a hole')),
+    G('Optics', A('camera obscura', 'the eyeball throwing an image'), A('lens', 'the cornea and lens bending light'), A('screen', 'the retina receiving the image'), A('stained glass window', 'an image broken by veins and a hole'), A('sun', 'a light source that jumps as the eye jumps'), A('floor', 'the picture the light lays down, like the retina\'s image'), A('vessel', 'a blood vessel lying in front of the receptors')),
     G('Earth', A('mosaic', 'the lattice of cones'), A('tile', 'one single cone of the lattice'), A('sombrero', 'a centre-surround field shape'), A('trench', 'the surround around the centre')),
-    G('Water', A('rain gauge', 'a cone counting photons'), A('funnel', 'catching light of any colour alike'), A('collar', 'adaptation sliding the working range')),
+    G('Water', A('rain gauge', 'a cone counting photons'), A('funnel', 'catching light of any colour alike'), A('collar', 'adaptation sliding the working range'), A('trough', 'many receptors drained into one channel')),
     G('Tools', A('balance', 'the net response of the cell')),
   ], [
     C('the image-forming eye', 'camera obscura', 'glass', 'rf22:obscura',

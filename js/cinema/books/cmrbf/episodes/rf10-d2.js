@@ -83,7 +83,7 @@ const jarsSet = set('jr', (l) => {
   ];
 }, (l) => [
   lab('drain', 'below the line: drained to zero', [JX[2] + 0.35, TOP + 0.45, 0.35], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 7.8, 8.2) }),
-  lab('chalk', 'the line is chalk on the glass, not a property of mercury', [JX[1] + 0.35, TOP + 1.45, 0.35], { tone: 'gold', size: 'xs', alpha: win(l, 21.4, 22.0, 24.2, 24.6) }),
+  lab('chalk', 'the line is chalk on the glass, not a property of mercury', [JX[1] + 0.35, TOP + 1.15, 0.35], { tone: 'gold', size: 'xs', alpha: win(l, 21.4, 22.0, 24.2, 24.6) }),
 ]);
 
 const KS = [0.2, 0.2, 0.9, 1.4, 0.5];

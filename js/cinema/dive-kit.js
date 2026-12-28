@@ -196,11 +196,11 @@ function createKitForms({ glyph, n, play, sets }) {
     const pieces = all.filter((p) => p && p.grains !== false);
     const want = pieces.map((p) => p.g ?? DEFAULT_G[p.kind] * (p.kind === 'text' ? [...p.text].filter((c) => c.trim()).length : p.kind === 'spheres' ? Math.min(8, p.points.length) : 1));
     const tot = want.reduce((a, b) => a + b, 0); const scale = tot > budget ? budget / tot : 1;
-    const f = copyForm(floor); let at = 0;
+    const f = copyForm(floor); f.whole = new Float32Array(n); let at = 0;
     pieces.forEach((p, pi) => {
       const count = Math.max(8, Math.floor(want[pi] * scale)); const tone = toneOf(p.tone ?? p.material); const kb = p.k ?? (p.kind === 'text' ? 1.3 : 0.9);
       for (let j = 0; j < count; j += 1) put(f, at + j, sample(p, j, count, at, letter), tone, kb, p.material);
-      if (p.body !== false && p.channel) markBody(f, at, count, p.channel);
+      if (p.body !== false && p.channel) { markBody(f, at, count, p.channel); if (p.kind === 'text') f.whole.fill(1, at, at + count); }
       at += count;
     });
     return f;

@@ -147,7 +147,7 @@ export const PLAY = Object.freeze(phonedPlay({
         { at: 27.4, say: 'Our copy prints lines 14 and 17 wrongly; the rules force these.' },
         { at: 32.4, say: 'Switcheroo gives <P∨~P>; detachment gives Q, inside the supposition.' },
       ],
-      camera: [at(2, [0, 0.4, 9.4], [0, 0.4, 0], 9.6), at(11, [-1.6, 0.8, 8.8], [-2.2, 0.6, 0], 8.4), at(26, [0.4, 0.8, 9.6], [0, 0.6, 0], 10.4), at(37, [0.4, 0.4, 9.6], [0, 0.4, 0], 10.4)],
+      camera: [at(2, [0, 0.4, 9.4], [0, 0.4, 0], 9.6), at(11, [-1.6, 0.2, 12.4], [-2.2, 0.0, 0], 8.4), at(26, [0.4, 0.5, 11.8], [0, 0.3, 0], 10.4), at(37, [0.4, 0.4, 11.8], [0, 0.3, 0], 10.4)],
       shots: [{ at: 0.3, dur: 2.4, lift: 0.6, stagger: 0.5 }, { at: 11.0, dur: 2.0, lift: 0.3, stagger: 0.4 }, { at: 21.8, dur: 2.0, lift: 0.3, stagger: 0.4 }],
     },
     {

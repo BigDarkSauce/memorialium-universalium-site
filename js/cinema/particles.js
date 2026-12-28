@@ -16,7 +16,7 @@ uniform float uMix, uTime, uLift, uJitter, uSize, uPR, uStagger;
 uniform vec3 uSolid;
 attribute vec3 aFrom; attribute vec3 aTo; attribute vec3 aCFrom; attribute vec3 aCTo; attribute float aSeed;
 attribute vec4 aMFrom; attribute vec4 aMTo; attribute float aGFrom; attribute float aGTo;
-attribute float aSFrom; attribute float aSTo; attribute float aBody;
+attribute float aSFrom; attribute float aSTo; attribute float aBody; attribute float aWhole;
 varying vec3 vCol; varying float vShape; varying float vSeed;
 void main() {
   vec4 m0 = mix(aMFrom, aMTo, uMix);
@@ -38,7 +38,7 @@ void main() {
   float lum = (1.0 - m.y * fl * 0.75) * (1.0 + m.z * (0.45 * sin(uTime * 11.0 + ph * 17.0) - rise * 0.7));
   lum *= 1.0 + g * 3.0 * pow(max(0.0, sin(uTime * 1.7 + ph * 37.0)), 60.0);
   float sol = aBody < 0.5 ? 0.0 : aBody < 1.5 ? uSolid.x : aBody < 2.5 ? uSolid.y : uSolid.z;
-  lum *= 1.0 - 0.985 * sol;
+  lum *= 1.0 - mix(0.985, 1.0, aWhole) * sol;   // a text's own grains (aWhole) go fully once its letters are solid
   vCol = mix(aCFrom, aCTo, s) * max(lum, 0.0);
   vShape = s < 0.5 ? aSFrom : aSTo; vSeed = aSeed;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
@@ -96,13 +96,13 @@ export function createCloud(THREE, n, { pixelRatio = 1 } = {}) {
   geo.setAttribute('position', zero());
   for (const name of ['aFrom', 'aTo', 'aCFrom', 'aCTo']) geo.setAttribute(name, zero());
   for (const name of ['aMFrom', 'aMTo']) geo.setAttribute(name, new THREE.BufferAttribute(new Float32Array(n * 4), 4));
-  for (const name of ['aGFrom', 'aGTo', 'aSFrom', 'aSTo', 'aBody']) geo.setAttribute(name, new THREE.BufferAttribute(new Float32Array(n), 1));
+  for (const name of ['aGFrom', 'aGTo', 'aSFrom', 'aSTo', 'aBody', 'aWhole']) geo.setAttribute(name, new THREE.BufferAttribute(new Float32Array(n), 1));
   const zeros4 = new Float32Array(n * 4); const zeros = new Float32Array(n);
   const upload = (form, p, c, m, g, sh) => {
     const a = geo.attributes;
     a[p].array.set(form.pos); a[c].array.set(form.col); a[m].array.set(form.mat ?? zeros4); a[g].array.set(form.glint ?? zeros); a[sh].array.set(form.shape ?? zeros);
     for (const k of [p, c, m, g, sh]) a[k].needsUpdate = true;
-    if (sh === 'aSTo') { a.aBody.array.set(form.body ?? zeros); a.aBody.needsUpdate = true; }
+    if (sh === 'aSTo') { a.aBody.array.set(form.body ?? zeros); a.aWhole.array.set(form.whole ?? zeros); a.aBody.needsUpdate = true; a.aWhole.needsUpdate = true; }
   };
   geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
   geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4);

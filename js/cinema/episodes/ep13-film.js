@@ -148,7 +148,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       const lines = [half(`“${phrase}”`), half(phrase)];
       lines.forEach((pair, q) => pair.forEach((text, r) => {
         const shown = q === 0 ? key === 'stamp:1' || key === 'stamp:2' : key === 'stamp:2';
-        if (shown) B({ id: `print${q}${r}`, kind: 'text', text, pos: [at(q)[0], at(q)[1] + 0.17 - r * 0.34, 0.02], height: 0.26, font: 'serif', material: 'gold', channel: 3, solid: solid * span(local, q ? 11.9 : 9.5, q ? 12.3 : 9.9) });
+        if (shown) B({ id: `print${q}${r}`, kind: 'text', text, pos: [at(q)[0], at(q)[1] + 0.17 - r * 0.34, 0.02], height: 0.26, font: 'serif', material: 'gold', tint: '#2a1a10', channel: 3, solid: solid * span(local, q ? 11.9 : 9.5, q ? 12.3 : 9.9) });
       }));
     }
     if (key.startsWith('subst:')) {

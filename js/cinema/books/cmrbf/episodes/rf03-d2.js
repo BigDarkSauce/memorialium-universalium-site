@@ -78,7 +78,7 @@ const crossSet = set('cr', (l) => {
   ];
 }, (l, end) => [
   lab('lamp', 'the lantern lights when the levels meet', [-3.7, 0.0, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 7.6, 8.2, 12.2, 12.6) }),
-  lab('apart', 'far apart: the same moment', [-3.6, 0.1, 0.4], { tone: 'gold', size: 'xs', alpha: end(17.2) }),
+  lab('apart', 'far apart: the same moment', [-3.6, -0.08, 0.4], { tone: 'gold', size: 'xs', alpha: end(17.2) }),
 ]);
 
 // ---- no leak: a perfect integrator ---------------------------------------------------------------------------------------
