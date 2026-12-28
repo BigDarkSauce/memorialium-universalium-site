@@ -14,6 +14,8 @@ import * as M from '../../../../core/cmrb/motor.js';
 import * as T from '../../../../core/cmrb/c16-toys.js';
 import * as Au from '../../../../core/cmrb/audio.js';
 import { floor, strike, FY, ownSet as set, lab, win, every, clamp01, mix, txt, ease, stepOf, circle, chainCams, camAt as cam, phonedAt, rod, FT, slateOn } from './c16-kit.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_GAUGE = 'the gauge is drawn as an arc';
 
 const { f1, f2, f3 } = V;
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
@@ -155,7 +157,7 @@ const divaSet = set('dv', (l) => {
     // the potter's wheel and a clay pot (wax tinted as clay), its rim profile the target
     { id: 'dv-wheel', kind: 'disc', material: 'stone', channel: 1, tint: '#77706a', pos: [-3.4, FY + 0.15, 0.3], rot: [Math.PI / 2, 0, spin], radius: 0.9, thick: 0.12, g: 80 },
     ...[0, 1, 2, 3].map((i) => ({ id: `dv-pot${i}`, kind: 'disc', material: 'wax', channel: 2, tint: '#b8673e', pos: [-3.4, FY + 0.35 + i * 0.22, 0.3], rot: [Math.PI / 2, 0, spin], radius: [0.42, 0.5, 0.46, 0.36 + 0.06 * Math.sin(l)][i], thick: 0.22, g: 50 })),
-    { id: 'dv-gauge', kind: 'tubes', material: 'chalk', channel: 3, paths: [[[-2.7, FY + 1.2, 0.5], [-2.85, FY + 1.05, 0.5], [-2.9, FY + 0.7, 0.5], [-2.8, FY + 0.35, 0.5]]], thick: 0.015, g: 30 },
+    { id: 'dv-gauge', kind: 'tubes', smooth: SMOOTH_GAUGE, material: 'chalk', channel: 3, paths: [[[-2.7, FY + 1.2, 0.5], [-2.85, FY + 1.05, 0.5], [-2.9, FY + 0.7, 0.5], [-2.8, FY + 0.35, 0.5]]], thick: 0.015, g: 30 },
     // two articulator rulers: the same three target regions as wax bands; a gold bead realises each sound
     ...COLX.flatMap((x, c) => [
       { id: `dv-bd${c}`, kind: 'slab', material: 'stone', channel: 1, tint: '#2a2730', pos: [x + 0.37, (RY(1) + 0.1 + FT) / 2, RZ - 0.13], size: [1.0, RY(1) + 0.1 - FT, 0.06], g: 90, k: 0.4 },

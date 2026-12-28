@@ -10,6 +10,8 @@ import { set, lab, win, ease, floor, proof, inksFor, txt, plate, wall, GROUND, c
 import { phoned, cuts, fr } from './gf07-play.js';
 import { HOLD } from './gf07-hold.js';
 import * as V from './gf07-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_WIRE = 'a wire strung between lanterns sags';
 
 export { PROOFS } from './gf07-rigor.js';
 
@@ -98,7 +100,7 @@ function lampRing(id, c, R, links, lit) {
   const top = (k) => lamps[k].at.top; const wire = (k) => { const a = top(k); const b = top((k + 1) % n); if (n === 1) return range(13).map((i) => { const t = (i / 12) * 2 * Math.PI; return [a[0] + 0.3 * Math.sin(t), a[1] + 0.3 - 0.3 * Math.cos(t), a[2] + 0.02]; }); return [a, [(a[0] + b[0]) / 2, a[1] + 0.3, (a[2] + b[2]) / 2], b]; };
   return [
     ...lamps.flatMap((x) => x.pieces),
-    { id: `${id}-wire`, kind: 'tubes', material: 'iron', tint: '#9a4030', channel: 1, paths: range(n).map(wire), thick: 0.012, g: 30 * n, float: 'wires strung between lanterns' },
+    { id: `${id}-wire`, kind: 'tubes', smooth: SMOOTH_WIRE, material: 'iron', tint: '#9a4030', channel: 1, paths: range(n).map(wire), thick: 0.012, g: 30 * n, float: 'wires strung between lanterns' },
   ];
 }
 const TBL = ['n           1 2 3 4 5 6 7 8', `next dark   ${V.LIAR_RINGS.join(' ')}`, `next lit    ${V.TELLER_RINGS.join(' ')}`];

@@ -13,6 +13,8 @@
  * Words stand beside the things on easels, plates or tags, never on them.
  */
 import { set, lab, win, ease, clamp01, floor, strike, FLOOR_Y, textWidth, proof, inksFor, txt, plate, litAt, lerp, GROUND, stick, bench, lamp } from './gf07-kit.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a thread pinned from peg to letter sags';
 
 export { set, lab, win, ease, clamp01, floor, strike, FLOOR_Y, textWidth, proof, inksFor, txt, plate, litAt, lerp, GROUND, stick, bench, lamp };
 
@@ -91,7 +93,7 @@ export const peg = (id, P, xp, o = {}) => [
 /** A thread from a peg at xp down to the top of character i (a slight sag), or a loose end hanging from character i. */
 export const threadTo = (P, xp, i) => { const a = [xp, P.pegY - 0.17, P.z + 0.12]; const b = [P.at(i), P.ty + P.h * 0.5, P.z + 0.12]; return [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.08, P.z + 0.14], b]; };
 export const looseEnd = (P, i, swing = 0) => { const b = [P.at(i), P.ty + P.h * 0.5, P.z + 0.12]; return [b, [b[0] + 0.06 + swing, b[1] + 0.25, b[2] + 0.02], [b[0] + 0.02 + swing * 1.5, b[1] + 0.5, b[2] + 0.04]]; };
-export const threads = (id, paths, tint, o = {}) => (paths.length ? { id, kind: 'tubes', material: 'thread', channel: 2, tint, paths, thick: 0.028, g: 90 * paths.length, float: 'threads pinned from a peg to a letter', ...sh(o) } : null);
+export const threads = (id, paths, tint, o = {}) => (paths.length ? { id, kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 2, tint, paths, thick: 0.028, g: 90 * paths.length, float: 'threads pinned from a peg to a letter', ...sh(o) } : null);
 
 // ---- the village ---------------------------------------------------------------------------------------------------------
 /**

@@ -6,6 +6,8 @@
 import { set, lab, win, slate, txt, cloud, trail, table, waxShape, cloth, beadString, resetBox, hammerHead, clamp01, FY } from './c10-kit.js';
 import { bell as propBell } from '../../../../core/cinema/props.js';
 import * as V from './c10-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a tied thread sags';
 
 const { f3, f1, deg } = V;
 const yes = (b) => (b ? 'yes' : 'no');
@@ -64,7 +66,7 @@ export function resetPieces({ onA, strike, views, cleared, from }) {
     ...waxShape('rl-a', OBJ_A.c, [OBJ_A.w, 0.45, OBJ_A.d], { lit: 0.7 }), ...waxShape('rl-b', OBJ_B.c, [OBJ_B.w, 0.45, OBJ_B.d], { tint: '#d6c6a4', lit: 0.5 }),
     ...cloth('rl-cloth', [OBJ_A, OBJ_B], [onA, 1 - onA], { Y: 0.4 }),
     ...resetBox('rl-box', BOX, { strike }),
-    { id: 'rl-tie', kind: 'tubes', material: 'thread', channel: 3, tint: '#f3d98a', paths: [[[-1.6 + 1.7 * (1 - onA), FY + 0.5, 0.1], [0.5, 0.9 + 0.4 * strike, 0.05], [head[0], head[1] + 0.11, head[2]]]], thick: 0.016, g: 60, alpha: 1 - strike },
+    { id: 'rl-tie', kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 3, tint: '#f3d98a', paths: [[[-1.6 + 1.7 * (1 - onA), FY + 0.5, 0.1], [0.5, 0.9 + 0.4 * strike, 0.05], [head[0], head[1] + 0.11, head[2]]]], thick: 0.016, g: 60, alpha: 1 - strike },
     { id: 'rl-inv', kind: 'slab', material: 'stone', channel: 2, tint: '#1e1b20', pos: [BOX[0] - 0.55, BOX[1] + 0.86, BOX[2] + 0.1], size: [0.5, 0.36, 0.08], g: 40, alpha: 1 - cleared }, // a tablet standing on the lid
     { ...txt('O', [BOX[0] - 0.55, BOX[1] + 0.86, BOX[2] + 0.27], { h: 0.24, ink: 'gold', font: 'serif' }), id: 'rl-invt', alpha: 1 - cleared },
   ];

@@ -18,6 +18,8 @@ import { floor, slate, FLOOR_Y, phonedAt } from './c04-parts.js';
 import { easel } from './c09-kit.js';
 import { standSlate } from './c03-kit.js';
 import { f2, GAMMA, GLASS, QUILT_G, QUILT_I, LINKS_G, LINKS_I, LINK_P, TEXTURE, ROPE } from './c07-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROPE = 'a slack rope sags';
 
 const FT = FLOOR_Y + 0.03; // the floor slab's upper face
 const hash = (j, s) => { const x = Math.sin(j * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -295,7 +297,7 @@ const fenceSet = set('sp', () => [
   ...POSTS.map((x, i) => ({ id: `sp-post${i}`, kind: 'bar', material: 'stone', channel: 1, tint: '#8a8070', a: [x, FT, RZ], b: [x, PY + 0.55, RZ], thick: 0.06, g: 30 })),
   { id: 'sp-ropes', kind: 'tubes', material: 'thread', channel: 2, paths: POSTS.slice(0, -1).filter((_, i) => i !== FENCE).map((x, i) => ropeTaut(x, POSTS[POSTS.indexOf(x) + 1])), thick: 0.03, g: 160 },
   { id: 'sp-ropeA', kind: 'tubes', material: 'thread', channel: 2, paths: [ropeTaut(POSTS[FENCE], POSTS[FENCE + 1])], thick: 0.03, g: 50, to: 1 },
-  { id: 'sp-ropeB', kind: 'tubes', material: 'thread', channel: 2, paths: [ropeSlack(POSTS[FENCE], POSTS[FENCE + 1])], thick: 0.03, g: 50, from: 1 },
+  { id: 'sp-ropeB', kind: 'tubes', smooth: SMOOTH_ROPE, material: 'thread', channel: 2, paths: [ropeSlack(POSTS[FENCE], POSTS[FENCE + 1])], thick: 0.03, g: 50, from: 1 },
   { id: 'sp-fence', kind: 'bar', material: 'wood', channel: 1, a: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, FT, RZ + 0.1], b: [(POSTS[FENCE] + POSTS[FENCE + 1]) / 2, PY + 1.0, RZ + 0.1], thick: 0.07, g: 30, from: 1 },
   // two walls with the same four corner inducers: the completed outline (thread) closes only on the smooth one
   ...Object.entries(WALLS).map(([k, c]) => ({ id: `sp-wall-${k}`, kind: 'slab', material: 'stone', channel: 1, tint: k === 'brick' ? '#9a4c36' : '#a8a196', pos: c, size: [2.6, 1.7, 0.08], g: 120, from: 2 })),

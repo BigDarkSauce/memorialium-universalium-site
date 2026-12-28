@@ -28,7 +28,7 @@ export const CS = Object.freeze({ X: -3.9, Z: 0.15, R: 0.42, H: 1.7, FOOT: 0.12 
 export const surfY = (lev, o = {}) => TOP + (o.foot ?? CS.FOOT) + 0.02 + Math.max(0, Math.min((o.H ?? CS.H) - 0.08, lev));
 /**
  * A cistern at x holding water `lev` deep: stone foot, hollow glass wall, stone coping with a pale lining, the water and its
- * surface. ticks [{ lev, say, ink }] on a wooden gauge post to its right (o.gx moves it). o.R, o.H, o.z.
+ * surface. ticks [{ lev, say, ink, dy }] (dy moves the word off its mark) on a wooden gauge post to its right (o.gx moves it). o.R, o.H, o.z.
  */
 export function cistern(id, x, lev, o = {}) {
   const z = o.z ?? CS.Z; const R = o.R ?? CS.R; const H = o.H ?? CS.H; const ft = o.foot ?? CS.FOOT; const y0 = TOP + ft; const w = 0.025;
@@ -44,7 +44,7 @@ export function cistern(id, x, lev, o = {}) {
     ...(ticks.length ? [
       { id: `${id}-gauge`, kind: 'bar', material: 'wood', channel: 1, tint: '#5a3c22', a: [gx, TOP, gz], b: [gx, y0 + H + 0.1, gz], thick: 0.035, g: 24, ...sh(o) },
       { id: `${id}-marks`, kind: 'tubes', material: 'chalk', channel: 1, straight: true, thick: 0.01, paths: ticks.map((k) => [[gx - 0.06, surfY(k.lev, o), gz + 0.03], [gx + 0.06, surfY(k.lev, o), gz + 0.03]]), g: 8 * ticks.length, ...sh(o) },
-      ...ticks.filter((k) => k.say).map((k, i) => txt(`${id}-tk${i}`, k.say, [gx + (o.gleft ? -0.12 : 0.14), surfY(k.lev, o) - 0.05, gz + 0.05], { h: o.th ?? 0.15, ink: k.ink ?? 'chalk', align: o.gleft ? 'right' : 'left', ...sh(o) })),
+      ...ticks.filter((k) => k.say).map((k, i) => txt(`${id}-tk${i}`, k.say, [gx + (o.gleft ? -0.12 : 0.14), surfY(k.lev, o) - 0.05 + (k.dy ?? 0), gz + 0.05], { h: o.th ?? 0.15, ink: k.ink ?? 'chalk', align: o.gleft ? 'right' : 'left', ...sh(o) })),
     ] : []),
   ];
 }

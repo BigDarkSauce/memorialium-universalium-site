@@ -75,7 +75,7 @@ const troughSet = set('tg', (l) => {
   return [
     floor('tg-floor'), ...trough('tg-tg', lv, { surf: true }), ...troughTap('tg-tap', EXC.at, N, b >= 2, l),
     ...(at !== null ? troughDrain('tg-dr', at, N, true, l) : []),
-    { id: 'tg-soma', kind: 'text', text: 'soma', pos: [tgX(0, N) - 0.2, TOP + 0.02, 0.62], height: 0.12, font: 'mono', material: 'chalk', channel: 3, g: 50 },
+    { id: 'tg-soma', kind: 'text', text: 'soma', pos: [tgX(0, N) - 0.2, TOP + 0.08, 0.62], height: 0.12, font: 'mono', material: 'chalk', channel: 3, g: 50 },
     ...plotBoard('tg'), baseLine('tg-base'),
     bars('tg-share', V.SHUNT.sharesV.map((s, i) => (b >= 3 && (b === 5 || i <= Math.max(0, k)) ? 1.5 * s : 0)), { thick: 0.16, g: 120, material: 'thread', tint: '#e0b04a' }),
     curve('tg-one', [[0, 1.5], [1, 1.5]], { straight: true, material: 'brass', thick: 0.006 }),

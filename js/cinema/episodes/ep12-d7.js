@@ -18,6 +18,8 @@ import { miu } from '../../core/geb/index.js';
 import { at, lab, set, board, cloud, trail, win, every } from './ep01-parts.js';
 import { stood, legs, pin, rod, bar, behind, byId, floated } from './ep12-stand-d.js';
 import { phonedPlay } from './ep07-stand.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_VINE = 'a vine grows in curves';
 
 const FLOOR = -1.9;
 // ---- the numbers ------------------------------------------------------------------------------------------------------
@@ -51,7 +53,7 @@ function vine(l) {
     ...board([0.5, 1.2, 0], ['DNA'], { h: 0.32, mat: 'iron', ink: 'gold', pad: 0.4, g: 100, from: 1 }),
     ...board([2.6, -0.1, 0], ['RNA'], { h: 0.32, mat: 'iron', ink: 'gold', pad: 0.4, g: 100, from: 1 }),
     ...board([0.5, -1.3, 0], ['protein'], { h: 0.32, mat: 'iron', ink: 'gold', pad: 0.4, g: 100, from: 1 }),
-    { kind: 'tubes', material: 'brass', channel: 2, paths: [[[1.33, 0.95, 0], [2.3, 0.3, 0]], [[2.3, -0.5, 0], [1.4, -1.1, 0]], [[-0.1, -0.91, 0], [-0.35, 0.1, 0], [-0.05, 0.81, 0]]], thick: 0.03, g: 120, from: 1 },
+    { kind: 'tubes', smooth: SMOOTH_VINE, material: 'brass', channel: 2, paths: [[[1.33, 0.95, 0], [2.3, 0.3, 0]], [[2.3, -0.5, 0], [1.4, -1.1, 0]], [[-0.1, -0.91, 0], [-0.35, 0.1, 0], [-0.05, 0.81, 0]]], thick: 0.03, g: 120, from: 1 },
     { kind: 'bar', material: 'chalk', channel: 2, a: [-3.9, FLOOR + 0.05, 1.0], b: [3.9, FLOOR + 0.05, 1.0], thick: 0.03, g: 60, from: 1, alpha: win(l, 22, 23) },
   ];
 }

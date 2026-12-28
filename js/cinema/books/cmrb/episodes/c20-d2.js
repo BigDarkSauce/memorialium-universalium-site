@@ -107,7 +107,7 @@ const episodic = set('em', (l) => {
   // the shadow sweeping the marks
   const sa = -Math.PI * (0.1 + 0.8 * clamp01((l - 2) / 20));
   // the shadow lies flat on the dial over the engraved marks, from just past the gnomon's foot outward (clear of its rod)
-  out.push({ id: 'em-sh-b', kind: 'band', material: 'iron', channel: 2, path: [0.45, 0.7, 0.95].map((u) => [SD[0] + u * Math.cos(sa), SD[1] + 0.05, SD[2] + u * Math.sin(sa)]), width: 0.05, g: 20 });
+  out.push({ id: 'em-sh-b', kind: 'band', material: 'iron', channel: 2, tint: '#1c1608', path: [0.45, 0.7, 0.95].map((u) => [SD[0] + u * Math.cos(sa), SD[1] + 0.05, SD[2] + u * Math.sin(sa)]), width: 0.05, flat: true, g: 20 });
   // the measuring chain: links whose lengths follow the same gradient (scaled)
   let x = 0.2; const links = [];
   pk.slice().reverse().forEach((p, k) => { const len = 0.12 + 0.5 * (Math.log(p) - lo) / (hi - lo); links.push([[x, FLOOR_Y + 0.08, 0.6], [x + len, FLOOR_Y + 0.08, 0.6]]); x += len + 0.06; void k; });

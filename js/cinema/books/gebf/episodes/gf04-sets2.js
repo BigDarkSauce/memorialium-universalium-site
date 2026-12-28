@@ -6,6 +6,8 @@
 import { set, lab, win, ease, txt, words, standingMill, floor, strike, strip, funnel, bowl, standingBoard, jar, chainLinks, key, door, tablet, litAt, afloat, post, plinth, CLEAR, MUD, FLOOR_Y } from './gf04-kit.js';
 import { trail } from '../../../episodes/ep01-parts.js';
 import * as V from './gf04-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'a bent pipe curves round';
 
 const mix = (a, b, u) => { const h = (s, i) => parseInt(s.slice(1 + 2 * i, 3 + 2 * i), 16); const c = [0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * Math.min(1, Math.max(0, u)))); return `#${c.map((x) => x.toString(16).padStart(2, '0')).join('')}`; };
 const quantize = (u) => Math.round(Math.min(1, Math.max(0, u)) * 8) / 8; // tints change in eight steps (a tint is a material state)
@@ -16,7 +18,7 @@ function rig(id, cx, tints, o = {}) {
   const pipes = bx.map((x) => [neck, [neck[0], 0.1, 0], [x, -0.3, 0], [x, by + 0.15, 0]]);
   return [
     ...funnel(`${id}-f`, [cx, 1.9, 0], 0.8),
-    { id: `${id}-p`, kind: 'tubes', material: 'brass', channel: 1, paths: pipes, thick: 0.05, g: 160 },
+    { id: `${id}-p`, kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', channel: 1, paths: pipes, thick: 0.05, g: 160 },
     ...bx.flatMap((x, i) => bowl(`${id}-b${i}`, [x, by, 0], { tint: tints[i] })),
     ...pipes.map((p, i) => ({ ...trail('water', p, { g: 120, k: 1.0 }), id: `${id}-w${i}`, ...(o.mudFrom !== undefined ? { to: o.mudFrom } : {}) })),
     ...(o.mudFrom !== undefined ? pipes.map((p, i) => ({ ...trail('earth', p, { g: 120, k: 0.8 }), id: `${id}-m${i}`, from: o.mudFrom })) : []),
@@ -56,7 +58,7 @@ const muddy = set('mu', (l) => {
     floor('mu-floor'),
     ...rig('mu', -2.6, tints, { mudFrom: 1 }),
     post('mu-mpp', [-0.3, 3.0, -0.1], { material: 'iron', thick: 0.06 }),
-    { id: 'mu-mp', kind: 'tubes', material: 'iron', channel: 1, paths: [pipe], thick: 0.06, g: 80, tint: '#5a4a38' },
+    { id: 'mu-mp', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'iron', channel: 1, paths: [pipe], thick: 0.06, g: 80, tint: '#5a4a38' },
     { ...trail('earth', pipe, { g: 140, k: 0.8 }), id: 'mu-mud' },
     ...afloat([
       ...strip('mu-r', [2.1, 2.55, 0.3], 'A → B,  B   ⊢   A', { h: 0.2, ink: 'rust' }),
@@ -102,7 +104,7 @@ const JAR = [-2.4, FLOOR_Y + 0.05, 0];
 const DROP0 = 4.6; const DROP = 0.75;
 const jarScene = set('ja', (l) => [
   floor('ja-floor'),
-  ...jar('ja-j', JAR, 0.95, 2.1),
+  ...jar('ja-j', JAR, 0.95, 2.1).map((p) => (p.material === 'glass' ? { ...p, behindGlass: 'the formulas the jar holds read through its clear wall' } : p)),
   ...V.LINDEN.set.map((f, i) => {
     const t0 = DROP0 + i * DROP; const u = ease((l - t0) / 0.7); const y = 2.7 + (JAR[1] + 0.3 + i * 0.27 - 2.7) * u;
     return { ...txt(f, [JAR[0], y, 0.1], { h: 0.2, ink: V.LINDEN_TAKEN[i] ? 'gold' : 'rust', alpha: win(l, t0 - 0.3, t0) }), id: `ja-f${i}`, grains: false };

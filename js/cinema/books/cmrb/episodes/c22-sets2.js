@@ -6,6 +6,8 @@
 import { set, lab, win, floor, FLOOR_Y, FT, plaqueOn, balanceHung, dialOn, toolScale, board, clamp, clamp01, flame, txt } from './c22-kit.js';
 import { flagPieces, START } from './c22-hold.js';
 import * as V from './c22-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_LEAF = 'leaves curl out from the crown';
 
 const { f2 } = V;
 
@@ -14,7 +16,7 @@ const { f2 } = V;
 // foot; a graft is a branch leaving section 1 sideways; a crown of tentacles marks a head.
 const SH_ = 0.42; const sy = (i) => FLOOR_Y + 0.1 + SH_ * (i + 0.5);
 const seg = (id, pos, tint, o) => ({ id, kind: 'slab', material: 'glass', channel: 2, tint, pos, size: [0.36, SH_ - 0.05, 0.36], g: 30, ...o });
-const crown = (id, at, dir, o) => ({ id, kind: 'tubes', material: 'leaf', channel: 3, paths: [-0.5, -0.17, 0.17, 0.5].map((a) => [at, [at[0] + dir[0] * 0.3 + a * dir[1] * 0.5, at[1] + dir[1] * 0.3 + a * dir[0] * 0.5, at[2]], [at[0] + dir[0] * 0.2 + a * dir[1] * 0.9, at[1] + dir[1] * 0.2 + a * dir[0] * 0.9, at[2] + 0.05]]), thick: 0.03, g: 40, ...o });
+const crown = (id, at, dir, o) => ({ id, kind: 'tubes', smooth: SMOOTH_LEAF, material: 'leaf', channel: 3, paths: [-0.5, -0.17, 0.17, 0.5].map((a) => [at, [at[0] + dir[0] * 0.3 + a * dir[1] * 0.5, at[1] + dir[1] * 0.3 + a * dir[0] * 0.5, at[2]], [at[0] + dir[0] * 0.2 + a * dir[1] * 0.9, at[1] + dir[1] * 0.2 + a * dir[0] * 0.9, at[2] + 0.05]]), thick: 0.03, g: 40, ...o });
 export const HX = [-4.4, -2.2, 0.0, 2.2, 4.4];
 const CASES = [
   { graft: [], hostHead: true, branchHead: false, name: 'cut: regrows' },

@@ -67,7 +67,7 @@ const chargingSet = set('ch', (l) => {
   const wpts = range(61).map((i) => { const tt = (50 * i) / 60; return [i / 60, 0.1 + 1.4 * M.rc(tt, { tau: 2 * V.TAU })]; });
   return [
     floor('ch-floor'),
-    ...cistern('ch-a', NAR, a, { R: RN, ticks: [{ lev: 0.15 + FULL, say: 'RI' }], gx: -(RN + 0.25), gleft: true }),
+    ...cistern('ch-a', NAR, a, { R: RN, ticks: [{ lev: 0.15 + FULL, say: 'RI' }], gx: -(RN + 0.16), gz: 0.22, gleft: true }),
     ...cistern('ch-b', WID, w, { R: RW }),
     ...tap('ch-tap', -5.4, NAR, CS.Z, CS.H + 0.1, 0.6, surfY(a), l),
     { id: 'ch-pipe2', kind: 'bar', material: 'brass', channel: 1, a: [NAR + 0.06, py, CS.Z], b: [WID, py, CS.Z], thick: 0.035, g: 20 },

@@ -18,6 +18,9 @@
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
 import { phonedPlay, stood, holdUp, under, rod, bounds } from './ep09-stand-e.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ARROW = 'arrows arc round the cycle';
+const SMOOTH_THREAD = 'a thread arcs between two links';
 
 export const ANCHORS = Object.freeze({
   domain: 'Gallery and workshop',
@@ -194,7 +197,7 @@ const describeSet = {
       { id: 'bigpane2', kind: 'slab', material: 'glass', channel: 2, pos: [BIGBOX[0], BIGBOX[1], -0.04], size: [3.4, 3.4, 0.06], g: 200 },
       { id: 'bigchalk2', kind: 'tubes', material: 'chalk', channel: 1, straight: true, paths: drawings(() => BIGBOX, 1.5, FOCUS), thick: 0.035, g: 600 },
       ...CYCLE.flatMap((w, k) => plate(`c${k}`, w, CYC(k), { height: 0.26, pad: 0.14, alpha: local > 17.0 + k * 0.6 ? 1 : 0.4 })),
-      { id: 'arrows', kind: 'tubes', material: 'brass', channel: 1, paths: [0, 1, 2, 3].map((k) => { const a = CYC(k); const b = CYC((k + 1) % 4); const m = [(a[0] + b[0]) / 2 + (a[0] + b[0] - 5.2) * 0.35, (a[1] + b[1]) / 2 + (a[1] + b[1] - 0.4) * 0.35, 0.1]; return [[a[0] * 0.85 + b[0] * 0.15, a[1] * 0.85 + b[1] * 0.15, 0.1], m, [a[0] * 0.15 + b[0] * 0.85, a[1] * 0.15 + b[1] * 0.85, 0.1]]; }), thick: 0.03, g: 240 },
+      { id: 'arrows', kind: 'tubes', smooth: SMOOTH_ARROW, material: 'brass', channel: 1, paths: [0, 1, 2, 3].map((k) => { const a = CYC(k); const b = CYC((k + 1) % 4); const m = [(a[0] + b[0]) / 2 + (a[0] + b[0] - 5.2) * 0.35, (a[1] + b[1]) / 2 + (a[1] + b[1] - 0.4) * 0.35, 0.1]; return [[a[0] * 0.85 + b[0] * 0.15, a[1] * 0.85 + b[1] * 0.15, 0.1], m, [a[0] * 0.15 + b[0] * 0.85, a[1] * 0.15 + b[1] * 0.85, 0.1]]; }), thick: 0.03, g: 240 },
     ], 1, Infinity),
   ],
   labels: (local, end) => [
@@ -225,7 +228,7 @@ const mouldSet = {
         { id: 'pins', kind: 'spheres', material: 'brass', channel: 3, points: Object.keys(NODES).map(nodeAt), radius: 0.09, g: 160 },
         { id: 'threads', kind: 'tubes', material: 'thread', channel: 1, straight: true, paths: SHOWN_LINKS.map((l) => [nodeAt(l[1]), nodeAt(l[3])]), thick: 0.012, g: 300 },
         { id: 'taut', kind: 'tubes', material: 'thread', channel: 1, tint: '#ffd36b', straight: true, paths: SHOWN_LINKS.filter((l) => pull(l[0]) > 0.5 || (local > 17 && l[0] === 'l14')).map((l) => [nodeAt(l[1]), nodeAt(l[3])]).concat([[[-5, -3, -2], [-5, -3, -2.1]]]), thick: 0.03, g: 100 },
-        { id: 'linklink', kind: 'tubes', material: 'thread', channel: 1, tint: '#7fe0cf', paths: [[mid('l14'), [2.6, 0.95, -0.1], mid('l15')]], thick: 0.014, g: 60 },
+        { id: 'linklink', kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 1, tint: '#7fe0cf', paths: [[mid('l14'), [2.6, 0.95, -0.1], mid('l15')]], thick: 0.014, g: 60 },
         { id: 'tokC', kind: 'spheres', material: 'glass', channel: 3, tint: '#8fc8ff', points: [[SLOT_X[0], -0.85, 0.35]], radius: 0.14, g: 40 },
         { id: 'tokIn', kind: 'spheres', material: 'glass', channel: 3, tint: '#ffd36b', points: (three ? tokens(s.inside, SLOT_X[1]) : tokens([...s.inside, ...s.outside], SLOT_X[1])).concat([[-6, -3, -2]]), radius: 0.11, g: 40 },
         { id: 'tokOut', kind: 'spheres', material: 'glass', channel: 3, tint: '#e0a070', points: (three ? tokens(s.outside, SLOT_X[2]) : []).concat([[-6, -3, -2]]), radius: 0.11, g: 40 },

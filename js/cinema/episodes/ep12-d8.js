@@ -16,6 +16,8 @@ import { codon, indexOf as codonIndex, fold, unfold, translate, backTranslate, r
 import { at, lab, set, board, tiles, cloud, trail, win, every } from './ep01-parts.js';
 import { stood, legs, pin, rod, bar, behind, byId, floated } from './ep12-stand-d.js';
 import { phonedPlay } from './ep07-stand.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_CORD = 'a heavy cord sags';
 
 const FLOOR = -1.9;
 // ---- the numbers ------------------------------------------------------------------------------------------------------
@@ -37,7 +39,7 @@ function cord(l) {
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, FLOOR - 0.15, 0], size: [8.4, 0.3, 2.6], g: 240 },
     ...board([0, 1.75, 0], ['koan → messenger → string'], { h: 0.26, mat: 'iron', ink: 'gold', pad: 0.4, g: 140 }),
     ...TRIPS.flatMap((t, i) => tiles([-2.6 + i * 1.3, 0.85, 0], t, { size: 0.36, gapX: 0.03, mat: 'stone', ink: i < k ? 'gold' : 'chalk', g: 24, to: 1 })),
-    { id: 'cord', kind: 'tubes', material: 'thread', channel: 2, paths: [k ? pts : [CORD0, [CORD0[0] + 0.95, CORD0[1], 0]]], thick: 0.08, g: 200, to: 1 },
+    { id: 'cord', kind: 'tubes', smooth: SMOOTH_CORD, material: 'thread', channel: 2, paths: [k ? pts : [CORD0, [CORD0[0] + 0.95, CORD0[1], 0]]], thick: 0.08, g: 200, to: 1 },
     { kind: 'spheres', material: 'brass', channel: 2, points: [[-2.6 + Math.min(k, 4) * 1.3, 0.35, 0.2]], radius: 0.1, g: 30, to: 1 },
     // against the arrow: tags over the master's name
     ...tiles([-2.2, -0.2, 0], 'TUTOR', { size: 0.5, mat: 'stone', ink: 'gold', g: 40, from: 1 }),

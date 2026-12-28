@@ -13,6 +13,8 @@ import { godel } from '../../core/geb/index.js';
 import { STRINGS, isNumeralNumber, isNumeralString } from './ep13-d7.js';
 import { makeDive, P, every, at, fade, span } from './ep13-kit.js';
 import { bar, post, phonedPlay } from './ep13-stand-i.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ARROW = 'arrows arc between the stations';
 
 // ---- computed --------------------------------------------------------------------------------------------------
 /** Double knotting is double negation: <~~x ⇔ x> in both rows. */
@@ -84,7 +86,7 @@ const dogmaSet = [
   { id: 'small', kind: 'spheres', material: 'stone', points: SMALL, radius: 0.2, n: 300 },
   { id: 'apart', kind: 'slab', material: 'stone', pos: [0.6, -1.3, 0.6], rot: [0, -0.2, 0], size: [1.9, 1.2, 0.3], n: 400, tint: '#c8c0b4' },
   { id: 'apartt', kind: 'text', text: 'G', pos: [0.62, -1.3, 0.98], rot: [0, -0.2, 0], height: 0.7, font: 'serif', material: 'gold', channel: 3, n: 200 },
-  { id: 'arrows', float: 'a diagram of the Central Dogma: arrows of reference, not things in the room', kind: 'tubes', material: 'brass', paths: [[[-2.6, 1.4, 0], [-1.2, 2.3, 0], [0.2, 1.4, 0]], [[0.6, 1.4, 0], [2.0, 2.3, 0], [3.4, 1.4, 0]], [[3.2, 1.0, 0], [0.4, 0.2, 0.6], [-2.4, 1.0, 0]]], thick: 0.05, n: 600 },
+  { id: 'arrows', float: 'a diagram of the Central Dogma: arrows of reference, not things in the room', kind: 'tubes', smooth: SMOOTH_ARROW, material: 'brass', paths: [[[-2.6, 1.4, 0], [-1.2, 2.3, 0], [0.2, 1.4, 0]], [[0.6, 1.4, 0], [2.0, 2.3, 0], [3.4, 1.4, 0]], [[3.2, 1.0, 0], [0.4, 0.2, 0.6], [-2.4, 1.0, 0]]], thick: 0.05, n: 600 },
   ...[['TNT', -2.9], ['numbers', 0.4], ['meta-TNT', 3.7]].map(([t, x], i) => ({ id: `w${i}`, kind: 'text', text: t, pos: [x, 1.0, 0.1], height: 0.4, font: 'serif', material: 'chalk', channel: 3, n: 300 })),
 ];
 

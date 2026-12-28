@@ -12,6 +12,8 @@ import { G, A } from '../palettes/kit.js';
 import { set, lab, win, floor, FLOOR_Y, FT, board, strikeOn, boardBehind, rod, easel, curve, trace, flagSheet, bars, cam, shots, clamp, clamp01, flame, cloud, phonedPlay } from './c22-kit.js';
 import * as V from './c22-values.js';
 import { PROOFS as ALL } from './c22-rigor.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_STALK = 'pods hang on curved stalks';
 
 const { f3, f2, f0 } = V;
 const shares3 = V.RATIO3.theta.map(f2).join(', ');
@@ -173,7 +175,7 @@ const gastrula = set('bg', (l) => {
     ...CRADLE.flatMap(([x, y], i) => rod(`bg-cradle${i}`, [x, y, 0])),
     { id: 'bg-ball-cells', kind: 'spheres', material: 'glass', channel: 3, radius: 0.13, points: cells.map(([x, y]) => [x, y, 0.1]), g: 30 },
     { id: 'bg-ball-posts', kind: 'bar', material: 'wood', channel: 2, a: [POSTS[0][0], POSTS[0][1], 0.1], b: [POSTS[4][0], POSTS[4][1] + 0.05, 0.1], thick: 0.06, g: 40 },
-    { id: 'bg-ball-pods', kind: 'tubes', material: 'leaf', channel: 2, paths: cells.flatMap(([x, y], i) => POSTS.filter((_, j) => (i + j) % 2 === 0 || STICKY[j] > 0.5).map(([px, py]) => [[x, y, 0.1], [x + (px - x) * 0.5, y + (py - y) * 0.5 * reach + 0.1, 0.15], [x + (px - x) * reach, y + (py - y) * reach * (1 - 0.6 * contract), 0.1]])), thick: 0.02, g: 160, from: 1 },
+    { id: 'bg-ball-pods', kind: 'tubes', smooth: SMOOTH_STALK, material: 'leaf', channel: 2, paths: cells.flatMap(([x, y], i) => POSTS.filter((_, j) => (i + j) % 2 === 0 || STICKY[j] > 0.5).map(([px, py]) => [[x, y, 0.1], [x + (px - x) * 0.5, y + (py - y) * 0.5 * reach + 0.1, 0.15], [x + (px - x) * reach, y + (py - y) * reach * (1 - 0.6 * contract), 0.1]])), thick: 0.02, g: 160, from: 1 },
     { id: 'bg-honey', ...cloud('honey', [BC[0], POSTS[2][1], 0.2], [0.5, 0.25, 0.2], { g: 120, from: 1 }) },
     ...boardBehind('bg-chart', { x: [0.65, 4.95], y: [-1.75, 0.65], z: 0.0, from: 4 }),
     { id: 'bg-chart-ax', kind: 'bar', material: 'iron', channel: 1, a: [tx(0), ty(0), GZ], b: [tx(40), ty(0), GZ], thick: 0.02, g: 20, from: 4 },

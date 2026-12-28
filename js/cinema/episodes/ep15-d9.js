@@ -10,6 +10,8 @@ import { solidity } from '../../core/cinema/bodies.js';
 import { GAMES, tally, addWithDrops, whichDrops, binomialTail, zScore, respond, converse } from '../../core/geb/imitation-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, part, P, L } from './ep15-kit.js';
 import { rod, strut, stood, floated, phoned } from './ep15-stand-l.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'bent tubes curve round';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -63,7 +65,7 @@ const rooms = {
     return [
       { id: 'floor', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: [-0.4, -1.55, 0.2], size: [7.4, 0.1, 4.2], grains: 600 },
       ...wall('A', 'a'), ...wall('B', 'b'), ...wall('C', 'c').map((w) => ({ ...w, pos: X(w.pos, 0, 0, 0) })),
-      { id: 'tubes', kind: 'tubes', material: 'brass', channel: 2, solid: s, paths: [tube('A'), tube('B')], thick: 0.07, grains: 400 },
+      { id: 'tubes', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', channel: 2, solid: s, paths: [tube('A'), tube('B')], thick: 0.07, grains: 400 },
       { id: 'capsules', kind: 'spheres', material: 'brass', channel: 2, solid: s * fade(local, 4.0, 4.6), radius: 0.12, points: [capsule('A', 0), capsule('B', 0.5)], tint: '#f0deb5', grains: 0 },
       { id: 'man', kind: 'spheres', material: 'stone', channel: 2, solid: s * (machineIn ? 1 - ease((local - 15.8) / 0.8) : 1), radius: 0.25, points: [X(ROOM.A, 0, 0.1, 0)], tint: '#d8b48c', grains: 60 },
       { id: 'mech', kind: 'gear', material: 'brass', channel: 2, solid: s * (machineIn ? ease((local - 15.8) / 0.8) : 0), pos: X(ROOM.A, 0, 0.3, 0), radius: 0.4, teeth: 10, angle: local * 1.5, thick: 0.14, grains: 0 },

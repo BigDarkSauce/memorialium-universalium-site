@@ -16,6 +16,8 @@
 import { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, board, BZ, FL } from './rf10-kit.js';
 import { hearth, glassBowl, marble } from './rf08-kit.js';
 import { ringOfFires, HEARTHS, gauge } from './rf09-kit.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PLOT = 'a plotted wire joins its points smoothly';
 
 export { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, board, BZ, FL, hearth, glassBowl, marble, ringOfFires, HEARTHS, gauge };
 
@@ -111,7 +113,7 @@ export function plane(id, p, o = {}) {
   ];
 }
 /** A brass (or chalk, or gold) wire along plane points. */
-export const wire = (id, p, pts, o = {}) => ({ id, float: FL, kind: 'tubes', material: o.material ?? 'brass', channel: o.channel ?? 2, tint: o.tint, paths: (Array.isArray(pts[0][0]) ? pts : [pts]).map((q) => q.map(([x, y]) => pP(p, x, y, o.h ?? 0.02))).filter((q) => q.length > 1), thick: o.thick ?? 0.012, g: o.g ?? 80, ...sh(o) });
+export const wire = (id, p, pts, o = {}) => ({ id, float: FL, kind: 'tubes', smooth: SMOOTH_PLOT, material: o.material ?? 'brass', channel: o.channel ?? 2, tint: o.tint, paths: (Array.isArray(pts[0][0]) ? pts : [pts]).map((q) => q.map(([x, y]) => pP(p, x, y, o.h ?? 0.02))).filter((q) => q.length > 1), thick: o.thick ?? 0.012, g: o.g ?? 80, ...sh(o) });
 /** Gold beads on plane points. */
 export const beads = (id, p, pts, o = {}) => ({ id, float: FL, kind: 'spheres', material: o.material ?? 'gold', channel: 3, points: pts.map(([x, y]) => pP(p, x, y, 0.04)), radius: o.r ?? 0.04, g: 20, ...sh(o) });
 /** A circle of radius r in the plane (n points). */

@@ -13,6 +13,9 @@ import { glyphPoints } from '../glyphs.js';
 import { makeKit, fade, textBody } from './ep10-kit.js';
 import { phonedPlay, rodDown, peg, legsUnder } from './ep10-stand-c.js';
 import { GAUGE, sumOf, fires, BRANCHES, arrivals, maxRate, outputs, COUNTS, veinTree, overlay, WORM, LEAF, DEPTH, eyes, eyeConfusions } from '../../core/geb/neuron-cinema.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'bent pipes curve round';
+const SMOOTH_NERVE = 'nerves run in curves';
 
 // ---- the bucket ---------------------------------------------------------------------------------------------------
 const BUCKET = Object.freeze([0, 0.9, 0]);
@@ -209,7 +212,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
       // the bucket tips about its rim's front-to-back line; one thin post behind holds that line
       out.push(rodDown('bucket-post', [BUCKET[0], BUCKET[1] + 0.5, -0.69], { channel: 1, solid: all() }));
       for (let k = 0; k < 8; k += 1) { const g = GUTTER(k); out.push({ id: `g${k}`, kind: 'bar', material: GAUGE.EXC.includes(k) ? 'brass' : 'iron', channel: 2, solid: all(), a: g[0], b: g[1], thick: 0.05 }, rodDown(`g${k}-post`, [g[0][0], g[0][1], -0.07], { channel: 2, solid: all() })); }
-      if (local >= 21.2) out.push({ id: 'pipes', kind: 'tubes', material: 'brass', channel: 3, solid: solidity(local, 23.0, scene.dur + 0.05), paths: [0, 1, 2].map(PIPE), thick: 0.05 });
+      if (local >= 21.2) out.push({ id: 'pipes', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', channel: 3, solid: solidity(local, 23.0, scene.dur + 0.05), paths: [0, 1, 2].map(PIPE), thick: 0.05 });
       if (local >= 21.2) for (let k = 0; k < 3; k += 1) out.push({ id: `cup${k}`, kind: 'bowl', material: 'brass', channel: 3, solid: solidity(local, 23.0, scene.dur + 0.05), pos: [CUP(k)[0], CUP(k)[1] + 0.25, 0], radius: 0.32, depth: 0.25 }, rodDown(`cup${k}-leg`, [CUP(k)[0], CUP(k)[1] - 0.01, 0], { channel: 3, solid: solidity(local, 23.0, scene.dur + 0.05) }));
     }
     if (sid === 'glia') {
@@ -235,7 +238,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
     if (sid === 'eyes') {
       const late = local >= 11; const s = late ? solidity(local, 13.4, scene.dur + 0.05) : solidity(local, 3.8, 11.05);
       out.push({ id: 'eyeballs', kind: 'spheres', material: 'glass', channel: 1, solid: all(), points: EYE, radius: 0.5 }, rodDown('eyeballs-post', [EYE[1][0], EYE[1][1] - 0.49, 0], { channel: 1, solid: all() }));
-      out.push({ id: `nerves${late}`, kind: 'tubes', material: 'thread', channel: 2, solid: s, paths: eyePaths(late ? 'late' : 'early'), thick: 0.045 });
+      out.push({ id: `nerves${late}`, kind: 'tubes', smooth: SMOOTH_NERVE, material: 'thread', channel: 2, solid: s, paths: eyePaths(late ? 'late' : 'early'), thick: 0.045 });
       out.push({ id: 'cortex', kind: 'spheres', material: 'gold', channel: 3, solid: all(), points: [[3.9, 0.4, 0]], radius: 0.35 }, rodDown('cortex-post', [3.9, 0.06, 0], { channel: 3, solid: all() }));
       out.push({ id: 'knot', kind: 'spheres', material: 'brass', channel: 2, solid: s, points: [[MERGE_X[late ? 'late' : 'early'], 0.4, 0]], radius: 0.14 });
     }

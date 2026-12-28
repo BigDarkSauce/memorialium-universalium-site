@@ -81,7 +81,7 @@ const bWire = (id, pts, o = {}) => ({ id, float: FL, kind: 'tubes', material: o.
 const brusBoard = (id) => [
   ...bd(`${id}-bd`, PL.cx, PL.w, PL.h),
   { id: `${id}-axes`, float: FL, kind: 'tubes', material: 'chalk', channel: 1, straight: true, paths: [[bP(0, 0.7), bP(3.9, 0.7)], [bP(0.15, 0.6), bP(0.15, 4.9)]], thick: 0.006, g: 30 },
-  txt(`${id}-ax`, 'x', [bP(3.8, 0.7)[0], bP(3.8, 0.7)[1] - 0.22, BZ + 0.15], { h: 0.17, ink: 'chalk', align: 'left' }),
+  txt(`${id}-ax`, 'x', [bP(3.9, 0.7)[0] + 0.03, bP(3.9, 0.7)[1] - 0.03, BZ + 0.15], { h: 0.17, ink: 'chalk', align: 'left' }),
   txt(`${id}-ay`, 'y', [bP(0.15, 4.8)[0] + 0.06, bP(0.15, 4.8)[1] - 0.06, BZ + 0.15], { h: 0.17, ink: 'chalk', align: 'left' }),
 ];
 const brusselatorSet = set('br', (l) => {

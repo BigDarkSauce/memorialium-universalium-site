@@ -10,6 +10,8 @@ import { readout, performedBy } from '../../../../core/cmrb/c03-readout.js';
 import { set, lab, win, f, txt, standSlate as slate, column, jar, curve, clamp01, floor, chalkBoard, pedestal, mercuryJar, FLOOR_TOP } from './c03-kit.js';
 import { cistern } from './c04-parts.js';
 import { P, THETA } from './c03-sets.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_LEAF = 'a leaf curves from its stem';
 
 // ---- window: the shift property on a log ruler -----------------------------------------------------------------------------
 export const KX = (K) => -3.9 + (K + 2.3) * 0.85;
@@ -122,7 +124,7 @@ const gardens = set('gd', (l) => {
     for (let j = 0; j < 5; j += 1) {
       const top = GY + 0.04 + GH * hs[b][j]; const px = plantX(b, j);
       out.push({ id: `gd-p${b}${j}-stem`, kind: 'bar', material: 'root', channel: 1, a: [px, SOIL_TOP, 0], b: [px, Math.max(top, SOIL_TOP + 0.03), 0], thick: 0.028, g: 24 });
-      out.push({ id: `gd-p${b}${j}-leaf`, kind: 'tubes', material: 'leaf', channel: 2, paths: LEAF, pos: [px, Math.max(top, SOIL_TOP + 0.03), 0.02], thick: 0.03, g: 24 });
+      out.push({ id: `gd-p${b}${j}-leaf`, kind: 'tubes', smooth: SMOOTH_LEAF, material: 'leaf', channel: 2, paths: LEAF, pos: [px, Math.max(top, SOIL_TOP + 0.03), 0.02], thick: 0.03, g: 24 });
     }
   });
   const prof = (beds, from, to, delay, k) => beds.map((bed, b) => ({ id: `gd-prof${k}${b}`, kind: 'band', material: 'brass', channel: 2, width: 0.05, float: 'the stored pattern drawn as a line over its bed, not an object', path: runOf(bed).x.map((v, j) => [plantX(b, j), GY + 0.04 + GH * v + 0.08, 0.25]), from, to, delay, g: 60 }));

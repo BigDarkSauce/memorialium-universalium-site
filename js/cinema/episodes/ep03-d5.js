@@ -13,6 +13,8 @@ import { FIGURES, DICT_A, DICT_B, verdict, pieces, normal, wordPixels, clearShif
 import { makeDive, indexOf, part, P, fail, textWidth, FLOOR } from '../dive-kit.js';
 import { set, lab, at, cloud, trail } from './ep01-parts.js';
 import { pixelSlabs } from './ep03-parts.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROOT = 'roots grow in curves';
 
 const up = (l, a, b) => span(l, a, b);
 /** Ids by object (scene-thing-part), so scene-check sees each moving thing on its own. */
@@ -184,7 +186,7 @@ const SETS = {
       { kind: 'band', material: 'chalk', channel: 2, path: rect(-3.55, -2.0, 3.8, 2.0, LAND_Y), width: 0.03, g: 100 },
       { kind: 'band', material: 'chalk', channel: 2, path: rect(-3.4, -1.85, 3.65, 1.85, LAND_Y), width: 0.025, g: 100 },
       { id: 'rt-tree-trunk', kind: 'bar', material: 'root', channel: 2, a: [-2.7, LAND_Y - 0.01, 0], b: [-2.7, LAND_Y + 0.5, 0], thick: 0.09, from: 1, g: 60 },
-      { id: 'rt-tree-roots', kind: 'tubes', material: 'root', channel: 2, paths: ROOTS, thick: 0.034, from: 1, g: 700 },
+      { id: 'rt-tree-roots', kind: 'tubes', smooth: SMOOTH_ROOT, material: 'root', channel: 2, paths: ROOTS, thick: 0.034, from: 1, g: 700 },
       { kind: 'spheres', material: 'gold', channel: 3, points: [SEED], radius: 0.09, g: 60 },
       { kind: 'text', text: 'q', font: 'mono', height: 0.26, material: 'gold', channel: 3, pos: [SEED[0], SEED[1] + 0.3, SEED[2]], g: 120, alpha: down(l, 31.4, 32.0) },
       cloud('light', mirror(SEED), [0.16, 0.06, 0.16], { g: 220, k: 1.3 }),

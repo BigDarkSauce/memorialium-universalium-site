@@ -17,6 +17,8 @@ import {
 } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, P, every, at, fade, span, textWidth } from './ep13-kit.js';
 import { iron, down, legs, phonedPlay } from './ep13-stand-g.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_BRANCH = 'branches grow in curves';
 
 // ---- the numbers the film shows (computed) -------------------------------------------------------------------------
 const AQ0 = aqFormula('a=S0'); const AQN = aqFormula('~a=S0');
@@ -135,7 +137,7 @@ const readSet = [
   ...[-2.4, 2.6].flatMap((x, k) => legs(`reading-slates${k}`, { channel: 1, pos: [x, -0.8, 0], size: [4.5, 0.82, 0.12] })),
 ];
 const familySet = [
-  { id: 'tree', kind: 'tubes', material: 'root', paths: [[[0, -2.0, 0], [0, -0.9, 0.1], [-1.6, 0.2, 0], [-2.4, 0.5, 0]], [[0, -0.9, 0.1], [1.6, 0.2, 0], [2.4, 0.5, 0]]], thick: 0.09, n: 900 },
+  { id: 'tree', kind: 'tubes', smooth: SMOOTH_BRANCH, material: 'root', paths: [[[0, -2.0, 0], [0, -0.9, 0.1], [-1.6, 0.2, 0], [-2.4, 0.5, 0]], [[0, -0.9, 0.1], [1.6, 0.2, 0], [2.4, 0.5, 0]]], thick: 0.09, n: 900 },
   { id: 'nu', kind: 'disc', material: 'stone', pos: [-2.4, 1.35, 0], radius: 0.75, thick: 0.18, n: 500 },
   { id: 'nut', kind: 'text', text: 'uncle', pos: [-2.4, 1.35, 0.18], height: 0.34, font: 'serif', material: 'chalk', channel: 3, n: 300 },
   { id: 'ng', kind: 'disc', material: 'stone', pos: [2.4, 1.35, 0], radius: 0.75, thick: 0.18, n: 500 },

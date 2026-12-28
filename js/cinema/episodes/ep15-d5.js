@@ -12,6 +12,9 @@ import { colony, shortShare, firing, NEURONS } from '../../core/geb/minds-cinema
 import { multiplySteps, soup, divergence, WORLD, reach } from '../../core/geb/church-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, part, P, L } from './ep15-kit.js';
 import { rod, down, floated, phoned } from './ep15-stand-j.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a thread arcs between two links';
+const SMOOTH_ROOT = 'branches and roots grow in curves';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -136,7 +139,7 @@ const chain = {
       ...[xs[0], xs[4]].map((x, q) => down(`chain-maze-leg${q}`, [x, ys[0], 0], { channel: 1, solid: s })),
       ...['7', 'prime', 'two factors'].map((w, i) => textProp(`n${i}`, w, X(MAZE, -0.9 + i * 0.9, 0.9 - i * 0.9, 0.1), { height: 0.24, font: 'serif', material: 'gold', channel: 3, solid: s })),
       ...order.map((w, i) => textProp(`c${i}`, w, CHAIN[w], { height: 0.3, font: 'serif', material: 'chalk', channel: 3, solid: s * (i < shown ? fade(local, 5.4 + i, 6.0 + i) : 0) })),
-      ...WORLD.links.filter(([a]) => CHAIN[a]).map(([a, b], i) => floated({ id: `link${i}`, kind: 'tubes', material: 'thread', channel: 2, solid: s * (order.indexOf(b) < shown ? fade(local, 5.4 + order.indexOf(b), 6.0 + order.indexOf(b)) : 0), paths: [[X(CHAIN[a], 0, -0.2, 0), X(vlerp(CHAIN[a], CHAIN[b], 0.5), 0.2, 0, 0.2), X(CHAIN[b], 0, 0.2, 0)]], thick: 0.025, grains: 80 }, 'a drawn chain: threads link the words of the everyday chain, which hang as words')),
+      ...WORLD.links.filter(([a]) => CHAIN[a]).map(([a, b], i) => floated({ id: `link${i}`, kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 2, solid: s * (order.indexOf(b) < shown ? fade(local, 5.4 + order.indexOf(b), 6.0 + order.indexOf(b)) : 0), paths: [[X(CHAIN[a], 0, -0.2, 0), X(vlerp(CHAIN[a], CHAIN[b], 0.5), 0.2, 0, 0.2), X(CHAIN[b], 0, 0.2, 0)]], thick: 0.025, grains: 80 }, 'a drawn chain: threads link the words of the everyday chain, which hang as words')),
     ];
   },
   labels(local) {
@@ -170,9 +173,9 @@ const roots = {
     return [
       { id: 'ground', kind: 'slab', material: 'stone', channel: 1, solid: s * 0.8, pos: X(TREE, 1.6, -0.05, 0), size: [9.5, 0.08, 2.0], grains: 400 },
       { id: 'trunk', kind: 'bar', material: 'root', channel: 1, solid: s, a: TREE, b: X(TREE, 0, 1.5, 0), thick: 0.16, grains: 200 },
-      { id: 'branches', kind: 'tubes', material: 'root', channel: 1, solid: s, paths: BRANCHES, thick: 0.05, grains: 300 },
+      { id: 'branches', kind: 'tubes', smooth: SMOOTH_ROOT, material: 'root', channel: 1, solid: s, paths: BRANCHES, thick: 0.05, grains: 300 },
       { id: 'crown', kind: 'cloud', material: 'leaf', grains: 900, glow: 0.9, at: (j, g) => { const r = 1.25 * Math.cbrt(g(1)); const a = g(2) * 6.283; const z = g(3) * 2 - 1; const q = Math.sqrt(1 - z * z); return X(TREE, r * q * Math.cos(a) * 1.2, 2.35 + r * z * 0.6, r * q * Math.sin(a) * 0.6); } },
-      ...ROOTS.map((p, i) => ({ id: `root${i}`, kind: 'tubes', material: 'root', channel: 2, solid: s, paths: [p], thick: 0.04, tint: shade('#9a7650', 0.7 + 0.9 * Math.max(0, Math.sin(local * 2.2 - i * 0.7))), grains: 70 })),
+      ...ROOTS.map((p, i) => ({ id: `root${i}`, kind: 'tubes', smooth: SMOOTH_ROOT, material: 'root', channel: 2, solid: s, paths: [p], thick: 0.04, tint: shade('#9a7650', 0.7 + 0.9 * Math.max(0, Math.sin(local * 2.2 - i * 0.7))), grains: 70 })),
       ...[0, 1].map((i) => ({ id: `abr${i}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a: [AB.x - AB.w / 2, AB.y + 0.6 - i * 2.1, 0], b: [AB.x + AB.w / 2, AB.y + 0.6 - i * 2.1, 0], thick: 0.05, grains: 80 })),
       ...DIGITS.map((d, w) => ({ id: `wire${w}`, kind: 'bar', material: 'brass', channel: 2, solid: s, a: [AB.x - AB.w / 2 + 0.2 + w * (AB.w - 0.4) / (DIGITS.length - 1), AB.y + 0.55, 0], b: [AB.x - AB.w / 2 + 0.2 + w * (AB.w - 0.4) / (DIGITS.length - 1), AB.y - 1.45, 0], thick: 0.012, grains: 30 })),
       { id: 'beads', kind: 'spheres', material: 'glass', channel: 3, solid: s, radius: 0.1, points: DIGITS.flatMap((d, w) => Array.from({ length: d }, (_, q) => [AB.x - AB.w / 2 + 0.2 + w * (AB.w - 0.4) / (DIGITS.length - 1), AB.y + 0.45 - q * 0.21, 0])), grains: 400 },

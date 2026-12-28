@@ -16,6 +16,8 @@ import { easel } from './c09-kit.js';
 import { A, G } from '../palettes/kit.js';
 import * as C from '../../../../core/cmrb/c05-surface.js';
 import { f2, f3, FRAGS, FRAGS_MOVED, VEINS, EDGE, MEND, mendTotal, KAN } from './c05-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_GLAZE = 'glaze runs along curved seams';
 
 const grid = (...axes) => axes.reduce((acc, ax) => acc.flatMap((c) => ax.map((v) => [...c, v])), [[]]);
 
@@ -109,7 +111,7 @@ const realSet = set('ri', (l) => {
   [-3.5, 3.5].forEach((x, k) => out.push({ id: `ri-shelf-leg${'LR'[k]}`, kind: 'slab', material: 'stone', channel: 1, tint: '#4a4440', pos: [x, (FLOOR_TOP - 0.37) / 2, -0.45], size: [0.3, -0.37 - FLOOR_TOP, 0.6], g: 30 }));
   BOWL.forEach((c, i) => out.push({ id: `ri-bowl${i}`, kind: 'lens', material: 'glass', channel: 3, tint: '#f4f2ee', pos: c, rot: [0.35, 0, 0], radius: 0.95, thick: 0.45, g: 180 }));
   seams(BOWL[1], MEND.gold).forEach((path, i) => out.push({ id: `ri-gold${i}`, kind: 'band', material: 'gold', channel: 2, path, width: 0.05, twist: 0, g: 40 }));
-  out.push({ id: 'ri-glaze', kind: 'tubes', material: 'chalk', channel: 2, tint: '#cfe9ff', paths: seams(BOWL[0], MEND.glaze), thick: 0.02, g: 90, from: 1, alpha: win(l, 5.4, 6.4, 9.4, 10.4) });
+  out.push({ id: 'ri-glaze', kind: 'tubes', smooth: SMOOTH_GLAZE, material: 'chalk', channel: 2, tint: '#cfe9ff', paths: seams(BOWL[0], MEND.glaze), thick: 0.02, g: 90, from: 1, alpha: win(l, 5.4, 6.4, 9.4, 10.4) });
   out.push({ id: 'ri-uv', kind: 'cloud', material: 'light', body: false, g: 400, k: 1.0, from: 1, to: 2, points: (j) => { const u = (j * 0.618034) % 1; const v = (j * 0.7548777) % 1; return [-3.6 + 7.2 * u, 0.6 + (v - 0.5) * 1.6, 0.7]; } });
   // the line on a scroll: real parts (gold) and built parts (chalk) for two eye positions
   const moved = l >= 14.4 ? 1 : 0;

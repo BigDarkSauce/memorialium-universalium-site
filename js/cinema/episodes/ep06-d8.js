@@ -99,7 +99,7 @@ const POSTS = [-3.9, 0.6]; const POST_R = 0.08;
 function weave(l) {
   const sag = slack(l);
   // each row is tied to both posts: it runs into the face of one and of the other
-  const row = (r, y, tint, sg) => ({ kind: 'band', material: 'thread', channel: 1, path: [[POSTS[0] + POST_R - 0.03, y, 0.0], ...Array.from({ length: 9 }, (_, i) => [-3.6 + i * 0.5, y - (r === 5 ? sg * 0.35 * Math.sin((i / 8) * Math.PI) : 0), 0.0]), [POSTS[1] - POST_R + 0.03, y, 0.0]], width: 0.17, tint, g: 50 });
+  const row = (r, y, tint, sg) => ({ kind: 'band', material: 'thread', channel: 1, path: [[POSTS[0] + POST_R - 0.015, y, 0.0], ...Array.from({ length: 9 }, (_, i) => [-3.6 + i * 0.5, y - (r === 5 ? sg * 0.35 * Math.sin((i / 8) * Math.PI) : 0), 0.0]), [POSTS[1] - POST_R + 0.015, y, 0.0]], width: 0.17, tint, g: 50 });
   const out = [
     ...[-3.9, 0.6].map((x) => ({ kind: 'bar', material: 'root', channel: 1, a: [x, -1.4, 0], b: [x, 2.3, 0], thick: 0.08, g: 60 })),
     // the glass runs between the posts and rests against them

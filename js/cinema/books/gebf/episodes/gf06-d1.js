@@ -137,7 +137,7 @@ const rationals = set('ra', (l) => {
 
 // ================================================ strings ================================================================
 const LAYERS = [1, 2, 4, 8].map((n, k) => V.SHORTLEX.slice(n - 1, 2 * n - 1)).map((ws, k) => ws.map((w, i) => ({ w, k, i })));
-const wordAt = (k, i, n) => [-3.6 + ((i + 0.5) / n) * 6.0, GROUND, 0.9 - k * 0.75];
+const wordAt = (k, i, n) => [-3.6 + ((i + 0.5) / n) * 6.0, GROUND, 0.9 - k * 0.9]; // rows far enough apart that a tag never hides the words behind it
 const WORD_R = 0.12;
 const word = (id, w, p, ink) => {
   const top = GROUND + 2 * WORD_R; const width = Math.max(0.42, w.length * 0.12 + 0.18);

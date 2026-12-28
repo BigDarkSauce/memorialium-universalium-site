@@ -9,6 +9,8 @@ import { easel } from './c09-kit.js';
 import { column as propColumn } from '../../../../core/cinema/props.js';
 import { figure } from '../../../episodes/ep05-kit.js';
 import * as V from './c05-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROPE = 'a hanging rope sags';
 
 const { f3, f2, f1 } = V;
 const cloudOf = (pts) => (j) => pts[j % pts.length];
@@ -124,7 +126,7 @@ const complSet = set('cp', (l) => {
   VEIN_X.forEach((x, i) => out.push({ id: `cp-vein${i}`, kind: 'bar', material: 'iron', channel: 1, tint: '#3a2a2a', a: [x - 0.1, EDGE_Y + 0.9, -0.15], b: [x + 0.1, EDGE_Y - 0.9, -0.15], thick: 0.07, g: 30 }));
   pieces.slice(0, -1).forEach(([, b], i) => {
     const c = pieces[i + 1][0]; const sag = 0.08;
-    out.push({ id: `cp-rope${i}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[b, EDGE_Y, 0.12], [(b + c) / 2, EDGE_Y - sag, 0.14], [c, EDGE_Y, 0.12]]], thick: 0.035, g: 40, from: 1, to: 4 });
+    out.push({ id: `cp-rope${i}`, kind: 'tubes', smooth: SMOOTH_ROPE, material: 'thread', channel: 2, paths: [[[b, EDGE_Y, 0.12], [(b + c) / 2, EDGE_Y - sag, 0.14], [c, EDGE_Y, 0.12]]], thick: 0.035, g: 40, from: 1, to: 4 });
   });
   out.push({ id: 'cp-whole', kind: 'slab', material: 'stone', channel: 1, tint: '#ece6da', pos: [0, EDGE_Y, 0], size: [8.4, 0.22, 0.2], g: 200, from: 4 });
   // three demonstrations on a pale bank: posts facing each other across a gap

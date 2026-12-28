@@ -12,6 +12,9 @@ import { typeTower, automaton, violations, readout, burgerNet, BONGARD, separati
 import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, beam, part, P, L } from './ep15-kit.js';
 import { withModels } from '../dive-kit.js';
 import { rod, post, floated, phonedScenes } from './ep15-stand-n.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROOT = 'roots grow in curves';
+const SMOOTH_WIRE = 'a lamp wire loops over';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -188,7 +191,7 @@ const layers = {
       ...stackOf,
       // each layer on four thin posts at its corners, standing on the layer below (the lowest on the ground); they slide with it
       ...stackOf.flatMap((l, k) => [-1.1, 1.1].flatMap((dx, i) => [-0.5, 0.5].map((z, j) => (k ? rod(`layers-post${k}${i}${j}`, [stackX + dx, -0.9 + (k - 1) * 0.55 + 0.04, z], [stackX + dx, -0.9 + k * 0.55 - 0.04, z], l) : post(`layers-post${k}${i}${j}`, [stackX + dx, -0.94, z], l))))),
-      { id: 'roots', kind: 'tubes', material: 'root', channel: 2, solid: s * fade(local, 23.4, 24.0), paths: [0, 1, 2, 3, 4].map((k) => [[-2.2 + (k - 2) * 0.4, -1.1, 0], [-2.2 + (k - 2) * 0.7, -1.8, 0.2], [-2.2 + (k - 2) * 0.9, -2.1, 0]]), thick: 0.05, grains: 0 },
+      { id: 'roots', kind: 'tubes', smooth: SMOOTH_ROOT, material: 'root', channel: 2, solid: s * fade(local, 23.4, 24.0), paths: [0, 1, 2, 3, 4].map((k) => [[-2.2 + (k - 2) * 0.4, -1.1, 0], [-2.2 + (k - 2) * 0.7, -1.8, 0.2], [-2.2 + (k - 2) * 0.9, -2.1, 0]]), thick: 0.05, grains: 0 },
       { id: 'chip', kind: 'grid', material: 'brass', channel: 2, solid: s * fade(local, 23.4, 24.0), xs: [1.2, 1.7, 2.2, 2.7, 3.2], ys: [-1.9, -1.5, -1.1], z: 0, grains: 0 },
       floated({ id: 'figs', kind: 'tubes', straight: true, material: 'brass', channel: 2, solid: fig, paths: BONGARD.map((g, i) => poly(X(figAt(g, i), g.side === 'left' ? -0.3 * sep : 0.3 * sep), g.corners, 0.22 + g.size * 0.18, g.turn)), thick: g0(), grains: 300 }, why),
       floated({ id: 'fills', kind: 'spheres', material: 'gold', channel: 2, solid: fig, radius: 0.1, points: BONGARD.map((g, i) => [g, i]).filter(([g]) => g.filled).map(([g, i]) => X(figAt(g, i), g.side === 'left' ? -0.3 * sep : 0.3 * sep)), grains: 0 }, why),
@@ -306,7 +309,7 @@ const liar = {
       shelf, ...[-4.1, 4.1].flatMap((x, i) => [-0.45, 0.45].map((z, j) => post(`shelf-leg${i}${j}`, [x, -0.78, z], shelf))),
       ...NAMES.map((n, i) => rod(`lamp${i}-stem`, [LAMP(i)[0], -0.3, 0], [LAMP(i)[0], -0.62, 0], { channel: 2, solid: s })),
       ...NAMES.map((n, i) => ({ id: `lamp${i}`, kind: 'lens', material: 'glass', channel: 2, solid: s, pos: LAMP(i), radius: 0.5, thick: 0.5, tint: val(i) ? '#ffd88a' : '#3a3a46', grains: 120 })),
-      ...NAMES.map((n, i) => ({ id: `wire${i}`, kind: 'tubes', material: 'brass', channel: 2, solid: s, paths: [[X(LAMP(i), 0.5, 0, 0), X(LAMP(i), 0.8, 0.9, 0), X(LAMP(i), -0.8, 0.9, 0), X(LAMP(i), -0.5, 0, 0)]], thick: 0.03, grains: 60 })),
+      ...NAMES.map((n, i) => ({ id: `wire${i}`, kind: 'tubes', smooth: SMOOTH_WIRE, material: 'brass', channel: 2, solid: s, paths: [[X(LAMP(i), 0.5, 0, 0), X(LAMP(i), 0.8, 0.9, 0), X(LAMP(i), -0.8, 0.9, 0), X(LAMP(i), -0.5, 0, 0)]], thick: 0.03, grains: 60 })),
     ];
   },
   labels(local) {

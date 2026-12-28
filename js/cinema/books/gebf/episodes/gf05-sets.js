@@ -29,10 +29,10 @@ const jars = set('ja', (l) => {
     ...jar('ja-j1', [jx, -1.2, 0], 0.42, 1.0),
     { id: 'ja-in', kind: 'spheres', material: 'stone', channel: 2, points: [inA, inB], radius: 0.13, g: 40, tint: '#d8d2c6' },
     { ...txt('{a, b}', [-0.9, -1.62, 0.6], { h: 0.18, ink: 'chalk' }), id: 'ja-j1l' },
-    ...smallJar('ja-j2', [0.7, -1.2, 0], 'a', { r: 0.3, H: 0.7, label: '{a}', from: 2 }),
+    ...smallJar('ja-j2', [0.7, -1.2, 0], 'a', { r: 0.3, H: 0.7, label: '{a}', ly: -0.42, from: 2 }), // labels below the table top, as {a, b} is
     ...pebble('ja-a2', [1.45, -1.0, 0.2], 'a', { from: 2 }),
-    ...smallJar('ja-j3', [2.5, -1.2, 0], '', { r: 0.3, H: 0.7, label: '∅', from: 3 }),
-    ...smallJar('ja-j4', [3.6, -1.2, 0], '', { r: 0.36, H: 0.8, label: '{∅}', from: 3 }),
+    ...smallJar('ja-j3', [2.5, -1.2, 0], '', { r: 0.3, H: 0.7, label: '∅', ly: -0.42, from: 3 }),
+    ...smallJar('ja-j4', [3.6, -1.2, 0], '', { r: 0.36, H: 0.8, label: '{∅}', ly: -0.42, from: 3 }),
     ...jar('ja-j4in', [3.6, -1.08, 0], 0.15, 0.3, { from: 3 }),
     ...S('ja-sl', [2.3, 1.45, -0.4], JAR_LINES, { h: 0.2, ink: 'chalk', froms: [0, 0, 1, 2, 3], inks: JAR_LINES.map((_, i) => (litAt(l, [0.4, 4.4, 8.6, 12.8, 16.8]) === i ? 'gold' : 'chalk')) }),
   ];

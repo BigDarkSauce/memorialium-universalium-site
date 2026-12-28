@@ -91,7 +91,8 @@ const archer = set('ar', (l) => {
     { id: 'ar-tc', kind: 'disc', material: 'gold', channel: 3, pos: TAT(0.06), rot: [0, TA, 0], radius: 0.16, thick: 0.04, g: 20 },
   ];
   // the arrow: drawn back, then in flight to the target
-  const ax0 = bx - 0.35 - pull; const TE = TAT(0.02); const head = l < REL ? [ax0 + 1.1, by, bz] : [ax0 + 1.1 + (TE[0] - ax0 - 1.1) * fly, by + 0.25 * Math.sin(Math.PI * fly), bz + (TE[2] - bz) * fly];
+  // the arrow rests against the side of the bow's grip (az), not through it
+  const ax0 = bx - 0.35 - pull; const TE = TAT(0.02); const az = bz + 0.03; const head = l < REL ? [ax0 + 1.1, by, az] : [ax0 + 1.1 + (TE[0] - ax0 - 1.1) * fly, by + 0.25 * Math.sin(Math.PI * fly), az + (TE[2] - az) * fly];
   out.push({ id: 'ar-ar-s', kind: 'bar', material: 'wood', channel: 1, a: [head[0] - 1.1, head[1], head[2]], b: head, thick: 0.025, g: 24, ...(l > REL && fly < 1 ? { float: 'an arrow in flight' } : {}) });
   // the eye-lens that snaps to the target, the ratchet that holds the draw, the metronome that releases
   const snap = ease((l - 4.8) / 0.4);

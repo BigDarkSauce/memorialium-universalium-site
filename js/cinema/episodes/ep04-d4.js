@@ -16,6 +16,8 @@ import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
 import { set, lab, at, board } from './ep01-parts.js';
 import { phonograph, goblet, table, ripples, shards, SEAT } from './ep04-parts.js';
 import { up as onRods, withRods } from './ep01-stand.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a drawn thread curves to the bell';
 
 const up = (l, a, b) => span(l, a, b);
 
@@ -126,7 +128,7 @@ const SETS = {
         { kind: 'tubes', material: 'thread', channel: 3, paths: [[[1.6, 0.62, 0.1], [1.6, 0.0, 0.1]]], thick: 0.02, g: 60 },
         ...onRods(board([1.6, -0.3, 0], ['2 + 3 = 5'], { h: 0.26, ink: 'gold', mat: 'iron' }), { spread: 0.3 })]),
       { kind: 'text', text: 'bell', font: 'serif', height: 0.34, material: 'chalk', channel: 3, pos: [1.6, -1.1, 0.4], g: 300 },
-      { kind: 'tubes', material: 'thread', channel: 3, paths: [[[1.2, -1.05, 0.4], [0.9, -1.2, 0.5], [0.6, -0.95, 0.6], [0.3, -0.7, 0.6], [-0.35, -0.3, 0.6]]], thick: 0.02, alpha: Math.max(0.15, air), float: 'a diagram: a thread drawn from the word to the bell it names', g: 90 },
+      { kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 3, paths: [[[1.2, -1.05, 0.4], [0.9, -1.2, 0.5], [0.6, -0.95, 0.6], [0.3, -0.7, 0.6], [-0.35, -0.3, 0.6]]], thick: 0.02, alpha: Math.max(0.15, air), float: 'a diagram: a thread drawn from the word to the bell it names', g: 90 },
     ];
   }, (l, end) => [
     lab('one', `one link · ${S27.length} strings, ${TRUE27} true, theorems the same ${S27.filter((s) => pqTheorem(...s)).length}`, [1.6, 1.6, 0], { tone: 'gold', size: 'xs', alpha: up(l, 6.2, 6.8) * (1 - up(l, 22.4, 23.0)) }),

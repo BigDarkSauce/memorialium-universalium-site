@@ -18,6 +18,8 @@ import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { beads, plate, rowText, tag, rowX, fadeIn, ease, lerp3, tintOf } from './ep14-parts.js';
 import { GENE } from './ep14-forms.js';
 import { stood, holdBy, rod, pin, under, railUnder, strut, bounds, phonedPlay } from './ep14-stand-c.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_CHAIN = 'a chain of links hangs in a curve';
 
 export const ANCHORS = Object.freeze({
   domain: 'Tapes, keys and bottles',
@@ -150,7 +152,7 @@ const musicSet = {
     return [
       ...tag(CODONS.flatMap((c, k) => plate(`cd${k}`, c, [CX(k), -0.5, 0], { height: 0.3, pad: 0.12, slab: c === TR.stop ? 'stone' : 'iron' })), 0),
       { id: 'head', kind: 'gear', material: 'brass', channel: 2, pos: head, radius: 0.32, teeth: 12, angle: -local, thick: 0.14, g: 220, from: 0, to: 1 },
-      ...(chain.length > 1 ? [{ id: 'links', kind: 'tubes', material: 'brass', channel: 3, grains: false, paths: [chain], thick: 0.035, from: 0, to: 1 }] : []),
+      ...(chain.length > 1 ? [{ id: 'links', kind: 'tubes', smooth: SMOOTH_CHAIN, material: 'brass', channel: 3, grains: false, paths: [chain], thick: 0.035, from: 0, to: 1 }] : []),
       { id: 'chain', kind: 'spheres', material: 'gold', channel: 3, radius: 0.15, g: 300, from: 0, to: 1, points: chain },
       ...tag([
         ...[[6, 'six'], [4, 'four'], [3, 'three'], [2, 'two'], [1, 'one']].flatMap(([n, w], r) => plate(`dg${n}`, `${n} codon${n > 1 ? "s" : ""} · ${DEG.sizes[n].join(' ')}`, [0, 2.3 - r * 0.62, 0], { height: 0.22, pad: 0.12 })),

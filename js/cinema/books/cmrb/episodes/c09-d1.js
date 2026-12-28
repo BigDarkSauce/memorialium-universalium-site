@@ -15,6 +15,8 @@ import { floor, slate, FLOOR_Y, FLOOR_TOP, set, lab, win, at as cam, every, grid
 import { bell as castBell } from '../../../../core/cinema/props.js';
 import { cistern, wheel } from './c04-parts.js';
 import { phoned, cuts, fr } from './c09-play.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROPE = 'a hanging rope sags';
 
 const { f2, f3, sg, vec } = V;
 const FY = FLOOR_Y + 0.04;
@@ -270,7 +272,7 @@ const te3 = set('t3', (l) => {
     { id: 't3-arm', kind: 'bar', material: 'wood', channel: 1, a: [2.9, 2.5, -0.6], b: [2.9, 2.5, -0.3], thick: 0.06, g: 12 },
     ...castBell('t3-bell', { top: [2.9, 2.45, -0.3], height: 0.5, frame: false, swing: ring }).pieces,
     // the rope hangs from the swinging bell's lip
-    { id: 't3-rope', kind: 'tubes', material: 'thread', channel: 2, paths: [[[2.9 + 0.59 * Math.sin(ring), 2.45 - 0.59 * Math.cos(ring), -0.3], [2.9, 0.4 - pull, -0.2], [2.2, -0.6 - pull, 0.3]]], thick: 0.03, g: 120 },
+    { id: 't3-rope', kind: 'tubes', smooth: SMOOTH_ROPE, material: 'thread', channel: 2, paths: [[[2.9 + 0.59 * Math.sin(ring), 2.45 - 0.59 * Math.cos(ring), -0.3], [2.9, 0.4 - pull, -0.2], [2.2, -0.6 - pull, 0.3]]], thick: 0.03, g: 120 },
     // every listener: a small gong on a rod standing on the table, all shivering with the same ring
     ...RINGS.flatMap((x, i) => { const y = 1.25 + 0.06 * Math.sin(l * 9 + i) * (ring ? 1 : 0); return [
       { id: `t3-r${i}`, kind: 'disc', material: 'gold', channel: 1, pos: [x, y, -0.5], radius: 0.24, thick: 0.06, g: 40 },

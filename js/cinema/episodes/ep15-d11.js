@@ -86,7 +86,7 @@ const lovelace = {
       { id: 'pins', kind: 'spheres', material: 'brass', channel: 2, solid: s, radius: 0.05, points: pins, grains: 80 },
       ...Array.from({ length: 11 }, (_, q) => { const x = DRUM.c[0] - DRUM.len / 2 + 0.12 + q * 0.22; const ring = 0.03 * Math.sin(local * 30 + q) * Math.max(0, Math.sin(local * 2 + q)); return { id: `tine${q}`, kind: 'bar', material: 'iron', channel: 2, solid: s, a: [x, DRUM.c[1] + DRUM.r + 0.02, DRUM.c[2] + 0.2], b: [x + ring, DRUM.c[1] + DRUM.r + 0.02, DRUM.c[2] + 1.1 + q * 0.03], thick: 0.025, grains: 30 }; }),
       { id: 'base', kind: 'slab', material: 'stone', channel: 1, solid: s, pos: X(DRUM.c, 0, -0.75, 0), size: [DRUM.len + 0.6, 0.28, 1.8], grains: 300 },
-      { id: 'cloth', kind: 'band', material: 'thread', channel: 1, solid: s, path: [[-4.0, -0.2, 0], [-2.6, -0.1, 0.1], [-1.2, -0.2, 0]], width: 1.6, twist: 0, closed: false, tint: '#3f6f66', grains: 300 },
+      { id: 'cloth', kind: 'band', material: 'thread', channel: 1, solid: s, path: [[-4.0, -0.2, 0.05], [-2.6, -0.1, 0.05], [-1.2, -0.2, 0.05]], width: 1.6, twist: 0, closed: false, tint: '#3f6f66', grains: 300 },
       { id: 'flowers', kind: 'spheres', material: 'gold', channel: 3, solid: s, radius: 0.07, points: SQ.map((v, i) => [-3.9 + (i % 10) * 0.27, -0.75 + Math.floor(i / 10) * 0.6 + (v % 5) * 0.08, 0.12]), grains: 200 },
       textProp('q', 'originated, or only ordered?', [0, 2.2, 0], { height: 0.34, font: 'serif', material: 'chalk', channel: 3, solid: s * fade(local, 5.8, 6.6) }),
     ];
@@ -233,13 +233,13 @@ const STAND = {
     return [...ps,
       ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz], k) => rod(`base-leg${k}`, [base.pos[0] + sx * (base.size[0] / 2 - 0.2), lo, base.pos[2] + sz * (base.size[2] / 2 - 0.2)], base)),
       comb, ...[comb.a, comb.b].map((q, k) => rod(`tines-post${k}`, q, comb, { floorY: top })),
-      ...[-3.9, -1.3].map((x, k) => rod(`cloth-leg${k}`, [x, yAt(cloth.path, x) - 0.005, -0.7], cloth)),
+      ...[-3.9, -1.3].map((x, k) => rod(`cloth-leg${k}`, [x, yAt(cloth.path, x) - cloth.width / 2 - 0.005, cloth.path[0][2]], cloth)),
       { id: 'flowers-threads', kind: 'tubes', material: 'thread', grains: false, channel: flowers.channel, solid: flowers.solid, straight: true, thick: 0.008,
         paths: cols.map((c) => { const x = c[0][0]; const z = c[0][2]; return [[x, yAt(cloth.path, x), z], [x, Math.min(...c.map((p) => p[1])), z]]; }) }]; },
   metarules: (ps) => { const { rib0, rib1, rib2, cog } = byId(ps); const at = (b, i, z) => [b.path[i][0], b.path[i][1] - 0.005, z];
     return [...ps,
       ...[1, 22].map((i, k) => rod(`rib0-post${k}`, at(rib0, i, 0), rib0)),
-      ...[1, 22].map((i, k) => strut(`rib1-leg${k}`, at(rib1, i, -0.15), [rib1.path[i][0], FLOOR, -0.6], rib1)),
+      ...[1, 22].map((i, k) => strut(`rib1-leg${k}`, at(rib1, i, -0.04), [rib1.path[i][0], FLOOR, -0.6], rib1)),
       ...[1, 22].map((i, k) => strut(`rib2-leg${k}`, at(rib2, i, -0.12), [rib2.path[i][0], FLOOR, -0.95], rib2)),
       rod('cog-post', [cog.pos[0], cog.pos[1], cog.pos[2]], cog)]; },
   limit: (ps) => { const { topspindle, flute } = byId(ps); const T = 'a table of predictions drawn as dots: a diagram, not an object';

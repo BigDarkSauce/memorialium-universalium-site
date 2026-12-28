@@ -129,7 +129,7 @@ const rJar = (id, x, o = {}) => [
 ];
 const jars = set('ja', (l) => [
   floor('ja-floor'),
-  ...jarShelf('jash', JX, SHELF_Y),
+  ...jarShelf('jash', JX, SHELF_Y).map((p) => (p.material === 'glass' ? { ...p, behindGlass: 'the pebbles\' letters read through the clear jar' } : p)),
   ...slips('jas', l),
   ...tokens('jak'),
   ...jarNames('jan'),
@@ -150,7 +150,7 @@ const separation = set('se', (l) => {
   const out = ease((l - 9.0) / 1.6) * 0.9;
   return [
     floor('se-floor'),
-    ...jarShelf('sesh', JX, SHELF_Y),
+    ...jarShelf('sesh', JX, SHELF_Y).map((p) => (p.material === 'glass' ? { ...p, behindGlass: 'the pebbles\' letters read through the clear jar' } : p)),
     ...jarNames('sen'),
     ...tokens('sek'),
     txt('se-A', 'shelf A', [JX[0] - 0.75, SHELF_Y - 0.35, 0.4], { h: 0.18, ink: 'chalk' }),

@@ -15,6 +15,8 @@ import { makeDive, FRONT, fade, ease, vlerp, textProp, part, P, L } from './ep15
 import { withModels } from '../dive-kit.js';
 import { rod, strut, stood, floated, phoned } from './ep15-stand-l.js';
 import { SCENES as MORE, MODELS, PROOFS as MORE_PROOFS, INDEPENDENT } from './ep15-d8-more.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_SHACKLE = 'a padlock shackle is a rounded hoop';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -99,7 +101,7 @@ const lock = {
     const bit = [kp[0] + 0.55 * Math.cos(turn), kp[1] + 0.55 * Math.sin(turn), kp[2] + 0.1];
     return [
       { id: 'body', kind: 'slab', material: 'iron', channel: 1, solid: s, pos: LOCK, size: [2.0, 2.4, 0.6], grains: 700 },
-      { id: 'shackle', kind: 'tubes', material: 'iron', channel: 1, solid: s, paths: [[X(LOCK, -0.65, 1.15, 0), X(LOCK, -0.65, 2.0, 0), X(LOCK, 0, 2.45, 0), X(LOCK, 0.65, 2.0, 0), X(LOCK, 0.65, 1.15, 0)]], thick: 0.11, grains: 300 },
+      { id: 'shackle', kind: 'tubes', smooth: SMOOTH_SHACKLE, material: 'iron', channel: 1, solid: s, paths: [[X(LOCK, -0.65, 1.15, 0), X(LOCK, -0.65, 2.0, 0), X(LOCK, 0, 2.45, 0), X(LOCK, 0.65, 2.0, 0), X(LOCK, 0.65, 1.15, 0)]], thick: 0.11, grains: 300 },
       { id: 'keyhole', kind: 'disc', material: 'brass', channel: 2, solid: s, pos: X(LOCK, 0, -0.1, 0.38), radius: 0.3, thick: 0.04, grains: 120 },
       { id: 'key', kind: 'bar', material: 'brass', channel: 2, solid: s * fade(local, 15.8, 16.6), a: kp, b: bit, thick: 0.06, grains: 80 },
       textProp('g', 'G', X(LOCK, 0, -0.85, 0.5), { height: 0.5, font: 'serif', material: 'gold', channel: 3, solid: s * fade(local, 15.8, 16.6) }),

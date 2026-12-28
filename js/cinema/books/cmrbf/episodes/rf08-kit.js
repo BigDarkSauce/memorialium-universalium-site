@@ -18,6 +18,9 @@
  */
 import { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, go, run, board, boardTop, BZ, P, FL, lineOn } from './rf07-kit.js';
 import { drops } from './rf04-kit.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_TRACE = 'a path traced on a curved surface';
+const SMOOTH_RAKED = 'a raked line follows a curving path';
 
 export { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, go, run, board, boardTop, BZ, P, FL, lineOn, drops };
 
@@ -100,11 +103,11 @@ export function mill(id, { turnL = 0, turnR = 0, liftL = 1, liftR = 1, flowL = 0
 }
 
 // ---- the chalk phase plane on an upright board --------------------------------------------------------------------------------
-/** Chalk axes of the box [lo, hi] (plane units) with letters at their ends. */
+/** Chalk axes of the box [lo, hi] (plane units) with letters at their ends; o.ax = [dx, dy] nudges the x letter. */
 export function axes(id, pl, lo, hi, names = ['x', 'y'], o = {}) {
   return [
     { id: `${id}-axes`, float: FL, kind: 'tubes', material: 'chalk', channel: 1, straight: true, paths: [[P(pl, [lo[0], 0], 0.01), P(pl, [hi[0], 0], 0.01)], [P(pl, [0, lo[1]], 0.01), P(pl, [0, hi[1]], 0.01)]], thick: 0.009, g: 70, ...sh(o) },
-    txt(`${id}-ax`, names[0], [pl.ox + pl.u * hi[0] + 0.05, pl.oy - 0.05, BZ + 0.15], { h: o.h ?? 0.16, ink: 'chalk', align: 'left' }),
+    txt(`${id}-ax`, names[0], [pl.ox + pl.u * hi[0] + 0.05 + (o.ax?.[0] ?? 0), pl.oy - 0.05 + (o.ax?.[1] ?? 0), BZ + 0.15], { h: o.h ?? 0.16, ink: 'chalk', align: 'left' }),
     txt(`${id}-ay`, names[1], [pl.ox + 0.05, pl.oy + pl.u * hi[1] - 0.02, BZ + 0.15], { h: o.h ?? 0.16, ink: 'chalk', align: 'left' }),
   ];
 }
@@ -120,7 +123,7 @@ export function field(id, pl, f, lo, hi, n = 7, o = {}) {
   return { id, float: FL, kind: 'tubes', material: 'chalk', channel: 1, straight: true, paths, thick: 0.004, g: 120, ...sh(o) };
 }
 /** A trajectory drawn as a thread through plane points. */
-export const pathOn = (id, pl, pts, o = {}) => ({ id, float: FL, kind: 'tubes', material: 'thread', channel: o.channel ?? 3, tint: o.tint ?? '#e0b04a', paths: [pts.map((p) => P(pl, p, o.h ?? 0.018))], thick: o.thick ?? 0.01, g: 70, ...sh(o) });
+export const pathOn = (id, pl, pts, o = {}) => ({ id, float: FL, kind: 'tubes', smooth: SMOOTH_TRACE, material: 'thread', channel: o.channel ?? 3, tint: o.tint ?? '#e0b04a', paths: [pts.map((p) => P(pl, p, o.h ?? 0.018))], thick: o.thick ?? 0.01, g: 70, ...sh(o) });
 /** Beads on the board at plane points. */
 export const beads = (id, pl, pts, o = {}) => ({ id, float: FL, kind: 'spheres', material: o.material ?? 'brass', channel: o.channel ?? 2, points: pts.map((p) => P(pl, p, 0.035)), radius: o.r ?? 0.045, g: 40, ...sh(o) });
 /** The two nullcline threads of competition(a) inside [0, hi]: x + a y = 1 (red) and y + a x = 1 (amber). */
@@ -143,7 +146,7 @@ export function tray(id, tr, o = {}) {
 /** A glass marble resting on a surface point. */
 export const marble = (id, w, o = {}) => ({ id, float: 'a marble resting on the sand', kind: 'spheres', material: 'glass', channel: o.channel ?? 2, tint: o.tint ?? '#bfe8ff', points: [[w[0], w[1] + (o.r ?? 0.07), w[2]]], radius: o.r ?? 0.07, g: 80, ...sh(o) });
 /** A line raked in the sand through plane points (following the surface). */
-export const raked = (id, tr, pts, o = {}) => ({ id, float: 'a line drawn in the sand', kind: 'tubes', material: o.material ?? 'chalk', channel: o.channel ?? 1, tint: o.tint, paths: [pts.map((p) => onSand(tr, p, 0.012))], thick: o.thick ?? 0.008, g: 60, ...sh(o) });
+export const raked = (id, tr, pts, o = {}) => ({ id, float: 'a line drawn in the sand', kind: 'tubes', smooth: SMOOTH_RAKED, material: o.material ?? 'chalk', channel: o.channel ?? 1, tint: o.tint, paths: [pts.map((p) => onSand(tr, p, 0.012))], thick: o.thick ?? 0.008, g: 60, ...sh(o) });
 /** Points along the straight plane line from a to b (n samples), so a raked line follows the sand. */
 export const along = (a, b, n = 16) => range(n + 1).map((k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
 /** A glass bowl turned to a paraboloid: inside height 0.02 + D (r/R)²; returns pieces and the surface point of plane point p. */

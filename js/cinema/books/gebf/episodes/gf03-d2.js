@@ -14,6 +14,9 @@ import { floor, slate, wordSlate, afloat, backWall, strike, miniBoard, glow, lam
 import { plinth, post } from './gf04-kit.js';
 import * as V from './gf03-values.js';
 import { PROOFS } from './gf03-rigor.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_SHACKLE = 'a padlock shackle is a rounded hoop';
+const SMOOTH_CORD = 'a hanging cord sags';
 
 export { PROOFS };
 const first = { dur: 3.0, stagger: 0.6, lift: 0.8 };
@@ -38,7 +41,7 @@ const dpll = set('dp', (l) => {
     floor('dp-floor'),
     { id: 'dp-body', kind: 'slab', material: 'iron', channel: 1, tint: '#30353c', pos: LOCK, size: [3.0, 2.2, 0.5], g: 220, k: 0.45 },
     plinth('dp-pl', LOCK[0], LOCK[1] - 1.1, { w: 2.4, d: 0.45, z: LOCK[2] - 0.0 }),
-    { id: 'dp-shackle', kind: 'tubes', material: 'brass', channel: 2, paths: [[[LOCK[0] - 0.9, LOCK[1] + 1.1, LOCK[2]], [LOCK[0] - 0.9, LOCK[1] + 1.9 + 0.5 * open, LOCK[2]], [LOCK[0] - 0.45, LOCK[1] + 2.3 + 0.5 * open, LOCK[2]], [LOCK[0] + 0.45, LOCK[1] + 2.3 + 0.5 * open, LOCK[2]], [LOCK[0] + 0.9, LOCK[1] + 1.9 + 0.5 * open, LOCK[2]], [LOCK[0] + 0.9, LOCK[1] + 1.1 + 0.5 * open, LOCK[2]]]], thick: 0.09, g: 160 },
+    { id: 'dp-shackle', kind: 'tubes', smooth: SMOOTH_SHACKLE, material: 'brass', channel: 2, paths: [[[LOCK[0] - 0.9, LOCK[1] + 1.1, LOCK[2]], [LOCK[0] - 0.9, LOCK[1] + 1.9 + 0.5 * open, LOCK[2]], [LOCK[0] - 0.45, LOCK[1] + 2.3 + 0.5 * open, LOCK[2]], [LOCK[0] + 0.45, LOCK[1] + 2.3 + 0.5 * open, LOCK[2]], [LOCK[0] + 0.9, LOCK[1] + 1.9 + 0.5 * open, LOCK[2]], [LOCK[0] + 0.9, LOCK[1] + 1.1 + 0.5 * open, LOCK[2]]]], thick: 0.09, g: 160 },
     ...TUMB.flatMap((a, i) => {
       const x = LOCK[0] - 0.95 + i * 0.95; const y = LOCK[1] + 0.15; const z = LOCK[2] + 0.25; const v = as[a];
       const ang = v === undefined ? 0 : v ? Math.PI / 2.6 : -Math.PI / 2.6;
@@ -80,7 +83,7 @@ const tag = (id, xy, text, o = {}) => [
   { id: `${id}-s`, kind: 'slab', material: 'stone', channel: 1, tint: o.tint ?? '#2b2a2e', pos: [xy[0], xy[1], -0.1], size: [Math.max(1.0, text.length * 0.2 + 0.5), 0.55, 0.1], g: 40, k: 0.45, ...o.sh },
   { id: `${id}-t`, kind: 'text', text, pos: [xy[0], xy[1], -0.1 + 0.05 + 0.12], height: 0.3, material: o.ink ?? 'gold', channel: 3, g: 30, ...o.sh },
 ];
-const cord = (id, a, b, c, o = {}) => ({ id, kind: 'tubes', material: 'thread', channel: 2, paths: [[[a[0], a[1] - 0.3, 0], [(a[0] + b[0]) / 2, c[1] + 0.55, 0], [c[0], c[1] + 0.3, 0]], [[b[0], b[1] - 0.3, 0], [(a[0] + b[0]) / 2, c[1] + 0.55, 0]]], thick: 0.03, g: 140, ...o });
+const cord = (id, a, b, c, o = {}) => ({ id, kind: 'tubes', smooth: SMOOTH_CORD, material: 'thread', channel: 2, paths: [[[a[0], a[1] - 0.3, 0], [(a[0] + b[0]) / 2, c[1] + 0.55, 0], [c[0], c[1] + 0.3, 0]], [[b[0], b[1] - 0.3, 0], [(a[0] + b[0]) / 2, c[1] + 0.55, 0]]], thick: 0.03, g: 140, ...o });
 const SOUND = pad(['from A ∨ x and B ∨ ¬x, infer A ∨ B', 'v(x) = T: ¬x is false, so B, so A ∨ B', 'v(x) = F: x is false, so A, so A ∨ B']);
 const [R1, R2] = V.REFUTE.steps;
 const resolution = set('rs', (l) => [

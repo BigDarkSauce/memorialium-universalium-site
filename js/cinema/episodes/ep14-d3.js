@@ -237,7 +237,7 @@ const loomsSet = {
   layout: (local) => [
     ...LOOM(-2.7, 'lA'), ...LOOM(2.7, 'lB'),
     { id: 'cloth', kind: 'band', material: 'thread', channel: 1, width: 0.45, twist: 0, g: 420, path: [[2.7, -1.45, -0.1], [2.9, -2.0, -0.5], [4.3, -1.8, -0.7], [4.5, 1.0, -0.7], [4.1, 2.4, -0.5], [3.5, 2.3, -0.3]] },
-    { id: 'clothA', kind: 'band', material: 'thread', channel: 1, width: 0.45, twist: 0, g: 200, path: [[-2.7, -1.45, -0.16], [-2.7, -1.9, 0.2], [-2.7, -2.1, 0.5]] },
+    { id: 'clothA', kind: 'band', material: 'thread', channel: 1, width: 0.45, twist: 0, g: 200, path: [[-2.7, -1.45, -0.16], [-2.7, -1.95, -0.08], [-2.7, -2.1, 0.5]] },
     ...inLoom(plate('lpA', 'MIU: fixed rules', [-2.7, 0.1, 0.25], { height: 0.24, pad: 0.16 }), -2.7),
     ...inLoom(plate('lpB', 'strands ⇄ enzymes', [2.7, 0.1, 0.25], { height: 0.24, pad: 0.16 }), 2.7),
     { id: 'shuttle', kind: 'spheres', material: 'brass', channel: 3, radius: 0.12, g: 60, points: [[2.7 + 1.1 * Math.sin(local * 1.4), -0.7, 0.2]], float: 'a shuttle in flight, thrown to and fro across the warp' },

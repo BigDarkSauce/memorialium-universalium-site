@@ -76,7 +76,9 @@ const beams = () => ({
 const CHART_WHY = 'a chart of all thirty short loops, drawn in the air beside the tower';
 const TABLE_WHY = 'marks in a drawn table: a filled cell, not a thing on a shelf';
 const RING = (c, r, n) => Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + (i / n) * Math.PI * 2; return [c[0] + r * Math.cos(a), 0, c[2] + r * Math.sin(a)]; });
-const bandPath = (c, r) => Array.from({ length: 48 }, (_, i) => { const a = -Math.PI / 2 + (i / 48) * Math.PI * 2; return [c[0] + r * Math.cos(a), 0.05, c[2] + r * Math.sin(a)]; });
+// the ribbon runs round the outside of its posts, touching each, not through them
+const RIB = 0.07;
+const bandPath = (c, r) => Array.from({ length: 48 }, (_, i) => { const a = -Math.PI / 2 + (i / 48) * Math.PI * 2; return [c[0] + (r + RIB) * Math.cos(a), 0.05, c[2] + (r + RIB) * Math.sin(a)]; });
 const LC = [-2.5, 0, 0]; const RC = [2.5, 0, 0]; const LR = 1.0; const RR = 1.4;
 function posts(c, r, claims) {
   const pts = RING(c, r, claims.length); const out = [];
@@ -88,7 +90,7 @@ function posts(c, r, claims) {
 }
 /** Walking round a ring: a sentence's truth passes on unchanged over a "true" claim and flips over a "false" one. */
 const walk = (claims, start = true) => claims.reduce((acc, c) => [...acc, c ? acc.at(-1) : !acc.at(-1)], [start]);
-const beadOn = (c, r, u) => { const a = -Math.PI / 2 + u * Math.PI * 2; return [c[0] + r * Math.cos(a), 0.24, c[2] + r * Math.sin(a)]; };
+const beadOn = (c, r, u) => { const a = -Math.PI / 2 + u * Math.PI * 2; return [c[0] + (r + RIB) * Math.cos(a), 0.24, c[2] + (r + RIB) * Math.sin(a)]; };
 
 // what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay)
 const FRAMES = Object.freeze({

@@ -11,6 +11,8 @@
 import { G, NOT_G, decode, proves, instance, count, bits, readWord, excite, riseRule, trajectory, WORDS, hill, chessGame, selfModel, sqrt2Digits, turnsOf, predictors, contrarian } from '../../core/geb/vortex-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
 import { strut, rod, under as legs, floated, easelRods, phonedPlay } from './ep16-stand-c.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ARROW = 'a chalk arrow sweeps round the wheel';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 8.0) => ({ pos, look, span });
@@ -161,7 +163,7 @@ const SETS = {
         chalk('gee', 'G      not one', -0.1, local, 16.6, 17.4, { from: 1 }),
         chalk('ngee', '~G     not one', -0.55, local, 17.4, 18.2, { from: 1, grains: false }),
         { id: 'wheel', kind: 'gear', material: 'brass', channel: 2, pos: WHEEL, radius: 0.55, teeth: 14, angle: local * 0.6, from: 1, g: 200 },
-        { id: 'arrow', kind: 'tubes', material: 'chalk', channel: 2, paths: [[[SL.pos[0] + 1.25, -0.1, SZ], [SL.pos[0] + 1.85, 0.6, SZ], [WHEEL[0] + 0.6, WHEEL[1], WHEEL[2] + 0.2], [WHEEL[0] - 0.7, WHEEL[1] + 0.1, WHEEL[2] + 0.2], [SL.pos[0] - 1.3, 1.6, SZ], [SL.pos[0] - 1.45, -0.1, SZ]]], thick: 0.025, alpha: fadeIn(local, 22.2, 23.4), from: 1, g: 160 },
+        { id: 'arrow', kind: 'tubes', smooth: SMOOTH_ARROW, material: 'chalk', channel: 2, paths: [[[SL.pos[0] + 1.25, -0.1, SZ], [SL.pos[0] + 1.85, 0.6, SZ], [WHEEL[0] + 0.6, WHEEL[1], WHEEL[2] + 0.2], [WHEEL[0] - 0.7, WHEEL[1] + 0.1, WHEEL[2] + 0.2], [SL.pos[0] - 1.3, 1.6, SZ], [SL.pos[0] - 1.45, -0.1, SZ]]], thick: 0.025, alpha: fadeIn(local, 22.2, 23.4), from: 1, g: 160 },
       ];
     },
     labels: (local, end) => {

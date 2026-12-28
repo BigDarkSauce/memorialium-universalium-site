@@ -15,6 +15,8 @@ import { makeDive, indexOf, part, P, fail, FLOOR } from '../dive-kit.js';
 import { phonedAt } from '../books/cmrb/episodes/c04-parts.js';
 import { boxPoint, oval } from './ep02-signs.js';
 import { balance as scales } from '../../core/cinema/props.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_FACE = 'a face is stitched in curves';
 
 const V = (at, pos, look, s = 7.0, phone = null) => ({ at, pos, look, span: s, ...(phone ? { phone: { look: phone[0], span: phone[1] } } : {}) });
 const up = (local, a, b) => span(local, a, b);
@@ -175,8 +177,8 @@ const SETS = {
         { id: 'loom-warp', kind: 'grid', material: 'root', channel: 1, tint: '#6a4a30', xs: Array.from({ length: 41 }, (_, i) => -1.4 + i * 0.07), ys: Array.from({ length: 37 }, (_, i) => -1.15 + i * 0.07), z: 0, thick: 0.03, g: 500 },
         { id: 'head', kind: 'tubes', material: 'thread', channel: 2, tint: '#d8b48c', paths: [oval(0, 0.2, 0.75, 0.95, 0.06)], thick: 0.04, g: 200 },
         { id: 'eyes', kind: 'tubes', material: 'thread', channel: 2, tint: '#3a5a8a', paths: [oval(-0.3, 0.45, 0.14, 0.07, 0.06, 16), oval(0.3, 0.45, 0.14, 0.07, 0.06, 16)], thick: 0.03, g: 100 },
-        { id: 'nose', kind: 'tubes', material: 'thread', channel: 2, tint: '#a0503a', paths: [nosePath(u)], thick: 0.035, g: 80 },
-        { id: 'mouth', kind: 'tubes', material: 'thread', channel: 2, tint: '#a0303a', paths: [[[-0.3, -0.35, 0.06], [0, -0.45, 0.06], [0.3, -0.35, 0.06]]], thick: 0.035, g: 80 },
+        { id: 'nose', kind: 'tubes', smooth: SMOOTH_FACE, material: 'thread', channel: 2, tint: '#a0503a', paths: [nosePath(u)], thick: 0.035, g: 80 },
+        { id: 'mouth', kind: 'tubes', smooth: SMOOTH_FACE, material: 'thread', channel: 2, tint: '#a0303a', paths: [[[-0.3, -0.35, 0.06], [0, -0.45, 0.06], [0.3, -0.35, 0.06]]], thick: 0.035, g: 80 },
         { id: 'tangle', kind: 'tubes', material: 'thread', channel: 3, tint: '#8a7060', paths: TANGLE.filter((_, i) => !NOSE_THREADS.includes(i)), thick: 0.02, g: 500 },
         { id: 'cluster', kind: 'tubes', material: 'thread', channel: 3, tint: '#e0a040', paths: NOSE_THREADS.map((i) => tugged(TANGLE[i], u)), thick: 0.026, g: 150 },
         // the hook has caught the cluster where it is tugged and pulls it back

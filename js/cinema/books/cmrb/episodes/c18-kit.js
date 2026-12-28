@@ -8,6 +8,10 @@
 import { cistern, wheel, floor, FLOOR_Y, slate, strike, trace, curve, integral, at } from './c04-parts.js';
 import { txt } from './c03-kit.js';
 import { win, lab, set, clamp01, ease, cloud, trail, flame } from '../../../episodes/ep01-parts.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_SHACKLE = 'a padlock shackle is a rounded hoop';
+const SMOOTH_STEM = 'a stem grows in a curve';
+const SMOOTH_PIPE = 'a bent pipe curves round';
 
 export { cistern, wheel, floor, FLOOR_Y, slate, strike, trace, curve, integral, at, txt, win, lab, set, clamp01, ease, cloud, trail, flame };
 
@@ -169,7 +173,7 @@ export function lock(p, pos, k1, k2, { from, to, alpha } = {}) {
   const key = (i, k) => { const kx = x + (i ? 0.32 : -0.32); const a = (Math.PI / 2) * clamp01(k); return { id: `${p}-k${i}`, kind: 'bar', material: 'brass', channel: 3, a: [kx, y - 0.2, z + 0.25], b: [kx + 0.32 * Math.sin(a) * (i ? 1 : -1), y - 0.2 + 0.32 * Math.cos(a), z + 0.4], thick: 0.045, g: 24, ...s }; };
   return [
     { id: `${p}-body`, kind: 'slab', material: 'iron', channel: 1, pos: [x, y, z], size: [1.3, 1.0, 0.45], g: 90, ...s },
-    { id: `${p}-shk`, kind: 'tubes', material: 'iron', channel: 2, paths: [[[x - 0.38, y + 0.45, z], [x - 0.38, y + 1.0 + up, z], [x - 0.2, y + 1.25 + up, z], [x + 0.2, y + 1.25 + up, z], [x + 0.38, y + 1.0 + up, z], [x + 0.38, y + 0.5 + (up > 0.2 ? up : 0), z]]], thick: 0.08, g: 70, ...s },
+    { id: `${p}-shk`, kind: 'tubes', smooth: SMOOTH_SHACKLE, material: 'iron', channel: 2, paths: [[[x - 0.38, y + 0.45, z], [x - 0.38, y + 1.0 + up, z], [x - 0.2, y + 1.25 + up, z], [x + 0.2, y + 1.25 + up, z], [x + 0.38, y + 1.0 + up, z], [x + 0.38, y + 0.5 + (up > 0.2 ? up : 0), z]]], thick: 0.08, g: 70, ...s },
     key(0, k1), key(1, k2),
   ];
 }
@@ -198,7 +202,7 @@ export function seedling(p, x, h, { leaf = 1, pot = true, from, to, alpha, y0 = 
   const L = 0.18 + 0.32 * clamp01(leaf);
   return [
     ...(pot ? [{ id: `${p}-pot`, kind: 'bowl', material: 'iron', channel: 1, pos: [x, y0 + 0.02, 0], radius: 0.45, depth: 0.55, g: 60, ...s }] : []),
-    { id: `${p}-st`, kind: 'tubes', material: 'leaf', channel: 2, paths: [[[x, y0 - 0.1, 0], [x + 0.03, (y0 + top) / 2, 0], [x, top, 0]]], thick: 0.035, g: 40, ...s },
+    { id: `${p}-st`, kind: 'tubes', smooth: SMOOTH_STEM, material: 'leaf', channel: 2, paths: [[[x, y0 - 0.1, 0], [x + 0.03, (y0 + top) / 2, 0], [x, top, 0]]], thick: 0.035, g: 40, ...s },
     { id: `${p}-lf`, kind: 'band', material: 'leaf', channel: 2, path: [[x - L, top - 0.05, 0.02], [x, top + 0.04, 0.02], [x + L, top - 0.05, 0.02]], width: 0.14 + 0.1 * clamp01(leaf), g: 40, ...s },
   ];
 }
@@ -277,7 +281,7 @@ export function twinOn(p, { y1, y2, net, a1 = 0, a2 = 0, jOn = 1, flood = 0, x0 
     { id: `${p}-bk`, kind: 'slab', material: 'stone', channel: 1, tint: '#4a4540', pos: [x0, (-1.115 + FT) / 2, zb], size: [0.3, -1.115 - FT, 0.3], g: 30, ...s },
     { id: `${p}-pipe`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[x0 - gap, -0.32, 0], [x0 - gap, 0.2, 0], [x0 + gap, 0.2, 0], [x0 + gap, -0.32, 0]]], thick: 0.05, g: 80, straight: true, ...s },
     ...rod(`${p}-pr`, [x0, 0.15, 0], { from, to, alpha }),
-    { id: `${p}-jp`, kind: 'tubes', material: 'brass', channel: 1, paths: [[[x0 - gap - 1.5, 0.55, 0.2], [x0 - gap - 0.6, 0.55, 0.2], [x0 - gap - 0.4, -0.3, 0.2]]], thick: 0.05, g: 50, alpha: ja, ...sh(from, to) },
+    { id: `${p}-jp`, kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', channel: 1, paths: [[[x0 - gap - 1.5, 0.55, 0.2], [x0 - gap - 0.6, 0.55, 0.2], [x0 - gap - 0.4, -0.3, 0.2]]], thick: 0.05, g: 50, alpha: ja, ...sh(from, to) },
     ...(ja > 0.02 ? rod(`${p}-jr`, [x0 - gap - 1.5, 0.5, 0.2], { from, to, alpha: ja }) : []),
     ...(flood > 0.02 ? [{ id: `${p}-fl`, kind: 'tubes', material: 'brass', channel: 1, paths: [[[x0, 0.9, 0], [x0, 0.26, 0]]], thick: 0.11, g: 30, alpha: (alpha ?? 1) * clamp01(flood), ...sh(from, to) }] : []),
   ];

@@ -6,6 +6,8 @@
 import { ownSet as set, lab, win, ease, txt, slateOn, tube, floor, FLOOR_Y, cloud, trail, loom, troughApart as trough, levelY, sh, FT, easel } from './c14-kit.js';
 import { timeCourse } from '../../../../core/cmrb/shunting.js';
 import * as V from './c14-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROD = 'a bent brass rod curves round';
 
 const { f3 } = V;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -34,7 +36,7 @@ const loomScene = set('lm', (l) => {
     const centre = k === 1;
     out.push(...loom(`lm-f${k}`, { x0: fr.x, y0: LY, w: LW, thread: 'thread', tint: centre && restring > 0.5 ? '#86b86f' : fr.tint, u, names: centre, ...(centre ? {} : { from: 2 }) }));
     out.push(...cloth(fr, 2));
-    out.push({ id: `lm-nm${k}`, ...txt(fr.name, [fr.x, -1.72, 0.9], { h: 0.2, ink: 'gold', from: 2 }) });
+    out.push({ id: `lm-nm${k}`, ...txt(fr.name, [fr.x, -1.72, 1.6], { h: 0.2, ink: 'gold', from: 2 }) }); // forward of the cloths and beads, so they never cross the names
   });
   out.push(...slateOn('lm-sl', [0, 2.75, -0.6], [
     'BCS: bottom-up filtering, bipole grouping (V1, V2)',
@@ -125,9 +127,9 @@ const twoCamps = set('tc', (l) => [
   { id: 'tc-cc-l4', kind: 'slab', material: 'iron', channel: 1, tint: '#6a6f78', pos: [0, FT + 0.51, 0.2], size: [1.6, 0.34, 0.5], g: 60, from: 2 },
   { id: 'tc-t6', ...txt('layer 6', [0, FT + 0.12, 0.6], { h: 0.17, ink: 'gold', from: 2 }) },
   { id: 'tc-t4', ...txt('layer 4', [0, FT + 0.46, 0.6], { h: 0.17, ink: 'gold', from: 2 }) },
-  { id: 'tc-al', kind: 'tubes', material: 'brass', channel: 3, paths: [[[-1.75, -0.44, 0.3], [-1.2, -0.4, 0.3], [-0.84, -1.38, 0.3]]], thick: 0.04, g: 50, from: 2 },
-  { id: 'tc-ar', kind: 'tubes', material: 'brass', channel: 3, paths: [[[1.75, -0.44, 0.3], [1.2, -0.4, 0.3], [0.84, -1.38, 0.3]]], thick: 0.04, g: 50, from: 2 },
-  { id: 'tc-fold', kind: 'tubes', material: 'brass', channel: 3, paths: [[[0.84, FT + 0.17, 0.3], [1.1, FT + 0.34, 0.3], [0.84, FT + 0.51, 0.3]]], thick: 0.035, g: 30, from: 2 },
+  { id: 'tc-al', kind: 'tubes', smooth: SMOOTH_ROD, material: 'brass', channel: 3, paths: [[[-1.75, -0.44, 0.3], [-1.2, -0.4, 0.3], [-0.84, -1.38, 0.3]]], thick: 0.04, g: 50, from: 2 },
+  { id: 'tc-ar', kind: 'tubes', smooth: SMOOTH_ROD, material: 'brass', channel: 3, paths: [[[1.75, -0.44, 0.3], [1.2, -0.4, 0.3], [0.84, -1.38, 0.3]]], thick: 0.04, g: 50, from: 2 },
+  { id: 'tc-fold', kind: 'tubes', smooth: SMOOTH_ROD, material: 'brass', channel: 3, paths: [[[0.84, FT + 0.17, 0.3], [1.1, FT + 0.34, 0.3], [0.84, FT + 0.51, 0.3]]], thick: 0.035, g: 30, from: 2 },
   { id: 'tc-c', ...txt('one decision circuit: 6 → 4', [0, -0.95, 0.5], { h: 0.2, ink: 'gold', from: 2 }) },
 ], (l, end) => [
   lab('a', 'unconscious inference shapes every percept', [-2.75, -0.2, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 1.6, 2.2, 8.2, 8.8) }),

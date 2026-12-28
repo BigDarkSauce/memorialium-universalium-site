@@ -15,6 +15,8 @@ import { ownSet as set, lab, win, floor, FLOOR_Y, cistern, wheel, slateUp as sla
 import { sampleAt } from '../../../../core/cmrb/gate.js';
 import * as V from './c18-values.js';
 import { PROOFS as ALL } from './c18-rigor.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'a bent pipe curves round';
 
 const { f3 } = V;
 
@@ -137,10 +139,10 @@ export const PROOFS = ALL;
 const CX = -3.0; const WX = -0.9;
 const tapWheel = (p, l, y, S, ang) => [
   ...cistern(`${p}-c`, [CX, FLOOR_Y + 0.02, 0], y, { w: 1.5, h: 1.8, d: 1.0 }),
-  { id: `${p}-spring`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[-5.0, 1.6, 0], [-4.0, 1.6, 0], [-3.4, 1.0, 0], [-3.3, 0.1, 0]]], thick: 0.06, g: 70 },
+  { id: `${p}-spring`, kind: 'tubes', smooth: SMOOTH_PIPE, material: 'iron', channel: 1, paths: [[[-5.0, 1.6, 0], [-4.0, 1.6, 0], [-3.4, 1.0, 0], [-3.3, 0.1, 0]]], thick: 0.06, g: 70 },
   ...rod(`${p}-spring`, [-4.0, 1.54, 0], { thick: 0.035 }),
   { id: `${p}-fall`, kind: 'cloud', material: 'water', body: false, g: 140, k: 1.1, points: (j, n) => { const u = (j + 0.5) / n; return [-3.3 + 0.04 * Math.sin(j), 0.1 - u * 0.9, 0.03 * Math.cos(j * 1.7)]; } },
-  { id: `${p}-out`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[CX + 0.87, -1.55, 0.2], [CX + 1.3, -1.55, 0.2], [CX + 1.5, -0.4, 0.2], [WX - 0.2, -0.45, 0.2]]], thick: 0.06, g: 70 },
+  { id: `${p}-out`, kind: 'tubes', smooth: SMOOTH_PIPE, material: 'iron', channel: 1, paths: [[[CX + 0.87, -1.55, 0.2], [CX + 1.3, -1.55, 0.2], [CX + 1.5, -0.4, 0.2], [WX - 0.2, -0.45, 0.2]]], thick: 0.06, g: 70 },
   { id: `${p}-gate`, kind: 'slab', material: 'iron', channel: 1, pos: [CX + 1.05, -1.25 + 0.25 * clamp(S / 3, 0, 1), 0.2], size: [0.08, 0.5, 0.5], g: 40 },
   { id: `${p}-gate-guide`, kind: 'bar', material: 'iron', channel: 1, a: [CX + 1.05, FT, -0.07], b: [CX + 1.05, -0.6, -0.07], thick: 0.02, g: 12 },
   wheel(`${p}-w`, [WX, -0.95, 0], ang, { radius: 0.62 }),

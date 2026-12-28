@@ -12,6 +12,8 @@ import { keyed as kd, gateLabels as gl } from './rf06-play.js';
 import { fr } from './rf01-play.js';
 import { clampT, beatOf, above } from './rf11-sets.js';
 import * as V from './rf11-values2.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PLOT = 'a plotted curve joins its points smoothly';
 
 export { PROOFS } from './rf11-rigor.js';
 const F = V.fmt;
@@ -102,7 +104,7 @@ const firefliesSet = set('ff', (l) => {
     ...(lit.some(Boolean) ? [{ id: 'ff-lit', float: 'fireflies resting on the branches', kind: 'spheres', material: 'gold', channel: 3, points: SEATS.filter((_, j) => lit[j]), radius: 0.055, g: 40 }] : []),
     ...board('ff-bd', PL.cx, PL.w, PL.h),
     { id: 'ff-axes', float: FL, kind: 'tubes', material: 'chalk', channel: 1, straight: true, paths: [[[CH.ox, CH.oy, BZ + 0.01], [CH.ox + 2.25, CH.oy, BZ + 0.01]], [[CH.ox, CH.oy, BZ + 0.01], [CH.ox, CH.oy + 1.7, BZ + 0.01]]], thick: 0.006, g: 30 },
-    ...(rs.length > 1 ? [{ id: 'ff-r', float: FL, kind: 'tubes', material: 'brass', channel: 2, paths: [rs.map((s) => [CH.ox + CH.sx * s.t, CH.oy + CH.sy * s.r, BZ + 0.02])], thick: 0.012, g: 60 }] : []),
+    ...(rs.length > 1 ? [{ id: 'ff-r', float: FL, kind: 'tubes', smooth: SMOOTH_PLOT, material: 'brass', channel: 2, paths: [rs.map((s) => [CH.ox + CH.sx * s.t, CH.oy + CH.sy * s.r, BZ + 0.02])], thick: 0.012, g: 60 }] : []),
     txt('ff-ar', 'r', [CH.ox + 0.06, CH.oy + 1.62, BZ + 0.15], { h: 0.14, ink: 'chalk', align: 'left' }),
     txt('ff-at', 't', [CH.ox + 2.2, CH.oy - 0.2, BZ + 0.15], { h: 0.14, ink: 'chalk', align: 'left' }),
     above('ff-r0', b >= 2 ? 'coupled: K = 1.5' : 'uncoupled: K = 0', 0, { x: -5.0 }),

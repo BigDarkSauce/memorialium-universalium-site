@@ -21,6 +21,9 @@ import { godelCode, AUSTERE, operon, leibniz, firstWithin, cycleIn, knobTrail, b
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, beads, rowX, fadeIn, retimed, retimeShots, between, spaced } from './ep14-parts.js';
 import { bounds, rod, under, stood, strut, phonedPlay, gapX, foot, bracket, endPost } from './ep14-stand-e.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a thread arcs between two nodes';
+const SMOOTH_WIRE = 'a wire sags between its posts';
 
 export const ANCHORS = Object.freeze({
   domain: 'Lenses, rivers and candles',
@@ -248,7 +251,7 @@ const candleSet = stood({
     { id: 'head', kind: 'bar', material: 'wax', channel: 2, a: [-4.5, -1.45, 0], b: [-4.5, -0.3, 0], thick: 0.16, g: 60 },
     { id: 'doorL', kind: 'bar', material: 'stone', channel: 1, a: [-5.14, -1.55, -1.2], b: [-5.14, 1.6, -1.2], thick: 0.14, g: 80 },
     { id: 'door', kind: 'slab', material: 'iron', channel: 1, pos: [-4.4, 0.05, -1.25], size: [1.2, 3.1, 0.1], g: 200 },
-    { id: 'threads', kind: 'tubes', material: 'thread', channel: 3, paths: NODES.flatMap((v, k) => ORIGIN[v].filter((w) => NODES.includes(w)).map((w) => { const j = NODES.indexOf(w); const mid = (CX(k) + CX(j)) / 2; return [[CX(k), -0.4, 0], [mid, 0.4 + 0.25 * Math.abs(k - j), 0.2], [CX(j), -0.4, 0]]; })), thick: 0.015, g: 300 },
+    { id: 'threads', kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 3, paths: NODES.flatMap((v, k) => ORIGIN[v].filter((w) => NODES.includes(w)).map((w) => { const j = NODES.indexOf(w); const mid = (CX(k) + CX(j)) / 2; return [[CX(k), -0.4, 0], [mid, 0.4 + 0.25 * Math.abs(k - j), 0.2], [CX(j), -0.4, 0]]; })), thick: 0.015, g: 300 },
   ],
   labels: (local, end) => [
     // two rows a phone can tell apart (0.5 apart); the two longest names of the lower row a little apart sideways
@@ -268,7 +271,7 @@ const STEP = 0.9; const knobAt = (local) => { const u = Math.max(0, (local - 2.6
 const PART_PIECE = {
   coil: (x) => ({ id: 'p-coil', kind: 'tubes', material: 'brass', channel: 2, thick: 0.03, g: 120, paths: [Array.from({ length: 40 }, (_, j) => { const a = j * 0.9; return [x - 0.3 + j * 0.015, -1.45 + 0.2 * Math.sin(a), 0.2 * Math.cos(a)]; })] }),
   crystal: (x) => ({ id: 'p-crystal', kind: 'slab', material: 'glass', channel: 2, pos: [x, -1.45, 0], size: [0.32, 0.42, 0.32], rot: [0.4, 0.6, 0], g: 80 }),
-  wire: (x) => ({ id: 'p-wire', kind: 'tubes', material: 'thread', channel: 2, thick: 0.02, g: 80, paths: [[[x - 0.35, -1.6, 0], [x, -1.25, 0.1], [x + 0.35, -1.6, 0]]] }),
+  wire: (x) => ({ id: 'p-wire', kind: 'tubes', smooth: SMOOTH_WIRE, material: 'thread', channel: 2, thick: 0.02, g: 80, paths: [[[x - 0.35, -1.6, 0], [x, -1.25, 0.1], [x + 0.35, -1.6, 0]]] }),
   earphone: (x) => ({ id: 'p-ear', kind: 'disc', material: 'iron', channel: 2, pos: [x, -1.45, 0], radius: 0.24, thick: 0.1, g: 80 }),
 };
 const loudSet = stood({

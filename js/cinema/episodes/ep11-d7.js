@@ -17,6 +17,8 @@ import { FIRST_BLUE } from '../../core/geb/bluecat-cinema.js';
 import { ackermann } from '../../core/geb/loops.js';
 import { set, plate, tile, words, floor, cloud, trail, every, at, lab, win, ease } from './ep11-parts.js';
 import { stood, holdUp, rodsAt, legsAt, rod, bounds, phonedPlay } from './ep11-stand-i.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROD = 'a bent brass rod loops over';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const W27 = wondrousTest(27); const W5 = wondrousTest(5, '3n-1'); const UP1000 = Array.from({ length: 1000 }, (_, i) => wondrousTest(i + 1));
@@ -113,7 +115,7 @@ function rivers(l) {
     out.push({ kind: 'slab', material: 'stone', channel: 1, pos: [x, y - 0.25, -0.6], size: [0.9, 0.5, 0.5], rot: [0, 0, 0.785], g: 60, to: 3 });
     out.push(trail('water', [[x, y - 0.1, -0.4], [x * 0.8, 0.4, -0.1], [x * 0.4, -0.7, 0.1], [x * 0.2, -1.5, 0.3]], { g: 180, k: 0.9, to: 3 }));
   });
-  out.push({ kind: 'tubes', material: 'brass', channel: 2, paths: [[[1.9, -1.45, 0.3], [2.1, 0.1, 0.1], [1.6, 0.4, 0.1], [1.2, -0.3, 0.2], [0.8, -1.45, 0.3]]], thick: 0.04, g: 80, from: 1 });
+  out.push({ kind: 'tubes', smooth: SMOOTH_ROD, material: 'brass', channel: 2, paths: [[[1.9, -1.45, 0.3], [2.1, 0.1, 0.1], [1.6, 0.4, 0.1], [1.2, -0.3, 0.2], [0.8, -1.45, 0.3]]], thick: 0.04, g: 80, from: 1 });
   // three tide marks on a pillar
   out.push({ id: 'rivers-pillar-post', kind: 'bar', material: 'stone', channel: 1, a: [-2.0, -1.55, 0.6], b: [-2.0, 0.3, 0.6], thick: 0.12, g: 50, from: 2 });
   [['1', -1.2], ['2', -0.75], ['3', -0.3]].forEach(([n, y]) => {

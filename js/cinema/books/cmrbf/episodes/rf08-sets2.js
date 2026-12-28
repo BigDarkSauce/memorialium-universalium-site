@@ -10,6 +10,8 @@ import { cisterns } from './rf03-kit.js';
 import { slate, T4, T5 } from './rf07-sets.js';
 import { row, clampT, PLB, millBoard, millAt } from './rf08-sets.js';
 import * as V from './rf08-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ORBIT = 'an orbit traced on the glass curves';
 
 const { R, L, Ph } = V; const F = V.fmt;
 const top = (id, s, k = 0, o = {}) => txt(id, s, [o.x ?? -2.45, 0.98 + 0.24 * (1 - k), BZ + 0.15], { h: o.h ?? 0.15, ink: k ? 'chalk' : 'gold', align: 'left' });
@@ -47,7 +49,7 @@ const regionsSet = set('rg', (l) => {
       return [...tray(`rg-t${i}`, tr, { g: 360 }), raked(`rg-path${i}`, tr, inBox(R.upTo(p.run, Math.max(t, 0.02), 50)), { material: 'thread', tint: '#c8423a', channel: 3, thick: 0.009 }), marble(`rg-m${i}`, onSand(tr, inBox(R.upTo(p.run, Math.max(t, 0.02), 50)).at(-1)), { r: 0.055 })];
     }),
     ...BOWL.pieces,
-    { id: 'rg-orbit', float: 'a path drawn on the glass', kind: 'tubes', material: 'thread', channel: 3, tint: '#c8423a', paths: [R.upTo(V.PORTRAITS[3].run, Math.max(tOf(3), 0.02), 50).map((q) => BOWL.surf(q, 0.012))], thick: 0.009, g: 50 },
+    { id: 'rg-orbit', float: 'a path drawn on the glass', kind: 'tubes', smooth: SMOOTH_ORBIT, material: 'thread', channel: 3, tint: '#c8423a', paths: [R.upTo(V.PORTRAITS[3].run, Math.max(tOf(3), 0.02), 50).map((q) => BOWL.surf(q, 0.012))], thick: 0.009, g: 50 },
     marble('rg-m3', BOWL.surf(R.pointAt(V.PORTRAITS[3].run, tOf(3))), { r: 0.055 }),
     ...V.PORTRAITS.map((p, i) => head(`rg-n${i}`, p.id, XS[i] - 0.3, TOP + 0.3, { z: 0.02, h: 0.16, ink: lit === i ? 'gold' : 'chalk' })),
     ...slate('rg-pf', l, T5, [[0, 'λ² − T λ + D = (λ − λ₁)(λ − λ₂)'], [0, 'λ₁ + λ₂ = T,   λ₁ λ₂ = D'], [1, 'D < 0: opposite signs, saddle'], [2, 'D > 0, T² > 4D: node'], [2, 'stable if T < 0'], [3, 'T² < 4D: λ = T/2 ± i√(D − T²/4)'], [4, 'T = 0, D > 0: centre'], [4, `node (${V.TD.node.tr}, ${V.TD.node.det}), focus (${V.TD.focus.tr}, ${V.TD.focus.det})`]], { h: 0.15 }),
@@ -69,7 +71,7 @@ const fragileSet = set('fg', (l) => {
     raked('fg-path', DOME, R.upTo(UF_SMALL, Math.max(tu, 0.02), 60), { material: 'thread', tint: '#c8423a', channel: 3, thick: 0.01 }),
     marble('fg-m', onSand(DOME, R.pointAt(UF_SMALL, tu))),
     ...BOWL2.pieces,
-    { id: 'fg-orbit', float: 'a path drawn on the glass', kind: 'tubes', material: 'thread', channel: 3, tint: damped ? '#d98a3a' : '#c8423a', paths: [R.upTo(run, Math.max(tt, 0.02), 60).map((q) => BOWL2.surf(q, 0.012))], thick: 0.01, g: 50 },
+    { id: 'fg-orbit', float: 'a path drawn on the glass', kind: 'tubes', smooth: SMOOTH_ORBIT, material: 'thread', channel: 3, tint: damped ? '#d98a3a' : '#c8423a', paths: [R.upTo(run, Math.max(tt, 0.02), 60).map((q) => BOWL2.surf(q, 0.012))], thick: 0.01, g: 50 },
     marble('fg-m2', BOWL2.surf(R.pointAt(run, tt))),
     ...(damped ? [{ id: 'fg-pinch', kind: 'cloud', material: 'sand', body: false, g: 160, k: 1.1, points: (j) => { const u = ((j * 0.618034) % 1); const a = j * 2.4; return [-1.6 + 0.03 * Math.cos(a), TOP + 0.08 + 0.9 * u, 0.55 + 0.03 * Math.sin(a)]; } }] : []),
     head('fg-d0', l < 4.4 ? 'unstable focus' : `radius × ${V.UF.e2}`, -5.45, TOP + 1.0, { z: -0.5 }),
@@ -114,7 +116,7 @@ const lensSet = set('ln', (l) => {
   const say = { s10: `λ = ${V.JAC.s10e.join(', ')}`, sco: `λ = ${V.JAC.scoE.join(', ')}`, cco: `λ = ${V.JAC.ccoE.join(', ')}`, c10: 'λ = −1, −1' }[cur[3]];
   const say2 = { s10: V.JAC.s10t, sco: V.JAC.scoT, cco: V.JAC.ccoT, c10: V.JAC.c10T }[cur[3]];
   return [
-    floor('ln-floor'), ...board('ln-bd', -2.0, 2.6), ...axes('ln-ax', PLL, [0, 0], HI),
+    floor('ln-floor'), ...board('ln-bd', -2.0, 2.6), ...axes('ln-ax', PLL, [0, 0], HI, ['x', 'y'], { ax: [0.06, -0.14] }), // x beside the axis's end, clear of the lens rim at (1, 0)
     field('ln-fd', PLL, Ph.competition(a), [0, 0], HI), ...nullclines('ln-nc', PLL, a), beads('ln-eq', PLL, eq.map((q) => q.x)),
     ...lens('ln-lens', [c[0], c[1], 0.45]),
     ...inset('ln-in', showLin ? LIN[cur[3]] : [], showLin ? e.J : null, { say: showLin ? say : 'the lens view', say2: showLin ? say2 : '' }),
@@ -152,7 +154,7 @@ const tomodelsSet = set('tm', (l) => [
   floor('tm-floor'), ...(l < 8.8 ? millAt('tm-mill', V.A_SHARE, [0.667, 0.667], 1.1 * l, 1.1 * l, l) : []),
   ...(l >= 0.4 ? hearth('tm-hearth', -2.3, 1.3, 0.45, 0.12) : []),
   ...(l >= 8.8 ? cisterns('tm-cis', [0.4, 0.667], [false, false], 0, l, { xs: [-1.3, 0.65] }) : []),
-  head('tm-r0', l < 4.6 ? 'two wheels: a toy of choice' : l < 8.8 ? 'a fire and its ash' : 'two cisterns: slow gates', l < 8.8 ? -5.4 : -2.9, TOP + 1.75, { z: -0.6 }),
+  head('tm-r0', l < 4.6 ? 'two wheels: a toy of choice' : l < 8.8 ? 'a fire and its ash' : 'two cisterns: slow gates', l < 8.8 ? -5.4 : -2.9, l < 8.8 ? TOP + 1.75 : TOP + 1.9, { z: -0.6 }), // above the cisterns' pipe
 ]);
 
 // ================================================ share: the hold, Share or choose ===========================================

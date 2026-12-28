@@ -13,6 +13,8 @@ import { PLAY, CREDIT, INDEX } from './c02-play.js';
 import { HOLD } from './c02-hold.js';
 import { win, lab, set, cloud, trail, flame, f2, txt, slate, column, bell, line, plot } from './c02-kit.js';
 import { easel } from './c09-kit.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'threads drawn between bells sag';
 
 const F = -1.9;
 const floor = (w = 12, d = 4, tint = '#2e2a26') => ({ id: 'c02-floor', kind: 'slab', material: 'stone', channel: 1, tint, pos: [0, F - 0.02, 0], size: [w, 0.06, d], g: 220, k: 0.35 });
@@ -145,7 +147,7 @@ const bow = set('bw', (l) => {
   out.push({ id: 'bw-chart-slate', kind: 'slab', material: 'stone', channel: 1, tint: '#22252a', pos: [3.1, -0.3, -0.15], size: [3.8, 2.8, 0.1], g: 160, from: 1 }, ...easel('bw-chart-ez', { x: [1.2, 5.0], y: [-1.7, 1.1], z: -0.15, d: 0.1, floorY: F + 0.01, from: 1 }));
   HOV.forEach((h, c) => out.push(line(plot(h.errors.map((e) => e - E0), SL).map(([x, y]) => [x, y - 0.15, -0.04]), { mat: 'chalk', tint: CURVE_TINT[c], thick: 0.03, from: 1, alpha: win(l, 11 + c * 1.4, 12 + c * 1.4), g: 90 })));
   out.push(line([[SL.x0, SL.y0 - 0.2, -0.05], [SL.x1 + 0.1, SL.y0 - 0.2, -0.05]], { mat: 'chalk', thick: 0.012, from: 1, g: 40 }));
-  out.push({ id: 'bw-tangle', float: 'threads drawn between rival bells: a picture of learned confusion', kind: 'tubes', material: 'thread', channel: 2, paths: [2, 3, 4].map((i) => [[BX(i - 1), BY - 0.45, 0.1], [BX(i), BY - 0.7, 0.2], [BX(i + 1), BY - 0.45, 0.1]]), thick: 0.015, from: 1, alpha: win(l, 23.4, 24.4), g: 80 });
+  out.push({ id: 'bw-tangle', float: 'threads drawn between rival bells: a picture of learned confusion', kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 2, paths: [2, 3, 4].map((i) => [[BX(i - 1), BY - 0.45, 0.1], [BX(i), BY - 0.7, 0.2], [BX(i + 1), BY - 0.45, 0.1]]), thick: 0.015, from: 1, alpha: win(l, 23.4, 24.4), g: 80 });
   return out;
 }, (l, end) => [
   ...HOV.map((h, c) => lab(`h${c}`, `w ${h.w} s, W ${h.W} s: ${f2(h.total, 1)}`, [3.9, 2.2 - c * 0.28, 0], { tone: c < 2 ? 'gold' : 'light', size: 'xs', alpha: end(11.5 + c * 1.4) })),

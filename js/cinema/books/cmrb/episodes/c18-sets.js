@@ -39,7 +39,7 @@ const hearthHouse = set('hh', (l) => {
 const GY = FLOOR_Y + 0.08;
 const ROOM = Object.freeze({ window: [-3.2, GY, 0.9], hearth: [0, GY, -0.9], table: [3.2, GY, 0.9], other: [3.2, GY, -1.6] });
 const trialsAt = (l) => (l < 9 ? 0 : clamp(Math.floor((l - 9) / 1.5) + 1, 1, 6));
-const band = (id, a, b, w, o = {}) => ({ id, kind: 'band', material: 'chalk', channel: 2, path: [[a[0], GY + 0.1, a[2]], [(a[0] + b[0]) / 2, GY + 0.1, (a[2] + b[2]) / 2 + 0.25], [b[0], GY + 0.1, b[2]]], width: Math.max(0.05, w), g: 90, ...o });
+const band = (id, a, b, w, o = {}) => ({ id, kind: 'band', material: 'chalk', channel: 2, path: [[a[0], GY + 0.15, a[2]], [(a[0] + b[0]) / 2, GY + 0.15, (a[2] + b[2]) / 2 + 0.25], [b[0], GY + 0.15, b[2]]], width: Math.max(0.05, w), flat: true, g: 90, ...o });
 const twoBridges = set('tb', (l) => {
   const n = trialsAt(l); const p = V.PAIR_STEPS[n]; const recall = l > 21.4;
   const lit = (k) => ({ window: l > 0.6 ? 1 : 0, hearth: (l > 9 && l < 21) || (recall && p.after.v > 0.3) || l > 25.6 ? 1 : 0, table: (l > 13.2 && l < 21) || (recall && p.fires[0]) ? 1 : 0 })[k];

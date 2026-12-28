@@ -16,6 +16,8 @@ import { NEEDLES, FOOT_TWIGS } from './ep10-film.js';
 import { post, backLegs, bar, floated, phonedPlay } from './ep10-stand-b.js';
 import { placed, readLevel, contained, strokeLength } from '../../core/geb/strokes-cinema.js';
 import { picture, SURGERY, TRAIL, trail, LOOP, cycleOf, share, ORGAN, organAt } from '../../core/geb/hillary-cinema.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_BRANCH = 'branches grow in curves';
 
 const FLOOR = -1.6;
 const PIC = picture();
@@ -333,7 +335,7 @@ function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
     });
     if (sid === 'orchard') {
       const talk = local >= 10.6; const s = talk ? solidity(local, 13.0, scene.dur + 0.05) : solidity(local, 3.8, 10.65);
-      out.push({ id: talk ? 'tree-p' : 'tree', kind: 'tubes', material: 'root', channel: 2, solid: s, paths: kept(talk).map((b) => b.path), thick: 0.05 });
+      out.push({ id: talk ? 'tree-p' : 'tree', kind: 'tubes', smooth: SMOOTH_BRANCH, material: 'root', channel: 2, solid: s, paths: kept(talk).map((b) => b.path), thick: 0.05 });
       out.push({ id: 'hill', kind: 'tubes', material: 'root', channel: 2, solid: s, pos: HILL, paths: NEEDLES, thick: 0.028 });
       // the tree's taproot and the mound's foot twigs run on into the ground (the twigs as in episode 10's own mound)
       out.push({ id: 'orchard-tree-root', kind: 'bar', material: 'root', channel: 2, solid: s, a: TREE[0].path[0], b: [TREE[0].path[0][0], -1.9, TREE[0].path[0][2]], thick: 0.05 });

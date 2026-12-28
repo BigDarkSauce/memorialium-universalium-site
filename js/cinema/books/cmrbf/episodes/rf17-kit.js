@@ -19,6 +19,8 @@
  */
 import { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, board, BZ, FL, PL, pP, plotBoard, bars, curve, baseLine, PB, bP, hash } from './rf12-kit.js';
 import { mercuryColumn, jarLevelY } from './rf06-kit.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_NECK = 'a harp neck is a curved beam';
 
 export { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, board, BZ, FL, PL, pP, plotBoard, bars, curve, baseLine, PB, bP, hash, mercuryColumn, jarLevelY };
 
@@ -67,7 +69,7 @@ export function harp(id, shapes, o = {}) {
   return [
     { id: `${id}-box`, kind: 'slab', material: 'wood', channel: 1, tint: '#6a4a2c', pos: [(xl + xr) / 2, TOP + 0.15, HP.z], size: [xr - xl + 0.1, 0.3, 0.42], g: 50, ...sh(o) },
     { id: `${id}-pillar`, kind: 'bar', material: 'wood', channel: 1, tint: '#5a3c22', a: [xl, TOP + 0.3, HP.z], b: [xl, HP.foot + HP.L + 0.08, HP.z], thick: 0.07, g: 20, ...sh(o) },
-    { id: `${id}-neck`, kind: 'tubes', material: 'wood', channel: 1, tint: '#5a3c22', paths: [[[xl, HP.foot + HP.L + 0.08, HP.z], ...xs.map((x, i) => [x, tops[i] + 0.04, HP.z]), [xr, tops[n - 1] + 0.04, HP.z]]], thick: 0.06, g: 40, ...sh(o) },
+    { id: `${id}-neck`, kind: 'tubes', smooth: SMOOTH_NECK, material: 'wood', channel: 1, tint: '#5a3c22', paths: [[[xl, HP.foot + HP.L + 0.08, HP.z], ...xs.map((x, i) => [x, tops[i] + 0.04, HP.z]), [xr, tops[n - 1] + 0.04, HP.z]]], thick: 0.06, g: 40, ...sh(o) },
     ...xs.map((x, i) => ({ id: `${id}-s${i}`, kind: 'tubes', material: 'thread', channel: 2, tint: '#e8d8b0', paths: [range(41).map((j) => { const u = j / 40; return [x + shapes[i](u), HP.foot + (tops[i] - HP.foot) * u, HP.z]; })], thick: 0.01, g: 50, ...sh(o) })),
   ];
 }

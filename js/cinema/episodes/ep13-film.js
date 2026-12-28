@@ -21,6 +21,8 @@ import { PLAY, INDEX, CREDIT, HOLD } from './ep13-play.js';
 import { createForms, TABLES, BASE_TABLE } from './ep13-forms.js';
 import { fade, currentShot, shotSolid } from './ep12-forms.js';
 import { legs } from './ep13-stand.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROOT = 'a forking root grows in curves';
 
 const lerp = (a, b, u) => a.map((x, i) => x + (b[i] - x) * u);
 const group = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -187,7 +189,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       const depth = W.top + 0.35 - (W.bottom + 0.3); const fall = (0.8 * Math.max(0, local - 5.0)) % depth; const y = W.top + 0.35 - fall;
       B({ id: 'stone', kind: 'spheres', material: 'stone', channel: 3, solid: s, radius: F.STONE_R, points: [[0, y, 0.3]], float: 'a stone in free fall down the well' });
     }
-    if (key.startsWith('fork:')) B({ id: 'fork', kind: 'tubes', material: 'root', channel: 2, paths: F.forkPaths(+key.split(':')[1]), thick: 0.08 });
+    if (key.startsWith('fork:')) B({ id: 'fork', kind: 'tubes', smooth: SMOOTH_ROOT, material: 'root', channel: 2, paths: F.forkPaths(+key.split(':')[1]), thick: 0.08 });
     const m = /^table:(\d)$/.exec(key);
     if (m) { const g = F.gridOf(TABLES[+m[1]].length); B({ id: 'cage', kind: 'grid', material: 'brass', channel: 2, xs: g.xs, ys: g.ys, z: 0.05, thick: 0.03 }); out.push(...cageLegs(held('cage'), g)); }
     return out;

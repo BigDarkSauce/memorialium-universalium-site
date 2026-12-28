@@ -13,6 +13,8 @@ import { makeDive, FRONT, fade, lerp, ease, vlerp, textProp, beam, part, P, L } 
 import { withModels } from '../dive-kit.js';
 import { SCENES as MORE, MODELS as MORE_MODELS, PROOFS as MORE_PROOFS } from './ep15-d7-more.js';
 import { iron, leg, legs, FLOOR, phonedScenes } from './ep15-stand-k.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_CHANNEL = 'channels wind across the delta';
 
 const S = solidity;
 const X = (p, dx = 0, dy = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz];
@@ -53,8 +55,8 @@ const delta = {
     }
     return [
       { id: 'spring', kind: 'cloud', material: 'water', grains: 300, glow: 1.2, at: (j, g) => X(SPRING, (g(1) - 0.5) * 0.4, (g(2) - 0.5) * 0.4, (g(3) - 0.5) * 0.4) },
-      { id: 'channels', kind: 'tubes', material: 'chalk', channel: 1, solid: s * (1 - 0.75 * gate), paths, thick: 0.03, grains: 1600 },
-      { id: 'kept', kind: 'tubes', material: 'brass', channel: 2, solid: s, paths: keep, thick: 0.06, grains: 300 },
+      { id: 'channels', kind: 'tubes', smooth: SMOOTH_CHANNEL, material: 'chalk', channel: 1, solid: s * (1 - 0.75 * gate), paths, thick: 0.03, grains: 1600 },
+      { id: 'kept', kind: 'tubes', smooth: SMOOTH_CHANNEL, material: 'brass', channel: 2, solid: s, paths: keep, thick: 0.06, grains: 300 },
       { id: 'sea', kind: 'water', material: 'water', channel: 1, solid: s * fade(local, 12.0, 13.0), pos: [3.8, -1.6, 0.4], radius: 1.4, ripple: [0, 0.4, local % 2, 1], grains: 300 },
       { id: 'crab', kind: 'spheres', material: 'gold', channel: 2, solid: s * fade(local, 16.4, 17.0), radius: 0.12, points: [[lerp(-3.8, 4.2, ease((local - 16.4) / 8)), -1.85, 1.0]], tint: '#ff8a4a', grains: 0 },
     ];

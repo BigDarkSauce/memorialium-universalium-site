@@ -21,6 +21,8 @@
 import { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, go, run, board, BZ, FL, head, marble } from './rf09-kit.js';
 import { hourglass, jar as glassJar } from '../../../../core/cinema/props.js';
 import { FAMILIES } from './rf10-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_CORD = 'a lamp cord lies slack';
 
 export { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, go, run, board, BZ, FL, head, marble, hourglass, glassJar };
 
@@ -141,7 +143,7 @@ export function lamp(id, x, o = {}) {
   ];
 }
 /** The cord from the switch's base to the lamp's foot, lying on the floor. */
-export const cord = (id, o = {}) => ({ id, kind: 'tubes', material: 'thread', channel: 1, tint: '#3a2a1a', paths: [[[SW.x0 + 1.37, TOP + 0.02, SW.z], [SW.x0 + 1.55, TOP + 0.012, SW.z + 0.1], [SW.lampX - 0.22, TOP + 0.012, SW.z + 0.05]]], thick: 0.012, g: 20, ...sh(o) });
+export const cord = (id, o = {}) => ({ id, kind: 'tubes', smooth: SMOOTH_CORD, material: 'thread', channel: 1, tint: '#3a2a1a', paths: [[[SW.x0 + 1.37, TOP + 0.02, SW.z], [SW.x0 + 1.55, TOP + 0.012, SW.z + 0.1], [SW.lampX - 0.22, TOP + 0.012, SW.z + 0.05]]], thick: 0.012, g: 20, ...sh(o) });
 
 // ---- the response board: the lamp's rest states against the input ------------------------------------------------------------
 export const HB = Object.freeze({ ox: -0.6, oy: TOP + 0.55, ui: 0.55, ux: 1.7, imax: 2.0 });

@@ -14,6 +14,9 @@ import { set, lab, win, txt, cloud, trail, cam, floor, FLOOR_TOP, easel, shelf, 
 import { funnel as glassFunnel, bell as castBell } from '../../../../core/cinema/props.js';
 import { f3 } from './c08-values.js';
 import { PROOFS as ALL } from './c08-rigor.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a hanging thread sags';
+const SMOOTH_ROOT = 'a root grows in curves';
 
 const FY = FLOOR_TOP;
 const KS = Object.keys(LETTER);
@@ -138,7 +141,7 @@ const manyMany = set('mm', (l) => {
     { ...txt('a', [FUN[1][0], FUN[1][1] + 1.3, 0.2], { h: 0.36, font: 'serif', ink: 'chalk', from: 1 }), id: 'mm-ta' },
     ...castBell('mm-bell', { top: BELL, height: 0.7, floorY: FY, swing: 0.12 * Math.sin(8 * l) * win(l, 15.4, 16.0), from: 2 }).pieces,
     { ...txt('ay', [BELL[0], 0.7, 0.3], { h: 0.3, font: 'serif', ink: 'gold', from: 2 }), id: 'mm-tay' },
-    ...[0, 1].map((k) => ({ id: `mm-th${k}`, kind: 'tubes', material: 'thread', channel: 1, paths: [[[FUN[k][0], -0.25, 0], [(FUN[k][0] + BELL[0]) / 2, -0.75 + 0.4 * tie, 0.3], [BELL_AT.lip[0], BELL_AT.lip[1], 0.3]]], thick: 0.02, g: 50, from: 2 })),
+    ...[0, 1].map((k) => ({ id: `mm-th${k}`, kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 1, paths: [[[FUN[k][0], -0.25, 0], [(FUN[k][0] + BELL[0]) / 2, -0.75 + 0.4 * tie, 0.3], [BELL_AT.lip[0], BELL_AT.lip[1], 0.3]]], thick: 0.02, g: 50, from: 2 })),
     dots('mm-E', grid(EF.E), 3, [-1.8, -0.6, 1.02], 'gold', 3), dots('mm-F', grid(EF.F), 3, [-1.1, -0.6, 1.02], 'gold', 3),
     { id: 'mm-efbd', kind: 'slab', material: 'stone', channel: 1, tint: '#1e1c21', pos: [-1.45, -0.6, 0.95], size: [1.3, 0.85, 0.05], g: 30, from: 3 },
     ...easel('mm-efez', { x: [-2.1, -0.8], y: [-1.025, -0.175], z: 0.95, d: 0.05, floorY: FY, from: 3 }),
@@ -159,7 +162,7 @@ const rover = set('rv', (l) => {
     { id: 'rv-seed', kind: 'spheres', material: 'gold', channel: 3, radius: 0.22, points: [SEED], g: 40 },
     ...SPR.map(([x, y], k) => ({ id: `rv-sp${k}`, kind: 'water', material: 'water', channel: 3, pos: [x, y - 0.15, 0.2], radius: 0.42, ripples: 1, g: 60 })),
     ...[0, 1, 2].map((k) => ({ id: `rv-r${k}`, kind: 'tubes', material: 'root', channel: 2, paths: [rootPath(k, 1)], thick: 0.05, g: 60, alpha: k === 0 ? Math.min(1, 1 - snap + regrow) : 1 })),
-    { id: 'rv-r3', kind: 'tubes', material: 'root', channel: 2, paths: [rootPath(3, Math.max(win(l, 5.0, 8.0), regrow))], thick: 0.05, g: 60 },
+    { id: 'rv-r3', kind: 'tubes', smooth: SMOOTH_ROOT, material: 'root', channel: 2, paths: [rootPath(3, Math.max(win(l, 5.0, 8.0), regrow))], thick: 0.05, g: 60 },
     ...NAMES.map((t, k) => ({ ...txt(t, [SPR[k][0], SPR[k][1] - 0.62, 0.4], { h: 0.2, font: 'serif', ink: 'gold' }), id: `rv-n${k}` })),
     ...slab('rv-sl', [0, 2.1, -0.2], [`winner replaced: first erased ${ERASED} / ${PAIRS.length}`, `matching rule: first kept ${KEPT} / ${PAIRS.length}`], { h: 0.18, froms: [1, 2], ink: 'gold' }),
   ];

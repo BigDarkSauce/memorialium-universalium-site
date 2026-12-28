@@ -16,6 +16,8 @@ import { phonedAt } from '../books/cmrb/episodes/c04-parts.js'; // a phone frame
 import { miu } from '../../core/geb/index.js';
 import { allStrings, theoremsWithin, listUntilU, sortQuestion, CANDIDATES, invariantChecks, guidedCost, blindSearch } from '../../core/geb/miu-dives-cinema.js';
 import { at, lab, set, board, cloud, trail, win, every } from './ep01-parts.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_TUNNEL = 'tunnels wind through the rock';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const MSTR = allStrings(7).filter((s) => /^M[IU]*$/.test(s));
@@ -37,7 +39,7 @@ function hill(l, { ladders = false } = {}) {
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -0.3, -0.5], size: [6.6, 3.8, 0.4], g: 360 },
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, 1.65, 0], size: [6.6, 0.12, 1.4], g: 120 },
-    { kind: 'tubes', material: 'root', channel: 2, paths: [[[SHAFT_X, 1.6, -0.2], [SHAFT_X, -2.0, -0.2]], ...TUNNELS.map(([, y, len]) => [[SHAFT_X, y, -0.2], [SHAFT_X + len * 0.5, y - 0.12, -0.2], [SHAFT_X + len, y + 0.05, -0.2]])], thick: 0.11, g: 360 },
+    { kind: 'tubes', smooth: SMOOTH_TUNNEL, material: 'root', channel: 2, paths: [[[SHAFT_X, 1.6, -0.2], [SHAFT_X, -2.0, -0.2]], ...TUNNELS.map(([, y, len]) => [[SHAFT_X, y, -0.2], [SHAFT_X + len * 0.5, y - 0.12, -0.2], [SHAFT_X + len, y + 0.05, -0.2]])], thick: 0.11, g: 360 },
     { kind: 'text', text: 'M', pos: [SHAFT_X, 2.05, 0.1], height: 0.5, material: 'gold', channel: 3 },
     ...TUNNELS.map(([s, y, len]) => ({ kind: 'text', text: s, pos: [SHAFT_X + len + 0.15, y + 0.05, 0.05], height: 0.26, align: 'left', material: 'gold', channel: 3 })),
     cloud('light', [SHAFT_X + lamp[2], lamp[1] + 0.05, 0], [0.3, 0.3, 0.3], { g: 160, k: 1.4 }),

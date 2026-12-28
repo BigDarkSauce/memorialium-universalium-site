@@ -10,6 +10,8 @@ import { penrose, LOOP_STEPS, loopRises, canonRound, hasTop, LETTERS, solidOf, s
 import { project } from '../../core/geb/strange-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
 import { legs, rod, floated, phonedPlay } from './ep16-stand-b.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a drawn thread curves';
 
 // ---- the bars --------------------------------------------------------------------------------------------------------
 const PEN = penrose(2.6, [-1.6, -1.3, -1.0]);
@@ -190,7 +192,7 @@ const SETS = {
       ...GR.map((r, k) => { const g = { id: `globe${k}`, kind: 'spheres', material: 'glass', channel: 2, points: [[G[0], G[1], G[2]]], radius: r, g: [700, 300, 180, 120][k] }; return k ? floated(g, 'a picture inside the glass globe, seen through it') : g; }),
       { id: 'stand', kind: 'bar', material: 'brass', channel: 3, a: [0, -1.55, 0], b: [0, G[1] - GR[0] + 0.05, 0], thick: 0.16, g: 100 },
       ...['1', '2', '3', '4'].map((n, k) => ({ id: `num${k}`, kind: 'text', text: n, font: 'serif', material: 'chalk', channel: 3, pos: [-2.1 + k * 0.5, -1.3, 1.0], rot: [-0.35, 0, 0], height: 0.34, g: 300 })),
-      { id: 'close', kind: 'tubes', material: 'thread', channel: 3, paths: [[[0.1, G[1], 0.1], [0.9, G[1] + 0.9, 0.5], [2.0, -0.2, 0.6], [2.2, -1.2, 0.4], [1.0, -1.5, 0.6]]], thick: 0.03, alpha: fadeIn(local, 16.4, 17.4), g: 160 },
+      { id: 'close', kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 3, paths: [[[0.1, G[1], 0.1], [0.9, G[1] + 0.9, 0.5], [2.0, -0.2, 0.6], [2.2, -1.2, 0.4], [1.0, -1.5, 0.6]]], thick: 0.03, alpha: fadeIn(local, 16.4, 17.4), g: 160 },
     ],
     labels: (local, end) => {
       const closed = local > 16.4;

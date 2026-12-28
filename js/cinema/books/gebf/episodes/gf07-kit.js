@@ -16,6 +16,8 @@
 import { lantern as lanternProp, jar as jarProp } from '../../../../core/cinema/props.js';
 import { set, lab, win, ease, clamp01, floor, strike, FLOOR_Y, textWidth, proof, inksFor, txt, plate, litAt, lerp, GROUND, tagLine, tag, RAIL_Y } from './gf06-kit.js';
 import { shelf, post, plinth } from './gf04-kit.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_WIRE = 'a wire strung between lanterns sags';
 
 export { set, lab, win, ease, clamp01, floor, strike, FLOOR_Y, textWidth, proof, inksFor, txt, plate, litAt, lerp, GROUND, tagLine, tag, RAIL_Y, shelf, post, plinth };
 
@@ -169,7 +171,7 @@ export function cheapRing(id, c, R, links, lit, o = {}) {
     off.length ? { id: `${id}-off`, kind: 'spheres', material: 'glass', channel: 2, points: off, radius: GLOBE, tint: SOOT, g: Math.max(16, 10 * off.length), ...s } : null,
     on.length ? { id: `${id}-fire`, kind: 'cloud', material: 'fire', body: false, g: o.fire ?? 60 * on.length, ...s, points: (j) => { const p = on[j % on.length]; const u = hash(j, 7); return [p[0] + (hash(j, 8) - 0.5) * 0.1 * (1 - u), p[1] - 0.05 + u * 0.18, p[2] + (hash(j, 9) - 0.5) * 0.1 * (1 - u)]; } } : null,
     litWires.length ? { id: `${id}-litw`, kind: 'tubes', material: 'brass', channel: 1, paths: litWires, thick: 0.012, g: 20 * litWires.length, float: 'wires strung between lanterns', ...s } : null,
-    darkWires.length ? { id: `${id}-darkw`, kind: 'tubes', material: 'iron', tint: '#9a4030', channel: 1, paths: darkWires, thick: 0.012, g: 20 * darkWires.length, float: 'wires strung between lanterns', ...s } : null,
+    darkWires.length ? { id: `${id}-darkw`, kind: 'tubes', smooth: SMOOTH_WIRE, material: 'iron', tint: '#9a4030', channel: 1, paths: darkWires, thick: 0.012, g: 20 * darkWires.length, float: 'wires strung between lanterns', ...s } : null,
   ].filter(Boolean);
 }
 /** A full oil lantern (props.lantern) standing on the floor at foot, lit (a flame of fire grains) or dark. */

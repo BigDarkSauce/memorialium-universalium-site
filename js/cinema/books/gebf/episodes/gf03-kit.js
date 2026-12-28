@@ -65,7 +65,7 @@ export function backWall(id, pieces, o = {}) {
 export const lineY = (y, n, i, h = 0.24, gap = 1.55) => y + ((n - 1) / 2) * h * gap - i * h * gap;
 
 /** A rust bar struck through text of height h centred at pos. */
-export const strike = (id, pos, text, h, o = {}) => { const half = textWidth(text, h) / 2 + 0.1; return { id, kind: 'bar', material: 'rust', channel: 2, a: [pos[0] - half, pos[1] + 0.06, pos[2] + 0.06], b: [pos[0] + half, pos[1] - 0.06, pos[2] + 0.06], thick: 0.02, g: 80, ...sh(o) }; };
+export const strike = (id, pos, text, h, o = {}) => { const half = textWidth(text, h) / 2 + 0.1; return { id, kind: 'bar', material: 'rust', channel: 2, a: [pos[0] - half, pos[1] + 0.06, pos[2] + 0.06], b: [pos[0] + half, pos[1] - 0.06, pos[2] + 0.06], thick: 0.02, g: 80, strikes: 'a rust stroke that crosses the word out; the word stays readable under it', ...sh(o) }; };
 
 /** A composing stick: a brass rail and one iron sort per non-space character, gold letter on each face; centred on pos. */
 export function sorts(id, pos, text, o = {}) {

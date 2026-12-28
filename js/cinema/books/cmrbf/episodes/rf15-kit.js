@@ -16,6 +16,8 @@
 import { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, board, BZ, FL, PL, pP, plotBoard, bars, curve, baseLine, PB, bP, hash } from './rf12-kit.js';
 import { bell, jar, chain } from '../../../../core/cinema/props.js';
 import { cdfNormal, invNormal, pdfNormal } from '../../../../core/cmrbf/prob.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a tied thread sags';
 
 export { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, board, BZ, FL, PL, pP, plotBoard, bars, curve, baseLine, PB, bP, hash, bell, jar };
 
@@ -111,7 +113,7 @@ export function quill(id, F, H, o = {}) {
   ];
 }
 /** A thread from the wall's top to the quill's nib. */
-export const tie = (id, c, F, H, o = {}) => ({ id, float: 'a thread tied from the glass wall to the quill', kind: 'tubes', material: 'thread', channel: 3, tint: '#e0b04a', paths: [[wallTop(c), [wallTop(c)[0] * 0.5 + rocP(F, H)[0] * 0.5, Math.max(wallTop(c)[1], rocP(F, H)[1]) + 0.25, 0.3], rocP(F, H, 0.03)]], thick: 0.006, g: 50, ...sh(o) });
+export const tie = (id, c, F, H, o = {}) => ({ id, float: 'a thread tied from the glass wall to the quill', kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 3, tint: '#e0b04a', paths: [[wallTop(c), [wallTop(c)[0] * 0.5 + rocP(F, H)[0] * 0.5, Math.max(wallTop(c)[1], rocP(F, H)[1]) + 0.25, 0.3], rocP(F, H, 0.03)]], thick: 0.006, g: 50, ...sh(o) });
 /** Gold dust under a traced ROC on the board: n grains under H(F). */
 export const goldDust = (id, Hof, n = 500, o = {}) => ({ id, kind: 'cloud', material: 'gold', body: false, g: n, k: 1.1, points: (j) => { const F = hash(j, 71); return bP(F, 1.8 * Hof(F) * hash(j, 73), 1, 0.015); }, ...sh(o) });
 /** Beads of a marble race on the tray: pairs [s, n] at d, each pair tied by a thread (gold where the signal bead is ahead). */

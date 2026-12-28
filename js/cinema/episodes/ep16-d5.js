@@ -8,6 +8,8 @@
 import { unwatched, recall, interleave, MEMORIES, tile, tiles, CANDIDATES, matched, machine, withOwnOutput, godelOf } from '../../core/geb/self-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
 import { legs, rod, bracket, floated, phonedPlay } from './ep16-stand-b.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_CORD = 'a speaking cord sags';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 8.6) => ({ pos, look, span });
@@ -157,8 +159,8 @@ const SETS = {
         { id: 'horn-stand-foot', kind: 'disc', material: 'iron', tint: '#4a4440', channel: 1, grains: false, pos: [0, -1.585, 0], radius: 0.3, thick: 0.03, rot: [Math.PI / 2, 0, 0] },
         floated({ id: 'me', kind: 'spheres', material: 'glass', channel: 3, points: cluster(ME, 9, 0.3), radius: 0.17, g: 300 }, CONSTELLATION),
         floated({ id: 'friend', kind: 'spheres', material: 'gold', channel: 3, points: cluster(FRIEND, 9, 1.1), radius: 0.17, g: 300 }, CONSTELLATION),
-        { id: 'cord-me', kind: 'tubes', material: 'thread', channel: 1, paths: [[[-0.5, 0.2, 0], [-1.6, 0.7, 0.2], [ME[0] + 0.7, ME[1] + 0.2, 0]]], thick: 0.03, alpha: who === 'me' ? 1 : who ? 0.15 : 0, g: 80 },
-        { id: 'cord-fr', kind: 'tubes', material: 'thread', channel: 1, paths: [[[0.5, 0.2, 0], [1.6, 0.7, 0.2], [FRIEND[0] - 0.7, FRIEND[1] + 0.2, 0]]], thick: 0.03, alpha: who === 'friend' ? 1 : who ? 0.15 : 0, g: 80 },
+        { id: 'cord-me', kind: 'tubes', smooth: SMOOTH_CORD, material: 'thread', channel: 1, paths: [[[-0.5, 0.2, 0], [-1.6, 0.7, 0.2], [ME[0] + 0.7, ME[1] + 0.2, 0]]], thick: 0.03, alpha: who === 'me' ? 1 : who ? 0.15 : 0, g: 80 },
+        { id: 'cord-fr', kind: 'tubes', smooth: SMOOTH_CORD, material: 'thread', channel: 1, paths: [[[0.5, 0.2, 0], [1.6, 0.7, 0.2], [FRIEND[0] - 0.7, FRIEND[1] + 0.2, 0]]], thick: 0.03, alpha: who === 'friend' ? 1 : who ? 0.15 : 0, g: 80 },
         { id: 'notes', kind: 'cloud', material: 'light', body: false, g: 300, points: (j, count) => { const u = j / count; const a = u * 9; return [Math.sin(a) * 0.3 * u + (u - 0.5) * 6.4, 1.6 + 0.25 * Math.sin(a * 1.7), 0.3]; } },
       ];
     },

@@ -20,6 +20,8 @@ import { plate, words, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
 import { lab, set, cloud, trail, flame, tiles, every } from './ep01-parts.js';
 import { stood, legs, rod, bar, floated } from './ep09-stand-f.js';
 import { phonedPlay } from './ep07-stand.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a hanging thread sags';
 
 const FLOOR = -1.9;
 // ---- the numbers ------------------------------------------------------------------------------------------------------
@@ -164,7 +166,7 @@ function bottle(l) {
     { kind: 'bar', material: 'glass', channel: 2, a: [0.7, -0.7, 0], b: [1.6, -0.7, 0], thick: 0.35, g: 80 },
     table(-1.7, { pos: [-1.0, -1.75, 0], size: [3.0, 0.08, 1.3] }),
     ...drawWorld(W, { u: 0.16, base: [-1.0, -1.7, 0], tag: 'b' }).out.map((p) => ({ ...p, g: 8 })),
-    { kind: 'tubes', material: 'thread', channel: 2, paths: [[[-2.66, -0.74, 0], [-2.4, -0.6, 0], [-1.0, 0.25, 0], [0.4, -0.6, 0], [0.66, -0.74, 0]]], thick: 0.01, g: 60 },
+    { kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 2, paths: [[[-2.66, -0.74, 0], [-2.4, -0.6, 0], [-1.0, 0.25, 0], [0.4, -0.6, 0], [0.66, -0.74, 0]]], thick: 0.01, g: 60 },
     // outside the glass: a flickering bulb and its chain of chores running off
     flame([2.6, 0.9, 0], { g: 260, h: 0.3, w: 0.18 }),
     { kind: 'spheres', material: 'glass', channel: 2, points: [[2.6, 1.0, 0]], radius: 0.22, alpha: 0.4 + 0.6 * flick, g: 60 },

@@ -12,6 +12,9 @@ import { floor, cask, wheel, slate, strike, integral, at, trace, curve, FLOOR_Y 
 import { bell as castBell, balance, lantern, board } from '../../../../core/cinema/props.js';
 import { easel } from './c09-kit.js';
 import * as V from './c04-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'a bent pipe curves round';
+const SMOOTH_THREAD = 'a hanging thread sags';
 
 const { f3, f2 } = V;
 const cloudOf = (pts) => (j) => pts[j % pts.length];
@@ -54,7 +57,7 @@ const bellMeal = set('bm', (l) => {
     // the learned link: a brass rod from the bell frame's post to the bowl's rim, as solid as the weight is strong
     { id: 'bm-rod-bar', kind: 'bar', material: 'brass', channel: 1, a: [BELL_PIVOT[0] + 0.61, 1.5, 0.0], b: [BOWL[0] - 0.5, TABLE[1] + 0.31, 0.0], thick: 0.03, g: 40, from: 1, alpha: clamp(w.bell, 0, 1) },
     ...afloat([
-      ...STARTS.map(([, p], i) => ({ id: `bm-threads-${i}`, kind: 'tubes', material: 'thread', channel: 2, paths: [[p, [(p[0] + KNOT[0]) / 2, (p[1] + KNOT[1]) / 2 + 0.3, 0.5], KNOT]], thick: 0.03, g: 70, from: 2 })),
+      ...STARTS.map(([, p], i) => ({ id: `bm-threads-${i}`, kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 2, paths: [[p, [(p[0] + KNOT[0]) / 2, (p[1] + KNOT[1]) / 2 + 0.3, 0.5], KNOT]], thick: 0.03, g: 70, from: 2 })),
       { id: 'bm-threads-knot', kind: 'spheres', material: 'gold', channel: 3, radius: 0.13, points: [KNOT], g: 30, from: 2 },
     ], 'the resonance: four threads knotted, a diagram of a state of the brain and not a thing in the room'),
   ];
@@ -177,8 +180,8 @@ const cisternSet = set('cs', (l) => {
     floor('cs-floor'),
     ...cask('cs-c', [C1[0], STAND, C1[2]], y / V.GATE.B).pieces,
     // the spring: a standpipe rising from the floor and bending over the jar
-    { id: 'cs-spring-pipe', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-4.1, STAND, 0], [-4.1, 1.7, 0], [-3.9, 2.2, 0], [-3.4, 2.2, 0], [-3.0, 1.3, 0], [-2.9, 0.2, 0]]], thick: 0.06, g: 80 },
-    { id: 'cs-drain-pipe', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-2.15, -1.55, 0.3], [-1.5, -1.4, 0.3], [-1.2, 0.2, 0.3], [-0.75, 0.05, 0.3]]], thick: 0.06, g: 80 },
+    { id: 'cs-spring-pipe', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'iron', channel: 1, paths: [[[-4.1, STAND, 0], [-4.1, 1.7, 0], [-3.9, 2.2, 0], [-3.4, 2.2, 0], [-3.0, 1.3, 0], [-2.9, 0.2, 0]]], thick: 0.06, g: 80 },
+    { id: 'cs-drain-pipe', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'iron', channel: 1, paths: [[[-2.15, -1.55, 0.3], [-1.5, -1.4, 0.3], [-1.2, 0.2, 0.3], [-0.75, 0.05, 0.3]]], thick: 0.06, g: 80 },
     { id: 'cs-fall', kind: 'cloud', material: 'water', body: false, g: 160, k: 1.1, points: (j, n) => { const u = (j + 0.5) / n; return [-2.9 + 0.04 * Math.sin(j), 0.2 - u * 0.9, 0.03 * Math.cos(j * 1.7)]; } },
     wheel('cs-wheel-gear', W1, ang, { radius: 0.62 }),
     { id: 'cs-wheel-axle', kind: 'bar', material: 'iron', channel: 1, a: [W1[0], W1[1], 0], b: [W1[0], -1.9, -0.2], thick: 0.06, g: 20 },
@@ -235,7 +238,7 @@ function twin(prefix, run, cums, t, { jOn, extra = 0, from, to } = {}) {
     // tonic arousal I: one iron pipe over both jars, on a post of its own, pouring into each mouth
     { id: `${prefix}-pipe-tube`, kind: 'tubes', material: 'iron', channel: 1, paths: [[[CON[0], -0.42, -0.3], [CON[0], 0.55, -0.3], [COFF[0], 0.55, -0.3], [COFF[0], -0.42, -0.3]]], thick: 0.05, g: 90, straight: true, ...sh },
     { id: `${prefix}-pipe-post`, kind: 'bar', material: 'iron', channel: 1, a: [0, STAND, -0.3], b: [0, 0.55, -0.3], thick: 0.06, g: 20, ...sh },
-    { id: `${prefix}-jpipe-tube`, kind: 'tubes', material: 'brass', channel: 1, paths: [[[-4.45, 0.9, -0.1], [-4.0, 0.9, -0.1], [-3.82, -0.47, -0.1]]], thick: 0.05, g: 60, alpha: jOn, ...sh },
+    { id: `${prefix}-jpipe-tube`, kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', channel: 1, paths: [[[-4.45, 0.9, -0.1], [-4.0, 0.9, -0.1], [-3.82, -0.47, -0.1]]], thick: 0.05, g: 60, alpha: jOn, ...sh },
     { id: `${prefix}-jpipe-post`, kind: 'bar', material: 'wood', channel: 1, a: [-4.3, STAND, -0.1], b: [-4.3, 0.86, -0.1], thick: 0.05, g: 16, alpha: jOn, ...sh },
     ...(extra ? [{ id: `${prefix}-dI-tube`, kind: 'tubes', material: 'brass', channel: 1, paths: [[[0, 0.8, -0.3], [0, 0.58, -0.3]]], thick: 0.09, g: 30, alpha: extra, ...sh }] : []),
   ];
@@ -313,7 +316,7 @@ const arousalSet = set('ar', (l) => {
 const GY = -1.82;
 const RES = { eat: [-2.7, GY, -1.3], mate: [2.7, GY, -1.3] };
 const LOCK = [0, GY, 1.75];
-const band = (id, pts, score, o = {}) => ({ id, kind: 'band', material: 'thread', channel: 2, tint: '#4fb3d9', path: pts.map(([x, z]) => [x, GY + 0.04, z]), width: Math.max(0.06, 0.5 * score), g: 140, ...o });
+const band = (id, pts, score, o = {}) => ({ id, kind: 'band', material: 'thread', channel: 2, tint: '#4fb3d9', path: pts.map(([x, z]) => [x, GY + 0.04, z]), width: Math.max(0.06, 0.5 * score), flat: true, g: 140, ...o });
 const canalsSet = set('cn', (l) => {
   const gateUp = win(l, 14.2, 15.4) * 0.55;
   return [
@@ -345,8 +348,8 @@ const canalsSet = set('cn', (l) => {
     lab('he', 'hunger drive', [RES.eat[0], GY + 0.5, RES.eat[2] - 0.9], { tone: 'light', size: 'xs', alpha: end(1.4) }),
     lab('se', 'sex drive', [RES.mate[0], GY + 0.5, RES.mate[2] - 0.9], { tone: 'light', size: 'xs', alpha: end(1.6) }),
     lab('lock', 'the one lock: one behaviour at a time', [2.4, GY + 0.3, LOCK[2]], { tone: 'dim', size: 'xs', alpha: end(2.4) }),
-    lab('h0', `${f2(c[0].drive)} · food cue ${f2(c[0].cue)}`, [-3.1, GY + 0.3, 0.9], { tone: 'gold', size: 'sm', alpha: sh0(5.0) }),
-    lab('h1', `${f2(c[1].drive)} · no cue`, [2.4, GY + 0.3, 0.2], { tone: 'gold', size: 'sm', alpha: sh0(5.4) }),
+    lab('h0', `${f2(c[0].drive)} · food cue ${f2(c[0].cue)}`, [-3.1, GY + 0.3, 1.65], { tone: 'gold', size: 'sm', alpha: sh0(5.0) }),
+    lab('h1', `${f2(c[1].drive)} · no cue`, [2.95, GY + 0.3, 0.35], { tone: 'gold', size: 'sm', alpha: sh0(5.4) }),
     lab('h2', `hierarchy: drives race, ${V.HIER.winner === 'mate' ? 'sex' : 'hunger'} wins; released: ${V.HIER.released ?? 'nothing'}`, [0, GY + 0.3, 3.0], { tone: 'ember', size: 'sm', alpha: sh0(9.4) }),
     lab('t1', `heterarchy: ${f2(c[0].drive)} + ${f2(c[0].cue)} = ${f2(V.HETER.scores[0])} against ${f2(V.HETER.scores[1])}; released: ${V.HETER.released === 'eat' ? 'eating' : V.HETER.released}`, [0, GY + 0.3, 3.0], { tone: 'gold', size: 'sm', alpha: sh1(14.4) }),
     lab('d1', `dessert: ${f2(d[0].drive)} + ${f2(d[0].cue)} = ${f2(V.DESSERT_HETER.scores[0])} against ${f2(V.DESSERT_HETER.scores[1])}; released: ${V.DESSERT_HETER.released === 'eat' ? 'eating' : V.DESSERT_HETER.released}`, [0, GY + 0.3, 3.0], { tone: 'gold', size: 'sm', alpha: sh2(18.6) }),

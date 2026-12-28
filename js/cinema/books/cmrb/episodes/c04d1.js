@@ -20,6 +20,8 @@ import { shuttle } from '../../../../core/cmrb/c04-learning.js';
 import { floor, cask, wheel, curve, FLOOR_Y, phonedAt } from './c04-parts.js';
 import { column } from '../../../../core/cinema/props.js';
 import { f1, f2, f3, SHIFT, gPlus, gMinus, gNet, PARTIAL, SHUTTLE } from './c04-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'a bent pipe curves round';
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 /** Phone framing on every camera key (docs/MAKING-OBJECTS.md "On a phone"); desktop ignores it. */
@@ -172,8 +174,8 @@ const partialSet = set('pr', (l) => {
     wheel('pr-wheel-gear', WH, -1.4 * speed * l, { radius: 0.9 }),
     { id: 'pr-wheel-axle', kind: 'bar', material: 'iron', channel: 1, a: WH, b: [0, FLOOR_Y, -0.3], thick: 0.07, g: 20 },
     // each sluice leaves its jar through the wall low down and pours over the top of the wheel
-    { id: 'pr-sluiceA-pipe', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-2.81, -1.2, 0.2], [-2.0, 1.4, 0.2], [-0.6, 1.2, 0.2]]], thick: 0.06, g: 70 },
-    { id: 'pr-sluiceB-pipe', kind: 'tubes', material: 'iron', channel: 1, paths: [[[2.81, -1.2, 0.2], [2.0, 1.4, 0.2], [0.6, 1.2, 0.2]]], thick: 0.06, g: 70, alpha: 0.35 + 0.65 * both },
+    { id: 'pr-sluiceA-pipe', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'iron', channel: 1, paths: [[[-2.81, -1.2, 0.2], [-2.0, 1.4, 0.2], [-0.6, 1.2, 0.2]]], thick: 0.06, g: 70 },
+    { id: 'pr-sluiceB-pipe', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'iron', channel: 1, paths: [[[2.81, -1.2, 0.2], [2.0, 1.4, 0.2], [0.6, 1.2, 0.2]]], thick: 0.06, g: 70, alpha: 0.35 + 0.65 * both },
     { id: 'pr-pourA', kind: 'cloud', material: 'water', body: false, g: 140, k: 1.1, points: (j, n) => [-0.55 + 0.03 * Math.sin(j), 1.15 - ((j + 0.5) / n) * 0.5, 0.25] },
     { id: 'pr-pourB', kind: 'cloud', material: 'water', body: false, g: 140, k: 1.1, from: 2, points: (j, n) => [0.55 + 0.03 * Math.sin(j), 1.15 - ((j + 0.5) / n) * 0.5, 0.25] },
   ];

@@ -13,6 +13,8 @@ import { liarWorlds } from '../../core/geb/incompleteness-cinema.js';
 import { formCheck, fragment, listedBy, searchFor, isTrue, aboutTwo, cube, flat, VERSIONS, crabVerdict, checkFantasy, EXPLOSION, explosionHolds, beliefStore, press } from '../../core/geb/church-cinema.js';
 import { makeDive, FRONT, fade, lerp, ease, vlerp, rotXYZ, textProp, beam, part, P, L, textWidth } from './ep15-kit.js';
 import { bar, post, easel, floated, phonedDive, FLOOR } from './ep15-stand-i.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a thread arcs between two cards';
 
 // ---- computed facts the film shows ----------------------------------------------------------------------------------
 const DEPTHS = [0.45, 1, 2.2];
@@ -167,7 +169,7 @@ const libraryScene = {
     return [
       ...library(local, { lit: 0 }),
       ...tablet('lib', '(S0+S0)=SS0', s),
-      ...Array.from({ length: LINK_SHOWN }, (_, i) => ({ id: `link${i}`, kind: 'tubes', material: 'thread', channel: 2, solid: s * (i < shown ? 1 : 0), paths: [linkPath(i)], thick: 0.022, grains: 60 })),
+      ...Array.from({ length: LINK_SHOWN }, (_, i) => ({ id: `link${i}`, kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 2, solid: s * (i < shown ? 1 : 0), paths: [linkPath(i)], thick: 0.022, grains: 60 })),
       textProp('syn', 'syntactic: inside', [-2.9, -0.55, 0.9], { height: 0.32, font: 'serif', material: 'chalk', channel: 3, solid: S(local, 14.6, this.dur + 0.4) }),
       textProp('sem', 'semantic: in its links', [2.2, -0.55, 0.9], { height: 0.32, font: 'serif', material: 'gold', channel: 3, solid: S(local, 14.6, this.dur + 0.4) }),
     ];

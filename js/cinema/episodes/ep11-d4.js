@@ -15,6 +15,8 @@ import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { pqTheorems, pqString, pqTruth, SYSTEMS, orchardRows, leibniz, correctDecimals, hofstadterQ } from '../../core/geb/power-cinema.js';
 import { set, plate, words, floor, cloud, trail, every, at, lab, win, ease } from './ep11-parts.js';
 import { stood, holdUp, under, rod, bounds, strut, named, phonedPlay } from './ep11-stand-h.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_RAIL = 'the rails are bent smoothly';
 
 // ---- the numbers ------------------------------------------------------------------------------------------------------
 const PQ = pqTheorems(40);
@@ -51,12 +53,27 @@ function fridge(l) {
 const START = [0, -1.55, 0]; const CRACK = [0, 1.75, 0];
 const LEFT = [START, [-1.0, -0.8, 0], [-1.25, 0.3, 0], [-0.7, 1.3, 0], CRACK];
 const RIGHT = LEFT.map(([x, y, z]) => [-x, y, z]);
-const along = (path, u) => { const f = Math.min(0.9999, Math.max(0, u)) * (path.length - 1); const i = Math.floor(f); const v = f - i; return path[i].map((x, d) => x + (path[i + 1][d] - x) * v); };
+// The ball rolls on the rail as drawn: the renderer runs a centripetal Catmull-Rom curve through a tubes path (three.js
+// CatmullRomCurve3, js/cinema/bodies.js), so the ball is placed on that same curve, at the same parameter u (0..1).
+const along = (path, u) => {
+  const n = path.length; const f = Math.min(0.9999, Math.max(0, u)) * (n - 1); const i = Math.floor(f); const w = f - i;
+  const sub = (a, b) => a.map((x, d) => x - b[d]); const add = (a, b) => a.map((x, d) => x + b[d]);
+  const p1 = path[i]; const p2 = path[i + 1];
+  const p0 = i > 0 ? path[i - 1] : add(sub(path[0], path[1]), path[0]); const p3 = i + 2 < n ? path[i + 2] : add(sub(path[n - 1], path[n - 2]), path[n - 1]);
+  const dt = (a, b) => Math.pow(a.reduce((s, x, d) => s + (x - b[d]) ** 2, 0), 0.25);
+  let d1 = dt(p1, p2); if (d1 < 1e-4) d1 = 1; const d0 = dt(p0, p1) < 1e-4 ? d1 : dt(p0, p1); const d2 = dt(p2, p3) < 1e-4 ? d1 : dt(p2, p3);
+  return p1.map((x1, d) => {
+    const x0 = p0[d]; const x2 = p2[d]; const x3 = p3[d];
+    const t1 = ((x1 - x0) / d0 - (x2 - x0) / (d0 + d1) + (x2 - x1) / d1) * d1; const t2 = ((x2 - x1) / d1 - (x3 - x1) / (d1 + d2) + (x3 - x2) / d2) * d1;
+    const c2 = -3 * x1 + 3 * x2 - 2 * t1 - t2; const c3 = 2 * x1 - 2 * x2 + t1 + t2;
+    return x1 + t1 * w + c2 * w * w + c3 * w * w * w;
+  });
+};
 function ax(l) {
   const ball = l < 9 ? along(LEFT, (l - 4.6) / 3.6) : along(RIGHT, (l - 9.2) / 3.6);
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, 0.1, -0.35], size: [3.8, 4.1, 0.3], g: 360 },
-    { kind: 'tubes', material: 'brass', channel: 2, paths: [LEFT, RIGHT], thick: 0.05, g: 300 },
+    { kind: 'tubes', smooth: SMOOTH_RAIL, material: 'brass', channel: 2, paths: [LEFT, RIGHT], thick: 0.05, g: 300 },
     { kind: 'tubes', straight: true, material: 'iron', channel: 2, paths: [[[-0.35, 2.0, -0.15], [-0.1, 1.85, -0.15], [0.05, 1.95, -0.15], [0.12, 1.7, -0.15], [0.35, 1.6, -0.15]]], thick: 0.04, g: 80 },
     cloud('ash', [0, 1.9, 0], [0.7, 0.3, 0.2], { g: 160, k: 0.5 }),
     { kind: 'spheres', material: 'brass', channel: 2, points: [ball], radius: 0.13, g: 60 },

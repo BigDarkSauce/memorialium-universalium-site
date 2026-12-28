@@ -11,6 +11,8 @@ import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { set, lab, win, ease, txt, slateOn, floor, FLOOR_Y, FT, cistern, millraces, stopwatch, plot, flame, cloud, trail, cam, phonedAt, chalkBoard, shelf } from './c11-kit.js';
 import * as V from './c11-values.js';
 import { PROOFS as ALL } from './c11-rigor.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'a bent pipe curves round';
 // A plot's line runs point to point between its computed values (a smooth curve would invent values between them).
 const straightCurve = (p) => (p?.kind === 'tubes' && /-cv$/.test(p.id ?? '') ? { ...p, straight: true } : p);
 
@@ -196,7 +198,7 @@ const after = set('pa', (l) => {
     floor('pa-floor'),
     ...millraces('pa', { yH: g.yOn, yV: g.yOff, net: 3 * net, falls: true }),
     // the adapter's feed branches off the tonic pipe (its run at y 0.55, z -0.5) and leans over the reservoir it drains
-    { id: 'pa-ad-pipe', kind: 'tubes', material: 'brass', channel: 1, paths: [[[side * 2.4, 0.61, -0.5], [side * 2.4, 0.95, -0.2], [side * 3.4, 0.4, 0.3]]], thick: 0.05, g: 40, alpha: side ? 1 : 0.2 },
+    { id: 'pa-ad-pipe', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', channel: 1, paths: [[[side * 2.4, 0.61, -0.5], [side * 2.4, 0.95, -0.2], [side * 3.4, 0.4, 0.3]]], thick: 0.05, g: 40, alpha: side ? 1 : 0.2 },
     ...slateOn('pa-sl', [0, 2.75, -0.9], [
       `z_ON = ${f3(V.PRE_ZON)} at offset (COVERAGE)`,
       ...V.PRE.map((p) => `z_OFF ${f3(p.zOff)}  →  rebound ${f3(p.rebound)}`),

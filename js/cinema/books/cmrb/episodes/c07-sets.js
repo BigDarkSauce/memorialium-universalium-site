@@ -9,6 +9,8 @@ import { floor, slate, curve, FLOOR_Y } from './c04-parts.js';
 import { easel } from './c09-kit.js';
 import { chalkBoard, pedestal } from './c03-kit.js';
 import * as V from './c07-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'bent feed pipes curve into the manifold';
 
 const { f2 } = V;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -92,7 +94,7 @@ const doubleSet = set('df', (l) => {
     ...chalkBoard('df-board', [G0[0] + GW / 2, G0[1] + 0.8, -0.62], [GW + 0.5, 2.0], { chalk: true, from: 1 }),
     { id: 'df-dark', kind: 'slab', material: 'stone', channel: 1, tint: '#1e1e24', pos: [-3.3 + 0.4 * Math.sign(ex || 1), -0.45, -0.04], size: [0.8 * Math.abs(ex) + 0.01, 1.8, 0.04], g: 60 },
     // coloured feeds into one manifold (every colour feeds the same valves)
-    { id: 'df-feeds', kind: 'tubes', material: 'brass', channel: 1, paths: [-0.75, -0.45, -0.15, 0.15].map((y, i) => [[-2.4, y, 0.1 * i - 0.15], [-1.9, y, 0.1 * i - 0.15], [-1.5, -0.45, 0]]), thick: 0.035, g: 90 },
+    { id: 'df-feeds', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', channel: 1, paths: [-0.75, -0.45, -0.15, 0.15].map((y, i) => [[-2.4, y, 0.1 * i - 0.15], [-1.9, y, 0.1 * i - 0.15], [-1.5, -0.45, 0]]), thick: 0.035, g: 90 },
     { id: 'df-mani', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-1.5, VALVE_A[1], 0], [-1.5, VALVE_B[1], 0]], [[-1.5, VALVE_A[1], 0], [VALVE_A[0], VALVE_A[1], 0]], [[-1.5, VALVE_B[1], 0], [VALVE_B[0], VALVE_B[1], 0]]], thick: 0.06, straight: true, g: 80 },
     { id: 'df-va', kind: 'disc', material: 'brass', channel: 1, pos: VALVE_A, radius: 0.32, thick: 0.18, g: 90 },
     { id: 'df-vb', kind: 'disc', material: 'brass', channel: 1, pos: VALVE_B, radius: 0.32, thick: 0.18, g: 90 },

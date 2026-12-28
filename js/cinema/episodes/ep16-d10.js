@@ -12,6 +12,8 @@ import { withModels } from '../dive-kit.js';
 import { allAuthorships, graphCounts, climb, pressure, confidence, evidenceChain, selfImage, classify } from '../../core/geb/vortex-cinema.js';
 import { makeDive, indexOf, part, P, fail } from './ep16-kit.js';
 import { rod, floated, phonedPlay } from './ep16-stand-d.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'a looped pipe curves round';
 
 const fadeIn = (local, a, b) => { const u = Math.min(1, Math.max(0, (local - a) / (b - a))); return u * u * (3 - 2 * u); };
 const VIEW = (pos, look, span = 7.0) => ({ pos, look, span });
@@ -176,7 +178,7 @@ const SETS = {
         { id: 'rise', kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.55, -2.1], size: [3.0, 0.6, 1.6], g: 200 },
         { id: 'court', kind: 'slab', material: 'stone', tint: '#cfc6b6', channel: 1, pos: [0, -0.75, -2.5], size: [1.6, 1.0, 0.9], g: 220 },
         ...[0, 1, 2].map((k) => ({ id: `step${k}`, kind: 'slab', material: 'stone', tint: '#cfc6b6', channel: 1, pos: [0, -1.2 + k * 0.1, -1.7 - k * 0.12], size: [1.2, 0.1, 0.2], g: 30 })),
-        { id: 'loop', kind: 'tubes', material: 'brass', channel: 2, paths: [[[0, -1.0, -1.65], [0.6, -0.6, -1.5], [0.7, 0.0, -1.9], [0.3, 0.1, -2.05], [0, -0.5, -2.0], [0, -0.95, -1.8]]], thick: 0.03, g: 120 },
+        { id: 'loop', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', channel: 2, paths: [[[0, -1.0, -1.65], [0.6, -0.6, -1.5], [0.7, 0.0, -1.9], [0.3, 0.1, -2.05], [0, -0.5, -2.0], [0, -0.95, -1.8]]], thick: 0.03, g: 120 },
         { id: 'exit', kind: 'tubes', material: 'brass', channel: 2, paths: [0, 1, 2, 3, 4].map((k) => [[1.5 + k * 0.3, -1.25 - k * 0.12, -1.6 + k * 0.05], [1.65 + k * 0.3, -1.31 - k * 0.12, -1.58 + k * 0.05]]), thick: 0.025, alpha: fadeIn(local, 16.4, 17.4), g: 60 },
         { id: 'crowd', kind: 'cloud', material: 'sand', body: false, g: 500, points: (j) => [2.9 + 0.6 * (((j * 7919) % 97) / 97 - 0.5), -1.95 + 0.25 * ((j * 31) % 13) / 13, -1.2 + 0.8 * (((j * 104729) % 89) / 89 - 0.5)] },
       ];

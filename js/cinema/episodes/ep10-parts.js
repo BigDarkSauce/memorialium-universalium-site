@@ -31,7 +31,7 @@ export function relief(prefix, terrain, { y = LAND_Y, ...rest } = {}) {
   const T = TERRAINS[terrain];
   return [
     { id: `${prefix}land`, kind: 'slab', material: 'stone', channel: 1, pos: [0, y - 0.1, 0], size: [7.6, 0.2, 4.2], g: 420, ...rest },
-    ...T.rivers.map((r, k) => ({ id: `${prefix}river${k}`, kind: 'band', material: 'glass', tint: '#5aa6ff', channel: 2, path: r.map(([x, z]) => [x, y + 0.025, z]), width: k ? 0.13 : 0.2, g: 160, ...rest })),
+    ...T.rivers.map((r, k) => ({ id: `${prefix}river${k}`, kind: 'band', material: 'glass', tint: '#5aa6ff', channel: 2, path: r.map(([x, z]) => [x, y + 0.06, z]), width: k ? 0.13 : 0.2, flat: true, g: 160, ...rest })),
     ...T.lakes.map(([x, z, r], k) => ({ id: `${prefix}lake${k}`, kind: 'water', material: 'water', channel: 2, pos: [x, y + 0.025, z], radius: r, g: 90, ...rest })),
     { id: `${prefix}ridge`, kind: 'spheres', material: 'stone', channel: 2, radius: 0.3, points: T.ridge.flatMap(([x, z], k) => [[x, y - 0.1, z], [x + 0.25, y - 0.14, z + 0.2]]), g: 160, ...rest },
   ];

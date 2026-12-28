@@ -163,7 +163,7 @@ const deltaSet = {
     return [
       ...tag([
         { id: 'bed', kind: 'cloud', material: 'sand', body: false, g: 2000, points: bed },
-        ...CH.map((c, i) => ({ id: `ch${i}`, kind: 'band', material: 'glass', channel: 1, tint: '#6fb4e8', path: c.map((p) => at3(p)), width: 0.3, twist: 0, g: 160, alpha: dammed && i === 1 ? 0.25 : 1 })),
+        ...CH.map((c, i) => ({ id: `ch${i}`, kind: 'band', material: 'glass', channel: 1, tint: '#6fb4e8', path: c.map((p) => at3(p)), width: 0.3, twist: 0, flat: true, g: 160, alpha: dammed && i === 1 ? 0.25 : 1 })),
         ...CH.map((c, i) => ({ id: `sl${i}`, kind: 'slab', material: 'iron', channel: 2, pos: at3(c[1], FY + 0.2), size: [0.15, 0.4, 0.5], g: 40 })),
         { id: 'pebble', kind: 'spheres', material: 'stone', channel: 3, points: [at3(CH[1][2], FY + 0.15)], radius: 0.22, g: 50 },
         words('typo', 'INSIHGT', [CH[1][2][0], FY + 0.62, CH[1][2][1]], 0.3, 'chalk'),

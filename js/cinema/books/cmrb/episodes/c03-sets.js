@@ -6,6 +6,8 @@
  */
 import { uncoupled, equilibrium, reflectanceShare } from '../../../../core/cmrb/shunting.js';
 import { set, lab, win, f, txt, standSlate as slate, theatreOn as theatre, logLerp, tremble, clamp01, seatX, rowY, rowZ, FRONT_X, BACK_X, SEATS, floor, mercuryJar as kitMercuryJar, jarLevelY, pedestal, chalkBoard, easel, FLOOR_TOP } from './c03-kit.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ARC = 'wiring threads arc between rows';
 /** The kit's mercury jar, its glass clear and its column silver, so it reads as mercury and not water (c03-kit is shared; its look is left alone). */
 const mercuryJar = (...a) => { const j = kitMercuryJar(...a); return { ...j, pieces: j.pieces.map((p) => (/-glass$/.test(p.id) ? { ...p, tint: '#aeb3b8' } : /-fill$/.test(p.id) ? { ...p, tint: '#e6eaee' } : p)) }; };
 
@@ -155,7 +157,7 @@ const derive2 = set('d2', () => {
     floor('d2'), ...theatre('d2-th', occ),
     ...slate('d2', BOARD, ['θᵢ = Iᵢ / (I₁ + I₂ + I₃)', 'Iᵢ above and below: θᵢ rises', 'Iₖ only below:  θᵢ falls', 'own row +,  every other row −'], { h: 0.24, froms: [0, 1, 2, 3], w: 5.0, inks: ['gold', 'gold', 'gold', 'gold'] }),
     { id: 'd2-own', kind: 'tubes', material: 'thread', channel: 1, tint: '#ffd36b', paths: [0, 1, 2].map(own), thick: 0.025, from: 1, g: 150, float: 'a wiring diagram: each row\'s excitation of itself, drawn as a thread' },
-    { id: 'd2-others', kind: 'tubes', material: 'thread', channel: 1, tint: '#e0603a', paths: others, thick: 0.02, from: 2, g: 200, float: 'a wiring diagram: each row\'s inhibition of the others, drawn as threads' },
+    { id: 'd2-others', kind: 'tubes', smooth: SMOOTH_ARC, material: 'thread', channel: 1, tint: '#e0603a', paths: others, thick: 0.02, from: 2, g: 200, float: 'a wiring diagram: each row\'s inhibition of the others, drawn as threads' },
   ];
 }, (l, end) => [
   ...rowLabels(uncoupled(THETA, P), end),
@@ -173,7 +175,7 @@ const derive3 = set('d3', (l) => {
   const arcs = []; for (let i = 0; i < 3; i += 1) for (let k = 0; k < 3; k += 1) if (k !== i) arcs.push(usher(i, k));
   return [
     floor('d3'), ...theatre('d3-th', occ, { back: true }),
-    { id: 'd3-arcs', kind: 'tubes', material: 'thread', channel: 1, tint: '#e0603a', paths: arcs, thick: 0.015, g: 220, float: 'a wiring diagram: the other crowds\' pull on each row\'s back door, drawn as threads' },
+    { id: 'd3-arcs', kind: 'tubes', smooth: SMOOTH_ARC, material: 'thread', channel: 1, tint: '#e0603a', paths: arcs, thick: 0.015, g: 220, float: 'a wiring diagram: the other crowds\' pull on each row\'s back door, drawn as threads' },
     ...slate('d3', BOARD, ['Jᵢ = sum of Iₖ, k ≠ i  (the other crowds)', 'dx/dt = −A·x + (B − x)·Iᵢ − x·Jᵢ', '0 = −(A + Iᵢ + Jᵢ)·x + B·Iᵢ', 'Iᵢ + Jᵢ = I', 'xᵢ = B·Iᵢ / (A + I)', '    = θᵢ · B·I / (A + I)'], { h: 0.22, froms: [0, 0, 1, 2, 3, 3], w: 5.2 }),
   ];
 }, (l, end) => {

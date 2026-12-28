@@ -174,9 +174,9 @@ const scalesSet = {
       ], 2),
       // shot 2: the tape
       ...tag([
-        tape, ...legs('scales-tape', tape, { spread: 0.45, z: -0.3 }),
+        tape, ...legs('scales-tape', tape, { spread: 0.45 }),
         words('terms', TAPE_TXT, [scroll + TAPE_W / 2, 0.6, 0.05], TAPE_H, 'iron', { g: 900 }),
-        ...plated('scales-seen', plate('seen', `${TERMS.length.toLocaleString('en-US')} terms: every integer 1 to ${smallestAbsent(TERMS) - 1} occurs`, [0, 2.2, 0], { height: 0.3 }), { floorY: 0.604 }),
+        ...plated('scales-seen', plate('seen', `${TERMS.length.toLocaleString('en-US')} terms: every integer 1 to ${smallestAbsent(TERMS) - 1} occurs`, [0, 2.2, 0], { height: 0.3 }), { floorY: 0.6 + 0.31, z: -0.06 }),
         ...plated('scales-miss', plate('miss', `smallest not yet seen: ${smallestAbsent(TERMS)}`, [-1.2, -1.0, 0], { height: 0.34 })),
         slot, ...legs('scales-slot', slot),
         words('q', '?', [3.4, -1.0, 0.2], 0.6, 'gold'),

@@ -18,6 +18,8 @@ import { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, board, BZ, 
 import { figure } from './rf04-kit.js';
 import { plate } from './rf01-kit.js';
 import { lantern, column } from '../../../../core/cinema/props.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_CHALK = 'a chalk line drawn freehand curves';
 
 export { set, lab, win, ease, clamp01, floor, txt, range, TOP, lerp, board, BZ, FL, PL, pP, plotBoard, bars, curve, baseLine, PB, bP, hash,
   pegboard, salt, heaps, marked, QB, qAt, figure, plate, lantern, column };
@@ -163,7 +165,7 @@ export function arch(id, x, z, o = {}) {
   return [jamb(`${id}-jl`, -R, -a), jamb(`${id}-jr`, a, R), ...range(N).map(wedge)];
 }
 /** A chalk line on the floor along points [x, z]. */
-export const floorLine = (id, pts, o = {}) => ({ id, float: 'chalk drawn on the floor', kind: 'tubes', material: 'chalk', channel: 1, tint: o.tint, paths: [pts.map(([x, z]) => [x, TOP + 0.006, z])], thick: o.thick ?? 0.008, g: 60, ...sh(o) });
+export const floorLine = (id, pts, o = {}) => ({ id, float: 'chalk drawn on the floor', kind: 'tubes', smooth: SMOOTH_CHALK, material: 'chalk', channel: 1, tint: o.tint, paths: [pts.map(([x, z]) => [x, TOP + 0.006, z])], thick: o.thick ?? 0.008, g: 60, ...sh(o) });
 /** A small lamp (props.lantern) carried along: standing at (x, z). */
 export const walker = (id, x, z, o = {}) => lantern(id, { foot: [x, TOP, z], height: 0.32, ...sh(o) }).pieces;
 

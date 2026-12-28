@@ -11,6 +11,8 @@ import { makeDive, P, every, at, part, indexOf, board, balance, set, tautology, 
 import { stood, under, rod, floated , phonedPlay } from './ep07-stand.js';
 import { checkGEB, theoremsOf, CHAIN, ROWS, truth, tiltOf, interchanges, isWellFormed } from './ep07-rigor.js';
 import { logic } from '../../core/geb/index.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_WIRE = 'a wire bends round in two branches';
 
 const fade2 = (l, a, c) => Math.max(0, Math.min(1, (l - a) / 0.8, (c + 0.5 - l) / 0.5));
 const lab = (id, text, pos, o = {}) => ({ id, text, at: pos, ...o });
@@ -35,7 +37,7 @@ function rewire(l) {
     ...latchRow(-2.6, 0.6, 1, 2), ...latchRow(2.6, 0.6, 1, 2),
     ...[-3.2, -2.0].map((x, i) => ({ kind: 'slab', material: 'brass', channel: 2, pos: [x, 0.6, 0.08], size: [0.55, 0.42, 0.12], g: 80, from: 1, to: 2, id: `lat${i}` })),
     ...['P', 'Q'].flatMap((t, i) => [{ kind: 'text', text: t, pos: [[-3.2, -2.0][i], 0.6, 0.2], height: 0.28, material: 'iron', channel: 3, from: 1, to: 2 }]),
-    { kind: 'tubes', material: 'iron', channel: 2, paths: [[[1.4, 0.6, 0], [1.8, 1.2, 0], [2.8, 1.2, 0], [3.2, 0.6, 0]], [[1.4, 0.6, 0], [1.8, 0.0, 0], [2.8, 0.0, 0], [3.2, 0.6, 0]]], thick: 0.04, g: 120, from: 1, to: 2 },
+    { kind: 'tubes', smooth: SMOOTH_WIRE, material: 'iron', channel: 2, paths: [[[1.4, 0.6, 0], [1.8, 1.2, 0], [2.8, 1.2, 0], [3.2, 0.6, 0]], [[1.4, 0.6, 0], [1.8, 0.0, 0], [2.8, 0.0, 0], [3.2, 0.6, 0]]], thick: 0.04, g: 120, from: 1, to: 2 },
     ...[[2.3, 1.2, 'P'], [2.3, 0.0, 'Q']].flatMap(([x, y, t]) => [{ kind: 'slab', material: 'iron', channel: 2, pos: [x, y, 0.08], size: [0.5, 0.36, 0.12], g: 70, from: 1, to: 2 }, { kind: 'text', text: t, pos: [x, y, 0.2], height: 0.26, material: 'chalk', channel: 3, from: 1, to: 2 }]),
     { kind: 'slab', material: 'brass', channel: 2, pos: [3.9, 0.6, 0.08], size: [0.55, 0.42, 0.12], g: 80, from: 1, to: 2 },
     { kind: 'text', text: '∨', pos: [3.9, 0.6, 0.2], height: 0.28, material: 'iron', channel: 3, from: 1, to: 2 },
@@ -88,7 +90,7 @@ function monks(l) {
   const raise = 0.15 * Math.sin(l * 1.4) * (l < 16 ? 1 : Math.max(0, 1 - (l - 16)));
   return [
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -2.05, 0], size: [10, 0.3, 4], g: 400, k: 0.4 },
-    { kind: 'band', material: 'chalk', channel: 2, path: [[-4, -1.88, 1.6], [-1.4, -1.88, 0.8], [0, -1.88, -1.0], [1.4, -1.88, 0.8], [4, -1.88, 1.6]], width: 0.35, g: 200 },
+    { kind: 'band', material: 'chalk', channel: 2, path: [[-4, -1.845, 1.6], [-1.4, -1.845, 0.8], [0, -1.845, -1.0], [1.4, -1.845, 0.8], [4, -1.845, 1.6]], width: 0.35, flat: true, g: 200 },
     { kind: 'slab', material: 'stone', channel: 1, pos: [0, -1.0, -1.6], size: [1.6, 1.6, 1.4], g: 200 },
     { kind: 'bar', material: 'root', channel: 2, a: [0.6, -0.4, -0.4], b: [0.0, 1.6 + raise, -0.6], thick: 0.06, g: 80 },
     { kind: 'slab', material: 'iron', channel: 2, pos: [-0.25, 1.7 + raise, -0.6], size: [0.7, 0.45, 0.08], g: 100 },

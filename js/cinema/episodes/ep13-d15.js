@@ -13,6 +13,8 @@ import { span } from '../../core/cinema/timeline.js';
 import { nested, SELF_CASES, selfListFits, otherListFits, mixReading, correctReading, tableOf, outside, patch } from '../../core/geb/incompleteness-cinema.js';
 import { makeDive, indexOf, part, P, fail } from '../dive-kit.js';
 import { stood, holdUp, rod, bounds, span as upright, phonedPlay, FLOOR } from './ep13-stand-k.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_THREAD = 'a drawn thread curves';
 
 const V = (at, pos, look, s = 7.0) => ({ at, pos, look, span: s });
 const up = (local, a, b) => span(local, a, b);
@@ -161,7 +163,7 @@ const SETS = {
         { id: 'ring', kind: 'tubes', material: 'thread', channel: 2, tint: '#cfc4b0', paths: [Array.from({ length: 33 }, (_, i) => { const a = (i / 32) * Math.PI * 2; return [0.8 * Math.cos(a), 1.4 + 0.8 * Math.sin(a), -0.35]; })], thick: 0.02, to: 1, g: 200 },
         { id: 'other', kind: 'spheres', material: 'stone', channel: 2, tint: '#d8c8b0', points: [[2.0, 1.0, 0]], radius: 0.3, to: 1, g: 60 },
         { id: 'otherb', kind: 'bar', material: 'stone', channel: 2, tint: '#9a8a78', a: [2.0, 0.65, 0], b: [2.0, -0.6, 0], thick: 0.3, to: 1, g: 80 },
-        { id: 'map', kind: 'tubes', material: 'thread', channel: 2, tint: '#e2c46a', paths: [[[0.8, 1.4, -0.3], [1.4, 1.6, 0], [1.8, 1.1, 0.1]]], thick: 0.02, to: 1, g: 100 },
+        { id: 'map', kind: 'tubes', smooth: SMOOTH_THREAD, material: 'thread', channel: 2, tint: '#e2c46a', paths: [[[0.8, 1.4, -0.3], [1.4, 1.6, 0], [1.8, 1.1, 0.1]]], thick: 0.02, to: 1, g: 100 },
         // the racks: a small one of 4 cells that would need 12 to list itself; a big one of 12 that lists it
         { id: 'rackS', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: rack(-3.0, -1.3, 4, 1), thick: 0.025, from: 1, g: 160 },
         { id: 'rackB', kind: 'tubes', material: 'brass', channel: 2, straight: true, paths: rack(-0.4, -1.3, 4, 3), thick: 0.025, from: 1, g: 200 },

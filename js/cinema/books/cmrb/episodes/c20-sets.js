@@ -6,6 +6,8 @@
 import { column } from '../../../../core/cinema/props.js';
 import { set, lab, win, ease, clamp01, floor, FLOOR_Y, FT, board, word, hourglass, glassRow, chart, plot, marker, pond, dog, strike, ticks, FLAT } from './c20-kit.js';
 import * as V from './c20-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROPE = 'a slack rope sags';
 
 const { f2, f3, list } = V;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -78,7 +80,7 @@ const missingPlank = set('mp', (l) => {
   const xb = rope ? xa : Math.min(xa, GAP[0] - 0.1);
   out.push(walker('mp-wb', xb, ZT));
   out.push({ id: 'mp-po', kind: 'bar', material: 'brass', channel: 1, a: [0.0, FLOOR_Y, ZT - 0.6], b: [0.0, PY + 1.1, ZT - 0.6], thick: 0.07, g: 30, from: 4 });
-  out.push({ id: 'mp-rp', kind: 'tubes', material: 'thread', channel: 2, paths: [[[GAP[0] - 0.2, PY + 0.05, ZT], [0.0, PY + 1.05, ZT - 0.6], [GAP[1] + 0.2, PY + 0.05, ZT]], [[GAP[0] - 0.2, PY + 0.02, ZT], [GAP[1] + 0.2, PY + 0.02, ZT]]], thick: 0.025, g: 70, from: 4 });
+  out.push({ id: 'mp-rp', kind: 'tubes', smooth: SMOOTH_ROPE, material: 'thread', channel: 2, paths: [[[GAP[0] - 0.2, PY + 0.05, ZT], [0.0, PY + 1.05, ZT - 0.6], [GAP[1] + 0.2, PY + 0.05, ZT]], [[GAP[0] - 0.2, PY + 0.02, ZT], [GAP[1] + 0.2, PY + 0.02, ZT]]], thick: 0.025, g: 70, from: 4 });
   out.push(word('mp-ld', 'delay', [-4.6, PY + 0.25, ZD], { h: 0.18, ink: 'chalk' }));
   out.push(word('mp-lt', 'trace', [-4.6, PY + 0.25, ZT], { h: 0.18, ink: 'chalk' }));
   out.push(word('mp-us', 'US', [2.55, PY + 0.2, 1.45], { h: 0.2, ink: 'gold' }));

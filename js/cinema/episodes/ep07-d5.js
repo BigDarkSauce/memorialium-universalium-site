@@ -10,6 +10,8 @@
 import { makeDive, P, every, at, part, indexOf, board, flame, set, tautology } from './ep07-kit.js';
 import { stood, under, rod, pin, floated , phonedPlay } from './ep07-stand.js';
 import { ROWS, truth, isWellFormed, decompose, parseG, showG, tildeVariants } from './ep07-rigor.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'a bent pipe curves round';
 
 const fade2 = (l, a, c) => Math.max(0, Math.min(1, (l - a) / 0.8, (c + 0.5 - l) / 0.5));
 const lab = (id, text, pos, o = {}) => ({ id, text, at: pos, ...o });
@@ -36,7 +38,7 @@ function lane(li, env, shot) {
   ln.branches.forEach((br, bi) => {
     const bx = nb === 1 ? cx : cx + (bi === 0 ? -0.48 : 0.48);
     const path = [[cx, TOP - 0.2, 0], [bx, TOP - 0.55, 0], [bx, BOT + 0.55, 0], [cx, BOT + 0.2, 0]];
-    out.push({ kind: 'tubes', material: 'iron', channel: 2, paths: [path], thick: 0.035, g: 120, ...sh });
+    out.push({ kind: 'tubes', smooth: SMOOTH_PIPE, material: 'iron', channel: 2, paths: [path], thick: 0.035, g: 120, ...sh });
     const open = br.every((g) => gateUp(g, env));
     br.forEach((g, gi) => {
       const y = br.length === 1 ? 0 : 0.42 - gi * 0.84; const up = gateUp(g, env);
@@ -66,7 +68,7 @@ const tests = TESTS.flatMap((s, i) => {
   const c = slot(i); const ok = isWellFormed(s); const w = s.length * 0.18 + 0.9;
   return [
     ...board(c, [`${i + 1}   ${s}`], { h: 0.28, ink: ok ? 'gold' : 'chalk', k: ok ? 0.6 : 0.3, pad: 0.5, w, from: 1, to: 2 }),
-    ...(ok ? [{ kind: 'band', material: 'brass', channel: 2, path: ring(c, w), width: 0.06, closed: true, g: 160, from: 1, to: 2 }] : []),
+    ...(ok ? [{ kind: 'band', material: 'brass', channel: 2, path: ring(c, w), width: 0.06, closed: true, g: 160, from: 1, to: 2, float: 'a ring drawn round a string that parses: a mark, not a thing' }] : []),
   ];
 });
 const build = BUILD.flatMap((s, i) => board([-1.2, 2.0 - i * 0.75, 0], [s.padEnd(10, ' ') + '  ' + BUILD_RULE[i]], { h: 0.28, ink: 'gold', w: 6.2, pad: 0.4, g: 140, to: 1 }));

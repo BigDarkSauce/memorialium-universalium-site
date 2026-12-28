@@ -14,6 +14,8 @@ import { path, drift } from '../camera.js';
 import { solidity } from '../../core/cinema/bodies.js';
 import { PLAY, INDEX, CREDIT } from './ep01-play.js';
 import { createForms } from './ep01-forms.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ROOT = 'roots grow in curves';
 
 const DEFAULT_SIZE = 6;
 const HOLD = Object.freeze({ id: 'play', start: 'MI', goal: 'MUI', maxMoves: 10 });
@@ -122,7 +124,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000 } = {}) {
       // The axiom cut in gold into the granite: the letters' grains settle, then the cut letters read crisp.
       out.push({ id: 'axiom-text', kind: 'text', material: 'gold', channel: 2, solid, text: 'MI', font: 'serif', pos: [0, F.LETTER_Y, -0.24], height: F.HEIGHT * 0.95 });
     }
-    if (scene.id === 'threads') out.push({ id: 'roots', kind: 'tubes', material: 'root', channel: 3, solid: solidity(local, 21.6, scene.dur + 0.4), paths: F.rootPaths(4), thick: 0.035, float: 'the derivation tree drawn as roots in the air: a diagram of moves, not a plant in soil' });
+    if (scene.id === 'threads') out.push({ id: 'roots', kind: 'tubes', smooth: SMOOTH_ROOT, material: 'root', channel: 3, solid: solidity(local, 21.6, scene.dur + 0.4), paths: F.rootPaths(4), thick: 0.035, float: 'the derivation tree drawn as roots in the air: a diagram of moves, not a plant in soil' });
     if (scene.id === 'embers') out.push({ id: 'sieve', kind: 'grid', material: 'iron', channel: 2, solid: solidity(local, 3.4, scene.dur - 0.6), xs: F.SIEVE_XS, ys: F.SIEVE_YS, z: -0.45, thick: 0.035 });
     return out;
   }

@@ -16,6 +16,9 @@ import { RIG } from './c09-rigor.js';
 import { floor, slate, strike, FLOOR_Y, set, lab, win, at as cam, every, grid, clamp01, mix, beads, board, gauge, alarm, stones, txt, hash, standing, shelf, plinth, easel, FLOOR_TOP } from './c09-kit.js';
 import { bell as castBell } from '../../../../core/cinema/props.js';
 import { phoned, cuts, fr } from './c09-play.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ARC = 'drawn threads arc across the map';
+const SMOOTH_ROPE = 'a rope bends round its pulley';
 
 const { f2, f3, sg } = V;
 const FY = FLOOR_Y + 0.04;
@@ -314,7 +317,7 @@ const mtSet = set('mt', (l) => {
     stones('mt-sa', a.left, nE, { tint: '#e9c58f' }), stones('mt-sb', a.right, nEF),
     ...standing('mt-Eb', [-2.1, 2.05, -0.8], { cols: 3, rows: 5, cell: 0.13 }), beads('mt-E', V.EF.E, [-2.1, 2.05, -0.78], { cols: 3, cell: 0.13 }),
     txt('mt-name', l < 13.2 ? '"eff"' : '"ee"', [2.1, 1.95, 0.05], { h: 0.3, ink: l < 13.2 ? 'rust' : 'gold' }),
-    { id: 'mt-map', kind: 'tubes', material: 'thread', channel: 2, paths: [0, 1, 2, 3].map((i) => [[-1.0, 0.2 + i * 0.25, 0.1], [0, 0.4 + i * 0.12, 0.3], [1.0, 0.2 + i * 0.25, 0.1]]), thick: 0.012, g: 80 },
+    { id: 'mt-map', kind: 'tubes', smooth: SMOOTH_ARC, material: 'thread', channel: 2, paths: [0, 1, 2, 3].map((i) => [[-1.0, 0.2 + i * 0.25, 0.1], [0, 0.4 + i * 0.12, 0.3], [1.0, 0.2 + i * 0.25, 0.1]]), thick: 0.012, g: 80 },
     ...slate('mt-slate', [0, -0.9, 0.5], [
       { text: `ρ ← match + ε = ${f3(V.TRACKED.match)} + 0.001`, from: 1 },
       { text: `${f3(V.TRACKED.rhoAfter)} × ${nE} − ${nEF} = ${sg(V.TRACK_NET, 3)} > 0: reset`, from: 1 },
@@ -343,7 +346,7 @@ function bellsAt(id, pA) {
     { id: `${id}-pulhang`, kind: 'bar', material: 'iron', channel: 1, a: [PUL[0], PUL[1] + 0.47, PUL[2] - 0.13], b: [PUL[0], PUL[1], PUL[2] - 0.13], thick: 0.03, g: 10 },
     { id: `${id}-pulaxle`, kind: 'bar', material: 'iron', channel: 1, a: [PUL[0], PUL[1], PUL[2] - 0.13], b: [PUL[0], PUL[1], PUL[2] + 0.08], thick: 0.035, g: 8 },
     { id: `${id}-pul`, kind: 'gear', material: 'iron', channel: 1, pos: PUL, radius: 0.32, teeth: 12, angle: drop * 3, thick: 0.12, g: 60 },
-    { id: `${id}-rope`, kind: 'tubes', material: 'thread', channel: 2, paths: [[[BA[0], BA[1] - drop + 0.3, 0], [-0.3, PUL[1], 0], [0.3, PUL[1], 0], [BB[0], BB[1] + drop + 0.3, 0]]], thick: 0.025, g: 90 },
+    { id: `${id}-rope`, kind: 'tubes', smooth: SMOOTH_ROPE, material: 'thread', channel: 2, paths: [[[BA[0], BA[1] - drop + 0.3, 0], [-0.3, PUL[1], 0], [0.3, PUL[1], 0], [BB[0], BB[1] + drop + 0.3, 0]]], thick: 0.025, g: 90 },
     ...castBell(`${id}-A`, { top: [BA[0], BA[1] - drop + 0.3, 0], height: 0.5, frame: false }).pieces, ...castBell(`${id}-B`, { top: [BB[0], BB[1] + drop + 0.3, 0], height: 0.5, frame: false }).pieces,
   ];
 }

@@ -44,7 +44,7 @@ export function wordSlate(id, pos, lines, o = {}) {
 }
 
 /** A rust bar struck through text of height h centred at pos. */
-export const strike = (id, pos, text, h, o = {}) => { const half = textWidth(text, h) / 2 + 0.1; return { id, kind: 'bar', material: 'rust', channel: 2, a: [pos[0] - half, pos[1] + 0.06, pos[2] + 0.05], b: [pos[0] + half, pos[1] - 0.06, pos[2] + 0.05], thick: 0.02, g: 80, ...o }; };
+export const strike = (id, pos, text, h, o = {}) => { const half = textWidth(text, h) / 2 + 0.1; return { id, kind: 'bar', material: 'rust', channel: 2, a: [pos[0] - half, pos[1] + 0.06, pos[2] + 0.05], b: [pos[0] + half, pos[1] - 0.06, pos[2] + 0.05], thick: 0.02, g: 80, strikes: 'a rust stroke that crosses the word out; the word stays readable under it', ...o }; };
 
 /** Where stone i of a cairn stands (a column with a slight lean), base on the floor at x. */
 export const STONE_R = 0.22;

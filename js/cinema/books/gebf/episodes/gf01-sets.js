@@ -23,7 +23,7 @@ export function hopPebble(pt, c, o = {}) {
   return { ...pebble(pt, o), ...(rest ? {} : { float: 'the invariant pebble in mid-hop from one cup to the next' }) };
 }
 /** A strike through words that are not allowed: a mark on the caption, not a thing. */
-export const strikeMark = (p) => ({ ...p, float: 'a strike through refused words, part of the caption' });
+export const strikeMark = (p) => ({ ...p, float: 'a strike through refused words, part of the caption', strikes: 'a rust stroke that crosses the word out; the word stays readable under it' });
 
 export const EFFECTS = Object.freeze(ruleEffects(MIU));
 export const TABLE = Object.freeze(residueTable(EFFECTS.map(({ add, mul }) => (mul !== undefined ? { mul } : { add })), 3));

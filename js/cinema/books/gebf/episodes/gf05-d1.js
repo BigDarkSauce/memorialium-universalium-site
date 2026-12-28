@@ -130,7 +130,7 @@ const bundles = set('bu', (l) => [
     { id: `bu-sp${k}`, kind: 'spheres', material: 'brass', channel: 2, points: smallPts(k).map(([x, y]) => [x, y, -0.05]), radius: 0.06, g: 12, from: 1, to: 3 },
     ...p.map((b, j) => knot(`bu-sk${k}-${j}`, b.map((x) => smallPts(k)[x]), { from: 1, to: 3, z: -0.03 })),
   ]),
-  { ...txt(`Bell: ${V.BELL.join(', ')}`, [-1.8, -1.85, 0.3], { h: 0.16, ink: 'gold', from: 1, to: 3 }), id: 'bu-bell' },
+  { ...txt(`Bell: ${V.BELL.join(', ')}`, [-1.8, -1.75, 0.3], { h: 0.16, ink: 'gold', from: 1, to: 3 }), id: 'bu-bell' },
   ...pegboard('bu-mb', [3.2, -1.2, -0.08], [2.7, 0.9], { from: 2, to: 3 }),
   ...MILE_PTS.flatMap((p, i) => peg(`bu-m${i}`, p, ['Ann', 'Bo', 'Cy'][i], { from: 2, to: 3, dy: 0.32, dx: 0, h: 0.16 })),
   threads('bu-mt', [threadPath(MILE_PTS[0], MILE_PTS[1], 0.15), threadPath(MILE_PTS[1], MILE_PTS[2], 0.15)], { from: 2, to: 3 }),

@@ -100,8 +100,10 @@ export const vY = (v) => surfY(LV(v), { H: AH });
 /** The membrane cistern at voltage v with sodium's raised basin (+50) and potassium's drain (−77), wheels as gNa and gK. */
 export function spikeCistern(id, l, v, gNa, gK, pulse, o = {}) {
   const Vy = vY(v);
+  // the live reading's word moves off a fixed mark's word when the level is near it (40.5 by +50, âˆ’76.2 by âˆ’77), so they never print over each other
+  const off = (fixed) => { const g = Vy - vY(fixed); return Math.abs(g) < 0.18 ? (g >= 0 ? 0.18 - g : -(0.18 + g)) : 0; };
   return [
-    ...cistern(`${id}-cis`, XC, LV(v), { H: AH, ticks: [{ lev: LV(50), say: '+50' }, { lev: LV(-77), say: '−77' }, ...(o.tick ? [{ lev: LV(v), say: fmt(v, 1), ink: 'gold' }] : [])], gx: CS.R + 0.14, gz: 0.38, th: 0.14 }),
+    ...cistern(`${id}-cis`, XC, LV(v), { H: AH, ticks: [{ lev: LV(50), say: '+50' }, { lev: LV(-77), say: '−77' }, ...(o.tick ? [{ lev: LV(v), say: fmt(v, 1), ink: 'gold', dy: off(50) || off(-77) }] : [])], gx: CS.R + 0.14, gz: 0.38, th: 0.14 }),
     ...branch(`${id}-na`, XC, -1, vY(50), gNa, Vy, l, { feed: true, gmax: 40 }),
     ...branch(`${id}-k`, XC, 1, vY(-77), gK, Vy, l, { dx: 0.62, gmax: 15 }),
     // rf18's tap puts its key on the left of the spout; this tap is fed from the right, so the key sits on the right
@@ -146,8 +148,8 @@ const spikeSet = set('sk', (l) => {
     traceCurve('sk-tr', TRC, 0, 20, b >= 2 ? Math.max(tNow, b >= 4 ? tNow : 10) : tNow) ?? curve('sk-none', [[0, vPlot(-65)], [0.01, vPlot(-65)]], { straight: true, thick: 0.004 }),
     ...(b >= 2 ? [gPlot('sk-gna', CUR.gNa, 20, { material: 'brass', thick: 0.009 }), gPlot('sk-gk', CUR.gK, 20, { material: 'chalk', thick: 0.008 })] : []),
     gold('sk-now', [bP(tNow / 20, vPlot(s.v), 1, 0.05)], { r: 0.045 }),
-    say('sk-r0', b === 3 ? `peak: Na ${V.SPIKE.INa} in, K ${V.SPIKE.IK} out` : `t ${fmt(tNow, 2)} ms:  V ${fmt(s.v, 1)} mV`, 0),
-    say('sk-r1', b >= 2 ? `gNa ${fmt(s.gNa, 1)},  gK ${fmt(s.gK, 1)} mS/cm²` : 'the tap: a 1 ms pulse of 20 μA/cm²', 1),
+    say('sk-r0', b === 3 ? `peak: Na ${V.SPIKE.INa} in, K ${V.SPIKE.IK} out` : `t ${fmt(tNow, 2)} ms:  V ${fmt(s.v, 1)} mV`, 0, { y: TOP + 2.85 }), // both rows a little higher, clear of the tap's key
+    say('sk-r1', b >= 2 ? `gNa ${fmt(s.gNa, 1)},  gK ${fmt(s.gK, 1)} mS/cm²` : 'the tap: a 1 ms pulse of 20 μA/cm²', 1, { y: TOP + 2.85 }),
     ...slate('sk-pf', l, T6, [[0, `peak ${V.SPIKE.peak} mV at ${V.SPIKE.tPeak} ms`], [1, `above 0: ${V.SPIKE.width} ms;  trough ${V.SPIKE.trough}`], [2, `h ${V.SPIKE.h1} → ${V.SPIKE.h3},  n ${V.SPIKE.n1} → ${V.SPIKE.n3}`], [3, `INa −${V.SPIKE.INa},  IK +${V.SPIKE.IK},  IL +${V.SPIKE.IL}`], [4, `Na in ${V.SPIKE.qNa},  least C·ΔV ${V.SPIKE.least}`], [4, `nC/cm²:  ratio ${V.SPIKE.ratio}`], [5, 'V = Σ gE/Σ g:  EK < V < ENa']], { h: 0.15 }),
   ];
 }, (l) => [

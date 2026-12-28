@@ -14,6 +14,8 @@
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, words, tag, window, fadeIn, VIEW, seeded } from './ep09-parts.js';
 import { legs, backLegs, plated, rodsAt, phonedPlay } from './ep09-stand.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_ARROW = 'arrows of action arc between levels';
 
 export const ANCHORS = Object.freeze({
   domain: 'A ship at night',
@@ -224,7 +226,7 @@ const dollsSet = {
     ], 0, Infinity),
     ...tag([
       ...['machine', 'assembly', 'source'].map((l, k) => words(`lv${k}`, l, [DX(1, k + 1), -1.72, 0.7], 0.22, 'gold')),
-      { id: 'acts', kind: 'tubes', material: 'brass', channel: 3, float: 'arrows of action between levels: a diagram drawn over the dolls, not a thing on the shelf', paths: [[[DX(1, 1), 0.3, 0.3], [DX(1, 1) + 0.52, 0.55, 0.35], [DX(1, 2), 0.0, 0.3]], [[DX(1, 2), 0.0, 0.3], [DX(1, 2) + 0.52, 0.3, 0.35], [DX(1, 3), -0.2, 0.3]], [[DX(1, 3), -0.35, 0.45], [DX(1, 2) + 0.2, 0.75, 0.5], [DX(1, 1) - 0.1, 0.45, 0.45]]], thick: 0.03, g: 200 },
+      { id: 'acts', kind: 'tubes', smooth: SMOOTH_ARROW, material: 'brass', channel: 3, float: 'arrows of action between levels: a diagram drawn over the dolls, not a thing on the shelf', paths: [[[DX(1, 1), 0.3, 0.3], [DX(1, 1) + 0.52, 0.55, 0.35], [DX(1, 2), 0.0, 0.3]], [[DX(1, 2), 0.0, 0.3], [DX(1, 2) + 0.52, 0.3, 0.35], [DX(1, 3), -0.2, 0.3]], [[DX(1, 3), -0.35, 0.45], [DX(1, 2) + 0.2, 0.75, 0.5], [DX(1, 1) - 0.1, 0.45, 0.45]]], thick: 0.03, g: 200 },
       ...(() => { const p = plate('chunk', 'a chunk: an inside\nand an outside', [-2.7, 2.75, 0], { height: 0.26, w: 3.6 }); return [...p, ...rodsAt('dolls-chunk', p[0], DOLL_GAPS[0].map((x) => x - 0.06), { floorY: SHELF_TOP })]; })(),
     ], 1, Infinity),
   ],

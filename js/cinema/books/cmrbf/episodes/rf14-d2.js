@@ -20,8 +20,10 @@ export { PROOFS } from './rf14-rigor.js';
 const F = V.fmt; const I = V.INFO;
 
 const at3 = (t, pos, look, span = 11.5) => ({ at: t, pos, look, span });
-const DOORS = fr([-3.6, -1.45, 0.2], 3.9); const BOARD = fr([-0.6, -0.5, -0.1], 3.3);
-export const OBJ = Object.freeze({ doors: { o: DOORS, p: BOARD }, code: { o: DOORS, p: BOARD }, peak: { o: DOORS, p: BOARD }, meaning: { o: DOORS } });
+const DOORS = fr([-3.6, -1.45, 0.2], 3.9); const BOARD = fr([-0.6, -0.5, -0.1], 3.3); const MEANF = fr([-3.8, -1.45, 0.2], 4.1); // meaning: its long 'bridge out' plate whole
+// peak: the board framed a little to the right, so the end of the long 'variance 1' line behind it stays out of the phone frame
+const PEAKB = fr([-0.45, -0.5, -0.1], 3.05);
+export const OBJ = Object.freeze({ doors: { o: DOORS, p: BOARD }, code: { o: DOORS, p: BOARD }, peak: { o: DOORS, p: PEAKB }, meaning: { o: MEANF } });
 export const PAT = Object.freeze({ doors: 'oospso', code: 'spoops', peak: 'ppspps', meaning: 'ooooo' });
 const keyed = (play) => kd(play, OBJ, PAT);
 const first = { dur: 3.0, stagger: 0.6, lift: 0.8 };
@@ -87,7 +89,7 @@ const pathTo = (k) => [[X0, 1.6], TREE.L1[0], TREE.L2[Math.floor(k / 4)], TREE.L
 const along = (pts, u) => { const n = pts.length - 1; const s = clampT(u, 0, 1) * n; const i = Math.min(n - 1, Math.floor(s)); const w = s - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * w, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * w]; };
 const tree = (id) => [...TREE.L1, ...TREE.L2, ...TREE.L3].flatMap(([x, z], i) => arch(`${id}-a${i}`, x, z));
 /** A room plate raised on a low stone plinth, so the third row of arches does not hide its letter. */
-const PLINTH = 0.2;
+const PLINTH = 0.3;
 const raised = (id, x, z, parts) => [
   { id: `${id}-plinth`, kind: 'slab', material: 'stone', channel: 1, tint: '#4c4740', pos: [x, TOP + PLINTH / 2, z], size: [0.3, PLINTH, 0.12], g: 16 },
   ...parts.map((q) => ({ ...q, pos: [q.pos[0], q.pos[1] + PLINTH, q.pos[2]] })),
@@ -125,7 +127,7 @@ const codeSet = set('cc', (l) => {
     floor('cc-floor'), ...C_ARCH.flatMap(([x, z], i) => arch(`cc-a${i}`, x, z)),
     floorLine('cc-main', [[X0 - 0.6, 1.6], ...C_ARCH, [X0 + 1.2, -0.9]]), ...C_ROOM.map(([x, z], i) => floorLine(`cc-side${i}`, [C_ARCH[Math.min(2, i)], [x, z + 0.12]])),
     ...C_NAME.flatMap((w, i) => plate(`cc-r${i}`, C_ROOM[i][0], [w], { z: C_ROOM[i][1], h: 0.13 })),
-    ...(b >= 2 ? walker('cc-lamp', wx, wz) : []),
+    ...(b >= 2 ? walker('cc-lamp', wx, wz).map((p) => (p.material === 'glass' ? { ...p, behindGlass: 'the room plate reads through the lamp\'s small glass chimney as it passes' } : p)) : []),
     ...(b === 1 || b >= 4 ? [...plotBoard('cc'), baseLine('cc-base'), bars('cc-h', H.map((h) => 0.36 * h), { thick: 0.12 }), ...(b >= 4 ? [bars('cc-door', [0, Number(I.dieCode), 0, 0, 0].map((h) => 0.36 * h + 0.004), { material: 'thread', tint: '#e0b04a', thick: 0.05, g: 40 })] : [])] : []),
     above('cc-r0', b === 2 ? `room ${'abcd'[tgt]}: ${I.code4.lengths[tgt]} door${tgt ? 's' : ''}` : `average doors ${I.four}`, 0, { y: TOP + 1.25, z: -1.3, x: -5.1 }),
     above('cc-r1', 'codes: a 0, b 10, c 110, d 111', 1, { y: TOP + 1.25, z: -1.3, x: -5.1 }),
@@ -142,13 +144,13 @@ const peakSet = set('pk', (l) => {
   const slope = Math.log((1 - p) / p) / Math.LN2; const y = 1.6 * I.Hp(p); const dx = 0.12;
   const two = b <= 2 ? [[X0 - 0.3, 0.6]] : [];
   return [
-    floor('pk-floor'), ...two.flatMap(([x, z], i) => arch(`pk-a${i}`, x, z)), ...(b <= 2 ? [...plate('pk-h', X0 - 0.9, ['heads'], { z: -0.2, h: 0.13 }), ...plate('pk-t', X0 + 0.3, ['tails'], { z: -0.2, h: 0.13 }), floorLine('pk-l', [[X0 - 0.3, 1.2], [X0 - 0.3, 0.6], [X0 - 0.9, -0.1]]), floorLine('pk-r', [[X0 - 0.3, 0.6], [X0 + 0.3, -0.1]])] : []),
+    floor('pk-floor'), ...two.flatMap(([x, z], i) => arch(`pk-a${i}`, x, z)), ...(b <= 2 ? [...plate('pk-h', X0 - 1.0, ['heads'], { z: -0.2, h: 0.13 }), ...plate('pk-t', X0 + 0.4, ['tails'], { z: -0.2, h: 0.13 }), floorLine('pk-l', [[X0 - 0.3, 1.2], [X0 - 0.3, 0.6], [X0 - 1.0, -0.1]]), floorLine('pk-r', [[X0 - 0.3, 0.6], [X0 + 0.4, -0.1]])] : []),
     ...plotBoard('pk'), baseLine('pk-base'), curve('pk-h', hPts, { material: 'brass', thick: 0.012 }),
     ...(b === 1 ? [curve('pk-tan', [[p - dx, y - 1.6 * slope * dx], [p + dx, y + 1.6 * slope * dx]], { straight: true, thick: 0.01, material: 'thread', tint: '#e0b04a' })] : []),
     ...(b === 2 ? [{ id: 'pk-pts', float: 'held taut on the woven sheet in front of its board', kind: 'spheres', material: 'gold', channel: 3, points: [0.1, 0.3, 0.5].map((q) => bP(q, 1.6 * I.Hp(q), 1, 0.05)), radius: 0.035, g: 14 }] : []),
     ...(b >= 4 ? [bars('pk-c', [I.gauss, I.laplace, I.uniform].map((h) => 0.7 * Number(h)), { material: 'thread', tint: '#e0b04a', thick: 0.12, g: 60 })] : []),
-    above('pk-r0', b >= 4 ? 'variance 1: Gaussian, Laplace, uniform' : `H(${F(p, 2)}) = ${F(I.Hp(p), 4)}`, 0, { y: TOP + 1.25, z: -1.3, x: -5.1 }),
-    above('pk-r1', b === 1 ? `slope ${F(slope, 3)} bits` : 'one door, two rooms', 1, { y: TOP + 1.25, z: -1.3, x: -5.1 }),
+    above('pk-r0', b >= 4 ? 'variance 1: Gaussian, Laplace, uniform' : `H(${F(p, 2)}) = ${F(I.Hp(p), 4)}`, 0, { y: TOP + 1.25, z: -1.3, x: -5.7 }), // its long line ends clear of the board (and outside the phone frame of the board)
+    above('pk-r1', b === 1 ? `slope ${F(slope, 3)} bits` : 'one door, two rooms', 1, { y: TOP + 1.25, z: -1.3, x: -5.55 }),
     ...slate('pk-pf', l, T6, [[0, 'H(p) = −p log p − (1 − p) log(1 − p)'], [1, 'd(p ln p)/dp = ln p + 1'], [1, 'dH/dp = ln((1 − p)/p)'], [2, 'H″ = −1/p − 1/(1 − p) < 0'], [3, 'Σ pᵢ ln(qᵢ/pᵢ) ≤ Σ (qᵢ − pᵢ) = 0'], [3, 'qᵢ = 1/n:  H ≤ log₂ n'], [3, 'equal only when uniform'],
       [4, `½ log₂(2πe) = ${I.gauss}`], [5, 'least assumed, given σ²']], { h: 0.14 }),
   ];
@@ -161,8 +163,8 @@ const meaningSet = set('mn', (l) => {
   return [
     floor('mn-floor'), ...C_ARCH.flatMap(([x, z], i) => arch(`mn-a${i}`, x, z)),
     floorLine('mn-main', [[X0 - 0.6, 1.6], ...C_ARCH, [X0 + 1.2, -0.9]]), ...C_ROOM.map(([x, z], i) => floorLine(`mn-side${i}`, [C_ARCH[Math.min(2, i)], [x, z + 0.12]])),
-    ...['bridge out', 'b  ¼', 'c  ⅛', 'd  ⅛'].flatMap((w, i) => plate(`mn-r${i}`, C_ROOM[i][0], [w], { z: C_ROOM[i][1], h: 0.13, ink: i === 0 && b >= 3 ? 'gold' : 'chalk' })),
-    ...(b >= 3 ? walker('mn-lamp', wx, wz) : []),
+    ...['bridge out', 'b  ¼', 'c  ⅛', 'd  ⅛'].flatMap((w, i) => plate(`mn-r${i}`, C_ROOM[i][0] - (i ? 0 : 0.14) /* the long name clear of the first arch */, [w], { z: C_ROOM[i][1], h: 0.13, ink: i === 0 && b >= 3 ? 'gold' : 'chalk' })),
+    ...(b >= 3 ? walker('mn-lamp', wx, wz).map((p) => (p.material === 'glass' ? { ...p, behindGlass: 'the room plate reads through the lamp\'s small glass chimney as it passes' } : p)) : []),
     above('mn-r0', b <= 2 ? 'expected: little surprise' : b === 3 ? 'one door, a common room' : 'name the variable, then count', 0, { y: TOP + 1.25, z: -1.3, x: -5.1 }),
     above('mn-r1', b <= 2 ? 'mismatch: much surprise' : b === 3 ? `${I.s2} bit, and worth a life` : 'H before and after, in bits', 1, { y: TOP + 1.25, z: -1.3, x: -5.1 }),
   ];

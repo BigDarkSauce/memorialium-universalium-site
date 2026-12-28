@@ -13,6 +13,8 @@
 import { makeDive, P, part, indexOf, fail } from '../dive-kit.js';
 import { plate, live, VIEW, ease, lerp3 } from './ep10-parts.js';
 import { stood, legs, corners, floated, phonedPlay } from './ep10-stand-e.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_PIPE = 'a bent pipe curves round';
 
 export const ANCHORS = Object.freeze({
   domain: 'Shelves, wires and pipes',
@@ -145,7 +147,7 @@ const faucetSet = {
   layout: (local) => {
     const tu = tapU(local); const tap = along(tu);
     return [
-      { id: 'pipe', kind: 'tubes', material: 'brass', tint: '#c87a4a', channel: 2, thick: 0.09, paths: [PIPE], g: 300 },
+      { id: 'pipe', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', tint: '#c87a4a', channel: 2, thick: 0.09, paths: [PIPE], g: 300 },
       { id: 'tap', kind: 'gear', material: 'brass', channel: 2, pos: [tap[0], tap[1] + 0.32, 0], radius: 0.24, teeth: 6, angle: local * 0.4, thick: 0.1, grains: false },
       { id: 'stem', kind: 'bar', material: 'brass', channel: 2, a: [tap[0], tap[1], -0.09], b: [tap[0], tap[1] + 0.32, -0.09], thick: 0.04, grains: false },
       { id: 'orange', kind: 'spheres', material: 'glass', tint: '#f08a24', channel: 3, radius: 0.32, points: [[3.0, -1.2, 0.3]], g: 120, alpha: 0.35 + 0.65 * tu },

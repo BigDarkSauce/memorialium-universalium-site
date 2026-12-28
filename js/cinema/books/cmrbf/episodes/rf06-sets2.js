@@ -52,7 +52,8 @@ const traySet = set('ty', (l) => {
     ...(empty ? [] : V.SUM1.map((s, i) => txt(`ty-s${i}`, F(s, 2), [jarX(i) - 0.16, TOP + TR.H + 0.24, TR.Z + 0.35], { h: 0.15, ink: 'gold', align: 'left' }))),
     txt('ty-in', ten ? 'poured: (10, 20, 10)' : empty ? 'poured: (0, 0, 0)' : 'poured: (1, 2, 1)', [jarX(0) - 0.3, TOP + TR.H + 0.74, TR.Z + 0.3], { h: 0.16, align: 'left' }),
     ...(l >= 4.4 && !empty ? [txt('ty-l2', `unit length ${V.LEN1_S}`, [jarX(0) - 0.3, TOP + TR.H + 0.52, TR.Z + 0.3], { h: 0.14, align: 'left' })] : []),
-    ...(empty ? [txt('ty-00', '0/0', [jarX(1) - 0.2, TOP + TR.H + 0.24, TR.Z + 0.3], { h: 0.2, ink: 'gold', align: 'left' }), ...struck('ty-x', [jarX(1) + 0.02, TOP + TR.H + 0.2, TR.Z + 0.42], 0.16)] : []),
+    // 0/0 sits just behind the X, so it reads as struck out and can still be made out
+    ...(empty ? [txt('ty-00', '0/0', [jarX(1) + 0.02, TOP + TR.H + 0.2, TR.Z + 0.3], { h: 0.2, ink: 'gold' }), ...struck('ty-x', [jarX(1) + 0.02, TOP + TR.H + 0.2, TR.Z + 0.42], 0.22).map((b) => ({ ...b, strikes: 'the zero vector has no direction, so 0/0 is struck out' }))] : []),
     ...slate('ty-pf', l, T4, [[0, `v/|v|₁ = ${V.SUM1_S}`], [1, `v/|v|₂ = ${V.LEN1_S}`], [2, 'wᵢ/wⱼ = (vᵢ/c)/(vⱼ/c) = vᵢ/vⱼ'], [2, '×10: the same shares'], [3, 'v = 0: 0/0, no direction']], { h: 0.16 }),
   ];
 }, (l) => [

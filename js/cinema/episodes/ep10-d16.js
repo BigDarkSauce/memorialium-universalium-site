@@ -75,7 +75,9 @@ const SALAD = SHARED.filter((n) => n === 0).length;
 
 // ---- scene 1: the meadow -----------------------------------------------------------------------------------------------
 const Y = -1.0; const W3 = (i) => [AT[i][0], Y, AT[i][1]];
-const pathPiece = (id, a, b, wear, rest = {}) => ({ id, kind: 'band', material: 'chalk', tint: wear >= 10 ? '#e8d9b0' : wear >= 4 ? '#b8a77e' : '#7a6e58', channel: 2, path: [[W3(a)[0], Y + 0.02, W3(a)[2]], [(W3(a)[0] + W3(b)[0]) / 2, Y + 0.025, (W3(a)[2] + W3(b)[2]) / 2 + 0.05], [W3(b)[0], Y + 0.02, W3(b)[2]]], width: 0.05 + 0.012 * Math.min(wear, 15), g: 40, ...rest });
+/** A town's name stands above its stone; the bell's stands in front, since two wide paths run in behind it. */
+const townAt = (i) => (TOWNS[i] === 'bell' ? [W3(i)[0], Y + 0.22, W3(i)[2] + 0.55] : [W3(i)[0], Y + 0.55, W3(i)[2]]);
+const pathPiece = (id, a, b, wear, rest = {}) => ({ id, kind: 'band', material: 'chalk', tint: wear >= 10 ? '#e8d9b0' : wear >= 4 ? '#b8a77e' : '#7a6e58', channel: 2, path: [[W3(a)[0], Y + 0.04, W3(a)[2]], [(W3(a)[0] + W3(b)[0]) / 2, Y + 0.045, (W3(a)[2] + W3(b)[2]) / 2 + 0.05], [W3(b)[0], Y + 0.04, W3(b)[2]]], width: 0.05 + 0.012 * Math.min(wear, 15), flat: true, g: 40, ...rest });
 const meadowSet = {
   layout: (local) => {
     const loopOn = local > 19.0;
@@ -83,7 +85,7 @@ const meadowSet = {
       { id: 'meadow', kind: 'slab', material: 'wax', tint: '#3e5a2c', channel: 1, pos: [0, Y - 0.12, -0.4], size: [7.0, 0.2, 3.2], g: 380 },
       ...LINKS.map(([a, b], k) => pathPiece(`l${k}`, a, b, WEAR.get(key(a, b)))),
       { id: 'stones', kind: 'spheres', material: 'stone', channel: 3, radius: 0.2, points: AT.map((_, i) => [W3(i)[0], Y + 0.08, W3(i)[2]]), g: 200 },
-      ...TOWNS.map((t, i) => ({ id: `n${i}`, kind: 'text', text: t, pos: [W3(i)[0], Y + 0.55, W3(i)[2]], height: 0.26, font: 'mono', material: 'gold', channel: 3 })),
+      ...TOWNS.map((t, i) => ({ id: `n${i}`, kind: 'text', text: t, pos: townAt(i), height: 0.26, font: 'mono', material: 'gold', channel: 3 })),
       { id: 'walker', kind: 'spheres', material: 'glass', channel: 3, radius: 0.08, points: [lerp3(lerp3(W3(1), W3(2), ease((local % 4) / 2)), W3(4), ease(((local % 4) - 2) / 2)).map((x, d) => x + (d === 1 ? 0.12 : 0))], grains: false, to: 2 },
       { id: 'new', kind: 'spheres', material: 'gold', channel: 3, radius: 0.3, points: [[(W3(1)[0] + W3(2)[0] + W3(4)[0]) / 3, Y + 0.15, (W3(1)[2] + W3(2)[2] + W3(4)[2]) / 3]], g: 120, from: 2, alpha: loopOn ? 1 : 0 },
       { id: 'newt', kind: 'text', text: 'house-car-bell', pos: [(W3(1)[0] + W3(2)[0] + W3(4)[0]) / 3, Y + 1.25, (W3(1)[2] + W3(2)[2] + W3(4)[2]) / 3], height: 0.24, font: 'mono', material: 'brass', channel: 3, from: 2 },
@@ -108,7 +110,7 @@ const dreamSet = {
     { id: 'meadow', kind: 'slab', material: 'wax', tint: '#1c2a24', channel: 1, pos: [0, Y - 0.12, -0.4], size: [7.0, 0.2, 3.2], g: 380 },
     ...LINKS.map(([a, b], k) => pathPiece(`l${k}`, a, b, WEAR.get(key(a, b)))),
     { id: 'stones', kind: 'spheres', material: 'stone', channel: 3, radius: 0.2, points: AT.map((_, i) => [W3(i)[0], Y + 0.08, W3(i)[2]]), g: 200 },
-    ...TOWNS.map((t, i) => ({ id: `n${i}`, kind: 'text', text: t, pos: [W3(i)[0], Y + 0.55, W3(i)[2]], height: 0.26, font: 'mono', material: 'chalk', channel: 3 })),
+    ...TOWNS.map((t, i) => ({ id: `n${i}`, kind: 'text', text: t, pos: townAt(i), height: 0.26, font: 'mono', material: 'chalk', channel: 3 })),
     { id: 'wanderer', kind: 'spheres', material: 'glass', tint: '#bcd4ff', channel: 3, radius: 0.1, points: [dreamPos(local)], grains: false },
     { id: 'sky', kind: 'cloud', material: 'starlight', body: false, g: 900, points: (j) => [-4 + 8 * ((j * 0.618) % 1), 0.6 + 2.4 * ((j * 0.377) % 1), -2.4 + 0.6 * ((j * 0.271) % 1)] },
     { id: 'trail', kind: 'cloud', material: 'ember', body: false, g: 600, from: 1, points: (j, n) => { const u = (j / n) * (SHOWN_WALK.length - 1.001); const i = Math.floor(u); return lerp3(W3(SHOWN_WALK[i]), W3(SHOWN_WALK[i + 1]), u - i).map((x, d) => x + (d === 1 ? 0.06 : 0) + 0.03 * Math.sin(j * (d + 2))); } },

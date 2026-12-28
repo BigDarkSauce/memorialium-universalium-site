@@ -8,6 +8,8 @@ import { cloud, trail } from '../../../episodes/ep01-parts.js';
 import { borderRatio } from '../../../../core/cmrb/filling.js';
 import { set, lab, win, txt, strip, ticks, ringTiles, clamp01, easel, standSlate, floor, propBalance, propBell, propColumn, FLOOR_TOP } from './c06-kit.js';
 import * as V from './c06-values.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_KNOT = 'a knotted thread curls';
 
 const { f1, f2, f3, f4, s2, grey, mixHex } = V;
 
@@ -133,7 +135,7 @@ const neonProbe = set('np', (l) => {
     // the door frame runs up past the head to a lintel that carries the bell
     ...[[-1.0, -1.45, -1.0, 3.0], [1.0, -1.45, 1.0, 3.0], [-1.0, 1.6, 1.0, 1.6], [-1.0, 3.0, 1.0, 3.0]].map(([x0, y0, x1, y1], i) => ({ id: `np-frame${i}`, kind: 'bar', material: 'stone', channel: 1, a: [x0, y0, DOOR[2]], b: [x1, y1, DOOR[2]], thick: 0.1, g: 40 })),
     { id: 'np-latch', kind: 'bar', material: 'stone', channel: 1, tint: '#a69f95', a: [-0.7 + 1.1 * latch, 0.75, DOOR[2] + 0.2], b: [0.9 + 1.1 * latch, 0.75, DOOR[2] + 0.2], thick: 0.09, g: 40, alpha: 1 - win(l, 6.8, 7.8) },
-    { id: 'np-knot', kind: 'tubes', material: 'thread', channel: 2, paths: [[[-0.6, 0.15, DOOR[2] + 0.16], [-0.2, 0.35, DOOR[2] + 0.19], [0.2, -0.05, DOOR[2] + 0.19], [0.6, 0.15, DOOR[2] + 0.16]]], thick: 0.03, g: 60, alpha: 1 - knot },
+    { id: 'np-knot', kind: 'tubes', smooth: SMOOTH_KNOT, material: 'thread', channel: 2, paths: [[[-0.6, 0.15, DOOR[2] + 0.16], [-0.2, 0.35, DOOR[2] + 0.19], [0.2, -0.05, DOOR[2] + 0.19], [0.6, 0.15, DOOR[2] + 0.16]]], thick: 0.03, g: 60, alpha: 1 - knot },
     { id: 'np-seal', kind: 'water', material: 'water', channel: 2, pos: [0, -0.6, DOOR[2] + 0.35], radius: 0.28, ripples: 1, g: 60, alpha: 1 - seal },
     ...propBell('np-bell', { top: [0, 2.9, DOOR[2]], height: 0.7, swing: ring, frame: false }).pieces,
     { ...cloud('light', [0, 0.1, -1.6], [1.6, 2.6, 0.4], { g: 300, k: 0.9, from: 3 }), id: 'np-beyond' },

@@ -123,7 +123,7 @@ const RAW_SETS = {
       { id: 'plank1', kind: 'slab', material: 'wax', channel: 2, tint: '#9a6a36', pos: [-0.48, -1.12, 0.1], size: [1.5, 0.3, 0.6], g: 120 },
       { id: 'rule', kind: 'slab', material: 'brass', channel: 2, pos: [-1.24, -0.85, 0.38], size: [3.04, 0.12, 0.18], g: 120 },
       { id: 'ticks', kind: 'tubes', material: 'iron', channel: 2, straight: true, paths: ticks([-2.74, -0.79], [0.26, -0.79], 20, 0.1, 0.48), thick: 0.012, g: 200 },
-      { id: 'tape', kind: 'band', material: 'thread', channel: 2, tint: '#d9c48a', path: Array.from({ length: 30 }, (_, i) => { const u = i / 29; return [1.0 + u * 1.6, -1.11 + 0.15 * Math.sin(u * 9), 0.4 * Math.cos(u * 4)]; }), width: 0.14, g: 200 },
+      { id: 'tape', kind: 'band', material: 'thread', channel: 2, tint: '#d9c48a', path: Array.from({ length: 30 }, (_, i) => { const u = i / 29; return [1.0 + u * 1.6, -1.07 + 0.15 * Math.sin(u * 9), 0.4 * Math.cos(u * 4)]; }), width: 0.14, flat: true, g: 200 },
       { id: 'cloudA', kind: 'cloud', material: 'smoke', body: false, to: 1, g: 700, k: 0.8, points: puff(cloudAt(0, -1), 0) },
       { id: 'cloudB', kind: 'cloud', material: 'smoke', body: false, to: 1, g: 700, k: 0.8, points: puff(cloudAt(0, 1), 1) },
       { id: 'cloudAB', kind: 'cloud', material: 'smoke', body: false, from: 1, g: 1200, k: 0.9, points: puff(cloudAt(20, 1), 2) },

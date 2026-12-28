@@ -13,6 +13,10 @@ import { ownSet as set, lab, win, floor, FLOOR_Y, slateUp as slate, plaque, bell
 const tablet = (p, pos, lines, o = {}) => slate(p, pos, lines.map((t) => (typeof t === 'string' ? { text: t } : t)), { h: 0.2, ...o });
 import * as V from './c18-values.js';
 import { PROOFS as ALL } from './c18-rigor.js';
+// tubes paths meant to curve (the renderer runs a smooth curve through them): why each is smooth
+const SMOOTH_WIRE = 'a bent wire arches over';
+const SMOOTH_PIPE = 'a bent pipe curves round';
+const SMOOTH_DENDRITE = 'a dendrite curves between the tallies';
 
 const { f3 } = V;
 
@@ -154,8 +158,8 @@ const read = set('rc', (l) => {
     ...[-1.2, 1.2].flatMap((x, i) => rod(`rc-axle${i}`, [x, -0.9, -0.06])),
     { id: 'rc-ret1', kind: 'tubes', material: 'iron', channel: 1, paths: [[[-1.2, FT, -0.3], [-1.2, 0.6, -0.3], [-2.6, 0.6, -0.3], [-2.6, -0.4, -0.3]]], thick: 0.05, g: 60, straight: true, from: 0 },
     { id: 'rc-ret2', kind: 'tubes', material: 'iron', channel: 1, paths: [[[1.2, FT, -0.3], [1.2, 0.6, -0.3], [2.6, 0.6, -0.3], [2.6, -0.4, -0.3]]], thick: 0.05, g: 60, straight: true, from: 0 },
-    { id: 'rc-cross', kind: 'tubes', material: 'brass', channel: 1, paths: [[[-0.78, -0.9, 0.25], [0, -0.6, 0.25], [0.78, -0.9, 0.25]]], thick: 0.035, g: 40 },
-    { id: 'rc-dis', kind: 'tubes', material: 'brass', channel: 1, paths: [[[4.4, 1.2, 0.2], [3.4, 1.2, 0.2], [3.0, 0.0, 0.2]]], thick: 0.03 + (l > 21.4 ? 0.07 : 0.02), g: 40, alpha: dist ? 1 : 0.15 },
+    { id: 'rc-cross', kind: 'tubes', smooth: SMOOTH_WIRE, material: 'brass', channel: 1, paths: [[[-0.78, -0.9, 0.25], [0, -0.6, 0.25], [0.78, -0.9, 0.25]]], thick: 0.035, g: 40 },
+    { id: 'rc-dis', kind: 'tubes', smooth: SMOOTH_PIPE, material: 'brass', channel: 1, paths: [[[4.4, 1.2, 0.2], [3.4, 1.2, 0.2], [3.0, 0.0, 0.2]]], thick: 0.03 + (l > 21.4 ? 0.07 : 0.02), g: 40, alpha: dist ? 1 : 0.15 },
     ...rod('rc-dis', [4.4, 1.2 - 0.03 - (l > 21.4 ? 0.07 : 0.02), 0.2]),
     ...slate('rc-sl', [0, 2.3, -1.0], [
       { text: 'CS₁ before the gates (its offset leaves a rebound)', from: 2 },
@@ -192,7 +196,7 @@ const lifelong = set('ll', (l) => {
     { id: 'll-cf', kind: 'slab', material: 'gold', channel: 1, pos: [-2.6, FT + 0.45 * fear, 0.3], size: [0.5, Math.max(0.04, 0.9 * fear), 0.3], g: 40 },
     { id: 'll-cr', kind: 'slab', material: 'gold', channel: 1, pos: [2.6, FT + 0.45 * relief, 0.3], size: [0.5, Math.max(0.04, 0.9 * relief), 0.3], g: 40 },
     { id: 'll-ceil', kind: 'bar', material: 'rust', channel: 1, a: [-3.4, -0.8, 0.3], b: [3.4, -0.8, 0.3], thick: 0.012, g: 40, to: 3, float: 'the ceiling every synapse has, drawn as a line across both tallies' },
-    { id: 'll-dend', kind: 'tubes', material: 'thread', channel: 2, tint: '#d9c08a', paths: [[[-1.6, -1.2, 0.2], [0, -0.2, 0.2], [1.6, -1.2, 0.2]]], thick: 0.03, g: 60, from: 3, float: 'a dendrite drawn between the tallies, where the read-in spike runs' },
+    { id: 'll-dend', kind: 'tubes', smooth: SMOOTH_DENDRITE, material: 'thread', channel: 2, tint: '#d9c08a', paths: [[[-1.6, -1.2, 0.2], [0, -0.2, 0.2], [1.6, -1.2, 0.2]]], thick: 0.03, g: 60, from: 3, float: 'a dendrite drawn between the tallies, where the read-in spike runs' },
     ...(spike > 0.02 ? [{ id: 'll-sp', ...trail('light', [[0, -0.2, 0.25], [0, 1.2 * spike - 0.2, 0.25]], { g: 80 }) }] : []),
     ...slate('ll-sl', [0, 2.35, -0.6], [
       { text: `raw: ${f3(V.SAT.fear)} and ${f3(V.SAT.relief)}, room ${f3(V.SAT.room)}`, from: 1, to: 3 },
