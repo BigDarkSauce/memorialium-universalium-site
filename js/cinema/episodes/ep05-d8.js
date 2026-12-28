@@ -203,7 +203,7 @@ function labelsAt(scene, local) {
     const N = Number(current(scene, local)?.key.split(':')[1] ?? 8);
     // while the tablet speaks (18.6 to 24.2) the tree's words rest, so a phone can frame the tablet alone
     const rest = 1 - fade(local, 18.0, 18.5, 24.0, 24.5);
-    for (let n = 1; n <= N; n += 1) L(`n${n}`, String(n), [GL.pos[n][0] + 0.16, GL.pos[n][1] + 0.1, 0], { tone: FIB.has(n) ? 'gold' : 'dim', alpha: end(2.4, 3.2) * rest });
+    for (let n = 1; n <= N; n += 1) L(`n${n}`, String(n), [GL.pos[n][0] + 0.16, GL.pos[n][1] + 0.1, 0], { fixed: n === 33, tone: FIB.has(n) ? 'gold' : 'dim', alpha: end(2.4, 3.2) * rest });
     const { rows } = rowsOf(G, 34);
     L('rows', `rows above the root: ${rows.slice(1, 8).map((r) => r.length).join(', ')} …`, [-0.6, 3.5, 0], { tone: 'gold', size: 'sm', alpha: end(9.6, 10.4) * rest });
     L('rule', `G(13) = 13 − G(G(12)) = 13 − G(${G(12)}) = ${G(13)}`, [-0.6, 3.1, 0], { lang: 'zxx', alpha: fade(local, 5.0, 5.8, 11.6, 12.2) }); // gone before the top row grows under it

@@ -122,7 +122,7 @@ export const PLAY = Object.freeze(keyed({
       B(`Half the peak at ±${V.BELL.half}σ: full width ${V.BELL.fwhm}σ.`),
       B(`Φ(z), the area left of z: Φ(1) = ${V.BELL.phi1}.`),
     ] }),
-    sc({ id: 'pegboard', title: 'Salt through the pegboard', model: 'our seeded run of 240 grains', beats: [
+    sc({ id: 'pegboard', title: 'Salt through the pegboard', model: { text: 'our seeded run of 240 grains', up: 0.62 }, beats: [
       B('Each grain makes ten independent left-or-right bounces.'),
       B(`The bins are binomial: ${V.BIN.row[0]} … ${V.BIN.row[5]} … ${V.BIN.row[10]}.`),
       B('Independent steps of finite variance: their sum becomes a bell.', 'central limit theorem'),

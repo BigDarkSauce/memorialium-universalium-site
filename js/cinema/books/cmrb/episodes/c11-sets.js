@@ -134,9 +134,10 @@ const reboundLaw = set('rl', (l) => {
       `vertical, S = I = ${I}:  z = ${f3(C.y2)}`,
       `horizontal, S = I + J = ${IJ}:  z = ${f3(C.y1)}`,
       `J on:  ${IJ} × ${f3(C.y1)} = ${f3(C.T1)}  >  ${I} × ${f3(C.y2)} = ${f3(C.T2)}`,
-      `J off:  ${I} × ${f3(C.y1)} = ${f3(I * C.y1)}  <  ${f3(I * C.y2)}:  rebound ${f3(C.rebound)}`,
+      `J off:  ${I} × ${f3(C.y1)} = ${f3(I * C.y1)}  <  ${f3(I * C.y2)}:`,
+      `rebound ${f3(C.rebound)}`,
       `J = 2: ${f3(V.COV_J[1].rebound)}   J = 4: ${f3(V.COV_J[2].rebound)}`,
-    ], { h: 0.165, froms: [0, 1, 2, 3, 4, 5, 6], from: 0 }),
+    ], { h: 0.165, froms: [0, 1, 2, 3, 4, 5, 5, 6], from: 0 }),
   ];
 }, (l, end) => [
   lab('h', 'horizontal', [GH[0], 0.0, 0.6], { tone: 'ember', size: 'xs', alpha: end(1.6) }),

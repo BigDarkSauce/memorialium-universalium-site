@@ -93,8 +93,8 @@ const sealsSet = set('se', (l) => {
     lab('dec', `passive decay: ${vec(zd)}`, [0.7, FY + 0.45, ZROW + 0.8], { tone: 'dim', size: 'xs', alpha: win(l, 19.0, 19.6, 25.6, 26.0) }),
     lab('date', '1967-68 laws (PNAS), later Kohonen\'s maps', [0.9, 0.25, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 13.4, 14.0, 17.2, 17.6) }),
     lab('alt', `two patterns alternating: the wax settles at their average ${vec(V.ALTERNATE, 3)}`, [0.9, 1.0, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 22.2, 22.8, 25.6, 26.0) }),
-    lab('out', 'outstar: the sampler\'s fan learns the row\'s pattern', [2.3, FY + 2.4, ZROW], { tone: 'gold', size: 'xs', alpha: end(27.0) }),
-    lab('hebb', `growth only, dz/dt = h for 10 units: ${vec(V.HEBB, 1)}, unbounded`, [0.9, 1.0, 0.4], { tone: 'ember', size: 'xs', alpha: end(30.6) }),
+    lab('out', 'outstar: the sampler\'s fan learns the row\'s pattern', [2.3, FY + 2.1, ZROW], { tone: 'gold', size: 'xs', alpha: end(27.0) }),
+    lab('hebb', `growth only, dz/dt = h for 10 units: ${vec(V.HEBB, 1)}, unbounded`, [0.9, -0.3, 0.4], { tone: 'ember', size: 'xs', alpha: end(30.6) }),
     lab('brk', 'heat does not move weights: correlated activity does', [0.9, 0.25, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 17.8, 18.4, 21.4, 21.8) }),
   ];
 });

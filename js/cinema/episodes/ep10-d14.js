@@ -62,7 +62,7 @@ const almanacSet = {
       { id: 'd', text: 'declarative: stored so the system itself can read it, like an almanac', at: [-2.0, 1.95, 0], tone: 'light', alpha: L(1.0, 8.4) },
       { id: 'p', text: 'procedural: a program that does it, with no description of what it does', at: [1.6, 1.5, 0], tone: 'gold', alpha: L(4.4, 8.4) },
       { id: 'n', text: `six rules write all ${SENTENCES.length} of their sentences; words "English", "sentence", "write" in the rules: ${found.length}`, at: [0, 2.0, 0], tone: 'gold', alpha: L(9.0, 27.4) },
-      { id: 'e', text: 'the knowledge lives in the working of the whole: an epiphenomenon', at: [0, 1.4, 0], tone: 'light', alpha: L(14.0, 27.4) },
+      { id: 'e', text: 'the knowledge lives in the working of the whole: an epiphenomenon', at: [0, 1.4, 0], fixed: true, tone: 'light', alpha: L(14.0, 27.4) },
       { id: 'b', text: 'real procedural knowledge shows no hands at work; skills and facts use partly separate brain systems', at: [0, 2.65, 0], tone: 'dim', alpha: end(20.0) },
     ];
   },
@@ -159,7 +159,7 @@ const faucetSet = {
   labels: (local, end) => {
     const L = live(local);
     return [
-      { id: 's', text: 'the chapter\'s speculation, not a finding', at: [0, 2.35, 0], tone: 'ember', alpha: L(0.8, 21.4) },
+      { id: 's', text: 'the chapter\'s speculation, not a finding', at: [0, 2.75, 0], tone: 'ember', alpha: L(0.8, 21.4) },
       { id: 'c', text: 'imagine an orange: commands to grasp it set off down the usual channels', at: [0, 2.2, 0], tone: 'light', alpha: L(2.4, 10.6) },
       { id: 'v', text: 'the further down the tap, the more vivid the image (the orange firms up)', at: [0, 2.2, 0], tone: 'gold', alpha: L(11.4, 21.4) },
       { id: 'e', text: 'later: imagined actions do engage motor areas; visual images rely mostly on visual cortex; some people have none (aphantasia)', at: [0, -1.85, 0.6], tone: 'dim', alpha: end(15.4) },

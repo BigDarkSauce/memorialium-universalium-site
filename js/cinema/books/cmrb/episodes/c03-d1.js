@@ -72,7 +72,7 @@ const s1 = set('h1', (l) => {
     lab('wf', `Weber factor (B + C)·I/(A + I) = ${f(h.factor)}`, [0, 0.75, 0.4], { tone: 'gold', size: 'xs', alpha: end(17.8) }),
     lab('j', 'Jᵢ = I − Iᵢ, the other inputs', [-2.8, 0.75, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 9.2, 9.8, 16.8, 17.4) }),
     ...valueLabels(h.x, PATTERN, u),
-    lab('slip', 'pattern corrected to ten cells: (0.3, 0.2, 0.1, 0.1, 0.05 × 6)', [1.6, 0.3, 0.4], { tone: 'dim', size: 'xs', alpha: end(27.0) }),
+    lab('slip', 'pattern corrected to ten cells: (0.3, 0.2, 0.1, 0.1, 0.05 × 6)', [1.6, 0.3, 0.4], { fixed: true, tone: 'dim', size: 'xs', alpha: end(27.0) }),
     lab('br', 'the line is set inside each cell by B and C, not by the harbour', [1.6, -0.15, 0.4], { tone: 'dim', size: 'xs', alpha: end(31.0) }),
   ];
 });

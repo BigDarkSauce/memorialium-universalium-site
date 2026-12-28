@@ -27,7 +27,7 @@ const cisternSet = set('ci', (l) => {
   ];
 }, (l) => [
   lab('tap', 'the tap: inflow I', [CIS.X - 1.0, 0.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 8.0, 8.4) }),
-  lab('leak', 'the leak: A x, faster when fuller', [CIS.X + 0.5, -1.55, 0.7], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 8.0, 8.4) }),
+  lab('leak', 'the leak: A x, faster when fuller', [CIS.X + 0.5, -1.33, 0.7], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 8.0, 8.4) }),
 ]);
 
 // ================================================ halftime: the time constant and the half-time ==============================
@@ -56,7 +56,7 @@ const uniqueSet = set('un', (l) => {
   ];
 }, (l) => [
   lab('never', 'the level creeps toward the ring, never past it', [CIS.X - 0.2, 0.9, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 12.2, 12.6) }),
-  lab('torr', 'a real hole: speed grows as √depth', [CIS.X + 0.5, -1.55, 0.7], { tone: 'ember', size: 'xs', alpha: win(l, 17.2, 17.8, 20.4, 20.8) }),
+  lab('torr', 'a real hole: speed grows as √depth', [CIS.X + 0.5, -1.33, 0.7], { tone: 'ember', size: 'xs', alpha: win(l, 17.2, 17.8, 20.4, 20.8) }),
 ]);
 
 // ================================================ record, factor, switch: the stylus on the wax ===============================

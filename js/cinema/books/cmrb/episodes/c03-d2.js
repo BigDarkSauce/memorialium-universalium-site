@@ -95,7 +95,7 @@ const smale = set('sm', (l) => {
     ...x.map((v, i) => lab(`p${i}`, `species ${i + 1}: ${f(v, 2)}`, [QX[i], 0.6, 0.6], { tone: 'gold', size: 'xs', alpha: end(1.6) })),
     lab('t', `time ${Math.round(tau)}`, [0, 1.5, 0.2], { tone: 'light', size: 'sm', alpha: end(4.2) }),
     lab('pk', seen.length ? `first species peaks at ${seen.map((p) => f(p, 1)).join(', ')}` : 'first species: no peak yet', [0, 1.15, 0.2], { tone: 'gold', size: 'xs', alpha: end(12.0) }),
-    lab('art', 'the long late lull is a heteroclinic cycle; a computer may finally pick one species', [0, 1.85, 0.2], { tone: 'dim', size: 'xs', alpha: end(17.0) }),
+    lab('art', 'the long late lull is a heteroclinic cycle; a computer may finally pick one species', [0, 1.85, 0.2], { fixed: true, tone: 'dim', size: 'xs', alpha: end(17.0) }),
   ];
 });
 

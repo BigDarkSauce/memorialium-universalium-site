@@ -182,7 +182,7 @@ const levels = set('lv', (l) => {
   ];
 }, (l, end) => [
   lab('down', 'each jar holds only what lies below', [RACK_X, LV[2] + 0.9, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 12.4, 12.8) }),
-  lab('cost', 'levels forbid harmless self-reference too', [0.7, GROUND + 0.8, 0.6], { tone: 'ember', size: 'xs', alpha: end(17.2) }),
+  lab('cost', 'levels forbid harmless self-reference too', [0.7, GROUND + 1.0, 0.6], { tone: 'ember', size: 'xs', alpha: end(17.2) }),
 ]);
 
 export const SETS1 = { loom: loomSet, proof: proofSet, functions, fails, jars, separation, levels };

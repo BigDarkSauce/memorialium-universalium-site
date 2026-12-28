@@ -177,7 +177,7 @@ const millP = {
     const left = QUESTIONS.filter((q) => waitFor(T2, q) === null).length;
     L('t2', `without its negation rules: ${left} questions wait forever (all ${T2.length} theorems listed)`, [-0.3, -1.55, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 26.4, 27.0, end, scene.dur) });
     L('d', `derived rule: S⁴⁰0 in ${steps(40, true)} steps, not ${steps(40, false)}; same theorems`, [1.2, -1.0, 0.3], { size: 'xs', tone: 'light', alpha: fade(local, 31.4, 32.0, end, scene.dur) });
-    L('mass', 'every theorem of a number theory text, in principle', [-0.6, 0.95, 0.6], { size: 'xs', tone: 'dim', alpha: fade(local, 1.0, 1.6, 10.2, 10.6) });
+    L('mass', 'every theorem of a number theory text, in principle', [-0.6, 0.95, 0.6], { fixed: true, size: 'xs', tone: 'dim', alpha: fade(local, 1.0, 1.6, 10.2, 10.6) });
   },
 };
 

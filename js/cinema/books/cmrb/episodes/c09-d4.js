@@ -179,7 +179,7 @@ const htSet = set('ht', (l) => [
   ], { h: 0.2 }),
 ], (l, end) => [
   ...PORTS.map((c, j) => lab(`p${j}`, `port ${j + 1}: ${f3(l < 9.4 ? V.SHARES[j] : V.COND[j])}`, [c[0], -0.55, c[2] - 0.6], { tone: 'gold', size: 'sm', alpha: end(1.2 + 0.3 * j) })),
-  lab('look', 'lookout: port 1 does not match the coast', [0, 2.2, -1.6], { tone: 'ember', size: 'xs', alpha: win(l, 9.2, 9.8, 13.0, 13.4) }),
+  lab('look', 'lookout: port 1 does not match the coast', [0, 1.85, -1.6], { tone: 'ember', size: 'xs', alpha: win(l, 9.2, 9.8, 13.0, 13.4) }),
   lab('mean', 'Embedding Fields (1964); minimal anatomies', [0, 2.2, -1.6], { tone: 'dim', size: 'xs', alpha: win(l, 18.0, 18.6, 21.8, 22.2) }),
   lab('cap', 'best category for an input; not an optimal code', [0, 2.2, -1.6], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 26.2, 26.6) }),
   lab('brk', 'sand is pushed by hand; the field is determined', [0, 2.2, -1.6], { tone: 'dim', size: 'xs', alpha: end(30.8) }),

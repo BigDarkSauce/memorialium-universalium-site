@@ -111,7 +111,7 @@ const thread = {
     ];
   },
   labels(local) {
-    return STOPS.map(([, t], i) => L(`s${i}`, t, X(stopAt(i), 0, 0.3 - [0, 0.3, 0.3, 0.2][i], 0.3), { tone: 'light', size: 'xs', alpha: fade(local, 3.4 + i * 0.6, 4.0 + i * 0.6, this.dur - 0.8, this.dur) }));
+    return STOPS.map(([, t], i) => L(`s${i}`, t, X(stopAt(i), 0, 0.3 - [0, 0.3, 0.3, 0.2][i], 0.3), { fixed: i === 1, tone: 'light', size: 'xs', alpha: fade(local, 3.4 + i * 0.6, 4.0 + i * 0.6, this.dur - 0.8, this.dur) }));
   },
 };
 

@@ -170,7 +170,7 @@ const kitchen = set('kt', (l) => {
   return out;
 }, (l, end) => [
   lab('cr', 'sensory cortex → amygdala: conditioned reinforcer learning', [-1.3, FY + 1.5, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
-  lab('im', 'amygdala → OFC: incentive motivational learning', ([1.3, FY + 0.95, 0.3]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 6.0, 6.6, 9.0, 9.4) }),
+  lab('im', 'amygdala → OFC: incentive motivational learning', ([1.3, FY + 0.95, 0.3]).map((v, i) => v + [0, -0.35, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 6.0, 6.6, 9.0, 9.4) }),
   lab('res', 'the loop hums: cognitive-emotional resonance, a feeling', ([0, FY + 2.2, 0.3]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
   lab('pl', 'a small blue pilot light: the hippocampus holds the loop until dinner', ([1.2, FY + 2.2, 0.3]).map((v, i) => v + [-1.6, -0.6, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 23.0, 23.6, 26.6, 27.0) }),
   lab('brk', 'the analogy breaks: categories are distributed cell patterns, not rooms', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(26.8) }),

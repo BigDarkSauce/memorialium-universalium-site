@@ -49,7 +49,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Eyes do prefer to explore one object first (Theeuwes and colleagues, 2010).' },
         { at: 25.4, say: 'Snuffed candles relight in time; this happens after V2, perhaps in V3A.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 3.6, 7.0], [0, -0.8, 0], 8.5), cam(14, [0.6, 3.8, 6.6], [0.3, -0.9, 0], 8.5), cam(28, [0.0, 3.4, 7.2], [0, -0.7, 0], 8.5)], [[0.0, [-0.7, -0.9, 0.3], 4.0], [13.6, [3.3, 0.1, -2.1], 4.2], [18.0, [-0.7, -0.9, 0.3], 4.0]]),
+      camera: phonedAt([cam(1.6, [0.0, 3.6, 7.0], [0, -0.8, 0], 8.5), cam(14, [0.6, 3.8, 6.6], [0.3, -0.9, 0], 8.5), cam(28, [0.0, 3.4, 7.2], [0, -0.7, 0], 8.5)], [[0.0, [-0.7, -0.9, 0.3], 4.0], [4.8, [-1.9, -1.2, 1.0], 3.0], [6.8, [1.0, -1.2, 0.8], 3.0], [9.2, [-1.0, -0.9, 0.3], 4.0], [13.6, [3.3, 0.1, -2.1], 4.2], [18.0, [-1.0, -0.9, 0.3], 4.0]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our quadrilateral; salience = turning angle / π', up: 0.86 },
     },

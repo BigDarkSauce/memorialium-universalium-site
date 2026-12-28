@@ -35,7 +35,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Being invariant, the library cannot point to where anything is.' },
         { at: 25.4, say: 'It still refines: a book may move to a finer shelf.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.4, 9.0], [0, 0.3, 0], 9.5), cam(14, [0.4, 1.2, 8.6], [0.3, 0.3, 0], 9.5), cam(28, [0.0, 1.4, 9.2], [0, 0.3, 0], 9.5)], [[0.0, [-1.6, 0.0, -0.4], 4.8], [13.6, [2.9, 1.1, -1.4], 4.8], [22.4, [-1.6, 0.0, -0.4], 4.8]]),
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.0], [0, 0.3, 0], 9.5), cam(14, [0.4, 1.2, 8.6], [0.3, 0.3, 0], 9.5), cam(28, [0.0, 1.4, 9.2], [0, 0.3, 0], 9.5)], [[0.0, [-1.6, 0.0, -0.4], 4.8], [13.6, [2.9, 1.1, -1.4], 4.6], [22.4, [-1.6, 0.0, -0.4], 4.8]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 25.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our 5 × 5 letters; ART 1, vigilance 0.9', up: 0.86 },
     },

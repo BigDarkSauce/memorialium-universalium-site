@@ -147,7 +147,7 @@ const selfSimilar = set('sm', (l) => {
   return [
     lab('io', 'LGN → V1 4, 6 · V1 2/3 → V2 4, 6', [0, 2.0, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.4, 9.0) }),
     lab('gap', `half-gap ${d}: V1 ${f3(gapNet(d, { lambda: 1 }).u)}, V2 ${f3(gapNet(d, { lambda: 3 }).u)}`, [3.0, 0.0, 1.3], { tone: 'gold', size: 'xs', alpha: k >= 3 && k < 6 ? end(13.6) : 0 }),
-    lab('dat', 'Grosof, Shapley, Hawken 1993 · von der Heydt 1984 · simulated with Ross and Mingolla 1997', [1.6, 0.06, 1], { tone: 'dim', size: 'xs', alpha: win(l, 22.0, 22.6, 25.4, 26.0) }),
+    lab('dat', 'Grosof, Shapley, Hawken 1993 · von der Heydt 1984 · simulated with Ross and Mingolla 1997', [1.6, 0.06, 1], { fixed: true, tone: 'dim', size: 'xs', alpha: win(l, 22.0, 22.6, 25.4, 26.0) }),
     lab('brk', 'an oblique pair bridges on neither sieve: grouping is orientation-specific and recurrent', [0, -0.9, 1], { tone: 'dim', size: 'xs', alpha: end(26.0) }),
   ];
 });

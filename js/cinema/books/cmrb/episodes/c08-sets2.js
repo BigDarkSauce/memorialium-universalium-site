@@ -96,7 +96,7 @@ const organ = set('og', (l) => {
     { id: 'ogw-glass', kind: 'slab', material: 'glass', channel: 3, tint: '#cfe3ff', pos: [-4.6, 1.0, -0.4], size: [0.9, 2.2, 0.06], g: 80, from: 5 },
     ...easel('ogw-ez', { x: [-5.05, -4.15], y: [-0.1, 2.1], z: -0.4, d: 0.06, floorY: FY, from: 5 }),
     { ...cloud('light', [-4.0, 0.6, 0.2], [1.2, 2.0, 0.8], { g: 400, k: 1.0, from: 5 }), id: 'og-light' },
-    ...slab('og-sl', [3.0, 1.6, -0.6], ['prime alone: x = (B − C·s)/(A + 1 + s)', `s = 1: ${f3(V.CASES.prime.x)}`, `s = ${f1(V.VOL_S)}: ${f3(V.VOL_PRIME)}   (count: 1 − ${f1(V.VOL_S)} = ${f1(V.VOL_COUNT.net)})`], { h: 0.15, from: 1, ink: 'gold' }),
+    ...slab('og-sl', [3.0, 1.6, -0.6], ['prime alone: x = (B − C·s)/(A + 1 + s)', `s = 1: ${f3(V.CASES.prime.x)}`, `s = ${f1(V.VOL_S)}: ${f3(V.VOL_PRIME)}   (count: 1 − ${f1(V.VOL_S)} = ${f1(V.VOL_COUNT.net)})`], { h: 0.15, from: 2, ink: 'gold' }),
   ];
   return out;
 }, (l, end) => [

@@ -40,7 +40,7 @@ const identity = set('id', (l) => {
   return [
     floor('id-floor'),
     ...afloat([...plate('id-S', [-2.6, 2.8, -0.5], 'S', V.SCHEMAS.S, { h: 0.15, lit: cur === 0 }), ...plate('id-K', [3.3, 2.8, -0.5], 'K', V.SCHEMAS.K, { h: 0.15, lit: cur === 1 || cur === 3 })]),
-    ...afloat(tablet('id-t', [0.2, 0.1, 0], V.ID, { h: 0.18, froms: (i) => i + 1, checked: (i) => l > ID_T[i] + 1.4, lit: (i) => i === cur })),
+    ...afloat(tablet('id-t', [0.2, 0.1, 0], V.ID, { h: 0.18, froms: (i) => i + 1, checked: (i) => l > ID_T[i] + 1.4, lit: (i) => i === cur })).map((p) => (p.id === 'id-t1' ? { ...p, overlaps: 'a phone frames the plate of S while line 1 is written; the tablet is framed whole from line 3 on' } : p)),
     post('id-hand-post', [-4.6 + sway, 1.25, 0.6], { material: 'brass', thick: 0.03, over: 0.02, from: 6 }),
     { id: 'id-hand-arm', kind: 'bar', material: 'brass', channel: 2, a: [-4.6 + sway, 1.25, 0.6], b: [-3.6 + sway, 0.75, 0.4], thick: 0.04, g: 40, from: 6 },
     { id: 'id-hand-tip', kind: 'spheres', material: 'brass', channel: 2, points: [[-3.6 + sway, 0.75, 0.4]], radius: 0.07, g: 20, from: 6 },
@@ -61,7 +61,7 @@ const checker = set('ck', (l) => [
   ...afloat([...tablet('ck-f', [0, -0.45, 0], V.FAKE.map((r, i) => ({ ...r, n: i + 1 })), { h: 0.24, from: 1, checked: (i) => i < 2, bad: (i) => i === 2 && l > 12.4 }), strike('ck-x', [-0.2, -0.45 - 0.24 * 1.62, 0.2], '3  p    MP 1,2', 0.24, { from: 1, alpha: win(l, 12.6, 13.2) })]),
 ], (l, end) => [
   lab('dec', 'each test finite: checking is decidable', [0, 0.6, 0.4], { tone: 'light', size: 'xs', alpha: end(4.8) * win(l, 4.8, 5.4, 8.4, 8.8) }),
-  lab('why', 'no earlier line ends in "→ p"', [3.2, -0.85, 0.4], { tone: 'ember', size: 'sm', alpha: end(13.4) }),
+  lab('why', 'no earlier line ends in "→ p"', [3.2, -1.2, 0.4], { tone: 'ember', size: 'sm', alpha: end(13.4) }),
   lab('aff', 'affirming the consequent (gf03)', [-3.0, -1.6, 0.4], { tone: 'dim', size: 'xs', alpha: end(14.2) }),
 ]);
 
@@ -107,7 +107,7 @@ const transform = set('tr', (l) => {
   lab('g1', 'p → p (A itself)', [1.6, 3.05, 0.3], { tone: 'gold', size: 'xs', alpha: end(5.0) }),
   lab('g2', 'K re-engraves p → q', [1.6, 2.65, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.2) }),
   lab('g3', 'S and two presses', [1.6, 2.25, 0.3], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
-  lab('gl', 'held back by the glass', [-4.0, 1.6, 0.5], { tone: 'ember', size: 'xs', alpha: end(21.4) }),
+  lab('gl', 'held back by the glass', [-4.0, 1.42, 0.5], { tone: 'ember', size: 'xs', alpha: end(21.4) }),
 ]);
 
 // ================================================ fantasy ================================================================

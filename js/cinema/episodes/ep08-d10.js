@@ -224,7 +224,7 @@ const every_ = {
   },
   labels(local, L, scene) {
     const end = scene.dur - 0.8;
-    steps(4).forEach((s, j) => L(`r${j}`, s.rule, [-1.6 + j * 1.15, j === 5 ? 0.1 : j % 2 ? -1.55 : -1.1, 0.2], { size: 'xs', tone: 'light', alpha: fade(local, 16.4 + j * 0.6, 17.0 + j * 0.6, end, scene.dur) }));
+    steps(4).forEach((s, j) => L(`r${j}`, s.rule, [-1.6 + j * 1.15, j === 5 ? 0.6 : j % 2 ? -1.55 : -1.1, 0.2], { size: 'xs', tone: 'light', alpha: fade(local, 16.4 + j * 0.6, 17.0 + j * 0.6, end, scene.dur) }));
     const runs = STEP_RUNS; const same = runs.every((r) => r.length === runs[0].length && r.every((s) => s.ok));
     L('runs', same ? `N = 2 … 21: ${runs[0].length} steps each time, every one true` : 'a step failed', [1.2, 1.9, 0], { size: 'sm', tone: 'gold', alpha: fade(local, 21.4, 22.0, end, scene.dur) });
     L('gen', 'any N  ⟶  every N', [1.2, 1.2, 0], { size: 'md', tone: 'gold', alpha: fade(local, 11.0, 11.6, 15.4, 15.8) });

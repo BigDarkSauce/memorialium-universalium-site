@@ -36,7 +36,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'Short-range amplification, then competition, then long-range capture.' },
         { at: 30.0, say: 'Nothing predicts: the cell only sums what falls in its field.' },
       ],
-      camera: phonedAt([at(0, [0.0, 0.9, 9.6], [0.0, 0.0, 0]), at(36, [0.5, 1.0, 9.8], [0.3, 0.0, 0])], [[0, [-1.2, -0.2, 0], 4.8], [10.0, [2.65, -0.55, 0], 3.6], [21.4, [-1.6, -0.2, 0], 4.4], [25.6, [-1.2, 1.6, -0.8], 5.2], [30.0, [-1.6, -0.2, 0], 4.4]]),
+      camera: phonedAt([at(0, [0.0, 0.9, 9.6], [0.0, 0.0, 0]), at(36, [0.5, 1.0, 9.8], [0.3, 0.0, 0])], [[0, [-1.2, -0.2, 0], 4.8], [8.8, [2.65, -0.55, 0], 3.6], [14.6, [-1.2, 1.85, -0.6], 4.0], [17.2, [2.65, -0.55, 0], 3.6], [18.8, [-1.2, 1.85, -0.6], 4.0], [21.4, [-1.6, -0.2, 0], 4.4], [25.6, [-1.2, 1.7, -0.7], 4.2], [30.0, [-1.6, -0.2, 0], 4.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our cell: A = 10/s, I = 1, field 1° × 0.2°, v = 5°/s', ...MODEL },
     },
@@ -53,7 +53,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: 'Korte: the longest ISI that gives motion shrinks as flashes separate.' },
         { at: 34.0, say: 'Passive decay is far too fast; V2 persistence feeds MT instead.' },
       ],
-      camera: phonedAt([at(0, [0.0, 1.2, 10.2], [0.0, 0.0, 0], 10), at(40, [0.6, 1.3, 10.4], [0.4, 0.0, 0], 10)], [[0, [-3.1, -0.8, 0.4], 3.8], [9.8, [-0.3, 0.9, 0], 5.0], [13.0, [-1.2, -0.4, 0.2], 6.2], [21.8, [3.6, -0.2, 0], 3.0], [29.8, [-0.3, 1.6, -0.8], 5.4], [34.0, [3.5, 2.0, -0.8], 3.2]]),
+      camera: phonedAt([at(0, [0.0, 1.2, 10.2], [0.0, 0.0, 0], 10), at(40, [0.6, 1.3, 10.4], [0.4, 0.0, 0], 10)], [[0, [-3.1, -0.8, 0.4], 3.8], [9.8, [-0.3, 0.9, 0], 5.0], [13.0, [-1.2, -0.4, 0.2], 6.2], [21.4, [-0.3, 2.0, -0.6], 3.6], [23.2, [3.6, -0.2, 0], 3.0], [29.8, [-0.3, 1.8, -0.6], 4.0], [34.0, [3.5, 2.0, -0.8], 3.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }, { at: 30.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our count: 6 orientations; Korte\'s figures as stated', ...MODEL },
     },
@@ -212,7 +212,7 @@ const forestSet = set('mf', (l) => {
 }, (l, end) => [
   lab('fa', 'field along the motion', [FA[0], FA[1] + 0.4, 0.3], { tone: 'light', size: 'xs', alpha: end(9.4) }),
   lab('fc', 'field across it', [FC[0], FC[1] + 0.7, 0.3], { tone: 'light', size: 'xs', alpha: end(9.8) }),
-  lab('pk', `peaks ${f3(V.C.flashCell(Math.min(tmF(l), 0.2), { A: 10, J: 1, T: 0.2 }))} · ${f3(V.C.flashCell(Math.min(tmF(l), 0.04), { A: 10, J: 1, T: 0.04 }))}`, [(FA[0] + FC[0]) / 2, FY + 1.55, 0.4], { tone: 'gold', size: 'sm', alpha: end(13.2) }),
+  lab('pk', `peaks ${f3(V.C.flashCell(Math.min(tmF(l), 0.2), { A: 10, J: 1, T: 0.2 }))} · ${f3(V.C.flashCell(Math.min(tmF(l), 0.04), { A: 10, J: 1, T: 0.04 }))}`, [1.0, FY + 1.55, 0.4], { tone: 'gold', size: 'sm', alpha: end(13.2) }),
   lab('brk', 'no arrow ahead of the spark: nothing predicts', [LX, LY + 0.85, 0.6], { tone: 'dim', size: 'xs', alpha: end(30.2) }),
 ]);
 

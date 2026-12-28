@@ -105,7 +105,7 @@ const websSet = {
     return [
       { id: 'n', text: 'neurons: no map. anatomy: yes, trivially. symbols and their links: the real question', at: [0, 2.3, 0], tone: 'light', alpha: L(1.0, 10.0) },
       { id: 'i', text: `six junctions each, seven threads each: of ${ISO.tried} maps, ${ISO.count} keep every thread`, at: [0, -2.15, 0.4], tone: 'gold', alpha: L(11.0, 29.4) },
-      { id: 'c', text: 'coarser: the same parts in kind, linked the same way: a functional match', at: [0, 1.75, 0], tone: 'gold', alpha: end(20.0) },
+      { id: 'c', text: 'coarser: the same parts in kind, linked the same way: a functional match', at: [0, 1.75, 0], fixed: true, tone: 'gold', alpha: end(20.0) },
       { id: 'b', text: 'webs match by instinct; minds, if at all, by a shared world', at: [0, 1.35, 0], tone: 'dim', alpha: end(23.4) },
     ];
   },

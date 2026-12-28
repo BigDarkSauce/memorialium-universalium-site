@@ -140,7 +140,7 @@ const bundles = set('bu', (l) => [
 ], (l, end) => [
   lab('k', 'knots: the classes {a, b} and {c}', [-3.6, -0.4, 0.5], { tone: 'gold', size: 'xs', alpha: end(5.4) * (1 - win(l, 20.2, 20.6)) }),
   lab('five', 'all five partitions of three pegs', [-1.8, -0.35, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 21.0, 21.6, 24.4, 24.8) }),
-  lab('mile', `within a mile: reflexive ${V.MILE_INFO.refl ? 'yes' : 'no'}, symmetric ${V.MILE_INFO.sym ? 'yes' : 'no'}, transitive ${V.MILE_INFO.trans ? 'yes' : 'no'}`, [3.2, 0.3, 0.5], { tone: 'ember', size: 'xs', alpha: win(l, 25.2, 25.8, 28.6, 29.0) }),
+  lab('mile', `within a mile: reflexive ${V.MILE_INFO.refl ? 'yes' : 'no'}, symmetric ${V.MILE_INFO.sym ? 'yes' : 'no'}, transitive ${V.MILE_INFO.trans ? 'yes' : 'no'}`, [3.2, 2.7, 0.5], { tone: 'ember', size: 'xs', alpha: win(l, 25.2, 25.8, 28.6, 29.0) }),
   lab('miu', 'MIU: the I count is never in class 0 (gf01)', [2.85, -1.95, 0.5], { tone: 'light', size: 'xs', alpha: end(29.6) }),
 ]);
 

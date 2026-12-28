@@ -23,12 +23,12 @@ const pct = (c) => `${f1(100 * c)}%`;
 
 // Phone frames [arrives at, look, span]: the ribbon board, the slate, the ring of wells, the gate and eye, the balance.
 // (labels of parts out of frame are pinned at the edge by the stage, so frames keep the labelled parts in, or keep them clear)
-const ALL_F = [-1.6, 0.2, 0.1]; const SLATE_F = [-2.4, 2.45, -0.8]; const WELL_F = [0.6, -0.6, 0]; const GATE_F = [2.2, 0.0, 0];
+const ALL_F = [-1.6, 0.2, 0.1]; const SLATE_F = [-2.4, 2.45, -0.8]; const WELL_F = [1.5, -0.6, 0]; const GATE_F = [2.2, 0.0, 0];
 const ACT_PHONE = {
-  1: [[0, ALL_F, 7.0], [9.6, SLATE_F, 5.0], [13.0, WELL_F, 4.2], [25.6, GATE_F, 5.6]],
-  2: [[0, ALL_F, 7.0], [4.6, WELL_F, 4.2], [9.6, SLATE_F, 5.0], [17.2, WELL_F, 4.2]],
-  3: [[0, ALL_F, 7.0], [9.6, SLATE_F, 5.0], [13.0, WELL_F, 4.2], [17.2, GATE_F, 5.6], [21.4, ALL_F, 7.0]],
-  4: [[0, SLATE_F, 5.0], [17.2, ALL_F, 7.0]],
+  1: [[0, ALL_F, 7.0], [9.6, SLATE_F, 4.4], [13.0, WELL_F, 4.2], [19.0, SLATE_F, 4.4], [21.4, WELL_F, 4.2], [23.2, SLATE_F, 4.4], [25.6, GATE_F, 5.6]],
+  2: [[0, ALL_F, 7.0], [4.6, WELL_F, 4.2], [9.6, SLATE_F, 4.4], [17.2, WELL_F, 4.2]],
+  3: [[0, ALL_F, 7.0], [9.6, SLATE_F, 4.4], [13.0, WELL_F, 4.2], [17.2, GATE_F, 5.6], [21.4, ALL_F, 7.0]],
+  4: [[0, SLATE_F, 4.4], [17.2, ALL_F, 7.0]],
 };
 /** One step of the MODE scene (the set is shared). */
 const actScene = (k, title, beats, model) => ({
@@ -55,7 +55,7 @@ export const PLAY = Object.freeze({
         { at: 29.0, say: 'Recurrent shunting competition sharpens the shifted peak.' },
       ],
       camera: phonedAt([cam(0, [0.0, 3.4, 8.6], [0.2, -0.9, 0], 9.5), cam(26, [0.6, 3.2, 8.8], [0.3, -0.9, 0], 9.5), cam(32, [0.4, 1.8, 9.2], [0.2, -0.1, 0], 9)],
-        [[0, [-3.6, -1.1, 0], 3.4], [13.4, [0.4, -0.9, -0.2], 5.6]]),
+        [[0, [-3.6, -1.1, 0], 3.4], [10.6, [3.2, 2.2, -0.9], 3.6], [13.4, [0.4, -0.9, -0.2], 5.6], [19.0, [3.2, 2.15, -0.9], 4.1], [21.4, [0.4, -0.9, -0.2], 5.6], [26.8, [3.2, 2.15, -0.9], 4.1], [29.0, [0.4, -0.9, -0.2], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.2, dur: 1.2, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our bells: σ = 30, 45, 60 / 40; B = 0.6 or 1', ...MODEL },
     },

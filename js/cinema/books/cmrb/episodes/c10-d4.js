@@ -51,7 +51,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'An iron scaffold, kept head-centred by gain fields, holds the boundary.' },
         { at: 26.4, say: 'Rods carry it back to each new eye position to guide filling-in.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.0], [0, 0.3, 0], 9.5), cam(15, [0.0, 1.0, 8.6], [0, 0.3, 0], 9.5), cam(30, [0.3, 1.2, 9.2], [0.2, 0.3, 0], 9.5)], [[0.0, [-2.6, 0.2, -0.3], 3.4], [6.0, [2.6, 0.2, -0.3], 3.4], [9.2, [0.0, 2.0, -1.4], 5.8], [14.6, [-0.75, 0.6, 0.0], 3.0], [18.0, [0.0, 0.4, 0.0], 5.0], [23.4, [-0.75, 0.4, -0.6], 3.0]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.0], [0, 0.3, 0], 9.5), cam(15, [0.0, 1.0, 8.6], [0, 0.3, 0], 9.5), cam(30, [0.3, 1.2, 9.2], [0.2, 0.3, 0], 9.5)], [[0.0, [-2.6, 0.2, -0.3], 3.4], [4.8, [0.0, 2.1, -1.5], 4.4], [6.6, [2.6, 0.2, -0.3], 3.4], [9.2, [0.0, 2.1, -1.5], 4.4], [13.6, [0.0, 2.0, -1.5], 4.4], [18.0, [0.0, 0.4, 0.0], 5.0], [23.4, [-0.75, -1.25, -0.6], 3.0]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our stereogram: 16 × 12 dots, square 6 × 6 shifted by 2, fixed seed', up: 0.86 },
     },
@@ -66,7 +66,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'With no bell, equal inputs: no winner, and nowhere to look.' },
         { at: 25.4, say: 'Context, value and goals join later, in Chapters 12 to 14.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 2.0, 9.4], [0, 0.4, 0], 10), cam(14, [0.0, 2.2, 9.0], [0, 0.3, 0], 10), cam(28, [0.3, 1.8, 9.4], [0.2, 0.2, 0], 10)], [[0.0, [0.0, 0.0, 0.0], 7.0], [10.2, [0.0, 1.0, -0.4], 6.4], [14.6, [-0.9, -0.8, 0.2], 3.0], [18.0, [-0.9, -0.8, 0.5], 3.6], [23.4, [2.6, 1.4, -1.4], 4.0]]),
+      camera: phonedAt([cam(1.6, [0.0, 2.0, 9.4], [0, 0.4, 0], 10), cam(14, [0.0, 2.2, 9.0], [0, 0.3, 0], 10), cam(28, [0.3, 1.8, 9.4], [0.2, 0.2, 0], 10)], [[0.0, [0.0, 0.0, 0.0], 7.0], [10.2, [0.0, 1.0, -0.4], 6.4], [14.6, [-0.9, -0.8, 0.2], 3.0], [18.0, [-0.9, -0.8, 0.5], 3.6], [21.6, [2.6, 1.4, -1.4], 4.0]]),
       shots: [S3, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our toy: bottom-up 0.5, the prime adds 0.3; choice net f = 4x²', up: 0.86 },
     },
@@ -205,7 +205,7 @@ const stability = set('st', (l) => {
     ...lensPair(lx),
     ...[-1.25, -0.3].map((x, i) => ({ id: `st-sc-foot${'LR'[i]}`, kind: 'slab', material: 'iron', channel: 1, pos: [x, FY + 0.02, -0.85], size: [0.2, 0.04, 0.3], g: 10, from: 4 })),
     ...[[-1.25, 1.2, -1.25, FY + 0.04], [-0.3, 1.2, -0.3, FY + 0.04], [-1.25, 1.2, -0.3, 1.2], [-1.25, -0.0, -0.3, -0.0]].map(([a, b, c, d], i) => ({ id: `st-sc-bar${i}`, kind: 'bar', material: 'iron', channel: 1, a: [a, b, -0.85], b: [c, d, -0.85], thick: 0.035, g: 30, from: 4 })),
-    ...slate('st-sl', [0, 2.25, -1.6], ['1 copy  2 shift the square  3 refill the gap', `fused at ${V.RDS.d}: ${f3(V.RDS_IN_D)} · at 0: ${f3(V.RDS_IN_0)} · outside at 0: ${f3(V.RDS_OUT_0)}`], { h: 0.15, from: 1, froms: [1, 3], ink: 'gold' }),
+    ...slate('st-sl', [0, 2.25, -1.6], ['1 copy  2 shift the square  3 refill the gap', `fused at ${V.RDS.d}: ${f3(V.RDS_IN_D)} · at 0: ${f3(V.RDS_IN_0)} ·`, `outside at 0: ${f3(V.RDS_OUT_0)}`], { h: 0.15, from: 1, froms: [1, 3, 3], ink: 'gold' }),
   ];
 }, (l, end) => [
   lab('l', 'left eye', [-2.6, -1.05, -0.2], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 5.6, 6.0) }),

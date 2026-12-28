@@ -153,7 +153,7 @@ const SCREENPLAY = {
       camera: phonedAt([{ at: 0, pos: [0.2, 0.7, 11.2], look: [0.2, 0.2, 0], span: 10.4 }, { at: 26, pos: [0.4, 1.0, 11.0], look: [0.3, 0.2, 0], span: 10.4 }], [[0, [-2.4, 0.7, 0], 4.6], [11.9, [3.55, 0.3, 0], 3.9], [15.7, [-2.4, -0.3, 0], 4.6], [19.3, [3.55, 0.3, 0], 3.9]]),
       shots: [{ at: 0.4, dur: 2.4, lift: 0.7, stagger: 0.4 }, { at: 7.6, dur: 1.0, stagger: 0.3 }, { at: 15.0, dur: 1.0, stagger: 0.3 }],
       hold: { at: 23.8, id: 'fifth' },
-      model: 'our fifth rules: not part of MIU',
+      model: { text: 'our fifth rules: not part of MIU', up: 0.82 },
     },
     {
       id: 'outside', dur: 26, title: 'The mill seen from a window',

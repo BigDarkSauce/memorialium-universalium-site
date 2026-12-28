@@ -164,7 +164,7 @@ const nine = {
       ...Object.entries(GROUPS).map(([g, t], j) => L(`g${j}`, t, [-4.0 + j * 1.6, 2.55, 0], { tone: 'dim', size: 'xs', alpha: fade(local, 0.8, 1.4, 3.0, 3.4) })),
       ...(o ? [
         L('name', `${o.n}. ${o.name} (${GROUPS[o.group]})`, [0, -0.5, 0.3], { tone: 'gold', size: 'xs', alpha: fade(local, strikeAt(k) + 0.2, strikeAt(k) + 0.6, strikeAt(k) + 2.5, strikeAt(k) + 2.8) }),
-        L('reply', `Turing: ${o.reply}`, [0, -0.9, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, strikeAt(k) + 0.4, strikeAt(k) + 0.8, strikeAt(k) + 2.5, strikeAt(k) + 2.8) }),
+        L('reply', `Turing: ${o.reply}`, [0, -1.55, 0.3], { tone: 'light', size: 'xs', alpha: fade(local, strikeAt(k) + 0.4, strikeAt(k) + 0.8, strikeAt(k) + 2.5, strikeAt(k) + 2.8) }),
         L('book', `taken up: ${o.book}`, [0, -1.3, 0.3], { tone: 'sand', size: 'xs', alpha: fade(local, strikeAt(k) + 0.6, strikeAt(k) + 1.0, strikeAt(k) + 2.5, strikeAt(k) + 2.8) }),
       ] : []),
     ];

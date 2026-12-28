@@ -185,7 +185,7 @@ const SETS = {
   tiles: set('tiles', tileScene, (l, end) => [
     lab('own', 'legitimate, not owned', [0, -1.0, 0.4], { tone: 'light', size: 'sm', alpha: win(l, 9.6, 10.4, 13.2, 13.8) }),
     lab('ref', 'refused: rule III runs one way', [1.8, 0.2, 0.7], { tone: 'ember', alpha: win(l, 16.4, 17.2, 21, 21.6) }),
-    lab('brk', 'heavy tiles; a formal system has no weight, only the player\'s fidelity', [0, 2.65, 0], { tone: 'dim', alpha: end(22.4) }),
+    lab('brk', 'heavy tiles; a formal system has no weight, only the player\'s fidelity', [0, 2.95, 0], { tone: 'dim', alpha: end(22.4) }),
   ]),
   frame: set('frame', frameScene, (l, end) => [
     lab('x1', 'x = IU', [0, 2.15, 0], { tone: 'gold', alpha: win(l, 5.2, 6, 8.8, 9.2) }),

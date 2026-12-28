@@ -114,7 +114,7 @@ const jarScene = set('ja', (l) => [
 ], (l, end) => [
   lab('rule', 'gold: taken · rust: its negation taken', [-2.4, 0.75, 0.6], { tone: 'light', size: 'xs', alpha: end(5.2) }),
   lab('lift', 'Henkin lifts this to quantifiers (gf10)', [2.4, 2.25, 0.3], { tone: 'dim', size: 'xs', alpha: end(1.2) }),
-  lab('ext', 'whether short proofs always exist is open (NP vs coNP)', [2.4, -1.5, 0.4], { tone: 'dim', size: 'xs', alpha: end(17.0) }),
+  lab('ext', 'whether short proofs always exist is open (NP vs coNP)', [2.4, -2.1, 0.4], { tone: 'dim', size: 'xs', alpha: end(17.0) }),
 ]);
 
 // ================================================ beyond =================================================================

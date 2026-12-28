@@ -64,7 +64,7 @@ const compose = set('co', (l) => [
   ...proof('co-pf', SLATE, COMP, { h: 0.16, froms: [0, 0, 1, 2, 2, 3, 3, 3], inks: inksFor(l, [0.4, 4.4, 8.4, 12.4, 16.6], [0, 0, 1, 2, 2, 3, 3, 3]) }),
 ], (l, end) => [
   lab('fg', 'g then f', [RX[1], 0.1, RZ[0]], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 16.0, 16.4) }),
-  lab('gf', 'f then g', [RX[1], -0.75, RZ[1] + 0.4], { tone: 'light', size: 'xs', alpha: win(l, 8.8, 9.4, 16.0, 16.4) }),
+  lab('gf', 'f then g', [RX[1], -1.05, RZ[1] + 0.4], { tone: 'light', size: 'xs', alpha: win(l, 8.8, 9.4, 16.0, 16.4) }),
   lab('back', '4 came from 2 or from −2?', [(RX[0] + RX[2]) / 2, 0.1, 0], { tone: 'ember', size: 'xs', alpha: end(17.2) }),
 ]);
 
@@ -148,7 +148,7 @@ const logs = set('lg', (l) => [
   groundChain('lg', LX[0], LX[0] + (LX[4] - LX[0]) * ease((l - 12.8) / 2), 1.2, { from: 3 }),
   ...proof('lg-pf', SLATE, LOGS, { froms: [0, 1, 1, 2, 2, 3], inks: inksFor(l, [0.4, 4.4, 8.4, 12.6], [0, 1, 1, 2, 2, 3]) }),
 ], (l, end) => [
-  lab('link', 'one stride per doubling', [-2.9, -0.2, 0.6], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
+  lab('link', 'one stride per doubling', [-2.9, 0.1, 0.6], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
 ]);
 
 export const SETS1 = { canals, compose, reading, stones, halves, race, logs };

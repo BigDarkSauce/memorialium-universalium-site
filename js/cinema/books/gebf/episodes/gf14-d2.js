@@ -114,7 +114,7 @@ const check = set('ck', (l) => {
     ...proof('ck-pf', SLATE, CKL, { h: 0.15, froms: [0, 1, 1, 1, 2, 2, 3], inks: inksFor(l, T, [0, 1, 1, 1, 2, 2, 3]) }),
   ];
 }, (l) => [
-  lab('glass', 'the glass moves pair by pair', [-2.6, GROUND + 0.05, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.0, 8.4) }),
+  lab('glass', 'the glass moves pair by pair', [-2.6, GROUND - 0.15, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.0, 8.4) }),
 ]);
 
 // ================================================ reject =================================================================

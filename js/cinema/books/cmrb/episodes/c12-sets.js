@@ -125,7 +125,7 @@ const poleSet = set('bp', (l) => {
   lab('kh', 'the keyhole: pulled right, up, or diagonally, it looks the same', ([KEY[0], KEY[1] + 1.1, 0.2]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 12.6, 13.0) }),
   lab('vs', 'velocity space', [INSET[0] + 0.3, INSET[1] - 0.45, 0.3], { tone: 'dim', size: 'xs', alpha: Math.max(win(l, 1.6, 2.2, 4.8, 5.4), win(l, 13.4, 14.0, 17.4, 18.0)) }),
   lab('nn', 'all tips lie on the constraint line', [INSET[0] + 0.4, INSET[1] + 0.95, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 13.4, 14.0, 17.4, 18.0) }),
-  lab('hist', 'Guilford 1929, Wallach 1935; named by Marr and Ullman 1981', [POLE.cx, POLE.cy - 1.75, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
+  lab('hist', 'Guilford 1929, Wallach 1935; named by Marr and Ullman 1981', [1.6, 0.95, -0.4], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
   lab('dir', 'percept: along the long axis', [POLE.cx + 1.25, POLE.cy, 0.3], { tone: 'gold', size: 'xs', alpha: end(29.4) }),
   lab('brk', 'capture is selective and takes time: the middle turns last', [POLE.cx, POLE.cy - 1.75, 0.6], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
 ]);
@@ -241,7 +241,7 @@ const formSet = set('fm', (l) => {
   lab('f1', 'frame 1: stone discs', [F1[0], F1[1] + 1.05, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 13.6, 14.2) }),
   lab('f2', 'frame 2: ink lines', [F2[0], F2[1] + 1.05, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 13.6, 14.2) }),
   lab('v2', 'V2: completes boundaries', [V2[0], V2[1] + 0.6, 0.3], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
-  lab('mt', 'MT: long-range motion', [(CH.x0 + CH.x1) / 2 + 0.6, CH.y + 1.05, 0.8], { tone: 'gold', size: 'xs', alpha: end(13.8) }),
+  lab('mt', 'MT: long-range motion', [(CH.x0 + CH.x1) / 2 + 0.6, CH.y + 1.05, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 13.8, 14.4, 20.8, 21.4) }),
   lab('who', 'Ramachandran, Rao and Vidyasagar 1973', [-2.2, 2.6, 0], { tone: 'dim', size: 'xs', alpha: win(l, 1.2, 1.8, 8.4, 8.8) }),
   lab('brk', 'signals cross between the streams, never shapes', [PIPE[0] + 1.3, -0.25, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
   lab('col', 'colour switching: the where stream carries the path, the what stream the colour', [0.6, 2.25, 0], { tone: 'dim', size: 'xs', alpha: end(25.8) }),

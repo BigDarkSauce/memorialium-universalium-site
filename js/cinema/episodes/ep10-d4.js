@@ -297,7 +297,7 @@ function filmOf({ glyph = glyphPoints, n = 12000 } = {}) {
       L(out, 'r2', `under a lens: ${squeeze(READING.inside)}`, [0, 3.95, 0.3], { tone: 'gold', size: 'md', alpha: fade(local, 14.6, 15.4, 20.8, 21.4) });
       L(out, 'r3', `stronger: ${squeeze(READING.grain)}`, [0, 3.95, 0.3], { tone: 'gold', size: 'md', alpha: end(24.0, 24.8) });
     }
-    if (sid === 'quarrel') CARDS.forEach((c, i) => L(out, `c${i}`, c.says, [c.pos[0], c.pos[1] - (i === 1 ? 1.85 : 1.25), 0.3], { tone: 'light', size: 'xs', alpha: end([1.2, 6.2, 21.0][i], [2.0, 7.0, 21.8][i]) }));
+    if (sid === 'quarrel') CARDS.forEach((c, i) => L(out, `c${i}`, c.says, [c.pos[0], c.pos[1] - (i === 1 ? 1.85 : 1.25), 0.3], { fixed: i === 2, tone: 'light', size: 'xs', alpha: end([1.2, 6.2, 21.0][i], [2.0, 7.0, 21.8][i]) }));
     if (sid === 'orchard') {
       L(out, 'ant', 'one ant: no idea of the talk', [HILL[0] - 1.3, FLOOR + 0.45, HILL[2] + 1.0], { tone: 'ember', size: 'xs', alpha: fade(local, 6.0, 6.8, 10.2, 10.8) });
       L(out, 'stick', 'drawn with a stick', [SAND_TALK.stick[8][0] - 0.8, FLOOR + 0.4, SAND_TALK.stick[8][2]], { tone: 'light', size: 'xs', alpha: end(13.2, 14.0) });

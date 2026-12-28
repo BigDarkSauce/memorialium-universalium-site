@@ -42,7 +42,7 @@ const instrumentsSet = set('in', (l) => {
     ...slate('in-pf', l, T6, [[0, 'four checks, four faults'], [1, 'closed form: wrong weights, signs'], [2, 'S′ = −A S + (B − S) S'], [2, `S → B − A = ${show.bA}: run ${show.total}`], [3, 'halving: ratio 2 or 16, or a bug'], [4, 'determinism: no random, no clock'], [5, 'checks test the code, not the brain']], { h: 0.16 }),
   ];
 }, (l) => [
-  lab('plumb', 'the plumb line: a closed form', [TB.X + 0.9, 0.35, 0.0], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.0, 8.4) }),
+  lab('plumb', 'the plumb line: a closed form', [TB.X + 0.9, 0.1, 0.0], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.0, 8.4) }),
   lab('lvl', 'the spirit level: an invariant', [TB.X - 0.2, -1.55, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 8.8, 9.4, 12.2, 12.6) }),
   lab('ch', 'the chain at two lengths: halving', [TB.X - 0.6, -0.75, 0.0], { tone: 'gold', size: 'xs', alpha: win(l, 13.0, 13.6, 16.4, 16.8) }),
 ]);

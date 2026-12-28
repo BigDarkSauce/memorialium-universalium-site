@@ -136,7 +136,7 @@ const siphonsSet = set('sp', (l) => {
     ...slate('sp-pf', l, T5, [[0, 'xᵢ′ = aᵢ(xᵢ)[bᵢ(xᵢ) − Σₖ cᵢₖ dₖ(xₖ)]'], [1, 'aᵢ ≥ 0  speed,  bᵢ  own drive'], [1, 'dₖ  signal,  cᵢₖ  interaction'], [2, 'additive: aᵢ = 1, bᵢ = −A xᵢ + Iᵢ'], [2, 'shunting, divided by xᵢ: aᵢ = xᵢ'], [3, 'cᵢₖ = cₖᵢ ≥ 0,  aᵢ ≥ 0,  dₖ′ ≥ 0'], [4, 'here aᵢ = xᵢ,  bᵢ = 1 − xᵢ + Iᵢ'], [4, 'd = x²/(0.25 + x²)']], { h: 0.15 }),
   ];
 }, (l) => [
-  lab('tube', 'one siphon a pair: the same tube both ways', [JARS.xs[1], levelY(0) + JARS.H + 0.65, JARS.z], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.0, 8.4) }),
+  lab('tube', 'one siphon a pair: the same tube both ways', [JARS.xs[1], levelY(0) + JARS.H + 0.35, JARS.z], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.0, 8.4) }),
   lab('valve', 'one-way valves would let the gauge rise', [-0.75, TOP + 1.95, 0.35], { tone: 'gold', size: 'xs', alpha: win(l, 13.4, 14.0, 16.4, 16.8) }),
 ]);
 

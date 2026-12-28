@@ -41,9 +41,9 @@ const fourKeys = set('fk4', (l) => {
   return out;
 }, (l, end) => [
   lab('k', 'four keys of one dipole', [-0.9, 0.95, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 4.4, 4.8) }),
-  lab('g', 'no habituation: the old boundary keeps its tail', [-0.9, 1.25, 0], { tone: 'ember', size: 'xs', alpha: win(l, 5.6, 6.2, 8.6, 9.0) }),
-  lab('a', 'f(I) = 0 at offset: OFF = AB·f(I)·[…] = 0', [-0.9, 1.25, 0], { tone: 'ember', size: 'xs', alpha: win(l, 9.8, 10.4, 12.8, 13.2) }),
-  lab('o', 'nothing disinhibits the vertical cell', [-0.9, 1.25, 0], { tone: 'ember', size: 'xs', alpha: win(l, 14.0, 14.6, 17.0, 17.4) }),
+  lab('g', 'no habituation: the old boundary keeps its tail', [3.9, 1.35, 0.3], { tone: 'ember', size: 'xs', alpha: win(l, 5.6, 6.2, 8.6, 9.0) }),
+  lab('a', 'f(I) = 0 at offset: OFF = AB·f(I)·[…] = 0', [3.9, 1.35, 0.3], { tone: 'ember', size: 'xs', alpha: win(l, 9.8, 10.4, 12.8, 13.2) }),
+  lab('o', 'nothing disinhibits the vertical cell', [3.9, 1.35, 0.3], { tone: 'ember', size: 'xs', alpha: win(l, 14.0, 14.6, 17.0, 17.4) }),
   lab('r', 'a negative signal no cell can send, cancelling the rebound downstream', [-0.9, 1.25, 0], { tone: 'ember', size: 'xs', alpha: win(l, 18.2, 18.8, 21.2, 21.6) }),
   lab('all', 'all four back: the rebound returns', [-0.9, 1.25, 0], { tone: 'gold', size: 'xs', alpha: win(l, 22.4, 23.0) }),
 ]);

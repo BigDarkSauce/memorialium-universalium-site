@@ -33,7 +33,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: `A log-polar map: ${f2(V.U[0])}, ${f2(V.U[1])}, ${f2(V.U[2])}, ${f2(V.U[3])} mm from the fovea.` },
         { at: 25.4, say: 'Equal steps outward crowd ever closer on the cortex.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.6, 9.2], [0, 0.0, 0], 10), cam(14, [0.4, 1.4, 8.8], [0.4, 0.0, 0], 10), cam(28, [0.0, 1.6, 9.4], [0, 0.1, 0], 10)], [[0.0, [-1.8, -1.0, 0.0], 4.6], [6.0, [-0.36, -1.0, 0.0], 8.0], [10.4, [-1.6, 0.6, -0.8], 4.6], [19.2, [-0.2, 1.0, -0.8], 7.6], [23.2, [1.6, 1.3, -0.8], 4.8]]),
+      camera: phonedAt([cam(0, [0.0, 1.6, 9.2], [0, 0.0, 0], 10), cam(14, [0.4, 1.4, 8.8], [0.4, 0.0, 0], 10), cam(28, [0.0, 1.6, 9.4], [0, 0.1, 0], 10)], [[0.0, [-1.8, -1.0, 0.0], 4.6], [6.0, [-0.2, -1.0, 0.0], 8.0], [9.2, [-1.6, 0.6, -0.8], 4.6], [11.4, [1.8, -0.3, -0.3], 4.2], [13.6, [-1.6, 0.6, -0.8], 4.6], [19.2, [-0.2, 1.0, -0.8], 7.6], [23.2, [1.6, 1.3, -0.8], 4.8]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'illustrative fit: M0 = 8 mm/deg, E2 = 0.75 deg', up: 0.86 },
     },
@@ -48,7 +48,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: `Solved: s* = (E2 + E)(exp(0.5) − 1), so s*/E tends to ${f3(V.BOUMA_EXACT)}.` },
         { at: 27.0, say: 'Grow and spread letters with magnification, and halos stay apart.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.4], [0, 0.3, 0], 10), cam(16, [0.0, 1.0, 9.0], [0, 0.3, 0], 10), cam(32, [0.3, 1.2, 9.4], [0.3, 0.3, 0], 10)], [[0.0, [-2.75, -0.9, 0.0], 3.4], [6.0, [-1.6, 1.4, -1.2], 4.2], [10.4, [0.2, -0.2, -0.4], 4.4], [19.2, [1.6, 1.4, -1.2], 6.2], [27.8, [0.64, -0.9, 0.0], 3.4]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.4], [0, 0.3, 0], 10), cam(16, [0.0, 1.0, 9.0], [0, 0.3, 0], 10), cam(32, [0.3, 1.2, 9.4], [0.3, 0.3, 0], 10)], [[0.0, [-2.75, -0.9, 0.0], 3.4], [6.0, [-1.6, 1.4, -1.2], 4.2], [10.4, [0.2, -0.2, -0.4], 4.4], [13.6, [-1.25, 1.1, -1.0], 4.0], [18.0, [2.4, 1.0, -1.2], 4.0], [27.8, [0.64, -0.9, 0.0], 3.4]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }, { at: 27.2, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our merging distance w = 3 mm; M0 = 8, E2 = 0.75 (illustrative)', right: 0.1, up: 0.7 },
     },
@@ -174,7 +174,7 @@ const magSet = set('mg', (l) => {
 }, (l, end) => [
   lab('fov', 'fovea: fine', [XE(0), FY + 0.6, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 6.8, 7.4, 12.8, 13.2) }),
   lab('per', 'periphery: coarse', [XE(12), FY + 0.6, 0.9], { tone: 'light', size: 'xs', alpha: win(l, 6.8, 7.4, 12.8, 13.2) }),
-  lab('cur', 'u(E): millimetres of cortex from the fovea', [XE(10), 1.65, -0.8], { tone: 'light', size: 'xs', alpha: end(18.8) }),
+  lab('cur', 'u(E): millimetres of cortex from the fovea', [XE(10), 2.75, -0.8], { tone: 'light', size: 'xs', alpha: end(18.8) }),
   lab('brk', 'the analogy breaks: magnification is cortex per degree, not paper texture; receptive fields grow with it', ([0, FY - 0.35, 1.2]).map((v, i) => v + [0, 0.9, 0][i]), { tone: 'dim', size: 'xs', alpha: end(25.6) }),
 ]);
 

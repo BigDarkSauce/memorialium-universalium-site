@@ -35,7 +35,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: `Bigger rebound, faster cut: our persistence falls ${f1(V.REAL_DUR[0])} → ${f1(V.REAL_DUR[4])} ms.` },
         { at: 25.6, say: 'The curves flatten: once the gate has settled, longer adds nothing.' },
       ],
-      camera: phonedAt([cam(0, [0.2, 1.0, 11.6], [0.2, 0.2, 0], 11.5), cam(15, [0.4, 0.9, 11.2], [0.4, 0.2, 0], 11.5), cam(30, [0.2, 1.0, 11.6], [0.2, 0.3, 0], 11.5)], [[0, [-3.75, -0.6, 0], 4.2], [9.6, [-3.6, 1.15, -0.4], 6.2], [13.6, [3.0, 0.15, -0.4], 5.2], [22.4, [0.65, 2.1, 0], 3.9], [25.8, [3.15, 2.1, 0], 3.9]]),
+      camera: phonedAt([cam(0, [0.2, 1.0, 11.6], [0.2, 0.2, 0], 11.5), cam(15, [0.4, 0.9, 11.2], [0.4, 0.2, 0], 11.5), cam(30, [0.2, 1.0, 11.6], [0.2, 0.3, 0], 11.5)], [[0, [-3.75, -0.6, 0], 4.2], [9.6, [-3.6, 1.15, -0.4], 6.2], [13.0, [3.0, 0.3, -0.2], 3.8], [21.4, [0.65, 2.1, 0], 3.9], [23.2, [3.15, 2.1, 0], 3.9]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'rebounds: set COVERAGE · ms: set STUDY (our model, directions only)', up: 0.86 },
     },
@@ -65,7 +65,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Simple fatigue would shorten after same, but never lengthen after perpendicular.' },
         { at: 25.6, say: 'Gates in both channels, perpendicular opponents, and rebound size setting reset speed.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.8, 13.4], [0, 0.4, 0], 13), cam(15, [0.0, 1.6, 13.0], [0, 0.4, 0], 13), cam(30, [0.0, 1.8, 13.4], [0, 0.5, 0], 13)], [[0, [-3.3, 0.0, 0], 4.6], [9.2, [-2.6, 0.2, 0], 5.6], [13.4, [0, 2.75, -0.9], 5.6], [17.6, [4.0, 2.9, -0.4], 4.4], [21.6, [-4.0, 2.4, -0.6], 3.6], [25.8, [0, 0.6, 0], 7.6]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.8, 13.4], [0, 0.4, 0], 13), cam(15, [0.0, 1.6, 13.0], [0, 0.4, 0], 13), cam(30, [0.0, 1.8, 13.4], [0, 0.5, 0], 13)], [[0, [-3.3, 0.0, 0], 4.6], [9.2, [-2.6, 0.2, 0], 5.6], [13.4, [0, 2.65, -0.7], 3.4], [17.6, [4.0, 2.9, -0.4], 4.4], [21.6, [-4.0, 2.4, -0.6], 3.6], [25.8, [0, 0.6, 0], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'gauges: set STUDY, adapter 500 ms, blank 30 ms; z_OFF 0.45, 0.40 illustrative', up: 0.86 },
     },
@@ -80,7 +80,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Speech too: a longer silence turns gray chip into great chip.' },
         { at: 25.6, say: 'Parametric data test each mechanism and their order; the BCS survived.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, 0.0, 0], 10), cam(15, [0.3, 1.2, 9.2], [0.2, 0.0, 0], 10), cam(30, [0.0, 1.4, 9.8], [0, 0.1, 0], 10)], [[0, [-0.3, 0.2, 0], 5.0], [13.4, [2.2, 0.9, -0.3], 5.6], [17.6, [-0.3, 0.2, 0], 5.0], [21.6, [0.4, 0.6, 0], 4.8], [26.2, [0.65, 1.1, -0.2], 4.6]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, 0.0, 0], 10), cam(15, [0.3, 1.2, 9.2], [0.2, 0.0, 0], 10), cam(30, [0.0, 1.4, 9.8], [0, 0.1, 0], 10)], [[0, [-0.3, 0.2, 0], 5.0], [13.0, [1.05, 1.3, -0.2], 5.6], [21.6, [0.4, 0.6, 0], 4.8], [26.2, [0.65, 1.1, -0.2], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }],
       model: { text: 'set STUDY; flank competition 0.6, width 1 (our model)', up: 0.86 },
     },
@@ -235,7 +235,9 @@ const spatial = set('ps', (l) => {
     out.push({ id: `ps-wick${k}`, ...cloud('ember', [CANDLE[0], CANDLE[1] + 0.62, 0], [0.12, 0.2 + 0.3 * glowOf(ms), 0.12], { g: Math.round(60 + 240 * glowOf(ms)), from: k, to: k + 1 }) });
     out.push({ id: `ps-lf${k}`, ...flame([x, CANDLE[1] + 0.62, 0], { g: 260, h: 0.45, mat: 'light', from: k, to: k + 1 }) });
     out.push({ id: `ps-lm${k}`, kind: 'bar', material: 'brass', channel: 1, a: [x, TABLE_Y, 0], b: [x, CANDLE[1] + 0.55, 0], thick: 0.06, g: 20, from: k, to: k + 1 });
-    out.push({ id: `ps-t${k}`, ...txt(k === 4 ? 'flank arrives late: the fading wick goes out at once' : `flank at ${V.FLANK_D[di]}: ${f1(ms)} ms${k === 3 ? ' (competition off)' : ''}`, [0.4, 1.0, 0], { h: 0.18, ink: 'gold', from: k, to: k + 1 }) });
+    // the late flank's sentence is two lines, broken at its colon, so a phone reads it whole at 12 px an em
+    if (k === 4) [['flank arrives late:', 1.12], ['the fading wick goes out at once', 0.88]].forEach(([s, y], j) => out.push({ id: j ? 'ps-t4b' : 'ps-t4', ...txt(s, [0.4, y, 0], { h: 0.18, ink: 'gold', from: k, to: k + 1 }) }));
+    else out.push({ id: `ps-t${k}`, ...txt(`flank at ${V.FLANK_D[di]}: ${f1(ms)} ms${k === 3 ? ' (competition off)' : ''}`, [0.4, 1.0, 0], { h: 0.18, ink: 'gold', from: k, to: k + 1 }) });
   });
   out.push(...slateOn('ps-sl', [2.2, 1.85, -0.6], [
     `on:  ${V.FLANK.map((v) => f1(v)).join(' · ')} ms`,

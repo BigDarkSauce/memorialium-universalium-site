@@ -37,7 +37,7 @@ export const PLAY = Object.freeze(keyed({
   id: 'rf13d1',
   title: 'Markets and the limits of convergence',
   scenes: [
-    sc({ id: 'stalls', dur: 25, title: 'Stalls under one price board', model: 'our toy market: costs 1, 1.5, 3; slope 0.5; demand 4', beats: [
+    sc({ id: 'stalls', dur: 25, title: 'Stalls under one price board', model: { text: 'our toy market: costs 1, 1.5, 3; slope 0.5; demand 4', up: 0.6 }, beats: [
       B(0.4, 'Toy market: price P = 4 − Σx; unit cost cᵢ + 0.5xᵢ.'),
       B(4.4, 'Each stall grows with its margin: xᵢ′ = xᵢ(P − cᵢ − 0.5xᵢ).'),
       B(8.4, 'That is the ABC form xᵢ[bᵢ(xᵢ) − Σx]: the price is the shared term.'),

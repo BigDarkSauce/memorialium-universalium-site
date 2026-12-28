@@ -101,9 +101,9 @@ const gear = set('ge', (l) => {
     ...S('ge-sl', [3.1, 0.95, -0.4], GEAR_L, { h: 0.15, ink: 'chalk', align: 'left', inks: GEAR_L.map((_, i) => (GEAR_T[i] === GEAR_T[litAt(l, GEAR_T)] ? 'gold' : 'chalk')), alphas: GEAR_L.map((_, i) => win(l, GEAR_T[i], GEAR_T[i] + 0.6)) }),
   ];
 }, (l, end) => [
-  lab('dial', 'ℤ4: stops 0 to 3', [DIAL[0], -0.75, 0.5], { tone: 'light', size: 'xs', alpha: end(1.0) }),
-  lab('tile', 'quarter turns of a square', [TILE[0], -0.75, 0.5], { tone: 'light', size: 'xs', alpha: end(1.4) }),
-  lab('brk', 'no physical link is needed: any bijection that preserves + is an isomorphism', [-2.0, 1.95, 0.5], { tone: 'ember', size: 'xs', alpha: end(22.6) }),
+  lab('dial', 'ℤ4: stops 0 to 3', [DIAL[0], -0.2, 0.5], { tone: 'light', size: 'xs', alpha: end(1.0) }),
+  lab('tile', 'quarter turns of a square', [TILE[0], -0.75, 0.5], { fixed: true, tone: 'light', size: 'xs', alpha: end(1.4) }),
+  lab('brk', 'no physical link is needed: any bijection that preserves + is an isomorphism', [-2.0, 2.35, 0.5], { tone: 'ember', size: 'xs', alpha: end(22.6) }),
 ]);
 
 // ================================================ twenty-four ============================================================
@@ -133,7 +133,7 @@ const twenty = set('tw', (l) => {
 }, (l, end) => [
   lab('cnt', `tried: ${V.WIRINGS.length}, held: ${HOLDS.length}`, [-3.55, 2.1, 0.5], { tone: 'gold', size: 'xs', alpha: end(9.2) }),
   lab('id', 'both send 0 to the resting tile', [1.1, 1.65, 0.5], { tone: 'light', size: 'xs', alpha: end(13.2) }),
-  lab('x', 'XOR on {0, 1} against × on {1, −1}', [-2.8, -0.95, 0.5], { tone: 'light', size: 'xs', alpha: end(17.6) }),
+  lab('x', 'XOR on {0, 1} against × on {1, −1}', [-2.8, -2.05, 0.5], { tone: 'light', size: 'xs', alpha: end(17.6) }),
 ]);
 
 // ================================================ jam ====================================================================
@@ -158,9 +158,9 @@ const jam = set('ja', (l) => {
     { ...txt(`10! = ${V.TEN}`, [3.0, -0.9, 0.3], { h: 0.2, ink: 'gold', from: 2 }), id: 'ja-ten' },
   ];
 }, (l, end) => [
-  lab('jam', 'jammed: order 4 has no partner', [-2.5, 1.75, 0.5], { tone: 'ember', size: 'xs', alpha: end(17.6) }),
+  lab('jam', 'jammed: order 4 has no partner', [-2.5, 2.4, 0.5], { tone: 'ember', size: 'xs', alpha: end(17.6) }),
   lab('all', `all ${V.WIRINGS.length} wirings fail`, [-2.2, 2.4, 0.5], { tone: 'ember', size: 'xs', alpha: end(18.0) }),
-  lab('mod', 'a sentence true in one model, false in another: gf09', [3.0, -1.5, 0.5], { tone: 'light', size: 'xs', alpha: end(26.2) }),
+  lab('mod', 'a sentence true in one model, false in another: gf09', [3.0, -2.0, 0.5], { tone: 'light', size: 'xs', alpha: end(26.2) }),
 ]);
 
 const coda = set('cd', (l) => [

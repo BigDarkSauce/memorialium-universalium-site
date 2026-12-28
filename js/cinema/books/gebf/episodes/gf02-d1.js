@@ -131,7 +131,7 @@ const factor = set('fc', (l) => [
   ...wordSlate('fc-sl', [0, -0.95, -0.4], pad(['n prime: n is its own factor', 'n = ab, 1 < a, b < n', 'a has a prime factor p', 'p | a and a | n, so p | n']).map((text, i) => ({ text, alpha: win(l, 0.8 + i * 2.4, 1.4 + i * 2.4) })), { ink: 'chalk', h: 0.22, lit: l > 9.2 ? 2 : -1, to: 1 }),
   ...wordSlate('fc-sl2', [0, -0.95, -0.4], pad([...FACT84.steps.filter((x) => x.includes('=')).map((x) => x.replace(/ x /g, ' × ')), `84 = ${FACT84.factors.join(' × ')}`]).map((text) => ({ text })), { ink: 'chalk', h: 0.2, lit: 3, from: 1 }),
 ], (l, end) => [
-  lab('fg', 'gold: primes, where the recursion stops', [1.8, 2.75, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.6) }),
+  lab('fg', 'gold: primes, where the recursion stops', [1.8, 3.15, 0.3], { tone: 'gold', size: 'xs', alpha: end(9.6) }),
 ]);
 
 // ---- floor ----------------------------------------------------------------------------------------------------------------
@@ -158,7 +158,7 @@ const floorSet = set('fl', (l) => {
   ];
 }, (l, end) => [
   lab('fl0', 'the floor: 0 is least', [DOWN.treads.at(-1)[0] + 0.5, FLOOR_Y + 0.3, 0.7], { tone: 'gold', size: 'sm', alpha: end(8.4) }),
-  lab('flw', 'the shaft has no bottom', [WELL[0], FLOOR_Y - 0.35, 0.9], { tone: 'ember', size: 'xs', alpha: end(18.6) }),
+  lab('flw', 'the shaft has no bottom', [WELL[0] - 1.5, FLOOR_Y - 0.35, 0.9], { tone: 'ember', size: 'xs', alpha: end(18.6) }),
 ]);
 
 // ---- descent --------------------------------------------------------------------------------------------------------------

@@ -96,7 +96,7 @@ const icebergSet = {
       { id: 'under', text: 'below: find "this sentence", pick its referent, check the claim', at: [-2.2, -1.35, 1.4], tone: 'light', size: 'md', alpha: live(7.2, 11.8) },
       { id: 'soapl', text: 'the quine: most of it above water', at: [2.4, 1.9, 0.5], tone: 'gold', size: 'md', alpha: live(2.8, 11.8) },
       { id: 'kid', text: 'a child asks: which sentence?', at: [-2.2, 1.25, 0.5], tone: 'dim', alpha: live(4.0, 11.8) },
-      ...SENTENCES.map((s, k) => ({ id: `r${k}`, text: `${words(s.text)} words · ${s.reading()}`, at: [3.4, 2.2 - k * 0.78 + (k === 1 || k === 2 || k === 4 ? 0.3 : 0), 0.2], tone: k === 3 ? 'ember' : 'gold', alpha: live(13.0 + k * 0.4, 17.0) })),
+      ...SENTENCES.map((s, k) => ({ id: `r${k}`, text: `${words(s.text)} words · ${s.reading()}`, at: [3.4, 2.2 - k * 0.78 + (k === 1 || k === 2 || k === 4 ? 0.3 : 0), 0.2], fixed: k === 1, tone: k === 3 ? 'ember' : 'gold', alpha: live(13.0 + k * 0.4, 17.0) })),
       { id: 'pt', text: `${pointers} of 5 use the pointer "this sentence"`, at: [-0.9, -1.75, 0.2], tone: 'light', size: 'md', alpha: live(14.6, 17.0) },
       { id: 'len', text: 'a quote of n symbols takes n + 2 or more: checked for n = 1 to 40', at: [0, -1.65, 0.3], tone: 'gold', size: 'md', alpha: live(18.0, 22.4) },
       { id: 'num', text: `a ${GK}-symbol string: Gödel number of ${GDIG} digits; its numeral has over 10^${GDIG - 1} symbols`, at: [0, -1.65, 0.3], tone: 'ember', size: 'md', alpha: live(22.8, 27.2) },
@@ -125,7 +125,7 @@ const lanternSet = {
       { id: 'run', text: 'run: the bare lines (use)', at: [LX + 0.6, 1.45, 0.3], tone: 'ember', size: 'md', alpha: live(10.4, 14.4) },
       { id: 'mention', text: 'printed, never run: the quoted template (mention)', at: [0, -0.15, 0.4], tone: 'gold', size: 'md', alpha: live(11.2, 14.4) },
       { id: 'diff', text: `output against program: ${diffCount(OUT, PROGRAM)} characters differ · ${TEMPLATES.length} more templates: 0 each`, at: [0, -1.4, 0.6], tone: 'gold', size: 'md', alpha: live(17.0, 21.8) },
-      { id: 'len', text: `${PROGRAM.length} characters shrink to ${SHORT.length}: the definition moved into the language`, at: [0, -1.1, 0.3], tone: 'light', size: 'md', alpha: end(26.0) },
+      { id: 'len', text: `${PROGRAM.length} characters shrink to ${SHORT.length}: the definition moved into the language`, at: [0, 0.4, 0.3], tone: 'light', size: 'md', alpha: end(26.0) },
       { id: 'kl', text: 'later made exact as Kleene\'s recursion theorem (1938): a template plus an instruction applied to itself', at: [0, -1.3, 0.3], tone: 'dim', alpha: end(28.0) },
       { id: 'brk', text: 'language, interpreter and processor are taken for granted: none is copied', at: [0, 2.3, 0.3], tone: 'dim', alpha: end(29.0) },
     ];

@@ -11,7 +11,7 @@ import { createCloud } from './particles.js';
 import { createBodies } from './bodies.js';
 import { createShadow } from './shadow.js';
 import { badgeSpot } from '../core/cinema/phone.js';
-import { carries, pinOf, labelBands, clearLabels } from '../core/cinema/label-bands.js';
+import { carries, pinOf, stands, labelBands, clearLabels } from '../core/cinema/label-bands.js';
 
 const MAX_DPR = 1.5;
 
@@ -69,7 +69,7 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c', re
       if (!ok) continue;
       const [px, y] = String(l.id).startsWith('badge.') ? badgeSpot(host.clientWidth, el.muHeight ?? 0, spot[0], spot[1], namesHeight) : spot;
       const room = Math.min(host.clientWidth, (el.muWidth ?? 0) + 12) / 2; const x = Math.max(room, Math.min(host.clientWidth - room, px));
-      if (!el.hidden) shown.push({ el, x, y, w: el.muWidth, h: el.muHeight, alpha: Math.max(0, Math.min(1, l.alpha ?? 1)) });
+      if (!el.hidden) shown.push({ el, x, y, w: el.muWidth, h: el.muHeight, alpha: Math.max(0, Math.min(1, l.alpha ?? 1)), fixed: stands(l) });
     }
     const spots = bands ? clearLabels(shown, labelBands(host.clientWidth, host.clientHeight)) : shown;
     shown.forEach(({ el, x }, i) => {

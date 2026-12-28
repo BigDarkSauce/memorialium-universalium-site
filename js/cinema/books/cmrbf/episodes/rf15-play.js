@@ -103,7 +103,7 @@ export const PLAY = Object.freeze(keyed({
       B(`d = 1, wall at 0.5: H = ${H.midS[0]}, F = ${H.midS[1]}.`),
       B(`Wall at 0: (${pair(H.libS)}); at 1: (${pair(H.strS)}). The heaps stay put.`),
     ] }),
-    sc({ id: 'recover', title: 'Reading the heaps from two counts', model: EQ, beats: [
+    sc({ id: 'recover', title: 'Reading the heaps from two counts', model: { text: EQ, up: 0.8 }, beats: [
       B('z undoes Φ: z(H) = d − c and z(F) = −c.'),
       B('Subtract: d′ = z(H) − z(F), the heaps\' distance in widths.', 'd prime'),
       B(`H 0.84, F 0.16: d′ = ${R.d1}; wall ${R.c1} from the noise mean.`),
@@ -125,7 +125,7 @@ export const PLAY = Object.freeze(keyed({
       B(`Slope ${RC.slope} at c = 0.5; at 0, 1, 2: ${RC.lr.join(', ')}.`),
       B('The ratio rises with c, so the thread bows: steep, then flat.'),
     ] }),
-    sc({ id: 'gold', title: 'Gold dust under the thread', model: EQ, beats: [
+    sc({ id: 'gold', title: 'Gold dust under the thread', model: { text: EQ, up: 0.8 }, beats: [
       B('The area A = ∫ H dF equals P(S > N).', 'ROC area'),
       B('A is the chance a signal grain outranks a noise grain.'),
       B('S − N has mean d and variance 2 (independent), so A = Φ(d/√2).'),

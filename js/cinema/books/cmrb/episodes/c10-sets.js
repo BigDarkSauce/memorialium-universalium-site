@@ -42,7 +42,7 @@ const sealMap = set('sm', (l) => {
   lab('same', 'the same mark, wherever the coin lay', [SEAL_X, FY + 0.9, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 1.6, 2.2, 8.6, 9.0) }),
   lab('noloc', 'it names, but cannot say where', [SEAL_X, FY + 1.6, 0.9], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 12.8, 13.2) }),
   lab('map', 'the map locates every coin, names none', [MAP_X, FY + 1.2, 0.9], { tone: 'light', size: 'xs', alpha: win(l, 18.6, 19.2, 22.0, 22.4) }),
-  lab('it', 'ITp: view categories · ITa: invariant categories', [0, 2.15, -1.4], { tone: 'light', size: 'xs', alpha: end(25.6) }),
+  lab('it', 'ITp: view categories · ITa: invariant categories', [-2.4, 1.75, -1.4], { tone: 'light', size: 'xs', alpha: end(24.2) }),
   lab('brk', 'the analogy breaks: the streams are pathways in graded two-way contact, and the seal\'s invariance is learned while scanning', ([0, FY - 0.35, 1.6]).map((v, i) => v + [0, 2, 0][i]), { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 27.2, 27.8) }),
 ]);
 

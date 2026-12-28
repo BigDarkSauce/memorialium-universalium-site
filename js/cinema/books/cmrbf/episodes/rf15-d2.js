@@ -46,7 +46,7 @@ export const PLAY = Object.freeze(keyed({
       B(`The lens over both heaps magnifies the noise too: d′ = ${BR.gainAll}.`),
       B('Gain helps only where the noise it amplifies is not what limits the choice.'),
     ] }),
-    sc({ id: 'cue', title: 'A cue that points', model: 'our example: uncued d′ 1, wall 0.5', beats: [
+    sc({ id: 'cue', title: 'A cue that points', model: { text: 'our example: uncued d′ 1, wall 0.5', up: 0.8 }, beats: [
       B('A cue points to one of two places; a faint target may appear there.'),
       B(`Measure H and F at each place. Uncued: ${p4(CUE.un)}.`),
       B(`If the cue sharpens: cued ${p4(CUE.sens)}, d′ ${dOf(CUE.sens)}.`),

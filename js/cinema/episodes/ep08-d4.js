@@ -215,7 +215,7 @@ const stepBase = {
     const why = ['premise', 'add S', 'carry over axiom 3, specified', 'transitivity'];
     why.forEach((w, j) => L(`w${j}`, w, [-2.0, 1.17 - j * 0.6, 0.1], { size: 'xs', tone: 'dim', alpha: fade(local, 21.6 + j * 1.3, 22.2 + j * 1.3, end, scene.dur) }));
     const faults = checkDerivation(ZERO_PLUS);
-    L('chk', `${ZERO_PLUS.length} lines with the brackets: ${faults.length ? `${faults.length} faults` : 'every one follows'}`, [2.4, 0.55, 0], { size: 'xs', tone: faults.length ? 'ember' : 'gold', alpha: fade(local, 32.6, 33.2, end, scene.dur) });
+    L('chk', `${ZERO_PLUS.length} lines with the brackets: ${faults.length ? `${faults.length} faults` : 'every one follows'}`, [2.4, 2.0, 0], { size: 'xs', tone: faults.length ? 'ember' : 'gold', alpha: fade(local, 32.6, 33.2, end, scene.dur) });
   },
 };
 

@@ -23,7 +23,7 @@ const FR = V.FRONTS; const F20 = FR[2]; const F8 = FR[0];
 /** One step of the slow-time scene: its beats (the set is shared). */
 // Phone frames (look, span): the whole stand, the ribbons, the slate (legible: 0.15 x 390 / 5.6 > 9 px), the hourglass, the pen.
 const SLOW_ALL = [[-0.25, 0.4, 0], 9.6]; const SLOW_RIB = [[-0.7, 0.2, 0], 8.4]; const SLOW_SLATE = [[-1.0, 2.5, 0], 5.6];
-const SLOW_HG = [[3.6, -0.6, 0], 3.6]; const SLOW_PEN = [[-1.6, -1.4, 0], 5.0];
+const SLOW_HG = [[3.6, -0.6, 0], 3.6]; const SLOW_PEN = [[-1.6, -2.5, 0], 5.0];
 const SLOW_FRAMES = {
   1: [[0, ...SLOW_ALL], [9.6, ...SLOW_SLATE], [13.0, ...SLOW_RIB], [17.8, ...SLOW_SLATE], [21.4, ...SLOW_RIB], [25.6, ...SLOW_HG]],
   2: [[0, ...SLOW_ALL], [9.6, ...SLOW_SLATE], [13.0, ...SLOW_PEN], [17.8, ...SLOW_SLATE], [21.4, ...SLOW_ALL], [25.6, ...SLOW_PEN]],
@@ -71,7 +71,7 @@ export const PLAY = Object.freeze({
       ],
       // phone: the rack; the slate (0.14 x 390 / 5.4 > 9 px) when its lines arrive; the beads near the cue; the whole set
       camera: phonedAt([cam(0, [0.0, 0.8, 9.6], [0.0, -0.1, 0]), cam(36, [0.5, 0.9, 9.8], [0.3, -0.1, 0])],
-        [[0, [-0.2, 0.0, 0], 7.6], [9.6, [0.6, 1.85, 0], 5.4], [13.0, [-1.4, 0.0, 0], 5.0], [17.8, [0.6, 1.85, 0], 5.4], [21.4, [-0.2, 0.0, 0], 7.6], [26.4, [0.6, 1.85, 0], 5.4], [30.0, [0.8, 0.2, 0], 9.4]]),
+        [[0, [-0.2, 0.0, 0], 7.6], [8.8, [0.6, 2.0, -0.4], 4.4], [13.0, [-1.4, 0.0, 0], 5.0], [14.8, [0.6, 2.0, -0.4], 4.4], [21.4, [-0.2, 0.0, 0], 7.6], [25.6, [0.6, 2.0, -0.4], 4.4], [30.0, [0.8, 0.2, 0], 9.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }, { at: 25.8, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our toy: L = 0.6, a = 0.5 e^(−x²/2), threshold 0.8', ...MODEL },
     },
@@ -284,7 +284,8 @@ const lineSet = set('lm', (l) => {
     ...slateUp('lm-slate', [0.6, 1.85, -0.8], [
       { text: 'dv/dt = −v + 0.6 + 0.5 exp(−x²/2);  θ = 0.8', from: 1 },
       { text: `reach √(2 ln 2.5) = ${f3(V.LINE.reach)} cm`, from: 1 },
-      { text: `t = ${V.LINE_T.slice(0, 3).map(f3).join(', ')}, never  (x = 0, 0.5, 1, 1.5)`, from: 1 },
+      { text: `t = ${V.LINE_T.slice(0, 3).map(f3).join(', ')}, never`, from: 1 },
+      { text: '(x = 0, 0.5, 1, 1.5)', from: 1 },
       { text: `gain × activity: 1.5 × 0 = ${f1(V.INDUCED[0])};  1.5 × 0.4 = ${f1(V.INDUCED[1])}`, from: 3 },
     ], { h: 0.14 }),
   ];

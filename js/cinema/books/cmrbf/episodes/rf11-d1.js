@@ -102,7 +102,7 @@ const passesSet = set('ps', (l) => {
     ...slate('ps-pf', l, T5, [[0, `near (1, 0, 0): 1 − α = ${M.crit} > 0`], [0, `and 1 − β = ${M.lose} < 0`], [1, 'saddles 1 → 3 → 2 → 1'], [2, `peaks ${V.PEAKS.join(', ')}`], [3, `gaps ${V.GAPS.join(', ')}`], [3, `lows ${V.LOWS.slice(2).map(V.tenTo).join(', ')}`], [4, 'xᵢ = 0 exactly: xᵢ′ = 0 for ever']], { h: 0.14 }),
   ];
 }, (l) => [
-  lab('round', 'after many passes rounding stops the cycle at one fire: the computer, not the model', [-3.45, TOP + 1.95, -0.4], { tone: 'gold', size: 'xs', alpha: win(l, 17.4, 18.0, 20.2, 20.6) }),
+  lab('round', 'after many passes rounding stops the cycle at one fire: the computer, not the model', [-3.45, TOP + 1.58, -0.4], { tone: 'gold', size: 'xs', alpha: win(l, 17.4, 18.0, 20.2, 20.6) }),
 ]);
 
 const abcSet = set('ab', (l) => {

@@ -74,8 +74,8 @@ const precedence = set('pr', (l) => [
   ...afloat(treeParts('pr-tb', RB.tree, [0, 1.05, -0.2], { dx: 0.7, dy: 0.6, from: 2 }), TREE_WHY),
   ...wordSlate('pr-fn', [0, -1.45, -0.4], [{ text: 'one string in, one reading: a function' }], { from: 3, h: 0.2 }),
 ], (l, end) => [
-  lab('pa', 'the last arrow is applied first: it is the root', [2.6, 1.05, 0.4], { tone: 'dim', size: 'xs', alpha: end(9.4) * win(l, 9.4, 10.0, 12.4, 12.8) }),
-  lab('pb', '∨ is applied last: the root', [2.2, 1.05, 0.4], { tone: 'gold', size: 'xs', alpha: end(13.6) }),
+  lab('pa', 'the last arrow is applied first: it is the root', [2.6, 1.45, 0.4], { tone: 'dim', size: 'xs', alpha: end(9.4) * win(l, 9.4, 10.0, 12.4, 12.8) }),
+  lab('pb', '∨ is applied last: the root', [2.2, 1.4, 0.4], { tone: 'gold', size: 'xs', alpha: end(13.6) }),
 ]);
 
 // ================================================ english ================================================================

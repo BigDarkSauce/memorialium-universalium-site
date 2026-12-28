@@ -196,7 +196,7 @@ const cubesScene = {
       L('w', `${CU.n} = ${CU.ways.map(([x, y]) => `${x}³ + ${y}³`).join(' = ')}`, [0, 3.2, 0], { tone: 'gold', size: 'xs', alpha: fade(local, 1.0, 1.6, 9.4, 10.0) }),
       L('h', `street of ${street[1]}: house ${street[0]}; 1 + … + ${street[0] - 1} = ${street[0] + 1} + … + ${street[1]} = ${((street[0] - 1) * street[0]) / 2}`, [0, STREET.y + 0.95, 0.3], { tone: 'gold', size: 'xs', alpha: fade(local, 11.0, 11.6, this.dur - 0.8, this.dur) }),
       L('all', `all streets to 100,000 houses: ${HOUSES.map(([x, n]) => `${x} of ${n}`).join(', ')}`, [0, 2.4, 0], { tone: 'light', size: 'xs', alpha: fade(local, 16.4, 17.0, this.dur - 0.8, this.dur) }),
-      L('conv', `its convergents ${conv} give exactly these`, [0, 1.9, 0], { tone: 'light', size: 'xs', alpha: fade(local, 17.2, 17.8, this.dur - 0.8, this.dur) }),
+      L('conv', `its convergents ${conv} give exactly these`, [0, 1.9, 0], { fixed: true, tone: 'light', size: 'xs', alpha: fade(local, 17.2, 17.8, this.dur - 0.8, this.dur) }),
     ];
   },
 };

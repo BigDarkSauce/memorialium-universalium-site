@@ -38,7 +38,7 @@ const troughSet = set('tg', (l) => {
   ];
 }, (l) => [
   lab('hollow', 'hollow: stable rest at −1', [onTrough(profOf('saddle-node', -1), -1)[0], TOP + 0.8, TR.z], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 8.0, 8.4) }),
-  lab('crest', 'crest: unstable rest at +1', [onTrough(profOf('saddle-node', -1), 1)[0], TOP + 1.4, TR.z], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.0, 8.4) }),
+  lab('crest', 'crest: unstable rest at +1', [onTrough(profOf('saddle-node', -1), 1)[0], TOP + 1.65, TR.z], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.0, 8.4) }),
   lab('honey', 'without honey a marble would overshoot and swing back', [TR.cx, TOP - 0.05, PHASE_Z + 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 13.2, 13.8, 16.2, 16.6) }),
 ]);
 

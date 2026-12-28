@@ -225,7 +225,7 @@ const typeProps = {
     const r = REFUSED.map((s) => wellFormed(s));
     L('x1', `✗ ${r[0].why}`, [-0.4, 0.15, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 16.8, 17.4, 25.0, 25.4) });
     L('x2', `✗ ${r[1].why}`, [-0.4, 3.05, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 21.0, 21.6, 25.0, 25.4) });
-    L('x3', `✗ ${r[2].why}`, [-1.2, 2.95, 0], { size: 'xs', tone: 'ember', alpha: fade(local, 22.6, 23.2, 25.0, 25.4) });
+    L('x3', `✗ ${r[2].why}`, [-1.2, 2.95, 0], { fixed: true, size: 'xs', tone: 'ember', alpha: fade(local, 22.6, 23.2, 25.0, 25.4) });
     EXAMPLES.forEach((e, j) => {
       const w = wellFormed(e); const truth = w.free.length ? '' : holds(e) ? ' · true' : ' · false';
       L(`c${j}`, w.free.length ? `open: ${w.free.join(', ')} free` : `closed${truth}`, [-2.6 + (j % 2) * 4.6, 1.0 - Math.floor(j / 2) * 1.5, 0], { size: 'xs', tone: w.free.length ? 'light' : 'gold', alpha: fade(local, 27.0 + j * 0.5, 27.6 + j * 0.5, scene.dur - 0.8, scene.dur) });

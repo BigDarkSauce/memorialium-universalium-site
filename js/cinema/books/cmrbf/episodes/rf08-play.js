@@ -119,7 +119,7 @@ export const PLAY = Object.freeze(keyed({
       B(12.6, `At ${V.COMP.co}: eigenvalues ${V.JAC.scoE[0]} and ${V.JAC.scoE[1]}, a stable node.`),
       B(16.8, `a = 2: coexistence ${V.JAC.ccoE[0]}, ${V.JAC.ccoE[1]}, a saddle; (1, 0): stable degenerate node.`),
     ] }),
-    sc({ id: 'blind', dur: 21, title: 'What the lens cannot see', model: 'our example: x′ = −y + μ x r², y′ = x + μ y r²', beats: [
+    sc({ id: 'blind', dur: 21, title: 'What the lens cannot see', model: { text: 'our example: x′ = −y + μ x r², y′ = x + μ y r²', up: 0.82 }, beats: [
       B(0.4, 'Hartman–Grobman: with no eigenvalue of zero real part, the linear picture holds nearby.', 'Hartman-Grobman'),
       B(4.4, 'Add a term μ r² to a turn: J at 0 stays a centre.'),
       B(8.4, 'Yet in polar form r′ = μ r³: the cubic term decides.'),

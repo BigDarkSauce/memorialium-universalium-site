@@ -100,7 +100,7 @@ const millScene = set('mi', (l) => [
   ...words([0.9, -1.25, 0.1], [`MI → MIII:  ${BAD_STEP ? 'no rule makes this step' : 'allowed'}`], { h: 0.2, ink: 'chalk', from: 4 }),
 ], (l, end) => [
   lab('ok', CHECK.ok ? `checked: ${CHECK.steps} steps, all legal` : 'refused', [0.9, 2.05, 0.3], { tone: 'gold', size: 'xs', alpha: end(15.0) }),
-  lab('thm', 'the last line: a theorem', [3.4, 0.5 - 0.24 * 1.6 * 1.5, 0.3], { tone: 'gold', size: 'xs', alpha: end(18.2) }),
+  lab('thm', 'the last line: a theorem', [3.4, 0.1 - 0.24 * 1.6 * 1.5, 0.3], { tone: 'gold', size: 'xs', alpha: end(18.2) }),
   lab('race', 'the millrace: rules apply wherever they match', [-3.5, -1.55, 0.4], { tone: 'light', size: 'xs', alpha: end(4.6) }),
 ]);
 

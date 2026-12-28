@@ -55,7 +55,8 @@ const plaidSet = set('pl', (l) => {
     ...slate('pl-slate', [0.2, 2.3, -0.6], [
       { text: 'n1 = (0.71, 0.71), n2 = (0.71, −0.71)', from: 0 },
       { text: `v · n1 = v · n2 = 1  ⇒  v = ${vec(V.PLAID, 3)}`, from: 1 },
-      { text: `θ = ${V.TILTS.join(', ')}°:  cos θ = ${V.TILT_COS.map(f3).join(', ')}`, from: 2 },
+      { text: `θ = ${V.TILTS.join(', ')}°:`, from: 2 },
+      { text: `cos θ = ${V.TILT_COS.map(f3).join(', ')}`, from: 2 },
       { text: `(1 + cos θ)/2:  ${V.TILT_SPEED.map(f3).join(', ')}`, from: 2 },
     ], { h: 0.15 }),
   ];

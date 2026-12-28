@@ -37,7 +37,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: 'At that width invariance peaks, while heading sensitivity stays level.' },
         { at: 33.6, say: 'Evolution or development set the glass; nobody holds the lantern.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.2, 10.4], [0.0, 0.3, 0], 10), cam(18, [0.6, 1.4, 10.0], [0.3, 0.4, 0], 10), cam(37, [0.0, 1.2, 10.4], [0.0, 0.3, 0], 10)], [[0, [-2.6, -0.4, 1.0], 5.2], [13.4, [-2.6, -0.6, 1.2], 5.2], [17.8, [1.5, 0.8, -1.0], 6.0], [30.0, [4.0, -0.6, -0.6], 4.0], [33.6, [-2.6, -0.5, 1.2], 5.2]]),
+      camera: phonedAt([cam(0, [0.0, 1.2, 10.4], [0.0, 0.3, 0], 10), cam(18, [0.6, 1.4, 10.0], [0.3, 0.4, 0], 10), cam(37, [0.0, 1.2, 10.4], [0.0, 0.3, 0], 10)], [[0, [-2.6, -0.4, 1.0], 5.2], [13.4, [-2.6, -0.6, 1.2], 5.2], [17.8, [1.5, 0.8, -1.0], 6.0], [22.2, [1.75, 0.9, -1.0], 4.4], [26.0, [1.5, 0.8, -1.0], 6.0], [30.0, [4.0, -0.6, -0.6], 4.0], [33.6, [-2.6, -0.5, 1.2], 5.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.2, stagger: 0.3 }, { at: 22.4, dur: 1.2, stagger: 0.3 }, { at: 30.0, dur: 1.2, stagger: 0.3 }],
       model: { text: 'our pooling toy; 52, 61, 77 read off the book\'s Fig 9.14', up: 0.86 },
     },
@@ -52,7 +52,7 @@ export const PLAY = Object.freeze({
         { at: 22.2, say: 'Tested on random dots, OpenGL Yosemite and driving video in Boston.' },
         { at: 26.0, say: 'Later stages rework earlier ones; a hull\'s planks stay put.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.4, 10.2], [0.0, 0.2, 0], 10), cam(6, [0.0, 2.6, 9.6], [0.0, -0.3, 0], 10), cam(30, [0.6, 2.2, 9.8], [0.3, -0.3, 0], 10)], [[0, [1.2, 1.7, -1.4], 5.0], [9.0, [-1.6, -1.1, 0], 4.4], [13.4, [1.2, 1.7, -1.4], 5.0], [17.8, [-1.0, -1.1, 0], 4.6], [22.2, [3.3, -1.4, 0.2], 4.4], [26.0, [1.2, -0.8, 0], 6.0]]),
+      camera: phonedAt([cam(0, [0.0, 1.4, 10.2], [0.0, 0.2, 0], 10), cam(6, [0.0, 2.6, 9.6], [0.0, -0.3, 0], 10), cam(30, [0.6, 2.2, 9.8], [0.3, -0.3, 0], 10)], [[0, [1.2, 1.7, -1.4], 4.3], [9.0, [-1.6, -1.1, 0], 4.4], [10.8, [1.2, 1.7, -1.4], 4.3], [17.8, [-1.0, -1.1, 0], 4.6], [22.2, [3.3, -1.4, 0.2], 4.4], [24.0, [1.2, 1.7, -1.4], 4.3], [26.0, [1.2, -0.8, 0], 6.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.3 }, { at: 17.9, dur: 1.4, stagger: 0.3 }],
     },
     {
@@ -67,7 +67,7 @@ export const PLAY = Object.freeze({
         { at: 26.4, say: 'Kin to double-opponent colour cells: red-green there, right-left here.' },
         { at: 29.6, say: `A leftward object gives ${V.sg(V.R_LEFT.linear, 0)}; a real cell clamps it at ${V.R_LEFT.R}.` },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.6), cam(33, [0.5, 1.2, 9.6], [0.2, 0.3, 0], 9.6)], [[0, [0.0, 1.6, -0.4], 3.6], [4.6, [3.6, 1.85, -0.6], 4.8], [9.0, [0.0, -0.3, 0], 4.2], [22.2, [3.6, 1.85, -0.6], 4.8], [26.4, [0.0, -0.3, 0], 4.2]]),
+      camera: phonedAt([cam(0, [0.0, 1.0, 10.0], [0.0, 0.3, 0], 9.6), cam(33, [0.5, 1.2, 9.6], [0.2, 0.3, 0], 9.6)], [[0, [0.0, 1.6, -0.4], 3.6], [4.6, [3.6, 1.85, -0.6], 4.3], [9.0, [-0.4, -0.3, 0], 4.2], [22.2, [3.6, 1.85, -0.6], 4.3], [26.4, [-0.4, -0.3, 0], 4.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.0, stagger: 0.2 }, { at: 18.0, dur: 1.0, stagger: 0.2 }, { at: 22.4, dur: 1.0, stagger: 0.2 }, { at: 29.8, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our linear form, unit motion energies', up: 0.86 },
     },
@@ -111,7 +111,9 @@ const svSet = ownSet('sv', (l) => {
     // two gauges over the wall: invariance (peaks near 38) and heading sensitivity (level), as the book's panels show them
     { id: 'sv-inv', kind: 'bar', material: 'gold', channel: 2, a: [WALL[0] + WW / 2 + 0.4, FY, -0.6], b: [WALL[0] + WW / 2 + 0.4, FY + 0.4 + 1.6 * Math.exp(-((Math.log(sigma / 38)) ** 2) / 0.5), -0.6], thick: 0.08, g: 30, from: 3 },
     { id: 'sv-hdg', kind: 'bar', material: 'brass', channel: 2, a: [WALL[0] + WW / 2 + 0.85, FY, -0.6], b: [WALL[0] + WW / 2 + 0.85, FY + 1.4, -0.6], thick: 0.08, g: 30, from: 3 },
-    txt('sv-t', `crossing: σ = 38° → 61°   ·   toy spread s = ${f1(V.SPREAD)}°`, [WALL[0], WALL[1] + WH / 2 + 0.3, WALL[2]], { h: 0.15, from: 1 }),
+    // two lines, broken at the middle dot, so a phone reads them at 12 px an em
+    txt('sv-t', 'crossing: σ = 38° → 61°', [WALL[0], WALL[1] + WH / 2 + 0.42, WALL[2]], { h: 0.15, from: 1 }),
+    txt('sv-t2', `toy spread s = ${f1(V.SPREAD)}°`, [WALL[0], WALL[1] + WH / 2 + 0.18, WALL[2]], { h: 0.15, from: 1 }),
   ];
 }, (l, end) => {
   const sel = Math.round(handAt(l)); const s = SIGMAS[sel];
@@ -159,7 +161,7 @@ const hsSet = ownSet('hs', (l) => {
   lab('b0', 'random dots', [2.0, FY - 0.8, 1.0], { tone: 'light', size: 'xs', alpha: spans(l, [22.2, Infinity]) }),
   lab('b1', 'Yosemite (OpenGL)', [3.3, FY - 0.3, 0.8], { tone: 'light', size: 'xs', alpha: spans(l, [22.2, Infinity]) }),
   lab('b2', 'Boston driving video', [4.6, FY - 0.8, 0.6], { tone: 'light', size: 'xs', alpha: spans(l, [22.2, Infinity]) }),
-  lab('paint', 'painted water on the dock wall: constructed vectors', [DOCK[0], FY + 1.6, -1.0], { tone: 'dim', size: 'xs', alpha: win(l, 9.2, 9.8, 17.4, 17.8) }),
+  lab('paint', 'painted water on the dock wall: constructed vectors', [DOCK[0], FY + 1.6, -1.0], { tone: 'dim', size: 'xs', keep: true, alpha: win(l, 9.2, 9.8, 17.4, 17.8) }),
   lab('clip', 'the clips and the accuracy metric are the authors\' own', [3.3, FY + 0.9, 0.0], { tone: 'dim', size: 'xs', alpha: win(l, 22.4, 23.0, 25.6, 26.0) }),
   lab('brk', 'the compass is quietly reworked as the ship sails', [0.6, FY + 2.3, 0.6], { tone: 'ember', size: 'xs', alpha: end(26.2) }),
 ]);

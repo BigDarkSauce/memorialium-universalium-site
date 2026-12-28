@@ -53,7 +53,7 @@ const limitSet = set('lm', (l) => {
     ...slate('lm-pf', l, T5, [[0, '|1 − A dt| < 1:  0 < A dt < 2'], [0, `A = 10:  dt < ${V.EU_EDGE}`], [1, `|P(z)| = 1 at z = ${V.RK_LIMIT}`], [1, `dt < ${V.RK_LIMIT.slice(1)}/10 = ${V.RK_EDGE}`], [2, `0.27: x₂₀₀ = ${V.RK_027}`], [2, `0.28: x₂₀₀ = ${V.RK_028}`], [3, 'explicit: P is a polynomial'], [4, 'swing of two steps: the method']], { h: 0.16 }),
   ];
 }, (l) => [
-  lab('edge', 'factor 1: the edge', [GL[0] - 0.2, 0.25, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.0, 8.4) }),
+  lab('edge', 'factor 1: the edge', [GL[0] - 0.2, 0, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.0, 8.4) }),
 ]);
 
 // ================================================ dial: the station's hold, Find the stable step ==============================

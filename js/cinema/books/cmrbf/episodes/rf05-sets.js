@@ -46,7 +46,7 @@ const stonesSet = set('es', (l) => {
   ];
 }, (l) => [
   lab('needle', 'the compass: the slope at this stone', [M.X(0.2), 0.7, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 8.0, 8.4) }),
-  lab('crest', 'chalk: the true path', [M.X(0.55), 0.3, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.2, 12.6) }),
+  lab('crest', 'chalk: the true path', [M.X(0.55), 0.05, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.2, 12.6) }),
   lab('look', 'no look ahead', [M.X(0.85), -1.4, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 17.2, 17.8, 20.4, 20.8) }),
 ]);
 
@@ -131,7 +131,7 @@ const costSet = set('co', (l) => [
   ...(l >= 4.4 ? [reading('co-rd', '40 small strides; 10 large ones')] : []),
   ...slate('co-pf', l, T5, [[0, 'per 0.1: four readings of f'], [1, `Euler dt 0.025:  ${V.EQ_SHOW.euler}`], [1, `RK4   dt 0.1:    ${V.EQ_SHOW.rk4}`], [2, `ratio ${V.EQ_SHOW.gain}`], [3, `error ÷ 10: Euler × 10, RK4 × ${V.TENTH}`], [4, 'needs four smooth derivatives']], { h: 0.16 }),
 ], (l) => [
-  lab('short', 'RK4\'s chain: too short to draw', [-0.3, -0.55, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 8.8, 9.4, 12.2, 12.6) }),
+  lab('short', 'RK4\'s chain: too short to draw', [-0.3, -0.25, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 8.8, 9.4, 12.2, 12.6) }),
 ]);
 void range;
 

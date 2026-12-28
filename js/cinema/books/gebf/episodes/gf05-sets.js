@@ -138,7 +138,7 @@ const funnels = set('fu', (l) => [
   { ...txt('f: {0} → {0, 1},  g: {0, 1} → {0}', [3.75, -0.7, 0.2], { h: 0.15, ink: 'chalk', from: 2 }), id: 'fu-c1' },
   { ...txt(`g∘f ${V.COMPOSE.gfInj ? 'injective' : 'not injective'},  g ${V.COMPOSE.gInj ? 'injective' : 'not injective'}`, [3.75, -1.1, 0.2], { h: 0.15, ink: 'gold', from: 2 }), id: 'fu-c2' },
 ], (l, end) => [
-  lab('i', 'no cup gets two', [RIG_X[0], -1.75, 0.5], { tone: 'light', size: 'xs', alpha: end(5.0) }),
+  lab('i', 'no cup gets two', [RIG_X[0], -1.75, 0.5], { fixed: true, tone: 'light', size: 'xs', alpha: end(5.0) }),
   lab('s', 'no cup empty', [RIG_X[1], -1.75, 0.5], { tone: 'light', size: 'xs', alpha: end(5.4) }),
   lab('b', 'only this one runs backwards', [RIG_X[2], 2.2, 0.5], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
   lab('cnt', `of ${V.INV3.maps} maps 3 → 3, ${V.INV3.inv} have inverses: the ${V.INV3.bij} bijections`, [3.75, 2.15, 0.4], { tone: 'gold', size: 'xs', alpha: end(18.0) }),
@@ -237,7 +237,7 @@ const endless = set('en', (l) => [
 ], (l, end) => [
   lab('brk', 'with infinitely many cups, pigeonhole fails', [EX(8), 2.2, 0.5], { tone: 'ember', size: 'sm', alpha: end(8.6) }),
   lab('odd', 'odd cups: empty', [EX(9), -1.95, 0.5], { tone: 'light', size: 'xs', alpha: end(4.8) }),
-  lab('map', 'n ↦ 2n', [EX(1), 2.15, 0.5], { tone: 'gold', size: 'sm', alpha: end(0.8) }),
+  lab('map', 'n ↦ 2n', [EX(1), 2.8, 0.5], { tone: 'gold', size: 'sm', alpha: end(0.8) }),
 ]);
 
 export const SETS1 = { jars, rack: rackScene, gray, russell, funnels, count, pigeonhole: pigeon, endless };

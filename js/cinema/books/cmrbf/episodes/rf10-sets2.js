@@ -58,7 +58,7 @@ const sweepSet = set('sp', (l) => {
     ...slate('sp-pf', l, T5, [[0, 'I: −1.5 → 1.5 → −1.5, step 0.05'], [0, 'settle 40 time units at each'], [1, `up: dim until ${V.SWEEPV.up} (fold ${V.HYS.up6})`], [1, `down: lit until ${V.SWEEPV.down}`], [2, `I = 0: ${V.SWEEPV.rise} or ${V.SWEEPV.fall}`], [3, 'pulse to 0.6, back to 0: still lit'], [4, 'w = 3: one rest for each I']], { h: 0.15 }),
   ];
 }, (l) => [
-  lab('jump', 'the jump: the dim rest is gone', [SW.lampX, TOP + 1.3, SW.z], { tone: 'gold', size: 'xs', alpha: win(l, 4.6, 5.2, 7.6, 8.0) }),
+  lab('jump', 'the jump: the dim rest is gone', [SW.lampX, TOP + 1.12, SW.z], { tone: 'gold', size: 'xs', alpha: win(l, 4.6, 5.2, 7.6, 8.0) }),
   lab('nospring', 'no spring: no snap, no memory', [SW.x0 + 0.62, TOP + 0.85, SW.z], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2, 20.2, 20.6) }),
 ]);
 

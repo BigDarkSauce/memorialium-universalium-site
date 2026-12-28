@@ -90,7 +90,7 @@ export const PLAY = Object.freeze({
         { at: 34.0, say: `At equal heights the summit leaps from ${f2(V.LEAP.from)} to ${f2(V.LEAP.to)}.` },
         { at: 38.2, say: 'The book says larger K narrows the kernel; K is its width.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 0.9, 10.2], [0.0, 0.1, 0], 10), cam(25, [0.0, 0.7, 10.0], [0.0, -0.1, 0], 10), cam(44, [0.3, 0.8, 10.2], [0.2, 0.0, 0], 10)], [[0, [0.9, 1.75, -0.7], 5.6], [21.4, [2.3, -0.8, 0], 4.2], [25.6, [-2.6, -1.0, 0], 4.8], [38.2, [0.9, 1.75, -0.7], 5.6]]),
+      camera: phonedAt([cam(0, [0.0, 0.9, 10.2], [0.0, 0.1, 0], 10), cam(25, [0.0, 0.7, 10.0], [0.0, -0.1, 0], 10), cam(44, [0.3, 0.8, 10.2], [0.2, 0.0, 0], 10)], [[0, [0.9, 1.75, -0.7], 5.6], [21.4, [0.9, 1.6, -0.5], 4.4], [25.6, [-2.6, -1.0, 0], 4.8], [27.4, [0.9, 1.6, -0.5], 4.4], [29.8, [-2.6, -1.0, 0], 4.8], [31.6, [0.9, 1.6, -0.5], 4.4], [34.0, [-2.6, -1.0, 0], 4.8], [35.8, [0.9, 1.6, -0.5], 4.4]]),
       shots: [
         { at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 },
         { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }, { at: 34.2, dur: 1.0, stagger: 0.2 }, { at: 38.4, dur: 1.0, stagger: 0.2 },
@@ -110,7 +110,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: `Midpoint speeds ${V.MID_SPEED.map(f1).join(', ')} per second, for L = 0.5 to 1.9.` },
         { at: 34.0, say: 'Farther flashes, faster summit, same time: the speed half of Motion ESP.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 0.8, 10.4], [0.0, 0.0, 0], 10), cam(38, [0.4, 0.9, 10.4], [0.2, 0.0, 0], 10)], [[0, [2.2, 0.85, -0.7], 4.6], [4.6, [-2.3, 0.2, 0], 5.4], [13.0, [2.2, 0.85, -0.7], 4.6], [34.0, [-2.3, 0.2, 0], 5.4]]),
+      camera: phonedAt([cam(0, [0.0, 0.8, 10.4], [0.0, 0.0, 0], 10), cam(38, [0.4, 0.9, 10.4], [0.2, 0.0, 0], 10)], [[0, [2.2, 0.85, -0.7], 4.6], [4.6, [-2.5, 0.2, 0], 5.4], [10.6, [2.0, 0.85, -0.6], 4.2], [34.0, [-2.5, 0.2, 0], 5.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 25.8, dur: 1.0, stagger: 0.2 }, { at: 30.0, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our flash cell: A = 10/s, T = 50 ms; τ = 100 ms', ...MODEL },
     },
@@ -125,7 +125,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'The book says they stay superimposed; they meet only at 0, L/2 and L.' },
         { at: 25.6, say: 'Meeting at the midpoint still keeps every scale in step there.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 10), cam(30, [0.3, 1.1, 10.2], [0.2, 0.0, 0], 10)], [[0, [-1.2, -1.0, 0], 6.4], [8.8, [2.9, 1.7, -0.8], 4.6], [13.0, [-1.2, -1.0, 0], 6.4], [17.2, [2.9, 1.7, -0.8], 4.6], [25.6, [-1.2, -1.0, 0], 6.4]]),
+      camera: phonedAt([cam(0, [0.0, 1.0, 10.0], [0.0, 0.0, 0], 10), cam(30, [0.3, 1.1, 10.2], [0.2, 0.0, 0], 10)], [[0, [-1.2, -1.0, 0], 6.4], [8.8, [2.9, 1.7, -0.8], 4.6], [13.0, [-1.6, -1.0, 0], 5.8], [14.8, [2.9, 0.9, -0.8], 4.6], [25.6, [-1.6, -1.0, 0], 5.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }],
       model: { text: `our widths ${V.SCALES.join(', ')}; L = ${f1(V.SCALE_L)}; τ = 100 ms`, ...MODEL },
     },
@@ -380,7 +380,7 @@ const g1Set = set('g1', (l) => {
   const L = sepAt(l);
   return [
     lab('hl', `h(w) for L = ${LS.join(', ')} (K = 1): the L = 2.5 rod dips`, [HX + 1.1, 0.3, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 25.2, 25.6) }),
-    lab('sep', `L = ${f2(L)} · slope at the midpoint ${f2(W.hPrimeMid(L, 1))}`, [-2.6, DY + 1.25, 0.4], { tone: 'gold', size: 'sm', alpha: end(26.0) }),
+    lab('sep', `L = ${f2(L)} · slope at the midpoint ${f2(W.hPrimeMid(L, 1))}`, [-0.9, DY + 1.25, 0.4], { tone: 'gold', size: 'sm', alpha: end(26.0) }),
     lab('brk', 'past the leap the brain may show no motion, or an attention jump', [-2.6, DY - 0.35, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 34.4, 35.0, 37.8, 38.2) }),
   ];
 });
@@ -417,7 +417,7 @@ const g2Set = set('g2', (l) => {
 }, (l, end) => {
   const tm = tm5(l);
   return [
-    lab('t', `model t = ${ms(tm, 0)} ms · midpoints at ${ms(V.T_HALF)} ms`, [-2.6, 0.75, 0.4], { tone: 'gold', size: 'sm', alpha: Math.max(win(l, 9.2, 9.8, 12.6, 13.0), win(l, 34.0, 34.6, 40, 41)) }),
+    lab('t', `model t = ${ms(tm, 0)} ms · midpoints at ${ms(V.T_HALF)} ms`, [0.0, 0.75, 0.4], { tone: 'gold', size: 'sm', alpha: Math.max(win(l, 9.2, 9.8, 12.6, 13.0), win(l, 34.0, 34.6, 40, 41)) }),
     ...ROWS.map((L, i) => lab(`L${i}`, `L = ${f1(L)}`, [RX - 0.5, RY[i] + 0.25, 0.3], { tone: 'light', size: 'xs', alpha: Math.max(win(l, 4.8 + 0.3 * i, 5.4 + 0.3 * i, 12.6, 13.0), win(l, 34.0, 34.6, 40, 41)) })),
     lab('brk', 'the summit speeds up and slows down along its path', [2.2, -0.5, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 30.0, 30.6, 33.6, 34.0) }),
   ];

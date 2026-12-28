@@ -204,7 +204,7 @@ const forgeSet = {
     }).concat([
       { id: 'n', text: `the toy machine's interpreter defines ${INSTR.length} instructions`, at: [0, 1.95, 0.3], tone: 'light', alpha: live(10.8, 18.4) },
       { id: 'cell', text: 'a cell copies all five: language, program, data, interpreter, processor', at: [0, 2.35, 0.3], tone: 'ember', size: 'md', alpha: end(26.4) },
-      { id: 'smith', text: 'the smith: an outside agent the cell does not have', at: [-3.6, 1.6, 0.3], tone: 'ember', alpha: end(28.4) },
+      { id: 'smith', text: 'the smith: an outside agent the cell does not have', at: [-3.6, 1.6, 0.3], fixed: true, tone: 'ember', alpha: end(28.4) },
       { id: 'open', text: 'which is the self-rep? the line is drawn by what we treat as background', at: [0, -2.15, 0.3], tone: 'dim', alpha: end(30.0) },
     ]);
   },

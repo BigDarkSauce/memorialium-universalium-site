@@ -86,7 +86,7 @@ const boundsSet = set('bd', (l) => {
     ...slate('bd-pf', l, T4, [[0, `W (1000, 2000, 1000)`], [0, `  = ${V.SHUNT.lin}`], [1, 'W (k I) = k W I: no ceiling'], [2, `shunting: ${V.SHUNT.bright}`], [2, '−C ≤ xᵢ ≤ B, however bright'], [3, 'rates are never negative'], [3, 'shunting: gain falls near the bounds']], { h: 0.15 }),
   ];
 }, (l) => [
-  lab('off', 'off the glass: the scale cannot hold it', [-4.3, 0.15, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.0, 8.4) }),
+  lab('off', 'off the glass: the scale cannot hold it', [-4.3, 0.42, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.0, 8.4) }),
 ]);
 
 export const PLAY = Object.freeze(keyed({

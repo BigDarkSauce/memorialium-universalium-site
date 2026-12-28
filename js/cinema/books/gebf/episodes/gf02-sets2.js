@@ -90,7 +90,7 @@ const catalan = set('ct', (l) => [
   lab('c5', `${V.BAL3.length} strings of three pairs`, [-3.4, 2.35, 0], { tone: 'gold', size: 'sm', alpha: end(1.0) }),
   lab('cb', `prefix "())": count ${V.C.depths(BAD)[2]}`, [-0.5, 1.25, 0.4], { tone: 'ember', size: 'sm', alpha: end(13.8) }),
   lab('cr', 'p = T, q = F, r = F', [2.6, -1.35, 0.3], { tone: 'light', size: 'xs', alpha: end(18.0) }),
-  lab('cs', 'real dolls differ in size; brackets are identical', [-0.5, -0.1, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 15.0, 15.6, 17.2, 17.6) }),
+  lab('cs', 'real dolls differ in size; brackets are identical', [-0.5, -1.2, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 15.0, 15.6, 17.2, 17.6) }),
 ]);
 
 // ================================================ bottom =================================================================

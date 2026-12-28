@@ -20,7 +20,7 @@ const alphabet = set('al', (l) => [
 ], (l, end) => [
   lab('names', 'names: constants, variables, functions', [CASE_X - 0.55, GROUND + 3.05, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 12.4, 12.8) }),
   lab('claims', 'claims: predicates with gaps for terms', [CASE_X - 0.55, GROUND + 0.55, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 16.6, 17.0) }),
-  lab('stamps', 'two stamps: every, some', [CASE_X + 0.95, GROUND + 1.75, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 13.2, 13.8, 16.4, 16.9) }),
+  lab('stamps', 'two stamps: every, some', [CASE_X + 0.95, GROUND + 1.97, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 13.2, 13.8, 16.4, 16.9) }),
 ]);
 
 // ================================================ stick ==================================================================

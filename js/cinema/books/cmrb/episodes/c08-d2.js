@@ -125,7 +125,7 @@ const ehrenstein = set('eh', (l) => {
   lab('on', 'ON beside the flank', [at(0, 1.6, 0.4)[0], FY + 0.4, at(0, 1.6, 0.4)[2]], { tone: 'gold', size: 'xs', alpha: win(l, 5.8, 6.4, 13.0, 13.4) }),
   lab('end', `beyond the end: ${f2(EHR.ratio)} as much`, [at(4, R0 - 0.3)[0], FY + 0.4, at(4, R0 - 0.3)[2]], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 13.0, 13.4) }),
   lab('dark', 'predicted: a darker disk', [0, FY + 0.5, 0], { tone: 'ember', size: 'sm', alpha: win(l, 13.8, 14.4, 17.6, 18.0) }),
-  lab('fb', `with feedback: ends ${f3(EHR.after.end)}, flanks ${f3(EHR.after.flank)}`, [0, 1.45, -2.0], { tone: 'gold', size: 'xs', alpha: end(21.8) }),
+  lab('fb', `with feedback: ends ${f3(EHR.after.end)}, flanks ${f3(EHR.after.flank)}`, [0, 1.05, -2.0], { tone: 'gold', size: 'xs', alpha: end(21.8) }),
   lab('off', `OFF inside: near the end ${f3(EHR.offEnd)}, middle ${f3(EHR.offMid)} (raw units)`, [0, FY + 0.4, 3.1], { tone: 'light', size: 'xs', alpha: win(l, 6.4, 7.0, 13.0, 13.4) }),
   lab('brk', 'the lamps cannot light dry paper: feedback amplifies only what the retina drives', [0, 1.9, -2.0], { tone: 'dim', size: 'xs', alpha: win(l, 25.8, 26.4, 29.0, 29.4) }),
 ]);

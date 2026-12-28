@@ -132,7 +132,7 @@ const scaleDepth = set('sd', (l) => {
 }, (l, end) => [
   lab('r', 'the rim: only fine scales answer, so far shelves rise', [0, -1.75, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
   lab('c', 'the centre: coarse scales, near shelves: the shelves trace a dome', [0, -1.75, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 22.0, 22.4) }),
-  lab('ls', 'LIGHTSHAFT (Grossberg, Kuhlmann and Mingolla 2007): lightness and shape from texture', [0, -1.75, 0.6], { tone: 'gold', size: 'xs', alpha: end(23.0) }),
+  lab('ls', 'LIGHTSHAFT (Grossberg, Kuhlmann and Mingolla 2007): lightness and shape from texture', [0, -1.75, 0.6], { fixed: true, tone: 'gold', size: 'xs', alpha: end(23.0) }),
   lab('brk', 'the analogy breaks: ropes are drawn fixed; the brain learns them, and three patterns fit the data equally', [0, FLOOR_Y - 0.25, 1.2], { tone: 'dim', size: 'xs', alpha: end(27.0) }),
 ]);
 

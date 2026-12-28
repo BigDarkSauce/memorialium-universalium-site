@@ -98,7 +98,7 @@ const warningSet = set('wn', (l) => {
     ...slate('wn-pf', l, T5, [[0, 'x* = −√(−r),  f′(x*) = −2√(−r)'], [1, `τ = 1/(2√(−r)):  ${V.RET.a},  ${V.RET.b}`], [2, `half-time ln 2 · τ = ${V.RET.half}`], [3, 'variance ∝ 1/(rate)'], [4, 'lag-one correlation → 1'], [4, 'sample faster than the slowest time']], { h: 0.15 }),
   ];
 }, (l) => [
-  lab('flat', 'nearly flat: the pull back is weak', [TR.cx - 0.3, TOP + 1.0, TR.z], { tone: 'gold', size: 'xs', alpha: win(l, 9.0, 9.6, 12.0, 12.4) }),
+  lab('flat', 'nearly flat: the pull back is weak', [TR.cx - 0.3, TOP + 0.75, TR.z], { tone: 'gold', size: 'xs', alpha: win(l, 9.0, 9.6, 12.0, 12.4) }),
 ]);
 
 const gridSet = set('gd', (l) => {
@@ -113,7 +113,7 @@ const gridSet = set('gd', (l) => {
     ...slate('gd-pf', l, T4, [[0, 'run length ≫ slowest time'], [0, 'near a fold: 1/(2√|r|), π/√r'], [1, `grid 0.05: ${V.GRID.coarse} > ${V.GRID.fold}`], [2, `grid 0.005: ${V.GRID.fine}, past ${V.GRID.firstPast}`], [3, 'solve f = 0 (bisect, or I = Φ(x))'], [3, 'stability from the slope']], { h: 0.15 }),
   ];
 }, (l) => [
-  lab('dash', 'no run ends on the dashed middle: solved, not simulated', [DG.cx, TOP + 0.3, 0.1], { tone: 'gold', size: 'xs', alpha: win(l, 13.2, 13.8, 15.6, 16.0) }),
+  lab('dash', 'no run ends on the dashed middle: solved, not simulated', [DG.cx, TOP + 0.1, 0.1], { tone: 'gold', size: 'xs', alpha: win(l, 13.2, 13.8, 15.6, 16.0) }),
 ]);
 void range;
 

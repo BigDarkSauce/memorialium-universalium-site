@@ -348,7 +348,7 @@ const successor = {
     V_P4.forEach((r, k) => { if (!r) return; const when = 23.8 + k * 0.6; L(`p4${k}`, `${k + 1}  ${r.f}   ${r.by} ${r.ok ? '✓' : '✗'}`, [2.6, 2.4 - k * 0.45, 0], { lang: 'zxx', size: 'xs', tone: r.by === 'contrapositive' ? 'gold' : 'light', alpha: fade(local, when, when + 0.4, 32.2, 32.6) }); });
     L('box', 'lines 1 to 4: the fantasy', [2.6, -1.75, 0], { size: 'xs', tone: 'dim', alpha: fade(local, 28.4, 29.0, 32.2, 32.6) });
     L('g1', groups(ADD_S.from), [0, 1.55, 0.1], { lang: 'zxx', size: 'xs', tone: 'light', alpha: fade(local, 33.4, 34.0, end, scene.dur) });
-    L('g2', groups(ADD_S.to), [0, -0.55, 0.1], { lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 34.4, 35.0, end, scene.dur) });
+    L('g2', groups(ADD_S.to), [0, -0.55, 0.1], { fixed: true, lang: 'zxx', size: 'xs', tone: 'gold', alpha: fade(local, 34.4, 35.0, end, scene.dur) });
     L('g3', `102 is our code for S, put before each side by arithmetic ${ADD_S_OK ? '✓' : '✗'}  (our table, not the book's)`, [0, -1.1, 0.1], { size: 'xs', tone: 'dim', alpha: fade(local, 35.4, 36.0, end, scene.dur) });
   },
 };

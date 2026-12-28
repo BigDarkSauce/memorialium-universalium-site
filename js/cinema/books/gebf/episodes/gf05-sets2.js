@@ -113,7 +113,7 @@ const beyond = set('by', (l) => [
   ...tile('by-ti', [5.0, -0.9, 0.5], (Math.PI / 2) * Math.floor(Math.max(0, l - 10.4) / 1.5), { s: 0.7 }),
 ], (l, end) => [
   lab('d1', 'pairs, relations, equivalences, orders', [-2.0, -0.3, 0.6], { tone: 'gold', size: 'xs', alpha: end(1.2) * (1 - win(l, 10.0, 10.4)) }),
-  lab('d2', 'structures, isomorphisms, invariants', [2.0, -0.3, 0.6], { tone: 'gold', size: 'xs', alpha: end(10.8) }),
+  lab('d2', 'structures, isomorphisms, invariants', [2.0, 0.1, 0.6], { tone: 'gold', size: 'xs', alpha: end(10.8) }),
 ]);
 
 // ================================================ coda ===================================================================
