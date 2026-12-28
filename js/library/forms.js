@@ -11,6 +11,7 @@
 import { blankForm, stamp, markBody, MATERIALS } from '../core/cinema/materials.js';
 import { GEO, TIERS, AISLES, radiusOf, ledgeY, angleOf, TABLE, DOME, OCULUS, heptagram } from '../core/library/theatre.js';
 import { strand, jarProfile, PLINTH, JAR, EMBLEM_Y } from '../core/library/emblem.js';
+import { emblemGrains } from '../core/library/emblems.js';
 
 export const hash = (i, salt = 0) => { let x = Math.imul((i + 1) ^ (salt * 0x9e3779b1), 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16; return (x >>> 0) / 4294967296; };
 const rgb = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255);
@@ -144,6 +145,11 @@ function localMemento(n, m) {
     markBody(f, e0, w.i - e0, 2);
     // the sand the loop floats over: it stays grains
     while (w.i < n) { const a = hash(w.i, 55) * Math.PI * 2; const r = JAR.r * 0.85 * Math.sqrt(hash(w.i, 56)); w.put([r * Math.cos(a), PLINTH.h + 0.012 + 0.03 * (1 - r / JAR.r) * hash(w.i, 57), r * Math.sin(a)], 'sand', 0.8, 'starlight'); }
+  } else if (m.emblem.kind !== 'empty') {
+    for (const { p, material } of emblemGrains(m.emblem.kind, Math.floor(n * 0.42), (i, k) => hash(i, 160 + k))) w.put([p[0], EMBLEM_Y + p[1], p[2]], material, 0.9, 'starlight');
+    markBody(f, e0, w.i - e0, 2);
+    // what it stands on stays grains
+    while (w.i < n) { const a = hash(w.i, 55) * Math.PI * 2; const r = JAR.r * 0.88 * Math.sqrt(hash(w.i, 56)); w.put([r * Math.cos(a), PLINTH.h + 0.008 + 0.01 * hash(w.i, 57), r * Math.sin(a)], m.emblem.ground ?? 'sand', 0.8, 'starlight'); }
   } else {
     // an empty jar holds only a few motes of starlight, waiting
     while (w.i < n) { const a = hash(w.i, 58) * Math.PI * 2; const r = JAR.r * 0.6 * Math.sqrt(hash(w.i, 59)); w.put([r * Math.cos(a), EMBLEM_Y + (hash(w.i, 60) - 0.5) * 0.22, r * Math.sin(a)], 'starlight', 0.35, 'starlight'); }

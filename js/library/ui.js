@@ -14,9 +14,10 @@
  */
 import { NICHES, TIERS, AISLES, nicheKey, parseKey, GEO, radiusOf, ledgeY, angleOf, step } from '../core/library/theatre.js';
 import { at, byId, wingById, freeNiches, removalOf, KINDS, MAX_NAME } from '../core/library/arrangement.js';
+import { familyOf, shortName } from '../core/library/shelf.js';
 import { styleOf } from '../core/library/wings.js';
 import { doorsOf } from './doors.js';
-import { nearest } from '../core/library/pick.js';
+import { nearest, seatLabels } from '../core/library/pick.js';
 
 /** A finger is about this wide: every niche answers a touch at least this far round its centre. */
 const FINGER = 44;
@@ -205,9 +206,18 @@ export function createUI(root, on) {
     }
     const empty = m.emblem.kind === 'empty';
     const h = el('h2', 'lib-card__h', { text: m.name, title: 'Double-click to rename' }); h.addEventListener('dblclick', () => openRename(m));
-    card.append(close, where, h, el('p', 'lib-card__kind', { text: `${KIND_WORD[m.kind]}${empty ? ' · to be studied' : ''}` }));
+    card.append(close, where, h, el('p', 'lib-card__kind', { text: `${m.of ? 'Sub-memento' : KIND_WORD[m.kind]}${empty ? ' · to be studied' : ''}` }));
     if (m.emblem.kind === 'braid') card.append(el('p', 'lib-card__p', { text: 'Inside the jar: a strange loop braided from three strands of gold and brass, over sand.' }));
+    else if (!empty) card.append(el('p', 'lib-card__p', { text: `Inside the jar: ${m.emblem.says ?? 'a model of its palace'}.` }));
     else card.append(el('p', 'lib-card__p', { text: 'An empty jar: nothing has been compiled for it yet.' }));
+    // the jars that belong together lead to one another
+    const { parent, parts } = familyOf(arr, m.id);
+    for (const [word, kin] of [['Part of', parent ? [parent] : []], ['With it stand', parts]]) {
+      if (!kin.length) continue;
+      const line = el('p', 'lib-card__kin'); line.append(el('span', null, { text: word }));
+      for (const k of kin) { const b = el('button', 'lib-kin', { type: 'button', text: k.name }); b.addEventListener('click', () => on.open(k.id)); line.append(b); }
+      card.append(line);
+    }
     const row = el('div', 'lib-card__row');
     const carry = btn('lib-btn--go', 'Carry to the table'); carry.addEventListener('click', () => on.carry(m.id));
     const ren = btn('', 'Rename'); ren.addEventListener('click', () => openRename(m));
@@ -385,11 +395,14 @@ export function createUI(root, on) {
       turnL.hidden = edgeL && !many; turnR.hidden = edgeR && !many;
       turnL.title = edgeL ? `Turn to ${badge(nextWing(-1))}` : `Turn towards ${W().aisles[Math.max(0, 2 + v.turn)]}`;
       turnR.title = edgeR ? `Turn to ${badge(nextWing(1))}` : `Turn towards ${W().aisles[Math.min(AISLES - 1, 4 + v.turn)]}`;
+      // how many compiled books stand out of sight on that side, so that none is overlooked on a phone
+      const beyond = (test) => arr.mementos.filter((m) => m.wing === view.wing && m.emblem.kind !== 'empty' && test(m.niche.aisle)).length;
+      for (const [b, k] of [[turnL, beyond((a) => a < 2 + v.turn)], [turnR, beyond((a) => a > 4 + v.turn)]]) { b.dataset.more = k ? String(k) : ''; if (k) b.title += ` (${k} more ${k === 1 ? 'book' : 'books'} there)`; b.setAttribute('aria-label', b.title); }
       turnL.classList.toggle('is-wing', edgeL); turnR.classList.toggle('is-wing', edgeR);
       turnL.style.setProperty('--wing', edgeL ? styleOf(nextWing(-1).style).hue : ''); turnR.style.setProperty('--wing', edgeR ? styleOf(nextWing(1).style).hue : '');
     }
     if (hide) { centres = []; return; }
-    const next = []; const VW = root.clientWidth; const H = root.clientHeight;
+    const next = []; const labels = []; const VW = root.clientWidth; const H = root.clientHeight;
     for (const { b, cap, n } of buttons.values()) {
       const [x, y, ok] = project(n.wall);
       const half = GEO.nicheW / 2; const tx = [Math.cos(n.angle) * half, 0, Math.sin(n.angle) * half];
@@ -405,7 +418,13 @@ export function createUI(root, on) {
       b.classList.toggle('is-arriving', Boolean(m && arriving.has(m.id)));
       b.classList.toggle('is-current', v.kind === 'niche' && v.key === n.key);
       b.classList.toggle('is-small', w < 46);
+      if (on && m && v.kind === 'overview') {
+        const [cw, ch] = capSize(cap, w < 46);
+        labels.push({ key: n.key, x, y: y + h / 2, w: cw, h: ch, rank: matches.has(m.id) ? 4 : m.emblem.kind === 'empty' ? 1 : m.of ? 2 : 3 });
+      }
     }
+    const seated = v.kind === 'overview' ? seatLabels(labels) : null;
+    if (seated) for (const { b, n } of buttons.values()) b.classList.toggle('is-quiet', !seated.has(n.key));
     if (v.kind === 'overview') {
       for (let t = 0; t < TIERS; t += 1) { const a = -GEO.edge + 0.04; const r = radiusOf(t) - GEO.front; const [x, y, ok] = project([r * Math.sin(a), ledgeY(t) + 0.5, -r * Math.cos(a)]); const s = tierLabels[t]; s.hidden = !ok; s.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`; }
       // the aisles' names stand above their columns on the parapet; on a narrow screen, at their foot
@@ -418,6 +437,14 @@ export function createUI(root, on) {
     centres = next;
   }
 
+  /** A label's size on the screen, measured once for each text and size (reading it every frame would force a layout). */
+  const sizes = new Map();
+  function capSize(cap, small) {
+    const k = `${cap.textContent}|${small}|${root.clientWidth}`;
+    if (!sizes.has(k)) { const s = [cap.offsetWidth, cap.offsetHeight]; if (!s[0]) return [120, 24]; sizes.set(k, s); }
+    return sizes.get(k);
+  }
+
   function render(a, v) {
     arr = a; view = v;
     for (const { b, cap, n } of buttons.values()) {
@@ -425,7 +452,7 @@ export function createUI(root, on) {
       const where = `${W().tiers[n.tier]}, ${W().aisles[n.aisle]}`;
       b.setAttribute('aria-label', m ? `${m.name}: ${KIND_WORD[m.kind].toLowerCase()}${m.emblem.kind === 'empty' ? ', to be studied' : ''}. ${where}` : `Empty niche. ${where}`);
       b.classList.toggle('is-full', Boolean(m)); b.classList.toggle('is-empty-jar', Boolean(m && m.emblem.kind === 'empty'));
-      cap.textContent = m ? m.name : '';
+      cap.textContent = m ? shortName(m) : '';
       b.draggable = false;
     }
     tierLabels.forEach((s, t) => { s.textContent = W().tiers[t]; });

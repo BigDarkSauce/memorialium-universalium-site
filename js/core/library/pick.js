@@ -32,3 +32,15 @@ export function spacing(centres) {
   for (let i = 0; i < centres.length; i += 1) for (let j = i + 1; j < centres.length; j += 1) m = Math.min(m, Math.hypot(centres[i].x - centres[j].x, centres[i].y - centres[j].y));
   return m;
 }
+
+/**
+ * Which names may show at once. Each label is { key, x (its middle), y (its top), w, h, rank }; the highest rank is seated
+ * first, and a label that would cover one already seated is left out (it still shows when its own niche is pointed at).
+ */
+export function seatLabels(labels, slack = 4) {
+  const seated = [];
+  for (const l of [...labels].sort((a, b) => b.rank - a.rank || a.x - b.x)) {
+    if (!seated.some((s) => Math.abs(s.x - l.x) < (s.w + l.w) / 2 - slack && s.y < l.y + l.h - slack && l.y < s.y + s.h - slack)) seated.push(l);
+  }
+  return new Set(seated.map((l) => l.key));
+}

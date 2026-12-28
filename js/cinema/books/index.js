@@ -14,7 +14,7 @@ const REG = new Map();
 
 /**
  * meta: { id, title, author, prefix (film ids are <prefix>NN, deep dives <prefix>NNdK), study (the deep study's folder),
- *   notes (the folder of its study notes, one <film>.json each), lessons (its compiled lessons), status ('made'|'building'),
+ *   notes (the folder of its study notes, one <film>.json each), lessons (its compiled lessons), lessonsMade (they exist), status ('made'|'building'),
  *   load() -> Promise<book module> }
  */
 export function registerBook(meta) {
@@ -33,12 +33,12 @@ export function registerBook(meta) {
 
 registerBook({
   id: 'geb', short: 'GEB', title: 'Gödel, Escher, Bach', author: 'Douglas R. Hofstadter', prefix: 'ep',
-  study: 'docs/rebuild/geb-study', notes: 'js/cinema/notes', lessons: 'examples/corpus/geb/compiled/lessons', status: 'made',
+  study: 'docs/rebuild/geb-study', notes: 'js/cinema/notes', lessons: 'examples/corpus/geb/compiled/lessons', lessonsMade: true, status: 'made',
   load: () => import('./geb.js'),
 });
 registerBook({
   id: 'cmrb', short: 'CMRB', title: 'Conscious Mind, Resonant Brain', subtitle: 'How each brain makes a mind', author: 'Stephen Grossberg', prefix: 'c',
-  study: 'docs/rebuild/cmrb-study', notes: 'js/cinema/books/cmrb/notes', lessons: 'examples/corpus/cmrb/compiled/lessons', status: 'made',
+  study: 'docs/rebuild/cmrb-study', notes: 'js/cinema/books/cmrb/notes', lessons: 'examples/corpus/cmrb/compiled/lessons', lessonsMade: true, status: 'made',
   load: () => import('./cmrb.js'),
 });
 registerBook({

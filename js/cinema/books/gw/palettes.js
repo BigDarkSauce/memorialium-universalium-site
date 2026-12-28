@@ -9,5 +9,7 @@ import w01 from './palettes/w01.js';
 import w02 from './palettes/w02.js';
 import w05 from './palettes/w05.js';
 import w03 from './palettes/w03.js';
+import w04 from './palettes/w04.js';
+import w06 from './palettes/w06.js';
 
-export const PALETTES = Object.freeze({ w01, w02, w03, w05 });
+export const PALETTES = Object.freeze({ w01, w02, w03, w04, w05, w06 });

@@ -13,11 +13,12 @@ import { createCompass, createPlanLayer } from './compass.js';
 import { createFreeCam } from '../cinema/freecam.js';
 import { drift } from '../cinema/camera.js';
 import { mementoForm } from './forms.js';
-import { niche, parseKey, nicheKey, poseAt, TABLE } from '../core/library/theatre.js';
+import { niche, parseKey, nicheKey, poseAt, TABLE, PART_SCALE } from '../core/library/theatre.js';
 import {
   FORMAT, FORMAT_V1, defaultArrangement, migrate, place as placeIn, moveToWing as moveWing, rename, nameTier, nameAisle, renameWing,
   addWing, removeWingInto, add, remove, search, byId, at, wingById, exportJSON, importJSON, countByWing, hitsByWing, freeNiches,
 } from '../core/library/arrangement.js';
+import { withShelf } from '../core/library/shelf.js';
 import { styleOf, MAX_WINGS } from '../core/library/wings.js';
 import { frameOf, wingYaw, ringRadius, toWorld, poseToWorld, viewToWorld, turnPath, turnSeconds, planView, shortest } from '../core/library/ring.js';
 import { entryAt, moveAt, openAt, shaftAt, overview, nicheView, tableView, entryCamera, ENTRY, settleAt, SETTLE, sectorOf, SECTOR } from '../core/library/motion.js';
@@ -28,7 +29,9 @@ const page = document.documentElement;
 let held = null;
 const seconds = () => held ?? performance.now() / 1000;
 
-function load() {
+/** The saved arrangement (or a fresh one), with a jar for every book of the project that it has not been offered yet. */
+function load() { const { arr, note } = read(); return { arr: withShelf(arr), note }; }
+function read() {
   try {
     const raw = localStorage.getItem(KEY) ?? localStorage.getItem(FORMAT_V1);
     if (!raw) return { arr: defaultArrangement(), note: null };
@@ -212,7 +215,7 @@ async function boot() {
       ui.announce('The arrangement is saved as memorialium.json.');
     },
     importFile: async (f) => {
-      try { const next = importJSON(await f.text()); carried = null; moves.clear(); for (const w of next.wings) if (!born.has(w.id)) born.set(w.id, seconds()); commit(next, 'The arrangement is loaded.'); goWing(arr.wings[0].id); } catch (e) { ui.announce(e.message); }
+      try { const next = withShelf(importJSON(await f.text())); carried = null; moves.clear(); for (const w of next.wings) if (!born.has(w.id)) born.set(w.id, seconds()); commit(next, 'The arrangement is loaded.'); goWing(arr.wings[0].id); } catch (e) { ui.announce(e.message); }
     },
     free: () => toggleFree(),
     turn: (d) => {
@@ -274,7 +277,8 @@ async function boot() {
   const tableTop = TABLE.pos[1] + TABLE.size[1] / 2;
   function poseOf(p, m) {
     if (p === 'sky') { const q = poseAt(m.niche); const f = frameW(m.wing); return poseToWorld(f, { ...q, pos: [q.pos[0] * 1.6, q.pos[1] + 9, q.pos[2] * 1.3], scale: 4 }); }
-    return poseToWorld(frameW(p.wing), poseAt(p.table ? 'table' : p));
+    const at0 = poseAt(p.table ? 'table' : p);
+    return poseToWorld(frameW(p.wing), m.of && !p.table ? { ...at0, scale: PART_SCALE } : at0);
   }
   function plaqueOf(p) {
     if (p === 'sky') return null;
@@ -332,11 +336,11 @@ async function boot() {
       const open = home.table && openStart !== null && !moves.has(m.id) && m.emblem.kind !== 'empty' ? openAt(now - openStart) : null;
       mementos.push({ id: m.id, memento: m, ...spec, lit, open });
       if (!home.table) {
-        const c = m.emblem.kind === 'braid' ? hex(m.emblem.glow) : [0.55, 0.7, 0.95];
+        const full = m.emblem.kind !== 'empty'; const c = full ? hex(m.emblem.glow ?? '#ffd36b') : [0.55, 0.7, 0.95];
         const st = settles.get(m.id); const breath = st === undefined ? 0 : settleAt(now - st);
         if (st !== undefined && now - st > SETTLE.at + SETTLE.fade) settles.delete(m.id);
         const key = nicheKey(m.niche.tier, m.niche.aisle);
-        glowsOf.get(m.wing).set(key, { colour: c, k: (m.emblem.kind === 'braid' ? 1.15 : 0.38) * (lit ? 1.9 : 1) * (view.kind === 'niche' && view.wing === m.wing && view.key === key ? 1.3 : 1) * (1 + 2.4 * breath) });
+        glowsOf.get(m.wing).set(key, { colour: c, k: (full ? (m.of ? 0.85 : 1.15) : 0.38) * (lit ? 1.9 : 1) * (view.kind === 'niche' && view.wing === m.wing && view.key === key ? 1.3 : 1) * (1 + 2.4 * breath) });
       }
     }
     if (view.kind === 'niche') { const g = glowsOf.get(view.wing); if (g && !g.has(view.key)) g.set(view.key, { colour: [0.75, 0.82, 1], k: 0.22 }); }

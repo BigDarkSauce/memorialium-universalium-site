@@ -69,6 +69,9 @@ export function step(tier, aisle, dir) {
 export const TABLE = Object.freeze({ pos: Object.freeze([0, 0.86, 1.2]), size: Object.freeze([3.6, 0.12, 1.3]) });
 export const tablePose = () => ({ pos: [TABLE.pos[0], TABLE.pos[1] + TABLE.size[1] / 2, TABLE.pos[2]], yaw: 0, scale: 2.1 });
 
+/** A sub-memento (a course built under a book) is a smaller jar than its parent. */
+export const PART_SCALE = 0.8;
+
 /** Where a memento stands: in its niche (scale 1, facing the stage) or on the table (larger, facing the visitor). */
 export function poseAt(place) {
   if (place === 'table') return tablePose();

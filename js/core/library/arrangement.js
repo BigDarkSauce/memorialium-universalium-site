@@ -16,21 +16,24 @@
  *   exportJSON(arr) · importJSON(text) -> arrangement (either format)
  *
  * A wing: { id, name, style (js/core/library/wings.js), tiers: 7 names, aisles: 7 names }.
- * A memento: { id, name, kind: 'book'|'article'|'topic', wing, niche: { tier, aisle }, course, href, emblem }.
+ * A memento: { id, name, kind: 'book'|'article'|'topic', wing, niche: { tier, aisle }, course (a registered book's id, or null),
+ *   href, emblem, of? (the memento it is a part of) }. The project's own books come from js/core/library/shelf.js;
+ *   `offered` (optional) lists the ones this arrangement has already been given.
  */
 import { TIERS, AISLES } from './theatre.js';
+import { EMBLEM_KINDS as SMALL } from './emblems.js';
 import { MAX_WINGS, GRADES, STYLE_IDS, styleOf, nextStyle } from './wings.js';
 
 export const FORMAT = 'mu-library/2';
 export const FORMAT_V1 = 'mu-library/1';
 export const KINDS = Object.freeze(['book', 'article', 'topic']);
 export const MAX_NAME = 80;
-const EMBLEM_KINDS = ['braid', 'empty'];
+const EMBLEM_KINDS = ['braid', ...SMALL, 'empty'];
 
 export const CAMILLO_TIERS = GRADES;
 export const CAMILLO_AISLES = Object.freeze(['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn']);
 
-export const GEB_EMBLEM = Object.freeze({ kind: 'braid', knot: 'trefoil', strands: Object.freeze(['gold', 'brass', 'gold']), ground: 'sand', glow: '#ffd36b', from: Object.freeze(['loops', 'canons']) });
+export const GEB_EMBLEM = Object.freeze({ kind: 'braid', knot: 'trefoil', strands: Object.freeze(['gold', 'brass', 'gold']), ground: 'sand', glow: '#ffd36b', palace: 'Stairs wound into a braid', from: Object.freeze(['loops', 'canons']) });
 const EMPTY = Object.freeze({ kind: 'empty' });
 
 const wingOf = (id, style, name) => { const s = styleOf(style); return { id, name: name ?? s.title, style, tiers: [...GRADES], aisles: [...s.aisles] }; };
@@ -62,6 +65,7 @@ function mementoFaults(m, f, ids) {
   if (!inRange(m?.niche?.tier, TIERS) || !inRange(m?.niche?.aisle, AISLES)) f.push(`${who}: no such niche`);
   if (m?.course !== null && typeof m?.course !== 'string') f.push(`${who}: course is a name or null`);
   if (m?.href !== null && !(typeof m?.href === 'string' && /^(\.\/|https:\/\/)[^\s"'<>]*$/.test(m.href))) f.push(`${who}: href is a ./ or https:// address, or null`);
+  if (m?.of !== undefined && m?.of !== null && !(typeof m.of === 'string' && /^[a-z0-9-]{1,40}$/.test(m.of) && m.of !== m.id)) f.push(`${who}: of is another memento's id, or null`);
   if (!EMBLEM_KINDS.includes(m?.emblem?.kind)) f.push(`${who}: emblem kind is one of ${EMBLEM_KINDS.join(', ')}`);
   return who;
 }
@@ -84,6 +88,7 @@ export function validate(x) {
     if (!names(w?.tiers, TIERS)) f.push(`${who}: tiers: ${TIERS} names`);
     if (!names(w?.aisles, AISLES)) f.push(`${who}: aisles: ${AISLES} names`);
   }
+  if (x.offered !== undefined && !(Array.isArray(x.offered) && x.offered.every((id) => typeof id === 'string' && /^[a-z0-9-]{1,40}$/.test(id)))) f.push('offered: a list of ids');
   if (!Array.isArray(x.mementos)) return [...f, 'mementos: a list'];
   const ids = new Set(); const places = new Set();
   for (const m of x.mementos) {
@@ -112,7 +117,7 @@ export function validateV1(x) {
   return f;
 }
 
-const copy = (arr) => ({
+export const copy = (arr) => ({
   ...arr,
   wings: arr.wings.map((w) => ({ ...w, tiers: [...w.tiers], aisles: [...w.aisles] })),
   mementos: arr.mementos.map((m) => ({ ...m, niche: { ...m.niche } })),
@@ -133,7 +138,7 @@ export function migrate(x) {
   });
 }
 
-function checked(arr) {
+export function checked(arr) {
   const f = validate(arr);
   if (f.length) throw new RangeError(f.join('; '));
   return arr;

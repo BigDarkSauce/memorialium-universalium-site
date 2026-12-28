@@ -1,0 +1,15 @@
+/**
+ * Film w06 of Grossberg's works (book gw): "The weakest span" (docs/rebuild/grossberg-study/11-PALACE-PLAN.md section 1).
+ * The contract is tests/cinema-episodes.test.mjs; the film's own tests are tests/cinema-w06.test.mjs. Built on the shared dive kit
+ * from ./w06-sets.js. No dive is made yet, so DEEPER is empty.
+ */
+import { makeDive } from '../../../dive-kit.js';
+import { PLAY, INDEX, CREDIT } from './w06-play.js';
+import { SETS, HOLD } from './w06-sets.js';
+
+export { PLAY, INDEX, CREDIT, CAST } from './w06-play.js';
+export { PROOFS } from './w06-rigor.js';
+export { SETS, HOLD };
+
+export const makeEpisode = ({ glyph, n } = {}) => makeDive({ play: PLAY, sets: SETS, credit: CREDIT, index: INDEX, hold: HOLD, ...(glyph ? { glyph } : {}), ...(n ? { n } : {}) });
+export const DEEPER = Object.freeze([]);

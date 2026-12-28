@@ -1,6 +1,7 @@
 /**
  * A memento as a solid thing (docs/rebuild/library/00-DESIGN.md): a bell jar of glass on a pale plinth banded in brass,
- * its emblem inside (for Gödel, Escher, Bach a loop braided from three strands of gold and brass), and a brass plaque
+ * its emblem inside (for Gödel, Escher, Bach a loop braided from three strands of gold and brass; for every later book a small
+ * model of its own palace, js/core/library/emblems.js), and a brass plaque
  * with the name the owner gave it. When it is opened on the table the jar lifts away, the emblem rises and turns, and five
  * doors unfold round it. Everything is placed from a spec each frame; only geometry is cached.
  *
@@ -9,7 +10,8 @@
  */
 import { surface } from '../cinema/surfaces.js';
 import { strand, jarProfile, PLINTH, JAR, EMBLEM_Y } from '../core/library/emblem.js';
-import { archPanel, archGeometry } from './geom.js';
+import { emblemParts } from '../core/library/emblems.js';
+import { archPanel, archGeometry, merge } from './geom.js';
 import { giltText } from './inlay.js';
 
 export const DOORS = Object.freeze([
@@ -62,8 +64,28 @@ function plaqueTexture(THREE, text) {
   return { tex, aspect: w / c.height };
 }
 
+/** One geometry for a part of an emblem (js/core/library/emblems.js). */
+function partGeometry(THREE, p) {
+  const V = (a) => new THREE.Vector3(...a);
+  if (p.shape === 'tube') return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.points.map(V), Boolean(p.closed)), p.points.length * 4, p.r, 6, Boolean(p.closed));
+  if (p.shape === 'ball') { const g = new THREE.SphereGeometry(p.r, 10, 7); g.translate(...p.at); return g; }
+  if (p.shape === 'box') { const g = new THREE.BoxGeometry(...p.size); g.rotateY(p.yaw); g.translate(...p.at); return g; }
+  if (p.shape === 'lathe') return new THREE.LatheGeometry(p.profile.map(([r, y]) => new THREE.Vector2(r, y)), 36);
+  if (p.shape === 'skin') { const N = 22; return new THREE.LatheGeometry(Array.from({ length: N + 1 }, (_, i) => new THREE.Vector2(Math.max(1e-4, p.r * (1 - i / N)), p.y + p.height(1 - i / N, 0))), 40); }
+  const a = V(p.a); const d = V(p.b).sub(a); const len = d.length();
+  const g = new THREE.CylinderGeometry(p.r1, p.r0, len, 7, 1); g.translate(0, len / 2, 0);
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); g.translate(...p.a); return g;
+}
+
+/** An emblem's parts merged by material and tint, so a jar costs a handful of draws: [{ material, tint, geometry }]. */
+function emblemGeometry(THREE, kind) {
+  const by = new Map();
+  for (const p of emblemParts(kind)) { const k = `${p.material}:${p.tint ?? ''}`; if (!by.has(k)) by.set(k, { material: p.material, tint: p.tint, list: [] }); by.get(k).list.push(partGeometry(THREE, p)); }
+  return [...by.values()].map(({ material, tint, list }) => ({ material, tint, geometry: merge(THREE, list) }));
+}
+
 export function createReliquaries(THREE, scene) {
-  const live = new Map();
+  const live = new Map(); const emblemGeo = new Map();
   const jarGeo = new THREE.LatheGeometry(jarProfile(24).map(([r, y]) => new THREE.Vector2(r, PLINTH.h + y)), 40);
   const plinthGeo = new THREE.CylinderGeometry(PLINTH.r * 0.92, PLINTH.r, PLINTH.h, 36); plinthGeo.translate(0, PLINTH.h / 2, 0);
   const bandGeo = new THREE.TorusGeometry(PLINTH.r * 0.95, 0.012, 6, 40); bandGeo.rotateX(Math.PI / 2);
@@ -91,6 +113,13 @@ export function createReliquaries(THREE, scene) {
         const mat = surface(THREE, material).clone(); if (s === 2) mat.uniforms.uTint.value.set(1.0, 0.92, 0.66);
         mats.push(mat); emblem.add(new THREE.Mesh(strandGeo.get(key), mat));
       });
+    }
+    else if (m.emblem.kind !== 'empty') {
+      if (!emblemGeo.has(m.emblem.kind)) emblemGeo.set(m.emblem.kind, emblemGeometry(THREE, m.emblem.kind));
+      for (const { material, tint, geometry } of emblemGeo.get(m.emblem.kind)) {
+        const mat = surface(THREE, material).clone(); if (tint) { const c = new THREE.Color(tint); mat.uniforms.uTint.value.set(c.r, c.g, c.b); }
+        mats.push(mat); emblem.add(new THREE.Mesh(geometry, mat));
+      }
     }
     emblem.position.y = EMBLEM_Y;
     const jarMat = surface(THREE, 'glass').clone(); const jar = new THREE.Mesh(jarGeo, jarMat); jar.renderOrder = 3; g.add(jar);
