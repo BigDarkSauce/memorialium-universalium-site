@@ -88,26 +88,37 @@ export const CIST = Object.freeze({ x: -2.75, z: 0.05, R: 1.25, H: 2.2, plinth: 
 export const cistFloor = GROUND + CIST.plinth;
 /** The water level for flood level k (a real number). */
 export const levelY = (k) => cistFloor + 0.16 + CIST.unit * k;
-/** Drops filling the cistern from its floor up to the water's top (a body of water that stops at the level). */
-export function waterFill(x, f, z, r, top) {
-  const pts = []; if (top <= f + 0.02) return [[x, f + 0.02, z]];
-  for (let y = f + 0.08; y <= top + 1e-9; y += 0.13) for (let a = 0; a < 12; a += 1) for (const rr of [0.35, 0.75, 1]) { const t = (a + (rr === 0.75 ? 0.5 : 0)) * Math.PI / 6; pts.push([x + r * rr * Math.cos(t), y, z + r * rr * Math.sin(t)]); }
-  return pts.length ? pts : [[x, f + 0.02, z]];
-}
-const WALL = (() => { const { R, H } = CIST; const o = [[R, 0], [R + 0.02, 0.04], [R + 0.02, H - 0.04], [R, H]]; return [[0.02, 0], ...o, ...[...o].reverse().map(([r, y]) => [r - 0.03, y])]; })();
+/** The water's blue (the open cisterns of cmrbf's water clocks use it: glass walls hid the water under this stage's light). */
+export const WATER = '#4aa3e0';
+const HALF = range(17).map((q) => { const t = (q * Math.PI) / 16; return [CIST.R * 0.96 * Math.cos(t), CIST.R * 0.96 * Math.sin(t)]; });
+/** Where the posts stand: in front of the cut face of the water. */
+export const POST_Z = CIST.z + 0.3;
+/**
+ * The cistern drawn cut away: a stone plinth, a brass rim at its full height held by a brass rod behind, and one body of water,
+ * the back half of a round column, from the floor up to level k (a half-disc outline turned upright and extruded upward), with its
+ * lit surface on top. The front is open so the posts in front of the water can be read.
+ */
 export function cistern(id, k, o = {}) {
-  const s = sh(o); const { x, z, R, plinth } = CIST; const y = levelY(k); const f = cistFloor;
+  const s = sh(o); const { x, z, R, H, plinth } = CIST; const y = levelY(k); const f = cistFloor; const h = y - f;
   return [
     { id: `${id}-plinth`, kind: 'lathe', material: 'stone', channel: 1, tint: '#4a4540', pos: [x, GROUND, z], profile: [[R + 0.12, 0], [R + 0.12, plinth], [0, plinth]], g: 60, ...s },
-    { id: `${id}-glass`, kind: 'lathe', material: 'glass', channel: 2, tint: '#4a5358', pos: [x, f, z], profile: WALL, g: 120, k: 0.4, ...s },
-    { id: `${id}-column`, kind: 'spheres', material: 'water', channel: 2, points: waterFill(x, f, z, R - 0.12, y - 0.07), radius: 0.075, g: 260, float: 'the water held in the cistern', ...s },
-    { id: `${id}-water`, kind: 'water', material: 'water', channel: 2, pos: [x, y, z], radius: R - 0.05, ripples: 2, g: 220, k: 0.9, float: 'the water surface held by the glass wall', ...s },
-    { id: `${id}-body`, kind: 'cloud', material: 'water', body: false, g: o.g ?? 360, ...s, points: (j) => { const a = hash(j, 7) * 2 * Math.PI; const r = (R - 0.1) * Math.sqrt(hash(j, 8)); return [x + r * Math.cos(a), f + 0.02 + hash(j, 9) * (y - f - 0.02), z + r * Math.sin(a)]; } },
+    { id: `${id}-rod`, kind: 'bar', material: 'brass', channel: 1, a: [x, f, z - R - 0.03], b: [x, f + H, z - R - 0.03], thick: 0.025, g: 12, ...s },
+    { id: `${id}-rim`, kind: 'ring', material: 'brass', channel: 1, pos: [x, f + H, z], rot: [Math.PI / 2, 0, 0], radius: R, thick: 0.025, g: 24, float: 'the rim held by its rod', ...s },
+    { id: `${id}-body`, kind: 'extrude', material: 'glass', channel: 2, tint: WATER, pos: [x, f + h / 2, z], rot: [-Math.PI / 2, 0, 0], outline: HALF, depth: h, bevel: 0.005, g: 120, float: 'the water standing in the cistern', ...s },
+    { id: `${id}-water`, kind: 'water', material: 'water', channel: 2, pos: [x, y, z], radius: R - 0.05, ripples: 2, g: 160, k: 0.9, float: 'the water surface on its body', ...s },
   ];
 }
-/** A wooden marker post on the cistern's floor at dx, its top just under the water of the level that tops it. */
+/** A marker post's top: just under the water of the level that tops it. */
 export const postTop = (level) => levelY(level) - 0.08;
-export const marker = (id, dx, level, o = {}) => ({ id: `${id}-post`, kind: 'bar', material: 'gold', channel: 1, a: [CIST.x + dx, cistFloor, CIST.z], b: [CIST.x + dx, postTop(level), CIST.z], thick: o.thick ?? 0.1, g: 24, ...sh(o) });
+/** A post from the cistern's floor to `top` in front of the water at k: blue-tinted gold below the level, gold above it. */
+export function post(id, dx, top, k, o = {}) {
+  const y = levelY(k); const under = Math.min(top, y); const s = sh(o); const t = o.thick ?? 0.1; const px = CIST.x + dx;
+  return [
+    { id, kind: 'bar', material: 'gold', channel: 1, tint: '#7fb2dc', a: [px, cistFloor, POST_Z], b: [px, under, POST_Z], thick: t, g: 20, ...s },
+    ...(top > y ? [{ id: `${id}head`, kind: 'bar', material: 'gold', channel: 1, a: [px, y, POST_Z], b: [px, top, POST_Z], thick: t, g: 12, ...s }] : []),
+  ];
+}
+export const marker = (id, dx, level, k, o = {}) => post(id, dx, postTop(level), k, o);
 
 // ---- the cave -------------------------------------------------------------------------------------------------------------------
 export const CAVE = Object.freeze({ x0: -4.75, dx: 0.3, n: 12, bedZ: 0.35, stoneZ: 0.52, lampZ: 0.16, archX0: -1.25, archX1: 0.85, archZ: -0.3 });

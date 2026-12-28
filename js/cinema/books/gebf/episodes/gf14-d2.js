@@ -14,7 +14,7 @@ import * as V from './gf14-values.js';
 export { PROOFS } from './gf14-rigor.js';
 
 const T = [0.4, 4.4, 8.4, 12.4, 16.4, 20.4];
-const PH = Object.freeze({ box: fr([-2.2, -0.4, 0], 5.0), slate: fr([2.95, -0.3, 0], 4.6), tray: fr([-2.15, -0.9, 0], 5.2), scale: fr([-2.6, -0.5, 0], 5.0) });
+const PH = Object.freeze({ box: fr([-2.2, -0.4, 0], 5.0), slate: fr([2.95, -0.3, 0], 4.6), tray: fr([-2.0, -0.9, 0], 5.4), scale: fr([-2.6, -0.5, 0], 5.0) });
 
 export const ANCHORS = G('Weighing and sorting', A('balance', 'weighs two things and shows they are alike'), A('tray', 'holds the rejected strips where they can be counted'), A('ruler', 'measures how much there is to check'));
 
@@ -119,7 +119,7 @@ const check = set('ck', (l) => {
 
 // ================================================ reject =================================================================
 const RT = { x: -3.05, z: 0.75, w: 2.4 };
-export const rejectedAt = (l) => [0, 0, V.BAD_REJECTED, V.BAD_REJECTED, V.BAD_REJECTED][Math.max(0, REJECT_SHOTS.filter((t) => l >= t).length - 1)];
+export const rejectedAt = (l) => [1, 1, V.BAD_REJECTED, V.BAD_REJECTED, V.BAD_REJECTED][Math.max(0, REJECT_SHOTS.filter((t) => l >= t).length - 1)];
 export const stripSlots = (n) => range(n).map((k) => [RT.x - 0.92 + 0.46 * (k % 5), GROUND + 0.08, RT.z - 0.2 + 0.13 * Math.floor(k / 5)]);
 const RJL = ['spoil one place:', '  8 wrong states', '  8 flipped squares', '  2 dropped frames, 1 swap', '  1 cut ending', `T rejects ${V.BAD_REJECTED} of ${V.BAD.length}`, 'another input: frame 1 fails', 'no strip: no value'];
 const reject = set('rj', (l) => {
@@ -130,11 +130,11 @@ const reject = set('rj', (l) => {
     ...bad.flatMap((c, i) => filmFrame(`rjf${i}`, Math.floor(i / 3), i % 3, V.C.configText(c, V.ADDER.blank), { ink: i === V.BAD_AT ? 'rust' : 'chalk' })),
     ...tray('rjt', RT.x, RT.z, RT.w),
     ...stripSlots(n).map(([x, y, z], k) => ({ id: `rjs${k}-strip`, kind: 'slab', material: 'stone', channel: 2, tint: '#7a7d84', pos: [x, y + 0.1, z], size: [0.38, 0.24, 0.03], g: 24 })),
-    ...plaque('rj-pl', -0.6, [`frame ${V.BAD_AT + 1}: wrong state`, shown ? 'accepted' : 'T: rejected', `rejected ${n}`], { z: 1.2, h: 0.13, inks: ['rust', 'chalk', 'gold'] }),
+    ...plaque('rj-pl', -0.7, [`frame ${V.BAD_AT + 1}: wrong state`, shown ? 'accepted' : `rejected ${n}`], { z: 1.6, h: 0.13, inks: ['rust', 'gold'] }),
     ...proof('rj-pf', SLATE, RJL, { h: 0.15, froms: [0, 0, 0, 1, 1, 2, 3, 4], inks: inksFor(l, REJECT_SHOTS, [0, 0, 0, 1, 1, 2, 3, 4]) }),
   ];
 }, (l) => [
-  lab('pile', 'each strip in the tray: rejected', [-3.05, GROUND + 0.55, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.0, 12.4) }),
+  lab('pile', 'each strip in the tray: rejected', [-3.05, GROUND - 0.12, 1.3], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.0, 12.4) }),
 ]);
 
 // ================================================ sigma ==================================================================

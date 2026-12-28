@@ -7,7 +7,7 @@
  */
 import { topped } from '../../../../core/gebf/gf14-cinema.js';
 import { ackLess } from '../../../../core/gebf/mu.js';
-import { floor, txt, boardFrame, board, GROUND, range, cistern, CIST, cistFloor, levelY } from './gf14-kit.js';
+import { floor, txt, boardFrame, board, GROUND, range, cistern, post, levelY } from './gf14-kit.js';
 import { SHELF_KEYS, SHELF_NAMES, POSTS, LEVELS, HOLD_NEED, N_CHECK } from './gf14-values.js';
 
 export const START = Object.freeze({ f: 0, k: 1 });
@@ -42,7 +42,7 @@ export function layout(state, prev = state, mix = 1) {
   return [
     floor('ho-floor'),
     ...cistern('hoc', kk),
-    ...range(N_CHECK + 1).map((n) => { const need = needOf(vals[n], n); const top = levelY(need) - 0.08; return { id: `hop${n}-post`, kind: 'bar', material: 'gold', channel: 1, a: [CIST.x + postDx(n), cistFloor, CIST.z], b: [CIST.x + postDx(n), top, CIST.z], thick: 0.05, g: 16 }; }),
+    ...range(N_CHECK + 1).flatMap((n) => post(`hoc-post${n}`, postDx(n), levelY(needOf(vals[n], n)) - 0.08, kk, { thick: 0.06 })),
     ...board('hob', LB),
     lit.length ? { id: 'hob-gold', kind: 'spheres', material: 'gold', channel: 2, points: lit, radius: 0.075, g: Math.max(40, 8 * lit.length), float: 'lamps set in the board' } : null,
     dark.length ? { id: 'hob-dark', kind: 'spheres', material: 'glass', channel: 2, tint: '#3a3f46', points: dark, radius: 0.075, g: Math.max(40, 8 * dark.length), float: 'lamps set in the board' } : null,

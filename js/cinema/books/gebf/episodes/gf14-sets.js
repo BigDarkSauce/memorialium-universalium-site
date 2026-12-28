@@ -104,7 +104,7 @@ export const floodLevel = (l) => FLOOD_LEVELS[shotAt(l, FLOOD_SHOTS)];
 const GAUGE = boardFrame([-0.85, GROUND + 1.25, -0.2], 0.62, 2.3);
 export const floodPieces = (pre, k, o = {}) => [
   ...cistern(`${pre}c`, k, o),
-  ...V.SHELF_KEYS.map((f) => marker(`${pre}p${f}`, POST_DX[f], V.LEVELS[f], o)),
+  ...V.SHELF_KEYS.flatMap((f) => marker(`${pre}c-post${f}`, POST_DX[f], V.LEVELS[f], k, o)),
   ...kerb(`${pre}k`, -4.0, -1.5, 1.55, V.SHELF_KEYS.map((f) => [CIST.x + POST_DX[f], V.SHELF_NAMES[f], k >= V.LEVELS[f] ? 'gold' : 'chalk']), { h: 0.14 }),
   ...board(`${pre}g`, GAUGE),
   ...range(5).map((j) => txt(`${pre}g-k${j}`, `k = ${j}`, [GAUGE.x, levelY(j), GAUGE.z + 0.12], { h: 0.13, ink: j === k ? 'gold' : 'chalk' })),
@@ -115,7 +115,7 @@ const flood = set('fl', (l) => [
   ...floodPieces('fl', floodLevel(l)),
   ...proof('fl-pf', SLATE, FL, { h: 0.15, froms: [0, 0, 1, 1, 2, 3, 4, 5], inks: inksFor(l, FLOOD_SHOTS, [0, 0, 1, 1, 2, 3, 4, 5]) }),
 ], (l) => [
-  lab('posts', 'a post: the level that tops it', [-2.75, GROUND + 2.3, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.0, 8.4) }),
+  lab('posts', 'a post: the level that tops it', [-2.75, GROUND + 2.7, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.0, 5.6, 8.0, 8.4) }),
 ]);
 
 // ================================================ lemmas =================================================================

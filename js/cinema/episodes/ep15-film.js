@@ -219,10 +219,11 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
     }
     if (scene.id === 'versions') {
       const s = solidity(local, 3.4, scene.dur + 0.4);
-      const lit = Math.min(4, Math.max(-1, Math.floor((local - 4.6) / 4.4)));
+      const lit = local >= 20.2 ? 4 : Math.min(3, Math.max(-1, Math.floor((local - 4.6) / 4.4)));   // the boldest caption names two steps: cell by cell at 17.8 s, any mind as it reaches 'every process of a mind'
       TABLETS.forEach((t, i) => {
-        out.push({ id: `tablet${i}`, kind: 'slab', material: 'chalk', channel: 3, solid: s, pos: [t.pos[0], t.pos[1], 0], size: t.size });
-        out.push({ id: `tablet-text${i}`, kind: 'text', text: VERSIONS[i], font: 'serif', material: i <= lit ? 'gold' : 'iron', tint: i <= lit ? '#3a2408' : '#1e2636', channel: 3, solid: s, pos: [t.pos[0], t.pos[1], t.size[2] / 2 + 0.11], height: 0.32 });
+        // a lit version shows on its slab, a warmer, brighter chalk; every step keeps the same dark ink
+        out.push({ id: `tablet${i}`, kind: 'slab', material: 'chalk', ...(i <= lit ? { tint: '#fff0d0' } : {}), channel: 3, solid: s, pos: [t.pos[0], t.pos[1], 0], size: t.size });
+        out.push({ id: `tablet-text${i}`, kind: 'text', text: VERSIONS[i], font: 'serif', material: i <= lit ? 'gold' : 'iron', tint: '#1e2636', channel: 3, solid: s, pos: [t.pos[0], t.pos[1], t.size[2] / 2 + 0.11], height: 0.32 });
         // each tablet stands on the one below on two short studs, where the two overlap
         if (i > 0) { const lo = TABLETS[i - 1]; const y0 = lo.pos[1] + lo.size[1] / 2; const y1 = t.pos[1] - t.size[1] / 2; const xm = (t.pos[0] + lo.pos[0]) / 2;
           for (const e of [-1, 1]) out.push(bar(`versions-stud${i}-${e < 0 ? 'l' : 'r'}`, [xm + e * 0.4, y0, 0], [xm + e * 0.4, y1, 0], { channel: 3, solid: s })); }
