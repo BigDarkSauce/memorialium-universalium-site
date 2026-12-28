@@ -233,6 +233,12 @@ export function modelBadge(camera, text, alpha = 1, id = 'model', place = MODEL_
   return { id: `badge.${id}`, text, at, tone: 'dim', size: 'xs', alpha };
 }
 
+/**
+ * How a piece that arrives after the scene has opened turns solid: from this share of its shot's morph on, over this many
+ * seconds. A board is sharp about 1.7 s after its caption starts (2.8 s before), so it can be read while it is spoken of.
+ */
+export const ARRIVE = Object.freeze({ settled: 0.75, over: 0.6 });
+
 export function makeDive({ play, sets, credit, index = indexOf(play), glyph = glyphPoints, n = 12000, hold = null }) {
   const P = { ...play, scenes: play.scenes.map((s) => ({ ...s, shots: s.shots.map((sh, k) => ({ ...sh, key: `${s.id}#${k}` })) })) };
   const forms = createKitForms({ glyph, n, play: P, sets });
@@ -243,8 +249,8 @@ export function makeDive({ play, sets, credit, index = indexOf(play), glyph = gl
     for (const [i, p] of sets[scene.id].layout(local).entries()) {
       if (p.body === false || !p.channel) continue;
       const from = p.from ?? 0; const to = p.to ?? Infinity; const sh = s.shots[from];
-      const appear = sh.at + (sh.dur ?? 0) + (p.delay ?? 0.3); const gone = to < s.shots.length ? s.shots[to].at + 0.3 : s.dur + 0.35;
-      const solid = solidity(local, appear, gone) * (p.alpha ?? 1);
+      const late = from > 0; const appear = sh.at + (sh.dur ?? 0) * (late ? ARRIVE.settled : 1) + (p.delay ?? (late ? 0 : 0.3)); const gone = to < s.shots.length ? s.shots[to].at + 0.3 : s.dur + 0.35;
+      const solid = solidity(local, appear, gone, late ? ARRIVE.over : 1.2) * (p.alpha ?? 1);
       if (!(solid > 0)) continue;
       const b = { solid, id: `${scene.id}.${i}` };
       for (const [key, v] of Object.entries(p)) if (!KIT_KEYS.has(key)) b[key] = v;

@@ -47,7 +47,7 @@ export const PLAY = Object.freeze({
         { at: 23.4, say: 'The derived model always looks like part of a brain, and predicts more.' },
         { at: 28.0, say: 'Old mechanisms keep working, unlike a nautilus\'s sealed chambers.' },
       ],
-      camera: phonedAt([home(0), at(10, [-0.4, 1.4, 9.2], [-0.6, 0.4, 0], 7.2), at(20, [0.8, 0.9, 9.2], [1.0, 0.4, 0], 7.2), home(32)], [[0, [-1.6, 0.5, 0], 3.4], [5.7, [-0.4, 0.55, 0], 4.6], [14.9, [3.3, -0.9, -0.4], 4.9], [24.1, [-3.6, 0.0, 0], 4.2], [28.7, [-1.7, 0.9, 0], 3.2]]),
+      camera: phonedAt([home(0), at(10, [-0.4, 1.4, 9.2], [-0.6, 0.4, 0], 7.2), at(20, [0.8, 0.9, 9.2], [1.0, 0.4, 0], 7.2), home(32)], [[0, [-1.6, 0.5, 0], 3.4], [5.7, [-0.4, 0.55, 0], 4.6], [14.9, [3.3, -0.9, -0.4], 4.55], [24.1, [-3.6, 0.0, 0], 4.2], [28.7, [-1.7, 0.9, 0], 3.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
       model: { text: 'our cell: inputs 6, 4, 2, A = B = 1', up: 0.86 },
     },

@@ -47,8 +47,8 @@ export function checkBody(b) {
   return faults;
 }
 
-/** How solid a body is at local time: it appears over [appear, appear + 1.2] and dissolves over [gone - 1.2, gone]. */
-export const solidity = (local, appear, gone = Infinity) => span(local, appear, appear + 1.2) * (1 - span(local, gone - 1.2, gone));
+/** How solid a body is at local time: it appears over [appear, appear + over] and dissolves over [gone - 1.2, gone]. */
+export const solidity = (local, appear, gone = Infinity, over = 1.2) => span(local, appear, appear + over) * (1 - span(local, gone - 1.2, gone));
 
 /** A hung thing settling at its target angle: a small damped swing that has died away after a few seconds. */
 export const sway = (target, tau, amp = 0.07) => target + (tau > 0 ? amp * Math.exp(-0.9 * tau) * Math.sin(3.6 * tau) : 0);

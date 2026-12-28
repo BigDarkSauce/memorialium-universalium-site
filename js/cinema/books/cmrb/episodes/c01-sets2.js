@@ -105,7 +105,7 @@ const bells = set('bl', (l) => {
 }, (l, end) => [
   lab('syn', 'seeing and recognising ring together', [0, 2.55, 0], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
   lab('wall', 'sound stops at the cellar walls: unheard', [0, -1.95, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 13.6, 14.2, 16.8, 17.4) }),
-  lab('unc', 'beyond the evidence: the book\'s proposal, not a proof', [0, -1.95, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 21.8, 22.4) }),
+  lab('unc', 'beyond the evidence: the book\'s proposal, not a proof', [-3.7, 0.45, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 21.8, 22.4) }),
   lab('brk', 'no listener in the square: the ringing is the proposed experience', [0, 2.55, 0], { tone: 'dim', size: 'xs', alpha: end(22.6) }),
 ]);
 

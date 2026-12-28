@@ -296,7 +296,7 @@ const sheetSet = set('sc', () => {
   out.push({ id: 'sc-amodal', kind: 'tubes', material: 'thread', channel: 2, paths: [[[-0.45, SCY + 0.38, -0.9], [-0.45, SCY - 0.38, -0.9]], [[0.45, SCY + 0.38, -0.9], [0.45, SCY - 0.38, -0.9]]], thick: 0.01, straight: true, g: 40, from: 3 });
   return out;
 }, (l, end) => [
-  lab('s2', `S = 2: copies within ${f3(PRUNE.dim)} melt`, [0, SCY + 1.15, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 10.2, 10.8, 18.8, 19.2) }),
+  lab('s2', `S = 2: copies within ${f3(PRUNE.dim)} melt`, [0, SCY + 1.15, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 12.2, 12.8, 18.8, 19.2) }),
   lab('s4', `S = 4: within ${f3(PRUNE.bright)}`, [0, SCY + 1.15, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 19.6, 20.2, 28.4, 28.8) }),
   lab('cross', `crossings of θ = 1: ${f3(PRUNE.dim)} and ${f3(PRUNE.bright)}`, [PG[0] + PGW / 2, PG[1] - 0.3, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 19.8, 20.4, 28.4, 28.8) }),
   lab('cl', 'nearer surfaces prune farther copies, not the reverse', [0, 2.55, 0], { tone: 'dim', size: 'xs', alpha: win(l, 5.4, 6.0, 9.2, 9.6) }),

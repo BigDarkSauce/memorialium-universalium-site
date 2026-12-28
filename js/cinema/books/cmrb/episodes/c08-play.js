@@ -132,7 +132,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.4, say: 'Light resets vision constantly; quiet rooms leave hearing\'s expectations unopposed.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 1.0, 9.0], [0, 0.4, 0], 9.5), cam(15, [0.4, 1.2, 8.6], [0.4, 0.6, 0], 9.5), cam(30, [0.8, 1.0, 9.2], [0.8, 0.4, 0], 10)],
-        [[0, [-0.75, 0.6, 0.3], 4.8], [9.2, [2.6, 0.4, -0.3], 5.2], [18.0, [-0.4, 0.9, 0], 5.4], [26.4, [-4.6, 0.6, -0.2], 3.4]]),
+        [[0, [-0.75, 0.6, 0.3], 4.8], [9.2, [2.8, 0.4, -0.3], 4.4], [18.0, [-0.4, 0.9, 0], 5.4], [26.4, [-4.6, 0.6, -0.2], 3.4]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }, { at: 26.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'counting rule A = 0.5, B = C = 1; inhibition scaled to 0.4', up: 0.86 },
     },

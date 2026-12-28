@@ -49,7 +49,7 @@ export const PLAY = Object.freeze({
         { at: 20.8, say: 'Anatomy agrees: a separate path drives inhibitory interneurons.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 0.8, 8.6], [0, 0.4, 0], 9), cam(12, [0.3, 0.9, 8.2], [0.2, 0.5, 0], 9), cam(24, [0.0, 1.0, 8.8], [0, 0.5, 0], 9)],
-        [[0, [0, 0.6, 0], 5.6], [4.6, [3.3, 0.6, 0.3], 3.6], [8.8, [0, 0.8, 0], 5.6]]),
+        [[0, [0, 0.6, 0], 5.6], [4.6, [3.3, 0.6, 0.3], 3.6], [8.8, [3.3, 0.6, 0.3], 3.6], [13.0, [0, 0.8, 0], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.4, stagger: 0.3 }, { at: 17.4, dur: 1.2, stagger: 0.2 }],
     },
     {

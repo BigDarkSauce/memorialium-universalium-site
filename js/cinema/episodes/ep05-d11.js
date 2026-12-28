@@ -247,7 +247,7 @@ const SETS = {
       { id: 'cr-bulbs', kind: 'cloud', material: 'ember', body: false, g: 400, k: 1.3, from: 1, to: 2, points: (j) => [((j * 0.4142) % 1 - 0.5) * 8, -1.4 + ((j * 0.7321) % 1) * 3.8, ((j * 0.2361) % 1 - 0.5) * 2] },
       ...BEFORE.map((p, i) => ({ ...p, id: `cr-b${i}` })), ...boardLegs('cr-b', BEFORE),
       ...AFTER.map((p, i) => ({ ...p, id: `cr-a${i}` })), ...boardLegs('cr-a', AFTER),
-      { id: 'cr-steps', kind: 'text', text: 'footsteps in the hall', font: 'serif', height: 0.2, material: 'rust', channel: 3, pos: [0, footY(l), 0.4], from: 2, to: 3 },
+      { id: 'cr-steps', kind: 'text', text: 'footsteps in the hall', font: 'serif', height: 0.2, material: 'rust', channel: 3, pos: [0, footY(l), 0.4], from: 2, to: 3, delay: 1.9 },
       ...[0, 1, 2, 3].map((k) => ({ id: `cr-step${k}`, kind: 'slab', material: 'stone', channel: 1, tint: '#8a8070', pos: [-2.4 + k * 0.5, -1.55 + k * 0.72, 0], size: [3.0, 0.16, 0.8], from: 3, g: 90 })),
       // each rung of doubt stands on two rods behind it
       ...[0, 1, 2, 3].flatMap((k) => [-1.35, 1.35].map((dx, i) => ({ ...rod(`cr-step${k}-rod${'LR'[i]}`, [-2.4 + k * 0.5 + dx, -1.55 + k * 0.72 - 0.08 + 0.06, behind(0, 0.8)]), from: 3 }))),

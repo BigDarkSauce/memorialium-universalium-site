@@ -40,7 +40,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Modal architectures: narrower than a computer, broader than one algorithm.' },
         { at: 21.4, say: 'A model must link mechanism and function at several levels at once.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0, 0.0, 0], 10.5), cam(13, [0.4, 1.8, 9.0], [0.2, -0.1, 0], 10.5), cam(26, [0.0, 1.5, 9.6], [0, 0.0, 0], 10.5)], [[0, [0, 0, 0], 10.4], [4.6, [-3.05, -0.3, 0.2], 3.2], [8.8, [0.2, -0.35, 0.1], 3.6], [13.0, [-1.2, 0.9, -0.3], 4.2], [17.2, [3.35, 0.2, 0], 3.6], [21.4, [-1.2, 1.55, -0.6], 5.2]]),
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0, 0.0, 0], 10.5), cam(13, [0.4, 1.8, 9.0], [0.2, -0.1, 0], 10.5), cam(26, [0.0, 1.5, 9.6], [0, 0.0, 0], 10.5)], [[0, [0, 0, 0], 10.4], [4.6, [-3.05, -0.3, 0.2], 3.2], [8.8, [0.2, -0.35, 0.1], 3.6], [13.0, [-1.2, 0.9, -0.3], 4.2], [17.2, [3.35, 0.2, 0], 3.6], [21.4, [-1.2, 1.55, -0.6], 4.5]]),
       shots: shots(6),
       model: { text: 'shunting A = B = 1 for the lights; a = 0.5 for the choice of 3 against 1', up: 0.86 },
     },

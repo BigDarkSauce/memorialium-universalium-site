@@ -31,7 +31,7 @@ const CARDS = Array.from({ length: 24 }, (_, k) => { let x = 17 + k * 389; retur
 const flip = (card, i) => card.slice(0, i) + (card[i] === '1' ? '0' : '1') + card.slice(i + 1);
 /** Criterion 2 on a device: changing input position i changes output position i, and nothing else. */
 const followsPositions = (dev, card) => [...card].every((_, i) => { const a = dev(card); const b = dev(flip(card, i)); return a.every((x, j) => (j === i ? x !== b[j] : x === b[j])); });
-export const CRITERIA = Object.freeze(['music not hidden in the player', 'parts match parts', 'other inputs, other outputs', 'message and player separate']);
+export const CRITERIA = Object.freeze(['music in plain sight', 'parts match parts', 'new input, new output', 'message, then player']);
 /** Our reading of the chapter: ✓ met, ✗ not, ½ partly (record, jukebox, DNA). */
 export const TICKS = Object.freeze({ record: ['✓', '✓', '✓', '✓'], jukebox: ['✗', '✗', '✓', '✓'], DNA: ['½', '½', '✓', '✗'] });
 const BIGRAMS = Object.freeze(['AB', 'BC', 'CA', 'AD', 'DB', 'CD', 'DC']);
@@ -75,7 +75,7 @@ const doorSet = {
     return [
       { id: 'pc', text: `${p} of 24 cards: the player follows the card hole by hole`, at: [-2.4, 2.2, 0.3], tone: 'gold', alpha: live(5.0, 11.8) },
       { id: 'bc', text: `the bell: ${b} of 24; it plays its stored tune`, at: [3.2, 2.65, 0.3], tone: 'light', alpha: live(7.4, 11.8) },
-      ...CRITERIA.map((c, r) => ({ id: `cr${r}`, text: c, at: [-2.6, 1.5 - r * 0.62, 0.6], tone: 'light', alpha: live(12.4 + r * 0.3, 19.8) })),
+      ...CRITERIA.map((c, r) => ({ id: `cr${r}`, text: c, at: [-2.6, 1.5 - r * 0.62, 0.6], tone: 'light', size: 'xs', alpha: live(12.4 + r * 0.3, 19.8) })),
       ...Object.keys(TICKS).map((d, c) => ({ id: `dv${c}`, text: d, at: [0.2 + c * 1.5, 2.2, 0.6], tone: 'gold', size: 'md', alpha: live(12.2, 19.8) })),
       { id: 'mid', text: 'a third kind: output that builds the next player (DNA), half-ticked', at: [0, -1.9, 0.3], tone: 'ember', alpha: live(15.6, 19.8) },
       { id: 'sp', text: 'how much must the decoder add?', at: [0, 1.6, 0.3], tone: 'light', size: 'md', alpha: end(20.6) },
