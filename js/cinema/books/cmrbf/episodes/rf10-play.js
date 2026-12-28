@@ -110,7 +110,7 @@ export const PLAY = Object.freeze(keyed({
       B(0.4, `Past a fold, r = 0.01: the ghost holds the marble ${V.PASS.exact[0]} units.`, 'bottleneck'),
       B(4.4, `Quadruple r, the time halves: ${V.PASS.exact.join(', ')}, near π/√r.`),
       B(8.4, `Before a fold recovery slows: time constant ${V.RET.a}, then ${V.RET.b} at r = −0.01.`, 'critical slowing'),
-      B(12.6, `Above a threshold of ${V.QUENCH.thr} a level rises to ${V.QUENCH.stored}; below, drains.`, 'quenching threshold'),
+      B(12.6, `Alone, a cell above threshold ${V.QUENCH.thr} rises to ${V.QUENCH.stored}; below, it drains.`, 'quenching threshold'),
       B(16.8, 'First dive: necks and early warning. Second: thresholds in brain models.'),
     ] }),
     sc({ id: 'memory', dur: 17, title: 'Make a memory switch', hold: { at: 14.6, id: 'memory' }, model: 'our model: one self-exciting cell', beats: [

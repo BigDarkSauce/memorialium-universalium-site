@@ -115,6 +115,10 @@ Fix the worst one. Look again. Three rounds is usually enough. Stop when a round
 - If the text is wrong somewhere, show its version beside the right one.
 - Explain in your own words. Never copy a book's sentences, figures or pictures.
 
+Then read each sentence of your film alone and look for one case where it is false. The usual faults: a condition you left out
+("they never fit" is only true on a shore), an "always" you only tried a few times, and cause and effect the wrong way round.
+Fix the sentence. No test will do this for you.
+
 ---
 
 ## More than one film: give the book a place of its own

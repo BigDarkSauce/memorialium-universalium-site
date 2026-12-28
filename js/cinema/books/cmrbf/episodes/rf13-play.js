@@ -134,7 +134,7 @@ export const PLAY = Object.freeze(keyed({
       B(20.8, `There three equal at ${SV.k53} also solve it, but unstable: eigenvalue ${SV.k53e}.`),
     ] }),
     sc({ id: 'drain', dur: 25, title: 'The drain line', model: 'our example: one cell, A = 0.1, B = 1, K = 0.2', beats: [
-      B(0.4, 'The smaller root is the quenching threshold: below it, activity drains.', 'quenching threshold'),
+      B(0.4, 'For one cell, the smaller root is the quenching threshold: below, it drains.', 'quenching threshold'),
       B(4.4, `One cell, K = 0.2: threshold ${Q.t1}; just above it, it climbs to ${Q.stored[0]}.`),
       B(8.4, 'Alone, the threshold repels both ways: a saddle, as at a fold.'),
       B(12.6, `m = 1 to 4 equal survivors store ${Q.stored.join(', ')}: one budget.`),
@@ -151,7 +151,7 @@ export const PLAY = Object.freeze(keyed({
     sc({ id: 'choose', dur: 17, title: 'Tune the choice', hold: { at: 14.6, id: 'choose' }, model: FIVE, beats: [
       B(0.4, 'Your turn: one dial sets the sigmoid\'s K for our five cells.'),
       B(4.4, 'Find the K that stores exactly three columns, then exactly one.'),
-      B(8.4, 'Watch the drain line: columns below it empty; those above share.'),
+      B(8.4, 'Watch the drain line: columns pushed below it empty; the others share.'),
       B(12.6, 'Small K keeps many; large K chooses.'),
     ] }),
     sc({ id: 'coda', dur: 13, high: true, title: 'Figure and Ground', beats: [
@@ -167,7 +167,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the bounded cell and the noise-saturation dilemma, the feedforward shunting equilibrium and normalisation, the recurrent network\'s relative activities, signal functions, the quenching threshold and ties, worked from our own synthesis; M. Carandini and D. Heeger, Normalization as a canonical neural computation (Nat Rev Neurosci 2012, open on PubMed Central); M. Cohen and S. Grossberg, Absolute stability of global pattern formation and parallel memory storage by competitive neural networks (IEEE 1983, open copy on a University of Illinois course page); ISA, a page in quiz form on the inherent flow characteristic of a valve (isa.org, open; its exact title was not recorded), and Engineering ToolBox, control valve flow characteristics; on Wikipedia (CC BY-SA 4.0), Winner-take-all (computing), Competitive Lotka-Volterra equations',
   href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3273486/',
-  note: 'No text or figure of Conscious Mind, Resonant Brain is reproduced. Every number on screen is computed by the foundations cores competition.js and the station\'s own computations, and by the main book\'s shunting and signal code; the inputs, the five-cell start, the step edge and the parameters A, B, C, K are examples, labelled on screen. Every column stands at its computed level, every valve\'s plug rises with its column, every seat is filled as the time course says.',
+  note: 'No text or figure of Conscious Mind, Resonant Brain is reproduced. Every number on screen is computed by the foundations cores competition.js and the station\'s own computations, and by the main book\'s shunting and signal code; the inputs, the five-cell start, the step edge and the parameters A, B, C, K are examples, labelled on screen. Every column stands at its computed level, every valve\'s plug rises with its column, every seat is filled as the time course says. Among unequal cells the mark is a share of the whole, not a level of activity: Grossberg\'s works, "The same sapling in two woods".',
 });
 
 export const CAST = Object.freeze([

@@ -42,11 +42,11 @@ export const PLAY = Object.freeze(keyed({
       B(8.4, 'At rest, each survivor\'s drive balances its decay and its neighbours.'),
       B(12.6, 'Put f = x²/(K² + x²); divide by x, multiply by K² + x².'),
       B(16.8, 'So (A + m)x² − Bx + AK² = 0: a quadratic.'),
-      B(20.8, 'The larger root is the stored level; the smaller, the quenching threshold.', 'quenching threshold'),
+      B(20.8, 'Larger root: the stored level. Smaller: the quenching threshold of m equal cells.', 'quenching threshold'),
     ] }),
     sc({ id: 'storage', dur: 21, title: 'The line climbs, the level sinks', model: 'our example: A = 0.1, B = 1', beats: [
       B(0.4, `K = 0.2: stored ${V.STORE.stored.join(', ')} for m = 1 to 4.`),
-      B(4.4, `Thresholds ${V.STORE.thr.join(', ')}: small entries, and noise, are erased.`),
+      B(4.4, `Thresholds ${V.STORE.thr.join(', ')}: equal entries below them are erased.`),
       B(8.4, 'Raise K: the chalk line climbs and the level sinks toward it.'),
       B(12.6, `They meet at K = ${V.KC.join(', ')}: a saddle-node in K.`, 'storage lost in a fold'),
       B(16.8, `At K = 0.5, three equal at ${V.SEVEN_D.stored} split apart: rate ${V.SEVEN_D.eig}.`),
@@ -136,7 +136,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the recurrent shunting network\'s stored levels and quenching threshold from its quadratic, the saddle-node in K where storage is lost, the stability of equal survivors, the G-wave\'s summit between two flashes and its leap past L = 2K, and the uses and risks of thresholds, worked from our own synthesis; on Wikipedia (CC BY-SA 4.0), Saddle-node bifurcation (the conditions for a generic fold)',
   href: 'https://en.wikipedia.org/wiki/Saddle-node_bifurcation',
-  note: 'No text or figure of Conscious Mind, Resonant Brain is reproduced. Every level, threshold, critical K, rate and summit is computed by the cmrb cores signal.js (survivorLevel, recurrent) and gwave.js (hPrimeMid, peak, leap); A = 0.1, B = 1, K = 0.2 are the plan\'s values, and the four starting levels and the heaps\' ratios are our examples, labelled on screen. The chalk lines are drawn on the glass: mercury has no threshold.',
+  note: 'No text or figure of Conscious Mind, Resonant Brain is reproduced. Every level, threshold, critical K, rate and summit is computed by the cmrb cores signal.js (survivorLevel, recurrent) and gwave.js (hPrimeMid, peak, leap); A = 0.1, B = 1, K = 0.2 are the plan\'s values, and the four starting levels and the heaps\' ratios are our examples, labelled on screen. The chalk lines are drawn on the glass: mercury has no threshold. Among unequal cells the mark is a share of the whole, not a level of activity: Grossberg\'s works, "The same sapling in two woods".',
 });
 export const CAST = Object.freeze([
   part('the quenching threshold', 'mercury', 'mercury', 'jars',

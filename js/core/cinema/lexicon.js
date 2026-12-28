@@ -63,6 +63,8 @@ export const FREE = Object.freeze([
   // Added for the CMRB foundations programme (docs/rebuild/cmrbf-study/01-PALACE-PLAN.md section 6), each a thing you can touch.
   // The plan's capacitor and spark gap are left out as too technical: the cistern carries the membrane and a flint strikes the spark.
   G('Laboratory, field and house', 'basin, battery, blotting paper, buoy, chalk board, chute, collar, compass needle, cork, drain, firefly, float, footpath, fountain, fuse cord, gauge, harp, ledge, light switch, market stall, mousetrap, pail, pegboard, picket fence, plank, pointer, pole, post, protractor, rain gauge, reservoir, ridge, rod, sand ripples, scoop, screen, seed pod, sheet, shelf, slit, snowball, sombrero, sprinkler, stained glass window, stylus, sun, tipping bucket, tray, wagon wheel, zebra'),
+  G('A wood and its ground', 'tree, canopy, seedling, slope'),
+  G('A reef stone and its crusts', 'crust, rim, reef stone'),
 ]);
 
 const ALL = new Map();
