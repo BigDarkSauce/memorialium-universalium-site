@@ -238,7 +238,7 @@ const CEIL_CASES = []; for (let c = 0; c <= 30; c += 1) for (let k = 0; k <= 30;
 const SETS = {
   cells: set('cells', cells, (l) => [
     lab('c', `ceilings 0 to 30, exits anywhere: ${CEIL_CASES.length} runs, never a pass above the ceiling`, [0, 2.55, 0.2], { tone: 'gold', alpha: win(l, 13.2, 14, 16.6, 17.2) }),
-    lab('brk', 'a candle cannot show leaving early; a loop can', [0, 2.55, 0.2], { tone: 'dim', alpha: win(l, 25.6, 26.4) }),
+    lab('brk', 'a candle cannot show leaving early; a loop can', [0, 0.72, 0.2], { tone: 'dim', alpha: win(l, 25.6, 26.4) }),
   ]),
   tower: set('tower', tower, (l) => [
     lab('brk', 'bounded loops still grow past any printing', [0, 2.6, 0.2], { tone: 'dim', alpha: win(l, 21.4, 22.2) }),

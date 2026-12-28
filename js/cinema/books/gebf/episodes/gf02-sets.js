@@ -70,7 +70,7 @@ const fibonacci = set('fi', (l) => {
     { id: 'fi-base', kind: 'spheres', material: 'gold', channel: 1, points: nodes.filter((nd) => nd.n < 2).map(nodePos), radius: 0.17, g: 120, alpha: shown(nodes.length) },
     ...wordSlate('fi-sl', [0, 2.05, -0.6], pad(['F(0) = 0     F(1) = 1', 'F(n) = F(n−1) + F(n−2)', FIB_LINE, `naive F(5): ${V.F5_CALLS} calls = 2F(6) − 1`, `two values kept: ${V.F5_ITER} steps`, fLine])
       .map((text, i) => ({ text, from: [0, 0, 1, 2, 2, 3][i], h: 0.2 })), { lit: [-1, 2, 3, 5][Math.max(0, lit)], ink: 'chalk', h: 0.2 }),
-    strike('fi-x', [0, 2.05 - 2.5 * 0.2 * 1.55, -0.6 + 0.18 + 0.06], fLine, 0.2, { from: 3 }),
+    strike('fi-x', [0, 2.05 - 2.5 * 0.2 * 1.55, -0.6 + 0.18 + 0.06], fLine, 0.2, { from: 3, float: 'a stroke struck through the last line of the slate' }),
   ];
 }, (l, end) => [
   ...V.TREE5.nodes.map((nd, i) => lab(`n${i}`, `F${nd.n}`, nodePos(nd).map((v, d) => v + [0.26, 0.12, 0.2][d]), { tone: nd.n < 2 ? 'gold' : 'light', size: 'xs', alpha: end(1.4 + i * 0.32) * (i < 15 ? 1 : 0) })),

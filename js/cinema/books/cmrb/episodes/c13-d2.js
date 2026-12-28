@@ -100,6 +100,7 @@ const spSet = ownSet('sp', (l) => {
     { id: 'sp-fly', kind: 'spheres', material: 'gold', channel: 3, tint: '#ffb04a', radius: 0.07, points: [fly], g: 16, float: 'a firefly in flight' },
     { id: 'sp-embers', kind: 'cloud', material: 'ember', body: false, g: 280, k: 1.2, points: (j) => { const a = 0.15 + 0.75 * hash(j, 11); return [BEARER[0] + 3.0 * Math.cos(a), BEARER[1] + 3.0 * Math.sin(a) + (hash(j, 13) - 0.5) * 0.12, BEARER[2]]; } },
     { id: 'sp-gears', kind: 'gear', material: 'brass', channel: 2, pos: [BEARER[0] - 0.4, BEARER[1] + 0.7, BEARER[2]], radius: 0.28, teeth: 10, angle: l * 0.8, thick: 0.1, g: 60, from: 3 },
+    { id: 'sp-gear-post', kind: 'bar', material: 'brass', channel: 2, a: [BEARER[0] - 0.4, FY, BEARER[2] - 0.075], b: [BEARER[0] - 0.4, BEARER[1] + 0.7, BEARER[2] - 0.075], thick: 0.05, g: 30, from: 3 }, // the gear turns on this post
     ...board('sp-graph', { pos: [GO[0] + GW / 2 + 0.1, GO[1] + GH / 2 + 0.15, -0.09], size: [GW + 0.7, GH + 0.7], floorY: FT, from: 2 }).pieces,
     { id: 'sp-axes', kind: 'tubes', material: 'chalk', channel: 1, straight: true, thick: 0.014, g: 60, from: 2, paths: [[[GO[0], gy(10) + 0.3, 0], [GO[0], GO[1], 0], [GO[0] + GW + 0.2, GO[1], 0]], [[GO[0], gy(10), 0], [GO[0] + GW, gy(10), 0]], [[GO[0], gy(V.LEAKY.e), 0], [GO[0] + GW, gy(V.LEAKY.e), 0]]] },
     { id: 'sp-curve', kind: 'tubes', material: 'iron', channel: 2, paths: [pts], thick: 0.025, g: 80, from: 2 },

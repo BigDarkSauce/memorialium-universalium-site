@@ -11,7 +11,7 @@ import { createCloud } from './particles.js';
 import { createBodies } from './bodies.js';
 import { createShadow } from './shadow.js';
 import { badgeSpot } from '../core/cinema/phone.js';
-import { labelBands, clearLabels } from '../core/cinema/label-bands.js';
+import { carries, pinOf, labelBands, clearLabels } from '../core/cinema/label-bands.js';
 
 const MAX_DPR = 1.5;
 
@@ -46,7 +46,9 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c', re
   function project(p) {
     v.set(p[0], p[1], p[2]).project(camera);
     const w = host.clientWidth; const h = host.clientHeight;
-    return [(v.x * 0.5 + 0.5) * w, (-v.y * 0.5 + 0.5) * h, v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2];
+    const x = (v.x * 0.5 + 0.5) * w; const y = (-v.y * 0.5 + 0.5) * h;
+    const front = v.z < 1;
+    return [x, y, front && carries(x, y, w, h), front];
   }
 
   let namesHeight = 0; // of the object names at the top left, told by the player
@@ -60,10 +62,11 @@ export function createStage(host, THREE, { n = 12000, background = '#06070c', re
       el.dataset.tone = l.tone ?? 'sand';
       el.dataset.size = l.size ?? 'md';
       if (l.lang) el.lang = l.lang; else el.removeAttribute('lang');
-      const spot = project(l.at); const ok = spot[2];
+      const at = project(l.at); const spot = pinOf(l, at, at[3], host.clientWidth, host.clientHeight); const ok = !!spot;
       el.hidden = !ok || (l.alpha ?? 1) < 0.02;
       // A label stays whole on the screen: near an edge it moves in by what would be cut (its width is measured once per text).
       if (!el.hidden && (!el.muWidth || el.muHost !== host.clientWidth)) { el.muWidth = el.offsetWidth; el.muHeight = el.offsetHeight; el.muHost = host.clientWidth; }
+      if (!ok) continue;
       const [px, y] = String(l.id).startsWith('badge.') ? badgeSpot(host.clientWidth, el.muHeight ?? 0, spot[0], spot[1], namesHeight) : spot;
       const room = Math.min(host.clientWidth, (el.muWidth ?? 0) + 12) / 2; const x = Math.max(room, Math.min(host.clientWidth - room, px));
       if (!el.hidden) shown.push({ el, x, y, w: el.muWidth, h: el.muHeight, alpha: Math.max(0, Math.min(1, l.alpha ?? 1)) });

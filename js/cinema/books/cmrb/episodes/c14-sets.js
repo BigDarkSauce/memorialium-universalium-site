@@ -247,7 +247,7 @@ const twoBanks = set('tb', (l) => {
   if (k === 6) {
     out.push({ id: 'tb-off', kind: 'slab', material: 'stone', channel: 1, tint: '#8a8178', pos: [1.5, (PL[1] + 0.8 + FLOOR_Y - 0.27) / 2, 1.4], size: [0.3, PL[1] + 0.8 - (FLOOR_Y - 0.27), 0.3], g: 40, from: 6 });
     out.push({ id: 'tb-r6', kind: 'tubes', material: 'thread', channel: 2, paths: [sag(top, topR, 0.12), sag([top[0], top[1] - 0.35, 0.2], [topR[0], topR[1] - 0.35, 0.2], 0.14)], thick: 0.03, g: 140, from: 6 });
-    out.push({ id: 'tb-ang', kind: 'tubes', material: 'thread', channel: 3, paths: [sag([1.5, PL[1] + 0.8, 1.4], [0.0, -0.6, 0.6], 0.1)], thick: 0.025, g: 40, from: 6 });
+    out.push({ id: 'tb-ang', kind: 'tubes', material: 'thread', channel: 3, paths: [sag([1.33, PL[1] + 0.79, 1.38], [0.0, -0.6, 0.6], 0.1)], thick: 0.025, g: 40, from: 6 });
   }
   out.push(...slateOn('tb-sl', [0, 2.9, -0.8], ['u = b + w·(L + R) − v·S/(a + S),   S = L + R'], { h: 0.22, from: 1, floorY: 0.35 }));
   const readout = [null, null,
@@ -257,7 +257,7 @@ const twoBanks = set('tb', (l) => {
     `unshared pools: 2 − 2 × ${f3(V.ONE.inhibition)} = ${f3(V.CASES.unshared.u)} < 0.3`,
     'off the line: no bridge',
   ][k];
-  if (readout) out.push({ id: `tb-ro${k}`, ...txt(readout, [0, -1.45, 1.5], { h: 0.22, ink: 'gold', from: k, to: k + 1 }) });
+  if (readout) out.push({ id: `tb-ro${k}`, ...txt(readout, [k === 6 ? -0.36 : 0, -1.45, 1.5], { h: 0.22, ink: 'gold', from: k, to: k + 1 }) });
   return out;
 }, (l, end) => [
   lab('in', 'groups inward between inducers, never outward from one', [0, 1.55, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.6, 2.2, 8.4, 9.0) }),

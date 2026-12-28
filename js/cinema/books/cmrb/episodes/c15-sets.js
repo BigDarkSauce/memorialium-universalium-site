@@ -73,7 +73,7 @@ const trays = set('ty', (l) => {
   lab('one', 'one filling-in: lightness, colour and depth', ([0, TRAY_Y(2) + 0.35, 1.0]).map((v, i) => v + [0.4, 0, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
   lab('plc', 'brighter, so nearer (Egusa 1983; Schwartz and Sperling 1983)', ([0, TRAY_Y(4) + 0.4, 1.0]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 22.0, 22.4) }),
   lab('v24', 'V2: completes what is hidden · V4: shows what is visible', ([0, FLOOR_Y + 0.1, 1.2]).map((v, i) => v + [1.5, 3.6, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 22.8, 23.4, 26.2, 26.6) }),
-  lab('brk', 'the analogy breaks: the brain discounts the illuminant, so the shift is small; ink in trays has no such limit', ([0, FLOOR_Y - 0.25, 1.2]).map((v, i) => v + [0, 4, 0][i]), { tone: 'dim', size: 'xs', alpha: end(26.8) }),
+  lab('brk', 'the analogy breaks: the brain discounts the illuminant, so the shift is small; ink in trays has no such limit', ([0, FLOOR_Y - 0.25, 1.2]).map((v, i) => v + [0, 4, 0][i]), { end: 'top', tone: 'dim', size: 'xs', alpha: end(26.8) }),
 ]);
 
 // =============================================== lanterns-threads ===========================================================

@@ -74,7 +74,7 @@ const sieveSet = set('hs', (l) => {
       ];
     }),
     ...[0, 1, 2].map((s) => ({ id: `hs-bd${s}`, kind: 'spheres', material: 'glass', channel: 2, tint: '#cfeeff', radius: 0.11, from: s === 0 ? 0 : s, to: s + 1, float: 'beads dropped onto the sieves, in the air only while they fall', points: BEADS[s].map((f) => [fx(f), s === 2 ? mix(2.2, TRAY_Y + 0.12, fall) : mix(2.2, caught, fall), 0.12]), g: 40 })),
-    { id: 'hs-lid', kind: 'slab', material: 'iron', channel: 1, pos: [0.3, ROW_Y(win2) + 0.25 + (1 - lid) * 1.6, 0.05], size: [7.6, 0.05, 0.4], g: 60, from: 3, float: 'the lid is lowered onto the winning sieve and rests on its beads' },
+    { id: 'hs-lid', kind: 'slab', material: 'iron', channel: 1, pos: [0.3, ROW_Y(win2) + 0.25, 0.05 + (1 - lid) * 1.6], size: [7.6, 0.05, 0.4], g: 60, from: 3, float: 'the lid slides in from the front, between two rows, and rests on the winning sieve\'s beads' },
     ...slateOn('hs-sl', [0, 2.25, -1.4], [
       `fₙ = n f₀:  log₂ n = 0, 1, ${f3(V.H220.log2[2])}, 2`,
       'gammatone bank → log spectrum → sieves compete',

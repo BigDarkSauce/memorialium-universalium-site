@@ -360,7 +360,7 @@ const actSet = (step) => set(`ma${step}`, (l) => {
     lab('c', `coherence ${pct(c)} · model t = ${f1(tm)} · tallest ${f2(Math.max(...x))}`, [WELL[0] + 0.6, -1.72, 1.5], { tone: 'gold', size: 'sm', alpha: end(4.8) }),
     lab('lip', 'LIP: eight direction wells', [WELL[0], WELL[1] + 1.65, 0.3], { tone: 'light', size: 'xs', alpha: end(1.2) }),
     lab('bg', 'basal ganglia (SNr): the gate', [GATE[0], GATE[1] + 1.05, 0.3], { tone: 'light', size: 'xs', alpha: end(1.6) }),
-    lab('brk', step === 4 ? 'the balance never asks where its weights came from' : 'the real field bounds its total; it does not conserve it', [1.8, 1.75, 0.6], { tone: 'dim', size: 'xs', alpha: end(step === 4 ? 17.4 : 25.8) }),
+    lab('brk', step === 4 ? 'the balance never asks where its weights came from' : 'the real field bounds its total; it does not conserve it', [1.8, 1.75, 0.6], { end: 'foot', tone: 'dim', size: 'xs', alpha: end(step === 4 ? 17.4 : 25.8) }),
   ];
 });
 

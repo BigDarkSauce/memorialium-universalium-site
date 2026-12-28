@@ -97,7 +97,7 @@ const yard = set('yd', (l) => {
     wagon('ydw0', [lerp(SX(0), SX(2), run), wy, 0.45]),
     wagon('ydw1', l < 9.0 ? sit : [lerp(TA[0], TB[0], hop), hy(hop), TA[1]], l < 9.0 ? spin : 0, { tint: '#b08a3a', material: 'brass' }),
     floorRope('yd', -4.95, -1.05, 0.15, 0.78, { from: 5 }),
-    ...plaque('yd-pv', -0.8, ['step at α, β:', 'vacuous'], { z: 0.2, h: 0.135, ink: 'gold', from: 5 }),
+    ...plaque('yd-pv', -0.56, ['step at α, β:', 'vacuous'], { z: 0.2, h: 0.135, ink: 'gold', from: 5 }),
     ...proof('yd-pf', SLATE, YARDL, { h: 0.15, froms: [0, 1, 2, 3, 3, 4, 5, 5, 5], inks: inksFor(l, T, [0, 1, 2, 3, 3, 4, 5, 5, 5]) }),
   ];
 }, (l) => [

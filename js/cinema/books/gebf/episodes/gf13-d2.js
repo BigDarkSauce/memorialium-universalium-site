@@ -100,7 +100,7 @@ const list = set('li', (l) => {
     ...kerb('lik', -4.75, -1.05, 0.75, D.cards.map((c, k) => [CX(k), String(c.idx), 'gold']), { h: 0.13, from: 1 }),
     block('lis', -0.85, 0.2, 0.5, 0.5, 0.4, { from: 4 }),
     { id: 'lis-stylus', kind: 'lathe', material: 'brass', channel: 2, pos: [-0.85, GROUND + 0.5, 0.2], profile: [[0.07, 0], [0.07, 0.05], [0.03, 0.1], [0.03, 0.62], [0.005, 0.74]], g: 60, from: 4 },
-    ...plaque('li-ps', -0.85, ['the stylus', 'in no row'], { z: 0.75, h: 0.13, ink: 'rust', from: 5 }),
+    ...plaque('li-ps', -0.46, ['the stylus', 'in no row'], { z: 0.75, h: 0.13, ink: 'rust', from: 5 }),
     ...proof('li-pf', SLATE, LIL, { h: 0.15, froms: [0, 0, 1, 1, ...D.cards.map(() => 1), 2, 4, 4], inks: inksFor(l, [0.4, 4.4, 8.4, 12.4, 16.4], [0, 0, 1, 1, ...D.cards.map(() => 1), 2, 4, 4]) }),
   ];
 }, (l) => [

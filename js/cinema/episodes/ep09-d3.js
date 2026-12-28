@@ -160,7 +160,7 @@ const scalesSet = {
       ], 0, 2),
       ...tag([
         { id: 'chips', kind: 'spheres', material: 'brass', channel: 1, points: CHIPS, radius: 0.07, g: 120, alpha: fadeIn(local, 9.6, 10.6) },
-        ...plate('anyq', 'P, ¬P  ⊢  P ∨ Q  ⊢  Q', [0, 2.75, 0], { height: 0.36, alpha: fadeIn(local, 10.8, 11.6) }),
+        ...plated('scales-anyq', plate('anyq', 'P, ¬P  ⊢  P ∨ Q  ⊢  Q', [0, 2.75, -0.35], { height: 0.36, alpha: fadeIn(local, 10.8, 11.6) })).map((q) => ({ alpha: fadeIn(local, 10.8, 11.6), ...q })),
       ], 1),
       // shot 1: the margin and the search
       ...tag([

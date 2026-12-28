@@ -11,7 +11,7 @@ export default P('rf24', 'Two viewpoints differ, and the difference is depth.',
     G('Paths and tools', A('footpath', 'the circular path of zero disparity'), A('protractor', 'reading the vergence angle'), A('bell', 'two images competing in rivalry')),
   ], [
     C('vergence', 'lighthouse', 'light', 'rf24:lighthouses',
-      ['vergence', 'two lighthouses crossing beams on a buoy', 'rf24.lighthouses', 'The lighthouses are drawn 6.5 cm apart in chalk at the end: the real baseline is tiny, which is why far vergence is hopeless.']),
+      ['vergence', 'two lighthouses crossing beams on a buoy', 'rf24.lighthouses', 'Real lighthouses stand far apart and turn on their own; eyes are yoked and only 6.5 cm apart, so the shore is drawn to the eyes\' scale, and beyond a few metres the beams run almost parallel.']),
     C('the horopter', 'lantern', 'fire', 'rf24:path',
       ['the horopter', 'lanterns on a circular path', 'rf24.path', 'A flatter dashed chalk curve is drawn beside the path: the measured horopter is not the circle.']),
     C('disparity', 'post', 'shadow', 'rf24:shadows',
