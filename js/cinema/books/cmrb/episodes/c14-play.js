@@ -148,7 +148,7 @@ export const PLAY = Object.freeze(keyed({
       camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.0, 0], 10), cam(15, [0.4, 0.6, 9.2], [0.3, 0.0, 0], 10), cam(28, [0.0, 0.7, 9.8], [0, 0.0, 0], 10)],
         [[0, [-0.6, 0.3, 0], 8.2], [13.4, [0, 1.3, -0.4], 7.6], [17.6, [0, 1.2, -0.4], 7.4], [21.8, [0, 2.75, -0.8], 7.3], [25.6, [-0.6, 0.3, 0], 8.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.0, stagger: 0.2 }, { at: 9.0, dur: 1.2, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.0, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }, { at: 25.4, dur: 1.0, stagger: 0.2 }],
-      model: { text: 'our toy: a square-law signal per cycle; winner level E/(1 + E)', right: 0.1, up: 0.1 },
+      model: { text: 'our toy: square-law signal', right: 0.31, up: -0.1 },   // between the second and third candles
     },
     {
       id: 'aqueduct', dur: 26, title: 'Locks that wait for the river',
@@ -161,7 +161,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.4, say: 'How priming weakens over many steps is left open by the author.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 1.4, 12.6], [0.0, 0.4, 0], 12.5), cam(13, [0.4, 0.9, 11.6], [0.4, -0.1, 0], 12), cam(26, [0.6, 0.6, 11.2], [0.6, -0.4, 0], 12)],
-        [[0, [3.3, -0.6, 0], 4.6], [4.8, [0.6, 0.8, 0], 6.6], [9.0, [-1.0, 0.6, 0], 8.0], [13.4, [1.6, 2.35, -0.8], 5.2], [17.8, [1.6, 0.4, -0.3], 5.4], [21.6, [-1.0, 0.6, 0], 8.0]]),
+        [[0, [3.3, -0.6, 0], 4.6], [4.8, [0.6, 0.8, 0], 6.6], [9.0, [-1.0, 0.6, 0], 8.0], [13.4, [1.6, 2.0, -0.8], 5.6], [17.8, [1.6, 0.4, -0.3], 5.4], [21.6, [-1.0, 0.6, 0], 8.0]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our model: A = B = C = 1, E = 1, J = 0.9, threshold 0.1', up: 0.86 },
     },
@@ -203,7 +203,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'After Stephen Grossberg, Conscious Mind, Resonant Brain (2021), Chapter 10; on Wikipedia, cerebral cortex and illusory contours (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Cerebral_cortex',
-  note: 'Our own words and drawings; no text or figure of the book is reproduced. Chapter 10 prints no equation: the forms are the book\'s printed shunting laws (ch02) and their reconstruction, and every number is our model\'s, computed by js/core/cmrb (laminar, boundary, shunting, c14-laminar).',
+  note: 'Our own words and drawings; no text or figure of the book is reproduced. Chapter 10 prints no equation: the forms are the book\'s printed shunting laws (ch02) and their reconstruction, and every number is our model\'s, computed by js/core/cmrb (laminar, boundary, shunting, c14-laminar). On the wax pedestals our toy is a square-law signal per cycle, and the winner keeps the analog level E/(1 + E).',
 });
 
 export const CAST = Object.freeze([

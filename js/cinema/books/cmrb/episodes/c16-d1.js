@@ -202,8 +202,8 @@ const vp2Set = set('v2', (l) => {
   ];
 }, (l, end) => [
   lab('ax', 'speed / peak against t / t(98%)', [C2.c[0], C2.c[1] + C2.h / 2 + 0.25, C2.c[2]], { tone: 'light', size: 'xs', alpha: end(1.2) }),
-  lab('toy', `thick chalk: the toy, the same for every g (SR ${f3(V.TOY_SR)})`, [C2.c[0], C2.c[1] - C2.h / 2 - 0.25, C2.c[2]], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 25.4, 25.8) }),
-  lab('full', 'blue g = 5, white 20, gold 80, red 320: the gold beads are their SR', [C2.c[0], C2.c[1] - C2.h / 2 - 0.25, C2.c[2]], { tone: 'gold', size: 'xs', alpha: end(25.8) }),
+  lab('toy', `thick chalk: the toy, the same for every g (SR ${f3(V.TOY_SR)})`, ([C2.c[0], C2.c[1] - C2.h / 2 - 0.25, C2.c[2]]).map((v, i) => v + [-0.4, -0.3, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 25.4, 25.8) }),
+  lab('full', 'blue g = 5, white 20, gold 80, red 320: the gold beads are their SR', ([C2.c[0], C2.c[1] - C2.h / 2 - 0.25, C2.c[2]]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'gold', size: 'xs', alpha: end(25.8) }),
   lab('brk', 'the ladles cannot show V\'s lag: the curves are the truth', [-2.4, FY + 3.3, 0.4], { tone: 'ember', size: 'xs', alpha: end(33.2) }),
 ]);
 
@@ -231,7 +231,7 @@ const vp3Set = set('v3', (l) => {
     ], { h: 0.13, from: 0, froms: [0, 2, 3] }),
   ];
 }, (l, end) => [
-  lab('ax', 'speed against time from the second target: chalk G from zero', [C3.c[0], C3.c[1] + C3.h / 2 + 0.25, C3.c[2]], { tone: 'light', size: 'xs', alpha: end(1.2) }),
+  lab('ax', 'speed against time from the second target: chalk G from zero', ([C3.c[0], C3.c[1] + C3.h / 2 + 0.25, C3.c[2]]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'light', size: 'xs', alpha: end(1.2) }),
   lab('on', 'gold: onsets 0.1, 0.2, 0.3, 0.5 (G = 2, 4, 6, 10 at the start)', [C3.c[0], C3.c[1] - C3.h / 2 - 0.25, C3.c[2]], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
   lab('bk', `red: the onset giving the book's 2.3, ${f2(V.BOOK_SWITCH.onset)}`, [C3.c[0], C3.c[1] - C3.h / 2 - 0.55, C3.c[2]], { tone: 'ember', size: 'xs', alpha: end(17.6) }),
   lab('mk', 'Georgopoulos, Kalaska and Massey (1981): swerves in mid-flight', [-2.4, FY + 1.3, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
@@ -268,7 +268,7 @@ const vamSet = set('vm', (l) => {
 }, (l, end) => {
   const k = trialAt(l);
   return [
-    lab('tr', l < 13.2 ? 'the same posture on both pans' : `trial ${k + 1}: D = ${V.fmtTrim(V.VAM1.D[k])}, z = ${V.fmtTrim(V.VAM1.z[k])}`, [PIV[0], PIV[1] + 0.75, 0.6], { tone: 'gold', size: 'sm', alpha: end(4.8) }),
+    lab('tr', l < 13.2 ? 'the same posture on both pans' : `trial ${k + 1}: D = ${V.fmtTrim(V.VAM1.D[k])}, z = ${V.fmtTrim(V.VAM1.z[k])}`, ([PIV[0], PIV[1] + 0.75, 0.6]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'gold', size: 'sm', alpha: end(4.8) }),
     lab('erg', 'ERG+ babbles a posture; ERG− rebounds and opens Now Print', [PIV[0], PIV[1] + 1.2, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
     lab('brk', 'no smith: the tilt itself files · one balance for every pairing of coordinates', [PIV[0], PIV[1] + 1.2, 0.2], { tone: 'ember', size: 'xs', alpha: end(25.8) }),
   ];

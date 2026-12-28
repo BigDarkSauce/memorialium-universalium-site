@@ -85,10 +85,10 @@ const sieveSet = set('hs', (l) => {
   const k = stepOf(l, SV_STARTS); const sc = SCORES[k];
   return [
     lab('ax', 'log frequency (Hz) →', [fx(1400) - 0.4, TRAY_Y + 0.25, 0.4], { tone: 'dim', size: 'xs', alpha: end(1.2) }),
-    lab('sc', `scores: ${V.CANDS.map((p, i) => `${p}: ${f2(sc[i])}`).join(' · ')}`, [0, TRAY_Y - 0.6, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 17.4, 18.0, 30.0, 30.4) }),
+    lab('sc', `scores: ${V.CANDS.map((p, i) => `${p}: ${f2(sc[i])}`).join(' · ')}`, ([0, TRAY_Y - 0.6, 0.4]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 17.4, 18.0, 30.0, 30.4) }),
     lab('mf', 'no bead at 220, yet the 220 sieve still wins: the missing fundamental', [0, TRAY_Y + 0.35, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 22.4, 23.0, 25.4, 25.8) }),
     lab('ps', `no component at ${f1(V.DEBOER.pitch)} or at 100 Hz`, [fx(1120), TRAY_Y + 0.4, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 26.6, 27.2, 29.4, 29.8) }),
-    lab('brk', 'an iron lid clamps the learned template: ART, not brass', [0, TRAY_Y - 0.6, 0.4], { tone: 'ember', size: 'xs', alpha: end(30.6) }),
+    lab('brk', 'an iron lid clamps the learned template: ART, not brass', ([0, TRAY_Y - 0.6, 0.4]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'ember', size: 'xs', alpha: end(30.6) }),
   ];
 });
 

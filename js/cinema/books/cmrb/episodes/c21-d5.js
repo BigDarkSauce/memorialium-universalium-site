@@ -176,7 +176,7 @@ const rivers = set('ts', (l) => {
   ], { h: 0.15, froms: [3, 3, 4], from: 3 }));
   return out;
 }, (l, end) => [
-  lab('town', 'the town uses both mills: what happened, and where', [1.85, 0.4, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
+  lab('town', 'the town uses both mills: what happened, and where', [1.85, 0.1, 1], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.4, 13.0) }),
   lab('brk', 'rivers flow one way; these projections run both ways', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 

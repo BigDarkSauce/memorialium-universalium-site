@@ -132,7 +132,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: phonedAt([at(0, [0.3, 1.6, 9.6], [0.1, 0.0, 0], 10), at(4, [0.0, 5.4, 7.6], [0.0, -1.2, -0.6], 10), at(20, [0.8, 5.0, 7.8], [0.2, -1.2, -0.6], 10), at(40, [0.0, 5.4, 7.6], [0.0, -1.2, -0.6], 10)], [[0, [0.2, -1.2, 0.8], 5.6], [9.0, [0.0, 0.5, -3.0], 6.6], [13.4, [0.0, -0.6, 0.8], 5.6], [26.4, [0.6, -0.4, 0.5], 6.0], [30.6, [0.0, 0.5, -3.0], 6.6], [34.8, [0.2, -0.4, 0.8], 5.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.6, dur: 1.2, stagger: 0.3 }, { at: 17.9, dur: 1.0, stagger: 0.2 }, { at: 20.0, dur: 1.0, stagger: 0.2 }, { at: 22.4, dur: 1.0, stagger: 0.2 }, { at: 26.6, dur: 1.2, stagger: 0.3 }, { at: 34.9, dur: 1.2, stagger: 0.3 }],
-      model: { text: 'our widths 20° and 10°, obstacle 0.6', up: 0.86 },
+      model: { text: 'our widths 20° and 10°, obstacle 0.6', right: 0.1, up: 0.92 },
       hold: { at: 39.0, id: 'snow-and-sand' },
     },
     {

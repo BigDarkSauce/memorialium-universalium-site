@@ -227,7 +227,7 @@ const ged3 = set('g3', (l) => {
     ...plaqueOn('g3-p', [0, -0.15, -1.2], 'nonspecific arousal', { h: 0.2, from: 1 }),
   ];
 }, (l, end) => [
-  lab('one', 'only the camera whose subject is present opens fully', [1.8, -0.35, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 5.6, 6.2, 12.4, 12.8) }),
+  lab('one', 'only the camera whose subject is present opens fully', [1.8, -0.65, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 5.6, 6.2, 12.4, 12.8) }),
   lab('q', 'recall: no US, so who rings?', [0, 1.4, 0.4], { tone: 'light', size: 'sm', alpha: win(l, 13.2, 13.8, 16.8, 17.2) }),
   lab('brk', 'a photograph is taken once; an outstar averages over trials', [0, 1.4, 0.4], { tone: 'dim', size: 'xs', alpha: end(17.4) }),
 ]);

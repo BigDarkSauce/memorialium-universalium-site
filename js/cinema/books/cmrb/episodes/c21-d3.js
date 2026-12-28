@@ -159,7 +159,7 @@ const windows = set('sw', (l) => {
   ], { h: 0.18, from: 4 }));
   return out;
 }, (l, end) => [
-  lab('ex', 'gold: the stretch of path each cell samples, in cm', [0, -0.4, 2.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.4, 13.0) }),
+  lab('ex', 'gold: the stretch of path each cell samples, in cm', [0, -1, 2.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.4, 13.0) }),
   lab('brk', 'hourglasses are passive; real cells compete, and competition picks each scale', [0, -1.3, 2.3], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 

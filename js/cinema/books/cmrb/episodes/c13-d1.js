@@ -117,7 +117,7 @@ const svSet = ownSet('sv', (l) => {
   const sel = Math.round(handAt(l)); const s = SIGMAS[sel];
   return [
     lab('sel', `glass σ = ${s}°: toy width ${f1(V.H.pooledWidth(s, V.SPREAD))}°`, [LX(sel) - 1.0, LY + 0.95, 1.2], { tone: 'gold', size: 'xs', alpha: spans(l, [13.4, 17.8], [33.6, Infinity]) }),
-    lab('bk', 'rust beads: the book\'s curve, read by eye (52, 61, 77)', [WALL[0], WALL[1] - WH / 2 - 0.25, WALL[2] + 0.3], { tone: 'ember', size: 'xs', alpha: spans(l, [17.8, 30.0]) }),
+    lab('bk', 'rust beads: the book\'s curve, read by eye (52, 61, 77)', ([WALL[0], WALL[1] - WH / 2 - 0.25, WALL[2] + 0.3]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'ember', size: 'xs', alpha: spans(l, [17.8, 30.0]) }),
     lab('pears', 'Figures 9.12-9.13: one cartoon, two fixations; five fixations on three pears', [-2.4, FY + 2.4, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.6, 9.0) }),
     lab('para', 'heading is where the focus lies: pure invariance would erase it', [-2.4, FY + 2.4, 1.0], { tone: 'dim', size: 'xs', alpha: win(l, 9.2, 9.8, 13.0, 13.4) }),
     lab('g', 'gold: invariance · brass: heading sensitivity (the book\'s panels)', [WALL[0] + WW / 2 + 0.6, FY + 2.3, -0.4], { tone: 'light', size: 'xs', alpha: spans(l, [30.0, 33.6]) }),

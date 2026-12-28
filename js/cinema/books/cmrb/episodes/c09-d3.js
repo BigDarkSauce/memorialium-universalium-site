@@ -394,7 +394,7 @@ const g3Set = set('g3', (l) => [
   lab('a', 'category A', [-4.2, 1.5, 0.2], { tone: 'gold', size: 'xs', alpha: end(1.0) }),
   lab('b', 'category B', [-4.2, 0.55, 0.2], { tone: 'gold', size: 'xs', alpha: end(1.2) }),
   lab('p', 'prototypes 1111 and 0000: imposed, not learned', [-1.5, -0.75, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
-  lab('h', 'either way far below 3: a hard task', [-2.6, -0.75, 0.4], { tone: 'light', size: 'xs', alpha: end(21.6) }),
+  lab('h', 'either way far below 3: a hard task', [-2.6, -0.45, 0.4], { tone: 'light', size: 'xs', alpha: end(21.6) }),
 ]);
 
 const g4Set = set('g4', (l) => [

@@ -68,7 +68,7 @@ export const PLAY = phonedPlay(PHONE, {
       ],
       camera: [cam(1.6, [0.0, 1.8, 9.2], [0, -0.4, -0.4], 10.5), cam(12, [0.3, 2.0, 8.8], [0.2, -0.4, -0.4], 10.5), cam(24, [0.0, 2.0, 9.4], [0, -0.4, -0.4], 10.5)],
       shots: shots(5),
-      model: { text: 'our coincidence maps; the comparisons are the book\'s', up: 0.86 },
+      model: { text: 'our coincidence maps; the comparisons are the book\'s', right: 0.1, up: 0.4 },
     },
     {
       id: 'intrinsic-theta', dur: 26, title: 'A press that inks, then prints',

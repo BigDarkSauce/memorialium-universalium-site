@@ -156,7 +156,7 @@ const hourglasses = set('hg', (l) => {
   return out;
 }, (l, end) => [
   lab('soft', 'large glasses end late, with a soft, spread end', [-3.6, 1.0, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
-  lab('nb', 'faster: earlier and higher (Nowak, Berger 1992)', [-2.2, 1.0, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.6, 14.2, 16.6, 17.2) }),
+  lab('nb', 'faster: earlier and higher (Nowak, Berger 1992)', [-2.2, 1.6, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.6, 14.2, 16.6, 17.2) }),
   lab('mac', 'time cells tile the delay (MacDonald 2011)', [-2.2, 2.45, 0.2], { tone: 'gold', size: 'xs', alpha: end(30.2) }),
   lab('brk', 'cells rise and fall; hourglasses show timing', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: win(l, 26.2, 26.8, 29.6, 30.0) }),
 ]);

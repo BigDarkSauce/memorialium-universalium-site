@@ -172,7 +172,7 @@ const zenoScene = set('zn', (l) => {
   ], { h: 0.18, from: 4 }));
   return out;
 }, (l, end) => [
-  lab('pp', 'the stones crowd until the eye cannot part them', [1.6, -0.5, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 13.6, 14.2, 16.8, 17.4) }),
+  lab('pp', 'the stones crowd until the eye cannot part them', [1.6, -0.2, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 13.6, 14.2, 16.8, 17.4) }),
   lab('brk', 'stones are finite in number; the series is not, and only its limit is 1', [0.0, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(21.0) }),
 ]);
 

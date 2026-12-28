@@ -132,9 +132,9 @@ const dotSet = set('dp', (l) => {
     ...V.ZV.map((z, j) => lab(`z${j}`, `z${j + 1} = ${vec(j === 0 ? z1 : z, 3)}`, [VX[j] - 0.8, VB + 0.95 + (j === 1 ? 0.5 : 0), 0.3], { tone: 'gold', size: 'xs', alpha: end(1.4 + 0.3 * j) })),
     lab('T1', `T₁ = ${f3(T1)} · cos θ₁ = ${f3(cos)}`, [VX[0] - 0.8, VB + 0.6, 0.3], { tone: 'gold', size: 'xs', alpha: end(13.4) }),
     lab('T', `T₂ = ${f2(V.CHOICE.T[1])} · T₃ = ${f2(V.CHOICE.T[2])}`, [VX[2] - 0.8, VB + 0.6, 0.3], { tone: 'light', size: 'xs', alpha: end(13.6) }),
-    lab('rand', 'untuned weights: tiny inputs, chance winners', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: win(l, 26.2, 26.8, 29.0, 29.4) }),
-    lab('brk', 'real vectors are long; a network picks, not wind', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: win(l, 8.9, 9.5, 12.6, 13.0) }),
-    lab('drift', 'the next dive: a dune walking off its first marker', [0, 2.75, 0], { tone: 'dim', size: 'xs', alpha: end(29.8) }),
+    lab('rand', 'untuned weights: tiny inputs, chance winners', [0, 3.05, 0], { tone: 'dim', size: 'xs', alpha: win(l, 26.2, 26.8, 29.0, 29.4) }),
+    lab('brk', 'real vectors are long; a network picks, not wind', [0, 3.05, 0], { tone: 'dim', size: 'xs', alpha: win(l, 8.9, 9.5, 12.6, 13.0) }),
+    lab('drift', 'the next dive: a dune walking off its first marker', [0, 3.35, 0], { tone: 'dim', size: 'xs', alpha: end(29.8) }),
   ];
 });
 

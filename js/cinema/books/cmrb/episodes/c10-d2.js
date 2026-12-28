@@ -50,7 +50,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phonedAt([cam(1.6, [0.0, 1.2, 9.4], [0, 0.3, 0], 10), cam(16, [0.0, 1.0, 9.0], [0, 0.3, 0], 10), cam(32, [0.3, 1.2, 9.4], [0.3, 0.3, 0], 10)], [[0.0, [-2.75, -0.9, 0.0], 3.4], [6.0, [-1.6, 1.4, -1.2], 4.2], [10.4, [0.2, -0.2, -0.4], 4.4], [19.2, [1.6, 1.4, -1.2], 6.2], [27.8, [0.64, -0.9, 0.0], 3.4]]),
       shots: [S3, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 18.2, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }, { at: 27.2, dur: 1.0, stagger: 0.2 }],
-      model: { text: 'our merging distance w = 3 mm; M0 = 8, E2 = 0.75 (illustrative)', up: 0.86 },
+      model: { text: 'our merging distance w = 3 mm; M0 = 8, E2 = 0.75 (illustrative)', right: 0.1, up: 0.7 },
     },
     {
       id: 'change-blindness', dur: 30, title: 'A cup of water over a flickering courtyard',

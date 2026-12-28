@@ -314,7 +314,7 @@ const gated3 = set('g3', (l) => {
   ], { h: 0.14, froms: [2, 2, 3, 4, 5, 5], from: 2 }));
   return out;
 }, (l, end) => [
-  lab('arch', 'a gold arch: little at the ends, most near 0.1 s', [-2.2, 1.85, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.4, 13.0) }),
+  lab('arch', 'a gold arch: little at the ends, most near 0.1 s', [-2.2, 2.15, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.4, 13.0) }),
   lab('lip', 'the lip\'s steepness sets which delays learn', [-2.2, 1.85, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
   lab('brk', 'our values steepen the fall; we claim the shape', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);

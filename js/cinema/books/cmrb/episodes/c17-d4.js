@@ -206,7 +206,7 @@ const factor = set('fo', (l) => {
   ], { h: 0.17, from: 4 }));
   return out;
 }, (l, end) => [
-  lab('st', 'the stress pattern can be swapped after one hearing', [-2.1, 1.35, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
+  lab('st', 'the stress pattern can be swapped after one hearing', [-2.1, 1.65, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
   lab('brk', 'a music box\'s parts never interact; the brain\'s stores shape each other while storing', [-1.0, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 

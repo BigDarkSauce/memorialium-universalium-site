@@ -101,7 +101,7 @@ const multi = set('ms', (l) => {
 }, (l, end) => [
   lab('pool', 'complex cells pool opposite polarities: the reversing outline stays continuous', [EGG[0], EGG[1] + 1.4, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 8.8, 9.2) }),
   lab('dome', 'the puddles together: a dome', [EGG[0], EGG[1] + 1.6, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 22.0, 22.4) }),
-  lab('grat', 'reuse the low frequency as the high one beside an even lower one: now it looks nearer', [0, FLOOR_Y + 0.35, 1.4], { tone: 'light', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
+  lab('grat', 'reuse the low frequency as the high one beside an even lower one: now it looks nearer', ([0, FLOOR_Y + 0.35, 1.4]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
   lab('brk', 'the analogy breaks: rings are drawn concentric for clarity; real boundary webs are oriented and overlap', [0, FLOOR_Y - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(27.2) }),
 ]);
 
@@ -166,7 +166,7 @@ const kk = set('kk', (l) => {
 }, (l, end) => [
   lab('frame', 'fused vertical lines frame both figures', [-1.2, LOOM_Y + 1.5, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),
   lab('swap', 'fine threads take turns in patches: one orientation wins over a region by bipole grouping', [-1.2, LOOM_Y - 1.55, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 14.0, 14.6, 21.8, 22.2) }),
-  lab('seam', 'seams at the corners: end cuts grouping into a square', [-1.2, LOOM_Y + 1.5, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 26.4, 26.8) }),
+  lab('seam', 'seams at the corners: end cuts grouping into a square', ([-1.2, LOOM_Y + 1.5, 0.4]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 26.4, 26.8) }),
   lab('brk', 'the analogy breaks: in the percept the fine lines take turns over seconds; they are never physically on top', [0, FLOOR_Y - 0.25, 1.2], { tone: 'dim', size: 'xs', alpha: end(27.2) }),
 ]);
 

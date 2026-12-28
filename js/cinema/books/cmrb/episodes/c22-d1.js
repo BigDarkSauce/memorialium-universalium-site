@@ -123,7 +123,7 @@ const values = set('vr', (l) => {
   lab('xf', 'excitor: fear (gold)', [-3.6, -0.55, 1.2], { tone: 'light', size: 'xs', alpha: end(13.4) }),
   lab('ir', 'inhibitor: relief (glass)', [3.4, -0.55, 1.2], { tone: 'light', size: 'xs', alpha: end(13.6) }),
   lab('ad', 'advertising rides conditioned reinforcers', [0, 3.0, 0], { tone: 'light', size: 'xs', alpha: win(l, 21.6, 22.2, 25.2, 25.6) }),
-  lab('me', 'relaxation answers fear; the author calls his own work relief-driven (testimony, not model)', [0, 3.0, 0], { tone: 'light', size: 'xs', alpha: end(25.8) }),
+  lab('me', 'relaxation answers fear; the author calls his own work relief-driven (testimony, not model)', [0, 3.3, 0], { tone: 'light', size: 'xs', alpha: end(25.8) }),
   lab('brk', 'a bias in mechanisms, not a proof about morals', [0.5, -1.4, 1.4], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
 ]);
 

@@ -125,7 +125,7 @@ const pie = set('pi', (l) => {
 
 // ---- the theatre: derive-1, derive-2, derive-3 ------------------------------------------------------------------------------
 const BOARD = [2.7, 0.15, 0];
-const rowLabels = (occ, end, from = 1.4) => occ.map((v, i) => lab(`r${i}`, `x${'₀₁₂₃₄₅₆₇₈₉'[i + 1]} = ${f(v)}`, [seatX(SEATS - 1) + 0.1, rowY(i) + 0.55, rowZ(i)], { tone: 'gold', size: 'xs', alpha: end(from) }));
+const rowLabels = (occ, end, from = 1.4) => occ.map((v, i) => lab(`r${i}`, `x${'₀₁₂₃₄₅₆₇₈₉'[i + 1]} = ${f(v)}`, [seatX(SEATS - 1) + 0.1, rowY(i) + 0.55 + (i === 2 ? 0.3 : 0), rowZ(i)], { tone: 'gold', size: 'xs', alpha: end(from) }));
 const crowdLabel = (I, end) => lab('I', `crowd I = ${I < 10 ? f(I, 1) : Math.round(I)}  ·  θ = 0.5, 0.3, 0.2`, [-2.9, 2.05, 0], { tone: 'light', size: 'sm', alpha: end(1.0) });
 
 /** Total crowd of derive-1 at scene time l: 1, then a hundredfold. */
@@ -186,7 +186,7 @@ const derive3 = set('d3', (l) => {
     lab('usher', 'no usher: a leaving rate x·Jᵢ, set by the other crowds', [BACK_X + 0.3, rowY(2) + 1.15, rowZ(2)], { tone: 'ember', size: 'xs', alpha: win(l, 1.4, 2.0, 11.2, 11.8) }),
     lab('tot', `total ${f(eq.total)} < B  ·  settles in 1/(A + I) = ${f(1 / eq.rate)}`, [BOARD[0], -1.7, 0.2], { tone: 'gold', size: 'xs', alpha: end(16.4) }),
     lab('un', `uncoupled at I = 100 it was ${un.map((v) => f(v)).join('  ')}`, [BOARD[0], -2.05, 0.2], { tone: 'light', size: 'xs', alpha: end(24.0) }),
-    lab('slip', 'the book\'s prose drops this B; its figure keeps it', [BOARD[0] + 1.2, -0.75, 0.3], { tone: 'dim', size: 'xs', alpha: win(l, 16.4, 17.0, 23.0, 23.4) }),
+    lab('slip', 'the book\'s prose drops this B; its figure keeps it', [BOARD[0] + 1.2, -1.05, 0.3], { tone: 'dim', size: 'xs', alpha: win(l, 16.4, 17.0, 23.0, 23.4) }),
   ];
 });
 

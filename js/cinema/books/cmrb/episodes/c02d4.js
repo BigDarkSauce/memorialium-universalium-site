@@ -143,7 +143,7 @@ const pearl = set('em', (l) => {
   return out;
 }, (l, end) => [
   lab('core', 'the earlier model', [PC[0], PC[1] + 0.05, 0.9], { tone: 'gold', size: 'xs', alpha: end(1.2) }),
-  lab('layer', 'the new model, around it', [PC[0], PC[1] + 1.1, 0], { tone: 'light', size: 'xs', alpha: end(10.6) }),
+  lab('layer', 'the new model, around it', [PC[0], PC[1] + 1.7, 0], { tone: 'light', size: 'xs', alpha: end(10.6) }),
   lab('bohr', 'Bohr · Einstein: old laws as limits of new', [PC[0], -1.6, 0.4], { tone: 'dim', size: 'xs', alpha: win(l, 5.2, 5.8, 9, 9.6) }),
 ]);
 

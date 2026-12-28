@@ -96,7 +96,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 22.4, say: 'ARTSCAN couples Where-stream attention with What-stream invariant learning.', concept: 'ARTSCAN' },
         { at: 25.4, say: 'Random saccades would mix objects; the eyes must stay on one.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 2.2, 9.2], [0, 0.0, 0], 9.5), cam(14, [0.0, 2.6, 8.8], [0, 0.0, 0], 9.5), cam(28, [0.4, 2.2, 9.2], [0.2, 0.1, 0], 9.5)], [[0.0, [0.0, -0.5, -0.3], 7.4], [14.6, [0.0, 1.3, -1.2], 4.6], [22.4, [0.0, -0.4, -0.3], 7.4]]),
+      camera: phonedAt([cam(1.6, [0.0, 2.2, 9.2], [0, 0.0, 0], 9.5), cam(14, [0.0, 2.6, 8.8], [0, 0.0, 0], 9.5), cam(28, [0.4, 2.2, 9.2], [0.2, 0.1, 0], 9.5)], [[0.0, [0.0, -0.5, -0.3], 7.4], [14.6, [0.0, 1.0, -1.2], 5.0], [22.4, [0.0, -0.4, -0.3], 7.4]]),
       shots: [S3, { at: 5.0, dur: 1.2, stagger: 0.3 }, { at: 13.8, dur: 1.2, stagger: 0.3 }, { at: 18.2, dur: 1.2, stagger: 0.3 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our ARTSCAN event logic, after Figs 6.3 and 6.14', up: 0.86 },
     },

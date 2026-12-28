@@ -80,7 +80,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [TOPCAM(1.6, 0.6), TOPCAM(14), TOPCAM(28, 0.3)],
       shots: shots(6),
-      model: { text: 'lattices of stripe spacing 20 and 35 cm; the phases are ours', up: 0.86 },
+      model: { text: 'lattices of stripe spacing 20 and 35 cm; the phases are ours', right: 0.75, up: 0.86 },
     },
     {
       id: 'ring-track', dur: 30, title: 'A bead on a ring',

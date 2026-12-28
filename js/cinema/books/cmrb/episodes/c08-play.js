@@ -85,7 +85,7 @@ export const PLAY = Object.freeze(keyed({
       camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 9.5), cam(16, [0.0, 0.8, 9.2], [0, 0.0, 0], 9.5), cam(32, [0.3, 1.0, 9.6], [0.2, 0.1, 0], 9.5)],
         [[0, [-2.05, -0.4, 0], 4.2], [18.0, [1.95, -0.4, 0], 4.2], [22.4, [-2.05, -0.4, 0], 4.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 5.0, dur: 1.0, stagger: 0.2 }, { at: 9.4, dur: 1.0, stagger: 0.2 }, { at: 13.8, dur: 1.0, stagger: 0.2 }, { at: 22.6, dur: 1.0, stagger: 0.2 }],
-      model: { text: 'counting rule: A = 0.5, B = C = 1; our eight features', up: 0.86 },
+      model: { text: 'counting rule: A = 0.5, B = C = 1; our eight features', right: 0.1, up: 0.7 },
       hold: { at: 29.4, id: 'prototype' },
     },
     {

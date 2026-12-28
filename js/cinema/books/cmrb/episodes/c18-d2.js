@@ -187,7 +187,7 @@ const habit2 = set('h2', (l) => {
   return [
     lab('v', `S = ${S}:  y* = ${f3(g.y)},  T* = ${f3(g.T)}`, [2.5, 2.35, 0.3], { tone: 'gold', size: 'sm', alpha: end(1.4) }),
     lab('fall', 'more use, less store', [CX, 0.4, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 21.0, 21.4) }),
-    lab('rise', 'yet a faster wheel', [WX, 0.05, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 13.8, 14.4, 21.0, 21.4) }),
+    lab('rise', 'yet a faster wheel', ([WX, 0.05, 0.6]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 13.8, 14.4, 21.0, 21.4) }),
     lab('lim', `S = 1000: T* = ${f3(V.GATE_T[3].T)}, just under AB = 1`, [2.5, 2.8, 0.3], { tone: 'light', size: 'xs', alpha: end(25.8) }),
   ];
 });

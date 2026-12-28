@@ -39,8 +39,8 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Close inducers: contours in V1 and V2. Wide ones: only in V2.' },
         { at: 25.6, say: 'Sieves sort by size; cortex groups by orientation, recurrently.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 2.8, 9.0], [0, 0.4, 0], 10.5), cam(15, [0.4, 2.6, 8.8], [0.2, 0.4, 0], 10.5), cam(30, [0.0, 2.8, 9.2], [0, 0.4, 0], 10.5)],
-        [[0, [0, 0.0, 0], 8.6], [13.4, [0, 2.3, -1.6], 6.0], [21.6, [0, 0.0, 0], 8.6]]),
+      camera: phonedAt([cam(0, [0.0, 2.7, 9.4], [0, 0.3, 0], 10.5), cam(15, [0.4, 2.5, 9.2], [0.2, 0.3, 0], 10.5), cam(30, [0.0, 2.7, 9.6], [0, 0.3, 0], 10.5)],
+        [[0, [0, 0.0, 0], 8.6], [13.4, [0, 1.95, -1.6], 6.3], [21.6, [0, 0.0, 0], 8.6]]),
       shots: shots(7),
       model: { text: 'our toy: reach λ = 1 (V1) and 3 (V2), w = v = 1, a = 0.1, threshold 0.3', up: 0.86 },
     },
@@ -87,9 +87,9 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'LAMINART, 1999, came before the data, 2001. Next: 3D LAMINART.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 5.6, 6.0], [0, -0.6, 0], 10), cam(15, [0.4, 4.8, 6.4], [0.2, -0.6, 0], 10), cam(30, [0.0, 3.4, 8.4], [0, -0.3, 0], 10)],
-        [[0, [0, -0.8, 0], 7.6], [13.4, [0, 1.9, -3.4], 6.8], [17.6, [0.6, -0.2, -0.6], 7.2], [21.6, [0, -0.8, 0], 7.6], [26.0, [0.1, 0.6, -2.5], 4.4]]),
+        [[0, [0, -0.8, 0], 7.6], [13.4, [0, 1.5, -3.4], 7.6], [17.6, [0.6, -0.65, -0.6], 7.2], [21.6, [0, -0.8, 0], 7.6], [26.0, [0.1, -0.1, -2.5], 5.2]]),
       shots: shots(7),
-      model: { text: 'our toy: 20 aligned dots per path, slow rate 0.05 a night, fast rate 1', up: 0.86 },
+      model: { text: 'our toy: 20 aligned dots per path, slow rate 0.05 a night, fast rate 1', right: 0.1, up: 0.6 },
     },
   ],
 });
@@ -147,7 +147,7 @@ const selfSimilar = set('sm', (l) => {
   return [
     lab('io', 'LGN → V1 4, 6 · V1 2/3 → V2 4, 6', [0, 2.0, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.4, 9.0) }),
     lab('gap', `half-gap ${d}: V1 ${f3(gapNet(d, { lambda: 1 }).u)}, V2 ${f3(gapNet(d, { lambda: 3 }).u)}`, [3.0, 0.0, 1.3], { tone: 'gold', size: 'xs', alpha: k >= 3 && k < 6 ? end(13.6) : 0 }),
-    lab('dat', 'Grosof, Shapley, Hawken 1993 · von der Heydt 1984 · simulated with Ross and Mingolla 1997', [0, -0.9, 1], { tone: 'dim', size: 'xs', alpha: win(l, 22.0, 22.6, 25.4, 26.0) }),
+    lab('dat', 'Grosof, Shapley, Hawken 1993 · von der Heydt 1984 · simulated with Ross and Mingolla 1997', [1.6, 0.06, 1], { tone: 'dim', size: 'xs', alpha: win(l, 22.0, 22.6, 25.4, 26.0) }),
     lab('brk', 'an oblique pair bridges on neither sieve: grouping is orientation-specific and recurrent', [0, -0.9, 1], { tone: 'dim', size: 'xs', alpha: end(26.0) }),
   ];
 });

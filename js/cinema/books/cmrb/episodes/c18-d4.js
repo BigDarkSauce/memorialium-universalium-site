@@ -206,10 +206,10 @@ const lifelong = set('ll', (l) => {
   ];
 }, (l, end) => [
   lab('ceil', 'every synapse has a ceiling', [3.0, -0.6, 0.6], { tone: 'ember', size: 'xs', alpha: win(l, 1.0, 1.6, 12.6, 13.0) }),
-  lab('bp', 'back-propagating spike: read-in after competition', [0, 0.45, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 21.6, 22.2, 25.4, 25.8) }),
+  lab('bp', 'back-propagating spike: read-in after competition', [0, 1.05, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 21.6, 22.2, 25.4, 25.8) }),
   lab('ms', 'Markram 1995, 1997; Magee and Johnston 1997', [0, -1.6, 1.0], { tone: 'light', size: 'xs', alpha: win(l, 21.8, 22.4, 25.4, 25.8) }),
   lab('brk', 'scribes understand; READ only subtracts and normalises', [0, -1.6, 1.0], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
-  lab('mice', 'the book says rats; the 2009 paper reports mice', [0, 0.45, 0.5], { tone: 'light', size: 'xs', alpha: end(26.0) }),
+  lab('mice', 'the book says rats; the 2009 paper reports mice', [0, 0.75, 0.5], { tone: 'light', size: 'xs', alpha: end(26.0) }),
 ]);
 
 export function makeEpisode({ glyph, n } = {}) {

@@ -122,7 +122,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: phonedAt([cam(1.6, [0.0, 0.6, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 0.7, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 0.7, 9.8], [0, 0.1, 0], 10.5)], [[0, [0, 0.2, 0], 10], [4.6, [-3.75, -0.7, 0], 3.4], [8.8, [-0.15, -0.8, 0], 3.6], [13.0, [3.5, -0.5, -0.2], 3.4], [17.2, [0, 2.15, -0.7], 4.6], [21.4, [0, 2.15, -0.7], 4.8]]),
       shots: early(6, 3),
-      model: { text: 'STM A = B = 1, inputs 2, 4, 8; MTM our case I = 0.5, J = 1; LTM rate 1 for 2 units', up: 0.86 },
+      model: { text: 'STM A = B = 1, inputs 2, 4, 8; MTM our case I = 0.5, J = 1; LTM rate 1 for 2 units', right: 0.1, up: 0.7 },
     },
     {
       id: 'staircase', dur: 30, title: 'A staircase through the palace',

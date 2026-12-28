@@ -60,12 +60,12 @@ const facadesSet = set('fa', (l) => {
 }, (l, end) => [
   lab('neon', 'red stops at the illusory circle', [FRONT_X[1], FLOOR_Y + 2.55, 0.3], { tone: 'ember', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
   lab('cond', 'only if black/white contrast > red/white', [FRONT_X[1], FLOOR_Y + 1.2, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.6, 6.2, 8.4, 8.8) }),
-  lab('cable', 'cables: long-range cooperation', [0, TOP + 0.45, 0.2], { tone: 'thread', size: 'xs', alpha: win(l, 9.6, 10.2, 17.0, 17.4) }),
+  lab('cable', 'cables: long-range cooperation', ([0, TOP + 0.45, 0.2]).map((v, i) => v + [0.8, -0.6, 0][i]), { tone: 'thread', size: 'xs', alpha: win(l, 9.6, 10.2, 17.0, 17.4) }),
   lab('bags', 'sandbags: short-range competition', [-2.2, FLOOR_Y + 0.55, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 10.0, 10.6, 17.0, 17.4) }),
   lab('leak', 'without them, colour leaks from every line end', [0, 2.85, 0], { tone: 'dim', size: 'xs', alpha: win(l, 10.8, 11.4, 12.6, 13.0) }),
-  lab('bcs', 'BCS: boundaries, invisible', [FRONT_X[0], FLOOR_Y + 0.25, -1.2], { tone: 'gold', size: 'sm', alpha: win(l, 13.2, 13.8, 21.0, 21.4) }),
+  lab('bcs', 'BCS: boundaries, invisible', ([FRONT_X[0], FLOOR_Y + 0.25, -1.2]).map((v, i) => v + [0.4, 0, 0][i]), { tone: 'gold', size: 'sm', alpha: win(l, 13.2, 13.8, 21.0, 21.4) }),
   lab('fcs', 'FCS: filled-in surfaces, seen', [FRONT_X[3], FLOOR_Y + 0.25, 0.3], { tone: 'light', size: 'sm', alpha: win(l, 13.6, 14.2, 21.0, 21.4) }),
-  lab('blobs', 'V1: oriented cells in interblobs, colour cells in blobs', [0, 2.85, 0], { tone: 'dim', size: 'xs', alpha: win(l, 14.6, 15.2, 20.8, 21.2) }),
+  lab('blobs', 'V1: oriented cells in interblobs, colour cells in blobs', [-0.8, 2.85, 0], { tone: 'dim', size: 'xs', alpha: win(l, 14.6, 15.2, 20.8, 21.2) }),
   lab('brk', 'a film set is built to fool; percepts usually fit the world', [0, 2.85, 0], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 

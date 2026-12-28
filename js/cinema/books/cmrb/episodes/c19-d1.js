@@ -23,8 +23,8 @@ const FY = FLOOR_Y;
 
 /** What a phone shows per caption (c17-kit phonePlan): 'w' the whole set, every word whole; 's' the slate alone, legible; or a named frame. */
 const PHONE = {
-  'desirability-selective': { w: [[0.8, -0.6, -0.6], 9.2], S: [[0, 1.25, -2.2], 4.3], plan: ['w', 'w', 's', 'w', 's', 'w', 'w'] },
-  'motivator-amygdala': { w: [[1.04, -0.4, -0.4], 9.0], S: [[-0.6, 1.45, -2.4], 4.7], plan: ['w', 'w', 'w', 'w', 's', 'w', 'w', 's'] },
+  'desirability-selective': { w: [[0.8, -0.6, -0.6], 9.2], S: [[0, 0.95, -2.2], 4.7], plan: ['w', 'w', 's', 'w', 's', 'w', 'w'] },
+  'motivator-amygdala': { w: [[1.04, -0.4, -0.4], 9.0], S: [[-0.6, 0.7, -2.4], 5.6], plan: ['w', 'w', 'w', 'w', 's', 'w', 'w', 's'] },
   'learning-value': { w: [[0.84, -0.3, -0.4], 9.2], S: [[3.1, 0.75, -1.2], 4.8], plan: ['w', 's', 's', 'w', 's', 's', 'w', 'w'] },
 };
 export const PLAY = phonedPlay(PHONE, {
@@ -121,7 +121,7 @@ const desirability = set('ds', (l) => {
   lab('sign', 'the signpost swings toward food 2', [0, FY + 1.6, 1.2], { tone: 'gold', size: 'xs', alpha: win(l, 14.2, 14.8, 17.6, 18.0) }),
   lab('fef', 'choice read where the eyes are sent: the frontal eye field', ([0, FY + 1.6, 1.2]).map((v, i) => v + [0, 1.2, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
   lab('shut', 'the office is shuttered: the signpost stays where it was', ([0, FY + 1.6, 1.2]).map((v, i) => v + [0, 1.2, 0][i]), { tone: 'ember', size: 'xs', alpha: end(27.4) }),
-  lab('brk', 'the analogy breaks: the lamp stands for many drive signals on hypothalamic cells, not one light', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
+  lab('brk', 'the analogy breaks: the lamp stands for many drive signals on hypothalamic cells, not one light', ([0, FY - 0.25, 1.4]).map((v, i) => v + [0, 2, 0][i]), { tone: 'dim', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
 ]);
 
 // =============================================== motivator-amygdala ==========================================================
@@ -167,7 +167,7 @@ const motivator = set('ma', (l) => {
   lab('surp', 'a ship nobody expected: the bell rings', [1.6, FY + 2.75, 0], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
   lab('tide', 'the tide clock silences the bell for ships due at their hour', [2.6, FY + 1.8, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
   lab('comp', 'complementary: one follows expectations, the other learns from their failures', [0, FY + 2.75, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 27.2, 27.8, 30.2, 30.6) }),
-  lab('brk', 'the analogy breaks: the bell is graded firing, and the clock a population of timed cells (chapter 15)', ([0, FY - 0.25, 1.6]).map((v, i) => v + [-0.4, 0.6, 0][i]), { tone: 'dim', size: 'xs', alpha: end(31.0) }),
+  lab('brk', 'the analogy breaks: the bell is graded firing, and the clock a population of timed cells (chapter 15)', ([0, FY - 0.25, 1.6]).map((v, i) => v + [-0.4, 0.9, 0][i]), { tone: 'dim', size: 'xs', alpha: end(31.0) }),
 ]);
 
 // =============================================== learning-value ==============================================================

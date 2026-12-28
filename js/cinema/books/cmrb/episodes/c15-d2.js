@@ -81,7 +81,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phonedAt([cam(1.6, [0.0, 1.0, 9.0], [0, 0.4, 0], 10), cam(16, [0.0, 1.4, 8.8], [0, 0.4, 0], 10), cam(32, [1.8, 2.6, 8.4], [0.6, 0.0, 0], 10)], [[0, [0, 1, 0], 7.8], [18.4, [0, -0.5, 0.7], 4], [26.8, [0, 1, 0], 7.8]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6)],
-      model: { text: 'our stereogram: 32 × 16 dots, square slid 2; our matcher, window 7', up: 0.86 },
+      model: { text: 'our stereogram: 32 × 16 dots, square slid 2; our matcher, window 7', right: 0.1, up: 0.3 },
     },
   ],
 });

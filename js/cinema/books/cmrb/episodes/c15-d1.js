@@ -52,7 +52,7 @@ export const PLAY = Object.freeze({
       ],
       camera: phonedAt([cam(1.6, [2.2, 1.0, 9.2], [0, -0.6, 0], 10), cam(16, [1.0, 1.8, 9.4], [0, 0.0, 0], 10), cam(32, [0.0, 1.2, 9.8], [0, 0.2, 0], 10)], [[0, [0, 2.55, -0.7], 4.8], [4.8, [0.2, 0.2, 0], 8.4]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
-      model: { text: 'our geometry of the display; strengths count coincident inputs', up: 0.86 },
+      model: { text: 'our geometry of the display; strengths count coincident inputs', right: 0.75, up: 0.86 },
     },
     {
       id: 'surface-contour', dur: 32, title: 'Frames that glow resist a tilted shelf',
@@ -190,8 +190,8 @@ const surface = set('sc', (l) => {
 }, (l, end) => [
   lab('unf', 'fixation frame: the eyes disagree inside it, so it never fills', [0.8, PY(0) + 0.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.8, 9.2) }),
   lab('tilt', 'bias: a weight learned from where the eyes rest', [0.8, PY(0) + 0.75, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 17.6, 18.0) }),
-  lab('glow', 'filled frames glow: surface contours strengthen their sides', [0, PY(2) + 0.85, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 26.4, 26.8) }),
-  lab('three', 'with three bars: one each at near, fixation and far', [0, PY(2) + 0.85, 0.3], { tone: 'light', size: 'xs', alpha: end(27.2) }),
+  lab('glow', 'filled frames glow: surface contours strengthen their sides', ([0, PY(2) + 0.85, 0.3]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 26.4, 26.8) }),
+  lab('three', 'with three bars: one each at near, fixation and far', ([0, PY(2) + 0.85, 0.3]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'light', size: 'xs', alpha: end(27.2) }),
   lab('brk', 'the analogy breaks: the bias is a weight asymmetry learned from foveation, not a physical slope', [0, FLOOR_Y - 0.25, 1.2], { tone: 'dim', size: 'xs', alpha: win(l, 13.8, 14.4, 17.6, 18.0) }),
 ]);
 

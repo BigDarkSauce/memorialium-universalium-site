@@ -23,7 +23,7 @@ const { f3 } = V;
 /** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects (O), 's' the slate (S), or a named frame; each [look, span]
  *  in world units, the slate letters at least 9 px high at 390 px (height x 390 / span). */
 const PHONE = {
-  'hearth-house': { O: [[-2.4, 0.6, 0], 5.6], S: [[0, 0.6, 0], 8.2], plan: ['o', 'W', 'H', 'T', 'D', 's', 'K'], W: [[-3.3, 0.6, 0], 3.4], H: [[-1.0, 0.3, 0], 2.3], T: [[1.3, 0.1, 0], 2.6], D: [[3.5, 0.4, 0], 2.4], K: [[-2.2, 0.6, 0], 5.0] },
+  'hearth-house': { O: [[-2.4, 0.6, 0], 5.6], S: [[0, 0.6, 0], 8.2], plan: ['o', 'W', 'H', 'T', 'D', 's', 'K'], W: [[-3.3, 0.6, 0], 3.4], H: [[-1.0, 0.0, 0], 3.1], T: [[1.3, 0.1, 0], 2.6], D: [[3.5, 0.4, 0], 2.4], K: [[-2.2, 0.6, 0], 5.0] },
   'two-bridges': { O: [[0, -1.4, -0.9], 8.2], S: [[0, -1.4, -0.9], 8.2], plan: ['o', 'o', 'o', 'o', 'o', 'o', 'o'] },
   'lantern-back': { O: [[-0.6, 0.8, 0], 7.9], S: [[0.6, 2.35, -0.6], 5.8], plan: ['A', 'A', 's', 's', 'B', 'B', 'B', 'B'], A: [[-2.2, 0.0, 0.3], 5.0], B: [[1.6, 0.8, -0.3], 7.4] },
   'village-bell': { O: [[0, 0.4, 0], 6.8], S: [[0, 3.3, -1.35], 6.4], plan: ['o', 's', 's', 'o', 'o', 's'] },

@@ -112,9 +112,9 @@ const availability = set('av', (l) => {
   ], { h: 0.14, froms: [5, 5, 6], w: 8.4 }));
   return out;
 }, (l, end) => [
-  lab('close', 'close odds: (0.5, 0.4, 0.3)', [-0.6, FY + 1.6, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
-  lab('sure', 'one near-certain well: (0.9, 0.1, 0.1): repeating the last good choice is enough', [-0.6, FY + 1.6, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
-  lab('oddball', 'oddball runs: a rare target after a long run violates a stronger expectation; pupils widen with load', [-0.6, FY + 1.6, 0.4], { tone: 'light', size: 'xs', alpha: end(27.2) }),
+  lab('close', 'close odds: (0.5, 0.4, 0.3)', ([-0.6, FY + 1.6, 0.4]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
+  lab('sure', 'one near-certain well: (0.9, 0.1, 0.1): repeating the last good choice is enough', ([-0.6, FY + 1.6, 0.4]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 9.6, 10.2, 13.2, 13.6) }),
+  lab('oddball', 'oddball runs: a rare target after a long run violates a stronger expectation; pupils widen with load', ([-0.6, FY + 1.6, 0.4]).map((v, i) => v + [0, 0.6, 0][i]), { tone: 'light', size: 'xs', alpha: end(27.2) }),
   lab('brk', 'the analogy breaks: the real history is a working memory pattern that gets chunked, not five tokens', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
 ]);
 
@@ -186,7 +186,7 @@ const cueingSet = set('cc', (l) => {
   return out;
 }, (l, end) => [
   lab('beach', 'people are found on the sand, not in the sky', [-0.9, FY + 1.3, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 4.4, 4.8) }),
-  lab('kitchen', 'a stove and a sink: a kitchen, so a refrigerator, somewhere', [-0.9, FY + 1.3, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.8, 9.2) }),
+  lab('kitchen', 'a stove and a sink: a kitchen, so a refrigerator, somewhere', ([-0.9, FY + 1.3, 0.6]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.8, 9.2) }),
   lab('self', 'the gardener first checks last week\'s nest: a position predicts itself', [0.6, FY + 1.1, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 22.8, 23.4, 26.4, 26.8) }),
   lab('brk', 'the analogy breaks: the model computes fixation counts; converting to milliseconds is an open step', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(27.2) }),
 ]);

@@ -220,7 +220,7 @@ const tailor = set('tl', (l) => {
   ];
   return out;
 }, (l, end) => [
-  lab('zero', 'zero at arrival: the bell stops', [HAND0[0] + S * 3, HAND0[1] + S * 4 + 0.5, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 9.4, 10.0, 13.2, 13.6) }),
+  lab('zero', 'zero at arrival: the bell stops', ([HAND0[0] + S * 3, HAND0[1] + S * 4 + 0.5, 0.2]).map((v, i) => v + [0, 0.3, 0][i]), { tone: 'gold', size: 'xs', alpha: win(l, 9.4, 10.0, 13.2, 13.6) }),
   lab('yr', `year ${l < 13.6 ? 1 : Math.min(4, 1 + Math.floor((l - 13.6) / 1.1))}`, [2.2, FY - 0.25, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 13.8, 14.2, 21.8, 22.2) }),
   lab('wipe', 'last year\'s chalk wiped: forgetting that helps', [2.2, FY + 1.0, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 23.0, 23.6, 26.0, 26.4) }),
   lab('brk', 'the analogy breaks: real motor maps adapt many parameters; one gain tracking one length is our toy', [0, FY - 0.55, 0.9], { tone: 'dim', size: 'xs', alpha: end(26.6) }),

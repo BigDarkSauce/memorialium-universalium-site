@@ -54,7 +54,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: phonedAt([cam(1.6, [0.0, 3.4, 9.4], [0, 0.0, 0], 10), cam(15, [0.2, 3.57, 10.75], [0.2, 0.1, 0], 10), cam(30, [0.42, 3.81, 10.3], [0.2, 0.0, 0], 10)], [[0, [0, 0.75, -2.0], 6.4], [4.6, [0, -1.2, 0], 6.2], [13.0, [0, 2.35, -2.3], 6.6], [25.6, [0, -1.2, 0], 6.2]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.4, stagger: 0.3 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 21.6, dur: 1.2, stagger: 0.2 }, { at: 25.8, dur: 1.6, stagger: 0.3 }],
-      model: { text: 'our cusp on 120 cells; toy f = 5, a = 10, D = 1', up: 0.86 },
+      model: { text: 'our cusp on 120 cells; toy f = 5, a = 10, D = 1', right: 0.1, up: 0.92 },
     },
     {
       id: 'illuminant', dur: 32, title: 'Coloured sand under a moving lantern',

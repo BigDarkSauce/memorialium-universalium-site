@@ -39,7 +39,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'So: continuity, sweeps that bounce, Steiger, and Deutsch\'s scale illusion.' },
         { at: 29.8, say: 'Water falls by gravity; streams form by inhibition, and may share.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 4.2, 8.2], [0.0, -0.4, -0.6], 10.5), cam(17, [0.6, 3.8, 8.4], [0.2, -0.3, -0.6], 10.5), cam(34, [0.0, 4.2, 8.2], [0.0, -0.4, -0.6], 10.5)], [[0, [0.3, -0.8, -0.4], 8.8]]),
+      camera: phonedAt([cam(0, [0.0, 3.6, 8.2], [0.0, -1.0, -0.6], 10.5), cam(17, [0.6, 3.2, 8.4], [0.2, -0.9, -0.6], 10.5), cam(34, [0.0, 3.6, 8.2], [0.0, -1.0, -0.6], 10.5)], [[0, [0.3, -0.8, -0.4], 8.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 13.1, dur: 1.0, stagger: 0.2 }, { at: 21.5, dur: 1.0, stagger: 0.2 }, { at: 29.9, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our discrete strips: a claim band of 0.02 octave', up: 0.86 },
     },

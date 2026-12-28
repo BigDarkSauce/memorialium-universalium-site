@@ -183,7 +183,7 @@ const place = set('gp', (l) => {
   return out;
 }, (l, end) => [
   lab('win', 'the deepest-pressed tablet wins and learns; its neighbours flatten', [-2.6, 0.2, 1.4], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.2, 8.8) }),
-  lab('brk', 'real weights never harden: they keep tracking the statistics', [-2.6, -1.3, 1.5], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
+  lab('brk', 'real weights never harden: they keep tracking the statistics', [-2.6, -1, 1.5], { tone: 'dim', size: 'xs', alpha: end(21.8) }),
 ]);
 
 export function makeEpisode({ glyph, n } = {}) {

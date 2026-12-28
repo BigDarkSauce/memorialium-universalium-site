@@ -150,7 +150,7 @@ const trauma = set('rt', (l) => {
   ];
 }, (l, end) => [
   lab('sym', 'PTSD: reliving, avoidance, numbing, raised arousal (Foa and colleagues 2009)', [0, 1.55, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 0.8, 1.4, 8.4, 8.8) }),
-  lab('ext', 'breaking the loop lets other experience take over', [1.9, 0.6, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.4, 14.0, 20.4, 21) }),
+  lab('ext', 'breaking the loop lets other experience take over', [1.9, 0.3, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.4, 14.0, 20.4, 21) }),
 ]);
 
 // ---- conditioned-excitors: two bells, two cards -------------------------------------------------------------------------

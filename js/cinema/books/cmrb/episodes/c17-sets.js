@@ -63,7 +63,7 @@ const candles = set('cd', (l) => {
   lab('stm', 'a phone number: activity, wiped by a distraction', [-1.8, 2.3, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 1.0, 1.6, 4.2, 4.8) }),
   lab('ltm', 'your own name: learned weights, not activity', [-1.8, 1.9, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 2.0, 2.6, 4.2, 4.8) }),
   lab('pers', 'one event held = persistence; a sequence held = working memory', [-1.8, 2.3, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 5.2, 5.8, 8.4, 9.0) }),
-  lab('bow', 'a bow: the second item lowest', [-2.0, 0.6, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.6, 14.2, 16.6, 17.2) }),
+  lab('bow', 'a bow: the second item lowest', [-2, 0, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 13.6, 14.2, 16.6, 17.2) }),
   lab('wave', 'the rehearsal wave opens every gate', [0.2, 2.75, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
   lab('brk', 'candles burn down; stored activity is held up by its own excitation', [0.2, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
 ]);
@@ -115,8 +115,8 @@ const jars = set('jr', (l) => {
   ], { h: 0.17, from: 6 }).map((p) => ({ ...p, delay: -1.2 }))); // the last slate: solid soon after its shot starts, before the scene ends
   return out;
 }, (l, end) => [
-  lab('my', 'MY: learned; it drives its chunk', [-3.7, 0.9, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 9.0) }),
-  lab('rule', 'smaller, but in the same proportions', [-2.0, 0.95, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 15.6, 16.2, 20.8, 21.4) }),
+  lab('my', 'MY: learned; it drives its chunk', [-3.7, 1.2, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 9.0) }),
+  lab('rule', 'smaller, but in the same proportions', [-2, 1.25, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 15.6, 16.2, 20.8, 21.4) }),
   lab('pupil', 'the pupil widens with load (Kahneman and Beatty 1966)', [-2.0, 3.05, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 25.2, 25.8) }),
   lab('brk', 'water flows between jars; activities are divided by inhibition', [-2.0, 2.55, 0.2], { tone: 'dim', size: 'xs', alpha: end(25.6) }),
 ]);

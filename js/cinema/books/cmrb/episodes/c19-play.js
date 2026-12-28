@@ -114,7 +114,7 @@ export const PLAY = Object.freeze(keyed({
       ],
       camera: [cam(1.6, [-0.2, 1.4, 10.0], [0.0, 0.1, 0], 11), cam(20, [0.2, 1.6, 9.8], [0.1, 0.2, 0], 11), cam(40, [0.0, 1.4, 10.0], [0.1, 0.1, 0], 11)],
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0), shot(31.4), shot(35.8)],
-      model: { text: 'dopamine: our toy (the book prints no equation for the SNc filter); dipole: the book\'s chapter 13 laws, our numbers', up: 0.86 },
+      model: { text: 'our dopamine toy; our numbers', right: -0.4, up: 0.86 },   // left of the slate, clear of its heading
     },
     {
       id: 'bead-strings', dur: 32, title: 'Combs over a thread of beads',
@@ -165,7 +165,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'After Stephen Grossberg, Conscious Mind, Resonant Brain (2021), Chapter 14; on Wikipedia, prefrontal cortex and orbitofrontal cortex (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Prefrontal_cortex',
-  note: 'Our own words and drawings; no text or figure of the book is reproduced. Every number is computed by js/core/cmrb (cogem, dipole, wm, c19-pfc); the dipole laws are the book\'s Chapter 13 laws, and the loop, the product toy, the dopamine filter, the Masking Field gain and the store are our toys, labelled as ours.',
+  note: 'Our own words and drawings; no text or figure of the book is reproduced. Every number is computed by js/core/cmrb (cogem, dipole, wm, c19-pfc); the dipole laws are the book\'s Chapter 13 laws, and the loop, the product toy, the dopamine filter, the Masking Field gain and the store are our toys, labelled as ours. In the two seesaws the book prints no equation for the SNc filter, so the dopamine filter there is our toy; the dipole follows the book\'s Chapter 13 laws with our numbers.',
 });
 
 export const CAST = Object.freeze([

@@ -74,7 +74,7 @@ export const PLAY = Object.freeze({
       camera: phonedAt([cam(0, [0.0, 1.0, 9.6], [0.0, 0.1, 0]), cam(20, [1.4, 1.6, 9.2], [0.0, 0.1, 0]), cam(34, [0.0, 1.2, 9.8], [0.6, 0.1, 0])],
         [[0, [-1.4, 0.4, 0.3], 3.6], [21.8, [2.75, -0.7, 0.25], 3.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 9.0, dur: 1.2, stagger: 0.3 }, { at: 21.6, dur: 1.2, stagger: 0.3 }],
-      model: { text: 'our dots: amplitude 1, unit speeds; wheel radius 1', ...MODEL },
+      model: { text: 'our dots: amplitude 1, unit speeds; wheel radius 1', ...MODEL, right: 0.1, up: 0.7 },
     },
     actScene(1, 'A ring of mercury wells', [
       { at: 0.4, say: 'How does MODE turn seen motion into an eye movement?' },

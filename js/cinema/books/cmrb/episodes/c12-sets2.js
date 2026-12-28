@@ -167,7 +167,7 @@ const forkSet = set('tf', (l) => {
     lab('fl', 'bottom-up: the moving stimulus', [FL[0] + 0.5, FL[1] + 2.0, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 0.8, 1.4, 20.2, 20.8) }),
     lab('fr', 'top-down: attention\'s prime', [FR[0] - 0.5, FR[1] + 2.0, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 20.2, 20.8) }),
     lab('row', r < 0 ? '' : `${V.TRUTH[r].row}: MT- activity ${f2(V.TRUTH[r].a)}`, [0, -1.95, 0.8], { tone: 'gold', size: 'sm', alpha: win(l, 4.6, 5.2, 19.8, 20.4) }),
-    lab('shelf', 'V2 · V4–PPC · STS', [0, 2.05, -1.4], { tone: 'dim', size: 'xs', alpha: win(l, 12.8, 13.4, 19.8, 20.4) }),
+    lab('shelf', 'V2 · V4–PPC · STS', [0, 1.75, -1.4], { tone: 'dim', size: 'xs', alpha: win(l, 12.8, 13.4, 19.8, 20.4) }),
     lab('tr', 'transparency: two depths', [-3.3, 1.6, -0.4], { tone: 'light', size: 'xs', alpha: win(l, 21.0, 21.6, 24.8, 25.4) }),
     lab('md', 'LIP: a ring that stores one choice', [3.3, 1.75, -0.4], { tone: 'light', size: 'xs', alpha: win(l, 24.8, 25.4, 28.8, 29.4) }),
     lab('brk', 'a bowl cannot learn a new note; MSTv\'s weights do', [0, -1.95, 0.8], { tone: 'dim', size: 'xs', alpha: end(28.6) }),

@@ -49,7 +49,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 26.6, say: 'Three uncertainties are resolved before stable surfaces exist.' },
       ],
       camera: phonedAt([cam(1.6, [3.2, 1.2, 8.6], [0, -0.1, 0], 9.5), cam(15, [1.0, 2.4, 8.4], [0, -0.2, 0], 9.5), cam(30, [0.0, 4.6, 6.6], [0, -0.6, 0], 9.5)],
-        [[0, [-0.1, -0.3, 0], 6.6], [5.4, [1.0, 2.1, -0.9], 4.8], [9.2, [0.0, 0.2, 0.3], 6.4], [13.6, [0.0, 0.2, 0], 6.4], [18.0, [0.0, 0.4, 0], 6.4], [22.4, [-2.7, 1.95, -0.9], 3.6]]),
+        [[0, [-0.1, -0.3, 0], 6.6], [5.4, [1.0, 2.1, -0.9], 4.8], [9.2, [0.0, 0.2, 0.3], 6.4], [13.6, [0.0, 0.2, 0], 6.4], [18.0, [0.0, 0.4, 0], 6.4], [22.4, [-2.7, 1.2, -0.9], 4.8]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6)],
     },
     {
@@ -67,7 +67,7 @@ export const PLAY = Object.freeze(keyed({
       camera: phonedAt([cam(1.6, [0.0, 3.6, 8.0], [0, -0.6, -1.0], 9.5), cam(18, [0.5, 3.3, 8.2], [0.2, -0.5, -1.0], 9.5), cam(34, [0.0, 2.6, 8.6], [0, -0.4, -1.2], 9.5)],
         [[0, [0, -1.0, 0.6], 4.6], [5.4, [0, 1.0, -4.8], 6.4], [22.4, [0.3, -0.3, -2.2], 6.4], [26.8, [0, -1.1, -0.6], 4.6], [31.0, [0, 1.0, -4.8], 6.4]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
-      model: { text: 'standard small-angle geometry, not in the book', up: 0.86 },
+      model: { text: 'standard small-angle geometry, not in the book', right: 0.1, up: 0.92 },
     },
     {
       id: 'line-of-sight', dur: 32, title: 'One bead kept on each thread',

@@ -122,7 +122,7 @@ const poleSet = set('bp', (l) => {
     ], { h: 0.16 }),
   ];
 }, (l, end) => [
-  lab('kh', 'the keyhole: pulled right, up, or diagonally, it looks the same', [KEY[0], KEY[1] + 1.1, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 12.6, 13.0) }),
+  lab('kh', 'the keyhole: pulled right, up, or diagonally, it looks the same', ([KEY[0], KEY[1] + 1.1, 0.2]).map((v, i) => v + [0, -0.3, 0][i]), { tone: 'light', size: 'xs', alpha: win(l, 1.2, 1.8, 12.6, 13.0) }),
   lab('vs', 'velocity space', [INSET[0] + 0.3, INSET[1] - 0.45, 0.3], { tone: 'dim', size: 'xs', alpha: Math.max(win(l, 1.6, 2.2, 4.8, 5.4), win(l, 13.4, 14.0, 17.4, 18.0)) }),
   lab('nn', 'all tips lie on the constraint line', [INSET[0] + 0.4, INSET[1] + 0.95, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 13.4, 14.0, 17.4, 18.0) }),
   lab('hist', 'Guilford 1929, Wallach 1935; named by Marr and Ullman 1981', [POLE.cx, POLE.cy - 1.75, 0.6], { tone: 'dim', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),

@@ -157,7 +157,7 @@ const aqueduct = set('aq', (l) => {
   lab('p1', 'V2 layer 6 → V1 layer 1 (apical dendrites of layer 5)', [-1.2, 2.55, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.4, 6.0, 8.4, 9.0) }),
   lab('p2', '→ 5 → 6 → 4 (Gilbert and Wiesel 1979; Lund and Boothe 1975)', [-1.2, 2.25, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.8, 6.4, 8.4, 9.0) }),
   lab('ss', 'every basin: the same six storeys, larger up the stair', [-1.2, 2.55, 0.2], { tone: 'light', size: 'xs', alpha: win(l, 9.6, 10.2, 12.8, 13.4) }),
-  lab('hu', 'V2 feedback modulates V1, never creates (Hupé 1997)', [-2.4, -1.2, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 14.2, 14.8, 17.0, 17.6) }),
+  lab('hu', 'V2 feedback modulates V1, never creates (Hupé 1997)', [-2.4, -0.6, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 14.2, 14.8, 17.0, 17.6) }),
   lab('ri', 'river from below: bottom-up input', [2.2, -1.55, 1.4], { tone: 'gold', size: 'xs', alpha: win(l, 18.4, 19.0, 21.2, 21.8) }),
   lab('dr', 'Drevets 1995: attending to fingers dims the face area', [-2.4, -1.5, 0.8], { tone: 'dim', size: 'xs', alpha: win(l, 19.0, 19.6, 21.2, 21.8) }),
   lab('brk', 'how priming fades over many steps is open: levels shown dropping, with a question', [0, -2.35, 1.0], { tone: 'dim', size: 'xs', alpha: end(22.2) }),
