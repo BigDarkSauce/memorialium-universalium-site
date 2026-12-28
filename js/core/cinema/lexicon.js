@@ -65,6 +65,8 @@ export const FREE = Object.freeze([
   G('Laboratory, field and house', 'basin, battery, blotting paper, buoy, chalk board, chute, collar, compass needle, cork, drain, firefly, float, footpath, fountain, fuse cord, gauge, harp, ledge, light switch, market stall, mousetrap, pail, pegboard, picket fence, plank, pointer, pole, post, protractor, rain gauge, reservoir, ridge, rod, sand ripples, scoop, screen, seed pod, sheet, shelf, slit, snowball, sombrero, sprinkler, stained glass window, stylus, sun, tipping bucket, tray, wagon wheel, zebra'),
   G('A wood and its ground', 'tree, canopy, seedling, slope'),
   G('A reef stone and its crusts', 'crust, rim, reef stone'),
+  G('Two bubbles on a pipe', 'soap bubble, soap film, balloon, rubber band'),
+  G('A net in still water', 'stream'),
 ]);
 
 const ALL = new Map();
