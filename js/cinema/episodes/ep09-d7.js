@@ -154,7 +154,7 @@ const eaterSet = {
       ...tag([
         { id: 'lit', kind: 'spheres', material: 'glass', channel: 1, tint: '#ffd36b', points: unitPts(u, true), radius: 0.09, g: 260 },
         { id: 'dark', kind: 'spheres', material: 'glass', channel: 1, tint: '#36506a', points: unitPts(u, false), radius: 0.07, g: 260 },
-        { id: 'lens', kind: 'lens', material: 'glass', channel: 2, pos: [-1.4 + 2.1 * Math.cos(local * 0.5), 0.2 + 2.1 * Math.sin(local * 0.5), 0.8], radius: 0.6, thick: 0.12, g: 160 },
+        { id: 'lens', kind: 'lens', material: 'glass', channel: 2, pos: [-1.4 + 2.1 * Math.cos(local * 0.5), 0.2 + 2.1 * Math.sin(local * 0.5), 0.8], radius: 0.6, thick: 0.12, g: 160, behindGlass: 'a magnifying lens passes over the letters, which read through it' },
         ...Array.from({ length: NSYM }, (_, i) => words(`sym${i}`, String.fromCharCode(65 + i), [SYM(i)[0] * 1.28 + 0.38, (SYM(i)[1] - 0.2) * 1.28 + 0.2, 0.1], 0.28, 'brass')),
         ...plate('now', `awake: ${names(readout(U0))}`, [3.0, 1.2, 0], { height: 0.28, w: 3.4 }),
         ...plate('next', `next: ${names(nextChunk(readout(U0)))}`, [3.0, 0.2, 0], { height: 0.28, w: 3.4, alpha: fadeIn(local, 8.0, 8.8) }),

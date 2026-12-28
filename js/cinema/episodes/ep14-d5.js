@@ -72,7 +72,7 @@ const icebergSet = {
   layout: (local) => {
     const drop = 1.3 * ease((local - 6.0) / 2.5); const wy = -0.2 - drop;
     return [
-      { id: 'tip', kind: 'slab', material: 'ice', channel: 2, pos: [-2.2, 0.35, 0], size: [2.6, 1.1, 1.2], rot: [0, 0.2, 0.05], g: 400, to: 1 },
+      { id: 'tip', kind: 'slab', material: 'ice', channel: 2, pos: [-2.2, 0.35, 0], size: [2.6, 1.1, 1.2], rot: [0, 0.2, 0.05], g: 400, to: 1, behindGlass: 'the sentence is cut into the clear ice of the berg' },
       { id: 'mass', kind: 'slab', material: 'ice', channel: 2, pos: [-2.2, -1.55, -0.3], size: [4.2, 2.4, 2.4], rot: [0, 0.2, -0.05], g: 500, to: 1, alpha: fadeIn(local, 6.2, 8.0) },
       { id: 'tipT', kind: 'text', text: 'This sentence is', pos: [-2.2, 0.55, 0.75], height: 0.26, font: 'serif', material: 'iron', channel: 3, to: 1 },
       { id: 'tipT2', kind: 'text', text: 'six words long.', pos: [-2.2, 0.17, 0.75], height: 0.26, font: 'serif', material: 'iron', channel: 3, to: 1 },
@@ -112,9 +112,9 @@ const lanternSet = {
     const slide = ease((local - 14.6) / 2.2);
     return [
       ...plate('src', `${LINE1}\n${LINE2}`, [0, 0.6, 0], { height: 0.24, pad: 0.25, to: 2 }),
-      { id: 'case', kind: 'slab', material: 'glass', channel: 1, pos: [0, 0.39, 0.35], size: [textWidth(LINE2) + 0.3, 0.42, 0.3], g: 200, to: 2 },
+      { id: 'case', kind: 'slab', material: 'glass', channel: 1, pos: [0, 0.39, 0.35], size: [textWidth(LINE2) + 0.3, 0.42, 0.3], g: 200, to: 2, behindGlass: 'the quoted template sits in a clear glass case, read but never run' },
       { id: 'flame', kind: 'cloud', material: 'fire', body: false, g: 260, to: 2, points: (j, count) => { const u = (j / count); const x = -textWidth(LINE1) / 2 + u * textWidth(LINE1); return [x, 0.95 + 0.25 * ((j * 0.37) % 1), 0.25]; } },
-      ...plate('out', `${OUT.slice(0, DEF.length)}\n${OUT.slice(DEF.length + 1)}`, [0, -2.0 + 2.6 * slide, 0.56], { height: 0.24, pad: 0.25, slab: 'chalk', ink: 'iron', from: 1, to: 2, alpha: fadeIn(local, 14.6, 15.4) }),
+      ...plate('out', `${OUT.slice(0, DEF.length)}\n${OUT.slice(DEF.length + 1)}`, [0, -2.0 + 1.55 * slide, 0.56], { height: 0.24, pad: 0.25, slab: 'chalk', ink: 'iron', from: 1, to: 2, alpha: fadeIn(local, 14.6, 15.4) }).map((b) => (b.kind === 'text' ? { ...b, grains: false, tint: '#20242c' } : b)),
       ...plate('short', SHORT, [0, 1.3, 0], { height: 0.42, pad: 0.3, from: 2 }),
       ...plate('lang', 'language: ENIUQ is built in', [0, -0.2, 0], { height: 0.26, pad: 0.2, slab: 'stone', from: 2 }),
     ];

@@ -46,7 +46,9 @@ const decide = {
       { id: 'ribbon', kind: 'band', material: 'chalk', channel: 1, solid: s * fade(local, 14.0, 14.6), path: Array.from({ length: 12 }, (_, j) => [Math.min(2.97, -3.6 + j * 0.65), -1.2 + 0.1 * Math.sin(j + roll * 6.28), 0.2]), width: 0.45, twist: 0, closed: false, grains: 0 },
       { id: 'printer', kind: 'slab', material: 'iron', channel: 2, solid: s * fade(local, 14.0, 14.6), pos: [3.6, -1.1, 0], size: [1.2, 0.9, 0.8], grains: 0 },
       ...legs('decide-printer-foot', [[3.1, -0.3], [4.1, -0.3], [3.1, 0.3], [4.1, 0.3]].map(([x, z]) => [x, -1.555, z]), { channel: 2, solid: s * fade(local, 14.0, 14.6) }),
-      ...LEVELS[3].slice(0, 6).map((t, j) => textProp(`out${j}`, t, [-3.2 + j * 1.2 + roll * 1.2, -1.15, 0.3], { height: 0.16, material: 'chalk', channel: 3, solid: s * fade(local, 14.4, 15.0) })),
+      // the six listed theorems roll one place further left than before, each fading in at the tape's left end and out as it
+      // reaches the printer's mouth, so all six are read in turn and none slides inside the iron case
+      ...LEVELS[3].slice(0, 6).map((t, j) => { const x = -4.4 + j * 1.2 + roll * 1.2; return textProp(`out${j}`, t, [x, -1.15, 0.3], { height: 0.16, material: 'chalk', channel: 3, solid: s * fade(local, 14.4, 15.0) * Math.max(0, Math.min(1, (2.5 - x) / 0.3, (x + 3.6) / 0.3)) }); }),
     ];
   },
   labels(local) {

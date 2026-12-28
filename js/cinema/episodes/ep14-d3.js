@@ -181,7 +181,7 @@ const COMPASS = [3.0, 0.3, 0]; const DIRS = { A: [1, 0], C: [0, 1], T: [-1, 0], 
 // the compass's four beads on a thin iron cross, its lowest bead on a post
 const cross = (id) => { const [x, y] = COMPASS; const g = 0.022 + 0.022 + 0.004; const o = { channel: 3 };
   return [strut(`${id}-crossH`, [x - 0.95, y, 0], [x + 0.95, y, 0], o), strut(`${id}-crossU`, [x, y + g, 0], [x, y + 0.95, 0], o), strut(`${id}-crossD`, [x, y - g, 0], [x, y - 0.95, 0], o), rod(`${id}-post`, [x, y - 0.95, 0], o)]; };
-const compass = (id, letter) => [...cross(id), ...Object.entries(DIRS).flatMap(([b, [dx, dy]]) => [...beads(`${id}${b}`, [b], () => COMPASS[0] + dx * 0.95, COMPASS[1] + dy * 0.95, { radius: b === letter ? 0.32 : 0.15 }), { id: `${id}${b}t`, kind: 'text', text: b, pos: [COMPASS[0] + dx * 1.55, COMPASS[1] + dy * 1.45 - 0.12, 0.1], height: 0.34, font: 'mono', material: 'gold', channel: 3 }])];
+const compass = (id, letter) => [...cross(id), ...Object.entries(DIRS).flatMap(([b, [dx, dy]]) => [...beads(`${id}${b}`, [b], () => COMPASS[0] + dx * 0.95, COMPASS[1] + dy * 0.95, { radius: b === letter ? 0.32 : 0.15 }), { id: `${id}${b}t`, kind: 'text', text: b, pos: [COMPASS[0] + dx * 1.55, COMPASS[1] + dy * 1.45 - 0.12, 0.1], height: 0.34, font: 'mono', material: 'gold', channel: 3, ...(b === letter ? { covered: 'the chosen letter touches the rim of its enlarged glass bead and reads clearly' } : {}) }])];
 const fold1 = ruler('f1', readEnz, [-1.3, 0.3]); const fold2 = ruler('f2', SLIP, [-1.3, 0.3]);
 const DUP_AT = 5.0;
 const rulerSet = {

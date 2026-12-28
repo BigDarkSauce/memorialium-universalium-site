@@ -137,7 +137,7 @@ export function makeEpisode({ glyph = glyphPoints, n = 12000, play = PLAY, index
       const up = [0, Math.cos(a), Math.sin(a)]; const h0 = F.STAMP_S[1] / 2;
       B({ id: 'pad', kind: 'water', material: 'ink', channel: 1, solid, pos: F.PAD, radius: F.PAD_R });
       const inHand = 'the stamp in the hand: lifted to ink, then pressed to the paper';
-      B({ id: 'stamp', kind: 'slab', material: 'wax', channel: 2, solid, pos: p, size: F.STAMP_S, rot: [a, 0, 0], float: inHand });
+      B({ id: 'stamp', kind: 'slab', material: 'wax', channel: 2, solid, pos: p, size: F.STAMP_S, rot: [a, 0, 0], float: inHand, covers: 'the stamp hides a print only for the moment it presses it' });
       B({ id: 'handle', kind: 'bar', material: 'root', channel: 2, solid, a: p.map((x, i) => x + up[i] * h0), b: p.map((x, i) => x + up[i] * (h0 + 1.2)), thick: 0.1, float: inHand });
       B({ id: 'paper', kind: 'slab', material: 'chalk', channel: 3, solid, pos: [F.PAPER[0], F.PAPER[1], -0.14], size: [F.PAPER_S[0], F.PAPER_S[1], 0.04] });
       stand('stamp-paper-leg', 'paper', [F.PAPER[0] - F.PAPER_S[0] * 0.41, F.PAPER[0] + F.PAPER_S[0] * 0.41], F.PAPER[1] - F.PAPER_S[1] / 2 + 0.004, -0.14);

@@ -48,6 +48,9 @@ const NS = 13; const stepAt = (k) => { const a = (k / 12) * Math.PI * 2; return 
 const LANDINGS = ['formal systems', 'recursion', 'figure and ground', 'self-reference', 'hierarchies'];
 const TWENTY = ['yields falsehood', 'is a sentence', 'this', 'Achilles', 'a ricercar', 'MU', 'S0=0', 'G', 'the Crab', 'quoted', 'Tumbolia', 'Turing', 'Babbage', 'figure', 'ground', 'canon', 'BACH', 'loop', 'self', 'return'];
 const SAME20 = TWENTY.every((s) => JSON.stringify(readQuote(byQuote(s))) === JSON.stringify(readCode(byCode(s))));
+// the camera circles the stair, so the column and the next treads pass over step 0's carving for a while; neither carving is
+// covered during the caption that names them (27.4 s to the end)
+const CIRCLE = 'the camera circles the stair; both carved C are uncovered while their caption is up';
 const camSpiral = (t) => { const a = 0.6 + t * 0.12; return { pos: [7.0 * Math.cos(a), -0.2 + t * 0.08, 7.0 * Math.sin(a)], look: [0, -0.9 + t * 0.07, 0], span: 6.2 }; };
 
 // what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay); the typed
@@ -156,16 +159,16 @@ const SETS = {
   spiral: {
     layout: (local) => {
       const out = [
-        { id: 'column', kind: 'bar', material: 'stone', channel: 1, a: [0, -1.95, 0], b: [0, 2.6, 0], thick: 0.28, g: 200 },
+        { id: 'column', kind: 'bar', material: 'stone', channel: 1, a: [0, -1.95, 0], b: [0, 2.6, 0], thick: 0.28, g: 200, covers: CIRCLE },
         { id: 'shaft', kind: 'cloud', material: 'light', body: false, g: 700, points: (j) => [0.6 * (((j * 7919) % 1000) / 1000 - 0.5), 3.4 - 5.2 * ((j * 104729) % 997) / 997, 0.6 * (((j * 31) % 97) / 97 - 0.5)] },
       ];
       for (let k = 0; k < NS; k += 1) {
         const p = stepAt(k); const a = (k / 12) * Math.PI * 2;
-        const step = { id: `step${k}`, kind: 'slab', material: 'stone', ...(k % 12 === 0 ? { tint: '#d8cbb0' } : {}), channel: 1, pos: p, size: [1.1, 0.12, 0.42], rot: [0, -a, 0], g: 30 };
+        const step = { id: `step${k}`, kind: 'slab', material: 'stone', ...(k % 12 === 0 ? { tint: '#d8cbb0' } : {}), channel: 1, pos: p, size: [1.1, 0.12, 0.42], rot: [0, -a, 0], g: 30, ...(k >= 1 && k <= 4 ? { covers: CIRCLE } : {}) };
         // each tread is held out from the column by a thin iron bracket under its inner end
-        out.push(step, bracket(`step${k}-bracket`, 0.28, step));
+        out.push(step, { ...bracket(`step${k}-bracket`, 0.28, step), ...(k >= 1 && k <= 4 ? { covers: CIRCLE } : {}) });
       }
-      [0, 12].forEach((k, i) => { const p = stepAt(k); out.push({ id: `mark${i}`, kind: 'text', text: 'C', font: 'serif', material: 'gold', channel: 2, pos: [p[0] + 0.2, p[1] + 0.14, p[2]], height: 0.3, rot: [-Math.PI / 2, 0, -(k / 12) * Math.PI * 2 - Math.PI / 2], g: 300 }); });
+      [0, 12].forEach((k, i) => { const p = stepAt(k); out.push({ id: `mark${i}`, kind: 'text', text: 'C', font: 'serif', material: 'gold', channel: 2, pos: [p[0] + 0.2, p[1] + 0.16, p[2]], height: 0.3, rot: [-Math.PI / 2, 0, -(k / 12) * Math.PI * 2 - Math.PI / 2], g: 300 }); });
       out.push({ id: 'twoways', kind: 'text', text: byQuote('MU'), font: 'mono', material: 'gold', channel: 3, pos: [0, 0.2, 1.7], height: 0.3, alpha: fadeIn(local, 11.4, 12.4) * (1 - fadeIn(local, 21.4, 21.8)), grains: false });
       out.push({ id: 'twoways2', kind: 'text', text: `MU ${encode('MU')}`, font: 'mono', material: 'gold', channel: 3, pos: [0, -0.2, 1.7], height: 0.3, alpha: fadeIn(local, 12.4, 13.4) * (1 - fadeIn(local, 21.4, 21.8)), grains: false });
       return out;

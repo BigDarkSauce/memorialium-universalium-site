@@ -25,7 +25,7 @@ const TAB = (k) => [-4.2 + k * 1.55, 0.2 + k * 0.28, -k * 2.1];
 const TAB_TXT = ['the message', 'how to read it', 'how to read that', 'and how to read that', 'and so on', '…', '…'];
 const tablets = TAB_TXT.flatMap((t, k) => [
   { kind: 'slab', material: 'stone', channel: 1, pos: TAB(k), size: [2.6, 1.5, 0.22], k: 0.5, from: 0, to: 1 },
-  { kind: 'text', text: t, pos: add(TAB(k), [0, 0, 0.16]), height: 0.27, font: 'serif', material: 'gold', channel: 3, from: 0, to: 1 },
+  { kind: 'text', text: t, pos: add(TAB(k), [0, 0.54, 0.16]), height: 0.27, font: 'serif', material: 'gold', channel: 3, from: 0, to: 1 },
 ]);
 const toyX = (l) => -3.0 + 0.4 * Math.min(9, Math.max(0, l - 13));
 function toy(l) {

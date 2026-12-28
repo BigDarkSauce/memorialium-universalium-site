@@ -98,7 +98,7 @@ const SETS = {
       { kind: 'slab', material: 'stone', channel: 1, tint: '#4a3420', pos: [0, -1.2, 0], size: [4.6, 0.35, 1.2], to: 2, float: AFLOAT, g: 220 },
       { kind: 'bar', material: 'root', channel: 1, a: [0.6, -1.0, 0], b: [0.6, 1.4, 0], thick: 0.07, to: 2, float: AFLOAT, g: 60 },
       { kind: 'slab', material: 'stone', channel: 1, tint: '#b08a50', pos: [-0.3, -0.85, 0], size: [1.0, 0.3, 0.42], to: 1, float: AFLOAT, g: 80 },
-      { kind: 'text', text: 'oak beam', font: 'serif', height: 0.18, material: 'gold', channel: 3, pos: [-0.3, -0.85, 0.34], to: 1, g: 200 },
+      { kind: 'text', text: 'oak beam', font: 'serif', height: 0.18, material: 'gold', channel: 3, pos: [-0.3, -0.79, 0.34], to: 1, g: 200 }, // high on the beam's face, above the planks' edges
       shards([-0.3, -0.98, 0], { mat: 'ash', g: 300, spread: 0.7, from: 1, to: 2 }),
       ripples([-3.3, -0.6, 0.2], { rings: 4, g: 300, mat: 'water', dir: 0, arc: Math.PI * 0.5, from: 1, to: 2 }),
       { kind: 'slab', material: 'stone', channel: 1, tint: '#4a3420', pos: [0, -1.2, 0], size: [4.6, 0.35, 1.2], from: 2, alpha: 1 - scatter, float: AFLOAT, g: 220 },

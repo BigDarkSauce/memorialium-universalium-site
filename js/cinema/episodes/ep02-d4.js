@@ -147,9 +147,11 @@ const SETS = {
       out.push({ id: 'stencil-postP', kind: 'bar', material: 'iron', channel: 1, a: [-0.41, y, -0.4], b: [-0.41, y, 0.4], thick: 0.06, g: 40 });
       out.push({ id: 'stencil-postQ', kind: 'bar', material: 'iron', channel: 1, a: [0.19, y, -0.4], b: [0.19, y, 0.4], thick: 0.06, g: 40 });
       // a good string sits with p under the first post and q under the second; the jammed one cannot
-      const xg = -0.41 - 2 * BEAD; out.push(...beadString('good', GOOD, xg, 0, TOP, { from: 1, to: 2 }));
+      // under the plate, a string's writing lies just in front of the plate's front rail (z 0.55), not beneath it
+      const front = (pieces) => pieces.map((p) => (p.kind === 'text' ? { ...p, pos: [p.pos[0], p.pos[1], p.pos[2] + 0.33] } : p));
+      const xg = -0.41 - 2 * BEAD; out.push(...front(beadString('good', GOOD, xg, 0, TOP, { from: 1, to: 2 })));
       out.push(...beadString('jam', JAM, -2.3, 0.8, TOP, { from: 2, to: 3, tint: '#e06048' }));
-      out.push(...beadString('empty', EMPTY, -0.41, 0, TOP, { from: 3 }));
+      out.push(...front(beadString('empty', EMPTY, -0.41, 0, TOP, { from: 3 })));
       return out;
     },
     labels: (local, end) => [

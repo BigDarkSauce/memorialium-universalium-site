@@ -117,7 +117,7 @@ function ladder(l) {
     { kind: 'tubes', material: 'thread', channel: 1, paths: [[...top].map((_, i) => pt(i, 0)), [...bot].map((_, i) => pt(i, 1))], thick: 0.035, g: 360, tint: '#d8cbb0', straight: true, float: GENE_AIR },
     { kind: 'bar', material: 'chalk', channel: 1, a: pt(0, 0), b: pt(0, 1), thick: 0.02, g: 20, float: GENE_AIR },
     ...[...top].map((_, i) => ({ kind: 'bar', material: 'chalk', channel: 1, a: pt(i, 0), b: pt(i, 1), thick: 0.018, g: 14, float: GENE_AIR })),
-    ...'ATCG'.split('').map((b) => ({ kind: 'spheres', material: 'glass', channel: 2, points: knots(b), radius: 0.15, tint: BASECOL[b], g: 120, float: GENE_AIR })),
+    ...'ATCG'.split('').map((b) => ({ kind: 'spheres', material: 'glass', channel: 2, points: knots(b), radius: 0.15, tint: BASECOL[b], g: 120, float: GENE_AIR, behindGlass: 'clear glass knots sit on the strands beside their letters' })),
     ...[...top].map((ch, i) => ({ kind: 'text', text: ch, pos: [LX(i), 1.05, 0.1], height: 0.3, font: 'mono', material: 'gold', channel: 3, to: 1 })),
     ...[...bot].map((ch, i) => ({ kind: 'text', text: ch, pos: [LX(i), -1.05, 0.1], height: 0.3, font: 'mono', material: 'gold', channel: 3, to: 1 })),
     ...board([0, -2.0, 0], ['G A A T T C', 'C T T A A G'], { h: 0.3, font: 'mono', ink: 'gold', pad: 0.5, from: 1 }),

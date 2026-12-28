@@ -58,8 +58,9 @@ const die = (txt, plate, { w = 2.6, h = 1.0, y = 0 } = {}) => [
   { id: 'platetext', kind: 'text', text: plate, pos: [DIE[0], DIE[1] + y + h / 2 + 1.35, 0.24], height: 0.28, material: 'gold', channel: 3 },
   ...legs('serial-die', dieBody(w, h, y), { back: true, floorY: BENCH_TOP }),
 ];
-/** The numeral as a row of brass S, leaving the die's blank and winding off into the dark. */
-const chainAt = (k, count = 18) => { const u = k / (count - 1); const a = u * Math.PI * 4; return [DIE[0] - 0.55 + 4.8 * u + 0.5 * Math.sin(a) * u, DIE[1] - 0.2 + 1.6 * u * u + 0.35 * Math.cos(a) * u, -0.2 - 10 * u * u]; };
+/** The numeral as a row of brass S, leaving the die's blank and winding off into the dark; it starts just past the die's right
+ * face (DIE[0] + 1.5), so its first letters stand clear of the gold block instead of inside it. */
+const chainAt = (k, count = 18) => { const u = k / (count - 1); const a = u * Math.PI * 4; return [DIE[0] + 1.5 + 4.8 * u + 0.5 * Math.sin(a) * u, DIE[1] - 0.2 + 1.6 * u * u + 0.35 * Math.cos(a) * u, -0.2 - 10 * u * u]; };
 const chain = Array.from({ length: 18 }, (_, k) => ({ id: `S${k}`, kind: 'text', text: 'S', pos: chainAt(k), height: 0.5 * (1 - 0.6 * (k / 17)), material: 'brass', channel: 3, n: 50 }));
 const SHEET = [2.3, 0.1, -0.2];
 const sheet = (lines, { w = 4.2, h = 2.6, hgt = 0.36, pos = SHEET } = {}) => [

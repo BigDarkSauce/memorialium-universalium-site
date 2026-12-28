@@ -214,7 +214,7 @@ const SETS = {
       { kind: 'text', text: '  ADAC  ', font: 'mono', height: LH, material: 'gold', channel: 3, pos: [x0, 0.55, wz + 0.02], grains: false, from: 1, alpha: up(l, 16.8, 17.6) * down(l, 21.0, 21.6) },
       { kind: 'text', text: 'ABRACADABRA', font: 'mono', height: 0.36, material: 'glass', channel: 3, pos: [0, -0.62, wz], g: 500, from: 2 },
       { kind: 'text', text: '    CADA   ', font: 'mono', height: 0.36, material: 'gold', channel: 3, pos: [0, -0.62, wz + 0.02], grains: false, from: 2, alpha: up(l, 22.6, 23.4) },
-      { kind: 'bar', material: 'rust', channel: 2, a: [-1.3, -0.95, wz + 0.04], b: [1.3, -0.3, wz + 0.04], thick: 0.025, from: 2, alpha: up(l, 24.6, 25.4), g: 30 },
+      { kind: 'bar', material: 'rust', channel: 2, a: [-1.3, -0.95, wz + 0.04], b: [1.3, -0.3, wz + 0.04], thick: 0.025, from: 2, alpha: up(l, 24.6, 25.4), g: 30, strikes: 'a thin rust line strikes the word out' },
     ];
   }, (l, end) => [
     lab('degen', 'first two letters HE, last two HE: the same two', [0, -0.25, 0.3], { tone: 'light', size: 'sm', alpha: up(l, 6.2, 6.8) * down(l, 10.2, 10.8) }),

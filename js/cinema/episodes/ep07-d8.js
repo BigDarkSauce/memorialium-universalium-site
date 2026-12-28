@@ -40,15 +40,17 @@ function rows(l) {
 }
 
 // ---- scene 2: the egg in its boxes ------------------------------------------------------------------------------------------
-const box = (s, mat, from, label) => {
+// an inner box's front sinks behind the next box's front, so its label is written high on the inside of its own back wall,
+// where it shows over the outer rims; the outermost box keeps its label on its front
+const box = (s, mat, from, label, inside = false) => {
   const h = s * 0.6; const t = 0.06; const y = -1.85 + h / 2;
   return [
     { kind: 'slab', material: mat, channel: 2, pos: [0, -1.85, 0], size: [s, t, s], g: 90, from },
     { kind: 'slab', material: mat, channel: 2, pos: [0, y, -s / 2], size: [s, h, t], g: 90, from },
     { kind: 'slab', material: mat, channel: 2, pos: [-s / 2, y, 0], size: [t, h, s], g: 70, from },
     { kind: 'slab', material: mat, channel: 2, pos: [s / 2, y, 0], size: [t, h, s], g: 70, from },
-    { kind: 'slab', material: mat, channel: 2, pos: [0, y - h * 0.2, s / 2], size: [s, h * 0.6, t], g: 90, from },
-    { kind: 'text', text: label, pos: [0, y - h * 0.2, s / 2 + 0.05], height: 0.23, font: 'serif', material: mat === 'stone' ? 'chalk' : 'iron', channel: 3, from },
+    { kind: 'slab', material: mat, channel: 2, pos: [0, y - h * 0.2, s / 2], size: [s, h * 0.6, t], g: 90, from, ...(mat === 'glass' ? { behindGlass: 'the outer box is clear glass, so the inner labels read through its front' } : {}) },
+    { kind: 'text', text: label, pos: inside ? [0, -1.85 + h - 0.13, -s / 2 + t / 2 + 0.05] : [0, y - h * 0.2, s / 2 + 0.05], height: inside ? Math.min(0.23, 0.11 * s) : 0.23, font: 'serif', material: mat === 'stone' ? 'chalk' : 'iron', ...(mat === 'wax' ? { tint: '#2a1c10' } : {}), channel: 3, grains: false, from, ...(inside ? { covered: 'an inner box sits inside the next; its label shows over the rims until the camera drops for Carroll\'s boards' } : {}) },
   ];
 };
 const CARROLL = regress(5);
@@ -59,7 +61,7 @@ function egg(l) {
     { kind: 'spheres', material: 'ice', channel: 2, points: [[0, -1.42, 0]], radius: 0.38, g: 160 },
     ...board([-2.6, 1.3, 0], ['Imprudence:', 'each rule is my own thinking;', 'name a faulty one'], { h: 0.26, font: 'serif', ink: 'gold', pad: 0.5, g: 260, to: 1 }),
     ...board([2.6, 1.3, 0], ['Prudence:', 'two followers might', 'reach x and ~x'], { h: 0.26, font: 'serif', ink: 'chalk', pad: 0.5, g: 260, to: 1 }),
-    ...box(1.4, 'wax', 1, 'proof of the egg'), ...box(2.3, 'stone', 1, 'proof of that proof'), ...box(3.3, 'glass', 1, 'trusted'),
+    ...box(1.4, 'wax', 1, 'proof of the egg', true), ...box(2.3, 'stone', 1, 'proof of that proof', true), ...box(3.3, 'glass', 1, 'trusted'),
     ...board([0, 2.4, 0], CARROLL.slice(0, 2), { h: 0.26, ink: 'gold', pad: 0.5, g: 300, from: 2 }),
     ...board([0, 1.25, 0], [`lengths ${CARROLL.map((s) => s.length).join(', ')} · each added one true in all rows · none a move`], { h: 0.24, font: 'serif', ink: 'chalk', pad: 0.5, g: 220, from: 2 }),
   ];

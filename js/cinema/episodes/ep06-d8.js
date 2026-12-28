@@ -57,7 +57,7 @@ function prints(l) {
     ...Array.from({ length: s }, (_, k) => ({ id: `footprints-slow-${k}`, kind: 'disc', material: 'wax', channel: 2, pos: [TX(k + 1) * 0.92 + 0.2, -1.6, -0.7], radius: 0.2, thick: 0.05, rot: [-Math.PI / 2, 0, 0], g: 30 })),
     ...Array.from({ length: q }, (_, k) => ({ id: `footprints-quick-${k}`, kind: 'disc', material: 'wax', channel: 2, pos: [TX(k + 1) * 0.92 + 0.2, -1.6, 0.7], radius: 0.13, thick: 0.05, rot: [-Math.PI / 2, 0, 0], tint: '#7fe0cf', g: 20 })),
     { id: 'footprints-stones', kind: 'spheres', material: 'stone', channel: 2, points: Array.from({ length: 11 }, (_, k) => [TX(k + 1) * 0.92 + 0.2, -1.5, 0]), radius: 0.07, g: 120 },
-    ...Array.from({ length: 11 }, (_, k) => ({ id: `footprints-line-${k + 1}`, kind: 'text', text: String(k + 1), pos: [TX(k + 1) * 0.92 + 0.2, -1.62, 0.02], rot: [-Math.PI / 2, 0, 0], height: 0.2, font: 'mono', material: 'chalk', channel: 3 })),
+    ...Array.from({ length: 11 }, (_, k) => ({ id: `footprints-line-${k + 1}`, kind: 'text', text: String(k + 1), pos: [TX(k + 1) * 0.92 + 0.2, -1.62, 0.24], rot: [-Math.PI / 2, 0, 0], height: 0.2, font: 'mono', material: 'chalk', channel: 3 })),
   ];
 }
 const printsLabels = (l, end) => {

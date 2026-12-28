@@ -107,7 +107,7 @@ const lock = {
       textProp('g', 'G', X(LOCK, 0, -0.85, 0.5), { height: 0.5, font: 'serif', material: 'gold', channel: 3, solid: s * fade(local, 15.8, 16.6) }),
       textProp('gthm', 'from THM', X(LOCK, 0, -1.25, 0.5), { height: 0.2, font: 'mono', material: 'chalk', channel: 3, solid: s * fade(local, 16.4, 17.2) }),
       { id: 'knot', kind: 'tubes', material: 'thread', channel: 2, solid: s * fade(local, 11.0, 12.0), paths: [Array.from({ length: 61 }, (_, i) => { const u = (i / 60) * Math.PI * 2; const k = 0.22; return X(LOCK, k * (Math.sin(u) + 2 * Math.sin(2 * u)), 1.95 + k * (Math.cos(u) - 2 * Math.cos(2 * u)), 0.45 - k * Math.sin(3 * u)); })], thick: 0.035, grains: 200 },
-      ...PANES.map((t, i) => ({ id: `pane${i}`, kind: 'slab', material: 'glass', channel: 1, solid: s * (1 - 0.85 * ease((local - crackAt(i)) / 0.7)), pos: PANE(i), size: [0.9, 2.2, 0.05], tint: local > crackAt(i) ? '#ff8a5a' : undefined, grains: 160 })).map((p) => (p.tint ? p : (({ tint, ...r }) => r)(p))),
+      ...PANES.map((t, i) => ({ id: `pane${i}`, kind: 'slab', material: 'glass', channel: 1, solid: s * (1 - 0.85 * ease((local - crackAt(i)) / 0.7)), pos: PANE(i), size: [0.9, 2.2, 0.05], tint: local > crackAt(i) ? '#ff8a5a' : undefined, grains: 160, behindGlass: 'each claim is read through its own clear glass pane' })).map((p) => (p.tint ? p : (({ tint, ...r }) => r)(p))),
       ...PANES.map((t, i) => textProp(`pt${i}`, t, X(PANE(i), 0, 0, 0.08), { height: 0.17, font: 'serif', material: 'chalk', channel: 3, solid: s * fade(local, 2.6 + i * 2.2, 3.2 + i * 2.2) * (1 - ease((local - crackAt(i)) / 0.7)), rot: [0, 0, Math.PI / 2] })),
     ];
   },

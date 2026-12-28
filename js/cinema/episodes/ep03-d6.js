@@ -170,13 +170,14 @@ const SETS = {
       out.push({ id: `lp-post${n}-pole`, kind: 'bar', material: 'iron', channel: 1, a: [x, POST_Y, 0], b: [x, POST_Y + 0.9, 0], thick: 0.025, g: 20 });
       out.push({ id: `lp-post${n}-dish`, kind: 'disc', material: 'brass', channel: 2, pos: [x, POST_Y + 0.9, 0], radius: 0.1, thick: 0.04, rot: [-Math.PI / 2, 0, 0], g: 12 });
       out.push({ kind: 'spheres', material: 'gold', channel: 3, points: [[x, POST_Y + 1.02, 0]], radius: 0.08, g: 10, alpha: lit, id: `lp-post${n}-flame` });
+      // each number stands at the foot of its own post; the lamplighter walks behind the row, so he never hides one
       out.push({ kind: 'text', text: String(n), font: 'mono', height: 0.18, material: 'chalk', channel: 3, pos: [x, POST_Y + 0.15, 0.1], g: 80 });
       const dark = !isComposite(n) && !second && LIT_IN_ORDER(n) < l;
       out.push({ kind: 'slab', material: 'iron', channel: 2, tint: '#1c1e24', pos: [x, POST_Y + 1.02, 0], size: [0.16, 0.16, 0.16], g: 8, alpha: dark ? up(l, LIT_IN_ORDER(n), LIT_IN_ORDER(n) + 0.4) * down(l, 15.4, 15.8) : 0, id: `lp-post${n}-cap` });
     }
-    out.push({ id: 'lp-man-body', kind: 'bar', material: 'brass', channel: 2, a: [lighterX, POST_Y, 0.4], b: [lighterX, POST_Y + 0.6, 0.4], thick: 0.05, g: 20 });
-    out.push({ id: 'lp-man-head', kind: 'spheres', material: 'brass', channel: 2, points: [[lighterX, POST_Y + 0.7, 0.4]], radius: 0.09, g: 10 });
-    out.push({ id: 'lp-man-pole', kind: 'bar', material: 'brass', channel: 2, a: [lighterX, POST_Y + 0.4, 0.4], b: [lighterX + 0.1, POST_Y + 1.1, 0.15], thick: 0.015, g: 10 });
+    out.push({ id: 'lp-man-body', kind: 'bar', material: 'brass', channel: 2, a: [lighterX, POST_Y, -0.4], b: [lighterX, POST_Y + 0.6, -0.4], thick: 0.05, g: 20 });
+    out.push({ id: 'lp-man-head', kind: 'spheres', material: 'brass', channel: 2, points: [[lighterX, POST_Y + 0.7, -0.4]], radius: 0.09, g: 10 });
+    out.push({ id: 'lp-man-pole', kind: 'bar', material: 'brass', channel: 2, a: [lighterX, POST_Y + 0.4, -0.4], b: [lighterX + 0.1, POST_Y + 1.1, -0.15], thick: 0.015, g: 10 });
     out.push(cloud('sand', [0, POST_Y + 0.02, 0.9], [5.4, 0.05, 0.6], { g: 1500, k: 0.6, from: 2 }));
     return out;
   }, (l, end) => {

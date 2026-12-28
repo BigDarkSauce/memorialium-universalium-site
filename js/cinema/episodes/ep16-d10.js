@@ -28,7 +28,8 @@ const PALM_WHY = 'a hand reaching in from out of the picture: the one who judges
 const AUTH = allAuthorships(); const OK = AUTH.filter((a) => a.ok);
 const ringAt = (r, local) => {
   const [, onto, t] = STAMP.find((s) => s[0] === r); const spot = SPOT[onto];
-  const dip = Math.max(0, 1 - Math.abs(local - t) / 0.7); const hover = [spot[0], SHEET_Y + 0.75 - 0.6 * dip, spot[2]];
+  const dip = Math.max(0, 1 - Math.abs(local - t) / 0.7); // once it has stamped, the ring backs off 0.35 from its portrait, so the seal it left is seen instead of the ring's underside
+  const hover = [spot[0], SHEET_Y + 0.75 - 0.6 * dip, spot[2] - 0.35 * fadeIn(local, t + 0.5, t + 1.3)];
   const gather = [HAND[0] - 0.55 + 0.35 * 'ZTE'.indexOf(r), HAND[1] - 0.35, HAND[2] + 0.2];
   return lerp3(hover, gather, fadeIn(local, 15.0, 18.0));
 };
@@ -127,7 +128,7 @@ const SETS = {
       ];
       for (const [r, onto, t] of STAMP) {
         const p = ringAt(r, local); const spot = SPOT[onto]; const made = fadeIn(local, t, t + 0.4);
-        out.push(floated({ id: `ring${r}`, kind: 'disc', material: 'gold', channel: 2, pos: p, radius: 0.3, thick: 0.14, rot: [Math.PI / 2, 0, 0], g: 120 }, RING_WHY));
+        out.push(floated({ id: `ring${r}`, kind: 'disc', material: 'gold', channel: 2, pos: p, radius: 0.3, thick: 0.14, rot: [Math.PI / 2, 0, 0], g: 120, covers: 'a ring hides a seal only while pressing it or passing over on its way to the hand' }, RING_WHY));
         out.push({ id: `rl${r}`, kind: 'text', text: r, font: 'serif', material: 'iron', tint: '#3a2a10', channel: 2, pos: [p[0], p[1] + 0.16, p[2]], height: 0.36, rot: [-Math.PI / 2, 0, 0], grains: false });
         out.push({ id: `imp${onto}`, kind: 'disc', material: 'wax', tint: '#8c2f26', channel: 1, pos: [spot[0], SHEET_Y + 0.01, spot[2]], radius: 0.3, thick: 0.03, rot: [Math.PI / 2, 0, 0], alpha: made, grains: false });
         out.push({ id: `il${onto}`, kind: 'text', text: onto, font: 'serif', material: 'gold', channel: 2, pos: [spot[0], SHEET_Y + 0.1, spot[2]], height: 0.4, rot: [-Math.PI / 2, 0, 0], alpha: made, grains: false });
@@ -135,8 +136,8 @@ const SETS = {
       return out;
     },
     labels: (local, end) => [
-      { id: 'tri', text: 'ring Z stamps T · T stamps E · E stamps Z', at: [0, -0.2, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 9.6, 10.2) * (1 - fadeIn(local, 15.0, 15.4)) },
-      { id: 'count', text: `real or fictional, with or without H: ${OK.length} of ${AUTH.length} ways hold`, at: [0, 0.4, -0.2], tone: 'ember', size: 'xs', alpha: fadeIn(local, 11.4, 12.0) * (1 - fadeIn(local, 15.0, 15.4)) },
+      { id: 'tri', text: 'ring Z stamps T · T stamps E · E stamps Z', at: [0, SHEET_Y + 0.1, 1.0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 9.6, 10.2) * (1 - fadeIn(local, 15.0, 15.4)) },
+      { id: 'count', text: `real or fictional, with or without H: ${OK.length} of ${AUTH.length} ways hold`, at: [0, 0.52, -0.6], tone: 'ember', size: 'xs', alpha: fadeIn(local, 11.4, 12.0) * (1 - fadeIn(local, 15.0, 15.4)) },
       { id: 'h', text: 'H: off the page', at: [HAND[0], HAND[1] + 0.55, HAND[2]], tone: 'light', size: 'xs', alpha: fadeIn(local, 17.0, 17.6) * end(0) },
       { id: 'out', text: 'draw H, and he is on a page: the author is one further out', at: [0.8, 0.95, 0], tone: 'light', size: 'xs', alpha: fadeIn(local, 18.4, 19.0) * (1 - fadeIn(local, 26.8, 27.2)) },
       { id: 'lisp', text: 'seen from below: data, edited by an unchanged interpreter', at: [0.8, 0.95, 0], tone: 'gold', size: 'xs', alpha: fadeIn(local, 27.6, 28.2) * end(0) },

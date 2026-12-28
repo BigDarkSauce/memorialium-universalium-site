@@ -139,8 +139,9 @@ function wall(l, rows, { names = ROW_NAMES, diagFrom = 1, newFrom = 2, walkA = 9
   const u = Math.min(rows.length - 1, Math.max(0, (l - walkA) / (walkB - walkA) * (rows.length - 1)));
   const k = Math.floor(u); const f = u - k; const p = lerp3([WX(k), WY(k), 0.5], [WX(Math.min(k + 1, rows.length - 1)), WY(Math.min(k + 1, rows.length - 1)), 0.5], f);
   const off = ease((l - walkB - 0.3) / 1.2) * 0.62;
-  out.push({ kind: 'spheres', material: 'brass', channel: 2, points: [[p[0] + off, p[1] + 0.12 * Math.abs(Math.sin(f * Math.PI)), p[2]]], radius: 0.13, g: 60, from: diagFrom,
-    float: 'the walker: a brass pointer hopping in front of the digit being read' });
+  // the walker rests at the lower right corner of the digit it reads (+0.25, −0.26), pointing at it without hiding it
+  out.push({ kind: 'spheres', material: 'brass', channel: 2, points: [[p[0] + off + 0.25, p[1] - 0.26 + 0.12 * Math.abs(Math.sin(f * Math.PI)), p[2]]], radius: 0.13, g: 60, from: diagFrom,
+    float: 'the walker: a brass pointer hopping in front of the digit being read', covers: 'the pointer crosses a digit only mid-hop, between the digits it reads' });
   const dy = WY(newAt) - 0.18;
   out.push(words(newName, [WX(0) - 0.55, dy, 0.1], { h: 0.24, ink: 'gold', align: 'right', from: newFrom }));
   out.push(words('.', [WX(0) - 0.33, dy - 0.04, 0.1], { h: 0.3, font: 'mono', ink: 'gold', from: newFrom }));

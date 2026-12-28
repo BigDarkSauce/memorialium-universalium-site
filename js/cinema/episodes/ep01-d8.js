@@ -109,10 +109,10 @@ function puppets(l) {
     { kind: 'tubes', material: 'thread', channel: 2, paths: [[[-1.0, -0.25, -0.9], [-0.3, 2.0, -0.9]], [[0.5, -0.45, -0.9], [-0.1, 2.0, -0.9]]], thick: 0.01, g: 160, to: 1 },
     { kind: 'slab', material: 'wax', tint: '#d9b48a', channel: 2, pos: [-0.2, 2.125, -0.9], size: [0.6, 0.15, 0.3], g: 30, to: 1 },
     { id: 'inventor', kind: 'slab', material: 'wax', tint: '#d9b48a', channel: 3, pos: fig, size: [0.3, 0.9, 0.3], grains: false },
-    // dated cards stacked on the screen's top edge
-    ...board([0, 2.63, 0], ['Zeno, c. 450 BC'], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 }),
-    ...board([0, 2.18, 0], ['Carroll, 1895'], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 }),
-    ...board([0, 1.73, 0], ['this course, 2026'], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 }),
+    // dated cards stacked on the screen's top edge; while the camera walks behind the screen (it crosses the cards' plane at
+    // about 14.1 s and 20.0 s) each card's date is read from its back face, so the words always face the viewer
+    ...[[2.63, 'Zeno, c. 450 BC'], [2.18, 'Carroll, 1895'], [1.73, 'this course, 2026']].flatMap(([y, t]) => board([0, y, 0], [t], { h: 0.18, mat: 'stone', ink: 'gold', pad: 0.25, g: 60, from: 1 })
+      .map((b) => (b.kind === 'text' && l > 14.1 && l < 20.0 ? { ...b, pos: [b.pos[0], b.pos[1], -b.pos[2]], rot: [0, Math.PI, 0] } : b))),
   ];
 }
 

@@ -198,7 +198,7 @@ const SETS = {
     const [hx, hy, hz] = cellPos(1);
     out.push({ kind: 'band', material: 'gold', channel: 2, path: Array.from({ length: 25 }, (_, k) => [hx + 0.22 * Math.cos((k / 24) * Math.PI * 2), hy + 0.03, hz + 0.22 * Math.sin((k / 24) * Math.PI * 2)]), width: 0.03, closed: true, alpha: up(l, 26.6, 27.4), g: 40 });
     out.push(...[0, 1, 2, 3, 4].map((i) => ({ id: `bc-fence-post${i}`, kind: 'bar', material: 'iron', channel: 2, a: [1.25 + i * 0.25, SAND_Y, -0.1], b: [1.25 + i * 0.25, SAND_Y + 0.55, -0.1], thick: 0.02, from: 1, g: 10 })));
-    out.push({ id: 'bc-fence-rail', kind: 'bar', material: 'iron', channel: 2, a: [1.2, SAND_Y + 0.45, -0.1], b: [2.3, SAND_Y + 0.45, -0.1], thick: 0.02, from: 1, g: 10 });
+    out.push({ id: 'bc-fence-rail', kind: 'bar', material: 'iron', channel: 2, a: [1.2, SAND_Y + 0.45, -0.1], b: [2.3, SAND_Y + 0.45, -0.1], thick: 0.02, from: 1, g: 10, covers: 'the thin fence rail runs across the junk string it fences off' });
     out.push({ id: 'bc-sign', kind: 'slab', material: 'stone', channel: 1, tint: '#2a2622', pos: [1.75, SAND_Y + 0.22, -0.5], size: [1.3, 0.4, 0.06], from: 1, g: 40 });
     out.push({ kind: 'text', text: 'tt-Cqq', font: 'mono', height: 0.2, material: 'chalk', channel: 3, pos: [1.75, SAND_Y + 0.22, -0.4], from: 1, g: 200 });
     return out.map((p) => (/^bc-rim/.test(p.id ?? '') ? p : { ...p, float: 'resting on sand drawn as grains' }));

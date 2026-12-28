@@ -69,7 +69,7 @@ function dial(l) {
     { id: 'dial-meter-arm', kind: 'bar', material: 'iron', channel: 1, a: [DIAL[0], DIAL[1], -0.66], b: [DIAL[0], DIAL[1], -0.16], thick: 0.06, g: 20 },
     // the second case: a statement about strings, held as a string of another system
     ...named('dial-case2', board([1.7, -1.25, 0.1], ['count of I', 'mod 3 is never 0'], { h: 0.24, mat: 'stone', ink: 'chalk', pad: 0.4, g: 160, from: 1 })),
-    { id: 'dial-case2-glass', kind: 'slab', material: 'glass', channel: 2, pos: [1.7, -1.25, -0.05], size: [2.6, 1.15, 0.8], g: 140, from: 1 },
+    { id: 'dial-case2-glass', kind: 'slab', material: 'glass', channel: 2, pos: [1.7, -1.25, -0.05], size: [2.6, 1.15, 0.8], g: 140, from: 1, behindGlass: 'the statement is shown inside a clear glass case' },
   ];
 }
 

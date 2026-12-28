@@ -25,7 +25,7 @@ const gallery = () => [
 const CASE = [-0.9, -0.55, 0]; // the vitrine's centre
 const vitrine = (id = 'case') => [
   { id: `${id}-plinth`, kind: 'slab', material: 'stone', tint: '#e8e2d6', channel: 1, pos: [CASE[0], -1.45, 0], size: [1.4, 0.9, 1.0], g: 160 },
-  { id: `${id}-glass`, kind: 'slab', material: 'glass', tint: '#dfeaf2', channel: 1, pos: [CASE[0], -0.45, 0], size: [1.3, 1.1, 0.9], g: 200 },
+  { id: `${id}-glass`, kind: 'slab', material: 'glass', tint: '#dfeaf2', channel: 1, pos: [CASE[0], -0.45, 0], size: [1.3, 1.1, 0.9], g: 200, behindGlass: 'the quoted word is displayed inside a clear glass vitrine' },
 ];
 const qDepth = (local) => (local < 22.0 ? 0 : local < 27.4 ? 1 : 2);
 const ROUND = QUOTED.every((w) => [0, 1, 2, 3].every((k) => { const u = unquote(quote(w, k)); return u.s === w && u.depth === k; }));

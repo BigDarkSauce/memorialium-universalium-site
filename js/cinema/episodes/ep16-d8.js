@@ -272,7 +272,7 @@ const SETS = {
       const out = [
         ...basin('pool', POOL5, 2.2),
         tracers('trace', POOL5, 2.1, 'salt', 600),
-        floated({ id: 'self', kind: 'spheres', material: 'glass', channel: 2, points: [[0, -0.75, 0]], radius: 0.48, g: 160 }, 'the self-symbol rides the vortex like a glass float on the turning water'),
+        floated({ id: 'self', kind: 'spheres', material: 'glass', channel: 2, points: [[0, -0.75, 0]], radius: 0.48, g: 160, behindGlass: 'the glass float is clear, so the letter reads through it' }, 'the self-symbol rides the vortex like a glass float on the turning water'),
         floated({ id: 'mirror', kind: 'lens', material: 'glass', tint: '#cfd8e2', channel: 2, pos: [0, -0.75, 0], radius: 0.3, thick: 0.03, rot: [0, local * 0.5, 0], g: 80 }, 'the self\'s mirror, turning inside the glass float that holds it'),
         { id: 'sugg', kind: 'text', text: 'L', font: 'serif', material: 'gold', channel: 3, pos: [L[0], -0.85 + 0.3 * (1 - u), L[2]], height: 0.5, alpha: 1 - fadeIn(local, 14.6, 15.4), grains: false },
         { id: 'out', kind: 'text', text: 'L', font: 'serif', material: 'gold', channel: 3, pos: [0, 0.0 + 0.25 * fadeIn(local, 17.0, 19.0), 0], height: 0.7, alpha: fadeIn(local, 17.0, 17.8), grains: false },
