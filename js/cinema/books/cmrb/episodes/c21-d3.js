@@ -108,7 +108,7 @@ const laws = set('sl', (l) => {
     'print: Σ over (p,q,r) ≠ (d,p,s)',
     'reuses p; read "every other input"',
   ], { h: 0.15, froms: [1, 1, 1, 3, 5, 5, 5, 5, 5], from: 1, inks: ['gold', 'gold', 'gold', 'gold', 'gold', 'gold', 'gold', 'chalk', 'chalk'] }));
-  // the common slip and the printed term, on a small slate of their own
+  // the contrast and the printed term, on a small slate of their own
   out.push(...board('sl-sk', [3.2, 0.95, -1.2], ['not on the input: (B − V)·z·Σ w·x', 'printed: z gates f(V), the self-excitation'], { h: 0.15, from: 4, inks: ['chalk', 'gold'] }));
   // a film strip of four frames whose bars are the settled weights
   // a film strip of four frames hung from a brass rail on two rods

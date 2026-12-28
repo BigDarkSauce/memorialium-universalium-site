@@ -127,7 +127,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 17.8, say: `Obstacle at 8°: swerve to ${f2(V.ST_O8.direction)}°; at 12°, to ${mn(V.ST_O12.direction)}°.` },
         { at: 22.2, say: `At 10° the peaks tie, ${mn(V.ST_O10.peaks[0].x)} and ${f2(V.ST_O10.peaks[1].x)}°: any noise decides.` },
         { at: 26.4, say: `Goal at 50°, beyond 2σ: two summits, ${f2(V.ST_50.peaks[0].x)} and ${f2(V.ST_50.peaks[1].x)}°.` },
-        { at: 30.6, say: 'A common slip expects one summit in between: beyond 2σ apart there are two.' },
+        { at: 30.6, say: 'Not one summit in between: beyond 2σ apart there are two.' },
         { at: 34.8, say: 'Your turn: turn your eyes, trust the copy, place the obstacle.' },
       ],
       camera: phonedAt([at(0, [0.3, 1.6, 9.6], [0.1, 0.0, 0], 10), at(4, [0.0, 5.4, 7.6], [0.0, -1.2, -0.6], 10), at(20, [0.8, 5.0, 7.8], [0.2, -1.2, -0.6], 10), at(40, [0.0, 5.4, 7.6], [0.0, -1.2, -0.6], 10)], [[0, [0.2, -1.2, 0.8], 5.6], [9.0, [0.0, 0.5, -3.0], 6.6], [13.4, [0.0, -0.6, 0.8], 5.6], [26.4, [0.6, -0.4, 0.5], 6.0], [30.6, [0.0, 0.5, -3.0], 6.6], [34.8, [0.2, -0.4, 0.8], 5.6]]),

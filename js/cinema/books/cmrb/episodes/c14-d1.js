@@ -216,7 +216,7 @@ const paths2 = set('p2', (l) => {
 
 // ---- bottom-paths-3 ----------------------------------------------------------------------------------------------------
 const coil = (x0, y0, y1, n = 8, r = 0.13, z = 0.2) => Array.from({ length: n * 6 + 1 }, (_, i) => { const t = i / (n * 6); return [x0 + r * Math.cos(t * n * 2 * Math.PI), y0 + (y1 - y0) * t, z + r * Math.sin(t * n * 2 * Math.PI)]; });
-const LINE6 = 'not a gain, as often pictured: a slight bias';
+const LINE6 = 'not a gain: a slight bias';
 const paths3 = set('p3', (l) => {
   const att = l >= 17.2 ? ease((l - 17.4) / 1.2) : 0;
   const weak = V.ATT[0]; const strong = V.ATT[3];
