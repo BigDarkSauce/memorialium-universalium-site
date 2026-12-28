@@ -44,7 +44,8 @@ const tideGate = set('tg', (l) => {
   out.push(...ch.pieces, plot('tg-c0', ch.map, ci === 0 ? upto(NORM[0], u0) : NORM[0], { mat: 'chalk' }));
   out.push(plot('tg-c1', ch.map, ci === 1 ? upto(NORM[1], u0) : NORM[1].slice(0, 2), { mat: 'brass', from: 3 }));
   out.push(marker('tg-m', ch.map, 0.5, 1.05));
-  out.push(word('tg-cn', 'gauge: R(t) trained at 0.4 s (chalk) and 1.6 s (brass)', [2.6, 1.95, -0.48], { h: 0.12, ink: 'chalk' }));
+  out.push(word('tg-cn', 'gauge: R(t) trained at 0.4 s (chalk)', [2.6, 2.01, -0.48], { h: 0.12, ink: 'chalk' }));
+  out.push(word('tg-cn2', 'and at 1.6 s (brass)', [2.6, 1.84, -0.48], { h: 0.12, ink: 'chalk' }));
   out.push(word('tg-cx', 'time in units of the trial (0 to 2 ISI); ISI marked', [2.6, -0.62, -0.48], { h: 0.11, ink: 'chalk' }));
   out.push(...board('tg-pd', [2.6, -1.35, -0.4], [
     'sharp at the ISI: the wait is unguarded',

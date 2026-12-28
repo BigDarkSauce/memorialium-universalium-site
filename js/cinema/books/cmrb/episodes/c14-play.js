@@ -71,7 +71,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 12.6, say: 'Prediction: attention should bias groupings most where evidence is ambiguous.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 0.6, 9.6], [0, 0.2, 0], 9.5), cam(16, [0.0, 0.7, 9.8], [0, 0.2, 0], 9.5)],
-        [[0, [0, -0.3, 0], 7.8], [9.0, [0, -0.95, 0.2], 4.4], [12.6, [0, 0.7, 0], 5.4]]),
+        [[0, [0, -0.3, 0], 7.8], [9.0, [0, -0.95, 0.5], 3.3], [12.6, [0, 0.4, 0.4], 3.4]]),
       shots: [{ at: 0.4, dur: 2.6, stagger: 0.5, lift: 0.8 }, { at: 4.6, dur: 1.0, stagger: 0.2 }, { at: 8.8, dur: 1.2, stagger: 0.2 }],
     },
     {
@@ -176,7 +176,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 21.0, say: 'Mortar sets for good; learning stays gradual and reversible.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 3.2, 8.8], [0, -0.8, 0], 10), cam(13, [0.4, 2.6, 8.2], [0.3, -0.8, 0], 10), cam(24, [0.0, 3.0, 8.8], [0, -0.8, 0], 10)],
-        [[0, [0, -0.8, 0.3], 7.6], [5.0, [0, 1.25, -1.6], 6.4], [9.2, [0.1, -0.4, 0.9], 5.4], [13.4, [0, 0.3, -0.6], 5.8], [17.6, [0, 0.9, -1.4], 5.75], [21.2, [0, -0.6, 0.5], 7.6]]),
+        [[0, [0, -0.8, 0.3], 7.6], [5.0, [0, 1.2, -1.6], 5.6], [9.2, [0.1, -0.4, 0.9], 5.4], [13.4, [0, 0.4, -0.8], 5.4], [17.6, [0, 0.9, -1.4], 5.3], [21.2, [0, -0.6, 0.5], 7.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 4.8, dur: 1.2, stagger: 0.2 }, { at: 9.0, dur: 1.0, stagger: 0.2 }, { at: 13.2, dur: 1.2, stagger: 0.2 }, { at: 17.4, dur: 1.2, stagger: 0.2 }, { at: 21.2, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our toy: E_t = 1, J_t = 0.9, surround 0.5, learning rate 1, lantern bias 0.3', right: 0.1, up: 0.92 },
     },

@@ -94,7 +94,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Wheels spinning hardest at the shower collect the most gold.' },
         { at: 21.4, say: `Remove habituation and sampling never stops: the trace is erased, R = ${f4(D0)}.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.4, 9.0], [0.2, -0.1, 0], 10), cam(26, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.45, 0.2, 0], 5.9], [5.2, [3.15, 0.2, 0], 5.8], [17.9, [-2.45, 0.2, 0], 5.9], [22.1, [3.15, 0.2, 0], 5.8]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.4, 9.0], [0.2, -0.1, 0], 10), cam(26, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.45, 0.2, 0], 5.9], [5.2, [2.9, 0.6, -0.6], 4.4], [17.9, [-2.45, 0.2, 0], 5.9], [22.1, [2.9, 0.6, -0.6], 4.4]]),
       shots: shots(6),
       model: { text: modelSaid('our ISI 0.4 s'), up: 0.86 },
     },
@@ -251,10 +251,12 @@ const gated1 = set('g1', (l) => {
   out.push(...board('g1-dv', [2.9, 1.1, -0.6], [
     'dzᵢ/dt = E f(xᵢ) yᵢ ( −zᵢ + I(US) )',
     'gate: learn only while sampling',
-    'descent: toward I(US) in the shower, toward 0 after',
-    `one pulse: z = 1 − exp(−E g dur) = ${f3(Z1)}  (g 0.2, 0.05 s)`,
+    'descent: toward I(US) in the shower,',
+    '   toward 0 after',
+    `one pulse: z = 1 − exp(−E g dur) = ${f3(Z1)}`,
+    '   (g 0.2, 0.05 s)',
     `D = 0 (no habituation): R peak ${f4(D0)}`,
-  ], { h: 0.14, froms: [0, 1, 2, 3, 5], inks: ['gold', 'gold', 'gold', 'gold', 'rust'], from: 0 }));
+  ], { h: 0.14, froms: [0, 1, 2, 2, 3, 3, 5], inks: ['gold', 'gold', 'gold', 'gold', 'gold', 'gold', 'rust'], from: 0 }));
   return out;
 }, (l, end) => [
   lab('pan', 'pans fill under wheels spinning at the shower', [-2.0, 1.35, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 17.4, 18.0, 20.8, 21.4) }),

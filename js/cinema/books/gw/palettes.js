@@ -1,0 +1,13 @@
+/**
+ * The metaphor palettes of Grossberg's works (pure data, one file per station in ./palettes/wNN.js, so station builders never
+ * share a file). A station gets its palette with its film; a planned station has none yet. Each is checked by
+ * js/core/cinema/metaphor.js against the shared lexicon and materials.
+ *
+ *   PALETTES: { [stationId]: palette }
+ */
+import w01 from './palettes/w01.js';
+import w02 from './palettes/w02.js';
+import w05 from './palettes/w05.js';
+import w03 from './palettes/w03.js';
+
+export const PALETTES = Object.freeze({ w01, w02, w03, w05 });

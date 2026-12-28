@@ -87,7 +87,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'LAMINART, 1999, came before the data, 2001. Next: 3D LAMINART.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 5.6, 6.0], [0, -0.6, 0], 10), cam(15, [0.4, 4.8, 6.4], [0.2, -0.6, 0], 10), cam(30, [0.0, 3.4, 8.4], [0, -0.3, 0], 10)],
-        [[0, [0, -0.8, 0], 7.6], [13.4, [0, 1.5, -3.4], 7.6], [17.6, [0.6, -0.65, -0.6], 7.2], [21.6, [0, -0.8, 0], 7.6], [26.0, [0.1, -0.1, -2.5], 5.2]]),
+        [[0, [0, -0.8, 0], 7.6], [13.4, [0, 1.5, -3.4], 7.6], [17.6, [0.0, -0.65, -0.6], 6.4], [21.6, [0.0, -0.3, -0.6], 5.2], [26.0, [0.1, -0.1, -2.5], 5.2]]),
       shots: shots(7),
       model: { text: 'our toy: 20 aligned dots per path, slow rate 0.05 a night, fast rate 1', right: 0.1, up: 0.6 },
     },
@@ -258,10 +258,11 @@ const learning = set('la', (l) => {
   if (k >= 6) out.push(...loom('la-lm', { x0: 0, y0: LY0, w: 1.6, z: -2.4, names: false, warp: 0.5, from: 6 }), ...loom('la-lm2', { x0: 0.25, y0: LY0, w: 1.6, z: -2.6, names: false, warp: 0, path: false, from: 6 }));
   out.push(...slateOn('la-sl', [0, 1.9, -3.4], [
     'y = max(0, E − J)/(1 + E + J),  E = 0.05 × 20',
-    `z = 1 − e^(−0.05·y·n):  ${V.RIM.slice(1).map((r, i) => `${V.RIM_NIGHTS[i + 1]}: ${f3(r.z)}`).join('  ')}`,
+    'z = 1 − e^(−0.05·y·n):',
+    `${V.RIM.slice(1).map((r, i) => `${V.RIM_NIGHTS[i + 1]}: ${f3(r.z)}`).join('  ')}`,
     `letters, attended: ${f3(V.RIM[0].zLetters)} in one night`,
     `inside the surround: ${f3(V.RIM_IN.z)}`,
-  ], { h: 0.18, froms: [3, 4, 5, 5], from: 3, to: 6, floorY: YARD }));
+  ], { h: 0.18, froms: [3, 4, 4, 5, 5], from: 3, to: 6, floorY: YARD }));
   return out;
 }, (l, end) => [
   lab('ls', 'the attended letters: V and D among distractors', [0, 0.95, 0], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.4, 9.0) }),

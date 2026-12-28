@@ -192,8 +192,9 @@ const watchdog = set('wd', (l) => {
   out.push({ id: 'wd-pw', kind: 'bar', material: 'gold', channel: 3, a: V3(ch.map(V.WIN.start, 0.02), 0.05), b: V3(ch.map(V.WIN.end, 0.02), 0.05), thick: 0.05, g: 40, from: 4 });
   out.push(marker('wd-now', ch.map, tau, 1.05, { mat: 'brass', from: 3 }));
   out.push(...ticks('wd-tk', ch.map, [0, 0.5, 1, 1.5, 2], { from: 3, fmt: (t) => `${t}` }));
-  out.push(word('wd-cn', 'orienting drive 1 − 10·R/Rₚₑₐₖ (chalk), vigilance 0.5 (rust)', [2.6, 1.98, -0.38], { h: 0.12, ink: 'chalk', from: 3 }));
-  out.push(...board('wd-pr', [2.6, -1.0, -0.3], V.PROBES.map((p) => `t = ${p.t} s: drive ${f3(Math.max(0, p.excess))}  ${p.what}`), { h: 0.13, from: 4, to: 6 }));
+  out.push(word('wd-cn', 'orienting drive 1 − 10·R/Rₚₑₐₖ (chalk),', [2.6, 2.04, -0.38], { h: 0.12, ink: 'chalk', from: 3 }));
+  out.push(word('wd-cn2', 'vigilance 0.5 (rust)', [2.6, 1.86, -0.38], { h: 0.12, ink: 'chalk', from: 3 }));
+  out.push(...board('wd-pr', [2.6, -1.18, 0.35], V.PROBES.flatMap((p) => [`t = ${p.t} s: drive ${f3(Math.max(0, p.excess))}`, `   ${p.what}`]), { h: 0.13, from: 4, to: 6 }));
   const sl = 'printed: expected vs expected';
   out.push(...board('wd-sl', [2.6, -1.0, -0.3], [sl, 'read: expected vs unexpected non-occurrences'], { h: 0.14, inks: ['rust', 'gold'], from: 6 }));
   out.push({ id: 'wd-x', ...strike('wd-x', [2.6, -1.0 + 0.5 * 0.14 * 1.6, -0.3 + 0.07 - 0.034], sl, 0.14, { from: 6 }), float: 'a strike through printed words on the slate' });
@@ -201,7 +202,7 @@ const watchdog = set('wd', (l) => {
 }, (l, end) => [
   lab('early', 'an early parcel: seen and eaten', [-2.6, -0.8, 0.8], { tone: 'gold', size: 'xs', alpha: win(l, 9.0, 9.6, 12.4, 13.0) }),
   lab('loose', 'a mismatch loosens; the timed weight tightens', [-2.6, 1.6, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 13.6, 14.2, 16.8, 17.4) }),
-  lab('due', 'nothing when due: leash slack, the dog barks', [-2.6, 1.6, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 21.8, 22.4, 25.0, 25.6) }),
+  lab('due', 'nothing when due: leash slack, the dog barks', [2.6, 2.45, -0.3], { tone: 'gold', size: 'xs', alpha: win(l, 21.8, 22.4, 25.0, 25.6) }),
   lab('brk', 'no dog: the curve is the orienting net input', [0.8, 2.6, 0.2], { tone: 'dim', size: 'xs', alpha: end(26.2) }),
 ]);
 

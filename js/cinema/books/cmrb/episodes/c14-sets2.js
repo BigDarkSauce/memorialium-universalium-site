@@ -184,12 +184,13 @@ const stepping = set('ss', (l) => {
   const lamp = lantern('ss-lamp', { foot: [SX(3), MUD_TOP, -0.98], height: 1.1, from: 4 });
   out.push(...lamp.pieces);
   out.push({ id: 'ss-light', ...flame(lamp.at.flame, { g: 220, h: 0.3, mat: 'light', from: 4 }) });
-  out.push(...slateOn('ss-sl', [0, 1.25, -1.6], [
+  out.push(...slateOn('ss-sl', [0, 1.1, -1.6], [
     `matched layer 4: ${f3(V.SP.stones[3].layer4)}   stray: ${f3(V.SP.stray.x0)} → ${f3(V.SP.stray.x)}`,
-    `mortar half-set: line ${f3(V.SP.stones[3].setTime)}, ends ${f3(V.SP.stones[0].setTime)}, stray never`,
+    `mortar half-set: line ${f3(V.SP.stones[3].setTime)}, ends ${f3(V.SP.stones[0].setTime)},`,
+    '   stray never',
     `lantern at the middle: ${V.SP_LIT.stones.slice(3, 5).map((s) => f3(s.setTime)).join(' → ')}`,
     `   → ${V.SP_LIT.stones.slice(5).map((s) => f3(s.setTime)).join(' → ')} outward`,
-  ], { h: 0.18, froms: [1, 3, 4, 4], from: 1 }));
+  ], { h: 0.18, froms: [1, 3, 3, 4, 4], from: 1 }));
   return out;
 }, (l, end) => [
   lab('ind', 'inducers: the two shores', [-4.4, SY + 0.6, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.4, 9.0) }),

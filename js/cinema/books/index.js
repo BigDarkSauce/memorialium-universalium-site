@@ -53,6 +53,11 @@ registerBook({
   study: 'docs/rebuild/cmrbf-study', notes: 'js/cinema/books/cmrbf/notes', lessons: 'examples/corpus/cmrbf/compiled/lessons', status: 'building',
   load: () => import('./cmrbf.js'),
 });
+registerBook({
+  id: 'gw', short: 'Works', title: "Grossberg's works", subtitle: 'Embedding fields and after: every published paper, studied in waves', author: 'Stephen Grossberg', prefix: 'w',
+  study: 'docs/rebuild/grossberg-study', notes: 'js/cinema/books/gw/notes', lessons: 'examples/corpus/gw/compiled/lessons', status: 'building',
+  load: () => import('./gw.js'),
+});
 
 export const books = () => [...REG.values()];
 export const bookById = (id) => REG.get(id) ?? null;

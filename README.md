@@ -25,7 +25,8 @@ piece of work must meet, and how a book becomes a palace.
 
 Books so far:
 - *Gödel, Escher, Bach*: 16 stations and 186 films, with 1,259 study questions answered in our own words.
-- *Conscious Mind, Resonant Brain*: being built.
+- *Conscious Mind, Resonant Brain*: 22 stations with their deep dives, and 26 more on its foundations.
+- *Foundations of Gödel, Escher, Bach* and *Grossberg's works* (the papers behind the second book): being built, station by station.
 
 The facts come from open sources. No book text, dialogue or copyrighted figure is copied.
 

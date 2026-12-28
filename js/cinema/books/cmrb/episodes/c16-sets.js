@@ -40,7 +40,7 @@ const deltaSet = set('dl', (l) => {
     txt('dl-tr1', 'dorsal: where? how?', [RP[0], FY + 1.75, RP[2] - 1.5 + 0.17], { h: 0.17 }),
     txt('dl-tr2', 'sound → action', [RP[0], FY + 1.47, RP[2] - 1.5 + 0.17], { h: 0.17, ink: 'chalk' }),
     txt('dl-a1', 'A1', [0, FY + 0.75, -2.7], { h: 0.3 }),
-    ...slateOn('dl-inv', [0, FY + 1.35, -3.4], ['build: speaker-invariant, rate-invariant meaning', 'keep in parallel: who spoke, how fast'], { h: 0.17, from: 1 }),
+    ...slateOn('dl-inv', [0, FY + 1.35, -3.4], ['build: speaker-invariant,', '   rate-invariant meaning', 'keep in parallel: who spoke, how fast'], { h: 0.17, from: 1 }),
   ];
 }, (l, end) => [
   lab('v', 'to anterior temporal cortex: identification', [LP[0], FY + 0.25, LP[2] + 1.0], { tone: 'light', size: 'xs', alpha: win(l, 4.8, 5.4, 12.6, 13.0) }),
