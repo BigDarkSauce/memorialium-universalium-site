@@ -76,7 +76,7 @@ export const PLAY = phonedPlay(PHONE, {
       ],
       camera: [cam(1.6, [0.0, 1.6, 9.0], [0, 0.0, 0], 10), cam(17, [0.6, 1.4, 8.6], [0.2, 0.0, 0], 10), cam(34, [0.0, 1.6, 9.0], [0, 0.1, 0], 10)],
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0), shot(30.8)],
-      model: { text: 'our toy meals (Phase 3 numbers): tastes and drives in 0..1', up: 0.86 },
+      model: { text: 'our toy meals: tastes and drives in 0..1', up: 0.86 },
     },
   ],
 });
@@ -157,10 +157,9 @@ const motivator = set('ma', (l) => {
   const msl = slateFit('ma-sl', [-0.6, 1.45, -2.4], [
     'our toy: dopamine = PPTN drive above threshold − timed striosomal inhibition',
     'W_PD = 1, Γ_P = 0.2, W_RP = W_SP = 1, learned W_iS = 0.8, inhibition 0.8 (ours)',
-    'Phase 2: "the book\'s SNc equation"',
     'the book prints only the variables (Fig. 14.4a); its caption writes GP for Γ_P',
-  ], { h: 0.14, froms: [4, 4, 7, 7] });
-  out.push(...msl, strikeLine(msl, 'Phase 2: "the book\'s SNc equation"', 'ma-sl-slate-strike', { from: 7 }));
+  ], { h: 0.14, froms: [4, 4, 7] });
+  out.push(...msl);
   return out;
 }, (l, end) => [
   lab('lamp', 'the keeper keeps the lamp toward ships expected home: sustained cortex-amygdala-OFC resonance', [-2.0, FY + 2.6, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 9.0, 9.4) }),
@@ -205,9 +204,9 @@ const learning = set('lv', (l) => {
     `drives (1, 0.3, 0.3, 0.3): ${f2(V.MAIN_FED)}`,
     `cue habituated × 0.4: ${f2(V.MAIN_HAB)}`,
     `dessert (1, 0, 0, 0.3), fresh: ${f2(V.DESSERT_FED)} = ${f1(V.RATIO)}×`,
-    'Phase 2: dimmed the dessert\'s own sweet drive',
+    'not every drive dims: sweet stays at 1',
   ], { h: 0.14, froms: [1, 2, 4, 4, 5, 6, 6] });
-  out.push(...lsl, strikeLine(lsl, 'Phase 2: dimmed the dessert\'s own sweet drive', 'lv-sl-slate-strike', { from: 6 }));
+  out.push(...lsl);
   return out;
 }, (l, end) => [
   lab('glu', 'real cells: glucose-sensitive neurons in LH are excited by low glucose and by its taste', [-1.3, JY + 1.25, 0], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),

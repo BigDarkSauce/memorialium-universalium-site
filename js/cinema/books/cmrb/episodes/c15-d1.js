@@ -111,7 +111,7 @@ const polarity = set('pc', (l) => {
     'x = [L + R − g(nₗ + nᵣ) − θ]⁺',
     `(1, 1) → ${f3(V.OB11.x)} · (1, 0.8) → ${f3(V.OB108.x)} · (1, 0.2) → 0`,
     `plain [L + R − θ]⁺: (1, 0.2) → ${f2(V.OB102.plain)}`,
-    `Phase 1 toy: ${f2(V.RD11.y)} and ${f2(V.RD102.raw)} → 0`,
+    `rectified-difference toy: ${f2(V.RD11.y)} and ${f2(V.RD102.raw)} → 0`,
   ], { h: 0.14, from: 4, froms: [4, 4, 4, 5, 5], w: 4.2, stand: false }));
   out.push(...slateOn('pc-ll', [3.0, -0.75, SZ], [
     `weakest match Rₘᵢₙ = (g − 1)L + θ = ${f2(V.RMIN)} at L = 1`,
@@ -228,9 +228,9 @@ function obligateByIntegration(L, R, { w = 0.9, g = 1.2, theta = 0.3 } = {}) {
 }
 
 export const PROOFS = Object.freeze({
-  'c15d1.polarity-contrast': P('The balance gate: for left and right contrasts 0.2 to 2, the obligate cell\'s closed form equals an RK4 integration of its interneurons; it stays silent whenever the weaker eye is below (g − 1)·stronger + θ, while a plain summing cell fires for one eye alone; the Phase 1 toy gives 1.5 and 0; and opposite polarities never match.',
+  'c15d1.polarity-contrast': P('The balance gate: for left and right contrasts 0.2 to 2, the obligate cell\'s closed form equals an RK4 integration of its interneurons; it stays silent whenever the weaker eye is below (g − 1)·stronger + θ, while a plain summing cell fires for one eye alone; the rectified-difference toy gives 1.5 and 0; and opposite polarities never match.',
     () => {
-      if (rectifiedDifference(1, 1).y !== 1.5 || rectifiedDifference(1, 0.2).y !== 0) return { ok: false, cases: 1, fault: 'Phase 1 toy' };
+      if (rectifiedDifference(1, 1).y !== 1.5 || rectifiedDifference(1, 0.2).y !== 0) return { ok: false, cases: 1, fault: 'rectified-difference toy' };
       const opp = davinci({ left: { edges: [{ x: 0, pol: -1 }], spans: [] }, right: { edges: [{ x: 0, pol: 1 }], spans: [] } });
       if (opp.matches.length) return { ok: false, cases: 1, fault: 'opposite polarities matched' };
       return every(grid([0.2, 0.5, 1, 1.5, 2], [0.2, 0.5, 1, 1.5, 2]), ([L, R]) => {

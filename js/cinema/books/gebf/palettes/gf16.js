@@ -21,5 +21,5 @@ export default P('gf16', 'A diagonal that defeats every decider.',
     C('the decision problem', 'wax seal', 'wax', 'gf16d1:notary',
       ['the decision problem', 'a notary who stamps but cannot refuse', 'gf16d1.notary', 'Caption: "the notary is a program, not a judge"; the notary figure becomes clockwork.']),
     C('undecidable to unprovable', 'logbook', 'light', 'gf16d2:logbook',
-      ['undecidable to unprovable', 'a lighthouse logbook', 'gf16d2.logbook', 'Caption: "never arriving is not a long wait"; the clock on the ledge is crossed out.']),
+      ['undecidable to unprovable', 'a lighthouse logbook', 'gf16d2.logbook', 'Caption: "never arriving is not a long wait"; the hourglass on the ledge is crossed out.']),
   ]);

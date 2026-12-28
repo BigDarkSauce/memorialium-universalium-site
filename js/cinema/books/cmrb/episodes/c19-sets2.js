@@ -39,9 +39,8 @@ const twoSeesaws = set('ts', (l) => {
     if (l >= 27.0) out.push({ ...txt(J > 0 ? `OFF ${f4(V.NOV[k])}` : 'stays level', [SX[k], FY + 1.35, SZ + 0.1], { h: 0.13, ink: J > 0 ? 'gold' : 'chalk', from: 6 }), id: `ts-r${k}` });
   });
   if (gust > 0 && gust < 1) out.push({ ...cloud('smoke', [1.5, FY + 1.5, SZ], [4.6, 0.6, 0.6], { g: 260, k: 0.5 * (1 - gust) + 0.2 }), id: 'ts-gust' });
-  // the book's swapped roles, struck and corrected, head the one slate
+  // the book's roles of I and J head the one slate
   const sl = slateFit('ts-sl', [1.5, 1.9, -1.5], [
-    'Phase 2: J tonic, I phasic',
     'the book: I tonic arousal, J phasic input',
     'S₁ = f(I + J),  S₂ = f(I)      (I tonic arousal, J phasic input)',
     'dy/dt = A(B − y) − S·y   ⇒   y* = AB/(A + S)',
@@ -50,8 +49,8 @@ const twoSeesaws = set('ts', (l) => {
     'gust I → I*:  OFF = ABJ(ΔI − A) / ((A+I)(A+I+J))',
     `ΔI = 0.5:  ${f4(V.NOV[0])} (J = 1) · ${f4(V.NOV[1])} (J = 0.5) · 0 (J = 0) · ΔI = 0.05: ${sgn(f4(V.NOV_WEAK))}`,
     `J off:  OFF = ABf(I)[…]/(…) = ${f4(V.DIP.rebound)} = ${f2(V.DIP.ratio)} × ON,  half-life ${f3(V.HALF)}`,
-  ], { h: 0.15, froms: [3, 3, 3, 4, 4, 5, 6, 7, 8] });
-  out.push(...sl, strikeLine(sl, 'Phase 2: J tonic, I phasic', 'ts-sl-slate-strike', { from: 3 }));
+  ], { h: 0.15, froms: [3, 3, 4, 4, 5, 6, 7, 8] });
+  out.push(...sl);
   return out;
 }, (l, end) => [
   lab('now', 'bursts and dips: Now Print signals, broadcast widely; the book prints no equation for this filter', [-3.1, FY + 2.85, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 5.4, 6.0, 8.6, 9.0) }),

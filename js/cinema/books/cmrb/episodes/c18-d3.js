@@ -68,7 +68,7 @@ export const PLAY = phonedPlay(PHONE, {
         { at: 13.0, say: 'Too faint to sample the outcome, it never becomes a conditioned reinforcer.' },
         { at: 17.2, say: 'Then how can a new cue learn, if the US suppresses all others?' },
         { at: 21.4, say: 'Timing: planted earlier, the cue drinks while the US is still rising.' },
-        { at: 25.6, say: 'Blocking in Phase 2 is that zero-interval failure, with CS1 as the US.' },
+        { at: 25.6, say: 'In the experiment\'s second phase, blocking is that zero-interval failure: CS1 is the US.' },
       ],
       camera: [cam(1.6, [0, 0.4, 9.6], [0, 0.0, 0], 10), cam(30, [0.2, 0.5, 9.8], [0.1, 0.0, 0], 10)],
       shots: shots(7),

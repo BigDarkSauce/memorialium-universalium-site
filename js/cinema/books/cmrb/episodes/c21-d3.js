@@ -34,7 +34,7 @@ export const PLAY = phonedPlay(PHONE, {
         { at: 4.6, say: 'STM: μ[−AV + (B − V)(Σwx + f(V)·z) − (C + V)·Σg(Vₖ)].' },
         { at: 8.8, say: 'μ multiplies everything: it sets the speed, not where the cell settles.' },
         { at: 13.0, say: 'MTM: dz/dt = η[(1 − z) − γ·z·f(V)²]: strong self-excitation uses up the gate.' },
-        { at: 17.2, say: 'The gate multiplies self-excitation, not the input: our earlier sketch erred.' },
+        { at: 17.2, say: 'The gate multiplies self-excitation, not the input as in a gated dipole.' },
         { at: 21.4, say: `LTM: grow by own input, shrink by others: w = ${list(V.LTM_W, f3)}.` },
       ],
       camera: [cam(0, [0.0, 1.2, 9.4], [0, 0.2, -0.6], 10.5), cam(14, [0.3, 1.3, 9.0], [0.2, 0.2, -0.6], 10.5), cam(28, [0.0, 1.3, 9.6], [0, 0.2, -0.6], 10.5)],
@@ -108,11 +108,8 @@ const laws = set('sl', (l) => {
     'print: Σ over (p,q,r) ≠ (d,p,s)',
     'reuses p; read "every other input"',
   ], { h: 0.15, froms: [1, 1, 1, 3, 5, 5, 5, 5, 5], from: 1, inks: ['gold', 'gold', 'gold', 'gold', 'gold', 'gold', 'gold', 'chalk', 'chalk'] }));
-  // the sketch struck and the printed term, on a small slate of their own
-  const sketch = 'sketch: (B − V)·z·Σ w·x';
-  const sk = board('sl-sk', [3.2, 0.95, -1.2], [sketch, 'printed: z gates f(V), the self-excitation'], { h: 0.15, from: 4, inks: ['chalk', 'gold'] });
-  const skl = sk.find((q) => q.text === sketch);
-  out.push(...sk, { ...strike('sl-sk-slate-st', skl.pos, sketch, 0.15, { from: 4 }), id: 'sl-sk-slate-st' });
+  // the common slip and the printed term, on a small slate of their own
+  out.push(...board('sl-sk', [3.2, 0.95, -1.2], ['not on the input: (B − V)·z·Σ w·x', 'printed: z gates f(V), the self-excitation'], { h: 0.15, from: 4, inks: ['chalk', 'gold'] }));
   // a film strip of four frames whose bars are the settled weights
   // a film strip of four frames hung from a brass rail on two rods
   out.push({ id: 'sl-rail', kind: 'bar', material: 'brass', channel: 1, a: [2.25, -0.32, -1.4], b: [4.6, -0.32, -1.4], thick: 0.03, g: 20, from: 5 });

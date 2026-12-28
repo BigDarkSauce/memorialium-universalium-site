@@ -216,7 +216,7 @@ const paths2 = set('p2', (l) => {
 
 // ---- bottom-paths-3 ----------------------------------------------------------------------------------------------------
 const coil = (x0, y0, y1, n = 8, r = 0.13, z = 0.2) => Array.from({ length: n * 6 + 1 }, (_, i) => { const t = i / (n * 6); return [x0 + r * Math.cos(t * n * 2 * Math.PI), y0 + (y1 - y0) * t, z + r * Math.sin(t * n * 2 * Math.PI)]; });
-const LINE6 = 'Phase 2: attention as a gain  →  corrected: a slight bias';
+const LINE6 = 'not a gain, as often pictured: a slight bias';
 const paths3 = set('p3', (l) => {
   const att = l >= 17.2 ? ease((l - 17.4) / 1.2) : 0;
   const weak = V.ATT[0]; const strong = V.ATT[3];
@@ -237,9 +237,6 @@ const paths3 = set('p3', (l) => {
     `gain toy: ${f3(V.GAIN[0].before)} → ${f3(V.GAIN[0].after)},  ${f3(V.GAIN[1].before)} → ${f3(V.GAIN[1].after)};  0 → ${f3(V.GAIN0.after)}`,
     LINE6,
   ], { h: 0.15, froms: [0, 1, 2, 2, 3, 4, 5, 5], from: 0 }));
-  const h = 0.15; const top = 0.55 + 3.5 * h * 1.6; const y6 = top - 7 * h * 1.6;
-  const ix = LINE6.indexOf('a gain'); const em = h * 0.6;
-  out.push(strike('p3-x', [2.5 - textWidth(LINE6, h) / 2 + (ix + 3) * em, y6 + 0.05, -0.3 + 0.07 + 0.13], 'a gain', h, { from: 5, g: 90, float: 'a strike drawn through the slate\'s words' }));
   return out;
 }, (l, end) => [
   lab('w', 'dim bulb (Eb 0.05, glow ×4)', [-3.8, 1.55, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0) }),

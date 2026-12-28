@@ -139,11 +139,9 @@ export function steerSlate() {
       { text: 'S(φ) = G(φ; head, 20) + G(φ; goal, 20) − 0.6 G(φ; obst, 10)' },
       { text: 'equal widths:  hₙ₊₁ = (hₙ + goal)/2', from: 1 },
       { text: 'f″(0) = 2 G(a) (a²/σ⁴ − 1/σ²) < 0  ⇔  a < σ', from: 5 },
-      { text: 'Phase 2: one summit near 47°', from: 5, ink: 'rust' },
+      { text: 'not one summit in between: two', from: 5, ink: 'rust' },
       { text: `computed: ${f2(V.ST_50.peaks[0].x)}° and ${f2(V.ST_50.peaks[1].x)}°, ${f3(V.ST_50.peaks[0].y)} each`, from: 5 },
     ], { h: 0.16 }),
-    // line 3 of the five-line slate: y = centre + 2 steps - 3 steps, one step = h x gap; in front of the letters
-    strike('sr-slate-strike', [0, 0.5 - 0.16 * 1.55, -3.0 + 0.06 + 0.12], 'Phase 2: one summit near 47°', 0.16, { from: 5 }),
   ];
 }
 function labelsAt(l, end) {

@@ -39,7 +39,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Hand the arm a stick: nobody tells it the stick\'s length.' },
         { at: 21.4, say: `Our arm: the first step misses by ${f2(R.firstMisdirectionDeg)}°, yet the tip arrives.` },
         { at: 25.6, say: `Path ${f3(R.pathLength)} against ${f3(R.straight)} straight: ${f1(PCT)}% longer.` },
-        { at: 29.8, say: `Phase 3 wrote ${f1(V.PHASE3_MISDIRECTION)}°, from a setup it never recorded.` },
+        { at: 29.8, say: 'Each step re-reads target − position, so the miss is corrected on the way.' },
         { at: 33.0, say: 'Clamped elbow, blindfold, tool: right first time in the book\'s runs.' },
       ],
       camera: phonedAt([cam(0, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5), cam(18, [0.0, 5.6, 7.0], [0.2, -1.4, -0.4], 9.5), cam(36, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5)], [[0, [-0.8, -1.2, 0.0], 4.6], [8.8, [2.6, 0.3, -2.6], 5.4], [17.2, [-0.8, -1.2, 0.0], 4.6], [25.6, [2.6, 0.3, -2.6], 5.4], [33.0, [-0.8, -1.2, 0.0], 4.6]]),
@@ -84,7 +84,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'After Stephen Grossberg, Conscious Mind, Resonant Brain (2021), Chapter 12; on Wikipedia, Hemispatial neglect (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Hemispatial_neglect',
-  note: 'Our own words and drawings. The DIRECT arm, the DIVA regions and the opponent code are toys of ours, labelled so; our arm\'s first step misses by 6.26 degrees (Phase 3\'s 10.8 came from a setup it did not record). Every number is computed by js/core/cmrb (motor, audio, c16-toys).',
+  note: 'Our own words and drawings. The DIRECT arm, the DIVA regions and the opponent code are toys of ours, labelled so; our arm\'s first step misses by 6.26 degrees. Every number is computed by js/core/cmrb (motor, audio, c16-toys).',
 });
 
 // =============================================== direct motor =============================================================
@@ -132,9 +132,7 @@ const directSet = set('dm', (l) => {
       'spatial direction = T − P(delayed)',
       `first step off by ${f2(R.firstMisdirectionDeg)}°`,
       `path ${f3(R.pathLength)}  vs  straight ${f3(R.straight)}`,
-      `our earlier notes: ${f1(V.PHASE3_MISDIRECTION)}° (setup unrecorded)`,
-    ], { h: 0.17, from: 0, froms: [0, 1, 1, 2], inks: [undefined, undefined, undefined, 'rust'] }),
-    strike('dm-x', [2.6, 0.3 - 1.5 * 0.17 * 1.6, -2.6 + 0.07 + 0.15], `our earlier notes: ${f1(V.PHASE3_MISDIRECTION)}° (setup unrecorded)`, 0.17, { from: 2, float: 'a line struck through the slate\'s words' }),
+    ], { h: 0.17, from: 0, froms: [0, 1, 1] }),
   ];
 }, (l, end) => {
   const k = stepOf(l, [0, 17.3]);

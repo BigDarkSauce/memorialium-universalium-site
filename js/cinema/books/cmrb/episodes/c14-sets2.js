@@ -72,9 +72,7 @@ const balanceScene = set('bl', (l) => {
 
 // =============================================== pedestals ================================================================
 const CX = [-2.4, 0, 2.4]; const PD_AT = [0.4, 4.8, 9.0, 13.2, 17.4, 21.6, 25.4];
-const LINE2 = `second share ${f4(V.FF.cycles[3][1])} → 0.251   (Phase 2 wrote 0.252)`;
-/** Where '0.252' stands on the slate's second line (slate on the ledge at 2.287, h 0.18, gap 1.6, depth 0.14). */
-const STRIKE_AT = (() => { const h = 0.18; const em = h * 0.6; const i = LINE2.indexOf('0.252'); const y = 2.287 + (2 * h * 1.6 + 0.35) / 2; const x = -textWidth(LINE2, h) / 2 + (i + 2.5) * em; return [x, y + 0.5 * h * 1.6 - h * 1.6, -0.8 + 0.07 + 0.13]; })();
+const LINE2 = `second share ${f4(V.FF.cycles[3][1])} → 0.251`;
 const cycleAt = (l) => (l < 9.0 ? 0 : l < 13.2 ? 1 : l < 15.4 ? 2 : 3);
 const pedestals = set('pd', (l) => {
   const k = shotOf(l, PD_AT); const c = cycleAt(l); const sharesNow = V.FF.cycles[c];
@@ -102,7 +100,6 @@ const pedestals = set('pd', (l) => {
     `cycle 3: ${V.FF.cycles[3].map(f3).join(' · ')}   ratio ${V.FF.ratios.map(V.f2).join(' → ')}`,
     LINE2,
   ], { h: 0.18, w: 7.0, from: 3, to: 4, stand: false }));
-  out.push(strike('pd-x', STRIKE_AT, '0.252', 0.18, { from: 3, to: 4, g: 90, float: 'a strike drawn through the slate\'s words' }));
   out.push(...slateOn('pd-an', [0, onLedge(2, 0.19), -0.8], [
     'winner returns to its own equilibrium E/(1 + E)',
     `E = 0.5 → ${f3(V.FF.level)}     E = 2 → ${f3(V.FF_STRONG.level)}`,

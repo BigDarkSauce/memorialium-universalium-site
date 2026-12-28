@@ -161,8 +161,7 @@ const lineOfSight = set('ls', (l) => {
   // two slates on the ledges of one wooden shelf beside the board (an easel each would put one's posts through the other)
   const SZ = 0.45; const cH = 2 * 0.16 * 1.6 + 0.35; const nH = 3 * 0.16 * 1.6 + 0.35;
   out.push(...woodShelf('ls-shelf', { x: [4.1 - 1.45, 4.1 + 1.45], ys: [0.2 - nH / 2, 1.8 - cH / 2], z: SZ, d: 0.14, top: 1.8 + cH / 2 - 0.08, floorY: FT, from: 3 }));
-  out.push(...slateOn('ls-c', [4.1, 1.8, SZ], ['Phase 2: true 2 · false 1', 'corrected: 3 · 2 · 1'], { h: 0.16, from: 3, froms: [3, 3], w: 2.9, stand: false }));
-  out.push({ ...strike('ls-strike', [4.1, 1.8 + 0.13, SZ + 0.07 + 0.02], 'Phase 2: true 2 · false 1', 0.16, { from: 3 }) });
+  out.push(...slateOn('ls-c', [4.1, 1.8, SZ], ['grouping support', 'true 3 · near 2 · outer 1'], { h: 0.16, from: 3, froms: [3, 3], w: 2.9, stand: false }));
   out.push(...slateOn('ls-n', [4.1, 0.2, SZ], [`true  ${f3(V.TR_TRUE)} ${f3(V.TR_MID)}`, `false ${f3(V.TR_ONE)} · ${f3(V.TR_TWO)}`, `all equal: ${f2(V.TIE)} each`], { h: 0.16, from: 4, froms: [4, 4, 5], w: 2.9, stand: false }));
   out.push({ ...txt('near', [-2.9, GY(2), 0.1], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'ls-near' });
   out.push({ ...txt('far', [-2.9, GY(-2), 0.1], { h: 0.18, ink: 'gold', font: 'serif' }), id: 'ls-far' });

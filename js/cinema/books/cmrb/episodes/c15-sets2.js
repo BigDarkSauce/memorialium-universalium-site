@@ -103,8 +103,7 @@ const mergeOrNot = set('mn', (l) => {
     `D = 1.5: σ = 1 → ${sgn(f2(V.BIG.curvature))} · σ = 0.5 → +${f2(V.SMALL.curvature)}`,
     `two summits at ±${f3(V.SMALL.peaks[1])}`,
   ], { h: 0.16, from: 1, froms: [1, 2, 3, 4, 5, 6], floorY: BASE - 0.01 }));
-  out.push(...slateOn('mn-sp', [3.9, 0.55, -0.3], ['Phase 2: ±0.75'], { h: 0.15, from: 6, w: 1.9, floorY: BASE - 0.01 }));
-  out.push({ ...strike('mn-strike', [3.9, 0.55, -0.3 + 0.07 + 0.02], 'Phase 2: ±0.75', 0.15, { from: 6 }) });
+  out.push(...slateOn('mn-sp', [3.9, 0.55, -0.3], ['not at ±a = ±0.75'], { h: 0.15, from: 6, w: 1.9, floorY: BASE - 0.01 }));
   return out;
 }, (l, end) => [
   lab('stripes', 'the map under the heaps: left and right eye columns', [0, BASE + 0.05, 1.2], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),

@@ -105,7 +105,7 @@ export const PLAY = Object.freeze({
         { at: 14.2, say: 'Step 2: at x = −F/E the drain shuts; the rest only raises x.' },
         { at: 18.8, say: 'So x stays between −F/E and B/C, whatever the inputs.' },
         { at: 23.4, say: 'Set C = E = 0 and the Additive Model returns, its bounds gone.' },
-        { at: 28.0, say: 'Our notes once misread this gain; the print has (E·x + F).' },
+        { at: 28.0, say: 'Easy to misread as (E + F·x); the print has (E·x + F).' },
       ],
       camera: phonedAt([home(0), at(10, [0.4, 0.9, 9.6], [0.4, 0.5, 0], 6.4), home(34)], [[0, [-0.1, 0.8, -0.3], 5.8]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.5 }],
@@ -279,7 +279,7 @@ const a2 = set('k2', (l) => {
   lab('rest', 'rest 0', [SX + 1.25, lvS(0), 0.55], { tone: 'dim', size: 'xs', alpha: end(9.8) }),
   lab('lo', '−F/E = −0.40', [SX + 1.35, lvS(-0.4), 0.55], { tone: 'ember', size: 'xs', alpha: end(14.4) }),
   lab('float', 'float: (B − C·x)', [SX + 0.3, lvS(1) + 0.45, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 9.4, 10) }),
-  lab('slip', 'printed (E·x + F), once misread (E + F·x)', [0.6, -1.25, 0.2], { tone: 'ember', size: 'xs', alpha: end(28.2) }),
+  lab('slip', 'printed (E·x + F), not (E + F·x)', [0.6, -1.25, 0.2], { tone: 'ember', size: 'xs', alpha: end(28.2) }),
 ]);
 
 // ---- additive-shunting-3: cistern and wheel ------------------------------------------------------------------------------------
