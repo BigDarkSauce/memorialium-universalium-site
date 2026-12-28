@@ -19,7 +19,7 @@ const R = V.RACE;
 /** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects, 's' the slate, each whole; slate letters at least 9 px. */
 const PHONE = {
   'gray-chip': { O: [[-2.0, 0.0, 0], 5.2], S: [[3.1, 0.6, -0.4], 4.6], plan: ['o', 'o', 'o', 's', 's', 's', 'o'] },
-  'sustained-transient': { O: [[-2.1, 0.0, 0], 4.8], S: [[3.2, 0.6, -0.4], 5.4], plan: ['o', 'o', 'o', 's', 's', 'o'] },
+  'sustained-transient': { O: [[-2.1, 0.0, 0], 4.8], S: [[3.2, 0.6, -0.4], 5.4], plan: ['o', 'o', 'o', 'o', 's', 'o'] },
   'artphone-rate': { O: [[-2.0, -0.4, 0], 4.4], S: [[3.9, 1.6, -0.6], 3.6], O2: [[-0.5, -0.6, 0], 5.0], plan: ['o', 'o', 'o', 's', 'O2', 'O2', 'O2'] },
 };
 

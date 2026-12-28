@@ -25,7 +25,7 @@ const pat = (z) => z.map(f3).join(', ');
  *  in world units, the slate letters at least 9 px high at 390 px (height x 390 / span). */
 const PHONE = {
   'gedanken-experiment-1': { O: [[-0.6, -0.3, 0], 7.2], S: [[-1.4, 2.25, -0.4], 6.0], plan: ['o', 'o', 's', 'o', 's', 'o'] },
-  'gedanken-experiment-2': { O: [[-1.4, 0.3, 0], 6.4], S: [[4.2, -0.6, 0.4], 3.8], plan: ['o', 'o', 's', 'o', 'o', 's'] },
+  'gedanken-experiment-2': { O: [[-1.4, 0.3, 0], 6.4], S: [[4.1, -0.6, 0.4], 3.95], plan: ['o', 'o', 's', 'o', 'o', 's'] },
   'gedanken-experiment-3': { O: [[0.07, 0.3, 0], 8.6], S: [[0.07, 0.3, 0], 8.6], plan: ['o', 'o', 'o', 'o', 'o'] },
   'gedanken-experimentx-1': { O: [[-1.4, 0.2, 0], 6.0], S: [[3.9, 0.5, -0.3], 5.4], plan: ['o', 'o', 's', 'o', 'o'] },
   'gedanken-experimentx-2': { O: [[0, 0.2, 0], 9.4], S: [[0, 0.2, 0], 9.4], plan: ['o', 'A', 'B', 'C', 'D', 'E'], A: [[-4, 0.2, 0], 2.0], B: [[-2, 0.2, 0], 2.0], C: [[0.95, 0.2, 0], 4.0], D: [[2, 0.2, 0], 2.0], E: [[4, 0.2, 0], 2.0] },

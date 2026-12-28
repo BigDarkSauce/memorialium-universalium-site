@@ -6,9 +6,9 @@ import { A, G, C, P } from './kit.js';
 export default P('rf26', 'The brain is a set of specialised systems joined in loops, each with a computed job.',
   'water in canals and buckets, sand in hourglasses, iron gears turning', [
     G('Building and water', A('canal', 'the loop joining the systems'), A('tollgate', 'the thalamus relaying traffic'), A('bell', 'a neuromodulator broadcast to all'), A('bucket', 'passing surprise back along the chain'), A('fountain', 'the reward at the end'), A('sluice gate', 'a weighted gate the basal ganglia lift'), A('pulley', 'disinhibition lifting a weight off the gate')),
-    G('Earth and glass', A('hourglass', 'one interval in a graded set'), A('wax tablet', 'the time marks recorded')),
-    G('Tools and chalk', A('chalk', 'the stripes of a grid on the floor'), A('gear', 'a module with its own period')),
-    G('House', A('pail', 'one vessel in the passing chain')),
+    G('Earth and glass', A('hourglass', 'one interval in a graded set'), A('wax tablet', 'the time marks recorded'), A('sand', 'a learned response heaped along time')),
+    G('Tools and chalk', A('chalk', 'the stripes of a grid on the floor'), A('gear', 'a module with its own period'), A('milestone', 'a place marked along a walk'), A('tile', 'a crossing point counted on the floor')),
+    G('House', A('pail', 'one vessel in the passing chain'), A('cistern', 'a store of transmitter drained by use'), A('lantern', 'an alarm lit when waiting ends')),
   ], [
     C('the systems', 'tollgate', 'stone', 'rf26:town',
       ['the systems', 'a town of workshops round a central canal lock', 'rf26.town', 'A chalk note: real systems share work and overlap; the town gives each one building only for memory.']),

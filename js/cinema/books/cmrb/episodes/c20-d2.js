@@ -36,8 +36,8 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `The same sixty rates, ${f2(V.RATES[0])} to ${f2(V.RATES[59])} per s, mark hours or links.` },
         { at: 21.4, say: 'How where and when bind into an episode is left open.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.6, 9.4], [0, -0.3, 0], 10), cam(13, [0.6, 1.8, 8.8], [0.4, -0.3, 0], 10), cam(26, [0.0, 1.7, 9.6], [0, -0.3, 0], 10.5)], [[0, [-2.2, 0.2, 0], 3.6], [13.6, [-2.6, 0.2, 0], 4.0], [17.8, [2.0, 0.2, 0], 5.6]]),
-      shots: shots(6),
+      camera: phonedAt([cam(0, [0.0, 1.6, 9.4], [0, -0.3, 0], 10), cam(13, [0.6, 1.8, 8.8], [0.4, -0.3, 0], 10), cam(26, [0.0, 1.7, 9.6], [0, -0.3, 0], 10.5)], [[0, [1.9, 1.5, -0.8], 4.4], [8.9, [-2.2, 0.2, 0], 3.6], [13.4, [2.0, 0.2, 0], 5.6]]),
+      shots: [{ at: 0.4, dur: 0.8, stagger: 0.1, lift: 0.8 }, ...shots(6).slice(1)],
     },
     {
       id: 'nstart-memory', dur: 26, title: 'A scaffold around a drying arch',
@@ -63,7 +63,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Our toy: BDNF 0.5 never consolidates (w ${f3(LOW.wFinal)}); level 2 by ${f1(HIGH.critical)} h.` },
         { at: 21.4, say: 'Two consolidations: timed support across gaps, and ART search for categories.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.4], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.1, 9.6], [0, 0.0, 0], 10.5)], [[0, [-2.3, 0.2, 0], 4.4], [9.5, [2.6, 0.2, 0], 4.6], [13.7, [-2.3, 0.2, 0], 4.4], [22.1, [2.6, 0.2, 0], 4.6]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.4], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.0], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.1, 9.6], [0, 0.0, 0], 10.5)], [[0, [-2.3, 0.2, 0], 4.4], [9.5, [2.6, 0.2, 0], 4.6], [13.7, [-2.3, 0.2, 0], 4.4], [17.6, [2.6, 0.2, 0], 4.6]]),
       shots: shots(6),
       model: { text: [[0, 'our toy: BDNF level b scales consolidation'], [8.8, 'our toy: b = 1 is our baseline']], up: 0.86 },
     },
@@ -126,7 +126,7 @@ const episodic = set('em', (l) => {
   ], { h: 0.14, froms: [3, 3, 4], from: 3 }));
   return out;
 }, (l, end) => [
-  lab('feel', 'the resonance itself makes the emotion conscious', [-2.6, 1.0, 0.5], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
+  lab('feel', 'the resonance itself makes the emotion conscious', [1.9, 2.35, -0.6], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
   lab('sync', 'seeing, knowing and feeling, synchronized', [-2.6, 1.0, 0.5], { tone: 'light', size: 'xs', alpha: win(l, 9.2, 9.8, 12.6, 13.2) }),
   lab('brk', 'the brain makes its timing; a sundial borrows it', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
@@ -198,7 +198,7 @@ const bdnf = set('bd', (l) => {
 }, (l, end) => [
   lab('back', 'hot air returns: stronger puff, retrograde BDNF', [-2.6, 1.2, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 8.4, 9.0) }),
   lab('alone', 'the smith leaves; puffs go on (endogenous)', [-2.6, 1.2, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 13.4, 14.0, 16.6, 17.2) }),
-  lab('iu', 'too much or little BDNF disrupts ocular columns', [-2.6, 1.55, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
+  lab('iu', 'too much or little BDNF disrupts ocular columns', [2.6, 2.45, -0.4], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
   lab('brk', 'BDNF also prunes old links; the fire hides it', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 

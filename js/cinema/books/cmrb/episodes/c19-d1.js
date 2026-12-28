@@ -23,8 +23,8 @@ const FY = FLOOR_Y;
 
 /** What a phone shows per caption (c17-kit phonePlan): 'w' the whole set, every word whole; 's' the slate alone, legible; or a named frame. */
 const PHONE = {
-  'desirability-selective': { w: [[0.8, -0.6, -0.6], 9.2], S: [[0, 0.95, -2.2], 4.7], plan: ['w', 'w', 's', 'w', 's', 'w', 'w'] },
-  'motivator-amygdala': { w: [[1.04, -0.4, -0.4], 9.0], S: [[-0.6, 0.7, -2.4], 5.6], plan: ['w', 'w', 'w', 'w', 's', 'w', 'w', 's'] },
+  'desirability-selective': { w: [[0.8, -0.6, -0.6], 9.2], S: [[0, 0.95, -2.2], 5.9], plan: ['w', 'w', 's', 'w', 's', 'w', 'w'] },
+  'motivator-amygdala': { w: [[1.04, -0.4, -0.4], 9.0], S: [[-0.6, 0.7, -2.4], 5.6], r: [[3.3, -0.6, 0], 3.3], plan: ['w', 'w', 'w', 'w', 'r', 'w', 'w', 's'] },
   'learning-value': { w: [[0.84, -0.3, -0.4], 9.2], S: [[3.1, 0.75, -1.2], 4.8], plan: ['w', 's', 's', 'w', 's', 's', 'w', 'w'] },
 };
 export const PLAY = phonedPlay(PHONE, {

@@ -64,7 +64,7 @@ export const PLAY = Object.freeze(keyed({
         { at: 25.6, say: 'A hungry hearth alone primes all its tables: an emotional set.' },
       ],
       camera: [cam(1.6, [0, 7.6, 5.4], [0, -1.6, 0.2], 10.5), cam(15, [0.4, 7.0, 6.0], [0.3, -1.6, 0.2], 10.5), cam(29, [0, 7.6, 5.6], [0, -1.6, 0.2], 10.5)],
-      shots: shots(7),
+      shots: [{ at: 0.4, dur: 0.8, stagger: 0.1, lift: 0.8 }, ...shots(7).slice(1)],
       model: { text: V.PAIR_MODEL, up: 0.86 },
     },
     {

@@ -73,7 +73,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'An early reward: a burst and no dip; the cue leaves working memory.' },
         { at: 21.4, say: 'Random timing spreads the inhibition: a Mexican hat around the spike.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.27, 0.2, 0], 5.3], [13.7, [2.77, 0.2, 0], 4.4]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.4, 9.6], [0, -0.2, 0], 10), cam(13, [0.5, 1.4, 9.2], [0.3, -0.2, 0], 10), cam(26, [0.0, 1.4, 9.8], [0, -0.2, 0], 10.5)], [[0, [-2.27, 0.2, 0], 5.3], [9.2, [2.72, 0.2, 0], 4.2]]),
       shots: shots(6),
       model: { text: [[0, 'our toy SNc filter after 40 pairings'], [8.8, 'our toy: probes do not learn']], up: 0.86 },
     },
@@ -101,7 +101,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `Our tipping bucket: a held input of 2 gives ${SC.count} saccades in 1.2 s.` },
         { at: 21.4, say: 'A gate left open repeats the saccade: a staircase, as Schiller and Stryker saw.' },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.2], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.2, 9.8], [0, 0.0, 0], 10.5)], [[0, [-3.0, 0.2, 0], 4.0], [17.8, [2.6, 0.2, 0], 4.8]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.2, 9.6], [0, 0.0, 0], 10), cam(13, [0.5, 1.2, 9.2], [0.3, 0.0, 0], 10), cam(26, [0.0, 1.2, 9.8], [0, 0.0, 0], 10.5)], [[0, [-3.0, 0.2, 0], 4.0], [13.4, [2.6, 0.2, 0], 4.4]]),
       shots: shots(6),
       model: { text: [[0, 'our toy: dL/dt = u − 2L'], [8.8, 'our burst at L = 0.5 for 0.05 s'], [17.2, 'our burst: 10 degrees, then reset']], up: 0.86 },
     },
@@ -200,7 +200,7 @@ const snc3 = set('s3', (l) => {
   ], { h: 0.13, froms: [3, 3, 3, 4, 5], from: 3 }));
   return out;
 }, (l, end) => [
-  lab('omit', 'nothing arrives: the open weir drains it (a dip)', [-1.4, 0.7, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.2) }),
+  lab('omit', 'nothing arrives: the open weir drains it (a dip)', [2.6, 1.7, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 9.0, 9.6, 12.6, 13.2) }),
   lab('brk', 'water integrates, spikes do not', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 

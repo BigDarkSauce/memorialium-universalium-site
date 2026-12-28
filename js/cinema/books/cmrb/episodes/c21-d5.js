@@ -18,7 +18,7 @@ const { f0, f1, f2, list } = V;
 /** What a phone shows per caption (c17-kit phonePlan): a named frame [look, span] per caption, arriving 0.8 s after it starts. */
 const PHONE = {
   'sovereign-moves': { O: [[-1.8, -1.2, -0.6], 4.6], S: [[1.35, -0.8, -2.0], 5.7], plan: ['o', 's', 's', 's', 's'] },
-  'sovereign-vote': { O: [[-0.83, -1.0, 0.4], 4.4], S: [[3.4, 0.2, -1.4], 3.2], plan: ['o', 'o', 's', 'o', 'o', 's'] },
+  'sovereign-vote': { O: [[-0.83, -1.0, 0.4], 4.4], S: [[3.4, 0.2, -1.4], 3.2], plan: ['o', 'o', 's', 's', 's', 's'] },
   // both sources, then each river with its house and mill, then the slate with what lies between
   'toward-synthesis': { w: [[0, -1.2, 0.4], 7.5], O: [[-2.5, -1.0, -0.6], 4.2], r: [[1.85, -1.0, -0.6], 4.2], S: [[0.06, -0.6, -2.0], 4.6], plan: ['w', 'o', 'r', 's', 's', 's'] },
 };

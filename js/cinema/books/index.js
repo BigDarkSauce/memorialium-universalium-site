@@ -74,7 +74,7 @@ export function inWords(text, bookId) {
   const all = books(); const id = `(?:${all.map((b) => b.prefix).join('|')})\\d\\d`;
   return text.replace(new RegExp(`\\b${id}(?:(?:, | and )${id})*\\b`, 'g'), (run) => {
     const ids = run.match(new RegExp(id, 'g')); const of = (x) => all.find((b) => x.replace(/\d+$/, '') === b.prefix);
-    const book = of(ids[0]); if (ids.some((x) => of(x) !== book)) return run;
+    const book = of(ids[0]); if (ids.some((x) => of(x) !== book)) return run.replace(new RegExp(id, 'g'), (x) => inWords(x, bookId));
     const name = book.id === bookId || !book.short || text.includes(book.short) ? '' : `${book.short} `;
     return `${name}episode${ids.length > 1 ? 's' : ''} ${run.replace(new RegExp(id, 'g'), (x) => String(Number(x.slice(-2))))}`;
   });

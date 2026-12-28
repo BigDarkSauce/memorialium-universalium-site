@@ -66,7 +66,7 @@ export const PLAY = Object.freeze({
         { at: 21.4, say: 'Data agree: Stratford 1996, weak 6-to-4 drive; Callaway 1998, layer 4 stays monocular.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 0.6, 9.6], [0, 0.2, 0], 10), cam(13, [0.2, 0.5, 9.2], [0.1, 0.2, 0], 10), cam(26, [0.0, 0.6, 9.6], [0, 0.2, 0], 10)],
-        [[0, [-1.8, -0.3, 0], 5.2], [9.2, [3.0, 0.5, -0.3], 6.2], [17.4, [-1.8, -0.3, 0.3], 5.6]]),
+        [[0, [-1.8, -0.3, 0], 5.2], [9.2, [3.0, 0.5, -0.3], 5.0], [15.6, [-2.05, -0.3, 0.3], 5.4], [17.8, [3.0, 0.5, -0.3], 5.0], [21.6, [-1.95, -0.3, 0.3], 5.75]]),
       shots: shots(6),
       model: { text: 'our model: A = B = C = 1, E_t = 1, J_t = 1 (balanced) or 0.8 (bias 0.2)', up: 0.86 },
     },
@@ -82,7 +82,7 @@ export const PLAY = Object.freeze({
         { at: 25.6, say: 'The cortical dimmer is a learned balance in a loop, not a knob.' },
       ],
       camera: phonedAt([cam(1.6, [0.0, 0.6, 10.0], [0, 0.2, 0], 10.5), cam(15, [0.3, 0.5, 9.6], [0.2, 0.2, 0], 10.5), cam(30, [0.0, 0.6, 10.0], [0, 0.2, 0], 10.5)],
-        [[0, [2.5, 0.55, -0.3], 5.8], [17.6, [-2.85, 0.4, 0.2], 4.6], [21.8, [2.5, 0.55, -0.3], 5.8], [25.8, [-2.85, 1.0, 0.1], 4.4]]),
+        [[0, [2.5, 0.55, -0.3], 4.95], [25.8, [-2.85, 1.0, 0.1], 4.4]]),
       shots: shots(7),
       model: { text: 'our model: E_t = 1, J_t = 0.8 (bias 0.2); gain toy gT = 1, not printed in the book', up: 0.86 },
     },
@@ -201,16 +201,18 @@ const paths2 = set('p2', (l) => {
   out.push(...slateOn('p2-sl', [3.0, 0.5, -0.3], [
     'x = (B(Eb + Eₜ) − C·Jₜ)/(A + Eb + Eₜ + Jₜ)',
     `Eb = 0, B·Eₜ = C·Jₜ  ⇒  x = ${f3(V.BALANCED)}`,
-    `Eb = 0, bias 0.2:  x = 0.2/2.8 = ${f3(V.ALONE)} < 0.1`,
-    'a driving on-centre: cells fire on expectation alone',
-  ], { h: 0.16, froms: [2, 3, 3, 4], from: 2 }));
+    'Eb = 0, bias 0.2:',
+    `   x = 0.2/2.8 = ${f3(V.ALONE)} < 0.1`,
+    'a driving on-centre:',
+    '   cells fire on expectation alone',
+  ], { h: 0.16, froms: [2, 3, 3, 3, 4, 4], from: 2 }));
   out.push({ id: 'p2-t', ...txt('switch off: the dimmer lights nothing', [LX[1], -1.68, 0.75], { h: 0.2, ink: 'gold', from: 3, to: 4 }) });
   out.push({ id: 'p2-t2', ...txt('switch on: lamps light; the dimmer adjusts', [LX[1], -1.68, 0.75], { h: 0.2, ink: 'gold', from: 4 }) });
   return out;
 }, (l, end) => [
   lab('sw', 'street switch: LGN → 4', [LX[0] - 0.45, -1.35, 0.6], { tone: 'gold', size: 'xs', alpha: win(l, 1.4, 2.0, 8.4, 9.0) }),
   lab('dm', 'dimmer through the box: 6 → 4', [LX[0] + 0.45, -0.1, 0.6], { tone: 'light', size: 'xs', alpha: win(l, 1.8, 2.4, 8.4, 9.0) }),
-  lab('fa', 'learning would track a fantasy: memory drifts', [LX[1], 1.9, 0.4], { tone: 'ember', size: 'xs', alpha: win(l, 18.0, 18.6, 21.0, 21.6) }),
+  lab('fa', 'learning would track a fantasy: memory drifts', [3.0, 1.75, 0.4], { tone: 'ember', size: 'xs', alpha: win(l, 18.0, 18.6, 21.0, 21.6) }),
   lab('brk', 'the box opens: two springs nearly balanced, a learned balance, not a knob', [0, -2.7, 0.8], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 

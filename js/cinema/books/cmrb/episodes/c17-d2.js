@@ -19,7 +19,7 @@ const { f2, f3, list } = V;
 const PHONE = {
   'evidence-item': { O: [[-2.3, 0.0, 0], 5.4], S: [[3.0, 0.6, -0.4], 4.3], plan: ['o', 'o', 'o', 's', 'o', 'o'] },
   'item-order': { O: [[-2.1, -0.6, 0], 5.6], S: [[3.4, 0.4, -0.4], 4.1], plan: ['o', 'o', 's', 's', 's', 'o'] },
-  'listelos-telos': { O: [[-1.3, -0.4, 0], 6.4], S: [[3.9, 0.5, -0.4], 3.7], plan: ['o', 'o', 'o', 's', 'o', 'o'] },
+  'listelos-telos': { O: [[-1.3, -0.4, 0], 6.4], S: [[3.9, 0.5, -0.4], 3.7], plan: ['o', 'o', 'o', 's', 's', 'o'] },
 };
 
 export const PLAY = phonedPlay(PHONE, {

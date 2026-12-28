@@ -24,9 +24,9 @@ const FY = FLOOR_Y;
 /** What a phone shows per caption (c17-kit phonePlan): 'w' the whole set, every word whole; 's' the slate alone, legible; or a named frame. */
 const PHONE = {
   'search-vps': { w: [[-0.22, -0.2, -0.6], 7.8], S: [[0, 1.35, -2.9], 4.6], plan: ['w', 's', 's', 'w', 'w', 'w', 'w', 'w'] },
-  'synchronized-feature': { w: [[-1.07, 0, -0.2], 9.5], S: [[-3.1, 1.5, -0.8], 5.6], plan: ['w', 'w', 's', 's', 's', 'w', 'w'] },
+  'synchronized-feature': { w: [[-1.07, 0, -0.2], 9.5], S: [[-3.1, 1.5, -0.8], 5.6], l: [[3.0, -0.1, 0.25], 3.4], plan: ['w', 'w', 's', 'l', 's', 'w', 'w'] },
   // dog-eats-dog: the bead strings and their combs (with the slate above them), then the gauges and the feeling, each legible
-  'dog-eats-dog': { w: [[-1.3, 0.0, -0.4], 5.4], g: [[3.3, -0.4, -0.4], 3.7], plan: ['w', 'g', 'w', 'g', 'w'] },
+  'dog-eats-dog': { w: [[-1.3, 0.0, -0.4], 5.4], g: [[3.3, -0.4, -0.4], 3.7], m: [[0.4, -0.2, -0.2], 5.4], plan: ['w', 'g', 'm', 'g', 'w'] },
 };
 export const PLAY = phonedPlay(PHONE, {
   id: 'c19d3',
@@ -155,7 +155,7 @@ const sieves = set('sf', (l) => {
   return out;
 }, (l, end) => [
   lab('fold', 'the pattern settles in each lower tray (layer 6) and loosens matching holes above (layer 4)', [0, FY + 0.35, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 5.2, 5.8, 13.2, 13.6) }),
-  lab('gamma', 'matched grain passes and the sieves hum together: gamma synchrony (MEG and fMRI)', [0, FY + 0.35, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
+  lab('gamma', 'matched grain passes and the sieves hum together: gamma synchrony (MEG and fMRI)', [2.6, FY + 0.35, 0.9], { tone: 'gold', size: 'xs', alpha: win(l, 14.0, 14.6, 17.6, 18.0) }),
   lab('hall', 'a prime that drives would make the brain see what it expects', [0, FY + 0.35, 0.9], { tone: 'ember', size: 'xs', alpha: win(l, 18.4, 19.0, 22.2, 22.6) }),
   lab('brk', 'the analogy breaks: the prime alone never drives activity; the column appears only with matched input', [0, FY - 0.25, 1.4], { tone: 'dim', size: 'xs', alpha: end(23.0) }),
 ]);

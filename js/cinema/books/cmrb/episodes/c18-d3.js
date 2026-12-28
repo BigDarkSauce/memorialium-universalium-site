@@ -23,7 +23,7 @@ const PHONE = {
   'classical-conditioning': { O: [[2.8, -0.2, 0], 5.4], S: [[2.8, 0.6, -0.4], 5.4], plan: ['o', 'o', 'L', 's', 'o', 'o', 'L'], L: [[-2.6, -0.5, 0], 5.0] },
   'secondary-conditioning': { O: [[-2.2, -0.2, 0], 5.4], S: [[3.0, 0.6, -0.3], 5.2], plan: ['o', 's', 's', 'o', 's', 'o', 'o'] },
   'cogem-produces': { O: [[-2.8, 0.1, 0], 4.6], S: [[2.6, 1.85, -0.3], 4.8], plan: ['s', 'o', 'B', 'B', 'o', 'o', 'o'], B: [[2.8, -0.5, 0], 4.8] },
-  'polyvalent-orbitofrontal': { O: [[-2.4, -0.4, 0], 4.2], S: [[2.4, 1.0, -0.3], 5.8], plan: ['o', 'o', 's', 'o', 'o', 's', 'o'] },
+  'polyvalent-orbitofrontal': { O: [[-2.4, -0.4, 0], 4.2], S: [[2.4, 1.0, -0.3], 5.8], plan: ['o', 'o', 's', 's', 'o', 's', 'o'] },
 };
 export const PLAY = phonedPlay(PHONE, {
   id: 'c18d3',
@@ -248,7 +248,7 @@ const polyvalentSet = set('po', (l) => {
 }, (l, end) => [
   lab('lump', 'lumped: the cue could act before its value returns', [-2.4, 1.6, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 0.8, 1.4, 4.2, 4.6) }),
   lab('two', 'first stage: inferotemporal · second: orbitofrontal', [-2.4, 1.6, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 4.8, 5.4, 8.4, 8.8) }),
-  lab('open', 'opens: and feedback brightens the first stage', [-2.4, 1.6, 0.4], { tone: 'gold', size: 'xs', alpha: win(l, 14.2, 14.8, 16.8, 17.2) }),
+  lab('open', 'opens: and feedback brightens the first stage', [2.4, 2.15, 0.2], { tone: 'gold', size: 'xs', alpha: win(l, 14.2, 14.8, 16.8, 17.2) }),
   lab('data', 'Rolls; Baxter 2000; Schoenbaum 2003; Roesch and Olson 2004', [-2.4, 1.6, 0.4], { tone: 'light', size: 'xs', alpha: win(l, 17.4, 18.0, 21.0, 21.4) }),
   lab('brk', 'keys are all or none; real inputs are graded and multiply', [-2.4, 1.6, 0.4], { tone: 'dim', size: 'xs', alpha: end(25.8) }),
 ]);

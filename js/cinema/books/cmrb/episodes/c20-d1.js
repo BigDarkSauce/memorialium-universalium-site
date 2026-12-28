@@ -80,7 +80,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Exact Weber needs D/r fixed; it grows for slow sites, so only roughly.' },
         { at: 21.4, say: `Peaks ${f3(FAST.peak)} to ${f3(SLOW.peak)} s; ratios ${f2(FAST.ratio)} down to ${f2(SLOW.ratio)}.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 0.9, 10.0], [0, 0.1, 0], 10.5), cam(13, [0.4, 1.0, 9.6], [0.3, 0.1, 0], 10.5), cam(26, [0.0, 1.0, 10.2], [0, 0.1, 0], 10.5)], [[0, [2.8, 0.2, 0], 4.7], [13.7, [-2.47, 0.2, 0], 5.9], [17.9, [2.8, 0.2, 0], 4.7]]),
+      camera: phonedAt([cam(1.6, [0.0, 0.9, 10.0], [0, 0.1, 0], 10.5), cam(13, [0.4, 1.0, 9.6], [0.3, 0.1, 0], 10.5), cam(26, [0.0, 1.0, 10.2], [0, 0.1, 0], 10.5)], [[0, [2.78, 0.2, 0], 4.5], [13.7, [-2.47, 0.2, 0], 5.9], [17.9, [2.78, 0.2, 0], 4.5]]),
       shots: shots(6),
       model: { text: modelSaid(), up: 0.86 },
     },
@@ -94,7 +94,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'Wheels spinning hardest at the shower collect the most gold.' },
         { at: 21.4, say: `Remove habituation and sampling never stops: the trace is erased, R = ${f4(D0)}.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.4, 9.0], [0.2, -0.1, 0], 10), cam(26, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.45, 0.2, 0], 5.9], [13.7, [3.15, 0.2, 0], 5.8], [17.9, [-2.45, 0.2, 0], 5.9], [22.1, [3.15, 0.2, 0], 5.8]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.6], [0, 0.0, 0], 10), cam(13, [0.3, 1.4, 9.0], [0.2, -0.1, 0], 10), cam(26, [0.0, 1.1, 9.8], [0, 0.0, 0], 10.5)], [[0, [-2.45, 0.2, 0], 5.9], [5.2, [3.15, 0.2, 0], 5.8], [17.9, [-2.45, 0.2, 0], 5.9], [22.1, [3.15, 0.2, 0], 5.8]]),
       shots: shots(6),
       model: { text: modelSaid('our ISI 0.4 s'), up: 0.86 },
     },
@@ -108,7 +108,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: 'A later ISI selects slower, broader sites: the sum widens in proportion.' },
         { at: 21.4, say: `Two ISIs train two peaks: ${f3(V.TWO_PEAKS[0][0])} s and ${f3(V.TWO_PEAKS[1][0])} s.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.2, 0.2, 0], 5.2], [5.3, [2.75, 0.2, 0], 4.2], [9.5, [-2.2, 0.2, 0], 5.2], [22.1, [2.75, 0.2, 0], 4.2]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.2, 0.2, 0], 5.2], [5.3, [2.75, 0.2, 0], 4.2], [9.5, [-2.2, 0.2, 0], 5.2], [13.4, [2.75, 0.2, 0], 4.2]]),
       shots: shots(6),
       model: { text: modelSaid(), up: 0.86 },
     },
@@ -122,7 +122,7 @@ export const PLAY = Object.freeze({
         { at: 17.2, say: `n = 2 follows 0.8 s partway (peak ${f3(N2A.peak)}) but not 1.6 s (${f3(N2B.peak)}).` },
         { at: 21.4, say: `Weak habituation: peak ${f3(WEAK.peak)} s, width ${f2(WEAK.fwhm / WEAK.peak)} times it; two ISIs merge.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.22, 0.2, 0], 4.9], [22.1, [2.75, 0.2, 0], 4.6]]),
+      camera: phonedAt([cam(1.6, [0.0, 1.0, 9.8], [0, 0.0, 0], 10.5), cam(13, [0.3, 1.2, 9.4], [0.2, 0.0, 0], 10.5), cam(26, [0.0, 1.1, 10.0], [0, 0.0, 0], 10.5)], [[0, [-2.22, 0.2, 0], 4.9], [9.2, [2.75, 0.2, 0], 4.45]]),
       shots: shots(6),
       model: { text: [[0, 'our runs'], [8.8, 'the book\'s Fig 15.3d: gentler at long ISIs']], up: 0.86 },
     },
@@ -315,7 +315,7 @@ const gated3 = set('g3', (l) => {
   return out;
 }, (l, end) => [
   lab('arch', 'a gold arch: little at the ends, most near 0.1 s', [-2.2, 2.15, 0.3], { tone: 'gold', size: 'xs', alpha: win(l, 5.0, 5.6, 12.4, 13.0) }),
-  lab('lip', 'the lip\'s steepness sets which delays learn', [-2.2, 1.85, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
+  lab('lip', 'the lip\'s steepness sets which delays learn', [2.75, 1.75, 0.3], { tone: 'light', size: 'xs', alpha: win(l, 17.6, 18.2, 21.0, 21.6) }),
   lab('brk', 'our values steepen the fall; we claim the shape', [0.8, 2.75, 0.2], { tone: 'dim', size: 'xs', alpha: end(22.0) }),
 ]);
 

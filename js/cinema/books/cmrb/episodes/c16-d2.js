@@ -42,7 +42,7 @@ export const PLAY = Object.freeze({
         { at: 29.8, say: 'Each step re-reads target − position, so the miss is corrected on the way.' },
         { at: 33.0, say: 'Clamped elbow, blindfold, tool: right first time in the book\'s runs.' },
       ],
-      camera: phonedAt([cam(0, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5), cam(18, [0.0, 5.6, 7.0], [0.2, -1.4, -0.4], 9.5), cam(36, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5)], [[0, [-0.8, -1.2, 0.0], 4.6], [8.8, [2.6, 0.3, -2.6], 5.4], [17.2, [-0.8, -1.2, 0.0], 4.6], [25.6, [2.6, 0.3, -2.6], 5.4], [33.0, [-0.8, -1.2, 0.0], 4.6]]),
+      camera: phonedAt([cam(0, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5), cam(18, [0.0, 5.6, 7.0], [0.2, -1.4, -0.4], 9.5), cam(36, [0.4, 6.0, 6.6], [0.2, -1.4, -0.4], 9.5)], [[0, [-1.55, -1.2, 0.0], 4.6], [8.8, [2.6, 0.3, -2.6], 5.4], [17.2, [-1.55, -1.2, 0.0], 4.6], [21.6, [2.6, 0.3, -2.6], 5.4], [33.0, [-1.55, -1.2, 0.0], 4.6]]),
       shots: [{ at: 0.4, dur: 3.0, stagger: 0.6, lift: 0.8 }, { at: 17.3, dur: 1.2, stagger: 0.3 }, { at: 29.9, dur: 1.0, stagger: 0.2 }],
       model: { text: 'our arm: segments 0.3, 0.3, stick 0.15, the bare hand\'s inverse kinematics', up: 0.86 },
     },

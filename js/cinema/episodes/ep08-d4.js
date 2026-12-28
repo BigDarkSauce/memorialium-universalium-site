@@ -49,7 +49,7 @@ export const miuKept = () => miu.layers('MI', 9, { maxLength: 9 }).flat();
 
 // what a phone shows at each caption: [arrives at, look, span] (js/core/cinema/phone.js; ep07-stand.js phonedPlay); the scene
 // borrowed from the episode takes the episode's own frames (ep08-play.js FRAMES)
-const PHONE = Object.freeze({posts: [[0,[-0.03,1.86,-0.07],11.8], [6.2,[-2.6,0.01,0.05],5.6], [11.4,[0.05,0.01,0.05],11.5], [16.6,[0.45,0.01,0.05],11.3], [21.8,[0.05,-0.09,0.05],11.6]],fog: [[0,[0.84,2.84,-0.04],10], [6.4,[0.97,0.49,0.03],8.4], [17,[0.97,0.49,0.03],7.7]],sound: [[0,[0.02,2,-0.09],8.4], [5.4,[-0.05,0.47,-0.03],6.9], [22,[-0.05,1.07,-0.03],6.7], [25.9,[0.05,-0.31,0.07],8.2]],step: [[0,[-0.43,1.58,-0.16],10.8], [5.4,[-0.36,0.3,-0.02],8.77], [9.6,[-0.36,0.3,-0.02],7.5], [18.2,[-0.36,0.3,-0.02],8.77], [28.6,[0.01,0.3,0.03],8.78], [34.4,[-0.63,-0.05,0.06],10.4], [44,[1.17,-0.05,0.06],9.3]]});
+const PHONE = Object.freeze({posts: [[0,[-0.03,1.86,-0.07],11.8], [6.2,[-2.6,0.01,0.05],5.6], [11.4,[0.05,0.01,0.05],11.5], [16.6,[0.45,0.01,0.05],11.3], [21.8,[0.05,-0.09,0.05],11.6]],fog: [[0,[0.84,2.84,-0.04],10], [6.4,[0.97,0.49,0.03],8.4], [17,[0.97,0.49,0.03],7.7]],sound: [[0,[0.02,2,-0.09],8.4], [5.4,[-0.05,0.47,-0.03],6.9], [22,[-0.05,1.07,-0.03],6.7], [25.9,[0.05,-0.31,0.07],8.2]],step: [[0,[-0.43,1.58,-0.16],10.8], [5.4,[-0.36,0.3,-0.02],8.77], [9.6,[-0.36,0.3,-0.02],7.5], [18.2,[-0.36,0.3,-0.02],8.77], [28.6,[0.01,0.3,0.03],8.78], [33.4,[-0.65,0.45,0.05],6.3], [44,[1.17,-0.05,0.06],9.3]]});
 export const PLAY = Object.freeze(phonedPlay({
   id: 'ep08d4',
   title: 'Every post, and not the fence',
@@ -213,7 +213,7 @@ const stepBase = {
     L('base', 'base: axiom 2, specified', [-5.0, -0.1, 0.3], { size: 'xs', tone: 'gold', alpha: fade(local, 10.8, 11.4, 19.8, 20.4) });
     L('stepL', 'step: one theorem, every gap', [0.0, DY + 0.35, 0.6], { size: 'xs', tone: 'gold', alpha: fade(local, 16.0, 16.6, 19.8, 20.4) });
     const why = ['premise', 'add S', 'carry over axiom 3, specified', 'transitivity'];
-    why.forEach((w, j) => L(`w${j}`, w, [-2.0, 1.17 - j * 0.6, 0.1], { size: 'xs', tone: 'dim', alpha: fade(local, 21.6 + j * 1.3, 22.2 + j * 1.3, end, scene.dur) }));
+    why.forEach((w, j) => L(`w${j}`, w, [-2.0, 1.17 - j * 0.6, 0.1], { size: 'xs', tone: 'dim', alpha: fade(local, 21.6 + j * 1.3, 22.2 + j * 1.3, end, scene.dur), ...(local >= 31.2 ? { phone: false } : {}) }));   // on a phone the wide frame for the theorem (from 31.2 here) leaves the notes out: there they would lie on the lines
     const faults = checkDerivation(ZERO_PLUS);
     L('chk', `${ZERO_PLUS.length} lines with the brackets: ${faults.length ? `${faults.length} faults` : 'every one follows'}`, [2.4, 2.0, 0], { size: 'xs', tone: faults.length ? 'ember' : 'gold', alpha: fade(local, 32.6, 33.2, end, scene.dur) });
   },

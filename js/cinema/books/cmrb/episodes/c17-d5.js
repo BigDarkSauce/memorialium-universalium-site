@@ -19,7 +19,7 @@ const { f3 } = V;
 /** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects, 's' the slate, each whole; slate letters at least 9 px. */
 const PHONE = {
   'conscious-present': { O: [[-1.2, -0.3, 0], 6.3], S: [[2.3, 0.0, 0], 5.8], plan: ['o', 'o', 'o', 's', 's', 's'] },
-  'item-chunks': { O: [[-1.33, -0.2, 0], 5.6], S: [[3.5, 0.4, -0.4], 3.6], plan: ['o', 'o', 'o', 's', 's', 'o'] },
+  'item-chunks': { O: [[-1.33, -0.2, 0], 5.6], S: [[3.5, 0.4, -0.4], 3.6], plan: ['o', 'o', 'o', 'o', 's', 'o'] },
   'three-levels': { O: [[-1.8, -0.2, 0], 5.7], S: [[3.2, 0.4, -0.4], 4.1], plan: ['o', 's', 'o', 'o', 'o', 'o'] },
 };
 

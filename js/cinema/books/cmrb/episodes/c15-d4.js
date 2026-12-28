@@ -36,7 +36,7 @@ export const PLAY = Object.freeze({
         { at: 26.8, say: `Our toy: fast, ${f1(FAST.swapsPerPhase)} swaps a phase; slow, strong, ${SLOW.switchesAtSwaps} of ${SLOW.switches.length} at swaps.` },
         { at: 31.0, say: 'Contrast speeds habituation, as in visual persistence.' },
       ],
-      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0, 0.4, 0], 10), cam(17, [0.6, 1.2, 9.2], [0.3, 0.4, 0], 10), cam(34, [0.0, 1.4, 9.6], [0, 0.5, 0], 10)], [[0, [0, -1, 0], 6.6], [18.6, [-0.3, 1.4, -0.4], 8.2]]),
+      camera: phonedAt([cam(0, [0.0, 1.4, 9.6], [0, 0.4, 0], 10), cam(17, [0.6, 1.2, 9.2], [0.3, 0.4, 0], 10), cam(34, [0.0, 1.4, 9.6], [0, 0.5, 0], 10)], [[0, [0, -1, 0], 6.6], [18.6, [0, 4.25, -0.8], 4.0], [27.2, [-3.95, 0.6, -0.2], 3.6], [31.4, [-0.95, 1.4, -0.4], 8.2]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our rivalry toy (not the book\'s equations); gate A = 0.5, λ = 1 for the gaps', up: 0.86 },
     },
@@ -51,7 +51,7 @@ export const PLAY = Object.freeze({
         { at: 22.4, say: 'Attend to one edge, it comes forward and forces a flip.' },
         { at: 26.8, say: `On the log-polar map a straight line bends: at 60°, log r = ${f3(V.LOG60)}.` },
       ],
-      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.2], [0, 0.3, 0], 9.5), cam(15, [2.2, 1.6, 8.6], [0, 0.3, 0], 9.5), cam(30, [-1.0, 1.2, 9.0], [0.4, 0.2, 0], 9.5)], [[0, [0, 1, -0.4], 5], [9.8, [-3.4, 2.2, -0.8], 4.6], [18.2, [0, 1, -0.4], 5], [27.4, [3.2, -0.3, 0], 3.6]]),
+      camera: phonedAt([cam(1.6, [0.0, 0.8, 9.2], [0, 0.3, 0], 9.5), cam(15, [2.2, 1.6, 8.6], [0, 0.3, 0], 9.5), cam(30, [-1.0, 1.2, 9.0], [0.4, 0.2, 0], 9.5)], [[0, [0, 1, -0.4], 5], [9.8, [-3.4, 2.2, -0.8], 4.6], [18.2, [0.7, 1, -0.4], 4.3], [27.4, [3.2, -0.3, 0], 3.6]]),
       shots: [S3, shot(5.0), shot(9.4), shot(13.8), shot(18.2), shot(22.6), shot(27.0)],
       model: { text: 'our cube; flips every 4 s stand for tiring hinges', up: 0.86 },
     },
@@ -108,7 +108,7 @@ const stim = set('sr', (l) => {
   out.push(...timeline('sr-slow', SLOW, 1000, 1.05, 5));
   out.push({ ...txt('fast, low contrast', [tx(0) - 0.15, 1.75, -0.2], { h: 0.14, ink: 'gold', font: 'serif', align: 'right', from: 4 }), id: 'sr-lf' });
   out.push({ ...txt('slow, high contrast', [tx(0) - 0.15, 1.05, -0.2], { h: 0.14, ink: 'gold', font: 'serif', align: 'right', from: 5 }), id: 'sr-ls' });
-  out.push(...slateOn('sr-sl', [0, 2.75, -0.8], [`gap after a swap: ${f3(GAP.c1f)} (c 1, 333 ms) · ${f3(GAP.c2f)} (c 2) · ${f3(GAP.c1s)} (c 1, 1 s) · ${f3(GAP.c2s)} (c 2, 1 s)`], { h: 0.13, from: 4, w: 7.4 }));
+  out.push(...slateOn('sr-sl', [0, 2.75, -1.0], ['gap after a swap:', `${f3(GAP.c1f)} (c 1, 333 ms) · ${f3(GAP.c2f)} (c 2)`, `${f3(GAP.c1s)} (c 1, 1 s) · ${f3(GAP.c2s)} (c 2, 1 s)`], { h: 0.15, from: 4 }));
   return out;
 }, (l, end) => [
   lab('res', 'reservoirs: the habituative gates of the two groupings', [-0.6, FLOOR_Y - 0.1, 0.8], { tone: 'light', size: 'xs', alpha: win(l, 1.4, 2.0, 8.6, 9.0) }),

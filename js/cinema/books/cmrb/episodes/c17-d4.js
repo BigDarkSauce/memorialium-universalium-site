@@ -20,7 +20,7 @@ const PR = V.PRIMES;
 /** What a phone shows, caption by caption (c17-kit phonePlan): 'o' the objects, 's' the slate, each whole; slate letters at least 9 px. */
 const PHONE = {
   'lexical-decision': { O: [[-2.0, -0.2, 0], 6.0], S: [[3.2, 0.6, -0.4], 4.6], plan: ['o', 'o', 'o', 's', 'o', 'o', 'o'] },
-  'list-parse': { O: [[-2.3, 0.2, 0], 5.0], S: [[2.9, 0.7, -0.4], 4.7], plan: ['o', 's', 'o', 'o', 's', 's', 'o'] },
+  'list-parse': { O: [[-2.3, 0.2, 0], 5.0], S: [[2.9, 0.7, -0.4], 4.7], plan: ['o', 's', 'o', 'o', 's', 's', 's'] },
   'factorization-order': { O: [[-2.05, -0.3, 0], 5.9], S: [[3.3, 0.6, -0.4], 4.5], plan: ['o', 'o', 's', 's', 's', 'o'] },
 };
 
