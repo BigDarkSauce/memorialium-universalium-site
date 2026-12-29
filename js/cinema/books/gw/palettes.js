@@ -17,7 +17,10 @@ import w09 from './palettes/w09.js';
 import w10 from './palettes/w10.js';
 import w11 from './palettes/w11.js';
 import w12 from './palettes/w12.js';
+import w13 from './palettes/w13.js';
 import w16 from './palettes/w16.js';
 import w17 from './palettes/w17.js';
+import w18 from './palettes/w18.js';
+import w19 from './palettes/w19.js';
 
-export const PALETTES = Object.freeze({ w01, w02, w03, w04, w05, w06, w07, w08, w09, w10, w11, w12, w16, w17 });
+export const PALETTES = Object.freeze({ w01, w02, w03, w04, w05, w06, w07, w08, w09, w10, w11, w12, w13, w16, w17, w18, w19 });
