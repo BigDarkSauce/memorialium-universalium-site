@@ -9,7 +9,7 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { A as Anchor, G as Group } from '../palettes/kit.js';
 import { set, lab, win, floor, GROUND, kerb, plaque, lamps, abacus, pipe, PIPE, bench, signet, tabletX, BENCH, range } from './gf19-kit.js';
-import { keyed, fr, stage, T6, beats as B } from './gf18-play.js';
+import { keyed, fr, stage as stageBy, T6, beats as B } from './gf18-play.js';
 import { shotAt, slate } from './gf18-sets.js';
 import { primeMarks } from './gf19-sets.js';
 import { turnSets } from './gf17.js';
@@ -18,6 +18,9 @@ import * as R from '../../../../core/gebf/represent.js';
 import { PROOFS as ALL } from './gf19-rigor.js';
 
 export const PAT = Object.freeze({ valve: 'owwoo', recursive: 'ooo', weak: 'oowwo', abacus: 'ooooo', rigor: 'oo' });
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({ valve: 'tfftt', recursive: 'ttt', weak: 'ttfft', abacus: 'ttttt', rigor: 'tt' });
+const stage = (o, pat, thing) => stageBy(o, pat, thing, MARK[o.id]);
 const T5 = T6.slice(0, 5);
 const PIPEP = fr([-2.55, -0.75, 0], 5.4);
 const PIPE_THING = [[-2.55, -1.15, 0], 6.4, PIPEP];
@@ -77,7 +80,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: the Open Logic Project, "Incompleteness and Provability" (Definition inp.4 of ω-consistency; Definition inp.11 of definability in ℕ; Lemma inp.13, the halting relation is definable; Theorem inp.14, Tarski: the set of true sentences is not definable, by the fixed-point lemma; CC BY); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" (section 2.2: provability weakly but not strongly representable; section 1.2.3: Presburger arithmetic and real closed fields complete and decidable; section 4.1: Tarski\'s theorem); Wikipedia, "Presburger arithmetic" (Presburger 1929; + without ·; consistent, complete, decidable; definable sets of numbers are ultimately periodic); on how the thing shown is built: Wikipedia, "Check valve" (a disc on a hinge closes on its seat when the outlet pressure is higher)',
   href: 'https://builds.openlogicproject.org/content/incompleteness/incompleteness-provability/incompleteness-provability.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is computed by js/core/gebf/represent.js and gf19-cinema.js. Tarski\'s theorem and the decidability of Presburger arithmetic are proved on paper; our runs test samples.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is our own computation. Tarski\'s theorem and the decidability of Presburger arithmetic are proved on paper; our runs test samples.',
 });
 
 /** This dive's own anchors (the dive kit's mod.ANCHORS): things of a counting house. */

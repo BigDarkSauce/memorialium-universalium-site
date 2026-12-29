@@ -34,12 +34,17 @@ export const THING = Object.freeze({
   drawers: [[-2.55, -1.1, 0], 6.2, fr([-2.55, -0.95, 0], 5.2)],
   corridor: [[-2.1, -1.05, 0], 7.0, fr([-2.05, -0.75, 0], 6.0)],
   ring: [[-2.3, -1.15, 0], 6.8, [BENCHP, BENCHP, BENCHP, BENCHP, BENCHP, BENCHP]],
-  graph: [[-2.3, -0.95, 0], 7.8, fr([-2.3, -0.35, 0], 6.2)],
-  hold: [[-1.7, -0.8, 0], 9.0, fr([-1.7, -0.85, 0], 7.2)],
+  graph: [[-2.3, -0.95, 0], 7.8, fr([-2.2, -0.35, 0], 7.0)],
+  hold: [[-1.7, -0.8, 0], 9.0, fr([-1.65, -0.85, 0], 7.7)],
   talk: [[-2.3, -1.15, 0], 6.8, BENCHP],
   return: [[-1.8, -1.15, 0], 7.8, LANDP],
 });
-const scene = (o) => stage(o, PAT[o.id], THING[o.id]);
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({
+  stairs: 'tfffft', derive: 'ttffft', landings: 'ttttft', drawers: 'ttftt', corridor: 'ttffft', ring: 'ttttft', graph: 'ttftft',
+  hold: 'ttt', talk: 'ttt', return: 'tf',
+});
+const scene = (o) => stage(o, PAT[o.id], THING[o.id], MARK[o.id]);
 const T5 = T6.slice(0, 5);
 const yes = (b) => (b ? 'true' : 'false');
 
@@ -160,7 +165,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Robinson arithmetic, Δ0 and Σ1 formulas, Σ1-completeness, representability of sets and functions, the β-function in primitive recursion; read before the design: the Open Logic Project, "Representability in Q" (Q\'s axioms Q1 to Q8, Definition req.1 of a representable function, Definition req.28 of a representable relation, Lemmas inp.34 to inp.37 on closed terms, bounded quantifiers and Δ0-completeness; open textbook, CC BY); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems", section 2.2 (strong and weak representability and definability; exactly the decidable sets are strongly representable); Wikipedia, "Robinson arithmetic" (Raphael M. Robinson, 1950; the seven axioms; a model with two added elements); on how the things shown are built: Wikipedia, "Stairs" (treads, risers, landings) and "Seal (emblem)" (a signet ring is the matrix, its intaglio leaves a relief in the wax)',
   href: 'https://builds.openlogicproject.org/content/incompleteness/representability-in-q/representability-in-q.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count and verdict on screen is computed by js/core/gebf/represent.js, gf19-cinema.js and arith.js and js/core/geb/tnt-model.js. Σ1-completeness and the representability of every recursive function are proved on paper (the proof steps are on screen); our runs (the toy prover on 100 pairs, 1679 model instances, the searches) test them on samples and prove nothing beyond those cases. The toy prover and the landings model are our own models.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count and verdict on screen is our own computation. Σ1-completeness and the representability of every recursive function are proved on paper (the proof steps are on screen); our runs (the toy prover on 100 pairs, 1679 model instances, the searches) test them on samples and prove nothing beyond those cases. The toy prover and the landings model are our own models.',
 });
 
 export const CAST = Object.freeze([

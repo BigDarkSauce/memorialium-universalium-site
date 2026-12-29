@@ -89,7 +89,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the liar and rings of sentences, the Grelling-Nelson paradox, Berry\'s and Richard\'s paradoxes and their dissolution in a formal language; on Wikipedia, Liar paradox, Grelling–Nelson paradox and Berry paradox (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Berry_paradox',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every lighting count is computed by js/core/gebf/diagonal-pattern.js (ringLightings, through paradox-cinema.chainFits), every column by paradox-cinema.sortAdjectives, Berry\'s count by gf07-cinema.phraseBound.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every lighting count, every column and Berry\'s count are our own computation.',
 });
 
 // ================================================ lanterns ===============================================================

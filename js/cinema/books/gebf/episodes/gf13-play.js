@@ -194,7 +194,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: primitive recursion, bounded search, prime coding and bounded loops; read before the design: R. Zach and the Open Logic Project, "Recursive Functions" (open textbook, CC BY), the Stanford Encyclopedia of Philosophy, "Recursive Functions", A. R. Meyer and D. M. Ritchie, "The complexity of loop programs" (1967), and G. Tourlakis, "A Programming Formalism for PR" (open lecture notes, 2020); on how the shown things are built, Wikipedia, "Hourglass" and "Water wheel"',
   href: 'https://builds.openlogicproject.org/content/computability/recursive-functions/recursive-functions.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value, trace and count on screen is computed by js/core/gebf/primrec.js, gf13-cinema.js and js/core/geb/loops.js; totality and the equivalence of loops and recursion are proved on screen in outline; Euclid\'s bound and the checks over all small inputs illustrate them.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value, trace and count on screen is our own computation; totality and the equivalence of loops and recursion are proved on screen in outline; Euclid\'s bound and the checks over all small inputs illustrate them.',
 });
 
 export const CAST = Object.freeze([

@@ -76,7 +76,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: the Open Logic Project, "Computability Theory" (Lemma: the two forms of the fixed-point theorem, φe(y) ≃ g(e, y) and φe ≃ φf(e), and the proof through diag; CC BY); Wikipedia, "Kleene\'s recursion theorem" (Kleene\'s second recursion theorem, 1938: for any partial recursive Q(x, y) an index p with φp ≃ λy.Q(p, y); quines); K. Thompson, "Reflections on Trusting Trust", Communications of the ACM 27 (8), 1984 (stages I to III); Wikipedia, "Bootstrapping (compilers)"; on how a loom reads its cards: Wikipedia, "Jacquard machine"',
   href: 'https://builds.openlogicproject.org/content/computability/computability-theory/computability-theory.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every program, length and verdict is computed by js/core/gebf/kleene.js in our own toy language; the four deciders are our models.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every program, length and verdict is our own computation, in our own toy language; the four deciders are our models.',
 });
 export const CAST = Object.freeze([
   part('programs that use their own code', 'loom', 'thread', 'loom',

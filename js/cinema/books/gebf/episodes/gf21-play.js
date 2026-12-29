@@ -31,7 +31,7 @@ export const PAT = Object.freeze({
   con: 'owwwo', box: 'owwwwo', kinds: 'owwwo', second: 'owwwwo', contra: 'wwwwoo', after: 'oooooo', bridge: 'owwwwo',
   lobproof: 'owwwwww', henkin: 'oooooo', 'frames-door': 'oo', 'tower-door': 'oo', return: 'ooo',
 });
-const BOXP = fr([-2.7, -0.6, 0], 4.6); const TWOP = fr([-2.7, -0.6, 0], 4.8); const BRP = fr([-2.3, -0.1, 0], 5.8);
+const BOXP = fr([-2.7, -0.6, 0], 4.6); const TWOP = fr([-2.7, -0.6, 0], 4.8); const BRP = fr([-2.1, -0.1, 0], 6.3);
 const BOXT = [-2.7, -0.65, 0]; const PLQ = (x) => fr([x, 0.25, 0], 3.8); const BRT = [-2.0, -0.15, 0];
 export const THING = Object.freeze({
   con: [BOXT, 6.6, [BOXP, BOXP, BOXP, BOXP, PLQ(-4.25)]],
@@ -47,7 +47,12 @@ export const THING = Object.freeze({
   'tower-door': [[-3.2, -0.1, 0], 6.8, fr([-3.2, -0.1, 0], 4.6)],
   return: [BOXT, 6.6, BOXP],
 });
-const scene = (o) => stage(o, PAT[o.id], THING[o.id]);
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({
+  con: 'tffft', box: 'tfffft', kinds: 'tffft', second: 'tfffft', contra: 'fffftt', after: 'tttttt', bridge: 'tfffft',
+  lobproof: 'tffffff', henkin: 'tttttt', 'frames-door': 'tt', 'tower-door': 'tt', return: 'ttt',
+});
+const scene = (o) => stage(o, PAT[o.id], THING[o.id], MARK[o.id]);
 
 export const PLAY = Object.freeze(keyed({
   id: 'gf21',
@@ -181,7 +186,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: consistency as a sentence, the Hilbert–Bernays–Löb derivability conditions, the second incompleteness theorem, Löb\'s theorem and Henkin\'s sentence, and the logic of provability GL; read before the design: the Open Logic Project, "Incompleteness and Provability" (sections inp.6 to inp.8: the derivability conditions P1–P3 for PA, Con as ¬Prov(⌜0 = 1⌝), the second theorem\'s derivation line by line, its dependence on the representation of Prov, and Löb\'s theorem with its twelve lines; open textbook, CC BY); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" (sections 3 and 4.3: the second theorem is intensional, Rosser\'s predicate unsuitable, Feferman 1960, Löb\'s conditions, Henkin 1952 and Löb 1955) and "Provability Logic" (GL, Solovay 1976, de Jongh and Sambin 1975); Wikipedia, "Löb\'s theorem" (the modal proof; the second theorem as A = ⊥), "Hilbert–Bernays provability conditions" (the numbering D1–D3 used here; the Stanford entry calls them D1, D3, D2) and "Gödel\'s incompleteness theorems" (PA proves the consistency of its largest consistent subset: a nonstandard Con); on how the things shown are built: Wikipedia, "Simple suspension bridge" (a deck laid on two main cables anchored at each end, hand ropes beside them, a shallow sag) and "Casket (decorative box)" and "Strongbox" (a box with a hinged lid, strong boxes banded with metal)',
   href: 'https://builds.openlogicproject.org/content/incompleteness/incompleteness-provability/incompleteness-provability.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count on screen is computed by js/core/gebf/gl.js and gf21-cinema.js. The second theorem and Löb\'s theorem are proved on paper (the steps are on screen); our rule checker tests that each written line follows from earlier lines by D1, D2, D3 or propositional logic, and our frame runs (all 242 strict orders on up to four points, 3670 models) test the logic of □ on a finite domain; neither proves anything beyond the lines and frames checked. Feferman\'s and Solovay\'s results, Rosser provability and the consistency of T + ¬Con(T) are stated, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count on screen is our own computation. The second theorem and Löb\'s theorem are proved on paper (the steps are on screen); our rule checker tests that each written line follows from earlier lines by D1, D2, D3 or propositional logic, and our frame runs (all 242 strict orders on up to four points, 3670 models) test the logic of □ on a finite domain; neither proves anything beyond the lines and frames checked. Feferman\'s and Solovay\'s results, Rosser provability and the consistency of T + ¬Con(T) are stated, not proved here.',
 });
 
 export const CAST = Object.freeze([

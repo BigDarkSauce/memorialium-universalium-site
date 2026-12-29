@@ -75,7 +75,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: a toy model of TNT\'s axioms in which induction fails, the order of a countable nonstandard model of PA, the standard part not definable, Tennenbaum\'s theorem; read before the design: nLab, "nonstandard model of arithmetic", and V. Gitman, "Introduction to nonstandard models of arithmetic" (open seminar slides, 2015); on Wikipedia, "Non-standard model of arithmetic"; on how a turntable is built, Wikipedia, "Railway turntable" (CC BY-SA 4.0)',
   href: 'https://ncatlab.org/nlab/show/nonstandard+model+of+arithmetic',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The toy yard is js/core/geb/tnt-model.js, its 240 checks tnt-model axiomsHold and our own count, the failing induction instance peano.inductionCountermodel; the order of a real nonstandard model, Tennenbaum\'s theorem and G\'s independence are stated with their sources, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The toy yard, its 240 checks and the failing induction instance are our own computation; the order of a real nonstandard model, Tennenbaum\'s theorem and G\'s independence are stated with their sources, not proved here.',
 });
 
 // ================================================ yard ===================================================================

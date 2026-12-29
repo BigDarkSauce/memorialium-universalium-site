@@ -9,7 +9,7 @@
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { A as Anchor, G as Group } from '../palettes/kit.js';
 import { postedPlaque, set, lab, win, floor, GROUND, plaque, kerb, lamps, clamp01, tower, TOW, descent, descX, descTop, DESC, GOLD_LAMP, range } from './gf21-kit.js';
-import { keyed, fr, stage, T6, beats as B } from './gf18-play.js';
+import { keyed, fr, stage as stageBy, T6, beats as B } from './gf18-play.js';
 import { shotAt } from './gf18-sets.js';
 import { turnSets } from './gf17.js';
 import * as V from './gf21-values.js';
@@ -18,10 +18,15 @@ import { PROOFS as ALL } from './gf21-rigor.js';
 
 const T4 = T6.slice(0, 4);
 export const PAT = Object.freeze({ tower: 'oooooo', gentzen: 'oooooo', goodstein: 'oooooo', open: 'oooo', rigor: 'oo' });
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({ tower: 'tttttt', gentzen: 'tttttt', goodstein: 'tttttt', open: 'tttt', rigor: 'tt' });
+const stage = (o, pat, thing) => stageBy(o, pat, thing, MARK[o.id]);
 const TOWP = fr([-3.4, -0.2, 0], 4.2); const STP = fr([-3.25, -0.2, 0], 4.6); const PLP = fr([0.0, -0.2, 0], 2.9);
 const G4 = V.G4;
 /** The phone's frame for Goodstein: the steps and the plaque beside them, together (step numbers and plaque letters both 0.17 high). */
 const GSP = fr([-1.95, -0.2, 0], 6.9);
+/** Gentzen's opening captions: the marble on its stairs and the plaque the caption quotes, together (as GSP). */
+const GZP = fr([-2.05, -0.2, 0], 6.3);
 export const PLAY = Object.freeze(keyed({
   id: 'gf21d2',
   title: 'Hilbert\'s programme, Gentzen, and what remains',
@@ -47,7 +52,7 @@ export const PLAY = Object.freeze(keyed({
         'No clash with Gödel: PA does not prove that induction up to ε0.',
         'ε0 is the limit of ω, ω^ω, ω^ω^ω, …: PA\'s proof-theoretic ordinal.',
       ]),
-    }, PAT.gentzen, [[-2.4, -0.25, 0], 6.8, [PLP, PLP, STP, STP, PLP, PLP]]),
+    }, PAT.gentzen, [[-2.4, -0.25, 0], 6.8, [GZP, GZP, STP, STP, PLP, PLP]]),
     stage({
       id: 'goodstein', dur: 24, title: 'Numbers that climb, ordinals that fall',
       beats: B(T6, [
@@ -82,7 +87,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: the Stanford Encyclopedia of Philosophy, "Hilbert\'s Program" by Richard Zach (Hilbert\'s aim of finitary consistency proofs; the second theorem as the obstacle; Gentzen 1936 by transfinite induction up to ε0; the relativized programme and reverse mathematics); Wikipedia, "Gentzen\'s consistency proof" (an ordinal below ε0 for each proof, a reduction to a proof with a smaller ordinal, so a proof of a contradiction would give an infinite descent; ε0 is PA\'s proof-theoretic ordinal) and "Goodstein\'s theorem" (the hereditary base step; Kirby and Paris 1982 proved it unprovable in PA using countable nonstandard models of PA; G(3) = 3, 3, 3, 2, 1, 0; G(4) starts 4, 26, 41, 60, 83, 109 and reaches 0 at base 3·2^402653211 − 1; the falling ordinals); on how the thing shown is built: Wikipedia, "Underpinning" (a foundation extended in depth, by mass concrete or piles, so the load rests on a firmer stratum)',
   href: 'https://plato.stanford.edu/entries/hilbert-program/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The Goodstein values, steps, end base and ordinals are computed by js/core/gebf/peano.js and checked again in our rigor file; Goodstein\'s theorem, Gentzen\'s proof and the independence results are stated, not proved here, and our runs test only the steps shown.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The Goodstein values, steps, end base and ordinals are our own computation, checked again independently; Goodstein\'s theorem, Gentzen\'s proof and the independence results are stated, not proved here, and our runs test only the steps shown.',
 });
 
 /** This dive's own anchors (the dive kit's mod.ANCHORS): a thing of a staircase. */

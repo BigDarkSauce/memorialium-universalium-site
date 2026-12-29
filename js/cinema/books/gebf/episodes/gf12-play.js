@@ -194,7 +194,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: finite automata, the subset and product constructions, the pumping lemma, pushdown automata and context-free grammars; read before the design: J. Erickson, "Models of Computation", lectures on finite-state machines and nondeterminism (open lecture notes), and C. Moore, "Lecture Notes on Automata, Languages, and Grammars" (arXiv 1907.12713); on how a stop is held, Wikipedia, "Detent", and on how a plate dispenser keeps its top level, US patents 4009915 and 4070072',
   href: 'https://arxiv.org/abs/1907.12713',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every run, trace and count on screen is computed by js/core/gebf/automata.js and gf12-cinema.js; the induction and the pumping argument are proved on screen, the checks over 256 numerals and 1540 splits illustrate them; that every pushdown automaton has a grammar, and the music remark, are stated, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every run, trace and count on screen is our own computation; the induction and the pumping argument are proved on screen, the checks over 256 numerals and 1540 splits illustrate them; that every pushdown automaton has a grammar, and the music remark, are stated, not proved here.',
 });
 
 export const CAST = Object.freeze([

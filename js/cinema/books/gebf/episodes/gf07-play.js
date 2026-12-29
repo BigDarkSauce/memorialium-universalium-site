@@ -210,7 +210,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the diagonal scheme, Russell\'s paradox and separation, types, the liar, Grelling, Berry, Richard, Lawvere\'s fixed-point theorem and Quine\'s operation; on Wikipedia, Cantor\'s diagonal argument, Russell\'s paradox, Lawvere\'s fixed-point theorem, Berry paradox and Quine\'s paradox (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Russell%27s_paradox',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every row, count and sentence on screen is computed by js/core/gebf/diagonal-pattern.js, gf07-cinema.js and the GEB cores paradox-cinema.js and quine.js; the colour rows, the jars\' slips and the example grids are our examples, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every row, count and sentence on screen is our own computation; the colour rows, the jars\' slips and the example grids are our examples, labelled on screen.',
 });
 
 export const CAST = Object.freeze([

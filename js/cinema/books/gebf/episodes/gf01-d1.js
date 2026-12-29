@@ -106,7 +106,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Decidability (logic) and recursively enumerable set, Wikipedia, CC BY-SA 4.0',
   href: 'https://en.wikipedia.org/wiki/Recursively_enumerable_set',
-  note: 'Captions are our own words (docs/rebuild/gebf-study/phase3/ch01.md, cluster D); no text or figure of Gödel, Escher, Bach is reproduced. Every number on screen is computed (js/core/geb/pq.js, js/core/gebf/formal.js, gf01-cinema.js).',
+  note: 'Captions are our own words (docs/rebuild/gebf-study/phase3/ch01.md, cluster D); no text or figure of Gödel, Escher, Bach is reproduced. Every number on screen is our own computation.',
 });
 
 // ---- sets ------------------------------------------------------------------------------------------------------------------

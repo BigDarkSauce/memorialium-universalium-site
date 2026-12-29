@@ -77,7 +77,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: the Stanford Encyclopedia of Philosophy, "Combinatory Logic" (the S, K, I rules, Schönfinkel 1924 and Curry, the fixed-point theorem, bracket abstraction, Curry\'s paradox, no simply typable fixed-point combinator by Tait\'s theorem); Wikipedia, "Fixed-point combinator" (Turing\'s Θ of 1937, Θ f reduces to f (Θ f), factorial) and "SKI combinator calculus"; the Open Logic Project, "Computability Theory" (diag x = x x, l = λx. g (x x)); on how a gear train is built: Wikipedia, "Gear train"',
   href: 'https://plato.stanford.edu/entries/logic-combinatory/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every term, step count and value is computed by js/core/gebf/ski.js. The gears are our picture: real gears cannot copy a shaft.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every term, step count and value is our own computation. The gears are our picture: real gears cannot copy a shaft.',
 });
 export const CAST = Object.freeze([
   part('combinators and the fixed-point combinator', 'gear', 'brass', 'gears',

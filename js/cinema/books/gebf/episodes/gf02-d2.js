@@ -176,7 +176,7 @@ const SETS = { gseq, qseq, euclid, collatz, coda };
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; on Wikipedia, Hofstadter sequence and Collatz conjecture (CC BY-SA 4.0); OEIS A005206',
   href: 'https://en.wikipedia.org/wiki/Hofstadter_sequence',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. G, Q, Euclid and Collatz values are computed by js/core/gebf/induction.js; the closed form of G and the open status of Q and Collatz are external facts.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. G, Q, Euclid and Collatz values are our own computation; the closed form of G and the open status of Q and Collatz are external facts.',
 });
 
 export const CAST = Object.freeze([

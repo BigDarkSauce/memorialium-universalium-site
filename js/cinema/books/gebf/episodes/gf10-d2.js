@@ -86,7 +86,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: listing proofs in shortlex order, semi-decidability of first-order validity, truth tables, the Church–Turing theorem on the Entscheidungsproblem, decidable and listable sets; read before the design: the Stanford Encyclopedia of Philosophy, "Computability and Complexity" and "The Church-Turing Thesis"; on Wikipedia, "Entscheidungsproblem"; on how a water-driven hammer is built, Wikipedia, "Trip hammer" (CC BY-SA 4.0)',
   href: 'https://plato.stanford.edu/entries/computability/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The mill\'s counts, places and verdicts are computed by js/core/gebf/gf10-cinema.js millRun with cardinal.shortlex, the tables by truthRows through fol.js; the mill\'s tiny language is ours, labelled on screen; the Church–Turing theorem, monadic decidability and the three-row table are stated with their sources, proved later in the palace where marked.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The mill\'s counts, places and verdicts, and the truth tables, are our own computation; the mill\'s tiny language is ours, labelled on screen; the Church–Turing theorem, monadic decidability and the three-row table are stated with their sources, proved later in the palace where marked.',
 });
 
 // ================================================ mill ===================================================================

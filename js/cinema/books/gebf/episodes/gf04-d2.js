@@ -164,7 +164,7 @@ const SETS = { keys, godel, ring, coda };
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: semantic, negation and functional completeness; the 1929 and 1931 theorems as stated in the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems"',
   href: 'https://plato.stanford.edu/entries/goedel-incompleteness/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The tables and the 16 truth functions are computed by js/core/gebf/gf04-cinema.js and normal.js; Gödel\'s two theorems are external facts, labelled on screen and proved at gf10 and gf20.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The tables and the 16 truth functions are our own computation; Gödel\'s two theorems are external facts, labelled on screen and proved at gf10 and gf20.',
 });
 
 /** Our own anchor for this dive (held to the palette's rules: a concrete noun in the lexicon that says what it shares). */

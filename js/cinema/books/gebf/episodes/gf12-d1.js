@@ -75,7 +75,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: context-free grammars, parse trees and leftmost derivations, the Catalan count of balanced strings, ambiguity and precedence, recursive transition networks; read before the design: C. Moore, "Lecture Notes on Automata, Languages, and Grammars" (arXiv 1907.12713), and J. Erickson, "Models of Computation", lecture on context-free languages and grammars (open lecture notes); on how roots branch, Wikipedia, "Lateral root" (CC BY-SA 4.0)',
   href: 'https://arxiv.org/abs/1907.12713',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Tree counts are automata.grammarTrees, countBalanced and countParses and gf12-cinema treesPS and treesSPS; every drawn tree is checked rule by rule; the network\'s stack is geb/rtn.js; that some languages are inherently ambiguous is stated with its source, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Tree counts are automata.grammarTrees, countBalanced and countParses and gf12-cinema treesPS and treesSPS; every drawn tree is checked rule by rule; the network\'s stack is our own model; that some languages are inherently ambiguous is stated with its source, not proved here.',
 });
 
 // ================================================ the soil box ================================================================

@@ -31,10 +31,10 @@ export const PAT = Object.freeze({
   photo: 'oowwoo', lemma: 'owwwwo', print: 'ooooooo', godel: 'oowwoo', balance: 'owwwwo', truth: 'owwwo', ladder: 'oooooo',
   tables: 'oooooo', misread: 'wwww', hold: 'ooo', 'rosser-door': 'oo', 'tarski-door': 'oo', return: 'oo',
 });
-const CAMP = fr([-3.25, -0.2, 0], 4.2); const BOARDP = fr([-1.2, -0.35, 0], 4.4); const ROOMP = fr([-2.35, -0.35, 0], 6.0);
+const CAMP = fr([-3.25, -0.2, 0], 4.2); const BOARDP = fr([-1.2, -0.35, 0], 4.4); const ROOMP = fr([-2.05, -0.35, 0], 6.3);
 const BALP = fr([-2.15, -0.5, 0], 5.8); const LADP = fr([-2.3, -0.15, 0], 5.0); const TABP = fr([-2.8, -1.0, 0], 6.4);
 export const THING = Object.freeze({
-  photo: [[-2.2, -0.65, 0], 6.8, [ROOMP, CAMP, BOARDP, BOARDP, BOARDP, ROOMP]],
+  photo: [[-2.2, -0.65, 0], 6.8, [ROOMP, CAMP, BOARDP, BOARDP, ROOMP, ROOMP]],
   lemma: [[-2.2, -0.65, 0], 6.8, [BOARDP, BOARDP, BOARDP, BOARDP, BOARDP, BOARDP]],
   print: [[-1.75, -0.45, 0], 6.4, [ROOMP, BOARDP, fr([-1.2, 0.0, 0], 4.2), BOARDP, fr([-1.2, 0.0, 0], 4.2), fr([-1.2, 0.0, 0], 4.2), fr([-1.2, 0.0, 0], 4.2)]],
   godel: [[-2.05, -0.75, 0], 6.6, BALP],
@@ -48,7 +48,12 @@ export const THING = Object.freeze({
   'tarski-door': [[-2.3, -0.8, 0], 5.6, fr([-2.3, -0.6, 0], 4.4)],
   return: [[-2.2, -0.65, 0], 6.8, ROOMP],
 });
-const scene = (o) => stage(o, PAT[o.id], THING[o.id]);
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({
+  photo: 'ttfftt', lemma: 'tfffft', print: 'ttttttt', godel: 'ttfftt', balance: 'tfffft', truth: 'tffft', ladder: 'tttttt',
+  tables: 'tttttt', misread: 'ffff', hold: 'ttt', 'rosser-door': 'tt', 'tarski-door': 'tt', return: 'tt',
+});
+const scene = (o) => stage(o, PAT[o.id], THING[o.id], MARK[o.id]);
 const T5 = T6.slice(0, 5);
 
 export const PLAY = Object.freeze(keyed({
@@ -193,7 +198,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the diagonal (fixed-point) lemma, Gödel\'s first incompleteness theorem with ω-consistency, the truth of the Gödel sentence, essential incompleteness and the hypotheses; read before the design: the Open Logic Project, "Incompleteness and Provability" (Lemma inp.2, the fixed-point lemma in Q by ∃y (θdiag(x, y) ∧ ψ(y)); Lemma inp.3, consistency gives T ⊬ γ; Definition inp.4, ω-consistency; Lemma inp.5 and Theorem inp.6; open textbook, CC BY); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" (sections 1.2, 2.4, 2.5 and 6.3: essential incompleteness, the provable equivalence that is not sameness of meaning, Rosser 1936, Lucas and Penrose); Wikipedia, "Diagonal lemma" (Carnap 1934 first stated it in general; Gödel 1931 used an instance) and "Gödel\'s incompleteness theorems" (adding G gives a new Gödel sentence; Goodstein and Kirby–Paris); on how the things shown are built: Wikipedia, "View camera" (two standards joined by bellows on a rail, the film holder in the back) and "Weighing scale" (an equal-arm beam on a knife edge, pans, a pointer)',
   href: 'https://builds.openlogicproject.org/content/incompleteness/incompleteness-provability/incompleteness-provability.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code and count on screen is computed by js/core/gebf/diag.js, gf20-cinema.js and arith.js and js/core/geb/incompleteness-cinema.js. The diagonal lemma, both halves of the first theorem, the truth of G and essential incompleteness are proved on paper (the steps are on screen); our runs (20 formulas ψ, the 256 cases of the two halves, the ladder\'s 20 rungs) test our construction and prove nothing beyond those cases. The toy language with decimal numerals is our own model.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code and count on screen is our own computation. The diagonal lemma, both halves of the first theorem, the truth of G and essential incompleteness are proved on paper (the steps are on screen); our runs (20 formulas ψ, the 256 cases of the two halves, the ladder\'s 20 rungs) test our construction and prove nothing beyond those cases. The toy language with decimal numerals is our own model.',
 });
 
 export const CAST = Object.freeze([

@@ -96,7 +96,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Interpretation (logic) and soundness, Wikipedia, CC BY-SA 4.0',
   href: 'https://en.wikipedia.org/wiki/Interpretation_(logic)',
-  note: 'Captions are our own words (docs/rebuild/gebf-study/phase3/ch01.md, cluster E); no text or figure of Gödel, Escher, Bach is reproduced. Every reading and count on screen is computed (js/core/geb/pq.js, js/core/gebf/formal.js, gf01-cinema.js).',
+  note: 'Captions are our own words (docs/rebuild/gebf-study/phase3/ch01.md, cluster E); no text or figure of Gödel, Escher, Bach is reproduced. Every reading and count on screen is our own computation.',
 });
 
 // ---- the map of stones: a row of pebbles for x, for y, and for z ------------------------------------------------------------

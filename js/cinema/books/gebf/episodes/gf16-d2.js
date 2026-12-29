@@ -74,7 +74,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: incompleteness from the halting problem; read before the design: the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" (r.e. but not recursive sets as the abstract core, 1-consistency, Rosser 1936, the Gödel sentence universal in form), and S. Aaronson, "Rosser\'s Theorem via Turing machines" (2011: the sound-and-complete argument from halting, and the consistent version); on how a lighthouse is built: Wikipedia, "Lighthouse" (tower, gallery, glazed lantern, lamp)',
   href: 'https://plato.stanford.edu/entries/goedel-incompleteness/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The six machines are real tables run by js/core/gebf/turing.js; which never halt is computed (no rule leads to H, or a configuration repeats); our toy theory, gf16-cinema.toyTheory, proves "never halts" only from a repeat. The theorem is about every sound theory with listable theorems; the toy only pictures it. Chaitin\'s version is stated, not proved.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The six machines are real tables run by our own code; which never halt is computed (no rule leads to H, or a configuration repeats); our toy theory, gf16-cinema.toyTheory, proves "never halts" only from a repeat. The theorem is about every sound theory with listable theorems; the toy only pictures it. Chaitin\'s version is stated, not proved.',
 });
 
 // ================================================ pieces =================================================================

@@ -188,7 +188,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard logic in our own words: formulas, valuations, tautology and consequence; on Wikipedia, Propositional calculus and Truth table (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Propositional_calculus',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value is computed by js/core/geb/logic.js, js/core/gebf/normal.js and gf03-cinema.js; the type case, switchboards and wall are our pictures.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value is our own computation; the type case, switchboards and wall are our pictures.',
 });
 
 export const CAST = Object.freeze([

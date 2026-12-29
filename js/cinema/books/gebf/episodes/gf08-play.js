@@ -205,7 +205,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: terms, formulas, free variables and capture-avoiding substitution, structures and Tarski\'s truth definition, validity, quantifier order, duality and prenex form; read before the design: the Stanford Encyclopedia of Philosophy, "Tarski\'s Truth Definitions" and "Classical Logic", and E. Pacuit\'s open lecture notes on first-order logic; on how a type case is built, Wikipedia, "Type case" (CC BY-SA 4.0)',
   href: 'https://plato.stanford.edu/entries/tarski-truth/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every formula, free-variable set, verdict and count on screen is computed by js/core/gebf/fol.js and gf08-cinema.js; the villages, the relation on two houses and the hold\'s start are our examples, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every formula, free-variable set, verdict and count on screen is our own computation; the villages, the relation on two houses and the hold\'s start are our examples, labelled on screen.',
 });
 
 export const CAST = Object.freeze([

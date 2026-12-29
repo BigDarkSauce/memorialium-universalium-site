@@ -185,7 +185,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: induction, recursion and well-ordering; on Wikipedia, Mathematical induction and Hofstadter sequence (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Mathematical_induction',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every number is computed by js/core/gebf/induction.js and gf02-cinema.js; the horses are counted in our two-colour model, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every number is our own computation; the horses are counted in our two-colour model, labelled on screen.',
 });
 
 export const CAST = Object.freeze([

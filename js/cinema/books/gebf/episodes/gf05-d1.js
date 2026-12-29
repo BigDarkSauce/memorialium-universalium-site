@@ -187,7 +187,7 @@ const SETS = { pegs: pegsScene, bundles, orders, coda };
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: ordered pairs, relations, equivalence relations, partitions and partial orders; on Wikipedia, Ordered pair, Equivalence relation and Partially ordered set (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Equivalence_relation',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is computed by js/core/gebf/sets.js and gf05-cinema.js over all relations on three points; the three houses a mile apart are our model, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is our own computation, over all relations on three points; the three houses a mile apart are our model, labelled on screen.',
 });
 
 export const CAST = Object.freeze([

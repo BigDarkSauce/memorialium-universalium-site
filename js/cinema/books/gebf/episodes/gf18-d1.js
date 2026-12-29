@@ -9,7 +9,7 @@
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { A as Anchor, G as Group } from '../palettes/kit.js';
 import { set, lab, win, floor, proof, inksFor, txt, GROUND, SLATE, kerb, plaque, textBoard, gears, lamps, clamp01 } from './gf18-kit.js';
-import { keyed, fr, stage, T6, beats as B } from './gf18-play.js';
+import { keyed, fr, stage as stageBy, T6, beats as B } from './gf18-play.js';
 import { turnSets } from './gf17.js';
 import { HOLD, START, layout as holdLayout } from './gf18-hold.js';
 import * as V from './gf18-values.js';
@@ -22,6 +22,9 @@ const shotAt = (l, times = T6) => Math.max(0, times.filter((t) => l >= t).length
 const slate = (id, lines, l, froms, lights, n) => proof(`${id}-pf`, SLATE, lines, { h: 0.15, froms, inks: inksFor(l, T6.slice(0, n), lights) });
 
 export const PAT = Object.freeze({ need: 'owwo', wheels: 'oooooo', coprime: 'owwwoo', crt: 'owwoo', power: 'oowo', hold: 'ooo', rigor: 'oo' });
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({ need: 'tfft', wheels: 'tttttt', coprime: 'tffftt', crt: 'tfftt', power: 'ttft', hold: 'ttt', rigor: 'tt' });
+const stage = (o, pat, thing) => stageBy(o, pat, thing, MARK[o.id]);
 const WH = [[-2.2, -0.75, 0], 7.2, fr([-1.85, -0.1, 0], 6.6)];
 const W3 = Object.freeze([-4.2, -2.45, -0.7]);
 const W4 = Object.freeze([-4.6, -3.4, -2.0, -0.45]);
@@ -45,7 +48,7 @@ export const PLAY = Object.freeze(keyed({
         { say: 'Gödel 1931: store a whole list in two numbers, c and d.', concept: 'Gödel\'s β-function' },
         'β(c, d, i) is the remainder of c on division by 1 + (i+1)d.',
       ]),
-    }, PAT.need, [[-2.45, -1.05, 0], 6.4, fr([-2.45, -0.1, 0], 5.0)]),
+    }, PAT.need, [[-2.45, -1.05, 0], 6.4, fr([-2.4, -0.1, 0], 5.5)]),
     stage({
       id: 'wheels', dur: 24, title: 'Wheels that read remainders',
       beats: B(T6, [
@@ -77,7 +80,7 @@ export const PLAY = Object.freeze(keyed({
         `For 3, 1, 4, 1: d = ${V.W4.d}, c = ${V.W4.c}.`,
         `The Open Logic Project's d = lcm(1..j) gives d = ${V.WL.d}, c = ${V.WL.c}.`,
       ]),
-    }, PAT.crt, [[-2.0, -0.75, 0], 7.8, fr([-1.85, -0.1, 0], 6.9)]),
+    }, PAT.crt, [[-2.0, -0.75, 0], 7.8, fr([-1.95, -0.1, 0], 7.4)]),
     stage({
       id: 'power', dur: 16, title: 'Powers with plus and times alone',
       beats: B(T6, [
@@ -110,7 +113,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: the Open Logic Project, "Representability in Q", section "The Beta Function Lemma" (Gödel\'s β, Sunzi\'s theorem, moduli 1 + (i+1)·d with d = lcm(1, …, j) proved relatively prime; open textbook, CC BY); Wikipedia, "Chinese remainder theorem" (the statement for pairwise coprime moduli, Sunzi Suanjing, Qin Jiushao 1247, the proof by Bézout and induction, the condition for moduli that are not coprime); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" (an effective coding, needed by the argument); on how a gear is built: Wikipedia, "Gear" (teeth, tooth counts, coprime counts for even wear)',
   href: 'https://builds.openlogicproject.org/content/incompleteness/representability-in-q/representability-in-q.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every c, d, modulus and reading is computed by js/core/gebf/arith.js and gf18-cinema.js. The wheels picture the remainders; the lemma needs only that c exists, not that anything turns.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every c, d, modulus and reading is our own computation. The wheels picture the remainders; the lemma needs only that c exists, not that anything turns.',
 });
 
 /** This dive's own anchors (the dive kit's mod.ANCHORS): concrete things of a clockwork that counts. */

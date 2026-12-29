@@ -228,7 +228,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Euclid\'s postulates (Euclid\'s Elements is public domain), undefined terms and theories, models and consistency, group tables found by search, the four-point geometry, independence by two models, the number plane and the Poincaré disk as the two models, the sphere as a third geometry that changes more than the fifth; read before the design: the Stanford Encyclopedia of Philosophy, "Nineteenth Century Geometry", and J. W. Cannon, W. J. Floyd, R. Kenyon and W. R. Parry, "Hyperbolic Geometry" (MSRI, 1997, open notes); on Wikipedia, "Parallel postulate"; on how a globe is built, Wikipedia, "Globe" (CC BY-SA 4.0)',
   href: 'https://plato.stanford.edu/entries/geometry-19th/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every angle, sum, area, distance, count and verdict on screen is computed by js/core/gebf/models.js, gf09-cinema.js, fol.js and sets.js and js/core/geb/geometry.js; the repainted pieces, the flat triangle, the key 0, 1, 2 with less-than and the hold\'s start are our examples, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every angle, sum, area, distance, count and verdict on screen is our own computation; the repainted pieces, the flat triangle, the key 0, 1, 2 with less-than and the hold\'s start are our examples, labelled on screen.',
 });
 
 export const CAST = Object.freeze([

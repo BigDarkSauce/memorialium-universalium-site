@@ -99,7 +99,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the Entscheidungsproblem and its negative answer; read before the design: R. Zach and the Open Logic Project, "Undecidability" (the sentences τ(M, w) and α(M, w), and τ → α valid iff M halts; open textbook, CC BY), the Stanford Encyclopedia of Philosophy, "The Church-Turing Thesis" (Hilbert and Ackermann 1928, Church and Turing 1936), and Wikipedia, "Entscheidungsproblem" (decidable fragments and theories); on how a seal is struck: Wikipedia, "Seal (emblem)" (matrices pressed into wax, lever and screw presses)',
   href: 'https://builds.openlogicproject.org/content/turing-machines/undecidability/undecidability.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The sentences are written by js/core/gebf/gf16-cinema.js tau from the adder\'s table, and the facts at each time are derived from their text by chainFacts and checked against turing.run; the truth table is js/core/geb/logic.js. Monadic logic and Presburger arithmetic are stated, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The sentences are written by our own code from the adder\'s table, and the facts at each time are derived from their text and checked against a run of the machine; the truth table is our own computation. Monadic logic and Presburger arithmetic are stated, not proved here.',
 });
 
 // ================================================ question ===============================================================

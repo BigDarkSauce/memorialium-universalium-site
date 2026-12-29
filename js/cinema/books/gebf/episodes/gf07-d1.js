@@ -81,7 +81,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Lawvere\'s fixed-point theorem in its elementary form, Cantor\'s theorem as its contrapositive; on Wikipedia, Lawvere\'s fixed-point theorem and Brouwer fixed-point theorem (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Lawvere%27s_fixed-point_theorem',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every grid count and fixed point on screen is computed by js/core/gebf/diagonal-pattern.js (lawvereCheck, fixedPointFrom); the two grids are our examples, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every grid count and fixed point on screen is our own computation; the two grids are our examples, labelled on screen.',
 });
 
 // ================================================ the valve grid =========================================================

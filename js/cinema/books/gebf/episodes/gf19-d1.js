@@ -9,7 +9,7 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { A as Anchor, G as Group } from '../palettes/kit.js';
 import { set, lab, win, floor, txt, GROUND, kerb, plaque, textBoard, lamps, loom, card, range } from './gf19-kit.js';
-import { keyed, fr, stage, T6, beats as B } from './gf18-play.js';
+import { keyed, fr, stage as stageBy, T6, beats as B } from './gf18-play.js';
 import { shotAt, slate } from './gf18-sets.js';
 import { turnSets } from './gf17.js';
 import * as V from './gf19-values.js';
@@ -18,6 +18,9 @@ import { codonOf } from '../../../../core/gebf/gf18-cinema.js';
 import { PROOFS as ALL } from './gf19-rigor.js';
 
 export const PAT = Object.freeze({ tapestry: 'ooooo', diag: 'owwoo', card: 'ooo', rigor: 'ooo' });
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({ tapestry: 'ttttt', diag: 'tfftt', card: 'ttt', rigor: 'ttt' });
+const stage = (o, pat, thing) => stageBy(o, pat, thing, MARK[o.id]);
 const T5 = T6.slice(0, 5);
 const LOOMP = fr([-2.6, -0.55, 0], 5.6);
 export const PLAY = Object.freeze(keyed({
@@ -67,7 +70,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: the Open Logic Project, "Incompleteness and Provability" (Lemma inp.2, the fixed-point lemma, uses diag(x, y) representing diag and the uniqueness ∀y (diag(n̄, y) → y = m̄); Prf_T is decidable, hence representable in Q; Gödel\'s 45th relation xBy and 46th Bew; CC BY); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" section 2.2 (strong representability; exactly the decidable relations are strongly representable); Wikipedia, "Diagonal lemma" (T ⊢ δ(⌜φ⌝, y) ↔ y = ⌜φ(⌜φ⌝)⌝; Gödel 1931 used an instance, Carnap 1934 first stated it generally; computability of diag depends on the numbering); on how the thing shown is built: Wikipedia, "Jacquard machine" (cards laced into a chain, one card a row of the design; a hole lets its rod pass and its hook lift the warp threads)',
   href: 'https://builds.openlogicproject.org/content/incompleteness/incompleteness-provability/incompleteness-provability.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code, length and count is computed by js/core/gebf/arith.js and gf19-cinema.js. The loom pictures two readings of one object; the second reading is in the code we chose, not in the cloth.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code, length and count is our own computation. The loom pictures two readings of one object; the second reading is in the code we chose, not in the cloth.',
 });
 
 /** This dive's own anchors (the dive kit's mod.ANCHORS): things of a weaving room. */

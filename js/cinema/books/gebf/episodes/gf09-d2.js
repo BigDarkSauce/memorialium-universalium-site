@@ -84,7 +84,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: negation-completeness and semantic completeness, the incompleteness of group theory by two models, dense linear orders and Cantor\'s back-and-forth argument, completeness and decidability, Presburger arithmetic; read before the design: the Stanford Encyclopedia of Philosophy, "First-order Model Theory", and J. Zapletal\'s open notes on the real line (Florida; the back-and-forth proof); on Wikipedia, "Presburger arithmetic"; on how gears turn axes in different planes, Wikipedia, "Bevel gear" (CC BY-SA 4.0)',
   href: 'https://plato.stanford.edu/entries/modeltheory-fo/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The commuting counts are js/core/gebf/models.js commutingPairs, the compositions its symmetricGroup, the matching js/core/gebf/gf09-cinema.js backAndForth; the completeness of dense orders and of Presburger arithmetic are stated with their sources.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The commuting counts, the compositions and the matching are our own computation; the completeness of dense orders and of Presburger arithmetic are stated with their sources.',
 });
 
 // ================================================ senses =================================================================

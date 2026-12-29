@@ -191,7 +191,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Formal system and MU puzzle, Wikipedia, CC BY-SA 4.0',
   href: 'https://en.wikipedia.org/wiki/MU_puzzle',
-  note: 'Captions are our own words (docs/rebuild/gebf-study/phase3/ch01.md), standard mathematics; no text or figure of Gödel, Escher, Bach is reproduced. Every number on screen is computed (js/core/gebf/formal.js, gf01-cinema.js). The fifth rules are ours, not MIU\'s.',
+  note: 'Captions are our own words (docs/rebuild/gebf-study/phase3/ch01.md), standard mathematics; no text or figure of Gödel, Escher, Bach is reproduced. Every number on screen is our own computation. The fifth rules are ours, not MIU\'s.',
 });
 
 /** Anchors this film adds to the station's palette (concrete nouns of the shared lexicon). */

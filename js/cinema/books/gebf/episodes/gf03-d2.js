@@ -206,7 +206,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard logic in our own words: DPLL, resolution and the hardness of satisfiability; on Wikipedia, DPLL algorithm, Resolution (logic) and Cook–Levin theorem (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/DPLL_algorithm',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value is computed by js/core/gebf/normal.js and gf03-cinema.js; Cook–Levin and refutation completeness are external, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value is our own computation; Cook–Levin and refutation completeness are external, labelled on screen.',
 });
 
 export const CAST = Object.freeze([

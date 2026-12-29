@@ -196,7 +196,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: sets, the power set, functions, the pigeonhole principle, homomorphisms and interpretations; on Wikipedia, Set (mathematics), Function (mathematics) and Pigeonhole principle (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Set_(mathematics)',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count on screen is computed by js/core/gebf/sets.js, gf05-cinema.js and js/core/geb/pq.js; the five points in the square are our model, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count on screen is our own computation; the five points in the square are our model, labelled on screen.',
 });
 
 export const CAST = Object.freeze([

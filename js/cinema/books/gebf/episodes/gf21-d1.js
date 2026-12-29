@@ -9,7 +9,7 @@
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { A as Anchor, G as Group } from '../palettes/kit.js';
 import { postedPlaque, set, lab, win, floor, GROUND, plaque, kerb, lamps, clamp01, terraces, stair, loopStair, TER, terraceTop, proof, inksFor, SLATE, RUST } from './gf21-kit.js';
-import { keyed, fr, stage, T6, beats as B, close } from './gf18-play.js';
+import { keyed, fr, stage as stageBy, T6, beats as B, close } from './gf18-play.js';
 import { shotAt } from './gf18-sets.js';
 import { turnSets } from './gf17.js';
 import * as V from './gf21-values.js';
@@ -19,6 +19,14 @@ const T5 = T6.slice(0, 5);
 export const PAT = Object.freeze({ terraces: 'owwwwo', count: 'oooooo', proof: 'owwwwo', loops: 'ooooo', fixed: 'oooooo', hold: 'ooo', rigor: 'oo' });
 const TP = fr([-3.0, -0.35, 0], 4.8); const TL = [[-3.0, -0.45, 0], 7.4, TP];
 const PP = fr([0.75, -0.3, 0], 3.6); const TW = [[-1.7, -0.55, 0], 7.8, PP];
+/**
+ * Fixed points: the phone is on the terraces while a caption says which lamps light (with the plaque beside them when the caption
+ * names its words too, as gf21d2's Goodstein frame), and on the plaque alone for the counts.
+ */
+const TPP = fr([-1.5, -0.3, 0], 7.3); const TWF = [[-1.7, -0.55, 0], 7.8, [TP, PP, TPP, TPP, PP, PP]];
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({ terraces: 'tfffft', count: 'tttttt', proof: 'tfffft', loops: 'ttttt', fixed: 'tttttt', hold: 'ttt', rigor: 'tt' });
+const stage = (o, pat, thing) => stageBy(o, pat, thing, MARK[o.id]);
 export const PLAY = Object.freeze(keyed({
   id: 'gf21d1',
   title: 'The logic of provability: GL on terraces',
@@ -76,7 +84,7 @@ export const PLAY = Object.freeze(keyed({
         'de Jongh, Sambin 1975: with p only under □, a fixed point exists, unique.',
         `¬□⊥ → ¬□¬□⊥, the second theorem, holds on all ${V.SECOND_GL.valid} frames.`,
       ]),
-    }, PAT.fixed, TW),
+    }, PAT.fixed, TWF),
     {
       ...stage({
         id: 'hold', dur: 16, title: 'Break Löb',
@@ -102,7 +110,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: the Stanford Encyclopedia of Philosophy, "Provability Logic" by Rineke Verbrugge (section 2: GL is K plus □(□A → A) → □A, with modus ponens and generalization, and □A → □□A is derivable; section 2.2: the de Jongh–Sambin fixed-point theorem and ¬□⊥ as the fixed point of ¬□p; section 3: Segerberg 1971, completeness for transitive conversely well-founded frames and for finite transitive irreflexive trees; section 4: Solovay 1976, arithmetical completeness for PA); Wikipedia, "Provability logic" (the axioms and rules); M. Maggesi and C. Perini Brogi, "A formal proof of modal completeness for provability logic" (2021, arXiv, HOL Light: completeness of GL checked by machine); on how the thing shown is built: Wikipedia, "Terrace (earthworks)" (flat platforms cut into a slope, one below another, held by stone walls with stairs between levels)',
   href: 'https://plato.stanford.edu/entries/logic-provability/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is computed by js/core/gebf/gl.js and gf21-cinema.js. Löb\'s axiom on finite strict orders is proved on paper, step by step on screen; our run covers the declared finite domain (all strict orders on up to four points, every valuation of p: 3670 models). Segerberg\'s and Solovay\'s theorems and the de Jongh–Sambin theorem are stated, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is our own computation. Löb\'s axiom on finite strict orders is proved on paper, step by step on screen; our run covers the declared finite domain (all strict orders on up to four points, every valuation of p: 3670 models). Segerberg\'s and Solovay\'s theorems and the de Jongh–Sambin theorem are stated, not proved here.',
 });
 
 /** This dive's own anchors (the dive kit's mod.ANCHORS): things of a hillside. */

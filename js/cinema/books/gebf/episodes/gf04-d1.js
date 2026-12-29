@@ -176,7 +176,7 @@ const SETS = { chain, decide, drop: dropScene, explode, coda };
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: compactness, decidability and independence in propositional logic; on Wikipedia, Compactness theorem and Independence (mathematical logic) (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Compactness_theorem',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The chain of 13 formulas is our model; its failing core, the tables and the 531441 table pairs are computed by js/core/gebf/hilbert.js and gf04-cinema.js.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The chain of 13 formulas is our model; its failing core, the tables and the 531441 table pairs are our own computation.',
 });
 
 export const CAST = Object.freeze([

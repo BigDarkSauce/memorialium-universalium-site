@@ -225,7 +225,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: bijections as size, Hilbert\'s hotel, Cantor\'s diagonal argument, describable reals and the continuum hypothesis; on Wikipedia, Cantor\'s diagonal argument, Hilbert\'s paradox of the Grand Hotel and Continuum hypothesis (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count on screen is computed by js/core/gebf/cardinal.js, gf06-cinema.js and the GEB cores diagonal.js and bluecat-cinema.js; the listed decimals of the trap are our model, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count on screen is our own computation; the listed decimals of the trap are our model, labelled on screen.',
 });
 
 export const CAST = Object.freeze([

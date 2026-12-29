@@ -78,7 +78,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Cantor\'s pairing, prime-power codes of sequences and course-of-values recursion; read before the design: R. Zach and the Open Logic Project, "Recursive Functions", sections on sequences and other recursions (open textbook, CC BY), and the Stanford Encyclopedia of Philosophy, "Recursive Functions", section 2 (coding with exponents nᵢ + 1); on how a knotted cord is built, Wikipedia, "Quipu"',
   href: 'https://plato.stanford.edu/entries/recursive-functions/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code, pair and value on screen is computed by js/core/gebf/primrec.js, gf13-cinema.js and cardinal.js; that a code fixes its list rests on unique factorisation, proved in station eighteen. The knots here count exponents, not the decimal digits a real quipu records.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code, pair and value on screen is our own computation; that a code fixes its list rests on unique factorisation, proved in station eighteen. The knots here count exponents, not the decimal digits a real quipu records.',
 });
 
 // ================================================ pairs ==================================================================

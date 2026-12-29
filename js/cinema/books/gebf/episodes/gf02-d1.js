@@ -190,7 +190,7 @@ const SETS = { strong, factor, floor: floorSet, descent, coda };
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: strong induction, well-ordering and infinite descent; on Wikipedia, Well-ordering principle (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Well-ordering_principle',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The factorisation, the descents and the searches are computed by js/core/gebf/induction.js and gf02-cinema.js.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The factorisation, the descents and the searches are our own computation.',
 });
 
 /** Our own anchor for this dive (held to the palette's rules: a concrete noun in the lexicon that says what it shares). */

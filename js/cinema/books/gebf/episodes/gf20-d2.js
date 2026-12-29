@@ -9,7 +9,7 @@
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { A as Anchor, G as Group } from '../palettes/kit.js';
 import { set, lab, win, floor, GROUND, kerb, plaque, lamps, txt, clamp01, lamp, sensor, LAN, doors, DOORS, backWall } from './gf20-kit.js';
-import { keyed, fr, stage, T6, beats as B } from './gf18-play.js';
+import { keyed, fr, stage as stageBy, T6, beats as B } from './gf18-play.js';
 import { shotAt, slate } from './gf18-sets.js';
 import { turnSets } from './gf17.js';
 import * as V from './gf20-values.js';
@@ -17,6 +17,9 @@ import { lantern } from '../../../../core/cinema/props.js';
 import { PROOFS as ALL } from './gf20-rigor.js';
 
 export const PAT = Object.freeze({ lantern: 'owwwwo', doors: 'oooooo', outside: 'ooooo', rigor: 'oo' });
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({ lantern: 'tfffft', doors: 'tttttt', outside: 'ttttt', rigor: 'tt' });
+const stage = (o, pat, thing) => stageBy(o, pat, thing, MARK[o.id]);
 const T5 = T6.slice(0, 5);
 const LANP = fr([-2.6, -0.6, 0], 5.2);
 export const PLAY = Object.freeze(keyed({
@@ -69,7 +72,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: the Open Logic Project, "Incompleteness and Provability" (Theorem inp.14: the set of true sentences of arithmetic is not definable in arithmetic, by the fixed-point lemma; Tarski\'s condition that \'X\' is true if and only if X; CC BY); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" (section 4.1: Tarski\'s theorem); Wikipedia, "Tarski\'s undefinability theorem" (Tarski 1933; the liar S ↔ ¬True(g(S)); a metalanguage must be stronger; Gödel found it in 1930-31 and did not publish it); on how the thing shown is built: Wikipedia, "Kerosene lamp" (a font of fuel, a wick in a burner raised by a knob, a glass chimney over the burner)',
   href: 'https://builds.openlogicproject.org/content/incompleteness/incompleteness-provability/incompleteness-provability.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is computed by js/core/gebf/diag.js, gf20-cinema.js and js/core/geb/quine.js. Tarski\'s theorem is proved on paper, step by step on screen; our runs test our count of the liar systems.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is our own computation. Tarski\'s theorem is proved on paper, step by step on screen; our runs test our count of the liar systems.',
 });
 
 /** This dive's own anchors (the dive kit's mod.ANCHORS): things of a lamp room. */

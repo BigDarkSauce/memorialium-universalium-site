@@ -188,7 +188,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the Dedekind–Peano axioms and their categoricity, first-order Peano arithmetic and its induction schema, the recursion axioms, derivations in TNT, ω-incompleteness, ω-consistency and the ω-rule; read before the design: the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" and "Proof Theory", and the open paper "Completeness of the primitive recursive ω-rule" (arXiv 2110.01270); on Wikipedia, "Peano axioms" and "ω-consistent theory"; on how a wax tablet is made, Wikipedia, "Wax tablet" (CC BY-SA 4.0)',
   href: 'https://plato.stanford.edu/entries/goedel-incompleteness/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every derivation on screen is checked by js/core/geb/tnt-derive.js, every trace computed by js/core/gebf/peano.js, the hold by js/core/gebf/gf11-cinema.js; the sums 2 + 3 and 2 · 3 and the 68-line derivation are our examples, labelled on screen; Gödel\'s sentence, Rosser and the completeness of the ω-rule are stated with their sources, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every derivation on screen is checked, and every trace and the hold computed, by our own code; the sums 2 + 3 and 2 · 3 and the 68-line derivation are our examples, labelled on screen; Gödel\'s sentence, Rosser and the completeness of the ω-rule are stated with their sources, not proved here.',
 });
 
 export const CAST = Object.freeze([

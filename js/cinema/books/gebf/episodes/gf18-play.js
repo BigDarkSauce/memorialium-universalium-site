@@ -41,8 +41,15 @@ export const T6 = Object.freeze([0.4, 4.4, 8.4, 12.4, 16.4, 20.4]);
 export const beats = (ts, lines) => lines.map((l, i) => ({ at: ts[i], ...(typeof l === 'string' ? { say: l } : l) }));
 /** Shots: the opening settles in 1.4 s with a stagger of 0.3; later captions in 1.0 s. */
 export const shots = (ts) => [{ at: ts[0], dur: 1.4, stagger: 0.3 }, ...ts.slice(1).map((t) => ({ at: t, dur: 1.0, stagger: 0.2 }))];
-/** A scene staged by its letters and its thing: the camera that takes turns, and a shot at every caption. */
-export const stage = (o, pat, [look, w, thing]) => ({ ...o, camera: turns(o, pat, look, w, thing), shots: shots(o.beats.map((b) => b.at)) });
+/** A phone's letters from a scene's marks: t (the thing) films as o, f (the slate, for a line that is pure formula) as w. */
+export const phonePat = (mark) => mark.replace(/t/g, 'o').replace(/f/g, 'w');
+/**
+ * A scene staged by its letters and its thing: the camera that takes turns, and a shot at every caption. With `mark` (t or f per
+ * caption, as gf22's MARK) the phone frames the thing at every t caption and the slate only at f; without it, it follows the letters.
+ */
+export const stage = (o, pat, [look, w, thing], mark) => ({
+  ...o, camera: phoned(deskCam(o.beats, o.dur, pat, look, w), phoneFrames(o.beats, mark ? phonePat(mark) : pat, thing)), shots: shots(o.beats.map((b) => b.at)),
+});
 
 export const PAT = Object.freeze({
   quipu: 'ooooo', decode: 'ooooo', unique: 'owwwwo', nest: 'oooo', mill: 'oooooo', mp: 'oooo', sub: 'ooowo',
@@ -51,19 +58,24 @@ export const PAT = Object.freeze({
 /** Where each scene's thing stands (look), how wide a close view of it is, and the phone's frame of the thing. */
 const CORD = fr([-2.4, 0.0, 0], 4.9); const TABLE = fr([0.75, 0.6, 0], 3.0); const MILLP = fr([-0.75, 0.0, 0], 5.4);
 export const THING = Object.freeze({
-  quipu: [[-1.6, -0.7, 0], 7.2, [CORD, TABLE, CORD, CORD, CORD]],
+  quipu: [[-1.2, -0.7, 0], 7.6, [CORD, TABLE, CORD, CORD, CORD]],
   decode: [[-1.9, -0.95, 0], 7.6, fr([-1.85, 0.0, 0], 6.2)],
   unique: [[-1.9, -1.0, 0], 6.8, fr([-1.9, 0.0, 0], 6.0)],
   nest: [[-2.0, -0.95, 0], 7.6, fr([-1.7, 0.0, 0], 6.0)],
   mill: [[-1.6, -0.85, 0], 7.6, [fr([-1.9, -0.1, 0], 6.6), MILLP, MILLP, MILLP, MILLP, MILLP]],
   mp: [[-1.6, -0.85, 0], 7.6, MILLP],
-  sub: [[-1.55, -0.95, 0], 7.9, [fr([-2.3, 0.0, 0], 5.0), fr([0.4, 0.4, 0], 3.8), fr([-1.6, 0.0, 0], 6.2), fr([-1.6, 0.0, 0], 6.2), fr([-1.6, 0.0, 0], 6.2)]],
+  sub: [[-1.55, -0.95, 0], 7.9, [fr([-2.3, 0.0, 0], 5.0), fr([0.4, 0.4, 0], 3.8), fr([-1.45, 0.0, 0], 6.6), fr([-1.45, 0.0, 0], 6.6), fr([-1.45, 0.0, 0], 6.6)]],
   lock: [[-2.2, -1.0, 0], 6.6, fr([-2.3, -0.1, 0], 5.6)],
   ring: [[-2.2, -1.0, 0], 6.6, fr([-2.3, -0.1, 0], 5.6)],
-  fork: [[-2.0, -0.8, 0], 7.8, fr([-2.1, -0.3, 0], 6.4)],
+  fork: [[-2.0, -0.8, 0], 7.8, [fr([-2.1, -0.3, 0], 6.4), fr([0.0, -0.3, 0], 4.4)]],
   return: [[-2.2, -0.8, 0], 7.4, fr([-2.3, -0.3, 0], 6.2)],
 });
-const scene = (o) => stage(o, PAT[o.id], THING[o.id]);
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({
+  quipu: 'ttttt', decode: 'ttttt', unique: 'tfffft', nest: 'tttt', mill: 'tttttt', mp: 'tttt', sub: 'tttft',
+  lock: 'tffftt', ring: 'ttfft', fork: 'ttt', return: 'tf',
+});
+const scene = (o) => stage(o, PAT[o.id], THING[o.id], MARK[o.id]);
 const tried = V.RING.map((r) => r.tried);
 
 export const PLAY = Object.freeze(keyed({
@@ -184,7 +196,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Gödel numbering, the fundamental theorem of arithmetic, primitive recursive syntax, substitution, the proof predicate and provability; read before the design: the Open Logic Project, "Arithmetization of syntax" (Gödel numbers of terms, formulas and derivations; Term, Frm, Subst and Prf primitive recursive when the axioms form a primitive recursive set; open textbook, CC BY); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" and its supplement "Gödel Numbering" (an effective coding; every relation decidable except provability, ∃x Prf); Wikipedia, "Gödel numbering" (Gödel 1931; the code applied twice, to formulas and to proofs; infinitely many numberings) and "Fundamental theorem of arithmetic"; on how the things shown are built: Wikipedia, "Quipu", "Stamp mill" and "Lever tumbler lock"',
   href: 'https://builds.openlogicproject.org/content/incompleteness/arithmetization-syntax/arithmetization-syntax.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code, digit count and verdict on screen is computed by js/core/gebf/arith.js and gf18-cinema.js and js/core/geb/godelnum-cinema.js. The theorems are proved on paper and on screen step by step; our runs (84 strings, 1999 numbers, the toy proofs) test them on samples and prove nothing beyond those cases. Our code table and toy proof system are our own model.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code, digit count and verdict on screen is our own computation. The theorems are proved on paper and on screen step by step; our runs (84 strings, 1999 numbers, the toy proofs) test them on samples and prove nothing beyond those cases. Our code table and toy proof system are our own model.',
 });
 
 export const CAST = Object.freeze([

@@ -78,7 +78,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: listing the definitions, the interpreter and the diagonal argument, and why it needs total functions; read before the design: R. Zach and the Open Logic Project, "Recursive Functions", sections on non-primitive recursive and partial functions (open textbook, CC BY), and G. Tourlakis, "A Programming Formalism for PR", section 4 (open lecture notes, 2020); on how a ledger is laid out, Wikipedia, "Ledger"',
   href: 'https://www.eecs.yorku.ca/~tgeorge/papers/loop-programs-v2020.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The written form of a definition, its shortlex place, the interpreter and every cell are computed by js/core/gebf/gf13-cinema.js and primrec.js; our written form includes bounded μ, itself primitive recursive. The ten rows are our sample; the proof covers every row. That no program picks out the total ones is stated here and proved in station sixteen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The written form of a definition, its shortlex place, the interpreter and every cell are our own computation; our written form includes bounded μ, itself primitive recursive. The ten rows are our sample; the proof covers every row. That no program picks out the total ones is stated here and proved in station sixteen.',
 });
 
 // ================================================ list ===================================================================

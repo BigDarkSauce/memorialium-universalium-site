@@ -201,7 +201,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the quantifier rules and their restriction, soundness, Gödel\'s completeness theorem by Henkin\'s construction, compactness and its uses, nonstandard numbers, Löwenheim–Skolem; read before the design: the Stanford Encyclopedia of Philosophy, "Classical Logic", and C. C. Leary and L. Kristiansen, "A Friendly Introduction to Mathematical Logic", chapter 3 (open on LibreTexts); on Wikipedia, "Compactness theorem" and "De Bruijn–Erdős theorem (graph theory)"; on how a mould is built, Wikipedia, "Lost-wax casting" (CC BY-SA 4.0)',
   href: 'https://plato.stanford.edu/entries/logic-classical/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count, verdict and decided sentence on screen is computed by js/core/gebf/henkin.js, gf10-cinema.js and fol.js and js/core/geb/tnt-derive.js; the blueprint, the wall of nine sentences, the handful 3, 17, 100 and the hold\'s start are our examples, labelled on screen; de Bruijn–Erdős, Robinson\'s infinitesimals and Gödel\'s sentence are stated with their sources, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count, verdict and decided sentence on screen is our own computation; the blueprint, the wall of nine sentences, the handful 3, 17, 100 and the hold\'s start are our examples, labelled on screen; de Bruijn–Erdős, Robinson\'s infinitesimals and Gödel\'s sentence are stated with their sources, not proved here.',
 });
 
 export const CAST = Object.freeze([

@@ -38,7 +38,7 @@ const stage = (o, pat, [look, w, thing]) => ({ ...o, camera: phoned(deskCam(o.be
 
 
 const TTL = [TT.x - 0.9, TT_TOP, TT.z]; const TTW = [TTL, 3.4, fr([TT.x - 0.4, TT_TOP + 0.3, TT.z], 3.0)];
-const BOTH = [[-2.5, -0.5, 0], 6.6, fr([-2.4, -0.4, 0], 5.4)];
+const BOTH = [[-2.5, -0.5, 0], 6.6, fr([-2.65, -0.4, 0], 5.7)];
 export const CUBE_AT = Object.freeze([-1.5, GROUND + 1.25, 0.35]);
 const CUBEL = [[-1.9, GROUND + 1.0, 0.2], 3.4, fr([-1.7, GROUND + 1.25, 0.3], 2.8)];
 const T2 = [0.4, 5.6];
@@ -104,7 +104,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: T. W. Judson, "Abstract Algebra: Theory and Applications" (open textbook, GFDL, LibreTexts edition, section 14.3: Burnside\'s counting theorem proved by counting pairs, the fixed colourings of a permutation with n cycles are kⁿ, and the 2-colourings of a square\'s corners up to D4, 6, and in four colours 55); Wikipedia, "Burnside\'s lemma" (the proof by counting pairs, the history: Cauchy 1845 and Frobenius 1887 before Burnside 1897, and the cube example; its per-rotation fixed counts for three colours do not add up to its own 57, so ours are computed); the OEIS, A000031 (necklaces of n beads in 2 colours up to turning: 1, 2, 3, 4, 6, 8, 14, ...); on how the thing shown is built: Wikipedia, "Lazy Susan" (a round tray turning on a swivel at the centre of a table)',
   href: 'https://math.libretexts.org/Bookshelves/Abstract_and_Geometric_Algebra/Abstract_Algebra%3A_Theory_and_Applications_(Judson)/14%3A_Group_Actions/14.03%3A_Burnside\'s_Counting_Theorem',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is computed by js/core/gebf/groups.js and gf22-cinema.js. Burnside\'s lemma is proved on paper, step by step on screen; our run compares it with orbits counted one by one on a declared finite domain (1 to 6 beads, 2 and 3 colours, Cn and Dn: 24 cases) and proves nothing beyond it.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is our own computation. Burnside\'s lemma is proved on paper, step by step on screen; our run compares it with orbits counted one by one on a declared finite domain (1 to 6 beads, 2 and 3 colours, Cn and Dn: 24 cases) and proves nothing beyond it.',
 });
 export const ANCHORS = Group('Workroom', Anchor('peg', 'holds one necklace apart from the rest'));
 export const CAST = Object.freeze([

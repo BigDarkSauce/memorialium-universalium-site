@@ -74,7 +74,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Cantor\'s theorem, the ladder of power sets and the Schröder-Bernstein theorem by chains; on Wikipedia, Cantor\'s theorem and Schröder–Bernstein theorem (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Cantor%27s_theorem',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every set and count on screen is computed by js/core/gebf/cardinal.js and gf06-cinema.js; the slips in the three jars are our example map, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every set and count on screen is our own computation; the slips in the three jars are our example map, labelled on screen.',
 });
 
 // ================================================ d-set ==================================================================

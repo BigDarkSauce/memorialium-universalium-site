@@ -8,13 +8,16 @@
 import { makeDive, indexOf, part } from '../../../dive-kit.js';
 import { A as Anchor, G as Group } from '../palettes/kit.js';
 import { set, lab, win, floor, txt, GROUND, kerb, plaque, lamps, range, clamp01, track, runner, postX, TRACK } from './gf20-kit.js';
-import { keyed, fr, stage, T6, beats as B } from './gf18-play.js';
+import { keyed, fr, stage as stageBy, T6, beats as B } from './gf18-play.js';
 import { shotAt, slate } from './gf18-sets.js';
 import { turnSets } from './gf17.js';
 import * as V from './gf20-values.js';
 import { PROOFS as ALL } from './gf20-rigor.js';
 
-export const PAT = Object.freeze({ track: 'owwwwo', first: 'owwwwo', second: 'owwwwo', essential: 'oooow', rigor: 'oo' });
+export const PAT = Object.freeze({ track: 'owwwwo', first: 'owwwwo', second: 'owwwwo', essential: 'ooooo', rigor: 'oo' });
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({ track: 'tfffft', first: 'tfffft', second: 'tfffft', essential: 'ttttt', rigor: 'tt' });
+const stage = (o, pat, thing) => stageBy(o, pat, thing, MARK[o.id]);
 const TRACKP = fr([-2.45, -1.0, 0], 5.8);
 const THING = [[-2.45, -1.1, 0], 6.6, TRACKP];
 const T5 = T6.slice(0, 5);
@@ -81,7 +84,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: the Open Logic Project, "Incompleteness and Provability" (Theorem inp.7, Rosser\'s theorem for a consistent, axiomatizable theory extending Q, with RProv(y) := ∃x (Prf(x, y) ∧ ∀z (z < x → ¬Ref(z, y))) and both halves; CC BY); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" (section 2.5: Rosser 1936 removes ω-consistency; section 1.2: essential incompleteness); Wikipedia, "Rosser\'s trick" (Rosser 1936, "Extensions of some theorems of Gödel and Church"; a proof of ¬ρ with a smaller code); on how the thing shown is built: Wikipedia, "Running track" (lanes numbered from the inside, a rubber surface, a 400 m first lane)',
   href: 'https://builds.openlogicproject.org/content/incompleteness/incompleteness-provability/incompleteness-provability.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is computed by js/core/gebf/diag.js and gf20-cinema.js. Rosser\'s theorem is proved on paper, step by step on screen; our runs test the race table and the bounded check on samples.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every count is our own computation. Rosser\'s theorem is proved on paper, step by step on screen; our runs test the race table and the bounded check on samples.',
 });
 
 /** This dive's own anchors (the dive kit's mod.ANCHORS): things of a race course. */

@@ -227,7 +227,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Ackermann\'s function in Rózsa Péter\'s two-argument form, domination, unbounded search and partial functions; read before the design: R. Zach and the Open Logic Project, "Recursive Functions" (open textbook, CC BY), the Stanford Encyclopedia of Philosophy, "Recursive Functions", and Wikipedia, "Ackermann function"; on how the shown things are built, Wikipedia, "Windmill"',
   href: 'https://builds.openlogicproject.org/content/computability/recursive-functions/recursive-functions.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value, count and verdict on screen is computed by js/core/gebf/mu.js and gf14-cinema.js (with js/core/geb/loops.js); A(4, 2) is written out with big integers and A(4, 3)\'s digit count is bounded by logarithms with a stated margin. The lemmas and the domination lemma are proved on screen; the tables of 44, 22 and 121 cases and the posts up to 10 only check them.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value, count and verdict on screen is our own computation; A(4, 2) is written out with big integers and A(4, 3)\'s digit count is bounded by logarithms with a stated margin. The lemmas and the domination lemma are proved on screen; the tables of 44, 22 and 121 cases and the posts up to 10 only check them.',
 });
 
 export const CAST = Object.freeze([

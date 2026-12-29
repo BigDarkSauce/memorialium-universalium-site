@@ -176,7 +176,7 @@ const SETS = { gear, 'twenty-four': twenty, jam, coda };
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: structures, isomorphisms, invariants and the order of an element; on Wikipedia, Isomorphism, Cyclic group and Klein four-group (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Isomorphism',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every wiring is tried and every order computed by js/core/gebf/sets.js; the rotations table is computed by composing the square\'s corner permutations.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every wiring is tried and every order computed by our own code; the rotations table is computed by composing the square\'s corner permutations.',
 });
 
 /** Our own anchor for this dive (held to the palette's rules: a concrete noun in the lexicon that says what it shares). */

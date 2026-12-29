@@ -216,7 +216,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: quines, the s-m-n theorem, Kleene\'s recursion theorem and the diagonal skeleton; read before the design: R. Zach and the Open Logic Project, "Computability Theory" (the s-m-n theorem, the fixed-point theorem in its two equivalent forms and its proof through diag; open textbook, CC BY); the Stanford Encyclopedia of Philosophy, "Recursive Functions" (Theorem 3.5, Kleene 1938); Wikipedia, "Kleene\'s recursion theorem" (Rogers\'s fixed-point theorem, Rogers 1967; Kleene\'s second recursion theorem) and "Quine (computing)"; on how a hand press is built: Wikipedia, "Printing press"',
   href: 'https://builds.openlogicproject.org/content/computability/computability-theory/computability-theory.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every length, count and verdict on screen is computed by js/core/gebf/kleene.js, gf17-cinema.js and diagonal-pattern.js, and js/core/geb/quine.js; the quine was also run in node and compared byte for byte (tests/cinema-gf17.test.mjs). Our toy language and its programs are our own model; the theorems are proved on screen and the samples only picture them.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every length, count and verdict on screen is our own computation; the quine was also run in node and compared byte for byte. Our toy language and its programs are our own model; the theorems are proved on screen and the samples only picture them.',
 });
 
 export const CAST = Object.freeze([

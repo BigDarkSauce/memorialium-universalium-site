@@ -214,7 +214,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Hilbert systems, the deduction theorem, soundness and Kalmár\'s completeness proof; on Wikipedia, Hilbert system and Propositional calculus (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Hilbert_system',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every derivation on screen is built and checked by js/core/gebf/hilbert.js (and gf04-cinema.js); the chain of formulas in dive 1 is our model, labelled on screen.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every derivation on screen is built and checked by our own code; the chain of formulas in dive 1 is our model, labelled on screen.',
 });
 
 export const CAST = Object.freeze([

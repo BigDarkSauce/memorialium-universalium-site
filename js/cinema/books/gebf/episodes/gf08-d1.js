@@ -86,7 +86,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: translating arithmetic claims into first-order sentences, "at least n" sentences, finiteness and compactness, second-order logic and Lindström\'s theorem; read before the design: the Stanford Encyclopedia of Philosophy, "Second-order and Higher-order Logic", and P. Selinger\'s open lecture notes "Consequences of completeness for first-order logic"; on Wikipedia, "Lindström\'s theorem", and on how a fishing net is built, "Fishing net" (CC BY-SA 4.0)',
   href: 'https://plato.stanford.edu/entries/logic-higher-order/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every verdict, list and count on screen is computed by js/core/gebf/fol.js and gf08-cinema.js; the schools of fish are our examples, labelled on screen. Why no net catches only the finite is proved later in the palace, by compactness.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every verdict, list and count on screen is our own computation; the schools of fish are our examples, labelled on screen. Why no net catches only the finite is proved later in the palace, by compactness.',
 });
 
 // ================================================ the number rack ========================================================

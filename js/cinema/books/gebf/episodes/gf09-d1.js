@@ -84,7 +84,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: relative consistency by interpretation (the disk in the plane, coordinates, sets), explosion in a Hilbert system, Hilbert\'s programme, Gödel\'s second incompleteness theorem (stated), Gentzen\'s consistency proof, paraconsistent logic; read before the design: the Stanford Encyclopedia of Philosophy, "Hilbert\'s Program" and "Paraconsistent Logic"; on how a stone arch bridge is built, Wikipedia, "Arch bridge" (CC BY-SA 4.0)',
   href: 'https://plato.stanford.edu/entries/hilbert-program/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The circle\'s equation is computed by js/core/gebf/models.js diskLine, the seven lines by hilbert.js explode and checked by js/core/geb/logic.js checkDerivation; Gödel\'s second theorem, Gentzen\'s proof and paraconsistent logic are stated with their sources, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The circle\'s equation and the seven lines are our own computation, the lines checked as a derivation; Gödel\'s second theorem, Gentzen\'s proof and paraconsistent logic are stated with their sources, not proved here.',
 });
 
 // ================================================ bridges ================================================================

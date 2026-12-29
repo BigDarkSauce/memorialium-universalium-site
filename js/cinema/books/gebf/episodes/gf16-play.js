@@ -207,7 +207,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the halting problem, reductions, Rice\'s theorem, recursively enumerable sets and figure and ground; read before the design: R. Zach and the Open Logic Project, "Computability Theory" (halting, c.e. sets, Theorem: computable iff c.e. and co-c.e., many-one reduction, Rice\'s theorem; open textbook, CC BY) and "Undecidability" (the halting problem, the decision problem), the Stanford Encyclopedia of Philosophy, "Computability and Complexity"; on how a canal lock is built: Wikipedia, "Lock (water navigation)"',
   href: 'https://builds.openlogicproject.org/content/computability/computability-theory/computability-theory.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every row, verdict, step count and round on screen is computed by js/core/gebf/halting.js and gf16-cinema.js (with turing.js underneath): the six programs and twenty deciders are our models, their behaviour known by construction. The theorems are proved on screen; the samples only picture them.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every row, verdict, step count and round on screen is our own computation: the six programs and twenty deciders are our models, their behaviour known by construction. The theorems are proved on screen; the samples only picture them.',
 });
 
 export const CAST = Object.freeze([

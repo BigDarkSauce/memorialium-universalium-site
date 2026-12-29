@@ -217,7 +217,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard logic in our own words: normal forms, functional completeness and monotone functions; on Wikipedia, Functional completeness and NAND logic (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Functional_completeness',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value is computed by js/core/gebf/normal.js and gf03-cinema.js; the crate, gates and valves are our pictures.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every value is our own computation; the crate, gates and valves are our pictures.',
 });
 
 export const ANCHORS = Object.freeze({ domain: 'Workshop floor', anchors: Object.freeze([

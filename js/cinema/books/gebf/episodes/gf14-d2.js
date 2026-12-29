@@ -80,7 +80,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Kleene\'s normal form, the T predicate and U, and the shape Σ₁; read before the design: R. Zach and the Open Logic Project, "Recursive Functions", the normal form theorem (open textbook, CC BY), the Stanford Encyclopedia of Philosophy, "Recursive Functions" (the normal form) and "Turing Machines" (configurations); on how a light table is built, Wikipedia, "Light table"',
   href: 'https://builds.openlogicproject.org/content/computability/recursive-functions/recursive-functions.pdf',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The machine is our unary adder (js/core/gebf/turing.js); its run, the checks, the output and the twenty spoiled strips are computed by js/core/gebf/mu.js (normalForm, checkStrip, corruptions). The normal form theorem itself is stated; that T is primitive recursive is argued in outline, not built as a term.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The machine is our own unary adder; its run, the checks, the output and the twenty spoiled strips are our own computation. The normal form theorem itself is stated; that T is primitive recursive is argued in outline, not built as a term.',
 });
 
 // ================================================ strip ==================================================================

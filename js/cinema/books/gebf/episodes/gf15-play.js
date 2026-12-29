@@ -221,7 +221,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: Turing machines, the universal machine and the Church-Turing thesis; read before the design: the Stanford Encyclopedia of Philosophy, "Turing Machines" (definition, the universal machine, variants) and "The Church-Turing Thesis" (statement, evidence, what would refute it, physical versions), and Wikipedia, "Universal Turing machine"; on how the shown things are built: Wikipedia, "Music box" and "Book music"',
   href: 'https://plato.stanford.edu/entries/church-turing/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every run, tape, step count and verdict on screen is computed by js/core/gebf/turing.js (the adder, the counter, the copier, encode, decode, universal) and gf15-cinema.js (register machines, Church numerals, the four sums). The thesis is stated as a thesis; the equivalences named are theorems of the literature, and only the four sums are recomputed here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every run, tape, step count and verdict on screen is our own computation (the adder, the counter, the copier, the universal machine, register machines, Church numerals, the four sums). The thesis is stated as a thesis; the equivalences named are theorems of the literature, and only the four sums are recomputed here.',
 });
 
 export const CAST = Object.freeze([

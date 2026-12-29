@@ -82,7 +82,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the Collatz process, searches for counterexamples, and the shapes Π₁ and Σ₁; read before the design: J. C. Lagarias, "The 3x + 1 problem: an overview" (2010, open on arXiv), T. Oliveira e Silva, "Goldbach conjecture verification" (open project page), and the Stanford Encyclopedia of Philosophy, "Recursive Functions"; on how hail is really formed, the NOAA National Severe Storms Laboratory, "Severe Weather 101: Hail"',
   href: 'https://arxiv.org/abs/2111.02635',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every trajectory, step count, record and Goldbach partition on screen is computed by js/core/gebf/mu.js, induction.js and gf14-cinema.js. That computers have checked far larger starts and even numbers is reported from Lagarias and Oliveira e Silva, not recomputed; Conway\'s theorem on generalized Collatz maps is stated, not proved.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every trajectory, step count, record and Goldbach partition on screen is our own computation. That computers have checked far larger starts and even numbers is reported from Lagarias and Oliveira e Silva, not recomputed; Conway\'s theorem on generalized Collatz maps is stated, not proved.',
 });
 
 // ================================================ hail ===================================================================

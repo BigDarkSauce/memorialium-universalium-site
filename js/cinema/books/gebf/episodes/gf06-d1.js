@@ -84,7 +84,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: the Cantor pairing function, the Calkin-Wilf enumeration of the rationals and shortlex order; on Wikipedia, Pairing function and Calkin–Wilf tree (CC BY-SA 4.0)',
   href: 'https://en.wikipedia.org/wiki/Pairing_function',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every number and word on screen is computed by js/core/gebf/cardinal.js and gf06-cinema.js.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every number and word on screen is our own computation.',
 });
 
 // ================================================ pairing ================================================================

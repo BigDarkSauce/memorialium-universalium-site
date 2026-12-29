@@ -89,7 +89,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: hereditary base notation and Goodstein\'s theorem by ordinals below ε0, Kirby and Paris, Robinson arithmetic and its countermodel, Paris–Harrington and the hydra; read before the design: V. Gitman, "Introduction to nonstandard models of arithmetic" (open seminar slides, 2015), and the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems"; on Wikipedia, "Goodstein\'s theorem" and "Robinson arithmetic"; on how a sandbag is filled and tied, Wikipedia, "Sandbag" (CC BY-SA 4.0)',
   href: 'https://plato.stanford.edu/entries/goedel-incompleteness/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every Goodstein term, hereditary form, ordinal and the end base are computed by js/core/gebf/peano.js (BigInt); 2 + 2 = 4 in Q is checked by js/core/geb/tnt-derive.js; the yard is js/core/geb/tnt-model.js; Goodstein\'s and Kirby–Paris\'s theorems, Paris–Harrington and the hydra are stated with their sources, not proved here.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every Goodstein term, hereditary form, ordinal and the end base are our own computation, in exact integers; 2 + 2 = 4 in Q is checked by our own derivation checker; the yard is our own model; Goodstein\'s and Kirby–Paris\'s theorems, Paris–Harrington and the hydra are stated with their sources, not proved here.',
 });
 
 // ================================================ the sacks ================================================================

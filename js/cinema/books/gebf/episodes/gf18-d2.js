@@ -9,7 +9,7 @@
 import { makeDive, indexOf, part, P } from '../../../dive-kit.js';
 import { A as Anchor, G as Group } from '../palettes/kit.js';
 import { set, lab, win, floor, proof, inksFor, GROUND, SLATE, kerb, plaque, mapSheet, tracing, slideRule, mapTable, TABLE, INK_RED, INK_BLUE, lamps } from './gf18-kit.js';
-import { keyed, fr, stage, T6, beats as B } from './gf18-play.js';
+import { keyed, fr, stage as stageBy, T6, beats as B } from './gf18-play.js';
 import { turnSets } from './gf17.js';
 import * as V from './gf18-values.js';
 import * as Ar from '../../../../core/gebf/arith.js';
@@ -19,6 +19,9 @@ const shotAt = (l, times = T6) => Math.max(0, times.filter((t) => l >= t).length
 const slate = (id, lines, l, froms, lights, n) => proof(`${id}-pf`, SLATE, lines, { h: 0.15, froms, inks: inksFor(l, T6.slice(0, n), lights) });
 
 export const PAT = Object.freeze({ maps: 'ooooo', scrawl: 'owwo', miu: 'ooooo', meta: 'oooo', rigor: 'oo' });
+/** What a phone shows at each caption: t the thing the caption speaks of, f the slate (a line that is pure formula, only on w). */
+export const MARK = Object.freeze({ maps: 'ttttt', scrawl: 'tfft', miu: 'ttttt', meta: 'tttt', rigor: 'tt' });
+const stage = (o, pat, thing) => stageBy(o, pat, thing, MARK[o.id]);
 const ROOM = [[-2.4, -0.75, 0], 7.2, fr([-2.4, -0.1, 0], 6.2)];
 const MX = Object.freeze([-4.35, -2.45, -0.55]);
 const MY = GROUND + 1.6;
@@ -79,7 +82,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words; read before the design: Wikipedia, "Gödel numbering" (infinitely many numberings; effective: formulas and numbers converted back and forth mechanically; rules as arithmetical functions) and "MU puzzle" (the four rules, the invariant, the rules as arithmetic with M = 3, I = 1, U = 0); the Stanford Encyclopedia of Philosophy, "Gödel\'s Incompleteness Theorems" and its supplement "Gödel Numbering" (symbol numbers chosen arbitrarily, 0=0 as 2^1·3^5·5^1 = 2430 in its table, the coding must be effective, every relation decidable but provability); on how tracing paper is made and used: Wikipedia, "Tracing paper"',
   href: 'https://plato.stanford.edu/entries/goedel-incompleteness/sup1.html',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code is computed by js/core/gebf/arith.js, gf18-cinema.js and js/core/geb/godelnum-cinema.js; the S of the third table (3) is our choice beside the encyclopedia\'s 0 and =. A map loses detail; a coding loses nothing.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. Every code is our own computation; the S of the third table (3) is our choice beside the encyclopedia\'s 0 and =. A map loses detail; a coding loses nothing.',
 });
 
 export const ANCHORS = Group('Lamps', Anchor('lamp', 'lights when a case is checked'), Anchor('easel', 'holds a sheet upright to be read'));

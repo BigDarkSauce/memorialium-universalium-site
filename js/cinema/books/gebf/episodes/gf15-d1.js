@@ -116,7 +116,7 @@ export const INDEX = indexOf(PLAY);
 export const CREDIT = Object.freeze({
   text: 'Standard mathematics in our own words: multi-tape and folded-tape machines, register machines and the robustness of the computable; read before the design: the Stanford Encyclopedia of Philosophy, "Turing Machines" (variants: Shannon, Hartmanis and Stearns, Minsky) and "The Church-Turing Thesis" (register machines, accelerating machines, quantum computing), and Wikipedia, "Multitape Turing machine" and "Counter machine"; on how a loom is built, Wikipedia, "Jacquard machine"',
   href: 'https://plato.stanford.edu/entries/turing-machine/',
-  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The palindrome checker\'s runs on two tapes and on one tape of tracks, the folded tape and the two numbers are computed by js/core/gebf/turing.js (runMulti, singleTape) and gf15-cinema.js (multiTrace, fold, tapeAsNumbers). That two counters suffice and that no known physics builds a hypercomputer are published results, stated.',
+  note: 'No text or figure of Gödel, Escher, Bach is reproduced. The palindrome checker\'s runs on two tapes and on one tape of tracks, the folded tape and the two numbers are our own computation. That two counters suffice and that no known physics builds a hypercomputer are published results, stated.',
 });
 
 // ================================================ looms ==================================================================
