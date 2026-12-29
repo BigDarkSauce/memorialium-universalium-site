@@ -78,6 +78,7 @@ export const FREE = Object.freeze([
   G('Blocks, a wave tank and a floating bridge', 'wooden block, match rack, wave tank, plunger, floating bridge, tow'),
   G('A bee garden and a garden fountain', 'clover, spout, bamboo tube, stepping stone'),
   G('A wall fountain and a small stage', 'water channel, stage, dancer, profile gauge, ball'),
+  G('An espalier and a chain of beacons', 'espalier, bud, hill, woodpile, fire basket'),
 ]);
 
 const ALL = new Map();
