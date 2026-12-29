@@ -69,6 +69,9 @@ export const FREE = Object.freeze([
   G('A net in still water', 'stream'),
   G('A rubber cord in a frame', 'rubber cord, brass ring, hook, crank, rail, spool, callipers, bread'),
   G('Two crystals in a jar', 'crystal'),
+  G('Two pits in wet sand', 'pit, windlass'),
+  G('Two brushes on one beat', 'brush, bristle, ferrule, felt pad, dab, desk, roller'),
+  G('Four boats on a quay', 'boat, oar, quay, bollard, walker, oilskin'),
 ]);
 
 const ALL = new Map();
