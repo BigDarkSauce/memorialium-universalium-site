@@ -74,6 +74,10 @@ export const FREE = Object.freeze([
   G('Four boats on a quay', 'boat, oar, quay, bollard, walker, oilskin'),
   G('A bakery', 'oven, loaf, basket'),
   G('A tent and a stone channel', 'tent, guy rope, iron ring, channel, kerb, milestone'),
+  G('A fold, a ploughed field and a hearth', 'sheepfold, sheep, hurdle, plough, ploughshare, furrow, bank, chimney'),
+  G('Blocks, a wave tank and a floating bridge', 'wooden block, match rack, wave tank, plunger, floating bridge, tow'),
+  G('A bee garden and a garden fountain', 'clover, spout, bamboo tube, stepping stone'),
+  G('A wall fountain and a small stage', 'water channel, stage, dancer, profile gauge, ball'),
 ]);
 
 const ALL = new Map();

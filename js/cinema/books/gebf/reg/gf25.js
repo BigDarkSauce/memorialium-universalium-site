@@ -1,5 +1,7 @@
 /**
- * Registration of station gf25 (owned by its film builder; see ../../gebf.js): Information, codes and description length. Null until the film is made,
- * then { episode: 'gf25', load: () => import('../episodes/gf25.js'), told: INDEX } (INDEX from ../episodes/gf25-play.js).
+ * Registration of station gf25 (owned by its film builder; see ../../gebf.js): Information, codes and description length.
+ * The film is ../episodes/gf25.js; INDEX (concept times) comes from its screenplay.
  */
-export const REG = null;
+import { INDEX } from '../episodes/gf25-play.js';
+
+export const REG = { episode: 'gf25', load: () => import('../episodes/gf25.js'), told: INDEX };
